@@ -3,23 +3,45 @@
 
 ## Batched prefill stage storage reuse (source candidate)
 
-`LIE_GLM53_BATCH_STAGE_REUSE` reuses four retired buffer owners during DSA
-attention: HC1 backs scores, FF gate backs the low-rank query, FF up backs the
-attended values, and FF mid backs the full DSA query. These four owners are
-written later by the FFN; the buffers used together inside DSA remain distinct.
+`LIE_GLM53_BATCH_STAGE_REUSE` reuses three retired buffer owners during DSA
+attention: FF gate backs the low-rank query, FF up backs the attended values,
+and FF mid backs the full DSA query. These three owners are written later by
+the FFN; the buffers used together inside DSA remain distinct.
 The model stream completes the attention submissions before the FFN writes.
-The option defaults OFF and does not change decode dispatch or arithmetic.
+The option defaults OFF and does not change decode dispatch or arithmetic. It
+now applies only when the configured context capacity is at least 131072;
+shorter contexts retain separate allocations. This is a capacity threshold,
+not a change to the final prompt chunk.
 
 At context 131072 with a 2048-token chunk, the C17 planner reports
-2,884,424,452 bytes for the control and 2,347,553,540 bytes with stage reuse,
-a 536,870,912-byte (512 MiB) reduction in planned batch allocations. This
+2,884,424,452 bytes for the control and 2,481,771,268 bytes with stage reuse,
+a 402,653,184-byte (384 MiB) reduction in planned batch allocations. This
 does not measure actual GPU residency, eviction, prefill rate or quality. The
 batch-layout and session-lifetime fixtures, including ASan/UBSan, pass with
-stage reuse and the existing flat/HC2 alias enabled. A matched original-model
-16K/128K `lie-bench` pair on `.157` is still needed before promotion.
+stage reuse and the existing flat/HC2 alias enabled. The original-model
+128K `lie-bench` result below limits promotion to a memory option; it does
+not establish a throughput gain.
 
 The plan readings, focused test logs and initial fixture/configuration failures
 are retained in `evidence/glm53-batch-stage-reuse-20261012/`.
+
+The first 128K model candidate shared the score buffer with HC1 as a fourth
+alias. It failed during prefill with `Invalid batched GLM expert selection`;
+its control completed at 388.36 PP / 11.684 TG tokens/s. The source audit
+found that HC1 remains live across the fused apply, so the score/HC1 alias was
+removed. The failed candidate has no PP/TG measurement. Its 31 collected
+artifacts verify by hash; strong closure and the external two-scan check pass.
+The corrected three-alias candidate was tested separately against the exact
+saved control. It completed the same 128K physical prompt at 388.98 PP /
+12.053 TG tokens/s, versus control 388.36 / 11.684. The +0.16% PP movement
+does not establish a speed gain. Decode dispatch is identical in both
+executables, so the +3.16% TG movement cannot be attributed to buffer reuse.
+The one-shot result supports keeping the 384 MiB resource option available,
+not promoting it as a throughput optimization. The 27 collected r2 artifacts
+hash-verify, independent review passed without a quality gate, and the
+external two-scan closure found no owned GPU client or held original lease.
+[Failure and control](../config/glm53-stage-highctx-128k-157-20261012-r1-results.json),
+[corrected result](../config/glm53-stage-highctx-128k-157-20261012-r2-results.json).
 
 ## KDA Q/K/V decode grouping (source candidate)
 
@@ -34,8 +56,7 @@ or 68 submitted operations per generated token. This is a launch-count
 estimate, not a measured TG gain. The option defaults OFF.
 
 The CPU graph fixture records the exact Q/K/V tensor binding and passes with
-the combined stage-reuse profile. No HIP/model performance or task-quality
-result has yet been collected. Logs and the initial oracle-path failure are
+the combined stage-reuse profile. Logs and the initial oracle-path failure are
 retained in `evidence/glm53-qkv-decode-group-20261012/`.
 
 Matched control and combined-candidate `synapse-lie-bench` executables now
@@ -52,8 +73,8 @@ and the independent review at exit 0:
 The candidate's TG change is +0.15%, too small to call a useful win from one
 sample. PP fell 22.0% in this one-shot control-then-candidate order. Stage
 reuse changes allocation layout, not arithmetic, and this 2K result cannot
-establish its high-context value. Both switches remain opt-in/OFF; the large PP
-drop merits an order-reversed diagnostic before any promotion. Both arms held
+establish its high-context value. Both switches remain opt-in/OFF. The large PP
+drop was subsequently checked in reverse order. Both arms held
 the independent Q8 decode pipeline OFF to isolate the new switches; this is
 not a full Kyojin composite measurement. The 36 collected
 artifacts verify by hash; strong and external closure show no owned workload,
@@ -61,6 +82,18 @@ KFD client or held original lease. No quality gate was used. The original
 outputs and exact results are retained in
 `config/glm53-stage-qkv-core2k-157-20261012-r1-results.json` and
 `evidence/glm53-stage-qkv-core2k-157-20261012-r1/`.
+
+The same binaries and physical IDs were then run candidate first. Control
+measured 431.05 PP / 12.742 TG tokens/s and candidate measured 358.63 PP /
+12.390 TG tokens/s: −16.80% PP and −2.77% TG. The PP deficit appears in both
+orders, while the apparent +0.15% TG gain from r1 did not repeat. The combined
+stage-reuse/QKV profile remains OFF at short contexts, and QKV grouping has no
+repeatable performance claim. This does not discard separately measured small
+decode gains from other switches; those need a matched composite measurement.
+All 36 r2 artifacts hash-verified, independent review passed, and the original
+five leases were released after strong closure. No quality gate was used.
+The exact result is in
+`config/glm53-stage-qkv-core2k-157-20261012-r2-results.json`.
 
 Prefill and autoregressive decode use different shapes and bottlenecks. A
 candidate that wins one phase must be selectable without routing the other

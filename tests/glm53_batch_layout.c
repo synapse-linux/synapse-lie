@@ -20,8 +20,11 @@ int main(void) {
 #if LIE_GLM53_BATCH_STAGE_REUSE
     void *stage_probe[GB_BUFFERS];
     for(unsigned i=0;i<GB_BUFFERS;++i)stage_probe[i]=(void *)(uintptr_t)(i+1u);
-    lie_glm53_batch_bind_stage_reuse(stage_probe);
-    CHECK(stage_probe[GB_SCORES]==stage_probe[GB_HC1]);
+    lie_glm53_batch_bind_stage_reuse(stage_probe,4096);
+    CHECK(stage_probe[GB_SCORES]!=(void *)(uintptr_t)(GB_HC1+1u));
+    CHECK(lie_glm53_batch_stage_backing(GB_SCORES,4096)==GB_SCORES);
+    lie_glm53_batch_bind_stage_reuse(stage_probe,131072);
+    CHECK(stage_probe[GB_SCORES]!=(void *)(uintptr_t)(GB_HC1+1u));
     CHECK(stage_probe[GB_Q_LOW]==stage_probe[GB_FF_GATE]);
     CHECK(stage_probe[GB_ATTENDED]==stage_probe[GB_FF_UP]);
     CHECK(stage_probe[GB_DSA_Q]==stage_probe[GB_FF_MID]);
@@ -55,7 +58,9 @@ int main(void) {
         CHECK(lie_glm53_batch_plan_make(contexts[c],tokens[t],&p,&e)==LIE_OK);
         CHECK(p.tokens==tokens[t] && p.context==contexts[c]);
 #if LIE_GLM53_BATCH_STAGE_REUSE
-        CHECK(p.bytes[GB_FF_GATE]>=(size_t)tokens[t]*8*2048*4);
+        if(contexts[c]>=LIE_GLM53_BATCH_STAGE_REUSE_MIN_CONTEXT)
+            CHECK(p.bytes[GB_FF_GATE]>=(size_t)tokens[t]*8*2048*4);
+        else CHECK(p.bytes[GB_FF_GATE]==(size_t)tokens[t]*8*2048*4);
 #else
         CHECK(p.bytes[GB_FF_GATE]==(size_t)tokens[t]*8*2048*4);
 #endif
@@ -112,17 +117,19 @@ int main(void) {
 #endif
         CHECK(p.bytes[GB_SCORES]==(size_t)score_tokens*(contexts[c]/4?contexts[c]/4:1)*4);
 #if LIE_GLM53_BATCH_STAGE_REUSE
-        CHECK(p.bytes[GB_HC1]>=p.bytes[GB_SCORES]);
-        CHECK(p.bytes[GB_FF_GATE]>=p.bytes[GB_Q_LOW]);
-        CHECK(p.bytes[GB_FF_UP]>=p.bytes[GB_ATTENDED]);
-        CHECK(p.bytes[GB_FF_MID]>=p.bytes[GB_DSA_Q]);
+        if(contexts[c]>=LIE_GLM53_BATCH_STAGE_REUSE_MIN_CONTEXT) {
+            CHECK(lie_glm53_batch_stage_backing(GB_SCORES,contexts[c])==GB_SCORES);
+            CHECK(p.bytes[GB_FF_GATE]>=p.bytes[GB_Q_LOW]);
+            CHECK(p.bytes[GB_FF_UP]>=p.bytes[GB_ATTENDED]);
+            CHECK(p.bytes[GB_FF_MID]>=p.bytes[GB_DSA_Q]);
+        }
 #endif
         size_t total=0;for(unsigned i=0;i<GB_BUFFERS;++i) {
             CHECK(p.bytes[i]>0 && p.bytes[i]<=2147483648u);
 #if LIE_GLM53_BATCH_FLAT_HC2_ALIAS
             if(i==GB_FLAT)continue;
 #endif
-            if(lie_glm53_batch_stage_backing(i)!=(int)i)continue;
+            if(lie_glm53_batch_stage_backing(i,contexts[c])!=(int)i)continue;
             total+=p.bytes[i];
         }
         CHECK(total==p.total_bytes);

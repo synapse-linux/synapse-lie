@@ -437,10 +437,14 @@ the eight-wave DSA index scorer (+12.00% TG in its one-shot 128K screen), the
 decode-only Q8 K-group load pipeline (+0.68% TG in its one-shot 2K screen),
 and split-key latent attention (+0.31% TG in its one-shot 128K screen). These
 are independent decode dispatches, so the small options are composed without
-changing the separate KDA prefill route. The combined effect is not yet
-measured; percentages from different contexts and parent builds must not be
-added together. This profile is experimental until one canonical matched run
-captures PP, TG, TTFT and total time.
+changing the separate KDA prefill route. An ABBA same-input 2K screen now
+measures the incremental Q8 contribution with wave and split-key ON in both
+arms: aggregate TG 12.751→12.843 tokens/s (+0.72%). Both candidate TG samples
+exceeded both controls. Prefill moved −1.19% although its dispatch was
+identical; that movement is not a causal Q8 penalty. This is two samples per
+arm, not a qualified full-composite advantage over an all-off baseline.
+Percentages from different contexts and parent builds must not be added.
+[ABBA result and raw evidence](../config/glm53-q8-composite-core2k-157-20261012-r1-results.json).
 
 The grouped KDA Q8 decode experiment stays OFF: its matched 16K sample measured
 TG −1.16%, despite reducing activation-pack launches. Keep that source import
@@ -451,12 +455,18 @@ eligibility.
 An additional original-format KDA Q/K/V grouped wrapper was tested with
 stage-reuse prefill storage at 2K on `.157`. TG moved from 12.757 to 12.776
 tokens/s (+0.15%) while PP moved from 454.77 to 354.88 tokens/s in one
-control-first pair. This is not a useful decode signal, and the PP drop needs
-an order-reversed check before attribution. Both switches remain OFF in the
-active profile. The saved trace attributes only 0.69% of decode time to *all*
+control-first pair. This was not a useful decode signal, so the PP drop was
+checked in reverse order. That pair measured
+12.742 control versus 12.390 candidate TG tokens/s (−2.77%) and 431.05
+versus 358.63 PP tokens/s (−16.80%). The PP regression repeats, and the tiny
+TG gain does not. Both switches remain OFF in the active short-context profile;
+stage reuse is now restricted to capacities of at least 128K. Its corrected
+three-alias 128K measurement saved 384 MiB with no established PP gain.
+The saved trace attributes only 0.69% of decode time to *all*
 activation packing, so further pack-only changes have a low ceiling. Prioritize
 the measured DSA index/attention and routed-expert work over another packing
-micro-optimization. [Exact run and closure](../config/glm53-stage-qkv-core2k-157-20261012-r1-results.json).
+micro-optimization. [First pair](../config/glm53-stage-qkv-core2k-157-20261012-r1-results.json)
+and [reverse-order pair](../config/glm53-stage-qkv-core2k-157-20261012-r2-results.json).
 
 The composed local binary passes the batch graph, batch layout and
 session-lifetime CTests. The graph fixture now records fused BF16 mHC bindings

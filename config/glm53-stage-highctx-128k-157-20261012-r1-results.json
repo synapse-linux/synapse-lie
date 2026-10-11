@@ -1,0 +1,32 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "candidate": {
+    "command_exit_code": 1,
+    "failure": {
+      "error": "core job failed: Invalid batched GLM expert selection",
+      "event": "failed",
+      "exit_code": 1
+    },
+    "raw_sha256": "727191c4d4b013d89bfc41af503db6e1e5512375f334dca522ef64afec609c8e"
+  },
+  "closure": {
+    "collected_artifacts": 31,
+    "external_sha256": "0856c96c363dab3c405b81eb5d5f0540856e590fbdadc8faf88c8621c566af08",
+    "hash_mismatches": 0,
+    "release_sha256": "e8a5624c42b2c50e30e03ff03b08c49fdec8b8c9ab1ec21fa871930089ac9bb5",
+    "strong_passed": true,
+    "strong_sha256": "893a380c0fba777cb2d6628581d49a0005a5a325433b34d290977e697a13c6f9"
+  },
+  "control": {
+    "command_exit_code": 0,
+    "decode_ns": 10955225882,
+    "decode_tps": 11.68392157119376,
+    "prefill_ns": 337502432594,
+    "prefill_tps": 388.3586823140728,
+    "raw_sha256": "4426f3eb191dbfac1a7b98ceaf537582497db8640586fd2033f7ca4f3bf82fe6"
+  },
+  "interpretation": "The 128K control completed. The original four-alias stage-reuse candidate failed during prefill with invalid expert selection; no candidate PP/TG exists. The HC1/scores alias overlapped a live HC1 residual and has been removed from the next source revision. The corrected three-alias planner saves 384 MiB rather than 512 MiB; that candidate still needs a model run.",
+  "plan_sha256": "53f86d619fcb19fff38b085b68c4616aa008fb83a033451e268cf083087de12c",
+  "run_id": "glm53-stage-highctx-128k-157-20261012-r1",
+  "schema": "synapse-lie.glm53-stage-highctx-128k-result.v1"
+}

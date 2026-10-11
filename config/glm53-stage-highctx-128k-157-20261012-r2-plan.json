@@ -1,0 +1,147 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "binaries": {
+    "candidate": {
+      "build_id": "glm53-gpu-greedy-decode-candidate-qwen-decode-only-scopes-both-stage-reuse",
+      "bytes": 3284352,
+      "path": ".deps/glm53-stage-highctx-20261012/candidate-safe/synapse-lie-bench",
+      "sha256": "e073c769f5ead591d5e169fec5a2a8f854687208b74b7a5a15df86ecabadab79",
+      "staged_path": "candidate/synapse-lie-bench"
+    }
+  },
+  "boot": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "command_timeout_seconds_each": 1100,
+  "commands": [
+    {
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "131200",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "1000000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/candidate.jsonl"
+      ],
+      "tag": "candidate"
+    }
+  ],
+  "coordination_file": "config/glm53-stage-highctx-128k-157-20261012-r2-coordination.json",
+  "cpu_limit_celsius": 98,
+  "future_grant": false,
+  "host": "192.168.5.157",
+  "input_preflights": [
+    {
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--build-info"
+      ],
+      "tag": "preflight-candidate"
+    }
+  ],
+  "inputs": {
+    "core128k": {
+      "bytes": 620694,
+      "path": "evidence/glm53-existing-bench-input-131072-r1/physical-ids.json",
+      "sha256": "c28c9f84ee5f7e501fe251964443439083d7459aad294d8d907ba3c5374e2f39",
+      "staged_path": "physical-ids.json",
+      "token_count": 131072
+    },
+    "saved_control": {
+      "bytes": 623909,
+      "path": "evidence/glm53-stage-highctx-128k-157-20261012-r1/remote-full/evidence/control.jsonl",
+      "sha256": "4426f3eb191dbfac1a7b98ceaf537582497db8640586fd2033f7ca4f3bf82fe6",
+      "staged_path": "evidence/control.jsonl"
+    }
+  },
+  "minimum_available_memory_bytes": 17179869184,
+  "model_path": "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+  "model_stat": [
+    53,
+    786094,
+    96505816384,
+    1787989371366313995,
+    1787989421761133727,
+    1787939182094821252
+  ],
+  "no_quality_gate": true,
+  "predecessor": {
+    "label": "glm53-stage-highctx-128k-157-20261012-r1",
+    "release_sha256": "e8a5624c42b2c50e30e03ff03b08c49fdec8b8c9ab1ec21fa871930089ac9bb5",
+    "retired_groups": [
+      999443,
+      999448,
+      999449,
+      999450,
+      999512
+    ],
+    "retired_identities": [
+      {
+        "pid": 999446,
+        "start_ticks": 31897762
+      },
+      {
+        "pid": 999448,
+        "start_ticks": 31898971
+      },
+      {
+        "pid": 999449,
+        "start_ticks": 31899072
+      },
+      {
+        "pid": 999450,
+        "start_ticks": 31899173
+      },
+      {
+        "pid": 999512,
+        "start_ticks": 31935396
+      }
+    ],
+    "strong_closure_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-stage-highctx-128k-157-20261012-r1/evidence/strong-closure.json",
+    "strong_closure_sha256": "893a380c0fba777cb2d6628581d49a0005a5a325433b34d290977e697a13c6f9"
+  },
+  "previous_registry_sha256": "6de7fcb32d6b7b4ecace33f5c1a2a8304a35de847611e6a50b473ad627e93a47",
+  "reference": {
+    "build_id": "glm53-gpu-greedy-decode-candidate-qwen-decode-only-scopes-both",
+    "bytes": 623909,
+    "path": "evidence/glm53-stage-highctx-128k-157-20261012-r1/remote-full/evidence/control.jsonl",
+    "run_id": "glm53-stage-highctx-128k-157-20261012-r1",
+    "sha256": "4426f3eb191dbfac1a7b98ceaf537582497db8640586fd2033f7ca4f3bf82fe6",
+    "staged_path": "evidence/control.jsonl"
+  },
+  "review_requirements": "CPU-only review verifies saved control SHA, exact candidate build ID, same 131072 physical IDs, 64 prefill calls and canonical phase timers. Report PP/TG separately; no numerical quality gate.",
+  "reviewer": "tests/review_glm53_stage_highctx_128k_157_20261012_r2.py",
+  "reviewer_sha256": "90c429c7f3702f1432bb2940a265dad9b58227099d367121e3c8a1636d752e82",
+  "run_id": "glm53-stage-highctx-128k-157-20261012-r2",
+  "runner": "tools/glm53-stage-highctx-128k-157-20261012-r2-window.py",
+  "runner_sha256": "464e90608d1793837d78597f9c7a362426fd3cdef051cec58b97a577a273739c",
+  "schema": "synapse-lie.glm53-stage-highctx-128k-157-retest-plan.v1",
+  "scope": "One corrected stage-reuse original GLM Q2 C1 128K physical-ID request, chunk2048/TG128/cache0, compared with the saved exact same-host r1 control bytes; no control replay or quality gate. Five original FDs before stage, own workloads only, collection/review/strong closure/release. No remote build, install, conversion, service change, tuning, cleanup or future grant.",
+  "source_pins": {
+    "evidence/glm53-existing-bench-input-131072-r1/physical-ids.json": "c28c9f84ee5f7e501fe251964443439083d7459aad294d8d907ba3c5374e2f39",
+    "evidence/glm53-stage-highctx-128k-157-20261012-r1/remote-full/evidence/control.jsonl": "4426f3eb191dbfac1a7b98ceaf537582497db8640586fd2033f7ca4f3bf82fe6",
+    "evidence/glm53-stage-highctx-128k-157-20261012-r1/remote-full/evidence/release.json": "e8a5624c42b2c50e30e03ff03b08c49fdec8b8c9ab1ec21fa871930089ac9bb5",
+    "evidence/glm53-stage-highctx-128k-157-20261012-r1/remote-full/evidence/strong-closure.json": "893a380c0fba777cb2d6628581d49a0005a5a325433b34d290977e697a13c6f9",
+    "tests/review_glm53_stage_highctx_128k_157_20261012_r2.py": "90c429c7f3702f1432bb2940a265dad9b58227099d367121e3c8a1636d752e82",
+    "tools/glm53-stage-highctx-128k-157-20261012-r2-window.py": "464e90608d1793837d78597f9c7a362426fd3cdef051cec58b97a577a273739c"
+  },
+  "stage": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-stage-highctx-128k-157-20261012-r2",
+  "window_timeout_seconds": 1600
+}

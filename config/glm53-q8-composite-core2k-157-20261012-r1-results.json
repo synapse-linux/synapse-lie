@@ -1,0 +1,80 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "aggregate": {
+    "candidate": {
+      "decode_tps": 12.842939708144934,
+      "prefill_tps": 445.70864318339056
+    },
+    "control": {
+      "decode_tps": 12.750801184725729,
+      "prefill_tps": 451.08127559363
+    }
+  },
+  "candidate_delta_percent": {
+    "decode_tps": 0.7226096782810609,
+    "prefill_tps": -1.1910564017912129
+  },
+  "closure": {
+    "collected_artifacts": 46,
+    "collection_sha256": "cc58ac514038de39d2751b429b920ae36be887e48a8512b4f3ccd0333dedd463",
+    "external_sha256": "2b9a3b7e2fa8165d72f88d53e712e37febaa97d13030a5f0d4a9c6aeece4d596",
+    "hash_mismatches": 0,
+    "release_sha256": "765f73ab61f2aa671802bb4be6ec9ad66bb8d8576e11daff02c3d284401bb065",
+    "strong_sha256": "71a0f4b59354390536c4af6ee768699566a02f8e12f90c41af6bad675372dc91"
+  },
+  "command_exit_codes": {
+    "candidate-a": 0,
+    "candidate-b": 0,
+    "control-a": 0,
+    "control-b": 0
+  },
+  "interpretation": "With wave DSA scoring and split-key DSA attention enabled in both arms, Q8 decode pipeline added +0.72% TG in a same-input 2K ABBA two-samples-per-arm screen. Both candidate TG samples exceed both controls. Prefill dispatch is identical, so its -1.19% aggregate movement is noncausal noise. Retain the decode-only option in the explicit composite, pending longer-context same-profile confirmation; no quality gate was applied.",
+  "order": [
+    "control-a",
+    "candidate-a",
+    "candidate-b",
+    "control-b"
+  ],
+  "plan_sha256": "3bac90a04a8a5d3b88cd8a91b2c85aa1be49ce9eef4f969d8ab780b66e3f6ba2",
+  "review_exit_code": 0,
+  "run_id": "glm53-q8-composite-core2k-157-20261012-r1",
+  "samples": {
+    "candidate-a": {
+      "bench_sha256": "1f1b492a3dd8e5d772e77d3c82705398ad983810c3732d0546af910314d2c200",
+      "decode_ns": 9968760751,
+      "decode_tps": 12.840111544171615,
+      "first_token_ns": 7956272690,
+      "prefill_ns": 4639598617,
+      "prefill_tps": 441.4174951462186,
+      "total_ns": 18920582738
+    },
+    "candidate-b": {
+      "bench_sha256": "0fb1f1b6f2accf51c080bb72f1e9a1e876545d8ce23e34d678627a97e3ad9dae",
+      "decode_ns": 9964370278,
+      "decode_tps": 12.845769118255964,
+      "first_token_ns": 7720654057,
+      "prefill_ns": 4550261312,
+      "prefill_tps": 450.0840412393441,
+      "total_ns": 18663606313
+    },
+    "control-a": {
+      "bench_sha256": "64e4e8a8b4035bbb364855d123dc7c292466cc21b9f3151bfaa9ccb2774d7a53",
+      "decode_ns": 10032695278,
+      "decode_tps": 12.758286427843801,
+      "first_token_ns": 7952558461,
+      "prefill_ns": 4768882133,
+      "prefill_tps": 429.450748180192,
+      "total_ns": 18974608380
+    },
+    "control-b": {
+      "bench_sha256": "3521688f2389840f7e7efe7b2804a2e63e3dbda76062578e5e99c84d7c93697e",
+      "decode_ns": 10044474485,
+      "decode_tps": 12.743324719590843,
+      "first_token_ns": 6653312890,
+      "prefill_ns": 4311521381,
+      "prefill_tps": 475.0063420826626,
+      "total_ns": 17691746123
+    }
+  },
+  "schema": "synapse-lie.glm53-q8-composite-core2k-result.v1"
+}

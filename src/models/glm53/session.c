@@ -243,7 +243,7 @@ static lie_status session_open_mode(const lie_glm53_model *model,uint32_t contex
     if(status==LIE_OK)status=lie_glm53_batch_plan_make_for_prefill(context,
         prefill_chunk,&s->batch_plan,e);
     for(unsigned i=0;status==LIE_OK && i<GB_BUFFERS;++i) {
-        if(lie_glm53_batch_stage_backing(i)!=(int)i)continue;
+        if(lie_glm53_batch_stage_backing(i,context)!=(int)i)continue;
 #if LIE_GLM53_BATCH_FLAT_HC2_ALIAS
         if(i==GB_FLAT) {
             if(s->batch_plan.bytes[GB_HC2]<s->batch_plan.bytes[GB_FLAT])
@@ -254,7 +254,7 @@ static lie_status session_open_mode(const lie_glm53_model *model,uint32_t contex
 #endif
         status=allocate(s,&s->batch[i],s->batch_plan.bytes[i],e);
     }
-    if(status==LIE_OK)lie_glm53_batch_bind_stage_reuse((void **)s->batch);
+    if(status==LIE_OK)lie_glm53_batch_bind_stage_reuse((void **)s->batch,context);
     if(status==LIE_OK) {
         s->pending_logits=malloc(154880*sizeof(float));
         if(!s->pending_logits)status=fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate completed GLM logits staging");

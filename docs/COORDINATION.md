@@ -1,5 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The GLM Q8 composite ABBA window `glm53-q8-composite-core2k-157-20261012-r1`
+is strongly closed. Four C1 requests and independent review exited 0; all 46
+collected artifacts hash-verify. Strong closure SHA256 is
+`71a0f4b59354390536c4af6bad675372dc91`; five-FD release SHA256 is
+`765f73ab61f2aa671802bb4be6ec9ad66bb8d8576e11daff02c3d284401bb065`.
+Two external scans found owned processes/groups absent, KFD empty, unchanged
+model metadata, and all five original leases free. The preceding 128K
+stage-reuse windows r1/r2 are also closed: r1 retained its candidate failure
+and 31 verified artifacts; r2 completed with review exit 0 and 27 verified
+artifacts. R2 strong/release SHA256 are
+`0df443ebbc24c8660e9cdf55dc7bb000c7e3e3ab5300d3898075e4a8faa73eab` /
+`0caa8e48dd56106cc6ab5267b7d73c98fc7261014a74d2c5a46def425feaeda5`.
+All three windows used the user's direct authorization with the runtime
+five-FD barrier. The peer-message transport at `127.0.0.1:35765` failed for
+the exact requests and final notices; no delivery claim is made. No GLM job,
+FD, lease, waiter, reservation or future grant remains on `.157`.
+
 The GLM 2K stage-reuse/QKV window `glm53-stage-qkv-core2k-157-20261012-r1`
 is strongly closed. Frozen plan SHA256 is
 `bc4fc8e9101b896b40dac2e8378b46e8178141256f68caeab8e3b7c9f86ea6d2`.

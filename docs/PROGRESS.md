@@ -1,15 +1,49 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM composed decode: Q8 increment — 2026-10-12 UTC
+
+With DSA wave scoring and split-key attention enabled in both binaries, an
+original-model 2K C1 ABBA comparison measured Q8 decode pipeline ON at
+12.843 TG tokens/s versus OFF at 12.751 (+0.72%). Each candidate TG sample
+exceeded both controls. PP moved −1.19% in aggregate, but its dispatch is
+identical and the controls varied substantially. This is a small repeatable
+screen, not a full-composite or long-context qualification; retain the
+decode-only switch for the next 128K comparison. All four commands and the
+independent review exited 0, 46 artifact hashes verify, and strong/external
+closure released the five original leases. No quality gate was applied.
+[Exact per-run values](../config/glm53-q8-composite-core2k-157-20261012-r1-results.json).
+
+## GLM stage reuse limited to long contexts — 2026-10-12 UTC
+
+The allocation reuse switch now applies only at context capacity 131072 or
+higher, preserving the old 2K/16K allocation layout. Three focused CTests and
+their ASan/UBSan counterparts pass. A first 128K original-model candidate
+failed during prefill with invalid expert selection; its matched control
+completed at388.36 PP / 11.684 TG tokens/s. Source inspection found HC1 live
+across the fused apply, so the HC1/scores alias was removed. The corrected
+three-alias C17 plan saves384 MiB at128K. This is a memory figure, not a speed
+claim. The corrected candidate completed the same 128K physical input at
+388.98 PP / 12.053 TG tokens/s against the saved control 388.36 / 11.684.
+The +0.16% PP movement is inconclusive; decode dispatch did not change, so
+its +3.16% movement is not attributable to stage reuse. The failed run's 31
+artifact hashes and the corrected run's 27 hashes verify; both strong and
+external closure checks pass. [Failed candidate](../config/glm53-stage-highctx-128k-157-20261012-r1-results.json),
+[corrected result](../config/glm53-stage-highctx-128k-157-20261012-r2-results.json).
+
 ## GLM combined stage-reuse/QKV 2K screen — 2026-10-12 UTC
 
 Two HIP-built `synapse-lie-bench` binaries ran the same original GLM Q2
 physical-ID C1 2K request on `.157`. Control PP/TG was 454.77/12.757 tokens/s;
 the combined candidate was 354.88/12.776 tokens/s. TG moved only +0.15%; PP
-fell 22.0% in one control-first pair. Keep both source switches opt-in/OFF and
-check order sensitivity before attributing the PP drop. The independent review
-passed without a quality gate, all 36 artifacts verify, and strong/external
-closure released the original five leases. See the [phase policy](GLM53-PHASE-OPTIMIZATION.md)
-and `config/glm53-stage-qkv-core2k-157-20261012-r1-results.json`.
+fell 22.0% in the control-first pair. Reversing the same binaries and IDs
+measured control431.05/12.742 and candidate358.63/12.390 PP/TG tokens/s:
+−16.80% PP and −2.77% TG. The prefill deficit repeats; the tiny decode gain
+does not. Keep Q/K/V grouping OFF while retaining the separate small decode
+options for composite measurement. Both independent reviews passed without a
+quality gate, both 36-artifact collections verify, and both windows strongly
+closed with their original five leases released. See the
+[phase policy](GLM53-PHASE-OPTIMIZATION.md) and the exact
+[reverse-order result](../config/glm53-stage-qkv-core2k-157-20261012-r2-results.json).
 
 ## GLM KDA Q/K/V decode grouping — 2026-10-12 UTC
 
@@ -22,11 +56,11 @@ original-model 2K screen above found no useful TG gain. See
 
 ## GLM batch prefill storage reuse — 2026-10-12 UTC
 
-Added an opt-in reuse plan for four attention temporaries and later FFN
+Added an opt-in reuse plan for three attention temporaries and later FFN
 buffers. At 128K context with a 2048-token chunk, planned batch storage falls
-by 512 MiB. CPU layout/lifetime and ASan/UBSan tests pass. This is a resource
-plan, not a measured prefill or decode gain; an original-model `.157` comparison
-is pending. See [phase policy](GLM53-PHASE-OPTIMIZATION.md) and
+by 384 MiB. CPU layout/lifetime and ASan/UBSan tests pass. The original-model
+`.157` result above measures a resource saving without an established speed
+gain. See [phase policy](GLM53-PHASE-OPTIMIZATION.md) and
 `evidence/glm53-batch-stage-reuse-20261012/`.
 
 ## GLM optional execution query — 2026-10-11 UTC

@@ -124,9 +124,9 @@ lie_status lie_glm53_batch_plan_make(uint32_t context,uint32_t tokens,
         }
     }
 #if LIE_GLM53_BATCH_STAGE_REUSE
-    const unsigned retired[]={GB_SCORES,GB_Q_LOW,GB_ATTENDED,GB_DSA_Q};
+    const unsigned retired[]={GB_Q_LOW,GB_ATTENDED,GB_DSA_Q};
     for(unsigned i=0;i<sizeof(retired)/sizeof(retired[0]);++i) {
-        const unsigned backing=(unsigned)lie_glm53_batch_stage_backing(retired[i]);
+        const unsigned backing=(unsigned)lie_glm53_batch_stage_backing(retired[i],context);
         if(p.bytes[retired[i]]>p.bytes[backing])p.bytes[backing]=p.bytes[retired[i]];
     }
 #endif
@@ -138,7 +138,7 @@ lie_status lie_glm53_batch_plan_make(uint32_t context,uint32_t tokens,
          * the later attention/FFN residual expansion overwrites it. */
         if(i==GB_FLAT)continue;
 #endif
-        if(lie_glm53_batch_stage_backing(i)!=(int)i)continue;
+        if(lie_glm53_batch_stage_backing(i,context)!=(int)i)continue;
         p.total_bytes+=p.bytes[i];
     }
     *out=p;return LIE_OK;

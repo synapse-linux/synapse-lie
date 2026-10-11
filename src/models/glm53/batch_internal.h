@@ -11,6 +11,7 @@
 #ifndef LIE_GLM53_BATCH_STAGE_REUSE
 #define LIE_GLM53_BATCH_STAGE_REUSE 0
 #endif
+#define LIE_GLM53_BATCH_STAGE_REUSE_MIN_CONTEXT 131072u
 #define LIE_GLM53_DSA_VERIFY_SPLITS 12u
 #define LIE_GLM53_MAX_BATCH_TOKENS 4096u
 /* One causal suffix, not independent request rows. C17 owns every allocation;
@@ -33,31 +34,33 @@ static inline void lie_glm53_batch_bind_flat(void **buffers) {
     (void)buffers;
 #endif
 }
-/* During DSA attention HC1 and all FFN intermediates are retired. Their
- * storage can back the score/query/value planes until attention completes;
- * the stream then writes the FFN intermediates. None of these owners swap. */
-static inline int lie_glm53_batch_stage_backing(unsigned index) {
+/* The FFN intermediates are written after DSA attention. HC1 remains live
+ * across the fused HC apply, so scores must keep their own allocation. */
+static inline int lie_glm53_batch_stage_backing(unsigned index,uint32_t context) {
 #if LIE_GLM53_BATCH_STAGE_REUSE
-    switch(index) {
-    case GB_SCORES: return GB_HC1;
-    case GB_Q_LOW: return GB_FF_GATE;
-    case GB_ATTENDED: return GB_FF_UP;
-    case GB_DSA_Q: return GB_FF_MID;
-    default: break;
+    if(context>=LIE_GLM53_BATCH_STAGE_REUSE_MIN_CONTEXT) {
+        switch(index) {
+        case GB_Q_LOW: return GB_FF_GATE;
+        case GB_ATTENDED: return GB_FF_UP;
+        case GB_DSA_Q: return GB_FF_MID;
+        default: break;
+        }
     }
+#else
+    (void)context;
 #endif
     return (int)index;
 }
-static inline void lie_glm53_batch_bind_stage_reuse(void **buffers) {
+static inline void lie_glm53_batch_bind_stage_reuse(void **buffers,uint32_t context) {
 #if LIE_GLM53_BATCH_STAGE_REUSE
-    if(buffers) {
-        buffers[GB_SCORES]=buffers[GB_HC1];
+    if(buffers && context>=LIE_GLM53_BATCH_STAGE_REUSE_MIN_CONTEXT) {
         buffers[GB_Q_LOW]=buffers[GB_FF_GATE];
         buffers[GB_ATTENDED]=buffers[GB_FF_UP];
         buffers[GB_DSA_Q]=buffers[GB_FF_MID];
     }
 #else
     (void)buffers;
+    (void)context;
 #endif
 }
 typedef struct lie_glm53_batch_plan {
