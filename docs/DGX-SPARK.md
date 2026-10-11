@@ -126,9 +126,11 @@ candidate recurrent state, convolution state, and the final output row into a
 sticky word; the full-forward composer resets each recurrent status in stream
 order before any model work. Host contracts cover reset ordering, workspace
 growth, and queue backpressure, but these CUDA paths remain uncompiled and
-unqualified on Spark. Tokenization, sampling and the direct benchmark's
-generation loop are not connected to the runtime; HTTP integration is also
-incomplete. The grouped prefill candidate still needs CUDA compilation,
+unqualified on Spark. The physical-token benchmark's generation loop now
+drives this runtime in source; its input tokenization remains external and its
+greedy argmax currently copies logits to the host for selection, so decode
+throughput includes that cost. HTTP integration is also incomplete. The
+grouped prefill candidate still needs CUDA compilation,
 numerical validation and model-scale throughput measurement. The new CUDA
 sources have not been built or run on Spark. CPU contract tests
 cover the scheduler, embedding formats, no-injection HC readout, head binding,

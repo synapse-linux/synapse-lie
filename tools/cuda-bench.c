@@ -41,6 +41,9 @@
 #ifdef LIE_MODELOPT_BENCH
 int lie_modelopt_bench_main(int argc,char **argv);
 #endif
+#ifdef LIE_ANTIREZ_Q2_BENCH
+int lie_antirez_q2_bench_main(int argc,char **argv);
+#endif
 static volatile sig_atomic_t interrupted;
 static void stop(int sig) { (void)sig; interrupted=1; }
 static uint64_t now_ns(void) {
@@ -1028,6 +1031,11 @@ static void usage(void) {
           "Input: whitespace-separated physical token IDs. CUDA text AR or collective MTP; no tokenizer or vision.\n",stdout);
 }
 int main(int argc,char **argv) {
+#ifdef LIE_ANTIREZ_Q2_BENCH
+    for(int i=1;i+1<argc;++i)if(!strcmp(argv[i],"--backend") &&
+        !strcmp(argv[i+1],"antirez-q2"))
+        return lie_antirez_q2_bench_main(argc,argv);
+#endif
 #ifdef LIE_MODELOPT_BENCH
     for(int i=1;i+1<argc;++i)if(!strcmp(argv[i],"--backend") &&
         !strcmp(argv[i+1],"modelopt"))

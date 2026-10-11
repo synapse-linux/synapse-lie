@@ -67,6 +67,10 @@ lie_status lie_cuda_qwen4exp_runtime_advance(lie_cuda_qwen4exp_runtime *,
 lie_status lie_cuda_qwen4exp_runtime_logits_copy(lie_cuda_qwen4exp_runtime *,
     void *host_logits,size_t bytes,uint32_t *vocabulary,uint32_t *output_f32,
     lie_error *);
+/* Retire a committed row without a device-to-host copy, for intermediate
+ * prefill chunks whose logits are superseded by the next chunk. */
+lie_status lie_cuda_qwen4exp_runtime_logits_discard(
+    lie_cuda_qwen4exp_runtime *,lie_error *);
 lie_status lie_cuda_qwen4exp_runtime_snapshot(
     lie_cuda_qwen4exp_runtime *,lie_cuda_qwen4exp_runtime_status *,lie_error *);
 /* Close only after the active window has reached READY/FAILED/IDLE. Externally

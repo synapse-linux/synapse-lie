@@ -85,6 +85,20 @@ lie_status lie_cuda_direct_reader_create(lie_cuda_memory *memory,uint64_t budget
 lie_direct_reader *lie_cuda_direct_reader_reader(lie_cuda_direct_reader *r) {
     return r?r->reader:NULL;
 }
+lie_status lie_cuda_direct_reader_synchronize(lie_cuda_direct_reader *r,
+    lie_error *e) {
+    if(!r)return fail(e,LIE_INVALID,"Missing CUDA direct Reader owner");
+    if(!pthread_equal(r->owner,pthread_self()))
+        return fail(e,LIE_WRONG_OWNER,"CUDA direct Reader belongs to another thread");
+    int device;lie_status s=cuda_status(cudaGetDevice(&device),e);if(s!=LIE_OK)return s;
+    if(device!=r->device)
+        return fail(e,LIE_WRONG_OWNER,"CUDA direct Reader belongs to another device");
+    lie_direct_reader_state state;
+    s=lie_direct_reader_snapshot(r->reader,&state,e);if(s!=LIE_OK)return s;
+    if(state.active_host_reads)
+        return fail(e,LIE_INVALID,"CUDA direct Reader still has an active source callback");
+    return cuda_status(cudaStreamSynchronize(r->stream),e);
+}
 lie_status lie_cuda_direct_reader_close(lie_cuda_direct_reader **out,lie_error *e) {
     if(!out)return fail(e,LIE_INVALID,"Missing CUDA Reader close handle");
     lie_cuda_direct_reader *r=*out;if(!r)return LIE_OK;

@@ -391,6 +391,15 @@ lie_status lie_cuda_qwen4exp_runtime_logits_copy(
     return LIE_OK;
 }
 
+lie_status lie_cuda_qwen4exp_runtime_logits_discard(
+    lie_cuda_qwen4exp_runtime *r,lie_error *e) {
+    lie_status s=owner(r,e);if(s!=LIE_OK)return s;
+    if(r->phase!=LIE_QWEN4EXP_RUNTIME_READY||!r->committed)
+        return fail(e,LIE_INVALID,"Qwen4Exp logits cannot be discarded before accepted completion");
+    r->phase=LIE_QWEN4EXP_RUNTIME_IDLE;r->committed=0;r->compute_done=0;
+    return LIE_OK;
+}
+
 lie_status lie_cuda_qwen4exp_runtime_snapshot(
     lie_cuda_qwen4exp_runtime *r,lie_cuda_qwen4exp_runtime_status *out,
     lie_error *e) {

@@ -16,8 +16,18 @@ callback diagnostic. Four focused CTests pass; the same four pass under
 ASan/UBSan with LeakSanitizer disabled because this host's LSan exits fatally
 under ptrace. Strict C17 syntax against a temporary CUDA declaration stub and
 `git diff --check` pass. The stub is not CUDA compilation: `nvcc` is unavailable
-here. No model inference or PP/TG benchmark has run; the direct benchmark and
-tokenizer/sampling output loop are not yet wired to this runtime.
+here. The new `synapse-lie-bench --backend antirez-q2` client is wired to this
+runtime. It loads the original Q2 GGUF, keeps dense Q8_0 tensors intact, uses
+the bounded direct Reader and SSD-backed PLE path, and reports physical-ID
+prefill, TTFT and fixed-budget greedy decode as JSONL. It preplans the known
+weight/state/graph and host-staging footprint and leaves the bounded shared
+allocator to enforce the remaining scratch/workspace headroom. Intermediate
+prefill logits are discarded without a host copy. The client, runtime and Reader
+barrier pass strict C17 syntax against a temporary CUDA declaration stub, but
+no CUDA build, model inference or PP/TG benchmark has run; the stub does not
+validate kernel compilation, numerical correctness or performance. A
+CUDA-disabled CMake configure also passes. Decode timings include logits D2H
+and CPU argmax.
 
 A C17 interval-colored workspace layout and checked CUDA owner now bind the
 decoder's planned GDN, QSA, MoE and PLE temporaries into one contiguous arena.
