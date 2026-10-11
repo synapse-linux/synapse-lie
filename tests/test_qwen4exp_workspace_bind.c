@@ -64,14 +64,17 @@ lie_status lie_cuda_qwen4exp_moe_plan(const lie_cuda_qwen4exp_moe_args *a,
 lie_status lie_cuda_qwen4exp_attention_plan(const lie_cuda_qwen4exp_attention_args *a,
     lie_cuda_qwen4exp_attention_sizes *z,lie_error *e) {
     (void)e;if(!a||!z)return LIE_INVALID;
+    uint32_t attention_rows=a->tile_rows?a->tile_rows:a->rows;
     *z=(lie_cuda_qwen4exp_attention_sizes){.q_projection_bytes=16,
         .k_projection_bytes=16,.v_projection_bytes=16,.index_q_projection_bytes=16,
         .index_k_projection_bytes=16,.prep={.projected=32,.q=16,.iq=16,.status=4},
         .index={.scores=32,.pool_status=4,.row_status=16},
         .selection={.ids=16,.counts=4,.sparse=16,.status=4},
-        .attention={.partial_o=16,.partial_m=16,.partial_l=16,.out=16,
+        .attention={.partial_o=16,.partial_m=16,.partial_l=16,
+            .out=(uint64_t)attention_rows*6144u*2u,
             .plan_status=4,.chunk_status=4,.status=4},
-        .gate={.out=32,.sums=16},.branch_output_bytes=16};return LIE_OK;
+        .gate={.input=(uint64_t)a->gate.rows*6144u*2u,.out=32,.sums=16},
+        .branch_output_bytes=16};return LIE_OK;
 }
 lie_status lie_cuda_ple_layout(const lie_cuda_ple_args *a,lie_cuda_ple_sizes *z,lie_error *e) {
     (void)e;if(!a||!z)return LIE_INVALID;memset(z,0,sizeof(*z));
@@ -131,6 +134,14 @@ static void init_descriptors(lie_cuda_qwen4exp_decoder_layer *layers,
             attention[i].attention.selection.stream=model;
             attention[i].attention.attention.stream=model;
             attention[i].attention.gate.stream=model;
+            attention[i].attention.rows=1;
+            attention[i].attention.prep.rows=ROWS;
+            attention[i].attention.index.rows=1;
+            attention[i].attention.selection.rows=1;
+            attention[i].attention.tile_rows=1;
+            attention[i].attention.tile_control=(lie_cuda_span){
+                (void *)(uintptr_t)(0x71000u+i*16u),8};
+            attention[i].attention.gate.rows=ROWS;
             attention[i].attention.gate.status=(lie_cuda_span){
                 (void *)(uintptr_t)(0x10000u+i*16u),4};
             attention[i].attention_writeback.stream=model;
@@ -194,10 +205,15 @@ int main(void) {
     attention[LAYERS-1].attention.gate.stream=wrong_stream;
     assert(lie_cuda_qwen4exp_workspace_decoder_plan(&decoder,&layout,&error)==LIE_INVALID);
     attention[LAYERS-1].attention.gate.stream=&stream_marker;
-    attention[LAYERS-1].attention.tile_rows=1;
+    lie_cuda_span saved_tile_control=attention[LAYERS-1].attention.tile_control;
+    attention[LAYERS-1].attention.tile_control=(lie_cuda_span){0};
     assert(lie_cuda_qwen4exp_workspace_decoder_plan(&decoder,&layout,&error)==LIE_INVALID);
-    attention[LAYERS-1].attention.tile_rows=0;
+    attention[LAYERS-1].attention.tile_control=saved_tile_control;
     assert(lie_cuda_qwen4exp_workspace_decoder_plan(&decoder,&layout,&error)==LIE_OK);
+    const lie_cuda_qwen4exp_workspace_entry *attention_out=NULL;
+    for(uint32_t i=0;i<layout.entry_count;++i)
+        if(layout.entries[i].request.id==6u*32u+19u)attention_out=&layout.entries[i];
+    assert(attention_out&&attention_out->request.bytes==(uint64_t)ROWS*6144u*2u);
     lie_cuda_memory memory={.stream=&stream_marker};
     lie_cuda_qwen4exp_workspace *owner=NULL;
     assert(lie_cuda_qwen4exp_workspace_create(&memory,&layout,&owner,&error)==LIE_OK);
@@ -240,6 +256,10 @@ int main(void) {
         attention[LAYERS-1].attention.index.scores.data);
     assert(attention[LAYERS-1].attention.gate.input.data==
         attention[LAYERS-1].attention.attention.out.data);
+    assert(attention[LAYERS-1].attention.gate.input.bytes==
+        (uint64_t)ROWS*6144u*2u);
+    assert(attention[LAYERS-1].attention.attention.out.bytes==
+        (uint64_t)ROWS*6144u*2u);
     assert(attention[LAYERS-1].attention_writeback.fault.data==
         attention[LAYERS-1].attention.gate.status.data &&
         attention[LAYERS-1].attention_writeback.fault.bytes==4);

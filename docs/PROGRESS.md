@@ -9474,3 +9474,22 @@ bytes and alignment. The focused C17 CPU contract test passes with strict
 warnings. This is diagnostic-only; the actual attention span defect, complete
 forward, and PP/TG measurements remain open. r4's SSH timeout and r5's full
 receipt are preserved under `evidence/qwen38-antirez-dgxspark/`.
+
+## 2026-10-11: preserve full-row output across tiled QSA attention
+
+The field-level r6 diagnostic found the precise mismatch: with a 2048-row
+prefill split into 256-row attention tiles, `attention.out` held 3,145,728
+bytes (one tile), but the following gate consumed 25,165,824 bytes (all rows).
+The workspace plan and binder now size the shared attention/gate output slot
+from `gate.input`, while each attention launch still receives only its tile
+window. The CPU workspace fixture makes every QSA layer tiled and asserts that
+the output loan spans the full gate batch, so allocating only one tile fails.
+
+The focused decoder-workspace CTest passes 1/1 in Debug and 1/1 under
+ASan/UBSan. r6 itself rebuilt and passed planning, then exited 3 on the old
+span mismatch before any trial. Collection exited 0 on retry after an initial
+SSH timeout; the supervisor confirms its child and owned process identities
+are gone, the model file stats are unchanged, and postflight was 49.9 C with
+fans at step 3/12. The archive and actual command exits are retained in
+`evidence/qwen38-antirez-dgxspark/qwen38-forward-smoke-20261011-r6/`. The fixed
+full forward and PP/TG measurements are still pending.

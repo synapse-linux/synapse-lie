@@ -176,6 +176,14 @@ fan step 3/12. The span validator now reports the failing field and byte
 geometry. The exact r5 archive and command ledger are retained in
 `evidence/qwen38-antirez-dgxspark/qwen38-forward-smoke-20261011-r5/`. Full
 forward and PP/TG results remain pending.
+
+The r6 log identifies the cause: the tiled attention buffer covered 256 rows
+(3 MiB), but the post-attention gate requires all 2048 rows (24 MiB). The
+workspace now allocates that shared output slot using the full gate-input
+extent; each attention tile writes into its own window. The focused decoder
+workspace test passes in Debug and ASan/UBSan. r6 itself predates this fix and
+is retained as a diagnostic failure, not a performance measurement. A new
+full-forward smoke is still required before measuring PP/TG.
 The generation loop drives this runtime in source, with input tokenization
 external. Greedy sampling
 no longer copies vocabulary logits to the host; decode includes the GPU reduction

@@ -176,7 +176,7 @@ static lie_status plan_attention(const lie_cuda_qwen4exp_attention_layer_args *a
         attention.selection.ids,attention.selection.counts,attention.selection.sparse,
         attention.selection.status,attention.attention.partial_o,
         attention.attention.partial_m,attention.attention.partial_l,
-        attention.attention.out,attention.attention.plan_status,
+        attention.gate.input,attention.attention.plan_status,
         attention.attention.chunk_status,attention.attention.status,
         attention.gate.out,attention.gate.sums,attention.branch_output_bytes};
     for(uint32_t i=0;i<QSA_SLOT_COUNT;++i) {
@@ -335,7 +335,7 @@ static lie_status bind_attention(const lie_cuda_qwen4exp_workspace *w,
         z.prep.projected,z.prep.q,z.prep.iq,z.prep.status,z.index.scores,
         z.index.pool_status,z.index.row_status,z.selection.ids,z.selection.counts,
         z.selection.sparse,z.selection.status,z.attention.partial_o,
-        z.attention.partial_m,z.attention.partial_l,z.attention.out,
+        z.attention.partial_m,z.attention.partial_l,z.gate.input,
         z.attention.plan_status,z.attention.chunk_status,z.attention.status,
         z.gate.out,z.gate.sums,z.branch_output_bytes};
     for(uint32_t i=0;i<QSA_SLOT_COUNT;++i) {
