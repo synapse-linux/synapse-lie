@@ -8,6 +8,16 @@ static lie_status fail(lie_error *e,lie_status status,const char *message) {
     if(e)snprintf(e->message,sizeof(e->message),"%s",message);
     return status;
 }
+static int span(const void *pointer,size_t bytes,size_t alignment) {
+    uintptr_t at=(uintptr_t)pointer;
+    return at&&!(at%alignment)&&bytes<=UINTPTR_MAX-at;
+}
+static int overlap(const void *a,size_t an,const void *b,size_t bn) {
+    uintptr_t x=(uintptr_t)a,y=(uintptr_t)b;
+    if(!an||!bn)return 0;
+    if(!x||!y||an>UINTPTR_MAX-x||bn>UINTPTR_MAX-y)return 1;
+    return x<y+bn&&y<x+an;
+}
 static lie_status io_status(lie_io_status status,lie_error *e) {
     switch(status) {
     case LIE_IO_OK:return LIE_OK;
@@ -37,13 +47,20 @@ static lie_status gather_run(const lie_io_task *task,void *arguments,size_t byte
         r->output_bytes,r->scratch,r->scratch_bytes,batch,r->stats,e);
 }
 
-lie_status lie_qwen4exp_ple_table_gather_submit(lie_io *queue,
+lie_status lie_qwen4exp_ple_table_gather_try_submit(lie_io *queue,
     const lie_qwen4exp_ple_table_gather_request *request,
-    lie_qwen4exp_ple_table_ticket *ticket,
+    lie_qwen4exp_ple_table_ticket *ticket,uint32_t *would_block,
     lie_error *e) {
     if(!queue||!request||!ticket||!request->table||!request->row_ids||
        !request->output||!request->scratch||!request->count)
         return fail(e,LIE_INVALID,"Invalid Qwen4Exp PLE asynchronous gather request");
+    if(would_block) {
+        if(!span(would_block,sizeof(*would_block),_Alignof(uint32_t))||
+           overlap(would_block,sizeof(*would_block),request,sizeof(*request))||
+           overlap(would_block,sizeof(*would_block),ticket,sizeof(*ticket)))
+            return fail(e,LIE_INVALID,"Invalid or aliased Qwen4Exp PLE backpressure output");
+        *would_block=0;
+    }
     size_t output_bytes=0,scratch_bytes=0;
     lie_status s=lie_qwen4exp_ple_table_gather_layout(request->table,
         request->count,&output_bytes,&scratch_bytes,e);
@@ -53,12 +70,19 @@ lie_status lie_qwen4exp_ple_table_gather_submit(lie_io *queue,
     s=lie_qwen4exp_ple_table_async_retain(request->table,e);if(s!=LIE_OK)return s;
     lie_io_ticket io_ticket={0};
     lie_io_status queued=lie_io_submit(queue,gather_run,request,sizeof(*request),&io_ticket);
+    if(queued==LIE_IO_WOULD_BLOCK&&would_block)*would_block=1;
     s=io_status(queued,e);
     if(s!=LIE_OK) {
         lie_qwen4exp_ple_table_async_release(request->table);return s;
     }
     *ticket=(lie_qwen4exp_ple_table_ticket){.table=request->table,.io=io_ticket};
     return LIE_OK;
+}
+
+lie_status lie_qwen4exp_ple_table_gather_submit(lie_io *queue,
+    const lie_qwen4exp_ple_table_gather_request *request,
+    lie_qwen4exp_ple_table_ticket *ticket,lie_error *e) {
+    return lie_qwen4exp_ple_table_gather_try_submit(queue,request,ticket,NULL,e);
 }
 
 lie_status lie_qwen4exp_ple_table_gather_release(lie_io *queue,

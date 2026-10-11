@@ -1,0 +1,80 @@
+/* SPDX-License-Identifier: MIT */
+#ifndef LIE_CUDA_QWEN4EXP_RUNTIME_H
+#define LIE_CUDA_QWEN4EXP_RUNTIME_H
+#include "lie/cuda_qwen4exp_bind.h"
+#include "lie/cuda_qwen4exp_graph_storage.h"
+#include "lie/cuda_qwen4exp_ple_stage.h"
+#include "lie/cuda_qwen4exp_state.h"
+#include "lie/cuda_qwen4exp_weights.h"
+#include "lie/io.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+#define LIE_CUDA_QWEN4EXP_RUNTIME_ABI 1u
+typedef struct lie_cuda_qwen4exp_runtime lie_cuda_qwen4exp_runtime;
+typedef struct {
+    uint32_t abi_version,struct_bytes;
+    uint32_t context_capacity,max_rows,kv_bits,qsa_tile_rows;
+    uint32_t output_f32,reserve_positions,reserved[2];
+    uint64_t state_device_budget_bytes,state_pinned_budget_bytes;
+    uint64_t graph_device_budget_bytes,graph_pinned_budget_bytes;
+    uint64_t workspace_device_budget_bytes,host_scratch_budget_bytes;
+    uint64_t metadata_budget_bytes;
+    lie_cuda_gdn_launch gdn_launch;
+} lie_cuda_qwen4exp_runtime_options;
+typedef enum {
+    LIE_QWEN4EXP_RUNTIME_IDLE,
+    LIE_QWEN4EXP_RUNTIME_PLE_ADMISSION,
+    LIE_QWEN4EXP_RUNTIME_PLE_IO,
+    LIE_QWEN4EXP_RUNTIME_FORWARD,
+    LIE_QWEN4EXP_RUNTIME_READY,
+    LIE_QWEN4EXP_RUNTIME_FAILED
+} lie_cuda_qwen4exp_runtime_phase;
+typedef struct {
+    lie_cuda_qwen4exp_runtime_phase phase;
+    lie_cuda_qwen_state_status state;
+    uint32_t committed,vocabulary,output_f32,reserved;
+    uint64_t generation,workspace_bytes,ple_scratch_bytes;
+    lie_status last_error;
+} lie_cuda_qwen4exp_runtime_status;
+
+/* C17 forward/session owner shared by direct benchmark, server and other
+ * clients. It borrows the validated GGUF model, loaded original-format weights,
+ * PLE table, I/O queue and shared CUDA allocator; it owns dynamic hybrid state,
+ * graph descriptors/storage and a reusable interval-colored decoder arena.
+ * Tokens are physical IDs supplied by the caller. No tokenizer, model payload
+ * conversion, worker, queue or HTTP dependency is created here. */
+lie_status lie_cuda_qwen4exp_runtime_create(
+    const lie_qwen4exp_gguf *,lie_cuda_qwen4exp_weights *,
+    lie_qwen4exp_ple_table *,lie_io *,lie_cuda_memory *,
+    const lie_cuda_qwen4exp_runtime_options *,
+    lie_cuda_qwen4exp_runtime **,lie_error *);
+/* A failed create may leave a nonnull partial runtime handle when checked
+ * device allocations or queue pins still need retirement; close that handle
+ * on the same owner thread before releasing borrowed parents. */
+/* Begins one prefill/decode window and admits the whole KV extent before state
+ * begin. The active window proceeds asynchronously through bounded SSD PLE
+ * gather, same-stream upload, full 48-layer forward and accepted-state commit.
+ * `advance` is nonblocking; ready becomes true only after state commit. */
+lie_status lie_cuda_qwen4exp_runtime_begin(lie_cuda_qwen4exp_runtime *,
+    const int32_t *physical_token_ids,uint32_t rows,lie_error *);
+lie_status lie_cuda_qwen4exp_runtime_advance(lie_cuda_qwen4exp_runtime *,
+    uint32_t *ready,lie_error *);
+/* Copies only the committed final-logit row to caller host memory. `bytes`
+ * must cover vocabulary F32 or BF16 values as reported by output_f32. Reading
+ * consumes READY and returns the runtime to IDLE for the next physical IDs. */
+lie_status lie_cuda_qwen4exp_runtime_logits_copy(lie_cuda_qwen4exp_runtime *,
+    void *host_logits,size_t bytes,uint32_t *vocabulary,uint32_t *output_f32,
+    lie_error *);
+lie_status lie_cuda_qwen4exp_runtime_snapshot(
+    lie_cuda_qwen4exp_runtime *,lie_cuda_qwen4exp_runtime_status *,lie_error *);
+/* Close only after the active window has reached READY/FAILED/IDLE. Externally
+ * borrowed model, weights, table, queue and memory must outlive this owner. */
+lie_status lie_cuda_qwen4exp_runtime_close(
+    lie_cuda_qwen4exp_runtime **,lie_error *);
+
+#ifdef __cplusplus
+}
+#endif
+#endif

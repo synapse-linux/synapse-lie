@@ -117,15 +117,20 @@ accumulates faults into the gate/up sticky word instead of clearing it. The
 state-bound submit binds/enqueues
 and seals that result, or seals failed bind/enqueue attempts as cancelled work.
 Its nonblocking poll discards failed windows and drives accepted state/cache
-commit through completion. The recurrent GDN wrapper now ORs nonfinite
+commit through completion. A C17 runtime owner now ties together dynamic state,
+the graph-storage and workspace owners, asynchronous PLE gather, complete
+forward and state commit; only a committed final-logit row can be copied to the
+caller. It retries only when the bounded PLE queue reports explicit
+backpressure and preserves SSD callback errors. The recurrent GDN wrapper now ORs nonfinite
 candidate recurrent state, convolution state, and the final output row into a
 sticky word; the full-forward composer resets each recurrent status in stream
-order before any model work. Host contracts cover reset ordering, but this
-CUDA status kernel remains uncompiled/unqualified on Spark. Output publication,
-sampling, session/runtime and HTTP connection remain incomplete. The grouped
-prefill candidate still needs CUDA compilation, numerical validation and
-model-scale throughput measurement. The new CUDA sources have not been built
-or run on Spark. CPU contract tests
+order before any model work. Host contracts cover reset ordering, workspace
+growth, and queue backpressure, but these CUDA paths remain uncompiled and
+unqualified on Spark. Tokenization, sampling and the direct benchmark's
+generation loop are not connected to the runtime; HTTP integration is also
+incomplete. The grouped prefill candidate still needs CUDA compilation,
+numerical validation and model-scale throughput measurement. The new CUDA
+sources have not been built or run on Spark. CPU contract tests
 cover the scheduler, embedding formats, no-injection HC readout, head binding,
 forward submission order and four-row Q2 launch geometry; they establish no
 CUDA numerical parity. The PLE

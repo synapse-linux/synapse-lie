@@ -9,6 +9,7 @@ static lie_io_run saved_run;
 static unsigned char saved_arguments[sizeof(lie_qwen4exp_ple_table_gather_request)];
 static size_t saved_argument_bytes;
 static lie_io_status queue_status=LIE_IO_OK;
+static lie_status retain_status=LIE_OK;
 static uint32_t submits,gathers,expected_count=7;
 static lie_status gather_status=LIE_OK;
 static uint32_t table_refs,table_releases,io_releases;
@@ -46,7 +47,7 @@ lie_io_status lie_io_submit(lie_io *queue,lie_io_run run,const void *arguments,
     return queue_status;
 }
 lie_status lie_qwen4exp_ple_table_async_retain(lie_qwen4exp_ple_table *table,
-    lie_error *e) {(void)e;assert(table);++table_refs;return LIE_OK;}
+    lie_error *e) {(void)e;assert(table);if(retain_status==LIE_OK)++table_refs;return retain_status;}
 void lie_qwen4exp_ple_table_async_release(lie_qwen4exp_ple_table *table) {
     assert(table&&table_refs);--table_refs;++table_releases;
 }
@@ -84,12 +85,19 @@ int main(void) {
     request.output_bytes++;
 
     queue_status=LIE_IO_WOULD_BLOCK;
-    assert(lie_qwen4exp_ple_table_gather_submit((lie_io *)&queue_marker,&request,
-        &ticket,&error)==LIE_RESOURCE_LIMIT);
+    uint32_t would_block=0;
+    assert(lie_qwen4exp_ple_table_gather_try_submit((lie_io *)&queue_marker,
+        &request,&ticket,&would_block,&error)==LIE_RESOURCE_LIMIT);
+    assert(would_block==1);
     assert(submits==1&&ticket.io.generation==unchanged.io.generation&&
         ticket.io.slot==unchanged.io.slot&&table_refs==0&&table_releases==1);
 
-    queue_status=LIE_IO_OK;
+    queue_status=LIE_IO_OK;retain_status=LIE_RESOURCE_LIMIT;would_block=1;
+    assert(lie_qwen4exp_ple_table_gather_try_submit((lie_io *)&queue_marker,
+        &request,&ticket,&would_block,&error)==LIE_RESOURCE_LIMIT);
+    assert(would_block==0&&submits==1&&table_refs==0);
+    retain_status=LIE_OK;
+
     assert(lie_qwen4exp_ple_table_gather_submit((lie_io *)&queue_marker,&request,
         &ticket,&error)==LIE_OK);
     assert(submits==2&&saved_run&&saved_argument_bytes==sizeof(request)&&table_refs==1);

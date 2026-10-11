@@ -18,6 +18,7 @@ static struct lie_qwen4exp_ple_table table;
 static struct lie_io queue;
 static const uint32_t expected[]={3,104,208,315,3,104,217,324,27,128,218,325};
 static lie_status gather_result=LIE_OK;
+static uint32_t gather_would_block;
 static unsigned gather_calls;
 static lie_qwen4exp_ple_table_gather_request observed;
 
@@ -42,10 +43,11 @@ lie_status lie_qwen4exp_ngram_options(const lie_qwen4exp_gguf *m,
 const lie_qwen4exp_config *lie_qwen4exp_gguf_config(const lie_qwen4exp_gguf *m) {
     return m==&model?&m->config:NULL;
 }
-lie_status lie_qwen4exp_ple_table_gather_submit(lie_io *q,
+lie_status lie_qwen4exp_ple_table_gather_try_submit(lie_io *q,
     const lie_qwen4exp_ple_table_gather_request *r,
-    lie_qwen4exp_ple_table_ticket *t,lie_error *e) {
+    lie_qwen4exp_ple_table_ticket *t,uint32_t *would_block,lie_error *e) {
     (void)e;
+    if(would_block)*would_block=gather_would_block;
     ++gather_calls;
     if(q!=&queue||!r||!t)return LIE_INVALID;
     observed=*r;
@@ -94,6 +96,22 @@ int main(void) {
     assert(compute.ple_words_host.data==output&&
         compute.ple_words_host.bytes==sizeof(output));
 
+    lie_cuda_qwen4exp_compute_args prebound={
+        .abi_version=LIE_CUDA_QWEN4EXP_COMPUTE_ABI,
+        .struct_bytes=sizeof(prebound),.model=&model,
+        .ple_words_host={output,sizeof(output)}};
+    prebound.decoder.rows=3;
+    assert(lie_cuda_qwen4exp_compute_bind_ple_stage(&prebound,&state,active,
+        &submitted,&result,&error)==LIE_OK);
+    assert(prebound.ple_words_host.data==output&&
+        prebound.ple_words_host.bytes==sizeof(output));
+    lie_cuda_qwen4exp_compute_args mismatched=prebound;
+    unsigned char other_output[sizeof(output)]={0};
+    mismatched.ple_words_host.data=other_output;
+    assert(lie_cuda_qwen4exp_compute_bind_ple_stage(&mismatched,&state,active,
+        &submitted,&result,&error)==LIE_INVALID);
+    assert(mismatched.ple_words_host.data==other_output);
+
     lie_cuda_qwen4exp_compute_args unbound={
         .abi_version=LIE_CUDA_QWEN4EXP_COMPUTE_ABI,
         .struct_bytes=sizeof(unbound),.model=&model};
@@ -123,18 +141,25 @@ int main(void) {
     assert(gather_calls==2&&untouched.row_count==0xFADEu&&
         !memcmp(ids,expected,sizeof(expected)));
 
+    gather_result=LIE_RESOURCE_LIMIT;gather_would_block=1;
+    uint32_t blocked=0;
+    assert(lie_cuda_qwen4exp_ple_stage_try_submit(&model,&state,active,&table,
+        &queue,ids,12,output,sizeof(output),scratch,sizeof(scratch),NULL,&stats,
+        &untouched,&blocked,&error)==LIE_RESOURCE_LIMIT);
+    assert(blocked==1&&gather_calls==3);
+
     assert(lie_cuda_qwen4exp_ple_stage_submit(&model,&state,active,&table,
         &queue,ids,12,output,sizeof(output)-1,scratch,sizeof(scratch),NULL,&stats,
         &untouched,&error)==LIE_BUFFER_SMALL);
-    assert(gather_calls==2&&untouched.row_count==0xFADEu);
+    assert(gather_calls==3&&untouched.row_count==0xFADEu);
 
-    gather_result=LIE_OK;
+    gather_result=LIE_OK;gather_would_block=0;
     memset(ids,0xA5,sizeof(ids));
     assert(lie_cuda_qwen4exp_ple_stage_submit(&model,&state,
         (lie_cuda_qwen_state_ticket){&state,40},&table,&queue,ids,12,output,
         sizeof(output),scratch,sizeof(scratch),NULL,&stats,&untouched,&error)==
         LIE_INVALID);
-    assert(gather_calls==2&&untouched.row_count==0xFADEu&&
+    assert(gather_calls==3&&untouched.row_count==0xFADEu&&
         ((unsigned char *)ids)[0]==0xA5);
     return 0;
 }

@@ -196,6 +196,7 @@ int main(void) {
     assert(lie_cuda_qwen4exp_workspace_layout_make(capacity_requests,
         layout.entry_count,&capacity_layout,&error)==LIE_OK);
     assert(lie_cuda_qwen4exp_workspace_create(&memory,&capacity_layout,&owner,&error)==LIE_OK);
+    assert(lie_cuda_qwen4exp_workspace_require_layout(owner,&layout,&error)==LIE_OK);
     assert(lie_cuda_qwen4exp_workspace_decoder_bind(&decoder,&ple,owner,&error)==LIE_OK);
     assert(ple.ple.buffers[LIE_PLE_WORDS].bytes>
         (uint64_t)ROWS*64u*160u*2u);
@@ -214,7 +215,8 @@ int main(void) {
     assert(lie_cuda_qwen4exp_workspace_layout_make(capacity_requests,
         layout.entry_count,&undersized_layout,&error)==LIE_OK);
     assert(lie_cuda_qwen4exp_workspace_create(&memory,&undersized_layout,&owner,&error)==LIE_OK);
-    assert(lie_cuda_qwen4exp_workspace_decoder_bind(&decoder,&ple,owner,&error)==LIE_INVALID);
+    assert(lie_cuda_qwen4exp_workspace_require_layout(owner,&layout,&error)==LIE_BUFFER_SMALL);
+    assert(lie_cuda_qwen4exp_workspace_decoder_bind(&decoder,&ple,owner,&error)==LIE_BUFFER_SMALL);
     assert(!recurrent[0].attention_readout.normed.data);
     assert(!ple.ple.buffers[LIE_PLE_WORDS].data);
     assert(lie_cuda_qwen4exp_workspace_close(&owner,&error)==LIE_OK);

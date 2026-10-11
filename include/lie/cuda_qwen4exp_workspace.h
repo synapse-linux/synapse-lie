@@ -53,7 +53,8 @@ lie_status lie_cuda_qwen4exp_workspace_stream(
 lie_status lie_cuda_qwen4exp_workspace_view(
     const lie_cuda_qwen4exp_workspace *,uint32_t,lie_cuda_span *,lie_error *);
 /* Accepts a capacity superset by stable request ID: each owner span must have
- * enough bytes/alignment and an interval enclosing the forward request. */
+ * enough bytes/alignment and an interval enclosing the forward request.
+ * Returns BUFFER_SMALL when a valid workspace needs replacement. */
 lie_status lie_cuda_qwen4exp_workspace_require_layout(
     const lie_cuda_qwen4exp_workspace *,const lie_cuda_qwen4exp_workspace_layout *,lie_error *);
 lie_status lie_cuda_qwen4exp_workspace_close(

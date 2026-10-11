@@ -4,6 +4,21 @@
 
 ## DGX Spark Antirez Qwen3.8 path — October 11, 2026
 
+The new C17 runtime owner now connects the imported graph to LIE's shared
+dynamic hybrid state, shared CUDA allocator, interval-colored workspace, and
+bounded SSD PLE queue. It admits KV capacity before a window, retries only
+explicit PLE queue backpressure, submits the complete forward, drives accepted
+state/cache commit nonblockingly, and exposes committed final logits to a
+caller. Workspace capacity misses now report `BUFFER_SMALL`, allowing safe
+replacement between completed windows. The async gather API distinguishes a
+full queue from terminal resource errors, and failed SSD reads retain their
+callback diagnostic. Four focused CTests pass; the same four pass under
+ASan/UBSan with LeakSanitizer disabled because this host's LSan exits fatally
+under ptrace. Strict C17 syntax against a temporary CUDA declaration stub and
+`git diff --check` pass. The stub is not CUDA compilation: `nvcc` is unavailable
+here. No model inference or PP/TG benchmark has run; the direct benchmark and
+tokenizer/sampling output loop are not yet wired to this runtime.
+
 A C17 interval-colored workspace layout and checked CUDA owner now bind the
 decoder's planned GDN, QSA, MoE and PLE temporaries into one contiguous arena.
 Same-stream serial layer families share their slots; KV/index caches, recurrent

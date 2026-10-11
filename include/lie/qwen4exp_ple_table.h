@@ -68,6 +68,12 @@ typedef struct {
 lie_status lie_qwen4exp_ple_table_gather_submit(lie_io *,
     const lie_qwen4exp_ple_table_gather_request *,
     lie_qwen4exp_ple_table_ticket *,lie_error *);
+/* As above, with explicit queue-capacity backpressure. `would_block` is always
+ * initialized to zero and set only when queue admission returned WOULD_BLOCK;
+ * resource, ownership and table errors remain terminal. */
+lie_status lie_qwen4exp_ple_table_gather_try_submit(lie_io *,
+    const lie_qwen4exp_ple_table_gather_request *,
+    lie_qwen4exp_ple_table_ticket *,uint32_t *would_block,lie_error *);
 /* Call after take_ticket and after any H2D transfer has retired. This releases
  * both the LIE I/O result slot and the asynchronous table-owner loan. */
 lie_status lie_qwen4exp_ple_table_gather_release(lie_io *,

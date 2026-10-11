@@ -33,6 +33,15 @@ lie_status lie_cuda_qwen4exp_ple_stage_submit(
     void *pinned_output,size_t output_bytes,void *scratch,size_t scratch_bytes,
     const lie_io_batch *row_read_io,lie_row_read_stats *,
     lie_cuda_qwen4exp_ple_stage_ticket *,lie_error *);
+/* Same transaction, exposing exact bounded-queue backpressure separately
+ * from terminal RESOURCE_LIMIT conditions. */
+lie_status lie_cuda_qwen4exp_ple_stage_try_submit(
+    const lie_qwen4exp_gguf *,lie_cuda_qwen_state *,
+    lie_cuda_qwen_state_ticket,lie_qwen4exp_ple_table *,lie_io *,
+    uint32_t *row_ids,size_t row_id_capacity,
+    void *pinned_output,size_t output_bytes,void *scratch,size_t scratch_bytes,
+    const lie_io_batch *row_read_io,lie_row_read_stats *,
+    lie_cuda_qwen4exp_ple_stage_ticket *,uint32_t *would_block,lie_error *);
 
 /* After take_ticket reports a successful result, bind its gathered pinned
  * output to the full forward descriptor. This verifies the I/O ticket,

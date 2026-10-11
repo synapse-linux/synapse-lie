@@ -201,7 +201,7 @@ lie_status lie_cuda_qwen4exp_workspace_require_layout(
            a->offset%b->request.alignment||
            a->request.first_use>b->request.first_use||
            a->request.last_use<b->request.last_use)
-            return fail(e,LIE_INVALID,"Qwen4Exp workspace capacity does not cover a forward request");
+            return fail(e,LIE_BUFFER_SMALL,"Qwen4Exp workspace capacity does not cover a forward request");
     }
     return LIE_OK;
 }

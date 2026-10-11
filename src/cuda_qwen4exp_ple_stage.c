@@ -26,19 +26,30 @@ static int mul_size(size_t a,size_t b,size_t *out) {
     *out=a*b;return 1;
 }
 
-lie_status lie_cuda_qwen4exp_ple_stage_submit(
+lie_status lie_cuda_qwen4exp_ple_stage_try_submit(
     const lie_qwen4exp_gguf *model,lie_cuda_qwen_state *state,
     lie_cuda_qwen_state_ticket state_ticket,lie_qwen4exp_ple_table *table,
     lie_io *queue,uint32_t *row_ids,size_t row_id_capacity,
     void *pinned_output,size_t output_bytes,void *scratch,size_t scratch_bytes,
     const lie_io_batch *row_read_io,lie_row_read_stats *stats,
-    lie_cuda_qwen4exp_ple_stage_ticket *ticket,lie_error *e) {
+    lie_cuda_qwen4exp_ple_stage_ticket *ticket,uint32_t *would_block,
+    lie_error *e) {
     if(!model||!state||!table||!queue||!row_ids||!pinned_output||!scratch||
        !ticket||state_ticket.owner!=state||!state_ticket.generation)
         return invalid(e,"Invalid active Qwen4Exp PLE stage request");
     size_t row_id_capacity_bytes=0;
     if(!mul_size(row_id_capacity,sizeof(*row_ids),&row_id_capacity_bytes))
         return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp PLE stage row ID capacity overflows host size");
+    if(would_block) {
+        if(!span(would_block,sizeof(*would_block),_Alignof(uint32_t))||
+           overlap(would_block,sizeof(*would_block),row_ids,row_id_capacity_bytes)||
+           overlap(would_block,sizeof(*would_block),pinned_output,output_bytes)||
+           overlap(would_block,sizeof(*would_block),scratch,scratch_bytes)||
+           overlap(would_block,sizeof(*would_block),ticket,sizeof(*ticket))||
+           (stats&&overlap(would_block,sizeof(*would_block),stats,sizeof(*stats))))
+            return invalid(e,"Invalid or aliased Qwen4Exp PLE backpressure output");
+        *would_block=0;
+    }
     if(!span(row_ids,row_id_capacity_bytes,_Alignof(uint32_t))||
        !span(ticket,sizeof(*ticket),_Alignof(lie_cuda_qwen4exp_ple_stage_ticket))||
        overlap(row_ids,row_id_capacity_bytes,pinned_output,output_bytes)||
@@ -83,12 +94,25 @@ lie_status lie_cuda_qwen4exp_ple_stage_submit(
         .output_bytes=output_bytes,.scratch=scratch,
         .scratch_bytes=scratch_bytes,.row_read_io=row_read_io,.stats=stats};
     lie_qwen4exp_ple_table_ticket gather={0};
-    s=lie_qwen4exp_ple_table_gather_submit(queue,&request,&gather,e);
+    s=lie_qwen4exp_ple_table_gather_try_submit(queue,&request,&gather,
+        would_block,e);
     if(s!=LIE_OK)return s;
 
     *ticket=(lie_cuda_qwen4exp_ple_stage_ticket){
         .model=model,.state=state_ticket,.gather=gather,.row_count=rows};
     return LIE_OK;
+}
+
+lie_status lie_cuda_qwen4exp_ple_stage_submit(
+    const lie_qwen4exp_gguf *model,lie_cuda_qwen_state *state,
+    lie_cuda_qwen_state_ticket state_ticket,lie_qwen4exp_ple_table *table,
+    lie_io *queue,uint32_t *row_ids,size_t row_id_capacity,
+    void *pinned_output,size_t output_bytes,void *scratch,size_t scratch_bytes,
+    const lie_io_batch *row_read_io,lie_row_read_stats *stats,
+    lie_cuda_qwen4exp_ple_stage_ticket *ticket,lie_error *e) {
+    return lie_cuda_qwen4exp_ple_stage_try_submit(model,state,state_ticket,
+        table,queue,row_ids,row_id_capacity,pinned_output,output_bytes,scratch,
+        scratch_bytes,row_read_io,stats,ticket,NULL,e);
 }
 
 lie_status lie_cuda_qwen4exp_compute_bind_ple_stage(
@@ -143,9 +167,13 @@ lie_status lie_cuda_qwen4exp_compute_bind_ple_stage(
     if(!span(request->output,(size_t)required,2u)||
        overlap(compute,sizeof(*compute),request->output,(size_t)required))
         return invalid(e,"Qwen4Exp PLE output is invalid or aliases the compute descriptor");
-    if(compute->ple_words_host.data||compute->ple_words_host.bytes)
-        return invalid(e,"Qwen4Exp compute already has PLE host rows bound");
-
+    if(compute->ple_words_host.data||compute->ple_words_host.bytes) {
+        if(compute->ple_words_host.data!=request->output||
+           compute->ple_words_host.bytes<required||
+           compute->ple_words_host.bytes<request->output_bytes)
+            return invalid(e,"Qwen4Exp compute PLE host rows differ from the completed gather");
+        return LIE_OK;
+    }
     compute->ple_words_host=(lie_cuda_span){request->output,request->output_bytes};
     return LIE_OK;
 }

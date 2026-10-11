@@ -196,14 +196,16 @@ stage, which plans physical IDs and submits the bounded SSD gather. Its result
 binder checks the active state generation before connecting staged rows to the
 forward descriptor. The workspace arena reserves the device WORDS plane through
 PLE consumption. A transactional binder maps original typed GGUF views into all
-48 HC/GDN/QSA/MoE descriptors plus PLE Q8_0 key/value and BF16
-convolution weights before submission. The forward queues an OR of the existing
-embedding, PLE and per-layer MoE/QSA status words into one completion word;
-recurrent GDN still lacks a numerical-fault word. Model startup now classifies
-TensorFold cscale and binds derived F32 gamma values for HC, QSA and PLE while
-retaining raw GGUF weights. CUDA compilation and numerical parity remain
-unverified; QSA/PLE workspaces, state commit, sampling, session/runtime and HTTP
-remain open. `make spark`
+48 HC/GDN/QSA/MoE descriptors plus PLE Q8_0 key/value and BF16 convolution
+weights before submission. The forward queues an OR of embedding, PLE,
+recurrent GDN, MoE and QSA gate status words into one completion word. Model
+startup classifies TensorFold cscale and binds derived F32 gamma values for HC,
+QSA and PLE while retaining raw GGUF weights. A C17 runtime now owns active
+hybrid-state windows, cache admission/commit, graph storage, reusable workspace
+and asynchronous SSD PLE gathering, and exposes committed final logits to its
+caller. It is not yet wired to the direct benchmark's tokenizer and sampling
+loop. CUDA compilation, numerical parity, model inference and performance
+remain unverified; HTTP integration also remains open. `make spark`
 compiles targets only; it does not run a model or build the HTTP server.
 
 ## Run
