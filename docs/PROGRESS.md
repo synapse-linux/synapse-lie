@@ -78,6 +78,15 @@ C17 normal and ASan/UBSan builds, including F32 routers and F16 shared weights.
 The Spark smoke still needs to be rebuilt and rerun against this correction;
 no complete forward or performance result is established yet.
 
+The next startup reached forward workspace binding and exposed an ownership
+bug: the PLE workspace planner treated `NK/NQ/NC/CW`, already-bound model
+weights, as scratch slots and replaced their spans with arena storage. The
+planner and binder now skip those four weight slots; a focused fixture asserts
+all four spans survive arena binding. Strict C17, ASan/UBSan and the focused
+CTest pass (1/1). This is host contract coverage only; the Spark rebuild and
+startup smoke must confirm the full forward can proceed. No model inference or
+performance result is established.
+
 The small-row HC fusion from the reference engine is now adapted to Antirez's
 original dense encodings. For rows<=16 with Q8_0 down/up and optional F16
 injection, norm/down writes the same BF16 normalized row and F32 logits, then

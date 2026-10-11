@@ -53,6 +53,10 @@ static uint32_t family_lifetime(uint32_t family) {
     return 3u;
 }
 static int empty(lie_cuda_span s) { return !s.data&&!s.bytes; }
+static int ple_weight_slot(uint32_t index) {
+    return index==LIE_PLE_NK||index==LIE_PLE_NQ||
+           index==LIE_PLE_NC||index==LIE_PLE_CW;
+}
 static int same_streams(const void *expected,const void *const *streams,uint32_t count) {
     if(!expected)return 0;
     for(uint32_t i=0;i<count;++i)if(streams[i]!=expected)return 0;
@@ -234,6 +238,7 @@ lie_status lie_cuda_qwen4exp_workspace_decoder_plan(
         LIE_PLE_VALUES,LIE_PLE_NK,LIE_PLE_NQ,LIE_PLE_NC,LIE_PLE_CW,
         LIE_PLE_GATED,LIE_PLE_NROW,LIE_PLE_PSS};
     for(uint32_t i=0;i<PLE_SLOT_COUNT;++i) {
+        if(ple_weight_slot(ple_index[i]))continue;
         s=add_max(requests,&count,FAMILY_PLE,i,ple.bytes[ple_index[i]],e);
         if(s!=LIE_OK)return s;
     }
@@ -373,6 +378,7 @@ static lie_status bind_ple(const lie_qwen4exp_gguf *model,
         LIE_PLE_VALUES,LIE_PLE_NK,LIE_PLE_NQ,LIE_PLE_NC,LIE_PLE_CW,
         LIE_PLE_GATED,LIE_PLE_NROW,LIE_PLE_PSS};
     for(uint32_t i=0;i<PLE_SLOT_COUNT;++i) {
+        if(ple_weight_slot(indices[i]))continue;
         s=span_for(w,FAMILY_PLE,i,z.bytes[indices[i]],&a->ple.buffers[indices[i]],e);
         if(s!=LIE_OK)return s;
     }

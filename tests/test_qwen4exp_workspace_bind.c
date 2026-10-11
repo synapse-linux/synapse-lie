@@ -120,6 +120,10 @@ static void init_descriptors(lie_cuda_qwen4exp_decoder_layer *layers,
     ple->struct_bytes=sizeof(*ple);ple->ple.rows=ROWS;ple->ple.stream=model;
     ple->ple.buffers[LIE_PLE_H]=(lie_cuda_span){(void *)(uintptr_t)0x2000,64};
     ple->ple.buffers[LIE_PLE_OUT]=ple->ple.buffers[LIE_PLE_H];
+    ple->ple.buffers[LIE_PLE_NK]=(lie_cuda_span){(void *)(uintptr_t)0x3000,16};
+    ple->ple.buffers[LIE_PLE_NQ]=(lie_cuda_span){(void *)(uintptr_t)0x4000,16};
+    ple->ple.buffers[LIE_PLE_NC]=(lie_cuda_span){(void *)(uintptr_t)0x5000,16};
+    ple->ple.buffers[LIE_PLE_CW]=(lie_cuda_span){(void *)(uintptr_t)0x6000,32};
 }
 
 int main(void) {
@@ -166,6 +170,10 @@ int main(void) {
         recurrent[1].attention_readout.normed.data);
     assert(ple.ple.buffers[LIE_PLE_PSS].data&&ple.ple.buffers[LIE_PLE_PSS].bytes==12);
     assert(ple.ple.buffers[LIE_PLE_PSS].data!=ple.ple.buffers[LIE_PLE_H].data);
+    assert(ple.ple.buffers[LIE_PLE_NK].data==(void *)(uintptr_t)0x3000);
+    assert(ple.ple.buffers[LIE_PLE_NQ].data==(void *)(uintptr_t)0x4000);
+    assert(ple.ple.buffers[LIE_PLE_NC].data==(void *)(uintptr_t)0x5000);
+    assert(ple.ple.buffers[LIE_PLE_CW].data==(void *)(uintptr_t)0x6000);
     assert(attention[LAYERS-1].attention.q_projection.data==
         attention[LAYERS-2].attention.q_projection.data);
     assert(recurrent[0].ffn.moe.x.data==recurrent[0].ffn.readout.mixed.data);
