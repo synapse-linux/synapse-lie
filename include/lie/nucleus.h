@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 #ifndef LIE_NUCLEUS_H
 #define LIE_NUCLEUS_H
+#include "lie/executor.h"
 #include "lie/sampling.h"
 #ifdef __cplusplus
 extern "C" {

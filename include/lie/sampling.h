@@ -37,6 +37,13 @@ typedef struct {
   size_t min_keep;
   float repeat_penalty, frequency_penalty, presence_penalty;
 } lie_sampling_options;
+/* Seeded model-generation sampling config retained by the GPU, nucleus and
+ * generation APIs. Dense caller-owned sampling uses lie_sampling_options. */
+typedef struct {
+  uint64_t seed;
+  double temperature, top_p;
+  uint32_t top_k;
+} lie_sampling;
 typedef struct {
   const float *logits;
   size_t count;
@@ -79,6 +86,9 @@ lie_sampling_status lie_sampling_build(const lie_sampling_row *,
  * Singleton distributions consume no draw. Invalid input never advances RNG. */
 uint64_t lie_sampling_next_random(uint64_t *);
 double lie_sampling_uniform(uint64_t *);
+/* Stateless TensorFold sampling key for replicated rows: identical
+ * (seed, position, token) inputs always produce the original uniform draw. */
+double lie_sampling_uniform_keyed(uint64_t seed,uint64_t position,uint32_t token);
 lie_sampling_status lie_sampling_draw(const lie_sampling_probability *, size_t,
                                      uint64_t *, uint32_t *);
 #ifdef __cplusplus

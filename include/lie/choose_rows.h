@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 #ifndef LIE_CHOOSE_ROWS_H
 #define LIE_CHOOSE_ROWS_H
+#include "lie/executor.h"
 #include "lie/sampling.h"
 #ifdef __cplusplus
 extern "C" {

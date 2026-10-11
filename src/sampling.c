@@ -378,6 +378,17 @@ uint64_t lie_sampling_next_random(uint64_t *state) {
 double lie_sampling_uniform(uint64_t *state) {
   return (double)(lie_sampling_next_random(state) >> 11)*0x1.0p-53;
 }
+static uint64_t sampling_mix64(uint64_t x) {
+  x=(x^(x>>30))*UINT64_C(0xbf58476d1ce4e5b9);
+  x=(x^(x>>27))*UINT64_C(0x94d049bb133111eb);
+  return x^(x>>31);
+}
+double lie_sampling_uniform_keyed(uint64_t seed,uint64_t position,uint32_t token) {
+  uint64_t x=sampling_mix64(seed+UINT64_C(0x9e3779b97f4a7c15));
+  x=sampling_mix64(x^(position*UINT64_C(0xd1b54a32d192ed03)));
+  x=sampling_mix64(x^token);
+  return (double)(x>>11)*0x1p-53+0x1p-54;
+}
 lie_sampling_status lie_sampling_draw(const lie_sampling_probability *p, size_t n,
                                      uint64_t *state, uint32_t *out) {
   if (!p || !n || !out || (n > 1 && !state)) return LIE_SAMPLING_INVALID;

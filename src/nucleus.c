@@ -163,7 +163,8 @@ lie_status lie_nucleus_draw(lie_nucleus *s,const lie_nucleus_args *a,lie_nucleus
         if(!kept || kept>n)return fail(e,LIE_BACKEND_FAILED,"Original nucleus selected an empty or uncovered draw");
         size_t best=0;double score=-INFINITY;int found=0;
         for(size_t j=0;j<kept;++j) {
-            double value=s->ordered[j].value-log(-log(lie_sampling_uniform(a->sampling.seed,a->positions[row],(uint32_t)s->ordered[j].id)));
+            double value=s->ordered[j].value-log(-log(lie_sampling_uniform_keyed(
+                a->sampling.seed,a->positions[row],(uint32_t)s->ordered[j].id)));
             if(!found || (!isnan(score) && (isnan(value) || value>score))) {best=j;score=value;found=1;}
         }
         s->pending[row]=(lie_nucleus_pick){(int32_t)s->ordered[best].id,(double)s->ordered[best].mass/(double)total};

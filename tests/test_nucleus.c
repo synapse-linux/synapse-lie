@@ -46,6 +46,18 @@ int main(int argc,char **argv) {
     if(argc==2 && !strcmp(argv[1],"--oracle")) {oracle(0);return 0;}
     if(argc==2 && !strcmp(argv[1],"--need")) {oracle(1);return 0;}
     assert(argc==1);lie_error error={0};size_t bytes=999;uint64_t need=99;
+    static const struct {uint64_t seed,position,bits;uint32_t token;} keyed[]={
+        {UINT64_C(0),UINT64_C(0),UINT64_C(4596485570460181182),0},
+        {UINT64_C(1),UINT64_C(1),UINT64_C(4605042764021520386),7919},
+        {UINT64_C(9223372036854775807),UINT64_C(31),UINT64_C(4596733557997324382),15838},
+        {UINT64_C(9223372036854775808),UINT64_C(131072),UINT64_C(4605951032132644688),23757},
+        {UINT64_MAX,UINT64_C(262144),UINT64_C(4604068488365939902),31676},
+        {UINT64_C(1),UINT64_MAX,UINT64_C(4599908493835173137),47514}
+    };
+    for(size_t i=0;i<sizeof(keyed)/sizeof(*keyed);++i) {
+        double value=lie_sampling_uniform_keyed(keyed[i].seed,keyed[i].position,keyed[i].token);
+        uint64_t bits;memcpy(&bits,&value,sizeof(bits));assert(bits==keyed[i].bits);
+    }
     assert(lie_nucleus_need(0.5,3,&need,&error)==LIE_OK && need==2);
     assert(lie_nucleus_need(nextafter(0.0,1.0),INT64_MAX,&need,&error)==LIE_OK && need==1);
     assert(lie_nucleus_need(nextafter(1.0,0.0),INT64_MAX,&need,&error)==LIE_OK && need==UINT64_C(9223372036854774784));
