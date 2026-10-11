@@ -9165,3 +9165,13 @@ layout and workspace binding pass 3/3 under ASan/UBSan; strict C17 syntax and
 `git diff --check` pass. CUDA compilation and model execution remain unverified
 here; the storage owner is not yet wired into a full runtime/token-generation
 loop, so there is still no PP/TG performance result.
+
+The first lease-guarded Spark build attempt for the headless benchmark target
+reached 43% after the grammar-spec header fix, then failed compiling the draft
+chain because its public header did not include the executor status ABI. The
+host grammar-request contract passes 1/1; after adding the missing include, the
+host draft target advances to the next unresolved legacy `lie_sampler_plan`
+reference in `draft_sampling.c`. Configure on `.158` exits 0, build exits 2;
+no checkpoint load, inference or PP/TG measurement occurred. The GPU stayed
+idle, the lease was released, and the complete failed-run receipt/logs are
+retained under `evidence/qwen38-antirez-dgxspark/`.
