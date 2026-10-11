@@ -1,5 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM isolated PV HEAD64 prefill screen — 2026-10-12 UTC
+
+Two binaries from commit `c76ee607` differ only by
+`LIE_GLM53_PV_HEAD64`. On `.157`, four original-model 2K C1 requests ran in
+OFF/ON/ON/OFF order. Aggregate prefill was 373.94 OFF versus 442.22 ON
+tokens/s (+18.26%), but the first OFF request was anomalously slow (352.78 PP
+and 40.58 s first-token time). The later pair was 397.80 OFF versus 402.61 ON
+(+1.21%). Decode code was identical; its +0.20% movement is not attributed
+to this prefill switch. Retain the candidate without promoting the aggregate
+gain; repeat at 16K with a fresh matched control. All four commands and the
+independent review exited 0, all 46 collected artifacts hash-verify, and
+strong closure plus two external scans confirmed the five original leases
+released and KFD empty. No numerical quality gate was applied.
+[Measurements](../config/glm53-pv-head64-core2k-157-20261012-r1-results.json).
+
 ## GLM composed decode: Q8 increment — 2026-10-12 UTC
 
 With DSA wave scoring and split-key attention enabled in both binaries, an

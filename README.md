@@ -34,6 +34,8 @@ fix. All individual observations are retained, without averaging or
 rebuilding/rerunning the control. This is a short-context screening result,
 not a new long-context curve or statistical/task qualification.
 [Complete measurements and receipts](config/glm53-composed-core2k-155-20261010-results.json).
+The [incremental GLM test register](docs/GLM53-INCREMENTAL-TESTS.md) tracks
+each prefill and decode switch before composing small gains.
 
 Prefill/decode composition is independently selectable for Qwen projections:
 `LIE_GLM53_QWEN_PROJECTIONS_PREFILL` and

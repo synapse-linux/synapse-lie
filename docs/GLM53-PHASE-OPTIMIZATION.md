@@ -1,6 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # GLM phase-specific optimization policy
 
+## Incremental measurement policy
+
+Keep the exact original-model input and source commit fixed within each pair.
+Toggle one reachable optimization at a time, using a fresh control in the
+same window. Attribute PP only to prefill dispatch and TG only to decode
+dispatch. A movement in the unchanged phase is observed noise, not a reason
+to reject a useful phase-specific change. If a shared selector affects both
+phases in opposite directions, add independent phase routing and remeasure
+that selector before composing it. Numerical differences are diagnostic;
+runtime failures and incomplete requests invalidate timing evidence.
+
+The first such GLM `PV_HEAD64` 2K ABBA screen has an anomalously cold first
+control and needs a 16K matched repeat before promotion. Its full evidence
+is in [the isolated result](../config/glm53-pv-head64-core2k-157-20261012-r1-results.json).
+
 ## Batched prefill stage storage reuse (source candidate)
 
 `LIE_GLM53_BATCH_STAGE_REUSE` reuses three retired buffer owners during DSA

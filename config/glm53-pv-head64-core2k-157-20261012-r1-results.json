@@ -1,0 +1,83 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "aggregate": {
+    "candidate": {
+      "decode_tps": 12.853995621302259,
+      "prefill_tps": 442.2199088715598
+    },
+    "control": {
+      "decode_tps": 12.828200286568405,
+      "prefill_tps": 373.9404114858419
+    }
+  },
+  "candidate_delta_percent": {
+    "decode_tps": 0.20108303704036157,
+    "prefill_tps": 18.259459338564476
+  },
+  "candidate_only_difference": "LIE_GLM53_PV_HEAD64=ON; all other LIE_GLM53_BOOL CMake flags identical",
+  "closure": {
+    "artifact_count": 46,
+    "collection_sha256": "3a36de94be71922b9079e4817e836488051ae311dcdf94503ac235f515090504",
+    "command_exit_codes": {
+      "candidate-a": 0,
+      "candidate-b": 0,
+      "control-a": 0,
+      "control-b": 0,
+      "review": 0
+    },
+    "external_scan_1_sha256": "abd19b72bab49894cf25dea367dfecc1bc7b9a16bc8b885403e73cfc839eb058",
+    "external_scan_2_sha256": "b2c399380c3e3c6ce309802ef1ce794e6287311f32e384e23fa44b09c4abc0e5",
+    "hash_mismatches": 0,
+    "independent_review_sha256": "5f6c017d61062daee93086704270ba76412445d6e7b52636e96b26e66a473d3d",
+    "release_sha256": "659090d5967459bc950d0deabdce6021cf9d5f98b2f126b1ee4e5b310c43fbe6",
+    "strong_sha256": "9d8e3bb059a49274caa5ecc77be802a20ac47a3801f36019b6bd332a9e9f84a1"
+  },
+  "context_tokens": 2048,
+  "decision": "retain candidate, do not promote: first control-a had cold/first-token anomaly; repeat at 16K with fresh matched control",
+  "late_pair_prefill_delta_percent": 1.207900082164337,
+  "phase": "prefill",
+  "plan_sha256": "89a22d15e2044c0424ed90a953c118bf7999543ab45d1bdd4c6f98ad865336ab",
+  "quality_gate_used": false,
+  "run_id": "glm53-pv-head64-core2k-157-20261012-r1",
+  "samples": {
+    "candidate-a": {
+      "bench_sha256": "a88418735e123221045c315c57df894d4d04c5a58eb592309830280f4e21fd3e",
+      "decode_ns": 9956929480,
+      "decode_tps": 12.855368741649459,
+      "first_token_ns": 9635528080,
+      "prefill_ns": 4175548866,
+      "prefill_tps": 490.47444197722865,
+      "total_ns": 20311195957
+    },
+    "candidate-b": {
+      "bench_sha256": "9216122b60225e1df65568e95ec50868ae8bd43f7726ced0704ebbe5856e3d7f",
+      "decode_ns": 9959056766,
+      "decode_tps": 12.852622794257904,
+      "first_token_ns": 9345604054,
+      "prefill_ns": 5086811145,
+      "prefill_tps": 402.60979651525867,
+      "total_ns": 20024073287
+    },
+    "control-a": {
+      "bench_sha256": "306356680d1ac928ae8174cec4fd530e5422783bd41112f2b2260b4b75dcfa56",
+      "decode_ns": 9999887168,
+      "decode_tps": 12.800144426589593,
+      "first_token_ns": 40580808294,
+      "prefill_ns": 5805362130,
+      "prefill_tps": 352.77730383375757,
+      "total_ns": 51215820461
+    },
+    "control-b": {
+      "bench_sha256": "f3c93f680f20d9c4b462871b8fe9ac286d7c3a73009cf93652a8c89abf1fc94d",
+      "decode_ns": 9956146748,
+      "decode_tps": 12.856379404583683,
+      "first_token_ns": 7894046155,
+      "prefill_ns": 5148254741,
+      "prefill_tps": 397.804713059361,
+      "total_ns": 18581151766
+    }
+  },
+  "schema": "synapse-lie.glm53-incremental-result.v1",
+  "source_commit": "c76ee607568bb5a06fc28d005bd6cff38d0881d5",
+  "switch": "LIE_GLM53_PV_HEAD64"
+}

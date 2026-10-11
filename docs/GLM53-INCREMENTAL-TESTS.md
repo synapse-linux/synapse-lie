@@ -1,0 +1,73 @@
+<!-- SPDX-License-Identifier: MIT -->
+# GLM-5.3 incremental performance campaign
+
+This is the execution register for the original antirez GLM-5.3-Flash Q2
+model. Benchmark GPU work runs on `.157` only after a fresh coordinated
+five-FD admission. Build preparation and source analysis do not imply a GPU
+reservation. Use `synapse-lie-bench`, physical token IDs, C1, AR, cache off,
+chunk 2048 and TG128. Keep both binaries on the same source commit and change
+one reachable switch per comparison. Use a same-window OFF/ON/ON/OFF pair for
+small increments; the first cold/model-load anomaly is retained, never
+silently discarded. Repeat an ambiguous pair with a fresh control. Report
+prefill and decode timers separately, plus total time and any failed exit.
+
+Promote a prefill optimization only on a repeatable PP contribution, and a
+decode optimization only on a repeatable TG contribution. Movement in a phase
+whose dispatch is unchanged is not attributed to that switch. If a shared
+switch helps one phase and hurts the other, split its dispatch by phase, then
+remeasure both. A numerical difference remains diagnostic rather than an
+automatic performance veto; an invalid request or runtime failure cannot
+provide a rate comparison. Compose retained increments after isolation, then
+test the fixed 2K/8K/16K/32K/64K/128K curve.
+
+## Prefill increments
+
+| Increment | Isolated toggle or comparison | Next context | Current evidence |
+| --- | --- | --- | --- |
+| Qwen projection | `QWEN_PROJECTIONS_PREFILL` | 16K, 128K | +0.21% / +1.16% PP one-shot; repeat |
+| GPU submission scopes | `GPU_SCOPES_PREFILL` | 2K, 16K | Earlier mixed-phase result; isolate |
+| KDA block inverse | `KDA_BLOCK_INVERSE` | 16K, 128K | +4.27% / +10.28% PP one-shot on `.155`; repeat on `.157` |
+| KDA preparation fusion | `KDA_FUSED_PREP` above block inverse | 2K, 16K, 128K | Mixed total-time effect; repeat |
+| DSA matrix scorer | `INDEX_WMMA`, then `INDEX_WMMA_M64N128` | 16K, 128K | Connected; attribution pending |
+| DSA bound/refinement | `INDEX_WMMA_BOUND`, then `INDEX_REFINE_DPP`, then CTA cap 1024/512/256/128 | 16K, 128K | Keep each increment separate |
+| DSA direct top-k | `INDEX_WMMA_DIRECT_TOPK` | 128K | +8.04% PP one-shot; repeat |
+| DSA alternatives | `INDEX_ROW4`, `INDEX_KEYMAX_PARALLEL` | 128K, 256K | Alternative routes, not additive to every scorer |
+| Sparse PV packed probabilities | `PV_PACKED_PROBS` | 16K, 128K | Combined import result; isolate |
+| Sparse PV shared values | `PV_HEAD64` above packed probabilities | 16K | 2K ABBA aggregate +18.26% PP confounded by first cold control; late pair +1.21% |
+| Sparse PV normalization | `PV_SUM_IN_PV` versus packed-probability path | 16K, 128K | Mutually exclusive route; isolate |
+| Sparse PV LDS staging | `PV_LDS_DOUBLE` | 16K, 128K | Source-connected; measure full request |
+| IQ2 paired gate/up | `IQ2_PAIR_BM256` | 16K, 128K | Connected; isolate from other MoE imports |
+| IQ2 scale and prefetch | `IQ2_SCALE_REUSE`, then `IQ2_COMPACT_PREFETCH` | 16K, 128K | Combined compact/PV result +0.839% PP; separate |
+| IQ2 tiling | `IQ2_PAIR80`, then `IQ2_PAIR_ADAPTIVE` | 16K, 128K | Shape alternatives; isolate each |
+| Q2 down tiles | `Q2_DOWN_BM256` | 16K, 128K | −3.19% / +1.06% PP one-shot; context dispatch may be useful |
+| Q2 down load pipeline | `Q2_DOWN_PACKED_PIPELINE` | 16K, 128K | +0.67% PP in one repeat-control screen; confirm |
+| Q2 routed output | `Q2_HALF_OUTPUT` | 16K, 128K | Separate output representation |
+| Routed expert epilogue | `ROUTED_SKIP_PADDED_ACT`, then `ROUTED_FAST_SWIGLU` | 16K, 128K | Separate kernels; no combined attribution yet |
+| Dense matrices | `BF16_MATRIX`, then `ROUTER_MATRIX` | 16K, 128K | Distinct weight shapes; keep independent |
+| Wide/dense Q8 | `Q8_WIDE_F16` versus `Q8_WIDE_I8_BK4`; `Q8_DENSE_I8_BK4` separately | 16K, 128K | Alternatives and shape-selected route; one-shots inconclusive |
+| mHC fusion | `HC_FUSED_PREFILL`, then `HC_APPLY_FUSED_PREFILL` | 2K, 16K | Connected; earlier composite did not complete |
+| Buffer ownership | `BATCH_FLAT_HC2_ALIAS`, then `BATCH_STAGE_REUSE` | 128K | Stage reuse saves planned 384 MiB; no causal speed gain yet |
+
+## Decode increments
+
+| Increment | Isolated toggle or comparison | Next context | Current evidence |
+| --- | --- | --- | --- |
+| Qwen projection | `QWEN_PROJECTIONS_DECODE` | 2K, 16K, 128K | Promising earlier phase screen; independent repeat |
+| GPU submission scopes | `GPU_SCOPES_DECODE` | 2K, 16K | Earlier shared switch obscured attribution |
+| DSA wave scorer | `DECODE_INDEX_WAVE` | 2K, 128K | +12.00% TG at 128K one-shot; repeat in fixed profile |
+| DSA split-key | `DSA_DECODE_SPLIT` above wave scorer | 2K, 128K | +0.31% TG one-shot; needs paired repeat |
+| Q8 load pipeline | `Q8_DECODE_PIPELINE` | Already measured | +0.72% TG at 2K ABBA; +0.79% at 128K fresh control; retain |
+| GPU greedy argmax | `GREEDY_DECODE` | 2K, 16K | Previous pair confounded by first-token/prefill timing |
+| KDA grouped Q8 | `KYOJIN_KDA_DECODE_GROUP` | Low priority | −1.16% TG at 16K within control variation; remain OFF |
+| KDA grouped Q/K/V | `KDA_QKV_DECODE_GROUP` | Low priority | 2K mixed/negative; remain OFF |
+| MTP no-replay design | AR versus new MTP design | After source change | Current restore/replay MTP is slower; unchanged retest has no value |
+
+The bounded `INDEX_SCORE_TILE512` storage path is a separate 256K/1M memory
+and throughput test. `PREFILL_CHUNK4096` previously lost PP at 128K and should
+only be retested after a source-level change. Diagnostics such as
+`INDEX_CANDIDATE_DIAG` and `Q8_PLACEMENT_FIXTURE` are not speed candidates.
+
+The first new window, [PV HEAD64 2K](../config/glm53-pv-head64-core2k-157-20261012-r1-results.json),
+is complete and unpromoted. Each later GPU window needs its own frozen plan,
+coordination, artifact hashes, strong closure and release; this register does
+not confer admission.

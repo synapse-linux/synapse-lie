@@ -1,0 +1,17 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "future_grant": false,
+  "peer_declaration_gate_bypassed_by_user": true,
+  "peer_notices": {
+    "q2_preparation_message": "01a12d61-ef6b-7e43-ae5b-ee7533724325"
+  },
+  "plan_sha256": "89a22d15e2044c0424ed90a953c118bf7999543ab45d1bdd4c6f98ad865336ab",
+  "runtime_lease_barrier": true,
+  "schema": "synapse-lie.glm53-window-coordination.v1",
+  "user_authorization": {
+    "basis": "Direct user instruction: test each GLM optimization on .157 when free, including small gains; isolate each prefill or decode increment. This window measures PV_HEAD64 at 2K ABBA.",
+    "explicit": true,
+    "plan_sha256": "89a22d15e2044c0424ed90a953c118bf7999543ab45d1bdd4c6f98ad865336ab",
+    "run_id": "glm53-pv-head64-core2k-157-20261012-r1"
+  }
+}

@@ -1,5 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The isolated GLM `PV_HEAD64` window
+`glm53-pv-head64-core2k-157-20261012-r1` is strongly closed. Its frozen plan
+SHA256 is `89a22d15e2044c0424ed90a953c118bf7999543ab45d1bdd4c6f98ad865336ab`.
+Four original-model 2K ABBA requests, two GPU-masked preflights and independent
+review exited 0. All 46 collected artifact hashes verify. Strong closure
+SHA256 is `9d8e3bb059a49274caa5ecc77be802a20ac47a3801f36019b6bd332a9e9f84a1`;
+five-FD release SHA256 is `659090d5967459bc950d0deabdce6021cf9d5f98b2f126b1ee4e5b310c43fbe6`.
+Two external scans verified eight owned PID/start identities and eight groups
+absent, KFD empty, ports 8000/19880 free, unchanged GLM model metadata and
+all five original leases free. Q2/root received preparation, start and final
+notices through `codex queue`. No GLM `.157` job, FD, lease, waiter,
+reservation or future grant remains. The next GPU run requires fresh
+coordination and admission.
+[Results](../config/glm53-pv-head64-core2k-157-20261012-r1-results.json).
+
 The latest GLM Q8 128K control-bracket window
 `glm53-q8-composite-128k-157-20261012-r2-control` is strongly closed. Its
 single original-model request and independent review exited 0; all 27
