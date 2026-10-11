@@ -99,6 +99,9 @@ static const char *inventory_path(const lie_gguf_tensor *t,int head) {
         return paired?"lie_glm53_gpu_qwen_mmq_group":"lie_glm53_gpu_qwen_mmq";
     }
     if(routed)return "lie_glm53_gpu_qwen_decode_experts";
+#if LIE_GLM53_KDA_QKV_DECODE_GROUP
+    if(strstr(t->name,".kda_v.weight"))return "lie_glm53_gpu_qwen_matvecs";
+#endif
     if(paired)return "lie_glm53_gpu_qwen_matvecs";
     if(strstr(t->name,".hc_attn_fn.weight") || strstr(t->name,".hc_ffn_fn.weight"))
         return "lie_glm53_gpu_hc_decode";

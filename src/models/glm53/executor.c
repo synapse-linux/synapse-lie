@@ -4,6 +4,7 @@
 #define _XOPEN_SOURCE 700
 #include "lie/glm53_session.h"
 #include "lie/glm53_tokenizer.h"
+#include "lie/execution.h"
 #include "lie/mtp.h"
 #include "thread_stack.h"
 #include "batch_internal.h"
@@ -16,6 +17,15 @@
 #include <sys/stat.h>
 #ifndef LIE_GLM53_BATCH_PREFILL
 #define LIE_GLM53_BATCH_PREFILL 0
+#endif
+#ifndef LIE_GLM53_QWEN_PROJECTIONS
+#define LIE_GLM53_QWEN_PROJECTIONS 0
+#endif
+#ifndef LIE_GLM53_QWEN_PROJECTIONS_PREFILL
+#define LIE_GLM53_QWEN_PROJECTIONS_PREFILL LIE_GLM53_QWEN_PROJECTIONS
+#endif
+#ifndef LIE_GLM53_QWEN_PROJECTIONS_DECODE
+#define LIE_GLM53_QWEN_PROJECTIONS_DECODE LIE_GLM53_QWEN_PROJECTIONS
 #endif
 #define GLM53_VOCAB 154880u
 #define GLM53_HIDDEN 4096u
@@ -56,6 +66,14 @@ struct lie_sequence {
 static lie_status fail(lie_error *e, lie_status status, const char *message) {
     if (e) snprintf(e->message, sizeof(e->message), "%s", message);
     return status;
+}
+lie_status lie_model_execution(lie_model *m, lie_execution_api *out, lie_error *e) {
+    (void)m;
+    if (!out) return fail(e, LIE_INVALID, "Missing GLM execution API output");
+    memset(out, 0, sizeof(*out));
+    out->ready_fd = -1;
+    return fail(e, LIE_UNSUPPORTED,
+                "GLM uses completed-return inference; asynchronous execution is unavailable");
 }
 static int32_t greedy_token(const float *logits,uint32_t vocab) {
     int32_t best=0;
@@ -101,8 +119,12 @@ const char *lie_backend_name(void) {
     return "LIE-owned-GLM53-HIP-KyojinKDA-prefill-candidate";
 #elif LIE_GLM53_BATCH_PREFILL
     return "LIE-owned-GLM53-HIP-QwenMMQ-prefill-candidate";
-#elif LIE_GLM53_QWEN_PROJECTIONS
+#elif LIE_GLM53_QWEN_PROJECTIONS_PREFILL && LIE_GLM53_QWEN_PROJECTIONS_DECODE
     return "LIE-owned-GLM53-HIP-QwenQ8_1-candidate";
+#elif LIE_GLM53_QWEN_PROJECTIONS_PREFILL
+    return "LIE-owned-GLM53-HIP-QwenQ8_1-prefill-candidate";
+#elif LIE_GLM53_QWEN_PROJECTIONS_DECODE
+    return "LIE-owned-GLM53-HIP-QwenQ8_1-decode-candidate";
 #else
     return "LIE-owned-GLM53-HIP";
 #endif
@@ -114,7 +136,7 @@ const char *lie_backend_source_pin(void) {
     return "Kyojin chunk KDA: 9b43d671640f227277dad68002679f9857aba336; Qwen MMQ: Gufo f783fedb9bea2ec7de941f6da4e02f4a4596b29e + retained LIE; residual Flash KDA: kyuz0 4738e702dbb1eeba2a3296b9bbd153e586a76f70";
 #elif LIE_GLM53_BATCH_PREFILL
     return "Qwen MMQ: Gufo f783fedb9bea2ec7de941f6da4e02f4a4596b29e + retained LIE; Flash KDA prefill: kyuz0 4738e702dbb1eeba2a3296b9bbd153e586a76f70";
-#elif LIE_GLM53_QWEN_PROJECTIONS
+#elif LIE_GLM53_QWEN_PROJECTIONS_PREFILL || LIE_GLM53_QWEN_PROJECTIONS_DECODE
     return "Qwen projections: Gufo f783fedb9bea2ec7de941f6da4e02f4a4596b29e + retained LIE; other GLM ports: antirez b1b4ea03645434423e5cb4f39818fdc075e49825";
 #else
     return "GLM numerical provenance: antirez b1b4ea03645434423e5cb4f39818fdc075e49825";

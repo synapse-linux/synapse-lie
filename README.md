@@ -21,6 +21,16 @@ rebuilding/rerunning the control. This is a short-context screening result,
 not a new long-context curve or statistical/task qualification.
 [Complete measurements and receipts](config/glm53-composed-core2k-155-20261010-results.json).
 
+Prefill/decode composition is independently selectable for Qwen projections:
+`LIE_GLM53_QWEN_PROJECTIONS_PREFILL` and
+`LIE_GLM53_QWEN_PROJECTIONS_DECODE` let a build keep a gain in one phase
+without forcing the same route into the other. The earlier experiment audit
+and current dispatch matrix are in
+[GLM phase optimization](docs/GLM53-PHASE-OPTIMIZATION.md).
+GPU submission scopes also have `LIE_GLM53_GPU_SCOPES_PREFILL` and
+`LIE_GLM53_GPU_SCOPES_DECODE`; the legacy `LIE_GLM53_GPU_SCOPES` option
+supplies defaults for both. Build IDs distinguish one-phase variants.
+
 The subsequent [packed Q2 down experiment](docs/GLM53-Q2-PACKED-PIPELINE.md)
 retains compressed codes and reuses the wave pipeline. Two unchanged 2K
 requests measure 253.76 and 367.20 PP tok/s, with 10.56 and 6.61 plain TG.

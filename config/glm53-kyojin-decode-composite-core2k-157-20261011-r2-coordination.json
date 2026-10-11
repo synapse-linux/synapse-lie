@@ -1,0 +1,17 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "gpu_lease_acquired": false,
+  "peer_declaration_gate_bypassed_by_user": true,
+  "peer_declarations": "not collected; bypassed only because the user directly instructed this GLM test and asserted .157 is free. Five original FDs/KFD and model/thermal/RAM guards remain mandatory.",
+  "plan_sha256": "58e3955d95e4532a32e2b80815a8345b5f362c9d683f18e79ba0996fb1fd7a96",
+  "run_id": "glm53-kyojin-decode-composite-core2k-157-20261011-r2",
+  "runtime_lease_barrier": true,
+  "schema": "synapse-lie.glm53-window-coordination.v3",
+  "user_authorization": {
+    "basis": "Direct user instruction: test this on GLM; .157 is free; proceed.",
+    "explicit": true,
+    "plan_sha256": "58e3955d95e4532a32e2b80815a8345b5f362c9d683f18e79ba0996fb1fd7a96",
+    "run_id": "glm53-kyojin-decode-composite-core2k-157-20261011-r2",
+    "scope": "One saved GLM Q2 C1 performance request defined by this frozen plan. No future grant."
+  }
+}

@@ -1,5 +1,54 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The GLM 2K stage-reuse/QKV window `glm53-stage-qkv-core2k-157-20261012-r1`
+is strongly closed. Frozen plan SHA256 is
+`bc4fc8e9101b896b40dac2e8378b46e8178141256f68caeab8e3b7c9f86ea6d2`.
+The runtime acquired all five original FDs before staging and verified the
+Q2 r13 registry tail, unchanged model metadata and empty KFD. Both saved-binary
+original-model requests and the independent CPU review exited 0; all 36
+collected artifacts verify locally. Strong closure SHA256 is
+`3e68f9b65a1e353425ea1a06ec5e93fab88764b610bdf0ed602299503877f978`,
+five-FD release SHA256 is
+`3981e6b1e9d5983af18552075dc27a7ed4b7abfeb28ab455f1ea88e12d819116`,
+and external closure SHA256 is
+`e9ff73f07de89e006aff221c00fa29dadf2430449bba4f3601df17397862c2e2`.
+The external check found owned identities/groups retired, empty KFD, free
+ports8000/19880, unchanged model metadata and all five original leases free.
+An initial copied checker failed only because its four-run artifact threshold
+was 40; the two-run window collected 36. The corrected read-only recheck
+passed without another inference run. Exact exits and the failed checker are
+preserved under `evidence/glm53-stage-qkv-core2k-157-20261012-r1/`.
+
+This window used the user's standing instruction to benchmark GLM on `.157`
+when free, with the direct-authorization peer-declaration bypass recorded in
+its coordination file. Exact requests were queued to three peers, but only
+Strix Point's declaration arrived before admission. Q2/root's declaration
+arrived after the release; neither is represented as pre-admission consensus.
+The five-FD and runtime checks provided exclusive admission. Final release
+notices were queued to all three peers. There is no GLM job, FD, lease,
+waiter, reservation or future grant on `.157`; a later window needs fresh
+admission. [Results](../config/glm53-stage-qkv-core2k-157-20261012-r1-results.json).
+
+The GLM phase-prefill high-context window `glm53-phase-prefill-highctx-157-20261011-r2`
+is strongly closed. Frozen plan SHA256 is
+`fad2cf8805cc706390a9529667b94db87ccd3b96d221d271c6d313ae50604266`; all four
+16K/128K C1 requests and the CPU review exit0. Collection SHA256 is
+`2c273af49be83b3e5f4b458b4d693c82dd4bc3252c049d64adb69cf8dce77770`, strong
+closure SHA256 is
+`dcea1931f41ce802688233880b14c72fa4e45097fd67ca1b205a591d261c7ef4`, and
+five-FD release SHA256 is
+`61ab6bf8a247a3e49aecc30c788d1a4d9768c92343c8af3439c935f2d8aa1a9d`.
+External closure SHA256
+`27dcd1105b4732ae15a7f1219fb016cc65bb49537d837a971eab547a258c90ba` verifies
+eight owned identities and groups absent, empty KFD, ports8000/19880 free,
+unchanged model stats and all five original leases reacquired and released.
+No project files or build caches were removed. No future GPU grant remains. The full
+raw evidence and phase results are in
+`evidence/glm53-phase-prefill-highctx-157-20261011-r2/` and
+`docs/GLM53-PHASE-OPTIMIZATION.md`. The direct status message to Q2/main failed
+at the local Codex MCP transport; this entry is the retained coordination
+fallback.
+
 The GLM Q8 decode `.157` windows r1 and r2 are strongly closed. Each used
 fresh exact declarations from the three owners, five original FDs before
 stage, one masked input preflight and one original-model2K request. All

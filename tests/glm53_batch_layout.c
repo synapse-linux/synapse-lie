@@ -17,6 +17,18 @@ static unsigned checks;
 #define LIE_GLM53_INDEX_SCORE_TILE512 0
 #endif
 int main(void) {
+#if LIE_GLM53_BATCH_STAGE_REUSE
+    void *stage_probe[GB_BUFFERS];
+    for(unsigned i=0;i<GB_BUFFERS;++i)stage_probe[i]=(void *)(uintptr_t)(i+1u);
+    lie_glm53_batch_bind_stage_reuse(stage_probe);
+    CHECK(stage_probe[GB_SCORES]==stage_probe[GB_HC1]);
+    CHECK(stage_probe[GB_Q_LOW]==stage_probe[GB_FF_GATE]);
+    CHECK(stage_probe[GB_ATTENDED]==stage_probe[GB_FF_UP]);
+    CHECK(stage_probe[GB_DSA_Q]==stage_probe[GB_FF_MID]);
+    CHECK(stage_probe[GB_SCORES]!=stage_probe[GB_Q_LOW] &&
+          stage_probe[GB_Q_LOW]!=stage_probe[GB_ATTENDED] &&
+          stage_probe[GB_ATTENDED]!=stage_probe[GB_DSA_Q]);
+#endif
 #if LIE_GLM53_BATCH_FLAT_HC2_ALIAS
     void *alias_probe[GB_BUFFERS];
     for(unsigned i=0;i<GB_BUFFERS;++i)alias_probe[i]=(void *)(uintptr_t)(i+1u);
@@ -42,7 +54,11 @@ int main(void) {
         )) {
         CHECK(lie_glm53_batch_plan_make(contexts[c],tokens[t],&p,&e)==LIE_OK);
         CHECK(p.tokens==tokens[t] && p.context==contexts[c]);
+#if LIE_GLM53_BATCH_STAGE_REUSE
+        CHECK(p.bytes[GB_FF_GATE]>=(size_t)tokens[t]*8*2048*4);
+#else
         CHECK(p.bytes[GB_FF_GATE]==(size_t)tokens[t]*8*2048*4);
+#endif
         CHECK(p.bytes[GB_EXPERT]>=(size_t)tokens[t]*8*4096*4);
 #if LIE_GLM53_DSA_VERIFY_SPLIT
         CHECK(p.bytes[GB_EXPERT]>=(size_t)3*64*LIE_GLM53_DSA_VERIFY_SPLITS*(512+2)*sizeof(float));
@@ -95,11 +111,18 @@ int main(void) {
         }
 #endif
         CHECK(p.bytes[GB_SCORES]==(size_t)score_tokens*(contexts[c]/4?contexts[c]/4:1)*4);
+#if LIE_GLM53_BATCH_STAGE_REUSE
+        CHECK(p.bytes[GB_HC1]>=p.bytes[GB_SCORES]);
+        CHECK(p.bytes[GB_FF_GATE]>=p.bytes[GB_Q_LOW]);
+        CHECK(p.bytes[GB_FF_UP]>=p.bytes[GB_ATTENDED]);
+        CHECK(p.bytes[GB_FF_MID]>=p.bytes[GB_DSA_Q]);
+#endif
         size_t total=0;for(unsigned i=0;i<GB_BUFFERS;++i) {
             CHECK(p.bytes[i]>0 && p.bytes[i]<=2147483648u);
 #if LIE_GLM53_BATCH_FLAT_HC2_ALIAS
             if(i==GB_FLAT)continue;
 #endif
+            if(lie_glm53_batch_stage_backing(i)!=(int)i)continue;
             total+=p.bytes[i];
         }
         CHECK(total==p.total_bytes);

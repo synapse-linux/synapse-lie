@@ -6,6 +6,12 @@
 #include <pthread.h>
 #include <stdio.h>
 #include <stdlib.h>
+#ifndef LIE_GLM53_GPU_SCOPES
+#define LIE_GLM53_GPU_SCOPES 0
+#endif
+#ifndef LIE_GLM53_GPU_SCOPES_PREFILL
+#define LIE_GLM53_GPU_SCOPES_PREFILL LIE_GLM53_GPU_SCOPES
+#endif
 static unsigned checks,numeric_calls,live_handles,allocations,fail_after;
 static int mode;
 static unsigned scope_begins,scope_ends,scope_active;
@@ -73,6 +79,18 @@ lie_status lie_glm53_gpu_view(lie_glm53_gpu *g,lie_glm53_gpu_buffer *base,size_t
     }
     return status;
 }
+#if !LIE_GLM53_BATCH_PREFILL
+/* The non-batched lifetime fixture never executes model work; these buffer
+ * operations are only linked by predictor MTP helpers and stay unsupported. */
+lie_status lie_glm53_gpu_write(lie_glm53_gpu *g,lie_glm53_gpu_buffer *out,
+    const void *src,size_t bytes,lie_error *e) {
+    (void)g;(void)out;(void)src;(void)bytes;(void)e;return LIE_UNSUPPORTED;
+}
+lie_status lie_glm53_gpu_copy(lie_glm53_gpu *g,lie_glm53_gpu_buffer *out,
+    const lie_glm53_gpu_buffer *src,size_t bytes,lie_error *e) {
+    (void)g;(void)out;(void)src;(void)bytes;(void)e;return LIE_UNSUPPORTED;
+}
+#endif
 #ifdef GLM_BATCH_RECORD
 #define STUB_RESULT(name) graph_record(#name)
 #else
@@ -187,7 +205,7 @@ int main(int argc,char **argv) {
     CHECK(lie_glm53_session_close(&s,&e)==LIE_OK && !s && !live_handles);CHECK(lie_glm53_session_close(&s,&e)==LIE_OK);
     CHECK(lie_glm53_session_open(m,256,&s,&e)==LIE_OK);
     CHECK(lie_glm53_session_step(s,0,&output,154880,&e)==LIE_UNSUPPORTED && numeric_calls==1 && !lie_glm53_session_position(s));
-#if LIE_GLM53_GPU_SCOPES
+#if LIE_GLM53_GPU_SCOPES_PREFILL
     CHECK(scope_begins==1 && scope_ends==1 && !scope_active);
 #else
     CHECK(!scope_begins && !scope_ends && !scope_active);

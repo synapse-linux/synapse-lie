@@ -460,5 +460,41 @@
       10.560807377684327,
       6.608462099444076
     ]
+  },
+  "performance_policy": "Keep prefill/decode results separate. A candidate must be routed only into the measured phase; shared kernel families need independent prefill/decode selectors. Do not discard an experiment from a one-shot change in an unchanged phase. Keep plain AR as fallback. Numerical mismatches and greedy-token divergence are diagnostics, not performance vetoes.",
+  "phase_specific_dispatch": {
+    "source_change": "LIE_GLM53_QWEN_PROJECTIONS_PREFILL/DECODE independently guard matrix, matrix_pair and the Flash low-rank KDA decode Qwen specialization; LIE_GLM53_GPU_SCOPES_PREFILL/DECODE independently bracket GPU submissions by phase. The legacy global options supply defaults. Candidates rejected only for an opposite-phase movement are reopened for phase-isolated comparison.",
+    "previously_retained_phase_routes": {
+      "prefill": [
+        "HC_FUSED_PREFILL",
+        "HC_APPLY_FUSED_PREFILL",
+        "KYOJIN_KDA",
+        "KDA_FUSED_PREP",
+        "Q8_DENSE_I8_BK4",
+        "Q2_DOWN_BM256",
+        "Q2_DOWN_PACKED_PIPELINE",
+        "INDEX_WMMA_DIRECT_TOPK"
+      ],
+      "decode": [
+        "Q8_DECODE_PIPELINE",
+        "KYOJIN_KDA_DECODE_GROUP",
+        "DECODE_INDEX_WAVE",
+        "DSA_DECODE_SPLIT",
+        "GREEDY_DECODE"
+      ]
+    },
+    "latest_glm_diagnostic": {
+      "run_id": "glm53-kyojin-decode-composite-core2k-157-20261011-r2",
+      "prompt_tokens": 2048,
+      "output_tokens": 128,
+      "prefill_tps": 390.79609553483783,
+      "decode_tps": 12.822099393495405,
+      "reference_run": "glm53-kyojin-core2k-157-20261011-r3",
+      "reference_prefill_tps": 482.20641982234827,
+      "reference_decode_tps": 12.239800870916778,
+      "total_wall_ns": 83974415278,
+      "first_token_ns": 73444447050,
+      "qualification": "Single sample; composed binary differs and does not isolate causal edits. PP/TG are executor timers; total and first-token worsened. Do not discard a phase route from this cross-phase swing."
+    }
   }
 }

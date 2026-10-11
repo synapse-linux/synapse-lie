@@ -7,8 +7,12 @@
 # FORCE is deliberate: an existing experiment cache must not silently retain
 # scalar decode or disable contributors selected by this named composition.
 # Subsequent command-line -D options can still select an isolated experiment.
+# Qwen projection prefill/decode switches default ON here for compatibility;
+# command-line overrides can keep only the phase that benefits.
 foreach(option IN ITEMS
-    HIP BENCH MTP QWEN_PROJECTIONS GPU_SCOPES GREEDY_DECODE QWEN_MMQ BATCH_PREFILL BATCH_FLAT_HC2_ALIAS PREFILL_CHUNK4096
+    HIP BENCH MTP QWEN_PROJECTIONS QWEN_PROJECTIONS_PREFILL QWEN_PROJECTIONS_DECODE
+    GPU_SCOPES GPU_SCOPES_PREFILL GPU_SCOPES_DECODE
+    GREEDY_DECODE QWEN_MMQ BATCH_PREFILL BATCH_FLAT_HC2_ALIAS PREFILL_CHUNK4096
     Q8_DECODE_PIPELINE Q8_DENSE_I8_BK4
     HC_FUSED_PREFILL HC_APPLY_FUSED_PREFILL
     BF16_MATRIX ROUTER_MATRIX IQ2_COMPACT_PREFETCH

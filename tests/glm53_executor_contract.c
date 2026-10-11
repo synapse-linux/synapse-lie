@@ -4,6 +4,7 @@
 #define _XOPEN_SOURCE 700
 #include "lie/glm53_session.h"
 #include "lie/glm53_tokenizer.h"
+#include "lie/execution.h"
 #include "lie/mtp.h"
 #include "../src/models/glm53/batch_internal.h"
 #include <pthread.h>
@@ -207,6 +208,7 @@ static lie_model *model(lie_error *e,unsigned context,unsigned chunk){
     lie_model *m=NULL;lie_model_options o={LIE_EXECUTOR_ABI,sizeof(o),context,chunk};
     CHECK(lie_backend_open("synthetic-only",&o,&m,e)==LIE_OK && m);return m;
 }
+#if LIE_GLM53_BATCH_PREFILL
 static void mtp_reset(void){
     memset(mtp_proposals,0,sizeof(mtp_proposals));
     memset(mtp_target_after,0,sizeof(mtp_target_after));
@@ -232,6 +234,7 @@ static void mtp_close(lie_error *e,lie_model **m,lie_sequence **s){
     CHECK(lie_sequence_close(s,e)==LIE_OK && !*s);
     CHECK(lie_model_close(m,e)==LIE_OK && !*m);
 }
+#endif
 static void mtp_contract_tests(lie_error *e){
 #if LIE_GLM53_BATCH_PREFILL
     lie_model *m=NULL;lie_sequence *s=NULL;lie_mtp_outcome out;uint32_t limit;
@@ -306,6 +309,12 @@ int main(void){
     CHECK(lie_backend_open(NULL,&o,&m,&e)==LIE_INVALID && !m);
     CHECK(lie_backend_open_batch("synthetic",&o,2,&m,&e)==LIE_UNSUPPORTED && !m && !opens);
     m=model(&e,8,3);lie_model_info mi;
+    lie_execution_api execution;
+    memset(&execution,0xa5,sizeof(execution));
+    CHECK(lie_model_execution(m,NULL,&e)==LIE_INVALID);
+    CHECK(lie_model_execution(m,&execution,&e)==LIE_UNSUPPORTED);
+    CHECK(execution.ready_fd==-1 && !execution.prefill && !execution.decode &&
+          !execution.progress && !execution.release);
     CHECK(lie_model_get_info(m,&mi,&e)==LIE_OK && mi.vocab_tokens==8 && mi.native_batch_capacity==1 && mi.session_bytes==99);
 #if LIE_GLM53_BATCH_PREFILL
     lie_glm53_batch_plan expected_workspace;

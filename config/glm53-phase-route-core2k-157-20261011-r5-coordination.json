@@ -1,0 +1,17 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "gpu_lease_acquired": false,
+  "peer_declaration_gate_bypassed_by_user": true,
+  "peer_declarations": "No peer declarations collected for this exact retry. User requested GLM phase-specific tests; this retry is limited to the frozen five-sample matrix. Runtime checks and five original FDs remain mandatory.",
+  "plan_sha256": "ffa56a4e76efabb61de08677773e5954433eb85c940318420b95500ef5a100f5",
+  "run_id": "glm53-phase-route-core2k-157-20261011-r5",
+  "runtime_lease_barrier": true,
+  "schema": "synapse-lie.glm53-window-coordination.v3",
+  "user_authorization": {
+    "basis": "Direct user instruction: rerun the GLM prefill/decode tradeoff tests, with .157 used when free and fresh exclusive admission retained.",
+    "explicit": true,
+    "plan_sha256": "ffa56a4e76efabb61de08677773e5954433eb85c940318420b95500ef5a100f5",
+    "run_id": "glm53-phase-route-core2k-157-20261011-r5",
+    "scope": "Exactly five rebuilt phase-selective GLM Q2 C1 diagnostic samples; stop at first failure; generic fused decode fallbacks when features/scopes are disabled; no future grant."
+  }
+}

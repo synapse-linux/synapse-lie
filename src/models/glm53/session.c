@@ -2,6 +2,7 @@
 #define _XOPEN_SOURCE 700
 #include "lie/glm53_session.h"
 #include "gpu_internal.h"
+#include "phase_policy.h"
 #include <math.h>
 #include <pthread.h>
 #include <stdint.h>
@@ -13,8 +14,20 @@
 #ifndef LIE_GLM53_QWEN_PROJECTIONS
 #define LIE_GLM53_QWEN_PROJECTIONS 0
 #endif
+#ifndef LIE_GLM53_QWEN_PROJECTIONS_PREFILL
+#define LIE_GLM53_QWEN_PROJECTIONS_PREFILL LIE_GLM53_QWEN_PROJECTIONS
+#endif
+#ifndef LIE_GLM53_QWEN_PROJECTIONS_DECODE
+#define LIE_GLM53_QWEN_PROJECTIONS_DECODE LIE_GLM53_QWEN_PROJECTIONS
+#endif
 #ifndef LIE_GLM53_GPU_SCOPES
 #define LIE_GLM53_GPU_SCOPES 0
+#endif
+#ifndef LIE_GLM53_GPU_SCOPES_PREFILL
+#define LIE_GLM53_GPU_SCOPES_PREFILL LIE_GLM53_GPU_SCOPES
+#endif
+#ifndef LIE_GLM53_GPU_SCOPES_DECODE
+#define LIE_GLM53_GPU_SCOPES_DECODE LIE_GLM53_GPU_SCOPES
 #endif
 #ifndef LIE_GLM53_GREEDY_DECODE
 #define LIE_GLM53_GREEDY_DECODE 0
@@ -223,12 +236,14 @@ static lie_status session_open_mode(const lie_glm53_model *model,uint32_t contex
 #endif
     ALLOC(ff_gate,12288*4);ALLOC(ff_up,12288*4);ALLOC(ff_mid,12288*4);ALLOC(ff_shared,4096*4);ALLOC(ff_expert,4096*4);
     ALLOC(route_logits,288*4);ALLOC(route_ids,8*4);ALLOC(route_weights,8*4);ALLOC(logits,154880*4);
-    if(LIE_GLM53_QWEN_PROJECTIONS)ALLOC(qwen_scratch,16384/32*36+4);
+    if(LIE_GLM53_QWEN_PROJECTIONS_PREFILL || LIE_GLM53_QWEN_PROJECTIONS_DECODE)
+        ALLOC(qwen_scratch,16384/32*36+4);
     const uint64_t operator_alloc_end=trace?phase_clock_ns():0;
 #if LIE_GLM53_BATCH_PREFILL
     if(status==LIE_OK)status=lie_glm53_batch_plan_make_for_prefill(context,
         prefill_chunk,&s->batch_plan,e);
     for(unsigned i=0;status==LIE_OK && i<GB_BUFFERS;++i) {
+        if(lie_glm53_batch_stage_backing(i)!=(int)i)continue;
 #if LIE_GLM53_BATCH_FLAT_HC2_ALIAS
         if(i==GB_FLAT) {
             if(s->batch_plan.bytes[GB_HC2]<s->batch_plan.bytes[GB_FLAT])
@@ -239,6 +254,7 @@ static lie_status session_open_mode(const lie_glm53_model *model,uint32_t contex
 #endif
         status=allocate(s,&s->batch[i],s->batch_plan.bytes[i],e);
     }
+    if(status==LIE_OK)lie_glm53_batch_bind_stage_reuse((void **)s->batch);
     if(status==LIE_OK) {
         s->pending_logits=malloc(154880*sizeof(float));
         if(!s->pending_logits)status=fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate completed GLM logits staging");
@@ -455,20 +471,25 @@ static lie_status matrix(lie_glm53_session *s,unsigned layer,lie_glm53_role role
             return fail(e,LIE_BACKEND_FAILED,"Unexpected Flash decode mHC binding");
         return lie_glm53_gpu_hc_decode(s->gpu,out,w,x,e);
     }
+#if LIE_GLM53_QWEN_PROJECTIONS_DECODE
     if(s->phase==LIE_GLM53_DECODE && (role==LIE_GLM53_KDA_F_B || role==LIE_GLM53_KDA_G_B)) {
         if(t->rank!=2 || t->type!=8 || t->ne[0]!=128 || t->ne[1]!=8192 || bank)
             return fail(e,LIE_BACKEND_FAILED,"Unexpected Flash decode low-rank binding");
         return lie_glm53_gpu_qwen_matvec(s->gpu,out,s->qwen_scratch,w,8,128,8192,1,0,x,1,e);
     }
 #endif
-#if LIE_GLM53_QWEN_PROJECTIONS
-    if(s->phase==LIE_GLM53_DECODE && t->type==8 && !(t->ne[0]%256)) {
+#endif
+#if LIE_GLM53_QWEN_PROJECTIONS_PREFILL || LIE_GLM53_QWEN_PROJECTIONS_DECODE
+    const int qwen_phase=lie_glm53_feature_for_phase(
+        s->phase==LIE_GLM53_DECODE,LIE_GLM53_QWEN_PROJECTIONS_PREFILL,
+        LIE_GLM53_QWEN_PROJECTIONS_DECODE);
+    if(qwen_phase && s->phase==LIE_GLM53_DECODE && t->type==8 && !(t->ne[0]%256)) {
         const lie_glm53_qwen_projection p={out,w,t->type,(uint32_t)t->ne[1],
             t->rank==3?(uint32_t)t->ne[2]:1,bank,1};
         return lie_glm53_gpu_qwen_matvecs_decode(s->gpu,s->qwen_scratch,x,
             (uint32_t)t->ne[0],&p,1,e);
     }
-    if((t->type==8 || t->type==10 || t->type==12 || t->type==16) && !(t->ne[0]%256))
+    if(qwen_phase && (t->type==8 || t->type==10 || t->type==12 || t->type==16) && !(t->ne[0]%256))
         return lie_glm53_gpu_qwen_matvec(s->gpu,out,s->qwen_scratch,w,t->type,
             (uint32_t)t->ne[0],(uint32_t)t->ne[1],t->rank==3?(uint32_t)t->ne[2]:1,
             bank,x,role==LIE_GLM53_FFN_DOWN_EXPS && s->phase==LIE_GLM53_DECODE?4:1,e);
@@ -478,11 +499,14 @@ static lie_status matrix(lie_glm53_session *s,unsigned layer,lie_glm53_role role
 static lie_status matrix_pair(lie_glm53_session *s,unsigned layer,
     lie_glm53_role a,lie_glm53_role b,buffer *out_a,buffer *out_b,
     const buffer *x,unsigned bank,lie_error *e) {
-#if LIE_GLM53_QWEN_PROJECTIONS
+#if LIE_GLM53_QWEN_PROJECTIONS_PREFILL || LIE_GLM53_QWEN_PROJECTIONS_DECODE
+    const int qwen_phase=lie_glm53_feature_for_phase(
+        s->phase==LIE_GLM53_DECODE,LIE_GLM53_QWEN_PROJECTIONS_PREFILL,
+        LIE_GLM53_QWEN_PROJECTIONS_DECODE);
     const lie_gguf_tensor *ta=lie_glm53_weight(s->model,layer,a),*tb=lie_glm53_weight(s->model,layer,b);
     if(!ta || !tb || ta->rank<2 || ta->rank>3 || tb->rank<2 || tb->rank>3)
         return fail(e,LIE_BACKEND_FAILED,"Missing GLM paired matrix binding");
-    if((ta->type==8 || ta->type==10 || ta->type==12 || ta->type==16) &&
+    if(qwen_phase && (ta->type==8 || ta->type==10 || ta->type==12 || ta->type==16) &&
        (tb->type==8 || tb->type==10 || tb->type==12 || tb->type==16) && ta->ne[0]==tb->ne[0] && !(ta->ne[0]%256)) {
         const lie_glm53_qwen_projection p[2]={
             {out_a,s->weights[layer][a],ta->type,(uint32_t)ta->ne[1],ta->rank==3?(uint32_t)ta->ne[2]:1,bank,1},
@@ -507,7 +531,31 @@ static lie_status hc_pre(lie_glm53_session *s,unsigned layer,buffer *residual,in
     return lie_glm53_gpu_rms(s->gpu,s->norm,s->collapsed,s->weights[layer][ffn?LIE_GLM53_FFN_NORM:LIE_GLM53_ATTN_NORM],4096,1e-5f,e);
 }
 static lie_status kda(lie_glm53_session *s,unsigned layer,lie_error *e) {
-    DO(matrix_pair(s,layer,LIE_GLM53_KDA_Q,LIE_GLM53_KDA_K,s->q,s->k,s->norm,0,e));DO(matrix(s,layer,LIE_GLM53_KDA_V,s->v,s->norm,0,e));
+#if LIE_GLM53_KDA_QKV_DECODE_GROUP && LIE_GLM53_QWEN_PROJECTIONS_DECODE
+    int qkv_grouped=0;
+    if(s->phase==LIE_GLM53_DECODE) {
+        const lie_glm53_role roles[]={LIE_GLM53_KDA_Q,LIE_GLM53_KDA_K,LIE_GLM53_KDA_V};
+        buffer *outputs[]={s->q,s->k,s->v};
+        lie_glm53_qwen_projection p[3];
+        qkv_grouped=1;
+        for(unsigned i=0;i<3;++i) {
+            const lie_gguf_tensor *t=lie_glm53_weight(s->model,layer,roles[i]);
+            if(!t || t->rank!=2 || t->type!=(i==2?8u:12u) ||
+               t->ne[0]!=4096 || t->ne[1]!=8192) {qkv_grouped=0;break;}
+            p[i]=(lie_glm53_qwen_projection){outputs[i],
+                s->weights[layer][roles[i]],t->type,8192,1,0,1};
+        }
+        if(qkv_grouped)DO(lie_glm53_gpu_qwen_matvecs_decode(s->gpu,
+            s->qwen_scratch,s->norm,4096,p,3,e));
+    }
+    if(!qkv_grouped) {
+        DO(matrix_pair(s,layer,LIE_GLM53_KDA_Q,LIE_GLM53_KDA_K,s->q,s->k,s->norm,0,e));
+        DO(matrix(s,layer,LIE_GLM53_KDA_V,s->v,s->norm,0,e));
+    }
+#else
+    DO(matrix_pair(s,layer,LIE_GLM53_KDA_Q,LIE_GLM53_KDA_K,s->q,s->k,s->norm,0,e));
+    DO(matrix(s,layer,LIE_GLM53_KDA_V,s->v,s->norm,0,e));
+#endif
 #if LIE_GLM53_KYOJIN_KDA_DECODE_GROUP
     int grouped=0;
     if(s->phase==LIE_GLM53_DECODE) {
@@ -602,7 +650,9 @@ static lie_status feed_forward(lie_glm53_session *s,unsigned layer,lie_error *e)
     DO(matrix(s,layer,LIE_GLM53_FFN_GATE_INP,s->route_logits,s->norm,0,e));
     DO(lie_glm53_gpu_route(s->gpu,s->route_ids,s->route_weights,s->route_logits,s->weights[layer][LIE_GLM53_EXP_PROBS_B_BIAS],e));
 #if LIE_GLM53_BATCH_PREFILL
+#if LIE_GLM53_QWEN_PROJECTIONS_DECODE && LIE_GLM53_GPU_SCOPES_DECODE
     if(s->phase==LIE_GLM53_DECODE)return decode_experts(s,layer,e);
+#endif
 #endif
     int32_t ids[8];float weights[8];
     DO(lie_glm53_gpu_read(s->gpu,s->route_ids,ids,sizeof(ids),e));DO(lie_glm53_gpu_read(s->gpu,s->route_weights,weights,sizeof(weights),e));
@@ -651,9 +701,11 @@ lie_status lie_glm53_session_mtp_step(lie_glm53_session *s,int32_t token,
     const lie_glm53_phase previous_phase=s->phase;
     s->phase=LIE_GLM53_DECODE;
     int32_t greedy[2]={-1,1};
+#if LIE_GLM53_BATCH_PREFILL
     uint32_t fault=0;
-    lie_status status=LIE_GLM53_GPU_SCOPES?lie_glm53_gpu_scope_begin(s->gpu,e):LIE_OK;
-    const int submitted_scope=LIE_GLM53_GPU_SCOPES && status==LIE_OK;
+#endif
+    lie_status status=LIE_GLM53_GPU_SCOPES_DECODE?lie_glm53_gpu_scope_begin(s->gpu,e):LIE_OK;
+    const int submitted_scope=LIE_GLM53_GPU_SCOPES_DECODE && status==LIE_OK;
     if(status==LIE_OK)status=lie_gguf_payload_check_identity(s->payload,e);
 #if LIE_GLM53_BATCH_PREFILL
     if(status==LIE_OK)status=lie_glm53_gpu_copy(s->gpu,s->batch[GB_FAULT],s->zero,4,e);
@@ -777,9 +829,9 @@ lie_status lie_glm53_session_mtp_prime(lie_glm53_session *s,
         tokens,count*sizeof(*tokens),e);
     if(status==LIE_OK)status=lie_glm53_gpu_write(s->gpu,s->batch[GB_HC1],
         input_hidden,hidden_elements*sizeof(float),e);
-    if(status==LIE_OK && LIE_GLM53_GPU_SCOPES)
+    if(status==LIE_OK && LIE_GLM53_GPU_SCOPES_PREFILL)
         status=lie_glm53_gpu_scope_begin(s->gpu,e);
-    const int submitted_scope=LIE_GLM53_GPU_SCOPES && status==LIE_OK;
+    const int submitted_scope=LIE_GLM53_GPU_SCOPES_PREFILL && status==LIE_OK;
     if(status==LIE_OK)status=mtp_prime_batch(s,s->mtp_position,(uint32_t)count,e);
     if(submitted_scope) {
         lie_status drained=lie_glm53_gpu_scope_end(s->gpu,status==LIE_OK?e:NULL);
@@ -800,8 +852,10 @@ lie_status lie_glm53_session_mtp_draft_begin(lie_glm53_session *s,
         return fail(e,LIE_WRONG_OWNER,"Wrong GLM session calling thread");
     if(s->failed)return fail(e,LIE_BACKEND_FAILED,"GLM session is poisoned");
     if(!s->mtp_enabled)return fail(e,LIE_UNSUPPORTED,"GLM session was not admitted for MTP");
+#if LIE_GLM53_BATCH_PREFILL
     if(s->mtp_checkpoint_active)
         return fail(e,LIE_INVALID,"GLM MTP target-verification decision is pending");
+#endif
     if(atomic_load_explicit(&s->cancelled,memory_order_acquire))
         return fail(e,LIE_CANCELLED,"GLM session cancelled");
     lie_status status=lie_gguf_payload_check_identity(s->payload,e);
@@ -834,8 +888,10 @@ lie_status lie_glm53_session_mtp_commit_input_prefix(lie_glm53_session *s,
     if(s->failed)return fail(e,LIE_BACKEND_FAILED,"GLM session is poisoned");
     if(!s->mtp_enabled || !s->mtp_predictor_checkpoint_active)
         return fail(e,LIE_INVALID,"GLM MTP predictor has no pending draft");
+#if LIE_GLM53_BATCH_PREFILL
     if(s->mtp_checkpoint_active)
         return fail(e,LIE_INVALID,"GLM MTP target-verification decision is pending");
+#endif
     if(count && (!tokens || !input_hidden))
         return fail(e,LIE_INVALID,"Missing GLM MTP accepted input rows");
     if(count>SIZE_MAX/4096 || hidden_count<count*4096)
@@ -876,8 +932,10 @@ lie_status lie_glm53_session_mtp_reconcile_verified(lie_glm53_session *s,
     if(s->failed)return fail(e,LIE_BACKEND_FAILED,"GLM session is poisoned");
     if(!s->mtp_enabled || !s->mtp_predictor_checkpoint_active)
         return fail(e,LIE_INVALID,"GLM MTP predictor has no pending draft");
+#if LIE_GLM53_BATCH_PREFILL
     if(s->mtp_checkpoint_active)
         return fail(e,LIE_INVALID,"GLM MTP target-verification decision is pending");
+#endif
     if(count>LIE_GLM53_MTP_MAX_DRAFT+1u || (count && (!tokens || !target_hidden_after)))
         return fail(e,LIE_INVALID,"Invalid GLM MTP verified output rows");
     if(count>SIZE_MAX/4096 || hidden_count<count*4096)
@@ -988,10 +1046,14 @@ static lie_status step_token(lie_glm53_session *s,lie_glm53_phase phase,
 #if LIE_GLM53_BATCH_PREFILL
     deferred_decode=phase==LIE_GLM53_DECODE;
 #endif
-    lie_status status=LIE_GLM53_GPU_SCOPES?lie_glm53_gpu_scope_begin(s->gpu,e):LIE_OK;
-    int submitted_scope=LIE_GLM53_GPU_SCOPES && status==LIE_OK;
+    const int use_scope=lie_glm53_feature_for_phase(phase==LIE_GLM53_DECODE,
+        LIE_GLM53_GPU_SCOPES_PREFILL,LIE_GLM53_GPU_SCOPES_DECODE);
+    lie_status status=use_scope?lie_glm53_gpu_scope_begin(s->gpu,e):LIE_OK;
+    int submitted_scope=use_scope && status==LIE_OK;
     int32_t greedy_reduced[2]={-1,1};
+#if LIE_GLM53_BATCH_PREFILL
     uint32_t fault=0;
+#endif
     if(status==LIE_OK)status=lie_gguf_payload_check_identity(s->payload,e);
 #if LIE_GLM53_BATCH_PREFILL
     if(status==LIE_OK && deferred_decode)

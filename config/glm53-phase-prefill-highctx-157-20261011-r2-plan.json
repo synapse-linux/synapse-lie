@@ -1,0 +1,346 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "binaries": {
+    "qwen-both": {
+      "build_id": "glm53-gpu-greedy-decode-candidate-qwen-both-scopes-both",
+      "bytes": 3297648,
+      "path": ".deps/glm53-phase-route-r5/qwen-both-decode-scope-on-synapse-lie-bench",
+      "profile": {
+        "gpu_scope_decode": true,
+        "gpu_scope_prefill": true,
+        "qwen_decode": true,
+        "qwen_prefill": true
+      },
+      "sha256": "e0acefa8ba26a4678e9e9f36f6e0eddd356b81d68d6fe28ae257f31bf8e6e7d1",
+      "staged_path": "candidate/qwen-both/synapse-lie-bench"
+    },
+    "qwen-decode-only": {
+      "build_id": "glm53-gpu-greedy-decode-candidate-qwen-decode-only-scopes-both",
+      "bytes": 3297968,
+      "path": ".deps/glm53-phase-high-context-r1/qwen-decode-only-scope-on-synapse-lie-bench",
+      "profile": {
+        "gpu_scope_decode": true,
+        "gpu_scope_prefill": true,
+        "qwen_decode": true,
+        "qwen_prefill": false
+      },
+      "sha256": "ed63980e369383ea7f9293dbd5cb01c4a437e36ba28f2316c685d7f21b0018e0",
+      "staged_path": "candidate/qwen-decode-only/synapse-lie-bench"
+    }
+  },
+  "boot": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "command_timeout_seconds_each": 1000,
+  "commands": [
+    {
+      "argv": [
+        "candidate/qwen-decode-only/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids-16k.json",
+        "--context",
+        "16512",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "900000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/qwen-decode-only-16k.jsonl"
+      ],
+      "tag": "qwen-decode-only-16k"
+    },
+    {
+      "argv": [
+        "candidate/qwen-both/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids-16k.json",
+        "--context",
+        "16512",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "900000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/qwen-both-16k.jsonl"
+      ],
+      "tag": "qwen-both-16k"
+    },
+    {
+      "argv": [
+        "candidate/qwen-both/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids-128k.json",
+        "--context",
+        "131200",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "900000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/qwen-both-128k.jsonl"
+      ],
+      "tag": "qwen-both-128k"
+    },
+    {
+      "argv": [
+        "candidate/qwen-decode-only/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids-128k.json",
+        "--context",
+        "131200",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "900000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/qwen-decode-only-128k.jsonl"
+      ],
+      "tag": "qwen-decode-only-128k"
+    }
+  ],
+  "coordination_file": "config/glm53-phase-prefill-highctx-157-20261011-r2-coordination.json",
+  "cpu_limit_celsius": 98,
+  "future_grant": false,
+  "host": "192.168.5.157",
+  "input_preflights": [
+    {
+      "argv": [
+        "candidate/qwen-decode-only/synapse-lie-bench",
+        "--build-info"
+      ],
+      "tag": "preflight-qwen-decode-only"
+    },
+    {
+      "argv": [
+        "candidate/qwen-both/synapse-lie-bench",
+        "--build-info"
+      ],
+      "tag": "preflight-qwen-both"
+    }
+  ],
+  "inputs": {
+    "physical-ids-128k": {
+      "bytes": 620694,
+      "path": "evidence/glm53-existing-bench-input-131072-r1/physical-ids.json",
+      "sha256": "c28c9f84ee5f7e501fe251964443439083d7459aad294d8d907ba3c5374e2f39",
+      "staged_path": "physical-ids-128k.json",
+      "token_count": 131072
+    },
+    "physical-ids-16k": {
+      "bytes": 78084,
+      "path": "evidence/glm53-existing-bench-input-16384-r1/physical-ids.json",
+      "sha256": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+      "staged_path": "physical-ids-16k.json",
+      "token_count": 16384
+    }
+  },
+  "minimum_available_memory_bytes": 120259084288,
+  "model_path": "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+  "model_stat": [
+    53,
+    786094,
+    96505816384,
+    1787989371366313995,
+    1787989421761133727,
+    1787939182094821252
+  ],
+  "no_quality_gate": true,
+  "predecessor": {
+    "label": "halo-q2-r11-cold-eos-20261011-r1",
+    "release_sha256": "33298ef12bc1ef658b82bba10400549d74d47a4fc1e54d4c4cd3e9c7642cebcb",
+    "retired_groups": [
+      833131,
+      833135,
+      833136,
+      833137,
+      833138,
+      833139,
+      833140,
+      833162,
+      833169,
+      833174,
+      833182,
+      833189,
+      833382,
+      833388
+    ],
+    "retired_identities": [
+      {
+        "pid": 833134,
+        "start_ticks": 26916017
+      },
+      {
+        "pid": 833139,
+        "start_ticks": 26917508
+      },
+      {
+        "pid": 833138,
+        "start_ticks": 26917406
+      },
+      {
+        "pid": 833137,
+        "start_ticks": 26917304
+      },
+      {
+        "pid": 833135,
+        "start_ticks": 26917100
+      },
+      {
+        "pid": 833136,
+        "start_ticks": 26917202
+      },
+      {
+        "pid": 833182,
+        "start_ticks": 26931029
+      },
+      {
+        "pid": 833174,
+        "start_ticks": 26928726
+      },
+      {
+        "pid": 833169,
+        "start_ticks": 26926424
+      },
+      {
+        "pid": 833140,
+        "start_ticks": 26917609
+      },
+      {
+        "pid": 833162,
+        "start_ticks": 26922113
+      },
+      {
+        "pid": 833189,
+        "start_ticks": 26932733
+      },
+      {
+        "pid": 833382,
+        "start_ticks": 27089141
+      },
+      {
+        "pid": 833388,
+        "start_ticks": 27089164
+      },
+      {
+        "pid": 833390,
+        "start_ticks": 27089179
+      },
+      {
+        "pid": 833390,
+        "start_ticks": 27089179
+      },
+      {
+        "pid": 833389,
+        "start_ticks": 27089174
+      },
+      {
+        "pid": 833388,
+        "start_ticks": 27089164
+      }
+    ],
+    "strong_closure_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-q2-r11-cold-eos-20261011-r1/strong-closure.json",
+    "strong_closure_sha256": "83776146477e45cd073dfd7f49c10f2f7facbe3cbe9f54d5aed25618a43afe07"
+  },
+  "previous_attempts": [
+    {
+      "note": "Five-profile 2K matrix; candidate decode profile identified, prefill unqualified.",
+      "release_sha256": "c6103f0ba9c1a70aae505f988dbfe812ace7d71d38fba9422ee5abeef9cedb38",
+      "run_id": "glm53-phase-route-core2k-157-20261011-r5",
+      "strong_closure_sha256": "ea121de23c03a24f82d848b7cfd398334f99165e28615e771ffffe5982028c53"
+    },
+    {
+      "admitted": false,
+      "failure": "Runner referenced predecessor path through plan before loading it; failure happened before admission/staging/model request, all five FDs were released.",
+      "plan_sha256": "9ca61052aaa2eb498d93070a37969166887ff988806dbd15bc86ea0e32374521",
+      "result_sha256": "6c8b8dc4a2c75f1c69ca6e9aff20e5dd9f9c7494843b8f44a73f0ab028a6706f",
+      "run_id": "glm53-phase-prefill-highctx-157-20261011-r1"
+    }
+  ],
+  "previous_registry_sha256": "5510ecc5a770ad4abbc438928e39643b2921dbbc5f7ac1f82bd2aa02c55bb696",
+  "review_requirements": "CPU-only review verifies each build ID, exact physical IDs, event sequence, context/chunk/user/TG/cache/output geometry, canonical phase timers, and paired PP/TG deltas by context. It has no quality or output-equality gate.",
+  "reviewer": "tests/review_glm53_phase_prefill_highctx_157.py",
+  "reviewer_sha256": "bf2d63c85e4b3fbda613505280127252dcfd9f16d63824df1fe06c2ee5ca8349",
+  "run_id": "glm53-phase-prefill-highctx-157-20261011-r2",
+  "runner": "tools/glm53-phase-prefill-highctx-157-20261011-r2-window.py",
+  "runner_sha256": "0b307578da6b7f169f5c7f68a237032ac01539dbb4b65bec548ac6aa0d77dbe6",
+  "schema": "synapse-lie.glm53-phase-prefill-highctx-157-plan.v1",
+  "scope": "Four original GLM Q2 C1 direct-core requests: prefill Qwen projections OFF/ON at 16K and 128K. Hold Qwen decode projections ON and both prefill/decode GPU scopes ON in every arm; identical saved physical IDs per context, chunk2048/TG128/cache0, one sample, stop at first failure. Diagnostic PP/TG only; no quality gate.",
+  "source_pins": {
+    "../cache-token-identity/evidence/halo-q2-r11-cold-eos-20261011-r1/manifest.json": "18f7648032efa84f8b935e3aee23802a4ba3ed72ddf650aca76b31b43b158ab5",
+    "../cache-token-identity/evidence/halo-q2-r11-cold-eos-20261011-r1/release.json": "33298ef12bc1ef658b82bba10400549d74d47a4fc1e54d4c4cd3e9c7642cebcb",
+    "../cache-token-identity/evidence/halo-q2-r11-cold-eos-20261011-r1/strong-closure.json": "83776146477e45cd073dfd7f49c10f2f7facbe3cbe9f54d5aed25618a43afe07",
+    ".deps/glm53-phase-route-r5/build-manifest.json": "bc060192aa38e1b3572764fe2b59ed609d792e5612cd83c3fb54b1abf9aae7a8",
+    "cmake/glm53/CMakeLists.txt": "bc1e0c17b732d791ed00356b557625a240c2867b39906a1189ffea72581735dc",
+    "cmake/glm53/KyojinCandidate.cmake": "6cc619c72ae242918991e62242964cbce2d6745eac7f700a42fef3e1e79eecb3",
+    "evidence/glm53-existing-bench-input-131072-r1/physical-ids.json": "c28c9f84ee5f7e501fe251964443439083d7459aad294d8d907ba3c5374e2f39",
+    "evidence/glm53-existing-bench-input-16384-r1/physical-ids.json": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+    "evidence/glm53-phase-prefill-highctx-157-20261011-r1/local-invocation.json": "1399e9ab713ec5a0abfe8bbfc4188436d973cae5e98c8561a9c9405e938fceb4",
+    "evidence/glm53-phase-prefill-highctx-157-20261011-r1/ssh-result.json": "6c8b8dc4a2c75f1c69ca6e9aff20e5dd9f9c7494843b8f44a73f0ab028a6706f",
+    "evidence/glm53-phase-prefill-highctx-157-20261011-r1/ssh.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-phase-prefill-highctx-157-20261011-r1/ssh.stdout": "b6172f6c490fccc36c3181bf54742e0fc32ce34db47c3a908857ab3c750c1419",
+    "evidence/glm53-phase-route-core2k-157-20261011-r5/remote/release.json": "c6103f0ba9c1a70aae505f988dbfe812ace7d71d38fba9422ee5abeef9cedb38",
+    "evidence/glm53-phase-route-core2k-157-20261011-r5/remote/strong-closure.json": "ea121de23c03a24f82d848b7cfd398334f99165e28615e771ffffe5982028c53",
+    "src/models/glm53/decode.inc": "0d4e4fa22b0a08cc0ee53c238b312e445321010fec5e6758dad016dfb70d9410",
+    "src/models/glm53/executor.c": "cc64e454694539e0cd45d5ce6e25ef713f0f450ec050a701015112ff32a244fd",
+    "src/models/glm53/phase_policy.h": "41a2608bf74d46b41967cd8120f357b41ad25675a67e5d288dbd0069add00c89",
+    "src/models/glm53/session.c": "040ac3aa8cb1da3f796e6f59d0402ef39543fd211bce56e74e972875aabbe176",
+    "tests/review_glm53_phase_prefill_highctx_157.py": "bf2d63c85e4b3fbda613505280127252dcfd9f16d63824df1fe06c2ee5ca8349",
+    "tools/glm53-phase-prefill-highctx-157-20261011-r2-window.py": "0b307578da6b7f169f5c7f68a237032ac01539dbb4b65bec548ac6aa0d77dbe6"
+  },
+  "stage": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-phase-prefill-highctx-157-20261011-r2",
+  "window_timeout_seconds": 3600
+}

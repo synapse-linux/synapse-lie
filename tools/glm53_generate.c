@@ -19,11 +19,19 @@ static lie_status append(const lie_glm53_tokenizer *tok,const char *text,int spe
     return s;
 }
 int main(int argc,char **argv) {
-#if LIE_GLM53_QWEN_PROJECTIONS
-    fprintf(stderr,"GLM numerical path: explicit Qwen Q8_1 projection candidate (unqualified model quality)\n");
+#if LIE_GLM53_QWEN_PROJECTIONS_PREFILL && LIE_GLM53_QWEN_PROJECTIONS_DECODE
+    fprintf(stderr,"GLM numerical path: Qwen Q8_1 projection candidate for prefill and decode (unqualified model quality)\n");
+#elif LIE_GLM53_QWEN_PROJECTIONS_PREFILL
+    fprintf(stderr,"GLM numerical path: Qwen Q8_1 projection candidate for prefill only (unqualified model quality)\n");
+#elif LIE_GLM53_QWEN_PROJECTIONS_DECODE
+    fprintf(stderr,"GLM numerical path: Qwen Q8_1 projection candidate for decode only (unqualified model quality)\n");
 #endif
-#if LIE_GLM53_GPU_SCOPES
-    fprintf(stderr,"GLM submission path: explicit completed-token GPU scope candidate (unqualified GPU/model/performance)\n");
+#if LIE_GLM53_GPU_SCOPES_PREFILL && LIE_GLM53_GPU_SCOPES_DECODE
+    fprintf(stderr,"GLM submission scopes: prefill and decode candidates (unqualified GPU/model/performance)\n");
+#elif LIE_GLM53_GPU_SCOPES_PREFILL
+    fprintf(stderr,"GLM submission scopes: prefill candidate only (unqualified GPU/model/performance)\n");
+#elif LIE_GLM53_GPU_SCOPES_DECODE
+    fprintf(stderr,"GLM submission scopes: decode candidate only (unqualified GPU/model/performance)\n");
 #endif
     const char *path=NULL,*prompt=NULL;unsigned context=256,maximum=96;int rendered=0;
     for(int i=1;i<argc;++i) {

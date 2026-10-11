@@ -1,0 +1,108 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "binaries": {
+    "candidate": {
+      "build_info": {
+        "build_id": "glm53-gpu-greedy-decode-candidate-qwen-decode-only-scopes-both-stage-reuse-kda-qkv-decode-group",
+        "dense_sampling": "owned-C17-greedy; GLM-template-Low",
+        "engine": "LIE-owned-GLM53-HIP-F32router-prefill-candidate",
+        "event": "identity",
+        "execution": "LIE-reactive-ready-batch",
+        "mode": "ar",
+        "output_limit": 128,
+        "ownership": "C17 GLM graph/state/contracts; selected HIP operators",
+        "pp_target": 2048,
+        "prefill_chunk": 2048,
+        "program": "synapse-lie-bench",
+        "repetitions": 1,
+        "schema": "synapse-lie.bench.v1",
+        "scope": "simplified direct executor; physical-prefix reuse, not HTTP conversation/cache restore or independent kernels",
+        "source_pin": "Kyojin chunk KDA: 9b43d671640f227277dad68002679f9857aba336; Qwen MMQ: Gufo f783fedb9bea2ec7de941f6da4e02f4a4596b29e + retained LIE; residual Flash KDA: kyuz0 4738e702dbb1eeba2a3296b9bbd153e586a76f70",
+        "suite": "single",
+        "synthetic": false,
+        "timing_clock": "CLOCK_MONOTONIC",
+        "unsupported": "MTP, cold-file loading, allocation-exact HIP peak, quality/FP64 oracle",
+        "wall_clock_scope": "CLOCK_REALTIME for telemetry correlation only; durations use monotonic phase bounds",
+        "warmups": 1
+      },
+      "bytes": 3284256,
+      "path": ".deps/glm53-stage-qkv-20261012/candidate/synapse-lie-bench",
+      "sha256": "12b3c2dd40cd2f343db8e08544ea8347f04a1e8ac35e136d8c2ff0292dbf64ab"
+    },
+    "control": {
+      "build_info": {
+        "build_id": "glm53-gpu-greedy-decode-candidate-qwen-decode-only-scopes-both",
+        "dense_sampling": "owned-C17-greedy; GLM-template-Low",
+        "engine": "LIE-owned-GLM53-HIP-F32router-prefill-candidate",
+        "event": "identity",
+        "execution": "LIE-reactive-ready-batch",
+        "mode": "ar",
+        "output_limit": 128,
+        "ownership": "C17 GLM graph/state/contracts; selected HIP operators",
+        "pp_target": 2048,
+        "prefill_chunk": 2048,
+        "program": "synapse-lie-bench",
+        "repetitions": 1,
+        "schema": "synapse-lie.bench.v1",
+        "scope": "simplified direct executor; physical-prefix reuse, not HTTP conversation/cache restore or independent kernels",
+        "source_pin": "Kyojin chunk KDA: 9b43d671640f227277dad68002679f9857aba336; Qwen MMQ: Gufo f783fedb9bea2ec7de941f6da4e02f4a4596b29e + retained LIE; residual Flash KDA: kyuz0 4738e702dbb1eeba2a3296b9bbd153e586a76f70",
+        "suite": "single",
+        "synthetic": false,
+        "timing_clock": "CLOCK_MONOTONIC",
+        "unsupported": "MTP, cold-file loading, allocation-exact HIP peak, quality/FP64 oracle",
+        "wall_clock_scope": "CLOCK_REALTIME for telemetry correlation only; durations use monotonic phase bounds",
+        "warmups": 1
+      },
+      "bytes": 3283872,
+      "path": ".deps/glm53-stage-qkv-20261012/control/synapse-lie-bench",
+      "sha256": "973e9763fc22c11baf201c9c3c9720c641d7e1e79be42ea396bf7b158a3ea9cc"
+    }
+  },
+  "cache_reuse": false,
+  "candidate": {
+    "bench_sha256": "69e6eec21efe3513cbc9d06fe837c21988f8d4652061eca2a8c42ad4f03f0168",
+    "decode_ns": 10018957138,
+    "decode_tps": 12.775780776077015,
+    "first_token_ns": 11139179921,
+    "prefill_ns": 5770992073,
+    "prefill_tps": 354.87832492124096,
+    "total_ns": 22133326949
+  },
+  "candidate_delta_percent": {
+    "decode_tps": 0.1453919784200952,
+    "prefill_tps": -21.965718423540103
+  },
+  "chunk_tokens": 2048,
+  "closure": {
+    "collected_artifacts": 36,
+    "collection_sha256": "cb4880a1afa2b4b6f53f72d639641dca5912b193d103919752259a0e7319e85e",
+    "external_closure_sha256": "e9ff73f07de89e006aff221c00fa29dadf2430449bba4f3601df17397862c2e2",
+    "hash_mismatches": 0,
+    "independent_review_sha256": "a25ffcae9c400541ea84ac25930df4b07719fc65e9faa6e9c6c22e7a91062dda",
+    "initial_external_checker_exit_code": 1,
+    "initial_external_checker_reason": "Old four-run artifact-count threshold 40 was unsuitable for two runs; corrected to 30 and read-only recheck exited0.",
+    "release_sha256": "3981e6b1e9d5983af18552075dc27a7ed4b7abfeb28ab455f1ea88e12d819116",
+    "strong_closure_sha256": "3e68f9b65a1e353425ea1a06ec5e93fab88764b610bdf0ed602299503877f978"
+  },
+  "context_capacity": 4096,
+  "control": {
+    "bench_sha256": "07e5da12a868278aa7323209ff9a8fb2ef79146d1ad30102e1d4d48b836dd92d",
+    "decode_ns": 10033523898,
+    "decode_tps": 12.75723278294224,
+    "first_token_ns": 52531409015,
+    "prefill_ns": 4503352204,
+    "prefill_tps": 454.7723356349767,
+    "total_ns": 63527635683
+  },
+  "future_grant": false,
+  "generated_tokens": 128,
+  "interpretation": "Decode +0.145% is below a credible one-shot signal. Prefill -21.966% is a substantial one-shot regression but cannot be attributed conclusively without reverse-order confirmation. Keep both new switches opt-in/OFF; no quality gate applied. At 2K stage reuse is a storage experiment, not a high-context result.",
+  "plan_sha256": "bc4fc8e9101b896b40dac2e8378b46e8178141256f68caeab8e3b7c9f86ea6d2",
+  "prompt_tokens": 2048,
+  "review_exit_code": 0,
+  "run_exit_code": 0,
+  "run_id": "glm53-stage-qkv-core2k-157-20261012-r1",
+  "samples_per_arm": 1,
+  "schema": "synapse-lie.glm53-stage-qkv-core2k-result.v1",
+  "users": 1
+}

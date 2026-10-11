@@ -8,6 +8,9 @@
 #ifndef LIE_GLM53_BATCH_FLAT_HC2_ALIAS
 #define LIE_GLM53_BATCH_FLAT_HC2_ALIAS 0
 #endif
+#ifndef LIE_GLM53_BATCH_STAGE_REUSE
+#define LIE_GLM53_BATCH_STAGE_REUSE 0
+#endif
 #define LIE_GLM53_DSA_VERIFY_SPLITS 12u
 #define LIE_GLM53_MAX_BATCH_TOKENS 4096u
 /* One causal suffix, not independent request rows. C17 owns every allocation;
@@ -26,6 +29,33 @@ enum {
 static inline void lie_glm53_batch_bind_flat(void **buffers) {
 #if LIE_GLM53_BATCH_FLAT_HC2_ALIAS
     if(buffers)buffers[GB_FLAT]=buffers[GB_HC2];
+#else
+    (void)buffers;
+#endif
+}
+/* During DSA attention HC1 and all FFN intermediates are retired. Their
+ * storage can back the score/query/value planes until attention completes;
+ * the stream then writes the FFN intermediates. None of these owners swap. */
+static inline int lie_glm53_batch_stage_backing(unsigned index) {
+#if LIE_GLM53_BATCH_STAGE_REUSE
+    switch(index) {
+    case GB_SCORES: return GB_HC1;
+    case GB_Q_LOW: return GB_FF_GATE;
+    case GB_ATTENDED: return GB_FF_UP;
+    case GB_DSA_Q: return GB_FF_MID;
+    default: break;
+    }
+#endif
+    return (int)index;
+}
+static inline void lie_glm53_batch_bind_stage_reuse(void **buffers) {
+#if LIE_GLM53_BATCH_STAGE_REUSE
+    if(buffers) {
+        buffers[GB_SCORES]=buffers[GB_HC1];
+        buffers[GB_Q_LOW]=buffers[GB_FF_GATE];
+        buffers[GB_ATTENDED]=buffers[GB_FF_UP];
+        buffers[GB_DSA_Q]=buffers[GB_FF_MID];
+    }
 #else
     (void)buffers;
 #endif

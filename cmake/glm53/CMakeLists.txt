@@ -9,16 +9,26 @@ option(LIE_GLM53_HIP "Build the explicit C17 GLM executor with HIP numerical por
 option(LIE_GLM53_BENCH "Link the owned GLM provider into the existing synapse-lie-bench" OFF)
 option(LIE_GLM53_MTP "Expose the embedded GLM predictor through explicit benchmark MTP admission" OFF)
 option(LIE_GLM53_QWEN_PROJECTIONS "Explicit unqualified Qwen Q8_1 projection candidate" OFF)
+option(LIE_GLM53_QWEN_PROJECTIONS_PREFILL
+  "Select Qwen projection kernels for prefill independently" ${LIE_GLM53_QWEN_PROJECTIONS})
+option(LIE_GLM53_QWEN_PROJECTIONS_DECODE
+  "Select Qwen projection kernels for decode independently" ${LIE_GLM53_QWEN_PROJECTIONS})
 option(LIE_GLM53_GPU_SCOPES "Explicit completed-token GPU submission scope candidate" OFF)
+option(LIE_GLM53_GPU_SCOPES_PREFILL
+  "Enable submission scopes for prefill independently" ${LIE_GLM53_GPU_SCOPES})
+option(LIE_GLM53_GPU_SCOPES_DECODE
+  "Enable submission scopes for decode independently" ${LIE_GLM53_GPU_SCOPES})
 option(LIE_GLM53_GREEDY_DECODE "Reduce greedy decode logits on GPU and return one token" OFF)
 option(LIE_GLM53_QWEN_MMQ "Compile selected multi-token Qwen matrix numerical candidate" OFF)
 option(LIE_GLM53_BATCH_PREFILL "Explicit unqualified layer-wise Flash prefill candidate" OFF)
 option(LIE_GLM53_BATCH_FLAT_HC2_ALIAS "Reuse the retired prefill flat buffer as the next HC2 output" OFF)
+option(LIE_GLM53_BATCH_STAGE_REUSE "Reuse retired attention/pre-FFN batch storage for temporary DSA planes" OFF)
 option(LIE_GLM53_PREFILL_CHUNK4096 "Use Kyojin-style 4096-row outer prefill chunks" OFF)
 option(LIE_GLM53_HC_FUSED_PREFILL "Experimental Kyojin fused original-BF16 mHC prefill" OFF)
 option(LIE_GLM53_HC_APPLY_FUSED_PREFILL "Fuse attention mHC apply with following FFN mHC prefill" OFF)
 option(LIE_GLM53_KYOJIN_KDA "Experimental BF16 chunk KDA; numerical drift is not qualified" OFF)
 option(LIE_GLM53_KYOJIN_KDA_DECODE_GROUP "Group original-Q8 KDA decode input projections under one prepared activation" OFF)
+option(LIE_GLM53_KDA_QKV_DECODE_GROUP "Group original-format KDA Q/K/V decode projections under one prepared activation" OFF)
 option(LIE_GLM53_KDA_BLOCK_INVERSE "Experimental Kyojin-style block-16 KDA triangular solve" OFF)
 option(LIE_GLM53_KDA_FUSED_PREP "Experimental staged one-CTA KDA intra/off-diagonal preparation and block-16 solve" OFF)
 option(LIE_GLM53_BF16_MATRIX "Experimental compensated BF16 matrix prefill" OFF)
@@ -92,6 +102,9 @@ if(LIE_GLM53_INDEX_SCORE_TILE512 AND NOT LIE_GLM53_BATCH_PREFILL)
 endif()
 if(LIE_GLM53_BATCH_FLAT_HC2_ALIAS AND NOT LIE_GLM53_BATCH_PREFILL)
   message(FATAL_ERROR "Batch flat/HC2 storage alias requires batched prefill")
+endif()
+if(LIE_GLM53_BATCH_STAGE_REUSE AND NOT LIE_GLM53_BATCH_PREFILL)
+  message(FATAL_ERROR "Batch stage storage reuse requires batched prefill")
 endif()
 if(LIE_GLM53_DSA_DECODE_SPLIT AND NOT LIE_GLM53_BATCH_PREFILL)
   message(FATAL_ERROR "Split-key DSA decode requires the explicit Flash session path")
@@ -178,8 +191,12 @@ if(LIE_GLM53_KYOJIN_KDA AND NOT LIE_GLM53_BATCH_PREFILL)
   message(FATAL_ERROR "Kyojin chunk KDA requires explicit batched prefill")
 endif()
 if(LIE_GLM53_KYOJIN_KDA_DECODE_GROUP AND
-   (NOT LIE_GLM53_BATCH_PREFILL OR NOT LIE_GLM53_QWEN_PROJECTIONS))
+   (NOT LIE_GLM53_BATCH_PREFILL OR NOT LIE_GLM53_QWEN_PROJECTIONS_DECODE))
   message(FATAL_ERROR "Kyojin KDA decode grouping requires batched prefill and Qwen projections")
+endif()
+if(LIE_GLM53_KDA_QKV_DECODE_GROUP AND
+   (NOT LIE_GLM53_BATCH_PREFILL OR NOT LIE_GLM53_QWEN_PROJECTIONS_DECODE))
+  message(FATAL_ERROR "KDA Q/K/V decode grouping requires batched prefill and Qwen decode projections")
 endif()
 if(LIE_GLM53_KDA_BLOCK_INVERSE AND NOT LIE_GLM53_KYOJIN_KDA)
   message(FATAL_ERROR "Block-16 KDA inverse requires explicit Kyojin chunk KDA")
@@ -204,8 +221,8 @@ if(LIE_GLM53_PV_PACKED_PROBS AND LIE_GLM53_PV_SUM_IN_PV)
   message(FATAL_ERROR "Choose one sparse PV probability experiment")
 endif()
 if(LIE_GLM53_BATCH_PREFILL AND
-   (NOT LIE_GLM53_QWEN_MMQ OR NOT LIE_GLM53_QWEN_PROJECTIONS OR NOT LIE_GLM53_GPU_SCOPES))
-  message(FATAL_ERROR "Flash batched prefill requires explicit Qwen MMQ, projections and GPU scopes")
+   (NOT LIE_GLM53_QWEN_MMQ OR NOT LIE_GLM53_GPU_SCOPES_PREFILL))
+  message(FATAL_ERROR "Flash batched prefill requires explicit Qwen MMQ and prefill GPU scopes")
 endif()
 if(LIE_GLM53_PREFILL_CHUNK4096 AND NOT LIE_GLM53_BATCH_PREFILL)
   message(FATAL_ERROR "4096-row chunks require the explicit Flash batched prefill graph")
@@ -244,6 +261,7 @@ target_compile_definitions(lie_glm53 PUBLIC
   LIE_GLM53_IQ2_PAIR_ADAPTIVE=$<BOOL:${LIE_GLM53_IQ2_PAIR_ADAPTIVE}>
   LIE_GLM53_INDEX_SCORE_TILE512=$<BOOL:${LIE_GLM53_INDEX_SCORE_TILE512}>
   LIE_GLM53_BATCH_FLAT_HC2_ALIAS=$<BOOL:${LIE_GLM53_BATCH_FLAT_HC2_ALIAS}>
+  LIE_GLM53_BATCH_STAGE_REUSE=$<BOOL:${LIE_GLM53_BATCH_STAGE_REUSE}>
   LIE_GLM53_DSA_DECODE_SPLIT=$<BOOL:${LIE_GLM53_DSA_DECODE_SPLIT}>
   LIE_GLM53_DSA_VERIFY_SPLIT=$<BOOL:${LIE_GLM53_DSA_VERIFY_SPLIT}>)
 target_link_libraries(lie_glm53 PUBLIC PkgConfig::PCRE2)
@@ -474,11 +492,16 @@ if(LIE_GLM53_HIP)
     LIE_GLM53_BF16_MATRIX=$<BOOL:${LIE_GLM53_BF16_MATRIX}>
     LIE_GLM53_KYOJIN_KDA=$<BOOL:${LIE_GLM53_KYOJIN_KDA}>
     LIE_GLM53_KYOJIN_KDA_DECODE_GROUP=$<BOOL:${LIE_GLM53_KYOJIN_KDA_DECODE_GROUP}>
+    LIE_GLM53_KDA_QKV_DECODE_GROUP=$<BOOL:${LIE_GLM53_KDA_QKV_DECODE_GROUP}>
     LIE_GLM53_BATCH_PREFILL=$<BOOL:${LIE_GLM53_BATCH_PREFILL}>
     LIE_GLM53_PREFILL_CHUNK4096=$<BOOL:${LIE_GLM53_PREFILL_CHUNK4096}>
     LIE_GLM53_QWEN_PROJECTIONS=$<BOOL:${LIE_GLM53_QWEN_PROJECTIONS}>
+    LIE_GLM53_QWEN_PROJECTIONS_PREFILL=$<BOOL:${LIE_GLM53_QWEN_PROJECTIONS_PREFILL}>
+    LIE_GLM53_QWEN_PROJECTIONS_DECODE=$<BOOL:${LIE_GLM53_QWEN_PROJECTIONS_DECODE}>
     LIE_GLM53_INDEX_CANDIDATE_DIAG=$<BOOL:${LIE_GLM53_INDEX_CANDIDATE_DIAG}>
     LIE_GLM53_GPU_SCOPES=$<BOOL:${LIE_GLM53_GPU_SCOPES}>
+    LIE_GLM53_GPU_SCOPES_PREFILL=$<BOOL:${LIE_GLM53_GPU_SCOPES_PREFILL}>
+    LIE_GLM53_GPU_SCOPES_DECODE=$<BOOL:${LIE_GLM53_GPU_SCOPES_DECODE}>
     LIE_GLM53_GREEDY_DECODE=$<BOOL:${LIE_GLM53_GREEDY_DECODE}>)
   target_link_libraries(lie_glm53_executor PUBLIC lie_glm53 lie_glm53_gpu Threads::Threads m)
   add_executable(synapse-lie-glm53 "${LIE_ROOT}/tools/glm53_generate.c")
@@ -496,6 +519,15 @@ if(BUILD_TESTING)
   find_package(Python3 REQUIRED COMPONENTS Interpreter)
   add_test(NAME glm53_bf16_role_trace COMMAND "${Python3_EXECUTABLE}"
     "${LIE_ROOT}/tests/glm53_bf16_role_trace_test.py")
+  add_executable(test_glm53_phase_policy "${LIE_ROOT}/tests/glm53_phase_policy.c")
+  target_compile_definitions(test_glm53_phase_policy PRIVATE
+    LIE_GLM53_QWEN_PROJECTIONS=$<BOOL:${LIE_GLM53_QWEN_PROJECTIONS}>
+    LIE_GLM53_QWEN_PROJECTIONS_PREFILL=$<BOOL:${LIE_GLM53_QWEN_PROJECTIONS_PREFILL}>
+    LIE_GLM53_QWEN_PROJECTIONS_DECODE=$<BOOL:${LIE_GLM53_QWEN_PROJECTIONS_DECODE}>
+    LIE_GLM53_GPU_SCOPES=$<BOOL:${LIE_GLM53_GPU_SCOPES}>
+    LIE_GLM53_GPU_SCOPES_PREFILL=$<BOOL:${LIE_GLM53_GPU_SCOPES_PREFILL}>
+    LIE_GLM53_GPU_SCOPES_DECODE=$<BOOL:${LIE_GLM53_GPU_SCOPES_DECODE}>)
+  add_test(NAME glm53_phase_policy COMMAND test_glm53_phase_policy)
   if(LIE_GLM53_BENCH)
     add_test(NAME glm53_quality_input_cpu COMMAND "${Python3_EXECUTABLE}"
       "${LIE_ROOT}/tests/glm53_quality_input_test.py" $<TARGET_FILE:synapse-lie-bench>)
@@ -563,10 +595,15 @@ if(BUILD_TESTING)
     LIE_GLM53_ROUTER_MATRIX=$<BOOL:${LIE_GLM53_ROUTER_MATRIX}>
     LIE_GLM53_BF16_MATRIX=$<BOOL:${LIE_GLM53_BF16_MATRIX}>
     LIE_GLM53_KYOJIN_KDA=$<BOOL:${LIE_GLM53_KYOJIN_KDA}>
+    LIE_GLM53_KDA_QKV_DECODE_GROUP=$<BOOL:${LIE_GLM53_KDA_QKV_DECODE_GROUP}>
     LIE_GLM53_BATCH_PREFILL=$<BOOL:${LIE_GLM53_BATCH_PREFILL}>
     LIE_GLM53_PREFILL_CHUNK4096=$<BOOL:${LIE_GLM53_PREFILL_CHUNK4096}>
     LIE_GLM53_QWEN_PROJECTIONS=$<BOOL:${LIE_GLM53_QWEN_PROJECTIONS}>
-    LIE_GLM53_GPU_SCOPES=$<BOOL:${LIE_GLM53_GPU_SCOPES}>)
+    LIE_GLM53_QWEN_PROJECTIONS_PREFILL=$<BOOL:${LIE_GLM53_QWEN_PROJECTIONS_PREFILL}>
+    LIE_GLM53_QWEN_PROJECTIONS_DECODE=$<BOOL:${LIE_GLM53_QWEN_PROJECTIONS_DECODE}>
+    LIE_GLM53_GPU_SCOPES=$<BOOL:${LIE_GLM53_GPU_SCOPES}>
+    LIE_GLM53_GPU_SCOPES_PREFILL=$<BOOL:${LIE_GLM53_GPU_SCOPES_PREFILL}>
+    LIE_GLM53_GPU_SCOPES_DECODE=$<BOOL:${LIE_GLM53_GPU_SCOPES_DECODE}>)
   add_test(NAME glm53_session_lifetime COMMAND "${Python3_EXECUTABLE}"
     "${LIE_ROOT}/tests/glm53_session_lifetime_test.py" "$<TARGET_FILE:test_glm53_session_lifetime>"
     "${CMAKE_CURRENT_BINARY_DIR}/session-fixtures")
@@ -584,11 +621,14 @@ if(BUILD_TESTING)
     LIE_GLM53_ROUTER_MATRIX=$<BOOL:${LIE_GLM53_ROUTER_MATRIX}>
     LIE_GLM53_BF16_MATRIX=$<BOOL:${LIE_GLM53_BF16_MATRIX}>
     LIE_GLM53_KYOJIN_KDA=$<BOOL:${LIE_GLM53_KYOJIN_KDA}>
+    LIE_GLM53_KDA_QKV_DECODE_GROUP=$<BOOL:${LIE_GLM53_KDA_QKV_DECODE_GROUP}>
     LIE_GLM53_Q8_WIDE_F16=$<BOOL:${LIE_GLM53_Q8_WIDE_F16}>
     LIE_GLM53_Q8_DENSE_I8_BK4=$<BOOL:${LIE_GLM53_Q8_DENSE_I8_BK4}>
     LIE_GLM53_BATCH_PREFILL=$<BOOL:${LIE_GLM53_BATCH_PREFILL}>
     LIE_GLM53_PREFILL_CHUNK4096=$<BOOL:${LIE_GLM53_PREFILL_CHUNK4096}>
     LIE_GLM53_QWEN_PROJECTIONS=$<BOOL:${LIE_GLM53_QWEN_PROJECTIONS}>
+    LIE_GLM53_QWEN_PROJECTIONS_PREFILL=$<BOOL:${LIE_GLM53_QWEN_PROJECTIONS_PREFILL}>
+    LIE_GLM53_QWEN_PROJECTIONS_DECODE=$<BOOL:${LIE_GLM53_QWEN_PROJECTIONS_DECODE}>
     LIE_GLM53_GREEDY_DECODE=$<BOOL:${LIE_GLM53_GREEDY_DECODE}>)
   add_test(NAME glm53_executor_contract COMMAND test_glm53_executor_contract)
   set_tests_properties(glm53_gguf_parser glm53_binding_state PROPERTIES TIMEOUT 120)
@@ -600,9 +640,12 @@ if(BUILD_TESTING)
     LIE_GLM53_ROUTER_MATRIX=$<BOOL:${LIE_GLM53_ROUTER_MATRIX}>
     LIE_GLM53_BF16_MATRIX=$<BOOL:${LIE_GLM53_BF16_MATRIX}>
     LIE_GLM53_KYOJIN_KDA=$<BOOL:${LIE_GLM53_KYOJIN_KDA}>
+    LIE_GLM53_KDA_QKV_DECODE_GROUP=$<BOOL:${LIE_GLM53_KDA_QKV_DECODE_GROUP}>
     LIE_GLM53_INDEX_CANDIDATE_DIAG=$<BOOL:${LIE_GLM53_INDEX_CANDIDATE_DIAG}>
     LIE_GLM53_BATCH_PREFILL=1 LIE_GLM53_PREFILL_CHUNK4096=$<BOOL:${LIE_GLM53_PREFILL_CHUNK4096}>
-    LIE_GLM53_QWEN_PROJECTIONS=1 LIE_GLM53_GPU_SCOPES=1)
+    LIE_GLM53_QWEN_PROJECTIONS=1 LIE_GLM53_QWEN_PROJECTIONS_PREFILL=1
+    LIE_GLM53_QWEN_PROJECTIONS_DECODE=1 LIE_GLM53_GPU_SCOPES=1
+    LIE_GLM53_GPU_SCOPES_PREFILL=1 LIE_GLM53_GPU_SCOPES_DECODE=1)
   target_link_libraries(test_glm53_batch_graph PRIVATE lie_glm53 Threads::Threads m)
   target_link_options(test_glm53_batch_graph PRIVATE
     "LINKER:--wrap=lie_gguf_payload_check_identity")

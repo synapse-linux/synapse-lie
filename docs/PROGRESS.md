@@ -1,5 +1,43 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM combined stage-reuse/QKV 2K screen — 2026-10-12 UTC
+
+Two HIP-built `synapse-lie-bench` binaries ran the same original GLM Q2
+physical-ID C1 2K request on `.157`. Control PP/TG was 454.77/12.757 tokens/s;
+the combined candidate was 354.88/12.776 tokens/s. TG moved only +0.15%; PP
+fell 22.0% in one control-first pair. Keep both source switches opt-in/OFF and
+check order sensitivity before attributing the PP drop. The independent review
+passed without a quality gate, all 36 artifacts verify, and strong/external
+closure released the original five leases. See the [phase policy](GLM53-PHASE-OPTIMIZATION.md)
+and `config/glm53-stage-qkv-core2k-157-20261012-r1-results.json`.
+
+## GLM KDA Q/K/V decode grouping — 2026-10-12 UTC
+
+Added an opt-in decode route that prepares the shared KDA input once for Q,
+K and V, retaining their original weight formats and projection order. It
+removes two submitted preparation operations per KDA layer in the source
+graph; four focused CPU contract/graph tests pass. The first combined
+original-model 2K screen above found no useful TG gain. See
+[phase policy](GLM53-PHASE-OPTIMIZATION.md).
+
+## GLM batch prefill storage reuse — 2026-10-12 UTC
+
+Added an opt-in reuse plan for four attention temporaries and later FFN
+buffers. At 128K context with a 2048-token chunk, planned batch storage falls
+by 512 MiB. CPU layout/lifetime and ASan/UBSan tests pass. This is a resource
+plan, not a measured prefill or decode gain; an original-model `.157` comparison
+is pending. See [phase policy](GLM53-PHASE-OPTIMIZATION.md) and
+`evidence/glm53-batch-stage-reuse-20261012/`.
+
+## GLM optional execution query — 2026-10-11 UTC
+
+Added the LIE execution ABI declaration and an explicit GLM query stub. GLM
+returns `LIE_UNSUPPORTED`, clears all asynchronous callbacks, and leaves the
+existing completed-return prefill/decode path selected. This makes no claim of
+reactive inference or a performance change; asynchronous use remains gated on
+the model/sequence lifetime and cancellation contract. The CPU executor
+contract fixture verifies the refusal and fallback surface.
+
 ## GLM IQ2 tile-width dispatch correction — 2026-10-10 UTC
 
 The first BN80 screens were labelled BM256/BN80 from CMake flags, but source
@@ -10226,8 +10264,9 @@ the remote supervisor repeats this validation before it creates the stage or
 writes admission. `python3 tests/glm53_coordination_gate.py` passes the empty,
 stale-hash, duplicate-owner and exact-three-owner cases. The plan was refrozen
 as `768d7759e7163872f050dbc084b21ccd489499ed5c54b7f05fb6056be9a1503f`, and
-all three declaration requests were requeued. No SSH, remote stage, lease or
-GPU job has started.
+all three declaration requests were requeued. That r1 plan was blocked before
+SSH, remote stage, lease or GPU work; the later user-directed r2 GLM sample is
+recorded in the phase-selection update below.
 [Gate test and evidence](../evidence/glm53-kyojin-decode-composite-20261011-r1/coordination-gate-validation.json).
 
 ### Short-row decode import audit
@@ -10240,3 +10279,94 @@ LIE already shares BF16 projection weights over four target rows in
 original-Q8 KDA shared-input analogue was measured at TG −1.16% on the matched
 16K pair and remains OFF. Do not add another short-row dispatcher without a
 trace showing a specific ungrouped hot projection.
+
+### Independent prefill and decode selection
+
+The user requested retaining an optimization in the phase it improves even
+when the other phase regresses. The concrete shared GLM route was
+`LIE_GLM53_QWEN_PROJECTIONS`, which selected Qwen projections for both phases.
+It now has `LIE_GLM53_QWEN_PROJECTIONS_PREFILL` and
+`LIE_GLM53_QWEN_PROJECTIONS_DECODE` controls. The former global option remains
+the default for both, preserving existing build recipes; explicit builds can
+turn either phase off independently. The C17 session allocates packing scratch
+when either is selected and routes a phase through Qwen only when its own
+switch is on. GPU submission scopes have matching prefill/decode switches;
+the legacy `LIE_GLM53_GPU_SCOPES` supplies defaults for both. Batch prefill
+requires its submission scope for the asynchronous lifetime bracket. Build IDs
+identify phase-only selections.
+
+The earlier experiment audit found that most retained candidates were already
+phase-local: fused mHC/KDA, dense Q8 BK4, Q2 down and DSA score tiles are
+prefill routes; Q8 decode pipeline, KDA decode grouping, DSA wave/split and GPU
+greedy argmax are decode routes. Their opposite-phase rate swings came from
+single-shot end-to-end observations with unchanged dispatch, so they are not
+causal regressions and were not rejected on that basis. Any candidate rejected
+solely because of such an opposite-phase movement should now be rechecked with
+the new phase-only selectors; candidates already local to one phase need no
+route change. The KDA grouping's
+−1.16% TG observation remains a decode-side reason to keep it optional. The
+phase-by-phase evidence and dispositions are in
+[`GLM53-PHASE-OPTIMIZATION.md`](GLM53-PHASE-OPTIMIZATION.md).
+
+The latest original-GLM `.157` diagnostic completed one 2K C1 request with
+PP390.80/TG12.82, against the same-host saved r3 sample PP482.21/TG12.24. The
+single-sample comparison is mixed and the total/first-token times worsened;
+its different composed binary does not isolate a causal edit. The five
+exclusive original locks, KFD-empty admission, independent review, strong
+closure and release all passed. It was one performance diagnostic, not a
+qualification. The new prefill/decode switches now make matched phase-only
+pairs possible for projection and submission-scope routes.
+
+The first phase-matrix retry then exposed one real route that ignored the new
+selector: Flash low-rank KDA decode always called the Qwen Q8 matvec, even when
+decode Qwen projections were OFF and no Qwen scratch had been allocated. The
+request failed with `Invalid Qwen GLM projection buffers` before producing PP
+or TG. I tied that specialization to the decode selector; OFF now uses the
+generic matrix path. The failed request and strong closure are retained in
+`evidence/glm53-phase-route-core2k-157-20261011-r2/remote-result-audit.json`.
+
+The next two retries found additional hidden Qwen decode requirements: fused
+head projection and expert-group kernels require the submission scope to be
+active. These paths now fall back to generic batched matvecs when Qwen decode
+or its scope is disabled. The resulting five-profile 2K C1 matrix completed
+with independent route/timer review and no quality gate. Qwen decode alone
+raised TG from 3.54 to 8.41 tokens/s; with decode scope enabled it reached
+12.82 tokens/s. At2K, Qwen prefill-only measured437.69 tokens/s versus465.00
+for Qwen-off, so it is not promoted from that screen. These are one-shot
+values; apparent PP swings
+between profiles with identical prefill dispatch are noise until repeated.
+Raw runs, PP/TG comparison, hashes and closure receipts are saved under
+`evidence/glm53-phase-route-core2k-157-20261011-r5/`.
+
+The follow-up prefill-only comparison is complete on `.157`. Four matched C1
+requests compared Qwen prefill OFF/ON at16K and128K, with Qwen decode and both
+GPU scopes held ON. PP was426.70/427.60 tokens/s at16K (+0.21%) and383.52/387.97
+at128K (+1.16%); TG remained12.746/12.727 and12.11237/12.11236 respectively.
+The small PP movement is a one-shot diagnostic, not a repeatable gain, so the
+prefill route remains selectable but unpromoted. Review passed without a
+quality gate, all47 artifact hashes verify, and external closure confirms
+empty KFD, released original leases and unchanged model stats. The initial r1
+runner error happened before admission and launched no model command; it is
+retained alongside the successful r2 evidence at
+`evidence/glm53-phase-prefill-highctx-157-20261011-r2/`. Full results and
+closure hashes are in [GLM53-PHASE-OPTIMIZATION.md](GLM53-PHASE-OPTIMIZATION.md).
+
+The phase selectors now pass a HIP-off CPU matrix in all four prefill/decode
+Qwen projection combinations. Phase policy, session lifetime, executor contract
+and batch-graph CTests pass in every profile; the decode-only profile also
+passes the same set under ASan/UBSan. This uncovered and fixed a no-batched-
+prefill fixture build issue: batch-only MTP checkpoint/fault fields were used
+outside their guards, and predictor-only CPU fixtures lacked unsupported
+copy/write stubs. These checks establish compile and lifecycle behavior only;
+the next performance work still needs matched phase-specific GLM runs once a
+GPU window is available. Logs and hashes are under
+[`evidence/glm53-phase-cpu-matrix-20261011/`](../evidence/glm53-phase-cpu-matrix-20261011/).
+
+The remaining static switch audit found no further shared phase selector to
+split: the Q8 load pipeline, greedy reduction and DSA split-key route are
+decode-only at their call sites; Kyojin KDA grouping already has a decode
+switch; MMQ, batched KDA, routed IQ2 and index scorer candidates stay in the
+batched-prefill path. The open work is matched GPU remeasurement of previously
+rejected candidates whose opposite-phase movement was not attributable, then
+composition of the best separate prefill/decode candidates. No new GPU window
+was started by this local audit.

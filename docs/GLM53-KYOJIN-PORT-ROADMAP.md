@@ -448,6 +448,16 @@ available for future profiling, but do not enable it in the active decode
 composition. Output identity and numerical diagnostics do not gate performance
 eligibility.
 
+An additional original-format KDA Q/K/V grouped wrapper was tested with
+stage-reuse prefill storage at 2K on `.157`. TG moved from 12.757 to 12.776
+tokens/s (+0.15%) while PP moved from 454.77 to 354.88 tokens/s in one
+control-first pair. This is not a useful decode signal, and the PP drop needs
+an order-reversed check before attribution. Both switches remain OFF in the
+active profile. The saved trace attributes only 0.69% of decode time to *all*
+activation packing, so further pack-only changes have a low ceiling. Prioritize
+the measured DSA index/attention and routed-expert work over another packing
+micro-optimization. [Exact run and closure](../config/glm53-stage-qkv-core2k-157-20261012-r1-results.json).
+
 The composed local binary passes the batch graph, batch layout and
 session-lifetime CTests. The graph fixture now records fused BF16 mHC bindings
 and verifies that split-key attention is selected on decode. It exposed a
@@ -513,6 +523,12 @@ CMake option. [Build/link audit](../evidence/glm53-kyojin-port-roadmap-r1/dispat
 | 5 | **GLM MTP through the existing LIE ABI** | Source now connects explicit same-GGUF predictor admission, up to three greedy proposals, target verification, accepted-prefix replay, correction/bonus selection, EOS suppression, cancellation-aware publication and added GPU memory reporting. Single-token decode also keeps the predictor frontier aligned. | Host provider contract and fake-GPU session lifecycle fixtures pass under ASan/UBSan; the C17 executor and linked HIP static libraries compile locally. The session fixture checks allocation/close and late allocation cleanup, not GPU state replay. C1 only; prefix transfer unsupported. After the remaining imports are finished, run one grouped integration/device bundle covering stop at frontier/proposal/correction, mismatch at each draft position, full acceptance plus bonus, partial accept, cancellation and context edges; compare AR/MTP rates, drafted/accepted counts, verification work and memory. Correctness/task-quality signals stay diagnostic rather than performance vetoes. |
 | 6 | **Fuse mHC prefill preparation** | Port Kyojin's single-chunk one-pass and multi-chunk two-pass projection reduction, residual RMS, coefficient generation, stream collapse and consumer RMS into an opt-in original-BF16/F32 path. | Both dispatches and the diagnostic fixture compile; C17 layout CTest and ASan/UBSan pass. The current composed candidate's canonical 2K request did not complete, so there is no mHC performance attribution. Do not repeat that composition unchanged; diagnose or isolate it for one bounded run on `.157` after that GPU is free. Output deltas do not gate performance. |
 | 7 | **One integrated candidate and final evaluation** | Compose the beneficial prefill and decode selections; wire the same provider into existing bench/server paths. Finish integration and task evaluation after the source imports. | Full 2K/8K/16K/32K/64K/128K PP/TG table and graph, plus separately reported task outcomes and MTP results. |
+
+The phase-specific routing policy and the audit of earlier mixed PP/TG
+observations are recorded in [GLM phase optimization](GLM53-PHASE-OPTIMIZATION.md).
+The former shared Qwen projection switch now has independent prefill and
+decode controls; prior one-shot swings in an unchanged phase remain
+unattributed until paired with the matching phase-only binary.
 
 ### Remaining Kyojin DSA decode import: multi-query verification
 

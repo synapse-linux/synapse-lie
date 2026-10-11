@@ -128,7 +128,7 @@ lie_status lie_glm53_gpu_qwen_matvec(lie_glm53_gpu *g,lie_glm53_gpu_buffer *out,
 lie_status lie_glm53_gpu_qwen_matvecs(lie_glm53_gpu *g,
     lie_glm53_gpu_buffer *scratch,const lie_glm53_gpu_buffer *x,uint32_t k,
     const lie_glm53_qwen_projection *p,uint32_t count,lie_error *e) {
-    CHECK(scope_active && count==2);
+    CHECK(scope_active && count>=2 && count<=3);
     for(unsigned i=0;i<count;++i) {
         CHECK(p[i].bank==0 && (p[i].rows_per_wave==1 || p[i].rows_per_wave==4));
         WEIGHT(p[i].weights,p[i].type,k,p[i].rows,p[i].banks);
@@ -139,7 +139,13 @@ lie_status lie_glm53_gpu_qwen_matvecs_decode(lie_glm53_gpu *g,
     lie_glm53_gpu_buffer *scratch,const lie_glm53_gpu_buffer *x,uint32_t k,
     const lie_glm53_qwen_projection *p,uint32_t count,lie_error *e) {
     /* A one-token prefill tail/head must retain the prefill dispatch. */
-    CHECK(!inventory_prefill && scope_active && count>=1 && count<=2);
+    CHECK(!inventory_prefill && scope_active && count>=1 && count<=3);
+    if(count==3 && p[0].type==12) {
+        CHECK(k==4096 && p[1].type==12 && p[2].type==8);
+        for(unsigned i=0;i<3;++i)
+            CHECK(p[i].rows==8192 && p[i].banks==1 && !p[i].bank &&
+                  p[i].rows_per_wave==1);
+    }
     if(count==1)return lie_glm53_gpu_qwen_matvec(g,p[0].out,scratch,
         p[0].weights,p[0].type,k,p[0].rows,p[0].banks,p[0].bank,x,
         p[0].rows_per_wave,e);
@@ -802,8 +808,12 @@ int main(int argc,char **argv) {
         uint32_t position=lie_glm53_session_position(s);
         if(step)resume_recording(position);
         int prefill=steps[step][0]==LIE_GLM53_PREFILL;
-        CHECK((prefill?lie_glm53_session_prefill(s,tokens,steps[step][1],output,154880,&e):
-            lie_glm53_session_step_phase(s,LIE_GLM53_DECODE,0,output,154880,&e))==LIE_OK);
+        lie_status step_status=prefill?
+            lie_glm53_session_prefill(s,tokens,steps[step][1],output,154880,&e):
+            lie_glm53_session_step_phase(s,LIE_GLM53_DECODE,0,output,154880,&e);
+        if(step_status!=LIE_OK)
+            fprintf(stderr,"Phase step %u returned %u: %s\n",step,(unsigned)step_status,e.message);
+        CHECK(step_status==LIE_OK);
         CHECK(lie_glm53_session_position(s)==steps[step][2]);
         inventory_complete(1,1);
         if(!step)distinct_layer_states();
