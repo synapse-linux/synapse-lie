@@ -52,8 +52,17 @@ set(GUFO_SOURCE "${CMAKE_CURRENT_SOURCE_DIR}/.deps/gufo-f783fedb" CACHE PATH "Pi
 set(GUFO_BUILD "" CACHE PATH "Verified private build from cmake/provider/Build.cmake")
 set(GUFO_REFERENCE_BUILD "" CACHE PATH "Verified OFF provider build for the Gufo benchmark control")
 find_package(Threads REQUIRED)
-find_package(OpenSSL REQUIRED COMPONENTS Crypto)
 include(CTest)
+if(LIE_CORE_ONLY AND LIE_CUDA_KERNELS AND NOT BUILD_TESTING)
+  # The explicit Spark headless product target does not link storage/server
+  # products that use OpenSSL. Keep configuration self-contained on the target
+  # image, which may have the runtime library but not the development package.
+  # Building the full product set or fixtures still requires OpenSSL normally.
+  add_library(OpenSSL::Crypto INTERFACE IMPORTED GLOBAL)
+  message(STATUS "Skipping OpenSSL discovery for the headless Spark benchmark target")
+else()
+  find_package(OpenSSL REQUIRED COMPONENTS Crypto)
+endif()
 if(LIE_LEGACY_PYTHON_TESTS)
   find_package(Python3 REQUIRED COMPONENTS Interpreter)
 endif()
