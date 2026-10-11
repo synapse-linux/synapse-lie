@@ -509,7 +509,7 @@ CMake option. [Build/link audit](../evidence/glm53-kyojin-port-roadmap-r1/dispat
 | 1 | **Complete the KDA prefill source import** | Preserve the measured block-16 candidate as the control, then fuse diagonal, off-diagonal and triangular chunk preparation without changing the 2048-token outer chunk or decode dispatch. | Matched one-shot 2K/16K/128K points are now recorded. This completes the performance screen, not statistical qualification: total time is +4.32%/+1.08%/−2.04% versus the matched control. The candidate uses scalar float4 FMA instead of matrix instructions and changes diagonal beta association to match upstream. Keep it experimental; token/output differences remain diagnostic and cannot veto performance. |
 | 2 | **Complete native MoE tile reuse for original IQ2/Q2** | Adapt `mpw2` scheduling to two output tiles per wave. Change weight addressing, gate/up ownership and the epilogue together; share activation fragments and keep coalesced stores. Carry useful output-row policies into the original Q2 down shape. | IQ2 gate/up BM256 and Q2-down BM256 are connected and measured in complete original-model runs. Down-tile PP is −3.19% at 16K and +1.06% at 128K in one sample each; the combined routed candidate still needs bundle-level attribution and later integrated evaluation. |
 | 3 | **Complete DSA prefill at 128K** | Port the query/key tile reuse and bounded score/top-k slab from `dsa_triton.py` and `mla_attn.py`; integrate scoring, selection and sparse attention as one stage. Reuse the existing QK/PV bodies where already equivalent. | Direct top-k is connected and measured: PP +8.04%, total −7.14% in one 128K sample versus exact F32 refinement, with first output difference at token78. Adaptive backing keeps full scores through 128K, uses 1024-query tiles from 256K to <512K and 512-query tiles thereafter. The named candidate now includes this long-context memory route; it has no candidate model-fit or throughput result yet. |
-| 4 | **Dedicated short-query decode and verify paths** | Adapt Kyojin's split-key DSA/partial combination, few-query head-wave indexer and short-row projection policy to original weights. Reuse native I8 Q8 readers and keep prefill/decode dispatch independent. | Split-key has a neutral one-shot TG result (+0.31%); wave scoring has a promising +12.00% one-shot TG result with prefill nearly flat. Compose these with the other selected imports before spending another full-model cycle. |
+| 4 | **Dedicated short-query decode and verify paths** | Adapt Kyojin's split-key DSA/partial combination, few-query head-wave indexer and short-row projection policy to original weights. Reuse native I8 Q8 readers and keep prefill/decode dispatch independent. | The named profile composes wave scoring, the Q8 decode pipeline and split-key attention. The `.157` r3 reference already had wave/Q8, so the current one-shot plan measures split-key incrementally; no new composite rate is claimed. The wave (+12.00%) and split-key (+0.31%) screens remain single-run observations. |
 | 5 | **GLM MTP through the existing LIE ABI** | Source now connects explicit same-GGUF predictor admission, up to three greedy proposals, target verification, accepted-prefix replay, correction/bonus selection, EOS suppression, cancellation-aware publication and added GPU memory reporting. Single-token decode also keeps the predictor frontier aligned. | Host provider contract and fake-GPU session lifecycle fixtures pass under ASan/UBSan; the C17 executor and linked HIP static libraries compile locally. The session fixture checks allocation/close and late allocation cleanup, not GPU state replay. C1 only; prefix transfer unsupported. After the remaining imports are finished, run one grouped integration/device bundle covering stop at frontier/proposal/correction, mismatch at each draft position, full acceptance plus bonus, partial accept, cancellation and context edges; compare AR/MTP rates, drafted/accepted counts, verification work and memory. Correctness/task-quality signals stay diagnostic rather than performance vetoes. |
 | 6 | **Fuse mHC prefill preparation** | Port Kyojin's single-chunk one-pass and multi-chunk two-pass projection reduction, residual RMS, coefficient generation, stream collapse and consumer RMS into an opt-in original-BF16/F32 path. | Both dispatches and the diagnostic fixture compile; C17 layout CTest and ASan/UBSan pass. The current composed candidate's canonical 2K request did not complete, so there is no mHC performance attribution. Do not repeat that composition unchanged; diagnose or isolate it for one bounded run on `.157` after that GPU is free. Output deltas do not gate performance. |
 | 7 | **One integrated candidate and final evaluation** | Compose the beneficial prefill and decode selections; wire the same provider into existing bench/server paths. Finish integration and task evaluation after the source imports. | Full 2K/8K/16K/32K/64K/128K PP/TG table and graph, plus separately reported task outcomes and MTP results. |
@@ -562,6 +562,25 @@ the proposal rows. Thus copying the EXL3 kernel would not connect to these
 weights, and the reusable row-sharing idea is already active. Keep the
 multi-query DSA attention split as the candidate-specific verification port;
 this audit does not claim an MTP speedup.
+
+The remaining short-row projection policy is also representation-specific.
+Kyojin's `exl3_dec_gemv_r` shares decoded EXL3 weight tiles across 2–8 rows;
+its `skinny_cat` path accepts F16 matrices. LIE already has the reusable
+BF16-row policy in `bf16_group<4>` for MTP proposals, and batched original-Q8
+projections enter the Qwen MMQ path. The original-Q8 KDA analogue groups the
+shared activation across `g_a`, `f_a` and `beta`, but the matched 16K TG sample
+was −1.16%, so it stays OFF. A new generic short-row dispatch needs profiling
+evidence of a hot ungrouped projection before another kernel is added.
+
+The remaining short-row projection policy also does not map one-to-one onto a
+generic GLM Q8 kernel. Kyojin's `exl3_dec_gemv_r` shares decoded EXL3 weight
+tiles across 2–8 rows and its `skinny_cat` path consumes F16 matrices. LIE's
+original-Q8 KDA equivalent already groups the shared input activation across
+`g_a`, `f_a` and `beta`; its matched 16K TG sample was −1.16%, so that option
+stays OFF. MTP BF16 projections already share each weight across up to four
+rows in `bf16_group<4>`, while batched Q8 projections use the existing MMQ
+path. A new short-row kernel needs a trace showing an ungrouped hot projection
+and a matched rate comparison; no generic EXL3 kernel should be transplanted.
 
 Milestones 1–3 are the prefill track. Milestone 1's matched performance screen
 is now complete but remains unqualified statistically; the next device

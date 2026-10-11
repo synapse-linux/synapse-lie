@@ -10229,3 +10229,14 @@ as `768d7759e7163872f050dbc084b21ccd489499ed5c54b7f05fb6056be9a1503f`, and
 all three declaration requests were requeued. No SSH, remote stage, lease or
 GPU job has started.
 [Gate test and evidence](../evidence/glm53-kyojin-decode-composite-20261011-r1/coordination-gate-validation.json).
+
+### Short-row decode import audit
+
+The Kyojin short-row path is now mapped to the actual weight types rather than
+its shape name alone. `exl3_dec_gemv_r` reuses decoded EXL3 trellis tiles and
+`skinny_cat` consumes F16 matrices; neither is a generic original-Q8 kernel.
+LIE already shares BF16 projection weights over four target rows in
+`bf16_group<4>`, while original-Q8 batched projections go through MMQ. The
+original-Q8 KDA shared-input analogue was measured at TG −1.16% on the matched
+16K pair and remains OFF. Do not add another short-row dispatcher without a
+trace showing a specific ungrouped hot projection.
