@@ -28,8 +28,25 @@ grouped HC write-back exposed the same missing status-loan pattern for the MoE
 fault word. The binder now maps `moe.status` into grouped write-back, covered by
 the workspace-binding CTest in normal and ASan/UBSan builds. The second Spark
 attempt also exited before a trial and is retained in the [receipt](../evidence/qwen38-antirez-dgxspark/qwen38-forward-smoke-20261011-r2/summary.txt).
-Another rebuild and full-forward retry remain open; no PP/TG result is
-established.
+The third fresh CUDA rebuild applied the MoE alias fix and again passed the
+4K-context plan, but the forward still exits before a trial with the same
+generic grouped-HC span error. Its full remote receipt is retained at
+[`qwen38-forward-smoke-20261011-r3`](../evidence/qwen38-antirez-dgxspark/qwen38-forward-smoke-20261011-r3/remote-run.tar.gz).
+The grouped contract now reports the failing span name, address, capacity,
+required bytes and alignment; its CPU CTest verifies valid geometry and named
+short-span rejection. Code inspection identified the exact r3 fault: the MoE
+planner allocated `rows * 12` floats for `logits`, while the router packer and
+grouped HC consumer require `rows * 513` (512 routed logits plus the shared
+logit). The plan now allocates all 513 values, with a regression assertion.
+The workspace binder also re-sources grouped H/HOUT/PSS, rows and stream from
+the FFN readout, and its fixture verifies recovery from deliberately stale
+aliases. All three focused CTests pass; the changed MoE and workspace tests
+also pass under ASan/UBSan. The diagnostic runner r4 timed out connecting to
+`.158` (SSH exit 255) before remote execution; no lease, build, model read or
+inference started. Its transport receipt is at
+[`qwen38-forward-span-diagnostic-20261011-r4`](../evidence/qwen38-antirez-dgxspark/qwen38-forward-span-diagnostic-20261011-r4/summary.txt).
+A fresh Spark full-forward retry remains necessary; no complete forward or
+PP/TG result is established.
 
 The new C17 runtime owner now connects the imported graph to LIE's shared
 dynamic hybrid state, shared CUDA allocator, interval-colored workspace, and

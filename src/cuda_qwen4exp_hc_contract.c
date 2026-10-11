@@ -68,9 +68,17 @@ lie_status lie_cuda_qwen4exp_hc_grouped_validate(
     const uint64_t bytes[] = {s.h, s.h, s.pss, s.inject, s.expert_outputs,
         s.route_weights, s.logits, s.fault};
     const unsigned alignment[] = {16u, 16u, 4u, 2u, 2u, 4u, 4u, 4u};
+    const char *const names[] = {"h", "hout", "pss", "inject",
+        "expert_outputs", "route_weights", "logits", "fault"};
     for (size_t i = 0; i < sizeof(spans) / sizeof(spans[0]); ++i) {
-        if (!span_valid(spans[i], bytes[i], alignment[i]))
-            return invalid(e, "Invalid Qwen4Exp grouped HC span or alignment");
+        if (!span_valid(spans[i], bytes[i], alignment[i])) {
+            if (e) snprintf(e->message, sizeof(e->message),
+                "Invalid Qwen4Exp grouped HC span '%s': pointer=%p capacity=%llu required=%llu alignment=%u",
+                names[i], spans[i].data,
+                (unsigned long long)spans[i].bytes,
+                (unsigned long long)bytes[i], alignment[i]);
+            return LIE_INVALID;
+        }
         for (size_t j = 0; j < i; ++j) {
             if (i == 1 && j == 0 && spans[i].data == spans[j].data) continue;
             if (overlap(spans[i], bytes[i], spans[j], bytes[j]))

@@ -655,6 +655,13 @@ if(BUILD_TESTING)
   target_compile_options(test-qwen4exp-hc-readout-contract PRIVATE -UNDEBUG)
   add_test(NAME qwen4exp-hc-readout-contract-cpu
     COMMAND test-qwen4exp-hc-readout-contract)
+  add_executable(test-qwen4exp-hc-grouped-contract
+    tests/test_qwen4exp_hc_grouped_contract.c src/cuda_qwen4exp_hc_contract.c)
+  target_include_directories(test-qwen4exp-hc-grouped-contract PRIVATE include)
+  target_compile_features(test-qwen4exp-hc-grouped-contract PRIVATE c_std_17)
+  target_compile_options(test-qwen4exp-hc-grouped-contract PRIVATE -UNDEBUG)
+  add_test(NAME qwen4exp-hc-grouped-contract-cpu
+    COMMAND test-qwen4exp-hc-grouped-contract)
   add_executable(test-qwen4exp-head
     tests/test_qwen4exp_head.c src/cuda_qwen4exp_head.c
     src/cuda_qwen4exp_hc_readout_contract.c)

@@ -12,6 +12,10 @@ static lie_qwen4exp_config model_config;
 static lie_qwen4exp_layer model_layers[LAYERS];
 static lie_cuda_qwen4exp_recurrent_layer_args recurrent[LAYERS];
 static lie_cuda_qwen4exp_attention_layer_args attention[LAYERS];
+static _Alignas(256) uint8_t active_h[ROWS*4u*2560u*2u];
+static _Alignas(256) uint8_t active_pss[ROWS*10u*4u*4u];
+static _Alignas(256) uint8_t stale_h[ROWS*4u*2560u*2u];
+static _Alignas(256) uint8_t stale_pss[ROWS*10u*4u*4u];
 
 static uint64_t round256(uint64_t n) { return (n+255u)&~UINT64_C(255); }
 lie_status lie_cuda_memory_pin(lie_cuda_memory *m,void **out,lie_error *e) {
@@ -91,6 +95,8 @@ static void init_descriptors(lie_cuda_qwen4exp_decoder_layer *layers,
             recurrent[i].struct_bytes=sizeof(recurrent[i]);
             recurrent[i].attention_readout.rows=ROWS;
             recurrent[i].attention_readout.stream=model;
+            recurrent[i].attention_readout.h=(lie_cuda_span){active_h,sizeof(active_h)};
+            recurrent[i].attention_readout.pss=(lie_cuda_span){active_pss,sizeof(active_pss)};
             recurrent[i].recurrent.stream=model;
             recurrent[i].recurrent.gdn=(lie_cuda_gdn_args){
                 .abi_version=LIE_CUDA_GDN_ABI,.struct_bytes=sizeof(lie_cuda_gdn_args),
@@ -102,16 +108,23 @@ static void init_descriptors(lie_cuda_qwen4exp_decoder_layer *layers,
                 (void *)(uintptr_t)(0x8000u+i*16u),4};
             recurrent[i].attention_writeback.stream=model;
             recurrent[i].ffn.readout.rows=ROWS;recurrent[i].ffn.readout.stream=model;
+            recurrent[i].ffn.readout.h=(lie_cuda_span){active_h,sizeof(active_h)};
+            recurrent[i].ffn.readout.pss=(lie_cuda_span){active_pss,sizeof(active_pss)};
             recurrent[i].ffn.moe.rows=ROWS;recurrent[i].ffn.moe.stream=model;
             recurrent[i].ffn.moe.status=(lie_cuda_span){
                 (void *)(uintptr_t)(0x18000u+i*16u),4};
             recurrent[i].ffn.grouped_writeback.stream=model;
+            recurrent[i].ffn.grouped_writeback.h=(lie_cuda_span){stale_h,sizeof(stale_h)};
+            recurrent[i].ffn.grouped_writeback.hout=(lie_cuda_span){stale_h,sizeof(stale_h)};
+            recurrent[i].ffn.grouped_writeback.pss=(lie_cuda_span){stale_pss,sizeof(stale_pss)};
             layers[i].operation.recurrent=&recurrent[i];
         } else {
             attention[i].abi_version=LIE_CUDA_QWEN4EXP_ATTENTION_LAYER_ABI;
             attention[i].struct_bytes=sizeof(attention[i]);
             attention[i].attention_readout.rows=ROWS;
             attention[i].attention_readout.stream=model;
+            attention[i].attention_readout.h=(lie_cuda_span){active_h,sizeof(active_h)};
+            attention[i].attention_readout.pss=(lie_cuda_span){active_pss,sizeof(active_pss)};
             attention[i].attention.stream=model;
             attention[i].attention.prep.stream=model;
             attention[i].attention.index.stream=model;
@@ -122,10 +135,15 @@ static void init_descriptors(lie_cuda_qwen4exp_decoder_layer *layers,
                 (void *)(uintptr_t)(0x10000u+i*16u),4};
             attention[i].attention_writeback.stream=model;
             attention[i].ffn.readout.rows=ROWS;attention[i].ffn.readout.stream=model;
+            attention[i].ffn.readout.h=(lie_cuda_span){active_h,sizeof(active_h)};
+            attention[i].ffn.readout.pss=(lie_cuda_span){active_pss,sizeof(active_pss)};
             attention[i].ffn.moe.rows=ROWS;attention[i].ffn.moe.stream=model;
             attention[i].ffn.moe.status=(lie_cuda_span){
                 (void *)(uintptr_t)(0x20000u+i*16u),4};
             attention[i].ffn.grouped_writeback.stream=model;
+            attention[i].ffn.grouped_writeback.h=(lie_cuda_span){stale_h,sizeof(stale_h)};
+            attention[i].ffn.grouped_writeback.hout=(lie_cuda_span){stale_h,sizeof(stale_h)};
+            attention[i].ffn.grouped_writeback.pss=(lie_cuda_span){stale_pss,sizeof(stale_pss)};
             layers[i].operation.attention=&attention[i];
         }
     }
@@ -211,6 +229,11 @@ int main(void) {
     assert(recurrent[0].ffn.grouped_writeback.fault.data==
         recurrent[0].ffn.moe.status.data &&
         recurrent[0].ffn.grouped_writeback.fault.bytes==4);
+    assert(recurrent[0].ffn.grouped_writeback.rows==ROWS &&
+        recurrent[0].ffn.grouped_writeback.stream==recurrent[0].ffn.readout.stream &&
+        recurrent[0].ffn.grouped_writeback.h.data==recurrent[0].ffn.readout.h.data &&
+        recurrent[0].ffn.grouped_writeback.hout.data==recurrent[0].ffn.readout.h.data &&
+        recurrent[0].ffn.grouped_writeback.pss.data==recurrent[0].ffn.readout.pss.data);
     assert(attention[LAYERS-1].attention.attention.q.data==
         attention[LAYERS-1].attention.prep.q.data);
     assert(attention[LAYERS-1].attention.selection.scores.data==
@@ -223,6 +246,11 @@ int main(void) {
     assert(attention[LAYERS-1].ffn.grouped_writeback.fault.data==
         attention[LAYERS-1].ffn.moe.status.data &&
         attention[LAYERS-1].ffn.grouped_writeback.fault.bytes==4);
+    assert(attention[LAYERS-1].ffn.grouped_writeback.rows==ROWS &&
+        attention[LAYERS-1].ffn.grouped_writeback.stream==attention[LAYERS-1].ffn.readout.stream &&
+        attention[LAYERS-1].ffn.grouped_writeback.h.data==attention[LAYERS-1].ffn.readout.h.data &&
+        attention[LAYERS-1].ffn.grouped_writeback.hout.data==attention[LAYERS-1].ffn.readout.h.data &&
+        attention[LAYERS-1].ffn.grouped_writeback.pss.data==attention[LAYERS-1].ffn.readout.pss.data);
     assert(ple.ple.buffers[LIE_PLE_X].data&&ple.ple.buffers[LIE_PLE_H].data==(void *)(uintptr_t)0x2000);
     assert(ple.ple.buffers[LIE_PLE_WORDS].data&&
         ple.ple.buffers[LIE_PLE_WORDS].bytes==(uint64_t)ROWS*64u*160u*2u);

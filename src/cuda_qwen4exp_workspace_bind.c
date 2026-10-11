@@ -301,6 +301,11 @@ static lie_status bind_moe(const lie_cuda_qwen4exp_workspace *w,uint32_t family,
         s=span_for(w,family,i,bytes[i],targets[i],e);if(s!=LIE_OK)return s;
     }
     a->moe.x=a->readout.mixed;
+    a->grouped_writeback.rows=a->readout.rows;
+    a->grouped_writeback.stream=a->readout.stream;
+    a->grouped_writeback.h=a->readout.h;
+    a->grouped_writeback.hout=a->readout.h;
+    a->grouped_writeback.pss=a->readout.pss;
     a->grouped_writeback.expert_outputs=a->moe.expert_outputs;
     a->grouped_writeback.route_weights=a->moe.route_weights;
     a->grouped_writeback.logits=a->moe.logits;

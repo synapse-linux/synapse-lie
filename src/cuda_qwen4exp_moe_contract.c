@@ -137,7 +137,7 @@ lie_status lie_cuda_qwen4exp_moe_plan(
         (uint64_t)a->rows * HIDDEN > UINT64_MAX / 2u)
         return invalid(e, "Qwen4Exp MoE extent overflows");
     input_bytes = input_elements * 2u;
-    if (!mul_u64(a->rows, ROUTES + 1u, &packed_logits_bytes) ||
+    if (!mul_u64(a->rows, ROUTED + 1u, &packed_logits_bytes) ||
         !mul_u64(packed_logits_bytes, 4u, &packed_logits_bytes))
         return invalid(e, "Qwen4Exp MoE router extent overflows");
     lie_cuda_expert_plan_sizes route_plan_sizes = {0};

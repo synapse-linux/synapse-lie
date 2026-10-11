@@ -34,6 +34,9 @@ int main(void) {
     lie_cuda_qwen4exp_moe_sizes sizes;
     lie_error error = {0};
     assert(lie_cuda_qwen4exp_moe_plan(&args, &sizes, &error) == LIE_OK);
+    assert(sizes.router_logits_bytes==args.rows*512u*4u);
+    assert(sizes.shared_logit_bytes==args.rows*4u);
+    assert(sizes.logits_bytes==args.rows*513u*4u);
     assert(sizes.route_plan.pairs == 22u);
     assert(sizes.route_plan.max_items == 23u);
     assert(sizes.route_plan.tile == 16u);

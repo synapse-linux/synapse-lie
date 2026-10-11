@@ -1,0 +1,45 @@
+/* SPDX-License-Identifier: MIT */
+#include "lie/cuda_qwen4exp_hc.h"
+#include <assert.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <string.h>
+
+enum { H_BYTES=4*2560*2, PSS_BYTES=10*4*4, INJECT_BYTES=4*2,
+    EXPERT_BYTES=11*2560*2, ROUTE_BYTES=11*4, LOGIT_BYTES=513*4 };
+
+static _Alignas(256) uint8_t h[H_BYTES];
+static _Alignas(256) uint8_t pss[PSS_BYTES];
+static _Alignas(256) uint8_t inject[INJECT_BYTES];
+static _Alignas(256) uint8_t expert_outputs[EXPERT_BYTES];
+static _Alignas(256) uint8_t route_weights[ROUTE_BYTES];
+static _Alignas(256) uint8_t logits[LOGIT_BYTES];
+static _Alignas(256) uint8_t fault[4];
+
+int main(void) {
+    const int stream_token = 0;
+    lie_cuda_qwen4exp_hc_grouped_args args = {
+        .abi_version=LIE_CUDA_QWEN4EXP_HC_GROUPED_ABI,
+        .struct_bytes=sizeof(args),.rows=1,.stream=(void *)&stream_token,
+        .h={h,sizeof(h)},.hout={h,sizeof(h)},.pss={pss,sizeof(pss)},
+        .inject={inject,sizeof(inject)},
+        .expert_outputs={expert_outputs,sizeof(expert_outputs)},
+        .route_weights={route_weights,sizeof(route_weights)},
+        .logits={logits,sizeof(logits)},.fault={fault,sizeof(fault)}};
+    lie_cuda_qwen4exp_hc_grouped_sizes sizes={0};
+    lie_error error={0};
+    assert(lie_cuda_qwen4exp_hc_grouped_validate(&args,&sizes,&error)==LIE_OK);
+    assert(sizes.h==sizeof(h)&&sizes.pss==sizeof(pss));
+    assert(sizes.inject==sizeof(inject)&&sizes.expert_outputs==sizeof(expert_outputs));
+    assert(sizes.route_weights==sizeof(route_weights)&&sizes.logits==sizeof(logits));
+    assert(sizes.fault==sizeof(fault));
+
+    args.logits.bytes--;
+    memset(&error,0,sizeof(error));
+    assert(lie_cuda_qwen4exp_hc_grouped_validate(&args,&sizes,&error)==LIE_INVALID);
+    assert(strstr(error.message,"'logits'")!=NULL);
+    assert(strstr(error.message,"capacity=2051")!=NULL);
+    assert(strstr(error.message,"required=2052")!=NULL);
+    puts("Qwen4Exp grouped HC span diagnostics passed");
+    return 0;
+}
