@@ -86,13 +86,12 @@ lie_status lie_cuda_qwen4exp_decoder_validate(
     *out=z;return LIE_OK;
 }
 
-lie_status lie_cuda_qwen4exp_decoder_enqueue(
-    const lie_cuda_qwen4exp_decoder_args *a,lie_error *e) {
-    lie_cuda_qwen4exp_decoder_sizes sizes;
-    lie_status s=lie_cuda_qwen4exp_decoder_validate(a,&sizes,e);
-    if(s!=LIE_OK)return s;
-    for(uint32_t i=0;i<a->layer_count;++i) {
-        if(i==sizes.ple_layer) {
+static lie_status enqueue_range(const lie_cuda_qwen4exp_decoder_args *a,
+    uint32_t first,uint32_t end,uint32_t include_ple,uint32_t ple_layer,
+    lie_error *e) {
+    lie_status s=LIE_OK;
+    for(uint32_t i=first;i<end;++i) {
+        if(include_ple&&i==ple_layer) {
             s=lie_cuda_qwen4exp_ple_enqueue(a->ple,e);
             if(s!=LIE_OK)return s;
         }
@@ -104,4 +103,30 @@ lie_status lie_cuda_qwen4exp_decoder_enqueue(
         if(s!=LIE_OK)return s;
     }
     return LIE_OK;
+}
+
+lie_status lie_cuda_qwen4exp_decoder_enqueue_before_ple(
+    const lie_cuda_qwen4exp_decoder_args *a,lie_error *e) {
+    lie_cuda_qwen4exp_decoder_sizes sizes;
+    lie_status s=lie_cuda_qwen4exp_decoder_validate(a,&sizes,e);
+    if(s!=LIE_OK)return s;
+    return enqueue_range(a,0,sizes.ple_layer,0,sizes.ple_layer,e);
+}
+
+lie_status lie_cuda_qwen4exp_decoder_enqueue_from_ple(
+    const lie_cuda_qwen4exp_decoder_args *a,lie_error *e) {
+    lie_cuda_qwen4exp_decoder_sizes sizes;
+    lie_status s=lie_cuda_qwen4exp_decoder_validate(a,&sizes,e);
+    if(s!=LIE_OK)return s;
+    return enqueue_range(a,sizes.ple_layer,a->layer_count,1,sizes.ple_layer,e);
+}
+
+lie_status lie_cuda_qwen4exp_decoder_enqueue(
+    const lie_cuda_qwen4exp_decoder_args *a,lie_error *e) {
+    lie_cuda_qwen4exp_decoder_sizes sizes;
+    lie_status s=lie_cuda_qwen4exp_decoder_validate(a,&sizes,e);
+    if(s!=LIE_OK)return s;
+    s=enqueue_range(a,0,sizes.ple_layer,0,sizes.ple_layer,e);
+    if(s!=LIE_OK)return s;
+    return enqueue_range(a,sizes.ple_layer,a->layer_count,1,sizes.ple_layer,e);
 }

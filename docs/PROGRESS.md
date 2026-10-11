@@ -9544,3 +9544,52 @@ the model file stats are unchanged, and postflight was 50.1 C with fans at
 step 3/12. The r7 receipt and logs are under
 `evidence/qwen38-antirez-dgxspark/qwen38-forward-smoke-20261011-r7/`. Full
 forward and PP/TG measurements remain open.
+
+## 2026-10-11: overlap Qwen4Exp prefix compute with SSD PLE gather
+
+The full-window runtime previously waited for the asynchronous PLE SSD gather
+before submitting any GPU work. The decoder and compute composers now expose a
+validated split at the metadata-declared PLE layer. Runtime begin queues GDN
+status resets, token embedding and preceding layers immediately after submitting
+the gather; once the pinned row buffer is ready, it queues H2D, PLE, remaining
+layers, the vocabulary head and completion status on the same stream. Gather or
+prefix failures still cancel and fence the active state window before releasing
+borrowed buffers. This hides part of PLE read latency behind model work without
+changing TensorFold layer order or claiming a measured speedup. Single-window
+SSD/compute overlap is implemented; multi-window staging slots and overlapped
+H2D remain open.
+
+The focused decoder-schedule and compute-composition C tests pass with strict
+warnings under the local thermal supervisor. The matching ASan/UBSan run is
+recorded with its actual exit in
+`evidence/qwen38-antirez-dgxspark/ple-prefetch-overlap-local-r1/`. The first
+model run on the pre-fix build exited 3 before a trial: after workspace setup,
+the vocabulary head still borrowed an empty HC normed span. A second
+`lie_cuda_qwen4exp_compute_bind_state` after workspace binding refreshes those
+head aliases. The focused state-bind, compute-composition and decoder-schedule
+tests pass 3/3 after this fix.
+
+Corrected Spark build r3 (binary SHA256
+`db63cf059be2522d2b4f466cabf399a5d6f79b14b65b01f235498e1653ded50b`)
+completed a matched 2K/32 smoke at context capacity 4096 and a physical 64K
+prefill at capacity 262144, chunk 2048, output 1, KV bits 0. The 2K sample
+measured 34.237 s prefill (59.82 token/s) and 2.871 s decode (10.80 token/s),
+effectively unchanged prefill and no established decode gain versus r18's
+single sample. The 64K run exited 0 in 1060.723 s (61.78 token/s), compared
+with r20's 1120.382 s (58.49 token/s); this is an apparent 5.3% lower latency
+from one cold sample per build, not a stable or causal speedup. Inputs match by
+SHA256, but full-model quality/numerical validation remains open. Raw logs,
+timestamps, model-stat checks and supervisor telemetry are archived at
+`evidence/qwen38-antirez-dgxspark/ple-prefetch-overlap-model-r1/remote-64k-r1.tar.gz`
+(SHA256 `48e3c4d60aff5f317bcca517c0628adede0a4593afe92afc55c76fe7607cc6f0`).
+The run recorded no thermal violations and retired all owned processes; model
+file stats were unchanged, the reference container stayed stopped, and port
+8000 remained free. Postflight found no GPU clients and the exclusive lease
+was free.
+
+After collecting the run, the unused faulty r2 compiled build was removed from
+the dedicated `.158` worktree (65,112,121 bytes). The validated r18 reference
+and corrected r3 build remain, both with their binary hashes rechecked. The
+guarded cleanup script and its output are
+`evidence/qwen38-antirez-dgxspark/build-cleanup-20261011-r2.sh` and
+`evidence/qwen38-antirez-dgxspark/build-cleanup-20261011-r2.log`.

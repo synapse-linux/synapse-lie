@@ -40,12 +40,12 @@ lie_status lie_cuda_qwen4exp_embedding_validate(const lie_cuda_qwen4exp_embeddin
     return LIE_OK;
 }
 lie_status lie_cuda_qwen4exp_embedding_enqueue(const lie_cuda_qwen4exp_embedding_args *a,
-    lie_error *e) {(void)e;if(!a)return LIE_INVALID;order[order_count++]=1;return LIE_OK;}
+    lie_error *e) {(void)e;if(!a)return LIE_INVALID;order[order_count++]=2;return LIE_OK;}
 lie_status lie_cuda_qwen4exp_ple_words_upload_enqueue(lie_cuda_span host,
     lie_cuda_span device,uint64_t bytes,void *stream,lie_error *e) {
     (void)e;if(!host.data||!device.data||bytes!=PLE_WORDS_BYTES||!stream||
        status_reset_calls!=RECURRENT)return LIE_INVALID;
-    order[order_count++]=0;return LIE_OK;
+    order[order_count++]=1;return LIE_OK;
 }
 lie_status lie_cuda_qwen4exp_gdn_status_reset_enqueue(void *stream,
     lie_cuda_span status,lie_error *e) {
@@ -64,6 +64,14 @@ lie_status lie_cuda_qwen4exp_decoder_validate(const lie_cuda_qwen4exp_decoder_ar
 }
 lie_status lie_cuda_qwen4exp_decoder_enqueue(const lie_cuda_qwen4exp_decoder_args *a,
     lie_error *e) {(void)e;if(!a)return LIE_INVALID;order[order_count++]=2;return LIE_OK;}
+lie_status lie_cuda_qwen4exp_decoder_enqueue_before_ple(
+    const lie_cuda_qwen4exp_decoder_args *a,lie_error *e) {
+    (void)e;if(!a)return LIE_INVALID;order[order_count++]=3;return LIE_OK;
+}
+lie_status lie_cuda_qwen4exp_decoder_enqueue_from_ple(
+    const lie_cuda_qwen4exp_decoder_args *a,lie_error *e) {
+    (void)e;if(!a)return LIE_INVALID;order[order_count++]=4;return LIE_OK;
+}
 lie_status lie_cuda_qwen4exp_head_validate(const lie_cuda_qwen4exp_head_args *a,
     lie_cuda_qwen4exp_head_sizes *z,lie_error *e) {
     (void)e;if(!a||!z||!a->model||!a->weights||a->mixer.rows!=1)return LIE_INVALID;
@@ -72,7 +80,7 @@ lie_status lie_cuda_qwen4exp_head_validate(const lie_cuda_qwen4exp_head_args *a,
     return LIE_OK;
 }
 lie_status lie_cuda_qwen4exp_head_enqueue(const lie_cuda_qwen4exp_head_args *a,
-    lie_error *e) {(void)e;if(!a)return LIE_INVALID;order[order_count++]=3;return LIE_OK;}
+    lie_error *e) {(void)e;if(!a)return LIE_INVALID;order[order_count++]=5;return LIE_OK;}
 lie_status lie_cuda_qwen4exp_status_validate(const lie_cuda_qwen4exp_status_args *a,
     lie_cuda_qwen4exp_status_sizes *z,lie_error *e) {
     (void)e;if(!a||!z||a->source_count!=STATUS_SOURCES||!a->sources||!a->result.data)return LIE_INVALID;
@@ -91,7 +99,7 @@ lie_status lie_cuda_qwen4exp_status_validate(const lie_cuda_qwen4exp_status_args
     *z=(lie_cuda_qwen4exp_status_sizes){.source_count=a->source_count,.result_bytes=4};return LIE_OK;
 }
 lie_status lie_cuda_qwen4exp_status_enqueue(const lie_cuda_qwen4exp_status_args *a,
-    lie_error *e) {(void)e;if(!a||a->source_count!=STATUS_SOURCES)return LIE_INVALID;order[order_count++]=4;return LIE_OK;}
+    lie_error *e) {(void)e;if(!a||a->source_count!=STATUS_SOURCES)return LIE_INVALID;order[order_count++]=6;return LIE_OK;}
 
 static lie_cuda_span span(uintptr_t p,uint64_t n) { return (lie_cuda_span){(void *)p,n}; }
 int main(void) {
@@ -150,9 +158,18 @@ int main(void) {
     assert(lie_cuda_qwen4exp_compute_validate(&a,&sizes,&error)==LIE_OK);
     assert(sizes.embedding.output_bytes==(uint64_t)ROWS*4*HIDDEN*2);
     status_reset_calls=0;
+    order_count=0;
+    assert(lie_cuda_qwen4exp_compute_enqueue_before_ple(&a,&error)==LIE_OK);
+    assert(status_reset_calls==RECURRENT);
+    assert(order_count==2&&order[0]==2&&order[1]==3);
+    order_count=0;
+    assert(lie_cuda_qwen4exp_compute_enqueue_from_ple(&a,&error)==LIE_OK);
+    assert(order_count==4&&order[0]==1&&order[1]==4&&order[2]==5&&order[3]==6);
+    status_reset_calls=0;order_count=0;
     assert(lie_cuda_qwen4exp_compute_enqueue(&a,&error)==LIE_OK);
     assert(status_reset_calls==RECURRENT);
-    assert(order_count==5&&order[0]==0&&order[1]==1&&order[2]==2&&order[3]==3&&order[4]==4);
+    assert(order_count==6&&order[0]==2&&order[1]==3&&order[2]==1&&
+        order[3]==4&&order[4]==5&&order[5]==6);
     a.completion_status=span(0x3500000,4);
     assert(lie_cuda_qwen4exp_compute_validate(&a,&sizes,&error)==LIE_INVALID);
     a.completion_status=span(0x3400000,4);

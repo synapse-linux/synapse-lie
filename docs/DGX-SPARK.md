@@ -210,16 +210,36 @@ prefill with 256K cache capacity, 2K chunks and 32 output tokens: 54.73 GB
 integrated planned memory, 39.64 GB scratch headroom, 58.49 prefill token/s and
 10.60 decode token/s. This is a capacity-plus-8K smoke, not a 256K-long prefill
 or a comparative benchmark. See the [r19 receipt](../evidence/qwen38-antirez-dgxspark/qwen38-context-256k-prefill8k-20261011-r19/summary.txt).
+The same binary also completed a physical 64K prefill at 256K capacity in
+1120.38 s (58.49 token/s), with all 30-second fan/GPU monitoring checks clean;
+the synthetic IDs and single cold sample do not establish quality or a stable
+performance claim. This exercises 64K actual input rows, not just cache
+capacity. The [r20 receipt](../evidence/qwen38-antirez-dgxspark/qwen38-context-256k-prefill64k-20261011-r20/summary.txt)
+retains the inputs, raw timings and closure checks.
+
+The PLE-overlap runtime's first full forward stopped before a trial because the
+post-workspace state bind had left the vocabulary head borrowing an empty HC
+normed span. Rebinding after workspace setup refreshed that alias. Corrected
+r3 then completed the matched 2K/32 smoke and a physical 64K prefill at 256K
+capacity. The 64K trial took 1060.72 s (61.78 token/s), versus r20's 1120.38 s
+(58.49 token/s), an apparent 5.3% latency reduction in these individual runs.
+The sample count is one per build, so this is a promising observation, not a
+stable or causal performance result; numerical quality is also unqualified.
+The [r3 64K receipt](../evidence/qwen38-antirez-dgxspark/ple-prefetch-overlap-model-r1/collected-64k-r1/qwen38-antirez-dgxspark/runs/qwen38-ple-prefetch-overlap-64k-20261011-r1/outcomes.txt)
+and raw 2K receipt are retained with the source/build evidence. After the run,
+the unused faulty r2 build was removed (65,112,121 bytes); validated r18 and
+corrected r3 were retained and their binary hashes rechecked. The cleanup
+receipt is `evidence/qwen38-antirez-dgxspark/build-cleanup-20261011-r2.log`.
 
 The generation loop drives this runtime in source, with input tokenization
 external. Greedy sampling
 no longer copies vocabulary logits to the host; decode includes the GPU reduction
 and synchronization needed to fetch one token ID. HTTP integration is also
 incomplete. The grouped prefill operators have synthetic GPU numerical parity,
-but full-model numerical validation and model-scale throughput measurement
-remain open. The separate HC-fusion test remains operator-only; the first
-full-model attempt produced no confirmed inference; r18 confirms a single
-end-to-end trial but not comparative PP/TG behavior. CPU
+but full-model numerical validation and repeated model-scale throughput
+measurement remain open. The separate HC-fusion test remains operator-only;
+r18 and corrected r3 confirm end-to-end trials but not stable comparative
+PP/TG behavior. CPU
 contract tests
 cover the scheduler, embedding formats, no-injection HC readout, head binding,
 forward submission order and four-row Q2 launch geometry; they establish no
@@ -229,9 +249,10 @@ file-backed, and its CUDA subgraph accepts gathered BF16 table rows, applies the
 original Q8_0 key/value projections, PLE gate and dilated convolution, then
 writes a separate candidate tail. A C17 active-window stage now derives the
 physical PLE row IDs from state history and submits one bounded asynchronous SSD
-gather; the forward composer queues its pinned-host H2D copy before embedding.
-Overlapped multi-slot gather/H2D remains open; PLE tail publication follows
-the accepted state commit.
+gather. The runtime queues embedding and layers before the metadata PLE layer
+while that SSD read is in flight, then queues the pinned-host H2D copy, PLE and
+remaining layers on the same stream. Multi-window PLE slots and H2D overlap with
+compute remain open; PLE tail publication follows accepted state commit.
 The separate MTP predictor is excluded. The metadata layout follows the
 [GGUF specification](https://github.com/ggml-org/ggml/blob/master/docs/gguf.md),
 the tensor names follow the [official Qwen4Exp mapping](https://github.com/ggml-org/llama.cpp/blob/master/gguf-py/gguf/tensor_mapping.py),

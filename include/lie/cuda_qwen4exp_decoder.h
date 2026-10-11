@@ -20,8 +20,8 @@ typedef struct {
     uint32_t abi_version,struct_bytes,rows,layer_count;
     const lie_qwen4exp_gguf *model;
     const lie_cuda_qwen4exp_decoder_layer *layers;
-    /* Required for this Qwen4Exp profile; table rows are gathered and staged
-     * by the caller before enqueue, then the PLE runs before its declared layer. */
+    /* Required for this Qwen4Exp profile. The prefix may enqueue before the
+     * table gather completes; rows must be staged before enqueue_from_ple. */
     const lie_cuda_qwen4exp_ple_args *ple;
 } lie_cuda_qwen4exp_decoder_args;
 typedef struct {
@@ -39,6 +39,14 @@ typedef struct {
  * No allocation, device wait, worker or model-weight conversion occurs here. */
 lie_status lie_cuda_qwen4exp_decoder_validate(
     const lie_cuda_qwen4exp_decoder_args *,lie_cuda_qwen4exp_decoder_sizes *,lie_error *);
+/* Split enqueue around the metadata-positioned PLE layer. The first half can
+ * run while its SSD row gather is still in flight; the second half inserts
+ * PLE before that layer and queues every remaining layer. Both retain the
+ * caller's single-stream ordering and validate the complete graph. */
+lie_status lie_cuda_qwen4exp_decoder_enqueue_before_ple(
+    const lie_cuda_qwen4exp_decoder_args *,lie_error *);
+lie_status lie_cuda_qwen4exp_decoder_enqueue_from_ple(
+    const lie_cuda_qwen4exp_decoder_args *,lie_error *);
 lie_status lie_cuda_qwen4exp_decoder_enqueue(
     const lie_cuda_qwen4exp_decoder_args *,lie_error *);
 

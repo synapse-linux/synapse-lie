@@ -198,34 +198,81 @@ lie_status lie_cuda_qwen4exp_compute_validate(const lie_cuda_qwen4exp_compute_ar
     *out=z;return LIE_OK;
 }
 
-lie_status lie_cuda_qwen4exp_compute_enqueue(const lie_cuda_qwen4exp_compute_args *a,
-    lie_error *e) {
-    lie_cuda_qwen4exp_compute_sizes sizes;
-    lie_status s=lie_cuda_qwen4exp_compute_validate(a,&sizes,e);if(s!=LIE_OK)return s;
-    lie_cuda_qwen4exp_embedding_args embedding;
-    lie_cuda_qwen4exp_decoder_args decoder;
-    lie_cuda_qwen4exp_head_args head;
-    s=bind(a,&embedding,&decoder,&head,e);if(s!=LIE_OK)return s;
+static lie_status enqueue_before_ple(const lie_cuda_qwen4exp_embedding_args *embedding,
+    const lie_cuda_qwen4exp_decoder_args *decoder,lie_error *e) {
+    lie_status s;
     /* Every GDN status is sticky for one forward window. Clear all recurrent
      * words first, before any operation can report a new fault. Duplicate
      * spans are harmless here because every clear precedes all model work. */
-    for(uint32_t i=0;i<decoder.layer_count;++i) {
-        const lie_cuda_qwen4exp_decoder_layer *layer=&decoder.layers[i];
+    for(uint32_t i=0;i<decoder->layer_count;++i) {
+        const lie_cuda_qwen4exp_decoder_layer *layer=&decoder->layers[i];
         if(layer->kind!=LIE_QWEN4EXP_RECURRENT)continue;
-        s=lie_cuda_qwen4exp_gdn_status_reset_enqueue(embedding.stream,
+        s=lie_cuda_qwen4exp_gdn_status_reset_enqueue(embedding->stream,
             layer->operation.recurrent->recurrent.status,e);
         if(s!=LIE_OK)return s;
     }
+    s=lie_cuda_qwen4exp_embedding_enqueue(embedding,e);if(s!=LIE_OK)return s;
+    return lie_cuda_qwen4exp_decoder_enqueue_before_ple(decoder,e);
+}
+
+static lie_status enqueue_from_ple(const lie_cuda_qwen4exp_compute_args *a,
+    const lie_cuda_qwen4exp_compute_sizes *sizes,
+    const lie_cuda_qwen4exp_embedding_args *embedding,
+    const lie_cuda_qwen4exp_decoder_args *decoder,
+    const lie_cuda_qwen4exp_head_args *head,lie_error *e) {
+    lie_status s;
     s=lie_cuda_qwen4exp_ple_words_upload_enqueue(a->ple_words_host,
-        decoder.ple->ple.buffers[LIE_PLE_WORDS],sizes.decoder.ple.ple.bytes[LIE_PLE_WORDS],
-        embedding.stream,e);if(s!=LIE_OK)return s;
-    s=lie_cuda_qwen4exp_embedding_enqueue(&embedding,e);if(s!=LIE_OK)return s;
-    s=lie_cuda_qwen4exp_decoder_enqueue(&decoder,e);if(s!=LIE_OK)return s;
-    s=lie_cuda_qwen4exp_head_enqueue(&head,e);if(s!=LIE_OK)return s;
-    (void)sizes;
+        decoder->ple->ple.buffers[LIE_PLE_WORDS],sizes->decoder.ple.ple.bytes[LIE_PLE_WORDS],
+        embedding->stream,e);if(s!=LIE_OK)return s;
+    s=lie_cuda_qwen4exp_decoder_enqueue_from_ple(decoder,e);if(s!=LIE_OK)return s;
+    s=lie_cuda_qwen4exp_head_enqueue(head,e);if(s!=LIE_OK)return s;
     lie_cuda_span status_sources[LIE_CUDA_QWEN4EXP_STATUS_SOURCE_LIMIT];
     lie_cuda_qwen4exp_status_args status_args;
-    s=completion_status_args(a,&embedding,&decoder,status_sources,&status_args,e);
+    s=completion_status_args(a,embedding,decoder,status_sources,&status_args,e);
     if(s!=LIE_OK)return s;
     return lie_cuda_qwen4exp_status_enqueue(&status_args,e);
+}
+
+static lie_status bind_validated(const lie_cuda_qwen4exp_compute_args *a,
+    lie_cuda_qwen4exp_compute_sizes *sizes,
+    lie_cuda_qwen4exp_embedding_args *embedding,
+    lie_cuda_qwen4exp_decoder_args *decoder,
+    lie_cuda_qwen4exp_head_args *head,lie_error *e) {
+    lie_status s=lie_cuda_qwen4exp_compute_validate(a,sizes,e);
+    if(s!=LIE_OK)return s;
+    return bind(a,embedding,decoder,head,e);
+}
+
+lie_status lie_cuda_qwen4exp_compute_enqueue_before_ple(
+    const lie_cuda_qwen4exp_compute_args *a,lie_error *e) {
+    lie_cuda_qwen4exp_compute_sizes sizes;
+    lie_cuda_qwen4exp_embedding_args embedding;
+    lie_cuda_qwen4exp_decoder_args decoder;
+    lie_cuda_qwen4exp_head_args head;
+    lie_status s=bind_validated(a,&sizes,&embedding,&decoder,&head,e);
+    if(s!=LIE_OK)return s;
+    return enqueue_before_ple(&embedding,&decoder,e);
+}
+
+lie_status lie_cuda_qwen4exp_compute_enqueue_from_ple(
+    const lie_cuda_qwen4exp_compute_args *a,lie_error *e) {
+    lie_cuda_qwen4exp_compute_sizes sizes;
+    lie_cuda_qwen4exp_embedding_args embedding;
+    lie_cuda_qwen4exp_decoder_args decoder;
+    lie_cuda_qwen4exp_head_args head;
+    lie_status s=bind_validated(a,&sizes,&embedding,&decoder,&head,e);
+    if(s!=LIE_OK)return s;
+    return enqueue_from_ple(a,&sizes,&embedding,&decoder,&head,e);
+}
+
+lie_status lie_cuda_qwen4exp_compute_enqueue(const lie_cuda_qwen4exp_compute_args *a,
+    lie_error *e) {
+    lie_cuda_qwen4exp_compute_sizes sizes;
+    lie_cuda_qwen4exp_embedding_args embedding;
+    lie_cuda_qwen4exp_decoder_args decoder;
+    lie_cuda_qwen4exp_head_args head;
+    lie_status s=bind_validated(a,&sizes,&embedding,&decoder,&head,e);
+    if(s!=LIE_OK)return s;
+    s=enqueue_before_ple(&embedding,&decoder,e);if(s!=LIE_OK)return s;
+    return enqueue_from_ple(a,&sizes,&embedding,&decoder,&head,e);
 }

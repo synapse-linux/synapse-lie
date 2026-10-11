@@ -20,12 +20,13 @@ typedef struct {
      * lie_cuda_qwen4exp_compute_bind_state for its ticket to connect IDs, row
      * counts, cache banks, H/PSS and the selected final-head slice. Plan/create
      * decoder workspace and bind transient scratch before validation/enqueue.
-     * `ple_words_host` is the pinned host result of the SSD table gather; the
-     * composer queues its H2D copy on the same stream before embedding and the
- * decoder consumes it at the metadata-declared PLE layer. Before model work,
- * enqueue clears every recurrent GDN status word on the same stream. Keep that host
-     * buffer, state/workspace owners and logits alive through stream completion,
-     * seal and resolve. Logits remain caller-owned. */
+     * `ple_words_host` is the pinned host result of the SSD table gather. The
+     * split runtime can enqueue embedding and pre-PLE layers while the gather
+     * is in flight, then queues H2D before the metadata-declared PLE layer.
+     * Before model work, enqueue clears every recurrent GDN status word on the
+     * same stream. Keep that host buffer, state/workspace owners and logits
+     * alive through stream completion, seal and resolve. Logits remain
+     * caller-owned. */
     lie_cuda_qwen4exp_embedding_args embedding;
     lie_cuda_qwen4exp_decoder_args decoder;
     lie_cuda_qwen4exp_head_args head;
@@ -51,6 +52,15 @@ typedef struct {
  * logits and can be passed to state seal. Success means submission only. */
 lie_status lie_cuda_qwen4exp_compute_validate(const lie_cuda_qwen4exp_compute_args *,
     lie_cuda_qwen4exp_compute_sizes *,lie_error *);
+/* Begin a forward while the PLE SSD gather is outstanding. This enqueues GDN
+ * status resets, token embedding and every layer before the metadata PLE layer.
+ * Once the gather completes and ple_words_host is filled, continue with the
+ * suffix call, which uploads PLE rows, inserts PLE, finishes the decoder/head,
+ * and queues the aggregate completion status. */
+lie_status lie_cuda_qwen4exp_compute_enqueue_before_ple(
+    const lie_cuda_qwen4exp_compute_args *,lie_error *);
+lie_status lie_cuda_qwen4exp_compute_enqueue_from_ple(
+    const lie_cuda_qwen4exp_compute_args *,lie_error *);
 lie_status lie_cuda_qwen4exp_compute_enqueue(const lie_cuda_qwen4exp_compute_args *,
     lie_error *);
 

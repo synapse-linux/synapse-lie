@@ -318,6 +318,8 @@ int main(void) {
         compute.head.mixer.pss.data==(void *)((uintptr_t)0x61000000u+
             (ROWS-1u)*pss_row)&&compute.head.mixer.pss.bytes==pss_row);
 
+    /* Workspace binding fills these spans after the initial state bind; the
+     * runtime binds state again so the final head refreshes its FFN scratch loans. */
     attention[qi].ffn.readout.normed=span((uintptr_t)0xa1000000u,20480u);
     attention[qi].ffn.readout.down_logits=span((uintptr_t)0xa2000000u,1280u);
     attention[qi].ffn.readout.activations=span((uintptr_t)0xa3000000u,640u);

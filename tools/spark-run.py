@@ -8,6 +8,7 @@ never signalled. Reference coexistence excludes clean performance evidence.
 import argparse
 import fcntl
 import hashlib
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -15,6 +16,7 @@ import select
 import signal
 import stat
 import subprocess
+import sys
 import time
 
 GPU = 'GPU-3c776c03-84d7-ca7e-5851-643dbf837f3c'
@@ -283,6 +285,20 @@ def valid_limits(memory_budget_mib, timeout, exclusive_model=False):
             and 1 <= timeout <= 7200)
 
 
+def install_thermal_profile(profile):
+    if profile == 'conservative':
+        return
+    if profile != 'fan-controller-firmware-margin-v1':
+        raise ValueError('Unknown Spark thermal profile')
+    path = Path(__file__).with_name('spark-thermal.py')
+    spec = importlib.util.spec_from_file_location('spark_run_thermal_profile', path)
+    if spec is None or spec.loader is None:
+        raise RuntimeError('Cannot load Spark thermal profile')
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    module.install(sys.modules[__name__])
+
+
 def main(lease_fd=None):
     """Optional borrowed lease keeps an enclosing service window locked.
 
@@ -299,6 +315,8 @@ def main(lease_fd=None):
                    help='Admit a full-model budget only with no reference GPU process; never stops services')
     p.add_argument('--process-tree', action='store_true',
                    help='Track profiler descendants across sessions using proven ancestry and pidfds')
+    p.add_argument('--thermal-profile', choices=('conservative', 'fan-controller-firmware-margin-v1'),
+                   default='conservative', help='Select an explicitly qualified read-only Spark thermal monitor')
     p.add_argument('--timeout', type=int, default=600)
     p.add_argument('command', nargs=argparse.REMAINDER)
     args = p.parse_args()
@@ -320,6 +338,7 @@ def main(lease_fd=None):
     record = {'argv': argv, 'cwd': os.getcwd(), 'supervisor': identity(os.getpid()), 'started_ns': time.time_ns(),
               'memory_budget_mib': args.memory_budget_mib, 'exclusive_model': args.exclusive_model,
               'process_tree': args.process_tree,
+              'thermal_profile': args.thermal_profile,
               'scope': ('Exclusive model window; no reference co-residency; admission estimate, not reservation' if args.exclusive_model else 'Build or bounded CUDA operators; reference coexistence; NOT PERFORMANCE')}
     def interrupt(signum, _frame):
         nonlocal stop_signal
@@ -340,6 +359,7 @@ def main(lease_fd=None):
             record['lease'] = check_lease(lease, lock)
             REFERENCE = reference_processes()
             record['reference_processes'] = REFERENCE
+            install_thermal_profile(args.thermal_profile)
             thermal = sensors()
             record['sensors'] = thermal
             first = sample(telemetry, thermal, exclusive_model=args.exclusive_model)
@@ -359,8 +379,8 @@ def main(lease_fd=None):
                 check_lease(lease, lock)
                 if tree is not None:
                     tree.refresh()
-                sample(telemetry, thermal, child.pid, args.exclusive_model, tree)
-                time.sleep(1)
+                observation = sample(telemetry, thermal, child.pid, args.exclusive_model, tree)
+                time.sleep(observation.get('telemetry_interval_s', 1.0))
         except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
             reason = str(exc)
         finally:

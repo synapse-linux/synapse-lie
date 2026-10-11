@@ -32,9 +32,10 @@ class RunnerTests(unittest.TestCase):
             signal.signal(s, handler)
         self.temp.cleanup()
 
-    def execute(self, code='pass', observations=None, host=True, lease_fd=None):
+    def execute(self, code='pass', observations=None, host=True, lease_fd=None, thermal_profile='conservative'):
         argv = ['spark-run', '--root', str(self.root), '--output', str(self.output),
-                '--memory-budget-mib', '1', '--timeout', '10', '--', sys.executable, '-c', code]
+                '--memory-budget-mib', '1', '--thermal-profile', thermal_profile,
+                '--timeout', '10', '--', sys.executable, '-c', code]
         normal = {'violations': [], 'available_bytes': 32 * 1024**2}
         uname = os.uname_result(('Linux', 'fixture', '1', '1', 'aarch64' if host else 'x86_64'))
         with patch.object(sys, 'argv', argv), patch.object(runner.os, 'uname', return_value=uname), \
@@ -57,6 +58,20 @@ class RunnerTests(unittest.TestCase):
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         events = [json.loads(s)['event'] for s in (self.root / 'coordination/runs.jsonl').read_text().splitlines()]
         self.assertEqual(events, ['start', 'end'])
+
+    def test_selected_fan_profile_is_installed_and_recorded(self):
+        profile = 'fan-controller-firmware-margin-v1'
+        with patch.object(runner, 'install_thermal_profile') as install:
+            r = self.execute(thermal_profile=profile)
+        install.assert_called_once_with(profile)
+        self.assertEqual(r['thermal_profile'], profile)
+
+    def test_full_speed_thermal_sample_controls_poll_interval(self):
+        normal = {'violations': [], 'available_bytes': 32 * 1024**2, 'telemetry_interval_s': .5}
+        intervals = []
+        with patch.object(runner.time, 'sleep', side_effect=intervals.append):
+            self.execute('import time; time.sleep(.05)', observations=lambda *_: normal)
+        self.assertIn(.5, intervals)
 
     def test_wrong_host_never_spawns(self):
         r = self.execute(host=False)

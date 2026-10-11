@@ -40,7 +40,7 @@ struct lie_cuda_qwen4exp_runtime {
     lie_cuda_qwen4exp_runtime_phase phase;
     lie_status pending_error,last_error;
     lie_error pending_diagnostic;
-    uint32_t has_ple_ticket,compute_done,committed,vocabulary,memory_pinned;
+    uint32_t has_ple_ticket,preple_submitted,compute_done,committed,vocabulary,memory_pinned;
     uint64_t workspace_bytes,generation;
 };
 
@@ -288,7 +288,7 @@ lie_status lie_cuda_qwen4exp_runtime_begin(lie_cuda_qwen4exp_runtime *r,
     if(s!=LIE_OK)return s;
     r->generation=r->state_ticket.generation;r->pending_error=LIE_OK;
     memset(&r->pending_diagnostic,0,sizeof(r->pending_diagnostic));
-    r->last_error=LIE_OK;r->committed=0;r->compute_done=0;
+    r->last_error=LIE_OK;r->committed=0;r->compute_done=0;r->preple_submitted=0;
     s=lie_cuda_qwen4exp_compute_bind_state(&r->compute,r->state,
         r->state_ticket,r->layers,LIE_QWEN4EXP_Q2_LAYERS,&r->ple,e);
     if(s!=LIE_OK)return cancel_and_seal(r,s,e);
@@ -315,8 +315,27 @@ lie_status lie_cuda_qwen4exp_runtime_begin(lie_cuda_qwen4exp_runtime *r,
     s=lie_cuda_qwen4exp_workspace_decoder_bind(&r->compute.decoder,
         &r->compute.head.mixer,&r->ple,r->workspace,e);
     if(s!=LIE_OK)return cancel_and_seal(r,s,e);
+    /* Workspace binding replaces the per-layer scratch spans after the first
+     * state bind. Refresh aliases borrowed by the final head from the now-bound
+     * last-layer FFN before submitting the prefix. The old submit path did this
+     * bind after PLE I/O; split scheduling must preserve that alias refresh. */
+    s=lie_cuda_qwen4exp_compute_bind_state(&r->compute,r->state,
+        r->state_ticket,r->layers,LIE_QWEN4EXP_Q2_LAYERS,&r->ple,e);
+    if(s!=LIE_OK)return cancel_and_seal(r,s,e);
     r->phase=LIE_QWEN4EXP_RUNTIME_PLE_ADMISSION;
-    return try_ple_submit(r,e);
+    s=try_ple_submit(r,e);if(s!=LIE_OK)return s;
+    if(r->phase==LIE_QWEN4EXP_RUNTIME_PLE_ADMISSION||
+       r->phase==LIE_QWEN4EXP_RUNTIME_PLE_IO) {
+        s=lie_cuda_qwen4exp_compute_enqueue_before_ple(&r->compute,e);
+        if(s!=LIE_OK) {
+            r->pending_error=s;
+            if(e)r->pending_diagnostic=*e;
+            if(r->has_ple_ticket)return LIE_OK;
+            return cancel_and_seal(r,s,e);
+        }
+        r->preple_submitted=1;
+    }
+    return LIE_OK;
 }
 
 static lie_status release_ple(lie_cuda_qwen4exp_runtime *r,lie_error *e) {
@@ -356,23 +375,23 @@ lie_status lie_cuda_qwen4exp_runtime_advance(lie_cuda_qwen4exp_runtime *r,
             s=cancel_and_seal(r,r->pending_error,e);
             if(s!=LIE_OK)return s;
             if(e)*e=original;
+        } else if(r->pending_error!=LIE_OK) {
+            lie_error original=r->pending_diagnostic;
+            s=cancel_and_seal(r,r->pending_error,e);if(s!=LIE_OK)return s;
+            if(e)*e=original;
         } else {
-            s=lie_cuda_qwen4exp_compute_bind_ple_stage(&r->compute,r->state,
+            if(!r->preple_submitted)
+                s=fail(e,LIE_INVALID,"Qwen4Exp PLE gather completed before its decoder prefix was queued");
+            else s=lie_cuda_qwen4exp_compute_bind_ple_stage(&r->compute,r->state,
                 r->state_ticket,&r->ple_ticket,&r->io_result,e);
+            if(s==LIE_OK)s=lie_cuda_qwen4exp_compute_enqueue_from_ple(&r->compute,e);
+            if(s==LIE_OK)s=lie_cuda_qwen_state_seal(r->state,r->state_ticket,
+                r->compute.completion_status,e);
             if(s!=LIE_OK) {
                 lie_error original={0};if(e)original=*e;
                 s=cancel_and_seal(r,s,e);if(s!=LIE_OK)return s;
                 if(e)*e=original;
-            } else {
-                s=lie_cuda_qwen4exp_compute_submit(&r->compute,r->state,
-                    r->state_ticket,r->layers,LIE_QWEN4EXP_Q2_LAYERS,
-                    &r->ple,e);
-                if(s!=LIE_OK) {
-                    r->pending_error=s;
-                    if(e)r->pending_diagnostic=*e;
-                }
-                r->phase=LIE_QWEN4EXP_RUNTIME_FORWARD;
-            }
+            } else r->phase=LIE_QWEN4EXP_RUNTIME_FORWARD;
         }
     }
     if(r->phase==LIE_QWEN4EXP_RUNTIME_FORWARD) {

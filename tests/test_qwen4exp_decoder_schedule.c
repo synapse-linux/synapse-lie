@@ -128,6 +128,17 @@ int main(void) {
     model_config.predictor_layers=0u;
     assert(lie_cuda_qwen4exp_decoder_validate(&args,&sizes,&error)==LIE_INVALID);
     model_config.predictor_layers=1u;
+
+    assert(lie_cuda_qwen4exp_decoder_enqueue_before_ple(&args,&error)==LIE_OK);
+    assert(call_count==PLE_AT&&ple_calls==0);
+    for(int i=0;i<PLE_AT;++i)assert(calls[i]==i);
+    call_count=0;
+    assert(lie_cuda_qwen4exp_decoder_enqueue_from_ple(&args,&error)==LIE_OK);
+    assert(call_count==LAYERS-PLE_AT+1&&ple_calls==1);
+    assert(calls[0]==-1);
+    for(int i=PLE_AT;i<LAYERS;++i)assert(calls[1u+i-PLE_AT]==i);
+
+    call_count=0;ple_calls=0;
     assert(lie_cuda_qwen4exp_decoder_enqueue(&args,&error)==LIE_OK);
     assert(call_count==LAYERS+1&&ple_calls==1);
     size_t at=0;

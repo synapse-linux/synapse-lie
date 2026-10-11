@@ -14,6 +14,11 @@ The supervisor records those values every observation; at 12/12 it reduces its
 observation interval from 1.0 to 0.5 seconds while inference continues normally.
 It does not insert cooling pauses into the model's prefill/decode path.
 
+Host-run jobs using `tools/spark-run.py` can select
+`--thermal-profile fan-controller-firmware-margin-v1` to apply this same
+read-only fan, ACPI and GPU firmware-margin monitor. The default remains the
+conservative profile; the selected profile is recorded in the supervisor receipt.
+
 All seven ACPI zones currently expose a firmware critical trip of 104.8 C. The
 experimental supervisor uses the lower of 95 C or the lowest critical trip minus
 10 C: currently 94.8 C. This is a benchmark guard with margin, not a statement of
