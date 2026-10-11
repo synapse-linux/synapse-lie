@@ -26,10 +26,15 @@ prefill logits are discarded without a host copy. The runtime selects greedy
 tokens with the original BF16 GPU argmax and copies back only its I64 index; the
 benchmark includes that reduction and per-token synchronization. The client,
 runtime and Reader barrier pass strict C17 syntax against a temporary CUDA
-declaration stub. A full engine build, model inference and PP/TG benchmark have
-not run; the stub does not validate them. The isolated HC-fusion GPU test below
-is the exception: it compiles only the operator dependency set and does not
-build the engine or load the model. A CUDA-disabled CMake configure also passes.
+declaration stub. The Spark engine and benchmark binary now build, and the Q2
+checkpoint passes the header-only profile and 256K memory-plan gates. A first
+exclusive-model trial on `.158` (2K prefill, 32 output tokens, context 4096)
+exited 3 after 2.27 seconds. The supervisor reports the child group absent and
+the lease released, but SSH timed out on both host interfaces before the JSONL
+and stderr could be collected. No completed forward or valid PP/TG measurement
+is confirmed; the failing stage remains unresolved. The isolated HC-fusion GPU
+test below is an operator test and does not load the model. A CUDA-disabled
+CMake configure also passes. See the [failed-run receipt](../evidence/qwen38-antirez-dgxspark/qwen38-model-perf-smoke-20261011-r1/summary.txt).
 
 The small-row HC fusion from the reference engine is now adapted to Antirez's
 original dense encodings. For rows<=16 with Q8_0 down/up and optional F16

@@ -154,14 +154,21 @@ staging on the shared pool. Resolved observed memory defaults are now carried
 into runtime creation as well as planning, avoiding a zero-budget startup refusal
 when the user omits explicit caps. The Spark plan-only runner returned exit 0,
 but an SSH timeout during artifact collection leaves its
-numeric JSON pending. No weights were loaded. Its generation loop
-drives this runtime in source, with input tokenization external. Greedy sampling
+numeric JSON pending. No weights were loaded. On 2026-10-11 the first
+exclusive-model performance trial attempted 2K physical prefill and 32 output
+tokens at context 4096, but the supervised child exited 3 after 2.27 seconds.
+Its process group was retired and its lease released; SSH then timed out on both
+host interfaces before the benchmark JSONL and stderr could be recovered. The
+failure stage is unresolved and no full-model forward or valid PP/TG result is
+confirmed. See the [attempt receipt](../evidence/qwen38-antirez-dgxspark/qwen38-model-perf-smoke-20261011-r1/summary.txt).
+The generation loop drives this runtime in source, with input tokenization
+external. Greedy sampling
 no longer copies vocabulary logits to the host; decode includes the GPU reduction
 and synchronization needed to fetch one token ID. HTTP integration is also
 incomplete. The grouped prefill operators have synthetic GPU numerical parity,
 but full-model numerical validation and model-scale throughput measurement
-remain open. Aside from the separate HC-fusion test, no full-model CUDA forward,
-inference or PP/TG benchmark has run on Spark. CPU
+remain open. The separate HC-fusion test remains operator-only; the first
+full-model attempt produced no confirmed inference or PP/TG measurement. CPU
 contract tests
 cover the scheduler, embedding formats, no-injection HC readout, head binding,
 forward submission order and four-row Q2 launch geometry; they establish no
