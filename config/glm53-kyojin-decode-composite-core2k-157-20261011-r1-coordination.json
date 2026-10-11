@@ -20,7 +20,15 @@
       "thread_id": "01a0fb73-1367-7313-b771-6e721a4155bc"
     }
   ],
-  "declarations": [],
+  "declarations": [
+    {
+      "thread": "01a0f71e-b42a-7f80-b04b-780e3c4bd45c",
+      "owner": "Q2/main",
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/sampling-penalties/evidence/coordination/glm53-kyojin-decode-composite-core2k-157-20261011-r1-root-nonuse-768d7759.json",
+      "sha256": "32f02db0526574faf6bf7909d93905c64b8337f469ce4cc8ab0944a16b02f917",
+      "text": "EXACT NON USE .157. Owner: Synapse LIE Q2/main, thread 01a0f71e-b42a-7f80-b04b-780e3c4bd45c; this declaration speaks only for this owner. For glm53-kyojin-decode-composite-core2k-157-20261011-r1 ONLY, frozen plan SHA256 768d7759e7163872f050dbc084b21ccd489499ed5c54b7f05fb6056be9a1503f, read and hash-verified locally. I have no .157 stage, job, GPU client, FD, lease, waiter, reservation or conflicting window. I will not use .157 from acquisition of all five original FDs BEFORE any remote stage, through staging the one saved candidate binary and existing physical 2048-token input, one GPU-masked --build-info preflight and exactly one original GLM Q2 C1 performance request (capacity4096/chunk2048/TG128/cache0/greedy/warmups0/repetitions1, command timeout90s, frozen CPU limit98C), collection and hashes, independent CPU review, owned workload/process/group/container retirement and closure scans, strong workload closure while retaining all five original FDs, release of all five original FDs, external keeper/process/group/lease retirement verification, and delivery of all three final notices. No build, install, tuning, quality gate, model conversion or cleanup is included. Wave scoring and Q8 pipeline already exist in comparator r3; split-key is incremental, and the candidate mHC output-extent fix confounds PP attribution. This is one performance sample, not a quality qualification. This exact declaration is not GPU admission, speaks for no other owner and grants no future window."
+    }
+  ],
   "gpu_lease_acquired": false,
   "peer_observations": [
     {
@@ -87,7 +95,7 @@
       "reason": "runner now enforces all three exact thread-bound NON USE declarations before stage; superseded before stage"
     }
   ],
-  "state": "waiting_for_exact_owner_declarations_before_remote_stage",
+  "state": "waiting_for_remaining_exact_owner_declarations_before_remote_stage",
   "user_authorization": {
     "basis": "User instructed: retry on .157 if needed; the previous test was blocked locally by the batch graph mock. This request is the single composed-profile performance sample in this exact plan.",
     "explicit": true,

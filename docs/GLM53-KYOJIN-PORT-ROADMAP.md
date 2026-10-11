@@ -532,6 +532,16 @@ locally. No GPU execution or rate result exists, and the earlier single-query
 split result (+0.31% TG in one sample) says nothing about this multi-query path.
 Keep its effect diagnostic during the eventual grouped MTP integration.
 
+The pinned Kyojin `_dsa_dec_fast_cfg` makes the decode split's scope explicit:
+its fast preset selects 12 key splits and a 32-head by 256-column tile only
+for `R >= 2`; for `R == 1` it leaves the ordinary DT path selected. Its source
+comment reports no tested R=1 variant beating DT by more than 5%, while the
+R>=2 box microbenchmark reports 0.091 to 0.057 ms. The current `.157` AR plan
+therefore screens only the small single-query case. The higher-upside Kyojin
+decode port for this model is the already-composed `DSA_VERIFY_SPLIT` inside
+multi-token MTP verification; it still needs an integrated MTP performance
+sample. This source microbenchmark is a prioritization clue, not a GLM result.
+
 The pinned Kyojin `EXL3_DSA_GLUE_FUSE` does not identify another useful standalone
 kernel port for this executor. Kyojin fuses the post-top-k tensor glue that
 expands each selected pool ID to four token IDs, masks invalid entries, and
