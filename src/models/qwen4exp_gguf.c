@@ -27,24 +27,141 @@ static lie_status metadata_u32(const lie_gguf_file *f, const char *key,
     return LIE_OK;
 }
 
-static lie_status metadata_array_u32(const lie_gguf_file *f, const char *key,
-                                     uint32_t *dst, size_t capacity,
-                                     size_t expected, lie_error *e) {
+typedef struct {
+    const char *key;
+    uint64_t *storage;
+    size_t capacity;
+    lie_metadata_value value;
+} qwen_gguf_array_view;
+
+typedef struct {
+    const lie_gguf_file *file;
+    uint64_t rope_sections[4];
+    uint64_t compression_ratios[LIE_QWEN4EXP_Q2_LAYERS + 1];
+    uint64_t ple_layers[2];
+    uint64_t ple_multipliers[LIE_QWEN4EXP_PLE_NGRAM_LIMIT];
+    uint64_t ple_offsets[LIE_QWEN4EXP_PLE_HEAD_LIMIT];
+    uint64_t ple_vocab_sizes[LIE_QWEN4EXP_PLE_HEAD_LIMIT];
+    qwen_gguf_array_view arrays[6];
+} qwen_gguf_metadata_view;
+
+static void prepare_array_view(qwen_gguf_metadata_view *view, size_t slot,
+                               const char *key, uint64_t *storage,
+                               size_t capacity) {
+    qwen_gguf_array_view *array = &view->arrays[slot];
+    array->key = key;
+    array->storage = storage;
+    array->capacity = capacity;
+    array->value = (lie_metadata_value){.kind = LIE_METADATA_ABSENT};
+    size_t index = lie_gguf_metadata_find(view->file, key);
+    if (index == SIZE_MAX) return;
+
+    uint32_t type = 0, element_type = 0;
+    uint64_t count64 = 0;
+    lie_error ignored = {0};
+    if (lie_gguf_metadata_type(view->file, index, &type, &element_type,
+                               &count64, &ignored) != LIE_OK ||
+        type != LIE_GGUF_ARRAY) {
+        array->value.kind = LIE_METADATA_OTHER;
+        return;
+    }
+    if (count64 > SIZE_MAX) {
+        array->value.kind = LIE_METADATA_OTHER;
+        array->value.count = SIZE_MAX;
+        return;
+    }
+    array->value.count = (size_t)count64;
+    if (count64 > capacity) {
+        array->value.kind = LIE_METADATA_OTHER;
+        return;
+    }
     size_t count = 0;
-    lie_status s = lie_gguf_metadata_array_u32(f, key, dst, capacity, &count, e);
-    if (s != LIE_OK) return s;
-    if (count != expected) return fail(e, LIE_INVALID, "Qwen4Exp metadata array length differs from model geometry");
-    return LIE_OK;
+    if (lie_gguf_metadata_array_u64(view->file, key, storage, capacity,
+                                    &count, &ignored) != LIE_OK || count != count64) {
+        array->value.kind = LIE_METADATA_OTHER;
+        return;
+    }
+    (void)element_type;
+    array->value.kind = LIE_METADATA_U64_ARRAY;
+    array->value.count = count;
+    array->value.value.unsigned_array = storage;
 }
 
-static lie_status metadata_array_u64(const lie_gguf_file *f, const char *key,
-                                     uint64_t *dst, size_t capacity,
-                                     size_t expected, lie_error *e) {
-    size_t count = 0;
-    lie_status s = lie_gguf_metadata_array_u64(f, key, dst, capacity, &count, e);
-    if (s != LIE_OK) return s;
-    if (count != expected) return fail(e, LIE_INVALID, "Qwen4Exp PLE metadata array length differs from model geometry");
-    return LIE_OK;
+static void prepare_metadata_view(qwen_gguf_metadata_view *view,
+                                  const lie_gguf_file *file) {
+    memset(view, 0, sizeof(*view));
+    view->file = file;
+    prepare_array_view(view, 0, "qwen4exp.rope.dimension_sections",
+                       view->rope_sections, 4);
+    prepare_array_view(view, 1, "qwen4exp.attention.compress_ratios",
+                       view->compression_ratios,
+                       LIE_QWEN4EXP_Q2_LAYERS + 1);
+    prepare_array_view(view, 2, "qwen4exp.ple.layers", view->ple_layers, 2);
+    prepare_array_view(view, 3, "qwen4exp.ple.layer_multipliers",
+                       view->ple_multipliers, LIE_QWEN4EXP_PLE_NGRAM_LIMIT);
+    prepare_array_view(view, 4, "qwen4exp.ple.head_offsets", view->ple_offsets,
+                       LIE_QWEN4EXP_PLE_HEAD_LIMIT);
+    prepare_array_view(view, 5, "qwen4exp.ple.head_vocab_sizes",
+                       view->ple_vocab_sizes, LIE_QWEN4EXP_PLE_HEAD_LIMIT);
+}
+
+static lie_metadata_value gguf_metadata_find(const void *context,
+                                             const char *key,
+                                             size_t key_bytes) {
+    lie_metadata_value value = {.kind = LIE_METADATA_OTHER};
+    const qwen_gguf_metadata_view *view = context;
+    if (!view || !view->file || !key || !key_bytes || key_bytes >= 256)
+        return value;
+    char key_copy[256];
+    memcpy(key_copy, key, key_bytes);
+    key_copy[key_bytes] = '\0';
+    if (strlen(key_copy) != key_bytes) return value;
+
+    for (size_t i = 0; i < sizeof(view->arrays) / sizeof(view->arrays[0]); ++i)
+        if (!strcmp(key_copy, view->arrays[i].key)) return view->arrays[i].value;
+
+    size_t index = lie_gguf_metadata_find(view->file, key_copy);
+    if (index == SIZE_MAX) return (lie_metadata_value){.kind = LIE_METADATA_ABSENT};
+    uint32_t type = 0, element_type = 0;
+    uint64_t array_count = 0;
+    lie_error ignored = {0};
+    if (lie_gguf_metadata_type(view->file, index, &type, &element_type,
+                               &array_count, &ignored) != LIE_OK)
+        return value;
+    if (type == LIE_GGUF_ARRAY) return value;
+    if (type == LIE_GGUF_STRING) {
+        const char *text = NULL;
+        size_t bytes = 0;
+        if (lie_gguf_metadata_string(view->file, key_copy, &text, &bytes,
+                                     &ignored) != LIE_OK)
+            return value;
+        value.kind = LIE_METADATA_STRING;
+        value.count = bytes;
+        value.value.string = text;
+        return value;
+    }
+    if (type == LIE_GGUF_FLOAT32 || type == LIE_GGUF_FLOAT64) {
+        double number = 0;
+        if (lie_gguf_metadata_f64(view->file, key_copy, &number,
+                                  &ignored) != LIE_OK)
+            return value;
+        value.kind = LIE_METADATA_F64;
+        value.value.f64 = number;
+        return value;
+    }
+    if (type == LIE_GGUF_UINT8 || type == LIE_GGUF_UINT16 ||
+        type == LIE_GGUF_UINT32 || type == LIE_GGUF_UINT64 ||
+        type == LIE_GGUF_INT8 || type == LIE_GGUF_INT16 ||
+        type == LIE_GGUF_INT32 || type == LIE_GGUF_INT64) {
+        uint64_t number = 0;
+        if (lie_gguf_metadata_u64(view->file, key_copy, &number,
+                                  &ignored) != LIE_OK)
+            return value;
+        value.kind = LIE_METADATA_U64;
+        value.value.u64 = number;
+        return value;
+    }
+    return value;
 }
 
 static lie_status bind_tensor(const lie_gguf_file *f, const char *name,
@@ -109,7 +226,29 @@ static int hc_norm_shape(const lie_qwen4exp_tensor *t,
 static int hc_norm_shape_or_fail(const lie_qwen4exp_tensor *t,
                                  const lie_qwen4exp_config *c,
                                  lie_error *e, const char *message) {
-    return hc_norm_shape(t, c) ? 1 : (fail(e, LIE_INVALID, message), 0);
+    if (hc_norm_shape(t, c)) return 1;
+    if (e && t && t->info) {
+        int used = snprintf(e->message, sizeof(e->message),
+                            "%s (rank=%u dims=[", message, t->info->rank);
+        if (used < 0 || (size_t)used >= sizeof(e->message)) return 0;
+        for (uint32_t i = 0; i < t->info->rank; ++i) {
+            int appended = snprintf(e->message + used,
+                                    sizeof(e->message) - (size_t)used,
+                                    "%s%llu", i ? "," : "",
+                                    (unsigned long long)t->info->dimensions[i]);
+            if (appended < 0 || (size_t)appended >= sizeof(e->message) - (size_t)used)
+                return 0;
+            used += appended;
+        }
+        if ((size_t)used + 3 < sizeof(e->message)) {
+            e->message[used++] = ']';
+            e->message[used++] = ')';
+            e->message[used] = '\0';
+        }
+    } else {
+        (void)fail(e, LIE_INVALID, message);
+    }
+    return 0;
 }
 
 /* Dense operands retain the GGUF representation used by the checkpoint.
@@ -141,144 +280,65 @@ static lie_status dense_tensors_supported(const lie_qwen4exp_tensor *const *tens
 
 static lie_status parse_config(const lie_gguf_file *f,
                                lie_qwen4exp_config *c, lie_error *e) {
-    const char *architecture = NULL;
-    size_t architecture_bytes = 0;
-    lie_status s = lie_gguf_metadata_string(f, "general.architecture",
-                                            &architecture, &architecture_bytes, e);
-    if (s != LIE_OK) return s;
-    if (architecture_bytes != sizeof("qwen4exp") - 1 ||
-        memcmp(architecture, "qwen4exp", sizeof("qwen4exp") - 1) != 0)
-        return fail(e, LIE_UNSUPPORTED, "GGUF architecture is not qwen4exp");
-
-    struct { const char *key; uint32_t *value; } fields[] = {
-        {"qwen4exp.block_count", &c->stored_layers},
-        {"qwen4exp.nextn_predict_layers", &c->predictor_layers},
-        {"qwen4exp.context_length", &c->context_length},
-        {"qwen4exp.embedding_length", &c->hidden},
-        {"qwen4exp.vocab_size", &c->vocabulary},
-        {"qwen4exp.expert_count", &c->experts},
-        {"qwen4exp.expert_used_count", &c->experts_used},
-        {"qwen4exp.expert_feed_forward_length", &c->expert_width},
-        {"qwen4exp.expert_shared_feed_forward_length", &c->shared_expert_width},
-        {"ds4.qwen4.down.logical_input", &c->down_logical_width},
-        {"ds4.qwen4.down.physical_input", &c->down_physical_width},
-        {"qwen4exp.hyper_connection.count", &c->hc_streams},
-        {"qwen4exp.hyper_connection.low_rank", &c->hc_low_rank},
-        {"qwen4exp.attention.head_count", &c->attention_heads},
-        {"qwen4exp.attention.head_count_kv", &c->attention_kv_heads},
-        {"qwen4exp.attention.key_length", &c->attention_key_length},
-        {"qwen4exp.attention.value_length", &c->attention_value_length},
-        {"qwen4exp.rope.dimension_count", &c->rope_dimension},
-        {"qwen4exp.ssm.conv_kernel", &c->ssm_conv_kernel},
-        {"qwen4exp.ssm.state_size", &c->ssm_state_size},
-        {"qwen4exp.ssm.group_count", &c->ssm_group_count},
-        {"qwen4exp.ssm.time_step_rank", &c->ssm_time_step_rank},
-        {"qwen4exp.ssm.inner_size", &c->ssm_inner_size},
-        {"qwen4exp.attention.indexer.head_count", &c->qsa_heads},
-        {"qwen4exp.attention.indexer.key_length", &c->qsa_key_length},
-        {"qwen4exp.attention.indexer.top_k", &c->qsa_top_k},
-        {"qwen4exp.embedding_length_per_layer_input", &c->ple_dimension},
-        {"qwen4exp.ple.ngram_size", &c->ple_ngram_size},
-        {"qwen4exp.ple.heads_per_ngram", &c->ple_heads_per_ngram},
-        {"qwen4exp.ple.conv_kernel", &c->ple_kernel},
-        {"qwen4exp.ple.eos_token_id", &c->ple_eos}
+    qwen_gguf_metadata_view adapter;
+    prepare_metadata_view(&adapter, f);
+    const lie_model_metadata metadata = {
+        .abi_version = LIE_MODEL_METADATA_ABI,
+        .struct_bytes = sizeof(lie_model_metadata),
+        .context = &adapter,
+        .find = gguf_metadata_find
     };
-    for (size_t i = 0; i < sizeof(fields) / sizeof(fields[0]); ++i) {
-        s = metadata_u32(f, fields[i].key, fields[i].value, e);
-        if (s != LIE_OK) return s;
-    }
-    s = lie_gguf_metadata_f64(f, "qwen4exp.attention.layer_norm_rms_epsilon",
-                               &c->rms_epsilon, e);
+    lie_qwen4exp_config parsed;
+    lie_status s = lie_qwen4exp_config_read(
+        &metadata, LIE_QWEN4EXP_REQUIRE_TRUNK | LIE_QWEN4EXP_PADDED_Q2,
+        &parsed, e);
     if (s != LIE_OK) return s;
-    s = lie_gguf_metadata_f64(f, "qwen4exp.rope.freq_base", &c->rope_freq_base, e);
-    if (s != LIE_OK) return s;
-    uint32_t full_attention_interval;
-    s = metadata_u32(f, "qwen4exp.full_attention_interval",
-                     &full_attention_interval, e);
-    if (s != LIE_OK) return s;
-    if (full_attention_interval != 4)
-        return fail(e, LIE_UNSUPPORTED, "GGUF full-attention interval differs from the Antirez Q2 profile");
-    if (c->stored_layers <= c->predictor_layers)
-        return fail(e, LIE_INVALID, "Qwen4Exp has no autoregressive trunk layers");
-    c->trunk_layers = c->stored_layers - c->predictor_layers;
-    if (c->trunk_layers != LIE_QWEN4EXP_Q2_LAYERS || c->hidden != 2560 ||
-        c->context_length != 262144 ||
-        c->experts != 512 || c->experts_used != 10 || c->expert_width != 640 ||
-        c->shared_expert_width != 640 || c->down_logical_width != c->expert_width ||
-        c->down_physical_width != 768 || c->hc_streams != 4 ||
-        c->predictor_layers != 1 || c->ple_dimension != 160 ||
-        c->hc_low_rank != 320 ||
-        c->attention_heads != 24 || c->attention_kv_heads != 2 ||
-        c->attention_key_length != 256 || c->attention_value_length != 256 ||
-        c->rope_dimension != 64 || c->ssm_conv_kernel != 4 ||
-        c->ssm_state_size != 128 || c->ssm_group_count != 16 ||
-        c->ssm_time_step_rank != 48 || c->ssm_inner_size != 6144 ||
-        c->qsa_heads != 4 || c->qsa_key_length != 128 || c->qsa_top_k != 2048 ||
-        c->ple_ngram_size != 3 || c->ple_heads_per_ngram != 8 ||
-        c->ple_kernel != 4 || c->ple_eos != 248044)
-        return fail(e, LIE_UNSUPPORTED, "GGUF metadata does not match the Antirez Q2 model profile");
-    if (!(c->rms_epsilon >= 0.999999e-6 && c->rms_epsilon <= 1.000001e-6) ||
-        !(c->rope_freq_base >= 9999999.999 && c->rope_freq_base <= 10000000.001))
-        return fail(e, LIE_UNSUPPORTED, "Qwen4Exp RMS or RoPE metadata differs from the Antirez Q2 profile");
 
-    uint32_t compress[LIE_QWEN4EXP_Q2_LAYERS + 1];
-    s = metadata_array_u32(f, "qwen4exp.attention.compress_ratios", compress,
-                           sizeof(compress) / sizeof(compress[0]), c->stored_layers, e);
+    s = metadata_u32(f, "qwen4exp.vocab_size", &parsed.vocabulary, e);
     if (s != LIE_OK) return s;
-    for (uint32_t i = 0; i < c->trunk_layers; ++i) {
-        if (compress[i] != 0 && compress[i] != full_attention_interval)
-            return fail(e, LIE_UNSUPPORTED, "Qwen4Exp attention schedule differs from the Antirez Q2 profile");
-        if (compress[i]) ++c->full_attention_layers;
-        else ++c->recurrent_layers;
-    }
-    if (c->full_attention_layers != 12 || c->recurrent_layers != 36 ||
-        compress[c->trunk_layers] != 4)
-        return fail(e, LIE_UNSUPPORTED, "Qwen4Exp attention schedule differs from the Antirez Q2 profile");
-
-    uint32_t ple_layers[1];
-    s = metadata_array_u32(f, "qwen4exp.ple.layers", ple_layers, 1, 1, e);
+    uint64_t ple_rows = 0;
+    s = lie_gguf_metadata_u64(f, "qwen4exp.ple.row_count", &ple_rows, e);
     if (s != LIE_OK) return s;
-    if (ple_layers[0] >= c->trunk_layers || compress[ple_layers[0]] ||
-        c->ple_ngram_size < 2 || c->ple_ngram_size > LIE_QWEN4EXP_PLE_NGRAM_LIMIT ||
-        !c->ple_heads_per_ngram || !c->ple_kernel)
-        return fail(e, LIE_INVALID, "Qwen4Exp PLE layer or geometry is invalid");
-    c->ple_layer = ple_layers[0];
-    if (c->ple_heads_per_ngram > UINT32_MAX / (c->ple_ngram_size - 1))
-        return fail(e, LIE_RESOURCE_LIMIT, "Qwen4Exp PLE head count overflows");
-    c->ple_heads = (c->ple_ngram_size - 1) * c->ple_heads_per_ngram;
-    if (!c->ple_heads || c->ple_heads > LIE_QWEN4EXP_PLE_HEAD_LIMIT)
-        return fail(e, LIE_RESOURCE_LIMIT, "Qwen4Exp PLE head count exceeds the profile limit");
-
-    s = metadata_array_u64(f, "qwen4exp.ple.layer_multipliers",
-                           c->ple_layer_multipliers,
-                           LIE_QWEN4EXP_PLE_NGRAM_LIMIT,
-                           c->ple_ngram_size, e);
-    if (s != LIE_OK) return s;
-    s = metadata_array_u64(f, "qwen4exp.ple.head_offsets", c->ple_head_offsets,
-                           LIE_QWEN4EXP_PLE_HEAD_LIMIT, c->ple_heads, e);
-    if (s != LIE_OK) return s;
-    s = metadata_array_u64(f, "qwen4exp.ple.head_vocab_sizes",
-                           c->ple_head_vocab_sizes, LIE_QWEN4EXP_PLE_HEAD_LIMIT,
-                           c->ple_heads, e);
-    if (s != LIE_OK) return s;
-    for (uint32_t h = 0; h < c->ple_heads; ++h) {
-        uint64_t end;
-        if (!c->ple_head_vocab_sizes[h] ||
-            c->ple_head_offsets[h] > UINT32_MAX ||
-            c->ple_head_vocab_sizes[h] > UINT32_MAX ||
-            c->ple_head_vocab_sizes[h] > UINT32_MAX - c->ple_head_offsets[h])
-            return fail(e, LIE_INVALID, "Qwen4Exp PLE head row range is invalid");
-        end = c->ple_head_offsets[h] + c->ple_head_vocab_sizes[h];
-        if (end > UINT64_C(320001536))
-            return fail(e, LIE_INVALID, "Qwen4Exp PLE head range exceeds the Antirez Q2 table");
-    }
-    s = lie_gguf_metadata_u64(f, "qwen4exp.ple.row_count", &c->ple_rows, e);
-    if (s != LIE_OK) return s;
-    uint32_t ple_row_dimension;
+    uint32_t ple_row_dimension = 0;
     s = metadata_u32(f, "qwen4exp.ple.row_dimension", &ple_row_dimension, e);
     if (s != LIE_OK) return s;
-    if (c->ple_rows != UINT64_C(320001536) || ple_row_dimension != c->ple_dimension)
-        return fail(e, LIE_UNSUPPORTED, "GGUF PLE row geometry differs from the Antirez Q2 profile");
+
+    const lie_metadata_value *ratios = &adapter.arrays[1].value;
+    if (parsed.trunk_layers != LIE_QWEN4EXP_Q2_LAYERS ||
+        parsed.stored_layers != LIE_QWEN4EXP_Q2_LAYERS + 1 ||
+        parsed.predictor_layers != 1 || parsed.context_length != 262144 ||
+        !parsed.vocabulary || parsed.ple_eos >= parsed.vocabulary ||
+        !parsed.ple_present || parsed.down_logical_width != 640 ||
+        parsed.down_physical_width != 768 || parsed.full_attention_interval != 4 ||
+        parsed.full_attention_layers != 12 || parsed.recurrent_layers != 36 ||
+        parsed.compression_ratio != 4 || parsed.ple_ngram_size != 3 ||
+        parsed.ple_heads_per_ngram != 8 || parsed.ple_dimension != 160 ||
+        parsed.ple_kernel != 4 || parsed.ple_eos != 248044 ||
+        !(parsed.rms_epsilon >= 0.999999e-6 && parsed.rms_epsilon <= 1.000001e-6) ||
+        !(parsed.rope_freq_base >= 9999999.999 && parsed.rope_freq_base <= 10000000.001) ||
+        ple_rows != UINT64_C(320001536) || parsed.ple_rows != ple_rows ||
+        ple_row_dimension != parsed.ple_dimension ||
+        ratios->kind != LIE_METADATA_U64_ARRAY ||
+        ratios->count != parsed.stored_layers ||
+        ratios->value.unsigned_array[parsed.trunk_layers] != 4)
+        return fail(e, LIE_UNSUPPORTED, "GGUF metadata does not match the Antirez Q2 model profile");
+    *c = parsed;
+    return LIE_OK;
+}
+
+lie_status lie_qwen4exp_gguf_q2_config_read(const lie_gguf_file *f,
+                                             lie_qwen4exp_config *out,
+                                             lie_error *e) {
+    if (!f || !out)
+        return fail(e, LIE_INVALID, "Invalid Qwen4Exp metadata admission arguments");
+    lie_status s = lie_gguf_file_check(f, e);
+    if (s != LIE_OK) return s;
+    lie_qwen4exp_config parsed;
+    s = parse_config(f, &parsed, e);
+    if (s != LIE_OK) return s;
+    s = lie_gguf_file_check(f, e);
+    if (s != LIE_OK) return s;
+    *out = parsed;
     return LIE_OK;
 }
 
@@ -587,17 +647,14 @@ lie_status lie_qwen4exp_gguf_q2_open(const lie_gguf_file *f,
     lie_qwen4exp_gguf *m = calloc(1, sizeof(*m));
     if (!m) return fail(e, LIE_RESOURCE_LIMIT, "Cannot allocate Qwen4Exp GGUF catalogue");
     m->file = f;
-    s = parse_config(f, &m->config, e);
+    s = lie_qwen4exp_gguf_q2_config_read(f, &m->config, e);
     if (s != LIE_OK) goto failed;
     s = bind_global(f, m, e);
     if (s != LIE_OK) goto failed;
-    uint32_t compress[LIE_QWEN4EXP_Q2_LAYERS + 1];
-    s = metadata_array_u32(f, "qwen4exp.attention.compress_ratios", compress,
-                           sizeof(compress) / sizeof(compress[0]), m->config.stored_layers, e);
-    if (s != LIE_OK) goto failed;
     for (uint32_t i = 0; i < m->config.trunk_layers; ++i) {
         lie_qwen4exp_layer *l = &m->layer[i];
-        l->kind = compress[i] ? LIE_QWEN4EXP_QSA_ATTENTION : LIE_QWEN4EXP_RECURRENT;
+        l->kind = lie_qwen4exp_config_is_linear(&m->config, i)
+            ? LIE_QWEN4EXP_RECURRENT : LIE_QWEN4EXP_QSA_ATTENTION;
         s = bind_hc(f, i, &m->config, l, e); if (s != LIE_OK) goto failed;
         s = bind_branch(f, i, &m->config, l, e); if (s != LIE_OK) goto failed;
         s = bind_moe(f, i, &m->config, l, e); if (s != LIE_OK) goto failed;

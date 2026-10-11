@@ -9387,3 +9387,24 @@ command logs, observations and owned-process closure are retained in
 Added `LIE_QWEN4EXP_GPU_TESTS` to build/register only the model-specific grouped
 expert test with general `BUILD_TESTING` disabled, avoiding unrelated package
 requirements without installing dependencies.
+
+## 2026-10-11: shared C17 Qwen metadata admission
+
+Moved the Qwen configuration value type into `include/lie/qwen4exp_config.h`
+and added the borrowed, model-neutral metadata view plus the C17 geometry
+parser. The GGUF adapter materializes each bounded integer array into separate
+stack backing, so borrowed spans remain stable throughout admission. A new
+pre-device API checks the pinned GGUF before and after parsing and leaves its
+output unchanged on failure. The Antirez Q2 catalogue now consumes that
+descriptor while retaining its exact 256K context, one predictor layer, DS4
+640/768 storage, pinned missing-RoPE fallback, predictor compression, and PLE
+table checks; tensor binding remains a separate later step.
+
+The focused CTest passes 3/3, including the GGUF borrowed-name test and a
+synthetic Qwen GGUF that exercises the real reader-to-metadata adapter and the
+legacy Q2 RoPE fallback. The same tests pass with ASan/UBSan and LeakSanitizer
+disabled; LSan itself fails in this container with its ptrace fatal error. The
+CUDA catalog and shared parser also compile under strict C17 warnings. This is
+host metadata evidence only: the
+known candidate tensor-shape mismatch, CUDA weight binding, full-model
+inference and PP/TG measurements remain open.

@@ -210,7 +210,10 @@ It has no tokenizer, MTP or vision; greedy sampling uses the original BF16 GPU
 argmax and reads back only its winning index. Strict host syntax and CMake
 configuration pass. The CUDA client now builds on DGX Spark and accepts the
 Q2 checkpoint's header metadata; its `--plan-only` mode validates memory
-geometry without loading weight payloads. Full-model numerical parity,
+geometry without loading weight payloads. Qwen metadata admission now passes
+through a shared borrowed C17 contract before the Q2 tensor catalogue binds
+weights; the catalog still enforces the checkpoint's exact context, predictor,
+RoPE, attention schedule and PLE table profile. Full-model numerical parity,
 inference and PP/TG performance remain unverified; HTTP integration also
 remains open. `make spark` compiles targets only; it does not run a model or
 build the HTTP server.

@@ -2,15 +2,12 @@
 #ifndef LIE_QWEN4EXP_GGUF_H
 #define LIE_QWEN4EXP_GGUF_H
 #include "lie/gguf.h"
+#include "lie/qwen4exp_config.h"
 #include "lie/qwen_ngram.h"
 #include "lie/qwen_mlx.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
-
-#define LIE_QWEN4EXP_Q2_LAYERS 48u
-#define LIE_QWEN4EXP_PLE_HEAD_LIMIT 128u
-#define LIE_QWEN4EXP_PLE_NGRAM_LIMIT 16u
 
 typedef struct lie_qwen4exp_gguf lie_qwen4exp_gguf;
 typedef enum {
@@ -24,26 +21,6 @@ typedef struct {
     size_t index;
     const lie_gguf_tensor_info *info;
 } lie_qwen4exp_tensor;
-
-typedef struct {
-    uint32_t hidden, vocabulary, context_length, stored_layers, trunk_layers, predictor_layers;
-    uint32_t experts, experts_used, expert_width, shared_expert_width;
-    uint32_t down_logical_width, down_physical_width;
-    uint32_t hc_streams, hc_low_rank;
-    uint32_t attention_heads, attention_kv_heads;
-    uint32_t attention_key_length, attention_value_length, rope_dimension;
-    uint32_t ssm_conv_kernel, ssm_state_size, ssm_group_count;
-    uint32_t ssm_time_step_rank, ssm_inner_size;
-    uint32_t qsa_heads, qsa_key_length, qsa_top_k;
-    uint32_t full_attention_layers, recurrent_layers;
-    double rms_epsilon, rope_freq_base;
-    uint32_t ple_layer, ple_dimension, ple_kernel, ple_ngram_size;
-    uint32_t ple_heads_per_ngram, ple_heads, ple_eos;
-    uint64_t ple_rows;
-    uint64_t ple_layer_multipliers[LIE_QWEN4EXP_PLE_NGRAM_LIMIT];
-    uint64_t ple_head_offsets[LIE_QWEN4EXP_PLE_HEAD_LIMIT];
-    uint64_t ple_head_vocab_sizes[LIE_QWEN4EXP_PLE_HEAD_LIMIT];
-} lie_qwen4exp_config;
 
 typedef struct {
     lie_qwen4exp_tensor attn_norm, attn_down, attn_up, attn_inject;
@@ -71,6 +48,11 @@ typedef struct {
  * preserves routed IQ2_XXS/Q2_K expert bytes and leaves the separate MTP
  * predictor descriptors unbound. The GGUF file is borrowed and must outlive
  * the returned catalogue. No payload, GPU, or forward work. */
+/* Pre-device metadata admission for the same profile. It checks the pinned
+ * GGUF owner before and after reading metadata, does not bind tensors or read
+ * payload, and leaves *out unchanged on failure. */
+lie_status lie_qwen4exp_gguf_q2_config_read(const lie_gguf_file *,
+                                             lie_qwen4exp_config *, lie_error *);
 lie_status lie_qwen4exp_gguf_q2_open(const lie_gguf_file *,
                                       lie_qwen4exp_gguf **, lie_error *);
 /* Map only the validated Qwen4Exp AR state geometry into LIE's shared text

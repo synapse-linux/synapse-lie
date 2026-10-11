@@ -1972,6 +1972,23 @@ discarded them, with exact overlap checks against known native slices. Ordinary
 state, request and executor ABIs are unchanged. State layout helpers were moved
 unchanged to `state_layout.c` so offline mapping links without provider stubs.
 
+## Model metadata view ABI 1
+
+`lie/model_metadata.h` defines a borrowed, model-neutral lookup contract. The
+reader owns value storage; metadata validators may retain returned strings and
+array spans only until that validator call returns. `ABSENT` means the key does
+not exist; a present value of the wrong type must be returned as `OTHER`. The
+ABI adds no executor, state or request layout changes.
+
+`lie/qwen4exp_config.h` owns the Qwen geometry value descriptor and C17 parser.
+Its GGUF adapter copies bounded arrays into distinct stack spans for the full
+parse, then returns a self-contained config value. The Q2 pre-device admission
+API checks the pinned file before and after reading metadata, preserves the
+profile's exact context/RoPE/predictor/PLE constraints, and does not bind tensor
+weights or read tensor payload. Recompile Qwen catalog consumers after the
+descriptor's appended fields; existing executor and persisted-state ABIs remain
+unchanged.
+
 ## OpenAI generation and response records
 
 Generation ABI 3 retains ABI 2's bounded token bias and optional target
