@@ -103,6 +103,8 @@ static void init_descriptors(lie_cuda_qwen4exp_decoder_layer *layers,
             recurrent[i].attention_writeback.stream=model;
             recurrent[i].ffn.readout.rows=ROWS;recurrent[i].ffn.readout.stream=model;
             recurrent[i].ffn.moe.rows=ROWS;recurrent[i].ffn.moe.stream=model;
+            recurrent[i].ffn.moe.status=(lie_cuda_span){
+                (void *)(uintptr_t)(0x18000u+i*16u),4};
             recurrent[i].ffn.grouped_writeback.stream=model;
             layers[i].operation.recurrent=&recurrent[i];
         } else {
@@ -121,6 +123,8 @@ static void init_descriptors(lie_cuda_qwen4exp_decoder_layer *layers,
             attention[i].attention_writeback.stream=model;
             attention[i].ffn.readout.rows=ROWS;attention[i].ffn.readout.stream=model;
             attention[i].ffn.moe.rows=ROWS;attention[i].ffn.moe.stream=model;
+            attention[i].ffn.moe.status=(lie_cuda_span){
+                (void *)(uintptr_t)(0x20000u+i*16u),4};
             attention[i].ffn.grouped_writeback.stream=model;
             layers[i].operation.attention=&attention[i];
         }
@@ -204,6 +208,9 @@ int main(void) {
     assert(recurrent[0].ffn.moe.x.data==recurrent[0].ffn.readout.mixed.data);
     assert(recurrent[0].ffn.grouped_writeback.expert_outputs.data==
         recurrent[0].ffn.moe.expert_outputs.data);
+    assert(recurrent[0].ffn.grouped_writeback.fault.data==
+        recurrent[0].ffn.moe.status.data &&
+        recurrent[0].ffn.grouped_writeback.fault.bytes==4);
     assert(attention[LAYERS-1].attention.attention.q.data==
         attention[LAYERS-1].attention.prep.q.data);
     assert(attention[LAYERS-1].attention.selection.scores.data==
@@ -213,6 +220,9 @@ int main(void) {
     assert(attention[LAYERS-1].attention_writeback.fault.data==
         attention[LAYERS-1].attention.gate.status.data &&
         attention[LAYERS-1].attention_writeback.fault.bytes==4);
+    assert(attention[LAYERS-1].ffn.grouped_writeback.fault.data==
+        attention[LAYERS-1].ffn.moe.status.data &&
+        attention[LAYERS-1].ffn.grouped_writeback.fault.bytes==4);
     assert(ple.ple.buffers[LIE_PLE_X].data&&ple.ple.buffers[LIE_PLE_H].data==(void *)(uintptr_t)0x2000);
     assert(ple.ple.buffers[LIE_PLE_WORDS].data&&
         ple.ple.buffers[LIE_PLE_WORDS].bytes==(uint64_t)ROWS*64u*160u*2u);

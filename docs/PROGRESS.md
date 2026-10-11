@@ -23,7 +23,13 @@ now wires those status spans, and the workspace-binding, metadata and PLE
 contracts pass 3/3 normally and under ASan/UBSan. The failing Spark run is
 retained with its real exit code, unchanged model stat, retired process group
 and released lease in the [receipt](../evidence/qwen38-antirez-dgxspark/qwen38-forward-smoke-20261011-r1/summary.txt).
-A CUDA rebuild and forward retry remain open; no PP/TG result is established.
+A fresh CUDA rebuild passed and the retry advanced to the FFN, where the
+grouped HC write-back exposed the same missing status-loan pattern for the MoE
+fault word. The binder now maps `moe.status` into grouped write-back, covered by
+the workspace-binding CTest in normal and ASan/UBSan builds. The second Spark
+attempt also exited before a trial and is retained in the [receipt](../evidence/qwen38-antirez-dgxspark/qwen38-forward-smoke-20261011-r2/summary.txt).
+Another rebuild and full-forward retry remain open; no PP/TG result is
+established.
 
 The new C17 runtime owner now connects the imported graph to LIE's shared
 dynamic hybrid state, shared CUDA allocator, interval-colored workspace, and

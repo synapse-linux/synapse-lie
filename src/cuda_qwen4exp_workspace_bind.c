@@ -305,6 +305,7 @@ static lie_status bind_moe(const lie_cuda_qwen4exp_workspace *w,uint32_t family,
     a->grouped_writeback.route_weights=a->moe.route_weights;
     a->grouped_writeback.logits=a->moe.logits;
     a->grouped_writeback.inject=a->readout.injection;
+    a->grouped_writeback.fault=a->moe.status;
     return LIE_OK;
 }
 static lie_status bind_attention(const lie_cuda_qwen4exp_workspace *w,
