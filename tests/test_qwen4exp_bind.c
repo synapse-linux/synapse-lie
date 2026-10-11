@@ -206,11 +206,15 @@ int main(void) {
 
     /* A late dense Q2 tensor is rejected before any earlier descriptor changes. */
     lie_gguf_tensor_info *bad=(lie_gguf_tensor_info *)profile[46].recurrent[0].info;
+    bad->name="blk.46.ssm_qkv.weight";
+    bad->name_bytes=sizeof("blk.46.ssm_qkv.weight")-1u;
     bad->type=LIE_GGUF_IQ2_XXS;
     assert(lie_cuda_qwen4exp_decoder_bind_weights(
         (const lie_qwen4exp_gguf *)&model_marker,
         (const lie_cuda_qwen4exp_weights *)&weights_marker,layers,LAYERS,&ple,&error)
         ==LIE_UNSUPPORTED);
+    assert(strstr(error.message,"blk.46.ssm_qkv.weight")!=NULL);
+    assert(strstr(error.message,"GGUF type 16")!=NULL);
     assert(recurrent[0].recurrent.qkv.encoded.data==NULL);
     bad->type=LIE_GGUF_Q8_0;
 

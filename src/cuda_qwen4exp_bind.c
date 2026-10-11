@@ -32,6 +32,19 @@ static lie_status fail(lie_error *e, lie_status s, const char *message) {
     return s;
 }
 
+static lie_status fail_tensor(lie_error *e, lie_status s,
+    const lie_gguf_tensor_info *info, const char *message) {
+    if (e) {
+        size_t bytes=info?info->name_bytes:0;
+        if (bytes>80u) bytes=80u;
+        const char *name=info&&info->name?info->name:"<unnamed>";
+        snprintf(e->message,sizeof(e->message),
+            "Qwen4Exp tensor %.*s: %s (GGUF type %u)",
+            (int)bytes,name,message,info?info->type:UINT32_MAX);
+    }
+    return s;
+}
+
 static int native_type(uint32_t type) {
     return type == LIE_GGUF_Q8_0 || type == LIE_GGUF_F32 ||
            type == LIE_GGUF_F16 || type == LIE_GGUF_BF16;
@@ -79,8 +92,8 @@ static lie_status stage_source(const lie_cuda_qwen4exp_weights *weights,
             break;
         case BIND_Q8:
             if (view.type!=LIE_GGUF_Q8_0)
-                return fail(e,LIE_UNSUPPORTED,
-                            "Qwen4Exp dense projection must remain in original Q8_0 encoding");
+                return fail_tensor(e,LIE_UNSUPPORTED,info,
+                    "dense projection must remain in original Q8_0 encoding");
             break;
         case BIND_F16:
             if (view.type!=LIE_GGUF_F16)
