@@ -46,8 +46,9 @@ The existing dense Q8_0 kernel selects a four-row CTA for small-M decode and a
 sixteen-row CTA for prefill, reusing each decoded Q8 weight across the row tile.
 Added a dedicated CUDA oracle test for M=1/4/15/16/17/33, odd output width, and
 both F32 and BF16 results. The local C17 syntax check and Q8 tile-plan contract
-pass; Spark numerical qualification is pending. This fills an operator coverage
-gap and makes no performance claim.
+pass; the isolated CUDA test also passes on `.158` (1/1) against an integer
+oracle. This closes operator correctness coverage only: no model inference or
+PP/TG performance benchmark has run.
 
 The grouped MoE prefill candidates now have an explicit Spark GPU qualification
 test: it builds the grouped route maps, compares every BF16 IQ2_XXS gate/up and
