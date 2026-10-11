@@ -11,6 +11,14 @@ static lie_status invalid(lie_error *e, const char *message) {
     if (e) snprintf(e->message, sizeof(e->message), "%s", message);
     return LIE_INVALID;
 }
+static lie_status invalid_span(lie_error *e,const char *name,lie_cuda_span span,
+    uint64_t required,unsigned alignment) {
+    if(e)snprintf(e->message,sizeof(e->message),
+        "Invalid Qwen4Exp HC %s span: data=%p bytes=%llu required=%llu alignment=%u",
+        name,span.data,(unsigned long long)span.bytes,
+        (unsigned long long)required,alignment);
+    return LIE_INVALID;
+}
 static int multiply(uint64_t a, uint64_t b, uint64_t *out) {
     if (a && b > UINT64_MAX / a) return 0;
     *out = a * b;
@@ -157,6 +165,9 @@ lie_status lie_cuda_qwen4exp_hc_readout_validate(
         s.up_weight_bytes, s.inject_weight_bytes, s.h_bytes, s.pss_bytes,
         s.normed_bytes, s.down_logits_bytes, s.inject_logits_bytes,
         s.activation_bytes, s.up_output_bytes, s.mixed_bytes, s.injection_bytes};
+    const char *const names[]={"norm_weight","down_weight","up_weight",
+        "inject_weight","h","pss","normed","down_logits","inject_logits",
+        "activations","up_output","mixed","injection"};
     const unsigned alignment[] = {norm_alignment, down_alignment, up_alignment,
         inject_alignment, 16u, 4u, 16u, 4u, 4u, 2u, 16u, 16u, 2u};
     for (size_t i = 0; i < sizeof(spans) / sizeof(spans[0]); ++i) {
@@ -166,7 +177,7 @@ lie_status lie_cuda_qwen4exp_hc_readout_validate(
             continue;
         }
         if (!span_valid(spans[i], bytes[i], alignment[i]))
-            return invalid(e, "Invalid Qwen4Exp HC readout span or alignment");
+            return invalid_span(e,names[i],spans[i],bytes[i],alignment[i]);
         for (size_t j = 0; j < i; ++j)
             if (overlaps(spans[i], bytes[i], spans[j], bytes[j]))
                 return invalid(e, "Qwen4Exp HC readout buffers overlap");

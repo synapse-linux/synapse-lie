@@ -87,6 +87,24 @@ static const lie_cuda_qwen4exp_hc_readout_args *readout_for_layer(
     }
     return NULL;
 }
+static lie_cuda_qwen4exp_hc_readout_args *ffn_readout_for_layer(
+    lie_cuda_qwen4exp_decoder_layer *layer,uint32_t kind) {
+    if(!layer||layer->abi_version!=LIE_CUDA_QWEN4EXP_DECODER_ABI||
+       layer->struct_bytes!=sizeof(*layer)||layer->kind!=kind)return NULL;
+    if(kind==LIE_QWEN4EXP_RECURRENT) {
+        lie_cuda_qwen4exp_recurrent_layer_args *op=layer->operation.recurrent;
+        if(!op||op->abi_version!=LIE_CUDA_QWEN4EXP_RECURRENT_LAYER_ABI||
+           op->struct_bytes!=sizeof(*op))return NULL;
+        return &op->ffn.readout;
+    }
+    if(kind==LIE_QWEN4EXP_QSA_ATTENTION) {
+        lie_cuda_qwen4exp_attention_layer_args *op=layer->operation.attention;
+        if(!op||op->abi_version!=LIE_CUDA_QWEN4EXP_ATTENTION_LAYER_ABI||
+           op->struct_bytes!=sizeof(*op))return NULL;
+        return &op->ffn.readout;
+    }
+    return NULL;
+}
 static int slice(lie_cuda_span source,uint64_t offset,uint64_t bytes,
     lie_cuda_span *out) {
     uintptr_t base=(uintptr_t)source.data;
@@ -170,6 +188,7 @@ lie_status lie_cuda_qwen4exp_decoder_bind_state(
             staged[i].recurrent=*op;
             lie_cuda_qwen4exp_recurrent_layer_args *r=&staged[i].recurrent;
             r->attention_readout.rows=status.rows;r->recurrent.rows=status.rows;
+            r->recurrent.gdn.rows=status.rows;
             r->recurrent.gdn.mode=status.rows==1u?LIE_GDN_DECODE:LIE_GDN_PREFILL;
             r->attention_writeback.rows=status.rows;r->ffn.readout.rows=status.rows;
             r->ffn.moe.rows=status.rows;r->ffn.grouped_writeback.rows=status.rows;
@@ -203,6 +222,14 @@ lie_status lie_cuda_qwen4exp_decoder_bind_state(
             a->prep.rows=status.rows;a->prep.capacity=cache_capacity;
             a->prep.context=context;a->prep.position=view.position;
             if(a->tile_rows>status.rows)a->tile_rows=status.rows;
+            if(a->tile_rows) {
+                if(a->tile_control.bytes!=2u*sizeof(uint32_t)||
+                   !span_has(a->tile_control,sizeof(uint32_t))) {
+                    s=fail(e,LIE_INVALID,
+                        "Qwen4Exp tiled QSA control must cover two U32 words");
+                    goto done;
+                }
+            }
             a->prep.k=state_layer->k;a->prep.v=state_layer->v;
             a->prep.index_keys=state_layer->index_keys;
             a->index.capacity=cache_capacity;a->index.context=context;
@@ -213,6 +240,12 @@ lie_status lie_cuda_qwen4exp_decoder_bind_state(
             a->attention.capacity=cache_capacity;a->attention.context=context;
             a->attention.position=view.position;a->attention.k=state_layer->k;
             a->attention.v=state_layer->v;
+            if(a->tile_rows) {
+                lie_cuda_span tile_position={a->tile_control.data,sizeof(uint32_t)};
+                a->index.position=tile_position;
+                a->selection.position=tile_position;
+                a->attention.position=tile_position;
+            }
             a->gate.rows=status.rows;
             if(options->kv_bits) {
                 a->prep.k_scales=state_layer->k_scales;
@@ -347,11 +380,23 @@ lie_status lie_cuda_qwen4exp_compute_bind_state(
        !slice(first->h,h_offset,h_row*selected,&head->mixer.h)||
        !slice(first->pss,pss_offset,pss_row*selected,&head->mixer.pss))
         return fail(e,LIE_INVALID,"Qwen4Exp final head row slice exceeds active H/PSS storage");
+    const lie_qwen4exp_layer *last_profile=
+        lie_qwen4exp_gguf_layer(compute->model,layer_count-1u);
+    lie_cuda_qwen4exp_hc_readout_args *last_ffn=last_profile?
+        ffn_readout_for_layer(&layers[layer_count-1u],last_profile->kind):NULL;
+    if(!last_ffn)
+        return fail(e,LIE_INVALID,"Qwen4Exp final decoder FFN cannot lend head scratch");
 
     /* All remaining assignments are infallible. The decoder binder itself
      * stages every layer and PLE descriptor and commits only after validation. */
     s=lie_cuda_qwen4exp_decoder_bind_state(compute->model,state,ticket,layers,
         layer_count,ple,e);if(s!=LIE_OK)return s;
+    /* The ordered final head runs after the last decoder FFN; reuse its
+     * scratch loans, whose workspace lifetime extends through head execution. */
+    head->mixer.normed=last_ffn->normed;
+    head->mixer.down_logits=last_ffn->down_logits;
+    head->mixer.activations=last_ffn->activations;
+    head->mixer.mixed=last_ffn->mixed;
     embedding->rows=status.rows;embedding->vocabulary=profile->vocabulary;
     embedding->hidden=profile->hidden;embedding->copies=profile->hc_streams;
     embedding->stream=view.stream;embedding->ids=view.ids;

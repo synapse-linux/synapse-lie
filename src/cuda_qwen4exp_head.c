@@ -35,6 +35,8 @@ static lie_status bind(const lie_cuda_qwen4exp_head_args *a,
     s=lie_cuda_qwen4exp_weights_view(a->weights,&g->hc_head_up,&m->up,e);
     if(s!=LIE_OK)return s;
     s=lie_cuda_qwen4exp_weights_view(a->weights,&g->output,output,e);
+    if(s==LIE_OK&&lie_cuda_qwen4exp_hc_readout_fused_eligible(m))
+        m->up_output=(lie_cuda_span){0};
     return s;
 }
 

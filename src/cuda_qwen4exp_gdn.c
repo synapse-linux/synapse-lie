@@ -15,6 +15,11 @@ static lie_status invalid(lie_error *e,const char *message) {
     if(e)snprintf(e->message,sizeof(e->message),"%s",message);
     return LIE_INVALID;
 }
+static lie_status invalid_field(lie_error *e,const char *field) {
+    if(e)snprintf(e->message,sizeof(e->message),
+        "Invalid Qwen4Exp GDN field: %s",field);
+    return LIE_INVALID;
+}
 static int overlap(lie_cuda_span a,uint64_t an,lie_cuda_span b,uint64_t bn) {
     uintptr_t x=(uintptr_t)a.data,y=(uintptr_t)b.data;
     return an&&bn&&(x<y?y-x<an:x-y<bn);
@@ -60,28 +65,51 @@ static lie_status check_projection(const lie_cuda_qwen4exp_gdn_args *a,
 
 lie_status lie_cuda_qwen4exp_gdn_plan(const lie_cuda_qwen4exp_gdn_args *a,
     lie_cuda_qwen4exp_gdn_sizes *out,lie_error *e) {
-    if(!a||!out||a->abi_version!=LIE_CUDA_QWEN4EXP_GDN_ABI||
-       a->struct_bytes!=sizeof(*a)||!a->rows||a->rows>262140u||
-       a->input_stride!=HIDDEN||!a->stream||a->gdn.mode>LIE_GDN_PREFILL||
-       !a->gdn.launch.sms||a->gdn.launch.device<0||
-       !shape(&a->qkv,2,HIDDEN,CHANNELS)||!shape(&a->gate,2,HIDDEN,VALUE)||
-       !shape(&a->beta,2,HIDDEN,NV)||!shape(&a->alpha,2,HIDDEN,NV)||
-       !shape(&a->convolution,2,4,CHANNELS)||!shape(&a->a_log,1,NV,0)||
-       !shape(&a->dt_bias,1,NV,0)||!shape(&a->norm,1,HEAD,0)||
-       !shape(&a->output,2,VALUE,HIDDEN)||
-       !dense(&a->qkv)||!dense(&a->gate)||!dense(&a->beta)||!dense(&a->alpha)||
-       !dense(&a->output)||a->convolution.type!=LIE_GGUF_BF16||
-       a->a_log.type!=LIE_GGUF_F32||a->dt_bias.type!=LIE_GGUF_F32||
-       a->norm.type!=LIE_GGUF_BF16||
-       a->gdn.mode==LIE_GDN_REPLAY||a->gdn.rows!=a->rows||
-       a->gdn.nk!=NK||a->gdn.nv!=NV||a->gdn.stream!=a->stream||
-       !empty(a->gdn.buffers[LIE_GDN_PROJECTION])||
-       !empty(a->gdn.buffers[LIE_GDN_CONV_WEIGHT])||
-       !empty(a->gdn.buffers[LIE_GDN_A_LOG])||
-       !empty(a->gdn.buffers[LIE_GDN_DT_BIAS])||
-       !empty(a->gdn.buffers[LIE_GDN_NORM])||
-       !empty(a->gdn.buffers[LIE_GDN_OUTPUT]))
-        return invalid(e,"Invalid Qwen4Exp GDN weights, dimensions, or core mode");
+    if(!a||!out)return invalid(e,"Missing Qwen4Exp GDN plan input");
+    if(a->abi_version!=LIE_CUDA_QWEN4EXP_GDN_ABI||a->struct_bytes!=sizeof(*a))
+        return invalid_field(e,"ABI");
+    if(!a->rows||a->rows>262140u)return invalid_field(e,"rows");
+    if(a->input_stride!=HIDDEN)return invalid_field(e,"input_stride");
+    if(!a->stream)return invalid_field(e,"stream");
+    if(a->gdn.mode>LIE_GDN_PREFILL)return invalid_field(e,"core.mode");
+    if(!a->gdn.launch.sms||a->gdn.launch.device<0)
+        return invalid_field(e,"core.launch");
+    if(!shape(&a->qkv,2,HIDDEN,CHANNELS))return invalid_field(e,"qkv.shape");
+    if(!shape(&a->gate,2,HIDDEN,VALUE))return invalid_field(e,"gate.shape");
+    if(!shape(&a->beta,2,HIDDEN,NV))return invalid_field(e,"beta.shape");
+    if(!shape(&a->alpha,2,HIDDEN,NV))return invalid_field(e,"alpha.shape");
+    if(!shape(&a->convolution,2,4,CHANNELS))
+        return invalid_field(e,"convolution.shape");
+    if(!shape(&a->a_log,1,NV,0))return invalid_field(e,"a_log.shape");
+    if(!shape(&a->dt_bias,1,NV,0))return invalid_field(e,"dt_bias.shape");
+    if(!shape(&a->norm,1,HEAD,0))return invalid_field(e,"norm.shape");
+    if(!shape(&a->output,2,VALUE,HIDDEN))return invalid_field(e,"output.shape");
+    if(!dense(&a->qkv))return invalid_field(e,"qkv.type");
+    if(!dense(&a->gate))return invalid_field(e,"gate.type");
+    if(!dense(&a->beta))return invalid_field(e,"beta.type");
+    if(!dense(&a->alpha))return invalid_field(e,"alpha.type");
+    if(!dense(&a->output))return invalid_field(e,"output.type");
+    if(a->convolution.type!=LIE_GGUF_BF16)
+        return invalid_field(e,"convolution.type");
+    if(a->a_log.type!=LIE_GGUF_F32)return invalid_field(e,"a_log.type");
+    if(a->dt_bias.type!=LIE_GGUF_F32)return invalid_field(e,"dt_bias.type");
+    if(a->norm.type!=LIE_GGUF_BF16)return invalid_field(e,"norm.type");
+    if(a->gdn.rows!=a->rows)return invalid_field(e,"core.rows");
+    if(a->gdn.nk!=NK)return invalid_field(e,"core.nk");
+    if(a->gdn.nv!=NV)return invalid_field(e,"core.nv");
+    if(a->gdn.stream!=a->stream)return invalid_field(e,"core.stream");
+    if(!empty(a->gdn.buffers[LIE_GDN_PROJECTION]))
+        return invalid_field(e,"core.projection");
+    if(!empty(a->gdn.buffers[LIE_GDN_CONV_WEIGHT]))
+        return invalid_field(e,"core.convolution_weight");
+    if(!empty(a->gdn.buffers[LIE_GDN_A_LOG]))
+        return invalid_field(e,"core.a_log");
+    if(!empty(a->gdn.buffers[LIE_GDN_DT_BIAS]))
+        return invalid_field(e,"core.dt_bias");
+    if(!empty(a->gdn.buffers[LIE_GDN_NORM]))
+        return invalid_field(e,"core.norm");
+    if(!empty(a->gdn.buffers[LIE_GDN_OUTPUT]))
+        return invalid_field(e,"core.output");
     uint64_t input_elements=(uint64_t)(a->rows-1u)*a->input_stride+HIDDEN;
     /* rows is capped above at 262140 and input_stride is fixed to HIDDEN, so
      * all element and byte extents below fit uint64_t and size_t. */

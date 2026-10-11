@@ -62,8 +62,9 @@ lie_status lie_cuda_qwen4exp_workspace_close(
 
 /* Plans and binds the transient decoder scratch from the operator planners.
  * The returned layout covers the largest GDN, QSA, MoE and PLE temporaries
- * across all scheduled layers. Layer-family requests may reuse bytes because
- * the 48-layer composer submits them serially to one stream. The device PLE
+ * across all scheduled layers plus final-head up-projection scratch. Layer-family
+ * requests may reuse bytes because the composer submits them serially to one
+ * stream. The device PLE
  * WORDS staging plane has an extended interval from the initial H2D upload
  * through the metadata-positioned PLE layer, so it cannot alias earlier layer
  * scratch. Persistent attention caches, GDN state/candidates, H/PSS, pinned
@@ -72,8 +73,8 @@ lie_status lie_cuda_qwen4exp_workspace_close(
 lie_status lie_cuda_qwen4exp_workspace_decoder_plan(
     const lie_cuda_qwen4exp_decoder_args *,lie_cuda_qwen4exp_workspace_layout *,lie_error *);
 lie_status lie_cuda_qwen4exp_workspace_decoder_bind(
-    const lie_cuda_qwen4exp_decoder_args *,lie_cuda_qwen4exp_ple_args *,
-    const lie_cuda_qwen4exp_workspace *,lie_error *);
+    const lie_cuda_qwen4exp_decoder_args *,lie_cuda_qwen4exp_hc_readout_args *,
+    lie_cuda_qwen4exp_ple_args *,const lie_cuda_qwen4exp_workspace *,lie_error *);
 
 #ifdef __cplusplus
 }

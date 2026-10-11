@@ -312,8 +312,9 @@ lie_status lie_cuda_qwen4exp_runtime_begin(lie_cuda_qwen4exp_runtime *r,
             &r->workspace,e);if(s!=LIE_OK)return cancel_and_seal(r,s,e);
         r->workspace_bytes=layout.total_bytes;
     }
-    s=lie_cuda_qwen4exp_workspace_decoder_bind(&r->compute.decoder,&r->ple,
-        r->workspace,e);if(s!=LIE_OK)return cancel_and_seal(r,s,e);
+    s=lie_cuda_qwen4exp_workspace_decoder_bind(&r->compute.decoder,
+        &r->compute.head.mixer,&r->ple,r->workspace,e);
+    if(s!=LIE_OK)return cancel_and_seal(r,s,e);
     r->phase=LIE_QWEN4EXP_RUNTIME_PLE_ADMISSION;
     return try_ple_submit(r,e);
 }
@@ -445,7 +446,7 @@ lie_status lie_cuda_qwen4exp_runtime_argmax(
             .op=LIE_CUDA_REDUCE_ARGMAX_BF16,.rows=1,.columns=r->vocabulary,
             .device=r->argmax_device,.stream=r->stream,
             .input=r->compute.head.logits,.indices=r->argmax_indices,
-            .scratch=r->argmax_scratch};
+            .scratch=r->argmax_scratch,.guard=r->compute.completion_status};
         s=lie_cuda_reduce_enqueue(&args,e);if(s!=LIE_OK)return s;
         s=cuda_ok(cudaMemcpyAsync(r->argmax_host,r->argmax_indices.data,
             sizeof(*r->argmax_host),cudaMemcpyDeviceToHost,r->stream),e);

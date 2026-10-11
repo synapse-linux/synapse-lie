@@ -193,6 +193,24 @@ and whole-cache pooling on the true state cursor. Debug and ASan/UBSan
 workspace-binding tests pass; r7 stopped before inference output, so this is
 not a performance result. The next full-forward smoke determines whether the
 QSA branch now composes through the gate.
+
+That smoke subsequently reached a series of final forward-only contract gaps:
+the status combiner's CUDA source limit was 96 although the full graph submits
+98 words; the runtime's typed argmax reducer omitted its required completion
+guard; and active GDN rows were not copied into the nested GDN core descriptor.
+The r18 run fixes the last binding and records a full model trial on `.158`
+(2,048-token prefill, context capacity 4,096, 32 output tokens). CUDA build,
+the memory plan, inference and result validation all exit 0. The single smoke
+reports 59.83 prefill token/s and 10.43 decode token/s; it establishes a working
+forward path, not a comparative benchmark or numerical qualification. The
+[complete run receipt](../evidence/qwen38-antirez-dgxspark/qwen38-forward-smoke-20261011-r18/summary.txt)
+retains raw JSONL and supervisor observations. Longer contexts and reference
+comparison remain open. The same validated binary then passed an 8K physical
+prefill with 256K cache capacity, 2K chunks and 32 output tokens: 54.73 GB
+integrated planned memory, 39.64 GB scratch headroom, 58.49 prefill token/s and
+10.60 decode token/s. This is a capacity-plus-8K smoke, not a 256K-long prefill
+or a comparative benchmark. See the [r19 receipt](../evidence/qwen38-antirez-dgxspark/qwen38-context-256k-prefill8k-20261011-r19/summary.txt).
+
 The generation loop drives this runtime in source, with input tokenization
 external. Greedy sampling
 no longer copies vocabulary logits to the host; decode includes the GPU reduction
@@ -200,7 +218,8 @@ and synchronization needed to fetch one token ID. HTTP integration is also
 incomplete. The grouped prefill operators have synthetic GPU numerical parity,
 but full-model numerical validation and model-scale throughput measurement
 remain open. The separate HC-fusion test remains operator-only; the first
-full-model attempt produced no confirmed inference or PP/TG measurement. CPU
+full-model attempt produced no confirmed inference; r18 confirms a single
+end-to-end trial but not comparative PP/TG behavior. CPU
 contract tests
 cover the scheduler, embedding formats, no-injection HC readout, head binding,
 forward submission order and four-row Q2 launch geometry; they establish no

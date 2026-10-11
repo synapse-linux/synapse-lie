@@ -1,9 +1,10 @@
 /* SPDX-License-Identifier: MIT */
 #include <cuda_runtime.h>
+#include "lie/cuda_qwen4exp_status.h"
 #include <stdint.h>
 
 namespace {
-constexpr uint32_t source_limit=96u;
+constexpr uint32_t source_limit=LIE_CUDA_QWEN4EXP_STATUS_SOURCE_LIMIT;
 struct status_sources { const uint32_t *data[source_limit];uint32_t count; };
 
 __global__ void status_or_kernel(status_sources sources,uint32_t *result) {

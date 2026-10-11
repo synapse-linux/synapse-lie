@@ -9,7 +9,7 @@
 enum {
     FAMILY_REC_ATTN=1,FAMILY_REC_GDN=2,FAMILY_REC_FFN=3,FAMILY_REC_MOE=4,
     FAMILY_QSA_ATTN=5,FAMILY_QSA_MAIN=6,FAMILY_QSA_FFN=7,FAMILY_QSA_MOE=8,
-    FAMILY_PLE=9,FAMILY_PLE_WORDS=10,ARENA_REQUEST_LIMIT=128
+    FAMILY_PLE=9,FAMILY_PLE_WORDS=10,FAMILY_HEAD=11,ARENA_REQUEST_LIMIT=128
 };
 enum {
     RO_NORMED,RO_DOWN_LOGITS,RO_INJECT_LOGITS,RO_ACTIVATIONS,
@@ -42,6 +42,7 @@ enum {
     PLE_X,PLE_XS,PLE_KEYS,PLE_VALUES,PLE_NK,PLE_NQ,PLE_NC,PLE_CW,
     PLE_GATED,PLE_NROW,PLE_PSS,PLE_SLOT_COUNT
 };
+enum { HEAD_UP_OUTPUT };
 
 typedef union {
     lie_cuda_qwen4exp_recurrent_layer_args recurrent;
@@ -56,9 +57,17 @@ static uint32_t request_id(uint32_t family,uint32_t slot) { return family*32u+sl
 static uint32_t family_lifetime(uint32_t family) {
     if(family<=FAMILY_REC_MOE)return 1u;
     if(family<=FAMILY_QSA_MOE)return 2u;
+    if(family==FAMILY_HEAD)return 4u;
     return 3u;
 }
 static int empty(lie_cuda_span s) { return !s.data&&!s.bytes; }
+static int head_up_output_bytes(const lie_qwen4exp_config *c,uint32_t rows,
+    uint64_t *out) {
+    if(!c||!c->hidden||!c->hc_streams||!rows||!out)return 0;
+    const uint64_t wide=(uint64_t)c->hidden*c->hc_streams;
+    if(wide>UINT64_MAX/2u||(uint64_t)rows>UINT64_MAX/(wide*2u))return 0;
+    *out=(uint64_t)rows*wide*2u;return 1;
+}
 static int ple_weight_slot(uint32_t index) {
     return index==LIE_PLE_NK||index==LIE_PLE_NQ||
            index==LIE_PLE_NC||index==LIE_PLE_CW;
@@ -73,7 +82,9 @@ static lie_status add_max(lie_cuda_qwen4exp_workspace_request *requests,
     if(!bytes)return LIE_OK;
     const uint32_t id=request_id(family,slot),life=family_lifetime(family);
     const uint32_t first=family==FAMILY_PLE_WORDS?0u:life;
-    const uint32_t last=family==FAMILY_PLE_WORDS?3u:life;
+    /* The final head consumes the last QSA FFN readout scratch after decode. */
+    const uint32_t last=family==FAMILY_PLE_WORDS?3u:
+        family==FAMILY_QSA_FFN?4u:life;
     for(uint32_t i=0;i<*count;++i)if(requests[i].id==id) {
         if(requests[i].first_use!=first||requests[i].last_use!=last)
             return fail(e,LIE_INVALID,"Qwen4Exp workspace family lifetime changed during planning");
@@ -245,6 +256,11 @@ lie_status lie_cuda_qwen4exp_workspace_decoder_plan(
         return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp PLE WORDS byte extent overflows");
     s=add_max(requests,&count,FAMILY_PLE_WORDS,0,
         ple_word_elements*sizeof(uint16_t),e);if(s!=LIE_OK)return s;
+    uint64_t head_bytes;
+    if(!head_up_output_bytes(config,a->rows,&head_bytes))
+        return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp final head workspace extent overflows");
+    s=add_max(requests,&count,FAMILY_HEAD,HEAD_UP_OUTPUT,head_bytes,e);
+    if(s!=LIE_OK)return s;
     const uint32_t ple_index[PLE_SLOT_COUNT]={LIE_PLE_X,LIE_PLE_XS,LIE_PLE_KEYS,
         LIE_PLE_VALUES,LIE_PLE_NK,LIE_PLE_NQ,LIE_PLE_NC,LIE_PLE_CW,
         LIE_PLE_GATED,LIE_PLE_NROW,LIE_PLE_PSS};
@@ -350,13 +366,6 @@ static lie_status bind_attention(const lie_cuda_qwen4exp_workspace *w,
     a->attention.attention.ids=a->attention.selection.ids;
     a->attention.attention.counts=a->attention.selection.counts;
     a->attention.attention.sparse=a->attention.selection.sparse;
-    if(a->attention.tile_rows) {
-        lie_cuda_span tile_position={
-            a->attention.tile_control.data,sizeof(uint32_t)};
-        a->attention.index.position=tile_position;
-        a->attention.selection.position=tile_position;
-        a->attention.attention.position=tile_position;
-    }
     a->attention.gate.input=a->attention.attention.out;
     a->attention.gate.projected=a->attention.prep.projected;
     a->attention.gate.upstream_status=a->attention.tile_rows?
@@ -417,9 +426,15 @@ static lie_status bind_ple(const lie_qwen4exp_gguf *model,
 }
 
 lie_status lie_cuda_qwen4exp_workspace_decoder_bind(
-    const lie_cuda_qwen4exp_decoder_args *a,lie_cuda_qwen4exp_ple_args *ple,
+    const lie_cuda_qwen4exp_decoder_args *a,
+    lie_cuda_qwen4exp_hc_readout_args *head_mixer,lie_cuda_qwen4exp_ple_args *ple,
     const lie_cuda_qwen4exp_workspace *w,lie_error *e) {
-    if(!a||!ple||!w||a->ple!=ple||a->layer_count!=LIE_QWEN4EXP_Q2_LAYERS)
+    if(!a||!head_mixer||!ple||!w||a->ple!=ple||
+       a->layer_count!=LIE_QWEN4EXP_Q2_LAYERS||
+       head_mixer->abi_version!=LIE_CUDA_QWEN4EXP_HC_READOUT_ABI||
+       head_mixer->struct_bytes!=sizeof(*head_mixer)||
+       (head_mixer->rows!=1u&&head_mixer->rows!=a->rows)||
+       !empty(head_mixer->up_output))
         return fail(e,LIE_INVALID,"Invalid Qwen4Exp decoder workspace bind input");
     lie_cuda_qwen4exp_workspace_layout expected;
     lie_status s=lie_cuda_qwen4exp_workspace_decoder_plan(a,&expected,e);if(s!=LIE_OK)return s;
@@ -428,6 +443,7 @@ lie_status lie_cuda_qwen4exp_workspace_decoder_bind(
     staged_layer *staged=calloc(a->layer_count,sizeof(*staged));
     if(!staged)return fail(e,LIE_RESOURCE_LIMIT,"Cannot stage Qwen4Exp workspace bindings");
     lie_cuda_qwen4exp_ple_args staged_ple=*ple;
+    lie_cuda_qwen4exp_hc_readout_args staged_head=*head_mixer;
     for(uint32_t i=0;i<a->layer_count;++i) {
         const lie_cuda_qwen4exp_decoder_layer *layer=&a->layers[i];
         if(layer->kind==LIE_QWEN4EXP_RECURRENT) {
@@ -458,6 +474,13 @@ lie_status lie_cuda_qwen4exp_workspace_decoder_bind(
     if(staged_ple.ple.stream!=stream) {
         s=fail(e,LIE_INVALID,"Qwen4Exp PLE does not use the arena queue");goto done;
     }
+    uint64_t head_bytes;
+    const lie_qwen4exp_config *config=lie_qwen4exp_gguf_config(a->model);
+    if(!head_up_output_bytes(config,a->rows,&head_bytes)) {
+        s=fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp final head workspace extent overflows");goto done;
+    }
+    s=span_for(w,FAMILY_HEAD,HEAD_UP_OUTPUT,head_bytes,
+        &staged_head.up_output,e);if(s!=LIE_OK)goto done;
     s=bind_ple(a->model,w,&staged_ple,e);if(s!=LIE_OK)goto done;
     for(uint32_t i=0;i<a->layer_count;++i) {
         if(a->layers[i].kind==LIE_QWEN4EXP_RECURRENT)
@@ -465,6 +488,7 @@ lie_status lie_cuda_qwen4exp_workspace_decoder_bind(
         else *a->layers[i].operation.attention=staged[i].attention;
     }
     *ple=staged_ple;
+    *head_mixer=staged_head;
 done:
     free(staged);return s;
 }

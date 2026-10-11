@@ -4,7 +4,39 @@
 
 ## DGX Spark Antirez Qwen3.8 path — October 11, 2026
 
-### Latest full-forward checkpoint
+### Latest full-forward checkpoint — r19
+
+The r18 run completes a full Qwen3.8 Antirez Q2 forward on `.158`: 2,048
+physical input IDs at a 4,096-token context capacity, chunk size 2,048, and 32
+greedy output tokens. It records 34.228 s prefill (59.83 token/s), 34.239 s
+TTFT, and 10.43 token/s decode for one un-warmed smoke repetition. This is the
+first recorded model trial, not a comparative or stable performance result.
+The forward reached the GDN core after r13 exposed the 96-vs-98 completion-word
+limit, r15 exposed a missing typed-reducer guard, and r16/r17 narrowed a GDN
+descriptor failure to `core.rows`. The state binder now propagates the active
+window row count into the nested GDN core. The r18 CUDA rebuild, plan,
+inference, JSON validation, model-stat comparison, process retirement, and
+lease closure all pass. Supervisor peak GPU temperature was 62 C with no sensor
+violations; the model file remained unchanged. The focused C17 state-binding
+fixture passes normally and under ASan/UBSan (LeakSanitizer is disabled because
+it terminates under this host's ptrace environment). See the
+[r18 receipt](../evidence/qwen38-antirez-dgxspark/qwen38-forward-smoke-20261011-r18/summary.txt)
+and [local test log](../evidence/qwen38-antirez-dgxspark/qwen38-state-bind-local-20261011-r18/results.txt).
+
+The retained r18 binary also passes an 8K physical prefill with 256K cache
+capacity (r19), chunk 2K and 32 output tokens. Its plan admits 54.73 GB of
+integrated memory and leaves 39.64 GB workspace headroom. The one trial records
+58.49 prefill token/s and 10.60 decode token/s; fan status returns to 10/12 and
+the supervisor observes 65 C peak GPU temperature with no violations. This
+tests 256K capacity, not a 256K-long prompt; tokenizer-quality validation,
+full-length 256K prefill, repeated comparisons and numerical comparison with
+the reference engine remain open. Receipts are at
+[r19](../evidence/qwen38-antirez-dgxspark/qwen38-context-256k-prefill8k-20261011-r19/summary.txt)
+and [the build cleanup](../evidence/qwen38-antirez-dgxspark/build-cleanup-20261011-r1.log),
+which removes 39 obsolete remote build directories (2,067,724,801 bytes) while
+retaining the validated r18 executable.
+
+### Earlier profile and forward-integration checkpoints
 
 The original Q2 GGUF reports 320,001,536 physical PLE rows while its n-gram
 head ranges cover 320,001,446 logical rows. The catalogue now preserves both

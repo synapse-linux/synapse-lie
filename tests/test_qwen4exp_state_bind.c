@@ -237,7 +237,8 @@ int main(void) {
         (lie_cuda_qwen_state_ticket){&state,42},layers,LAYERS,&ple,NULL)==LIE_OK);
     assert(recurrent[0].attention_readout.rows==ROWS);
     assert(recurrent[0].recurrent.rows==ROWS&&
-        recurrent[0].recurrent.gdn.mode==LIE_GDN_PREFILL);
+        recurrent[0].recurrent.gdn.mode==LIE_GDN_PREFILL&&
+        recurrent[0].recurrent.gdn.rows==ROWS);
     assert(recurrent[0].recurrent.status.data==(void *)(uintptr_t)0x100650000u&&
         recurrent[0].recurrent.status.bytes==sizeof(uint32_t));
     assert(recurrent[0].recurrent.gdn.buffers[LIE_GDN_STATE_IN].data==
@@ -247,8 +248,14 @@ int main(void) {
     assert(recurrent[0].recurrent.gdn.buffers[LIE_GDN_CONV_IN].data==
         state_layers[0].convolution[1].data);
     const uint32_t qi=LAYERS-1u;lie_cuda_qwen4exp_attention_args *q=&attention[qi].attention;
-    assert(q->prep.position.data==state.view.position.data&&q->index.position.data==state.view.position.data);
-    assert(q->selection.position.data==state.view.position.data&&q->attention.position.data==state.view.position.data);
+    assert(q->prep.position.data==state.view.position.data&&
+        q->prep.position.bytes==sizeof(uint32_t));
+    assert(q->index.position.data==q->tile_control.data&&
+        q->index.position.bytes==sizeof(uint32_t));
+    assert(q->selection.position.data==q->tile_control.data&&
+        q->selection.position.bytes==sizeof(uint32_t));
+    assert(q->attention.position.data==q->tile_control.data&&
+        q->attention.position.bytes==sizeof(uint32_t));
     assert(q->prep.k.data==state_layers[qi].k.data&&q->attention.v.data==state_layers[qi].v.data);
     assert(q->prep.k_scales.data==state_layers[qi].k_scales.data&&
         q->attention.v_scales.data==state_layers[qi].v_scales.data);
@@ -263,6 +270,14 @@ int main(void) {
     assert(ple.ple.rows==ROWS&&ple.keep==ROWS&&
         ple.ple.buffers[LIE_PLE_TAIL].data==state_ple[0].tail[1].data&&
         ple.tail_candidate.data==state_ple[0].tail[0].data);
+
+    init_descriptors(layers,&ple,&stream_marker,8);
+    attention[qi].attention.tile_control.bytes=sizeof(uint32_t);
+    assert(lie_cuda_qwen4exp_decoder_bind_state(&model,&state,
+        (lie_cuda_qwen_state_ticket){&state,42},layers,LAYERS,&ple,NULL)==LIE_INVALID);
+    assert(attention[qi].attention.index.position.data==NULL&&
+        attention[qi].attention.selection.position.data==NULL&&
+        attention[qi].attention.attention.position.data==NULL);
 
     init_descriptors(layers,&ple,&stream_marker,8);
     const uint64_t h_row=(uint64_t)model_config.hidden*model_config.hc_streams*2u;
@@ -284,6 +299,13 @@ int main(void) {
     };
     assert(lie_cuda_qwen4exp_compute_bind_state(&compute,&state,
         (lie_cuda_qwen_state_ticket){&state,42},layers,LAYERS,&ple,NULL)==LIE_OK);
+    assert(attention[qi].attention.prep.position.data==state.view.position.data&&
+        attention[qi].attention.index.position.data==
+            attention[qi].attention.tile_control.data&&
+        attention[qi].attention.selection.position.data==
+            attention[qi].attention.tile_control.data&&
+        attention[qi].attention.attention.position.data==
+            attention[qi].attention.tile_control.data);
     assert(compute.embedding.rows==ROWS&&compute.embedding.vocabulary==320000u&&
         compute.embedding.hidden==2560u&&compute.embedding.copies==4u&&
         compute.embedding.ids.data==state.view.ids.data&&
@@ -295,6 +317,18 @@ int main(void) {
             (ROWS-1u)*h_row)&&compute.head.mixer.h.bytes==h_row&&
         compute.head.mixer.pss.data==(void *)((uintptr_t)0x61000000u+
             (ROWS-1u)*pss_row)&&compute.head.mixer.pss.bytes==pss_row);
+
+    attention[qi].ffn.readout.normed=span((uintptr_t)0xa1000000u,20480u);
+    attention[qi].ffn.readout.down_logits=span((uintptr_t)0xa2000000u,1280u);
+    attention[qi].ffn.readout.activations=span((uintptr_t)0xa3000000u,640u);
+    attention[qi].ffn.readout.mixed=span((uintptr_t)0xa4000000u,5120u);
+    assert(lie_cuda_qwen4exp_compute_bind_state(&compute,&state,
+        (lie_cuda_qwen_state_ticket){&state,42},layers,LAYERS,&ple,NULL)==LIE_OK);
+    assert(compute.head.mixer.normed.data==attention[qi].ffn.readout.normed.data&&
+        compute.head.mixer.down_logits.data==attention[qi].ffn.readout.down_logits.data&&
+        compute.head.mixer.activations.data==attention[qi].ffn.readout.activations.data&&
+        compute.head.mixer.mixed.data==attention[qi].ffn.readout.mixed.data&&
+        !compute.head.mixer.up_output.data);
 
     init_descriptors(layers,&ple,&stream_marker,8);
     compute.embedding.ids=(lie_cuda_span){0};compute.embedding.rows=0;
@@ -323,7 +357,8 @@ int main(void) {
     assert(lie_cuda_qwen4exp_decoder_bind_state(&model,&state,
         (lie_cuda_qwen_state_ticket){&state,42},layers,LAYERS,&ple,NULL)==LIE_OK);
     assert(recurrent[0].recurrent.gdn.mode==LIE_GDN_DECODE&&
-        recurrent[0].recurrent.rows==1);
+        recurrent[0].recurrent.rows==1&&
+        recurrent[0].recurrent.gdn.rows==1);
     assert(attention[LAYERS-1u].attention.tile_rows==1&&
         attention[LAYERS-1u].attention.selection.rows==1);
 

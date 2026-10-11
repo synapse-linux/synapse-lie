@@ -70,11 +70,13 @@ int main(void) {
             .h=span(0x8000000,20480),.pss=span(0x8006000,160),
             .normed=span(0x8100000,20480),.down_logits=span(0x8200000,1280),
             .activations=span(0x8300000,640),
+            .up_output=span(0x8400000,20480),
             .mixed=span(0x8500000,5120)},
         .logits=span(0x8600000,16)};
     lie_error error={0};lie_cuda_qwen4exp_head_sizes sizes;
     assert(lie_cuda_qwen4exp_head_validate(&a,&sizes,&error)==LIE_OK);
-    assert(sizes.logits_bytes==16&&sizes.output_weight_bytes==21760);
+    assert(sizes.logits_bytes==16&&sizes.output_weight_bytes==21760&&
+        !sizes.mixer.up_output_bytes);
     assert(lie_cuda_qwen4exp_head_enqueue(&a,&error)==LIE_OK);
     assert(readout_calls==1&&projection_calls==1);
     a.mixer.has_inject=1;

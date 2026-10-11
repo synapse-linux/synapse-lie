@@ -3,6 +3,7 @@
 #include "lie/cuda_qwen4exp_hc_readout.h"
 #include <assert.h>
 #include <stdint.h>
+#include <string.h>
 
 static lie_cuda_span s(uintptr_t p,uint64_t n) { return (lie_cuda_span){(void *)p,n}; }
 static lie_cuda_qwen4exp_tensor_view view(uint32_t type,uint32_t k,uint32_t n,
@@ -39,6 +40,11 @@ int main(void) {
     a=base();
     a.injection=s(0x870000,8);
     assert(lie_cuda_qwen4exp_hc_readout_validate(&a,&sizes,&error)==LIE_INVALID);
+
+    a=base();a.h.bytes--;
+    assert(lie_cuda_qwen4exp_hc_readout_validate(&a,&sizes,&error)==LIE_INVALID);
+    assert(strstr(error.message,"HC h span")&&
+        strstr(error.message,"required=20480")&&strstr(error.message,"alignment=16"));
 
     a=base();a.has_inject=1;
     a.inject_weight=view(LIE_GGUF_F16,10240,4,0x8000000,81920);

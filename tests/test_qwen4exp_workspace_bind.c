@@ -12,6 +12,7 @@ static lie_qwen4exp_config model_config;
 static lie_qwen4exp_layer model_layers[LAYERS];
 static lie_cuda_qwen4exp_recurrent_layer_args recurrent[LAYERS];
 static lie_cuda_qwen4exp_attention_layer_args attention[LAYERS];
+static lie_cuda_qwen4exp_hc_readout_args head_mixer;
 static _Alignas(256) uint8_t active_h[ROWS*4u*2560u*2u];
 static _Alignas(256) uint8_t active_pss[ROWS*10u*4u*4u];
 static _Alignas(256) uint8_t stale_h[ROWS*4u*2560u*2u];
@@ -88,6 +89,9 @@ static void init_descriptors(lie_cuda_qwen4exp_decoder_layer *layers,
     lie_cuda_qwen4exp_ple_args *ple,void *model) {
     memset(recurrent,0,sizeof(recurrent));memset(attention,0,sizeof(attention));
     memset(model_layers,0,sizeof(model_layers));
+    head_mixer=(lie_cuda_qwen4exp_hc_readout_args){
+        .abi_version=LIE_CUDA_QWEN4EXP_HC_READOUT_ABI,
+        .struct_bytes=sizeof(head_mixer),.rows=1};
     const uint32_t recurrent_count=LAYERS-12u;
     for(uint32_t i=0;i<LAYERS;++i) {
         model_layers[i].kind=i<recurrent_count?LIE_QWEN4EXP_RECURRENT:LIE_QWEN4EXP_QSA_ATTENTION;
@@ -143,10 +147,12 @@ static void init_descriptors(lie_cuda_qwen4exp_decoder_layer *layers,
                 (void *)(uintptr_t)(0x71000u+i*16u),8};
             lie_cuda_span state_position={
                 (void *)(uintptr_t)(0x90000u+i*16u),sizeof(uint32_t)};
+            lie_cuda_span tile_position={
+                attention[i].attention.tile_control.data,sizeof(uint32_t)};
             attention[i].attention.prep.position=state_position;
-            attention[i].attention.index.position=state_position;
-            attention[i].attention.selection.position=state_position;
-            attention[i].attention.attention.position=state_position;
+            attention[i].attention.index.position=tile_position;
+            attention[i].attention.selection.position=tile_position;
+            attention[i].attention.attention.position=tile_position;
             attention[i].attention.gate.rows=ROWS;
             attention[i].attention.gate.status=(lie_cuda_span){
                 (void *)(uintptr_t)(0x10000u+i*16u),4};
@@ -175,8 +181,8 @@ static void init_descriptors(lie_cuda_qwen4exp_decoder_layer *layers,
 }
 
 int main(void) {
-    model_config=(lie_qwen4exp_config){.trunk_layers=LAYERS,.ple_layer=17,
-        .ple_heads=64,.ple_dimension=160};
+    model_config=(lie_qwen4exp_config){.hidden=2560,.hc_streams=4,
+        .trunk_layers=LAYERS,.ple_layer=17,.ple_heads=64,.ple_dimension=160};
     int model,stream_marker;
     lie_cuda_qwen4exp_decoder_layer layers[LAYERS];
     lie_cuda_qwen4exp_ple_args ple;
@@ -195,10 +201,14 @@ int main(void) {
         assert(entry&&entry->request.bytes==recurrent_bytes[slot]);
     }
     const lie_cuda_qwen4exp_workspace_entry *words=NULL;
+    const lie_cuda_qwen4exp_workspace_entry *qsa_ffn_normed=NULL;
     for(uint32_t i=0;i<layout.entry_count;++i)
         if(layout.entries[i].request.id==10u*32u)words=&layout.entries[i];
+        else if(layout.entries[i].request.id==7u*32u)qsa_ffn_normed=&layout.entries[i];
     assert(words&&words->request.first_use==0u&&words->request.last_use==3u&&
         words->request.bytes==(uint64_t)ROWS*64u*160u*2u);
+    assert(qsa_ffn_normed&&qsa_ffn_normed->request.first_use==2u&&
+        qsa_ffn_normed->request.last_use==4u);
     for(uint32_t i=0;i<layout.entry_count;++i) {
         const lie_cuda_qwen4exp_workspace_entry *other=&layout.entries[i];
         if(other==words)continue;
@@ -217,15 +227,28 @@ int main(void) {
     attention[LAYERS-1].attention.tile_control=saved_tile_control;
     assert(lie_cuda_qwen4exp_workspace_decoder_plan(&decoder,&layout,&error)==LIE_OK);
     const lie_cuda_qwen4exp_workspace_entry *attention_out=NULL;
+    const lie_cuda_qwen4exp_workspace_entry *head_up_output=NULL;
+    const lie_cuda_qwen4exp_workspace_entry *qsa_ffn_final=NULL;
     for(uint32_t i=0;i<layout.entry_count;++i)
         if(layout.entries[i].request.id==6u*32u+19u)attention_out=&layout.entries[i];
+        else if(layout.entries[i].request.id==11u*32u)head_up_output=&layout.entries[i];
+        else if(layout.entries[i].request.id==7u*32u)qsa_ffn_final=&layout.entries[i];
     assert(attention_out&&attention_out->request.bytes==(uint64_t)ROWS*6144u*2u);
+    assert(head_up_output&&head_up_output->request.first_use==4u&&
+        head_up_output->request.last_use==4u&&
+        head_up_output->request.bytes==(uint64_t)ROWS*10240u*2u);
+    assert(qsa_ffn_final&&qsa_ffn_final->request.last_use==4u&&
+        (head_up_output->offset+head_up_output->request.bytes<=qsa_ffn_final->offset||
+         qsa_ffn_final->offset+qsa_ffn_final->request.bytes<=head_up_output->offset));
     lie_cuda_memory memory={.stream=&stream_marker};
     lie_cuda_qwen4exp_workspace *owner=NULL;
     assert(lie_cuda_qwen4exp_workspace_create(&memory,&layout,&owner,&error)==LIE_OK);
-    lie_status bind_status=lie_cuda_qwen4exp_workspace_decoder_bind(&decoder,&ple,owner,&error);
+    lie_status bind_status=lie_cuda_qwen4exp_workspace_decoder_bind(&decoder,
+        &head_mixer,&ple,owner,&error);
     if(bind_status!=LIE_OK)fprintf(stderr,"workspace bind: status=%d %s\n",bind_status,error.message);
     assert(bind_status==LIE_OK);
+    assert(head_mixer.up_output.data&&
+        head_mixer.up_output.bytes==(uint64_t)ROWS*10240u*2u);
     assert(recurrent[0].attention_readout.normed.data==
         recurrent[1].attention_readout.normed.data);
     assert(recurrent[0].attention_writeback.fault.data==recurrent[0].recurrent.status.data &&
@@ -302,7 +325,8 @@ int main(void) {
         assert(layout.entries[i].request.id!=2u*32u+10u);
     }
     assert(lie_cuda_qwen4exp_workspace_create(&memory,&layout,&owner,&error)==LIE_OK);
-    assert(lie_cuda_qwen4exp_workspace_decoder_bind(&decoder,&ple,owner,&error)==LIE_OK);
+    assert(lie_cuda_qwen4exp_workspace_decoder_bind(&decoder,&head_mixer,&ple,
+        owner,&error)==LIE_OK);
     assert(!recurrent[0].recurrent.gdn.buffers[LIE_GDN_Q].data&&
         !recurrent[0].recurrent.gdn.buffers[LIE_GDN_Q].bytes);
     assert(!recurrent[0].recurrent.gdn.buffers[LIE_GDN_Y].data&&
@@ -326,7 +350,8 @@ int main(void) {
         layout.entry_count,&capacity_layout,&error)==LIE_OK);
     assert(lie_cuda_qwen4exp_workspace_create(&memory,&capacity_layout,&owner,&error)==LIE_OK);
     assert(lie_cuda_qwen4exp_workspace_require_layout(owner,&layout,&error)==LIE_OK);
-    assert(lie_cuda_qwen4exp_workspace_decoder_bind(&decoder,&ple,owner,&error)==LIE_OK);
+    assert(lie_cuda_qwen4exp_workspace_decoder_bind(&decoder,&head_mixer,&ple,
+        owner,&error)==LIE_OK);
     assert(ple.ple.buffers[LIE_PLE_WORDS].bytes>
         (uint64_t)ROWS*64u*160u*2u);
     assert(lie_cuda_qwen4exp_workspace_close(&owner,&error)==LIE_OK);
@@ -345,7 +370,8 @@ int main(void) {
         layout.entry_count,&undersized_layout,&error)==LIE_OK);
     assert(lie_cuda_qwen4exp_workspace_create(&memory,&undersized_layout,&owner,&error)==LIE_OK);
     assert(lie_cuda_qwen4exp_workspace_require_layout(owner,&layout,&error)==LIE_BUFFER_SMALL);
-    assert(lie_cuda_qwen4exp_workspace_decoder_bind(&decoder,&ple,owner,&error)==LIE_BUFFER_SMALL);
+    assert(lie_cuda_qwen4exp_workspace_decoder_bind(&decoder,&head_mixer,&ple,
+        owner,&error)==LIE_BUFFER_SMALL);
     assert(!recurrent[0].attention_readout.normed.data);
     assert(!ple.ple.buffers[LIE_PLE_WORDS].data);
     assert(lie_cuda_qwen4exp_workspace_close(&owner,&error)==LIE_OK);
@@ -356,7 +382,8 @@ int main(void) {
     assert(lie_cuda_qwen4exp_workspace_decoder_plan(&decoder,&layout,&error)==LIE_OK);
     recurrent[LAYERS-13u].recurrent.projected=(lie_cuda_span){(void *)(uintptr_t)0x9000,32};
     assert(lie_cuda_qwen4exp_workspace_create(&memory,&layout,&owner,&error)==LIE_OK);
-    assert(lie_cuda_qwen4exp_workspace_decoder_bind(&decoder,&ple,owner,&error)==LIE_INVALID);
+    assert(lie_cuda_qwen4exp_workspace_decoder_bind(&decoder,&head_mixer,&ple,
+        owner,&error)==LIE_INVALID);
     assert(!recurrent[0].attention_readout.normed.data);
     assert(!recurrent[LAYERS-14u].attention_readout.normed.data);
     assert(recurrent[LAYERS-13u].recurrent.projected.data==(void *)(uintptr_t)0x9000);
