@@ -142,7 +142,7 @@ static void metadata_fixture(fixture *f, uint32_t context_length) {
         offsets[i] = i * 100003;
         vocab_sizes[i] = 100003;
     }
-    offsets[15] = UINT64_C(320001536) - 100003;
+    offsets[15] = UINT64_C(319901443);
     vocab_sizes[15] = 100003;
     metadata_u64_array(f, "qwen4exp.ple.head_offsets", offsets, 16);
     metadata_u64_array(f, "qwen4exp.ple.head_vocab_sizes", vocab_sizes, 16);
@@ -197,14 +197,18 @@ static void run_fixture(uint32_t context_length, int expected_success) {
         assert(config.down_logical_width == 640 && config.down_physical_width == 768);
         assert(config.rope_sections[0] == 11 && config.rope_sections[1] == 11 &&
                config.rope_sections[2] == 10 && config.rope_sections[3] == 0);
-        assert(config.ple_rows == UINT64_C(320001536));
+        assert(config.ple_rows == UINT64_C(320001446));
+        assert(config.ple_table_rows == UINT64_C(320001536));
         assert(config.ple_layer_multipliers[0] == UINT64_C(0xffffffffff));
-        assert(config.ple_head_offsets[15] == UINT64_C(319901533));
+        assert(config.ple_head_offsets[15] == UINT64_C(319901443));
         assert(config.ple_head_vocab_sizes[15] == 100003);
         assert(config.full_attention_layers == 12 && config.recurrent_layers == 36);
     } else {
         assert(status == LIE_UNSUPPORTED);
         assert(memcmp(&config, &original, sizeof(config)) == 0);
+        if (context_length != 262144)
+            assert(strstr(error.message,
+                          "context_length=131072 (expected 262144)") != NULL);
     }
     lie_gguf_close(&file);
     assert(unlink(path) == 0);

@@ -1985,9 +1985,13 @@ Its GGUF adapter copies bounded arrays into distinct stack spans for the full
 parse, then returns a self-contained config value. The Q2 pre-device admission
 API checks the pinned file before and after reading metadata, preserves the
 profile's exact context/RoPE/predictor/PLE constraints, and does not bind tensor
-weights or read tensor payload. Recompile Qwen catalog consumers after the
-descriptor's appended fields; existing executor and persisted-state ABIs remain
-unchanged.
+weights or read tensor payload. `ple_rows` is the logical maximum head-range
+extent; `ple_table_rows` is the physical GGUF table row count including padding.
+The generic metadata parser leaves the physical count unset. The Antirez Q2
+adapter validates that logical ranges fit the physical table and uses the
+physical row count for GGUF tensor shape and SSD-table planning. Recompile Qwen
+catalog consumers after the descriptor's appended fields; existing executor
+and persisted-state ABIs remain unchanged.
 
 ## OpenAI generation and response records
 

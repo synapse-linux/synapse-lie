@@ -104,7 +104,8 @@ lie_status lie_qwen4exp_ple_table_plan(const lie_qwen4exp_gguf *model,
     const lie_gguf_file *file=lie_qwen4exp_gguf_file(model);
     if(!c || !g || !file || !g->ple_table.info || g->ple_table.info->type!=LIE_GGUF_BF16 ||
        g->ple_table.info->rank!=2 || g->ple_table.info->dimensions[0]!=c->ple_dimension ||
-       g->ple_table.info->dimensions[1]!=c->ple_rows || c->ple_rows>UINT32_MAX ||
+       g->ple_table.info->dimensions[1]!=c->ple_table_rows ||
+       !c->ple_table_rows || c->ple_table_rows>UINT32_MAX ||
        c->ple_dimension!=160u)
         return fail(e,LIE_INVALID,"Qwen4Exp PLE table descriptor is inconsistent");
     uint64_t metadata=sizeof(lie_qwen4exp_ple_table);

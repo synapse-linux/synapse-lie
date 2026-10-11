@@ -352,6 +352,7 @@ static lie_status bind_attention(const lie_cuda_qwen4exp_workspace *w,
     a->attention.x=a->attention_readout.mixed;
     a->attention_writeback.branch=a->attention.branch_output;
     a->attention_writeback.inject=a->attention_readout.injection;
+    a->attention_writeback.fault=a->attention.gate.status;
     return LIE_OK;
 }
 static lie_status bind_recurrent(const lie_cuda_qwen4exp_workspace *w,
@@ -373,6 +374,7 @@ static lie_status bind_recurrent(const lie_cuda_qwen4exp_workspace *w,
     a->recurrent.x=a->attention_readout.mixed;
     a->attention_writeback.branch=a->recurrent.branch_output;
     a->attention_writeback.inject=a->attention_readout.injection;
+    a->attention_writeback.fault=a->recurrent.status;
     return LIE_OK;
 }
 static lie_status bind_ple(const lie_qwen4exp_gguf *model,

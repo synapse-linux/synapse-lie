@@ -278,6 +278,34 @@ static lie_status dense_tensors_supported(const lie_qwen4exp_tensor *const *tens
     return LIE_OK;
 }
 
+static lie_status q2_profile_u64(lie_error *e, const char *field,
+                                uint64_t actual, uint64_t expected) {
+    if (actual == expected) return LIE_OK;
+    if (e)
+        snprintf(e->message, sizeof(e->message),
+                 "Antirez Q2 profile mismatch: %s=%llu (expected %llu)",
+                 field, (unsigned long long)actual,
+                 (unsigned long long)expected);
+    return LIE_UNSUPPORTED;
+}
+
+static lie_status q2_profile_f64(lie_error *e, const char *field,
+                                double actual, double low, double high) {
+    if (actual >= low && actual <= high) return LIE_OK;
+    if (e)
+        snprintf(e->message, sizeof(e->message),
+                 "Antirez Q2 profile mismatch: %s=%.9g (expected %.9g..%.9g)",
+                 field, actual, low, high);
+    return LIE_UNSUPPORTED;
+}
+
+static lie_status q2_profile_error(lie_error *e, const char *message) {
+    if (e)
+        snprintf(e->message, sizeof(e->message),
+                 "Antirez Q2 profile mismatch: %s", message);
+    return LIE_UNSUPPORTED;
+}
+
 static lie_status parse_config(const lie_gguf_file *f,
                                lie_qwen4exp_config *c, lie_error *e) {
     qwen_gguf_metadata_view adapter;
@@ -304,24 +332,66 @@ static lie_status parse_config(const lie_gguf_file *f,
     if (s != LIE_OK) return s;
 
     const lie_metadata_value *ratios = &adapter.arrays[1].value;
-    if (parsed.trunk_layers != LIE_QWEN4EXP_Q2_LAYERS ||
-        parsed.stored_layers != LIE_QWEN4EXP_Q2_LAYERS + 1 ||
-        parsed.predictor_layers != 1 || parsed.context_length != 262144 ||
-        !parsed.vocabulary || parsed.ple_eos >= parsed.vocabulary ||
-        !parsed.ple_present || parsed.down_logical_width != 640 ||
-        parsed.down_physical_width != 768 || parsed.full_attention_interval != 4 ||
-        parsed.full_attention_layers != 12 || parsed.recurrent_layers != 36 ||
-        parsed.compression_ratio != 4 || parsed.ple_ngram_size != 3 ||
-        parsed.ple_heads_per_ngram != 8 || parsed.ple_dimension != 160 ||
-        parsed.ple_kernel != 4 || parsed.ple_eos != 248044 ||
-        !(parsed.rms_epsilon >= 0.999999e-6 && parsed.rms_epsilon <= 1.000001e-6) ||
-        !(parsed.rope_freq_base >= 9999999.999 && parsed.rope_freq_base <= 10000000.001) ||
-        ple_rows != UINT64_C(320001536) || parsed.ple_rows != ple_rows ||
-        ple_row_dimension != parsed.ple_dimension ||
-        ratios->kind != LIE_METADATA_U64_ARRAY ||
-        ratios->count != parsed.stored_layers ||
-        ratios->value.unsigned_array[parsed.trunk_layers] != 4)
-        return fail(e, LIE_UNSUPPORTED, "GGUF metadata does not match the Antirez Q2 model profile");
+    lie_status profile = q2_profile_u64(e, "trunk_layers",
+        parsed.trunk_layers, LIE_QWEN4EXP_Q2_LAYERS);
+    if (profile != LIE_OK) return profile;
+    profile = q2_profile_u64(e, "stored_layers",
+        parsed.stored_layers, LIE_QWEN4EXP_Q2_LAYERS + 1);
+    if (profile != LIE_OK) return profile;
+    profile = q2_profile_u64(e, "predictor_layers", parsed.predictor_layers, 1);
+    if (profile != LIE_OK) return profile;
+    profile = q2_profile_u64(e, "context_length", parsed.context_length, 262144);
+    if (profile != LIE_OK) return profile;
+    if (!parsed.vocabulary)
+        return q2_profile_error(e, "vocabulary must be nonzero");
+    if (parsed.ple_eos >= parsed.vocabulary) {
+        if (e)
+            snprintf(e->message, sizeof(e->message),
+                     "Antirez Q2 profile mismatch: PLE EOS %u is not below vocabulary %u",
+                     parsed.ple_eos, parsed.vocabulary);
+        return LIE_UNSUPPORTED;
+    }
+    if (!parsed.ple_present)
+        return q2_profile_error(e, "PLE metadata is absent");
+#define Q2_U(field, value, expected) do { \
+    profile = q2_profile_u64(e, field, (uint64_t)(value), (uint64_t)(expected)); \
+    if (profile != LIE_OK) return profile; \
+} while (0)
+    Q2_U("down_logical_width", parsed.down_logical_width, 640);
+    Q2_U("down_physical_width", parsed.down_physical_width, 768);
+    Q2_U("full_attention_interval", parsed.full_attention_interval, 4);
+    Q2_U("full_attention_layers", parsed.full_attention_layers, 12);
+    Q2_U("recurrent_layers", parsed.recurrent_layers, 36);
+    Q2_U("compression_ratio", parsed.compression_ratio, 4);
+    Q2_U("ple_ngram_size", parsed.ple_ngram_size, 3);
+    Q2_U("ple_heads_per_ngram", parsed.ple_heads_per_ngram, 8);
+    Q2_U("ple_dimension", parsed.ple_dimension, 160);
+    Q2_U("ple_kernel", parsed.ple_kernel, 4);
+    Q2_U("ple_eos", parsed.ple_eos, 248044);
+#undef Q2_U
+    profile = q2_profile_f64(e, "rms_epsilon", parsed.rms_epsilon,
+                             0.999999e-6, 1.000001e-6);
+    if (profile != LIE_OK) return profile;
+    profile = q2_profile_f64(e, "rope_freq_base", parsed.rope_freq_base,
+                             9999999.999, 10000000.001);
+    if (profile != LIE_OK) return profile;
+    profile = q2_profile_u64(e, "ple_row_count", ple_rows, UINT64_C(320001536));
+    if (profile != LIE_OK) return profile;
+    if (parsed.ple_rows > ple_rows)
+        return q2_profile_error(e,
+                                "PLE logical head ranges exceed physical table rows");
+    parsed.ple_table_rows = ple_rows;
+    profile = q2_profile_u64(e, "ple_row_dimension", ple_row_dimension,
+                             parsed.ple_dimension);
+    if (profile != LIE_OK) return profile;
+    if (ratios->kind != LIE_METADATA_U64_ARRAY)
+        return q2_profile_error(e, "attention.compress_ratios is not an unsigned integer array");
+    profile = q2_profile_u64(e, "attention.compress_ratios.count",
+                             ratios->count, parsed.stored_layers);
+    if (profile != LIE_OK) return profile;
+    profile = q2_profile_u64(e, "attention.compress_ratios.predictor",
+                             ratios->value.unsigned_array[parsed.trunk_layers], 4);
+    if (profile != LIE_OK) return profile;
     *c = parsed;
     return LIE_OK;
 }
@@ -360,7 +430,9 @@ static lie_status bind_global(const lie_gguf_file *f, lie_qwen4exp_gguf *m,
     s = global_tensor(f, "per_layer_token_embd.weight", 1, &g->ple_table, e);
     if (s != LIE_OK) return s;
     const uint64_t embedding_dims[2] = {m->config.hidden, m->config.vocabulary};
-    const uint64_t ple_dims[2] = {m->config.ple_dimension, m->config.ple_rows};
+    const uint64_t ple_dims[2] = {
+        m->config.ple_dimension, m->config.ple_table_rows
+    };
     const uint64_t hc_down_dims[2] = {
         (uint64_t)m->config.hidden * m->config.hc_streams, m->config.hc_low_rank
     };

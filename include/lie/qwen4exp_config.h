@@ -30,7 +30,8 @@ typedef struct {
     double rms_epsilon, rope_freq_base;
     uint32_t ple_layer, ple_dimension, ple_kernel, ple_ngram_size;
     uint32_t ple_heads_per_ngram, ple_heads, ple_eos;
-    uint64_t ple_rows;
+    uint64_t ple_rows; /* Logical extent: max(head offset + head vocabulary). */
+    uint64_t ple_table_rows; /* Physical table rows, including GGUF padding. */
     uint64_t ple_layer_multipliers[LIE_QWEN4EXP_PLE_NGRAM_LIMIT];
     uint64_t ple_head_offsets[LIE_QWEN4EXP_PLE_HEAD_LIMIT];
     uint64_t ple_head_vocab_sizes[LIE_QWEN4EXP_PLE_HEAD_LIMIT];

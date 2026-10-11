@@ -35,6 +35,7 @@ int main(void) {
         assert(c.vocabulary == 0 && c.down_physical_width == 640 && c.down_logical_width == 640);
         for (uint32_t i = 0; i < 48; ++i) assert(lie_qwen4exp_config_is_linear(&c, i) == ((i + 1) % 4 != 0));
         assert(!lie_qwen4exp_config_is_linear(&c, 48));
+        assert(c.ple_table_rows == 0); /* Generic metadata has no physical table descriptor. */
         if (ple) {
             assert(c.ple_heads == 16 && c.ple_rows == 1600048);
             assert(c.ple_layer_multipliers[0] == UINT64_C(0xffffffffff));

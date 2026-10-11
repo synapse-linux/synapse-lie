@@ -4,6 +4,27 @@
 
 ## DGX Spark Antirez Qwen3.8 path — October 11, 2026
 
+### Latest full-forward checkpoint
+
+The original Q2 GGUF reports 320,001,536 physical PLE rows while its n-gram
+head ranges cover 320,001,446 logical rows. The catalogue now preserves both
+extents and uses the physical size for the padded table tensor and SSD plan;
+the 256K header/memory plan passes with 53.27 GB known device memory and 54.73
+GB combined integrated-memory accounting. No tensor payload is read by that
+plan-only gate. The change and its generic-parser zero-value contract pass the
+focused CTests normally and under ASan/UBSan; the full build and admission
+receipt is at [qwen38-q2-profile-plan](../evidence/qwen38-antirez-dgxspark/qwen38-q2-profile-plan-20261011-r1/summary.txt).
+
+The first 2K-input/32-output model run then passed its 4K-context plan but
+exited before a trial with `Invalid Qwen4Exp single-branch HC span`. The HC
+write-back needs the sticky fault word from the active QSA gate or recurrent
+GDN branch; the interval-workspace binder had omitted both aliases. The binder
+now wires those status spans, and the workspace-binding, metadata and PLE
+contracts pass 3/3 normally and under ASan/UBSan. The failing Spark run is
+retained with its real exit code, unchanged model stat, retired process group
+and released lease in the [receipt](../evidence/qwen38-antirez-dgxspark/qwen38-forward-smoke-20261011-r1/summary.txt).
+A CUDA rebuild and forward retry remain open; no PP/TG result is established.
+
 The new C17 runtime owner now connects the imported graph to LIE's shared
 dynamic hybrid state, shared CUDA allocator, interval-colored workspace, and
 bounded SSD PLE queue. It admits KV capacity before a window, retries only

@@ -98,6 +98,8 @@ static void init_descriptors(lie_cuda_qwen4exp_decoder_layer *layers,
                 .launch={.abi_version=LIE_CUDA_GDN_ABI,
                     .struct_bytes=sizeof(lie_cuda_gdn_launch),.sms=1,.device=0},
                 .stream=model};
+            recurrent[i].recurrent.status=(lie_cuda_span){
+                (void *)(uintptr_t)(0x8000u+i*16u),4};
             recurrent[i].attention_writeback.stream=model;
             recurrent[i].ffn.readout.rows=ROWS;recurrent[i].ffn.readout.stream=model;
             recurrent[i].ffn.moe.rows=ROWS;recurrent[i].ffn.moe.stream=model;
@@ -114,6 +116,8 @@ static void init_descriptors(lie_cuda_qwen4exp_decoder_layer *layers,
             attention[i].attention.selection.stream=model;
             attention[i].attention.attention.stream=model;
             attention[i].attention.gate.stream=model;
+            attention[i].attention.gate.status=(lie_cuda_span){
+                (void *)(uintptr_t)(0x10000u+i*16u),4};
             attention[i].attention_writeback.stream=model;
             attention[i].ffn.readout.rows=ROWS;attention[i].ffn.readout.stream=model;
             attention[i].ffn.moe.rows=ROWS;attention[i].ffn.moe.stream=model;
@@ -180,6 +184,8 @@ int main(void) {
     assert(bind_status==LIE_OK);
     assert(recurrent[0].attention_readout.normed.data==
         recurrent[1].attention_readout.normed.data);
+    assert(recurrent[0].attention_writeback.fault.data==recurrent[0].recurrent.status.data &&
+        recurrent[0].attention_writeback.fault.bytes==4);
     assert(ple.ple.buffers[LIE_PLE_PSS].data&&ple.ple.buffers[LIE_PLE_PSS].bytes==12);
     assert(ple.ple.buffers[LIE_PLE_PSS].data!=ple.ple.buffers[LIE_PLE_H].data);
     assert(ple.ple.buffers[LIE_PLE_NK].data==(void *)(uintptr_t)0x3000);
@@ -204,6 +210,9 @@ int main(void) {
         attention[LAYERS-1].attention.index.scores.data);
     assert(attention[LAYERS-1].attention.gate.input.data==
         attention[LAYERS-1].attention.attention.out.data);
+    assert(attention[LAYERS-1].attention_writeback.fault.data==
+        attention[LAYERS-1].attention.gate.status.data &&
+        attention[LAYERS-1].attention_writeback.fault.bytes==4);
     assert(ple.ple.buffers[LIE_PLE_X].data&&ple.ple.buffers[LIE_PLE_H].data==(void *)(uintptr_t)0x2000);
     assert(ple.ple.buffers[LIE_PLE_WORDS].data&&
         ple.ple.buffers[LIE_PLE_WORDS].bytes==(uint64_t)ROWS*64u*160u*2u);
