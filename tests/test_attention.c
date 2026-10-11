@@ -3,6 +3,7 @@
 #include "lie/cuda_attention.h"
 #include <assert.h>
 #include <stdio.h>
+#include <string.h>
 int main(void) {
     lie_error e={0};lie_cuda_attention_args a={.abi_version=1,.struct_bytes=sizeof(a),.rows=33,.capacity=1048576,.context=262144,.bits=8,.stream=(void*)1};lie_cuda_attention_sizes s;
     assert(lie_cuda_attention_layout(&a,&s,&e)==LIE_OK && s.k==536870912 && s.k_scales==33554432 && s.partial_o==4055040);
@@ -22,6 +23,7 @@ int main(void) {
     b=a;b.bits=4;assert(lie_cuda_attention_layout(&b,&s,&e)==LIE_OK && s.k==268435456 && s.v==s.k && s.k_scales==33554432);
     b.k.bytes=s.k;b.v.bytes=s.v;assert(lie_cuda_attention_validate(&b,&s,&e)==LIE_OK);
     --b.v.bytes;assert(lie_cuda_attention_validate(&b,&s,&e)==LIE_INVALID);
+    assert(strstr(e.message,"Invalid attention span 'v'"));
     b=a;b.bits=4;b.context=513;
     assert(lie_cuda_attention_storage_layout(&b,513,&s,&e)==LIE_OK && s.k==131328 && s.k_scales==16416);
     b=a;b.bits=2;assert(lie_cuda_attention_layout(&b,&s,&e)==LIE_INVALID);

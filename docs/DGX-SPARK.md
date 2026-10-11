@@ -164,6 +164,18 @@ the repeated model run remain pending. The supervisor retired the process group
 and released its lease. Postflight was 39 C, 0% GPU utilization, no compute
 clients, fans at step 0/12. No trial record or valid PP/TG result was produced.
 See the [attempt receipt](../evidence/qwen38-antirez-dgxspark/qwen38-model-perf-smoke-20261011-r1/summary.txt).
+
+Follow-up full-forward diagnostics: after fixing the router span, the r3
+forward exposed a grouped-HC binding issue; commit `ce09bf05` fixes the 513-logit
+workspace and readout aliases. r4 stopped before remote execution because SSH
+timed out. r5 then built and passed the 2K prompt / 32-token context-4096 plan,
+but exited 3 at QSA attention validation with `Invalid attention span`; no
+inference trial or performance data was emitted. The model file's stat stayed
+unchanged, owned processes were retired, and postflight observed 49.3 C and
+fan step 3/12. The span validator now reports the failing field and byte
+geometry. The exact r5 archive and command ledger are retained in
+`evidence/qwen38-antirez-dgxspark/qwen38-forward-smoke-20261011-r5/`. Full
+forward and PP/TG results remain pending.
 The generation loop drives this runtime in source, with input tokenization
 external. Greedy sampling
 no longer copies vocabulary logits to the host; decode includes the GPU reduction

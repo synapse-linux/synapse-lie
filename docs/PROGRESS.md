@@ -9452,3 +9452,25 @@ CUDA catalog and shared parser also compile under strict C17 warnings. This is
 host metadata evidence only: the
 known candidate tensor-shape mismatch, CUDA weight binding, full-model
 inference and PP/TG measurements remain open.
+
+## 2026-10-11: Qwen full-forward span diagnosis
+
+Commit `ce09bf05` corrected the grouped MoE router workspace from 12 to all
+513 routed/shared logits and reconnected grouped writeback to its post-readout
+state. The `.158` r5 run rebuilt the full CUDA client and accepted its 2K/32
+plan at context 4096, then advanced past the earlier grouped-HC failure to the
+QSA attention validator. The run exited 3 with `Invalid attention span` before
+recording an inference trial. The source patch SHA256 is
+`0b63e6a1f046eb173c63fcb2f79b2c8857ac399638559472f627284f11c40339`; the collected
+remote archive SHA256 is
+`3d8b01382a47a16f7308e7effd8bd6ecc3e7b9e915d37677b8340feda9db4435`. The
+model's device/inode/size/mtime are unchanged, the supervisor retired all
+owned process identities, and collection exited 0. Postflight reported 49.3 C
+maximum observed temperature and fan step 3/12. There is no PP/TG result.
+
+Because the shared contract hid which of its 18 spans failed, it now names the
+offending attention/gate span and reports its pointer, capacity, required
+bytes and alignment. The focused C17 CPU contract test passes with strict
+warnings. This is diagnostic-only; the actual attention span defect, complete
+forward, and PP/TG measurements remain open. r4's SSH timeout and r5's full
+receipt are preserved under `evidence/qwen38-antirez-dgxspark/`.
