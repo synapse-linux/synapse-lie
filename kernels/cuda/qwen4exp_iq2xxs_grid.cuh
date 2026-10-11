@@ -6,7 +6,7 @@
 // Original ggml MIT notices are retained in third_party/gufo/THIRD_PARTY_NOTICES.md.
 #pragma once
 #include <cstdint>
-static constexpr uint64_t lie_qwen4exp_iq2xxs_grid[256] = {
+static __device__ __constant__ uint64_t lie_qwen4exp_iq2xxs_grid[256] = {
     0x0808080808080808, 0x080808080808082b, 0x0808080808081919, 0x0808080808082b08,
     0x0808080808082b2b, 0x0808080808190819, 0x0808080808191908, 0x08080808082b0808,
     0x08080808082b082b, 0x08080808082b2b08, 0x08080808082b2b2b, 0x0808080819080819,
