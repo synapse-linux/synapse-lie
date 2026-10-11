@@ -141,9 +141,16 @@ evidence only. The isolated physical-token `synapse-lie-bench
 the Q2 checkpoint now passes the client's header-only profile gate at 256K.
 The HC norm binder accepts TensorFold's flat `[hidden*streams]` source vector
 as well as the equivalent grouped shape. A `--plan-only` mode emits the
-validated memory plan and exits before reading weight payloads; the Spark
-runner returned exit 0, but an SSH timeout during artifact collection leaves
-the numeric plan JSON pending. No weights were loaded. Its generation loop
+validated memory plan and exits before reading weight payloads. The benchmark
+now admits device plus host bytes against one combined budget when CUDA reports
+an integrated device, keeps the two limits independent on discrete GPUs, and
+passes only the remaining device headroom to the runtime workspace owner, so
+scratch growth cannot reuse bytes already admitted for weights, state and host
+staging on the shared pool. Resolved observed memory defaults are now carried
+into runtime creation as well as planning, avoiding a zero-budget startup refusal
+when the user omits explicit caps. The Spark plan-only runner returned exit 0,
+but an SSH timeout during artifact collection leaves its
+numeric JSON pending. No weights were loaded. Its generation loop
 drives this runtime in source, with input tokenization external. Greedy sampling
 no longer copies vocabulary logits to the host; decode includes the GPU reduction
 and synchronization needed to fetch one token ID. HTTP integration is also

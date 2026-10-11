@@ -9274,3 +9274,17 @@ failures are recorded in
 full-model forward or PP/TG performance benchmark has run. The next GPU step
 waits for a fresh `.158` preflight and artifact recovery; a performance result
 cannot be inferred from the build or plan-only exit.
+
+## 2026-10-11: integrated-memory admission for Qwen benchmark
+
+The Qwen client previously checked device and host estimates independently even
+on DGX Spark, where CUDA reports an integrated device and both allocations use
+the same physical memory. Added a C17 admission contract that preserves separate
+limits on discrete GPUs and also requires the combined known device-plus-host
+plan to fit the shared budget on integrated GPUs. The plan reports combined
+known bytes, computes workspace headroom after shared accounting, and passes
+that remaining headroom as the runtime's actual CUDA scratch cap. Also fixed
+the full-run path to carry auto-observed device and host budgets into runtime
+creation; otherwise the default plan succeeded but runtime startup would reject
+the still-zero option fields. The focused host CTest passes; no model payload
+was read and no GPU or performance run was performed.

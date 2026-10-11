@@ -9,6 +9,7 @@
 #include "lie/cuda_qwen4exp_weights.h"
 #include "lie/gguf.h"
 #include "lie/qwen4exp_gguf.h"
+#include "lie/qwen4exp_memory_admission.h"
 #include "lie/qwen4exp_ple_table.h"
 #include <cuda_runtime_api.h>
 #include <errno.h>
@@ -28,7 +29,7 @@
 typedef struct {
     const char *model,*tokens,*output;
     uint32_t context,chunk,outputs,warmups,repetitions,kv_bits,timeout;
-    uint64_t memory_budget,host_budget;
+    uint64_t memory_budget,host_budget,workspace_budget;
     uint32_t plan_only;
 } options;
 
@@ -132,7 +133,7 @@ static int runtime_create(const lie_qwen4exp_gguf *model,
         .qsa_tile_rows=o->chunk<256u?o->chunk:256u,
         .state_device_budget_bytes=o->memory_budget,.state_pinned_budget_bytes=o->host_budget,
         .graph_device_budget_bytes=o->memory_budget,.graph_pinned_budget_bytes=o->host_budget,
-        .workspace_device_budget_bytes=o->memory_budget,.host_scratch_budget_bytes=o->host_budget,
+        .workspace_device_budget_bytes=o->workspace_budget,.host_scratch_budget_bytes=o->host_budget,
         .metadata_budget_bytes=o->host_budget,.gdn_launch=*launch};
     if(ro.gdn_launch.device!=device||ro.gdn_launch.sms!=(uint32_t)sms) {
         snprintf(e->message,sizeof(e->message),"GDN launch does not match the selected CUDA device");
@@ -228,6 +229,9 @@ int lie_antirez_q2_bench_main(int argc,char **argv) {
     if(!budget||budget>available.available_bytes||!host_budget||host_budget>host_limit) {
         fputs("Requested benchmark budget exceeds currently observed memory\n",stderr);result=2;goto done;
     }
+    /* Carry the resolved observed defaults into runtime creation too; the
+     * runtime validates nonzero budgets independently of this plan. */
+    o.memory_budget=budget;o.host_budget=host_budget;
     lie_cuda_qwen4exp_weights_options wo={LIE_CUDA_QWEN4EXP_WEIGHTS_ABI,sizeof(wo),budget,host_budget};
     lie_cuda_qwen4exp_weights_sizes wz;s=lie_cuda_qwen4exp_weights_plan(model,&wo,&wz,&e);
     if(s!=LIE_OK){diagnostic("weight plan",s,&e);result=2;goto done;}
@@ -287,12 +291,28 @@ int lie_antirez_q2_bench_main(int argc,char **argv) {
         account_bytes(&device_accounted,reduce_sizes.scratch_bytes);
     for(size_t i=0;i<sizeof(host_parts)/sizeof(host_parts[0]);++i)
         accounted=accounted&&account_bytes(&host_accounted,host_parts[i]);
-    if(!accounted||device_accounted>budget||host_accounted>host_budget) {
-        fputs("Complete known weight/state/graph/staging estimate exceeds the admitted memory budget\n",stderr);result=2;goto done;
+    uint64_t combined_accounted=0;
+    lie_qwen4exp_memory_admission admission={
+        .device_bytes=device_accounted,.host_bytes=host_accounted,
+        .device_budget_bytes=budget,.host_budget_bytes=host_budget,
+        .integrated=observation.integrated};
+    s=accounted?lie_qwen4exp_memory_admission_check(&admission,
+        &combined_accounted,&e):LIE_RESOURCE_LIMIT;
+    if(s!=LIE_OK) {
+        if(!accounted)fputs("Complete known model memory estimate overflows\n",stderr);
+        else diagnostic("complete shared-memory admission",s,&e);
+        result=2;goto done;
     }
-    fprintf(out,"{\"event\":\"plan\",\"schema\":\"synapse-lie.antirez-q2-bench.v1\",\"engine\":\"lie-owned-c17-cuda\",\"sampling\":\"greedy-gpu-argmax-bf16\",\"context\":%u,\"prompt_tokens\":%u,\"output_limit\":%u,\"chunk\":%u,\"kv_bits\":%u,\"weight_bytes\":%"PRIu64",\"state_device_bytes\":%"PRIu64",\"graph_device_bytes\":%"PRIu64",\"known_device_bytes\":%"PRIu64",\"workspace_headroom_bytes\":%"PRIu64",\"known_host_bytes\":%"PRIu64",\"ple_file_bytes\":%"PRIu64",\"device_budget_bytes\":%"PRIu64",\"host_budget_bytes\":%"PRIu64",\"mtp\":false,\"plan_only\":%s}\n",o.context,prompt_count,o.outputs,o.chunk,o.kv_bits,wz.resident_bytes,sz.device_bytes,gz.storage.device_bytes,device_accounted,budget-device_accounted,host_accounted,pz.table_file_bytes,budget,host_budget,o.plan_only?"true":"false");
+    uint64_t workspace_headroom=observation.integrated?
+        budget-combined_accounted:budget-device_accounted;
+    o.workspace_budget=workspace_headroom;
+    fprintf(out,"{\"event\":\"plan\",\"schema\":\"synapse-lie.antirez-q2-bench.v1\",\"engine\":\"lie-owned-c17-cuda\",\"sampling\":\"greedy-gpu-argmax-bf16\",\"context\":%u,\"prompt_tokens\":%u,\"output_limit\":%u,\"chunk\":%u,\"kv_bits\":%u,\"weight_bytes\":%"PRIu64",\"state_device_bytes\":%"PRIu64",\"graph_device_bytes\":%"PRIu64",\"known_device_bytes\":%"PRIu64",\"workspace_headroom_bytes\":%"PRIu64",\"known_host_bytes\":%"PRIu64",\"known_shared_bytes\":%"PRIu64",\"memory_integrated\":%s,\"ple_file_bytes\":%"PRIu64",\"device_budget_bytes\":%"PRIu64",\"host_budget_bytes\":%"PRIu64",\"mtp\":false,\"plan_only\":%s}\n",o.context,prompt_count,o.outputs,o.chunk,o.kv_bits,wz.resident_bytes,sz.device_bytes,gz.storage.device_bytes,device_accounted,workspace_headroom,host_accounted,observation.integrated?combined_accounted:UINT64_C(0),observation.integrated?"true":"false",pz.table_file_bytes,budget,host_budget,o.plan_only?"true":"false");
     if(fflush(out)){goto done;}
     if(o.plan_only){result=0;goto done;}
+    if(!o.workspace_budget) {
+        fputs("Known model allocations leave no CUDA workspace headroom\n",stderr);
+        result=2;goto done;
+    }
     s=lie_cuda_memory_create(&mo,&memory,&e);if(s==LIE_OK)s=lie_cuda_direct_reader_create(memory,reader_budget,&reader,&e);
     if(s==LIE_OK)s=lie_cuda_qwen4exp_weights_create(model,lie_cuda_direct_reader_reader(reader),memory,&wo,&weights,&e);
     if(s==LIE_OK)s=lie_cuda_qwen4exp_weights_load(weights,&e);

@@ -1051,6 +1051,14 @@ add_library(lie_qwen4exp_gguf STATIC src/models/qwen4exp_gguf.c)
 target_include_directories(lie_qwen4exp_gguf PUBLIC include)
 target_compile_features(lie_qwen4exp_gguf PUBLIC c_std_17)
 target_link_libraries(lie_qwen4exp_gguf PUBLIC lie_gguf lie_qwen_ngram)
+add_library(lie_qwen4exp_memory_admission STATIC src/qwen4exp_memory_admission.c)
+target_include_directories(lie_qwen4exp_memory_admission PUBLIC include)
+target_compile_features(lie_qwen4exp_memory_admission PUBLIC c_std_17)
+if(BUILD_TESTING)
+  add_executable(test-qwen4exp-memory-admission tests/test_qwen4exp_memory_admission.c)
+  target_link_libraries(test-qwen4exp-memory-admission PRIVATE lie_qwen4exp_memory_admission)
+  add_test(NAME qwen4exp-memory-admission-cpu COMMAND test-qwen4exp-memory-admission)
+endif()
 add_library(lie_row_gather STATIC src/row_gather.c src/row_read.c)
 target_include_directories(lie_row_gather PUBLIC include)
 target_link_libraries(lie_weights PUBLIC lie_row_gather Threads::Threads)
@@ -1926,7 +1934,7 @@ if(LIE_CUDA_KERNELS)
   add_executable(synapse-lie-bench tools/cuda-bench-qwen4exp-main.c tools/cuda-bench-qwen4exp.c)
   target_compile_features(synapse-lie-bench PRIVATE c_std_17)
   target_link_libraries(synapse-lie-bench PRIVATE
-    lie_qwen4exp_gguf lie_gguf lie_io lie_cuda_memory lie_cuda_direct_reader
+    lie_qwen4exp_gguf lie_qwen4exp_memory_admission lie_gguf lie_io lie_cuda_memory lie_cuda_direct_reader
     lie_cuda_memory_live lie_qwen4exp_ple_table lie_cuda_qwen4exp_weights
     lie_cuda_qwen4exp_embedding lie_cuda_qwen4exp_linear lie_cuda_qwen4exp_runtime
     lie_cuda_reduce lie_cuda_gdn)
