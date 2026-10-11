@@ -64,8 +64,8 @@ restores their original route positions. Single-row decode keeps the direct
 path. Host contracts cover route-map scratch and launch geometry. The CUDA
 candidate is included in the successfully compiled Spark runtime closure, but
 has not been numerically checked on Spark; a dedicated grouped-versus-direct
-Q2_K down-projection GPU test is now registered and awaits a reachable target.
-No speedup is claimed. The readout consumes original
+GPU test for IQ2_XXS gate/up and Q2_K down prefill is now registered and awaits
+a reachable target. No speedup is claimed. The readout consumes original
 source encodings; the grouped path retains all 11 BF16 down outputs and applies
 TensorFold's BF16 rounding boundaries for routed sum, shared sigmoid/product,
 branch, injection product and residual add before producing ordered PSS groups.

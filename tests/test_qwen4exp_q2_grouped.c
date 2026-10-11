@@ -19,6 +19,14 @@ enum {
     SHARED_EXPERT = EXPERTS,
     Q2_BLOCK_BYTES = 84
 };
+enum {
+    GATE_ROWS = 2,
+    GATE_OUTPUT_ROWS = 640,
+    GATE_PHYSICAL_K = 2560,
+    GATE_EXPERTS = 512,
+    GATE_SHARED_EXPERT = GATE_EXPERTS,
+    IQ2_BLOCK_BYTES = 66
+};
 
 typedef struct { void *data; size_t bytes; } allocation;
 
@@ -43,6 +51,13 @@ static void device_free(allocation *a) {
 
 static lie_cuda_span span(allocation a) {
     return (lie_cuda_span){a.data, a.bytes};
+}
+
+static uint16_t bf16_bits(float value) {
+    uint32_t bits;
+    memcpy(&bits,&value,sizeof(bits));
+    bits+=UINT32_C(0x7fff)+((bits>>16u)&1u);
+    return (uint16_t)(bits>>16u);
 }
 
 static int make_inputs(allocation *x, allocation *weights, allocation *ids,
@@ -186,6 +201,142 @@ done:
     return ok;
 }
 
+/* The production gate/up ABI has fixed Qwen geometry and a 512-expert source
+ * extent. Only ten experts are selected by this fixture; all other rows stay
+ * uninitialized and therefore also catch an unexpected route-map read. */
+static int run_gate_up_case(cudaStream_t stream) {
+    allocation x={0},gate_weights={0},up_weights={0},ids={0};
+    allocation direct={0},grouped={0},direct_status={0},grouped_status={0};
+    allocation members={0},items={0},counts={0};
+    uint16_t *host_x=NULL,*host_direct=NULL,*host_grouped=NULL;
+    int32_t *host_ids=NULL;
+    uint8_t *host_expert=NULL;
+    int ok=0;
+    const uint64_t expert_row_bytes=
+        (uint64_t)(GATE_PHYSICAL_K/256u)*IQ2_BLOCK_BYTES;
+    const size_t one_expert_bytes=(size_t)GATE_OUTPUT_ROWS*(size_t)expert_row_bytes;
+    const size_t all_weights_bytes=(size_t)GATE_EXPERTS*one_expert_bytes;
+    const size_t input_bytes=(size_t)GATE_ROWS*GATE_PHYSICAL_K*2u;
+    const size_t id_bytes=(size_t)GATE_ROWS*11u*sizeof(int32_t);
+    const size_t output_bytes=(size_t)GATE_ROWS*11u*GATE_OUTPUT_ROWS*2u;
+    host_x=malloc(input_bytes);host_ids=malloc(id_bytes);
+    host_expert=calloc(1u,one_expert_bytes);
+    if(!host_x||!host_ids||!host_expert)goto done;
+    for(size_t i=0;i<input_bytes/sizeof(*host_x);++i)host_x[i]=UINT16_C(0x3f80);
+    for(uint32_t row=0;row<GATE_ROWS;++row) {
+        for(uint32_t slot=0;slot<10u;++slot)
+            host_ids[(size_t)row*11u+slot]=(int32_t)slot;
+        host_ids[(size_t)row*11u+10u]=GATE_SHARED_EXPERT;
+    }
+    for(uint32_t row=0;row<GATE_OUTPUT_ROWS;++row)
+        for(uint32_t block_index=0;block_index<GATE_PHYSICAL_K/256u;++block_index) {
+            uint8_t *block=host_expert+(size_t)row*(size_t)expert_row_bytes+
+                (size_t)block_index*IQ2_BLOCK_BYTES;
+            block[0]=0x00;block[1]=0x3c; /* FP16 d = 1; code zero decodes to one */
+        }
+    if(!device_alloc(&x,input_bytes,host_x)||
+       !device_alloc(&ids,id_bytes,host_ids)||
+       !device_alloc(&gate_weights,all_weights_bytes,NULL)||
+       !device_alloc(&up_weights,all_weights_bytes,NULL)||
+       !device_alloc(&direct,output_bytes,NULL)||
+       !device_alloc(&grouped,output_bytes,NULL)||
+       !device_alloc(&direct_status,sizeof(uint32_t),NULL)||
+       !device_alloc(&grouped_status,sizeof(uint32_t),NULL))goto done;
+    for(uint32_t expert=0;expert<10u;++expert) {
+        uint8_t *gate_at=(uint8_t *)gate_weights.data+
+            (size_t)expert*one_expert_bytes;
+        uint8_t *up_at=(uint8_t *)up_weights.data+
+            (size_t)expert*one_expert_bytes;
+        if(!cuda_ok(cudaMemcpy(gate_at,host_expert,one_expert_bytes,
+                cudaMemcpyHostToDevice),"upload selected IQ2_XXS gate expert")||
+           !cuda_ok(cudaMemcpy(up_at,host_expert,one_expert_bytes,
+                cudaMemcpyHostToDevice),"upload selected IQ2_XXS up expert"))goto done;
+    }
+    free(host_x);host_x=NULL;free(host_expert);host_expert=NULL;
+
+    lie_cuda_expert_plan route={
+        .abi_version=LIE_CUDA_EXPERT_ABI,.struct_bytes=sizeof(route),
+        .rows=GATE_ROWS,.slots=11u,.experts=GATE_EXPERTS+1u,.prefill=1u,
+        .stream=stream,.picks=span(ids),.route_tile=16u
+    };
+    lie_cuda_expert_plan_sizes route_sizes;
+    lie_error error={0};
+    if(lie_cuda_expert_plan_layout(&route,&route_sizes,&error)!=LIE_OK) {
+        fprintf(stderr,"IQ2 route layout: %s\n",error.message);goto done;
+    }
+    if(!device_alloc(&members,(size_t)route_sizes.members_bytes,NULL)||
+       !device_alloc(&items,(size_t)route_sizes.items_bytes,NULL)||
+       !device_alloc(&counts,(size_t)route_sizes.counts_bytes,NULL))goto done;
+    route.members=span(members);route.items=span(items);route.counts=span(counts);
+    const lie_cuda_qwen4exp_tensor_view gate={
+        .encoded=span(gate_weights),.type=LIE_GGUF_IQ2_XXS,.rank=3,
+        .dimensions={GATE_PHYSICAL_K,GATE_OUTPUT_ROWS,GATE_EXPERTS}};
+    const lie_cuda_qwen4exp_tensor_view up={
+        .encoded=span(up_weights),.type=LIE_GGUF_IQ2_XXS,.rank=3,
+        .dimensions={GATE_PHYSICAL_K,GATE_OUTPUT_ROWS,GATE_EXPERTS}};
+    lie_cuda_qwen4exp_gate_up_args args={
+        .abi_version=LIE_CUDA_QWEN4EXP_GATE_UP_ABI,
+        .struct_bytes=sizeof(args),.rows=GATE_ROWS,
+        .output_rows=GATE_OUTPUT_ROWS,.physical_k=GATE_PHYSICAL_K,
+        .input_stride=GATE_PHYSICAL_K,.experts=GATE_EXPERTS,.top_k=11u,
+        .shared_expert_id=GATE_SHARED_EXPERT,.swiglu_limit=0.f,.stream=stream,
+        .x=span(x),.expert_ids=span(ids)
+    };
+    args.output=span(direct);args.status=span(direct_status);
+    if(!cuda_ok(cudaMemsetAsync(direct.data,0xff,direct.bytes,stream),
+                "initialize direct IQ2_XXS output"))goto done;
+    if(lie_cuda_qwen4exp_gate_up_enqueue_views(&gate,&up,&args,&error)!=LIE_OK) {
+        fprintf(stderr,"direct IQ2_XXS gate/up enqueue: %s\n",error.message);goto done;
+    }
+    if(lie_cuda_experts_route_enqueue(&route,&error)!=LIE_OK) {
+        fprintf(stderr,"IQ2 grouped route enqueue: %s\n",error.message);goto done;
+    }
+    args.output=span(grouped);args.status=span(grouped_status);
+    args.grouped_prefill=1u;args.route_plan=route;
+    if(!cuda_ok(cudaMemsetAsync(grouped.data,0xff,grouped.bytes,stream),
+                "initialize grouped IQ2_XXS output"))goto done;
+    if(lie_cuda_qwen4exp_gate_up_enqueue_views(&gate,&up,&args,&error)!=LIE_OK) {
+        fprintf(stderr,"grouped IQ2_XXS gate/up enqueue: %s\n",error.message);goto done;
+    }
+    if(!cuda_ok(cudaStreamSynchronize(stream),"synchronize grouped IQ2_XXS"))goto done;
+
+    host_direct=malloc(output_bytes);host_grouped=malloc(output_bytes);
+    uint32_t direct_fault=UINT32_MAX,grouped_fault=UINT32_MAX;
+    if(!host_direct||!host_grouped)goto done;
+    const int copied=cuda_ok(cudaMemcpy(host_direct,direct.data,output_bytes,
+            cudaMemcpyDeviceToHost),"copy direct IQ2_XXS output")&&
+        cuda_ok(cudaMemcpy(host_grouped,grouped.data,output_bytes,
+            cudaMemcpyDeviceToHost),"copy grouped IQ2_XXS output")&&
+        cuda_ok(cudaMemcpy(&direct_fault,direct_status.data,sizeof(direct_fault),
+            cudaMemcpyDeviceToHost),"copy direct IQ2_XXS status")&&
+        cuda_ok(cudaMemcpy(&grouped_fault,grouped_status.data,sizeof(grouped_fault),
+            cudaMemcpyDeviceToHost),"copy grouped IQ2_XXS status");
+    ok=copied&&direct_fault==0u&&grouped_fault==0u&&
+        memcmp(host_direct,host_grouped,output_bytes)==0;
+    if(ok) {
+        const uint16_t expert_expected=bf16_bits(6553600.f);
+        for(uint32_t row=0;row<GATE_ROWS&&ok;++row)
+            for(uint32_t slot=0;slot<11u&&ok;++slot) {
+                const uint16_t expected=slot==10u?0u:expert_expected;
+                for(uint32_t out_row=0;out_row<GATE_OUTPUT_ROWS;++out_row)
+                    if(host_grouped[((size_t)row*11u+slot)*GATE_OUTPUT_ROWS+out_row]!=expected) {
+                        fprintf(stderr,"IQ2_XXS output mismatch at row=%u slot=%u out=%u\n",
+                            row,slot,out_row);ok=0;break;
+                    }
+            }
+    }
+    if(!ok)fprintf(stderr,"grouped IQ2_XXS gate/up differs from direct/oracle output\n");
+done:
+    cudaStreamSynchronize(stream);
+    free(host_x);free(host_expert);free(host_ids);
+    free(host_direct);free(host_grouped);
+    device_free(&x);device_free(&gate_weights);device_free(&up_weights);device_free(&ids);
+    device_free(&direct);device_free(&grouped);
+    device_free(&direct_status);device_free(&grouped_status);
+    device_free(&members);device_free(&items);device_free(&counts);
+    return ok;
+}
+
 int main(void) {
     int devices=0;
     const cudaError_t query=cudaGetDeviceCount(&devices);
@@ -196,10 +347,11 @@ int main(void) {
     cudaStream_t stream=NULL;
     if (!cuda_ok(cudaStreamCreateWithFlags(&stream,cudaStreamNonBlocking),
                  "create stream")) return 1;
-    const int ok=run_case(stream);
+    const int q2_down=run_case(stream);
+    const int iq2_gate_up=q2_down&&run_gate_up_case(stream);
     const int sync_ok=cuda_ok(cudaStreamSynchronize(stream),"final synchronize");
     const int destroy_ok=cuda_ok(cudaStreamDestroy(stream),"destroy stream");
-    if (ok && sync_ok && destroy_ok)
-        puts("{\"scope\":\"synthetic-qwen-q2-k-down\",\"grouped_vs_direct_exact\":true,\"bf16_oracle\":true}");
-    return ok&&sync_ok&&destroy_ok?0:1;
+    if (iq2_gate_up && sync_ok && destroy_ok)
+        puts("{\"scope\":\"synthetic-qwen-q2-prefill-experts\",\"q2_k_down_grouped_vs_direct_exact\":true,\"iq2_xxs_gate_up_grouped_vs_direct_exact\":true,\"bf16_oracles\":true}");
+    return q2_down&&iq2_gate_up&&sync_ok&&destroy_ok?0:1;
 }

@@ -1943,9 +1943,9 @@ if(LIE_CUDA_KERNELS)
     target_compile_options(test-qwen4exp-q2-grouped PRIVATE -UNDEBUG)
     target_link_libraries(test-qwen4exp-q2-grouped PRIVATE
       lie_cuda_qwen4exp_q2_experts lie_cuda_experts CUDA::cudart)
-    add_test(NAME qwen4exp-q2-grouped-down-gpu COMMAND test-qwen4exp-q2-grouped)
-    set_tests_properties(qwen4exp-q2-grouped-down-gpu PROPERTIES
-      SKIP_RETURN_CODE 77 TIMEOUT 180)
+    add_test(NAME qwen4exp-q2-grouped-prefill-experts-gpu COMMAND test-qwen4exp-q2-grouped)
+    set_tests_properties(qwen4exp-q2-grouped-prefill-experts-gpu PROPERTIES
+      SKIP_RETURN_CODE 77 TIMEOUT 300)
     add_executable(test-cuda-forward-capture tools/cuda-bench.c tests/cuda_forward_capture.c)
     target_link_libraries(test-cuda-forward-capture PRIVATE lie_cuda_qwen_execution lie_qwen_mlx_config lie_cuda_memory_live lie_original_artifacts)
     target_link_options(test-cuda-forward-capture PRIVATE -Wl,--wrap=lie_sampler_bf16 -Wl,--wrap=lie_cuda_hc_guard_enqueue -Wl,--wrap=lie_cuda_embedding_enqueue -Wl,--wrap=lie_cuda_ple_enqueue -Wl,--wrap=lie_cuda_gdn_guard_enqueue -Wl,--wrap=lie_cuda_moe_pairs_guard_enqueue -Wl,--wrap=lie_cuda_hc_writeback_guard_enqueue)
