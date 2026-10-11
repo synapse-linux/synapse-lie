@@ -1,6 +1,11 @@
 /* SPDX-License-Identifier: MIT */
 /* TensorFold v0.6.1 qwen4_exp/model.py::DecoderLayer, recurrent attention arm. */
 #include "lie/cuda_qwen4exp_recurrent_layer.h"
+#include "cuda_qwen4exp_hc_branch_internal.h"
+#include "cuda_qwen4exp_ffn_internal.h"
+#include "cuda_qwen4exp_layer_internal.h"
+#include "cuda_qwen4exp_hc_readout_internal.h"
+#include "cuda_qwen4exp_hc_internal.h"
 #include <stdio.h>
 
 static lie_status invalid(lie_error *e,const char *message) {
@@ -33,6 +38,8 @@ lie_status lie_cuda_qwen4exp_recurrent_layer_validate(
     s=lie_cuda_qwen4exp_hc_branch_validate(&a->attention_writeback,
         &z.attention_writeback,e);if(s!=LIE_OK)return s;
     s=lie_cuda_qwen4exp_ffn_validate(&a->ffn,&z.ffn,e);if(s!=LIE_OK)return s;
+    s=lie_cuda_qwen4exp_hc_branch_norm_validate(&a->attention_writeback,
+        &a->ffn.readout,e);if(s!=LIE_OK)return s;
 
     const lie_cuda_qwen4exp_hc_readout_args *r=&a->attention_readout;
     const lie_cuda_qwen4exp_gdn_args *g=&a->recurrent;
@@ -80,17 +87,27 @@ lie_status lie_cuda_qwen4exp_recurrent_layer_validate(
     *out=z;return LIE_OK;
 }
 
-lie_status lie_cuda_qwen4exp_recurrent_layer_enqueue(
-    const lie_cuda_qwen4exp_recurrent_layer_args *a,lie_error *e) {
+lie_status lie_cuda_qwen4exp_recurrent_layer_continue_enqueue(
+    const lie_cuda_qwen4exp_recurrent_layer_args *a,uint32_t normalized,
+    const lie_cuda_qwen4exp_hc_readout_args *next,lie_error *e) {
     lie_cuda_qwen4exp_recurrent_layer_sizes sizes;
     lie_status s=lie_cuda_qwen4exp_recurrent_layer_validate(a,&sizes,e);
     if(s!=LIE_OK)return s;
     (void)sizes;
-    s=lie_cuda_qwen4exp_hc_readout_enqueue(&a->attention_readout,e);
+    if(next) {
+        s=lie_cuda_qwen4exp_hc_grouped_norm_validate(&a->ffn.grouped_writeback,next,e);
+        if(s!=LIE_OK)return s;
+    }
+    s=normalized?lie_cuda_qwen4exp_hc_readout_from_norm_enqueue(&a->attention_readout,e):
+        lie_cuda_qwen4exp_hc_readout_enqueue(&a->attention_readout,e);
     if(s!=LIE_OK)return s;
     s=lie_cuda_qwen4exp_gdn_enqueue(&a->recurrent,e);
     if(s!=LIE_OK)return s;
-    s=lie_cuda_qwen4exp_hc_branch_enqueue(&a->attention_writeback,e);
+    s=lie_cuda_qwen4exp_hc_branch_norm_enqueue(&a->attention_writeback,&a->ffn.readout,e);
     if(s!=LIE_OK)return s;
-    return lie_cuda_qwen4exp_ffn_enqueue(&a->ffn,e);
+    return lie_cuda_qwen4exp_ffn_continue_enqueue(&a->ffn,1u,next,e);
+}
+lie_status lie_cuda_qwen4exp_recurrent_layer_enqueue(
+    const lie_cuda_qwen4exp_recurrent_layer_args *a,lie_error *e) {
+    return lie_cuda_qwen4exp_recurrent_layer_continue_enqueue(a,0u,NULL,e);
 }

@@ -21,7 +21,7 @@ static lie_cuda_qwen4exp_hc_readout_args base(void) {
         .up=view(LIE_GGUF_Q8_0,320,10240,0x400000,3481600),
         .h=s(0x800000,20480),.pss=s(0x810000,160),
         .normed=s(0x820000,20480),.down_logits=s(0x830000,1280),
-        .activations=s(0x840000,640),
+        .activations=s(0x840000,640),.up_output=s(0x850000,20480),
         .mixed=s(0x860000,5120)};
     return a;
 }
@@ -31,7 +31,21 @@ int main(void) {
     assert(lie_cuda_qwen4exp_hc_readout_fused_eligible(&a));
     assert(lie_cuda_qwen4exp_hc_readout_validate(&a,&sizes,&error)==LIE_OK);
     assert(!sizes.inject_weight_bytes&&!sizes.inject_logits_bytes&&!sizes.injection_bytes&&
-           !sizes.up_output_bytes);
+           sizes.up_output_bytes==20480);
+    assert(lie_cuda_qwen4exp_hc_readout_q8_upmix_eligible(&a));
+    assert(lie_cuda_qwen4exp_hc_readout_upmix_eligible(&a));
+    a.up_output=(lie_cuda_span){0};
+    assert(lie_cuda_qwen4exp_hc_readout_validate(&a,&sizes,&error)==LIE_OK);
+    assert(sizes.up_output_bytes==0u);
+    a.up_output=s(0x850000,20479);
+    assert(lie_cuda_qwen4exp_hc_readout_validate(&a,&sizes,&error)==LIE_INVALID);
+    a.up_output=s(0x850000,0);
+    assert(lie_cuda_qwen4exp_hc_readout_validate(&a,&sizes,&error)==LIE_INVALID);
+    a.up_output=s(0,20480);
+    assert(lie_cuda_qwen4exp_hc_readout_validate(&a,&sizes,&error)==LIE_INVALID);
+    a.up_output=a.normed;
+    assert(lie_cuda_qwen4exp_hc_readout_validate(&a,&sizes,&error)==LIE_INVALID);
+    a.up_output=s(0x850000,20480);
     a.norm.rank=1;a.norm.dimensions[0]=10240;a.norm.dimensions[1]=0;
     assert(lie_cuda_qwen4exp_hc_readout_validate(&a,&sizes,&error)==LIE_OK);
     assert(sizes.norm_weight_bytes==20480);
@@ -57,7 +71,27 @@ int main(void) {
     assert(lie_cuda_qwen4exp_hc_readout_validate(&a,&sizes,&error)==LIE_INVALID);
     a=base();a.up.type=LIE_GGUF_F16;
     assert(!lie_cuda_qwen4exp_hc_readout_fused_eligible(&a));
+    assert(!lie_cuda_qwen4exp_hc_readout_q8_upmix_eligible(&a));
+    assert(lie_cuda_qwen4exp_hc_readout_upmix_eligible(&a));
+    a.up.encoded.data=(void *)(uintptr_t)0x10000000;
+    a.up.encoded.bytes=320u*10240u*2u;
+    assert(lie_cuda_qwen4exp_hc_readout_validate(&a,&sizes,&error)==LIE_OK);
+    assert(sizes.up_output_bytes==20480u);
+    a.up_output=(lie_cuda_span){0};
+    assert(lie_cuda_qwen4exp_hc_readout_validate(&a,&sizes,&error)==LIE_OK);
+    assert(sizes.up_output_bytes==0u);
+    a.up.type=LIE_GGUF_BF16;
+    assert(!lie_cuda_qwen4exp_hc_readout_upmix_eligible(&a));
+    assert(lie_cuda_qwen4exp_hc_readout_validate(&a,&sizes,&error)==LIE_INVALID);
+    a.up_output=s(0x850000,20480u);
+    assert(lie_cuda_qwen4exp_hc_readout_validate(&a,&sizes,&error)==LIE_OK);
     a=base();a.rows=17;
     assert(!lie_cuda_qwen4exp_hc_readout_fused_eligible(&a));
+    assert(lie_cuda_qwen4exp_hc_readout_q8_upmix_eligible(&a));
+    a.up_output=(lie_cuda_span){0};
+    assert(lie_cuda_qwen4exp_hc_readout_plan(&a,&sizes,&error)==LIE_OK);
+    assert(sizes.up_output_bytes==0u);
+    a.abi_version=4u;
+    assert(lie_cuda_qwen4exp_hc_readout_plan(&a,&sizes,&error)==LIE_INVALID);
     return 0;
 }

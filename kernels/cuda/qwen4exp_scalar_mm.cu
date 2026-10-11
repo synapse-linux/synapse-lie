@@ -1,15 +1,39 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: MIT AND Apache-2.0
 // Direct F16/F32 auxiliary projection over original GGUF weight bytes.
+// Wide tile, three-stage prefetch and ordered split-K reduction adapted from
+// feature/dgx-spark::qwen_bf16_mm.cu (89eb38d9), originally TensorFold v0.6.1
+// qwen4_exp/cuda/bf16.py. Copyright (c) 2026 TensorFold contributors;
+// see third_party/tensorfold-v061-path/LICENSE. Source encodings stay intact.
 #include "lie/cuda_qwen4exp_scalar_mm.h"
 #include "lie/gguf.h"
+#include "spark_decode_tile.cuh"
+#include "spark_cluster.cuh"
+#include "spark_prefill.cuh"
 #include <cuda_bf16.h>
 #include <cuda_fp16.h>
 #include <cuda_runtime.h>
+#include <mma.h>
 #include <cstdio>
 #include <cstdint>
 #include <type_traits>
 
 namespace {
+namespace wmma = nvcuda::wmma;
+constexpr int BK = 64, BN = 64, WARPS = 4, THREADS = WARPS * 32;
+
+// The wide F32 source tile and its third BF16 component need more shared
+// memory than BF16/F16. Two slots retain asynchronous prefetch within GB10's
+// per-CTA budget; three slots would force every BM128 launch to synchronous
+// fallback. Short F32 tiles and F16 keep the original three-slot schedule.
+template<class Weight, int BM>
+constexpr int native_stages = std::is_same_v<Weight, float> && BM == 128 ? 2 : 3;
+
+template<class Weight>
+__device__ __forceinline__ float weight_float(Weight value) {
+    if constexpr (std::is_same_v<Weight, float>) return value;
+    else return __half2float(value);
+}
+
 template<class Weight, bool OUTPUT_F32>
 __global__ void scalar_mm(const __nv_bfloat16 *__restrict__ x,
                           const Weight *__restrict__ weights,
@@ -53,21 +77,368 @@ __global__ void scalar_mm(const __nv_bfloat16 *__restrict__ x,
         }
     }
 }
+
+__device__ __forceinline__ void async_copy_16(
+    void *destination, const void *source, int bytes) {
+    const unsigned address = (unsigned)__cvta_generic_to_shared(destination);
+    asm volatile("cp.async.ca.shared.global [%0], [%1], 16, %2;" ::
+        "r"(address), "l"(source), "r"(bytes) : "memory");
+}
+
+template<class Weight, int BM,bool REGISTER=true>
+__device__ __forceinline__ void queue_tile(
+    const __nv_bfloat16 *x, const Weight *weights,
+    __nv_bfloat16 *sx, Weight *sw, uint32_t m, uint32_t n,
+    uint32_t k, uint32_t stride, uint32_t k0, int stage) {
+    const int tid = threadIdx.x;
+    const uint2 origin=lie_spark_decode::dense_origin<BM,BN>(m,n,k);
+    __nv_bfloat16 *xt = sx + (size_t)stage * BM * BK;
+    Weight *wt = sw + (size_t)stage * BN * BK;
+    for (int at = tid; at < BM * BK / 8; at += THREADS) {
+        const uint32_t row = origin.x + (uint32_t)(at / (BK / 8));
+        const uint32_t col = k0 + (uint32_t)(at % (BK / 8)) * 8u;
+        const __nv_bfloat16 *source = row < m ? x + (size_t)row * stride + col : x;
+        async_copy_16(xt+lie_spark_decode::activation_at<REGISTER>(at/(BK/8),(at%(BK/8))*8),
+            source,row<m?16:0);
+    }
+    constexpr int VECTOR = 16 / sizeof(Weight);
+    for (int at = tid; at < BN * BK / VECTOR; at += THREADS) {
+        const uint32_t row = origin.y + (uint32_t)(at / (BK / VECTOR));
+        const uint32_t col = k0 + (uint32_t)(at % (BK / VECTOR)) * VECTOR;
+        const Weight *source = row < n ? weights + (size_t)row * k + col : weights;
+        async_copy_16(wt + (size_t)at * VECTOR, source, row < n ? 16 : 0);
+    }
+    asm volatile("cp.async.commit_group;" ::: "memory");
+}
+
+__device__ __forceinline__ void wait_tile(int queued) {
+    if (queued >= 3) asm volatile("cp.async.wait_group 2;" ::: "memory");
+    else if (queued == 2) asm volatile("cp.async.wait_group 1;" ::: "memory");
+    else asm volatile("cp.async.wait_group 0;" ::: "memory");
+}
+
+template<bool SPLIT, bool F32>
+__device__ __forceinline__ void store_result(
+    float value, size_t index, size_t elements, void *output, float *partials) {
+    if constexpr (SPLIT) partials[(size_t)blockIdx.z * elements + index] = value;
+    else if constexpr (F32) static_cast<float *>(output)[index] = value;
+    else static_cast<__nv_bfloat16 *>(output)[index] = __float2bfloat16_rn(value);
+}
+
+template<class Weight, int BM, bool SPLIT, bool F32, bool PIPELINED,bool REGISTER=true,bool CLUSTER=false>
+__global__ void native_tensorcore(
+    const __nv_bfloat16 *__restrict__ x, const Weight *__restrict__ weights,
+    void *__restrict__ output, float *__restrict__ partials,
+    uint32_t m, uint32_t n, uint32_t k, uint32_t stride, uint32_t split_k) {
+    constexpr int STAGES = native_stages<Weight, BM>;
+    constexpr int PLANES = std::is_same_v<Weight, float> ? 3 : 2;
+    constexpr int DEPTH = PIPELINED ? STAGES : 1;
+    constexpr int N_TILES = BN / 16, TILES_PER_WARP = (BM / 16) * N_TILES / WARPS;
+    const int tid = threadIdx.x, warp = tid / 32, lane = tid % 32;
+    const uint2 origin=lie_spark_decode::dense_origin<BM,BN>(m,n,k);
+    const uint32_t m0=origin.x,n0=origin.y;
+    const uint32_t blocks_per_slice = k / (split_k * BK);
+    const uint32_t first_k = blockIdx.z * blocks_per_slice * BK;
+    const size_t elements = (size_t)m * n;
+    extern __shared__ __align__(32) unsigned char shared_bytes[];
+    __nv_bfloat16 *sx = reinterpret_cast<__nv_bfloat16 *>(shared_bytes);
+    Weight *sw = reinterpret_cast<Weight *>(sx + DEPTH * BM * BK);
+    __nv_bfloat16 *whi = REGISTER ? nullptr : reinterpret_cast<__nv_bfloat16 *>(sw + DEPTH * BN * BK);
+    __nv_bfloat16 *wlo = REGISTER ? nullptr : whi + BN * BK;
+    __nv_bfloat16 *wlo2 = !REGISTER && PLANES == 3 ? wlo + BN * BK : nullptr;
+    __shared__ __align__(32) float staged[WARPS * 16 * 16];
+    __shared__ unsigned scalar_fallback;
+    if (!tid) scalar_fallback = 0u;
+    __syncthreads();
+    lie_spark_decode::tile16<REGISTER> acc[TILES_PER_WARP];
+    for (int t = 0; t < TILES_PER_WARP; ++t) acc[t].clear();
+    int next = 0, queued = 0;
+    if constexpr (PIPELINED) {
+        while (next < (int)blocks_per_slice && queued < STAGES) {
+            queue_tile<Weight, BM,REGISTER>(x, weights, sx, sw, m, n, k, stride,
+                first_k + (uint32_t)next * BK, next % STAGES);
+            ++next; ++queued;
+        }
+    }
+    for (uint32_t block = 0; block < blocks_per_slice; ++block) {
+        const __nv_bfloat16 *xt;
+        const Weight *wt;
+        if constexpr (PIPELINED) {
+            wait_tile(queued);
+            __syncthreads();
+            xt = sx + (size_t)(block % STAGES) * BM * BK;
+            wt = sw + (size_t)(block % STAGES) * BN * BK;
+        } else {
+            const uint32_t k0 = first_k + block * BK;
+            for (int at = tid; at < BM * BK; at += THREADS) {
+                const uint32_t row = m0 + (uint32_t)(at / BK);
+                sx[lie_spark_decode::activation_at<REGISTER>(at/BK,at%BK)] =
+                    row < m ? x[(size_t)row * stride + k0 + (uint32_t)(at % BK)] :
+                                   __float2bfloat16_rn(0.f);
+            }
+            for (int at = tid; at < BN * BK; at += THREADS) {
+                const uint32_t row = n0 + (uint32_t)(at / BK);
+                if (row < n) sw[at] = weights[(size_t)row * k + k0 + (uint32_t)(at % BK)];
+                else if constexpr (std::is_same_v<Weight, float>) sw[at] = 0.f;
+                else sw[at] = __float2half_rn(0.f);
+            }
+            __syncthreads();
+            xt = sx; wt = sw;
+        }
+        if constexpr(!REGISTER)for (int at = tid; at < BN * BK; at += THREADS) {
+            const float value = weight_float(wt[at]);
+            __nv_bfloat16 hi = __float2bfloat16_rn(value);
+            const uint32_t bits = __float_as_uint(value);
+            const bool finite = (bits & 0x7f800000u) != 0x7f800000u;
+            /* Finite F32 near FLT_MAX may round to BF16 infinity. Clamp the
+             * high component, retaining the remainder in the lower planes. */
+            if (finite && (__bfloat16_as_ushort(hi) & 0x7fffu) == 0x7f80u)
+                hi = __ushort_as_bfloat16((unsigned short)((bits >> 16u & 0x8000u) | 0x7f7fu));
+            const float r1 = value - __bfloat162float(hi);
+            const __nv_bfloat16 lo = __float2bfloat16_rn(r1);
+            float residual = r1 - __bfloat162float(lo);
+            whi[at] = hi; wlo[at] = lo;
+            if constexpr (PLANES == 3) {
+                const __nv_bfloat16 lo2 = __float2bfloat16_rn(residual);
+                wlo2[at] = lo2;
+                residual -= __bfloat162float(lo2);
+            }
+            /* BF16 cannot represent the smallest F32 subnormals. A tile with
+             * such a value, or nonfinite data, recomputes from source below. */
+            if (!finite || residual != 0.f) atomicOr(&scalar_fallback, 1u);
+        }
+        __syncthreads();
+        for(int kb=0;kb<BK;kb+=16) {
+            if constexpr(REGISTER) {
+                auto source=[&](int nr,int kc) {return weight_float(wt[(warp*16+nr)*BK+kc]);};
+                const auto fragment=lie_spark_decode::tile16<true>::decode_source<PLANES,true>(source,kb,&scalar_fallback);
+                #pragma unroll
+                for(int t=0;t<TILES_PER_WARP;++t) {
+                    uint32_t a[4];lie_spark_decode::tile16<true>::load_activation_swizzled(a,xt+t*16*BK,kb);
+                    acc[t].multiply_fragment(a,fragment);
+                }
+            } else {
+                for(int t=0;t<TILES_PER_WARP;++t) {
+                    const int tile=warp+WARPS*t,mi=tile/N_TILES,ni=tile%N_TILES;
+                    wmma::fragment<wmma::matrix_a, 16, 16, 16, __nv_bfloat16, wmma::row_major> a;
+                    wmma::fragment<wmma::matrix_b, 16, 16, 16, __nv_bfloat16, wmma::col_major> b0, b1;
+                    wmma::load_matrix_sync(a, xt + mi * 16 * BK + kb, BK);
+                    wmma::load_matrix_sync(b0, whi + ni * 16 * BK + kb, BK);
+                    wmma::load_matrix_sync(b1, wlo + ni * 16 * BK + kb, BK);
+                    wmma::mma_sync(acc[t].acc, a, b0, acc[t].acc);
+                    wmma::mma_sync(acc[t].acc, a, b1, acc[t].acc);
+                    if constexpr (PLANES == 3) {
+                        wmma::fragment<wmma::matrix_b, 16, 16, 16, __nv_bfloat16, wmma::col_major> b2;
+                        wmma::load_matrix_sync(b2, wlo2 + ni * 16 * BK + kb, BK);
+                        wmma::mma_sync(acc[t].acc, a, b2, acc[t].acc);
+                    }
+                }
+            }
+        }
+        __syncthreads();
+        if constexpr (PIPELINED) {
+            --queued;
+            if (next < (int)blocks_per_slice) {
+                queue_tile<Weight, BM,REGISTER>(x, weights, sx, sw, m, n, k, stride,
+                    first_k + (uint32_t)next * BK, next % STAGES);
+                ++next; ++queued;
+            }
+        }
+    }
+    if (scalar_fallback) {
+        for (int at = warp; at < BM * BN; at += WARPS) {
+            const uint32_t row = m0 + (uint32_t)(at / BN), col = n0 + (uint32_t)(at % BN);
+            float value = 0.f;
+            if (row < m && col < n) {
+                for (uint32_t i = first_k + (uint32_t)lane;
+                     i < first_k + blocks_per_slice * BK; i += 32u)
+                    value = fmaf(__bfloat162float(x[(size_t)row * stride + i]),
+                        weight_float(weights[(size_t)col * k + i]), value);
+            }
+            for (int offset = 16; offset; offset >>= 1)
+                value += __shfl_down_sync(0xffffffffu, value, offset);
+            if(!lane&&row<m&&col<n) {
+                if constexpr(CLUSTER)reinterpret_cast<float*>(shared_bytes)[at]=value;
+                else store_result<SPLIT,F32>(value,(size_t)row*n+col,elements,output,partials);
+            }
+        }
+        if constexpr(!CLUSTER)return;
+    }
+    if constexpr(CLUSTER) {
+        static_assert(BM==16&&SPLIT&&REGISTER,"Cluster decode tile");
+        // All asynchronous source reads are drained before their shared slots
+        // become partials. An exceptional slice cannot leave before its peers.
+        qmm_frag::wait<0>();__syncthreads();
+        float *mine=reinterpret_cast<float*>(shared_bytes);
+        if(!scalar_fallback)acc[0].store(mine+warp*16,BN);
+        lie_spark_cluster::finish_ordered<BM,BN,F32>(mine,output,m,n,m0,n0,split_k);
+        return;
+    }
+    for (int t = 0; t < TILES_PER_WARP; ++t) {
+        const int tile = warp + WARPS * t, mi = tile / N_TILES, ni = tile % N_TILES;
+        float *slot = staged + warp * 16 * 16;
+        acc[t].store(slot);
+        __syncwarp();
+        for (int at = lane; at < 16 * 16; at += 32) {
+            const uint32_t row = m0 + (uint32_t)(mi * 16 + at / 16);
+            const uint32_t col = n0 + (uint32_t)(ni * 16 + at % 16);
+            if (row < m && col < n)
+                store_result<SPLIT, F32>(slot[at], (size_t)row * n + col, elements, output, partials);
+        }
+        __syncwarp();
+    }
+}
+
+template<bool F32>
+__global__ void reduce_partials(const float *__restrict__ partials,
+    void *__restrict__ output, size_t elements, uint32_t split_k) {
+    for (uint32_t lane = threadIdx.x; lane < 1024u; lane += THREADS) {
+        const size_t at = (size_t)blockIdx.x * 1024u + lane;
+        if (at >= elements) continue;
+        float value = partials[at];
+        for (uint32_t slice = 1u; slice < split_k; ++slice)
+            value += partials[(size_t)slice * elements + at];
+        if constexpr (F32) static_cast<float *>(output)[at] = value;
+        else static_cast<__nv_bfloat16 *>(output)[at] = __float2bfloat16_rn(value);
+    }
+}
+
 static lie_status cuda_result(cudaError_t result, lie_error *e) {
     if (result == cudaSuccess) return LIE_OK;
     if (e) std::snprintf(e->message, sizeof(e->message),
                          "Qwen4Exp scalar matmul enqueue failed: %s", cudaGetErrorString(result));
     return LIE_BACKEND_FAILED;
 }
+
+template<class Weight, int BM, bool SPLIT, bool F32, bool PIPELINED>
+static lie_status launch_tensorcore(const lie_cuda_qwen4exp_scalar_mm_args *a,
+    const lie_cuda_qwen4exp_scalar_mm_sizes *sizes, lie_error *e,
+    bool allow_cluster,bool *clustered) {
+    constexpr int STAGES = native_stages<Weight, BM>;
+    constexpr int depth = PIPELINED ? STAGES : 1;
+    constexpr size_t shared = (size_t)depth * BM * BK * sizeof(__nv_bfloat16) +
+        (size_t)depth * BN * BK * sizeof(Weight);
+    if constexpr(BM==16&&SPLIT)if(allow_cluster&&sizes->split_k<=8u) {
+        auto kernel=native_tensorcore<Weight,BM,SPLIT,F32,PIPELINED,true,true>;
+        const dim3 grid(sizes->grid_n,(a->m+BM-1u)/BM,sizes->split_k);
+        cudaLaunchConfig_t config;cudaLaunchAttribute attribute;bool eligible=false;
+        cudaError_t status=lie_spark_cluster::prepare(kernel,grid,dim3(THREADS),shared,
+            static_cast<cudaStream_t>(a->stream),sizes->split_k,config,attribute,eligible);
+        if(status!=cudaSuccess)return cuda_result(status,e);
+        if(eligible) {
+            status=cudaLaunchKernelEx(&config,kernel,
+                static_cast<const __nv_bfloat16*>(a->x.data),static_cast<const Weight*>(a->weights.data),
+                a->output.data,static_cast<float*>(nullptr),a->m,a->n,a->k,a->input_stride,sizes->split_k);
+            *clustered=status==cudaSuccess;
+            return cuda_result(status,e);
+        }
+    }
+    if constexpr (shared + WARPS * 16 * 16 * sizeof(float) + 16u > 48u * 1024u) {
+        static thread_local bool configured = false;
+        if (!configured) {
+            cudaError_t status = cudaFuncSetAttribute(
+                native_tensorcore<Weight, BM, SPLIT, F32, PIPELINED>,
+                cudaFuncAttributeMaxDynamicSharedMemorySize, (int)shared);
+            if (status != cudaSuccess) {
+                (void)cudaGetLastError();
+                if constexpr (PIPELINED)
+                    return launch_tensorcore<Weight, BM, SPLIT, F32, false>(a, sizes, e,allow_cluster,clustered);
+                else if constexpr (BM > 16)
+                    return launch_tensorcore<Weight, 16, SPLIT, F32, false>(a, sizes, e,allow_cluster,clustered);
+                else return cuda_result(status, e);
+            }
+            configured = true;
+        }
+    }
+    const dim3 grid(sizes->grid_n, (a->m + BM - 1u) / BM, sizes->split_k);
+    native_tensorcore<Weight, BM, SPLIT, F32, PIPELINED><<<grid, THREADS, shared,
+        static_cast<cudaStream_t>(a->stream)>>>(
+        static_cast<const __nv_bfloat16 *>(a->x.data), static_cast<const Weight *>(a->weights.data),
+        a->output.data, static_cast<float *>(a->partials.data),
+        a->m, a->n, a->k, a->input_stride, sizes->split_k);
+    return cuda_result(cudaGetLastError(), e);
 }
 
-extern "C" lie_status lie_cuda_qwen4exp_scalar_mm_enqueue(
-    const lie_cuda_qwen4exp_scalar_mm_args *a, lie_error *e) {
+template<class Weight, int BM>
+static lie_status dispatch_tensorcore(const lie_cuda_qwen4exp_scalar_mm_args *a,
+    const lie_cuda_qwen4exp_scalar_mm_sizes *sizes, lie_error *e,
+    bool allow_cluster,bool *clustered) {
+    const bool pipeline = a->input_stride % 8u == 0u &&
+        (uintptr_t)a->x.data % 16u == 0u && (uintptr_t)a->weights.data % 16u == 0u;
+    if (sizes->split_k > 1u) {
+        if(a->output_f32)
+            return pipeline ? launch_tensorcore<Weight, BM, true, true, true>(a, sizes, e,allow_cluster,clustered) :
+                              launch_tensorcore<Weight, BM, true, true, false>(a, sizes, e,allow_cluster,clustered);
+        return pipeline ? launch_tensorcore<Weight, BM, true, false, true>(a, sizes, e,allow_cluster,clustered) :
+                          launch_tensorcore<Weight, BM, true, false, false>(a, sizes, e,allow_cluster,clustered);
+    }
+    if (a->output_f32)
+        return pipeline ? launch_tensorcore<Weight, BM, false, true, true>(a, sizes, e,allow_cluster,clustered) :
+                          launch_tensorcore<Weight, BM, false, true, false>(a, sizes, e,allow_cluster,clustered);
+    return pipeline ? launch_tensorcore<Weight, BM, false, false, true>(a, sizes, e,allow_cluster,clustered) :
+                      launch_tensorcore<Weight, BM, false, false, false>(a, sizes, e,allow_cluster,clustered);
+}
+}
+
+template<class Weight,bool F32>
+static lie_status wide_prefill(const lie_cuda_qwen4exp_scalar_mm_args *a,
+    const lie_cuda_qwen4exp_scalar_mm_sizes &sizes,lie_error *e,unsigned tile=0) {
+    const bool pipeline=a->input_stride%8u==0u&&(uintptr_t)a->x.data%16u==0u&&
+        (uintptr_t)a->weights.data%16u==0u;
+    cudaError_t code=lie_spark_prefill::dispatch<lie_spark_prefill::native_source<Weight>,F32,false>(
+        tile,a->x.data,a->weights.data,a->output.data,
+        sizes.split_k>1u?static_cast<float*>(a->partials.data):nullptr,
+        a->m,a->n,a->k,a->input_stride,sizes.split_k,nullptr,
+        static_cast<cudaStream_t>(a->stream),pipeline);
+    if(code!=cudaSuccess)return cuda_result(code,e);
+    if(sizes.split_k>1u) {
+        const size_t elements=(size_t)a->m*a->n;
+        reduce_partials<F32><<<dim3((unsigned)((elements+1023u)/1024u)),THREADS,0,
+            static_cast<cudaStream_t>(a->stream)>>>(static_cast<const float*>(a->partials.data),
+            a->output.data,elements,sizes.split_k);
+        code=cudaGetLastError();
+    }
+    return cuda_result(code,e);
+}
+
+static lie_status wide_prefill_dispatch(const lie_cuda_qwen4exp_scalar_mm_args *a,
+    const lie_cuda_qwen4exp_scalar_mm_sizes &sizes,lie_error *e,unsigned tile=0) {
+    if(a->weight_type==LIE_GGUF_F32)return a->output_f32?wide_prefill<float,true>(a,sizes,e,tile):
+        wide_prefill<float,false>(a,sizes,e,tile);
+    return a->output_f32?wide_prefill<__half,true>(a,sizes,e,tile):
+        wide_prefill<__half,false>(a,sizes,e,tile);
+}
+
+static lie_status enqueue_impl(
+    const lie_cuda_qwen4exp_scalar_mm_args *a,lie_error *e,bool allow_cluster,bool allow_prefill=true) {
     lie_cuda_qwen4exp_scalar_mm_sizes sizes;
     lie_status st = lie_cuda_qwen4exp_scalar_mm_validate(a, &sizes, e);
     if (st != LIE_OK) return st;
-    const dim3 grid(sizes.grid_n, sizes.grid_m);
+    if(lie_spark_prefill_eligible(a->m,a->n,a->k)) {
+        if(allow_prefill)return wide_prefill_dispatch(a,sizes,e);
+        sizes.block_n=64u;sizes.grid_n=(a->n+63u)/64u;
+    }
     cudaStream_t stream = static_cast<cudaStream_t>(a->stream);
+    if (sizes.block_n == BN) {
+        bool clustered=false;
+        if (a->weight_type == LIE_GGUF_F32)
+            st = sizes.block_m == 128u ? dispatch_tensorcore<float, 128>(a, &sizes, e,allow_cluster,&clustered) :
+                                        dispatch_tensorcore<float, 16>(a, &sizes, e,allow_cluster,&clustered);
+        else
+            st = sizes.block_m == 128u ? dispatch_tensorcore<__half, 128>(a, &sizes, e,allow_cluster,&clustered) :
+                                        dispatch_tensorcore<__half, 16>(a, &sizes, e,allow_cluster,&clustered);
+        if (st != LIE_OK || sizes.split_k == 1u || clustered) return st;
+        const size_t elements = (size_t)a->m * a->n;
+        const uint32_t blocks = (uint32_t)((elements + 1023u) / 1024u);
+        if (a->output_f32)
+            reduce_partials<true><<<blocks, THREADS, 0, stream>>>(
+                static_cast<const float *>(a->partials.data), a->output.data, elements, sizes.split_k);
+        else
+            reduce_partials<false><<<blocks, THREADS, 0, stream>>>(
+                static_cast<const float *>(a->partials.data), a->output.data, elements, sizes.split_k);
+        return cuda_result(cudaGetLastError(), e);
+    }
+    const dim3 grid(sizes.grid_n, sizes.grid_m);
     if (a->weight_type == LIE_GGUF_F32) {
         if (a->output_f32)
             scalar_mm<float, true><<<grid, 128, 0, stream>>>(static_cast<const __nv_bfloat16 *>(a->x.data),
@@ -85,3 +456,25 @@ extern "C" lie_status lie_cuda_qwen4exp_scalar_mm_enqueue(
     }
     return cuda_result(cudaGetLastError(), e);
 }
+
+extern "C" lie_status lie_cuda_qwen4exp_scalar_mm_enqueue(
+    const lie_cuda_qwen4exp_scalar_mm_args *a,lie_error *e) {
+    return enqueue_impl(a,e,true);
+}
+#ifdef LIE_CUDA_NUMERIC_TESTS
+extern "C" lie_status lie_test_native_mm_legacy_prefill_enqueue(
+    const lie_cuda_qwen4exp_scalar_mm_args *a,lie_error *e) {
+    return enqueue_impl(a,e,true,false);
+}
+extern "C" lie_status lie_test_native_mm_prefill_tile_enqueue(
+    const lie_cuda_qwen4exp_scalar_mm_args *a,unsigned tile,lie_error *e) {
+    lie_cuda_qwen4exp_scalar_mm_sizes sizes;
+    if(!a||tile>=LIE_SPARK_PREFILL_SHAPES||a->k%64u)return LIE_INVALID;
+    lie_status st=lie_cuda_qwen4exp_scalar_mm_validate(a,&sizes,e);
+    return st==LIE_OK?wide_prefill_dispatch(a,sizes,e,tile):st;
+}
+extern "C" lie_status lie_test_native_mm_buffered_enqueue(
+    const lie_cuda_qwen4exp_scalar_mm_args *a,lie_error *e) {
+    return enqueue_impl(a,e,false);
+}
+#endif

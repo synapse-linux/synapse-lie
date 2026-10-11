@@ -10,3 +10,10 @@ lie_status lie_cuda_qwen4exp_hc_grouped_enqueue(
     (void)sizes;
     return lie_cuda_qwen4exp_hc_grouped_kernel(a, e);
 }
+
+lie_status lie_cuda_qwen4exp_hc_grouped_norm_enqueue(
+    const lie_cuda_qwen4exp_hc_grouped_args *a,
+    const lie_cuda_qwen4exp_hc_readout_args *r,lie_error *e) {
+    lie_status s=lie_cuda_qwen4exp_hc_grouped_norm_validate(a,r,e);
+    return s==LIE_OK?lie_cuda_qwen4exp_hc_grouped_norm_kernel(a,r,e):s;
+}

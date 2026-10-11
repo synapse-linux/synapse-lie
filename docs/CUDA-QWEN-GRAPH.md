@@ -1,5 +1,116 @@
 # C17 staged Qwen text graph
 
+October12 [current wider-prefill audit](../evidence/qwen38-antirez-dgxspark/qwen38-wide-prefill-model-20261012-r1/dispatch-audit.json)
+verifies940 dense128x128 and192 grouped64x128 calls, both with eight warps,
+register reuse/swizzle/raw prefetch and zero reported local-memory spill.
+The dense source-default tile0 and expert Pre64x128 geometry are selected;
+all12 optional dense shapes pass192 exact GPU comparisons. Native K32 source
+stages retain asynchronous prefetch, original N64 split policy and exceptional
+fallback boundaries. Grouped results now store directly from registers.
+Their total CUDA blocks fall by 49.94% versus N64 (F16 N320 tails:40%);
+54,464 kernel calls,42,900 graph-node
+calls,52 replays, fusion/short-row counts and all four2K/8K TG16 checkpoint
+outputs remain exact. Five focused normal/sanitized CTests, extended grouped
+GPU cases and both filtered racechecks pass. This closes the recorded prefill
+mechanisms. Original-reference quality, matched throughput and physical
+long-context acceptance remain open. N256 is fixture-qualified; the normal
+model dispatcher retains source-default tile0. These observations are from
+the complete-model CUDA `synapse-lie-bench`; its HTTP backend integration
+remains open. Earlier records below describe
+their historical tile choices and scopes.
+
+October12 [preceding prefill execution audit](../evidence/qwen38-antirez-dgxspark/qwen38-prefill-register-model-20261012-r1/dispatch-audit.json)
+verifies1,132 BM128/grouped register-prefill calls, in addition to17,044
+short-row register calls. Dense BM128 decodes each original weight fragment
+once per warp/K16 and reuses it across eight M16 tiles;12 MiB L2 row bands use
+64-bit flattened-grid arithmetic. Grouped IQ2/Q2 use64-route items, shared
+route metadata, four-M16 reuse and inactive-tile skipping. XOR activation
+swizzle and raw-byte prefetch execute throughout these paths; shared decoded
+weight planes are removed. Dense dynamic shared memory falls16/24 KiB/CTA;
+grouped64-route kernels use6 KiB less than the preceding16-route kernels,
+with higher register counts and zero reported local-memory spill. The same
+54,464 kernels,42,900 graph-node calls and52 graph replays execute. All four
+2K/8K TG16 trials preserve checkpoint tokens. Twenty-five BM128 comparisons,
+L2 grid bijection,16/64-route/65-row expert cases, filtered racecheck and three
+normal/sanitized CTests pass. No public ABI/version, arena loan, host thread or
+wait is added. Wider N tiles/source shape policy, reference quality and
+comparative throughput remain open. Earlier statements below are historical.
+
+October12 [actual-model cluster audit](../evidence/qwen38-antirez-dgxspark/qwen38-cluster-model-20261012-r1/dispatch-audit.json):
+ordered DSM split-K executes8,310 Q8 and1,440 F32 calls. Total kernels fall
+from64,214 to54,464 and graph-node executions from51,350 to42,900, while eight
+graph captures/instantiations and52 replays remain successful. All four2K/8K
+TG16 outputs preserve the pre-cluster checkpoint exactly. Native F16 BM16
+uses32 slices and therefore retains the buffered reducer; its2/4/8-slice
+cluster mechanism is verified by the component fixture.104 bitwise GPU cases
+and filtered racecheck pass. No host wait, allocation, new thread, resident
+conversion, public ABI or arena change is introduced. The prelaunch capability/
+occupancy check can select buffered fallback; errors after cluster submission
+propagate without a retry. Original K-slice addition order and final rounding
+are retained. BM128/grouped-expert prefill still uses shared weight planes and
+WMMA: full prefill mechanism adaptation, reference parity and comparative
+performance remain open. Earlier statements below describe prior checkpoints.
+
+October11 dispatch audit: two original-model2K/context256K/TG16 Nsight trials
+verify the adapted Q8/IQ2/Q2 and native F16/F32 Tensor Core paths, cross-CTA
+split-K, within-layer HC write/norm, shared GDN, bounded QSA and PLE. Eight
+decode graphs instantiate and replay52 times successfully. The preceding
+trace exposed a Q8-only HC fusion that was never selected for this model's
+F16 up weights. Its source-native F16 adaptation now executes3,104 fused
+upmix kernels, with zero separate mix launches. Exact synthetic projection/mix
+comparisons pass18 Q8/F16 cases including M2048. HC readout ABI5 permits the
+F16 intermediate to be omitted; two prefetch stages and two transient BF16
+planes preserve original source bytes and rounded boundaries. F32 BM128
+now uses two prefetch stages, fitting GB10 shared memory, and its pipelined
+variant executes96 times in the latest model trace. A missing producer/
+consumer barrier in IQ2 short-row gate/up is corrected; its distinct-weight
+regression passes with the correction and fails with the old library.
+Warp-local Q8
+split-K is superseded by supplied cross-CTA scratch. These are execution
+observations for2K physical prefill, not full-model parity or performance
+acceptance. That trace's2K output differs at the first token, preventing its8K
+arm. The subsequent decoder repair restores the missing ordered HC PSS
+producers before layer0 and after PLE, using the shared CUDA mode0 reduction
+without altering H or adding a device wait. Four original-model trials now
+pass exact16-token repeatability at2K/8K physical input and256K capacity;
+reference parity, quality and performance acceptance remain open. See the
+[pre-PSS-repair dispatch audit](../evidence/qwen38-antirez-dgxspark/qwen38-native-prefetch-iq2-model-20261011-r1/dispatch-audit.json).
+The [PSS repair review](../evidence/qwen38-antirez-dgxspark/qwen38-pss-refresh-model-20261011-r4/repeatability-review.json)
+binds the corrected client and unchanged numerical libraries. The original
+affine weight kernel is not selected for this checkpoint. The later shared
+LaneTile/ldmatrix/register-MMA adaptation now executes17,044 calls across
+Q8/native BM16 and IQ2/Q2 short-route kernels; ten synthetic GPU cases match
+WMMA bitwise, and all four2K/8K TG16 outputs remain exact. BM128/grouped prefill
+arithmetic, graph/fusion counts and thread count stay unchanged. Source hashes
+and actual kernel variants are retained in the
+[current register dispatch audit](../evidence/qwen38-antirez-dgxspark/qwen38-register-decode-model-20261011-r1/dispatch-audit.json).
+The subsequent direct-lane adaptation removes shared BF16 weight planes from
+Q8/native BM16 and IQ2/Q2 short-route kernels and applies the source-derived
+XOR activation swizzle. Thirty GPU comparisons pass bitwise; original-format
+component fixtures and filtered racecheck pass. The
+[current direct-lane trace](../evidence/qwen38-antirez-dgxspark/qwen38-direct-lane-model-20261011-r1/dispatch-audit.json)
+confirms17,044 active calls and16/24 KiB less dynamic shared memory per CTA;
+all four2K/8K outputs remain exact. BM128/grouped prefill keeps shared weight
+planes. Cluster split-K remains open. No complete decode-efficiency parity,
+original-reference parity or speedup is established.
+The preceding [inter-layer model trace](../evidence/qwen38-antirez-dgxspark/qwen38-grouped-norm-model-20261011-r1/dispatch-audit.json)
+also verifies the newly wired decoder/FFN grouped-MoE write/next-attention-norm
+continuation:1,472 fused calls,46 per forward, with64 plain boundary writes
+and96 standalone HC norms. All26 synthetic GPU cases match separate kernels
+bitwise; all four2K/8K TG16 outputs exactly preserve the pre-fusion checkpoint.
+The common attention-normalization arena loan prevents REC/QSA scratch aliasing;
+the same stream/capture scheduling remains, with52 successful graph replays.
+This confirms execution and token preservation for these cases, not original
+reference parity, physical256K acceptance or comparative performance.
+Earlier validation statements below describe their preceding checkpoints.
+
+October 11 r2: the current Antirez runtime and numerical paths below compile
+and link on the dedicated DGX Spark with CUDA13.0.88/SM121, including all four
+declared numeric fixture executables. None is executed in that build-only
+window. Numerical/performance gates remain open; preceding statements about
+unverified compilation describe the earlier local checkpoints. See the
+[build receipt](../evidence/qwen38-antirez-dgxspark/qwen38-spark-port-cuda-build-20261011-r2/collection-review.json).
+
 The additive [original multi graph](CUDA-QWEN-MULTI-GRAPH.md) now owns budgeted
 pinned staging and separate DEVICE row/cache tables. Original-cycle sessions
 select full-row multi decode; prefill keeps bounded windows. Begin repacks
@@ -33,8 +144,49 @@ This is first-party MIT C17 composition of the existing numerical ports. Stage
 order and bindings follow the pinned TensorFold `qwen4_exp/cuda/forward.py` and
 `state.py` at `191188075bca56a7c71074a79375eb4c1cb22e1c`. The existing
 `third_party/TensorFold-LICENSE` and component provenance apply; this increment
-imports no new numerical source or dependency. The graph is an ordered model
-execution plan; whole-model CUDA Graph capture/replay is not implemented here.
+imports no new numerical source or dependency. Spark's `feature/dgx-spark` at
+`89eb38d9f552a1b7e8eb0379c7a152baf8e702d4` is the performance reference; the
+Antirez Qwen4Exp runtime is the adaptation target. This shared
+`lie_cuda_qwen_graph` remains an ordered model execution plan and does not
+itself capture CUDA graphs. The separate Antirez Qwen4Exp runtime now has an implementation-stage,
+decode-only capture path: it captures the compute prefix and PLE suffix
+separately on the owner's stream, keyed by state parity, KV allocation capacity
+and context bucket. Prefill remains direct so SSD PLE gathering can overlap the
+prefix. First use executes the direct path once while recording both captures;
+later matching one-row decode windows replay them. A capture-only failure drops
+the cache and keeps the direct path. The path has host key-policy tests only;
+CUDA compilation and GPU correctness remain unverified.
+
+The Antirez dense bridge also adapts Spark's WMMA tile/prefetch/split-K policy
+to wide original-format F16/F32 projections. Transient BF16 components retain
+source precision, with a source-load recomputation for exceptional values.
+BF16 dispatch now accepts the shared arena's partial loan and the Spark split-K
+planner. All projection scratch remains ordered on the owner's stream, outside
+HTTP and client code; the legacy `q8_partials` field carries this dense loan.
+Host dispatch/workspace checks pass; the numerical CUDA fixture remains unrun.
+Source review corrected the Q8 warp-local split-K path to consume all four
+K16 operands per staged K64 block. Q8 and Q2 WMMA arenas/store tiles now have
+explicit 32-byte alignment. The expanded Q8 GPU fixture isolates each operand
+band across local and cross-CTA splits; these corrections still await CUDA
+compilation and numerical execution.
+
+Q8_0 HC up projection and ordered mixing now adapt Spark's fused upmix: 32x128
+prefill tiles, 16x64 short-row/fallback tiles, three-stage activation/compressed
+weight prefetch and original-format Q8 component expansion. HC readout ABI 4
+allows its intermediate `up_output` span to be omitted for this source format;
+a supplied span still records the rounded BF16 projection. Layer arena planning
+can omit this storage, while the generic head binder conservatively retains
+its admitted span. Other source formats keep separate operators. Host span and
+composition checks pass; CUDA compilation, numeric parity and performance are
+still unverified for this new fused path.
+
+Within each Antirez attention/recurrent layer, HC residual writeback now also
+normalizes the next FFN readout in that launch. Private continuations consume
+this normalized input without a second norm launch or residual reread. Parent
+validation checks the paired H/partial-sum loans and stream before submission.
+Original BF16 branch-product/add rounding is preserved. The grouped-MoE
+writeback across layers remains separate. Focused CPU contracts pass; CUDA
+compilation and numerical qualification remain open.
 
 ## Workspace and ownership
 
@@ -221,5 +373,6 @@ Native multi-sequence batching, MTP saved intermediates and accepted-prefix
 replay, vision, RAM prefix reuse and optional SSD state persistence remain open.
 Shared scratch currently overwrites intermediates that MTP replay may need;
 those require separately budgeted preservation or qualified recomputation.
-Small-row fused HC, tiled attention scratch, CUDA Graph replay and matched
-C1/concurrent quality/context/performance measurements remain required.
+Small-row fused HC, tiled attention scratch, CUDA qualification of the separate
+Antirez decode-graph path, and matched C1/concurrent
+quality/context/performance measurements remain required.

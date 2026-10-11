@@ -176,11 +176,52 @@ source, builds the HIP backend and LIE, and reuses a verified provider on repeat
 builds. It does not download model weights. See [build instructions](docs/guides/BUILD.md)
 for dependencies, advanced options, the Gufo comparison control and CPU tests.
 On DGX Spark, `make spark` compiles the headless CUDA inference client and the
-Antirez Q2 GGUF/operator path for SM 12.1 into `build/spark/`. The model's FFN
+Antirez Q2 GGUF/operator path for SM 12.1 into `build/spark/`. This executes
+through `synapse-lie-bench`; the Spark executor is not yet connected to HTTP. The model's FFN
 subgraph includes typed HC readout, routed/shared MoE and grouped HC write-back;
-the original IQ2_XXS gate/up and Q2_K down kernels each compute four output
-rows per CTA while reusing the input activation across the tile;
-the recurrent GDN branch binds source-typed projections around the shared CUDA
+the source now adapts Spark's 16x64 Tensor Core tiles to original IQ2_XXS
+gate/up and Q2_K down weights, with fused gate/up and grouped prefill routing.
+Q8_0 and wide native F16/F32 projections have Spark-derived Tensor Core
+prefetch/split-K paths; BF16 projections share their planned split-K scratch.
+Q8_0/F16 HC up projection and ordered stream mixing now share a Tensor Core
+kernel, with an optional intermediate for numerical inspection. A complete
+model CUDA trace confirms3,104 native F16 fusion calls and zero separate HC
+mixes across two2K/TG16 trials; the checkpoint's original F16 bytes stay intact.
+Within-layer HC writeback also produces the next FFN normalization in its
+launch. These paths compile/link on DGX Spark with CUDA 13.0.88/SM121;
+Five preceding numerical GPU fixtures pass; the expanded HC upmix fixture
+also passes18 exact Q8/F16 cases, including M2048 and exceptional source values.
+The current model trace confirms Tensor Core paths, cross-CTA split-K,
+within-layer write/norm, GDN, QSA, PLE and52 successful decode graph replays.
+F32 BM128 now uses two prefetch stages and its pipelined variant executes in
+the model. The IQ2 short-row gate/up kernel's missing cooperative-load barrier
+is corrected; distinct gate/up regression and filtered GPU racecheck pass.
+Initial and post-PLE HC partial sums are now produced by the shared CUDA
+reduction; all four2K/8K TG16 trials pass exact token repeatability. Inter-layer
+grouped MoE write/next norm now executes46 fused edges per forward:26 GPU
+equivalence cases pass, and all four2K/8K outputs preserve the preceding
+checkpoint's exact tokens. Shared Spark LaneTile/ldmatrix/register-MMA now
+executes in Q8/native BM16 and IQ2/Q2 short-route kernels:17,044 calls in the
+model trace. These short-row paths now decode original weights directly into
+lane registers and use swizzled activation staging: thirty GPU comparisons
+pass bitwise, shared memory falls by16/24 KiB per CTA, racecheck passes and all
+four2K/8K outputs stay exact. Ordered cluster split-K now executes8,310 Q8
+and1,440 native F32 calls, removing9,750 standalone reducer launches from the
+same profiled trials;104 component comparisons and filtered racecheck pass.
+Native F16's32-slice matrices retain the buffered path. BM128/grouped prefill
+now also executes register-weight reuse and swizzled activations:1,132 calls
+in the model trace. Dense prefill now selects source-default128x128/eight-warp geometry with12 MiB
+L2 bands; grouped experts use64x128/eight warps and64-route items. All12 dense
+shape variants pass192 bitwise GPU comparisons. Grouped16/64-route checks,
+65-row/137-column tails, both filtered racechecks and all four2K/8K model
+checkpoint outputs pass. The new wide geometry executes all1,132 prefill calls
+and reduces their CUDA blocks by 49.94% versus N64, with zero reported
+local-memory spill (F16 N320 tails reduce blocks by 40%).
+Optional N256 variants are fixture-qualified; normal inference uses tile0.
+Full-model reference parity, quality and performance
+acceptance remain open. Resident weights retain their original encoding. See the [dispatch audit](docs/PROGRESS.md#actual-imported-path-dispatch-verified).
+The recurrent
+GDN branch binds source-typed projections around the shared CUDA
 GDN chain, and a single-branch HC write-back is available for recurrent outputs.
 The recurrent layer entry point composes HC, GDN, write-back and FFN for the 36
 recurrent layers. The QSA branch composes five original Q8_0 projections,
@@ -208,7 +249,7 @@ runtime with pre-tokenized physical IDs, defaults to 256K context, 2K prefill
 chunks and 256 greedy outputs, and writes PP/TTFT/decode measurements as JSONL.
 It has no tokenizer, MTP or vision; greedy sampling uses the original BF16 GPU
 argmax and reads back only its winning index. Strict host syntax and CMake
-configuration pass. The CUDA client now builds on DGX Spark and accepts the
+configuration pass. The earlier CUDA client builds on DGX Spark and accepts the
 Q2 checkpoint's header metadata; its `--plan-only` mode validates memory
 geometry without loading weight payloads. Qwen metadata admission now passes
 through a shared borrowed C17 contract before the Q2 tensor catalogue binds

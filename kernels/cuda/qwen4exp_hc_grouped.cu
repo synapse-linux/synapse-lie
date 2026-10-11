@@ -1,8 +1,12 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: MIT AND Apache-2.0
 // Qwen4Exp grouped MoE hyper-connection write-back, adapted from the
 // TensorFold v0.6.1 source expression in kernels/qwen/flash_next/v1/hc.py.
+// Fused write/norm staging follows feature/dgx-spark 89eb38d9 hc_write_norm.cu.
+// Retain third_party/tensorfold-v061-path/LICENSE and NOTICE.
 #include "cuda_qwen4exp_hc_internal.h"
+#include "hc_reduce.cuh"
 #include <cuda_bf16.h>
+#include <cuda_fp16.h>
 #include <cuda_runtime.h>
 #include <cmath>
 #include <cstdio>
@@ -19,7 +23,19 @@ __device__ __forceinline__ float as_float(B value) {
     return __bfloat162float(value);
 }
 
-__global__ void grouped_writeback(lie_cuda_qwen4exp_hc_grouped_args a) {
+__device__ __forceinline__ float norm_weight(
+    const lie_cuda_qwen4exp_tensor_view &v,uint64_t index) {
+    if(v.type==LIE_GGUF_F32)return ((const float *)v.encoded.data)[index];
+    if(v.type==LIE_GGUF_F16)return __half2float(((const __half *)v.encoded.data)[index]);
+    if(v.type==LIE_GGUF_BF16)return as_float(((const B *)v.encoded.data)[index]);
+    const uint8_t *block=(const uint8_t *)v.encoded.data+(index/32u)*34u;
+    return __half2float(*reinterpret_cast<const __half *>(block))*
+        (float)((const int8_t *)(block+2u))[index%32u];
+}
+
+template<bool NORMALIZE>
+__global__ void grouped_writeback(lie_cuda_qwen4exp_hc_grouped_args a,
+    lie_cuda_qwen4exp_hc_readout_args r) {
     const unsigned row = blockIdx.x, thread = threadIdx.x;
     if (*(const unsigned *)a.fault.data) return;
 
@@ -61,6 +77,7 @@ __global__ void grouped_writeback(lie_cuda_qwen4exp_hc_grouped_args a) {
     }
 
     __shared__ float warp_sums[TILES * 4u];
+    __shared__ float inverse;
     const unsigned lane = thread & 31u, warp = thread >> 5u;
     B *hout = (B *)a.hout.data;
     const B *h = (const B *)a.h.data;
@@ -98,6 +115,28 @@ __global__ void grouped_writeback(lie_cuda_qwen4exp_hc_grouped_args a) {
             ((float *)a.pss.data)[((uint64_t)row * chunks + chunk) * STREAMS + stream] =
                 __fadd_rn(warp_sums[chunk * 2u], warp_sums[chunk * 2u + 1u]);
         }
+        if constexpr(NORMALIZE) {
+            if(!thread) {
+                float total=0.f;
+                for(unsigned chunk=0;chunk<chunks;++chunk)
+                    total=__fadd_rn(total,__fadd_rn(warp_sums[chunk*2u],warp_sums[chunk*2u+1u]));
+                inverse=lie_hc_reduction::inverse_rms(total,1.f/(float)HIDDEN,r.epsilon);
+            }
+            __syncthreads();
+            for(unsigned tile=0;tile<TILES;++tile) {
+                const unsigned first=tile*512u+thread*4u;
+                #pragma unroll
+                for(unsigned j=0;j<4u;++j) {
+                    const unsigned d=first+j;
+                    if(d<HIDDEN) {
+                        const uint64_t column=(uint64_t)stream*HIDDEN+d;
+                        ((B *)r.normed.data)[(uint64_t)row*STREAMS*HIDDEN+column]=
+                            round_bf16(__fmul_rn(__fmul_rn(values[tile][j],inverse),
+                                norm_weight(r.norm,column)));
+                    }
+                }
+            }
+        }
         __syncthreads();
     }
 }
@@ -112,6 +151,14 @@ lie_status backend_error(cudaError_t status, lie_error *e) {
 
 extern "C" lie_status lie_cuda_qwen4exp_hc_grouped_kernel(
     const lie_cuda_qwen4exp_hc_grouped_args *a, lie_error *e) {
-    grouped_writeback<<<a->rows, 128, 0, (cudaStream_t)a->stream>>>(*a);
+    grouped_writeback<false><<<a->rows,128,0,(cudaStream_t)a->stream>>>(
+        *a,lie_cuda_qwen4exp_hc_readout_args{});
+    return backend_error(cudaGetLastError(), e);
+}
+
+extern "C" lie_status lie_cuda_qwen4exp_hc_grouped_norm_kernel(
+    const lie_cuda_qwen4exp_hc_grouped_args *a,
+    const lie_cuda_qwen4exp_hc_readout_args *r,lie_error *e) {
+    grouped_writeback<true><<<a->rows,128,0,(cudaStream_t)a->stream>>>(*a,*r);
     return backend_error(cudaGetLastError(), e);
 }

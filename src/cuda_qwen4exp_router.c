@@ -8,11 +8,11 @@ lie_status lie_cuda_qwen4exp_router_enqueue(
     lie_cuda_qwen4exp_router_sizes s;
     lie_status st = lie_cuda_qwen4exp_router_validate(a, &s, e);
     if (st != LIE_OK) return st;
-    st = lie_cuda_qwen4exp_dense_mm_enqueue(&a->router, a->rows, a->hidden,
-        a->x, a->router_logits, 1, a->stream, e);
+    st = lie_cuda_qwen4exp_dense_mm_enqueue_with_partials(&a->router,
+        a->rows,a->hidden,a->x,a->router_logits,1,a->stream,a->q8_partials,e);
     if (st != LIE_OK) return st;
-    st = lie_cuda_qwen4exp_dense_mm_enqueue(&a->shared_router, a->rows, a->hidden,
-        a->x, a->shared_logit, 1, a->stream, e);
+    st = lie_cuda_qwen4exp_dense_mm_enqueue_with_partials(&a->shared_router,
+        a->rows,a->hidden,a->x,a->shared_logit,1,a->stream,a->q8_partials,e);
     if (st != LIE_OK) return st;
     st = lie_cuda_qwen4exp_router_pack_enqueue(a->router_logits, a->shared_logit,
         a->logits, a->rows, a->stream, e);

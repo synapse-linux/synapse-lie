@@ -32,7 +32,9 @@ typedef struct {
 /* Ordered 48-layer TensorFold decoder stack. The validated model schedule
  * selects GDN versus QSA per layer; exactly one PLE is inserted before the
  * metadata-declared zero-based layer. Every subgraph uses the same caller
- * stream and shared mutable H/PSS spans. Scratch may be reused between layers once
+ * stream and shared mutable H/PSS spans. The decoder computes ordered PSS from
+ * H before layer0 and recomputes it after PLE changes H; callers need not
+ * initialize PSS for a fresh embedding window. Scratch may be reused between layers once
  * its prior enqueue is ordered before the next. This is the decoder only:
  * token embedding, final HC mixer/head, GPU row gather, status aggregation,
  * state commit and candidate publication remain with the model/session owner.

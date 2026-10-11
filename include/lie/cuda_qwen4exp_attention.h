@@ -9,7 +9,7 @@
 extern "C" {
 #endif
 
-#define LIE_CUDA_QWEN4EXP_ATTENTION_ABI 1u
+#define LIE_CUDA_QWEN4EXP_ATTENTION_ABI 2u
 typedef struct {
     uint32_t abi_version,struct_bytes,rows,input_stride,tile_rows;
     void *stream;
@@ -29,6 +29,7 @@ typedef struct {
     /* Optional QSA windowing. A nonzero tile_rows is at most 256; tile_control
      * is device U32[2] for absolute tile position and sticky status. */
     lie_cuda_span tile_control;
+    lie_cuda_span q8_partials;
 } lie_cuda_qwen4exp_attention_args;
 typedef struct {
     uint64_t input_bytes,projected_bytes,q_projection_bytes;

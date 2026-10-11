@@ -1,5 +1,8 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/cuda_qwen4exp_ffn.h"
+#include "cuda_qwen4exp_ffn_internal.h"
+#include "cuda_qwen4exp_hc_readout_internal.h"
+#include "cuda_qwen4exp_hc_internal.h"
 #include <stdio.h>
 #include <stdint.h>
 
@@ -110,15 +113,28 @@ lie_status lie_cuda_qwen4exp_ffn_validate(
     return LIE_OK;
 }
 
-lie_status lie_cuda_qwen4exp_ffn_enqueue(
-    const lie_cuda_qwen4exp_ffn_args *a, lie_error *e) {
+lie_status lie_cuda_qwen4exp_ffn_continue_enqueue(const lie_cuda_qwen4exp_ffn_args *a,
+    uint32_t normalized,const lie_cuda_qwen4exp_hc_readout_args *next,lie_error *e) {
     lie_cuda_qwen4exp_ffn_sizes sizes;
     lie_status st = lie_cuda_qwen4exp_ffn_validate(a, &sizes, e);
     if (st != LIE_OK) return st;
     (void)sizes;
-    st = lie_cuda_qwen4exp_hc_readout_enqueue(&a->readout, e);
+    if(next) {
+        st=lie_cuda_qwen4exp_hc_grouped_norm_validate(&a->grouped_writeback,next,e);
+        if(st!=LIE_OK)return st;
+    }
+    st = normalized?lie_cuda_qwen4exp_hc_readout_from_norm_enqueue(&a->readout,e):
+        lie_cuda_qwen4exp_hc_readout_enqueue(&a->readout,e);
     if (st != LIE_OK) return st;
     st = lie_cuda_qwen4exp_moe_enqueue(&a->moe, e);
     if (st != LIE_OK) return st;
-    return lie_cuda_qwen4exp_hc_grouped_enqueue(&a->grouped_writeback, e);
+    return next?lie_cuda_qwen4exp_hc_grouped_norm_enqueue(&a->grouped_writeback,next,e):
+        lie_cuda_qwen4exp_hc_grouped_enqueue(&a->grouped_writeback,e);
+}
+lie_status lie_cuda_qwen4exp_ffn_enqueue(const lie_cuda_qwen4exp_ffn_args *a,lie_error *e) {
+    return lie_cuda_qwen4exp_ffn_continue_enqueue(a,0u,NULL,e);
+}
+lie_status lie_cuda_qwen4exp_ffn_from_norm_enqueue(
+    const lie_cuda_qwen4exp_ffn_args *a,lie_error *e) {
+    return lie_cuda_qwen4exp_ffn_continue_enqueue(a,1u,NULL,e);
 }

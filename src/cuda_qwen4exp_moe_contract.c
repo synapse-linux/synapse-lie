@@ -156,7 +156,7 @@ lie_status lie_cuda_qwen4exp_moe_plan(
             .counts = a->route_counts,
             .rank = a->route_rank,
             .hist = a->route_hist,
-            .route_tile = 16u
+            .route_tile = 0u
         };
         lie_status route_status = lie_cuda_expert_plan_layout(
             &route_plan, &route_plan_sizes, e);
@@ -201,7 +201,8 @@ lie_status lie_cuda_qwen4exp_moe_validate(
         a->shared_gate.encoded, a->shared_up.encoded, a->shared_down.encoded,
         a->router_logits, a->shared_logit, a->logits, a->expert_ids, a->route_weights,
         a->routed_activations, a->shared_gate_logits, a->shared_up_logits,
-        a->shared_activations, a->shared_down_output, a->expert_outputs, a->status
+        a->shared_activations, a->shared_down_output, a->expert_outputs, a->status,
+        a->q8_partials
     };
     const uint64_t bytes[] = {
         s.input_bytes, s.router_weight_bytes, s.shared_router_weight_bytes,
@@ -210,7 +211,8 @@ lie_status lie_cuda_qwen4exp_moe_validate(
         s.router_logits_bytes, s.shared_logit_bytes, s.logits_bytes,
         s.expert_id_bytes, s.route_weight_bytes, s.routed_activation_bytes,
         s.shared_gate_logits_bytes, s.shared_up_logits_bytes, s.shared_activation_bytes,
-        s.shared_down_bytes, s.expert_output_bytes, s.status_bytes
+        s.shared_down_bytes, s.expert_output_bytes, s.status_bytes,
+        a->q8_partials.bytes
     };
     const unsigned alignment[] = {
         2u, native_dense_alignment(a->router.type),
@@ -218,9 +220,14 @@ lie_status lie_cuda_qwen4exp_moe_validate(
         2u, 2u, 2u, native_dense_alignment(a->shared_gate.type),
         native_dense_alignment(a->shared_up.type),
         native_dense_alignment(a->shared_down.type),
-        4u, 4u, 4u, 4u, 4u, 2u, 4u, 4u, 2u, 2u, 2u, 4u
+        4u, 4u, 4u, 4u, 4u, 2u, 4u, 4u, 2u, 2u, 2u, 4u,4u
     };
     for (size_t i = 0; i < sizeof(spans) / sizeof(spans[0]); ++i) {
+        if(i==sizeof(spans)/sizeof(spans[0])-1u&&!bytes[i]) {
+            if(spans[i].data||spans[i].bytes)
+                return invalid(e,"Empty Qwen4Exp MoE Q8 scratch must have no loan");
+            continue;
+        }
         if (!span_valid(spans[i], bytes[i], alignment[i]))
             return invalid(e, "Invalid Qwen4Exp MoE buffer loan or alignment");
         for (size_t j = 0; j < i; ++j)
@@ -242,7 +249,7 @@ lie_status lie_cuda_qwen4exp_moe_validate(
             .counts = a->route_counts,
             .rank = a->route_rank,
             .hist = a->route_hist,
-            .route_tile = 16u
+            .route_tile = 0u
         };
         lie_cuda_expert_plan_sizes route_sizes;
         st = lie_cuda_expert_plan_validate(&route_plan, &route_sizes, e);

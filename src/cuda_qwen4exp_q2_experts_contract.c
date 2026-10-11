@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/cuda_qwen4exp_q2_experts.h"
+#include "cuda_spark_prefill_policy.h"
 #include <limits.h>
 #include <math.h>
 #include <stdio.h>
@@ -33,10 +34,17 @@ static lie_status route_plan_layout(uint32_t grouped, uint32_t rows, uint32_t sl
         plan->struct_bytes != sizeof(*plan) || plan->rows != rows ||
         plan->slots != slots ||
         plan->experts != experts + (shared_expert_id == experts ? 1u : 0u) ||
-        plan->prefill != 1u || plan->route_tile != 16u || plan->stream != stream ||
+        plan->prefill != 1u || (plan->route_tile != 0u && plan->route_tile != 16u) ||
+        plan->stream != stream ||
         plan->picks.data != picks.data || plan->picks.bytes < picks.bytes)
         return invalid(e, "Invalid Qwen4Exp grouped-prefill route plan");
     return lie_cuda_expert_plan_layout(plan, sizes, e);
+}
+
+static uint32_t route_rows_per_cta(uint32_t tile) {
+    return tile == LIE_CUDA_QWEN4EXP_PREFILL_WIDE_ROUTE_ROWS_PER_CTA
+        ? LIE_CUDA_QWEN4EXP_PREFILL_WIDE_ROUTE_ROWS_PER_CTA
+        : LIE_CUDA_QWEN4EXP_PREFILL_ROUTE_ROWS_PER_CTA;
 }
 
 static int route_scratch_disjoint(const lie_cuda_expert_plan *p,
@@ -93,19 +101,22 @@ lie_status lie_cuda_qwen4exp_expert_plan(
         a->experts, a->shared_expert_id, a->stream, a->expert_ids,
         &a->route_plan, &route_sizes, e);
     if (route_st != LIE_OK) return route_st;
-    const uint32_t groups_per_item = route_sizes.tile ? (route_sizes.tile + 3u) / 4u : 1u;
+    const uint32_t route_rows = route_rows_per_cta(route_sizes.tile);
+    const uint32_t groups_per_item = route_sizes.tile
+        ? (route_sizes.tile + route_rows - 1u) / route_rows : 1u;
     const uint64_t grid_groups = route_sizes.max_items
         ? (uint64_t)route_sizes.max_items * groups_per_item : id_count;
     if (grid_groups > UINT32_MAX)
         return invalid(e, "Qwen4Exp Q2 expert route grid overflows");
+    const uint32_t column_tile=a->grouped_prefill?
+        lie_spark_grouped_prefill_width(route_sizes.tile,a->output_rows):64u;
     *out = (lie_cuda_qwen4exp_expert_sizes){
         .input_bytes = input_elements * 2u,
         .weight_bytes = weights,
         .expert_id_bytes = id_count * 4u,
         .output_bytes = output_count * output_element_bytes,
         .grid_rows = (uint32_t)id_count,
-        .grid_output = (a->output_rows + LIE_CUDA_QWEN4EXP_OUTPUT_ROWS_PER_CTA - 1u) /
-                       LIE_CUDA_QWEN4EXP_OUTPUT_ROWS_PER_CTA,
+        .grid_output = (a->output_rows + column_tile - 1u) / column_tile,
         .grid_groups = (uint32_t)grid_groups,
         .route_plan = route_sizes
     };
@@ -179,12 +190,16 @@ lie_status lie_cuda_qwen4exp_gate_up_plan(
         a->experts, a->shared_expert_id, a->stream, a->expert_ids,
         &a->route_plan, &route_sizes, e);
     if (route_st != LIE_OK) return route_st;
-    const uint32_t groups_per_item = route_sizes.tile ? (route_sizes.tile + 3u) / 4u : 1u;
+    const uint32_t route_rows = route_rows_per_cta(route_sizes.tile);
+    const uint32_t groups_per_item = route_sizes.tile
+        ? (route_sizes.tile + route_rows - 1u) / route_rows : 1u;
     const uint64_t grid_groups = route_sizes.max_items
         ? (uint64_t)route_sizes.max_items * groups_per_item : routed_rows;
     if (grid_groups > UINT32_MAX)
         return invalid(e, "Qwen4Exp gate/up route grid overflows");
 
+    const uint32_t column_tile=a->grouped_prefill?
+        lie_spark_grouped_prefill_width(route_sizes.tile,a->output_rows):64u;
     *out = (lie_cuda_qwen4exp_gate_up_sizes){
         .input_bytes = input_elements * 2u,
         .gate_weight_bytes = weight_rows * weight_blocks * 66u,
@@ -192,8 +207,7 @@ lie_status lie_cuda_qwen4exp_gate_up_plan(
         .expert_id_bytes = routed_rows * 4u,
         .output_bytes = output_elements * 2u,
         .grid_rows = (uint32_t)routed_rows,
-        .grid_output = (a->output_rows + LIE_CUDA_QWEN4EXP_OUTPUT_ROWS_PER_CTA - 1u) /
-                       LIE_CUDA_QWEN4EXP_OUTPUT_ROWS_PER_CTA,
+        .grid_output = (a->output_rows + column_tile - 1u) / column_tile,
         .grid_groups = (uint32_t)grid_groups,
         .route_plan = route_sizes
     };

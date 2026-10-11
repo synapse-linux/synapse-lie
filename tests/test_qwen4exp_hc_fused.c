@@ -133,7 +133,9 @@ static int run_case(uint32_t rows,uint32_t inject,cudaStream_t stream) {
     b.activations=span(reference.activations);b.up_output=span(reference.up_output);
     b.mixed=span(reference.mixed);b.injection=span(reference.gates);
     if(!lie_cuda_qwen4exp_hc_readout_fused_eligible(&a))goto done;
-    lie_error error={0};lie_status s=lie_cuda_qwen4exp_hc_readout_enqueue(&a,&error);
+    lie_error error={0};lie_status s=lie_cuda_qwen4exp_hc_fused_norm_down(&a,&error);
+    if(s==LIE_OK)s=lie_cuda_qwen4exp_hc_readout_act_kernel(&a,&error);
+    if(s==LIE_OK)s=lie_cuda_qwen4exp_hc_fused_up_mix(&a,&error);
     if(s!=LIE_OK){fprintf(stderr,"fused enqueue: %s\n",error.message);goto done;}
     s=lie_cuda_qwen4exp_hc_readout_normed_kernel(&b,&error);
     if(s==LIE_OK)s=lie_cuda_qwen4exp_dense_mm_enqueue(&b.down,rows,WIDE,

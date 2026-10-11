@@ -8,8 +8,14 @@
 extern "C" {
 #endif
 
-#define LIE_CUDA_QWEN4EXP_Q2_EXPERTS_ABI 4u
+#define LIE_CUDA_QWEN4EXP_Q2_EXPERTS_ABI 5u
 enum { LIE_CUDA_QWEN4EXP_OUTPUT_ROWS_PER_CTA = 4u };
+enum { LIE_CUDA_QWEN4EXP_PREFILL_OUTPUT_ROWS_PER_CTA = 64u };
+/* Grouped default64-route prefill selects N128/eight warps for output width
+ * >=128; explicit16-route and narrow output shapes retain N64/four warps.
+ * Launch sizes report the selected grid; layouts/versions remain unchanged. */
+enum { LIE_CUDA_QWEN4EXP_PREFILL_ROUTE_ROWS_PER_CTA = 16u };
+enum { LIE_CUDA_QWEN4EXP_PREFILL_WIDE_ROUTE_ROWS_PER_CTA = 64u };
 typedef enum {
     LIE_CUDA_QWEN4EXP_EXPERT_IQ2_XXS = 16,
     LIE_CUDA_QWEN4EXP_EXPERT_Q2_K = 10
@@ -29,17 +35,19 @@ typedef struct {
     uint32_t input_per_route, output_bf16, grouped_prefill;
     void *stream;
     lie_cuda_span x, weights, expert_ids, output, status;
-    /* Produced once by lie_cuda_experts_route_enqueue when grouped_prefill is set. */
+    /* Produced once by lie_cuda_experts_route_enqueue when grouped_prefill is set.
+     * route_tile=0 uses the shared planner's64-route prefill policy;16 retains
+     * the previous small item. Both use original-format register MMA. */
     lie_cuda_expert_plan route_plan;
 } lie_cuda_qwen4exp_expert_args;
 typedef struct {
     uint64_t input_bytes, weight_bytes, expert_id_bytes, output_bytes;
-    /* grid_output counts four-row output tiles, not scalar output rows. */
+    /* All Q2 expert projections use 64-output-row tiles. */
     uint32_t grid_rows, grid_output, grid_groups;
     lie_cuda_expert_plan_sizes route_plan;
 } lie_cuda_qwen4exp_expert_sizes;
 
-#define LIE_CUDA_QWEN4EXP_GATE_UP_ABI 2u
+#define LIE_CUDA_QWEN4EXP_GATE_UP_ABI 3u
 typedef struct {
     uint32_t abi_version, struct_bytes;
     uint32_t rows, output_rows, physical_k, input_stride;
@@ -52,7 +60,8 @@ typedef struct {
 typedef struct {
     uint64_t input_bytes, gate_weight_bytes, up_weight_bytes;
     uint64_t expert_id_bytes, output_bytes;
-    /* grid_output counts four-row output tiles, not scalar output rows. */
+    /* The Tensor Core path uses 64-output-row tiles; scalar fallback derives
+     * its own four-row grid. */
     uint32_t grid_rows, grid_output, grid_groups;
     lie_cuda_expert_plan_sizes route_plan;
 } lie_cuda_qwen4exp_gate_up_sizes;

@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: MIT */
-#include "lie/cuda_qwen4exp_hc_branch.h"
+#include "cuda_qwen4exp_hc_branch_internal.h"
 #include <stdint.h>
 #include <stdio.h>
 
@@ -45,4 +45,23 @@ lie_status lie_cuda_qwen4exp_hc_branch_validate(
             return invalid(e,"Qwen4Exp single-branch HC spans overlap");
     }
     *out=z;return LIE_OK;
+}
+
+lie_status lie_cuda_qwen4exp_hc_branch_norm_validate(
+    const lie_cuda_qwen4exp_hc_branch_args *a,
+    const lie_cuda_qwen4exp_hc_readout_args *r,lie_error *e) {
+    lie_cuda_qwen4exp_hc_branch_sizes b;
+    lie_cuda_qwen4exp_hc_readout_sizes n;
+    lie_status s=lie_cuda_qwen4exp_hc_branch_validate(a,&b,e);
+    if(s!=LIE_OK)return s;
+    s=lie_cuda_qwen4exp_hc_readout_validate(r,&n,e);if(s!=LIE_OK)return s;
+    if(a->rows!=r->rows||a->stream!=r->stream||
+       a->hout.data!=r->h.data||a->pss.data!=r->pss.data)
+        return invalid(e,"Qwen4Exp fused HC write/norm requires ordered matching H/PSS outputs");
+    const lie_cuda_span inputs[]={a->h,a->hout,a->pss,a->inject,a->branch,a->fault};
+    const uint64_t bytes[]={b.h,b.hout,b.pss,b.inject,b.branch,b.fault};
+    for(unsigned i=0;i<6u;++i)
+        if(overlap(r->normed,n.normed_bytes,inputs[i],bytes[i]))
+            return invalid(e,"Qwen4Exp fused HC normalized output overlaps branch storage");
+    return LIE_OK;
 }

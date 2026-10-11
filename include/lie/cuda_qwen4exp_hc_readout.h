@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-#define LIE_CUDA_QWEN4EXP_HC_READOUT_ABI 2u
+#define LIE_CUDA_QWEN4EXP_HC_READOUT_ABI 5u
 typedef struct {
     uint32_t abi_version, struct_bytes, rows, has_inject;
     float epsilon;
@@ -14,6 +14,7 @@ typedef struct {
     lie_cuda_qwen4exp_tensor_view norm, down, up, inject_weight;
     lie_cuda_span h, pss, normed, down_logits, inject_logits;
     lie_cuda_span activations, up_output, mixed, injection;
+    lie_cuda_span q8_partials;
 } lie_cuda_qwen4exp_hc_readout_args;
 typedef struct {
     uint64_t norm_weight_bytes, down_weight_bytes, up_weight_bytes, inject_weight_bytes;
@@ -21,10 +22,16 @@ typedef struct {
     uint64_t activation_bytes, up_output_bytes, mixed_bytes, injection_bytes;
 } lie_cuda_qwen4exp_hc_readout_sizes;
 
-/* Select the adapted fused decode path only for small-row Q8_0 down/up
- * matrices and the model's optional F16 injection. The implementation keeps
- * source encodings and falls back for every other valid format/shape. */
+/* Eligibility for the isolated fused-kernel numerical fixture. The model
+ * readout dispatcher uses Spark-derived Tensor Core Q8_0 projections instead
+ * of this scalar fused path. */
 int lie_cuda_qwen4exp_hc_readout_fused_eligible(
+    const lie_cuda_qwen4exp_hc_readout_args *);
+/* Source-geometry eligibility for Tensor Core up projection + ordered mix.
+ * The full readout validator checks all loans before dispatch. */
+int lie_cuda_qwen4exp_hc_readout_q8_upmix_eligible(
+    const lie_cuda_qwen4exp_hc_readout_args *);
+int lie_cuda_qwen4exp_hc_readout_upmix_eligible(
     const lie_cuda_qwen4exp_hc_readout_args *);
 
 /* Qwen4Exp hyper-connection readout for D=2560/S=4/LOW=320. Norm weights may
@@ -34,10 +41,14 @@ int lie_cuda_qwen4exp_hc_readout_fused_eligible(
  * inject projection is combined with down activation when has_inject is set;
  * the final HC mixer leaves it clear and uses only down/up. Up/mix produces
  * BF16 block input and, when enabled, BF16 per-stream gates. Optional injection
- * weights/logits/output must be fully empty when disabled. Small-row Q8_0
- * down/up with optional F16 injection use the adapted two-stage decode fusion;
- * all other valid rows and formats retain the separate operators. The fused
- * plan omits the transient up-output span. All workspaces are caller-owned,
+ * weights/logits/output must be fully empty when disabled. Q8_0/F16 up projections
+ * fuse Tensor Core arithmetic and stream mixing for every row count, with
+ * 32x128 prefill and 16x64 short-row/fallback tiles. Their up_output span may be
+ * empty; a supplied span records the BF16 intermediate for numeric checks.
+ * F16 weights retain their original bytes and use two BF16 components and
+ * two prefetch stages; exceptional values use the native source recomputation.
+ * BF16/F32 up formats require that span and retain separate operators. Down
+ * projections use the shared dense dispatcher. All workspaces are caller-owned,
  * disjoint, and remain borrowed through completion on the stream. */
 lie_status lie_cuda_qwen4exp_hc_readout_plan(
     const lie_cuda_qwen4exp_hc_readout_args *, lie_cuda_qwen4exp_hc_readout_sizes *, lie_error *);

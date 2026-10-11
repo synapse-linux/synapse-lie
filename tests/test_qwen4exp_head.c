@@ -76,7 +76,7 @@ int main(void) {
     lie_error error={0};lie_cuda_qwen4exp_head_sizes sizes;
     assert(lie_cuda_qwen4exp_head_validate(&a,&sizes,&error)==LIE_OK);
     assert(sizes.logits_bytes==16&&sizes.output_weight_bytes==21760&&
-        !sizes.mixer.up_output_bytes);
+        sizes.mixer.up_output_bytes==20480);
     assert(lie_cuda_qwen4exp_head_enqueue(&a,&error)==LIE_OK);
     assert(readout_calls==1&&projection_calls==1);
     a.mixer.has_inject=1;

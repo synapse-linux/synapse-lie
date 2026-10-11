@@ -71,5 +71,655 @@
   "upstream_license": "Apache-2.0 with retained earlier MIT notices",
   "upstream_repository": "https://github.com/ashhart/TensorFold.git",
   "upstream_version": "v0.6.1",
-  "whole_algorithmic_parity": false
+  "whole_algorithmic_parity": false,
+  "spark_antirez_adaptation_20261011": {
+    "performance_reference": "feature/dgx-spark@89eb38d9f552a1b7e8eb0379c7a152baf8e702d4",
+    "derived_helper": {
+      "path": "kernels/cuda/spark_decode_tile.cuh",
+      "sha256": "58b5e99bd9469859e8c2201547ada9022945eba63a0a608f3b63562b23294f24",
+      "aggregate_spdx": "MIT AND Apache-2.0"
+    },
+    "shared_pinned_helpers": [
+      "LaneTile geometry",
+      "ldmatrix4",
+      "ldmatrix2",
+      "mma"
+    ],
+    "consumers": [
+      "kernels/cuda/q8_0_mm.cu",
+      "kernels/cuda/qwen4exp_scalar_mm.cu",
+      "kernels/cuda/qwen4exp_q2_experts.cu"
+    ],
+    "adaptation_scope": "Original-format short-row BF16 component register MMA. No affine scale/bias epilogue substituted for IQ2/Q2/Q8 arithmetic.",
+    "compiled_sm121": true,
+    "synthetic_register_wmma_bitwise_cases": 10,
+    "actual_model_register_kernel_calls": 17044,
+    "checkpoint_tokens_preserved": [
+      "2K/TG16 repeated twice",
+      "8K/TG16 repeated twice"
+    ],
+    "dispatch_audit": "evidence/qwen38-antirez-dgxspark/qwen38-register-decode-model-20261011-r1/dispatch-audit.json",
+    "remaining": [
+      "direct per-lane original-byte weight decoding",
+      "swizzled activation staging",
+      "cluster split-K"
+    ],
+    "full_original_model_reference_parity": false,
+    "comparative_performance_accepted": false,
+    "historical_fields_above_retained": true
+  },
+  "spark_antirez_direct_lane_swizzle_20261011": {
+    "performance_reference": "feature/dgx-spark@89eb38d9f552a1b7e8eb0379c7a152baf8e702d4",
+    "derived_helper": {
+      "path": "kernels/cuda/spark_decode_tile.cuh",
+      "sha256": "992ea7f25b0323297a7d32ae5ab255da80969357f1c55989c9dc3dd58086c174",
+      "aggregate_spdx": "MIT AND Apache-2.0"
+    },
+    "shared_pinned_helpers": [
+      "LaneTile",
+      "ldmatrix4",
+      "BF16 register MMA",
+      "XOR swizzle"
+    ],
+    "adaptation": "Original GGUF scalar decode supplied by Q8/native/IQ2/Q2 source loaders; per-lane BF16 pairs retain source precision and per-output K16/component accumulation order. No affine coefficient epilogue replaces checkpoint arithmetic.",
+    "scope": "BM16/short routes; BM128 and grouped prefill retain shared component planes",
+    "compiled_sm121": true,
+    "gpu_bitwise_comparisons": {
+      "prior_register": 10,
+      "direct_weight": 10,
+      "swizzled_direct_weight": 10
+    },
+    "original_format_component_fixtures_pass": true,
+    "filtered_short_expert_racecheck": {
+      "errors": 0,
+      "warnings": 0,
+      "receipt": "evidence/qwen38-antirez-dgxspark/qwen38-direct-lane-racecheck-20261011-r1/collection-review.json"
+    },
+    "actual_model_calls": 17044,
+    "observed_shared_memory_reduction_bytes_per_cta": {
+      "native_f16": 16384,
+      "q8_native_f32_iq2_q2": 24576
+    },
+    "exact_checkpoint_outputs_preserved": [
+      "2K/TG16 two trials",
+      "8K/TG16 two trials"
+    ],
+    "dispatch_audit": "evidence/qwen38-antirez-dgxspark/qwen38-direct-lane-model-20261011-r1/dispatch-audit.json",
+    "remaining_decode_mechanism": "cluster split-K",
+    "full_original_model_reference_parity": false,
+    "comparative_performance_accepted": false,
+    "earlier_checkpoints_retained": true
+  },
+  "spark_antirez_cluster_20261012": {
+    "performance_reference": "feature/dgx-spark@89eb38d9f552a1b7e8eb0379c7a152baf8e702d4",
+    "upstream_commit": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+    "derived_helper": {
+      "path": "kernels/cuda/spark_cluster.cuh",
+      "sha256": "272e62c3ef82404e49f7839fdc718ce8587bcd7145e43fb1599a20040f53eb4f",
+      "aggregate_spdx": "MIT AND Apache-2.0",
+      "derived_from": "third_party/tensorfold-v061-path/src/tensorfold/cuda/kernels/qmm.cu ordered cluster reduction and launch configuration"
+    },
+    "consumers": [
+      "kernels/cuda/q8_0_mm.cu",
+      "kernels/cuda/qwen4exp_scalar_mm.cu"
+    ],
+    "scope": "BM16 split-K2/4/8 ordered DSM; buffered path retained for unsupported capability/occupancy, BM128 and larger splits. No affine scale/bias epilogue changes source-format arithmetic.",
+    "compiled_sm121": true,
+    "gpu_bitwise_cases": 104,
+    "cluster_cases": 86,
+    "buffered_fallback_cases": 18,
+    "asymmetric_exceptional_slice_verified": true,
+    "guard_and_scratch_preserved": true,
+    "graph_replays": 6,
+    "filtered_racecheck_errors": 0,
+    "filtered_racecheck_warnings": 0,
+    "actual_model_cluster_calls": {
+      "q8": 8310,
+      "native_f32": 1440,
+      "native_f16": 0
+    },
+    "actual_native_f16_exclusion": "BM16 uses32 slices, above cluster predicate maximum8; its2/4/8-slice synthetic cases pass",
+    "separate_reducer_launches_removed": 9750,
+    "total_model_kernel_calls_before": 64214,
+    "total_model_kernel_calls_after": 54464,
+    "actual_graph_replays": 52,
+    "checkpoint_outputs_preserved": [
+      "2K/TG16 two trials",
+      "8K/TG16 two trials"
+    ],
+    "dispatch_audit": "evidence/qwen38-antirez-dgxspark/qwen38-cluster-model-20261012-r1/dispatch-audit.json",
+    "remaining_prefill_mechanisms": [
+      "direct lane weights and activation swizzle for BM128/grouped expert prefill",
+      "register weight reuse across M tiles",
+      "wider grouped route tiles/source shape policy",
+      "banded L2 mapping"
+    ],
+    "full_original_model_reference_parity": false,
+    "comparative_performance_accepted": false,
+    "earlier_checkpoints_retained": true
+  },
+  "spark_antirez_prefill_register_20261012": {
+    "performance_reference": "feature/dgx-spark@89eb38d9f552a1b7e8eb0379c7a152baf8e702d4",
+    "upstream_commit": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+    "derived_helper": {
+      "path": "kernels/cuda/spark_decode_tile.cuh",
+      "sha256": "62c43ea39942c9fa278d9f1e22bf39079f0f0f6f919214f6dcd087037a02d9df",
+      "aggregate_spdx": "MIT AND Apache-2.0"
+    },
+    "derived_from": [
+      "kernels/cuda/qmm_prefill.cu register weight reuse and row-band tile_of mapping at the performance reference",
+      "kernels/cuda/qmm_frag.cuh LaneTile, register MMA and XOR swizzle at the performance reference",
+      "kernels/cuda/experts_prefill.cu Pre<32,M,2,2,4>64-route register reuse and inactive tile skipping at the performance reference"
+    ],
+    "consumers": [
+      "kernels/cuda/q8_0_mm.cu",
+      "kernels/cuda/qwen4exp_scalar_mm.cu",
+      "kernels/cuda/qwen4exp_q2_experts.cu"
+    ],
+    "adaptation": "Original Q8_0/F16/F32/IQ2_XXS/Q2_K source bytes; unchanged per-output K16/component order, source-FMA exceptional fallback and final rounding. No affine coefficient epilogue substitutes checkpoint arithmetic.",
+    "compiled_sm121": true,
+    "gpu_validation": {
+      "bm128_wmma_bitwise_cases": 25,
+      "l2_banded_grid_bijection": true,
+      "retained_short_tile_cases": 10,
+      "original_format_dense_and_expert_fixtures_pass": true,
+      "receipt": "../qwen38-prefill-register-build-numeric-20261012-r1/collection-review.json"
+    },
+    "wide_routes_validation": {
+      "route_tiles": [
+        16,
+        64
+      ],
+      "gate_rows": 65,
+      "exact_grouped_vs_direct": true,
+      "distinct_gate_up_poisoned_repeats": true,
+      "racecheck_errors": 0,
+      "racecheck_warnings": 0,
+      "host_ctest_normal": 3,
+      "host_ctest_asan_ubsan": 3,
+      "leak_sanitizer_qualified": false,
+      "receipt": "../qwen38-wide-route-build-numeric-20261012-r1/collection-review.json"
+    },
+    "actual_model_prefill_execution": {
+      "calls": {
+        "q8_bm128": 652,
+        "f16_bm128": 192,
+        "f32_bm128": 96,
+        "iq2_group64": 96,
+        "q2_group64": 96
+      },
+      "kernel_calls": 1132,
+      "shared_weight_planes_removed": true,
+      "weight_fragment_reuse_dense_m_tiles": 8,
+      "weight_fragment_reuse_grouped_m_tiles": 4,
+      "xor_activation_swizzle": true,
+      "dense_banded_l2_bytes": 12582912,
+      "banded_grid_arithmetic_bits": 64,
+      "grouped_route_rows": 64,
+      "grouped_grid_y": {
+        "iq2": [
+          865
+        ],
+        "q2": [
+          865
+        ]
+      },
+      "grouped_grid_y_before": 1921,
+      "inactive_row_tiles_skip_mma": true,
+      "resource_comparison": [
+        {
+          "path": "q8_bm128",
+          "kernel": "void <unnamed>::q8_0_mm_tensorcore<(int)128, (bool)0, (bool)0, (bool)1, (bool)1, (bool)0>(const __nv_bfloat16 *, const unsigned char *, void *, unsigned int, unsigned int, unsigned int, unsigned int, float *, unsigned int, const unsigned int *)",
+          "calls": 432,
+          "before": {
+            "dynamic_shared_bytes": 86784,
+            "static_shared_bytes": 4096,
+            "registers_per_thread": 128,
+            "local_bytes_per_thread": 0
+          },
+          "after": {
+            "dynamic_shared_bytes": 62208,
+            "static_shared_bytes": 4096,
+            "registers_per_thread": 125,
+            "local_bytes_per_thread": 0
+          }
+        },
+        {
+          "path": "q8_bm128",
+          "kernel": "void <unnamed>::q8_0_mm_tensorcore<(int)128, (bool)0, (bool)1, (bool)1, (bool)1, (bool)0>(const __nv_bfloat16 *, const unsigned char *, void *, unsigned int, unsigned int, unsigned int, unsigned int, float *, unsigned int, const unsigned int *)",
+          "calls": 28,
+          "before": {
+            "dynamic_shared_bytes": 86784,
+            "static_shared_bytes": 4096,
+            "registers_per_thread": 126,
+            "local_bytes_per_thread": 0
+          },
+          "after": {
+            "dynamic_shared_bytes": 62208,
+            "static_shared_bytes": 4096,
+            "registers_per_thread": 124,
+            "local_bytes_per_thread": 0
+          }
+        },
+        {
+          "path": "q8_bm128",
+          "kernel": "void <unnamed>::q8_0_mm_tensorcore<(int)128, (bool)1, (bool)0, (bool)1, (bool)1, (bool)0>(const __nv_bfloat16 *, const unsigned char *, void *, unsigned int, unsigned int, unsigned int, unsigned int, float *, unsigned int, const unsigned int *)",
+          "calls": 192,
+          "before": {
+            "dynamic_shared_bytes": 86784,
+            "static_shared_bytes": 4096,
+            "registers_per_thread": 128,
+            "local_bytes_per_thread": 0
+          },
+          "after": {
+            "dynamic_shared_bytes": 62208,
+            "static_shared_bytes": 4096,
+            "registers_per_thread": 125,
+            "local_bytes_per_thread": 0
+          }
+        },
+        {
+          "path": "f16_bm128",
+          "kernel": "void <unnamed>::native_tensorcore<__half, (int)128, (bool)1, (bool)1, (bool)1, (bool)1, (bool)0>(const __nv_bfloat16 *, const T1 *, void *, float *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)",
+          "calls": 192,
+          "before": {
+            "dynamic_shared_bytes": 90112,
+            "static_shared_bytes": 4128,
+            "registers_per_thread": 96,
+            "local_bytes_per_thread": 0
+          },
+          "after": {
+            "dynamic_shared_bytes": 73728,
+            "static_shared_bytes": 4128,
+            "registers_per_thread": 95,
+            "local_bytes_per_thread": 0
+          }
+        },
+        {
+          "path": "f32_bm128",
+          "kernel": "void <unnamed>::native_tensorcore<float, (int)128, (bool)1, (bool)1, (bool)1, (bool)1, (bool)0>(const __nv_bfloat16 *, const T1 *, void *, float *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)",
+          "calls": 96,
+          "before": {
+            "dynamic_shared_bytes": 90112,
+            "static_shared_bytes": 4128,
+            "registers_per_thread": 128,
+            "local_bytes_per_thread": 0
+          },
+          "after": {
+            "dynamic_shared_bytes": 65536,
+            "static_shared_bytes": 4128,
+            "registers_per_thread": 125,
+            "local_bytes_per_thread": 0
+          }
+        },
+        {
+          "path": "iq2_group64",
+          "kernel": "void <unnamed>::qwen4exp_iq2_gate_up_grouped_register_prefill<(bool)1, (int)64>(const __nv_bfloat16 *, const unsigned char *, const unsigned char *, const int *, const int *, const int *, __nv_bfloat16 *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int, unsigned int, unsigned int *)",
+          "calls": 96,
+          "before": {
+            "dynamic_shared_bytes": 53248,
+            "static_shared_bytes": 8192,
+            "registers_per_thread": 48,
+            "local_bytes_per_thread": 0
+          },
+          "after": {
+            "dynamic_shared_bytes": 47104,
+            "static_shared_bytes": 8704,
+            "registers_per_thread": 122,
+            "local_bytes_per_thread": 0
+          }
+        },
+        {
+          "path": "q2_group64",
+          "kernel": "void <unnamed>::qwen4exp_q2_expert_mm_grouped_register_prefill<(bool)1, (int)64>(const __nv_bfloat16 *, const unsigned char *, const int *, const int *, const int *, void *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int *)",
+          "calls": 96,
+          "before": {
+            "dynamic_shared_bytes": 41984,
+            "static_shared_bytes": 4096,
+            "registers_per_thread": 40,
+            "local_bytes_per_thread": 0
+          },
+          "after": {
+            "dynamic_shared_bytes": 35840,
+            "static_shared_bytes": 4608,
+            "registers_per_thread": 64,
+            "local_bytes_per_thread": 0
+          }
+        }
+      ]
+    },
+    "actual_graph_replays": 52,
+    "checkpoint_outputs_preserved": [
+      "2K/TG16 two trials",
+      "8K/TG16 two trials"
+    ],
+    "dispatch_source_hashes": 41,
+    "dispatch_audit": "evidence/qwen38-antirez-dgxspark/qwen38-prefill-register-model-20261012-r1/dispatch-audit.json",
+    "remaining_prefill_mechanisms": [
+      "wider N tile shapes and source shape-selection policy"
+    ],
+    "full_original_model_reference_parity": false,
+    "comparative_performance_accepted": false,
+    "earlier_checkpoints_retained": true
+  },
+  "spark_antirez_wider_prefill_20261012": {
+    "performance_reference": "feature/dgx-spark@89eb38d9f552a1b7e8eb0379c7a152baf8e702d4",
+    "upstream_commit": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+    "derived_from": [
+      "kernels/cuda/qmm_prefill.cu shape dispatch/default128x128, raw prefetch, register reuse and L2 mapping",
+      "kernels/cuda/experts_prefill.cu Pre<32,M,2,2,4>64x128 geometry, register reuse and inactive tile skipping",
+      "kernels/cuda/qmm_frag.cuh LaneTile, register MMA and XOR swizzle"
+    ],
+    "derived_helpers": [
+      {
+        "path": "kernels/cuda/spark_decode_tile.cuh",
+        "sha256": "631598ca8fe0136cc5d4494490b9423856c42ddb06946584db35335b31feee57",
+        "aggregate_spdx": "MIT AND Apache-2.0"
+      },
+      {
+        "path": "kernels/cuda/spark_prefill.cuh",
+        "sha256": "7d8ae821008d7686ccbb7875517f39971fb2e7fd4f6ab0e12b71e81e6f27a234",
+        "aggregate_spdx": "MIT AND Apache-2.0"
+      }
+    ],
+    "owned_c17_policy": {
+      "path": "src/cuda_spark_prefill_policy.h",
+      "sha256": "e022fe8b359082c37e94a3d136ddeae19cfd01d961fa652fd38a23ed88a27792",
+      "spdx": "MIT"
+    },
+    "source_encodings": "Original Q8_0/F16/F32/IQ2_XXS/Q2_K bytes; no resident cast/repack/conversion",
+    "compiled_sm121": true,
+    "actual_model_execution": {
+      "dense_calls": {
+        "q8": 652,
+        "f16": 192,
+        "f32": 96
+      },
+      "grouped_calls": {
+        "iq2": 96,
+        "q2": 96
+      },
+      "dense_default_tile": [
+        128,
+        128,
+        2,
+        4,
+        3
+      ],
+      "dense_q8_raw_k": 64,
+      "dense_native_raw_k": 32,
+      "dense_weight_reuse_m_tiles": 4,
+      "grouped_tile": [
+        64,
+        128,
+        2,
+        4
+      ],
+      "grouped_weight_reuse_m_tiles": 2,
+      "xor_activation_swizzle": true,
+      "dense_banded_l2_bytes": 12582912,
+      "banded_grid_arithmetic_bits": 64,
+      "grouped_route_rows": 64,
+      "grouped_grid_x": {
+        "iq2": [
+          5
+        ],
+        "q2": [
+          20
+        ]
+      },
+      "grouped_grid_y": 865,
+      "grouped_register_result_stores": true,
+      "wide_kernels": [
+        {
+          "name": "void lie_spark_prefill::dense_register_prefill<lie_spark_prefill::native_source<__half>, (int)128, (int)128, (int)2, (int)4, (int)3, (bool)1, (bool)0>(const __nv_bfloat16 *, const T1::element *, void *, float *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, const unsigned int *, bool)",
+          "calls": 192,
+          "device_time_ns": 104321568,
+          "graph_node_calls": 0,
+          "dynamic_shared_bytes": 49152,
+          "static_shared_bytes": 128,
+          "registers_per_thread": 127,
+          "local_bytes_per_thread": 0,
+          "cta_calls": 18432,
+          "grid_x": [
+            3
+          ],
+          "grid_y": [
+            16
+          ]
+        },
+        {
+          "name": "void lie_spark_prefill::dense_register_prefill<lie_spark_prefill::native_source<float>, (int)128, (int)128, (int)2, (int)4, (int)3, (bool)1, (bool)0>(const __nv_bfloat16 *, const T1::element *, void *, float *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, const unsigned int *, bool)",
+          "calls": 96,
+          "device_time_ns": 36910464,
+          "graph_node_calls": 0,
+          "dynamic_shared_bytes": 73728,
+          "static_shared_bytes": 128,
+          "registers_per_thread": 129,
+          "local_bytes_per_thread": 0,
+          "cta_calls": 12288,
+          "grid_x": [
+            4
+          ],
+          "grid_y": [
+            16
+          ]
+        },
+        {
+          "name": "void lie_spark_prefill::dense_register_prefill<lie_spark_prefill::q8_source, (int)128, (int)128, (int)2, (int)4, (int)3, (bool)0, (bool)0>(const __nv_bfloat16 *, const T1::element *, void *, float *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, const unsigned int *, bool)",
+          "calls": 432,
+          "device_time_ns": 948935648,
+          "graph_node_calls": 0,
+          "dynamic_shared_bytes": 75264,
+          "static_shared_bytes": 0,
+          "registers_per_thread": 131,
+          "local_bytes_per_thread": 0,
+          "cta_calls": 250368,
+          "grid_x": [
+            1,
+            4,
+            20,
+            48,
+            80,
+            96
+          ],
+          "grid_y": [
+            16
+          ]
+        },
+        {
+          "name": "void lie_spark_prefill::dense_register_prefill<lie_spark_prefill::q8_source, (int)128, (int)128, (int)2, (int)4, (int)3, (bool)0, (bool)1>(const __nv_bfloat16 *, const T1::element *, void *, float *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, const unsigned int *, bool)",
+          "calls": 28,
+          "device_time_ns": 83077664,
+          "graph_node_calls": 0,
+          "dynamic_shared_bytes": 75264,
+          "static_shared_bytes": 0,
+          "registers_per_thread": 131,
+          "local_bytes_per_thread": 0,
+          "cta_calls": 10880,
+          "grid_x": [
+            20,
+            80
+          ],
+          "grid_y": [
+            16
+          ]
+        },
+        {
+          "name": "void lie_spark_prefill::dense_register_prefill<lie_spark_prefill::q8_source, (int)128, (int)128, (int)2, (int)4, (int)3, (bool)1, (bool)0>(const __nv_bfloat16 *, const T1::element *, void *, float *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, const unsigned int *, bool)",
+          "calls": 192,
+          "device_time_ns": 67924352,
+          "graph_node_calls": 0,
+          "dynamic_shared_bytes": 75264,
+          "static_shared_bytes": 0,
+          "registers_per_thread": 131,
+          "local_bytes_per_thread": 0,
+          "cta_calls": 15360,
+          "grid_x": [
+            5
+          ],
+          "grid_y": [
+            16
+          ]
+        }
+      ],
+      "grouped_kernels": {
+        "iq2": [
+          {
+            "name": "void <unnamed>::qwen4exp_iq2_gate_up_grouped_register_prefill<(bool)1, (int)64, (int)128>(const __nv_bfloat16 *, const unsigned char *, const unsigned char *, const int *, const int *, const int *, __nv_bfloat16 *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int, unsigned int, unsigned int *)",
+            "calls": 96,
+            "device_time_ns": 4436374720,
+            "graph_node_calls": 0,
+            "dynamic_shared_bytes": 69632,
+            "static_shared_bytes": 512,
+            "registers_per_thread": 128,
+            "local_bytes_per_thread": 0,
+            "cta_calls": 415200,
+            "grid_x": [
+              5
+            ],
+            "grid_y": [
+              865
+            ]
+          }
+        ],
+        "q2": [
+          {
+            "name": "void <unnamed>::qwen4exp_q2_expert_mm_grouped_register_prefill<(bool)1, (int)64, (int)128>(const __nv_bfloat16 *, const unsigned char *, const int *, const int *, const int *, void *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int *)",
+            "calls": 96,
+            "device_time_ns": 1147703040,
+            "graph_node_calls": 0,
+            "dynamic_shared_bytes": 47104,
+            "static_shared_bytes": 512,
+            "registers_per_thread": 96,
+            "local_bytes_per_thread": 0,
+            "cta_calls": 1660800,
+            "grid_x": [
+              20
+            ],
+            "grid_y": [
+              865
+            ]
+          }
+        ]
+      },
+      "optional_dense_variants_gpu_qualified": 12,
+      "optional_n256_actual_model_selected": false,
+      "source_default_selection": "Tile0 matches performance-reference default; optional shapes exercised by private differential fixture"
+    },
+    "cta_comparison": {
+      "before": {
+        "q8": {
+          "calls": 652,
+          "blocks": 553216
+        },
+        "f16": {
+          "calls": 192,
+          "blocks": 30720
+        },
+        "f32": {
+          "calls": 96,
+          "blocks": 24576
+        },
+        "iq2": {
+          "calls": 96,
+          "blocks": 830400
+        },
+        "q2": {
+          "calls": 96,
+          "blocks": 3321600
+        }
+      },
+      "after": {
+        "q8": {
+          "calls": 652,
+          "blocks": 276608
+        },
+        "f16": {
+          "calls": 192,
+          "blocks": 18432
+        },
+        "f32": {
+          "calls": 96,
+          "blocks": 12288
+        },
+        "iq2": {
+          "calls": 96,
+          "blocks": 415200
+        },
+        "q2": {
+          "calls": 96,
+          "blocks": 1660800
+        }
+      },
+      "before_total": 4760512,
+      "after_total": 2383328,
+      "scope": "Executed CUDA blocks from equal-call-count profiled windows; not a throughput comparison",
+      "f16_tail": "N320 rounds to five N64 or three N128 tiles; F16 block count falls by40%, not50%",
+      "block_reduction_fraction": 0.4993546912600998
+    },
+    "component_validation": {
+      "wide_dense": {
+        "receipt": "../qwen38-wide-n-build-numeric-20261012-r2/collection-review.json",
+        "gpu_bitwise_cases": 192,
+        "shape_variants": 12,
+        "racecheck_cases": 32,
+        "racecheck_errors": 0,
+        "racecheck_warnings": 0,
+        "source_boundary_exceptional_cases": true,
+        "unaligned_and_odd_stride": true,
+        "retained_register_helper_fixture_pass": true,
+        "host_normal_tests": 2,
+        "host_asan_ubsan_tests": 2
+      },
+      "wide_experts": {
+        "receipt": "../qwen38-wide-expert-n-build-numeric-20261012-r1/collection-review.json",
+        "route_tiles": [
+          16,
+          64
+        ],
+        "gate_rows": 65,
+        "down_columns": 137,
+        "exact_grouped_vs_direct": true,
+        "distinct_gate_up_poisoned_repeats": true,
+        "racecheck_errors": 0,
+        "racecheck_warnings": 0,
+        "host_normal_tests": 3,
+        "host_asan_ubsan_tests": 3,
+        "leak_sanitizer_qualified": false
+      }
+    },
+    "exact_checkpoint_outputs_preserved": [
+      "2K/TG16 two trials",
+      "8K/TG16 two trials"
+    ],
+    "dispatch_audit": "evidence/qwen38-antirez-dgxspark/qwen38-wide-prefill-model-20261012-r1/dispatch-audit.json",
+    "remaining_prefill_mechanisms": [],
+    "remaining_acceptance": [
+      "original-model reference quality",
+      "matched throughput",
+      "physical long-context"
+    ],
+    "client_integration": {
+      "executed_client": "synapse-lie-bench CUDA",
+      "complete_model_runtime": true,
+      "http_backend_integrated": false,
+      "source_sha256": {
+        "CMakeLists.txt": "476348d25cb2d238a0509ac1dff64848aab52b04f9e304a6856941cf1ccabc76",
+        "tools/cuda-bench-qwen4exp-main.c": "bec045e483730c1d9dc428e87ab859fd56c6a60442d3a7ab8fc54e67bfbf2e0b",
+        "tools/cuda-bench-qwen4exp.c": "489fde9c7e1cfc558d53e501bbcf18a6949af4d3078a30d247cb74179abc7bb8"
+      }
+    },
+    "full_original_model_reference_parity": false,
+    "comparative_performance_accepted": false,
+    "earlier_checkpoints_retained": true,
+    "source_only_policy_helpers": {
+      "helpers": [
+        "lie_spark_prefill_tile",
+        "lie_spark_prefill_stages"
+      ],
+      "runtime_callers": false,
+      "details": "The C17 shape/stage accessors have no external caller. Actual twelve-shape dispatch and stage-budget calculation execute in spark_prefill.cuh; the C17 eligibility and grouped-width predicates are used."
+    }
+  }
 }

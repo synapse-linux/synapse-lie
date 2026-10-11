@@ -28,10 +28,17 @@ lie_status lie_cuda_graph_context_create(lie_cuda_memory *,uint64_t metadata_bud
  * enqueue bindings to the returned capture stream, then restores them after
  * end, also on failure. Capture stays inside one creator dispatch call. */
 lie_status lie_cuda_graph_capture_begin(lie_cuda_graph_context *,lie_cuda_graph_capture *,void **stream,lie_error *);
-/* End on the same capture stream; remove private routing and instantiate with
- * original AutoFreeOnLaunch/UseNodePriority flags. Retain all partial handles.
- * Finish performs the original outer post-capture device synchronize only on
- * successful body/end; replay returns to the caller's original compute queue. */
+/* Ordered capture on the memory owner's compute stream. It stays behind prior
+ * work in that stream and returns without a device-wide barrier. The captured
+ * body must use only preallocated operands and must not call the memory/cache
+ * allocator; use this mode for static model decode graphs with fixed scratch. */
+lie_status lie_cuda_graph_capture_begin_ordered(lie_cuda_graph_context *,
+    lie_cuda_graph_capture *,void **stream,lie_error *);
+/* End on the active capture stream and instantiate with the original
+ * AutoFreeOnLaunch/UseNodePriority flags. Retain all partial handles. Finish
+ * performs the original outer post-capture device synchronize for allocator-
+ * routed captures; ordered captures remain on the owner's queue without a
+ * device-wide wait. Replay always targets the owner's compute queue. */
 lie_status lie_cuda_graph_capture_end(lie_cuda_graph_context *,lie_cuda_graph_capture *,lie_error *);
 lie_status lie_cuda_graph_capture_finish(lie_cuda_graph_context *,lie_cuda_graph_capture *,lie_error *);
 lie_status lie_cuda_graph_capture_launch(lie_cuda_graph_context *,lie_cuda_graph_capture *,void *stream,lie_error *);

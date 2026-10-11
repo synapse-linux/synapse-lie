@@ -2025,3 +2025,160 @@ background; only that collector releases loans and grants confirmed-token
 credits. Stop-filtered probability copies omit hidden bytes while preserving
 physical token witnesses and token usage. Automatic truncation changes only the
 job-owned admission copy; the client retains the originally submitted history.
+
+## Qwen4Exp dense split-K workspace ABI
+
+The current descriptors and implementations compile/link together with
+CUDA13.0.88/SM121 on Spark. October12 cluster/numerical fixtures pass104 exact
+GPU cases and retained Q8/native comparisons. Original-model2K/8K outputs
+preserve the preceding checkpoint. Full original-reference/performance gates
+remain open; earlier compilation-only statements below describe prior states.
+
+The direct Q8_0 CUDA matmul is ABI 4. Its appended optional `partials` loan
+provides F32 `[split_k, M, N]` storage for the shape-selected cross-CTA split-K
+path (up to 32 K slices); the operator reduces slices in ascending order into
+the requested F32 or BF16 output. A null span retains the standalone two/four
+warp-local split-K policy. Partial storage is caller-owned, aligned to four
+bytes, disjoint from inputs/output/status, and live through completion on the
+borrowed stream. `lie_cuda_q8_0_mm_partial_bytes` reports its required capacity
+without inspecting a device or allocating memory.
+
+Qwen4Exp dense descriptors now carry a `q8_partials` loan through HC readout,
+QSA, GDN, MoE/router and PLE. The decoder workspace planner reserves one
+maximum-sized span with a whole-forward lifetime and binds it to those
+operators, including the final HC mixer. The scratch is reused because every
+projection is ordered on the same stream. The nested descriptor layout changes
+are versioned by their public ABI constants: Q8 matmul 4; HC readout 5;
+attention 2; GDN 3; MoE 3; router 2; PLE 2; FFN 3; recurrent layer 4;
+attention layer 3; head 2; and compute 4. Rebuild all consumers of these
+headers together. This contract describes the submitted implementation; CUDA
+compilation and device qualification are separate evidence gates.
+
+The original-format F16/F32 matmul (`cuda_qwen4exp_scalar_mm.h`, historical API
+name) is ABI 2. It now reports selected M/N tile dimensions and split count,
+and accepts an appended optional F32 `partials` loan. Wide K64-aligned matrices
+use 16x64 or 128x64 Tensor Core tiles, two BF16 weight components for F16 or
+three for F32, and up to 32 cross-CTA K slices. Prefetch has three staging
+slots except wide F32 BM128, which uses two: its larger original source and
+third component plane otherwise exceed the per-CTA shared-memory budget on
+GB10 and select synchronous fallback. Source arithmetic, tile dimensions,
+component order and ordered K reduction remain unchanged. A tile
+whose source cannot be represented by those components recomputes from the
+original weights. Narrow/irregular shapes use the scalar operator. No cast or
+repacking changes the resident weight format. The legacy-named `q8_partials`
+workspace loan now budgets native F16/F32 and BF16 projections as well as Q8_0;
+BF16 dispatch uses the Spark split-K planner when a loan is supplied. Rebuild
+all consumers of the native matmul header. No CUDA compilation or numerical
+qualification follows from the host contracts.
+
+The Q8/native BM16 and IQ2/Q2 short-route CUDA kernels now use the shared
+Spark-derived `spark_decode_tile.cuh` register MMA/ldmatrix helper and LaneTile
+geometry. This is private numerical implementation: descriptors, arena loans,
+streams, split-K reduction order and public ABI versions do not change. Existing
+K16/high/low/tail accumulation order and original resident source formats remain;
+BM128/grouped prefill keeps its preceding WMMA body. Ten synthetic register/WMMA
+GPU comparisons pass bitwise. The subsequent short-row implementation decodes
+original weights into BF16 component pairs directly in each lane's registers
+and uses XOR-swizzled activation chunks with matching ldmatrix addresses.
+It removes shared dequantized weight planes, retaining raw-byte prefetch,
+component order and native exceptional-value source recomputation. Twenty
+additional direct/swizzled GPU comparisons, original-format fixtures, filtered
+racecheck and2K/8K checkpoint-token preservation pass. The public contracts and
+arena loans stay unchanged. BM128/grouped prefill still uses shared component
+planes; cluster split-K remains open. See `docs/PROGRESS.md` for the qualified
+scope and the measured per-CTA shared-memory reduction.
+
+The subsequent cluster implementation preserves Q8 ABI4/native ABI2 and the
+same required partial loan/capacity/lifetime. Eligible BM16 with2/4/8 slices
+uses ordered distributed shared-memory reduction and leaves that loan untouched.
+Capability/occupancy is checked before submission; unsupported geometry,
+BM128 and larger splits retain the buffered reducer. Submitted launch errors
+propagate without fallback/retry. Device cluster barriers are internal; no
+host synchronization, allocation or thread is added. Native exceptional source
+recomputation joins the same cluster barriers even when only one K slice
+requires it. Final BF16/F32 output rounds only after ascending slice addition.
+104 exact component cases, guard/scratch preservation, six graph replays and
+filtered racecheck pass. Actual-model execution selects8,310 Q8 and1,440 F32
+clusters; F16 BM16's32 slices retain buffered reduction.2K/8K checkpoint tokens
+are preserved; this does not establish complete reference/performance parity.
+
+The subsequent prefill adaptation extends direct lane fragments and XOR
+activation swizzle to BM128 and grouped experts without changing public
+structures, versions, arena loans or stream ownership. Dense BM128 reuses a
+decoded fragment across eight M16 tiles and applies12 MiB L2 row bands with
+64-bit flattened-grid arithmetic. The existing shared expert planner's
+`route_tile=0` default selects64 routes; explicit16 remains supported, while
+explicit64 remains rejected by the existing public planner contract. The C17
+expert launch planner derives grid groups from the resolved tile, rather than
+assuming16. CUDA stages route metadata cooperatively, reuses weight fragments
+across four M16 tiles and skips wholly inactive tiles. Logical640/physical768
+Q2 down padding, per-output accumulation/component order, final rounding,
+sticky status and raw resident weight formats are retained. Shared decoded
+weight planes are removed. Component comparisons, filtered racecheck and
+three focused normal/ASan/UBSan CTests pass; the complete model executes1,132
+new prefill calls and preserves all four2K/8K checkpoint outputs. Wider N tiles
+and source shape policy remain open. This is execution/preservation evidence,
+not complete original-reference or performance parity.
+
+The wider-prefill implementation keeps those ABI versions and operand/arena
+layouts. For M>128/N>=128/K64-aligned dense shapes, the host plan now reports
+N128 grid geometry. The numerical kernel uses source-default128x128/eight
+warps, four M16 fragments per warp and native K32 or Q8 K64 raw stages. All12
+source shape variants (M64/128,N64/128/256,warp/stage table) are implemented;
+optional variants are exercised through private GPU differential controls,
+while normal inference selects source tile0. Requested stage depth is capped
+by an88 KiB dynamic budget for the original source format. Unsupported opt-in
+shared memory can fall back to a one-stage launch before submission; submitted
+launch failures propagate. N64-based split selection/loan sizes and per-N64
+native exceptional source-FMA fallback remain unchanged, independently of the
+new grid width. Grouped64-route/N>=128 experts now report N128 grid geometry,
+use the source64x128/eight-warp tile and store Q2/SwiGLU outputs directly from
+registers.16-route/narrow output operation retains N64. GPU qualification
+covers192 dense comparisons,65-row/137-column grouped tails and filtered
+racechecks; the model executes940 dense and192 expert wide calls while all
+four2K/8K checkpoint outputs remain exact. This closes the recorded prefill
+mechanisms, not the original-reference/performance acceptance gates.
+
+HC readout ABI 5 fuses Q8_0/F16 up projection and ordered stream mixing with
+Tensor Core arithmetic. Its `up_output` loan is optional for a Q8_0/F16
+`[320,10240]` up view: an empty span has zero planned bytes, while a supplied
+span requires the full BF16 `[rows,10240]` extent and remains disjoint/live
+through completion. A half-null, short or overlapping supplied loan is rejected.
+BF16/F32 up source formats require this intermediate and retain separate
+operators. Original F16 weights use two exact transient BF16 components and
+two staging slots, retaining the Spark32x128/eight-warp prefill tile without
+creating a second persistent weight representation. Nonfinite F16 source
+weights trigger the native operator's source-FMA/warp-reduction recomputation
+for the corresponding logical N64 tile. The numerical stage boundaries remain BF16 projection, BF16 sigmoid,
+BF16 product, ascending-stream FP32 sum and BF16 averaged result. Large-tile
+shared-memory rejection falls back to the small fused Tensor Core tile, with no
+allocation or host synchronization. ABI 4 and older descriptors are rejected; rebuild
+consumers together. The generic head workspace remains conservative. The new
+GPU parity fixture compares Q8 and F16 projection/mix, optional intermediates,
+unaligned sources, F16 subnormal/nonfinite weights and an M2048 prefill window.
+Its current CUDA compilation/numerical results are tracked in `docs/PROGRESS.md`.
+
+Within-layer HC branch/writeback and the following FFN readout use a private
+paired continuation. It requires matching rows, stream, H and partial-sum
+loans and a disjoint full normalization output. Validation occurs before any
+parent-layer CUDA submission. Public descriptors and standalone operations
+retain their existing ABI; the continuation skips only normalization already
+produced by the paired writeback. There is no new allocation or host wait.
+
+The decoder also pairs grouped-MoE writeback with the following layer's
+attention normalization through private C17 continuations. All adjacent edges
+are validated before submission; none crosses PLE or a capture-range boundary.
+H/PSS, row count and stream must match, and the normalized output must be
+disjoint from every live grouped-MoE operand. Standalone layer/FFN calls retain
+their unfused public behavior. Both REC/QSA attention normalization outputs
+use workspace family13 (slot0, lifetime0..4), shared across sequential layers
+and disjoint from all other transient loans. The scratch is included in the
+existing arena budget; public structures and ABI versions do not change.
+
+Qwen4Exp decoder ABI1 retains its layout and caller-owned H/PSS loans. Before
+layer0 and after the in-place PLE residual update, it now queues the existing
+mode0 HC writeback reduction with HOUT==H. This produces ordered F32 partial
+sums from the current BF16 residual without changing H, allocating storage or
+waiting on the device. PSS need not be initialized before a fresh embedding
+window; each producer and following readout stay ordered on the same borrowed
+stream. A failed reduction submission prevents subsequent layer submission.

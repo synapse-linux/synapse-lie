@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-#define LIE_CUDA_QWEN4EXP_MOE_ABI 2u
+#define LIE_CUDA_QWEN4EXP_MOE_ABI 3u
 typedef struct {
     uint32_t abi_version, struct_bytes, rows, input_stride;
     float swiglu_limit;
@@ -23,6 +23,7 @@ typedef struct {
     /* Private grouped route-map scratch. Supply capacities reported by the
      * planner for multi-row calls; single-row decode does not read these. */
     lie_cuda_span route_members, route_items, route_counts, route_rank, route_hist;
+    lie_cuda_span q8_partials;
 } lie_cuda_qwen4exp_moe_args;
 
 typedef struct {

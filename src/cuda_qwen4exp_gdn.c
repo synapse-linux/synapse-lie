@@ -155,10 +155,11 @@ lie_status lie_cuda_qwen4exp_gdn_validate(const lie_cuda_qwen4exp_gdn_args *a,
     /* The selected caller buffers and all GDN-owned state loans are mutually
      * disjoint; only core_args intentionally aliases GDN projection/output. */
     const lie_cuda_span own[]={a->x,a->projected,a->packed_projection,
-        a->value_output,a->branch_output};
+        a->value_output,a->branch_output,a->q8_partials};
     const uint64_t own_bytes[]={z.input_bytes,z.projected_bytes,
-        z.packed_projection_bytes,z.value_output_bytes,z.branch_output_bytes};
-    for(unsigned i=0;i<5;++i)for(unsigned j=0;j<i;++j)
+        z.packed_projection_bytes,z.value_output_bytes,z.branch_output_bytes,
+        a->q8_partials.bytes};
+    for(unsigned i=0;i<6;++i)for(unsigned j=0;j<i;++j)
         if(overlap(own[i],own_bytes[i],own[j],own_bytes[j]))
             return invalid(e,"Qwen4Exp GDN input and workspaces overlap");
     for(unsigned i=0;i<LIE_GDN_BUFFER_COUNT;++i) {
@@ -166,7 +167,8 @@ lie_status lie_cuda_qwen4exp_gdn_validate(const lie_cuda_qwen4exp_gdn_args *a,
         if(overlap(a->projected,z.projected_bytes,g.buffers[i],gz.bytes[i])||
            overlap(a->packed_projection,z.packed_projection_bytes,g.buffers[i],gz.bytes[i])||
            overlap(a->branch_output,z.branch_output_bytes,g.buffers[i],gz.bytes[i])||
-           overlap(a->x,z.input_bytes,g.buffers[i],gz.bytes[i]))
+           overlap(a->x,z.input_bytes,g.buffers[i],gz.bytes[i])||
+           overlap(a->q8_partials,a->q8_partials.bytes,g.buffers[i],gz.bytes[i]))
             return invalid(e,"Qwen4Exp GDN workspace overlaps recurrent state or scratch");
     }
     if(overlap(a->branch_output,z.branch_output_bytes,a->value_output,z.value_output_bytes)||
@@ -174,19 +176,20 @@ lie_status lie_cuda_qwen4exp_gdn_validate(const lie_cuda_qwen4exp_gdn_args *a,
        overlap(a->branch_output,z.branch_output_bytes,a->projected,z.projected_bytes))
         return invalid(e,"Qwen4Exp GDN output overlaps an intermediate");
     const lie_cuda_span status_operands[]={a->x,a->projected,a->packed_projection,
-        a->value_output,a->branch_output};
+        a->value_output,a->branch_output,a->q8_partials};
     const uint64_t status_operand_bytes[]={z.input_bytes,z.projected_bytes,
-        z.packed_projection_bytes,z.value_output_bytes,z.branch_output_bytes};
-    for(unsigned i=0;i<5;++i)if(overlap(a->status,sizeof(uint32_t),
+        z.packed_projection_bytes,z.value_output_bytes,z.branch_output_bytes,
+        a->q8_partials.bytes};
+    for(unsigned i=0;i<6;++i)if(overlap(a->status,sizeof(uint32_t),
         status_operands[i],status_operand_bytes[i]))
         return invalid(e,"Qwen4Exp GDN status overlaps an input or output loan");
     const lie_cuda_qwen4exp_tensor_view *weights[]={&a->qkv,&a->gate,&a->beta,
         &a->alpha,&a->convolution,&a->a_log,&a->dt_bias,&a->norm,&a->output};
     const lie_cuda_span *mutable_spans[]={&a->projected,&a->packed_projection,
-        &a->value_output,&a->branch_output};
+        &a->value_output,&a->branch_output,&a->q8_partials};
     const uint64_t mutable_bytes[]={z.projected_bytes,z.packed_projection_bytes,
-        z.value_output_bytes,z.branch_output_bytes};
-    for(unsigned i=0;i<9;++i)for(unsigned j=0;j<4;++j)
+        z.value_output_bytes,z.branch_output_bytes,a->q8_partials.bytes};
+    for(unsigned i=0;i<9;++i)for(unsigned j=0;j<5;++j)
         if(overlap(weights[i]->encoded,weights[i]->encoded.bytes,
                    *mutable_spans[j],mutable_bytes[j]))
             return invalid(e,"Qwen4Exp GDN mutable loan overlaps a source weight");
@@ -219,20 +222,25 @@ lie_status lie_cuda_qwen4exp_gdn_enqueue(const lie_cuda_qwen4exp_gdn_args *a,
     const lie_cuda_span gate=slice(a->projected,qkv_bytes,gate_bytes);
     const lie_cuda_span beta=slice(a->projected,qkv_bytes+gate_bytes,beta_bytes);
     const lie_cuda_span alpha=slice(a->projected,qkv_bytes+gate_bytes+beta_bytes,beta_bytes);
-    s=lie_cuda_qwen4exp_dense_mm_enqueue(&a->qkv,a->rows,a->input_stride,a->x,qkv,0,a->stream,e);
+    s=lie_cuda_qwen4exp_dense_mm_enqueue_with_partials(&a->qkv,a->rows,
+        a->input_stride,a->x,qkv,0,a->stream,a->q8_partials,e);
     if(s!=LIE_OK)return s;
-    s=lie_cuda_qwen4exp_dense_mm_enqueue(&a->gate,a->rows,a->input_stride,a->x,gate,0,a->stream,e);
+    s=lie_cuda_qwen4exp_dense_mm_enqueue_with_partials(&a->gate,a->rows,
+        a->input_stride,a->x,gate,0,a->stream,a->q8_partials,e);
     if(s!=LIE_OK)return s;
-    s=lie_cuda_qwen4exp_dense_mm_enqueue(&a->beta,a->rows,a->input_stride,a->x,beta,0,a->stream,e);
+    s=lie_cuda_qwen4exp_dense_mm_enqueue_with_partials(&a->beta,a->rows,
+        a->input_stride,a->x,beta,0,a->stream,a->q8_partials,e);
     if(s!=LIE_OK)return s;
-    s=lie_cuda_qwen4exp_dense_mm_enqueue(&a->alpha,a->rows,a->input_stride,a->x,alpha,0,a->stream,e);
+    s=lie_cuda_qwen4exp_dense_mm_enqueue_with_partials(&a->alpha,a->rows,
+        a->input_stride,a->x,alpha,0,a->stream,a->q8_partials,e);
     if(s!=LIE_OK)return s;
     s=lie_cuda_qwen4exp_gdn_pack_enqueue(a->rows,a->projected,a->packed_projection,a->stream,e);
     if(s!=LIE_OK)return s;
     lie_cuda_gdn_args g=core_args(a);
     s=lie_cuda_gdn_guard_enqueue(&g,a->status,e);if(s!=LIE_OK)return s;
-    s=lie_cuda_qwen4exp_dense_mm_enqueue(&a->output,a->rows,VALUE,
-        a->value_output,a->branch_output,0,a->stream,e);if(s!=LIE_OK)return s;
+    s=lie_cuda_qwen4exp_dense_mm_enqueue_with_partials(&a->output,a->rows,VALUE,
+        a->value_output,a->branch_output,0,a->stream,a->q8_partials,e);
+    if(s!=LIE_OK)return s;
     const uint64_t last_row_offset=(uint64_t)(a->rows-1u)*HIDDEN*2u;
     lie_cuda_span last_output=slice(a->branch_output,last_row_offset,HIDDEN*2u);
     int code=lie_cuda_qwen4exp_gdn_status_or_async(a->stream,

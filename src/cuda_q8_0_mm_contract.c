@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/cuda_q8_0_mm.h"
+#include "cuda_spark_prefill_policy.h"
 #include <limits.h>
 #include <stdio.h>
 
@@ -15,6 +16,33 @@ static int span_valid(lie_cuda_span s,uint64_t bytes,unsigned alignment) {
 static int overlaps(lie_cuda_span a,uint64_t an,lie_cuda_span b,uint64_t bn) {
     uintptr_t x=(uintptr_t)a.data,y=(uintptr_t)b.data;
     return an && bn && (x<y?y-x<an:x-y<bn);
+}
+
+static uint32_t cross_cta_split(uint32_t m,uint32_t n,uint32_t k) {
+    if(n<64u||k%64u)return 1u;
+    const uint32_t rows_per_cta=m>128u?128u:16u;
+    const uint64_t row_tiles=((uint64_t)m+rows_per_cta-1u)/rows_per_cta;
+    const uint64_t column_tiles=((uint64_t)n+63u)/64u;
+    const uint64_t output_tiles=row_tiles*column_tiles;
+    const uint32_t blocks=k/64u;
+    uint32_t split=1u;
+    while(split<32u&&output_tiles*split<160u&&
+          blocks%(split*2u)==0u&&blocks/(split*2u)>=1u)
+        split*=2u;
+    return split;
+}
+
+lie_status lie_cuda_q8_0_mm_partial_bytes(uint32_t m,uint32_t n,uint32_t k,
+    uint64_t *bytes,uint32_t *split_k,lie_error *e) {
+    if(!m||!n||!k||m>262140u||n>INT_MAX||k>INT_MAX||k%32u||!bytes||!split_k)
+        return invalid(e,"Invalid Q8_0 partial-scratch shape");
+    const uint32_t split=cross_cta_split(m,n,k);
+    const uint64_t elements=(uint64_t)m*n;
+    if(split>1u&&elements>UINT64_MAX/(4u*split))
+        return invalid(e,"Q8_0 partial-scratch extent overflows");
+    *split_k=split;
+    *bytes=split>1u?elements*split*4u:0u;
+    return LIE_OK;
 }
 
 lie_status lie_cuda_q8_0_mm_plan(const lie_cuda_q8_0_mm_args *a,
@@ -38,11 +66,33 @@ lie_status lie_cuda_q8_0_mm_plan(const lie_cuda_q8_0_mm_args *a,
     const uint64_t output_bytes=elements*(a->output_f32?4u:2u);
     if(weight_bytes>SIZE_MAX || input_bytes>SIZE_MAX || output_bytes>SIZE_MAX)
         return invalid(e,"Q8_0 matmul exceeds addressable memory");
-    const uint32_t rows_per_cta=a->m>=16u?16u:4u;
+    const int tensorcore=a->n>=64u;
+    uint32_t split_k=1u;
+    const int has_partials=a->partials.data||a->partials.bytes;
+    uint64_t partials_bytes=0;
+    if(has_partials) {
+        if(!a->partials.data||!a->partials.bytes)
+            return invalid(e,"Q8_0 partial scratch must provide both pointer and capacity");
+        lie_status ps=lie_cuda_q8_0_mm_partial_bytes(a->m,a->n,a->k,
+            &partials_bytes,&split_k,e);
+        if(ps!=LIE_OK)return ps;
+    } else if(tensorcore&&a->m<=128u&&a->k%64u==0u) {
+        const uint32_t tiles=(a->n+63u)/64u,blocks=a->k/64u;
+        const uint64_t row_tiles=((uint64_t)a->m+15u)/16u;
+        while(split_k<4u&&row_tiles*(uint64_t)tiles*split_k<160u&&
+              blocks%(split_k*2u)==0u&&blocks/(split_k*2u)>=1u)
+            split_k*=2u;
+    }
+    const uint32_t rows_per_cta=tensorcore?(a->m>128u?128u:16u):
+        (a->m>=16u?16u:4u);
+    const uint32_t columns_per_cta=lie_spark_prefill_eligible(a->m,a->n,a->k)?128u:
+        tensorcore?(has_partials?64u:64u/split_k):4u;
     *out=(lie_cuda_q8_0_mm_sizes){
         .input_bytes=input_bytes,.weight_bytes=weight_bytes,.output_bytes=output_bytes,
+        .partials_bytes=partials_bytes,.split_k=split_k,
         .rows_per_cta=rows_per_cta,
-        .grid_m=(a->m+rows_per_cta-1u)/rows_per_cta,.grid_n=(a->n+3u)/4u
+        .grid_m=(a->m+rows_per_cta-1u)/rows_per_cta,
+        .grid_n=(a->n+columns_per_cta-1u)/columns_per_cta
     };
     return LIE_OK;
 }
@@ -54,11 +104,15 @@ lie_status lie_cuda_q8_0_mm_validate(const lie_cuda_q8_0_mm_args *a,
     if(status!=LIE_OK)return status;
     if(!a->stream || !span_valid(a->x,s.input_bytes,2) ||
        !span_valid(a->weights,s.weight_bytes,2) ||
-       !span_valid(a->output,s.output_bytes,a->output_f32?4u:2u))
+       !span_valid(a->output,s.output_bytes,a->output_f32?4u:2u) ||
+       (s.partials_bytes&&!span_valid(a->partials,s.partials_bytes,4)))
         return invalid(e,"Invalid Q8_0 matmul stream or buffer loan");
     if(overlaps(a->x,s.input_bytes,a->weights,s.weight_bytes) ||
        overlaps(a->output,s.output_bytes,a->x,s.input_bytes) ||
-       overlaps(a->output,s.output_bytes,a->weights,s.weight_bytes))
+       overlaps(a->output,s.output_bytes,a->weights,s.weight_bytes) ||
+       (s.partials_bytes&&(overlaps(a->partials,s.partials_bytes,a->x,s.input_bytes)||
+        overlaps(a->partials,s.partials_bytes,a->weights,s.weight_bytes)||
+        overlaps(a->partials,s.partials_bytes,a->output,s.output_bytes))))
         return invalid(e,"Q8_0 matmul buffers overlap");
     *out=s;
     return LIE_OK;
@@ -71,7 +125,8 @@ lie_status lie_cuda_q8_0_mm_guard_validate(const lie_cuda_q8_0_mm_args *a,
     if(status!=LIE_OK)return status;
     if(!span_valid(guard,4,4)||overlaps(guard,4,a->x,s.input_bytes)||
        overlaps(guard,4,a->weights,s.weight_bytes)||
-       overlaps(guard,4,a->output,s.output_bytes))
+       overlaps(guard,4,a->output,s.output_bytes)||
+       (s.partials_bytes&&overlaps(guard,4,a->partials,s.partials_bytes)))
         return invalid(e,"Invalid Q8_0 upstream status span");
     if(out)*out=s;
     return LIE_OK;

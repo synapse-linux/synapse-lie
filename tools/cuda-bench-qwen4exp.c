@@ -252,7 +252,10 @@ int lie_antirez_q2_bench_main(int argc,char **argv) {
     lie_io_options io_options={.slots=2,.argument_bytes=sizeof(lie_qwen4exp_ple_table_gather_request),.workers=4,.memory_budget_bytes=SIZE_MAX};
     size_t io_bytes=0;if(lie_io_storage(&io_options,&io_bytes)!=LIE_IO_OK){fputs("Cannot size bounded PLE I/O queue\n",stderr);result=2;goto done;}io_options.memory_budget_bytes=io_bytes;
     lie_cuda_memory_options mo={LIE_CUDA_MEMORY_ABI,sizeof(mo),{LIE_CACHE_POOL_ABI,sizeof(lie_cache_pool_options),8192,8192,budget},UINT64_MAX};
-    uint64_t mem_metadata=0;s=lie_cuda_memory_plan(&mo,&mem_metadata,&e);if(s!=LIE_OK){diagnostic("CUDA allocator plan",s,&e);result=2;goto done;}mo.metadata_budget_bytes=mem_metadata;
+    /* Decode graph ownership uses the shared queued allocator, including its
+     * bounded event/private-pool metadata. Plan and create the same profile. */
+    const uint32_t memory_events=128u;
+    uint64_t mem_metadata=0;s=lie_cuda_memory_plan_queued(&mo,memory_events,&mem_metadata,&e);if(s!=LIE_OK){diagnostic("CUDA allocator plan",s,&e);result=2;goto done;}mo.metadata_budget_bytes=mem_metadata;
     int device=-1,sms=0,threads=0;cudaError_t ce=cudaGetDevice(&device);if(ce==cudaSuccess)ce=cudaDeviceGetAttribute(&sms,cudaDevAttrMultiProcessorCount,device);
     if(ce==cudaSuccess)ce=cudaDeviceGetAttribute(&threads,cudaDevAttrMaxThreadsPerMultiProcessor,device);
     if(ce!=cudaSuccess){fprintf(stderr,"CUDA device query failed: %s\n",cudaGetErrorString(ce));goto done;}
@@ -313,7 +316,7 @@ int lie_antirez_q2_bench_main(int argc,char **argv) {
         fputs("Known model allocations leave no CUDA workspace headroom\n",stderr);
         result=2;goto done;
     }
-    s=lie_cuda_memory_create(&mo,&memory,&e);if(s==LIE_OK)s=lie_cuda_direct_reader_create(memory,reader_budget,&reader,&e);
+    s=lie_cuda_memory_create_queued(&mo,memory_events,&memory,&e);if(s==LIE_OK)s=lie_cuda_direct_reader_create(memory,reader_budget,&reader,&e);
     if(s==LIE_OK)s=lie_cuda_qwen4exp_weights_create(model,lie_cuda_direct_reader_reader(reader),memory,&wo,&weights,&e);
     if(s==LIE_OK)s=lie_cuda_qwen4exp_weights_load(weights,&e);
     if(s==LIE_OK)s=lie_cuda_direct_reader_synchronize(reader,&e);

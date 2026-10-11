@@ -1,13 +1,20 @@
 /* SPDX-License-Identifier: MIT */
 /* C17 owner for the complete original-weight Antirez Qwen4Exp AR window. */
 #include "lie/cuda_qwen4exp_runtime.h"
+#include "lie/cuda_qwen4exp_graph_contract.h"
 #include "lie/cuda_reduce.h"
+#include "lie/cuda_graph_context.h"
 #include <cuda_runtime_api.h>
 #include <pthread.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+
+typedef struct {
+    lie_cuda_graph_capture prefix,suffix;
+    uint32_t parity,cache_capacity,context_bucket;
+} qwen4exp_decode_graph;
 
 struct lie_cuda_qwen4exp_runtime {
     pthread_t owner;
@@ -26,6 +33,13 @@ struct lie_cuda_qwen4exp_runtime {
     lie_cuda_qwen4exp_attention_layer_args attention[LIE_QWEN4EXP_Q2_LAYERS];
     lie_cuda_qwen4exp_ple_args ple;
     lie_cuda_qwen4exp_compute_args compute;
+    lie_cuda_qwen4exp_compute_args capture_compute;
+    lie_cuda_qwen4exp_decoder_layer capture_layers[LIE_QWEN4EXP_Q2_LAYERS];
+    lie_cuda_qwen4exp_recurrent_layer_args capture_recurrent[LIE_QWEN4EXP_Q2_LAYERS];
+    lie_cuda_qwen4exp_attention_layer_args capture_attention[LIE_QWEN4EXP_Q2_LAYERS];
+    lie_cuda_qwen4exp_ple_args capture_ple;
+    lie_cuda_graph_context *graph_context;
+    qwen4exp_decode_graph *decode_graphs,*active_graph;
     lie_cuda_row_reduce_device argmax_device;
     lie_cuda_reduce_sizes argmax_sizes;
     lie_cuda_span argmax_indices,argmax_scratch;
@@ -41,6 +55,7 @@ struct lie_cuda_qwen4exp_runtime {
     lie_status pending_error,last_error;
     lie_error pending_diagnostic;
     uint32_t has_ple_ticket,preple_submitted,compute_done,committed,vocabulary,memory_pinned;
+    uint32_t graph_cache_limit,graph_cache_slots,graph_disabled;
     uint64_t workspace_bytes,generation;
 };
 
@@ -63,6 +78,133 @@ static int round_up(size_t value,size_t alignment,size_t *out) {
     size_t mask=alignment-1u;
     if(value>SIZE_MAX-mask)return 0;
     *out=(value+mask)&~mask;return 1;
+}
+static lie_status graph_pair_clear(lie_cuda_qwen4exp_runtime *r,
+    qwen4exp_decode_graph *g,lie_error *e) {
+    if(!r||!g||!r->graph_context)
+        return fail(e,LIE_INVALID,"Qwen4Exp decode graph owner is unavailable");
+    lie_status s=lie_cuda_graph_capture_close(r->graph_context,&g->prefix,e);
+    if(s!=LIE_OK)return s;
+    s=lie_cuda_graph_capture_close(r->graph_context,&g->suffix,e);
+    if(s!=LIE_OK)return s;
+    memset(g,0,sizeof(*g));return LIE_OK;
+}
+static lie_status graph_cache_clear(lie_cuda_qwen4exp_runtime *r,lie_error *e) {
+    if(!r||!r->decode_graphs||!r->graph_context)
+        return fail(e,LIE_INVALID,"Qwen4Exp decode graph cache is unavailable");
+    for(uint32_t i=0;i<r->graph_cache_slots*2u;++i) {
+        lie_status s=graph_pair_clear(r,&r->decode_graphs[i],e);
+        if(s!=LIE_OK)return s;
+    }
+    r->active_graph=NULL;return LIE_OK;
+}
+static lie_status graph_for_window(lie_cuda_qwen4exp_runtime *r,
+    uint32_t rows,uint32_t parity,uint32_t cache_capacity,uint32_t end,
+    qwen4exp_decode_graph **out,lie_error *e) {
+    if(!out)return fail(e,LIE_INVALID,"Missing Qwen4Exp graph window output");
+    *out=NULL;
+    if(r->graph_disabled)return LIE_OK;
+    /* Spark's static graph cache targets autoregressive decode. Prefill remains
+     * on the direct path so large row windows retain the PLE/compute overlap. */
+    if(rows!=1u)return LIE_OK;
+    if(!r->graph_context||!r->decode_graphs||parity>1u||
+       !cache_capacity||end>r->options.context_capacity)
+        return fail(e,LIE_INVALID,"Qwen4Exp decode graph has invalid state geometry");
+    uint32_t slot=0,bucket=0;
+    lie_status s=lie_cuda_qwen4exp_graph_cache_slot(r->graph_cache_limit,
+        cache_capacity,&slot,e);if(s!=LIE_OK)return s;
+    if(slot>=r->graph_cache_slots)
+        return fail(e,LIE_BACKEND_FAILED,"Qwen4Exp decode graph cache slot exceeds its admission");
+    s=lie_cuda_qwen4exp_graph_context_bucket(cache_capacity,end,&bucket,e);
+    if(s!=LIE_OK)return s;
+    qwen4exp_decode_graph *g=&r->decode_graphs[(size_t)parity*r->graph_cache_slots+slot];
+    if((g->prefix.owner||g->suffix.owner)&&
+       (g->parity!=parity||g->cache_capacity!=cache_capacity||
+        g->context_bucket!=bucket))
+    {
+        /* A clamped context bucket can change while cache capacity stays the
+         * same (at a final non-step-aligned capacity). Retire its graph pair
+         * before reusing this bounded key slot. */
+        s=graph_pair_clear(r,g,e);if(s!=LIE_OK)return s;
+    }
+    g->parity=parity;g->cache_capacity=cache_capacity;g->context_bucket=bucket;
+    *out=g;return LIE_OK;
+}
+static void stream_readout(lie_cuda_qwen4exp_hc_readout_args *a,void *stream) {
+    a->stream=stream;
+}
+static void stream_ffn(lie_cuda_qwen4exp_ffn_args *a,void *stream) {
+    stream_readout(&a->readout,stream);a->moe.stream=stream;
+    a->grouped_writeback.stream=stream;
+}
+static void capture_bind(lie_cuda_qwen4exp_runtime *r,void *stream,
+    uint32_t context_bucket) {
+    r->capture_compute=r->compute;r->capture_ple=r->ple;
+    memcpy(r->capture_layers,r->layers,sizeof(r->capture_layers));
+    memcpy(r->capture_recurrent,r->recurrent,sizeof(r->capture_recurrent));
+    memcpy(r->capture_attention,r->attention,sizeof(r->capture_attention));
+    r->capture_compute.decoder.layers=r->capture_layers;
+    r->capture_compute.decoder.ple=&r->capture_ple;
+    r->capture_compute.embedding.stream=stream;
+    r->capture_compute.head.mixer.stream=stream;
+    r->capture_ple.ple.stream=stream;
+    for(uint32_t i=0;i<LIE_QWEN4EXP_Q2_LAYERS;++i) {
+        if(r->capture_layers[i].kind==LIE_QWEN4EXP_RECURRENT) {
+            lie_cuda_qwen4exp_recurrent_layer_args *a=&r->capture_recurrent[i];
+            stream_readout(&a->attention_readout,stream);
+            a->recurrent.stream=stream;a->recurrent.gdn.stream=stream;
+            a->attention_writeback.stream=stream;stream_ffn(&a->ffn,stream);
+            r->capture_layers[i].operation.recurrent=a;
+        } else {
+            lie_cuda_qwen4exp_attention_layer_args *a=&r->capture_attention[i];
+            lie_cuda_qwen4exp_attention_args *t=&a->attention;
+            stream_readout(&a->attention_readout,stream);
+            t->stream=stream;t->prep.stream=stream;t->index.stream=stream;
+            t->selection.stream=stream;t->attention.stream=stream;
+            t->gate.stream=stream;
+            t->prep.context=context_bucket;t->index.context=context_bucket;
+            t->selection.context=context_bucket;t->attention.context=context_bucket;
+            a->attention_writeback.stream=stream;stream_ffn(&a->ffn,stream);
+            r->capture_layers[i].operation.attention=a;
+        }
+    }
+}
+static lie_status graph_capture_disable(lie_cuda_qwen4exp_runtime *r,
+    lie_error *e) {
+    r->graph_disabled=1;
+    lie_error ignored={0};
+    lie_status s=lie_cuda_graph_context_abort(r->graph_context,&ignored);
+    if(s==LIE_OK)s=graph_cache_clear(r,&ignored);
+    if(s!=LIE_OK) {
+        if(e)*e=ignored;
+        return s;
+    }
+    if(e)memset(e,0,sizeof(*e));
+    return LIE_OK;
+}
+static lie_status graph_capture(lie_cuda_qwen4exp_runtime *r,
+    qwen4exp_decode_graph *g,uint32_t suffix,lie_error *e) {
+    lie_cuda_graph_capture *capture=suffix?&g->suffix:&g->prefix;
+    void *capture_stream=NULL;
+    lie_status s=lie_cuda_graph_capture_begin_ordered(r->graph_context,capture,
+        &capture_stream,e);
+    if(s!=LIE_OK)return graph_capture_disable(r,e);
+    capture_bind(r,capture_stream,g->context_bucket);
+    s=suffix?lie_cuda_qwen4exp_compute_enqueue_from_ple(&r->capture_compute,e):
+        lie_cuda_qwen4exp_compute_enqueue_before_ple(&r->capture_compute,e);
+    if(s==LIE_OK)s=lie_cuda_graph_capture_end(r->graph_context,capture,e);
+    if(s==LIE_OK)s=lie_cuda_graph_capture_finish(r->graph_context,capture,e);
+    /* The direct enqueue that precedes this function is the actual first
+     * execution. Capture records the same body without executing it again. */
+    return s==LIE_OK?LIE_OK:graph_capture_disable(r,e);
+}
+static lie_status graph_launch(lie_cuda_qwen4exp_runtime *r,
+    qwen4exp_decode_graph *g,uint32_t suffix,lie_error *e) {
+    if(!r||!g)return fail(e,LIE_INVALID,"Missing Qwen4Exp decode graph replay");
+    lie_cuda_graph_capture *capture=suffix?&g->suffix:&g->prefix;
+    if(!capture->finished)
+        return fail(e,LIE_INVALID,"Qwen4Exp decode graph replay has no completed capture");
+    return lie_cuda_graph_capture_launch(r->graph_context,capture,r->stream,e);
 }
 static lie_status io_status(lie_io_status status,lie_error *e) {
     switch(status) {
@@ -159,6 +301,14 @@ lie_status lie_cuda_qwen4exp_runtime_create(
         return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp runtime PLE host extent overflows");
     if(ple_host_bytes>SIZE_MAX||id_bytes>SIZE_MAX)
         return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp runtime PLE host buffers exceed addressable memory");
+    uint32_t graph_limit=0,graph_slots=0;
+    s=lie_cuda_qwen4exp_graph_cache_plan(o->context_capacity,o->reserve_positions,
+        &graph_limit,&graph_slots,e);if(s!=LIE_OK)return s;
+    const uint64_t graph_entry_count=(uint64_t)graph_slots*2u;
+    if(graph_entry_count>SIZE_MAX/sizeof(qwen4exp_decode_graph))
+        return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp decode graph key table overflows");
+    const uint64_t graph_metadata=graph_entry_count*sizeof(qwen4exp_decode_graph)+
+        lie_cuda_graph_context_storage();
     size_t ple_output=0,ple_scratch=0;
     s=lie_qwen4exp_ple_table_gather_layout(table,(uint32_t)id_count,
         &ple_output,&ple_scratch,e);if(s!=LIE_OK)return s;
@@ -169,8 +319,11 @@ lie_status lie_cuda_qwen4exp_runtime_create(
        ple_scratch>SIZE_MAX||id_bytes>SIZE_MAX-ple_scratch)
         return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp runtime PLE and sampling staging exceed their admitted host budget");
     size_t metadata=sizeof(lie_cuda_qwen4exp_runtime);
-    if(id_bytes>SIZE_MAX-metadata||ple_scratch>SIZE_MAX-metadata-(size_t)id_bytes||
-       metadata+(size_t)id_bytes+ple_scratch>o->metadata_budget_bytes)
+    if(graph_metadata>SIZE_MAX-metadata||
+       id_bytes>SIZE_MAX-metadata-(size_t)graph_metadata||
+       ple_scratch>SIZE_MAX-metadata-(size_t)graph_metadata-(size_t)id_bytes||
+       metadata+(size_t)graph_metadata+(size_t)id_bytes+ple_scratch>
+           o->metadata_budget_bytes)
         return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp runtime metadata exceeds its budget");
     lie_cuda_qwen4exp_weights_state weight_state;
     s=lie_cuda_qwen4exp_weights_snapshot(weights,&weight_state,e);if(s!=LIE_OK)return s;
@@ -208,6 +361,12 @@ lie_status lie_cuda_qwen4exp_runtime_create(
     r->table=table;r->io=io;r->memory=memory;r->options=*o;
     r->vocabulary=config->vocabulary;r->row_id_capacity=(size_t)id_count;
     r->ple_scratch_bytes=ple_scratch;r->phase=LIE_QWEN4EXP_RUNTIME_IDLE;
+    r->graph_cache_limit=(uint32_t)graph_limit;r->graph_cache_slots=graph_slots;
+    r->decode_graphs=calloc((size_t)graph_entry_count,sizeof(*r->decode_graphs));
+    if(!r->decode_graphs) {
+        free(r);
+        return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate Qwen4Exp decode graph key table");
+    }
     *out=r;
 
     s=cuda_ok(cudaGetDevice(&r->device),e);if(s!=LIE_OK)return s;
@@ -261,6 +420,8 @@ lie_status lie_cuda_qwen4exp_runtime_create(
         r->attention,&r->ple,&r->compute,e);if(s!=LIE_OK)return s;
     s=lie_cuda_qwen4exp_decoder_bind_weights(model,weights,r->layers,
         LIE_QWEN4EXP_Q2_LAYERS,&r->ple,e);if(s!=LIE_OK)return s;
+    s=lie_cuda_graph_context_create(memory,lie_cuda_graph_context_storage(),
+        &r->graph_context,e);if(s!=LIE_OK)return s;
     return LIE_OK;
 }
 
@@ -274,8 +435,20 @@ lie_status lie_cuda_qwen4exp_runtime_begin(lie_cuda_qwen4exp_runtime *r,
     if(state.position>r->options.context_capacity||
        rows>r->options.context_capacity-state.position)
         return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp window exceeds admitted model context");
+    uint32_t cache_before=0;
+    s=lie_cuda_qwen_state_cache_capacity(r->state,&cache_before,e);
+    if(s!=LIE_OK)return s;
+    if(state.position+rows>cache_before) {
+        /* Cache growth may retire KV allocations captured by existing graphs.
+         * Destroy those graph executables before shared allocator reuse. */
+        s=graph_cache_clear(r,e);if(s!=LIE_OK)return s;
+    }
     s=lie_cuda_qwen_state_cache_ensure(r->state,state.position+rows,e);
     if(s!=LIE_OK)return s;
+    uint32_t cache_capacity=0;
+    s=lie_cuda_qwen_state_cache_capacity(r->state,&cache_capacity,e);
+    if(s!=LIE_OK)return s;
+    r->active_graph=NULL;
 
     lie_cuda_qwen4exp_graph_init_options graph;
     s=lie_cuda_qwen4exp_graph_storage_options_get(r->storage,&graph,e);
@@ -303,6 +476,8 @@ lie_status lie_cuda_qwen4exp_runtime_begin(lie_cuda_qwen4exp_runtime *r,
         s=lie_cuda_qwen4exp_workspace_require_layout(r->workspace,&layout,e);
         if(s==LIE_OK)have_workspace=1;
         else if(s==LIE_BUFFER_SMALL) {
+            s=graph_cache_clear(r,e);
+            if(s!=LIE_OK)return cancel_and_seal(r,s,e);
             s=lie_cuda_qwen4exp_workspace_close(&r->workspace,e);
             if(s!=LIE_OK)return cancel_and_seal(r,s,e);
         } else return cancel_and_seal(r,s,e);
@@ -322,11 +497,23 @@ lie_status lie_cuda_qwen4exp_runtime_begin(lie_cuda_qwen4exp_runtime *r,
     s=lie_cuda_qwen4exp_compute_bind_state(&r->compute,r->state,
         r->state_ticket,r->layers,LIE_QWEN4EXP_Q2_LAYERS,&r->ple,e);
     if(s!=LIE_OK)return cancel_and_seal(r,s,e);
+    s=graph_for_window(r,rows,state.current,cache_capacity,
+        state.position+rows,&r->active_graph,e);
+    if(s!=LIE_OK)return cancel_and_seal(r,s,e);
     r->phase=LIE_QWEN4EXP_RUNTIME_PLE_ADMISSION;
     s=try_ple_submit(r,e);if(s!=LIE_OK)return s;
     if(r->phase==LIE_QWEN4EXP_RUNTIME_PLE_ADMISSION||
        r->phase==LIE_QWEN4EXP_RUNTIME_PLE_IO) {
-        s=lie_cuda_qwen4exp_compute_enqueue_before_ple(&r->compute,e);
+        if(r->active_graph&&r->active_graph->prefix.finished)
+            s=graph_launch(r,r->active_graph,0,e);
+        else {
+            s=lie_cuda_qwen4exp_compute_enqueue_before_ple(&r->compute,e);
+            if(s==LIE_OK) {
+                r->preple_submitted=1;
+                if(r->active_graph)
+                    s=graph_capture(r,r->active_graph,0,e);
+            }
+        }
         if(s!=LIE_OK) {
             r->pending_error=s;
             if(e)r->pending_diagnostic=*e;
@@ -384,7 +571,15 @@ lie_status lie_cuda_qwen4exp_runtime_advance(lie_cuda_qwen4exp_runtime *r,
                 s=fail(e,LIE_INVALID,"Qwen4Exp PLE gather completed before its decoder prefix was queued");
             else s=lie_cuda_qwen4exp_compute_bind_ple_stage(&r->compute,r->state,
                 r->state_ticket,&r->ple_ticket,&r->io_result,e);
-            if(s==LIE_OK)s=lie_cuda_qwen4exp_compute_enqueue_from_ple(&r->compute,e);
+            if(s==LIE_OK) {
+                if(r->active_graph&&r->active_graph->suffix.finished)
+                    s=graph_launch(r,r->active_graph,1,e);
+                else {
+                    s=lie_cuda_qwen4exp_compute_enqueue_from_ple(&r->compute,e);
+                    if(s==LIE_OK&&r->active_graph)
+                        s=graph_capture(r,r->active_graph,1,e);
+                }
+            }
             if(s==LIE_OK)s=lie_cuda_qwen_state_seal(r->state,r->state_ticket,
                 r->compute.completion_status,e);
             if(s!=LIE_OK) {
@@ -495,6 +690,24 @@ lie_status lie_cuda_qwen4exp_runtime_snapshot(
     return LIE_OK;
 }
 
+static lie_status graph_close(lie_cuda_qwen4exp_runtime *r,lie_error *e) {
+    if(r->graph_context) {
+        lie_status s=lie_cuda_graph_context_abort(r->graph_context,e);
+        if(s!=LIE_OK)return s;
+        const uint32_t entries=r->graph_cache_slots*2u;
+        for(uint32_t i=0;i<entries;++i) {
+            s=lie_cuda_graph_capture_close(r->graph_context,
+                &r->decode_graphs[i].prefix,e);if(s!=LIE_OK)return s;
+            s=lie_cuda_graph_capture_close(r->graph_context,
+                &r->decode_graphs[i].suffix,e);if(s!=LIE_OK)return s;
+        }
+        s=lie_cuda_graph_context_close(&r->graph_context,e);
+        if(s!=LIE_OK)return s;
+    }
+    free(r->decode_graphs);r->decode_graphs=NULL;
+    r->active_graph=NULL;return LIE_OK;
+}
+
 lie_status lie_cuda_qwen4exp_runtime_close(
     lie_cuda_qwen4exp_runtime **handle,lie_error *e) {
     if(!handle)return fail(e,LIE_INVALID,"Missing Qwen4Exp runtime close handle");
@@ -505,6 +718,7 @@ lie_status lie_cuda_qwen4exp_runtime_close(
        r->phase==LIE_QWEN4EXP_RUNTIME_FORWARD||r->has_ple_ticket)
         return fail(e,LIE_INVALID,"Qwen4Exp runtime still has active SSD or GPU work");
     if(r->stream) {s=cuda_ok(cudaStreamSynchronize(r->stream),e);if(s!=LIE_OK)return s;}
+    s=graph_close(r,e);if(s!=LIE_OK)return s;
     if(r->argmax_scratch.data) {
         s=lie_cuda_memory_retire(r->memory,
             (lie_cache_buffer){r->argmax_scratch.data,r->argmax_scratch.bytes},e);

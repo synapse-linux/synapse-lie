@@ -82,11 +82,18 @@ lie_status lie_cuda_qwen4exp_router_validate(
                        &router_bytes, &router_align);
     (void)vector_bytes(&a->shared_router, a->hidden, &shared_bytes, &shared_align);
     const lie_cuda_span spans[] = {a->x, a->router.encoded, a->shared_router.encoded,
-        a->router_logits, a->shared_logit, a->logits, a->expert_ids, a->weights};
+        a->router_logits, a->shared_logit, a->logits, a->expert_ids, a->weights,
+        a->q8_partials};
     const uint64_t sizes[] = {s.input_bytes, s.router_weight_bytes, s.shared_router_weight_bytes,
-        s.router_logits_bytes, s.shared_logit_bytes, s.logits_bytes, s.expert_id_bytes, s.weights_bytes};
-    const unsigned aligns[] = {2u, router_align, shared_align, 4u, 4u, 4u, 4u, 4u};
+        s.router_logits_bytes, s.shared_logit_bytes, s.logits_bytes, s.expert_id_bytes,
+        s.weights_bytes,a->q8_partials.bytes};
+    const unsigned aligns[] = {2u, router_align, shared_align, 4u, 4u, 4u, 4u, 4u,4u};
     for (size_t i = 0; i < sizeof(spans) / sizeof(spans[0]); ++i) {
+        if(i==8u&&!sizes[i]) {
+            if(spans[i].data||spans[i].bytes)
+                return invalid(e,"Empty Qwen4Exp router Q8 scratch must have no loan");
+            continue;
+        }
         if (!span_valid(spans[i], sizes[i], aligns[i]))
             return invalid(e, "Invalid Qwen4Exp router loan span or alignment");
         for (size_t j = 0; j < i; ++j)

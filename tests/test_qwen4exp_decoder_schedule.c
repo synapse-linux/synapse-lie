@@ -1,6 +1,9 @@
 /* SPDX-License-Identifier: MIT */
 /* CPU contract fixture: tests only the decoder scheduler's order and preflight. */
 #include "lie/cuda_qwen4exp_decoder.h"
+#include "lie/cuda_hc.h"
+#include "cuda_qwen4exp_layer_internal.h"
+#include "cuda_qwen4exp_hc_internal.h"
 #include <assert.h>
 #include <stdint.h>
 #include <string.h>
@@ -13,6 +16,43 @@ static lie_cuda_qwen4exp_attention_layer_args attention[LAYERS];
 static int calls[LAYERS+1];
 static size_t call_count;
 static int ple_calls;
+static unsigned refresh_count,fail_refresh;
+static int pss_fresh;
+static unsigned fused_count;
+static int normalized_ready,fail_edge=-1;
+
+lie_status lie_cuda_hc_writeback_enqueue(const lie_cuda_hc_writeback_args *a,
+    lie_error *e) {
+    (void)e;
+    assert(a&&a->abi_version==LIE_CUDA_HC_ABI&&a->struct_bytes==sizeof(*a));
+    assert(a->rows==ROWS&&a->dims==2560u&&a->streams==4u&&a->mode==0u);
+    assert(a->stream==(void *)(uintptr_t)0x4000);
+    assert(a->h.data==(void *)(uintptr_t)0x8000&&a->hout.data==a->h.data);
+    assert(a->pss.data==(void *)(uintptr_t)0x9000);
+    assert(!a->branch.data&&!a->inject.data&&!a->y.data&&!a->weights.data);
+    ++refresh_count;
+    if(refresh_count==fail_refresh)return LIE_BACKEND_FAILED;
+    pss_fresh=1;return LIE_OK;
+}
+
+static const lie_cuda_qwen4exp_hc_readout_args *readout_at(size_t i) {
+    return model_layers[i].kind==LIE_QWEN4EXP_RECURRENT?
+        &recurrent[i].attention_readout:&attention[i].attention_readout;
+}
+static const lie_cuda_qwen4exp_hc_grouped_args *writeback_at(size_t i) {
+    return model_layers[i].kind==LIE_QWEN4EXP_RECURRENT?
+        &recurrent[i].ffn.grouped_writeback:&attention[i].ffn.grouped_writeback;
+}
+lie_status lie_cuda_qwen4exp_hc_grouped_norm_validate(
+    const lie_cuda_qwen4exp_hc_grouped_args *a,
+    const lie_cuda_qwen4exp_hc_readout_args *r,lie_error *e) {
+    (void)e;
+    for(size_t i=0;i+1u<LAYERS;++i)if(a==writeback_at(i)) {
+        assert(i+1u!=PLE_AT&&r==readout_at(i+1u));
+        return (int)i==fail_edge?LIE_INVALID:LIE_OK;
+    }
+    assert(0);return LIE_INVALID;
+}
 
 const lie_qwen4exp_config *lie_qwen4exp_gguf_config(const lie_qwen4exp_gguf *m) {
     return m ? &model_config : NULL;
@@ -60,15 +100,24 @@ static size_t attention_index(const lie_cuda_qwen4exp_attention_layer_args *a) {
     for(size_t i=0;i<LAYERS;++i)if(a==&attention[i])return i;
     return LAYERS;
 }
-lie_status lie_cuda_qwen4exp_recurrent_layer_enqueue(
-    const lie_cuda_qwen4exp_recurrent_layer_args *a,lie_error *e) {
-    (void)e;size_t i=recurrent_index(a);assert(i<LAYERS);calls[call_count++]=(int)i;
+static lie_status fake_continue(size_t i,uint32_t normalized,
+    const lie_cuda_qwen4exp_hc_readout_args *next) {
+    assert(i<LAYERS&&pss_fresh&&normalized==(uint32_t)normalized_ready);
+    const int expect_next=i+1u<LAYERS&&i+1u!=PLE_AT;
+    assert((next!=NULL)==expect_next);
+    if(next) {assert(next==readout_at(i+1u));++fused_count;}
+    normalized_ready=next!=NULL;calls[call_count++]=(int)i;
     return LIE_OK;
 }
-lie_status lie_cuda_qwen4exp_attention_layer_enqueue(
-    const lie_cuda_qwen4exp_attention_layer_args *a,lie_error *e) {
-    (void)e;size_t i=attention_index(a);assert(i<LAYERS);calls[call_count++]=(int)i;
-    return LIE_OK;
+lie_status lie_cuda_qwen4exp_recurrent_layer_continue_enqueue(
+    const lie_cuda_qwen4exp_recurrent_layer_args *a,uint32_t normalized,
+    const lie_cuda_qwen4exp_hc_readout_args *next,lie_error *e) {
+    (void)e;return fake_continue(recurrent_index(a),normalized,next);
+}
+lie_status lie_cuda_qwen4exp_attention_layer_continue_enqueue(
+    const lie_cuda_qwen4exp_attention_layer_args *a,uint32_t normalized,
+    const lie_cuda_qwen4exp_hc_readout_args *next,lie_error *e) {
+    (void)e;return fake_continue(attention_index(a),normalized,next);
 }
 lie_status lie_cuda_qwen4exp_ple_validate(const lie_cuda_qwen4exp_ple_args *a,
     lie_cuda_qwen4exp_ple_sizes *out,lie_error *e) {
@@ -78,7 +127,8 @@ lie_status lie_cuda_qwen4exp_ple_validate(const lie_cuda_qwen4exp_ple_args *a,
 }
 lie_status lie_cuda_qwen4exp_ple_enqueue(const lie_cuda_qwen4exp_ple_args *a,
                                            lie_error *e) {
-    (void)e;assert(a);calls[call_count++]=-1;++ple_calls;return LIE_OK;
+    (void)e;assert(a);calls[call_count++]=-1;++ple_calls;pss_fresh=0;
+    normalized_ready=0;return LIE_OK;
 }
 
 static void init(void) {
@@ -130,22 +180,40 @@ int main(void) {
     model_config.predictor_layers=1u;
 
     assert(lie_cuda_qwen4exp_decoder_enqueue_before_ple(&args,&error)==LIE_OK);
-    assert(call_count==PLE_AT&&ple_calls==0);
+    assert(call_count==PLE_AT&&ple_calls==0&&refresh_count==1u);
+    assert(fused_count==PLE_AT-1u&&!normalized_ready);
     for(int i=0;i<PLE_AT;++i)assert(calls[i]==i);
     call_count=0;
     assert(lie_cuda_qwen4exp_decoder_enqueue_from_ple(&args,&error)==LIE_OK);
-    assert(call_count==LAYERS-PLE_AT+1&&ple_calls==1);
+    assert(call_count==LAYERS-PLE_AT+1&&ple_calls==1&&refresh_count==2u);
+    assert(fused_count==LAYERS-2u&&!normalized_ready);
     assert(calls[0]==-1);
-    for(int i=PLE_AT;i<LAYERS;++i)assert(calls[1u+i-PLE_AT]==i);
+    for(int i=PLE_AT;i<LAYERS;++i)assert(calls[1u+(unsigned)i-PLE_AT]==i);
 
-    call_count=0;ple_calls=0;
+    call_count=0;ple_calls=0;refresh_count=0;pss_fresh=0;fused_count=0;
     assert(lie_cuda_qwen4exp_decoder_enqueue(&args,&error)==LIE_OK);
-    assert(call_count==LAYERS+1&&ple_calls==1);
+    assert(call_count==LAYERS+1&&ple_calls==1&&refresh_count==2u);
+    assert(fused_count==LAYERS-2u&&!normalized_ready);
     size_t at=0;
     for(int i=0;i<LAYERS;++i) {
         if(i==PLE_AT)assert(calls[at++]==-1);
         assert(calls[at++]==i);
     }
+    /* A failed producer cannot submit a readout of stale PSS, either after
+     * embedding or after PLE. No later layer is submitted on that stream. */
+    call_count=0;ple_calls=0;refresh_count=0;pss_fresh=0;fail_refresh=1u;
+    assert(lie_cuda_qwen4exp_decoder_enqueue(&args,&error)==LIE_BACKEND_FAILED);
+    assert(!call_count&&!ple_calls&&!pss_fresh);
+    call_count=0;refresh_count=0;fail_refresh=2u;
+    assert(lie_cuda_qwen4exp_decoder_enqueue(&args,&error)==LIE_BACKEND_FAILED);
+    assert(call_count==PLE_AT+1u&&ple_calls==1&&!pss_fresh);
+    fail_refresh=0u;
+    /* A malformed late fusion edge fails the complete preflight before even
+     * the initial PSS producer. This is a host contract fixture, not a GPU run. */
+    call_count=0;ple_calls=0;refresh_count=0;fail_edge=23;
+    assert(lie_cuda_qwen4exp_decoder_enqueue(&args,&error)==LIE_INVALID);
+    assert(!call_count&&!ple_calls&&!refresh_count);
+    fail_edge=-1;
     layers[23].kind=layers[23].kind==LIE_QWEN4EXP_RECURRENT?
         LIE_QWEN4EXP_QSA_ATTENTION:LIE_QWEN4EXP_RECURRENT;
     assert(lie_cuda_qwen4exp_decoder_validate(&args,&sizes,&error)==LIE_INVALID);

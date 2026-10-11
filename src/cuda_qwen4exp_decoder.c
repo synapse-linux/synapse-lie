@@ -1,11 +1,27 @@
 /* SPDX-License-Identifier: MIT */
 /* TensorFold qwen4_exp/cuda/forward.py::layer_forward over its AR schedule. */
 #include "lie/cuda_qwen4exp_decoder.h"
+#include "lie/cuda_hc.h"
+#include "cuda_qwen4exp_layer_internal.h"
+#include "cuda_qwen4exp_hc_internal.h"
 #include <stdio.h>
 
 static lie_status invalid(lie_error *e,const char *message) {
     if(e)snprintf(e->message,sizeof(e->message),"%s",message);
     return LIE_INVALID;
+}
+
+static const lie_cuda_qwen4exp_hc_readout_args *attention_readout(
+    const lie_cuda_qwen4exp_decoder_layer *layer) {
+    return layer->kind==LIE_QWEN4EXP_RECURRENT?
+        &layer->operation.recurrent->attention_readout:
+        &layer->operation.attention->attention_readout;
+}
+static const lie_cuda_qwen4exp_hc_grouped_args *grouped_writeback(
+    const lie_cuda_qwen4exp_decoder_layer *layer) {
+    return layer->kind==LIE_QWEN4EXP_RECURRENT?
+        &layer->operation.recurrent->ffn.grouped_writeback:
+        &layer->operation.attention->ffn.grouped_writeback;
 }
 
 static lie_status layer_validate(const lie_cuda_qwen4exp_decoder_layer *layer,
@@ -83,24 +99,59 @@ lie_status lie_cuda_qwen4exp_decoder_validate(
        !a->ple->ple.buffers[LIE_PLE_OUT].data||
        a->ple->ple.buffers[LIE_PLE_OUT].data!=residual.data)
         return invalid(e,"Qwen4Exp PLE must update the decoder's shared in-place H before its scheduled layer");
+    /* Preflight every edge before any producer submits work. No fusion may
+     * cross PLE, which changes H, or either capture-range boundary. */
+    for(uint32_t i=0;i+1u<a->layer_count;++i) {
+        if(i+1u==z.ple_layer)continue;
+        s=lie_cuda_qwen4exp_hc_grouped_norm_validate(grouped_writeback(&a->layers[i]),
+            attention_readout(&a->layers[i+1u]),e);
+        if(s!=LIE_OK)return s;
+    }
     *out=z;return LIE_OK;
+}
+
+static lie_status refresh_pss(const lie_cuda_qwen4exp_decoder_layer *layer,
+    lie_error *e) {
+    const lie_cuda_qwen4exp_hc_readout_args *r=attention_readout(layer);
+    /* Upstream hc_block(mode=0) computes PSS even when no branch is pending.
+     * Embedding and PLE replace H without producing these HC partials. Reuse
+     * the source-derived ordered reduction; clearing PSS would not normalize H.
+     * With HOUT==H mode0 leaves the residual bytes untouched. */
+    const lie_cuda_hc_writeback_args write={
+        .abi_version=LIE_CUDA_HC_ABI,.struct_bytes=sizeof(write),
+        .rows=r->rows,.dims=2560u,.streams=4u,.mode=0u,
+        .stream=r->stream,.h=r->h,.hout=r->h,.pss=r->pss};
+    return lie_cuda_hc_writeback_enqueue(&write,e);
 }
 
 static lie_status enqueue_range(const lie_cuda_qwen4exp_decoder_args *a,
     uint32_t first,uint32_t end,uint32_t include_ple,uint32_t ple_layer,
     lie_error *e) {
     lie_status s=LIE_OK;
+    uint32_t normalized=0u;
+    if(first==0u&&first<end) {
+        s=refresh_pss(&a->layers[first],e);
+        if(s!=LIE_OK)return s;
+    }
     for(uint32_t i=first;i<end;++i) {
         if(include_ple&&i==ple_layer) {
             s=lie_cuda_qwen4exp_ple_enqueue(a->ple,e);
             if(s!=LIE_OK)return s;
+            s=refresh_pss(&a->layers[i],e);
+            if(s!=LIE_OK)return s;
+            normalized=0u;
         }
         const lie_cuda_qwen4exp_decoder_layer *layer=&a->layers[i];
+        const lie_cuda_qwen4exp_hc_readout_args *next=
+            i+1u<end&&i+1u!=ple_layer?attention_readout(&a->layers[i+1u]):NULL;
         if(layer->kind==LIE_QWEN4EXP_RECURRENT)
-            s=lie_cuda_qwen4exp_recurrent_layer_enqueue(layer->operation.recurrent,e);
+            s=lie_cuda_qwen4exp_recurrent_layer_continue_enqueue(
+                layer->operation.recurrent,normalized,next,e);
         else
-            s=lie_cuda_qwen4exp_attention_layer_enqueue(layer->operation.attention,e);
+            s=lie_cuda_qwen4exp_attention_layer_continue_enqueue(
+                layer->operation.attention,normalized,next,e);
         if(s!=LIE_OK)return s;
+        normalized=next?1u:0u;
     }
     return LIE_OK;
 }

@@ -74,11 +74,14 @@ lie_status lie_cuda_qwen4exp_ple_validate(const lie_cuda_qwen4exp_ple_args *a,
         return invalid(e,"Qwen4Exp PLE requires the TensorFold in-place residual");
     if(!span(a->tail_candidate,z.bytes[LIE_PLE_TAIL],16))
         return invalid(e,"Invalid Qwen4Exp PLE candidate tail");
+    if((a->q8_partials.data==NULL)!=(a->q8_partials.bytes==0u))
+        return invalid(e,"Invalid Qwen4Exp PLE Q8 partial scratch loan");
     for(unsigned i=0;i<LIE_PLE_BUFFER_COUNT;++i) {
         uint64_t ib=z.bytes[i];if(!ib)continue;
         if(overlap(p->buffers[i],ib,a->tail_candidate,z.bytes[LIE_PLE_TAIL]) ||
            typed_span_overlap(&a->key_weight,key_bytes,p->buffers[i],ib) ||
-           typed_span_overlap(&a->value_weight,value_bytes,p->buffers[i],ib))
+           typed_span_overlap(&a->value_weight,value_bytes,p->buffers[i],ib) ||
+           overlap(p->buffers[i],ib,a->q8_partials,a->q8_partials.bytes))
             return invalid(e,"Qwen4Exp PLE weights, candidate tail and workspaces overlap");
         for(unsigned j=0;j<i;++j) {
             uint64_t jb=z.bytes[j];if(!jb)continue;
@@ -91,6 +94,12 @@ lie_status lie_cuda_qwen4exp_ple_validate(const lie_cuda_qwen4exp_ple_args *a,
     if(overlap(a->tail_candidate,z.bytes[LIE_PLE_TAIL],
                a->key_weight.encoded,key_bytes) ||
        overlap(a->tail_candidate,z.bytes[LIE_PLE_TAIL],
+               a->value_weight.encoded,value_bytes) ||
+       overlap(a->tail_candidate,z.bytes[LIE_PLE_TAIL],
+               a->q8_partials,a->q8_partials.bytes) ||
+       overlap(a->q8_partials,a->q8_partials.bytes,
+               a->key_weight.encoded,key_bytes) ||
+       overlap(a->q8_partials,a->q8_partials.bytes,
                a->value_weight.encoded,value_bytes) ||
        overlap(a->key_weight.encoded,key_bytes,a->value_weight.encoded,value_bytes))
         return invalid(e,"Qwen4Exp PLE model weights or candidate tail overlap");
@@ -114,12 +123,14 @@ lie_status lie_cuda_qwen4exp_ple_enqueue(const lie_cuda_qwen4exp_ple_args *a,
     lie_cuda_qwen4exp_ple_sizes z;
     lie_status s=lie_cuda_qwen4exp_ple_validate(a,&z,e);if(s!=LIE_OK)return s;
     s=lie_cuda_ple_embed(&a->ple,e);if(s!=LIE_OK)return s;
-    s=lie_cuda_qwen4exp_dense_mm_guarded_enqueue(&a->key_weight,a->ple.rows,HIDDEN,
+    s=lie_cuda_qwen4exp_dense_mm_guarded_enqueue_with_partials(&a->key_weight,
+        a->ple.rows,HIDDEN,
         a->ple.buffers[LIE_PLE_X],a->ple.buffers[LIE_PLE_KEYS],0,a->ple.stream,
-        a->ple.buffers[LIE_PLE_EMBED_STATUS],e);if(s!=LIE_OK)return s;
-    s=lie_cuda_qwen4exp_dense_mm_guarded_enqueue(&a->value_weight,a->ple.rows,HIDDEN,
+        a->ple.buffers[LIE_PLE_EMBED_STATUS],a->q8_partials,e);if(s!=LIE_OK)return s;
+    s=lie_cuda_qwen4exp_dense_mm_guarded_enqueue_with_partials(&a->value_weight,
+        a->ple.rows,HIDDEN,
         a->ple.buffers[LIE_PLE_X],a->ple.buffers[LIE_PLE_VALUES],0,a->ple.stream,
-        a->ple.buffers[LIE_PLE_EMBED_STATUS],e);if(s!=LIE_OK)return s;
+        a->ple.buffers[LIE_PLE_EMBED_STATUS],a->q8_partials,e);if(s!=LIE_OK)return s;
     s=lie_cuda_ple_gate(&a->ple,e);if(s!=LIE_OK)return s;
     s=lie_cuda_ple_conv(&a->ple,e);if(s!=LIE_OK)return s;
     return lie_cuda_ple_prefix(&a->ple,a->keep,a->tail_candidate,e);

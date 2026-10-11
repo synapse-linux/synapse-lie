@@ -83,6 +83,17 @@ static int span_valid(lie_cuda_span s, uint64_t bytes, unsigned alignment) {
     return p && p % alignment == 0 && bytes <= s.bytes && bytes <= SIZE_MAX &&
            bytes <= UINTPTR_MAX - p;
 }
+int lie_cuda_qwen4exp_hc_readout_q8_upmix_eligible(
+    const lie_cuda_qwen4exp_hc_readout_args *a) {
+    return a && a->rows && a->up.type==LIE_GGUF_Q8_0 && a->up.rank==2u &&
+        a->up.dimensions[0]==LOW && a->up.dimensions[1]==WIDE;
+}
+int lie_cuda_qwen4exp_hc_readout_upmix_eligible(
+    const lie_cuda_qwen4exp_hc_readout_args *a) {
+    return a && a->rows &&
+        (a->up.type==LIE_GGUF_Q8_0 || a->up.type==LIE_GGUF_F16) &&
+        a->up.rank==2u && a->up.dimensions[0]==LOW && a->up.dimensions[1]==WIDE;
+}
 static int overlaps(lie_cuda_span a, uint64_t an, lie_cuda_span b, uint64_t bn) {
     uintptr_t x = (uintptr_t)a.data, y = (uintptr_t)b.data;
     return an && bn && (x < y ? y - x < an : x - y < bn);
@@ -132,7 +143,8 @@ lie_status lie_cuda_qwen4exp_hc_readout_plan(
         .normed_bytes = wide_elements * 2u, .down_logits_bytes = rows * LOW * 4u,
         .inject_logits_bytes = a->has_inject?rows * STREAMS * 4u:0u,
         .activation_bytes = rows * LOW * 2u,
-        .up_output_bytes = lie_cuda_qwen4exp_hc_readout_fused_eligible(a)?0u:wide_elements * 2u,
+        .up_output_bytes = lie_cuda_qwen4exp_hc_readout_upmix_eligible(a) &&
+            !a->up_output.data && !a->up_output.bytes ? 0u : wide_elements * 2u,
         .mixed_bytes = rows * HIDDEN * 2u,
         .injection_bytes = a->has_inject?rows * STREAMS * 2u:0u
     };
@@ -160,20 +172,21 @@ lie_status lie_cuda_qwen4exp_hc_readout_validate(
     const lie_cuda_span spans[] = {a->norm.encoded, a->down.encoded,
         a->up.encoded, a->inject_weight.encoded, a->h, a->pss, a->normed,
         a->down_logits, a->inject_logits, a->activations, a->up_output,
-        a->mixed, a->injection};
+        a->mixed, a->injection,a->q8_partials};
     const uint64_t bytes[] = {s.norm_weight_bytes, s.down_weight_bytes,
         s.up_weight_bytes, s.inject_weight_bytes, s.h_bytes, s.pss_bytes,
         s.normed_bytes, s.down_logits_bytes, s.inject_logits_bytes,
-        s.activation_bytes, s.up_output_bytes, s.mixed_bytes, s.injection_bytes};
+        s.activation_bytes, s.up_output_bytes, s.mixed_bytes, s.injection_bytes,
+        a->q8_partials.bytes};
     const char *const names[]={"norm_weight","down_weight","up_weight",
         "inject_weight","h","pss","normed","down_logits","inject_logits",
-        "activations","up_output","mixed","injection"};
+        "activations","up_output","mixed","injection","q8_partials"};
     const unsigned alignment[] = {norm_alignment, down_alignment, up_alignment,
-        inject_alignment, 16u, 4u, 16u, 4u, 4u, 2u, 16u, 16u, 2u};
+        inject_alignment, 16u, 4u, 16u, 4u, 4u, 2u, 16u, 16u, 2u,4u};
     for (size_t i = 0; i < sizeof(spans) / sizeof(spans[0]); ++i) {
         if(!bytes[i]) {
             if(spans[i].data||spans[i].bytes)
-                return invalid(e,"Disabled Qwen4Exp HC inject spans must be empty");
+                return invalid(e,"Disabled Qwen4Exp HC workspace spans must be empty");
             continue;
         }
         if (!span_valid(spans[i], bytes[i], alignment[i]))

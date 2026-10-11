@@ -14,7 +14,8 @@ lie_status lie_cuda_qwen4exp_moe_enqueue(
         .stream = a->stream, .router = a->router, .shared_router = a->shared_router,
         .x = a->x, .router_logits = a->router_logits,
         .shared_logit = a->shared_logit, .logits = a->logits,
-        .expert_ids = a->expert_ids, .weights = a->route_weights
+        .expert_ids = a->expert_ids, .weights = a->route_weights,
+        .q8_partials=a->q8_partials
     };
     st = lie_cuda_qwen4exp_router_enqueue(&router, e);
     if (st != LIE_OK) return st;
@@ -36,7 +37,7 @@ lie_status lie_cuda_qwen4exp_moe_enqueue(
             .counts = a->route_counts,
             .rank = a->route_rank,
             .hist = a->route_hist,
-            .route_tile = 16u
+            .route_tile = 0u
         };
         st = lie_cuda_experts_route_enqueue(&route_plan, e);
         if (st != LIE_OK) return st;
@@ -56,11 +57,13 @@ lie_status lie_cuda_qwen4exp_moe_enqueue(
         &a->gate_experts, &a->up_experts, &gate_up, e);
     if (st != LIE_OK) return st;
 
-    st = lie_cuda_qwen4exp_dense_mm_enqueue(&a->shared_gate, a->rows, a->input_stride,
-        a->x, a->shared_gate_logits, 1u, a->stream, e);
+    st = lie_cuda_qwen4exp_dense_mm_enqueue_with_partials(&a->shared_gate,
+        a->rows,a->input_stride,a->x,a->shared_gate_logits,1u,a->stream,
+        a->q8_partials,e);
     if (st != LIE_OK) return st;
-    st = lie_cuda_qwen4exp_dense_mm_enqueue(&a->shared_up, a->rows, a->input_stride,
-        a->x, a->shared_up_logits, 1u, a->stream, e);
+    st = lie_cuda_qwen4exp_dense_mm_enqueue_with_partials(&a->shared_up,
+        a->rows,a->input_stride,a->x,a->shared_up_logits,1u,a->stream,
+        a->q8_partials,e);
     if (st != LIE_OK) return st;
     st = lie_cuda_qwen4exp_moe_swiglu_enqueue(a->shared_gate_logits,
         a->shared_up_logits, a->shared_activations, a->rows, 640u,
@@ -80,8 +83,9 @@ lie_status lie_cuda_qwen4exp_moe_enqueue(
     };
     st = lie_cuda_qwen4exp_expert_enqueue_view_sticky(&a->down_experts, &down, e);
     if (st != LIE_OK) return st;
-    st = lie_cuda_qwen4exp_dense_mm_enqueue(&a->shared_down, a->rows, 640u,
-        a->shared_activations, a->shared_down_output, 0u, a->stream, e);
+    st = lie_cuda_qwen4exp_dense_mm_enqueue_with_partials(&a->shared_down,
+        a->rows,640u,a->shared_activations,a->shared_down_output,0u,a->stream,
+        a->q8_partials,e);
     if (st != LIE_OK) return st;
     return lie_cuda_qwen4exp_moe_pack_shared_enqueue(a->shared_down_output,
         a->expert_outputs, a->rows, a->stream, e);

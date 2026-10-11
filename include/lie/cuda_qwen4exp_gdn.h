@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-#define LIE_CUDA_QWEN4EXP_GDN_ABI 2u
+#define LIE_CUDA_QWEN4EXP_GDN_ABI 3u
 typedef struct {
     uint32_t abi_version,struct_bytes,rows,input_stride;
     void *stream;
@@ -22,6 +22,7 @@ typedef struct {
     /* Sticky U32; receives nonfinite candidate-state, convolution or final-row
      * output faults and is included in the full-forward status OR. */
     lie_cuda_span status;
+    lie_cuda_span q8_partials;
     /* Caller-owned recurrent/convolution state and scratch. Projection,
      * parameters, and value output are supplied by this operator. */
     lie_cuda_gdn_args gdn;

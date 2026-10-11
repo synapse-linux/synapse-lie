@@ -181,7 +181,8 @@ lie_status lie_cuda_qwen4exp_attention_validate(
         a->selection.sparse,a->selection.status,a->attention.partial_o,
         a->attention.partial_m,a->attention.partial_l,a->attention.out,
         a->attention.plan_status,a->attention.chunk_status,a->attention.status,
-        a->gate.out,a->gate.sums,a->gate.status,a->branch_output,a->tile_control};
+        a->gate.out,a->gate.sums,a->gate.status,a->branch_output,a->tile_control,
+        a->q8_partials};
     const uint64_t bytes[]={z.input_bytes,z.q_projection_bytes,z.k_projection_bytes,
         z.v_projection_bytes,z.index_q_projection_bytes,z.index_k_projection_bytes,
         z.projected_bytes,z.prep.q,z.prep.k,z.prep.v,z.prep.k_scales,z.prep.v_scales,
@@ -190,7 +191,7 @@ lie_status lie_cuda_qwen4exp_attention_validate(
         z.selection.sparse,z.selection.status,z.attention.partial_o,z.attention.partial_m,
         z.attention.partial_l,z.gate.input,z.attention.plan_status,
         z.attention.chunk_status,z.attention.status,z.gate.out,z.gate.sums,
-        z.gate.status,z.branch_output_bytes,a->tile_rows?8u:0u};
+        z.gate.status,z.branch_output_bytes,a->tile_rows?8u:0u,a->q8_partials.bytes};
     for(unsigned i=0;i<sizeof(mutable)/sizeof(mutable[0]);++i)
         for(unsigned j=0;j<i;++j)if(overlap(mutable[i],bytes[i],mutable[j],bytes[j]))
             return invalid(e,"Qwen4Exp attention mutable buffers overlap");
@@ -254,10 +255,12 @@ lie_status lie_cuda_qwen4exp_attention_enqueue(
     const lie_cuda_span projections[]={a->q_projection,a->k_projection,a->v_projection,
         a->index_q_projection,a->index_k_projection};
     for(unsigned j=0;j<5;++j) {
-        s=a->upstream_status.data?lie_cuda_qwen4exp_dense_mm_guarded_enqueue(
-            weights[j],a->rows,a->input_stride,a->x,projections[j],0,a->stream,
-            a->upstream_status,e):lie_cuda_qwen4exp_dense_mm_enqueue(weights[j],
-            a->rows,a->input_stride,a->x,projections[j],0,a->stream,e);
+        s=a->upstream_status.data?
+            lie_cuda_qwen4exp_dense_mm_guarded_enqueue_with_partials(weights[j],
+                a->rows,a->input_stride,a->x,projections[j],0,a->stream,
+                a->upstream_status,a->q8_partials,e):
+            lie_cuda_qwen4exp_dense_mm_enqueue_with_partials(weights[j],a->rows,
+                a->input_stride,a->x,projections[j],0,a->stream,a->q8_partials,e);
         if(s!=LIE_OK)return s;
     }
     s=lie_cuda_qwen4exp_attention_pack_enqueue(a->rows,a->q_projection,a->k_projection,
@@ -310,6 +313,7 @@ lie_status lie_cuda_qwen4exp_attention_enqueue(
         if(s!=LIE_OK)return s;
     }
     s=lie_cuda_attn_gate_enqueue(&a->gate,e);if(s!=LIE_OK)return s;
-    return lie_cuda_qwen4exp_dense_mm_guarded_enqueue(&a->output,a->rows,
-        ATTN_WIDTH,a->gate.out,a->branch_output,0,a->stream,a->gate.status,e);
+    return lie_cuda_qwen4exp_dense_mm_guarded_enqueue_with_partials(&a->output,
+        a->rows,ATTN_WIDTH,a->gate.out,a->branch_output,0,a->stream,
+        a->gate.status,a->q8_partials,e);
 }

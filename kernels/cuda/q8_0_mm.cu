@@ -1,13 +1,70 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: MIT AND Apache-2.0
 // Direct Q8_0 decode/prefill matmul. Q8 block bytes remain in source layout.
 #include "lie/cuda_q8_0_mm.h"
+#include "spark_decode_tile.cuh"
+#include "spark_cluster.cuh"
+#include "spark_prefill.cuh"
 #include <cuda_bf16.h>
 #include <cuda_fp16.h>
 #include <cuda_runtime.h>
+#include <mma.h>
 #include <cstdio>
 #include <cstdint>
 
 namespace {
+namespace wmma=nvcuda::wmma;
+constexpr int TC_BM=128,TC_BN=64,TC_BK=64,TC_WARPS=4,TC_THREADS=128;
+constexpr int TC_STAGES=3;
+
+__device__ __forceinline__ void async_copy_16(void *destination,const void *source,
+                                               int valid_bytes) {
+    const unsigned shared=(unsigned)__cvta_generic_to_shared(destination);
+    asm volatile("cp.async.ca.shared.global [%0], [%1], 16, %2;" ::
+        "r"(shared),"l"(source),"r"(valid_bytes) : "memory");
+}
+
+__device__ __forceinline__ void async_copy_4(void *destination,const void *source,
+                                              int valid_bytes) {
+    const unsigned shared=(unsigned)__cvta_generic_to_shared(destination);
+    asm volatile("cp.async.ca.shared.global [%0], [%1], 4, %2;" ::
+        "r"(shared),"l"(source),"r"(valid_bytes) : "memory");
+}
+
+__device__ __forceinline__ void wait_prefetch_groups(int queued) {
+    if(queued>=3)asm volatile("cp.async.wait_group 2;" ::: "memory");
+    else if(queued==2)asm volatile("cp.async.wait_group 1;" ::: "memory");
+    else asm volatile("cp.async.wait_group 0;" ::: "memory");
+}
+
+template<int BM,bool REGISTER=true>
+__device__ __forceinline__ void queue_q8_tile(
+    const __nv_bfloat16 *x,const uint8_t *weights,__nv_bfloat16 *x_destination,
+    uint8_t *weight_destination,uint32_t m,uint32_t n,uint32_t k,
+    uint32_t stride,uint32_t k0,uint32_t stage,int tid) {
+    const uint2 origin=lie_spark_decode::dense_origin<BM,TC_BN>(m,n,k);
+    for(int at=tid;at<BM*TC_BK/8;at+=TC_THREADS) {
+        const uint32_t row=origin.x+(uint32_t)at/(TC_BK/8);
+        const uint32_t col=k0+((uint32_t)at%(TC_BK/8))*8u;
+        const bool valid=row<m&&col+7u<k;
+        const __nv_bfloat16 *source=valid?x+(uint64_t)row*stride+col:x;
+        async_copy_16(x_destination+lie_spark_decode::activation_at<REGISTER>(
+            at/(TC_BK/8),(at%(TC_BK/8))*8),source,valid?16:0);
+    }
+    const uint64_t row_bytes=(uint64_t)(k/32u)*34u;
+    const uint64_t tile_offset=(uint64_t)(k0/32u)*34u;
+    uint8_t *weight_stage=weight_destination+
+        (size_t)stage*TC_BN*68u;
+    for(int at=tid;at<TC_BN*17;at+=TC_THREADS) {
+        const uint32_t row=origin.y+(uint32_t)at/17u;
+        const uint32_t byte=((uint32_t)at%17u)*4u;
+        const bool valid=row<n;
+        const uint8_t *source=valid?
+            weights+(uint64_t)row*row_bytes+tile_offset+byte:weights;
+        async_copy_4(weight_stage+(size_t)(at/17)*68u+byte,source,valid?4:0);
+    }
+    asm volatile("cp.async.commit_group;" ::: "memory");
+}
+
 template<int ROWS_PER_CTA,bool OUTPUT_F32,bool GUARDED>
 __global__ void q8_0_mm(const __nv_bfloat16 *__restrict__ x,
                         const uint8_t *__restrict__ weights,
@@ -58,21 +115,495 @@ __global__ void q8_0_mm(const __nv_bfloat16 *__restrict__ x,
     }
 }
 
+/* Original Q8 bytes are prefetched in raw K64 tiles, then decoded once per
+ * warp/K16 into register component pairs. All M tiles reuse that fragment;
+ * XOR-swizzled activation stages and L2 row bands follow Spark prefill.
+ * K16/high/low/tail order and resident source representation are preserved. */
+template<int BM,bool OUTPUT_F32,bool GUARDED,bool PIPELINED,bool REGISTER=true,bool CLUSTER=false>
+__global__ void q8_0_mm_tensorcore(const __nv_bfloat16 *__restrict__ x,
+                                   const uint8_t *__restrict__ weights,
+                                   void *__restrict__ output,
+                                   uint32_t m,uint32_t n,uint32_t k,uint32_t x_stride,
+                                   float *__restrict__ partials,uint32_t split_k,
+                                   const unsigned *__restrict__ upstream) {
+    if constexpr(GUARDED)if(*upstream)return;
+    const int tid=threadIdx.x,warp=tid>>5,lane=tid&31;
+    const uint2 origin=lie_spark_decode::dense_origin<BM,TC_BN>(m,n,k);
+    const uint32_t m0=origin.x,n0=origin.y;
+    const uint64_t row_bytes=(uint64_t)(k/32u)*34u;
+    extern __shared__ __align__(32) unsigned char shared_bytes[];
+    __nv_bfloat16 *sx=reinterpret_cast<__nv_bfloat16*>(shared_bytes);
+    constexpr int x_stages=PIPELINED?TC_STAGES:1;
+    __nv_bfloat16 *planes=sx+x_stages*BM*TC_BK;
+    __nv_bfloat16 *whi=REGISTER?nullptr:planes;
+    __nv_bfloat16 *wlo=REGISTER?nullptr:whi+TC_BN*TC_BK;
+    __nv_bfloat16 *wlo2=REGISTER?nullptr:wlo+TC_BN*TC_BK;
+    uint8_t *compressed=reinterpret_cast<uint8_t*>(planes+(REGISTER?0:3*TC_BN*TC_BK));
+    __shared__ __align__(32) float staged[TC_WARPS*16*16];
+    constexpr int n_tiles=TC_BN/16;
+    constexpr int tiles_per_warp=(BM/16)*n_tiles/TC_WARPS;
+    lie_spark_decode::tile16<REGISTER> acc[tiles_per_warp];
+#pragma unroll
+    for(int t=0;t<tiles_per_warp;++t)acc[t].clear();
+
+    const uint32_t k_tiles=(k+TC_BK-1u)/TC_BK;
+    const uint32_t tiles_per_slice=k_tiles/split_k;
+    const uint32_t first_tile=blockIdx.z*tiles_per_slice;
+    int next_tile=0,queued=0;
+    if constexpr(PIPELINED) {
+        while(next_tile<(int)tiles_per_slice&&queued<TC_STAGES-1) {
+            const uint32_t stage=(uint32_t)next_tile%TC_STAGES;
+            queue_q8_tile<BM,REGISTER>(x,weights,
+                sx+(size_t)stage*BM*TC_BK,compressed,m,n,k,x_stride,
+                (first_tile+(uint32_t)next_tile)*TC_BK,stage,tid);
+            ++next_tile;
+            ++queued;
+        }
+    }
+    for(uint32_t local_tile=0;local_tile<tiles_per_slice;++local_tile) {
+        const uint32_t tile_index=first_tile+local_tile;
+        const uint32_t k0=tile_index*TC_BK;
+        const uint32_t stage=PIPELINED?(local_tile%TC_STAGES):0u;
+        __nv_bfloat16 *x_tile=sx+(size_t)stage*BM*TC_BK;
+        if constexpr(PIPELINED) {
+            wait_prefetch_groups(queued);
+            __syncthreads();
+        } else {
+            for(int at=tid;at<BM*TC_BK;at+=TC_THREADS) {
+                const uint32_t row=m0+(uint32_t)(at/TC_BK),col=k0+(uint32_t)(at%TC_BK);
+                x_tile[lie_spark_decode::activation_at<REGISTER>(at/TC_BK,at%TC_BK)]=
+                    (row<m&&col<k)?x[(uint64_t)row*x_stride+col]:__float2bfloat16_rn(0.f);
+            }
+        }
+        if constexpr(!REGISTER)for(int at=tid;at<TC_BN*TC_BK;at+=TC_THREADS) {
+            const uint32_t row=n0+(uint32_t)(at/TC_BK),col=k0+(uint32_t)(at%TC_BK);
+            float value=0.f;
+            if(row<n&&col<k) {
+                const uint8_t *block;
+                if constexpr(PIPELINED)
+                    block=compressed+(size_t)stage*TC_BN*68u+
+                        (size_t)(at/TC_BK)*68u+((uint32_t)at%TC_BK/32u)*34u;
+                else
+                    block=weights+(uint64_t)row*row_bytes+(uint64_t)(col/32u)*34u;
+                const float scale=__half2float(*reinterpret_cast<const __half*>(block));
+                const int8_t q=reinterpret_cast<const int8_t*>(block+2u)[col%32u];
+                value=(float)q*scale;
+            }
+            const __nv_bfloat16 hi=__float2bfloat16_rn(value);
+            const float residual=value-__bfloat162float(hi);
+            const __nv_bfloat16 lo=__float2bfloat16_rn(residual);
+            const float residual2=residual-__bfloat162float(lo);
+            whi[at]=hi;
+            wlo[at]=lo;
+            wlo2[at]=__float2bfloat16_rn(residual2);
+        }
+        if constexpr(PIPELINED) {
+            if(next_tile<(int)tiles_per_slice) {
+                const uint32_t next_stage=(uint32_t)next_tile%TC_STAGES;
+                queue_q8_tile<BM,REGISTER>(x,weights,
+                    sx+(size_t)next_stage*BM*TC_BK,compressed,m,n,k,x_stride,
+                    (first_tile+(uint32_t)next_tile)*TC_BK,next_stage,tid);
+                ++next_tile;
+                ++queued;
+            }
+        }
+        __syncthreads();
+        for(int kb=0;kb<TC_BK;kb+=16) {
+            if constexpr(REGISTER) {
+                auto source=[&](int nr,int kc) {
+                    const uint32_t row=n0+(uint32_t)(warp*16+nr),col=k0+(uint32_t)kc;
+                    if(row>=n||col>=k)return 0.f;
+                    const uint8_t *block;
+                    if constexpr(PIPELINED)
+                        block=compressed+(size_t)stage*TC_BN*68u+
+                            (size_t)(warp*16+nr)*68u+(kc/32)*34u;
+                    else block=weights+(uint64_t)row*row_bytes+(uint64_t)(col/32u)*34u;
+                    const float scale=__half2float(*reinterpret_cast<const __half*>(block));
+                    return (float)reinterpret_cast<const int8_t*>(block+2u)[col%32u]*scale;
+                };
+                const auto fragment=lie_spark_decode::tile16<true>::decode_source<3>(source,kb);
+                #pragma unroll
+                for(int t=0;t<tiles_per_warp;++t) {
+                    uint32_t a[4];
+                    lie_spark_decode::tile16<true>::load_activation_swizzled(a,x_tile+t*16*TC_BK,kb);
+                    acc[t].multiply_fragment(a,fragment);
+                }
+            } else {
+                for(int t=0;t<tiles_per_warp;++t) {
+                    const int tile=warp+TC_WARPS*t,mi=tile/n_tiles,ni=tile%n_tiles;
+                    wmma::fragment<wmma::matrix_a,16,16,16,__nv_bfloat16,wmma::row_major> a;
+                    wmma::fragment<wmma::matrix_b,16,16,16,__nv_bfloat16,wmma::col_major> b0,b1,b2;
+                    wmma::load_matrix_sync(a,x_tile+mi*16*TC_BK+kb,TC_BK);
+                    wmma::load_matrix_sync(b0,whi+ni*16*TC_BK+kb,TC_BK);
+                    wmma::load_matrix_sync(b1,wlo+ni*16*TC_BK+kb,TC_BK);
+                    wmma::load_matrix_sync(b2,wlo2+ni*16*TC_BK+kb,TC_BK);
+                    wmma::mma_sync(acc[t].acc,a,b0,acc[t].acc);
+                    wmma::mma_sync(acc[t].acc,a,b1,acc[t].acc);
+                    wmma::mma_sync(acc[t].acc,a,b2,acc[t].acc);
+                }
+            }
+        }
+        __syncthreads();
+        if constexpr(PIPELINED)--queued;
+    }
+
+    if constexpr(CLUSTER) {
+        static_assert(BM==16&&REGISTER,"Cluster decode tile");
+        qmm_frag::wait<0>();__syncthreads();
+        float *mine=reinterpret_cast<float*>(shared_bytes);
+        acc[0].store(mine+warp*16,TC_BN);
+        lie_spark_cluster::finish_ordered<BM,TC_BN,OUTPUT_F32>(mine,output,m,n,m0,n0,split_k);
+        return;
+    }
+
+    for(int t=0;t<tiles_per_warp;++t) {
+        const int tile=warp+TC_WARPS*t,mi=tile/n_tiles,ni=tile%n_tiles;
+        float *slot=staged+warp*16*16;
+        acc[t].store(slot);
+        __syncwarp();
+        for(int at=lane;at<16*16;at+=32) {
+            const uint32_t row=m0+(uint32_t)(mi*16+at/16);
+            const uint32_t col=n0+(uint32_t)(ni*16+at%16);
+            if(row<m&&col<n) {
+                const size_t index=(size_t)row*n+col;
+                if(partials)partials[(size_t)blockIdx.z*m*n+index]=slot[at];
+                else if constexpr(OUTPUT_F32)static_cast<float*>(output)[index]=slot[at];
+                else static_cast<__nv_bfloat16*>(output)[index]=__float2bfloat16_rn(slot[at]);
+            }
+        }
+        __syncwarp();
+    }
+}
+
+template<bool OUTPUT_F32,bool GUARDED>
+__global__ void q8_0_mm_reduce_partials(const float *__restrict__ partials,
+    void *__restrict__ output,uint64_t elements,uint32_t split_k,
+    const unsigned *__restrict__ upstream) {
+    if constexpr(GUARDED)if(*upstream)return;
+    const uint64_t first=(uint64_t)blockIdx.x*blockDim.x+threadIdx.x;
+    const uint64_t stride=(uint64_t)gridDim.x*blockDim.x;
+    for(uint64_t index=first;index<elements;index+=stride) {
+        float value=partials[index];
+        for(uint32_t part=1;part<split_k;++part)
+            value+=partials[(size_t)part*elements+index];
+        if constexpr(OUTPUT_F32)static_cast<float*>(output)[index]=value;
+        else static_cast<__nv_bfloat16*>(output)[index]=__float2bfloat16_rn(value);
+    }
+}
+
+template<int STAGES,int SPLITS>
+__device__ __forceinline__ void queue_split_x_tile(
+    const __nv_bfloat16 *x,const uint8_t *weights,__nv_bfloat16 *destination,
+    uint8_t *weight_destination,uint32_t m,uint32_t n,uint32_t k,
+    uint32_t stride,uint32_t k0,int stage,int tid) {
+    const int warp=tid>>5,lane=tid&31;
+    const uint32_t output_tile=(uint32_t)warp/SPLITS;
+    for(int at=lane;at<16*TC_BK/8;at+=32) {
+        const uint32_t row=blockIdx.y*16u+(uint32_t)at/(TC_BK/8);
+        const uint32_t col=k0+((uint32_t)at%(TC_BK/8))*8u;
+        const bool valid=row<m&&col+7u<k;
+        const __nv_bfloat16 *source=valid?x+(uint64_t)row*stride+col:x;
+        async_copy_16(destination+((size_t)warp*STAGES+(uint32_t)stage)*16*TC_BK+
+            (size_t)lie_spark_decode::activation_at<true>(at/(TC_BK/8),(at%(TC_BK/8))*8),
+            source,valid?16:0);
+    }
+    const uint32_t output_n0=blockIdx.x*(4u/SPLITS)*16u;
+    uint8_t *raw=weight_destination+
+        ((size_t)warp*STAGES+(uint32_t)stage)*16u*68u;
+    const uint64_t row_bytes=(uint64_t)(k/32u)*34u;
+    const uint64_t tile_offset=(uint64_t)(k0/32u)*34u;
+    for(int at=lane;at<16*17;at+=32) {
+        const uint32_t row=output_n0+output_tile*16u+(uint32_t)at/17u;
+        const uint32_t byte=((uint32_t)at%17u)*4u;
+        const bool valid=row<n;
+        const uint8_t *source=valid?
+            weights+(uint64_t)row*row_bytes+tile_offset+byte:weights;
+        async_copy_4(raw+(size_t)(at/17)*68u+byte,source,valid?4:0);
+    }
+    asm volatile("cp.async.commit_group;" ::: "memory");
+}
+
+/* Decode/small-batch Q8 uses two or four independent K slices, distributed
+ * across four warps over 16x16 output fragments. Aligned activations and
+ * compressed Q8 rows use two-stage cp.async buffers; FP32 partials are reduced
+ * in slice order inside the CTA. */
+template<int SPLITS,bool OUTPUT_F32,bool GUARDED,bool PIPELINED>
+__global__ void q8_0_mm_tensorcore_splitk(
+    const __nv_bfloat16 *__restrict__ x,const uint8_t *__restrict__ weights,
+    void *__restrict__ output,uint32_t m,uint32_t n,uint32_t k,uint32_t x_stride,
+    const unsigned *__restrict__ upstream) {
+    if constexpr(GUARDED)if(*upstream)return;
+    static_assert(SPLITS==2||SPLITS==4,"Q8_0 local split-K uses two or four slices");
+    constexpr int SM=16,SN=16,OUTPUT_TILES=TC_WARPS/SPLITS;
+    const int tid=threadIdx.x,warp=tid>>5,lane=tid&31;
+    const int split=warp%SPLITS,output_tile=warp/SPLITS;
+    const uint32_t m0=blockIdx.y*SM,n0=blockIdx.x*(OUTPUT_TILES*SN);
+    const uint32_t blocks_per_slice=(k/TC_BK)/SPLITS;
+    const uint64_t row_bytes=(uint64_t)(k/32u)*34u;
+    constexpr int x_stages=PIPELINED?2:1;
+    extern __shared__ __align__(32) unsigned char shared_bytes[];
+    __nv_bfloat16 *sx=reinterpret_cast<__nv_bfloat16*>(shared_bytes);
+    const size_t x_bytes=(size_t)TC_WARPS*x_stages*SM*TC_BK*sizeof(__nv_bfloat16);
+    uint8_t *raw_weights=reinterpret_cast<uint8_t*>(shared_bytes+x_bytes);
+    __shared__ __align__(32) float partial[TC_WARPS*SM*SN];
+    lie_spark_decode::tile16<true> acc;
+    acc.clear();
+
+    if constexpr(PIPELINED) {
+        const uint32_t first_k=(uint32_t)split*blocks_per_slice*TC_BK;
+        queue_split_x_tile<x_stages,SPLITS>(x,weights,sx,raw_weights,m,n,k,x_stride,
+            first_k,0,tid);
+    }
+    for(uint32_t tile=0;tile<blocks_per_slice;++tile) {
+        const uint32_t k0=((uint32_t)split*blocks_per_slice+tile)*TC_BK;
+        const uint32_t stage=PIPELINED?(tile%(uint32_t)x_stages):0u;
+        __nv_bfloat16 *x_tile=sx+((size_t)warp*x_stages+stage)*SM*TC_BK;
+        if constexpr(PIPELINED) {
+            asm volatile("cp.async.wait_group 0;" ::: "memory");
+            __syncthreads();
+        }
+        if constexpr(!PIPELINED)for(int at=lane;at<SM*TC_BK;at+=32) {
+            const uint32_t row=m0+(uint32_t)at/TC_BK;
+            const uint32_t col=(uint32_t)at%TC_BK;
+            x_tile[lie_spark_decode::activation_at<true>(at/TC_BK,at%TC_BK)]=
+                row<m?x[(uint64_t)row*x_stride+k0+col]:__float2bfloat16_rn(0.f);
+        }
+        if constexpr(PIPELINED) {
+            if(tile+1u<blocks_per_slice) {
+                const uint32_t next_k=k0+TC_BK;
+                queue_split_x_tile<x_stages,SPLITS>(x,weights,sx,raw_weights,m,n,k,
+                    x_stride,next_k,(int)((tile+1u)%(uint32_t)x_stages),tid);
+            }
+        }
+        __syncthreads();
+        // Each staged K64 block contains four K16 MMA operands. Consume all
+        // four before advancing either the local split or the prefetch slot.
+#pragma unroll
+        for(int kb=0;kb<TC_BK;kb+=16) {
+            uint32_t a[4];lie_spark_decode::tile16<true>::load_activation_swizzled(a,x_tile,kb);
+            auto source=[&](int nr,int kc) {
+                const uint32_t row=n0+(uint32_t)output_tile*SN+(uint32_t)nr;
+                if(row>=n)return 0.f;
+                const uint32_t col=k0+(uint32_t)kc;
+                const uint8_t *block;
+                if constexpr(PIPELINED)
+                    block=raw_weights+((size_t)warp*x_stages+stage)*SN*68u+
+                        (size_t)nr*68u+(kc/32)*34u;
+                else block=weights+(uint64_t)row*row_bytes+(uint64_t)(col/32u)*34u;
+                return (float)reinterpret_cast<const int8_t*>(block+2u)[col%32u]*
+                    __half2float(*reinterpret_cast<const __half*>(block));
+            };
+            acc.template multiply_source<3>(a,source,kb);
+        }
+        __syncthreads();
+    }
+
+    acc.store(partial+warp*SM*SN,SN);
+    __syncthreads();
+    if(warp<OUTPUT_TILES)for(int at=lane;at<SM*SN;at+=32) {
+        float value=partial[(warp*SPLITS)*SM*SN+at];
+#pragma unroll
+        for(int split=1;split<SPLITS;++split)
+            value+=partial[(warp*SPLITS+split)*SM*SN+at];
+        const uint32_t row=m0+(uint32_t)at/SN;
+        const uint32_t col=n0+(uint32_t)warp*SN+(uint32_t)at%SN;
+        if(row<m&&col<n) {
+            const size_t index=(size_t)row*n+col;
+            if constexpr(OUTPUT_F32)static_cast<float*>(output)[index]=value;
+            else static_cast<__nv_bfloat16*>(output)[index]=__float2bfloat16_rn(value);
+        }
+    }
+    __syncwarp();
+}
+
 static lie_status cuda_result(cudaError_t result,lie_error *e) {
     if(result==cudaSuccess)return LIE_OK;
     if(e)std::snprintf(e->message,sizeof(e->message),"Q8_0 matmul enqueue failed: %s",cudaGetErrorString(result));
     return LIE_BACKEND_FAILED;
 }
+
+template<int SPLITS,bool OUTPUT_F32,bool GUARDED,bool PIPELINED>
+static lie_status launch_split_tensorcore(const lie_cuda_q8_0_mm_args *a,
+    lie_cuda_span guard,const dim3 &grid,lie_error *e) {
+    const size_t shared=(size_t)TC_WARPS*(PIPELINED?2u:1u)*16u*TC_BK*
+        sizeof(__nv_bfloat16)+(PIPELINED?
+            (size_t)TC_WARPS*2u*16u*68u:0u);
+    constexpr size_t static_shared=(size_t)TC_WARPS*16u*16u*sizeof(float);
+    if(static_shared+shared>48u*1024u) {
+        static thread_local bool configured=false;
+        if(!configured) {
+            const cudaError_t code=cudaFuncSetAttribute(
+                q8_0_mm_tensorcore_splitk<SPLITS,OUTPUT_F32,GUARDED,PIPELINED>,
+                cudaFuncAttributeMaxDynamicSharedMemorySize,(int)shared);
+            if(code!=cudaSuccess) {
+                if constexpr(PIPELINED) {
+                    (void)cudaGetLastError();
+                    return launch_split_tensorcore<SPLITS,OUTPUT_F32,GUARDED,false>(
+                        a,guard,grid,e);
+                }
+                return cuda_result(code,e);
+            }
+            configured=true;
+        }
+    }
+    q8_0_mm_tensorcore_splitk<SPLITS,OUTPUT_F32,GUARDED,PIPELINED>
+        <<<grid,TC_THREADS,shared,static_cast<cudaStream_t>(a->stream)>>>(
+        static_cast<const __nv_bfloat16*>(a->x.data),
+        static_cast<const uint8_t*>(a->weights.data),a->output.data,
+        a->m,a->n,a->k,a->input_stride,
+        GUARDED?static_cast<const unsigned*>(guard.data):nullptr);
+    return cuda_result(cudaGetLastError(),e);
+}
+
+static uint32_t split_k_for(const lie_cuda_q8_0_mm_args *a) {
+    if(a->n<TC_BN||a->m>128u||a->k%TC_BK)return 1u;
+    const uint32_t tiles=(a->n+TC_BN-1u)/TC_BN,blocks=a->k/TC_BK;
+    const uint32_t row_tiles=(a->m+15u)/16u;
+    uint32_t split=1u;
+    while(split<4u&&(uint64_t)row_tiles*tiles*split<160u&&
+          blocks%(split*2u)==0u&&blocks/(split*2u)>=1u)
+        split*=2u;
+    return split;
+}
+
+template<int BM,bool OUTPUT_F32,bool GUARDED,bool PIPELINED>
+static lie_status launch_tensorcore(const lie_cuda_q8_0_mm_args *a,
+                                    lie_cuda_span guard,const dim3 &grid,
+                                    lie_error *e,uint32_t split_k=1u,bool allow_cluster=true) {
+    const size_t shared=(size_t)(PIPELINED?TC_STAGES:1)*BM*TC_BK*sizeof(__nv_bfloat16)+
+        (PIPELINED?(size_t)TC_STAGES*TC_BN*68u:0u);
+    if constexpr(BM==16)if(allow_cluster&&split_k>1u&&split_k<=8u) {
+        auto kernel=q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,true,true>;
+        const size_t cluster_shared=shared<(size_t)BM*TC_BN*sizeof(float)?
+            (size_t)BM*TC_BN*sizeof(float):shared;
+        cudaLaunchConfig_t config;cudaLaunchAttribute attribute;bool eligible=false;
+        cudaError_t code=lie_spark_cluster::prepare(kernel,grid,dim3(TC_THREADS),cluster_shared,
+            static_cast<cudaStream_t>(a->stream),split_k,config,attribute,eligible);
+        if(code!=cudaSuccess)return cuda_result(code,e);
+        if(eligible)return cuda_result(cudaLaunchKernelEx(&config,kernel,
+            static_cast<const __nv_bfloat16*>(a->x.data),
+            static_cast<const uint8_t*>(a->weights.data),a->output.data,
+            a->m,a->n,a->k,a->input_stride,static_cast<float*>(nullptr),split_k,
+            GUARDED?static_cast<const unsigned*>(guard.data):nullptr),e);
+    }
+    if(shared>48u*1024u) {
+        static thread_local bool configured=false;
+        if(!configured) {
+            const cudaError_t code=cudaFuncSetAttribute(
+                q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED>,
+                cudaFuncAttributeMaxDynamicSharedMemorySize,(int)shared);
+            if(code!=cudaSuccess) {
+                if constexpr(PIPELINED) {
+                    (void)cudaGetLastError();
+                    return launch_tensorcore<BM,OUTPUT_F32,GUARDED,false>(
+                        a,guard,grid,e,split_k,allow_cluster);
+                }
+                return cuda_result(code,e);
+            }
+            configured=true;
+        }
+    }
+    q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED><<<grid,TC_THREADS,shared,
+        static_cast<cudaStream_t>(a->stream)>>>(
+        static_cast<const __nv_bfloat16*>(a->x.data),
+        static_cast<const uint8_t*>(a->weights.data),a->output.data,
+        a->m,a->n,a->k,a->input_stride,
+        split_k>1u?static_cast<float*>(a->partials.data):nullptr,split_k,
+        GUARDED?static_cast<const unsigned*>(guard.data):nullptr);
+    cudaError_t code=cudaGetLastError();
+    if(code!=cudaSuccess)return cuda_result(code,e);
+    if(split_k>1u) {
+        const uint64_t elements=(uint64_t)a->m*a->n;
+        constexpr uint32_t REDUCE_THREADS=256u;
+        uint64_t block_count=(elements+REDUCE_THREADS-1u)/REDUCE_THREADS;
+        if(block_count>2147483647u)block_count=2147483647u;
+        q8_0_mm_reduce_partials<OUTPUT_F32,GUARDED>
+            <<<dim3((uint32_t)block_count),REDUCE_THREADS,0,
+                static_cast<cudaStream_t>(a->stream)>>>(
+                static_cast<const float*>(a->partials.data),a->output.data,
+                elements,split_k,
+                GUARDED?static_cast<const unsigned*>(guard.data):nullptr);
+        code=cudaGetLastError();
+    }
+    return cuda_result(code,e);
+}
 }
 
 template<bool OUTPUT_F32,bool GUARDED>
-static lie_status enqueue(const lie_cuda_q8_0_mm_args *a,lie_cuda_span guard,lie_error *e) {
+static lie_status launch_wide_prefill(const lie_cuda_q8_0_mm_args *a,lie_cuda_span guard,
+    const lie_cuda_q8_0_mm_sizes &sizes,lie_error *e,unsigned tile=0) {
+    const bool aligned=a->input_stride%8u==0u&&(uintptr_t)a->x.data%16u==0u&&
+        (uintptr_t)a->weights.data%4u==0u;
+    const unsigned split=sizes.partials_bytes?sizes.split_k:1u;
+    cudaError_t code=lie_spark_prefill::dispatch<lie_spark_prefill::q8_source,OUTPUT_F32,GUARDED>(
+        tile,a->x.data,a->weights.data,a->output.data,
+        split>1u?static_cast<float*>(a->partials.data):nullptr,
+        a->m,a->n,a->k,a->input_stride,split,
+        GUARDED?static_cast<const unsigned*>(guard.data):nullptr,
+        static_cast<cudaStream_t>(a->stream),aligned);
+    if(code!=cudaSuccess)return cuda_result(code,e);
+    if(split>1u) {
+        const uint64_t elements=(uint64_t)a->m*a->n;
+        const uint64_t blocks=(elements+255u)/256u;
+        q8_0_mm_reduce_partials<OUTPUT_F32,GUARDED><<<
+            dim3((unsigned)(blocks>2147483647u?2147483647u:blocks)),256,0,
+            static_cast<cudaStream_t>(a->stream)>>>(static_cast<const float*>(a->partials.data),
+            a->output.data,elements,split,GUARDED?static_cast<const unsigned*>(guard.data):nullptr);
+        code=cudaGetLastError();
+    }
+    return cuda_result(code,e);
+}
+
+template<bool OUTPUT_F32,bool GUARDED>
+static lie_status enqueue(const lie_cuda_q8_0_mm_args *a,lie_cuda_span guard,lie_error *e,
+    bool allow_cluster=true,bool allow_prefill=true) {
     lie_cuda_q8_0_mm_sizes sizes;
     lie_status status=GUARDED?lie_cuda_q8_0_mm_guard_validate(a,guard,&sizes,e):
         lie_cuda_q8_0_mm_validate(a,&sizes,e);
     if(status!=LIE_OK)return status;
+    if(lie_spark_prefill_eligible(a->m,a->n,a->k)) {
+        if(allow_prefill)return launch_wide_prefill<OUTPUT_F32,GUARDED>(a,guard,sizes,e);
+        sizes.grid_n=(a->n+63u)/64u;
+    }
     const dim3 grid(sizes.grid_n,sizes.grid_m);
-    if(sizes.rows_per_cta==16u)
+    if(a->n>=TC_BN) {
+        if(sizes.partials_bytes&&sizes.split_k>1u) {
+            const bool aligned=(a->input_stride%8u)==0u&&
+                ((uintptr_t)a->x.data%16u)==0u&&
+                ((uintptr_t)a->weights.data%4u)==0u&&a->k%TC_BK==0u;
+            const dim3 split_grid(sizes.grid_n,sizes.grid_m,sizes.split_k);
+            if(sizes.rows_per_cta==128u)
+                return aligned?launch_tensorcore<TC_BM,OUTPUT_F32,GUARDED,true>(
+                    a,guard,split_grid,e,sizes.split_k,allow_cluster):
+                    launch_tensorcore<TC_BM,OUTPUT_F32,GUARDED,false>(
+                    a,guard,split_grid,e,sizes.split_k,allow_cluster);
+            return aligned?launch_tensorcore<16,OUTPUT_F32,GUARDED,true>(
+                a,guard,split_grid,e,sizes.split_k,allow_cluster):
+                launch_tensorcore<16,OUTPUT_F32,GUARDED,false>(
+                a,guard,split_grid,e,sizes.split_k,allow_cluster);
+        }
+        const uint32_t split_k=split_k_for(a);
+        if(split_k>1u) {
+            const bool aligned=(a->input_stride%8u)==0u&&
+                ((uintptr_t)a->x.data%16u)==0u&&
+                ((uintptr_t)a->weights.data%4u)==0u&&a->k%TC_BK==0u;
+            if(split_k==4u)
+                return aligned?launch_split_tensorcore<4,OUTPUT_F32,GUARDED,true>(a,guard,grid,e):
+                    launch_split_tensorcore<4,OUTPUT_F32,GUARDED,false>(a,guard,grid,e);
+            return aligned?launch_split_tensorcore<2,OUTPUT_F32,GUARDED,true>(a,guard,grid,e):
+                launch_split_tensorcore<2,OUTPUT_F32,GUARDED,false>(a,guard,grid,e);
+        }
+        const bool aligned=(a->input_stride%8u)==0u&&
+            ((uintptr_t)a->x.data%16u)==0u&&
+            ((uintptr_t)a->weights.data%4u)==0u&&a->k%TC_BK==0u;
+        if(sizes.rows_per_cta==128u)
+            status=aligned?launch_tensorcore<TC_BM,OUTPUT_F32,GUARDED,true>(a,guard,grid,e):
+                launch_tensorcore<TC_BM,OUTPUT_F32,GUARDED,false>(a,guard,grid,e);
+        else
+            status=aligned?launch_tensorcore<16,OUTPUT_F32,GUARDED,true>(a,guard,grid,e):
+                launch_tensorcore<16,OUTPUT_F32,GUARDED,false>(a,guard,grid,e);
+        return status;
+    } else if(sizes.rows_per_cta==16u)
         q8_0_mm<16,OUTPUT_F32,GUARDED><<<grid,128,0,static_cast<cudaStream_t>(a->stream)>>>(
             static_cast<const __nv_bfloat16*>(a->x.data),
             static_cast<const uint8_t*>(a->weights.data),a->output.data,
@@ -96,3 +627,32 @@ extern "C" lie_status lie_cuda_q8_0_mm_guarded_enqueue(const lie_cuda_q8_0_mm_ar
     if(!a)return LIE_INVALID;
     return a->output_f32?enqueue<true,true>(a,guard,e):enqueue<false,true>(a,guard,e);
 }
+
+#ifdef LIE_CUDA_NUMERIC_TESTS
+extern "C" lie_status lie_test_q8_0_mm_legacy_prefill_enqueue(
+    const lie_cuda_q8_0_mm_args *a,lie_cuda_span guard,lie_error *e) {
+    if(!a)return LIE_INVALID;
+    if(guard.data)return a->output_f32?enqueue<true,true>(a,guard,e,true,false):
+        enqueue<false,true>(a,guard,e,true,false);
+    return a->output_f32?enqueue<true,false>(a,guard,e,true,false):
+        enqueue<false,false>(a,guard,e,true,false);
+}
+extern "C" lie_status lie_test_q8_0_mm_prefill_tile_enqueue(
+    const lie_cuda_q8_0_mm_args *a,lie_cuda_span guard,unsigned tile,lie_error *e) {
+    lie_cuda_q8_0_mm_sizes sizes;
+    if(!a||tile>=LIE_SPARK_PREFILL_SHAPES||a->k%64u)return LIE_INVALID;
+    lie_status st=guard.data?lie_cuda_q8_0_mm_guard_validate(a,guard,&sizes,e):
+        lie_cuda_q8_0_mm_validate(a,&sizes,e);
+    if(st!=LIE_OK)return st;
+    if(guard.data)return a->output_f32?launch_wide_prefill<true,true>(a,guard,sizes,e,tile):
+        launch_wide_prefill<false,true>(a,guard,sizes,e,tile);
+    return a->output_f32?launch_wide_prefill<true,false>(a,guard,sizes,e,tile):
+        launch_wide_prefill<false,false>(a,guard,sizes,e,tile);
+}
+extern "C" lie_status lie_test_q8_0_mm_buffered_enqueue(
+    const lie_cuda_q8_0_mm_args *a,lie_cuda_span guard,lie_error *e) {
+    if(!a)return LIE_INVALID;
+    if(guard.data)return a->output_f32?enqueue<true,true>(a,guard,e,false):enqueue<false,true>(a,guard,e,false);
+    return a->output_f32?enqueue<true,false>(a,guard,e,false):enqueue<false,false>(a,guard,e,false);
+}
+#endif

@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-#define LIE_CUDA_QWEN4EXP_PLE_ABI 1u
+#define LIE_CUDA_QWEN4EXP_PLE_ABI 2u
 typedef struct {
     uint32_t abi_version,struct_bytes,keep;
     lie_cuda_qwen4exp_tensor_view key_weight,value_weight;
@@ -16,6 +16,7 @@ typedef struct {
      * QMM fields must be zeroed; Antirez Q8_0 projections use the dense path. */
     lie_cuda_ple_args ple;
     lie_cuda_span tail_candidate;
+    lie_cuda_span q8_partials;
 } lie_cuda_qwen4exp_ple_args;
 typedef struct {
     uint64_t key_weight_bytes,value_weight_bytes,input_bytes;

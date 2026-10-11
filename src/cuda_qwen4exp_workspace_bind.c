@@ -1,6 +1,9 @@
 /* SPDX-License-Identifier: MIT */
 /* Bind TensorFold Qwen4Exp transient decoder workspaces to one planned arena. */
 #include "lie/cuda_qwen4exp_workspace.h"
+#include "lie/cuda_q8_0_mm.h"
+#include "lie/cuda_qwen_bf16_mm.h"
+#include "lie/cuda_qwen4exp_scalar_mm.h"
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -9,7 +12,8 @@
 enum {
     FAMILY_REC_ATTN=1,FAMILY_REC_GDN=2,FAMILY_REC_FFN=3,FAMILY_REC_MOE=4,
     FAMILY_QSA_ATTN=5,FAMILY_QSA_MAIN=6,FAMILY_QSA_FFN=7,FAMILY_QSA_MOE=8,
-    FAMILY_PLE=9,FAMILY_PLE_WORDS=10,FAMILY_HEAD=11,ARENA_REQUEST_LIMIT=128
+    FAMILY_PLE=9,FAMILY_PLE_WORDS=10,FAMILY_HEAD=11,
+    FAMILY_Q8_PARTIALS=12,FAMILY_ATTN_NORM=13,ARENA_REQUEST_LIMIT=128
 };
 enum {
     RO_NORMED,RO_DOWN_LOGITS,RO_INJECT_LOGITS,RO_ACTIVATIONS,
@@ -57,7 +61,7 @@ static uint32_t request_id(uint32_t family,uint32_t slot) { return family*32u+sl
 static uint32_t family_lifetime(uint32_t family) {
     if(family<=FAMILY_REC_MOE)return 1u;
     if(family<=FAMILY_QSA_MOE)return 2u;
-    if(family==FAMILY_HEAD)return 4u;
+    if(family==FAMILY_HEAD||family==FAMILY_Q8_PARTIALS||family==FAMILY_ATTN_NORM)return 4u;
     return 3u;
 }
 static int empty(lie_cuda_span s) { return !s.data&&!s.bytes; }
@@ -81,9 +85,11 @@ static lie_status add_max(lie_cuda_qwen4exp_workspace_request *requests,
     uint32_t *count,uint32_t family,uint32_t slot,uint64_t bytes,lie_error *e) {
     if(!bytes)return LIE_OK;
     const uint32_t id=request_id(family,slot),life=family_lifetime(family);
-    const uint32_t first=family==FAMILY_PLE_WORDS?0u:life;
+    const uint32_t first=(family==FAMILY_PLE_WORDS||
+        family==FAMILY_Q8_PARTIALS||family==FAMILY_ATTN_NORM)?0u:life;
     /* The final head consumes the last QSA FFN readout scratch after decode. */
     const uint32_t last=family==FAMILY_PLE_WORDS?3u:
+        family==FAMILY_Q8_PARTIALS?4u:
         family==FAMILY_QSA_FFN?4u:life;
     for(uint32_t i=0;i<*count;++i)if(requests[i].id==id) {
         if(requests[i].first_use!=first||requests[i].last_use!=last)
@@ -97,15 +103,79 @@ static lie_status add_max(lie_cuda_qwen4exp_workspace_request *requests,
         .id=id,.first_use=first,.last_use=last,.alignment=256u,.bytes=bytes};
     return LIE_OK;
 }
+static uint32_t readout_family(uint32_t family,uint32_t slot) {
+    /* Inter-layer normalization is written while the preceding MoE operands
+     * are still live. A shared persistent loan prevents REC/QSA arena reuse
+     * from overwriting those operands at a layer-kind transition. */
+    return slot==RO_NORMED&&(family==FAMILY_REC_ATTN||family==FAMILY_QSA_ATTN)?
+        FAMILY_ATTN_NORM:family;
+}
 static lie_status add_readout(lie_cuda_qwen4exp_workspace_request *r,uint32_t *n,
     uint32_t family,const lie_cuda_qwen4exp_hc_readout_sizes *z,lie_error *e) {
     const uint64_t bytes[RO_SLOT_COUNT]={z->normed_bytes,z->down_logits_bytes,
         z->inject_logits_bytes,z->activation_bytes,z->up_output_bytes,
         z->mixed_bytes,z->injection_bytes};
     for(uint32_t i=0;i<RO_SLOT_COUNT;++i) {
-        lie_status s=add_max(r,n,family,i,bytes[i],e);if(s!=LIE_OK)return s;
+        lie_status s=add_max(r,n,readout_family(family,i),i,bytes[i],e);if(s!=LIE_OK)return s;
     }
     return LIE_OK;
+}
+static lie_status q8_projection_bytes(const lie_cuda_qwen4exp_tensor_view *weight,
+    uint32_t rows,uint64_t *out,lie_error *e) {
+    if(!out)return fail(e,LIE_INVALID,"Missing Qwen4Exp Q8 scratch size output");
+    *out=0;
+    if(!weight||(!weight->rank&&!weight->encoded.data&&!weight->encoded.bytes))return LIE_OK;
+    if(weight->type!=LIE_GGUF_Q8_0&&weight->type!=LIE_GGUF_BF16&&
+       weight->type!=LIE_GGUF_F16&&weight->type!=LIE_GGUF_F32)return LIE_OK;
+    if((weight->rank!=1u&&weight->rank!=2u)||!weight->dimensions[0]||
+       weight->dimensions[0]>UINT32_MAX||
+       (weight->rank==2u&&(!weight->dimensions[1]||
+        weight->dimensions[1]>UINT32_MAX)))
+        return fail(e,LIE_INVALID,"Qwen4Exp Q8 workspace projection has invalid dimensions");
+    const uint32_t k=(uint32_t)weight->dimensions[0];
+    const uint32_t outputs=weight->rank==1u?1u:(uint32_t)weight->dimensions[1];
+    uint32_t split=0;
+    if(weight->type==LIE_GGUF_F16||weight->type==LIE_GGUF_F32)
+        return lie_cuda_qwen4exp_scalar_mm_partial_bytes(rows,outputs,k,out,&split,e);
+    if(weight->type==LIE_GGUF_BF16) {
+        const lie_cuda_qwen_bf16_mm_args args={
+            .abi_version=LIE_CUDA_QWEN_BF16_MM_ABI,.struct_bytes=sizeof(args),
+            .m=rows,.n=outputs,.k=k,.input_stride=k};
+        lie_cuda_qwen_bf16_mm_sizes sizes;
+        lie_status s=lie_cuda_qwen_bf16_mm_plan(&args,&sizes,e);
+        if(s==LIE_OK)*out=sizes.partial_bytes;
+        return s;
+    }
+    lie_status s=lie_cuda_q8_0_mm_partial_bytes(rows,outputs,k,out,&split,e);
+    (void)split;return s;
+}
+static lie_status add_q8_projection(lie_cuda_qwen4exp_workspace_request *r,
+    uint32_t *n,const lie_cuda_qwen4exp_tensor_view *weight,uint32_t rows,
+    lie_error *e) {
+    uint64_t bytes=0;
+    lie_status s=q8_projection_bytes(weight,rows,&bytes,e);
+    return s==LIE_OK?add_max(r,n,FAMILY_Q8_PARTIALS,0,bytes,e):s;
+}
+static lie_status readout_q8_bytes(const lie_cuda_qwen4exp_hc_readout_args *a,
+    uint64_t *out,lie_error *e) {
+    const lie_cuda_qwen4exp_tensor_view *weights[]={&a->down,&a->up,
+        &a->inject_weight};
+    *out=0;
+    for(uint32_t i=0;i<(a->has_inject?3u:2u);++i) {
+        uint64_t bytes=0;
+        lie_status s=q8_projection_bytes(weights[i],a->rows,&bytes,e);
+        if(s!=LIE_OK)return s;
+        if(bytes>*out)*out=bytes;
+    }
+    return LIE_OK;
+}
+static lie_status add_readout_q8(lie_cuda_qwen4exp_workspace_request *r,
+    uint32_t *n,const lie_cuda_qwen4exp_hc_readout_args *a,lie_error *e) {
+    lie_status s=add_q8_projection(r,n,&a->down,a->rows,e);if(s!=LIE_OK)return s;
+    s=add_q8_projection(r,n,&a->up,a->rows,e);if(s!=LIE_OK)return s;
+    if(a->has_inject)
+        s=add_q8_projection(r,n,&a->inject_weight,a->rows,e);
+    return s;
 }
 static lie_status add_moe(lie_cuda_qwen4exp_workspace_request *r,uint32_t *n,
     uint32_t family,const lie_cuda_qwen4exp_moe_sizes *z,lie_error *e) {
@@ -139,7 +209,15 @@ static lie_status plan_recurrent(const lie_cuda_qwen4exp_recurrent_layer_args *a
     lie_status s=lie_cuda_qwen4exp_hc_readout_plan(&a->attention_readout,&readout,e);
     if(s!=LIE_OK)return s;
     s=add_readout(r,n,FAMILY_REC_ATTN,&readout,e);if(s!=LIE_OK)return s;
+    s=add_readout_q8(r,n,&a->attention_readout,e);if(s!=LIE_OK)return s;
     s=lie_cuda_qwen4exp_gdn_plan(&a->recurrent,&gdn,e);if(s!=LIE_OK)return s;
+    const lie_cuda_qwen4exp_tensor_view *gdn_weights[]={&a->recurrent.qkv,
+        &a->recurrent.gate,&a->recurrent.beta,&a->recurrent.alpha,
+        &a->recurrent.output};
+    for(uint32_t i=0;i<5u;++i) {
+        s=add_q8_projection(r,n,gdn_weights[i],a->recurrent.rows,e);
+        if(s!=LIE_OK)return s;
+    }
     s=lie_cuda_gdn_layout(&a->recurrent.gdn,&core,e);if(s!=LIE_OK)return s;
     const uint64_t gdn_bytes[GDN_SLOT_COUNT]={gdn.projected_bytes,
         gdn.packed_projection_bytes,gdn.value_output_bytes,gdn.branch_output_bytes,
@@ -151,7 +229,15 @@ static lie_status plan_recurrent(const lie_cuda_qwen4exp_recurrent_layer_args *a
     }
     s=lie_cuda_qwen4exp_hc_readout_plan(&a->ffn.readout,&readout,e);if(s!=LIE_OK)return s;
     s=add_readout(r,n,FAMILY_REC_FFN,&readout,e);if(s!=LIE_OK)return s;
+    s=add_readout_q8(r,n,&a->ffn.readout,e);if(s!=LIE_OK)return s;
     s=lie_cuda_qwen4exp_moe_plan(&a->ffn.moe,&moe,e);if(s!=LIE_OK)return s;
+    const lie_cuda_qwen4exp_tensor_view *moe_weights[]={&a->ffn.moe.router,
+        &a->ffn.moe.shared_router,&a->ffn.moe.shared_gate,
+        &a->ffn.moe.shared_up,&a->ffn.moe.shared_down};
+    for(uint32_t i=0;i<5u;++i) {
+        s=add_q8_projection(r,n,moe_weights[i],a->ffn.moe.rows,e);
+        if(s!=LIE_OK)return s;
+    }
     return add_moe(r,n,FAMILY_REC_MOE,&moe,e);
 }
 static lie_status plan_attention(const lie_cuda_qwen4exp_attention_layer_args *a,
@@ -177,6 +263,14 @@ static lie_status plan_attention(const lie_cuda_qwen4exp_attention_layer_args *a
     lie_status s=lie_cuda_qwen4exp_hc_readout_plan(&a->attention_readout,&readout,e);
     if(s!=LIE_OK)return s;
     s=add_readout(r,n,FAMILY_QSA_ATTN,&readout,e);if(s!=LIE_OK)return s;
+    s=add_readout_q8(r,n,&a->attention_readout,e);if(s!=LIE_OK)return s;
+    const lie_cuda_qwen4exp_tensor_view *attention_weights[]={&a->attention.q,
+        &a->attention.k,&a->attention.v,&a->attention.index_q,
+        &a->attention.index_k,&a->attention.output};
+    for(uint32_t i=0;i<6u;++i) {
+        s=add_q8_projection(r,n,attention_weights[i],a->attention.rows,e);
+        if(s!=LIE_OK)return s;
+    }
     s=lie_cuda_qwen4exp_attention_plan(&a->attention,&attention,e);if(s!=LIE_OK)return s;
     const uint64_t bytes[QSA_SLOT_COUNT]={
         attention.q_projection_bytes,attention.k_projection_bytes,
@@ -195,7 +289,15 @@ static lie_status plan_attention(const lie_cuda_qwen4exp_attention_layer_args *a
     }
     s=lie_cuda_qwen4exp_hc_readout_plan(&a->ffn.readout,&readout,e);if(s!=LIE_OK)return s;
     s=add_readout(r,n,FAMILY_QSA_FFN,&readout,e);if(s!=LIE_OK)return s;
+    s=add_readout_q8(r,n,&a->ffn.readout,e);if(s!=LIE_OK)return s;
     s=lie_cuda_qwen4exp_moe_plan(&a->ffn.moe,&moe,e);if(s!=LIE_OK)return s;
+    const lie_cuda_qwen4exp_tensor_view *moe_weights[]={&a->ffn.moe.router,
+        &a->ffn.moe.shared_router,&a->ffn.moe.shared_gate,
+        &a->ffn.moe.shared_up,&a->ffn.moe.shared_down};
+    for(uint32_t i=0;i<5u;++i) {
+        s=add_q8_projection(r,n,moe_weights[i],a->ffn.moe.rows,e);
+        if(s!=LIE_OK)return s;
+    }
     return add_moe(r,n,FAMILY_QSA_MOE,&moe,e);
 }
 
@@ -247,6 +349,10 @@ lie_status lie_cuda_qwen4exp_workspace_decoder_plan(
         return fail(e,LIE_INVALID,"Qwen4Exp PLE and decoder workspace must use one ordered stream");
     lie_cuda_ple_sizes ple;
     lie_status s=lie_cuda_ple_layout(&a->ple->ple,&ple,e);if(s!=LIE_OK)return s;
+    s=add_q8_projection(requests,&count,&a->ple->key_weight,a->rows,e);
+    if(s!=LIE_OK)return s;
+    s=add_q8_projection(requests,&count,&a->ple->value_weight,a->rows,e);
+    if(s!=LIE_OK)return s;
     uint64_t ple_word_elements=(uint64_t)a->rows*config->ple_heads;
     if(!config->ple_heads||!config->ple_dimension||
        ple_word_elements>UINT64_MAX/config->ple_dimension)
@@ -260,6 +366,16 @@ lie_status lie_cuda_qwen4exp_workspace_decoder_plan(
     if(!head_up_output_bytes(config,a->rows,&head_bytes))
         return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp final head workspace extent overflows");
     s=add_max(requests,&count,FAMILY_HEAD,HEAD_UP_OUTPUT,head_bytes,e);
+    if(s!=LIE_OK)return s;
+    const uint64_t head_wide=(uint64_t)config->hidden*config->hc_streams;
+    if(head_wide>UINT32_MAX)
+        return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp head projection width overflows");
+    uint64_t head_q8_partials=0;uint32_t head_split=0;
+    s=lie_cuda_q8_0_mm_partial_bytes(a->rows,320u,(uint32_t)head_wide,
+        &head_q8_partials,&head_split,e);
+    if(s!=LIE_OK)return s;
+    (void)head_split;
+    s=add_max(requests,&count,FAMILY_Q8_PARTIALS,0,head_q8_partials,e);
     if(s!=LIE_OK)return s;
     const uint32_t ple_index[PLE_SLOT_COUNT]={LIE_PLE_X,LIE_PLE_XS,LIE_PLE_KEYS,
         LIE_PLE_VALUES,LIE_PLE_NK,LIE_PLE_NQ,LIE_PLE_NC,LIE_PLE_CW,
@@ -292,9 +408,10 @@ static lie_status bind_readout(const lie_cuda_qwen4exp_workspace *w,uint32_t fam
     const uint64_t bytes[]={z.normed_bytes,z.down_logits_bytes,z.inject_logits_bytes,
         z.activation_bytes,z.up_output_bytes,z.mixed_bytes,z.injection_bytes};
     for(uint32_t i=0;i<RO_SLOT_COUNT;++i) {
-        s=span_for(w,family,i,bytes[i],targets[i],e);if(s!=LIE_OK)return s;
+        s=span_for(w,readout_family(family,i),i,bytes[i],targets[i],e);if(s!=LIE_OK)return s;
     }
-    return LIE_OK;
+    uint64_t q8_bytes=0;s=readout_q8_bytes(a,&q8_bytes,e);if(s!=LIE_OK)return s;
+    return span_for(w,FAMILY_Q8_PARTIALS,0,q8_bytes,&a->q8_partials,e);
 }
 static lie_status bind_moe(const lie_cuda_qwen4exp_workspace *w,uint32_t family,
     lie_cuda_qwen4exp_ffn_args *a,lie_error *e) {
@@ -316,6 +433,17 @@ static lie_status bind_moe(const lie_cuda_qwen4exp_workspace *w,uint32_t family,
     for(uint32_t i=0;i<MOE_SLOT_COUNT;++i) {
         s=span_for(w,family,i,bytes[i],targets[i],e);if(s!=LIE_OK)return s;
     }
+    const lie_cuda_qwen4exp_tensor_view *q8_weights[]={&a->moe.router,
+        &a->moe.shared_router,&a->moe.shared_gate,&a->moe.shared_up,
+        &a->moe.shared_down};
+    uint64_t q8_bytes=0;
+    for(uint32_t i=0;i<5u;++i) {
+        uint64_t need=0;s=q8_projection_bytes(q8_weights[i],a->moe.rows,&need,e);
+        if(s!=LIE_OK)return s;
+        if(need>q8_bytes)q8_bytes=need;
+    }
+    s=span_for(w,FAMILY_Q8_PARTIALS,0,q8_bytes,&a->moe.q8_partials,e);
+    if(s!=LIE_OK)return s;
     a->moe.x=a->readout.mixed;
     a->grouped_writeback.rows=a->readout.rows;
     a->grouped_writeback.stream=a->readout.stream;
@@ -357,6 +485,17 @@ static lie_status bind_attention(const lie_cuda_qwen4exp_workspace *w,
     for(uint32_t i=0;i<QSA_SLOT_COUNT;++i) {
         s=span_for(w,FAMILY_QSA_MAIN,i,bytes[i],targets[i],e);if(s!=LIE_OK)return s;
     }
+    const lie_cuda_qwen4exp_tensor_view *q8_weights[]={&a->attention.q,
+        &a->attention.k,&a->attention.v,&a->attention.index_q,
+        &a->attention.index_k,&a->attention.output};
+    uint64_t q8_bytes=0;
+    for(uint32_t i=0;i<6u;++i) {
+        uint64_t need=0;s=q8_projection_bytes(q8_weights[i],a->attention.rows,&need,e);
+        if(s!=LIE_OK)return s;
+        if(need>q8_bytes)q8_bytes=need;
+    }
+    s=span_for(w,FAMILY_Q8_PARTIALS,0,q8_bytes,&a->attention.q8_partials,e);
+    if(s!=LIE_OK)return s;
     /* Reconnect aliases after moving their backing spans into the arena. */
     a->attention.index.queries=a->attention.prep.iq;
     a->attention.selection.scores=a->attention.index.scores;
@@ -393,6 +532,17 @@ static lie_status bind_recurrent(const lie_cuda_qwen4exp_workspace *w,
             &a->recurrent.gdn.buffers[gdn_core_fields[i-4u]];
         s=span_for(w,FAMILY_REC_GDN,i,n,target,e);if(s!=LIE_OK)return s;
     }
+    const lie_cuda_qwen4exp_tensor_view *q8_weights[]={&a->recurrent.qkv,
+        &a->recurrent.gate,&a->recurrent.beta,&a->recurrent.alpha,
+        &a->recurrent.output};
+    uint64_t q8_bytes=0;
+    for(uint32_t i=0;i<5u;++i) {
+        uint64_t need=0;s=q8_projection_bytes(q8_weights[i],a->recurrent.rows,&need,e);
+        if(s!=LIE_OK)return s;
+        if(need>q8_bytes)q8_bytes=need;
+    }
+    s=span_for(w,FAMILY_Q8_PARTIALS,0,q8_bytes,&a->recurrent.q8_partials,e);
+    if(s!=LIE_OK)return s;
     a->recurrent.x=a->attention_readout.mixed;
     a->attention_writeback.branch=a->recurrent.branch_output;
     a->attention_writeback.inject=a->attention_readout.injection;
@@ -422,7 +572,13 @@ static lie_status bind_ple(const lie_qwen4exp_gguf *model,
         s=span_for(w,FAMILY_PLE,i,z.bytes[indices[i]],&a->ple.buffers[indices[i]],e);
         if(s!=LIE_OK)return s;
     }
-    return LIE_OK;
+    uint64_t key_bytes=0,value_bytes=0;
+    s=q8_projection_bytes(&a->key_weight,a->ple.rows,&key_bytes,e);
+    if(s!=LIE_OK)return s;
+    s=q8_projection_bytes(&a->value_weight,a->ple.rows,&value_bytes,e);
+    if(s!=LIE_OK)return s;
+    return span_for(w,FAMILY_Q8_PARTIALS,0,
+        key_bytes>value_bytes?key_bytes:value_bytes,&a->q8_partials,e);
 }
 
 lie_status lie_cuda_qwen4exp_workspace_decoder_bind(
@@ -481,6 +637,17 @@ lie_status lie_cuda_qwen4exp_workspace_decoder_bind(
     }
     s=span_for(w,FAMILY_HEAD,HEAD_UP_OUTPUT,head_bytes,
         &staged_head.up_output,e);if(s!=LIE_OK)goto done;
+    const uint64_t head_wide=(uint64_t)config->hidden*config->hc_streams;
+    if(head_wide>UINT32_MAX) {
+        s=fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp head projection width overflows");goto done;
+    }
+    uint64_t head_q8_partials=0;uint32_t head_split=0;
+    s=lie_cuda_q8_0_mm_partial_bytes(staged_head.rows,320u,
+        (uint32_t)head_wide,&head_q8_partials,&head_split,e);
+    if(s!=LIE_OK)goto done;
+    (void)head_split;
+    s=span_for(w,FAMILY_Q8_PARTIALS,0,head_q8_partials,
+        &staged_head.q8_partials,e);if(s!=LIE_OK)goto done;
     s=bind_ple(a->model,w,&staged_ple,e);if(s!=LIE_OK)goto done;
     for(uint32_t i=0;i<a->layer_count;++i) {
         if(a->layers[i].kind==LIE_QWEN4EXP_RECURRENT)

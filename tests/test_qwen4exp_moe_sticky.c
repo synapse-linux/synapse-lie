@@ -39,7 +39,7 @@ lie_status lie_cuda_experts_route_enqueue(
     (void)e;
     assert(expected_grouped&&a);
     assert(a->rows==expected_rows&&a->slots==11&&a->experts==513&&
-        a->prefill==1&&a->route_tile==16&&a->stream==stream);
+        a->prefill==1&&a->route_tile==0&&a->stream==stream);
     assert(a->picks.data==(void *)(uintptr_t)0x300a);
     assert(a->members.data==(void *)(uintptr_t)0x3100);
     assert(a->items.data==(void *)(uintptr_t)0x3200);
@@ -56,7 +56,7 @@ lie_status lie_cuda_qwen4exp_gate_up_enqueue_views(
     assert(gate && up && a && a->status.data == status && a->stream == stream);
     assert(a->rows==expected_rows&&a->grouped_prefill==expected_grouped);
     if(expected_grouped)assert(a->route_plan.rows==expected_rows&&
-        a->route_plan.route_tile==16&&a->route_plan.picks.data==a->expert_ids.data);
+        a->route_plan.route_tile==0&&a->route_plan.picks.data==a->expert_ids.data);
     step(expected_grouped?3:2); /* Clear status before producing faults. */
     return LIE_OK;
 }
@@ -74,6 +74,15 @@ lie_status lie_cuda_qwen4exp_dense_mm_enqueue(
     else if (out.data == (void *)(uintptr_t)0x3050) step(expected_grouped?8:7);
     else assert(!"unexpected dense projection destination");
     return LIE_OK;
+}
+
+lie_status lie_cuda_qwen4exp_dense_mm_enqueue_with_partials(
+    const lie_cuda_qwen4exp_tensor_view *w,uint32_t rows,uint32_t stride,
+    lie_cuda_span x,lie_cuda_span out,uint32_t output_f32,void *q,
+    lie_cuda_span partials,lie_error *e) {
+    assert(!partials.data&&!partials.bytes);
+    return lie_cuda_qwen4exp_dense_mm_enqueue(w,rows,stride,x,out,
+        output_f32,q,e);
 }
 
 lie_status lie_cuda_qwen4exp_moe_swiglu_enqueue(
@@ -95,7 +104,7 @@ lie_status lie_cuda_qwen4exp_expert_enqueue_view_sticky(
     assert(w && a && a->status.data == status && a->stream == stream);
     assert(a->input_per_route && a->grouped_prefill == expected_grouped);
     if(expected_grouped)assert(a->route_plan.rows==expected_rows&&
-        a->route_plan.route_tile==16&&a->route_plan.picks.data==a->expert_ids.data);
+        a->route_plan.route_tile==0&&a->route_plan.picks.data==a->expert_ids.data);
     step(expected_grouped?7:6); /* OR down faults without clearing gate/up status. */
     return LIE_OK;
 }

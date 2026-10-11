@@ -10,7 +10,7 @@
 extern "C" {
 #endif
 
-#define LIE_CUDA_QWEN4EXP_COMPUTE_ABI 3u
+#define LIE_CUDA_QWEN4EXP_COMPUTE_ABI 4u
 typedef struct {
     uint32_t abi_version,struct_bytes;
     const lie_qwen4exp_gguf *model;

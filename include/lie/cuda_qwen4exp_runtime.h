@@ -42,7 +42,10 @@ typedef struct {
 /* C17 forward/session owner shared by direct benchmark, server and other
  * clients. It borrows the validated GGUF model, loaded original-format weights,
  * PLE table, I/O queue and shared CUDA allocator; it owns dynamic hybrid state,
- * graph descriptors/storage and a reusable interval-colored decoder arena.
+ * graph descriptors/storage, a parity/cache/context-keyed decode capture cache,
+ * and a reusable interval-colored decoder arena. One-row decode captures the
+ * compute prefix and PLE suffix separately; prefill remains direct, PLE SSD
+ * gathering stays outside capture, and exact token position remains in state.
  * Tokens are physical IDs supplied by the caller. No tokenizer, model payload
  * conversion, worker, queue or HTTP dependency is created here. */
 lie_status lie_cuda_qwen4exp_runtime_create(

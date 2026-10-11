@@ -38,10 +38,10 @@ int main(void) {
     assert(sizes.shared_logit_bytes==args.rows*4u);
     assert(sizes.logits_bytes==args.rows*513u*4u);
     assert(sizes.route_plan.pairs == 22u);
-    assert(sizes.route_plan.max_items == 23u);
-    assert(sizes.route_plan.tile == 16u);
+    assert(sizes.route_plan.max_items == 22u);
+    assert(sizes.route_plan.tile == 64u);
     assert(sizes.route_plan.members_bytes == 22u * 4u);
-    assert(sizes.route_plan.items_bytes == 23u * 12u);
+    assert(sizes.route_plan.items_bytes == 22u * 12u);
     assert(sizes.route_plan.counts_bytes == 12u);
     assert(sizes.route_plan.rank_bytes == 0u);
     assert(sizes.route_plan.hist_bytes == 0u);
@@ -55,6 +55,12 @@ int main(void) {
     assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_OK);
     assert(sizes.router_weight_bytes==2560u*512u/32u*34u);
     assert(sizes.shared_gate_weight_bytes==2560u*640u*2u);
+
+    args.rows = 2048u;
+    assert(lie_cuda_qwen4exp_moe_plan(&args, &sizes, &error) == LIE_OK);
+    assert(sizes.route_plan.tile == 64u);
+    assert(sizes.route_plan.max_items == 865u);
+    assert(sizes.route_plan.items_bytes == 865u*12u);
 
     args.rows = 1u;
     args.shared_gate.type=LIE_GGUF_Q8_0;
