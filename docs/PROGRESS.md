@@ -46,7 +46,9 @@ The grouped MoE prefill candidates now have an explicit Spark GPU qualification
 test: it builds the grouped route maps, compares every BF16 IQ2_XXS gate/up and
 Q2_K down output to the direct operators, and checks independent expected
 outputs including shared-route zeros. Its strict C17 host syntax check passes.
-The focused CPU contracts pass 5/5 in Debug and ASan/UBSan. The GPU test is
+The CPU MoE composer now also checks C1 direct decode against multi-row prefill
+dispatch, including one shared route map passed to both projections. The
+focused CPU contracts pass 5/5 in Debug and ASan/UBSan. The GPU test is
 registered but has not run because the fresh SSH preflight to dedicated `.158`
 timed out; this adds no GPU or model-inference result.
 
