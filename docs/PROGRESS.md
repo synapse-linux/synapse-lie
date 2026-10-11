@@ -9594,43 +9594,56 @@ guarded cleanup script and its output are
 `evidence/qwen38-antirez-dgxspark/build-cleanup-20261011-r2.sh` and
 `evidence/qwen38-antirez-dgxspark/build-cleanup-20261011-r2.log`.
 
-## 2026-10-11: Qwen PLE H2D overlap measurement
+## 2026-10-11: Qwen PLE H2D overlap experiment (reverted)
 
-The runtime can now enqueue the gathered PLE rows on a dedicated nonblocking
-CUDA transfer stream, record an event, and order the compute stream after that
-event before submitting PLE and the decoder suffix. It retains the pinned host
-buffer until the copy retires and reports completion nonblockingly. The
-same-stream convenience composer remains available. Focused CTests pass 3/3
-normally and under ASan/UBSan (LeakSanitizer disabled for the known local
-ptrace failure); the Spark runtime build passed with binary SHA256
+An experimental runtime enqueued gathered PLE rows on a dedicated nonblocking
+CUDA transfer stream, then ordered the compute stream after its event. Focused
+CTests passed 3/3 normally and under ASan/UBSan (LeakSanitizer disabled for the
+known local ptrace failure); the Spark runtime build passed with binary SHA256
 `dbb7cc4c5cea9b29c306ddde1d580009385b358ec510a15607d7b3c2fdc844a5`.
 
 On `.158`, the exact build completed a 2K/32 smoke and a 64K physical prefill
 at 256K context capacity with 2K chunks and KV bits 0. The 2K trial measured
-34.219922 s prefill, 34.231725 s TTFT, 2.870299 s decode and 10.80027 decode
-tokens/s. The 64K trial measured 1059.976774 s prefill and 1059.987620 s TTFT;
-its one-token decode took 0.000000144 s and has no meaningful throughput.
-Its same-stream r3 comparison was 1060.722816 s, so the separate H2D stream
-changed this single sample by 0.746 s (0.0703%); it shows no measurable
-additional gain over prefix/SSD overlap. This does not establish numerical
-quality or stable performance. The filtered source capsule SHA256 is
+34.219922 s prefill (59.85 token/s), 34.231725 s TTFT, 2.870299 s decode
+(10.80027 token/s). The 64K trial measured 1059.976774 s prefill (61.83
+token/s) and 1059.987620 s TTFT; its one-token decode has no meaningful
+throughput. Its same-stream r3 comparison was 1060.722816 s (61.78 token/s),
+so the separate H2D stream changed this single sample by 0.746 s (0.0703%).
+That shows no measurable additional gain over prefix/SSD overlap, so the
+experimental runtime change was reverted. The existing 8K/32 trial measured
+58.49 prefill and 10.60 decode token/s. These are single cold samples using
+deterministic valid physical token IDs, not tokenizer-produced prose, and do not
+establish numerical quality or stable performance.
+
+Against the owner's target figures of about 2,600 prefill and 53 decode
+token/s, the current 8K/32 smoke is roughly 44.5x slower in prefill and 5x in
+decode. The [official TensorFold recipe](https://github.com/MiaAI-Lab/Qwen3.8-Flash-Next-Single-DGX-Spark-TensorFold/blob/main/README.md)
+reports 2,606 prefill token/s at 8K and 62.4 decode token/s for its earlier
+Python path at one stream; its current Zig path reports 64.4 at one stream.
+Those published sparkDash trials use tokenizer prompts and a warm server,
+unlike this cold synthetic-ID smoke, so the ratios identify a severe gap rather
+than a matched performance comparison.
+
+The filtered source capsule SHA256 is
 `2cb61b2859443dbb095120f4e0eacdfb1ebb8042f217369c6124c33bde0f2a7f`; the
 patch SHA256 is `021ba4a84bc39f2901b3db0637a10555426fe655b2248ccdcd7c6be6b3dc3edc`.
-The matched physical token-ID inputs hash to `072c0d3cf1d405dac2799a1396c6cb8915eb9a72db2658f68bee958f84bb97d8`
+The matched inputs hash to `072c0d3cf1d405dac2799a1396c6cb8915eb9a72db2658f68bee958f84bb97d8`
 at 2K and `a8d9547a5ce6fcdbb6733fa83a352ad3fd44c0b5f116889404af74531c42b517`
-at 64K. The model's device/inode/size/mtime stats matched before and after.
-The supervisor and child exited 0,
-all four benchmark plan/inference commands exited 0, there were no thermal
-violations (peak fan sensor 71.9 C), no owned process identities remained, the
-GPU was empty, the lease and ports were free, the reference TensorFold
-container remained stopped, and the fans returned to 0/12. The full receipt,
-raw JSONL, process/thermal observations and closure report are archived in
+at 64K. Model device/inode/size/mtime stats matched before and after. The
+supervisor and child exited 0, all four plan/inference commands exited 0, there
+were no thermal violations (peak fan sensor 71.9 C), no owned process
+identities remained, the GPU was empty, the lease and ports were free, the
+reference TensorFold container remained stopped, and the fans returned to
+0/12. The full receipt, raw JSONL, process/thermal observations and closure
+report are archived in
 `evidence/qwen38-antirez-dgxspark/ple-h2d-overlap-r1/collected-model-r1.tar.gz`
 (SHA256 `01149a1e153ced7d0e9584943add473ea495f62958358816308f21da408231b9`).
 
-After archiving the comparison, the old r18 smoke and r3 prefetch binaries were
-removed from the dedicated `.158` build tree. This reclaimed 129,971,192 bytes;
-the current H2D build remains. Their run evidence and binary hashes are
-preserved in `evidence/qwen38-antirez-dgxspark/build-cleanup-20261011-r3.log`.
-Multi-window PLE staging, stable repeated performance comparisons, numerical
-quality checks, and production tokenizer/HTTP integration remain open.
+After archiving the comparison, the old r18, r3 and experimental H2D binaries
+were removed from the dedicated `.158` build tree; no build directories remain
+there. The removals reclaimed 198,093,053 bytes, with run evidence and hashes
+preserved in
+`evidence/qwen38-antirez-dgxspark/build-cleanup-20261011-r3.log`. Current code
+keeps same-stream upload and the existing prefix/SSD overlap. Multi-window PLE
+staging, stable repeated performance comparisons, numerical quality checks,
+and production tokenizer/HTTP integration remain open.

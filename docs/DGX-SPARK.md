@@ -230,8 +230,8 @@ stable or causal performance result; numerical quality is also unqualified.
 The [r3 64K receipt](../evidence/qwen38-antirez-dgxspark/ple-prefetch-overlap-model-r1/collected-64k-r1/qwen38-antirez-dgxspark/runs/qwen38-ple-prefetch-overlap-64k-20261011-r1/outcomes.txt)
 and raw 2K receipt are retained with the source/build evidence. The unused
 faulty r2 build was removed after that run (65,112,121 bytes); r18 and r3 were
-retained at that checkpoint. A later disk cleanup removed both obsolete
-executables after archiving their results; the current H2D build is retained.
+retained at that checkpoint. A later disk cleanup removed the r18, r3 and
+experimental H2D executables after archiving their results.
 See the [cleanup receipt](../evidence/qwen38-antirez-dgxspark/build-cleanup-20261011-r3.log).
 
 The generation loop drives this runtime in source, with input tokenization
@@ -253,13 +253,14 @@ original Q8_0 key/value projections, PLE gate and dilated convolution, then
 writes a separate candidate tail. A C17 active-window stage now derives
 physical PLE row IDs from state history and submits one bounded asynchronous SSD
 gather. The runtime queues embedding and layers before the metadata PLE layer
-while that SSD read is in flight. It then uploads gathered rows on an independent
-nonblocking CUDA stream, records an event, and makes the compute stream wait
-before PLE and the remaining layers. The pinned gather rows stay borrowed until
-transfer completion. A matched 64K/256K run measured 1059.977 s with this split
+while that SSD read is in flight. Gathered rows are uploaded on the compute
+stream before PLE and the remaining layers; pinned gather rows stay borrowed
+until transfer completion. A separate-stream H2D experiment measured 1059.977 s
 versus 1060.723 s on the same-stream r3 path (0.07% lower latency); one cold
-sample per build shows no measurable gain. Multi-window PLE slots remain open,
-and PLE tail publication follows accepted state commit.
+sample per build showed no measurable additional gain, so that experimental
+stream was removed. The useful prefix-compute/SSD-gather overlap remains.
+Multi-window PLE slots remain open, and PLE tail publication follows accepted
+state commit.
 The separate MTP predictor is excluded. The metadata layout follows the
 [GGUF specification](https://github.com/ggml-org/ggml/blob/master/docs/gguf.md),
 the tensor names follow the [official Qwen4Exp mapping](https://github.com/ggml-org/llama.cpp/blob/master/gguf-py/gguf/tensor_mapping.py),

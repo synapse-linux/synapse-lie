@@ -55,9 +55,8 @@ lie_status lie_cuda_qwen4exp_runtime_create(
  * on the same owner thread before releasing borrowed parents. */
 /* Begins one prefill/decode window and admits the whole KV extent before state
  * begin. The active window proceeds asynchronously through bounded SSD PLE
- * gather, prefix compute, independent PLE H2D upload ordered by a CUDA event,
- * full 48-layer forward and accepted-state commit. `advance` is nonblocking;
- * ready becomes true only after state commit. */
+ * gather, same-stream upload, full 48-layer forward and accepted-state commit.
+ * `advance` is nonblocking; ready becomes true only after state commit. */
 lie_status lie_cuda_qwen4exp_runtime_begin(lie_cuda_qwen4exp_runtime *,
     const int32_t *physical_token_ids,uint32_t rows,lie_error *);
 lie_status lie_cuda_qwen4exp_runtime_advance(lie_cuda_qwen4exp_runtime *,

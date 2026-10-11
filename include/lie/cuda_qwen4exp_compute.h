@@ -53,22 +53,12 @@ typedef struct {
 lie_status lie_cuda_qwen4exp_compute_validate(const lie_cuda_qwen4exp_compute_args *,
     lie_cuda_qwen4exp_compute_sizes *,lie_error *);
 /* Begin a forward while the PLE SSD gather is outstanding. This enqueues GDN
- * status resets, token embedding and every layer before the metadata PLE layer. */
+ * status resets, token embedding and every layer before the metadata PLE layer.
+ * Once the gather completes and ple_words_host is filled, continue with the
+ * suffix call, which uploads PLE rows, inserts PLE, finishes the decoder/head,
+ * and queues the aggregate completion status. */
 lie_status lie_cuda_qwen4exp_compute_enqueue_before_ple(
     const lie_cuda_qwen4exp_compute_args *,lie_error *);
-/* Queue the gathered host rows to the PLE device WORDS plane on an independent
- * transfer stream. The host and device spans remain borrowed until transfer
- * completion. This is for an owner that will record an event on `upload_stream`
- * and make the compute stream wait on that event before submitting the suffix. */
-lie_status lie_cuda_qwen4exp_compute_enqueue_ple_upload(
-    const lie_cuda_qwen4exp_compute_args *,void *upload_stream,lie_error *);
-/* Continue after the caller has ordered completion of the PLE upload before
- * the compute stream. Inserts PLE, finishes the decoder/head and queues the
- * aggregate completion status; it does not enqueue a second H2D copy. */
-lie_status lie_cuda_qwen4exp_compute_enqueue_after_ple_upload(
-    const lie_cuda_qwen4exp_compute_args *,lie_error *);
-/* Convenience continuation for one stream: uploads the gathered rows on the
- * compute stream and then inserts PLE and the remaining decoder/head work. */
 lie_status lie_cuda_qwen4exp_compute_enqueue_from_ple(
     const lie_cuda_qwen4exp_compute_args *,lie_error *);
 lie_status lie_cuda_qwen4exp_compute_enqueue(const lie_cuda_qwen4exp_compute_args *,

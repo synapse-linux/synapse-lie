@@ -1,0 +1,16 @@
+date=2026-10-11
+host=spark-9677
+reason=user-requested-removal-of-unused-compiled-builds
+removed=builds/spark-qwen38-forward-smoke-20261011-r18
+removed_bytes=64849383
+removed_binary_sha256=98cfa58eb9b8229905f52c6955bf450dc75a44926b5b0af61939e4c9535d329b
+removed=builds/spark-qwen38-ple-prefetch-overlap-20261011-r3
+removed_bytes=65121809
+removed_binary_sha256=db63cf059be2522d2b4f466cabf399a5d6f79b14b65b01f235498e1653ded50b
+removed=builds/spark-qwen38-ple-h2d-overlap-20261011-r1
+removed_bytes=68121861
+removed_binary_sha256=dbb7cc4c5cea9b29c306ddde1d580009385b358ec510a15607d7b3c2fdc844a5
+total_reclaimed_bytes=198093053
+remaining_build_dirs=0
+evidence=Qwen r18/r3 run receipts, source snapshots and binary hashes remain under evidence/qwen38-antirez-dgxspark/
+post_cleanup=all three target executables absent; no process mapped any executable at cleanup; empty builds parent removed

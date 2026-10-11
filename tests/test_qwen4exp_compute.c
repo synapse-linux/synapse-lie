@@ -14,7 +14,6 @@ static lie_cuda_qwen4exp_attention_layer_args attention[QSA];
 static int order[8];
 static size_t order_count;
 static uint32_t status_reset_calls;
-static void *upload_stream_seen;
 static const uint64_t PLE_WORDS_BYTES=(uint64_t)ROWS*16u*160u*2u;
 
 const lie_qwen4exp_config *lie_qwen4exp_gguf_config(const lie_qwen4exp_gguf *m) {
@@ -46,7 +45,7 @@ lie_status lie_cuda_qwen4exp_ple_words_upload_enqueue(lie_cuda_span host,
     lie_cuda_span device,uint64_t bytes,void *stream,lie_error *e) {
     (void)e;if(!host.data||!device.data||bytes!=PLE_WORDS_BYTES||!stream||
        status_reset_calls!=RECURRENT)return LIE_INVALID;
-    upload_stream_seen=stream;order[order_count++]=1;return LIE_OK;
+    order[order_count++]=1;return LIE_OK;
 }
 lie_status lie_cuda_qwen4exp_gdn_status_reset_enqueue(void *stream,
     lie_cuda_span status,lie_error *e) {
@@ -166,18 +165,6 @@ int main(void) {
     order_count=0;
     assert(lie_cuda_qwen4exp_compute_enqueue_from_ple(&a,&error)==LIE_OK);
     assert(order_count==4&&order[0]==1&&order[1]==4&&order[2]==5&&order[3]==6);
-    assert(upload_stream_seen==(void *)(uintptr_t)0x4000);
-    order_count=0;upload_stream_seen=NULL;
-    assert(lie_cuda_qwen4exp_compute_enqueue_ple_upload(&a,
-        (void *)(uintptr_t)0x5000,&error)==LIE_OK);
-    assert(order_count==1&&order[0]==1&&
-        upload_stream_seen==(void *)(uintptr_t)0x5000);
-    assert(lie_cuda_qwen4exp_compute_enqueue_after_ple_upload(&a,&error)==LIE_OK);
-    assert(order_count==4&&order[0]==1&&order[1]==4&&order[2]==5&&order[3]==6);
-    order_count=0;
-    assert(lie_cuda_qwen4exp_compute_enqueue_ple_upload(&a,
-        (void *)(uintptr_t)0x4000,&error)==LIE_INVALID);
-    assert(order_count==0);
     status_reset_calls=0;order_count=0;
     assert(lie_cuda_qwen4exp_compute_enqueue(&a,&error)==LIE_OK);
     assert(status_reset_calls==RECURRENT);
