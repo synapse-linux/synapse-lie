@@ -42,6 +42,13 @@ Q8_0/F16 path exactly. This establishes synthetic operator parity only, not
 full-model numerical qualification or performance. No Antirez Q2 prefill/decode
 performance benchmark has run yet.
 
+The existing dense Q8_0 kernel selects a four-row CTA for small-M decode and a
+sixteen-row CTA for prefill, reusing each decoded Q8 weight across the row tile.
+Added a dedicated CUDA oracle test for M=1/4/15/16/17/33, odd output width, and
+both F32 and BF16 results. The local C17 syntax check and Q8 tile-plan contract
+pass; Spark numerical qualification is pending. This fills an operator coverage
+gap and makes no performance claim.
+
 The grouped MoE prefill candidates now have an explicit Spark GPU qualification
 test: it builds the grouped route maps, compares every BF16 IQ2_XXS gate/up and
 Q2_K down output to the direct operators, and checks independent expected

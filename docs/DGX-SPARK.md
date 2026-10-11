@@ -33,7 +33,9 @@ encoded weights. Workspaces remain caller setup. A direct Q8_0 CUDA
 matmul and a typed Q8_0/BF16 projection bridge now consume the resident bytes
 without affine4/Q2 repacking. The Q8_0 kernel now retains its four-row small-M
 path and selects a sixteen-row tile for M>=16 to reuse decoded weights across
-larger prefill batches; this candidate has only host geometry coverage so far.
+larger prefill batches. A new CUDA parity test covers both the four-row small-M
+path and sixteen-row prefill tile, including partial tails; target execution is
+pending.
 Small-row HC decode now has its own Qwen path: it fuses norm/down and up/mix
 while reading dense Q8_0 weights in place and retaining optional F16 injection.
 Other valid HC formats and larger row windows keep the separate operators. Its
@@ -269,15 +271,15 @@ ctest --preset dgx-spark-core
 The protocol preset additionally requires the existing libuv/json-c/llhttp/curl
 and crypto development packages. Native headless core checks now pass on `.158`,
 including ASan/UBSan; the protocol preset has not been exercised there.
-For the model-specific grouped-expert CUDA check without configuring unrelated
-OpenSSL-backed tests, set `BUILD_TESTING=OFF` and
-`LIE_QWEN4EXP_GPU_TESTS=ON`, then build `synapse-lie-bench` and
-`test-qwen4exp-q2-grouped` and run the registered grouped-prefill CTest.
-These qualify synthetic contracts only. `make spark` configures and compiles the
-native CUDA Qwen engine for SM 12.1 using the existing CUDA 13 compiler, with at
-most two build jobs. It builds the headless physical-token client and does not
-execute a model or build the HTTP server. The `dgx-spark-cuda` preset selects the
-same engine profile. Ordinary CTest never launches GPU operators.
+For the model-specific CUDA checks without configuring unrelated OpenSSL-backed
+tests, set `BUILD_TESTING=OFF` and `LIE_QWEN4EXP_GPU_TESTS=ON`, then build
+`synapse-lie-bench`, `test-qwen4exp-q8-dense` and
+`test-qwen4exp-q2-grouped` and run their registered GPU CTests. These qualify
+synthetic operators only. `make spark` configures and compiles the native CUDA
+Qwen engine for SM 12.1 using the existing CUDA 13 compiler, with at most two
+build jobs. It builds the headless physical-token client and does not execute a
+model or build the HTTP server. The `dgx-spark-cuda` preset selects the same
+engine profile. Ordinary CTest never launches GPU operators.
 
 `tests/test_platform_config.py` checks wrong platform/provider combinations and
 rejects a toolchain that merely labels the x86 compiler as ARM. It retains actual
