@@ -1,0 +1,142 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "binaries": {
+    "control": {
+      "build_id": "glm53-gpu-greedy-decode-candidate-qwen-decode-only-scopes-both",
+      "bytes": 3283872,
+      "path": ".deps/glm53-stage-highctx-20261012/control/synapse-lie-bench",
+      "sha256": "973e9763fc22c11baf201c9c3c9720c641d7e1e79be42ea396bf7b158a3ea9cc",
+      "staged_path": "parent/synapse-lie-bench"
+    }
+  },
+  "boot": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "command_timeout_seconds_each": 1100,
+  "commands": [
+    {
+      "argv": [
+        "parent/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "131200",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "1000000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/control.jsonl"
+      ],
+      "tag": "control"
+    }
+  ],
+  "coordination_file": "config/glm53-q8-composite-128k-157-20261012-r2-control-coordination.json",
+  "cpu_limit_celsius": 98,
+  "future_grant": false,
+  "host": "192.168.5.157",
+  "input_preflights": [
+    {
+      "argv": [
+        "parent/synapse-lie-bench",
+        "--build-info"
+      ],
+      "tag": "preflight-control"
+    }
+  ],
+  "inputs": {
+    "core128k": {
+      "bytes": 620694,
+      "path": "evidence/glm53-existing-bench-input-131072-r1/physical-ids.json",
+      "sha256": "c28c9f84ee5f7e501fe251964443439083d7459aad294d8d907ba3c5374e2f39",
+      "staged_path": "physical-ids.json",
+      "token_count": 131072
+    },
+    "saved_candidate": {
+      "bytes": 623928,
+      "path": "evidence/glm53-q8-composite-128k-157-20261012-r1/remote-full/evidence/candidate.jsonl",
+      "sha256": "8bd185a77154019cb2746511f0f67ed6123655642c4178f09f663b8de83f889b",
+      "staged_path": "evidence/candidate.jsonl"
+    }
+  },
+  "minimum_available_memory_bytes": 17179869184,
+  "model_path": "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+  "model_stat": [
+    53,
+    786094,
+    96505816384,
+    1787989371366313995,
+    1787989421761133727,
+    1787939182094821252
+  ],
+  "no_quality_gate": true,
+  "predecessor": {
+    "label": "glm53-q8-composite-128k-157-20261012-r1",
+    "release_sha256": "7f75c73d610f5ebc1e7aeafc611a8a2011c965e26f722db5cbb6b14fa5489e10",
+    "retired_groups": [
+      999859,
+      999863,
+      999864,
+      999912
+    ],
+    "retired_identities": [
+      {
+        "pid": 999862,
+        "start_ticks": 32076098
+      },
+      {
+        "pid": 999863,
+        "start_ticks": 32076490
+      },
+      {
+        "pid": 999864,
+        "start_ticks": 32076592
+      },
+      {
+        "pid": 999912,
+        "start_ticks": 32112215
+      }
+    ],
+    "strong_closure_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-q8-composite-128k-157-20261012-r1/evidence/strong-closure.json",
+    "strong_closure_sha256": "48f5fd797a8498bb0363e49f5adc62c0f3dab6b8083a563535a379da1f2e9970"
+  },
+  "previous_registry_sha256": "a3581467a7944d22d54df2c829d1027bda1d10bae9ce0f1830b2b8618d36122c",
+  "reference": {
+    "build_id": "glm53-gpu-greedy-decode-candidate-qwen-decode-only-scopes-both-q8-decode-pipeline",
+    "bytes": 623928,
+    "path": "evidence/glm53-q8-composite-128k-157-20261012-r1/remote-full/evidence/candidate.jsonl",
+    "run_id": "glm53-q8-composite-128k-157-20261012-r1",
+    "sha256": "8bd185a77154019cb2746511f0f67ed6123655642c4178f09f663b8de83f889b",
+    "staged_path": "evidence/candidate.jsonl"
+  },
+  "review_requirements": "CPU-only review verifies saved Q8 candidate SHA, fresh control build ID, same 131072 physical IDs, 64 prefill calls and canonical phase timers. Q8 is decode-only. Report PP/TG separately; no numerical quality gate.",
+  "reviewer": "tests/review_glm53_q8_composite_128k_157_20261012_r2_control.py",
+  "reviewer_sha256": "53554046e619b2e976ee6caab7dc94268bdce6112dd46a7cd665957a9ddfcf69",
+  "run_id": "glm53-q8-composite-128k-157-20261012-r2-control",
+  "runner": "tools/glm53-q8-composite-128k-157-20261012-r2-control-window.py",
+  "runner_sha256": "4a52be1b56bafee6945f569a05b2debd824e881a1e51431eecd6ddd629e7cb5a",
+  "schema": "synapse-lie.glm53-q8-composite-128k-control-bracket-plan.v1",
+  "scope": "One fresh saved-binary original GLM Q2 C1 128K physical-ID Q8-OFF control, chunk2048/TG128/cache0, compared with exact saved Q8-ON candidate bytes from r1. Wave scorer and split-key attention ON in both; stage reuse and QKV grouping OFF. No candidate replay or quality gate. Five original FDs before stage, own workloads only, collection/review/strong closure/release. No remote build, install, conversion, service change, tuning, cleanup or future grant.",
+  "source_pins": {
+    "evidence/glm53-existing-bench-input-131072-r1/physical-ids.json": "c28c9f84ee5f7e501fe251964443439083d7459aad294d8d907ba3c5374e2f39",
+    "evidence/glm53-q8-composite-128k-157-20261012-r1/remote-full/evidence/candidate.jsonl": "8bd185a77154019cb2746511f0f67ed6123655642c4178f09f663b8de83f889b",
+    "evidence/glm53-q8-composite-128k-157-20261012-r1/remote-full/evidence/release.json": "7f75c73d610f5ebc1e7aeafc611a8a2011c965e26f722db5cbb6b14fa5489e10",
+    "evidence/glm53-q8-composite-128k-157-20261012-r1/remote-full/evidence/strong-closure.json": "48f5fd797a8498bb0363e49f5adc62c0f3dab6b8083a563535a379da1f2e9970",
+    "tests/review_glm53_q8_composite_128k_157_20261012_r2_control.py": "53554046e619b2e976ee6caab7dc94268bdce6112dd46a7cd665957a9ddfcf69",
+    "tools/glm53-q8-composite-128k-157-20261012-r2-control-window.py": "4a52be1b56bafee6945f569a05b2debd824e881a1e51431eecd6ddd629e7cb5a"
+  },
+  "stage": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-q8-composite-128k-157-20261012-r2-control",
+  "window_timeout_seconds": 1600
+}

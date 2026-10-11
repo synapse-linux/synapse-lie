@@ -1,0 +1,162 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "binaries": {
+    "candidate": {
+      "build_id": "glm53-gpu-greedy-decode-candidate-qwen-decode-only-scopes-both-q8-decode-pipeline",
+      "bytes": 3284192,
+      "path": ".deps/glm53-q8-composite-20261012/candidate/synapse-lie-bench",
+      "sha256": "93cab06b64dcfe223b551a074a97565e412606ec51b136af141a83e70cea5cc5",
+      "staged_path": "candidate/synapse-lie-bench"
+    }
+  },
+  "boot": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "command_timeout_seconds_each": 1100,
+  "commands": [
+    {
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "131200",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "1000000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/candidate.jsonl"
+      ],
+      "tag": "candidate"
+    }
+  ],
+  "coordination_file": "config/glm53-q8-composite-128k-157-20261012-r1-coordination.json",
+  "cpu_limit_celsius": 98,
+  "future_grant": false,
+  "host": "192.168.5.157",
+  "input_preflights": [
+    {
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--build-info"
+      ],
+      "tag": "preflight-candidate"
+    }
+  ],
+  "inputs": {
+    "core128k": {
+      "bytes": 620694,
+      "path": "evidence/glm53-existing-bench-input-131072-r1/physical-ids.json",
+      "sha256": "c28c9f84ee5f7e501fe251964443439083d7459aad294d8d907ba3c5374e2f39",
+      "staged_path": "physical-ids.json",
+      "token_count": 131072
+    },
+    "saved_control": {
+      "bytes": 623909,
+      "path": "evidence/glm53-stage-highctx-128k-157-20261012-r1/remote-full/evidence/control.jsonl",
+      "sha256": "4426f3eb191dbfac1a7b98ceaf537582497db8640586fd2033f7ca4f3bf82fe6",
+      "staged_path": "evidence/control.jsonl"
+    }
+  },
+  "minimum_available_memory_bytes": 17179869184,
+  "model_path": "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+  "model_stat": [
+    53,
+    786094,
+    96505816384,
+    1787989371366313995,
+    1787989421761133727,
+    1787939182094821252
+  ],
+  "no_quality_gate": true,
+  "predecessor": {
+    "label": "glm53-q8-composite-core2k-157-20261012-r1",
+    "release_sha256": "765f73ab61f2aa671802bb4be6ec9ad66bb8d8576e11daff02c3d284401bb065",
+    "retired_groups": [
+      999682,
+      999686,
+      999687,
+      999688,
+      999712,
+      999719,
+      999727,
+      999735
+    ],
+    "retired_identities": [
+      {
+        "pid": 999685,
+        "start_ticks": 32029704
+      },
+      {
+        "pid": 999686,
+        "start_ticks": 32029999
+      },
+      {
+        "pid": 999687,
+        "start_ticks": 32030100
+      },
+      {
+        "pid": 999688,
+        "start_ticks": 32030202
+      },
+      {
+        "pid": 999712,
+        "start_ticks": 32032204
+      },
+      {
+        "pid": 999719,
+        "start_ticks": 32034207
+      },
+      {
+        "pid": 999727,
+        "start_ticks": 32036116
+      },
+      {
+        "pid": 999735,
+        "start_ticks": 32037926
+      }
+    ],
+    "strong_closure_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-q8-composite-core2k-157-20261012-r1/evidence/strong-closure.json",
+    "strong_closure_sha256": "71a0f4b59354390536c4af6ee768699566a02f8e12f90c41af6bad675372dc91"
+  },
+  "previous_registry_sha256": "598f30b0188655c2dcd53d17c9a522793ae647b06144a1d85a6370b4e75dc14d",
+  "reference": {
+    "build_id": "glm53-gpu-greedy-decode-candidate-qwen-decode-only-scopes-both",
+    "bytes": 623909,
+    "path": "evidence/glm53-stage-highctx-128k-157-20261012-r1/remote-full/evidence/control.jsonl",
+    "run_id": "glm53-stage-highctx-128k-157-20261012-r1",
+    "sha256": "4426f3eb191dbfac1a7b98ceaf537582497db8640586fd2033f7ca4f3bf82fe6",
+    "staged_path": "evidence/control.jsonl"
+  },
+  "review_requirements": "CPU-only review verifies saved control SHA, candidate build ID, same 131072 physical IDs, 64 prefill calls and canonical phase timers. Q8 is decode-only. Report PP/TG separately; no numerical quality gate.",
+  "reviewer": "tests/review_glm53_q8_composite_128k_157_20261012_r1.py",
+  "reviewer_sha256": "7619abf7dc6205615090226c4503a286b94555096707cb269588b0b527323b50",
+  "run_id": "glm53-q8-composite-128k-157-20261012-r1",
+  "runner": "tools/glm53-q8-composite-128k-157-20261012-r1-window.py",
+  "runner_sha256": "2118f29ad7bdda4c2245c758c6b3fa32b9859ce97c488b06c980d6ca6e1fb5db",
+  "schema": "synapse-lie.glm53-q8-composite-128k-157-plan.v1",
+  "scope": "One saved-binary original GLM Q2 C1 128K physical-ID Q8 decode pipeline request, chunk2048/TG128/cache0, compared with saved exact same-host control bytes. Wave scorer and split-key attention ON in both; stage reuse and QKV grouping OFF. No control replay or quality gate. Five original FDs before stage, own workloads only, collection/review/strong closure/release. No remote build, install, conversion, service change, tuning, cleanup or future grant.",
+  "source_pins": {
+    "evidence/glm53-existing-bench-input-131072-r1/physical-ids.json": "c28c9f84ee5f7e501fe251964443439083d7459aad294d8d907ba3c5374e2f39",
+    "evidence/glm53-q8-composite-core2k-157-20261012-r1/remote-full/evidence/release.json": "765f73ab61f2aa671802bb4be6ec9ad66bb8d8576e11daff02c3d284401bb065",
+    "evidence/glm53-q8-composite-core2k-157-20261012-r1/remote-full/evidence/strong-closure.json": "71a0f4b59354390536c4af6ee768699566a02f8e12f90c41af6bad675372dc91",
+    "evidence/glm53-stage-highctx-128k-157-20261012-r1/remote-full/evidence/control.jsonl": "4426f3eb191dbfac1a7b98ceaf537582497db8640586fd2033f7ca4f3bf82fe6",
+    "tests/review_glm53_q8_composite_128k_157_20261012_r1.py": "7619abf7dc6205615090226c4503a286b94555096707cb269588b0b527323b50",
+    "tools/glm53-q8-composite-128k-157-20261012-r1-window.py": "2118f29ad7bdda4c2245c758c6b3fa32b9859ce97c488b06c980d6ca6e1fb5db"
+  },
+  "stage": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-q8-composite-128k-157-20261012-r1",
+  "window_timeout_seconds": 1600
+}

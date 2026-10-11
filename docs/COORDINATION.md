@@ -1,9 +1,28 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The latest GLM Q8 128K control-bracket window
+`glm53-q8-composite-128k-157-20261012-r2-control` is strongly closed. Its
+single original-model request and independent review exited 0; all 27
+collected artifacts hash-verify. Strong closure SHA256 is
+`4df7f1e57c84761a003859092d78313c49784c5710f3ff7c55747dcc5a348bc6`;
+five-FD release SHA256 is
+`c76d60e9c619d9f0ac4aec217da197d1fee56d802e6e0eeccd95a11cb7059ab7`.
+Two external scans found owned processes/groups absent, KFD empty, unchanged
+model metadata and all five original leases free. The predecessor 128K Q8-ON
+candidate window r1 also completed with review exit 0 and 27 verified
+artifacts; strong/release SHA256 are
+`48f5fd797a8498bb0363e49f5adc62c0f3dab6b8083a563535a379da1f2e9970` /
+`7f75c73d610f5ebc1e7aeafc611a8a2011c965e26f722db5cbb6b14fa5489e10`.
+The peer MCP transport failed, but exact requests, start notices and all
+three final notices for r2 were accepted by `codex queue`; queue acceptance
+is not a peer read acknowledgment. No GLM job, FD, lease, waiter,
+reservation or future grant remains on `.157`.
+[Fresh-control result](../config/glm53-q8-composite-128k-157-20261012-r2-control-results.json).
+
 The GLM Q8 composite ABBA window `glm53-q8-composite-core2k-157-20261012-r1`
 is strongly closed. Four C1 requests and independent review exited 0; all 46
 collected artifacts hash-verify. Strong closure SHA256 is
-`71a0f4b59354390536c4af6bad675372dc91`; five-FD release SHA256 is
+`71a0f4b59354390536c4af6ee768699566a02f8e12f90c41af6bad675372dc91`; five-FD release SHA256 is
 `765f73ab61f2aa671802bb4be6ec9ad66bb8d8576e11daff02c3d284401bb065`.
 Two external scans found owned processes/groups absent, KFD empty, unchanged
 model metadata, and all five original leases free. The preceding 128K

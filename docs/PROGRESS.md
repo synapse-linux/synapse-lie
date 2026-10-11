@@ -13,6 +13,19 @@ independent review exited 0, 46 artifact hashes verify, and strong/external
 closure released the five original leases. No quality gate was applied.
 [Exact per-run values](../config/glm53-q8-composite-core2k-157-20261012-r1-results.json).
 
+The same Q8 increment was then measured at 128K with the canonical 131072
+physical IDs, capacity 131200, C1/chunk2048/TG128/cache off. An initial
+comparison against an older control suggested TG +3.98%, but a stage-reuse
+candidate with unchanged decode had also moved +3.16% against that control.
+The fresh Q8-OFF control measured 12.053 TG tokens/s; saved Q8-ON candidate
+measured 12.149, a **+0.79%** increment. Prefill moved +0.49% although its
+dispatch was unchanged. Both 128K windows completed with independent review
+exit 0, 27 hash-verified artifacts apiece, and strong/external five-FD
+closure. This supports a small decode-only contribution at both 2K and 128K,
+not a summed full-composite gain.
+[Old-control comparison](../config/glm53-q8-composite-128k-157-20261012-r1-results.json),
+[fresh-control bracket](../config/glm53-q8-composite-128k-157-20261012-r2-control-results.json).
+
 ## GLM stage reuse limited to long contexts — 2026-10-12 UTC
 
 The allocation reuse switch now applies only at context capacity 131072 or

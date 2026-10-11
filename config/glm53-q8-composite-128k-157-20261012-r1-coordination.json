@@ -1,0 +1,34 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "coordination_requests": [
+    {
+      "at": "2026-10-12",
+      "delivery": "transport_failed_http_127.0.0.1_35765",
+      "thread": "01a0f71e-b42a-7f80-b04b-780e3c4bd45c"
+    },
+    {
+      "at": "2026-10-12",
+      "delivery": "transport_failed_http_127.0.0.1_35765",
+      "thread": "01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3"
+    },
+    {
+      "at": "2026-10-12",
+      "delivery": "transport_failed_http_127.0.0.1_35765",
+      "thread": "01a0fb73-1367-7313-b771-6e721a4155bc"
+    }
+  ],
+  "gpu_lease_acquired": false,
+  "peer_declaration_gate_bypassed_by_user": true,
+  "peer_declarations": [],
+  "plan_sha256": "80bbf22accdec50a1e37c2ac439cdb80d9f07d11644c80161b5efbd0e487996d",
+  "run_id": "glm53-q8-composite-128k-157-20261012-r1",
+  "runtime_lease_barrier": true,
+  "schema": "synapse-lie.glm53-window-coordination.v3",
+  "user_authorization": {
+    "basis": "Direct user instruction: benchmark GLM on .157 when free and measure whether the composed small decode gains persist at 128K using the saved same-input control.",
+    "explicit": true,
+    "plan_sha256": "80bbf22accdec50a1e37c2ac439cdb80d9f07d11644c80161b5efbd0e487996d",
+    "run_id": "glm53-q8-composite-128k-157-20261012-r1",
+    "scope": "One saved-binary original GLM Q2 C1 128K physical-ID Q8 decode pipeline request, chunk2048/TG128/cache0, compared with saved exact same-host control bytes. Wave scorer and split-key attention ON in both; stage reuse and QKV grouping OFF. No control replay or quality gate. Five original FDs before stage, own workloads only, collection/review/strong closure/release. No remote build, install, conversion, service change, tuning, cleanup or future grant."
+  }
+}

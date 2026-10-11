@@ -446,6 +446,18 @@ arm, not a qualified full-composite advantage over an all-off baseline.
 Percentages from different contexts and parent builds must not be added.
 [ABBA result and raw evidence](../config/glm53-q8-composite-core2k-157-20261012-r1-results.json).
 
+At 128K, the Q8-ON candidate initially measured 12.149 TG tokens/s against
+an older Q8-OFF control at 11.684 (+3.98%). The stage-reuse-only candidate,
+whose decode dispatch was unchanged, had already moved to 12.053 against that
+same older control. A fresh Q8-OFF 128K control then measured 12.053, giving
+the Q8 increment **+0.79%** on identical physical IDs and geometry. This
+agrees with the 2K incremental screen within its one-shot limits. Prefill
+dispatch is identical and its +0.49% movement is noncausal. Retain Q8 in the
+decode composition; the full wave/split/Q8 profile still needs a matched
+all-off comparison across the curve.
+[Initial 128K result](../config/glm53-q8-composite-128k-157-20261012-r1-results.json),
+[fresh-control bracket](../config/glm53-q8-composite-128k-157-20261012-r2-control-results.json).
+
 The grouped KDA Q8 decode experiment stays OFF: its matched 16K sample measured
 TG −1.16%, despite reducing activation-pack launches. Keep that source import
 available for future profiling, but do not enable it in the active decode

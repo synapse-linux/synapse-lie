@@ -5,9 +5,14 @@ split-key composition. A same-input 2K ABBA screen on `.157` measured
 **12.843 versus 12.751 decode tokens/s (+0.72%)** with two samples per arm.
 The candidate exceeded both controls in each decode sample; prefill uses an
 identical dispatch and its −1.19% movement is not attributed to Q8. This
-supports retaining the small decode-only option for longer-context testing,
-without treating the mixed-context component gains as additive.
-[Per-sample timings and closure](config/glm53-q8-composite-core2k-157-20261012-r1-results.json).
+small contribution also appears at 128K: **12.149 versus 12.053 decode
+tokens/s (+0.79%)** against a fresh Q8-OFF control on the same physical
+prompt. The older control would have suggested +3.98%, but a non-Q8 candidate
+also moved decode by +3.16%, exposing temporal drift. The combined wave and
+split-key profile retains Q8 as an opt-in decode-only contributor; these
+screens do not establish the full-composite advantage over an all-off baseline.
+[2K samples](config/glm53-q8-composite-core2k-157-20261012-r1-results.json),
+[128K bracket](config/glm53-q8-composite-128k-157-20261012-r2-control-results.json).
 
 The earlier [original-Q8 decode experiment](docs/GLM53-Q8-DECODE-PIPELINE.md)
 loads two independent K groups per iteration and keeps prefill on its existing
