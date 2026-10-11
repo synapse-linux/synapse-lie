@@ -213,10 +213,12 @@ Q2 checkpoint's header metadata; its `--plan-only` mode validates memory
 geometry without loading weight payloads. Qwen metadata admission now passes
 through a shared borrowed C17 contract before the Q2 tensor catalogue binds
 weights; the catalog still enforces the checkpoint's exact context, predictor,
-RoPE, attention schedule and PLE table profile. Full-model numerical parity,
-inference and PP/TG performance remain unverified; HTTP integration also
-remains open. `make spark` compiles targets only; it does not run a model or
-build the HTTP server.
+RoPE, attention schedule and PLE table profile. Full-model Q2 forwards now run
+on Spark at 2K/32, 8K/32 and 64K/1 input/output sizes, including a 64K prompt
+with 256K cache capacity. These are single samples, so numerical parity,
+quality and stable comparative PP/TG performance remain unqualified; HTTP
+integration also remains open. `make spark` compiles targets only; it does not
+run a model or build the HTTP server.
 
 ## Run
 

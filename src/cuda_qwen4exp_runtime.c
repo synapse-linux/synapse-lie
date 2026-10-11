@@ -29,7 +29,7 @@ struct lie_cuda_qwen4exp_runtime {
     lie_cuda_row_reduce_device argmax_device;
     lie_cuda_reduce_sizes argmax_sizes;
     lie_cuda_span argmax_indices,argmax_scratch;
-    void *stream;
+    void *stream,*ple_upload_stream,*ple_upload_event;
     int64_t *argmax_host;
     uint32_t *row_ids;
     size_t row_id_capacity,ple_scratch_bytes;
@@ -40,7 +40,8 @@ struct lie_cuda_qwen4exp_runtime {
     lie_cuda_qwen4exp_runtime_phase phase;
     lie_status pending_error,last_error;
     lie_error pending_diagnostic;
-    uint32_t has_ple_ticket,preple_submitted,compute_done,committed,vocabulary,memory_pinned;
+    uint32_t has_ple_ticket,preple_submitted,compute_done,committed,vocabulary,
+        memory_pinned,ple_upload_pending;
     uint64_t workspace_bytes,generation;
 };
 
@@ -54,6 +55,32 @@ static lie_status cuda_fail(cudaError_t code,lie_error *e) {
 }
 static lie_status cuda_ok(cudaError_t code,lie_error *e) {
     return code==cudaSuccess?LIE_OK:cuda_fail(code,e);
+}
+static lie_status drain_ple_upload(lie_cuda_qwen4exp_runtime *r,lie_error *e) {
+    if(!r->ple_upload_pending)return LIE_OK;
+    cudaError_t code=cudaStreamSynchronize((cudaStream_t)r->ple_upload_stream);
+    /* Stream synchronization retires every submitted copy even when CUDA
+     * reports an asynchronous transfer error, so the pinned gather buffer is
+     * no longer borrowed after this call returns. */
+    r->ple_upload_pending=0;
+    return cuda_ok(code,e);
+}
+static lie_status poll_ple_upload(lie_cuda_qwen4exp_runtime *r,
+    uint32_t *complete,lie_error *e) {
+    if(!complete)return fail(e,LIE_INVALID,"Missing Qwen4Exp PLE upload readiness output");
+    *complete=0;
+    if(!r->ple_upload_pending) {*complete=1;return LIE_OK;}
+    cudaError_t code=cudaStreamQuery((cudaStream_t)r->ple_upload_stream);
+    if(code==cudaErrorNotReady)return LIE_OK;
+    if(code!=cudaSuccess) {
+        /* A stream query can report an asynchronous copy error. Synchronize to
+         * retire the host-buffer borrow before the failed window releases its
+         * gather ticket. */
+        (void)cudaStreamSynchronize((cudaStream_t)r->ple_upload_stream);
+        r->ple_upload_pending=0;
+        return cuda_fail(code,e);
+    }
+    r->ple_upload_pending=0;*complete=1;return LIE_OK;
 }
 static int mul_u64(uint64_t a,uint64_t b,uint64_t *out) {
     if(a&&b>UINT64_MAX/a)return 0;
@@ -223,6 +250,16 @@ lie_status lie_cuda_qwen4exp_runtime_create(
     r->argmax_device=(lie_cuda_row_reduce_device){(uint32_t)sms,(uint32_t)threads};
     s=lie_cuda_memory_pin(memory,&r->stream,e);if(s!=LIE_OK)return s;
     r->memory_pinned=1;
+    cudaStream_t upload_stream=NULL;
+    s=cuda_ok(cudaStreamCreateWithFlags(&upload_stream,cudaStreamNonBlocking),e);
+    if(s!=LIE_OK)return s;
+    r->ple_upload_stream=(void *)upload_stream;
+    if(r->ple_upload_stream==r->stream)
+        return fail(e,LIE_BACKEND_FAILED,"Qwen4Exp PLE transfer stream aliases the compute stream");
+    cudaEvent_t upload_ready=NULL;
+    s=cuda_ok(cudaEventCreateWithFlags(&upload_ready,cudaEventDisableTiming),e);
+    if(s!=LIE_OK)return s;
+    r->ple_upload_event=(void *)upload_ready;
     if(!o->output_f32&&r->vocabulary>1u) {
         s=lie_cuda_reduce_plan(LIE_CUDA_REDUCE_ARGMAX_BF16,1,r->vocabulary,
             &r->argmax_device,&r->argmax_sizes,e);if(s!=LIE_OK)return s;
@@ -267,7 +304,8 @@ lie_status lie_cuda_qwen4exp_runtime_create(
 lie_status lie_cuda_qwen4exp_runtime_begin(lie_cuda_qwen4exp_runtime *r,
     const int32_t *ids,uint32_t rows,lie_error *e) {
     lie_status s=owner(r,e);if(s!=LIE_OK)return s;
-    if(r->phase!=LIE_QWEN4EXP_RUNTIME_IDLE||!ids||!rows||rows>r->options.max_rows)
+    if(r->phase!=LIE_QWEN4EXP_RUNTIME_IDLE||r->ple_upload_pending||
+       !ids||!rows||rows>r->options.max_rows)
         return fail(e,LIE_INVALID,"Qwen4Exp runtime cannot begin another window");
     lie_cuda_qwen_state_status state;
     s=lie_cuda_qwen_state_snapshot(r->state,&state,e);if(s!=LIE_OK)return s;
@@ -384,7 +422,19 @@ lie_status lie_cuda_qwen4exp_runtime_advance(lie_cuda_qwen4exp_runtime *r,
                 s=fail(e,LIE_INVALID,"Qwen4Exp PLE gather completed before its decoder prefix was queued");
             else s=lie_cuda_qwen4exp_compute_bind_ple_stage(&r->compute,r->state,
                 r->state_ticket,&r->ple_ticket,&r->io_result,e);
-            if(s==LIE_OK)s=lie_cuda_qwen4exp_compute_enqueue_from_ple(&r->compute,e);
+            if(s==LIE_OK)
+                s=lie_cuda_qwen4exp_compute_enqueue_ple_upload(&r->compute,
+                    r->ple_upload_stream,e);
+            if(s==LIE_OK)r->ple_upload_pending=1;
+            if(s==LIE_OK)
+                s=cuda_ok(cudaEventRecord((cudaEvent_t)r->ple_upload_event,
+                    (cudaStream_t)r->ple_upload_stream),e);
+            if(s==LIE_OK)
+                s=cuda_ok(cudaStreamWaitEvent((cudaStream_t)r->stream,
+                    (cudaEvent_t)r->ple_upload_event,0),e);
+            if(s==LIE_OK)
+                s=lie_cuda_qwen4exp_compute_enqueue_after_ple_upload(
+                    &r->compute,e);
             if(s==LIE_OK)s=lie_cuda_qwen_state_seal(r->state,r->state_ticket,
                 r->compute.completion_status,e);
             if(s!=LIE_OK) {
@@ -401,6 +451,15 @@ lie_status lie_cuda_qwen4exp_runtime_advance(lie_cuda_qwen4exp_runtime *r,
         if(s!=LIE_OK&&!done)return s;
         if(!done)return LIE_OK;
         r->compute_done=1;r->committed=committed;
+        if(r->ple_upload_pending) {
+            uint32_t upload_complete=0;
+            lie_status upload=poll_ple_upload(r,&upload_complete,e);
+            if(upload==LIE_OK&&!upload_complete)return LIE_OK;
+            if(upload!=LIE_OK&&r->pending_error==LIE_OK) {
+                r->pending_error=upload;
+                if(e)r->pending_diagnostic=*e;
+            }
+        }
         lie_status cleanup=release_ple(r,e);if(cleanup!=LIE_OK)return cleanup;
         if(s!=LIE_OK&&r->pending_error==LIE_OK) {
             r->pending_error=s;
@@ -505,6 +564,23 @@ lie_status lie_cuda_qwen4exp_runtime_close(
        r->phase==LIE_QWEN4EXP_RUNTIME_FORWARD||r->has_ple_ticket)
         return fail(e,LIE_INVALID,"Qwen4Exp runtime still has active SSD or GPU work");
     if(r->stream) {s=cuda_ok(cudaStreamSynchronize(r->stream),e);if(s!=LIE_OK)return s;}
+    if(r->ple_upload_pending) {
+        s=drain_ple_upload(r,e);if(s!=LIE_OK)return s;
+    }
+    if(r->ple_upload_stream) {
+        s=cuda_ok(cudaStreamSynchronize((cudaStream_t)r->ple_upload_stream),e);
+        if(s!=LIE_OK)return s;
+    }
+    if(r->ple_upload_event) {
+        s=cuda_ok(cudaEventDestroy((cudaEvent_t)r->ple_upload_event),e);
+        if(s!=LIE_OK)return s;
+        r->ple_upload_event=NULL;
+    }
+    if(r->ple_upload_stream) {
+        s=cuda_ok(cudaStreamDestroy((cudaStream_t)r->ple_upload_stream),e);
+        if(s!=LIE_OK)return s;
+        r->ple_upload_stream=NULL;
+    }
     if(r->argmax_scratch.data) {
         s=lie_cuda_memory_retire(r->memory,
             (lie_cache_buffer){r->argmax_scratch.data,r->argmax_scratch.bytes},e);

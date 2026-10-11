@@ -35,8 +35,10 @@ without affine4/Q2 repacking. The Q8_0 kernel now retains its four-row small-M
 path and selects a sixteen-row tile for M>=16 to reuse decoded weights across
 larger prefill batches. Its CUDA parity test passed on `.158` for M=1/4/15/16/17/33,
 odd output width, and both F32/BF16 results against an integer oracle. This is
-synthetic operator correctness only; full-model inference and PP/TG performance
-remain unmeasured.
+synthetic operator correctness only. Full-model Q2 forwards now run on Spark at
+2K/32, 8K/32 and 64K/1 (including a 64K prompt with 256K cache capacity), but
+one sample per configuration does not qualify numerical parity or stable
+comparative PP/TG performance.
 Small-row HC decode now has its own Qwen path: it fuses norm/down and up/mix
 while reading dense Q8_0 weights in place and retaining optional F16 injection.
 Other valid HC formats and larger row windows keep the separate operators. Its
@@ -226,10 +228,11 @@ capacity. The 64K trial took 1060.72 s (61.78 token/s), versus r20's 1120.38 s
 The sample count is one per build, so this is a promising observation, not a
 stable or causal performance result; numerical quality is also unqualified.
 The [r3 64K receipt](../evidence/qwen38-antirez-dgxspark/ple-prefetch-overlap-model-r1/collected-64k-r1/qwen38-antirez-dgxspark/runs/qwen38-ple-prefetch-overlap-64k-20261011-r1/outcomes.txt)
-and raw 2K receipt are retained with the source/build evidence. After the run,
-the unused faulty r2 build was removed (65,112,121 bytes); validated r18 and
-corrected r3 were retained and their binary hashes rechecked. The cleanup
-receipt is `evidence/qwen38-antirez-dgxspark/build-cleanup-20261011-r2.log`.
+and raw 2K receipt are retained with the source/build evidence. The unused
+faulty r2 build was removed after that run (65,112,121 bytes); r18 and r3 were
+retained at that checkpoint. A later disk cleanup removed both obsolete
+executables after archiving their results; the current H2D build is retained.
+See the [cleanup receipt](../evidence/qwen38-antirez-dgxspark/build-cleanup-20261011-r3.log).
 
 The generation loop drives this runtime in source, with input tokenization
 external. Greedy sampling
@@ -238,7 +241,7 @@ and synchronization needed to fetch one token ID. HTTP integration is also
 incomplete. The grouped prefill operators have synthetic GPU numerical parity,
 but full-model numerical validation and repeated model-scale throughput
 measurement remain open. The separate HC-fusion test remains operator-only;
-r18 and corrected r3 confirm end-to-end trials but not stable comparative
+the r18 and corrected r3 receipts confirm end-to-end trials but not stable comparative
 PP/TG behavior. CPU
 contract tests
 cover the scheduler, embedding formats, no-injection HC readout, head binding,
@@ -247,12 +250,16 @@ CUDA numerical parity. The PLE
 table remains
 file-backed, and its CUDA subgraph accepts gathered BF16 table rows, applies the
 original Q8_0 key/value projections, PLE gate and dilated convolution, then
-writes a separate candidate tail. A C17 active-window stage now derives the
+writes a separate candidate tail. A C17 active-window stage now derives
 physical PLE row IDs from state history and submits one bounded asynchronous SSD
 gather. The runtime queues embedding and layers before the metadata PLE layer
-while that SSD read is in flight, then queues the pinned-host H2D copy, PLE and
-remaining layers on the same stream. Multi-window PLE slots and H2D overlap with
-compute remain open; PLE tail publication follows accepted state commit.
+while that SSD read is in flight. It then uploads gathered rows on an independent
+nonblocking CUDA stream, records an event, and makes the compute stream wait
+before PLE and the remaining layers. The pinned gather rows stay borrowed until
+transfer completion. A matched 64K/256K run measured 1059.977 s with this split
+versus 1060.723 s on the same-stream r3 path (0.07% lower latency); one cold
+sample per build shows no measurable gain. Multi-window PLE slots remain open,
+and PLE tail publication follows accepted state commit.
 The separate MTP predictor is excluded. The metadata layout follows the
 [GGUF specification](https://github.com/ggml-org/ggml/blob/master/docs/gguf.md),
 the tensor names follow the [official Qwen4Exp mapping](https://github.com/ggml-org/llama.cpp/blob/master/gguf-py/gguf/tensor_mapping.py),

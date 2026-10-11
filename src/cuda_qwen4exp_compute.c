@@ -215,22 +215,37 @@ static lie_status enqueue_before_ple(const lie_cuda_qwen4exp_embedding_args *emb
     return lie_cuda_qwen4exp_decoder_enqueue_before_ple(decoder,e);
 }
 
+static lie_status enqueue_after_ple_upload(
+    const lie_cuda_qwen4exp_decoder_args *decoder,
+    const lie_cuda_qwen4exp_head_args *head,lie_error *e) {
+    lie_status s;
+    s=lie_cuda_qwen4exp_decoder_enqueue_from_ple(decoder,e);if(s!=LIE_OK)return s;
+    s=lie_cuda_qwen4exp_head_enqueue(head,e);if(s!=LIE_OK)return s;
+    return LIE_OK;
+}
+
+static lie_status enqueue_completion(const lie_cuda_qwen4exp_compute_args *a,
+    const lie_cuda_qwen4exp_embedding_args *embedding,
+    const lie_cuda_qwen4exp_decoder_args *decoder,lie_error *e) {
+    lie_cuda_span status_sources[LIE_CUDA_QWEN4EXP_STATUS_SOURCE_LIMIT];
+    lie_cuda_qwen4exp_status_args status_args;
+    lie_status s=completion_status_args(a,embedding,decoder,status_sources,
+        &status_args,e);
+    if(s!=LIE_OK)return s;
+    return lie_cuda_qwen4exp_status_enqueue(&status_args,e);
+}
+
 static lie_status enqueue_from_ple(const lie_cuda_qwen4exp_compute_args *a,
     const lie_cuda_qwen4exp_compute_sizes *sizes,
     const lie_cuda_qwen4exp_embedding_args *embedding,
     const lie_cuda_qwen4exp_decoder_args *decoder,
     const lie_cuda_qwen4exp_head_args *head,lie_error *e) {
-    lie_status s;
-    s=lie_cuda_qwen4exp_ple_words_upload_enqueue(a->ple_words_host,
-        decoder->ple->ple.buffers[LIE_PLE_WORDS],sizes->decoder.ple.ple.bytes[LIE_PLE_WORDS],
-        embedding->stream,e);if(s!=LIE_OK)return s;
-    s=lie_cuda_qwen4exp_decoder_enqueue_from_ple(decoder,e);if(s!=LIE_OK)return s;
-    s=lie_cuda_qwen4exp_head_enqueue(head,e);if(s!=LIE_OK)return s;
-    lie_cuda_span status_sources[LIE_CUDA_QWEN4EXP_STATUS_SOURCE_LIMIT];
-    lie_cuda_qwen4exp_status_args status_args;
-    s=completion_status_args(a,embedding,decoder,status_sources,&status_args,e);
+    lie_status s=lie_cuda_qwen4exp_ple_words_upload_enqueue(a->ple_words_host,
+        decoder->ple->ple.buffers[LIE_PLE_WORDS],
+        sizes->decoder.ple.ple.bytes[LIE_PLE_WORDS],embedding->stream,e);
     if(s!=LIE_OK)return s;
-    return lie_cuda_qwen4exp_status_enqueue(&status_args,e);
+    s=enqueue_after_ple_upload(decoder,head,e);if(s!=LIE_OK)return s;
+    return enqueue_completion(a,embedding,decoder,e);
 }
 
 static lie_status bind_validated(const lie_cuda_qwen4exp_compute_args *a,
@@ -263,6 +278,33 @@ lie_status lie_cuda_qwen4exp_compute_enqueue_from_ple(
     lie_status s=bind_validated(a,&sizes,&embedding,&decoder,&head,e);
     if(s!=LIE_OK)return s;
     return enqueue_from_ple(a,&sizes,&embedding,&decoder,&head,e);
+}
+
+lie_status lie_cuda_qwen4exp_compute_enqueue_ple_upload(
+    const lie_cuda_qwen4exp_compute_args *a,void *upload_stream,lie_error *e) {
+    lie_cuda_qwen4exp_compute_sizes sizes;
+    lie_cuda_qwen4exp_embedding_args embedding;
+    lie_cuda_qwen4exp_decoder_args decoder;
+    lie_cuda_qwen4exp_head_args head;
+    lie_status s=bind_validated(a,&sizes,&embedding,&decoder,&head,e);
+    if(s!=LIE_OK)return s;
+    if(!upload_stream||upload_stream==embedding.stream)
+        return invalid(e,"Qwen4Exp overlap upload requires a separate CUDA transfer stream");
+    return lie_cuda_qwen4exp_ple_words_upload_enqueue(a->ple_words_host,
+        decoder.ple->ple.buffers[LIE_PLE_WORDS],
+        sizes.decoder.ple.ple.bytes[LIE_PLE_WORDS],upload_stream,e);
+}
+
+lie_status lie_cuda_qwen4exp_compute_enqueue_after_ple_upload(
+    const lie_cuda_qwen4exp_compute_args *a,lie_error *e) {
+    lie_cuda_qwen4exp_compute_sizes sizes;
+    lie_cuda_qwen4exp_embedding_args embedding;
+    lie_cuda_qwen4exp_decoder_args decoder;
+    lie_cuda_qwen4exp_head_args head;
+    lie_status s=bind_validated(a,&sizes,&embedding,&decoder,&head,e);
+    if(s!=LIE_OK)return s;
+    s=enqueue_after_ple_upload(&decoder,&head,e);if(s!=LIE_OK)return s;
+    return enqueue_completion(a,&embedding,&decoder,e);
 }
 
 lie_status lie_cuda_qwen4exp_compute_enqueue(const lie_cuda_qwen4exp_compute_args *a,
