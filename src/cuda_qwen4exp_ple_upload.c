@@ -22,7 +22,7 @@ static lie_status cuda_failure(lie_error *e,cudaError_t code,const char *what) {
     return LIE_BACKEND_FAILED;
 }
 static int pointer_type(const void *pointer,enum cudaMemoryType expected) {
-    cudaPointerAttributes attributes;
+    struct cudaPointerAttributes attributes;
     cudaError_t code=cudaPointerGetAttributes(&attributes,pointer);
     if(code!=cudaSuccess)return 0;
 #if CUDART_VERSION >= 10000
