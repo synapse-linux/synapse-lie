@@ -45,6 +45,19 @@ static int empty_view(const lie_cuda_qwen4exp_tensor_view *v) {
     for(unsigned i=0;i<LIE_GGUF_RANK_LIMIT;++i)if(v->dimensions[i])return 0;
     return 1;
 }
+int lie_cuda_qwen4exp_hc_readout_fused_eligible(
+    const lie_cuda_qwen4exp_hc_readout_args *a) {
+    return a && a->rows && a->rows<=16u && a->has_inject<=1u &&
+        a->down.type==LIE_GGUF_Q8_0 && a->down.rank==2u &&
+        a->down.dimensions[0]==WIDE && a->down.dimensions[1]==LOW &&
+        a->up.type==LIE_GGUF_Q8_0 && a->up.rank==2u &&
+        a->up.dimensions[0]==LOW && a->up.dimensions[1]==WIDE &&
+        (a->has_inject?
+            (a->inject_weight.type==LIE_GGUF_F16&&a->inject_weight.rank==2u&&
+             a->inject_weight.dimensions[0]==WIDE&&
+             a->inject_weight.dimensions[1]==STREAMS):
+            empty_view(&a->inject_weight));
+}
 static int span_valid(lie_cuda_span s, uint64_t bytes, unsigned alignment) {
     uintptr_t p = (uintptr_t)s.data;
     return p && p % alignment == 0 && bytes <= s.bytes && bytes <= SIZE_MAX &&
@@ -97,7 +110,8 @@ lie_status lie_cuda_qwen4exp_hc_readout_plan(
         .h_bytes = wide_elements * 2u, .pss_bytes = pss_elements * 4u,
         .normed_bytes = wide_elements * 2u, .down_logits_bytes = rows * LOW * 4u,
         .inject_logits_bytes = a->has_inject?rows * STREAMS * 4u:0u,
-        .activation_bytes = rows * LOW * 2u, .up_output_bytes = wide_elements * 2u,
+        .activation_bytes = rows * LOW * 2u,
+        .up_output_bytes = lie_cuda_qwen4exp_hc_readout_fused_eligible(a)?0u:wide_elements * 2u,
         .mixed_bytes = rows * HIDDEN * 2u,
         .injection_bytes = a->has_inject?rows * STREAMS * 2u:0u
     };

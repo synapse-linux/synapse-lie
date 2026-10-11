@@ -34,6 +34,11 @@ matmul and a typed Q8_0/BF16 projection bridge now consume the resident bytes
 without affine4/Q2 repacking. The Q8_0 kernel now retains its four-row small-M
 path and selects a sixteen-row tile for M>=16 to reuse decoded weights across
 larger prefill batches; this candidate has only host geometry coverage so far.
+Small-row HC decode now has its own Qwen path: it fuses norm/down and up/mix
+while reading dense Q8_0 weights in place and retaining optional F16 injection.
+Other valid HC formats and larger row windows keep the separate operators. A
+synthetic exact-output GPU comparison is registered but has not been built or
+run on Spark, so this source candidate is not yet numerically qualified.
 The shared
 state/cache implementation now accepts the validated 48-layer schedule and
 256K context through model-specific planning and create calls, including

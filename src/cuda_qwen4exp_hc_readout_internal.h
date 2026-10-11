@@ -11,6 +11,10 @@ lie_status lie_cuda_qwen4exp_hc_readout_act_kernel(
     const lie_cuda_qwen4exp_hc_readout_args *, lie_error *);
 lie_status lie_cuda_qwen4exp_hc_readout_mix_kernel(
     const lie_cuda_qwen4exp_hc_readout_args *, lie_error *);
+lie_status lie_cuda_qwen4exp_hc_fused_norm_down(
+    const lie_cuda_qwen4exp_hc_readout_args *, lie_error *);
+lie_status lie_cuda_qwen4exp_hc_fused_up_mix(
+    const lie_cuda_qwen4exp_hc_readout_args *, lie_error *);
 #ifdef __cplusplus
 }
 #endif

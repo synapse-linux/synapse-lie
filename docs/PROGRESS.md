@@ -30,6 +30,15 @@ declaration stub, but no CUDA build, model inference or PP/TG benchmark has run;
 the stub does not validate kernel compilation, numerical correctness or
 performance. A CUDA-disabled CMake configure also passes.
 
+The small-row HC fusion from the reference engine is now adapted to Antirez's
+original dense encodings. For rows<=16 with Q8_0 down/up and optional F16
+injection, norm/down writes the same BF16 normalized row and F32 logits, then
+up/mix consumes the activations without materializing `up_output`; unsupported
+formats/shapes retain the existing five-stage path. A GPU test compares every
+observable intermediate/output against the separate Q8_0/F16 path for injected
+and no-injection cases. This candidate has only a host eligibility contract so
+far; CUDA compilation and numerical/performance qualification remain open.
+
 A C17 interval-colored workspace layout and checked CUDA owner now bind the
 decoder's planned GDN, QSA, MoE and PLE temporaries into one contiguous arena.
 Same-stream serial layer families share their slots; KV/index caches, recurrent

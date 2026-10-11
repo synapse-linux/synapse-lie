@@ -21,14 +21,23 @@ typedef struct {
     uint64_t activation_bytes, up_output_bytes, mixed_bytes, injection_bytes;
 } lie_cuda_qwen4exp_hc_readout_sizes;
 
+/* Select the adapted fused decode path only for small-row Q8_0 down/up
+ * matrices and the model's optional F16 injection. The implementation keeps
+ * source encodings and falls back for every other valid format/shape. */
+int lie_cuda_qwen4exp_hc_readout_fused_eligible(
+    const lie_cuda_qwen4exp_hc_readout_args *);
+
 /* Qwen4Exp hyper-connection readout for D=2560/S=4/LOW=320. It preserves
  * source tensor encodings: Q8_0 dense projections use the direct Q8 operator;
  * F16/BF16/F32 views remain in their source representation. The split F16
  * inject projection is combined with down activation when has_inject is set;
  * the final HC mixer leaves it clear and uses only down/up. Up/mix produces
  * BF16 block input and, when enabled, BF16 per-stream gates. Optional injection
- * weights/logits/output must be fully empty when disabled. All workspaces are
- * caller-owned, disjoint, and remain borrowed through completion on the stream. */
+ * weights/logits/output must be fully empty when disabled. Small-row Q8_0
+ * down/up with optional F16 injection use the adapted two-stage decode fusion;
+ * all other valid rows and formats retain the separate operators. The fused
+ * plan omits the transient up-output span. All workspaces are caller-owned,
+ * disjoint, and remain borrowed through completion on the stream. */
 lie_status lie_cuda_qwen4exp_hc_readout_plan(
     const lie_cuda_qwen4exp_hc_readout_args *, lie_cuda_qwen4exp_hc_readout_sizes *, lie_error *);
 lie_status lie_cuda_qwen4exp_hc_readout_validate(

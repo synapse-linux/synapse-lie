@@ -69,7 +69,7 @@ int main(void) {
             .stream=(void *)(uintptr_t)0x10,
             .h=span(0x8000000,20480),.pss=span(0x8006000,160),
             .normed=span(0x8100000,20480),.down_logits=span(0x8200000,1280),
-            .activations=span(0x8300000,640),.up_output=span(0x8400000,20480),
+            .activations=span(0x8300000,640),
             .mixed=span(0x8500000,5120)},
         .logits=span(0x8600000,16)};
     lie_error error={0};lie_cuda_qwen4exp_head_sizes sizes;
