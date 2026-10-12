@@ -63,6 +63,13 @@ decode Q8 hypothesis is additional K-group lookahead on K=4096, gated first by
 static register/wait/spill inspection and then a decode-only original-model
 comparison. This is a candidate ordering, not a measured speedup.
 
+The K=4096 three-group decode candidate now builds locally with the toggle
+default OFF. It preserves the same arithmetic and covers all 128 Q8 blocks in
+order; the standard kernel is byte-identical. Codegen uses 25 vs 19 VGPR, no
+LDS/private scratch or spills, and emits more static loads/waits. Keep it as an
+unqualified TG screen after the current IQ2 prefill comparison, not as a
+promoted profile. [Build and device audit](../config/glm53-q8-decode-triple-k4096-local-build-20261012.json).
+
 ## Decode mHC RMS/projection fusion candidate — 2026-10-12
 
 Added default-OFF `LIE_GLM53_HC_FUSED_DECODE` and enabled it in the named

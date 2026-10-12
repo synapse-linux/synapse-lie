@@ -1,0 +1,123 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-q8-decode-triple-local-build.v1",
+  "label": "glm53-q8-decode-triple-k4096-local-20261012",
+  "state": "LOCAL_BUILD_AND_STATIC_CODEGEN_ONLY_NOT_GPU_QUALIFIED",
+  "base_commit": "2eee3f91f78a00784ac1fe2a924bc201704b48bb",
+  "build_profile": "cmake/glm53/KyojinCandidate.cmake",
+  "build_profile_sha256": "a0c84d89f4d6735255d877110da64a9bc658c83a8b04b130c49f8f112ae3297a",
+  "kyojin_reference": {
+    "repository": "https://github.com/Yamz-Labs/kyojin",
+    "source_pin": "9b43d671640f227277dad68002679f9857aba336",
+    "path": ".deps/kyojin-review-9b43d671640f/exllamav3/exllamav3_ext/quant/exl3_gemv_int8_kernel.cuh",
+    "sha256": "8bac8af59ccec3724dc506ba26865f704202c5bbca2ef3e05fddfe82203f726b",
+    "transferred_mechanism": "Keep original-Q8 arithmetic; test deeper independent load/compute lookahead. No EXL3 dequantizer, quantizer, Hadamard, or weight format is imported."
+  },
+  "scope": {
+    "phase": "decode only",
+    "weight_format": "original GGUF Q8_0",
+    "activation_format": "original Q8_1 packing",
+    "selected_columns": 4096,
+    "other_columns": "retain the standard two-group kernel",
+    "host_dispatch": "Existing decode && type==Q8_0 && rows>=2048 condition; candidate specializes only columns==4096",
+    "option": "LIE_GLM53_Q8_DECODE_TRIPLE_GROUPS",
+    "default": "OFF"
+  },
+  "pair": {
+    "control": {
+      "binary": "run/glm53-q8-decode-triple-k4096-control-local-20261012/synapse-lie-bench",
+      "sha256": "00c140f771c850fb0e2a0c34e2c67ebe9ee276405cd6c1c11b5804757bc0e448",
+      "profile": "Fresh build with same source/profile; depth2 OFF; IQ2 scale reuse ON; Q8 decode pipeline ON",
+      "build_info_exit": 0
+    },
+    "candidate": {
+      "binary": "run/glm53-q8-decode-triple-k4096-local-20261012/synapse-lie-bench",
+      "sha256": "5089f52045378e694fa58235a43157951d6f1bbb60fcde1d52ac2fcc9bce1f47",
+      "build_info_exit": 0
+    },
+    "effective_option_delta": {
+      "LIE_GLM53_Q8_DECODE_TRIPLE_GROUPS": [
+        "OFF",
+        "ON"
+      ]
+    },
+    "profile_sha256_matches_frozen_IQ2_r2": true,
+    "frozen_IQ2_r2_binaries_untouched": true
+  },
+  "build_commands": "evidence/glm53-q8-decode-triple-k4096-local-20261012/build-commands.json",
+  "source_hashes": {
+    "cmake/glm53/CMakeLists.txt": "5705b98a616e4ce40e41a16f036b23a8550998545f3d12188962bfd109f8cfe5",
+    "cmake/glm53/ExistingBench.cmake": "2239037efaa73eb31ba9eac798d8acdec550f0bbfb9673322dcb53bc8ba6521e",
+    "src/models/glm53/q8_decode_pipeline.hip.inc": "b463ebbd4df0d29e617660b638987916539e36c0fd65f4fe5bd2eda1e8de3bf0",
+    "src/models/glm53/qwen_quant.hip.cpp": "b941bf4a86d8073ed00700169ffb1a2223e16db5ed9f44ed076fc5ac3eee6f5f",
+    "tools/glm53-audit-q8-decode-triple-codegen.py": "27c9d37ad0f476c6fa81e76d850e778742a34883805834350cbc2cd97c6ed3fc"
+  },
+  "device_audit": "evidence/glm53-q8-decode-triple-k4096-local-20261012/device-audit.json",
+  "static_comparison": {
+    "control": {
+      "symbol": "_ZN10glm53_qwenL18q8_decode_pipelineILj4096EEEvPKNS_10block_q8_0EPKNS_10block_q8_1EPfj",
+      "demangled": "void glm53_qwen::q8_decode_pipeline<4096u>(glm53_qwen::block_q8_0 const*, glm53_qwen::block_q8_1 const*, float*, unsigned int)",
+      "bytes": 644,
+      "function_sha256": "3fcdc62f4fcef72f8f62e3ae97e4b2130913f6cdb395cc364a4c39e8f4b4f173",
+      "resources": {
+        "group_segment_fixed_size": 0,
+        "private_segment_fixed_size": 0,
+        "sgpr_count": 11,
+        "sgpr_spill_count": 0,
+        "vgpr_count": 19,
+        "vgpr_spill_count": 0,
+        "wavefront_size": 32
+      },
+      "static_opcodes": {
+        "global_load_b32": 2,
+        "global_load_b64": 4,
+        "global_load_b128": 0,
+        "global_load_d16_b16": 1,
+        "global_load_d16_hi_b16": 1,
+        "s_waitcnt": 8,
+        "v_dot4_i32_iu8": 4,
+        "ds_read_b32": 0,
+        "ds_write_b32": 0
+      }
+    },
+    "candidate_triple": {
+      "symbol": "_ZN10glm53_qwenL25q8_decode_pipeline_tripleILj4096EEEvPKNS_10block_q8_0EPKNS_10block_q8_1EPfj",
+      "demangled": "void glm53_qwen::q8_decode_pipeline_triple<4096u>(glm53_qwen::block_q8_0 const*, glm53_qwen::block_q8_1 const*, float*, unsigned int)",
+      "bytes": 840,
+      "function_sha256": "cbeef0630bfc92469a63e16ced3304473a594487018068a2a6563e1d0e895703",
+      "resources": {
+        "group_segment_fixed_size": 0,
+        "private_segment_fixed_size": 0,
+        "sgpr_count": 11,
+        "sgpr_spill_count": 0,
+        "vgpr_count": 25,
+        "vgpr_spill_count": 0,
+        "wavefront_size": 32
+      },
+      "static_opcodes": {
+        "global_load_b32": 4,
+        "global_load_b64": 8,
+        "global_load_b128": 0,
+        "global_load_d16_b16": 3,
+        "global_load_d16_hi_b16": 1,
+        "s_waitcnt": 18,
+        "v_dot4_i32_iu8": 8,
+        "ds_read_b32": 0,
+        "ds_write_b32": 0
+      }
+    },
+    "standard_kernel_byte_identical": true,
+    "group_coverage": {
+      "control_block_sequence_exactly_0_to_127": true,
+      "candidate_block_sequence_exactly_0_to_127": true,
+      "control_full_iterations": 8,
+      "candidate_full_iterations": 5,
+      "candidate_tail_groups": 1,
+      "candidate_tail_blocks": 8
+    }
+  },
+  "gpu_run_performed": false,
+  "model_opened": false,
+  "performance_result": null,
+  "next": "After the current GLM IQ2 depth-2 screen, make a fresh coordinated .157 16K C1 AR ABBA comparison on original physical IDs, context16512/chunk2048/TG128/cache0; target TG, PP as phase guard. Keep the option OFF until measured."
+}

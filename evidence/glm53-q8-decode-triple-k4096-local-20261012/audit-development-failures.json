@@ -1,0 +1,19 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-q8-decode-triple-audit-development-failures.v1",
+  "events": [
+    {
+      "command": "python3 tools/glm53-audit-q8-decode-triple-codegen.py --control-dir run/glm53-iq2-depth2-regslots-control-20261012 --candidate-dir run/glm53-q8-decode-triple-k4096-local-20261012 --output evidence/glm53-q8-decode-triple-k4096-local-20261012/device-audit.json",
+      "exit_code": 1,
+      "stderr": "ValueError: expected one gfx1151 image, got 10",
+      "cause": "The first analyzer revision assumed one gfx1151 offload image; the binary contains ten. It was corrected to scan image metadata for the exact Q8 function symbols."
+    },
+    {
+      "command": "python3 -m py_compile tools/glm53-audit-q8-decode-triple-codegen.py",
+      "exit_code": 1,
+      "stderr": "IndentationError: expected an indented block after for statement",
+      "cause": "Analyzer edit indentation error, corrected before final audit."
+    }
+  ],
+  "final_audit_exit_code": 0
+}

@@ -1,0 +1,100 @@
+{
+  "control": [
+    {
+      "name": "configure",
+      "argv": [
+        "cmake",
+        "-C",
+        "cmake/glm53/KyojinCandidate.cmake",
+        "-S",
+        "cmake/glm53",
+        "-B",
+        "run/glm53-q8-decode-triple-k4096-control-local-20261012",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DBUILD_TESTING=OFF",
+        "-DCMAKE_C_COMPILER=/usr/bin/cc",
+        "-DCMAKE_HIP_COMPILER=/opt/rocm/lib/llvm/bin/clang++",
+        "-DLIE_GLM53_IQ2_PREFETCH_DEPTH2:BOOL=OFF",
+        "-DLIE_GLM53_Q8_DECODE_TRIPLE_GROUPS:BOOL=OFF"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "build",
+      "argv": [
+        "cmake",
+        "--build",
+        "run/glm53-q8-decode-triple-k4096-control-local-20261012",
+        "--target",
+        "synapse-lie-bench",
+        "-j",
+        "4"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "build-info",
+      "argv": [
+        "run/glm53-q8-decode-triple-k4096-control-local-20261012/synapse-lie-bench",
+        "--build-info"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "candidate": [
+    {
+      "name": "configure",
+      "argv": [
+        "cmake",
+        "-C",
+        "cmake/glm53/KyojinCandidate.cmake",
+        "-S",
+        "cmake/glm53",
+        "-B",
+        "run/glm53-q8-decode-triple-k4096-local-20261012",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DBUILD_TESTING=OFF",
+        "-DCMAKE_C_COMPILER=/usr/bin/cc",
+        "-DCMAKE_HIP_COMPILER=/opt/rocm/lib/llvm/bin/clang++",
+        "-DLIE_GLM53_IQ2_PREFETCH_DEPTH2:BOOL=OFF",
+        "-DLIE_GLM53_Q8_DECODE_TRIPLE_GROUPS:BOOL=ON"
+      ],
+      "environment": {
+        "HIP_VISIBLE_DEVICES": "",
+        "ROCR_VISIBLE_DEVICES": ""
+      },
+      "exit_code": 0,
+      "stdout": "logs/configure.stdout",
+      "stderr": "logs/configure.stderr"
+    },
+    {
+      "name": "build",
+      "argv": [
+        "cmake",
+        "--build",
+        "run/glm53-q8-decode-triple-k4096-local-20261012",
+        "--target",
+        "synapse-lie-bench",
+        "-j",
+        "4"
+      ],
+      "environment": {
+        "HIP_VISIBLE_DEVICES": "",
+        "ROCR_VISIBLE_DEVICES": ""
+      },
+      "exit_code": 0,
+      "stdout": "logs/build.stdout",
+      "stderr": "logs/build.stderr"
+    },
+    {
+      "name": "build-info",
+      "argv": [
+        "run/glm53-q8-decode-triple-k4096-local-20261012/synapse-lie-bench",
+        "--build-info"
+      ],
+      "exit_code": 0,
+      "stdout": "logs/build-info.stdout",
+      "stderr": "logs/build-info.stderr"
+    }
+  ]
+}

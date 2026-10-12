@@ -1,0 +1,28 @@
+[  2%] Built target lie_glm53_qwen_quant
+[  4%] Built target lie_glm53_router_matrix
+[  7%] Built target lie_glm53_bf16_matrix
+[ 23%] Built target lie_glm53
+[ 25%] Built target lie_sampling
+[ 28%] Built target lie_vision
+[ 30%] Built target lie_flow
+[ 35%] Built target lie_state
+[ 39%] Built target lie_retention
+[ 41%] Built target lie_glm53_qwen_latent
+[ 50%] Built target lie_glm53_bench_native
+[ 52%] Built target lie_glm53_qwen_dense
+[ 54%] Built target lie_glm53_qwen_mmq
+[ 57%] Built target lie_glm53_qwen_routed
+[ 62%] Built target lie_glm53_kda_chunk
+[ 62%] Built target lie_glm53_qwen_mha
+[ 64%] Built target lie_inference
+[ 69%] Built target lie_glm53_gpu
+[ 73%] Built target lie_store
+[ 75%] Built target lie_glm53_executor
+[ 76%] Building C object existing-core/CMakeFiles/lie_core.dir/__/generated/core-worker-chunk.c.o
+[ 80%] Built target lie_glm53_provider
+[ 81%] Linking C static library liblie_core.a
+[ 93%] Built target lie_core
+[ 95%] Building C object CMakeFiles/synapse-lie-bench.dir/generated/core-bench-chunk.c.o
+[ 96%] Building C object CMakeFiles/synapse-lie-bench.dir/generated/lie-bench-chunk.c.o
+[ 97%] Linking HIP executable synapse-lie-bench
+[100%] Built target synapse-lie-bench

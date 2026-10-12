@@ -81,6 +81,17 @@ retain the current Q8 path if the added registers do not buy a TG improvement.
 Report PP separately as a phase guard. This is a prioritization from the saved
 trace, not a predicted gain or a GPU result.
 
+The first local follow-up implements three independent eight-block groups in
+registers for decode K=4096 only. On gfx1151 it compiles without LDS/private
+scratch or spills; VGPR rises 19→25, code size 644→840 B, and static load and
+`s_waitcnt` counts rise 8→16 and 8→18. The control's standard K=4096 function
+is byte-identical in the candidate image, and the block coverage model retains
+all 128 Q8 blocks in order (five triples plus one tail). The higher static
+wait/load counts make the result uncertain; they do not replace TG measurement.
+Keep the switch default-OFF and screen only after the higher-priority prefill
+IQ2 test, with decode TG targeted and PP retained as a guard. [Build and device
+audit](../config/glm53-q8-decode-triple-k4096-local-build-20261012.json).
+
 ### Roadmap crosswalk for all analyzed timing evidence
 
 The table above is the complete per-kernel cost map for the 428.6-tok/s

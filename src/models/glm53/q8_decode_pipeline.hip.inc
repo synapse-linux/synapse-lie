@@ -50,3 +50,40 @@ void q8_decode_pipeline(const block_q8_0 *__restrict__ weights,
     sum=warp_reduce_sum<32>(sum);
     if(lane==0)output[row]=isfinite(sum)?sum:0.0f;
 }
+
+/* Decode-only Kyojin scheduling trial for the dominant 4096-column shape.
+ * Keep original Q8_0/Q8_1 arithmetic and accumulation order, but make three
+ * independent eight-block groups available before consuming them. K=4096 has
+ * 128 blocks: five 24-block iterations plus one eight-block tail. */
+template<unsigned Columns> __launch_bounds__(32,1) static __global__
+void q8_decode_pipeline_triple(const block_q8_0 *__restrict__ weights,
+    const block_q8_1 *__restrict__ input,float *__restrict__ output,
+    uint32_t rows) {
+    static_assert(Columns==4096);
+    constexpr unsigned blocks=Columns/32;
+    const unsigned row=blockIdx.x;
+    if(row>=rows)return;
+    const unsigned lane=threadIdx.x%32;
+    const int part=2*(lane%4);
+    const block_q8_0 *w=weights+static_cast<size_t>(row)*blocks+lane/4;
+    const block_q8_1 *x=input+lane/4;
+    float sum=0.0f;
+    unsigned group=0;
+#pragma unroll 1
+    for(;group+24<=blocks;group+=24) {
+        const Q8DecodeStage first=q8_decode_load(w,x,part);
+        const Q8DecodeStage second=q8_decode_load(w+8,x+8,part);
+        const Q8DecodeStage third=q8_decode_load(w+16,x+16,part);
+        sum+=q8_decode_dot(first);
+        sum+=q8_decode_dot(second);
+        sum+=q8_decode_dot(third);
+        w+=24;x+=24;
+    }
+    for(;group<blocks;group+=8) {
+        const Q8DecodeStage stage=q8_decode_load(w,x,part);
+        sum+=q8_decode_dot(stage);
+        w+=8;x+=8;
+    }
+    sum=warp_reduce_sum<32>(sum);
+    if(lane==0)output[row]=isfinite(sum)?sum:0.0f;
+}
