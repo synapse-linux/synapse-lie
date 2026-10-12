@@ -12,8 +12,8 @@ static lie_status fail(lie_error *e,lie_status r,const char *m) {
     return r;
 }
 lie_status lie_qcol_policy_plan(uint32_t slots,uint32_t depth,uint64_t *out,lie_error *e) {
-    lie_cache_policy_options o={1,sizeof(o),slots,LIE_QCOL_KEPT,256,8192,depth,0,UINT64_C(2)<<30,UINT64_MAX};
-    return lie_cache_policy_plan(&o,out,e);
+    lie_qwen_request_policy_options o={1,sizeof(o),slots,LIE_QCOL_KEPT,256,8192,depth,0,UINT64_C(2)<<30,UINT64_MAX};
+    return lie_qwen_request_policy_plan(&o,out,e);
 }
 static lie_status live(void *ctx,uint64_t *out,lie_error *e) {
     lie_cuda_qwen_collective *p=ctx;lie_memory_live_result v;
@@ -29,13 +29,13 @@ static lie_status bytes(void *ctx,uint32_t slot,uint32_t rows,uint64_t *total,ui
     *layer=(uint64_t)rows*row+((uint64_t)rows+p->c->index_ratio-1)/p->c->index_ratio*index;
     *total=*layer*(s->attention_layers+s->has_mtp);return LIE_OK;
 }
-static lie_status observe(void *ctx,uint32_t slot,lie_cache_policy_view *out,lie_error *e) {
+static lie_status observe(void *ctx,uint32_t slot,lie_qwen_request_policy_view *out,lie_error *e) {
     lie_cuda_qwen_collective *p=ctx;uint64_t total,layer;
     TRY(bytes(p,slot,p->capacities[slot],&total,&layer,e));
     /* Even after a partial resize, State.capacity/accounting remains the last
      * published extent, matching original exception accounting. Close owns
      * all partially allocated buffers; no failed state is reusable. */
-    *out=(lie_cache_policy_view){p->capacities[slot],p->options.capacity,p->positions[slot],p->mtp_positions[slot],total};
+    *out=(lie_qwen_request_policy_view){p->capacities[slot],p->options.capacity,p->positions[slot],p->mtp_positions[slot],total};
     return LIE_OK;
 }
 static lie_status resize(void *ctx,uint32_t slot,uint32_t rows,lie_error *e) {
@@ -55,37 +55,37 @@ static lie_status empty(void *ctx,lie_error *e) {
 }
 lie_status lie_qcol_policy_create(lie_cuda_qwen_collective *p,lie_error *e) {
     uint64_t room,metadata;TRY(live(p,&room,e));TRY(lie_qcol_policy_plan(p->options.slots,p->options.depth,&metadata,e));
-    lie_cache_policy_options o={1,sizeof(o),p->options.slots,LIE_QCOL_KEPT,256,8192,p->options.depth,room,UINT64_C(2)<<30,metadata};
-    lie_cache_policy_ops ops={1,sizeof(ops),live,observe,bytes,resize,reset,drop_kept,ended,empty};
-    return lie_cache_policy_create(&o,&ops,p,&p->policy,e);
+    lie_qwen_request_policy_options o={1,sizeof(o),p->options.slots,LIE_QCOL_KEPT,256,8192,p->options.depth,room,UINT64_C(2)<<30,metadata};
+    lie_qwen_request_policy_ops ops={1,sizeof(ops),live,observe,bytes,resize,reset,drop_kept,ended,empty};
+    return lie_qwen_request_policy_create(&o,&ops,p,&p->policy,e);
 }
 lie_status lie_cuda_qwen_collective_admit(lie_cuda_qwen_collective *p,uint32_t prompt,uint32_t requested,
     uint32_t *slot,uint32_t *limit,uint32_t *accepted,lie_error *e) {
     TRY(lie_qcol_owner(p,0,e));
     if(p->phase!=LIE_QCOL_IDLE || lie_qcol_request_active(p) || !prompt || !slot || !limit || !accepted || slot==limit || slot==accepted || limit==accepted)
         return fail(e,LIE_INVALID,"Invalid collective request admission");
-    uint32_t count;TRY(lie_cache_policy_output_limit(p->options.capacity,prompt,p->options.depth,requested,&count,e));
+    uint32_t count;TRY(lie_qwen_request_policy_output_limit(p->options.capacity,prompt,p->options.depth,requested,&count,e));
     if(p->next_stream_id==UINT64_MAX)return fail(e,LIE_RESOURCE_LIMIT,"Collective request ID exhausted");
     uint32_t busy=0;
     for(uint32_t i=0;i<p->options.slots;++i) {
-        lie_cache_slot_status s;TRY(lie_cache_policy_slot(p->policy,i,&s,e));
-        if(s.phase==LIE_CACHE_SLOT_FILLING || s.phase==LIE_CACHE_SLOT_LIVE)++busy;
-        if(s.phase==LIE_CACHE_SLOT_LIVE && s.waiting) {*accepted=0;return LIE_OK;}
+        lie_qwen_request_slot_status s;TRY(lie_qwen_request_policy_slot(p->policy,i,&s,e));
+        if(s.phase==LIE_QWEN_REQUEST_SLOT_FILLING || s.phase==LIE_QWEN_REQUEST_SLOT_LIVE)++busy;
+        if(s.phase==LIE_QWEN_REQUEST_SLOT_LIVE && s.waiting) {*accepted=0;return LIE_OK;}
     }
-    lie_cache_policy_status policy;TRY(lie_cache_policy_snapshot(p->policy,&policy,e));
+    lie_qwen_request_policy_status policy;TRY(lie_qwen_request_policy_snapshot(p->policy,&policy,e));
     if(!policy.free_slots) {*accepted=0;return LIE_OK;}
-    uint32_t at;TRY(lie_cache_policy_acquire(p->policy,&at,e));p->phase=LIE_QCOL_FAILED;
-    uint32_t fits;TRY(lie_cache_policy_grow(p->policy,at,(uint64_t)prompt+p->options.depth+2u,!busy,UINT32_MAX,&fits,e));
+    uint32_t at;TRY(lie_qwen_request_policy_acquire(p->policy,&at,e));p->phase=LIE_QCOL_FAILED;
+    uint32_t fits;TRY(lie_qwen_request_policy_grow(p->policy,at,(uint64_t)prompt+p->options.depth+2u,!busy,UINT32_MAX,&fits,e));
     if(!fits) {
-        lie_cache_slot_status free_slot={.phase=LIE_CACHE_SLOT_FREE};TRY(lie_cache_policy_set_slot(p->policy,at,&free_slot,e));
+        lie_qwen_request_slot_status free_slot={.phase=LIE_QWEN_REQUEST_SLOT_FREE};TRY(lie_qwen_request_policy_set_slot(p->policy,at,&free_slot,e));
         p->phase=LIE_QCOL_IDLE;*accepted=0;return LIE_OK;
     }
     /* Original admit grows first, then prefill_begin performs e.reset even
      * for a newly constructed/free State. Keep that ordered reset here too;
      * a partial reset must not publish a successfully admitted request. */
     TRY(lie_qcol_state_reset(p,at,e));
-    lie_cache_slot_status filling={.phase=LIE_CACHE_SLOT_FILLING,.stream_id=p->next_stream_id};
-    TRY(lie_cache_policy_set_slot(p->policy,at,&filling,e));
+    lie_qwen_request_slot_status filling={.phase=LIE_QWEN_REQUEST_SLOT_FILLING,.stream_id=p->next_stream_id};
+    TRY(lie_qwen_request_policy_set_slot(p->policy,at,&filling,e));
     ++p->next_stream_id;p->prompt_rows[at]=prompt;p->output_limits[at]=count;p->ended_mask&=~(1u<<at);
     p->passed[at]=0;p->background[at]=0;
     p->phase=LIE_QCOL_IDLE;*slot=at;*limit=count;*accepted=1;return LIE_OK;
@@ -94,15 +94,15 @@ lie_status lie_cuda_qwen_collective_make_room(lie_cuda_qwen_collective *p,lie_er
     TRY(lie_qcol_owner(p,0,e));if(p->phase!=LIE_QCOL_IDLE || lie_qcol_request_active(p))return fail(e,LIE_INVALID,"Collective round has not retired");
     p->verify_valid=p->sample_valid=0;
     p->phase=LIE_QCOL_FAILED;const uint32_t *ended_slots;uint32_t count;
-    TRY(lie_cache_policy_make_room(p->policy,&ended_slots,&count,e));
+    TRY(lie_qwen_request_policy_make_room(p->policy,&ended_slots,&count,e));
     TRY(lie_qcol_prefix_check(p,e));
     (void)ended_slots;(void)count;p->phase=LIE_QCOL_IDLE;return LIE_OK;
 }
 lie_status lie_cuda_qwen_collective_admission_snapshot(lie_cuda_qwen_collective *p,lie_cuda_qwen_collective_admission_status *out,lie_error *e) {
     TRY(lie_qcol_owner(p,1,e));if(!out || !p->policy)return fail(e,LIE_INVALID,"Collective admission is unavailable");
     lie_cuda_qwen_collective_admission_status v={.ended_mask=p->ended_mask};
-    TRY(lie_cache_policy_snapshot(p->policy,&v.policy,e));
-    for(uint32_t i=0;i<p->options.slots;++i)TRY(lie_cache_policy_slot(p->policy,i,v.slots+i,e));
+    TRY(lie_qwen_request_policy_snapshot(p->policy,&v.policy,e));
+    for(uint32_t i=0;i<p->options.slots;++i)TRY(lie_qwen_request_policy_slot(p->policy,i,v.slots+i,e));
     memcpy(v.capacities,p->capacities,sizeof(v.capacities));memcpy(v.prompt_rows,p->prompt_rows,sizeof(v.prompt_rows));memcpy(v.output_limits,p->output_limits,sizeof(v.output_limits));
     *out=v;return LIE_OK;
 }
@@ -113,9 +113,9 @@ lie_status lie_cuda_qwen_collective_prompt_select(lie_cuda_qwen_collective *p,li
     TRY(lie_qcol_owner(p,0,e));if(p->phase!=LIE_QCOL_IDLE)return fail(e,LIE_INVALID,"Prompt selection requires an idle collective");
     lie_prompt_policy_request requests[16];uint32_t n=0,live=0;
     for(uint32_t i=0;i<p->options.slots;++i) {
-        lie_cache_slot_status s;TRY(lie_cache_policy_slot(p->policy,i,&s,e));
-        live|=s.phase==LIE_CACHE_SLOT_LIVE && !s.done;
-        if(s.phase==LIE_CACHE_SLOT_FILLING)requests[n++]=(lie_prompt_policy_request){i,p->positions[i],p->prompt_rows[i],lie_qcol_prefix_stop(p,i,p->positions[i]),p->background[i],s.stream_id,p->passed[i]};
+        lie_qwen_request_slot_status s;TRY(lie_qwen_request_policy_slot(p->policy,i,&s,e));
+        live|=s.phase==LIE_QWEN_REQUEST_SLOT_LIVE && !s.done;
+        if(s.phase==LIE_QWEN_REQUEST_SLOT_FILLING)requests[n++]=(lie_prompt_policy_request){i,p->positions[i],p->prompt_rows[i],lie_qcol_prefix_stop(p,i,p->positions[i]),p->background[i],s.stream_id,p->passed[i]};
     }
     lie_prompt_policy_options o=prompt_options(p);return lie_prompt_policy_select(&o,&p->prompt_timing,live,requests,n,out,capacity,count,e);
 }
@@ -140,8 +140,8 @@ lie_status lie_cuda_qwen_collective_decode_select(lie_cuda_qwen_collective *p,ui
     TRY(lie_qcol_owner(p,0,e));if(p->phase!=LIE_QCOL_IDLE || !count || (capacity && !out))return fail(e,LIE_INVALID,"Invalid collective decode selection");
     uint32_t slots[16],n=0;
     for(uint32_t i=0;i<p->options.slots;++i) {
-        lie_cache_slot_status s;TRY(lie_cache_policy_slot(p->policy,i,&s,e));
-        if(s.phase!=LIE_CACHE_SLOT_LIVE || s.done || s.waiting)continue;
+        lie_qwen_request_slot_status s;TRY(lie_qwen_request_policy_slot(p->policy,i,&s,e));
+        if(s.phase!=LIE_QWEN_REQUEST_SLOT_LIVE || s.done || s.waiting)continue;
         uint32_t at=n;while(at && p->joined[slots[at-1]]>p->joined[i]) {slots[at]=slots[at-1];--at;}slots[at]=i;++n;
     }
     if(n>capacity)return fail(e,LIE_RESOURCE_LIMIT,"Collective decode slot destination is too small");
@@ -150,7 +150,7 @@ lie_status lie_cuda_qwen_collective_decode_select(lie_cuda_qwen_collective *p,ui
 }
 lie_status lie_cuda_qwen_collective_prompt_background(lie_cuda_qwen_collective *p,uint32_t slot,uint32_t background,lie_error *e) {
     TRY(lie_qcol_owner(p,0,e));if(p->phase!=LIE_QCOL_IDLE || slot>=p->options.slots || background>1)return fail(e,LIE_INVALID,"Invalid collective prompt priority");
-    lie_cache_slot_status s;TRY(lie_cache_policy_slot(p->policy,slot,&s,e));if(s.phase!=LIE_CACHE_SLOT_FILLING)return fail(e,LIE_INVALID,"Prompt priority needs a filling request");
+    lie_qwen_request_slot_status s;TRY(lie_qwen_request_policy_slot(p->policy,slot,&s,e));if(s.phase!=LIE_QWEN_REQUEST_SLOT_FILLING)return fail(e,LIE_INVALID,"Prompt priority needs a filling request");
     p->background[slot]=background;return LIE_OK;
 }
 lie_status lie_cuda_qwen_collective_prompt_timed(lie_cuda_qwen_collective *p,uint64_t duration,lie_error *e) {
@@ -160,7 +160,7 @@ lie_status lie_cuda_qwen_collective_prompt_timed(lie_cuda_qwen_collective *p,uin
 }
 lie_status lie_cuda_qwen_collective_prompt_snapshot(lie_cuda_qwen_collective *p,lie_cuda_qwen_collective_prompt_status *out,lie_error *e) {
     TRY(lie_qcol_owner(p,1,e));if(!out)return fail(e,LIE_INVALID,"Missing collective prompt snapshot");
-    uint32_t live=0;for(uint32_t i=0;i<p->options.slots;++i) {lie_cache_slot_status s;TRY(lie_cache_policy_slot(p->policy,i,&s,e));live|=s.phase==LIE_CACHE_SLOT_LIVE && !s.done;}
+    uint32_t live=0;for(uint32_t i=0;i<p->options.slots;++i) {lie_qwen_request_slot_status s;TRY(lie_qwen_request_policy_slot(p->policy,i,&s,e));live|=s.phase==LIE_QWEN_REQUEST_SLOT_LIVE && !s.done;}
     lie_cuda_qwen_collective_prompt_status v={.timing=p->prompt_timing,.decode_share=p->decode_share,.timed_round=p->timed_round};
     lie_prompt_policy_options o=prompt_options(p);TRY(lie_prompt_policy_limit(&o,&p->prompt_timing,live,&v.row_limit,e));
     memcpy(v.passed,p->passed,sizeof(v.passed));memcpy(v.background,p->background,sizeof(v.background));*out=v;return LIE_OK;

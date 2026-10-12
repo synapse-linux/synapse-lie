@@ -4,6 +4,16 @@
 
 ## DGX Spark Antirez Qwen3.8 path — October 12, 2026
 
+The TensorFold request/KV memory policy is now restored as a separate C17
+`lie_qwen_request_policy` contract, distinct from LIE's text-prefix/protocol
+`lie_cache_policy`. Spark collective admission, slot accounting, growth,
+termination and output-limit bindings now use the request-policy ABI. The
+ported policy owner test passes with strict C17 warnings. The collective build
+still cannot be accepted: its older grammar adapter expects `lie_grammar` /
+`lie_grammar_window` / compiler APIs absent from the current grammar contracts;
+that adapter must be ported before the full collective can compile. No GPU
+build or run was started.
+
 PLE next-piece futures are now bound to the original BF16 GGUF table and the
 Q2 runtime/bench (runtime ABI6). The existing Spark depth-two read-ahead and
 shared gather controller retain four physical output/scratch slots, exact

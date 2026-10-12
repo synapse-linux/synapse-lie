@@ -3,7 +3,7 @@
 #define LIE_CUDA_QWEN_COLLECTIVE_H
 #include "lie/cuda_qwen_slots.h"
 #include "lie/qwen_ple_pipeline.h"
-#include "lie/cache_policy.h"
+#include "lie/qwen_request_policy.h"
 #include "lie/memory_live.h"
 #include "lie/prompt_policy.h"
 #include "lie/draft.h"
@@ -67,8 +67,8 @@ lie_status lie_cuda_qwen_collective_replay_snapshot(lie_cuda_qwen_collective *,l
 /* Additive request/resource snapshot; existing structure layouts are unchanged.
  * ABI2 requires request admission before windows; ABI1 options safely refuse. */
 typedef struct {
-    lie_cache_policy_status policy;
-    lie_cache_slot_status slots[16];
+    lie_qwen_request_policy_status policy;
+    lie_qwen_request_slot_status slots[16];
     uint32_t capacities[16],prompt_rows[16],output_limits[16],ended_mask;
 } lie_cuda_qwen_collective_admission_status;
 typedef struct {

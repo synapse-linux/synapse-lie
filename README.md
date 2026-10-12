@@ -193,7 +193,10 @@ Five preceding numerical GPU fixtures pass; the expanded HC upmix fixture
 also passes18 exact Q8/F16 cases, including M2048 and exceptional source values.
 The Q2 runtime also exposes an optional nonblocking single-request sampling
 adapter over the shared GPU sampler; complete request penalties, grammar,
-logprob and MultiDecoder cohort sampling remain open.
+logprob and MultiDecoder cohort sampling remain open. TensorFold's request/KV
+memory policy is restored as a separate C17 API, distinct from text-prefix
+cache policy, with its owner test passing. Full collective compilation still
+requires porting the legacy grammar adapter to the current grammar contracts.
 The current model trace confirms Tensor Core paths, cross-CTA split-K,
 within-layer write/norm, GDN, QSA, PLE and52 successful decode graph replays.
 Runtime ABI7 also supports up to16 independent request States while sharing

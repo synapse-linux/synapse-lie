@@ -80,7 +80,7 @@ lie_status lie_cuda_qwen_collective_initial_draft_prepare(lie_cuda_qwen_collecti
         p->sizes.device_bytes+=mz.device_bytes;p->sizes.pinned_bytes+=mz.pinned_bytes;p->sizes.metadata_bytes+=mz.metadata_bytes;
     }
     /* Startup room includes both distinct original sampling paths. */
-    TRY(lie_cache_policy_close(&p->policy,e));TRY(lie_qcol_policy_create(p,e));
+    TRY(lie_qwen_request_policy_close(&p->policy,e));TRY(lie_qcol_policy_create(p,e));
     p->phase=LIE_QCOL_IDLE;return LIE_OK;
 }
 static lie_status start(lie_cuda_qwen_collective *p,lie_error *e) {
@@ -108,8 +108,8 @@ lie_status lie_cuda_qwen_collective_initial_draft_begin(lie_cuda_qwen_collective
         return fail(e,LIE_INVALID,"Initial draft must follow the current serial prompt sample");
     const lie_qcol_segment *ending=NULL;
     for(uint32_t i=0;i<p->batch[1].count;++i)if(p->batch[1].segments[i].slot==slot && p->batch[1].segments[i].logits)ending=p->batch[1].segments+i;
-    lie_cache_slot_status admitted;TRY(lie_cache_policy_slot(p->policy,slot,&admitted,e));
-    if(!ending || admitted.phase!=LIE_CACHE_SLOT_LIVE || admitted.waiting || admitted.done || p->positions[slot]!=p->prompt_rows[slot])
+    lie_qwen_request_slot_status admitted;TRY(lie_qwen_request_policy_slot(p->policy,slot,&admitted,e));
+    if(!ending || admitted.phase!=LIE_QWEN_REQUEST_SLOT_LIVE || admitted.waiting || admitted.done || p->positions[slot]!=p->prompt_rows[slot])
         return fail(e,LIE_INVALID,"Initial drafting has no current live prompt ending");
     int32_t token=first;
     lie_draft_chain_stream s={slot,1,count,0,p->capacities[slot],p->mtp_positions[slot],p->mtp_drafted[slot],p->positions[slot],&token,0,NULL};
@@ -128,8 +128,8 @@ lie_status lie_cuda_qwen_collective_draft_begin(lie_cuda_qwen_collective *p,cons
         if(r->slot>=p->options.slots || (seen&(1u<<r->slot)) || r->remaining_outputs>p->output_limits[r->slot])
             return fail(e,LIE_INVALID,"Invalid or repeated draft request");
         seen|=1u<<r->slot;
-        lie_cache_slot_status admitted;TRY(lie_cache_policy_slot(p->policy,r->slot,&admitted,e));
-        if(admitted.phase!=LIE_CACHE_SLOT_LIVE || admitted.waiting || admitted.done || !p->pending_kept[r->slot])
+        lie_qwen_request_slot_status admitted;TRY(lie_qwen_request_policy_slot(p->policy,r->slot,&admitted,e));
+        if(admitted.phase!=LIE_QWEN_REQUEST_SLOT_LIVE || admitted.waiting || admitted.done || !p->pending_kept[r->slot])
             return fail(e,LIE_INVALID,"Draft request has no live kept rows");
         for(uint32_t j=0;j<p->batch[0].count;++j)if(p->batch[0].segments[j].slot==r->slot)segment=p->batch[0].segments+j;
         if(!segment || p->pending_kept[r->slot]>segment->rows)return fail(e,LIE_INVALID,"Kept draft rows do not belong to the retired window");

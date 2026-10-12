@@ -61,14 +61,14 @@ lie_status lie_cuda_qwen_requests_grammar_bind(lie_cuda_qwen_collective *p,uint3
     TRY(lie_qcol_owner(p,0,e));
     if(slot>=p->options.slots || p->phase!=LIE_QCOL_IDLE || lie_qcol_request_active(p) || p->warm_active || p->grammar_pending)
         return fail(e,LIE_INVALID,"Original grammar binding requires exclusive request admission");
-    lie_cache_slot_status request;TRY(lie_cache_policy_slot(p->policy,slot,&request,e));
+    lie_qwen_request_slot_status request;TRY(lie_qwen_request_policy_slot(p->policy,slot,&request,e));
     if(!g) {
         if(stream)return fail(e,LIE_INVALID,"Unbound grammar cannot retain a Stream");
-        if(request.phase==LIE_CACHE_SLOT_LIVE && !request.done)return fail(e,LIE_INVALID,"A live original grammar remains bound through request completion");
+        if(request.phase==LIE_QWEN_REQUEST_SLOT_LIVE && !request.done)return fail(e,LIE_INVALID,"A live original grammar remains bound through request completion");
         return lie_qcol_grammar_unbind(p,slot,e);
     }
-    if(request.phase!=LIE_CACHE_SLOT_RESERVED &&
-       !(request.phase==LIE_CACHE_SLOT_FILLING && p->positions[slot]==p->cached[slot]))
+    if(request.phase!=LIE_QWEN_REQUEST_SLOT_RESERVED &&
+       !(request.phase==LIE_QWEN_REQUEST_SLOT_FILLING && p->positions[slot]==p->cached[slot]))
         return fail(e,LIE_INVALID,"Original grammar binding requires an admitted unused request");
     if(p->probabilities[slot])return fail(e,LIE_INVALID,"Original structured output cannot be combined with logprobs");
     if(p->grammars[slot] || p->grammar_masks[slot])return fail(e,LIE_INVALID,"Original grammar binding requires explicit unbind before replacement");
@@ -177,9 +177,9 @@ lie_status lie_cuda_qwen_requests_window_prepare(lie_cuda_qwen_collective *p,uin
        !output(p,out,sizeof(*out),_Alignof(lie_cuda_qwen_collective_window)) || !output(p,failed,4,4) || overlap(out,sizeof(*out),failed,4))
         return fail(e,LIE_INVALID,"Original request window requires idle pre-forward preparation");
     TRY(lie_qcol_grammar_validate_request(p,slot,stream,0,e));
-    lie_cache_slot_status request;TRY(lie_cache_policy_slot(p->policy,slot,&request,e));
+    lie_qwen_request_slot_status request;TRY(lie_qwen_request_policy_slot(p->policy,slot,&request,e));
     lie_stream_status ss;TRY(lie_stream_snapshot(stream,&ss,e));
-    if(request.phase!=LIE_CACHE_SLOT_LIVE || request.done || request.waiting || ss.done || !ss.started || !ss.outputs ||
+    if(request.phase!=LIE_QWEN_REQUEST_SLOT_LIVE || request.done || request.waiting || ss.done || !ss.started || !ss.outputs ||
        ss.vocabulary!=p->c->vocab || ss.depth!=p->options.depth || ss.prompt_rows!=p->prompt_rows[slot])
         return fail(e,LIE_INVALID,"Original decode window differs from its live request");
     uint32_t bit=1u<<slot;
@@ -192,7 +192,7 @@ lie_status lie_cuda_qwen_requests_window_prepare(lie_cuda_qwen_collective *p,uin
             lie_status r=lie_qcol_replay_drop(p,slot,e);
             if(r==LIE_OK)r=lie_pending_rows_remove(p->view.gdn.core,slot+1,1,e);
             if(r==LIE_OK)r=lie_pending_rows_add(p->view.gdn.core,slot+1,e);
-            if(r==LIE_OK){p->pending_kept[slot]=0;request.done=1;r=lie_cache_policy_set_slot(p->policy,slot,&request,e);}
+            if(r==LIE_OK){p->pending_kept[slot]=0;request.done=1;r=lie_qwen_request_policy_set_slot(p->policy,slot,&request,e);}
             if(r!=LIE_OK){p->phase=LIE_QCOL_FAILED;return r;}
             *out=(lie_cuda_qwen_collective_window){0};*failed=1;return LIE_OK;
         }

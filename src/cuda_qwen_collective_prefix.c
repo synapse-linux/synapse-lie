@@ -44,7 +44,7 @@ static lie_status garbage(lie_cuda_qwen_collective *p,lie_error *e) {
 static void unref(lie_qcol_snapshot *s) {if(s && s->refs)--s->refs;}
 static lie_status refs(lie_cuda_qwen_collective *p,lie_error *e) {
     uint32_t slots[LIE_QCOL_KEPT];for(uint32_t i=0;i<p->prefix_count;++i)slots[i]=p->prefixes[i].slot;
-    return lie_cache_policy_set_kept(p->policy,slots,p->prefix_count,e);
+    return lie_qwen_request_policy_set_kept(p->policy,slots,p->prefix_count,e);
 }
 lie_status lie_qcol_prefix_forget(lie_cuda_qwen_collective *p,uint32_t slot,lie_error *e) {
     lie_qcol_prefix_drop(p,slot);TRY(lie_qcol_prefix_check(p,e));return refs(p,e);
@@ -157,8 +157,8 @@ lie_status lie_qcol_checkpoints_boundary(lie_cuda_qwen_collective *p,lie_error *
     p->checkpoint_boundaries=1;return LIE_OK;
 }
 static lie_status busy(lie_cuda_qwen_collective *p,uint32_t slot,uint32_t *out,lie_error *e) {
-    lie_cache_slot_status status;TRY(lie_cache_policy_slot(p->policy,slot,&status,e));
-    *out=status.phase==LIE_CACHE_SLOT_LIVE || status.phase==LIE_CACHE_SLOT_FILLING;return LIE_OK;
+    lie_qwen_request_slot_status status;TRY(lie_qwen_request_policy_slot(p->policy,slot,&status,e));
+    *out=status.phase==LIE_QWEN_REQUEST_SLOT_LIVE || status.phase==LIE_QWEN_REQUEST_SLOT_FILLING;return LIE_OK;
 }
 static uint32_t has_slot(const lie_cuda_qwen_collective *p,uint32_t slot) {
     for(uint32_t i=0;i<p->prefix_count;++i)if(p->prefixes[i].slot==slot)return 1;
@@ -180,8 +180,8 @@ static lie_status remember(lie_cuda_qwen_collective *p,lie_qcol_snapshot *s,uint
     for(uint32_t i=0;i<gn;++i) {
         uint32_t at=gone[i],is_busy;TRY(busy(p,at,&is_busy,e));
         if(at!=slot && !is_busy && !has_slot(p,at)) {
-            lie_cache_slot_status status;TRY(lie_cache_policy_slot(p->policy,at,&status,e));
-            status.phase=LIE_CACHE_SLOT_FREE;TRY(lie_cache_policy_set_slot(p->policy,at,&status,e));
+            lie_qwen_request_slot_status status;TRY(lie_qwen_request_policy_slot(p->policy,at,&status,e));
+            status.phase=LIE_QWEN_REQUEST_SLOT_FREE;TRY(lie_qwen_request_policy_set_slot(p->policy,at,&status,e));
         }
     }
     return LIE_OK;
@@ -239,16 +239,16 @@ static uint32_t longer(const lie_cuda_qwen_collective *p,uint32_t at) {
 static lie_status fork_failed(lie_cuda_qwen_collective *p,uint32_t spare,
     lie_qcol_snapshot *snap,lie_status cause,lie_error *e) {
     lie_error original=e?*e:(lie_error){0};
-    lie_cache_slot_status free_slot={.phase=LIE_CACHE_SLOT_FREE};
-    lie_status cleanup=lie_cache_policy_set_slot(p->policy,spare,&free_slot,e);
-    if(cleanup==LIE_OK)cleanup=lie_cache_policy_shrink(p->policy,spare,1,e);
+    lie_qwen_request_slot_status free_slot={.phase=LIE_QWEN_REQUEST_SLOT_FREE};
+    lie_status cleanup=lie_qwen_request_policy_set_slot(p->policy,spare,&free_slot,e);
+    if(cleanup==LIE_OK)cleanup=lie_qwen_request_policy_shrink(p->policy,spare,1,e);
     unref(snap);
     if(cleanup!=LIE_OK)return cleanup;
     if(e)*e=original;
     return cause;
 }
 static lie_status slot_for(lie_cuda_qwen_collective *p,const lie_cuda_qwen_text_request *request,uint32_t *out,lie_qcol_snapshot **resume,lie_error *e) {
-    uint32_t b=UINT32_MAX;lie_cache_policy_status policy;TRY(lie_cache_policy_snapshot(p->policy,&policy,e));
+    uint32_t b=UINT32_MAX;lie_qwen_request_policy_status policy;TRY(lie_qwen_request_policy_snapshot(p->policy,&policy,e));
     if(request->draft)TRY(best(p,request->prompt,request->prompt_rows,0,&b,e));
     if(b!=UINT32_MAX) {
         uint32_t is_busy;TRY(busy(p,p->prefixes[b].slot,&is_busy,e));
@@ -257,22 +257,22 @@ static lie_status slot_for(lie_cuda_qwen_collective *p,const lie_cuda_qwen_text_
                 /* Retain the selected entry before grow: eviction compacts
                  * kept entries, and the snapshot/IDs stay protected. */
                 uint32_t source=p->prefixes[b].slot,spare;lie_qcol_snapshot *snap=p->prefixes[b].snapshot;++snap->refs;
-                lie_status r=lie_cache_policy_acquire(p->policy,&spare,e);
+                lie_status r=lie_qwen_request_policy_acquire(p->policy,&spare,e);
                 if(r!=LIE_OK){unref(snap);return r;}
                 uint32_t fits;
-                r=lie_cache_policy_grow(p->policy,spare,(uint64_t)request->prompt_rows+p->options.depth+2u,0,source,&fits,e);
+                r=lie_qwen_request_policy_grow(p->policy,spare,(uint64_t)request->prompt_rows+p->options.depth+2u,0,source,&fits,e);
                 if(r!=LIE_OK)return fork_failed(p,spare,snap,r,e);
                 r=lie_qcol_prefix_check(p,e);if(r!=LIE_OK)return fork_failed(p,spare,snap,r,e);
                 if(fits){r=copy_prefix(p,spare,source,snap,e);
                     if(r!=LIE_OK)return fork_failed(p,spare,snap,r,e);
                     *out=spare;*resume=snap;return LIE_OK;}
-                lie_cache_slot_status free_slot={.phase=LIE_CACHE_SLOT_FREE};
-                r=lie_cache_policy_set_slot(p->policy,spare,&free_slot,e);unref(snap);
+                lie_qwen_request_slot_status free_slot={.phase=LIE_QWEN_REQUEST_SLOT_FREE};
+                r=lie_qwen_request_policy_set_slot(p->policy,spare,&free_slot,e);unref(snap);
                 if(r!=LIE_OK)return r;
             }
             /* prefixes.slot_for recomputes an idle best even when no spare
              * exists. Reusing the busy best would consume a live State. */
-            TRY(best(p,request->prompt,request->prompt_rows,1,&b,e));TRY(lie_cache_policy_snapshot(p->policy,&policy,e));
+            TRY(best(p,request->prompt,request->prompt_rows,1,&b,e));TRY(lie_qwen_request_policy_snapshot(p->policy,&policy,e));
             if(b!=UINT32_MAX && policy.free_slots && longer(p,b))b=UINT32_MAX;
         }
     }
@@ -284,15 +284,15 @@ static lie_status slot_for(lie_cuda_qwen_collective *p,const lie_cuda_qwen_text_
         }
         TRY(refs(p,e));*out=selected.slot;*resume=selected.snapshot;return LIE_OK;
     }
-    TRY(lie_cache_policy_snapshot(p->policy,&policy,e));
+    TRY(lie_qwen_request_policy_snapshot(p->policy,&policy,e));
     if(!policy.free_slots) {
         uint32_t idle=UINT32_MAX;
         for(uint32_t i=0;i<p->prefix_count;++i){uint32_t is_busy;TRY(busy(p,p->prefixes[i].slot,&is_busy,e));if(!is_busy){idle=p->prefixes[i].slot;break;}}
         if(idle==UINT32_MAX)return fail(e,LIE_RESOURCE_LIMIT,"No free original prefix State");
         lie_qcol_prefix_drop(p,idle);TRY(lie_qcol_prefix_check(p,e));TRY(refs(p,e));
-        lie_cache_slot_status free_slot={.phase=LIE_CACHE_SLOT_FREE};TRY(lie_cache_policy_set_slot(p->policy,idle,&free_slot,e));
+        lie_qwen_request_slot_status free_slot={.phase=LIE_QWEN_REQUEST_SLOT_FREE};TRY(lie_qwen_request_policy_set_slot(p->policy,idle,&free_slot,e));
     }
-    *resume=NULL;return lie_cache_policy_acquire(p->policy,out,e);
+    *resume=NULL;return lie_qwen_request_policy_acquire(p->policy,out,e);
 }
 static int compare_points(const void *a,const void *b) {uint32_t x=*(const uint32_t *)a,y=*(const uint32_t *)b;return (x>y)-(x<y);}
 static int aliases(const void *a,size_t n,const void *b,size_t m) {uintptr_t x=(uintptr_t)a,y=(uintptr_t)b;return x<=y?y-x<n:x-y<m;}
@@ -309,13 +309,13 @@ lie_status lie_cuda_qwen_collective_admit_text(lie_cuda_qwen_collective *p,const
             return fail(e,LIE_INVALID,"Text admission outputs overlap owned or borrowed metadata");
         for(uint32_t j=0;j<i;++j)if(aliases(outputs[i],4,outputs[j],4))return fail(e,LIE_INVALID,"Text admission outputs alias");
     }
-    uint32_t count;TRY(lie_cache_policy_output_limit(p->options.capacity,request->prompt_rows,p->options.depth,request->requested_outputs,&count,e));
+    uint32_t count;TRY(lie_qwen_request_policy_output_limit(p->options.capacity,request->prompt_rows,p->options.depth,request->requested_outputs,&count,e));
     for(uint32_t i=0;i<request->prompt_rows;++i)if(request->prompt[i]<0 || (uint32_t)request->prompt[i]>=p->c->vocab)return fail(e,LIE_INVALID,"Text request token is outside vocabulary");
     if(p->next_stream_id==UINT64_MAX)return fail(e,LIE_RESOURCE_LIMIT,"Original request ID exhausted");
     uint32_t live_count=0;
-    for(uint32_t i=0;i<p->options.slots;++i){lie_cache_slot_status s;TRY(lie_cache_policy_slot(p->policy,i,&s,e));
-        live_count+=s.phase==LIE_CACHE_SLOT_LIVE || s.phase==LIE_CACHE_SLOT_FILLING;
-        if(s.phase==LIE_CACHE_SLOT_LIVE && s.waiting){*accepted=0;return LIE_OK;}}
+    for(uint32_t i=0;i<p->options.slots;++i){lie_qwen_request_slot_status s;TRY(lie_qwen_request_policy_slot(p->policy,i,&s,e));
+        live_count+=s.phase==LIE_QWEN_REQUEST_SLOT_LIVE || s.phase==LIE_QWEN_REQUEST_SLOT_FILLING;
+        if(s.phase==LIE_QWEN_REQUEST_SLOT_LIVE && s.waiting){*accepted=0;return LIE_OK;}}
     if(live_count==p->options.slots){*accepted=0;return LIE_OK;}
     uint64_t metadata=((uint64_t)request->prompt_rows+request->point_count)*4;
     if(metadata>p->options.metadata_budget_bytes-p->sizes.metadata_bytes || metadata>SIZE_MAX)
@@ -329,11 +329,11 @@ lie_status lie_cuda_qwen_collective_admit_text(lie_cuda_qwen_collective *p,const
     lie_status r=slot_for(p,request,&slot,&resume,e);
     if(r!=LIE_OK){p->sizes.metadata_bytes-=metadata;free(prompt);free(points);return r;}
     p->resume_snapshot=resume;uint32_t fits;
-    r=lie_cache_policy_grow(p->policy,slot,(uint64_t)request->prompt_rows+p->options.depth+2u,!live_count,UINT32_MAX,&fits,e);
+    r=lie_qwen_request_policy_grow(p->policy,slot,(uint64_t)request->prompt_rows+p->options.depth+2u,!live_count,UINT32_MAX,&fits,e);
     if(r!=LIE_OK){p->sizes.metadata_bytes-=metadata;free(prompt);free(points);return r;}
     r=lie_qcol_prefix_check(p,e);if(r!=LIE_OK){p->sizes.metadata_bytes-=metadata;free(prompt);free(points);return r;}
     if(!fits) {
-        if(!resume){lie_cache_slot_status free_slot={.phase=LIE_CACHE_SLOT_FREE};r=lie_cache_policy_set_slot(p->policy,slot,&free_slot,e);}
+        if(!resume){lie_qwen_request_slot_status free_slot={.phase=LIE_QWEN_REQUEST_SLOT_FREE};r=lie_qwen_request_policy_set_slot(p->policy,slot,&free_slot,e);}
         else {r=remember(p,resume,slot,prompt,e);unref(resume);p->resume_snapshot=NULL;}
         p->sizes.metadata_bytes-=metadata;free(prompt);free(points);if(r!=LIE_OK)return r;p->phase=LIE_QCOL_IDLE;*accepted=0;return LIE_OK;
     }
@@ -346,7 +346,7 @@ lie_status lie_cuda_qwen_collective_admit_text(lie_cuda_qwen_collective *p,const
     p->source_stops[slot]=points;p->stop_counts[slot]=n;p->stop_allocated[slot]=request->point_count;
     if(resume)r=restore(p,slot,resume,e);else r=lie_qcol_state_reset(p,slot,e);
     if(r!=LIE_OK)return r;
-    lie_cache_slot_status filling={.phase=LIE_CACHE_SLOT_FILLING,.stream_id=p->next_stream_id};TRY(lie_cache_policy_set_slot(p->policy,slot,&filling,e));
+    lie_qwen_request_slot_status filling={.phase=LIE_QWEN_REQUEST_SLOT_FILLING,.stream_id=p->next_stream_id};TRY(lie_qwen_request_policy_set_slot(p->policy,slot,&filling,e));
     ++p->next_stream_id;p->prompt_rows[slot]=request->prompt_rows;p->output_limits[slot]=count;p->cached[slot]=begin;
     p->passed[slot]=0;p->background[slot]=0;p->ended_mask&=~(1u<<slot);
     if(resume) {

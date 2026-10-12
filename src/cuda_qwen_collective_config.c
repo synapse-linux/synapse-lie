@@ -39,8 +39,8 @@ lie_status lie_cuda_qwen_collective_sampling_configure(lie_cuda_qwen_collective 
     lie_draft_sampling copied[LIE_QCOL_SLOTS];memcpy(copied,sampling,(size_t)n*sizeof(*copied));
     uint32_t changed=0;
     for(uint32_t i=0;i<n;++i)if(!equal(copied[i],p->main_sampling[i]) || (p->draft_packet && !equal(copied[i],p->draft_sampling[i]))) {
-        lie_cache_slot_status s;TRY(lie_cache_policy_slot(p->policy,i,&s,e));
-        if(s.phase==LIE_CACHE_SLOT_FILLING || s.phase==LIE_CACHE_SLOT_LIVE)
+        lie_qwen_request_slot_status s;TRY(lie_qwen_request_policy_slot(p->policy,i,&s,e));
+        if(s.phase==LIE_QWEN_REQUEST_SLOT_FILLING || s.phase==LIE_QWEN_REQUEST_SLOT_LIVE)
             return fail(e,LIE_INVALID,"Cannot change an active Stream sampling profile");
         changed=1;
     }

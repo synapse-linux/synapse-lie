@@ -9,7 +9,7 @@ static lie_status fail(lie_error *e,const char *m) {if(e)snprintf(e->message,siz
 static uint32_t maximum(const lie_cuda_qwen_collective *p) {return p->sizes.slots.buffers.roles[LIE_QWB_DECODE].options.rows+p->options.slots;}
 static int overlap(const void *a,size_t n,const void *b,size_t m) {uintptr_t x=(uintptr_t)a,y=(uintptr_t)b;return n && m && (x<=y?y-x<n:x-y<m);}
 lie_status lie_cuda_qwen_collective_sample_prepare(lie_cuda_qwen_collective *p,const lie_draft_sampling *sampling,uint32_t n,lie_error *e) {
-    TRY(lie_qcol_owner(p,0,e));lie_cache_policy_status policy;TRY(lie_cache_policy_snapshot(p->policy,&policy,e));
+    TRY(lie_qcol_owner(p,0,e));lie_qwen_request_policy_status policy;TRY(lie_qwen_request_policy_snapshot(p->policy,&policy,e));
     if(p->phase!=LIE_QCOL_IDLE || p->sampler || p->rounds || p->next_stream_id || policy.free_slots!=p->options.slots || !sampling || n!=p->options.slots)
         return fail(e,"Main sampling requires original startup with no admitted request");
     uint64_t metadata=(uint64_t)maximum(p)*(12+sizeof(lie_cuda_qwen_collective_sample));
@@ -25,7 +25,7 @@ lie_status lie_cuda_qwen_collective_sample_prepare(lie_cuda_qwen_collective *p,c
     memcpy(p->main_sampling,sampling,(size_t)n*sizeof(*sampling));
     /* Original room is captured after shared startup allocations. No request
      * or gate-held State exists yet; this does not reset a live policy. */
-    TRY(lie_cache_policy_close(&p->policy,e));TRY(lie_qcol_policy_create(p,e));p->phase=LIE_QCOL_IDLE;return LIE_OK;
+    TRY(lie_qwen_request_policy_close(&p->policy,e));TRY(lie_qcol_policy_create(p,e));p->phase=LIE_QCOL_IDLE;return LIE_OK;
 }
 lie_status lie_cuda_qwen_collective_sample_resources(lie_cuda_qwen_collective *p,lie_cuda_sampling_streams_sizes *out,lie_error *e) {
     TRY(lie_qcol_owner(p,0,e));if(!p->sampler)return fail(e,"Original collective sampling is not prepared");

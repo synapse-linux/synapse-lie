@@ -70,7 +70,7 @@ struct lie_cuda_qwen_collective {
     lie_kernel_setup *kernel_setup;
     lie_io *io;lie_qwen_ple_pipeline *pipeline;
     lie_cuda_qwen_slots *slots;lie_cuda_qwen_slots_view view;
-    lie_cache_policy *policy;lie_memory_live_options live_options;
+    lie_qwen_request_policy *policy;lie_memory_live_options live_options;
     lie_qcol_snapshot *snapshots,*checkpoints[LIE_QCOL_SLOTS],*resume_snapshot;
     lie_qcol_prefix prefixes[LIE_QCOL_KEPT];uint32_t prefix_count;
     int32_t *source_prompts[LIE_QCOL_SLOTS];

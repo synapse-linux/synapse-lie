@@ -28,9 +28,9 @@ lie_status lie_cuda_qwen_requests_probabilities_bind(lie_cuda_qwen_collective *p
     TRY(lie_qcol_owner(p,0,e));
     if(slot>=p->options.slots || p->phase!=LIE_QCOL_IDLE || lie_qcol_request_active(p) || p->warm_active || p->active_capture)
         return fail(e,LIE_INVALID,"Original probability binding requires exclusive request admission");
-    lie_cache_slot_status state;TRY(lie_cache_policy_slot(p->policy,slot,&state,e));
-    if(state.phase!=LIE_CACHE_SLOT_FREE && state.phase!=LIE_CACHE_SLOT_RESERVED &&
-       !(state.phase==LIE_CACHE_SLOT_FILLING && p->positions[slot]==p->cached[slot]))
+    lie_qwen_request_slot_status state;TRY(lie_qwen_request_policy_slot(p->policy,slot,&state,e));
+    if(state.phase!=LIE_QWEN_REQUEST_SLOT_FREE && state.phase!=LIE_QWEN_REQUEST_SLOT_RESERVED &&
+       !(state.phase==LIE_QWEN_REQUEST_SLOT_FILLING && p->positions[slot]==p->cached[slot]))
         return fail(e,LIE_INVALID,"Original probability binding requires an unused physical slot");
     if(!collector){if(bundle)return fail(e,LIE_INVALID,"Unbound probabilities cannot retain a kernel bundle");return lie_qcol_logprob_unbind(p,slot,e);}
     if(p->grammars[slot])return fail(e,LIE_INVALID,"Original logprobs cannot be combined with structured output");

@@ -57,7 +57,7 @@ lie_status lie_cuda_qwen_warm_begin(lie_cuda_qwen_collective *p,const lie_cuda_q
     if(!o || o->abi_version!=1 || o->struct_bytes!=sizeof(*o) || o->stop_eos>1 || !isfinite(o->confidence) || o->confidence<0 || o->confidence>1 ||
        p->phase!=LIE_QCOL_IDLE || p->warm || p->warm_active || p->rounds || p->next_stream_id || !p->sampler || lie_qcol_request_active(p))
         return fail(e,LIE_INVALID,"Original warmup requires exclusive prepared startup");
-    lie_cache_policy_status policy;TRY(lie_cache_policy_snapshot(p->policy,&policy,e));
+    lie_qwen_request_policy_status policy;TRY(lie_qwen_request_policy_snapshot(p->policy,&policy,e));
     if(policy.free_slots!=p->options.slots || policy.kept_entries || p->prefix_count)
         return fail(e,LIE_INVALID,"Original warmup requires every State free with no remembered prefix");
     if(p->options.depth && p->sizes.slots.state.has_mtp && (!p->draft_packet || !p->initial_packet || (p->draft_map && !p->initial_sample)))
@@ -69,7 +69,7 @@ lie_status lie_cuda_qwen_warm_begin(lie_cuda_qwen_collective *p,const lie_cuda_q
      * Keep the final row: it creates the partial pass and interior kept cut. */
     uint64_t original=(uint64_t)p->options.prefill_rows+18+1,room=(uint64_t)p->options.capacity-p->options.depth-2;
     uint32_t n=(uint32_t)(original<room?original:room),limit;
-    TRY(lie_cache_policy_output_limit(p->options.capacity,n,p->options.depth,2,&limit,e));
+    TRY(lie_qwen_request_policy_output_limit(p->options.capacity,n,p->options.depth,2,&limit,e));
     lie_stream_options stream={1,sizeof(stream),n,limit,p->options.depth,p->c->vocab,1,o->stop_eos,NULL,NULL,NULL,SIZE_MAX};
     size_t stream_bytes,base_bytes;TRY(lie_stream_plan(&stream,&base_bytes,e));
     if(p->copy_enabled)TRY(lie_stream_copy_plan(&stream,8,&stream_bytes,e));else stream_bytes=base_bytes;
