@@ -11177,3 +11177,14 @@ core/cycle boundary to verify admitted IDs/rows, begin ordering and abort
 handling; it does not execute the device table uploads or GDN kernels. Runtime
 cohort admission/gather, joined QSA table construction, forward submission,
 completion and per-State acceptance remain unimplemented.
+
+Multi-slot runtime creation now plans and constructs the shared pending-row/GDN
+cycle owner, registers stable IDs for all admitted State slots, allocates its
+device arena on LIE's existing CUDA memory queue, and retires the cycle, core
+and arena in dependency order during checked close. The cycle's device and
+pinned allocations are charged against the workspace and host-scratch budgets;
+its full metadata plan is included in runtime metadata admission. This owner is
+idle infrastructure today: `begin_slot_window` still selects one State, and
+the runtime does not yet call `lie_cuda_qwen4exp_gdn_cohort_begin` or enqueue a
+joined forward. The modified runtime passes strict C17 syntax checking against
+a minimal CUDA API declaration stub; a native CUDA build remains required.

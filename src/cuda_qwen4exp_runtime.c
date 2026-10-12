@@ -32,6 +32,9 @@ struct lie_cuda_qwen4exp_runtime {
     lie_cuda_qwen_state *state;
     lie_cuda_qwen_state **states;
     uint32_t state_count,state_slots,active_slot;
+    lie_pending_rows *cohort_gdn_core;
+    lie_cuda_gdn_cycle *cohort_gdn_cycle;
+    lie_cuda_span cohort_gdn_arena;
     lie_cuda_qwen4exp_graph_storage *storage;
     lie_cuda_qwen4exp_workspace *workspace;
     lie_cuda_qwen4exp_decoder_layer layers[LIE_QWEN4EXP_Q2_LAYERS];
@@ -350,6 +353,23 @@ lie_status lie_cuda_qwen4exp_runtime_create(
     lie_status s=storage_sizes(config,o,&id_count,&id_bytes,e);if(s!=LIE_OK)return s;
     uint32_t state_slots=o->state_slots?o->state_slots:1u;
     uint64_t state_pointer_bytes=(uint64_t)state_slots*sizeof(lie_cuda_qwen_state *);
+    lie_pending_rows_options cohort_options={0};
+    lie_cuda_gdn_cycle_sizes cohort_sizes={0};size_t cohort_core_bytes=0;
+    if(state_slots>1u) {
+        if(config->recurrent_layers!=LIE_CUDA_QWEN4EXP_GDN_COHORT_MAX_LAYERS)
+            return fail(e,LIE_UNSUPPORTED,"Qwen4Exp shared GDN owner requires the 36-layer recurrent profile");
+        cohort_options=(lie_pending_rows_options){
+            .max_streams=state_slots,.max_rows=o->max_rows,
+            .layers=config->recurrent_layers,
+            .memory_budget_bytes=o->metadata_budget_bytes};
+        s=lie_pending_rows_plan(&cohort_options,&cohort_core_bytes,e);
+        if(s!=LIE_OK)return s;
+        s=lie_cuda_gdn_cycle_plan(&cohort_options,16u,48u,&cohort_sizes,e);
+        if(s!=LIE_OK)return s;
+        if(cohort_sizes.device_bytes>=o->workspace_device_budget_bytes||
+           cohort_sizes.pinned_bytes>=o->host_scratch_budget_bytes)
+            return fail(e,LIE_RESOURCE_LIMIT,"Shared GDN cohort owner exceeds runtime device or pinned scratch budget");
+    }
     if(!mul_u64(id_count,config->ple_dimension,&ple_host_bytes)||
        !mul_u64(ple_host_bytes,sizeof(uint16_t),&ple_host_bytes))
         return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp runtime PLE host extent overflows");
@@ -369,8 +389,9 @@ lie_status lie_cuda_qwen4exp_runtime_create(
     uint64_t sample_host_bytes=(!o->output_f32&&config->vocabulary>1u)?
         sizeof(int64_t):0u;
     lie_qwen4exp_ple_pipeline_sizes pipeline_sizes={0};
+    const uint64_t cohort_host_bytes=cohort_sizes.pinned_bytes;
     lie_qwen4exp_ple_pipeline_options pipeline_options={.max_count=(uint32_t)id_count,
-        .workers=o->ple_workers,.host_budget_bytes=o->host_scratch_budget_bytes};
+        .workers=o->ple_workers,.host_budget_bytes=o->host_scratch_budget_bytes-cohort_host_bytes};
     uint64_t ple_owned=ple_scratch,extra_pinned=0;
     if(o->ple_read_ahead) {
         s=lie_qwen4exp_ple_pipeline_plan(table,&pipeline_options,&pipeline_sizes,e);
@@ -378,8 +399,8 @@ lie_status lie_cuda_qwen4exp_runtime_create(
         ple_owned=pipeline_sizes.own_host_bytes+pipeline_sizes.worker_stack_bytes;
         extra_pinned=(uint64_t)ple_output*(LIE_QWEN4EXP_PLE_PIPELINE_SLOTS-1u);
     }
-    if(ple_output>ple_host_bytes||sample_host_bytes>o->host_scratch_budget_bytes||
-       ple_owned>o->host_scratch_budget_bytes-sample_host_bytes||
+    if(ple_output>ple_host_bytes||sample_host_bytes>o->host_scratch_budget_bytes-cohort_host_bytes||
+       ple_owned>o->host_scratch_budget_bytes-cohort_host_bytes-sample_host_bytes||
        ple_scratch>SIZE_MAX||id_bytes>SIZE_MAX-ple_scratch)
         return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp runtime PLE and sampling staging exceed their admitted host budget");
     size_t metadata=sizeof(lie_cuda_qwen4exp_runtime);
@@ -389,7 +410,9 @@ lie_status lie_cuda_qwen4exp_runtime_create(
     if(graph_metadata>SIZE_MAX-metadata||
        id_bytes>SIZE_MAX-metadata-(size_t)graph_metadata||
        ple_owned>SIZE_MAX-metadata-(size_t)graph_metadata-(size_t)id_bytes||
-       metadata+(size_t)graph_metadata+(size_t)id_bytes+ple_owned>
+       cohort_sizes.metadata_bytes>SIZE_MAX-metadata-(size_t)graph_metadata-(size_t)id_bytes-(size_t)ple_owned||
+       metadata+(size_t)graph_metadata+(size_t)id_bytes+(size_t)ple_owned+
+           (size_t)cohort_sizes.metadata_bytes>
            o->metadata_budget_bytes)
         return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp runtime metadata exceeds its budget");
     lie_cuda_qwen4exp_weights_state weight_state;
@@ -430,6 +453,10 @@ lie_status lie_cuda_qwen4exp_runtime_create(
     if(!r)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate Qwen4Exp runtime metadata");
     r->owner=pthread_self();r->device=-1;r->model=model;r->weights=weights;
     r->table=table;r->io=io;r->memory=memory;r->options=*o;
+    if(state_slots>1u) {
+        r->options.workspace_device_budget_bytes-=cohort_sizes.device_bytes;
+        r->options.host_scratch_budget_bytes-=cohort_sizes.pinned_bytes;
+    }
     r->state_slots=state_slots;
     r->vocabulary=config->vocabulary;r->row_id_capacity=(size_t)id_count;
     r->ple_scratch_bytes=o->ple_read_ahead?
@@ -463,6 +490,23 @@ lie_status lie_cuda_qwen4exp_runtime_create(
     r->argmax_device=(lie_cuda_row_reduce_device){(uint32_t)sms,(uint32_t)threads};
     s=lie_cuda_memory_pin(memory,&r->stream,e);if(s!=LIE_OK)return s;
     r->memory_pinned=1;
+    if(state_slots>1u) {
+        cohort_options.memory_budget_bytes=cohort_core_bytes;
+        s=lie_pending_rows_create(&cohort_options,&r->cohort_gdn_core,e);
+        if(s!=LIE_OK)return s;
+        for(uint32_t slot=0;slot<state_slots;++slot) {
+            s=lie_pending_rows_add(r->cohort_gdn_core,(uint64_t)slot+1u,e);
+            if(s!=LIE_OK)return s;
+        }
+        void *arena=NULL;
+        s=lie_cuda_memory_allocate(memory,cohort_sizes.device_bytes,&arena,e);
+        r->cohort_gdn_arena=(lie_cuda_span){arena,arena?cohort_sizes.device_bytes:0u};
+        if(s!=LIE_OK)return s;
+        s=lie_cuda_gdn_cycle_create(r->cohort_gdn_core,16u,48u,
+            r->cohort_gdn_arena,r->stream,cohort_sizes.metadata_bytes,
+            cohort_sizes.pinned_bytes,&r->cohort_gdn_cycle,e);
+        if(s!=LIE_OK)return s;
+    }
     if(!o->output_f32&&r->vocabulary>1u) {
         s=lie_cuda_reduce_plan(LIE_CUDA_REDUCE_ARGMAX_BF16,1,r->vocabulary,
             &r->argmax_device,&r->argmax_sizes,e);if(s!=LIE_OK)return s;
@@ -1051,6 +1095,18 @@ lie_status lie_cuda_qwen4exp_runtime_close(
     }
     if(r->stream) {s=cuda_ok(cudaStreamSynchronize(r->stream),e);if(s!=LIE_OK)return s;}
     s=graph_close(r,e);if(s!=LIE_OK)return s;
+    if(r->cohort_gdn_cycle) {
+        s=lie_cuda_gdn_cycle_close(&r->cohort_gdn_cycle,e);if(s!=LIE_OK)return s;
+    }
+    if(r->cohort_gdn_core) {
+        s=lie_pending_rows_close(&r->cohort_gdn_core,e);if(s!=LIE_OK)return s;
+    }
+    if(r->cohort_gdn_arena.data) {
+        s=lie_cuda_memory_retire(r->memory,(lie_cache_buffer){
+            r->cohort_gdn_arena.data,r->cohort_gdn_arena.bytes},e);
+        if(s!=LIE_OK)return s;
+        r->cohort_gdn_arena=(lie_cuda_span){0};
+    }
     if(r->argmax_scratch.data) {
         s=lie_cuda_memory_retire(r->memory,
             (lie_cache_buffer){r->argmax_scratch.data,r->argmax_scratch.bytes},e);
