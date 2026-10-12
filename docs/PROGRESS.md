@@ -41,7 +41,7 @@ TG16 traces for `qwen38-iq2-readonly-model8k-20261012-r1` and
 `qwen38-wide-prefill-model-20261012-r1`. These are instrumented dispatch
 profiles, not accepted throughput measurements. A later hash audit finds that
 the wide-prefill profile's executable/source snapshot predates the current
-dispatch:20 of its recorded numerical/runtime source hashes differ from this
+dispatch: 22 of its recorded numerical/runtime source hashes differ from this
 checkout. In particular, it recorded `q8_0_mm.cu` at
 `b87e19eb717bc289f370ce670444bd1cb910185f664fd54b1a72d1f6a0f0cb4b`, while
 the current source is `7201752e329ff4d47240f0f55ca82515a2e10d1ded0f479b4ad7b578de1cf3dd`;
@@ -903,15 +903,19 @@ All four previously recorded prefill items are now implemented and executed:
   N256 variants are fixture-tested, not selected by the default model path.
 - [x] Banded L2 mapping: 12 MiB row bands, with 64-bit flattened-grid arithmetic.
 
-### Actual imported-path dispatch verified
+### Imported-path dispatch snapshot verified
 
-The latest installed-Nsight trace binds the complete client
+The installed-Nsight trace binds the complete client
 `ee8863a8df54206fa76137b0ff89fa44b59f10ae11ff7105e27b4da67e86528a`
 to the hash-bound wide-expert-N build. It runs two original-model trials with 2K
 physical IDs, context262144 capacity, chunk2048 and TG16, with zero warmups.
 Two additional 8K trials are unprofiled. All four outputs preserve the retained
 checkpoint exactly. Physical prefill is 2K/8K, not 256K; this qualifies dispatch
-and output preservation, not original-reference parity or comparative speed.
+and output preservation for that source snapshot, not the current checkout,
+original-reference parity or comparative speed. Comparing its recorded list of
+43 dispatch-source hashes with this checkout finds 22 changed files, including
+`q8_0_mm.cu`, `qwen4exp_q2_experts.cu` and `spark_prefill.cuh`. Its kernel
+durations and call counts must therefore not rank current kernels.
 The executed client is the CUDA `synapse-lie-bench` using the complete C17
 model runtime. CMake requires this CUDA composition to use `LIE_CORE_ONLY=ON`;
 the Spark executor is not yet connected to the HTTP backend.
@@ -946,8 +950,8 @@ and four PLE I/O workers remain.
 | Dense BF16 and original affine/NVFP4 matmul | Zero original-format matrix calls for this checkpoint. Their applicable mechanisms are adapted to its GGUF formats as listed above; the full original affine prefill path is not used. |
 | Narrow native projections | 6,912 scalar **GPU** kernels remain where the Tensor Core shape predicate is false. |
 
-The [current execution audit](../evidence/qwen38-antirez-dgxspark/qwen38-wide-prefill-model-20261012-r1/dispatch-audit.json)
-records 22 path checks and 43 qualified source hashes, exact tokens and selected/
+The [execution audit for that snapshot](../evidence/qwen38-antirez-dgxspark/qwen38-wide-prefill-model-20261012-r1/dispatch-audit.json)
+records 22 path checks and 43 build-time source hashes, exact tokens and selected/
 excluded variants. All 940 dense wide calls use source-default 128x128, and all
 192 grouped calls use 64x128. Their total CUDA blocks fall from 4,760,512 to
 2,383,328 (49.94%) relative to the preceding N64 checkpoint, while kernel count
@@ -966,7 +970,10 @@ Current dynamic/static shared bytes and registers are:
 | Q2 grouped64x128 | 47,104 | 512 | 96 |
 
 The wider geometry trades shared/register resources for fewer blocks; this
-is not a qualified throughput gain. 192 GPU comparisons against the preceding
+is not a qualified throughput gain. The archived timings below describe this
+verified build snapshot only; a new exact-current-source Nsight capture, split
+between direct prefill and graph-replay decode, is still needed to rank kernels
+in the present checkout. 192 GPU comparisons against the preceding
 N64 implementation pass bitwise across all 12 dense shape variants, original
 Q8/F16/F32 sources, BF16/F32 output, M129/N333 tails, odd stride/unaligned loans,
 split scratch, native exceptional N64 isolation and Q8 guard/tail preservation.
