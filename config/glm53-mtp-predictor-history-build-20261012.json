@@ -18,7 +18,8 @@
       "cache": "run/glm53-mtp-predictor-history-pair-20261012/on-CMakeCache.txt",
       "configure_exit_code": 0,
       "build_exit_code": 0,
-      "masked_build_info_exit_code": 0
+      "masked_build_info_exit_code": 0,
+      "masked_core_help_exit_code": 0
     },
     "off": {
       "option": "LIE_GLM53_MTP_PREDICTOR_HISTORY=OFF",
@@ -28,15 +29,23 @@
       "cache": "run/glm53-mtp-predictor-history-pair-20261012/off-CMakeCache.txt",
       "configure_exit_code": 0,
       "build_exit_code": 0,
-      "masked_build_info_exit_code": 0
+      "masked_build_info_exit_code": 0,
+      "masked_core_help_exit_code": 0
     }
   },
   "configure_pattern": "cmake -C cmake/glm53/KyojinCandidate.cmake -S cmake/glm53 -B run/glm53-mtp-predictor-history-bench -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DLIE_GLM53_MTP_PREDICTOR_HISTORY=<ON|OFF>",
   "build_command": "nice -n 19 ionice -c3 cmake --build run/glm53-mtp-predictor-history-bench --target synapse-lie-bench -j1",
   "masked_build_info_pattern": "ROCR_VISIBLE_DEVICES=-1 HIP_VISIBLE_DEVICES=-1 run/glm53-mtp-predictor-history-pair-20261012/<on|off>-synapse-lie-bench --build-info",
+  "masked_core_help_pattern": "ROCR_VISIBLE_DEVICES=-1 HIP_VISIBLE_DEVICES=-1 run/glm53-mtp-predictor-history-pair-20261012/<on|off>-synapse-lie-bench --suite core --help",
+  "invalid_invocation_observed": {
+    "command": "ROCR_VISIBLE_DEVICES=-1 HIP_VISIBLE_DEVICES=-1 run/glm53-mtp-predictor-history-pair-20261012/on-synapse-lie-bench --model-mtp --build-info",
+    "exit_code": 2,
+    "output": "Invalid arguments; use --help",
+    "reason": "The direct suite does not admit MTP and the flag requires a predictor path; the benchmark's MTP route is --suite core."
+  },
   "cache_comparison": {
     "lie_glm53_bool_option_count_each": 59,
     "only_difference": "LIE_GLM53_MTP_PREDICTOR_HISTORY: ON versus OFF"
   },
-  "limits": "Compilation and masked identity only. No device predictor-state or decode-rate result; build-info's static unsupported-MTP label is not a runtime MTP qualification."
+  "limits": "Compilation and masked CLI checks only. MTP is exposed in --suite core and requires --model-mtp PREDICTOR.gguf; the direct suite's static unsupported-MTP label does not apply to core. No device predictor-state or decode-rate result."
 }

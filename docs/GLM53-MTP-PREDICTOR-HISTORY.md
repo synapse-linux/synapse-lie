@@ -39,6 +39,9 @@ Matched Release `synapse-lie-bench` binaries are saved locally with only this
 option changed across 59 GLM boolean CMake settings. Both masked identity
 commands exit 0. [Build receipt, hashes and paths](../config/glm53-mtp-predictor-history-build-20261012.json).
 These builds do not establish device MTP support or a performance gain.
+The MTP comparison must use `--suite core --model-mtp PREDICTOR.gguf`;
+the direct benchmark suite reports MTP as unavailable. Both binaries expose
+the core MTP CLI in masked `--suite core --help` checks.
 
 Next device evaluation should compare saved OFF and ON MTP binaries with the
 same original antirez model and physical IDs, recording draft/accept counts,
