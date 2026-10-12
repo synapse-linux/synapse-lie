@@ -11129,6 +11129,15 @@ returned 1 before running tests; it is preserved separately.
 [Build receipt and complete option map](../config/glm53-kyojin-candidate-integrated-local-build-20261012.json).
 [Mislocated CTest attempt](../evidence/glm53-kyojin-profile-identity-r1/mislocated-ctest.txt).
 
+The matching generic HIP/AR control now also compiles locally. Its profile
+fingerprint differs from the integrated candidate across 40 CMake options,
+and the binaries have distinct build IDs. The first control configure enabled
+MTP without the required batched path and stopped at CMake validation (exit 1);
+the corrected AR control leaves MTP off. This is a configuration constraint,
+not a workload failure. A matched original-model ABBA comparison remains
+pending a frozen plan and coordinated `.157` window; no GPU command ran.
+[Control/candidate build receipt](../config/glm53-kyojin-ar-profile-pair-local-build-20261012.json).
+
 The canonical 2K C1 ABBA plan was frozen as
 `glm53-hc-apply-prefill-core2k-157-20261012-r1` (SHA256
 `cb0683f631c012176a7f3326496d0bc724b1530c71fdfb0e52f2fd6c51a0f456`). It
