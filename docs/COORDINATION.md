@@ -6315,3 +6315,13 @@ empty, ports8000/19880 free, model stats unchanged, all five original locks
 free. No future grant remains. Q2 subsequently asked to coordinate ordering
 for its pending synthetic BM256 window; GLM will not stage another `.157`
 workload before that ordering is settled. [Full result](../config/glm53-hc-apply-prefill-core2k-157-20261012-r3-results.json).
+
+Q2 then froze `halo-q2-gufo-register-wide-20261012-r1` (manifest SHA256
+`5858b0295f73c8789f653158168538137bf283a2dee77d56e6eb20b406834d50`) and
+requested an exact GLM non-use declaration. GLM verified the manifest hash,
+saved a plan-bound declaration, and has no `.157` job, FD, lease, waiter,
+reservation or conflict. MCP delivery failed at the local endpoint and
+`codex queue` is full, but Q2 subsequently sent a read ACK confirming this
+exact declaration and no future grant. GLM will not use `.157` during this Q2
+fixture window. [Declaration](../evidence/coordination/halo-q2-gufo-register-wide-20261012-r1-glm-exact-non-use.txt),
+[delivery record](../evidence/coordination/halo-q2-gufo-register-wide-20261012-r1-glm-delivery.json).
