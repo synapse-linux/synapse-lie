@@ -6211,3 +6211,18 @@ original lease. Model scoring accelerates but top-k/output differs, so the
 candidate remains default OFF. Peer start/final notifications were attempted;
 the MCP transport failed, so delivery is not claimed. No .157 access or
 foreign process/service/dependency/tuning action followed.
+
+The 2026-10-12 GLM BF16 128K `.157` window
+`glm53-bf16-matrix-core128k-157-20261012-r1` was admitted under frozen
+plan SHA `3cd6f9d14e2b073ac50bee8ec5d58bc68c6f50c9c515d7e045ed1e7e524869eb`.
+Four original-model requests and independent review exited 0; 46/46
+collection hashes verified. Strong closure SHA
+`0747b478457c917cdc02eead983780268aa1e09470c1dd6e0942242a87e2c95a`
+and five-FD release SHA
+`14895380e9d0af6cf52032f45b97c5468897b2e6e668722f37f09dc0b76e7594`
+were followed by two external scans: all eight owned PID/start identities
+and groups absent, KFD empty, ports 8000/19880 free, original GLM model stat
+unchanged and all five original leases reacquired/released. No GLM `.157`
+job, FD, lease, waiter, reservation or future grant remains. The next Q2
+synthetic window has a separate, retained GLM non-use declaration under
+`evidence/coordination/halo-q2-attention-wmma-register-20261012-r1-glm-exact-non-use.txt`.

@@ -10651,3 +10651,16 @@ batched-prefill path. The open work is matched GPU remeasurement of previously
 rejected candidates whose opposite-phase movement was not attributable, then
 composition of the best separate prefill/decode candidates. No new GPU window
 was started by this local audit.
+
+On 2026-10-12, the isolated BF16 prefill route was repeated at canonical
+128K on `.157` using `synapse-lie-bench` and the original antirez GLM Q2
+model. Four C1 BAAB requests completed: BF16 ON/OFF averaged 388.179/345.377
+prefill tokens/s (+12.393%), with both ON samples above both OFF samples.
+Decode dispatch did not change and measured 12.155/12.167 tokens/s. The
+independent review passed, all 46 collection hashes matched, and strong
+closure, five-original-FD release and two external scans found no owned
+process, KFD client or held lease. The first generated token differs between
+arms, so task quality is still unassessed; this does not erase the measured
+prefill work. The isolated BF16 and router gains are not additive claims.
+The result and exact timers are in
+[`config/glm53-bf16-matrix-core128k-157-20261012-r1-results.json`](../config/glm53-bf16-matrix-core128k-157-20261012-r1-results.json).

@@ -43,7 +43,7 @@ test the fixed 2K/8K/16K/32K/64K/128K curve.
 | Q2 down load pipeline | `Q2_DOWN_PACKED_PIPELINE` | 128K | Fresh `.157` 16K BAAB: ON 417.035 versus OFF 407.417 PP t/s (+2.361%); both candidate samples above both controls. Retain prefill-only; decode dispatch unchanged |
 | Q2 routed output | `Q2_HALF_OUTPUT` | 16K, 128K | Separate output representation |
 | Routed expert activation/epilogue | `ROUTED_SKIP_PADDED_ACT`, then `ROUTED_FAST_SWIGLU` | 128K or after a source change | Skip-padded ON 417.029 versus OFF 416.648 PP t/s (+0.092%) in fresh 16K BAAB, with overlapping samples. No attributable increment to compose; retain the source option. Fast SwiGLU is separate and untested |
-| Dense matrices | `BF16_MATRIX`, then `ROUTER_MATRIX` | BF16 at 128K; router at 2K/256K later | BF16 ON 412.369 versus OFF 370.974 PP t/s (+11.159%) in 16K BAAB; only prefill is comparable because OFF stopped after 12 generated tokens. Router ON versus OFF: 421.184/379.744 PP t/s (+10.913%) at 16K and 389.141/352.582 (+10.369%) at 128K, each separate BAAB. Router decode dispatch is unchanged |
+| Dense matrices | `BF16_MATRIX`, then `ROUTER_MATRIX` | Composition, then 2K/256K | BF16 ON/OFF: 412.369/370.974 PP t/s (+11.159%) at 16K and 388.179/345.377 (+12.393%) at 128K, each separate BAAB. Router ON/OFF: 421.184/379.744 (+10.913%) at 16K and 389.141/352.582 (+10.369%) at 128K. Both switches affect prefill only. Their isolated percentages cannot be summed |
 | Wide/dense Q8 | `Q8_WIDE_F16` versus `Q8_WIDE_I8_BK4`; `Q8_DENSE_I8_BK4` separately | 16K, 128K | Alternatives and shape-selected route; one-shots inconclusive |
 | mHC fusion | `HC_FUSED_PREFILL`, then `HC_APPLY_FUSED_PREFILL` | 2K, 16K | Connected; earlier composite did not complete |
 | Buffer ownership | `BATCH_FLAT_HC2_ALIAS`, then `BATCH_STAGE_REUSE` | 128K | Stage reuse saves planned 384 MiB; no causal speed gain yet |
@@ -203,3 +203,18 @@ unassessed. Decode uses the same route and its +0.128% observed movement is
 noncausal. This confirms the prefill direction from 16K at a realistic long
 context, not the full curve or 256K behavior. Q2/root received the final
 GPU handover for its next synthetic diagnostic.
+
+The [BF16_MATRIX 128K comparison](../config/glm53-bf16-matrix-core128k-157-20261012-r1-results.json)
+used the same 131072 physical IDs, 64 complete 2048-token prefill calls,
+TG128 and cache off. Candidate prefill samples were 391.580/384.836
+tokens/s, both above controls 345.054/345.700. Aggregate ON 388.179
+versus OFF 345.377 is **+12.393%**. All four original-model requests
+and independent review exited 0; 46/46 artifacts hash-verified, then
+strong closure, five-FD release and two external scans passed. Both arms
+emitted 128 tokens with repeatable IDs within each arm, but their first
+generated IDs differed (46910 versus 279). This is a quality diagnostic,
+not a performance veto. Decode dispatch is unchanged; its −0.096% timing
+movement is noncausal. This confirms the 16K prefill direction at 128K,
+while leaving composition with ROUTER_MATRIX and the full curve unmeasured.
+The .157 was handed to Q2/root after the verified release; no further GLM
+GPU window is active.

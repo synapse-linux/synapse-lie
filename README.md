@@ -508,6 +508,15 @@ output still diverges and whole-model quality remains open. The option is
 default OFF, PREFILL-only, with original weights and no new persistent buffer.
 [Full table, preserved failures and next targets](docs/GLM53-BF16-MATRIX.md).
 
+The saved BF16 prefill route was also measured on `.157` with the original
+GLM-5.3-Flash Q2 model, 131072 physical input IDs, C1, chunk2048, TG128
+and cache off. In a four-request BAAB comparison, BF16 ON/OFF measured
+388.179/345.377 prefill tokens/s (+12.393%); both ON samples exceeded both
+OFF samples. Decode uses the same route and remained near 12.16 tokens/s.
+All requests, independent review, artifact hashes and five-lease closure
+passed. Generated IDs differed between arms, so task quality remains open.
+[Exact measurements and limits](docs/GLM53-INCREMENTAL-TESTS.md).
+
 GLM now has an experimental Kyojin chunk64 KDA path for PREFILL>=512,
 with native fused recurrence and off-diagonal preparation. On the unchanged
 original16K .155 diagnostic, prefill rises188.539→197.706 token/s and KDA
