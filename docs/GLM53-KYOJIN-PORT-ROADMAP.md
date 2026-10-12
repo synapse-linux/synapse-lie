@@ -70,11 +70,10 @@ consumer RMS remains a third launch. This replaces separate input RMS and
 projection launches while retaining row/slice parallelism; the earlier
 one-CTA-per-token prefill kernel would leave a single decode token underfilled.
 Only the decode branch uses this option, which is OFF in generic builds and ON
-in the named Kyojin candidate. HIP compilation and three focused host graph,
-executor and lifetime CTests pass with the option enabled. The new floating
-reduction association is diagnostic, and the candidate still needs original-
-model TG measurement; no GPU or model was run locally.
-[Build and CTest receipt](../config/glm53-hc-fused-decode-local-build-20261012-r1.json).
+in the named Kyojin candidate. Matched control/candidate HIP builds differ
+only in this option, and both pass the focused host graph, executor and lifetime
+CTests. The new floating reduction association is diagnostic; original-model
+TG still needs measurement, and no GPU or model was run locally. [Pair receipt](../config/glm53-hc-fused-decode-pair-build-20261012-r1.json).
 
 ### Active import: fused mHC prefill
 

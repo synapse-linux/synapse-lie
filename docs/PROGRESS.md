@@ -10,13 +10,12 @@ those partials into the existing coefficient/collapse pass. This preserves a
 from RMS + projection + split/collapse to projection-partials + split/collapse;
 the consumer RMS remains separate. Prefill dispatch is unchanged.
 
-The candidate HIP library and benchmark compile with the option ON. The
-session lifetime, executor contract and batch graph CTests pass with that
-dispatch enabled. Summation order changes, so numerical differences remain
-diagnostic; no GPU or original model was run. Performance attribution on the
-original model is still outstanding. The local evidence bundle is
-`evidence/glm53-hc-fused-decode-local-r1/`.
-[Build and CTest receipt](../config/glm53-hc-fused-decode-local-build-20261012-r1.json).
+The matched control/candidate HIP builds differ only in this option, and the
+session lifetime, executor contract and batch graph CTests pass in both arms.
+Summation order changes, so numerical differences remain diagnostic; no GPU or
+original model was run. Performance attribution on the original model is still
+outstanding. [Build-pair receipt](../config/glm53-hc-fused-decode-pair-build-20261012-r1.json)
+and local logs are in `evidence/glm53-hc-fused-decode-local-r1/`.
 
 ## Decode mHC projection: four-wave candidate compiled — 2026-10-12
 

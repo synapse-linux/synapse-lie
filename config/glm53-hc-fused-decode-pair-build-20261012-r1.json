@@ -1,0 +1,64 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-hc-fused-decode-pair-build.v1",
+  "date": "2026-10-12",
+  "commit": "e39ef8981fcdfa4c82044921a8cf6a3fdc653e1d",
+  "purpose": "Matched local build pair for a future original-model decode-only performance screen; compile/host tests only, no GPU inference.",
+  "source_pin": "Kyojin 9b43d671640f227277dad68002679f9857aba336",
+  "sole_option_difference": {
+    "LIE_GLM53_HC_FUSED_DECODE": {
+      "control": "OFF",
+      "candidate": "ON"
+    }
+  },
+  "arms": {
+    "control": {
+      "binary": "run/glm53-hc-fused-decode-pair-r1/control/synapse-lie-bench",
+      "sha256": "2ea3926ed5ab5e87c846ee4bbe83dd8071c51102dc13499bd59987a4643b6007",
+      "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-apply-prefill-cfg281d33fae255",
+      "build_info_sha256": "130cd022e8a68c7b7051522c3a6bd6e80604e32cd45fbd6841542ddd84f2c67b",
+      "focused_ctest": "3/3 passed"
+    },
+    "candidate": {
+      "binary": "run/glm53-hc-fused-decode-local-r1/candidate/synapse-lie-bench",
+      "sha256": "646d0a66d511b0fd0a97a43101f562d1ce5df6ad18fb6950d19b1d98e34633a3",
+      "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-fused-decode-mhc-apply-prefill-cfg13e20caaaa42",
+      "build_info_sha256": "b0b54f95dcabad564110b8527087e0ae7e7e3dac10aa823a0333e059aa840e46",
+      "focused_ctest": "3/3 passed"
+    }
+  },
+  "validation": {
+    "HIP_build_exit_code": 0,
+    "numeric_gpu_fixture_compile": true,
+    "GPU_fixture_executed": false,
+    "model_opened": false,
+    "focused_tests": [
+      "glm53_session_lifetime",
+      "glm53_executor_contract",
+      "glm53_batch_graph"
+    ],
+    "all_exit_code": 0
+  },
+  "artifact_sha256": {
+    "cmake/glm53/CMakeLists.txt": "b2d06235bdf2cc5ddd69b2af2a810da2a585ce1501ab7a82f532400a249bc531",
+    "cmake/glm53/ExistingBench.cmake": "7bf8669e7a6ba93a960e9415f73118739b75f8d58258db71a90f82d89bd2552f",
+    "cmake/glm53/KyojinCandidate.cmake": "c623e7e43503c4ab9ed099df873de52c4139f1c829911460d12fc4977603b4d0",
+    "src/models/glm53/gpu_internal.h": "7babc1ced6c863a066d015a76a0cec41b4acc2408729df0d0b83b2fb36203d1e",
+    "src/models/glm53/hc_batch.hip.inc": "a7588be40981f23e4ae5b72b6f031e7124f3cc81f1cf89baf0a578ab7855a356",
+    "src/models/glm53/session.c": "e209ff5405959acb951d5e130402de7ba5135213957c48c70f335c743c2ed5f5",
+    "tests/glm53_batch_graph.c": "fa3795bf1b5c7cc3f0f2f66c040150d71c2ed502d18edae5ddedbd3b67c56480",
+    "tests/glm53_session_lifetime.c": "4cf68ce05f8a11ae13838e17a06cf012c0d1af7029eeb8ec3e6b6dffe52d7b71",
+    "run/glm53-hc-fused-decode-pair-r1/control/synapse-lie-bench": "2ea3926ed5ab5e87c846ee4bbe83dd8071c51102dc13499bd59987a4643b6007",
+    "run/glm53-hc-fused-decode-local-r1/candidate/synapse-lie-bench": "646d0a66d511b0fd0a97a43101f562d1ce5df6ad18fb6950d19b1d98e34633a3",
+    "evidence/glm53-hc-fused-decode-local-r1/control-configure.log": "2f977b5484a91ec4c792777a6909eb4707744388b103cb95f7cf655503e826e6",
+    "evidence/glm53-hc-fused-decode-local-r1/control-build.log": "56a1aa04357ef386c4632e8db14af1f8a53694811ff60eef543138c06405cb63",
+    "evidence/glm53-hc-fused-decode-local-r1/control-ctest.log": "b4ef375fe38aebfbd4ffa9ae73b2260ea258c2afe52ae977de1bbdab684c8b12",
+    "evidence/glm53-hc-fused-decode-local-r1/control-build-info.json": "130cd022e8a68c7b7051522c3a6bd6e80604e32cd45fbd6841542ddd84f2c67b",
+    "evidence/glm53-hc-fused-decode-local-r1/configure.log": "ad100322e04e721c4367e5d37b819ac407dec7dcc85ff778bfa85ce5b606a27e",
+    "evidence/glm53-hc-fused-decode-local-r1/build.log": "da4090c0bd31c17eb865ddf3b2ec92ecf71e75a54770d33ec48fcbdbe1d735e5",
+    "evidence/glm53-hc-fused-decode-local-r1/ctest.log": "5a3f2c091ad57f29987d4eb86a46ba5740074c47e460d33ea1e0080aa9a4f145",
+    "evidence/glm53-hc-fused-decode-local-r1/build-info.json": "b0b54f95dcabad564110b8527087e0ae7e7e3dac10aa823a0333e059aa840e46"
+  },
+  "early_failures": "../evidence/glm53-hc-fused-decode-local-r1/early-failures.md",
+  "performance_status": "Not measured. Requires a new plan-bound admission after current Q2 window closes."
+}
