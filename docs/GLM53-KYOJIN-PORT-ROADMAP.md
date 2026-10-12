@@ -657,6 +657,18 @@ there is no original-model MTP rate or output qualification for the new
 kernel, and no speedup is claimed. The remaining Q2_K/IQ2_XXS short-row
 reader adaptation stays open.
 
+The next screening order is plain autoregressive GLM first for optimizations
+that reach both AR and MTP. MTP uses the same original GGUF as its target:
+`lie_backend_open_mtp` requires the target and predictor paths to have the
+same device and inode, opens the file once, and admits its embedded layer-45
+predictor. The 16K MTP output-head batch screen recorded actual drafts and
+acceptances, but its rate is an MTP-only result. The Q8 short-row kernel
+requires two or three input rows; AR presents one and does not dispatch it.
+Its matched MTP build pair is saved separately for later measurement, while
+AR-reachable Q8 work takes priority. An AR run of this exact short-row switch
+would exercise identical kernels in both arms and could not establish its
+benefit. [Build pair](../config/glm53-q8-short-rows-mtp-build-20261012.json).
+
 Milestones 1–3 are the prefill track. Milestone 1's matched performance screen
 is now complete but remains unqualified statistically; the next device
 measurement isolates AR versus MTP with KDA fusion disabled.

@@ -10769,3 +10769,12 @@ default stays OFF. This is a 16K screen with two samples per arm, not a
 full context curve or a plain AR gain. [Design and limits](GLM53-MTP-VERIFY-BATCH-HEAD.md),
 [build hashes and paths](../config/glm53-mtp-verify-batch-head-build-20261012.json),
 [result and closure](../config/glm53-mtp-verify-batch-head-core16k-157-20261012-r1-results.json).
+
+The subsequent Q8 2–3-row candidate compiles on `.155` with the GPU masked.
+Its saved build differs from the measured MTP batch-head binary only in
+`LIE_GLM53_Q8_SHORT_ROWS`; the build ID now identifies the selector. It has
+no original-model GPU result. Loader inspection confirms explicit MTP uses
+the same GGUF inode for target and embedded layer-45 predictor and loads it
+once. The next performance work prioritizes plain AR for any shared
+optimization; a no-MTP run cannot evaluate this particular short-row kernel
+because its dispatch requires two or three rows. [Build receipt](../config/glm53-q8-short-rows-mtp-build-20261012.json).
