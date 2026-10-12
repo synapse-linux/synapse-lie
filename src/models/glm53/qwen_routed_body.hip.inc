@@ -243,7 +243,9 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
   uint4 f_codes[kWaveRowTiles];
 #if LIE_GLM53_IQ2_COMPACT_PREFETCH
   uint2 f_iq2_group[kWaveRowTiles];
+#if !LIE_GLM53_IQ2_SCALE_REUSE
   __half f_iq2_d[kWaveRowTiles];
+#endif
 #endif
 #if LIE_GLM53_IQ2_SCALE_REUSE
   // IQ2's F16 superblock scale is unchanged across four BK=2 stages.
@@ -324,7 +326,18 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
         // Prefetch only the original ten encoded bytes. Expansion waits until
         // LDS commit, after current-stage WMMA has consumed its operands.
         __builtin_memcpy(&f_iq2_group[u], block + 2 + (sb32 % 8) * 8, 8);
+#if LIE_GLM53_IQ2_SCALE_REUSE
+        // The F16 superblock scale covers four BK=2 stages. Load it once,
+        // alongside the first compact group, and reuse its exact widened
+        // value while each encoded group is expanded at LDS commit.
+        if (kb0 % 8 == 0) {
+          __half d;
+          __builtin_memcpy(&d, block, 2);
+          iq2_block_scale[u] = __half2float(d);
+        }
+#else
         __builtin_memcpy(&f_iq2_d[u], block, 2);
+#endif
 #else
         uint2 group;
         __builtin_memcpy(&group, block + 2 + (sb32 % 8) * 8, 8);
@@ -500,7 +513,11 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
 #if LIE_GLM53_IQ2_COMPACT_PREFETCH
       if constexpr (kIQ2) {
         const uint2 group = f_iq2_group[u];
+#if LIE_GLM53_IQ2_SCALE_REUSE
+        const float block_scale = iq2_block_scale[u];
+#else
         const __half d = f_iq2_d[u];
+#endif
         uint2 signed_codes[4];
 #pragma unroll
         for (int part = 0; part < 4; ++part) {
@@ -517,8 +534,13 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
                                 signed_codes[1].x, signed_codes[1].y);
         f_codes_hi[u] = make_uint4(signed_codes[2].x, signed_codes[2].y,
                                    signed_codes[3].x, signed_codes[3].y);
+#if LIE_GLM53_IQ2_SCALE_REUSE
+        const float scale =
+            block_scale * float(2 * (group.y >> 28) + 1) * 0.125F;
+#else
         const float scale =
             __half2float(d) * float(2 * (group.y >> 28) + 1) * 0.125F;
+#endif
         const std::uint32_t dm =
             __builtin_bit_cast(std::uint16_t, __float2half_rn(scale));
         s_codes[swizzle(row, 2 * f_c)] = f_codes[u];

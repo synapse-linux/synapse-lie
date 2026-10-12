@@ -1,0 +1,67 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-iq2-compact-scale-reuse-build.v1",
+  "created_at": "2026-10-12",
+  "baseline_commit": "b4bac5610c5f5ba2210af9c2fce2e21be5845ee6",
+  "status": "matched-local-builds-complete-no-GPU-run",
+  "hypothesis": "Combine compact IQ2 code-group prefetch with reuse of the F16 superblock scale across four BK=2 stages; remove three repeated scale loads per output-row/group sequence without changing the original GGUF arithmetic.",
+  "source_sha256": "d0a8786abdad3d70a33392c99de1b44d5e0b35f58f878a3ec64cdba021543053",
+  "cmake_file_sha256": "08da5556436b3caa67c873752d0f2ad2331ca3dff26181721ee4e65d0f30f7dc",
+  "compiler": "AMD clang version 22.0.0git (/startdir/rocm-llvm f58b06dce1f9c15707c5f808fd002e18c2accf7e)",
+  "configuration": {
+    "CMAKE_BUILD_TYPE": "Release",
+    "LIE_GLM53_HIP": "ON",
+    "LIE_GLM53_BENCH": "ON",
+    "LIE_GLM53_MTP": "ON",
+    "LIE_GLM53_BATCH_PREFILL": "ON",
+    "LIE_GLM53_GPU_SCOPES": "ON",
+    "LIE_GLM53_QWEN_MMQ": "ON",
+    "LIE_GLM53_IQ2_COMPACT_PREFETCH": "ON",
+    "LIE_GLM53_IQ2_PAIR_BM256": "ON"
+  },
+  "variants": {
+    "control": {
+      "LIE_GLM53_IQ2_SCALE_REUSE": "OFF",
+      "build_directory": ".deps/glm53-iq2-compact-scale-control-r1",
+      "build_exit": 0,
+      "targets": {
+        "synapse-lie-bench": 0,
+        "test_glm53_numeric_gpu": 0
+      },
+      "build_info_exit_with_HIP_VISIBLE_DEVICES_minus_1": 0,
+      "sha256": {
+        "synapse-lie-bench": "fe3b70f131d3e47f2ad3b2ad021218463b564053e71d3ccea53aec1bfcd6d6ab",
+        "test_glm53_numeric_gpu": "056a6311a6b18a23a1f08473668a31ab321bf2cd502af6831f11d2d49667b45f"
+      }
+    },
+    "candidate": {
+      "LIE_GLM53_IQ2_SCALE_REUSE": "ON",
+      "build_directory": ".deps/glm53-iq2-compact-scale-reuse-r1",
+      "build_exit": 0,
+      "targets": {
+        "synapse-lie-bench": 0,
+        "test_glm53_numeric_gpu": 0
+      },
+      "build_info_exit_with_HIP_VISIBLE_DEVICES_minus_1": 0,
+      "sha256": {
+        "synapse-lie-bench": "33b190c61609f8fb1734a5093e42429b2570b23634562bd85a4f4143a38e3a00",
+        "test_glm53_numeric_gpu": "603c3d1f5f86076828257172c799e664ef0dfe1fd9ec35a1529f6b8fa2d420a4"
+      }
+    }
+  },
+  "isolation_audit": {
+    "only_LIE_GLM53_IQ2_SCALE_REUSE_differs_in_CMakeCache": true,
+    "routed_archive_members": 1,
+    "changed_routed_object": "qwen_routed.hip.cpp.o",
+    "control_object_sha256": "d1e67a09321a091b7a7c16167ec865489dccdf42b484ff3939012b5641200299",
+    "candidate_object_sha256": "01d819904dc1142899db8b9090b7f784db185defadb3eed7c69ea874ec219f61"
+  },
+  "execution": {
+    "GPU_accessed": false,
+    "numeric_fixture_executed": false,
+    "original_model_loaded": false,
+    "performance_test_executed": false,
+    "saved_binary_root": "run/glm53-iq2-compact-scale-reuse-r1"
+  },
+  "interpretation": "Build and routing evidence only. No throughput result or performance promotion."
+}
