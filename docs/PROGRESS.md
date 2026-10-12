@@ -21,7 +21,13 @@ testing because it tripled static WMMA instructions (96 vs 32) and raised
 VGPRs to 173. The current single-body schedule retains 32 WMMA instructions,
 uses 156 vs 155 VGPRs with no spills, but raises LDS from 35,072 to 43,264 B
 and adds nine `s_waitcnt` instructions. A fresh `.157` ABBA screen remains
-pending. [Build/codegen receipt](../config/glm53-kyojin-mpw2x-prefetch-build-pair-20261012-r2.json).
+pending. Its exact 16K C1 ABBA plan is frozen at SHA256
+`3a68cb226f66febbbee6153b5bd0e9cb440dfbe65e1b96e0d3082565b5205379`; it is
+preparation only until fresh Q2/Point coordination and the five-FD runtime
+gate are available. The coordination transport is currently unreachable, so
+no `.157` stage or run has started.
+[Build/codegen receipt](../config/glm53-kyojin-mpw2x-prefetch-build-pair-20261012-r2.json),
+[frozen test plan](../config/glm53-kyojin-iq2-prefetch-depth2-core16k-157-20261012-r1.json).
 
 ## Kyojin MPW2x routed-IQ2 load-path audit — 2026-10-12
 
