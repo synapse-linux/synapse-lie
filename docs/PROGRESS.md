@@ -1,5 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM BF16/router composition reference built — 2026-10-12 UTC
+
+The original-weight `synapse-lie-bench` reference with both prefill matrix
+switches OFF now compiles locally. Its remaining GLM options match the saved
+both-ON candidate; the receipt records its binary hash and successful
+GPU-masked build-info check. This is a build result only. A fresh coordinated
+`.157` window must measure the combined prefill effect on the same physical
+IDs before the two isolated gains can be composed.
+[Build receipt](../config/glm53-bf16-router-both-off-build-20261012.json).
+
 ## GLM F32 router matrix prefill confirmed at 128K — 2026-10-12 UTC
 
 Four original-model C1 requests on `.157` changed only `ROUTER_MATRIX` above
