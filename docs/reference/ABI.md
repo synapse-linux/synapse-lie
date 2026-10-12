@@ -2461,3 +2461,15 @@ introduced. Containing attention-layer/decoder/compute/graph-init ABIs become
 bootstrap, including M1 prefill; capture copies retain the selected descriptor.
 Workspace plan/bind include joint split capacity regardless of initial phase.
 Host evidence does not establish CUDA numerical, model-quality or speed parity.
+
+### Antirez Q2 PLE futures (runtime ABI6)
+
+`lie_cuda_qwen4exp_runtime_options` adds `ple_read_ahead` and `ple_workers`.
+The prefetched-window entry validates both current/following geometry before
+State begin; immutable future keys are copied before current row scratch reuse.
+The typed `qwen4exp_ple_pipeline` borrows its table, direct queue and four pinned
+outputs through checked close. Consumer release requires real H2D/state
+completion. Its own dispatch/helper producers retire before scratch/output
+parents. INVALID close preserves all remaining handles for FD-driven retry.
+Runtime output/capture ownership includes the exact pinned source identity.
+No HTTP dependency, CPU model forward or GPU speed guarantee is introduced.

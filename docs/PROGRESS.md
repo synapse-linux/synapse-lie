@@ -4,6 +4,20 @@
 
 ## DGX Spark Antirez Qwen3.8 path — October 12, 2026
 
+PLE next-piece futures are now bound to the original BF16 GGUF table and the
+Q2 runtime/bench (runtime ABI6). The existing Spark depth-two read-ahead and
+shared gather controller retain four physical output/scratch slots, exact
+physical U32 keys, separate future/direct dispatch and raw-tail/EOS forecast
+before current gather. Result loans last through GPU/state completion; rotated
+pinned H2D sources invalidate only the affected suffix capture. Bench defaults
+read-ahead on with explicit off fallback, admits both dispatchers/helpers and
+all staging, waits on I/O notification FDs and exposes cache/thread metrics.
+Two focused C fixtures pass normally and with ASan/UBSan; strict runtime/client
+C17 syntax passes. GPU execution/performance acceptance is pending. The existing
+seven-row source integration inventory marks only this PLE row complete in
+source; MultiDecoder, pending GDN, collective QSA, request prefix/memory and
+complete sampling remain open.
+
 QSA packed input is now adapted in source. The original five Q8 matrices
 q/k/v/index-q/index-k occupy one37,949,440-byte owning raw allocation per
 attention layer, with exact original tensor views and no conversion or extra

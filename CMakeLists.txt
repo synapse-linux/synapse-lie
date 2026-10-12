@@ -1160,6 +1160,18 @@ add_library(lie_qwen4exp_ple_table STATIC
 target_include_directories(lie_qwen4exp_ple_table PUBLIC include)
 target_compile_features(lie_qwen4exp_ple_table PUBLIC c_std_17)
 target_link_libraries(lie_qwen4exp_ple_table PUBLIC lie_qwen4exp_gguf lie_row_gather Threads::Threads)
+add_library(lie_qwen4exp_ple_pipeline STATIC src/models/qwen4exp_ple_pipeline.c)
+target_include_directories(lie_qwen4exp_ple_pipeline PUBLIC include)
+target_compile_features(lie_qwen4exp_ple_pipeline PUBLIC c_std_17)
+target_link_libraries(lie_qwen4exp_ple_pipeline PUBLIC lie_qwen4exp_ple_table lie_read_ahead lie_io_pool)
+if(BUILD_TESTING)
+  add_executable(test-qwen4exp-ple-pipeline tests/test_qwen4exp_ple_pipeline.c
+    src/models/qwen4exp_ple_pipeline.c)
+  target_include_directories(test-qwen4exp-ple-pipeline PRIVATE include)
+  target_compile_options(test-qwen4exp-ple-pipeline PRIVATE -UNDEBUG)
+  target_link_libraries(test-qwen4exp-ple-pipeline PRIVATE lie_read_ahead lie_io_pool)
+  add_test(NAME qwen4exp-ple-pipeline-cpu COMMAND test-qwen4exp-ple-pipeline)
+endif()
 add_library(lie_model_json STATIC src/model_json.c)
 target_include_directories(lie_model_json PRIVATE include src)
 target_link_libraries(lie_model_json PRIVATE m)
@@ -1866,7 +1878,7 @@ if(LIE_CUDA_KERNELS)
   target_include_directories(lie_cuda_qwen4exp_runtime PUBLIC include)
   target_link_libraries(lie_cuda_qwen4exp_runtime PUBLIC
     lie_cuda_qwen4exp_compute lie_cuda_qwen4exp_state lie_cuda_qwen4exp_weights
-    lie_qwen4exp_ple_table lie_cuda_qwen4exp_workspace lie_cuda_memory
+    lie_qwen4exp_ple_table lie_qwen4exp_ple_pipeline lie_cuda_qwen4exp_workspace lie_cuda_memory
     lie_cuda_reduce lie_io CUDA::cudart Threads::Threads)
   add_library(lie_cuda_modelopt_gdn STATIC src/cuda_modelopt_gdn.c)
   target_include_directories(lie_cuda_modelopt_gdn PUBLIC include)

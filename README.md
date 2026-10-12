@@ -334,16 +334,22 @@ new original-Q8 packed attention input path (default separate). It replaces
 five projections plus pack with one projection, without converting weights.
 Host contracts pass; CUDA/model and phase-performance qualification are pending.
 
-`--io-workers 1..64` controls the persistent SSD PLE read pool (default4;
-64 selects the native Spark profile and16 the source fallback participant count).
-The matched8K comparison shows no gain for64 on the repeated physical-ID prompt,
-so the preceding4-participant default is retained. Its FIFO I/O worker counts
-as one participant, with up to63 precreated helpers; numerical submission
-remains on one owner. The pool is reused across trials, not created per token.
-Plan/trial records expose participants and requested stack bytes; all stacks
-are charged to the host/shared-memory budget before model allocation. Explicit4
-reproduces the preceding Q2 client's participant count. This SSD PLE reader is
-independent of optional SSD KV persistence.
+`--ple-read-ahead on|off` controls the new next-chunk PLE futures (default on).
+The runtime forecasts exact physical rows before the current gather, retains
+four pinned output/scratch slots, and reuses Spark's depth-two cache and separate
+future/direct lanes. Host ownership/EOS fixtures pass; original-model GPU and
+performance acceptance are pending. `off` retains the preceding gather path.
+
+`--io-workers 1..64` controls SSD PLE read participants (default4;64 selects
+the native Spark profile and16 the source fallback). With read-ahead enabled,
+maximum total I/O threads is N+1: two dispatchers and N-1 shared gather helpers.
+With it disabled, the FIFO worker and N-1 precreated helpers total N. Numerical
+submission remains on one owner. Pools are fixed per runtime/trial and reused
+across its tokens; stacks, keys and staging are charged before model allocation.
+Plan/trial records expose participants, maximum threads and requested stacks;
+read-ahead trials also expose cache hits/misses/duplicates. The earlier matched8K
+comparison found no gain for64 on repeated IDs, so4 remains default. This reader
+is independent of optional SSD KV persistence.
 It has no tokenizer, MTP or vision; greedy sampling uses the original BF16 GPU
 argmax and reads back only its winning index. Strict host syntax and CMake
 configuration pass. The earlier CUDA client builds on DGX Spark and accepts the

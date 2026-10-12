@@ -7,11 +7,12 @@
 #include "lie/cuda_qwen4exp_state.h"
 #include "lie/cuda_qwen4exp_weights.h"
 #include "lie/io.h"
+#include "lie/qwen4exp_ple_pipeline.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-#define LIE_CUDA_QWEN4EXP_RUNTIME_ABI 5u
+#define LIE_CUDA_QWEN4EXP_RUNTIME_ABI 6u
 typedef struct lie_cuda_qwen4exp_runtime lie_cuda_qwen4exp_runtime;
 typedef struct {
     uint32_t abi_version,struct_bytes;
@@ -29,6 +30,9 @@ typedef struct {
     /* bit0 prefill, bit1 decode; zero preserves separate input projections. */
     uint32_t gdn_projection_fusion,qsa_projection_fusion;
     /* qsa_projection_fusion uses the same independent PP1/TG2 mask. */
+    /* Optional depth-two SSD futures; workers counts shared row-read
+     * participants, excluding the borrowed direct dispatch worker. */
+    uint32_t ple_read_ahead,ple_workers;
     uint32_t reserved;
 } lie_cuda_qwen4exp_runtime_options;
 typedef enum {
@@ -54,8 +58,9 @@ typedef struct {
  * and a reusable interval-colored decoder arena. One-row decode captures the
  * compute prefix and PLE suffix separately; prefill remains direct, PLE SSD
  * gathering stays outside capture, and exact token position remains in state.
- * Tokens are physical IDs supplied by the caller. No tokenizer, model payload
- * conversion, worker, queue or HTTP dependency is created here. */
+ * Tokens are physical IDs supplied by the caller. With ple_read_ahead enabled,
+ * owns the fixed PLE future lane/helpers and three additional pinned outputs.
+ * No tokenizer, model payload conversion or HTTP dependency is created here. */
 lie_status lie_cuda_qwen4exp_runtime_create(
     const lie_qwen4exp_gguf *,lie_cuda_qwen4exp_weights *,
     lie_qwen4exp_ple_table *,lie_io *,lie_cuda_memory *,
@@ -83,6 +88,19 @@ lie_status lie_cuda_qwen4exp_runtime_begin_no_logits(lie_cuda_qwen4exp_runtime *
 lie_status lie_cuda_qwen4exp_runtime_begin_window(lie_cuda_qwen4exp_runtime *,
     const int32_t *physical_token_ids,uint32_t rows,uint32_t mode,
     uint32_t logits,lie_error *);
+/* Prefill with a known following chunk. Forecast is submitted BEFORE the
+ * current gather using the active window's raw tail; pressure may skip only
+ * that optional forecast. Current read admission remains mandatory. Next
+ * token storage is borrowed only during this call. Disabled read-ahead falls
+ * back to the ordinary window after validating the next chunk. */
+lie_status lie_cuda_qwen4exp_runtime_begin_prefetched(lie_cuda_qwen4exp_runtime *,
+    const int32_t *physical_token_ids,uint32_t rows,uint32_t logits,
+    const int32_t *next_token_ids,uint32_t next_rows,lie_error *);
+/* Borrowed reactor FDs; drain before advance/close retry. Future/helper0 and
+ * direct1; disabled future returns -1. GPU readiness is inspected separately. */
+int lie_cuda_qwen4exp_runtime_io_fd(const lie_cuda_qwen4exp_runtime *,unsigned kind);
+lie_status lie_cuda_qwen4exp_runtime_io_drain(lie_cuda_qwen4exp_runtime *,lie_error *);
+lie_status lie_cuda_qwen4exp_runtime_ple_snapshot(lie_cuda_qwen4exp_runtime *,lie_read_ahead_state *,lie_error *);
 lie_status lie_cuda_qwen4exp_runtime_advance(lie_cuda_qwen4exp_runtime *,
     uint32_t *ready,lie_error *);
 /* Copies only the committed final-logit row to caller host memory. `bytes`

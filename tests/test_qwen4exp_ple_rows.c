@@ -11,6 +11,9 @@ struct lie_cuda_qwen_state {
 };
 static lie_qwen4exp_gguf model;
 static lie_cuda_qwen_state state;
+const lie_qwen4exp_config *lie_qwen4exp_gguf_config(const lie_qwen4exp_gguf *m) {
+    static const lie_qwen4exp_config c={.vocabulary=1000};return m?&c:NULL;
+}
 
 lie_status lie_cuda_qwen_state_snapshot(lie_cuda_qwen_state *s,
     lie_cuda_qwen_state_status *out,lie_error *e) {
@@ -43,6 +46,37 @@ int main(void) {
     assert(lie_cuda_qwen4exp_ple_rows_plan(&model,&state,
         (lie_cuda_qwen_state_ticket){&state,41},ids,12,&count,&error)==LIE_OK);
     assert(count==12&&!memcmp(ids,expected,sizeof(expected)));
+
+    const int32_t next[]={6,999,7};
+    const int32_t raw_tail[]={5,4};
+    lie_qwen_ngram_options profile;lie_qwen4exp_ngram_options(&model,&profile,&error);
+    uint32_t forecast[12],reference[12];int32_t tail[2];
+    assert(lie_qwen_ngram_plan(&profile,raw_tail,2,next,3,reference,12,tail,2));
+    assert(lie_cuda_qwen4exp_ple_rows_forecast(&model,&state,
+        (lie_cuda_qwen_state_ticket){&state,41},next,3,forecast,12,&count,&error)==LIE_OK);
+    assert(count==12&&!memcmp(forecast,reference,sizeof(reference)));
+    assert(!memcmp(state.view.history,history,sizeof(history)));
+    /* One current token preserves older raw history; an EOS resets hashes,
+     * while the stored raw tail itself remains unchanged. */
+    const int32_t one[]={999},one_tail[]={999,2};
+    state.status.rows=1;state.view.rows=1;state.view.tokens=one;
+    assert(lie_qwen_ngram_plan(&profile,one_tail,2,next,3,reference,12,tail,2));
+    assert(lie_cuda_qwen4exp_ple_rows_forecast(&model,&state,
+        (lie_cuda_qwen_state_ticket){&state,41},next,3,forecast,12,&count,&error)==LIE_OK);
+    assert(!memcmp(forecast,reference,sizeof(reference)));
+    memset(forecast,0xA5,sizeof(forecast));count=0xFEEDu;
+    const int32_t bad[]={1000};
+    assert(lie_cuda_qwen4exp_ple_rows_forecast(&model,&state,
+        (lie_cuda_qwen_state_ticket){&state,41},bad,1,forecast,12,&count,&error)==LIE_INVALID);
+    assert(count==0xFEEDu&&((unsigned char *)forecast)[0]==0xA5);
+    assert(lie_cuda_qwen4exp_ple_rows_forecast(&model,&state,
+        (lie_cuda_qwen_state_ticket){&state,40},next,3,forecast,12,&count,&error)==LIE_INVALID);
+    assert(lie_cuda_qwen4exp_ple_rows_forecast(&model,&state,
+        (lie_cuda_qwen_state_ticket){&state,41},next,3,forecast,11,&count,&error)==LIE_BUFFER_SMALL);
+    assert(count==0xFEEDu&&((unsigned char *)forecast)[0]==0xA5);
+    assert(lie_cuda_qwen4exp_ple_rows_forecast(&model,&state,
+        (lie_cuda_qwen_state_ticket){&state,41},next,3,(uint32_t *)next,12,&count,&error)==LIE_INVALID);
+    state.status.rows=3;state.view.rows=3;state.view.tokens=tokens;
 
     memset(ids,0xA5,sizeof(ids));count=0xFEEDu;
     assert(lie_cuda_qwen4exp_ple_rows_plan(&model,&state,

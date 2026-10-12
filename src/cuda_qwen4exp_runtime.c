@@ -14,6 +14,7 @@
 typedef struct {
     lie_cuda_graph_capture prefix,suffix;
     uint32_t parity,cache_capacity,context_bucket;
+    const void *ple_host;
 } qwen4exp_decode_graph;
 
 struct lie_cuda_qwen4exp_runtime {
@@ -49,6 +50,10 @@ struct lie_cuda_qwen4exp_runtime {
     uint32_t *row_ids;
     size_t row_id_capacity,ple_scratch_bytes;
     void *ple_scratch;
+    void *ple_outputs[LIE_QWEN4EXP_PLE_PIPELINE_SLOTS];
+    lie_qwen4exp_ple_pipeline *ple_pipeline;
+    lie_read_ahead_ticket ple_read;
+    size_t ple_window_bytes;
     lie_cuda_qwen4exp_ple_stage_ticket ple_ticket;
     lie_io_result io_result;
     lie_cuda_qwen_state_ticket state_ticket;
@@ -57,7 +62,7 @@ struct lie_cuda_qwen4exp_runtime {
     lie_error pending_diagnostic;
     uint32_t has_ple_ticket,preple_submitted,compute_done,committed,vocabulary,memory_pinned;
     uint32_t graph_cache_limit,graph_cache_slots,graph_disabled;
-    uint32_t wants_logits,mode;
+    uint32_t wants_logits,mode,closing;
     uint64_t workspace_bytes,generation;
 };
 
@@ -242,6 +247,7 @@ static lie_status storage_sizes(const lie_qwen4exp_config *c,
        (o->qsa_tile_rows&& (o->qsa_tile_rows>256u||o->qsa_tile_rows>o->max_rows))||
        o->output_f32>1u||o->reserve_positions>16u||o->expert_decode_grouped>1u||o->shared_expert_fusion>3u||
        o->gdn_projection_fusion>3u||o->qsa_projection_fusion>3u||o->reserved||
+       o->ple_read_ahead>1u||o->ple_workers>64u||(o->ple_read_ahead&&!o->ple_workers)||
        !o->state_device_budget_bytes||!o->state_pinned_budget_bytes||
        !o->graph_device_budget_bytes||!o->graph_pinned_budget_bytes||
        !o->workspace_device_budget_bytes||!o->host_scratch_budget_bytes||
@@ -269,6 +275,20 @@ static lie_status cancel_and_seal(lie_cuda_qwen4exp_runtime *r,
     return LIE_OK;
 }
 static lie_status try_ple_submit(lie_cuda_qwen4exp_runtime *r,lie_error *e) {
+    if(r->ple_pipeline) {
+        uint32_t count=0,accepted=0;
+        lie_status s=lie_cuda_qwen4exp_ple_rows_plan(r->model,r->state,r->state_ticket,
+            r->row_ids,r->row_id_capacity,&count,e);
+        size_t scratch=0;
+        if(s==LIE_OK)s=lie_qwen4exp_ple_table_gather_layout(r->table,count,
+            &r->ple_window_bytes,&scratch,e);
+        if(s==LIE_OK)s=lie_qwen4exp_ple_pipeline_gather(r->ple_pipeline,r->row_ids,
+            count,&r->ple_read,&accepted,e);
+        if(s!=LIE_OK)return cancel_and_seal(r,s,e);
+        r->has_ple_ticket=accepted;
+        r->phase=accepted?LIE_QWEN4EXP_RUNTIME_PLE_IO:LIE_QWEN4EXP_RUNTIME_PLE_ADMISSION;
+        return LIE_OK;
+    }
     lie_cuda_span host;
     lie_cuda_qwen4exp_graph_init_options options;
     lie_status s=lie_cuda_qwen4exp_graph_storage_options_get(r->storage,&options,e);
@@ -336,15 +356,25 @@ lie_status lie_cuda_qwen4exp_runtime_create(
         &ple_output,&ple_scratch,e);if(s!=LIE_OK)return s;
     uint64_t sample_host_bytes=(!o->output_f32&&config->vocabulary>1u)?
         sizeof(int64_t):0u;
+    lie_qwen4exp_ple_pipeline_sizes pipeline_sizes={0};
+    lie_qwen4exp_ple_pipeline_options pipeline_options={.max_count=(uint32_t)id_count,
+        .workers=o->ple_workers,.host_budget_bytes=o->host_scratch_budget_bytes};
+    uint64_t ple_owned=ple_scratch,extra_pinned=0;
+    if(o->ple_read_ahead) {
+        s=lie_qwen4exp_ple_pipeline_plan(table,&pipeline_options,&pipeline_sizes,e);
+        if(s!=LIE_OK)return s;
+        ple_owned=pipeline_sizes.own_host_bytes+pipeline_sizes.worker_stack_bytes;
+        extra_pinned=(uint64_t)ple_output*(LIE_QWEN4EXP_PLE_PIPELINE_SLOTS-1u);
+    }
     if(ple_output>ple_host_bytes||sample_host_bytes>o->host_scratch_budget_bytes||
-       ple_scratch>o->host_scratch_budget_bytes-sample_host_bytes||
+       ple_owned>o->host_scratch_budget_bytes-sample_host_bytes||
        ple_scratch>SIZE_MAX||id_bytes>SIZE_MAX-ple_scratch)
         return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp runtime PLE and sampling staging exceed their admitted host budget");
     size_t metadata=sizeof(lie_cuda_qwen4exp_runtime);
     if(graph_metadata>SIZE_MAX-metadata||
        id_bytes>SIZE_MAX-metadata-(size_t)graph_metadata||
-       ple_scratch>SIZE_MAX-metadata-(size_t)graph_metadata-(size_t)id_bytes||
-       metadata+(size_t)graph_metadata+(size_t)id_bytes+ple_scratch>
+       ple_owned>SIZE_MAX-metadata-(size_t)graph_metadata-(size_t)id_bytes||
+       metadata+(size_t)graph_metadata+(size_t)id_bytes+ple_owned>
            o->metadata_budget_bytes)
         return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp runtime metadata exceeds its budget");
     lie_cuda_qwen4exp_weights_state weight_state;
@@ -374,6 +404,8 @@ lie_status lie_cuda_qwen4exp_runtime_create(
     lie_cuda_qwen4exp_graph_storage_sizes graph_sizes;
     s=lie_cuda_qwen4exp_graph_storage_plan(model,&graph_options,&graph_sizes,e);
     if(s!=LIE_OK)return s;
+    if(extra_pinned>o->graph_pinned_budget_bytes-graph_sizes.storage.pinned_bytes)
+        return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp PLE futures exceed pinned host admission");
     if(graph_sizes.graph.ple_words_host_bytes<ple_host_bytes)
         return fail(e,LIE_INVALID,"Qwen4Exp graph PLE host plane is smaller than the table gather plan");
 
@@ -382,7 +414,9 @@ lie_status lie_cuda_qwen4exp_runtime_create(
     r->owner=pthread_self();r->device=-1;r->model=model;r->weights=weights;
     r->table=table;r->io=io;r->memory=memory;r->options=*o;
     r->vocabulary=config->vocabulary;r->row_id_capacity=(size_t)id_count;
-    r->ple_scratch_bytes=ple_scratch;r->phase=LIE_QWEN4EXP_RUNTIME_IDLE;
+    r->ple_scratch_bytes=o->ple_read_ahead?
+        pipeline_sizes.scratch_bytes*LIE_QWEN4EXP_PLE_PIPELINE_SLOTS:ple_scratch;
+    r->phase=LIE_QWEN4EXP_RUNTIME_IDLE;
     r->graph_cache_limit=(uint32_t)graph_limit;r->graph_cache_slots=graph_slots;
     r->decode_graphs=calloc((size_t)graph_entry_count,sizeof(*r->decode_graphs));
     if(!r->decode_graphs) {
@@ -430,8 +464,10 @@ lie_status lie_cuda_qwen4exp_runtime_create(
     size_t scratch_alloc=0;
     if(!round_up(ple_scratch,64u,&scratch_alloc))
         return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp runtime PLE scratch alignment overflows");
-    r->ple_scratch=aligned_alloc(64u,scratch_alloc?scratch_alloc:64u);
-    if(!r->ple_scratch)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate Qwen4Exp runtime PLE scratch");
+    if(!o->ple_read_ahead) {
+        r->ple_scratch=aligned_alloc(64u,scratch_alloc?scratch_alloc:64u);
+        if(!r->ple_scratch)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate Qwen4Exp runtime PLE scratch");
+    }
 
     s=lie_cuda_qwen4exp_state_create_shared(model,&state_options,
         o->reserve_positions,memory,&r->state,e);if(s!=LIE_OK)return s;
@@ -442,6 +478,15 @@ lie_status lie_cuda_qwen4exp_runtime_create(
     if(s!=LIE_OK)return s;
     if(graph.stream!=r->stream)
         return fail(e,LIE_INVALID,"Qwen4Exp reduction and model graph do not share the ordered CUDA queue");
+    if(o->ple_read_ahead) {
+        r->ple_outputs[0]=graph.ple_words_host.data;
+        for(uint32_t i=1;i<LIE_QWEN4EXP_PLE_PIPELINE_SLOTS;++i) {
+            s=cuda_ok(cudaHostAlloc(&r->ple_outputs[i],ple_output,cudaHostAllocPortable),e);
+            if(s!=LIE_OK)return s;
+        }
+        s=lie_qwen4exp_ple_pipeline_create(table,io,r->ple_outputs,ple_output,
+            &pipeline_options,&r->ple_pipeline,e);if(s!=LIE_OK)return s;
+    }
     s=lie_cuda_qwen4exp_graph_init(model,weights,&graph,r->layers,r->recurrent,
         r->attention,&r->ple,&r->compute,e);if(s!=LIE_OK)return s;
     bind_phase_policy(r,LIE_CUDA_QMM_DECODE);
@@ -453,15 +498,25 @@ lie_status lie_cuda_qwen4exp_runtime_create(
 }
 
 static lie_status begin(lie_cuda_qwen4exp_runtime *r,
-    const int32_t *ids,uint32_t rows,uint32_t mode,uint32_t logits,lie_error *e) {
+    const int32_t *ids,uint32_t rows,uint32_t mode,uint32_t logits,
+    const int32_t *next,uint32_t next_rows,lie_error *e) {
     lie_status s=owner(r,e);if(s!=LIE_OK)return s;
-    if(r->phase!=LIE_QWEN4EXP_RUNTIME_IDLE||!ids||!rows||rows>r->options.max_rows||
+    if(r->closing||r->phase!=LIE_QWEN4EXP_RUNTIME_IDLE||!ids||!rows||rows>r->options.max_rows||
        mode>LIE_CUDA_QMM_PREFILL||logits>1u||(!logits&&mode!=LIE_CUDA_QMM_PREFILL))
         return fail(e,LIE_INVALID,"Qwen4Exp runtime cannot begin another window");
+    if((next_rows&&!next)||(!next_rows&&next)||next_rows>r->options.max_rows||
+       (next_rows&&(mode!=LIE_CUDA_QMM_PREFILL||logits))||
+       (next&&(uintptr_t)next%_Alignof(int32_t))||
+       (next_rows&&(size_t)next_rows*sizeof(*next)>UINTPTR_MAX-(uintptr_t)next))
+        return fail(e,LIE_INVALID,"Invalid Qwen4Exp next-chunk forecast");
+    for(uint32_t i=0;i<next_rows;++i)
+        if(next[i]<0||(uint32_t)next[i]>=r->vocabulary)
+            return fail(e,LIE_INVALID,"Qwen4Exp next-chunk token is outside vocabulary");
     lie_cuda_qwen_state_status state;
     s=lie_cuda_qwen_state_snapshot(r->state,&state,e);if(s!=LIE_OK)return s;
     if(state.position>r->options.context_capacity||
-       rows>r->options.context_capacity-state.position)
+       rows>r->options.context_capacity-state.position||
+       next_rows>r->options.context_capacity-state.position-rows)
         return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp window exceeds admitted model context");
     uint32_t cache_before=0;
     s=lie_cuda_qwen_state_cache_capacity(r->state,&cache_before,e);
@@ -530,6 +585,16 @@ static lie_status begin(lie_cuda_qwen4exp_runtime *r,
     s=logits&&mode==LIE_CUDA_QMM_DECODE?graph_for_window(r,rows,state.current,cache_capacity,
         state.position+rows,&r->active_graph,e):LIE_OK;
     if(s!=LIE_OK)return cancel_and_seal(r,s,e);
+    if(next_rows&&r->ple_pipeline) {
+        uint32_t count=0,accepted=0;
+        s=lie_cuda_qwen4exp_ple_rows_forecast(r->model,r->state,r->state_ticket,
+            next,next_rows,r->row_ids,r->row_id_capacity,&count,e);
+        if(s==LIE_OK)s=lie_qwen4exp_ple_pipeline_prefetch(r->ple_pipeline,
+            r->row_ids,count,&accepted,e);
+        if(s!=LIE_OK)return cancel_and_seal(r,s,e);
+        /* Optional future pressure never suppresses the mandatory current
+         * gather. Both calls copy their keys before reusing row_ids. */
+    }
     r->phase=LIE_QWEN4EXP_RUNTIME_PLE_ADMISSION;
     s=try_ple_submit(r,e);if(s!=LIE_OK)return s;
     if(r->phase==LIE_QWEN4EXP_RUNTIME_PLE_ADMISSION||
@@ -557,23 +622,33 @@ static lie_status begin(lie_cuda_qwen4exp_runtime *r,
 
 lie_status lie_cuda_qwen4exp_runtime_begin(lie_cuda_qwen4exp_runtime *r,
     const int32_t *ids,uint32_t rows,lie_error *e) {
-    return begin(r,ids,rows,rows==1u?LIE_CUDA_QMM_DECODE:LIE_CUDA_QMM_PREFILL,1u,e);
+    return begin(r,ids,rows,rows==1u?LIE_CUDA_QMM_DECODE:LIE_CUDA_QMM_PREFILL,1u,NULL,0,e);
 }
 
 lie_status lie_cuda_qwen4exp_runtime_begin_no_logits(lie_cuda_qwen4exp_runtime *r,
     const int32_t *ids,uint32_t rows,lie_error *e) {
-    return begin(r,ids,rows,LIE_CUDA_QMM_PREFILL,0u,e);
+    return begin(r,ids,rows,LIE_CUDA_QMM_PREFILL,0u,NULL,0,e);
 }
 
 lie_status lie_cuda_qwen4exp_runtime_begin_window(lie_cuda_qwen4exp_runtime *r,
     const int32_t *ids,uint32_t rows,uint32_t mode,uint32_t logits,lie_error *e) {
-    return begin(r,ids,rows,mode,logits,e);
+    return begin(r,ids,rows,mode,logits,NULL,0,e);
+}
+
+lie_status lie_cuda_qwen4exp_runtime_begin_prefetched(lie_cuda_qwen4exp_runtime *r,
+    const int32_t *ids,uint32_t rows,uint32_t logits,const int32_t *next,
+    uint32_t next_rows,lie_error *e) {
+    return begin(r,ids,rows,LIE_CUDA_QMM_PREFILL,logits,next,next_rows,e);
 }
 
 static lie_status release_ple(lie_cuda_qwen4exp_runtime *r,lie_error *e) {
     if(!r->has_ple_ticket)return LIE_OK;
-    lie_status s=lie_qwen4exp_ple_table_gather_release(r->io,r->ple_ticket.gather,e);
-    if(s==LIE_OK) { r->has_ple_ticket=0;memset(&r->ple_ticket,0,sizeof(r->ple_ticket)); }
+    lie_status s=r->ple_pipeline?lie_qwen4exp_ple_pipeline_release(r->ple_pipeline,r->ple_read,e):
+        lie_qwen4exp_ple_table_gather_release(r->io,r->ple_ticket.gather,e);
+    if(s==LIE_OK) {
+        r->has_ple_ticket=0;memset(&r->ple_ticket,0,sizeof(r->ple_ticket));
+        memset(&r->ple_read,0,sizeof(r->ple_read));
+    }
     return s;
 }
 
@@ -593,14 +668,23 @@ lie_status lie_cuda_qwen4exp_runtime_advance(lie_cuda_qwen4exp_runtime *r,
         if(r->phase==LIE_QWEN4EXP_RUNTIME_PLE_ADMISSION)return LIE_OK;
     }
     if(r->phase==LIE_QWEN4EXP_RUNTIME_PLE_IO) {
-        const lie_io_status taken=lie_io_take_ticket(r->io,
-            r->ple_ticket.gather.io,&r->io_result);
-        if(taken==LIE_IO_WOULD_BLOCK)return LIE_OK;
-        s=io_status(taken,e);if(s!=LIE_OK)return s;
-        if(r->io_result.status!=LIE_OK||r->io_result.cancelled) {
-            r->pending_error=r->io_result.cancelled?LIE_CANCELLED:r->io_result.status;
+        lie_qwen4exp_ple_pipeline_result gathered={0};
+        if(r->ple_pipeline) {
+            s=lie_qwen4exp_ple_pipeline_observe(r->ple_pipeline,r->ple_read,&gathered,e);
+            if(s!=LIE_OK)return s;
+            if(!gathered.ready)return LIE_OK;
+        } else {
+            const lie_io_status taken=lie_io_take_ticket(r->io,
+                r->ple_ticket.gather.io,&r->io_result);
+            if(taken==LIE_IO_WOULD_BLOCK)return LIE_OK;
+            s=io_status(taken,e);if(s!=LIE_OK)return s;
+            gathered.status=r->io_result.status;gathered.cancelled=r->io_result.cancelled;
+            gathered.error=r->io_result.error;
+        }
+        if(gathered.status!=LIE_OK||gathered.cancelled) {
+            r->pending_error=gathered.cancelled?LIE_CANCELLED:gathered.status;
             if(e) {
-                if(r->io_result.error.message[0]) *e=r->io_result.error;
+                if(gathered.error.message[0]) *e=gathered.error;
                 else fail(e,r->pending_error,"Qwen4Exp PLE SSD gather failed");
             }
             lie_error original={0};if(e)original=*e;
@@ -614,8 +698,20 @@ lie_status lie_cuda_qwen4exp_runtime_advance(lie_cuda_qwen4exp_runtime *r,
         } else {
             if(!r->preple_submitted)
                 s=fail(e,LIE_INVALID,"Qwen4Exp PLE gather completed before its decoder prefix was queued");
-            else s=lie_cuda_qwen4exp_compute_bind_ple_stage(&r->compute,r->state,
-                r->state_ticket,&r->ple_ticket,&r->io_result,e);
+            else if(r->ple_pipeline) {
+                if(!gathered.data||(uintptr_t)gathered.data%_Alignof(uint16_t)||
+                   gathered.bytes!=r->ple_window_bytes)
+                    s=fail(e,LIE_INVALID,"Qwen4Exp PLE future result differs from its active row plan");
+                else {
+                    r->compute.ple_words_host=(lie_cuda_span){(void *)gathered.data,gathered.bytes};
+                    /* Suffix captures include the H2D source. A rotated slot
+                     * requires a new suffix, never replay a stale host loan. */
+                    if(r->active_graph&&r->active_graph->suffix.finished&&
+                       r->active_graph->ple_host!=gathered.data)
+                        s=lie_cuda_graph_capture_close(r->graph_context,&r->active_graph->suffix,e);
+                }
+            } else s=lie_cuda_qwen4exp_compute_bind_ple_stage(&r->compute,r->state,
+                    r->state_ticket,&r->ple_ticket,&r->io_result,e);
             if(s==LIE_OK) {
                 if(r->active_graph&&r->active_graph->suffix.finished)
                     s=graph_launch(r,r->active_graph,1,e);
@@ -625,6 +721,8 @@ lie_status lie_cuda_qwen4exp_runtime_advance(lie_cuda_qwen4exp_runtime *r,
                         lie_cuda_qwen4exp_compute_enqueue_from_ple_no_logits(&r->compute,e);
                     if(s==LIE_OK&&r->active_graph)
                         s=graph_capture(r,r->active_graph,1,e);
+                    if(s==LIE_OK&&r->active_graph&&r->active_graph->suffix.finished)
+                        r->active_graph->ple_host=r->compute.ple_words_host.data;
                 }
             }
             if(s==LIE_OK)s=lie_cuda_qwen_state_seal(r->state,r->state_ticket,
@@ -663,6 +761,21 @@ lie_status lie_cuda_qwen4exp_runtime_advance(lie_cuda_qwen4exp_runtime *r,
         r->phase=LIE_QWEN4EXP_RUNTIME_READY;*ready=1;return LIE_OK;
     }
     return LIE_OK;
+}
+
+int lie_cuda_qwen4exp_runtime_io_fd(const lie_cuda_qwen4exp_runtime *r,unsigned kind) {
+    if(!r||kind>1u)return -1;
+    return r->ple_pipeline?lie_qwen4exp_ple_pipeline_fd(r->ple_pipeline,kind):
+        (kind?lie_io_fd(r->io):-1);
+}
+lie_status lie_cuda_qwen4exp_runtime_io_drain(lie_cuda_qwen4exp_runtime *r,lie_error *e) {
+    lie_status s=owner(r,e);if(s!=LIE_OK)return s;
+    return r->ple_pipeline?lie_qwen4exp_ple_pipeline_drain(r->ple_pipeline,e):io_status(lie_io_drain(r->io),e);
+}
+lie_status lie_cuda_qwen4exp_runtime_ple_snapshot(lie_cuda_qwen4exp_runtime *r,lie_read_ahead_state *out,lie_error *e) {
+    lie_status s=owner(r,e);if(s!=LIE_OK)return s;
+    if(!r->ple_pipeline)return fail(e,LIE_UNSUPPORTED,"Qwen4Exp PLE read-ahead is disabled");
+    return lie_qwen4exp_ple_pipeline_snapshot(r->ple_pipeline,out,e);
 }
 
 lie_status lie_cuda_qwen4exp_runtime_logits_copy(
@@ -764,6 +877,10 @@ lie_status lie_cuda_qwen4exp_runtime_close(
        r->phase==LIE_QWEN4EXP_RUNTIME_PLE_IO||
        r->phase==LIE_QWEN4EXP_RUNTIME_FORWARD||r->has_ple_ticket)
         return fail(e,LIE_INVALID,"Qwen4Exp runtime still has active SSD or GPU work");
+    r->closing=1;
+    if(r->ple_pipeline) {
+        s=lie_qwen4exp_ple_pipeline_close(&r->ple_pipeline,e);if(s!=LIE_OK)return s;
+    }
     if(r->stream) {s=cuda_ok(cudaStreamSynchronize(r->stream),e);if(s!=LIE_OK)return s;}
     s=graph_close(r,e);if(s!=LIE_OK)return s;
     if(r->argmax_scratch.data) {
@@ -781,6 +898,12 @@ lie_status lie_cuda_qwen4exp_runtime_close(
     if(r->argmax_host) {s=cuda_ok(cudaFreeHost(r->argmax_host),e);if(s!=LIE_OK)return s;r->argmax_host=NULL;}
     if(r->workspace) {s=lie_cuda_qwen4exp_workspace_close(&r->workspace,e);if(s!=LIE_OK)return s;}
     if(r->state) {s=lie_cuda_qwen_state_close(&r->state,e);if(s!=LIE_OK)return s;}
+    for(uint32_t i=1;i<LIE_QWEN4EXP_PLE_PIPELINE_SLOTS;++i) {
+        if(r->ple_outputs[i]) {
+            s=cuda_ok(cudaFreeHost(r->ple_outputs[i]),e);if(s!=LIE_OK)return s;
+            r->ple_outputs[i]=NULL;
+        }
+    }
     if(r->storage) {s=lie_cuda_qwen4exp_graph_storage_close(&r->storage,e);if(s!=LIE_OK)return s;}
     if(r->memory_pinned) {s=lie_cuda_memory_unpin(r->memory,e);if(s!=LIE_OK)return s;r->memory_pinned=0;}
     free(r->row_ids);r->row_ids=NULL;

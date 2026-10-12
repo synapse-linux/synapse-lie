@@ -581,15 +581,15 @@ actual runtime selector and original-weight parent allocation. GPU compilation,
 original-model execution and independent speed/quality acceptance are pending;
 it is not included as an executed optimization in the table above.
 
-| Still to bind/adapt from the source engine | Concrete missing behavior |
+| Source integration status | Concrete behavior / remaining scope |
 | --- | --- |
-| MultiDecoder controller | Source request slots, cohort selection, native multi-request decode and mixed prefill/decode on one numerical queue. |
-| GDN multi/pending cycle | Front/tree/back, retained K/V/G/beta operands, pending rows, accepted-prefix replay and delayed convolution/state commit. |
-| QSA collective decode | AttnStep/multi tables, independent per-slot positions, cache pointers and capacities instead of serial state. |
-| PLE next-piece futures | Forecast before current gather, exact-key read-ahead/cache and source future/direct lanes across prompt chunks. Current prefix overlap is only one window. |
-| Request prefix cache | Longest-match retention/fork/restore of complete recurrent/KV/PLE/history state, tied to Q2 request slots. Dynamic allocation itself is already connected. |
-| Request memory policy | Original admission, wait/termination and growth policy across multiple model slots. |
-| Complete sampling binding | Existing shared GPU sampler/filter/penalty/grammar/logprob contracts connected to Q2 outputs rather than physical-ID greedy only. |
+| [ ] MultiDecoder controller | Source request slots, cohort selection, native multi-request decode and mixed prefill/decode on one numerical queue. |
+| [ ] GDN multi/pending cycle | Front/tree/back, retained K/V/G/beta operands, pending rows, accepted-prefix replay and delayed convolution/state commit. |
+| [ ] QSA collective decode | AttnStep/multi tables, independent per-slot positions, cache pointers and capacities instead of serial state. |
+| [x] PLE next-piece futures (source binding; GPU acceptance pending) | Forecast raw active tail before current gather; exact U32-key depth-two cache; independent future/direct lanes and shared SSD gather pool. Four pinned outputs remain loaned through H2D/state completion. Runtime ABI6 and bench bind this path, with explicit off fallback. |
+| [ ] Request prefix cache | Longest-match retention/fork/restore of complete recurrent/KV/PLE/history state, tied to Q2 request slots. Dynamic allocation itself is already connected. |
+| [ ] Request memory policy | Original admission, wait/termination and growth policy across multiple model slots. |
+| [ ] Complete sampling binding | Existing shared GPU sampler/filter/penalty/grammar/logprob contracts connected to Q2 outputs rather than physical-ID greedy only. |
 
 Text/tokenizer/request preparation and the Q2 provider for HTTP/direct client
 selection also need integration; these are client/core bindings rather than
@@ -611,3 +611,40 @@ workspace-selected source Q8 policy; they are superseded paths rather than
 missing numerical optimizations. Source kernels with different quantization
 must be adapted to actual Q2/Q8/native types; format differences alone are no
 performance rejection criterion.
+
+## Original BF16 PLE next-piece controller — October 12, 2026
+
+`qwen4exp_ple_pipeline.c` reuses the shared Spark `read_ahead` and `io_pool`
+controllers, adapting only the row key and single BF16 gather plane. It copies
+exact physical U32 keys, caches two eligible futures in four physical slots,
+keeps evicted reads alive until actual completion, and serializes whole SSD
+gathers on the original shared mutex. It borrows the direct dispatch queue,
+table and pinned outputs. Owned future dispatch, lazy helpers, scratch, keys,
+queue metadata and maximum512KiB worker stacks are admitted before startup.
+No extra numerical owner or compute stream is introduced.
+
+Runtime ABI6 supports next-chunk forecasts computed from the active window's
+raw newest-first tail, preserving EOS segment resets without publishing state.
+Forecast submission precedes current gather; optional pressure skips only the
+forecast. Current I/O remains mandatory and nonblocking. A successful result
+must match the exact active output extent and retains its exclusive loan through
+GPU/state completion. Decode suffix captures include a pinned H2D source: when
+read-ahead rotates that pointer, the runtime retires/recaptures the suffix.
+Checked close retires unused futures and owned producers before freeing buffers.
+
+Bench defaults `--ple-read-ahead on`; `off` retains the earlier single-gather
+path for comparison. `--io-workers N` still bounds participants in each gather;
+with read-ahead, maximum total I/O threads is N+1 (future/direct dispatchers
+plus N-1 shared helpers), and there remains one numerical submission owner.
+Helpers and the future lane live per runtime/trial, never per token. The plan
+accounts four scratch/output slots and both dispatch stacks; trial JSON exposes
+cache hits, current misses, duplicate forecasts and submitted reads. Waiting
+for SSD uses the exposed notification FDs; CUDA forward still uses the existing
+nonblocking state poll with a200us client fallback.
+
+Focused real-queue/synthetic-reader and raw-tail/EOS fixtures pass2/2 normally
+and with ASan/UBSan. Strict C17 runtime/client syntax passes using declarations
+from the retained test CUDA stub. Evidence, including initial construction and
+compiler failures with actual exit codes, is preserved under
+`evidence/qwen38-antirez-dgxspark/ple-next-piece-local-20261012-r1/`. These checks
+are not original-weight GPU execution, speed evidence or whole-engine parity.
