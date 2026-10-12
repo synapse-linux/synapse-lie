@@ -2,12 +2,22 @@
 #ifndef LIE_CUDA_QWEN4EXP_STATE_H
 #define LIE_CUDA_QWEN4EXP_STATE_H
 #include "lie/cuda_qwen4exp_compute.h"
+#include "lie/cuda_gdn_pending.h"
 #include "lie/cuda_qwen_state.h"
 #include "lie/qwen4exp_gguf.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
 #define LIE_CUDA_QWEN4EXP_COHORT_MAX_SLOTS 16u
+#define LIE_CUDA_QWEN4EXP_GDN_COHORT_MAX_LAYERS 36u
+/* Stable HOST state descriptors retained by lie_cuda_gdn_cycle_begin through
+ * the shared GDN candidate/acceptance frontier. Per-request State remains the
+ * owner of these device banks; this adapter only selects the active bank. */
+typedef struct {
+    lie_cuda_gdn_pending_state pending;
+    lie_cuda_span convolution[LIE_CUDA_QWEN4EXP_GDN_COHORT_MAX_LAYERS];
+    lie_cuda_span recurrent[LIE_CUDA_QWEN4EXP_GDN_COHORT_MAX_LAYERS];
+} lie_cuda_qwen4exp_gdn_cohort_state;
 /* Adapts the validated Qwen4Exp autoregressive schedule to LIE's shared
  * dynamic state/cache implementation. Capacity cannot exceed model context;
  * this does not create model weights or an inference graph. */
@@ -20,6 +30,16 @@ lie_status lie_cuda_qwen4exp_state_create(const lie_qwen4exp_gguf *,
 lie_status lie_cuda_qwen4exp_state_create_shared(const lie_qwen4exp_gguf *,
     const lie_cuda_qwen_state_options *,uint32_t reserve_positions,
     lie_cuda_memory *,lie_cuda_qwen_state **,lie_error *);
+
+/* Construct the shared TensorFold GDN pending-state table for a decode
+ * cohort. Stable nonzero stream_ids identify the same request across rounds.
+ * The caller retains `out` unchanged through cycle completion and acceptance.
+ * This performs metadata validation only; it does not begin the cycle or
+ * mutate any State. */
+lie_status lie_cuda_qwen4exp_gdn_cohort_bind_states(
+    const lie_qwen4exp_gguf *,lie_cuda_qwen_state *const *,
+    const lie_cuda_qwen_state_ticket *,const uint64_t *,uint32_t,
+    lie_cuda_qwen4exp_gdn_cohort_state *,uint32_t,lie_error *);
 
 /* Bind one ACTIVE Qwen state window to the already weighted 48-layer graph.
  * The ticket must identify the current ACTIVE generation. This transaction

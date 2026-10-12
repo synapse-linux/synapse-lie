@@ -19,6 +19,7 @@ static int span_has(lie_cuda_span s,uint64_t bytes) {
     uintptr_t p=(uintptr_t)s.data;
     return p&&bytes<=s.bytes&&bytes<=UINTPTR_MAX-p;
 }
+static int valid_host(const void *,uint64_t,size_t);
 static int streams_match(void *expected,const void *const *streams,uint32_t count) {
     if(!expected)return 0;
     for(uint32_t i=0;i<count;++i)if(streams[i]!=expected)return 0;
@@ -112,6 +113,132 @@ static int slice(lie_cuda_span source,uint64_t offset,uint64_t bytes,
     if(!out||!base||offset>source.bytes||bytes>source.bytes-offset||
        offset>UINTPTR_MAX-base)return 0;
     *out=(lie_cuda_span){(void *)(base+(uintptr_t)offset),bytes};return 1;
+}
+
+static int span_overlap(lie_cuda_span a,lie_cuda_span b) {
+    uintptr_t x=(uintptr_t)a.data,y=(uintptr_t)b.data;
+    return a.bytes&&b.bytes&&x&&y&&
+        (x<y?y-x<a.bytes:x-y<b.bytes);
+}
+
+lie_status lie_cuda_qwen4exp_gdn_cohort_bind_states(
+    const lie_qwen4exp_gguf *model,lie_cuda_qwen_state *const *states,
+    const lie_cuda_qwen_state_ticket *tickets,const uint64_t *stream_ids,
+    uint32_t count,lie_cuda_qwen4exp_gdn_cohort_state *out,
+    uint32_t out_capacity,lie_error *e) {
+    if(!model||!states||!tickets||!stream_ids||!out||
+       count<2u||count>LIE_CUDA_QWEN4EXP_COHORT_MAX_SLOTS||out_capacity<count||
+       (uintptr_t)states%_Alignof(lie_cuda_qwen_state *)||
+       (uintptr_t)tickets%_Alignof(lie_cuda_qwen_state_ticket)||
+       (uintptr_t)stream_ids%_Alignof(uint64_t)||
+       (uintptr_t)out%_Alignof(lie_cuda_qwen4exp_gdn_cohort_state))
+        return fail(e,LIE_INVALID,"Invalid Qwen4Exp shared GDN cohort state arguments");
+    const uint64_t state_bytes=(uint64_t)count*sizeof(*states);
+    const uint64_t ticket_bytes=(uint64_t)count*sizeof(*tickets);
+    const uint64_t id_bytes=(uint64_t)count*sizeof(*stream_ids);
+    const uint64_t out_bytes=(uint64_t)count*sizeof(*out);
+    if(!valid_host(states,state_bytes,_Alignof(lie_cuda_qwen_state *))||
+       !valid_host(tickets,ticket_bytes,_Alignof(lie_cuda_qwen_state_ticket))||
+       !valid_host(stream_ids,id_bytes,_Alignof(uint64_t))||
+       !valid_host(out,out_bytes,_Alignof(lie_cuda_qwen4exp_gdn_cohort_state)))
+        return fail(e,LIE_INVALID,"Qwen4Exp shared GDN cohort metadata extent overflows");
+    const lie_cuda_span input_spans[]={
+        {(void *)states,state_bytes},{(void *)tickets,ticket_bytes},
+        {(void *)stream_ids,id_bytes}};
+    for(uint32_t i=0;i<3u;++i)
+        if(span_overlap(input_spans[i],(lie_cuda_span){out,out_bytes}))
+            return fail(e,LIE_INVALID,"Qwen4Exp shared GDN cohort output overlaps its input metadata");
+    const lie_qwen4exp_config *profile=lie_qwen4exp_gguf_config(model);
+    if(!profile||profile->trunk_layers!=LIE_QWEN4EXP_Q2_LAYERS||
+       profile->recurrent_layers>LIE_CUDA_QWEN4EXP_GDN_COHORT_MAX_LAYERS)
+        return fail(e,LIE_INVALID,"Qwen4Exp model has unsupported shared GDN cohort geometry");
+
+    lie_cuda_qwen4exp_gdn_cohort_state staged[LIE_CUDA_QWEN4EXP_COHORT_MAX_SLOTS];
+    memset(staged,0,sizeof(staged));
+    lie_qwen_mlx_config expected;
+    lie_status s=lie_qwen4exp_state_config(model,&expected,e);if(s!=LIE_OK)return s;
+    uint32_t recurrent_count=0;void *stream=NULL;
+    const uint64_t recurrent_bytes=(uint64_t)expected.value_heads*expected.key_dim*
+        expected.value_dim*sizeof(float);
+    const uint64_t convolution_bytes=3u*(2u*expected.key_heads+expected.value_heads)*
+        expected.key_dim*sizeof(uint16_t);
+    for(uint32_t layer=0;layer<LIE_QWEN4EXP_Q2_LAYERS;++layer) {
+        const lie_qwen4exp_layer *fact=lie_qwen4exp_gguf_layer(model,layer);
+        if(!fact)return fail(e,LIE_INVALID,"Qwen4Exp shared GDN schedule is incomplete");
+        if(fact->kind==LIE_QWEN4EXP_RECURRENT)++recurrent_count;
+        else if(fact->kind!=LIE_QWEN4EXP_QSA_ATTENTION)
+            return fail(e,LIE_INVALID,"Qwen4Exp shared GDN schedule has an unsupported layer");
+    }
+    if(recurrent_count!=profile->recurrent_layers)
+        return fail(e,LIE_INVALID,"Qwen4Exp shared GDN count differs from model metadata");
+
+    for(uint32_t slot=0;slot<count;++slot) {
+        if(!states[slot]||tickets[slot].owner!=states[slot]||!tickets[slot].generation||
+           !stream_ids[slot])
+            return fail(e,LIE_INVALID,"Qwen4Exp shared GDN cohort contains an invalid State ticket or stream ID");
+        for(uint32_t prior=0;prior<slot;++prior)
+            if(stream_ids[prior]==stream_ids[slot])
+                return fail(e,LIE_INVALID,"Qwen4Exp shared GDN cohort stream IDs must be unique");
+        lie_cuda_qwen_state_status status;
+        s=lie_cuda_qwen_state_snapshot(states[slot],&status,e);if(s!=LIE_OK)return s;
+        lie_cuda_qwen_state_view view;
+        s=lie_cuda_qwen_state_borrow(states[slot],&view,e);if(s!=LIE_OK)return s;
+        const lie_qwen_mlx_config *actual=NULL;
+        const lie_cuda_qwen_state_options *options=NULL;
+        s=lie_cuda_qwen_state_configuration(states[slot],&actual,&options,e);
+        if(s!=LIE_OK)return s;
+        if(!actual||!options||!same_state_config(actual,&expected)||
+           status.phase!=LIE_QWEN_STATE_ACTIVE||status.generation!=tickets[slot].generation||
+           !status.rows||status.current>1u||status.rows>options->max_rows||
+           !view.stream||!view.layers||view.rows!=status.rows||
+           view.current!=status.current)
+            return fail(e,LIE_INVALID,"Qwen4Exp shared GDN State is stale or has incompatible geometry");
+        if(slot==0u)stream=view.stream;
+        else if(stream!=view.stream)
+            return fail(e,LIE_INVALID,"Qwen4Exp shared GDN cohort must use one ordered CUDA queue");
+
+        uint32_t ordinal=0;
+        for(uint32_t layer=0;layer<LIE_QWEN4EXP_Q2_LAYERS;++layer) {
+            const lie_qwen4exp_layer *fact=lie_qwen4exp_gguf_layer(model,layer);
+            if(fact->kind!=LIE_QWEN4EXP_RECURRENT)continue;
+            const lie_cuda_qwen_layer_state *state_layer=&view.layers[layer];
+            lie_cuda_span recurrent=state_layer->recurrent[status.current];
+            lie_cuda_span convolution=state_layer->convolution[status.current];
+            if(!span_has(recurrent,recurrent_bytes)||
+               !span_has(convolution,convolution_bytes)||
+               span_overlap(recurrent,convolution))
+                return fail(e,LIE_INVALID,"Qwen4Exp shared GDN selected state banks are invalid");
+            staged[slot].recurrent[ordinal]=recurrent;
+            staged[slot].convolution[ordinal]=convolution;
+            ++ordinal;
+        }
+        if(ordinal!=recurrent_count)
+            return fail(e,LIE_INVALID,"Qwen4Exp shared GDN State bank count differs from model metadata");
+        staged[slot].pending=(lie_cuda_gdn_pending_state){stream_ids[slot],
+            {staged[slot].convolution,(uint64_t)ordinal*sizeof(lie_cuda_span)},
+            {staged[slot].recurrent,(uint64_t)ordinal*sizeof(lie_cuda_span)}};
+    }
+
+    /* The shared pending owner retains every selected bank for every slot.
+     * Reject cross-slot aliases before publishing any HOST pointer table. */
+    const uint32_t bank_count=count*recurrent_count;
+    for(uint32_t i=0;i<bank_count;++i) {
+        const uint32_t si=i/recurrent_count,li=i%recurrent_count;
+        const lie_cuda_span a[]={staged[si].convolution[li],staged[si].recurrent[li]};
+        for(uint32_t j=0;j<i;++j) {
+            const uint32_t sj=j/recurrent_count,lj=j%recurrent_count;
+            const lie_cuda_span b[]={staged[sj].convolution[lj],staged[sj].recurrent[lj]};
+            for(uint32_t x=0;x<2u;++x)for(uint32_t y=0;y<2u;++y)
+                if(span_overlap(a[x],b[y]))
+                    return fail(e,LIE_INVALID,"Qwen4Exp shared GDN cohort State banks overlap across slots or layers");
+        }
+    }
+    memcpy(out,staged,(size_t)count*sizeof(*out));
+    for(uint32_t slot=0;slot<count;++slot) {
+        out[slot].pending.convolution.data=out[slot].convolution;
+        out[slot].pending.recurrent.data=out[slot].recurrent;
+    }
+    return LIE_OK;
 }
 
 lie_status lie_cuda_qwen4exp_decoder_bind_state_mode(

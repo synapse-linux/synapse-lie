@@ -129,6 +129,49 @@ lie_status lie_cuda_qwen_state_resolve(lie_cuda_qwen_state *s,
 static lie_cuda_span span(uintptr_t p,uint64_t bytes) {
     return (lie_cuda_span){(void *)p,bytes};
 }
+static void test_gdn_cohort_states(const lie_qwen4exp_gguf *model) {
+    struct lie_cuda_qwen_state peer=state;
+    lie_cuda_qwen_layer_state peer_layers[LAYERS];
+    memcpy(peer_layers,state_layers,sizeof(peer_layers));
+    for(uint32_t i=0;i<RECURRENT;++i) {
+        peer_layers[i].recurrent[0].data=(void *)((uintptr_t)peer_layers[i].recurrent[0].data+UINT64_C(0x400000000));
+        peer_layers[i].recurrent[1].data=(void *)((uintptr_t)peer_layers[i].recurrent[1].data+UINT64_C(0x400000000));
+        peer_layers[i].convolution[0].data=(void *)((uintptr_t)peer_layers[i].convolution[0].data+UINT64_C(0x400000000));
+        peer_layers[i].convolution[1].data=(void *)((uintptr_t)peer_layers[i].convolution[1].data+UINT64_C(0x400000000));
+    }
+    peer.status=(lie_cuda_qwen_state_status){.position=17u,.rows=1u,.current=0u,
+        .generation=52u,.phase=LIE_QWEN_STATE_ACTIVE};
+    peer.view.layers=peer_layers;peer.view.rows=1u;peer.view.current=0u;
+    lie_cuda_qwen_state *states[]={&state,&peer};
+    lie_cuda_qwen_state_ticket tickets[]={{&state,state.status.generation},{&peer,52u}};
+    const uint64_t ids[]={3u,9u};
+    lie_cuda_qwen4exp_gdn_cohort_state output[2];
+    memset(output,0x5a,sizeof(output));
+    assert(lie_cuda_qwen4exp_gdn_cohort_bind_states(model,states,tickets,ids,2u,
+        output,2u,NULL)==LIE_OK);
+    assert(output[0].pending.id==3u&&output[1].pending.id==9u);
+    assert(output[0].pending.convolution.data==output[0].convolution);
+    assert(output[0].pending.recurrent.data==output[0].recurrent);
+    assert(output[0].convolution[0].data==state_layers[0].convolution[state.status.current].data);
+    assert(output[1].recurrent[0].data==peer_layers[0].recurrent[0].data);
+    assert(output[0].pending.convolution.bytes==RECURRENT*sizeof(lie_cuda_span));
+    lie_cuda_qwen4exp_gdn_cohort_state before[2];memcpy(before,output,sizeof(output));
+    const uint64_t duplicate_ids[]={3u,3u};
+    assert(lie_cuda_qwen4exp_gdn_cohort_bind_states(model,states,tickets,duplicate_ids,2u,
+        output,2u,NULL)==LIE_INVALID);
+    assert(memcmp(before,output,sizeof(output))==0);
+    tickets[1].generation++;
+    assert(lie_cuda_qwen4exp_gdn_cohort_bind_states(model,states,tickets,ids,2u,
+        output,2u,NULL)==LIE_INVALID);
+    assert(memcmp(before,output,sizeof(output))==0);
+    tickets[1].generation--;
+    void *peer_bank=peer_layers[0].recurrent[0].data;
+    peer_layers[0].recurrent[0].data=state_layers[0].recurrent[state.status.current].data;
+    assert(lie_cuda_qwen4exp_gdn_cohort_bind_states(model,states,tickets,ids,2u,
+        output,2u,NULL)==LIE_INVALID);
+    assert(memcmp(before,output,sizeof(output))==0);
+    peer_layers[0].recurrent[0].data=peer_bank;
+}
 static void init_descriptors(lie_cuda_qwen4exp_decoder_layer *layers,
     lie_cuda_qwen4exp_ple_args *ple,void *stream,uint32_t kv_bits) {
     memset(model_layers,0,sizeof(model_layers));
@@ -259,6 +302,7 @@ int main(void) {
     init_config();struct lie_qwen4exp_gguf model={0};int stream_marker;
     lie_cuda_qwen4exp_decoder_layer layers[LAYERS];lie_cuda_qwen4exp_ple_args ple;
     init_descriptors(layers,&ple,&stream_marker,8);
+    test_gdn_cohort_states(&model);
     {
         state.status.rows=2u;state.view.rows=2u;
         struct lie_cuda_qwen_state peer;

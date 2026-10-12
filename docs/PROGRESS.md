@@ -11154,3 +11154,14 @@ handoff only; it is not a successful full cohort graph validation or runtime
 execution. Four focused contracts pass normally and under ASan/UBSan. The
 runtime still must gather joined input buffers, begin/settle the GDN cycle,
 submit the graph, distribute acceptance/completion and commit each State.
+
+The state-binding layer now constructs stable `lie_cuda_gdn_pending_state`
+HOST descriptors for a joined cohort directly from each ACTIVE Qwen State's
+selected recurrent and convolution banks. It checks model geometry, owner and
+generation tickets, common queue, unique stable stream IDs, exact bank extents
+and cross-slot/layer aliasing before publishing any descriptor. The focused
+CPU contract passes normally and under ASan/UBSan, including two different
+State banks plus duplicate-ID and stale-ticket refusal with byte-identical
+output. This closes descriptor construction only: runtime admission, creation
+and begin of the shared GDN cycle, token/PLE gathering, submission, completion
+and per-State commit are still open.
