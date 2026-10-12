@@ -4,9 +4,12 @@
 #include "lie/cuda_qwen4exp_graph_contract.h"
 #include "lie/cuda_reduce.h"
 #include "lie/cuda_graph_context.h"
+#include "lie/cuda_completion.h"
+#include "lie/cuda_sampling_streams.h"
 #include <cuda_runtime_api.h>
 #include <pthread.h>
 #include <stdint.h>
+#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -47,6 +50,10 @@ struct lie_cuda_qwen4exp_runtime {
     lie_cuda_span argmax_indices,argmax_scratch;
     void *stream;
     int64_t *argmax_host;
+    lie_cuda_completion *sampling_completion;
+    lie_cuda_sampling_streams *sampler;
+    lie_cuda_sampling_streams_ticket sampling_ticket;
+    lie_draft_sampling sampling_profile;
     uint32_t *row_ids;
     size_t row_id_capacity,ple_scratch_bytes;
     void *ple_scratch;
@@ -62,7 +69,7 @@ struct lie_cuda_qwen4exp_runtime {
     lie_error pending_diagnostic;
     uint32_t has_ple_ticket,preple_submitted,compute_done,committed,vocabulary,memory_pinned;
     uint32_t graph_cache_limit,graph_cache_slots,graph_disabled;
-    uint32_t wants_logits,mode,closing;
+    uint32_t wants_logits,mode,closing,sampling_active,sampling_configured;
     uint64_t workspace_bytes,generation;
 };
 
@@ -778,12 +785,104 @@ lie_status lie_cuda_qwen4exp_runtime_ple_snapshot(lie_cuda_qwen4exp_runtime *r,l
     return lie_qwen4exp_ple_pipeline_snapshot(r->ple_pipeline,out,e);
 }
 
+lie_status lie_cuda_qwen4exp_runtime_sampling_configure(
+    lie_cuda_qwen4exp_runtime *r,const lie_cuda_qwen4exp_sampling_options *o,
+    lie_error *e) {
+    lie_status s=owner(r,e);if(s!=LIE_OK)return s;
+    if(!o||(uintptr_t)o%_Alignof(lie_cuda_qwen4exp_sampling_options)||
+       r->phase!=LIE_QWEN4EXP_RUNTIME_IDLE||r->committed||r->sampling_configured||
+       r->sampling_completion||r->sampler||
+       o->sampling.present>1u||!o->device_budget_bytes||!o->pinned_budget_bytes||
+       !o->metadata_budget_bytes)
+        return fail(e,LIE_INVALID,"Invalid Qwen4Exp sampling profile, lifecycle or resource budget");
+    if(o->sampling.present&&(!isfinite(o->sampling.options.temperature)||
+       !isfinite(o->sampling.options.top_p)||o->sampling.options.top_p<0.0||
+       o->sampling.options.top_p>1.0||!isfinite(o->sampling.min_p)||
+       o->sampling.min_p<0.0))
+        return fail(e,LIE_INVALID,"Qwen4Exp sampling profile contains an invalid temperature or probability");
+    if(o->metadata_budget_bytes<=lie_cuda_completion_storage())
+        return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp sampling metadata budget leaves no storage for sampler state");
+    lie_wake_options wake={10,lie_cuda_completion_storage()};
+    s=lie_cuda_completion_create(r->stream,&wake,&r->sampling_completion,e);
+    if(s!=LIE_OK)return s;
+    lie_draft_sampling profile=o->sampling;
+    lie_cuda_sampling_streams_options sampler_options={
+        .abi_version=LIE_CUDA_SAMPLING_STREAMS_ABI,
+        .struct_bytes=sizeof(sampler_options),.slots=1,.max_stream_rows=1,
+        .max_rows=1,.vocabulary=r->vocabulary,.sampling=&profile,
+        .device_budget_bytes=o->device_budget_bytes,
+        .pinned_budget_bytes=o->pinned_budget_bytes,
+        .metadata_budget_bytes=o->metadata_budget_bytes-lie_cuda_completion_storage()};
+    s=lie_cuda_sampling_streams_create(r->memory,r->sampling_completion,
+        &sampler_options,&r->sampler,e);
+    if(s!=LIE_OK)return s;
+    r->sampling_profile=profile;r->sampling_configured=1;return LIE_OK;
+}
+
+lie_status lie_cuda_qwen4exp_runtime_sampling_begin(
+    lie_cuda_qwen4exp_runtime *r,lie_error *e) {
+    lie_status s=owner(r,e);if(s!=LIE_OK)return s;
+    if(r->phase!=LIE_QWEN4EXP_RUNTIME_READY||!r->committed||!r->wants_logits||
+       !r->sampling_configured||!r->sampler||r->sampling_active||
+       r->compute.head.output_f32)
+        return fail(e,LIE_INVALID,"Qwen4Exp sampling requires committed BF16 logits and an idle configured sampler");
+    lie_cuda_qwen_state_status state={0};
+    s=lie_cuda_qwen_state_snapshot(r->state,&state,e);if(s!=LIE_OK)return s;
+    int32_t starts[2]={0,1};uint32_t slots[1]={0};uint64_t positions[1]={state.position};
+    lie_cuda_sampling_streams_args args={
+        .abi_version=LIE_CUDA_SAMPLING_STREAMS_ABI,
+        .struct_bytes=sizeof(args),.streams=1,.source_rows=1,.single=1,
+        .logits=r->compute.head.logits,.guard=r->compute.completion_status,
+        .starts=starts,.slots=slots,.positions=positions};
+    lie_cuda_sampling_streams_ticket ticket={0};
+    s=lie_cuda_sampling_streams_begin(r->sampler,&args,&ticket,e);
+    if(s==LIE_OK) {
+        r->sampling_ticket=ticket;r->sampling_active=1;return LIE_OK;
+    }
+    lie_cuda_sampling_streams_status sampler_state={0};
+    if(lie_cuda_sampling_streams_snapshot(r->sampler,&sampler_state,NULL)==LIE_OK&&
+       sampler_state.phase!=LIE_SAMPLE_STREAMS_IDLE) {
+        r->sampling_ticket=ticket;r->sampling_active=1;
+    }
+    return s;
+}
+
+lie_status lie_cuda_qwen4exp_runtime_sampling_advance(
+    lie_cuda_qwen4exp_runtime *r,uint32_t *ready,int32_t *token,lie_error *e) {
+    lie_status s=owner(r,e);if(s!=LIE_OK)return s;
+    uintptr_t ready_at=(uintptr_t)ready,token_at=(uintptr_t)token;
+    if(!ready||!token||ready_at%_Alignof(uint32_t)||
+       token_at%_Alignof(int32_t)||
+       (ready_at<=token_at?token_at-ready_at<sizeof(*ready):
+           ready_at-token_at<sizeof(*token))||
+       r->phase!=LIE_QWEN4EXP_RUNTIME_READY||!r->committed||
+       !r->sampling_active||!r->sampler)
+        return fail(e,LIE_INVALID,"Invalid Qwen4Exp sampling advance or inactive sampling ticket");
+    *ready=0;uint32_t done=0;
+    s=lie_cuda_sampling_streams_observe(r->sampler,r->sampling_ticket,&done,e);
+    if(s!=LIE_OK)return s;
+    if(!done)return LIE_OK;
+    int32_t selected=-1;
+    s=lie_cuda_sampling_streams_take(r->sampler,r->sampling_ticket,&selected,1,e);
+    if(s!=LIE_OK)return s;
+    r->sampling_ticket=(lie_cuda_sampling_streams_ticket){0};r->sampling_active=0;
+    if(selected<0||(uint32_t)selected>=r->vocabulary)
+        return fail(e,LIE_BACKEND_FAILED,"Qwen4Exp sampler returned an ID outside the physical vocabulary");
+    r->phase=LIE_QWEN4EXP_RUNTIME_IDLE;r->committed=0;r->compute_done=0;
+    *token=selected;*ready=1;return LIE_OK;
+}
+
+int lie_cuda_qwen4exp_runtime_sampling_fd(
+    const lie_cuda_qwen4exp_runtime *r,unsigned kind) {
+    return r&&r->sampler?lie_cuda_sampling_streams_fd(r->sampler,kind):-1;
+}
+
 lie_status lie_cuda_qwen4exp_runtime_logits_copy(
     lie_cuda_qwen4exp_runtime *r,void *host_logits,size_t bytes,
     uint32_t *vocabulary,uint32_t *output_f32,lie_error *e) {
     lie_status s=owner(r,e);if(s!=LIE_OK)return s;
     if(r->phase!=LIE_QWEN4EXP_RUNTIME_READY||!r->committed||!r->wants_logits||!host_logits||
-       !vocabulary||!output_f32)
+       !vocabulary||!output_f32||r->sampling_active)
         return fail(e,LIE_INVALID,"Qwen4Exp logits require an accepted window with requested output");
     uint64_t element_bytes=r->compute.head.output_f32?sizeof(float):sizeof(uint16_t);
     uint64_t required=(uint64_t)r->vocabulary*element_bytes;
@@ -799,7 +898,7 @@ lie_status lie_cuda_qwen4exp_runtime_logits_copy(
 lie_status lie_cuda_qwen4exp_runtime_logits_discard(
     lie_cuda_qwen4exp_runtime *r,lie_error *e) {
     lie_status s=owner(r,e);if(s!=LIE_OK)return s;
-    if(r->phase!=LIE_QWEN4EXP_RUNTIME_READY||!r->committed)
+    if(r->phase!=LIE_QWEN4EXP_RUNTIME_READY||!r->committed||r->sampling_active)
         return fail(e,LIE_INVALID,"Qwen4Exp logits cannot be discarded before accepted completion");
     r->phase=LIE_QWEN4EXP_RUNTIME_IDLE;r->committed=0;r->compute_done=0;
     return LIE_OK;
@@ -809,7 +908,7 @@ lie_status lie_cuda_qwen4exp_runtime_argmax(
     lie_cuda_qwen4exp_runtime *r,int32_t *token,lie_error *e) {
     lie_status s=owner(r,e);if(s!=LIE_OK)return s;
     if(r->phase!=LIE_QWEN4EXP_RUNTIME_READY||!r->committed||!r->wants_logits||!token||
-       (uintptr_t)token%_Alignof(int32_t))
+       (uintptr_t)token%_Alignof(int32_t)||r->sampling_active)
         return fail(e,LIE_INVALID,"Qwen4Exp GPU argmax requires committed logits and aligned token output");
     if(r->compute.head.output_f32)
         return fail(e,LIE_UNSUPPORTED,"Qwen4Exp GPU argmax currently accepts BF16 logits only");
@@ -878,6 +977,17 @@ lie_status lie_cuda_qwen4exp_runtime_close(
        r->phase==LIE_QWEN4EXP_RUNTIME_FORWARD||r->has_ple_ticket)
         return fail(e,LIE_INVALID,"Qwen4Exp runtime still has active SSD or GPU work");
     r->closing=1;
+    if(r->sampler) {
+        lie_cuda_sampling_streams_status state={0};
+        s=lie_cuda_sampling_streams_snapshot(r->sampler,&state,e);if(s!=LIE_OK)return s;
+        if(state.phase!=LIE_SAMPLE_STREAMS_IDLE) {
+            s=lie_cuda_sampling_streams_abort(r->sampler,e);if(s!=LIE_OK)return s;
+        }
+        s=lie_cuda_sampling_streams_close(&r->sampler,e);if(s!=LIE_OK)return s;
+    }
+    if(r->sampling_completion) {
+        s=lie_cuda_completion_close(&r->sampling_completion,e);if(s!=LIE_OK)return s;
+    }
     if(r->ple_pipeline) {
         s=lie_qwen4exp_ple_pipeline_close(&r->ple_pipeline,e);if(s!=LIE_OK)return s;
     }

@@ -11004,3 +11004,28 @@ port therefore concentrates on the original IQ2_XXS/Q2_K expert path and the
 Q8_0 Tensor Core path, with their scratch and dispatch connected to the full
 Qwen forward. This source comparison does not qualify CUDA compilation or
 runtime behavior.
+
+## Q2 shared sampling adapter — October 12, 2026
+
+The Qwen4Exp runtime now offers an optional single-request sampling lifecycle
+over the existing GPU `sampling_streams` owner. It borrows the runtime CUDA
+queue and completion status, admits dedicated device/pinned/metadata budgets,
+accepts committed BF16 logits, and exposes nonblocking observe/take plus the
+sampler notification FDs for the caller's reactor. Taking a physical token
+consumes the committed logits window; greedy argmax and logits copy/discard
+refuse while sampling owns those operands. Runtime close aborts and retires the
+sampler before its borrowed completion bridge and model resources.
+
+This integration exposed a shared-owner defect in the positive-temperature
+nucleus path: its CUDA SDK plan array was never allocated, so admission ended
+with a null dereference. The owner now counts nucleus streams, includes the
+per-row plan array in its bounded metadata calculation, and assigns it before
+planning kernels. The existing stream-sampler lifecycle fixture covers this
+path.
+
+Focused GDN, QSA and sampling owner fixtures pass 3/3 normally and 3/3 under
+ASan/UBSan; strict C17 syntax for the Q2 runtime also passes. This is a source
+adapter only. MultiDecoder cohort sampling, per-request token
+history and penalties, grammar masking, and logprob capture remain unbound;
+the fixed DGX-Spark inventory keeps Complete sampling unchecked. No GPU build,
+original-weight run or performance claim was made in this environment.

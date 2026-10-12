@@ -191,6 +191,9 @@ Within-layer HC writeback also produces the next FFN normalization in its
 launch. These paths compile/link on DGX Spark with CUDA 13.0.88/SM121;
 Five preceding numerical GPU fixtures pass; the expanded HC upmix fixture
 also passes18 exact Q8/F16 cases, including M2048 and exceptional source values.
+The Q2 runtime also exposes an optional nonblocking single-request sampling
+adapter over the shared GPU sampler; complete request penalties, grammar,
+logprob and MultiDecoder cohort sampling remain open.
 The current model trace confirms Tensor Core paths, cross-CTA split-K,
 within-layer write/norm, GDN, QSA, PLE and52 successful decode graph replays.
 F32 BM128 now uses two prefetch stages and its pipelined variant executes in

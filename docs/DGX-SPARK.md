@@ -593,7 +593,7 @@ above.
 | [x] PLE next-piece futures (source binding; GPU acceptance pending) | Forecast raw active tail before current gather; exact U32-key depth-two cache; independent future/direct lanes and shared SSD gather pool. Four pinned outputs remain loaned through H2D/state completion. Runtime ABI6 and bench bind this path, with explicit off fallback. |
 | [ ] Request prefix cache | Longest-match retention/fork/restore of complete recurrent/KV/PLE/history state, tied to Q2 request slots. Dynamic allocation itself is already connected. |
 | [ ] Request memory policy | Original admission, wait/termination and growth policy across multiple model slots. |
-| [ ] Complete sampling binding | Existing shared GPU sampler/filter/penalty/grammar/logprob contracts connected to Q2 outputs rather than physical-ID greedy only. |
+| [ ] Complete sampling binding | A nonblocking single-request Q2 adapter now sends committed BF16 logits through the shared GPU sampler for greedy/top-k/top-p/min-p and returns physical IDs. MultiDecoder cohort sampling, request history/penalties, grammar masks and logprob capture remain unbound. |
 
 Text/tokenizer/request preparation and the Q2 provider for HTTP/direct client
 selection also need integration; these are client/core bindings rather than

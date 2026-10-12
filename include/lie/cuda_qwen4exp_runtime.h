@@ -6,6 +6,7 @@
 #include "lie/cuda_qwen4exp_ple_stage.h"
 #include "lie/cuda_qwen4exp_state.h"
 #include "lie/cuda_qwen4exp_weights.h"
+#include "lie/draft.h"
 #include "lie/io.h"
 #include "lie/qwen4exp_ple_pipeline.h"
 #ifdef __cplusplus
@@ -118,6 +119,25 @@ lie_status lie_cuda_qwen4exp_runtime_logits_discard(
  * F32-output runtimes are not supported by this sampler entry. */
 lie_status lie_cuda_qwen4exp_runtime_argmax(
     lie_cuda_qwen4exp_runtime *,int32_t *physical_token_id,lie_error *);
+/* Optional shared GPU sampler for a single Q2 request. The sampling profile is
+ * copied at configuration; all three budgets are dedicated to this sampler
+ * and its completion bridge, in addition to the already admitted runtime.
+ * Positive-temperature top-k/top-p/min-p use original GPU sampling kernels.
+ * Penalties, grammar and logprob require their separate binding APIs. */
+typedef struct {
+    lie_draft_sampling sampling;
+    uint64_t device_budget_bytes,pinned_budget_bytes,metadata_budget_bytes;
+} lie_cuda_qwen4exp_sampling_options;
+lie_status lie_cuda_qwen4exp_runtime_sampling_configure(
+    lie_cuda_qwen4exp_runtime *,const lie_cuda_qwen4exp_sampling_options *,lie_error *);
+/* Begin only after committed logits are READY. Advance is nonblocking and
+ * reports ready=0 without changing token. Success consumes the READY window.
+ * Borrow the sampler completion FDs through sampling_fd and drain them in the
+ * same reactor that advances the runtime. */
+lie_status lie_cuda_qwen4exp_runtime_sampling_begin(lie_cuda_qwen4exp_runtime *,lie_error *);
+lie_status lie_cuda_qwen4exp_runtime_sampling_advance(
+    lie_cuda_qwen4exp_runtime *,uint32_t *ready,int32_t *physical_token_id,lie_error *);
+int lie_cuda_qwen4exp_runtime_sampling_fd(const lie_cuda_qwen4exp_runtime *,unsigned kind);
 lie_status lie_cuda_qwen4exp_runtime_snapshot(
     lie_cuda_qwen4exp_runtime *,lie_cuda_qwen4exp_runtime_status *,lie_error *);
 /* Close only after the active window has reached READY/FAILED/IDLE. Externally

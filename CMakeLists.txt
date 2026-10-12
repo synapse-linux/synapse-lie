@@ -2008,6 +2008,9 @@ if(LIE_CUDA_KERNELS)
   target_include_directories(lie_cuda_sampling_streams PUBLIC include PRIVATE src)
   target_compile_options(lie_cuda_sampling_streams PRIVATE -fno-fast-math -ffp-contract=off)
   target_link_libraries(lie_cuda_sampling_streams PUBLIC lie_cuda_nucleus_flow lie_cuda_memory lie_cuda_reduce lie_cuda_topk lie_cuda_pointwise lie_cuda_cat lie_draft CUDA::cudart)
+  # Add the shared GPU sampler to the Qwen4Exp owner after its targets exist.
+  target_link_libraries(lie_cuda_qwen4exp_runtime PUBLIC
+    lie_cuda_sampling_streams lie_cuda_completion)
   add_library(lie_cuda_mapped_sample STATIC src/cuda_mapped_sample.c)
   target_include_directories(lie_cuda_mapped_sample PUBLIC include PRIVATE src)
   target_compile_options(lie_cuda_mapped_sample PRIVATE -fno-fast-math -ffp-contract=off)
