@@ -41,9 +41,18 @@ register/ordered-cluster epilogues. Each original34-byte group has an aligned
 transient shared padding; resident weights are unchanged. The21 new-path and
 24 retained-local-fallback comparisons are bitwise exact, as are cluster/
 buffered cases including graph replay. Prefill retains its previous path.
-Source16/32/64 row and split policy remain to be adapted. BM16 reports zero
+At that checkpoint source16/32/64 row and split policy remained open. BM16 reports zero
 stack; BM128 reports8/16 stack bytes, with zero reported LOCAL bytes. This
 increment qualifies functionality, without a phase-specific speed claim.
+The subsequent Q8 ABI6 adaptation closes runtime row/split policy: a caller
+workspace selects source BM16/32/64, target160 column CTAs/minimum eight K32
+groups per slice and N2560/K6144 split8. All three row tiles support clusters
+and ordered buffered fallback. Runtime unsplit Q8 shapes borrow a four-byte
+marker to select source policy; the no-loan API retains its local compatibility
+path. All648 original-planner comparisons,61 independent decode checks and
+104 cluster/buffered cases pass. Prefill is unchanged. The model transition
+passes with a changed final ID after split-order adaptation. Original-reference
+quality and phase-specific speed acceptance remain separate gates.
 
 The reference branch `feature/dgx-spark` starts from `develop` and incorporates
 qualified checkpoint `07427b1`. Its owned C17/CUDA text engine executes all 48

@@ -92,7 +92,7 @@ static int run(unsigned type,unsigned rows,unsigned k,unsigned odd,
        !check(cudaMemcpy(href,dref,yb,cudaMemcpyDeviceToHost),"buffered download")||
        !check(cudaMemcpy(hp,dp,(size_t)pb,cudaMemcpyDeviceToHost),"scratch download"))goto done;
     if(memcmp(hy,href,yb)) {fprintf(stderr,"Cluster/buffered bitwise mismatch\n");goto done;}
-    const int cluster=rows<=128u&&split<=8u;
+    const int cluster=(type==Q8||rows<=128u)&&split<=8u;
     if(cluster)for(size_t i=0;i<(size_t)pb;++i)
         if(hp[i]!=0xc7u) {fprintf(stderr,"Eligible cluster wrote global partials\n");goto done;}
     if(guarded)for(size_t i=0;i<yb;++i)if(hy[i]!=0xa5u)goto done;
@@ -133,14 +133,14 @@ int main(void) {
     int ok=1;
     for(unsigned t=Q8;t<=F32&&ok;++t)for(unsigned sk=2;sk<=8&&ok;sk*=2)
         for(unsigned m=1;m<=17&&ok;m+=16)for(unsigned f=0;f<2&&ok;++f)
-            for(unsigned odd=0;odd<2&&ok;++odd)ok=run(t,m,sk*64u,odd,f,0,0,stream);
+            for(unsigned odd=0;odd<2&&ok;++odd)ok=run(t,m,sk*(t==Q8?256u:64u),odd,f,0,0,stream);
     for(unsigned sk=2;sk<=8&&ok;sk*=2)for(unsigned m=1;m<=17&&ok;m+=16)
         for(unsigned f=0;f<2&&ok;++f)ok=run(F32,m,sk*64u,0,f,1,0,stream);
     for(unsigned t=Q8;t<=F32&&ok;++t)for(unsigned sk=16;sk<=32&&ok;sk*=2)
-        for(unsigned f=0;f<2&&ok;++f)ok=run(t,1,sk*64u,0,f,0,0,stream);
+        for(unsigned f=0;f<2&&ok;++f)ok=run(t,1,sk*(t==Q8?256u:64u),0,f,0,0,stream);
     for(unsigned t=Q8;t<=F32&&ok;++t)for(unsigned f=0;f<2&&ok;++f)
-        ok=run(t,129,256,0,f,0,0,stream);
-    for(unsigned f=0;f<2&&ok;++f)ok=run(Q8,17,512,0,f,0,1,stream);
+        ok=run(t,129,t==Q8?512u:256u,0,f,0,0,stream);
+    for(unsigned f=0;f<2&&ok;++f)ok=run(Q8,17,2048,0,f,0,1,stream);
     const int synced=check(cudaStreamSynchronize(stream),"final completion");
     const int closed=check(cudaStreamDestroy(stream),"stream close");
     if(ok&&synced&&closed)printf("{\"scope\":\"synthetic-spark-cluster\",\"cases\":%u,\"cluster_cases\":%u,\"buffered_fallback_cases\":%u,\"graph_replays\":%u,\"bitwise_exact\":true,\"asymmetric_exceptional_slice\":true,\"guard_preserved\":true}\n",

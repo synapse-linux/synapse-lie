@@ -734,7 +734,8 @@ if(BUILD_TESTING)
   add_test(NAME qwen4exp-q2-experts-output-tile-contract-cpu
     COMMAND test-qwen4exp-q2-experts-contract)
   add_executable(test-q8-0-mm-contract
-    tests/test_q8_0_mm_contract.c src/cuda_q8_0_mm_contract.c)
+    tests/test_q8_0_mm_contract.c src/cuda_q8_0_mm_contract.c
+    src/cuda_qmm_contract.c)
   target_include_directories(test-q8-0-mm-contract PRIVATE include)
   target_compile_features(test-q8-0-mm-contract PRIVATE c_std_17)
   target_compile_options(test-q8-0-mm-contract PRIVATE -UNDEBUG)

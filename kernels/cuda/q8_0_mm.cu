@@ -607,7 +607,7 @@ static lie_status launch_k32_decode(const lie_cuda_q8_0_mm_args *a,lie_cuda_span
     using G=lie_qwen4exp_q8_decode::geometry<BM>;
     const uint32_t split=sizes.partials_bytes?sizes.split_k:1u;
     const dim3 grid(sizes.grid_n,sizes.grid_m,split);
-    if constexpr(BM==16u)if(allow_cluster&&split>1u&&split<=8u) {
+    if constexpr(BM<=64u)if(allow_cluster&&split>1u&&split<=8u) {
         auto kernel=lie_qwen4exp_q8_decode::kernel<BM,OUTPUT_F32,GUARDED,ASYNC_X,true>;
         cudaLaunchConfig_t config;cudaLaunchAttribute attribute;bool eligible=false;
         cudaError_t code=lie_spark_cluster::prepare(kernel,grid,dim3(G::THREADS),G::SMEM,
@@ -642,17 +642,29 @@ static lie_status enqueue(const lie_cuda_q8_0_mm_args *a,lie_cuda_span guard,lie
     lie_status status=GUARDED?lie_cuda_q8_0_mm_guard_validate(a,guard,&sizes,e):
         lie_cuda_q8_0_mm_validate(a,&sizes,e);
     if(status!=LIE_OK)return status;
+    // Numeric-only K64 comparison uses the requested slice order with its
+    // preceding row geometry. It is not the historical policy benchmark.
+    if constexpr(DECODE)if(!allow_k32&&a->partials.data) {
+        sizes.rows_per_cta=a->m>128u?128u:16u;
+        sizes.grid_m=(a->m+sizes.rows_per_cta-1u)/sizes.rows_per_cta;
+    }
     if constexpr(!DECODE)if(a->n>=128u&&a->k%64u==0u) {
         if(allow_prefill)return launch_wide_prefill<OUTPUT_F32,GUARDED>(a,guard,sizes,e);
         sizes.grid_n=(a->n+63u)/64u;
     }
     const dim3 grid(sizes.grid_n,sizes.grid_m);
     if(a->n>=TC_BN) {
-        if constexpr(DECODE)if(allow_k32&&(sizes.partials_bytes||split_k_for(a)==1u)) {
+        if constexpr(DECODE)if(allow_k32&&(a->partials.data||split_k_for(a)==1u)) {
             const bool async_x=a->input_stride%8u==0u&&(uintptr_t)a->x.data%16u==0u;
             if(sizes.rows_per_cta==128u)
                 return async_x?launch_k32_decode<128u,OUTPUT_F32,GUARDED,true>(a,guard,sizes,e,allow_cluster):
                     launch_k32_decode<128u,OUTPUT_F32,GUARDED,false>(a,guard,sizes,e,allow_cluster);
+            if(sizes.rows_per_cta==64u)
+                return async_x?launch_k32_decode<64u,OUTPUT_F32,GUARDED,true>(a,guard,sizes,e,allow_cluster):
+                    launch_k32_decode<64u,OUTPUT_F32,GUARDED,false>(a,guard,sizes,e,allow_cluster);
+            if(sizes.rows_per_cta==32u)
+                return async_x?launch_k32_decode<32u,OUTPUT_F32,GUARDED,true>(a,guard,sizes,e,allow_cluster):
+                    launch_k32_decode<32u,OUTPUT_F32,GUARDED,false>(a,guard,sizes,e,allow_cluster);
             return async_x?launch_k32_decode<16u,OUTPUT_F32,GUARDED,true>(a,guard,sizes,e,allow_cluster):
                 launch_k32_decode<16u,OUTPUT_F32,GUARDED,false>(a,guard,sizes,e,allow_cluster);
         }
@@ -671,7 +683,7 @@ static lie_status enqueue(const lie_cuda_q8_0_mm_args *a,lie_cuda_span guard,lie
                 launch_tensorcore<16,OUTPUT_F32,GUARDED,false,DECODE>(
                 a,guard,split_grid,e,sizes.split_k,allow_cluster);
         }
-        const uint32_t split_k=split_k_for(a);
+        const uint32_t split_k=DECODE&&a->partials.data?sizes.split_k:split_k_for(a);
         if(split_k>1u) {
             const bool aligned=(a->input_stride%8u)==0u&&
                 ((uintptr_t)a->x.data%16u)==0u&&

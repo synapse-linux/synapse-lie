@@ -2181,6 +2181,20 @@ lifetimes are unchanged. The existing16/128-row and K64-based split planner
 still differ from the source16/32/64 decode policy. GPU comparisons cover21
 new K32 and24 retained local-fallback cases; both sets match the preceding
 decode bitwise. This does not establish complete source-policy parity.
+Q8 semantic ABI6 retains the layout and selects source policy when a caller
+supplies a partial loan: BM16/32/64, target160 column CTAs independent of M,
+at least eight K32 groups/slice, split<=32 and N2560/K6144 override8. All three
+row tiles permit ordered clusters for2..8 slices; the supplied partial buffer
+supports ordinary fallback and larger splits. `partial_bytes` reports the
+full fallback extent for every split>1. A nonzero four-byte loan selects the
+source row policy for unsplit shapes without being read/written. The C runtime
+workspace binder provides this marker for wide unsplit Q8 projections. No-loan
+convenience calls retain preceding local split behavior. Prefill ignores the
+decode loan and preserves its own geometry/arithmetic. Earlier ABI5 descriptors
+are rejected. All648 policy shapes match the retained original C planner;
+61 independent decode oracles cover odd K32 groups per slice too. The numerical
+K64 test entry compares at the new requested slice order where representable;
+it must not be described as a benchmark of the historical policy.
 Component correctness does not qualify original-model quality
 or speed. PP and TG performance acceptance must remain separate, and a benefit
 limited to one path must not be discarded because the other path is unchanged.

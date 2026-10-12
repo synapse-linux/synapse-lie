@@ -18,17 +18,18 @@ static int overlaps(lie_cuda_span a,uint64_t an,lie_cuda_span b,uint64_t bn) {
     return an && bn && (x<y?y-x<an:x-y<bn);
 }
 
-static uint32_t cross_cta_split(uint32_t m,uint32_t n,uint32_t k) {
-    if(n<64u||k%64u)return 1u;
-    const uint32_t rows_per_cta=m>128u?128u:16u;
-    const uint64_t row_tiles=((uint64_t)m+rows_per_cta-1u)/rows_per_cta;
+/* TensorFold qmm.py / retained cuda_qmm_contract.c: the decode target counts
+ * column tiles, independent of batch rows, with at least eight K32 groups
+ * per slice and the original output-projection override. */
+static uint32_t cross_cta_split(uint32_t n,uint32_t k) {
+    if(n<64u)return 1u;
     const uint64_t column_tiles=((uint64_t)n+63u)/64u;
-    const uint64_t output_tiles=row_tiles*column_tiles;
-    const uint32_t blocks=k/64u;
+    const uint32_t groups=k/32u;
     uint32_t split=1u;
-    while(split<32u&&output_tiles*split<160u&&
-          blocks%(split*2u)==0u&&blocks/(split*2u)>=1u)
+    while(split<32u&&column_tiles*split<160u&&
+          groups%(split*2u)==0u&&groups/(split*2u)>=8u)
         split*=2u;
+    if(n==2560u&&k==6144u)split=8u;
     return split;
 }
 
@@ -36,7 +37,7 @@ lie_status lie_cuda_q8_0_mm_partial_bytes(uint32_t m,uint32_t n,uint32_t k,
     uint64_t *bytes,uint32_t *split_k,lie_error *e) {
     if(!m||!n||!k||m>262140u||n>INT_MAX||k>INT_MAX||k%32u||!bytes||!split_k)
         return invalid(e,"Invalid Q8_0 partial-scratch shape");
-    const uint32_t split=cross_cta_split(m,n,k);
+    const uint32_t split=cross_cta_split(n,k);
     const uint64_t elements=(uint64_t)m*n;
     if(split>1u&&elements>UINT64_MAX/(4u*split))
         return invalid(e,"Q8_0 partial-scratch extent overflows");
@@ -86,7 +87,9 @@ lie_status lie_cuda_q8_0_mm_plan(const lie_cuda_q8_0_mm_args *a,
             split_k*=2u;
     }
     const int wide_prefill=a->mode==LIE_CUDA_QMM_PREFILL&&a->n>=128u&&a->k%64u==0u;
-    const uint32_t rows_per_cta=tensorcore?(wide_prefill||a->m>128u?128u:16u):
+    const int source_decode=a->mode==LIE_CUDA_QMM_DECODE&&tensorcore&&has_partials;
+    const uint32_t rows_per_cta=source_decode?(a->m<=16u?16u:a->m<=32u?32u:64u):
+        tensorcore?(wide_prefill||a->m>128u?128u:16u):
         (a->m>=16u?16u:4u);
     const uint32_t columns_per_cta=wide_prefill?128u:
         tensorcore?(has_partials?64u:64u/split_k):4u;

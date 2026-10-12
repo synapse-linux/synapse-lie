@@ -5,12 +5,15 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-#define LIE_CUDA_Q8_0_MM_ABI 5u
+#define LIE_CUDA_Q8_0_MM_ABI 6u
 /* Original GGML Q8_0 [N,K] blocks (34 bytes per K32), BF16 X[M,stride],
  * F32/BF16 output[M,N]. mode is explicit DECODE/PREFILL regardless of M.
  * Decode uses exact signed-integer MMA dots and native F16 group-scale FMAs;
- * optional caller-owned partials permit ordered cross-CTA split-K, with
- * eligible BM16 2..8 slices reduced in a hardware cluster. Without that loan,
+ * a caller-owned partial loan selects source BM16/32/64 decode and ordered
+ * cross-CTA split-K: target160 column CTAs, at least eight K32 groups/slice,
+ * at most32 slices, with N2560/K6144 overriding split to8. Eligible2..8
+ * slices reduce in a hardware cluster for all three row tiles; a supplied
+ * loan permits ordered buffered fallback. Without that loan,
  * eligible short shapes retain local two/four-warp splits.
  * Prefill rounds each q*d weight once to BF16 and keeps one unsplit FP32 K
  * chain; it never reads/writes the decode partial loan. N>=128/K64 shapes use
@@ -28,8 +31,9 @@ typedef struct {
     uint64_t input_bytes,weight_bytes,output_bytes,partials_bytes;
     uint32_t rows_per_cta,grid_m,grid_n,split_k;
 } lie_cuda_q8_0_mm_sizes;
-/* Returns the optional decode scratch size (prefill uses none). The planner
- * reports zero partials_bytes in PREFILL even when this loan is supplied. */
+/* Returns the source-policy decode scratch size (prefill uses none). Supply
+ * at least4 bytes to select the source row policy when this size is zero.
+ * The planner reports zero partials_bytes in PREFILL even with a loan. */
 lie_status lie_cuda_q8_0_mm_partial_bytes(uint32_t m,uint32_t n,uint32_t k,
     uint64_t *bytes,uint32_t *split_k,lie_error *);
 /* Metadata-only planning/validation. Calls enqueue work on the borrowed stream;

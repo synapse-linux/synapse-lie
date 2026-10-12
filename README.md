@@ -274,6 +274,11 @@ All21 new-path and24 retained-fallback comparisons are bitwise exact;
 Q8 prefill and cluster/capture checks pass, and the2048+1/TG4 checkpoint
 preserves all four IDs. Source row/split policy and independent speed
 acceptance remain open; prefill retains its preceding implementation.
+The subsequent Q8 ABI6 adaptation closes runtime row/split policy: workspace
+decode uses source16/32/64 tiles, ordered clusters/buffers and source K32
+slice selection. It passes648 original-planner comparisons,61 independent
+decode oracles and104 cluster/buffer cases. Prefill remains separate;
+split-order changes alter the short model checkpoint's last token.
 Full-model reference parity, quality and performance
 acceptance remain open. Resident weights retain their original encoding. See the [dispatch audit](docs/PROGRESS.md#actual-imported-path-dispatch-verified).
 The recurrent

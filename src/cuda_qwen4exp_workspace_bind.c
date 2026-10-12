@@ -147,6 +147,10 @@ static lie_status q8_projection_bytes(const lie_cuda_qwen4exp_tensor_view *weigh
         return s;
     }
     lie_status s=lie_cuda_q8_0_mm_partial_bytes(rows,outputs,k,out,&split,e);
+    /* A zero-split shape still borrows the source-policy marker so every
+     * runtime Q8 projection uses BM16/32/64, rather than the no-loan API's
+     * retained local-split compatibility path. It is never read or written. */
+    if(s==LIE_OK&&outputs>=64u&&!*out)*out=4u;
     (void)split;return s;
 }
 static lie_status add_q8_projection(lie_cuda_qwen4exp_workspace_request *r,

@@ -10,6 +10,12 @@ ordered-cluster epilogues to original GGML Q8_0 blocks. It retains
 F16 scales; no model conversion or persistent repack occurs. The C17 public
 planner/layout/lifetimes and preceding prefill bodies are unchanged. Source
 row/split policy, quality and phase-specific speed remain separate open gates.
+The subsequent Q8 ABI6 C17 planner adapts the retained MIT TensorFold
+`qmm.py`/`cuda_qmm_contract.c` row/split policy, including the projection
+override. The adapted source notice is retained. Kernel arithmetic and original
+resident blocks are unchanged; cluster selection now covers all three source
+row tiles. The metadata fixture links the unchanged original C planner as its
+independent oracle. No new upstream or model artifact is imported.
 The enhanced synthetic fixture is first-party MIT. No DS4 or sibling-workspace
 source/artifact is introduced.
 

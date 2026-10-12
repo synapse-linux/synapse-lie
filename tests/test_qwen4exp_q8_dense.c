@@ -10,7 +10,7 @@
 
 extern lie_status lie_test_q8_0_mm_legacy_decode_enqueue(
     const lie_cuda_q8_0_mm_args *,lie_cuda_span,lie_error *);
-static unsigned decode_comparisons,k32_comparisons,prefill_checks;
+static unsigned decode_comparisons,k32_comparisons,prefill_checks,decode_oracle_checks;
 
 enum { OUTPUTS = 67, Q8_BLOCK_BYTES = 34, ALL_K_BANDS = 4, FULL_SIGNED_Q8 = 5 };
 typedef struct { void *data; size_t bytes; } allocation;
@@ -140,8 +140,8 @@ static int run_case_offset(uint32_t rows, uint32_t output_f32, uint16_t scale_bi
         uint64_t bytes = 0;
         uint32_t split_k = 0;
         if (lie_cuda_q8_0_mm_partial_bytes(rows, OUTPUTS, k, &bytes,
-                &split_k, &error) != LIE_OK || split_k <= 1u ||
-            bytes > SIZE_MAX || !device_alloc(&partials, (size_t)bytes, NULL)) {
+                &split_k, &error) != LIE_OK ||
+            bytes > SIZE_MAX || !device_alloc(&partials, (size_t)(bytes?bytes:4u), NULL)) {
             fprintf(stderr, "Q8_0 split-K scratch (M=%u K=%u): %s\n",
                     rows, k, error.message);
             goto done;
@@ -153,7 +153,8 @@ static int run_case_offset(uint32_t rows, uint32_t output_f32, uint16_t scale_bi
         fprintf(stderr, "Q8_0 validate (M=%u): %s\n", rows, error.message);
         goto done;
     }
-    const uint32_t expected_rows_per_cta = rows > 128u ? 128u : 16u;
+    const uint32_t expected_rows_per_cta = mode==LIE_CUDA_QMM_DECODE&&partial_loan?
+        (rows<=16u?16u:rows<=32u?32u:64u):rows>128u?128u:16u;
     if (sizes.rows_per_cta != expected_rows_per_cta) {
         fprintf(stderr, "Q8_0 tile mismatch (M=%u): got %u expected %u\n",
                 rows, sizes.rows_per_cta, expected_rows_per_cta);
@@ -216,7 +217,11 @@ static int run_case_offset(uint32_t rows, uint32_t output_f32, uint16_t scale_bi
                 goto done;
             }
         }
-    if(mode==LIE_CUDA_QMM_DECODE) {
+    if(mode==LIE_CUDA_QMM_DECODE)++decode_oracle_checks;
+    // The K64 baseline cannot represent odd K32 groups per cross-CTA slice.
+    // Those cases remain independently checked by the group/slice oracle.
+    if(mode==LIE_CUDA_QMM_DECODE&&
+       !(sizes.split_k>1u&&partials.data&&(blocks/sizes.split_k)%2u)) {
         void *host_legacy=malloc(output_bytes);
         if(!host_legacy)goto done;
         if(!device_alloc(&legacy,output_bytes,NULL)) {free(host_legacy);goto done;}
@@ -228,8 +233,8 @@ static int run_case_offset(uint32_t rows, uint32_t output_f32, uint16_t scale_bi
         free(host_legacy);
         if(!same) {fprintf(stderr,"K32/legacy decode differs M=%u K=%u stride=%u split=%u: %s\n",rows,k,stride,sizes.split_k,error.message);goto done;}
         ++decode_comparisons;
-        if(sizes.partials_bytes||sizes.split_k==1u)++k32_comparisons;
-    } else ++prefill_checks;
+        if(partials.data||sizes.split_k==1u)++k32_comparisons;
+    } else if(mode==LIE_CUDA_QMM_PREFILL)++prefill_checks;
     ok = 1;
 done:
     device_free(&x);
@@ -305,10 +310,14 @@ int main(void) {
         if(ok)ok=run_case(17u,f32,0u,96u,97u,0u,FULL_SIGNED_Q8,stream,LIE_CUDA_QMM_DECODE);
         if(ok)ok=run_case(129u,f32,0u,256u,256u,1u,FULL_SIGNED_Q8,stream,LIE_CUDA_QMM_DECODE);
         if(ok)ok=run_case_offset(17u,f32,0u,96u,96u,0u,FULL_SIGNED_Q8,stream,LIE_CUDA_QMM_DECODE,2u);
+        const unsigned source_rows[]={16u,17u,32u,33u,64u,65u,129u};
+        for(unsigned r=0;r<7u&&ok;++r)
+            ok=run_case(source_rows[r],f32,0u,2048u,2049u,1u,FULL_SIGNED_Q8,stream,LIE_CUDA_QMM_DECODE);
+        if(ok)ok=run_case_offset(33u,f32,0u,2304u,2305u,1u,FULL_SIGNED_Q8,stream,LIE_CUDA_QMM_DECODE,2u);
     }
     const int sync_ok = cuda_ok(cudaStreamSynchronize(stream), "final synchronize");
     const int destroy_ok = cuda_ok(cudaStreamDestroy(stream), "destroy stream");
     if(ok&&sync_ok&&destroy_ok)
-        printf("{\"decode_comparisons\":%u,\"k32_decode_comparisons\":%u,\"prefill_checks\":%u,\"k32_stages\":4,\"two_byte_weight_base\":true,\"scope\":\"synthetic-original-q8-algorithms\",\"decode_group32_scaled_dot\":true,\"prefill_single_bf16_operand\":true,\"full_signed_q8\":true,\"varying_native_f16_scales\":true,\"ordered_split_k\":true}\n",decode_comparisons,k32_comparisons,prefill_checks);
+        printf("{\"decode_oracle_checks\":%u,\"decode_comparisons\":%u,\"k32_decode_comparisons\":%u,\"prefill_checks\":%u,\"k32_stages\":4,\"source_row_tiles\":true,\"odd_k32_groups_per_slice\":true,\"two_byte_weight_base\":true,\"scope\":\"synthetic-original-q8-algorithms\",\"decode_group32_scaled_dot\":true,\"prefill_single_bf16_operand\":true,\"full_signed_q8\":true,\"varying_native_f16_scales\":true,\"ordered_split_k\":true}\n",decode_oracle_checks,decode_comparisons,k32_comparisons,prefill_checks);
     return ok && sync_ok && destroy_ok ? 0 : 1;
 }

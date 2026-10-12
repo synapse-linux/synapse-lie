@@ -1,5 +1,42 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark Q8 source row/split policy — October 12, 2026
+
+This window exits0 and is collected/hash verified and strongly closed.
+All61 independent decode checks,59 matching-slice K64 comparisons,11 Q8
+prefill checks and104 cluster/buffer cases pass, including six graph replays.
+The model preserves its prefill first ID; the corrected decode split order
+changes its last ID. Review verifies20 artifact/1026 source hashes and119
+parent inputs. Original lease released04:04:17.990076 UTC; fresh two scans
+find no owned identities/groups, compute empty and model metadata unchanged.
+No future grant remains. The completed admission record follows.
+
+The prefill HC window is collected/hash verified and strongly closed; original
+lease free at 03:50:05.948979 UTC. Existing dedicated `.158` authorization
+conditionally admits `qwen38-q8-policy-build-numeric-20261012-r1`, frozen plan
+SHA256 `0cd790901d40b19cb9789f1dd9c9d1b8171393a772dc0d220fe3bd5edd17e46d`.
+One CUDA and three C affected units plus two fixtures rebuild against 119
+actual parent inputs, preserving unchanged archive members. Q8 semantic ABI6
+retains layout and adapts source BM16/32/64, target160 column CTAs, minimum
+eight K32 groups/slice, split<=32 and N2560/K6144 split8 override. All three
+source row tiles permit ordered cluster reduction with buffered fallback.
+Runtime workspace supplies a four-byte marker for unsplit Q8 source shapes;
+the no-loan convenience API retains its local split compatibility path.
+Four focused normal/ASan/UBSan CPU tests pass, including 648 comparisons
+against the retained source planner; the final marker change's workspace
+contract also passes in both builds. GPU Q8 cases cover all row boundaries,
+odd nine-group slices, odd strides and two-byte weights with independent
+integer/F16 oracles and matching-slice K64 comparisons where representable.
+Cluster/buffered/guard/replay cases exercise source split2..32. Unchanged HC
+and192 prefill-shape evidence is retained. Only after numerical success,
+bounded model2048+1/TG4 runs with grouped experts/context262144/BF16 KV,
+no MTP/SSD KV and90,000 MiB host/device bounds. Split-order changes may alter
+IDs; no quality/performance acceptance. Build/fixture/model limits900/300/600
+seconds. Fresh host/boot/GPU/empty-compute/modelstat, original EX|NB
+lease66306:35395086, firmware thermal/owned-tree pidfd observer and final
+collection/hash/two-scan closure apply. No `.157`, model hash/conversion,
+dependency installation, tuning, service or foreign termination; no future grant.
+
 ## Dedicated Spark prefill HC source combination — October 12, 2026
 
 This window exits0 and is collected/hash verified and strongly closed.
