@@ -75,6 +75,12 @@ only in this option, and both pass the focused host graph, executor and lifetime
 CTests. The new floating reduction association is diagnostic; original-model
 TG still needs measurement, and no GPU or model was run locally. [Pair receipt](../config/glm53-hc-fused-decode-pair-build-20261012-r1.json).
 
+The host batch-graph fixture now inherits this option per build arm and asserts
+the phase dispatch directly: the control records no fused mHC decode calls,
+while the candidate records all 90 attention/FFN layer-site calls for a decode
+step. The fixture validates binding shape and call routing, not device
+arithmetic, numerical agreement or throughput.
+
 ### Active import: fused mHC prefill
 
 LIE now has an opt-in fused Kyojin mHC path in `LIE_GLM53_HC_FUSED_PREFILL`.

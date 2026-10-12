@@ -52,7 +52,7 @@ typedef struct state_bindings {
     lie_glm53_gpu_buffer *dsa_latent[11],*dsa_pool[11],*dsa_tail[11];
 } state_bindings;
 static state_bindings persistent;
-static unsigned hc_decode_calls,inject_hc_decode;
+static unsigned hc_decode_calls,hc_fused_decode_calls,inject_hc_decode;
 #include "glm53_projection_inventory.inc"
 lie_status __real_lie_gguf_payload_check_identity(const lie_gguf_payload *,lie_error *);
 static void *cancel_at_publication(void *unused) {
@@ -121,7 +121,8 @@ lie_status lie_glm53_gpu_hc_fused_decode(lie_glm53_gpu *g,
     lie_status binding=inventory_record(g,fn,30,16384,24,1,
         "lie_glm53_gpu_hc_decode",e);
     if(binding!=LIE_OK)return binding;
-    ++numeric_calls;++hc_decode_calls;GO("lie_glm53_gpu_hc_decode");
+    ++numeric_calls;++hc_decode_calls;++hc_fused_decode_calls;
+    GO("lie_glm53_gpu_hc_decode");
     return hc_decode_calls==inject_hc_decode?LIE_BACKEND_FAILED:LIE_OK;
 }
 lie_status lie_glm53_gpu_hc_split_collapse_decode(lie_glm53_gpu *g,
@@ -719,7 +720,7 @@ static void reset_recording(uint32_t position) {
     hc_mix_calls=hc_pre_calls=hc_expand_calls=0;
     bf16_matrix_calls=0;
     router_matrix_calls=0;
-    hc_decode_calls=inject_hc_decode=0;
+    hc_decode_calls=hc_fused_decode_calls=inject_hc_decode=0;
     bf16_indexer_calls=0;
     direct_q8_calls=direct_router_calls=0;
     expected_position=position;inject_call=injected_fault=nonfinite=cancel_on_kda=inject_second_block=0;
@@ -859,6 +860,7 @@ int main(int argc,char **argv) {
             CHECK(!bf16_matrix_calls);
             CHECK(!kda_chunk_calls);
             CHECK(hc_decode_calls==90);
+            CHECK(hc_fused_decode_calls==(LIE_GLM53_HC_FUSED_DECODE?90u:0u));
             CHECK(!blocks && !kda_calls && !dsa_calls && !map_begins && !map_ends);
             CHECK(decode_kda_calls==34 && decode_dsa_calls==11 && decode_pool_calls==11 &&
                 decode_index_calls==11 && !scalar_index_calls && decode_attention_calls==11);

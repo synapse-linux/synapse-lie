@@ -17,6 +17,13 @@ original model was run. Performance attribution on the original model is still
 outstanding. [Build-pair receipt](../config/glm53-hc-fused-decode-pair-build-20261012-r1.json)
 and local logs are in `evidence/glm53-hc-fused-decode-local-r1/`.
 
+The batch-graph fixture originally did not inherit this option, so its passing
+decode case exercised only the unfused binding. It now compiles with the same
+`LIE_GLM53_HC_FUSED_DECODE` value as each build arm and records the fused call
+count. Rebuilt control and candidate fixtures pass; they observe zero and 90
+fused mHC calls respectively across the 90 decode layer-sites. This verifies
+host dispatch and tensor extents only, not kernel arithmetic or performance.
+
 ## Decode mHC projection: four-wave candidate compiled — 2026-10-12
 
 The GLM mHC decode projection is a 16,384-to-24 original-BF16 matrix-vector
