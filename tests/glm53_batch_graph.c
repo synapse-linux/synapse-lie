@@ -110,6 +110,29 @@ lie_status lie_glm53_gpu_hc_decode(lie_glm53_gpu *g,lie_glm53_gpu_buffer *out,
     ++numeric_calls;++hc_decode_calls;GO("lie_glm53_gpu_hc_decode");
     return hc_decode_calls==inject_hc_decode?LIE_BACKEND_FAILED:LIE_OK;
 }
+lie_status lie_glm53_gpu_hc_fused_decode(lie_glm53_gpu *g,
+    lie_glm53_gpu_buffer *collapsed,lie_glm53_gpu_buffer *split,
+    lie_glm53_gpu_buffer *scratch,const lie_glm53_gpu_buffer *residual,
+    const lie_glm53_gpu_buffer *fn,const lie_glm53_gpu_buffer *scale,
+    const lie_glm53_gpu_buffer *base,lie_error *e) {
+    CHECK(scope_active && !g->routes_buffer && !inventory_prefill);
+    CHECK(collapsed->bytes==16384 && split->bytes==96 && scratch->bytes>=800);
+    CHECK(residual->bytes==65536 && fn->bytes==786432 && scale->bytes==12 && base->bytes==96);
+    lie_status binding=inventory_record(g,fn,30,16384,24,1,
+        "lie_glm53_gpu_hc_decode",e);
+    if(binding!=LIE_OK)return binding;
+    ++numeric_calls;++hc_decode_calls;GO("lie_glm53_gpu_hc_decode");
+    return hc_decode_calls==inject_hc_decode?LIE_BACKEND_FAILED:LIE_OK;
+}
+lie_status lie_glm53_gpu_hc_split_collapse_decode(lie_glm53_gpu *g,
+    lie_glm53_gpu_buffer *collapsed,lie_glm53_gpu_buffer *split,
+    const lie_glm53_gpu_buffer *residual,const lie_glm53_gpu_buffer *mix,
+    const lie_glm53_gpu_buffer *scale,const lie_glm53_gpu_buffer *base,lie_error *e) {
+    CHECK(scope_active && !g->routes_buffer && !inventory_prefill);
+    CHECK(collapsed->bytes==16384 && split->bytes==96 && residual->bytes==65536 &&
+        mix->bytes==96 && scale->bytes==12 && base->bytes==96);
+    return LIE_OK;
+}
 lie_status lie_glm53_gpu_qwen_matvec(lie_glm53_gpu *g,lie_glm53_gpu_buffer *out,
     lie_glm53_gpu_buffer *scratch,const lie_glm53_gpu_buffer *w,uint32_t type,
     uint32_t k,uint32_t m,uint32_t banks,uint32_t bank,const lie_glm53_gpu_buffer *x,

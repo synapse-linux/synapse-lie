@@ -1,5 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## Decode mHC RMS/projection fusion candidate — 2026-10-12
+
+Added default-OFF `LIE_GLM53_HC_FUSED_DECODE` and enabled it in the named
+Kyojin candidate profile. It combines the initial residual RMS with the
+original BF16 16,384x24 mHC projection as eight K partials per row, then folds
+those partials into the existing coefficient/collapse pass. This preserves a
+192-CTA projection grid for one-token decode and reduces the mHC pre-stage
+from RMS + projection + split/collapse to projection-partials + split/collapse;
+the consumer RMS remains separate. Prefill dispatch is unchanged.
+
+The candidate HIP library and benchmark compile with the option ON. The
+session lifetime, executor contract and batch graph CTests pass with that
+dispatch enabled. Summation order changes, so numerical differences remain
+diagnostic; no GPU or original model was run. Performance attribution on the
+original model is still outstanding. The local evidence bundle is
+`evidence/glm53-hc-fused-decode-local-r1/`.
+[Build and CTest receipt](../config/glm53-hc-fused-decode-local-build-20261012-r1.json).
+
 ## Decode mHC projection: four-wave candidate compiled — 2026-10-12
 
 The GLM mHC decode projection is a 16,384-to-24 original-BF16 matrix-vector
@@ -10,8 +28,7 @@ products per lane and combining four partial sums in shared memory. It retains
 the original GGUF BF16 weights and F32 activations; its changed reduction order
 is a diagnostic, not a performance gate. The generic default stays OFF.
 
-The Kyojin candidate profile now enables this execution-layout experiment. A
-local HIP control/candidate pair compiled with all other GLM options identical;
+The standalone local HIP control/candidate pair compiled with all other GLM options identical;
 `LIE_GLM53_HC_DECODE_WIDE_WARP` is the sole cache difference. Control binary
 SHA256 is `5aedf2fabb373297d45a68a907fc1f26f4edd0b14c3195703516c95dd7819f4a`;
 candidate binary SHA256 is
@@ -19,8 +36,11 @@ candidate binary SHA256 is
 The first candidate build exited 2 because `-Werror` caught the now-unused
 single-wave kernel; compile-time selection fixed that, and the repeat exited 0.
 No GPU or model was used. This is an unmeasured decode hypothesis, not an
-observed gain. The original-model 16K C1 ABBA is pending a fresh `.157` window
-and five-FD admission; record PP separately from the TG target.
+observed gain. The named Kyojin profile now selects the newer fused decode
+RMS/projection candidate and disables this standalone four-wave option, which
+that path bypasses. The earlier r2 plan and binaries are therefore stale for
+the current source; rebuild and freeze a fresh isolated plan before measuring
+the standalone wide-wave option.
 [Build receipt](../config/glm53-hc-decode-wide-warp-local-build-20261012-r1.json).
 
 The synthetic mHC decode fixture previously required bitwise equality with the
@@ -11389,8 +11409,9 @@ the predecessor strong-closure path was not canonical. The registry stayed at
 the Q2 r4 release and KFD remained empty. The corrected r2 plan is frozen at
 SHA256 `376bdb6c2cc9e337dde3cf182e1c593954377a5fad109cd50ff3ee11c5e5eb80`.
 It measures only the decode option with the original 2K physical IDs, C1,
-TG128 and cache off. The plan was queued to Q2/root for its requested
-plan-bound NON USE; no r2 stage or workload has started.
+TG128 and cache off. No r2 stage or workload started. The subsequent fused
+decode import changed the composed source/profile, so rebuild and freeze a
+fresh plan before using this isolated wide-wave variant.
 [Build pair](../config/glm53-hc-decode-wide-warp-local-build-20261012-r1.json),
 [r2 plan](../config/glm53-hc-decode-wide-warp-core2k-157-20261012-r2-plan.json).
 Static gfx1151 metadata shows 10 VGPR/thread for the candidate versus 14 for

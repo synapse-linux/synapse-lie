@@ -59,6 +59,23 @@ numerical pass gate, while keeping API/buffer-lifetime failures binding; its
 target compiles but was not executed on the GPU.
 [Build receipt](../config/glm53-hc-decode-wide-warp-local-build-20261012-r1.json).
 
+### Decode import: fuse mHC input RMS with parallel projection partials
+
+`LIE_GLM53_HC_FUSED_DECODE` adapts Kyojin's one-pass mHC schedule to the
+single-token AR path without using its GatedResidual arithmetic. Eight K
+slices across 24 output rows emit BF16 projection partials; row zero also
+reduces the original residual's RMS. A second 16-CTA pass applies the existing
+24-coefficient transform and collapses the four residual streams. The existing
+consumer RMS remains a third launch. This replaces separate input RMS and
+projection launches while retaining row/slice parallelism; the earlier
+one-CTA-per-token prefill kernel would leave a single decode token underfilled.
+Only the decode branch uses this option, which is OFF in generic builds and ON
+in the named Kyojin candidate. HIP compilation and three focused host graph,
+executor and lifetime CTests pass with the option enabled. The new floating
+reduction association is diagnostic, and the candidate still needs original-
+model TG measurement; no GPU or model was run locally.
+[Build and CTest receipt](../config/glm53-hc-fused-decode-local-build-20261012-r1.json).
+
 ### Active import: fused mHC prefill
 
 LIE now has an opt-in fused Kyojin mHC path in `LIE_GLM53_HC_FUSED_PREFILL`.

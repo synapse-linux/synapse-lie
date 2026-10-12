@@ -356,6 +356,11 @@ lie_status lie_glm53_gpu_hc_apply_fused_prefill(lie_glm53_gpu *,
     const lie_glm53_gpu_buffer *fn,const lie_glm53_gpu_buffer *scale,
     const lie_glm53_gpu_buffer *base,const lie_glm53_gpu_buffer *norm,
     uint32_t tokens,lie_error *);
+lie_status lie_glm53_gpu_hc_fused_decode(lie_glm53_gpu *,
+    lie_glm53_gpu_buffer *collapsed,lie_glm53_gpu_buffer *split,
+    lie_glm53_gpu_buffer *scratch,const lie_glm53_gpu_buffer *residual,
+    const lie_glm53_gpu_buffer *fn,const lie_glm53_gpu_buffer *scale,
+    const lie_glm53_gpu_buffer *base,lie_error *);
 lie_status lie_glm53_gpu_route_batch(lie_glm53_gpu *,lie_glm53_gpu_buffer *ids,
     lie_glm53_gpu_buffer *weights,lie_glm53_gpu_buffer *fault,
     const lie_glm53_gpu_buffer *logits,const lie_glm53_gpu_buffer *bias,

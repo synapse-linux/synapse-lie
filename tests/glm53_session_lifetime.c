@@ -116,6 +116,12 @@ STUB(lie_glm53_gpu_rms,lie_glm53_gpu *g,lie_glm53_gpu_buffer *o,const lie_glm53_
 STUB(lie_glm53_gpu_swiglu,lie_glm53_gpu *g,lie_glm53_gpu_buffer *o,const lie_glm53_gpu_buffer *x,const lie_glm53_gpu_buffer *y,uint32_t n,float limit,lie_error *e)
 STUB(lie_glm53_gpu_add,lie_glm53_gpu *g,lie_glm53_gpu_buffer *o,const lie_glm53_gpu_buffer *x,const lie_glm53_gpu_buffer *y,uint32_t n,float scale,lie_error *e)
 STUB(lie_glm53_gpu_hc_split,lie_glm53_gpu *g,lie_glm53_gpu_buffer *o,const lie_glm53_gpu_buffer *x,const lie_glm53_gpu_buffer *scale,const lie_glm53_gpu_buffer *base,lie_error *e)
+#ifndef GLM_BATCH_RECORD
+STUB(lie_glm53_gpu_hc_fused_decode,lie_glm53_gpu *g,lie_glm53_gpu_buffer *collapsed,lie_glm53_gpu_buffer *split,lie_glm53_gpu_buffer *scratch,const lie_glm53_gpu_buffer *residual,const lie_glm53_gpu_buffer *fn,const lie_glm53_gpu_buffer *scale,const lie_glm53_gpu_buffer *base,lie_error *e)
+#endif
+#ifndef GLM_BATCH_RECORD
+STUB(lie_glm53_gpu_hc_split_collapse_decode,lie_glm53_gpu *g,lie_glm53_gpu_buffer *collapsed,lie_glm53_gpu_buffer *split,const lie_glm53_gpu_buffer *residual,const lie_glm53_gpu_buffer *mix,const lie_glm53_gpu_buffer *scale,const lie_glm53_gpu_buffer *base,lie_error *e)
+#endif
 STUB(lie_glm53_gpu_hc_collapse,lie_glm53_gpu *g,lie_glm53_gpu_buffer *o,const lie_glm53_gpu_buffer *x,const lie_glm53_gpu_buffer *split,uint32_t n,int mean,lie_error *e)
 STUB(lie_glm53_gpu_hc_expand,lie_glm53_gpu *g,lie_glm53_gpu_buffer *o,const lie_glm53_gpu_buffer *x,const lie_glm53_gpu_buffer *res,const lie_glm53_gpu_buffer *split,uint32_t n,lie_error *e)
 STUB(lie_glm53_gpu_hc_repeat,lie_glm53_gpu *g,lie_glm53_gpu_buffer *o,const lie_glm53_gpu_buffer *x,uint32_t n,lie_error *e)

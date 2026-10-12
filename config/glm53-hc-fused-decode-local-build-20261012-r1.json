@@ -1,0 +1,84 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-hc-fused-decode-local-build.v1",
+  "date": "2026-10-12",
+  "purpose": "Compile-only provenance for decode mHC input-RMS/projection fusion; no model opened and no GPU execution.",
+  "source_pin": "Kyojin 9b43d671640f227277dad68002679f9857aba336",
+  "candidate_option": "LIE_GLM53_HC_FUSED_DECODE=ON",
+  "generic_default": "LIE_GLM53_HC_FUSED_DECODE=OFF",
+  "other_relevant_options": {
+    "LIE_GLM53_BATCH_PREFILL": true,
+    "LIE_GLM53_HC_SPLIT_COLLAPSE_DECODE": true,
+    "LIE_GLM53_HC_DECODE_WIDE_WARP": false
+  },
+  "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-fused-decode-mhc-apply-prefill-cfg13e20caaaa42",
+  "commands": [
+    {
+      "argv": [
+        "cmake",
+        "-C",
+        "cmake/glm53/KyojinCandidate.cmake",
+        "-S",
+        "cmake/glm53",
+        "-B",
+        "run/glm53-hc-fused-decode-local-r1/candidate",
+        "-DBUILD_TESTING=ON",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_C_COMPILER=/usr/bin/cc",
+        "-DCMAKE_HIP_COMPILER=/opt/rocm/lib/llvm/bin/clang++"
+      ],
+      "environment": {
+        "HIP_VISIBLE_DEVICES": ""
+      },
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "run/glm53-hc-fused-decode-local-r1/candidate",
+        "--target",
+        "synapse-lie-bench",
+        "test_glm53_numeric_gpu",
+        "test_glm53_batch_graph",
+        "test_glm53_executor_contract",
+        "test_glm53_session_lifetime",
+        "-j4"
+      ],
+      "environment": {
+        "HIP_VISIBLE_DEVICES": ""
+      },
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "run/glm53-hc-fused-decode-local-r1/candidate",
+        "--output-on-failure",
+        "-R",
+        "glm53_(batch_graph|executor_contract|session_lifetime)"
+      ],
+      "exit_code": 0,
+      "result": "3/3 passed"
+    }
+  ],
+  "diagnostic_policy": "Numerical deltas are not performance gates. Runtime fixture and original-model throughput remain pending a fresh coordinated GPU window.",
+  "artifacts_sha256": {
+    "cmake/glm53/CMakeLists.txt": "b2d06235bdf2cc5ddd69b2af2a810da2a585ce1501ab7a82f532400a249bc531",
+    "cmake/glm53/KyojinCandidate.cmake": "c623e7e43503c4ab9ed099df873de52c4139f1c829911460d12fc4977603b4d0",
+    "cmake/glm53/ExistingBench.cmake": "7bf8669e7a6ba93a960e9415f73118739b75f8d58258db71a90f82d89bd2552f",
+    "src/models/glm53/gpu_internal.h": "7babc1ced6c863a066d015a76a0cec41b4acc2408729df0d0b83b2fb36203d1e",
+    "src/models/glm53/hc_batch.hip.inc": "a7588be40981f23e4ae5b72b6f031e7124f3cc81f1cf89baf0a578ab7855a356",
+    "src/models/glm53/session.c": "e209ff5405959acb951d5e130402de7ba5135213957c48c70f335c743c2ed5f5",
+    "tests/glm53_batch_graph.c": "fa3795bf1b5c7cc3f0f2f66c040150d71c2ed502d18edae5ddedbd3b67c56480",
+    "tests/glm53_session_lifetime.c": "4cf68ce05f8a11ae13838e17a06cf012c0d1af7029eeb8ec3e6b6dffe52d7b71",
+    "run/glm53-hc-fused-decode-local-r1/candidate/synapse-lie-bench": "646d0a66d511b0fd0a97a43101f562d1ce5df6ad18fb6950d19b1d98e34633a3",
+    "evidence/glm53-hc-fused-decode-local-r1/configure.log": "ad100322e04e721c4367e5d37b819ac407dec7dcc85ff778bfa85ce5b606a27e",
+    "evidence/glm53-hc-fused-decode-local-r1/build.log": "da4090c0bd31c17eb865ddf3b2ec92ecf71e75a54770d33ec48fcbdbe1d735e5",
+    "evidence/glm53-hc-fused-decode-local-r1/ctest.log": "5a3f2c091ad57f29987d4eb86a46ba5740074c47e460d33ea1e0080aa9a4f145",
+    "evidence/glm53-hc-fused-decode-local-r1/build-info.json": "b0b54f95dcabad564110b8527087e0ae7e7e3dac10aa823a0333e059aa840e46",
+    "evidence/glm53-hc-fused-decode-local-r1/early-failures.md": "2a223c93c3a5478e4626c3746e9006d354f0a5583a7363075af36cd3f35b9edb"
+  },
+  "early_failures": "../evidence/glm53-hc-fused-decode-local-r1/early-failures.md"
+}

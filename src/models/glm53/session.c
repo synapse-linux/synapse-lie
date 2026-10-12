@@ -543,6 +543,22 @@ static lie_status matrix_pair(lie_glm53_session *s,unsigned layer,
 #include "decode.inc"
 #endif
 static lie_status hc_pre(lie_glm53_session *s,unsigned layer,buffer *residual,int ffn,lie_error *e) {
+#if LIE_GLM53_HC_FUSED_DECODE
+    if(s->phase==LIE_GLM53_DECODE) {
+        const lie_glm53_role fn_role=ffn?LIE_GLM53_HC_FFN_FN:LIE_GLM53_HC_ATTN_FN;
+        const lie_gguf_tensor *fn=lie_glm53_weight(s->model,layer,fn_role);
+        if(!fn || fn->rank!=2 || fn->type!=30 || fn->ne[0]!=16384 ||
+           fn->ne[1]!=24)
+            return fail(e,LIE_BACKEND_FAILED,"Unexpected Flash fused mHC decode binding");
+        DO(lie_glm53_gpu_hc_fused_decode(s->gpu,s->collapsed,s->split,
+            s->qwen_scratch,residual,
+            s->weights[layer][fn_role],
+            s->weights[layer][ffn?LIE_GLM53_HC_FFN_SCALE:LIE_GLM53_HC_ATTN_SCALE],
+            s->weights[layer][ffn?LIE_GLM53_HC_FFN_BASE:LIE_GLM53_HC_ATTN_BASE],e));
+        return lie_glm53_gpu_rms(s->gpu,s->norm,s->collapsed,
+            s->weights[layer][ffn?LIE_GLM53_FFN_NORM:LIE_GLM53_ATTN_NORM],4096,1e-5f,e);
+    }
+#endif
     DO(lie_glm53_gpu_rms(s->gpu,s->flat,residual,NULL,16384,1e-5f,e));
     DO(matrix(s,layer,ffn?LIE_GLM53_HC_FFN_FN:LIE_GLM53_HC_ATTN_FN,s->mix,s->flat,0,e));
 #if LIE_GLM53_HC_SPLIT_COLLAPSE_DECODE

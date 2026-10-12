@@ -88,6 +88,108 @@ __global__ static void hc_split_collapse(float *out,float *split,const float *mi
         *reinterpret_cast<float4 *>(out+(size_t)token*4096+d)=sum;
     }
 }
+#if LIE_GLM53_HC_FUSED_DECODE
+/* Decode mHC fusion keeps the projection parallel across K slices. Each CTA
+ * emits one (row, slice) dot and row zero also emits the input RMS partial.
+ * The following collapse CTA grid reduces those small partial rows while
+ * deriving coefficients, avoiding the separate input-RMS and projection
+ * launches without serializing 24 outputs into one CTA. */
+static constexpr unsigned kHcDecodeSlices=8;
+static constexpr unsigned kHcDecodeSliceSize=16384/kHcDecodeSlices;
+static constexpr unsigned kHcDecodePartialCount=24*kHcDecodeSlices+kHcDecodeSlices;
+__global__ static void hc_decode_projection_partials(const float *residual,
+    const unsigned char *fn,float *partials) {
+    const unsigned row=blockIdx.y,slice=blockIdx.x,tid=threadIdx.x;
+    const unsigned lane=tid&31u,wave=tid>>5;
+    const unsigned begin=slice*kHcDecodeSliceSize,end=begin+kHcDecodeSliceSize;
+    const uint16_t *weights=reinterpret_cast<const uint16_t *>(fn)+(size_t)row*16384;
+    float dot=0.0f,squares=0.0f;
+    for(unsigned i=begin+tid;i<end;i+=blockDim.x) {
+        const float x=residual[i];
+        const float w=__uint_as_float((uint32_t)weights[i]<<16);
+        dot=fmaf(w,x,dot);
+        if(row==0)squares=fmaf(x,x,squares);
+    }
+    __shared__ float wave_dots[8],wave_squares[8];
+    dot=warp_sum_f32(dot);
+    if(row==0)squares=warp_sum_f32(squares);
+    if(!lane) {
+        wave_dots[wave]=dot;
+        if(row==0)wave_squares[wave]=squares;
+    }
+    __syncthreads();
+    if(!tid) {
+        float total=0.0f;
+#pragma unroll
+        for(unsigned w=0;w<8;++w)total+=wave_dots[w];
+        partials[(size_t)row*kHcDecodeSlices+slice]=total;
+        if(row==0) {
+            total=0.0f;
+#pragma unroll
+            for(unsigned w=0;w<8;++w)total+=wave_squares[w];
+            partials[(size_t)24*kHcDecodeSlices+slice]=total;
+        }
+    }
+}
+__global__ static void hc_decode_collapse_partials(float *collapsed,float *split,
+    const float *residual,const float *partials,const float *scale,const float *base) {
+    __shared__ float coefficients[24];
+    if(!threadIdx.x) {
+        float mix[24],input_sq=0.0f;
+#pragma unroll
+        for(unsigned s=0;s<kHcDecodeSlices;++s)
+            input_sq+=partials[(size_t)24*kHcDecodeSlices+s];
+        const float input_inv=rsqrtf(input_sq/16384.0f+1.0e-5f);
+#pragma unroll
+        for(unsigned j=0;j<24;++j) {
+            float dot=0.0f;
+#pragma unroll
+            for(unsigned s=0;s<kHcDecodeSlices;++s)
+                dot+=partials[(size_t)j*kHcDecodeSlices+s];
+            mix[j]=dot*input_inv;
+        }
+        hc_coefficients(coefficients,mix,scale,base);
+        if(blockIdx.x==0)
+#pragma unroll
+            for(unsigned j=0;j<24;++j)split[j]=coefficients[j];
+    }
+    __syncthreads();
+    const unsigned i=blockIdx.x*blockDim.x+threadIdx.x;
+    if(i<4096) {
+        float sum=0.0f;
+#pragma unroll
+        for(unsigned h=0;h<4;++h)
+            sum+=residual[(size_t)h*4096+i]*coefficients[h];
+        collapsed[i]=sum;
+    }
+}
+extern "C" lie_status lie_glm53_gpu_hc_fused_decode(lie_glm53_gpu *g,
+    lie_glm53_gpu_buffer *collapsed,lie_glm53_gpu_buffer *split,
+    lie_glm53_gpu_buffer *scratch,const lie_glm53_gpu_buffer *residual,
+    const lie_glm53_gpu_buffer *fn,const lie_glm53_gpu_buffer *scale,
+    const lie_glm53_gpu_buffer *base,lie_error *e) {
+    lie_status s=owned(g,e);if(s!=LIE_OK)return s;
+    const lie_glm53_gpu_buffer *b[]={collapsed,split,scratch,residual,fn,scale,base};
+    const size_t bytes[]={4096ull*4,24ull*4,kHcDecodePartialCount*4ull,
+        16384ull*4,24ull*16384*2,3ull*4,24ull*4};
+    for(unsigned i=0;i<7;++i) {
+        const int writable=i<3;
+        const uintptr_t alignment=(i==0 || i==3)?15u:(i==4?1u:3u);
+        if(!has(g,b[i],bytes[i],writable) ||
+           (reinterpret_cast<uintptr_t>(b[i]->data)&alignment) ||
+           overlaps(b[i],g->routes_buffer))
+            return fail(e,LIE_INVALID,"Invalid fused mHC decode extent");
+        for(unsigned j=0;j<i;++j)if(overlaps(b[i],b[j]))
+            return fail(e,LIE_INVALID,"Aliased fused mHC decode buffers");
+    }
+    hipLaunchKernelGGL(hc_decode_projection_partials,dim3(kHcDecodeSlices,24),
+        dim3(256),0,g->stream,residual->data,
+        reinterpret_cast<const unsigned char *>(fn->data),scratch->data);
+    hipLaunchKernelGGL(hc_decode_collapse_partials,dim3(16),dim3(256),0,g->stream,
+        collapsed->data,split->data,residual->data,scratch->data,scale->data,base->data);
+    return complete(g,e);
+}
+#endif
 #if LIE_GLM53_HC_FUSED_PREFILL
 __device__ __forceinline__ static float4 hc_fused_bf16x4(const unsigned char *fn,
     unsigned row,unsigned column4) {

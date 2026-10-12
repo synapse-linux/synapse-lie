@@ -36,6 +36,8 @@ option(LIE_GLM53_PREFILL_CHUNK4096 "Use Kyojin-style 4096-row outer prefill chun
 option(LIE_GLM53_HC_FUSED_PREFILL "Experimental Kyojin fused original-BF16 mHC prefill" OFF)
 option(LIE_GLM53_HC_SPLIT_COLLAPSE_DECODE
   "Fuse the original-format mHC split and residual collapse for decode only" OFF)
+option(LIE_GLM53_HC_FUSED_DECODE
+  "Fuse decode mHC input RMS and BF16 projection using parallel K partials" OFF)
 option(LIE_GLM53_HC_DECODE_WIDE_WARP
   "Use four cooperating wavefronts per original-BF16 mHC decode row" OFF)
 option(LIE_GLM53_HC_APPLY_FUSED_PREFILL
@@ -105,6 +107,9 @@ if(LIE_GLM53_BF16_GROUP8 AND NOT LIE_GLM53_BATCH_PREFILL)
 endif()
 if(LIE_GLM53_HC_FUSED_PREFILL AND NOT LIE_GLM53_BATCH_PREFILL)
   message(FATAL_ERROR "Fused mHC prefill requires explicit batched prefill")
+endif()
+if(LIE_GLM53_HC_FUSED_DECODE AND NOT LIE_GLM53_BATCH_PREFILL)
+  message(FATAL_ERROR "Fused mHC decode requires explicit batched prefill dispatch")
 endif()
 if(LIE_GLM53_HC_APPLY_FUSED_PREFILL AND NOT LIE_GLM53_HC_FUSED_PREFILL)
   message(FATAL_ERROR "Attention-to-FFN mHC fusion requires fused mHC prefill")
@@ -291,6 +296,7 @@ add_library(lie_glm53 STATIC
 target_include_directories(lie_glm53 PUBLIC "${LIE_ROOT}/include")
 target_compile_definitions(lie_glm53 PUBLIC
   LIE_GLM53_HC_SPLIT_COLLAPSE_DECODE=$<BOOL:${LIE_GLM53_HC_SPLIT_COLLAPSE_DECODE}>
+  LIE_GLM53_HC_FUSED_DECODE=$<BOOL:${LIE_GLM53_HC_FUSED_DECODE}>
   LIE_GLM53_HC_FUSED_PREFILL=$<BOOL:${LIE_GLM53_HC_FUSED_PREFILL}>
   LIE_GLM53_HC_APPLY_FUSED_PREFILL=$<BOOL:${LIE_GLM53_HC_APPLY_FUSED_PREFILL}>
   LIE_GLM53_Q8_WIDE_F16=$<BOOL:${LIE_GLM53_Q8_WIDE_F16}>
@@ -343,6 +349,7 @@ if(LIE_GLM53_HIP)
   target_link_libraries(lie_glm53_gpu PRIVATE Threads::Threads lie_glm53_qwen_quant lie_glm53)
   target_compile_definitions(lie_glm53_gpu PRIVATE
     LIE_GLM53_HC_SPLIT_COLLAPSE_DECODE=$<BOOL:${LIE_GLM53_HC_SPLIT_COLLAPSE_DECODE}>
+    LIE_GLM53_HC_FUSED_DECODE=$<BOOL:${LIE_GLM53_HC_FUSED_DECODE}>
     LIE_GLM53_HC_DECODE_WIDE_WARP=$<BOOL:${LIE_GLM53_HC_DECODE_WIDE_WARP}>
     LIE_GLM53_HC_FUSED_PREFILL=$<BOOL:${LIE_GLM53_HC_FUSED_PREFILL}>
     LIE_GLM53_HC_APPLY_FUSED_PREFILL=$<BOOL:${LIE_GLM53_HC_APPLY_FUSED_PREFILL}>
