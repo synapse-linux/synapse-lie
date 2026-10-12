@@ -10869,3 +10869,16 @@ larger prefill and the quantized kernels remain unchanged. This separate
 1–3-row build is default OFF and needs fresh AR measurement after its masked
 compile and host validation. The original MTP timeout is retained as a failure,
 not as evidence against the newly included one-row path.
+
+The first plain-AR 2K BAAB screen for the one-row extension ran on `.157` with
+the same original Q2 model, physical input, 4096 context capacity, chunk2048,
+TG128 and cache-off settings. Candidate sample A completed at PP502.819/TG13.045
+tok/s. Control A did not emit its input/job record within the 700 s per-request
+watchdog and was terminated; the run stopped before the remaining BAAB requests
+and independent performance review. This is an incomplete diagnostic, not a
+matched comparison: it does not establish a speedup or a regression. The run
+did close strongly, released all five original FDs, and left KFD and known lease
+holders empty. Retain the candidate as unqualified pending a fresh, smaller
+diagnostic that isolates the control's long pre-input execution. [Frozen plan](../config/glm53-routed-short-prep-ar-core2k-157-20261012-r1-plan.json),
+[result summary](../config/glm53-routed-short-prep-ar-core2k-157-20261012-r1-results.json),
+and [full local evidence bundle](../evidence/glm53-routed-short-prep-ar-core2k-157-20261012-r1/).

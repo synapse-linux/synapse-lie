@@ -1,0 +1,14 @@
+{
+  "peer_declaration_gate_bypassed_by_user": true,
+  "peer_notice_status": "Direct user standing instruction authorizes GLM perf runs on .157 when free; prior Q2 window is FINE. This run still acquires original five FDs nonblocking and validates current state. No future grant.",
+  "plan_sha256": "d6934d987e0c259afda0c68241363b939fb6bd6ffb0516432eee8377dada2dc9",
+  "run_id": "glm53-routed-short-prep-ar-core2k-157-20261012-r1",
+  "runtime_lease_barrier": true,
+  "schema": "synapse-lie.glm53-window-coordination.v1",
+  "user_authorization": {
+    "basis": "Standing direct user instruction to test GLM on .157 when free and continue optimizations; latest halo-q2-q8-gufo-stage-20261012-r1 FINE confirms predecessor is strongly closed, FDs released and no future grant. New run has fresh run-specific scope and still must acquire all five original FDs nonblocking before staging.",
+    "explicit": true,
+    "plan_sha256": "d6934d987e0c259afda0c68241363b939fb6bd6ffb0516432eee8377dada2dc9",
+    "run_id": "glm53-routed-short-prep-ar-core2k-157-20261012-r1"
+  }
+}
