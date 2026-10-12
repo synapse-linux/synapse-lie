@@ -846,6 +846,16 @@ if(BUILD_TESTING)
   target_compile_options(test-qwen4exp-ple-rows PRIVATE -UNDEBUG)
   add_test(NAME qwen4exp-active-ple-row-plan-cpu COMMAND test-qwen4exp-ple-rows)
   set_tests_properties(qwen4exp-active-ple-row-plan-cpu PROPERTIES TIMEOUT 20)
+  add_executable(test-qwen4exp-ple-cohort
+    tests/test_qwen4exp_ple_cohort.c src/cuda_qwen4exp_ple.c
+    src/cuda_ple_contract.c)
+  target_include_directories(test-qwen4exp-ple-cohort PRIVATE include src)
+  target_compile_features(test-qwen4exp-ple-cohort PRIVATE c_std_17)
+  target_compile_options(test-qwen4exp-ple-cohort PRIVATE -UNDEBUG -ffunction-sections -fdata-sections)
+  target_link_options(test-qwen4exp-ple-cohort PRIVATE -Wl,--gc-sections)
+  add_test(NAME qwen4exp-ple-per-request-cohort-cpu
+    COMMAND test-qwen4exp-ple-cohort)
+  set_tests_properties(qwen4exp-ple-per-request-cohort-cpu PROPERTIES TIMEOUT 20)
   add_executable(test-qwen4exp-ple-stage
     tests/test_qwen4exp_ple_stage.c src/cuda_qwen4exp_ple_rows.c
     src/cuda_qwen4exp_ple_stage.c src/models/qwen_ngram.c)

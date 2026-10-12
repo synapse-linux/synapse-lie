@@ -15,9 +15,11 @@ static lie_cuda_qwen4exp_recurrent_layer_args recurrent[LAYERS];
 static lie_cuda_qwen4exp_attention_layer_args attention[LAYERS];
 static lie_cuda_attn_multi_binding qsa_bindings[LAYERS];
 static lie_cuda_attn_multi_storage_binding qsa_storage_bindings[LAYERS];
-static int calls[LAYERS+1];
+/* The fixture runs multiple decoder cases before inspecting the trace. */
+static int calls[LAYERS*2+8];
 static size_t call_count;
 static int ple_calls;
+static unsigned cohort_ple_validate_calls,cohort_ple_enqueue_calls;
 static unsigned refresh_count,fail_refresh;
 static int pss_fresh;
 static unsigned fused_count;
@@ -132,6 +134,17 @@ lie_status lie_cuda_qwen4exp_ple_enqueue(const lie_cuda_qwen4exp_ple_args *a,
     (void)e;assert(a);calls[call_count++]=-1;++ple_calls;pss_fresh=0;
     normalized_ready=0;return LIE_OK;
 }
+lie_status lie_cuda_qwen4exp_ple_cohort_validate(
+    const lie_cuda_qwen4exp_ple_cohort_args *a,
+    lie_cuda_qwen4exp_ple_sizes *out,lie_error *e) {
+    (void)e;assert(a&&out&&a->segment_count==1u);++cohort_ple_validate_calls;
+    memset(out,0,sizeof(*out));return LIE_OK;
+}
+lie_status lie_cuda_qwen4exp_ple_cohort_enqueue(
+    const lie_cuda_qwen4exp_ple_cohort_args *a,lie_error *e) {
+    (void)e;assert(a&&a->segment_count==1u);++cohort_ple_enqueue_calls;
+    calls[call_count++]=-1;++ple_calls;pss_fresh=0;normalized_ready=0;return LIE_OK;
+}
 
 static void init(void) {
     model_config=(lie_qwen4exp_config){.stored_layers=LAYERS+1u,
@@ -214,6 +227,20 @@ int main(void) {
         if(i==PLE_AT)assert(calls[at++]==-1);
         assert(calls[at++]==i);
     }
+    lie_cuda_qwen4exp_ple_cohort_segment segment={.rows=ROWS,.keep=ROWS};
+    lie_cuda_qwen4exp_ple_cohort_args cohort={
+        .abi_version=LIE_CUDA_QWEN4EXP_PLE_COHORT_ABI,
+        .struct_bytes=sizeof(cohort),.segment_count=1,.segments=&segment,
+        .layer=ple};
+    args.ple=&cohort.layer;args.ple_cohort=&cohort;
+    assert(lie_cuda_qwen4exp_decoder_validate(&args,&sizes,&error)==LIE_OK);
+    assert(cohort_ple_validate_calls==1u);
+    assert(lie_cuda_qwen4exp_decoder_enqueue(&args,&error)==LIE_OK);
+    assert(cohort_ple_enqueue_calls==1u);
+    args.ple=&ple;
+    assert(lie_cuda_qwen4exp_decoder_validate(&args,&sizes,&error)==LIE_INVALID);
+    args.ple_cohort=NULL;
+    args.ple=&ple;
     /* A failed producer cannot submit a readout of stale PSS, either after
      * embedding or after PLE. No later layer is submitted on that stream. */
     call_count=0;ple_calls=0;refresh_count=0;pss_fresh=0;fail_refresh=1u;

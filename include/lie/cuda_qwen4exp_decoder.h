@@ -8,7 +8,7 @@
 extern "C" {
 #endif
 
-#define LIE_CUDA_QWEN4EXP_DECODER_ABI 7u
+#define LIE_CUDA_QWEN4EXP_DECODER_ABI 8u
 typedef struct {
     uint32_t abi_version,struct_bytes,kind;
     union {
@@ -23,6 +23,9 @@ typedef struct {
     /* Required for this Qwen4Exp profile. The prefix may enqueue before the
      * table gather completes; rows must be staged before enqueue_from_ple. */
     const lie_cuda_qwen4exp_ple_args *ple;
+    /* Optional per-request tail/prefix/status binding. When present, ple must
+     * point to ple_cohort->layer; the single-state binder refuses this route. */
+    const lie_cuda_qwen4exp_ple_cohort_args *ple_cohort;
 } lie_cuda_qwen4exp_decoder_args;
 typedef struct {
     uint32_t rows,layer_count,ple_layer;

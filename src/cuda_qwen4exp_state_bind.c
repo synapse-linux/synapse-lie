@@ -316,6 +316,7 @@ lie_status lie_cuda_qwen4exp_compute_bind_state_mode(
         return fail(e,LIE_INVALID,"Qwen4Exp embedding descriptor cannot bind this state window");
     if(decoder->abi_version!=LIE_CUDA_QWEN4EXP_DECODER_ABI||
        decoder->struct_bytes!=sizeof(*decoder)||
+       decoder->ple_cohort||
        (decoder->model&&decoder->model!=compute->model)||
        (decoder->layers&&decoder->layers!=layers)||
        (decoder->ple&&decoder->ple!=ple)||

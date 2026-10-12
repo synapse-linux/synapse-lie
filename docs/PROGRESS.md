@@ -11104,3 +11104,16 @@ layer into another layer's KV/index cache. The decoder schedule CPU contract
 passes with both the correctly ordered cohort tables and an intentionally
 misbound second table. This closes binding identity validation; construction
 and execution of a joined multi-slot forward remain unimplemented.
+
+The Q2 decoder now also accepts a PLE row cohort. Its table embedding, original
+Q8 key/value projections and gate run once over the joined row workspace, then
+the original convolution and accepted-prefix kernels run separately for each
+slot with independent tail, candidate and sticky status. Validation enforces
+contiguous full-row coverage and disjoint per-slot state loans; compute
+completion includes each slot's PLE status, while the single-slot state binder
+refuses to bind a cohort implicitly. Focused PLE cohort, decoder routing and
+forward-completion contracts pass 3/3 normally and under ASan/UBSan. An ASan
+run caught and fixed an undersized trace buffer in the decoder test fixture.
+The runtime still does not construct or commit the joined per-slot state, so
+this is a composable kernel stage, not a completed MultiDecoder path. CUDA
+build, GPU execution and performance acceptance remain pending.

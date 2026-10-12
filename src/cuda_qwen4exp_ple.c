@@ -135,3 +135,134 @@ lie_status lie_cuda_qwen4exp_ple_enqueue(const lie_cuda_qwen4exp_ple_args *a,
     s=lie_cuda_ple_conv(&a->ple,e);if(s!=LIE_OK)return s;
     return lie_cuda_ple_prefix(&a->ple,a->keep,a->tail_candidate,e);
 }
+
+static int cohort_span_ok(lie_cuda_span s,uint64_t bytes,unsigned alignment) {
+    uintptr_t p=(uintptr_t)s.data;
+    return p&&p%alignment==0&&bytes<=s.bytes&&bytes<=UINTPTR_MAX-p;
+}
+static lie_cuda_span row_slice(lie_cuda_span s,uint64_t offset,uint64_t bytes) {
+    return (lie_cuda_span){(void *)((uintptr_t)s.data+(uintptr_t)offset),bytes};
+}
+static int cohort_overlap(lie_cuda_span a,uint64_t an,lie_cuda_span b,uint64_t bn) {
+    return overlap(a,an,b,bn);
+}
+
+lie_status lie_cuda_qwen4exp_ple_cohort_validate(
+    const lie_cuda_qwen4exp_ple_cohort_args *a,
+    lie_cuda_qwen4exp_ple_sizes *out,lie_error *e) {
+    if(!a||!out||(uintptr_t)a%_Alignof(lie_cuda_qwen4exp_ple_cohort_args)||
+       a->abi_version!=LIE_CUDA_QWEN4EXP_PLE_COHORT_ABI||
+       a->struct_bytes!=sizeof(*a)||a->reserved||!a->segments||
+       (uintptr_t)a->segments%_Alignof(lie_cuda_qwen4exp_ple_cohort_segment)||
+       !a->segment_count||a->segment_count>LIE_CUDA_QWEN4EXP_PLE_COHORT_MAX_SEGMENTS||
+       (uintptr_t)a->segments>UINTPTR_MAX-(uint64_t)a->segment_count*sizeof(*a->segments))
+        return invalid(e,"Invalid Qwen4Exp PLE cohort descriptor");
+    const lie_cuda_qwen4exp_ple_cohort_segment *segments=a->segments;
+    if(segments[0].row_offset||segments[0].reserved||!segments[0].rows||
+       segments[0].keep>segments[0].rows)
+        return invalid(e,"Qwen4Exp PLE cohort must begin with a valid row segment");
+
+    lie_cuda_qwen4exp_ple_args probe=a->layer;
+    probe.keep=segments[0].keep;
+    probe.tail_candidate=segments[0].candidate;
+    probe.ple.buffers[LIE_PLE_TAIL]=segments[0].tail;
+    if(probe.ple.buffers[LIE_PLE_STATUS].data!=segments[0].status.data||
+       probe.ple.buffers[LIE_PLE_STATUS].bytes<sizeof(uint32_t)||
+       segments[0].status.bytes<sizeof(uint32_t))
+        return invalid(e,"Qwen4Exp PLE cohort first status must be the layer status loan");
+    lie_cuda_qwen4exp_ple_sizes z;
+    lie_status status=lie_cuda_qwen4exp_ple_validate(&probe,&z,e);
+    if(status!=LIE_OK)return status;
+    const uint64_t tail_bytes=z.tail_candidate_bytes;
+    const uint64_t h_row=(uint64_t)probe.ple.dims*probe.ple.streams*2u;
+    const uint64_t pss_row=(uint64_t)probe.ple.streams*sizeof(float);
+    const uint32_t total_rows=probe.ple.rows;
+    uint32_t next_row=0;
+    for(uint32_t i=0;i<a->segment_count;++i) {
+        const lie_cuda_qwen4exp_ple_cohort_segment *s=segments+i;
+        if(s->reserved||s->row_offset!=next_row||!s->rows||s->keep>s->rows||
+           s->rows>total_rows-next_row||!cohort_span_ok(s->tail,tail_bytes,16)||
+           !cohort_span_ok(s->candidate,tail_bytes,16)||
+           !cohort_span_ok(s->status,sizeof(uint32_t),4)||
+           cohort_overlap(s->tail,tail_bytes,s->candidate,tail_bytes)||
+           cohort_overlap(s->tail,tail_bytes,s->status,sizeof(uint32_t))||
+           cohort_overlap(s->candidate,tail_bytes,s->status,sizeof(uint32_t)))
+            return invalid(e,"Invalid Qwen4Exp PLE cohort segment or state loans");
+        for(unsigned f=0;f<LIE_PLE_BUFFER_COUNT;++f) {
+            uint64_t bytes=z.ple.bytes[f];if(!bytes)continue;
+            if(!((i==0u)&&(f==LIE_PLE_TAIL||f==LIE_PLE_STATUS))&&
+               (cohort_overlap(s->tail,tail_bytes,probe.ple.buffers[f],bytes)||
+                cohort_overlap(s->candidate,tail_bytes,probe.ple.buffers[f],bytes)||
+                cohort_overlap(s->status,sizeof(uint32_t),probe.ple.buffers[f],bytes)))
+                return invalid(e,"Qwen4Exp PLE cohort state aliases shared PLE workspaces");
+        }
+        if(cohort_overlap(s->tail,tail_bytes,probe.key_weight.encoded,z.key_weight_bytes)||
+           cohort_overlap(s->candidate,tail_bytes,probe.key_weight.encoded,z.key_weight_bytes)||
+           cohort_overlap(s->status,sizeof(uint32_t),probe.key_weight.encoded,z.key_weight_bytes)||
+           cohort_overlap(s->tail,tail_bytes,probe.value_weight.encoded,z.value_weight_bytes)||
+           cohort_overlap(s->candidate,tail_bytes,probe.value_weight.encoded,z.value_weight_bytes)||
+           cohort_overlap(s->status,sizeof(uint32_t),probe.value_weight.encoded,z.value_weight_bytes)||
+           cohort_overlap(s->tail,tail_bytes,probe.q8_partials,probe.q8_partials.bytes)||
+           cohort_overlap(s->candidate,tail_bytes,probe.q8_partials,probe.q8_partials.bytes)||
+           cohort_overlap(s->status,sizeof(uint32_t),probe.q8_partials,probe.q8_partials.bytes))
+            return invalid(e,"Qwen4Exp PLE cohort state aliases model or projection operands");
+        for(uint32_t j=0;j<i;++j) {
+            const lie_cuda_qwen4exp_ple_cohort_segment *p=segments+j;
+            if(cohort_overlap(s->tail,tail_bytes,p->tail,tail_bytes)||
+               cohort_overlap(s->tail,tail_bytes,p->candidate,tail_bytes)||
+               cohort_overlap(s->tail,tail_bytes,p->status,sizeof(uint32_t))||
+               cohort_overlap(s->candidate,tail_bytes,p->tail,tail_bytes)||
+               cohort_overlap(s->candidate,tail_bytes,p->candidate,tail_bytes)||
+               cohort_overlap(s->candidate,tail_bytes,p->status,sizeof(uint32_t))||
+               cohort_overlap(s->status,sizeof(uint32_t),p->tail,tail_bytes)||
+               cohort_overlap(s->status,sizeof(uint32_t),p->candidate,tail_bytes)||
+               cohort_overlap(s->status,sizeof(uint32_t),p->status,sizeof(uint32_t)))
+                return invalid(e,"Qwen4Exp PLE cohort slots share tail, candidate or status storage");
+        }
+        next_row+=s->rows;
+    }
+    if(next_row!=total_rows||!h_row||!pss_row)
+        return invalid(e,"Qwen4Exp PLE cohort segments do not cover all rows");
+    *out=z;return LIE_OK;
+}
+
+lie_status lie_cuda_qwen4exp_ple_cohort_enqueue(
+    const lie_cuda_qwen4exp_ple_cohort_args *a,lie_error *e) {
+    lie_cuda_qwen4exp_ple_sizes z;
+    lie_status s=lie_cuda_qwen4exp_ple_cohort_validate(a,&z,e);if(s!=LIE_OK)return s;
+    const lie_cuda_qwen4exp_ple_args *layer=&a->layer;
+    s=lie_cuda_ple_embed(&layer->ple,e);if(s!=LIE_OK)return s;
+    s=lie_cuda_qwen4exp_dense_mm_guarded_enqueue_with_partials_mode(&layer->key_weight,
+        layer->ple.rows,HIDDEN,layer->ple.buffers[LIE_PLE_X],
+        layer->ple.buffers[LIE_PLE_KEYS],0,layer->ple.stream,
+        layer->ple.buffers[LIE_PLE_EMBED_STATUS],layer->q8_partials,
+        layer->ple.mode,e);if(s!=LIE_OK)return s;
+    s=lie_cuda_qwen4exp_dense_mm_guarded_enqueue_with_partials_mode(&layer->value_weight,
+        layer->ple.rows,HIDDEN,layer->ple.buffers[LIE_PLE_X],
+        layer->ple.buffers[LIE_PLE_VALUES],0,layer->ple.stream,
+        layer->ple.buffers[LIE_PLE_EMBED_STATUS],layer->q8_partials,
+        layer->ple.mode,e);if(s!=LIE_OK)return s;
+    s=lie_cuda_ple_gate(&layer->ple,e);if(s!=LIE_OK)return s;
+    const uint64_t h_row=(uint64_t)layer->ple.dims*layer->ple.streams*2u;
+    const uint64_t pss_row=(uint64_t)layer->ple.streams*sizeof(float);
+    for(uint32_t i=0;i<a->segment_count;++i) {
+        const lie_cuda_qwen4exp_ple_cohort_segment *segment=a->segments+i;
+        lie_cuda_ple_args one=layer->ple;one.rows=segment->rows;
+        one.buffers[LIE_PLE_H]=row_slice(layer->ple.buffers[LIE_PLE_H],
+            (uint64_t)segment->row_offset*h_row,(uint64_t)segment->rows*h_row);
+        one.buffers[LIE_PLE_GATED]=row_slice(layer->ple.buffers[LIE_PLE_GATED],
+            (uint64_t)segment->row_offset*h_row,(uint64_t)segment->rows*h_row);
+        one.buffers[LIE_PLE_OUT]=row_slice(layer->ple.buffers[LIE_PLE_OUT],
+            (uint64_t)segment->row_offset*h_row,(uint64_t)segment->rows*h_row);
+        one.buffers[LIE_PLE_NROW]=row_slice(layer->ple.buffers[LIE_PLE_NROW],
+            (uint64_t)segment->row_offset*h_row,(uint64_t)segment->rows*h_row);
+        one.buffers[LIE_PLE_PSS]=row_slice(layer->ple.buffers[LIE_PLE_PSS],
+            (uint64_t)segment->row_offset*pss_row,(uint64_t)segment->rows*pss_row);
+        one.buffers[LIE_PLE_TAIL]=segment->tail;
+        one.buffers[LIE_PLE_STATUS]=segment->status;
+        s=lie_cuda_ple_conv(&one,e);if(s!=LIE_OK)return s;
+        s=lie_cuda_ple_prefix(&one,segment->keep,segment->candidate,e);
+        if(s!=LIE_OK)return s;
+    }
+    (void)z;return LIE_OK;
+}

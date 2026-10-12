@@ -69,7 +69,8 @@ lie_status lie_cuda_qwen4exp_decoder_validate(
     if(!config||config->trunk_layers!=LIE_QWEN4EXP_Q2_LAYERS||
        config->predictor_layers!=1u||
        config->stored_layers!=LIE_QWEN4EXP_Q2_LAYERS+1u||
-       config->ple_layer>=config->trunk_layers||!a->ple)
+       config->ple_layer>=config->trunk_layers||!a->ple||
+       (a->ple_cohort&&a->ple!=&a->ple_cohort->layer))
         return invalid(e,"Qwen4Exp decoder requires its validated 48-layer plus predictor profile and PLE");
     lie_cuda_qwen4exp_decoder_sizes z={.rows=a->rows,
         .layer_count=a->layer_count,.ple_layer=config->ple_layer};
@@ -104,7 +105,9 @@ lie_status lie_cuda_qwen4exp_decoder_validate(
                 layer_pss.data!=pss.data||layer_pss_bytes!=pss_bytes)
             return invalid(e,"Qwen4Exp decoder layers must share one ordered stream and mutable H/PSS state");
     }
-    lie_status s=lie_cuda_qwen4exp_ple_validate(a->ple,&z.ple,e);
+    lie_status s=a->ple_cohort?
+        lie_cuda_qwen4exp_ple_cohort_validate(a->ple_cohort,&z.ple,e):
+        lie_cuda_qwen4exp_ple_validate(a->ple,&z.ple,e);
     if(s!=LIE_OK)return s;
     if(a->ple->ple.mode!=a->mode||a->ple->ple.rows!=a->rows||a->ple->ple.stream!=stream||
        a->ple->ple.buffers[LIE_PLE_H].data!=residual.data||
@@ -147,7 +150,9 @@ static lie_status enqueue_range(const lie_cuda_qwen4exp_decoder_args *a,
     }
     for(uint32_t i=first;i<end;++i) {
         if(include_ple&&i==ple_layer) {
-            s=lie_cuda_qwen4exp_ple_enqueue(a->ple,e);
+            s=a->ple_cohort?
+                lie_cuda_qwen4exp_ple_cohort_enqueue(a->ple_cohort,e):
+                lie_cuda_qwen4exp_ple_enqueue(a->ple,e);
             if(s!=LIE_OK)return s;
             s=refresh_pss(&a->layers[i],e);
             if(s!=LIE_OK)return s;

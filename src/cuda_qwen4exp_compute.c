@@ -77,7 +77,13 @@ static lie_status completion_status_args(const lie_cuda_qwen4exp_compute_args *a
         return invalid(e,"Qwen4Exp completion status requires the full decoder graph");
     uint32_t count=0;
     sources[count++]=embedding->status;
-    sources[count++]=decoder->ple->ple.buffers[LIE_PLE_STATUS];
+    if(decoder->ple_cohort) {
+        for(uint32_t i=0;i<decoder->ple_cohort->segment_count;++i) {
+            if(count>=LIE_CUDA_QWEN4EXP_STATUS_SOURCE_LIMIT)
+                return invalid(e,"Qwen4Exp cohort PLE has too many sticky status sources");
+            sources[count++]=decoder->ple_cohort->segments[i].status;
+        }
+    } else sources[count++]=decoder->ple->ple.buffers[LIE_PLE_STATUS];
     for(uint32_t i=0;i<decoder->layer_count;++i) {
         const lie_cuda_qwen4exp_decoder_layer *layer=&decoder->layers[i];
         if(layer->kind==LIE_QWEN4EXP_RECURRENT) {
@@ -124,6 +130,13 @@ static int completion_status_aliases_outputs(const lie_cuda_qwen4exp_compute_arg
            sizes->decoder.ple.tail_candidate_bytes)||
        overlaps(result,sizeof(uint32_t),decoder->ple->ple.buffers[LIE_PLE_TAIL],
            decoder->ple->ple.buffers[LIE_PLE_TAIL].bytes))return 1;
+    if(decoder->ple_cohort)for(uint32_t i=0;i<decoder->ple_cohort->segment_count;++i) {
+        const lie_cuda_qwen4exp_ple_cohort_segment *s=decoder->ple_cohort->segments+i;
+        if(overlaps(result,sizeof(uint32_t),s->candidate,
+                sizes->decoder.ple.tail_candidate_bytes)||
+           overlaps(result,sizeof(uint32_t),s->tail,s->tail.bytes)||
+           overlaps(result,sizeof(uint32_t),s->status,sizeof(uint32_t)))return 1;
+    }
     for(uint32_t i=0;i<decoder->layer_count;++i) {
         const lie_cuda_qwen4exp_decoder_layer *layer=&decoder->layers[i];
         if(layer->kind==LIE_QWEN4EXP_RECURRENT) {

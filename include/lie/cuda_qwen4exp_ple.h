@@ -24,6 +24,23 @@ typedef struct {
     lie_cuda_ple_sizes ple;
 } lie_cuda_qwen4exp_ple_sizes;
 
+/* MultiDecoder PLE composition over a contiguous row cohort. Expensive table
+ * embedding, Q8 projections and gate run once for all rows; convolution and
+ * accepted-tail materialization run per segment so every request keeps its
+ * own recurrent tail, accepted prefix and sticky status. Segment row ranges
+ * are ordered, disjoint and cover the complete layer row extent. */
+#define LIE_CUDA_QWEN4EXP_PLE_COHORT_ABI 1u
+#define LIE_CUDA_QWEN4EXP_PLE_COHORT_MAX_SEGMENTS 16u
+typedef struct {
+    uint32_t row_offset,rows,keep,reserved;
+    lie_cuda_span tail,candidate,status;
+} lie_cuda_qwen4exp_ple_cohort_segment;
+typedef struct {
+    uint32_t abi_version,struct_bytes,segment_count,reserved;
+    const lie_cuda_qwen4exp_ple_cohort_segment *segments;
+    lie_cuda_qwen4exp_ple_args layer;
+} lie_cuda_qwen4exp_ple_cohort_args;
+
 /* Full TensorFold PLE subgraph over original BF16 table rows and Q8_0 key/value
  * matrices: embedding -> guarded direct projections -> gate -> conv/residual
  * -> candidate tail. Caller supplies F32 cscale norm arrays, BF16 convolution
@@ -34,6 +51,9 @@ typedef struct {
 lie_status lie_cuda_qwen4exp_ple_validate(const lie_cuda_qwen4exp_ple_args *,
     lie_cuda_qwen4exp_ple_sizes *,lie_error *);
 lie_status lie_cuda_qwen4exp_ple_enqueue(const lie_cuda_qwen4exp_ple_args *,lie_error *);
+lie_status lie_cuda_qwen4exp_ple_cohort_validate(const lie_cuda_qwen4exp_ple_cohort_args *,
+    lie_cuda_qwen4exp_ple_sizes *,lie_error *);
+lie_status lie_cuda_qwen4exp_ple_cohort_enqueue(const lie_cuda_qwen4exp_ple_cohort_args *,lie_error *);
 
 #ifdef __cplusplus
 }

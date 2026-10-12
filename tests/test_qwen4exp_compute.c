@@ -14,6 +14,7 @@ static lie_cuda_qwen4exp_attention_layer_args attention[QSA];
 static int order[8];
 static size_t order_count;
 static uint32_t status_reset_calls;
+static uint32_t cohort_status_expected;
 static lie_status head_error,status_error,decoder_suffix_error;
 static const uint64_t PLE_WORDS_BYTES=(uint64_t)ROWS*16u*160u*2u;
 
@@ -60,7 +61,9 @@ lie_status lie_cuda_qwen4exp_decoder_validate(const lie_cuda_qwen4exp_decoder_ar
     (void)e;if(!a||!z||a->rows!=ROWS||a->layer_count!=LAYERS||a->model==NULL||!a->layers||!a->ple)
         return LIE_INVALID;
     *z=(lie_cuda_qwen4exp_decoder_sizes){.rows=ROWS,.layer_count=LAYERS,.ple_layer=17,
-        .ple={.ple={.bytes={[LIE_PLE_WORDS]=PLE_WORDS_BYTES}}}};
+        .ple={.tail_candidate_bytes=a->ple_cohort?64u:0u,
+            .ple={.bytes={[LIE_PLE_WORDS]=PLE_WORDS_BYTES,
+                [LIE_PLE_TAIL]=a->ple_cohort?64u:0u}}}};
     return LIE_OK;
 }
 lie_status lie_cuda_qwen4exp_decoder_enqueue(const lie_cuda_qwen4exp_decoder_args *a,
@@ -84,23 +87,25 @@ lie_status lie_cuda_qwen4exp_head_enqueue(const lie_cuda_qwen4exp_head_args *a,
     lie_error *e) {(void)e;if(!a)return LIE_INVALID;order[order_count++]=5;return head_error;}
 lie_status lie_cuda_qwen4exp_status_validate(const lie_cuda_qwen4exp_status_args *a,
     lie_cuda_qwen4exp_status_sizes *z,lie_error *e) {
-    (void)e;if(!a||!z||a->source_count!=STATUS_SOURCES||!a->sources||!a->result.data)return LIE_INVALID;
+    (void)e;if(!a||!z||a->source_count!=STATUS_SOURCES+cohort_status_expected||!a->sources||!a->result.data)return LIE_INVALID;
     if(a->sources[0].data!=(void *)(uintptr_t)0x3100000||
        a->sources[1].data!=(void *)(uintptr_t)0x3300000||
+       (cohort_status_expected&&a->sources[2].data!=(void *)(uintptr_t)0x3310000)||
        a->result.data!=(void *)(uintptr_t)0x3400000)return LIE_INVALID;
+    uint32_t offset=2u+cohort_status_expected;
     for(uint32_t i=0;i<RECURRENT;++i)
-        if(a->sources[2u+2u*i].data!=(void *)(uintptr_t)0x3210000||
-           a->sources[3u+2u*i].data!=(void *)(uintptr_t)0x3200000)return LIE_INVALID;
+        if(a->sources[offset+2u*i].data!=(void *)(uintptr_t)0x3210000||
+           a->sources[offset+1u+2u*i].data!=(void *)(uintptr_t)0x3200000)return LIE_INVALID;
     for(uint32_t i=0;i<QSA;++i)
-        if(a->sources[2u+2u*RECURRENT+2u*i].data!=
+        if(a->sources[offset+2u*RECURRENT+2u*i].data!=
                (void *)(uintptr_t)(0x3220000u+4u*i)||
-           a->sources[3u+2u*RECURRENT+2u*i].data!=
+           a->sources[offset+1u+2u*RECURRENT+2u*i].data!=
                (void *)(uintptr_t)(0x3230000u+4u*i))
             return LIE_INVALID;
     *z=(lie_cuda_qwen4exp_status_sizes){.source_count=a->source_count,.result_bytes=4};return LIE_OK;
 }
 lie_status lie_cuda_qwen4exp_status_enqueue(const lie_cuda_qwen4exp_status_args *a,
-    lie_error *e) {(void)e;if(!a||a->source_count!=STATUS_SOURCES)return LIE_INVALID;order[order_count++]=6;return status_error;}
+    lie_error *e) {(void)e;if(!a||a->source_count!=STATUS_SOURCES+cohort_status_expected)return LIE_INVALID;order[order_count++]=6;return status_error;}
 
 static lie_cuda_span span(uintptr_t p,uint64_t n) { return (lie_cuda_span){(void *)p,n}; }
 int main(void) {
@@ -197,5 +202,24 @@ int main(void) {
     order_count=0;
     assert(lie_cuda_qwen4exp_compute_enqueue_from_ple_no_logits(&a,&error)==LIE_INVALID);
     assert(order_count==0);
+    a.head.mixer.h=span(0x2000000+2u*4u*HIDDEN*2u,4u*HIDDEN*2u);
+    lie_cuda_qwen4exp_ple_cohort_segment ple_segments[2]={
+        {.row_offset=0,.rows=1,.keep=1,.tail=span(0x3810000,64),
+         .candidate=span(0x3800000,64),.status=span(0x3300000,4)},
+        {.row_offset=1,.rows=2,.keep=1,.tail=span(0x3830000,64),
+         .candidate=span(0x3820000,64),.status=span(0x3310000,4)}};
+    lie_cuda_qwen4exp_ple_cohort_args cohort={
+        .abi_version=LIE_CUDA_QWEN4EXP_PLE_COHORT_ABI,
+        .struct_bytes=sizeof(cohort),.segment_count=2,.segments=ple_segments,
+        .layer=ple};
+    cohort_status_expected=1;
+    cohort.layer.keep=1;cohort.layer.tail_candidate=ple_segments[0].candidate;
+    cohort.layer.ple.buffers[LIE_PLE_TAIL]=ple_segments[0].tail;
+    a.decoder.ple=&cohort.layer;a.decoder.ple_cohort=&cohort;
+    assert(lie_cuda_qwen4exp_compute_validate(&a,&sizes,&error)==LIE_OK);
+    assert(sizes.status.source_count==STATUS_SOURCES+1u);
+    status_reset_calls=RECURRENT;order_count=0;
+    assert(lie_cuda_qwen4exp_compute_enqueue_from_ple_no_logits(&a,&error)==LIE_OK);
+    assert(order_count==3&&order[0]==1&&order[1]==4&&order[2]==6);
     return 0;
 }
