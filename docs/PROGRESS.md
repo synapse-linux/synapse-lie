@@ -1,5 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM F32 router matrix prefill confirmed at 128K — 2026-10-12 UTC
+
+Four original-model C1 requests on `.157` changed only `ROUTER_MATRIX` above
+the same BF16-enabled composite. With identical 131072 physical IDs,
+64 complete chunk2048 prefill calls, TG128 and cache off, ON measured
+389.141 versus OFF 352.582 prefill tokens/s (+10.369% observed). The two
+ON samples 392.195/386.134 exceeded both OFF samples 352.951/352.213.
+Decode dispatch was unchanged; 12.173 versus 12.158 tokens/s is noncausal.
+All requests and the geometry-aware independent review exited 0; 46/46
+artifact hashes, strong closure, five-FD release and two external scans
+passed. Q2/root received the final handover. Generated IDs differ at the
+first token between arms, so task quality remains unassessed. This confirms
+the 16K prefill direction at 128K, with no 2K/256K or full-curve claim.
+[Complete result](../config/glm53-router-matrix-core128k-157-20261012-r1-results.json).
+
 ## GLM F32 router matrix prefill isolated at 16K — 2026-10-12 UTC
 
 Four original-model C1 requests on `.157` changed only `ROUTER_MATRIX` above

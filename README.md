@@ -1,5 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The isolated GLM `ROUTER_MATRIX` prefill path measured **421.184 versus
+379.744 tokens/s (+10.913%) at 16K** and **389.141 versus 352.582
+(+10.369%) at 128K** on `.157`, each from four same-window original-model
+C1 requests with fixed physical IDs, chunk2048 and cache off. Decode uses
+an unchanged route; generated IDs differ between arms, so task quality is
+unassessed. [16K result](config/glm53-router-matrix-core16k-157-20261012-r1-results.json),
+[128K result](config/glm53-router-matrix-core128k-157-20261012-r1-results.json).
+
 At 16K, the isolated `KDA_BLOCK_INVERSE` path with fused KDA preparation
 disabled measured **420.071 versus 405.810 prefill tokens/s (+3.514%)** on
 the original GLM Q2 model. This is a retained prefill candidate; the fused
