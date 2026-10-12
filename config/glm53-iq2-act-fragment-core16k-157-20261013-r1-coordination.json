@@ -1,0 +1,25 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "future_grant": false,
+  "peer_declaration_gate_bypassed_by_user": true,
+  "peer_notices": {
+    "root_q2": "Exact plan-bound NON USE request queued via codex queue; no peer declaration or read ACK claimed yet."
+  },
+  "plan_sha256": "7734b7d01070997591cd31ecedd9a84bdba141dbd44ee219b1578907ba30e86d",
+  "predecessor": {
+    "no_active_job_or_lease": true,
+    "release_sha256": "913f5988252c7d829a9e019e57300ad1c61880968252d81c9a21dcb9368289f8",
+    "run_id": "halo-q2-r13-eos-attention-20261013-r1",
+    "strong_closure_sha256": "55758aba12a75b6eec8d6c61ac231dedccf6d18ca8664e95046c4af753279176"
+  },
+  "run_id": "glm53-iq2-act-fragment-core16k-157-20261013-r1",
+  "runtime_lease_barrier": true,
+  "schema": "synapse-lie.glm53-window-coordination.v1",
+  "user_authorization": {
+    "basis": "Standing user authorization to follow the Kyojin roadmap and run GLM benchmarks on .157 when free; explicit user instruction to bypass repetitive peer-permission requests. Q2 predecessor r1 is strongly closed, externally verified and released; Q2 exact NON USE declaration is requested for this frozen GLM window. Fresh five-original-FD, KFD, registry, predecessor retirement and model-metadata barriers remain mandatory; no future grant.",
+    "explicit": true,
+    "plan_sha256": "7734b7d01070997591cd31ecedd9a84bdba141dbd44ee219b1578907ba30e86d",
+    "run_id": "glm53-iq2-act-fragment-core16k-157-20261013-r1",
+    "scope": "One isolated original-GLM Q2 IQ2 activation-fragment lookahead prefill screen: two saved binaries, four C1 AR core16K requests ABBA, fixed physical16384/context16512/chunk2048/TG128/cache0. Sole option delta IQ2_ACT_FRAGMENT_PIPELINE OFF->ON, PV_LDS_DOUBLE ON in both, IQ2_SCALE_REUSE ON in both. Five original FDs before stage, masked preflights, collection/hash/independent CPU review/strong closure under FDs, release and external retirement. No build/install/conversion/model hash/tuning/service/container/Terminal Bench/foreign cleanup/future grant."
+  }
+}
