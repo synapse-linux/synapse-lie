@@ -1,5 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM DSA wave decode increment at 2K — 2026-10-12 UTC
+
+The original GLM Q2 model and same 2048 physical IDs were measured on `.157`
+in an isolated C1/chunk2048/TG128/cache-off ABBA comparison. Only
+`LIE_GLM53_DECODE_INDEX_WAVE` differed between the saved binaries. The ON
+decode samples were 12.876 and 12.877 tokens/s; OFF samples were 12.829 and
+12.825. Aggregate **12.8769 versus 12.8270 TG tokens/s (+0.389%)** supports
+retaining this decode-only path. Prefill moved +8.61% amid broad sample
+variation, with identical prefill dispatch, so that is not a causal gain.
+Four commands and independent review exited 0, 46/46 artifact hashes matched,
+and strong closure plus two external scans released the five original FDs
+with KFD empty. The earlier +12.00% 128K `.155` one-shot used a different
+composite; a matched `.157` 128K repeat is still needed.
+[Exact samples and receipts](../config/glm53-dsa-wave-core2k-157-20261012-r1-results.json).
+
 ## GLM PV HEAD64 prefill replicated at 16K — 2026-10-12 UTC
 
 The saved original-model binaries and 16384 physical token IDs were tested

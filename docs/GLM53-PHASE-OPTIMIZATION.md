@@ -288,7 +288,7 @@ that phase's dispatch was unchanged.
 | Q2 down BM256 / packed pipeline | Batched prefill path | The retained BM256 samples are mixed by context; decode uses its own graph. Keep prefill-only and opt-in pending a useful repeated comparison. |
 | Dense Q8 BK4 | Shape-selected prefill projection | The four one-shot samples do not establish a repeatable prefill gain or a causal decode effect. Keep prefill-only and default off. |
 | DSA direct top-k score tile | Batched prefill scorer | The 128K sample improved PP and total time; the output divergence is diagnostic and quality remains unqualified. Keep available to prefill only. |
-| DSA eight-wave index scorer | Single-query decode scorer | The 128K sample improved TG while leaving PP dispatch separate. Keep in the decode candidate profile. |
+| DSA eight-wave index scorer | Single-query decode scorer | A fresh `.157` 2K ABBA comparison measured +0.389% TG, with both ON samples above both OFF samples and unchanged PP dispatch. Keep in the decode candidate profile. The older 128K `.155` one-shot used a different composite; repeat 128K on `.157`. |
 | DSA split-key attention | Single-query decode attention | The measured TG change was +0.31% and total time +0.81%; no practical gain is established. Keep optional in decode. |
 | GPU greedy argmax | Decode token selection | The saved pair is heavily confounded by prefill/first-token timing. Keep selectable for decode, with no causal rate claim. |
 

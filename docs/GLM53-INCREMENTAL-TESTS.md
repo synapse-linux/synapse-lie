@@ -55,7 +55,7 @@ test the fixed 2K/8K/16K/32K/64K/128K curve.
 | Fused decode heads/experts | `FUSED_DECODE` with Qwen decode and GPU scope ON in both arms | 2K, 16K, 128K | New source selector keeps the two prerequisites fixed; device increment pending |
 | Qwen projection | `QWEN_PROJECTIONS_DECODE` with `FUSED_DECODE=OFF` in both arms | 2K, 16K, 128K | Earlier Qwen-OFF build also disabled fusion; rebuild a truthful arithmetic pair |
 | GPU submission scope | `GPU_SCOPES_DECODE` with `FUSED_DECODE=OFF` in both arms | 2K, 16K | Earlier scope-OFF build also disabled fusion; rebuild a truthful scope pair |
-| DSA wave scorer | `DECODE_INDEX_WAVE` | 2K, 128K | +12.00% TG at 128K one-shot; repeat in fixed profile |
+| DSA wave scorer | `DECODE_INDEX_WAVE` | 128K | Fresh `.157` 2K composite ABBA: 12.8769 vs 12.8270 TG t/s (+0.389%), both candidate samples above both controls. Retain decode-only. Older `.155` 128K +12.00% one-shot used a different composite; repeat at 128K |
 | DSA split-key | `DSA_DECODE_SPLIT` above wave scorer | 2K, 128K | +0.31% TG one-shot; needs paired repeat |
 | Q8 load pipeline | `Q8_DECODE_PIPELINE` | Already measured | +0.72% TG at 2K ABBA; +0.79% at 128K fresh control; retain |
 | GPU greedy argmax | `GREEDY_DECODE` | 2K, 16K | Previous pair confounded by first-token/prefill timing |
@@ -77,3 +77,8 @@ owned process, GPU client or held original lease. Each later GPU window needs
 its own frozen plan,
 coordination, artifact hashes, strong closure and release; this register does
 not confer admission.
+
+The next [DSA wave 2K ABBA window](../config/glm53-dsa-wave-core2k-157-20261012-r1-results.json)
+measured +0.389% TG with two stable samples per arm and unchanged prefill
+dispatch. Its four requests and independent review passed, 46/46 artifact
+hashes matched, and the same five-FD and two-scan closure completed.

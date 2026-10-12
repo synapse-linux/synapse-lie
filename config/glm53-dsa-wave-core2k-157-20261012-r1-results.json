@@ -1,0 +1,89 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "aggregate": {
+    "candidate": {
+      "decode_tps": 12.876905023809453,
+      "prefill_tps": 476.0992383935215
+    },
+    "control": {
+      "decode_tps": 12.827018613306402,
+      "prefill_tps": 438.3569221255358
+    }
+  },
+  "all_command_exit_codes_zero": true,
+  "candidate_delta_percent": {
+    "decode_tps": 0.3889166454572601,
+    "prefill_tps": 8.609951015482565
+  },
+  "caveat": "Two samples per arm do not establish a context-wide increment. The older 128K .155 one-shot +12.00% was against a different composite and is not interchangeable with this +0.389% 2K .157 result. Repeat at 128K under a fresh matched control.",
+  "collection_artifacts_verified": 46,
+  "decision": {
+    "decode": "retain DECODE_INDEX_WAVE in decode; stable +0.389% within this 2K composite ABBA screen",
+    "prefill": "same dispatch in both arms; observed +8.61% is noncausal drift",
+    "quality": "diagnostic only; no automatic numerical veto"
+  },
+  "external_scan_sha256": [
+    "fa33d29d302d443cd01208f0b89c6dc42cd9e8ae153a36bc13a9582dd8cd71db",
+    "156396abbbd22070143435f86f9fe05e612d3fbfcc4e7adbc2e2f0962785567b"
+  ],
+  "fixed_geometry": {
+    "cache": "off",
+    "chunk": 2048,
+    "context_capacity": 4096,
+    "model": "GLM-5.3-Flash-Q2 original antirez",
+    "order": [
+      "control-a",
+      "candidate-a",
+      "candidate-b",
+      "control-b"
+    ],
+    "physical_ids": 2048,
+    "tg": 128,
+    "users": 1
+  },
+  "input_sha256": "85d97306ecce205ae41e25b9898c48cd54e9125c0b782d391928ab29d2f1fff5",
+  "plan_sha256": "a61371bad1bd9ecc77a0b0ea45a286399b5cf9dce4b78fdde02fa5d3315f182f",
+  "release_sha256": "0b8fede11a42d90676c5482bd3fbaa6fb32e0ec1659e5c05ddab273c324154ac",
+  "review_sha256": "bc4235dc98af8845916220f1c9ecb76c1b49f1ac34340cbbbe8ca6a927b7b401",
+  "run_id": "glm53-dsa-wave-core2k-157-20261012-r1",
+  "samples": {
+    "candidate-a": {
+      "bench_sha256": "5547f5064def57f6bd51cab44fc91d4317c9fbec1aedfb7b03feda07cda38c98",
+      "decode_ns": 9940696020,
+      "decode_tps": 12.87636195116245,
+      "first_token_ns": 8815507155,
+      "prefill_ns": 4530506325,
+      "prefill_tps": 452.0466043053146,
+      "total_ns": 19361235587
+    },
+    "candidate-b": {
+      "bench_sha256": "b59394b1b3fb1dc719c7f8f12ab5bb2137637f75ebf7c47c723fa3d023ba1df3",
+      "decode_ns": 9939857539,
+      "decode_tps": 12.877448142267585,
+      "first_token_ns": 9108915369,
+      "prefill_ns": 4072742052,
+      "prefill_tps": 502.8553180760096,
+      "total_ns": 19642179131
+    },
+    "control-a": {
+      "bench_sha256": "0c9890a0b5f2c491afcb880e072cab88d30d247c8956071c2072413ae26ce1bf",
+      "decode_ns": 9977216796,
+      "decode_tps": 12.829229094361958,
+      "first_token_ns": 7555386534,
+      "prefill_ns": 4069442852,
+      "prefill_tps": 503.2629955703823,
+      "total_ns": 18142086284
+    },
+    "control-b": {
+      "bench_sha256": "2a73641d17f6a76878c20fa1a029235fad2aa16d8abb340e78f896c8089d1768",
+      "decode_ns": 9980655545,
+      "decode_tps": 12.824808893853074,
+      "first_token_ns": 10208544097,
+      "prefill_ns": 5274540996,
+      "prefill_tps": 388.28023169279015,
+      "total_ns": 20790590164
+    }
+  },
+  "schema": "synapse-lie.glm53-incremental-result.v1",
+  "strong_closure_sha256": "8b83303f1d67e4d6b9b13d12ab211a10205579a3400df9f9082a96ffdb925fbc"
+}

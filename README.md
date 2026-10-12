@@ -6,6 +6,10 @@ An isolated original-model GLM 16K C1 comparison on `.157` measured
 Decode remained 12.790 versus 12.795 tokens/s. All four requests, independent
 review, artifact hashes and post-release GPU/lease checks passed.
 [Complete 16K samples](config/glm53-pv-head64-core16k-157-20261012-r1-results.json).
+An isolated `.157` 2K ABBA test of decode-only `DECODE_INDEX_WAVE` measured
+**12.8769 versus 12.8270 decode tokens/s (+0.389%)** with two samples per
+arm; prefill dispatch was identical and its movement is not attributed to
+the switch. [Complete 2K decode samples](config/glm53-dsa-wave-core2k-157-20261012-r1-results.json).
 
 The GLM Q8 decode path has now been tested within the wave-scoring and
 split-key composition. A same-input 2K ABBA screen on `.157` measured

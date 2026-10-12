@@ -1,5 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The GLM `DECODE_INDEX_WAVE` 2K ABBA window
+`glm53-dsa-wave-core2k-157-20261012-r1` is strongly closed. Frozen plan
+SHA256 is `a61371bad1bd9ecc77a0b0ea45a286399b5cf9dce4b78fdde02fa5d3315f182f`.
+Four original-model requests, two GPU-masked preflights and independent
+review exited 0; all 46 artifact hashes verify. Strong closure SHA256 is
+`8b83303f1d67e4d6b9b13d12ab211a10205579a3400df9f9082a96ffdb925fbc`;
+five-FD release SHA256 is `0b8fede11a42d90676c5482bd3fbaa6fb32e0ec1659e5c05ddab273c324154ac`.
+Two external scans found eight owned PID/start identities and eight groups
+absent, KFD empty, ports 8000/19880 free, unchanged GLM model metadata and
+all five original leases free. Q2/root received preparation, start and final
+notices. No GLM `.157` job, FD, lease, waiter, reservation or future grant
+remains. The next GPU run requires fresh coordination and admission.
+[Results](../config/glm53-dsa-wave-core2k-157-20261012-r1-results.json).
+
 The GLM `PV_HEAD64` 16K BAAB window
 `glm53-pv-head64-core16k-157-20261012-r1` is strongly closed. Its frozen
 plan SHA256 is `db58e1f9a5f11c9c967e3bca187e3259c0e4c4e737aea9bc8b2d0e2d979b7c37`.
