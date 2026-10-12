@@ -10828,4 +10828,8 @@ three-token verification batch has at most 24 live expert assignments. An
 opt-in `LIE_GLM53_ROUTED_SMALL_PREP` route moves only those live row copies
 into the existing bounds scan and skips the compaction launch. It retains
 the same padded map, original-format expert kernels and larger-batch route.
-The switch is default OFF, with no original-model rate claimed yet.
+The switch is default OFF. Matched ON/OFF `synapse-lie-bench` executables
+compile on `.155` with the GPU masked; their 63 GLM boolean options differ
+only in this switch. Their build IDs and hashes are retained in the
+[build receipt](../config/glm53-routed-small-prep-build-20261012.json).
+No original-model rate is claimed yet.

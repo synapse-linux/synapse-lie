@@ -675,8 +675,11 @@ even though at most 24 assignments are live. Opt-in
 bounds scan and omits the second launch. It keeps the same original-format
 IQ2/Q2 GEMM, padded layout and sentinel initialization; one-row AR and larger
 prefill batches retain their previous route. The switch is default OFF and is
-not part of the measured Kyojin candidate profile. A masked HIP build and a
-matched original-Q2 MTP comparison are required before any performance claim.
+not part of the measured Kyojin candidate profile. Matched ON/OFF
+`synapse-lie-bench` executables compile on `.155` with the GPU masked; their
+63 GLM booleans differ only in this switch. A matched original-Q2 MTP
+comparison is required before any performance claim.
+[Build pair](../config/glm53-routed-small-prep-build-20261012.json).
 
 The next screening order is plain autoregressive GLM first for optimizations
 that reach both AR and MTP. MTP uses the same original GGUF as its target:
