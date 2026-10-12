@@ -42,7 +42,7 @@ test the fixed 2K/8K/16K/32K/64K/128K curve.
 | Q2 down tiles | `Q2_DOWN_BM256` | 16K, 128K | −3.19% / +1.06% PP one-shot; context dispatch may be useful |
 | Q2 down load pipeline | `Q2_DOWN_PACKED_PIPELINE` | 128K | Fresh `.157` 16K BAAB: ON 417.035 versus OFF 407.417 PP t/s (+2.361%); both candidate samples above both controls. Retain prefill-only; decode dispatch unchanged |
 | Q2 routed output | `Q2_HALF_OUTPUT` | 16K, 128K | Separate output representation |
-| Routed expert epilogue | `ROUTED_SKIP_PADDED_ACT`, then `ROUTED_FAST_SWIGLU` | 16K, 128K | Separate kernels; no combined attribution yet |
+| Routed expert activation/epilogue | `ROUTED_SKIP_PADDED_ACT`, then `ROUTED_FAST_SWIGLU` | 128K or after a source change | Skip-padded ON 417.029 versus OFF 416.648 PP t/s (+0.092%) in fresh 16K BAAB, with overlapping samples. No attributable increment to compose; retain the source option. Fast SwiGLU is separate and untested |
 | Dense matrices | `BF16_MATRIX`, then `ROUTER_MATRIX` | 16K, 128K | Distinct weight shapes; keep independent |
 | Wide/dense Q8 | `Q8_WIDE_F16` versus `Q8_WIDE_I8_BK4`; `Q8_DENSE_I8_BK4` separately | 16K, 128K | Alternatives and shape-selected route; one-shots inconclusive |
 | mHC fusion | `HC_FUSED_PREFILL`, then `HC_APPLY_FUSED_PREFILL` | 2K, 16K | Connected; earlier composite did not complete |
@@ -134,3 +134,13 @@ the unchanged decode dispatch makes its +0.045% TG movement noncausal.
 Four original-model requests, independent review, 46/46 artifact hashes,
 five-FD release and two external closure scans passed. This is an alternative
 under HEAD64 OFF, not an additive gain over HEAD64 ON.
+
+The [routed activation staging 16K comparison](../config/glm53-routed-skip-padded-core16k-157-20261012-r1-results.json)
+changed only `ROUTED_SKIP_PADDED_ACT`. ON measured 417.029 versus OFF
+416.648 PP t/s (+0.092% observed); candidate samples 417.350/416.710
+overlap controls 416.500/416.796. This gives no reliable positive increment
+to compose. Decode dispatch was unchanged (12.780 versus 12.787 TG t/s).
+Four requests, independent review, 46/46 artifact hashes, five-FD release
+and both external scans passed. The initial local invocation failed before
+remote stage due to a stale coordination filename; the corrected frozen plan
+ran once on `.157`.

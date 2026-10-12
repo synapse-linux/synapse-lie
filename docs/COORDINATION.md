@@ -1,5 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The GLM `ROUTED_SKIP_PADDED_ACT` 16K BAAB window
+`glm53-routed-skip-padded-core16k-157-20261012-r1` is strongly closed.
+Frozen plan SHA256 is `78060f8e89286c1d037cb2c7412c067d4f7f016aa50d510cac71cd3bfe16bc88`.
+Four original-model requests, two masked preflights and independent review
+exited 0; 46/46 artifact hashes verify. Strong closure SHA256 is
+`ab914520ed6e35040826f866dcf9e8677189761809e5fe830da7029db464c9dd`;
+five-FD release SHA256 is
+`ee011dd254eeff4f46062a3cab1c10e5046933f3325ee404efc9af92c1f9d3f9`.
+Two external scans found all owned PID/start identities and groups absent,
+KFD empty, ports 8000/19880 free, unchanged GLM model metadata and all five
+original leases free. Q2/root received preparation, START and FINE notices.
+No GLM `.157` job, FD, lease, waiter, reservation or future grant remains.
+The first local invocation stopped before remote connection because its plan
+still named an earlier coordination file; the corrected plan was frozen and
+admitted once. [Result](../config/glm53-routed-skip-padded-core16k-157-20261012-r1-results.json).
+
 The GLM `PV_PACKED_PROBS` 16K BAAB window
 `glm53-pv-packed-probs-core16k-157-20261012-r1` is strongly closed.
 Frozen plan SHA256 is `abc6aeca26fe3ff5e6f1dee07975c73343bff4153734829a47099e53316d9611`.

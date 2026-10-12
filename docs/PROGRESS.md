@@ -1,5 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM routed activation staging isolated at 16K — 2026-10-12 UTC
+
+The original-model C1 16K BAAB comparison changed only
+`ROUTED_SKIP_PADDED_ACT`. ON measured 417.029 versus OFF 416.648 prefill
+tokens/s (+0.092% observed), with overlapping samples. This does not
+establish a useful increment; retain the source option for context-specific
+work. Decode dispatch was unchanged. Four requests, independent review,
+46/46 artifact hashes, five-FD release and two external scans passed.
+The first local attempt failed before remote stage because the plan still
+named an older coordination file; the corrected plan was frozen and run once.
+Q2/root received the strong closure and GPU handover.
+[Exact samples and closure hashes](../config/glm53-routed-skip-padded-core16k-157-20261012-r1-results.json).
+
 ## GLM packed sparse-PV probabilities isolated at 16K — 2026-10-12 UTC
 
 With `PV_HEAD64` OFF in both saved binaries, four original-model GLM Q2 C1
