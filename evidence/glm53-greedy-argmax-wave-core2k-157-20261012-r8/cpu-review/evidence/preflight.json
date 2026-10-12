@@ -1,0 +1,109 @@
+{
+  "original_fds": [
+    {
+      "device": 53,
+      "fd": 3,
+      "fdinfo": "pos:\t0\nflags:\t02500002\nmnt_id:\t57\nino:\t4486194\nlock:\t1: FLOCK  ADVISORY  WRITE 1017543 00:21:4486194 0 EOF\n",
+      "inode": 4486194,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/root-terminal-bench-r16/client.lock"
+    },
+    {
+      "device": 53,
+      "fd": 4,
+      "fdinfo": "pos:\t0\nflags:\t02500002\nmnt_id:\t57\nino:\t3232146\nlock:\t1: FLOCK  ADVISORY  WRITE 1017543 00:21:3232146 0 EOF\n",
+      "inode": 3232146,
+      "path": "/home/paperboy/workspace/projects/cachyos/ai/ds4-gufo/qualification/.pipeline.lock"
+    },
+    {
+      "device": 53,
+      "fd": 5,
+      "fdinfo": "pos:\t0\nflags:\t02500002\nmnt_id:\t57\nino:\t3206482\nlock:\t1: FLOCK  ADVISORY  WRITE 1017543 00:21:3206482 0 EOF\n",
+      "inode": 3206482,
+      "path": "/home/paperboy/.local/state/ds4-kernel-work/20260927T161150Z-qwen-hip-prefill/download-gufo-native/download.lock"
+    },
+    {
+      "device": 53,
+      "fd": 6,
+      "fdinfo": "pos:\t0\nflags:\t02500002\nmnt_id:\t57\nino:\t3228451\nlock:\t1: FLOCK  ADVISORY  WRITE 1017543 00:21:3228451 0 EOF\n",
+      "inode": 3228451,
+      "path": "/home/paperboy/.local/state/ds4-kernel-work/20260927T161150Z-qwen-hip-prefill/.qualification.lock"
+    },
+    {
+      "device": 53,
+      "fd": 7,
+      "fdinfo": "pos:\t0\nflags:\t02500002\nmnt_id:\t57\nino:\t5078770\nlock:\t1: FLOCK  ADVISORY  WRITE 1017543 00:21:5078770 0 EOF\n",
+      "inode": 5078770,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/be3e89fd-955b-47a4-a385-11c3ad98bb78/gpu.lock"
+    }
+  ],
+  "predecessor": {
+    "at": "2026-10-12T11:48:28.062477+00:00",
+    "boot_id": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+    "event": "window_release",
+    "label": "halo-q8-gufo-packed-rows-20261012-r2",
+    "owner": "synapse-lie-root",
+    "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-q8-gufo-packed-rows-20261012-r2/release.json",
+    "receipt_sha256": "a8c00b65e95222224a323c4f1fe428dcc8ad98d59c5ccd98358134d5e383648f"
+  },
+  "predecessor_manifest_sha256": "a2688256af49331f7aa3a098d74d6b96cb7d09446c6d8efc6e95be75f31d35ed",
+  "predecessor_retirement": {
+    "checked_groups": [
+      1017301,
+      1017304
+    ],
+    "checked_identities": [
+      {
+        "pid": 1017301,
+        "start_ticks": 36532065
+      },
+      {
+        "pid": 1017304,
+        "start_ticks": 36532081
+      },
+      {
+        "pid": 1017307,
+        "start_ticks": 36532134
+      },
+      {
+        "pid": 1017307,
+        "start_ticks": 36532134
+      },
+      {
+        "pid": 1017305,
+        "start_ticks": 36532083
+      },
+      {
+        "pid": 1017306,
+        "start_ticks": 36532109
+      },
+      {
+        "pid": 1017307,
+        "start_ticks": 36532134
+      },
+      {
+        "pid": 1017304,
+        "start_ticks": 36532081
+      }
+    ],
+    "live_groups": {},
+    "present_identities": []
+  },
+  "predecessor_strong_sha256": "7fad27527367fca47a9a1651bb3fd2688bc755d82233141c78ffaf36d55cebfa",
+  "registry_before_sha256": "7f96e372aa1236f32e3cf69cfe1730bcc8de202efe5e82ea5e6250fbb0db10f5",
+  "state": {
+    "cpu_c": [
+      36.5
+    ],
+    "kfd": [],
+    "mem_available": 131024674816,
+    "model_stat": [
+      53,
+      786094,
+      96505816384,
+      1787989371366313995,
+      1787989421761133727,
+      1787939182094821252
+    ],
+    "utc": "2026-10-12T11:52:39.900749+00:00"
+  }
+}

@@ -1,0 +1,247 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "authorization_basis": "User explicitly directed continuation of GLM performance tests on .157 when it is available; this run has a fresh five-original-FD lease barrier and exact Q2-root non-use declaration.",
+  "binaries": {
+    "candidate": {
+      "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads",
+      "bytes": 3309328,
+      "path": "run/glm53-greedy-argmax-wave-20261012-r2/candidate/synapse-lie-bench",
+      "sha256": "16e699d2f97ba3921ae571e4a8616158bf1c790a80d923ea7c219d9d765a7f35",
+      "staged_path": "candidate/synapse-lie-bench"
+    },
+    "control": {
+      "build_id": "glm53-gpu-greedy-decode-candidate-argmax-shared-control-qwen-both-scopes-both-q8-decode-pipeline-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads",
+      "bytes": 3309328,
+      "path": "run/glm53-greedy-argmax-wave-20261012-r2/control/synapse-lie-bench",
+      "sha256": "9273ed479d255098b7a79ecc275387f357927975851512f69629018ff29245b2",
+      "staged_path": "control/synapse-lie-bench"
+    }
+  },
+  "boot": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "command_timeout_seconds_each": 300,
+  "commands": [
+    {
+      "argv": [
+        "control/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "4096",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "300000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/control-a.jsonl"
+      ],
+      "tag": "control-a"
+    },
+    {
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "4096",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "300000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/candidate-a.jsonl"
+      ],
+      "tag": "candidate-a"
+    },
+    {
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "4096",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "300000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/candidate-b.jsonl"
+      ],
+      "tag": "candidate-b"
+    },
+    {
+      "argv": [
+        "control/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "4096",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "300000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/control-b.jsonl"
+      ],
+      "tag": "control-b"
+    }
+  ],
+  "coordination_file": "config/glm53-greedy-argmax-wave-core2k-157-20261012-r8-coordination.json",
+  "cpu_limit_celsius": 98,
+  "future_grant": false,
+  "host": "192.168.5.157",
+  "input_preflights": [
+    {
+      "argv": [
+        "control/synapse-lie-bench",
+        "--build-info"
+      ],
+      "tag": "preflight-control"
+    },
+    {
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--build-info"
+      ],
+      "tag": "preflight-candidate"
+    }
+  ],
+  "inputs": {
+    "core2k": {
+      "bytes": 11785,
+      "path": "evidence/glm53-existing-bench-input-2048-r1/physical-ids.json",
+      "sha256": "85d97306ecce205ae41e25b9898c48cd54e9125c0b782d391928ab29d2f1fff5",
+      "staged_path": "physical-ids.json",
+      "token_count": 2048
+    }
+  },
+  "minimum_available_memory_bytes": 17179869184,
+  "model_path": "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+  "model_stat": [
+    53,
+    786094,
+    96505816384,
+    1787989371366313995,
+    1787989421761133727,
+    1787939182094821252
+  ],
+  "no_quality_gate": true,
+  "predecessor": {
+    "label": "halo-q8-gufo-packed-rows-20261012-r2",
+    "manifest_sha256": "a2688256af49331f7aa3a098d74d6b96cb7d09446c6d8efc6e95be75f31d35ed",
+    "release_sha256": "a8c00b65e95222224a323c4f1fe428dcc8ad98d59c5ccd98358134d5e383648f",
+    "retired_groups": [
+      1017301,
+      1017304
+    ],
+    "retired_identities": [
+      {
+        "pid": 1017301,
+        "start_ticks": 36532065
+      },
+      {
+        "pid": 1017304,
+        "start_ticks": 36532081
+      },
+      {
+        "pid": 1017307,
+        "start_ticks": 36532134
+      },
+      {
+        "pid": 1017307,
+        "start_ticks": 36532134
+      },
+      {
+        "pid": 1017305,
+        "start_ticks": 36532083
+      },
+      {
+        "pid": 1017306,
+        "start_ticks": 36532109
+      },
+      {
+        "pid": 1017307,
+        "start_ticks": 36532134
+      },
+      {
+        "pid": 1017304,
+        "start_ticks": 36532081
+      }
+    ],
+    "strong_closure_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/cache-token-identity/evidence/halo-q8-gufo-packed-rows-20261012-r2/strong-closure.json",
+    "strong_closure_sha256": "7fad27527367fca47a9a1651bb3fd2688bc755d82233141c78ffaf36d55cebfa"
+  },
+  "review_requirements": "CPU-only independent review verifies exact binary/build IDs, 2048 unchanged physical token IDs, C1 input/output geometry, each PP/TG timer and ABBA aggregate. Numerical/output differences are diagnostics only and do not gate this performance comparison.",
+  "reviewer": "tests/review_glm53_greedy_argmax_wave_core2k_157_20261012_r8.py",
+  "reviewer_sha256": "7497d1b4adaa0fac03a693166ca83a2de1f65883bb164a5294a595a54fea633a",
+  "run_id": "glm53-greedy-argmax-wave-core2k-157-20261012-r8",
+  "runner": "tools/glm53-greedy-argmax-wave-core2k-157-20261012-r8-window.py",
+  "runner_sha256": "0921abbbfcb9c046be5994d29d104d523574b6c119261da9a8767459b974475d",
+  "schema": "synapse-lie.glm53-greedy-argmax-wave-core2k-plan.v8",
+  "scope": "Four canonical original-antirez GLM Q2 AR C1 requests at 2K prompt; compare candidate wave-local GPU greedy argmax against original shared-memory reduction. Only ARGMAX_WAVE_REDUCE differs; both retain GREEDY_DECODE and the same composed profile, physical input, chunk, context and output budget. Predecessor is the completed Q8 Gufo packed-rows window. ABBA control/candidate/candidate/control; CPU-only evidence review, diagnostics only, no quality gate.",
+  "source_pins": {
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/cache-token-identity/evidence/halo-q8-gufo-packed-rows-20261012-r2/manifest.json": "a2688256af49331f7aa3a098d74d6b96cb7d09446c6d8efc6e95be75f31d35ed",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/cache-token-identity/evidence/halo-q8-gufo-packed-rows-20261012-r2/release.json": "a8c00b65e95222224a323c4f1fe428dcc8ad98d59c5ccd98358134d5e383648f",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/cache-token-identity/evidence/halo-q8-gufo-packed-rows-20261012-r2/strong-closure.json": "7fad27527367fca47a9a1651bb3fd2688bc755d82233141c78ffaf36d55cebfa",
+    "evidence/glm53-existing-bench-input-2048-r1/physical-ids.json": "85d97306ecce205ae41e25b9898c48cd54e9125c0b782d391928ab29d2f1fff5",
+    "tests/review_glm53_greedy_argmax_wave_core2k_157_20261012_r8.py": "7497d1b4adaa0fac03a693166ca83a2de1f65883bb164a5294a595a54fea633a",
+    "tools/glm53-greedy-argmax-wave-core2k-157-20261012-r8-window.py": "0921abbbfcb9c046be5994d29d104d523574b6c119261da9a8767459b974475d"
+  },
+  "stage": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-greedy-argmax-wave-core2k-157-20261012-r7",
+  "window_timeout_seconds": 1500
+}

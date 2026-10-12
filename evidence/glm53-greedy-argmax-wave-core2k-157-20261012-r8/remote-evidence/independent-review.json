@@ -1,0 +1,66 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "aggregate": {
+    "candidate": {
+      "decode_tps": 13.048364018225158,
+      "prefill_tps": 502.8179137947734
+    },
+    "control": {
+      "decode_tps": 13.04456566100291,
+      "prefill_tps": 501.12452539249847
+    }
+  },
+  "candidate_delta_percent": {
+    "decode_tps": 0.029118311187659174,
+    "prefill_tps": 0.3379176864170885
+  },
+  "interpretation": "ABBA order reduces linear drift. LIE_GLM53_ARGMAX_WAVE_REDUCE is the only runtime switch; both arms retain GREEDY_DECODE and dispatch argmax after each AR decode output projection. Prefill movement is noncausal noise. Two samples per arm screen a small gain but do not statistically qualify it.",
+  "order": [
+    "control-a",
+    "candidate-a",
+    "candidate-b",
+    "control-b"
+  ],
+  "passed": true,
+  "physical_ids_sha256": "622f01dc382ad5d7678d0da3804dbea1c8d31999b578dfdac83dbb68b4e4605f",
+  "quality_gate_used": false,
+  "samples": {
+    "candidate-a": {
+      "bench_sha256": "40162be292d6c2cda563a31da7747c7c795fc970a180b5ef7977e07cd2e3a460",
+      "decode_ns": 9810263623,
+      "decode_tps": 13.047559670048635,
+      "first_token_ns": 5454333534,
+      "prefill_ns": 4068287435,
+      "prefill_tps": 503.40592515189377,
+      "total_ns": 15513559020
+    },
+    "candidate-b": {
+      "bench_sha256": "50339e32aeeb195fdafe2d5c3db996074d320e6944065614b2e308bd9228cc49",
+      "decode_ns": 9809054143,
+      "decode_tps": 13.04916846557975,
+      "first_token_ns": 5335488482,
+      "prefill_ns": 4077802606,
+      "prefill_tps": 502.2312745071604,
+      "total_ns": 15393974391
+    },
+    "control-a": {
+      "bench_sha256": "372a3f09dbf506735ee9c85152238f66c6144e608fc2360bdae20450e649ab44",
+      "decode_ns": 9813182214,
+      "decode_tps": 13.043679125553023,
+      "first_token_ns": 17681921468,
+      "prefill_ns": 4082314609,
+      "prefill_tps": 501.6761803426209,
+      "total_ns": 27744939141
+    },
+    "control-b": {
+      "bench_sha256": "f109600df4532134fedd2a766d3a8535d1b23a7e3f25c7966b2745cff6e637cc",
+      "decode_ns": 9811848366,
+      "decode_tps": 13.045452316970712,
+      "first_token_ns": 5414922976,
+      "prefill_ns": 4091302511,
+      "prefill_tps": 500.57408233531623,
+      "total_ns": 15489335023
+    }
+  },
+  "schema": "synapse-lie.glm53-greedy-argmax-wave-core2k-review.v8"
+}

@@ -11005,3 +11005,26 @@ R7 compares those five receipt tuples against the frozen lease identities. Its
 full local pre-SSH validation, including the same coordination function and
 lease-schema comparison, passes. R7 plan SHA256 is
 `413768e7954547a0c8dfdd06b07302692e25499284dc2b73f4d1106cbe76aea2`.
+
+## GLM Q2 greedy argmax wave reduction screen — 2026-10-12
+
+The corrected r8 plan fixes the control executable staging map that prevented
+r7 from starting. Both GPU-masked build-info preflights passed. Four original
+GLM Q2 C1 requests with the same 2K physical prompt, 4K context capacity,
+2K chunk, 128 output tokens and cache off completed in control/candidate/
+candidate/control order. Only `LIE_GLM53_ARGMAX_WAVE_REDUCE` differed.
+
+The two-sample aggregate measured control at 501.125 PP / 13.045 TG tokens/s
+and candidate at 502.818 PP / 13.048 TG tokens/s: +0.338% PP and +0.029% TG.
+The change is in decode argmax, so the PP movement is noncausal drift. The
+positive decode delta is too small to call stable; keep the path decode-only
+and treat it as a candidate, not a qualified win. This comparison has no
+quality gate and makes no claim for other context lengths.
+
+All 47 collected artifact hashes verified. The remote review and a local replay
+produced identical output (exit 0). Strong closure and release passed. Two
+external scans found the run's processes/groups absent, KFD empty, all five
+original lease locks free, ports 8000/19880 free, and model metadata unchanged.
+There is no future grant. Exact Q2/root FINE is retained locally; both MCP and
+`codex queue` delivery failed (queue at its 100-submission limit).
+[Complete result and receipts](../config/glm53-greedy-argmax-wave-core2k-157-20261012-r8-results.json).

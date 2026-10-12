@@ -1,0 +1,15 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "peer_declaration_gate_bypassed_by_user": true,
+  "plan_sha256": "70132d9479152ef7df900e2081228cf220a912020b9903cf62e057b1562f747d",
+  "run_id": "glm53-greedy-argmax-wave-core2k-157-20261012-r8",
+  "runtime_lease_barrier": true,
+  "schema": "synapse-lie.gpu-window-coordination.v1",
+  "scope": "Only the frozen GLM 2K Q2 ABBA argmax-wave comparison described in the plan. No future grant.",
+  "user_authorization": {
+    "basis": "User explicitly directed continuation of GLM performance tests on .157 when it is available; this run has a fresh five-original-FD lease barrier and exact Q2-root non-use declaration.",
+    "explicit": true,
+    "plan_sha256": "70132d9479152ef7df900e2081228cf220a912020b9903cf62e057b1562f747d",
+    "run_id": "glm53-greedy-argmax-wave-core2k-157-20261012-r8"
+  }
+}

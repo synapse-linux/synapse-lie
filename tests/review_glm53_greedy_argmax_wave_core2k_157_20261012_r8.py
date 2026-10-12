@@ -61,7 +61,7 @@ def main():
     delta = {key: (totals["candidate"][key] / totals["control"][key] - 1) * 100
              for key in ("prefill_tps", "decode_tps")}
     out = {"SPDX-License-Identifier": "MIT",
-           "schema": "synapse-lie.glm53-greedy-argmax-wave-core2k-review.v7",
+           "schema": "synapse-lie.glm53-greedy-argmax-wave-core2k-review.v8",
            "passed": True, "quality_gate_used": False, "physical_ids_sha256": digest,
            "order": ["control-a", "candidate-a", "candidate-b", "control-b"],
            "samples": samples, "aggregate": totals, "candidate_delta_percent": delta,
