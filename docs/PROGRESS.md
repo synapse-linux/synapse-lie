@@ -7,11 +7,14 @@
 Multi-slot runtime admission now includes the storage needed for joined decode
 table preparation: packed AttnStep HOST/device integer and pointer planes,
 pinned per-slot cache capacities, metadata arrays, joined decode graph rows,
-per-slot head rows and sufficient joined PLE IDs. These allocations are charged
-against the existing host/device/graph budgets and have checked retirement
-after stream drain, including partial-create cleanup. This is resource
-admission only; the runtime still does not call the QSA preparation, joined
-PLE, GDN begin, submit/poll or State commit helpers.
+per-slot head rows, joined PLE IDs and pinned/device joined token IDs. These
+allocations are charged against the existing host/device/graph budgets and
+have checked retirement after stream drain, including partial-create cleanup.
+A new H2D primitive checks token bounds and pinned HOST/device pointer types
+before queueing the contiguous embedding IDs; its mock-CUDA contract checks
+copy geometry, alias/bounds refusal and CUDA submission failure. Runtime still
+does not call the token/QSA upload, joined PLE, GDN begin, submit/poll or State
+commit helpers.
 
 The shared sampling owner is no longer provisioned as a one-slot resource when
 the runtime owns multiple request States. It allocates the bounded per-slot

@@ -124,6 +124,12 @@ lie_status lie_cuda_qwen4exp_cohort_inputs_build(
     const lie_cuda_qwen_state_ticket *,uint32_t,
     int32_t *,uint32_t,uint32_t *,uint32_t,uint32_t *,uint32_t,
     uint32_t *,uint32_t *,lie_error *);
+/* Upload joined physical token IDs from a pinned HOST loan to the DEVICE
+ * embedding input on the shared graph stream. Validate every token and both
+ * pointer types before queueing the single bounded H2D copy. */
+lie_status lie_cuda_qwen4exp_cohort_ids_upload(
+    lie_cuda_span host_ids,lie_cuda_span device_ids,uint32_t rows,
+    uint32_t vocabulary,void *stream,lie_error *);
 
 /* Bind one ACTIVE Qwen state window to the already weighted 48-layer graph.
  * The ticket must identify the current ACTIVE generation. This transaction

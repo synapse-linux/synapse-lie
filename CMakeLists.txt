@@ -821,6 +821,15 @@ if(BUILD_TESTING)
   add_test(NAME qwen4exp-qsa-cohort-upload-contract-cpu
     COMMAND test-qwen4exp-qsa-upload)
   set_tests_properties(qwen4exp-qsa-cohort-upload-contract-cpu PROPERTIES TIMEOUT 20)
+  add_executable(test-qwen4exp-cohort-ids
+    tests/test_qwen4exp_cohort_ids.c src/cuda_qwen4exp_cohort_ids.c)
+  target_include_directories(test-qwen4exp-cohort-ids PRIVATE
+    include tests/cuda_qsa_upload_stub)
+  target_compile_features(test-qwen4exp-cohort-ids PRIVATE c_std_17)
+  target_compile_options(test-qwen4exp-cohort-ids PRIVATE -UNDEBUG)
+  add_test(NAME qwen4exp-cohort-token-upload-contract-cpu
+    COMMAND test-qwen4exp-cohort-ids)
+  set_tests_properties(qwen4exp-cohort-token-upload-contract-cpu PROPERTIES TIMEOUT 20)
   add_executable(test-qwen4exp-ple-table-async
     tests/test_qwen4exp_ple_table_async.c src/models/qwen4exp_ple_table_async.c)
   target_include_directories(test-qwen4exp-ple-table-async PRIVATE include)
@@ -1733,7 +1742,8 @@ if(LIE_CUDA_KERNELS)
     src/cuda_qwen4exp_state.c src/cuda_qwen4exp_state_bind.c
     src/cuda_qwen4exp_ple_rows.c src/cuda_qwen4exp_ple_stage.c
     src/cuda_qwen4exp_ple_cohort_bind.c src/cuda_qwen4exp_cohort_submit.c
-    src/cuda_qwen4exp_qsa_upload.c src/cuda_qwen4exp_qsa_prepare.c)
+    src/cuda_qwen4exp_cohort_ids.c src/cuda_qwen4exp_qsa_upload.c
+    src/cuda_qwen4exp_qsa_prepare.c)
   target_include_directories(lie_cuda_qwen4exp_state PUBLIC include)
   target_link_libraries(lie_cuda_qwen4exp_state PUBLIC lie_qwen4exp_gguf lie_qwen_ngram lie_cuda_qwen_state lie_qwen4exp_ple_table lie_io CUDA::cudart)
   if(BUILD_TESTING)

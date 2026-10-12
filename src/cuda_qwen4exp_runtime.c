@@ -42,6 +42,8 @@ struct lie_cuda_qwen4exp_runtime {
     lie_row_pointer_loan qsa_loans[16u*12u*6u];
     lie_cuda_span qsa_positions[16];
     void *qsa_host_ints,*qsa_host_pointers,*qsa_host_capacities;
+    void *cohort_ids_host;
+    lie_cuda_span cohort_ids_device;
     lie_cuda_qwen4exp_graph_storage *storage;
     lie_cuda_qwen4exp_workspace *workspace;
     lie_cuda_qwen4exp_decoder_layer layers[LIE_QWEN4EXP_Q2_LAYERS];
@@ -128,6 +130,7 @@ static lie_status qsa_cohort_resources_create(lie_cuda_qwen4exp_runtime *r,
     const lie_row_tables_info *layout,lie_error *e) {
     if(!r||!layout||r->state_slots<2u)return LIE_OK;
     const uint64_t capacities=(uint64_t)r->state_slots*sizeof(uint32_t);
+    const uint64_t id_bytes=(uint64_t)r->state_slots*sizeof(int32_t);
     uint64_t pinned=layout->i32_bytes;
     if(layout->i64_bytes>UINT64_MAX-pinned||capacities>UINT64_MAX-pinned-layout->i64_bytes)
         return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp QSA cohort host table size overflows");
@@ -137,6 +140,12 @@ static lie_status qsa_cohort_resources_create(lie_cuda_qwen4exp_runtime *r,
         (size_t)layout->i64_bytes,cudaHostAllocPortable),e);if(s!=LIE_OK)return s;
     s=cuda_ok(cudaHostAlloc(&r->qsa_host_capacities,
         (size_t)capacities,cudaHostAllocPortable),e);if(s!=LIE_OK)return s;
+    s=cuda_ok(cudaHostAlloc(&r->cohort_ids_host,(size_t)id_bytes,
+        cudaHostAllocPortable),e);if(s!=LIE_OK)return s;
+    void *device_ids=NULL;
+    s=lie_cuda_memory_allocate(r->memory,(size_t)id_bytes,&device_ids,e);
+    r->cohort_ids_device=(lie_cuda_span){device_ids,device_ids?id_bytes:0u};
+    if(s!=LIE_OK)return s;
     void *device_ints=NULL,*device_pointers=NULL,*device_capacities=NULL;
     s=lie_cuda_memory_allocate(r->memory,(size_t)layout->i32_bytes,&device_ints,e);
     r->qsa_resources.device_ints=(lie_cuda_span){device_ints,device_ints?layout->i32_bytes:0u};
@@ -174,7 +183,8 @@ static lie_status qsa_cohort_resources_close(lie_cuda_qwen4exp_runtime *r,
     lie_error *e) {
     if(!r)return LIE_OK;
     lie_cuda_span *device[]={&r->qsa_resources.device_ints,
-        &r->qsa_resources.device_pointers,&r->qsa_resources.device_capacities};
+        &r->qsa_resources.device_pointers,&r->qsa_resources.device_capacities,
+        &r->cohort_ids_device};
     for(uint32_t i=0;i<sizeof(device)/sizeof(device[0]);++i)if(device[i]->data) {
         lie_status s=lie_cuda_memory_retire(r->memory,
             (lie_cache_buffer){device[i]->data,device[i]->bytes},e);
@@ -182,7 +192,7 @@ static lie_status qsa_cohort_resources_close(lie_cuda_qwen4exp_runtime *r,
         *device[i]=(lie_cuda_span){0};
     }
     void **host[]={&r->qsa_host_ints,&r->qsa_host_pointers,
-        &r->qsa_host_capacities};
+        &r->qsa_host_capacities,&r->cohort_ids_host};
     for(uint32_t i=0;i<sizeof(host)/sizeof(host[0]);++i)if(*host[i]) {
         lie_status s=cuda_ok(cudaFreeHost(*host[i]),e);if(s!=LIE_OK)return s;
         *host[i]=NULL;
@@ -454,10 +464,14 @@ lie_status lie_cuda_qwen4exp_runtime_create(
     if(state_slots>1u) {
         s=qsa_cohort_table_plan(model,state_slots,&qsa_table_sizes,e);if(s!=LIE_OK)return s;
         const uint64_t capacities=(uint64_t)state_slots*sizeof(uint32_t);
+        const uint64_t joined_id_bytes=(uint64_t)state_slots*sizeof(int32_t);
         if(qsa_table_sizes.i64_bytes>UINT64_MAX-qsa_table_sizes.i32_bytes||
-           capacities>UINT64_MAX-qsa_table_sizes.i32_bytes-qsa_table_sizes.i64_bytes)
+           capacities>UINT64_MAX-qsa_table_sizes.i32_bytes-qsa_table_sizes.i64_bytes||
+           joined_id_bytes>UINT64_MAX-qsa_table_sizes.i32_bytes-
+               qsa_table_sizes.i64_bytes-capacities)
             return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp QSA cohort table size overflows");
-        qsa_device_bytes=qsa_table_sizes.i32_bytes+qsa_table_sizes.i64_bytes+capacities;
+        qsa_device_bytes=qsa_table_sizes.i32_bytes+qsa_table_sizes.i64_bytes+capacities+
+            joined_id_bytes;
         qsa_host_bytes=qsa_device_bytes;
         if(qsa_device_bytes<qsa_table_sizes.i32_bytes||qsa_device_bytes>SIZE_MAX||
            qsa_host_bytes>o->host_scratch_budget_bytes)
