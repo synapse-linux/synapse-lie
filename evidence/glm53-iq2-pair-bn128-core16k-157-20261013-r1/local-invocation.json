@@ -1,0 +1,7 @@
+{
+  "at": "2026-10-12T23:01:23.977526+00:00",
+  "plan_sha256": "e047fbb39918fba4594f0e04e0c99fd14932eb7dbbd8c1953d5f654ed72a7882",
+  "remote_stage": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-iq2-pair-bn128-core16k-157-20261013-r1",
+  "runner_sha256": "3606b930a0281213589f3d42dca887aefa0d29c29488e87e7dec0a716f1d679e",
+  "scope": "One isolated original-GLM Q2 paired-IQ2 BN128 prefill screen: archived device-equivalent OFF control and opt-in ON binary, four C1 AR core16K requests ABBA, physical16384/context16512/chunk2048/TG128/cache0/no MTP. Five original FDs before stage; two masked identity preflights; collection/hash/independent CPU review/strong closure under FDs; release and external retirement. No remote build/install/conversion/model hash/tuning/service/container/Terminal Bench/foreign cleanup/future grant."
+}

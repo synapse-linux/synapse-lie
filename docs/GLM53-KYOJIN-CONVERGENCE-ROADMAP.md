@@ -9,23 +9,24 @@ throughput are not assumed to transfer unchanged. Its scheduling, tiling,
 weight reuse, shape selection and speculative execution are hypotheses to
 adapt to the original Q2/Q8 block formats and measure in LIE.
 
-The current routed-IQ2 next step is a default-OFF BM128/BN128 paired prefill
-candidate. It changes row ownership and token width while retaining the
-original IQ2/Q2 bytes and decode dispatch. A masked Release build has zero
-spills; original-model PP/TG still need a matched screen before promotion.
-[Candidate receipt](../config/glm53-iq2-pair-bn128-local-20261013.json).
+The BM128/BN128 paired prefill candidate changes row ownership and token width
+while retaining the original IQ2/Q2 bytes and decode dispatch. Its matched
+original-Q2 16K screen measured **437.208→438.233 PP tok/s (+0.234%)** with
+flat AR TG. The named candidate profile now selects it for prefill; its small
+effect and longer-context behavior remain to be checked in a composed run.
+[Matched result](../config/glm53-iq2-pair-bn128-core16k-157-20261013-r1-results.json).
 
 ## Targets and current distance
 
 | Phase and context | LIE current reference | Kyojin published reference | Interpretation |
 | --- | ---: | ---: | --- |
 | PP 8K | matched LIE baseline still to be measured on the current composed binary | 634 tok/s | First short-context curve checkpoint |
-| PP 16K | 428.599 tok/s (Oct 11 canonical baseline); latest selected composition 436.074 | no published point | Exact LIE gate: reach 600 tok/s, then compare the Kyojin curve directionally |
+| PP 16K | 428.599 tok/s (Oct 11 baseline); latest BN128 pair 437.208 control / 438.233 candidate | no published point | Exact LIE gate: reach 600 tok/s, then compare the Kyojin curve directionally |
 | PP 32K | current matched baseline pending | 637 tok/s | Kyojin's published peak; LIE must use identical original-model inputs between arms |
 | PP 64K | current matched baseline pending | 613 tok/s | Track index/DSA growth separately from matrix throughput |
 | PP 128K | BF16/router composition 388.754 vs its own 317.331 tok/s control; not the latest 16K composition | 589 tok/s | Measure the composed winners here after the isolated 16K screens |
 | PP 256K | current matched baseline pending | 567 tok/s | Kyojin supports this point; LIE's HTTP context target is 256K, but benchmark capacity and memory must be verified |
-| AR TG 16K | 12.195 tok/s (Oct 11 baseline); 13.599 on the latest selected composition | no comparable plain-AR figure | Observed +11.52% over the historical reference; improve one-token decode without counting MTP work |
+| AR TG 16K | 12.195 tok/s (Oct 11 baseline); 13.599 in the pre-BN128 composition, 13.571 in the latest unchanged-decode screen | no comparable plain-AR figure | Observed historical +11.52% gain; improve one-token decode without counting MTP work |
 | MTP TG | not qualified for GLM | approximately 30–32 tok/s | Separate target: needs a correct draft/verify/accept/reject path and accepted-token accounting |
 
 The 600 tok/s PP milestone on the canonical 16K baseline means reducing
@@ -93,7 +94,7 @@ not one-token AR decode. No useful TG increment is attributed to PV.
 
 | Kyojin mechanism | LIE/Q2 adaptation | Phase and current evidence | Next isolated work |
 | --- | --- | --- | --- |
-| `mpw2` / `mpw2x`: reuse decoded weights and activations over multiple expert output tiles; overlap next K-slice loads | Keep antirez IQ2_XXS/Q2_K readers, scales, codebooks and routed metadata. Reorganize ownership so one loaded original-format block feeds several output rows; do not substitute EXL3 unpack code or convert weights | PP P1. Routed IQ2 gate/up costs 6.949 s and Q2 down 4.143 s in the saved October 11 trace. Depth-two raw-weight prefetch measured −0.469% PP; activation-fragment V1 and V2 measured −1.033% and −0.735% PP on their separate original-Q2 pairs. All exact toggles stay OFF | Keep measured IQ2 scale reuse. The V2 guarded chain removed the duplicate static WMMA path but still slowed PP; inspect wait placement and activation lifetime, then test a different reachable row-ownership/K-loop schedule on original Q2. Retain original arithmetic and report whole-request PP |
+| `mpw2` / `mpw2x`: reuse decoded weights and activations over multiple expert output tiles; overlap next K-slice loads | Keep antirez IQ2_XXS/Q2_K readers, scales, codebooks and routed metadata. Reorganize ownership so one loaded original-format block feeds several output rows; do not substitute EXL3 unpack code or convert weights | PP P1. Routed IQ2 gate/up costs 6.949 s and Q2 down 4.143 s in the saved October 11 trace. Depth-two raw-weight prefetch measured −0.469% PP; activation-fragment V1 and V2 measured −1.033% and −0.735% PP on their separate original-Q2 pairs. PF2 and activation-fragment toggles stay OFF. The distinct BM128/BN128 original-IQ2 tile measured +0.234% PP on its own 16K pair and is selected for wide prefill | Keep measured IQ2 scale reuse and BN128 in the named profile; confirm the small BN128 gain in composition, then inspect K-loop waits and transfer row/token reuse to original Q2_K down. Retain original arithmetic and report whole-request PP |
 | Per-shape GEMM tuning and winner selection | Retain LIE's original quantized loaders and W8A8/I8 or WMMA operands. Tune exact M/N/K and row groups; include pack, scale and scratch costs | PP P1 dense Q8/I8 costs 4.442 s; prior generic BK4 and BM256 experiments were inconclusive or spilled | Enumerate only shapes reached by the 16K trace. Build a small shape matrix, screen one tile per comparison, then keep winners per shape rather than setting a global tile |
 | Q8 GEMV load/compute pipeline | Preserve GGUF Q8_0 weights and Q8_1 activation scales. Reuse the already connected independent block groups; transfer Kyojin's overlap schedule, not EXL3's int8 residual formula | AR TG P1: Q8 decode family is 3.774 s (38.1% of the profiled 9.899 s decode kernels); K=4096 alone is 1.737 s. Triple-group K4096 measured 13.589→13.552 TG (−0.272%) and remains OFF | Preserve the two-group route. Examine 8192/16384 and repeated activation/weight delivery independently; do not carry the slower K4096 triple-group setting into the composition |
 | Shape-specialized output tiles and split reductions | Adapt Kyojin's row grouping to LIE's actual IQ2/Q2 block stride, row tails and expert assignment map; include reduction/merge traffic | PP for expert GEMMs; TG for one-row expert vectors. Existing Q2-down BM256 showed context-dependent signs (−3.19% at 16K, +1.06% at 128K in one-shot screens) | Keep separate PP and TG tile choices. Recheck a tile at 16K and 128K before making it the default; do not infer long-context benefit from 16K |
@@ -133,10 +134,11 @@ screen; do not re-run a workload just to repair its local evidence path.
    reduced static WMMA 56→32 and VGPR 203→163, with unchanged LDS and no
    spills, yet its own original-Q2 ABBA comparison measured
    **437.029→433.816 PP tok/s (−0.735%)**. Decode dispatch remained flat in
-   both screens. Both activation schedules stay OFF. Next inspect V2 wait
-   placement and register lifetime, then port a distinct Kyojin row-ownership
-   or K-loop specialization to the reached IQ2/Q2 shapes. Use another isolated
-   original-Q2 screen before selecting it; do not infer gain from static counts.
+   both screens. Both activation schedules stay OFF. The separate BM128/BN128
+   original-IQ2 row/token geometry then measured **437.208→438.233 PP tok/s
+   (+0.234%)** on its own ABBA pair and is selected for wide prefill in the
+   named profile. Confirm it in composition, then use the same original-format
+   scheduling method for Q2_K down and the remaining IQ2 K-loop cost.
 3. Test dense Q8/I8 output-row reuse on the top measured shapes; tune exact
    tile combinations while retaining Q8 block-scale/activation-pack costs.
 4. Re-profile DSA index and sparse PV at 128K. Index scores and sparse selected

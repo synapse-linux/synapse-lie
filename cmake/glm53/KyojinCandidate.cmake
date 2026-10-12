@@ -13,6 +13,8 @@
 # 16K ABBA measured +0.710% PP; the routed loader is not used by AR decode.
 # Sparse PV double buffering is prefill-only (tokens > 16): the original-Q2
 # 16K ABBA screen measured +1.248% PP, with AR decode effectively unchanged.
+# Wide paired IQ2 BN128 is selected for prefill after a 16K ABBA screen measured
+# +0.234% PP; one-token decode dispatch is unchanged. Long contexts are pending.
 # FORCE is deliberate: an existing experiment cache must not silently retain
 # scalar decode or disable contributors selected by this named composition.
 # Subsequent command-line -D options can still select an isolated experiment.
@@ -37,11 +39,13 @@ set(LIE_GLM53_HC_DECODE_WIDE_WARP OFF CACHE BOOL
   "Superseded by fused decode mHC projection in this composition" FORCE)
 foreach(option IN ITEMS
     BF16_GROUP8 Q8_WIDE_F16 Q8_WIDE_I8_BK4 Q8_DECODE_TRIPLE_GROUPS
-    IQ2_PAIR80 IQ2_PAIR_BN128 IQ2_PREFETCH_DEPTH2 IQ2_ACT_FRAGMENT_PIPELINE Q2_DOWN_BM256 Q2_HALF_OUTPUT
+    IQ2_PAIR80 IQ2_PREFETCH_DEPTH2 IQ2_ACT_FRAGMENT_PIPELINE Q2_DOWN_BM256 Q2_HALF_OUTPUT
     ROUTED_FAST_SWIGLU
     INDEX_CANDIDATE_DIAG INDEX_KEYMAX_PARALLEL INDEX_ROW4
     PV_SUM_IN_PV Q8_PLACEMENT_FIXTURE
     KYOJIN_KDA_DECODE_GROUP)
   set(LIE_GLM53_${option} OFF CACHE BOOL "Excluded from this measured composition" FORCE)
 endforeach()
+set(LIE_GLM53_IQ2_PAIR_BN128 ON CACHE BOOL
+  "Select measured original-IQ2 paired BN128 for wide prefill buckets only" FORCE)
 set(LIE_GLM53_INDEX_REFINE_CTA_CAP 256 CACHE STRING "Saved refinement fallback" FORCE)

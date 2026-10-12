@@ -1,0 +1,19 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "all_artifact_hashes_valid": true,
+  "artifact_count": 47,
+  "binary_sources_retained": [
+    "run/glm53-iq2-act-fragment-off-local-20261013/synapse-lie-bench",
+    "run/glm53-iq2-pair-bn128-local-20261013/synapse-lie-bench"
+  ],
+  "collected_plan_sha256": "e047fbb39918fba4594f0e04e0c99fd14932eb7dbbd8c1953d5f654ed72a7882",
+  "external_post_release_passed": true,
+  "independent_review_exit_code": 0,
+  "local_staged_binary_copies_pruned_after_full_verification": [
+    "remote-run/parent/synapse-lie-bench",
+    "remote-run/candidate/synapse-lie-bench"
+  ],
+  "release_sha256": "6ce799703f523c7e30586911387a3857eaff3a9ece4b3001b6f775cb4da24940",
+  "schema": "synapse-lie.glm53-iq2-pair-bn128-hash-review.v1",
+  "strong_closure_sha256": "930d645ef1c1159daae122ee019e2022d2e15ba5a9cb91e3a15766e07c6b09c1"
+}

@@ -1,0 +1,87 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "aggregate": {
+    "candidate": {
+      "decode_per_request_median_tps": 13.571310037646146,
+      "decode_tps": 13.57131000979096,
+      "prefill_per_request_median_tps": 438.23297780514605,
+      "prefill_tps": 438.232736618707
+    },
+    "control": {
+      "decode_per_request_median_tps": 13.572075757787307,
+      "decode_tps": 13.572075629260508,
+      "prefill_per_request_median_tps": 437.2098835540682,
+      "prefill_tps": 437.2078038246785
+    }
+  },
+  "candidate_delta_percent": {
+    "decode_percent": -0.005641137659873063,
+    "prefill_percent": 0.23442692126316445
+  },
+  "decode_comparison_valid": true,
+  "interpretation": "Report canonical per-sample PP/TG and elapsed aggregate. Only wide original-IQ2 paired prefill task geometry changes in ON; decode is unchanged-dispatch guard. Output differences are diagnostics; equal generated work and completed exits establish timer comparability, not task quality.",
+  "passed": true,
+  "physical_ids_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5",
+  "quality_gate_used": false,
+  "sample_order": [
+    "control-a",
+    "candidate-a",
+    "candidate-b",
+    "control-b"
+  ],
+  "samples": {
+    "candidate-a": {
+      "arm": "candidate",
+      "bench_sha256": "a29596b3708cc06523a2e5d98d161b6e08d2050d9444bbd6e1f852c1e438e982",
+      "decode_calls": 128,
+      "decode_ns": 9432088641,
+      "decode_tps": 13.570695195081342,
+      "finish": "length",
+      "first_token_ns": 38712018432,
+      "output_tokens": 128,
+      "prefill_ns": 37358791215,
+      "prefill_tps": 438.5580867889973,
+      "total_ns": 48437686784
+    },
+    "candidate-b": {
+      "arm": "candidate",
+      "bench_sha256": "82284e5b55a456a7f3eb0c839e914f19d545f409aa846b79c7a97c7436b7c776",
+      "decode_calls": 128,
+      "decode_ns": 9431234046,
+      "decode_tps": 13.571924880210952,
+      "finish": "length",
+      "first_token_ns": 38714441131,
+      "output_tokens": 128,
+      "prefill_ns": 37414262603,
+      "prefill_tps": 437.9078688212948,
+      "total_ns": 48450904353
+    },
+    "control-a": {
+      "arm": "control",
+      "bench_sha256": "b0cca644610ae3d98753b8830726552d7aacdc7a028ef1a627ca87a724c2634c",
+      "decode_calls": 128,
+      "decode_ns": 9432047068,
+      "decode_tps": 13.570755009722562,
+      "finish": "length",
+      "first_token_ns": 47712909343,
+      "output_tokens": 128,
+      "prefill_ns": 37392439306,
+      "prefill_tps": 438.1634443776718,
+      "total_ns": 57429700772
+    },
+    "control-b": {
+      "arm": "control",
+      "bench_sha256": "d6254eb4c2f7b439c0db0398ab8ceddcd390d40f5ce48c846b7b2157b895cb37",
+      "decode_calls": 128,
+      "decode_ns": 9430211513,
+      "decode_tps": 13.573396505852052,
+      "finish": "length",
+      "first_token_ns": 38866362576,
+      "output_tokens": 128,
+      "prefill_ns": 37555902680,
+      "prefill_tps": 436.2563227304646,
+      "total_ns": 48606579184
+    }
+  },
+  "schema": "synapse-lie.glm53-iq2-pair-bn128-core16k-review.v1"
+}

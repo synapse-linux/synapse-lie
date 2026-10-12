@@ -9,20 +9,36 @@ original IQ2 decode, scale arithmetic, F32 SwiGLU and Q2 down path. Both
 geometries hold eight output tiles per wave; the candidate trades output-row
 reuse for more token rows per expert task. The bounded 2048-token/top8/288-
 expert task capacity changes from 539 to 413; this is an allocation bound,
-not a measured task count or speedup. The opt-in is OFF in the selected profile.
+not a measured task count or speedup. The option is now ON in the named Kyojin
+candidate profile for wide prefill only.
 
 A GPU-masked Release build of `synapse-lie-bench` and three focused CTests
 passed on localhost. The candidate BM128/BN128 device symbol uses 143 VGPR,
 42,240 B LDS, zero private scratch and zero spills. The selected BM256/BN64
 symbol uses 155 VGPR, 35,072 B LDS, zero scratch and zero spills. The larger
-LDS footprint could offset the register reduction; original-model throughput
-has **not** been measured. The first, non-Release resource comparison and the
+LDS footprint could offset the register reduction. The first, non-Release
+resource comparison and the
 initial stale test expectation are retained as failed local diagnostics, then
 corrected in the Release build. No model was opened and `.157` was not used.
 The device diff adds only the paired and separate BM128/BN128 IQ2 symbols;
 seven existing symbol byte differences contain address literals only, with
 identical instruction counts and other instruction lines.
 [Local receipt](../config/glm53-iq2-pair-bn128-local-20261013.json).
+
+The following original-model 16K C1/chunk2048/TG128/cache0 ABBA screen
+completed four requests and an independent review with exit 0. PP was
+**437.208 OFF / 438.233 ON tok/s (+0.234%)**; the two candidate PP samples
+were 438.558 and 437.908, versus 438.163 and 436.256 for controls. AR TG
+was **13.5721 / 13.5713 tok/s (−0.0056%)** on an unchanged decode dispatch.
+This supports a small provisional prefill-only selection, not a TG gain or a
+long-context result. The first control's first-token/total duration was an
+outlier and is not credited to the new kernel. All 47 collection hashes and
+the external retirement check passed; model metadata, KFD, ports, five
+original locks and owned process groups were verified after release. Strong
+closure SHA256 `930d645ef1c1159daae122ee019e2022d2e15ba5a9cb91e3a15766e07c6b09c1`,
+five-FD release SHA256 `6ce799703f523c7e30586911387a3857eaff3a9ece4b3001b6f775cb4da24940`.
+No quality gate or future GPU grant was used.
+[Full result](../config/glm53-iq2-pair-bn128-core16k-157-20261013-r1-results.json).
 
 ## GLM original-IQ2 activation-fragment lookahead — 2026-10-13
 

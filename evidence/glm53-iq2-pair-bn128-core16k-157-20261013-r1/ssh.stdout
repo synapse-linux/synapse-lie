@@ -1,0 +1,9 @@
+{"event": "window_admit", "owner": "synapse-lie-glm", "label": "glm53-iq2-pair-bn128-core16k-157-20261013-r1", "at": "2026-10-12T23:01:26.105464+00:00", "boot_id": "be3e89fd-955b-47a4-a385-11c3ad98bb78", "plan_sha256": "e047fbb39918fba4594f0e04e0c99fd14932eb7dbbd8c1953d5f654ed72a7882", "supervisor": {"pid": 1030474, "state": "R", "pgrp": 1030471, "start": 40571760}, "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-iq2-pair-bn128-core16k-157-20261013-r1/evidence/admission.json"}
+{"event": "command_complete", "tag": "preflight-control", "exit_code": 0, "at": "2026-10-12T23:01:27.191571+00:00"}
+{"event": "command_complete", "tag": "preflight-candidate", "exit_code": 0, "at": "2026-10-12T23:01:28.204000+00:00"}
+{"event": "command_complete", "tag": "control-a", "exit_code": 0, "at": "2026-10-12T23:02:26.252987+00:00"}
+{"event": "command_complete", "tag": "candidate-a", "exit_code": 0, "at": "2026-10-12T23:03:15.363200+00:00"}
+{"event": "command_complete", "tag": "candidate-b", "exit_code": 0, "at": "2026-10-12T23:04:04.404994+00:00"}
+{"event": "command_complete", "tag": "control-b", "exit_code": 0, "at": "2026-10-12T23:04:53.516728+00:00"}
+{"event": "command_complete", "tag": "review", "exit_code": 0, "at": "2026-10-12T23:04:54.531922+00:00"}
+{"admitted": true, "error": null, "passed": true, "plan_sha256": "e047fbb39918fba4594f0e04e0c99fd14932eb7dbbd8c1953d5f654ed72a7882", "run_id": "glm53-iq2-pair-bn128-core16k-157-20261013-r1"}

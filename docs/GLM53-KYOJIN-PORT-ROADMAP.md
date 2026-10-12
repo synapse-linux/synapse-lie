@@ -14,9 +14,11 @@ full kernel name, both trace costs, call count and assigned intervention.
 For the end-to-end sequence to Kyojin's PP and decode rates, see the separate
 [convergence roadmap](GLM53-KYOJIN-CONVERGENCE-ROADMAP.md).
 
-**Performance update, October 13:** selected composition 436.074 PP / 13.599
-AR TG tok/s; historical October 11 reference 428.599 / 12.195, using medians
-for both. The observed +11.52% TG progress is retained. PV double buffering
+**Performance update, October 13:** the pre-BN128 composition measured 436.074
+PP / 13.599 AR TG tok/s; historical October 11 reference was 428.599 /
+12.195, using medians for both. The observed +11.52% TG progress is retained.
+The new BN128 screen measured 438.233 PP against its own 437.208 control,
+with identical AR decode dispatch. PV double buffering
 adds +1.248% PP on its own pair and is now selected for prefill only after
 recovery of the unchanged frozen reviewer. The newer Q8 K4096 triple-group
 screen adds −0.272% TG and stays OFF. These isolated deltas do not replace the
@@ -24,12 +26,12 @@ historical comparison. [Progress ledger](../config/glm53-progress-since-oct11-20
 The kernel costs below remain the saved October 11 attribution, not a freshly
 instrumented breakdown of the 436 tok/s composition.
 
-The next routed-IQ2 source candidate is a phase-specific BM128/BN128 paired
-tile, adapted from Kyojin's row/token scheduling to the original IQ2 payload.
-It compiles in Release without spills, but has not yet passed an original-model
-performance screen. It stays OFF until a same-source 16K C1 comparison; its
-larger LDS allocation must be assessed alongside its lower VGPR count.
-[Local build receipt](../config/glm53-iq2-pair-bn128-local-20261013.json).
+The next routed-IQ2 row/token geometry, BM128/BN128, compiles in Release
+without spills and measured **+0.234% PP** against its own 16K C1 control.
+It is selected for wide prefill in the named candidate profile. Decode's
+dispatch did not change; the static 42,240 B LDS footprint and small effect
+leave whole-composition and longer-context validation open.
+[Matched screen](../config/glm53-iq2-pair-bn128-core16k-157-20261013-r1-results.json).
 
 The reference is the saved October 11 profile, measured uninstrumented at
 428.60 PP / 12.195 TG tok/s on 16K. The costs below are **GPU seconds per
@@ -68,7 +70,7 @@ are documented in [the full result](GLM53-IQ2-PREFETCH-DEPTH2.md).
 
 | Area | PP seconds | TG seconds | Priority | Remaining work |
 | --- | ---: | ---: | --- | --- |
-| Routed IQ2 gate/up | 6.948811 | 1.361882 | P1 | Prefill: the PF2 raw-weight ring and activation-fragment V1/V2 screens stay OFF (−0.469%, −1.033%, −0.735% PP on separate original-Q2 pairs). Keep measured original-IQ2 scale reuse. V2 reduced VGPR to 163 and static WMMA to 32 but still lost PP; inspect wait placement and activation lifetime, then adapt a different Kyojin row-ownership/K-loop shape to IQ2/Q2 and screen it. Decode: adapt weight-load and activation reuse to reached original-IQ2 vector shapes while retaining their arithmetic. |
+| Routed IQ2 gate/up | 6.948811 | 1.361882 | P1 | Prefill: the PF2 raw-weight ring and activation-fragment V1/V2 screens stay OFF (−0.469%, −1.033%, −0.735% PP on separate original-Q2 pairs). Keep measured original-IQ2 scale reuse. V2 reduced VGPR to 163 and static WMMA to 32 but still lost PP. A distinct BM128/BN128 original-IQ2 row/token tile measured +0.234% PP and is selected for wide prefill in the candidate profile; confirm in composition, then inspect wait placement and Q2_K down reuse for larger gains. Decode: adapt weight-load and activation reuse to reached original-IQ2 vector shapes while retaining their arithmetic. |
 | Routed Q2 down | 4.143148 | 0.547854 | P1 | Prefill: adapt a measured prefetch schedule to original Q2_K, then compare per-shape row tiles. Decode: reduce repeated scale/activation reads in Q2DownRows. Treat half output as a separate representation experiment, not a prerequisite. |
 | Dense Q8 I8 WMMA | 4.441772 | 0.000000 | P1 | Attribute the reached matrix shapes, reuse packed tiles and block scales across more useful output rows, and compare shape-specific stages. Adapt Kyojin scheduling and shape selection to Q8_0; do not repeat an unchanged generic BK4 toggle. |
 | Dense Q8 F16 WMMA | 0.921071 | 0.000000 | P2 | Reuse dequantized weight fragments across token tiles and choose F16 versus I8 only per reached shape. Include packing and any extra materialization in the comparison. |

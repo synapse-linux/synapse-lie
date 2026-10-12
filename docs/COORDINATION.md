@@ -1,5 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The GLM paired-IQ2 BN128 original-Q2 screen
+`glm53-iq2-pair-bn128-core16k-157-20261013-r1` is strongly closed.
+Frozen plan SHA256 is
+`e047fbb39918fba4594f0e04e0c99fd14932eb7dbbd8c1953d5f654ed72a7882`.
+Four C1 AR 16K ABBA requests, two GPU-masked identity preflights and the
+independent review exited 0; all 47 collected artifact hashes verify.
+Five original FDs were held before stage through collection, review and two
+empty retirement scans. Strong closure SHA256 is
+`930d645ef1c1159daae122ee019e2022d2e15ba5a9cb91e3a15766e07c6b09c1`;
+five-FD release SHA256 is
+`6ce799703f523c7e30586911387a3857eaff3a9ece4b3001b6f775cb4da24940`.
+External verification exited 0: owned PID/start/groups absent, KFD empty,
+ports 8000/19880 free, original model metadata unchanged and all five locks
+reacquired/released. Q2/main received the plan, START and FINE notices and
+retained an exact NON USE for this scope. No GLM .157 job, FD, lease, waiter,
+reservation or future grant remains. [Result](../config/glm53-iq2-pair-bn128-core16k-157-20261013-r1-results.json).
+
 The GLM reconstructed October 11 Kyojin-profile 16K screen
 `glm53-oct11-profile-core16k-157-20261012-r4` is strongly closed. Frozen plan
 SHA256 is `315a9a434517306896548f4ea89e8853ba987f41ba4a3226151a59f360898f81`.

@@ -2,8 +2,9 @@
 
 The [detailed Kyojin convergence roadmap](docs/GLM53-KYOJIN-CONVERGENCE-ROADMAP.md) lays out the PP, plain-AR decode and separate MTP targets, with Q2-specific ports and phase-only promotion rules. The [complete kernel-cost roadmap](docs/GLM53-KYOJIN-PORT-ROADMAP.md#complete-current-cost-roadmap--2026-10-12) maps all 89 saved-profile prefill/decode kernel entries and cross-references historical traces, whole-model comparisons, phase-specific screens and published Kyojin rates. The [full kernel map](docs/figures/glm53-all-kernel-roadmap-20261012.csv) retains both traces and call counts. The [IQ2 depth-two prefetch screen](docs/GLM53-IQ2-PREFETCH-DEPTH2.md) did not improve matched 16K prefill and is not promoted.
 
-The selected GLM composition now measures **436.074 PP / 13.599 AR TG tok/s**
-on the original Q2 16K benchmark. The retained October 11 reference was
+Before the BN128 selection, the GLM candidate composition measured
+**436.074 PP / 13.599 AR TG tok/s** on the original Q2 16K benchmark.
+The retained October 11 reference was
 **428.599 / 12.195**: observed progress of **+1.74% PP / +11.52% TG** between
 windows, using per-request medians in both rows. The isolated latest PV change
 contributes **+1.25% PP** against its own control and is selected for prefill
@@ -37,6 +38,15 @@ V2 also stays OFF. All four original-model requests and the independent review
 passed; 47 artifacts hash-verified and the `.157` five-lock window was strongly
 closed. The saved OFF binary was device-audited equivalent across the source
 revision. [V2 result](config/glm53-iq2-act-fragment-v2-core16k-157-20261013-r2-results.json).
+
+A separate Kyojin-inspired row/token geometry adapted to the original IQ2
+blocks measured **437.208 OFF / 438.233 ON PP tok/s (+0.234%)** in a matched
+16K ABBA screen. The named candidate profile selects BM128/BN128 for wide
+prefill expert buckets; AR decode dispatch is unchanged and measured
+13.5721/13.5713 tok/s. This small prefill gain is provisional until composed
+and longer-context measurements. All four requests, independent review, 47
+artifact hashes and post-release resource checks passed.
+[BN128 result](config/glm53-iq2-pair-bn128-core16k-157-20261013-r1-results.json).
 
 The original-Q8 [short-row MTP kernel](docs/GLM53-Q8-SHORT-ROWS.md) measured
 **6.415 versus 6.215 decode tok/s (+3.22%)** on the antirez GLM Q2 model at
