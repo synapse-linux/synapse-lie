@@ -1,6 +1,156 @@
 <!-- SPDX-License-Identifier: MIT -->
 # GLM-5.3-Flash: Kyojin port roadmap
 
+## Complete current cost roadmap — 2026-10-12
+
+This current priority table covers all 89 phase/kernel entries in the two
+saved `.157` traces of binary `4d3f8943…`: 58 prefill and 31 decode entries.
+Every kernel is assigned exactly once; there is no unassigned `Other` bucket.
+It supersedes the implementation order inferred from older traces below.
+The [structured roadmap](../config/glm53-all-cost-roadmap-20261012.json)
+contains source identities, exact options, status, actions and coverage checks;
+the [89-row map](figures/glm53-all-kernel-roadmap-20261012.csv) retains every
+full kernel name, both trace costs, call count and assigned intervention.
+
+The reference is the saved October 11 profile, measured uninstrumented at
+428.60 PP / 12.195 TG tok/s on 16K. The costs below are **GPU seconds per
+16K/TG128 request**, averaged across the two instrumented traces; they are
+not predicted savings. Prefill uses eight 2048-token chunks, C1, original
+physical IDs, cache off and AR. Compile support for larger chunks or MTP
+does not mean either was used. Compact IQ2 prefetch and Q2 down packed
+pipeline are ON; IQ2 scale reuse is OFF in this exact binary.
+
+P1 is the first substantial implementation wave; P2 is the following wave
+or an inexpensive adjacent composition; P3 is residual fusion work that
+should not trigger an expensive standalone campaign. Long context can change
+that order, especially for index scoring. These are engineering priorities,
+not measured speedup forecasts.
+
+| Area | PP seconds | TG seconds | Priority | Remaining work |
+| --- | ---: | ---: | --- | --- |
+| Routed IQ2 gate/up | 6.948811 | 1.361882 | P1 | Prefill: add a PF2 raw-weight register ring, then pipeline LDS activation fragments as a separate change. Reuse original IQ2 scales. Decode: adapt weight-load and activation reuse to the reached original-IQ2 vector shape, retaining its own arithmetic. |
+| Routed Q2 down | 4.143148 | 0.547854 | P1 | Prefill: adapt a measured prefetch schedule to original Q2_K, then compare per-shape row tiles. Decode: reduce repeated scale/activation reads in Q2DownRows. Treat half output as a separate representation experiment, not a prerequisite. |
+| Dense Q8 I8 WMMA | 4.441772 | 0.000000 | P1 | Attribute the reached matrix shapes, reuse packed tiles and block scales across more useful output rows, and compare shape-specific stages. Adapt Kyojin scheduling and shape selection to Q8_0; do not repeat an unchanged generic BK4 toggle. |
+| Dense Q8 F16 WMMA | 0.921071 | 0.000000 | P2 | Reuse dequantized weight fragments across token tiles and choose F16 versus I8 only per reached shape. Include packing and any extra materialization in the comparison. |
+| Q8 MMQ | 0.426679 | 0.000000 | P2 | Investigate batched head dispatch and reuse of an already prepared activation pack across compatible projections; preserve head strides and count setup traffic. |
+| Q8 decode pipeline and remaining vectors | 0.024044 | 3.774340 | P1 decode; P3 prefill head | Map 2048/4096/8192/16384 specializations and residual MMVQ to tensor roles. Reduce repeated block-scale/address work and activation delivery; extend only to reached compatible shapes. Multi-token weight reuse belongs to a later MTP experiment, not single-token AR. |
+| Original Q4_K projections | 2.791491 | 0.786170 | P2 | Adapt original-format load scheduling, unpack/scale reuse and shape-specific tiling. Consider Q/K grouping only if it shares activation work without repeating the earlier unchanged grouping experiment. |
+| Sparse DSA PV | 4.462761 | 0.000000 | P1 | Reduce repeated sparse-value reads and LDS transpose/stores across heads. Compare the existing unmeasured LDS-double path; separately evaluate tiled QK/PV fusion to reduce probability traffic. |
+| Sparse DSA QK | 2.184212 | 0.000000 | P1 | Reuse selected key fragments across queries/heads and stage the next sparse-key tile. Evaluate a tiled fusion with PV only with its complete register/LDS footprint and total cost. |
+| DSA decode attention | 0.000000 | 0.967854 | P1 | Compose the separately measured paired-head route on this reference. Compare split-key only as an isolated follow-up; account for merge and temporary-buffer costs and revisit at 128K. |
+| KDA recurrence, preparation and finish | 3.928675 | 0.130311 | P2 prefill; P3 decode | Prefill: target finish, intra solve, fused H/O, preparation and state-transpose traffic in that order of measured cost. Evaluate removal of an intermediate pass without duplicating recurrence work. Keep decode experiments phase-specific. |
+| mHC, residual streams and RMS | 2.937734 | 0.820774 | P2 prefill; P1 decode | Compose the measured decode-only RMS/projection fusion first. For prefill inspect remaining expand/materialization and consumer-RMS boundaries; avoid another copy of the already active one-pass fusion. Retain shape-specific projection alternatives. |
+| Activation packing and narrowing | 1.490464 | 0.077911 | P2 prefill; P3 decode | Share one pack among compatible consumers; merge a pack into its producer only when it avoids full-row reduction per output CTA. Keep each quantization/rounding contract explicit. |
+| Top-8 routing and expert maps | 1.082163 | 0.623731 | P2 | Optimize the dominant top-8 selection via parallel subgroup reduction, retaining tie and weight rules. Small map kernels can fuse with adjacent passes; a compaction-only rewrite has a much smaller ceiling. |
+| SwiGLU and expert combination | 0.633762 | 0.017318 | P2 prefill; P3 decode | Reduce intermediate writes around activation and expert combine. Preserve ordered weighted sums in the first variant; fast activation or half output are separately labelled numerical experiments. |
+| F32 router matrix | 0.625842 | 0.000000 | P2 | Specialize tiles for the reached router dimensions, reuse input/weights, and inspect whether score production can join top-8 without serializing the matrix work. Count with routing if fused. |
+| BF16 matrices and remaining BF16/F32 vectors | 0.343962 | 0.605082 | P2 | Attribute generic vector calls to roles before replacing them. Reuse activation fragments and use shape-specific K-slice parallelism; retain original BF16/F32 weights and account for reduction overhead. |
+| DSA index scores | 0.261609 | 0.064059 | P3 at 16K; reassess P1 at 128K | Keep direct top-k already enabled. Reduce score materialization with tiled score/select or reuse query/key tiles; use long-context growth to decide when the change matters. |
+| DSA partial top-k | 0.045674 | 0.045117 | P3 at 16K; P2 at long context | Fuse local selection with score production where it saves traffic, then include the merge cost. Preserve selected-key semantics; do not propose direct top-k again as a new import. |
+| Sparse and index query packing | 0.158062 | 0.000000 | P3 | Write the required packed query layout from its producer or share it across compatible heads; avoid a standalone campaign for these small kernels. |
+| Initial dense attention | 0.137202 | 0.000000 | P3 | Retain as the dense prefix/small-context path. Reuse KV tiles if this shape becomes material at 2K; measure separately from sparse attention. |
+| KV projection, narrowing and expansion | 0.145568 | 0.000000 | P3 | Remove duplicated projection/packing passes and reuse prepared KV within the existing cache/state contract. Do not credit prompt-prefix reuse in a cache-off benchmark. |
+| Greedy argmax | 0.000000 | 0.011722 | P3 | Use the saved wave-local reduction candidate when composing small decode changes; retain tie handling and non-finite diagnostics. The measured kernel ceiling is small. |
+| GPU fills and copies | 0.002048 | 0.057902 | P3 | Eliminate only initialization ranges proven overwritten before read and batch compatible clears/copies. Attribute kernel time separately from their CPU submission cost. |
+| State stores, pooling, IDs and embeddings | 0.009271 | 0.006776 | P3 | Fuse adjacent tiny passes or precompute immutable IDs where lifetime permits. Preserve recurrent/cache update order; no independent expensive performance campaign for tiny arithmetic. |
+| **All GPU kernels** | **38.146024** | **9.898802** | | All 89 entries assigned once. |
+
+### Roadmap crosswalk for all analyzed timing evidence
+
+The table above is the complete per-kernel cost map for the 428.6-tok/s
+reference. It is only one of the timing datasets used to choose work. The
+historical `.155` kernel trace, later `.157` whole-model comparisons, isolated
+candidate screens and Kyojin's published rates answer different questions;
+the rows below keep their scope explicit so an older cost is not mistaken for
+the current binary's cost or a one-shot delta for a qualified gain.
+
+| Timing evidence | What it says | Roadmap consequence |
+| --- | --- | --- |
+| Current `.157` 428.6 PP / 12.195 TG profile: 38.146 s PP kernels, 9.899 s TG kernels; largest PP entries are IQ2 gate/up 6.949 s, DSA PV 4.463 s, dense Q8/I8 4.442 s, Q2 down 4.143 s, KDA 3.929 s. | This is the only current 16K per-kernel cost basis; the remaining 10.906 s to 600 PP tok/s is a whole-request target gap, not kernel savings. | Prioritize routed IQ2/Q2, PV, dense Q8 and KDA in that order by cost, but evaluate each source hypothesis against its real reachable shape and total request. Continue with the prebuilt IQ2-scale and PV-double pairs; then Q8 tile reuse and original-format routed prefetch. |
+| Routed GEMM comparison: the 6.949 s entry is LIE's custom original-IQ2_XXS `RoutedF16GEMMKernel`; `qwen_routed.hip.cpp` dispatches it directly and the body uses AMD WMMA builtins. Kyojin's MoE `mpw2/mpw2x` instead changes expert grouping, weight/activation reuse, load prefetch and K-loop scheduling for its packed EXL3 operands. Kyojin's separate rocBLAS tuner is for large contiguous-F16 dense GEMMs, not this routed IQ2 kernel. | These are three different paths; rocBLAS/hipBLAS cannot consume LIE's packed IQ2 blocks as-is. The useful transfer is the schedule, with LIE's own IQ2 unpack/scales and routed metadata retained. | First measure scale reuse, then add a PF2 raw-weight ring and activation staging one at a time. Inspect generated load/wait placement and register occupancy; compare against the exact IQ2 route, not against Kyojin's F16 rocBLAS percentage. See [source comparison](GLM53-LIE-KYOJIN-COMPARISON.md#mechanism-by-mechanism-comparison) and [Kyojin GEMM tuner adaptation](GLM53-KYOJIN-PORT-ROADMAP.md#kyojin-rocm-gemm-tuner-retain-the-tuning-policy-adapt-the-operand-path). |
+| Historical `.155` detailed trace: routed IQ2/Q2 18.068 s, PV 8.056 s, dense Q8 7.374 s, KDA 6.533 s; 62.902 s total GPU kernel time. | This binary predates compact IQ2 and differs from the current `.157` binary. Its large costs identify likely operator families, but cannot be subtracted from or directly ranked as current costs. | Use it to formulate mechanisms and locate old bottlenecks only. Do not claim that an old 18.068 s routed cost remains, and do not spend a new experiment on preparation kernels whose measured ceiling was 0.595 s combined. See [historical trace reconciliation](GLM53-LIE-KYOJIN-COMPARISON.md#where-lie-spends-the-time). |
+| Current-composition `.157` matrix comparison: 261.577→371.247 PP tok/s at 16K and 264.387→330.537 at 128K, with decode effectively unchanged. | Large demonstrated prefill movement belongs to a composed BF16/router/IQ2 candidate against a different saved parent, with one ordered sample per point; it does not identify a single kernel's contribution. | Keep that composition as a separately named parent/arm. Measure the incremental effects of the missing Kyojin transfers one at a time, then recheck the combined curve; do not attribute the full delta to routed GEMM or add isolated percentages to it. |
+| Connected prefill candidates: KDA block-16 measured +4.27% PP at 16K and +10.28% at 128K in one sample each; fused KDA whole-request screens were +4.32%, +1.08%, and −2.04% total-time movement at 2K/16K/128K. | The recurrence has real context-dependent headroom, but source-level fusion and block inverse produce mixed request outcomes. | Keep standalone KDA and fused KDA as separate dispatch choices. Next reduce measured KDA finish/intra/H-O/preparation traffic from the current profile, then evaluate the selected variant at 16K and 128K without conflating decode. |
+| DSA prefill/decode screens: direct top-k +8.04% PP and −7.14% total time at 128K in one sample; wave decode scorer +12.00% TG and −0.76% total time against its saved parent; split-key decode +0.31% in a single screen. | Index/attention gains depend on context and total work; the large decode rate delta did not translate to lower full request time in that screen. | Preserve exact top-k and wave paths as context-specific candidates. Combine wave with split-key only after measuring their incremental effects on one fixed parent; re-profile index/PV at 128K because the current 16K cost ordering can change. |
+| mHC timing: prefill apply→mix fusion +1.48% PP at 2K, +1.78% at 16K, +0.66% at 128K (decode-only observation slightly negative); decode fused mHC +4.65% TG at 2K and +4.69% at 16K with effectively flat PP. | The phase-specific policies prevent one phase's win from being hidden by the other; the 128K prefill result is close to observed drift. | Keep apply→mix prefill-only and fused mHC decode-only. Re-measure only in a composed candidate at long context; do not combine the separate percentages arithmetically. |
+| Other measured candidates: Q8 short-row MTP +3.22% TG at 16K; paired DSA heads +1.07% TG at 16K; greedy argmax +0.029% TG; Q2-down BM256 −3.19% PP at 16K and +1.06% at 128K; 4096 outer chunks were 6.96% slower in PP than 2048 at 128K on one same-binary pair. | Some are mode-specific, marginal, or context-dependent; MTP is not the AR TG contract, and chunk PP/TG effects belong to separate phases. | Keep the short-row path scoped to MTP, paired heads and Q2-down as isolated candidates, and keep argmax below larger work. Retain 2048 for prefill; do not use the decode-side chunk movement to alter it. |
+| Kyojin published GLM rates: PP 634/637 tok/s at 8K/32K, 613/589/567 at 64K/128K/256K; speculative TG about 30–32 tok/s. | Different EXL3 pack, prompt IDs, source/build provenance, warmup and MTP contract. It establishes a target gap, not a matched speedup or a per-kernel timing budget. | Use Kyojin source for candidate algorithms and its reported curve for the high-level target. Prioritize the measured original-weight LIE costs above; do not infer a 1.7× gain from the cross-project rate ratio. |
+
+The next work is therefore determined by both absolute current cost and prior
+candidate evidence: (1) finish one-change tests for IQ2-scale reuse and PV
+double buffering; (2) adapt Kyojin's `mpw2` prefetch/reuse schedule to the
+original IQ2/Q2 operands and then target dense Q8 tile reuse; (3) profile and
+reduce the dominant 128K DSA index/PV work while preserving exact selection;
+(4) keep KDA and mHC choices phase-scoped and compare their composed versions;
+(5) fold in small qualified increments only after the larger candidate is
+stable. Each screen compares the same fixed parent, separates PP from TG, and
+reports full request time alongside kernel time. The complete trace rows and
+group assignments remain available in the [89-row CSV](figures/glm53-all-kernel-roadmap-20261012.csv).
+
+The remaining profiler-span gaps are 0.205731 s
+for prefill and 0.855444 s for decode. They
+include runtime/submission/waits and profiler effects; they are not a measure
+of pure reactive overhead. The request's startup/load, TTFT and wall time stay
+separate because these traces do not provide their complete matched breakdown.
+MTP contributes no cost to this AR trace and remains a later, separately
+measured no-replay/short-row workstream.
+
+Execution order:
+
+1. Compose small measured increments missing from this reference, starting
+   with prefill IQ2 scale reuse and decode mHC fusion/paired-head attention.
+   Earlier isolated percentages are not additive; measure the new combination.
+2. Work through the P1 IQ2/Q2, Q8 and sparse-attention device paths, isolating
+   each new mechanism. Keep PP and TG decisions independent.
+3. Address KDA, original Q4_K, mHC, routing, pack/combine and remaining
+   projections; merge low-cost residual changes with their adjacent producer
+   or consumer only after confirming the relevant ordering/lifetimes.
+4. Attribute host/runtime gaps after device work; keep C1 kernel gains,
+   submission latency and concurrent reactive throughput distinct.
+5. Measure the composed candidate on the unchanged 2K/8K/16K/32K/64K/128K
+   curve. Keep the original `.157`/lie-bench/physical-ID/chunk2048/C1/TG128/
+   cache0/AR contract. Screen new variants at 16K rather than rerunning the
+   whole curve for every small edit. Use 2K for distinct path coverage.
+6. Evaluate original-model task quality after composition. Numerical deltas
+   and changed IDs are reported rather than used to discard performance
+   candidates automatically. Failed/incomplete requests retain their actual
+   exit and progress; they are not complete TG128 measurements.
+
+All small observed increments remain recorded, with overlap/drift marked.
+A change that helps only one phase is selected in that phase; timing movement
+in an unchanged phase is not attributed to it. Source and instruction counts
+support the mechanism, not a promised speedup. Original formats in this model
+include Q4_K for KDA Q/K; that row is not a proposed requantization.
+
+### First composed candidate binaries — local build complete
+
+The latest `KyojinCandidate.cmake` has been rebuilt as a common base for two
+priority comparisons. All three `gfx1151` HIP-linked Release binaries and
+their `--build-info` invocations exit 0 with GPU visibility masked; no model
+was opened. The CMake caches confirm only one switch changes within each
+comparison:
+
+| Comparison | Control SHA256 | Candidate SHA256 | Sole option change | Next measurement |
+| --- | --- | --- | --- | --- |
+| Composed profile, IQ2 scale reuse | `646d0a66d511b0fd0a97a43101f562d1ce5df6ad18fb6950d19b1d98e34633a3` | `222edf85f59c6dc04e1cdd91c27a52499c0621eb992a6a9a061ce3a31b3ede7b` | `IQ2_SCALE_REUSE=OFF→ON` | 16K prefill PP; decode reported independently |
+| Composed profile, PV double LDS | `222edf85f59c6dc04e1cdd91c27a52499c0621eb992a6a9a061ce3a31b3ede7b` | `45ca4fc0c3753f636d33414f856638857b9cd7444d98879275ea031a1cf159d9` | `PV_LDS_DOUBLE=OFF→ON` | 16K prefill PP; decode reported independently |
+
+Both comparisons contain the currently composed decode mHC fusion and paired
+DSA head route. The scale reuse screen on an older composition remains
+historical and is not carried over as a predicted increment. The current
+profile costs 4.463 seconds in sparse PV, making its already implemented LDS
+double-buffer candidate the next larger prefill investigation. These builds
+are not performance results; the next step needs fresh `.157` admission and
+the unchanged physical-ID/C1/chunk2048/TG128/cache0/AR contract. The full
+binary identity, profile cache, commands and exact comparison fields are in
+the [build-pair receipt](../config/glm53-kyojin-roadmap-build-pair-20261012.json).
+
+The two profiling requests exited zero. The frozen remote reviewer exited one
+on a CSV-selection bug; the corrected hash-verified offline replay passed.
+This roadmap preserves both facts and launches no GPU work. Historical
+reference/options/results below remain dated evidence, not the current cost
+basis.
+
 The first original-format AR paired-head DSA import now has a matched
 `.157` 16K result: 12.962178 versus 12.824930 decode tok/s (+1.070161%)
 with exact 128-token output IDs in all four BAAB arms. Prefill dispatch is

@@ -1,5 +1,9 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## Full GLM prefill/decode cost roadmap — 2026-10-12
+
+The [current roadmap](GLM53-KYOJIN-PORT-ROADMAP.md#complete-current-cost-roadmap--2026-10-12) assigns all 58 prefill and 31 decode kernel entries from the frozen 4d3f8943 profile to 25 intervention areas, and its timing crosswalk includes the older .155 trace, composed whole-model comparisons, phase-scoped candidate screens and Kyojin's reported curve. Current aggregate costs are 38.146024 s prefill and 9.898802 s decode, with no omitted or double-counted kernel; profiler gaps remain separate. Three local composed-profile HIP binaries now compile with GPU visibility masked: control, IQ2-scale-reuse ON and PV-LDS-double ON. No model was opened and no performance run has occurred. Their single-toggle identities and next 16K comparisons are recorded in the [build receipt](../config/glm53-kyojin-roadmap-build-pair-20261012.json). [Structured all-cost mapping](../config/glm53-all-cost-roadmap-20261012.json), [all kernel rows](figures/glm53-all-kernel-roadmap-20261012.csv).
+
 ## Decode mHC RMS/projection fusion candidate — 2026-10-12
 
 Added default-OFF `LIE_GLM53_HC_FUSED_DECODE` and enabled it in the named

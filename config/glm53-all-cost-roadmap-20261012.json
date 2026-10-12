@@ -1,0 +1,2000 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-all-cost-roadmap.v1",
+  "source_profile_run_id": "glm53-prefill-kernel-costs-core16k-157-20261012-r2",
+  "source_review_sha256": "a42b8db1bb468b8407caeba140a035d9d34662d7dca841e448aee8540d8c439a",
+  "binary_sha256": "4d3f894350d19593bd2186a89f7e15ba2d7249e4973f1200b276182f3774e45c",
+  "physical_ids_sha256": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+  "geometry": {
+    "MTP": "off",
+    "cache": "off",
+    "chunk_tokens": 2048,
+    "context": 16512,
+    "decode_tokens": 128,
+    "mode": "AR",
+    "physical_prompt_tokens": 16384,
+    "prefill_chunks": 8,
+    "users": 1,
+    "warmups": 0
+  },
+  "reference_build_options": {
+    "LIE_GLM53_BATCH_FLAT_HC2_ALIAS": "ON",
+    "LIE_GLM53_BATCH_PREFILL": "ON",
+    "LIE_GLM53_BENCH": "ON",
+    "LIE_GLM53_BF16_GROUP8": "OFF",
+    "LIE_GLM53_BF16_MATRIX": "ON",
+    "LIE_GLM53_DECODE_INDEX_WAVE": "ON",
+    "LIE_GLM53_DSA_DECODE_SPLIT": "OFF",
+    "LIE_GLM53_DSA_VERIFY_SPLIT": "ON",
+    "LIE_GLM53_GPU_SCOPES": "ON",
+    "LIE_GLM53_GREEDY_DECODE": "ON",
+    "LIE_GLM53_HC_APPLY_FUSED_PREFILL": "ON",
+    "LIE_GLM53_HC_FUSED_PREFILL": "ON",
+    "LIE_GLM53_HIP": "ON",
+    "LIE_GLM53_INDEX_CANDIDATE_DIAG": "OFF",
+    "LIE_GLM53_INDEX_KEYMAX_PARALLEL": "OFF",
+    "LIE_GLM53_INDEX_REFINE_DPP": "ON",
+    "LIE_GLM53_INDEX_ROW4": "OFF",
+    "LIE_GLM53_INDEX_SCORE_TILE512": "ON",
+    "LIE_GLM53_INDEX_WMMA": "ON",
+    "LIE_GLM53_INDEX_WMMA_BOUND": "ON",
+    "LIE_GLM53_INDEX_WMMA_DIRECT_TOPK": "ON",
+    "LIE_GLM53_INDEX_WMMA_M64N128": "ON",
+    "LIE_GLM53_IQ2_COMPACT_PREFETCH": "ON",
+    "LIE_GLM53_IQ2_PAIR80": "OFF",
+    "LIE_GLM53_IQ2_PAIR_ADAPTIVE": "OFF",
+    "LIE_GLM53_IQ2_PAIR_BM256": "ON",
+    "LIE_GLM53_IQ2_SCALE_REUSE": "OFF",
+    "LIE_GLM53_KDA_BLOCK_INVERSE": "ON",
+    "LIE_GLM53_KDA_FUSED_PREP": "ON",
+    "LIE_GLM53_KYOJIN_KDA": "ON",
+    "LIE_GLM53_KYOJIN_KDA_DECODE_GROUP": "OFF",
+    "LIE_GLM53_MTP": "ON",
+    "LIE_GLM53_PREFILL_CHUNK4096": "ON",
+    "LIE_GLM53_PV_HEAD64": "ON",
+    "LIE_GLM53_PV_LDS_DOUBLE": "OFF",
+    "LIE_GLM53_PV_PACKED_PROBS": "ON",
+    "LIE_GLM53_PV_SUM_IN_PV": "OFF",
+    "LIE_GLM53_Q2_DOWN_BM256": "OFF",
+    "LIE_GLM53_Q2_DOWN_PACKED_PIPELINE": "ON",
+    "LIE_GLM53_Q2_HALF_OUTPUT": "OFF",
+    "LIE_GLM53_Q8_DECODE_PIPELINE": "ON",
+    "LIE_GLM53_Q8_DENSE_I8_BK4": "ON",
+    "LIE_GLM53_Q8_PLACEMENT_FIXTURE": "OFF",
+    "LIE_GLM53_Q8_WIDE_F16": "OFF",
+    "LIE_GLM53_Q8_WIDE_I8_BK4": "OFF",
+    "LIE_GLM53_QWEN_MMQ": "ON",
+    "LIE_GLM53_QWEN_PROJECTIONS": "ON",
+    "LIE_GLM53_ROUTED_FAST_SWIGLU": "OFF",
+    "LIE_GLM53_ROUTED_SKIP_PADDED_ACT": "ON",
+    "LIE_GLM53_ROUTER_MATRIX": "ON"
+  },
+  "unprofiled_reference": {
+    "binary_sha256": "4d3f894350d19593bd2186a89f7e15ba2d7249e4973f1200b276182f3774e45c",
+    "decode_median_tps": 12.19461714924336,
+    "prefill_elapsed_aggregate_tps": 428.7567105932441,
+    "prefill_median_tps": 428.5993800809245,
+    "reference_is_unprofiled": true
+  },
+  "coverage": {
+    "prefill": {
+      "kernel_entries": 58,
+      "kernel_seconds": 38.1460238145,
+      "assigned_seconds": 38.1460238145,
+      "unassigned_seconds": 0,
+      "mean_gap_seconds": 0.205731119,
+      "mean_span_seconds": 38.351752651
+    },
+    "decode": {
+      "kernel_entries": 31,
+      "kernel_seconds": 9.8988020875,
+      "assigned_seconds": 9.8988020875,
+      "unassigned_seconds": 0,
+      "mean_gap_seconds": 0.855443949,
+      "mean_span_seconds": 10.7542460365
+    }
+  },
+  "cost_unit": "seconds per original 16K prompt and TG128 request; mean of two instrumented traces",
+  "costs_are_not_expected_savings": true,
+  "priorities": {
+    "P1": "First substantial implementation wave, or existing measured decode composition",
+    "P2": "Next implementation wave or low-effort composition beside P1",
+    "P3": "Residual/adjacent fusion work; reconsider when context or measured share changes"
+  },
+  "groups": [
+    {
+      "id": "iq2",
+      "area": "Routed IQ2 gate/up",
+      "priority": "P1",
+      "reference_status": "Paired BM256/BN64 and compact prefetch ON; scale reuse OFF in the frozen reference.",
+      "next_work": "Prefill: add a PF2 raw-weight register ring, then pipeline LDS activation fragments as a separate change. Reuse original IQ2 scales. Decode: adapt weight-load and activation reuse to the reached original-IQ2 vector shape, retaining its own arithmetic.",
+      "kernel_entries": [
+        {
+          "phase": "prefill",
+          "kernel_name": "void glm53_qwen_routed::RoutedF16GEMMKernel<(glm53_qwen_routed::WeightType)16, 256, 64, 2, true, false, false, false>(void const*, std::conditional<(((glm53_qwen_routed::WeightType)16)==((glm53_qwen_routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)"
+        },
+        {
+          "phase": "decode",
+          "kernel_name": "void glm53_qwen::mul_mat_vec_q_moe<(glm53_qwen::ggml_type)16, 1, false>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)"
+        }
+      ],
+      "prefill_seconds": 6.948810802,
+      "decode_seconds": 1.361881731
+    },
+    {
+      "id": "q2",
+      "area": "Routed Q2 down",
+      "priority": "P1",
+      "reference_status": "Scaled Q2 and packed activation/weight pipeline ON; BM256 and half output OFF.",
+      "next_work": "Prefill: adapt a measured prefetch schedule to original Q2_K, then compare per-shape row tiles. Decode: reduce repeated scale/activation reads in Q2DownRows. Treat half output as a separate representation experiment, not a prerequisite.",
+      "kernel_entries": [
+        {
+          "phase": "prefill",
+          "kernel_name": "void glm53_qwen_routed::RoutedF16GEMMKernel<(glm53_qwen_routed::WeightType)10, 128, 48, 2, false, false, true, false>(void const*, std::conditional<(((glm53_qwen_routed::WeightType)10)==((glm53_qwen_routed::WeightType)10))&&(!(true)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)"
+        },
+        {
+          "phase": "decode",
+          "kernel_name": "void glm53_qwen::Q2DownRowsKernel<(glm53_qwen::ggml_type)10, 4, false>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)"
+        }
+      ],
+      "prefill_seconds": 4.14314846,
+      "decode_seconds": 0.547853564
+    },
+    {
+      "id": "q8_i8",
+      "area": "Dense Q8 I8 WMMA",
+      "priority": "P1",
+      "reference_status": "Original-Q8 W8A8 and dense BK4 already active.",
+      "next_work": "Attribute the reached matrix shapes, reuse packed tiles and block scales across more useful output rows, and compare shape-specific stages. Adapt Kyojin scheduling and shape selection to Q8_0; do not repeat an unchanged generic BK4 toggle.",
+      "kernel_entries": [
+        {
+          "phase": "prefill",
+          "kernel_name": "void glm53_qwen_dense::W8A8BlockedWmmaGEMMKernel<128, 128, 4, 4, 2, false>(void const*, void const*, std::conditional<false, __half, float>::type*, unsigned long, unsigned long, unsigned long)"
+        },
+        {
+          "phase": "prefill",
+          "kernel_name": "void glm53_qwen_dense::W8A8BlockedWmmaGEMMKernel<128, 128, 2, 4, 2, false>(void const*, void const*, std::conditional<false, __half, float>::type*, unsigned long, unsigned long, unsigned long)"
+        },
+        {
+          "phase": "prefill",
+          "kernel_name": "void glm53_qwen_dense::W8A8BlockedWmmaGEMMKernel<64, 128, 4, 2, 4, false>(void const*, void const*, std::conditional<false, __half, float>::type*, unsigned long, unsigned long, unsigned long)"
+        }
+      ],
+      "prefill_seconds": 4.441771527,
+      "decode_seconds": 0.0
+    },
+    {
+      "id": "q8_f16",
+      "area": "Dense Q8 F16 WMMA",
+      "priority": "P2",
+      "reference_status": "Original-Q8 fused dequantization/F16 GEMM active.",
+      "next_work": "Reuse dequantized weight fragments across token tiles and choose F16 versus I8 only per reached shape. Include packing and any extra materialization in the comparison.",
+      "kernel_entries": [
+        {
+          "phase": "prefill",
+          "kernel_name": "void glm53_qwen_dense::DenseF16GEMMKernel<256, 128, 1, 4, 2, 1>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long)"
+        }
+      ],
+      "prefill_seconds": 0.921070622,
+      "decode_seconds": 0.0
+    },
+    {
+      "id": "q8_mmq",
+      "area": "Q8 MMQ",
+      "priority": "P2",
+      "reference_status": "Original-Q8 per-head MMQ active.",
+      "next_work": "Investigate batched head dispatch and reuse of an already prepared activation pack across compatible projections; preserve head strides and count setup traffic.",
+      "kernel_entries": [
+        {
+          "phase": "prefill",
+          "kernel_name": "void glm53_qwen_mmq::mul_mat_q<(glm53_qwen_mmq::ggml_type)8, 80, false, true, false>(char const*, int const*, int const*, int const*, float*, float*, HIP_vector_type<unsigned int, 3u>, int, int, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>, char const*, long, float const*, float const*, float*, __half*, float)"
+        }
+      ],
+      "prefill_seconds": 0.4266791195,
+      "decode_seconds": 0.0
+    },
+    {
+      "id": "q8_vec",
+      "area": "Q8 decode pipeline and remaining vectors",
+      "priority": "P1 decode; P3 prefill head",
+      "reference_status": "Q8 decode pipeline ON; other Q8 vector roles remain on MMVQ.",
+      "next_work": "Map 2048/4096/8192/16384 specializations and residual MMVQ to tensor roles. Reduce repeated block-scale/address work and activation delivery; extend only to reached compatible shapes. Multi-token weight reuse belongs to a later MTP experiment, not single-token AR.",
+      "kernel_entries": [
+        {
+          "phase": "prefill",
+          "kernel_name": "void glm53_qwen::mul_mat_vec_q_moe<(glm53_qwen::ggml_type)8, 1, false>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)"
+        },
+        {
+          "phase": "decode",
+          "kernel_name": "void glm53_qwen::q8_decode_pipeline<4096u>(glm53_qwen::block_q8_0 const*, glm53_qwen::block_q8_1 const*, float*, unsigned int)"
+        },
+        {
+          "phase": "decode",
+          "kernel_name": "void glm53_qwen::q8_decode_pipeline<8192u>(glm53_qwen::block_q8_0 const*, glm53_qwen::block_q8_1 const*, float*, unsigned int)"
+        },
+        {
+          "phase": "decode",
+          "kernel_name": "void glm53_qwen::mul_mat_vec_q_moe<(glm53_qwen::ggml_type)8, 1, false>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)"
+        },
+        {
+          "phase": "decode",
+          "kernel_name": "void glm53_qwen::q8_decode_pipeline<16384u>(glm53_qwen::block_q8_0 const*, glm53_qwen::block_q8_1 const*, float*, unsigned int)"
+        },
+        {
+          "phase": "decode",
+          "kernel_name": "void glm53_qwen::q8_decode_pipeline<2048u>(glm53_qwen::block_q8_0 const*, glm53_qwen::block_q8_1 const*, float*, unsigned int)"
+        }
+      ],
+      "prefill_seconds": 0.024044091,
+      "decode_seconds": 3.774339546
+    },
+    {
+      "id": "q4",
+      "area": "Original Q4_K projections",
+      "priority": "P2",
+      "reference_status": "Q4_K MMQ in prefill and Q4_K vectors in decode; original stored KDA Q/K tensors.",
+      "next_work": "Adapt original-format load scheduling, unpack/scale reuse and shape-specific tiling. Consider Q/K grouping only if it shares activation work without repeating the earlier unchanged grouping experiment.",
+      "kernel_entries": [
+        {
+          "phase": "prefill",
+          "kernel_name": "void glm53_qwen_mmq::mul_mat_q<(glm53_qwen_mmq::ggml_type)12, 80, false, false, false>(char const*, int const*, int const*, int const*, float*, float*, HIP_vector_type<unsigned int, 3u>, int, int, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>, char const*, long, float const*, float const*, float*, __half*, float)"
+        },
+        {
+          "phase": "decode",
+          "kernel_name": "void glm53_qwen::mul_mat_vec_q_moe<(glm53_qwen::ggml_type)12, 1, false>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)"
+        }
+      ],
+      "prefill_seconds": 2.7914906635,
+      "decode_seconds": 0.7861703995
+    },
+    {
+      "id": "pv",
+      "area": "Sparse DSA PV",
+      "priority": "P1",
+      "reference_status": "HEAD64 and packed probabilities ON; LDS double buffering OFF.",
+      "next_work": "Reduce repeated sparse-value reads and LDS transpose/stores across heads. Compare the existing unmeasured LDS-double path; separately evaluate tiled QK/PV fusion to reduce probability traffic.",
+      "kernel_entries": [
+        {
+          "phase": "prefill",
+          "kernel_name": "glm53_qwen_latent::latent_pv(__half const*, int const*, float const*, float const*, float*, unsigned int, unsigned int)"
+        }
+      ],
+      "prefill_seconds": 4.462760965,
+      "decode_seconds": 0.0
+    },
+    {
+      "id": "qk",
+      "area": "Sparse DSA QK",
+      "priority": "P1",
+      "reference_status": "WMMA score/statistics path active.",
+      "next_work": "Reuse selected key fragments across queries/heads and stage the next sparse-key tile. Evaluate a tiled fusion with PV only with its complete register/LDS footprint and total cost.",
+      "kernel_entries": [
+        {
+          "phase": "prefill",
+          "kernel_name": "glm53_qwen_latent::latent_qk_stats(__half const*, __half const*, int const*, float*, float*, unsigned int, unsigned int)"
+        }
+      ],
+      "prefill_seconds": 2.184211875,
+      "decode_seconds": 0.0
+    },
+    {
+      "id": "dsa_decode",
+      "area": "DSA decode attention",
+      "priority": "P1",
+      "reference_status": "Latent attention active; split-key OFF in the frozen profile.",
+      "next_work": "Compose the separately measured paired-head route on this reference. Compare split-key only as an isolated follow-up; account for merge and temporary-buffer costs and revisit at 128K.",
+      "kernel_entries": [
+        {
+          "phase": "decode",
+          "kernel_name": "latent_attention(float*, float const*, __half const*, int const*, unsigned int, unsigned int, unsigned int)"
+        }
+      ],
+      "prefill_seconds": 0.0,
+      "decode_seconds": 0.9678542205
+    },
+    {
+      "id": "kda",
+      "area": "KDA recurrence, preparation and finish",
+      "priority": "P2 prefill; P3 decode",
+      "reference_status": "Native Kyojin chunk KDA, fused preparation and block-inverse options ON; grouped decode projections OFF.",
+      "next_work": "Prefill: target finish, intra solve, fused H/O, preparation and state-transpose traffic in that order of measured cost. Evaluate removal of an intermediate pass without duplicating recurrence work. Keep decode experiments phase-specific.",
+      "kernel_entries": [
+        {
+          "phase": "prefill",
+          "kernel_name": "glm53_kda_chunk::finish(float*, unsigned short const*, float const*, float const*, unsigned int)"
+        },
+        {
+          "phase": "prefill",
+          "kernel_name": "glm53_kda_chunk::kda_intra_off_inverse_kernel(unsigned short const*, unsigned short const*, float const*, unsigned short const*, unsigned short*, float*, unsigned short*, float, int, int, int)"
+        },
+        {
+          "phase": "prefill",
+          "kernel_name": "glm53_kda_chunk::kda_fused_h_o(unsigned short const*, unsigned short const*, unsigned short const*, float const*, unsigned short const*, unsigned short const*, unsigned short const*, unsigned short*, float const*, float*, float, int, int, int, float*, int, float*, int)"
+        },
+        {
+          "phase": "prefill",
+          "kernel_name": "glm53_kda_chunk::prepare(unsigned short*, unsigned short*, unsigned short*, float*, unsigned short*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, unsigned int)"
+        },
+        {
+          "phase": "prefill",
+          "kernel_name": "glm53_kda_chunk::gate_prefix(float*, unsigned int, unsigned int)"
+        },
+        {
+          "phase": "prefill",
+          "kernel_name": "glm53_kda_chunk::transpose_state(float*, float const*, unsigned int)"
+        },
+        {
+          "phase": "prefill",
+          "kernel_name": "glm53_kda_chunk::save_history(float*, float const*, float const*, float const*, unsigned int, unsigned int)"
+        },
+        {
+          "phase": "decode",
+          "kernel_name": "glm53_rocm_kda_decode_kernel(float*, float*, float*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, unsigned int, unsigned int, float, float)"
+        }
+      ],
+      "prefill_seconds": 3.928675189,
+      "decode_seconds": 0.130310542
+    },
+    {
+      "id": "mhc",
+      "area": "mHC, residual streams and RMS",
+      "priority": "P2 prefill; P1 decode",
+      "reference_status": "Prefill mHC/apply fusion active. The later fused decode RMS/projection route is absent from the frozen reference.",
+      "next_work": "Compose the measured decode-only RMS/projection fusion first. For prefill inspect remaining expand/materialization and consumer-RMS boundaries; avoid another copy of the already active one-pass fusion. Retain shape-specific projection alternatives.",
+      "kernel_entries": [
+        {
+          "phase": "prefill",
+          "kernel_name": "hc_apply_fused_onepass(float*, float*, float const*, float const*, unsigned char const*, float const*, float const*, float const*)"
+        },
+        {
+          "phase": "prefill",
+          "kernel_name": "hc_fused_onepass(float*, float*, float const*, unsigned char const*, float const*, float const*, float const*)"
+        },
+        {
+          "phase": "prefill",
+          "kernel_name": "hc_expand_vec4(float*, float const*, float const*, float const*)"
+        },
+        {
+          "phase": "prefill",
+          "kernel_name": "rms_vector(float*, float const*, float const*, unsigned int, float)"
+        },
+        {
+          "phase": "prefill",
+          "kernel_name": "hc_repeat(float*, float const*, unsigned int)"
+        },
+        {
+          "phase": "prefill",
+          "kernel_name": "hc_collapse(float*, float const*, float const*, unsigned int, int)"
+        },
+        {
+          "phase": "decode",
+          "kernel_name": "hc_decode_bf16(float*, unsigned short const*, float const*)"
+        },
+        {
+          "phase": "decode",
+          "kernel_name": "rms_vector(float*, float const*, float const*, unsigned int, float)"
+        },
+        {
+          "phase": "decode",
+          "kernel_name": "hc_split(float*, float const*, float const*, float const*)"
+        },
+        {
+          "phase": "decode",
+          "kernel_name": "hc_expand(float*, float const*, float const*, float const*, unsigned int)"
+        },
+        {
+          "phase": "decode",
+          "kernel_name": "hc_collapse(float*, float const*, float const*, unsigned int, int)"
+        },
+        {
+          "phase": "decode",
+          "kernel_name": "hc_repeat(float*, float const*, unsigned int)"
+        }
+      ],
+      "prefill_seconds": 2.9377339485,
+      "decode_seconds": 0.820773866
+    },
+    {
+      "id": "packing",
+      "area": "Activation packing and narrowing",
+      "priority": "P2 prefill; P3 decode",
+      "reference_status": "Q8/MMQ packs, scaled-Q2 pack and F16 narrowing active.",
+      "next_work": "Share one pack among compatible consumers; merge a pack into its producer only when it avoids full-row reduction per output CTA. Keep each quantization/rounding contract explicit.",
+      "kernel_entries": [
+        {
+          "phase": "prefill",
+          "kernel_name": "glm53_qwen_dense::QuantizeQ8TiledVec4Kernel(float const*, void*, unsigned long, unsigned long)"
+        },
+        {
+          "phase": "prefill",
+          "kernel_name": "void glm53_qwen_mmq::quantize_mmq_q8_1<(glm53_qwen_mmq::mmq_q8_1_ds_layout)0>(float const*, int const*, void*, long, long, long, long, long, int, int)"
+        },
+        {
+          "phase": "prefill",
+          "kernel_name": "glm53_qwen_routed::PackQ2ScaledRowsKernel(float const*, __half*, float*, unsigned long)"
+        },
+        {
+          "phase": "prefill",
+          "kernel_name": "void glm53_qwen_mmq::quantize_mmq_q8_1<(glm53_qwen_mmq::mmq_q8_1_ds_layout)1>(float const*, int const*, void*, long, long, long, long, long, int, int)"
+        },
+        {
+          "phase": "prefill",
+          "kernel_name": "glm53_qwen_routed::narrow(float const*, __half*, unsigned long)"
+        },
+        {
+          "phase": "prefill",
+          "kernel_name": "glm53_qwen_dense::narrow(float const*, __half*, unsigned long)"
+        },
+        {
+          "phase": "prefill",
+          "kernel_name": "glm53_qwen::quantize_q8_1(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)"
+        },
+        {
+          "phase": "decode",
+          "kernel_name": "glm53_qwen::quantize_q8_1(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)"
+        }
+      ],
+      "prefill_seconds": 1.490463651,
+      "decode_seconds": 0.07791121
+    },
+    {
+      "id": "routing",
+      "area": "Top-8 routing and expert maps",
+      "priority": "P2",
+      "reference_status": "Route-top8, bounds/rank/scatter, compact maps and route checks active.",
+      "next_work": "Optimize the dominant top-8 selection via parallel subgroup reduction, retaining tie and weight rules. Small map kernels can fuse with adjacent passes; a compaction-only rewrite has a much smaller ceiling.",
+      "kernel_entries": [
+        {
+          "phase": "prefill",
+          "kernel_name": "route_top8(int*, float*, float const*, float const*)"
+        },
+        {
+          "phase": "prefill",
+          "kernel_name": "glm53_qwen_mmq::mm_ids_bounds_kernel(int*, int*, int, int)"
+        },
+        {
+          "phase": "prefill",
+          "kernel_name": "glm53_qwen_routed::compact_bounds(int const*, int*, int*, int*, unsigned int, unsigned int, unsigned int)"
+        },
+        {
+          "phase": "prefill",
+          "kernel_name": "glm53_qwen_mmq::mm_ids_rank_kernel(int const*, int*, int*, int, int, int, int)"
+        },
+        {
+          "phase": "prefill",
+          "kernel_name": "route_fault(unsigned int*, int const*, float const*)"
+        },
+        {
+          "phase": "prefill",
+          "kernel_name": "glm53_qwen_routed::compact_rows(int const*, int const*, int const*, int const*, int*, int*)"
+        },
+        {
+          "phase": "prefill",
+          "kernel_name": "glm53_qwen_mmq::mm_ids_scatter_kernel(int const*, int const*, int const*, int const*, int*, int*, int, int, int, int, int, int)"
+        },
+        {
+          "phase": "decode",
+          "kernel_name": "route_top8(int*, float*, float const*, float const*)"
+        },
+        {
+          "phase": "decode",
+          "kernel_name": "decode_safe_routes(int*, unsigned int*, int const*, float const*)"
+        }
+      ],
+      "prefill_seconds": 1.082162784,
+      "decode_seconds": 0.623730965
+    },
+    {
+      "id": "combine",
+      "area": "SwiGLU and expert combination",
+      "priority": "P2 prefill; P3 decode",
+      "reference_status": "Paired expert epilogue and separate shared activation/weighted combine active; fast SwiGLU OFF.",
+      "next_work": "Reduce intermediate writes around activation and expert combine. Preserve ordered weighted sums in the first variant; fast activation or half output are separately labelled numerical experiments.",
+      "kernel_entries": [
+        {
+          "phase": "prefill",
+          "kernel_name": "experts_combine(float*, float const*, float const*, float const*)"
+        },
+        {
+          "phase": "prefill",
+          "kernel_name": "swiglu_vector(float*, float const*, float const*, unsigned int, float)"
+        },
+        {
+          "phase": "decode",
+          "kernel_name": "swiglu_vector(float*, float const*, float const*, unsigned int, float)"
+        },
+        {
+          "phase": "decode",
+          "kernel_name": "experts_combine(float*, float const*, float const*, float const*)"
+        }
+      ],
+      "prefill_seconds": 0.6337617825,
+      "decode_seconds": 0.017317547
+    },
+    {
+      "id": "router",
+      "area": "F32 router matrix",
+      "priority": "P2",
+      "reference_status": "Batched compensated F32 router matrix already active.",
+      "next_work": "Specialize tiles for the reached router dimensions, reuse input/weights, and inspect whether score production can join top-8 without serializing the matrix work. Count with routing if fused.",
+      "kernel_entries": [
+        {
+          "phase": "prefill",
+          "kernel_name": "void glm53_router_matrix::project<32, 64, 1, 4>(float*, float const*, float const*, unsigned int, unsigned int, unsigned int)"
+        }
+      ],
+      "prefill_seconds": 0.625842389,
+      "decode_seconds": 0.0
+    },
+    {
+      "id": "bf16",
+      "area": "BF16 matrices and remaining BF16/F32 vectors",
+      "priority": "P2",
+      "reference_status": "Batched BF16 matrices active; remaining decode projections use matrix_vector.",
+      "next_work": "Attribute generic vector calls to roles before replacing them. Reuse activation fragments and use shape-specific K-slice parallelism; retain original BF16/F32 weights and account for reduction overhead.",
+      "kernel_entries": [
+        {
+          "phase": "prefill",
+          "kernel_name": "void glm53_bf16_matrix::project<64, 64, 2, 4>(float*, unsigned short const*, float const*, unsigned int, unsigned int, unsigned int)"
+        },
+        {
+          "phase": "prefill",
+          "kernel_name": "void glm53_bf16_matrix::project<32, 32, 1, 2>(float*, unsigned short const*, float const*, unsigned int, unsigned int, unsigned int)"
+        },
+        {
+          "phase": "decode",
+          "kernel_name": "matrix_vector(float*, unsigned char const*, float const*, unsigned int, unsigned int, unsigned int, unsigned long, int)"
+        }
+      ],
+      "prefill_seconds": 0.3439616035,
+      "decode_seconds": 0.6050822935
+    },
+    {
+      "id": "index",
+      "area": "DSA index scores",
+      "priority": "P3 at 16K; reassess P1 at 128K",
+      "reference_status": "WMMA64x128 prefill score path and current decode scorer active.",
+      "next_work": "Keep direct top-k already enabled. Reduce score materialization with tiled score/select or reuse query/key tiles; use long-context growth to decide when the change matters.",
+      "kernel_entries": [
+        {
+          "phase": "prefill",
+          "kernel_name": "index_scores_wmma64x128(float*, __half const*, __half const*, float const*, unsigned int, unsigned int, unsigned int)"
+        },
+        {
+          "phase": "decode",
+          "kernel_name": "index_scores_prefill(float*, __half const*, float const*, float const*, unsigned int, unsigned int)"
+        }
+      ],
+      "prefill_seconds": 0.2616092535,
+      "decode_seconds": 0.064058947
+    },
+    {
+      "id": "topk",
+      "area": "DSA partial top-k",
+      "priority": "P3 at 16K; P2 at long context",
+      "reference_status": "Parallel partial top-k already active.",
+      "next_work": "Fuse local selection with score production where it saves traffic, then include the merge cost. Preserve selected-key semantics; do not propose direct top-k again as a new import.",
+      "kernel_entries": [
+        {
+          "phase": "prefill",
+          "kernel_name": "void glm53_index::partial_topk<8192u, 256u, true, false>(int*, float*, unsigned int, unsigned int)"
+        },
+        {
+          "phase": "decode",
+          "kernel_name": "void glm53_index::partial_topk<8192u, 256u, true, false>(int*, float*, unsigned int, unsigned int)"
+        }
+      ],
+      "prefill_seconds": 0.045673673,
+      "decode_seconds": 0.0451168895
+    },
+    {
+      "id": "query_pack",
+      "area": "Sparse and index query packing",
+      "priority": "P3",
+      "reference_status": "Scaled half-query and index half-query packs active.",
+      "next_work": "Write the required packed query layout from its producer or share it across compatible heads; avoid a standalone campaign for these small kernels.",
+      "kernel_entries": [
+        {
+          "phase": "prefill",
+          "kernel_name": "glm53_qwen_latent::narrow_scaled_query(float const*, __half*, unsigned long)"
+        },
+        {
+          "phase": "prefill",
+          "kernel_name": "index_pack_query_halves(float const*, __half*, unsigned long)"
+        }
+      ],
+      "prefill_seconds": 0.158062047,
+      "decode_seconds": 0.0
+    },
+    {
+      "id": "dense_attn",
+      "area": "Initial dense attention",
+      "priority": "P3",
+      "reference_status": "Flash dense WMMA attention active.",
+      "next_work": "Retain as the dense prefix/small-context path. Reuse KV tiles if this shape becomes material at 2K; measure separately from sparse attention.",
+      "kernel_entries": [
+        {
+          "phase": "prefill",
+          "kernel_name": "void glm53_qwen_mha::FlashDenseAttentionKernel<32u, 16u, false, false>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)"
+        }
+      ],
+      "prefill_seconds": 0.1372023175,
+      "decode_seconds": 0.0
+    },
+    {
+      "id": "kv",
+      "area": "KV projection, narrowing and expansion",
+      "priority": "P3",
+      "reference_status": "MHA projection, KV narrowing and original-Q8 K/V expansion active.",
+      "next_work": "Remove duplicated projection/packing passes and reuse prepared KV within the existing cache/state contract. Do not credit prompt-prefix reuse in a cache-off benchmark.",
+      "kernel_entries": [
+        {
+          "phase": "prefill",
+          "kernel_name": "void glm53_qwen_mha::MhaProjectionKernel<256, 128, 1, 4, 2, 1>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long)"
+        },
+        {
+          "phase": "prefill",
+          "kernel_name": "glm53_qwen_mha::narrow_kv(float const*, __half*, unsigned long)"
+        },
+        {
+          "phase": "prefill",
+          "kernel_name": "glm53_qwen_mha::expand_v_q8(unsigned char const*, __half*)"
+        },
+        {
+          "phase": "prefill",
+          "kernel_name": "glm53_qwen_mha::expand_k_q8(unsigned char const*, __half*)"
+        }
+      ],
+      "prefill_seconds": 0.1455681035,
+      "decode_seconds": 0.0
+    },
+    {
+      "id": "argmax",
+      "area": "Greedy argmax",
+      "priority": "P3",
+      "reference_status": "GPU greedy selection active; later wave-reduction candidate available.",
+      "next_work": "Use the saved wave-local reduction candidate when composing small decode changes; retain tie handling and non-finite diagnostics. The measured kernel ceiling is small.",
+      "kernel_entries": [
+        {
+          "phase": "decode",
+          "kernel_name": "greedy_argmax_rows(float const*, int*, unsigned int)"
+        }
+      ],
+      "prefill_seconds": 0.0,
+      "decode_seconds": 0.0117220405
+    },
+    {
+      "id": "runtime",
+      "area": "GPU fills and copies",
+      "priority": "P3",
+      "reference_status": "Runtime fill/copy kernels; many small decode dispatches.",
+      "next_work": "Eliminate only initialization ranges proven overwritten before read and batch compatible clears/copies. Attribute kernel time separately from their CPU submission cost.",
+      "kernel_entries": [
+        {
+          "phase": "prefill",
+          "kernel_name": "__amd_rocclr_fillBufferAligned"
+        },
+        {
+          "phase": "prefill",
+          "kernel_name": "__amd_rocclr_copyBuffer"
+        },
+        {
+          "phase": "decode",
+          "kernel_name": "__amd_rocclr_fillBufferAligned"
+        },
+        {
+          "phase": "decode",
+          "kernel_name": "__amd_rocclr_copyBuffer"
+        }
+      ],
+      "prefill_seconds": 0.002048308,
+      "decode_seconds": 0.0579022535
+    },
+    {
+      "id": "state",
+      "area": "State stores, pooling, IDs and embeddings",
+      "priority": "P3",
+      "reference_status": "Latent stores, index pool, batch pool/tail, head IDs and embeddings active.",
+      "next_work": "Fuse adjacent tiny passes or precompute immutable IDs where lifetime permits. Preserve recurrent/cache update order; no independent expensive performance campaign for tiny arithmetic.",
+      "kernel_entries": [
+        {
+          "phase": "prefill",
+          "kernel_name": "latent_store(__half*, float const*, unsigned int)"
+        },
+        {
+          "phase": "prefill",
+          "kernel_name": "batch_pool(__half*, float const*, float const*, float const*, float const*, float const*, unsigned short const*, unsigned int)"
+        },
+        {
+          "phase": "prefill",
+          "kernel_name": "batch_embeddings(float*, unsigned char const*, int const*)"
+        },
+        {
+          "phase": "prefill",
+          "kernel_name": "batch_pool_tail(float*, float const*, float const*, unsigned int, unsigned int, float*)"
+        },
+        {
+          "phase": "decode",
+          "kernel_name": "index_pool(__half*, float*, float const*, float const*, float const*, float const*, unsigned short const*, unsigned int)"
+        },
+        {
+          "phase": "decode",
+          "kernel_name": "decode_head_ids(int*)"
+        },
+        {
+          "phase": "decode",
+          "kernel_name": "latent_store(__half*, float const*, unsigned int)"
+        },
+        {
+          "phase": "decode",
+          "kernel_name": "embedding_vector(float*, unsigned char const*, unsigned int, unsigned int)"
+        }
+      ],
+      "prefill_seconds": 0.0092706395,
+      "decode_seconds": 0.0067760725
+    }
+  ],
+  "per_kernel_costs": [
+    {
+      "phase": "prefill",
+      "kernel_name": "void glm53_qwen_routed::RoutedF16GEMMKernel<(glm53_qwen_routed::WeightType)16, 256, 64, 2, true, false, false, false>(void const*, std::conditional<(((glm53_qwen_routed::WeightType)16)==((glm53_qwen_routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+      "area_id": "iq2",
+      "area": "Routed IQ2 gate/up",
+      "priority": "P1",
+      "calls_per_trace": 336,
+      "trace_a_ms": 6931.404784,
+      "trace_b_ms": 6966.21682,
+      "mean_ms": 6948.810802,
+      "mean_seconds": 6.948810802,
+      "reference_status": "Paired BM256/BN64 and compact prefetch ON; scale reuse OFF in the frozen reference.",
+      "next_work": "Prefill: add a PF2 raw-weight register ring, then pipeline LDS activation fragments as a separate change. Reuse original IQ2 scales. Decode: adapt weight-load and activation reuse to the reached original-IQ2 vector shape, retaining its own arithmetic."
+    },
+    {
+      "phase": "prefill",
+      "kernel_name": "glm53_qwen_latent::latent_pv(__half const*, int const*, float const*, float const*, float*, unsigned int, unsigned int)",
+      "area_id": "pv",
+      "area": "Sparse DSA PV",
+      "priority": "P1",
+      "calls_per_trace": 2464,
+      "trace_a_ms": 4461.630508,
+      "trace_b_ms": 4463.891422,
+      "mean_ms": 4462.760965,
+      "mean_seconds": 4.462760965,
+      "reference_status": "HEAD64 and packed probabilities ON; LDS double buffering OFF.",
+      "next_work": "Reduce repeated sparse-value reads and LDS transpose/stores across heads. Compare the existing unmeasured LDS-double path; separately evaluate tiled QK/PV fusion to reduce probability traffic."
+    },
+    {
+      "phase": "prefill",
+      "kernel_name": "void glm53_qwen_routed::RoutedF16GEMMKernel<(glm53_qwen_routed::WeightType)10, 128, 48, 2, false, false, true, false>(void const*, std::conditional<(((glm53_qwen_routed::WeightType)10)==((glm53_qwen_routed::WeightType)10))&&(!(true)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+      "area_id": "q2",
+      "area": "Routed Q2 down",
+      "priority": "P1",
+      "calls_per_trace": 336,
+      "trace_a_ms": 4137.313508,
+      "trace_b_ms": 4148.983412,
+      "mean_ms": 4143.14846,
+      "mean_seconds": 4.14314846,
+      "reference_status": "Scaled Q2 and packed activation/weight pipeline ON; BM256 and half output OFF.",
+      "next_work": "Prefill: adapt a measured prefetch schedule to original Q2_K, then compare per-shape row tiles. Decode: reduce repeated scale/activation reads in Q2DownRows. Treat half output as a separate representation experiment, not a prerequisite."
+    },
+    {
+      "phase": "prefill",
+      "kernel_name": "void glm53_qwen_mmq::mul_mat_q<(glm53_qwen_mmq::ggml_type)12, 80, false, false, false>(char const*, int const*, int const*, int const*, float*, float*, HIP_vector_type<unsigned int, 3u>, int, int, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>, char const*, long, float const*, float const*, float*, __half*, float)",
+      "area_id": "q4",
+      "area": "Original Q4_K projections",
+      "priority": "P2",
+      "calls_per_trace": 544,
+      "trace_a_ms": 2788.885596,
+      "trace_b_ms": 2794.095731,
+      "mean_ms": 2791.4906635,
+      "mean_seconds": 2.7914906635,
+      "reference_status": "Q4_K MMQ in prefill and Q4_K vectors in decode; original stored KDA Q/K tensors.",
+      "next_work": "Adapt original-format load scheduling, unpack/scale reuse and shape-specific tiling. Consider Q/K grouping only if it shares activation work without repeating the earlier unchanged grouping experiment."
+    },
+    {
+      "phase": "prefill",
+      "kernel_name": "void glm53_qwen_dense::W8A8BlockedWmmaGEMMKernel<128, 128, 4, 4, 2, false>(void const*, void const*, std::conditional<false, __half, float>::type*, unsigned long, unsigned long, unsigned long)",
+      "area_id": "q8_i8",
+      "area": "Dense Q8 I8 WMMA",
+      "priority": "P1",
+      "calls_per_trace": 544,
+      "trace_a_ms": 2293.0811,
+      "trace_b_ms": 2299.976855,
+      "mean_ms": 2296.5289775,
+      "mean_seconds": 2.2965289775,
+      "reference_status": "Original-Q8 W8A8 and dense BK4 already active.",
+      "next_work": "Attribute the reached matrix shapes, reuse packed tiles and block scales across more useful output rows, and compare shape-specific stages. Adapt Kyojin scheduling and shape selection to Q8_0; do not repeat an unchanged generic BK4 toggle."
+    },
+    {
+      "phase": "prefill",
+      "kernel_name": "glm53_qwen_latent::latent_qk_stats(__half const*, __half const*, int const*, float*, float*, unsigned int, unsigned int)",
+      "area_id": "qk",
+      "area": "Sparse DSA QK",
+      "priority": "P1",
+      "calls_per_trace": 2464,
+      "trace_a_ms": 2182.411286,
+      "trace_b_ms": 2186.012464,
+      "mean_ms": 2184.211875,
+      "mean_seconds": 2.184211875,
+      "reference_status": "WMMA score/statistics path active.",
+      "next_work": "Reuse selected key fragments across queries/heads and stage the next sparse-key tile. Evaluate a tiled fusion with PV only with its complete register/LDS footprint and total cost."
+    },
+    {
+      "phase": "prefill",
+      "kernel_name": "void glm53_qwen_dense::W8A8BlockedWmmaGEMMKernel<128, 128, 2, 4, 2, false>(void const*, void const*, std::conditional<false, __half, float>::type*, unsigned long, unsigned long, unsigned long)",
+      "area_id": "q8_i8",
+      "area": "Dense Q8 I8 WMMA",
+      "priority": "P1",
+      "calls_per_trace": 920,
+      "trace_a_ms": 2035.598541,
+      "trace_b_ms": 2042.509009,
+      "mean_ms": 2039.053775,
+      "mean_seconds": 2.039053775,
+      "reference_status": "Original-Q8 W8A8 and dense BK4 already active.",
+      "next_work": "Attribute the reached matrix shapes, reuse packed tiles and block scales across more useful output rows, and compare shape-specific stages. Adapt Kyojin scheduling and shape selection to Q8_0; do not repeat an unchanged generic BK4 toggle."
+    },
+    {
+      "phase": "prefill",
+      "kernel_name": "hc_apply_fused_onepass(float*, float*, float const*, float const*, unsigned char const*, float const*, float const*, float const*)",
+      "area_id": "mhc",
+      "area": "mHC, residual streams and RMS",
+      "priority": "P2 prefill; P1 decode",
+      "calls_per_trace": 360,
+      "trace_a_ms": 1497.114765,
+      "trace_b_ms": 1500.582542,
+      "mean_ms": 1498.8486535,
+      "mean_seconds": 1.4988486535,
+      "reference_status": "Prefill mHC/apply fusion active. The later fused decode RMS/projection route is absent from the frozen reference.",
+      "next_work": "Compose the measured decode-only RMS/projection fusion first. For prefill inspect remaining expand/materialization and consumer-RMS boundaries; avoid another copy of the already active one-pass fusion. Retain shape-specific projection alternatives."
+    },
+    {
+      "phase": "prefill",
+      "kernel_name": "glm53_kda_chunk::finish(float*, unsigned short const*, float const*, float const*, unsigned int)",
+      "area_id": "kda",
+      "area": "KDA recurrence, preparation and finish",
+      "priority": "P2 prefill; P3 decode",
+      "calls_per_trace": 272,
+      "trace_a_ms": 1218.504672,
+      "trace_b_ms": 1174.577895,
+      "mean_ms": 1196.5412835,
+      "mean_seconds": 1.1965412835,
+      "reference_status": "Native Kyojin chunk KDA, fused preparation and block-inverse options ON; grouped decode projections OFF.",
+      "next_work": "Prefill: target finish, intra solve, fused H/O, preparation and state-transpose traffic in that order of measured cost. Evaluate removal of an intermediate pass without duplicating recurrence work. Keep decode experiments phase-specific."
+    },
+    {
+      "phase": "prefill",
+      "kernel_name": "route_top8(int*, float*, float const*, float const*)",
+      "area_id": "routing",
+      "area": "Top-8 routing and expert maps",
+      "priority": "P2",
+      "calls_per_trace": 336,
+      "trace_a_ms": 1058.997582,
+      "trace_b_ms": 1049.730106,
+      "mean_ms": 1054.363844,
+      "mean_seconds": 1.054363844,
+      "reference_status": "Route-top8, bounds/rank/scatter, compact maps and route checks active.",
+      "next_work": "Optimize the dominant top-8 selection via parallel subgroup reduction, retaining tie and weight rules. Small map kernels can fuse with adjacent passes; a compaction-only rewrite has a much smaller ceiling."
+    },
+    {
+      "phase": "prefill",
+      "kernel_name": "glm53_kda_chunk::kda_intra_off_inverse_kernel(unsigned short const*, unsigned short const*, float const*, unsigned short const*, unsigned short*, float*, unsigned short*, float, int, int, int)",
+      "area_id": "kda",
+      "area": "KDA recurrence, preparation and finish",
+      "priority": "P2 prefill; P3 decode",
+      "calls_per_trace": 272,
+      "trace_a_ms": 1022.641435,
+      "trace_b_ms": 1023.390981,
+      "mean_ms": 1023.016208,
+      "mean_seconds": 1.023016208,
+      "reference_status": "Native Kyojin chunk KDA, fused preparation and block-inverse options ON; grouped decode projections OFF.",
+      "next_work": "Prefill: target finish, intra solve, fused H/O, preparation and state-transpose traffic in that order of measured cost. Evaluate removal of an intermediate pass without duplicating recurrence work. Keep decode experiments phase-specific."
+    },
+    {
+      "phase": "prefill",
+      "kernel_name": "hc_fused_onepass(float*, float*, float const*, unsigned char const*, float const*, float const*, float const*)",
+      "area_id": "mhc",
+      "area": "mHC, residual streams and RMS",
+      "priority": "P2 prefill; P1 decode",
+      "calls_per_trace": 360,
+      "trace_a_ms": 956.007536,
+      "trace_b_ms": 954.794272,
+      "mean_ms": 955.400904,
+      "mean_seconds": 0.955400904,
+      "reference_status": "Prefill mHC/apply fusion active. The later fused decode RMS/projection route is absent from the frozen reference.",
+      "next_work": "Compose the measured decode-only RMS/projection fusion first. For prefill inspect remaining expand/materialization and consumer-RMS boundaries; avoid another copy of the already active one-pass fusion. Retain shape-specific projection alternatives."
+    },
+    {
+      "phase": "prefill",
+      "kernel_name": "void glm53_qwen_dense::DenseF16GEMMKernel<256, 128, 1, 4, 2, 1>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long)",
+      "area_id": "q8_f16",
+      "area": "Dense Q8 F16 WMMA",
+      "priority": "P2",
+      "calls_per_trace": 968,
+      "trace_a_ms": 918.105524,
+      "trace_b_ms": 924.03572,
+      "mean_ms": 921.070622,
+      "mean_seconds": 0.921070622,
+      "reference_status": "Original-Q8 fused dequantization/F16 GEMM active.",
+      "next_work": "Reuse dequantized weight fragments across token tiles and choose F16 versus I8 only per reached shape. Include packing and any extra materialization in the comparison."
+    },
+    {
+      "phase": "prefill",
+      "kernel_name": "glm53_kda_chunk::kda_fused_h_o(unsigned short const*, unsigned short const*, unsigned short const*, float const*, unsigned short const*, unsigned short const*, unsigned short const*, unsigned short*, float const*, float*, float, int, int, int, float*, int, float*, int)",
+      "area_id": "kda",
+      "area": "KDA recurrence, preparation and finish",
+      "priority": "P2 prefill; P3 decode",
+      "calls_per_trace": 272,
+      "trace_a_ms": 733.585233,
+      "trace_b_ms": 735.654886,
+      "mean_ms": 734.6200595,
+      "mean_seconds": 0.7346200595,
+      "reference_status": "Native Kyojin chunk KDA, fused preparation and block-inverse options ON; grouped decode projections OFF.",
+      "next_work": "Prefill: target finish, intra solve, fused H/O, preparation and state-transpose traffic in that order of measured cost. Evaluate removal of an intermediate pass without duplicating recurrence work. Keep decode experiments phase-specific."
+    },
+    {
+      "phase": "prefill",
+      "kernel_name": "glm53_kda_chunk::prepare(unsigned short*, unsigned short*, unsigned short*, float*, unsigned short*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, unsigned int)",
+      "area_id": "kda",
+      "area": "KDA recurrence, preparation and finish",
+      "priority": "P2 prefill; P3 decode",
+      "calls_per_trace": 272,
+      "trace_a_ms": 725.760366,
+      "trace_b_ms": 724.394346,
+      "mean_ms": 725.077356,
+      "mean_seconds": 0.725077356,
+      "reference_status": "Native Kyojin chunk KDA, fused preparation and block-inverse options ON; grouped decode projections OFF.",
+      "next_work": "Prefill: target finish, intra solve, fused H/O, preparation and state-transpose traffic in that order of measured cost. Evaluate removal of an intermediate pass without duplicating recurrence work. Keep decode experiments phase-specific."
+    },
+    {
+      "phase": "prefill",
+      "kernel_name": "void glm53_router_matrix::project<32, 64, 1, 4>(float*, float const*, float const*, unsigned int, unsigned int, unsigned int)",
+      "area_id": "router",
+      "area": "F32 router matrix",
+      "priority": "P2",
+      "calls_per_trace": 336,
+      "trace_a_ms": 625.115448,
+      "trace_b_ms": 626.56933,
+      "mean_ms": 625.842389,
+      "mean_seconds": 0.625842389,
+      "reference_status": "Batched compensated F32 router matrix already active.",
+      "next_work": "Specialize tiles for the reached router dimensions, reuse input/weights, and inspect whether score production can join top-8 without serializing the matrix work. Count with routing if fused."
+    },
+    {
+      "phase": "prefill",
+      "kernel_name": "glm53_qwen_dense::QuantizeQ8TiledVec4Kernel(float const*, void*, unsigned long, unsigned long)",
+      "area_id": "packing",
+      "area": "Activation packing and narrowing",
+      "priority": "P2 prefill; P3 decode",
+      "calls_per_trace": 2008,
+      "trace_a_ms": 551.838807,
+      "trace_b_ms": 550.954288,
+      "mean_ms": 551.3965475,
+      "mean_seconds": 0.5513965475,
+      "reference_status": "Q8/MMQ packs, scaled-Q2 pack and F16 narrowing active.",
+      "next_work": "Share one pack among compatible consumers; merge a pack into its producer only when it avoids full-row reduction per output CTA. Keep each quantization/rounding contract explicit."
+    },
+    {
+      "phase": "prefill",
+      "kernel_name": "experts_combine(float*, float const*, float const*, float const*)",
+      "area_id": "combine",
+      "area": "SwiGLU and expert combination",
+      "priority": "P2 prefill; P3 decode",
+      "calls_per_trace": 336,
+      "trace_a_ms": 519.137624,
+      "trace_b_ms": 519.331101,
+      "mean_ms": 519.2343625,
+      "mean_seconds": 0.5192343625,
+      "reference_status": "Paired expert epilogue and separate shared activation/weighted combine active; fast SwiGLU OFF.",
+      "next_work": "Reduce intermediate writes around activation and expert combine. Preserve ordered weighted sums in the first variant; fast activation or half output are separately labelled numerical experiments."
+    },
+    {
+      "phase": "prefill",
+      "kernel_name": "hc_expand_vec4(float*, float const*, float const*, float const*)",
+      "area_id": "mhc",
+      "area": "mHC, residual streams and RMS",
+      "priority": "P2 prefill; P1 decode",
+      "calls_per_trace": 360,
+      "trace_a_ms": 469.423471,
+      "trace_b_ms": 469.587315,
+      "mean_ms": 469.505393,
+      "mean_seconds": 0.469505393,
+      "reference_status": "Prefill mHC/apply fusion active. The later fused decode RMS/projection route is absent from the frozen reference.",
+      "next_work": "Compose the measured decode-only RMS/projection fusion first. For prefill inspect remaining expand/materialization and consumer-RMS boundaries; avoid another copy of the already active one-pass fusion. Retain shape-specific projection alternatives."
+    },
+    {
+      "phase": "prefill",
+      "kernel_name": "void glm53_qwen_mmq::quantize_mmq_q8_1<(glm53_qwen_mmq::mmq_q8_1_ds_layout)0>(float const*, int const*, void*, long, long, long, long, long, int, int)",
+      "area_id": "packing",
+      "area": "Activation packing and narrowing",
+      "priority": "P2 prefill; P3 decode",
+      "calls_per_trace": 154,
+      "trace_a_ms": 438.430537,
+      "trace_b_ms": 440.392274,
+      "mean_ms": 439.4114055,
+      "mean_seconds": 0.4394114055,
+      "reference_status": "Q8/MMQ packs, scaled-Q2 pack and F16 narrowing active.",
+      "next_work": "Share one pack among compatible consumers; merge a pack into its producer only when it avoids full-row reduction per output CTA. Keep each quantization/rounding contract explicit."
+    },
+    {
+      "phase": "prefill",
+      "kernel_name": "void glm53_qwen_mmq::mul_mat_q<(glm53_qwen_mmq::ggml_type)8, 80, false, true, false>(char const*, int const*, int const*, int const*, float*, float*, HIP_vector_type<unsigned int, 3u>, int, int, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>, char const*, long, float const*, float const*, float*, __half*, float)",
+      "area_id": "q8_mmq",
+      "area": "Q8 MMQ",
+      "priority": "P2",
+      "calls_per_trace": 154,
+      "trace_a_ms": 427.474477,
+      "trace_b_ms": 425.883762,
+      "mean_ms": 426.6791195,
+      "mean_seconds": 0.4266791195,
+      "reference_status": "Original-Q8 per-head MMQ active.",
+      "next_work": "Investigate batched head dispatch and reuse of an already prepared activation pack across compatible projections; preserve head strides and count setup traffic."
+    },
+    {
+      "phase": "prefill",
+      "kernel_name": "glm53_qwen_routed::PackQ2ScaledRowsKernel(float const*, __half*, float*, unsigned long)",
+      "area_id": "packing",
+      "area": "Activation packing and narrowing",
+      "priority": "P2 prefill; P3 decode",
+      "calls_per_trace": 336,
+      "trace_a_ms": 320.9494,
+      "trace_b_ms": 323.309053,
+      "mean_ms": 322.1292265,
+      "mean_seconds": 0.3221292265,
+      "reference_status": "Q8/MMQ packs, scaled-Q2 pack and F16 narrowing active.",
+      "next_work": "Share one pack among compatible consumers; merge a pack into its producer only when it avoids full-row reduction per output CTA. Keep each quantization/rounding contract explicit."
+    },
+    {
+      "phase": "prefill",
+      "kernel_name": "void glm53_bf16_matrix::project<64, 64, 2, 4>(float*, unsigned short const*, float const*, unsigned int, unsigned int, unsigned int)",
+      "area_id": "bf16",
+      "area": "BF16 matrices and remaining BF16/F32 vectors",
+      "priority": "P2",
+      "calls_per_trace": 253,
+      "trace_a_ms": 304.22116,
+      "trace_b_ms": 304.226007,
+      "mean_ms": 304.2235835,
+      "mean_seconds": 0.3042235835,
+      "reference_status": "Batched BF16 matrices active; remaining decode projections use matrix_vector.",
+      "next_work": "Attribute generic vector calls to roles before replacing them. Reuse activation fragments and use shape-specific K-slice parallelism; retain original BF16/F32 weights and account for reduction overhead."
+    },
+    {
+      "phase": "prefill",
+      "kernel_name": "index_scores_wmma64x128(float*, __half const*, __half const*, float const*, unsigned int, unsigned int, unsigned int)",
+      "area_id": "index",
+      "area": "DSA index scores",
+      "priority": "P3 at 16K; reassess P1 at 128K",
+      "calls_per_trace": 77,
+      "trace_a_ms": 260.392987,
+      "trace_b_ms": 262.82552,
+      "mean_ms": 261.6092535,
+      "mean_seconds": 0.2616092535,
+      "reference_status": "WMMA64x128 prefill score path and current decode scorer active.",
+      "next_work": "Keep direct top-k already enabled. Reduce score materialization with tiled score/select or reuse query/key tiles; use long-context growth to decide when the change matters."
+    },
+    {
+      "phase": "prefill",
+      "kernel_name": "glm53_kda_chunk::gate_prefix(float*, unsigned int, unsigned int)",
+      "area_id": "kda",
+      "area": "KDA recurrence, preparation and finish",
+      "priority": "P2 prefill; P3 decode",
+      "calls_per_trace": 272,
+      "trace_a_ms": 150.148513,
+      "trace_b_ms": 149.824104,
+      "mean_ms": 149.9863085,
+      "mean_seconds": 0.1499863085,
+      "reference_status": "Native Kyojin chunk KDA, fused preparation and block-inverse options ON; grouped decode projections OFF.",
+      "next_work": "Prefill: target finish, intra solve, fused H/O, preparation and state-transpose traffic in that order of measured cost. Evaluate removal of an intermediate pass without duplicating recurrence work. Keep decode experiments phase-specific."
+    },
+    {
+      "phase": "prefill",
+      "kernel_name": "void glm53_qwen_mha::FlashDenseAttentionKernel<32u, 16u, false, false>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)",
+      "area_id": "dense_attn",
+      "area": "Initial dense attention",
+      "priority": "P3",
+      "calls_per_trace": 11,
+      "trace_a_ms": 136.656288,
+      "trace_b_ms": 137.748347,
+      "mean_ms": 137.2023175,
+      "mean_seconds": 0.1372023175,
+      "reference_status": "Flash dense WMMA attention active.",
+      "next_work": "Retain as the dense prefix/small-context path. Reuse KV tiles if this shape becomes material at 2K; measure separately from sparse attention."
+    },
+    {
+      "phase": "prefill",
+      "kernel_name": "glm53_qwen_latent::narrow_scaled_query(float const*, __half*, unsigned long)",
+      "area_id": "query_pack",
+      "area": "Sparse and index query packing",
+      "priority": "P3",
+      "calls_per_trace": 2464,
+      "trace_a_ms": 132.162573,
+      "trace_b_ms": 132.14893,
+      "mean_ms": 132.1557515,
+      "mean_seconds": 0.1321557515,
+      "reference_status": "Scaled half-query and index half-query packs active.",
+      "next_work": "Write the required packed query layout from its producer or share it across compatible heads; avoid a standalone campaign for these small kernels."
+    },
+    {
+      "phase": "prefill",
+      "kernel_name": "void glm53_qwen_mha::MhaProjectionKernel<256, 128, 1, 4, 2, 1>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long)",
+      "area_id": "kv",
+      "area": "KV projection, narrowing and expansion",
+      "priority": "P3",
+      "calls_per_trace": 22,
+      "trace_a_ms": 119.749677,
+      "trace_b_ms": 119.578636,
+      "mean_ms": 119.6641565,
+      "mean_seconds": 0.1196641565,
+      "reference_status": "MHA projection, KV narrowing and original-Q8 K/V expansion active.",
+      "next_work": "Remove duplicated projection/packing passes and reuse prepared KV within the existing cache/state contract. Do not credit prompt-prefix reuse in a cache-off benchmark."
+    },
+    {
+      "phase": "prefill",
+      "kernel_name": "swiglu_vector(float*, float const*, float const*, unsigned int, float)",
+      "area_id": "combine",
+      "area": "SwiGLU and expert combination",
+      "priority": "P2 prefill; P3 decode",
+      "calls_per_trace": 360,
+      "trace_a_ms": 114.728514,
+      "trace_b_ms": 114.326326,
+      "mean_ms": 114.52742,
+      "mean_seconds": 0.11452742,
+      "reference_status": "Paired expert epilogue and separate shared activation/weighted combine active; fast SwiGLU OFF.",
+      "next_work": "Reduce intermediate writes around activation and expert combine. Preserve ordered weighted sums in the first variant; fast activation or half output are separately labelled numerical experiments."
+    },
+    {
+      "phase": "prefill",
+      "kernel_name": "void glm53_qwen_dense::W8A8BlockedWmmaGEMMKernel<64, 128, 4, 2, 4, false>(void const*, void const*, std::conditional<false, __half, float>::type*, unsigned long, unsigned long, unsigned long)",
+      "area_id": "q8_i8",
+      "area": "Dense Q8 I8 WMMA",
+      "priority": "P1",
+      "calls_per_trace": 904,
+      "trace_a_ms": 106.032999,
+      "trace_b_ms": 106.34455,
+      "mean_ms": 106.1887745,
+      "mean_seconds": 0.1061887745,
+      "reference_status": "Original-Q8 W8A8 and dense BK4 already active.",
+      "next_work": "Attribute the reached matrix shapes, reuse packed tiles and block scales across more useful output rows, and compare shape-specific stages. Adapt Kyojin scheduling and shape selection to Q8_0; do not repeat an unchanged generic BK4 toggle."
+    },
+    {
+      "phase": "prefill",
+      "kernel_name": "glm53_kda_chunk::transpose_state(float*, float const*, unsigned int)",
+      "area_id": "kda",
+      "area": "KDA recurrence, preparation and finish",
+      "priority": "P2 prefill; P3 decode",
+      "calls_per_trace": 544,
+      "trace_a_ms": 96.753598,
+      "trace_b_ms": 98.690876,
+      "mean_ms": 97.722237,
+      "mean_seconds": 0.097722237,
+      "reference_status": "Native Kyojin chunk KDA, fused preparation and block-inverse options ON; grouped decode projections OFF.",
+      "next_work": "Prefill: target finish, intra solve, fused H/O, preparation and state-transpose traffic in that order of measured cost. Evaluate removal of an intermediate pass without duplicating recurrence work. Keep decode experiments phase-specific."
+    },
+    {
+      "phase": "prefill",
+      "kernel_name": "void glm53_qwen_mmq::quantize_mmq_q8_1<(glm53_qwen_mmq::mmq_q8_1_ds_layout)1>(float const*, int const*, void*, long, long, long, long, long, int, int)",
+      "area_id": "packing",
+      "area": "Activation packing and narrowing",
+      "priority": "P2 prefill; P3 decode",
+      "calls_per_trace": 272,
+      "trace_a_ms": 82.263439,
+      "trace_b_ms": 81.942465,
+      "mean_ms": 82.102952,
+      "mean_seconds": 0.082102952,
+      "reference_status": "Q8/MMQ packs, scaled-Q2 pack and F16 narrowing active.",
+      "next_work": "Share one pack among compatible consumers; merge a pack into its producer only when it avoids full-row reduction per output CTA. Keep each quantization/rounding contract explicit."
+    },
+    {
+      "phase": "prefill",
+      "kernel_name": "glm53_qwen_routed::narrow(float const*, __half*, unsigned long)",
+      "area_id": "packing",
+      "area": "Activation packing and narrowing",
+      "priority": "P2 prefill; P3 decode",
+      "calls_per_trace": 336,
+      "trace_a_ms": 61.087288,
+      "trace_b_ms": 61.133564,
+      "mean_ms": 61.110426,
+      "mean_seconds": 0.061110426,
+      "reference_status": "Q8/MMQ packs, scaled-Q2 pack and F16 narrowing active.",
+      "next_work": "Share one pack among compatible consumers; merge a pack into its producer only when it avoids full-row reduction per output CTA. Keep each quantization/rounding contract explicit."
+    },
+    {
+      "phase": "prefill",
+      "kernel_name": "void glm53_index::partial_topk<8192u, 256u, true, false>(int*, float*, unsigned int, unsigned int)",
+      "area_id": "topk",
+      "area": "DSA partial top-k",
+      "priority": "P3 at 16K; P2 at long context",
+      "calls_per_trace": 77,
+      "trace_a_ms": 45.689123,
+      "trace_b_ms": 45.658223,
+      "mean_ms": 45.673673,
+      "mean_seconds": 0.045673673,
+      "reference_status": "Parallel partial top-k already active.",
+      "next_work": "Fuse local selection with score production where it saves traffic, then include the merge cost. Preserve selected-key semantics; do not propose direct top-k again as a new import."
+    },
+    {
+      "phase": "prefill",
+      "kernel_name": "void glm53_bf16_matrix::project<32, 32, 1, 2>(float*, unsigned short const*, float const*, unsigned int, unsigned int, unsigned int)",
+      "area_id": "bf16",
+      "area": "BF16 matrices and remaining BF16/F32 vectors",
+      "priority": "P2",
+      "calls_per_trace": 77,
+      "trace_a_ms": 39.154075,
+      "trace_b_ms": 40.321965,
+      "mean_ms": 39.73802,
+      "mean_seconds": 0.03973802,
+      "reference_status": "Batched BF16 matrices active; remaining decode projections use matrix_vector.",
+      "next_work": "Attribute generic vector calls to roles before replacing them. Reuse activation fragments and use shape-specific K-slice parallelism; retain original BF16/F32 weights and account for reduction overhead."
+    },
+    {
+      "phase": "prefill",
+      "kernel_name": "glm53_qwen_dense::narrow(float const*, __half*, unsigned long)",
+      "area_id": "packing",
+      "area": "Activation packing and narrowing",
+      "priority": "P2 prefill; P3 decode",
+      "calls_per_trace": 968,
+      "trace_a_ms": 35.227778,
+      "trace_b_ms": 33.373251,
+      "mean_ms": 34.3005145,
+      "mean_seconds": 0.0343005145,
+      "reference_status": "Q8/MMQ packs, scaled-Q2 pack and F16 narrowing active.",
+      "next_work": "Share one pack among compatible consumers; merge a pack into its producer only when it avoids full-row reduction per output CTA. Keep each quantization/rounding contract explicit."
+    },
+    {
+      "phase": "prefill",
+      "kernel_name": "index_pack_query_halves(float const*, __half*, unsigned long)",
+      "area_id": "query_pack",
+      "area": "Sparse and index query packing",
+      "priority": "P3",
+      "calls_per_trace": 77,
+      "trace_a_ms": 26.032232,
+      "trace_b_ms": 25.780359,
+      "mean_ms": 25.9062955,
+      "mean_seconds": 0.0259062955,
+      "reference_status": "Scaled half-query and index half-query packs active.",
+      "next_work": "Write the required packed query layout from its producer or share it across compatible heads; avoid a standalone campaign for these small kernels."
+    },
+    {
+      "phase": "prefill",
+      "kernel_name": "void glm53_qwen::mul_mat_vec_q_moe<(glm53_qwen::ggml_type)8, 1, false>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)",
+      "area_id": "q8_vec",
+      "area": "Q8 decode pipeline and remaining vectors",
+      "priority": "P1 decode; P3 prefill head",
+      "calls_per_trace": 8,
+      "trace_a_ms": 24.047275,
+      "trace_b_ms": 24.040907,
+      "mean_ms": 24.044091,
+      "mean_seconds": 0.024044091,
+      "reference_status": "Q8 decode pipeline ON; other Q8 vector roles remain on MMVQ.",
+      "next_work": "Map 2048/4096/8192/16384 specializations and residual MMVQ to tensor roles. Reduce repeated block-scale/address work and activation delivery; extend only to reached compatible shapes. Multi-token weight reuse belongs to a later MTP experiment, not single-token AR."
+    },
+    {
+      "phase": "prefill",
+      "kernel_name": "glm53_qwen_mha::narrow_kv(float const*, __half*, unsigned long)",
+      "area_id": "kv",
+      "area": "KV projection, narrowing and expansion",
+      "priority": "P3",
+      "calls_per_trace": 22,
+      "trace_a_ms": 20.873083,
+      "trace_b_ms": 20.883954,
+      "mean_ms": 20.8785185,
+      "mean_seconds": 0.0208785185,
+      "reference_status": "MHA projection, KV narrowing and original-Q8 K/V expansion active.",
+      "next_work": "Remove duplicated projection/packing passes and reuse prepared KV within the existing cache/state contract. Do not credit prompt-prefix reuse in a cache-off benchmark."
+    },
+    {
+      "phase": "prefill",
+      "kernel_name": "glm53_qwen_mmq::mm_ids_bounds_kernel(int*, int*, int, int)",
+      "area_id": "routing",
+      "area": "Top-8 routing and expert maps",
+      "priority": "P2",
+      "calls_per_trace": 336,
+      "trace_a_ms": 12.342124,
+      "trace_b_ms": 12.438956,
+      "mean_ms": 12.39054,
+      "mean_seconds": 0.01239054,
+      "reference_status": "Route-top8, bounds/rank/scatter, compact maps and route checks active.",
+      "next_work": "Optimize the dominant top-8 selection via parallel subgroup reduction, retaining tie and weight rules. Small map kernels can fuse with adjacent passes; a compaction-only rewrite has a much smaller ceiling."
+    },
+    {
+      "phase": "prefill",
+      "kernel_name": "glm53_qwen_routed::compact_bounds(int const*, int*, int*, int*, unsigned int, unsigned int, unsigned int)",
+      "area_id": "routing",
+      "area": "Top-8 routing and expert maps",
+      "priority": "P2",
+      "calls_per_trace": 336,
+      "trace_a_ms": 10.837826,
+      "trace_b_ms": 10.858536,
+      "mean_ms": 10.848181,
+      "mean_seconds": 0.010848181,
+      "reference_status": "Route-top8, bounds/rank/scatter, compact maps and route checks active.",
+      "next_work": "Optimize the dominant top-8 selection via parallel subgroup reduction, retaining tie and weight rules. Small map kernels can fuse with adjacent passes; a compaction-only rewrite has a much smaller ceiling."
+    },
+    {
+      "phase": "prefill",
+      "kernel_name": "rms_vector(float*, float const*, float const*, unsigned int, float)",
+      "area_id": "mhc",
+      "area": "mHC, residual streams and RMS",
+      "priority": "P2 prefill; P1 decode",
+      "calls_per_trace": 184,
+      "trace_a_ms": 7.774202,
+      "trace_b_ms": 7.688518,
+      "mean_ms": 7.73136,
+      "mean_seconds": 0.00773136,
+      "reference_status": "Prefill mHC/apply fusion active. The later fused decode RMS/projection route is absent from the frozen reference.",
+      "next_work": "Compose the measured decode-only RMS/projection fusion first. For prefill inspect remaining expand/materialization and consumer-RMS boundaries; avoid another copy of the already active one-pass fusion. Retain shape-specific projection alternatives."
+    },
+    {
+      "phase": "prefill",
+      "kernel_name": "hc_repeat(float*, float const*, unsigned int)",
+      "area_id": "mhc",
+      "area": "mHC, residual streams and RMS",
+      "priority": "P2 prefill; P1 decode",
+      "calls_per_trace": 8,
+      "trace_a_ms": 6.119145,
+      "trace_b_ms": 6.352893,
+      "mean_ms": 6.236019,
+      "mean_seconds": 0.006236019,
+      "reference_status": "Prefill mHC/apply fusion active. The later fused decode RMS/projection route is absent from the frozen reference.",
+      "next_work": "Compose the measured decode-only RMS/projection fusion first. For prefill inspect remaining expand/materialization and consumer-RMS boundaries; avoid another copy of the already active one-pass fusion. Retain shape-specific projection alternatives."
+    },
+    {
+      "phase": "prefill",
+      "kernel_name": "latent_store(__half*, float const*, unsigned int)",
+      "area_id": "state",
+      "area": "State stores, pooling, IDs and embeddings",
+      "priority": "P3",
+      "calls_per_trace": 88,
+      "trace_a_ms": 4.672276,
+      "trace_b_ms": 4.587951,
+      "mean_ms": 4.6301135,
+      "mean_seconds": 0.0046301135,
+      "reference_status": "Latent stores, index pool, batch pool/tail, head IDs and embeddings active.",
+      "next_work": "Fuse adjacent tiny passes or precompute immutable IDs where lifetime permits. Preserve recurrent/cache update order; no independent expensive performance campaign for tiny arithmetic."
+    },
+    {
+      "phase": "prefill",
+      "kernel_name": "glm53_qwen_mha::expand_v_q8(unsigned char const*, __half*)",
+      "area_id": "kv",
+      "area": "KV projection, narrowing and expansion",
+      "priority": "P3",
+      "calls_per_trace": 11,
+      "trace_a_ms": 3.813602,
+      "trace_b_ms": 3.785557,
+      "mean_ms": 3.7995795,
+      "mean_seconds": 0.0037995795,
+      "reference_status": "MHA projection, KV narrowing and original-Q8 K/V expansion active.",
+      "next_work": "Remove duplicated projection/packing passes and reuse prepared KV within the existing cache/state contract. Do not credit prompt-prefix reuse in a cache-off benchmark."
+    },
+    {
+      "phase": "prefill",
+      "kernel_name": "batch_pool(__half*, float const*, float const*, float const*, float const*, float const*, unsigned short const*, unsigned int)",
+      "area_id": "state",
+      "area": "State stores, pooling, IDs and embeddings",
+      "priority": "P3",
+      "calls_per_trace": 88,
+      "trace_a_ms": 3.402176,
+      "trace_b_ms": 3.366422,
+      "mean_ms": 3.384299,
+      "mean_seconds": 0.003384299,
+      "reference_status": "Latent stores, index pool, batch pool/tail, head IDs and embeddings active.",
+      "next_work": "Fuse adjacent tiny passes or precompute immutable IDs where lifetime permits. Preserve recurrent/cache update order; no independent expensive performance campaign for tiny arithmetic."
+    },
+    {
+      "phase": "prefill",
+      "kernel_name": "__amd_rocclr_fillBufferAligned",
+      "area_id": "runtime",
+      "area": "GPU fills and copies",
+      "priority": "P3",
+      "calls_per_trace": 1442,
+      "trace_a_ms": 1.971002,
+      "trace_b_ms": 2.033617,
+      "mean_ms": 2.0023095,
+      "mean_seconds": 0.0020023095,
+      "reference_status": "Runtime fill/copy kernels; many small decode dispatches.",
+      "next_work": "Eliminate only initialization ranges proven overwritten before read and batch compatible clears/copies. Attribute kernel time separately from their CPU submission cost."
+    },
+    {
+      "phase": "prefill",
+      "kernel_name": "glm53_kda_chunk::save_history(float*, float const*, float const*, float const*, unsigned int, unsigned int)",
+      "area_id": "kda",
+      "area": "KDA recurrence, preparation and finish",
+      "priority": "P2 prefill; P3 decode",
+      "calls_per_trace": 272,
+      "trace_a_ms": 1.699782,
+      "trace_b_ms": 1.723691,
+      "mean_ms": 1.7117365,
+      "mean_seconds": 0.0017117365,
+      "reference_status": "Native Kyojin chunk KDA, fused preparation and block-inverse options ON; grouped decode projections OFF.",
+      "next_work": "Prefill: target finish, intra solve, fused H/O, preparation and state-transpose traffic in that order of measured cost. Evaluate removal of an intermediate pass without duplicating recurrence work. Keep decode experiments phase-specific."
+    },
+    {
+      "phase": "prefill",
+      "kernel_name": "glm53_qwen_mmq::mm_ids_rank_kernel(int const*, int*, int*, int, int, int, int)",
+      "area_id": "routing",
+      "area": "Top-8 routing and expert maps",
+      "priority": "P2",
+      "calls_per_trace": 336,
+      "trace_a_ms": 1.431978,
+      "trace_b_ms": 1.442502,
+      "mean_ms": 1.43724,
+      "mean_seconds": 0.00143724,
+      "reference_status": "Route-top8, bounds/rank/scatter, compact maps and route checks active.",
+      "next_work": "Optimize the dominant top-8 selection via parallel subgroup reduction, retaining tie and weight rules. Small map kernels can fuse with adjacent passes; a compaction-only rewrite has a much smaller ceiling."
+    },
+    {
+      "phase": "prefill",
+      "kernel_name": "route_fault(unsigned int*, int const*, float const*)",
+      "area_id": "routing",
+      "area": "Top-8 routing and expert maps",
+      "priority": "P2",
+      "calls_per_trace": 336,
+      "trace_a_ms": 1.231546,
+      "trace_b_ms": 1.238436,
+      "mean_ms": 1.234991,
+      "mean_seconds": 0.001234991,
+      "reference_status": "Route-top8, bounds/rank/scatter, compact maps and route checks active.",
+      "next_work": "Optimize the dominant top-8 selection via parallel subgroup reduction, retaining tie and weight rules. Small map kernels can fuse with adjacent passes; a compaction-only rewrite has a much smaller ceiling."
+    },
+    {
+      "phase": "prefill",
+      "kernel_name": "glm53_qwen_mha::expand_k_q8(unsigned char const*, __half*)",
+      "area_id": "kv",
+      "area": "KV projection, narrowing and expansion",
+      "priority": "P3",
+      "calls_per_trace": 11,
+      "trace_a_ms": 1.225629,
+      "trace_b_ms": 1.226069,
+      "mean_ms": 1.225849,
+      "mean_seconds": 0.001225849,
+      "reference_status": "MHA projection, KV narrowing and original-Q8 K/V expansion active.",
+      "next_work": "Remove duplicated projection/packing passes and reuse prepared KV within the existing cache/state contract. Do not credit prompt-prefix reuse in a cache-off benchmark."
+    },
+    {
+      "phase": "prefill",
+      "kernel_name": "glm53_qwen_routed::compact_rows(int const*, int const*, int const*, int const*, int*, int*)",
+      "area_id": "routing",
+      "area": "Top-8 routing and expert maps",
+      "priority": "P2",
+      "calls_per_trace": 336,
+      "trace_a_ms": 1.047602,
+      "trace_b_ms": 1.04688,
+      "mean_ms": 1.047241,
+      "mean_seconds": 0.001047241,
+      "reference_status": "Route-top8, bounds/rank/scatter, compact maps and route checks active.",
+      "next_work": "Optimize the dominant top-8 selection via parallel subgroup reduction, retaining tie and weight rules. Small map kernels can fuse with adjacent passes; a compaction-only rewrite has a much smaller ceiling."
+    },
+    {
+      "phase": "prefill",
+      "kernel_name": "batch_embeddings(float*, unsigned char const*, int const*)",
+      "area_id": "state",
+      "area": "State stores, pooling, IDs and embeddings",
+      "priority": "P3",
+      "calls_per_trace": 8,
+      "trace_a_ms": 1.043758,
+      "trace_b_ms": 1.185951,
+      "mean_ms": 1.1148545,
+      "mean_seconds": 0.0011148545,
+      "reference_status": "Latent stores, index pool, batch pool/tail, head IDs and embeddings active.",
+      "next_work": "Fuse adjacent tiny passes or precompute immutable IDs where lifetime permits. Preserve recurrent/cache update order; no independent expensive performance campaign for tiny arithmetic."
+    },
+    {
+      "phase": "prefill",
+      "kernel_name": "glm53_qwen_mmq::mm_ids_scatter_kernel(int const*, int const*, int const*, int const*, int*, int*, int, int, int, int, int, int)",
+      "area_id": "routing",
+      "area": "Top-8 routing and expert maps",
+      "priority": "P2",
+      "calls_per_trace": 336,
+      "trace_a_ms": 0.841409,
+      "trace_b_ms": 0.840085,
+      "mean_ms": 0.840747,
+      "mean_seconds": 0.000840747,
+      "reference_status": "Route-top8, bounds/rank/scatter, compact maps and route checks active.",
+      "next_work": "Optimize the dominant top-8 selection via parallel subgroup reduction, retaining tie and weight rules. Small map kernels can fuse with adjacent passes; a compaction-only rewrite has a much smaller ceiling."
+    },
+    {
+      "phase": "prefill",
+      "kernel_name": "batch_pool_tail(float*, float const*, float const*, unsigned int, unsigned int, float*)",
+      "area_id": "state",
+      "area": "State stores, pooling, IDs and embeddings",
+      "priority": "P3",
+      "calls_per_trace": 88,
+      "trace_a_ms": 0.140234,
+      "trace_b_ms": 0.142511,
+      "mean_ms": 0.1413725,
+      "mean_seconds": 0.0001413725,
+      "reference_status": "Latent stores, index pool, batch pool/tail, head IDs and embeddings active.",
+      "next_work": "Fuse adjacent tiny passes or precompute immutable IDs where lifetime permits. Preserve recurrent/cache update order; no independent expensive performance campaign for tiny arithmetic."
+    },
+    {
+      "phase": "prefill",
+      "kernel_name": "__amd_rocclr_copyBuffer",
+      "area_id": "runtime",
+      "area": "GPU fills and copies",
+      "priority": "P3",
+      "calls_per_trace": 23,
+      "trace_a_ms": 0.045599,
+      "trace_b_ms": 0.046398,
+      "mean_ms": 0.0459985,
+      "mean_seconds": 4.59985e-05,
+      "reference_status": "Runtime fill/copy kernels; many small decode dispatches.",
+      "next_work": "Eliminate only initialization ranges proven overwritten before read and batch compatible clears/copies. Attribute kernel time separately from their CPU submission cost."
+    },
+    {
+      "phase": "prefill",
+      "kernel_name": "glm53_qwen::quantize_q8_1(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+      "area_id": "packing",
+      "area": "Activation packing and narrowing",
+      "priority": "P2 prefill; P3 decode",
+      "calls_per_trace": 8,
+      "trace_a_ms": 0.012399,
+      "trace_b_ms": 0.012759,
+      "mean_ms": 0.012579,
+      "mean_seconds": 1.2579e-05,
+      "reference_status": "Q8/MMQ packs, scaled-Q2 pack and F16 narrowing active.",
+      "next_work": "Share one pack among compatible consumers; merge a pack into its producer only when it avoids full-row reduction per output CTA. Keep each quantization/rounding contract explicit."
+    },
+    {
+      "phase": "prefill",
+      "kernel_name": "hc_collapse(float*, float const*, float const*, unsigned int, int)",
+      "area_id": "mhc",
+      "area": "mHC, residual streams and RMS",
+      "priority": "P2 prefill; P1 decode",
+      "calls_per_trace": 8,
+      "trace_a_ms": 0.011518,
+      "trace_b_ms": 0.01172,
+      "mean_ms": 0.011619,
+      "mean_seconds": 1.1619e-05,
+      "reference_status": "Prefill mHC/apply fusion active. The later fused decode RMS/projection route is absent from the frozen reference.",
+      "next_work": "Compose the measured decode-only RMS/projection fusion first. For prefill inspect remaining expand/materialization and consumer-RMS boundaries; avoid another copy of the already active one-pass fusion. Retain shape-specific projection alternatives."
+    },
+    {
+      "phase": "decode",
+      "kernel_name": "void glm53_qwen::q8_decode_pipeline<4096u>(glm53_qwen::block_q8_0 const*, glm53_qwen::block_q8_1 const*, float*, unsigned int)",
+      "area_id": "q8_vec",
+      "area": "Q8 decode pipeline and remaining vectors",
+      "priority": "P1 decode; P3 prefill head",
+      "calls_per_trace": 16000,
+      "trace_a_ms": 1736.31226,
+      "trace_b_ms": 1737.230322,
+      "mean_ms": 1736.771291,
+      "mean_seconds": 1.736771291,
+      "reference_status": "Q8 decode pipeline ON; other Q8 vector roles remain on MMVQ.",
+      "next_work": "Map 2048/4096/8192/16384 specializations and residual MMVQ to tensor roles. Reduce repeated block-scale/address work and activation delivery; extend only to reached compatible shapes. Multi-token weight reuse belongs to a later MTP experiment, not single-token AR."
+    },
+    {
+      "phase": "decode",
+      "kernel_name": "void glm53_qwen::mul_mat_vec_q_moe<(glm53_qwen::ggml_type)16, 1, false>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)",
+      "area_id": "iq2",
+      "area": "Routed IQ2 gate/up",
+      "priority": "P1",
+      "calls_per_trace": 10752,
+      "trace_a_ms": 1361.139112,
+      "trace_b_ms": 1362.62435,
+      "mean_ms": 1361.881731,
+      "mean_seconds": 1.361881731,
+      "reference_status": "Paired BM256/BN64 and compact prefetch ON; scale reuse OFF in the frozen reference.",
+      "next_work": "Prefill: add a PF2 raw-weight register ring, then pipeline LDS activation fragments as a separate change. Reuse original IQ2 scales. Decode: adapt weight-load and activation reuse to the reached original-IQ2 vector shape, retaining its own arithmetic."
+    },
+    {
+      "phase": "decode",
+      "kernel_name": "latent_attention(float*, float const*, __half const*, int const*, unsigned int, unsigned int, unsigned int)",
+      "area_id": "dsa_decode",
+      "area": "DSA decode attention",
+      "priority": "P1",
+      "calls_per_trace": 1408,
+      "trace_a_ms": 967.359484,
+      "trace_b_ms": 968.348957,
+      "mean_ms": 967.8542205,
+      "mean_seconds": 0.9678542205,
+      "reference_status": "Latent attention active; split-key OFF in the frozen profile.",
+      "next_work": "Compose the separately measured paired-head route on this reference. Compare split-key only as an isolated follow-up; account for merge and temporary-buffer costs and revisit at 128K."
+    },
+    {
+      "phase": "decode",
+      "kernel_name": "void glm53_qwen::mul_mat_vec_q_moe<(glm53_qwen::ggml_type)12, 1, false>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)",
+      "area_id": "q4",
+      "area": "Original Q4_K projections",
+      "priority": "P2",
+      "calls_per_trace": 8704,
+      "trace_a_ms": 786.280574,
+      "trace_b_ms": 786.060225,
+      "mean_ms": 786.1703995,
+      "mean_seconds": 0.7861703995,
+      "reference_status": "Q4_K MMQ in prefill and Q4_K vectors in decode; original stored KDA Q/K tensors.",
+      "next_work": "Adapt original-format load scheduling, unpack/scale reuse and shape-specific tiling. Consider Q/K grouping only if it shares activation work without repeating the earlier unchanged grouping experiment."
+    },
+    {
+      "phase": "decode",
+      "kernel_name": "void glm53_qwen::q8_decode_pipeline<8192u>(glm53_qwen::block_q8_0 const*, glm53_qwen::block_q8_1 const*, float*, unsigned int)",
+      "area_id": "q8_vec",
+      "area": "Q8 decode pipeline and remaining vectors",
+      "priority": "P1 decode; P3 prefill head",
+      "calls_per_trace": 4352,
+      "trace_a_ms": 733.802462,
+      "trace_b_ms": 733.685747,
+      "mean_ms": 733.7441045,
+      "mean_seconds": 0.7337441045,
+      "reference_status": "Q8 decode pipeline ON; other Q8 vector roles remain on MMVQ.",
+      "next_work": "Map 2048/4096/8192/16384 specializations and residual MMVQ to tensor roles. Reduce repeated block-scale/address work and activation delivery; extend only to reached compatible shapes. Multi-token weight reuse belongs to a later MTP experiment, not single-token AR."
+    },
+    {
+      "phase": "decode",
+      "kernel_name": "route_top8(int*, float*, float const*, float const*)",
+      "area_id": "routing",
+      "area": "Top-8 routing and expert maps",
+      "priority": "P2",
+      "calls_per_trace": 5376,
+      "trace_a_ms": 615.550563,
+      "trace_b_ms": 616.183812,
+      "mean_ms": 615.8671875,
+      "mean_seconds": 0.6158671875,
+      "reference_status": "Route-top8, bounds/rank/scatter, compact maps and route checks active.",
+      "next_work": "Optimize the dominant top-8 selection via parallel subgroup reduction, retaining tie and weight rules. Small map kernels can fuse with adjacent passes; a compaction-only rewrite has a much smaller ceiling."
+    },
+    {
+      "phase": "decode",
+      "kernel_name": "matrix_vector(float*, unsigned char const*, float const*, unsigned int, unsigned int, unsigned int, unsigned long, int)",
+      "area_id": "bf16",
+      "area": "BF16 matrices and remaining BF16/F32 vectors",
+      "priority": "P2",
+      "calls_per_trace": 11008,
+      "trace_a_ms": 606.028618,
+      "trace_b_ms": 604.135969,
+      "mean_ms": 605.0822935,
+      "mean_seconds": 0.6050822935,
+      "reference_status": "Batched BF16 matrices active; remaining decode projections use matrix_vector.",
+      "next_work": "Attribute generic vector calls to roles before replacing them. Reuse activation fragments and use shape-specific K-slice parallelism; retain original BF16/F32 weights and account for reduction overhead."
+    },
+    {
+      "phase": "decode",
+      "kernel_name": "void glm53_qwen::mul_mat_vec_q_moe<(glm53_qwen::ggml_type)8, 1, false>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)",
+      "area_id": "q8_vec",
+      "area": "Q8 decode pipeline and remaining vectors",
+      "priority": "P1 decode; P3 prefill head",
+      "calls_per_trace": 29184,
+      "trace_a_ms": 604.740687,
+      "trace_b_ms": 604.326398,
+      "mean_ms": 604.5335425,
+      "mean_seconds": 0.6045335425,
+      "reference_status": "Q8 decode pipeline ON; other Q8 vector roles remain on MMVQ.",
+      "next_work": "Map 2048/4096/8192/16384 specializations and residual MMVQ to tensor roles. Reduce repeated block-scale/address work and activation delivery; extend only to reached compatible shapes. Multi-token weight reuse belongs to a later MTP experiment, not single-token AR."
+    },
+    {
+      "phase": "decode",
+      "kernel_name": "void glm53_qwen::Q2DownRowsKernel<(glm53_qwen::ggml_type)10, 4, false>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)",
+      "area_id": "q2",
+      "area": "Routed Q2 down",
+      "priority": "P1",
+      "calls_per_trace": 5376,
+      "trace_a_ms": 547.446955,
+      "trace_b_ms": 548.260173,
+      "mean_ms": 547.853564,
+      "mean_seconds": 0.547853564,
+      "reference_status": "Scaled Q2 and packed activation/weight pipeline ON; BM256 and half output OFF.",
+      "next_work": "Prefill: adapt a measured prefetch schedule to original Q2_K, then compare per-shape row tiles. Decode: reduce repeated scale/activation reads in Q2DownRows. Treat half output as a separate representation experiment, not a prerequisite."
+    },
+    {
+      "phase": "decode",
+      "kernel_name": "void glm53_qwen::q8_decode_pipeline<16384u>(glm53_qwen::block_q8_0 const*, glm53_qwen::block_q8_1 const*, float*, unsigned int)",
+      "area_id": "q8_vec",
+      "area": "Q8 decode pipeline and remaining vectors",
+      "priority": "P1 decode; P3 prefill head",
+      "calls_per_trace": 1408,
+      "trace_a_ms": 473.328786,
+      "trace_b_ms": 473.161953,
+      "mean_ms": 473.2453695,
+      "mean_seconds": 0.4732453695,
+      "reference_status": "Q8 decode pipeline ON; other Q8 vector roles remain on MMVQ.",
+      "next_work": "Map 2048/4096/8192/16384 specializations and residual MMVQ to tensor roles. Reduce repeated block-scale/address work and activation delivery; extend only to reached compatible shapes. Multi-token weight reuse belongs to a later MTP experiment, not single-token AR."
+    },
+    {
+      "phase": "decode",
+      "kernel_name": "hc_decode_bf16(float*, unsigned short const*, float const*)",
+      "area_id": "mhc",
+      "area": "mHC, residual streams and RMS",
+      "priority": "P2 prefill; P1 decode",
+      "calls_per_trace": 11520,
+      "trace_a_ms": 435.97554,
+      "trace_b_ms": 436.292226,
+      "mean_ms": 436.133883,
+      "mean_seconds": 0.436133883,
+      "reference_status": "Prefill mHC/apply fusion active. The later fused decode RMS/projection route is absent from the frozen reference.",
+      "next_work": "Compose the measured decode-only RMS/projection fusion first. For prefill inspect remaining expand/materialization and consumer-RMS boundaries; avoid another copy of the already active one-pass fusion. Retain shape-specific projection alternatives."
+    },
+    {
+      "phase": "decode",
+      "kernel_name": "rms_vector(float*, float const*, float const*, unsigned int, float)",
+      "area_id": "mhc",
+      "area": "mHC, residual streams and RMS",
+      "priority": "P2 prefill; P1 decode",
+      "calls_per_trace": 25984,
+      "trace_a_ms": 239.576291,
+      "trace_b_ms": 238.83261,
+      "mean_ms": 239.2044505,
+      "mean_seconds": 0.2392044505,
+      "reference_status": "Prefill mHC/apply fusion active. The later fused decode RMS/projection route is absent from the frozen reference.",
+      "next_work": "Compose the measured decode-only RMS/projection fusion first. For prefill inspect remaining expand/materialization and consumer-RMS boundaries; avoid another copy of the already active one-pass fusion. Retain shape-specific projection alternatives."
+    },
+    {
+      "phase": "decode",
+      "kernel_name": "void glm53_qwen::q8_decode_pipeline<2048u>(glm53_qwen::block_q8_0 const*, glm53_qwen::block_q8_1 const*, float*, unsigned int)",
+      "area_id": "q8_vec",
+      "area": "Q8 decode pipeline and remaining vectors",
+      "priority": "P1 decode; P3 prefill head",
+      "calls_per_trace": 5376,
+      "trace_a_ms": 226.124277,
+      "trace_b_ms": 225.9662,
+      "mean_ms": 226.0452385,
+      "mean_seconds": 0.2260452385,
+      "reference_status": "Q8 decode pipeline ON; other Q8 vector roles remain on MMVQ.",
+      "next_work": "Map 2048/4096/8192/16384 specializations and residual MMVQ to tensor roles. Reduce repeated block-scale/address work and activation delivery; extend only to reached compatible shapes. Multi-token weight reuse belongs to a later MTP experiment, not single-token AR."
+    },
+    {
+      "phase": "decode",
+      "kernel_name": "glm53_rocm_kda_decode_kernel(float*, float*, float*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, unsigned int, unsigned int, float, float)",
+      "area_id": "kda",
+      "area": "KDA recurrence, preparation and finish",
+      "priority": "P2 prefill; P3 decode",
+      "calls_per_trace": 4352,
+      "trace_a_ms": 130.580721,
+      "trace_b_ms": 130.040363,
+      "mean_ms": 130.310542,
+      "mean_seconds": 0.130310542,
+      "reference_status": "Native Kyojin chunk KDA, fused preparation and block-inverse options ON; grouped decode projections OFF.",
+      "next_work": "Prefill: target finish, intra solve, fused H/O, preparation and state-transpose traffic in that order of measured cost. Evaluate removal of an intermediate pass without duplicating recurrence work. Keep decode experiments phase-specific."
+    },
+    {
+      "phase": "decode",
+      "kernel_name": "hc_split(float*, float const*, float const*, float const*)",
+      "area_id": "mhc",
+      "area": "mHC, residual streams and RMS",
+      "priority": "P2 prefill; P1 decode",
+      "calls_per_trace": 11520,
+      "trace_a_ms": 118.583871,
+      "trace_b_ms": 118.759821,
+      "mean_ms": 118.671846,
+      "mean_seconds": 0.118671846,
+      "reference_status": "Prefill mHC/apply fusion active. The later fused decode RMS/projection route is absent from the frozen reference.",
+      "next_work": "Compose the measured decode-only RMS/projection fusion first. For prefill inspect remaining expand/materialization and consumer-RMS boundaries; avoid another copy of the already active one-pass fusion. Retain shape-specific projection alternatives."
+    },
+    {
+      "phase": "decode",
+      "kernel_name": "glm53_qwen::quantize_q8_1(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+      "area_id": "packing",
+      "area": "Activation packing and narrowing",
+      "priority": "P2 prefill; P3 decode",
+      "calls_per_trace": 65664,
+      "trace_a_ms": 77.8912,
+      "trace_b_ms": 77.93122,
+      "mean_ms": 77.91121,
+      "mean_seconds": 0.07791121,
+      "reference_status": "Q8/MMQ packs, scaled-Q2 pack and F16 narrowing active.",
+      "next_work": "Share one pack among compatible consumers; merge a pack into its producer only when it avoids full-row reduction per output CTA. Keep each quantization/rounding contract explicit."
+    },
+    {
+      "phase": "decode",
+      "kernel_name": "index_scores_prefill(float*, __half const*, float const*, float const*, unsigned int, unsigned int)",
+      "area_id": "index",
+      "area": "DSA index scores",
+      "priority": "P3 at 16K; reassess P1 at 128K",
+      "calls_per_trace": 1408,
+      "trace_a_ms": 64.045919,
+      "trace_b_ms": 64.071975,
+      "mean_ms": 64.058947,
+      "mean_seconds": 0.064058947,
+      "reference_status": "WMMA64x128 prefill score path and current decode scorer active.",
+      "next_work": "Keep direct top-k already enabled. Reduce score materialization with tiled score/select or reuse query/key tiles; use long-context growth to decide when the change matters."
+    },
+    {
+      "phase": "decode",
+      "kernel_name": "__amd_rocclr_fillBufferAligned",
+      "area_id": "runtime",
+      "area": "GPU fills and copies",
+      "priority": "P3",
+      "calls_per_trace": 52096,
+      "trace_a_ms": 56.002717,
+      "trace_b_ms": 58.413261,
+      "mean_ms": 57.207989,
+      "mean_seconds": 0.057207989,
+      "reference_status": "Runtime fill/copy kernels; many small decode dispatches.",
+      "next_work": "Eliminate only initialization ranges proven overwritten before read and batch compatible clears/copies. Attribute kernel time separately from their CPU submission cost."
+    },
+    {
+      "phase": "decode",
+      "kernel_name": "void glm53_index::partial_topk<8192u, 256u, true, false>(int*, float*, unsigned int, unsigned int)",
+      "area_id": "topk",
+      "area": "DSA partial top-k",
+      "priority": "P3 at 16K; P2 at long context",
+      "calls_per_trace": 1408,
+      "trace_a_ms": 45.146842,
+      "trace_b_ms": 45.086937,
+      "mean_ms": 45.1168895,
+      "mean_seconds": 0.0451168895,
+      "reference_status": "Parallel partial top-k already active.",
+      "next_work": "Fuse local selection with score production where it saves traffic, then include the merge cost. Preserve selected-key semantics; do not propose direct top-k again as a new import."
+    },
+    {
+      "phase": "decode",
+      "kernel_name": "hc_expand(float*, float const*, float const*, float const*, unsigned int)",
+      "area_id": "mhc",
+      "area": "mHC, residual streams and RMS",
+      "priority": "P2 prefill; P1 decode",
+      "calls_per_trace": 11520,
+      "trace_a_ms": 15.443378,
+      "trace_b_ms": 15.528155,
+      "mean_ms": 15.4857665,
+      "mean_seconds": 0.0154857665,
+      "reference_status": "Prefill mHC/apply fusion active. The later fused decode RMS/projection route is absent from the frozen reference.",
+      "next_work": "Compose the measured decode-only RMS/projection fusion first. For prefill inspect remaining expand/materialization and consumer-RMS boundaries; avoid another copy of the already active one-pass fusion. Retain shape-specific projection alternatives."
+    },
+    {
+      "phase": "decode",
+      "kernel_name": "greedy_argmax_rows(float const*, int*, unsigned int)",
+      "area_id": "argmax",
+      "area": "Greedy argmax",
+      "priority": "P3",
+      "calls_per_trace": 128,
+      "trace_a_ms": 11.741404,
+      "trace_b_ms": 11.702677,
+      "mean_ms": 11.7220405,
+      "mean_seconds": 0.0117220405,
+      "reference_status": "GPU greedy selection active; later wave-reduction candidate available.",
+      "next_work": "Use the saved wave-local reduction candidate when composing small decode changes; retain tie handling and non-finite diagnostics. The measured kernel ceiling is small."
+    },
+    {
+      "phase": "decode",
+      "kernel_name": "hc_collapse(float*, float const*, float const*, unsigned int, int)",
+      "area_id": "mhc",
+      "area": "mHC, residual streams and RMS",
+      "priority": "P2 prefill; P1 decode",
+      "calls_per_trace": 11648,
+      "trace_a_ms": 11.064386,
+      "trace_b_ms": 11.127593,
+      "mean_ms": 11.0959895,
+      "mean_seconds": 0.0110959895,
+      "reference_status": "Prefill mHC/apply fusion active. The later fused decode RMS/projection route is absent from the frozen reference.",
+      "next_work": "Compose the measured decode-only RMS/projection fusion first. For prefill inspect remaining expand/materialization and consumer-RMS boundaries; avoid another copy of the already active one-pass fusion. Retain shape-specific projection alternatives."
+    },
+    {
+      "phase": "decode",
+      "kernel_name": "swiglu_vector(float*, float const*, float const*, unsigned int, float)",
+      "area_id": "combine",
+      "area": "SwiGLU and expert combination",
+      "priority": "P2 prefill; P3 decode",
+      "calls_per_trace": 11136,
+      "trace_a_ms": 10.830649,
+      "trace_b_ms": 10.861968,
+      "mean_ms": 10.8463085,
+      "mean_seconds": 0.0108463085,
+      "reference_status": "Paired expert epilogue and separate shared activation/weighted combine active; fast SwiGLU OFF.",
+      "next_work": "Reduce intermediate writes around activation and expert combine. Preserve ordered weighted sums in the first variant; fast activation or half output are separately labelled numerical experiments."
+    },
+    {
+      "phase": "decode",
+      "kernel_name": "decode_safe_routes(int*, unsigned int*, int const*, float const*)",
+      "area_id": "routing",
+      "area": "Top-8 routing and expert maps",
+      "priority": "P2",
+      "calls_per_trace": 5376,
+      "trace_a_ms": 7.915983,
+      "trace_b_ms": 7.811572,
+      "mean_ms": 7.8637775,
+      "mean_seconds": 0.0078637775,
+      "reference_status": "Route-top8, bounds/rank/scatter, compact maps and route checks active.",
+      "next_work": "Optimize the dominant top-8 selection via parallel subgroup reduction, retaining tie and weight rules. Small map kernels can fuse with adjacent passes; a compaction-only rewrite has a much smaller ceiling."
+    },
+    {
+      "phase": "decode",
+      "kernel_name": "experts_combine(float*, float const*, float const*, float const*)",
+      "area_id": "combine",
+      "area": "SwiGLU and expert combination",
+      "priority": "P2 prefill; P3 decode",
+      "calls_per_trace": 5376,
+      "trace_a_ms": 6.418895,
+      "trace_b_ms": 6.523582,
+      "mean_ms": 6.4712385,
+      "mean_seconds": 0.0064712385,
+      "reference_status": "Paired expert epilogue and separate shared activation/weighted combine active; fast SwiGLU OFF.",
+      "next_work": "Reduce intermediate writes around activation and expert combine. Preserve ordered weighted sums in the first variant; fast activation or half output are separately labelled numerical experiments."
+    },
+    {
+      "phase": "decode",
+      "kernel_name": "index_pool(__half*, float*, float const*, float const*, float const*, float const*, unsigned short const*, unsigned int)",
+      "area_id": "state",
+      "area": "State stores, pooling, IDs and embeddings",
+      "priority": "P3",
+      "calls_per_trace": 1408,
+      "trace_a_ms": 2.473859,
+      "trace_b_ms": 2.486228,
+      "mean_ms": 2.4800435,
+      "mean_seconds": 0.0024800435,
+      "reference_status": "Latent stores, index pool, batch pool/tail, head IDs and embeddings active.",
+      "next_work": "Fuse adjacent tiny passes or precompute immutable IDs where lifetime permits. Preserve recurrent/cache update order; no independent expensive performance campaign for tiny arithmetic."
+    },
+    {
+      "phase": "decode",
+      "kernel_name": "decode_head_ids(int*)",
+      "area_id": "state",
+      "area": "State stores, pooling, IDs and embeddings",
+      "priority": "P3",
+      "calls_per_trace": 2816,
+      "trace_a_ms": 2.445767,
+      "trace_b_ms": 2.399733,
+      "mean_ms": 2.42275,
+      "mean_seconds": 0.00242275,
+      "reference_status": "Latent stores, index pool, batch pool/tail, head IDs and embeddings active.",
+      "next_work": "Fuse adjacent tiny passes or precompute immutable IDs where lifetime permits. Preserve recurrent/cache update order; no independent expensive performance campaign for tiny arithmetic."
+    },
+    {
+      "phase": "decode",
+      "kernel_name": "latent_store(__half*, float const*, unsigned int)",
+      "area_id": "state",
+      "area": "State stores, pooling, IDs and embeddings",
+      "priority": "P3",
+      "calls_per_trace": 1408,
+      "trace_a_ms": 1.596603,
+      "trace_b_ms": 1.618694,
+      "mean_ms": 1.6076485,
+      "mean_seconds": 0.0016076485,
+      "reference_status": "Latent stores, index pool, batch pool/tail, head IDs and embeddings active.",
+      "next_work": "Fuse adjacent tiny passes or precompute immutable IDs where lifetime permits. Preserve recurrent/cache update order; no independent expensive performance campaign for tiny arithmetic."
+    },
+    {
+      "phase": "decode",
+      "kernel_name": "__amd_rocclr_copyBuffer",
+      "area_id": "runtime",
+      "area": "GPU fills and copies",
+      "priority": "P3",
+      "calls_per_trace": 383,
+      "trace_a_ms": 0.693249,
+      "trace_b_ms": 0.69528,
+      "mean_ms": 0.6942645,
+      "mean_seconds": 0.0006942645,
+      "reference_status": "Runtime fill/copy kernels; many small decode dispatches.",
+      "next_work": "Eliminate only initialization ranges proven overwritten before read and batch compatible clears/copies. Attribute kernel time separately from their CPU submission cost."
+    },
+    {
+      "phase": "decode",
+      "kernel_name": "embedding_vector(float*, unsigned char const*, unsigned int, unsigned int)",
+      "area_id": "state",
+      "area": "State stores, pooling, IDs and embeddings",
+      "priority": "P3",
+      "calls_per_trace": 128,
+      "trace_a_ms": 0.262351,
+      "trace_b_ms": 0.26891,
+      "mean_ms": 0.2656305,
+      "mean_seconds": 0.0002656305,
+      "reference_status": "Latent stores, index pool, batch pool/tail, head IDs and embeddings active.",
+      "next_work": "Fuse adjacent tiny passes or precompute immutable IDs where lifetime permits. Preserve recurrent/cache update order; no independent expensive performance campaign for tiny arithmetic."
+    },
+    {
+      "phase": "decode",
+      "kernel_name": "hc_repeat(float*, float const*, unsigned int)",
+      "area_id": "mhc",
+      "area": "mHC, residual streams and RMS",
+      "priority": "P2 prefill; P1 decode",
+      "calls_per_trace": 128,
+      "trace_a_ms": 0.183313,
+      "trace_b_ms": 0.180548,
+      "mean_ms": 0.1819305,
+      "mean_seconds": 0.0001819305,
+      "reference_status": "Prefill mHC/apply fusion active. The later fused decode RMS/projection route is absent from the frozen reference.",
+      "next_work": "Compose the measured decode-only RMS/projection fusion first. For prefill inspect remaining expand/materialization and consumer-RMS boundaries; avoid another copy of the already active one-pass fusion. Retain shape-specific projection alternatives."
+    }
+  ],
+  "non_kernel_work": {
+    "prefill_decode_gaps": "Decompose host HIP submission, waits, readbacks and profiler overhead; gaps are not pure reactive overhead and are not all reclaimable. Optimize after the relevant device path or as an explicitly independent decode submission experiment.",
+    "startup_and_total_wall": "Keep model admission/loading, TTFT and full-request wall time separate. This trace provides no complete matched startup cost breakdown.",
+    "MTP": "No MTP kernel is represented by this AR trace. Continue the later no-replay verification design and reached short-row ports as a separate objective after AR composition; do not borrow speculative rates for AR."
+  },
+  "measurement_policy": [
+    "Use the saved 4d3f8943 binary as the fixed historical anchor; use a source-matched control for each new isolated switch. Do not count old percentages again or rebuild an unchanged reference.",
+    "Original GLM Q2; synapse-lie-bench; .157 after current coordination; fixed physical IDs, C1, chunk2048, TG128, cache0, AR, same warmup/timing contract.",
+    "Numerical deltas and changed generated IDs are diagnostics, not automatic rejection. Record actual exit/partial output; incomplete requests do not supply complete TG128 throughput. Task-quality evaluation follows composition.",
+    "Keep every candidate and observed small gain with its uncertainty. Split prefill/decode dispatch for a real trade-off, then remeasure the new composition. Movement in an unchanged phase is not causal evidence.",
+    "Screen the newly changed reachable path at the fixed 16K point. Use 2K for path coverage where needed; extend a retained composition to 2K/8K/16K/32K/64K/128K. Do not run the complete curve for every small change.",
+    "Source audit and codegen inspection locate a mechanism; register/code-size changes alone establish neither a speedup nor a numerical-quality veto.",
+    "Frozen remote trace reviewer exited 1 on CSV selection; the hash-verified offline replay succeeded. The original failed review remains preserved."
+  ],
+  "new_gpu_runs": false
+}

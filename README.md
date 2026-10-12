@@ -1,5 +1,7 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The [complete GLM Kyojin roadmap](docs/GLM53-KYOJIN-PORT-ROADMAP.md#complete-current-cost-roadmap--2026-10-12) maps all 89 current-profile prefill/decode kernel entries and cross-references the historical kernel traces, whole-model comparisons, phase-specific candidate screens and published Kyojin rates used to set priorities. The [full kernel map](docs/figures/glm53-all-kernel-roadmap-20261012.csv) retains both current traces and call counts. Three composed-profile candidate binaries are built locally for the next isolated IQ2-scale and PV-double comparisons; no performance run has been made with them.
+
 The original-Q8 [short-row MTP kernel](docs/GLM53-Q8-SHORT-ROWS.md) measured
 **6.415 versus 6.215 decode tok/s (+3.22%)** on the antirez GLM Q2 model at
 16K, with prefill unchanged. The paired-head [DSA AR decode kernel](docs/GLM53-DSA-DECODE-PAIR-HEADS.md)
