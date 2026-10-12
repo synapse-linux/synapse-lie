@@ -354,6 +354,25 @@ lie_status lie_cuda_gdn_cycle_layer(lie_cuda_gdn_cycle *p,lie_pending_rows_ticke
     if(s.cancelled)return fail(e,LIE_CANCELLED,"GDN cycle was cancelled");
     return layer(p,li,w,out,e);
 }
+lie_status lie_cuda_gdn_cycle_outer_validate(lie_cuda_gdn_cycle *p,lie_pending_rows_ticket t,
+    const lie_cuda_span *spans,uint32_t count,lie_error *e) {
+    lie_pending_rows_status s;lie_status r=check(p,0,&s,e);if(r!=LIE_OK)return r;
+    uint64_t bytes=(uint64_t)count*sizeof(*spans);
+    if(!ticket(p,t)||p->round.phase!=LIE_GDN_CYCLE_ACTIVE||s.phase!=LIE_PENDING_ACTIVE||
+       !count||count>256u||!loan(spans,bytes,_Alignof(lie_cuda_span))||
+       internal(p,spans,bytes)||storage_overlap(p,spans,bytes)||state_overlap(p,spans,bytes))
+        return fail(e,LIE_INVALID,"Invalid GDN cycle enclosing operand descriptor");
+    if(s.cancelled)return fail(e,LIE_CANCELLED,"GDN cycle was cancelled");
+    for(uint32_t i=0;i<count;++i) {
+        if(!spans[i].data&&!spans[i].bytes)continue;
+        if(!spans[i].bytes||!loan(spans[i].data,spans[i].bytes,1u)||
+           internal(p,spans[i].data,spans[i].bytes)||
+           storage_overlap(p,spans[i].data,spans[i].bytes)||
+           state_overlap(p,spans[i].data,spans[i].bytes))
+            return fail(e,LIE_INVALID,"Enclosing operand overlaps a retained GDN cycle loan");
+    }
+    return LIE_OK;
+}
 static int exact(lie_cuda_span a,lie_cuda_span b) {return a.data==b.data && a.bytes==b.bytes;}
 static lie_status retire_y(lie_cuda_gdn_cycle *p,lie_error *e) {
     p->factory_active=1;lie_status r=p->factory.retire(p->factory.context,p->round.temporary_y,e);p->factory_active=0;

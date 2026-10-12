@@ -13,10 +13,18 @@ pinned H2D sources invalidate only the affected suffix capture. Bench defaults
 read-ahead on with explicit off fallback, admits both dispatchers/helpers and
 all staging, waits on I/O notification FDs and exposes cache/thread metrics.
 Two focused C fixtures pass normally and with ASan/UBSan; strict runtime/client
-C17 syntax passes. GPU execution/performance acceptance is pending. The existing
-seven-row source integration inventory marks only this PLE row complete in
-source; MultiDecoder, pending GDN, collective QSA, request prefix/memory and
-complete sampling remain open.
+C17 syntax passes. GPU execution/performance acceptance is pending.
+
+The native QSA multi-request adapter now connects the five original Q8
+projections to Spark's full-cohort AttnStep tables, gate and output stage. Its
+preflight checks the explicit decode phase and split-K workspace used by
+enqueue, all physical-slot capacities and the outer-buffer alias set. The GDN
+adapter connects native Q8/F32 projections and output to the unchanged Spark
+front/tree/back retained-cycle owner. Its host fixture exercises two layers,
+pending-row completion, accepted-prefix convolution and full-cycle alias
+refusal. These source paths pass focused host CTests and ASan/UBSan; their CUDA
+build and original-model GPU acceptance remain pending. The MultiDecoder
+caller, request prefix/memory policy and complete sampling remain open.
 
 QSA packed input is now adapted in source. The original five Q8 matrices
 q/k/v/index-q/index-k occupy one37,949,440-byte owning raw allocation per
@@ -100,9 +108,10 @@ No future grant remains. Independent PP/TG and reference-quality acceptance
 remain open. Concatenation changes Q8 split choice and enables
 the native F32 Tensor Core path; neither exact model tokens nor a speed gain
 is assumed. A gain in either phase remains a candidate for that phase alone.
-This implements typed input projection, not source multi-decoder/tree GDN,
-QSA multi, PLE next-chunk read-ahead, full request/cache/sampling or HTTP.
-Existing checklist numbering and scope are preserved.
+Typed input projection remains separate from the new native GDN retained-cycle
+and QSA multi-request adapters. The full MultiDecoder/controller, request
+prefix/memory policy, complete sampling and HTTP binding remain open. Existing
+checklist numbering and scope are preserved.
 
 The Q2 physical-token client now connects the original native64 SSD PLE pool
 through the existing shared C17 I/O queue, replacing its hard-coded participant

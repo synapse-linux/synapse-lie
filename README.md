@@ -329,6 +329,14 @@ Host contracts, eight mixed/homogeneous GPU shapes and original-model functional
 execution pass. Fusion changes greedy output; reference-quality and independent
 phase performance acceptance remain open.
 
+Native multi-request QSA now binds the original Q8 projections to the Spark
+AttnStep storage/controller, with per-slot cache/position loans and full
+preflight before submission. Native Q8/F32 GDN projections now bind around the
+Spark retained pending-cycle owner, including accepted-prefix convolution.
+Focused host composition and ASan/UBSan checks pass. These adapters have not
+been compiled or run on the GPU; the MultiDecoder controller, request
+prefix/memory policy and complete sampling binding remain in progress.
+
 `--qsa-projection separate|prefill|decode|both` independently selects the
 new original-Q8 packed attention input path (default separate). It replaces
 five projections plus pack with one projection, without converting weights.

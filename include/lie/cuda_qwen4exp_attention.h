@@ -5,6 +5,7 @@
 #include "lie/cuda_attn_prep.h"
 #include "lie/cuda_qwen4exp_linear.h"
 #include "lie/cuda_qsa_score.h"
+#include "lie/cuda_attn_multi.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -63,6 +64,21 @@ lie_status lie_cuda_qwen4exp_attention_validate(
     lie_cuda_qwen4exp_attention_sizes *,lie_error *);
 lie_status lie_cuda_qwen4exp_attention_enqueue(
     const lie_cuda_qwen4exp_attention_args *,lie_error *);
+
+/* Original AttnStep decode composition over native GGUF Q8 projections.
+ * Reuses Spark's sealed per-stream tables/positions/actual capacities and
+ * prep_multi -> pool_multi -> per-stream score/select -> chunks/merge_multi.
+ * Projection/gate scratch covers the contiguous cohort; no serial slicing.
+ * All common contexts equal the fixed capacity; actual ends come from tables.
+ * Whole cross-stage/cache/metadata admission precedes the first projection.
+ * No table upload, allocation, wait, worker or accepted-state publication. */
+lie_status lie_cuda_qwen4exp_attention_multi_storage_validate(
+    const lie_cuda_qwen4exp_attention_args *,
+    const lie_cuda_attn_multi_storage_binding *,
+    lie_cuda_qwen4exp_attention_sizes *,lie_error *);
+lie_status lie_cuda_qwen4exp_attention_multi_storage_enqueue(
+    const lie_cuda_qwen4exp_attention_args *,
+    const lie_cuda_attn_multi_storage_binding *,lie_error *);
 
 #ifdef __cplusplus
 }

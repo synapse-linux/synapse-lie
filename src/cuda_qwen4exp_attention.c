@@ -3,6 +3,7 @@
 #include "lie/cuda_qwen4exp_attention.h"
 #include "cuda_qwen4exp_attention_internal.h"
 #include "cuda_attn_internal.h"
+#include "cuda_attn_multi_internal.h"
 #include "lie/gguf.h"
 #include <stdint.h>
 #include <stdio.h>
@@ -74,6 +75,32 @@ static lie_status projection_validate(const lie_cuda_qwen4exp_attention_args *a,
     }
     return LIE_OK;
 }
+/* Multi-request decode must validate the same reusable split-K workspace and
+ * explicit phase that enqueue consumes. The serial compatibility path above
+ * retains its historical standalone validation contract. */
+static lie_status projection_validate_multi(const lie_cuda_qwen4exp_attention_args *a,
+    lie_error *e) {
+    lie_cuda_qwen4exp_tensor_view joint;
+    const lie_cuda_qwen4exp_tensor_view *weights[]={&a->q,&a->k,&a->v,&a->index_q,&a->index_k};
+    lie_cuda_span outputs[]={a->q_projection,a->k_projection,a->v_projection,
+        a->index_q_projection,a->index_k_projection};
+    uint32_t count=5u;
+    if(a->projection_fused) {
+        lie_status s=joint_projection(a,&joint,e);if(s!=LIE_OK)return s;
+        weights[0]=&joint;outputs[0]=a->prep.projected;count=1u;
+    }
+    for(uint32_t j=0;j<count;++j) {
+        lie_status s=a->upstream_status.data?
+            lie_cuda_qwen4exp_dense_mm_guarded_validate_with_partials_mode(weights[j],
+                a->rows,a->input_stride,a->x,outputs[j],0,a->stream,
+                a->upstream_status,a->q8_partials,a->mode,e):
+            lie_cuda_qwen4exp_dense_mm_validate_with_partials_mode(weights[j],
+                a->rows,a->input_stride,a->x,outputs[j],0,a->stream,
+                a->q8_partials,a->mode,e);
+        if(s!=LIE_OK)return s;
+    }
+    return LIE_OK;
+}
 static lie_status projection_enqueue(const lie_cuda_qwen4exp_attention_args *a,
     lie_error *e) {
     lie_cuda_qwen4exp_tensor_view joint;
@@ -135,6 +162,88 @@ static lie_status check_connections(const lie_cuda_qwen4exp_attention_args *a,
         return invalid(e,"Qwen4Exp attention stages do not share the required QSA geometry and loans");
 
     return LIE_OK;
+}
+
+static void multi_build(const lie_cuda_qwen4exp_attention_args *a,
+    const lie_cuda_attn_multi_storage_binding *b,lie_cuda_attn_multi_args *m,
+    lie_cuda_attn_multi_storage *s) {
+    const lie_cuda_attn_multi_binding *base=b->binding;
+    *m=(lie_cuda_attn_multi_args){.abi_version=LIE_CUDA_ATTN_MULTI_ABI,
+        .struct_bytes=sizeof(*m),.layer=base->layer,.tables=base->tables,
+        .device_ints=base->device_ints,.device_pointers=base->device_pointers,
+        .positions=base->positions,.prep=a->prep,.index=a->index,
+        .selection=a->selection,.attention=a->attention};
+    *s=(lie_cuda_attn_multi_storage){LIE_CUDA_ATTN_MULTI_STORAGE_ABI,
+        sizeof(*s),m,b->capacities,b->device_capacities};
+}
+lie_status lie_cuda_qwen4exp_attention_multi_storage_validate(
+    const lie_cuda_qwen4exp_attention_args *a,
+    const lie_cuda_attn_multi_storage_binding *b,
+    lie_cuda_qwen4exp_attention_sizes *out,lie_error *e) {
+    if(!a||!b||(uintptr_t)a%_Alignof(lie_cuda_qwen4exp_attention_args)||
+       (uintptr_t)b%_Alignof(lie_cuda_attn_multi_storage_binding)||
+       b->abi_version!=LIE_CUDA_ATTN_MULTI_STORAGE_BINDING_ABI||b->struct_bytes!=sizeof(*b)||
+       !b->binding||(uintptr_t)b->binding%_Alignof(lie_cuda_attn_multi_binding)||
+       b->binding->abi_version!=LIE_CUDA_ATTN_MULTI_BINDING_ABI||
+       b->binding->struct_bytes!=sizeof(*b->binding))
+        return invalid(e,"Invalid Qwen4Exp multi attention binding ABI");
+    if(a->mode!=LIE_CUDA_QMM_DECODE||a->tile_rows||a->tile_control.data||a->tile_control.bytes||
+       a->prep.context!=a->prep.capacity)
+        return invalid(e,"Qwen4Exp multi attention requires decode and fixed full-cohort scratch");
+    lie_cuda_qwen4exp_attention_sizes z;
+    lie_status st=lie_cuda_qwen4exp_attention_plan(a,&z,e);if(st!=LIE_OK)return st;
+    st=check_connections(a,&z,e);if(st!=LIE_OK)return st;
+    lie_cuda_attn_multi_args m;lie_cuda_attn_multi_storage storage;
+    multi_build(a,b,&m,&storage);
+    st=a->upstream_status.data?
+        lie_cuda_attn_multi_storage_guard_validate(&storage,a->upstream_status,e):
+        lie_cuda_attn_multi_storage_validate(&storage,e);
+    if(st!=LIE_OK)return st;
+    if(!a->upstream_status.data&&a->upstream_status.bytes)
+        return invalid(e,"Invalid empty Qwen4Exp multi attention guard");
+    st=projection_validate_multi(a,e);if(st!=LIE_OK)return st;
+    st=lie_cuda_attn_gate_validate(&a->gate,&z.gate,e);if(st!=LIE_OK)return st;
+    st=lie_cuda_qwen4exp_dense_mm_guarded_validate_with_partials_mode(&a->output,
+        a->rows,ATTN_WIDTH,a->gate.out,a->branch_output,0,a->stream,
+        a->gate.status,a->q8_partials,LIE_CUDA_QMM_DECODE,e);if(st!=LIE_OK)return st;
+    const lie_cuda_span outer[]={a->q.encoded,a->k.encoded,a->v.encoded,
+        a->index_q.encoded,a->index_k.encoded,a->output.encoded,a->x,
+        a->q_projection,a->k_projection,a->v_projection,a->index_q_projection,
+        a->index_k_projection,a->gate.out,a->gate.sums,a->gate.status,
+        a->branch_output,a->q8_partials,a->upstream_status,
+        {(void *)a,sizeof(*a)},{(void *)b,sizeof(*b)}};
+    const uint64_t used[]={a->q.encoded.bytes,a->k.encoded.bytes,a->v.encoded.bytes,
+        a->index_q.encoded.bytes,a->index_k.encoded.bytes,a->output.encoded.bytes,z.input_bytes,
+        z.q_projection_bytes,z.k_projection_bytes,z.v_projection_bytes,z.index_q_projection_bytes,
+        z.index_k_projection_bytes,z.gate.out,z.gate.sums,z.gate.status,z.branch_output_bytes,
+        a->q8_partials.bytes,a->upstream_status.data?4u:0u,sizeof(*a),sizeof(*b)};
+    for(unsigned i=0;i<sizeof(outer)/sizeof(outer[0]);++i) {
+        uintptr_t at=(uintptr_t)outer[i].data;
+        if(used[i]&&(!at||used[i]>outer[i].bytes||used[i]>UINTPTR_MAX-at))
+            return invalid(e,"Invalid Qwen4Exp multi attention outer span");
+        for(unsigned j=0;j<i;++j)if(overlap(outer[i],used[i],outer[j],used[j]))
+            return invalid(e,"Qwen4Exp multi attention outer loans overlap");
+    }
+    st=lie_cuda_attn_multi_storage_outer_validate(&storage,
+        (lie_cuda_span){(void *)b->binding,sizeof(*b->binding)},outer,used,
+        (unsigned)(sizeof(outer)/sizeof(outer[0])),e);
+    if(st!=LIE_OK)return st;
+    if(out)*out=z;
+    return LIE_OK;
+}
+lie_status lie_cuda_qwen4exp_attention_multi_storage_enqueue(
+    const lie_cuda_qwen4exp_attention_args *a,
+    const lie_cuda_attn_multi_storage_binding *b,lie_error *e) {
+    lie_status s=lie_cuda_qwen4exp_attention_multi_storage_validate(a,b,NULL,e);
+    if(s!=LIE_OK)return s;
+    lie_cuda_attn_multi_args m;lie_cuda_attn_multi_storage storage;multi_build(a,b,&m,&storage);
+    s=projection_enqueue(a,e);if(s!=LIE_OK)return s;
+    s=a->upstream_status.data?lie_cuda_attn_multi_storage_guard_enqueue(&storage,a->upstream_status,e):
+        lie_cuda_attn_multi_storage_enqueue(&storage,e);if(s!=LIE_OK)return s;
+    s=lie_cuda_attn_gate_enqueue(&a->gate,e);if(s!=LIE_OK)return s;
+    return lie_cuda_qwen4exp_dense_mm_guarded_enqueue_with_partials_mode(&a->output,
+        a->rows,ATTN_WIDTH,a->gate.out,a->branch_output,0,a->stream,
+        a->gate.status,a->q8_partials,LIE_CUDA_QMM_DECODE,e);
 }
 
 lie_status lie_cuda_qwen4exp_attention_plan(

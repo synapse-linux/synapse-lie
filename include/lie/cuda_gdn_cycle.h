@@ -119,6 +119,12 @@ lie_status lie_cuda_gdn_cycle_begin(lie_cuda_gdn_cycle *,lie_pending_rows_ticket
  * of scratch parity. No CPU model arithmetic or numerical state publication. */
 lie_status lie_cuda_gdn_cycle_layer(lie_cuda_gdn_cycle *,lie_pending_rows_ticket,uint32_t,
                                    const lie_cuda_gdn_cycle_weights *,lie_cuda_gdn_round_args *,lie_error *);
+/* Metadata preflight for an enclosing model's complete independent operands.
+ * Rejects aliases with the whole cycle arena/fields, either scratch bank,
+ * current/retained states and HOST table/core metadata, beyond one layer's
+ * active slices. No allocation, numerical enqueue or layer attempt. */
+lie_status lie_cuda_gdn_cycle_outer_validate(lie_cuda_gdn_cycle *,lie_pending_rows_ticket,
+    const lie_cuda_span *,uint32_t count,lie_error *);
 /* Full primitive/guard and canonical owned-buffer binding validated before
  * core layer attempt and first numerical enqueue. guard is zero-span or an
  * immutable device U32; lies outside the whole arena. Success is submission,

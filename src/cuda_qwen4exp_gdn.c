@@ -2,6 +2,7 @@
 /* TensorFold v0.6.1 qwen4_exp/cuda/forward.py::GatedDeltaNet composition.
  * LIE retains source Q8_0 matrices and owns state and resource admission. */
 #include "lie/cuda_qwen4exp_gdn.h"
+#include "lie/cuda_qwen4exp_gdn_cycle.h"
 #include "cuda_qwen4exp_gdn_internal.h"
 #include "lie/gguf.h"
 #include <stdint.h>
@@ -259,10 +260,69 @@ lie_status lie_cuda_qwen4exp_gdn_validate(const lie_cuda_qwen4exp_gdn_args *a,
     *out=z;return LIE_OK;
 }
 
-lie_status lie_cuda_qwen4exp_gdn_enqueue(const lie_cuda_qwen4exp_gdn_args *a,
-    lie_error *e) {
-    lie_cuda_qwen4exp_gdn_sizes z;
-    lie_status s=lie_cuda_qwen4exp_gdn_validate(a,&z,e);if(s!=LIE_OK)return s;
+static lie_cuda_qwen4exp_gdn_args projection_descriptor(
+    const lie_cuda_qwen4exp_gdn_projection_args *p) {
+    return (lie_cuda_qwen4exp_gdn_args){.rows=p->rows,.input_stride=p->input_stride,
+        .stream=p->stream,.qkv=p->qkv,.gate=p->gate,.beta=p->beta,.alpha=p->alpha,
+        .x=p->x,.projected=p->projected,.packed_projection=p->packed_projection,
+        .q8_partials=p->q8_partials,.projection_fused=p->projection_fused,
+        .gdn={.mode=p->mode}};
+}
+lie_status lie_cuda_qwen4exp_gdn_projection_validate(
+    const lie_cuda_qwen4exp_gdn_projection_args *p,lie_error *e) {
+    if(!p||(uintptr_t)p%_Alignof(lie_cuda_qwen4exp_gdn_projection_args)||
+       p->abi_version!=LIE_CUDA_QWEN4EXP_GDN_PROJECTION_ABI||p->struct_bytes!=sizeof(*p)||
+       !p->rows||p->rows>262140u||p->input_stride!=HIDDEN||p->mode>LIE_CUDA_QMM_PREFILL||
+       p->projection_fused>1u||!p->stream)
+        return invalid(e,"Invalid native GDN cohort projection ABI or geometry");
+    lie_cuda_qwen4exp_gdn_args a=projection_descriptor(p);
+    const lie_cuda_qwen4exp_tensor_view *weights[]={&p->qkv,&p->gate,&p->beta,&p->alpha};
+    const uint32_t columns[]={CHANNELS,VALUE,NV,NV};
+    const uint64_t projected=(uint64_t)p->rows*PROJECTION*2u,input=(uint64_t)p->rows*HIDDEN*2u;
+    if(!present(p->x,input,2u)||!present(p->projected,projected,16u)||
+       !present(p->packed_projection,projected,16u)||
+       ((p->q8_partials.data==NULL)!=(p->q8_partials.bytes==0u)))
+        return invalid(e,"Invalid native GDN cohort projection buffers");
+    const lie_cuda_span buffers[]={p->x,p->projected,p->packed_projection,p->q8_partials,
+        {(void *)p,sizeof(*p)}};
+    const uint64_t used[]={input,projected,projected,p->q8_partials.bytes,sizeof(*p)};
+    for(unsigned i=0;i<5;++i)for(unsigned j=0;j<i;++j)
+        if(overlap(buffers[i],used[i],buffers[j],used[j])) {
+            if(e)snprintf(e->message,sizeof(e->message),"Native GDN projection buffers overlap (%u,%u)",i,j);
+            return LIE_INVALID;
+        }
+    uint64_t offset=0;
+    for(unsigned i=0;i<4;++i) {
+        if(!shape(weights[i],2,HIDDEN,columns[i])||!dense(weights[i]))
+            return invalid(e,"Invalid native GDN cohort projection weight");
+        lie_status s=lie_cuda_qwen4exp_dense_mm_validate_with_partials_mode(weights[i],p->rows,
+            HIDDEN,p->x,slice(p->projected,offset,(uint64_t)p->rows*columns[i]*2u),
+            0,p->stream,p->q8_partials,p->mode,e);if(s!=LIE_OK)return s;
+        for(unsigned j=0;j<5;++j)
+            if(overlap(weights[i]->encoded,weights[i]->encoded.bytes,buffers[j],used[j]))
+                return invalid(e,"Native GDN projection weight overlaps its buffers");
+        for(unsigned j=0;j<i;++j)
+            if(overlap(weights[i]->encoded,weights[i]->encoded.bytes,weights[j]->encoded,weights[j]->encoded.bytes))
+                return invalid(e,"Native GDN projection weights overlap");
+        offset+=(uint64_t)p->rows*columns[i]*2u;
+    }
+    if(p->projection_fused) {
+        lie_cuda_qwen4exp_tensor_view joint,rates;
+        lie_status s=joint_projection(&a,&joint,&rates,e);if(s!=LIE_OK)return s;
+        s=lie_cuda_qwen4exp_dense_mm_validate_with_partials_mode(&joint,p->rows,HIDDEN,
+            p->x,rates.encoded.data?p->projected:p->packed_projection,0,p->stream,
+            p->q8_partials,p->mode,e);if(s!=LIE_OK)return s;
+        if(rates.encoded.data) {
+            uint64_t at=(uint64_t)p->rows*(CHANNELS+VALUE)*2u;
+            s=lie_cuda_qwen4exp_dense_mm_validate_with_partials_mode(&rates,p->rows,HIDDEN,
+                p->x,slice(p->projected,at,(uint64_t)p->rows*2u*NV*2u),0,
+                p->stream,p->q8_partials,p->mode,e);if(s!=LIE_OK)return s;
+        }
+    }
+    return LIE_OK;
+}
+static lie_status projection_enqueue(const lie_cuda_qwen4exp_gdn_args *a,lie_error *e) {
+    lie_status s;
     const uint64_t qkv_bytes=(uint64_t)a->rows*CHANNELS*2u;
     const uint64_t gate_bytes=(uint64_t)a->rows*VALUE*2u;
     const uint64_t beta_bytes=(uint64_t)a->rows*NV*2u;
@@ -301,6 +361,20 @@ lie_status lie_cuda_qwen4exp_gdn_enqueue(const lie_cuda_qwen4exp_gdn_args *a,
         s=lie_cuda_qwen4exp_gdn_pack_enqueue(a->rows,a->projected,a->packed_projection,a->stream,e);
         if(s!=LIE_OK)return s;
     }
+    return LIE_OK;
+}
+lie_status lie_cuda_qwen4exp_gdn_projection_enqueue(
+    const lie_cuda_qwen4exp_gdn_projection_args *p,lie_error *e) {
+    lie_status s=lie_cuda_qwen4exp_gdn_projection_validate(p,e);if(s!=LIE_OK)return s;
+    lie_cuda_qwen4exp_gdn_args a=projection_descriptor(p);
+    return projection_enqueue(&a,e);
+}
+
+lie_status lie_cuda_qwen4exp_gdn_enqueue(const lie_cuda_qwen4exp_gdn_args *a,
+    lie_error *e) {
+    lie_cuda_qwen4exp_gdn_sizes z;
+    lie_status s=lie_cuda_qwen4exp_gdn_validate(a,&z,e);if(s!=LIE_OK)return s;
+    s=projection_enqueue(a,e);if(s!=LIE_OK)return s;
     lie_cuda_gdn_args g=core_args(a);
     s=lie_cuda_gdn_guard_enqueue(&g,a->status,e);if(s!=LIE_OK)return s;
     s=lie_cuda_qwen4exp_dense_mm_enqueue_with_partials_mode(&a->output,a->rows,VALUE,
