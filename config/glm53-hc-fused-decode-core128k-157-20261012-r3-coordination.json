@@ -1,0 +1,25 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "current_ownership": {
+    "fd": false,
+    "job": false,
+    "lease": false,
+    "reservation": false,
+    "stage": false,
+    "waiter": false
+  },
+  "future_grant": false,
+  "peer_declaration_gate_bypassed_by_user": true,
+  "peer_declarations": [],
+  "plan_sha256": "950a8b35d0fd309528c53ea4543bd30c59bec72c566023ae6743bfde7f0793a3",
+  "runtime_lease_barrier": true,
+  "schema": "synapse-lie.glm53-window-coordination.v3",
+  "status": "authorized_by_user_pending_runtime_five_fd_admission",
+  "user_authorization": {
+    "basis": "Direct user instruction: benchmark GLM on .157 whenever free; isolate each optimization to its favorable phase. This window confirms HC_FUSED_DECODE at 128K on the accumulated KyojinCandidate profile.",
+    "explicit": true,
+    "plan_sha256": "950a8b35d0fd309528c53ea4543bd30c59bec72c566023ae6743bfde7f0793a3",
+    "run_id": "glm53-hc-fused-decode-core128k-157-20261012-r3",
+    "scope": "Four canonical original-antirez GLM-5.3-Flash Q2 C1 requests, 128K physical prompt, ABBA control/candidate/candidate/control, no MTP, no quality gate; exclusive live five-FD runtime admission required."
+  }
+}
