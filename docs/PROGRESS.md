@@ -10674,3 +10674,14 @@ arms, so task quality is still unassessed; this does not erase the measured
 prefill work. The isolated BF16 and router gains are not additive claims.
 The result and exact timers are in
 [`config/glm53-bf16-matrix-core128k-157-20261012-r1-results.json`](../config/glm53-bf16-matrix-core128k-157-20261012-r1-results.json).
+
+The saved BF16_MATRIX+ROUTER_MATRIX candidate was then compared directly
+against a freshly built both-OFF reference in one canonical GLM Q2 128K
+BAAB window on `.157`. Prefill averaged 388.754 versus 317.331 t/s
+(+22.508%); both candidate samples exceeded both controls. Plain AR decode
+remained 12.168 t/s in each arm, as expected from prefill-only dispatch.
+All four original-model requests and independent review exited 0; 46/46
+artifact hashes verified. The arms generated different token IDs from the
+first token, so task quality is unassessed and was not used to reject the
+rate measurement. Strong closure, five-FD release and two external scans
+passed. [Complete result and samples](../config/glm53-bf16-router-combined-core128k-157-20261012-r2-results.json).

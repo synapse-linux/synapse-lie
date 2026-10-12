@@ -1,5 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The combined GLM `BF16_MATRIX` + `ROUTER_MATRIX` prefill path measured
+**388.754 versus 317.331 tokens/s (+22.508%) at 128K** on the original
+antirez Q2 model. Four C1 requests used identical physical IDs and chunk2048;
+plain decode stayed at 12.168 tokens/s. Generated IDs differed across arms,
+so task quality remains unassessed. [Full comparison and closure](config/glm53-bf16-router-combined-core128k-157-20261012-r2-results.json).
+
 The isolated GLM `ROUTER_MATRIX` prefill path measured **421.184 versus
 379.744 tokens/s (+10.913%) at 16K** and **389.141 versus 352.582
 (+10.369%) at 128K** on `.157`, each from four same-window original-model

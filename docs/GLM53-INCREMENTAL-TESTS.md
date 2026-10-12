@@ -234,4 +234,19 @@ inventory. Only `BF16_MATRIX=OFF` and `ROUTER_MATRIX=OFF` differ; all other
 inventory flags match. The binary SHA256 is
 `4fbc79333fcafb06eaa44d012ac4df94ff56580c562b2b1941928fbeda857c27`,
 and GPU-masked `--build-info` exits 0. No GPU or original-model inference ran.
-The next step is a paired 16K/128K GLM window under fresh admission.
+The [combined 128K comparison](../config/glm53-bf16-router-combined-core128k-157-20261012-r2-results.json)
+now compares the saved both-ON candidate with that both-OFF reference in one
+BAAB window. All four original antirez GLM Q2 requests used the same 131072
+physical IDs, C1, chunk2048, TG128 and cache off. Candidate prefill samples
+were 391.913/385.647 t/s; controls were 317.416/317.245. Aggregate
+388.754 versus 317.331 gives **+22.508%** observed prefill throughput.
+Both candidate samples exceeded both controls. All four requests emitted 128
+tokens and the independent review passed. Decode dispatch is identical;
+12.167694 versus 12.168155 TG t/s is no causal decode increment. Mean
+first-token times were 348.714 versus 415.530 seconds, and mean total times
+359.775 versus 426.576 seconds; those wall times also include work outside
+the executor prefill. The generated IDs repeat within each arm but differ
+between arms from the first token, so task quality remains unassessed and was
+not a performance veto. All 46 artifact hashes, strong closure, five-FD
+release and two external scans passed. This establishes the composition at
+128K only; the 16K combined pair and full curve are still unmeasured.

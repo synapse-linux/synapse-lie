@@ -6226,3 +6226,19 @@ unchanged and all five original leases reacquired/released. No GLM `.157`
 job, FD, lease, waiter, reservation or future grant remains. The next Q2
 synthetic window has a separate, retained GLM non-use declaration under
 `evidence/coordination/halo-q2-attention-wmma-register-20261012-r1-glm-exact-non-use.txt`.
+
+The later `glm53-bf16-router-combined-core128k-157-20261012-r2` window was
+admitted at 2026-10-12T05:24:59Z under plan SHA
+`d9bfecf311924df0b0232d72195004fe6b4cdf2eaa2f9d0e6610b6df53ee3e2d`.
+Four original GLM Q2 128K requests and independent CPU review exited 0;
+46/46 artifact hashes verified. Strong closure SHA
+`6fea9ef86d582df90eb69b898a5ad8645b2b605602baa8fb04b3921fda3d815c`
+and five-FD release SHA
+`fd55c036d21e449e9bc46f577245c1e3639195ca84449a886927fe14069e8d36`
+were followed by two external scans: all owned PID/start identities and
+groups absent, KFD empty, ports 8000/19880 free, model stat unchanged and
+all five original leases reacquired/released. No GLM `.157` job, FD, lease,
+waiter, reservation or future grant remains. Direct MCP delivery of the
+final notice failed at transport; `codex queue` returned its 100-submission
+limit. The exact final notice is retained at
+`evidence/coordination/glm53-bf16-router-combined-core128k-157-20261012-r2-fine.txt`.
