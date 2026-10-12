@@ -1,0 +1,59 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-mtp-first-tail-results.v1",
+  "run_id": "glm53-mtp-first-tail-core16k-157-20261012-r1",
+  "host": "192.168.5.157",
+  "plan_sha256": "defd80343a7a4cb291fe2e91343f1625d8b7261cc0a05045af971154818c687b",
+  "model": "original antirez GLM-5.3-Flash-Q2 GGUF",
+  "geometry": {
+    "physical_prompt_tokens": 16384,
+    "context_capacity": 16512,
+    "chunk": 2048,
+    "users": 1,
+    "output_limit": 128,
+    "mtp_draft_tokens": 3,
+    "cache_ram_mb": 0,
+    "order": ["candidate-a", "control-a", "control-b", "candidate-b"]
+  },
+  "exits": {
+    "local_initial_wrong_cli": 1,
+    "runner": 0,
+    "preflight_control": 0,
+    "preflight_candidate": 0,
+    "candidate_a": 0,
+    "control_a": 0,
+    "control_b": 0,
+    "candidate_b": 0,
+    "independent_review": 0,
+    "external_verifier_initial_shell_error": 127,
+    "external_verifier_corrected": 0
+  },
+  "review_passed": true,
+  "quality_gate_used": false,
+  "decode_comparison_valid": true,
+  "artifact_hashes_verified": [46, 46],
+  "samples": {
+    "candidate-a": {"prefill_tps": 420.0870835380774, "decode_tps": 5.395459885843187, "output_tokens": 128, "decode_calls": 80, "mtp_drafted_tokens": 238, "mtp_accepted_tokens": 48, "finish": "length"},
+    "control-a": {"prefill_tps": 415.71608786618134, "decode_tps": 6.091068378676194, "output_tokens": 128, "decode_calls": 71, "mtp_drafted_tokens": 209, "mtp_accepted_tokens": 57, "finish": "length"},
+    "control-b": {"prefill_tps": 411.33314438855143, "decode_tps": 6.091120865610675, "output_tokens": 128, "decode_calls": 71, "mtp_drafted_tokens": 209, "mtp_accepted_tokens": 57, "finish": "length"},
+    "candidate-b": {"prefill_tps": 413.3473369043348, "decode_tps": 5.389673342446894, "output_tokens": 128, "decode_calls": 80, "mtp_drafted_tokens": 238, "mtp_accepted_tokens": 48, "finish": "length"}
+  },
+  "aggregate": {
+    "candidate": {"prefill_tps": 416.68995901608855, "decode_tps": 5.392565061819085, "decode_calls": 160, "mtp_drafted_tokens": 476, "mtp_accepted_tokens": 96},
+    "control": {"prefill_tps": 413.5130024332966, "decode_tps": 6.091094622030364, "decode_calls": 142, "mtp_drafted_tokens": 418, "mtp_accepted_tokens": 114},
+    "candidate_delta_percent": {"prefill_tps": 0.7682845676187489, "decode_tps": -11.468046444145298}
+  },
+  "output_diagnostic": {
+    "first_mismatch_index_zero_based": 117,
+    "candidate_repeats_identical": true,
+    "control_repeats_identical": true,
+    "task_quality_assessed": false
+  },
+  "interpretation": "The first-tail option is a measured decode regression in this matched 16K MTP workload. Both candidate samples have lower acceptance and rate than both controls. Prefill dispatch is unchanged, so the +0.77% prefill movement is not attributed to the option. The output difference is diagnostic rather than a quality veto; the performance regression alone prevents promotion. A plausible unverified mechanism is that single-step draft DSA tail arithmetic or state differs from the batched verified replay path. Keep the option default OFF and investigate state equivalence before another original-model rate run.",
+  "collection_sha256": "42c15fbb1512fe3746711194705bd8716919fbb7705a435eedd12809ed2f2730",
+  "strong_closure_sha256": "76ba190d17f0b80a81a1baffce20ed6f9851b3b3fcdda0c41926c9dc51080d94",
+  "release_five_fd_sha256": "8bdd27b124f7a11cc22a0a629a87f01ccc397c5f78a4d8dcf8f853b0cbed4219",
+  "external_closure_sha256": "8986e8655ee50ce7803767c397db7d51b7a9c847e874496d8a1c0b13933ade32",
+  "evidence": "evidence/glm53-mtp-first-tail-core16k-157-20261012-r1/",
+  "future_gpu_grant": false
+}

@@ -1,5 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The GLM MTP first-tail 16K window
+`glm53-mtp-first-tail-core16k-157-20261012-r1` is strongly closed. Frozen
+plan SHA256 is `defd80343a7a4cb291fe2e91343f1625d8b7261cc0a05045af971154818c687b`.
+Four original-model C1 MTP requests and independent CPU review exited 0;
+all 46 collected artifacts hash-verify. Strong closure SHA256 is
+`76ba190d17f0b80a81a1baffce20ed6f9851b3b3fcdda0c41926c9dc51080d94`;
+five-FD release SHA256 is
+`8bdd27b124f7a11cc22a0a629a87f01ccc397c5f78a4d8dcf8f853b0cbed4219`.
+Two external scans found the supervisor and seven children/groups retired,
+KFD empty, ports 8000/19880 free, the GLM model unchanged and all five
+original leases reacquired and released. External receipt SHA256 is
+`8986e8655ee50ce7803767c397db7d51b7a9c847e874496d8a1c0b13933ade32`.
+The Q2/root `codex queue` is full, so the exact FINE is retained under
+`evidence/coordination/glm53-mtp-first-tail-core16k-157-20261012-r1-fine.txt`;
+Qwen3.6 and Point queue deliveries succeeded. No GLM job, FD, lease, waiter,
+reservation or future grant remains on `.157`. A later window needs fresh
+coordination. [Result](../config/glm53-mtp-first-tail-core16k-157-20261012-r1-results.json).
+
 The GLM `ROUTER_MATRIX` 128K BAAB window
 `glm53-router-matrix-core128k-157-20261012-r1` is strongly closed.
 Frozen plan SHA256 is

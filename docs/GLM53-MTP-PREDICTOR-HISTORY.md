@@ -45,10 +45,19 @@ history switch differing across 59 GLM boolean CMake settings. Their hashes,
 build exits and masked core CLI checks are in the
 [current build receipt](../config/glm53-mtp-first-tail-build-20261012.json).
 
-Next device evaluation should compare rebuilt OFF and ON MTP binaries with the
-same original antirez model and physical IDs, recording draft/accept counts,
-TG, predictor work and memory separately from plain AR. A focused device
-state check should cover correction after zero, one and two accepted drafts,
-full acceptance plus bonus, EOS and cancellation. Output differences are
-diagnostic; failed requests do not supply rate evidence. No `.157` window was
-started for this source change.
+The first device comparison uses rebuilt OFF and ON MTP binaries with the same
+original antirez model and physical IDs. A focused state check is still needed
+for correction after zero, one and two accepted drafts, full acceptance plus
+bonus, EOS and cancellation. Output differences are diagnostic; failed
+requests do not supply rate evidence.
+
+The matched `.157` 16K C1 MTP comparison has now completed. Four ON/OFF/OFF/ON
+requests and independent review exited 0, and 46/46 artifact hashes verified.
+ON decode averaged **5.393 t/s** versus **6.091 t/s** OFF (−11.468%). ON
+accepted 48 of 238 drafted tokens per request versus 57 of 209 OFF and needed
+80 versus 71 decode calls to emit 128 tokens. The two samples in each arm
+repeated exactly; generated IDs first diverged at index 117. This is a rate
+regression regardless of whether that output difference affects task quality.
+The option remains OFF. Single-step predictor draft state and batched replay
+state may differ numerically or in a cache side effect; that cause is not yet
+established. [Full result and closure](../config/glm53-mtp-first-tail-core16k-157-20261012-r1-results.json).

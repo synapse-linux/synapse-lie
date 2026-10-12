@@ -10703,4 +10703,12 @@ Neither was used for original-model inference.
 The corrected first-tail ON/OFF pair has since been rebuilt on `.155` and
 saved with matching options apart from the first-tail switch. Both masked
 core CLI checks exit 0. [Current build receipt](../config/glm53-mtp-first-tail-build-20261012.json).
-No GPU performance result exists for this candidate.
+The saved pair was then used for the GPU comparison below.
+
+The first-tail MTP ON/OFF comparison on `.157` at original-Q2 16K C1 is
+complete. Four BAAB requests and independent review exited 0; 46/46 artifact
+hashes and two external closure scans passed. ON decode averaged 5.393 t/s,
+OFF 6.091 t/s (−11.468%); ON accepted fewer drafts and needed more decode
+calls, while prefill dispatch did not change. Generated IDs first differ at
+index117, recorded as a diagnostic without a quality veto. The measured rate
+regression keeps the option OFF. [Samples and receipts](../config/glm53-mtp-first-tail-core16k-157-20261012-r1-results.json).
