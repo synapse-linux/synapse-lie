@@ -1,0 +1,13 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-window-attempt.v1",
+  "run_id": "glm53-routed-small-prep-mtp-core16k-157-20261012-r2",
+  "plan_sha256": "f5bc88c58bf1ec4e6ce3624aaff76b3b8fa129bb8ac87e94cf8cc3ad727e0bbf",
+  "local_runner_exit_code": 255,
+  "failure": "ssh: connect to host 192.168.5.157 port 22: Operation not permitted",
+  "remote_contact": false,
+  "five_fds_acquired": false,
+  "remote_stage_created": false,
+  "model_or_gpu_access": false,
+  "evidence": "evidence/glm53-routed-small-prep-mtp-core16k-157-20261012-r2/"
+}

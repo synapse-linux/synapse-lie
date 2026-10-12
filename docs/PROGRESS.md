@@ -18,6 +18,23 @@ and build-info check pass; combined-path performance is unmeasured.
 [Build receipt](../config/glm53-composed-dsa-q8-build-20261012.json).
 [Result](../config/glm53-q8-short-rows-mtp-core16k-157-20261012-r1-results.json).
 
+## Routed small-prep 16K MTP attempt timed out before a rate sample — 2026-10-12 UTC
+
+The incremental test kept Q8 short-rows and paired-head DSA enabled in both
+arms and changed only `LIE_GLM53_ROUTED_SMALL_PREP`. The first candidate request
+hit its 1,100-second watchdog before the benchmark emitted input, job or sample
+events. PP/TG are unavailable; stop-on-first-failure left the other three
+requests unstarted. The candidate had read about 67 GB by timeout, but this does
+not establish whether the cause was cold weight access or the composed runtime
+path. No performance or quality conclusion can be drawn for small-prep.
+
+The 26-artifact collection hash-verifies. Strong closure, five-FD release and a
+corrected independent postflight passed: two process/group scans, empty KFD,
+free ports, unchanged model metadata and all five original leases reacquired
+nonblockingly and released. A first postflight parser used `ss`'s peer-address
+column for the port check; that output is retained but invalid and was replaced
+by the corrected check. [Run result](../config/glm53-routed-small-prep-mtp-core16k-157-20261012-r3-result.json).
+
 ## GLM paired-head DSA AR decode measured at 16K — 2026-10-12 UTC
 
 The original antirez GLM Q2 `synapse-lie-bench` AR comparison on `.157`

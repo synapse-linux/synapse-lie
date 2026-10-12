@@ -1,0 +1,42 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "collection_artifacts": 26,
+  "collection_hashes_verified": true,
+  "collection_sha256": "a673bd44b80751671401f26e8eee7802d1db257547feb4303acbab71efc6de20",
+  "external_postflight_passed": true,
+  "external_postflight_sha256": "e640467a0b3c3495d45ae8226efa2c1f3185033bbc8dc111a1dcf941d864b2c1",
+  "first_model_command": {
+    "error": "command timeout",
+    "exit_code": -9,
+    "jsonl_events": [
+      "identity",
+      "core_ready"
+    ],
+    "pp_tps": null,
+    "tag": "candidate-a",
+    "tg_tps": null,
+    "watchdog_seconds": 1100
+  },
+  "five_original_leases_reacquired_then_released": true,
+  "future_grant": false,
+  "interpretation": "No performance conclusion on the small-prep change. Keep the failure. A matched control must distinguish a cold/composed-profile issue from a candidate-path issue before deciding whether to retain the change.",
+  "performance_review_exit_code": null,
+  "plan_sha256": "ddf82987dfbcf0ad8cecc190908e1da9cca3c6d8e108af0b9d27608d437dc026",
+  "preflights": {
+    "candidate": 0,
+    "control": 0
+  },
+  "quality_gate_used": false,
+  "release_sha256": "54f418a0e49b25a96ed55ba9ed7ba6a0c4a1ea33e6b494a1e8f64bc8948da51d",
+  "remaining_model_commands_not_started": [
+    "control-a",
+    "control-b",
+    "candidate-b"
+  ],
+  "run_id": "glm53-routed-small-prep-mtp-core16k-157-20261012-r3",
+  "schema": "synapse-lie.glm53-routed-small-prep-result.v1",
+  "strong_closure_sha256": "8ffd87e366021c12d4206ec4c40c0b16461a02adf75e6c79b6ed9be42725e042",
+  "task_quality_assessed": false,
+  "timeout_diagnostic_review_exit_code": 0,
+  "workload_exit_code": 1
+}

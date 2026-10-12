@@ -1,0 +1,14 @@
+{
+  "peer_declaration_gate_bypassed_by_user": true,
+  "peer_notice_status": "User-directed immediate GLM slot after Q2 exact FINE; original-five-FD runtime admission remains mandatory. No permanent or future grant.",
+  "plan_sha256": "ddf82987dfbcf0ad8cecc190908e1da9cca3c6d8e108af0b9d27608d437dc026",
+  "run_id": "glm53-routed-small-prep-mtp-core16k-157-20261012-r3",
+  "runtime_lease_barrier": true,
+  "schema": "synapse-lie.glm53-window-coordination.v1",
+  "user_authorization": {
+    "basis": "User standing instruction to port Kyojin optimizations to antirez GLM and run synapse-lie-bench on .157 when free; Q2 halo-q2-gufo-row-tiles-20261012-r1 is strongly closed/released, and fresh read-only preflight reconfirmed its release as registry tail, empty KFD, no known holders, free ports, unchanged model and sufficient memory.",
+    "explicit": true,
+    "plan_sha256": "ddf82987dfbcf0ad8cecc190908e1da9cca3c6d8e108af0b9d27608d437dc026",
+    "run_id": "glm53-routed-small-prep-mtp-core16k-157-20261012-r3"
+  }
+}

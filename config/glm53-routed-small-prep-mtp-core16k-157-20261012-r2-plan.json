@@ -1,0 +1,283 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "binaries": {
+    "candidate": {
+      "build_id": "glm53-gpu-greedy-decode-candidate-qwen-both-scopes-both-q8-decode-pipeline-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-routed-small-prep",
+      "bytes": 9338976,
+      "path": "run/glm53-routed-small-prep-pair-20261012/on-synapse-lie-bench",
+      "sha256": "1aea2caef3e7b52ebfd59c5e415f2233acf450cec5696d20ebab2a8b194abb92",
+      "staged_path": "candidate/synapse-lie-bench"
+    },
+    "control": {
+      "build_id": "glm53-gpu-greedy-decode-candidate-qwen-both-scopes-both-q8-decode-pipeline-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads",
+      "bytes": 9337872,
+      "path": "run/glm53-routed-small-prep-pair-20261012/off-synapse-lie-bench",
+      "sha256": "f6a7c72452df6bb0c99a7f2ab029dbe14901cb95e84dd3bd2a1b2a72770ffdec",
+      "staged_path": "parent/synapse-lie-bench"
+    }
+  },
+  "boot": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "command_timeout_seconds_each": 1100,
+  "commands": [
+    {
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--model-mtp",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--mtp-draft-tokens",
+        "3",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "16512",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "1000000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/candidate-a.jsonl"
+      ],
+      "tag": "candidate-a"
+    },
+    {
+      "argv": [
+        "parent/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--model-mtp",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--mtp-draft-tokens",
+        "3",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "16512",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "1000000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/control-a.jsonl"
+      ],
+      "tag": "control-a"
+    },
+    {
+      "argv": [
+        "parent/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--model-mtp",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--mtp-draft-tokens",
+        "3",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "16512",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "1000000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/control-b.jsonl"
+      ],
+      "tag": "control-b"
+    },
+    {
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--model-mtp",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--mtp-draft-tokens",
+        "3",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "16512",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "1000000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/candidate-b.jsonl"
+      ],
+      "tag": "candidate-b"
+    }
+  ],
+  "coordination_file": "config/glm53-routed-small-prep-mtp-core16k-157-20261012-r2-coordination.json",
+  "cpu_limit_celsius": 98,
+  "future_grant": false,
+  "host": "192.168.5.157",
+  "input_preflights": [
+    {
+      "argv": [
+        "parent/synapse-lie-bench",
+        "--build-info"
+      ],
+      "tag": "preflight-control"
+    },
+    {
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--build-info"
+      ],
+      "tag": "preflight-candidate"
+    }
+  ],
+  "inputs": {
+    "core16k": {
+      "bytes": 78084,
+      "path": "evidence/glm53-existing-bench-input-16384-r1/physical-ids.json",
+      "sha256": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+      "staged_path": "physical-ids.json",
+      "token_count": 16384
+    }
+  },
+  "minimum_available_memory_bytes": 17179869184,
+  "model_path": "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+  "model_stat": [
+    53,
+    786094,
+    96505816384,
+    1787989371366313995,
+    1787989421761133727,
+    1787939182094821252
+  ],
+  "no_quality_gate": true,
+  "predecessor": {
+    "label": "halo-q2-gufo-row-tiles-20261012-r1",
+    "release_sha256": "90310bcb5d39c33c5c1209ecdb0c9446ef5c2d1cbf29f8f6ab48bc2d3f752781",
+    "retired_groups": [
+      1014325,
+      1014331
+    ],
+    "retired_identities": [
+      {
+        "group": 1014325,
+        "pid": 1014325,
+        "session": 1014325,
+        "start_ticks": 35670002,
+        "state": "R"
+      },
+      {
+        "pid": 1014331,
+        "start_ticks": 35670017
+      },
+      {
+        "group": 1014331,
+        "pid": 1014341,
+        "session": 1014331,
+        "start_ticks": 35670071,
+        "state": "R"
+      },
+      {
+        "group": 1014331,
+        "pid": 1014341,
+        "session": 1014331,
+        "start_ticks": 35670071,
+        "state": "R"
+      },
+      {
+        "group": 1014331,
+        "pid": 1014332,
+        "session": 1014331,
+        "start_ticks": 35670020,
+        "state": "R"
+      },
+      {
+        "group": 1014331,
+        "pid": 1014335,
+        "session": 1014331,
+        "start_ticks": 35670045,
+        "state": "R"
+      },
+      {
+        "group": 1014331,
+        "pid": 1014341,
+        "session": 1014331,
+        "start_ticks": 35670071,
+        "state": "R"
+      },
+      {
+        "pid": 1014331,
+        "start_ticks": 35670017
+      }
+    ],
+    "strong_closure_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-q2-gufo-row-tiles-20261012-r1/strong-closure.json",
+    "strong_closure_sha256": "82fb4fb501bac7b2a3f10345ad4f41ad17abe938c368038eeb58651795ca4d4f"
+  },
+  "previous_registry_sha256": "bbcbd31630ee8cc5b4fdf57318ffd9b137f97ea1bf0ec05a5f4a402fbeb17ad5",
+  "review_interpretation": "Matched 16K original GLM Q2 MTP comparison of small routed preparation ON/OFF while retaining the already measured Q8 short-row path in both arms. Small prep only dispatches for 2-3-token routing batches, so this isolates the incremental decode path without changing full-chunk prefill. Report phase rates and draft/accept work; no task-quality veto. Compare decode only when output length and finish reason match.",
+  "review_requirements": "Independent CPU review verifies physical IDs, candidate/control build IDs, C1 MTP geometry, eight prefill calls, cache0, successful requests, timers, draft/accept accounting and BAAB aggregates. Candidate ID must end routed-small-prep; control must not. No quality gate; valid EOS is accepted.",
+  "reviewer": "tests/review_glm53_routed_small_prep.py",
+  "reviewer_sha256": "b082061d90e33011bf720f4eef6d056b587e556e2d3e9b1eb82ee411f9582bfc",
+  "run_id": "glm53-routed-small-prep-mtp-core16k-157-20261012-r2",
+  "runner": "tools/glm53-incremental-core16k-window.py",
+  "runner_sha256": "3606b930a0281213589f3d42dca887aefa0d29c29488e87e7dec0a716f1d679e",
+  "schema": "synapse-lie.glm53-routed-small-prep-mtp-core16k-plan.v1",
+  "scope": "Matched ON/OFF/OFF/ON original antirez GLM-5.3-Flash Q2 MTP 16K C1 comparison. Only LIE_GLM53_ROUTED_SMALL_PREP differs; same original Q2/IQ2 expert readers, same 16384 physical token IDs, chunk2048, TG128, cache0 and embedded same-inode MTP draft3. Collect PP/TG, drafts, accepts, decode calls and output-ID diagnostics; no quality veto. Five original FDs before stage through collection, independent CPU review, strong closure, release and external verification. No remote build, conversion, installation, tuning, foreign cleanup or future grant.",
+  "source_pins": {
+    "cmake/glm53/CMakeLists.txt": "63354f1ad65cdd3bdde3bc4e980a3ffce65ce4fd31b33445336b74e754cf7d52",
+    "cmake/glm53/ExistingBench.cmake": "a27a93e139c530e55b742542bd45b392ada3519505da35b1d1d0c8e9c894a0c8",
+    "config/glm53-routed-small-prep-build-20261012.json": "2edd7d8a2f9a5af11746697880fd21678982a03c1c46b4f28cf1482ff3615a2d",
+    "evidence/glm53-existing-bench-input-16384-r1/physical-ids.json": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+    "src/models/glm53/qwen_routed.hip.cpp": "303913a46c94f93667036a01d20000c6e458c07021b860d679565ef8ba1b14c9",
+    "tests/review_glm53_routed_small_prep.py": "b082061d90e33011bf720f4eef6d056b587e556e2d3e9b1eb82ee411f9582bfc",
+    "tools/glm53-incremental-core16k-window.py": "3606b930a0281213589f3d42dca887aefa0d29c29488e87e7dec0a716f1d679e"
+  },
+  "stage": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-routed-small-prep-mtp-core16k-157-20261012-r2",
+  "user_authorization_basis": "User standing instruction to port Kyojin optimizations to antirez GLM and run synapse-lie-bench on .157 when free; Q2 halo-q2-gufo-row-tiles-20261012-r1 has exact strong closure 82fb4fb5 and release 90310bcb; current read-only preflight has empty KFD and no known holders.",
+  "window_timeout_seconds": 5000
+}
