@@ -4,6 +4,42 @@
 
 ## DGX Spark Antirez Qwen3.8 path — October 12, 2026
 
+Eligible dense Q8 decode now uses four K32 stages, swizzled activations,
+register MMA and direct paired epilogues adapted from the Spark source.
+Original34-byte Q8 groups remain resident unchanged: a transient36-byte
+shared row permits an aligned asynchronous32-byte bulk copy for every group,
+plus one bounded native-F16 header/tail load. Ordered cluster/partial sums,
+guard behavior, caller loans and explicit phase selection are preserved.
+Prefill is unchanged. The existing16/128-row and split policies, including
+the no-partial local K64 fallback, still differ from source16/32/64 decode
+policy; this increment does not claim complete algorithmic parity.
+
+The existing Q8 CPU contract passes normally and with ASan/UBSan. Dedicated
+`.158` rebuilds one CUDA object and two fixtures, preserving119 actual parent
+inputs and unchanged archive members. All45 decode comparisons are bitwise
+equal to the preceding kernel:21 execute K32 and24 exercise the retained local
+fallback. Eleven independent Q8 prefill checks and104 cluster/buffered cases
+with six graph replays pass. The unchanged192 prefill-shape checks retain
+their preceding R1 receipt. Original-model2048+1/TG4 preserves `[11,11,68,0]`.
+These checks establish component/functional behavior, not quality or PP/TG
+speed. A gain in only one phase remains eligible for that phase alone.
+
+[Collection review](../evidence/qwen38-antirez-dgxspark/qwen38-q8-k32-build-numeric-20261012-r2/collection-review.json)
+verifies20 artifact hashes,1026 source hashes and119 original link inputs.
+Client SHA256: `26120086fc5a14e1eb41e4535470909b0bdae61d1be743c7c0315d87e3145e34`.
+All24 compiled K32 variants contain MMA/ldmatrix/cp.async and paired BF16
+stores where applicable. BM16 reports40/47/48 registers and zero stack;
+BM128 reports96 registers and8/16 stack bytes. LOCAL reports zero; PTX has
+no local-memory instructions. This does not establish absence of machine
+spills. Static shared allocation is1024 bytes plus dynamic stage/reduction
+scratch. The first R2 review's inherited zero-stack assumption failed;
+actual resources are retained and the corrected review passes without rerun.
+Release03:35:16.356283 UTC and fresh two-scan closure verify owned groups
+absent, compute empty, original lease free and model metadata unchanged.
+No future grant remains. Next source gaps are Q8 row/split policy and prefill
+HC combination; original-reference quality and phase-specific PP/TG gates
+remain open. Existing hardware checklist numbering and scope are unchanged.
+
 Source grouped expert decode and prepared launch capacity are now implemented
 through the actual C17 model runtime. The opt-in `--expert-decode grouped`
 path maps up to16 routes per item to warp quads `gq`/`gq+8`, reuses original
@@ -39,7 +75,7 @@ predicate confused the new grouped template flag with the gate flag; the
 recorded correction passes without any GPU rerun. Release03:07:23.889000 UTC
 and fresh two-scan closure verify owned groups absent, compute empty, model
 metadata unchanged and the original lease free. No future grant remains.
-Q8 decode K32 staging, prefill HC combination, original-reference quality and
+At that checkpoint Q8 decode K32 staging, prefill HC combination, original-reference quality and
 independent phase-specific PP/TG acceptance remain open. The existing stable
 hardware checklists retain their numbering and scope.
 

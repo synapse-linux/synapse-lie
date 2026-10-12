@@ -4,6 +4,7 @@
 #include "spark_decode_tile.cuh"
 #include "spark_cluster.cuh"
 #include "spark_prefill.cuh"
+#include "qwen4exp_q8_decode.cuh"
 #include <cuda_bf16.h>
 #include <cuda_fp16.h>
 #include <cuda_runtime.h>
@@ -597,9 +598,46 @@ static lie_status launch_wide_prefill(const lie_cuda_q8_0_mm_args *a,lie_cuda_sp
     return cuda_result(code,e);
 }
 
+/* Source K32 staging is independent of prefill. Retain the preceding K64
+ * implementation as the numeric baseline and for the legacy local split-K
+ * fallback, whose warp arrangement is distinct from source cross-CTA decode. */
+template<unsigned BM,bool OUTPUT_F32,bool GUARDED,bool ASYNC_X>
+static lie_status launch_k32_decode(const lie_cuda_q8_0_mm_args *a,lie_cuda_span guard,
+    const lie_cuda_q8_0_mm_sizes &sizes,lie_error *e,bool allow_cluster) {
+    using G=lie_qwen4exp_q8_decode::geometry<BM>;
+    const uint32_t split=sizes.partials_bytes?sizes.split_k:1u;
+    const dim3 grid(sizes.grid_n,sizes.grid_m,split);
+    if constexpr(BM==16u)if(allow_cluster&&split>1u&&split<=8u) {
+        auto kernel=lie_qwen4exp_q8_decode::kernel<BM,OUTPUT_F32,GUARDED,ASYNC_X,true>;
+        cudaLaunchConfig_t config;cudaLaunchAttribute attribute;bool eligible=false;
+        cudaError_t code=lie_spark_cluster::prepare(kernel,grid,dim3(G::THREADS),G::SMEM,
+            static_cast<cudaStream_t>(a->stream),split,config,attribute,eligible);
+        if(code!=cudaSuccess)return cuda_result(code,e);
+        if(eligible)return cuda_result(cudaLaunchKernelEx(&config,kernel,
+            static_cast<const __nv_bfloat16 *>(a->x.data),
+            static_cast<const uint8_t *>(a->weights.data),a->output.data,static_cast<float *>(nullptr),
+            a->m,a->n,a->k,a->input_stride,split,GUARDED?static_cast<const unsigned *>(guard.data):nullptr),e);
+    }
+    lie_qwen4exp_q8_decode::kernel<BM,OUTPUT_F32,GUARDED,ASYNC_X,false><<<
+        grid,G::THREADS,G::SMEM,static_cast<cudaStream_t>(a->stream)>>>(
+        static_cast<const __nv_bfloat16 *>(a->x.data),static_cast<const uint8_t *>(a->weights.data),
+        a->output.data,split>1u?static_cast<float *>(a->partials.data):nullptr,
+        a->m,a->n,a->k,a->input_stride,split,GUARDED?static_cast<const unsigned *>(guard.data):nullptr);
+    cudaError_t code=cudaGetLastError();if(code!=cudaSuccess)return cuda_result(code,e);
+    if(split>1u) {
+        const uint64_t elements=(uint64_t)a->m*a->n,blocks=(elements+255u)/256u;
+        q8_0_mm_reduce_partials<OUTPUT_F32,GUARDED><<<
+            dim3((uint32_t)(blocks>2147483647u?2147483647u:blocks)),256,0,
+            static_cast<cudaStream_t>(a->stream)>>>(static_cast<const float *>(a->partials.data),
+            a->output.data,elements,split,GUARDED?static_cast<const unsigned *>(guard.data):nullptr);
+        code=cudaGetLastError();
+    }
+    return cuda_result(code,e);
+}
+
 template<bool OUTPUT_F32,bool GUARDED,bool DECODE>
 static lie_status enqueue(const lie_cuda_q8_0_mm_args *a,lie_cuda_span guard,lie_error *e,
-    bool allow_cluster=true,bool allow_prefill=true) {
+    bool allow_cluster=true,bool allow_prefill=true,bool allow_k32=true) {
     lie_cuda_q8_0_mm_sizes sizes;
     lie_status status=GUARDED?lie_cuda_q8_0_mm_guard_validate(a,guard,&sizes,e):
         lie_cuda_q8_0_mm_validate(a,&sizes,e);
@@ -610,6 +648,14 @@ static lie_status enqueue(const lie_cuda_q8_0_mm_args *a,lie_cuda_span guard,lie
     }
     const dim3 grid(sizes.grid_n,sizes.grid_m);
     if(a->n>=TC_BN) {
+        if constexpr(DECODE)if(allow_k32&&(sizes.partials_bytes||split_k_for(a)==1u)) {
+            const bool async_x=a->input_stride%8u==0u&&(uintptr_t)a->x.data%16u==0u;
+            if(sizes.rows_per_cta==128u)
+                return async_x?launch_k32_decode<128u,OUTPUT_F32,GUARDED,true>(a,guard,sizes,e,allow_cluster):
+                    launch_k32_decode<128u,OUTPUT_F32,GUARDED,false>(a,guard,sizes,e,allow_cluster);
+            return async_x?launch_k32_decode<16u,OUTPUT_F32,GUARDED,true>(a,guard,sizes,e,allow_cluster):
+                launch_k32_decode<16u,OUTPUT_F32,GUARDED,false>(a,guard,sizes,e,allow_cluster);
+        }
         if(sizes.partials_bytes&&sizes.split_k>1u) {
             const bool aligned=(a->input_stride%8u)==0u&&
                 ((uintptr_t)a->x.data%16u)==0u&&
@@ -680,6 +726,15 @@ extern "C" lie_status lie_cuda_q8_0_mm_guarded_enqueue(const lie_cuda_q8_0_mm_ar
 }
 
 #ifdef LIE_CUDA_NUMERIC_TESTS
+extern "C" lie_status lie_test_q8_0_mm_legacy_decode_enqueue(
+    const lie_cuda_q8_0_mm_args *a,lie_cuda_span guard,lie_error *e) {
+    if(!a||a->mode!=LIE_CUDA_QMM_DECODE)return LIE_INVALID;
+    if(guard.data)return a->output_f32?enqueue<true,true,true>(a,guard,e,true,true,false):
+        enqueue<false,true,true>(a,guard,e,true,true,false);
+    return a->output_f32?enqueue<true,false,true>(a,guard,e,true,true,false):
+        enqueue<false,false,true>(a,guard,e,true,true,false);
+}
+
 extern "C" lie_status lie_test_q8_0_mm_legacy_prefill_enqueue(
     const lie_cuda_q8_0_mm_args *a,lie_cuda_span guard,lie_error *e) {
     if(!a)return LIE_INVALID;

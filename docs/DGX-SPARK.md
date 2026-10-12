@@ -33,6 +33,16 @@ with8/0/0 stack bytes, zero local bytes and1024 static shared bytes. No shared
 staging or local-memory instructions appear in the collected PTX.
 This is numerical/functional qualification, without a decode-speed claim.
 
+Eligible dense Q8 decode now adapts four K32 asynchronous stages and direct
+register/ordered-cluster epilogues. Each original34-byte group has an aligned
+32-byte asynchronous bulk copy and one bounded F16 header/tail read through
+transient shared padding; resident weights are unchanged. The21 new-path and
+24 retained-local-fallback comparisons are bitwise exact, as are cluster/
+buffered cases including graph replay. Prefill retains its previous path.
+Source16/32/64 row and split policy remain to be adapted. BM16 reports zero
+stack; BM128 reports8/16 stack bytes, with zero reported LOCAL bytes. This
+increment qualifies functionality, without a phase-specific speed claim.
+
 The reference branch `feature/dgx-spark` starts from `develop` and incorporates
 qualified checkpoint `07427b1`. Its owned C17/CUDA text engine executes all 48
 original layers through the shared session/generation/physical-token benchmark

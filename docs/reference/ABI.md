@@ -2170,7 +2170,17 @@ signed-integer MMA operands followed by original F16 scales in K32 group order
 one FP32 accumulation chain. Cross-CTA/cluster/local reductions retain their
 ordered slice addition. ABI5 supersedes row-count classification with explicit
 mode. Every prefill uses an unsplit FP32 chain; only decode retains split-K.
-K64 raw decode staging remains different from the source's K32 stages.
+Eligible decode now uses four K32 stages through
+`kernels/cuda/qwen4exp_q8_decode.cuh`; prefill and no-partial local split
+retain their preceding bodies. Original34-byte Q8 groups are read in place
+through transient36-byte shared rows, aligned32-byte asynchronous bulk copies
+and bounded native-half header/tail loads. Integer MMA operands and native
+F16 scales retain ordered group FMAs; direct paired stores and ordered cluster
+or buffered reductions preserve output boundaries. ABI5 and stream/buffer
+lifetimes are unchanged. The existing16/128-row and K64-based split planner
+still differ from the source16/32/64 decode policy. GPU comparisons cover21
+new K32 and24 retained local-fallback cases; both sets match the preceding
+decode bitwise. This does not establish complete source-policy parity.
 Component correctness does not qualify original-model quality
 or speed. PP and TG performance acceptance must remain separate, and a benefit
 limited to one path must not be discarded because the other path is unchanged.

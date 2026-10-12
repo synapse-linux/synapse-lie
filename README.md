@@ -264,6 +264,12 @@ Separate PP/TG acceptance remains open; prefill retains its existing path.
 A gain confirmed only for prefill selects that path while decode retains its
 qualified baseline; the corresponding rule applies to a decode-only gain.
 Inconclusive results remain pending, and neither phase rejects a gain in the other.
+Eligible Q8 decode now also uses four asynchronous K32 stages and direct
+register/ordered-cluster epilogues, reading original34-byte blocks in place.
+All21 new-path and24 retained-fallback comparisons are bitwise exact;
+Q8 prefill and cluster/capture checks pass, and the2048+1/TG4 checkpoint
+preserves all four IDs. Source row/split policy and independent speed
+acceptance remain open; prefill retains its preceding implementation.
 Full-model reference parity, quality and performance
 acceptance remain open. Resident weights retain their original encoding. See the [dispatch audit](docs/PROGRESS.md#actual-imported-path-dispatch-verified).
 The recurrent

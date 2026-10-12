@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Provenance and dependency boundaries
 
+`kernels/cuda/qwen4exp_q8_decode.cuh` adapts the retained
+`feature/dgx-spark@89eb38d9`/TensorFold17c73e `qmm_decode.cu` four K32 stages,
+swizzled activation loads, integer MMA/scale FMAs,12MiB row bands and direct
+ordered-cluster epilogues to original GGML Q8_0 blocks. It retains
+`MIT AND Apache-2.0` and existing TensorFold licenses/notices. The transient
+36-byte shared encoding preserves original34-byte resident blocks and native
+F16 scales; no model conversion or persistent repack occurs. The C17 public
+planner/layout/lifetimes and preceding prefill bodies are unchanged. Source
+row/split policy, quality and phase-specific speed remain separate open gates.
+The enhanced synthetic fixture is first-party MIT. No DS4 or sibling-workspace
+source/artifact is introduced.
+
 `kernels/cuda/qwen4exp_expert_decode.cuh` adapts the retained
 `feature/dgx-spark@89eb38d9`/TensorFold `experts.cu` N32/four-warp units,
 two register stages and paired epilogues to original IQ2_XXS/Q2_K encodings.

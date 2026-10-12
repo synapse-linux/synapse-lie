@@ -1,5 +1,54 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark Q8 fully asynchronous bulk copy — October 12, 2026
+
+R2 exits0 and is collected/hash verified and strongly closed. Its21 K32 plus
+24 retained-local decode comparisons,11 Q8 prefill and104 cluster/buffered
+cases pass; unchanged192 prefill-shape cases retain R1 evidence. The model
+preserves `[11,11,68,0]`. Review verifies20 artifact/1026 source hashes and119
+original inputs. Original lease released03:35:16.356283 UTC; fresh two scans
+find no owned identities/groups, compute empty and model metadata unchanged.
+No future grant remains. The following is the completed admission record.
+
+Q8 K32 R1 exits0, is collected/hash verified and strongly closed with original
+lease free at03:27:15.345903 UTC. Its45 decode/K64 comparisons,11 Q8 prefill
+oracles,104 cluster/buffered/capture and192 prefill-shape cases pass; the model
+preserves all four checkpoint IDs. Dedicated `.158` authorization conditionally
+admits `qwen38-q8-k32-build-numeric-20261012-r2`, frozen plan SHA256
+`122a985453fd257b01a992cb1cc99e1311833d8f502d670ed5ad2c1249a32ac2`.
+R2 aligns the32-byte bulk copy for every original Q8 group using a transient
+36-byte shared row and a bounded U16 tail/header. One CUDA object and two C
+fixtures rebuild, preserving119 actual parent inputs and unchanged archive
+members. Only Q8 and104 cluster/capture checks repeat; unchanged192 prefill
+shape checks and CPU contracts retain R1 evidence. After numeric success, the
+same2048+1/TG4 grouped-expert functional case repeats. Bounds, fresh preflight,
+original EX|NB lease, firmware thermal/owned-tree observer and collection/hash/
+two-scan closure match R1 below. No `.157`, model hash/conversion, installation,
+tuning, service, foreign termination, performance/quality claim or future grant.
+
+## Dedicated Spark Q8 K32 staging qualification — October 12, 2026
+
+The grouped-decode window is collected and strongly closed with original lease
+free at03:07:23.889000 UTC. Dedicated `.158` authorization conditionally admits
+`qwen38-q8-k32-build-numeric-20261012-r1`, frozen plan SHA256
+`f541a9742305cd38a4a1a79af9c15a8cc4830ed91af641e620b67af46946502a`.
+One CUDA object and three C fixtures rebuild, checking119 actual parent link
+inputs and preserving unchanged archive members. Q8 decode adapts four source
+K32 stages and direct register/ordered-cluster epilogues to original34-byte
+blocks; native F16 scales and bounded two-byte copies retain resident encoding.
+Existing prefill/local-split bodies and row/split policy remain unchanged.
+Checks compare decode bitwise to K64 and an independent oracle, including
+short chains, odd strides and two-byte bases, then run the existing104
+cluster/buffered/capture and192 prefill-shape comparisons. Only after numeric
+success, one original-model2048+1/TG4 functional case uses grouped experts,
+context262144/BF16 KV, no warmup/MTP/SSD KV, one repetition and90,000MiB
+host/device bounds. Build/each-fixture/model limits are900/300/600 seconds.
+Fresh host/boot/GPU/empty-compute/model-stat checks and original exclusive
+nonblocking lease66306:35395086 precede staging. Firmware thermal/owned-tree
+pidfd observation, collection/hash and two-scan closure apply. No `.157`,
+payload hash/conversion, installation, tuning, service, foreign termination,
+performance/quality acceptance or future grant.
+
 ## Dedicated Spark grouped expert decode qualification — October 12, 2026
 
 The preceding warp-decode window is collected and strongly closed, with the

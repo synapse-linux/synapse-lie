@@ -8,6 +8,10 @@
 #include <stdlib.h>
 #include <string.h>
 
+extern lie_status lie_test_q8_0_mm_legacy_decode_enqueue(
+    const lie_cuda_q8_0_mm_args *,lie_cuda_span,lie_error *);
+static unsigned decode_comparisons,k32_comparisons,prefill_checks;
+
 enum { OUTPUTS = 67, Q8_BLOCK_BYTES = 34, ALL_K_BANDS = 4, FULL_SIGNED_Q8 = 5 };
 typedef struct { void *data; size_t bytes; } allocation;
 
@@ -72,12 +76,12 @@ static int weight_value(uint32_t output, uint32_t col, uint32_t active_band) {
     return (int)((output * 11u + col * 3u) % 15u) - 7;
 }
 
-static int run_case(uint32_t rows, uint32_t output_f32, uint16_t scale_bits,
+static int run_case_offset(uint32_t rows, uint32_t output_f32, uint16_t scale_bits,
                     uint32_t k, uint32_t stride, uint32_t partial_loan,
-                    uint32_t active_band, cudaStream_t stream,uint32_t phase_override) {
+                    uint32_t active_band, cudaStream_t stream,uint32_t phase_override,unsigned weight_offset) {
     const uint32_t mode=phase_override<=LIE_CUDA_QMM_PREFILL?phase_override:
         rows>128u?LIE_CUDA_QMM_PREFILL:LIE_CUDA_QMM_DECODE;
-    allocation x = {0}, weights = {0}, output = {0}, partials = {0};
+    allocation x = {0}, weights = {0}, output = {0}, partials = {0}, legacy = {0};
     uint16_t *host_x = NULL;
     uint8_t *host_weights = NULL;
     void *host_output = NULL;
@@ -112,7 +116,9 @@ static int run_case(uint32_t rows, uint32_t output_f32, uint16_t scale_bits,
         }
 
     if (!device_alloc(&x, x_bytes, host_x) ||
-        !device_alloc(&weights, weight_bytes, host_weights) ||
+        !device_alloc(&weights, weight_bytes+weight_offset, NULL) ||
+        !cuda_ok(cudaMemcpy((uint8_t *)weights.data+weight_offset,host_weights,weight_bytes,
+            cudaMemcpyHostToDevice),"original Q8 offset weights") ||
         !device_alloc(&output, output_bytes, NULL)) goto done;
 
     lie_cuda_q8_0_mm_args args = {
@@ -125,7 +131,7 @@ static int run_case(uint32_t rows, uint32_t output_f32, uint16_t scale_bits,
         .output_f32 = output_f32,
         .stream = stream,
         .x = {x.data, x.bytes},
-        .weights = {weights.data, weights.bytes},
+        .weights = {(uint8_t *)weights.data+weight_offset, weight_bytes},
         .output = {output.data, output.bytes}
     };
     lie_cuda_q8_0_mm_sizes sizes = {0};
@@ -210,16 +216,38 @@ static int run_case(uint32_t rows, uint32_t output_f32, uint16_t scale_bits,
                 goto done;
             }
         }
+    if(mode==LIE_CUDA_QMM_DECODE) {
+        void *host_legacy=malloc(output_bytes);
+        if(!host_legacy)goto done;
+        if(!device_alloc(&legacy,output_bytes,NULL)) {free(host_legacy);goto done;}
+        lie_cuda_q8_0_mm_args before=args;before.output=(lie_cuda_span){legacy.data,legacy.bytes};
+        const int same=lie_test_q8_0_mm_legacy_decode_enqueue(&before,(lie_cuda_span){0},&error)==LIE_OK&&
+            cuda_ok(cudaStreamSynchronize(stream),"complete legacy decode")&&
+            cuda_ok(cudaMemcpy(host_legacy,legacy.data,output_bytes,cudaMemcpyDeviceToHost),"legacy decode output")&&
+            memcmp(host_output,host_legacy,output_bytes)==0;
+        free(host_legacy);
+        if(!same) {fprintf(stderr,"K32/legacy decode differs M=%u K=%u stride=%u split=%u: %s\n",rows,k,stride,sizes.split_k,error.message);goto done;}
+        ++decode_comparisons;
+        if(sizes.partials_bytes||sizes.split_k==1u)++k32_comparisons;
+    } else ++prefill_checks;
     ok = 1;
 done:
     device_free(&x);
     device_free(&weights);
     device_free(&output);
     device_free(&partials);
+    device_free(&legacy);
     free(host_x);
     free(host_weights);
     free(host_output);
     return ok;
+}
+
+static int run_case(uint32_t rows,uint32_t output_f32,uint16_t scale_bits,
+    uint32_t k,uint32_t stride,uint32_t partial_loan,uint32_t active_band,
+    cudaStream_t stream,uint32_t phase_override) {
+    return run_case_offset(rows,output_f32,scale_bits,k,stride,partial_loan,
+        active_band,stream,phase_override,0u);
 }
 
 int main(void) {
@@ -272,9 +300,15 @@ int main(void) {
         for(uint32_t i=0;i<3u&&ok;++i)
             ok=run_case(rows[i],1u,0u,256u,257u,1u,FULL_SIGNED_Q8,stream,phase);
     }
+    for(unsigned f32=0;f32<2u&&ok;++f32) {
+        ok=run_case(1u,f32,0u,32u,32u,0u,FULL_SIGNED_Q8,stream,LIE_CUDA_QMM_DECODE);
+        if(ok)ok=run_case(17u,f32,0u,96u,97u,0u,FULL_SIGNED_Q8,stream,LIE_CUDA_QMM_DECODE);
+        if(ok)ok=run_case(129u,f32,0u,256u,256u,1u,FULL_SIGNED_Q8,stream,LIE_CUDA_QMM_DECODE);
+        if(ok)ok=run_case_offset(17u,f32,0u,96u,96u,0u,FULL_SIGNED_Q8,stream,LIE_CUDA_QMM_DECODE,2u);
+    }
     const int sync_ok = cuda_ok(cudaStreamSynchronize(stream), "final synchronize");
     const int destroy_ok = cuda_ok(cudaStreamDestroy(stream), "destroy stream");
     if(ok&&sync_ok&&destroy_ok)
-        puts("{\"scope\":\"synthetic-original-q8-algorithms\",\"decode_group32_scaled_dot\":true,\"prefill_single_bf16_operand\":true,\"full_signed_q8\":true,\"varying_native_f16_scales\":true,\"ordered_split_k\":true}");
+        printf("{\"decode_comparisons\":%u,\"k32_decode_comparisons\":%u,\"prefill_checks\":%u,\"k32_stages\":4,\"two_byte_weight_base\":true,\"scope\":\"synthetic-original-q8-algorithms\",\"decode_group32_scaled_dot\":true,\"prefill_single_bf16_operand\":true,\"full_signed_q8\":true,\"varying_native_f16_scales\":true,\"ordered_split_k\":true}\n",decode_comparisons,k32_comparisons,prefill_checks);
     return ok && sync_ok && destroy_ok ? 0 : 1;
 }
