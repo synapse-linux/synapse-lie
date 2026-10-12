@@ -1,0 +1,90 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "aggregate": {
+    "candidate": {
+      "decode_tps": 12.785443050709235,
+      "prefill_tps": 415.13910649292194
+    },
+    "control": {
+      "decode_tps": 12.787472404839349,
+      "prefill_tps": 403.7271165012989
+    }
+  },
+  "all_command_exit_codes_zero": true,
+  "candidate_delta_percent": {
+    "decode_tps": -0.015869861266293306,
+    "prefill_tps": 2.826659276820287
+  },
+  "caveat": "OFF control PP samples drift from 408.849 to 398.732 t/s; the candidate remains above both, but a fresh control replication is needed before a stable effect size is claimed.",
+  "collection_artifacts_verified": 46,
+  "decision": {
+    "decode": "unchanged dispatch; observed -0.016% is noncausal",
+    "prefill": "retain ON in prefill; both candidate samples exceed both controls, +2.827% observed, repeat with stable control before whole-curve promotion",
+    "quality": "diagnostic only; no automatic numerical veto"
+  },
+  "external_scan_sha256": [
+    "9a0426e8ece085e46df03615a58f0c3f62c9169b0991cebbf7c238636bcc5e46",
+    "2765e9b17fb885052f157967099f67caf36b7dd59a80d474ea35615c764ac70a"
+  ],
+  "fixed_geometry": {
+    "cache": "off",
+    "changed_switch": "IQ2_COMPACT_PREFETCH only",
+    "chunk": 2048,
+    "context_capacity": 16512,
+    "model": "GLM-5.3-Flash-Q2 original antirez",
+    "order": [
+      "candidate-a",
+      "control-a",
+      "control-b",
+      "candidate-b"
+    ],
+    "physical_ids": 16384,
+    "tg": 128,
+    "users": 1
+  },
+  "input_sha256": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+  "plan_sha256": "5369351aeada229b8931511e2a3517403fe4b1539fcb44086392de68e8298115",
+  "release_sha256": "cc2cd912d00f18cf732a3c391d0b3aead895ec1bf3b7bd46011d0b9c90fe003d",
+  "review_sha256": "17fed05dbbc2f675b7b4a4c7a2deb545a66b4eb30ff2975e178453e4508a3304",
+  "run_id": "glm53-iq2-compact-prefetch-core16k-157-20261012-r1",
+  "samples": {
+    "candidate-a": {
+      "bench_sha256": "2dae0440af8e5c03d5eb5561a07473e3fdb1c3f62e326b7b036e52381d5660fc",
+      "decode_ns": 10018691898,
+      "decode_tps": 12.776119008665416,
+      "first_token_ns": 41382349457,
+      "prefill_ns": 39342620022,
+      "prefill_tps": 416.4440495025047,
+      "total_ns": 52008779190
+    },
+    "candidate-b": {
+      "bench_sha256": "1bd587a5d68d906929ec2e3e72467a1e26fba691edce4dc1a2c25743f74f87dd",
+      "decode_ns": 10004079232,
+      "decode_tps": 12.794780712108619,
+      "first_token_ns": 41576987855,
+      "prefill_ns": 39589958209,
+      "prefill_tps": 413.84231611225647,
+      "total_ns": 52207812991
+    },
+    "control-a": {
+      "bench_sha256": "eaa6f3eb2257eab57e028e6dee8eae3182ec7d9d50a7f04b192aa6c72841a093",
+      "decode_ns": 10006097102,
+      "decode_tps": 12.792200464896109,
+      "first_token_ns": 43448758594,
+      "prefill_ns": 40073426348,
+      "prefill_tps": 408.8494918732523,
+      "total_ns": 54067281671
+    },
+    "control-b": {
+      "bench_sha256": "0750d1b0834954f77b16fd89b2c325a4627961f06f7594de28a68f7f2acf4df5",
+      "decode_ns": 10013496442,
+      "decode_tps": 12.782747838519679,
+      "first_token_ns": 43648804964,
+      "prefill_ns": 41090306928,
+      "prefill_tps": 398.73150689063164,
+      "total_ns": 54286526000
+    }
+  },
+  "schema": "synapse-lie.glm53-incremental-result.v1",
+  "strong_closure_sha256": "d2db5061d222e22611994c29a3cb0e4889e2d48fab0b3f83cc9e9254cfddc361"
+}

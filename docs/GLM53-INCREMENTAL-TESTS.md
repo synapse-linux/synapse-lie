@@ -37,7 +37,7 @@ test the fixed 2K/8K/16K/32K/64K/128K curve.
 | Sparse PV normalization | `PV_SUM_IN_PV` versus packed-probability path | 16K, 128K | Mutually exclusive route; isolate |
 | Sparse PV LDS staging | `PV_LDS_DOUBLE` | 16K, 128K | Source-connected; measure full request |
 | IQ2 paired gate/up | `IQ2_PAIR_BM256` | 128K, or a 16K control repeat | Fresh `.157` 16K BAAB: ON 413.904 versus OFF 417.437 PP t/s (−0.846% observed, overlapping/drifting samples). No measured gain; retain both saved variants, do not count this as a positive increment or discard the adaptation after one window |
-| IQ2 scale and prefetch | `IQ2_SCALE_REUSE`, then `IQ2_COMPACT_PREFETCH` | 16K, 128K | Combined compact/PV result +0.839% PP; separate |
+| IQ2 scale and prefetch | `IQ2_SCALE_REUSE`, then `IQ2_COMPACT_PREFETCH` | Fresh 16K control repeat, then 128K | Compact prefetch ON 415.139 versus OFF 403.727 PP t/s (+2.827%) in fresh `.157` BAAB; both candidate samples exceed both controls, but controls drift. Retain prefill candidate and repeat before whole-curve promotion. Scale reuse is separate and untested |
 | IQ2 tiling | `IQ2_PAIR80`, then `IQ2_PAIR_ADAPTIVE` | 16K, 128K | Shape alternatives; isolate each |
 | Q2 down tiles | `Q2_DOWN_BM256` | 16K, 128K | −3.19% / +1.06% PP one-shot; context dispatch may be useful |
 | Q2 down load pipeline | `Q2_DOWN_PACKED_PIPELINE` | 16K, 128K | +0.67% PP in one repeat-control screen; confirm |
@@ -107,3 +107,11 @@ t/s (−0.846% observed), with candidate samples 418.985/408.944 and controls
 t/s). The source adaptation remains available, but this window supplies no
 positive increment to compose. All four original-model requests, independent
 review, 46/46 hashes, five-FD release and two external closure scans passed.
+
+The [IQ2 compact-prefetch 16K comparison](../config/glm53-iq2-compact-prefetch-core16k-157-20261012-r1-results.json)
+changed only that prefill switch. ON measured 415.139 versus OFF 403.727 PP
+t/s (+2.827%), with candidate samples 416.444/413.842 above controls
+408.849/398.732. The controls drifted, so retain the increment but repeat
+before treating its size as stable. Decode dispatch was unchanged (12.785
+versus 12.787 TG t/s). Four requests, independent review, 46/46 artifact
+hashes, five-FD release and both external closure scans passed.

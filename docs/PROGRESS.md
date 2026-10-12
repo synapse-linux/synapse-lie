@@ -1,5 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM IQ2 compact prefetch isolated at 16K — 2026-10-12 UTC
+
+The saved original-weight IQ2 compact-prefetch switch was isolated in four
+C1 16K/chunk2048/TG128/cache-off requests on `.157`. ON measured 415.139
+PP t/s versus 403.727 OFF (+2.827% observed), with both ON samples
+416.444/413.842 above both OFF samples 408.849/398.732. Decode dispatch
+was identical (12.785 versus 12.787 TG t/s). Retain ON for prefill; the
+control drift requires a fresh repeat before claiming a stable effect size.
+This result is separate from the paired BM256 tile comparison, which showed
+no positive 16K increment. All four requests, independent review, 46/46
+artifact hashes, release of the original five FDs and two external closure
+scans passed. No quality diagnostic veto was applied.
+[Exact samples and closure hashes](../config/glm53-iq2-compact-prefetch-core16k-157-20261012-r1-results.json).
+
 ## GLM IQ2 paired BM256 isolated at 16K — 2026-10-12 UTC
 
 Four original-model C1 requests on `.157` compared the saved IQ2 gate/up
