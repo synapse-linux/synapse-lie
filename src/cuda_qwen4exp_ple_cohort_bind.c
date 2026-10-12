@@ -12,6 +12,12 @@ static int span(const void *p,uint64_t bytes,size_t alignment) {
     uintptr_t at=(uintptr_t)p;
     return at&&!(at%alignment)&&bytes<=UINTPTR_MAX-at;
 }
+static int overlap(const void *a,uint64_t an,const void *b,uint64_t bn) {
+    uintptr_t x=(uintptr_t)a,y=(uintptr_t)b;
+    if(!an||!bn)return 0;
+    if(!x||!y||an>UINTPTR_MAX-x||bn>UINTPTR_MAX-y)return 1;
+    return x<y+bn&&y<x+an;
+}
 
 lie_status lie_cuda_qwen4exp_compute_bind_ple_cohort_stage(
     lie_cuda_qwen4exp_compute_args *compute,lie_cuda_qwen_state *const *states,
@@ -71,7 +77,7 @@ lie_status lie_cuda_qwen4exp_compute_bind_ple_cohort_stage(
     if(!span(stage->joined_ids,id_bytes,_Alignof(int32_t))||
        !span(joined_ids_device.data,id_bytes,_Alignof(int32_t))||
        joined_ids_device.bytes<id_bytes||
-       joined_ids_device.data==stage->joined_ids||
+       overlap(joined_ids_device.data,id_bytes,stage->joined_ids,id_bytes)||
        !span(stage->ple_words_host,stage->ple_words_bytes,_Alignof(uint16_t)))
         return fail(e,LIE_INVALID,"Qwen4Exp PLE cohort host outputs or device IDs are no longer valid");
     return lie_cuda_qwen4exp_compute_bind_cohort(compute,states,state_tickets,

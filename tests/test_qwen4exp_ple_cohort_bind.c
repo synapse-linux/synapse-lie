@@ -2,6 +2,7 @@
 /* Joined PLE gather witness -> complete cohort compute binder handoff. */
 #include "lie/cuda_qwen4exp_ple_stage.h"
 #include <assert.h>
+#include <stdint.h>
 #include <string.h>
 
 struct lie_qwen4exp_gguf { uint32_t marker; };
@@ -68,6 +69,10 @@ int main(void) {
     assert(lie_cuda_qwen4exp_compute_bind_ple_cohort_stage(&compute,states,
         tickets,2u,layers,48u,&ple,&stage,&result,
         (lie_cuda_span){joined_ids,sizeof(joined_ids)},
+        LIE_CUDA_QMM_DECODE,NULL)==LIE_INVALID);
+    assert(lie_cuda_qwen4exp_compute_bind_ple_cohort_stage(&compute,states,
+        tickets,2u,layers,48u,&ple,&stage,&result,
+        (lie_cuda_span){(uint8_t *)joined_ids+sizeof(int32_t),sizeof(joined_ids)},
         LIE_CUDA_QMM_DECODE,NULL)==LIE_INVALID);
     assert(calls==0u);
     assert(lie_cuda_qwen4exp_compute_bind_ple_cohort_stage(&compute,states,
