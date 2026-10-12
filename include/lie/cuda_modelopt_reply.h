@@ -11,7 +11,7 @@ extern "C" {
  * are reusable GPU owners on the model's existing queue. A serial request
  * retains these four owners until release/close. */
 typedef struct {
-    lie_grammar *grammar;
+    lie_grammar_constraint *grammar;
     lie_cuda_grammar_mask *mask;
     lie_probabilities *probabilities;
     lie_cuda_logprob_capture *capture;

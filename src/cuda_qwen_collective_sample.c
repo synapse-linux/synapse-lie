@@ -42,9 +42,9 @@ lie_status lie_cuda_qwen_collective_sample_begin(lie_cuda_qwen_collective *p,lie
         const lie_qcol_segment s=b->segments[i];if(!s.logits || s.at!=(uint32_t)starts[i])return fail(e,"Main sampling rows differ from original decode segments");
         starts[i+1]=starts[i]+(int32_t)s.rows;
         if(p->grammars[s.slot]) {
-            lie_grammar_window *w=p->grammar_windows+s.slot;
+            lie_grammar_constraint_window *w=p->grammar_windows+s.slot;
             if(!(p->grammar_prepared&(1u<<s.slot)) || w->rows!=s.rows)return fail(e,"Original sampled rows have no prepared grammar window");
-            TRY(lie_grammar_window_validate(p->grammars[s.slot],w,e));grammar=1;
+            TRY(lie_grammar_constraint_window_validate(p->grammars[s.slot],w,e));grammar=1;
         }
         for(uint32_t row=0;row<s.rows;++row) {
             uint32_t at=s.at+row;uint64_t position=(uint64_t)p->positions[s.slot]+row+1;

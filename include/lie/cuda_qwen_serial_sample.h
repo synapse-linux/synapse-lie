@@ -17,7 +17,7 @@ typedef enum {
 typedef struct {
     uint32_t abi_version,struct_bytes;
     lie_draft_sampling sampling; /* Original immutable single-engine profile. */
-    lie_grammar *grammar; /* Fresh original reply constraint; borrowed/held. */
+    lie_grammar_constraint *grammar; /* Fresh original reply constraint; borrowed/held. */
     lie_probabilities *probabilities; /* Borrowed/held; exclusive with grammar. */
     const lie_cuda_logprob_lse_bundle *logprob_lse; /* Outlives checked close. */
 } lie_cuda_qwen_serial_sample_options;

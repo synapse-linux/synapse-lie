@@ -58,14 +58,14 @@ lie_status lie_cuda_qwen_requests_logprob_resources(lie_cuda_qwen_collective *,l
  * external matcher/compiler storage is reported separately, never as exact fit.
  * Bind after Stream creation and before prefill; no live replacement. A slot
  * with a probability collector is refused by the original generate policy. */
-lie_status lie_cuda_qwen_requests_grammar_bind(lie_cuda_qwen_collective *,uint32_t slot,lie_stream *,lie_grammar *,lie_error *);
+lie_status lie_cuda_qwen_requests_grammar_bind(lie_cuda_qwen_collective *,uint32_t slot,lie_stream *,lie_grammar_constraint *,lie_error *);
 /* Configure this model's exact serialized original TokenizerInfo once, before
  * its first structured reply. Copies the counted artifact within the same
  * finite C metadata budget; compiler construction remains lazy. No configure
  * means no compiler/tokenizer storage. The core reuses this model's compiler
  * and original bounded compiled-grammar cache across replies/resident trials.
  * Configured vocabulary must equal the checkpoint logits width. */
-lie_status lie_cuda_qwen_requests_grammar_configure(lie_cuda_qwen_collective *,const lie_grammar_compiler_options *,lie_error *);
+lie_status lie_cuda_qwen_requests_grammar_configure(lie_cuda_qwen_collective *,const lie_grammar_constraint_compiler_options *,lie_error *);
 /* Original request refusal's model preflight. Reuses lazy model compiler and
  * cache; constructs no matcher, reply mask, Stream, CUDA work or worker. */
 lie_status lie_cuda_qwen_requests_grammar_validate_spec(lie_cuda_qwen_collective *,const lie_grammar_spec *,lie_error *);

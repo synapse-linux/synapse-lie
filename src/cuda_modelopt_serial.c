@@ -68,7 +68,7 @@ static lie_status release_reply(lie_cuda_modelopt_serial *r,lie_error *e) {
         r->reply_holds&=~2u;
     }
     if(r->reply_holds&1) {
-        s=lie_grammar_release(r->reply.grammar,e);
+        s=lie_grammar_constraint_release(r->reply.grammar,e);
         if(s!=LIE_OK)return s;
         r->reply_holds&=~1u;
     }
@@ -80,7 +80,7 @@ static lie_status hold_reply(lie_cuda_modelopt_serial *r,
     r->reply=*reply;
     lie_status s=LIE_OK;
     if(reply->grammar) {
-        s=lie_grammar_hold(reply->grammar,e);
+        s=lie_grammar_constraint_hold(reply->grammar,e);
         if(s!=LIE_OK)goto failed;
         r->reply_holds|=1;
         s=lie_cuda_grammar_mask_hold(reply->mask,e);
@@ -109,8 +109,8 @@ static lie_status validate_reply(lie_cuda_modelopt_serial *r,
        (reply->grammar && reply->probabilities))
         return fail(e,LIE_INVALID,"Invalid ModelOpt serial reply controls");
     if(reply->grammar) {
-        lie_grammar_status grammar;
-        lie_status s=lie_grammar_snapshot(reply->grammar,&grammar,e);
+        lie_grammar_constraint_status grammar;
+        lie_status s=lie_grammar_constraint_snapshot(reply->grammar,&grammar,e);
         if(s!=LIE_OK)return s;
         lie_cuda_grammar_mask_status mask;
         s=lie_cuda_grammar_mask_snapshot(reply->mask,&mask,e);

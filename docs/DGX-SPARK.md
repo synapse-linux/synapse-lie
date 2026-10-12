@@ -593,7 +593,7 @@ above.
 | [x] PLE next-piece futures (source binding; GPU acceptance pending) | Forecast raw active tail before current gather; exact U32-key depth-two cache; independent future/direct lanes and shared SSD gather pool. Four pinned outputs remain loaned through H2D/state completion. Runtime ABI6 and bench bind this path, with explicit off fallback. |
 | [ ] Request prefix cache | Longest-match retention/fork/restore of complete recurrent/KV/PLE/history state, tied to Q2 request slots. Dynamic allocation itself is already connected. |
 | [x] Request memory policy (C17 binding; collective build pending) | TensorFold admission, wait/termination, cache growth/finish and output-limit policy is restored under `lie_qwen_request_policy`, separate from LIE text-prefix cache policy. Collective sources bind it; the legacy grammar adapter currently prevents the complete collective target from compiling. |
-| [ ] Complete sampling binding | A nonblocking single-request Q2 adapter now sends committed BF16 logits through the shared GPU sampler for greedy/top-k/top-p/min-p and returns physical IDs. MultiDecoder cohort sampling, request history/penalties, grammar masks and logprob capture remain unbound. |
+| [ ] Complete sampling binding | A nonblocking single-request Q2 adapter sends committed BF16 logits through the shared GPU sampler for greedy/top-k/top-p/min-p. The original C17 grammar controller and CUDA mask are now wired into collective/serial source paths; full sampling still lacks MultiDecoder cohort sampling and request history/penalties. XGrammar-enabled and CUDA acceptance remain pending. |
 
 Text/tokenizer/request preparation and the Q2 provider for HTTP/direct client
 selection also need integration; these are client/core bindings rather than

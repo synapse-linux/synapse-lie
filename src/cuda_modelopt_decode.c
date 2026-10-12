@@ -31,7 +31,7 @@ struct lie_cuda_modelopt_decode {
     lie_cuda_modelopt_compute_args output;
     lie_draft_sampling sampling;
     lie_cuda_modelopt_reply reply;
-    lie_grammar_window grammar_window;
+    lie_grammar_constraint_window grammar_window;
     uint64_t *ids,*positions;
     int32_t *tokens,*picks;
     int32_t starts[2];uint32_t slot;
@@ -359,7 +359,7 @@ lie_status lie_cuda_modelopt_decode_advance(lie_cuda_modelopt_decode *r,
             return poison(r,fail(e,LIE_BACKEND_FAILED,"ModelOpt decode output differs from owned logits"));
         if(r->reply.grammar) {
             const int32_t root=0,parent=-1;
-            s=lie_grammar_prepare(r->reply.grammar,&root,&parent,1,
+            s=lie_grammar_constraint_prepare(r->reply.grammar,&root,&parent,1,
                 &r->grammar_window,e);
             if(s!=LIE_OK)return poison(r,s);
             s=lie_cuda_grammar_mask_begin(r->reply.mask,
@@ -433,7 +433,7 @@ lie_status lie_cuda_modelopt_decode_advance(lie_cuda_modelopt_decode *r,
         if(s!=LIE_OK)return poison(r,s);
         if(!complete)return LIE_OK;
         if(r->reply.grammar) {
-            s=lie_grammar_advance(r->reply.grammar,r->picks,r->kept,e);
+            s=lie_grammar_constraint_advance(r->reply.grammar,r->picks,r->kept,e);
             if(s!=LIE_OK)return poison(r,s);
         }
         ++r->rounds;r->phase=LIE_MODELOPT_DECODE_DONE;

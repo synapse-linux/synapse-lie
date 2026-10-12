@@ -96,13 +96,13 @@ lie_status lie_cuda_qwen_serial_request_begin(lie_cuda_qwen_serial_request *r,co
     if(w->drafts && p->options.resources.depth && (!p->mtp_tokens || !lie_cuda_qwen_weights_mtp(p->compute.weights)))
         return fail(e,LIE_INVALID,"Original speculative request requires the resident MTP model");
     if(w->sample.grammar) {
-        lie_grammar_status g;TRY(lie_grammar_snapshot(w->sample.grammar,&g,e));
+        lie_grammar_constraint_status g;TRY(lie_grammar_constraint_snapshot(w->sample.grammar,&g,e));
         if(g.failed || g.vocabulary!=p->compute.c->vocab || g.maximum_rows<p->options.resources.depth+1 || g.windows || g.advanced_tokens || g.holds)
             return fail(e,LIE_INVALID,"Original request requires a fresh exclusive reply grammar");
     }
     if(w->sample.probabilities) {uint32_t v;TRY(lie_probabilities_vocabulary(w->sample.probabilities,&v,e));
         if(v!=p->compute.c->vocab)return fail(e,LIE_INVALID,"Original reply probabilities differ from model vocabulary");}
-    if(w->sample.grammar) {TRY(lie_grammar_hold(w->sample.grammar,e));r->pending_grammar=1;}
+    if(w->sample.grammar) {TRY(lie_grammar_constraint_hold(w->sample.grammar,e));r->pending_grammar=1;}
     if(w->sample.probabilities) {TRY(lie_probabilities_hold(w->sample.probabilities,e));r->pending_probabilities=1;}
     r->input=*w;r->input.tokens=NULL;r->input.points=NULL;memcpy(r->tokens,w->tokens,(size_t)w->rows*4);
     if(w->point_count)memcpy(r->points,w->points,(size_t)w->point_count*8);
@@ -111,7 +111,7 @@ lie_status lie_cuda_qwen_serial_request_begin(lie_cuda_qwen_serial_request *r,co
     r->active=1;return LIE_OK;
 }
 static lie_status pending_release(lie_cuda_qwen_serial_request *r,lie_error *e) {
-    if(r->pending_grammar) {TRY(lie_grammar_release(r->input.sample.grammar,e));r->pending_grammar=0;}
+    if(r->pending_grammar) {TRY(lie_grammar_constraint_release(r->input.sample.grammar,e));r->pending_grammar=0;}
     if(r->pending_probabilities) {TRY(lie_probabilities_release(r->input.sample.probabilities,e));r->pending_probabilities=0;}return LIE_OK;
 }
 static lie_status emit(void *arg,const int32_t *tokens,uint32_t count,uint32_t *stop,lie_error *e) {

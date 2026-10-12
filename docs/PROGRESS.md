@@ -7,12 +7,13 @@
 The TensorFold request/KV memory policy is now restored as a separate C17
 `lie_qwen_request_policy` contract, distinct from LIE's text-prefix/protocol
 `lie_cache_policy`. Spark collective admission, slot accounting, growth,
-termination and output-limit bindings now use the request-policy ABI. The
-ported policy owner test passes with strict C17 warnings. The collective build
-still cannot be accepted: its older grammar adapter expects `lie_grammar` /
-`lie_grammar_window` / compiler APIs absent from the current grammar contracts;
-that adapter must be ported before the full collective can compile. No GPU
-build or run was started.
+termination and output-limit bindings use the request-policy ABI. The original
+TensorFold `Constraint._window` controller is likewise restored as the
+namespaced `lie_grammar_constraint` module, separate from the newer byte-level
+grammar runtime. Collective, serial and ModelOpt controller call sites use the
+separate ABI. Both modules build with strict C17 warnings; the request-policy
+owner and grammar-request CPU tests pass. XGrammar-enabled C++ integration and
+the CUDA build/model run remain unverified; no GPU run was started.
 
 PLE next-piece futures are now bound to the original BF16 GGUF table and the
 Q2 runtime/bench (runtime ABI6). The existing Spark depth-two read-ahead and

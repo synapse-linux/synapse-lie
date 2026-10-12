@@ -121,8 +121,8 @@ static lie_status submit_tail(lie_cuda_grammar_mask *p,lie_error *e) {
     if(bridge.phase!=LIE_CUDA_COMPLETION_IDLE)return fail(e,LIE_INVALID,"Original grammar tail cannot hand off an active completion");
     p->state.handoff_generation=bridge.generation;p->state.phase=LIE_GMASK_SUBMITTED;return LIE_OK;
 }
-lie_status lie_cuda_grammar_mask_begin(lie_cuda_grammar_mask *p,lie_cuda_span logits,uint32_t width,uint32_t offset,const lie_grammar_window *w,lie_cuda_span guard,lie_error *e) {
-    TRY(owner(p,0,e));if(p->state.phase!=LIE_GMASK_IDLE || !external(p,w,sizeof(*w),_Alignof(lie_grammar_window)) || !w->rows || w->rows>p->sizes.maximum_rows ||
+lie_status lie_cuda_grammar_mask_begin(lie_cuda_grammar_mask *p,lie_cuda_span logits,uint32_t width,uint32_t offset,const lie_grammar_constraint_window *w,lie_cuda_span guard,lie_error *e) {
+    TRY(owner(p,0,e));if(p->state.phase!=LIE_GMASK_IDLE || !external(p,w,sizeof(*w),_Alignof(lie_grammar_constraint_window)) || !w->rows || w->rows>p->sizes.maximum_rows ||
        !width || width>p->sizes.maximum_columns || w->words!=p->sizes.words || w->constrained_rows>w->rows)return fail(e,LIE_INVALID,"Invalid original grammar mask window");
     uint64_t bytes=(uint64_t)w->rows*width*2,k=w->constrained_rows,packed=k*p->sizes.words*4;
     if(!external(p,logits.data,bytes,2) || bytes>logits.bytes || !external(p,guard.data,4,4) || guard.bytes<4 || overlap(logits.data,bytes,guard.data,4) ||

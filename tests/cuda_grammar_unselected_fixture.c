@@ -17,7 +17,7 @@ lie_status lie_cuda_grammar_mask_create(lie_cuda_memory *m,lie_cuda_completion *
     (void)m;(void)c;(void)o;(void)p;return unavailable(e);
 }
 lie_status lie_cuda_grammar_mask_begin(lie_cuda_grammar_mask *p,lie_cuda_span l,uint32_t columns,uint32_t offset,
-    const lie_grammar_window *w,lie_cuda_span g,lie_error *e) {
+    const lie_grammar_constraint_window *w,lie_cuda_span g,lie_error *e) {
     (void)p;(void)l;(void)columns;(void)offset;(void)w;(void)g;return unavailable(e);
 }
 lie_status lie_cuda_grammar_mask_observe(lie_cuda_grammar_mask *p,uint32_t *ready,lie_error *e) {(void)p;(void)ready;return unavailable(e);}

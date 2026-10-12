@@ -71,7 +71,7 @@ lie_status lie_cuda_qwen_serial_fallback_begin(lie_cuda_qwen_serial_fallback *f,
     lie_cuda_completion_state cs;TRY(lie_cuda_completion_snapshot(p->compute.completion,&cs,e));
     if(cs.phase!=LIE_CUDA_COMPLETION_IDLE)return fail(e,LIE_INVALID,"Original fallback admission retains a foreign completion");
     if(r->sample.grammar) {
-        lie_grammar_status g;TRY(lie_grammar_snapshot(r->sample.grammar,&g,e));
+        lie_grammar_constraint_status g;TRY(lie_grammar_constraint_snapshot(r->sample.grammar,&g,e));
         if(g.failed || g.vocabulary!=p->compute.c->vocab || g.maximum_rows<p->options.resources.depth+1 || g.windows || g.advanced_tokens || g.holds)
             return fail(e,LIE_INVALID,"Original fallback requires a fresh exclusive reply grammar");
     }
@@ -80,7 +80,7 @@ lie_status lie_cuda_qwen_serial_fallback_begin(lie_cuda_qwen_serial_fallback *f,
     /* Keep the actual reply alive while this accepted request is awaiting its
      * first SDK/profile step. Transfer the hold atomically on the creator's
      * bounded step before the main consumer takes its own fresh hold. */
-    if(r->sample.grammar) {TRY(lie_grammar_hold(r->sample.grammar,e));f->pending_grammar=1;}
+    if(r->sample.grammar) {TRY(lie_grammar_constraint_hold(r->sample.grammar,e));f->pending_grammar=1;}
     if(r->sample.probabilities) {TRY(lie_probabilities_hold(r->sample.probabilities,e));f->pending_probabilities=1;}
     f->request=*r;f->request.tokens=NULL;memcpy(f->tokens,r->tokens,(size_t)r->rows*4);f->rows=r->rows;f->count=(uint32_t)count;
     f->first=0;f->callback_stopped=f->has_decode=f->decode_borrowed=f->aborted=0;f->decoded=(lie_cuda_qwen_serial_decode_result){0};
@@ -106,7 +106,7 @@ static lie_status progress(lie_cuda_qwen_serial_fallback *f,lie_error *e) {
     lie_cuda_qwen_serial *p=f->twin;
     if(f->phase==LIE_QFB_SAMPLE) {
         lie_cuda_qwen_serial_sample_options o=f->request.sample;lie_cuda_qwen_serial_sample *s=NULL;
-        if(f->pending_grammar) {TRY(lie_grammar_release(o.grammar,e));f->pending_grammar=0;}
+        if(f->pending_grammar) {TRY(lie_grammar_constraint_release(o.grammar,e));f->pending_grammar=0;}
         if(f->pending_probabilities) {TRY(lie_probabilities_release(o.probabilities,e));f->pending_probabilities=0;}
         lie_status r=lie_cuda_qwen_serial_sample_create(p,&o,&s,e);f->sample=s;
         if(r!=LIE_OK)return r;
@@ -184,7 +184,7 @@ static lie_status release_owned(lie_cuda_qwen_serial_fallback *f,lie_error *e) {
     lie_cuda_qwen_serial_decode *d=f->decode;lie_status r=lie_cuda_qwen_serial_decode_close(&d,e);f->decode=d;TRY(r);
     lie_cuda_qwen_serial_sample *s=f->sample;r=lie_cuda_qwen_serial_sample_close(&s,e);f->sample=s;TRY(r);
     lie_cuda_qwen_serial_prefill *p=f->prefill;r=lie_cuda_qwen_serial_prefill_close(&p,e);f->prefill=p;TRY(r);
-    if(f->pending_grammar) {TRY(lie_grammar_release(f->request.sample.grammar,e));f->pending_grammar=0;}
+    if(f->pending_grammar) {TRY(lie_grammar_constraint_release(f->request.sample.grammar,e));f->pending_grammar=0;}
     if(f->pending_probabilities) {TRY(lie_probabilities_release(f->request.sample.probabilities,e));f->pending_probabilities=0;}
     return LIE_OK;
 }

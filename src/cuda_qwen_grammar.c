@@ -35,12 +35,12 @@ lie_status lie_qcol_grammar_unbind(lie_cuda_qwen_collective *p,uint32_t slot,lie
         p->grammar_sizes[slot]=(lie_cuda_grammar_mask_sizes){0};
     }
     if(p->grammar_stream_retained&bit){TRY(lie_stream_release(p->grammar_streams[slot],e));p->grammar_stream_retained&=~bit;}
-    if(p->grammar_retained&bit){TRY(lie_grammar_release(p->grammars[slot],e));p->grammar_retained&=~bit;}
+    if(p->grammar_retained&bit){TRY(lie_grammar_constraint_release(p->grammars[slot],e));p->grammar_retained&=~bit;}
     if(p->grammar_owned&bit) {
-        lie_grammar_status g;TRY(lie_grammar_snapshot(p->grammars[slot],&g,e));
-        TRY(lie_grammar_close(p->grammars+slot,e));p->sizes.metadata_bytes-=g.metadata_bytes;p->grammar_owned&=~bit;
+        lie_grammar_constraint_status g;TRY(lie_grammar_constraint_snapshot(p->grammars[slot],&g,e));
+        TRY(lie_grammar_constraint_close(p->grammars+slot,e));p->sizes.metadata_bytes-=g.metadata_bytes;p->grammar_owned&=~bit;
     }
-    p->grammar_streams[slot]=NULL;p->grammars[slot]=NULL;p->grammar_windows[slot]=(lie_grammar_window){0};
+    p->grammar_streams[slot]=NULL;p->grammars[slot]=NULL;p->grammar_windows[slot]=(lie_grammar_constraint_window){0};
     p->grammar_pending&=~bit;p->grammar_prepared&=~bit;return LIE_OK;
 }
 lie_status lie_qcol_grammars_close(lie_cuda_qwen_collective *p,lie_error *e) {
@@ -51,13 +51,13 @@ lie_status lie_qcol_grammars_close(lie_cuda_qwen_collective *p,lie_error *e) {
         TRY(lie_qcol_grammar_unbind(p,slot,e));
     }
     if(p->grammar_compiler) {
-        size_t bytes=lie_grammar_compiler_storage();TRY(lie_grammar_compiler_close(&p->grammar_compiler,e));p->sizes.metadata_bytes-=bytes;
+        size_t bytes=lie_grammar_constraint_compiler_storage();TRY(lie_grammar_constraint_compiler_close(&p->grammar_compiler,e));p->sizes.metadata_bytes-=bytes;
     }
     if(p->grammar_tokenizer_info){p->sizes.metadata_bytes-=p->grammar_compiler_options.tokenizer_info_bytes;free(p->grammar_tokenizer_info);p->grammar_tokenizer_info=NULL;}
-    p->grammar_compiler_options=(lie_grammar_compiler_options){0};
+    p->grammar_compiler_options=(lie_grammar_constraint_compiler_options){0};
     return LIE_OK;
 }
-lie_status lie_cuda_qwen_requests_grammar_bind(lie_cuda_qwen_collective *p,uint32_t slot,lie_stream *stream,lie_grammar *g,lie_error *e) {
+lie_status lie_cuda_qwen_requests_grammar_bind(lie_cuda_qwen_collective *p,uint32_t slot,lie_stream *stream,lie_grammar_constraint *g,lie_error *e) {
     TRY(lie_qcol_owner(p,0,e));
     if(slot>=p->options.slots || p->phase!=LIE_QCOL_IDLE || lie_qcol_request_active(p) || p->warm_active || p->grammar_pending)
         return fail(e,LIE_INVALID,"Original grammar binding requires exclusive request admission");
@@ -72,7 +72,7 @@ lie_status lie_cuda_qwen_requests_grammar_bind(lie_cuda_qwen_collective *p,uint3
         return fail(e,LIE_INVALID,"Original grammar binding requires an admitted unused request");
     if(p->probabilities[slot])return fail(e,LIE_INVALID,"Original structured output cannot be combined with logprobs");
     if(p->grammars[slot] || p->grammar_masks[slot])return fail(e,LIE_INVALID,"Original grammar binding requires explicit unbind before replacement");
-    lie_grammar_status gs;lie_stream_status ss;TRY(lie_grammar_snapshot(g,&gs,e));TRY(lie_stream_snapshot(stream,&ss,e));
+    lie_grammar_constraint_status gs;lie_stream_status ss;TRY(lie_grammar_constraint_snapshot(g,&gs,e));TRY(lie_stream_snapshot(stream,&ss,e));
     if(gs.failed || gs.vocabulary!=p->c->vocab || gs.maximum_rows<p->options.depth+1 || gs.windows || gs.advanced_tokens ||
        ss.vocabulary!=p->c->vocab || ss.depth!=p->options.depth || ss.prompt_rows!=p->prompt_rows[slot] ||
        ss.count>p->output_limits[slot] || ss.started || ss.outputs || ss.done)
@@ -85,7 +85,7 @@ lie_status lie_cuda_qwen_requests_grammar_bind(lie_cuda_qwen_collective *p,uint3
         .pinned_budget_bytes=p->options.pinned_budget_bytes-p->sizes.pinned_bytes,
         .metadata_budget_bytes=p->options.metadata_budget_bytes-p->sizes.metadata_bytes};
     lie_cuda_grammar_mask_sizes z;TRY(lie_cuda_grammar_mask_plan(&o,&z,e));
-    uint32_t bit=1u<<slot;TRY(lie_grammar_hold(g,e));p->grammars[slot]=g;p->grammar_retained|=bit;
+    uint32_t bit=1u<<slot;TRY(lie_grammar_constraint_hold(g,e));p->grammars[slot]=g;p->grammar_retained|=bit;
     lie_status r=lie_stream_hold(stream,e);
     if(r==LIE_OK) {
         p->grammar_streams[slot]=stream;p->grammar_stream_retained|=bit;
@@ -108,10 +108,10 @@ lie_status lie_cuda_qwen_requests_grammar_bind(lie_cuda_qwen_collective *p,uint3
     }
     return r;
 }
-lie_status lie_cuda_qwen_requests_grammar_configure(lie_cuda_qwen_collective *p,const lie_grammar_compiler_options *o,lie_error *e) {
+lie_status lie_cuda_qwen_requests_grammar_configure(lie_cuda_qwen_collective *p,const lie_grammar_constraint_compiler_options *o,lie_error *e) {
     TRY(lie_qcol_owner(p,0,e));
     if(p->phase!=LIE_QCOL_IDLE || lie_qcol_request_active(p) || p->warm_active || p->grammar_pending ||
-       !output(p,o,sizeof(*o),_Alignof(lie_grammar_compiler_options)) || o->abi_version!=1 || o->struct_bytes!=sizeof(*o) ||
+       !output(p,o,sizeof(*o),_Alignof(lie_grammar_constraint_compiler_options)) || o->abi_version!=1 || o->struct_bytes!=sizeof(*o) ||
        o->vocabulary!=p->c->vocab || !o->tokenizer_info_bytes || !o->maximum_spec_bytes ||
        !output(p,o->tokenizer_info_json,o->tokenizer_info_bytes,1) || memchr(o->tokenizer_info_json,0,o->tokenizer_info_bytes))
         return fail(e,LIE_INVALID,"Invalid original model grammar compiler configuration");
@@ -122,7 +122,7 @@ lie_status lie_cuda_qwen_requests_grammar_configure(lie_cuda_qwen_collective *p,
             return fail(e,LIE_INVALID,"Original model grammar configuration is immutable once retained");
         return LIE_OK;
     }
-    size_t bytes=lie_grammar_compiler_storage();uint64_t available=p->options.metadata_budget_bytes-p->sizes.metadata_bytes;
+    size_t bytes=lie_grammar_constraint_compiler_storage();uint64_t available=p->options.metadata_budget_bytes-p->sizes.metadata_bytes;
     if(o->metadata_budget_bytes>available || o->tokenizer_info_bytes>o->metadata_budget_bytes || bytes>o->metadata_budget_bytes-o->tokenizer_info_bytes)
         return fail(e,LIE_RESOURCE_LIMIT,"Original grammar compiler configuration exceeds the shared metadata budget");
     char *data=malloc(o->tokenizer_info_bytes);if(!data)return fail(e,LIE_RESOURCE_LIMIT,"Original model TokenizerInfo allocation failed");
@@ -131,11 +131,11 @@ lie_status lie_cuda_qwen_requests_grammar_configure(lie_cuda_qwen_collective *p,
 }
 static lie_status compiler_prepare(lie_cuda_qwen_collective *p,lie_error *e) {
     if(!p->grammar_compiler) {
-        lie_grammar_compiler_options o=p->grammar_compiler_options;
+        lie_grammar_constraint_compiler_options o=p->grammar_compiler_options;
         o.metadata_budget_bytes=p->options.metadata_budget_bytes-p->sizes.metadata_bytes;
-        TRY(lie_grammar_compiler_create(&o,&p->grammar_compiler,e));p->sizes.metadata_bytes+=lie_grammar_compiler_storage();
+        TRY(lie_grammar_constraint_compiler_create(&o,&p->grammar_compiler,e));p->sizes.metadata_bytes+=lie_grammar_constraint_compiler_storage();
     }
-    TRY(lie_grammar_compiler_stops(p->grammar_compiler,(const int32_t *)p->c->eos,p->c->eos_count,e));
+    TRY(lie_grammar_constraint_compiler_stops(p->grammar_compiler,(const int32_t *)p->c->eos,p->c->eos_count,e));
     return LIE_OK;
 }
 lie_status lie_cuda_qwen_requests_grammar_validate_spec(lie_cuda_qwen_collective *p,const lie_grammar_spec *spec,lie_error *e) {
@@ -143,7 +143,7 @@ lie_status lie_cuda_qwen_requests_grammar_validate_spec(lie_cuda_qwen_collective
     if(p->phase!=LIE_QCOL_IDLE || lie_qcol_request_active(p) || p->warm_active || p->grammar_pending || !p->grammar_tokenizer_info)
         return fail(e,LIE_INVALID,"Original grammar refusal requires configured exclusive admission");
     TRY(compiler_prepare(p,e));
-    return lie_grammar_compiler_validate_spec(p->grammar_compiler,spec,e);
+    return lie_grammar_constraint_compiler_validate_spec(p->grammar_compiler,spec,e);
 }
 lie_status lie_cuda_qwen_requests_grammar_create(lie_cuda_qwen_collective *p,uint32_t slot,lie_stream *stream,
     const lie_grammar_spec *spec,int32_t think_end,lie_error *e) {
@@ -152,13 +152,13 @@ lie_status lie_cuda_qwen_requests_grammar_create(lie_cuda_qwen_collective *p,uin
        !p->grammar_tokenizer_info || p->grammars[slot] || think_end< -1)
         return fail(e,LIE_INVALID,"Fresh original reply grammar requires configured exclusive admission");
     TRY(compiler_prepare(p,e));
-    lie_grammar_options o={1,sizeof(o),p->options.depth+1,think_end,(size_t)(p->options.metadata_budget_bytes-p->sizes.metadata_bytes)};
-    size_t bytes;TRY(lie_grammar_plan(&o,p->c->vocab,&bytes,e));
-    lie_grammar *g=NULL;TRY(lie_grammar_create(p->grammar_compiler,spec,&o,&g,e));p->sizes.metadata_bytes+=bytes;
+    lie_grammar_constraint_options o={1,sizeof(o),p->options.depth+1,think_end,(size_t)(p->options.metadata_budget_bytes-p->sizes.metadata_bytes)};
+    size_t bytes;TRY(lie_grammar_constraint_plan(&o,p->c->vocab,&bytes,e));
+    lie_grammar_constraint *g=NULL;TRY(lie_grammar_constraint_create(p->grammar_compiler,spec,&o,&g,e));p->sizes.metadata_bytes+=bytes;
     lie_status r=lie_cuda_qwen_requests_grammar_bind(p,slot,stream,g,e);
     if(p->grammars[slot]==g)p->grammar_owned|=1u<<slot;
     else {
-        lie_error cleanup={0};lie_status closed=lie_grammar_close(&g,&cleanup);
+        lie_error cleanup={0};lie_status closed=lie_grammar_constraint_close(&g,&cleanup);
         if(closed!=LIE_OK){p->grammars[slot]=g;p->grammar_owned|=1u<<slot;p->phase=LIE_QCOL_FAILED;if(e)*e=cleanup;return closed;}
         p->sizes.metadata_bytes-=bytes;
     }
@@ -184,7 +184,7 @@ lie_status lie_cuda_qwen_requests_window_prepare(lie_cuda_qwen_collective *p,uin
         return fail(e,LIE_INVALID,"Original decode window differs from its live request");
     uint32_t bit=1u<<slot;
     if(p->grammars[slot]) {
-        lie_grammar_window w;uint32_t rejected;TRY(lie_grammar_stream_prepare(p->grammars[slot],stream,&w,&rejected,e));
+        lie_grammar_constraint_window w;uint32_t rejected;TRY(lie_grammar_constraint_stream_prepare(p->grammars[slot],stream,&w,&rejected,e));
         if(rejected) {
             /* Original round catches GrammarError here and removes held[sid].
              * No forward/State commit or emission belongs to this request. */
@@ -206,10 +206,10 @@ lie_status lie_cuda_qwen_requests_window_prepare(lie_cuda_qwen_collective *p,uin
 }
 lie_status lie_qcol_grammar_validate_forward(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collective_window *w,lie_error *e) {
     if(w->prefill || !p->grammars[w->slot])return LIE_OK;
-    lie_grammar_window *g=p->grammar_windows+w->slot;
+    lie_grammar_constraint_window *g=p->grammar_windows+w->slot;
     if(!(p->grammar_prepared&(1u<<w->slot)) || w->logits!=1 || w->rows!=g->rows || w->tokens!=g->tokens)
         return fail(e,LIE_INVALID,"Bound original grammar requires its exact prepared decode window before forward");
-    TRY(lie_grammar_window_validate(p->grammars[w->slot],g,e));
+    TRY(lie_grammar_constraint_window_validate(p->grammars[w->slot],g,e));
     const int32_t *tokens;uint32_t n;TRY(lie_stream_window(p->grammar_streams[w->slot],&tokens,&n,e));
     if(n!=g->rows || memcmp(tokens,g->tokens,(size_t)n*4))return fail(e,LIE_INVALID,"Prepared grammar window differs from current Stream proposals");
     return LIE_OK;
@@ -220,7 +220,7 @@ lie_status lie_qcol_grammar_step(lie_cuda_qwen_collective *p,lie_error *e) {
         lie_qcol_segment s=b->segments[p->grammar_index];uint32_t bit=1u<<s.slot;
         if(!p->grammars[s.slot]){++p->grammar_index;continue;}
         if(!(p->grammar_pending&bit)) {
-            TRY(lie_grammar_window_validate(p->grammars[s.slot],p->grammar_windows+s.slot,e));
+            TRY(lie_grammar_constraint_window_validate(p->grammars[s.slot],p->grammar_windows+s.slot,e));
             lie_cuda_span logits=lie_qcol_slice(b->b.tensors[LIE_QWB_LOGITS],(uint64_t)s.at*p->c->vocab*2,(uint64_t)s.rows*p->c->vocab*2);
             /* Mark before begin: partial runtime failure must retain the owner. */
             p->grammar_pending|=bit;
@@ -236,7 +236,7 @@ lie_status lie_qcol_grammar_step(lie_cuda_qwen_collective *p,lie_error *e) {
 }
 lie_status lie_qcol_grammar_prompt_begin(lie_cuda_qwen_collective *p,uint32_t slot,lie_cuda_span logits,lie_error *e) {
     const int32_t root=0,parent=-1;
-    TRY(lie_grammar_prepare(p->grammars[slot],&root,&parent,1,p->grammar_windows+slot,e));
+    TRY(lie_grammar_constraint_prepare(p->grammars[slot],&root,&parent,1,p->grammar_windows+slot,e));
     p->grammar_pending|=1u<<slot;
     return lie_cuda_grammar_mask_begin(p->grammar_masks[slot],logits,p->c->vocab,0,p->grammar_windows+slot,guard(p),e);
 }
@@ -251,7 +251,7 @@ lie_status lie_cuda_qwen_requests_grammar_resources(lie_cuda_qwen_collective *p,
     lie_cuda_qwen_grammar_resources r=p->grammar_retired;
     for(uint32_t slot=0;slot<p->options.slots;++slot) {
         if(p->grammars[slot]) {
-            lie_grammar_status g;TRY(lie_grammar_snapshot(p->grammars[slot],&g,e));++r.bindings;
+            lie_grammar_constraint_status g;TRY(lie_grammar_constraint_snapshot(p->grammars[slot],&g,e));++r.bindings;
             if(g.metadata_bytes>UINT64_MAX-r.borrowed_grammar_metadata_bytes || g.compiled_grammar_estimated_bytes>UINT64_MAX-r.compiled_grammar_estimated_bytes)
                 return fail(e,LIE_RESOURCE_LIMIT,"Original grammar resource accounting overflow");
             if(p->grammar_owned&(1u<<slot))r.owned_grammar_metadata_bytes+=g.metadata_bytes;
@@ -269,7 +269,7 @@ lie_status lie_cuda_qwen_requests_grammar_resources(lie_cuda_qwen_collective *p,
     }
     if(p->grammar_tokenizer_info)r.tokenizer_info_bytes=p->grammar_compiler_options.tokenizer_info_bytes;
     if(p->grammar_compiler) {
-        lie_grammar_compiler_status c;TRY(lie_grammar_compiler_snapshot(p->grammar_compiler,&c,e));
+        lie_grammar_constraint_compiler_status c;TRY(lie_grammar_constraint_compiler_snapshot(p->grammar_compiler,&c,e));
         r.compiler_metadata_bytes=c.metadata_bytes;r.compiler_cache_estimated_bytes=c.cache_estimated_bytes;
     }
     r.metadata_bytes+=r.owned_grammar_metadata_bytes+r.compiler_metadata_bytes+r.tokenizer_info_bytes;

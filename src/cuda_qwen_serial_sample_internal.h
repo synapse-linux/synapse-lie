@@ -16,7 +16,7 @@ struct lie_cuda_qwen_serial_sample {
     lie_cuda_completion_ticket point;
     lie_cuda_qwen_serial_cache *cache;
     lie_cuda_qwen_serial_prefill *prefill;
-    lie_grammar_window grammar_window;
+    lie_grammar_constraint_window grammar_window;
     int32_t *input,*parents,*picks;
     uint64_t *positions;
     lie_cuda_span logits,guard;

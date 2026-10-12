@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 #ifndef LIE_CUDA_GRAMMAR_MASK_H
 #define LIE_CUDA_GRAMMAR_MASK_H
-#include "lie/grammar.h"
+#include "lie/grammar_constraint.h"
 #include "lie/cuda_memory.h"
 #include "lie/cuda_completion.h"
 #include "lie/cuda_grammar_ops.h"
@@ -43,7 +43,7 @@ lie_status lie_cuda_grammar_mask_sizes_get(lie_cuda_grammar_mask *,lie_cuda_gram
  * Window bits/indices can expire after begin; DEVICE logits/guard must survive
  * take or checked abort, and callers serialize every user of this completion. */
 lie_status lie_cuda_grammar_mask_begin(lie_cuda_grammar_mask *,lie_cuda_span logits,uint32_t columns,uint32_t offset,
-    const lie_grammar_window *,lie_cuda_span guard,lie_error *);
+    const lie_grammar_constraint_window *,lie_cuda_span guard,lie_error *);
 /* Nonblocking. submitted=1 means original mask operators ENQUEUED, not GPU
  * completion. Parent may now sample on the SAME queue and existing bridge. */
 lie_status lie_cuda_grammar_mask_observe(lie_cuda_grammar_mask *,uint32_t *submitted,lie_error *);

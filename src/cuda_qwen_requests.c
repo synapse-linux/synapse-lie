@@ -90,7 +90,7 @@ static lie_status begin(lie_cuda_qwen_collective *p,const lie_cuda_qwen_request 
         lie_qcol_segment s=p->batch[0].segments[i];const lie_cuda_qwen_request *r=requests+i;
         if(r->slot!=s.slot || r->slot>=p->options.slots)return fail(e,"Original request slot differs from its sampled State");
         TRY(lie_qcol_grammar_validate_request(p,r->slot,r->stream,r->advance!=NULL,e));
-        if(p->grammars[r->slot])TRY(lie_grammar_window_validate(p->grammars[r->slot],p->grammar_windows+r->slot,e));
+        if(p->grammars[r->slot])TRY(lie_grammar_constraint_window_validate(p->grammars[r->slot],p->grammar_windows+r->slot,e));
         lie_stream_status state;TRY(lie_stream_snapshot(r->stream,&state,e));
         lie_stream_resources resources;TRY(lie_stream_resources_get(r->stream,&resources,e));
         TRY(copy_binding(p,state,resources,e));
@@ -218,7 +218,7 @@ static lie_status prompt_take(lie_cuda_qwen_collective *p,uint64_t now,lie_error
     /* _joined does not catch GrammarError around mask/advance in the retained
      * reference. Preserve this distinct prompt failure boundary. Decode's
      * caught reply-local failures below do not change the serial prompt rule. */
-    if(p->grammars[r->slot])TRY(lie_grammar_advance(p->grammars[r->slot],&first,1,e));
+    if(p->grammars[r->slot])TRY(lie_grammar_constraint_advance(p->grammars[r->slot],&first,1,e));
     if(r->advance) {
         p->request_callback=1;lie_status advance=r->advance(r->user,&first,1,e);p->request_callback=0;TRY(advance);
     }
@@ -249,7 +249,7 @@ static lie_status committed(lie_cuda_qwen_collective *p,lie_error *e) {
         const int32_t *inputs=(const int32_t *)p->batch[0].b.tensors[LIE_QWB_IDS_HOST].data+seg.at;
         TRY(lie_stream_commit(r->stream,inputs,v->kept,e));TRY(lie_stream_counted(r->stream,seg.rows,e));
         if(p->grammars[r->slot]) {
-            lie_error grammar={0};lie_status advance=lie_grammar_advance(p->grammars[r->slot],v->tokens,v->kept,&grammar);
+            lie_error grammar={0};lie_status advance=lie_grammar_constraint_advance(p->grammars[r->slot],v->tokens,v->kept,&grammar);
             if(advance!=LIE_OK){TRY(lie_stream_fail(r->stream,e));p->request_status.error_mask|=1u<<r->slot;}
         }
         if(r->advance){lie_error grammar={0};p->request_callback=1;lie_status advance=r->advance(r->user,v->tokens,v->kept,&grammar);p->request_callback=0;

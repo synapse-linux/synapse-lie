@@ -29,7 +29,7 @@ struct lie_cuda_modelopt_prefill {
     lie_cuda_modelopt_compute_args output;
     lie_draft_sampling sampling;
     lie_cuda_modelopt_reply reply;
-    lie_grammar_window grammar_window;
+    lie_grammar_constraint_window grammar_window;
     lie_cuda_modelopt_kept_point kept;
     lie_cuda_modelopt_kept_point stop_scratch;
     int64_t kept_history[LIE_QWEN_NGRAM_MAX];
@@ -431,7 +431,7 @@ static lie_status finish_first(lie_cuda_modelopt_prefill *r,
     uint32_t *ready,lie_error *e) {
     lie_status s;
     if(r->reply.grammar) {
-        s=lie_grammar_advance(r->reply.grammar,&r->first,1,e);
+        s=lie_grammar_constraint_advance(r->reply.grammar,&r->first,1,e);
         if(s!=LIE_OK)return s;
     }
     s=lie_cuda_modelopt_flow_output_retire(r->flow,e);
@@ -486,7 +486,7 @@ next_chunk:
         r->committed=after;
         if(r->reply.grammar) {
             const int32_t root=0,parent=-1;
-            s=lie_grammar_prepare(r->reply.grammar,&root,&parent,1,
+            s=lie_grammar_constraint_prepare(r->reply.grammar,&root,&parent,1,
                 &r->grammar_window,e);
             if(s!=LIE_OK)return poison(r,s);
             const lie_qwen_mlx_config *cfg=lie_qwen_modelopt_text_weights_config(

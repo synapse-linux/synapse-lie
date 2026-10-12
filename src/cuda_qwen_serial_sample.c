@@ -98,7 +98,7 @@ lie_status lie_cuda_qwen_serial_sample_create(lie_cuda_qwen_serial *p,const lie_
     if(cs.phase!=LIE_CUDA_COMPLETION_IDLE)return fail(e,LIE_INVALID,"Original serial sampling construction requires retired completion");
     uint32_t rows=p->options.resources.depth+1;
     if(o->grammar) {
-        lie_grammar_status g;TRY(lie_grammar_snapshot(o->grammar,&g,e));
+        lie_grammar_constraint_status g;TRY(lie_grammar_constraint_snapshot(o->grammar,&g,e));
         if(g.failed || g.vocabulary!=p->compute.c->vocab || g.maximum_rows<rows || g.windows || g.advanced_tokens || g.holds)
             return fail(e,LIE_INVALID,"Original serial grammar must be a fresh exclusive model reply");
     }
@@ -111,7 +111,7 @@ lie_status lie_cuda_qwen_serial_sample_create(lie_cuda_qwen_serial *p,const lie_
     /* uint64 positions precede all I32 arrays for natural alignment. */
     s->positions=(uint64_t *)(s+1);s->input=(int32_t *)(s->positions+rows);s->parents=s->input+rows;s->picks=s->parents+rows;
     p->sample=s;*out=s;lie_status r=LIE_OK;
-    if(o->grammar) {r=lie_grammar_hold(o->grammar,e);if(r==LIE_OK)s->grammar_held=1;}
+    if(o->grammar) {r=lie_grammar_constraint_hold(o->grammar,e);if(r==LIE_OK)s->grammar_held=1;}
     if(r==LIE_OK && o->probabilities) {r=lie_probabilities_hold(o->probabilities,e);if(r==LIE_OK)s->probabilities_held=1;}
     if(r==LIE_OK)r=profiles(s,e);
     if(r!=LIE_OK)return poison(s,r);
@@ -123,8 +123,8 @@ static lie_status mask_begin(lie_cuda_qwen_serial_sample *s,lie_error *e) {
     if(s->first || !s->speculative) {
         /* Constraint.mask(None): root is already accepted and never advanced
          * by _window. This prepares its one current bitmask AFTER forward. */
-        const int32_t root=0,parent=-1;TRY(lie_grammar_prepare(s->options.grammar,&root,&parent,1,&s->grammar_window,e));
-    } else TRY(lie_grammar_window_validate(s->options.grammar,&s->grammar_window,e));
+        const int32_t root=0,parent=-1;TRY(lie_grammar_constraint_prepare(s->options.grammar,&root,&parent,1,&s->grammar_window,e));
+    } else TRY(lie_grammar_constraint_window_validate(s->options.grammar,&s->grammar_window,e));
     s->mask_pending=1;s->phase=LIE_QSS_MASK;
     return lie_cuda_grammar_mask_begin(s->mask,s->logits,s->owner->compute.c->vocab,0,&s->grammar_window,s->guard,e);
 }
@@ -148,7 +148,7 @@ static lie_status begin(lie_cuda_qwen_serial_sample *s,const lie_cuda_qwen_seria
     lie_cuda_qwen_serial *p=s->owner;s->first=0;s->rows=w->rows;s->remaining=w->remaining;s->stop_eos=w->stop_eos;s->speculative=w->speculative;
     memcpy(s->input,w->tokens,(size_t)w->rows*4);for(uint32_t i=0;i<w->rows;++i)s->parents[i]=(int32_t)i-1;
     if(w->speculative && s->options.grammar) {
-        TRY(lie_grammar_prepare(s->options.grammar,s->input,s->parents,s->rows,&s->grammar_window,e));
+        TRY(lie_grammar_constraint_prepare(s->options.grammar,s->input,s->parents,s->rows,&s->grammar_window,e));
         if(!s->grammar_window.rows || s->grammar_window.rows>s->rows)return fail(e,LIE_BACKEND_FAILED,"Original grammar lost the serial pending root");
         s->rows=s->grammar_window.rows;memcpy(s->input,s->grammar_window.tokens,(size_t)s->rows*4);
     }
@@ -233,7 +233,7 @@ static lie_status progress(lie_cuda_qwen_serial_sample *s,lie_error *e) {
         TRY(lie_cuda_qwen_serial_commit(p,s->main_ticket,s->kept,e));s->phase=LIE_QSS_ADVANCE;return LIE_OK;
     }
     if(s->phase==LIE_QSS_ADVANCE) {
-        if(s->options.grammar)TRY(lie_grammar_advance(s->options.grammar,s->picks,s->kept,e));
+        if(s->options.grammar)TRY(lie_grammar_constraint_advance(s->options.grammar,s->picks,s->kept,e));
         if(s->first)s->phase=LIE_QSS_RETIRE_FIRST;
         else {++s->rounds;s->phase=LIE_QSS_DONE;p->sample_active=0;}return LIE_OK;
     }
@@ -300,7 +300,7 @@ lie_status lie_cuda_qwen_serial_sample_close(lie_cuda_qwen_serial_sample **out,l
     TRY(lie_cuda_logprob_capture_close(&s->capture,e));unreserve(p,&s->capture_sizes);
     TRY(lie_cuda_sampling_streams_close(&s->sampler,e));unreserve(p,&s->sampling);
     TRY(lie_cuda_grammar_mask_close(&s->mask,e));unreserve(p,&s->mask_sizes);
-    if(s->grammar_held) {TRY(lie_grammar_release(s->options.grammar,e));s->grammar_held=0;}
+    if(s->grammar_held) {TRY(lie_grammar_constraint_release(s->options.grammar,e));s->grammar_held=0;}
     if(s->probabilities_held) {TRY(lie_probabilities_release(s->options.probabilities,e));s->probabilities_held=0;}
     unreserve(p,&s->own);p->sample=NULL;p->sample_active=0;free(s);*out=NULL;return LIE_OK;
 }
