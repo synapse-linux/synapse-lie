@@ -579,15 +579,17 @@ its contracts and algorithms to the actual original-GGUF model.
 QSA joint input is adapted and host-checked, including its runtime selector and
 original-weight parent allocation. A separate native multi-request adapter now
 binds the five original Q8 projections, full-cohort QSA tables, gate and output
-through the Spark AttnStep/multi-storage controller. Its host fixture checks
-preflight, each recorded enqueue failure cut and alias/capacity refusals. GPU
-compilation, original-model execution and independent speed/quality acceptance
-remain pending; neither source adapter is an executed optimization in the table
-above.
+through the Spark AttnStep/multi-storage controller. The Q2 attention layer can
+select that adapter as its cohort attention stage while preserving ordered
+readout, HC write-back and FFN; a CPU contract verifies routing and decode-only
+preflight. Its parent MultiDecoder scheduler and joint state/forward owner are
+still missing. GPU compilation, original-model execution and independent
+speed/quality acceptance remain pending; these source adapters are not executed
+GPU optimizations.
 
 | Source integration status | Concrete behavior / remaining scope |
 | --- | --- |
-| [ ] MultiDecoder controller | Q2 runtime now owns up to16 independent dynamic States and lets the caller select/snapshot/recycle a slot while reusing weights/workspace/queue. Current execution still advances one slot per forward; source LIFO admission, cohort selection, native joint decode and mixed prefill/decode remain. |
+| [ ] MultiDecoder controller | Q2 runtime now owns up to16 independent dynamic States and lets the caller select/snapshot/recycle a slot while reusing weights/workspace/queue. The original QSA multi-storage stage is selectable inside a complete Q2 attention layer (readout→cohort QSA→HC write-back→FFN) with decode-only preflight. Current execution still advances one slot per forward; source LIFO admission, cohort selection, joint GDN/state binding, joined 48-layer forward/commit and mixed prefill/decode remain. |
 | [x] GDN multi/pending cycle (source adapter; GPU acceptance pending) | Native original Q8/F32 projection binds into the unchanged retained front/tree/back owner, including full-cycle alias preflight, pending rows, accepted-prefix replay and convolution acceptance. The focused host fixture completes two layers and the acceptance frontier. The MultiDecoder caller and GPU acceptance remain open. |
 | [x] QSA collective decode (source adapter; GPU acceptance pending) | Original five Q8 projections now bind to AttnStep/multi tables, independent per-slot positions, cache pointers and capacities instead of serial attention state. Host composition covers preflight and enqueue failures. The MultiDecoder caller and GPU acceptance remain open. |
 | [x] PLE next-piece futures (source binding; GPU acceptance pending) | Forecast raw active tail before current gather; exact U32-key depth-two cache; independent future/direct lanes and shared SSD gather pool. Four pinned outputs remain loaned through H2D/state completion. Runtime ABI6 and bench bind this path, with explicit off fallback. |

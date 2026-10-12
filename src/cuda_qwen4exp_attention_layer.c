@@ -27,7 +27,10 @@ lie_status lie_cuda_qwen4exp_attention_layer_validate(
     lie_cuda_qwen4exp_attention_layer_sizes z;
     lie_status s=lie_cuda_qwen4exp_hc_readout_validate(&a->attention_readout,
         &z.attention_readout,e);if(s!=LIE_OK)return s;
-    s=lie_cuda_qwen4exp_attention_validate(&a->attention,&z.attention,e);
+    s=a->multi_storage?
+        lie_cuda_qwen4exp_attention_multi_storage_validate(&a->attention,
+            a->multi_storage,&z.attention,e):
+        lie_cuda_qwen4exp_attention_validate(&a->attention,&z.attention,e);
     if(s!=LIE_OK)return s;
     s=lie_cuda_qwen4exp_hc_branch_validate(&a->attention_writeback,
         &z.attention_writeback,e);if(s!=LIE_OK)return s;
@@ -129,7 +132,10 @@ lie_status lie_cuda_qwen4exp_attention_layer_continue_enqueue(
     s=normalized?lie_cuda_qwen4exp_hc_readout_from_norm_enqueue(&a->attention_readout,e):
         lie_cuda_qwen4exp_hc_readout_enqueue(&a->attention_readout,e);
     if(s!=LIE_OK)return s;
-    s=lie_cuda_qwen4exp_attention_enqueue(&a->attention,e);
+    s=a->multi_storage?
+        lie_cuda_qwen4exp_attention_multi_storage_enqueue(&a->attention,
+            a->multi_storage,e):
+        lie_cuda_qwen4exp_attention_enqueue(&a->attention,e);
     if(s!=LIE_OK)return s;
     s=lie_cuda_qwen4exp_hc_branch_norm_enqueue(&a->attention_writeback,&a->ffn.readout,e);
     if(s!=LIE_OK)return s;

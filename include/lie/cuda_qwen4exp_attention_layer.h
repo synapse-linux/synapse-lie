@@ -9,11 +9,15 @@
 extern "C" {
 #endif
 
-#define LIE_CUDA_QWEN4EXP_ATTENTION_LAYER_ABI 8u
+#define LIE_CUDA_QWEN4EXP_ATTENTION_LAYER_ABI 9u
 typedef struct {
     uint32_t abi_version,struct_bytes;
     lie_cuda_qwen4exp_hc_readout_args attention_readout;
     lie_cuda_qwen4exp_attention_args attention;
+    /* Optional TensorFold AttnStep binding for a true decode cohort. When
+     * present, the attention stage consumes the complete contiguous cohort
+     * through per-stream KV/index tables; it never serial-slices the rows. */
+    const lie_cuda_attn_multi_storage_binding *multi_storage;
     lie_cuda_qwen4exp_hc_branch_args attention_writeback;
     lie_cuda_qwen4exp_ffn_args ffn;
 } lie_cuda_qwen4exp_attention_layer_args;

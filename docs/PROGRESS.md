@@ -15,6 +15,15 @@ separate ABI. Both modules build with strict C17 warnings; the request-policy
 owner and grammar-request CPU tests pass. XGrammar-enabled C++ integration and
 the CUDA build/model run remain unverified; no GPU run was started.
 
+The native AttnStep adapter is now reachable from the Q2 attention-layer
+composition: an optional multi-storage binding dispatches the full decode
+cohort through QSA between the existing HC readout and HC/FFN stages. A focused
+CPU contract checks the dispatch route, surrounding stage order and rejection
+of prefill on this decode-only binding. This connects one kernel family to the
+Q2 layer graph; it does not yet make the 48-layer forward multi-slot. Q2 still
+needs joint GDN and per-slot state binding, scheduler admission/cohort assembly,
+and accepted state/logit commits before the MultiDecoder conversion is complete.
+
 PLE next-piece futures are now bound to the original BF16 GGUF table and the
 Q2 runtime/bench (runtime ABI6). The existing Spark depth-two read-ahead and
 shared gather controller retain four physical output/scratch slots, exact
