@@ -7,7 +7,7 @@
 #include <assert.h>
 #include <stdint.h>
 
-static uint32_t native_calls, bf16_calls, expected_split;
+static uint32_t native_calls, bf16_calls, q8_calls, expected_split;
 static lie_cuda_span expected_partials;
 
 lie_status lie_cuda_qwen4exp_scalar_mm_enqueue(
@@ -31,7 +31,13 @@ lie_status lie_cuda_qwen_bf16_mm_enqueue(
     return s;
 }
 lie_status lie_cuda_q8_0_mm_enqueue(const lie_cuda_q8_0_mm_args *a, lie_error *e) {
-    (void)a; (void)e; assert(0); return LIE_INVALID;
+    lie_cuda_q8_0_mm_sizes z;
+    assert(a->mode == LIE_CUDA_QMM_DECODE);
+    assert(a->m == 1u && a->n == 512u && a->k == 2560u);
+    assert(a->stream == (void *)(uintptr_t)1u);
+    assert(lie_cuda_q8_0_mm_validate(a, &z, e) == LIE_OK);
+    ++q8_calls;
+    return LIE_OK;
 }
 lie_status lie_cuda_q8_0_mm_guarded_enqueue(
     const lie_cuda_q8_0_mm_args *a, lie_cuda_span guard, lie_error *e) {
@@ -102,6 +108,22 @@ int main(void) {
     assert(lie_cuda_qwen4exp_dense_mm_enqueue_with_partials(&w, a.m,
         a.input_stride, a.x, a.output, a.output_f32, a.stream, a.partials, &e) == LIE_OK);
     assert(bf16_calls == 3u);
+
+    /* Original Q8_0 must reach its CUDA operator, not a host fallback. */
+    w.type = LIE_GGUF_Q8_0;
+    w.dimensions[0] = 2560u; w.dimensions[1] = 512u;
+    w.encoded = span(0x50000000u, 512u * (2560u / 32u) * 34u);
+    a.m = 1u; a.n = 512u; a.k = 2560u; a.input_stride = 2560u;
+    a.output_f32 = 1u; a.x = span(0x10000000u, 2560u * sizeof(uint16_t));
+    a.output = span(0x30000000u, 512u * sizeof(float));
+    assert(lie_cuda_qwen4exp_dense_mm_enqueue(&w, a.m, a.input_stride,
+        a.x, a.output, a.output_f32, a.stream, &e) == LIE_OK);
+    assert(q8_calls == 1u);
+
+    /* Unsupported storage types are rejected instead of selecting CPU math. */
+    w.type = (lie_gguf_tensor_type)31;
+    assert(lie_cuda_qwen4exp_dense_mm_enqueue(&w, a.m, a.input_stride,
+        a.x, a.output, a.output_f32, a.stream, &e) == LIE_UNSUPPORTED);
 
     a.partials = (lie_cuda_span){0}; a.m = 129u; a.n = 67u; a.k = 256u;
     a.input_stride = 256u;

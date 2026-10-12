@@ -68,14 +68,18 @@ lie_status lie_cuda_qwen4exp_ple_cohort_stage_try_submit(
     void *,size_t,void *,size_t,const lie_io_batch *,lie_row_read_stats *,
     lie_cuda_qwen4exp_ple_cohort_stage_ticket *,uint32_t *,lie_error *);
 /* Bind a successfully taken joined SSD result to the cohort graph. The saved
- * State generations, row IDs, output buffer and I/O ticket must all match. */
+ * State generations, row IDs, output buffer and I/O ticket must all match.
+ * `joined_ids_device` is the DEVICE copy of stage->joined_ids, uploaded on the
+ * compute stream with lie_cuda_qwen4exp_cohort_ids_upload before this call.
+ * Keep both spans alive through forward completion; on success the graph
+ * borrows the device span, never the host staging IDs. */
 lie_status lie_cuda_qwen4exp_compute_bind_ple_cohort_stage(
     lie_cuda_qwen4exp_compute_args *,lie_cuda_qwen_state *const *,
     const lie_cuda_qwen_state_ticket *,uint32_t,
     lie_cuda_qwen4exp_decoder_layer *,uint32_t,
     lie_cuda_qwen4exp_ple_cohort_args *,
     const lie_cuda_qwen4exp_ple_cohort_stage_ticket *,const lie_io_result *,
-    uint32_t,lie_error *);
+    lie_cuda_span joined_ids_device,uint32_t,lie_error *);
 
 /* After take_ticket reports a successful result, bind its gathered pinned
  * output to the full forward descriptor. This verifies the I/O ticket,

@@ -45,7 +45,7 @@ int main(void) {
         .rows=2u,.generation=42u,.phase=LIE_QWEN_STATE_ACTIVE};
     lie_cuda_qwen_state *states[]={&states_storage[0],&states_storage[1]};
     lie_cuda_qwen_state_ticket tickets[]={{states[0],31u},{states[1],42u}};
-    int32_t joined_ids[]={11,22,33};uint32_t ple_ids[12]={0};
+    int32_t joined_ids[]={11,22,33},joined_ids_device[3]={0};uint32_t ple_ids[12]={0};
     uint16_t ple_words[96]={0};uint8_t gather_scratch[64]={0};
     lie_qwen4exp_ple_table_gather_request request={
         .table=&table,.row_ids=ple_ids,.count=12u,.output=ple_words,
@@ -63,34 +63,56 @@ int main(void) {
     lie_io_result result={.ticket=stage.gather.io,.status=LIE_OK,.invoked=1u,
         .arguments=&request,.argument_bytes=sizeof(request)};
     assert(lie_cuda_qwen4exp_compute_bind_ple_cohort_stage(&compute,states,
-        tickets,2u,layers,48u,&ple,&stage,&result,LIE_CUDA_QMM_DECODE,NULL)==LIE_OK);
+        tickets,2u,layers,48u,&ple,&stage,&result,
+        (lie_cuda_span){0},LIE_CUDA_QMM_DECODE,NULL)==LIE_INVALID);
+    assert(lie_cuda_qwen4exp_compute_bind_ple_cohort_stage(&compute,states,
+        tickets,2u,layers,48u,&ple,&stage,&result,
+        (lie_cuda_span){joined_ids,sizeof(joined_ids)},
+        LIE_CUDA_QMM_DECODE,NULL)==LIE_INVALID);
+    assert(calls==0u);
+    assert(lie_cuda_qwen4exp_compute_bind_ple_cohort_stage(&compute,states,
+        tickets,2u,layers,48u,&ple,&stage,&result,
+        (lie_cuda_span){joined_ids_device,sizeof(joined_ids_device)},
+        LIE_CUDA_QMM_DECODE,NULL)==LIE_OK);
     assert(calls==1u&&seen_count==2u&&seen_mode==LIE_CUDA_QMM_DECODE&&
-        seen_ids.data==joined_ids&&seen_ids.bytes==sizeof(joined_ids)&&
+        seen_ids.data==joined_ids_device&&seen_ids.bytes==sizeof(joined_ids_device)&&
         seen_ple.data==ple_words&&seen_ple.bytes==sizeof(ple_words));
 
     result.ticket.generation++;
     assert(lie_cuda_qwen4exp_compute_bind_ple_cohort_stage(&compute,states,
-        tickets,2u,layers,48u,&ple,&stage,&result,LIE_CUDA_QMM_DECODE,NULL)==LIE_INVALID);
+        tickets,2u,layers,48u,&ple,&stage,&result,
+        (lie_cuda_span){joined_ids_device,sizeof(joined_ids_device)},
+        LIE_CUDA_QMM_DECODE,NULL)==LIE_INVALID);
     assert(calls==1u);result.ticket=stage.gather.io;
     result.status=LIE_BACKEND_FAILED;
     assert(lie_cuda_qwen4exp_compute_bind_ple_cohort_stage(&compute,states,
-        tickets,2u,layers,48u,&ple,&stage,&result,LIE_CUDA_QMM_DECODE,NULL)==LIE_BACKEND_FAILED);
+        tickets,2u,layers,48u,&ple,&stage,&result,
+        (lie_cuda_span){joined_ids_device,sizeof(joined_ids_device)},
+        LIE_CUDA_QMM_DECODE,NULL)==LIE_BACKEND_FAILED);
     assert(calls==1u);result.status=LIE_OK;result.cancelled=1u;
     assert(lie_cuda_qwen4exp_compute_bind_ple_cohort_stage(&compute,states,
-        tickets,2u,layers,48u,&ple,&stage,&result,LIE_CUDA_QMM_DECODE,NULL)==LIE_CANCELLED);
+        tickets,2u,layers,48u,&ple,&stage,&result,
+        (lie_cuda_span){joined_ids_device,sizeof(joined_ids_device)},
+        LIE_CUDA_QMM_DECODE,NULL)==LIE_CANCELLED);
     assert(calls==1u);result.cancelled=0;
     lie_qwen4exp_ple_table_gather_request wrong=request;wrong.row_ids=(uint32_t *)joined_ids;
     result.arguments=&wrong;
     assert(lie_cuda_qwen4exp_compute_bind_ple_cohort_stage(&compute,states,
-        tickets,2u,layers,48u,&ple,&stage,&result,LIE_CUDA_QMM_DECODE,NULL)==LIE_INVALID);
+        tickets,2u,layers,48u,&ple,&stage,&result,
+        (lie_cuda_span){joined_ids_device,sizeof(joined_ids_device)},
+        LIE_CUDA_QMM_DECODE,NULL)==LIE_INVALID);
     assert(calls==1u);result.arguments=&request;
     states_storage[1].status.phase=LIE_QWEN_STATE_IDLE;
     assert(lie_cuda_qwen4exp_compute_bind_ple_cohort_stage(&compute,states,
-        tickets,2u,layers,48u,&ple,&stage,&result,LIE_CUDA_QMM_DECODE,NULL)==LIE_INVALID);
+        tickets,2u,layers,48u,&ple,&stage,&result,
+        (lie_cuda_span){joined_ids_device,sizeof(joined_ids_device)},
+        LIE_CUDA_QMM_DECODE,NULL)==LIE_INVALID);
     assert(calls==1u);states_storage[1].status.phase=LIE_QWEN_STATE_ACTIVE;
     tickets[1].generation++;
     assert(lie_cuda_qwen4exp_compute_bind_ple_cohort_stage(&compute,states,
-        tickets,2u,layers,48u,&ple,&stage,&result,LIE_CUDA_QMM_DECODE,NULL)==LIE_INVALID);
+        tickets,2u,layers,48u,&ple,&stage,&result,
+        (lie_cuda_span){joined_ids_device,sizeof(joined_ids_device)},
+        LIE_CUDA_QMM_DECODE,NULL)==LIE_INVALID);
     assert(calls==1u);
     return 0;
 }

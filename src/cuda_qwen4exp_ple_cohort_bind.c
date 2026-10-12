@@ -19,7 +19,8 @@ lie_status lie_cuda_qwen4exp_compute_bind_ple_cohort_stage(
     lie_cuda_qwen4exp_decoder_layer *layers,uint32_t layer_count,
     lie_cuda_qwen4exp_ple_cohort_args *ple_cohort,
     const lie_cuda_qwen4exp_ple_cohort_stage_ticket *stage,
-    const lie_io_result *result,uint32_t mode,lie_error *e) {
+    const lie_io_result *result,lie_cuda_span joined_ids_device,
+    uint32_t mode,lie_error *e) {
     if(!compute||!states||!state_tickets||!layers||!ple_cohort||!stage||!result||
        !stage->model||compute->model!=stage->model||count<2u||
        count>LIE_CUDA_QWEN4EXP_PLE_COHORT_MAX_SLOTS||stage->count!=count||
@@ -68,10 +69,13 @@ lie_status lie_cuda_qwen4exp_compute_bind_ple_cohort_stage(
         return fail(e,LIE_INVALID,"Qwen4Exp PLE cohort result row geometry changed after gather");
     uint64_t id_bytes=(uint64_t)stage->rows*sizeof(int32_t);
     if(!span(stage->joined_ids,id_bytes,_Alignof(int32_t))||
+       !span(joined_ids_device.data,id_bytes,_Alignof(int32_t))||
+       joined_ids_device.bytes<id_bytes||
+       joined_ids_device.data==stage->joined_ids||
        !span(stage->ple_words_host,stage->ple_words_bytes,_Alignof(uint16_t)))
-        return fail(e,LIE_INVALID,"Qwen4Exp PLE cohort host outputs are no longer valid");
+        return fail(e,LIE_INVALID,"Qwen4Exp PLE cohort host outputs or device IDs are no longer valid");
     return lie_cuda_qwen4exp_compute_bind_cohort(compute,states,state_tickets,
         count,layers,layer_count,ple_cohort,
-        (lie_cuda_span){stage->joined_ids,id_bytes},
+        (lie_cuda_span){joined_ids_device.data,id_bytes},
         (lie_cuda_span){stage->ple_words_host,stage->ple_words_bytes},mode,e);
 }
