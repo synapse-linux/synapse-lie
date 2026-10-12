@@ -23,7 +23,10 @@ model AR comparison. A Release ON/OFF `synapse-lie-bench` pair compiled on
 this option, and masked `--build-info` succeeds for both arms. The
 [build receipt](../config/glm53-dsa-decode-pair-heads-build-20261012.json)
 retains executable hashes and build IDs. Compilation does not establish
-device behavior or throughput.
+device behavior or throughput. The extracted gfx1151 code objects show
+62 versus 44 VGPR and 3,080 versus 1,540 bytes of fixed LDS for paired
+versus single-head split kernels, with no register spill in either. This
+quantifies the occupancy tradeoff without predicting its runtime effect.
 
 Measure first with the original antirez Q2 GGUF in AR mode on `.157`, fixed
 physical IDs, C1, chunk2048, TG128 and cache off. Keep output differences as

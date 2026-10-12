@@ -157,6 +157,26 @@
   },
   "build_host": "localhost .155",
   "device_execution_status": "not_run",
+  "gfx1151_static_resources": {
+    "off": {
+      "bundle_sha256": "e8cbedf447215c51e022e74846c11898214c9d83cb901b458f273513af779280",
+      "group_segment_fixed_size": 1540,
+      "private_segment_fixed_size": 0,
+      "sgpr_count": 32,
+      "sgpr_spill_count": 0,
+      "vgpr_count": 44,
+      "vgpr_spill_count": 0
+    },
+    "on": {
+      "bundle_sha256": "bf75ff0cf9ebc7eb64355aba8d539c97072172e23306ed696099b8e9868dd01f",
+      "group_segment_fixed_size": 3080,
+      "private_segment_fixed_size": 0,
+      "sgpr_count": 28,
+      "sgpr_spill_count": 0,
+      "vgpr_count": 62,
+      "vgpr_spill_count": 0
+    }
+  },
   "gpu_masked": true,
   "performance_status": "not_run",
   "purpose": "AR-only original GLM DSA split-key candidate that shares each F16 KV fragment across two adjacent heads.",
@@ -165,5 +185,6 @@
     "cmake/glm53/CMakeLists.txt": "68b446e6e3c3a3c42ebb4dae71e50f13799ecc35ff399b0f1e431ac1e1297595",
     "cmake/glm53/ExistingBench.cmake": "d804f08ca6cdd503bcd941e7e51971924e398648743c5e4c69118823f551ab6f",
     "src/models/glm53/dsa.hip.inc": "165cd620ad6edcd3c098ad69f16b585f188ba955650e6180d0f788cf1e8c75ee"
-  }
+  },
+  "static_resource_interpretation": "Two-head kernel uses more VGPR/LDS but spills neither. Static metadata predicts neither runtime latency nor full-model decode rate."
 }
