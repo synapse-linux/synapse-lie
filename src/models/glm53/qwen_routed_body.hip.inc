@@ -838,7 +838,7 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
   if constexpr (kWavePipeline) {
     commit_activations(0);
     if (BK < num_kb) fetch_activations(BK);
-    for (int kb0 = 0; kb0 < num_kb; kb0 += BK) {
+    const auto process_wave_stage = [&](int kb0) {
       // The previous iteration has finished with the other activation bank.
       // The two lanes loading each weight row and all lanes consuming it
       // belong to the same wave; only activations need a block barrier.
@@ -857,7 +857,9 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
       if (kb0 + BK < num_kb) commit_activations(bank ^ 1);
       if (kb0 + 2 * BK < num_kb) fetch_activations(kb0 + 2 * BK);
       compute_stage(bank, kb0);
-    }
+    };
+    for (int kb0 = 0; kb0 < num_kb; kb0 += BK)
+      process_wave_stage(kb0);
     // The epilogue reuses both activation banks and the weight stage.
     __syncthreads();
   } else {
