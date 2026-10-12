@@ -227,3 +227,12 @@ BF16-OFF and router-OFF binaries but no binary with both switches OFF. A
 combined-versus-both-OFF rate claim therefore needs that reference built
 and a new same-window original-model comparison; the isolated percentages
 cannot be added. Decode dispatch remains unchanged by these switches.
+
+The both-OFF build directory has been configured locally from the saved
+composite option inventory at source commit `72c190b9`, with only
+`BF16_MATRIX=OFF` and `ROUTER_MATRIX=OFF`; CMake exited 0 in 1.1 s.
+The configure log is retained at
+`evidence/glm53-bf16-router-both-off-configure-20261012.log` (SHA256
+`9b25daeee502224bf7e679acd390aab0a1074693c4b1db5339bb90c3b89402c3`).
+No compiler, GPU job or original-model request was started. Compile and hash
+the binary before freezing a paired 16K/128K GLM window under fresh admission.
