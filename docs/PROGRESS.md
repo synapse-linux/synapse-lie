@@ -1,5 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM incremental reviewer accepts valid EOS completion — 2026-10-12 UTC
+
+The reviewer for future 16K C1 comparisons now accepts a successful early
+EOS stop, validates its extra decode call and withholds a cross-arm decode
+delta when output lengths or finish reasons differ. A CPU-only replay of the
+retained BF16 window reproduces +11.159% prefill with no decode comparison;
+an intentionally inconsistent EOS call count is rejected. The original
+frozen BF16 review still has exit 1 and remains unchanged.
+
 ## GLM BF16 matrix prefill isolated at 16K — 2026-10-12 UTC
 
 Four original-model C1 requests on `.157` changed only `BF16_MATRIX`.

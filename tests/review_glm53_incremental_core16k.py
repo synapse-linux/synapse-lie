@@ -45,27 +45,46 @@ def main():
                 input_row.get("physical_ids_sha256") != digest or
                 job.get("prompt_tokens") != 16384 or job.get("prefill_tokens") != 16384 or
                 job.get("prefill_calls") != 8 or job.get("cached_tokens") != 0 or
-                job.get("output_tokens") != 128 or job.get("decode_calls") != 128 or
-                job.get("finish") != "length" or complete.get("exit_code") != 0):
+                complete.get("exit_code") != 0):
             raise ValueError(f"{tag}: request did not complete with frozen input")
+        emitted, calls, finish = (job.get(key) for key in
+                                  ("output_tokens", "decode_calls", "finish"))
+        if (type(emitted) is not int or not 1 <= emitted <= 128 or
+                finish not in ("length", "stop") or
+                calls != emitted + (finish == "stop") or
+                (finish == "length" and emitted != 128)):
+            raise ValueError(f"{tag}: invalid decode completion")
+        result = json.loads((evidence / f"{tag}.result.json").read_text())
+        if result.get("exit_code") != 0 or result.get("guard_error") is not None:
+            raise ValueError(f"{tag}: command failed")
         pp_ns, tg_ns = job.get("prefill_ns"), job.get("decode_ns")
         if type(pp_ns) is not int or pp_ns <= 0 or type(tg_ns) is not int or tg_ns <= 0:
             raise ValueError(f"{tag}: missing phase timer")
         samples[tag] = {"prefill_ns": pp_ns, "decode_ns": tg_ns,
-                        "prefill_tps": 16384e9 / pp_ns, "decode_tps": 128e9 / tg_ns,
+                        "prefill_tps": 16384e9 / pp_ns,
+                        "decode_tps": emitted * 1e9 / tg_ns,
+                        "output_tokens": emitted, "decode_calls": calls,
+                        "finish": finish,
                         "first_token_ns": job.get("first_token_ns"),
                         "total_ns": job.get("total_ns"),
                         "bench_sha256": hashlib.sha256(raw).hexdigest()}
     totals = {}
+    decode_comparable = len({(sample["output_tokens"], sample["finish"])
+                             for sample in samples.values()}) == 1
     for arm in ("control", "candidate"):
         pair = [samples[f"{arm}-{suffix}"] for suffix in ("a", "b")]
         totals[arm] = {"prefill_tps": 32768e9 / sum(x["prefill_ns"] for x in pair),
-                       "decode_tps": 256e9 / sum(x["decode_ns"] for x in pair)}
-    delta = {key: (totals["candidate"][key] / totals["control"][key] - 1) * 100
-             for key in ("prefill_tps", "decode_tps")}
+                       "decode_tps": (sum(x["output_tokens"] for x in pair) * 1e9 /
+                                      sum(x["decode_ns"] for x in pair))}
+    delta = {"prefill_tps": (totals["candidate"]["prefill_tps"] /
+                             totals["control"]["prefill_tps"] - 1) * 100,
+             "decode_tps": ((totals["candidate"]["decode_tps"] /
+                             totals["control"]["decode_tps"] - 1) * 100
+                            if decode_comparable else None)}
     out = {"SPDX-License-Identifier": "MIT",
-           "schema": "synapse-lie.glm53-incremental-core16k-review.v1",
+           "schema": "synapse-lie.glm53-incremental-core16k-review.v2",
            "passed": True, "quality_gate_used": False, "physical_ids_sha256": digest,
+           "decode_comparison_valid": decode_comparable,
            "order": ["candidate-a", "control-a", "control-b", "candidate-b"],
            "samples": samples, "aggregate": totals, "candidate_delta_percent": delta,
            "interpretation": plan["review_interpretation"]}

@@ -160,3 +160,12 @@ differences warrant a separate quality investigation but do not erase the
 measured prefill work. Both repetitions within each arm generated identical
 IDs, while the two arms differed at the first generated token (7941 versus
 50160); the divergence is repeatable, not merely a mismatched output length.
+
+The 16K independent reviewer has since been corrected for future windows:
+a successful EOS stop before TG128 is a valid request. It now validates the
+extra EOS decode call, records each arm's emitted length and reports a prefill
+comparison while leaving the cross-arm decode delta unavailable if lengths or
+finish reasons differ. A CPU-only replay of the retained BF16 records passes
+with the same +11.159% prefill result and no decode delta; deliberately
+corrupting an EOS call count fails. This does not change the frozen BF16
+reviewer or its historical exit 1.
