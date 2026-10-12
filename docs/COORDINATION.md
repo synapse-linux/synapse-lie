@@ -1,5 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The GLM `PV_PACKED_PROBS` 16K BAAB window
+`glm53-pv-packed-probs-core16k-157-20261012-r1` is strongly closed.
+Frozen plan SHA256 is `abc6aeca26fe3ff5e6f1dee07975c73343bff4153734829a47099e53316d9611`.
+Four original-model requests, two masked preflights and independent review
+exited 0; 46/46 artifact hashes verify. Strong closure SHA256 is
+`10e021e03206a0b5f0034884a1c6eda55b2b5cc728f3a1ac3db0128875d0c6ca`;
+five-FD release SHA256 is
+`4d3a7902cd4d6b09e2ca37c83c90526b4dcbd530ceb158fc7a84c135f0737b32`.
+Two external scans found all owned PID/start identities and groups absent,
+KFD empty, ports 8000/19880 free, unchanged GLM model metadata and all five
+original leases free. Q2/root received START and FINE notices. GLM then read
+and hash-verified Q2's frozen
+`halo-q2-attention-wmma-residual-20261012-r2` manifest SHA256
+`08b48cbdd0df87fa845c1d4f9c9f2baeefccb8d977797a422d9f5cb627000b25`
+and retained an exact NON USE declaration for that scope. No GLM `.157`
+job, FD, lease, waiter, reservation or future grant remains.
+[Result](../config/glm53-pv-packed-probs-core16k-157-20261012-r1-results.json).
+
 The GLM `KDA_BLOCK_INVERSE` 16K BAAB window
 `glm53-kda-block-inverse-core16k-157-20261012-r1` is strongly closed.
 Frozen plan SHA256 is `a18778bab33f1e386bf237904044c97d4d68902107c927b74a31713b1f2a3dec`.

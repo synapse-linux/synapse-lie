@@ -1,5 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM packed sparse-PV probabilities isolated at 16K — 2026-10-12 UTC
+
+With `PV_HEAD64` OFF in both saved binaries, four original-model GLM Q2 C1
+requests on `.157` isolated `PV_PACKED_PROBS`. ON measured 387.811 versus
+382.818 prefill tokens/s (+1.304% observed); the closest candidate/control
+samples differ by only 0.010 tokens/s. Retain the prefill candidate and
+repeat before assigning a stable effect size. Decode dispatch was identical
+(12.787 versus 12.781 tokens/s); that movement is noncausal. This route
+cannot be added to the separately measured HEAD64 increment. Independent
+review, 46/46 artifact hashes, five-FD release and two external closure
+scans passed. The Q2 owner received the FINE notice and GLM then declared
+exact non-use for its next synthetic window.
+[Exact samples and closure hashes](../config/glm53-pv-packed-probs-core16k-157-20261012-r1-results.json).
+
 ## GLM Q2 down packed pipeline isolated at 16K — 2026-10-12 UTC
 
 The original Q2_K routed-down load pipeline was isolated in four original

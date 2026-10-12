@@ -32,7 +32,7 @@ test the fixed 2K/8K/16K/32K/64K/128K curve.
 | DSA bound/refinement | `INDEX_WMMA_BOUND`, then `INDEX_REFINE_DPP`, then CTA cap 1024/512/256/128, with `INDEX_WMMA_DIRECT_TOPK=OFF` in both arms | 16K, 128K | Direct top-k bypasses exact refinement; toggling DPP in the current composite would be a no-op |
 | DSA direct top-k | `INDEX_WMMA_DIRECT_TOPK` | 128K | +8.04% PP one-shot; repeat |
 | DSA alternatives | `INDEX_ROW4`, `INDEX_KEYMAX_PARALLEL` | 128K, 256K | Alternative routes, not additive to every scorer |
-| Sparse PV packed probabilities | `PV_PACKED_PROBS` with `PV_HEAD64=OFF` in both arms | 16K, 128K | CMake requires packed probabilities when HEAD64 is ON. The saved composite-versus-packed-OFF pair also changes HEAD64 and cannot attribute this increment; a same-HEAD64-OFF binary pair is prepared |
+| Sparse PV packed probabilities | `PV_PACKED_PROBS` with `PV_HEAD64=OFF` in both arms | 128K or a 16K repeat | Fresh `.157` 16K BAAB: ON 387.811 versus OFF 382.818 PP t/s (+1.304% observed). Candidate/control samples nearly touch; retain prefill candidate, repeat before stable attribution. Cannot add this to the HEAD64 result because HEAD64 is OFF in both arms |
 | Sparse PV shared values | `PV_HEAD64` above packed probabilities | 128K | Fresh 16K BAAB: 422.091 vs 387.062 PP t/s (+9.050%), 12.790 vs 12.795 TG t/s (noncausal). Retain for prefill. The earlier 2K ABBA first control was cold; its late pair was +1.21% PP |
 | Sparse PV normalization | `PV_SUM_IN_PV` versus packed-probability path | 16K, 128K | Mutually exclusive route; isolate |
 | Sparse PV LDS staging | `PV_LDS_DOUBLE` | 16K, 128K | Source-connected; measure full request |
@@ -124,3 +124,13 @@ unchanged (12.784 versus 12.781 TG t/s). Retain the prefill candidate;
 the result is an isolated increment, not a percentage to add to the other
 independent tests. Four requests, independent review, 46/46 artifact
 hashes, five-FD release and both external closure scans passed.
+
+The [PV packed-probability 16K comparison](../config/glm53-pv-packed-probs-core16k-157-20261012-r1-results.json)
+held `PV_HEAD64` OFF in both arms and changed only `PV_PACKED_PROBS`.
+ON measured 387.811 versus OFF 382.818 PP t/s (+1.304% observed).
+Candidate samples were 384.536/391.143; controls were 381.105/384.547,
+so the closest pair almost touches. Retain the prefill option for a repeat;
+the unchanged decode dispatch makes its +0.045% TG movement noncausal.
+Four original-model requests, independent review, 46/46 artifact hashes,
+five-FD release and two external closure scans passed. This is an alternative
+under HEAD64 OFF, not an additive gain over HEAD64 ON.
