@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: MIT */
-/* Qwen4Exp attention branch over original separate GGUF dense projections. */
+/* Qwen4Exp QSA over original separate or jointly loaded GGUF Q8 projections. */
 #include "lie/cuda_qwen4exp_attention.h"
 #include "cuda_qwen4exp_attention_internal.h"
 #include "cuda_attn_internal.h"
@@ -29,6 +29,75 @@ static int span_valid(lie_cuda_span s,uint64_t bytes) {
 static lie_cuda_span window(lie_cuda_span s,uint64_t offset,uint64_t bytes) {
     if(!s.data||offset>s.bytes||bytes>s.bytes-offset)return (lie_cuda_span){0};
     return (lie_cuda_span){(uint8_t*)s.data+offset,bytes};
+}
+/* Original collective-forward projection: exact raw Q8 column concatenation.
+ * Encoded children keep their GGUF extents; no dequantization or duplication. */
+static lie_status joint_projection(const lie_cuda_qwen4exp_attention_args *a,
+    lie_cuda_qwen4exp_tensor_view *out,lie_error *e) {
+    const lie_cuda_qwen4exp_tensor_view *weights[]={&a->q,&a->k,&a->v,&a->index_q,&a->index_k};
+    const uint32_t columns[]={Q_WIDTH,KV_WIDTH,KV_WIDTH,IQ_WIDTH,IK_WIDTH};
+    uintptr_t base=(uintptr_t)a->q.encoded.data;uint64_t bytes=0;
+    for(unsigned i=0;i<5;++i) {
+        uint64_t n=(uint64_t)columns[i]*(HIDDEN/32u)*34u;
+        uintptr_t address=(uintptr_t)weights[i]->encoded.data;
+        if(!q8(weights[i],HIDDEN,columns[i]) || address%2u ||
+           weights[i]->encoded.bytes!=n || bytes>UINTPTR_MAX-base ||
+           address!=base+bytes || n>UINTPTR_MAX-base-bytes)
+            return invalid(e,"Joint QSA projection requires exact adjacent original Q8 views");
+        bytes+=n;
+    }
+    *out=a->q;out->dimensions[1]=PROJECTED_WIDTH;out->encoded.bytes=bytes;
+    return LIE_OK;
+}
+static lie_status projection_validate(const lie_cuda_qwen4exp_attention_args *a,
+    lie_error *e) {
+    if(a->projection_fused>1u)return invalid(e,"Invalid Qwen4Exp QSA projection selection");
+    const lie_cuda_qwen4exp_tensor_view *weights[]={&a->q,&a->k,&a->v,&a->index_q,&a->index_k};
+    const lie_cuda_span outputs[]={a->q_projection,a->k_projection,a->v_projection,
+        a->index_q_projection,a->index_k_projection};
+    for(unsigned j=0;j<5;++j) {
+        lie_status s=a->upstream_status.data?
+            lie_cuda_qwen4exp_dense_mm_guarded_validate(weights[j],a->rows,
+                a->input_stride,a->x,outputs[j],0,a->stream,a->upstream_status,e):
+            lie_cuda_qwen4exp_dense_mm_validate(weights[j],a->rows,a->input_stride,
+                a->x,outputs[j],0,a->stream,e);
+        if(s!=LIE_OK)return s;
+    }
+    if(a->projection_fused) {
+        lie_cuda_qwen4exp_tensor_view joint;
+        lie_status s=joint_projection(a,&joint,e);if(s!=LIE_OK)return s;
+        return a->upstream_status.data?
+            lie_cuda_qwen4exp_dense_mm_guarded_validate(&joint,a->rows,
+                a->input_stride,a->x,a->prep.projected,0,a->stream,a->upstream_status,e):
+            lie_cuda_qwen4exp_dense_mm_validate(&joint,a->rows,a->input_stride,
+                a->x,a->prep.projected,0,a->stream,e);
+    }
+    return LIE_OK;
+}
+static lie_status projection_enqueue(const lie_cuda_qwen4exp_attention_args *a,
+    lie_error *e) {
+    lie_cuda_qwen4exp_tensor_view joint;
+    const lie_cuda_qwen4exp_tensor_view *weights[]={&a->q,&a->k,&a->v,&a->index_q,&a->index_k};
+    lie_cuda_span outputs[]={a->q_projection,a->k_projection,a->v_projection,
+        a->index_q_projection,a->index_k_projection};
+    uint32_t count=5u;
+    if(a->projection_fused) {
+        lie_status s=joint_projection(a,&joint,e);if(s!=LIE_OK)return s;
+        weights[0]=&joint;outputs[0]=a->prep.projected;count=1u;
+    }
+    for(uint32_t j=0;j<count;++j) {
+        lie_status s=a->upstream_status.data?
+            lie_cuda_qwen4exp_dense_mm_guarded_enqueue_with_partials_mode(weights[j],
+                a->rows,a->input_stride,a->x,outputs[j],0,a->stream,
+                a->upstream_status,a->q8_partials,a->mode,e):
+            lie_cuda_qwen4exp_dense_mm_enqueue_with_partials_mode(weights[j],a->rows,
+                a->input_stride,a->x,outputs[j],0,a->stream,a->q8_partials,a->mode,e);
+        if(s!=LIE_OK)return s;
+    }
+    return a->projection_fused?LIE_OK:lie_cuda_qwen4exp_attention_pack_enqueue(
+        a->rows,a->q_projection,a->k_projection,a->v_projection,
+        a->index_q_projection,a->index_k_projection,a->prep.projected,
+        a->upstream_status,a->stream,e);
 }
 static lie_status check_connections(const lie_cuda_qwen4exp_attention_args *a,
     const lie_cuda_qwen4exp_attention_sizes *z,lie_error *e) {
@@ -72,12 +141,16 @@ lie_status lie_cuda_qwen4exp_attention_plan(
     const lie_cuda_qwen4exp_attention_args *a,
     lie_cuda_qwen4exp_attention_sizes *out,lie_error *e) {
     if(!a||!out||a->abi_version!=LIE_CUDA_QWEN4EXP_ATTENTION_ABI||
-       a->struct_bytes!=sizeof(*a) || a->mode>LIE_CUDA_QMM_PREFILL||!a->rows||a->rows>65535u||
+       a->struct_bytes!=sizeof(*a) || a->projection_fused>1u || a->mode>LIE_CUDA_QMM_PREFILL||!a->rows||a->rows>65535u||
        a->input_stride!=HIDDEN||!a->stream||
        !q8(&a->q,HIDDEN,Q_WIDTH)||!q8(&a->k,HIDDEN,KV_WIDTH)||
        !q8(&a->v,HIDDEN,KV_WIDTH)||!q8(&a->index_q,HIDDEN,IQ_WIDTH)||
        !q8(&a->index_k,HIDDEN,IK_WIDTH)||!q8(&a->output,ATTN_WIDTH,HIDDEN))
         return invalid(e,"Invalid Qwen4Exp Q8_0 attention weights or geometry");
+    if(a->projection_fused) {
+        lie_cuda_qwen4exp_tensor_view joint;
+        lie_status s=joint_projection(a,&joint,e);if(s!=LIE_OK)return s;
+    }
     if((a->tile_rows&&(!span_valid(a->tile_control,8)||a->tile_rows>256u||
                        a->tile_rows>a->rows))||
        (!a->tile_rows&&(a->tile_control.data||a->tile_control.bytes)))
@@ -147,15 +220,7 @@ lie_status lie_cuda_qwen4exp_attention_validate(
        (guarded&&!span_valid(a->upstream_status,4)))
         return invalid(e,"Invalid Qwen4Exp attention upstream status span");
     lie_cuda_qwen4exp_tensor_view const *weights[]={&a->q,&a->k,&a->v,&a->index_q,&a->index_k};
-    lie_cuda_span outputs[]={a->q_projection,a->k_projection,a->v_projection,
-        a->index_q_projection,a->index_k_projection};
-    for(unsigned j=0;j<5;++j) {
-        s=guarded?lie_cuda_qwen4exp_dense_mm_guarded_validate(weights[j],a->rows,
-            a->input_stride,a->x,outputs[j],0,a->stream,a->upstream_status,e):
-            lie_cuda_qwen4exp_dense_mm_validate(weights[j],a->rows,a->input_stride,
-                a->x,outputs[j],0,a->stream,e);
-        if(s!=LIE_OK)return s;
-    }
+    s=projection_validate(a,e);if(s!=LIE_OK)return s;
     s=lie_cuda_qwen4exp_dense_mm_guarded_validate(&a->output,a->rows,ATTN_WIDTH,
         a->gate.out,a->branch_output,0,a->stream,a->gate.status,e);if(s!=LIE_OK)return s;
     s=guarded?lie_cuda_attn_prep_guard_validate(&a->prep,a->upstream_status,e):
@@ -251,21 +316,7 @@ lie_status lie_cuda_qwen4exp_attention_enqueue(
     const lie_cuda_qwen4exp_attention_args *a,lie_error *e) {
     lie_cuda_qwen4exp_attention_sizes z;
     lie_status s=lie_cuda_qwen4exp_attention_validate(a,&z,e);if(s!=LIE_OK)return s;
-    const lie_cuda_qwen4exp_tensor_view *weights[]={&a->q,&a->k,&a->v,&a->index_q,&a->index_k};
-    const lie_cuda_span projections[]={a->q_projection,a->k_projection,a->v_projection,
-        a->index_q_projection,a->index_k_projection};
-    for(unsigned j=0;j<5;++j) {
-        s=a->upstream_status.data?
-            lie_cuda_qwen4exp_dense_mm_guarded_enqueue_with_partials_mode(weights[j],
-                a->rows,a->input_stride,a->x,projections[j],0,a->stream,
-                a->upstream_status,a->q8_partials,a->mode,e):
-            lie_cuda_qwen4exp_dense_mm_enqueue_with_partials_mode(weights[j],a->rows,
-                a->input_stride,a->x,projections[j],0,a->stream,a->q8_partials,a->mode,e);
-        if(s!=LIE_OK)return s;
-    }
-    s=lie_cuda_qwen4exp_attention_pack_enqueue(a->rows,a->q_projection,a->k_projection,
-        a->v_projection,a->index_q_projection,a->index_k_projection,a->prep.projected,
-        a->upstream_status,a->stream,e);if(s!=LIE_OK)return s;
+    s=projection_enqueue(a,e);if(s!=LIE_OK)return s;
     s=a->upstream_status.data?lie_cuda_attn_prep_guard_enqueue(&a->prep,
         a->upstream_status,e):lie_cuda_attn_prep_enqueue(&a->prep,e);
     if(s!=LIE_OK)return s;

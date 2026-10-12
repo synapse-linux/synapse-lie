@@ -4,6 +4,55 @@
 
 ## DGX Spark Antirez Qwen3.8 path — October 12, 2026
 
+QSA packed input is now adapted in source. The original five Q8 matrices
+q/k/v/index-q/index-k occupy one37,949,440-byte owning raw allocation per
+attention layer, with exact original tensor views and no conversion or extra
+resident copy. `--qsa-projection separate|prefill|decode|both` rebinds after
+every graph bootstrap independently of GDN/shared-expert choices, including
+one-row prefill. Selected QSA submits one N13952/K2560 projection directly
+into QSA input, replacing five projections and their pack. The separated path
+remains available. Both workspace plan/bind reserve the joint split policy's
+maximum even when bootstrap starts separate; existing separate intermediates
+remain allocated. The raw-bundle owner now handles both GDN and QSA, including
+partial upload and failed-retire retry. QSA/attention-layer/decoder/compute/
+graph-init/runtime ABIs advance to4/8/7/10/3/5. Eight focused host composition,
+owned-buffer, workspace/state, bootstrap and schedule checks pass normally and with
+ASan/UBSan; these are not GPU execution or performance evidence. GPU build,
+original-model execution, quality and phase-specific speed for this new QSA
+path remain open. Existing hardware-mechanism checklist scope stays unchanged.
+
+Source review also confirms dynamic KV allocation is ALREADY bound:
+`cuda_qwen4exp_state.c` delegates to the shared dynamic reserved constructor,
+and runtime begin calls cache_ensure after invalidating captures that reference
+retired cache allocations. Remaining cache work is source request-level
+prefix retention/restore and multi-slot policy binding, not dynamic allocation.
+
+The four-arm GDN projection comparison is collected and strongly closed.
+Actual prompt8192, capacity262144, chunk2048, BF16 KV, TG256 (255 timed
+calls), grouped routed decode/shared fusion decode-only, C1/io4, one warmup
+and three resident-weight measurements per arm use the same sealed binary.
+
+| GDN projection | Prefill token/s (range) | PP change | Decode token/s (range) | TG change |
+| --- | ---: | ---: | ---: | ---: |
+| Separate | 635.802 (635.647–636.104) | — | 7.968 (7.808–8.101) | — |
+| Prefill only | 639.859 (639.160–640.184) | +0.638% | 8.082 (7.708–8.093) | +1.436% |
+| Decode only | 636.237 (635.847–636.295) | +0.068% | 8.154 (8.124–8.322) | +2.343% |
+| Both | 640.007 (639.837–640.174) | +0.661% | 8.290 (8.209–8.379) | +4.044% |
+
+Retain prefill and decode fusion as independent candidates: each phase's
+own arm improves its median and has a disjoint three-observation range here.
+Defaults stay separate pending original-reference quality. Every arm repeats
+its full256 output exactly; changed cross-arm tokens/routed work prevent
+isolated kernel attribution. Sequential arm order and three samples establish
+no confidence interval. [Complete values](benchmarks/2026-10-12/spark-gdn-projection-phases/comparison.json),
+[CSV](benchmarks/2026-10-12/spark-gdn-projection-phases/comparison.csv) and
+[graph](benchmarks/2026-10-12/spark-gdn-projection-phases/comparison.svg)
+retain durations, TTFT, identities and all12 samples. All eight commands exit0;
+36 collected hashes and the exact frozen plan verify. Original lease released
+06:27:22.906377 UTC; fresh two scans find owned identities/groups absent,
+compute empty, model metadata unchanged and the original lease free.
+No future grant remains. This closes the 8K phase comparison only.
+
 GDN input projection now has independently selected typed paths:
 `--gdn-projection separate|prefill|decode|both` (default separate).
 The retained original-model catalogue has Q8 qkv/z and **F32 beta/alpha**.
@@ -82,7 +131,7 @@ absent, compute empty, original lease free and model metadata unchanged.
 No future grant remains. Existing numerical checklists retain their numbering
 and scope. The next concrete numerical difference is GDN input projection:
 the source projects packed qkv/z/b/a in one operation, while the GGUF path
-at that checkpoint submitted four Q8 projections and a pack. The concatenated
+at that checkpoint submitted four separate typed projections and a pack. The concatenated
 implementation above retains original matrices and independent phase selection;
 its numerical, performance and quality acceptance remain separate gates.
 

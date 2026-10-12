@@ -533,3 +533,81 @@ Independent PP/TG and quality acceptance remain open. Collection verifies24
 artifact hashes,1,026 source hashes and119 parent link inputs; strong closure
 releases the original lease06:11:04.298342 UTC with no future grant. Q8 split choice and native F32 dispatch can change accumulation.
 Gains are selected independently per phase.
+
+## Original packed QSA projection
+
+The original collective-forward N13952 projection is adapted to the actual
+five Q8 GGUF matrices. One raw parent allocation owns adjacent q/k/v/index-q/
+index-k slices; exact original views remain available to the separated path.
+`--qsa-projection separate|prefill|decode|both` selects one direct packed
+projection independently per phase and from GDN/shared-expert policy.
+Bootstrap, state/workspace binding and capture-copy descriptors carry the
+selection; joint split scratch is admitted before allocation, and no new
+worker, stream, weight conversion or resident copy is introduced. Existing
+separate projection scratch remains reserved. Host contracts pass normally
+and with ASan/UBSan. This new source path has no GPU qualification yet and
+makes no speed or complete-parity claim.
+
+## Q2 adaptation inventory — October 12, 2026
+
+Reference: `feature/dgx-spark@89eb38d9`. This is a current source/binding
+inventory, preserving the existing numerical checklist scope and numbering;
+it is not a new percentage or a claim of whole-engine algorithmic parity.
+The shared reference source is already present. The open work below adapts
+its contracts and algorithms to the actual original-GGUF model.
+
+| Already adapted and executed in the Q2 model path | Scope |
+| --- | --- |
+| Original weights and 48-layer binding | IQ2 gate/up, Q2 down, Q8 dense/shared, F16 HC, F32 auxiliaries, BF16 embedding/SSD PLE; explicit derived auxiliary casts. |
+| Dense prefill | Q8/native Tensor Core paths, explicit phase even M1, unsplit Q8 K chain, source wider tiles and shape policy. |
+| Dense decode | Original Q8 K32 integer dot/native scale FMA, four register stages, BM16/32/64 shape/split policy. |
+| Routed experts | Original IQ2_XXS/Q2_K operands; fused gate/up/SwiGLU, source phase arithmetic, direct and optional grouped decode. |
+| Quantized data movement | Direct lane decoding, activation XOR swizzle/ldmatrix, paired stores and bounded original block loads. |
+| Prefill tiling | Dense128x128/grouped64x128, register weight reuse, two staging slots and12MiB L2 row bands. |
+| Split-K | Ordered buffered reduction and eligible short-row hardware clusters with fallback. |
+| Router and route plan | Deterministic top10/shared sigmoid and source route-item/occupancy scheduling. |
+| Shared expert fusion | Heterogeneous IQ2/Q2 plus original Q8 shared routes; independent PP/TG selectors. |
+| Hyper-connections | cscale, native F16 up/mix, ordered eleven-slot combination, BF16/F32 phase precision, within/inter-layer write/norm fusion. |
+| Serial GDN | Existing convolution/recurrent chain and source-typed output; typed joint Q8/F32 input projection is optional per phase. |
+| Serial/tiled QSA | RoPE/preparation, KV/index pooling/scoring/selection, attention/gate/output;256-row prefill windows. |
+| SSD PLE | Exact physical n-gram IDs, original BF16 rows, bounded persistent read pool, prefix-compute/current-gather overlap, candidate tail. |
+| State and cache allocation | Accepted window transaction/history, dynamic reserved KV growth and ordered capture invalidation. |
+| Decode capture | Prefix/suffix graph cache keyed by state parity, cache capacity and context bucket. |
+| Output head | Final-row vocabulary, GPU greedy argmax and omission of intermediate prefill heads. |
+| Reactive owner | Nonblocking bounded PLE admission, I/O observation, GPU completion and accepted-state publication in shared C17. |
+
+QSA joint input is additionally adapted and host-checked today, including its
+actual runtime selector and original-weight parent allocation. GPU compilation,
+original-model execution and independent speed/quality acceptance are pending;
+it is not included as an executed optimization in the table above.
+
+| Still to bind/adapt from the source engine | Concrete missing behavior |
+| --- | --- |
+| MultiDecoder controller | Source request slots, cohort selection, native multi-request decode and mixed prefill/decode on one numerical queue. |
+| GDN multi/pending cycle | Front/tree/back, retained K/V/G/beta operands, pending rows, accepted-prefix replay and delayed convolution/state commit. |
+| QSA collective decode | AttnStep/multi tables, independent per-slot positions, cache pointers and capacities instead of serial state. |
+| PLE next-piece futures | Forecast before current gather, exact-key read-ahead/cache and source future/direct lanes across prompt chunks. Current prefix overlap is only one window. |
+| Request prefix cache | Longest-match retention/fork/restore of complete recurrent/KV/PLE/history state, tied to Q2 request slots. Dynamic allocation itself is already connected. |
+| Request memory policy | Original admission, wait/termination and growth policy across multiple model slots. |
+| Complete sampling binding | Existing shared GPU sampler/filter/penalty/grammar/logprob contracts connected to Q2 outputs rather than physical-ID greedy only. |
+
+Text/tokenizer/request preparation and the Q2 provider for HTTP/direct client
+selection also need integration; these are client/core bindings rather than
+additional numerical kernels. MTP and vision remain assigned to the other
+fork and are not claimed by this AR working set. Original-reference quality,
+long-context and concurrent qualification remain acceptance work after source
+binding, not additional source-conversion items.
+
+| Documented unselected/reverted path to review | Current reason and scope |
+| --- | --- |
+| Dedicated PLE H2D stream | Reverted: prior single64K sample changed1059.977 vs1060.723s (+0.0703%); no established gain. Revisit with true next-piece staging, retaining current same-stream fallback. |
+| Shared Q8 fusion in prefill | Implemented/qualified but not preferred: matched8K PP median633.060 vs635.365 (−0.36%). Decode-only candidate remains independently selectable. |
+| Native64 SSD read participants | Available, default4: matched8K PP+0.073%/TG−0.988%, overlapping ranges; not established beneficial for that repeated-ID workload. Revisit workloads with more distinct rows. |
+| N256 prefill variants | Component-qualified, not selected by default source shape policy. Current model uses dense128x128/grouped64x128. Model-scale phase-specific selection remains unqualified. |
+
+The old scalar Q8 HC fusion and no-loan Q8 split compatibility APIs remain
+available for fixtures/compatibility. Runtime uses adapted native F16 upmix and
+workspace-selected source Q8 policy; they are superseded paths rather than
+missing numerical optimizations. Source kernels with different quantization
+must be adapted to actual Q2/Q8/native types; format differences alone are no
+performance rejection criterion.

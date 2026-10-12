@@ -1,5 +1,27 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark independent typed GDN phase comparison — October 12, 2026
+
+The mixed GDN numerical/functional window is strongly closed, original lease
+released06:11:04.298342 UTC. Existing dedicated `.158` authorization
+conditionally admits `qwen38-gdn-projection-perf8k-20261012-r1`, frozen plan
+SHA256 `c900f3d18e385d5f0b9ff078acde05d4cb4103019afbe3579631594b0726853e`.
+Four sequential separate/prefill/decode/both arms reuse sealed client
+`9953142525c454d30d9c079c825e3762673cb934da17389145266f00a9e8eee3`.
+All use the same actual8192 physical IDs, capacity262144/chunk2048/TG256/BF16
+KV, grouped routed decode/shared-Q8 fusion decode-only, io4/one owner,
+one warmup and three resident-weight measurements per arm,90,000MiB device/
+host bounds,600/900-second trial/child limits. Full256 outputs must repeat
+within each arm; separate must preserve the qualified parent. Cross-arm changes
+are recorded because altered accumulation can change routed workload. Judge
+PP and TG independently, retaining useful phase candidates. No randomized
+order, confidence interval, original-reference quality or long-context claim.
+Fresh host/boot/GPU/empty-compute/model-stat and original EX|NB lease66306:35395086
+checks precede staging; firmware-margin thermal/owned-tree pidfd observation,
+collection/hash and fresh two-scan/leasefree closure apply. No `.157`, build,
+payload hash/conversion, install, tuning, service, profiler, foreign termination,
+reservation or future grant is included.
+
 ## Dedicated Spark original-Q8 GDN projection qualification — October 12, 2026
 
 R2 exits0: all eight homogeneous/mixed GPU shapes and both original-model

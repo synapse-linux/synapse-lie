@@ -35,10 +35,10 @@ typedef struct {
 } bf16_view_plan;
 
 typedef struct {
-    uint32_t indices[4];
-    uint64_t offsets[4],bytes;
+    uint32_t indices[5],count;
+    uint64_t offsets[5],bytes;
     lie_cuda_span storage;
-} gdn_projection_bundle;
+} projection_bundle;
 
 struct lie_cuda_qwen4exp_weights {
     pthread_t owner;
@@ -53,10 +53,11 @@ struct lie_cuda_qwen4exp_weights {
     bf16_view_entry *bf16_views;
     lie_cuda_span cscale_arena;
     lie_cuda_span bf16_arena;
-    /* One raw allocation per eligible Q8 plus Q8/F32 qkv/z/b/a group. spans[] remain
+    /* One raw allocation per eligible GDN qkv/z/b/a or QSA q/k/v/iq/ik group.
+     * Original Q8/F32 encodings and spans[] remain
      * exact original tensor views; only storage owns retirement. */
-    gdn_projection_bundle gdn_bundles[LIE_QWEN4EXP_Q2_LAYERS];
-    uint32_t gdn_bundle_count;
+    projection_bundle projection_bundles[LIE_QWEN4EXP_Q2_LAYERS];
+    uint32_t projection_bundle_count;
     uint32_t tensor_count,resident_count,loaded_count,loaded,failed;
     uint32_t cscale_count,cscale_ready,cscale_mode;
     uint32_t bf16_count,bf16_ready;
@@ -94,57 +95,62 @@ static int add_bytes(uint64_t *total,uint64_t bytes) {
     if(bytes>UINT64_MAX-*total)return 0;
     *total+=bytes;return 1;
 }
-static lie_status collect_gdn_bundles(const lie_qwen4exp_gguf *model,
-    uint32_t tensor_count,gdn_projection_bundle *bundles,uint32_t *count,
+static lie_status collect_projection_bundles(const lie_qwen4exp_gguf *model,
+    uint32_t tensor_count,projection_bundle *bundles,uint32_t *count,
     lie_error *e) {
     const lie_qwen4exp_config *c=lie_qwen4exp_gguf_config(model);
     if(!c || c->trunk_layers>LIE_QWEN4EXP_Q2_LAYERS)
-        return fail(e,LIE_INVALID,"Invalid Qwen4Exp GDN bundle catalogue");
-    const uint32_t fields[]={0,1,5,6},columns[]={10240,6144,48,48};
+        return fail(e,LIE_INVALID,"Invalid Qwen4Exp projection bundle catalogue");
+    const uint32_t gdn_fields[]={0,1,5,6},gdn_columns[]={10240,6144,48,48};
+    const uint32_t qsa_fields[]={0,1,2,6,7},qsa_columns[]={12288,512,512,512,128};
     uint32_t n=0;
     for(uint32_t layer=0;layer<c->trunk_layers;++layer) {
         const lie_qwen4exp_layer *l=lie_qwen4exp_gguf_layer(model,layer);
-        if(!l)return fail(e,LIE_INVALID,"Missing Qwen4Exp GDN bundle layer");
-        if(l->kind!=LIE_QWEN4EXP_RECURRENT)continue;
+        if(!l)return fail(e,LIE_INVALID,"Missing Qwen4Exp projection bundle layer");
+        uint32_t recurrent=l->kind==LIE_QWEN4EXP_RECURRENT;
+        if(!recurrent && l->kind!=LIE_QWEN4EXP_QSA_ATTENTION)continue;
+        const uint32_t *fields=recurrent?gdn_fields:qsa_fields;
+        const uint32_t *columns=recurrent?gdn_columns:qsa_columns;
+        const lie_qwen4exp_tensor *tensors=recurrent?l->recurrent:l->attention;
+        const uint32_t parts=recurrent?4u:5u;
         uint32_t eligible=1;
-        for(unsigned j=0;j<4;++j)
-            if(!l->recurrent[fields[j]].info)eligible=0;
+        for(uint32_t j=0;j<parts;++j) {
+            const lie_gguf_tensor_info *info=tensors[fields[j]].info;
+            if(!info || (info->type!=LIE_GGUF_Q8_0 &&
+                         !(recurrent && j>=2u && info->type==LIE_GGUF_F32)))eligible=0;
+        }
         if(!eligible)continue;
-        uint32_t rates=l->recurrent[5].info->type;
-        if(l->recurrent[0].info->type!=LIE_GGUF_Q8_0 ||
-           l->recurrent[1].info->type!=LIE_GGUF_Q8_0 ||
-           (rates!=LIE_GGUF_Q8_0 && rates!=LIE_GGUF_F32) ||
-           l->recurrent[6].info->type!=rates)continue;
-        gdn_projection_bundle b={0};
-        for(unsigned j=0;j<4;++j) {
-            const lie_qwen4exp_tensor *t=&l->recurrent[fields[j]];
+        if(recurrent && tensors[5].info->type!=tensors[6].info->type)continue;
+        projection_bundle b={.count=parts};
+        for(uint32_t j=0;j<parts;++j) {
+            const lie_qwen4exp_tensor *t=&tensors[fields[j]];
             uint64_t bytes=t->info->type==LIE_GGUF_Q8_0?
                 (uint64_t)columns[j]*(2560u/32u)*34u:(uint64_t)columns[j]*2560u*4u;
             if(t->index>=tensor_count || t->info->rank!=2 ||
                t->info->dimensions[0]!=2560u || t->info->dimensions[1]!=columns[j] ||
                t->info->data_bytes!=bytes || b.bytes%16u)
-                return fail(e,LIE_INVALID,"Invalid original typed GDN projection bundle");
-            for(unsigned k=0;k<j;++k)if(b.indices[k]==t->index)
-                return fail(e,LIE_INVALID,"Qwen4Exp GDN bundle repeats a tensor");
-            for(uint32_t k=0;k<n;++k)for(unsigned m=0;m<4;++m)
+                return fail(e,LIE_INVALID,"Invalid original typed projection bundle");
+            for(uint32_t k=0;k<j;++k)if(b.indices[k]==t->index)
+                return fail(e,LIE_INVALID,"Qwen4Exp projection bundle repeats a tensor");
+            for(uint32_t k=0;k<n;++k)for(uint32_t m=0;m<bundles[k].count;++m)
                 if(bundles[k].indices[m]==t->index)
-                    return fail(e,LIE_INVALID,"Qwen4Exp GDN bundles share a tensor");
+                    return fail(e,LIE_INVALID,"Qwen4Exp projection bundles share a tensor");
             b.indices[j]=(uint32_t)t->index;b.offsets[j]=b.bytes;
             if(!add_bytes(&b.bytes,bytes))
-                return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp GDN bundle bytes overflow");
+                return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp projection bundle bytes overflow");
         }
         bundles[n++]=b;
     }
     *count=n;return LIE_OK;
 }
-static gdn_projection_bundle *find_gdn_bundle(lie_cuda_qwen4exp_weights *w,
+static projection_bundle *find_projection_bundle(lie_cuda_qwen4exp_weights *w,
     uint32_t index) {
-    for(uint32_t i=0;i<w->gdn_bundle_count;++i)for(unsigned j=0;j<4;++j)
-        if(w->gdn_bundles[i].indices[j]==index)return &w->gdn_bundles[i];
+    for(uint32_t i=0;i<w->projection_bundle_count;++i)for(unsigned j=0;j<w->projection_bundles[i].count;++j)
+        if(w->projection_bundles[i].indices[j]==index)return &w->projection_bundles[i];
     return NULL;
 }
-static lie_status upload_gdn_bundle_tensor(lie_cuda_qwen4exp_weights *w,
-    gdn_projection_bundle *b,uint32_t index,const lie_gguf_tensor_info *info,
+static lie_status upload_projection_bundle_tensor(lie_cuda_qwen4exp_weights *w,
+    projection_bundle *b,uint32_t index,const lie_gguf_tensor_info *info,
     lie_error *e) {
     if(!b->storage.data) {
         b->storage.bytes=b->bytes;
@@ -152,9 +158,9 @@ static lie_status upload_gdn_bundle_tensor(lie_cuda_qwen4exp_weights *w,
         if(s!=LIE_OK)return s;
         uintptr_t base=(uintptr_t)b->storage.data;
         if(!base || base%16u || b->bytes>UINTPTR_MAX-base)
-            return fail(e,LIE_BACKEND_FAILED,"Qwen4Exp GDN bundle allocation is invalid");
+            return fail(e,LIE_BACKEND_FAILED,"Qwen4Exp projection bundle allocation is invalid");
         const lie_gguf_file *file=lie_qwen4exp_gguf_file(w->model);
-        for(unsigned j=0;j<4;++j) {
+        for(uint32_t j=0;j<b->count;++j) {
             const lie_gguf_tensor_info *t=lie_gguf_tensor_at(file,b->indices[j]);
             w->spans[b->indices[j]]=(lie_cuda_span){
                 (void *)(base+b->offsets[j]),t->data_bytes};
@@ -399,8 +405,8 @@ static lie_status plan_internal(const lie_qwen4exp_gguf *model,
     if(s!=LIE_OK) {free(seen);free(order);return s;}
     bf16_view_plan casts={0};s=collect_bf16_views(model,&casts,e);
     if(s!=LIE_OK) {free(seen);free(order);return s;}
-    gdn_projection_bundle bundles[LIE_QWEN4EXP_Q2_LAYERS];uint32_t bundle_count=0;
-    s=collect_gdn_bundles(model,(uint32_t)n,bundles,&bundle_count,e);
+    projection_bundle bundles[LIE_QWEN4EXP_Q2_LAYERS];uint32_t bundle_count=0;
+    s=collect_projection_bundles(model,(uint32_t)n,bundles,&bundle_count,e);
     if(s!=LIE_OK) {free(seen);free(order);return s;}
     uint64_t metadata=sizeof(lie_cuda_qwen4exp_weights),source_metadata;
     if((uint64_t)n>UINT64_MAX/sizeof(lie_cuda_span) ||
@@ -493,7 +499,7 @@ lie_status lie_cuda_qwen4exp_weights_create(const lie_qwen4exp_gguf *model,
     }
     memcpy(w->cscales,scales.entries,(size_t)scales.count*sizeof(*w->cscales));
     if(casts.count)memcpy(w->bf16_views,casts.entries,(size_t)casts.count*sizeof(*w->bf16_views));
-    s=collect_gdn_bundles(model,w->tensor_count,w->gdn_bundles,&w->gdn_bundle_count,e);
+    s=collect_projection_bundles(model,w->tensor_count,w->projection_bundles,&w->projection_bundle_count,e);
     if(s!=LIE_OK) {
         free(w->spans);free(w->order);free(w->cscales);free(w->bf16_views);free(w);return s;
     }
@@ -659,9 +665,9 @@ lie_status lie_cuda_qwen4exp_weights_load(lie_cuda_qwen4exp_weights *w,lie_error
     const lie_gguf_file *file=lie_qwen4exp_gguf_file(w->model);
     for(uint32_t i=0;i<w->resident_count;++i) {
         uint32_t index=w->order[i];const lie_gguf_tensor_info *info=lie_gguf_tensor_at(file,index);
-        gdn_projection_bundle *bundle=find_gdn_bundle(w,index);
+        projection_bundle *bundle=find_projection_bundle(w,index);
         if(bundle) {
-            lie_status s=upload_gdn_bundle_tensor(w,bundle,index,info,e);
+            lie_status s=upload_projection_bundle_tensor(w,bundle,index,info,e);
             if(s!=LIE_OK) {w->failed=1;return s;}
             ++w->loaded_count;
             if(!add_bytes(&w->loaded_bytes,info->data_bytes)) {
@@ -795,20 +801,20 @@ lie_status lie_cuda_qwen4exp_weights_close(lie_cuda_qwen4exp_weights **out,lie_e
     }
     for(uint32_t i=0;i<w->resident_count;++i) {
         uint32_t index=w->order[i];lie_cuda_span *span=&w->spans[index];
-        if(find_gdn_bundle(w,index))continue;
+        if(find_projection_bundle(w,index))continue;
         if(!span->data)continue;
         lie_status s=lie_cuda_memory_retire(w->memory,(lie_cache_buffer){span->data,span->bytes},e);
         if(s!=LIE_OK)return s;
         *span=(lie_cuda_span){0};
     }
-    for(uint32_t i=0;i<w->gdn_bundle_count;++i) {
-        gdn_projection_bundle *b=&w->gdn_bundles[i];
+    for(uint32_t i=0;i<w->projection_bundle_count;++i) {
+        projection_bundle *b=&w->projection_bundles[i];
         if(!b->storage.data)continue;
         lie_status s=lie_cuda_memory_retire(w->memory,
             (lie_cache_buffer){b->storage.data,b->storage.bytes},e);
         if(s!=LIE_OK)return s;
         b->storage=(lie_cuda_span){0};
-        for(unsigned j=0;j<4;++j)w->spans[b->indices[j]]=(lie_cuda_span){0};
+        for(uint32_t j=0;j<b->count;++j)w->spans[b->indices[j]]=(lie_cuda_span){0};
     }
     if(w->cscale_arena.data) {
         lie_status s=lie_cuda_memory_retire(w->memory,

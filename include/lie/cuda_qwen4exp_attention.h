@@ -9,7 +9,7 @@
 extern "C" {
 #endif
 
-#define LIE_CUDA_QWEN4EXP_ATTENTION_ABI 3u
+#define LIE_CUDA_QWEN4EXP_ATTENTION_ABI 4u
 typedef struct {
     uint32_t abi_version,struct_bytes,rows,input_stride,tile_rows,mode;
     void *stream;
@@ -30,6 +30,8 @@ typedef struct {
      * is device U32[2] for absolute tile position and sticky status. */
     lie_cuda_span tile_control;
     lie_cuda_span q8_partials;
+    /* One original Q8 q/k/v/index-q/index-k projection into prep.projected. */
+    uint32_t projection_fused;
 } lie_cuda_qwen4exp_attention_args;
 typedef struct {
     uint64_t input_bytes,projected_bytes,q_projection_bytes;
@@ -44,8 +46,9 @@ typedef struct {
 } lie_cuda_qwen4exp_attention_sizes;
 
 /* Qwen4Exp sparse-attention branch for the 12 attention layers. Dense Q8_0
- * matrices are read directly from their original GGUF bytes. Five projections
- * are packed into the BF16 row expected by the existing QSA preparation,
+ * matrices are read directly from their original GGUF bytes. Separate mode
+ * packs five projections; fused mode projects exact adjacent original views
+ * directly into the BF16 row expected by the existing QSA preparation,
  * pooling, scoring, selection, attention and gate operators. Normalization
  * scale spans are caller-prepared F32 gamma values (including the source
  * around-one adjustment); RoPE and KV/cache ownership remain caller-owned.

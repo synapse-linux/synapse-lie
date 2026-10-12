@@ -282,6 +282,8 @@ static lie_status plan_attention(const lie_cuda_qwen4exp_attention_layer_args *a
         s=add_q8_projection(r,n,attention_weights[i],a->attention.rows,e);
         if(s!=LIE_OK)return s;
     }
+    lie_cuda_qwen4exp_tensor_view joint=a->attention.q;joint.dimensions[1]=13952u;
+    s=add_q8_projection(r,n,&joint,a->attention.rows,e);if(s!=LIE_OK)return s;
     s=lie_cuda_qwen4exp_attention_plan(&a->attention,&attention,e);if(s!=LIE_OK)return s;
     const uint64_t bytes[QSA_SLOT_COUNT]={
         attention.q_projection_bytes,attention.k_projection_bytes,
@@ -506,6 +508,10 @@ static lie_status bind_attention(const lie_cuda_qwen4exp_workspace *w,
         if(s!=LIE_OK)return s;
         if(need>q8_bytes)q8_bytes=need;
     }
+    lie_cuda_qwen4exp_tensor_view joint=a->attention.q;joint.dimensions[1]=13952u;
+    uint64_t joint_bytes=0;s=q8_projection_bytes(&joint,a->attention.rows,&joint_bytes,e);
+    if(s!=LIE_OK)return s;
+    if(joint_bytes>q8_bytes)q8_bytes=joint_bytes;
     s=span_for(w,FAMILY_Q8_PARTIALS,0,q8_bytes,&a->attention.q8_partials,e);
     if(s!=LIE_OK)return s;
     /* Reconnect aliases after moving their backing spans into the arena. */

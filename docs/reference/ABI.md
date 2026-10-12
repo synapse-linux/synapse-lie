@@ -2445,3 +2445,19 @@ sums from the current BF16 residual without changing H, allocating storage or
 waiting on the device. PSS need not be initialized before a fresh embedding
 window; each producer and following readout stay ordered on the same borrowed
 stream. A failed reduction submission prevents subsequent layer submission.
+
+### Original-Q8 QSA projection contracts — October 12, 2026
+
+Qwen4Exp attention ABI4 appends projection_fused (0/1). Selection1 requires
+exact original Q8 child extents in q/k/v/index-q/index-k order, adjacent within
+one parent; validation of all loans precedes the single N13952 enqueue into
+prep.projected. Selection0 preserves five projections plus pack. Both choices
+retain the complete declared scratch through completion. The opaque shared
+weight owner retires each raw parent once; failed retirement retains all child
+aliases for retry. No conversion, extra resident copy or numerical worker is
+introduced. Containing attention-layer/decoder/compute/graph-init ABIs become
+8/7/10/3; stale versions refuse. Runtime ABI5 appends qsa_projection_fusion
+(PP1/TG2 mask, default0) and retains reserved0. Phase choices rebind after each
+bootstrap, including M1 prefill; capture copies retain the selected descriptor.
+Workspace plan/bind include joint split capacity regardless of initial phase.
+Host evidence does not establish CUDA numerical, model-quality or speed parity.

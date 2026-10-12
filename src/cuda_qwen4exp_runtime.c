@@ -241,7 +241,7 @@ static lie_status storage_sizes(const lie_qwen4exp_config *c,
        (o->kv_bits!=0u&&o->kv_bits!=4u&&o->kv_bits!=8u)||
        (o->qsa_tile_rows&& (o->qsa_tile_rows>256u||o->qsa_tile_rows>o->max_rows))||
        o->output_f32>1u||o->reserve_positions>16u||o->expert_decode_grouped>1u||o->shared_expert_fusion>3u||
-       o->gdn_projection_fusion>3u||o->reserved||
+       o->gdn_projection_fusion>3u||o->qsa_projection_fusion>3u||o->reserved||
        !o->state_device_budget_bytes||!o->state_pinned_budget_bytes||
        !o->graph_device_budget_bytes||!o->graph_pinned_budget_bytes||
        !o->workspace_device_budget_bytes||!o->host_scratch_budget_bytes||
@@ -300,6 +300,8 @@ static void bind_phase_policy(lie_cuda_qwen4exp_runtime *r,uint32_t mode) {
             (mode==LIE_CUDA_QMM_PREFILL?1u:2u));
         if(layer->kind==LIE_QWEN4EXP_RECURRENT)
             r->recurrent[i].recurrent.projection_fused=!!(r->options.gdn_projection_fusion &
+                (mode==LIE_CUDA_QMM_PREFILL?1u:2u));
+        else r->attention[i].attention.projection_fused=!!(r->options.qsa_projection_fusion &
                 (mode==LIE_CUDA_QMM_PREFILL?1u:2u));
     }
 }

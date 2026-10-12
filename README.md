@@ -329,6 +329,11 @@ Host contracts, eight mixed/homogeneous GPU shapes and original-model functional
 execution pass. Fusion changes greedy output; reference-quality and independent
 phase performance acceptance remain open.
 
+`--qsa-projection separate|prefill|decode|both` independently selects the
+new original-Q8 packed attention input path (default separate). It replaces
+five projections plus pack with one projection, without converting weights.
+Host contracts pass; CUDA/model and phase-performance qualification are pending.
+
 `--io-workers 1..64` controls the persistent SSD PLE read pool (default4;
 64 selects the native Spark profile and16 the source fallback participant count).
 The matched8K comparison shows no gain for64 on the repeated physical-ID prompt,
