@@ -70,6 +70,7 @@ option(LIE_GLM53_IQ2_PAIR_BM256 "Experimental two-output-tile paired IQ2 gate/up
 option(LIE_GLM53_IQ2_PAIR_ADAPTIVE "Experimental device-side per-expert IQ2 tile selection" OFF)
 option(LIE_GLM53_Q2_DOWN_BM256 "Experimental two-output-tile Q2 down GEMM" OFF)
 option(LIE_GLM53_Q2_DOWN_PACKED_PIPELINE "Experimental packed Q2 down weights with wave-private staging" OFF)
+option(LIE_GLM53_Q2_DOWN_BN64_PACKED "Experimental BN64 Q2 down with the selected packed-weight pipeline" OFF)
 option(LIE_GLM53_Q2_HALF_OUTPUT "Experimental F16 routed Q2 output and ordered combine" OFF)
 option(LIE_GLM53_ROUTED_SKIP_PADDED_ACT "Experimental omission of unused routed activation LDS stores" OFF)
 option(LIE_GLM53_ROUTED_SMALL_PREP "Compact one- to three-token routed rows in the bounds CTA" OFF)
@@ -241,6 +242,10 @@ endif()
 if(LIE_GLM53_Q2_DOWN_PACKED_PIPELINE AND NOT LIE_GLM53_BATCH_PREFILL)
   message(FATAL_ERROR "Packed Q2 down pipeline requires explicit batched prefill")
 endif()
+if(LIE_GLM53_Q2_DOWN_BN64_PACKED AND
+   (NOT LIE_GLM53_Q2_DOWN_PACKED_PIPELINE OR LIE_GLM53_Q2_DOWN_BM256))
+  message(FATAL_ERROR "BN64 Q2 down requires the packed pipeline and BM128 rows")
+endif()
 if(LIE_GLM53_Q2_HALF_OUTPUT AND NOT LIE_GLM53_BATCH_PREFILL)
   message(FATAL_ERROR "Routed Q2 F16 output requires explicit batched prefill")
 endif()
@@ -327,6 +332,7 @@ target_compile_definitions(lie_glm53 PUBLIC
   LIE_GLM53_Q8_DENSE_I8_BK4=$<BOOL:${LIE_GLM53_Q8_DENSE_I8_BK4}>
   LIE_GLM53_IQ2_PAIR80=$<BOOL:${LIE_GLM53_IQ2_PAIR80}>
   LIE_GLM53_IQ2_PAIR_BN128=$<BOOL:${LIE_GLM53_IQ2_PAIR_BN128}>
+  LIE_GLM53_Q2_DOWN_BN64_PACKED=$<BOOL:${LIE_GLM53_Q2_DOWN_BN64_PACKED}>
   LIE_GLM53_IQ2_PAIR_ADAPTIVE=$<BOOL:${LIE_GLM53_IQ2_PAIR_ADAPTIVE}>
   LIE_GLM53_INDEX_SCORE_TILE512=$<BOOL:${LIE_GLM53_INDEX_SCORE_TILE512}>
   LIE_GLM53_BATCH_FLAT_HC2_ALIAS=$<BOOL:${LIE_GLM53_BATCH_FLAT_HC2_ALIAS}>
@@ -462,6 +468,7 @@ if(LIE_GLM53_HIP)
       LIE_GLM53_IQ2_PAIR_ADAPTIVE=$<BOOL:${LIE_GLM53_IQ2_PAIR_ADAPTIVE}>
       LIE_GLM53_Q2_DOWN_BM256=$<BOOL:${LIE_GLM53_Q2_DOWN_BM256}>
       LIE_GLM53_Q2_DOWN_PACKED_PIPELINE=$<BOOL:${LIE_GLM53_Q2_DOWN_PACKED_PIPELINE}>
+      LIE_GLM53_Q2_DOWN_BN64_PACKED=$<BOOL:${LIE_GLM53_Q2_DOWN_BN64_PACKED}>
       LIE_GLM53_Q2_HALF_OUTPUT=$<BOOL:${LIE_GLM53_Q2_HALF_OUTPUT}>
       LIE_GLM53_ROUTED_SKIP_PADDED_ACT=$<BOOL:${LIE_GLM53_ROUTED_SKIP_PADDED_ACT}>
       LIE_GLM53_ROUTED_SMALL_PREP=$<BOOL:${LIE_GLM53_ROUTED_SMALL_PREP}>

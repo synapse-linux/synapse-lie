@@ -162,7 +162,8 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
   // keeps its original two-bit codes packed until the consuming wave reads
   // them, offsetting most of the second activation bank's LDS footprint.
   constexpr bool kPackedQ2Stage =
-      LIE_GLM53_Q2_DOWN_PACKED_PIPELINE && kQ2 && kScaled && BN == 48;
+      LIE_GLM53_Q2_DOWN_PACKED_PIPELINE && kQ2 && kScaled &&
+      (BN == 48 || (LIE_GLM53_Q2_DOWN_BN64_PACKED && BN == 64));
   constexpr bool kWavePipeline =
       (kIQ2 && kPair && (BN == 64 || BN == 80 || BN == 128)) ||
       kPackedQ2Stage;

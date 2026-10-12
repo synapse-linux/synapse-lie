@@ -1,0 +1,29 @@
+[  3%] Built target lie_glm53_qwen_quant
+[  4%] Building C object CMakeFiles/lie_glm53.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/qwen_routed_layout.c.o
+[  8%] Built target lie_glm53_bf16_matrix
+[ 11%] Built target lie_glm53_router_matrix
+[ 13%] Linking C static library liblie_glm53.a
+[ 21%] Built target lie_glm53_bench_native
+[ 22%] Built target lie_flow
+[ 27%] Built target lie_state
+[ 40%] Built target lie_glm53
+[ 44%] Built target lie_retention
+[ 47%] Built target lie_vision
+[ 50%] Built target lie_sampling
+[ 54%] Built target lie_glm53_qwen_dense
+[ 57%] Built target lie_glm53_qwen_mha
+[ 59%] Built target lie_glm53_qwen_latent
+[ 60%] Built target lie_glm53_kda_chunk
+[ 62%] Built target lie_glm53_qwen_mmq
+[ 63%] Built target lie_glm53_qwen_routed
+[ 65%] Built target lie_inference
+[ 70%] Built target lie_store
+[ 73%] Built target lie_glm53_gpu
+[ 88%] Built target lie_core
+[ 90%] Built target lie_glm53_executor
+[ 93%] Built target lie_glm53_provider
+[ 95%] Linking HIP executable synapse-lie-bench
+[100%] Built target synapse-lie-bench
+[ 83%] Built target lie_glm53
+[ 91%] Linking C executable test_glm53_mmq_layout
+[100%] Built target test_glm53_mmq_layout

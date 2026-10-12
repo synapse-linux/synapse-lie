@@ -21,6 +21,9 @@
 #ifndef LIE_GLM53_Q2_DOWN_BM256
 #define LIE_GLM53_Q2_DOWN_BM256 0
 #endif
+#ifndef LIE_GLM53_Q2_DOWN_BN64_PACKED
+#define LIE_GLM53_Q2_DOWN_BN64_PACKED 0
+#endif
 #ifndef LIE_GLM53_Q2_DOWN_PACKED_PIPELINE
 #define LIE_GLM53_Q2_DOWN_PACKED_PIPELINE 0
 #endif
@@ -239,6 +242,9 @@ extern "C" int lie_glm53_qwen_routed_launch(void *opaque,const lie_glm53_routed_
         mid,scaled,inverse,p.ff);
     rc=hipGetLastError();if(rc!=hipSuccess)return int(rc);
     if(p.down_tile==16)down<16>(stream,p,dw,scaled,inverse,dt,bounds,slots,output);
+#if LIE_GLM53_Q2_DOWN_BN64_PACKED
+    else if(p.down_tile==64)down<64>(stream,p,dw,scaled,inverse,dt,bounds,slots,output);
+#endif
     else down<48>(stream,p,dw,scaled,inverse,dt,bounds,slots,output);
     return int(hipGetLastError());
 }

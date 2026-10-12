@@ -48,6 +48,11 @@ and longer-context measurements. All four requests, independent review, 47
 artifact hashes and post-release resource checks passed.
 [BN128 result](config/glm53-iq2-pair-bn128-core16k-157-20261013-r1-results.json).
 
+A separate opt-in widens only the original-Q2 down tile from 48 to 64 while
+retaining the packed pipeline and IQ2 BN128. It passes a masked Release build
+and focused planner tests; original-model performance is pending.
+[Q2 down local receipt](config/glm53-q2-down-bn64-packed-local-20261013.json).
+
 The original-Q8 [short-row MTP kernel](docs/GLM53-Q8-SHORT-ROWS.md) measured
 **6.415 versus 6.215 decode tok/s (+3.22%)** on the antirez GLM Q2 model at
 16K, with prefill unchanged. The paired-head [DSA AR decode kernel](docs/GLM53-DSA-DECODE-PAIR-HEADS.md)

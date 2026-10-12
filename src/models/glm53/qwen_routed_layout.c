@@ -7,6 +7,9 @@
 #ifndef LIE_GLM53_IQ2_PAIR_BN128
 #define LIE_GLM53_IQ2_PAIR_BN128 0
 #endif
+#ifndef LIE_GLM53_Q2_DOWN_BN64_PACKED
+#define LIE_GLM53_Q2_DOWN_BN64_PACKED 0
+#endif
 
 static size_t reserve(size_t *cursor,size_t bytes) {
     const size_t offset=(*cursor+255u)&~(size_t)255u;
@@ -23,7 +26,11 @@ lie_status lie_glm53_routed_plan_make(uint32_t t,uint32_t h,uint32_t f,
     lie_glm53_routed_plan p={0};
     p.tokens=t;p.hidden=h;p.ff=f;p.experts=e;p.slots=s;p.assignments=t*s;
     p.compact_rows=p.assignments+15*e;
+#if LIE_GLM53_Q2_DOWN_BN64_PACKED
+    p.down_tile=p.assignments>=16*e?64:16;
+#else
     p.down_tile=p.assignments>=16*e?48:16;
+#endif
 #if LIE_GLM53_IQ2_PAIR_ADAPTIVE
     const uint32_t wide_pair_tile=64;
 #elif LIE_GLM53_IQ2_PAIR_BN128
@@ -33,7 +40,11 @@ lie_status lie_glm53_routed_plan_make(uint32_t t,uint32_t h,uint32_t f,
 #else
     const uint32_t wide_pair_tile=64;
 #endif
+#if LIE_GLM53_Q2_DOWN_BN64_PACKED
+    p.pair_tile=t>=1024 && p.down_tile==64?wide_pair_tile:p.down_tile;
+#else
     p.pair_tile=t>=1024 && p.down_tile==48?wide_pair_tile:p.down_tile;
+#endif
     /* Every tile is a multiple of the 16-row bucket padding, so a bucket
      * needs ceil(live_rows / tile) tasks. If P buckets are nonempty, each
      * consumes one assignment for its first task; every additional task

@@ -1,0 +1,16 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "argv": [
+    "cmake",
+    "--build",
+    "run/glm53-q2-down-bn64-packed-local-20261013",
+    "--target",
+    "synapse-lie-bench",
+    "test_glm53_mmq_layout",
+    "-j",
+    "2"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 0.30911853536963463,
+  "gpu_masked": true
+}

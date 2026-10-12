@@ -1,5 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM packed Q2 down BN64 candidate — 2026-10-13
+
+The next Kyojin-inspired token-tile trial targets the measured 4.143 s routed
+Q2_K down prefill family. An older BN64 trial sped up that kernel but slowed
+the full request; it preceded the selected packed Q2 pipeline and the current
+IQ2 BN128 path. The new default-OFF `LIE_GLM53_Q2_DOWN_BN64_PACKED` keeps
+packed Q2 weights and two activation banks at BN64, and preserves IQ2 BN128
+when down changes width. On the canonical 2048-token/top8/288-expert chunk,
+the worst-case Q2 task capacity is 623→539 while IQ2 remains 413. These are
+allocation bounds, not measured task counts or throughput.
+
+A GPU-masked Release build and three focused CTests passed locally. The new
+BM128/BN64 Q2 symbol uses 97 VGPR and 24,832 B LDS, versus 89 and 20,736 B
+for selected BM128/BN48; both have zero spills and private scratch. Only one
+device symbol was added, and all existing instruction differences are literal
+address changes. The higher LDS use may reduce occupancy, so model speed is
+unknown. The option remains OFF pending a same-source original-Q2 16K C1
+screen on `.157` after Q2's active window closes. No model/GPU run was done.
+[Local receipt](../config/glm53-q2-down-bn64-packed-local-20261013.json).
+
 ## GLM original-IQ2 paired BN128 candidate — 2026-10-13
 
 Kyojin's token-tile/row-ownership tradeoff now has a distinct original-IQ2

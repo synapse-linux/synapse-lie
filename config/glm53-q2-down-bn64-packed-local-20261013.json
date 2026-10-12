@@ -1,0 +1,52 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-q2-down-bn64-packed-local.v1",
+  "source_commit_before_change": "1734e449bb45aedb74ff63f24ff6c7d876833ed5",
+  "upstream_kyojin_pin": "9b43d671640f227277dad68002679f9857aba336",
+  "selected_profile": "cmake/glm53/KyojinCandidate.cmake",
+  "candidate_option": "LIE_GLM53_Q2_DOWN_BN64_PACKED=ON",
+  "selected_profile_option": "LIE_GLM53_Q2_DOWN_BN64_PACKED=OFF",
+  "phase": "wide expert-bucket prefill Q2_K down only; IQ2 gate/up stays BN128 and autoregressive decode is unchanged",
+  "geometry_2048_top8_288_experts": {
+    "selected_down_tile": 48,
+    "candidate_down_tile": 64,
+    "bounded_down_task_capacity": [623, 539],
+    "iq2_pair_tile_both_arms": 128,
+    "iq2_pair_capacity_both_arms": 413,
+    "capacity_is_not_measured_task_count": true
+  },
+  "preserved_numerical_path": "Original Q2_K packed codes, affine scales, activation pack, F16 WMMA operands and F32 output; the selected packed two-bank pipeline now also instantiates BN64.",
+  "gpu_masked": true,
+  "model_opened": false,
+  "original_model_performance_measured": false,
+  "local_build": {
+    "binary": "run/glm53-q2-down-bn64-packed-local-20261013/synapse-lie-bench",
+    "binary_sha256": "48adac0059eb033ee4090bf7624984dab85d8d84372d58aadc403b59152468a3",
+    "build_type": "Release",
+    "configure_exit_code": 0,
+    "build_exit_code": 0,
+    "focused_ctest_exit_code": 0,
+    "focused_ctest_count": 3,
+    "evidence": "evidence/glm53-q2-down-bn64-packed-local-20261013"
+  },
+  "static_device_resources": {
+    "selected_bm128_bn48": {
+      "vgpr": 89,
+      "lds_bytes": 20736,
+      "private_bytes": 0,
+      "vgpr_spills": 0,
+      "code_bytes": 17292
+    },
+    "candidate_bm128_bn64": {
+      "vgpr": 97,
+      "lds_bytes": 24832,
+      "private_bytes": 0,
+      "vgpr_spills": 0,
+      "code_bytes": 21856
+    },
+    "added_device_symbols": 1,
+    "all_existing_device_instruction_differences_are_literal_addresses": true,
+    "audit": "evidence/glm53-q2-down-bn64-packed-local-20261013/static-device-audit.json"
+  },
+  "next_gate": "After Q2 releases .157, compare saved selected BN48 and opt-in packed BN64 on original antirez GLM Q2 at canonical physical 16K C1 AR/context16512/chunk2048/TG128/cache0/no MTP. Report whole-request PP/TG and preserve the phase-only dispatch."
+}
