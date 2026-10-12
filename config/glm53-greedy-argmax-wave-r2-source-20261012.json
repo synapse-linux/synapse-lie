@@ -1,0 +1,22 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "change": "Final eight-wave argmax tree begins at shuffle offset 4 and performs offsets 4, 2, 1; offsets 16 and 8 previously combined only empty lanes.",
+  "command": [
+    "hipcc",
+    "-std=c++17",
+    "-fsyntax-only",
+    "--offload-arch=gfx1151",
+    "-DLIE_GLM53_ARGMAX_WAVE_REDUCE=1",
+    "-Iinclude",
+    "-Isrc/models/glm53",
+    "-Isrc",
+    "-I.deps/glm53-qwen-quant-kernels-v2",
+    "src/models/glm53/gpu.hip.cpp"
+  ],
+  "date": "2026-10-12",
+  "exit_code": 0,
+  "schema": "synapse-lie.glm53-greedy-argmax-wave-source-check.v1",
+  "source": "src/models/glm53/numeric.hip.inc",
+  "source_sha256": "f944fbbe255626447760995215625f224450b361d7938be7b4133ad8d1f792ec",
+  "validation": "HIP gfx1151 syntax-only; no binary linked, GPU not accessed, no runtime or performance claim"
+}

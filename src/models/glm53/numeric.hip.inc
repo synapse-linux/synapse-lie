@@ -152,7 +152,10 @@ __global__ static void greedy_argmax_rows(const float *logits,int32_t *result,
     best=wave_lane<8?wave_values[wave_lane]:-INFINITY;
     best_id=wave_lane<8?wave_ids[wave_lane]:UINT32_MAX;
     invalid=wave_lane<8?wave_invalid[wave_lane]:0;
-    for(uint32_t stride=16;stride;stride>>=1) {
+    // Only lanes 0..7 contain a wave winner; reduce exactly those eight
+    // values. Starting at 16 or 8 performs shuffle/merge rounds against
+    // lanes initialized to the empty identity and cannot affect the result.
+    for(uint32_t stride=4;stride;stride>>=1) {
         const float other=__shfl_down(best,static_cast<int>(stride),32);
         const uint32_t other_id=__shfl_down(best_id,static_cast<int>(stride),32);
         const uint32_t other_invalid=__shfl_down(invalid,static_cast<int>(stride),32);

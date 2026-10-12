@@ -10914,3 +10914,11 @@ lock files still match their frozen device/inode identities. The exact
 `admitted:false` result and SSH exit code are retained in the local evidence
 bundle. The next plan must bundle and hash-check the predecessor proof after
 acquiring all five original FDs, then store that proof in its own collection.
+
+A local instruction review found two empty shuffle/merge rounds in the
+eight-wave final combine. Only lanes0–7 carry wave winners, so the useful tree
+is offsets4,2,1. The candidate now starts at offset4, removing two rounds
+without changing tie-break or invalid-logit handling. HIP syntax checking for
+gfx1151 passes. The previously saved candidate binary predates this source
+change and is not used for a rate claim; rebuild the matched pair before the
+next original-model comparison.
