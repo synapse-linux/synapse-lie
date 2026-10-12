@@ -61,6 +61,12 @@ lie_status lie_cuda_qwen4exp_compute_enqueue_before_ple(
     const lie_cuda_qwen4exp_compute_args *,lie_error *);
 lie_status lie_cuda_qwen4exp_compute_enqueue_from_ple(
     const lie_cuda_qwen4exp_compute_args *,lie_error *);
+/* Intermediate prefill chunks need state, not a sampled token. Submit the
+ * same PLE/decoder suffix and completion-status OR while omitting final HC
+ * readout/vocabulary projection. Descriptors retain normal full validation;
+ * logits are left untouched and are not valid output for this window. */
+lie_status lie_cuda_qwen4exp_compute_enqueue_from_ple_no_logits(
+    const lie_cuda_qwen4exp_compute_args *,lie_error *);
 lie_status lie_cuda_qwen4exp_compute_enqueue(const lie_cuda_qwen4exp_compute_args *,
     lie_error *);
 

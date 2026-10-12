@@ -721,5 +721,80 @@
       "runtime_callers": false,
       "details": "The C17 shape/stage accessors have no external caller. Actual twelve-shape dispatch and stage-budget calculation execute in spark_prefill.cuh; the C17 eligibility and grouped-width predicates are used."
     }
+  },
+  "spark_antirez_intermediate_prefill_20261012": {
+    "performance_reference": "feature/dgx-spark@89eb38d9f552a1b7e8eb0379c7a152baf8e702d4",
+    "derived_from": "src/cuda_qwen_serial_prefill.c::chunk_begin, logits=end==limit",
+    "source_license": "MIT",
+    "adaptation": "Shared C17 runtime state-only intermediate prefill; omit final HC/vocabulary head, preserve full decoder/state and status OR. Final prompt chunk and decode retain logits. Headless windows excluded from decode capture cache; stale logits rejected.",
+    "source_sha256": {
+      "include/lie/cuda_qwen4exp_compute.h": "444dcb5291cc2e3be9f4e1668192eaace92269ed277f4280dfed2d49975d8d71",
+      "include/lie/cuda_qwen4exp_runtime.h": "6c4f8986a1cf12c54856dc31386da8207e6dcb4752b4fd5945d4e332256e02b1",
+      "src/cuda_qwen4exp_compute.c": "754c26fa8db8932f16a4d68200dd581f2f8f4f482fe710f29bbc3541a8d2a9ec",
+      "src/cuda_qwen4exp_runtime.c": "ab54151e99e3b7471a10060cc28db888bfe41491851e59b9c10113e8c89dfc07",
+      "tools/cuda-bench-qwen4exp.c": "cb500270e4c5950995781f151806ab1caa6291e8e35ad17f21be0772e7151765",
+      "tests/test_qwen4exp_compute.c": "db1894fed392ec45d62cdab62cc19158202cfb948e66b8e61812630a7965bdaf"
+    },
+    "public_struct_layouts_versions_unchanged": true,
+    "numerical_kernels_changed": false,
+    "cpu_composition_fixture_pass": true,
+    "asan_ubsan_fixture_pass": true,
+    "leak_sanitizer_qualified": false,
+    "host_evidence": "evidence/qwen38-antirez-dgxspark/qwen38-intermediate-head-local-20261012-r1/results.json",
+    "complete_cuda_client_relinked": true,
+    "original_model_qualified": true,
+    "performance_accepted": false,
+    "qualification_scope": "Original-model8K control-path dispatch/output preservation; synthetic physical IDs, no prose/reference parity or matched throughput acceptance",
+    "dispatch_review": "evidence/qwen38-antirez-dgxspark/qwen38-intermediate-head-model-20261012-r1/dispatch-review.json",
+    "binary_sha256": "bb9f9fc6873206b382e1a268d35d6db265a2743e22a63e048d2e0b99a6b25506",
+    "qualified_source_hashes": 50,
+    "imported_paths_rechecked": 22,
+    "vocabulary_projection_calls": 16,
+    "omitted_intermediate_heads": 3,
+    "f16_upmix_calls": 1840,
+    "full256_output_trials": 2,
+    "exact_retained_full256_outputs": true,
+    "graph_replays": 26,
+    "immutable_original_link_artifacts": 121,
+    "numerical_cuda_archives_recompiled": false,
+    "http_backend_integrated": false,
+    "original_model_reference_quality_accepted": false,
+    "matched_controller_throughput_accepted": false,
+    "closed_lease_free": true
+  },
+  "spark_antirez_wider_prefill_matched8k_20261012": {
+    "qualified_checkpoint": "07497b8b",
+    "comparison": "evidence/qwen38-antirez-dgxspark/qwen38-wide-prefill-perf8k-20261012-r1/comparison.json",
+    "prompt_tokens": 8192,
+    "context_capacity": 262144,
+    "output_tokens": 256,
+    "warmups": 1,
+    "measured_repetitions": 3,
+    "profiler": false,
+    "median": {
+      "baseline8k": {
+        "prefill_s": 18.05189523,
+        "prefill_tps": 453.80276672478783,
+        "ttft_s": 18.051955823,
+        "decode_s": 28.986481652,
+        "decode_tps": 8.797204
+      },
+      "candidate8k": {
+        "prefill_s": 16.195991757,
+        "prefill_tps": 505.80415962853095,
+        "ttft_s": 16.196052836,
+        "decode_s": 28.764031715,
+        "decode_tps": 8.865238
+      }
+    },
+    "relative_percent": {
+      "prefill_tps": 11.459029498442819,
+      "decode_tps": 0.7733593537219141
+    },
+    "six_full256_outputs_equal": true,
+    "original_tensorfold_model_comparison": false,
+    "prose_quality_accepted": false,
+    "target2600_53_accepted": false,
+    "predates_intermediate_head_adaptation": true
   }
 }

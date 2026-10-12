@@ -4,6 +4,54 @@
 
 ## DGX Spark Antirez Qwen3.8 path — October 12, 2026
 
+The numerical/dispatch qualification below is checkpointed at `07497b8b`.
+A matched N64/wider128 8K comparison passes against its sealed clients:
+TG256, one warmup and three measured trials each, without Nsight. All six
+256-token outputs match exactly. It uses the same original Q2 weights and
+synthetic physical IDs, capacity262144/chunk2048/BF16 KV/no MTP/SSD KV.
+
+| Qualified checkpoint | Median prefill tok/s | Median decode tok/s | Prefill seconds | Decode seconds (255 steps) |
+| --- | ---: | ---: | ---: | ---: |
+| Preceding N64 | 453.803 | 8.797 | 18.051895 | 28.986482 |
+| Wider128 (`07497b8b`) | 505.804 | 8.865 | 16.195992 | 28.764032 |
+
+Prefill improves11.459%; decode trial ranges overlap (N64:8.753..8.964,
+wider128:8.773..8.984 tok/s), so this does not establish a decode gain. See
+the [all-trial comparison](../evidence/qwen38-antirez-dgxspark/qwen38-wide-prefill-perf8k-20261012-r1/comparison.json).
+Collection verifies20 hashes, release23:52:59 UTC; fresh two-scan closure finds
+owned trees/groups absent, compute empty, original lease free and model
+metadata unchanged. No future grant remains. Prose/reference quality and the
+requested2600/53 tok/s target remain open. The trials are sequential and are
+not randomized-order statistics.
+
+The subsequent controller adaptation now passes original-model qualification.
+It follows the reference controller's
+`src/cuda_qwen_serial_prefill.c` choice `logits=end==limit`: intermediate chunks
+submit PLE, the complete decoder and aggregate status without final HC/head.
+The shared C17 runtime exposes `begin_no_logits`; ordinary `begin` keeps its
+existing output behavior. Headless windows stay outside the decode graph cache,
+including one-row chunks, and cannot expose or sample stale logits. The bench
+uses this mode before its final prompt chunk and reports requested head/no-head
+window counts. The focused composition fixture passes normally and with
+ASan/UBSan (LSan disabled), including decoder/status failure propagation and
+an intentionally failing head. The complete CUDA client relinks from three
+compiled C units while all121 original link/response artifacts remain unchanged;
+the target Spark CPU fixture also passes. An8K/TG16 Nsight trial confirms16
+vocabulary projections rather than19, and1,840 F16 HC upmix calls rather
+than1,843: all three intermediate heads are omitted. All1,880 dense wide calls,
+192 IQ2/192 Q2 grouped calls,912 within-layer/874 inter-layer norm fusions and
+26 successful graph replays remain active. Two additional8K/TG256 trials
+preserve the preceding checkpoint's full256 outputs exactly. See the
+[controller dispatch review](../evidence/qwen38-antirez-dgxspark/qwen38-intermediate-head-model-20261012-r1/dispatch-review.json).
+Model collection verifies22 hashes and release00:08:53 UTC; fresh two-scan
+closure finds owned groups absent, compute empty, original lease free and
+model metadata unchanged. No future grant remains. R1's response-file link
+failure and R2's pre-connect SSH timeout are retained; R2 reuses the existing
+C objects after authoritative RUN-absence observation, without recompiling
+numerical CUDA. The completed comparative measurement above precedes this
+controller adaptation; no matched throughput gain is claimed for head omission.
+The existing ten-item and four-item numerical checklists retain their scope.
+
 The remaining wider-tile prefill adaptation now executes in the complete
 model. Dense Q8/F16/F32 select the source-default 128x128/eight-warp tile;
 grouped IQ2/Q2 select 64x128/eight-warps with 64-route items and register-only
@@ -66,7 +114,7 @@ and four PLE I/O workers remain.
 | Narrow native projections | 6,912 scalar **GPU** kernels remain where the Tensor Core shape predicate is false. |
 
 The [current execution audit](../evidence/qwen38-antirez-dgxspark/qwen38-wide-prefill-model-20261012-r1/dispatch-audit.json)
-records 22 path checks and 43 current source hashes, exact tokens and selected/
+records 22 path checks and 43 qualified source hashes, exact tokens and selected/
 excluded variants. All 940 dense wide calls use source-default 128x128, and all
 192 grouped calls use 64x128. Their total CUDA blocks fall from 4,760,512 to
 2,383,328 (49.94%) relative to the preceding N64 checkpoint, while kernel count

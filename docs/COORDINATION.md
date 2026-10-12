@@ -1,5 +1,113 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark intermediate-head original-model qualification — October 12, 2026
+
+Corrected link R2 exits0, the target C fixture passes, and121 original link/
+response artifacts remain byte-identical. Nine collected hashes verify;
+release00:03:08 UTC. Fresh two-scan closure finds owned groups absent, compute
+empty, original lease free and model metadata unchanged. The first R2 SSH
+connection times out before connecting; authoritative observation finds RUN
+absent before the same frozen plan is retried. No compilation/inference is
+replayed by that retry.
+Dedicated `.158` owner authorization conditionally admits
+`qwen38-intermediate-head-model-20261012-r1`, frozen plan SHA256
+`648c569a6a9d6102e49804bbb148d2a644f8e63df3428a1108dacfac993e9187`,
+client `bb9f9fc6873206b382e1a268d35d6db265a2743e22a63e048d2e0b99a6b25506`.
+One8K/TG16 Nsight graph-node trial verifies actual head omission; two8K/TG256
+unprofiled trials must preserve the retained full256 outputs exactly. All use
+capacity262144/chunk2048/BF16 KV/warmups0, four PLE I/O workers and one host
+submission thread. Each trial is bounded to600 seconds, each child to900.
+Fresh identity/empty compute/model metadata and the original nonblocking
+exclusive lease66306:35395086 precede staging/execution; firmware-margin
+thermal/owned-tree observation, collection/hash and two-scan closure apply.
+No `.157`, build, conversion/model payload hash, installation, tuning, service,
+foreign termination or future grant is included. This is control-path dispatch
+and output preservation, not original-reference quality or matched throughput.
+
+The window exits0: the8K trace confirms16 vocabulary projections instead of19,
+all three intermediate heads omitted,1,840 F16 upmix calls,1,880 dense wide
+calls,192 IQ2/192 Q2 grouped calls and26 successful graph replays. Both
+unprofiled8K/TG256 outputs preserve the preceding checkpoint exactly.
+Collection verifies22 hashes and release00:08:53 UTC. Fresh two-scan closure
+finds owned groups absent, compute empty, original lease free and model
+metadata unchanged. No future grant remains. Source/dispatch review binds the
+new C overlay to unchanged numerical artifacts and preserves all22 imported
+path checks, including excluded variants. This does not establish original
+reference quality or a matched throughput gain from head omission.
+
+## Dedicated Spark intermediate-head link response correction — October 12, 2026
+
+R1 compiles all three changed C17 units and validates both private archives,
+then exits1 at link: the recipe did not expand CMake's relative `@objects1.rsp`
+and `@linkLibs.rsp`. Seven collected artifact hashes verify, release23:58:01
+UTC; fresh two-scan closure finds owned groups absent, compute empty, original
+lease free and model metadata unchanged. No model inference starts.
+The dedicated `.158` owner authorization conditionally admits frozen
+`qwen38-intermediate-head-build-20261012-r2`, plan SHA256
+`571aacb0c7e877596a6f785e49c8cec3a462e119ef7ba8c857dc8c17a4f7b07c`:
+preserve R1 and reuse its three
+objects/two private archives, verify all six overlay source hashes and archive
+members, expand the recorded response files, relink in a new owned directory
+and run the target CPU fixture. Original CUDA/link artifacts remain unchanged;
+no repeated C or CUDA compilation is included. Fresh identity/empty compute/
+model metadata, original nonblocking exclusive lease66306:35395086, thermal/
+owned-tree observation,300-second step bound, collection/hash and two-scan
+closure apply. No `.157`, model inference/conversion/payload hash, install,
+tuning, service, foreign termination or future grant is included.
+
+## Dedicated Spark intermediate-head C17 relink — October 12, 2026
+
+The matched8K window exits0 and20 artifact hashes verify; release is23:52:59
+UTC. Fresh two-scan closure finds owned processes/groups absent, compute empty,
+the original lease free and model metadata unchanged. Dedicated `.158` owner
+authorization conditionally admits `qwen38-intermediate-head-build-20261012-r1`,
+frozen plan SHA256
+`7fb5d7db3790df977b26f1cbd562782dd5939d431d5ca85ed619988ce11d256a`.
+Six hash-bound source/header/fixture files form a private persistent overlay.
+Only compute/runtime/bench C17 units compile with captured CMake flags; private
+copies of the two C archives replace those members and retain every other
+member byte-for-byte. The original link command links the owned client against
+unchanged qualified CUDA archives and immutable objects. Original link-artifact
+hashes must remain unchanged. One actual target-host CPU composition fixture
+runs with GPU visibility masked; the entire step has a300-second bound.
+Fresh identity/empty compute/model metadata and the original exclusive
+nonblocking lease66306:35395086 precede staging/build. Firmware-margin thermal,
+owned-tree observation, collection/hash and two-scan closure apply. No model
+inference, numerical CUDA rebuild, `.157`, model conversion/payload hash,
+installation, tuning, service, foreign termination or future grant is included.
+
+## Dedicated Spark matched 8K prefill comparison — October 12, 2026
+
+The complete wider-prefill model window is collected and strongly closed;
+the qualified numerical sources are checkpointed at `07497b8b`. Dedicated
+`.158` owner authorization conditionally admits
+`qwen38-wide-prefill-perf8k-20261012-r1`, frozen plan SHA256
+`77c87885288f9071333c6aa1e557ffd6fe5a9958358a7dd53ebb30d77f877837`.
+The sealed N64 client `a0589edf10b67904daf2d3f7b8ff7b9787b5e2452ef37338b4e26a024c8245d8`
+and wider client `ee8863a8df54206fa76137b0ff89fa44b59f10ae11ff7105e27b4da67e86528a`
+run sequentially over identical original Q2 weights and the same historical
+8,192 physical IDs, capacity262144/chunk2048/TG256/BF16 KV, no MTP/SSD KV or
+profiler. Each client has one resident-weight warmup and three measured trials;
+full256 output repeatability and exact cross-client equality are required.
+Each trial is bounded to600 seconds, each child to900 seconds. Fresh identity,
+empty compute/model metadata and the original exclusive nonblocking
+lease66306:35395086 precede staging/execution; firmware-margin thermal and
+ancestry/pidfd observation, collection/hash and two-scan closure apply.
+One host submission thread and four PLE I/O workers remain. This qualifies a
+matched checkpoint comparison, not original TensorFold-model parity, prose
+quality, randomized-order statistics or physical256K input. SSH uses an
+explicit empty configuration after a system-config ownership error; the host
+configuration is unchanged. No `.157`, build, conversion/model payload hash,
+installation, tuning, service, foreign termination or future grant is included.
+
+The window exits0. All six measured256-token outputs match exactly. Median
+N64/wider128 prefill is453.803/505.804 tok/s (+11.459%); decode is8.797/8.865
+tok/s, with overlapping trial ranges. Collection verifies20 hashes and release
+23:52:59 UTC. Fresh two-scan closure finds owned groups absent, compute empty,
+original lease free and model metadata unchanged. No future grant remains.
+These measurements precede the intermediate-head controller adaptation and
+do not establish reference-model quality or the requested2600/53 tok/s target.
+
 ## Dedicated Spark combined wider-prefill model check — October 12, 2026
 
 Dense wider-N r2 and grouped expert N128 build/numeric both exit0, their

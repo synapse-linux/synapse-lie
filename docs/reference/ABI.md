@@ -2120,6 +2120,22 @@ new prefill calls and preserves all four2K/8K checkpoint outputs. Wider N tiles
 and source shape policy remain open. This is execution/preservation evidence,
 not complete original-reference or performance parity.
 
+The additive `lie_cuda_qwen4exp_runtime_begin_no_logits` entry submits an
+intermediate prefill window with the normal PLE/decoder/state transaction but
+omits final HC readout and vocabulary projection. READY still means accepted
+state commit; `logits_discard` retires that window, while `logits_copy` and
+`argmax` reject it without consuming READY. Ordinary `begin` continues to
+request a final-logit row. Headless windows never enter the decode graph cache,
+including one-row chunks, so head-bearing captures cannot be replayed under
+that mode. The additive compute suffix entry
+`lie_cuda_qwen4exp_compute_enqueue_from_ple_no_logits` retains full descriptor
+validation, PLE upload/decoder order and the aggregate 98-source status OR.
+Logits storage remains untouched and contains no valid result for that window.
+Public struct layouts/versions, allocation envelopes and numerical kernels are
+unchanged. Benchmark schema v1 adds `prefill_windows`, `prefill_logit_windows`
+and `prefill_no_logits_windows` to identify requested work; these counters are
+host dispatch records, not a replacement for GPU execution traces.
+
 The wider-prefill implementation keeps those ABI versions and operand/arena
 layouts. For M>128/N>=128/K64-aligned dense shapes, the host plan now reports
 N128 grid geometry. The numerical kernel uses source-default128x128/eight

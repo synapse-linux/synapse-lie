@@ -56,6 +56,7 @@ struct lie_cuda_qwen4exp_runtime {
     lie_error pending_diagnostic;
     uint32_t has_ple_ticket,preple_submitted,compute_done,committed,vocabulary,memory_pinned;
     uint32_t graph_cache_limit,graph_cache_slots,graph_disabled;
+    uint32_t wants_logits;
     uint64_t workspace_bytes,generation;
 };
 
@@ -425,8 +426,8 @@ lie_status lie_cuda_qwen4exp_runtime_create(
     return LIE_OK;
 }
 
-lie_status lie_cuda_qwen4exp_runtime_begin(lie_cuda_qwen4exp_runtime *r,
-    const int32_t *ids,uint32_t rows,lie_error *e) {
+static lie_status begin(lie_cuda_qwen4exp_runtime *r,
+    const int32_t *ids,uint32_t rows,uint32_t logits,lie_error *e) {
     lie_status s=owner(r,e);if(s!=LIE_OK)return s;
     if(r->phase!=LIE_QWEN4EXP_RUNTIME_IDLE||!ids||!rows||rows>r->options.max_rows)
         return fail(e,LIE_INVALID,"Qwen4Exp runtime cannot begin another window");
@@ -462,6 +463,7 @@ lie_status lie_cuda_qwen4exp_runtime_begin(lie_cuda_qwen4exp_runtime *r,
     r->generation=r->state_ticket.generation;r->pending_error=LIE_OK;
     memset(&r->pending_diagnostic,0,sizeof(r->pending_diagnostic));
     r->last_error=LIE_OK;r->committed=0;r->compute_done=0;r->preple_submitted=0;
+    r->wants_logits=logits;
     s=lie_cuda_qwen4exp_compute_bind_state(&r->compute,r->state,
         r->state_ticket,r->layers,LIE_QWEN4EXP_Q2_LAYERS,&r->ple,e);
     if(s!=LIE_OK)return cancel_and_seal(r,s,e);
@@ -497,8 +499,8 @@ lie_status lie_cuda_qwen4exp_runtime_begin(lie_cuda_qwen4exp_runtime *r,
     s=lie_cuda_qwen4exp_compute_bind_state(&r->compute,r->state,
         r->state_ticket,r->layers,LIE_QWEN4EXP_Q2_LAYERS,&r->ple,e);
     if(s!=LIE_OK)return cancel_and_seal(r,s,e);
-    s=graph_for_window(r,rows,state.current,cache_capacity,
-        state.position+rows,&r->active_graph,e);
+    s=logits?graph_for_window(r,rows,state.current,cache_capacity,
+        state.position+rows,&r->active_graph,e):LIE_OK;
     if(s!=LIE_OK)return cancel_and_seal(r,s,e);
     r->phase=LIE_QWEN4EXP_RUNTIME_PLE_ADMISSION;
     s=try_ple_submit(r,e);if(s!=LIE_OK)return s;
@@ -523,6 +525,16 @@ lie_status lie_cuda_qwen4exp_runtime_begin(lie_cuda_qwen4exp_runtime *r,
         r->preple_submitted=1;
     }
     return LIE_OK;
+}
+
+lie_status lie_cuda_qwen4exp_runtime_begin(lie_cuda_qwen4exp_runtime *r,
+    const int32_t *ids,uint32_t rows,lie_error *e) {
+    return begin(r,ids,rows,1u,e);
+}
+
+lie_status lie_cuda_qwen4exp_runtime_begin_no_logits(lie_cuda_qwen4exp_runtime *r,
+    const int32_t *ids,uint32_t rows,lie_error *e) {
+    return begin(r,ids,rows,0u,e);
 }
 
 static lie_status release_ple(lie_cuda_qwen4exp_runtime *r,lie_error *e) {
@@ -575,7 +587,9 @@ lie_status lie_cuda_qwen4exp_runtime_advance(lie_cuda_qwen4exp_runtime *r,
                 if(r->active_graph&&r->active_graph->suffix.finished)
                     s=graph_launch(r,r->active_graph,1,e);
                 else {
-                    s=lie_cuda_qwen4exp_compute_enqueue_from_ple(&r->compute,e);
+                    s=r->wants_logits?
+                        lie_cuda_qwen4exp_compute_enqueue_from_ple(&r->compute,e):
+                        lie_cuda_qwen4exp_compute_enqueue_from_ple_no_logits(&r->compute,e);
                     if(s==LIE_OK&&r->active_graph)
                         s=graph_capture(r,r->active_graph,1,e);
                 }
@@ -622,9 +636,9 @@ lie_status lie_cuda_qwen4exp_runtime_logits_copy(
     lie_cuda_qwen4exp_runtime *r,void *host_logits,size_t bytes,
     uint32_t *vocabulary,uint32_t *output_f32,lie_error *e) {
     lie_status s=owner(r,e);if(s!=LIE_OK)return s;
-    if(r->phase!=LIE_QWEN4EXP_RUNTIME_READY||!r->committed||!host_logits||
+    if(r->phase!=LIE_QWEN4EXP_RUNTIME_READY||!r->committed||!r->wants_logits||!host_logits||
        !vocabulary||!output_f32)
-        return fail(e,LIE_INVALID,"Qwen4Exp logits are unavailable before accepted completion");
+        return fail(e,LIE_INVALID,"Qwen4Exp logits require an accepted window with requested output");
     uint64_t element_bytes=r->compute.head.output_f32?sizeof(float):sizeof(uint16_t);
     uint64_t required=(uint64_t)r->vocabulary*element_bytes;
     if(required>SIZE_MAX||bytes<required)
@@ -648,9 +662,9 @@ lie_status lie_cuda_qwen4exp_runtime_logits_discard(
 lie_status lie_cuda_qwen4exp_runtime_argmax(
     lie_cuda_qwen4exp_runtime *r,int32_t *token,lie_error *e) {
     lie_status s=owner(r,e);if(s!=LIE_OK)return s;
-    if(r->phase!=LIE_QWEN4EXP_RUNTIME_READY||!r->committed||!token||
+    if(r->phase!=LIE_QWEN4EXP_RUNTIME_READY||!r->committed||!r->wants_logits||!token||
        (uintptr_t)token%_Alignof(int32_t))
-        return fail(e,LIE_INVALID,"Qwen4Exp GPU argmax requires a committed row and aligned token output");
+        return fail(e,LIE_INVALID,"Qwen4Exp GPU argmax requires committed logits and aligned token output");
     if(r->compute.head.output_f32)
         return fail(e,LIE_UNSUPPORTED,"Qwen4Exp GPU argmax currently accepts BF16 logits only");
     int32_t selected=0;

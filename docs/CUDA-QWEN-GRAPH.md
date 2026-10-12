@@ -1,5 +1,20 @@
 # C17 staged Qwen text graph
 
+October12 the shared intermediate-prefill controller now follows the source
+`logits=end==limit` policy. The complete CUDA client links against unchanged
+qualified numerical archives. An8K/TG16 trace confirms16 vocabulary projections
+instead of19 and1,840 F16 upmix calls instead of1,843, while all1,880 dense wide
+calls,192 IQ2/192 Q2 grouped calls and26 graph replays remain active. Two
+unprofiled8K/TG256 trials preserve the preceding full outputs exactly; focused
+CPU, ASan/UBSan and target-host composition checks pass. The
+[current controller review](../evidence/qwen38-antirez-dgxspark/qwen38-intermediate-head-model-20261012-r1/dispatch-review.json)
+records this qualification. Headless windows retain PLE/state/status order and
+stay outside decode capture, including one-row chunks. The matched8K N64 versus
+wider128 comparison predating this controller change improves median prefill
+from453.803 to505.804 tok/s; decode ranges overlap. No original-reference quality
+or matched head-omission speedup follows. Earlier numerical trace counts below
+describe their own recorded inputs and checkpoints.
+
 October12 [current wider-prefill audit](../evidence/qwen38-antirez-dgxspark/qwen38-wide-prefill-model-20261012-r1/dispatch-audit.json)
 verifies940 dense128x128 and192 grouped64x128 calls, both with eight warps,
 register reuse/swizzle/raw prefetch and zero reported local-memory spill.

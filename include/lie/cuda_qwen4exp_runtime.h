@@ -62,6 +62,13 @@ lie_status lie_cuda_qwen4exp_runtime_create(
  * `advance` is nonblocking; ready becomes true only after state commit. */
 lie_status lie_cuda_qwen4exp_runtime_begin(lie_cuda_qwen4exp_runtime *,
     const int32_t *physical_token_ids,uint32_t rows,lie_error *);
+/* Begin an intermediate prefill window with the same asynchronous state/PLE
+ * transaction, omitting final HC readout and vocabulary projection. On READY,
+ * call logits_discard to retire the committed window before the next begin.
+ * logits_copy and argmax reject this window, preventing stale-logit use.
+ * This mode stays outside the decode capture cache, including one-row chunks. */
+lie_status lie_cuda_qwen4exp_runtime_begin_no_logits(lie_cuda_qwen4exp_runtime *,
+    const int32_t *physical_token_ids,uint32_t rows,lie_error *);
 lie_status lie_cuda_qwen4exp_runtime_advance(lie_cuda_qwen4exp_runtime *,
     uint32_t *ready,lie_error *);
 /* Copies only the committed final-logit row to caller host memory. `bytes`
@@ -70,8 +77,8 @@ lie_status lie_cuda_qwen4exp_runtime_advance(lie_cuda_qwen4exp_runtime *,
 lie_status lie_cuda_qwen4exp_runtime_logits_copy(lie_cuda_qwen4exp_runtime *,
     void *host_logits,size_t bytes,uint32_t *vocabulary,uint32_t *output_f32,
     lie_error *);
-/* Retire a committed row without a device-to-host copy, for intermediate
- * prefill chunks whose logits are superseded by the next chunk. */
+/* Retire a committed window without a device-to-host copy, including windows
+ * begun with begin_no_logits. */
 lie_status lie_cuda_qwen4exp_runtime_logits_discard(
     lie_cuda_qwen4exp_runtime *,lie_error *);
 /* Selects the committed final row with the original BF16 GPU argmax and copies

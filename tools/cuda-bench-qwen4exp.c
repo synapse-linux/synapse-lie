@@ -153,11 +153,15 @@ static int run_trial(const options *o,const lie_qwen4exp_gguf *model,
     int32_t *reply=malloc((size_t)o->outputs*sizeof(*reply));
     if(!reply)return lie_cuda_qwen4exp_runtime_close(&runtime,e)==LIE_OK?3:4;
     uint64_t start=now_ns(),deadline=start+(uint64_t)o->timeout*UINT64_C(1000000000);
-    uint32_t cursor=0;lie_status s=LIE_OK;
+    uint32_t cursor=0,prefill_windows=0;lie_status s=LIE_OK;
     while(cursor<prompt_count) {
         uint32_t rows=prompt_count-cursor;if(rows>o->chunk)rows=o->chunk;
-        s=lie_cuda_qwen4exp_runtime_begin(runtime,prompt+cursor,rows,e);if(s!=LIE_OK)break;
+        s=cursor+rows==prompt_count?
+            lie_cuda_qwen4exp_runtime_begin(runtime,prompt+cursor,rows,e):
+            lie_cuda_qwen4exp_runtime_begin_no_logits(runtime,prompt+cursor,rows,e);
+        if(s!=LIE_OK)break;
         status=drive(runtime,deadline,e);if(status){s=(lie_status)status;break;}
+        ++prefill_windows;
         cursor+=rows;
         if(cursor<prompt_count)s=lie_cuda_qwen4exp_runtime_logits_discard(runtime,e);
         if(s!=LIE_OK)break;
@@ -177,7 +181,7 @@ static int run_trial(const options *o,const lie_qwen4exp_gguf *model,
     if(s!=LIE_OK)diagnostic("forward",s,e);
     if(s==LIE_OK&&trial>=o->warmups) {
         double pp=(double)(prefill_done-start)/1e9,decode=(double)(finish-decode_start)/1e9;
-        fprintf(out,"{\"event\":\"trial\",\"schema\":\"synapse-lie.antirez-q2-bench.v1\",\"index\":%u,\"prompt_tokens\":%u,\"output_tokens\":%u,\"context\":%u,\"chunk\":%u,\"kv_bits\":%u,\"prefill_s\":%.9f,\"ttft_s\":%.9f,\"decode_s\":%.9f,\"decode_tps\":%.6f,\"tokens\":[",trial-o->warmups,prompt_count,emitted,o->context,o->chunk,o->kv_bits,pp,(double)(first-start)/1e9,decode,emitted>1&&decode>0?(double)(emitted-1)/decode:0.0);
+        fprintf(out,"{\"event\":\"trial\",\"schema\":\"synapse-lie.antirez-q2-bench.v1\",\"index\":%u,\"prompt_tokens\":%u,\"output_tokens\":%u,\"context\":%u,\"chunk\":%u,\"kv_bits\":%u,\"prefill_windows\":%u,\"prefill_logit_windows\":1,\"prefill_no_logits_windows\":%u,\"prefill_s\":%.9f,\"ttft_s\":%.9f,\"decode_s\":%.9f,\"decode_tps\":%.6f,\"tokens\":[",trial-o->warmups,prompt_count,emitted,o->context,o->chunk,o->kv_bits,prefill_windows,prefill_windows-1u,pp,(double)(first-start)/1e9,decode,emitted>1&&decode>0?(double)(emitted-1)/decode:0.0);
         for(uint32_t i=0;i<emitted;++i)fprintf(out,"%s%d",i?",":"",reply[i]);
         fputs("]}\n",out);if(fflush(out))s=LIE_BACKEND_FAILED;
     }

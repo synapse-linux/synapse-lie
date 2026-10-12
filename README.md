@@ -218,6 +218,15 @@ checkpoint outputs pass. The new wide geometry executes all1,132 prefill calls
 and reduces their CUDA blocks by 49.94% versus N64, with zero reported
 local-memory spill (F16 N320 tails reduce blocks by 40%).
 Optional N256 variants are fixture-qualified; normal inference uses tile0.
+The numerical dispatch checkpoint is `07497b8b`. The subsequent shared C17
+controller skips the unused vocabulary head on intermediate prefill chunks:
+CPU/sanitizer/target-host checks and CUDA relink pass, an8K trace confirms all
+three intermediate heads are omitted, and two8K/TG256 outputs preserve the
+preceding checkpoint exactly. The matched8K N64/wider128 comparison preceding
+this controller change improves median prefill from453.803 to505.804 tok/s
+(11.459%); decode remains similar at8.797/8.865 tok/s. These results use
+synthetic physical IDs, not prose/reference quality. See the
+[all-trial timings and limits](docs/PROGRESS.md#dgx-spark-antirez-qwen38-path--october-12-2026).
 Full-model reference parity, quality and performance
 acceptance remain open. Resident weights retain their original encoding. See the [dispatch audit](docs/PROGRESS.md#actual-imported-path-dispatch-verified).
 The recurrent
