@@ -18,7 +18,12 @@
     "manifest_hash_verified": true,
     "manifest_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/perf-diagnosis/evidence/halo-q2-f32-bisect-20261012-r1/manifest.json",
     "manifest_sha256": "570b054fda2ce04043250b11e91ffcdc2d4bfab4c27455fc8b9df8cd175348e1",
-    "mcp_delivery_status": "failed: local MCP endpoint 127.0.0.1:35765 refused connection; no delivery claim."
+    "mcp_delivery_status": "failed: local MCP endpoint 127.0.0.1:35765 refused connection; no delivery claim.",
+    "owner_read_ack": {
+      "declaration_sha256": "83a9b2677d700d938170496cf1d012b26592b911848d8e41964274a10aa04063",
+      "message": "Q2/root confirmed the exact declaration, scope, and no-future-grant; its five-FD admission gate began after GLM closure.",
+      "received": true
+    }
   },
   "run_id": "glm53-kyojin-ar-integrated-core16k-157-20261012-r1",
   "schema": "synapse-lie.coordination-delivery-attempt.v1",
