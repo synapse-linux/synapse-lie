@@ -1,5 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM fused decode route made independently selectable — 2026-10-12 UTC
+
+`LIE_GLM53_FUSED_DECODE` now selects the original-Q8 fused decode heads and
+experts while holding Qwen decode projections and GPU submission scopes ON.
+The previous Qwen/scope OFF binaries disabled fusion as a side effect, so they
+cannot attribute those individual increments. The new ON/OFF binaries differ
+by one CMake flag and the OFF build ID records the selection. Focused session
+lifetime and batch-graph CTests pass in Release and ASan/UBSan; no GPU model
+rate has yet been measured for the new selector. The `.157` GPU remains with
+the Q2 profiling window.
+
 ## GLM isolated PV HEAD64 prefill screen — 2026-10-12 UTC
 
 Two binaries from commit `c76ee607` differ only by

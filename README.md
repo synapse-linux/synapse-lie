@@ -47,7 +47,9 @@ GPU submission scopes also have `LIE_GLM53_GPU_SCOPES_PREFILL` and
 `LIE_GLM53_GPU_SCOPES_DECODE`; the legacy `LIE_GLM53_GPU_SCOPES` option
 supplies defaults for both. The batched prefill graph currently submits its
 scope unconditionally, so its prefill switch is not a standalone batch
-performance comparison. Build IDs distinguish one-phase variants.
+performance comparison. `LIE_GLM53_FUSED_DECODE` separately selects the
+scope-dependent fused heads/experts, allowing truthful decode scope tests with
+fusion held OFF. Build IDs distinguish one-phase variants.
 
 The subsequent [packed Q2 down experiment](docs/GLM53-Q2-PACKED-PIPELINE.md)
 retains compressed codes and reuses the wave pipeline. Two unchanged 2K

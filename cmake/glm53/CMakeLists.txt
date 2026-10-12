@@ -18,6 +18,14 @@ option(LIE_GLM53_GPU_SCOPES_PREFILL
   "Enable submission scopes for prefill independently" ${LIE_GLM53_GPU_SCOPES})
 option(LIE_GLM53_GPU_SCOPES_DECODE
   "Enable submission scopes for decode independently" ${LIE_GLM53_GPU_SCOPES})
+if(LIE_GLM53_QWEN_PROJECTIONS_DECODE AND LIE_GLM53_GPU_SCOPES_DECODE)
+  set(_glm53_fused_decode_default ON)
+else()
+  set(_glm53_fused_decode_default OFF)
+endif()
+option(LIE_GLM53_FUSED_DECODE
+  "Select fused Qwen decode heads and experts independently of scope measurement"
+  ${_glm53_fused_decode_default})
 option(LIE_GLM53_GREEDY_DECODE "Reduce greedy decode logits on GPU and return one token" OFF)
 option(LIE_GLM53_QWEN_MMQ "Compile selected multi-token Qwen matrix numerical candidate" OFF)
 option(LIE_GLM53_BATCH_PREFILL "Explicit unqualified layer-wise Flash prefill candidate" OFF)
@@ -111,6 +119,10 @@ if(LIE_GLM53_DSA_DECODE_SPLIT AND NOT LIE_GLM53_BATCH_PREFILL)
 endif()
 if(LIE_GLM53_DSA_VERIFY_SPLIT AND (NOT LIE_GLM53_BATCH_PREFILL OR NOT LIE_GLM53_MTP))
   message(FATAL_ERROR "Split-key DSA verification requires batched prefill and MTP")
+endif()
+if(LIE_GLM53_FUSED_DECODE AND
+   (NOT LIE_GLM53_QWEN_PROJECTIONS_DECODE OR NOT LIE_GLM53_GPU_SCOPES_DECODE))
+  message(FATAL_ERROR "Fused decode requires Qwen decode projections and a decode GPU scope")
 endif()
 if(LIE_GLM53_INDEX_SCORE_TILE512 AND LIE_GLM53_INDEX_WMMA AND
    NOT LIE_GLM53_INDEX_WMMA_BOUND)
@@ -502,6 +514,7 @@ if(LIE_GLM53_HIP)
     LIE_GLM53_GPU_SCOPES=$<BOOL:${LIE_GLM53_GPU_SCOPES}>
     LIE_GLM53_GPU_SCOPES_PREFILL=$<BOOL:${LIE_GLM53_GPU_SCOPES_PREFILL}>
     LIE_GLM53_GPU_SCOPES_DECODE=$<BOOL:${LIE_GLM53_GPU_SCOPES_DECODE}>
+    LIE_GLM53_FUSED_DECODE=$<BOOL:${LIE_GLM53_FUSED_DECODE}>
     LIE_GLM53_GREEDY_DECODE=$<BOOL:${LIE_GLM53_GREEDY_DECODE}>)
   target_link_libraries(lie_glm53_executor PUBLIC lie_glm53 lie_glm53_gpu Threads::Threads m)
   add_executable(synapse-lie-glm53 "${LIE_ROOT}/tools/glm53_generate.c")
@@ -603,7 +616,8 @@ if(BUILD_TESTING)
     LIE_GLM53_QWEN_PROJECTIONS_DECODE=$<BOOL:${LIE_GLM53_QWEN_PROJECTIONS_DECODE}>
     LIE_GLM53_GPU_SCOPES=$<BOOL:${LIE_GLM53_GPU_SCOPES}>
     LIE_GLM53_GPU_SCOPES_PREFILL=$<BOOL:${LIE_GLM53_GPU_SCOPES_PREFILL}>
-    LIE_GLM53_GPU_SCOPES_DECODE=$<BOOL:${LIE_GLM53_GPU_SCOPES_DECODE}>)
+    LIE_GLM53_GPU_SCOPES_DECODE=$<BOOL:${LIE_GLM53_GPU_SCOPES_DECODE}>
+    LIE_GLM53_FUSED_DECODE=$<BOOL:${LIE_GLM53_FUSED_DECODE}>)
   add_test(NAME glm53_session_lifetime COMMAND "${Python3_EXECUTABLE}"
     "${LIE_ROOT}/tests/glm53_session_lifetime_test.py" "$<TARGET_FILE:test_glm53_session_lifetime>"
     "${CMAKE_CURRENT_BINARY_DIR}/session-fixtures")

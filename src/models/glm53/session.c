@@ -29,6 +29,9 @@
 #ifndef LIE_GLM53_GPU_SCOPES_DECODE
 #define LIE_GLM53_GPU_SCOPES_DECODE LIE_GLM53_GPU_SCOPES
 #endif
+#ifndef LIE_GLM53_FUSED_DECODE
+#define LIE_GLM53_FUSED_DECODE (LIE_GLM53_QWEN_PROJECTIONS_DECODE && LIE_GLM53_GPU_SCOPES_DECODE)
+#endif
 #ifndef LIE_GLM53_GREEDY_DECODE
 #define LIE_GLM53_GREEDY_DECODE 0
 #endif
@@ -650,7 +653,7 @@ static lie_status feed_forward(lie_glm53_session *s,unsigned layer,lie_error *e)
     DO(matrix(s,layer,LIE_GLM53_FFN_GATE_INP,s->route_logits,s->norm,0,e));
     DO(lie_glm53_gpu_route(s->gpu,s->route_ids,s->route_weights,s->route_logits,s->weights[layer][LIE_GLM53_EXP_PROBS_B_BIAS],e));
 #if LIE_GLM53_BATCH_PREFILL
-#if LIE_GLM53_QWEN_PROJECTIONS_DECODE && LIE_GLM53_GPU_SCOPES_DECODE
+#if LIE_GLM53_FUSED_DECODE && LIE_GLM53_QWEN_PROJECTIONS_DECODE && LIE_GLM53_GPU_SCOPES_DECODE
     if(s->phase==LIE_GLM53_DECODE)return decode_experts(s,layer,e);
 #endif
 #endif

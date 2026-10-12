@@ -417,6 +417,7 @@
         "LIE_GLM53_ROUTER_MATRIX": "ON"
       },
       "path": "run/glm53-isolated-options-20261012/gpu-scopes-decode-off/synapse-lie-bench",
+      "runtime_status": "Disables submission scope and fused heads/experts; do not interpret as a pure scope increment.",
       "sha256": "a0562a706a585f652539c039ebf9a2ec02cf749ad8c6dd245ff36db36ca2512a"
     },
     "greedy_decode_off": {
@@ -555,7 +556,82 @@
         "LIE_GLM53_ROUTER_MATRIX": "ON"
       },
       "path": "run/glm53-isolated-options-20261012/index-refine-dpp-off/synapse-lie-bench",
+      "runtime_status": "No-op for exact refinement while INDEX_WMMA_DIRECT_TOPK=ON; do not benchmark against composite.",
       "sha256": "4b46187c278481344441c8bdff457ceefbb5e06228fad7a2577eaf0cf78dc724"
+    },
+    "index_refine_dpp_off_with_direct_topk_off": {
+      "bytes": 3286928,
+      "comparison_control": "dsa_direct_topk_off",
+      "differences_from_composite": {
+        "LIE_GLM53_INDEX_REFINE_DPP": [
+          "ON",
+          "OFF"
+        ],
+        "LIE_GLM53_INDEX_WMMA_DIRECT_TOPK": [
+          "ON",
+          "OFF"
+        ]
+      },
+      "flags": {
+        "LIE_GLM53_BATCH_FLAT_HC2_ALIAS": "ON",
+        "LIE_GLM53_BATCH_PREFILL": "ON",
+        "LIE_GLM53_BATCH_STAGE_REUSE": "OFF",
+        "LIE_GLM53_BENCH": "ON",
+        "LIE_GLM53_BF16_GROUP8": "OFF",
+        "LIE_GLM53_BF16_MATRIX": "ON",
+        "LIE_GLM53_DECODE_INDEX_WAVE": "ON",
+        "LIE_GLM53_DSA_DECODE_SPLIT": "ON",
+        "LIE_GLM53_DSA_VERIFY_SPLIT": "OFF",
+        "LIE_GLM53_GPU_SCOPES": "ON",
+        "LIE_GLM53_GPU_SCOPES_DECODE": "ON",
+        "LIE_GLM53_GPU_SCOPES_PREFILL": "ON",
+        "LIE_GLM53_GREEDY_DECODE": "ON",
+        "LIE_GLM53_HC_APPLY_FUSED_PREFILL": "ON",
+        "LIE_GLM53_HC_FUSED_PREFILL": "ON",
+        "LIE_GLM53_HIP": "ON",
+        "LIE_GLM53_INDEX_CANDIDATE_DIAG": "OFF",
+        "LIE_GLM53_INDEX_KEYMAX_PARALLEL": "OFF",
+        "LIE_GLM53_INDEX_REFINE_DPP": "OFF",
+        "LIE_GLM53_INDEX_ROW4": "OFF",
+        "LIE_GLM53_INDEX_SCORE_TILE512": "ON",
+        "LIE_GLM53_INDEX_WMMA": "ON",
+        "LIE_GLM53_INDEX_WMMA_BOUND": "ON",
+        "LIE_GLM53_INDEX_WMMA_DIRECT_TOPK": "OFF",
+        "LIE_GLM53_INDEX_WMMA_M64N128": "ON",
+        "LIE_GLM53_IQ2_COMPACT_PREFETCH": "ON",
+        "LIE_GLM53_IQ2_PAIR80": "OFF",
+        "LIE_GLM53_IQ2_PAIR_ADAPTIVE": "OFF",
+        "LIE_GLM53_IQ2_PAIR_BM256": "ON",
+        "LIE_GLM53_IQ2_SCALE_REUSE": "OFF",
+        "LIE_GLM53_KDA_BLOCK_INVERSE": "ON",
+        "LIE_GLM53_KDA_FUSED_PREP": "ON",
+        "LIE_GLM53_KDA_QKV_DECODE_GROUP": "OFF",
+        "LIE_GLM53_KYOJIN_KDA": "ON",
+        "LIE_GLM53_KYOJIN_KDA_DECODE_GROUP": "OFF",
+        "LIE_GLM53_MTP": "OFF",
+        "LIE_GLM53_PREFILL_CHUNK4096": "ON",
+        "LIE_GLM53_PV_HEAD64": "ON",
+        "LIE_GLM53_PV_LDS_DOUBLE": "OFF",
+        "LIE_GLM53_PV_PACKED_PROBS": "ON",
+        "LIE_GLM53_PV_SUM_IN_PV": "OFF",
+        "LIE_GLM53_Q2_DOWN_BM256": "OFF",
+        "LIE_GLM53_Q2_DOWN_PACKED_PIPELINE": "ON",
+        "LIE_GLM53_Q2_HALF_OUTPUT": "OFF",
+        "LIE_GLM53_Q8_DECODE_PIPELINE": "ON",
+        "LIE_GLM53_Q8_DENSE_I8_BK4": "ON",
+        "LIE_GLM53_Q8_PLACEMENT_FIXTURE": "OFF",
+        "LIE_GLM53_Q8_WIDE_F16": "OFF",
+        "LIE_GLM53_Q8_WIDE_I8_BK4": "OFF",
+        "LIE_GLM53_QWEN_MMQ": "ON",
+        "LIE_GLM53_QWEN_PROJECTIONS": "ON",
+        "LIE_GLM53_QWEN_PROJECTIONS_DECODE": "ON",
+        "LIE_GLM53_QWEN_PROJECTIONS_PREFILL": "ON",
+        "LIE_GLM53_ROUTED_FAST_SWIGLU": "OFF",
+        "LIE_GLM53_ROUTED_SKIP_PADDED_ACT": "ON",
+        "LIE_GLM53_ROUTER_MATRIX": "ON"
+      },
+      "path": "run/glm53-isolated-index-dpp-20261012/off/synapse-lie-bench",
+      "sha256": "5425ab8ad2ecbf91d3edf7e3c123581669d34085e1d2c5558642536eb58999cb"
     },
     "iq2_bm256_off": {
       "bytes": 3259360,
@@ -1185,6 +1261,7 @@
         "LIE_GLM53_ROUTER_MATRIX": "ON"
       },
       "path": "run/glm53-isolated-options-20261012/qwen-decode-off/synapse-lie-bench",
+      "runtime_status": "Disables Qwen decode and fused heads/experts; measures a bundle, not projection arithmetic alone.",
       "sha256": "5f214f05e459254411306609b6bafad33a87fdc9e4761be17e1807c78ae72642"
     },
     "qwen_prefill_off": {

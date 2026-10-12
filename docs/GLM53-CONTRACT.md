@@ -510,6 +510,15 @@ any buffer/mapped weight. The default is OFF and device faults/model quality/
 speed are not qualified by the passing host lifetime/sanitizer fixtures.
 See the [candidate and acceptance scope](GLM53-QWEN-PROJECTIONS.md).
 
+The GLM batched prefill graph currently owns a mandatory submission scope.
+Decode has a separate scope selector. The opt-in `LIE_GLM53_FUSED_DECODE`
+selector now controls the original-Q8 fused head and expert routes while
+keeping Qwen decode projections and the decode scope enabled. When fusion is
+OFF, those roles take the existing generic fallback. This changes neither
+the public session ABI nor publication/close ordering; it permits a matched
+phase-local rate comparison. No device or original-model performance claim
+follows from the host fixture alone.
+
 ## Provenance
 
 The four unchanged first-party core files and their hashes are in

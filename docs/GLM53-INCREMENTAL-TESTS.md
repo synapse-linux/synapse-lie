@@ -24,12 +24,12 @@ test the fixed 2K/8K/16K/32K/64K/128K curve.
 
 | Increment | Isolated toggle or comparison | Next context | Current evidence |
 | --- | --- | --- | --- |
-| Qwen projection | `QWEN_PROJECTIONS_PREFILL` | 16K, 128K | +0.21% / +1.16% PP one-shot; repeat |
+| Qwen single-vector prefill projection | `QWEN_PROJECTIONS_PREFILL` | 16K, 128K | Batched layer matrices use Qwen MMQ independently; this switch reaches the final per-token output-head projection. The +0.21% / +1.16% PP one-shots need repeat |
 | GPU submission scopes | `GPU_SCOPES_PREFILL` | After fallback source route | Batched prefill uses an unconditional scope in `prefill.inc`; CMake also requires this switch ON. An OFF build of the same graph fails configuration, so an isolated comparison first needs a safe source-level route |
 | KDA block inverse | `KDA_BLOCK_INVERSE` with `KDA_FUSED_PREP=OFF` in both arms | 16K, 128K | Fused preparation bypasses the standalone inverse switch; +4.27% / +10.28% PP one-shot on `.155` needs a truthful repeat on `.157` |
 | KDA preparation fusion | `KDA_FUSED_PREP` above block inverse | 2K, 16K, 128K | Mixed total-time effect; repeat |
 | DSA matrix scorer | `INDEX_WMMA`, then `INDEX_WMMA_M64N128` | 16K, 128K | Connected; attribution pending |
-| DSA bound/refinement | `INDEX_WMMA_BOUND`, then `INDEX_REFINE_DPP`, then CTA cap 1024/512/256/128 | 16K, 128K | Keep each increment separate |
+| DSA bound/refinement | `INDEX_WMMA_BOUND`, then `INDEX_REFINE_DPP`, then CTA cap 1024/512/256/128, with `INDEX_WMMA_DIRECT_TOPK=OFF` in both arms | 16K, 128K | Direct top-k bypasses exact refinement; toggling DPP in the current composite would be a no-op |
 | DSA direct top-k | `INDEX_WMMA_DIRECT_TOPK` | 128K | +8.04% PP one-shot; repeat |
 | DSA alternatives | `INDEX_ROW4`, `INDEX_KEYMAX_PARALLEL` | 128K, 256K | Alternative routes, not additive to every scorer |
 | Sparse PV packed probabilities | `PV_PACKED_PROBS` | 16K, 128K | Combined import result; isolate |
@@ -52,8 +52,9 @@ test the fixed 2K/8K/16K/32K/64K/128K curve.
 
 | Increment | Isolated toggle or comparison | Next context | Current evidence |
 | --- | --- | --- | --- |
-| Qwen projection | `QWEN_PROJECTIONS_DECODE` | 2K, 16K, 128K | Promising earlier phase screen; independent repeat |
-| GPU submission scopes | `GPU_SCOPES_DECODE` | 2K, 16K | Earlier shared switch obscured attribution |
+| Fused decode heads/experts | `FUSED_DECODE` with Qwen decode and GPU scope ON in both arms | 2K, 16K, 128K | New source selector keeps the two prerequisites fixed; device increment pending |
+| Qwen projection | `QWEN_PROJECTIONS_DECODE` with `FUSED_DECODE=OFF` in both arms | 2K, 16K, 128K | Earlier Qwen-OFF build also disabled fusion; rebuild a truthful arithmetic pair |
+| GPU submission scope | `GPU_SCOPES_DECODE` with `FUSED_DECODE=OFF` in both arms | 2K, 16K | Earlier scope-OFF build also disabled fusion; rebuild a truthful scope pair |
 | DSA wave scorer | `DECODE_INDEX_WAVE` | 2K, 128K | +12.00% TG at 128K one-shot; repeat in fixed profile |
 | DSA split-key | `DSA_DECODE_SPLIT` above wave scorer | 2K, 128K | +0.31% TG one-shot; needs paired repeat |
 | Q8 load pipeline | `Q8_DECODE_PIPELINE` | Already measured | +0.72% TG at 2K ABBA; +0.79% at 128K fresh control; retain |
