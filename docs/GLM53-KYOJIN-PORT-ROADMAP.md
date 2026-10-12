@@ -124,6 +124,18 @@ masked, but no rate is known. The static resource and instruction counts are
 not performance evidence.
 [Build/codegen receipt](../config/glm53-kyojin-mpw2x-prefetch-build-pair-20261012-r2.json).
 
+Kyojin's remaining MPW2x schedule is broader than this first LIE candidate:
+its source uses two register-ring sets for both activation A and packed weights
+W, then can load the next A fragment one row group ahead while issuing WMMA.
+LIE already fetches activation stages into a one-stage per-thread buffer and
+commits through two LDS banks; the current candidate deepens only the original
+IQ2 weight ring. After measuring that isolated toggle, the next source
+hypothesis is a separate one-row-group activation-fragment lookahead. Keep the
+existing GGUF decode/arithmetic, inspect VGPR/LDS/spills and code size first,
+and do not combine it with the weight-ring switch. Kyojin's EXL3 trellis
+dequantizer does not transfer to original GGUF IQ2. The expanded source map is
+in the [MPW2x audit receipt](../config/glm53-kyojin-mpw2x-global-load-codegen-20261012-r1.json).
+
 The remaining profiler-span gaps are 0.205731 s
 for prefill and 0.855444 s for decode. They
 include runtime/submission/waits and profiler effects; they are not a measure

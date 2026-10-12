@@ -28,6 +28,11 @@ gate are available. The coordination transport is currently unreachable, so
 no `.157` stage or run has started.
 [Build/codegen receipt](../config/glm53-kyojin-mpw2x-prefetch-build-pair-20261012-r2.json),
 [frozen test plan](../config/glm53-kyojin-iq2-prefetch-depth2-core16k-157-20261012-r1.json).
+The pinned Kyojin source also confirms two distinct transfers: a two-set A/W
+register ring and one-row-group-ahead activation-fragment loads. LIE currently
+has two LDS activation banks but the new candidate deepens only the IQ2 weight
+ring. The A-fragment schedule is retained as a separate follow-up hypothesis,
+not folded into this screen. See the [source comparison](GLM53-KYOJIN-PORT-ROADMAP.md#kyojin-mpw2x-load-path-audit--2026-10-12).
 
 ## Kyojin MPW2x routed-IQ2 load-path audit — 2026-10-12
 
