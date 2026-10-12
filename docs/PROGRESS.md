@@ -10685,3 +10685,12 @@ artifact hashes verified. The arms generated different token IDs from the
 first token, so task quality is unassessed and was not used to reject the
 rate measurement. Strong closure, five-FD release and two external scans
 passed. [Complete result and samples](../config/glm53-bf16-router-combined-core128k-157-20261012-r2-results.json).
+
+An opt-in GLM MTP predictor-tail history now captures the three possible
+layer-45 DSA tails after draft steps and reuses the matching state when
+verification emits up to three tokens. It avoids predictor restore/re-prime
+for these accepted prefixes; zero output and full acceptance plus bonus keep
+their existing paths. The option adds 12 KiB of GPU state per MTP session and
+updates the memory estimate. Debug and ASan/UBSan CPU fixture suites pass,
+but no original-model device state or TG measurement exists. The .157 remains
+unused by this source work. [Scope and validation](GLM53-MTP-PREDICTOR-HISTORY.md).

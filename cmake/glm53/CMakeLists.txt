@@ -46,6 +46,7 @@ option(LIE_GLM53_Q8_WIDE_F16 "Experimental F16 WMMA for the wide GLM Q8 prefill 
 option(LIE_GLM53_Q8_WIDE_I8_BK4 "Experimental four-block I8 WMMA stage for the wide GLM Q8 prefill projection" OFF)
 option(LIE_GLM53_Q8_DENSE_I8_BK4 "Experimental shape-selected four-block I8 stage for dense GLM Q8 prefill" OFF)
 option(LIE_GLM53_Q8_SHORT_ROWS "Experimental original-Q8 shared-weight GEMV for two or three MTP rows" OFF)
+option(LIE_GLM53_MTP_PREDICTOR_HISTORY "Reuse saved predictor DSA tails for accepted MTP prefixes" OFF)
 option(LIE_GLM53_Q8_DECODE_PIPELINE "Experimental original-Q8 decode with two independent K-group loads" OFF)
 option(LIE_GLM53_IQ2_SCALE_REUSE "Experimental original-IQ2 expert superblock scale reuse" OFF)
 option(LIE_GLM53_IQ2_COMPACT_PREFETCH "Experimental original-IQ2 compact half bytes and raw prefetch" OFF)
@@ -78,6 +79,9 @@ option(LIE_GLM53_PV_HEAD64 "Experimental shared-value sparse PV for all 64 heads
 option(LIE_GLM53_PV_LDS_DOUBLE "Experimental double-buffered sparse PV LDS staging" OFF)
 if(LIE_GLM53_MTP AND (NOT LIE_GLM53_BENCH OR NOT LIE_GLM53_BATCH_PREFILL))
   message(FATAL_ERROR "GLM MTP admission requires the owned benchmark and batched target path")
+endif()
+if(LIE_GLM53_MTP_PREDICTOR_HISTORY AND NOT LIE_GLM53_MTP)
+  message(FATAL_ERROR "Predictor tail history requires GLM MTP admission")
 endif()
 if(LIE_GLM53_BF16_GROUP8 AND NOT LIE_GLM53_BATCH_PREFILL)
   message(FATAL_ERROR "Eight-token BF16 grouping requires batched prefill")
@@ -517,7 +521,8 @@ if(LIE_GLM53_HIP)
     LIE_GLM53_GPU_SCOPES_PREFILL=$<BOOL:${LIE_GLM53_GPU_SCOPES_PREFILL}>
     LIE_GLM53_GPU_SCOPES_DECODE=$<BOOL:${LIE_GLM53_GPU_SCOPES_DECODE}>
     LIE_GLM53_FUSED_DECODE=$<BOOL:${LIE_GLM53_FUSED_DECODE}>
-    LIE_GLM53_GREEDY_DECODE=$<BOOL:${LIE_GLM53_GREEDY_DECODE}>)
+    LIE_GLM53_GREEDY_DECODE=$<BOOL:${LIE_GLM53_GREEDY_DECODE}>
+    LIE_GLM53_MTP_PREDICTOR_HISTORY=$<BOOL:${LIE_GLM53_MTP_PREDICTOR_HISTORY}>)
   target_link_libraries(lie_glm53_executor PUBLIC lie_glm53 lie_glm53_gpu Threads::Threads m)
   add_executable(synapse-lie-glm53 "${LIE_ROOT}/tools/glm53_generate.c")
   target_link_libraries(synapse-lie-glm53 PRIVATE lie_glm53_executor)
@@ -619,7 +624,8 @@ if(BUILD_TESTING)
     LIE_GLM53_GPU_SCOPES=$<BOOL:${LIE_GLM53_GPU_SCOPES}>
     LIE_GLM53_GPU_SCOPES_PREFILL=$<BOOL:${LIE_GLM53_GPU_SCOPES_PREFILL}>
     LIE_GLM53_GPU_SCOPES_DECODE=$<BOOL:${LIE_GLM53_GPU_SCOPES_DECODE}>
-    LIE_GLM53_FUSED_DECODE=$<BOOL:${LIE_GLM53_FUSED_DECODE}>)
+    LIE_GLM53_FUSED_DECODE=$<BOOL:${LIE_GLM53_FUSED_DECODE}>
+    LIE_GLM53_MTP_PREDICTOR_HISTORY=$<BOOL:${LIE_GLM53_MTP_PREDICTOR_HISTORY}>)
   add_test(NAME glm53_session_lifetime COMMAND "${Python3_EXECUTABLE}"
     "${LIE_ROOT}/tests/glm53_session_lifetime_test.py" "$<TARGET_FILE:test_glm53_session_lifetime>"
     "${CMAKE_CURRENT_BINARY_DIR}/session-fixtures")
@@ -645,7 +651,8 @@ if(BUILD_TESTING)
     LIE_GLM53_QWEN_PROJECTIONS=$<BOOL:${LIE_GLM53_QWEN_PROJECTIONS}>
     LIE_GLM53_QWEN_PROJECTIONS_PREFILL=$<BOOL:${LIE_GLM53_QWEN_PROJECTIONS_PREFILL}>
     LIE_GLM53_QWEN_PROJECTIONS_DECODE=$<BOOL:${LIE_GLM53_QWEN_PROJECTIONS_DECODE}>
-    LIE_GLM53_GREEDY_DECODE=$<BOOL:${LIE_GLM53_GREEDY_DECODE}>)
+    LIE_GLM53_GREEDY_DECODE=$<BOOL:${LIE_GLM53_GREEDY_DECODE}>
+    LIE_GLM53_MTP_PREDICTOR_HISTORY=$<BOOL:${LIE_GLM53_MTP_PREDICTOR_HISTORY}>)
   add_test(NAME glm53_executor_contract COMMAND test_glm53_executor_contract)
   set_tests_properties(glm53_gguf_parser glm53_binding_state PROPERTIES TIMEOUT 120)
   set_tests_properties(glm53_session_lifetime PROPERTIES TIMEOUT 120)
@@ -661,7 +668,8 @@ if(BUILD_TESTING)
     LIE_GLM53_BATCH_PREFILL=1 LIE_GLM53_PREFILL_CHUNK4096=$<BOOL:${LIE_GLM53_PREFILL_CHUNK4096}>
     LIE_GLM53_QWEN_PROJECTIONS=1 LIE_GLM53_QWEN_PROJECTIONS_PREFILL=1
     LIE_GLM53_QWEN_PROJECTIONS_DECODE=1 LIE_GLM53_GPU_SCOPES=1
-    LIE_GLM53_GPU_SCOPES_PREFILL=1 LIE_GLM53_GPU_SCOPES_DECODE=1)
+    LIE_GLM53_GPU_SCOPES_PREFILL=1 LIE_GLM53_GPU_SCOPES_DECODE=1
+    LIE_GLM53_MTP_PREDICTOR_HISTORY=$<BOOL:${LIE_GLM53_MTP_PREDICTOR_HISTORY}>)
   target_link_libraries(test_glm53_batch_graph PRIVATE lie_glm53 Threads::Threads m)
   target_link_options(test_glm53_batch_graph PRIVATE
     "LINKER:--wrap=lie_gguf_payload_check_identity")

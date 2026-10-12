@@ -32,6 +32,9 @@
 #ifndef LIE_GLM53_GREEDY_DECODE
 #define LIE_GLM53_GREEDY_DECODE 0
 #endif
+#ifndef LIE_GLM53_MTP_PREDICTOR_HISTORY
+#define LIE_GLM53_MTP_PREDICTOR_HISTORY 0
+#endif
 #ifndef LIE_GLM53_BATCH_PREFILL
 #define LIE_GLM53_BATCH_PREFILL 0
 #endif
@@ -87,7 +90,8 @@ static uint64_t mtp_gpu_extra_bytes(uint32_t context) {
     const uint64_t target_rows=(uint64_t)LIE_GLM53_MTP_MAX_DRAFT*
         (GLM53_VOCAB+GLM53_HIDDEN)*sizeof(float);
     const uint64_t predictor=(uint64_t)context*512u*2u+
-        (uint64_t)(context/4u?context/4u:1u)*128u*2u+2u*4u*128u*4u+
+        (uint64_t)(context/4u?context/4u:1u)*128u*2u+
+        (2u+LIE_GLM53_MTP_PREDICTOR_HISTORY*LIE_GLM53_MTP_MAX_DRAFT)*2u*4u*128u*4u+
         2u*4096u*4u;
     return target_checkpoints+target_state_history+target_rows+predictor;
 }
