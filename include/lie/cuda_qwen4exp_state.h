@@ -32,13 +32,14 @@ lie_status lie_cuda_qwen4exp_state_create_shared(const lie_qwen4exp_gguf *,
     lie_cuda_memory *,lie_cuda_qwen_state **,lie_error *);
 
 /* Construct the shared TensorFold GDN pending-state table for a decode
- * cohort. Stable nonzero stream_ids identify the same request across rounds.
- * The caller retains `out` unchanged through cycle completion and acceptance.
- * This performs metadata validation only; it does not begin the cycle or
- * mutate any State. */
+ * cohort. Stable nonzero stream_ids identify the same request across rounds;
+ * selected_banks is U32[count,model_recurrent_layers] and carries GDN's own
+ * bank parity, independent of the State's cache/PLE parity. The caller retains
+ * `out` through cycle completion and acceptance. Metadata only; no cycle begin
+ * or State mutation. */
 lie_status lie_cuda_qwen4exp_gdn_cohort_bind_states(
     const lie_qwen4exp_gguf *,lie_cuda_qwen_state *const *,
-    const lie_cuda_qwen_state_ticket *,const uint64_t *,uint32_t,
+    const lie_cuda_qwen_state_ticket *,const uint64_t *,const uint32_t *,uint32_t,
     lie_cuda_qwen4exp_gdn_cohort_state *,uint32_t,lie_error *);
 
 /* Bind one ACTIVE Qwen state window to the already weighted 48-layer graph.

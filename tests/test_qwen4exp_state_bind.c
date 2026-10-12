@@ -145,32 +145,36 @@ static void test_gdn_cohort_states(const lie_qwen4exp_gguf *model) {
     lie_cuda_qwen_state *states[]={&state,&peer};
     lie_cuda_qwen_state_ticket tickets[]={{&state,state.status.generation},{&peer,52u}};
     const uint64_t ids[]={3u,9u};
+    uint32_t banks[2u*LIE_CUDA_QWEN4EXP_GDN_COHORT_MAX_LAYERS];
+    for(uint32_t i=0;i<LIE_CUDA_QWEN4EXP_GDN_COHORT_MAX_LAYERS;++i) {
+        banks[i]=0u;banks[LIE_CUDA_QWEN4EXP_GDN_COHORT_MAX_LAYERS+i]=1u;
+    }
     lie_cuda_qwen4exp_gdn_cohort_state output[2];
     memset(output,0x5a,sizeof(output));
-    assert(lie_cuda_qwen4exp_gdn_cohort_bind_states(model,states,tickets,ids,2u,
+    assert(lie_cuda_qwen4exp_gdn_cohort_bind_states(model,states,tickets,ids,banks,2u,
         output,2u,NULL)==LIE_OK);
     assert(output[0].pending.id==3u&&output[1].pending.id==9u);
     assert(output[0].pending.convolution.data==output[0].convolution);
     assert(output[0].pending.recurrent.data==output[0].recurrent);
-    assert(output[0].convolution[0].data==state_layers[0].convolution[state.status.current].data);
-    assert(output[1].recurrent[0].data==peer_layers[0].recurrent[0].data);
+    assert(output[0].convolution[0].data==state_layers[0].convolution[0].data);
+    assert(output[1].recurrent[0].data==peer_layers[0].recurrent[1].data);
     assert(output[0].pending.convolution.bytes==RECURRENT*sizeof(lie_cuda_span));
     lie_cuda_qwen4exp_gdn_cohort_state before[2];memcpy(before,output,sizeof(output));
     const uint64_t duplicate_ids[]={3u,3u};
-    assert(lie_cuda_qwen4exp_gdn_cohort_bind_states(model,states,tickets,duplicate_ids,2u,
+    assert(lie_cuda_qwen4exp_gdn_cohort_bind_states(model,states,tickets,duplicate_ids,banks,2u,
         output,2u,NULL)==LIE_INVALID);
     assert(memcmp(before,output,sizeof(output))==0);
     tickets[1].generation++;
-    assert(lie_cuda_qwen4exp_gdn_cohort_bind_states(model,states,tickets,ids,2u,
+    assert(lie_cuda_qwen4exp_gdn_cohort_bind_states(model,states,tickets,ids,banks,2u,
         output,2u,NULL)==LIE_INVALID);
     assert(memcmp(before,output,sizeof(output))==0);
     tickets[1].generation--;
-    void *peer_bank=peer_layers[0].recurrent[0].data;
-    peer_layers[0].recurrent[0].data=state_layers[0].recurrent[state.status.current].data;
-    assert(lie_cuda_qwen4exp_gdn_cohort_bind_states(model,states,tickets,ids,2u,
+    void *peer_bank=peer_layers[0].recurrent[1].data;
+    peer_layers[0].recurrent[1].data=state_layers[0].recurrent[0].data;
+    assert(lie_cuda_qwen4exp_gdn_cohort_bind_states(model,states,tickets,ids,banks,2u,
         output,2u,NULL)==LIE_INVALID);
     assert(memcmp(before,output,sizeof(output))==0);
-    peer_layers[0].recurrent[0].data=peer_bank;
+    peer_layers[0].recurrent[1].data=peer_bank;
 }
 static void init_descriptors(lie_cuda_qwen4exp_decoder_layer *layers,
     lie_cuda_qwen4exp_ple_args *ple,void *stream,uint32_t kv_bits) {
