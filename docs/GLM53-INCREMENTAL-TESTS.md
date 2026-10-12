@@ -43,7 +43,7 @@ test the fixed 2K/8K/16K/32K/64K/128K curve.
 | Q2 down load pipeline | `Q2_DOWN_PACKED_PIPELINE` | 128K | Fresh `.157` 16K BAAB: ON 417.035 versus OFF 407.417 PP t/s (+2.361%); both candidate samples above both controls. Retain prefill-only; decode dispatch unchanged |
 | Q2 routed output | `Q2_HALF_OUTPUT` | 16K, 128K | Separate output representation |
 | Routed expert activation/epilogue | `ROUTED_SKIP_PADDED_ACT`, then `ROUTED_FAST_SWIGLU` | 128K or after a source change | Skip-padded ON 417.029 versus OFF 416.648 PP t/s (+0.092%) in fresh 16K BAAB, with overlapping samples. No attributable increment to compose; retain the source option. Fast SwiGLU is separate and untested |
-| Dense matrices | `BF16_MATRIX`, then `ROUTER_MATRIX` | 16K, 128K | Distinct weight shapes; keep independent |
+| Dense matrices | `BF16_MATRIX`, then `ROUTER_MATRIX` | BF16 at 128K; router still untested | BF16 ON 412.369 versus OFF 370.974 PP t/s (+11.159%) in 16K BAAB; all ON samples above all OFF samples. The frozen full PP/TG review failed because OFF stopped decode at 12 tokens, while ON emitted 128. A separate read-only review verified equal 16K prefill work and exit0 in all arms; retain PP-only finding, no TG comparison. Router is a separate shape |
 | Wide/dense Q8 | `Q8_WIDE_F16` versus `Q8_WIDE_I8_BK4`; `Q8_DENSE_I8_BK4` separately | 16K, 128K | Alternatives and shape-selected route; one-shots inconclusive |
 | mHC fusion | `HC_FUSED_PREFILL`, then `HC_APPLY_FUSED_PREFILL` | 2K, 16K | Connected; earlier composite did not complete |
 | Buffer ownership | `BATCH_FLAT_HC2_ALIAS`, then `BATCH_STAGE_REUSE` | 128K | Stage reuse saves planned 384 MiB; no causal speed gain yet |
@@ -144,3 +144,17 @@ Four requests, independent review, 46/46 artifact hashes, five-FD release
 and both external scans passed. The initial local invocation failed before
 remote stage due to a stale coordination filename; the corrected frozen plan
 ran once on `.157`.
+
+The [BF16 matrix 16K comparison](../config/glm53-bf16-matrix-core16k-157-20261012-r1-results.json)
+changed only the batched prefill matrix switch. Both ON samples
+(415.846/408.950 PP t/s) exceeded both OFF samples
+(372.746/369.218); aggregate ON 412.369 versus OFF 370.974 PP t/s
+(+11.159%). The original frozen reviewer exited 1 because OFF generated
+12 tokens and stopped, while ON generated all 128; keep that failure.
+A separate CPU-only, read-only reviewer verified the same 16384 physical
+IDs, eight prefill calls, zero cached tokens, successful request exits and
+timers for all four arms. This supports a **prefill-only** rate comparison;
+decode and total request times cannot be compared. All 46 artifact hashes,
+five-FD release and two external closure scans passed. Numerical and stop
+differences warrant a separate quality investigation but do not erase the
+measured prefill work.

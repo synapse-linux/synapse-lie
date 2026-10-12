@@ -1,5 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM BF16 matrix prefill isolated at 16K — 2026-10-12 UTC
+
+Four original-model C1 requests on `.157` changed only `BF16_MATRIX`.
+With identical 16K physical IDs, chunk2048 and cache off, ON measured
+412.369 versus OFF 370.974 prefill tokens/s (+11.159% observed), and both
+ON samples exceeded both OFF samples. The frozen full reviewer exited 1:
+OFF generated 12 tokens then stopped, while ON generated 128. That review
+failure is preserved. A separate read-only CPU review verified the prefill
+IDs, eight calls, no cached tokens, timers and successful request exits;
+there is no decode or total-time comparison. Collection contained 46/46
+verified artifacts, followed by strong closure, release of five original
+FDs and two passing external scans. Q2/root received the FINE handover.
+[Full evidence and limited interpretation](../config/glm53-bf16-matrix-core16k-157-20261012-r1-results.json).
+
 ## GLM routed activation staging isolated at 16K — 2026-10-12 UTC
 
 The original-model C1 16K BAAB comparison changed only

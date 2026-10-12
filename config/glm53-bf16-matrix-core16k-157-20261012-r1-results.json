@@ -1,0 +1,94 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "all_four_model_command_exit_codes_zero": true,
+  "caveat": "The original frozen independent review failed as designed because it required 128 output tokens in both arms. The offline prefill-only review does not alter raw data or the failure receipt. It checks identical 16K physical inputs, eight prefill calls, no cache, exit0 and measured PP time in each arm. No TG or total-time speedup is claimed.",
+  "collection_artifacts_verified": 46,
+  "decision": {
+    "decode": "not comparable: OFF control emitted only 12 tokens and stop, ON emitted 128 and length",
+    "prefill": "retain BF16_MATRIX ON; +11.159% observed at16K with both ON samples above both OFF samples; valid prefix work verified, repeat at another context before full-curve claim",
+    "quality": "diagnostic; OFF short stop requires separate output investigation, but does not veto prefill timer comparison"
+  },
+  "external_scan_sha256": [
+    "ef39d5ea79b9e586168ef419e0fff4fc7f92255924ec530a6315a2c0c833cfec",
+    "3b3d03db60e5f8a25270b35959dd965be64bfe29d74788c41fffdf0649e571b7"
+  ],
+  "fixed_geometry": {
+    "cache": "off",
+    "changed_switch": "BF16_MATRIX only",
+    "chunk": 2048,
+    "context_capacity": 16512,
+    "model": "GLM-5.3-Flash-Q2 original antirez",
+    "order": [
+      "candidate-a",
+      "control-a",
+      "control-b",
+      "candidate-b"
+    ],
+    "physical_ids": 16384,
+    "tg_limit": 128,
+    "users": 1
+  },
+  "input_sha256": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+  "original_review": {
+    "exit_code": 1,
+    "failure": "control-a: request did not complete with frozen input (control output 12/stop; candidate output 128/length)",
+    "full_pp_tg_review_valid": false,
+    "stderr_sha256": "a874659dc8fe552cc6d1b66c9b6dc35535c7ced05bc1636e5caa889f985ea99a"
+  },
+  "plan_sha256": "7545f42cd8df3f71ac9cb269e5af1c4cbeb20be0da89009f11f90037aa6711e3",
+  "prefill_only_review": {
+    "SPDX-License-Identifier": "MIT",
+    "aggregate_prefill_tps": {
+      "candidate": 412.36932774079236,
+      "control": 370.9735909200651
+    },
+    "candidate_prefill_delta_percent": 11.158674858245355,
+    "decode_comparison_valid": false,
+    "original_review_exit_code": 1,
+    "physical_ids_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5",
+    "plan_sha256": "7545f42cd8df3f71ac9cb269e5af1c4cbeb20be0da89009f11f90037aa6711e3",
+    "quality_gate_used": false,
+    "review_scope": "prefill only; decode lengths differ",
+    "samples": {
+      "candidate-a": {
+        "bench_sha256": "e779d629cf845df6df17e6e7e92d6a18839bb5e6db4a103636818b076533f4f2",
+        "decode_calls": 128,
+        "finish": "length",
+        "output_tokens": 128,
+        "prefill_ns": 39399158418,
+        "prefill_tps": 415.8464459107523
+      },
+      "candidate-b": {
+        "bench_sha256": "cdb03bc1a2d3b897783081e9d56ec0bd3c767421030d4f77a773fdfef33ecdd0",
+        "decode_calls": 128,
+        "finish": "length",
+        "output_tokens": 128,
+        "prefill_ns": 40063589647,
+        "prefill_tps": 408.94987554433607
+      },
+      "control-a": {
+        "bench_sha256": "684b3b164b6d5f9ba46a824b9be49488dd27fa50f033ef41880479a73c0b2607",
+        "decode_calls": 13,
+        "finish": "stop",
+        "output_tokens": 12,
+        "prefill_ns": 43954817806,
+        "prefill_tps": 372.7463977285221
+      },
+      "control-b": {
+        "bench_sha256": "ac7da98549a075cd2709d89b5b5b533d30d86563b6ca2dc2aa79b41bec8f0844",
+        "decode_calls": 13,
+        "finish": "stop",
+        "output_tokens": 12,
+        "prefill_ns": 44374919949,
+        "prefill_tps": 369.2175674644618
+      }
+    },
+    "schema": "synapse-lie.glm53-prefill-partial-review.v1"
+  },
+  "prefill_only_review_sha256": "05ef54c5f85343da6c6f9fbeadd545827e50c98bc498af573584ce84b2ff6baf",
+  "prefill_only_reviewer_sha256": "81c72134ed483189f99ccd3909db8cc3e2c085228a77a681ecb51b03be332056",
+  "release_sha256": "6e6236b92538ab3ef399f4fc5c862acdef9c543452368b5bcea9d03cbacd84da",
+  "run_id": "glm53-bf16-matrix-core16k-157-20261012-r1",
+  "schema": "synapse-lie.glm53-incremental-prefill-partial-result.v1",
+  "strong_closure_sha256": "3046b9257cd9fc5ac74a54721ed1284f227ac5ee2c89b63b3e211fda500c060d"
+}

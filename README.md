@@ -6,6 +6,12 @@ the original GLM Q2 model. This is a retained prefill candidate; the fused
 preparation path bypasses the inverse and still needs a direct comparison.
 [Complete samples](config/glm53-kda-block-inverse-core16k-157-20261012-r1-results.json).
 
+An isolated `BF16_MATRIX` 16K comparison measured **412.369 versus 370.974
+prefill tokens/s (+11.159%)** with equal physical input and prefill work.
+The OFF arm stopped generation after 12 tokens, so only prefill is comparable;
+the frozen full reviewer failure is retained alongside a separate prefill
+review. [Complete result](config/glm53-bf16-matrix-core16k-157-20261012-r1-results.json).
+
 An isolated original-model GLM 16K C1 comparison on `.157` measured
 **422.091 versus 387.062 prefill tokens/s (+9.050%)** for the prefill-only
 `PV_HEAD64` path, with matched saved binaries and 16384 physical token IDs.

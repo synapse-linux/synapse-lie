@@ -1,5 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The GLM `BF16_MATRIX` 16K BAAB window
+`glm53-bf16-matrix-core16k-157-20261012-r1` is resource-closed with a
+retained independent-review failure. Frozen plan SHA256 is
+`7545f42cd8df3f71ac9cb269e5af1c4cbeb20be0da89009f11f90037aa6711e3`.
+Four original-model requests and two masked preflights exited 0. The frozen
+reviewer exited 1 because the OFF arm stopped after 12 generated tokens,
+so its required equal-128-token contract did not hold. A separate CPU-only
+prefill review verified identical 16K physical IDs and eight prefill calls
+with zero cached tokens in all arms; it does not claim a TG comparison.
+All 46 collected artifacts hash-verify. Strong closure SHA256 is
+`3046b9257cd9fc5ac74a54721ed1284f227ac5ee2c89b63b3e211fda500c060d`;
+five-FD release SHA256 is
+`6e6236b92538ab3ef399f4fc5c862acdef9c543452368b5bcea9d03cbacd84da`.
+Two external scans found all owned PID/start identities and groups absent,
+KFD empty, ports 8000/19880 free, unchanged model metadata and all five
+original leases free. Q2/root received the failure-preserving FINE and the
+GPU handover. No GLM `.157` job, FD, lease, waiter, reservation or future
+grant remains. [Result](../config/glm53-bf16-matrix-core16k-157-20261012-r1-results.json).
+
 The GLM `ROUTED_SKIP_PADDED_ACT` 16K BAAB window
 `glm53-routed-skip-padded-core16k-157-20261012-r1` is strongly closed.
 Frozen plan SHA256 is `78060f8e89286c1d037cb2c7412c067d4f7f016aa50d510cac71cd3bfe16bc88`.
