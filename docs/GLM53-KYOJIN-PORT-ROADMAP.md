@@ -105,14 +105,24 @@ current path based on Kyojin's EXL3 instruction or rate data.
 The next source candidate applies the distinct MPW2x scheduling idea rather
 than adding an address-space cast: default-OFF
 `LIE_GLM53_IQ2_PREFETCH_DEPTH2` keeps two raw original-IQ2 stages in a modulo-2
-register ring while the paired BM256 prefill kernel consumes the current
-stage. Its scale is stored per ring slot so crossing the eight-block GGUF
-superblock boundary cannot corrupt the pending stage. The CMake option refuses
-to build without compact IQ2 prefetch, batched prefill and paired BM256. It is
-only called from the prefill graph. Control/candidate builds differ by this
-one option and compile successfully; no rate is known. Compare prefill PP first
-against the exact KyojinCandidate parent, with TG reported as a separate guard.
-[Build receipt](../config/glm53-kyojin-mpw2x-prefetch-build-pair-20261012.json).
+ring while the paired BM256 prefill kernel consumes the current stage. Its
+scale is stored per ring slot so crossing the eight-block GGUF superblock
+boundary cannot corrupt the pending stage. The CMake option refuses to build
+without compact IQ2 prefetch, batched prefill and paired BM256, and dispatch is
+reachable only from the prefill graph.
+
+The first compile-time-slot version duplicated the stage body: its target
+instantiation emitted 96 WMMA instructions versus 32 in control and used 173
+VGPRs, so it was replaced before any GPU run. The current single-body version
+keeps the same WMMA count, uses 156 versus 155 VGPRs with no spills, and keeps
+LDS at 43,264 versus 35,072 bytes. It adds two static global loads and nine
+`s_waitcnt` instructions. This makes the candidate plausible but not an
+automatic win: its extra 8 KiB of LDS and waits must be weighed against actual
+prefill PP, with TG reported separately. Control/candidate builds differ only
+by `LIE_GLM53_IQ2_PREFETCH_DEPTH2`; they compile locally with GPU visibility
+masked, but no rate is known. The static resource and instruction counts are
+not performance evidence.
+[Build/codegen receipt](../config/glm53-kyojin-mpw2x-prefetch-build-pair-20261012-r2.json).
 
 The remaining profiler-span gaps are 0.205731 s
 for prefill and 0.855444 s for decode. They

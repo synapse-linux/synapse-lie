@@ -16,8 +16,12 @@ CMake caches differ only in `LIE_GLM53_IQ2_PREFETCH_DEPTH2` OFF/ON. The negative
 CMake dependency check exits 1 with the expected compact-load requirement, and
 a stage-slot simulation covers scale transitions through 64 K stages. These
 checks establish build integration and ring bookkeeping, not device runtime
-or performance. No model was opened. A fresh `.157` ABBA screen remains
-pending. [Build-pair receipt](../config/glm53-kyojin-mpw2x-prefetch-build-pair-20261012.json).
+or performance. The first compile-time-slot draft was rejected before GPU
+testing because it tripled static WMMA instructions (96 vs 32) and raised
+VGPRs to 173. The current single-body schedule retains 32 WMMA instructions,
+uses 156 vs 155 VGPRs with no spills, but raises LDS from 35,072 to 43,264 B
+and adds nine `s_waitcnt` instructions. A fresh `.157` ABBA screen remains
+pending. [Build/codegen receipt](../config/glm53-kyojin-mpw2x-prefetch-build-pair-20261012-r2.json).
 
 ## Kyojin MPW2x routed-IQ2 load-path audit — 2026-10-12
 

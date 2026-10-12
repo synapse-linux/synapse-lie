@@ -1,0 +1,137 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-kyojin-prefetch-codegen.v1",
+  "label": "glm53-kyojin-iq2-depth2-prefetch-pair-20261012-r2",
+  "state": "LOCAL_BUILD_AND_STATIC_CODEGEN_ONLY_NOT_GPU_QUALIFIED",
+  "source_commit": "431285827620fd782210b80e501d3e7677a9bc8c",
+  "profile": "cmake/glm53/KyojinCandidate.cmake",
+  "profile_sha256": "a0c84d89f4d6735255d877110da64a9bc658c83a8b04b130c49f8f112ae3297a",
+  "sources": {
+    "cmake/glm53/CMakeLists.txt": "3e5b1fc50ea3f51b8e55d9cdca2a8fe5c8b77c253eaba44a74d4ab6f946892e3",
+    "cmake/glm53/KyojinCandidate.cmake": "a0c84d89f4d6735255d877110da64a9bc658c83a8b04b130c49f8f112ae3297a",
+    "src/models/glm53/qwen_routed_body.hip.inc": "74bba692562553100ffc68a68df5660684d32506778a8f9e341d0a9068d7eaee"
+  },
+  "compiler": "/opt/rocm/lib/llvm/bin/clang++ 22.0.0; gfx1151 Release; HIP/ROCR visibility masked during configure/build and device-only assembly emission",
+  "pair": {
+    "control": {
+      "binary": "run/glm53-mpw2x-prefetch-control-20261012/synapse-lie-bench",
+      "binary_sha256": "b1162ea4d5eadef50dd6072c0545f4a92ee5dd346e072851176d25ea3f7c8c49",
+      "binary_bytes": 3346872,
+      "build_info": {
+        "event": "identity",
+        "schema": "synapse-lie.bench.v1",
+        "program": "synapse-lie-bench",
+        "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-fused-decode-mhc-apply-prefill-cfgb328be181c54",
+        "engine": "LIE-owned-GLM53-HIP-F32router-prefill-candidate",
+        "source_pin": "Kyojin chunk KDA: 9b43d671640f227277dad68002679f9857aba336; Qwen MMQ: Gufo f783fedb9bea2ec7de941f6da4e02f4a4596b29e + retained LIE; residual Flash KDA: kyuz0 4738e702dbb1eeba2a3296b9bbd153e586a76f70",
+        "ownership": "C17 GLM graph/state/contracts; selected HIP operators",
+        "dense_sampling": "owned-C17-greedy; GLM-template-Low",
+        "synthetic": false,
+        "suite": "single",
+        "mode": "ar",
+        "pp_target": 2048,
+        "output_limit": 128,
+        "repetitions": 1,
+        "warmups": 1,
+        "scope": "simplified direct executor; physical-prefix reuse, not HTTP conversation/cache restore or independent kernels",
+        "prefill_chunk": 4096,
+        "timing_clock": "CLOCK_MONOTONIC",
+        "wall_clock_scope": "CLOCK_REALTIME for telemetry correlation only; durations use monotonic phase bounds",
+        "unsupported": "MTP, cold-file loading, allocation-exact HIP peak, quality/FP64 oracle",
+        "execution": "LIE-reactive-ready-batch"
+      },
+      "cmake_cache": {
+        "LIE_GLM53_IQ2_COMPACT_PREFETCH": "ON",
+        "LIE_GLM53_IQ2_PAIR80": "OFF",
+        "LIE_GLM53_IQ2_PAIR_ADAPTIVE": "OFF",
+        "LIE_GLM53_IQ2_PAIR_BM256": "ON",
+        "LIE_GLM53_IQ2_PREFETCH_DEPTH2": "OFF",
+        "LIE_GLM53_IQ2_SCALE_REUSE": "ON"
+      },
+      "configure_exit": 0,
+      "build_exit": 0,
+      "build_info_exit": 0,
+      "assembly_sha256": "36a92ad1666a3f02f057865ef75289ddf0bbbe8f00ba78bd99ccccad17039f02"
+    },
+    "candidate": {
+      "binary": "run/glm53-mpw2x-prefetch-depth2-20261012/synapse-lie-bench",
+      "binary_sha256": "447e9ed85cd57ebf95c5de3a01b12b95a51d1d64456d1dec3c4d0b5e476f030d",
+      "binary_bytes": 3346872,
+      "build_info": {
+        "event": "identity",
+        "schema": "synapse-lie.bench.v1",
+        "program": "synapse-lie-bench",
+        "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-fused-decode-mhc-apply-prefill-cfg7da3eeb31b6b",
+        "engine": "LIE-owned-GLM53-HIP-F32router-prefill-candidate",
+        "source_pin": "Kyojin chunk KDA: 9b43d671640f227277dad68002679f9857aba336; Qwen MMQ: Gufo f783fedb9bea2ec7de941f6da4e02f4a4596b29e + retained LIE; residual Flash KDA: kyuz0 4738e702dbb1eeba2a3296b9bbd153e586a76f70",
+        "ownership": "C17 GLM graph/state/contracts; selected HIP operators",
+        "dense_sampling": "owned-C17-greedy; GLM-template-Low",
+        "synthetic": false,
+        "suite": "single",
+        "mode": "ar",
+        "pp_target": 2048,
+        "output_limit": 128,
+        "repetitions": 1,
+        "warmups": 1,
+        "scope": "simplified direct executor; physical-prefix reuse, not HTTP conversation/cache restore or independent kernels",
+        "prefill_chunk": 4096,
+        "timing_clock": "CLOCK_MONOTONIC",
+        "wall_clock_scope": "CLOCK_REALTIME for telemetry correlation only; durations use monotonic phase bounds",
+        "unsupported": "MTP, cold-file loading, allocation-exact HIP peak, quality/FP64 oracle",
+        "execution": "LIE-reactive-ready-batch"
+      },
+      "cmake_cache": {
+        "LIE_GLM53_IQ2_COMPACT_PREFETCH": "ON",
+        "LIE_GLM53_IQ2_PAIR80": "OFF",
+        "LIE_GLM53_IQ2_PAIR_ADAPTIVE": "OFF",
+        "LIE_GLM53_IQ2_PAIR_BM256": "ON",
+        "LIE_GLM53_IQ2_PREFETCH_DEPTH2": "ON",
+        "LIE_GLM53_IQ2_SCALE_REUSE": "ON"
+      },
+      "configure_exit": 0,
+      "build_exit": 0,
+      "build_info_exit": 0,
+      "assembly_sha256": "7b10d8f97cc1b7ad624ffab641ad1e7bea8e9f86c86b7f7d2839ef2e3098ee88"
+    },
+    "sole_LIE_GLM53_cache_delta": {
+      "LIE_GLM53_IQ2_PREFETCH_DEPTH2": [
+        "OFF",
+        "ON"
+      ]
+    }
+  },
+  "target_kernel": "RoutedF16GEMMKernel<WeightType::kIQ2_XXS, BM=256, BN=64, BK=2, kPair=true>",
+  "static_device_code_comparison": {
+    "control": {
+      "lds_bytes": 35072,
+      "vgpr_count": 155,
+      "sgpr_count": 34,
+      "private_bytes": 0,
+      "vgpr_spills": 0,
+      "sgpr_spills": 0,
+      "global_load_instructions": 48,
+      "s_waitcnt_instructions": 112,
+      "s_barrier_instructions": 10,
+      "wmma_instructions": 32
+    },
+    "candidate": {
+      "lds_bytes": 43264,
+      "vgpr_count": 156,
+      "sgpr_count": 36,
+      "private_bytes": 0,
+      "vgpr_spills": 0,
+      "sgpr_spills": 0,
+      "global_load_instructions": 50,
+      "s_waitcnt_instructions": 121,
+      "s_barrier_instructions": 10,
+      "wmma_instructions": 32
+    },
+    "interpretation": "The single-body runtime-slot ring avoids static stage-body triplication and adds only one VGPR/no spills, but allocates 8192 extra LDS bytes and emits 9 extra s_waitcnt plus 2 global loads in this instantiation. Static assembly counts are not performance evidence; GPU A/B remains required."
+  },
+  "prior_static_slot_iteration": "Locally compiled then replaced before qualification: compile-time duplicated stage body emitted 96 WMMA instructions vs 32 control and 173 VGPR; not selected for GPU screening.",
+  "boundary_ring_simulation": "pass for 1,2,4,8,16,32,64 K stages, including IQ2 eight-block scale-boundary transitions",
+  "performance_run_performed": false,
+  "model_opened": false,
+  "gpu_used": false,
+  "next": "After live owner/lease checks and plan-bound coordination, compare same 16K physical IDs, AR/C1/chunk2048/TG128/cache0 with ABBA ordering; report PP causally and TG as separate guard. Candidate dispatch is reachable only from prefill."
+}
