@@ -1,0 +1,27 @@
+GLM53 IQ2 prefetch-depth-2 screen — coordination request, not admission
+Date: 2026-10-12
+
+Frozen plan: glm53-kyojin-iq2-prefetch-depth2-core16k-157-20261012-r1
+Plan SHA256: 3a68cb226f66febbbee6153b5bd0e9cb440dfbe65e1b96e0d3082565b5205379
+Plan state: PREPARATION_ONLY_NOT_ADMITTED
+Predecessor Q2 FINE: halo-q2-next-chunk8k-20261012-r1
+Predecessor release SHA256: 9fa3e9b8a63f01efd806bb1141e4781ae571b6b28b86775ac14d6b7f199b6012
+
+Exact scope: four original GLM Q2 C1 AR requests on .157; 16,384 physical
+prompt IDs; context 16,512; chunk 2,048; TG128; cache off; ABBA control /
+candidate / candidate / control. IQ2 depth-2 prefetch is the sole option
+delta and is dispatched only in prefill. No build, install, model hash,
+conversion, tuning, server, container, MTP, Terminal Bench, or quality gate.
+
+Coordination requests were queued to Q2/main thread
+01a0f71e-b42a-7f80-b04b-780e3c4bd45c (queue item
+01a131e9-c1a0-76d1-8df4-1ceb55c75edc) and Strix Point thread
+01a0fb73-1367-7313-b771-6e721a4155bc (queue item
+01a131e9-c75b-7583-85a0-3641f937b9a7). Queue acceptance is not a read ACK.
+No fresh peer ACKs or five-FD admission are recorded here. No remote stage,
+lease acquisition, GPU/model access, or benchmark has started.
+
+The GLM plan requires five original FDs before stage, fresh live ownership,
+KFD, model-identity and port checks, two GPU-masked preflights, collection and
+hashing, independent CPU review, strong closure under the five FDs, release,
+external keeper verification, and final notices. No future grant is implied.
