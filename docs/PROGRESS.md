@@ -11078,3 +11078,21 @@ multi-State execution remain unverified without NVCC/GPU access.
 The CUDA-State lifecycle fixture passes 1/1 normally and 1/1 under ASan/UBSan;
 it validates the underlying dynamic-State/recycle owner, not the new runtime
 slot orchestration.
+
+The Q2 recurrent-layer cohort binding now rejects any GDN parameter set whose
+convolution, A-log, dt-bias, norm span, or epsilon differs from the layer's
+original tensor views. This prevents a caller from silently changing numerical
+weights while selecting the retained cycle. Focused QSA, recurrent-layer and
+retained-cycle CPU contract fixtures pass 3/3. This closes a binding-integrity
+gap only; it does not implement cohort scheduling or a joined multi-slot
+forward, and no CUDA build or GPU inference was run.
+
+The CUDA benchmark clients had drifted from the current shared grammar API:
+their serial and collective paths still named removed compiler/constraint
+types. They now use `lie_grammar_constraint_*`, matching the request and
+sampling owners, and both collective-client compile and benchmark-option test
+targets build. The CPU fixture linked with `--wrap=calloc` despite defining no
+wrapper; removing that stale linker option lets the fixture build. A full
+repository CPU build advances beyond those failures but still stops in separate
+store/checkpoint fixture links (`lie_reasoning_format_init` and
+`lie_penalty_options_valid`). No GPU build or model inference was run.

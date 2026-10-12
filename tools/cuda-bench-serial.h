@@ -13,8 +13,8 @@ typedef struct {
     uint32_t *keeps,*widths,opener_count,assistant_count;
     uint64_t *times,start,deadline,setup_ns,end_ns,retirement_ns;
     lie_cuda_qwen_serial_request_result result;
-    lie_grammar_compiler *compiler;
-    lie_grammar *grammar;
+    lie_grammar_constraint_compiler *compiler;
+    lie_grammar_constraint *grammar;
     lie_grammar_request *fields;
     lie_grammar_spec typed_spec;
     const lie_grammar_spec *spec;
@@ -84,13 +84,13 @@ static lie_status serial_grammar_setup(lie_serial_bench *b,const lie_qwen_mlx_co
     }
     if(!b->spec)return LIE_OK;
     r=original_tokenizer_read(o,limit,&b->tokenizer,&b->tokenizer_bytes,e);if(r!=LIE_OK)return r;
-    lie_grammar_compiler_options p={1,sizeof(p),c->vocab,b->tokenizer,b->tokenizer_bytes,UINT64_C(16)<<20,(size_t)o->budget};
-    r=lie_grammar_compiler_create(&p,&b->compiler,e);if(r!=LIE_OK)return r;
+    lie_grammar_constraint_compiler_options p={1,sizeof(p),c->vocab,b->tokenizer,b->tokenizer_bytes,UINT64_C(16)<<20,(size_t)o->budget};
+    r=lie_grammar_constraint_compiler_create(&p,&b->compiler,e);if(r!=LIE_OK)return r;
     int32_t stops[sizeof(c->eos)/sizeof(c->eos[0])];
     if(c->eos_count>sizeof(stops)/sizeof(stops[0]))return serial_error(e,LIE_INVALID,"Original checkpoint stop table exceeds serial compiler admission");
     for(uint32_t i=0;i<c->eos_count;++i)stops[i]=(int32_t)c->eos[i];
-    r=lie_grammar_compiler_stops(b->compiler,stops,c->eos_count,e);if(r!=LIE_OK)return r;
-    r=lie_grammar_compiler_validate_spec(b->compiler,b->spec,e);if(r!=LIE_OK)return r;
+    r=lie_grammar_constraint_compiler_stops(b->compiler,stops,c->eos_count,e);if(r!=LIE_OK)return r;
+    r=lie_grammar_constraint_compiler_validate_spec(b->compiler,b->spec,e);if(r!=LIE_OK)return r;
     free(b->tokenizer);b->tokenizer=NULL;b->tokenizer_bytes=0;return LIE_OK;
 }
 static lie_status serial_client_create(const struct bench_options *o,const struct bench_plan *p,lie_cuda_qwen_weights *w,
@@ -142,8 +142,8 @@ static int close_serial_bench(lie_serial_bench **out,lie_wake *notice,uint32_t f
             struct pollfd fd={lie_wake_fd(notice,LIE_WAKE_NOTICE),POLLIN,0};(void)wait_for(&fd,1,10);
         } while(1);
     }
-    if(lie_grammar_close(&b->grammar,e)!=LIE_OK || lie_probabilities_close(&b->probabilities,e)!=LIE_OK ||
-       lie_grammar_compiler_close(&b->compiler,e)!=LIE_OK || lie_grammar_request_close(&b->fields,e)!=LIE_OK ||
+    if(lie_grammar_constraint_close(&b->grammar,e)!=LIE_OK || lie_probabilities_close(&b->probabilities,e)!=LIE_OK ||
+       lie_grammar_constraint_compiler_close(&b->compiler,e)!=LIE_OK || lie_grammar_request_close(&b->fields,e)!=LIE_OK ||
        lie_cuda_completion_close(&b->completion,e)!=LIE_OK)return 4;
     if(b->stream_pinned) {if(lie_cuda_memory_unpin(b->memory,e)!=LIE_OK)return 4;b->stream_pinned=0;}
     free(b->outputs);free(b->times);free(b->committed);free(b->keeps);free(b->widths);
@@ -162,8 +162,8 @@ static int run_serial_trial(const struct bench_options *o,const struct bench_pla
         if(r!=LIE_OK){diagnostic("original serial engine startup",r,&error);status=r==LIE_CANCELLED?(interrupted?130:124):3;goto done;}}
     b->count=b->position=b->probability_count=0;b->start=b->setup_ns=b->end_ns=b->retirement_ns=0;b->result=(lie_cuda_qwen_serial_request_result){0};
     if(!o->prefix_reuse)SERIAL(lie_cuda_qwen_serial_engine_clear_prefixes(b->engine,&error),"original fresh-prefix client policy");
-    if(b->spec) {lie_grammar_options g={1,sizeof(g),o->mtp_depth+1,o->grammar_think_end,(size_t)o->budget};
-        SERIAL(lie_grammar_create(b->compiler,b->spec,&g,&b->grammar,&error),"original fresh reply constraint");}
+    if(b->spec) {lie_grammar_constraint_options g={1,sizeof(g),o->mtp_depth+1,o->grammar_think_end,(size_t)o->budget};
+        SERIAL(lie_grammar_constraint_create(b->compiler,b->spec,&g,&b->grammar,&error),"original fresh reply constraint");}
     const lie_cuda_logprob_lse_bundle *lse=original_lse(o);
     if(o->logprobs) {
         if(!lse){status=3;snprintf(error.message,sizeof(error.message),"Original LSE build artifact is unavailable");diagnostic("original raw probabilities",LIE_UNSUPPORTED,&error);goto done;}
@@ -204,7 +204,7 @@ static int run_serial_trial(const struct bench_options *o,const struct bench_pla
     }
     b->end_ns=now_ns()-b->start;
     {uint64_t retirement=now_ns();SERIAL(lie_cuda_qwen_serial_engine_release(b->engine,&error),"original reply/profile release");b->result_borrowed=0;
-        SERIAL(lie_grammar_close(&b->grammar,&error),"original reply constraint retirement");SERIAL(lie_probabilities_close(&b->probabilities,&error),"original collector retirement");b->retirement_ns=now_ns()-retirement;}
+        SERIAL(lie_grammar_constraint_close(&b->grammar,&error),"original reply constraint retirement");SERIAL(lie_probabilities_close(&b->probabilities,&error),"original collector retirement");b->retirement_ns=now_ns()-retirement;}
 done:
     if(!b)return status?status:3;
     if(status && b->start)b->end_ns=now_ns()-b->start;

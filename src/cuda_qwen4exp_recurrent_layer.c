@@ -33,6 +33,9 @@ static void outer_add(lie_cuda_span *spans,uint32_t *count,
         if(spans[i].data==span.data&&spans[i].bytes==span.bytes)return;
     spans[(*count)++]=span;
 }
+static int same_span(lie_cuda_span a,lie_cuda_span b) {
+    return a.data==b.data&&a.bytes==b.bytes;
+}
 static lie_status multi_cycle_args(const lie_cuda_qwen4exp_recurrent_layer_args *a,
     const lie_cuda_qwen4exp_recurrent_layer_sizes *z,
     lie_cuda_qwen4exp_gdn_cycle_args *out,lie_cuda_span *outer,
@@ -45,6 +48,12 @@ static lie_status multi_cycle_args(const lie_cuda_qwen4exp_recurrent_layer_args 
        !b->ticket.generation||((b->guard.data==NULL)!=(b->guard.bytes==0u))||
        (b->guard.data&&b->guard.bytes!=sizeof(uint32_t)))
         return invalid(e,"Invalid Qwen4Exp recurrent multi-cycle binding");
+    if(!same_span(b->weights.conv_w,g->convolution.encoded)||
+       !same_span(b->weights.a_log,g->a_log.encoded)||
+       !same_span(b->weights.dt_bias,g->dt_bias.encoded)||
+       !same_span(b->weights.norm_w,g->norm.encoded)||
+       b->weights.epsilon!=g->gdn.epsilon)
+        return invalid(e,"Qwen4Exp recurrent multi-cycle weights differ from the layer tensors");
     lie_cuda_qwen4exp_gdn_cycle_args cycle={
         .abi_version=LIE_CUDA_QWEN4EXP_GDN_CYCLE_ABI,
         .struct_bytes=sizeof(cycle),.weights=b->weights,.output=g->output,

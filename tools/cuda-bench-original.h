@@ -174,7 +174,7 @@ static int run_collective_trial(const struct bench_options *o,const struct bench
     ORIGINAL(lie_cuda_qwen_warm_snapshot(*owner,&warmup,&error),"original startup warm status");
     if(b->grammar_spec) {
         lie_cuda_qwen_collective_sizes sizes;ORIGINAL(lie_cuda_qwen_collective_sizes_get(*owner,&sizes,&error),"original grammar shared budget");
-        lie_grammar_compiler_options grammar={1,sizeof(grammar),c->vocab,b->grammar_tokenizer_info,b->grammar_tokenizer_info_bytes,
+        lie_grammar_constraint_compiler_options grammar={1,sizeof(grammar),c->vocab,b->grammar_tokenizer_info,b->grammar_tokenizer_info_bytes,
             UINT64_C(16)<<20,(size_t)(o->budget-sizes.metadata_bytes)};
         ORIGINAL(lie_cuda_qwen_requests_grammar_configure(*owner,&grammar,&error),"original model grammar configuration");
         ORIGINAL(lie_cuda_qwen_requests_grammar_validate_spec(*owner,b->grammar_spec,&error),"original grammar cached compiler refusal preflight");

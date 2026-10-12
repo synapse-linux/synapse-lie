@@ -16,6 +16,7 @@
 #include "lie/cuda_qwen_requests.h"
 #include "lie/cuda_qwen_warm.h"
 #include "lie/grammar_request.h"
+#include "lie/grammar_constraint.h"
 #include "lie/cuda_qwen_serial_engine.h"
 #endif
 #include <errno.h>

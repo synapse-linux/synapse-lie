@@ -117,7 +117,7 @@ int main(void) {
     lie_cuda_qwen4exp_recurrent_layer_args a={0};
     a.abi_version=LIE_CUDA_QWEN4EXP_RECURRENT_LAYER_ABI;
     a.struct_bytes=sizeof(a);
-    static const lie_cuda_qwen4exp_gdn_multi_binding binding={
+    static lie_cuda_qwen4exp_gdn_multi_binding binding={
         .abi_version=LIE_CUDA_QWEN4EXP_GDN_MULTI_BINDING_ABI,
         .struct_bytes=sizeof(binding),.cycle_layer=11,.owner=cycle_owner,
         .ticket={.owner=(const lie_pending_rows *)(uintptr_t)0xBCDE,.generation=7},
@@ -149,6 +149,12 @@ int main(void) {
         .status={(void *)(uintptr_t)0xB400,4},.q8_partials={(void *)(uintptr_t)0xA000,64},
         .gdn={.mode=LIE_GDN_DECODE,.rows=2,.nk=16,.nv=48,
             .stream=(void *)(uintptr_t)1}};
+    binding.weights=(lie_cuda_gdn_cycle_weights){
+        .conv_w=a.recurrent.convolution.encoded,
+        .a_log=a.recurrent.a_log.encoded,
+        .dt_bias=a.recurrent.dt_bias.encoded,
+        .norm_w=a.recurrent.norm.encoded,
+        .epsilon=a.recurrent.gdn.epsilon};
     a.attention_writeback=(lie_cuda_qwen4exp_hc_branch_args){
         .rows=2,.stream=(void *)(uintptr_t)1,.h={(void *)(uintptr_t)0x1000,64},
         .hout={(void *)(uintptr_t)0x14000,64},.pss={(void *)(uintptr_t)0x2000,16},
@@ -167,8 +173,12 @@ int main(void) {
     lie_cuda_qwen4exp_recurrent_layer_sizes sizes={0};lie_error e={0};
     assert(lie_cuda_qwen4exp_recurrent_layer_validate(&a,&sizes,&e)==LIE_OK);
     assert(cycle_validates==1u&&!serial_validates);
+    binding.weights.a_log.data=(void *)(uintptr_t)0xDEAD;
+    assert(lie_cuda_qwen4exp_recurrent_layer_validate(&a,&sizes,&e)==LIE_INVALID);
+    binding.weights.a_log=a.recurrent.a_log.encoded;
+    assert(lie_cuda_qwen4exp_recurrent_layer_validate(&a,&sizes,&e)==LIE_OK);
     assert(lie_cuda_qwen4exp_recurrent_layer_enqueue(&a,&e)==LIE_OK);
-    assert(cycle_validates==3u&&cycle_enqueues==1u&&!serial_enqueues);
+    assert(cycle_validates==4u&&cycle_enqueues==1u&&!serial_enqueues);
     assert(readout_enqueues==1u&&writeback_enqueues==1u&&ffn_enqueues==1u);
     a.recurrent.gdn.mode=LIE_GDN_PREFILL;
     assert(lie_cuda_qwen4exp_recurrent_layer_validate(&a,&sizes,&e)==LIE_INVALID);
