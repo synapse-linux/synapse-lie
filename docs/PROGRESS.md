@@ -4,6 +4,15 @@
 
 ## DGX Spark Antirez Qwen3.8 path — October 12, 2026
 
+Multi-slot runtime admission now includes the storage needed for joined decode
+table preparation: packed AttnStep HOST/device integer and pointer planes,
+pinned per-slot cache capacities, metadata arrays, joined decode graph rows,
+per-slot head rows and sufficient joined PLE IDs. These allocations are charged
+against the existing host/device/graph budgets and have checked retirement
+after stream drain, including partial-create cleanup. This is resource
+admission only; the runtime still does not call the QSA preparation, joined
+PLE, GDN begin, submit/poll or State commit helpers.
+
 The shared sampling owner is no longer provisioned as a one-slot resource when
 the runtime owns multiple request States. It allocates the bounded per-slot
 profiles and decode row capacity from `state_slots`; a new ABI-checked runtime

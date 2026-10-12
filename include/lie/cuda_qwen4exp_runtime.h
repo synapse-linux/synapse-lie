@@ -36,8 +36,9 @@ typedef struct {
     uint32_t ple_read_ahead,ple_workers;
     uint32_t reserved;
     /* Number of independently admitted request States sharing this model,
-     * graph/workspace and CUDA queue. Zero preserves one slot. This enables
-     * serial per-request scheduling; it does not imply batched MultiDecoder. */
+     * graph/workspace and CUDA queue. Zero preserves one slot. Multi-slot
+     * admission reserves joined-decode QSA/head/PLE resources, but until the
+     * cohort runtime entry is wired, request windows still execute serially. */
     uint32_t state_slots;
 } lie_cuda_qwen4exp_runtime_options;
 typedef enum {
