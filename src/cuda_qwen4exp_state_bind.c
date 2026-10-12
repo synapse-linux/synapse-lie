@@ -250,6 +250,63 @@ lie_status lie_cuda_qwen4exp_gdn_cohort_bind_states(
     return LIE_OK;
 }
 
+lie_status lie_cuda_qwen4exp_gdn_cohort_begin(
+    lie_pending_rows *core,lie_cuda_gdn_cycle *cycle,
+    const lie_qwen4exp_gguf *model,lie_cuda_qwen_state *const *states,
+    const lie_cuda_qwen_state_ticket *state_tickets,const uint64_t *stream_ids,
+    const uint32_t *selected_banks,uint32_t count,
+    lie_cuda_qwen4exp_gdn_cohort_state *out,uint32_t out_capacity,
+    lie_pending_rows_ticket *ticket,lie_error *e) {
+    if(!core||!cycle||!model||!states||!state_tickets||!stream_ids||
+       !selected_banks||!out||!ticket||count<2u||
+       count>LIE_CUDA_QWEN4EXP_COHORT_MAX_SLOTS||out_capacity<count||
+       !valid_host(ticket,sizeof(*ticket),_Alignof(lie_pending_rows_ticket))||
+       span_overlap((lie_cuda_span){ticket,sizeof(*ticket)},
+           (lie_cuda_span){out,(uint64_t)count*sizeof(*out)}))
+        return fail(e,LIE_INVALID,"Invalid Qwen4Exp shared GDN cohort begin arguments");
+    lie_cuda_qwen4exp_gdn_cohort_state staged[LIE_CUDA_QWEN4EXP_COHORT_MAX_SLOTS];
+    lie_cuda_gdn_pending_state pending_states[LIE_CUDA_QWEN4EXP_COHORT_MAX_SLOTS];
+    lie_status s=lie_cuda_qwen4exp_gdn_cohort_bind_states(model,states,
+        state_tickets,stream_ids,selected_banks,count,staged,
+        LIE_CUDA_QWEN4EXP_COHORT_MAX_SLOTS,e);
+    if(s!=LIE_OK)return s;
+    lie_pending_rows_options options;
+    s=lie_pending_rows_configuration(core,&options,e);if(s!=LIE_OK)return s;
+    const lie_qwen4exp_config *profile=lie_qwen4exp_gguf_config(model);
+    if(!profile||options.max_streams<count||options.layers!=profile->recurrent_layers)
+        return fail(e,LIE_INVALID,"Qwen4Exp shared GDN core differs from model cohort geometry");
+    lie_pending_rows_input inputs[LIE_CUDA_QWEN4EXP_COHORT_MAX_SLOTS];
+    uint32_t total_rows=0;
+    for(uint32_t slot=0;slot<count;++slot) {
+        lie_cuda_qwen_state_status status;
+        s=lie_cuda_qwen_state_snapshot(states[slot],&status,e);if(s!=LIE_OK)return s;
+        if(status.phase!=LIE_QWEN_STATE_ACTIVE||
+           status.generation!=state_tickets[slot].generation||!status.rows||
+           status.rows>options.max_rows-total_rows)
+            return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp GDN cohort exceeds aggregate pending-row capacity");
+        inputs[slot]=(lie_pending_rows_input){stream_ids[slot],status.rows};
+        pending_states[slot]=staged[slot].pending;
+        total_rows+=status.rows;
+    }
+    lie_pending_rows_ticket pending={0};
+    s=lie_pending_rows_begin(core,inputs,count,&pending,e);if(s!=LIE_OK)return s;
+    *ticket=pending;
+    s=lie_cuda_gdn_cycle_begin(cycle,pending,(lie_cuda_span){
+        pending_states,(uint64_t)count*sizeof(pending_states[0])},e);
+    if(s!=LIE_OK) {
+        lie_error original={0},cleanup={0};if(e)original=*e;
+        lie_status aborted=lie_cuda_gdn_cycle_abort(cycle,pending,&cleanup);
+        if(e)*e=aborted==LIE_OK?original:cleanup;
+        return aborted==LIE_OK?s:aborted;
+    }
+    memcpy(out,staged,(size_t)count*sizeof(*out));
+    for(uint32_t slot=0;slot<count;++slot) {
+        out[slot].pending.convolution.data=out[slot].convolution;
+        out[slot].pending.recurrent.data=out[slot].recurrent;
+    }
+    return LIE_OK;
+}
+
 lie_status lie_cuda_qwen4exp_decoder_bind_state_mode(
     const lie_qwen4exp_gguf *model,lie_cuda_qwen_state *state,
     lie_cuda_qwen_state_ticket ticket,lie_cuda_qwen4exp_decoder_layer *layers,

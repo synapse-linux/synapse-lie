@@ -2,6 +2,7 @@
 #ifndef LIE_CUDA_QWEN4EXP_STATE_H
 #define LIE_CUDA_QWEN4EXP_STATE_H
 #include "lie/cuda_qwen4exp_compute.h"
+#include "lie/cuda_gdn_cycle.h"
 #include "lie/cuda_gdn_pending.h"
 #include "lie/cuda_qwen_state.h"
 #include "lie/qwen4exp_gguf.h"
@@ -41,6 +42,18 @@ lie_status lie_cuda_qwen4exp_gdn_cohort_bind_states(
     const lie_qwen4exp_gguf *,lie_cuda_qwen_state *const *,
     const lie_cuda_qwen_state_ticket *,const uint64_t *,const uint32_t *,uint32_t,
     lie_cuda_qwen4exp_gdn_cohort_state *,uint32_t,lie_error *);
+/* Begin the matching shared GDN pending generation after all request States
+ * are ACTIVE. The core must already have each stable stream ID registered.
+ * `out` remains caller-owned through cycle completion/acceptance. If cycle
+ * begin fails after the pending core accepts the cohort, `ticket` still names
+ * that generation, the cycle is aborted, and both owners must be retired
+ * rather than reused; `out` is unchanged on that failure. */
+lie_status lie_cuda_qwen4exp_gdn_cohort_begin(
+    lie_pending_rows *,lie_cuda_gdn_cycle *,const lie_qwen4exp_gguf *,
+    lie_cuda_qwen_state *const *,const lie_cuda_qwen_state_ticket *,
+    const uint64_t *,const uint32_t *,uint32_t,
+    lie_cuda_qwen4exp_gdn_cohort_state *,uint32_t,
+    lie_pending_rows_ticket *,lie_error *);
 
 /* Bind one ACTIVE Qwen state window to the already weighted 48-layer graph.
  * The ticket must identify the current ACTIVE generation. This transaction

@@ -11163,6 +11163,17 @@ extents and cross-slot/layer aliasing before publishing any descriptor. The
 focused CPU contract passes normally and under ASan/UBSan, including States
 whose general parity differs from GDN's selected bank, plus duplicate-ID,
 stale-ticket and alias refusal with byte-identical output. This closes
-descriptor construction only: runtime admission, creation and begin of the
-shared GDN cycle, token/PLE gathering, submission, completion and per-State
-commit are still open.
+descriptor construction; the following entry adds the shared core/cycle begin
+transition. Runtime admission, owner construction, token/PLE gathering,
+submission, completion and per-State commit are still open.
+
+The cohort binding stage now also starts the shared `lie_pending_rows`
+generation and calls `lie_cuda_gdn_cycle_begin` with the stable per-slot GDN
+bank descriptors. It verifies the core's aggregate row limit and recurrent
+layer count before admission, returns the pending ticket for retirement, and
+on a partial CUDA-cycle begin calls `lie_cuda_gdn_cycle_abort` while preserving
+that ticket; the caller must retire both owners. The CPU contract stubs the
+core/cycle boundary to verify admitted IDs/rows, begin ordering and abort
+handling; it does not execute the device table uploads or GDN kernels. Runtime
+cohort admission/gather, joined QSA table construction, forward submission,
+completion and per-State acceptance remain unimplemented.

@@ -13,6 +13,8 @@ struct lie_cuda_qwen_state {
     lie_cuda_qwen_state_options options;
     uint32_t cache_capacity;
 };
+struct lie_pending_rows { lie_pending_rows_options options; };
+struct lie_cuda_gdn_cycle { uint32_t marker; };
 static lie_qwen4exp_config model_config;
 static lie_qwen4exp_layer model_layers[LAYERS];
 static lie_qwen_mlx_config state_config;
@@ -29,6 +31,12 @@ static uint32_t mock_async_commit,mock_accept_calls,mock_discard_calls;
 static uint32_t mock_cohort_validate_calls;
 static uint32_t mock_compute_validate_calls;
 static lie_status mock_compute_validate_status=LIE_OK;
+static struct lie_pending_rows mock_pending_core;
+static struct lie_cuda_gdn_cycle mock_gdn_cycle={1u};
+static lie_status mock_pending_begin_status=LIE_OK,mock_gdn_begin_status=LIE_OK;
+static uint32_t mock_pending_begin_calls,mock_gdn_begin_calls,mock_gdn_abort_calls;
+static lie_pending_rows_input mock_pending_inputs[2];
+static lie_pending_rows_ticket mock_pending_ticket;
 
 const lie_qwen4exp_config *lie_qwen4exp_gguf_config(const lie_qwen4exp_gguf *m) {
     return m?&model_config:NULL;
@@ -65,6 +73,37 @@ lie_status lie_cuda_qwen_state_borrow(lie_cuda_qwen_state *s,
 lie_status lie_cuda_qwen_state_cache_capacity(lie_cuda_qwen_state *s,
     uint32_t *out,lie_error *e) {
     (void)e;if(!s||!out)return LIE_INVALID;*out=s->cache_capacity;return LIE_OK;
+}
+lie_status lie_pending_rows_configuration(lie_pending_rows *p,
+    lie_pending_rows_options *out,lie_error *e) {
+    (void)e;if(!p||!out)return LIE_INVALID;*out=p->options;return LIE_OK;
+}
+lie_status lie_pending_rows_begin(lie_pending_rows *p,
+    const lie_pending_rows_input *inputs,uint32_t count,
+    lie_pending_rows_ticket *out,lie_error *e) {
+    (void)e;if(!p||!inputs||count!=2u||!out)return LIE_INVALID;
+    ++mock_pending_begin_calls;
+    if(mock_pending_begin_status!=LIE_OK)return mock_pending_begin_status;
+    memcpy(mock_pending_inputs,inputs,count*sizeof(*inputs));
+    *out=mock_pending_ticket;return LIE_OK;
+}
+lie_status lie_cuda_gdn_cycle_begin(lie_cuda_gdn_cycle *p,
+    lie_pending_rows_ticket ticket,lie_cuda_span states,lie_error *e) {
+    (void)e;if(p!=&mock_gdn_cycle||ticket.owner!=mock_pending_ticket.owner||
+       ticket.generation!=mock_pending_ticket.generation||states.bytes!=2u*sizeof(lie_cuda_gdn_pending_state)||!states.data)
+        return LIE_INVALID;
+    ++mock_gdn_begin_calls;
+    const lie_cuda_gdn_pending_state *v=states.data;
+    assert(v[0].id==3u&&v[1].id==9u);
+    assert(v[0].convolution.bytes==RECURRENT*sizeof(lie_cuda_span));
+    assert(v[1].recurrent.bytes==RECURRENT*sizeof(lie_cuda_span));
+    return mock_gdn_begin_status;
+}
+lie_status lie_cuda_gdn_cycle_abort(lie_cuda_gdn_cycle *p,
+    lie_pending_rows_ticket ticket,lie_error *e) {
+    (void)e;if(p!=&mock_gdn_cycle||ticket.owner!=mock_pending_ticket.owner||
+       ticket.generation!=mock_pending_ticket.generation)return LIE_INVALID;
+    ++mock_gdn_abort_calls;return LIE_OK;
 }
 lie_status lie_cuda_qwen_state_seal(lie_cuda_qwen_state *s,
     lie_cuda_qwen_state_ticket ticket,lie_cuda_span status,lie_error *e) {
@@ -175,6 +214,38 @@ static void test_gdn_cohort_states(const lie_qwen4exp_gguf *model) {
         output,2u,NULL)==LIE_INVALID);
     assert(memcmp(before,output,sizeof(output))==0);
     peer_layers[0].recurrent[1].data=peer_bank;
+
+    mock_pending_core.options=(lie_pending_rows_options){
+        .max_streams=2u,.max_rows=ROWS+1u,.layers=RECURRENT,
+        .memory_budget_bytes=4096u};
+    mock_pending_ticket=(lie_pending_rows_ticket){
+        .owner=(const lie_pending_rows *)&mock_pending_core,.generation=71u};
+    mock_pending_begin_status=LIE_OK;mock_gdn_begin_status=LIE_OK;
+    mock_pending_begin_calls=mock_gdn_begin_calls=mock_gdn_abort_calls=0u;
+    lie_cuda_qwen4exp_gdn_cohort_state begun[2];
+    lie_pending_rows_ticket pending_ticket={0};
+    assert(lie_cuda_qwen4exp_gdn_cohort_begin(
+        (lie_pending_rows *)&mock_pending_core,&mock_gdn_cycle,model,states,
+        tickets,ids,banks,2u,begun,2u,&pending_ticket,NULL)==LIE_OK);
+    assert(mock_pending_begin_calls==1u&&mock_gdn_begin_calls==1u&&
+        !mock_gdn_abort_calls&&pending_ticket.generation==71u&&
+        mock_pending_inputs[0].rows==state.status.rows&&
+        mock_pending_inputs[1].rows==peer.status.rows);
+    memset(begun,0x3c,sizeof(begun));memcpy(before,begun,sizeof(begun));
+    mock_pending_core.options.max_rows=ROWS;
+    pending_ticket=(lie_pending_rows_ticket){0};
+    assert(lie_cuda_qwen4exp_gdn_cohort_begin(
+        (lie_pending_rows *)&mock_pending_core,&mock_gdn_cycle,model,states,
+        tickets,ids,banks,2u,begun,2u,&pending_ticket,NULL)==LIE_RESOURCE_LIMIT);
+    assert(mock_pending_begin_calls==1u&&!pending_ticket.generation&&
+        memcmp(before,begun,sizeof(begun))==0);
+    mock_pending_core.options.max_rows=ROWS+1u;
+    pending_ticket=(lie_pending_rows_ticket){0};mock_gdn_begin_status=LIE_BACKEND_FAILED;
+    assert(lie_cuda_qwen4exp_gdn_cohort_begin(
+        (lie_pending_rows *)&mock_pending_core,&mock_gdn_cycle,model,states,
+        tickets,ids,banks,2u,begun,2u,&pending_ticket,NULL)==LIE_BACKEND_FAILED);
+    assert(mock_gdn_abort_calls==1u&&pending_ticket.generation==71u&&
+        memcmp(before,begun,sizeof(begun))==0);
 }
 static void init_descriptors(lie_cuda_qwen4exp_decoder_layer *layers,
     lie_cuda_qwen4exp_ple_args *ple,void *stream,uint32_t kv_bits) {
