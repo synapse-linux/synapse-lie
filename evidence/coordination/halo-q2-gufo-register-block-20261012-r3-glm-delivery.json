@@ -10,5 +10,8 @@
     {"transport":"codex_tui/send_message_to_thread","result":"failed","reason":"HTTP request to local MCP endpoint 127.0.0.1:35765 failed"},
     {"transport":"codex queue","result":"failed before submission","reason":"Codex state SQLite database is read-only"}
   ],
+  "acknowledgment_received": true,
+  "acknowledgment_transport": "codex delegation response",
+  "acknowledgment": "Q2 owner confirms reading and verifying the exact r3 declaration and file SHA, recording it for this window only; no future grant.",
   "no_future_grant": true
 }
