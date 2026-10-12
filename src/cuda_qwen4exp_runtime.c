@@ -506,7 +506,10 @@ lie_status lie_cuda_qwen4exp_runtime_create(
         if(config->recurrent_layers!=LIE_CUDA_QWEN4EXP_GDN_COHORT_MAX_LAYERS)
             return fail(e,LIE_UNSUPPORTED,"Qwen4Exp shared GDN owner requires the 36-layer recurrent profile");
         cohort_options=(lie_pending_rows_options){
-            .max_streams=state_slots,.max_rows=o->max_rows,
+            /* One joined decode row per State must fit even when the caller
+             * configures each serial State for max_rows=1. The shared graph,
+             * QSA/head buffers and PLE row plan are admitted at graph_rows. */
+            .max_streams=state_slots,.max_rows=graph_rows,
             .layers=config->recurrent_layers,
             .memory_budget_bytes=o->metadata_budget_bytes};
         s=lie_pending_rows_plan(&cohort_options,&cohort_core_bytes,e);
