@@ -1,5 +1,28 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM KDA fused preparation versus block inverse — 2026-10-12 UTC
+
+On `.157`, four original GLM-5.3-Flash Q2 C1 requests at 16K physical tokens,
+chunk 2048 and TG128 compared the saved fused-preparation binary with the
+saved standalone block-inverse binary in BAAB order. Fused preparation
+measured 419.620 PP t/s versus 415.043 (+1.103% observed), with TG
+12.796 versus 12.795 t/s and unchanged decode dispatch. The second fused
+sample (416.300) slightly overlaps the first control (416.365), so retain
+both routes and do not claim a qualified small gain. The previous +3.514%
+block-inverse result was measured against no block inverse with fusion OFF;
+it is not additive to this route comparison. The independent review passed,
+46/46 artifact hashes matched, and strong closure, release of all five
+original FDs and two external scans passed. The `.157` lease was released.
+[Full samples and closure hashes](../config/glm53-kda-fused-prep-core16k-157-20261012-r1-results.json).
+
+The pinned Kyojin kernel audit now treats differing EXL3/Q8R quantization as
+an adaptation requirement. The short-row MTP candidate will use original
+Q8_0, Q2_K and IQ2_XXS readers, preserving their scales/layouts and omitting
+EXL3 Hadamards; it is not yet implemented or benchmarked. The existing Q8
+decode load pipeline and original IQ2/Q2 MoE tile reuse are recorded separately
+from that pending adaptation.
+[Adaptation matrix](GLM53-KYOJIN-PORT-ROADMAP.md).
+
 ## GLM KDA block inverse isolated at 16K — 2026-10-12 UTC
 
 With `KDA_FUSED_PREP=OFF` in both saved binaries, the only changed source

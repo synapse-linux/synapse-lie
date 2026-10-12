@@ -26,8 +26,8 @@ test the fixed 2K/8K/16K/32K/64K/128K curve.
 | --- | --- | --- | --- |
 | Qwen single-vector prefill projection | `QWEN_PROJECTIONS_PREFILL` | 16K, 128K | Batched layer matrices use Qwen MMQ independently; this switch reaches the final per-token output-head projection. The +0.21% / +1.16% PP one-shots need repeat |
 | GPU submission scopes | `GPU_SCOPES_PREFILL` | After fallback source route | Batched prefill uses an unconditional scope in `prefill.inc`; CMake also requires this switch ON. An OFF build of the same graph fails configuration, so an isolated comparison first needs a safe source-level route |
-| KDA block inverse | `KDA_BLOCK_INVERSE` with `KDA_FUSED_PREP=OFF` in both arms | 128K | Fresh `.157` 16K BAAB: 420.071 vs 405.810 PP t/s (+3.514%); TG unchanged/noncausal. Retain as candidate, then compare against the fused-prep ON route because it bypasses this inverse |
-| KDA preparation fusion | `KDA_FUSED_PREP` above block inverse | 2K, 16K, 128K | Mixed total-time effect; repeat |
+| KDA block inverse | `KDA_BLOCK_INVERSE` with `KDA_FUSED_PREP=OFF` in both arms | 128K | Fresh `.157` 16K BAAB: 420.071 vs 405.810 PP t/s (+3.514%); TG unchanged/noncausal. Retain as the standalone alternative, not an additive gain to fused preparation |
+| KDA preparation fusion | `KDA_FUSED_PREP` versus OFF plus block inverse ON | 2K, 128K | Fresh `.157` 16K BAAB: 419.620 vs 415.043 PP t/s (+1.103% observed). Candidate/control samples overlap; retain both routes and repeat before qualifying this small difference. Decode dispatch unchanged |
 | DSA matrix scorer | `INDEX_WMMA`, then `INDEX_WMMA_M64N128` | 16K, 128K | Connected; attribution pending |
 | DSA bound/refinement | `INDEX_WMMA_BOUND`, then `INDEX_REFINE_DPP`, then CTA cap 1024/512/256/128, with `INDEX_WMMA_DIRECT_TOPK=OFF` in both arms | 16K, 128K | Direct top-k bypasses exact refinement; toggling DPP in the current composite would be a no-op |
 | DSA direct top-k | `INDEX_WMMA_DIRECT_TOPK` | 128K | +8.04% PP one-shot; repeat |
@@ -89,3 +89,13 @@ measured +3.514% PP with fused preparation disabled in both arms, stable
 controls and unchanged decode dispatch. It is a valid isolated increment but
 cannot be added to the currently fused KDA path without a route comparison.
 All four requests, independent review, 46/46 hashes and closure passed.
+
+The [KDA route comparison at 16K](../config/glm53-kda-fused-prep-core16k-157-20261012-r1-results.json)
+held the block-inverse switch ON and changed only fused preparation. The fused
+route measured 419.620 versus 415.043 PP t/s (+1.103%) in four BAAB requests;
+candidate samples were 422.993/416.300 and controls 416.365/413.729. The
+slight overlap means this is an observed route preference, not a qualified
+small gain. TG was 12.796 versus 12.795 with unchanged decode dispatch.
+Independent review, 46/46 artifact hashes, strong closure, five-FD release
+and both external scans passed. The earlier standalone inverse +3.514% is
+already inside the control route and cannot be added to the fused route.
