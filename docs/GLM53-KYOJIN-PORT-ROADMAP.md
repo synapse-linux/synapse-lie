@@ -1383,32 +1383,36 @@ requests, independent review, artifact hashing and strong closure. A future
 repeat would need a fresh coordinated window and is lower priority than the
 larger connected prefill candidates.
 
-### Next high-value prefill screen
+### mHC apply fusion: original-model screening result
 
-The fused mHC attention-apply→FFN-mix path is already connected behind
-`LIE_GLM53_HC_APPLY_FUSED_PREFILL` and applies only to prefill chunks with at
-least 257 tokens. It has no valid original-model performance attribution yet;
-earlier composed runs did not complete. The
-control/candidate pair has now been rebuilt from current source in Release
-mode. Both binaries compile the fused single-site mHC base path and differ
-only in `LIE_GLM53_HC_APPLY_FUSED_PREFILL`. Their `--build-info` IDs now expose
-the active mHC flags, preventing the two variants from being mistaken for the
-same build. See the [current pair build record](../config/glm53-hc-apply-prefill-current-r3-build.json).
+The retained-register kernel was measured on `.157` with the exact 2K C1
+ABBA pair. Control/candidate aggregate PP was 483.145/490.281 tok/s
+(+1.477%, +7.136 tok/s); TG was 13.0527/13.0437 tok/s (-0.069%). The option
+only selects the attention-apply→FFN-mix fused route for eligible prefill
+chunks; decode uses the same dispatch in both arms. This is a positive small
+screening result, with two samples per arm and visible within-arm drift, so
+confirm it at larger contexts before treating the percentage as stable.
+[Exact samples and closure](../config/glm53-hc-apply-prefill-core2k-157-20261012-r3-results.json).
 
-The C17 batch-layout and batch-graph fixtures pass with both mHC switches on;
-they validate buffer sizing and graph invocation only, not arithmetic or
-performance. Frozen plan `glm53-hc-apply-prefill-core2k-157-20261012-r1` uses
-the Q2 Q8 packed-rows closure as predecessor and carries the five-FD barrier,
-but its remote attempt returned `admitted=false` before stage with an
-undetailed assertion. Q2 subsequently completed
-`halo-q2-gufo-register-block-20261012-r3`; its FINE, closure and release hashes are recorded in
-[`docs/COORDINATION.md`](COORDINATION.md). That FINE closes Q2's run and gives
-GLM no future GPU grant. The old r1 plan must not be replayed against a newer
-registry tail. The current r3 control/candidate pair has passed Release builds
-and focused CPU fixtures, but remains unmeasured on GPU/model. A new frozen
-ABBA plan must pin the r3 binaries and that Q2 predecessor, followed by fresh
-coordination. If mHC apply helps PP but harms TG, retain it strictly on
-prefill; its dispatch currently leaves decode outside this option.
+The explicit `KyojinCandidate.cmake` profile now enables both the prerequisite
+single-site HC fusion and this measured inter-site fusion. Generic CMake
+builds default both options off. The inter-site option defaults to the value
+of `HC_FUSED_PREFILL`, avoiding an invalid combination and letting an explicit
+profile inherit the setting. Generic and candidate CMake configurations both
+passed; focused batch-layout and batch-graph CTests pass. The run's independent
+review checked the canonical IDs and PP/TG timing only; no numerical gate was
+used. Q2 has asked to coordinate its pending synthetic BM256 window, so GLM
+will wait for its completion/order before another `.157` stage. That next
+screen should use the same prefill-only option at16K and128K, with fresh
+coordination and an updated ABBA plan.
+
+The previous `r1` plan is stale and its early attempt never staged; `r2` also
+stopped locally before SSH because its exclusive evidence file already
+existed. The current r3 plan used the hash-verified Q2 register-block r3 FINE,
+acquired all five original FDs before stage, and released them only after
+collection/review/strong closure. [Current binary hashes](../config/glm53-hc-apply-prefill-current-r3-build.json),
+[device resource metadata](../config/glm53-hc-apply-prefill-current-r3-device-metadata.json),
+[all raw receipts](../evidence/glm53-hc-apply-prefill-core2k-157-20261012-r3/).
 
 ### Local kernel follow-up: retain collapsed values in registers
 

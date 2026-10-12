@@ -1,0 +1,15 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "peer_declaration_gate_bypassed_by_user": true,
+  "plan_sha256": "e5c6ec900339a6ee80fe9bb80b2c5051fd1518c6e7a80852a32b0a1127a109d6",
+  "run_id": "glm53-hc-apply-prefill-core2k-157-20261012-r3",
+  "runtime_lease_barrier": true,
+  "schema": "synapse-lie.gpu-window-coordination.v1",
+  "scope": "Only the frozen GLM mHC apply-to-FFN 2K C1 ABBA screen in this plan. No future grant.",
+  "user_authorization": {
+    "basis": "User authorizes GLM performance benchmarks on .157 when available. This frozen single-change C1 ABBA screen uses the latest hash-verified Q2 r3 strong closure and requires fresh acquisition of all five original FDs before staging; no future grant.",
+    "explicit": true,
+    "plan_sha256": "e5c6ec900339a6ee80fe9bb80b2c5051fd1518c6e7a80852a32b0a1127a109d6",
+    "run_id": "glm53-hc-apply-prefill-core2k-157-20261012-r3"
+  }
+}

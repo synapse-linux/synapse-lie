@@ -34,7 +34,9 @@ option(LIE_GLM53_BATCH_FLAT_HC2_ALIAS "Reuse the retired prefill flat buffer as 
 option(LIE_GLM53_BATCH_STAGE_REUSE "Reuse retired attention/pre-FFN batch storage for temporary DSA planes" OFF)
 option(LIE_GLM53_PREFILL_CHUNK4096 "Use Kyojin-style 4096-row outer prefill chunks" OFF)
 option(LIE_GLM53_HC_FUSED_PREFILL "Experimental Kyojin fused original-BF16 mHC prefill" OFF)
-option(LIE_GLM53_HC_APPLY_FUSED_PREFILL "Fuse attention mHC apply with following FFN mHC prefill" OFF)
+option(LIE_GLM53_HC_APPLY_FUSED_PREFILL
+  "Fuse attention mHC apply with following FFN mHC prefill"
+  ${LIE_GLM53_HC_FUSED_PREFILL})
 option(LIE_GLM53_KYOJIN_KDA "Experimental BF16 chunk KDA; numerical drift is not qualified" OFF)
 option(LIE_GLM53_KYOJIN_KDA_DECODE_GROUP "Group original-Q8 KDA decode input projections under one prepared activation" OFF)
 option(LIE_GLM53_KDA_QKV_DECODE_GROUP "Group original-format KDA Q/K/V decode projections under one prepared activation" OFF)

@@ -11082,6 +11082,34 @@ build; it is preserved in [compile evidence](../evidence/glm53-hc-apply-prefill-
 [Current r3 hashes](../config/glm53-hc-apply-prefill-current-r3-build.json).
 [Kernel resource metadata](../config/glm53-hc-apply-prefill-current-r3-device-metadata.json).
 
+### Original-model screen: inter-site mHC apply fusion — 2026-10-12
+
+The fresh `.157` r3 ABBA screen completed four original GLM Q2 C1 requests at
+2048 physical prompt tokens, context4096, chunk2048, TG128 and cache off. With
+only `LIE_GLM53_HC_APPLY_FUSED_PREFILL` changed, aggregate prefill moved from
+483.145 to 490.281 tok/s (+1.477%, +7.136 tok/s); decode moved from13.0527 to
+13.0437 tok/s (-0.069%, effectively flat in this sample). Each arm had two
+samples; this is a useful screening signal, not a statistically stable small-
+gain qualification. The candidate path is prefill-only and leaves decode
+dispatch untouched. No output-correctness gate was used.
+
+The generic CMake profile keeps both single-site and inter-site HC fusion off.
+`HC_APPLY_FUSED_PREFILL` now defaults to the value of `HC_FUSED_PREFILL`, so
+the explicit `KyojinCandidate.cmake` profile enables both together while a
+generic build stays valid and unchanged. Both profile configurations were
+verified. The option remains absent from generic builds and present in the
+candidate composition; compare at16K/128K after Q2 finishes its announced
+BM256 window before treating the small delta as stable.
+
+All47 collected hashes, independent timer/geometry review, strong closure,
+five-FD release and post-release checks passed. The external check found the
+owned processes/groups absent, KFD empty, ports8000/19880 free, original model
+stats unchanged and all five original locks free. Q2 has since asked to
+coordinate the order of its next synthetic BM256 window; no further `.157`
+stage is planned until that window is coordinated.
+[Plan, samples and closure](../config/glm53-hc-apply-prefill-core2k-157-20261012-r3-results.json).
+[Retained raw evidence](../evidence/glm53-hc-apply-prefill-core2k-157-20261012-r3/).
+
 The canonical 2K C1 ABBA plan was frozen as
 `glm53-hc-apply-prefill-core2k-157-20261012-r1` (SHA256
 `cb0683f631c012176a7f3326496d0bc724b1530c71fdfb0e52f2fd6c51a0f456`). It

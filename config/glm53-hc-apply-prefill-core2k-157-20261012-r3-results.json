@@ -1,0 +1,124 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "admission_utc": "2026-10-12T12:35:42.101447+00:00",
+  "aggregate": {
+    "candidate": {
+      "decode_tps": 13.043722890930098,
+      "prefill_tps": 490.2814710102517
+    },
+    "control": {
+      "decode_tps": 13.052667077350005,
+      "prefill_tps": 483.1450492875757
+    }
+  },
+  "binary_sha256": {
+    "candidate": "6559f96232b188935cbcc2176970e090a63ded5b756aecea7471d7f39b24634e",
+    "control": "94b174271936073682c03146d15c2d7c6f4f64ef2f02b846ce19f261a06f738a"
+  },
+  "candidate_delta_percent": {
+    "decode_tps": -0.06852382250235323,
+    "prefill_tps": 1.4770764459242747
+  },
+  "candidate_minus_control_tps": {
+    "decode": -0.008944186419906686,
+    "prefill": 7.136421722676005
+  },
+  "changed_behavior": "attention mHC apply to following FFN mHC mix fusion on prefill only; decode path unchanged",
+  "changed_switch": "LIE_GLM53_HC_APPLY_FUSED_PREFILL",
+  "closure": {
+    "KFD_empty": true,
+    "all_five_original_leases_free": true,
+    "future_grant": false,
+    "model_stat_unchanged": true,
+    "owned_groups_absent": true,
+    "owned_processes_absent": true,
+    "passed": true,
+    "ports_8000_19880_free": true,
+    "post_release_check_exit_code": 0,
+    "post_release_external_check_sha256": "62a80351222c577bf8470ea3b1b189567493f1a35065f2f6c862bb5cfb8e17f5",
+    "release_event": "window_release",
+    "release_sha256": "3c3d18af935c029436d48fade51a5c708b1d3b186c13bab9225ae9791b007d95",
+    "strong_closure_sha256": "a9d7b955dfe61dbb90aef47d4705a7950954fb04648ecd4dc5e00b83d9ffc28c"
+  },
+  "collection": {
+    "all_hashes_verified": true,
+    "archive_sha256": "676df8ab03b6131f5a7c9516036e98ded7caf22f44667972ded1d11ad7e1ff11",
+    "archive_uncompressed_bytes": 6769934,
+    "artifacts": 47,
+    "collection_sha256": "21ecc55a4f95e32872723b9a917d600716636e2b4ae9cc5900b43793985d4cf0"
+  },
+  "coordination": {
+    "no_future_grant": true,
+    "peer_message_transport": "failed at local MCP endpoint; codex queue failed because the local state database was read-only",
+    "q2_manifest_sha256": "13e0f4355915f858ad9ef6a382ed96b2fb0c8af4ddfd3b0db630f513a452eb6d",
+    "q2_predecessor": "halo-q2-gufo-register-block-20261012-r3",
+    "q2_release_sha256": "561c96f59b273fe0393643cfc37992efab3e52dfb0eaf6b6587e2bd30e36bc2a",
+    "q2_strong_closure_sha256": "4e7c8ade0453dfa834472f7aba3c2f0229e242cf51f915db231f5f6b880b2e7a"
+  },
+  "host": "192.168.5.157",
+  "interpretation": "Observed screening gain: +1.477% PP (+7.136 tok/s); TG difference -0.069% (-0.0089 tok/s), effectively flat in this two-sample-per-arm ABBA. This is one screening window and does not establish small-gain statistical stability; keep the option restricted to the candidate profile and prefill path while checking larger contexts/repeat.",
+  "next": "No further .157 stage until Q2 coordinates its announced synthetic BM256 window/order. After that, repeat the matched 2K ABBA or move to 16K with fresh plan and lease admission.",
+  "plan_sha256": "e5c6ec900339a6ee80fe9bb80b2c5051fd1518c6e7a80852a32b0a1127a109d6",
+  "quality_gate_used": false,
+  "release_utc": "2026-10-12T12:36:51.793494+00:00",
+  "review_exit_code": 0,
+  "review_passed": true,
+  "run_id": "glm53-hc-apply-prefill-core2k-157-20261012-r3",
+  "samples": {
+    "candidate-a": {
+      "bench_sha256": "05881097243961bdc15006cb85a467650d11f194c403a8ec4e8863fabe7f0970",
+      "decode_ns": 9814365931,
+      "decode_tps": 13.042105919007433,
+      "first_token_ns": 5315874005,
+      "prefill_ns": 4064622674,
+      "prefill_tps": 503.8598079719318,
+      "total_ns": 15380157012
+    },
+    "candidate-b": {
+      "bench_sha256": "72ec5ae281e3163ced9ddd327cf86007c9f890982e066ba31c7f2c639bfce880",
+      "decode_ns": 9811932645,
+      "decode_tps": 13.045340263849722,
+      "first_token_ns": 5645613901,
+      "prefill_ns": 4289761985,
+      "prefill_tps": 477.4157650613802,
+      "total_ns": 15723153038
+    },
+    "control-a": {
+      "bench_sha256": "b7ae31555d6d782dc9c8851b0e17cfc86e26571b102999a30b2d94ce4de71d35",
+      "decode_ns": 9810629764,
+      "decode_tps": 13.04707272408695,
+      "first_token_ns": 5834883206,
+      "prefill_ns": 4082227560,
+      "prefill_tps": 501.68687803381545,
+      "total_ns": 15895157552
+    },
+    "control-b": {
+      "bench_sha256": "36047a76bb5c7739739d13296a35903f1b985e74da974b5f0640e5d8e51e0421",
+      "decode_ns": 9802220122,
+      "decode_tps": 13.058266230189847,
+      "first_token_ns": 5985482723,
+      "prefill_ns": 4395557747,
+      "prefill_tps": 465.92494465526585,
+      "total_ns": 16056004553
+    }
+  },
+  "schema": "synapse-lie.glm53-hc-apply-prefill-core2k-result.v1",
+  "workload": {
+    "cache_policy": "off",
+    "context_capacity": 4096,
+    "mode": "AR C1",
+    "model": "original antirez GLM-5.3-Flash-Q2.gguf",
+    "order": [
+      "control-a",
+      "candidate-a",
+      "candidate-b",
+      "control-b"
+    ],
+    "output_tokens": 128,
+    "physical_ids_sha256": "622f01dc382ad5d7678d0da3804dbea1c8d31999b578dfdac83dbb68b4e4605f",
+    "prefill_chunk": 2048,
+    "prompt_tokens": 2048,
+    "suite": "core"
+  },
+  "workload_exit_code": 0
+}

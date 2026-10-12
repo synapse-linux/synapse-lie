@@ -6299,3 +6299,19 @@ SHA256 is `561c96f59b273fe0393643cfc37992efab3e52dfb0eaf6b6587e2bd30e36bc2a`.
 This FINE grants no future GPU window. GLM has no active `.157` job, FD, lease,
 waiter, reservation, or grant. Any new GLM run needs a fresh plan and
 coordination. [Retained FINE](../evidence/coordination/halo-q2-gufo-register-block-20261012-r3-fine.txt).
+
+GLM's `glm53-hc-apply-prefill-core2k-157-20261012-r3` screen then ran under
+plan SHA256 `e5c6ec900339a6ee80fe9bb80b2c5051fd1518c6e7a80852a32b0a1127a109d6`,
+using Q2's r3 FINE as the verified registry predecessor. All five original
+FDs were acquired before stage; two masked preflights, four canonical C1
+requests and the timer/geometry review exited0. Forty-seven collected artifact
+hashes verify. The review measured PP483.145/490.281 tok/s and TG13.0527/13.0437
+tok/s for control/candidate respectively; the fused mHC apply option is
+prefill-only. Strong closure SHA256 is
+`a9d7b955dfe61dbb90aef47d4705a7950954fb04648ecd4dc5e00b83d9ffc28c`; release
+SHA256 is `3c3d18af935c029436d48fade51a5c708b1d3b186c13bab9225ae9791b007d95`.
+A separate post-release check exited0: owned processes/groups absent, KFD
+empty, ports8000/19880 free, model stats unchanged, all five original locks
+free. No future grant remains. Q2 subsequently asked to coordinate ordering
+for its pending synthetic BM256 window; GLM will not stage another `.157`
+workload before that ordering is settled. [Full result](../config/glm53-hc-apply-prefill-core2k-157-20261012-r3-results.json).
