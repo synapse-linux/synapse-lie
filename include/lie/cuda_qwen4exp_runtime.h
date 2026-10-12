@@ -117,7 +117,8 @@ lie_status lie_cuda_qwen4exp_runtime_begin_slot_prefetched(
  * Each request keeps independent State/KV/PLE/GDN parity; one joined QSA/GDN/
  * PLE forward runs on the shared stream. PLE admission and `advance` remain
  * nonblocking. On READY, cohort_logits_copy returns rows in input order.
- * This decode cohort waits for the PLE gather before starting model compute. */
+ * The runtime queues embedding and pre-PLE layers before the SSD gather, then
+ * queues the PLE-dependent suffix after the gather retires. */
 lie_status lie_cuda_qwen4exp_runtime_begin_decode_cohort(
     lie_cuda_qwen4exp_runtime *,const lie_cuda_qwen4exp_runtime_cohort_item *,
     uint32_t count,lie_error *);
