@@ -11028,3 +11028,19 @@ original lease locks free, ports 8000/19880 free, and model metadata unchanged.
 There is no future grant. Exact Q2/root FINE is retained locally; both MCP and
 `codex queue` delivery failed (queue at its 100-submission limit).
 [Complete result and receipts](../config/glm53-greedy-argmax-wave-core2k-157-20261012-r8-results.json).
+
+## GLM fused mHC apply→FFN prefill pair — local rebuild
+
+Rebuilt the current-source Release control/candidate pair for
+`LIE_GLM53_HC_APPLY_FUSED_PREFILL`. Both arms keep the fused single-site mHC
+prefill path enabled; this option is the only differing GLM CMake boolean.
+The control and candidate benchmark plus numeric-fixture executables compile
+successfully, and `--build-info` now identifies the mHC feature flags in each
+binary ID. Generated benchmark sources match byte-for-byte. No GPU fixture or
+original-model command was run, so there is no performance or quality claim.
+This is the next candidate for a fresh coordinated 2K C1 ABBA test, and the
+existing dispatch limits it to prefill chunks of at least 257 rows. The
+focused C17 `glm53_batch_layout` and `glm53_batch_graph` tests also pass with
+both mHC switches enabled. Their coverage is buffer geometry and graph calls,
+not GPU arithmetic.
+[Build pair and hashes](../config/glm53-hc-apply-prefill-current-r1-build.json).

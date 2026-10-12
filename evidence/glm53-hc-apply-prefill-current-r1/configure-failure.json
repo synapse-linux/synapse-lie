@@ -1,0 +1,7 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "command": "cmake --fresh -S cmake/glm53 -B run/glm53-hc-apply-prefill-current-r1/layout-cpu -DCMAKE_BUILD_TYPE=Debug -DBUILD_TESTING=ON -DLIE_GLM53_HIP=OFF -DLIE_GLM53_BENCH=OFF -DLIE_GLM53_BATCH_PREFILL=ON -DLIE_GLM53_HC_FUSED_PREFILL=ON -DLIE_GLM53_HC_APPLY_FUSED_PREFILL=ON",
+  "exit_code": 1,
+  "failure": "Flash batched prefill requires explicit Qwen MMQ and prefill GPU scopes",
+  "interpretation": "Configuration guard, no build, model access or GPU execution."
+}

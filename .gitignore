@@ -7,6 +7,7 @@
 !/evidence/glm53-kyojin-chunk-capacity-r1/
 !/evidence/glm53-kyojin-chunk-128k-155-20261010-r1-2048/
 !/evidence/glm53-kyojin-chunk-128k-155-20261010-r1-4096/
+!/evidence/glm53-hc-apply-prefill-current-r1/
 __pycache__/
 *.pyc
 /docs/figures/.mpl-cache/
