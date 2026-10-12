@@ -1,0 +1,14 @@
+SPDX-License-Identifier: MIT
+
+Q2 owner-reported FINE received for halo-q2-gufo-register-block-20261012-r3.
+Manifest SHA256: 13e0f4355915f858ad9ef6a382ed96b2fb0c8af4ddfd3b0db630f513a452eb6d.
+Independent review exit 0; workload exit 0. Collection and hashes verified.
+Strong closure SHA256: 4e7c8ade0453dfa834472f7aba3c2f0229e242cf51f915db231f5f6b880b2e7a.
+Five-FD release SHA256: 561c96f59b273fe0393643cfc37992efab3e52dfb0eaf6b6587e2bd30e36bc2a.
+The owner reports two external PID/start/group scans complete, KFD empty,
+ports 8000/19880 free, model stats unchanged, and original leases released.
+No future grant. Any later GPU window requires fresh coordination.
+
+The manifest, strong closure, and release were independently located in the
+Q2 worktree and hash-verified against the supplied values. This is a recorded
+peer FINE; it does not grant GPU admission to GLM.

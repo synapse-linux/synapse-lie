@@ -6288,3 +6288,14 @@ waiter, reservation or future grant remains. Direct MCP delivery of the
 final notice failed at transport; `codex queue` returned its 100-submission
 limit. The exact final notice is retained at
 `evidence/coordination/glm53-bf16-router-combined-core128k-157-20261012-r2-fine.txt`.
+
+Q2's `halo-q2-gufo-register-block-20261012-r3` FINE was received and its
+manifest, strong closure, and release were hash-verified locally. The owner
+reports review/workload exit0, completed collection, two external PID/start/
+group scans, empty KFD, free ports8000/19880, unchanged model stats, and all
+five original leases released. Strong closure SHA256 is
+`4e7c8ade0453dfa834472f7aba3c2f0229e242cf51f915db231f5f6b880b2e7a`; release
+SHA256 is `561c96f59b273fe0393643cfc37992efab3e52dfb0eaf6b6587e2bd30e36bc2a`.
+This FINE grants no future GPU window. GLM has no active `.157` job, FD, lease,
+waiter, reservation, or grant. Any new GLM run needs a fresh plan and
+coordination. [Retained FINE](../evidence/coordination/halo-q2-gufo-register-block-20261012-r3-fine.txt).

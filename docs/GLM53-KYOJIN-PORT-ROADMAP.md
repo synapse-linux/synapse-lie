@@ -1393,18 +1393,22 @@ control/candidate pair has now been rebuilt from current source in Release
 mode. Both binaries compile the fused single-site mHC base path and differ
 only in `LIE_GLM53_HC_APPLY_FUSED_PREFILL`. Their `--build-info` IDs now expose
 the active mHC flags, preventing the two variants from being mistaken for the
-same build. See the [current pair build record](../config/glm53-hc-apply-prefill-current-r1-build.json).
+same build. See the [current pair build record](../config/glm53-hc-apply-prefill-current-r3-build.json).
 
 The C17 batch-layout and batch-graph fixtures pass with both mHC switches on;
 they validate buffer sizing and graph invocation only, not arithmetic or
 performance. Frozen plan `glm53-hc-apply-prefill-core2k-157-20261012-r1` uses
 the Q2 Q8 packed-rows closure as predecessor and carries the five-FD barrier,
 but its remote attempt returned `admitted=false` before stage with an
-undetailed assertion. Q2 then reported preparing a new `.157` window, so r1 is
-retained as aborted and must not be replayed against a newer registry tail. A
-new plan must pin the next Q2 FINE before another ABBA screen. If mHC apply
-helps PP but harms TG, retain it strictly on prefill; its dispatch currently
-leaves decode outside this option.
+undetailed assertion. Q2 subsequently completed
+`halo-q2-gufo-register-block-20261012-r3`; its FINE, closure and release hashes are recorded in
+[`docs/COORDINATION.md`](COORDINATION.md). That FINE closes Q2's run and gives
+GLM no future GPU grant. The old r1 plan must not be replayed against a newer
+registry tail. The current r3 control/candidate pair has passed Release builds
+and focused CPU fixtures, but remains unmeasured on GPU/model. A new frozen
+ABBA plan must pin the r3 binaries and that Q2 predecessor, followed by fresh
+coordination. If mHC apply helps PP but harms TG, retain it strictly on
+prefill; its dispatch currently leaves decode outside this option.
 
 ### Local kernel follow-up: retain collapsed values in registers
 
