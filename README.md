@@ -8,8 +8,9 @@ so task quality remains unassessed. [Full comparison and closure](config/glm53-b
 
 An opt-in [MTP verification output-head batch](docs/GLM53-MTP-VERIFY-BATCH-HEAD.md)
 now projects two or three verified rows together through the existing
-original-Q8 batched kernel. Matched HIP builds pass local checks; original-model
-performance on `.157` remains to be measured. The earlier
+original-Q8 batched kernel. A matched original-model 16K test on `.157`
+measured 6.213 versus 6.105 MTP decode tokens/s (+1.780%) with unchanged
+draft acceptance; the explicit Kyojin candidate profile selects it. The earlier
 [predictor-tail history](docs/GLM53-MTP-PREDICTOR-HISTORY.md) and prime-norms
 experiments regressed MTP decode in matched 16K screens and remain OFF.
 

@@ -10757,8 +10757,15 @@ AR execution retain their existing dispatch. This ports Kyojin's short-batch
 verification scheduling to LIE's original-weight operator without changing
 the predictor. The ON/OFF Kyojin-candidate Release pair is compiled on `.155`
 with GPU devices masked; its 61 GLM boolean flags differ only in this switch.
-The batch graph and session-lifetime CTests pass 2/2. There is no GPU-rate
-result yet, so the option stays OFF pending a fixed 16K C1 matched comparison
-on `.157`. Numerical/output differences will be recorded separately from
-PP/TG and request exits. [Design and limits](GLM53-MTP-VERIFY-BATCH-HEAD.md),
-[build hashes and paths](../config/glm53-mtp-verify-batch-head-build-20261012.json).
+The batch graph and session-lifetime CTests pass 2/2. The fixed 16K C1
+original-Q2 BAAB comparison on `.157` then measured 6.213367 versus 6.104718
+MTP decode tokens/s (+1.779753%), with both candidate samples above both
+controls. Prefill was 417.536526 versus 417.309204 tokens/s (+0.054473%).
+All four requests emitted 128 tokens with identical draft/acceptance and
+decode-call counts. Independent review exited 0; 46/46 hashes, strong
+closure, five-FD release and external two-scan checks passed. The explicit
+Kyojin candidate profile now selects this MTP-only route; the general
+default stays OFF. This is a 16K screen with two samples per arm, not a
+full context curve or a plain AR gain. [Design and limits](GLM53-MTP-VERIFY-BATCH-HEAD.md),
+[build hashes and paths](../config/glm53-mtp-verify-batch-head-build-20261012.json),
+[result and closure](../config/glm53-mtp-verify-batch-head-core16k-157-20261012-r1-results.json).

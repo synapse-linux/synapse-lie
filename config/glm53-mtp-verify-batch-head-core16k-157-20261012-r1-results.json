@@ -1,0 +1,133 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "aggregate": {
+    "candidate": {
+      "decode_calls": 142,
+      "decode_tps": 6.213367198875084,
+      "mtp_accepted_tokens": 114,
+      "mtp_drafted_tokens": 418,
+      "prefill_tps": 417.5365259076256
+    },
+    "control": {
+      "decode_calls": 142,
+      "decode_tps": 6.104718297021944,
+      "mtp_accepted_tokens": 114,
+      "mtp_drafted_tokens": 418,
+      "prefill_tps": 417.3092040367684
+    }
+  },
+  "candidate_delta_percent": {
+    "decode_tps": 1.779752915153221,
+    "prefill_tps": 0.05447324637422035
+  },
+  "collection_artifact_count": 46,
+  "collection_sha256": "fa5b59656ef51730e9724ea767fb16a8efefac6680423150ac1f0967bad74779",
+  "external_check": {
+    "collection_sha256": "fa5b59656ef51730e9724ea767fb16a8efefac6680423150ac1f0967bad74779",
+    "groups": 8,
+    "kfd_empty": true,
+    "model_unchanged": true,
+    "original_leases_free": true,
+    "owned_identities": 8,
+    "passed": true,
+    "ports_free": [
+      8000,
+      19880
+    ],
+    "release_sha256": "6dadfaa428c847423450421751c8a72834f67dd957a2d8c01f5239c0bd2a6551",
+    "run_id": "glm53-mtp-verify-batch-head-core16k-157-20261012-r1",
+    "scans": 2,
+    "strong_sha256": "93e5355ef2223e6bbc491c3cff50425593340c511669d412a62bca8331971440"
+  },
+  "external_check_exit_code": 0,
+  "geometry": {
+    "cache": "off",
+    "context_capacity": 16512,
+    "max_output_tokens": 128,
+    "mtp_draft_tokens": 3,
+    "prefill_chunk": 2048,
+    "prompt_tokens": 16384,
+    "users": 1
+  },
+  "independent_review_exit_code": 0,
+  "independent_review_sha256": "4fd3cbcf28e74d0728a9c7fb84c9954bc139e0a2f12bc9d2e4ac239b22765607",
+  "interpretation": "MTP verification output-head batch improves measured 16K decode by 1.779753% with unchanged draft acceptance. Prefill dispatch is unchanged. Two samples per arm; no full context curve or plain AR decode inference.",
+  "matched_work": {
+    "decode_calls_per_request": 71,
+    "finish": "length",
+    "mtp_accepted_tokens_per_request": 57,
+    "mtp_drafted_tokens_per_request": 209,
+    "output_tokens_per_request": 128
+  },
+  "order": [
+    "candidate-a",
+    "control-a",
+    "control-b",
+    "candidate-b"
+  ],
+  "plan_sha256": "f905801e9fe47ca57ad4606c61af127d11b25dc520ed4370363cf6460174ccbf",
+  "quality_gate_used": false,
+  "release_sha256": "6dadfaa428c847423450421751c8a72834f67dd957a2d8c01f5239c0bd2a6551",
+  "run_id": "glm53-mtp-verify-batch-head-core16k-157-20261012-r1",
+  "samples": {
+    "candidate-a": {
+      "bench_sha256": "cb5bd8f01f041f0aa490d366f73c9bb9c8992aa795ac07310918b216af884e90",
+      "decode_calls": 71,
+      "decode_ns": 20571842902,
+      "decode_tps": 6.222096902536419,
+      "finish": "length",
+      "first_token_ns": 40919459691,
+      "mtp_accepted_tokens": 57,
+      "mtp_drafted_tokens": 209,
+      "output_tokens": 128,
+      "prefill_ns": 39063080997,
+      "prefill_tps": 419.4241616850005,
+      "total_ns": 61555330891
+    },
+    "candidate-b": {
+      "bench_sha256": "a58bc2a902dc322b2b8482b0f2e73b74ed90c7f8c9f6e0202fcc3c6966e91ce1",
+      "decode_calls": 71,
+      "decode_ns": 20629649269,
+      "decode_tps": 6.204661956727715,
+      "finish": "length",
+      "first_token_ns": 41444973149,
+      "mtp_accepted_tokens": 57,
+      "mtp_drafted_tokens": 209,
+      "output_tokens": 128,
+      "prefill_ns": 39416280608,
+      "prefill_tps": 415.66580477090156,
+      "total_ns": 62131839721
+    },
+    "control-a": {
+      "bench_sha256": "41c880f293202a48e114cc1c9bf15efaaf065f6f757700473bd71cc638587f0c",
+      "decode_calls": 71,
+      "decode_ns": 20964082491,
+      "decode_tps": 6.10568099295312,
+      "finish": "length",
+      "first_token_ns": 40824216675,
+      "mtp_accepted_tokens": 57,
+      "mtp_drafted_tokens": 209,
+      "output_tokens": 128,
+      "prefill_ns": 39214780950,
+      "prefill_tps": 417.80164527477746,
+      "total_ns": 61872235356
+    },
+    "control-b": {
+      "bench_sha256": "df5fcf4e64e5fb83257438f8b37a1e75035eb146508b114fdfd8c443312107ff",
+      "decode_calls": 71,
+      "decode_ns": 20970694438,
+      "decode_tps": 6.10375590462361,
+      "finish": "length",
+      "first_token_ns": 41425888588,
+      "mtp_accepted_tokens": 57,
+      "mtp_drafted_tokens": 209,
+      "output_tokens": 128,
+      "prefill_ns": 39307330911,
+      "prefill_tps": 416.81792226230766,
+      "total_ns": 62457688607
+    }
+  },
+  "schema": "synapse-lie.glm53-mtp-verify-batch-head-result.v1",
+  "strong_closure_sha256": "93e5355ef2223e6bbc491c3cff50425593340c511669d412a62bca8331971440",
+  "workload_exit_code": 0
+}

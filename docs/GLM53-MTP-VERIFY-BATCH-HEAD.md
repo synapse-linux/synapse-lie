@@ -16,15 +16,27 @@ MMQ. A single verified row still uses the original matrix call. The
 batched path uses the existing 4096-by-154880 Q8 dense planner and scratch
 budget; the shared-head weight type and shape are checked before dispatch.
 The selected `synapse-lie-bench` build ID carries `mtp-verify-batch-head`.
+The explicit `KyojinCandidate.cmake` profile selects it after the matched
+original-model test; the general default remains OFF.
 
 Two full Kyojin-candidate Release executables compile on `.155` with the GPU
 masked. Their CMake boolean flags differ only in this selector. The batch
 graph and session-lifetime CTests pass 2/2, and the masked `--build-info`
 command exits 0. [Hashes, flags, and binary paths](../config/glm53-mtp-verify-batch-head-build-20261012.json)
-preserve the matched pair. This verifies source integration, not GPU
-execution or speed. The next performance comparison is the fixed original-Q2
-16K C1/chunk2048/TG128/cache-off `synapse-lie-bench` workload on `.157`,
-with both arms running the same physical token IDs. Record PP, TG, drafted
-and accepted counts, decode calls and all request exits. A changed output
-sequence is diagnostic; a failed request has no rate. Keep the option OFF
-until that comparison establishes a useful gain.
+preserve the matched pair. The original-Q2 comparison on `.157` used 16K
+physical IDs, C1, chunk2048, TG128, cache off, and MTP draft3, in
+candidate/control/control/candidate order. All four requests and the
+independent review exited 0. Candidate MTP decode averaged **6.213367**
+versus **6.104718 tokens/s (+1.779753%)**; both candidate samples exceeded
+both controls. Prefill averaged 417.536526 versus 417.309204 tokens/s
+(+0.054473%), with identical prefill dispatch. Every request emitted 128
+tokens with `length` finish; each used 71 decode calls, drafted 209 tokens,
+and accepted 57. The gain therefore reflects faster verification work,
+not a changed draft-acceptance rate. Numerical/output differences were
+diagnostic rather than a performance veto.
+
+The independent reviewer passed; 46/46 collected artifact hashes matched.
+Strong closure under five original leases, release, and two external scans
+passed, with no owned GPU client or held lease. This is a two-sample-per-arm
+16K result, not a full context curve or an AR decode improvement.
+[Full samples and receipts](../config/glm53-mtp-verify-batch-head-core16k-157-20261012-r1-results.json).
