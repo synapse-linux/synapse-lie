@@ -1,0 +1,18 @@
+{
+  "final_notice_attempt": {
+    "error": "HTTP request failed: connection to http://127.0.0.1:35765/mcp",
+    "status": "failed",
+    "tool": "mcp__codex_tui__send_message_to_thread"
+  },
+  "no_delivery_claim": true,
+  "peer_async_message_received_during_window": "Q2/root said it observed this exact run admitted at 13:08 UTC, would not use .157 during its closure, and was preparing offline only; no competing GPU window was reported.",
+  "plan_sha256": "506bae8c42d32e5885ae7c02188976420fb6f909aba06c313e93ce00721e1c82",
+  "pre_run_attempt": {
+    "error": "HTTP request failed: connection to http://127.0.0.1:35765/mcp",
+    "status": "failed",
+    "tool": "mcp__codex_tui__send_message_to_thread"
+  },
+  "run_id": "glm53-kyojin-ar-integrated-core16k-157-20261012-r1",
+  "schema": "synapse-lie.coordination-delivery-attempt.v1",
+  "thread_id": "01a0f71e-b42a-7f80-b04b-780e3c4bd45c"
+}

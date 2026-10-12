@@ -1,0 +1,7 @@
+{
+  "at": "2026-10-12T13:08:08.199762+00:00",
+  "plan_sha256": "506bae8c42d32e5885ae7c02188976420fb6f909aba06c313e93ce00721e1c82",
+  "remote_stage": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-kyojin-ar-integrated-core16k-157-20261012-r1",
+  "runner_sha256": "3606b930a0281213589f3d42dca887aefa0d29c29488e87e7dec0a716f1d679e",
+  "scope": "Exactly four original GLM Q2 C1 requests in candidate-control-control-candidate order, saved integrated AR profile vs generic HIP/AR control, physical prompt 16384, context16512, chunk2048, TG128, cache0, no warmup, one repetition, stop at first failure. Two GPU-masked build-info preflights. Five original FDs before any remote stage, collection, independent CPU review, strong closure, FD release and external keeper verification. No remote build, source edit, installation, conversion, tuning, cleanup, service change or future grant."
+}

@@ -11147,6 +11147,19 @@ or performance: both binaries' current `--build-info` describe AR and list
 MTP unsupported for that suite. No model or GPU was used.
 [MTP-capable local build receipt](../config/glm53-kyojin-mtp-profile-local-build-20261012.json).
 
+For the AR comparison, I rebuilt the integrated Kyojin profile with its three
+MTP-only switches disabled and paired it with the generic HIP/AR control.
+This keeps MTP admission out of the AR candidate while retaining the selected
+prefill and single-token decode paths. Both Release executables compile and
+report distinct configuration fingerprints; 39 CMake options differ. This is
+the first matched binary pair intended to measure the full AR composition,
+including the previously screened mHC apply fusion, without claiming that the
+profile wins as a whole. The fixed `.157` comparison uses the canonical 16K
+physical input, context16512, chunk2048 and the same C1 PP/TG timers. Its first
+attempt and incomplete control are recorded below; no paired delta is yet
+available.
+[AR control/candidate build receipt](../config/glm53-kyojin-ar-integrated-pair-local-build-20261012.json).
+
 The canonical 2K C1 ABBA plan was frozen as
 `glm53-hc-apply-prefill-core2k-157-20261012-r1` (SHA256
 `cb0683f631c012176a7f3326496d0bc724b1530c71fdfb0e52f2fd6c51a0f456`). It
@@ -11160,3 +11173,23 @@ opened in its `finally` path. Since Q2 has reported that it is preparing a new
 `.157` window, this frozen plan is stale and will not be replayed. The exact
 exit and the failed Q2 message delivery are retained under its evidence
 directory; the TUI transport refused the local MCP connection.
+
+The matched integrated AR pair was run as one fixed 16K C1 ABBA window on
+`.157` (`glm53-kyojin-ar-integrated-core16k-157-20261012-r1`, plan SHA256
+`506bae8c42d32e5885ae7c02188976420fb6f909aba06c313e93ce00721e1c82`). Both
+GPU-masked build-info preflights passed. Candidate-a completed with 16,384
+physical prefill tokens and 128 generated tokens: PP 427.53 tok/s, TG 12.95
+tok/s (one observation). The generic control reached `core_ready` but timed
+out after 1000 seconds without producing its first token; the runner stopped
+at that first failure, so there is no paired delta and the integrated profile
+is not yet qualified. No quality gate was used. Raw candidate/control events
+and all 31 collection hashes verify locally. Strong closure SHA256 is
+`8855735c0927acf4518c298a6d584b7ad2611f6c4d5775757465971f2908addb` and
+release SHA256 is
+`b2bd45f35ebe297c175d61d022e12eeabd1a8ef28448e2188c3044f9ac48524f`. The
+independent post-run check passed two scans, empty KFD, unchanged model stats,
+and reacquisition/release of all five original locks. No future grant remains.
+The peer MCP endpoint refused both Q2 notices; no delivery is claimed.
+[Plan](../config/glm53-kyojin-ar-integrated-core16k-157-20261012-r1-plan.json),
+[result](../evidence/glm53-kyojin-ar-integrated-core16k-157-20261012-r1/result.json),
+[raw evidence](../evidence/glm53-kyojin-ar-integrated-core16k-157-20261012-r1/).

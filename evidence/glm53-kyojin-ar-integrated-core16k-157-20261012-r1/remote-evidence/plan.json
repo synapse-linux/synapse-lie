@@ -1,0 +1,245 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "binaries": {
+    "candidate": {
+      "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-apply-prefill-cfgfc0c61c542e6",
+      "bytes": 3303248,
+      "path": "run/glm53-kyojin-ar-candidate-r1/synapse-lie-bench",
+      "sha256": "0b75962d3b47e472a7bbfc99d32245bb1d3dee3d882f109e87ed5b4c56902584",
+      "staged_path": "candidate/synapse-lie-bench"
+    },
+    "control": {
+      "build_id": "glm53-owned-existing-bench-cfg001908c315a9",
+      "bytes": 1090424,
+      "path": "run/glm53-kyojin-candidate-control-r1/synapse-lie-bench",
+      "sha256": "3942beec0ea5d0f4148d1cc80af52e278a37744049cddf54e1dfa1e9ceffa496",
+      "staged_path": "parent/synapse-lie-bench"
+    }
+  },
+  "boot": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "command_timeout_seconds_each": 1000,
+  "commands": [
+    {
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "16512",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "1000000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/candidate-a.jsonl"
+      ],
+      "tag": "candidate-a"
+    },
+    {
+      "argv": [
+        "parent/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "16512",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "1000000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/control-a.jsonl"
+      ],
+      "tag": "control-a"
+    },
+    {
+      "argv": [
+        "parent/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "16512",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "1000000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/control-b.jsonl"
+      ],
+      "tag": "control-b"
+    },
+    {
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "16512",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "1000000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/candidate-b.jsonl"
+      ],
+      "tag": "candidate-b"
+    }
+  ],
+  "coordination_file": "config/glm53-kyojin-ar-integrated-core16k-157-20261012-r1-coordination.json",
+  "cpu_limit_celsius": 98,
+  "future_grant": false,
+  "host": "192.168.5.157",
+  "input_preflights": [
+    {
+      "argv": [
+        "parent/synapse-lie-bench",
+        "--build-info"
+      ],
+      "tag": "preflight-control"
+    },
+    {
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--build-info"
+      ],
+      "tag": "preflight-candidate"
+    }
+  ],
+  "inputs": {
+    "physical_ids": {
+      "bytes": 78084,
+      "path": "evidence/glm53-existing-bench-input-16384-r1/physical-ids.json",
+      "sha256": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+      "staged_path": "physical-ids.json",
+      "token_count": 16384
+    }
+  },
+  "minimum_available_memory_bytes": 17179869184,
+  "model_path": "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+  "model_stat": [
+    53,
+    786094,
+    96505816384,
+    1787989371366313995,
+    1787989421761133727,
+    1787939182094821252
+  ],
+  "no_quality_gate": true,
+  "predecessor": {
+    "label": "halo-q2-gufo-register-wide-20261012-r1",
+    "release_sha256": "6757ae2057577133223924501a16120773f2ec8afc602856dac5bb29535e8028",
+    "retired_groups": [
+      1018283,
+      1018289
+    ],
+    "retired_identities": [
+      {
+        "pid": 1018283,
+        "start_ticks": 36888211
+      },
+      {
+        "pid": 1018289,
+        "start_ticks": 36888228
+      },
+      {
+        "pid": 1018292,
+        "start_ticks": 36888282
+      },
+      {
+        "pid": 1018292,
+        "start_ticks": 36888282
+      },
+      {
+        "pid": 1018290,
+        "start_ticks": 36888230
+      },
+      {
+        "pid": 1018291,
+        "start_ticks": 36888256
+      },
+      {
+        "pid": 1018292,
+        "start_ticks": 36888282
+      },
+      {
+        "pid": 1018289,
+        "start_ticks": 36888228
+      }
+    ],
+    "strong_closure_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-q2-gufo-register-wide-20261012-r1/strong-closure.json",
+    "strong_closure_sha256": "88f8888f731ffa2d38ae5ef655b87232213d961d938e61e90c383a14b3bd64f0"
+  },
+  "previous_registry_sha256": "7be9550c26a9231cda18e94571e122be1674c66387d7452c4ab8a21c4df19eaf",
+  "review_interpretation": "This is a broad integrated-profile screen, not per-kernel attribution. If the profile shifts PP and TG differently, retain the result and follow with profile-scoped tests or separate prefill/decode dispatch; do not discard a dimension because another regresses.",
+  "review_requirements": "CPU-only review checks exact build IDs, canonical 16K physical input and phase timers. Report PP and TG separately; no quality or token-equality veto. TG is comparable only if both arms emit equal output token counts and finish reason.",
+  "reviewer": "tests/review_glm53_incremental_core16k.py",
+  "reviewer_sha256": "d9d07de47856b0aa44648f9c09114fca28bf81c4b65f12cffc3b874889bc3410",
+  "run_id": "glm53-kyojin-ar-integrated-core16k-157-20261012-r1",
+  "runner": "tools/glm53-incremental-core16k-window.py",
+  "runner_sha256": "3606b930a0281213589f3d42dca887aefa0d29c29488e87e7dec0a716f1d679e",
+  "schema": "synapse-lie.glm53-incremental-core16k-plan.v2",
+  "scope": "Exactly four original GLM Q2 C1 requests in candidate-control-control-candidate order, saved integrated AR profile vs generic HIP/AR control, physical prompt 16384, context16512, chunk2048, TG128, cache0, no warmup, one repetition, stop at first failure. Two GPU-masked build-info preflights. Five original FDs before any remote stage, collection, independent CPU review, strong closure, FD release and external keeper verification. No remote build, source edit, installation, conversion, tuning, cleanup, service change or future grant.",
+  "source_pins": {
+    "config/glm53-kyojin-ar-integrated-pair-local-build-20261012.json": "868836bec56fe5eeed2b86748429c3f60028724cd1728442f3f03ab9e87f8b78",
+    "evidence/glm53-existing-bench-input-16384-r1/physical-ids.json": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+    "tests/review_glm53_incremental_core16k.py": "d9d07de47856b0aa44648f9c09114fca28bf81c4b65f12cffc3b874889bc3410",
+    "tools/glm53-incremental-core16k-window.py": "3606b930a0281213589f3d42dca887aefa0d29c29488e87e7dec0a716f1d679e"
+  },
+  "user_authorization_basis": "Direct user instruction: continue the GLM optimization work and run benchmarks on .157 whenever it is free; .157 predecessor is strongly closed and the runtime five-FD barrier is mandatory.",
+  "window_timeout_seconds": 5000
+}

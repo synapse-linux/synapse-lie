@@ -1,0 +1,4 @@
+{
+  "at": "2026-10-12T13:25:46.191703+00:00",
+  "error": "AssertionError(('control-a', 1, \"AssertionError('command timeout')\"))"
+}
