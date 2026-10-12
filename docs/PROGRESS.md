@@ -34,6 +34,21 @@ TensorFold-vs-LIE full-model kernel-time comparison is still absent; the
 reference-source comparison above remains the source-level basis. Raw SQLite
 profiles and run receipts are under the two evidence directories named above.
 
+The wide-prefill trace also exposes CUDA Graph node events, which separate
+decode replay kernels from direct prefill kernels. Across26 graph replays, the
+captured kernel sum is2,693.3 ms (103.6 ms/replay). The largest named decode
+costs are IQ2 gate/up1,006.2 ms total (38.7 ms/replay;37.4% of captured kernel
+time), Q8 dense GEMM variants733.8 ms (28.2 ms/replay;27.3%), Q2 down162.2 ms
+(6.2 ms/replay;6.0%), and explicit HC readout/writeback kernels233.3 ms
+(9.0 ms/replay;8.7%). QSA selection/attention kernels total67.9 ms
+(2.6 ms/replay;2.5%); the GDN recurrent chain is32.3 ms (1.2 ms/replay;1.2%),
+plus its status checks. Q8 projection launches are shared generic kernels, so
+this trace cannot attribute their 28.2 ms/replay among GDN, QSA, HC and FFN.
+The capture is instrumented and records graph execution only; it excludes
+host-side PLE SSD latency and says nothing about direct TensorFold-vs-LIE
+speed. For targeted decode work, start with the IQ2 register gate/up kernel,
+then the Q8 projection variants; leave the already small GDN chain alone.
+
 Multi-slot runtime admission now includes the storage needed for joined decode
 table preparation: packed AttnStep HOST/device integer and pointer planes,
 pinned per-slot cache capacities, metadata arrays, joined decode graph rows,
