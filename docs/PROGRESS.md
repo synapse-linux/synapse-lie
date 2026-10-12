@@ -11110,6 +11110,25 @@ stage is planned until that window is coordinated.
 [Plan, samples and closure](../config/glm53-hc-apply-prefill-core2k-157-20261012-r3-results.json).
 [Retained raw evidence](../evidence/glm53-hc-apply-prefill-core2k-157-20261012-r3/).
 
+### Integrated Kyojin profile identity and local build
+
+The named Kyojin candidate now builds as one local original-weight benchmark
+profile, and its `build_id` includes a stable fingerprint of all 65 cached
+`LIE_GLM53_*` BOOL/STRING options. That closes an audit gap where options such
+as `KDA_FUSED_PREP` and `DSA_VERIFY_SPLIT` could change without changing the
+descriptive build suffix. The Release `synapse-lie-bench` target compiles and
+its reported fingerprint matches the sorted CMake option map. The binary
+contains the current Q8 short-row MTP, DSA paired-head decode, Qwen projections,
+KDA, mHC and other explicitly selected profile options. This is compile and
+identity evidence, not proof that every path is exercised: `--build-info`
+reports suite `single`, mode `ar`, and MTP unsupported for this run, so this
+binary configuration does not measure MTP. No model or GPU ran. The focused
+batch-layout and batch-graph host CTests pass in their available CPU test
+build. A test invocation against an incorrect old worktree-relative path
+returned 1 before running tests; it is preserved separately.
+[Build receipt and complete option map](../config/glm53-kyojin-candidate-integrated-local-build-20261012.json).
+[Mislocated CTest attempt](../evidence/glm53-kyojin-profile-identity-r1/mislocated-ctest.txt).
+
 The canonical 2K C1 ABBA plan was frozen as
 `glm53-hc-apply-prefill-core2k-157-20261012-r1` (SHA256
 `cb0683f631c012176a7f3326496d0bc724b1530c71fdfb0e52f2fd6c51a0f456`). It
