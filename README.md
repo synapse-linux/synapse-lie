@@ -1,5 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The original-Q8 [short-row MTP kernel](docs/GLM53-Q8-SHORT-ROWS.md) measured
+**6.415 versus 6.215 decode tok/s (+3.22%)** on the antirez GLM Q2 model at
+16K, with prefill unchanged. The paired-head [DSA AR decode kernel](docs/GLM53-DSA-DECODE-PAIR-HEADS.md)
+measured **12.962 versus 12.825 tok/s (+1.07%)** without MTP. Both are
+selected by the explicit Kyojin candidate profile for their respective
+runtime paths; their combined performance and task quality remain open.
+
 The combined GLM `BF16_MATRIX` + `ROUTER_MATRIX` prefill path measured
 **388.754 versus 317.331 tokens/s (+22.508%) at 128K** on the original
 antirez Q2 model. Four C1 requests used identical physical IDs and chunk2048;
@@ -121,12 +128,11 @@ the benchmark's previously disabled CLI/worker admission is now connected
 through `LIE_GLM53_MTP`. Runtime use still requires explicit `--model-mtp`.
 Further original-model MTP optimization and grouped integration/task
 evaluation remain pending.
-An opt-in `LIE_GLM53_Q8_SHORT_ROWS` source candidate now adapts Kyojin's
-multi-row weight reuse to original GLM Q8_0 dense matrices with two or three
-MTP rows; it compiles and links locally, but has no original-model rate yet.
-Numerical differences do not veto performance runs. The next source work
-targets dense Q8 and routed expert bodies, rather than the small KDA off-diagonal
-kernel. The `.157` 16K/128K measurements below remain separate historical references.
+`LIE_GLM53_Q8_SHORT_ROWS` adapts Kyojin's multi-row weight reuse to original
+GLM Q8_0 dense matrices with two or three MTP rows. Its original-model rate
+and output differences are recorded above; the remaining original-Q2/IQ2
+short-row roles and integrated context curve remain open. The `.157` 16K/128K
+measurements below are separate historical references.
 
 The saved **`.157`** 16K/128K original-GLM Q2 comparison measures **371.247
 prefill tok/s at 16K**, against 261.577 for the saved parent (**+41.926%**),

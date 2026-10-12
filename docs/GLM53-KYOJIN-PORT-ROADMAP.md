@@ -653,16 +653,19 @@ MMQ according to its tensor role; a single generic Q8 comparison would
 misattribute the result. These are source/catalog dispatch facts, not GPU
 time attribution.
 
-An opt-in first short-row slice now compiles locally as
-`LIE_GLM53_Q8_SHORT_ROWS`. It reuses the existing W8A8 activation tile,
-reads each original Q8_0 weight block once for two or three rows, and uses
-gfx1151's signed integer dot instruction with original block scales. The
-option is default OFF and replaces only the dense I8 short-row launch; the
-shape policy still sends some Q8_0 matrices to its F16 path, while rank-3
-head banks and routed IQ2/Q2 keep MMQ. This is source/link evidence only:
-there is no original-model MTP rate or output qualification for the new
-kernel, and no speedup is claimed. The remaining Q2_K/IQ2_XXS short-row
-reader adaptation stays open.
+An opt-in first short-row slice, `LIE_GLM53_Q8_SHORT_ROWS`, reuses the
+existing W8A8 activation tile, reads each original Q8_0 weight block once
+for two or three rows, and uses gfx1151 signed integer dot instructions with
+original block scales. It replaces only the dense I8 short-row launch; the
+F16 shapes, rank-3 head banks and routed IQ2/Q2 retain their paths. Its
+matched original-model MTP 16K comparison measured 6.414983 versus
+6.214799 decode tok/s (+3.221092%) with equal 128-token output lengths
+and 57 accepted drafts per request. The candidate drafted three more
+tokens and differed at four late generated IDs, so task quality and isolated
+kernel-time attribution remain open. The generic option stays OFF, while the
+explicit Kyojin candidate profile now selects it. The Q2_K/IQ2_XXS
+short-row reader adaptation remains open.
+[Mechanism and complete result](GLM53-Q8-SHORT-ROWS.md).
 
 The next screening order is plain autoregressive GLM first for optimizations
 that reach both AR and MTP. MTP uses the same original GGUF as its target:
@@ -671,17 +674,20 @@ same device and inode, opens the file once, and admits its embedded layer-45
 predictor. The 16K MTP output-head batch screen recorded actual drafts and
 acceptances, but its rate is an MTP-only result. The Q8 short-row kernel
 requires two or three input rows; AR presents one and does not dispatch it.
-Its matched MTP build pair is saved separately for later measurement, while
-AR-reachable Q8 work takes priority. An AR run of this exact short-row switch
-would exercise identical kernels in both arms and could not establish its
-benefit. [Build pair](../config/glm53-q8-short-rows-mtp-build-20261012.json).
+Its matched MTP build pair has now been measured, after the AR paired-head
+screen. An AR run of this exact short-row switch would exercise identical
+kernels in both arms and could not establish its benefit.
+[Build pair](../config/glm53-q8-short-rows-mtp-build-20261012.json).
 
-The next AR-reachable source slice instead adapts Kyojin's head-tiled DSA
-decode. The opt-in original-format pair-head kernel shares each selected F16
-latent row across adjacent heads in the 16-way split path, retaining LIE's
-existing per-head scratch and combine. A masked ON/OFF build pair is saved;
-the GPU effect and full-model rate are still unmeasured. Keep this distinct
-from the MTP head-batching result. [Design and build](GLM53-DSA-DECODE-PAIR-HEADS.md).
+The next AR-reachable source slice adapted Kyojin's head-tiled DSA decode.
+The opt-in original-format pair-head kernel shares each selected F16 latent
+row across adjacent heads in the 16-way split path, retaining LIE's per-head
+scratch and combine. The matched original-model AR 16K comparison now
+measures 12.962178 versus 12.824930 decode tok/s (+1.070161%) with all
+four 128-token outputs identical. Prefill moved +0.185025% outside the
+changed decode path. Keep this distinct from the MTP head-batching result;
+longer-context and combined-path evidence remains open.
+[Design and measured result](GLM53-DSA-DECODE-PAIR-HEADS.md).
 
 Milestones 1–3 are the prefill track. Milestone 1's matched performance screen
 is now complete but remains unqualified statistically; the next device

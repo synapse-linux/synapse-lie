@@ -1,0 +1,23 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "binary_bytes": 3303600,
+  "binary_path": "run/glm53-composed-dsa-q8-20261012/synapse-lie-bench",
+  "binary_sha256": "f504b663e6f7d83beec33c51e8cd6433047d88d297d9623f399a6fd23fb0a9ef",
+  "build_exit_code": 0,
+  "build_id": "glm53-gpu-greedy-decode-candidate-qwen-both-scopes-both-q8-decode-pipeline-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads",
+  "build_target": "synapse-lie-bench",
+  "cache_path": "run/glm53-composed-dsa-q8-20261012/CMakeCache.txt",
+  "cache_sha256": "d9525f688a12bc3547fcd527540cf2db3650e209226a4d02e6a4527fc408b843",
+  "combined_runtime_rate_unmeasured": true,
+  "gpu_model_run": false,
+  "masked_build_info_exit_code": 0,
+  "profile": "cmake/glm53/KyojinCandidate.cmake",
+  "profile_sha256": "624c8f28f9ba3aef7cfd014a375fa80054eacbe78c206ffb84221bd5cdb7c3a4",
+  "schema": "synapse-lie.glm53-composed-dsa-q8-masked-build.v1",
+  "selected_flags": {
+    "DSA_DECODE_PAIR_HEADS": "ON",
+    "DSA_DECODE_SPLIT": "ON",
+    "MTP_VERIFY_BATCH_HEAD": "ON",
+    "Q8_SHORT_ROWS": "ON"
+  }
+}

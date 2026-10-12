@@ -1,5 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM original-Q8 short-row MTP decode measured at 16K — 2026-10-12 UTC
+
+The original antirez GLM Q2 MTP comparison on `.157` changed only the dense
+Q8 short-row shared-weight option. Four C1 requests in ON/OFF/OFF/ON order
+used identical 16K physical IDs, chunk2048, TG128, cache off and the same
+embedded layer-45 predictor. Decode measured 6.414983 versus 6.214799
+tok/s (+3.221092%); prefill remained unchanged at 418.861432 versus
+418.924350. All requests emitted 128 tokens and accepted 57 drafts, while
+the candidate proposed three more drafts per request and changed four late
+output IDs. These differences remain diagnostic; task quality is open.
+Workload/review exited 0, 46/46 artifact hashes matched, and strong closure,
+five-FD release and two external scans passed. The named Kyojin candidate
+profile now selects this MTP-only option together with the measured AR-only
+paired-head DSA option. A low-priority, GPU-masked combined-profile build
+and build-info check pass; combined-path performance is unmeasured.
+[Build receipt](../config/glm53-composed-dsa-q8-build-20261012.json).
+[Result](../config/glm53-q8-short-rows-mtp-core16k-157-20261012-r1-results.json).
+
 ## GLM paired-head DSA AR decode measured at 16K — 2026-10-12 UTC
 
 The original antirez GLM Q2 `synapse-lie-bench` AR comparison on `.157`
