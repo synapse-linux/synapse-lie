@@ -1,5 +1,15 @@
 # C17 CUDA text-session state
 
+The original-GGUF Qwen4Exp runtime now accepts explicit execution mode through
+`runtime_begin_window` and the additive compute/decoder `bind_state_mode`
+entries. Binding stages and validates the mode with all48 layer descriptors,
+PLE and the sliced final head before publication. A one-row prefill stays
+PREFILL, with or without logits, and never enters decode capture. State-bank
+ownership, tickets, asynchronous accept/discard and retirement are unchanged;
+mode controls the numerical dispatch without adding a thread or synchronization.
+CPU/ASan binding checks and the `.158`2048+1/TG4 functional transition pass.
+This does not qualify original-reference output or performance.
+
 The additive [original physical State/five-slot owner](CUDA-QWEN-SLOTS.md)
 now provides the actual original single CONV/double REC/global PLE layout and
 complete shared startup. It remains separate from the legacy state/session

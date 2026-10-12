@@ -72,7 +72,7 @@ lie_status lie_cuda_qwen4exp_attention_plan(
     const lie_cuda_qwen4exp_attention_args *a,
     lie_cuda_qwen4exp_attention_sizes *out,lie_error *e) {
     if(!a||!out||a->abi_version!=LIE_CUDA_QWEN4EXP_ATTENTION_ABI||
-       a->struct_bytes!=sizeof(*a)||!a->rows||a->rows>65535u||
+       a->struct_bytes!=sizeof(*a) || a->mode>LIE_CUDA_QMM_PREFILL||!a->rows||a->rows>65535u||
        a->input_stride!=HIDDEN||!a->stream||
        !q8(&a->q,HIDDEN,Q_WIDTH)||!q8(&a->k,HIDDEN,KV_WIDTH)||
        !q8(&a->v,HIDDEN,KV_WIDTH)||!q8(&a->index_q,HIDDEN,IQ_WIDTH)||
@@ -256,11 +256,11 @@ lie_status lie_cuda_qwen4exp_attention_enqueue(
         a->index_q_projection,a->index_k_projection};
     for(unsigned j=0;j<5;++j) {
         s=a->upstream_status.data?
-            lie_cuda_qwen4exp_dense_mm_guarded_enqueue_with_partials(weights[j],
+            lie_cuda_qwen4exp_dense_mm_guarded_enqueue_with_partials_mode(weights[j],
                 a->rows,a->input_stride,a->x,projections[j],0,a->stream,
-                a->upstream_status,a->q8_partials,e):
-            lie_cuda_qwen4exp_dense_mm_enqueue_with_partials(weights[j],a->rows,
-                a->input_stride,a->x,projections[j],0,a->stream,a->q8_partials,e);
+                a->upstream_status,a->q8_partials,a->mode,e):
+            lie_cuda_qwen4exp_dense_mm_enqueue_with_partials_mode(weights[j],a->rows,
+                a->input_stride,a->x,projections[j],0,a->stream,a->q8_partials,a->mode,e);
         if(s!=LIE_OK)return s;
     }
     s=lie_cuda_qwen4exp_attention_pack_enqueue(a->rows,a->q_projection,a->k_projection,
@@ -313,7 +313,7 @@ lie_status lie_cuda_qwen4exp_attention_enqueue(
         if(s!=LIE_OK)return s;
     }
     s=lie_cuda_attn_gate_enqueue(&a->gate,e);if(s!=LIE_OK)return s;
-    return lie_cuda_qwen4exp_dense_mm_guarded_enqueue_with_partials(&a->output,
+    return lie_cuda_qwen4exp_dense_mm_guarded_enqueue_with_partials_mode(&a->output,
         a->rows,ATTN_WIDTH,a->gate.out,a->branch_output,0,a->stream,
-        a->gate.status,a->q8_partials,e);
+        a->gate.status,a->q8_partials,a->mode,e);
 }

@@ -109,8 +109,9 @@ int main(void) {
     assert(split_k==8u);
     args.partials=(lie_cuda_span){(void *)(uintptr_t)0x40000000u,partial_bytes};
     assert(lie_cuda_q8_0_mm_plan(&args,&sizes,&error)==LIE_OK);
-    assert(sizes.grid_m==2u&&sizes.grid_n==5u&&sizes.split_k==8u);
-    /* N128 geometry does not change the preceding N64 split/reduction chain. */
+    assert(sizes.grid_m==2u&&sizes.grid_n==10u&&sizes.split_k==8u);
+    /* Prefill has its own N128 geometry and one unsplit K chain. */
+    args.mode=LIE_CUDA_QMM_PREFILL;
     args.partials=(lie_cuda_span){0};
     args.n=128u;args.k=64u;args.input_stride=64u;
     assert(lie_cuda_q8_0_mm_plan(&args,&sizes,&error)==LIE_OK);
@@ -118,6 +119,18 @@ int main(void) {
     args.k=96u;args.input_stride=96u;
     assert(lie_cuda_q8_0_mm_plan(&args,&sizes,&error)==LIE_OK);
     assert(sizes.grid_n==2u); /* Q8 K32 tails retain their established path. */
+    /* Same one-row shape: request phase overrides row classification. */
+    args.m=1u;args.n=640u;args.k=2048u;args.input_stride=2048u;
+    args.partials=(lie_cuda_span){(void *)(uintptr_t)0x40000000u,16u*640u*4u};
+    assert(lie_cuda_q8_0_mm_plan(&args,&sizes,&error)==LIE_OK);
+    assert(sizes.rows_per_cta==128u&&sizes.grid_m==1u&&sizes.grid_n==5u&&
+        sizes.split_k==1u&&sizes.partials_bytes==0u);
+    args.mode=LIE_CUDA_QMM_DECODE;
+    assert(lie_cuda_q8_0_mm_plan(&args,&sizes,&error)==LIE_OK);
+    assert(sizes.rows_per_cta==16u&&sizes.split_k==16u&&sizes.partials_bytes==16u*640u*4u);
+    args.mode=2u;
+    assert(lie_cuda_q8_0_mm_plan(&args,&sizes,&error)==LIE_INVALID);
+    args.mode=LIE_CUDA_QMM_DECODE;
     args.abi_version = 2u;
     assert(lie_cuda_q8_0_mm_plan(&args, &sizes, &error) == LIE_INVALID);
     args.abi_version = LIE_CUDA_Q8_0_MM_ABI;

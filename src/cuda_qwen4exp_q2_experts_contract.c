@@ -30,7 +30,7 @@ static lie_status route_plan_layout(uint32_t grouped, uint32_t rows, uint32_t sl
         *sizes = (lie_cuda_expert_plan_sizes){0};
         return LIE_OK;
     }
-    if (rows < 2u || !plan || plan->abi_version != LIE_CUDA_EXPERT_ABI ||
+    if (!rows || !plan || plan->abi_version != LIE_CUDA_EXPERT_ABI ||
         plan->struct_bytes != sizeof(*plan) || plan->rows != rows ||
         plan->slots != slots ||
         plan->experts != experts + (shared_expert_id == experts ? 1u : 0u) ||

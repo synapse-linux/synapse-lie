@@ -123,14 +123,14 @@ lie_status lie_cuda_qwen4exp_ple_enqueue(const lie_cuda_qwen4exp_ple_args *a,
     lie_cuda_qwen4exp_ple_sizes z;
     lie_status s=lie_cuda_qwen4exp_ple_validate(a,&z,e);if(s!=LIE_OK)return s;
     s=lie_cuda_ple_embed(&a->ple,e);if(s!=LIE_OK)return s;
-    s=lie_cuda_qwen4exp_dense_mm_guarded_enqueue_with_partials(&a->key_weight,
+    s=lie_cuda_qwen4exp_dense_mm_guarded_enqueue_with_partials_mode(&a->key_weight,
         a->ple.rows,HIDDEN,
         a->ple.buffers[LIE_PLE_X],a->ple.buffers[LIE_PLE_KEYS],0,a->ple.stream,
-        a->ple.buffers[LIE_PLE_EMBED_STATUS],a->q8_partials,e);if(s!=LIE_OK)return s;
-    s=lie_cuda_qwen4exp_dense_mm_guarded_enqueue_with_partials(&a->value_weight,
+        a->ple.buffers[LIE_PLE_EMBED_STATUS],a->q8_partials,a->ple.mode,e);if(s!=LIE_OK)return s;
+    s=lie_cuda_qwen4exp_dense_mm_guarded_enqueue_with_partials_mode(&a->value_weight,
         a->ple.rows,HIDDEN,
         a->ple.buffers[LIE_PLE_X],a->ple.buffers[LIE_PLE_VALUES],0,a->ple.stream,
-        a->ple.buffers[LIE_PLE_EMBED_STATUS],a->q8_partials,e);if(s!=LIE_OK)return s;
+        a->ple.buffers[LIE_PLE_EMBED_STATUS],a->q8_partials,a->ple.mode,e);if(s!=LIE_OK)return s;
     s=lie_cuda_ple_gate(&a->ple,e);if(s!=LIE_OK)return s;
     s=lie_cuda_ple_conv(&a->ple,e);if(s!=LIE_OK)return s;
     return lie_cuda_ple_prefix(&a->ple,a->keep,a->tail_candidate,e);

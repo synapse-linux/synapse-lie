@@ -74,7 +74,9 @@ static int weight_value(uint32_t output, uint32_t col, uint32_t active_band) {
 
 static int run_case(uint32_t rows, uint32_t output_f32, uint16_t scale_bits,
                     uint32_t k, uint32_t stride, uint32_t partial_loan,
-                    uint32_t active_band, cudaStream_t stream) {
+                    uint32_t active_band, cudaStream_t stream,uint32_t phase_override) {
+    const uint32_t mode=phase_override<=LIE_CUDA_QMM_PREFILL?phase_override:
+        rows>128u?LIE_CUDA_QMM_PREFILL:LIE_CUDA_QMM_DECODE;
     allocation x = {0}, weights = {0}, output = {0}, partials = {0};
     uint16_t *host_x = NULL;
     uint8_t *host_weights = NULL;
@@ -116,7 +118,7 @@ static int run_case(uint32_t rows, uint32_t output_f32, uint16_t scale_bits,
     lie_cuda_q8_0_mm_args args = {
         .abi_version = LIE_CUDA_Q8_0_MM_ABI,
         .struct_bytes = sizeof(args),
-        .m = rows,
+        .m = rows,.mode=mode,
         .n = OUTPUTS,
         .k = k,
         .input_stride = stride,
@@ -151,6 +153,8 @@ static int run_case(uint32_t rows, uint32_t output_f32, uint16_t scale_bits,
                 rows, sizes.rows_per_cta, expected_rows_per_cta);
         goto done;
     }
+    if(mode==LIE_CUDA_QMM_PREFILL&&partials.data&&
+       !cuda_ok(cudaMemset(partials.data,0xa5,partials.bytes),"poison unused decode partials"))goto done;
     status = lie_cuda_q8_0_mm_enqueue(&args, &error);
     if (status != LIE_OK) {
         fprintf(stderr, "Q8_0 enqueue (M=%u): %s\n", rows, error.message);
@@ -160,6 +164,13 @@ static int run_case(uint32_t rows, uint32_t output_f32, uint16_t scale_bits,
     if (!cuda_ok(cudaMemcpy(host_output, output.data, output_bytes,
                             cudaMemcpyDeviceToHost), "D2H Q8_0")) goto done;
 
+    if(mode==LIE_CUDA_QMM_PREFILL&&partials.data) {
+        unsigned char *unused=malloc(partials.bytes);
+        if(!unused)goto done;
+        int untouched=cuda_ok(cudaMemcpy(unused,partials.data,partials.bytes,cudaMemcpyDeviceToHost),"unused partials");
+        for(size_t i=0;i<partials.bytes&&untouched;++i)untouched=unused[i]==0xa5;
+        free(unused);if(!untouched) {fputs("Prefill modified decode partial storage\n",stderr);goto done;}
+    }
     for (uint32_t row = 0; row < rows; ++row)
         for (uint32_t output_row = 0; output_row < OUTPUTS; ++output_row) {
             float expected = 0.0f;
@@ -173,10 +184,10 @@ static int run_case(uint32_t rows, uint32_t output_f32, uint16_t scale_bits,
                         const uint32_t col=g*32u+v;
                         const float q=(float)weight_value(output_row,col,active_band);
                         const float x=(float)input_value(row,col);
-                        if(rows>128u)part=fmaf(x,bf16_value(bf16_from_float(q*scale)),part);
+                        if(mode==LIE_CUDA_QMM_PREFILL)part=fmaf(x,bf16_value(bf16_from_float(q*scale)),part);
                         else dot+=x*q; /* Exact integer dot in this fixture. */
                     }
-                    if(rows<=128u)part=fmaf(dot,scale,part);
+                    if(mode==LIE_CUDA_QMM_DECODE)part=fmaf(dot,scale,part);
                 }
                 expected+=part;
             }
@@ -228,34 +239,39 @@ int main(void) {
     for (size_t i = 0; i < sizeof(rows) / sizeof(rows[0]) && ok; ++i) {
         const uint32_t output_f32 = (uint32_t)(i & 1u);
         ok = run_case(rows[i], output_f32, 0x3c00u,
-            256u, 256u, 0u, ALL_K_BANDS, stream);
+            256u, 256u, 0u, ALL_K_BANDS, stream,UINT32_MAX);
     }
     if (ok) ok = run_case(129u, 1u, 0x3555u,
-        256u, 256u, 0u, ALL_K_BANDS, stream);
+        256u, 256u, 0u, ALL_K_BANDS, stream,UINT32_MAX);
     for(uint32_t f32=0;f32<2u&&ok;++f32) {
-        ok=run_case(17u,f32,0u,256u,256u,0u,FULL_SIGNED_Q8,stream);
-        if(ok)ok=run_case(17u,f32,0u,256u,257u,1u,FULL_SIGNED_Q8,stream);
-        if(ok)ok=run_case(129u,f32,0u,256u,256u,0u,FULL_SIGNED_Q8,stream);
-        if(ok)ok=run_case(257u,f32,0u,256u,257u,0u,FULL_SIGNED_Q8,stream);
+        ok=run_case(17u,f32,0u,256u,256u,0u,FULL_SIGNED_Q8,stream,UINT32_MAX);
+        if(ok)ok=run_case(17u,f32,0u,256u,257u,1u,FULL_SIGNED_Q8,stream,UINT32_MAX);
+        if(ok)ok=run_case(129u,f32,0u,256u,256u,0u,FULL_SIGNED_Q8,stream,UINT32_MAX);
+        if(ok)ok=run_case(257u,f32,0u,256u,257u,0u,FULL_SIGNED_Q8,stream,UINT32_MAX);
     }
     /* Isolate every K16 operand inside a K64 tile. Omitting any operand
      * cannot be hidden by cancellation with another quarter of the tile. */
     for (uint32_t band = 0u; band < ALL_K_BANDS && ok; ++band) {
         /* Two and four local K slices, asynchronous and odd-stride fallback. */
         for (uint32_t k = 128u; k <= 256u && ok; k *= 2u) {
-            ok = run_case(1u, 1u, 0x3c00u, k, k, 0u, band, stream);
+            ok = run_case(1u, 1u, 0x3c00u, k, k, 0u, band, stream,UINT32_MAX);
             if (ok) ok = run_case(17u, 1u, 0x3c00u,
-                k, k + 1u, 0u, band, stream);
+                k, k + 1u, 0u, band, stream,UINT32_MAX);
         }
         /* Caller-owned F32 partials select cross-CTA split-K on the same input. */
         if (ok) ok = run_case(1u, 1u, 0x3c00u,
-            1024u, 1024u, 1u, band, stream);
+            1024u, 1024u, 1u, band, stream,UINT32_MAX);
         if (ok) ok = run_case(17u, 0u, 0x3c00u,
-            256u, 257u, 1u, band, stream);
+            256u, 257u, 1u, band, stream,UINT32_MAX);
     }
     /* The last K32 block must be zero padded inside the synchronous K64 tile. */
     if (ok) ok = run_case(129u, 1u, 0x3c00u,
-        96u, 97u, 0u, ALL_K_BANDS, stream);
+        96u, 97u, 0u, ALL_K_BANDS, stream,UINT32_MAX);
+    for(uint32_t phase=0;phase<2u&&ok;++phase) {
+        const uint32_t rows[]={1u,17u,129u};
+        for(uint32_t i=0;i<3u&&ok;++i)
+            ok=run_case(rows[i],1u,0u,256u,257u,1u,FULL_SIGNED_Q8,stream,phase);
+    }
     const int sync_ok = cuda_ok(cudaStreamSynchronize(stream), "final synchronize");
     const int destroy_ok = cuda_ok(cudaStreamDestroy(stream), "destroy stream");
     if(ok&&sync_ok&&destroy_ok)

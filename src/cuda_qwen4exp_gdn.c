@@ -222,24 +222,24 @@ lie_status lie_cuda_qwen4exp_gdn_enqueue(const lie_cuda_qwen4exp_gdn_args *a,
     const lie_cuda_span gate=slice(a->projected,qkv_bytes,gate_bytes);
     const lie_cuda_span beta=slice(a->projected,qkv_bytes+gate_bytes,beta_bytes);
     const lie_cuda_span alpha=slice(a->projected,qkv_bytes+gate_bytes+beta_bytes,beta_bytes);
-    s=lie_cuda_qwen4exp_dense_mm_enqueue_with_partials(&a->qkv,a->rows,
-        a->input_stride,a->x,qkv,0,a->stream,a->q8_partials,e);
+    s=lie_cuda_qwen4exp_dense_mm_enqueue_with_partials_mode(&a->qkv,a->rows,
+        a->input_stride,a->x,qkv,0,a->stream,a->q8_partials,a->gdn.mode,e);
     if(s!=LIE_OK)return s;
-    s=lie_cuda_qwen4exp_dense_mm_enqueue_with_partials(&a->gate,a->rows,
-        a->input_stride,a->x,gate,0,a->stream,a->q8_partials,e);
+    s=lie_cuda_qwen4exp_dense_mm_enqueue_with_partials_mode(&a->gate,a->rows,
+        a->input_stride,a->x,gate,0,a->stream,a->q8_partials,a->gdn.mode,e);
     if(s!=LIE_OK)return s;
-    s=lie_cuda_qwen4exp_dense_mm_enqueue_with_partials(&a->beta,a->rows,
-        a->input_stride,a->x,beta,0,a->stream,a->q8_partials,e);
+    s=lie_cuda_qwen4exp_dense_mm_enqueue_with_partials_mode(&a->beta,a->rows,
+        a->input_stride,a->x,beta,0,a->stream,a->q8_partials,a->gdn.mode,e);
     if(s!=LIE_OK)return s;
-    s=lie_cuda_qwen4exp_dense_mm_enqueue_with_partials(&a->alpha,a->rows,
-        a->input_stride,a->x,alpha,0,a->stream,a->q8_partials,e);
+    s=lie_cuda_qwen4exp_dense_mm_enqueue_with_partials_mode(&a->alpha,a->rows,
+        a->input_stride,a->x,alpha,0,a->stream,a->q8_partials,a->gdn.mode,e);
     if(s!=LIE_OK)return s;
     s=lie_cuda_qwen4exp_gdn_pack_enqueue(a->rows,a->projected,a->packed_projection,a->stream,e);
     if(s!=LIE_OK)return s;
     lie_cuda_gdn_args g=core_args(a);
     s=lie_cuda_gdn_guard_enqueue(&g,a->status,e);if(s!=LIE_OK)return s;
-    s=lie_cuda_qwen4exp_dense_mm_enqueue_with_partials(&a->output,a->rows,VALUE,
-        a->value_output,a->branch_output,0,a->stream,a->q8_partials,e);
+    s=lie_cuda_qwen4exp_dense_mm_enqueue_with_partials_mode(&a->output,a->rows,VALUE,
+        a->value_output,a->branch_output,0,a->stream,a->q8_partials,a->gdn.mode,e);
     if(s!=LIE_OK)return s;
     const uint64_t last_row_offset=(uint64_t)(a->rows-1u)*HIDDEN*2u;
     lie_cuda_span last_output=slice(a->branch_output,last_row_offset,HIDDEN*2u);

@@ -40,17 +40,20 @@ lie_status lie_cuda_qwen4exp_hc_readout_enqueue(
     const lie_cuda_qwen4exp_hc_readout_args *a,lie_error *e) {
     (void)a;(void)e;++readout_calls;return LIE_OK;
 }
-lie_status lie_cuda_qwen4exp_dense_mm_validate(
+lie_status lie_cuda_qwen4exp_dense_mm_validate_with_partials_mode(
     const lie_cuda_qwen4exp_tensor_view *w,uint32_t rows,uint32_t stride,
-    lie_cuda_span x,lie_cuda_span y,uint32_t output_f32,void *stream,lie_error *e) {
+    lie_cuda_span x,lie_cuda_span y,uint32_t output_f32,void *stream,
+    lie_cuda_span partials,uint32_t mode,lie_error *e) {
+    assert(!partials.data&&!partials.bytes);assert(mode<=LIE_CUDA_QMM_PREFILL);
     (void)e;if(!w||rows!=1||stride!=2560||!x.data||!y.data||output_f32||!stream||
        w->type!=LIE_GGUF_Q8_0||w->dimensions[1]!=8)return LIE_INVALID;
     return LIE_OK;
 }
-lie_status lie_cuda_qwen4exp_dense_mm_enqueue(
+lie_status lie_cuda_qwen4exp_dense_mm_enqueue_with_partials_mode(
     const lie_cuda_qwen4exp_tensor_view *w,uint32_t rows,uint32_t stride,
-    lie_cuda_span x,lie_cuda_span y,uint32_t output_f32,void *stream,lie_error *e) {
-    lie_status s=lie_cuda_qwen4exp_dense_mm_validate(w,rows,stride,x,y,output_f32,stream,e);
+    lie_cuda_span x,lie_cuda_span y,uint32_t output_f32,void *stream,
+    lie_cuda_span partials,uint32_t mode,lie_error *e) {
+    lie_status s=lie_cuda_qwen4exp_dense_mm_validate_with_partials_mode(w,rows,stride,x,y,output_f32,stream,partials,mode,e);
     if(s==LIE_OK)++projection_calls;
     return s;
 }

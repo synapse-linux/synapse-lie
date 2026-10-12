@@ -113,11 +113,11 @@ static int slice(lie_cuda_span source,uint64_t offset,uint64_t bytes,
     *out=(lie_cuda_span){(void *)(base+(uintptr_t)offset),bytes};return 1;
 }
 
-lie_status lie_cuda_qwen4exp_decoder_bind_state(
+lie_status lie_cuda_qwen4exp_decoder_bind_state_mode(
     const lie_qwen4exp_gguf *model,lie_cuda_qwen_state *state,
     lie_cuda_qwen_state_ticket ticket,lie_cuda_qwen4exp_decoder_layer *layers,
-    uint32_t layer_count,lie_cuda_qwen4exp_ple_args *ple,lie_error *e) {
-    if(!model||!state||!layers||!ple||layer_count!=LIE_QWEN4EXP_Q2_LAYERS||
+    uint32_t layer_count,lie_cuda_qwen4exp_ple_args *ple,uint32_t mode,lie_error *e) {
+    if(!model||!state||!layers||!ple||mode>LIE_CUDA_QMM_PREFILL||layer_count!=LIE_QWEN4EXP_Q2_LAYERS||
        ticket.owner!=state||!ticket.generation||
        ple->abi_version!=LIE_CUDA_QWEN4EXP_PLE_ABI||
        ple->struct_bytes!=sizeof(*ple))
@@ -189,7 +189,8 @@ lie_status lie_cuda_qwen4exp_decoder_bind_state(
             lie_cuda_qwen4exp_recurrent_layer_args *r=&staged[i].recurrent;
             r->attention_readout.rows=status.rows;r->recurrent.rows=status.rows;
             r->recurrent.gdn.rows=status.rows;
-            r->recurrent.gdn.mode=status.rows==1u?LIE_GDN_DECODE:LIE_GDN_PREFILL;
+            r->recurrent.gdn.mode=mode;
+            r->attention_readout.mode=mode;r->ffn.readout.mode=mode;r->ffn.moe.mode=mode;
             r->attention_writeback.rows=status.rows;r->ffn.readout.rows=status.rows;
             r->ffn.moe.rows=status.rows;r->ffn.grouped_writeback.rows=status.rows;
             lie_cuda_gdn_args *g=&r->recurrent.gdn;
@@ -216,6 +217,8 @@ lie_status lie_cuda_qwen4exp_decoder_bind_state(
             staged[i].attention=*op;
             lie_cuda_qwen4exp_attention_layer_args *q=&staged[i].attention;
             q->attention_readout.rows=status.rows;q->attention.rows=status.rows;
+            q->attention_readout.mode=mode;q->attention.mode=mode;
+            q->ffn.readout.mode=mode;q->ffn.moe.mode=mode;
             q->attention_writeback.rows=status.rows;q->ffn.readout.rows=status.rows;
             q->ffn.moe.rows=status.rows;q->ffn.grouped_writeback.rows=status.rows;
             lie_cuda_qwen4exp_attention_args *a=&q->attention;
@@ -273,6 +276,7 @@ lie_status lie_cuda_qwen4exp_decoder_bind_state(
        !span_has(view.ple[0].tail[1u-status.current],ple_tail_bytes)) {
         s=fail(e,LIE_INVALID,"Qwen4Exp PLE state banks or active rows are incompatible");goto done;
     }
+    staged_ple.ple.mode=mode;
     staged_ple.keep=status.rows;
     staged_ple.ple.rows=status.rows;
     staged_ple.ple.buffers[LIE_PLE_TAIL]=view.ple[0].tail[status.current];
@@ -288,11 +292,11 @@ done:
     free(staged);return s;
 }
 
-lie_status lie_cuda_qwen4exp_compute_bind_state(
+lie_status lie_cuda_qwen4exp_compute_bind_state_mode(
     lie_cuda_qwen4exp_compute_args *compute,lie_cuda_qwen_state *state,
     lie_cuda_qwen_state_ticket ticket,lie_cuda_qwen4exp_decoder_layer *layers,
-    uint32_t layer_count,lie_cuda_qwen4exp_ple_args *ple,lie_error *e) {
-    if(!compute||compute->abi_version!=LIE_CUDA_QWEN4EXP_COMPUTE_ABI||
+    uint32_t layer_count,lie_cuda_qwen4exp_ple_args *ple,uint32_t mode,lie_error *e) {
+    if(!compute||mode>LIE_CUDA_QMM_PREFILL||compute->abi_version!=LIE_CUDA_QWEN4EXP_COMPUTE_ABI||
        compute->struct_bytes!=sizeof(*compute)||!compute->model||!compute->weights||
        !state||!layers||!ple||layer_count!=LIE_QWEN4EXP_Q2_LAYERS)
         return fail(e,LIE_INVALID,"Invalid Qwen4Exp forward state binding arguments");
@@ -389,8 +393,8 @@ lie_status lie_cuda_qwen4exp_compute_bind_state(
 
     /* All remaining assignments are infallible. The decoder binder itself
      * stages every layer and PLE descriptor and commits only after validation. */
-    s=lie_cuda_qwen4exp_decoder_bind_state(compute->model,state,ticket,layers,
-        layer_count,ple,e);if(s!=LIE_OK)return s;
+    s=lie_cuda_qwen4exp_decoder_bind_state_mode(compute->model,state,ticket,layers,
+        layer_count,ple,mode,e);if(s!=LIE_OK)return s;
     /* The ordered final head runs after the last decoder FFN; reuse its
      * scratch loans, whose workspace lifetime extends through head execution. */
     head->mixer.normed=last_ffn->normed;
@@ -400,10 +404,10 @@ lie_status lie_cuda_qwen4exp_compute_bind_state(
     embedding->rows=status.rows;embedding->vocabulary=profile->vocabulary;
     embedding->hidden=profile->hidden;embedding->copies=profile->hc_streams;
     embedding->stream=view.stream;embedding->ids=view.ids;
-    decoder->model=compute->model;decoder->rows=status.rows;
+    decoder->model=compute->model;decoder->rows=status.rows;decoder->mode=mode;
     decoder->layer_count=layer_count;decoder->layers=layers;decoder->ple=ple;
     head->model=compute->model;head->weights=compute->weights;
-    head->mixer.rows=selected;head->mixer.stream=view.stream;
+    head->mixer.rows=selected;head->mixer.stream=view.stream;head->mixer.mode=mode;
     head->mixer.epsilon=epsilon;
     *compute=staged;return LIE_OK;
 }
@@ -484,4 +488,25 @@ lie_status lie_cuda_qwen4exp_compute_poll(lie_cuda_qwen_state *state,
     if(current.phase!=LIE_QWEN_STATE_IDLE)
         return fail(e,LIE_BACKEND_FAILED,"Qwen4Exp asynchronous state commit did not retire");
     *done=1;*committed=1;return LIE_OK;
+}
+
+lie_status lie_cuda_qwen4exp_decoder_bind_state(
+    const lie_qwen4exp_gguf *model,lie_cuda_qwen_state *state,
+    lie_cuda_qwen_state_ticket ticket,lie_cuda_qwen4exp_decoder_layer *layers,
+    uint32_t layer_count,lie_cuda_qwen4exp_ple_args *ple,lie_error *e) {
+    if(!state)return fail(e,LIE_INVALID,"Missing Qwen4Exp state owner");
+    lie_cuda_qwen_state_status status;
+    lie_status s=lie_cuda_qwen_state_snapshot(state,&status,e);if(s!=LIE_OK)return s;
+    return lie_cuda_qwen4exp_decoder_bind_state_mode(model,state,ticket,layers,
+        layer_count,ple,status.rows==1u?LIE_CUDA_QMM_DECODE:LIE_CUDA_QMM_PREFILL,e);
+}
+lie_status lie_cuda_qwen4exp_compute_bind_state(
+    lie_cuda_qwen4exp_compute_args *compute,lie_cuda_qwen_state *state,
+    lie_cuda_qwen_state_ticket ticket,lie_cuda_qwen4exp_decoder_layer *layers,
+    uint32_t layer_count,lie_cuda_qwen4exp_ple_args *ple,lie_error *e) {
+    if(!state)return fail(e,LIE_INVALID,"Missing Qwen4Exp state owner");
+    lie_cuda_qwen_state_status status;
+    lie_status s=lie_cuda_qwen_state_snapshot(state,&status,e);if(s!=LIE_OK)return s;
+    return lie_cuda_qwen4exp_compute_bind_state_mode(compute,state,ticket,layers,
+        layer_count,ple,status.rows==1u?LIE_CUDA_QMM_DECODE:LIE_CUDA_QMM_PREFILL,e);
 }

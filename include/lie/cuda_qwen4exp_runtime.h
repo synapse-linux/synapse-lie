@@ -34,7 +34,7 @@ typedef enum {
 typedef struct {
     lie_cuda_qwen4exp_runtime_phase phase;
     lie_cuda_qwen_state_status state;
-    uint32_t committed,vocabulary,output_f32,reserved;
+    uint32_t committed,vocabulary,output_f32,mode;
     uint64_t generation,workspace_bytes,ple_scratch_bytes;
     lie_status last_error;
 } lie_cuda_qwen4exp_runtime_status;
@@ -69,6 +69,12 @@ lie_status lie_cuda_qwen4exp_runtime_begin(lie_cuda_qwen4exp_runtime *,
  * This mode stays outside the decode capture cache, including one-row chunks. */
 lie_status lie_cuda_qwen4exp_runtime_begin_no_logits(lie_cuda_qwen4exp_runtime *,
     const int32_t *physical_token_ids,uint32_t rows,lie_error *);
+/* Explicit phase for every window: LIE_CUDA_QMM_DECODE/PREFILL. logits is
+ * zero only for intermediate prefill. Every prefill, including a single row
+ * with logits, bypasses the decode capture cache. Preferred by model clients. */
+lie_status lie_cuda_qwen4exp_runtime_begin_window(lie_cuda_qwen4exp_runtime *,
+    const int32_t *physical_token_ids,uint32_t rows,uint32_t mode,
+    uint32_t logits,lie_error *);
 lie_status lie_cuda_qwen4exp_runtime_advance(lie_cuda_qwen4exp_runtime *,
     uint32_t *ready,lie_error *);
 /* Copies only the committed final-logit row to caller host memory. `bytes`

@@ -2034,13 +2034,17 @@ GPU cases and retained Q8/native comparisons. Original-model2K/8K outputs
 preserve the preceding checkpoint. Full original-reference/performance gates
 remain open; earlier compilation-only statements below describe prior states.
 
-The direct Q8_0 CUDA matmul is ABI 4. Its appended optional `partials` loan
+The direct Q8_0 CUDA matmul is ABI 5. Its explicit `mode` selects
+`LIE_CUDA_QMM_DECODE` (0) or `LIE_CUDA_QMM_PREFILL` (1); other values reject.
+The optional `partials` loan, introduced in ABI4,
 provides F32 `[split_k, M, N]` storage for the shape-selected cross-CTA split-K
 path (up to 32 K slices); the operator reduces slices in ascending order into
 the requested F32 or BF16 output. A null span retains the standalone two/four
 warp-local split-K policy. Partial storage is caller-owned, aligned to four
 bytes, disjoint from inputs/output/status, and live through completion on the
-borrowed stream. `lie_cuda_q8_0_mm_partial_bytes` reports its required capacity
+borrowed stream. The loan is optional decode scratch: prefill uses one unsplit
+K chain and neither requires nor writes it. The helper remains a conservative
+decode envelope. `lie_cuda_q8_0_mm_partial_bytes` reports its required capacity
 without inspecting a device or allocating memory.
 
 Qwen4Exp dense descriptors now carry a `q8_partials` loan through HC readout,
@@ -2048,9 +2052,9 @@ QSA, GDN, MoE/router and PLE. The decoder workspace planner reserves one
 maximum-sized span with a whole-forward lifetime and binds it to those
 operators, including the final HC mixer. The scratch is reused because every
 projection is ordered on the same stream. The nested descriptor layout changes
-are versioned by their public ABI constants: Q8 matmul 4; HC readout 5;
-attention 2; GDN 3; MoE 3; router 2; PLE 2; FFN 3; recurrent layer 4;
-attention layer 3; head 2; and compute 4. Rebuild all consumers of these
+are versioned by their public ABI constants: Q8 matmul 5; HC readout 6;
+attention 3; GDN 3; MoE 4; router 3; PLE 2; FFN 4; recurrent layer 5;
+attention layer 4; head 3; decoder 2; and compute 5. Rebuild all consumers of these
 headers together. This contract describes the submitted implementation; CUDA
 compilation and device qualification are separate evidence gates.
 
@@ -2158,16 +2162,15 @@ implementation without changing original resident matrix encoding. BF16 KV
 storage is a separate state contract. The unbound MTP block's Q4_K/MXFP4
 sources are outside the current AR profile.
 
-Q8 numerical adaptation retains ABI4/struct layout, shape/resource planning,
-guard semantics and stream/buffer lifetime. Short-row kernels now use exact
+The preceding Q8 numerical adaptation retained ABI4/struct layout, shape/resource
+planning, guard semantics and stream/buffer lifetime. Decode kernels use exact
 signed-integer MMA operands followed by original F16 scales in K32 group order
 (zero affine bias); prefill rounds original `q*d` to one BF16 operand and keeps
 one FP32 accumulation chain. Cross-CTA/cluster/local reductions retain their
-ordered slice addition. The existing API still classifies math by row count;
-explicit caller prefill/decode mode, including short prefill pieces, remains
-unimplemented. K64 staging and optional prefill split-K retain their preceding
-policy; the single-operand FP32 chain is per slice, whereas the original affine
-prefill has one unsplit K chain. Component correctness does not qualify original-model quality
+ordered slice addition. ABI5 supersedes row-count classification with explicit
+mode. Every prefill uses an unsplit FP32 chain; only decode retains split-K.
+K64 raw decode staging remains different from the source's K32 stages.
+Component correctness does not qualify original-model quality
 or speed. PP and TG performance acceptance must remain separate, and a benefit
 limited to one path must not be discarded because the other path is unchanged.
 
@@ -2181,11 +2184,25 @@ weight with F32 FMA, rounds to a single BF16 operand and accumulates FP32 over
 all K. This is transient arithmetic, not a changed resident weight encoding.
 Fused SwiGLU still rounds gate/up and SiLU to BF16 before its BF16 result.
 The unaligned fused-decode fallback uses one warp per output and ordered K32
-groups. Caller request-mode propagation remains necessary for short prefill
-pieces currently classified as direct decode. These numerical gates do not
+groups. Explicit caller mode now selects grouped prefill for short pieces,
+including one row; the expert contract accepts matching one-row grouped plans.
+These numerical gates do not
 qualify model quality or phase throughput. A PP-only/TG-only gain selects only
 the corresponding optimized path and retains the other qualified baseline;
 inconclusive performance remains unqualified.
+
+`lie_cuda_qwen4exp_runtime_begin_window(runtime, ids, rows, mode, logits, error)`
+is the preferred additive client entry. `logits=0` is allowed only for prefill.
+The runtime threads mode through the new explicit compute/decoder state binders
+and phase-aware dense bridge entries, then through every leaf descriptor and
+the final sliced head. Compositions reject mismatched phases. State binders
+validate and stage before publishing changes. Every prefill bypasses decode
+capture even with one row and logits; decode alone admits that cache. Runtime
+status reuses its reserved word as `mode` without changing status layout or
+runtime-options ABI1. Legacy runtime/state convenience entries infer decode
+for one row; legacy dense conveniences retain their M128 boundary. They do not
+replace explicit phase for model clients. There is no thread-local/global
+execution phase, allocation, additional host worker or stream synchronization.
 
 The wider-prefill implementation keeps those ABI versions and operand/arena
 layouts. For M>128/N>=128/K64-aligned dense shapes, the host plan now reports

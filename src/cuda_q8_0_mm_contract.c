@@ -51,7 +51,7 @@ lie_status lie_cuda_q8_0_mm_plan(const lie_cuda_q8_0_mm_args *a,
        a->struct_bytes!=sizeof(*a) || !a->m || !a->n || !a->k ||
        a->m>262140u || a->n>INT_MAX || a->k>INT_MAX ||
        a->input_stride<a->k || a->input_stride>INT_MAX || a->k%32 ||
-       a->output_f32>1)
+       a->output_f32>1 || a->mode>LIE_CUDA_QMM_PREFILL)
         return invalid(e,"Invalid Q8_0 matmul ABI, dimensions, stride or format");
     const uint64_t blocks=a->k/32u;
     if(blocks>UINT64_MAX/34u)return invalid(e,"Q8_0 row extent overflows");
@@ -73,19 +73,22 @@ lie_status lie_cuda_q8_0_mm_plan(const lie_cuda_q8_0_mm_args *a,
     if(has_partials) {
         if(!a->partials.data||!a->partials.bytes)
             return invalid(e,"Q8_0 partial scratch must provide both pointer and capacity");
-        lie_status ps=lie_cuda_q8_0_mm_partial_bytes(a->m,a->n,a->k,
-            &partials_bytes,&split_k,e);
-        if(ps!=LIE_OK)return ps;
-    } else if(tensorcore&&a->m<=128u&&a->k%64u==0u) {
+        if(a->mode==LIE_CUDA_QMM_DECODE) {
+            lie_status ps=lie_cuda_q8_0_mm_partial_bytes(a->m,a->n,a->k,
+                &partials_bytes,&split_k,e);
+            if(ps!=LIE_OK)return ps;
+        }
+    } else if(a->mode==LIE_CUDA_QMM_DECODE&&tensorcore&&a->m<=128u&&a->k%64u==0u) {
         const uint32_t tiles=(a->n+63u)/64u,blocks=a->k/64u;
         const uint64_t row_tiles=((uint64_t)a->m+15u)/16u;
         while(split_k<4u&&row_tiles*(uint64_t)tiles*split_k<160u&&
               blocks%(split_k*2u)==0u&&blocks/(split_k*2u)>=1u)
             split_k*=2u;
     }
-    const uint32_t rows_per_cta=tensorcore?(a->m>128u?128u:16u):
+    const int wide_prefill=a->mode==LIE_CUDA_QMM_PREFILL&&a->n>=128u&&a->k%64u==0u;
+    const uint32_t rows_per_cta=tensorcore?(wide_prefill||a->m>128u?128u:16u):
         (a->m>=16u?16u:4u);
-    const uint32_t columns_per_cta=lie_spark_prefill_eligible(a->m,a->n,a->k)?128u:
+    const uint32_t columns_per_cta=wide_prefill?128u:
         tensorcore?(has_partials?64u:64u/split_k):4u;
     *out=(lie_cuda_q8_0_mm_sizes){
         .input_bytes=input_bytes,.weight_bytes=weight_bytes,.output_bytes=output_bytes,

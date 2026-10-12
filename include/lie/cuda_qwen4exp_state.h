@@ -43,6 +43,18 @@ lie_status lie_cuda_qwen4exp_compute_bind_state(
     lie_cuda_qwen_state_ticket,lie_cuda_qwen4exp_decoder_layer *,
     uint32_t layer_count,lie_cuda_qwen4exp_ple_args *,lie_error *);
 
+/* Explicit request-phase binders. They preserve the phase through row
+ * slicing, including one-row prefill and final-head views. Invalid phases
+ * fail before descriptor mutation. Legacy binders retain their row convention. */
+lie_status lie_cuda_qwen4exp_decoder_bind_state_mode(
+    const lie_qwen4exp_gguf *,lie_cuda_qwen_state *,lie_cuda_qwen_state_ticket,
+    lie_cuda_qwen4exp_decoder_layer *,uint32_t layer_count,
+    lie_cuda_qwen4exp_ple_args *,uint32_t mode,lie_error *);
+lie_status lie_cuda_qwen4exp_compute_bind_state_mode(
+    lie_cuda_qwen4exp_compute_args *,lie_cuda_qwen_state *,
+    lie_cuda_qwen_state_ticket,lie_cuda_qwen4exp_decoder_layer *,
+    uint32_t layer_count,lie_cuda_qwen4exp_ple_args *,uint32_t mode,lie_error *);
+
 /* Bind and enqueue one active forward window, then seal its completion status
  * on the state queue. If binding or enqueue fails, seal an empty cancelled
  * completion so already submitted work remains fenced. In either case, the

@@ -16,13 +16,13 @@ static lie_status enqueue(const lie_cuda_qwen4exp_hc_readout_args *a,
         st = lie_cuda_qwen4exp_hc_readout_normed_kernel(a, e);
         if (st != LIE_OK) return st;
     }
-    st = lie_cuda_qwen4exp_dense_mm_enqueue_with_partials(&a->down, a->rows, 10240u,
-        a->normed, a->down_logits, 1u, a->stream,a->q8_partials,e);
+    st = lie_cuda_qwen4exp_dense_mm_enqueue_with_partials_mode(&a->down, a->rows, 10240u,
+        a->normed, a->down_logits, 1u, a->stream,a->q8_partials,a->mode,e);
     if (st != LIE_OK) return st;
     if(a->has_inject) {
-        st = lie_cuda_qwen4exp_dense_mm_enqueue_with_partials(&a->inject_weight,
+        st = lie_cuda_qwen4exp_dense_mm_enqueue_with_partials_mode(&a->inject_weight,
             a->rows,10240u,a->normed,a->inject_logits,1u,a->stream,
-            a->q8_partials,e);
+            a->q8_partials,a->mode,e);
         if (st != LIE_OK) return st;
     }
     st = lie_cuda_qwen4exp_hc_readout_act_kernel(a, e);
@@ -31,8 +31,8 @@ static lie_status enqueue(const lie_cuda_qwen4exp_hc_readout_args *a,
         return a->up.type==LIE_GGUF_F16?
             lie_cuda_qwen4exp_hc_f16_upmix_kernel(a,e):
             lie_cuda_qwen4exp_hc_q8_upmix_kernel(a,e);
-    st = lie_cuda_qwen4exp_dense_mm_enqueue_with_partials(&a->up,a->rows,320u,
-        a->activations,a->up_output,0u,a->stream,a->q8_partials,e);
+    st = lie_cuda_qwen4exp_dense_mm_enqueue_with_partials_mode(&a->up,a->rows,320u,
+        a->activations,a->up_output,0u,a->stream,a->q8_partials,a->mode,e);
     if (st != LIE_OK) return st;
     (void)sizes;
     return lie_cuda_qwen4exp_hc_readout_mix_kernel(a, e);

@@ -4,6 +4,45 @@
 
 ## DGX Spark Antirez Qwen3.8 path — October 12, 2026
 
+Explicit execution phase now crosses the C17 runtime, all48 layers, PLE,
+HC/router/shared projections, expert dispatch and final head. The model client
+uses `runtime_begin_window(..., mode, logits, ...)`; it marks every prompt
+chunk PREFILL and every generated-token window DECODE. A final one-row head
+inherits its window's phase. Single-row prefill bypasses the decode graph cache
+even when logits are requested. Phase mismatches and invalid modes are rejected
+before submission; staged state binding remains transactional. Legacy convenience
+entries retain their documented shape conventions, while the actual model path
+uses the explicit entries. No global phase or extra worker thread is introduced.
+
+Q8 ABI5 selects math and policy by that phase: prefill rounds one BF16 weight
+operand and accumulates along unsplit K, including short chunks; decode retains
+integer K32 group dots/scales and its local/cross-CTA/cluster split-K policy.
+Prefill ignores an optional decode partial loan without writing it. Native
+F16/F32/BF16 arithmetic and policies are unchanged. MoE prefill groups routes
+even for one token; decode retains direct IDs. The existing ten/four hardware
+checklists retain their scope and numbering.
+
+Nine focused CTests pass normally and with ASan/UBSan;19 strict C17 translation
+units pass syntax checks. The one-row expert contract regression also passes
+normally and under ASan/UBSan. CUDA qualification rebuilds all44 affected linked
+units (10 CUDA/34 C) and three fixture units, preserving119 parent artifacts
+and unchanged archive members. Q8 independent-phase checks, all192 prefill-shape
+comparisons and104 cluster/buffered comparisons with six replays pass. R1's
+functional2048+1/TG4 probe preserves an exit3: the older expert contract rejected
+one-row grouped prefill. The corrected C contract accepts that supported plan;
+only it and the client link repeat in R2, reusing all verified CUDA artifacts.
+R2 exits0 and completes both prompt windows and all four outputs. Its
+[collection review](../evidence/qwen38-antirez-dgxspark/qwen38-explicit-phase-build-numeric-20261012-r2/collection-review.json)
+verifies14 collected hashes/339 source hashes and119 unchanged link inputs.
+The client SHA256 is
+`034ef055a9eff99c853254dc8e8ed8a8b0171a8827b5979b46991b8ac0c9e326`.
+Release01:56:52 UTC and fresh two-scan closure find owned groups absent,
+compute empty, model metadata unchanged and original lease free. The first
+R2 SSH timeout occurred before staging; its log and authoritative absence
+witness are retained. No future grant remains. This is functional transition
+evidence, without reference-token/quality or performance acceptance. Separate
+PP/TG acceptance and source decode staging/work assignment/precision remain open.
+
 The IQ2_XXS/Q2_K numerical algorithms are now adapted and pass separate
 prefill/decode GPU oracles. Direct decode uses exact signed IQ2 magnitudes in
 K32 dots, or unsigned Q2 integers in K16 dots, followed by original native-F16
@@ -44,7 +83,7 @@ selects its new decode path and keeps the qualified prefill baseline. Unchanged
 or regressed performance in one phase does not reject the other phase's gain.
 An inconclusive measurement remains pending rather than proving no gain.
 Numerical component correctness is separate from either performance decision.
-Explicit request-mode propagation, source expert work assignment/stores,
+Source expert work assignment/stores,
 decode down/HC precision boundaries and original-model qualification remain
 open; the existing ten/four hardware-mechanism checklists are unchanged.
 
@@ -74,18 +113,15 @@ verifies 14 collected hashes and 131 source hashes. Release 01:03:09 UTC and fre
 two-scan closure find owned groups absent, compute empty, model metadata
 unchanged and the original lease free. No future grant remains.
 
-The Q8 public layout/ABI4 and resource loans remain unchanged. This interface
-still chooses the two math specializations through its existing row-shape
-classification (`M<=128`/`M>128`); unlike the original affine API, it has no
-explicit execution-mode operand yet. Propagating the caller's prefill/decode
-mode, including short prefill windows, remains integration work. Current model
+The preceding Q8 arithmetic checkpoint retained ABI4 and selected the two
+specializations by row shape (`M<=128`/`M>128`). The subsequent ABI5 change above
+supersedes that classification with explicit caller mode, including short
+prefill windows, and removes Q8 prefill split-K. Current model
 tokens/quality and phase-specific performance have not been qualified for this
 new arithmetic. The latest measured checkpoint remains `aa738517` below.
-The retained K64 stage/split policy is also not full source correspondence:
-the reference decode stages K32 groups and its prefill has no split-K, while
-this interface can retain multiple prefill slices. The new single-operand K
-chain is currently per slice. Those policy differences remain to be adapted
-with the caller-mode contract, rather than counted as completed parity.
+The retained K64 decode staging/split policy is not full source correspondence:
+the reference decode stages K32 groups. Q8 prefill now has one unsplit K chain;
+native F16/F32/BF16 source arithmetic and shape/split policies remain unchanged.
 Prefill and decode acceptance are independent: retain a proven PP-only or
 TG-only improvement in its own dispatcher, and evaluate regressions only for
 the affected path. Do not reject both paths or average PP/TG into one decision.
@@ -168,10 +204,10 @@ do not justify leaving the following implementation differences unresolved.
 
 | Path | Spark reference implementation | Current original-GGUF implementation / remaining difference |
 | --- | --- | --- |
-| Quantized decode GEMM | Integer-valued quantized dot followed by ordered group scale/bias FMAs (`qmm_decode.cu`, `experts.cu`). | Q8 K32 integer-dot/F16 scale and IQ2 K32/Q2 K16 integer-dot/group scale/bias adaptations pass separate component oracles. Explicit execution-mode propagation and source decode staging/work assignment remain open. |
-| Quantized prefill GEMM | Round dequantized weight to one BF16 operand, one FP32 MMA chain over K (`qmm_prefill.cu`). | Q8 single-BF16 operand adaptation passes all12 shape variants; retained dense prefill split-K still differs from the source's unsplit chain. Grouped IQ2/Q2 single-BF16 operands now pass independent prefill oracles with one unsplit K chain. |
+| Quantized decode GEMM | Integer-valued quantized dot followed by ordered group scale/bias FMAs (`qmm_decode.cu`, `experts.cu`). | Q8 K32 integer-dot/F16 scale and IQ2 K32/Q2 K16 integer-dot/group scale/bias adaptations pass separate component oracles. Explicit phase is propagated; source decode staging/work assignment remain open. |
+| Quantized prefill GEMM | Round dequantized weight to one BF16 operand, one FP32 MMA chain over K (`qmm_prefill.cu`). | Explicit Q8 prefill uses one unsplit K chain at any M and passes all12 shape variants. Grouped IQ2/Q2 single-BF16 operands pass independent prefill oracles with one unsplit K chain. |
 | Expert decode scheduling/stores | Warp units cover 32 output columns, direct register epilogues and vectorized non-allocating weight loads. | Four-warp CTAs cover 64 columns per route; fused gate/up stages final accumulators through shared memory. Raw IQ2 block reuse/read-only codebook are active; source work assignment and store strategy remain different. |
-| Routing | Build the shared expert route plan for decode and prefill. | Grouped route planning runs for rows>1; one-row decode follows direct expert IDs. |
+| Routing | Build the shared expert route plan for decode and prefill. | Explicit prefill groups routes, including one token; decode follows direct expert IDs. Grouped decode remains a source scheduling difference. |
 | Down/weighted-combine precision | Decode down retains F32 contributions until HC weighted combination; prefill uses BF16. | Down emits BF16 for both modes before grouped weighted combination. This is an actual rounding-boundary difference, separate from stored Q2 weight type. |
 | Shared numerical mechanisms | GDN/QSA/PLE, graph capture, split-K and HC reductions/fusions. | Imported kernels and adapted paths execute in traces; preserved current tokens establish checkpoint preservation, not complete original-reference numerical parity. |
 | Request/controller integration | Serial request/prefix retention, full sampling and optional startup policies. | C17 asynchronous PLE/compute/state and decode graphs execute; this headless client uses physical IDs/greedy argmax. Full request/cache/sampler and HTTP binding remain separate integration work. |

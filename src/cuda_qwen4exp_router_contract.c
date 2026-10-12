@@ -48,7 +48,7 @@ lie_status lie_cuda_qwen4exp_router_plan(
     const lie_cuda_qwen4exp_router_args *a,
     lie_cuda_qwen4exp_router_sizes *out, lie_error *e) {
     if (!a || !out || a->abi_version != LIE_CUDA_QWEN4EXP_ROUTER_ABI ||
-        a->struct_bytes != sizeof(*a) || !a->rows || a->rows > 65535u ||
+        a->struct_bytes != sizeof(*a) || a->mode>LIE_CUDA_QMM_PREFILL || !a->rows || a->rows > 65535u ||
         a->hidden != 2560u || !a->stream)
         return invalid(e, "Invalid Qwen4Exp router ABI or model geometry");
     uint64_t router_bytes, shared_bytes; unsigned router_align, shared_align;

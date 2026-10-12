@@ -158,6 +158,8 @@ lie_status lie_cuda_qwen4exp_compute_validate(const lie_cuda_qwen4exp_compute_ar
     if(!ple_words_bytes||!span_has(a->ple_words_host,ple_words_bytes,2u))
         return invalid(e,"Qwen4Exp forward requires gathered PLE rows in a sufficiently sized host span");
     s=lie_cuda_qwen4exp_head_validate(&head,&z.head,e);if(s!=LIE_OK)return s;
+    if(head.mixer.mode!=decoder.mode)
+        return invalid(e,"Qwen4Exp final head phase differs from its decoder window");
     const lie_qwen4exp_layer *profile=lie_qwen4exp_gguf_layer(a->model,0);
     if(!profile||!decoder.layers||!decoder.ple)
         return invalid(e,"Qwen4Exp forward has no first layer or PLE descriptor");

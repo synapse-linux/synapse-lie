@@ -118,7 +118,7 @@ __device__ __forceinline__ void queue_q8_tile(
     asm volatile("cp.async.commit_group;" ::: "memory");
 }
 
-template<int ROWS_PER_CTA,bool OUTPUT_F32,bool GUARDED>
+template<int ROWS_PER_CTA,bool OUTPUT_F32,bool GUARDED,bool DECODE>
 __global__ void q8_0_mm(const __nv_bfloat16 *__restrict__ x,
                         const uint8_t *__restrict__ weights,
                         void *__restrict__ output,
@@ -144,7 +144,7 @@ __global__ void q8_0_mm(const __nv_bfloat16 *__restrict__ x,
                 const uint32_t mr=m0+t;
                 if(mr<m) {
                     const float xv=__bfloat162float(x[(uint64_t)mr*x_stride+col]);
-                    if(m>128u)accum[t]=__fmaf_rn(xv,
+                    if constexpr(!DECODE)accum[t]=__fmaf_rn(xv,
                         __bfloat162float(__float2bfloat16_rn((float)q*scale)),accum[t]);
                     else {
                         float dot=xv*(float)q;
@@ -156,7 +156,7 @@ __global__ void q8_0_mm(const __nv_bfloat16 *__restrict__ x,
             }
         }
     }
-    if(m>128u)
+    if constexpr(!DECODE)
         #pragma unroll
         for(uint32_t t=0;t<ROWS_PER_CTA;++t)
             for(int offset=16;offset;offset>>=1)
@@ -174,10 +174,10 @@ __global__ void q8_0_mm(const __nv_bfloat16 *__restrict__ x,
     }
 }
 
-/* Original Q8 bytes are prefetched in raw K64 tiles. BM16 decode uses integer
- * group dots and scale epilogues; BM128 prefill uses a single rounded BF16
- * weight. Both retain register reuse, swizzle, L2 bands and ordered split-K. */
-template<int BM,bool OUTPUT_F32,bool GUARDED,bool PIPELINED,bool REGISTER=true,bool CLUSTER=false>
+/* Original Q8 bytes are prefetched in raw K64 tiles. Explicit DECODE uses
+ * integer group dots/scales; PREFILL uses one rounded BF16 operand independent
+ * of BM. Only decode splits K; both retain register reuse, swizzle and L2. */
+template<int BM,bool OUTPUT_F32,bool GUARDED,bool PIPELINED,bool REGISTER=true,bool CLUSTER=false,bool DECODE=true>
 __global__ void q8_0_mm_tensorcore(const __nv_bfloat16 *__restrict__ x,
                                    const uint8_t *__restrict__ weights,
                                    void *__restrict__ output,
@@ -275,7 +275,7 @@ __global__ void q8_0_mm_tensorcore(const __nv_bfloat16 *__restrict__ x,
                             (size_t)(warp*16+nr)*68u+(kc/32)*34u;
                     else return weights+(uint64_t)row*row_bytes+(uint64_t)(col/32u)*34u;
                 };
-                consume_q8_tile<BM==16>(acc,x_tile,block);
+                consume_q8_tile<DECODE>(acc,x_tile,block);
         } else {
             for(int kb=0;kb<TC_BK;kb+=16) {
                 for(int t=0;t<tiles_per_warp;++t) {
@@ -499,7 +499,7 @@ static lie_status launch_split_tensorcore(const lie_cuda_q8_0_mm_args *a,
 }
 
 static uint32_t split_k_for(const lie_cuda_q8_0_mm_args *a) {
-    if(a->n<TC_BN||a->m>128u||a->k%TC_BK)return 1u;
+    if(a->mode==LIE_CUDA_QMM_PREFILL||a->n<TC_BN||a->m>128u||a->k%TC_BK)return 1u;
     const uint32_t tiles=(a->n+TC_BN-1u)/TC_BN,blocks=a->k/TC_BK;
     const uint32_t row_tiles=(a->m+15u)/16u;
     uint32_t split=1u;
@@ -509,14 +509,14 @@ static uint32_t split_k_for(const lie_cuda_q8_0_mm_args *a) {
     return split;
 }
 
-template<int BM,bool OUTPUT_F32,bool GUARDED,bool PIPELINED>
+template<int BM,bool OUTPUT_F32,bool GUARDED,bool PIPELINED,bool DECODE>
 static lie_status launch_tensorcore(const lie_cuda_q8_0_mm_args *a,
                                     lie_cuda_span guard,const dim3 &grid,
                                     lie_error *e,uint32_t split_k=1u,bool allow_cluster=true) {
     const size_t shared=(size_t)(PIPELINED?TC_STAGES:1)*BM*TC_BK*sizeof(__nv_bfloat16)+
         (PIPELINED?(size_t)TC_STAGES*TC_BN*68u:0u);
     if constexpr(BM==16)if(allow_cluster&&split_k>1u&&split_k<=8u) {
-        auto kernel=q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,true,true>;
+        auto kernel=q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,true,true,DECODE>;
         const size_t cluster_shared=shared<(size_t)BM*TC_BN*sizeof(float)?
             (size_t)BM*TC_BN*sizeof(float):shared;
         cudaLaunchConfig_t config;cudaLaunchAttribute attribute;bool eligible=false;
@@ -533,12 +533,12 @@ static lie_status launch_tensorcore(const lie_cuda_q8_0_mm_args *a,
         static thread_local bool configured=false;
         if(!configured) {
             const cudaError_t code=cudaFuncSetAttribute(
-                q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED>,
+                q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,true,false,DECODE>,
                 cudaFuncAttributeMaxDynamicSharedMemorySize,(int)shared);
             if(code!=cudaSuccess) {
                 if constexpr(PIPELINED) {
                     (void)cudaGetLastError();
-                    return launch_tensorcore<BM,OUTPUT_F32,GUARDED,false>(
+                    return launch_tensorcore<BM,OUTPUT_F32,GUARDED,false,DECODE>(
                         a,guard,grid,e,split_k,allow_cluster);
                 }
                 return cuda_result(code,e);
@@ -546,7 +546,7 @@ static lie_status launch_tensorcore(const lie_cuda_q8_0_mm_args *a,
             configured=true;
         }
     }
-    q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED><<<grid,TC_THREADS,shared,
+    q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,true,false,DECODE><<<grid,TC_THREADS,shared,
         static_cast<cudaStream_t>(a->stream)>>>(
         static_cast<const __nv_bfloat16*>(a->x.data),
         static_cast<const uint8_t*>(a->weights.data),a->output.data,
@@ -597,14 +597,14 @@ static lie_status launch_wide_prefill(const lie_cuda_q8_0_mm_args *a,lie_cuda_sp
     return cuda_result(code,e);
 }
 
-template<bool OUTPUT_F32,bool GUARDED>
+template<bool OUTPUT_F32,bool GUARDED,bool DECODE>
 static lie_status enqueue(const lie_cuda_q8_0_mm_args *a,lie_cuda_span guard,lie_error *e,
     bool allow_cluster=true,bool allow_prefill=true) {
     lie_cuda_q8_0_mm_sizes sizes;
     lie_status status=GUARDED?lie_cuda_q8_0_mm_guard_validate(a,guard,&sizes,e):
         lie_cuda_q8_0_mm_validate(a,&sizes,e);
     if(status!=LIE_OK)return status;
-    if(lie_spark_prefill_eligible(a->m,a->n,a->k)) {
+    if constexpr(!DECODE)if(a->n>=128u&&a->k%64u==0u) {
         if(allow_prefill)return launch_wide_prefill<OUTPUT_F32,GUARDED>(a,guard,sizes,e);
         sizes.grid_n=(a->n+63u)/64u;
     }
@@ -616,13 +616,13 @@ static lie_status enqueue(const lie_cuda_q8_0_mm_args *a,lie_cuda_span guard,lie
                 ((uintptr_t)a->weights.data%4u)==0u&&a->k%TC_BK==0u;
             const dim3 split_grid(sizes.grid_n,sizes.grid_m,sizes.split_k);
             if(sizes.rows_per_cta==128u)
-                return aligned?launch_tensorcore<TC_BM,OUTPUT_F32,GUARDED,true>(
+                return aligned?launch_tensorcore<TC_BM,OUTPUT_F32,GUARDED,true,DECODE>(
                     a,guard,split_grid,e,sizes.split_k,allow_cluster):
-                    launch_tensorcore<TC_BM,OUTPUT_F32,GUARDED,false>(
+                    launch_tensorcore<TC_BM,OUTPUT_F32,GUARDED,false,DECODE>(
                     a,guard,split_grid,e,sizes.split_k,allow_cluster);
-            return aligned?launch_tensorcore<16,OUTPUT_F32,GUARDED,true>(
+            return aligned?launch_tensorcore<16,OUTPUT_F32,GUARDED,true,DECODE>(
                 a,guard,split_grid,e,sizes.split_k,allow_cluster):
-                launch_tensorcore<16,OUTPUT_F32,GUARDED,false>(
+                launch_tensorcore<16,OUTPUT_F32,GUARDED,false,DECODE>(
                 a,guard,split_grid,e,sizes.split_k,allow_cluster);
         }
         const uint32_t split_k=split_k_for(a);
@@ -640,20 +640,20 @@ static lie_status enqueue(const lie_cuda_q8_0_mm_args *a,lie_cuda_span guard,lie
             ((uintptr_t)a->x.data%16u)==0u&&
             ((uintptr_t)a->weights.data%4u)==0u&&a->k%TC_BK==0u;
         if(sizes.rows_per_cta==128u)
-            status=aligned?launch_tensorcore<TC_BM,OUTPUT_F32,GUARDED,true>(a,guard,grid,e):
-                launch_tensorcore<TC_BM,OUTPUT_F32,GUARDED,false>(a,guard,grid,e);
+            status=aligned?launch_tensorcore<TC_BM,OUTPUT_F32,GUARDED,true,DECODE>(a,guard,grid,e):
+                launch_tensorcore<TC_BM,OUTPUT_F32,GUARDED,false,DECODE>(a,guard,grid,e);
         else
-            status=aligned?launch_tensorcore<16,OUTPUT_F32,GUARDED,true>(a,guard,grid,e):
-                launch_tensorcore<16,OUTPUT_F32,GUARDED,false>(a,guard,grid,e);
+            status=aligned?launch_tensorcore<16,OUTPUT_F32,GUARDED,true,DECODE>(a,guard,grid,e):
+                launch_tensorcore<16,OUTPUT_F32,GUARDED,false,DECODE>(a,guard,grid,e);
         return status;
     } else if(sizes.rows_per_cta==16u)
-        q8_0_mm<16,OUTPUT_F32,GUARDED><<<grid,128,0,static_cast<cudaStream_t>(a->stream)>>>(
+        q8_0_mm<16,OUTPUT_F32,GUARDED,DECODE><<<grid,128,0,static_cast<cudaStream_t>(a->stream)>>>(
             static_cast<const __nv_bfloat16*>(a->x.data),
             static_cast<const uint8_t*>(a->weights.data),a->output.data,
             a->m,a->n,a->k,a->input_stride,
             GUARDED?static_cast<const unsigned*>(guard.data):nullptr);
     else
-        q8_0_mm<4,OUTPUT_F32,GUARDED><<<grid,128,0,static_cast<cudaStream_t>(a->stream)>>>(
+        q8_0_mm<4,OUTPUT_F32,GUARDED,DECODE><<<grid,128,0,static_cast<cudaStream_t>(a->stream)>>>(
             static_cast<const __nv_bfloat16*>(a->x.data),
             static_cast<const uint8_t*>(a->weights.data),a->output.data,
             a->m,a->n,a->k,a->input_stride,
@@ -661,24 +661,32 @@ static lie_status enqueue(const lie_cuda_q8_0_mm_args *a,lie_cuda_span guard,lie
     return cuda_result(cudaGetLastError(),e);
 }
 
+template<bool OUTPUT_F32,bool GUARDED>
+static lie_status enqueue_mode(const lie_cuda_q8_0_mm_args *a,lie_cuda_span guard,
+    lie_error *e,bool allow_cluster=true,bool allow_prefill=true) {
+    if(a->mode==LIE_CUDA_QMM_PREFILL)
+        return enqueue<OUTPUT_F32,GUARDED,false>(a,guard,e,allow_cluster,allow_prefill);
+    return enqueue<OUTPUT_F32,GUARDED,true>(a,guard,e,allow_cluster,allow_prefill);
+}
+
 extern "C" lie_status lie_cuda_q8_0_mm_enqueue(const lie_cuda_q8_0_mm_args *a,lie_error *e) {
     if(!a)return LIE_INVALID;
-    return a->output_f32?enqueue<true,false>(a,{0},e):enqueue<false,false>(a,{0},e);
+    return a->output_f32?enqueue_mode<true,false>(a,{0},e):enqueue_mode<false,false>(a,{0},e);
 }
 extern "C" lie_status lie_cuda_q8_0_mm_guarded_enqueue(const lie_cuda_q8_0_mm_args *a,
     lie_cuda_span guard,lie_error *e) {
     if(!a)return LIE_INVALID;
-    return a->output_f32?enqueue<true,true>(a,guard,e):enqueue<false,true>(a,guard,e);
+    return a->output_f32?enqueue_mode<true,true>(a,guard,e):enqueue_mode<false,true>(a,guard,e);
 }
 
 #ifdef LIE_CUDA_NUMERIC_TESTS
 extern "C" lie_status lie_test_q8_0_mm_legacy_prefill_enqueue(
     const lie_cuda_q8_0_mm_args *a,lie_cuda_span guard,lie_error *e) {
     if(!a)return LIE_INVALID;
-    if(guard.data)return a->output_f32?enqueue<true,true>(a,guard,e,true,false):
-        enqueue<false,true>(a,guard,e,true,false);
-    return a->output_f32?enqueue<true,false>(a,guard,e,true,false):
-        enqueue<false,false>(a,guard,e,true,false);
+    if(guard.data)return a->output_f32?enqueue_mode<true,true>(a,guard,e,true,false):
+        enqueue_mode<false,true>(a,guard,e,true,false);
+    return a->output_f32?enqueue_mode<true,false>(a,guard,e,true,false):
+        enqueue_mode<false,false>(a,guard,e,true,false);
 }
 extern "C" lie_status lie_test_q8_0_mm_prefill_tile_enqueue(
     const lie_cuda_q8_0_mm_args *a,lie_cuda_span guard,unsigned tile,lie_error *e) {
@@ -695,7 +703,7 @@ extern "C" lie_status lie_test_q8_0_mm_prefill_tile_enqueue(
 extern "C" lie_status lie_test_q8_0_mm_buffered_enqueue(
     const lie_cuda_q8_0_mm_args *a,lie_cuda_span guard,lie_error *e) {
     if(!a)return LIE_INVALID;
-    if(guard.data)return a->output_f32?enqueue<true,true>(a,guard,e,false):enqueue<false,true>(a,guard,e,false);
-    return a->output_f32?enqueue<true,false>(a,guard,e,false):enqueue<false,false>(a,guard,e,false);
+    if(guard.data)return a->output_f32?enqueue_mode<true,true>(a,guard,e,false):enqueue_mode<false,true>(a,guard,e,false);
+    return a->output_f32?enqueue_mode<true,false>(a,guard,e,false):enqueue_mode<false,false>(a,guard,e,false);
 }
 #endif

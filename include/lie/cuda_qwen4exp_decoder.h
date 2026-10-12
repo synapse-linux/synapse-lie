@@ -8,7 +8,7 @@
 extern "C" {
 #endif
 
-#define LIE_CUDA_QWEN4EXP_DECODER_ABI 1u
+#define LIE_CUDA_QWEN4EXP_DECODER_ABI 2u
 typedef struct {
     uint32_t abi_version,struct_bytes,kind;
     union {
@@ -17,7 +17,7 @@ typedef struct {
     } operation;
 } lie_cuda_qwen4exp_decoder_layer;
 typedef struct {
-    uint32_t abi_version,struct_bytes,rows,layer_count;
+    uint32_t abi_version,struct_bytes,rows,layer_count,mode;
     const lie_qwen4exp_gguf *model;
     const lie_cuda_qwen4exp_decoder_layer *layers;
     /* Required for this Qwen4Exp profile. The prefix may enqueue before the

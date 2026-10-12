@@ -1,5 +1,48 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark explicit phase qualification — October 12, 2026
+
+R1 compiles all44 affected units (10 CUDA/34 C) and three C fixtures. Q8,
+192 prefill-shape and104 cluster comparisons pass. The functional run exits3
+because the older expert route-plan contract still rejects a one-row prefill;
+its underlying planner and kernel accept it. All20 collected hashes/1025 source
+hashes and119 unchanged parent artifacts verify. Release01:51:36.470467 UTC and
+fresh two-scan closure find owned groups absent, compute empty, model metadata
+unchanged and original lease free. Dedicated `.158` authorization conditionally
+admits corrected `qwen38-explicit-phase-build-numeric-20261012-r2`, plan SHA256
+`79aa44573655ebe74dd097997ba90392ba03e72a3fbcdf5c3e05f49b3befd2f9`.
+Only the C expert-contract unit recompiles and the full client relinks. All
+numerical CUDA and the already passed fixtures are reused without rerunning.
+The same2048+1/TG4 functional case repeats; bounds, fresh preflight, original
+nonblocking lease, thermal/owned-tree/collection/closure protocol and exclusions
+below remain unchanged. No performance acceptance or future grant.
+
+R2 exits0: the corrected contract recompiles and the full client completes
+2048+1 prefill and four greedy outputs. All14 collected hashes/339 source hashes
+and119 unchanged original link artifacts verify; no CUDA/fixture rerun occurs.
+The initial R2 SSH connection timeout is preserved; authoritative RUN/source/
+build absence precedes its retry. Release01:56:52.499155 UTC and fresh two-scan
+closure find owned groups absent, compute empty, model metadata unchanged and
+original lease free. Functional phase transition passes; original-reference
+quality and independent PP/TG performance remain unqualified. No future grant.
+
+The preceding IQ2/Q2 R2 window is collected and strongly closed, with original
+lease free at01:23:17.493094 UTC. Dedicated `.158` owner authorization conditionally
+admits `qwen38-explicit-phase-build-numeric-20261012-r1`, frozen plan SHA256
+`a0f3c529aa967a2e090301e5be227d252a5411911e9fa4a5b3843adbfde9f0d8`.
+All44 linked C/CUDA units affected by explicit execution-mode descriptors and
+three C GPU fixtures rebuild; unaffected link inputs and archive members retain
+their qualified bytes. Build is bounded to900 seconds and each numerical fixture
+to300 seconds. Only after numerical success, one original-model functional run
+uses2049 physical IDs, chunks2048+1, four greedy outputs, context262144, BF16 KV,
+no warmup and one repetition, with90,000MiB device/host accounting bounds and
+a600-second outer limit. This exercises one-row prefill separately from decode;
+it provides no performance or quality acceptance. Fresh host/boot/GPU/empty
+compute/model-stat checks and original exclusive nonblocking lease66306:35395086
+precede staging. Firmware-margin thermal and owned-tree ancestry/pidfd
+observation, collection/hash and two-scan closure apply. No `.157`, payload hash,
+conversion, installation, tuning, service, foreign termination or future grant.
+
 ## Dedicated Spark expert oracle-boundary correction — October 12, 2026
 
 R1 compiles/relinks successfully and passes all 16 raw IQ2/Q2 phase-oracle cases,

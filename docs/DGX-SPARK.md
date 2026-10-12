@@ -1,5 +1,15 @@
 # DGX Spark engine port
 
+The original-GGUF client now carries explicit PREFILL/DECODE mode from its
+C17 runtime through48 layers, PLE, dense/expert dispatch and final head.
+Q8 prefill uses an unsplit K chain at any row count; decode retains split-K
+and eligible clusters. A final one-token prefill chunk remains prefill and
+bypasses decode capture. Numerical GPU checks and an original-model2048+1/TG4
+functional run pass; original-reference quality and phase-specific performance
+remain separate gates. A confirmed gain in either phase selects only that
+phase's optimized path, keeping the other qualified baseline. See the current
+[implementation and qualification record](PROGRESS.md#dgx-spark-antirez-qwen38-path--october-12-2026).
+
 The reference branch `feature/dgx-spark` starts from `develop` and incorporates
 qualified checkpoint `07427b1`. Its owned C17/CUDA text engine executes all 48
 original layers through the shared session/generation/physical-token benchmark

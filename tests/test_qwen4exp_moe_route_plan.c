@@ -18,7 +18,7 @@ int main(void) {
     lie_cuda_qwen4exp_moe_args args = {
         .abi_version = LIE_CUDA_QWEN4EXP_MOE_ABI,
         .struct_bytes = sizeof(args),
-        .rows = 2,
+        .rows = 2,.mode=LIE_CUDA_QMM_PREFILL,
         .input_stride = 2560,
         .swiglu_limit = 7.0f,
         .stream = &args,
@@ -65,6 +65,9 @@ int main(void) {
     args.rows = 1u;
     args.shared_gate.type=LIE_GGUF_Q8_0;
     assert(lie_cuda_qwen4exp_moe_plan(&args, &sizes, &error) == LIE_OK);
+    assert(sizes.route_plan.pairs == 11u); /* One-row prefill still groups. */
+    args.mode=LIE_CUDA_QMM_DECODE;
+    assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_OK);
     assert(sizes.route_plan.pairs == 0u);
     assert(sizes.route_plan.members_bytes == 0u);
     return 0;

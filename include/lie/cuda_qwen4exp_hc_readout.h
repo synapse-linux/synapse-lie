@@ -6,9 +6,9 @@
 extern "C" {
 #endif
 
-#define LIE_CUDA_QWEN4EXP_HC_READOUT_ABI 5u
+#define LIE_CUDA_QWEN4EXP_HC_READOUT_ABI 6u
 typedef struct {
-    uint32_t abi_version, struct_bytes, rows, has_inject;
+    uint32_t abi_version, struct_bytes, rows, has_inject,mode;
     float epsilon;
     void *stream;
     lie_cuda_qwen4exp_tensor_view norm, down, up, inject_weight;

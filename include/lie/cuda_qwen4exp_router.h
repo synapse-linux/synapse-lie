@@ -6,12 +6,12 @@
 extern "C" {
 #endif
 
-#define LIE_CUDA_QWEN4EXP_ROUTER_ABI 2u
+#define LIE_CUDA_QWEN4EXP_ROUTER_ABI 3u
 #define LIE_CUDA_QWEN4EXP_ROUTER_EXPERTS 512u
 #define LIE_CUDA_QWEN4EXP_ROUTER_TOP_K 10u
 #define LIE_CUDA_QWEN4EXP_ROUTER_SLOTS 11u
 typedef struct {
-    uint32_t abi_version, struct_bytes, rows, hidden;
+    uint32_t abi_version, struct_bytes, rows, hidden,mode;
     void *stream;
     lie_cuda_qwen4exp_tensor_view router, shared_router;
     lie_cuda_span x, router_logits, shared_logit, logits, expert_ids, weights;

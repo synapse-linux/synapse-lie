@@ -105,7 +105,7 @@ static void init_readout(lie_cuda_qwen4exp_hc_readout_args *a,uint32_t rows,
     uint32_t has_inject,float epsilon,void *stream,lie_cuda_span h,lie_cuda_span pss) {
     *a=(lie_cuda_qwen4exp_hc_readout_args){
         .abi_version=LIE_CUDA_QWEN4EXP_HC_READOUT_ABI,.struct_bytes=sizeof(*a),
-        .rows=rows,.has_inject=has_inject,.epsilon=epsilon,.stream=stream,.h=h,.pss=pss};
+        .rows=rows,.mode=rows==1u?LIE_CUDA_QMM_DECODE:LIE_CUDA_QMM_PREFILL,.has_inject=has_inject,.epsilon=epsilon,.stream=stream,.h=h,.pss=pss};
 }
 static void init_ffn(lie_cuda_qwen4exp_ffn_args *a,uint32_t rows,float epsilon,
     void *stream,lie_cuda_span h,lie_cuda_span pss,lie_cuda_span moe_status) {
@@ -114,6 +114,7 @@ static void init_ffn(lie_cuda_qwen4exp_ffn_args *a,uint32_t rows,float epsilon,
     init_readout(&a->readout,rows,1u,epsilon,stream,h,pss);
     a->moe.abi_version=LIE_CUDA_QWEN4EXP_MOE_ABI;
     a->moe.struct_bytes=sizeof(a->moe);a->moe.rows=rows;
+    a->moe.mode=rows==1u?LIE_CUDA_QMM_DECODE:LIE_CUDA_QMM_PREFILL;
     a->moe.input_stride=HIDDEN;
     /* TensorFold's routed and shared branches apply unbounded SiLU(gate)*up. */
     a->moe.swiglu_limit=0.f;a->moe.stream=stream;a->moe.status=moe_status;
@@ -136,7 +137,7 @@ static void init_recurrent(lie_cuda_qwen4exp_recurrent_layer_args *a,
         .struct_bytes=sizeof(a->recurrent),.rows=rows,.input_stride=HIDDEN,
         .stream=stream,.status=gdn_status,
         .gdn={.abi_version=LIE_CUDA_GDN_ABI,.struct_bytes=sizeof(lie_cuda_gdn_args),
-            .mode=LIE_GDN_DECODE,.rows=rows,.nk=16u,.nv=48u,.epsilon=epsilon,
+            .mode=rows==1u?LIE_GDN_DECODE:LIE_GDN_PREFILL,.rows=rows,.nk=16u,.nv=48u,.epsilon=epsilon,
             .launch=*launch,.stream=stream}};
     a->attention_writeback=(lie_cuda_qwen4exp_hc_branch_args){
         .abi_version=LIE_CUDA_QWEN4EXP_HC_BRANCH_ABI,
@@ -154,7 +155,7 @@ static void init_attention(lie_cuda_qwen4exp_attention_layer_args *a,
     init_readout(&a->attention_readout,rows,1u,epsilon,stream,h,pss);
     a->attention=(lie_cuda_qwen4exp_attention_args){
         .abi_version=LIE_CUDA_QWEN4EXP_ATTENTION_ABI,
-        .struct_bytes=sizeof(a->attention),.rows=rows,.input_stride=HIDDEN,
+        .struct_bytes=sizeof(a->attention),.rows=rows,.input_stride=HIDDEN,.mode=rows==1u?LIE_CUDA_QMM_DECODE:LIE_CUDA_QMM_PREFILL,
         .tile_rows=tile_rows,.stream=stream,.tile_control=tile_control,
         .prep={.abi_version=LIE_CUDA_ATTN_PREP_ABI,
             .struct_bytes=sizeof(a->attention.prep),.rows=rows,.capacity=rows,
@@ -249,7 +250,7 @@ lie_status lie_cuda_qwen4exp_graph_init(const lie_qwen4exp_gguf *model,
         .abi_version=LIE_CUDA_PLE_ABI,.struct_bytes=sizeof(ple->ple),
         .rows=o->rows,.dims=c->hidden,.streams=c->hc_streams,
         .heads=c->ple_heads,.head_dim=c->ple_dimension,.taps=c->ple_kernel,
-        .dilation=3u,.mode=0u,.table_bits=16u,.epsilon=epsilon,
+        .dilation=3u,.mode=o->rows==1u?LIE_CUDA_QMM_DECODE:LIE_CUDA_QMM_PREFILL,.table_bits=16u,.epsilon=epsilon,
         .embedding_scale=1.f,.stream=o->stream};
     ple->ple.buffers[LIE_PLE_H]=o->h;ple->ple.buffers[LIE_PLE_OUT]=o->h;
     ple->ple.buffers[LIE_PLE_UPSTREAM_STATUS]=subspan(o->status_words,0u);
@@ -270,14 +271,14 @@ lie_status lie_cuda_qwen4exp_graph_init(const lie_qwen4exp_gguf *model,
     compute->decoder=(lie_cuda_qwen4exp_decoder_args){
         .abi_version=LIE_CUDA_QWEN4EXP_DECODER_ABI,
         .struct_bytes=sizeof(compute->decoder),.rows=o->rows,
-        .layer_count=LIE_QWEN4EXP_Q2_LAYERS,.model=model,.layers=layers,.ple=ple};
+        .layer_count=LIE_QWEN4EXP_Q2_LAYERS,.mode=o->rows==1u?LIE_CUDA_QMM_DECODE:LIE_CUDA_QMM_PREFILL,.model=model,.layers=layers,.ple=ple};
     compute->head=(lie_cuda_qwen4exp_head_args){
         .abi_version=LIE_CUDA_QWEN4EXP_HEAD_ABI,
         .struct_bytes=sizeof(compute->head),.output_f32=o->output_f32,
         .model=model,.weights=weights,
         .mixer={.abi_version=LIE_CUDA_QWEN4EXP_HC_READOUT_ABI,
             .struct_bytes=sizeof(compute->head.mixer),.rows=o->head_rows,
-            .has_inject=0u,.epsilon=epsilon,.stream=o->stream,.h=o->h,.pss=o->pss},
+            .mode=o->rows==1u?LIE_CUDA_QMM_DECODE:LIE_CUDA_QMM_PREFILL,.has_inject=0u,.epsilon=epsilon,.stream=o->stream,.h=o->h,.pss=o->pss},
         .logits=o->logits};
     compute->ple_words_host=o->ple_words_host;
     compute->completion_status=subspan(o->status_words,1u);

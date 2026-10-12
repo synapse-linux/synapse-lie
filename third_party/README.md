@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Provenance and dependency boundaries
 
+The Qwen4Exp explicit execution-mode propagation is first-party MIT C17
+runtime/binding/contract code. Its Q8 CUDA selector adapts the retained,
+attributed Spark/TensorFold prefill and decode mechanisms to original GGML
+Q8_0 bytes; the numerical file retains `MIT AND Apache-2.0`. The expert route
+contract now permits matching one-row prefill plans. No new upstream, DS4 or
+sibling-workspace source/artifact, model conversion or quantization table is
+introduced. Source capsules bind the ABI-dependent rebuild and the subsequent
+single-C-unit correction; functional/component passes do not establish quality
+or performance acceptance.
+
 Original Qwen IQ2/Q2 format support uses the selected first-party
 `patches/gufo-q2.patch` against independently fetched official Gufo
 `f783fedb9bea2ec7de941f6da4e02f4a4596b29e`. The CMake-native

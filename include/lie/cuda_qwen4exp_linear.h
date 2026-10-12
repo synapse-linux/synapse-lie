@@ -47,6 +47,24 @@ lie_status lie_cuda_qwen4exp_dense_mm_guarded_validate_with_partials(
     const lie_cuda_qwen4exp_tensor_view *,uint32_t m,uint32_t input_stride,
     lie_cuda_span x,lie_cuda_span output,uint32_t output_f32,void *stream,
     lie_cuda_span upstream_status,lie_cuda_span partials,lie_error *);
+/* Explicit per-window phase, independent of M or final-head row slicing.
+ * mode is LIE_CUDA_QMM_DECODE/PREFILL; no TLS or stream-global mode exists. */
+lie_status lie_cuda_qwen4exp_dense_mm_enqueue_with_partials_mode(
+    const lie_cuda_qwen4exp_tensor_view *,uint32_t m,uint32_t input_stride,
+    lie_cuda_span x,lie_cuda_span output,uint32_t output_f32,void *stream,
+    lie_cuda_span partials,uint32_t mode,lie_error *);
+lie_status lie_cuda_qwen4exp_dense_mm_validate_with_partials_mode(
+    const lie_cuda_qwen4exp_tensor_view *,uint32_t m,uint32_t input_stride,
+    lie_cuda_span x,lie_cuda_span output,uint32_t output_f32,void *stream,
+    lie_cuda_span partials,uint32_t mode,lie_error *);
+lie_status lie_cuda_qwen4exp_dense_mm_guarded_enqueue_with_partials_mode(
+    const lie_cuda_qwen4exp_tensor_view *,uint32_t m,uint32_t input_stride,
+    lie_cuda_span x,lie_cuda_span output,uint32_t output_f32,void *stream,
+    lie_cuda_span upstream_status,lie_cuda_span partials,uint32_t mode,lie_error *);
+lie_status lie_cuda_qwen4exp_dense_mm_guarded_validate_with_partials_mode(
+    const lie_cuda_qwen4exp_tensor_view *,uint32_t m,uint32_t input_stride,
+    lie_cuda_span x,lie_cuda_span output,uint32_t output_f32,void *stream,
+    lie_cuda_span upstream_status,lie_cuda_span partials,uint32_t mode,lie_error *);
 #ifdef __cplusplus
 }
 #endif

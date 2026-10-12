@@ -50,8 +50,8 @@ lie_status lie_cuda_qwen4exp_head_validate(const lie_cuda_qwen4exp_head_args *a,
     s=lie_cuda_qwen4exp_hc_readout_validate(&mixer,&z.mixer,e);if(s!=LIE_OK)return s;
     if(!mixer.rows||mixer.rows>65535u/11u)
         return invalid(e,"Qwen4Exp final head row count is outside the model profile");
-    s=lie_cuda_qwen4exp_dense_mm_validate(&output,mixer.rows,HIDDEN,mixer.mixed,
-        a->logits,a->output_f32,mixer.stream,e);if(s!=LIE_OK)return s;
+    s=lie_cuda_qwen4exp_dense_mm_validate_with_partials_mode(&output,mixer.rows,HIDDEN,mixer.mixed,
+        a->logits,a->output_f32,mixer.stream,(lie_cuda_span){0},mixer.mode,e);if(s!=LIE_OK)return s;
     uint64_t logit_elements;
     const uint64_t bytes_per_logit=a->output_f32?4u:2u;
     if(output.dimensions[1]>UINT64_MAX/mixer.rows ||
@@ -84,6 +84,6 @@ lie_status lie_cuda_qwen4exp_head_enqueue(const lie_cuda_qwen4exp_head_args *a,
     s=bind(a,&mixer,&output,e);if(s!=LIE_OK)return s;
     s=lie_cuda_qwen4exp_hc_readout_enqueue(&mixer,e);if(s!=LIE_OK)return s;
     (void)sizes;
-    return lie_cuda_qwen4exp_dense_mm_enqueue(&output,mixer.rows,HIDDEN,
-        mixer.mixed,a->logits,a->output_f32,mixer.stream,e);
+    return lie_cuda_qwen4exp_dense_mm_enqueue_with_partials_mode(&output,mixer.rows,HIDDEN,
+        mixer.mixed,a->logits,a->output_f32,mixer.stream,(lie_cuda_span){0},mixer.mode,e);
 }

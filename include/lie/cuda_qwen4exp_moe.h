@@ -7,9 +7,9 @@
 extern "C" {
 #endif
 
-#define LIE_CUDA_QWEN4EXP_MOE_ABI 3u
+#define LIE_CUDA_QWEN4EXP_MOE_ABI 4u
 typedef struct {
-    uint32_t abi_version, struct_bytes, rows, input_stride;
+    uint32_t abi_version, struct_bytes, rows, input_stride,mode;
     float swiglu_limit;
     void *stream;
     lie_cuda_qwen4exp_tensor_view router, shared_router;

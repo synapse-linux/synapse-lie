@@ -156,9 +156,8 @@ static int run_trial(const options *o,const lie_qwen4exp_gguf *model,
     uint32_t cursor=0,prefill_windows=0;lie_status s=LIE_OK;
     while(cursor<prompt_count) {
         uint32_t rows=prompt_count-cursor;if(rows>o->chunk)rows=o->chunk;
-        s=cursor+rows==prompt_count?
-            lie_cuda_qwen4exp_runtime_begin(runtime,prompt+cursor,rows,e):
-            lie_cuda_qwen4exp_runtime_begin_no_logits(runtime,prompt+cursor,rows,e);
+        s=lie_cuda_qwen4exp_runtime_begin_window(runtime,prompt+cursor,rows,
+            LIE_CUDA_QMM_PREFILL,cursor+rows==prompt_count,e);
         if(s!=LIE_OK)break;
         status=drive(runtime,deadline,e);if(status){s=(lie_status)status;break;}
         ++prefill_windows;
@@ -171,7 +170,7 @@ static int run_trial(const options *o,const lie_qwen4exp_gguf *model,
     if(s==LIE_OK)emitted=1;
     first=now_ns();uint64_t decode_start=first;
     while(s==LIE_OK&&emitted<o->outputs) {
-        int32_t token=reply[emitted-1];s=lie_cuda_qwen4exp_runtime_begin(runtime,&token,1,e);if(s!=LIE_OK)break;
+        int32_t token=reply[emitted-1];s=lie_cuda_qwen4exp_runtime_begin_window(runtime,&token,1,LIE_CUDA_QMM_DECODE,1u,e);if(s!=LIE_OK)break;
         status=drive(runtime,deadline,e);if(status){s=(lie_status)status;break;}
         s=lie_cuda_qwen4exp_runtime_argmax(runtime,&reply[emitted],e);
         if(s!=LIE_OK)break;

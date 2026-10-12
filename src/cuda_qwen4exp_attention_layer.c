@@ -39,7 +39,7 @@ lie_status lie_cuda_qwen4exp_attention_layer_validate(
     const lie_cuda_qwen4exp_attention_args *t=&a->attention;
     const lie_cuda_qwen4exp_hc_branch_args *w=&a->attention_writeback;
     const lie_cuda_qwen4exp_ffn_args *f=&a->ffn;
-    if(r->rows!=t->rows||r->rows!=w->rows||r->rows!=f->readout.rows||
+    if(r->mode!=t->mode||r->mode!=f->readout.mode||r->rows!=t->rows||r->rows!=w->rows||r->rows!=f->readout.rows||
        r->stream!=t->stream||r->stream!=w->stream||r->stream!=f->readout.stream||
        r->mixed.data!=t->x.data||r->h.data!=w->h.data||r->pss.data!=w->pss.data||
        r->injection.data!=w->inject.data||t->branch_output.data!=w->branch.data||

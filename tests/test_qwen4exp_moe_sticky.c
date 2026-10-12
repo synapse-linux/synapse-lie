@@ -76,10 +76,11 @@ lie_status lie_cuda_qwen4exp_dense_mm_enqueue(
     return LIE_OK;
 }
 
-lie_status lie_cuda_qwen4exp_dense_mm_enqueue_with_partials(
+lie_status lie_cuda_qwen4exp_dense_mm_enqueue_with_partials_mode(
     const lie_cuda_qwen4exp_tensor_view *w,uint32_t rows,uint32_t stride,
     lie_cuda_span x,lie_cuda_span out,uint32_t output_f32,void *q,
-    lie_cuda_span partials,lie_error *e) {
+    lie_cuda_span partials,uint32_t mode,lie_error *e) {
+    assert(mode==(expected_grouped?LIE_CUDA_QMM_PREFILL:LIE_CUDA_QMM_DECODE));
     assert(!partials.data&&!partials.bytes);
     return lie_cuda_qwen4exp_dense_mm_enqueue(w,rows,stride,x,out,
         output_f32,q,e);
@@ -156,7 +157,7 @@ int main(void) {
     /* Multi-row prefill must build one route map and share it across both
      * routed projections, while preserving the same sticky status order. */
     expected_rows=2;expected_grouped=1;used=0;
-    a.rows=expected_rows;
+    a.rows=expected_rows;a.mode=LIE_CUDA_QMM_PREFILL;
     a.route_members=(lie_cuda_span){(void *)(uintptr_t)0x3100,1024};
     a.route_items=(lie_cuda_span){(void *)(uintptr_t)0x3200,1024};
     a.route_counts=(lie_cuda_span){(void *)(uintptr_t)0x3300,12};

@@ -63,7 +63,7 @@ lie_status lie_cuda_qwen4exp_decoder_validate(
     lie_cuda_qwen4exp_decoder_sizes *out,lie_error *e) {
     if(!a||!out||a->abi_version!=LIE_CUDA_QWEN4EXP_DECODER_ABI||
        a->struct_bytes!=sizeof(*a)||!a->model||!a->layers||!a->rows||
-       a->layer_count!=LIE_QWEN4EXP_Q2_LAYERS)
+       a->layer_count!=LIE_QWEN4EXP_Q2_LAYERS||a->mode>LIE_CUDA_QMM_PREFILL)
         return invalid(e,"Invalid Qwen4Exp 48-layer decoder descriptor");
     const lie_qwen4exp_config *config=lie_qwen4exp_gguf_config(a->model);
     if(!config||config->trunk_layers!=LIE_QWEN4EXP_Q2_LAYERS||
@@ -83,6 +83,8 @@ lie_status lie_cuda_qwen4exp_decoder_validate(
         lie_status s=layer_validate(&a->layers[i],profile->kind,a->rows,
             &kind,&layer_stream,&h,&h_bytes,&layer_pss,&layer_pss_bytes,e);
         if(s!=LIE_OK)return s;
+        if(attention_readout(&a->layers[i])->mode!=a->mode)
+            return invalid(e,"Qwen4Exp decoder layer phase differs from its window");
         if(kind!=profile->kind||!layer_stream||!h.data||!h_bytes||
            !layer_pss.data||!layer_pss_bytes)
             return invalid(e,"Qwen4Exp decoder layer has no common stream or H/PSS state");
@@ -94,7 +96,7 @@ lie_status lie_cuda_qwen4exp_decoder_validate(
     }
     lie_status s=lie_cuda_qwen4exp_ple_validate(a->ple,&z.ple,e);
     if(s!=LIE_OK)return s;
-    if(a->ple->ple.rows!=a->rows||a->ple->ple.stream!=stream||
+    if(a->ple->ple.mode!=a->mode||a->ple->ple.rows!=a->rows||a->ple->ple.stream!=stream||
        a->ple->ple.buffers[LIE_PLE_H].data!=residual.data||
        !a->ple->ple.buffers[LIE_PLE_OUT].data||
        a->ple->ple.buffers[LIE_PLE_OUT].data!=residual.data)

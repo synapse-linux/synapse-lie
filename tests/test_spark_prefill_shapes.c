@@ -68,7 +68,7 @@ static int run(unsigned format,unsigned tile,unsigned f32,unsigned mode,cudaStre
     if(pb&&!cuda_ok(cudaMalloc(&dp,(size_t)pb)))goto done;
     if(!format) {
         lie_cuda_q8_0_mm_args args={.abi_version=LIE_CUDA_Q8_0_MM_ABI,.struct_bytes=sizeof(args),
-            .m=m,.n=n,.k=k,.input_stride=stride,.output_f32=f32,.stream=stream,
+            .m=m,.n=n,.k=k,.input_stride=stride,.output_f32=f32,.mode=LIE_CUDA_QMM_PREFILL,.stream=stream,
             .x={dx,xb},.weights={dw,wb},.output={da,yb},.partials={dp,pb}};
         const lie_cuda_span gs={guard,4u};
         if(lie_test_q8_0_mm_legacy_prefill_enqueue(&args,gs,&error)!=LIE_OK)goto failed;

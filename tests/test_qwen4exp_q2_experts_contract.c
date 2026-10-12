@@ -68,6 +68,19 @@ int main(void) {
     assert(down_sizes.route_plan.tile==64u&&down_sizes.grid_groups==22u);
     assert(down_sizes.grid_output==20u);
 
+    /* An explicit final prefill chunk can contain one token. Both expert
+     * projections must retain prefill arithmetic and its grouped route plan. */
+    grouped_plan.rows=1u;
+    grouped_plan.picks.bytes=11u*sizeof(int32_t);
+    gate_up.rows=1u;gate_up.expert_ids=grouped_plan.picks;
+    gate_up.route_plan=grouped_plan;
+    assert(lie_cuda_qwen4exp_gate_up_plan(&gate_up,&gate_up_sizes,&error)==LIE_OK);
+    assert(gate_up_sizes.route_plan.pairs==11u&&gate_up_sizes.grid_groups==11u);
+    down.rows=1u;down.expert_ids=grouped_plan.picks;down.route_plan=grouped_plan;
+    down.route_plan.stream=down.stream;
+    assert(lie_cuda_qwen4exp_expert_plan(&down,&down_sizes,&error)==LIE_OK);
+    assert(down_sizes.route_plan.pairs==11u&&down_sizes.grid_groups==11u);
+
     grouped_plan.route_tile=64;
     gate_up.route_plan=grouped_plan;
     assert(lie_cuda_qwen4exp_gate_up_plan(&gate_up,&gate_up_sizes,&error)==LIE_INVALID);

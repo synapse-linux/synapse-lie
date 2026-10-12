@@ -9,9 +9,9 @@
 extern "C" {
 #endif
 
-#define LIE_CUDA_QWEN4EXP_ATTENTION_ABI 2u
+#define LIE_CUDA_QWEN4EXP_ATTENTION_ABI 3u
 typedef struct {
-    uint32_t abi_version,struct_bytes,rows,input_stride,tile_rows;
+    uint32_t abi_version,struct_bytes,rows,input_stride,tile_rows,mode;
     void *stream;
     lie_cuda_qwen4exp_tensor_view q,k,v,index_q,index_k,output;
     lie_cuda_span x;

@@ -14,9 +14,9 @@ static lie_status fail(lie_error *e,lie_status status,const char *message) {
 static lie_status dense_dispatch(const lie_cuda_qwen4exp_tensor_view *weight,
     uint32_t m,uint32_t input_stride,lie_cuda_span x,lie_cuda_span output,
     uint32_t output_f32,void *stream,const lie_cuda_span *guard,
-    lie_cuda_span partials,lie_error *e,uint32_t enqueue) {
+    lie_cuda_span partials,uint32_t mode,lie_error *e,uint32_t enqueue) {
     if(!weight || !weight->encoded.data || (weight->rank!=1 && weight->rank!=2) || !m || !stream ||
-       output_f32>1 || ((partials.data==NULL)!=(partials.bytes==0u)) || !weight->dimensions[0] ||
+       mode>LIE_CUDA_QMM_PREFILL || output_f32>1 || ((partials.data==NULL)!=(partials.bytes==0u)) || !weight->dimensions[0] ||
        (weight->rank==2 && !weight->dimensions[1]) ||
        weight->dimensions[0]>UINT32_MAX ||
        (weight->rank==2 && weight->dimensions[1]>UINT32_MAX))
@@ -26,7 +26,7 @@ static lie_status dense_dispatch(const lie_cuda_qwen4exp_tensor_view *weight,
     if(weight->type==LIE_GGUF_Q8_0) {
         const lie_cuda_q8_0_mm_args args={
             .abi_version=LIE_CUDA_Q8_0_MM_ABI,.struct_bytes=sizeof(args),
-            .m=m,.n=n,.k=k,.input_stride=input_stride,.output_f32=output_f32,
+            .m=m,.n=n,.k=k,.input_stride=input_stride,.output_f32=output_f32,.mode=mode,
             .stream=stream,.x=x,.weights=weight->encoded,.output=output,
             .partials=partials
         };
@@ -78,7 +78,7 @@ lie_status lie_cuda_qwen4exp_dense_mm_enqueue(
     lie_cuda_span x,lie_cuda_span output,uint32_t output_f32,void *stream,
     lie_error *e) {
     return dense_dispatch(weight,m,input_stride,x,output,output_f32,stream,NULL,
-        (lie_cuda_span){0},e,1);
+        (lie_cuda_span){0},m>128u?LIE_CUDA_QMM_PREFILL:LIE_CUDA_QMM_DECODE,e,1);
 }
 
 lie_status lie_cuda_qwen4exp_dense_mm_validate(
@@ -86,7 +86,7 @@ lie_status lie_cuda_qwen4exp_dense_mm_validate(
     lie_cuda_span x,lie_cuda_span output,uint32_t output_f32,void *stream,
     lie_error *e) {
     return dense_dispatch(weight,m,input_stride,x,output,output_f32,stream,NULL,
-        (lie_cuda_span){0},e,0);
+        (lie_cuda_span){0},m>128u?LIE_CUDA_QMM_PREFILL:LIE_CUDA_QMM_DECODE,e,0);
 }
 
 lie_status lie_cuda_qwen4exp_dense_mm_enqueue_with_partials(
@@ -94,7 +94,7 @@ lie_status lie_cuda_qwen4exp_dense_mm_enqueue_with_partials(
     lie_cuda_span x,lie_cuda_span output,uint32_t output_f32,void *stream,
     lie_cuda_span partials,lie_error *e) {
     return dense_dispatch(weight,m,input_stride,x,output,output_f32,stream,NULL,
-        partials,e,1);
+        partials,m>128u?LIE_CUDA_QMM_PREFILL:LIE_CUDA_QMM_DECODE,e,1);
 }
 
 lie_status lie_cuda_qwen4exp_dense_mm_validate_with_partials(
@@ -102,7 +102,7 @@ lie_status lie_cuda_qwen4exp_dense_mm_validate_with_partials(
     lie_cuda_span x,lie_cuda_span output,uint32_t output_f32,void *stream,
     lie_cuda_span partials,lie_error *e) {
     return dense_dispatch(weight,m,input_stride,x,output,output_f32,stream,NULL,
-        partials,e,0);
+        partials,m>128u?LIE_CUDA_QMM_PREFILL:LIE_CUDA_QMM_DECODE,e,0);
 }
 
 lie_status lie_cuda_qwen4exp_dense_mm_guarded_enqueue(
@@ -110,7 +110,7 @@ lie_status lie_cuda_qwen4exp_dense_mm_guarded_enqueue(
     lie_cuda_span x,lie_cuda_span output,uint32_t output_f32,void *stream,
     lie_cuda_span guard,lie_error *e) {
     return dense_dispatch(weight,m,input_stride,x,output,output_f32,stream,&guard,
-        (lie_cuda_span){0},e,1);
+        (lie_cuda_span){0},m>128u?LIE_CUDA_QMM_PREFILL:LIE_CUDA_QMM_DECODE,e,1);
 }
 
 lie_status lie_cuda_qwen4exp_dense_mm_guarded_validate(
@@ -118,7 +118,7 @@ lie_status lie_cuda_qwen4exp_dense_mm_guarded_validate(
     lie_cuda_span x,lie_cuda_span output,uint32_t output_f32,void *stream,
     lie_cuda_span guard,lie_error *e) {
     return dense_dispatch(weight,m,input_stride,x,output,output_f32,stream,&guard,
-        (lie_cuda_span){0},e,0);
+        (lie_cuda_span){0},m>128u?LIE_CUDA_QMM_PREFILL:LIE_CUDA_QMM_DECODE,e,0);
 }
 
 lie_status lie_cuda_qwen4exp_dense_mm_guarded_enqueue_with_partials(
@@ -126,7 +126,7 @@ lie_status lie_cuda_qwen4exp_dense_mm_guarded_enqueue_with_partials(
     lie_cuda_span x,lie_cuda_span output,uint32_t output_f32,void *stream,
     lie_cuda_span guard,lie_cuda_span partials,lie_error *e) {
     return dense_dispatch(weight,m,input_stride,x,output,output_f32,stream,&guard,
-        partials,e,1);
+        partials,m>128u?LIE_CUDA_QMM_PREFILL:LIE_CUDA_QMM_DECODE,e,1);
 }
 
 lie_status lie_cuda_qwen4exp_dense_mm_guarded_validate_with_partials(
@@ -134,5 +134,37 @@ lie_status lie_cuda_qwen4exp_dense_mm_guarded_validate_with_partials(
     lie_cuda_span x,lie_cuda_span output,uint32_t output_f32,void *stream,
     lie_cuda_span guard,lie_cuda_span partials,lie_error *e) {
     return dense_dispatch(weight,m,input_stride,x,output,output_f32,stream,&guard,
-        partials,e,0);
+        partials,m>128u?LIE_CUDA_QMM_PREFILL:LIE_CUDA_QMM_DECODE,e,0);
+}
+
+lie_status lie_cuda_qwen4exp_dense_mm_enqueue_with_partials_mode(
+    const lie_cuda_qwen4exp_tensor_view *weight,uint32_t m,uint32_t input_stride,
+    lie_cuda_span x,lie_cuda_span output,uint32_t output_f32,void *stream,
+    lie_cuda_span partials,uint32_t mode,lie_error *e) {
+    return dense_dispatch(weight,m,input_stride,x,output,output_f32,stream,NULL,
+        partials,mode,e,1);
+}
+
+lie_status lie_cuda_qwen4exp_dense_mm_validate_with_partials_mode(
+    const lie_cuda_qwen4exp_tensor_view *weight,uint32_t m,uint32_t input_stride,
+    lie_cuda_span x,lie_cuda_span output,uint32_t output_f32,void *stream,
+    lie_cuda_span partials,uint32_t mode,lie_error *e) {
+    return dense_dispatch(weight,m,input_stride,x,output,output_f32,stream,NULL,
+        partials,mode,e,0);
+}
+
+lie_status lie_cuda_qwen4exp_dense_mm_guarded_enqueue_with_partials_mode(
+    const lie_cuda_qwen4exp_tensor_view *weight,uint32_t m,uint32_t input_stride,
+    lie_cuda_span x,lie_cuda_span output,uint32_t output_f32,void *stream,
+    lie_cuda_span guard,lie_cuda_span partials,uint32_t mode,lie_error *e) {
+    return dense_dispatch(weight,m,input_stride,x,output,output_f32,stream,&guard,
+        partials,mode,e,1);
+}
+
+lie_status lie_cuda_qwen4exp_dense_mm_guarded_validate_with_partials_mode(
+    const lie_cuda_qwen4exp_tensor_view *weight,uint32_t m,uint32_t input_stride,
+    lie_cuda_span x,lie_cuda_span output,uint32_t output_f32,void *stream,
+    lie_cuda_span guard,lie_cuda_span partials,uint32_t mode,lie_error *e) {
+    return dense_dispatch(weight,m,input_stride,x,output,output_f32,stream,&guard,
+        partials,mode,e,0);
 }

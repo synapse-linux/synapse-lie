@@ -87,7 +87,7 @@ lie_status lie_cuda_qwen4exp_moe_plan(
     const lie_cuda_qwen4exp_moe_args *a,
     lie_cuda_qwen4exp_moe_sizes *out, lie_error *e) {
     if (!a || !out || a->abi_version != LIE_CUDA_QWEN4EXP_MOE_ABI ||
-        a->struct_bytes != sizeof(*a) || !a->rows || a->rows > 65535u / ROUTES ||
+        a->struct_bytes != sizeof(*a) || a->mode>LIE_CUDA_QMM_PREFILL || !a->rows || a->rows > 65535u / ROUTES ||
         a->input_stride < HIDDEN || a->input_stride > INT_MAX || !a->stream ||
         !isfinite(a->swiglu_limit) || a->swiglu_limit < 0.f)
         return invalid(e, "Invalid Qwen4Exp MoE ABI, dimensions, stream or activation limit");
@@ -141,7 +141,7 @@ lie_status lie_cuda_qwen4exp_moe_plan(
         !mul_u64(packed_logits_bytes, 4u, &packed_logits_bytes))
         return invalid(e, "Qwen4Exp MoE router extent overflows");
     lie_cuda_expert_plan_sizes route_plan_sizes = {0};
-    if (a->rows > 1u) {
+    if (a->mode==LIE_CUDA_QMM_PREFILL) {
         lie_cuda_expert_plan route_plan = {
             .abi_version = LIE_CUDA_EXPERT_ABI,
             .struct_bytes = sizeof(route_plan),
@@ -234,7 +234,7 @@ lie_status lie_cuda_qwen4exp_moe_validate(
             if (overlaps(spans[i], bytes[i], spans[j], bytes[j]))
                 return invalid(e, "Qwen4Exp MoE input, weights and workspaces overlap");
     }
-    if (a->rows > 1u) {
+    if (a->mode==LIE_CUDA_QMM_PREFILL) {
         lie_cuda_expert_plan route_plan = {
             .abi_version = LIE_CUDA_EXPERT_ABI,
             .struct_bytes = sizeof(route_plan),

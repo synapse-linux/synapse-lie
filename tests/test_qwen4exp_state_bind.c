@@ -311,7 +311,8 @@ int main(void) {
         compute.embedding.ids.data==state.view.ids.data&&
         compute.embedding.stream==state.view.stream);
     assert(compute.decoder.rows==ROWS&&compute.decoder.layer_count==LAYERS&&
-        compute.decoder.layers==layers&&compute.decoder.ple==&ple);
+        compute.decoder.layers==layers&&compute.decoder.ple==&ple&&
+        compute.decoder.mode==LIE_CUDA_QMM_PREFILL&&compute.head.mixer.mode==LIE_CUDA_QMM_PREFILL);
     assert(compute.head.mixer.rows==1u&&compute.head.mixer.stream==state.view.stream&&
         compute.head.mixer.h.data==(void *)((uintptr_t)0x60000000u+
             (ROWS-1u)*h_row)&&compute.head.mixer.h.bytes==h_row&&
@@ -363,6 +364,23 @@ int main(void) {
         recurrent[0].recurrent.gdn.rows==1);
     assert(attention[LAYERS-1u].attention.tile_rows==1&&
         attention[LAYERS-1u].attention.selection.rows==1);
+
+    /* Explicit one-row prefill must override the legacy row convention. */
+    assert(lie_cuda_qwen4exp_decoder_bind_state_mode(&model,&state,
+        (lie_cuda_qwen_state_ticket){&state,42},layers,LAYERS,&ple,LIE_CUDA_QMM_PREFILL,NULL)==LIE_OK);
+    assert(recurrent[0].recurrent.gdn.mode==LIE_GDN_PREFILL&&ple.ple.mode==LIE_CUDA_QMM_PREFILL);
+    for(uint32_t i=0;i<LAYERS;++i) {
+        if(i<RECURRENT)assert(recurrent[i].attention_readout.mode==LIE_CUDA_QMM_PREFILL&&
+            recurrent[i].ffn.readout.mode==LIE_CUDA_QMM_PREFILL&&recurrent[i].ffn.moe.mode==LIE_CUDA_QMM_PREFILL);
+        else assert(attention[i].attention.mode==LIE_CUDA_QMM_PREFILL&&
+            attention[i].attention_readout.mode==LIE_CUDA_QMM_PREFILL&&attention[i].ffn.moe.mode==LIE_CUDA_QMM_PREFILL);
+    }
+    const lie_cuda_qwen4exp_recurrent_layer_args phase_before=recurrent[0];
+    const lie_cuda_qwen4exp_ple_args phase_ple_before=ple;
+    assert(lie_cuda_qwen4exp_decoder_bind_state_mode(&model,&state,
+        (lie_cuda_qwen_state_ticket){&state,42},layers,LAYERS,&ple,2u,NULL)==LIE_INVALID);
+    assert(!memcmp(&phase_before,&recurrent[0],sizeof(phase_before))&&
+        !memcmp(&phase_ple_before,&ple,sizeof(ple)));
 
     init_descriptors(layers,&ple,&stream_marker,0);
     assert(lie_cuda_qwen4exp_decoder_bind_state(&model,&state,

@@ -56,7 +56,7 @@ struct lie_cuda_qwen4exp_runtime {
     lie_error pending_diagnostic;
     uint32_t has_ple_ticket,preple_submitted,compute_done,committed,vocabulary,memory_pinned;
     uint32_t graph_cache_limit,graph_cache_slots,graph_disabled;
-    uint32_t wants_logits;
+    uint32_t wants_logits,mode;
     uint64_t workspace_bytes,generation;
 };
 
@@ -427,9 +427,10 @@ lie_status lie_cuda_qwen4exp_runtime_create(
 }
 
 static lie_status begin(lie_cuda_qwen4exp_runtime *r,
-    const int32_t *ids,uint32_t rows,uint32_t logits,lie_error *e) {
+    const int32_t *ids,uint32_t rows,uint32_t mode,uint32_t logits,lie_error *e) {
     lie_status s=owner(r,e);if(s!=LIE_OK)return s;
-    if(r->phase!=LIE_QWEN4EXP_RUNTIME_IDLE||!ids||!rows||rows>r->options.max_rows)
+    if(r->phase!=LIE_QWEN4EXP_RUNTIME_IDLE||!ids||!rows||rows>r->options.max_rows||
+       mode>LIE_CUDA_QMM_PREFILL||logits>1u||(!logits&&mode!=LIE_CUDA_QMM_PREFILL))
         return fail(e,LIE_INVALID,"Qwen4Exp runtime cannot begin another window");
     lie_cuda_qwen_state_status state;
     s=lie_cuda_qwen_state_snapshot(r->state,&state,e);if(s!=LIE_OK)return s;
@@ -463,9 +464,9 @@ static lie_status begin(lie_cuda_qwen4exp_runtime *r,
     r->generation=r->state_ticket.generation;r->pending_error=LIE_OK;
     memset(&r->pending_diagnostic,0,sizeof(r->pending_diagnostic));
     r->last_error=LIE_OK;r->committed=0;r->compute_done=0;r->preple_submitted=0;
-    r->wants_logits=logits;
-    s=lie_cuda_qwen4exp_compute_bind_state(&r->compute,r->state,
-        r->state_ticket,r->layers,LIE_QWEN4EXP_Q2_LAYERS,&r->ple,e);
+    r->wants_logits=logits;r->mode=mode;
+    s=lie_cuda_qwen4exp_compute_bind_state_mode(&r->compute,r->state,
+        r->state_ticket,r->layers,LIE_QWEN4EXP_Q2_LAYERS,&r->ple,mode,e);
     if(s!=LIE_OK)return cancel_and_seal(r,s,e);
 
     lie_cuda_qwen4exp_workspace_layout layout;
@@ -496,10 +497,10 @@ static lie_status begin(lie_cuda_qwen4exp_runtime *r,
      * state bind. Refresh aliases borrowed by the final head from the now-bound
      * last-layer FFN before submitting the prefix. The old submit path did this
      * bind after PLE I/O; split scheduling must preserve that alias refresh. */
-    s=lie_cuda_qwen4exp_compute_bind_state(&r->compute,r->state,
-        r->state_ticket,r->layers,LIE_QWEN4EXP_Q2_LAYERS,&r->ple,e);
+    s=lie_cuda_qwen4exp_compute_bind_state_mode(&r->compute,r->state,
+        r->state_ticket,r->layers,LIE_QWEN4EXP_Q2_LAYERS,&r->ple,mode,e);
     if(s!=LIE_OK)return cancel_and_seal(r,s,e);
-    s=logits?graph_for_window(r,rows,state.current,cache_capacity,
+    s=logits&&mode==LIE_CUDA_QMM_DECODE?graph_for_window(r,rows,state.current,cache_capacity,
         state.position+rows,&r->active_graph,e):LIE_OK;
     if(s!=LIE_OK)return cancel_and_seal(r,s,e);
     r->phase=LIE_QWEN4EXP_RUNTIME_PLE_ADMISSION;
@@ -529,12 +530,17 @@ static lie_status begin(lie_cuda_qwen4exp_runtime *r,
 
 lie_status lie_cuda_qwen4exp_runtime_begin(lie_cuda_qwen4exp_runtime *r,
     const int32_t *ids,uint32_t rows,lie_error *e) {
-    return begin(r,ids,rows,1u,e);
+    return begin(r,ids,rows,rows==1u?LIE_CUDA_QMM_DECODE:LIE_CUDA_QMM_PREFILL,1u,e);
 }
 
 lie_status lie_cuda_qwen4exp_runtime_begin_no_logits(lie_cuda_qwen4exp_runtime *r,
     const int32_t *ids,uint32_t rows,lie_error *e) {
-    return begin(r,ids,rows,0u,e);
+    return begin(r,ids,rows,LIE_CUDA_QMM_PREFILL,0u,e);
+}
+
+lie_status lie_cuda_qwen4exp_runtime_begin_window(lie_cuda_qwen4exp_runtime *r,
+    const int32_t *ids,uint32_t rows,uint32_t mode,uint32_t logits,lie_error *e) {
+    return begin(r,ids,rows,mode,logits,e);
 }
 
 static lie_status release_ple(lie_cuda_qwen4exp_runtime *r,lie_error *e) {
@@ -698,7 +704,7 @@ lie_status lie_cuda_qwen4exp_runtime_snapshot(
     s=lie_cuda_qwen_state_snapshot(r->state,&state,e);if(s!=LIE_OK)return s;
     *out=(lie_cuda_qwen4exp_runtime_status){.phase=r->phase,.state=state,
         .committed=r->committed,.vocabulary=r->vocabulary,
-        .output_f32=r->options.output_f32,.generation=r->generation,
+        .output_f32=r->options.output_f32,.mode=r->mode,.generation=r->generation,
         .workspace_bytes=r->workspace_bytes,.ple_scratch_bytes=r->ple_scratch_bytes,
         .last_error=r->last_error};
     return LIE_OK;

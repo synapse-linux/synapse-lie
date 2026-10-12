@@ -241,7 +241,11 @@ comparisons and 104 cluster/buffered comparisons. Original Q8 bytes stay intact;
 original-model quality and separate PP/TG performance remain unqualified for
 this arithmetic. IQ2/Q2 now also pass separate phase oracles: K32/K16
 integer-dot/scale/bias decode, single-BF16-operand grouped prefill, and aligned
-plus unaligned fused gate/up. Explicit execution-mode propagation remains open.
+plus unaligned fused gate/up. The runtime now propagates an explicit prefill or
+decode phase through all48 layers, PLE and the final head, including one-row
+prefill chunks. Q8 prefill uses an unsplit K chain; decode retains its separate
+split-K/cluster policy. CPU/sanitizer and CUDA component checks pass; the
+original-model functional qualification is recorded in the progress document.
 A gain confirmed only for prefill selects that path while decode retains its
 qualified baseline; the corresponding rule applies to a decode-only gain.
 Inconclusive results remain pending, and neither phase rejects a gain in the other.

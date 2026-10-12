@@ -103,7 +103,7 @@ lie_status lie_cuda_qwen4exp_hc_readout_plan(
     const lie_cuda_qwen4exp_hc_readout_args *a,
     lie_cuda_qwen4exp_hc_readout_sizes *out, lie_error *e) {
     if (!a || !out || a->abi_version != LIE_CUDA_QWEN4EXP_HC_READOUT_ABI ||
-        a->struct_bytes != sizeof(*a) || !a->rows || a->rows > 65535u / 11u ||
+        a->struct_bytes != sizeof(*a) || a->mode>LIE_CUDA_QMM_PREFILL || !a->rows || a->rows > 65535u / 11u ||
         a->has_inject>1u ||
         !a->stream || !isfinite(a->epsilon) || a->epsilon <= 0.f)
         return invalid(e, "Invalid Qwen4Exp HC readout ABI, rows, stream or epsilon");

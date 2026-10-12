@@ -45,7 +45,7 @@ lie_status lie_cuda_qwen4exp_recurrent_layer_validate(
     const lie_cuda_qwen4exp_gdn_args *g=&a->recurrent;
     const lie_cuda_qwen4exp_hc_branch_args *w=&a->attention_writeback;
     const lie_cuda_qwen4exp_ffn_args *f=&a->ffn;
-    if(r->rows!=g->rows||r->rows!=w->rows||r->rows!=f->readout.rows||
+    if(r->mode!=g->gdn.mode||r->mode!=f->readout.mode||r->rows!=g->rows||r->rows!=w->rows||r->rows!=f->readout.rows||
        r->stream!=g->stream||r->stream!=w->stream||r->stream!=f->readout.stream||
        r->h.data!=w->h.data||r->pss.data!=w->pss.data||
        r->mixed.data!=g->x.data||r->injection.data!=w->inject.data||
