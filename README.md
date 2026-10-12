@@ -281,6 +281,11 @@ decode oracles and104 cluster/buffer cases. Prefill remains separate;
 split-order changes alter the short model checkpoint's last token.
 Full-model reference parity, quality and performance
 acceptance remain open. Resident weights retain their original encoding. See the [dispatch audit](docs/PROGRESS.md#actual-imported-path-dispatch-verified).
+The shared Q8 expert can now join routed gate/up/SwiGLU and down with
+`--shared-experts separate|prefill|decode|both` (default `separate`). Prefill
+and decode are independent candidates; enabling one never enables the other.
+Component/functional qualification is tracked in the progress document;
+phase-specific performance acceptance is still required.
 The recurrent
 GDN branch binds source-typed projections around the shared CUDA
 GDN chain, and a single-branch HC write-back is available for recurrent outputs.

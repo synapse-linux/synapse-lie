@@ -30,7 +30,7 @@ typedef struct {
     const char *model,*tokens,*output;
     uint32_t context,chunk,outputs,warmups,repetitions,kv_bits,timeout;
     uint64_t memory_budget,host_budget,workspace_budget;
-    uint32_t plan_only,expert_decode_grouped;
+    uint32_t plan_only,expert_decode_grouped,shared_expert_fusion;
 } options;
 
 static void usage(FILE *out) {
@@ -40,6 +40,7 @@ static void usage(FILE *out) {
           "  --output-tokens N       Fixed greedy output count (default 256)\n"
           "  --kv-bits 0|4|8         BF16, packed U4 or I8 KV (default 0/BF16)\n"
           "  --expert-decode direct|grouped  Expert decode path (default direct)\n"
+          "  --shared-experts separate|prefill|decode|both  Q8 fusion (default separate)\n"
           "  --memory-budget-mib N   Upper bound for this run (default: observed free GPU memory)\n"
           "  --host-budget-mib N     Host metadata/staging bound (default: observed available host memory)\n"
           "  --warmups N --repetitions N  Resident-weight trials (default 1 and 3)\n"
@@ -73,6 +74,13 @@ static int options_parse(int argc,char **argv,options *out) {
         else if(!strcmp(key,"--expert-decode")) {
             if(!strcmp(v,"direct"))o.expert_decode_grouped=0u;
             else if(!strcmp(v,"grouped"))o.expert_decode_grouped=1u;
+            else return 0;
+        }
+        else if(!strcmp(key,"--shared-experts")) {
+            if(!strcmp(v,"separate"))o.shared_expert_fusion=0u;
+            else if(!strcmp(v,"prefill"))o.shared_expert_fusion=1u;
+            else if(!strcmp(v,"decode"))o.shared_expert_fusion=2u;
+            else if(!strcmp(v,"both"))o.shared_expert_fusion=3u;
             else return 0;
         }
         else if(!number(v,&n))return 0;
@@ -141,7 +149,7 @@ static int runtime_create(const lie_qwen4exp_gguf *model,
         .graph_device_budget_bytes=o->memory_budget,.graph_pinned_budget_bytes=o->host_budget,
         .workspace_device_budget_bytes=o->workspace_budget,.host_scratch_budget_bytes=o->host_budget,
         .metadata_budget_bytes=o->host_budget,.gdn_launch=*launch,
-        .expert_decode_grouped=o->expert_decode_grouped};
+        .expert_decode_grouped=o->expert_decode_grouped,.shared_expert_fusion=o->shared_expert_fusion};
     if(ro.gdn_launch.device!=device||ro.gdn_launch.sms!=(uint32_t)sms) {
         snprintf(e->message,sizeof(e->message),"GDN launch does not match the selected CUDA device");
         return (int)LIE_INVALID;
@@ -189,7 +197,8 @@ static int run_trial(const options *o,const lie_qwen4exp_gguf *model,
         double pp=(double)(prefill_done-start)/1e9,decode=(double)(finish-decode_start)/1e9;
         fprintf(out,"{\"event\":\"trial\",\"schema\":\"synapse-lie.antirez-q2-bench.v1\",\"index\":%u,\"prompt_tokens\":%u,\"output_tokens\":%u,\"context\":%u,\"chunk\":%u,\"kv_bits\":%u,\"prefill_windows\":%u,\"prefill_logit_windows\":1,\"prefill_no_logits_windows\":%u,\"prefill_s\":%.9f,\"ttft_s\":%.9f,\"decode_s\":%.9f,\"decode_tps\":%.6f,\"tokens\":[",trial-o->warmups,prompt_count,emitted,o->context,o->chunk,o->kv_bits,prefill_windows,prefill_windows-1u,pp,(double)(first-start)/1e9,decode,emitted>1&&decode>0?(double)(emitted-1)/decode:0.0);
         for(uint32_t i=0;i<emitted;++i)fprintf(out,"%s%d",i?",":"",reply[i]);
-        fprintf(out,"],\"expert_decode\":\"%s\"}\n",o->expert_decode_grouped?"grouped":"direct");if(fflush(out))s=LIE_BACKEND_FAILED;
+        const char *shared[]={"separate","prefill","decode","both"};
+        fprintf(out,"],\"expert_decode\":\"%s\",\"shared_experts\":\"%s\"}\n",o->expert_decode_grouped?"grouped":"direct",shared[o->shared_expert_fusion]);if(fflush(out))s=LIE_BACKEND_FAILED;
     }
     free(reply);
     if(s==LIE_OK) {lie_status close=lie_cuda_qwen4exp_runtime_close(&runtime,e);if(close!=LIE_OK){diagnostic("runtime retirement",close,e);return 4;}}

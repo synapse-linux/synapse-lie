@@ -8,14 +8,15 @@
 extern "C" {
 #endif
 
-#define LIE_CUDA_QWEN4EXP_Q2_EXPERTS_ABI 6u
-#define LIE_CUDA_QWEN4EXP_EXPERT_LAUNCH_ABI 1u
+#define LIE_CUDA_QWEN4EXP_Q2_EXPERTS_ABI 7u
+#define LIE_CUDA_QWEN4EXP_EXPERT_LAUNCH_ABI 2u
 /* Prepared once by the current device/context owner before graph capture.
  * Capacities are specific to the original-format grouped-decode kernels;
  * they cannot be borrowed from the packed Spark expert kernels. */
 typedef struct {
     uint32_t abi_version,struct_bytes;
     uint32_t iq2_blocks,q2_blocks,gate_up_blocks;
+    uint32_t shared_q2_blocks,shared_gate_up_blocks;
     int32_t device;
 } lie_cuda_qwen4exp_expert_launch;
 enum { LIE_CUDA_QWEN4EXP_OUTPUT_ROWS_PER_CTA = 4u };
@@ -51,9 +52,14 @@ typedef struct {
      * mutually exclusive and retain independent numerical phase policies. */
     lie_cuda_expert_plan route_plan;
     lie_cuda_qwen4exp_expert_launch decode_launch;
+    /* Optional original Q8_0 [output_rows,logical_k] shared down matrix.
+     * Consumes the shared route's own activation and writes its route slot.
+     * Both fields zero retain the separate shared-expert path. */
+    lie_cuda_span shared_weights;
 } lie_cuda_qwen4exp_expert_args;
 typedef struct {
     uint64_t input_bytes, weight_bytes, expert_id_bytes, output_bytes;
+    uint64_t shared_weight_bytes;
     /* Decode warp units cover32 output rows; prefill tiles cover64 or128.
      * grid_rows/grid_output describe route/column units. Decode flattens those
      * units over four independent warps per block, with a bounded stride loop.
@@ -62,7 +68,7 @@ typedef struct {
     lie_cuda_expert_plan_sizes route_plan;
 } lie_cuda_qwen4exp_expert_sizes;
 
-#define LIE_CUDA_QWEN4EXP_GATE_UP_ABI 4u
+#define LIE_CUDA_QWEN4EXP_GATE_UP_ABI 5u
 typedef struct {
     uint32_t abi_version, struct_bytes;
     uint32_t rows, output_rows, physical_k, input_stride;
@@ -72,16 +78,19 @@ typedef struct {
     lie_cuda_span x, gate_weights, up_weights, expert_ids, output, status;
     lie_cuda_expert_plan route_plan;
     lie_cuda_qwen4exp_expert_launch decode_launch;
+    /* Either both original Q8_0 shared matrices, or both empty. */
+    lie_cuda_span shared_gate_weights,shared_up_weights;
 } lie_cuda_qwen4exp_gate_up_args;
 typedef struct {
     uint64_t input_bytes, gate_weight_bytes, up_weight_bytes;
     uint64_t expert_id_bytes, output_bytes;
+    uint64_t shared_gate_weight_bytes,shared_up_weight_bytes;
     /* Decode uses32 columns per warp; grouped prefill retains64/128 tiles. */
     uint32_t grid_rows, grid_output, grid_groups;
     lie_cuda_expert_plan_sizes route_plan;
 } lie_cuda_qwen4exp_gate_up_sizes;
 
-/* No device query in validation. Prepare queries occupancy of the three exact
+/* No device query in validation. Prepare queries occupancy of the five exact
  * IQ2/Q2 kernels once; NULL setup retains per-call queries. The descriptor owns
  * no allocation or registry and remains valid only in the owner's context. */
 lie_status lie_cuda_qwen4exp_expert_launch_validate(
@@ -91,8 +100,9 @@ lie_status lie_cuda_qwen4exp_experts_prepare_shared(lie_kernel_setup *,
 
 /* status is cleared asynchronously on the supplied stream. Grouped decode
  * ORs a route-planner fault into status and suppresses all numerical writes. When
- * shared_expert_id==experts, that final shared route is skipped and written
- * as zero; zero disables the sentinel. Any other ID outside [0, experts)
+ * shared_expert_id==experts, that final route evaluates its optional Q8 matrix
+ * or is written as zero when the shared loan is absent. Zero disables the
+ * sentinel. Any other ID outside [0, experts)
  * sets status[0], which the consumer must inspect before publishing output. */
 lie_status lie_cuda_qwen4exp_expert_plan(
     const lie_cuda_qwen4exp_expert_args *, lie_cuda_qwen4exp_expert_sizes *, lie_error *);
@@ -112,8 +122,8 @@ lie_status lie_cuda_qwen4exp_expert_enqueue_view_sticky(
     const lie_cuda_qwen4exp_tensor_view *,
     const lie_cuda_qwen4exp_expert_args *, lie_error *);
 /* Fused original-IQ2_XXS routed gate/up projection with the existing BF16
- * SwiGLU epilogue. The final shared-expert ID is emitted as zero so its dense
- * FFN can be evaluated independently and included by the caller. */
+ * SwiGLU epilogue. Optional Q8 shared gate/up matrices join the same route
+ * launch and BF16 epilogue; absent loans preserve the separate dense FFN. */
 lie_status lie_cuda_qwen4exp_gate_up_plan(
     const lie_cuda_qwen4exp_gate_up_args *, lie_cuda_qwen4exp_gate_up_sizes *, lie_error *);
 lie_status lie_cuda_qwen4exp_gate_up_validate(

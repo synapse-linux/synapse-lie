@@ -89,7 +89,7 @@ lie_status lie_cuda_qwen4exp_moe_plan(
     if (!a || !out || a->abi_version != LIE_CUDA_QWEN4EXP_MOE_ABI ||
         a->struct_bytes != sizeof(*a) || a->mode>LIE_CUDA_QMM_PREFILL || !a->rows || a->rows > 65535u / ROUTES ||
         a->input_stride < HIDDEN || a->input_stride > INT_MAX || !a->stream ||
-        !isfinite(a->swiglu_limit) || a->swiglu_limit < 0.f)
+        !isfinite(a->swiglu_limit) || a->swiglu_limit < 0.f || a->shared_expert_fused>1u)
         return invalid(e, "Invalid Qwen4Exp MoE ABI, dimensions, stream or activation limit");
 
     if(a->decode_launch.abi_version) {
@@ -97,6 +97,7 @@ lie_status lie_cuda_qwen4exp_moe_plan(
         if(launch_st!=LIE_OK)return launch_st;
     } else if(a->decode_launch.struct_bytes||a->decode_launch.iq2_blocks||
               a->decode_launch.q2_blocks||a->decode_launch.gate_up_blocks||
+              a->decode_launch.shared_q2_blocks||a->decode_launch.shared_gate_up_blocks||
               a->decode_launch.device)
         return invalid(e,"Empty Qwen4Exp MoE decode launch must be all zero");
     const uint64_t router_dims[2] = {HIDDEN, ROUTED};
@@ -114,6 +115,10 @@ lie_status lie_cuda_qwen4exp_moe_plan(
         !native_dense_shape(&a->shared_up, 2, shared_gate_dims) ||
         !native_dense_shape(&a->shared_down, 2, shared_down_dims))
         return invalid(e, "Qwen4Exp MoE dense or routed tensor views differ from the source profile");
+    if(a->shared_expert_fused &&
+       (a->shared_gate.type!=LIE_GGUF_Q8_0 || a->shared_up.type!=LIE_GGUF_Q8_0 ||
+        a->shared_down.type!=LIE_GGUF_Q8_0))
+        return invalid(e,"Fused Qwen4Exp shared expert requires original Q8_0 matrices");
 
     uint64_t id_rows, input_elements, router_bytes, shared_router_bytes;
     uint64_t iq2_weight_bytes, down_weight_bytes, shared_gate_bytes, shared_up_bytes,

@@ -86,7 +86,7 @@ int main(void) {
     assert(lie_cuda_qwen4exp_gate_up_plan(&gate_up,&gate_up_sizes,&error)==LIE_INVALID);
 
     const lie_cuda_qwen4exp_expert_launch prepared={
-        LIE_CUDA_QWEN4EXP_EXPERT_LAUNCH_ABI,sizeof(prepared),4u,8u,2u,0};
+        LIE_CUDA_QWEN4EXP_EXPERT_LAUNCH_ABI,sizeof(prepared),4u,8u,2u,3u,5u,0};
     grouped_plan.prefill=0u;grouped_plan.route_tile=0u;
     gate_up.grouped_prefill=0u;gate_up.grouped_decode=1u;
     gate_up.decode_launch=prepared;gate_up.route_plan=grouped_plan;
@@ -112,5 +112,36 @@ int main(void) {
     assert(lie_cuda_qwen4exp_expert_plan(&down,&down_sizes,&error)==LIE_OK);
     assert(down_sizes.grid_output==1);
     assert(down_sizes.output_bytes==(uint64_t)4*5*2);
+    /* Q8 shared down uses logical K, never the routed Q2 padding. Reject a
+     * partial loan and unsupported geometry before any device operation. */
+    down.logical_k=640u;down.physical_k=768u;down.input_stride=640u;
+    down.shared_weights=(lie_cuda_span){(void *)(uintptr_t)0x90000000u,5u*20u*34u};
+    assert(lie_cuda_qwen4exp_expert_plan(&down,&down_sizes,&error)==LIE_OK);
+    assert(down_sizes.shared_weight_bytes==5u*20u*34u);
+    down.input_per_route=0u;
+    assert(lie_cuda_qwen4exp_expert_plan(&down,&down_sizes,&error)==LIE_INVALID);
+    down.input_per_route=1u;down.logical_k=639u;
+    assert(lie_cuda_qwen4exp_expert_plan(&down,&down_sizes,&error)==LIE_INVALID);
+    down.logical_k=640u;down.shared_weights.bytes=0u;
+    assert(lie_cuda_qwen4exp_expert_plan(&down,&down_sizes,&error)==LIE_INVALID);
+    down.shared_weights.bytes=5u*20u*34u;
+    down.x=(lie_cuda_span){(void *)(uintptr_t)0x10000000u,4u*640u*2u};
+    down.weights=(lie_cuda_span){(void *)(uintptr_t)0x20000000u,8u*5u*3u*84u};
+    down.expert_ids=(lie_cuda_span){(void *)(uintptr_t)0x30000000u,4u*4u};
+    down.output=(lie_cuda_span){(void *)(uintptr_t)0x40000000u,4u*5u*2u};
+    down.status=(lie_cuda_span){(void *)(uintptr_t)0x50000000u,4u};
+    assert(lie_cuda_qwen4exp_expert_validate(&down,&down_sizes,&error)==LIE_OK);
+    --down.shared_weights.bytes;
+    assert(lie_cuda_qwen4exp_expert_validate(&down,&down_sizes,&error)==LIE_INVALID);
+    ++down.shared_weights.bytes;down.shared_weights.data=down.output.data;
+    assert(lie_cuda_qwen4exp_expert_validate(&down,&down_sizes,&error)==LIE_INVALID);
+    gate_up.grouped_decode=0u;
+    gate_up.shared_gate_weights=(lie_cuda_span){(void *)(uintptr_t)0x80000000u,640u*80u*34u};
+    assert(lie_cuda_qwen4exp_gate_up_plan(&gate_up,&gate_up_sizes,&error)==LIE_INVALID);
+    gate_up.shared_up_weights=(lie_cuda_span){(void *)(uintptr_t)0x81000000u,640u*80u*34u};
+    assert(lie_cuda_qwen4exp_gate_up_plan(&gate_up,&gate_up_sizes,&error)==LIE_OK);
+    assert(gate_up_sizes.shared_gate_weight_bytes==640u*80u*34u);
+    gate_up.shared_gate_weights.bytes=0u;
+    assert(lie_cuda_qwen4exp_gate_up_plan(&gate_up,&gate_up_sizes,&error)==LIE_INVALID);
     return 0;
 }

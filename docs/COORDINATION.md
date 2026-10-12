@@ -1,5 +1,58 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark heterogeneous shared Q8 qualification — October 12, 2026
+
+R3 exits0: retained routed checks and24 heterogeneous phase oracles pass,
+non-shared routed results stay bitwise equal, and functional2048+1/TG4 executes
+both fusion phases with grouped decode. All18 collected hashes/1027 source
+hashes and119 actual link inputs verify. One CUDA unit/fixture rebuild reuses
+the checked unchanged R2 C/CUDA artifacts. Release04:38:53.195261 UTC and fresh
+two-scan closure verify owned identities/groups absent, compute empty, original
+lease free and unchanged model metadata. A prior SSH connection attempt timed
+out before staging; its actual exit255 is preserved, and a read-only check
+confirmed the same boot before fresh R3 admission. No future grant remains.
+Independent PP/TG speed and original-reference quality are not accepted.
+
+R2 compiles/links successfully. The retained expert suite passes; the new
+fixture stops because decode16 needs more route items than its prefill64
+allocation. No model runs. Release04:33:02.274612 UTC and two fresh scans
+confirm owned identities/groups absent, compute empty, original lease free
+and model metadata unchanged. R3 corrects the fixture capacity and reduces
+Q8 decode loads to each lane's eight consumed bytes, with disjoint routed/
+shared stage lifetimes. Unchanged R2 source/link artifacts are checked and
+reused; only one CUDA unit and one fixture rebuild. Dedicated `.158`
+authorization conditionally admits `qwen38-shared-q8-build-numeric-20261012-r3`,
+plan SHA256 `b1e501847267766a402ed6bfc28a0dfecf5e9fe9146f8e2b93060273d6373387`,
+with the same bounded numerical/functional scope and fresh original lease.
+
+R1 exits1 at CUDA compilation: the new shared helper needed explicit template
+arguments. No fixture or model runs. Its artifacts are collected; original
+lease release is04:30:35.281670 UTC. Two fresh scans verify owned identities/
+groups absent, compute empty, model metadata unchanged and original lease free.
+R2 corrects template deduction and dead-branch warnings with the same bounded
+scope. Dedicated `.158` authorization conditionally admits
+`qwen38-shared-q8-build-numeric-20261012-r2`, frozen plan SHA256
+`1bc1a773e65b986ed38d08a8e2af8239760d0d6d7cd11908bc21b55c54879ab3`,
+requiring fresh original EX|NB admission and the same observation/closure.
+
+The Q8 policy window is strongly closed with the original lease free at
+04:04:17.990076 UTC. Dedicated `.158` authorization conditionally admits
+`qwen38-shared-q8-build-numeric-20261012-r1`, frozen plan SHA256
+`7ac9b47e2f5ec2ba505b889e49d42f149fe8d7570bc5dd2cb43a1939448ace6c`.
+Three CUDA/23 C affected linked units and one fixture rebuild from checked119
+parent inputs, preserving unchanged archive members. The existing expert suite
+is extended with24 heterogeneous Q8 phase oracles and bitwise routed baselines,
+covering original F16 scales, signed I8, two-byte weight alignment, odd strides,
+tail N/K and16/64-route items. After numerical success, one functional model
+2048+1/TG4 run uses both shared fusion phases, grouped decode, context262144,
+BF16 KV and90,000MiB device/host bounds, no warmup/MTP/SSD KV. Build/fixture/model
+outer limits are900/300/600 seconds. Fresh host/boot/GPU/empty-compute/model-stat
+checks and original EX|NB lease66306:35395086 precede staging. Firmware-margin
+thermal and owned-tree pidfd observation, collection/hash and fresh two-scan
+closure apply. No `.157`, payload hash/conversion, install, tuning, service,
+foreign termination, PP/TG performance or reference-quality acceptance or
+future grant is included. Prefill/decode selection remains independently opt-in.
+
 ## Dedicated Spark Q8 source row/split policy — October 12, 2026
 
 This window exits0 and is collected/hash verified and strongly closed.

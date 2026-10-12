@@ -25,7 +25,7 @@ lie_status lie_cuda_qwen4exp_expert_launch_validate(
     const lie_cuda_qwen4exp_expert_launch *p,lie_error *e) {
     if(!p||p->abi_version!=LIE_CUDA_QWEN4EXP_EXPERT_LAUNCH_ABI||
        p->struct_bytes!=sizeof(*p)||!p->iq2_blocks||!p->q2_blocks||
-       !p->gate_up_blocks||p->device<0)
+       !p->gate_up_blocks||!p->shared_q2_blocks||!p->shared_gate_up_blocks||p->device<0)
         return invalid(e,"Invalid Qwen4Exp grouped-decode launch descriptor");
     return LIE_OK;
 }
@@ -86,7 +86,11 @@ lie_status lie_cuda_qwen4exp_expert_plan(
          a->weight_type != LIE_CUDA_QWEN4EXP_EXPERT_Q2_K) ||
         (a->weight_type == LIE_CUDA_QWEN4EXP_EXPERT_IQ2_XXS &&
          a->logical_k != a->physical_k) || a->grouped_prefill > 1u || a->grouped_decode > 1u ||
-        (a->grouped_prefill && a->grouped_decode))
+        (a->grouped_prefill && a->grouped_decode) ||
+        ((!a->shared_weights.data) != (!a->shared_weights.bytes)) ||
+        (a->shared_weights.data &&
+         (a->weight_type != LIE_CUDA_QWEN4EXP_EXPERT_Q2_K ||
+          a->shared_expert_id != a->experts || !a->input_per_route || a->logical_k%32u)))
         return invalid(e, "Invalid Qwen4Exp Q2 expert ABI, dimensions or source format");
 
     const uint64_t block_bytes =
@@ -130,6 +134,8 @@ lie_status lie_cuda_qwen4exp_expert_plan(
         .weight_bytes = weights,
         .expert_id_bytes = id_count * 4u,
         .output_bytes = output_count * output_element_bytes,
+        .shared_weight_bytes = a->shared_weights.data ?
+            (uint64_t)a->output_rows*(a->logical_k/32u)*34u : 0u,
         .grid_rows = (uint32_t)id_count,
         .grid_output = (a->output_rows + column_tile - 1u) / column_tile,
         .grid_groups = (uint32_t)grid_groups,
@@ -153,11 +159,13 @@ lie_status lie_cuda_qwen4exp_expert_validate(
         !span_valid(a->weights, s.weight_bytes, 2) ||
         !span_valid(a->expert_ids, s.expert_id_bytes, 4) ||
         !span_valid(a->output, s.output_bytes, a->output_bf16 ? 2u : 4u) ||
-        !span_valid(a->status, 4, 4))
+        !span_valid(a->status, 4, 4) ||
+        (s.shared_weight_bytes && !span_valid(a->shared_weights,s.shared_weight_bytes,2u)))
         return invalid(e, "Invalid Qwen4Exp Q2 expert stream or buffer span");
-    const lie_cuda_span spans[] = {a->x, a->weights, a->expert_ids, a->output, a->status};
+    const lie_cuda_span spans[] = {a->x, a->weights, a->expert_ids, a->output, a->status,
+        a->shared_weights};
     const uint64_t sizes[] = {s.input_bytes, s.weight_bytes, s.expert_id_bytes,
-                              s.output_bytes, 4u};
+                              s.output_bytes, 4u, s.shared_weight_bytes};
     for (size_t i = 0; i < sizeof(spans) / sizeof(spans[0]); ++i)
         for (size_t j = i + 1; j < sizeof(spans) / sizeof(spans[0]); ++j)
             if (overlaps(spans[i], sizes[i], spans[j], sizes[j]))
@@ -181,7 +189,10 @@ lie_status lie_cuda_qwen4exp_gate_up_plan(
         a->shared_expert_id != a->experts || a->grouped_prefill > 1u ||
         a->grouped_decode > 1u || (a->grouped_prefill && a->grouped_decode) ||
         !isfinite(a->swiglu_limit) ||
-        a->swiglu_limit < 0.f)
+        a->swiglu_limit < 0.f ||
+        ((!a->shared_gate_weights.data) != (!a->shared_gate_weights.bytes)) ||
+        ((!a->shared_up_weights.data) != (!a->shared_up_weights.bytes)) ||
+        ((!a->shared_gate_weights.data) != (!a->shared_up_weights.data)))
         return invalid(e, "Invalid Qwen4Exp IQ2_XXS gate/up geometry or epilogue");
 
     const uint64_t routed_rows = (uint64_t)a->rows * a->top_k;
@@ -227,6 +238,10 @@ lie_status lie_cuda_qwen4exp_gate_up_plan(
         .up_weight_bytes = weight_rows * weight_blocks * 66u,
         .expert_id_bytes = routed_rows * 4u,
         .output_bytes = output_elements * 2u,
+        .shared_gate_weight_bytes = a->shared_gate_weights.data ?
+            (uint64_t)a->output_rows*(a->physical_k/32u)*34u : 0u,
+        .shared_up_weight_bytes = a->shared_up_weights.data ?
+            (uint64_t)a->output_rows*(a->physical_k/32u)*34u : 0u,
         .grid_rows = (uint32_t)routed_rows,
         .grid_output = (a->output_rows + column_tile - 1u) / column_tile,
         .grid_groups = (uint32_t)grid_groups,
@@ -251,12 +266,15 @@ lie_status lie_cuda_qwen4exp_gate_up_validate(
         !span_valid(a->up_weights, s.up_weight_bytes, 2u) ||
         !span_valid(a->expert_ids, s.expert_id_bytes, 4u) ||
         !span_valid(a->output, s.output_bytes, 2u) ||
-        !span_valid(a->status, 4u, 4u))
+        !span_valid(a->status, 4u, 4u) ||
+        (s.shared_gate_weight_bytes &&
+         (!span_valid(a->shared_gate_weights,s.shared_gate_weight_bytes,2u) ||
+          !span_valid(a->shared_up_weights,s.shared_up_weight_bytes,2u))))
         return invalid(e, "Invalid Qwen4Exp IQ2_XXS gate/up loan span");
     const lie_cuda_span spans[] = {a->x, a->gate_weights, a->up_weights,
-        a->expert_ids, a->output, a->status};
+        a->expert_ids, a->output, a->status,a->shared_gate_weights,a->shared_up_weights};
     const uint64_t sizes[] = {s.input_bytes, s.gate_weight_bytes, s.up_weight_bytes,
-        s.expert_id_bytes, s.output_bytes, 4u};
+        s.expert_id_bytes, s.output_bytes, 4u,s.shared_gate_weight_bytes,s.shared_up_weight_bytes};
     for (size_t i = 0; i < sizeof(spans) / sizeof(spans[0]); ++i)
         for (size_t j = i + 1u; j < sizeof(spans) / sizeof(spans[0]); ++j)
             if (overlaps(spans[i], sizes[i], spans[j], sizes[j]))

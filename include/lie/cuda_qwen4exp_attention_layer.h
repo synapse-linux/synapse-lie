@@ -9,7 +9,7 @@
 extern "C" {
 #endif
 
-#define LIE_CUDA_QWEN4EXP_ATTENTION_LAYER_ABI 6u
+#define LIE_CUDA_QWEN4EXP_ATTENTION_LAYER_ABI 7u
 typedef struct {
     uint32_t abi_version,struct_bytes;
     lie_cuda_qwen4exp_hc_readout_args attention_readout;

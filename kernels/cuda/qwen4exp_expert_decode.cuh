@@ -179,10 +179,94 @@ __device__ __forceinline__ void compute(float (&acc)[MATRICES][4][GROUPED?4:2],
             }
 }
 
+/* The shared expert retains its original Q8_0 groups (F16 scale +32 I8).
+ * It uses the same N32 warp/quad mapping and two register stages as routed
+ * decode. Integer BF16 MMA precedes one ordered F32 scale FMA per K32 group;
+ * no Q2 requantization, shared staging or persistent decoded plane. */
+template<unsigned MATRICES,bool GROUPED> struct q8_stage {
+    uint4 x,xb,raw[MATRICES][4];
+    float scale[MATRICES][4];
+};
+template<unsigned MATRICES,bool GROUPED>
+__device__ __forceinline__ void load_q8(q8_stage<MATRICES,GROUPED> &s,
+    const B *x,const B *xb,bool v0,bool v1,const uint8_t *w0,const uint8_t *w1,
+    unsigned group,unsigned logical_k,unsigned first,unsigned output_rows,unsigned lane) {
+    s.x=v0?activation<32u,GROUPED>(x,group,logical_k,lane):uint4{};
+    if constexpr(GROUPED)s.xb=v1?activation<32u,true>(xb,group,logical_k,lane):uint4{};
+    const uint64_t row_bytes=(uint64_t)(logical_k/32u)*34u;
+    #pragma unroll
+    for(unsigned m=0;m<MATRICES;++m)
+        #pragma unroll
+        for(unsigned j=0;j<4u;++j) {
+            const unsigned row=first+j*8u+(lane>>2u);
+            s.raw[m][j]={};s.scale[m][j]=0.f;
+            if(row>=output_rows)continue;
+            const uint8_t *block=(m?w1:w0)+(uint64_t)row*row_bytes+(group/32u)*34u;
+            s.scale[m][j]=__half2float(__ushort_as_half(nc_half(block)));
+            /* B needs this quad lane's contiguous8 values only. Keep an
+             * eight-byte encoded register fragment, not all32 source bytes. */
+            s.raw[m][j]=nc_words<2u>(block+2u+(lane&3u)*8u);
+        }
+}
+__device__ __forceinline__ float q8_integer(uint4 raw,unsigned k) {
+    const unsigned packed=word(raw,k/4u);
+    return (float)(int8_t)(packed>>((k&3u)*8u));
+}
+template<unsigned MATRICES,bool GROUPED>
+__device__ __forceinline__ void compute_q8(float (&acc)[MATRICES][4][GROUPED?4:2],
+    const q8_stage<MATRICES,GROUPED> &s,unsigned lane) {
+    float dot[MATRICES][4][4]={};
+    const unsigned t=lane&3u;
+    #pragma unroll
+    for(unsigned step=0;step<2u;++step) {
+        uint32_t a[4]={word(s.x,step*2u),0u,word(s.x,step*2u+1u),0u};
+        if constexpr(GROUPED) {a[1]=word(s.xb,step*2u);a[3]=word(s.xb,step*2u+1u);}
+        #pragma unroll
+        for(unsigned m=0;m<MATRICES;++m)
+            #pragma unroll
+            for(unsigned j=0;j<4u;++j) {
+                const uint4 raw=s.raw[m][j];
+                const unsigned k=step*4u;
+                const unsigned b0=lie_bf16_vector::pack_pair(q8_integer(raw,k),q8_integer(raw,k+1u));
+                const unsigned b1=lie_bf16_vector::pack_pair(q8_integer(raw,k+2u),q8_integer(raw,k+3u));
+                qmm_frag::mma(dot[m][j],a,b0,b1);
+            }
+    }
+    #pragma unroll
+    for(unsigned m=0;m<MATRICES;++m)
+        #pragma unroll
+        for(unsigned j=0;j<4u;++j)
+            #pragma unroll
+            for(unsigned v=0;v<(GROUPED?4u:2u);++v) {
+                const unsigned source=(t*2u+(v&1u))*4u;
+                acc[m][j][v]=__fmaf_rn(dot[m][j][v],
+                    __shfl_sync(0xffffffffu,s.scale[m][j],source),acc[m][j][v]);
+            }
+}
+template<unsigned MATRICES,bool GROUPED>
+__device__ __forceinline__ void shared_q8_projection(
+    float (&acc)[MATRICES][4][GROUPED?4:2],const B *x,const B *xb,
+    bool v0,bool v1,const uint8_t *w0,const uint8_t *w1,unsigned logical_k,
+    unsigned first,unsigned output_rows,unsigned lane) {
+    q8_stage<MATRICES,GROUPED> stages[DEPTH];
+    const unsigned groups=logical_k/32u;
+    #pragma unroll
+    for(unsigned d=0;d<DEPTH;++d)if(d<groups)
+        load_q8(stages[d],x,xb,v0,v1,w0,w1,d*32u,logical_k,first,output_rows,lane);
+    for(unsigned g0=0;g0<groups;g0+=DEPTH)
+        #pragma unroll
+        for(unsigned d=0;d<DEPTH;++d)if(g0+d<groups) {
+            compute_q8(acc,stages[d],lane);
+            if(g0+d+DEPTH<groups)
+                load_q8(stages[d],x,xb,v0,v1,w0,w1,(g0+d+DEPTH)*32u,
+                    logical_k,first,output_rows,lane);
+        }
+}
+
 /* Each warp owns one (route-item,N32) unit. Grouped items have <=16
  * routes, mapped to gq and gq+8 exactly as the source Spark decode. The direct
  * specialization retains one row for the qualified baseline. No CTA staging. */
-template<bool IQ2,bool GATE,bool GROUPED=false>
+template<bool IQ2,bool GATE,bool GROUPED=false,bool SHARED=false>
 __global__ void __launch_bounds__(WARPS*32u) kernel(
     const B *__restrict__ x,const uint8_t *__restrict__ w0,
     const uint8_t *__restrict__ w1,const int32_t *__restrict__ ids,
@@ -191,7 +275,8 @@ __global__ void __launch_bounds__(WARPS*32u) kernel(
     unsigned output_rows,unsigned physical_k,unsigned logical_k,
     unsigned input_stride,unsigned top_k,unsigned experts,
     unsigned shared_expert_id,unsigned input_per_route,unsigned output_bf16,
-    float limit,unsigned *status,uint64_t units) {
+    float limit,unsigned *status,uint64_t units,
+    const uint8_t *shared_w0=nullptr,const uint8_t *shared_w1=nullptr) {
     constexpr unsigned GROUP=IQ2?32u:16u,MATRICES=GATE?2u:1u;
     const unsigned lane=threadIdx.x&31u,gq=lane>>2u,columns=(output_rows+31u)/32u;
     if constexpr(GROUPED) {
@@ -215,9 +300,9 @@ __global__ void __launch_bounds__(WARPS*32u) kernel(
             const bool shared=shared_expert_id&&id==(int)shared_expert_id;
             if(!shared&&!lane)atomicOr(status,1u);
         }
-        stage<IQ2,MATRICES,GROUPED> stages[DEPTH];
         float acc[MATRICES][4][GROUPED?4:2]={};
         if(valid) {
+            stage<IQ2,MATRICES,GROUPED> stages[DEPTH];
             const unsigned input_row=input_per_route?route:route/top_k;
             const unsigned input_row_b=input_per_route?route_b:route_b/top_k;
             const B *row_x=x+(uint64_t)input_row*input_stride;
@@ -240,6 +325,15 @@ __global__ void __launch_bounds__(WARPS*32u) kernel(
                                 (g+DEPTH)*GROUP,logical_k,row_bytes,first,output_rows,lane);
                     }
                 }
+            }
+        }
+        else {
+            if constexpr(SHARED)if(shared_expert_id&&id==(int)shared_expert_id) {
+                const unsigned row=input_per_route?route:route/top_k;
+                const unsigned row_b=input_per_route?route_b:route_b/top_k;
+                shared_q8_projection<MATRICES,GROUPED>(acc,x+(uint64_t)row*input_stride,
+                    x+(uint64_t)row_b*input_stride,v0,v1,shared_w0,shared_w1,
+                    logical_k,first,output_rows,lane);
             }
         }
         #pragma unroll

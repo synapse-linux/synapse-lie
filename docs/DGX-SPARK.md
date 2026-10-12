@@ -53,6 +53,16 @@ path. All648 original-planner comparisons,61 independent decode checks and
 104 cluster/buffered cases pass. Prefill is unchanged. The model transition
 passes with a changed final ID after split-order adaptation. Original-reference
 quality and phase-specific speed acceptance remain separate gates.
+The shared Q8 expert now optionally joins the IQ2 gate/up/SwiGLU and Q2 down
+route launches. `--shared-experts separate|prefill|decode|both` selects each
+phase independently; default separate retains the preceding shared dispatch.
+All24 heterogeneous phase oracles and routed bitwise comparisons pass, as
+does the original-model2048+1/TG4 case with both phases selected. Prefill uses
+swizzled register MMA and two encoded K64 stages; decode uses N32 warp units,
+two register stages and native-scale K32 dot/FMA. It removes five separate
+shared calls when active, without repacking the resident Q8 weights. New
+decode resource costs and deliberately changed shared accumulation order are
+recorded in PROGRESS; numerical success alone does not select a phase for speed.
 
 The reference branch `feature/dgx-spark` starts from `develop` and incorporates
 qualified checkpoint `07427b1`. Its owned C17/CUDA text engine executes all 48

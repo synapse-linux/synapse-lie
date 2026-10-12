@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-#define LIE_CUDA_QWEN4EXP_MOE_ABI 6u
+#define LIE_CUDA_QWEN4EXP_MOE_ABI 7u
 typedef struct {
     uint32_t abi_version, struct_bytes, rows, input_stride,mode;
     float swiglu_limit;
@@ -28,6 +28,9 @@ typedef struct {
     /* Zero descriptor retains direct-route decode. A prepared descriptor
      * selects grouped16 decode only; prefill keeps its independent path. */
     lie_cuda_qwen4exp_expert_launch decode_launch;
+    /* Phase-local candidate: Q8 shared gate/up/down join routed kernels.
+     * Zero preserves the separately dispatched shared expert. */
+    uint32_t shared_expert_fused;
 } lie_cuda_qwen4exp_moe_args;
 
 typedef struct {

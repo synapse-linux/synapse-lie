@@ -8,7 +8,7 @@ static const void *stream = (const void *)(uintptr_t)0x1000;
 static const void *status = (const void *)(uintptr_t)0x2000;
 static int order[10];
 static uint32_t used;
-static uint32_t expected_rows=1u,expected_grouped,expected_decode;
+static uint32_t expected_rows=1u,expected_grouped,expected_decode,expected_fused;
 #define HAS_ROUTE (expected_grouped||expected_decode)
 
 static void step(int value) {
@@ -60,6 +60,8 @@ lie_status lie_cuda_qwen4exp_gate_up_enqueue_views(
         a->route_plan.route_tile==0&&a->route_plan.picks.data==a->expert_ids.data);
     assert(a->grouped_decode==expected_decode);
     if(expected_decode)assert(a->decode_launch.gate_up_blocks==2u);
+    assert(a->shared_gate_weights.data==(expected_fused?(void *)(uintptr_t)0x4040:NULL));
+    assert(a->shared_up_weights.data==(expected_fused?(void *)(uintptr_t)0x4050:NULL));
     step(HAS_ROUTE?3:2); /* Clear status before producing faults. */
     return LIE_OK;
 }
@@ -70,7 +72,7 @@ lie_status lie_cuda_qwen4exp_dense_mm_enqueue(
     lie_error *e) {
     (void)x;
     (void)e;
-    assert(w && rows == expected_rows && stride >= 640 && q == stream);
+    assert(!expected_fused && w && rows == expected_rows && stride >= 640 && q == stream);
     assert(output_f32 == 1 || output_f32 == 0);
     if (out.data == (void *)(uintptr_t)0x3010) step(HAS_ROUTE?4:3);
     else if (out.data == (void *)(uintptr_t)0x3020) step(HAS_ROUTE?5:4);
@@ -114,6 +116,7 @@ lie_status lie_cuda_qwen4exp_expert_enqueue_view_sticky(
         a->route_plan.route_tile==0&&a->route_plan.picks.data==a->expert_ids.data);
     assert(a->grouped_decode==expected_decode);
     if(expected_decode)assert(a->decode_launch.q2_blocks==8u);
+    assert(a->shared_weights.data==(expected_fused?(void *)(uintptr_t)0x4060:NULL));
     step(HAS_ROUTE?7:6); /* OR down faults without clearing gate/up status. */
     return LIE_OK;
 }
@@ -176,7 +179,7 @@ int main(void) {
     expected_grouped=0u;expected_decode=1u;used=0u;
     a.mode=LIE_CUDA_QMM_DECODE;
     a.decode_launch=(lie_cuda_qwen4exp_expert_launch){
-        LIE_CUDA_QWEN4EXP_EXPERT_LAUNCH_ABI,sizeof(a.decode_launch),4u,8u,2u,0};
+        LIE_CUDA_QWEN4EXP_EXPERT_LAUNCH_ABI,sizeof(a.decode_launch),4u,8u,2u,3u,5u,0};
     assert(lie_cuda_qwen4exp_moe_enqueue(&a,&e)==LIE_OK);
     assert(used==9u);
     for(uint32_t i=0;i<9u;++i)assert(order[i]==(int)i+1);
@@ -185,5 +188,18 @@ int main(void) {
     assert(lie_cuda_qwen4exp_moe_enqueue(&a,&e)==LIE_OK);
     assert(used==9u);
     for(uint32_t i=0;i<9u;++i)assert(order[i]==(int)i+1);
+    /* A fused phase has only router, optional route plan, gate/up and sticky
+     * down. Shared matrices must reach those leaves; no separate FFN calls. */
+    expected_fused=1u;a.shared_expert_fused=1u;
+    for(uint32_t phase=0u;phase<3u;++phase) {
+        expected_grouped=phase==0u;expected_decode=phase==2u;used=0u;
+        a.mode=expected_grouped?LIE_CUDA_QMM_PREFILL:LIE_CUDA_QMM_DECODE;
+        if(phase==1u)a.decode_launch=(lie_cuda_qwen4exp_expert_launch){0};
+        if(phase==2u)a.decode_launch=(lie_cuda_qwen4exp_expert_launch){
+            LIE_CUDA_QWEN4EXP_EXPERT_LAUNCH_ABI,sizeof(a.decode_launch),4u,8u,2u,3u,5u,0};
+        assert(lie_cuda_qwen4exp_moe_enqueue(&a,&e)==LIE_OK);
+        assert(used==(HAS_ROUTE?4u:3u));
+        assert(order[0]==1&&order[used-2u]==(HAS_ROUTE?3:2)&&order[used-1u]==(HAS_ROUTE?7:6));
+    }
     return 0;
 }

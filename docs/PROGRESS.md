@@ -4,6 +4,41 @@
 
 ## DGX Spark Antirez Qwen3.8 path — October 12, 2026
 
+The original Q8 shared expert now has heterogeneous gate/up and down routes
+alongside IQ2/Q2. The C runtime and physical-token client expose independent
+`--shared-experts separate|prefill|decode|both` selection, default separate.
+When selected, those two expert launches replace the five separate shared
+gate/up/SwiGLU/down/pack calls. Decode has native-scale K32 dot/FMA and two
+register stages; grouped prefill has swizzled register MMA, two encoded K64
+stages and bounded aligned copies from original Q8 bytes. No resident weights
+are converted. Seven CPU composition/span/state/workspace/bootstrap checks
+pass normally and with ASan/UBSan. All24 new GPU phase comparisons pass
+independent Q8 oracles, and non-shared routed outputs remain bitwise equal to
+the retained specializations. The18-case routed suite, five gate/up cases,
+stride/invalid-ID and route/sticky-fault checks pass too. The original-model
+2048+1/TG4 run exits0 with both fusion phases and grouped decode selected,
+producing IDs `[28699,378,2058,1996]`. Its changed decode arithmetic uses an
+unsplit Q8 shared projection, so this is functional evidence, not reference
+quality or a throughput comparison.
+
+[Collection review](../evidence/qwen38-antirez-dgxspark/qwen38-shared-q8-build-numeric-20261012-r3/collection-review.json)
+verifies18 artifact hashes/1027 source hashes and119 checked link inputs.
+Client SHA256: `ed955d25776f11b43979adb58d9c01ddb021ba075a52dd223c1816d296a88550`.
+R2 compiled three CUDA/23 C units; R3 reused unchanged artifacts, rebuilding
+only one CUDA unit and the corrected fixture. R1's template-deduction failure
+and R2's insufficient fixture route-item allocation remain preserved; neither
+attempt reached the model. R3 loads only each lane's consumed8 Q8 bytes and
+separates routed/shared register-stage lifetimes. The12 heterogeneous prefill
+entries report47..140 registers and zero stack. Heterogeneous grouped decode
+reports gate/up255 registers/24 stack bytes and down166/0; direct gate/up250/0
+and down127/16. Reported LOCAL bytes are zero, static shared1024 on decode;
+these resource figures do not establish zero machine spills or a speed gain.
+Release04:38:53.195261 UTC and fresh two-scan closure find owned groups absent,
+compute empty, original lease free and model metadata unchanged. A preceding
+R3 SSH connection timeout occurred before staging and is preserved separately.
+No future grant remains. PP/TG speed and original-reference quality stay open;
+the default shared path stays separate. Stable checklist scope/numbering is unchanged.
+
 Q8 workspace decode now uses source BM16/32/64 and the source split policy:
 target 160 column CTAs independent of M, at least eight K32 groups per slice,
 at most32 slices and the N2560/K6144 override of8. All three row tiles support
@@ -36,8 +71,9 @@ bytes. Source BM16/32/64 entries report zero stack; retained BM128 reports
 Release04:04:17.990076 UTC and fresh two-scan closure verify owned groups
 absent, compute empty, original lease free and model metadata unchanged.
 No future grant remains. Q8 source row/split and prefill HC arithmetic gaps
-are now closed for runtime execution. Heterogeneous shared-expert fusion,
-original-reference quality and independent PP/TG acceptance remain open;
+are now closed for runtime execution. Heterogeneous shared-expert fusion was
+still open at that checkpoint and is subsequently qualified above.
+Original-reference quality and independent PP/TG acceptance remain open;
 existing hardware checklist numbering and scope are unchanged.
 
 Prefill HC now follows the source CUDA eleven-slot weighted combination:
@@ -409,7 +445,7 @@ metadata-audit attempts retain their actual exit 1 because the reporting script
 omitted these auxiliary type IDs; the corrected inventory exits 0.
 
 Source review is against `feature/dgx-spark@89eb38d9`: the current CUDA tree
-adds22 paths and changes no original numerical CUDA file. Retaining those files
+adds23 paths and changes no original numerical CUDA file. Retaining those files
 does not mean the Q2 client dispatches the original affine quantized matmul.
 Different stored encodings require adapting the algorithm to Q8/IQ2/Q2; they
 do not justify leaving the following implementation differences unresolved.
@@ -421,7 +457,7 @@ do not justify leaving the following implementation differences unresolved.
 | Expert decode scheduling/stores | Warp units cover32 output columns, two register stages, direct paired epilogues and vectorized nonallocating loads. Grouped route items and prepared occupancy capacity bound the grid. | N32/four-warp units, two register stages, bounded original payload loads and paired F32/BF16 epilogues execute. Optional grouped16 route-item mapping and exact-symbol occupancy capacities are implemented and pass23 direct/grouped bitwise comparisons; decode speed acceptance remains open. |
 | Routing | Build the shared expert route plan for decode and prefill. | Explicit prefill groups routes, including one token. Opt-in grouped decode now shares the plan; direct IDs remain the default pending independent TG acceptance. |
 | Down/weighted-combine precision | Decode down retains F32 contributions; HC combines all11 slots with ordered F32 FMAs, one BF16 branch rounding and one BF16 residual FMA. Prefill down uses BF16. | Both precision paths now match the source CUDA sequence in42 independent GPU cases:26 BF16 prefill and16 F32 decode, plain/fused, including model functional transition. Original-reference quality and phase-specific speed remain unqualified. |
-| Shared numerical mechanisms | GDN/QSA/PLE, graph capture, split-K and HC reductions/fusions. Shared experts join routed gate/up/down dispatch. | Imported kernels and adapted paths execute in traces. The heterogeneous IQ2/Q2 routed plus Q8 shared path still uses separate shared gate/up/SwiGLU/down/pack calls; adapting source shared fusion remains open. Checkpoint preservation is not complete original-reference parity. |
+| Shared numerical mechanisms | GDN/QSA/PLE, graph capture, split-K and HC reductions/fusions. Shared experts join routed gate/up/down dispatch. | Imported kernels and adapted paths execute in traces. Optional heterogeneous IQ2/Q2 plus Q8 shared fusion replaces five separate shared calls with shared routes in gate/up and down. Its24 phase oracles and bitwise routed baselines pass; both phases execute in the original-model functional check. Independent PP/TG selectors remain opt-in pending speed/quality acceptance. Checkpoint preservation is not complete original-reference parity. |
 | Request/controller integration | Serial request/prefix retention, full sampling and optional startup policies. | C17 asynchronous PLE/compute/state and decode graphs execute; this headless client uses physical IDs/greedy argmax. Full request/cache/sampler and HTTP binding remain separate integration work. |
 
 The extra component passes and expert scheduling differences are source-visible

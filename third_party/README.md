@@ -26,7 +26,7 @@ It retains `MIT AND Apache-2.0`, the existing TensorFold pin/license notices
 and the independently verified GGML IQ2 codebook. Raw groups use bounded vector
 nonallocating loads and native alignment fallbacks; no tensor is repacked or
 converted. C17 launch geometry and synthetic fixtures are first-party MIT.
-All four retained prefill numerical bodies remain byte-identical. The source,
+At that checkpoint all four retained prefill bodies were byte-identical. The source,
 compiled resource/PTX and independent phase-oracle receipts distinguish this
 port from still-open quality/performance gates. The subsequent grouped16
 adaptation retains the same provenance: source `gq`/`gq+8` route mapping,
@@ -35,6 +35,18 @@ stride. Its C17 runtime owns immutable capacities prepared for the three exact
 IQ2/Q2 CUDA symbols through the shared kernel-setup API. Grouped decode remains
 independently opt-in until its phase-specific performance is qualified.
 No DS4 or sibling-workspace source/artifact is introduced.
+
+The subsequent shared Q8 specialization in `qwen4exp_expert_decode.cuh` and
+new `kernels/cuda/qwen4exp_shared_q8_prefill.cuh` adapt the same retained
+Spark/TensorFold route dispatch, register MMA, swizzled activation and fused
+epilogue mechanisms to heterogeneous original IQ2/Q2 plus Q8_0 weights. Both
+retain `MIT AND Apache-2.0` and the existing TensorFold pin/license notices.
+Encoded Q8 fragments preserve native F16 scales and original34-byte groups;
+temporary padding supports bounded aligned copies without resident repacking.
+Routed-only specializations remain available; source arithmetic for routed
+experts is unchanged. The five exact decode symbols have C17-owned prepared
+capacities, and the immutable phase mask is first-party MIT. Fixtures/oracles
+are synthetic first-party MIT; no upstream, DS4 or sibling artifact is added.
 
 The grouped HC F32 decode path adapts the retained TensorFold CUDA
 `families/qwen4_exp/cuda/glue.py::_hc_writeback` and `hc_fused.py::_write_norm`

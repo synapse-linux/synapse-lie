@@ -2264,6 +2264,40 @@ Trial schema v1 adds `expert_decode` to record that choice. Prefill remains on
 its existing path regardless of the option. Numerical/functionality evidence
 does not qualify separate PP/TG performance or original-reference quality.
 
+Expert ABI7/gate-up ABI5 add optional original Q8 shared matrix loans.
+Expert `shared_weights` is Q8_0 [N,logical_K] and requires a shared sentinel,
+Q2_K routed weights, per-route input and logical_K divisible by32. Its byte
+extent excludes routed padding. Gate/up requires both Q8 loans or neither.
+Span/overflow/alignment/overlap and route-scratch checks include these loans;
+they stay alive until the ordered stream completes. Empty loans preserve
+zero shared slots and the separately dispatched shared FFN. With loans, the
+sentinel consumes its own route activation on down and writes the original
+slot directly. Other signed invalid IDs and sticky status retain their rules.
+The original resident IQ2/Q2/Q8 encodings do not change.
+
+Launch ABI2 adds `shared_q2_blocks` and `shared_gate_up_blocks` for the two
+exact heterogeneous grouped-decode symbols. Preparation queries all five
+symbols before capture; every capacity must be positive. Decode uses N32
+warp units, two register stages, native F16 Q8 scales and one ordered F32
+scale FMA after each K32 integer dot. Shared grouped prefill rounds each
+scaled Q8 weight once to BF16 for the unsplit F32 MMA chain, reusing swizzled
+activation fragments across routes. Its two encoded K64 stages use bounded
+aligned4-byte copies plus U16 header/tail loads within original34-byte groups.
+Gate/up keeps the existing BF16 SwiGLU epilogue. Routed-only specializations
+remain selectable independently.
+
+MoE ABI7 adds phase-local `shared_expert_fused` (0/1), requiring Q8_0 shared
+views when enabled. It passes shared matrices to both routed launches and
+skips separate gate/up/SwiGLU/down/pack calls. Existing workspace scratch
+remains reserved for compatibility. FFN/recurrent-layer/attention-layer/
+decoder/compute versions are7/8/7/5/8. Runtime-options ABI3 replaces its last
+reserved word with immutable `shared_expert_fusion`: bit0 prefill, bit1 decode.
+Options size stays unchanged; values beyond3 and older versions are rejected.
+The C owner rebinds the phase choice after graph bootstrap, before bindings
+and capture. `--shared-experts separate|prefill|decode|both` selects it in the
+physical-token benchmark, default separate; trial v1 records `shared_experts`.
+Each phase requires independent numerical, quality and performance acceptance.
+
 HC grouped ABI3 retains ABI2's layout, storage flag, span validation and
 borrowed lifetimes, while adopting source CUDA combination for BF16 prefill
 too: all eleven router weights enter ordered F32 FMAs, the branch rounds once

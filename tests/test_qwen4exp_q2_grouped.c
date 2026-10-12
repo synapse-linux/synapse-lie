@@ -630,6 +630,162 @@ done:
     return ok;
 }
 
+static unsigned shared_q8_checks;
+static float shared_q8_oracle(const uint16_t *x,const uint8_t *w,unsigned k,int decode) {
+    float sum=0.f;
+    for(unsigned group=0;group<k/32u;++group) {
+        const uint8_t *b=w+group*34u;const float scale=oracle_half(b);
+        float dot=0.f;
+        for(unsigned i=0;i<32u;++i) {
+            const float a=oracle_bf16(x[group*32u+i]),q=(float)(int8_t)b[2u+i];
+            if(decode)dot=fmaf(a,q,dot);
+            else sum=fmaf(a,oracle_bf16(bf16_bits(q*scale)),sum);
+        }
+        if(decode)sum=fmaf(dot,scale,sum);
+    }
+    return sum;
+}
+
+/* Actual heterogeneous launches, checked against an independent Q8 oracle
+ * and the retained routed specialization. Non-shared routes must be bitwise
+ * unchanged. Shared route activations differ from their token rows on down. */
+static int run_shared_q8_case(cudaStream_t stream,int gate,unsigned rows,
+    unsigned columns,unsigned logical,unsigned odd,unsigned tile) {
+    const unsigned top=11u,experts=gate?512u:16u,physical=gate?2560u:768u;
+    const unsigned stride=logical+odd,input_rows=rows*(gate?1u:top);
+    const size_t xb=(size_t)input_rows*stride*2u;
+    const size_t wb=(size_t)experts*columns*(physical/256u)*(gate?66u:84u);
+    const size_t sb=(size_t)columns*(logical/32u)*34u,count=(size_t)rows*top*columns;
+    uint16_t *hx=malloc(xb);uint8_t *hw=calloc(1u,wb),*hs[2]={malloc(sb),gate?malloc(sb):NULL};
+    int32_t *hi=malloc((size_t)rows*top*4u);
+    void *ho=malloc(count*4u),*baseline=malloc(count*4u);
+    allocation x={0},w[2]={{0},{0}},shared[2]={{0},{0}},ids={0},out={0},base={0},status={0};
+    allocation members={0},items={0},counts={0};lie_error e={0};int ok=0;
+    if(!hx||!hw||!hs[0]||(gate&&!hs[1])||!hi||!ho||!baseline)goto done;
+    for(unsigned r=0;r<input_rows;++r)for(unsigned c=0;c<stride;++c)
+        hx[(size_t)r*stride+c]=bf16_bits((float)((int)((c*7u+(r%3u)*11u)%33u)-16)/16.f);
+    /* Routed weights have a nonzero, exactly representable reference. */
+    for(size_t b=0;b<wb/(gate?66u:84u);++b) {
+        uint8_t *p=hw+b*(gate?66u:84u);
+        if(gate) {p[1]=0x20u;for(unsigned i=2;i<66u;++i)p[i]=(uint8_t)(i*17u+b%7u);}
+        else {memset(p,1,16u);memset(p+16u,0x55,64u);p[81]=0x30u;}
+    }
+    for(unsigned m=0;m<(gate?2u:1u);++m)for(unsigned c=0;c<columns;++c)
+        for(unsigned g=0;g<logical/32u;++g) {
+            uint8_t *b=hs[m]+((size_t)c*(logical/32u)+g)*34u;
+            const unsigned scale=0x2155u+((c%7u)*37u+g*71u+m*137u)%511u;
+            b[0]=(uint8_t)scale;b[1]=(uint8_t)(scale>>8u);
+            for(unsigned i=0;i<32u;++i)b[2u+i]=(uint8_t)((c%7u)*11u+g*19u+i*3u+m*23u);
+        }
+    for(unsigned r=0;r<rows;++r)for(unsigned t=0;t<top;++t)
+        hi[(size_t)r*top+t]=(int32_t)(t==10u?experts:(r+t)%experts);
+    if(!device_alloc(&x,xb,hx)||!device_alloc(&w[0],wb,hw)||
+       (gate&&!device_alloc(&w[1],wb,hw))||!device_alloc(&shared[0],sb+2u,NULL)||
+       (gate&&!device_alloc(&shared[1],sb+2u,NULL))||
+       !device_alloc(&ids,(size_t)rows*top*4u,hi)||!device_alloc(&out,count*4u,NULL)||
+       !device_alloc(&base,count*4u,NULL)||!device_alloc(&status,4u,NULL))goto done;
+    for(unsigned m=0;m<(gate?2u:1u);++m)
+        if(!cuda_ok(cudaMemcpy((uint8_t *)shared[m].data+2u,hs[m],sb,cudaMemcpyHostToDevice),"shared Q8 offset upload"))goto done;
+    lie_cuda_expert_plan route={.abi_version=LIE_CUDA_EXPERT_ABI,.struct_bytes=sizeof(route),
+        .rows=rows,.slots=top,.experts=experts+1u,.prefill=1u,.stream=stream,
+        .picks=span(ids),.route_tile=tile};
+    lie_cuda_expert_plan_sizes ps;
+    /* Decode16 can have more route items than prefill64 for the same IDs. */
+    lie_cuda_expert_plan decode_route=route;decode_route.prefill=0u;decode_route.route_tile=0u;
+    lie_cuda_expert_plan_sizes ds;
+    if(lie_cuda_expert_plan_layout(&route,&ps,&e)!=LIE_OK||
+       lie_cuda_expert_plan_layout(&decode_route,&ds,&e)!=LIE_OK)goto done;
+    if(ds.items_bytes>ps.items_bytes)ps.items_bytes=ds.items_bytes;
+    if(
+       !device_alloc(&members,ps.members_bytes,NULL)||!device_alloc(&items,ps.items_bytes,NULL)||
+       !device_alloc(&counts,ps.counts_bytes,NULL))goto done;
+    route.members=span(members);route.items=span(items);route.counts=span(counts);
+    for(unsigned phase=0;phase<3u;++phase) {
+        const unsigned prefill=phase==1u,grouped=phase==2u,bf16=gate||prefill;
+        const size_t bytes=count*(bf16?2u:4u);
+        route.prefill=prefill;route.route_tile=prefill?tile:0u;
+        if((prefill||grouped)&&lie_cuda_experts_route_enqueue(&route,&e)!=LIE_OK)goto done;
+        for(unsigned fused=0;fused<2u;++fused) {
+            lie_cuda_span dest=fused?span(out):span(base);
+            if(!cuda_ok(cudaMemsetAsync(dest.data,0xff,bytes,stream),"poison shared expert output"))goto done;
+            if(gate) {
+                lie_cuda_qwen4exp_gate_up_args a={.abi_version=LIE_CUDA_QWEN4EXP_GATE_UP_ABI,
+                    .struct_bytes=sizeof(a),.rows=rows,.output_rows=columns,.physical_k=physical,
+                    .input_stride=stride,.experts=experts,.top_k=top,.shared_expert_id=experts,
+                    .grouped_prefill=prefill,.grouped_decode=grouped,.swiglu_limit=7.f,.stream=stream,
+                    .x=span(x),.gate_weights=span(w[0]),.up_weights=span(w[1]),.expert_ids=span(ids),
+                    .output=dest,.status=span(status),.route_plan=route,.decode_launch=prepared_launch};
+                if(fused) {
+                    a.shared_gate_weights=(lie_cuda_span){(uint8_t *)shared[0].data+2u,sb};
+                    a.shared_up_weights=(lie_cuda_span){(uint8_t *)shared[1].data+2u,sb};
+                    a.decode_launch.shared_gate_up_blocks=2u;
+                }
+                if(lie_cuda_qwen4exp_gate_up_enqueue(&a,&e)!=LIE_OK)goto done;
+            } else {
+                lie_cuda_qwen4exp_expert_args a={.abi_version=LIE_CUDA_QWEN4EXP_Q2_EXPERTS_ABI,
+                    .struct_bytes=sizeof(a),.rows=rows,.output_rows=columns,.physical_k=physical,
+                    .logical_k=logical,.input_stride=stride,.experts=experts,.top_k=top,
+                    .weight_type=LIE_CUDA_QWEN4EXP_EXPERT_Q2_K,.shared_expert_id=experts,
+                    .input_per_route=1u,.output_bf16=bf16,.grouped_prefill=prefill,.grouped_decode=grouped,
+                    .stream=stream,.x=span(x),.weights=span(w[0]),.expert_ids=span(ids),
+                    .output=dest,.status=span(status),.route_plan=route,.decode_launch=prepared_launch};
+                if(fused) {
+                    a.shared_weights=(lie_cuda_span){(uint8_t *)shared[0].data+2u,sb};
+                    a.decode_launch.shared_q2_blocks=2u;
+                }
+                if(lie_cuda_qwen4exp_expert_enqueue(&a,&e)!=LIE_OK)goto done;
+            }
+        }
+        uint32_t fault=UINT32_MAX;
+        if(!cuda_ok(cudaStreamSynchronize(stream),"shared expert complete")||
+           !cuda_ok(cudaMemcpy(ho,out.data,bytes,cudaMemcpyDeviceToHost),"shared expert output")||
+           !cuda_ok(cudaMemcpy(baseline,base.data,bytes,cudaMemcpyDeviceToHost),"routed baseline output")||
+           !cuda_ok(cudaMemcpy(&fault,status.data,4u,cudaMemcpyDeviceToHost),"shared expert status")||fault)goto done;
+        float expected[3][7];
+        for(unsigned r=0;r<3u;++r)for(unsigned c=0;c<7u;++c) {
+            uint16_t reference_x[GATE_PHYSICAL_K];
+            for(unsigned k=0;k<logical;++k)
+                reference_x[k]=bf16_bits((float)((int)((k*7u+r*11u)%33u)-16)/16.f);
+            float g=shared_q8_oracle(reference_x,hs[0]+(size_t)c*(logical/32u)*34u,logical,!prefill);
+            if(gate) {
+                float u=shared_q8_oracle(reference_x,hs[1]+(size_t)c*(logical/32u)*34u,logical,!prefill);
+                g=oracle_bf16(bf16_bits(g));u=oracle_bf16(bf16_bits(u));
+                g=fminf(g,7.f);u=fmaxf(-7.f,fminf(u,7.f));
+                g=oracle_bf16(bf16_bits(g/(1.f+expf(-g))))*u;
+            }
+            expected[r][c]=g;
+        }
+        for(unsigned r=0;r<rows;++r)for(unsigned t=0;t<top;++t)for(unsigned c=0;c<columns;++c) {
+            const size_t at=((size_t)r*top+t)*columns+c;
+            if(t!=10u) {
+                if(memcmp((uint8_t *)ho+at*(bf16?2u:4u),(uint8_t *)baseline+at*(bf16?2u:4u),bf16?2u:4u)) {
+                    fprintf(stderr,"fused routed change gate=%d phase=%u row=%u slot=%u col=%u\n",gate,phase,r,t,c);goto done;
+                }
+            } else {
+                const float want=expected[(gate?r:r*top+t)%3u][c%7u];
+                if(bf16) {
+                    const uint16_t got=((uint16_t *)ho)[at],bits=bf16_bits(want);
+                    const unsigned delta=got>bits?got-bits:bits-got;
+                    if(delta>(gate?1u:0u)) {
+                        fprintf(stderr,"shared Q8 BF16 oracle gate=%d phase=%u row=%u col=%u got=%04x want=%04x\n",gate,phase,r,c,got,bits);goto done;
+                    }
+                } else if(!isfinite(((float *)ho)[at])||fabsf(((float *)ho)[at]-want)>1e-5f*fmaxf(1.f,fabsf(want))) {
+                    fprintf(stderr,"shared Q8 F32 oracle phase=%u row=%u col=%u got=%.9g want=%.9g\n",phase,r,c,(double)((float *)ho)[at],(double)want);goto done;
+                }
+            }
+        }
+        ++shared_q8_checks;
+    }
+    ok=1;
+done:
+    if(!ok)fprintf(stderr,"Shared Q8 fixture failed gate=%d rows=%u N=%u K=%u odd=%u tile=%u: %s\n",gate,rows,columns,logical,odd,tile,e.message);
+    cudaStreamSynchronize(stream);free(hx);free(hw);free(hs[0]);free(hs[1]);free(hi);free(ho);free(baseline);
+    device_free(&x);device_free(&w[0]);device_free(&w[1]);device_free(&shared[0]);device_free(&shared[1]);
+    device_free(&ids);device_free(&out);device_free(&base);device_free(&status);
+    device_free(&members);device_free(&items);device_free(&counts);
+    return ok;
+}
+
 int main(int argc,char **argv) {
     if(argc!=1&&(argc!=3||strcmp(argv[1],"--iq2-output")!=0)) {
         fputs("Usage: test-qwen4exp-q2-grouped [--iq2-output PATH]\n",stderr);
@@ -666,10 +822,20 @@ int main(int argc,char **argv) {
         run_gate_up_case(stream,1u,16u,0u,output)&&run_gate_up_case(stream,0u,0u,0u,output)&&
         run_gate_up_case(stream,1u,0u,0u,output)&&
         run_gate_up_case(stream,1u,0u,1u,output);
+    const int shared_q8=iq2_gate_up&&
+        run_shared_q8_case(stream,0,1u,137u,640u,0u,0u)&&
+        run_shared_q8_case(stream,0,17u,67u,640u,1u,0u)&&
+        run_shared_q8_case(stream,0,65u,137u,672u,0u,0u)&&
+        run_shared_q8_case(stream,0,17u,137u,640u,0u,16u)&&
+        run_shared_q8_case(stream,1,1u,640u,2560u,0u,0u)&&
+        run_shared_q8_case(stream,1,17u,640u,2560u,0u,16u)&&
+        run_shared_q8_case(stream,1,65u,640u,2560u,0u,0u)&&
+        run_shared_q8_case(stream,1,65u,640u,2560u,1u,0u);
     const int sync_ok=cuda_ok(cudaStreamSynchronize(stream),"final synchronize");
     const int destroy_ok=cuda_ok(cudaStreamDestroy(stream),"destroy stream");
     const int output_ok=!output||fclose(output)==0;
     if (iq2_gate_up && sync_ok && destroy_ok && output_ok)
         puts("{\"scope\":\"synthetic-qwen-q2-phase-experts\",\"q2_k_down_grouped_vs_direct_exact\":true,\"iq2_xxs_gate_up_separate_phase_oracles\":true,\"bf16_oracles\":true,\"distinct_gate_up_repeat_exact\":true,\"unaligned_gate_up\":true,\"all_iq2_codes\":true,\"route_tiles\":[16,64],\"gate_rows\":65,\"wide_route_weight_reuse\":true,\"grouped_n128\":true,\"down_output_rows\":137,\"projection_phase_cases\":18,\"grouped_decode_exact\":true,\"grouped_decode_rows_per_item\":16,\"prepared_launch_stride\":true,\"grouped_route_fault\":true,\"two_byte_q2_weights\":true,\"decode_grid_stride_rows\":65535,\"signed_invalid_ids\":true,\"decode_columns_per_warp\":32,\"decode_register_stages\":2}");
-    return q2_down&&iq2_gate_up&&sync_ok&&destroy_ok&&output_ok?0:1;
+    if(shared_q8)printf("{\"shared_q8_phase_checks\":%u,\"routed_baseline_bitwise\":true,\"shared_q8_independent_oracles\":true}\n",shared_q8_checks);
+    return q2_down&&iq2_gate_up&&shared_q8&&sync_ok&&destroy_ok&&output_ok?0:1;
 }

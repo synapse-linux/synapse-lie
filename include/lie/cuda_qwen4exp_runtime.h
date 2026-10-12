@@ -11,14 +11,16 @@
 extern "C" {
 #endif
 
-#define LIE_CUDA_QWEN4EXP_RUNTIME_ABI 2u
+#define LIE_CUDA_QWEN4EXP_RUNTIME_ABI 3u
 typedef struct lie_cuda_qwen4exp_runtime lie_cuda_qwen4exp_runtime;
 typedef struct {
     uint32_t abi_version,struct_bytes;
     uint32_t context_capacity,max_rows,kv_bits,qsa_tile_rows;
     /* Grouped expert decode is a phase-only candidate, opt-in until PP/TG
      * acceptance. Zero retains the qualified direct-route decode baseline. */
-    uint32_t output_f32,reserve_positions,expert_decode_grouped,reserved;
+    uint32_t output_f32,reserve_positions,expert_decode_grouped,shared_expert_fusion;
+    /* shared_expert_fusion: bit0 prefill, bit1 decode; zero retains separate
+     * shared projections. Each phase needs its own performance acceptance. */
     uint64_t state_device_budget_bytes,state_pinned_budget_bytes;
     uint64_t graph_device_budget_bytes,graph_pinned_budget_bytes;
     uint64_t workspace_device_budget_bytes,host_scratch_budget_bytes;

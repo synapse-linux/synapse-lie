@@ -52,25 +52,30 @@ lie_status lie_cuda_qwen4exp_moe_enqueue(
         .grouped_prefill = grouped_prefill, .grouped_decode = grouped_decode,
         .swiglu_limit = a->swiglu_limit, .stream = a->stream, .x = a->x,
         .expert_ids = a->expert_ids, .output = a->routed_activations,
-        .status = a->status, .route_plan = route_plan, .decode_launch=a->decode_launch
+        .status = a->status, .route_plan = route_plan, .decode_launch=a->decode_launch,
+        .shared_gate_weights=a->shared_expert_fused?a->shared_gate.encoded:(lie_cuda_span){0},
+        .shared_up_weights=a->shared_expert_fused?a->shared_up.encoded:(lie_cuda_span){0}
     };
     st = lie_cuda_qwen4exp_gate_up_enqueue_views(
         &a->gate_experts, &a->up_experts, &gate_up, e);
     if (st != LIE_OK) return st;
 
-    st = lie_cuda_qwen4exp_dense_mm_enqueue_with_partials_mode(&a->shared_gate,
-        a->rows,a->input_stride,a->x,a->shared_gate_logits,1u,a->stream,
-        a->q8_partials,a->mode,e);
-    if (st != LIE_OK) return st;
-    st = lie_cuda_qwen4exp_dense_mm_enqueue_with_partials_mode(&a->shared_up,
-        a->rows,a->input_stride,a->x,a->shared_up_logits,1u,a->stream,
-        a->q8_partials,a->mode,e);
-    if (st != LIE_OK) return st;
-    st = lie_cuda_qwen4exp_moe_swiglu_enqueue(a->shared_gate_logits,
-        a->shared_up_logits, a->shared_activations, a->rows, 640u,
-        a->swiglu_limit, a->stream, e);
-    if (st != LIE_OK) return st;
+    if(!a->shared_expert_fused) {
+        st = lie_cuda_qwen4exp_dense_mm_enqueue_with_partials_mode(&a->shared_gate,
+            a->rows,a->input_stride,a->x,a->shared_gate_logits,1u,a->stream,
+            a->q8_partials,a->mode,e);
+        if (st != LIE_OK) return st;
 
+        st = lie_cuda_qwen4exp_dense_mm_enqueue_with_partials_mode(&a->shared_up,
+            a->rows,a->input_stride,a->x,a->shared_up_logits,1u,a->stream,
+            a->q8_partials,a->mode,e);
+        if (st != LIE_OK) return st;
+        st = lie_cuda_qwen4exp_moe_swiglu_enqueue(a->shared_gate_logits,
+            a->shared_up_logits, a->shared_activations, a->rows, 640u,
+            a->swiglu_limit, a->stream, e);
+        if (st != LIE_OK) return st;
+
+    }
     lie_cuda_qwen4exp_expert_args down = {
         .abi_version = LIE_CUDA_QWEN4EXP_Q2_EXPERTS_ABI,
         .struct_bytes = sizeof(down), .rows = a->rows, .output_rows = 2560u,
@@ -80,10 +85,12 @@ lie_status lie_cuda_qwen4exp_moe_enqueue(
         .grouped_prefill = grouped_prefill, .grouped_decode = grouped_decode, .stream = a->stream,
         .x = a->routed_activations, .expert_ids = a->expert_ids,
         .output = a->expert_outputs, .status = a->status,
-        .route_plan = route_plan, .decode_launch=a->decode_launch
+        .route_plan = route_plan, .decode_launch=a->decode_launch,
+        .shared_weights=a->shared_expert_fused?a->shared_down.encoded:(lie_cuda_span){0}
     };
     st = lie_cuda_qwen4exp_expert_enqueue_view_sticky(&a->down_experts, &down, e);
     if (st != LIE_OK) return st;
+    if(a->shared_expert_fused)return LIE_OK;
     st = lie_cuda_qwen4exp_dense_mm_enqueue_with_partials_mode(&a->shared_down,
         a->rows,640u,a->shared_activations,a->shared_down_output,!grouped_prefill,a->stream,
         a->q8_partials,a->mode,e);

@@ -48,10 +48,14 @@ int main(void) {
     assert(sizes.router_weight_bytes == 2560u * 512u * 4u);
     assert(sizes.shared_router_weight_bytes == 2560u * 4u);
     assert(sizes.shared_gate_weight_bytes == 2560u * 640u / 32u * 34u);
+    args.shared_expert_fused=1u;
+    assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_OK);
 
     args.router.type=LIE_GGUF_Q8_0;
     args.shared_router.type=LIE_GGUF_Q8_0;
     args.shared_gate.type=LIE_GGUF_F16;
+    assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_INVALID);
+    args.shared_expert_fused=0u;
     assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_OK);
     assert(sizes.router_weight_bytes==2560u*512u/32u*34u);
     assert(sizes.shared_gate_weight_bytes==2560u*640u*2u);
@@ -73,7 +77,7 @@ int main(void) {
     assert(sizes.route_plan.pairs == 0u);
     assert(sizes.route_plan.members_bytes == 0u);
     args.decode_launch=(lie_cuda_qwen4exp_expert_launch){
-        LIE_CUDA_QWEN4EXP_EXPERT_LAUNCH_ABI,sizeof(args.decode_launch),4u,8u,2u,0};
+        LIE_CUDA_QWEN4EXP_EXPERT_LAUNCH_ABI,sizeof(args.decode_launch),4u,8u,2u,3u,5u,0};
     assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_OK);
     assert(sizes.route_plan.pairs==11u&&sizes.route_plan.tile==16u);
     args.rows=2048u;
