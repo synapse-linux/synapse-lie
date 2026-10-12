@@ -1,5 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The GLM `PV_HEAD64` 16K BAAB window
+`glm53-pv-head64-core16k-157-20261012-r1` is strongly closed. Its frozen
+plan SHA256 is `db58e1f9a5f11c9c967e3bca187e3259c0e4c4e737aea9bc8b2d0e2d979b7c37`.
+Four original-model requests, two GPU-masked preflights and independent
+review exited 0; all 46 collected artifact hashes verify. Strong closure
+SHA256 is `f6c9bb9c8e7fce2493d561e4f6b4021d77771ff0fcacb3a092e266ce83582a47`;
+five-FD release SHA256 is `736378b4c63bf9b017a1c7a5a8279504910e80c907809e0d631637fbba9f5c3b`.
+Q2/root's exact non-use declaration was read and hash-verified. Two external
+scans found eight owned PID/start identities and eight groups absent, KFD
+empty, ports 8000/19880 free, unchanged GLM model metadata and all five
+original leases free. Q2/root received preparation, start and final notices.
+No GLM `.157` job, FD, lease, waiter, reservation or future grant remains.
+The next GPU run requires fresh coordination and admission.
+[Results](../config/glm53-pv-head64-core16k-157-20261012-r1-results.json).
+
 The isolated GLM `PV_HEAD64` window
 `glm53-pv-head64-core2k-157-20261012-r1` is strongly closed. Its frozen plan
 SHA256 is `89a22d15e2044c0424ed90a953c118bf7999543ab45d1bdd4c6f98ad865336ab`.

@@ -1,5 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM PV HEAD64 prefill replicated at 16K — 2026-10-12 UTC
+
+The saved original-model binaries and 16384 physical token IDs were tested
+with `synapse-lie-bench` on `.157` in candidate/control/control/candidate
+order, C1/chunk2048/TG128/cache off. The two candidate prefill samples were
+424.552 and 419.659 tokens/s; controls were 382.470 and 391.765. The
+aggregate is **422.091 versus 387.062 PP tokens/s (+9.050%)**. Decode was
+12.790 versus 12.795 tokens/s (−0.039%), with identical decode dispatch,
+so that movement is noncausal. `PV_HEAD64` already applies only to prefill;
+retain it. All four requests and independent review exited 0, 46/46 artifact
+hashes matched, strong closure released all five original FDs, and two
+external scans found no owned process, KFD client or held lease. The 128K
+increment remains to be tested. [Full samples and receipts](../config/glm53-pv-head64-core16k-157-20261012-r1-results.json).
+
 ## GLM fused decode route made independently selectable — 2026-10-12 UTC
 
 `LIE_GLM53_FUSED_DECODE` now selects the original-Q8 fused decode heads and
@@ -8,8 +22,7 @@ The previous Qwen/scope OFF binaries disabled fusion as a side effect, so they
 cannot attribute those individual increments. The new ON/OFF binaries differ
 by one CMake flag and the OFF build ID records the selection. Focused session
 lifetime and batch-graph CTests pass in Release and ASan/UBSan; no GPU model
-rate has yet been measured for the new selector. The `.157` GPU remains with
-the Q2 profiling window.
+rate has yet been measured for the new selector.
 
 ## GLM isolated PV HEAD64 prefill screen — 2026-10-12 UTC
 

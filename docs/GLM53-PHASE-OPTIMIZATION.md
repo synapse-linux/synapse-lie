@@ -12,9 +12,12 @@ phases in opposite directions, add independent phase routing and remeasure
 that selector before composing it. Numerical differences are diagnostic;
 runtime failures and incomplete requests invalidate timing evidence.
 
-The first such GLM `PV_HEAD64` 2K ABBA screen has an anomalously cold first
-control and needs a 16K matched repeat before promotion. Its full evidence
-is in [the isolated result](../config/glm53-pv-head64-core2k-157-20261012-r1-results.json).
+The first GLM `PV_HEAD64` 2K ABBA screen had an anomalously cold first
+control. A fresh 16K candidate-first BAAB repeat measured 422.091 versus
+387.062 PP tokens/s (+9.050%); TG differed by −0.039% with unchanged decode
+dispatch. `PV_HEAD64` remains prefill-only and is retained on that basis.
+[2K screen](../config/glm53-pv-head64-core2k-157-20261012-r1-results.json),
+[16K replication](../config/glm53-pv-head64-core16k-157-20261012-r1-results.json).
 
 ## Batched prefill stage storage reuse (source candidate)
 

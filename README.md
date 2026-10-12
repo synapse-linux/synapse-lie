@@ -1,5 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+An isolated original-model GLM 16K C1 comparison on `.157` measured
+**422.091 versus 387.062 prefill tokens/s (+9.050%)** for the prefill-only
+`PV_HEAD64` path, with matched saved binaries and 16384 physical token IDs.
+Decode remained 12.790 versus 12.795 tokens/s. All four requests, independent
+review, artifact hashes and post-release GPU/lease checks passed.
+[Complete 16K samples](config/glm53-pv-head64-core16k-157-20261012-r1-results.json).
+
 The GLM Q8 decode path has now been tested within the wave-scoring and
 split-key composition. A same-input 2K ABBA screen on `.157` measured
 **12.843 versus 12.751 decode tokens/s (+0.72%)** with two samples per arm.

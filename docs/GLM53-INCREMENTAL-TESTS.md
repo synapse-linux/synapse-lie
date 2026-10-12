@@ -33,7 +33,7 @@ test the fixed 2K/8K/16K/32K/64K/128K curve.
 | DSA direct top-k | `INDEX_WMMA_DIRECT_TOPK` | 128K | +8.04% PP one-shot; repeat |
 | DSA alternatives | `INDEX_ROW4`, `INDEX_KEYMAX_PARALLEL` | 128K, 256K | Alternative routes, not additive to every scorer |
 | Sparse PV packed probabilities | `PV_PACKED_PROBS` | 16K, 128K | Combined import result; isolate |
-| Sparse PV shared values | `PV_HEAD64` above packed probabilities | 16K | 2K ABBA aggregate +18.26% PP confounded by first cold control; late pair +1.21% |
+| Sparse PV shared values | `PV_HEAD64` above packed probabilities | 128K | Fresh 16K BAAB: 422.091 vs 387.062 PP t/s (+9.050%), 12.790 vs 12.795 TG t/s (noncausal). Retain for prefill. The earlier 2K ABBA first control was cold; its late pair was +1.21% PP |
 | Sparse PV normalization | `PV_SUM_IN_PV` versus packed-probability path | 16K, 128K | Mutually exclusive route; isolate |
 | Sparse PV LDS staging | `PV_LDS_DOUBLE` | 16K, 128K | Source-connected; measure full request |
 | IQ2 paired gate/up | `IQ2_PAIR_BM256` | 16K, 128K | Connected; isolate from other MoE imports |
@@ -69,6 +69,11 @@ only be retested after a source-level change. Diagnostics such as
 `INDEX_CANDIDATE_DIAG` and `Q8_PLACEMENT_FIXTURE` are not speed candidates.
 
 The first new window, [PV HEAD64 2K](../config/glm53-pv-head64-core2k-157-20261012-r1-results.json),
-is complete and unpromoted. Each later GPU window needs its own frozen plan,
+is complete and unpromoted. Its [16K candidate-first replication](../config/glm53-pv-head64-core16k-157-20261012-r1-results.json)
+found a repeatable +9.050% PP increment; the source switch already dispatches
+only in prefill. The 16K window completed four original-model C1 requests,
+independent review and 46/46 artifact hashes. Two post-release scans found no
+owned process, GPU client or held original lease. Each later GPU window needs
+its own frozen plan,
 coordination, artifact hashes, strong closure and release; this register does
 not confer admission.
