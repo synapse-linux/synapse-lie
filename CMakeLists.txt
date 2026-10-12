@@ -651,6 +651,13 @@ if(BUILD_TESTING)
   target_compile_options(test-qwen4exp-attention-layer-multi PRIVATE -UNDEBUG)
   add_test(NAME qwen4exp-attention-layer-multi-contract-cpu
     COMMAND test-qwen4exp-attention-layer-multi)
+  add_executable(test-qwen4exp-recurrent-layer-multi
+    tests/test_qwen4exp_recurrent_layer_multi.c src/cuda_qwen4exp_recurrent_layer.c)
+  target_include_directories(test-qwen4exp-recurrent-layer-multi PRIVATE include src)
+  target_compile_features(test-qwen4exp-recurrent-layer-multi PRIVATE c_std_17)
+  target_compile_options(test-qwen4exp-recurrent-layer-multi PRIVATE -UNDEBUG)
+  add_test(NAME qwen4exp-recurrent-layer-multi-contract-cpu
+    COMMAND test-qwen4exp-recurrent-layer-multi)
   add_executable(test-qwen4exp-embedding-contract
     tests/test_qwen4exp_embedding_contract.c src/cuda_qwen4exp_embedding_contract.c)
   target_include_directories(test-qwen4exp-embedding-contract PRIVATE include)

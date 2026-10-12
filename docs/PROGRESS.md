@@ -46,13 +46,14 @@ refusal. These source paths pass focused host CTests and ASan/UBSan; their CUDA
 build and original-model GPU acceptance remain pending. The MultiDecoder
 caller, request prefix/memory policy and complete sampling remain open.
 
-The Qwen4Exp GDN cycle adapter now accepts additional enclosing-layer spans
-and feeds them through the retained cycle's full-state/scratch alias preflight.
-Its host composition fixture verifies that a disjoint live operand is accepted,
-an operand aliasing retained per-stream state is rejected, and a malformed
-span-list descriptor submits no numerical work. This creates the preflight
-boundary needed to compose the cycle safely inside a recurrent layer; recurrent
-layer dispatch and the full MultiDecoder owner remain open.
+The Qwen4Exp recurrent layer now has an optional retained-cycle binding. It
+routes decode through original Q8/F32 projection and Spark's GDN front/tree/back
+cycle, then preserves the Q2 HC write-back and FFN order. The layer sends its
+H/PSS, readout and FFN scratch, and model weights through the cycle's retained
+state/scratch alias preflight. A CPU composition contract verifies dispatch,
+outer-span coverage, serial-path exclusion and decode-only refusal. The 48-layer
+cohort scheduler, joint per-slot state binding and accepted state/logit commit
+remain open; no GPU/model run is implied by this host contract.
 
 QSA packed input is now adapted in source. The original five Q8 matrices
 q/k/v/index-q/index-k occupy one37,949,440-byte owning raw allocation per
@@ -64,8 +65,9 @@ into QSA input, replacing five projections and their pack. The separated path
 remains available. Both workspace plan/bind reserve the joint split policy's
 maximum even when bootstrap starts separate; existing separate intermediates
 remain allocated. The raw-bundle owner now handles both GDN and QSA, including
-partial upload and failed-retire retry. QSA/attention-layer/decoder/compute/
-graph-init/runtime ABIs advance to4/8/7/10/3/5. Eight focused host composition,
+partial upload and failed-retire retry. The recurrent-layer ABI advances to10
+for its optional retained-cycle binding. QSA/attention-layer/decoder/compute/
+graph-init/runtime ABIs are4/9/7/10/3/5. Eight focused host composition,
 owned-buffer, workspace/state, bootstrap and schedule checks pass normally and with
 ASan/UBSan; these are not GPU execution or performance evidence. GPU build,
 original-model execution, quality and phase-specific speed for this new QSA
