@@ -13,7 +13,7 @@
 extern "C" {
 #endif
 
-#define LIE_CUDA_QWEN4EXP_RUNTIME_ABI 6u
+#define LIE_CUDA_QWEN4EXP_RUNTIME_ABI 7u
 typedef struct lie_cuda_qwen4exp_runtime lie_cuda_qwen4exp_runtime;
 typedef struct {
     uint32_t abi_version,struct_bytes;
@@ -35,6 +35,10 @@ typedef struct {
      * participants, excluding the borrowed direct dispatch worker. */
     uint32_t ple_read_ahead,ple_workers;
     uint32_t reserved;
+    /* Number of independently admitted request States sharing this model,
+     * graph/workspace and CUDA queue. Zero preserves one slot. This enables
+     * serial per-request scheduling; it does not imply batched MultiDecoder. */
+    uint32_t state_slots;
 } lie_cuda_qwen4exp_runtime_options;
 typedef enum {
     LIE_QWEN4EXP_RUNTIME_IDLE,
@@ -47,7 +51,7 @@ typedef enum {
 typedef struct {
     lie_cuda_qwen4exp_runtime_phase phase;
     lie_cuda_qwen_state_status state;
-    uint32_t committed,vocabulary,output_f32,mode;
+    uint32_t committed,vocabulary,output_f32,mode,active_slot,state_slots;
     uint64_t generation,workspace_bytes,ple_scratch_bytes;
     lie_status last_error;
 } lie_cuda_qwen4exp_runtime_status;
@@ -89,6 +93,18 @@ lie_status lie_cuda_qwen4exp_runtime_begin_no_logits(lie_cuda_qwen4exp_runtime *
 lie_status lie_cuda_qwen4exp_runtime_begin_window(lie_cuda_qwen4exp_runtime *,
     const int32_t *physical_token_ids,uint32_t rows,uint32_t mode,
     uint32_t logits,lie_error *);
+/* Select a request State while reusing the same model/workspace queue. Only
+ * one window is active at once; begin_slot_window preserves normal Q2 shape
+ * and transaction rules but does not batch independent slots. */
+lie_status lie_cuda_qwen4exp_runtime_begin_slot_window(lie_cuda_qwen4exp_runtime *,
+    uint32_t slot,const int32_t *physical_token_ids,uint32_t rows,uint32_t mode,
+    uint32_t logits,lie_error *);
+lie_status lie_cuda_qwen4exp_runtime_slot_snapshot(lie_cuda_qwen4exp_runtime *,
+    uint32_t slot,lie_cuda_qwen_state_status *,lie_cuda_qwen_cache_status *,lie_error *);
+/* IDLE only. Reset and shrink one request State to its original initial
+ * capacity, preserving the other slots and shared model/workspace owners. */
+lie_status lie_cuda_qwen4exp_runtime_slot_recycle(lie_cuda_qwen4exp_runtime *,
+    uint32_t slot,lie_error *);
 /* Prefill with a known following chunk. Forecast is submitted BEFORE the
  * current gather using the active window's raw tail; pressure may skip only
  * that optional forecast. Current read admission remains mandatory. Next

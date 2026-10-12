@@ -17,6 +17,7 @@ struct test_event { cudaStream_t stream;unsigned target; };
 static cudaStream_t active;
 static int dynamic_fixture;
 static unsigned cache_oom,oom_clears;static cudaError_t last_error;
+static enum cudaStreamCaptureMode capture_mode=cudaStreamCaptureModeRelaxed;
 static int reject(unsigned kind) { return ++calls[kind]==failures[kind]; }
 void *__real_calloc(size_t,size_t);
 void *__wrap_calloc(size_t n,size_t m) { return reject(HEAP)?NULL:__real_calloc(n,m); }
@@ -35,7 +36,11 @@ cudaError_t cudaStreamDestroy(cudaStream_t s) { assert(s==active && s->completed
 cudaError_t cudaEventCreateWithFlags(cudaEvent_t *p,unsigned f) { assert(f==cudaEventDisableTiming);if(reject(EVENT))return cudaErrorUnknown;*p=__real_calloc(1,sizeof(**p));assert(*p);++events;return cudaSuccess; }
 cudaError_t cudaEventRecord(cudaEvent_t e,cudaStream_t s) { if(reject(RECORD))return cudaErrorUnknown;e->stream=s;e->target=s->issued;return cudaSuccess; }
 cudaError_t cudaEventQuery(cudaEvent_t e) { if(reject(QUERY))return cudaErrorUnknown;assert(e->stream);return e->stream->completed>=e->target?cudaSuccess:cudaErrorNotReady; }
+cudaError_t cudaEventSynchronize(cudaEvent_t e) { assert(e && e->stream);complete_ops(e->stream);return e->stream->completed>=e->target?cudaSuccess:cudaErrorUnknown; }
 cudaError_t cudaEventDestroy(cudaEvent_t e) { if(reject(UNEVENT))return cudaErrorUnknown;free(e);--events;return cudaSuccess; }
+cudaError_t cudaThreadExchangeStreamCaptureMode(enum cudaStreamCaptureMode *mode) {
+    assert(mode);enum cudaStreamCaptureMode previous=capture_mode;capture_mode=*mode;*mode=previous;return cudaSuccess;
+}
 cudaError_t cudaMalloc(void **p,size_t n) { if(reject(ALLOC))return cudaErrorUnknown;if(cache_oom) { --cache_oom;last_error=cudaErrorMemoryAllocation;return last_error; }assert(last_error==cudaSuccess);*p=aligned_alloc(256,(n+255u)&~(size_t)255);assert(*p);memset(*p,0xa5,n);++allocations;return cudaSuccess; }
 cudaError_t cudaMallocHost(void **p,size_t n) { if(reject(PIN))return cudaErrorUnknown;*p=malloc(n);assert(*p);++allocations;return cudaSuccess; }
 cudaError_t cudaFree(void *p) { if(dynamic_fixture && active)complete_ops(active);assert(!active || active->issued==active->completed);if(reject(FREE))return cudaErrorUnknown;free(p);--allocations;return cudaSuccess; }

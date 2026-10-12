@@ -196,6 +196,9 @@ adapter over the shared GPU sampler; complete request penalties, grammar,
 logprob and MultiDecoder cohort sampling remain open.
 The current model trace confirms Tensor Core paths, cross-CTA split-K,
 within-layer write/norm, GDN, QSA, PLE and52 successful decode graph replays.
+Runtime ABI7 also supports up to16 independent request States while sharing
+the model, workspace and queue; execution remains one slot at a time until
+native cohort scheduling is connected.
 F32 BM128 now uses two prefetch stages and its pipelined variant executes in
 the model. The IQ2 short-row gate/up kernel's missing cooperative-load barrier
 is corrected; distinct gate/up regression and filtered GPU racecheck pass.

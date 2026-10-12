@@ -2462,6 +2462,17 @@ bootstrap, including M1 prefill; capture copies retain the selected descriptor.
 Workspace plan/bind include joint split capacity regardless of initial phase.
 Host evidence does not establish CUDA numerical, model-quality or speed parity.
 
+### Antirez Q2 request States (runtime ABI7)
+
+`lie_cuda_qwen4exp_runtime_options` adds `state_slots` (zero selects the
+original one-State behavior; maximum16). The runtime allocates one dynamic
+Q2 State per slot from the shared memory/compute owner, dividing the total
+State device and pinned budgets across slots. `begin_slot_window` selects one
+slot for a normal forward; `slot_snapshot` and IDLE-only `slot_recycle` expose
+the per-request lifecycle. Model weights, graph storage, workspace and queue
+remain shared. This is serial per-slot execution and does not claim source
+MultiDecoder cohort batching. Stale runtime ABI6 callers refuse.
+
 ### Antirez Q2 PLE futures (runtime ABI6)
 
 `lie_cuda_qwen4exp_runtime_options` adds `ple_read_ahead` and `ple_workers`.

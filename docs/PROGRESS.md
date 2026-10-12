@@ -11029,3 +11029,22 @@ adapter only. MultiDecoder cohort sampling, per-request token
 history and penalties, grammar masking, and logprob capture remain unbound;
 the fixed DGX-Spark inventory keeps Complete sampling unchecked. No GPU build,
 original-weight run or performance claim was made in this environment.
+
+## Q2 per-request State slots — October 12, 2026
+
+Runtime ABI7 can own up to16 independently growing Q2 States on the shared
+CUDA memory/compute owner. Callers select a State for each ordinary prefill or
+decode window, inspect its frontier/cache accounting, and recycle it at IDLE;
+weights, graph storage, decoder workspace and the numerical queue are shared.
+The total State device/pinned budgets are divided across the selected slot
+count before each State admission, and the slot-pointer table is included in
+runtime metadata. Legacy entry points still select slot0.
+
+This only establishes per-request state ownership and serial scheduling. It
+does not batch rows from different slots, implement LIFO/wait/termination
+policy, provide prefix snapshots, or complete MultiDecoder. Those stay open in
+the fixed inventory. Strict C17 runtime syntax passes; CUDA runtime build and
+multi-State execution remain unverified without NVCC/GPU access.
+The CUDA-State lifecycle fixture passes 1/1 normally and 1/1 under ASan/UBSan;
+it validates the underlying dynamic-State/recycle owner, not the new runtime
+slot orchestration.
