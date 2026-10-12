@@ -520,12 +520,16 @@ The failure and both sanitizer reruns are retained in
 Kyojin's `hc_mix_q8r.cuh` decode optimization is specifically for
 GatedResidual: it consumes an `(R, 4, D)` stream tensor with an elementwise
 four-stream gate and no `comb` matrix. GLM-5.3 uses mHC on each trunk layer,
-including a 24-output mixer and a dense 4x4 `comb` transform. The Q8R kernel
-and its packed `upt` weights therefore cannot be transplanted into GLM's mHC
-decode just because both have four streams. Any future compressed mHC path
-needs a new representation and a matched GLM measurement; do not count Q8R as
-a missing GLM port. The applicable Kyojin GLM path `kda_fused_h_o`, including
-the recurrent output, is already called by LIE's `kda_chunk_launch`.
+including a 24-output mixer and a dense 4x4 `comb` transform. Its packed `upt`
+weights cannot be read as original GLM weights. Retain its stream scheduling,
+coefficient reuse and one-launch reduction as an adaptation candidate: replace
+the GatedResidual arithmetic with GLM's 24-output mixer and 4x4 `comb`, and
+read the original BF16/F32 tensors. Compare the adapted mHC path with the
+existing fused mHC candidate on the same original model. This is a different
+operator as well as a different representation, so it requires a new GLM
+kernel; the Q8R rate is not a GLM rate. The applicable Kyojin GLM path
+`kda_fused_h_o`, including the recurrent output, is already called by LIE's
+`kda_chunk_launch`.
 
 The starting KDA finding is verified from the **actual saved build and link
 commands**: the pre-KDA combined candidate uses the BF16/router session compiled with
@@ -601,34 +605,32 @@ candidate; their contribution is not yet isolated in a matched original-model
 measurement. Do not start a second dense-MHA port before measuring the existing
 one.
 
-Kyojin's `EXL3_VERIFY_FUSE` is also representation-specific in its current
-form: it replaces the 2–8-row EXL3 decode projection with a kernel that folds
-both EXL3 Hadamard transforms into weight decoding. GLM's MTP verifier instead
-feeds original BF16 matrices through `batch_matrix`; 2–3-row projections use
-LIE's `bf16_group<4>` path, which already shares each loaded BF16 weight across
-the proposal rows. Thus copying the EXL3 kernel would not connect to these
-weights, and the reusable row-sharing idea is already active. Keep the
-multi-query DSA attention split as the candidate-specific verification port;
-this audit does not claim an MTP speedup.
+### Adapt Kyojin's quantized kernels to original GLM weights
 
-The remaining short-row projection policy is also representation-specific.
-Kyojin's `exl3_dec_gemv_r` shares decoded EXL3 weight tiles across 2–8 rows;
-its `skinny_cat` path accepts F16 matrices. LIE already has the reusable
-BF16-row policy in `bf16_group<4>` for MTP proposals, and batched original-Q8
-projections enter the Qwen MMQ path. The original-Q8 KDA analogue groups the
-shared activation across `g_a`, `f_a` and `beta`, but the matched 16K TG sample
-was −1.16%, so it stays OFF. A new generic short-row dispatch needs profiling
-evidence of a hot ungrouped projection before another kernel is added.
+A different quantization is a porting requirement, not a reason to drop a
+kernel's scheduling or data-reuse idea. Do not interpret EXL3 bit width as a
+performance multiplier. The original GLM model uses Q8_0, Q2_K and IQ2_XXS
+weights on different roles; select a reader by the actual tensor type and
+preserve its block scale, packing, row stride and accumulator contract. Do not
+introduce a new on-disk quantization or an EXL3/Hadamard conversion.
 
-The remaining short-row projection policy also does not map one-to-one onto a
-generic GLM Q8 kernel. Kyojin's `exl3_dec_gemv_r` shares decoded EXL3 weight
-tiles across 2–8 rows and its `skinny_cat` path consumes F16 matrices. LIE's
-original-Q8 KDA equivalent already groups the shared input activation across
-`g_a`, `f_a` and `beta`; its matched 16K TG sample was −1.16%, so that option
-stays OFF. MTP BF16 projections already share each weight across up to four
-rows in `bf16_group<4>`, while batched Q8 projections use the existing MMQ
-path. A new short-row kernel needs a trace showing an ungrouped hot projection
-and a matched rate comparison; no generic EXL3 kernel should be transplanted.
+| Kyojin source idea | Original-weight adaptation | Existing LIE path and experiment |
+| --- | --- | --- |
+| `exl3_dec_gemv_r`: decode one weight tile once for 2–8 verification rows | Decode original Q8_0 tiles, reuse each tile across 2–3 GLM MTP rows, and use the existing Q8_1 activation packing and F32 output contract. The analogous Q2_K/IQ2_XXS readers are separate variants for roles where those types are actually hot. | `batch_matrix` currently routes batched quantized weights to Qwen MMQ. Add an opt-in short-row route, first for a traced Q8_0 MTP projection, and compare against the unchanged MMQ under the same MTP request. Keep BF16 `bf16_group<4>` as its own control. |
+| `EXL3_VERIFY_FUSE`: one launch around decode projection | Preserve the launch-reduction and tile-sharing structure, replace EXL3 trellis decoding with the original Q8_0/Q2_K/IQ2_XXS reader, and omit EXL3 Hadamards that GLM does not execute. | Attribute projection and launch cost separately from DSA verification and target replay. A fused candidate must run the original GLM math; its benefit is measured in MTP TG, not inferred from EXL3. |
+| `exl3_gemv_int8_kernel.cuh`: packed activation dot and residual correction | Evaluate its integer-dot/dataflow idea with GGML Q8_0 block scales and Q8_1 activations; for Q2_K/IQ2_XXS, derive the appropriate zero-point/codebook correction rather than reusing the EXL3 affine formula. | Compare against LIE's Q8 decode pipeline and Qwen MMQ for the actual role. Retain only a reachable, phase-selected original-format variant after isolated PP/TG measurement. |
+| `exl3_moe_prefill.cu` `mpw2`: activation and decoded-weight reuse across output tiles | The IQ2 gate/up BM256 and Q2 down BM256 ports already use original GGUF readers. Continue adapting prefetch, scale reuse and output ownership independently. | Isolate `IQ2_SCALE_REUSE`, `IQ2_COMPACT_PREFETCH`, `Q2_DOWN_PACKED_PIPELINE` and tile alternatives before composing them. |
+
+The immediate short-row implementation target is the original-Q8_0 MTP
+projection, because a 2–3-row MMQ is reachable today. First record its role,
+shape and GPU phase timing; then build a reader that decodes a Q8_0 block once
+per output tile and applies it to each verification row. Check scale and row
+addressing with a small original-format fixture, then run a same-window
+original-model AR/MTP comparison on `.157`. A hot Q2_K/IQ2_XXS role gets the
+same scheduling experiment with its own reader. The earlier original-Q8 KDA
+grouping measured −1.16% TG at 16K and remains OFF for that role; it does not
+veto the different short-row MTP or Q2/IQ2 adaptations. Numerical differences
+are diagnostic; invalid outputs or failed requests cannot supply rate evidence.
 
 Milestones 1–3 are the prefill track. Milestone 1's matched performance screen
 is now complete but remains unqualified statistically; the next device
