@@ -256,10 +256,12 @@ __global__ static void hc_apply_fused_onepass(float *out,float *split,
     const float *r=residual+(size_t)token*16384;
     const float *y=block+(size_t)token*4096;
     float local_sq=0.0f;
-    /* The collapsed attention output fits in `out`. Keep it there while the
-     * per-token RMS is reduced, then normalize in place. This avoids a second
-     * pass over all four residual streams and repeating the apply/mix math. */
-    if(tid<256)for(unsigned d=tid;d<4096;d+=256) {
+    float staged[16];
+    /* Retain this thread's 16 collapsed values across the RMS reduction.
+     * That avoids both repeating apply/mix and a global temporary write/read. */
+#pragma unroll
+    for(unsigned i=0;i<16;++i)if(tid<256) {
+        const unsigned d=tid+256*i;
         float collapsed=0.0f;
 #pragma unroll
         for(unsigned h=0;h<4;++h) {
@@ -270,7 +272,7 @@ __global__ static void hc_apply_fused_onepass(float *out,float *split,
             collapsed+=v*coeff[h];
         }
         local_sq=fmaf(collapsed,collapsed,local_sq);
-        out[(size_t)token*4096+d]=collapsed;
+        staged[i]=collapsed;
     }
     if(tid<256) {
         const float wave=warp_sum_f32(local_sq);
@@ -283,9 +285,10 @@ __global__ static void hc_apply_fused_onepass(float *out,float *split,
         inv_norm=rsqrtf(total/4096.0f+1.0e-5f);
     }
     __syncthreads();
-    if(tid<256)for(unsigned d=tid;d<4096;d+=256) {
-        float *value=out+(size_t)token*4096+d;
-        *value=(*value)*inv_norm*norm[d];
+#pragma unroll
+    for(unsigned i=0;i<16;++i)if(tid<256) {
+        const unsigned d=tid+256*i;
+        out[(size_t)token*4096+d]=staged[i]*inv_norm*norm[d];
     }
 }
 #endif

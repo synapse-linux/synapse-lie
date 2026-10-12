@@ -1,0 +1,41 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-hc-apply-prefill-build-pair.v3",
+  "date": "2026-10-12",
+  "run_id": "glm53-hc-apply-prefill-current-r3",
+  "source_commit_before_change": "f754d574",
+  "source_file": "src/models/glm53/hc_batch.hip.inc",
+  "source_file_sha256": "9e26d71d75d5a5da7665f6c84d4959a73ffb7d9793a0632e7c6860a7e39d90ab",
+  "change": "Candidate retains each thread's 16 collapsed values in registers across the RMS reduction, then writes normalized outputs once. This removes the global scratch store/reload added in r2 while preserving one apply/mix pass and one read of residual streams. Control path remains compiled with the option OFF.",
+  "build_commands": [
+    "cmake --build run/glm53-hc-apply-prefill-current-r1/candidate --target synapse-lie-bench test_glm53_numeric_gpu -j 4",
+    "cmake --build run/glm53-hc-apply-prefill-current-r1/control --target synapse-lie-bench test_glm53_numeric_gpu -j 4"
+  ],
+  "build_exit_code": 0,
+  "control": {
+    "hc_apply_fused_prefill": "OFF",
+    "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill",
+    "synapse-lie-bench_sha256": "94b174271936073682c03146d15c2d7c6f4f64ef2f02b846ce19f261a06f738a",
+    "test_glm53_numeric_gpu_sha256": "7c967464223b8b48e992985e5f54b37187203292088e2e07e9dee2f8103c5523"
+  },
+  "candidate": {
+    "hc_apply_fused_prefill": "ON",
+    "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-apply-prefill",
+    "synapse-lie-bench_sha256": "6559f96232b188935cbcc2176970e090a63ded5b756aecea7471d7f39b24634e",
+    "test_glm53_numeric_gpu_sha256": "b45a00dd19ba8af891e1e40381ea0d621d478aa8b67f5a7110b839c218ba2107"
+  },
+  "host_tests": {
+    "glm53_batch_layout": "passed",
+    "glm53_batch_graph": "passed",
+    "ctest_exit_code": 0
+  },
+  "gpu_fixture_executed": false,
+  "original_model_run": false,
+  "performance_claim": false,
+  "earlier_compile_failure": {
+    "exit_code": 2,
+    "reason": "HIP #pragma unroll was placed before an if statement rather than directly before the loop; corrected source compiled successfully.",
+    "evidence": "evidence/glm53-hc-apply-prefill-current-r3/compile-failure.json"
+  },
+  "note": "The frozen r1 plan is stale and r2 build record predates this register-retained variant. A fresh Q2 GPU plan is required to evaluate performance and the candidate register footprint."
+}

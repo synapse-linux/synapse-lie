@@ -1,0 +1,12 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.peer-window-final.v1",
+  "plan": "halo-q2-gufo-register-block-20261012-r2",
+  "manifest_sha256": "c25e4a2c240b84fa5f9bb64c641bbcf23aea0fcc7f3c05816cb8ee7de03020c6",
+  "peer_report": "The bootstrap stopped after five FDs and remote stage but before supervisor/GPU job because the manifest previous_strong_path referenced r1. No synthetic fixture or inference ran. The bootstrap PID was absent, KFD empty, the five recorded lock inodes absent from /proc/locks, and registry tail remained the GLM r8 release. Peer reports no active job/FD/lease/waiter and will prepare r3 with preflight checks.",
+  "peer_reported_at": "2026-10-12",
+  "scope_closed": true,
+  "non_use_ends_with_this_plan": true,
+  "no_future_grant": true,
+  "next_plan_requires_new_exact_declaration": true
+}

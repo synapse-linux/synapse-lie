@@ -11065,6 +11065,20 @@ ABBA plan pins the old candidate binary and is stale; any new GPU comparison
 must use a fresh plan and coordination predecessor.
 [Updated binary/source hashes](../config/glm53-hc-apply-prefill-current-r2-build.json).
 
+### mHC apply fusion: keep collapsed values in registers
+
+The next local variant removes the global output scratch from the preceding
+candidate. Each participating thread now retains its 16 collapsed values
+across the RMS reduction and writes each normalized result once. This keeps
+the single apply/mix pass and single residual read while removing the
+temporary output write/reload. The extra per-thread register use is a tradeoff
+that still needs GPU resource/performance measurement; no speedup is claimed.
+Both control and candidate HIP binaries rebuilt, and the same two focused CPU
+CTest cases pass. No GPU fixture or model ran. The first compile attempt had a
+`#pragma unroll` placement error (exit 2), corrected before the successful
+build; it is preserved in [compile evidence](../evidence/glm53-hc-apply-prefill-current-r3/compile-failure.json).
+[Current r3 hashes](../config/glm53-hc-apply-prefill-current-r3-build.json).
+
 The canonical 2K C1 ABBA plan was frozen as
 `glm53-hc-apply-prefill-core2k-157-20261012-r1` (SHA256
 `cb0683f631c012176a7f3326496d0bc724b1530c71fdfb0e52f2fd6c51a0f456`). It
