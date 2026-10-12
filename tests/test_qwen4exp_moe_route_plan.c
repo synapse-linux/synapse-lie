@@ -72,5 +72,14 @@ int main(void) {
     assert(sizes.expert_output_bytes==11u*2560u*4u);
     assert(sizes.route_plan.pairs == 0u);
     assert(sizes.route_plan.members_bytes == 0u);
+    args.decode_launch=(lie_cuda_qwen4exp_expert_launch){
+        LIE_CUDA_QWEN4EXP_EXPERT_LAUNCH_ABI,sizeof(args.decode_launch),4u,8u,2u,0};
+    assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_OK);
+    assert(sizes.route_plan.pairs==11u&&sizes.route_plan.tile==16u);
+    args.rows=2048u;
+    assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_OK);
+    assert(sizes.route_plan.tile==16u&&sizes.route_plan.max_items==1921u);
+    args.decode_launch.gate_up_blocks=0u;
+    assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_INVALID);
     return 0;
 }

@@ -40,6 +40,7 @@ struct lie_cuda_qwen4exp_runtime {
     lie_cuda_qwen4exp_ple_args capture_ple;
     lie_cuda_graph_context *graph_context;
     qwen4exp_decode_graph *decode_graphs,*active_graph;
+    lie_cuda_qwen4exp_expert_launch expert_decode_launch;
     lie_cuda_row_reduce_device argmax_device;
     lie_cuda_reduce_sizes argmax_sizes;
     lie_cuda_span argmax_indices,argmax_scratch;
@@ -239,7 +240,7 @@ static lie_status storage_sizes(const lie_qwen4exp_config *c,
        o->max_rows>o->context_capacity||o->max_rows>65535u/11u||
        (o->kv_bits!=0u&&o->kv_bits!=4u&&o->kv_bits!=8u)||
        (o->qsa_tile_rows&& (o->qsa_tile_rows>256u||o->qsa_tile_rows>o->max_rows))||
-       o->output_f32>1u||o->reserve_positions>16u||o->reserved[0]||o->reserved[1]||
+       o->output_f32>1u||o->reserve_positions>16u||o->expert_decode_grouped>1u||o->reserved||
        !o->state_device_budget_bytes||!o->state_pinned_budget_bytes||
        !o->graph_device_budget_bytes||!o->graph_pinned_budget_bytes||
        !o->workspace_device_budget_bytes||!o->host_scratch_budget_bytes||
@@ -283,6 +284,19 @@ static lie_status try_ple_submit(lie_cuda_qwen4exp_runtime *r,lie_error *e) {
     if(s!=LIE_OK)return cancel_and_seal(r,s,e);
     r->has_ple_ticket=1;r->phase=LIE_QWEN4EXP_RUNTIME_PLE_IO;
     return LIE_OK;
+}
+
+/* Graph bootstrap clears operation descriptors on every window. Rebind the
+ * runtime-owned immutable launch before weights/state/workspace, also for the
+ * bootstrap plan. No CUDA query or registry lookup occurs in this hot path. */
+static void bind_expert_decode_launch(lie_cuda_qwen4exp_runtime *r) {
+    if(!r->options.expert_decode_grouped)return;
+    for(uint32_t i=0;i<LIE_QWEN4EXP_Q2_LAYERS;++i) {
+        lie_cuda_qwen4exp_decoder_layer *layer=&r->layers[i];
+        lie_cuda_qwen4exp_ffn_args *ffn=layer->kind==LIE_QWEN4EXP_RECURRENT?
+            &r->recurrent[i].ffn:&r->attention[i].ffn;
+        ffn->moe.decode_launch=r->expert_decode_launch;
+    }
 }
 
 lie_status lie_cuda_qwen4exp_runtime_create(
@@ -373,6 +387,10 @@ lie_status lie_cuda_qwen4exp_runtime_create(
     s=cuda_ok(cudaGetDevice(&r->device),e);if(s!=LIE_OK)return s;
     if(r->device!=o->gdn_launch.device)
         return fail(e,LIE_INVALID,"Qwen4Exp runtime launch belongs to another CUDA device");
+    if(o->expert_decode_grouped) {
+        s=lie_cuda_qwen4exp_experts_prepare_shared(NULL,&r->expert_decode_launch,e);
+        if(s!=LIE_OK)return s;
+    }
     int sms=0,threads=0;
     s=cuda_ok(cudaDeviceGetAttribute(&sms,cudaDevAttrMultiProcessorCount,r->device),e);
     if(s!=LIE_OK)return s;
@@ -419,6 +437,7 @@ lie_status lie_cuda_qwen4exp_runtime_create(
         return fail(e,LIE_INVALID,"Qwen4Exp reduction and model graph do not share the ordered CUDA queue");
     s=lie_cuda_qwen4exp_graph_init(model,weights,&graph,r->layers,r->recurrent,
         r->attention,&r->ple,&r->compute,e);if(s!=LIE_OK)return s;
+    bind_expert_decode_launch(r);
     s=lie_cuda_qwen4exp_decoder_bind_weights(model,weights,r->layers,
         LIE_QWEN4EXP_Q2_LAYERS,&r->ple,e);if(s!=LIE_OK)return s;
     s=lie_cuda_graph_context_create(memory,lie_cuda_graph_context_storage(),
@@ -457,6 +476,7 @@ static lie_status begin(lie_cuda_qwen4exp_runtime *r,
     if(s!=LIE_OK)return s;
     s=lie_cuda_qwen4exp_graph_init(r->model,r->weights,&graph,r->layers,
         r->recurrent,r->attention,&r->ple,&r->compute,e);if(s!=LIE_OK)return s;
+    bind_expert_decode_launch(r);
     s=lie_cuda_qwen4exp_decoder_bind_weights(r->model,r->weights,r->layers,
         LIE_QWEN4EXP_Q2_LAYERS,&r->ple,e);if(s!=LIE_OK)return s;
     s=lie_cuda_qwen_state_begin(r->state,ids,rows,&r->state_ticket,e);

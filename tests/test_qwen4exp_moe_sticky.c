@@ -8,7 +8,8 @@ static const void *stream = (const void *)(uintptr_t)0x1000;
 static const void *status = (const void *)(uintptr_t)0x2000;
 static int order[10];
 static uint32_t used;
-static uint32_t expected_rows=1u,expected_grouped;
+static uint32_t expected_rows=1u,expected_grouped,expected_decode;
+#define HAS_ROUTE (expected_grouped||expected_decode)
 
 static void step(int value) {
     assert(used < sizeof(order) / sizeof(order[0]));
@@ -20,7 +21,7 @@ lie_status lie_cuda_qwen4exp_moe_validate(
     lie_cuda_qwen4exp_moe_sizes *z, lie_error *e) {
     (void)e;
     assert(a && z && a->rows == expected_rows && a->stream == stream);
-    if(expected_grouped)
+    if(HAS_ROUTE)
         assert(a->route_members.data&&a->route_items.data&&a->route_counts.data);
     *z = (lie_cuda_qwen4exp_moe_sizes){.status_bytes = sizeof(uint32_t)};
     return LIE_OK;
@@ -37,9 +38,9 @@ lie_status lie_cuda_qwen4exp_router_enqueue(
 lie_status lie_cuda_experts_route_enqueue(
     const lie_cuda_expert_plan *a, lie_error *e) {
     (void)e;
-    assert(expected_grouped&&a);
+    assert(HAS_ROUTE&&a);
     assert(a->rows==expected_rows&&a->slots==11&&a->experts==513&&
-        a->prefill==1&&a->route_tile==0&&a->stream==stream);
+        a->prefill==expected_grouped&&a->route_tile==0&&a->stream==stream);
     assert(a->picks.data==(void *)(uintptr_t)0x300a);
     assert(a->members.data==(void *)(uintptr_t)0x3100);
     assert(a->items.data==(void *)(uintptr_t)0x3200);
@@ -55,9 +56,11 @@ lie_status lie_cuda_qwen4exp_gate_up_enqueue_views(
     (void)e;
     assert(gate && up && a && a->status.data == status && a->stream == stream);
     assert(a->rows==expected_rows&&a->grouped_prefill==expected_grouped);
-    if(expected_grouped)assert(a->route_plan.rows==expected_rows&&
+    if(HAS_ROUTE)assert(a->route_plan.rows==expected_rows&&
         a->route_plan.route_tile==0&&a->route_plan.picks.data==a->expert_ids.data);
-    step(expected_grouped?3:2); /* Clear status before producing faults. */
+    assert(a->grouped_decode==expected_decode);
+    if(expected_decode)assert(a->decode_launch.gate_up_blocks==2u);
+    step(HAS_ROUTE?3:2); /* Clear status before producing faults. */
     return LIE_OK;
 }
 
@@ -69,10 +72,10 @@ lie_status lie_cuda_qwen4exp_dense_mm_enqueue(
     (void)e;
     assert(w && rows == expected_rows && stride >= 640 && q == stream);
     assert(output_f32 == 1 || output_f32 == 0);
-    if (out.data == (void *)(uintptr_t)0x3010) step(expected_grouped?4:3);
-    else if (out.data == (void *)(uintptr_t)0x3020) step(expected_grouped?5:4);
+    if (out.data == (void *)(uintptr_t)0x3010) step(HAS_ROUTE?4:3);
+    else if (out.data == (void *)(uintptr_t)0x3020) step(HAS_ROUTE?5:4);
     else if (out.data == (void *)(uintptr_t)0x3050) {
-        assert(output_f32==!expected_grouped);step(expected_grouped?8:7);
+        assert(output_f32==!expected_grouped);step(HAS_ROUTE?8:7);
     }
     else assert(!"unexpected dense projection destination");
     return LIE_OK;
@@ -96,7 +99,7 @@ lie_status lie_cuda_qwen4exp_moe_swiglu_enqueue(
     assert(up.data == (void *)(uintptr_t)0x3020);
     assert(out.data == (void *)(uintptr_t)0x3040);
     assert(rows == expected_rows && width == 640 && limit == 0.f && q == stream);
-    step(expected_grouped?6:5);
+    step(HAS_ROUTE?6:5);
     return LIE_OK;
 }
 
@@ -107,9 +110,11 @@ lie_status lie_cuda_qwen4exp_expert_enqueue_view_sticky(
     assert(w && a && a->status.data == status && a->stream == stream);
     assert(a->input_per_route && a->grouped_prefill == expected_grouped);
     assert(a->output_bf16==expected_grouped);
-    if(expected_grouped)assert(a->route_plan.rows==expected_rows&&
+    if(HAS_ROUTE)assert(a->route_plan.rows==expected_rows&&
         a->route_plan.route_tile==0&&a->route_plan.picks.data==a->expert_ids.data);
-    step(expected_grouped?7:6); /* OR down faults without clearing gate/up status. */
+    assert(a->grouped_decode==expected_decode);
+    if(expected_decode)assert(a->decode_launch.q2_blocks==8u);
+    step(HAS_ROUTE?7:6); /* OR down faults without clearing gate/up status. */
     return LIE_OK;
 }
 
@@ -121,7 +126,7 @@ lie_status lie_cuda_qwen4exp_moe_pack_shared_enqueue(
     assert(outputs.data == (void *)(uintptr_t)0x3060);
     assert(rows == expected_rows && q == stream);
     assert(output_f32==!expected_grouped);
-    step(expected_grouped?9:8);
+    step(HAS_ROUTE?9:8);
     return LIE_OK;
 }
 
@@ -168,5 +173,17 @@ int main(void) {
     assert(lie_cuda_qwen4exp_moe_enqueue(&a,&e)==LIE_OK);
     assert(used==9);
     for(uint32_t i=0;i<9;++i)assert(order[i]==(int)i+1);
+    expected_grouped=0u;expected_decode=1u;used=0u;
+    a.mode=LIE_CUDA_QMM_DECODE;
+    a.decode_launch=(lie_cuda_qwen4exp_expert_launch){
+        LIE_CUDA_QWEN4EXP_EXPERT_LAUNCH_ABI,sizeof(a.decode_launch),4u,8u,2u,0};
+    assert(lie_cuda_qwen4exp_moe_enqueue(&a,&e)==LIE_OK);
+    assert(used==9u);
+    for(uint32_t i=0;i<9u;++i)assert(order[i]==(int)i+1);
+    /* A retained launch descriptor must not change explicit prefill math. */
+    expected_grouped=1u;expected_decode=0u;used=0u;a.mode=LIE_CUDA_QMM_PREFILL;
+    assert(lie_cuda_qwen4exp_moe_enqueue(&a,&e)==LIE_OK);
+    assert(used==9u);
+    for(uint32_t i=0;i<9u;++i)assert(order[i]==(int)i+1);
     return 0;
 }

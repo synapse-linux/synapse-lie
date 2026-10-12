@@ -21,15 +21,16 @@ lie_status lie_cuda_qwen4exp_moe_enqueue(
     if (st != LIE_OK) return st;
 
     const uint32_t grouped_prefill = a->mode==LIE_CUDA_QMM_PREFILL;
+    const uint32_t grouped_decode = !grouped_prefill && a->decode_launch.abi_version;
     lie_cuda_expert_plan route_plan = {0};
-    if (grouped_prefill) {
+    if (grouped_prefill || grouped_decode) {
         route_plan = (lie_cuda_expert_plan){
             .abi_version = LIE_CUDA_EXPERT_ABI,
             .struct_bytes = sizeof(route_plan),
             .rows = a->rows,
             .slots = 11u,
             .experts = 513u,
-            .prefill = 1u,
+            .prefill = grouped_prefill,
             .stream = a->stream,
             .picks = a->expert_ids,
             .members = a->route_members,
@@ -48,10 +49,10 @@ lie_status lie_cuda_qwen4exp_moe_enqueue(
         .struct_bytes = sizeof(gate_up), .rows = a->rows, .output_rows = 640u,
         .physical_k = 2560u, .input_stride = a->input_stride,
         .experts = 512u, .top_k = 11u, .shared_expert_id = 512u,
-        .grouped_prefill = grouped_prefill,
+        .grouped_prefill = grouped_prefill, .grouped_decode = grouped_decode,
         .swiglu_limit = a->swiglu_limit, .stream = a->stream, .x = a->x,
         .expert_ids = a->expert_ids, .output = a->routed_activations,
-        .status = a->status, .route_plan = route_plan
+        .status = a->status, .route_plan = route_plan, .decode_launch=a->decode_launch
     };
     st = lie_cuda_qwen4exp_gate_up_enqueue_views(
         &a->gate_experts, &a->up_experts, &gate_up, e);
@@ -76,10 +77,10 @@ lie_status lie_cuda_qwen4exp_moe_enqueue(
         .physical_k = 768u, .logical_k = 640u, .input_stride = 640u,
         .experts = 512u, .top_k = 11u, .shared_expert_id = 512u,
         .input_per_route = 1u, .output_bf16 = grouped_prefill,
-        .grouped_prefill = grouped_prefill, .stream = a->stream,
+        .grouped_prefill = grouped_prefill, .grouped_decode = grouped_decode, .stream = a->stream,
         .x = a->routed_activations, .expert_ids = a->expert_ids,
         .output = a->expert_outputs, .status = a->status,
-        .route_plan = route_plan
+        .route_plan = route_plan, .decode_launch=a->decode_launch
     };
     st = lie_cuda_qwen4exp_expert_enqueue_view_sticky(&a->down_experts, &down, e);
     if (st != LIE_OK) return st;

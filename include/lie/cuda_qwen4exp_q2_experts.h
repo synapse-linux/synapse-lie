@@ -8,7 +8,16 @@
 extern "C" {
 #endif
 
-#define LIE_CUDA_QWEN4EXP_Q2_EXPERTS_ABI 5u
+#define LIE_CUDA_QWEN4EXP_Q2_EXPERTS_ABI 6u
+#define LIE_CUDA_QWEN4EXP_EXPERT_LAUNCH_ABI 1u
+/* Prepared once by the current device/context owner before graph capture.
+ * Capacities are specific to the original-format grouped-decode kernels;
+ * they cannot be borrowed from the packed Spark expert kernels. */
+typedef struct {
+    uint32_t abi_version,struct_bytes;
+    uint32_t iq2_blocks,q2_blocks,gate_up_blocks;
+    int32_t device;
+} lie_cuda_qwen4exp_expert_launch;
 enum { LIE_CUDA_QWEN4EXP_OUTPUT_ROWS_PER_CTA = 4u };
 enum { LIE_CUDA_QWEN4EXP_DECODE_OUTPUT_ROWS_PER_WARP = 32u };
 enum { LIE_CUDA_QWEN4EXP_PREFILL_OUTPUT_ROWS_PER_CTA = 64u };
@@ -33,32 +42,36 @@ typedef struct {
     uint32_t experts, top_k, weight_type, shared_expert_id;
     /* Zero: x is [rows,K] and shared by all selected experts (gate/up).
      * One: x is [rows,top_k,K] and each route consumes its own row (down). */
-    uint32_t input_per_route, output_bf16, grouped_prefill;
+    uint32_t input_per_route, output_bf16, grouped_prefill, grouped_decode;
     void *stream;
     lie_cuda_span x, weights, expert_ids, output, status;
-    /* Produced once by lie_cuda_experts_route_enqueue when grouped_prefill is set.
-     * route_tile=0 uses the shared planner's64-route prefill policy;16 retains
-     * the previous small item. Both use original-format register MMA. */
+    /* Produced once by lie_cuda_experts_route_enqueue. grouped_prefill uses
+     * prefill=1 and route_tile=0 (64 routes) or16; grouped_decode uses
+     * prefill=0/route_tile=0 (16 routes) and its prepared launch. They are
+     * mutually exclusive and retain independent numerical phase policies. */
     lie_cuda_expert_plan route_plan;
+    lie_cuda_qwen4exp_expert_launch decode_launch;
 } lie_cuda_qwen4exp_expert_args;
 typedef struct {
     uint64_t input_bytes, weight_bytes, expert_id_bytes, output_bytes;
     /* Decode warp units cover32 output rows; prefill tiles cover64 or128.
      * grid_rows/grid_output describe route/column units. Decode flattens those
-     * units over four independent warps per block, with a bounded stride loop. */
+     * units over four independent warps per block, with a bounded stride loop.
+     * Grouped decode uses grid_groups (route items) instead of grid_rows. */
     uint32_t grid_rows, grid_output, grid_groups;
     lie_cuda_expert_plan_sizes route_plan;
 } lie_cuda_qwen4exp_expert_sizes;
 
-#define LIE_CUDA_QWEN4EXP_GATE_UP_ABI 3u
+#define LIE_CUDA_QWEN4EXP_GATE_UP_ABI 4u
 typedef struct {
     uint32_t abi_version, struct_bytes;
     uint32_t rows, output_rows, physical_k, input_stride;
-    uint32_t experts, top_k, shared_expert_id, grouped_prefill;
+    uint32_t experts, top_k, shared_expert_id, grouped_prefill, grouped_decode;
     float swiglu_limit;
     void *stream;
     lie_cuda_span x, gate_weights, up_weights, expert_ids, output, status;
     lie_cuda_expert_plan route_plan;
+    lie_cuda_qwen4exp_expert_launch decode_launch;
 } lie_cuda_qwen4exp_gate_up_args;
 typedef struct {
     uint64_t input_bytes, gate_weight_bytes, up_weight_bytes;
@@ -68,7 +81,16 @@ typedef struct {
     lie_cuda_expert_plan_sizes route_plan;
 } lie_cuda_qwen4exp_gate_up_sizes;
 
-/* status is cleared asynchronously on the supplied stream. When
+/* No device query in validation. Prepare queries occupancy of the three exact
+ * IQ2/Q2 kernels once; NULL setup retains per-call queries. The descriptor owns
+ * no allocation or registry and remains valid only in the owner's context. */
+lie_status lie_cuda_qwen4exp_expert_launch_validate(
+    const lie_cuda_qwen4exp_expert_launch *,lie_error *);
+lie_status lie_cuda_qwen4exp_experts_prepare_shared(lie_kernel_setup *,
+    lie_cuda_qwen4exp_expert_launch *,lie_error *);
+
+/* status is cleared asynchronously on the supplied stream. Grouped decode
+ * ORs a route-planner fault into status and suppresses all numerical writes. When
  * shared_expert_id==experts, that final shared route is skipped and written
  * as zero; zero disables the sentinel. Any other ID outside [0, experts)
  * sets status[0], which the consumer must inspect before publishing output. */

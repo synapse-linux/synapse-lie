@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-#define LIE_CUDA_QWEN4EXP_MOE_ABI 5u
+#define LIE_CUDA_QWEN4EXP_MOE_ABI 6u
 typedef struct {
     uint32_t abi_version, struct_bytes, rows, input_stride,mode;
     float swiglu_limit;
@@ -21,9 +21,13 @@ typedef struct {
     lie_cuda_span shared_gate_logits, shared_up_logits, shared_activations;
     lie_cuda_span shared_down_output, expert_outputs, status;
     /* Private grouped route-map scratch. Supply capacities reported by the
-     * planner for multi-row calls; single-row decode does not read these. */
+     * planner for prefill or explicitly prepared grouped decode, including
+     * single-row decode. Direct-route decode does not read these. */
     lie_cuda_span route_members, route_items, route_counts, route_rank, route_hist;
     lie_cuda_span q8_partials;
+    /* Zero descriptor retains direct-route decode. A prepared descriptor
+     * selects grouped16 decode only; prefill keeps its independent path. */
+    lie_cuda_qwen4exp_expert_launch decode_launch;
 } lie_cuda_qwen4exp_moe_args;
 
 typedef struct {
@@ -47,7 +51,7 @@ typedef struct {
  * are F32 for DECODE and BF16 for PREFILL, [rows,11,2560], including the separate shared expert in slot 10;
  * `route_weights` and packed `logits` remain available for the following
  * hyper-connection grouped write-back. Inspect status before publishing
- * outputs; a nonzero value invalidates them. Multi-row calls also require the
+ * outputs; a nonzero value invalidates them. Grouped calls also require the
  * route-map scratch capacities reported by the planner. */
 lie_status lie_cuda_qwen4exp_moe_plan(
     const lie_cuda_qwen4exp_moe_args *, lie_cuda_qwen4exp_moe_sizes *, lie_error *);

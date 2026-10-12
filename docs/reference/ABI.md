@@ -2175,7 +2175,7 @@ Component correctness does not qualify original-model quality
 or speed. PP and TG performance acceptance must remain separate, and a benefit
 limited to one path must not be discarded because the other path is unchanged.
 
-IQ2/Q2 expert ABI5 and fused gate/up ABI3 retain their layouts, span validation,
+The preceding IQ2/Q2 expert ABI5 and fused gate/up ABI3 retained their layouts, span validation,
 status-word behavior and stream lifetime. The `grouped_prefill` flag now also
 selects the phase's arithmetic: direct IQ2 has signed-magnitude K32 dots and
 native-F16 group scales; direct Q2_K has unsigned K16 dots and ordered scale/
@@ -2184,15 +2184,15 @@ not contribute to either dot or bias. Grouped prefill reconstructs the affine
 weight with F32 FMA, rounds to a single BF16 operand and accumulates FP32 over
 all K. This is transient arithmetic, not a changed resident weight encoding.
 Fused SwiGLU still rounds gate/up and SiLU to BF16 before its BF16 result.
-The unaligned fused-decode fallback uses one warp per output and ordered K32
-groups. Explicit caller mode now selects grouped prefill for short pieces,
+The subsequent N32 decode removed the scalar unaligned fallback; bounded
+register loads handle odd strides. Explicit caller mode selects grouped prefill for short pieces,
 including one row; the expert contract accepts matching one-row grouped plans.
 These numerical gates do not
 qualify model quality or phase throughput. A PP-only/TG-only gain selects only
 the corresponding optimized path and retains the other qualified baseline;
 inconclusive performance remains unqualified.
 
-Expert ABI5 and gate/up ABI3 retain their layouts and lifetimes while reporting
+Expert ABI5 and gate/up ABI3 retained their layouts and lifetimes while reporting
 N32 decode warp units in `grid_output`; `grid_rows` remains the route count.
 Decode flattens route/column units over four independent warps per block and
 uses a64-bit stride loop with a65535-block bound. Prefill retains its64/128
@@ -2204,10 +2204,41 @@ gate/up retains its BF16 epilogue. F32/BF16 paired stores handle odd output
 strides and tails without a shared accumulator stage. Shared IDs produce zero;
 other invalid signed IDs OR status and produce zero for their route. Existing
 sticky-status and publication rules remain. CPU/sanitizer, independent GPU
-phase oracles and short original-model checkpoint checks pass. Decode grouped
-routes/prepared occupancy capacity and independent PP/TG speed acceptance
-remain open; the compiled kernels report1024 static shared bytes despite
+phase oracles and short original-model checkpoint checks pass. Independent
+PP/TG speed acceptance remains open; the compiled kernels report1024 static shared bytes despite
 having no shared staging/access/barrier instructions or local spills.
+
+Expert ABI6 and gate/up ABI4 add a mutually exclusive `grouped_decode` flag
+and a value-owned `lie_cuda_qwen4exp_expert_launch` descriptor (ABI1).
+Grouped decode requires a matching shared route plan with `prefill=0` and
+`route_tile=0` (16 routes); prefill retains `prefill=1` and its64/16 policy.
+`grid_groups` reports the route-item capacity; `grid_rows` remains the physical
+route count. Each warp maps rows to `gq`/`gq+8`, reuses each original encoded
+weight across up to16 routes and strides over actual device item counts.
+The three prepared capacities are queried for the exact IQ2 projection,
+Q2 projection and fused IQ2 gate/up symbols at128 threads/zero dynamic shared
+bytes through `lie_cuda_kernel_setup_capacity`, before capture. A shared
+registry can be borrowed for setup; no registry or allocation is retained.
+Validation checks descriptor ABI/size, positive capacities and device identity
+before enqueue. The caller must preserve the CUDA context/module lifetime.
+Counts[2] faults suppress all grouped numerical writes and OR status; sticky
+down enqueue preserves earlier gate/up status. Sentinel shared items write
+zero to their member rows. Original arithmetic, output precision and stream
+loan lifetimes are unchanged; all23 grouped/direct GPU comparisons are exact.
+
+MoE ABI6 adds the prepared descriptor: all-zero retains direct-route decode,
+nonzero selects grouped16 only for DECODE. Its scratch planner/validator now
+covers single-row grouped decode. FFN/recurrent-layer/attention-layer/decoder/
+compute versions are6/7/6/4/7. Runtime-options ABI2 replaces the first reserved
+word with `expert_decode_grouped` (0/1), retaining the options size. The runtime
+prepares once on creation and rebinds its immutable descriptor after each graph
+bootstrap, before state/workspace binding or capture; there is no per-token
+occupancy query or setup allocation. Each runtime's selection is immutable,
+so captured graphs cannot mix choices. `--expert-decode direct|grouped` selects
+the candidate independently in the physical-token benchmark; default is direct.
+Trial schema v1 adds `expert_decode` to record that choice. Prefill remains on
+its existing path regardless of the option. Numerical/functionality evidence
+does not qualify separate PP/TG performance or original-reference quality.
 
 `lie_cuda_qwen4exp_runtime_begin_window(runtime, ids, rows, mode, logits, error)`
 is the preferred additive client entry. `logits=0` is allowed only for prefill.
@@ -2217,7 +2248,8 @@ the final sliced head. Compositions reject mismatched phases. State binders
 validate and stage before publishing changes. Every prefill bypasses decode
 capture even with one row and logits; decode alone admits that cache. Runtime
 status reuses its reserved word as `mode` without changing status layout or
-runtime-options ABI1. Legacy runtime/state convenience entries infer decode
+runtime-options ABI at that stage. Runtime-options ABI2 above adds the separate
+expert-decode selection. Legacy runtime/state convenience entries infer decode
 for one row; legacy dense conveniences retain their M128 boundary. They do not
 replace explicit phase for model clients. There is no thread-local/global
 execution phase, allocation, additional host worker or stream synchronization.

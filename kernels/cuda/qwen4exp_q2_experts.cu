@@ -3,6 +3,7 @@
 // The IQ2_XXS codebook is the hash-verified upstream table in this directory;
 // no weights are decoded, repacked or converted during loading.
 #include "lie/cuda_qwen4exp_q2_experts.h"
+#include "lie/cuda_kernel_setup.h"
 #include "experts.cuh"
 #include "spark_decode_tile.cuh"
 #include "qwen4exp_quant_tile.cuh"
@@ -715,11 +716,43 @@ static lie_status cuda_result(cudaError_t result, lie_error *e) {
 }
 }
 
+extern "C" lie_status lie_cuda_qwen4exp_experts_prepare_shared(
+    lie_kernel_setup *setup,lie_cuda_qwen4exp_expert_launch *out,lie_error *e) {
+    if(!out)return LIE_INVALID;
+    lie_cuda_qwen4exp_expert_launch p={LIE_CUDA_QWEN4EXP_EXPERT_LAUNCH_ABI,sizeof(p),0,0,0,0};
+    int device=-1;lie_status st=cuda_result(cudaGetDevice(&device),e);
+    if(st!=LIE_OK)return st;
+    p.device=device;
+    const void *symbols[]={
+        reinterpret_cast<const void *>(lie_qwen4exp_decode::kernel<true,false,true>),
+        reinterpret_cast<const void *>(lie_qwen4exp_decode::kernel<false,false,true>),
+        reinterpret_cast<const void *>(lie_qwen4exp_decode::kernel<true,true,true>)};
+    uint32_t *caps[]={&p.iq2_blocks,&p.q2_blocks,&p.gate_up_blocks};
+    for(unsigned i=0;i<3u;++i) {
+        uint64_t capacity=0;
+        st=lie_cuda_kernel_setup_capacity(setup,symbols[i],128u,0u,&capacity,e);
+        if(st!=LIE_OK)return st;
+        *caps[i]=(uint32_t)capacity;
+    }
+    *out=p;return LIE_OK;
+}
+
+static lie_status decode_device(const lie_cuda_qwen4exp_expert_launch &p,lie_error *e) {
+    int current=-1;lie_status st=cuda_result(cudaGetDevice(&current),e);
+    if(st!=LIE_OK)return st;
+    if(current==p.device)return LIE_OK;
+    if(e)std::snprintf(e->message,sizeof(e->message),"Qwen4Exp expert launch belongs to another CUDA device");
+    return LIE_WRONG_OWNER;
+}
+
 static lie_status expert_enqueue_impl(
     const lie_cuda_qwen4exp_expert_args *a, lie_error *e, bool clear_status) {
     lie_cuda_qwen4exp_expert_sizes sizes;
     lie_status st = lie_cuda_qwen4exp_expert_validate(a, &sizes, e);
     if (st != LIE_OK) return st;
+    if(a->grouped_decode) {
+        st=decode_device(a->decode_launch,e);if(st!=LIE_OK)return st;
+    }
     cudaStream_t stream = static_cast<cudaStream_t>(a->stream);
     if (clear_status) {
         st = cuda_result(cudaMemsetAsync(a->status.data, 0, sizeof(uint32_t), stream), e);
@@ -770,21 +803,28 @@ static lie_status expert_enqueue_impl(
             else launch(std::integral_constant<int,64>{},std::integral_constant<int,64>{});
         } else launch(std::integral_constant<int,16>{},std::integral_constant<int,64>{});
     } else {
-        const uint64_t units=(uint64_t)sizes.grid_rows*sizes.grid_output;
+        const uint64_t units=(uint64_t)(a->grouped_decode?sizes.grid_groups:sizes.grid_rows)*sizes.grid_output;
         const uint64_t needed=(units+lie_qwen4exp_decode::WARPS-1u)/lie_qwen4exp_decode::WARPS;
-        const uint32_t blocks=(uint32_t)(needed>65535u?65535u:needed);
-        auto launch=[&](auto iq2) {
-            constexpr bool IQ2=decltype(iq2)::value;
-            lie_qwen4exp_decode::kernel<IQ2,false><<<blocks,128,0,stream>>>(
+        auto launch=[&](auto iq2,auto grouped) {
+            constexpr bool IQ2=decltype(iq2)::value,GROUPED=decltype(grouped)::value;
+            const uint32_t capacity=GROUPED?(IQ2?a->decode_launch.iq2_blocks:a->decode_launch.q2_blocks):65535u;
+            const uint32_t blocks=(uint32_t)(needed>capacity?capacity:needed);
+            lie_qwen4exp_decode::kernel<IQ2,false,GROUPED><<<blocks,128,0,stream>>>(
                 static_cast<const __nv_bfloat16 *>(a->x.data),
                 static_cast<const uint8_t *>(a->weights.data),nullptr,
-                static_cast<const int32_t *>(a->expert_ids.data),a->output.data,
+                static_cast<const int32_t *>(a->expert_ids.data),
+                static_cast<const int32_t *>(a->route_plan.items.data),
+                static_cast<const int32_t *>(a->route_plan.members.data),
+                static_cast<const int32_t *>(a->route_plan.counts.data),a->output.data,
                 a->output_rows,a->physical_k,a->logical_k,a->input_stride,
                 a->top_k,a->experts,a->shared_expert_id,a->input_per_route,
                 a->output_bf16,0.f,static_cast<uint32_t *>(a->status.data),units);
         };
-        if(a->weight_type==LIE_CUDA_QWEN4EXP_EXPERT_IQ2_XXS)launch(std::true_type{});
-        else launch(std::false_type{});
+        auto format=[&](auto grouped) {
+            if(a->weight_type==LIE_CUDA_QWEN4EXP_EXPERT_IQ2_XXS)launch(std::true_type{},grouped);
+            else launch(std::false_type{},grouped);
+        };
+        if(a->grouped_decode)format(std::true_type{});else format(std::false_type{});
     }
     return cuda_result(cudaGetLastError(), e);
 }
@@ -804,6 +844,9 @@ extern "C" lie_status lie_cuda_qwen4exp_gate_up_enqueue(
     lie_cuda_qwen4exp_gate_up_sizes sizes;
     lie_status st = lie_cuda_qwen4exp_gate_up_validate(a, &sizes, e);
     if (st != LIE_OK) return st;
+    if(a->grouped_decode) {
+        st=decode_device(a->decode_launch,e);if(st!=LIE_OK)return st;
+    }
     cudaStream_t stream = static_cast<cudaStream_t>(a->stream);
     st = cuda_result(cudaMemsetAsync(a->status.data, 0, sizeof(uint32_t), stream), e);
     if (st != LIE_OK) return st;
@@ -867,17 +910,25 @@ extern "C" lie_status lie_cuda_qwen4exp_gate_up_enqueue(
             else launch(std::integral_constant<int,64>{},std::integral_constant<int,64>{});
         } else launch(std::integral_constant<int,16>{},std::integral_constant<int,64>{});
     } else {
-        const uint64_t units=(uint64_t)sizes.grid_rows*sizes.grid_output;
+        const uint64_t units=(uint64_t)(a->grouped_decode?sizes.grid_groups:sizes.grid_rows)*sizes.grid_output;
         const uint64_t needed=(units+lie_qwen4exp_decode::WARPS-1u)/lie_qwen4exp_decode::WARPS;
-        const uint32_t blocks=(uint32_t)(needed>65535u?65535u:needed);
-        lie_qwen4exp_decode::kernel<true,true><<<blocks,128,0,stream>>>(
+        auto launch=[&](auto grouped) {
+        constexpr bool GROUPED=decltype(grouped)::value;
+        const uint32_t capacity=GROUPED?a->decode_launch.gate_up_blocks:65535u;
+        const uint32_t blocks=(uint32_t)(needed>capacity?capacity:needed);
+        lie_qwen4exp_decode::kernel<true,true,GROUPED><<<blocks,128,0,stream>>>(
             static_cast<const __nv_bfloat16 *>(a->x.data),
             static_cast<const uint8_t *>(a->gate_weights.data),
             static_cast<const uint8_t *>(a->up_weights.data),
-            static_cast<const int32_t *>(a->expert_ids.data),a->output.data,
+            static_cast<const int32_t *>(a->expert_ids.data),
+                static_cast<const int32_t *>(a->route_plan.items.data),
+                static_cast<const int32_t *>(a->route_plan.members.data),
+                static_cast<const int32_t *>(a->route_plan.counts.data),a->output.data,
             a->output_rows,a->physical_k,a->physical_k,a->input_stride,
             a->top_k,a->experts,a->shared_expert_id,0u,1u,a->swiglu_limit,
             static_cast<uint32_t *>(a->status.data),units);
+        };
+        if(a->grouped_decode)launch(std::true_type{});else launch(std::false_type{});
     }
     return cuda_result(cudaGetLastError(), e);
 }

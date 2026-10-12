@@ -4,6 +4,45 @@
 
 ## DGX Spark Antirez Qwen3.8 path — October 12, 2026
 
+Source grouped expert decode and prepared launch capacity are now implemented
+through the actual C17 model runtime. The opt-in `--expert-decode grouped`
+path maps up to16 routes per item to warp quads `gq`/`gq+8`, reuses original
+IQ2/Q2 weights across those rows and uses the source flattened warp-unit
+stride. Occupancy bounds are prepared once for the three exact kernels before
+capture and rebound after graph bootstrap; decode scratch accounts for its
+16-route plan, including single-row windows. Gate/up and down reuse one plan.
+Route faults suppress all grouped writes and OR status, preserving earlier
+gate faults in sticky down enqueue. Default `direct` decode remains available;
+the choice does not alter explicit prefill or its four numerical bodies.
+
+Six focused CPU tests pass normally and with ASan/UBSan; strict C17 checks pass
+for the three changed contract/composition units. Dedicated `.158` compiles
+three CUDA/23 C linked units and one fixture while preserving119 actual parent
+inputs and unchanged archive members. All18 varied projection cases pass
+54 independent direct/prefill/grouped-decode oracle checks. Their18 grouped
+decode results and five fused IQ2 gate/up results match direct decode bitwise,
+covering native F16 scales, all codes, nonzero minima, both route halves,
+partial/multiple16-route items, F32/BF16 output, odd strides/tails and two-byte
+Q2 weight bases. Low one-/two-CTA capacities force stride reuse; invalid grouped
+IDs and sticky down status suppress every poisoned output byte. Retained
+constant and65535-row direct-grid fixtures also pass. The original-model
+2048+1/TG4 functional run selects grouped decode and preserves `[11,11,68,0]`.
+This is execution/checkpoint evidence, not quality or a throughput comparison.
+
+[Collection review](../evidence/qwen38-antirez-dgxspark/qwen38-expert-grouped-build-numeric-20261012-r1/collection-review.json)
+verifies18 collected hashes,1025 source hashes and119 original link inputs.
+The client SHA256 is `175d4b345f867932c7468f8407211b139084e08f3c259d0c12c4df45a59b9467`.
+Grouped IQ2/Q2/fused kernels report128/142/179 registers,8/0/0 stack bytes,
+zero local bytes and1024 static shared bytes; PTX has no shared staging or
+local-memory instructions. The first local review failed because its symbol
+predicate confused the new grouped template flag with the gate flag; the
+recorded correction passes without any GPU rerun. Release03:07:23.889000 UTC
+and fresh two-scan closure verify owned groups absent, compute empty, model
+metadata unchanged and the original lease free. No future grant remains.
+Q8 decode K32 staging, prefill HC combination, original-reference quality and
+independent phase-specific PP/TG acceptance remain open. The existing stable
+hardware checklists retain their numbering and scope.
+
 Expert decode now adapts the Spark N32 warp unit, four independent warps per
 CTA, two register stages and direct paired output epilogue to IQ2_XXS/Q2_K.
 Activations enter registers directly; original encoded payloads use vector
@@ -35,9 +74,10 @@ zero stack/local bytes; each entry still reports1024 static shared bytes.
 Do not describe that resource allocation as zero shared bytes. Release02:39:23
 UTC and fresh two-scan closure verify owned groups absent, compute empty,
 model metadata unchanged and the original lease free. No future grant remains.
-Decode route grouping and occupancy-derived launch capacity, Q8 decode K32
-staging, prefill HC combination, original-reference quality and independent
-PP/TG performance remain open. Existing hardware checklists retain their scope.
+At this preceding checkpoint, decode route grouping/launch capacity were still
+open; the qualification above closes their implementation and functional gates.
+Q8 decode K32 staging, prefill HC combination, original-reference quality and
+independent PP/TG performance remain open. Hardware checklists retain their scope.
 
 Decode down/HC now follows the source CUDA precision boundary: routed Q2 and
 shared Q8 down outputs remain F32, the eleven route weights enter ordered F32

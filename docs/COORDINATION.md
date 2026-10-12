@@ -1,5 +1,37 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark grouped expert decode qualification — October 12, 2026
+
+The preceding warp-decode window is collected and strongly closed, with the
+original lease free at02:39:23.580513 UTC. Dedicated `.158` authorization
+conditionally admits `qwen38-expert-grouped-build-numeric-20261012-r1`, frozen
+plan SHA256 `1e29752bfd2452c3e26104589a204bc162ae7d22de40c2f4de9965dc4b5860de`.
+Three CUDA/23 C affected linked units and one C fixture rebuild, checking119
+actual parent link inputs and preserving unchanged archive members. This
+adapts source decode16 grouped routes and exact-kernel occupancy launch bounds
+to original IQ2/Q2; runtime preparation precedes capture. Grouped decode is
+independently opt-in, direct decode stays default, and four prefill bodies
+remain byte-identical. Numerical checks cover18 varied three-path projection
+cases, five fused IQ2 cases, bounded-capacity strides, grouped route faults,
+sticky down faults and retained constant/direct65535-row fixtures. Only after
+numerical success, one original-model functional2048+1/TG4 case selects grouped
+decode at context262144/BF16 KV, no warmup/MTP/SSD KV, one repetition and90,000MiB
+host/device bounds. Build/fixture/model outer limits are900/300/600 seconds.
+Fresh host/boot/GPU/empty-compute/model-stat checks and the original exclusive
+nonblocking lease66306:35395086 precede staging. Firmware thermal/owned-tree
+pidfd observation, collection/hash and two-scan closure apply. No `.157`,
+payload hash/conversion, installation, tuning, service, foreign termination,
+performance/quality acceptance or future grant.
+
+The grouped-decode window exits0: all54 projection path-oracle checks,
+23 exact grouped/direct comparisons, grouped-route/sticky-down faults and the
+retained cases pass; the2048+1/TG4 model checkpoint preserves all four IDs.
+All18 collected hashes/1025 source hashes and119 original link inputs verify,
+with unchanged archive members preserved. Release03:07:23.889000 UTC and fresh
+two-scan closure find owned groups absent, compute empty, model metadata
+unchanged and the original lease free. No future grant remains. Independent
+PP/TG performance and original-reference quality remain unqualified.
+
 ## Dedicated Spark expert warp decode qualification — October 12, 2026
 
 The decode-F32 window is collected and strongly closed with original lease

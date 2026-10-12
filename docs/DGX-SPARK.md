@@ -22,8 +22,15 @@ padded activation/raw-block/output shared staging while preserving all four
 prefill numerical bodies. Phase-specific GPU oracles, odd/two-byte alignments,
 a65535-row grid-stride/invalid-ID fixture and the2048+1/TG4 checkpoint pass.
 PTX confirms no shared staging instructions or local spills; compiled static
-shared allocation remains1024 bytes per new entry. Direct-ID routing and the
-fixed bounded grid still need source grouped-routing/occupancy adaptation.
+shared allocation remains1024 bytes per new entry. The subsequent optional
+grouped16 decode adapts source route-item/quad mapping and exact-kernel
+occupancy capacities, prepared once by the C runtime before capture. It is
+selected with `--expert-decode grouped`; direct decode remains the default.
+All23 grouped/direct comparisons are bitwise equal and the2048+1/TG4 checkpoint
+preserves all four preceding IDs. Prefill's four bodies remain byte-identical.
+Grouped kernel resources are128/142/179 registers for IQ2/Q2/fused gate/up,
+with8/0/0 stack bytes, zero local bytes and1024 static shared bytes. No shared
+staging or local-memory instructions appear in the collected PTX.
 This is numerical/functional qualification, without a decode-speed claim.
 
 The reference branch `feature/dgx-spark` starts from `develop` and incorporates

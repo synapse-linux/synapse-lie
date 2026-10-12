@@ -254,7 +254,13 @@ open; a gain in either phase selects only that phase's optimized path.
 Expert decode now also uses32-column warp units, two register stages, original
 IQ2/Q2 vector payload loads and direct paired stores. Independent phase oracles
 and the2048+1/TG4 checkpoint pass; the retained prefill bodies are unchanged.
-Decode grouping/launch capacity and separate PP/TG acceptance remain open.
+The grouped16 decode candidate now reuses original expert weights across
+routes and uses occupancy capacities prepared once by the C runtime. Select
+it independently with `synapse-lie-bench --backend antirez-q2 --expert-decode grouped`;
+`direct` remains the default until a decode gain is qualified. All23 grouped
+decode comparisons are bitwise equal to direct decode, including odd strides
+and F32/BF16 outputs; the2048+1/TG4 model checkpoint preserves all four IDs.
+Separate PP/TG acceptance remains open; prefill retains its existing path.
 A gain confirmed only for prefill selects that path while decode retains its
 qualified baseline; the corresponding rule applies to a decode-only gain.
 Inconclusive results remain pending, and neither phase rejects a gain in the other.

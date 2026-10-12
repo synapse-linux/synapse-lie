@@ -92,6 +92,13 @@ lie_status lie_cuda_qwen4exp_moe_plan(
         !isfinite(a->swiglu_limit) || a->swiglu_limit < 0.f)
         return invalid(e, "Invalid Qwen4Exp MoE ABI, dimensions, stream or activation limit");
 
+    if(a->decode_launch.abi_version) {
+        lie_status launch_st=lie_cuda_qwen4exp_expert_launch_validate(&a->decode_launch,e);
+        if(launch_st!=LIE_OK)return launch_st;
+    } else if(a->decode_launch.struct_bytes||a->decode_launch.iq2_blocks||
+              a->decode_launch.q2_blocks||a->decode_launch.gate_up_blocks||
+              a->decode_launch.device)
+        return invalid(e,"Empty Qwen4Exp MoE decode launch must be all zero");
     const uint64_t router_dims[2] = {HIDDEN, ROUTED};
     const uint64_t shared_router_dims[1] = {HIDDEN};
     const uint64_t gate_dims[3] = {HIDDEN, WIDTH, ROUTED};
@@ -141,14 +148,14 @@ lie_status lie_cuda_qwen4exp_moe_plan(
         !mul_u64(packed_logits_bytes, 4u, &packed_logits_bytes))
         return invalid(e, "Qwen4Exp MoE router extent overflows");
     lie_cuda_expert_plan_sizes route_plan_sizes = {0};
-    if (a->mode==LIE_CUDA_QMM_PREFILL) {
+    if (a->mode==LIE_CUDA_QMM_PREFILL || a->decode_launch.abi_version) {
         lie_cuda_expert_plan route_plan = {
             .abi_version = LIE_CUDA_EXPERT_ABI,
             .struct_bytes = sizeof(route_plan),
             .rows = a->rows,
             .slots = ROUTES,
             .experts = ROUTED + 1u,
-            .prefill = 1u,
+            .prefill = a->mode==LIE_CUDA_QMM_PREFILL,
             .stream = a->stream,
             .picks = a->expert_ids,
             .members = a->route_members,
@@ -238,14 +245,14 @@ lie_status lie_cuda_qwen4exp_moe_validate(
             if (overlaps(spans[i], bytes[i], spans[j], bytes[j]))
                 return invalid(e, "Qwen4Exp MoE input, weights and workspaces overlap");
     }
-    if (a->mode==LIE_CUDA_QMM_PREFILL) {
+    if (a->mode==LIE_CUDA_QMM_PREFILL || a->decode_launch.abi_version) {
         lie_cuda_expert_plan route_plan = {
             .abi_version = LIE_CUDA_EXPERT_ABI,
             .struct_bytes = sizeof(route_plan),
             .rows = a->rows,
             .slots = ROUTES,
             .experts = ROUTED + 1u,
-            .prefill = 1u,
+            .prefill = a->mode==LIE_CUDA_QMM_PREFILL,
             .stream = a->stream,
             .picks = a->expert_ids,
             .members = a->route_members,

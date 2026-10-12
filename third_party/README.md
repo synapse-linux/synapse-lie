@@ -10,7 +10,12 @@ nonallocating loads and native alignment fallbacks; no tensor is repacked or
 converted. C17 launch geometry and synthetic fixtures are first-party MIT.
 All four retained prefill numerical bodies remain byte-identical. The source,
 compiled resource/PTX and independent phase-oracle receipts distinguish this
-port from still-open decode grouping/occupancy and quality/performance gates.
+port from still-open quality/performance gates. The subsequent grouped16
+adaptation retains the same provenance: source `gq`/`gq+8` route mapping,
+two-row activation register stages, weight reuse and flattened warp-unit
+stride. Its C17 runtime owns immutable capacities prepared for the three exact
+IQ2/Q2 CUDA symbols through the shared kernel-setup API. Grouped decode remains
+independently opt-in until its phase-specific performance is qualified.
 No DS4 or sibling-workspace source/artifact is introduced.
 
 The grouped HC F32 decode path adapts the retained TensorFold CUDA

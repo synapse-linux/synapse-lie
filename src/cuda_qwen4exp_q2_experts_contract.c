@@ -21,12 +21,21 @@ static int overlaps(lie_cuda_span a, uint64_t an, lie_cuda_span b, uint64_t bn) 
     return an && bn && (x < y ? y - x < an : x - y < bn);
 }
 
-static lie_status route_plan_layout(uint32_t grouped, uint32_t rows, uint32_t slots,
+lie_status lie_cuda_qwen4exp_expert_launch_validate(
+    const lie_cuda_qwen4exp_expert_launch *p,lie_error *e) {
+    if(!p||p->abi_version!=LIE_CUDA_QWEN4EXP_EXPERT_LAUNCH_ABI||
+       p->struct_bytes!=sizeof(*p)||!p->iq2_blocks||!p->q2_blocks||
+       !p->gate_up_blocks||p->device<0)
+        return invalid(e,"Invalid Qwen4Exp grouped-decode launch descriptor");
+    return LIE_OK;
+}
+
+static lie_status route_plan_layout(uint32_t prefill,uint32_t decode, uint32_t rows, uint32_t slots,
                                     uint32_t experts, uint32_t shared_expert_id,
                                     void *stream, lie_cuda_span picks,
                                     const lie_cuda_expert_plan *plan,
                                     lie_cuda_expert_plan_sizes *sizes, lie_error *e) {
-    if (!grouped) {
+    if (!prefill&&!decode) {
         *sizes = (lie_cuda_expert_plan_sizes){0};
         return LIE_OK;
     }
@@ -34,10 +43,10 @@ static lie_status route_plan_layout(uint32_t grouped, uint32_t rows, uint32_t sl
         plan->struct_bytes != sizeof(*plan) || plan->rows != rows ||
         plan->slots != slots ||
         plan->experts != experts + (shared_expert_id == experts ? 1u : 0u) ||
-        plan->prefill != 1u || (plan->route_tile != 0u && plan->route_tile != 16u) ||
+        plan->prefill != prefill || (plan->route_tile != 0u && (!prefill || plan->route_tile != 16u)) ||
         plan->stream != stream ||
         plan->picks.data != picks.data || plan->picks.bytes < picks.bytes)
-        return invalid(e, "Invalid Qwen4Exp grouped-prefill route plan");
+        return invalid(e, "Invalid Qwen4Exp grouped expert route plan");
     return lie_cuda_expert_plan_layout(plan, sizes, e);
 }
 
@@ -76,7 +85,8 @@ lie_status lie_cuda_qwen4exp_expert_plan(
         (a->weight_type != LIE_CUDA_QWEN4EXP_EXPERT_IQ2_XXS &&
          a->weight_type != LIE_CUDA_QWEN4EXP_EXPERT_Q2_K) ||
         (a->weight_type == LIE_CUDA_QWEN4EXP_EXPERT_IQ2_XXS &&
-         a->logical_k != a->physical_k) || a->grouped_prefill > 1u)
+         a->logical_k != a->physical_k) || a->grouped_prefill > 1u || a->grouped_decode > 1u ||
+        (a->grouped_prefill && a->grouped_decode))
         return invalid(e, "Invalid Qwen4Exp Q2 expert ABI, dimensions or source format");
 
     const uint64_t block_bytes =
@@ -96,8 +106,12 @@ lie_status lie_cuda_qwen4exp_expert_plan(
         output_count > UINT64_MAX / output_element_bytes || input_elements * 2u > SIZE_MAX ||
         id_count * 4u > SIZE_MAX || output_count * output_element_bytes > SIZE_MAX || weights > SIZE_MAX)
         return invalid(e, "Qwen4Exp Q2 expert operand extent exceeds address space");
+    if(a->grouped_decode) {
+        lie_status launch_st=lie_cuda_qwen4exp_expert_launch_validate(&a->decode_launch,e);
+        if(launch_st!=LIE_OK)return launch_st;
+    }
     lie_cuda_expert_plan_sizes route_sizes;
-    lie_status route_st = route_plan_layout(a->grouped_prefill, a->rows, a->top_k,
+    lie_status route_st = route_plan_layout(a->grouped_prefill, a->grouped_decode, a->rows, a->top_k,
         a->experts, a->shared_expert_id, a->stream, a->expert_ids,
         &a->route_plan, &route_sizes, e);
     if (route_st != LIE_OK) return route_st;
@@ -130,7 +144,7 @@ lie_status lie_cuda_qwen4exp_expert_validate(
     lie_cuda_qwen4exp_expert_sizes s;
     lie_status st = lie_cuda_qwen4exp_expert_plan(a, &s, e);
     if (st != LIE_OK) return st;
-    if (a->grouped_prefill) {
+    if (a->grouped_prefill || a->grouped_decode) {
         lie_cuda_expert_plan_sizes route_sizes;
         st = lie_cuda_expert_plan_validate(&a->route_plan, &route_sizes, e);
         if (st != LIE_OK) return st;
@@ -148,7 +162,7 @@ lie_status lie_cuda_qwen4exp_expert_validate(
         for (size_t j = i + 1; j < sizeof(spans) / sizeof(spans[0]); ++j)
             if (overlaps(spans[i], sizes[i], spans[j], sizes[j]))
                 return invalid(e, "Qwen4Exp Q2 expert buffers overlap");
-    if (a->grouped_prefill &&
+    if ((a->grouped_prefill || a->grouped_decode) &&
         !route_scratch_disjoint(&a->route_plan, &s.route_plan, spans, sizes,
                                 sizeof(spans) / sizeof(spans[0])))
         return invalid(e, "Qwen4Exp grouped-prefill scratch overlaps model buffers");
@@ -165,6 +179,7 @@ lie_status lie_cuda_qwen4exp_gate_up_plan(
         a->physical_k != 2560u || a->input_stride < a->physical_k ||
         a->input_stride > INT_MAX || a->experts != 512u || a->top_k != 11u ||
         a->shared_expert_id != a->experts || a->grouped_prefill > 1u ||
+        a->grouped_decode > 1u || (a->grouped_prefill && a->grouped_decode) ||
         !isfinite(a->swiglu_limit) ||
         a->swiglu_limit < 0.f)
         return invalid(e, "Invalid Qwen4Exp IQ2_XXS gate/up geometry or epilogue");
@@ -186,8 +201,12 @@ lie_status lie_cuda_qwen4exp_gate_up_plan(
         routed_rows > UINT64_MAX / 4u || weight_rows * weight_blocks * 66u > SIZE_MAX)
         return invalid(e, "Qwen4Exp IQ2_XXS gate/up exceeds addressable memory");
 
+    if(a->grouped_decode) {
+        lie_status launch_st=lie_cuda_qwen4exp_expert_launch_validate(&a->decode_launch,e);
+        if(launch_st!=LIE_OK)return launch_st;
+    }
     lie_cuda_expert_plan_sizes route_sizes;
-    lie_status route_st = route_plan_layout(a->grouped_prefill, a->rows, a->top_k,
+    lie_status route_st = route_plan_layout(a->grouped_prefill, a->grouped_decode, a->rows, a->top_k,
         a->experts, a->shared_expert_id, a->stream, a->expert_ids,
         &a->route_plan, &route_sizes, e);
     if (route_st != LIE_OK) return route_st;
@@ -222,7 +241,7 @@ lie_status lie_cuda_qwen4exp_gate_up_validate(
     lie_cuda_qwen4exp_gate_up_sizes s;
     lie_status st = lie_cuda_qwen4exp_gate_up_plan(a, &s, e);
     if (st != LIE_OK) return st;
-    if (a->grouped_prefill) {
+    if (a->grouped_prefill || a->grouped_decode) {
         lie_cuda_expert_plan_sizes route_sizes;
         st = lie_cuda_expert_plan_validate(&a->route_plan, &route_sizes, e);
         if (st != LIE_OK) return st;
@@ -242,7 +261,7 @@ lie_status lie_cuda_qwen4exp_gate_up_validate(
         for (size_t j = i + 1u; j < sizeof(spans) / sizeof(spans[0]); ++j)
             if (overlaps(spans[i], sizes[i], spans[j], sizes[j]))
                 return invalid(e, "Qwen4Exp IQ2_XXS gate/up loans overlap");
-    if (a->grouped_prefill &&
+    if ((a->grouped_prefill || a->grouped_decode) &&
         !route_scratch_disjoint(&a->route_plan, &s.route_plan, spans, sizes,
                                 sizeof(spans) / sizeof(spans[0])))
         return invalid(e, "Qwen4Exp grouped-prefill scratch overlaps gate/up buffers");

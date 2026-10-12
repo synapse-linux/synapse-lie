@@ -49,10 +49,10 @@ __device__ __forceinline__ unsigned word(uint4 v,unsigned at) {
     return at==0u?v.x:at==1u?v.y:at==2u?v.z:v.w;
 }
 
-template<unsigned GROUP>
+template<unsigned GROUP,bool GROUPED>
 __device__ __forceinline__ uint4 activation(const B *x,unsigned group,
     unsigned logical_k,unsigned lane) {
-    if(lane>>2u)return {};
+    if constexpr(!GROUPED)if(lane>>2u)return {};
     const unsigned first=group+(lane&3u)*(GROUP/4u);
     if constexpr(GROUP==32u) {
         if(first+8u<=logical_k&&!((uintptr_t)(x+first)&15u))
@@ -69,27 +69,37 @@ __device__ __forceinline__ uint4 activation(const B *x,unsigned group,
     return make_uint4(packed[0],packed[1],packed[2],packed[3]);
 }
 
-template<bool IQ2,unsigned MATRICES> struct stage {
-    uint4 x,raw[MATRICES][4];
-    float scale[MATRICES][4],bias[4],sum;
+template<bool IQ2,unsigned MATRICES,bool GROUPED> struct stage {
+    uint4 x,xb,raw[MATRICES][4];
+    float scale[MATRICES][4],bias[4],sum,sum_b;
 };
 
-template<bool IQ2,unsigned MATRICES>
-__device__ __forceinline__ void load(stage<IQ2,MATRICES> &s,const B *x,
+template<bool IQ2,unsigned MATRICES,bool GROUPED>
+__device__ __forceinline__ void load(stage<IQ2,MATRICES,GROUPED> &s,const B *x,const B *xb,
+    bool v0,bool v1,
     const uint8_t *w0,const uint8_t *w1,unsigned group,unsigned logical_k,
     uint64_t row_bytes,unsigned first,unsigned output_rows,unsigned lane) {
     constexpr unsigned GROUP=IQ2?32u:16u;
     const unsigned local=group&255u,g=local/GROUP;
-    s.x=activation<GROUP>(x,group,logical_k,lane);
+    s.x=v0?activation<GROUP,GROUPED>(x,group,logical_k,lane):uint4{};
+    if constexpr(GROUPED)s.xb=v1?activation<GROUP,true>(xb,group,logical_k,lane):uint4{};
     if constexpr(!IQ2) {
-        s.sum=0.f;
+        s.sum=0.f;if constexpr(GROUPED)s.sum_b=0.f;
         #pragma unroll
         for(unsigned i=0;i<GROUP/8u;++i) {
             s.sum+=lie_bf16_vector::component(word(s.x,i),0u);
             s.sum+=lie_bf16_vector::component(word(s.x,i),1u);
+            if constexpr(GROUPED) {
+                s.sum_b+=lie_bf16_vector::component(word(s.xb,i),0u);
+                s.sum_b+=lie_bf16_vector::component(word(s.xb,i),1u);
+            }
         }
         s.sum+=__shfl_xor_sync(0xffffffffu,s.sum,1u,4);
         s.sum+=__shfl_xor_sync(0xffffffffu,s.sum,2u,4);
+        if constexpr(GROUPED) {
+            s.sum_b+=__shfl_xor_sync(0xffffffffu,s.sum_b,1u,4);
+            s.sum_b+=__shfl_xor_sync(0xffffffffu,s.sum_b,2u,4);
+        }
     }
     #pragma unroll
     for(unsigned m=0;m<MATRICES;++m) {
@@ -127,9 +137,9 @@ __device__ __forceinline__ float integer(uint4 raw,unsigned k,unsigned group) {
     } else return (float)((word(raw,k/4u)>>((k&3u)*8u+((group/16u)&7u)/2u*2u))&3u);
 }
 
-template<bool IQ2,unsigned MATRICES>
-__device__ __forceinline__ void compute(float (&acc)[MATRICES][4][2],
-    const stage<IQ2,MATRICES> &s,unsigned group,unsigned lane) {
+template<bool IQ2,unsigned MATRICES,bool GROUPED>
+__device__ __forceinline__ void compute(float (&acc)[MATRICES][4][GROUPED?4:2],
+    const stage<IQ2,MATRICES,GROUPED> &s,unsigned group,unsigned lane) {
     constexpr unsigned GROUP=IQ2?32u:16u;
     float dot[MATRICES][4][4]={};
     const unsigned t=lane&3u;
@@ -139,6 +149,7 @@ __device__ __forceinline__ void compute(float (&acc)[MATRICES][4][2],
          * Adapt B's K coordinates to the same permutation, rather than
          * staging a padded activation tile or transposing registers. */
         uint32_t a[4]={word(s.x,step*2u),0u,word(s.x,step*2u+1u),0u};
+        if constexpr(GROUPED) {a[1]=word(s.xb,step*2u);a[3]=word(s.xb,step*2u+1u);}
         #pragma unroll
         for(unsigned m=0;m<MATRICES;++m)
             #pragma unroll
@@ -155,77 +166,93 @@ __device__ __forceinline__ void compute(float (&acc)[MATRICES][4][2],
         #pragma unroll
         for(unsigned j=0;j<4u;++j)
             #pragma unroll
-            for(unsigned v=0;v<2u;++v) {
-                const unsigned source=(t*2u+v)*4u;
+            for(unsigned v=0;v<(GROUPED?4u:2u);++v) {
+                const unsigned source=(t*2u+(v&1u))*4u;
                 const float scale=__shfl_sync(0xffffffffu,s.scale[m][j],source);
                 acc[m][j][v]=__fmaf_rn(dot[m][j][v],scale,acc[m][j][v]);
                 if constexpr(!IQ2) {
                     const float bias=__shfl_sync(0xffffffffu,s.bias[j],source);
-                    acc[m][j][v]=__fmaf_rn(s.sum,bias,acc[m][j][v]);
+                    float sum=s.sum;
+                    if constexpr(GROUPED)if(v>=2u)sum=s.sum_b;
+                    acc[m][j][v]=__fmaf_rn(sum,bias,acc[m][j][v]);
                 }
             }
 }
 
-/* Each warp owns one (route,N32) unit. No CTA shared memory/barrier or output
- * staging is required. The stride loop also handles bounded flattened grids. */
-template<bool IQ2,bool GATE>
+/* Each warp owns one (route-item,N32) unit. Grouped items have <=16
+ * routes, mapped to gq and gq+8 exactly as the source Spark decode. The direct
+ * specialization retains one row for the qualified baseline. No CTA staging. */
+template<bool IQ2,bool GATE,bool GROUPED=false>
 __global__ void __launch_bounds__(WARPS*32u) kernel(
     const B *__restrict__ x,const uint8_t *__restrict__ w0,
     const uint8_t *__restrict__ w1,const int32_t *__restrict__ ids,
-    void *__restrict__ output,unsigned output_rows,unsigned physical_k,
-    unsigned logical_k,unsigned input_stride,unsigned top_k,unsigned experts,
+    const int32_t *__restrict__ items,const int32_t *__restrict__ members,
+    const int32_t *__restrict__ counts,void *__restrict__ output,
+    unsigned output_rows,unsigned physical_k,unsigned logical_k,
+    unsigned input_stride,unsigned top_k,unsigned experts,
     unsigned shared_expert_id,unsigned input_per_route,unsigned output_bf16,
     float limit,unsigned *status,uint64_t units) {
     constexpr unsigned GROUP=IQ2?32u:16u,MATRICES=GATE?2u:1u;
-    const unsigned lane=threadIdx.x&31u,columns=(output_rows+31u)/32u;
+    const unsigned lane=threadIdx.x&31u,gq=lane>>2u,columns=(output_rows+31u)/32u;
+    if constexpr(GROUPED) {
+        if(__ldg(counts+2)) {if(!threadIdx.x)atomicOr(status,1u);return;}
+        units=(uint64_t)(unsigned)__ldg(counts)*columns;
+    }
     for(uint64_t unit=(uint64_t)blockIdx.x*WARPS+(threadIdx.x>>5u);
         unit<units;unit+=(uint64_t)gridDim.x*WARPS) {
-        const unsigned route=(unsigned)(unit/columns),first=(unsigned)(unit%columns)*COLUMNS;
-        const int id=__ldg(ids+route);
-        if(id<0||(unsigned)id>=experts) {
+        const unsigned item=(unsigned)(unit/columns),first=(unsigned)(unit%columns)*COLUMNS;
+        int id;unsigned route=item,route_b=0u;bool v0=gq==0u,v1=false;
+        if constexpr(GROUPED) {
+            id=__ldg(items+3u*item);
+            const unsigned start=(unsigned)__ldg(items+3u*item+1u);
+            const unsigned count=(unsigned)__ldg(items+3u*item+2u);
+            v0=gq<count;v1=gq+8u<count;
+            route=v0?(unsigned)__ldg(members+start+gq):0u;
+            route_b=v1?(unsigned)__ldg(members+start+gq+8u):0u;
+        } else id=__ldg(ids+route);
+        const bool valid=id>=0&&(unsigned)id<experts;
+        if(!valid) {
             const bool shared=shared_expert_id&&id==(int)shared_expert_id;
             if(!shared&&!lane)atomicOr(status,1u);
-            const unsigned col=first+lane;
-            if(col<output_rows) {
-                const size_t at=(size_t)route*output_rows+col;
-                if(GATE||output_bf16)((B *)output)[at]=__float2bfloat16_rn(0.f);
-                else ((float *)output)[at]=0.f;
-            }
-            continue;
         }
-        const unsigned input_row=input_per_route?route:route/top_k;
-        const B *row_x=x+(uint64_t)input_row*input_stride;
-        const uint64_t row_bytes=(uint64_t)(physical_k/256u)*(IQ2?66u:84u);
-        const uint64_t expert=(uint64_t)(unsigned)id*output_rows*row_bytes;
-        stage<IQ2,MATRICES> stages[DEPTH];
-        float acc[MATRICES][4][2]={};
-        const unsigned groups=physical_k/GROUP;
-        #pragma unroll
-        for(unsigned d=0;d<DEPTH;++d)if(d<groups)
-            load(stages[d],row_x,w0+expert,GATE?w1+expert:nullptr,
-                d*GROUP,logical_k,row_bytes,first,output_rows,lane);
-        for(unsigned g0=0;g0<groups;g0+=DEPTH) {
+        stage<IQ2,MATRICES,GROUPED> stages[DEPTH];
+        float acc[MATRICES][4][GROUPED?4:2]={};
+        if(valid) {
+            const unsigned input_row=input_per_route?route:route/top_k;
+            const unsigned input_row_b=input_per_route?route_b:route_b/top_k;
+            const B *row_x=x+(uint64_t)input_row*input_stride;
+            const B *row_b=x+(uint64_t)input_row_b*input_stride;
+            const uint64_t row_bytes=(uint64_t)(physical_k/256u)*(IQ2?66u:84u);
+            const uint64_t expert=(uint64_t)(unsigned)id*output_rows*row_bytes;
+            const unsigned groups=physical_k/GROUP;
             #pragma unroll
-            for(unsigned d=0;d<DEPTH;++d) {
-                const unsigned g=g0+d;
-                if(g<groups) {
-                    compute(acc,stages[d],g*GROUP,lane);
-                    if(g+DEPTH<groups)
-                        load(stages[d],row_x,w0+expert,GATE?w1+expert:nullptr,
-                            (g+DEPTH)*GROUP,logical_k,row_bytes,first,output_rows,lane);
+            for(unsigned d=0;d<DEPTH;++d)if(d<groups)
+                load(stages[d],row_x,row_b,v0,v1,w0+expert,GATE?w1+expert:nullptr,
+                    d*GROUP,logical_k,row_bytes,first,output_rows,lane);
+            for(unsigned g0=0;g0<groups;g0+=DEPTH) {
+                #pragma unroll
+                for(unsigned d=0;d<DEPTH;++d) {
+                    const unsigned g=g0+d;
+                    if(g<groups) {
+                        compute(acc,stages[d],g*GROUP,lane);
+                        if(g+DEPTH<groups)
+                            load(stages[d],row_x,row_b,v0,v1,w0+expert,GATE?w1+expert:nullptr,
+                                (g+DEPTH)*GROUP,logical_k,row_bytes,first,output_rows,lane);
+                    }
                 }
             }
         }
-        if(!(lane>>2u)) {
+        #pragma unroll
+        for(unsigned row=0;row<(GROUPED?2u:1u);++row)if(row?v1:v0) {
             #pragma unroll
             for(unsigned j=0;j<4u;++j) {
                 const unsigned col=first+j*8u+(lane&3u)*2u;
                 if(col>=output_rows)continue;
-                const size_t at=(size_t)route*output_rows+col;
-                float v0=acc[0][j][0],v1=acc[0][j][1];
+                const size_t at=(size_t)(row?route_b:route)*output_rows+col;
+                float v0=acc[0][j][row*2u],v1=acc[0][j][row*2u+1u];
                 if constexpr(GATE) {
-                    v0=swiglu(v0,acc[1][j][0],limit);
-                    v1=swiglu(v1,acc[1][j][1],limit);
+                    v0=swiglu(v0,acc[1][j][row*2u],limit);
+                    v1=swiglu(v1,acc[1][j][row*2u+1u],limit);
                 }
                 if(GATE||output_bf16) {
                     if(col+1u<output_rows)

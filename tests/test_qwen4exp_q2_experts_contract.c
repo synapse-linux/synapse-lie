@@ -85,6 +85,25 @@ int main(void) {
     gate_up.route_plan=grouped_plan;
     assert(lie_cuda_qwen4exp_gate_up_plan(&gate_up,&gate_up_sizes,&error)==LIE_INVALID);
 
+    const lie_cuda_qwen4exp_expert_launch prepared={
+        LIE_CUDA_QWEN4EXP_EXPERT_LAUNCH_ABI,sizeof(prepared),4u,8u,2u,0};
+    grouped_plan.prefill=0u;grouped_plan.route_tile=0u;
+    gate_up.grouped_prefill=0u;gate_up.grouped_decode=1u;
+    gate_up.decode_launch=prepared;gate_up.route_plan=grouped_plan;
+    assert(lie_cuda_qwen4exp_gate_up_plan(&gate_up,&gate_up_sizes,&error)==LIE_OK);
+    assert(gate_up_sizes.route_plan.tile==16u&&gate_up_sizes.grid_output==20u);
+    down.grouped_prefill=0u;down.grouped_decode=1u;down.decode_launch=prepared;
+    down.route_plan=grouped_plan;down.route_plan.stream=down.stream;
+    assert(lie_cuda_qwen4exp_expert_plan(&down,&down_sizes,&error)==LIE_OK);
+    assert(down_sizes.route_plan.tile==16u&&down_sizes.grid_output==80u);
+    down.decode_launch.q2_blocks=0u;
+    assert(lie_cuda_qwen4exp_expert_plan(&down,&down_sizes,&error)==LIE_INVALID);
+    down.decode_launch=prepared;down.grouped_prefill=1u;
+    assert(lie_cuda_qwen4exp_expert_plan(&down,&down_sizes,&error)==LIE_INVALID);
+    down.grouped_prefill=0u;down.route_plan.prefill=1u;
+    assert(lie_cuda_qwen4exp_expert_plan(&down,&down_sizes,&error)==LIE_INVALID);
+    down.grouped_decode=0u;
+
     /* The tiled launch must cover a short last output tile without overrun. */
     down.rows=1;down.output_rows=5;down.physical_k=256;down.logical_k=250;
     down.input_stride=250;down.experts=8;down.top_k=4;
