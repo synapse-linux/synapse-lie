@@ -1,0 +1,10 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "correct_actual_candidate_sha256": "6e2595790ca404f3f59d4cc2e9d200e964df38ff8868a38b88c1ae10dee7abd4",
+  "error": "AssertionError: candidate SHA mismatch in local() before SSH and before remote stage/FD acquisition",
+  "exit_code": 1,
+  "remote_stage_started": false,
+  "replacement_plan": "config/glm53-iq2-act-fragment-v2-core16k-157-20261013-r2-plan.json",
+  "replacement_plan_sha256": "d570d3eb93622fc260727924911a1cfd2853df460686649bd4ab5d87797eb1b1",
+  "run_id": "glm53-iq2-act-fragment-v2-core16k-157-20261013-r1"
+}

@@ -28,16 +28,29 @@ and GLM's read ACK are retained; no GLM reservation or future grant remains.
 [Complete 16K result](../config/glm53-iq2-act-fragment-core16k-157-20261013-r1-results.json).
 
 The follow-up V2 source uses one guarded WMMA chain for full and partial
-original-IQ2 expert buckets, reading only staged LDS fragments. It remains
-opt-in and OFF in the selected profile. A masked local HIP build reduced
-target VGPR from 203 to 163 and static WMMA from 56 to 32, with the same
-35,072 B LDS, zero spills and no change to non-target device instructions.
-Static `s_waitcnt` rose from 108 to 149, so an original-model screen is still
-needed. The archived OFF binary is reused: the new source change sits under
-the compile-time ON branch, and the device-function audit confirms all other
-instructions match apart from two PC-relative literal relocations. This is
-a codegen result, not a throughput claim.
-[Saved V2 build pair](../config/glm53-iq2-act-fragment-v2-build-pair-20261013.json).
+original-IQ2 expert buckets, reading only staged LDS fragments. A masked HIP
+build reduced target VGPR from 203 to 163 and static WMMA from 56 to 32, with
+the same 35,072 B LDS and zero spills; static `s_waitcnt` rose from 108 to 149.
+The archived OFF binary was reused because the source revision changes only
+the compile-time ON branch and all other device instruction streams match
+apart from two PC-relative literal relocations.
+
+The original-model V2 ABBA screen on `.157` measured **437.029 OFF / 433.816 ON
+PP tok/s (−0.735%)**. Both ON samples remained below both controls; the revised
+schedule is therefore still OFF in the selected profile. The unchanged decode
+route measured **13.5659 / 13.5679 AR TG tok/s**, a +0.015% guard difference,
+not a decode improvement attributed to V2. All four requests, independent
+review and 47 collection hashes passed. No numerical/output-ID veto was used.
+The first frozen V2 plan failed a local binary-SHA assertion before SSH or GPU;
+the corrected r2 plan and that failure are both retained. Strong closure SHA
+`651db791a596f6539551abf8d451a069a96b920e190122616c0bc50607deb563`,
+five-FD release SHA `3fe48040553abf71ca5a8ff989f7d6b95e195c5bf1591cdcec89f09d7df0aff5`.
+The external check found both owned-process/group scans empty, KFD empty,
+ports free, model metadata unchanged and all five original locks free. Static
+instruction counts did not predict throughput. The next IQ2 candidate should
+reduce wait/activation lifetime or change row ownership with a distinct
+reachable kernel, then screen the same original Q2 workload.
+[V2 result](../config/glm53-iq2-act-fragment-v2-core16k-157-20261013-r2-results.json).
 
 ## Accumulated GLM progress and phase selection — 2026-10-13
 

@@ -87,7 +87,7 @@ not one-token AR decode. No useful TG increment is attributed to PV.
 
 | Kyojin mechanism | LIE/Q2 adaptation | Phase and current evidence | Next isolated work |
 | --- | --- | --- | --- |
-| `mpw2` / `mpw2x`: reuse decoded weights and activations over multiple expert output tiles; overlap next K-slice loads | Keep antirez IQ2_XXS/Q2_K readers, scales, codebooks and routed metadata. Reorganize ownership so one loaded original-format block feeds several output rows; do not substitute EXL3 unpack code or convert weights | PP P1. Routed IQ2 gate/up costs 6.949 s and Q2 down 4.143 s in the saved October 11 trace. Depth-two raw-weight prefetch measured −0.469% PP; first activation-fragment lookahead measured −1.033% PP. Both exact toggles stay OFF | Keep measured IQ2 scale reuse. Adapt Kyojin's row-group scheduling without duplicating the full/partial WMMA path, then compare current-source OFF/ON binaries. Retain original Q2 arithmetic and measure whole-request PP |
+| `mpw2` / `mpw2x`: reuse decoded weights and activations over multiple expert output tiles; overlap next K-slice loads | Keep antirez IQ2_XXS/Q2_K readers, scales, codebooks and routed metadata. Reorganize ownership so one loaded original-format block feeds several output rows; do not substitute EXL3 unpack code or convert weights | PP P1. Routed IQ2 gate/up costs 6.949 s and Q2 down 4.143 s in the saved October 11 trace. Depth-two raw-weight prefetch measured −0.469% PP; activation-fragment V1 and V2 measured −1.033% and −0.735% PP on their separate original-Q2 pairs. All exact toggles stay OFF | Keep measured IQ2 scale reuse. The V2 guarded chain removed the duplicate static WMMA path but still slowed PP; inspect wait placement and activation lifetime, then test a different reachable row-ownership/K-loop schedule on original Q2. Retain original arithmetic and report whole-request PP |
 | Per-shape GEMM tuning and winner selection | Retain LIE's original quantized loaders and W8A8/I8 or WMMA operands. Tune exact M/N/K and row groups; include pack, scale and scratch costs | PP P1 dense Q8/I8 costs 4.442 s; prior generic BK4 and BM256 experiments were inconclusive or spilled | Enumerate only shapes reached by the 16K trace. Build a small shape matrix, screen one tile per comparison, then keep winners per shape rather than setting a global tile |
 | Q8 GEMV load/compute pipeline | Preserve GGUF Q8_0 weights and Q8_1 activation scales. Reuse the already connected independent block groups; transfer Kyojin's overlap schedule, not EXL3's int8 residual formula | AR TG P1: Q8 decode family is 3.774 s (38.1% of the profiled 9.899 s decode kernels); K=4096 alone is 1.737 s. Triple-group K4096 measured 13.589→13.552 TG (−0.272%) and remains OFF | Preserve the two-group route. Examine 8192/16384 and repeated activation/weight delivery independently; do not carry the slower K4096 triple-group setting into the composition |
 | Shape-specialized output tiles and split reductions | Adapt Kyojin's row grouping to LIE's actual IQ2/Q2 block stride, row tails and expert assignment map; include reduction/merge traffic | PP for expert GEMMs; TG for one-row expert vectors. Existing Q2-down BM256 showed context-dependent signs (−3.19% at 16K, +1.06% at 128K in one-shot screens) | Keep separate PP and TG tile choices. Recheck a tile at 16K and 128K before making it the default; do not infer long-context benefit from 16K |
@@ -120,20 +120,17 @@ screen; do not re-run a workload just to repair its local evidence path.
 1. **Done:** retain PV LDS-double for PP only after recovery of the frozen
    reviewer. Its isolated +1.25% PP increment is included in the explicit
    candidate profile; decode stays on its prior route.
-2. **In progress:** original-IQ2 `mpw2x` activation-fragment lookahead. Keep
-   the already-measured scale-reuse contributor (+0.710% PP on its own pair).
-   The first fragment candidate compiles, retains zero spills and unchanged
-   LDS, but uses 203 vs 155 VGPR in the paired BM256/BN64 kernel; inspect the
-   schedule before the original-model screen. This is a cost diagnostic, not
-   a numerical veto or a measured performance result. The separate depth-two
-   raw-weight ring remains OFF after its negative screen.
-   The current-source OFF/ON pair was tested on the original Q2 model:
-   **437.235→432.720 PP tok/s (−1.033%)** at 16K, with unchanged decode.
-   Both ON samples were slower than both controls. This exact schedule stays
-   OFF. A V2 guarded chain now reduces static WMMA from 56 to 32 and VGPR
-   from 203 to 163 while preserving the OFF kernel's device instructions.
-   Its higher static wait count makes a fresh original-Q2 timing screen the
-   next gate; compilation alone does not promote it.
+2. **In progress:** original-IQ2 `mpw2x` adaptation. Keep the already-measured
+   scale-reuse contributor (+0.710% PP on its own pair). The depth-two raw
+   weight ring stays OFF after its negative screen. Activation-fragment V1
+   measured **437.235→432.720 PP tok/s (−1.033%)**. A V2 guarded chain
+   reduced static WMMA 56→32 and VGPR 203→163, with unchanged LDS and no
+   spills, yet its own original-Q2 ABBA comparison measured
+   **437.029→433.816 PP tok/s (−0.735%)**. Decode dispatch remained flat in
+   both screens. Both activation schedules stay OFF. Next inspect V2 wait
+   placement and register lifetime, then port a distinct Kyojin row-ownership
+   or K-loop specialization to the reached IQ2/Q2 shapes. Use another isolated
+   original-Q2 screen before selecting it; do not infer gain from static counts.
 3. Test dense Q8/I8 output-row reuse on the top measured shapes; tune exact
    tile combinations while retaining Q8 block-scale/activation-pack costs.
 4. Re-profile DSA index and sparse PV at 128K. Index scores and sparse selected

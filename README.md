@@ -29,6 +29,15 @@ row-group specialization the next source candidate, without treating the
 static count as proof of the runtime slowdown.
 [IQ2 screen](config/glm53-iq2-act-fragment-core16k-157-20261013-r1-results.json).
 
+The revised V2 IQ2 schedule cut the target kernel from 203 to 163 VGPR and
+from 56 to 32 static WMMA, but its original-Q2 16K ABBA screen still measured
+**437.029 OFF / 433.816 ON PP tok/s (−0.735%)**. Decode dispatch was unchanged
+at about 13.566 tok/s. Both ON PP samples were slower than both controls, so
+V2 also stays OFF. All four original-model requests and the independent review
+passed; 47 artifacts hash-verified and the `.157` five-lock window was strongly
+closed. The saved OFF binary was device-audited equivalent across the source
+revision. [V2 result](config/glm53-iq2-act-fragment-v2-core16k-157-20261013-r2-results.json).
+
 The original-Q8 [short-row MTP kernel](docs/GLM53-Q8-SHORT-ROWS.md) measured
 **6.415 versus 6.215 decode tok/s (+3.22%)** on the antirez GLM Q2 model at
 16K, with prefill unchanged. The paired-head [DSA AR decode kernel](docs/GLM53-DSA-DECODE-PAIR-HEADS.md)
