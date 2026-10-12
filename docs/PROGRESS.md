@@ -4,14 +4,58 @@
 
 ## DGX Spark Antirez Qwen3.8 path — October 12, 2026
 
+The IQ2_XXS/Q2_K numerical algorithms are now adapted and pass separate
+prefill/decode GPU oracles. Direct decode uses exact signed IQ2 magnitudes in
+K32 dots, or unsigned Q2 integers in K16 dots, followed by original native-F16
+scale and (Q2) minimum/bias FMAs in group order. Q2 bias uses each activation
+row's group sum; physical padding is zero and does not contribute to it.
+Grouped prefill independently reconstructs `q*scale+bias`, rounds it once to
+BF16 and retains one FP32 MMA chain over K. Compressed resident bytes, raw-block
+prefetch/reuse, route scatter and the existing BF16 SwiGLU epilogue remain.
+The unaligned fused IQ2 decode fallback now uses warp-local ordered group dots.
+No source format is excluded because it differs from the affine source format.
+
+The GPU fixture passes 16 varied projection cases (32 independent phase-oracle
+checks), two constant Q2 cases and five fused IQ2 gate/up cases. It covers all
+IQ2 codebook entries/signs, native F16 scales, every Q2 code and nonzero minima,
+logical640/639 versus physical768, odd input strides, N137 tails, F32/BF16,
+route tiles16/64 and the fused unaligned fallback. Raw BF16 results are exact;
+F32 tolerance is `1e-5 + 2e-6*abs(reference)`. Fused SwiGLU allows one BF16 ULP
+for CUDA `expf` and explicitly retains gate/up/SiLU rounding. Varied fixtures
+require a witness that the two arithmetic references differ; they do not
+incorrectly require the two phases to produce identical output. Distinct-weight
+repeated decode results remain bitwise stable.
+
+One CUDA unit/one C fixture compile and the current full headless client relinks
+with the qualified Q8 archive. R1 retains an exit1 fixture-oracle failure:
+its first fused oracle omitted existing BF16 gate/up/SiLU boundaries. R2 fixes
+only that reference, compiles only the C fixture and reuses the CUDA object,
+archive and complete client byte-for-byte. [Collection/source review](../evidence/qwen38-antirez-dgxspark/qwen38-iq2-q2-algorithms-build-numeric-20261012-r2/collection-review.json)
+verifies 10 collected hashes/133 source hashes, 121 unchanged original link
+artifacts and six unchanged qualified fixture inputs. The client SHA256 is
+`f902c274e97dabdca983279fbea67ea157f36cb6ddac7f4e70ca2e9decd3b990`. Release 01:23:17 UTC and fresh two-scan
+closure find owned groups absent, compute empty, model metadata unchanged and
+the original lease free. No future grant remains. No original-model quality
+or performance run has used this arithmetic yet.
+
+Performance selection is per phase. A confirmed PP-only gain selects its new
+prefill path and keeps the qualified decode baseline; a confirmed TG-only gain
+selects its new decode path and keeps the qualified prefill baseline. Unchanged
+or regressed performance in one phase does not reject the other phase's gain.
+An inconclusive measurement remains pending rather than proving no gain.
+Numerical component correctness is separate from either performance decision.
+Explicit request-mode propagation, source expert work assignment/stores,
+decode down/HC precision boundaries and original-model qualification remain
+open; the existing ten/four hardware-mechanism checklists are unchanged.
+
 The subsequent Q8 numerical adaptation now compiles and passes its component
 GPU gates. Decode multiplies exact signed Q8 operands, resets the dot for each
 K32 group and applies the original F16 scale in group order; Q8_0 has zero
 bias. Prefill separately rounds `q*d` to one BF16 operand and retains one FP32
 K chain. Both retain the original 34-byte blocks, prefetch, register reuse,
 swizzled activations, L2 bands and ordered split-K. The one-component fragment
-helper also provides the operand mechanism needed for further IQ2/Q2 ports;
-those expert algorithms have not yet been switched. Native float decomposition
+helper also supplies the single-operand mechanism used by the subsequent
+IQ2/Q2 adaptation above. Native float decomposition
 is unchanged. These are algorithm adaptations to source encodings, not removal
 of the reference path because its original quantization differs.
 
@@ -124,8 +168,8 @@ do not justify leaving the following implementation differences unresolved.
 
 | Path | Spark reference implementation | Current original-GGUF implementation / remaining difference |
 | --- | --- | --- |
-| Quantized decode GEMM | Integer-valued quantized dot followed by ordered group scale/bias FMAs (`qmm_decode.cu`, `experts.cu`). | Q8 K32 integer-dot/F16 scale adaptation now passes component gates. IQ2/Q2 still dequantize to float and use three BF16 components; adapt their group dots/scales/biases next. Explicit execution-mode propagation remains open. |
-| Quantized prefill GEMM | Round dequantized weight to one BF16 operand, one FP32 MMA chain over K (`qmm_prefill.cu`). | Q8 single-BF16 operand adaptation now passes all12 shape variants; retained prefill split-K still differs from the source's unsplit chain. IQ2/Q2 retain three-component arithmetic; adapt their operands/multiply separately. |
+| Quantized decode GEMM | Integer-valued quantized dot followed by ordered group scale/bias FMAs (`qmm_decode.cu`, `experts.cu`). | Q8 K32 integer-dot/F16 scale and IQ2 K32/Q2 K16 integer-dot/group scale/bias adaptations pass separate component oracles. Explicit execution-mode propagation and source decode staging/work assignment remain open. |
+| Quantized prefill GEMM | Round dequantized weight to one BF16 operand, one FP32 MMA chain over K (`qmm_prefill.cu`). | Q8 single-BF16 operand adaptation passes all12 shape variants; retained dense prefill split-K still differs from the source's unsplit chain. Grouped IQ2/Q2 single-BF16 operands now pass independent prefill oracles with one unsplit K chain. |
 | Expert decode scheduling/stores | Warp units cover 32 output columns, direct register epilogues and vectorized non-allocating weight loads. | Four-warp CTAs cover 64 columns per route; fused gate/up stages final accumulators through shared memory. Raw IQ2 block reuse/read-only codebook are active; source work assignment and store strategy remain different. |
 | Routing | Build the shared expert route plan for decode and prefill. | Grouped route planning runs for rows>1; one-row decode follows direct expert IDs. |
 | Down/weighted-combine precision | Decode down retains F32 contributions until HC weighted combination; prefill uses BF16. | Down emits BF16 for both modes before grouped weighted combination. This is an actual rounding-boundary difference, separate from stored Q2 weight type. |

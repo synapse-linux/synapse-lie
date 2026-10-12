@@ -5,6 +5,7 @@
 #include "lie/cuda_qwen4exp_q2_experts.h"
 #include "experts.cuh"
 #include "spark_decode_tile.cuh"
+#include "qwen4exp_quant_tile.cuh"
 #include "cuda_spark_prefill_policy.h"
 #include "qwen4exp_iq2xxs_grid.cuh"
 #include <cuda_bf16.h>
@@ -71,7 +72,7 @@ __device__ __forceinline__ uint32_t load_u32(const uint8_t *p) {
            ((uint32_t)p[2] << 16u) | ((uint32_t)p[3] << 24u);
 }
 
-__device__ __forceinline__ float iq2_xxs_value_parts(
+__device__ __forceinline__ lie_qwen4exp_quant::value iq2_xxs_quant_parts(
     const uint8_t *scale_bytes,const uint8_t *payload,uint32_t local) {
     const uint32_t group = local >> 5u;
     const uint32_t in_group = local & 31u;
@@ -87,7 +88,12 @@ __device__ __forceinline__ float iq2_xxs_value_parts(
     const float d = __half2float(*reinterpret_cast<const __half *>(scale_bytes));
     const float scale = (float)((aux >> 27u) | 1u) * 0.125f;
     const float signed_magnitude = (signs & (1u << lane)) ? -(float)magnitude : (float)magnitude;
-    return (d * scale) * signed_magnitude;
+    return {signed_magnitude,d*scale,0.f};
+}
+
+__device__ __forceinline__ float iq2_xxs_value_parts(
+    const uint8_t *scale,const uint8_t *payload,uint32_t local) {
+    return iq2_xxs_quant_parts(scale,payload,local).weight();
 }
 
 __device__ __forceinline__ float iq2_xxs_value(const uint8_t *row,uint32_t k) {
@@ -96,7 +102,7 @@ __device__ __forceinline__ float iq2_xxs_value(const uint8_t *row,uint32_t k) {
     return iq2_xxs_value_parts(block,block+2u,k&255u);
 }
 
-__device__ __forceinline__ float q2_k_value(const uint8_t *row, uint32_t k) {
+__device__ __forceinline__ lie_qwen4exp_quant::value q2_k_quant(const uint8_t *row, uint32_t k) {
     const uint32_t block_index = k >> 8u;
     const uint32_t local = k & 255u;
     const uint32_t chunk = local >> 7u;
@@ -110,7 +116,20 @@ __device__ __forceinline__ float q2_k_value(const uint8_t *row, uint32_t k) {
     const uint8_t q = (block[16u + q_index] >> shift) & 3u;
     const float d = __half2float(*reinterpret_cast<const __half *>(block + 80u));
     const float dmin = __half2float(*reinterpret_cast<const __half *>(block + 82u));
-    return d * (float)(scale & 15u) * (float)q - dmin * (float)(scale >> 4u);
+    return {(float)q,d*(float)(scale&15u),-dmin*(float)(scale>>4u)};
+}
+
+__device__ __forceinline__ float q2_k_value(const uint8_t *row,uint32_t k) {
+    return q2_k_quant(row,k).weight();
+}
+
+__device__ __forceinline__ lie_qwen4exp_quant::value expert_quant(
+    const uint8_t *row,uint32_t weight_type,uint32_t k) {
+    if(weight_type==LIE_CUDA_QWEN4EXP_EXPERT_IQ2_XXS) {
+        const uint8_t *block=row+(uint64_t)(k>>8u)*66u;
+        return iq2_xxs_quant_parts(block,block+2u,k&255u);
+    }
+    return q2_k_quant(row,k);
 }
 
 __device__ __forceinline__ float expert_weight_value(const uint8_t *row,
@@ -312,8 +331,8 @@ __global__ void qwen4exp_q2_expert_mm_register_decode(
     const size_t x_bytes=(size_t)x_stages*PREFILL_M*PREFILL_K*sizeof(__nv_bfloat16);
     uint8_t *compressed=reinterpret_cast<uint8_t*>(shared_bytes+x_bytes);
     __shared__ __align__(32) float staged[PREFILL_WARPS*16*16];
-    lie_spark_decode::tile16<true> acc;
-    acc.clear();
+    lie_spark_decode::tile16<true> acc[1];
+    acc[0].clear();
 
     const uint32_t k_tiles=(physical_k+PREFILL_K-1u)/PREFILL_K;
     const uint32_t weight_blocks=physical_k/256u;
@@ -365,27 +384,26 @@ __global__ void qwen4exp_q2_expert_mm_register_decode(
             }
         }
         __syncthreads();
-        for(int kb=0;kb<PREFILL_K;kb+=16) {
-            uint32_t a[4];lie_spark_decode::tile16<true>::load_activation_swizzled(a,x_tile,kb);
-            auto source=[&](int nr,int kc) {
-                const uint32_t row=out_first+(uint32_t)(warp*16+nr),col=k0+(uint32_t)kc;
-                if(row>=output_rows||col>=physical_k)return 0.f;
-                if constexpr(PIPELINED) {
-                    const uint8_t *block=compressed+
-                        (size_t)((tile_index/4u)%PREFILL_WEIGHT_STAGES)*PREFILL_N*PREFILL_WEIGHT_STRIDE+
-                        (size_t)(warp*16+nr)*PREFILL_WEIGHT_STRIDE;
-                    const uint32_t local=col%256u;
-                    return weight_type==LIE_CUDA_QWEN4EXP_EXPERT_IQ2_XXS?
-                        iq2_xxs_value_parts(block,block+block[68],local):q2_k_value(block,local);
-                } else return expert_weight_value(expert_weights+(uint64_t)row*row_bytes,weight_type,col);
-            };
-            acc.template multiply_source<3>(a,source,kb);
-        }
+        auto source=[&](int nr,int kc) -> lie_qwen4exp_quant::value {
+            const uint32_t row=out_first+(uint32_t)(warp*16+nr),col=k0+(uint32_t)kc;
+            if(row>=output_rows||col>=physical_k)return {};
+            if constexpr(PIPELINED) {
+                const uint8_t *block=compressed+
+                    (size_t)((tile_index/4u)%PREFILL_WEIGHT_STAGES)*PREFILL_N*PREFILL_WEIGHT_STRIDE+
+                    (size_t)(warp*16+nr)*PREFILL_WEIGHT_STRIDE;
+                const uint32_t local=col%256u;
+                return weight_type==LIE_CUDA_QWEN4EXP_EXPERT_IQ2_XXS?
+                    iq2_xxs_quant_parts(block,block+block[68],local):q2_k_quant(block,local);
+            } else return expert_quant(expert_weights+(uint64_t)row*row_bytes,weight_type,col);
+        };
+        if(weight_type==LIE_CUDA_QWEN4EXP_EXPERT_IQ2_XXS)
+            lie_qwen4exp_quant::decode<32,false>(acc,x_tile,source);
+        else lie_qwen4exp_quant::decode<16,true>(acc,x_tile,source);
         __syncthreads();
         if constexpr(PIPELINED)--queued;
     }
     float *slot=staged+(size_t)warp*16*16;
-    acc.store(slot);
+    acc[0].store(slot);
     __syncwarp();
     for(int col=lane;col<16;col+=32) {
         const uint32_t out_row=out_first+(uint32_t)warp*16u+(uint32_t)col;
@@ -434,59 +452,28 @@ __global__ void qwen4exp_iq2_gate_up(
         }
         return;
     }
-    const uint64_t row_bytes = (uint64_t)(physical_k / 256u) * 66u;
-    const __nv_bfloat16 *row_x = x + (uint64_t)token * input_stride;
-    const uint8_t *gate_row[LIE_CUDA_QWEN4EXP_OUTPUT_ROWS_PER_CTA];
-    const uint8_t *up_row[LIE_CUDA_QWEN4EXP_OUTPUT_ROWS_PER_CTA];
-    uint32_t valid[LIE_CUDA_QWEN4EXP_OUTPUT_ROWS_PER_CTA];
-    float gate_sum[LIE_CUDA_QWEN4EXP_OUTPUT_ROWS_PER_CTA] = {0.f, 0.f, 0.f, 0.f};
-    float up_sum[LIE_CUDA_QWEN4EXP_OUTPUT_ROWS_PER_CTA] = {0.f, 0.f, 0.f, 0.f};
-    for (uint32_t t = 0; t < LIE_CUDA_QWEN4EXP_OUTPUT_ROWS_PER_CTA; ++t) {
-        const uint32_t out_row = out_first + t;
-        valid[t] = out_row < output_rows;
-        const uint64_t weight_row = (uint64_t)(uint32_t)expert_id * output_rows + out_row;
-        gate_row[t] = valid[t] ? gate_weights + weight_row * row_bytes : gate_weights;
-        up_row[t] = valid[t] ? up_weights + weight_row * row_bytes : up_weights;
-    }
-    for (uint32_t k = threadIdx.x; k < physical_k; k += blockDim.x) {
-        const float xv = __bfloat162float(row_x[k]);
-        for (uint32_t t = 0; t < LIE_CUDA_QWEN4EXP_OUTPUT_ROWS_PER_CTA; ++t) {
-            if (!valid[t]) continue;
-            gate_sum[t] = fmaf(xv, iq2_xxs_value(gate_row[t], k), gate_sum[t]);
-            up_sum[t] = fmaf(xv, iq2_xxs_value(up_row[t], k), up_sum[t]);
+    const uint32_t out_row=out_first+warp;
+    if(out_row>=output_rows)return;
+    const uint64_t row_bytes=(uint64_t)(physical_k/256u)*66u;
+    const __nv_bfloat16 *row_x=x+(uint64_t)token*input_stride;
+    const uint64_t at=(uint64_t)(uint32_t)expert_id*output_rows+out_row;
+    const uint8_t *gate_row=gate_weights+at*row_bytes;
+    const uint8_t *up_row=up_weights+at*row_bytes;
+    float gate_total=0.f,up_total=0.f;
+    for(uint32_t group=0;group<physical_k;group+=32u) {
+        const auto gate=expert_quant(gate_row,LIE_CUDA_QWEN4EXP_EXPERT_IQ2_XXS,group+lane);
+        const auto up=expert_quant(up_row,LIE_CUDA_QWEN4EXP_EXPERT_IQ2_XXS,group+lane);
+        const float xv=__bfloat162float(row_x[group+lane]);
+        float gd=xv*gate.q,ud=xv*up.q;
+        for(int offset=16;offset;offset>>=1) {
+            gd+=__shfl_down_sync(0xffffffffu,gd,offset);
+            ud+=__shfl_down_sync(0xffffffffu,ud,offset);
         }
+        gate_total=__fmaf_rn(gd,gate.scale,gate_total);
+        up_total=__fmaf_rn(ud,up.scale,up_total);
     }
-    for (int offset = 16; offset; offset >>= 1) {
-        for (uint32_t t = 0; t < LIE_CUDA_QWEN4EXP_OUTPUT_ROWS_PER_CTA; ++t) {
-            gate_sum[t] += __shfl_down_sync(0xffffffffu, gate_sum[t], offset);
-            up_sum[t] += __shfl_down_sync(0xffffffffu, up_sum[t], offset);
-        }
-    }
-    __shared__ float warp_gate[4][LIE_CUDA_QWEN4EXP_OUTPUT_ROWS_PER_CTA];
-    __shared__ float warp_up[4][LIE_CUDA_QWEN4EXP_OUTPUT_ROWS_PER_CTA];
-    if (lane == 0) {
-        for (uint32_t t = 0; t < LIE_CUDA_QWEN4EXP_OUTPUT_ROWS_PER_CTA; ++t) {
-            warp_gate[warp][t] = gate_sum[t];
-            warp_up[warp][t] = up_sum[t];
-        }
-    }
-    __syncthreads();
-    if (warp == 0) {
-        for (uint32_t t = 0; t < LIE_CUDA_QWEN4EXP_OUTPUT_ROWS_PER_CTA; ++t) {
-            float gate_total = lane < 4 ? warp_gate[lane][t] : 0.0f;
-            float up_total = lane < 4 ? warp_up[lane][t] : 0.0f;
-            for (int offset = 2; offset; offset >>= 1) {
-                gate_total += __shfl_down_sync(0xffffffffu, gate_total, offset);
-                up_total += __shfl_down_sync(0xffffffffu, up_total, offset);
-            }
-            if (lane == 0 && valid[t]) {
-                const uint32_t out_row = out_first + t;
-                const float activated = swiglu(gate_total, up_total, swiglu_limit);
-                output[(uint64_t)routed_row * output_rows + out_row] =
-                    __float2bfloat16_rn(activated);
-            }
-        }
-    }
+    if(lane==0)output[(uint64_t)routed_row*output_rows+out_row]=
+        __float2bfloat16_rn(swiglu(gate_total,up_total,swiglu_limit));
 }
 
 /* Single-route gate/up keeps the decode path fused while applying the Spark
@@ -532,9 +519,9 @@ __global__ void qwen4exp_iq2_gate_up_register_decode(
     uint8_t *compressed_up=compressed_gate+compressed_bytes;
     __shared__ __align__(32) float staged_gate[PREFILL_WARPS*16*16];
     __shared__ __align__(32) float staged_up[PREFILL_WARPS*16*16];
-    lie_spark_decode::tile16<true> gate_acc,up_acc;
-    gate_acc.clear();
-    up_acc.clear();
+    lie_spark_decode::tile16<true> gate_acc[1],up_acc[1];
+    gate_acc[0].clear();
+    up_acc[0].clear();
 
     const uint32_t k_tiles=physical_k/PREFILL_K;
     const uint32_t weight_blocks=physical_k/256u;
@@ -584,29 +571,26 @@ __global__ void qwen4exp_iq2_gate_up_register_decode(
             ++next_tile;++queued;
         }
         __syncthreads();
-        for(int kb=0;kb<PREFILL_K;kb+=16) {
-            uint32_t a[4];lie_spark_decode::tile16<true>::load_activation_swizzled(a,x_tile,kb);
-            auto gate_source=[&](int nr,int kc) {
-                if(out_first+(uint32_t)(warp*16+nr)>=output_rows)return 0.f;
-                const uint8_t *block=raw_gate+(size_t)(warp*16+nr)*PREFILL_WEIGHT_STRIDE;
-                return iq2_xxs_value_parts(block,block+block[68],k0%256u+(uint32_t)kc);
-            };
-            auto up_source=[&](int nr,int kc) {
-                if(out_first+(uint32_t)(warp*16+nr)>=output_rows)return 0.f;
-                const uint8_t *block=raw_up+(size_t)(warp*16+nr)*PREFILL_WEIGHT_STRIDE;
-                return iq2_xxs_value_parts(block,block+block[68],k0%256u+(uint32_t)kc);
-            };
-            gate_acc.template multiply_source<3>(a,gate_source,kb);
-            up_acc.template multiply_source<3>(a,up_source,kb);
-        }
+        auto gate_source=[&](int nr,int kc) -> lie_qwen4exp_quant::value {
+            if(out_first+(uint32_t)(warp*16+nr)>=output_rows)return {};
+            const uint8_t *block=raw_gate+(size_t)(warp*16+nr)*PREFILL_WEIGHT_STRIDE;
+            return iq2_xxs_quant_parts(block,block+block[68],k0%256u+(uint32_t)kc);
+        };
+        auto up_source=[&](int nr,int kc) -> lie_qwen4exp_quant::value {
+            if(out_first+(uint32_t)(warp*16+nr)>=output_rows)return {};
+            const uint8_t *block=raw_up+(size_t)(warp*16+nr)*PREFILL_WEIGHT_STRIDE;
+            return iq2_xxs_quant_parts(block,block+block[68],k0%256u+(uint32_t)kc);
+        };
+        lie_qwen4exp_quant::decode<32,false>(gate_acc,x_tile,gate_source);
+        lie_qwen4exp_quant::decode<32,false>(up_acc,x_tile,up_source);
         // Raw gate/up and activation slots stay live through both consumers.
         __syncthreads();
         --queued;
     }
     float *gate_slot=staged_gate+(size_t)warp*16*16;
     float *up_slot=staged_up+(size_t)warp*16*16;
-    gate_acc.store(gate_slot);
-    up_acc.store(up_slot);
+    gate_acc[0].store(gate_slot);
+    up_acc[0].store(up_slot);
     __syncwarp();
     for(int col=lane;col<16;col+=32) {
         const uint32_t out_row=out_first+(uint32_t)warp*16u+(uint32_t)col;
@@ -717,7 +701,7 @@ __global__ void qwen4exp_q2_expert_mm_grouped(
 }
 
 /* Grouped16/64-route prefill decodes each lane's original expert bytes into MMA
- * component registers, with XOR-swizzled activations. Raw 256-element blocks
+ * BF16 operand registers, with XOR-swizzled activations. Raw 256-element blocks
  * retain two async stages and four K64 uses; no shared dequantized planes. */
 template<bool PIPELINED,int BM=PREFILL_M,int BN=PREFILL_N>
 __global__ void qwen4exp_q2_expert_mm_grouped_register_prefill(
@@ -846,7 +830,7 @@ __global__ void qwen4exp_q2_expert_mm_grouped_register_prefill(
                 } else return expert_weight_value(expert_weights+
                     (uint64_t)(out_first+row)*row_bytes,weight_type,col);
             };
-            const auto fragment=lie_spark_decode::tile16<true,NT>::template decode_source<3>(source,kb);
+            const auto fragment=lie_spark_decode::tile16<true,NT>::template decode_source<1>(source,kb);
             #pragma unroll
             for(int mi=0;mi<MT;++mi)if((uint32_t)(wm*(BM/WM)+mi*16)<active_rows) {
                 uint32_t a[4];lie_spark_decode::tile16<true,NT>::load_activation_swizzled(a,x_tile+(wm*(BM/WM)+mi*16)*PREFILL_K,kb);
@@ -1112,7 +1096,7 @@ __global__ void qwen4exp_iq2_gate_up_grouped_register_prefill(
                     } else return expert_weight_value((matrix?expert_up:expert_gate)+
                         (uint64_t)(out_first+row)*row_bytes,LIE_CUDA_QWEN4EXP_EXPERT_IQ2_XXS,col);
                 };
-                const auto fragment=lie_spark_decode::tile16<true,NT>::template decode_source<3>(source,kb);
+                const auto fragment=lie_spark_decode::tile16<true,NT>::template decode_source<1>(source,kb);
                 #pragma unroll
                 for(int mi=0;mi<MT;++mi)if((uint32_t)(wm*(BM/WM)+mi*16)<active_rows) {
                     uint32_t a[4];lie_spark_decode::tile16<true,NT>::load_activation_swizzled(a,x_tile+(wm*(BM/WM)+mi*16)*PREFILL_K,kb);

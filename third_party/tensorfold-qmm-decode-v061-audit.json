@@ -973,14 +973,64 @@
     "original_reference_quality_accepted": false,
     "prefill_performance_accepted": false,
     "decode_performance_accepted": false,
-    "acceptance_policy": "Retain and select PP-only or TG-only gains independently; regressions or no gain in the other path do not reject both implementations.",
+    "acceptance_policy": "Accept and select per phase: confirmed PP-only gain selects the prefill implementation and retains the qualified decode baseline; confirmed TG-only gain selects decode and retains the qualified prefill baseline. No gain/regression in the other phase never rejects the benefiting phase. Inconclusive measurements remain pending.",
     "remaining": [
-      "IQ2_XXS/Q2_K group-dot/scale/bias decode adaptation",
-      "IQ2_XXS/Q2_K single-BF16 operand prefill adaptation",
       "Explicit caller prefill/decode mode propagation instead of row-count classification",
       "Reference K32 decode staging/split selection and unsplit prefill chain; current K64/split planning is retained",
       "Source expert work assignment/stores and down/combine precision boundaries",
       "Original-model quality and separate prefill/decode performance qualification"
+    ]
+  },
+  "spark_antirez_expert_algorithm_adaptation_20261012": {
+    "performance_reference": "feature/dgx-spark@89eb38d9f552a1b7e8eb0379c7a152baf8e702d4",
+    "source_algorithm_paths": [
+      "kernels/cuda/experts.cu",
+      "kernels/cuda/experts_prefill.cu"
+    ],
+    "adaptation": "IQ2_XXS signed-magnitude K32 dot/scale and Q2_K unsigned K16 dot/scale/minimum group-FMA decode; independent single-BF16 affine-operand grouped prefill. Raw compressed blocks and fused BF16 SwiGLU boundaries preserved.",
+    "source_sha256": {
+      "kernels/cuda/qwen4exp_q2_experts.cu": "27bd13fb5e8e9ac6810766122c93f02087a19db99c3e30b923034d1fade49d91",
+      "kernels/cuda/qwen4exp_quant_tile.cuh": "1caeb3a9cf980b000d08ce2d007bd96b55a21c5aba41b485180e7a0db24048a0",
+      "kernels/cuda/qwen4exp_iq2xxs_grid.cuh": "42198486b8a4ab5106125bf1f47be7b9d8ecd64c5053f914881e2cc037326a8a",
+      "tests/test_qwen4exp_q2_grouped.c": "e953f9b7903d56be7cab1be7e7ffa54ae54fc1ac1aa1a64af1ba21abe2ae992a",
+      "tests/qwen4exp_quant_oracle.h": "6b61915051538a7d3ea677cd947e7ca70b49cda5c150bc8a503af4269c008892"
+    },
+    "original_encodings_preserved": true,
+    "codebook_payload_sha256": "05826b5d3e472a3a78f196be62ac78acf81df0f909626e12ab9fa2a5d490dd54",
+    "expert_public_abi": 5,
+    "gate_up_public_abi": 3,
+    "public_layouts_unchanged": true,
+    "compiled_sm121": true,
+    "complete_headless_client_relinked": true,
+    "collection_review": "evidence/qwen38-antirez-dgxspark/qwen38-iq2-q2-algorithms-build-numeric-20261012-r2/collection-review.json",
+    "source_hashes_verified": 133,
+    "collected_hashes_verified": 10,
+    "original_link_artifacts_unchanged": 121,
+    "qualified_fixture_inputs_unchanged": 6,
+    "raw_projection_cases": 16,
+    "raw_projection_phase_oracle_checks": 32,
+    "constant_q2_cases": 2,
+    "fused_iq2_cases": 5,
+    "raw_bf16_exact": true,
+    "raw_f32_tolerance": "1e-5 + 2e-6 * abs(reference)",
+    "fused_swiglu_bf16_max_ulp": 1,
+    "aligned_and_unaligned": true,
+    "phase_difference_witness_required": true,
+    "prior_fixture_failure_preserved": true,
+    "prior_failure": "Fused CPU oracle omitted retained BF16 gate/up/SiLU boundaries; corrected C fixture only, numerical CUDA source unchanged.",
+    "compiled_r1_cuda_reused_byte_exact": true,
+    "headless_binary_sha256": "f902c274e97dabdca983279fbea67ea157f36cb6ddac7f4e70ca2e9decd3b990",
+    "original_lease_free": true,
+    "original_model_qualified": false,
+    "original_reference_quality_accepted": false,
+    "prefill_performance_accepted": false,
+    "decode_performance_accepted": false,
+    "acceptance_policy": "Accept and select per phase: confirmed PP-only gain selects the prefill implementation and retains the qualified decode baseline; confirmed TG-only gain selects decode and retains the qualified prefill baseline. No gain/regression in the other phase never rejects the benefiting phase. Inconclusive measurements remain pending.",
+    "remaining": [
+      "Explicit request phase through direct/grouped dispatch, including one-row prefill pieces",
+      "Source expert work assignment, vector source loads and direct stores",
+      "Decode down F32 through weighted HC combination",
+      "Original-model quality and separate phase performance qualification"
     ]
   }
 }

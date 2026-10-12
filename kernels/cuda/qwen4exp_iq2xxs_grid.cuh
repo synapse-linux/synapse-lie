@@ -5,10 +5,15 @@
 // 3a6ac624e0c93e18168e31fd6c2b0f418dc6528723e2f489d6b272393bd6555b.
 // Original ggml MIT notices are retained in third_party/gufo/THIRD_PARTY_NOTICES.md.
 #pragma once
-#include <cstdint>
+#include <stdint.h>
 // Lane-varying IQ2 indices use immutable global read-only loads. Keep every
 // original table byte; this changes storage/cache selection, not quantization.
+#ifdef __CUDACC__
 static __device__ const uint64_t lie_qwen4exp_iq2xxs_grid[256] = {
+#else
+/* Small host numerical fixtures use the identical immutable codebook. */
+static const uint64_t lie_qwen4exp_iq2xxs_grid[256] = {
+#endif
     0x0808080808080808, 0x080808080808082b, 0x0808080808081919, 0x0808080808082b08,
     0x0808080808082b2b, 0x0808080808190819, 0x0808080808191908, 0x08080808082b0808,
     0x08080808082b082b, 0x08080808082b2b08, 0x08080808082b2b2b, 0x0808080819080819,

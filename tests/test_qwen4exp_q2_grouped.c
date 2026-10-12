@@ -1,8 +1,9 @@
 /* SPDX-License-Identifier: MIT */
-/* GPU parity check for single-route and grouped Q2_K expert-down paths. */
+/* Independent GPU numerical checks for decode and grouped prefill experts. */
 #include "lie/cuda_experts.h"
 #include "lie/cuda_qwen4exp_q2_experts.h"
 #include <cuda_runtime_api.h>
+#include "qwen4exp_quant_oracle.h"
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -201,11 +202,109 @@ done:
     return ok;
 }
 
+/* Varied native F16 scales, every Q2 code, nonzero minima, all IQ2 codebook
+ * entries, signs, partial groups, N tails, F32/BF16 and nonaligned strides.
+ * Each phase is checked against its own reference, not the other phase. */
+static int run_quant_case(cudaStream_t stream,int iq2,int output_bf16,
+                          int odd_stride,uint32_t route_tile) {
+    enum { R=17,N=137,E=3,T=2,K=768 };
+    const unsigned logical=iq2?K:(odd_stride?639u:640u),stride=logical+(odd_stride?(iq2?1u:2u):0u);
+    const size_t row_bytes=3u*(iq2?66u:84u),wb=E*N*row_bytes;
+    const size_t xb=R*T*stride*2u,ob=R*T*N*(output_bf16?2u:4u);
+    uint16_t *hx=malloc(xb);uint8_t *hw=calloc(1u,wb);
+    int32_t hi[R*T];void *ho[2]={malloc(ob),malloc(ob)};
+    allocation x={0},w={0},ids={0},out[2]={{0}},status[2]={{0}};
+    allocation members={0},items={0},counts={0};
+    int ok=0;lie_error error={0};
+    if(!hx||!hw||!ho[0]||!ho[1])goto done;
+    for(unsigned r=0;r<R*T;++r) {
+        hi[r]=r%7u==0u?E:(int32_t)(r%E);
+        for(unsigned k=0;k<stride;++k)
+            hx[(size_t)r*stride+k]=bf16_bits((float)((int)((r*7u+k*3u)%17u)-8)*.125f);
+    }
+    for(unsigned r=0;r<E*N;++r)for(unsigned block_index=0;block_index<3u;++block_index) {
+        uint8_t *b=hw+(size_t)r*row_bytes+block_index*(iq2?66u:84u);
+        if(iq2) {
+            const uint16_t scale=(uint16_t)(0x2555u+(r*13u+block_index*71u)%511u);
+            memcpy(b,&scale,2u);
+            for(unsigned group=0;group<8u;++group) {
+                uint8_t *qs=b+2u+group*8u;
+                uint32_t aux=((r+group+block_index)%16u)<<28u;
+                for(unsigned sub=0;sub<4u;++sub) {
+                    qs[sub]=(uint8_t)(r+37u*block_index+53u*group+71u*sub);
+                    aux|=((r+11u*block_index+7u*group+29u*sub)&127u)<<(7u*sub);
+                }
+                memcpy(qs+4u,&aux,4u);
+            }
+        } else {
+            for(unsigned group=0;group<16u;++group)
+                b[group]=(uint8_t)(((r+group*3u+block_index)%16u)|
+                    (((r*7u+group+block_index)%16u)<<4u));
+            for(unsigned q=0;q<64u;++q)b[16u+q]=(uint8_t)(r*17u+block_index*23u+q*31u);
+            const uint16_t scale=(uint16_t)(0x2555u+(r*13u+block_index*71u)%511u);
+            const uint16_t minimum=(uint16_t)(0x2155u+(r*29u+block_index*11u)%511u);
+            memcpy(b+80u,&scale,2u);memcpy(b+82u,&minimum,2u);
+        }
+    }
+    if(!device_alloc(&x,xb,hx)||!device_alloc(&w,wb,hw)||!device_alloc(&ids,sizeof(hi),hi))goto done;
+    lie_cuda_expert_plan route={.abi_version=LIE_CUDA_EXPERT_ABI,.struct_bytes=sizeof(route),
+        .rows=R,.slots=T,.experts=E+1u,.prefill=1u,.stream=stream,.picks=span(ids),.route_tile=route_tile};
+    lie_cuda_expert_plan_sizes rs;
+    if(lie_cuda_expert_plan_layout(&route,&rs,&error)!=LIE_OK)goto done;
+    if(!device_alloc(&members,rs.members_bytes,NULL)||!device_alloc(&items,rs.items_bytes,NULL)||
+       !device_alloc(&counts,rs.counts_bytes,NULL))goto done;
+    route.members=span(members);route.items=span(items);route.counts=span(counts);
+    if(lie_cuda_experts_route_enqueue(&route,&error)!=LIE_OK)goto done;
+    for(unsigned phase=0;phase<2u;++phase) {
+        if(!device_alloc(&out[phase],ob,NULL)||!device_alloc(&status[phase],4u,NULL))goto done;
+        lie_cuda_qwen4exp_expert_args a={.abi_version=LIE_CUDA_QWEN4EXP_Q2_EXPERTS_ABI,
+            .struct_bytes=sizeof(a),.rows=R,.output_rows=N,.physical_k=K,.logical_k=logical,
+            .input_stride=stride,.experts=E,.top_k=T,
+            .weight_type=iq2?LIE_CUDA_QWEN4EXP_EXPERT_IQ2_XXS:LIE_CUDA_QWEN4EXP_EXPERT_Q2_K,
+            .shared_expert_id=E,.input_per_route=1u,.output_bf16=(unsigned)output_bf16,
+            .grouped_prefill=phase,.stream=stream,.x=span(x),.weights=span(w),.expert_ids=span(ids),
+            .output=span(out[phase]),.status=span(status[phase]),.route_plan=route};
+        if(!cuda_ok(cudaMemsetAsync(out[phase].data,0xff,ob,stream),"poison varied projection")||
+           lie_cuda_qwen4exp_expert_enqueue(&a,&error)!=LIE_OK)goto done;
+    }
+    if(!cuda_ok(cudaStreamSynchronize(stream),"complete varied projection"))goto done;
+    for(unsigned phase=0;phase<2u;++phase) {
+        uint32_t fault=UINT32_MAX;
+        if(!cuda_ok(cudaMemcpy(ho[phase],out[phase].data,ob,cudaMemcpyDeviceToHost),"projection output")||
+           !cuda_ok(cudaMemcpy(&fault,status[phase].data,4u,cudaMemcpyDeviceToHost),"projection fault")||fault)goto done;
+    }
+    unsigned phase_differences=0;ok=1;
+    for(unsigned r=0;r<R*T&&ok;++r)for(unsigned col=0;col<N&&ok;++col) {
+        float expected[2];
+        for(unsigned phase=0;phase<2u;++phase) {
+            const float want=hi[r]==E?0.f:oracle_projection(hx+(size_t)r*stride,
+                hw+((size_t)hi[r]*N+col)*row_bytes,logical,iq2,phase==0u);
+            expected[phase]=want;
+            const size_t at=(size_t)r*N+col;
+            const int good=output_bf16?((uint16_t *)ho[phase])[at]==bf16_bits(want):
+                fabsf(((float *)ho[phase])[at]-want)<=1.e-5f+2.e-6f*fabsf(want);
+            if(!good) {
+                const float got=output_bf16?oracle_bf16(((uint16_t *)ho[phase])[at]):((float *)ho[phase])[at];
+                fprintf(stderr,"quant oracle mismatch iq2=%d bf16=%d odd=%d phase=%u r=%u col=%u got=%.9g want=%.9g\n",
+                    iq2,output_bf16,odd_stride,phase,r,col,(double)got,(double)want);ok=0;break;
+            }
+        }
+        if(ok)phase_differences+=bf16_bits(expected[0])!=bf16_bits(expected[1]);
+    }
+    if(ok&&!phase_differences) {fputs("Quant fixture does not distinguish phases\n",stderr);ok=0;}
+done:
+    if(!ok&&error.message[0])fprintf(stderr,"varied projection: %s\n",error.message);
+    cudaStreamSynchronize(stream);free(hx);free(hw);free(ho[0]);free(ho[1]);
+    device_free(&x);device_free(&w);device_free(&ids);
+    for(unsigned phase=0;phase<2u;++phase) {device_free(&out[phase]);device_free(&status[phase]);}
+    device_free(&members);device_free(&items);device_free(&counts);return ok;
+}
+
 /* The production gate/up ABI has fixed Qwen geometry and a 512-expert source
  * extent. Only ten experts are selected by this fixture; all other rows stay
  * uninitialized and therefore also catch an unexpected route-map read. */
 static int run_gate_up_case(cudaStream_t stream, uint32_t varied,uint32_t route_tile,
-                           FILE *output) {
+                           uint32_t odd_stride,FILE *output) {
     allocation x={0},gate_weights={0},up_weights={0},ids={0};
     allocation direct={0},grouped={0},direct_status={0},grouped_status={0};
     allocation members={0},items={0},counts={0};
@@ -217,15 +316,17 @@ static int run_gate_up_case(cudaStream_t stream, uint32_t varied,uint32_t route_
         (uint64_t)(GATE_PHYSICAL_K/256u)*IQ2_BLOCK_BYTES;
     const size_t one_expert_bytes=(size_t)GATE_OUTPUT_ROWS*(size_t)expert_row_bytes;
     const size_t all_weights_bytes=(size_t)GATE_EXPERTS*one_expert_bytes;
-    const size_t input_bytes=(size_t)GATE_ROWS*GATE_PHYSICAL_K*2u;
+    const uint32_t stride=GATE_PHYSICAL_K+odd_stride;
+    const size_t input_bytes=(size_t)GATE_ROWS*stride*2u;
     const size_t id_bytes=(size_t)GATE_ROWS*11u*sizeof(int32_t);
     const size_t output_bytes=(size_t)GATE_ROWS*11u*GATE_OUTPUT_ROWS*2u;
     host_x=malloc(input_bytes);host_ids=malloc(id_bytes);
     host_expert=calloc(1u,one_expert_bytes);
     host_up=calloc(1u,one_expert_bytes);
     if(!host_x||!host_ids||!host_expert||!host_up)goto done;
-    for(size_t i=0;i<input_bytes/sizeof(*host_x);++i)
-        host_x[i]=varied?bf16_bits((float)(1u+i%5u)*.125f):UINT16_C(0x3f80);
+    for(uint32_t row=0;row<GATE_ROWS;++row)
+        for(uint32_t col=0;col<stride;++col)
+            host_x[(size_t)row*stride+col]=varied?bf16_bits((float)(1u+col%5u)*.125f):UINT16_C(0x3f80);
     for(uint32_t row=0;row<GATE_ROWS;++row) {
         for(uint32_t slot=0;slot<10u;++slot)
             host_ids[(size_t)row*11u+slot]=(int32_t)slot;
@@ -280,8 +381,6 @@ static int run_gate_up_case(cudaStream_t stream, uint32_t varied,uint32_t route_
            !cuda_ok(cudaMemcpy(up_at,host_up,one_expert_bytes,
                 cudaMemcpyHostToDevice),"upload selected IQ2_XXS up expert"))goto done;
     }
-    free(host_x);host_x=NULL;free(host_expert);host_expert=NULL;
-    free(host_up);host_up=NULL;
 
     lie_cuda_expert_plan route={
         .abi_version=LIE_CUDA_EXPERT_ABI,.struct_bytes=sizeof(route),
@@ -307,7 +406,7 @@ static int run_gate_up_case(cudaStream_t stream, uint32_t varied,uint32_t route_
         .abi_version=LIE_CUDA_QWEN4EXP_GATE_UP_ABI,
         .struct_bytes=sizeof(args),.rows=GATE_ROWS,
         .output_rows=GATE_OUTPUT_ROWS,.physical_k=GATE_PHYSICAL_K,
-        .input_stride=GATE_PHYSICAL_K,.experts=GATE_EXPERTS,.top_k=11u,
+        .input_stride=stride,.experts=GATE_EXPERTS,.top_k=11u,
         .shared_expert_id=GATE_SHARED_EXPERT,.swiglu_limit=0.f,.stream=stream,
         .x=span(x),.expert_ids=span(ids)
     };
@@ -340,9 +439,43 @@ static int run_gate_up_case(cudaStream_t stream, uint32_t varied,uint32_t route_
             cudaMemcpyDeviceToHost),"copy direct IQ2_XXS status")&&
         cuda_ok(cudaMemcpy(&grouped_fault,grouped_status.data,sizeof(grouped_fault),
             cudaMemcpyDeviceToHost),"copy grouped IQ2_XXS status");
-    ok=copied&&direct_fault==0u&&grouped_fault==0u&&
-        memcmp(host_direct,host_grouped,output_bytes)==0;
+    ok=copied&&direct_fault==0u&&grouped_fault==0u;
+    uint32_t phase_differences=0;
+    if(ok&&varied) {
+        /* All token rows and selected experts share data. Compute each unique
+         * output once, using independently decoded original bytes. Decode and
+         * prefill intentionally have different arithmetic references. */
+        for(uint32_t col=0;col<GATE_OUTPUT_ROWS&&ok;++col) {
+            uint16_t expected[2];
+            for(uint32_t phase=0;phase<2u;++phase) {
+                const float g=oracle_projection(host_x,host_expert+(size_t)col*expert_row_bytes,
+                    GATE_PHYSICAL_K,1,phase==0u);
+                const float u=oracle_projection(host_x,host_up+(size_t)col*expert_row_bytes,
+                    GATE_PHYSICAL_K,1,phase==0u);
+                const float gv=oracle_bf16(bf16_bits(g)),uv=oracle_bf16(bf16_bits(u));
+                const float silu=oracle_bf16(bf16_bits(gv/(1.f+expf(-gv))));
+                expected[phase]=bf16_bits(silu*uv);
+            }
+            phase_differences+=expected[0]!=expected[1];
+            for(uint32_t row=0;row<GATE_ROWS&&ok;++row)
+                for(uint32_t slot=0;slot<11u&&ok;++slot)
+                    for(uint32_t phase=0;phase<2u;++phase) {
+                        const uint16_t actual=(phase?host_grouped:host_direct)[
+                            ((size_t)row*11u+slot)*GATE_OUTPUT_ROWS+col];
+                        const uint16_t want=slot==10u?0u:expected[phase];
+                        const unsigned distance=actual>want?actual-want:want-actual;
+                        /* At most one BF16 ULP for the CUDA expf epilogue;
+                         * raw projections have stricter separate checks. */
+                        if((slot==10u&&actual!=0u)||distance>1u) {
+                            fprintf(stderr,"IQ2 phase oracle mismatch: phase=%u row=%u slot=%u col=%u got=%04x want=%04x\n",
+                                phase,row,slot,col,actual,want);ok=0;break;
+                        }
+                    }
+        }
+        if(!phase_differences) {fputs("IQ2 fixture does not distinguish phases\n",stderr);ok=0;}
+    }
     if(ok&&!varied) {
+        ok=memcmp(host_direct,host_grouped,output_bytes)==0;
         const uint16_t expert_expected=bf16_bits(6553600.f);
         for(uint32_t row=0;row<GATE_ROWS&&ok;++row)
             for(uint32_t slot=0;slot<11u&&ok;++slot) {
@@ -369,7 +502,7 @@ static int run_gate_up_case(cudaStream_t stream, uint32_t varied,uint32_t route_
             memcmp(host_direct,host_grouped,output_bytes)==0;
     }
     if(ok&&output&&fwrite(host_direct,1u,output_bytes,output)!=output_bytes)ok=0;
-    if(!ok)fprintf(stderr,"IQ2_XXS gate/up grouped/direct/oracle/repeat comparison failed (varied=%u)\n",varied);
+    if(!ok)fprintf(stderr,"IQ2_XXS gate/up grouped/direct/oracle/repeat comparison failed (varied=%u odd_stride=%u)\n",varied,odd_stride);
 done:
     cudaStreamSynchronize(stream);
     free(host_x);free(host_expert);free(host_up);free(host_ids);
@@ -399,14 +532,20 @@ int main(int argc,char **argv) {
     if(argc==3&&!output) {
         perror("IQ2 output file");cudaStreamDestroy(stream);return 1;
     }
-    const int q2_down=run_case(stream,16u)&&run_case(stream,0u);
-    const int iq2_gate_up=q2_down&&run_gate_up_case(stream,0u,16u,output)&&
-        run_gate_up_case(stream,1u,16u,output)&&run_gate_up_case(stream,0u,0u,output)&&
-        run_gate_up_case(stream,1u,0u,output);
+    int q2_down=run_case(stream,16u)&&run_case(stream,0u);
+    for(int iq2=0;iq2<2&&q2_down;++iq2)
+        for(int bf16=0;bf16<2&&q2_down;++bf16)
+            for(int odd=0;odd<2&&q2_down;++odd)
+                for(unsigned tile=0;tile<2u&&q2_down;++tile)
+                    q2_down=run_quant_case(stream,iq2,bf16,odd,tile?16u:0u);
+    const int iq2_gate_up=q2_down&&run_gate_up_case(stream,0u,16u,0u,output)&&
+        run_gate_up_case(stream,1u,16u,0u,output)&&run_gate_up_case(stream,0u,0u,0u,output)&&
+        run_gate_up_case(stream,1u,0u,0u,output)&&
+        run_gate_up_case(stream,1u,0u,1u,output);
     const int sync_ok=cuda_ok(cudaStreamSynchronize(stream),"final synchronize");
     const int destroy_ok=cuda_ok(cudaStreamDestroy(stream),"destroy stream");
     const int output_ok=!output||fclose(output)==0;
     if (iq2_gate_up && sync_ok && destroy_ok && output_ok)
-        puts("{\"scope\":\"synthetic-qwen-q2-prefill-experts\",\"q2_k_down_grouped_vs_direct_exact\":true,\"iq2_xxs_gate_up_grouped_vs_direct_exact\":true,\"bf16_oracles\":true,\"distinct_gate_up_repeat_exact\":true,\"all_iq2_codes\":true,\"route_tiles\":[16,64],\"gate_rows\":65,\"wide_route_weight_reuse\":true,\"grouped_n128\":true,\"down_output_rows\":137}");
+        puts("{\"scope\":\"synthetic-qwen-q2-prefill-experts\",\"q2_k_down_grouped_vs_direct_exact\":true,\"iq2_xxs_gate_up_separate_phase_oracles\":true,\"bf16_oracles\":true,\"distinct_gate_up_repeat_exact\":true,\"unaligned_gate_up\":true,\"all_iq2_codes\":true,\"route_tiles\":[16,64],\"gate_rows\":65,\"wide_route_weight_reuse\":true,\"grouped_n128\":true,\"down_output_rows\":137}");
     return q2_down&&iq2_gate_up&&sync_ok&&destroy_ok&&output_ok?0:1;
 }

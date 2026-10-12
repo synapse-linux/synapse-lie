@@ -1,5 +1,43 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark expert oracle-boundary correction — October 12, 2026
+
+R1 compiles/relinks successfully and passes all 16 raw IQ2/Q2 phase-oracle cases,
+then its fused gate/up oracle fails because it omitted retained BF16 gate/up/SiLU
+rounding. Ten collected hashes verify; release01:21:24 UTC and fresh two-scan
+closure find owned groups absent, compute empty, model unchanged and lease free.
+Dedicated `.158` owner authorization conditionally admits `qwen38-iq2-q2-algorithms-build-numeric-20261012-r2`,
+plan SHA256 `1141550110c72005a0df7cb1221bbff453f4290490d85524443076101cd150c7`. Only the C fixture recompiles;
+R1 CUDA object/archive and complete client are reused byte-for-byte. The fixed
+oracle includes those documented rounding boundaries. Bounds, fresh preflight,
+original nonblocking lease, thermal/owned-tree/collection/closure requirements
+and all exclusions remain unchanged. No model run, benchmark or future grant.
+
+R2 exits0: all 16 raw projection cases/32 independent phase checks, two constant
+Q2 cases and five fused IQ2 gate/up cases pass, including unaligned fallback.
+Ten collected hashes/133 source hashes,121 original link artifacts and six
+qualified fixture inputs verify. CUDA object/archive/current headless client
+are byte-identical to successful R1 build outputs. Release 01:23:17.493094 UTC
+and fresh two-scan closure find owned groups absent, compute empty, model
+metadata unchanged and original lease free. No future grant remains. Original
+model quality and separate prefill/decode performance remain unqualified.
+
+## Dedicated Spark IQ2/Q2 phase algorithms — October 12, 2026
+
+The preceding Q8 R3 window is collected and strongly closed with the original
+lease free. Dedicated `.158` owner authorization conditionally admits
+`qwen38-iq2-q2-algorithms-build-numeric-20261012-r1`, frozen plan SHA256 `8811297a0dc9c0dde1be1a8903577db20f0a8f04187fc609ae8c7f329b832d31`.
+One CUDA unit and one C fixture compile, and the current headless client relinks
+with the already qualified Q8 archive. Separate decode/prefill numerical oracles
+cover IQ2 signs/scales/codebook and Q2 scale/minimum/group padding, F32/BF16,
+route tiles16/64 and aligned/unaligned fallbacks. Build is bounded to900 seconds;
+the component fixture to300 seconds. Fresh host/boot/GPU/empty compute/model
+metadata and original exclusive nonblocking lease66306:35395086 precede staging.
+Firmware-margin thermal/owned-tree ancestry-pidfd observation, collection/hash
+and two-scan closure apply. No original-model inference, performance measurement,
+`.157`, payload hash, conversion, install, tuning, service, foreign termination
+or future grant is included. Performance acceptance is separate per phase.
+
 ## Dedicated Spark Q8 qualified fixture object paths — October 12, 2026
 
 R2 links the Q8 fixture, then exits 1 because prefill-shape/cluster fixture

@@ -6,9 +6,14 @@ single-BF16 prefill, 192 shape comparisons and 104 cluster/buffered comparisons.
 The current headless client relinks while all 121 original link artifacts stay
 unchanged. Original-model quality and phase-specific throughput have not been
 tested for this arithmetic. The current interface still selects math by row
-count; explicit caller mode remains open. IQ2/Q2 retain component arithmetic
-pending their own algorithm adaptation. Prefill/decode acceptance and dispatch
-decisions remain independent; the measured results below describe the preceding
+count; explicit caller mode remains open. IQ2/Q2 now pass independent phase
+oracles with K32 signed-IQ2/K16 unsigned-Q2 dots and group scale/bias decode,
+single-BF16 grouped prefill and aligned/unaligned fused gate/up. No model run
+or performance measurement has used these new algorithms. Prefill/decode
+acceptance and dispatch decisions remain independent: a benefit confined to
+one phase selects its optimized path while the other retains its qualified
+baseline. Inconclusive results remain pending. The measured results below
+describe the preceding
 `aa738517` checkpoint.
 
 October12 the [IQ2 read-only table comparison](../evidence/qwen38-antirez-dgxspark/qwen38-iq2-readonly-model8k-20261012-r1/comparison.json)

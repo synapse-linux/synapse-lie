@@ -2089,7 +2089,7 @@ if(LIE_CUDA_KERNELS)
     target_compile_features(test-qwen4exp-q2-grouped PRIVATE c_std_17)
     target_compile_options(test-qwen4exp-q2-grouped PRIVATE -UNDEBUG)
     target_link_libraries(test-qwen4exp-q2-grouped PRIVATE
-      lie_cuda_qwen4exp_q2_experts lie_cuda_experts CUDA::cudart)
+      lie_cuda_qwen4exp_q2_experts lie_cuda_experts CUDA::cudart m)
     add_test(NAME qwen4exp-q2-grouped-prefill-experts-gpu COMMAND test-qwen4exp-q2-grouped)
     set_tests_properties(qwen4exp-q2-grouped-prefill-experts-gpu PROPERTIES
       SKIP_RETURN_CODE 77 TIMEOUT 300)

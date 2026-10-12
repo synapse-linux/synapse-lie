@@ -239,9 +239,12 @@ The subsequent Q8 algorithm adaptation now passes numerical GPU checks:
 K32 integer-dot/scale decode and single-BF16-operand prefill, 192 prefill-shape
 comparisons and 104 cluster/buffered comparisons. Original Q8 bytes stay intact;
 original-model quality and separate PP/TG performance remain unqualified for
-this arithmetic. IQ2/Q2 numerical adaptation and explicit execution-mode
-propagation remain open. A gain limited to prefill or decode is retained and
-qualified for that path independently.
+this arithmetic. IQ2/Q2 now also pass separate phase oracles: K32/K16
+integer-dot/scale/bias decode, single-BF16-operand grouped prefill, and aligned
+plus unaligned fused gate/up. Explicit execution-mode propagation remains open.
+A gain confirmed only for prefill selects that path while decode retains its
+qualified baseline; the corresponding rule applies to a decode-only gain.
+Inconclusive results remain pending, and neither phase rejects a gain in the other.
 Full-model reference parity, quality and performance
 acceptance remain open. Resident weights retain their original encoding. See the [dispatch audit](docs/PROGRESS.md#actual-imported-path-dispatch-verified).
 The recurrent

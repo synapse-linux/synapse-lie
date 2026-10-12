@@ -2171,6 +2171,22 @@ prefill has one unsplit K chain. Component correctness does not qualify original
 or speed. PP and TG performance acceptance must remain separate, and a benefit
 limited to one path must not be discarded because the other path is unchanged.
 
+IQ2/Q2 expert ABI5 and fused gate/up ABI3 retain their layouts, span validation,
+status-word behavior and stream lifetime. The `grouped_prefill` flag now also
+selects the phase's arithmetic: direct IQ2 has signed-magnitude K32 dots and
+native-F16 group scales; direct Q2_K has unsigned K16 dots and ordered scale/
+minimum FMAs using the activation-group sum. Zero-padded physical columns do
+not contribute to either dot or bias. Grouped prefill reconstructs the affine
+weight with F32 FMA, rounds to a single BF16 operand and accumulates FP32 over
+all K. This is transient arithmetic, not a changed resident weight encoding.
+Fused SwiGLU still rounds gate/up and SiLU to BF16 before its BF16 result.
+The unaligned fused-decode fallback uses one warp per output and ordered K32
+groups. Caller request-mode propagation remains necessary for short prefill
+pieces currently classified as direct decode. These numerical gates do not
+qualify model quality or phase throughput. A PP-only/TG-only gain selects only
+the corresponding optimized path and retains the other qualified baseline;
+inconclusive performance remains unqualified.
+
 The wider-prefill implementation keeps those ABI versions and operand/arena
 layouts. For M>128/N>=128/K64-aligned dense shapes, the host plan now reports
 N128 grid geometry. The numerical kernel uses source-default128x128/eight
