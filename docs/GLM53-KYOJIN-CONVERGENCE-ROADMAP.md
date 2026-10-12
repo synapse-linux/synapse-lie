@@ -127,8 +127,10 @@ screen; do not re-run a workload just to repair its local evidence path.
    schedule before the original-model screen. This is a cost diagnostic, not
    a numerical veto or a measured performance result. The separate depth-two
    raw-weight ring remains OFF after its negative screen.
-   The old PV executable also differs in two non-target routed kernels, so
-   use a current-source OFF control to isolate this import before timing it.
+   A current-source OFF control is now compiled and differs only in this
+   option. Device inspection shows that one non-target IQ2 kernel differs
+   only in two PC-relative literal addresses; no non-target instructions
+   change. Measure the isolated saved pair on the original model next.
 3. Test dense Q8/I8 output-row reuse on the top measured shapes; tune exact
    tile combinations while retaining Q8 block-scale/activation-pack costs.
 4. Re-profile DSA index and sparse PV at 128K. Index scores and sparse selected

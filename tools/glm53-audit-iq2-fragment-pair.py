@@ -23,6 +23,31 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def symbol_asm(scratch, symbol):
+    for image in sorted(scratch.glob('synapse-lie-bench.*.hipv4-*')):
+        if symbol not in command(LLVM / 'llvm-nm', '--defined-only', image):
+            continue
+        output = command(LLVM / 'llvm-objdump', '-d',
+                         '--disassemble-symbols=' + symbol, image)
+        lines = [line.split('//')[0].strip() for line in output.splitlines()
+                 if line[:1].isspace() and line.split('//')[0].strip()]
+        if not lines:
+            raise ValueError(f'No instructions for {symbol}')
+        return lines
+    raise ValueError(f'Device symbol not found: {symbol}')
+
+
+def normalize_pc_literals(lines):
+    result = []
+    for line in lines:
+        if (result and result[-1].startswith('s_getpc_b64 ') and
+                line.startswith('s_add_u32 ') and
+                re.search(r'0xfffe[0-9a-f]+$', line)):
+            line = re.sub(r'0xfffe[0-9a-f]+$', '<pc-relative-literal>', line)
+        result.append(line)
+    return result
+
+
 def inspect(binary, scratch):
     copy = scratch / binary.name
     shutil.copyfile(binary, copy)
@@ -77,11 +102,24 @@ def main():
             (root / arm).mkdir()
         control = inspect(args.control, root / 'control')
         candidate = inspect(args.candidate, root / 'candidate')
-    keys = set(control['device_function_hashes']) | set(candidate['device_function_hashes'])
-    differences = sorted(key for key in keys if control['device_function_hashes'].get(key) !=
-                         candidate['device_function_hashes'].get(key))
+        keys = set(control['device_function_hashes']) | set(candidate['device_function_hashes'])
+        differences = sorted(key for key in keys if control['device_function_hashes'].get(key) !=
+                             candidate['device_function_hashes'].get(key))
+        target = control['target_kernel']['symbol']
+        non_target = {}
+        for key in differences:
+            if key == target:
+                continue
+            before = symbol_asm(root / 'control', key)
+            after = symbol_asm(root / 'candidate', key)
+            non_target[key] = {
+                'raw_instruction_lines_differ': before != after,
+                'equal_after_pc_relative_literal_normalization':
+                    normalize_pc_literals(before) == normalize_pc_literals(after),
+            }
     result = {'SPDX-License-Identifier': 'MIT', 'gpu_run': False, 'model_opened': False,
               'control': control, 'candidate': candidate, 'different_device_symbols': differences,
+              'non_target_device_symbols': non_target,
               'interpretation': 'Static code/resource evidence only; runtime dispatch and speed require original-model measurements.'}
     args.output.write_text(json.dumps(result, indent=2, sort_keys=True) + '\n')
     print(json.dumps({'different_symbols': len(differences),

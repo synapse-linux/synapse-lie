@@ -1,0 +1,62 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "build_profile": "cmake/glm53/KyojinCandidate.cmake",
+  "build_profile_sha256": "f0a5771f7758d0cc0826cbeb6d9ce6d5a372f256f40448dc078551629086fd0f",
+  "device_audit": "evidence/glm53-iq2-act-fragment-local-20261013/matched-device-audit.json",
+  "gpu_run": false,
+  "kyojin_source_path": ".deps/kyojin-review-9b43d671640f/exllamav3/exllamav3_ext/quant/exl3_moe_prefill.cu",
+  "kyojin_source_pin": "9b43d671640f227277dad68002679f9857aba336",
+  "kyojin_source_sha256": "09a88fb976c6ee0005878ac056addcea7da6aeab71027798ebf80d0811c24309",
+  "model_opened": false,
+  "pair": {
+    "candidate": {
+      "binary": "run/glm53-iq2-act-fragment-local-20261013/synapse-lie-bench",
+      "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-iq2-act-fragment-pipeline-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-fused-decode-mhc-apply-prefill-cfg23c4340d803b",
+      "build_info_exit": 0,
+      "bytes": 3346872,
+      "profile": "cmake/glm53/KyojinCandidate.cmake",
+      "sha256": "69f50a886cbea7a5fded7f1a5a6e1f1764d43ed6535ae8bf0035c2c64702d845"
+    },
+    "control": {
+      "binary": "run/glm53-iq2-act-fragment-off-local-20261013/synapse-lie-bench",
+      "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-fused-decode-mhc-apply-prefill-cfg72c4d4ae223a",
+      "build_info_exit": 0,
+      "bytes": 3346872,
+      "profile": "cmake/glm53/KyojinCandidate.cmake",
+      "sha256": "0adfc0d6164d01ef6f55a7087928f992e42eed49af7a224394ab04fd98ac6343"
+    },
+    "effective_option_delta": {
+      "IQ2_ACT_FRAGMENT_PIPELINE": [
+        "OFF",
+        "ON"
+      ]
+    }
+  },
+  "phase": "prefill-only IQ2 paired BM256/BN64 full token tiles; no one-token decode dispatch",
+  "reviewer": "tests/review_glm53_iq2_act_fragment_core16k.py",
+  "schema": "synapse-lie.glm53-iq2-act-fragment-local-build.v1",
+  "source_commit": "31ffefdba0646248bba13addce98afada7c72798",
+  "source_sha256": "8a11f2e79c632b42280d7cf3e3b2bbc51c92e18d654be7000706f403df7533ca",
+  "static_isolation": {
+    "different_symbols": 2,
+    "non_target_relocated_literals_only": true,
+    "target_changed": true,
+    "target_lds_bytes": [
+      35072,
+      35072
+    ],
+    "target_private_bytes": [
+      0,
+      0
+    ],
+    "target_spills": [
+      0,
+      0
+    ],
+    "target_vgprs": [
+      155,
+      203
+    ]
+  },
+  "status": "saved isolated local binary pair, awaiting original-model measurement"
+}

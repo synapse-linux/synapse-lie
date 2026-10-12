@@ -36,11 +36,15 @@ passes; the first device audit has unchanged 35,072 B LDS and zero spills but
 numerical oracle. No model performance result exists for this new option;
 the named composition keeps it OFF pending measurement. The 89 kernel cost
 entries below still come from the October 11 binary, not this new build.
-The initial byte comparison against the retained PV binary also finds changes
-in two non-target routed specializations; matching CMake options alone is not
-sufficient to call this an isolated fragment pair. A current-source OFF routed
-control is required before assigning any future timing delta to the fragment
-pipeline. The CPU phase-policy fixture passes; it is not model evidence.
+The initial byte comparison against the retained PV binary found changes
+in two non-target routed specializations. A fresh current-source OFF control
+now differs from the candidate in just one CMake option. The exact device
+comparison finds the targeted BM256/BN64 IQ2 kernel changed and one non-target
+BM128/BN64 kernel with only two PC-relative literal relocations; its instruction
+stream is otherwise identical. The fresh pair is ready for an isolated
+original-model screen after the current Q2 `.157` window closes. The CPU
+phase-policy fixture passes; it is not model evidence.
+[Matched build pair](../config/glm53-iq2-act-fragment-build-pair-20261013.json).
 
 ## Kyojin MPW2x IQ2 prefetch-depth-2 candidate — 2026-10-12
 
