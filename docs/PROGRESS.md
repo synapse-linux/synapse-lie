@@ -10955,3 +10955,13 @@ single changed GLM boolean is `LIE_GLM53_ARGMAX_WAVE_REDUCE`. `--build-info`
 passes for both binaries. The GPU fixture and original-model requests remain
 unrun while Q2 owns the shared window; there is no runtime or rate claim.
 [Current pair and source receipt](../config/glm53-greedy-argmax-wave-r2-build-20261012.json).
+
+Q2 has now closed `halo-q2-q8-store-tile-20261012-r1`: manifest SHA256
+`c6ce48b9f5a02f33626e09da0b60dd268a1e082f5fd2a5f2042d428d9b203003`, strong
+closure SHA256 `8dad35232fc35fecb1634916508b1fe7fb6369a94d7f42477038f84a4348e074`,
+and release SHA256 `fc5336aba986dc8f48bf794881883f09b2e4809d7b236d51ead34387a91417d8`.
+Each local receipt hash matches. Fresh GLM plan r3 now names this exact
+predecessor and retains the same saved ABBA pair, IDs and geometry. Plan SHA256
+is `2bfdadc3386e4f375d36b413dd39be941cb662bdceb17753abd001d8cc50e5c4`.
+Static plan, source, binary and coordination hashes pass locally; no runtime
+sample exists yet.
