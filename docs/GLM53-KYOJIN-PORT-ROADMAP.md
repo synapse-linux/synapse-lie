@@ -26,6 +26,19 @@ should not trigger an expensive standalone campaign. Long context can change
 that order, especially for index scoring. These are engineering priorities,
 not measured speedup forecasts.
 
+### Minimum 600 tok/s prefill target
+
+At the matched 16K reference point, the unprofiled median is 428.599 tok/s
+over 16,384 physical prompt tokens. Reaching 600 tok/s on that same prompt
+means reducing prefill wall time from about 38.227 s to 27.307 s, a 10.920 s
+reduction (28.57% lower latency, or 39.99% higher throughput). The 38.146 s
+kernel sum below comes from instrumented traces, so it is a prioritization
+map, not a directly subtractable budget for that unprofiled reduction. The
+target must be verified with the same original GGUF, physical IDs, C1/AR,
+chunk2048, TG128 and cache-off contract. Kyojin's published curve is a useful
+directional reference, not a matched baseline. Candidate deltas are measured
+against one fixed parent and are never added arithmetically.
+
 | Area | PP seconds | TG seconds | Priority | Remaining work |
 | --- | ---: | ---: | --- | --- |
 | Routed IQ2 gate/up | 6.948811 | 1.361882 | P1 | Prefill: add a PF2 raw-weight register ring, then pipeline LDS activation fragments as a separate change. Reuse original IQ2 scales. Decode: adapt weight-load and activation reuse to the reached original-IQ2 vector shape, retaining its own arithmetic. |
