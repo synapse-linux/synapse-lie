@@ -10698,5 +10698,9 @@ unused by this source work. [Scope and validation](GLM53-MTP-PREDICTOR-HISTORY.m
 The initial ON/OFF Release executables built on `.155` are retained only as
 superseded evidence in the
 [build receipt](../config/glm53-mtp-predictor-history-build-20261012.json).
-Neither was used for original-model inference. Rebuild the corrected one-tail
-candidate before a matched `.157` comparison.
+Neither was used for original-model inference.
+
+The corrected first-tail ON/OFF pair has since been rebuilt on `.155` and
+saved with matching options apart from the first-tail switch. Both masked
+core CLI checks exit 0. [Current build receipt](../config/glm53-mtp-first-tail-build-20261012.json).
+No GPU performance result exists for this candidate.

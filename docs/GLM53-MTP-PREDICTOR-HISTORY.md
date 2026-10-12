@@ -40,6 +40,11 @@ The MTP comparison must use `--suite core --model-mtp PREDICTOR.gguf`;
 the direct benchmark suite reports MTP as unavailable. Both binaries expose
 the core MTP CLI in masked `--suite core --help` checks.
 
+The corrected one-tail ON/OFF Release executables are now saved with only the
+history switch differing across 59 GLM boolean CMake settings. Their hashes,
+build exits and masked core CLI checks are in the
+[current build receipt](../config/glm53-mtp-first-tail-build-20261012.json).
+
 Next device evaluation should compare rebuilt OFF and ON MTP binaries with the
 same original antirez model and physical IDs, recording draft/accept counts,
 TG, predictor work and memory separately from plain AR. A focused device
