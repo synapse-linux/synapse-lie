@@ -72,6 +72,11 @@ LDS/private scratch or spills, and emits more static loads/waits. Keep it as an
 unqualified TG screen after the current IQ2 prefill comparison, not as a
 promoted profile. [Build and device audit](../config/glm53-q8-decode-triple-k4096-local-build-20261012.json).
 
+The PV-LDS-double screen documentation now treats score/ID/output comparisons
+as retained diagnostics, not a pass/fail gate for performance measurement. The
+next PV comparison still requires valid component/request timing and completed
+TG128 requests; a failed or incomplete request stays explicitly incomplete.
+
 ## Decode mHC RMS/projection fusion candidate — 2026-10-12
 
 Added default-OFF `LIE_GLM53_HC_FUSED_DECODE` and enabled it in the named

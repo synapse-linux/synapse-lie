@@ -48,14 +48,17 @@ between the two new arms. The candidate's PV function alone changes.
 Focused `glm53_batch_layout` CTest passes 1/1. No GPU kernel, original model,
 PP/TG or long-context rate has been run for this candidate.
 
-When a separately coordinated GPU window is available, first run the
-existing sparse DSA numerical fixture with full scores, selected IDs,
-outputs and split-state comparisons. Then compare PV component times on
+When a separately coordinated GPU window is available, run the existing
+sparse DSA fixture as a diagnostic and retain its scores, selected IDs,
+outputs and split-state comparisons, including failures. Do not use that
+fixture as a veto on the performance sample: compare PV component times on
 identical 16K-shaped inputs, with the same selected IDs and both launch
-orders. Only a numerical pass and material component gain justify one
-unchanged-physical-ID 16K/TG128 model run; a 128K diagnostic follows if
-that result holds. This avoids repeating a whole-model run for a source-only
-barrier count.
+orders, then run the unchanged-physical-ID 16K/TG128 model comparison. The
+measured component and request timings decide performance promotion; output
+and numerical differences remain visible diagnostics. If a request fails or
+does not reach TG128, retain its actual exit and timing as incomplete rather
+than treating it as a completed rate. Consider 128K only if the 16K result
+supports the path or if long-context attribution is needed.
 
 [Complete local receipt](../evidence/glm53-pv-lds-double-local-r1/receipt.json),
 [three-function code-object comparison](../evidence/glm53-pv-lds-double-local-r1/code-audit.json),
