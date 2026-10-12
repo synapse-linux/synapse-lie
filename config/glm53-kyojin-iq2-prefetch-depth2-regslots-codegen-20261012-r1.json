@@ -1,0 +1,86 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-kyojin-iq2-depth2-regslot-codegen.v1",
+  "label": "glm53-kyojin-iq2-prefetch-depth2-register-slots-20261012-r1",
+  "state": "LOCAL_BUILD_AND_STATIC_CODEGEN_ONLY_NOT_GPU_QUALIFIED",
+  "source_base_commit": "1f3d3aba",
+  "source_sha256": "7b0d56e86c64b7328a1f0d0ef3fc1d93aa3a87e9242b50e39fb6b1c88662f35d",
+  "profile": "cmake/glm53/KyojinCandidate.cmake",
+  "profile_sha256": "a0c84d89f4d6735255d877110da64a9bc658c83a8b04b130c49f8f112ae3297a",
+  "compiler": "/opt/rocm/lib/llvm/bin/clang++ 22.0.0; gfx1151 Release; HIP/ROCR visibility masked",
+  "pair": {
+    "control": {
+      "build_dir": "run/glm53-iq2-depth2-regslots-control-20261012",
+      "binary_sha256": "d70a77748698152ae8c53ca27467e5b9dfb491e4d1bdfdf6009ac4149c263c31",
+      "configure_exit": 0,
+      "build_exit": 0,
+      "build_info_exit": 0,
+      "LIE_GLM53_IQ2_PREFETCH_DEPTH2": "OFF",
+      "LIE_GLM53_IQ2_SCALE_REUSE": "ON"
+    },
+    "candidate": {
+      "build_dir": "run/glm53-iq2-depth2-regslots-candidate-20261012",
+      "binary_sha256": "e5b4bef80f37c93ec7a076e31a5ae72c501f9da294428cc46bfafb8dd866b1d6",
+      "configure_exit": 0,
+      "build_exit": 0,
+      "build_info_exit": 0,
+      "LIE_GLM53_IQ2_PREFETCH_DEPTH2": "ON",
+      "LIE_GLM53_IQ2_SCALE_REUSE": "ON"
+    },
+    "effective_LIE_GLM53_option_count": 68,
+    "sole_option_delta": {
+      "LIE_GLM53_IQ2_PREFETCH_DEPTH2": ["OFF", "ON"]
+    },
+    "scale_reuse_off_compatibility": {
+      "configure_exit": 0,
+      "routed_target_build_exit": 0,
+      "LIE_GLM53_IQ2_PREFETCH_DEPTH2": "ON",
+      "LIE_GLM53_IQ2_SCALE_REUSE": "OFF"
+    }
+  },
+  "target_kernel": "RoutedF16GEMMKernel<WeightType::kIQ2_XXS, BM=256, BN=64, BK=2, kPair=true>",
+  "static_device_code_comparison": {
+    "control": {
+      "lds_bytes": 35072,
+      "private_bytes": 0,
+      "vgpr_count": 217,
+      "sgpr_count": 32,
+      "global_load_instructions": 48,
+      "s_waitcnt_instructions": 108,
+      "s_barrier_instructions": 10,
+      "wmma_instructions": 32,
+      "ds_read_write_instructions": 117,
+      "scratch_load_store_instructions": 0
+    },
+    "candidate": {
+      "lds_bytes": 35072,
+      "private_bytes": 0,
+      "vgpr_count": 217,
+      "sgpr_count": 31,
+      "global_load_instructions": 50,
+      "s_waitcnt_instructions": 106,
+      "s_barrier_instructions": 10,
+      "wmma_instructions": 32,
+      "ds_read_write_instructions": 117,
+      "scratch_load_store_instructions": 0
+    },
+    "compiler_emitted_function_body_and_AMDHSA_metadata": true,
+    "interpretation": "The new stage-split arrays remove the candidate's prior 8192-byte per-thread LDS frame without introducing private scratch. Device code preserves the WMMA/barrier counts and static VGPR count; it emits two extra global loads and two fewer s_waitcnt instructions. This is a stronger prefetch schedule candidate, not performance evidence."
+  },
+  "failed_attempts": [
+    {
+      "attempt": "first control compile after introducing slot-specific storage",
+      "exit": 2,
+      "cause": "iq2_slot became unused with the feature OFF under -Werror; marked maybe_unused"
+    },
+    {
+      "attempt": "single uint4 slot-pair representation",
+      "build_exit": 0,
+      "static_result": "private_segment_fixed_size=20 with scratch loads/stores; replaced by two explicit per-stage arrays before GPU evaluation"
+    }
+  ],
+  "model_opened": false,
+  "gpu_used": false,
+  "performance_run_performed": false,
+  "next": "Use a newly frozen plan with the final source and binary hashes after fresh Q2 and Point coordination and live five-FD admission checks."
+}

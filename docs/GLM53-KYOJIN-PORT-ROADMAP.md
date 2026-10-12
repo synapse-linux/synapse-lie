@@ -198,6 +198,19 @@ enables that planner; the benchmark accepts an explicit `--chunk 2048`
 override. Every run must pass that override and `--kv-cache-ram-mb 0`, then
 verify `prefill_chunk=2048` in the emitted identity before accepting its rate.
 
+The separate IQ2 depth-2 raw-weight ring is now refined locally against the
+same Kyojin scheduling hypothesis. Exact gfx1151 assembly for
+`RoutedF16GEMMKernel<IQ2_XXS,256,64,2,pair>` showed that a runtime-indexed
+`[slot][row]` array adds an 8 KiB LDS frame; separate per-stage register arrays
+remove it. The final local pair keeps LDS at 35,072 B, private scratch at zero,
+VGPR at 217 and WMMA/barriers unchanged (32/10); it emits two additional
+global loads and two fewer waits. Both full binaries and the depth-2 path with
+scale reuse disabled compile with GPU visibility masked. This supersedes the
+earlier r1 codegen estimate, not a measured rate. Its old frozen test plan
+references the superseded binaries and is retired; a fresh plan and Q2/Point
+coordination are required before GPU screening. See the
+[corrected codegen receipt](../config/glm53-kyojin-iq2-prefetch-depth2-regslots-codegen-20261012-r1.json).
+
 The two profiling requests exited zero. The frozen remote reviewer exited one
 on a CSV-selection bug; the corrected hash-verified offline replay passed.
 This roadmap preserves both facts and launches no GPU work. Historical

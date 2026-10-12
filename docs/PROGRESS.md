@@ -12,22 +12,22 @@ named Kyojin profile leaves it OFF. It is reachable only from `prefill.inc`,
 so the decode path is unchanged.
 
 Control and candidate Release builds compile with GPU visibility masked. Their
-CMake caches differ only in `LIE_GLM53_IQ2_PREFETCH_DEPTH2` OFF/ON. The negative
-CMake dependency check exits 1 with the expected compact-load requirement, and
-a stage-slot simulation covers scale transitions through 64 K stages. These
-checks establish build integration and ring bookkeeping, not device runtime
-or performance. The first compile-time-slot draft was rejected before GPU
-testing because it tripled static WMMA instructions (96 vs 32) and raised
-VGPRs to 173. The current single-body schedule retains 32 WMMA instructions,
-uses 156 vs 155 VGPRs with no spills, but raises LDS from 35,072 to 43,264 B
-and adds nine `s_waitcnt` instructions. A fresh `.157` ABBA screen remains
-pending. Its exact 16K C1 ABBA plan is frozen at SHA256
-`3a68cb226f66febbbee6153b5bd0e9cb440dfbe65e1b96e0d3082565b5205379`; it is
-preparation only until fresh Q2/Point coordination and the five-FD runtime
-gate are available. The coordination transport is currently unreachable, so
-no `.157` stage or run has started.
-[Build/codegen receipt](../config/glm53-kyojin-mpw2x-prefetch-build-pair-20261012-r2.json),
-[frozen test plan](../config/glm53-kyojin-iq2-prefetch-depth2-core16k-157-20261012-r1.json).
+CMake caches differ only in `LIE_GLM53_IQ2_PREFETCH_DEPTH2` OFF/ON. A first
+compile-time-slot draft was rejected before GPU testing because it tripled
+static WMMA instructions (96 vs 32) and raised VGPRs to 173. Exact
+symbol-by-symbol assembly inspection then found the single-body ring's
+runtime-indexed local arrays caused an 8 KiB LDS frame. Replacing that nested
+slot array with separate per-stage arrays removes the extra LDS and leaves zero
+private scratch: both arms use 35,072 B LDS and 217 VGPR, with 32 WMMA and 10
+barriers; candidate global loads rise 48→50 while `s_waitcnt` falls 108→106.
+The corrected candidate/control builds pass, as does the routed target with
+scale reuse disabled. This makes the prefetch schedule a stronger GPU screen
+candidate, but static counts are not performance evidence. The prior frozen r1
+plan refers to superseded binaries and must not be run. Fresh plan-specific
+Q2/Point coordination and five-FD runtime checks are pending; no `.157` stage
+or run has started.
+[Corrected codegen receipt](../config/glm53-kyojin-iq2-prefetch-depth2-regslots-codegen-20261012-r1.json),
+[prior r1 plan, superseded](../config/glm53-kyojin-iq2-prefetch-depth2-core16k-157-20261012-r1.json).
 The pinned Kyojin source also confirms two distinct transfers: a two-set A/W
 register ring and one-row-group-ahead activation-fragment loads. LIE currently
 has two LDS activation banks but the new candidate deepens only the IQ2 weight

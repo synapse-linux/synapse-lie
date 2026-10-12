@@ -17,9 +17,13 @@ Coordination requests were queued to Q2/main thread
 01a0f71e-b42a-7f80-b04b-780e3c4bd45c (queue item
 01a131e9-c1a0-76d1-8df4-1ceb55c75edc) and Strix Point thread
 01a0fb73-1367-7313-b771-6e721a4155bc (queue item
-01a131e9-c75b-7583-85a0-3641f937b9a7). Queue acceptance is not a read ACK.
-No fresh peer ACKs or five-FD admission are recorded here. No remote stage,
-lease acquisition, GPU/model access, or benchmark has started.
+01a131e9-c75b-7583-85a0-3641f937b9a7). Q2/main supplied its exact NON USE
+declaration, plan SHA-bound; the full declaration was read and its SHA256
+verified as 666e8d47eec3d6ad6b0e49e56330bdd93610f820030b79f490b048ac01dd77ed.
+GLM sent the corresponding READ ACK. Point's exact declaration is still
+pending. Queue acceptance alone is not a read ACK. No five-FD admission has
+occurred. No remote stage, lease acquisition, GPU/model access, or benchmark
+has started.
 
 The GLM plan requires five original FDs before stage, fresh live ownership,
 KFD, model-identity and port checks, two GPU-masked preflights, collection and
