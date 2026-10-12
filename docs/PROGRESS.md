@@ -11393,3 +11393,7 @@ TG128 and cache off. The plan was queued to Q2/root for its requested
 plan-bound NON USE; no r2 stage or workload has started.
 [Build pair](../config/glm53-hc-decode-wide-warp-local-build-20261012-r1.json),
 [r2 plan](../config/glm53-hc-decode-wide-warp-core2k-157-20261012-r2-plan.json).
+Static gfx1151 metadata shows 10 VGPR/thread for the candidate versus 14 for
+the control, no spills in either, and a 16-byte shared partial array plus a
+CTA barrier in the candidate. This supports the occupancy hypothesis only;
+it does not show a speedup. [Static metadata](../config/glm53-hc-decode-wide-warp-static-metadata-20261012-r1.json).
