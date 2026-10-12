@@ -10974,3 +10974,13 @@ The corrected r4 changes only the frozen run/reviewer paths and their hashes;
 all model inputs, binaries, Q2 predecessor and ABBA geometry remain pinned.
 Plan SHA256 is `315fa20d00c608b194f846c399a8ec8ece9f54a0ea1d9f8f0fa5025b95472a4a`.
 The runner now points to the exact reviewer whose hash is pinned by the plan.
+
+The first r4 launch exposed that the copied runner still had the r2 reviewer
+constant, again before SSH; it exited 1 with no remote FD or stage. The failure
+is retained at
+`evidence/glm53-greedy-argmax-wave-core2k-157-20261012-r4/local-failure.json`.
+R5 sets the reviewer path explicitly and adds local assertions for the frozen
+plan, run ID and reviewer path. A dry validation now checks those three
+constants, all source/input/binary/predecessor hashes, and the coordination
+plan SHA before any SSH call. It passes. R5 plan SHA256 is
+`3f2032ac6a9ebb9abddaa99093b832fdc7298bd911ee97201447a8ae321d47d1`.
