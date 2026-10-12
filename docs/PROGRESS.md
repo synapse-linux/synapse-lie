@@ -10984,3 +10984,13 @@ plan, run ID and reviewer path. A dry validation now checks those three
 constants, all source/input/binary/predecessor hashes, and the coordination
 plan SHA before any SSH call. It passes. R5 plan SHA256 is
 `3f2032ac6a9ebb9abddaa99093b832fdc7298bd911ee97201447a8ae321d47d1`.
+
+R5 then exited 1 before SSH because the authorization basis did not exactly
+match the frozen runner validator. This local failure is retained at
+`evidence/glm53-greedy-argmax-wave-core2k-157-20261012-r5/local-failure.json`;
+no remote lock or stage was attempted. R6 copies the validator's exact basis
+string and runs that same `validate_coordination` function during a local
+dry-check, in addition to checking plan/run/reviewer constants and every
+source, input, binary and predecessor hash. The complete pre-SSH dry-check
+passes. R6 plan SHA256 is
+`c2ba7b1fe910c6850b7a0a6e345ee32327a8862d724f3b8bd4c48c2c17d33952`.
