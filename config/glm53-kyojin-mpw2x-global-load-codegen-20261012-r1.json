@@ -1,0 +1,70 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-kyojin-codegen-audit.v1",
+  "reference": {
+    "project": "Kyojin",
+    "source_pin": "9b43d671640f227277dad68002679f9857aba336",
+    "file": ".deps/kyojin-review-9b43d671640f/exllamav3/exllamav3_ext/quant/exl3_moe_prefill.cu",
+    "sha256": "09a88fb976c6ee0005878ac056addcea7da6aeab71027798ebf80d0811c24309",
+    "mechanism": "mpw2x explicit address-space-1 reads plus PF-controlled ring and one-row-group-ahead A fragment loads"
+  },
+  "lie_source": {
+    "source_commit": "966b12f3b454d447958820573b7c8acc6dd7f265",
+    "file": "src/models/glm53/qwen_routed_body.hip.inc",
+    "sha256": "d0a8786abdad3d70a33392c99de1b44d5e0b35f58f878a3ec64cdba021543053",
+    "compiler": "/opt/rocm/lib/llvm/bin/clang++ (AMD LLVM 22.0.0git)",
+    "assembly_command": [
+      "/opt/rocm/lib/llvm/bin/clang++",
+      "-O3", "-DNDEBUG", "-std=gnu++17", "--offload-arch=gfx1151", "--cuda-device-only",
+      "-Wall", "-Wextra", "-Wpedantic", "-Wno-unused-function",
+      "-DLIE_GLM53_BATCH_FLAT_HC2_ALIAS=1", "-DLIE_GLM53_BATCH_STAGE_REUSE=0",
+      "-DLIE_GLM53_DSA_DECODE_PAIR_HEADS=1", "-DLIE_GLM53_DSA_DECODE_SPLIT=1",
+      "-DLIE_GLM53_DSA_VERIFY_SPLIT=1", "-DLIE_GLM53_HC_APPLY_FUSED_PREFILL=1",
+      "-DLIE_GLM53_HC_FUSED_DECODE=1", "-DLIE_GLM53_HC_FUSED_PREFILL=1",
+      "-DLIE_GLM53_HC_SPLIT_COLLAPSE_DECODE=1", "-DLIE_GLM53_INDEX_SCORE_TILE512=1",
+      "-DLIE_GLM53_IQ2_COMPACT_PREFETCH=1", "-DLIE_GLM53_IQ2_PAIR80=0",
+      "-DLIE_GLM53_IQ2_PAIR_ADAPTIVE=0", "-DLIE_GLM53_IQ2_PAIR_BM256=1",
+      "-DLIE_GLM53_IQ2_SCALE_REUSE=0", "-DLIE_GLM53_Q2_DOWN_BM256=0",
+      "-DLIE_GLM53_Q2_DOWN_PACKED_PIPELINE=1", "-DLIE_GLM53_Q2_HALF_OUTPUT=0",
+      "-DLIE_GLM53_Q8_DENSE_I8_BK4=1", "-DLIE_GLM53_Q8_WIDE_F16=0",
+      "-DLIE_GLM53_ROUTED_FAST_SWIGLU=0", "-DLIE_GLM53_ROUTED_SKIP_PADDED_ACT=1",
+      "-DLIE_GLM53_ROUTED_SMALL_PREP=0",
+      "-Iinclude", "-isystem", ".deps/glm53-qwen-routed-kernels-v1",
+      "-isystem", ".deps/glm53-qwen-quant-kernels-v2", "-S", "-x", "hip",
+      "src/models/glm53/qwen_routed.hip.cpp", "-o", "/tmp/glm53-qwen-routed-device.s"
+    ],
+    "build_profile": "cmake/glm53/KyojinCandidate.cmake",
+    "compile_options": {
+      "target": "gfx1151",
+      "optimization": "Release -O3",
+      "LIE_GLM53_IQ2_COMPACT_PREFETCH": "ON",
+      "LIE_GLM53_IQ2_PAIR_BM256": "ON",
+      "LIE_GLM53_IQ2_SCALE_REUSE": "OFF"
+    },
+    "audited_instantiation": "RoutedF16GEMMKernel<WeightType::kIQ2_XXS,256,64,2,true>",
+    "device_assembly_sha256": "04f2063d5ea69e81efce408b4cf20c981c16bc0a589760c7aba5f25e3ddf633e",
+    "device_assembly_bytes": 915759,
+    "static_instruction_counts_in_instantiation": {
+      "global_load_b32": 18,
+      "global_load_b64": 20,
+      "global_load_d16_b16": 2,
+      "global_load_d16_hi_b16": 2,
+      "global_load_b128": 6,
+      "flat_load": 0,
+      "buffer_load": 0
+    },
+    "source_schedule": "One K stage of IQ2 weight and activation data is fetched ahead while the current K stage computes; activations use two LDS banks. IQ2 compact prefetch retains the original 8-byte encoded group until its consumer commits the weight stage."
+  },
+  "interpretation": {
+    "supported": "Kyojin's explicit address-space-1 pointer spelling is not an evident missing optimization for this LIE instantiation: the emitted LIE weight/data reads already use global_load instructions, not flat_load or buffer_load.",
+    "still_open": "Kyojin's configurable multi-stage PF ring and A-fragment pipelining are distinct schedule hypotheses. LIE currently overlaps one K stage; any deeper ring must be isolated from the existing one-stage path and reviewed for register pressure/spills.",
+    "not_claimed": [
+      "No kernel speedup or bottleneck percentage is inferred from assembly instruction counts.",
+      "Static loads include weight, activation and other input traffic; counts are not dynamic transaction counts.",
+      "No GPU or model run was performed."
+    ]
+  },
+  "performance_run_performed": false,
+  "gpu_used": false,
+  "model_opened": false
+}

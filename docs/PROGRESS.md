@@ -1,5 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## Kyojin MPW2x routed-IQ2 load-path audit — 2026-10-12
+
+Compiled the actual LIE `RoutedF16GEMMKernel<IQ2_XXS,256,64,2,pair>` for
+gfx1151 and inspected its device assembly. The current kernel already emits
+global-load instructions (static count: 18 b32, 20 b64, 2 d16, 2 d16-hi and
+6 b128) and no flat/buffer loads. It overlaps one K stage and uses two LDS
+activation banks. Kyojin's explicit global-address-space cast is therefore
+not a missing optimization here; its deeper PF ring and A-fragment pipeline
+remain distinct experiments. This is compiler evidence only, with no GPU or
+model run. [Receipt](../config/glm53-kyojin-mpw2x-global-load-codegen-20261012-r1.json).
+
 ## Full GLM prefill/decode cost roadmap — 2026-10-12
 
 The [current roadmap](GLM53-KYOJIN-PORT-ROADMAP.md#complete-current-cost-roadmap--2026-10-12) assigns all 58 prefill and 31 decode kernel entries from the frozen 4d3f8943 profile to 25 intervention areas, and its timing crosswalk includes the older .155 trace, composed whole-model comparisons, phase-scoped candidate screens and Kyojin's reported curve. Current aggregate costs are 38.146024 s prefill and 9.898802 s decode, with no omitted or double-counted kernel; profiler gaps remain separate. Three local composed-profile HIP binaries now compile with GPU visibility masked: control, IQ2-scale-reuse ON and PV-LDS-double ON. No model was opened and no performance run has occurred. All benchmark invocations must explicitly override the Kyojin candidate's 4096 default with `--chunk 2048`, set KV cache to 0, and verify the emitted identity. The exact invocation and single-toggle identities are recorded in the [build receipt](../config/glm53-kyojin-roadmap-build-pair-20261012.json). [Structured all-cost mapping](../config/glm53-all-cost-roadmap-20261012.json), [all kernel rows](figures/glm53-all-kernel-roadmap-20261012.csv).

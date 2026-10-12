@@ -87,6 +87,21 @@ stable. Each screen compares the same fixed parent, separates PP from TG, and
 reports full request time alongside kernel time. The complete trace rows and
 group assignments remain available in the [89-row CSV](figures/glm53-all-kernel-roadmap-20261012.csv).
 
+### Kyojin MPW2x load-path audit — 2026-10-12
+
+The current IQ2 routed BM256/BN64 instantiation already emits AMD
+`global_load_*` instructions for its weight and activation reads; the audited
+device assembly contains no `flat_load` or `buffer_load`. LIE's kernel also
+already fetches one K stage ahead while the current stage computes, with two
+LDS activation banks. Therefore Kyojin MPW2x's explicit address-space-1 pointer
+spelling is not itself a missing LIE optimization to copy. This is a static
+code-generation finding, not a rate result. The transferable open work is the
+deeper configurable PF ring and row-group A-fragment schedule. Test that only
+after the already-built scale-reuse and PV-double screens, as a new
+original-IQ2 candidate with register/spill inspection; do not replace the
+current path based on Kyojin's EXL3 instruction or rate data.
+[Audit receipt](../config/glm53-kyojin-mpw2x-global-load-codegen-20261012-r1.json).
+
 The remaining profiler-span gaps are 0.205731 s
 for prefill and 0.855444 s for decode. They
 include runtime/submission/waits and profiler effects; they are not a measure
