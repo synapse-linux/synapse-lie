@@ -11521,3 +11521,29 @@ the rebuild receipt. Masked `--build-info` reports `mode=ar` and
 [Rebuild receipt](../config/glm53-oct11-profile-rebuild-20261012.json),
 [run plan and results](../config/glm53-oct11-profile-core16k-157-20261012-r4-results.json),
 [retained output and closure evidence](../evidence/glm53-oct11-profile-core16k-157-20261012-r4/).
+
+### GLM 16K ROCm per-kernel profiling of the 428.6 tok/s binary
+
+Two sequential rocprofv3 traces on the saved antirez GLM Q2 binary, physical
+16,384-token prompt, context16512, eight 2048-token chunks, TG128, C1,
+cache-off and no MTP. Both profiled jobs and both masked preflights exited 0.
+The profiled phase timers were 38.337/38.373 s prefill and 10.753/10.755 s
+decode. Mean kernel sums were 38.146 s prefill and 9.899 s decode. The largest
+prefill families were routed IQ2 paired F16 (6.949 s), DSA sparse WMMA PV
+(4.463 s), Qwen dense Q8/I8 (4.442 s), routed Q2 scaled F16 (4.143 s), and
+KDA chunk work (3.929 s). Decode Q8 pipeline kernels accounted for 2.470 s.
+The latest unprofiled same-binary reference remains 428.599 tok/s PP median /
+428.757 elapsed aggregate and 12.195 tok/s TG median. Profiled rates are
+instrumented diagnostics, not replacements for those rates.
+
+The frozen remote reviewer exited 1 due to a CSV-selector bug on the ROCm
+statistics file; the saved trace and job artifacts passed corrected offline
+replay. The failure is preserved. All 58 remote collection hashes verify; the
+external post-release audit reacquired/released the five original locks, found
+two empty owned-group scans and empty KFD, and verified unchanged model stats
+and free ports. There is no future grant. [Structured result](../config/glm53-prefill-kernel-costs-core16k-157-20261012-r2-results.json),
+[full report](../evidence/glm53-prefill-kernel-costs-core16k-157-20261012-r2/kernel-costs-summary.md),
+[chart](../evidence/glm53-prefill-kernel-costs-core16k-157-20261012-r2/kernel-costs.svg),
+[per-kernel CSV](../evidence/glm53-prefill-kernel-costs-core16k-157-20261012-r2/kernel-costs.csv).
+Final notices to Q2/main, Qwen3.6 and Strix Point were queued successfully;
+Q2/main subsequently read the closure and confirmed it has no new .157 work.

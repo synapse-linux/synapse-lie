@@ -1,0 +1,1209 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "binary_sha256": "4d3f894350d19593bd2186a89f7e15ba2d7249e4973f1200b276182f3774e45c",
+  "closure": {
+    "external_verifier_passed": true,
+    "external_verifier_sha256": "df99997a7b541cada0770bad915c257f843b8c04568e713e3ea86910489f272d",
+    "future_grant": false,
+    "kfd": [],
+    "max_cpu_c": 42.375,
+    "model_unchanged": true,
+    "original_locks_reacquired_and_released": 5,
+    "owned_group_scans": [
+      0,
+      0
+    ],
+    "ports_8000_19880": [],
+    "release_sha256": "6ab9aa8942ffce5298c4e62f356bf1024dcffe8a731b12ac37bbf332238c502f",
+    "strong_sha256": "1fb62d0ca57ef71a96d4e34eacdcb8707713f79deadc6b3a281f0408ee833fba"
+  },
+  "collection": {
+    "collection_sha256": "201140b51029edfc3e3f4cfaeed2a71d79d1269b7a3120f96898f03a3d9e3802",
+    "remote_inventory_entries_hash_verified": 58,
+    "selected_local_artifacts_hash_verified": 24
+  },
+  "evidence_paths": {
+    "csv": "evidence/glm53-prefill-kernel-costs-core16k-157-20261012-r2/kernel-costs.csv",
+    "offline_review": "evidence/glm53-prefill-kernel-costs-core16k-157-20261012-r2/offline-review.json",
+    "remote_receipts": "evidence/glm53-prefill-kernel-costs-core16k-157-20261012-r2/collected/remote-receipts/",
+    "summary": "evidence/glm53-prefill-kernel-costs-core16k-157-20261012-r2/kernel-costs-summary.md",
+    "svg": "evidence/glm53-prefill-kernel-costs-core16k-157-20261012-r2/kernel-costs.svg"
+  },
+  "final_notice_results": [
+    {
+      "exit_code": 0,
+      "owner": "Q2/main",
+      "stdout": "Queued message 01a1319e-1deb-7253-98c3-4b7268b359af for thread 01a0f71e-b42a-7f80-b04b-780e3c4bd45c.\n",
+      "thread": "01a0f71e-b42a-7f80-b04b-780e3c4bd45c"
+    },
+    {
+      "exit_code": 0,
+      "owner": "Qwen3.6",
+      "stdout": "Queued message 01a1319e-1e0c-7b21-b838-d0c4ddf9c3fa for thread 01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3.\n",
+      "thread": "01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3"
+    },
+    {
+      "exit_code": 0,
+      "owner": "Strix Point",
+      "stdout": "Queued message 01a1319e-1e2c-7bd0-a228-e4b0b74a3375 for thread 01a0fb73-1367-7313-b771-6e721a4155bc.\n",
+      "thread": "01a0fb73-1367-7313-b771-6e721a4155bc"
+    }
+  ],
+  "future_grant": false,
+  "geometry": {
+    "MTP": "off",
+    "cache": "off",
+    "chunk_tokens": 2048,
+    "context": 16512,
+    "decode_tokens": 128,
+    "mode": "AR",
+    "physical_prompt_tokens": 16384,
+    "prefill_chunks": 8,
+    "users": 1,
+    "warmups": 0
+  },
+  "interpretation_limits": [
+    "rocprof instrumentation changes runtime; profiled rates do not replace the unprofiled benchmark",
+    "kernel-duration sums and busy-union spans are diagnostic, not independent speedup attribution",
+    "phase boundary gap is not exclusively CPU or reactive scheduler cost",
+    "matching output IDs across two samples are diagnostic only, not a quality gate"
+  ],
+  "kernel_phase_attribution": {
+    "decode": {
+      "boundary_gap_mean_ns": 855443949,
+      "busy_union_mean_ns": 9898802088,
+      "families": [
+        {
+          "calls_per_trace": 33024,
+          "mean_duration_ns": 3188304116,
+          "mean_share_of_phase_kernel_sum_percent": 32.209,
+          "name": "Other"
+        },
+        {
+          "calls_per_trace": 10752,
+          "mean_duration_ns": 1361881731,
+          "mean_share_of_phase_kernel_sum_percent": 13.758,
+          "name": "Routed IQ2 vectors"
+        },
+        {
+          "calls_per_trace": 1408,
+          "mean_duration_ns": 967854220,
+          "mean_share_of_phase_kernel_sum_percent": 9.777,
+          "name": "DSA attention"
+        },
+        {
+          "calls_per_trace": 8704,
+          "mean_duration_ns": 786170400,
+          "mean_share_of_phase_kernel_sum_percent": 7.942,
+          "name": "GLM Q4_K vectors"
+        },
+        {
+          "calls_per_trace": 10752,
+          "mean_duration_ns": 623730965,
+          "mean_share_of_phase_kernel_sum_percent": 6.301,
+          "name": "Expert routing"
+        },
+        {
+          "calls_per_trace": 11008,
+          "mean_duration_ns": 605082294,
+          "mean_share_of_phase_kernel_sum_percent": 6.113,
+          "name": "Original BF16/F32 vectors"
+        },
+        {
+          "calls_per_trace": 29184,
+          "mean_duration_ns": 604533542,
+          "mean_share_of_phase_kernel_sum_percent": 6.107,
+          "name": "Qwen Q8 vectors"
+        },
+        {
+          "calls_per_trace": 5376,
+          "mean_duration_ns": 547853564,
+          "mean_share_of_phase_kernel_sum_percent": 5.535,
+          "name": "Routed Q2 vectors"
+        },
+        {
+          "calls_per_trace": 11520,
+          "mean_duration_ns": 436133883,
+          "mean_share_of_phase_kernel_sum_percent": 4.406,
+          "name": "Flash BF16 mHC decode"
+        },
+        {
+          "calls_per_trace": 60800,
+          "mean_duration_ns": 384639983,
+          "mean_share_of_phase_kernel_sum_percent": 3.886,
+          "name": "mHC and normalization"
+        },
+        {
+          "calls_per_trace": 4352,
+          "mean_duration_ns": 130310542,
+          "mean_share_of_phase_kernel_sum_percent": 1.316,
+          "name": "Flash KDA"
+        },
+        {
+          "calls_per_trace": 65664,
+          "mean_duration_ns": 77911210,
+          "mean_share_of_phase_kernel_sum_percent": 0.787,
+          "name": "Activation packing"
+        },
+        {
+          "calls_per_trace": 1408,
+          "mean_duration_ns": 64058947,
+          "mean_share_of_phase_kernel_sum_percent": 0.647,
+          "name": "DSA prefill scores"
+        },
+        {
+          "calls_per_trace": 52479,
+          "mean_duration_ns": 57902254,
+          "mean_share_of_phase_kernel_sum_percent": 0.585,
+          "name": "Runtime fill/copy kernels"
+        },
+        {
+          "calls_per_trace": 1408,
+          "mean_duration_ns": 45116890,
+          "mean_share_of_phase_kernel_sum_percent": 0.456,
+          "name": "DSA parallel selection"
+        },
+        {
+          "calls_per_trace": 16512,
+          "mean_duration_ns": 17317547,
+          "mean_share_of_phase_kernel_sum_percent": 0.175,
+          "name": "Activation and expert combination"
+        }
+      ],
+      "kernel_sum_mean_ns": 9898802088,
+      "kernel_sum_ns_by_trace": {
+        "profile-a": 9896986716,
+        "profile-b": 9900617459
+      },
+      "phase_span_mean_ns": 10754246036
+    },
+    "prefill": {
+      "boundary_gap_mean_ns": 205731119,
+      "busy_union_mean_ns": 38146021532,
+      "families": [
+        {
+          "calls_per_trace": 336,
+          "mean_duration_ns": 6948810802,
+          "mean_share_of_phase_kernel_sum_percent": 18.216,
+          "name": "Routed IQ2 paired F16"
+        },
+        {
+          "calls_per_trace": 2464,
+          "mean_duration_ns": 4462760965,
+          "mean_share_of_phase_kernel_sum_percent": 11.699,
+          "name": "DSA sparse WMMA PV"
+        },
+        {
+          "calls_per_trace": 2368,
+          "mean_duration_ns": 4441771527,
+          "mean_share_of_phase_kernel_sum_percent": 11.644,
+          "name": "Qwen dense Q8 I8"
+        },
+        {
+          "calls_per_trace": 336,
+          "mean_duration_ns": 4143148460,
+          "mean_share_of_phase_kernel_sum_percent": 10.861,
+          "name": "Routed Q2 scaled F16"
+        },
+        {
+          "calls_per_trace": 2176,
+          "mean_duration_ns": 3928675189,
+          "mean_share_of_phase_kernel_sum_percent": 10.299,
+          "name": "Flash Kyojin chunk KDA"
+        },
+        {
+          "calls_per_trace": 1280,
+          "mean_duration_ns": 2937733948,
+          "mean_share_of_phase_kernel_sum_percent": 7.701,
+          "name": "mHC and normalization"
+        },
+        {
+          "calls_per_trace": 544,
+          "mean_duration_ns": 2791490664,
+          "mean_share_of_phase_kernel_sum_percent": 7.318,
+          "name": "GLM Q4_K MMQ"
+        },
+        {
+          "calls_per_trace": 2464,
+          "mean_duration_ns": 2184211875,
+          "mean_share_of_phase_kernel_sum_percent": 5.726,
+          "name": "DSA sparse WMMA QK"
+        },
+        {
+          "calls_per_trace": 4082,
+          "mean_duration_ns": 1490463651,
+          "mean_share_of_phase_kernel_sum_percent": 3.907,
+          "name": "Activation packing"
+        },
+        {
+          "calls_per_trace": 2352,
+          "mean_duration_ns": 1082162784,
+          "mean_share_of_phase_kernel_sum_percent": 2.837,
+          "name": "Expert routing"
+        },
+        {
+          "calls_per_trace": 968,
+          "mean_duration_ns": 921070622,
+          "mean_share_of_phase_kernel_sum_percent": 2.415,
+          "name": "Qwen dense Q8 F16"
+        },
+        {
+          "calls_per_trace": 696,
+          "mean_duration_ns": 633761782,
+          "mean_share_of_phase_kernel_sum_percent": 1.661,
+          "name": "Activation and expert combination"
+        },
+        {
+          "calls_per_trace": 336,
+          "mean_duration_ns": 625842389,
+          "mean_share_of_phase_kernel_sum_percent": 1.641,
+          "name": "Compensated F32 router matrix"
+        },
+        {
+          "calls_per_trace": 154,
+          "mean_duration_ns": 426679120,
+          "mean_share_of_phase_kernel_sum_percent": 1.119,
+          "name": "Qwen Q8 MMQ"
+        },
+        {
+          "calls_per_trace": 330,
+          "mean_duration_ns": 343961604,
+          "mean_share_of_phase_kernel_sum_percent": 0.902,
+          "name": "Compensated BF16 matrix"
+        },
+        {
+          "calls_per_trace": 349,
+          "mean_duration_ns": 270879893,
+          "mean_share_of_phase_kernel_sum_percent": 0.71,
+          "name": "Other"
+        },
+        {
+          "calls_per_trace": 11,
+          "mean_duration_ns": 137202318,
+          "mean_share_of_phase_kernel_sum_percent": 0.36,
+          "name": "DSA dense WMMA attention"
+        },
+        {
+          "calls_per_trace": 2464,
+          "mean_duration_ns": 132155752,
+          "mean_share_of_phase_kernel_sum_percent": 0.346,
+          "name": "DSA sparse query packing"
+        },
+        {
+          "calls_per_trace": 22,
+          "mean_duration_ns": 119664156,
+          "mean_share_of_phase_kernel_sum_percent": 0.314,
+          "name": "Flash dense KV expansion"
+        },
+        {
+          "calls_per_trace": 77,
+          "mean_duration_ns": 45673673,
+          "mean_share_of_phase_kernel_sum_percent": 0.12,
+          "name": "DSA parallel selection"
+        },
+        {
+          "calls_per_trace": 77,
+          "mean_duration_ns": 25906296,
+          "mean_share_of_phase_kernel_sum_percent": 0.068,
+          "name": "DSA index F32 query packing"
+        },
+        {
+          "calls_per_trace": 8,
+          "mean_duration_ns": 24044091,
+          "mean_share_of_phase_kernel_sum_percent": 0.063,
+          "name": "Qwen Q8 vectors"
+        },
+        {
+          "calls_per_trace": 22,
+          "mean_duration_ns": 20878518,
+          "mean_share_of_phase_kernel_sum_percent": 0.055,
+          "name": "MHA cache packing"
+        },
+        {
+          "calls_per_trace": 22,
+          "mean_duration_ns": 5025428,
+          "mean_share_of_phase_kernel_sum_percent": 0.013,
+          "name": "MHA weight expansion"
+        },
+        {
+          "calls_per_trace": 1465,
+          "mean_duration_ns": 2048308,
+          "mean_share_of_phase_kernel_sum_percent": 0.005,
+          "name": "Runtime fill/copy kernels"
+        }
+      ],
+      "kernel_sum_mean_ns": 38146023814,
+      "kernel_sum_ns_by_trace": {
+        "profile-a": 38128296609,
+        "profile-b": 38163751020
+      },
+      "phase_span_mean_ns": 38351752651
+    }
+  },
+  "latest_unprofiled_reference_r4": {
+    "binary_sha256": "4d3f894350d19593bd2186a89f7e15ba2d7249e4973f1200b276182f3774e45c",
+    "decode_median_tps": 12.19461714924336,
+    "prefill_elapsed_aggregate_tps": 428.7567105932441,
+    "prefill_median_tps": 428.5993800809245,
+    "reference_is_unprofiled": true
+  },
+  "offline_replay_output_ids_equal": true,
+  "offline_replay_review_passed": true,
+  "per_kernel_costs": [
+    {
+      "calls_per_trace": "336",
+      "mean_ms": 6948.811,
+      "name": "void glm53_qwen_routed::RoutedF16GEMMKernel<(glm53_qwen_routed::WeightType)16, 256, 64, 2, true, false, false, false>(void const*, std::conditional<(((glm53_qwen_routed::WeightType)16)==((glm53_qwen_routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+      "phase": "prefill",
+      "profile_a_ms": 6931.405,
+      "profile_b_ms": 6966.217,
+      "share_percent": 18.216
+    },
+    {
+      "calls_per_trace": "2464",
+      "mean_ms": 4462.761,
+      "name": "glm53_qwen_latent::latent_pv(__half const*, int const*, float const*, float const*, float*, unsigned int, unsigned int)",
+      "phase": "prefill",
+      "profile_a_ms": 4461.631,
+      "profile_b_ms": 4463.891,
+      "share_percent": 11.699
+    },
+    {
+      "calls_per_trace": "336",
+      "mean_ms": 4143.148,
+      "name": "void glm53_qwen_routed::RoutedF16GEMMKernel<(glm53_qwen_routed::WeightType)10, 128, 48, 2, false, false, true, false>(void const*, std::conditional<(((glm53_qwen_routed::WeightType)10)==((glm53_qwen_routed::WeightType)10))&&(!(true)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+      "phase": "prefill",
+      "profile_a_ms": 4137.314,
+      "profile_b_ms": 4148.983,
+      "share_percent": 10.861
+    },
+    {
+      "calls_per_trace": "544",
+      "mean_ms": 2791.491,
+      "name": "void glm53_qwen_mmq::mul_mat_q<(glm53_qwen_mmq::ggml_type)12, 80, false, false, false>(char const*, int const*, int const*, int const*, float*, float*, HIP_vector_type<unsigned int, 3u>, int, int, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>, char const*, long, float const*, float const*, float*, __half*, float)",
+      "phase": "prefill",
+      "profile_a_ms": 2788.886,
+      "profile_b_ms": 2794.096,
+      "share_percent": 7.318
+    },
+    {
+      "calls_per_trace": "544",
+      "mean_ms": 2296.529,
+      "name": "void glm53_qwen_dense::W8A8BlockedWmmaGEMMKernel<128, 128, 4, 4, 2, false>(void const*, void const*, std::conditional<false, __half, float>::type*, unsigned long, unsigned long, unsigned long)",
+      "phase": "prefill",
+      "profile_a_ms": 2293.081,
+      "profile_b_ms": 2299.977,
+      "share_percent": 6.02
+    },
+    {
+      "calls_per_trace": "2464",
+      "mean_ms": 2184.212,
+      "name": "glm53_qwen_latent::latent_qk_stats(__half const*, __half const*, int const*, float*, float*, unsigned int, unsigned int)",
+      "phase": "prefill",
+      "profile_a_ms": 2182.411,
+      "profile_b_ms": 2186.012,
+      "share_percent": 5.726
+    },
+    {
+      "calls_per_trace": "920",
+      "mean_ms": 2039.054,
+      "name": "void glm53_qwen_dense::W8A8BlockedWmmaGEMMKernel<128, 128, 2, 4, 2, false>(void const*, void const*, std::conditional<false, __half, float>::type*, unsigned long, unsigned long, unsigned long)",
+      "phase": "prefill",
+      "profile_a_ms": 2035.599,
+      "profile_b_ms": 2042.509,
+      "share_percent": 5.345
+    },
+    {
+      "calls_per_trace": "360",
+      "mean_ms": 1498.849,
+      "name": "hc_apply_fused_onepass(float*, float*, float const*, float const*, unsigned char const*, float const*, float const*, float const*)",
+      "phase": "prefill",
+      "profile_a_ms": 1497.115,
+      "profile_b_ms": 1500.583,
+      "share_percent": 3.929
+    },
+    {
+      "calls_per_trace": "272",
+      "mean_ms": 1196.541,
+      "name": "glm53_kda_chunk::finish(float*, unsigned short const*, float const*, float const*, unsigned int)",
+      "phase": "prefill",
+      "profile_a_ms": 1218.505,
+      "profile_b_ms": 1174.578,
+      "share_percent": 3.137
+    },
+    {
+      "calls_per_trace": "336",
+      "mean_ms": 1054.364,
+      "name": "route_top8(int*, float*, float const*, float const*)",
+      "phase": "prefill",
+      "profile_a_ms": 1058.998,
+      "profile_b_ms": 1049.73,
+      "share_percent": 2.764
+    },
+    {
+      "calls_per_trace": "272",
+      "mean_ms": 1023.016,
+      "name": "glm53_kda_chunk::kda_intra_off_inverse_kernel(unsigned short const*, unsigned short const*, float const*, unsigned short const*, unsigned short*, float*, unsigned short*, float, int, int, int)",
+      "phase": "prefill",
+      "profile_a_ms": 1022.641,
+      "profile_b_ms": 1023.391,
+      "share_percent": 2.682
+    },
+    {
+      "calls_per_trace": "360",
+      "mean_ms": 955.401,
+      "name": "hc_fused_onepass(float*, float*, float const*, unsigned char const*, float const*, float const*, float const*)",
+      "phase": "prefill",
+      "profile_a_ms": 956.008,
+      "profile_b_ms": 954.794,
+      "share_percent": 2.505
+    },
+    {
+      "calls_per_trace": "968",
+      "mean_ms": 921.071,
+      "name": "void glm53_qwen_dense::DenseF16GEMMKernel<256, 128, 1, 4, 2, 1>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long)",
+      "phase": "prefill",
+      "profile_a_ms": 918.106,
+      "profile_b_ms": 924.036,
+      "share_percent": 2.415
+    },
+    {
+      "calls_per_trace": "272",
+      "mean_ms": 734.62,
+      "name": "glm53_kda_chunk::kda_fused_h_o(unsigned short const*, unsigned short const*, unsigned short const*, float const*, unsigned short const*, unsigned short const*, unsigned short const*, unsigned short*, float const*, float*, float, int, int, int, float*, int, float*, int)",
+      "phase": "prefill",
+      "profile_a_ms": 733.585,
+      "profile_b_ms": 735.655,
+      "share_percent": 1.926
+    },
+    {
+      "calls_per_trace": "272",
+      "mean_ms": 725.077,
+      "name": "glm53_kda_chunk::prepare(unsigned short*, unsigned short*, unsigned short*, float*, unsigned short*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, unsigned int)",
+      "phase": "prefill",
+      "profile_a_ms": 725.76,
+      "profile_b_ms": 724.394,
+      "share_percent": 1.901
+    },
+    {
+      "calls_per_trace": "336",
+      "mean_ms": 625.842,
+      "name": "void glm53_router_matrix::project<32, 64, 1, 4>(float*, float const*, float const*, unsigned int, unsigned int, unsigned int)",
+      "phase": "prefill",
+      "profile_a_ms": 625.115,
+      "profile_b_ms": 626.569,
+      "share_percent": 1.641
+    },
+    {
+      "calls_per_trace": "2008",
+      "mean_ms": 551.397,
+      "name": "glm53_qwen_dense::QuantizeQ8TiledVec4Kernel(float const*, void*, unsigned long, unsigned long)",
+      "phase": "prefill",
+      "profile_a_ms": 551.839,
+      "profile_b_ms": 550.954,
+      "share_percent": 1.445
+    },
+    {
+      "calls_per_trace": "336",
+      "mean_ms": 519.234,
+      "name": "experts_combine(float*, float const*, float const*, float const*)",
+      "phase": "prefill",
+      "profile_a_ms": 519.138,
+      "profile_b_ms": 519.331,
+      "share_percent": 1.361
+    },
+    {
+      "calls_per_trace": "360",
+      "mean_ms": 469.505,
+      "name": "hc_expand_vec4(float*, float const*, float const*, float const*)",
+      "phase": "prefill",
+      "profile_a_ms": 469.423,
+      "profile_b_ms": 469.587,
+      "share_percent": 1.231
+    },
+    {
+      "calls_per_trace": "154",
+      "mean_ms": 439.411,
+      "name": "void glm53_qwen_mmq::quantize_mmq_q8_1<(glm53_qwen_mmq::mmq_q8_1_ds_layout)0>(float const*, int const*, void*, long, long, long, long, long, int, int)",
+      "phase": "prefill",
+      "profile_a_ms": 438.431,
+      "profile_b_ms": 440.392,
+      "share_percent": 1.152
+    },
+    {
+      "calls_per_trace": "154",
+      "mean_ms": 426.679,
+      "name": "void glm53_qwen_mmq::mul_mat_q<(glm53_qwen_mmq::ggml_type)8, 80, false, true, false>(char const*, int const*, int const*, int const*, float*, float*, HIP_vector_type<unsigned int, 3u>, int, int, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>, char const*, long, float const*, float const*, float*, __half*, float)",
+      "phase": "prefill",
+      "profile_a_ms": 427.474,
+      "profile_b_ms": 425.884,
+      "share_percent": 1.119
+    },
+    {
+      "calls_per_trace": "336",
+      "mean_ms": 322.129,
+      "name": "glm53_qwen_routed::PackQ2ScaledRowsKernel(float const*, __half*, float*, unsigned long)",
+      "phase": "prefill",
+      "profile_a_ms": 320.949,
+      "profile_b_ms": 323.309,
+      "share_percent": 0.844
+    },
+    {
+      "calls_per_trace": "253",
+      "mean_ms": 304.224,
+      "name": "void glm53_bf16_matrix::project<64, 64, 2, 4>(float*, unsigned short const*, float const*, unsigned int, unsigned int, unsigned int)",
+      "phase": "prefill",
+      "profile_a_ms": 304.221,
+      "profile_b_ms": 304.226,
+      "share_percent": 0.798
+    },
+    {
+      "calls_per_trace": "77",
+      "mean_ms": 261.609,
+      "name": "index_scores_wmma64x128(float*, __half const*, __half const*, float const*, unsigned int, unsigned int, unsigned int)",
+      "phase": "prefill",
+      "profile_a_ms": 260.393,
+      "profile_b_ms": 262.826,
+      "share_percent": 0.686
+    },
+    {
+      "calls_per_trace": "272",
+      "mean_ms": 149.986,
+      "name": "glm53_kda_chunk::gate_prefix(float*, unsigned int, unsigned int)",
+      "phase": "prefill",
+      "profile_a_ms": 150.149,
+      "profile_b_ms": 149.824,
+      "share_percent": 0.393
+    },
+    {
+      "calls_per_trace": "11",
+      "mean_ms": 137.202,
+      "name": "void glm53_qwen_mha::FlashDenseAttentionKernel<32u, 16u, false, false>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)",
+      "phase": "prefill",
+      "profile_a_ms": 136.656,
+      "profile_b_ms": 137.748,
+      "share_percent": 0.36
+    },
+    {
+      "calls_per_trace": "2464",
+      "mean_ms": 132.156,
+      "name": "glm53_qwen_latent::narrow_scaled_query(float const*, __half*, unsigned long)",
+      "phase": "prefill",
+      "profile_a_ms": 132.163,
+      "profile_b_ms": 132.149,
+      "share_percent": 0.346
+    },
+    {
+      "calls_per_trace": "22",
+      "mean_ms": 119.664,
+      "name": "void glm53_qwen_mha::MhaProjectionKernel<256, 128, 1, 4, 2, 1>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long)",
+      "phase": "prefill",
+      "profile_a_ms": 119.75,
+      "profile_b_ms": 119.579,
+      "share_percent": 0.314
+    },
+    {
+      "calls_per_trace": "360",
+      "mean_ms": 114.527,
+      "name": "swiglu_vector(float*, float const*, float const*, unsigned int, float)",
+      "phase": "prefill",
+      "profile_a_ms": 114.729,
+      "profile_b_ms": 114.326,
+      "share_percent": 0.3
+    },
+    {
+      "calls_per_trace": "904",
+      "mean_ms": 106.189,
+      "name": "void glm53_qwen_dense::W8A8BlockedWmmaGEMMKernel<64, 128, 4, 2, 4, false>(void const*, void const*, std::conditional<false, __half, float>::type*, unsigned long, unsigned long, unsigned long)",
+      "phase": "prefill",
+      "profile_a_ms": 106.033,
+      "profile_b_ms": 106.345,
+      "share_percent": 0.278
+    },
+    {
+      "calls_per_trace": "544",
+      "mean_ms": 97.722,
+      "name": "glm53_kda_chunk::transpose_state(float*, float const*, unsigned int)",
+      "phase": "prefill",
+      "profile_a_ms": 96.754,
+      "profile_b_ms": 98.691,
+      "share_percent": 0.256
+    },
+    {
+      "calls_per_trace": "272",
+      "mean_ms": 82.103,
+      "name": "void glm53_qwen_mmq::quantize_mmq_q8_1<(glm53_qwen_mmq::mmq_q8_1_ds_layout)1>(float const*, int const*, void*, long, long, long, long, long, int, int)",
+      "phase": "prefill",
+      "profile_a_ms": 82.263,
+      "profile_b_ms": 81.942,
+      "share_percent": 0.215
+    },
+    {
+      "calls_per_trace": "336",
+      "mean_ms": 61.11,
+      "name": "glm53_qwen_routed::narrow(float const*, __half*, unsigned long)",
+      "phase": "prefill",
+      "profile_a_ms": 61.087,
+      "profile_b_ms": 61.134,
+      "share_percent": 0.16
+    },
+    {
+      "calls_per_trace": "77",
+      "mean_ms": 45.674,
+      "name": "void glm53_index::partial_topk<8192u, 256u, true, false>(int*, float*, unsigned int, unsigned int)",
+      "phase": "prefill",
+      "profile_a_ms": 45.689,
+      "profile_b_ms": 45.658,
+      "share_percent": 0.12
+    },
+    {
+      "calls_per_trace": "77",
+      "mean_ms": 39.738,
+      "name": "void glm53_bf16_matrix::project<32, 32, 1, 2>(float*, unsigned short const*, float const*, unsigned int, unsigned int, unsigned int)",
+      "phase": "prefill",
+      "profile_a_ms": 39.154,
+      "profile_b_ms": 40.322,
+      "share_percent": 0.104
+    },
+    {
+      "calls_per_trace": "968",
+      "mean_ms": 34.301,
+      "name": "glm53_qwen_dense::narrow(float const*, __half*, unsigned long)",
+      "phase": "prefill",
+      "profile_a_ms": 35.228,
+      "profile_b_ms": 33.373,
+      "share_percent": 0.09
+    },
+    {
+      "calls_per_trace": "77",
+      "mean_ms": 25.906,
+      "name": "index_pack_query_halves(float const*, __half*, unsigned long)",
+      "phase": "prefill",
+      "profile_a_ms": 26.032,
+      "profile_b_ms": 25.78,
+      "share_percent": 0.068
+    },
+    {
+      "calls_per_trace": "8",
+      "mean_ms": 24.044,
+      "name": "void glm53_qwen::mul_mat_vec_q_moe<(glm53_qwen::ggml_type)8, 1, false>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)",
+      "phase": "prefill",
+      "profile_a_ms": 24.047,
+      "profile_b_ms": 24.041,
+      "share_percent": 0.063
+    },
+    {
+      "calls_per_trace": "22",
+      "mean_ms": 20.879,
+      "name": "glm53_qwen_mha::narrow_kv(float const*, __half*, unsigned long)",
+      "phase": "prefill",
+      "profile_a_ms": 20.873,
+      "profile_b_ms": 20.884,
+      "share_percent": 0.055
+    },
+    {
+      "calls_per_trace": "336",
+      "mean_ms": 12.391,
+      "name": "glm53_qwen_mmq::mm_ids_bounds_kernel(int*, int*, int, int)",
+      "phase": "prefill",
+      "profile_a_ms": 12.342,
+      "profile_b_ms": 12.439,
+      "share_percent": 0.032
+    },
+    {
+      "calls_per_trace": "336",
+      "mean_ms": 10.848,
+      "name": "glm53_qwen_routed::compact_bounds(int const*, int*, int*, int*, unsigned int, unsigned int, unsigned int)",
+      "phase": "prefill",
+      "profile_a_ms": 10.838,
+      "profile_b_ms": 10.859,
+      "share_percent": 0.028
+    },
+    {
+      "calls_per_trace": "184",
+      "mean_ms": 7.731,
+      "name": "rms_vector(float*, float const*, float const*, unsigned int, float)",
+      "phase": "prefill",
+      "profile_a_ms": 7.774,
+      "profile_b_ms": 7.689,
+      "share_percent": 0.02
+    },
+    {
+      "calls_per_trace": "8",
+      "mean_ms": 6.236,
+      "name": "hc_repeat(float*, float const*, unsigned int)",
+      "phase": "prefill",
+      "profile_a_ms": 6.119,
+      "profile_b_ms": 6.353,
+      "share_percent": 0.016
+    },
+    {
+      "calls_per_trace": "88",
+      "mean_ms": 4.63,
+      "name": "latent_store(__half*, float const*, unsigned int)",
+      "phase": "prefill",
+      "profile_a_ms": 4.672,
+      "profile_b_ms": 4.588,
+      "share_percent": 0.012
+    },
+    {
+      "calls_per_trace": "11",
+      "mean_ms": 3.8,
+      "name": "glm53_qwen_mha::expand_v_q8(unsigned char const*, __half*)",
+      "phase": "prefill",
+      "profile_a_ms": 3.814,
+      "profile_b_ms": 3.786,
+      "share_percent": 0.01
+    },
+    {
+      "calls_per_trace": "88",
+      "mean_ms": 3.384,
+      "name": "batch_pool(__half*, float const*, float const*, float const*, float const*, float const*, unsigned short const*, unsigned int)",
+      "phase": "prefill",
+      "profile_a_ms": 3.402,
+      "profile_b_ms": 3.366,
+      "share_percent": 0.009
+    },
+    {
+      "calls_per_trace": "1442",
+      "mean_ms": 2.002,
+      "name": "__amd_rocclr_fillBufferAligned",
+      "phase": "prefill",
+      "profile_a_ms": 1.971,
+      "profile_b_ms": 2.034,
+      "share_percent": 0.005
+    },
+    {
+      "calls_per_trace": "272",
+      "mean_ms": 1.712,
+      "name": "glm53_kda_chunk::save_history(float*, float const*, float const*, float const*, unsigned int, unsigned int)",
+      "phase": "prefill",
+      "profile_a_ms": 1.7,
+      "profile_b_ms": 1.724,
+      "share_percent": 0.004
+    },
+    {
+      "calls_per_trace": "336",
+      "mean_ms": 1.437,
+      "name": "glm53_qwen_mmq::mm_ids_rank_kernel(int const*, int*, int*, int, int, int, int)",
+      "phase": "prefill",
+      "profile_a_ms": 1.432,
+      "profile_b_ms": 1.443,
+      "share_percent": 0.004
+    },
+    {
+      "calls_per_trace": "336",
+      "mean_ms": 1.235,
+      "name": "route_fault(unsigned int*, int const*, float const*)",
+      "phase": "prefill",
+      "profile_a_ms": 1.232,
+      "profile_b_ms": 1.238,
+      "share_percent": 0.003
+    },
+    {
+      "calls_per_trace": "11",
+      "mean_ms": 1.226,
+      "name": "glm53_qwen_mha::expand_k_q8(unsigned char const*, __half*)",
+      "phase": "prefill",
+      "profile_a_ms": 1.226,
+      "profile_b_ms": 1.226,
+      "share_percent": 0.003
+    },
+    {
+      "calls_per_trace": "8",
+      "mean_ms": 1.115,
+      "name": "batch_embeddings(float*, unsigned char const*, int const*)",
+      "phase": "prefill",
+      "profile_a_ms": 1.044,
+      "profile_b_ms": 1.186,
+      "share_percent": 0.003
+    },
+    {
+      "calls_per_trace": "336",
+      "mean_ms": 1.047,
+      "name": "glm53_qwen_routed::compact_rows(int const*, int const*, int const*, int const*, int*, int*)",
+      "phase": "prefill",
+      "profile_a_ms": 1.048,
+      "profile_b_ms": 1.047,
+      "share_percent": 0.003
+    },
+    {
+      "calls_per_trace": "336",
+      "mean_ms": 0.841,
+      "name": "glm53_qwen_mmq::mm_ids_scatter_kernel(int const*, int const*, int const*, int const*, int*, int*, int, int, int, int, int, int)",
+      "phase": "prefill",
+      "profile_a_ms": 0.841,
+      "profile_b_ms": 0.84,
+      "share_percent": 0.002
+    },
+    {
+      "calls_per_trace": "88",
+      "mean_ms": 0.141,
+      "name": "batch_pool_tail(float*, float const*, float const*, unsigned int, unsigned int, float*)",
+      "phase": "prefill",
+      "profile_a_ms": 0.14,
+      "profile_b_ms": 0.143,
+      "share_percent": 0.0
+    },
+    {
+      "calls_per_trace": "23",
+      "mean_ms": 0.046,
+      "name": "__amd_rocclr_copyBuffer",
+      "phase": "prefill",
+      "profile_a_ms": 0.046,
+      "profile_b_ms": 0.046,
+      "share_percent": 0.0
+    },
+    {
+      "calls_per_trace": "8",
+      "mean_ms": 0.013,
+      "name": "glm53_qwen::quantize_q8_1(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+      "phase": "prefill",
+      "profile_a_ms": 0.012,
+      "profile_b_ms": 0.013,
+      "share_percent": 0.0
+    },
+    {
+      "calls_per_trace": "8",
+      "mean_ms": 0.012,
+      "name": "hc_collapse(float*, float const*, float const*, unsigned int, int)",
+      "phase": "prefill",
+      "profile_a_ms": 0.012,
+      "profile_b_ms": 0.012,
+      "share_percent": 0.0
+    },
+    {
+      "calls_per_trace": "16000",
+      "mean_ms": 1736.771,
+      "name": "void glm53_qwen::q8_decode_pipeline<4096u>(glm53_qwen::block_q8_0 const*, glm53_qwen::block_q8_1 const*, float*, unsigned int)",
+      "phase": "decode",
+      "profile_a_ms": 1736.312,
+      "profile_b_ms": 1737.23,
+      "share_percent": 17.545
+    },
+    {
+      "calls_per_trace": "10752",
+      "mean_ms": 1361.882,
+      "name": "void glm53_qwen::mul_mat_vec_q_moe<(glm53_qwen::ggml_type)16, 1, false>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)",
+      "phase": "decode",
+      "profile_a_ms": 1361.139,
+      "profile_b_ms": 1362.624,
+      "share_percent": 13.758
+    },
+    {
+      "calls_per_trace": "1408",
+      "mean_ms": 967.854,
+      "name": "latent_attention(float*, float const*, __half const*, int const*, unsigned int, unsigned int, unsigned int)",
+      "phase": "decode",
+      "profile_a_ms": 967.359,
+      "profile_b_ms": 968.349,
+      "share_percent": 9.777
+    },
+    {
+      "calls_per_trace": "8704",
+      "mean_ms": 786.17,
+      "name": "void glm53_qwen::mul_mat_vec_q_moe<(glm53_qwen::ggml_type)12, 1, false>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)",
+      "phase": "decode",
+      "profile_a_ms": 786.281,
+      "profile_b_ms": 786.06,
+      "share_percent": 7.942
+    },
+    {
+      "calls_per_trace": "4352",
+      "mean_ms": 733.744,
+      "name": "void glm53_qwen::q8_decode_pipeline<8192u>(glm53_qwen::block_q8_0 const*, glm53_qwen::block_q8_1 const*, float*, unsigned int)",
+      "phase": "decode",
+      "profile_a_ms": 733.802,
+      "profile_b_ms": 733.686,
+      "share_percent": 7.412
+    },
+    {
+      "calls_per_trace": "5376",
+      "mean_ms": 615.867,
+      "name": "route_top8(int*, float*, float const*, float const*)",
+      "phase": "decode",
+      "profile_a_ms": 615.551,
+      "profile_b_ms": 616.184,
+      "share_percent": 6.222
+    },
+    {
+      "calls_per_trace": "11008",
+      "mean_ms": 605.082,
+      "name": "matrix_vector(float*, unsigned char const*, float const*, unsigned int, unsigned int, unsigned int, unsigned long, int)",
+      "phase": "decode",
+      "profile_a_ms": 606.029,
+      "profile_b_ms": 604.136,
+      "share_percent": 6.113
+    },
+    {
+      "calls_per_trace": "29184",
+      "mean_ms": 604.534,
+      "name": "void glm53_qwen::mul_mat_vec_q_moe<(glm53_qwen::ggml_type)8, 1, false>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)",
+      "phase": "decode",
+      "profile_a_ms": 604.741,
+      "profile_b_ms": 604.326,
+      "share_percent": 6.107
+    },
+    {
+      "calls_per_trace": "5376",
+      "mean_ms": 547.854,
+      "name": "void glm53_qwen::Q2DownRowsKernel<(glm53_qwen::ggml_type)10, 4, false>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)",
+      "phase": "decode",
+      "profile_a_ms": 547.447,
+      "profile_b_ms": 548.26,
+      "share_percent": 5.535
+    },
+    {
+      "calls_per_trace": "1408",
+      "mean_ms": 473.245,
+      "name": "void glm53_qwen::q8_decode_pipeline<16384u>(glm53_qwen::block_q8_0 const*, glm53_qwen::block_q8_1 const*, float*, unsigned int)",
+      "phase": "decode",
+      "profile_a_ms": 473.329,
+      "profile_b_ms": 473.162,
+      "share_percent": 4.781
+    },
+    {
+      "calls_per_trace": "11520",
+      "mean_ms": 436.134,
+      "name": "hc_decode_bf16(float*, unsigned short const*, float const*)",
+      "phase": "decode",
+      "profile_a_ms": 435.976,
+      "profile_b_ms": 436.292,
+      "share_percent": 4.406
+    },
+    {
+      "calls_per_trace": "25984",
+      "mean_ms": 239.204,
+      "name": "rms_vector(float*, float const*, float const*, unsigned int, float)",
+      "phase": "decode",
+      "profile_a_ms": 239.576,
+      "profile_b_ms": 238.833,
+      "share_percent": 2.416
+    },
+    {
+      "calls_per_trace": "5376",
+      "mean_ms": 226.045,
+      "name": "void glm53_qwen::q8_decode_pipeline<2048u>(glm53_qwen::block_q8_0 const*, glm53_qwen::block_q8_1 const*, float*, unsigned int)",
+      "phase": "decode",
+      "profile_a_ms": 226.124,
+      "profile_b_ms": 225.966,
+      "share_percent": 2.284
+    },
+    {
+      "calls_per_trace": "4352",
+      "mean_ms": 130.311,
+      "name": "glm53_rocm_kda_decode_kernel(float*, float*, float*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, unsigned int, unsigned int, float, float)",
+      "phase": "decode",
+      "profile_a_ms": 130.581,
+      "profile_b_ms": 130.04,
+      "share_percent": 1.316
+    },
+    {
+      "calls_per_trace": "11520",
+      "mean_ms": 118.672,
+      "name": "hc_split(float*, float const*, float const*, float const*)",
+      "phase": "decode",
+      "profile_a_ms": 118.584,
+      "profile_b_ms": 118.76,
+      "share_percent": 1.199
+    },
+    {
+      "calls_per_trace": "65664",
+      "mean_ms": 77.911,
+      "name": "glm53_qwen::quantize_q8_1(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+      "phase": "decode",
+      "profile_a_ms": 77.891,
+      "profile_b_ms": 77.931,
+      "share_percent": 0.787
+    },
+    {
+      "calls_per_trace": "1408",
+      "mean_ms": 64.059,
+      "name": "index_scores_prefill(float*, __half const*, float const*, float const*, unsigned int, unsigned int)",
+      "phase": "decode",
+      "profile_a_ms": 64.046,
+      "profile_b_ms": 64.072,
+      "share_percent": 0.647
+    },
+    {
+      "calls_per_trace": "52096",
+      "mean_ms": 57.208,
+      "name": "__amd_rocclr_fillBufferAligned",
+      "phase": "decode",
+      "profile_a_ms": 56.003,
+      "profile_b_ms": 58.413,
+      "share_percent": 0.578
+    },
+    {
+      "calls_per_trace": "1408",
+      "mean_ms": 45.117,
+      "name": "void glm53_index::partial_topk<8192u, 256u, true, false>(int*, float*, unsigned int, unsigned int)",
+      "phase": "decode",
+      "profile_a_ms": 45.147,
+      "profile_b_ms": 45.087,
+      "share_percent": 0.456
+    },
+    {
+      "calls_per_trace": "11520",
+      "mean_ms": 15.486,
+      "name": "hc_expand(float*, float const*, float const*, float const*, unsigned int)",
+      "phase": "decode",
+      "profile_a_ms": 15.443,
+      "profile_b_ms": 15.528,
+      "share_percent": 0.156
+    },
+    {
+      "calls_per_trace": "128",
+      "mean_ms": 11.722,
+      "name": "greedy_argmax_rows(float const*, int*, unsigned int)",
+      "phase": "decode",
+      "profile_a_ms": 11.741,
+      "profile_b_ms": 11.703,
+      "share_percent": 0.118
+    },
+    {
+      "calls_per_trace": "11648",
+      "mean_ms": 11.096,
+      "name": "hc_collapse(float*, float const*, float const*, unsigned int, int)",
+      "phase": "decode",
+      "profile_a_ms": 11.064,
+      "profile_b_ms": 11.128,
+      "share_percent": 0.112
+    },
+    {
+      "calls_per_trace": "11136",
+      "mean_ms": 10.846,
+      "name": "swiglu_vector(float*, float const*, float const*, unsigned int, float)",
+      "phase": "decode",
+      "profile_a_ms": 10.831,
+      "profile_b_ms": 10.862,
+      "share_percent": 0.11
+    },
+    {
+      "calls_per_trace": "5376",
+      "mean_ms": 7.864,
+      "name": "decode_safe_routes(int*, unsigned int*, int const*, float const*)",
+      "phase": "decode",
+      "profile_a_ms": 7.916,
+      "profile_b_ms": 7.812,
+      "share_percent": 0.079
+    },
+    {
+      "calls_per_trace": "5376",
+      "mean_ms": 6.471,
+      "name": "experts_combine(float*, float const*, float const*, float const*)",
+      "phase": "decode",
+      "profile_a_ms": 6.419,
+      "profile_b_ms": 6.524,
+      "share_percent": 0.065
+    },
+    {
+      "calls_per_trace": "1408",
+      "mean_ms": 2.48,
+      "name": "index_pool(__half*, float*, float const*, float const*, float const*, float const*, unsigned short const*, unsigned int)",
+      "phase": "decode",
+      "profile_a_ms": 2.474,
+      "profile_b_ms": 2.486,
+      "share_percent": 0.025
+    },
+    {
+      "calls_per_trace": "2816",
+      "mean_ms": 2.423,
+      "name": "decode_head_ids(int*)",
+      "phase": "decode",
+      "profile_a_ms": 2.446,
+      "profile_b_ms": 2.4,
+      "share_percent": 0.024
+    },
+    {
+      "calls_per_trace": "1408",
+      "mean_ms": 1.608,
+      "name": "latent_store(__half*, float const*, unsigned int)",
+      "phase": "decode",
+      "profile_a_ms": 1.597,
+      "profile_b_ms": 1.619,
+      "share_percent": 0.016
+    },
+    {
+      "calls_per_trace": "383",
+      "mean_ms": 0.694,
+      "name": "__amd_rocclr_copyBuffer",
+      "phase": "decode",
+      "profile_a_ms": 0.693,
+      "profile_b_ms": 0.695,
+      "share_percent": 0.007
+    },
+    {
+      "calls_per_trace": "128",
+      "mean_ms": 0.266,
+      "name": "embedding_vector(float*, unsigned char const*, unsigned int, unsigned int)",
+      "phase": "decode",
+      "profile_a_ms": 0.262,
+      "profile_b_ms": 0.269,
+      "share_percent": 0.003
+    },
+    {
+      "calls_per_trace": "128",
+      "mean_ms": 0.182,
+      "name": "hc_repeat(float*, float const*, unsigned int)",
+      "phase": "decode",
+      "profile_a_ms": 0.183,
+      "profile_b_ms": 0.181,
+      "share_percent": 0.002
+    }
+  ],
+  "physical_ids_sha256": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+  "plan_sha256": "63cad22c0e9ddcb2891cbaccbbc8df3e40c17a95400e1c58a218f559cb33b83a",
+  "preflights_and_profiles_exit_0": true,
+  "profiled_rate_mean": {
+    "decode_tps": 11.902487581604897,
+    "prefill_tps": 427.1662348267755
+  },
+  "profiled_request_results": {
+    "profile-a": {
+      "cached_tokens": 0,
+      "decode_calls": 128,
+      "decode_ns": 10753327833,
+      "decode_tps": 11.90329189138932,
+      "finish": "length",
+      "mtp_drafted_tokens": 0,
+      "output_ids_sha256_diagnostic_only": "b9e59947090359a4cd05ad8eb4c01814142856ec1560769dc7794238945f0c6b",
+      "output_tokens": 128,
+      "prefill_calls": 8,
+      "prefill_ns": 38337165182,
+      "prefill_tokens": 16384,
+      "prefill_tps": 427.3659756066833,
+      "prompt_tokens": 16384
+    },
+    "profile-b": {
+      "cached_tokens": 0,
+      "decode_calls": 128,
+      "decode_ns": 10754781242,
+      "decode_tps": 11.901683271820472,
+      "finish": "length",
+      "mtp_drafted_tokens": 0,
+      "output_ids_sha256_diagnostic_only": "b9e59947090359a4cd05ad8eb4c01814142856ec1560769dc7794238945f0c6b",
+      "output_tokens": 128,
+      "prefill_calls": 8,
+      "prefill_ns": 38373034485,
+      "prefill_tokens": 16384,
+      "prefill_tps": 426.9664940468677,
+      "prompt_tokens": 16384
+    }
+  },
+  "q2_ack": {
+    "plan_hash_acknowledged": true,
+    "source_sha256": "7afc0e9989c5e4da9f392d71f03a945e0fcebc3c33f6ec3ec9c2fb37d0b32575"
+  },
+  "q2_main_fine_read_ack": {
+    "no_future_grant": true,
+    "path": "evidence/glm53-prefill-kernel-costs-core16k-157-20261012-r2/q2-main-fine-read-ack.txt",
+    "received": true,
+    "sha256": "c13fdc86537355d1f289bf7d1747093723e846124fd2d098eefc2b2072391b27"
+  },
+  "remote_frozen_reviewer_exit_code": 1,
+  "remote_reviewer_failure": "UnboundLocalError in trace_csv when a ROCm CSV lacked required columns; it referenced rows before assigning them. The original failure is preserved.",
+  "remote_runner_exit_code": 1,
+  "run_id": "glm53-prefill-kernel-costs-core16k-157-20261012-r2",
+  "schema": "synapse-lie.glm53-prefill-kernel-costs-result.v1"
+}
