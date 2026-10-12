@@ -1,5 +1,28 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The GLM reconstructed October 11 Kyojin-profile 16K screen
+`glm53-oct11-profile-core16k-157-20261012-r4` is strongly closed. Frozen plan
+SHA256 is `315a9a434517306896548f4ea89e8853ba987f41ba4a3226151a59f360898f81`.
+Four original-model C1 AR requests, two masked preflights and remote review
+exited 0. On physical prompt16384/context16512/chunk2048/TG128/cache-off, the
+four samples had median PP 428.599 and elapsed aggregate 428.757 tok/s; median
+and aggregate TG were 12.195 tok/s. This is +62.21% PP / +187.21% TG versus
+the earlier reduced-profile same-geometry screen, descriptively; the windows
+were not paired and do not isolate causality. A replayed local review matched,
+and all 45 collection inventory entries verify (the candidate binary was
+separately checked against its retained hash). Strong closure SHA256 is
+`35db36689948bb7e3a7d594dbf53513f335b8b53711dc61e24dc153c553257c5`; release
+SHA256 is `75cffe882def615e2a5c2a605ad39d1e6a62b47516802f1e7d6a1181af56e677`.
+The direct user authorization and live five-original-FD/KFD/registry/model
+barrier were used; no r4-specific Q2 peer read ACK is claimed. External
+verification reacquired/released all five locks, found two empty owned-process
+group scans, empty KFD, free ports8000/19880 and unchanged model metadata. No
+quality gate or MTP was used; there is no future grant. The initial local SSH
+attempt was denied by sandbox before connecting (exit255); no remote work
+occurred in that attempt. [Plan and result](../config/glm53-oct11-profile-core16k-157-20261012-r4-results.json),
+[retained evidence](../evidence/glm53-oct11-profile-core16k-157-20261012-r4/).
+
+
 The decode-only `HC_FUSED_DECODE` 16K confirmation
 `glm53-hc-fused-decode-core16k-157-20261012-r1` is closed. Plan SHA256 is
 `41e277773e71eefdeebb25aa781e9ee2db57b14d1d30727bceccfa8785c39274`; four

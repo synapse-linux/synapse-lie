@@ -1,0 +1,239 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "binaries": {
+    "profile": {
+      "build_id": "glm53-gpu-greedy-decode-candidate",
+      "bytes": 3280656,
+      "mtp_execution": "disabled: benchmark mode AR, mtp_draft_tokens_requested=0; build-info marks MTP unsupported in this benchmark",
+      "path": "run/glm53-oct11-profile-rebuild-20261012/synapse-lie-bench",
+      "profile_sha256": "6d2bbd3606cfd5bae3fa05cc543f110e51253be091f1e743ab0965f1b5ab149e",
+      "profile_source_commit": "59e8845b8c97e636799dd9386f9450ba4cb9d53d",
+      "sha256": "4d3f894350d19593bd2186a89f7e15ba2d7249e4973f1200b276182f3774e45c",
+      "staged_path": "candidate/synapse-lie-bench"
+    }
+  },
+  "boot": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "command_timeout_seconds_each": 900,
+  "commands": [
+    {
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "16512",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "900000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/profile-a.jsonl"
+      ],
+      "tag": "profile-a"
+    },
+    {
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "16512",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "900000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/profile-b.jsonl"
+      ],
+      "tag": "profile-b"
+    },
+    {
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "16512",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "900000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/profile-c.jsonl"
+      ],
+      "tag": "profile-c"
+    },
+    {
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "16512",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "900000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/profile-d.jsonl"
+      ],
+      "tag": "profile-d"
+    }
+  ],
+  "comparison_limit": "This is a four-sample absolute rate screen of the reconstructed Oct-11 full profile at fixed 16K C1 geometry. Compare its distribution with older 16K reports only descriptively; no cross-window causal attribution or quality gate.",
+  "coordination_file": "config/glm53-oct11-profile-core16k-157-20261012-r4-coordination.json",
+  "cpu_limit_celsius": 98,
+  "epoch": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "host": "192.168.5.157",
+  "input_preflights": [
+    {
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--build-info"
+      ],
+      "tag": "preflight-profile-a"
+    },
+    {
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--build-info"
+      ],
+      "tag": "preflight-profile-b"
+    }
+  ],
+  "inputs": {
+    "core16k": {
+      "bytes": 78084,
+      "path": "evidence/glm53-existing-bench-input-16384-r1/physical-ids.json",
+      "sha256": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+      "staged_path": "physical-ids.json",
+      "token_count": 16384
+    }
+  },
+  "lease": {
+    "device": 53,
+    "inode": 5078770
+  },
+  "minimum_available_bytes": 17179869184,
+  "model_path": "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+  "model_stat": [
+    53,
+    786094,
+    96505816384,
+    1787989371366313995,
+    1787989421761133727,
+    1787939182094821252
+  ],
+  "no_quality_gate": true,
+  "predecessor": {
+    "label": "halo-q2-q8-output-rowgroup5-corpus8k-20261012-r1",
+    "release_sha256": "ae5b2618c2e9714aaee8a5e1201bd12f9dbcbbe0e09d550b60fd6dc2c183ca79",
+    "retired_groups": [
+      1024968,
+      1024974
+    ],
+    "retired_identities": [
+      {
+        "pid": 1024968,
+        "start_ticks": 38922287
+      },
+      {
+        "pid": 1024974,
+        "start_ticks": 38922317
+      },
+      {
+        "pid": 1024984,
+        "start_ticks": 38922371
+      },
+      {
+        "pid": 1025080,
+        "start_ticks": 38925974
+      },
+      {
+        "pid": 1025161,
+        "start_ticks": 38929576
+      },
+      {
+        "pid": 1025265,
+        "start_ticks": 38933297
+      }
+    ],
+    "strong_closure_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-q2-q8-output-rowgroup5-corpus8k-20261012-r1/strong-closure.json",
+    "strong_closure_sha256": "ec1556f338cfcbd11818ea96c84dd1e6fdc2875dd2ffa079f9ac0a3828f60c3e"
+  },
+  "previous_registry_sha256": "98411c075ba5a68393fb0d088c155a3ed106695fcf945f0486907581147ee3d0",
+  "review_interpretation": "Report all four PP/TG samples, medians and elapsed-time aggregate rates. Keep first-token/total times alongside executor phase timers. No output-ID/task-quality veto. Mode AR with zero MTP draft tokens; no predictor model is loaded or used. Same physical IDs, context16512, chunk2048, TG128, C1 and cache-off for every request.",
+  "reviewer": "tests/review_glm53_oct11_profile_core16k.py",
+  "reviewer_sha256": "d7ba984c3062682d608f89c642d6f54d7f1650d6280aecf7f6ca828c40214eab",
+  "run_id": "glm53-oct11-profile-core16k-157-20261012-r4",
+  "runner": "tools/glm53-oct11-profile-core16k-window.py",
+  "runner_sha256": "a8ca4de4f97f795a4340f95ad2948d817244b6e30ddd4c511f668394e2ce1e16",
+  "schema": "synapse-lie.glm53-oct11-profile-core16k-plan.v1",
+  "scope": "Only the rebuilt Oct-11 full Kyojin profile binary on original antirez GLM-5.3-Flash Q2: four saved-binary C1 AR requests in sequence; physical IDs16384; context16512; chunk2048; TG128; cache0; warmups0; output limit128. No MTP, build, install, model hash/conversion, tuning, HTTP/server, Terminal Bench, containers, foreign cleanup or model changes. Two GPU-masked build-info preflights. Five original FDs before stage through collection/hash, independent CPU review, strong workload closure/two scans, FD release and external keeper verification. Stop on first command failure. No future grant.",
+  "source_commit": "59e8845b8c97e636799dd9386f9450ba4cb9d53d",
+  "source_pins": {
+    "config/glm53-oct11-profile-rebuild-20261012.json": "12ff49e9632edd2b6de40ae7dfe9f8fb1b3b4678ca04bc95a984ede862025b78",
+    "evidence/glm53-existing-bench-input-16384-r1/physical-ids.json": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+    "tests/review_glm53_oct11_profile_core16k.py": "d7ba984c3062682d608f89c642d6f54d7f1650d6280aecf7f6ca828c40214eab",
+    "tools/glm53-oct11-profile-core16k-window.py": "a8ca4de4f97f795a4340f95ad2948d817244b6e30ddd4c511f668394e2ce1e16"
+  },
+  "timeout_seconds": 900,
+  "user_authorization_basis": "Direct user instruction to proceed with the Oct-11 GLM profile, request to run performance benchmarks on .157 when it is free, and current live verification of a free GPU with the Q2 predecessor strongly closed. One window only; no future grant.",
+  "window_timeout_seconds": 4800
+}

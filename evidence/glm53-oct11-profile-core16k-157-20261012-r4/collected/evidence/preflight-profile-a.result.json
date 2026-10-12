@@ -1,0 +1,47 @@
+{
+  "command": [
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-oct11-profile-core16k-157-20261012-r4/candidate/synapse-lie-bench",
+    "--build-info"
+  ],
+  "exit_code": 0,
+  "finished_at": "2026-10-12T18:38:24.801539+00:00",
+  "gpu_masked": true,
+  "guard_error": null,
+  "observations": [
+    {
+      "cpu_c": [
+        36.5
+      ],
+      "kfd": [],
+      "mem_available": 131009904640,
+      "model_stat": [
+        53,
+        786094,
+        96505816384,
+        1787989371366313995,
+        1787989421761133727,
+        1787939182094821252
+      ],
+      "utc": "2026-10-12T18:38:23.800023+00:00"
+    }
+  ],
+  "post_child_kfd": [
+    {
+      "cpu_c": [
+        36.5
+      ],
+      "kfd": [],
+      "mem_available": 131009114112,
+      "model_stat": [
+        53,
+        786094,
+        96505816384,
+        1787989371366313995,
+        1787989421761133727,
+        1787939182094821252
+      ],
+      "utc": "2026-10-12T18:38:24.801498+00:00"
+    }
+  ],
+  "started_at": "2026-10-12T18:38:23.798371+00:00"
+}

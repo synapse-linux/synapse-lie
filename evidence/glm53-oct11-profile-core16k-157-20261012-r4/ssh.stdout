@@ -1,0 +1,9 @@
+{"event": "window_admit", "owner": "synapse-lie-glm", "label": "glm53-oct11-profile-core16k-157-20261012-r4", "at": "2026-10-12T18:38:23.795818+00:00", "boot_id": "be3e89fd-955b-47a4-a385-11c3ad98bb78", "plan_sha256": "315a9a434517306896548f4ea89e8853ba987f41ba4a3226151a59f360898f81", "supervisor": {"pid": 1025481, "state": "R", "pgrp": 1025478, "start": 38993485}, "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-oct11-profile-core16k-157-20261012-r4/evidence/admission.json"}
+{"event": "command_complete", "tag": "preflight-profile-a", "exit_code": 0, "at": "2026-10-12T18:38:24.809377+00:00"}
+{"event": "command_complete", "tag": "preflight-profile-b", "exit_code": 0, "at": "2026-10-12T18:38:25.822280+00:00"}
+{"event": "command_complete", "tag": "profile-a", "exit_code": 0, "at": "2026-10-12T18:39:29.875856+00:00"}
+{"event": "command_complete", "tag": "profile-b", "exit_code": 0, "at": "2026-10-12T18:40:20.916642+00:00"}
+{"event": "command_complete", "tag": "profile-c", "exit_code": 0, "at": "2026-10-12T18:41:11.959178+00:00"}
+{"event": "command_complete", "tag": "profile-d", "exit_code": 0, "at": "2026-10-12T18:42:02.999670+00:00"}
+{"event": "command_complete", "tag": "review", "exit_code": 0, "at": "2026-10-12T18:42:04.016782+00:00"}
+{"admitted": true, "error": null, "passed": true, "plan_sha256": "315a9a434517306896548f4ea89e8853ba987f41ba4a3226151a59f360898f81", "run_id": "glm53-oct11-profile-core16k-157-20261012-r4"}

@@ -11487,3 +11487,37 @@ the collected SHA inventory. [Result receipt](../config/glm53-iq2-compact-scale-
 [profile rebuild receipt](../config/glm53-iq2-compact-scale-reuse-profile-build-20261012.json),
 [16K run evidence](../evidence/glm53-iq2-compact-scale-reuse-core16k-157-20261012-r2/),
 [implementation details](GLM53-IQ2-COMPACT-SCALE-REUSE.md).
+
+### Reconstructing the October 11 Kyojin profile for a matched 16K check
+
+The 482.206/12.240 tok/s result was one 2K C1 sample from the full October 11
+Kyojin profile. The reduced-profile 16K baseline measured 264.322/4.246 tok/s;
+an earlier full-profile 16K sample measured 371.247/11.821 at context capacity
+32768, so that observation is not a matched comparison.
+
+I reconstructed source commit `59e8845b` and profile SHA256 `6d2bbd36`,
+verifying every source hash in the build receipt. The original `92a3f9f7`
+binary was absent; the reproducible gfx1151 Release rebuild (SHA256
+`4d3f8943`) is therefore not claimed as binary-identical. Four sequential
+16K C1 AR samples on the same physical IDs, context16512, chunk2048, TG128,
+cache-off and no MTP measured median 428.599 PP / 12.195 TG tok/s (elapsed
+aggregate 428.757 / 12.195). Individual rates were 429.757/12.197,
+428.863/12.194, 428.075/12.194 and 428.336/12.195. Every command, both masked
+preflights and remote review exited 0. A replayed local review matched the
+remote samples and aggregate; all 45 collection inventory entries verify, with
+the candidate binary checked against its retained local hash separately. No quality gate was used. These are strong absolute measurements;
+that is +62.21% PP / +187.21% TG versus the earlier reduced profile, descriptively; it is not a paired causal test.
+
+The Q2 predecessor was strongly closed before admission. The runtime gate held
+all five original FDs before staging through collection, review and two empty
+KFD retirement scans. After release, an independent check reacquired/released
+all five locks, found the owned process/group absent twice, KFD empty, ports
+8000/19880 free, and GLM model metadata unchanged. There is no future grant.
+The first local invocation was denied SSH by the sandbox (exit 255) before
+connecting or staging; that failure is retained. The successful window and
+receipts are linked below. The initial local CMake setup failures remain in
+the rebuild receipt. Masked `--build-info` reports `mode=ar` and
+`unsupported=MTP`; the core requests used zero MTP draft tokens.
+[Rebuild receipt](../config/glm53-oct11-profile-rebuild-20261012.json),
+[run plan and results](../config/glm53-oct11-profile-core16k-157-20261012-r4-results.json),
+[retained output and closure evidence](../evidence/glm53-oct11-profile-core16k-157-20261012-r4/).
