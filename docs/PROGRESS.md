@@ -10919,6 +10919,9 @@ A local instruction review found two empty shuffle/merge rounds in the
 eight-wave final combine. Only lanes0–7 carry wave winners, so the useful tree
 is offsets4,2,1. The candidate now starts at offset4, removing two rounds
 without changing tie-break or invalid-logit handling. HIP syntax checking for
-gfx1151 passes. The previously saved candidate binary predates this source
-change and is not used for a rate claim; rebuild the matched pair before the
-next original-model comparison.
+gfx1151 passes. The matched Release benchmark and numeric-fixture pair has
+now been rebuilt from this source; a CMake-cache comparison confirms the
+single changed GLM boolean is `LIE_GLM53_ARGMAX_WAVE_REDUCE`. `--build-info`
+passes for both binaries. The GPU fixture and original-model requests remain
+unrun while Q2 owns the shared window; there is no runtime or rate claim.
+[Current pair and source receipt](../config/glm53-greedy-argmax-wave-r2-build-20261012.json).

@@ -1167,8 +1167,18 @@ Candidate and control were compiled from the same current generated benchmark
 source with `GREEDY_DECODE=ON`; only `ARGMAX_WAVE_REDUCE` differs. Both the
 benchmark and GPU numeric fixture link successfully for `gfx1151`. The fixture
 has not run on a device, and there is no performance result yet. The canonical
-2K C1 decode comparison is ready after the shared GPU window is released.
-[Build receipt and hashes](../config/glm53-greedy-argmax-wave-build-20261012.json).
+2K C1 decode comparison is ready after the shared GPU window is released. A
+source review then removed two empty combine rounds: only lanes0–7 contain
+the eight partial winners, so the useful tree starts at offsets4,2,1. The
+updated Release pair and both numeric fixtures rebuild successfully, and the
+CMake caches differ in only the argmax switch. These compile checks do not
+prove device behavior or throughput. The first frozen remote invocation
+aborted before admission because its predecessor proof path pointed at the
+remote run directory instead of the local retained evidence; the failure is
+preserved and the next plan must transfer and hash the proof after acquiring
+the five leases.
+[Current pair and source receipt](../config/glm53-greedy-argmax-wave-r2-build-20261012.json),
+[initial frozen plan](../config/glm53-greedy-argmax-wave-core2k-157-20261012-r1-plan.json).
 
 ## Q8 BK4 same-host full-request screen
 
