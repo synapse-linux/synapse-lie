@@ -130,8 +130,10 @@ screen; do not re-run a workload just to repair its local evidence path.
    The current-source OFF/ON pair was tested on the original Q2 model:
    **437.235→432.720 PP tok/s (−1.033%)** at 16K, with unchanged decode.
    Both ON samples were slower than both controls. This exact schedule stays
-   OFF. Rework the full/partial row-group split to reduce duplicate static
-   WMMA and 203-vs-155 VGPR pressure before a fresh saved-binary screen.
+   OFF. A V2 guarded chain now reduces static WMMA from 56 to 32 and VGPR
+   from 203 to 163 while preserving the OFF kernel's device instructions.
+   Its higher static wait count makes a fresh original-Q2 timing screen the
+   next gate; compilation alone does not promote it.
 3. Test dense Q8/I8 output-row reuse on the top measured shapes; tune exact
    tile combinations while retaining Q8 block-scale/activation-pack costs.
 4. Re-profile DSA index and sparse PV at 128K. Index scores and sparse selected

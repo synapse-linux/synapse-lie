@@ -27,6 +27,18 @@ metadata unchanged and all five original leases free. Q2/main's exact NON USE
 and GLM's read ACK are retained; no GLM reservation or future grant remains.
 [Complete 16K result](../config/glm53-iq2-act-fragment-core16k-157-20261013-r1-results.json).
 
+The follow-up V2 source uses one guarded WMMA chain for full and partial
+original-IQ2 expert buckets, reading only staged LDS fragments. It remains
+opt-in and OFF in the selected profile. A masked local HIP build reduced
+target VGPR from 203 to 163 and static WMMA from 56 to 32, with the same
+35,072 B LDS, zero spills and no change to non-target device instructions.
+Static `s_waitcnt` rose from 108 to 149, so an original-model screen is still
+needed. The archived OFF binary is reused: the new source change sits under
+the compile-time ON branch, and the device-function audit confirms all other
+instructions match apart from two PC-relative literal relocations. This is
+a codegen result, not a throughput claim.
+[Saved V2 build pair](../config/glm53-iq2-act-fragment-v2-build-pair-20261013.json).
+
 ## Accumulated GLM progress and phase selection — 2026-10-13
 
 The original-Q2 canonical 16K benchmark now records **436.074 PP / 13.599

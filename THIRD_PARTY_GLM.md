@@ -11,11 +11,13 @@ copyright notices remain. [Implementation and source receipt](docs/GLM53-IQ2-WAV
 
 The opt-in `IQ2_ACT_FRAGMENT_PIPELINE` extends that first-party adaptation
 using the one-fragment lookahead and scheduling-barrier ideas in the same
-pinned file's `mpw2x` OPT16/32/128 paths. It retains the original IQ2 decoder,
+pinned file's `mpw2x` OPT16/128 paths. It retains the original IQ2 decoder,
 per-accumulator low/high K order and partial-tile bounds. No EXL3 unpacker,
 upstream numerical body, new format or dependency is copied. The first
 original-model 16K screen regressed prefill by 1.033%, so the option stays
-OFF while its scheduling adaptation is revised. Source and timing are in the
+OFF while its scheduling adaptation is revised. A second locally compiled
+variant uses one guarded fragment chain and retains the saved OFF GPU code;
+its original-model timing is pending. Source and timing are in the
 [convergence roadmap](docs/GLM53-KYOJIN-CONVERGENCE-ROADMAP.md).
 
 The opt-in Q2 down packed pipeline extends that first-party scheduling
