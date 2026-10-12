@@ -1153,6 +1153,23 @@ The proposed 2K C1 BAAB geometry remains physical IDs, context4096/chunk2048,
 TG128, cache-off, no MTP. It has not been frozen or admitted while Q2 r2 owns
 the shared window. [Build pair and hashes](../config/glm53-greedy-decode-pair-build-20261012.json).
 
+## Kyojin greedy argmax reduction candidate
+
+The device-side greedy path still reduced 154,880 logits with three shared
+arrays sized for all 256 threads and a block barrier at each reduction level.
+An opt-in wave-local variant now reduces within eight 32-lane waves, stores
+eight partial winners, and combines those partials in one wave. It preserves
+the lowest-index tie rule and reports any non-finite input; the existing GPU
+fixture covers both cases. The variant is OFF outside the explicit candidate
+profile.
+
+Candidate and control were compiled from the same current generated benchmark
+source with `GREEDY_DECODE=ON`; only `ARGMAX_WAVE_REDUCE` differs. Both the
+benchmark and GPU numeric fixture link successfully for `gfx1151`. The fixture
+has not run on a device, and there is no performance result yet. The canonical
+2K C1 decode comparison is ready after the shared GPU window is released.
+[Build receipt and hashes](../config/glm53-greedy-argmax-wave-build-20261012.json).
+
 ## Q8 BK4 same-host full-request screen
 
 Four matched original-antirez Q2 C1 requests were collected on `.155`: two

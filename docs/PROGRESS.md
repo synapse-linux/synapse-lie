@@ -10890,3 +10890,17 @@ unchanged. The frozen source dependency is still SHA-verified before patching.
 [frozen plan](../config/glm53-routed-short-prep-ar-core2k-157-20261012-r1-plan.json),
 [result summary](../config/glm53-routed-short-prep-ar-core2k-157-20261012-r1-results.json),
 and [full local evidence bundle](../evidence/glm53-routed-short-prep-ar-core2k-157-20261012-r1/).
+
+### GLM greedy argmax wave reduction — 2026-10-12
+
+Added a default-OFF HIP variant for the greedy device argmax. It performs
+wave-local winner reductions and combines eight partials, preserving lowest-ID
+ties and the existing non-finite signal. The original shared-memory reduction
+remains the control. Candidate and control benchmark plus GPU numeric-fixture
+executables compile for gfx1151 with the same composed profile and greedy
+decode enabled; the pre-existing numeric fixture covers ties and non-finite
+logits. The fixture and model benchmark have not run on a GPU, so this is a
+source/build candidate with no performance or runtime-correctness claim. Its
+2K C1 decode comparison waits for a coordinated GPU window.
+[Design, build hashes and proposed geometry](GLM53-KYOJIN-PORT-ROADMAP.md),
+[build receipt](../config/glm53-greedy-argmax-wave-build-20261012.json).

@@ -1,0 +1,51 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-greedy-argmax-wave-build.v1",
+  "date": "2026-10-12",
+  "source": {
+    "src/models/glm53/numeric.hip.inc": "6e6a9afa447f5dd9be51b42409adc81698ef056b443321d74b37d5f9a0efcf33",
+    "cmake/glm53/CMakeLists.txt": "a024fe38fc677f076f5b983599135bd7313112b45c02e46de7624623a1255e11",
+    "cmake/glm53/ExistingBench.cmake": "c7cb0ee7356d66d472104ab6032ee0e9c3d87c88b13b1872452656901f7ba277",
+    "cmake/glm53/KyojinCandidate.cmake": "1b603ee8d1cb256b7706efe31c90ff4c61602deab8d8ebae78029fcc204b215b"
+  },
+  "generated_benchmark_sources_sha256": {
+    "lie-bench-chunk.c": "c347c3bb83799bb94b709bdb86af6c9314c8a447beb74759c19ee3577907849f",
+    "core-bench-chunk.c": "177a10e9f65a0fac81fe9e90a50a8fd35830b56ab8874ab29de6d318e06b7646",
+    "core-worker-chunk.c": "efb904dcfe8e7f8cfc6e2b7ce0b09f9e69891b01c561efa5f7fdd0a1d10b6caf"
+  },
+  "pair": {
+    "gpu_architecture": "gfx1151",
+    "generated_benchmark_sources_equal": true,
+    "both_greedy_decode": true,
+    "routed_small_prep": false,
+    "only_different_glm_boolean": {
+      "LIE_GLM53_ARGMAX_WAVE_REDUCE": ["ON", "OFF"]
+    },
+    "candidate": {
+      "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads",
+      "binary": "run/glm53-greedy-argmax-wave-20261012/candidate/synapse-lie-bench",
+      "sha256": "391b1ae7b31c12373c69b79ee0d55704caff92f9df6eee8195675a46591b94ac",
+      "numeric_gpu_fixture": "run/glm53-greedy-argmax-wave-20261012/candidate/test_glm53_numeric_gpu",
+      "numeric_gpu_fixture_sha256": "ee5e93774cfbfc8aa08307554cacad7c1f2a92f1e884ba4e9a4a6de5793bd79f"
+    },
+    "control": {
+      "build_id": "glm53-gpu-greedy-decode-candidate-argmax-shared-control-qwen-both-scopes-both-q8-decode-pipeline-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads",
+      "binary": "run/glm53-greedy-argmax-wave-20261012/control/synapse-lie-bench",
+      "sha256": "c5f8e460a2c8a1063e2410a9a7432e4416a3bee70f0cd7238b504b368ca16617",
+      "numeric_gpu_fixture": "run/glm53-greedy-argmax-wave-20261012/control/test_glm53_numeric_gpu",
+      "numeric_gpu_fixture_sha256": "c2b9f70b1901c1b8bd64ae792a4c857203079f2edcdf2e810f867d12a84632a3"
+    }
+  },
+  "validation": {
+    "hip_compile": true,
+    "benchmark_build": true,
+    "numeric_gpu_fixture_build": true,
+    "numeric_gpu_fixture_contains_argmax_tie_and_nonfinite_cases": true,
+    "numeric_gpu_fixture_executed": false,
+    "original_model_run": false,
+    "performance_comparison": false,
+    "performance_claim": false,
+    "reason_not_executed": "GPU run requires the coordinated ownership window; the current Q2 plan still shows review pending."
+  },
+  "proposed_measurement": "Original Q2 AR C1, physical 2048 IDs, context4096/chunk2048/TG128, cache-off, no MTP; compare PP and TG separately with identical inputs."
+}

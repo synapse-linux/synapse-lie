@@ -103,11 +103,20 @@ extern "C" lie_status lie_glm53_gpu_matvec(lie_glm53_gpu *g,lie_glm53_gpu_buffer
         reinterpret_cast<const unsigned char *>(w->data)+stride*m*bank,x->data,type,k,m,stride,round_x);
     return complete(g,e);
 }
+#ifndef LIE_GLM53_ARGMAX_WAVE_REDUCE
+#define LIE_GLM53_ARGMAX_WAVE_REDUCE 0
+#endif
 __global__ static void greedy_argmax_rows(const float *logits,int32_t *result,
     uint32_t width) {
+#if LIE_GLM53_ARGMAX_WAVE_REDUCE
+    __shared__ float wave_values[8];
+    __shared__ uint32_t wave_ids[8];
+    __shared__ uint32_t wave_invalid[8];
+#else
     __shared__ float best_values[256];
     __shared__ uint32_t best_ids[256];
     __shared__ uint32_t invalid_rows[256];
+#endif
     const uint32_t lane=threadIdx.x;
     const float *row=logits+static_cast<size_t>(blockIdx.x)*width;
     float best=-INFINITY;
@@ -120,6 +129,44 @@ __global__ static void greedy_argmax_rows(const float *logits,int32_t *result,
             best=value;best_id=i;
         }
     }
+#if LIE_GLM53_ARGMAX_WAVE_REDUCE
+    const uint32_t wave=lane>>5u;
+    const uint32_t wave_lane=lane&31u;
+    for(uint32_t stride=blockDim.x/2;stride;stride>>=1) {
+        // Reduce within each 32-lane wave first. The subsequent shared-memory
+        // combine handles only eight values, replacing seven block barriers.
+        if(stride<32) {
+            const float other=__shfl_down(best,static_cast<int>(stride),32);
+            const uint32_t other_id=__shfl_down(best_id,static_cast<int>(stride),32);
+            const uint32_t other_invalid=__shfl_down(invalid,static_cast<int>(stride),32);
+            if(wave_lane<32-stride && other_id!=UINT32_MAX &&
+               (best_id==UINT32_MAX || other>best ||
+                (other==best && other_id<best_id))) {
+                best=other;best_id=other_id;
+            }
+            if(wave_lane<32-stride)invalid|=other_invalid;
+        }
+    }
+    if(!wave_lane){wave_values[wave]=best;wave_ids[wave]=best_id;wave_invalid[wave]=invalid;}
+    __syncthreads();
+    best=wave_lane<8?wave_values[wave_lane]:-INFINITY;
+    best_id=wave_lane<8?wave_ids[wave_lane]:UINT32_MAX;
+    invalid=wave_lane<8?wave_invalid[wave_lane]:0;
+    for(uint32_t stride=16;stride;stride>>=1) {
+        const float other=__shfl_down(best,static_cast<int>(stride),32);
+        const uint32_t other_id=__shfl_down(best_id,static_cast<int>(stride),32);
+        const uint32_t other_invalid=__shfl_down(invalid,static_cast<int>(stride),32);
+        if(wave_lane<stride && other_id!=UINT32_MAX &&
+           (best_id==UINT32_MAX || other>best || (other==best && other_id<best_id))) {
+            best=other;best_id=other_id;
+        }
+        if(wave_lane<stride)invalid|=other_invalid;
+    }
+    if(!lane) {
+        result[2*blockIdx.x]=best_id==UINT32_MAX?-1:static_cast<int32_t>(best_id);
+        result[2*blockIdx.x+1]=invalid || best_id==UINT32_MAX;
+    }
+#else
     best_values[lane]=best;best_ids[lane]=best_id;invalid_rows[lane]=invalid;
     __syncthreads();
     for(uint32_t stride=blockDim.x/2;stride;stride>>=1) {
@@ -138,6 +185,7 @@ __global__ static void greedy_argmax_rows(const float *logits,int32_t *result,
         result[2*blockIdx.x]=best_ids[0]==UINT32_MAX?-1:static_cast<int32_t>(best_ids[0]);
         result[2*blockIdx.x+1]=invalid_rows[0] || best_ids[0]==UINT32_MAX;
     }
+#endif
 }
 extern "C" lie_status lie_glm53_gpu_argmax(lie_glm53_gpu *g,
     lie_glm53_gpu_buffer *result,const lie_glm53_gpu_buffer *logits,

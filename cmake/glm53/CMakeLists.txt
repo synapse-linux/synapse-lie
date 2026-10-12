@@ -27,6 +27,7 @@ option(LIE_GLM53_FUSED_DECODE
   "Select fused Qwen decode heads and experts independently of scope measurement"
   ${_glm53_fused_decode_default})
 option(LIE_GLM53_GREEDY_DECODE "Reduce greedy decode logits on GPU and return one token" OFF)
+option(LIE_GLM53_ARGMAX_WAVE_REDUCE "Experimental wave-local reduction for GLM greedy argmax" OFF)
 option(LIE_GLM53_QWEN_MMQ "Compile selected multi-token Qwen matrix numerical candidate" OFF)
 option(LIE_GLM53_BATCH_PREFILL "Explicit unqualified layer-wise Flash prefill candidate" OFF)
 option(LIE_GLM53_BATCH_FLAT_HC2_ALIAS "Reuse the retired prefill flat buffer as the next HC2 output" OFF)
@@ -353,6 +354,7 @@ if(LIE_GLM53_HIP)
     LIE_GLM53_DECODE_INDEX_WAVE=$<BOOL:${LIE_GLM53_DECODE_INDEX_WAVE}>
     LIE_GLM53_DSA_DECODE_SPLIT=$<BOOL:${LIE_GLM53_DSA_DECODE_SPLIT}>
     LIE_GLM53_DSA_DECODE_PAIR_HEADS=$<BOOL:${LIE_GLM53_DSA_DECODE_PAIR_HEADS}>
+    LIE_GLM53_ARGMAX_WAVE_REDUCE=$<BOOL:${LIE_GLM53_ARGMAX_WAVE_REDUCE}>
     LIE_GLM53_DSA_VERIFY_SPLIT=$<BOOL:${LIE_GLM53_DSA_VERIFY_SPLIT}>)
   if(LIE_GLM53_INDEX_ROW4)
     set_source_files_properties("${LIE_ROOT}/tests/glm53_index_row4_gpu.hip.cpp" PROPERTIES LANGUAGE HIP)
