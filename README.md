@@ -358,6 +358,13 @@ four pinned output/scratch slots, and reuses Spark's depth-two cache and separat
 future/direct lanes. Host ownership/EOS fixtures pass; original-model GPU and
 performance acceptance are pending. `off` retains the preceding gather path.
 
+The direct Antirez Q2 benchmark also accepts `--sessions 2..16`. It repeats the
+physical-token prompt across independent States, prefills those States serially,
+then runs collective decode with per-slot GPU greedy sampling. JSONL reports
+aggregate token counts and session-major outputs. This exercises the current
+cohort runtime from the direct client; it does not enable HTTP batching or
+claim GPU performance until the updated CUDA client is built and qualified.
+
 `--io-workers 1..64` controls SSD PLE read participants (default4;64 selects
 the native Spark profile and16 the source fallback). With read-ahead enabled,
 maximum total I/O threads is N+1: two dispatchers and N-1 shared gather helpers.

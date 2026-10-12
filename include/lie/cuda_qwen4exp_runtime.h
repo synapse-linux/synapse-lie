@@ -106,6 +106,12 @@ lie_status lie_cuda_qwen4exp_runtime_begin_window(lie_cuda_qwen4exp_runtime *,
 lie_status lie_cuda_qwen4exp_runtime_begin_slot_window(lie_cuda_qwen4exp_runtime *,
     uint32_t slot,const int32_t *physical_token_ids,uint32_t rows,uint32_t mode,
     uint32_t logits,lie_error *);
+/* Slot-selected PREFILL variant of begin_prefetched. The optional next chunk
+ * is forecast for this State before the current bounded PLE gather. */
+lie_status lie_cuda_qwen4exp_runtime_begin_slot_prefetched(
+    lie_cuda_qwen4exp_runtime *,uint32_t slot,
+    const int32_t *physical_token_ids,uint32_t rows,uint32_t logits,
+    const int32_t *next_token_ids,uint32_t next_rows,lie_error *);
 /* Begin one decode row for each listed request slot and execute them as one
  * shared Q2 forward. Slots must be unique and count must be 2..state_slots.
  * Each request keeps independent State/KV/PLE/GDN parity; one joined QSA/GDN/

@@ -1011,6 +1011,13 @@ lie_status lie_cuda_qwen4exp_runtime_begin_slot_window(
     return begin(r,slot,ids,rows,mode,logits,NULL,0,e);
 }
 
+lie_status lie_cuda_qwen4exp_runtime_begin_slot_prefetched(
+    lie_cuda_qwen4exp_runtime *r,uint32_t slot,const int32_t *ids,
+    uint32_t rows,uint32_t logits,const int32_t *next,uint32_t next_rows,
+    lie_error *e) {
+    return begin(r,slot,ids,rows,LIE_CUDA_QMM_PREFILL,logits,next,next_rows,e);
+}
+
 static lie_status cohort_rollback_error(lie_cuda_qwen4exp_runtime *r,
     lie_status status,lie_error *e) {
     (void)e;

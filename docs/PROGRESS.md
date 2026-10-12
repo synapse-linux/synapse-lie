@@ -4,6 +4,28 @@
 
 ## DGX Spark Antirez Qwen3.8 path — October 12, 2026
 
+### Direct benchmark now exercises collective decode and GPU cohort sampling
+
+Added `--sessions 1..16` to the direct Antirez Q2 benchmark. For multiple
+sessions it creates independent runtime States, prefills each physical-token
+prompt, samples each initial committed BF16 row using that State's physical
+slot, then submits one decode cohort per token step and uses the existing GPU
+sampler to return slot/token pairs. Serial prefill now uses slot-selected
+`begin_slot_prefetched`, so each State forecasts its own next PLE chunk through
+the same bounded pipeline. Output is session-major and records total
+and per-session prompt counts, aggregate output tokens and decode throughput.
+The admission plan accounts for per-State cache bytes, joined graph/PLE rows,
+session output storage and a dedicated bounded sampler budget. The original
+single-session prefetched path is unchanged. Strict GCC/Clang C17 syntax and
+`git diff --check` pass. This host has no `nvcc`, so CUDA compilation, GPU
+execution, numerical parity and concurrent performance remain unverified; the
+benchmark feature does not establish production HTTP batching.
+
+The direct client closes one concrete source-integration gap in the cohort
+sampling path. Request history/penalties, grammar, HTTP dispatch, mixed
+prefill/decode and device acceptance remain open in
+[`DGX-SPARK.md`](DGX-SPARK.md#q2-adaptation-inventory--october-12-2026).
+
 ### Historical kernel-time triage from 8K Nsight captures
 
 I aggregated CUDA kernel durations from the already-collected 8K/context-256K,
