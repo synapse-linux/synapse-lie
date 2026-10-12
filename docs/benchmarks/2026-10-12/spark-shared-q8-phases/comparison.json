@@ -1,0 +1,360 @@
+{
+  "schema": "synapse-lie.spark-shared-q8-phases.v1",
+  "plan_sha256": "003f3c59b428a57909c4ab859ab25b6b3b3bc447f1d234f68beadba4a4fa7cab",
+  "binary_sha256": "ed955d25776f11b43979adb58d9c01ddb021ba075a52dd223c1816d296a88550",
+  "prompt_sha256": "e41a833407759e0030bb6aba21fa7b1031dc37a0c0e5ab248356f403dae7f4d5",
+  "source_checkpoint": "c9eac6f0b377fd1486e3c9c61f82de27cf09e2dd",
+  "arms": {
+    "separate8k": {
+      "shared_experts": "separate",
+      "samples": [
+        {
+          "arm": "separate8k",
+          "repetition": 0,
+          "prefill_s": 12.893382412,
+          "ttft_s": 12.893465181,
+          "decode_s": 32.737527552,
+          "prefill_tps": 635.3646962627606,
+          "decode_tps": 7.789225976059439
+        },
+        {
+          "arm": "separate8k",
+          "repetition": 1,
+          "prefill_s": 12.899978292,
+          "ttft_s": 12.900044453,
+          "decode_s": 33.459279596,
+          "prefill_tps": 635.0398283290382,
+          "decode_tps": 7.621204134666569
+        },
+        {
+          "arm": "separate8k",
+          "repetition": 2,
+          "prefill_s": 12.889296359,
+          "ttft_s": 12.889360824,
+          "decode_s": 34.131631738,
+          "prefill_tps": 635.5661140710683,
+          "decode_tps": 7.471075568769222
+        }
+      ],
+      "metrics": {
+        "prefill_s": {
+          "samples": [
+            12.893382412,
+            12.899978292,
+            12.889296359
+          ],
+          "median": 12.893382412,
+          "minimum": 12.889296359,
+          "maximum": 12.899978292
+        },
+        "ttft_s": {
+          "samples": [
+            12.893465181,
+            12.900044453,
+            12.889360824
+          ],
+          "median": 12.893465181,
+          "minimum": 12.889360824,
+          "maximum": 12.900044453
+        },
+        "decode_s": {
+          "samples": [
+            32.737527552,
+            33.459279596,
+            34.131631738
+          ],
+          "median": 33.459279596,
+          "minimum": 32.737527552,
+          "maximum": 34.131631738
+        },
+        "prefill_tps": {
+          "samples": [
+            635.3646962627606,
+            635.0398283290382,
+            635.5661140710683
+          ],
+          "median": 635.3646962627606,
+          "minimum": 635.0398283290382,
+          "maximum": 635.5661140710683,
+          "baseline_change_percent": 0.0
+        },
+        "decode_tps": {
+          "samples": [
+            7.789225976059439,
+            7.621204134666569,
+            7.471075568769222
+          ],
+          "median": 7.621204134666569,
+          "minimum": 7.471075568769222,
+          "maximum": 7.789225976059439,
+          "baseline_change_percent": 0.0
+        }
+      },
+      "baseline_exact": true
+    },
+    "prefill8k": {
+      "shared_experts": "prefill",
+      "samples": [
+        {
+          "arm": "prefill8k",
+          "repetition": 0,
+          "prefill_s": 12.940325996,
+          "ttft_s": 12.940396108,
+          "decode_s": 33.222156337,
+          "prefill_tps": 633.0597855519435,
+          "decode_tps": 7.6756005062802855
+        },
+        {
+          "arm": "prefill8k",
+          "repetition": 1,
+          "prefill_s": 12.955725217,
+          "ttft_s": 12.955784034,
+          "decode_s": 32.960489689,
+          "prefill_tps": 632.307328442778,
+          "decode_tps": 7.736535543193155
+        },
+        {
+          "arm": "prefill8k",
+          "repetition": 2,
+          "prefill_s": 12.933118726,
+          "ttft_s": 12.933180135,
+          "decode_s": 32.629229601,
+          "prefill_tps": 633.412572292503,
+          "decode_tps": 7.815078784213309
+        }
+      ],
+      "metrics": {
+        "prefill_s": {
+          "samples": [
+            12.940325996,
+            12.955725217,
+            12.933118726
+          ],
+          "median": 12.940325996,
+          "minimum": 12.933118726,
+          "maximum": 12.955725217
+        },
+        "ttft_s": {
+          "samples": [
+            12.940396108,
+            12.955784034,
+            12.933180135
+          ],
+          "median": 12.940396108,
+          "minimum": 12.933180135,
+          "maximum": 12.955784034
+        },
+        "decode_s": {
+          "samples": [
+            33.222156337,
+            32.960489689,
+            32.629229601
+          ],
+          "median": 32.960489689,
+          "minimum": 32.629229601,
+          "maximum": 33.222156337
+        },
+        "prefill_tps": {
+          "samples": [
+            633.0597855519435,
+            632.307328442778,
+            633.412572292503
+          ],
+          "median": 633.0597855519435,
+          "minimum": 632.307328442778,
+          "maximum": 633.412572292503,
+          "baseline_change_percent": -0.36276971704198857
+        },
+        "decode_tps": {
+          "samples": [
+            7.6756005062802855,
+            7.736535543193155,
+            7.815078784213309
+          ],
+          "median": 7.736535543193155,
+          "minimum": 7.6756005062802855,
+          "maximum": 7.815078784213309,
+          "baseline_change_percent": 1.513296409447662
+        }
+      },
+      "baseline_exact": true
+    },
+    "decode8k": {
+      "shared_experts": "decode",
+      "samples": [
+        {
+          "arm": "decode8k",
+          "repetition": 0,
+          "prefill_s": 12.883401658,
+          "ttft_s": 12.883466539,
+          "decode_s": 31.328020924,
+          "prefill_tps": 635.8569124415325,
+          "decode_tps": 8.139677913859146
+        },
+        {
+          "arm": "decode8k",
+          "repetition": 1,
+          "prefill_s": 12.887417905,
+          "ttft_s": 12.887494754,
+          "decode_s": 32.016681575,
+          "prefill_tps": 635.6587533971182,
+          "decode_tps": 7.964598061253011
+        },
+        {
+          "arm": "decode8k",
+          "repetition": 2,
+          "prefill_s": 12.896133686,
+          "ttft_s": 12.89619311,
+          "decode_s": 32.407589198,
+          "prefill_tps": 635.2291469258889,
+          "decode_tps": 7.868527289766345
+        }
+      ],
+      "metrics": {
+        "prefill_s": {
+          "samples": [
+            12.883401658,
+            12.887417905,
+            12.896133686
+          ],
+          "median": 12.887417905,
+          "minimum": 12.883401658,
+          "maximum": 12.896133686
+        },
+        "ttft_s": {
+          "samples": [
+            12.883466539,
+            12.887494754,
+            12.89619311
+          ],
+          "median": 12.887494754,
+          "minimum": 12.883466539,
+          "maximum": 12.89619311
+        },
+        "decode_s": {
+          "samples": [
+            31.328020924,
+            32.016681575,
+            32.407589198
+          ],
+          "median": 32.016681575,
+          "minimum": 31.328020924,
+          "maximum": 32.407589198
+        },
+        "prefill_tps": {
+          "samples": [
+            635.8569124415325,
+            635.6587533971182,
+            635.2291469258889
+          ],
+          "median": 635.6587533971182,
+          "minimum": 635.2291469258889,
+          "maximum": 635.8569124415325,
+          "baseline_change_percent": 0.046281629446398576
+        },
+        "decode_tps": {
+          "samples": [
+            8.139677913859146,
+            7.964598061253011,
+            7.868527289766345
+          ],
+          "median": 7.964598061253011,
+          "minimum": 7.868527289766345,
+          "maximum": 8.139677913859146,
+          "baseline_change_percent": 4.50576996126435
+        }
+      },
+      "baseline_exact": false
+    },
+    "both8k": {
+      "shared_experts": "both",
+      "samples": [
+        {
+          "arm": "both8k",
+          "repetition": 0,
+          "prefill_s": 12.947488742,
+          "ttft_s": 12.947548023,
+          "decode_s": 31.569691124,
+          "prefill_tps": 632.7095673330225,
+          "decode_tps": 8.077367592809395
+        },
+        {
+          "arm": "both8k",
+          "repetition": 1,
+          "prefill_s": 12.955647716,
+          "ttft_s": 12.955713045,
+          "decode_s": 32.497505696,
+          "prefill_tps": 632.3111109206081,
+          "decode_tps": 7.846756067539887
+        },
+        {
+          "arm": "both8k",
+          "repetition": 2,
+          "prefill_s": 12.964118743,
+          "ttft_s": 12.964182472,
+          "decode_s": 31.336454527,
+          "prefill_tps": 631.8979455833268,
+          "decode_tps": 8.137487276369693
+        }
+      ],
+      "metrics": {
+        "prefill_s": {
+          "samples": [
+            12.947488742,
+            12.955647716,
+            12.964118743
+          ],
+          "median": 12.955647716,
+          "minimum": 12.947488742,
+          "maximum": 12.964118743
+        },
+        "ttft_s": {
+          "samples": [
+            12.947548023,
+            12.955713045,
+            12.964182472
+          ],
+          "median": 12.955713045,
+          "minimum": 12.947548023,
+          "maximum": 12.964182472
+        },
+        "decode_s": {
+          "samples": [
+            31.569691124,
+            32.497505696,
+            31.336454527
+          ],
+          "median": 31.569691124,
+          "minimum": 31.336454527,
+          "maximum": 32.497505696
+        },
+        "prefill_tps": {
+          "samples": [
+            632.7095673330225,
+            632.3111109206081,
+            631.8979455833268
+          ],
+          "median": 632.3111109206081,
+          "minimum": 631.8979455833268,
+          "maximum": 632.7095673330225,
+          "baseline_change_percent": -0.480603558887327
+        },
+        "decode_tps": {
+          "samples": [
+            8.077367592809395,
+            7.846756067539887,
+            8.137487276369693
+          ],
+          "median": 8.077367592809395,
+          "minimum": 7.846756067539887,
+          "maximum": 8.137487276369693,
+          "baseline_change_percent": 5.985451249991791
+        }
+      },
+      "baseline_exact": false
+    }
+  },
+  "scope": "8192 actual prompt tokens, capacity262144, TG256/255 timed decode calls; one warmup and three resident-weight measurements, C1/io4, grouped decode. Synthetic physical IDs; sequential arm order, no confidence interval. Cross-arm greedy sequences may differ; original-reference quality is unqualified. Prefill/decode decisions are independent; no default change from this report.",
+  "collected_hashes": 36,
+  "lease_released": "2026-10-12T05:03:07.617463+00:00"
+}

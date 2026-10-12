@@ -4,6 +4,43 @@
 
 ## DGX Spark Antirez Qwen3.8 path — October 12, 2026
 
+The four-arm shared-Q8 phase comparison is now collected and strongly closed.
+All arms use the same sealed `c9eac6f0` client, original Q2/Q8 GGUF, grouped
+routed decode, actual8192-token prompt, capacity262144, chunk2048, BF16 KV,
+TG256 and one warmup plus three resident-weight measurements. Median rates
+and observed ranges are independent for the two phases:
+
+| Shared expert path | Prefill token/s (range) | PP change | Decode token/s (range) | TG change |
+| --- | ---: | ---: | ---: | ---: |
+| Separate baseline | 635.365 (635.040–635.566) | — | 7.621 (7.471–7.789) | — |
+| Prefill fusion only | 633.060 (632.307–633.413) | −0.36% | 7.737 (7.676–7.815) | +1.51% |
+| Decode fusion only | 635.659 (635.229–635.857) | +0.05% | 7.965 (7.869–8.140) | +4.51% |
+| Both fusion phases | 632.311 (631.898–632.710) | −0.48% | 8.077 (7.847–8.137) | +5.99% |
+
+For this workload, retain the separate prefill path and the decode-only fusion
+candidate (`--shared-experts decode`). Prefill fusion has no observed PP gain;
+its TG variation does not qualify a decode optimization because decode is
+unchanged in that arm. Decode-only fusion has a positive observed TG result
+without a material PP change. This is a phase-specific candidate selection,
+not a default or original-reference quality acceptance. Arm order is sequential,
+not randomized; ranges are three observations, not confidence intervals.
+Each arm's three full256 outputs repeat exactly. Prefill-only preserves the
+baseline's full sequence, while decode fusion changes subsequent greedy IDs
+and therefore the routed workload; the TG difference is not an isolated kernel
+speedup. Long-context/reference-quality acceptance remains open. The earlier
+544.360/9.066 checkpoint uses different arithmetic and is not this baseline.
+
+[Complete values](benchmarks/2026-10-12/spark-shared-q8-phases/comparison.json),
+[all12 measurements](benchmarks/2026-10-12/spark-shared-q8-phases/comparison.csv)
+and [phase graph](benchmarks/2026-10-12/spark-shared-q8-phases/comparison.svg)
+retain durations, TTFT, samples, ranges and plan/binary/prompt identities.
+The local analyzer verifies36 collected hashes, the exact frozen plan and
+fresh two-scan closure. All eight plan/inference commands exit0. Original lease
+released05:03:07.617463 UTC; no owned process/group, GPU compute process or
+future grant remains, and model metadata is unchanged. The existing numerical
+checklists retain their numbering and scope; this closes the shared-Q8 8K
+phase comparison only.
+
 The original Q8 shared expert now has heterogeneous gate/up and down routes
 alongside IQ2/Q2. The C runtime and physical-token client expose independent
 `--shared-experts separate|prefill|decode|both` selection, default separate.

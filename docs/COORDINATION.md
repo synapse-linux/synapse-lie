@@ -1,5 +1,37 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark independent shared-Q8 phase comparison — October 12, 2026
+
+This window exits0: all eight commands complete, all three measured outputs
+repeat within each arm, and36 collected artifact hashes verify against the
+manifest. Phase rates are recorded separately in the progress document;
+decode-only fusion is retained as an8K performance candidate, with no PP
+benefit from prefill fusion and no original-reference quality/default change.
+Original lease released05:03:07.617463 UTC. Fresh two scans verify owned
+identities/groups absent, compute empty, original lease free and model metadata
+unchanged. No job, lease, reservation or future grant remains. Admission follows.
+
+The shared-Q8 R3 component/function window is strongly closed, original lease
+free at04:38:53.195261 UTC. Dedicated `.158` authorization conditionally admits
+`qwen38-shared-q8-perf8k-20261012-r1`, frozen plan SHA256
+`003f3c59b428a57909c4ab859ab25b6b3b3bc447f1d234f68beadba4a4fa7cab`.
+Four sequential arms use the same sealed client
+`ed955d25776f11b43979adb58d9c01ddb021ba075a52dd223c1816d296a88550`,
+original read-only Q2 GGUF and checked8192 physical-ID prompt: shared separate,
+prefill-only, decode-only and both. Grouped expert decode is fixed across arms.
+Context capacity262144 is distinct from the actual8192-token prompt. Each arm
+uses chunk2048, TG256, BF16 KV, one warmup and three measured resident-weight
+trials, four I/O workers/one submitting owner and90,000MiB device/host bounds.
+Per-trial/child bounds are600/900 seconds. Greedy repetitions must match within
+an arm; deliberately changed shared accumulation permits cross-arm output
+differences, which are recorded. Phase gains/regressions are judged separately;
+no randomized-order, confidence-interval or original-reference quality claim.
+Fresh host/boot/GPU/empty-compute/model-stat checks and original EX|NB lease
+66306:35395086 precede staging. Firmware-margin thermal/owned-tree pidfd
+observation, collection/hash and fresh two-scan/leasefree closure apply. No
+`.157`, build, payload hash/conversion, install, tuning, service, profiler,
+foreign termination or future grant is included.
+
 ## Dedicated Spark heterogeneous shared Q8 qualification — October 12, 2026
 
 R3 exits0: retained routed checks and24 heterogeneous phase oracles pass,

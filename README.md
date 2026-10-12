@@ -285,7 +285,15 @@ The shared Q8 expert can now join routed gate/up/SwiGLU and down with
 `--shared-experts separate|prefill|decode|both` (default `separate`). Prefill
 and decode are independent candidates; enabling one never enables the other.
 Component/functional qualification is tracked in the progress document;
-phase-specific performance acceptance is still required.
+the completed 8K comparison observes635.365/7.621 PP/TG token/s with separate
+shared experts, and635.659/7.965 with decode-only fusion (+4.51% TG).
+Prefill-only fusion observes633.060 PP token/s (−0.36%), so the selected
+performance candidate is `--shared-experts decode`, preserving separate prefill.
+These are three-measurement medians after one warmup, actual8192 prompt tokens,
+capacity262144 and255 timed decode calls from256 outputs. Changed cross-arm
+greedy outputs, sequential arm order and missing reference-quality/long-context
+acceptance limit the conclusion; the default remains separate.
+See [complete samples and phase graph](docs/PROGRESS.md#dgx-spark-antirez-qwen38-path--october-12-2026).
 The recurrent
 GDN branch binds source-typed projections around the shared CUDA
 GDN chain, and a single-branch HC write-back is available for recurrent outputs.
