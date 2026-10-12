@@ -111,14 +111,17 @@ static lie_status mtp_prime_batch(lie_glm53_session *s,uint32_t position,
     buffer **b=s->batch;
     lie_status status=lie_glm53_gpu_embedding_batch(s->gpu,b[GB_COLLAPSED],
         s->global[LIE_GLM53_TOKEN_EMBD],b[GB_TOKENS],n,e);
-    if(status==LIE_OK)status=lie_glm53_gpu_rms_batch(s->gpu,b[GB_HC0],
-        b[GB_COLLAPSED],s->weights[45][LIE_GLM53_NEXTN_ENORM],4096,n,e);
 #if LIE_GLM53_MTP_PRIME_NORMS
+    /* HC0 may point at FLAT's HC2 backing after the residual-buffer swaps. */
+    if(status==LIE_OK)status=lie_glm53_gpu_rms_batch(s->gpu,b[GB_NORM],
+        b[GB_COLLAPSED],s->weights[45][LIE_GLM53_NEXTN_ENORM],4096,n,e);
     if(status==LIE_OK)status=lie_glm53_gpu_rms_batch(s->gpu,b[GB_HC1],
         b[GB_HC1],s->weights[45][LIE_GLM53_NEXTN_HNORM],4096,n,e);
     if(status==LIE_OK)status=lie_glm53_gpu_concat_batch(s->gpu,b[GB_FLAT],
-        b[GB_HC0],b[GB_HC1],4096,n,e);
+        b[GB_NORM],b[GB_HC1],4096,n,e);
 #else
+    if(status==LIE_OK)status=lie_glm53_gpu_rms_batch(s->gpu,b[GB_HC0],
+        b[GB_COLLAPSED],s->weights[45][LIE_GLM53_NEXTN_ENORM],4096,n,e);
     if(status==LIE_OK)status=lie_glm53_gpu_concat_batch(s->gpu,b[GB_FLAT],
         b[GB_COLLAPSED],b[GB_HC1],4096,n,e);
 #endif

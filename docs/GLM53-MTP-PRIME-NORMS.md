@@ -30,3 +30,13 @@ apart from this switch; their hashes and local command exits are retained in
 the [build receipt](../config/glm53-mtp-prime-norms-build-20261012.json).
 The next qualification is a matched original-Q2 MTP ON/OFF comparison on
 `.157`, using identical physical token IDs and no concurrent GPU owner.
+
+The first original-model 16K attempt admitted correctly, but the first
+candidate request exited 1 before emitting a sample: `Invalid GLM batched
+concatenation buffers`. The optional FLAT/HC2 buffer alias can make `GB_HC0`
+refer to the concatenation output after the host residual-buffer swaps. The
+normalization path now stores the embedding in independent `GB_NORM`; this
+workspace is already live for the following predictor attention normalization.
+The baseline branch retains its original buffer use. The failed window is
+resource-closed and supplies no PP/TG result. The corrected Release candidate
+has been rebuilt locally; a new coordinated GPU comparison is required.

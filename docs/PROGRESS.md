@@ -10724,3 +10724,14 @@ device comparison must wait for a free, coordinated `.157` window.
 [Design and limits](GLM53-MTP-PRIME-NORMS.md). Matched Release ON/OFF
 `synapse-lie-bench` executables have also been saved on `.155`; all 60 GLM
 boolean CMake settings match except the new switch.
+
+The first `.157` MTP prime-norms 16K BAAB window stopped at candidate-a:
+`synapse-lie-bench` exited 1 with `Invalid GLM batched concatenation buffers`.
+No PP/TG comparison or quality conclusion was produced. Strong closure and
+external verification passed and all five original leases were released.
+Source inspection found that `GB_HC0` can alias `GB_FLAT` through the
+FLAT/HC2 reuse after HC buffer swaps; using it as the candidate's concat
+input violates the GPU API. The candidate now writes the normalized embedding
+to `GB_NORM`, an independent existing workspace. Debug and ASan/UBSan focused
+CTest groups pass 3/3 each; a corrected Release candidate is built on `.155`
+but awaits a fresh original-model comparison.

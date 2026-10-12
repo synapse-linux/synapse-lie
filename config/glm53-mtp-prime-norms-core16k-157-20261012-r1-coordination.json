@@ -1,0 +1,28 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-window-coordination.v1",
+  "plan_sha256": "c3c80b5a99dc7f3944e9c1e475f0a831fb05e3a5f18bc7a09b374cddcc7843c9",
+  "runtime_lease_barrier": true,
+  "peer_declaration_gate_bypassed_by_user": true,
+  "future_grant": false,
+  "user_authorization": {
+    "explicit": true,
+    "run_id": "glm53-mtp-prime-norms-core16k-157-20261012-r1",
+    "plan_sha256": "c3c80b5a99dc7f3944e9c1e475f0a831fb05e3a5f18bc7a09b374cddcc7843c9",
+    "basis": "User standing instruction to optimize antirez GLM decode and benchmark with lie-bench on .157 when free. Q2 block-cache8k r1 has strongly closed and released its five FDs; only predictor batch-prime norms differ."
+  },
+  "peer_notices": {
+    "q2_root": {
+      "thread": "01a0f71e-b42a-7f80-b04b-780e3c4bd45c",
+      "read_ack": false
+    },
+    "qwen36": {
+      "thread": "01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3",
+      "read_ack": false
+    },
+    "point": {
+      "thread": "01a0fb73-1367-7313-b771-6e721a4155bc",
+      "read_ack": false
+    }
+  }
+}
