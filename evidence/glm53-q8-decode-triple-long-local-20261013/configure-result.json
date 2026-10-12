@@ -1,0 +1,18 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "argv": [
+    "cmake",
+    "-C",
+    "cmake/glm53/KyojinCandidate.cmake",
+    "-S",
+    "cmake/glm53",
+    "-B",
+    "run/glm53-q8-decode-triple-long-local-20261013",
+    "-DLIE_GLM53_Q8_DECODE_TRIPLE_LONG=ON",
+    "-DBUILD_TESTING=ON",
+    "-DCMAKE_BUILD_TYPE=Release"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 1.3829372208565474,
+  "gpu_masked": true
+}

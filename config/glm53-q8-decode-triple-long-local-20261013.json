@@ -1,0 +1,57 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "binaries": {
+    "candidate": {
+      "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-q8-decode-triple-k8192-16384-iq2-pair-bn128-q2-down-bn64-packed-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-fused-decode-mhc-apply-prefill-cfg6f990e7ba8d1",
+      "build_info_exit_code": 0,
+      "bytes": 3454856,
+      "mode": "ar",
+      "path": "run/glm53-q8-decode-triple-long-local-20261013/synapse-lie-bench",
+      "sha256": "47a7056ebf82296accbfd9aca1ef8bae880a6bb324d8a8cd06242b4aaac8fda1"
+    },
+    "control": {
+      "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-iq2-pair-bn128-q2-down-bn64-packed-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-fused-decode-mhc-apply-prefill-cfg4085ef2bd1e0",
+      "build_info_exit_code": 0,
+      "bytes": 3445648,
+      "mode": "ar",
+      "path": "run/glm53-q2-down-bn64-packed-local-20261013/synapse-lie-bench",
+      "sha256": "48adac0059eb033ee4090bf7624984dab85d8d84372d58aadc403b59152468a3"
+    }
+  },
+  "build_exits": {
+    "build": 0,
+    "configure": 0,
+    "focused_ctest": 0,
+    "focused_ctest_count": 3
+  },
+  "candidate_option": "LIE_GLM53_Q8_DECODE_TRIPLE_LONG=ON",
+  "gpu_masked": true,
+  "model_opened": false,
+  "next_gate": "Matched original-Q2 C1 16K ABBA whole-request decode screen on .157, no MTP; PP unchanged-dispatch guard. Preserve K4096 two-group path.",
+  "original_model_performance_measured": false,
+  "phase": "AR decode only; original Q8_0/Q8_1 K8192 and K16384 vector projections",
+  "schema": "synapse-lie.glm53-q8-decode-triple-long-local.v1",
+  "selected_profile_option": "LIE_GLM53_Q8_DECODE_TRIPLE_LONG=OFF",
+  "source_commit_before_change": "715c534f",
+  "static_device_audit": "evidence/glm53-q8-decode-triple-long-local-20261013/static-device-audit.json",
+  "static_group_coverage": {
+    "256": {
+      "ordered_coverage": true,
+      "standard_groups": 16,
+      "triple_full_iterations": 10,
+      "triple_tail_groups": 2
+    },
+    "512": {
+      "ordered_coverage": true,
+      "standard_groups": 32,
+      "triple_full_iterations": 21,
+      "triple_tail_groups": 1
+    }
+  },
+  "static_vgpr": {
+    "standard": 19,
+    "triple": 25
+  },
+  "static_vgpr_spills": 0,
+  "upstream_kyojin_pin": "9b43d671640f227277dad68002679f9857aba336"
+}

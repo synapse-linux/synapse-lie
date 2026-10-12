@@ -51,15 +51,16 @@ void q8_decode_pipeline(const block_q8_0 *__restrict__ weights,
     if(lane==0)output[row]=isfinite(sum)?sum:0.0f;
 }
 
-/* Decode-only Kyojin scheduling trial for the dominant 4096-column shape.
+/* Decode-only Kyojin scheduling trial for selected original-Q8 shapes.
  * Keep original Q8_0/Q8_1 arithmetic and accumulation order, but make three
- * independent eight-block groups available before consuming them. K=4096 has
- * 128 blocks: five 24-block iterations plus one eight-block tail. */
+ * independent eight-block groups available before consuming them. K=4096
+ * has five 24-block iterations plus an eight-block tail; the long shapes
+ * reuse the same ordered loop with a bounded tail. */
 template<unsigned Columns> __launch_bounds__(32,1) static __global__
 void q8_decode_pipeline_triple(const block_q8_0 *__restrict__ weights,
     const block_q8_1 *__restrict__ input,float *__restrict__ output,
     uint32_t rows) {
-    static_assert(Columns==4096);
+    static_assert(Columns==4096 || Columns==8192 || Columns==16384);
     constexpr unsigned blocks=Columns/32;
     const unsigned row=blockIdx.x;
     if(row>=rows)return;

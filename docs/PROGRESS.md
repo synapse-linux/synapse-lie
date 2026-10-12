@@ -1,5 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM Q8 long-shape decode lookahead candidate — 2026-10-13
+
+The negative K4096 three-group screen does not determine K8192/K16384.
+`LIE_GLM53_Q8_DECODE_TRIPLE_LONG` is a separate default-OFF option for only
+those two original-Q8_0/Q8_1 decode projections. It makes three independent
+eight-block loads available before their ordered dot products; K4096 remains
+on the selected two-group path. The same arithmetic, packed activations,
+output and one-token dispatch contract are retained.
+
+A GPU-masked Release build and three focused CTests passed on localhost. The
+existing K8192/K16384 two-group device functions are byte-identical between
+the saved control and new candidate. New three-group functions use 25 VGPR
+against 19 for the two-group functions, with zero spills and zero LDS. A
+static block-order check covers all 256/512 Q8 blocks exactly once and in
+the same order. No model/GPU inference was run for this local receipt; a
+matched original-Q2 C1 screen must establish any AR TG benefit.
+[Local receipt](../config/glm53-q8-decode-triple-long-local-20261013.json).
+
 ## GLM original-Q2 down BN64 prefill screen — 2026-10-13
 
 The matched antirez GLM Q2 16K C1/chunk2048/TG128/cache0/no-MTP ABBA screen

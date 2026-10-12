@@ -27,6 +27,20 @@ extern "C" int lie_glm53_qwen_q8_pipeline_launch(void *stream,
         return static_cast<int>(hipGetLastError());
     }
 #endif
+#if LIE_GLM53_Q8_DECODE_TRIPLE_LONG
+    if(columns==8192 || columns==16384) {
+        if(columns==8192)
+            hipLaunchKernelGGL((glm53_qwen::q8_decode_pipeline_triple<8192>),
+                dim3(rows),dim3(32),0,static_cast<hipStream_t>(stream),
+                static_cast<const glm53_qwen::block_q8_0 *>(weights),
+                static_cast<const glm53_qwen::block_q8_1 *>(packed),out,rows);
+        else hipLaunchKernelGGL((glm53_qwen::q8_decode_pipeline_triple<16384>),
+                dim3(rows),dim3(32),0,static_cast<hipStream_t>(stream),
+                static_cast<const glm53_qwen::block_q8_0 *>(weights),
+                static_cast<const glm53_qwen::block_q8_1 *>(packed),out,rows);
+        return static_cast<int>(hipGetLastError());
+    }
+#endif
 #define Q8_PIPE(K) case K: hipLaunchKernelGGL((glm53_qwen::q8_decode_pipeline<K>), \
     dim3(rows),dim3(32),0,static_cast<hipStream_t>(stream), \
     static_cast<const glm53_qwen::block_q8_0 *>(weights), \

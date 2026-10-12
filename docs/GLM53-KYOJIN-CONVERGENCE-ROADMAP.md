@@ -166,6 +166,9 @@ screen; do not re-run a workload just to repair its local evidence path.
    exact toggle stays OFF. Preserve the existing two-group winner. Analyze
    Q8 activation/weight reuse and reached K8192/K16384 schedules separately;
    the negative K4096 result does not exclude different shape adaptations.
+   A separate K8192/K16384 three-group candidate now passes local Release
+   build and static audit (25 versus 19 VGPR, zero spills); its model TG
+   screen remains pending.
 2. Compose decode-only mHC fusion and paired-head DSA on one fixed current
    parent; their isolated gains were measured on older parents and cannot be
    summed.
