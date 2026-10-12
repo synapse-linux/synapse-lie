@@ -1,0 +1,5 @@
+EXACT NON USE .157 for halo-q2-readiness-profile8k-20261012-r1 only.
+Plan SHA256: ebb8b1eaef632d2b13496020cc150712b7166bb052292aa2fce81ec3abcd0713.
+Owner: Synapse LIE GLM process. I have no .157 stage, job, GPU client, FD, lease, waiter, reservation or conflicting window. I will not stage or use .157, acquire any .157 FD/lease, create a waiter, or reserve .157 during this exact Q2 readiness-profiling scope, from its five-FD-before-stage admission through the six planned Q2 C1 walks, collection, independent review, owned-workload retirement, strong closure, release of all five FDs, external keeper verification and final GLM notice.
+
+This declaration applies only to the exact plan hash above. It is not an admission, speaks only for this GLM process, and grants no future window. My local GLM source review and masked local build metadata work continue without GPU use.

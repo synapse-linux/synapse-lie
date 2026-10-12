@@ -232,7 +232,63 @@
     "mode": "AR",
     "warmups": 0,
     "repetitions_per_arm": 2,
-    "order": "ABBA per comparison"
+    "order": "ABBA per comparison",
+    "required_core_argv": [
+      "--suite",
+      "core",
+      "--tokens-file",
+      "physical-ids.json",
+      "--context",
+      "16512",
+      "--chunk",
+      "2048",
+      "--users",
+      "1",
+      "--tg",
+      "128",
+      "--warmups",
+      "0",
+      "--repetitions",
+      "1",
+      "--timeout-ms",
+      "300000",
+      "--kv-cache-ram-mb",
+      "0"
+    ],
+    "chunk_note": "All three binaries report build default prefill_chunk=4096 because KyojinCandidate enables the optional planner. Every benchmark request must explicitly pass --chunk 2048; reviewer must reject any identity that does not report 2048.",
+    "model_path": "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+    "mode_contract": "AR, no --model-mtp and no MTP draft tokens",
+    "cache_argument": [
+      "--kv-cache-ram-mb",
+      "0"
+    ],
+    "request_template": [
+      "synapse-lie-bench",
+      "--suite",
+      "core",
+      "--model",
+      "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+      "--tokens-file",
+      "physical-ids.json",
+      "--context",
+      "16512",
+      "--chunk",
+      "2048",
+      "--users",
+      "1",
+      "--tg",
+      "128",
+      "--warmups",
+      "0",
+      "--repetitions",
+      "1",
+      "--timeout-ms",
+      "300000",
+      "--kv-cache-ram-mb",
+      "0",
+      "--output",
+      "evidence/<tag>.jsonl"
+    ]
   },
   "performance_run_performed": false,
   "model_opened": false,
@@ -248,6 +304,7 @@
     "All three HIP-linked Release binaries compiled; --build-info opened no model.",
     "CMakeCache comparison proves each planned pair differs in exactly one switch.",
     "No projected gain is recorded for a compile-only candidate.",
-    "Historical scale reuse result belongs to a different parent and is not reused as an effect estimate."
+    "Historical scale reuse result belongs to a different parent and is not reused as an effect estimate.",
+    "Verified both normal and --suite core help; the core runner accepts --chunk 2048 and it overrides the candidate build default 4096. The frozen run must also pass --kv-cache-ram-mb 0 explicitly."
   ]
 }

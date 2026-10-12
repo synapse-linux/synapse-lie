@@ -144,6 +144,10 @@ are not performance results; the next step needs fresh `.157` admission and
 the unchanged physical-ID/C1/chunk2048/TG128/cache0/AR contract. The full
 binary identity, profile cache, commands and exact comparison fields are in
 the [build-pair receipt](../config/glm53-kyojin-roadmap-build-pair-20261012.json).
+The candidate build advertises a 4096 default because the Kyojin profile
+enables that planner; the benchmark accepts an explicit `--chunk 2048`
+override. Every run must pass that override and `--kv-cache-ram-mb 0`, then
+verify `prefill_chunk=2048` in the emitted identity before accepting its rate.
 
 The two profiling requests exited zero. The frozen remote reviewer exited one
 on a CSV-selection bug; the corrected hash-verified offline replay passed.
