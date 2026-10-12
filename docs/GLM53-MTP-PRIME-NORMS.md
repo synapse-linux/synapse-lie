@@ -40,3 +40,4 @@ workspace is already live for the following predictor attention normalization.
 The baseline branch retains its original buffer use. The failed window is
 resource-closed and supplies no PP/TG result. The corrected Release candidate
 has been rebuilt locally; a new coordinated GPU comparison is required.
+[Corrected build receipt](../config/glm53-mtp-prime-norms-r2-build-20261012.json).
