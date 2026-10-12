@@ -70,6 +70,15 @@ int main(void) {
         z.logits_bytes==logits_bytes&&z.ple_words_host_bytes==ple_bytes&&
         z.status_words_bytes==status_bytes&&z.inverse_frequency_bytes==128&&
         z.tile_control_bytes==8);
+    /* Multi-slot decode keeps joined H/PSS rows while staging one vocabulary
+     * output per request, smaller than the maximum graph row capacity. */
+    o.head_rows=4u;
+    assert(lie_cuda_qwen4exp_graph_init_plan(&model,&o,&z,&error)==LIE_OK);
+    assert(z.h_bytes==h_bytes&&z.pss_bytes==pss_bytes&&
+        z.logits_bytes==(uint64_t)4u*VOCAB*sizeof(uint16_t));
+    o.head_rows=ROWS+1u;
+    assert(lie_cuda_qwen4exp_graph_init_plan(&model,&o,&z,&error)==LIE_INVALID);
+    o.head_rows=1u;
 
     lie_cuda_qwen4exp_decoder_layer layers[LAYERS];
     lie_cuda_qwen4exp_recurrent_layer_args recurrent[LAYERS];

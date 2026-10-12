@@ -75,7 +75,7 @@ lie_status lie_cuda_qwen4exp_graph_init_plan(const lie_qwen4exp_gguf *model,
     if(s!=LIE_OK)return s;
     if(!o||!out||o->abi_version!=LIE_CUDA_QWEN4EXP_GRAPH_INIT_ABI||
        o->struct_bytes!=sizeof(*o)||!o->rows||o->rows>MAX_LAYER_ROWS||
-       (o->head_rows!=1u&&o->head_rows!=o->rows)||
+       !o->head_rows||o->head_rows>o->rows||
        (o->kv_bits!=0u&&o->kv_bits!=4u&&o->kv_bits!=8u)||
        o->qsa_tile_rows>256u||o->qsa_tile_rows>o->rows||
        o->output_f32>1u||o->reserved||

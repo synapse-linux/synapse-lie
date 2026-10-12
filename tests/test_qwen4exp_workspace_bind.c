@@ -276,12 +276,14 @@ int main(void) {
     lie_cuda_memory memory={.stream=&stream_marker};
     lie_cuda_qwen4exp_workspace *owner=NULL;
     assert(lie_cuda_qwen4exp_workspace_create(&memory,&layout,&owner,&error)==LIE_OK);
+    head_mixer.rows=2u; /* Per-slot head rows over the joined decoder rows. */
     lie_status bind_status=lie_cuda_qwen4exp_workspace_decoder_bind(&decoder,
         &head_mixer,&ple,owner,&error);
     if(bind_status!=LIE_OK)fprintf(stderr,"workspace bind: status=%d %s\n",bind_status,error.message);
     assert(bind_status==LIE_OK);
     assert(head_mixer.up_output.data&&
         head_mixer.up_output.bytes==(uint64_t)ROWS*10240u*2u);
+    assert(head_mixer.rows==2u);
     assert(head_mixer.q8_partials.data&&
         head_mixer.q8_partials.bytes==q8_partials->request.bytes);
     assert(recurrent[0].attention_readout.q8_partials.data==

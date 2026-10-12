@@ -47,8 +47,14 @@ typedef enum {
     LIE_QWEN4EXP_RUNTIME_PLE_IO,
     LIE_QWEN4EXP_RUNTIME_FORWARD,
     LIE_QWEN4EXP_RUNTIME_READY,
-    LIE_QWEN4EXP_RUNTIME_FAILED
+    LIE_QWEN4EXP_RUNTIME_FAILED,
+    LIE_QWEN4EXP_RUNTIME_COHORT_PLE_ADMISSION,
+    LIE_QWEN4EXP_RUNTIME_COHORT_PLE_IO,
+    LIE_QWEN4EXP_RUNTIME_COHORT_FORWARD,
+    LIE_QWEN4EXP_RUNTIME_COHORT_ACCEPT
 } lie_cuda_qwen4exp_runtime_phase;
+typedef struct { uint32_t slot; int32_t physical_token_id; }
+    lie_cuda_qwen4exp_runtime_cohort_item;
 typedef struct {
     lie_cuda_qwen4exp_runtime_phase phase;
     lie_cuda_qwen_state_status state;
@@ -100,6 +106,15 @@ lie_status lie_cuda_qwen4exp_runtime_begin_window(lie_cuda_qwen4exp_runtime *,
 lie_status lie_cuda_qwen4exp_runtime_begin_slot_window(lie_cuda_qwen4exp_runtime *,
     uint32_t slot,const int32_t *physical_token_ids,uint32_t rows,uint32_t mode,
     uint32_t logits,lie_error *);
+/* Begin one decode row for each listed request slot and execute them as one
+ * shared Q2 forward. Slots must be unique and count must be 2..state_slots.
+ * Each request keeps independent State/KV/PLE/GDN parity; one joined QSA/GDN/
+ * PLE forward runs on the shared stream. PLE admission and `advance` remain
+ * nonblocking. On READY, cohort_logits_copy returns rows in input order.
+ * This decode cohort waits for the PLE gather before starting model compute. */
+lie_status lie_cuda_qwen4exp_runtime_begin_decode_cohort(
+    lie_cuda_qwen4exp_runtime *,const lie_cuda_qwen4exp_runtime_cohort_item *,
+    uint32_t count,lie_error *);
 lie_status lie_cuda_qwen4exp_runtime_slot_snapshot(lie_cuda_qwen4exp_runtime *,
     uint32_t slot,lie_cuda_qwen_state_status *,lie_cuda_qwen_cache_status *,lie_error *);
 /* IDLE only. Reset and shrink one request State to its original initial
@@ -127,6 +142,12 @@ lie_status lie_cuda_qwen4exp_runtime_advance(lie_cuda_qwen4exp_runtime *,
 lie_status lie_cuda_qwen4exp_runtime_logits_copy(lie_cuda_qwen4exp_runtime *,
     void *host_logits,size_t bytes,uint32_t *vocabulary,uint32_t *output_f32,
     lie_error *);
+/* Copies all committed cohort rows contiguously in original item order and
+ * returns the matching slot IDs. A successful copy consumes READY. */
+lie_status lie_cuda_qwen4exp_runtime_cohort_logits_copy(
+    lie_cuda_qwen4exp_runtime *,void *host_logits,size_t bytes,uint32_t *slots,
+    uint32_t slot_capacity,uint32_t *count,uint32_t *vocabulary,
+    uint32_t *output_f32,lie_error *);
 /* Retire a committed window without a device-to-host copy, including windows
  * begun with begin_no_logits. */
 lie_status lie_cuda_qwen4exp_runtime_logits_discard(

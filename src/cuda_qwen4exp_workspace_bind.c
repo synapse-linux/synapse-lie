@@ -614,7 +614,7 @@ lie_status lie_cuda_qwen4exp_workspace_decoder_bind(
        a->layer_count!=LIE_QWEN4EXP_Q2_LAYERS||
        head_mixer->abi_version!=LIE_CUDA_QWEN4EXP_HC_READOUT_ABI||
        head_mixer->struct_bytes!=sizeof(*head_mixer)||
-       (head_mixer->rows!=1u&&head_mixer->rows!=a->rows)||
+       !head_mixer->rows||head_mixer->rows>a->rows||
        !empty(head_mixer->up_output))
         return fail(e,LIE_INVALID,"Invalid Qwen4Exp decoder workspace bind input");
     lie_cuda_qwen4exp_workspace_layout expected;

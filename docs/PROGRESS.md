@@ -67,9 +67,14 @@ allocations are charged against the existing host/device/graph budgets and
 have checked retirement after stream drain, including partial-create cleanup.
 A new H2D primitive checks token bounds and pinned HOST/device pointer types
 before queueing the contiguous embedding IDs; its mock-CUDA contract checks
-copy geometry, alias/bounds refusal and CUDA submission failure. Runtime still
-does not call the token/QSA upload, joined PLE, GDN begin, submit/poll or State
-commit helpers.
+copy geometry, alias/bounds refusal and CUDA submission failure. The runtime
+now calls these cohort pieces for one-row decode: QSA prepare/upload, joined
+PLE staging, shared GDN begin/bind, token-ID H2D, workspace binding, collective
+submit/poll/accept and ordered per-slot logits publication. The current source
+path passes strict C17 syntax and existing dispatch/cohort CPU contracts. The
+runtime itself has not had a CUDA build or original-model run; PLE gather still
+precedes model compute, and capture, mixed prefill/decode, cohort sampling and
+client-level transactional error recovery remain open.
 
 The shared sampling owner is no longer provisioned as a one-slot resource when
 the runtime owns multiple request States. It allocates the bounded per-slot
@@ -87,10 +92,8 @@ descriptors, then queues the three H2D table copies on the State stream. The
 layout is published only after success and prior layer pointers are restored
 if state borrowing or upload submission fails. Its CPU contract injects an
 upload failure and verifies rollback. The CUDA uploader remains mocked in
-this contract; MultiDecoder does not invoke the primitive yet, and runtime
-must drain/retire a cohort after any partially submitted upload before reusing
-its loans. This closes the preparation API gap, not runtime integration or GPU
-qualification.
+this contract; the newly connected runtime invokes it, but CUDA consumption
+and partial-upload recovery still require device qualification.
 
 The TensorFold request/KV memory policy is now restored as a separate C17
 `lie_qwen_request_policy` contract, distinct from LIE's text-prefix/protocol
