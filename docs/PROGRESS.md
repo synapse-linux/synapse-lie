@@ -11138,6 +11138,15 @@ not a workload failure. A matched original-model ABBA comparison remains
 pending a frozen plan and coordinated `.157` window; no GPU command ran.
 [Control/candidate build receipt](../config/glm53-kyojin-ar-profile-pair-local-build-20261012.json).
 
+An MTP-ready generic control has also compiled with MTP admission, batched
+prefill, Qwen MMQ and prefill submission scopes enabled, so it can be paired
+against the same integrated candidate in a later MTP-specific run. The first
+two CMake attempts exposed these explicit dependency gates and exited 1; the
+corrected configure and build pass. This still does not establish MTP runtime
+or performance: both binaries' current `--build-info` describe AR and list
+MTP unsupported for that suite. No model or GPU was used.
+[MTP-capable local build receipt](../config/glm53-kyojin-mtp-profile-local-build-20261012.json).
+
 The canonical 2K C1 ABBA plan was frozen as
 `glm53-hc-apply-prefill-core2k-157-20261012-r1` (SHA256
 `cb0683f631c012176a7f3326496d0bc724b1530c71fdfb0e52f2fd6c51a0f456`). It
