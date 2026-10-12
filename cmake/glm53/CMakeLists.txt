@@ -74,6 +74,7 @@ option(LIE_GLM53_Q8_PLACEMENT_FIXTURE "Build original-weight Q8 placement compon
 option(LIE_GLM53_INDEX_ROW4 "Experimental exact-order F32 four-row DSA prefill scorer" OFF)
 option(LIE_GLM53_DECODE_INDEX_WAVE "Measured eight-wave F32 head scorer for single-token DSA decode (OFF selects scalar control)" ON)
 option(LIE_GLM53_DSA_DECODE_SPLIT "Experimental split-key DSA latent decode with partial softmax combine" OFF)
+option(LIE_GLM53_DSA_DECODE_PAIR_HEADS "Share F16 DSA key loads across two AR decode heads per split" OFF)
 option(LIE_GLM53_DSA_VERIFY_SPLIT "Experimental split-key DSA attention for multi-query MTP verification" OFF)
 option(LIE_GLM53_PV_SUM_IN_PV "Experimental sparse attention PV normalization reuse" OFF)
 option(LIE_GLM53_PV_PACKED_PROBS "Experimental paired F16 sparse PV probability stores" OFF)
@@ -129,6 +130,9 @@ if(LIE_GLM53_BATCH_STAGE_REUSE AND NOT LIE_GLM53_BATCH_PREFILL)
 endif()
 if(LIE_GLM53_DSA_DECODE_SPLIT AND NOT LIE_GLM53_BATCH_PREFILL)
   message(FATAL_ERROR "Split-key DSA decode requires the explicit Flash session path")
+endif()
+if(LIE_GLM53_DSA_DECODE_PAIR_HEADS AND NOT LIE_GLM53_DSA_DECODE_SPLIT)
+  message(FATAL_ERROR "Paired DSA decode heads require split-key DSA decode")
 endif()
 if(LIE_GLM53_DSA_VERIFY_SPLIT AND (NOT LIE_GLM53_BATCH_PREFILL OR NOT LIE_GLM53_MTP))
   message(FATAL_ERROR "Split-key DSA verification requires batched prefill and MTP")
@@ -288,6 +292,7 @@ target_compile_definitions(lie_glm53 PUBLIC
   LIE_GLM53_BATCH_FLAT_HC2_ALIAS=$<BOOL:${LIE_GLM53_BATCH_FLAT_HC2_ALIAS}>
   LIE_GLM53_BATCH_STAGE_REUSE=$<BOOL:${LIE_GLM53_BATCH_STAGE_REUSE}>
   LIE_GLM53_DSA_DECODE_SPLIT=$<BOOL:${LIE_GLM53_DSA_DECODE_SPLIT}>
+  LIE_GLM53_DSA_DECODE_PAIR_HEADS=$<BOOL:${LIE_GLM53_DSA_DECODE_PAIR_HEADS}>
   LIE_GLM53_DSA_VERIFY_SPLIT=$<BOOL:${LIE_GLM53_DSA_VERIFY_SPLIT}>)
 target_link_libraries(lie_glm53 PUBLIC PkgConfig::PCRE2)
 add_executable(synapse-lie-glm53-inspect "${LIE_ROOT}/tools/glm53_inspect.c")
@@ -346,6 +351,7 @@ if(LIE_GLM53_HIP)
     LIE_GLM53_INDEX_ROW4=$<BOOL:${LIE_GLM53_INDEX_ROW4}>
     LIE_GLM53_DECODE_INDEX_WAVE=$<BOOL:${LIE_GLM53_DECODE_INDEX_WAVE}>
     LIE_GLM53_DSA_DECODE_SPLIT=$<BOOL:${LIE_GLM53_DSA_DECODE_SPLIT}>
+    LIE_GLM53_DSA_DECODE_PAIR_HEADS=$<BOOL:${LIE_GLM53_DSA_DECODE_PAIR_HEADS}>
     LIE_GLM53_DSA_VERIFY_SPLIT=$<BOOL:${LIE_GLM53_DSA_VERIFY_SPLIT}>)
   if(LIE_GLM53_INDEX_ROW4)
     set_source_files_properties("${LIE_ROOT}/tests/glm53_index_row4_gpu.hip.cpp" PROPERTIES LANGUAGE HIP)

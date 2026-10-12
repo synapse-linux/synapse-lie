@@ -3,6 +3,9 @@
 #ifndef LIE_GLM53_DSA_DECODE_SPLIT
 #define LIE_GLM53_DSA_DECODE_SPLIT 0
 #endif
+#ifndef LIE_GLM53_DSA_DECODE_PAIR_HEADS
+#define LIE_GLM53_DSA_DECODE_PAIR_HEADS 0
+#endif
 __global__ static void latent_store(__half *cache,const float *x,unsigned pos) {
     pos+=blockIdx.x;x+=static_cast<size_t>(blockIdx.x)*512;
     unsigned i=threadIdx.x;
@@ -158,6 +161,7 @@ extern "C" lie_status lie_glm53_gpu_latent_attention(lie_glm53_gpu *g,lie_glm53_
 /* Kyojin's pinned DSA decode splits the selected-key range into independent
  * softmax partials, then combines (m,l,acc). This original-format HIP port
  * keeps LIE's F32 query, F16 latent cache and selected-ID representation. */
+#if !LIE_GLM53_DSA_DECODE_PAIR_HEADS
 __launch_bounds__(256) __global__ static void latent_attention_split(
     float *scratch,const float *low,const __half *cache,const int32_t *ids,
     unsigned visible,unsigned selected_count) {
@@ -233,6 +237,106 @@ __launch_bounds__(256) __global__ static void latent_attention_split(
         acc[j]=sum;
     }
 }
+#endif
+#if LIE_GLM53_DSA_DECODE_PAIR_HEADS
+/* Kyojin's head-tiled decode principle adapted to original GLM F16 KV.
+ * A CTA owns adjacent heads and reads each selected key fragment once. The
+ * existing split-combine kernel and scratch ABI remain the control. */
+__launch_bounds__(256) __global__ static void latent_attention_split_pair(
+    float *scratch,const float *low,const __half *cache,const int32_t *ids,
+    unsigned visible,unsigned selected_count) {
+    const unsigned head=blockIdx.x*2,split=blockIdx.y,tid=threadIdx.x;
+    const unsigned chunk=(selected_count+LIE_GLM53_DSA_DECODE_SPLITS-1)/
+        LIE_GLM53_DSA_DECODE_SPLITS;
+    const unsigned first=split*chunk,last=min(first+chunk,selected_count);
+    const unsigned warp=tid>>5U,lane=tid&31U;
+    __shared__ float reduction[2][256],scores[2][129];
+    float q0[16],q1[16];
+#pragma unroll
+    for(unsigned d=0;d<16;++d) {
+        q0[d]=low[(size_t)head*512+lane+d*32];
+        q1[d]=low[(size_t)(head+1)*512+lane+d*32];
+    }
+    float maximum0=-INFINITY,maximum1=-INFINITY;
+    for(unsigned base=first;base<last;base+=8) {
+        const unsigned slot=base+warp;
+        const int32_t row=slot<last?ids[slot]:-1;
+        float score0=0,score1=0;
+        if(row>=0 && static_cast<unsigned>(row)<visible) {
+#pragma unroll
+            for(unsigned d=0;d<16;++d) {
+                const float kv=__half2float(cache[(size_t)(unsigned)row*512+lane+d*32]);
+                score0=fmaf(q0[d],kv,score0);
+                score1=fmaf(q1[d],kv,score1);
+            }
+            for(unsigned offset=16;offset;offset>>=1) {
+                score0+=__shfl_down(score0,offset,32);
+                score1+=__shfl_down(score1,offset,32);
+            }
+            if(!lane) {
+                score0*=0.0625f;score1*=0.0625f;
+                scores[0][slot-first]=score0;scores[1][slot-first]=score1;
+                maximum0=fmaxf(maximum0,score0);
+                maximum1=fmaxf(maximum1,score1);
+            }
+        } else if(!lane && slot<last) {
+            scores[0][slot-first]=-INFINITY;
+            scores[1][slot-first]=-INFINITY;
+        }
+    }
+    __syncthreads();
+    reduction[0][tid]=lane==0?maximum0:-INFINITY;
+    reduction[1][tid]=lane==0?maximum1:-INFINITY;
+    __syncthreads();
+    for(unsigned stride=128;stride;stride>>=1) {
+        if(tid<stride) {
+            reduction[0][tid]=fmaxf(reduction[0][tid],reduction[0][tid+stride]);
+            reduction[1][tid]=fmaxf(reduction[1][tid],reduction[1][tid+stride]);
+        }
+        __syncthreads();
+    }
+    maximum0=reduction[0][0];maximum1=reduction[1][0];
+    __syncthreads();
+    const size_t partial0=(size_t)head*LIE_GLM53_DSA_DECODE_SPLITS+split;
+    const size_t partial1=partial0+LIE_GLM53_DSA_DECODE_SPLITS;
+    float *meta0=scratch+partial0*2,*meta1=scratch+partial1*2;
+    float *acc0=scratch+(size_t)64*LIE_GLM53_DSA_DECODE_SPLITS*2+partial0*512;
+    float *acc1=scratch+(size_t)64*LIE_GLM53_DSA_DECODE_SPLITS*2+partial1*512;
+    const bool valid0=isfinite(maximum0),valid1=isfinite(maximum1);
+    float total0=0,total1=0;
+    for(unsigned slot=first+tid;slot<last;slot+=256) {
+        const unsigned local=slot-first;
+        if(valid0) {scores[0][local]=expf(scores[0][local]-maximum0);total0+=scores[0][local];}
+        if(valid1) {scores[1][local]=expf(scores[1][local]-maximum1);total1+=scores[1][local];}
+    }
+    reduction[0][tid]=total0;reduction[1][tid]=total1;
+    __syncthreads();
+    for(unsigned stride=128;stride;stride>>=1) {
+        if(tid<stride) {
+            reduction[0][tid]+=reduction[0][tid+stride];
+            reduction[1][tid]+=reduction[1][tid+stride];
+        }
+        __syncthreads();
+    }
+    if(!tid) {
+        meta0[0]=maximum0;meta0[1]=valid0?reduction[0][0]:0;
+        meta1[0]=maximum1;meta1[1]=valid1?reduction[1][0]:0;
+    }
+    __syncthreads();
+    for(unsigned j=tid;j<512;j+=256) {
+        float sum0=0,sum1=0;
+        for(unsigned slot=first;slot<last;++slot) {
+            const int32_t row=ids[slot];
+            if(row>=0 && static_cast<unsigned>(row)<visible) {
+                const float kv=__half2float(cache[(size_t)(unsigned)row*512+j]);
+                if(valid0)sum0=fmaf(scores[0][slot-first],kv,sum0);
+                if(valid1)sum1=fmaf(scores[1][slot-first],kv,sum1);
+            }
+        }
+        acc0[j]=sum0;acc1[j]=sum1;
+    }
+}
+#endif
 __launch_bounds__(256) __global__ static void latent_attention_split_combine(
     float *out,const float *scratch) {
     const unsigned h=blockIdx.x,tid=threadIdx.x;
@@ -294,11 +398,19 @@ extern "C" lie_status lie_glm53_gpu_latent_attention_split(
             return fail(e,LIE_INVALID,"Aliased GLM split DSA buffers");
     }
     const unsigned selected_count=visible<=2048?visible:2051;
+#if LIE_GLM53_DSA_DECODE_PAIR_HEADS
+    hipLaunchKernelGGL(latent_attention_split_pair,
+        dim3(32,LIE_GLM53_DSA_DECODE_SPLITS),dim3(256),0,g->stream,
+        reinterpret_cast<float *>(scratch->data),low->data,
+        reinterpret_cast<const __half *>(cache->data),
+        reinterpret_cast<const int32_t *>(selected->data),visible,selected_count);
+#else
     hipLaunchKernelGGL(latent_attention_split,
         dim3(64,LIE_GLM53_DSA_DECODE_SPLITS),dim3(256),0,g->stream,
         reinterpret_cast<float *>(scratch->data),low->data,
         reinterpret_cast<const __half *>(cache->data),
         reinterpret_cast<const int32_t *>(selected->data),visible,selected_count);
+#endif
     s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;
     hipLaunchKernelGGL(latent_attention_split_combine,dim3(64),dim3(256),0,
         g->stream,out->data,reinterpret_cast<const float *>(scratch->data));

@@ -669,6 +669,13 @@ AR-reachable Q8 work takes priority. An AR run of this exact short-row switch
 would exercise identical kernels in both arms and could not establish its
 benefit. [Build pair](../config/glm53-q8-short-rows-mtp-build-20261012.json).
 
+The next AR-reachable source slice instead adapts Kyojin's head-tiled DSA
+decode. The opt-in original-format pair-head kernel shares each selected F16
+latent row across adjacent heads in the 16-way split path, retaining LIE's
+existing per-head scratch and combine. A masked ON/OFF build pair is saved;
+the GPU effect and full-model rate are still unmeasured. Keep this distinct
+from the MTP head-batching result. [Design and build](GLM53-DSA-DECODE-PAIR-HEADS.md).
+
 Milestones 1–3 are the prefill track. Milestone 1's matched performance screen
 is now complete but remains unqualified statistically; the next device
 measurement isolates AR versus MTP with KDA fusion disabled.

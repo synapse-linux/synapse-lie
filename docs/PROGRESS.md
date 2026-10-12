@@ -10778,3 +10778,12 @@ the same GGUF inode for target and embedded layer-45 predictor and loads it
 once. The next performance work prioritizes plain AR for any shared
 optimization; a no-MTP run cannot evaluate this particular short-row kernel
 because its dispatch requires two or three rows. [Build receipt](../config/glm53-q8-short-rows-mtp-build-20261012.json).
+
+An opt-in AR-only DSA split candidate now handles adjacent heads in one CTA,
+sharing original-format F16 key/value loads. The existing per-head scratch
+and combine are retained; MTP verification and prefill use their existing
+routes. Two Release executables compiled on `.155` with GPU devices masked;
+62 GLM boolean settings differ only in `LIE_GLM53_DSA_DECODE_PAIR_HEADS`.
+Both masked build-info calls exit 0. No original-model GPU rate is claimed.
+[Design](GLM53-DSA-DECODE-PAIR-HEADS.md),
+[binary hashes](../config/glm53-dsa-decode-pair-heads-build-20261012.json).
