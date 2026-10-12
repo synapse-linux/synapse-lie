@@ -10994,3 +10994,14 @@ dry-check, in addition to checking plan/run/reviewer constants and every
 source, input, binary and predecessor hash. The complete pre-SSH dry-check
 passes. R6 plan SHA256 is
 `c2ba7b1fe910c6850b7a0a6e345ee32327a8862d724f3b8bd4c48c2c17d33952`.
+
+R6 passed local gates and reached `.157`; remote admission stopped before
+stage with exit1. A read-only follow-up confirmed CPU37C, 131 GB available RAM,
+empty KFD, unchanged model stat and the expected Q2 release at registry tail.
+The assertion was a schema mismatch: Q2 records the five released leases as
+five path/device/inode objects. The exact remote failure is retained at
+`evidence/glm53-greedy-argmax-wave-core2k-157-20261012-r6/remote-preflight-failure.json`.
+R7 compares those five receipt tuples against the frozen lease identities. Its
+full local pre-SSH validation, including the same coordination function and
+lease-schema comparison, passes. R7 plan SHA256 is
+`413768e7954547a0c8dfdd06b07302692e25499284dc2b73f4d1106cbe76aea2`.
