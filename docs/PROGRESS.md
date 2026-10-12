@@ -33,6 +33,14 @@ the strong closure/release receipts pass. Two samples per arm make this a
 promising decode screen, not a stable qualification; the next comparison uses
 the same binaries and a canonical 16K physical prompt. [Samples and receipt](../config/glm53-hc-fused-decode-core2k-157-20261012-r1-results.json).
 
+The same pair then completed a 16K ABBA confirmation with 16,384 physical
+IDs, context 16,512 and eight prefill calls. Control measured 428.469 PP /
+12.9791 TG tok/s; candidate measured 428.009 PP / 13.5875 TG tok/s (+4.687%
+TG, −0.107% PP). The decode increment repeats the 2K result; prefill remains
+flat because dispatch is decode-only. All four requests, preflights, remote and
+replayed reviews, 46 artifact hashes and closure/release checks passed. Next
+measure the same switch at 128K before promoting the profile. [Samples and receipt](../config/glm53-hc-fused-decode-core16k-157-20261012-r1-results.json).
+
 ## Decode mHC projection: four-wave candidate compiled — 2026-10-12
 
 The GLM mHC decode projection is a 16,384-to-24 original-BF16 matrix-vector

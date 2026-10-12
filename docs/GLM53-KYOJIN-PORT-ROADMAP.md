@@ -91,6 +91,14 @@ four runs, both masked preflights, the remote and replayed CPU review, and all
 46 collection hashes pass; the strong closure and five-FD release pass.
 [Full samples and receipts](../config/glm53-hc-fused-decode-core2k-157-20261012-r1-results.json).
 
+The 16K confirmation with the same binary pair and exact 16,384 physical IDs
+measured 428.469 versus 428.009 PP tok/s (−0.107%) and 12.9791 versus 13.5875
+TG tok/s (+4.687%). Decode gain therefore repeats at 2K and 16K, while PP
+remains effectively flat. Both are two-sample ABBA screens, not a 128K result;
+the phase-scoped option remains enabled in the named candidate and OFF in the
+generic default. Next, check the same isolated switch at 128K before deciding
+whether to retain it in the broader profile. [16K samples and receipts](../config/glm53-hc-fused-decode-core16k-157-20261012-r1-results.json).
+
 ### Active import: fused mHC prefill
 
 LIE now has an opt-in fused Kyojin mHC path in `LIE_GLM53_HC_FUSED_PREFILL`.

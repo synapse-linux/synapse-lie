@@ -1,0 +1,88 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-gpu-window-result.v1",
+  "run_id": "glm53-hc-fused-decode-core16k-157-20261012-r1",
+  "plan_sha256": "41e277773e71eefdeebb25aa781e9ee2db57b14d1d30727bceccfa8785c39274",
+  "host": "192.168.5.157",
+  "date": "2026-10-12",
+  "comparison": {
+    "suite": "original GLM-5.3-Flash Q2 C1 autoregressive core",
+    "physical_prompt_tokens": 16384,
+    "capacity": 16512,
+    "chunk": 2048,
+    "prefill_calls": 8,
+    "generated_tokens": 128,
+    "users": 1,
+    "cache": "off",
+    "mtp": false,
+    "order": ["control-a", "candidate-a", "candidate-b", "control-b"],
+    "only_runtime_difference": "LIE_GLM53_HC_FUSED_DECODE OFF/ON",
+    "quality_gate": false
+  },
+  "aggregate_tok_s": {
+    "control": {
+      "prefill": 428.4687491690323,
+      "decode": 12.979149093614929
+    },
+    "candidate": {
+      "prefill": 428.00887192092915,
+      "decode": 13.587531375507423
+    },
+    "candidate_delta_percent": {
+      "prefill": -0.1073304060086211,
+      "decode": 4.687381873067364
+    }
+  },
+  "samples": {
+    "control-a": {
+      "prefill_tok_s": 429.6446417837272,
+      "decode_tok_s": 12.97615862912248,
+      "prefill_ns": 38133839938,
+      "decode_ns": 9864244393
+    },
+    "candidate-a": {
+      "prefill_tok_s": 428.3013738894832,
+      "decode_tok_s": 13.586607499606428,
+      "prefill_ns": 38253437880,
+      "decode_ns": 9421042008
+    },
+    "candidate-b": {
+      "prefill_tok_s": 427.71676919933793,
+      "decode_tok_s": 13.588455377062262,
+      "prefill_ns": 38305722805,
+      "decode_ns": 9419760852
+    },
+    "control-b": {
+      "prefill_tok_s": 427.2992755772525,
+      "decode_tok_s": 12.982140936780306,
+      "prefill_ns": 38343149489,
+      "decode_ns": 9859698845
+    }
+  },
+  "interpretation": "The 16K screen replicates the 2K decode gain: +4.687% TG versus +4.653% at 2K. PP moved −0.107%, consistent with measurement noise because HC_FUSED_DECODE dispatches only in decode. Two samples per arm screen the effect but do not establish a long-context curve; retain the phase-scoped candidate and test 128K before promoting the full profile.",
+  "execution": {
+    "ssh_exit_code": 0,
+    "admitted": true,
+    "two_masked_preflights_exit_code": 0,
+    "four_benchmark_requests_exit_code": 0,
+    "independent_review_remote_exit_code": 0,
+    "independent_review_local_replay_sha256": "34f9d83dcb514c3c8474c7b0a292ea0e4b8f544d32e2ebf6dac7e40a78c900b0",
+    "independent_review_local_replay_matches_remote": true,
+    "collected_artifact_count": 46,
+    "all_collected_hashes_verified_locally": true,
+    "physical_ids_file_sha256": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+    "physical_ids_little_endian_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5"
+  },
+  "closure": {
+    "strong_closure_sha256": "2d6b8075f9fe71678130b1b7a03e54052ad66f3232446db650ed3e2b0364e190",
+    "release_sha256": "0bbae48b894ab337f2d5c0c2178bb19f019804fa64b7b8c617e6b4a34bf0b7ca",
+    "passed": true,
+    "owned_process_scans": 2,
+    "kfd_empty_in_both_scans": true,
+    "original_fds_released": 5,
+    "future_grant": false,
+    "model_stats_unchanged": true,
+    "ports_8000_19880": "not recorded by this runner"
+  },
+  "evidence_directory": "../evidence/glm53-hc-fused-decode-core16k-157-20261012-r1/remote-stage"
+}

@@ -1,5 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The decode-only `HC_FUSED_DECODE` 16K confirmation
+`glm53-hc-fused-decode-core16k-157-20261012-r1` is closed. Plan SHA256 is
+`41e277773e71eefdeebb25aa781e9ee2db57b14d1d30727bceccfa8785c39274`; four
+original-model C1 requests and both masked preflights exited 0. The same
+control/candidate binary pair used in the 2K screen measured +4.687% TG and
+−0.107% PP across two samples per arm. Independent remote and replayed local
+reviews match; all 46 collection hashes verify. Strong closure SHA256 is
+`2d6b8075f9fe71678130b1b7a03e54052ad66f3232446db650ed3e2b0364e190`, release
+SHA256 is
+`0bbae48b894ab337f2d5c0c2178bb19f019804fa64b7b8c617e6b4a34bf0b7ca`.
+Five original FDs were held through collection/review and two empty-KFD scans,
+then released; model stats are unchanged and no future grant remains. The
+user's direct authorization and live five-FD/KFD/registry/model barrier were
+used; no peer read ACK is claimed. [Plan and result](../config/glm53-hc-fused-decode-core16k-157-20261012-r1-results.json),
+[collected stage](../evidence/glm53-hc-fused-decode-core16k-157-20261012-r1/remote-stage/).
+
 The decode-only `HC_FUSED_DECODE` 2K screen
 `glm53-hc-fused-decode-core2k-157-20261012-r1` is closed. Plan SHA256 is
 `81d29c0ad91228d7299bf7dee0c01424f5008bc7155100494d614b12f848cf20`; four
