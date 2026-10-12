@@ -98,6 +98,7 @@ remains effectively flat. Both are two-sample ABBA screens, not a 128K result;
 the phase-scoped option remains enabled in the named candidate and OFF in the
 generic default. Next, check the same isolated switch at 128K before deciding
 whether to retain it in the broader profile. [16K samples and receipts](../config/glm53-hc-fused-decode-core16k-157-20261012-r1-results.json).
+[2K/16K phase-rate chart](figures/glm53-hc-fused-decode-screens-20261012.svg).
 
 ### Active import: fused mHC prefill
 

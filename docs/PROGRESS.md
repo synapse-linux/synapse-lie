@@ -40,6 +40,7 @@ TG, −0.107% PP). The decode increment repeats the 2K result; prefill remains
 flat because dispatch is decode-only. All four requests, preflights, remote and
 replayed reviews, 46 artifact hashes and closure/release checks passed. Next
 measure the same switch at 128K before promoting the profile. [Samples and receipt](../config/glm53-hc-fused-decode-core16k-157-20261012-r1-results.json).
+[Phase-rate chart](figures/glm53-hc-fused-decode-screens-20261012.svg).
 
 ## Decode mHC projection: four-wave candidate compiled — 2026-10-12
 
