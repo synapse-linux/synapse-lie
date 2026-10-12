@@ -25,5 +25,8 @@ The selected HIP benchmark executable compiles locally with devices masked.
 Session-lifetime, executor-contract and batch-graph CTests pass 3/3 in Debug
 and 3/3 with ASan/UBSan (`ASAN_OPTIONS=detect_leaks=0`). These CPU/fake-GPU
 checks cannot validate original-weight numerical behavior or performance.
+The Release ON/OFF `synapse-lie-bench` binaries have identical CMake options
+apart from this switch; their hashes and local command exits are retained in
+the [build receipt](../config/glm53-mtp-prime-norms-build-20261012.json).
 The next qualification is a matched original-Q2 MTP ON/OFF comparison on
 `.157`, using identical physical token IDs and no concurrent GPU owner.

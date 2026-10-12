@@ -10721,4 +10721,6 @@ batched predictor priming. Local HIP compilation with devices masked succeeds;
 three focused Debug CTests and the same three ASan/UBSan CTests pass. It is
 OFF by default and has no original-model rate result yet. The matched MTP
 device comparison must wait for a free, coordinated `.157` window.
-[Design and limits](GLM53-MTP-PRIME-NORMS.md).
+[Design and limits](GLM53-MTP-PRIME-NORMS.md). Matched Release ON/OFF
+`synapse-lie-bench` executables have also been saved on `.155`; all 60 GLM
+boolean CMake settings match except the new switch.
