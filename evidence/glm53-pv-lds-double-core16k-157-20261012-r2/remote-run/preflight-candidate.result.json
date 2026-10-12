@@ -1,0 +1,47 @@
+{
+  "command": [
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-pv-lds-double-core16k-157-20261012-r2/candidate/synapse-lie-bench",
+    "--build-info"
+  ],
+  "exit_code": 0,
+  "finished_at": "2026-10-12T21:54:09.546604+00:00",
+  "gpu_masked": true,
+  "guard_error": null,
+  "observations": [
+    {
+      "cpu_c": [
+        38.125
+      ],
+      "kfd": [],
+      "mem_available": 131111030784,
+      "model_stat": [
+        53,
+        786094,
+        96505816384,
+        1787989371366313995,
+        1787989421761133727,
+        1787939182094821252
+      ],
+      "utc": "2026-10-12T21:54:08.544138+00:00"
+    }
+  ],
+  "post_child_kfd": [
+    {
+      "cpu_c": [
+        38.125
+      ],
+      "kfd": [],
+      "mem_available": 131111755776,
+      "model_stat": [
+        53,
+        786094,
+        96505816384,
+        1787989371366313995,
+        1787989421761133727,
+        1787939182094821252
+      ],
+      "utc": "2026-10-12T21:54:09.546548+00:00"
+    }
+  ],
+  "started_at": "2026-10-12T21:54:08.541997+00:00"
+}

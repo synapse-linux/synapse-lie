@@ -11,6 +11,8 @@ The [structured roadmap](../config/glm53-all-cost-roadmap-20261012.json)
 contains source identities, exact options, status, actions and coverage checks;
 the [89-row map](figures/glm53-all-kernel-roadmap-20261012.csv) retains every
 full kernel name, both trace costs, call count and assigned intervention.
+For the end-to-end sequence to Kyojin's PP and decode rates, see the separate
+[convergence roadmap](GLM53-KYOJIN-CONVERGENCE-ROADMAP.md).
 
 The reference is the saved October 11 profile, measured uninstrumented at
 428.60 PP / 12.195 TG tok/s on 16K. The costs below are **GPU seconds per

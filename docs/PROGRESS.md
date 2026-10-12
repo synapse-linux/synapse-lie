@@ -11640,3 +11640,23 @@ An external post-release check found two empty owned-process/group scans, empty
 KFD, free ports 8000/19880, unchanged model metadata and all five original
 locks reacquired and released. No future grant remains. [Full result and
 evidence](GLM53-IQ2-PREFETCH-DEPTH2.md).
+
+### Roadmap to Kyojin PP and decode rates
+
+Added a phase-by-phase conversion plan for the original antirez Q2 model. It
+separates Kyojin's published 567–637 tok/s PP curve, LIE's 600 tok/s 16K PP
+milestone, plain AR decode and the distinct speculative MTP target. It maps
+the expert `mpw2` schedule, per-shape GEMM tuning, Q8 decode overlap, DSA,
+KDA/mHC fusion and MTP to LIE's original block formats instead of copying
+EXL3 operand code. Promotion is independent by phase: a PP regression does not
+veto a reproducible TG gain, and vice versa.
+
+The latest original-model PV LDS-double ABBA screen completed all four
+requests. Independent local review of the collected JSONL gives 430.700→436.074
+PP tok/s (+1.248%) and 13.5947→13.5990 AR TG tok/s (+0.031%) against its own
+composed-profile control. All four request exits were 0, but the frozen remote
+reviewer could not resolve its unstaged repository-relative build-receipt
+path, so the result is diagnostic rather than qualified. It is a prefill-only
+candidate; no decode gain is claimed. Raw artifacts, release/closure evidence
+and the reproducible local review are retained under
+[`evidence/glm53-pv-lds-double-core16k-157-20261012-r2`](../evidence/glm53-pv-lds-double-core16k-157-20261012-r2/).

@@ -1,0 +1,23 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "future_grant": false,
+  "peer_declaration_gate_bypassed_by_user": true,
+  "peer_notices": {},
+  "plan_sha256": "65b286c3ec560a61c93127c03b92dcf31d1aa945a6acecbc99f3e27b39d73f8d",
+  "predecessor": {
+    "no_active_job_or_lease": true,
+    "release_sha256": "6865cd2a7f815bc83c4f250c0de3a236049f39860a5cd3ee6449ed6be616ec73",
+    "run_id": "glm53-iq2-prefetch-depth2-core16k-157-20261012-r3",
+    "strong_closure_sha256": "68bac5e7cfc25eae3452db579e82f9021444dd4fabf8959cab0950a8b034b8a5"
+  },
+  "run_id": "glm53-pv-lds-double-core16k-157-20261012-r2",
+  "runtime_lease_barrier": true,
+  "schema": "synapse-lie.glm53-window-coordination.v1",
+  "user_authorization": {
+    "basis": "Direct user instruction to continue the Kyojin-to-original-Q2 performance roadmap on .157 whenever free, and to enable improvements only in the favorable phase. The preceding GLM screen completed and its external post-release check found KFD empty and all five original locks free. This authorizes this single frozen PV_LDS_DOUBLE prefill screen only; five-original-FD and live ownership barriers remain mandatory. No future grant.",
+    "explicit": true,
+    "plan_sha256": "65b286c3ec560a61c93127c03b92dcf31d1aa945a6acecbc99f3e27b39d73f8d",
+    "run_id": "glm53-pv-lds-double-core16k-157-20261012-r2",
+    "scope": "This single frozen four-request PV_LDS_DOUBLE original-GLM prefill screen, including masked preflights, collection/review/strong closure and five-FD release; no future window."
+  }
+}
