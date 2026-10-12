@@ -1170,16 +1170,32 @@ universal BN80 kernel retains wide LDS for narrow descriptors, which is the
 first concrete cost to remove if this policy is revisited. Details and
 receipts are in the [IQ2 tile comparison](GLM53-IQ2-WAVE-PIPELINE.md).
 
-Next source work moves to the original-Q8 dense I8 path: screen the already
-implemented BK4 stage on K16384/M4096, keeping its Q8_0/Q8_1 arithmetic and
-decode dispatch unchanged. Require build provenance and compare against a
-same-profile control before claiming a model gain.
+The proposed K16384/M4096 original-Q8 BK4 screen has already run. Its four
+whole-request samples were inconclusive and the generic BM256 alternative
+spilled registers; do not schedule another unchanged BK4/BM256 screen. The
+current high-cost Q8 shapes need a new original-format reuse schedule, chosen
+by their reached M/N/K shape and checked against a same-source control.
 
-Q2 down also uses a BM128 output kernel, but it is a single Q2_K matrix that
-writes the expert hidden-width result rather than a paired projection. Treat
-BM256 there as an output-row reuse variant: preserve the scaled-input and
-half-output contract, inspect LDS/register growth in the emitted kernel, and
-measure the full model before deciding whether to retain the dispatch.
+Q2 down is a single original-Q2_K matrix, unlike the paired IQ2 gate/up. Its
+BM256 trial was mixed by context; the separate packed BN64 tile now has a
+matched 16K PP gain of 0.530% with the BN48 path as control. Keep BN64
+prefill-only in the named profile and check 128K before extending its scope.
+
+### Router top-8 source transfer — 2026-10-13
+
+The saved 428.6 PP trace assigns 1.054 s to `route_top8` across 336 calls. LIE
+currently scans 288 corrected expert scores eight times in one GPU thread per
+token. Pinned Kyojin's GLM routing path computes the same class of corrected
+top-k selection on GPU via `torch.topk` (`block_sparse_mlp_routing.py`, source
+pin `9b43d671`); its Python/Torch implementation is not the LIE executor.
+The opt-in `LIE_GLM53_ROUTE_TOP8_WAVE` adapts the parallel selection idea to
+one gfx1151 wave per token while preserving original GGUF logits and bias,
+sigmoid probabilities, lower-index ties, selected-weight normalization and the
+scalar one-token decode path. The masked local HIP build links. Generated wave
+code uses 48 VGPR, no spills, no LDS and no private segment. This is a static
+screen only: the reached 16K original-model PP/TG effect is unmeasured until a
+matched OFF/ON `synapse-lie-bench` pair runs on `.157`. The 1.054 s trace cost
+is an upper bound on savings, not a forecast of the whole-model result.
 
 ### Long-context and decode details
 

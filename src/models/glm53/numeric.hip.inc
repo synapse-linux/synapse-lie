@@ -459,6 +459,70 @@ __global__ static void route_top8(int32_t *ids,float *weight,const float *logits
     total=fmaxf(total,6.103515625e-5f);
     for (unsigned slot=0;slot<8;++slot) weight[slot]=weight[slot]/total*2.5f;
 }
+#if LIE_GLM53_ROUTE_TOP8_WAVE
+/* Kyojin performs GPU top-k over all experts. Keep the original sigmoid,
+ * correction bias, stable lower-ID ties and scaling, but spread one token's
+ * 288 experts across a wave rather than scanning them eight times in one lane.
+ * This entry is used only by batched prefill; one-token AR keeps its kernel. */
+__global__ static void route_top8_wave(int32_t *ids,float *weight,
+    const float *logits,const float *bias) {
+    const unsigned lane=threadIdx.x;
+    ids+=static_cast<size_t>(blockIdx.x)*8;
+    weight+=static_cast<size_t>(blockIdx.x)*8;
+    logits+=static_cast<size_t>(blockIdx.x)*288;
+    float probability[9],score[9];
+#pragma unroll
+    for(unsigned j=0;j<9;++j) {
+        const unsigned i=lane+32*j;
+        const float v=logits[i],ex=expf(v>=0?-v:v);
+        probability[j]=v>=0?1/(1+ex):ex/(1+ex);
+        score[j]=probability[j]+bias[i];
+    }
+    /* The serial search starts at expert zero: an initial NaN therefore
+     * selects zero once, while NaNs at other indices never win a comparison. */
+    const bool first_nan=__shfl(static_cast<unsigned>(isnan(score[0])),0,32)!=0;
+    float total=0;
+#pragma unroll
+    for(unsigned slot=0;slot<8;++slot) {
+        float best_score=-INFINITY,best_probability=0;
+        unsigned best_id=0xffffffffu;
+#pragma unroll
+        for(unsigned j=0;j<9;++j) {
+            const unsigned i=lane+32*j;
+            const float s=score[j];
+            if(!isnan(s) && (s>best_score || (s==best_score && i<best_id))) {
+                best_score=s;best_id=i;best_probability=probability[j];
+            }
+        }
+#pragma unroll
+        for(unsigned offset=16;offset;offset>>=1) {
+            const float other_score=__shfl_down(best_score,offset,32);
+            const unsigned other_id=__shfl_down(best_id,offset,32);
+            const float other_probability=__shfl_down(best_probability,offset,32);
+            if(lane+offset<32 && (other_score>best_score ||
+               (other_score==best_score && other_id<best_id))) {
+                best_score=other_score;best_id=other_id;
+                best_probability=other_probability;
+            }
+        }
+        const unsigned selected=(slot==0 && first_nan)?0:__shfl(best_id,0,32);
+        const float selected_probability=(slot==0 && first_nan)?
+            __shfl(probability[0],0,32):__shfl(best_probability,0,32);
+        if(lane==0) {
+            ids[slot]=static_cast<int32_t>(selected);
+            weight[slot]=selected_probability;
+            total+=selected_probability;
+        }
+#pragma unroll
+        for(unsigned j=0;j<9;++j)
+            if(lane+32*j==selected)score[j]=-INFINITY;
+    }
+    if(lane==0) {
+        total=fmaxf(total,6.103515625e-5f);
+        for(unsigned slot=0;slot<8;++slot)weight[slot]=weight[slot]/total*2.5f;
+    }
+}
+#endif
 extern "C" lie_status lie_glm53_gpu_route(lie_glm53_gpu *g,lie_glm53_gpu_buffer *ids,lie_glm53_gpu_buffer *weights,const lie_glm53_gpu_buffer *logits,const lie_glm53_gpu_buffer *bias,lie_error *e) {
     lie_status s=owned(g,e); if (s!=LIE_OK) return s;
     if (!has(g,ids,8*4,true) || !has(g,weights,8*4,true) || !has(g,logits,288*4) || !has(g,bias,288*4) || overlaps(ids,weights) || overlaps(ids,logits) || overlaps(ids,bias) || overlaps(weights,logits) || overlaps(weights,bias)) return fail(e,LIE_INVALID,"Invalid GLM router buffers");

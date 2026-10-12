@@ -1,5 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM batched router top-8 wave candidate — 2026-10-13
+
+The saved 16K trace assigns 1.054 s to a single-thread-per-token corrected
+top-8 router. Kyojin's pinned GLM path uses GPU-parallel top-k; LIE now has an
+opt-in one-wave-per-token selection for batched prefill with original GGUF
+logits, sigmoid/bias rule, lower-ID ties and ordered weight normalization.
+Single-token AR continues to launch the unchanged scalar kernel. Non-finite
+scores follow the scalar selection behavior, including score zero being NaN.
+
+Separate GPU-masked gfx1151 Release control/candidate `synapse-lie-bench`
+builds succeeded. Their GLM CMake caches differ only in
+`LIE_GLM53_ROUTE_TOP8_WAVE=OFF/ON`. The candidate kernel uses 48 VGPR, 18 SGPR,
+zero spills, zero LDS and zero private segment. These are local static results;
+there is no model throughput claim yet. The option remains OFF in the named
+profile until a coordinated original-Q2 16K PP comparison on `.157`.
+[Build pair](../config/glm53-route-top8-wave-build-pair-20261013.json).
+
 ## GLM Q8 long-shape decode lookahead candidate — 2026-10-13
 
 The negative K4096 three-group screen does not determine K8192/K16384.

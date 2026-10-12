@@ -119,8 +119,13 @@ extern "C" lie_status lie_glm53_gpu_route_batch(lie_glm53_gpu *g,
     const lie_glm53_gpu_buffer *all[]={ids,weights,fault,logits,bias};
     for(unsigned i=0;i<3;++i)for(unsigned j=i+1;j<5;++j)
         if(overlaps(all[i],all[j]))return fail(e,LIE_INVALID,"Aliased Flash batched router");
+#if LIE_GLM53_ROUTE_TOP8_WAVE
+    hipLaunchKernelGGL(route_top8_wave,dim3(tokens),dim3(32),0,g->stream,
+        reinterpret_cast<int32_t *>(ids->data),weights->data,logits->data,bias->data);
+#else
     hipLaunchKernelGGL(route_top8,dim3(tokens),dim3(1),0,g->stream,
         reinterpret_cast<int32_t *>(ids->data),weights->data,logits->data,bias->data);
+#endif
     s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;
     hipLaunchKernelGGL(route_fault,dim3(tokens),dim3(1),0,g->stream,
         reinterpret_cast<uint32_t *>(fault->data),reinterpret_cast<const int32_t *>(ids->data),weights->data);
