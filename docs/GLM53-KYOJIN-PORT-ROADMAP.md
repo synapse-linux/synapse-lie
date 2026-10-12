@@ -616,7 +616,7 @@ introduce a new on-disk quantization or an EXL3/Hadamard conversion.
 
 | Kyojin source idea | Original-weight adaptation | Existing LIE path and experiment |
 | --- | --- | --- |
-| `exl3_dec_gemv_r`: decode one weight tile once for 2–8 verification rows | Decode original Q8_0 tiles, reuse each tile across 2–3 GLM MTP rows, and preserve the existing activation-packing and F32 output contract. The analogous Q2_K/IQ2_XXS readers are separate variants for their reached roles. | `batch_matrix` routes dense rank-2 Q8_0 to LIE's W8A8 Qwen dense kernel, while Q2_K/IQ2_XXS enter Qwen MMQ. Add an opt-in short-row route and compare each format against its actual unchanged dispatch under the same MTP request. Keep BF16 `bf16_group<4>` as its own control. |
+| `exl3_dec_gemv_r`: decode one weight tile once for 2–8 verification rows | Decode original Q8_0 tiles, reuse each tile across 2–3 GLM MTP rows, and preserve the existing activation-packing and F32 output contract. The analogous Q2_K/IQ2_XXS readers are separate variants for their reached roles. | `batch_matrix` routes dense rank-2 Q8_0 through LIE's Q8 dense shape policy (W8A8 I8 or F16 WMMA), while Q2_K/IQ2_XXS enter Qwen MMQ. Compare each adapted format against its actual unchanged dispatch under the same MTP request. Keep BF16 `bf16_group<4>` as its own control. |
 | `EXL3_VERIFY_FUSE`: one launch around decode projection | Preserve the launch-reduction and tile-sharing structure, replace EXL3 trellis decoding with the original Q8_0/Q2_K/IQ2_XXS reader, and omit EXL3 Hadamards that GLM does not execute. | Attribute projection and launch cost separately from DSA verification and target replay. A fused candidate must run the original GLM math; its benefit is measured in MTP TG, not inferred from EXL3. |
 | `exl3_gemv_int8_kernel.cuh`: packed activation dot and residual correction | LIE's Q8 decode pipeline already adapts independent K-group loads to Q8_0 weights and Q8_1 activations. Evaluate the remaining integer-dot/residual-correction dataflow with GGML Q8_0 block scales; for Q2_K/IQ2_XXS, derive the appropriate zero-point/codebook correction rather than reusing the EXL3 affine formula. | Compare each new variant against the Q8 decode pipeline, dense W8A8 or Qwen MMQ as selected for the reached role. Retain only a reachable, phase-selected original-format variant after isolated PP/TG measurement. |
 | `exl3_moe_prefill.cu` `mpw2`: activation and decoded-weight reuse across output tiles | The IQ2 gate/up BM256 and Q2 down BM256 ports already use original GGUF readers. Continue adapting prefetch, scale reuse and output ownership independently. | Isolate `IQ2_SCALE_REUSE`, `IQ2_COMPACT_PREFETCH`, `Q2_DOWN_PACKED_PIPELINE` and tile alternatives before composing them. |
@@ -636,13 +636,26 @@ are diagnostic; invalid outputs or failed requests cannot supply rate evidence.
 
 The catalog and current C17 dispatch narrow that experiment further. Seven
 rank-2 Q8_0 layer-45 matrices (attention Q/A/B/output and shared expert
-gate/up/down) enter the Q8 dense W8A8 path for 2–3 rows. The two rank-3
+gate/up/down) enter the Q8 dense path for 2–3 rows; its shape policy selects
+I8 W8A8 or F16 WMMA by dimensions, and the new candidate reaches only I8.
+The two rank-3
 Q8_0 DSA K/V head banks use the per-head MMQ path. The two IQ2_XXS
 gate/up expert banks and one Q2_K down bank use routed MMQ. A shared-tile
 candidate must therefore be compared against W8A8, per-head MMQ or routed
 MMQ according to its tensor role; a single generic Q8 comparison would
 misattribute the result. These are source/catalog dispatch facts, not GPU
 time attribution.
+
+An opt-in first short-row slice now compiles locally as
+`LIE_GLM53_Q8_SHORT_ROWS`. It reuses the existing W8A8 activation tile,
+reads each original Q8_0 weight block once for two or three rows, and uses
+gfx1151's signed integer dot instruction with original block scales. The
+option is default OFF and replaces only the dense I8 short-row launch; the
+shape policy still sends some Q8_0 matrices to its F16 path, while rank-3
+head banks and routed IQ2/Q2 keep MMQ. This is source/link evidence only:
+there is no original-model MTP rate or output qualification for the new
+kernel, and no speedup is claimed. The remaining Q2_K/IQ2_XXS short-row
+reader adaptation stays open.
 
 Milestones 1–3 are the prefill track. Milestone 1's matched performance screen
 is now complete but remains unqualified statistically; the next device

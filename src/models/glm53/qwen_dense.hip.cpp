@@ -12,6 +12,7 @@ __device__ __forceinline__ float SiluF(float x) {
 }
 #include "layout.inc"
 #include "w8a8.inc"
+#include "q8_short_rows.hip.inc"
 #include "f16-fragments.inc"
 #include "q8-halves.inc"
 #include "qwen_dense_body.hip.inc"
@@ -38,6 +39,15 @@ static hipError_t prepare(hipStream_t stream,const lie_glm53_dense_plan &p,
 static hipError_t project(hipStream_t stream,const lie_glm53_dense_plan &p,
     const void *w,const void *scratch,float *out) {
     const size_t n=p.tokens,m=p.rows,k=p.columns;
+#if LIE_GLM53_Q8_SHORT_ROWS
+    if(p.mode==LIE_GLM53_DENSE_I8 && n>=2 && n<=3 && m>=128) {
+        if(n==2)hipLaunchKernelGGL((Q8ShortRowsKernel<2>),dim3(m),dim3(32),0,
+            stream,w,scratch,out,m,k);
+        else hipLaunchKernelGGL((Q8ShortRowsKernel<3>),dim3(m),dim3(32),0,
+            stream,w,scratch,out,m,k);
+        return hipGetLastError();
+    }
+#endif
     if(p.mode==LIE_GLM53_DENSE_F16) {
         auto *x=static_cast<const __half *>(scratch);
         if(n>=96)

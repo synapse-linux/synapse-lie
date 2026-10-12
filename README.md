@@ -91,7 +91,11 @@ isolated fusion screens, not the cumulative candidate. Fused preparation
 remains selectable after mixed measurements. MTP provider code is compiled;
 the benchmark's previously disabled CLI/worker admission is now connected
 through `LIE_GLM53_MTP`. Runtime use still requires explicit `--model-mtp`.
-Original-model MTP and grouped integration/task evaluation remain pending.
+Further original-model MTP optimization and grouped integration/task
+evaluation remain pending.
+An opt-in `LIE_GLM53_Q8_SHORT_ROWS` source candidate now adapts Kyojin's
+multi-row weight reuse to original GLM Q8_0 dense matrices with two or three
+MTP rows; it compiles and links locally, but has no original-model rate yet.
 Numerical differences do not veto performance runs. The next source work
 targets dense Q8 and routed expert bodies, rather than the small KDA off-diagonal
 kernel. The `.157` 16K/128K measurements below remain separate historical references.

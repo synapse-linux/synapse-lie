@@ -1,5 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM original-Q8 short-row source candidate — 2026-10-12 UTC
+
+Kyojin's multi-row decoded-weight reuse was adapted as a default-OFF
+`LIE_GLM53_Q8_SHORT_ROWS` HIP candidate for original Q8_0 dense projections
+with two or three input rows. It reuses LIE's existing Q8 tiled activation
+quantizer, decodes each original Q8_0 block once for all rows, and uses the
+signed integer dot supported on gfx1151. Dense I8 shapes reach the candidate;
+F16-selected shapes, per-head Q8 MMQ and routed IQ2/Q2 MMQ are unchanged.
+The selected static library and complete MTP-enabled `synapse-lie-bench`
+link locally on `.155`. This is compilation/link evidence, not original-model
+inference, output qualification or a performance result. The first compiler
+attempt exposed that gfx1151 lacks `sdot4` but supports the signed/signed
+`sudot4` form; the failed exit and corrected build are retained in local
+build logs. A matched MTP performance test on `.157` remains pending.
+[Source and adaptation scope](GLM53-KYOJIN-PORT-ROADMAP.md).
+
 ## GLM IQ2 compact prefetch isolated at 16K — 2026-10-12 UTC
 
 The saved original-weight IQ2 compact-prefetch switch was isolated in four

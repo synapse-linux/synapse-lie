@@ -62,7 +62,7 @@ test the fixed 2K/8K/16K/32K/64K/128K curve.
 | KDA grouped Q8 | `KYOJIN_KDA_DECODE_GROUP` | Low priority | −1.16% TG at 16K within control variation; remain OFF |
 | KDA grouped Q/K/V | `KDA_QKV_DECODE_GROUP` | Low priority | 2K mixed/negative; remain OFF |
 | MTP no-replay design | AR versus new MTP design | After source change | Current restore/replay MTP is slower; unchanged retest has no value |
-| Kyojin short-row quantized projection adapted to GGUF | Original-Q8_0 shared-weight 2–3-row MTP GEMV versus existing W8A8 dense path; adapt Q2_K/IQ2_XXS readers versus MMQ for reached layer-45 roles | After source adaptation | Layer 45 contains nine Q8_0, one Q2_K and two IQ2_XXS tensors. EXL3 tile reuse is applicable even though its decoder/Hadamards are not. Record role and GPU phase timing first; use each original scale/layout and compare the same MTP request. Keep any PP-only or TG-only benefit on that phase. |
+| Kyojin short-row quantized projection adapted to GGUF | Opt-in original-Q8_0 shared-weight 2–3-row MTP GEMV versus W8A8 on reached I8-dense shapes; adapt Q2_K/IQ2_XXS readers versus MMQ for reached layer-45 roles | MTP original-model rate pending | Layer 45 contains nine Q8_0, one Q2_K and two IQ2_XXS tensors. The Q8 slice compiles locally with original GGUF blocks and gfx1151 integer dot, default OFF; no GPU rate exists. F16-selected Q8 shapes, head banks and routed experts remain on their current paths. Record role and phase timing, then compare each original format under the same MTP request. |
 
 The bounded `INDEX_SCORE_TILE512` storage path is a separate 256K/1M memory
 and throughput test. `PREFILL_CHUNK4096` previously lost PP at 128K and should

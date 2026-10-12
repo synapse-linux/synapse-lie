@@ -45,6 +45,7 @@ option(LIE_GLM53_ROUTER_MATRIX "Experimental compensated F32 router matrix prefi
 option(LIE_GLM53_Q8_WIDE_F16 "Experimental F16 WMMA for the wide GLM Q8 prefill projection" OFF)
 option(LIE_GLM53_Q8_WIDE_I8_BK4 "Experimental four-block I8 WMMA stage for the wide GLM Q8 prefill projection" OFF)
 option(LIE_GLM53_Q8_DENSE_I8_BK4 "Experimental shape-selected four-block I8 stage for dense GLM Q8 prefill" OFF)
+option(LIE_GLM53_Q8_SHORT_ROWS "Experimental original-Q8 shared-weight GEMV for two or three MTP rows" OFF)
 option(LIE_GLM53_Q8_DECODE_PIPELINE "Experimental original-Q8 decode with two independent K-group loads" OFF)
 option(LIE_GLM53_IQ2_SCALE_REUSE "Experimental original-IQ2 expert superblock scale reuse" OFF)
 option(LIE_GLM53_IQ2_COMPACT_PREFETCH "Experimental original-IQ2 compact half bytes and raw prefetch" OFF)
@@ -417,7 +418,8 @@ if(LIE_GLM53_HIP)
     target_compile_options(lie_glm53_qwen_dense PRIVATE -Wno-unused-function)
     target_compile_definitions(lie_glm53_qwen_dense PRIVATE
       LIE_GLM53_Q8_WIDE_I8_BK4=$<BOOL:${LIE_GLM53_Q8_WIDE_I8_BK4}>
-      LIE_GLM53_Q8_DENSE_I8_BK4=$<BOOL:${LIE_GLM53_Q8_DENSE_I8_BK4}>)
+      LIE_GLM53_Q8_DENSE_I8_BK4=$<BOOL:${LIE_GLM53_Q8_DENSE_I8_BK4}>
+      LIE_GLM53_Q8_SHORT_ROWS=$<BOOL:${LIE_GLM53_Q8_SHORT_ROWS}>)
     target_link_libraries(lie_glm53_qwen_dense PRIVATE lie_glm53)
     target_link_libraries(lie_glm53_gpu PRIVATE lie_glm53_qwen_dense)
     set_source_files_properties("${LIE_ROOT}/src/models/glm53/bf16_matrix.hip.cpp" PROPERTIES LANGUAGE HIP)
