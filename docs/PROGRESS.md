@@ -4,39 +4,47 @@
 
 ## DGX Spark Antirez Qwen3.8 path — October 12, 2026
 
-### Kernel-time triage from existing 8K Nsight captures
+### Historical kernel-time triage from 8K Nsight captures
 
 I aggregated CUDA kernel durations from the already-collected 8K/context-256K,
 TG16 traces for `qwen38-iq2-readonly-model8k-20261012-r1` and
 `qwen38-wide-prefill-model-20261012-r1`. These are instrumented dispatch
-profiles, not accepted throughput measurements. The binaries select different
-sets of kernels and differ in head/fusion behavior, so the delta is diagnostic
-and cannot be attributed to one isolated kernel. Durations below are summed
-device kernel time, not wall time; CUDA event/capture work outside kernels is
-not represented.
+profiles, not accepted throughput measurements. A later hash audit finds that
+the wide-prefill profile's executable/source snapshot predates the current
+dispatch:20 of its recorded numerical/runtime source hashes differ from this
+checkout. In particular, it recorded `q8_0_mm.cu` at
+`b87e19eb717bc289f370ce670444bd1cb910185f664fd54b1a72d1f6a0f0cb4b`, while
+the current source is `7201752e329ff4d47240f0f55ca82515a2e10d1ded0f479b4ad7b578de1cf3dd`;
+the current path selects the original-Q8 K32 decoder when its source-policy
+workspace loan is present. Therefore the figures below describe those older
+binary snapshots only. They must not be used to rank current kernels or claim
+current-path timing. Durations are summed device kernel time, not wall time;
+CUDA event/capture work outside kernels is not represented.
 
-| Kernel family | IQ2 read-only profile | Wide-prefill profile | Triage |
+| Kernel family | IQ2 read-only profile | Wide-prefill profile | Historical observation only |
 | --- | ---: | ---: | --- |
-| IQ2 MoE gate/up | 7,656.9 ms (46.5%) | 5,599.3 ms (49.6%) | Largest cost in both. The grouped prefill kernel alone drops from 7,153.2 ms/192 calls to 4,436.4 ms/96 calls; decode calls and routing differ too. Highest priority for a matched, isolated kernel comparison. |
-| Q8 dense projections | 2,921.4 ms (17.7%) | 2,099.3 ms (18.6%) | Second-largest family. The wide path's dense-register prefill accounts for 948.9 ms/432 calls; profile the remaining Q8 variants separately before changing decode. |
-| Q2 MoE down | 2,397.6 ms (14.6%) | 1,335.2 ms (11.8%) | Third-largest. Grouped prefill is 2,291.8 ms/192 calls vs 1,147.7 ms/96 calls. A high-value next candidate after gate/up. |
-| HC readout | 1,813.2 ms (11.0%) | 1,100.6 ms (9.8%) | Material but below the MoE/dense families. |
-| Attention/KV | 661.9 ms (4.0%) | 227.8 ms (2.0%) | Smaller on this 8K prompt; revisit at larger cached contexts where attention work changes. |
-| PLE | 300.1 ms (1.8%) | 188.3 ms (1.7%) | Not the current bottleneck in this trace. |
-| GDN projections/state kernels | 8.8 ms (0.1%) | 8.1 ms (0.1%) | Do not prioritize GDN based on this profile. |
-| All kernels | 16,477.0 ms | 11,282.9 ms | Profiled sum falls 31.5%, but this is not a throughput claim: captures are instrumented, and the binaries change several dispatch/fusion decisions. |
+| IQ2 MoE gate/up | 7,656.9 ms (46.5%) | 5,599.3 ms (49.6%) | Largest family in these snapshots. The grouped prefill kernel was 7,153.2 ms/192 calls vs 4,436.4 ms/96 calls; source hashes and dispatch differ. |
+| Q8 dense projections | 2,921.4 ms (17.7%) | 2,099.3 ms (18.6%) | Second-largest in these snapshots. The wide path's dense-register prefill accounts for 948.9 ms/432 calls. |
+| Q2 MoE down | 2,397.6 ms (14.6%) | 1,335.2 ms (11.8%) | Third-largest in these snapshots. Grouped prefill was 2,291.8 ms/192 calls vs 1,147.7 ms/96 calls. |
+| HC readout | 1,813.2 ms (11.0%) | 1,100.6 ms (9.8%) | Material cost in these snapshots. |
+| Attention/KV | 661.9 ms (4.0%) | 227.8 ms (2.0%) | Smaller in these 8K captures; not evidence for other context lengths. |
+| PLE | 300.1 ms (1.8%) | 188.3 ms (1.7%) | Historical device-kernel time; excludes SSD work. |
+| GDN projections/state kernels | 8.8 ms (0.1%) | 8.1 ms (0.1%) | Small in these older snapshots only. |
+| All kernels | 16,477.0 ms | 11,282.9 ms | Historical profiled sums; not an end-to-end throughput comparison. |
 
-The practical next kernel work is therefore: (1) isolate grouped IQ2 gate/up
-prefill against the Spark reference tile/scheduling choices, (2) measure Q8
-dense prefill variants, (3) isolate Q2 down. Keep decode measurements separate:
-the same family totals mix prefill and generated-token calls. A direct original
-TensorFold-vs-LIE full-model kernel-time comparison is still absent; the
-reference-source comparison above remains the source-level basis. Raw SQLite
-profiles and run receipts are under the two evidence directories named above.
+The practical next profile must be built from the current hash-bound client and
+split direct prefill from graph-replay decode; only then can kernel priorities
+be assigned to this checkout. The old traces remain useful for confirming
+which earlier dispatch families dominated, but not as a current-source speed
+comparison. A direct original TensorFold-vs-LIE full-model kernel-time
+comparison is still absent; the reference-source comparison above remains the
+source-level basis. Raw SQLite profiles and run receipts are under the two
+evidence directories named above.
 
-The wide-prefill trace also exposes CUDA Graph node events, which separate
-decode replay kernels from direct prefill kernels. Across26 graph replays, the
-captured kernel sum is2,693.3 ms (103.6 ms/replay). The largest named decode
+The historical wide-prefill trace also exposes CUDA Graph node events, which
+separate that binary's decode replay kernels from its direct prefill kernels.
+Across26 graph replays, the captured kernel sum is2,693.3 ms (103.6 ms/replay).
+For that older binary, the largest named decode
 costs are IQ2 gate/up1,006.2 ms total (38.7 ms/replay;37.4% of captured kernel
 time), Q8 dense GEMM variants733.8 ms (28.2 ms/replay;27.3%), Q2 down162.2 ms
 (6.2 ms/replay;6.0%), and explicit HC readout/writeback kernels233.3 ms
@@ -46,8 +54,10 @@ plus its status checks. Q8 projection launches are shared generic kernels, so
 this trace cannot attribute their 28.2 ms/replay among GDN, QSA, HC and FFN.
 The capture is instrumented and records graph execution only; it excludes
 host-side PLE SSD latency and says nothing about direct TensorFold-vs-LIE
-speed. For targeted decode work, start with the IQ2 register gate/up kernel,
-then the Q8 projection variants; leave the already small GDN chain alone.
+speed. Its Q8 profile predates the current K32 decode path, so the decode
+timings in this table are archival only. The current K32 kernel has numerical
+component qualification; a current-hash complete-model trace is still needed
+before assigning its per-section cost.
 
 Multi-slot runtime admission now includes the storage needed for joined decode
 table preparation: packed AttnStep HOST/device integer and pointer planes,
@@ -663,12 +673,13 @@ unchanged and the original lease free. No future grant remains.
 The preceding Q8 arithmetic checkpoint retained ABI4 and selected the two
 specializations by row shape (`M<=128`/`M>128`). The subsequent ABI5 change above
 supersedes that classification with explicit caller mode, including short
-prefill windows, and removes Q8 prefill split-K. Current model
-tokens/quality and phase-specific performance have not been qualified for this
-new arithmetic. The latest measured checkpoint remains `aa738517` below.
-The retained K64 decode staging/split policy is not full source correspondence:
-the reference decode stages K32 groups. Q8 prefill now has one unsplit K chain;
-native F16/F32/BF16 source arithmetic and shape/split policies remain unchanged.
+prefill windows, and removes Q8 prefill split-K. Subsequent source changes add
+the original K32 decode staging and source cross-CTA split policy, and their
+component fixtures pass; the K64 path remains only for the no-partial local
+compatibility fallback. Q8 prefill uses one unsplit K chain. The historical
+`aa738517` model measurement below predates these current source paths; a
+current-hash full-model dispatch profile is still outstanding. Native
+F16/F32/BF16 source arithmetic and shape/split policies remain unchanged.
 Prefill and decode acceptance are independent: retain a proven PP-only or
 TG-only improvement in its own dispatcher, and evaluate regressions only for
 the affected path. Do not reject both paths or average PP/TG into one decision.
