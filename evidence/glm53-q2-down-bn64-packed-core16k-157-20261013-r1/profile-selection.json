@@ -1,0 +1,13 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "boolean_options_compared": 72,
+  "configure_exit_code": 0,
+  "configured_without_experiment_override": true,
+  "differences": {},
+  "gpu_masked": true,
+  "measured_cache_sha256": "0df467adaad727cd8a6cec01d7226c9d821a56afb0f256930f37fe2fa390ff0d",
+  "q2_down_bn64_packed": "ON",
+  "schema": "synapse-lie.glm53-profile-option-recheck.v1",
+  "selected_cache_sha256": "84beb61f4c48039a6ef1312e07c818dd3a9d6b00fc47434f2444aeb070e945e4",
+  "selected_profile_sha256": "331ad5c5c2c027a38c08bc65c83e062eb3b5ccd99c4647299aeffcc86041eb37"
+}

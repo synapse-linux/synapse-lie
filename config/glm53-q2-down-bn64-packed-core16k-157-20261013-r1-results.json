@@ -1,0 +1,94 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "aggregate": {
+    "candidate": {
+      "decode_per_request_median_tps": 13.57288399563639,
+      "decode_tps": 13.572883138534863,
+      "prefill_per_request_median_tps": 441.75019415537673,
+      "prefill_tps": 441.75014828874913
+    },
+    "control": {
+      "decode_per_request_median_tps": 13.573180008704295,
+      "decode_tps": 13.573179999775544,
+      "prefill_per_request_median_tps": 439.42248168026566,
+      "prefill_tps": 439.4199323857043
+    }
+  },
+  "candidate_delta_percent": {
+    "decode_percent": -0.0021871163624620493,
+    "prefill_percent": 0.530293628328038
+  },
+  "collection_hash_count": 47,
+  "comparison_basis": "Original antirez GLM-5.3-Flash Q2, same physical 16384 IDs, C1 AR/no MTP, context16512/chunk2048/TG128/cache off; selected IQ2 BN128/packed-Q2 BN48 control versus same-source BN64 down candidate, two requests per arm, ABBA.",
+  "decode_comparison_valid": true,
+  "external_post_release_passed": true,
+  "external_registry_sha256": "dd56def097e073b3961d1b044e15a648e29b0be5e5bda6ec2bda98c179fe05bd",
+  "future_grant": false,
+  "hash_verification_passed": true,
+  "independent_review_exit_code": 0,
+  "plan_sha256": "721ba6c50e61b2f5e5c3c519edc8604f0b7781592959880665d8501276816b35",
+  "promotion": "Candidate original-Q2_K BN64 down prefill +0.5303% PP on the matched 16K pair; both ON PP samples exceed both OFF samples. Select only for wide prefill in named Kyojin profile, keep AR decode unchanged. Verify the composed profile and longer contexts later.",
+  "quality_gate_used": false,
+  "release_sha256": "bfa493dabf25db85210a48521bf0f007ee2e6bfa9049a9d4013238a6a3f3c1cc",
+  "review_limit": "Two requests per arm and first-control cold-start outlier; no TTFT claim or full-context qualification. Do not add isolated percentages arithmetically.",
+  "run_id": "glm53-q2-down-bn64-packed-core16k-157-20261013-r1",
+  "samples": {
+    "candidate-a": {
+      "arm": "candidate",
+      "bench_sha256": "c149f890d843a07e324bc373ff4456df3e869c50ed4f9842b01b9d2ef0600bab",
+      "decode_calls": 128,
+      "decode_ns": 9432938026,
+      "decode_tps": 13.569473227449782,
+      "finish": "length",
+      "first_token_ns": 38443138269,
+      "output_tokens": 128,
+      "prefill_ns": 37076887737,
+      "prefill_tps": 441.8925373730864,
+      "total_ns": 48197915296
+    },
+    "candidate-b": {
+      "arm": "candidate",
+      "bench_sha256": "887cd37671f53103b85da83a2ad64683ee25516a0c450e954b0497da609658dc",
+      "decode_calls": 128,
+      "decode_ns": 9428198358,
+      "decode_tps": 13.576294763822998,
+      "finish": "length",
+      "first_token_ns": 38453196533,
+      "output_tokens": 128,
+      "prefill_ns": 37100789683,
+      "prefill_tps": 441.6078509376671,
+      "total_ns": 48182081537
+    },
+    "control-a": {
+      "arm": "control",
+      "bench_sha256": "4f8bec7ebd8b0f8bb598297a3894b066f6abc3c35fc5ca56e28527532e5d421e",
+      "decode_calls": 128,
+      "decode_ns": 9430603805,
+      "decode_tps": 13.572831882952801,
+      "finish": "length",
+      "first_token_ns": 49714855641,
+      "output_tokens": 128,
+      "prefill_ns": 37195711692,
+      "prefill_tps": 440.48088488447576,
+      "total_ns": 59441969933
+    },
+    "control-b": {
+      "arm": "control",
+      "bench_sha256": "b137e6119c63ef07b32dd4c0476b242798c538af5ebaffb92069a101af99808b",
+      "decode_calls": 128,
+      "decode_ns": 9430120064,
+      "decode_tps": 13.573528134455787,
+      "finish": "length",
+      "first_token_ns": 38782425734,
+      "output_tokens": 128,
+      "prefill_ns": 37375325225,
+      "prefill_tps": 438.36407847605557,
+      "total_ns": 48533434683
+    }
+  },
+  "schema": "synapse-lie.glm53-q2-down-bn64-core16k-results.v1",
+  "selected_profile_option_differences": {},
+  "selected_profile_option_match": 72,
+  "strong_closure_sha256": "3c7fb5eafbff2d5094f8f4ab63dff578b5cff2d6aeed2ea4a6e5ae3d66990b68",
+  "workload_exit_code": 0
+}

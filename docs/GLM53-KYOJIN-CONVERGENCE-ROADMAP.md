@@ -16,23 +16,34 @@ flat AR TG. The named candidate profile now selects it for prefill; its small
 effect and longer-context behavior remain to be checked in a composed run.
 [Matched result](../config/glm53-iq2-pair-bn128-core16k-157-20261013-r1-results.json).
 
+The separate packed original-Q2_K down BN64 tile measured
+**439.420→441.750 PP tok/s (+0.530%)** with IQ2 BN128 held fixed, and flat
+AR TG at about 13.573 tok/s. Both candidate PP samples exceeded both controls.
+It is selected for wide prefill in the named profile; the pair does not yet
+qualify the composed long-context curve.
+[Matched Q2 result](../config/glm53-q2-down-bn64-packed-core16k-157-20261013-r1-results.json).
+
 ## Targets and current distance
 
 | Phase and context | LIE current reference | Kyojin published reference | Interpretation |
 | --- | ---: | ---: | --- |
 | PP 8K | matched LIE baseline still to be measured on the current composed binary | 634 tok/s | First short-context curve checkpoint |
-| PP 16K | 428.599 tok/s (Oct 11 baseline); latest BN128 pair 437.208 control / 438.233 candidate | no published point | Exact LIE gate: reach 600 tok/s, then compare the Kyojin curve directionally |
+| PP 16K | 428.599 tok/s (Oct 11 baseline); latest Q2-down pair 439.420 control / 441.750 candidate | no published point | Exact LIE gate: reach 600 tok/s, then compare the Kyojin curve directionally |
 | PP 32K | current matched baseline pending | 637 tok/s | Kyojin's published peak; LIE must use identical original-model inputs between arms |
 | PP 64K | current matched baseline pending | 613 tok/s | Track index/DSA growth separately from matrix throughput |
 | PP 128K | BF16/router composition 388.754 vs its own 317.331 tok/s control; not the latest 16K composition | 589 tok/s | Measure the composed winners here after the isolated 16K screens |
 | PP 256K | current matched baseline pending | 567 tok/s | Kyojin supports this point; LIE's HTTP context target is 256K, but benchmark capacity and memory must be verified |
-| AR TG 16K | 12.195 tok/s (Oct 11 baseline); 13.599 in the pre-BN128 composition, 13.571 in the latest unchanged-decode screen | no comparable plain-AR figure | Observed historical +11.52% gain; improve one-token decode without counting MTP work |
+| AR TG 16K | 12.195 tok/s (Oct 11 baseline); 13.599 in the pre-BN128 composition, 13.573 in the latest unchanged-decode screen | no comparable plain-AR figure | Observed historical +11.52% gain; improve one-token decode without counting MTP work |
 | MTP TG | not qualified for GLM | approximately 30–32 tok/s | Separate target: needs a correct draft/verify/accept/reject path and accepted-token accounting |
 
 The 600 tok/s PP milestone on the canonical 16K baseline means reducing
 prefill from 38.227 s to 27.307 s: 10.920 s less latency, or 39.99% more
 throughput. This is a whole-request target. Kernel durations from instrumented
 traces rank work but are not savings that can be subtracted one-for-one.
+The latest BN64 screen's 441.750 tok/s corresponds to 37.089 s of prefill;
+reaching 600 from that measured point still requires about 9.782 s less
+prefill, or 35.82% more throughput. This latest rate is one isolated pair,
+pending a composed-profile and long-context run.
 Kyojin's 8K/32K/64K/128K/256K rates are useful targets, not a controlled
 speedup ratio: its model pack, token IDs, warmup and source/binary provenance
 differ. There is no published Kyojin 16K point.
@@ -97,7 +108,7 @@ not one-token AR decode. No useful TG increment is attributed to PV.
 | `mpw2` / `mpw2x`: reuse decoded weights and activations over multiple expert output tiles; overlap next K-slice loads | Keep antirez IQ2_XXS/Q2_K readers, scales, codebooks and routed metadata. Reorganize ownership so one loaded original-format block feeds several output rows; do not substitute EXL3 unpack code or convert weights | PP P1. Routed IQ2 gate/up costs 6.949 s and Q2 down 4.143 s in the saved October 11 trace. Depth-two raw-weight prefetch measured −0.469% PP; activation-fragment V1 and V2 measured −1.033% and −0.735% PP on their separate original-Q2 pairs. PF2 and activation-fragment toggles stay OFF. The distinct BM128/BN128 original-IQ2 tile measured +0.234% PP on its own 16K pair and is selected for wide prefill | Keep measured IQ2 scale reuse and BN128 in the named profile; confirm the small BN128 gain in composition, then inspect K-loop waits and transfer row/token reuse to original Q2_K down. Retain original arithmetic and report whole-request PP |
 | Per-shape GEMM tuning and winner selection | Retain LIE's original quantized loaders and W8A8/I8 or WMMA operands. Tune exact M/N/K and row groups; include pack, scale and scratch costs | PP P1 dense Q8/I8 costs 4.442 s; prior generic BK4 and BM256 experiments were inconclusive or spilled | Enumerate only shapes reached by the 16K trace. Build a small shape matrix, screen one tile per comparison, then keep winners per shape rather than setting a global tile |
 | Q8 GEMV load/compute pipeline | Preserve GGUF Q8_0 weights and Q8_1 activation scales. Reuse the already connected independent block groups; transfer Kyojin's overlap schedule, not EXL3's int8 residual formula | AR TG P1: Q8 decode family is 3.774 s (38.1% of the profiled 9.899 s decode kernels); K=4096 alone is 1.737 s. Triple-group K4096 measured 13.589→13.552 TG (−0.272%) and remains OFF | Preserve the two-group route. Examine 8192/16384 and repeated activation/weight delivery independently; do not carry the slower K4096 triple-group setting into the composition |
-| Shape-specialized output tiles and split reductions | Adapt Kyojin's row grouping to LIE's actual IQ2/Q2 block stride, row tails and expert assignment map; include reduction/merge traffic | PP for expert GEMMs; TG for one-row expert vectors. Existing Q2-down BM256 showed context-dependent signs (−3.19% at 16K, +1.06% at 128K in one-shot screens). A new original-Q2_K packed-pipeline BN64 candidate passes local Release build and planner checks but has no model rate yet | Compare BN48/BN64 at canonical 16K with IQ2 BN128 fixed; keep a positive whole-request PP result prefill-only. Recheck 128K before long-context selection and keep decode on its independent path |
+| Shape-specialized output tiles and split reductions | Adapt Kyojin's row grouping to LIE's actual IQ2/Q2 block stride, row tails and expert assignment map; include reduction/merge traffic | PP for expert GEMMs; TG for one-row expert vectors. Existing Q2-down BM256 showed context-dependent signs (−3.19% at 16K, +1.06% at 128K in one-shot screens). Packed original-Q2_K BN64 measured +0.530% whole-request PP against BN48 in a matched 16K pair | Keep BN64 on wide prefill only in the named profile. Check its accumulated composition and recheck 128K before long-context selection; keep decode on its independent path |
 | Fused/split attention with online softmax | Preserve DSA selected-key semantics and query/key indexing. Reuse Q/K tiles and PV fragments where their lifetime permits; count partial-output merge and LDS use | PP P1 sparse DSA PV 4.463 s and QK 2.184 s; AR DSA attention 0.968 s. PV LDS-double is now selected for PP only (+1.248%); paired-head DSA previously measured +1.07% AR TG in a one-screen result | PV frozen review was recovered without repeating inference. Next prioritize 128K DSA index/score/PV profiling, then independently test query/key reuse, PV tile shape and split-key merge. Never transplant dense F16 attention as if it were the sparse path |
 | GPU greedy selection and reduced host readback | Keep logits on device for argmax and only transfer the selected token/diagnostics. Preserve tie behavior and non-finite reporting | AR TG low priority: saved argmax gain was only +0.029%; MTP host readback can matter more because each verification has wider logits | Fold into a larger decode composition after Q8/DSA work. For MTP separately time device verify, accepted burst, correction/replay and host synchronization |
 | MTP speculative verification | Implement draft-state and target-state advancement, accepted-prefix commit, mismatch correction and replay using GLM's embedded predictor | MTP TG only. The approximately 30–32 tok/s Kyojin figure is not comparable to LIE's 12.2 tok/s one-token AR | Complete state/partial-accept contracts first, then measure acceptance length and full end-to-end tokens/s at the same output length. Keep AR fallback and report both accepted tokens/s and generated tokens/s |

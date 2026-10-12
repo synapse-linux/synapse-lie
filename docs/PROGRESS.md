@@ -1,5 +1,29 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM original-Q2 down BN64 prefill screen — 2026-10-13
+
+The matched antirez GLM Q2 16K C1/chunk2048/TG128/cache0/no-MTP ABBA screen
+completed four requests and independent review with exit 0. With IQ2 BN128
+and the packed two-bank Q2 pipeline fixed, widening Q2 down from BN48 to BN64
+measured **439.420→441.750 PP tok/s (+0.530%)** by elapsed phase aggregate.
+The two candidate PP samples were 441.893 and 441.608, above both controls
+at 440.481 and 438.364. One-token AR TG was **13.57318→13.57288 tok/s
+(−0.0022%)** on an unchanged dispatch; this is a timing guard, not a decode
+regression attributed to BN64. The named Kyojin profile now selects BN64 for
+wide prefill expert buckets only. Two requests per arm do not qualify the
+full context curve or prove an accumulated gain over historical windows.
+
+All 47 collection hashes, original-model command exits, masked identity
+preflights, independent review and external retirement checks passed. The
+first control had a cold-start first-token outlier, so no TTFT gain is
+claimed. Strong closure SHA256
+`3c7fb5eafbff2d5094f8f4ab63dff578b5cff2d6aeed2ea4a6e5ae3d66990b68`;
+release SHA256
+`bfa493dabf25db85210a48521bf0f007ee2e6bfa9049a9d4013238a6a3f3c1cc`.
+The GPU-masked named-profile reconfiguration matched all 72 measured GLM
+boolean options without an experiment override.
+[Measured result](../config/glm53-q2-down-bn64-packed-core16k-157-20261013-r1-results.json).
+
 ## GLM packed Q2 down BN64 candidate — 2026-10-13
 
 The next Kyojin-inspired token-tile trial targets the measured 4.143 s routed
@@ -15,9 +39,9 @@ A GPU-masked Release build and three focused CTests passed locally. The new
 BM128/BN64 Q2 symbol uses 97 VGPR and 24,832 B LDS, versus 89 and 20,736 B
 for selected BM128/BN48; both have zero spills and private scratch. Only one
 device symbol was added, and all existing instruction differences are literal
-address changes. The higher LDS use may reduce occupancy, so model speed is
-unknown. The option remains OFF pending a same-source original-Q2 16K C1
-screen on `.157` after Q2's active window closes. No model/GPU run was done.
+address changes. At this local-build stage, the higher LDS use meant model
+speed was unknown and the option remained OFF. No model/GPU run was done for
+this local receipt; the subsequent original-model result is recorded above.
 [Local receipt](../config/glm53-q2-down-bn64-packed-local-20261013.json).
 
 ## GLM original-IQ2 paired BN128 candidate — 2026-10-13
