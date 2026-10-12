@@ -1,0 +1,26 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.gpu-code-object-metadata.v1",
+  "source": "src/models/glm53/hc_batch.hip.inc",
+  "source_sha256": "48e676ba98e7e9724220cc594d5e5313a2df9cc9a71333e55cfd84faacca9680",
+  "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-apply-prefill",
+  "binary_sha256": "6559f96232b188935cbcc2176970e090a63ded5b756aecea7471d7f39b24634e",
+  "device_code_object_sha256": "1ca68043d915995f284c24cde4182ad13bb52567163ced3f7a4b7e7cbbeb85cc",
+  "kernel_symbol": "_ZL22hc_apply_fused_onepassPfS_PKfS1_PKhS1_S1_S1_",
+  "target": "gfx1151",
+  "metadata_tool": "ROCm llvm-readobj 22.0.0git",
+  "metadata": {
+    "wavefront_size": 32,
+    "vgpr_count": 146,
+    "vgpr_spill_count": 0,
+    "sgpr_count": 87,
+    "sgpr_spill_count": 0,
+    "group_segment_fixed_size_bytes": 460,
+    "private_segment_fixed_size_bytes": 0,
+    "uses_dynamic_stack": false
+  },
+  "execution": false,
+  "gpu_fixture_executed": false,
+  "performance_claim": false,
+  "interpretation": "The object stores no VGPR/SGPR spill or private segment for this kernel. VGPR use is 146 and may constrain occupancy; no runtime or occupancy claim is inferred from metadata alone."
+}

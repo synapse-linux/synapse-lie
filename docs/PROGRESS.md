@@ -11065,21 +11065,22 @@ ABBA plan pins the old candidate binary and is stale; any new GPU comparison
 must use a fresh plan and coordination predecessor.
 [Updated binary/source hashes](../config/glm53-hc-apply-prefill-current-r2-build.json).
 
-### mHC apply fusion: keep collapsed values in registers
+### mHC apply fusion: thread-local staging through RMS
 
 The next local variant removes the global output scratch from the preceding
 candidate. Each participating thread stages its 16 collapsed values across
 the RMS reduction and writes each normalized result once. This keeps the
 single apply/mix pass and single residual read while removing the temporary
-output write/reload. The fixed-size local array is intended for register
-allocation, but VGPR usage and compiler spills have not been inspected; that
-tradeoff still needs GPU resource/performance measurement, and no speedup is
-claimed.
+output write/reload. Static AMDGPU metadata shows 146 VGPRs, zero VGPR or
+SGPR spills, and no private segment for this kernel. VGPR use could constrain
+occupancy, so runtime resource/performance measurement is still needed and no
+speedup is claimed.
 Both control and candidate HIP binaries rebuilt, and the same two focused CPU
 CTest cases pass. No GPU fixture or model ran. The first compile attempt had a
 `#pragma unroll` placement error (exit 2), corrected before the successful
 build; it is preserved in [compile evidence](../evidence/glm53-hc-apply-prefill-current-r3/compile-failure.json).
 [Current r3 hashes](../config/glm53-hc-apply-prefill-current-r3-build.json).
+[Kernel resource metadata](../config/glm53-hc-apply-prefill-current-r3-device-metadata.json).
 
 The canonical 2K C1 ABBA plan was frozen as
 `glm53-hc-apply-prefill-core2k-157-20261012-r1` (SHA256

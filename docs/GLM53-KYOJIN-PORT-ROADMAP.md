@@ -1411,10 +1411,12 @@ leaves decode outside this option.
 The latest candidate stages each thread's 16 attention-apply→FFN-mix values
 across the RMS reduction, then writes the normalized output once. This
 preserves the single apply/mix pass and residual read while removing the
-global scratch write/reload of the preceding r2 variant. The fixed-size local
-array is intended for register allocation, but VGPR usage and compiler spills
-have not yet been inspected. Release control/candidate HIP builds and the
-focused CPU batch tests pass; neither the GPU fixture nor model was run, so
-performance is unmeasured. The prior frozen ABBA plan is stale; a fresh plan
-must pin these binaries and the latest Q2 predecessor before measurement.
+global scratch write/reload of the preceding r2 variant. Static AMDGPU
+metadata reports 146 VGPRs, no VGPR/SGPR spills, and no private segment for
+the kernel; VGPR use could still limit occupancy. Release control/candidate
+HIP builds and the focused CPU batch tests pass; neither the GPU fixture nor
+model was run, so performance is unmeasured. The prior frozen ABBA plan is
+stale; a fresh plan must pin these binaries and the latest Q2 predecessor
+before measurement.
 [Current r3 build hashes](../config/glm53-hc-apply-prefill-current-r3-build.json).
+[Kernel metadata](../config/glm53-hc-apply-prefill-current-r3-device-metadata.json).
