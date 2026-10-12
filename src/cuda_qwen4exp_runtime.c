@@ -62,7 +62,7 @@ struct lie_cuda_qwen4exp_runtime {
     lie_cuda_span qsa_positions[16];
     lie_cuda_span cohort_statuses[16];
     void *qsa_host_ints,*qsa_host_pointers,*qsa_host_capacities;
-    void *cohort_ids_host;
+    void *cohort_ids_host,*cohort_prefix_ids_host;
     lie_cuda_span cohort_ids_device;
     lie_cuda_qwen4exp_graph_storage *storage;
     lie_cuda_qwen4exp_workspace *workspace;
@@ -172,6 +172,8 @@ static lie_status qsa_cohort_resources_create(lie_cuda_qwen4exp_runtime *r,
         (size_t)capacities,cudaHostAllocPortable),e);if(s!=LIE_OK)return s;
     s=cuda_ok(cudaHostAlloc(&r->cohort_ids_host,(size_t)id_bytes,
         cudaHostAllocPortable),e);if(s!=LIE_OK)return s;
+    s=cuda_ok(cudaHostAlloc(&r->cohort_prefix_ids_host,(size_t)id_bytes,
+        cudaHostAllocPortable),e);if(s!=LIE_OK)return s;
     void *device_ids=NULL;
     s=lie_cuda_memory_allocate(r->memory,(size_t)id_bytes,&device_ids,e);
     r->cohort_ids_device=(lie_cuda_span){device_ids,device_ids?id_bytes:0u};
@@ -236,7 +238,8 @@ static lie_status qsa_cohort_resources_close(lie_cuda_qwen4exp_runtime *r,
         memset(r->cohort_statuses,0,sizeof(r->cohort_statuses));
     }
     void **host[]={&r->qsa_host_ints,&r->qsa_host_pointers,
-        &r->qsa_host_capacities,&r->cohort_ids_host};
+        &r->qsa_host_capacities,&r->cohort_ids_host,
+        &r->cohort_prefix_ids_host};
     for(uint32_t i=0;i<sizeof(host)/sizeof(host[0]);++i)if(*host[i]) {
         lie_status s=cuda_ok(cudaFreeHost(*host[i]),e);if(s!=LIE_OK)return s;
         *host[i]=NULL;
@@ -520,11 +523,7 @@ static lie_status cohort_workspace_bind(lie_cuda_qwen4exp_runtime *r,
 
 static lie_status cohort_bind_and_submit(lie_cuda_qwen4exp_runtime *r,
     lie_error *e) {
-    lie_status s=cuda_ok(cudaMemcpyAsync(r->cohort_ids_device.data,
-        r->cohort_stage.joined_ids,(size_t)r->cohort_count*sizeof(int32_t),
-        cudaMemcpyHostToDevice,r->stream),e);
-    if(s!=LIE_OK)return s;
-    s=lie_cuda_qwen4exp_compute_bind_ple_cohort_stage(&r->compute,
+    lie_status s=lie_cuda_qwen4exp_compute_bind_ple_cohort_stage(&r->compute,
         r->cohort_states,r->cohort_tickets,r->cohort_count,r->layers,
         LIE_QWEN4EXP_Q2_LAYERS,&r->cohort_ple,&r->cohort_stage,
         &r->cohort_io_result,r->cohort_ids_device,LIE_CUDA_QMM_DECODE,e);
@@ -536,7 +535,9 @@ static lie_status cohort_bind_and_submit(lie_cuda_qwen4exp_runtime *r,
         LIE_QWEN4EXP_Q2_LAYERS,&r->cohort_ple,&r->cohort_stage,
         &r->cohort_io_result,r->cohort_ids_device,LIE_CUDA_QMM_DECODE,e);
     if(s!=LIE_OK)return s;
-    s=lie_cuda_qwen4exp_compute_submit_cohort(&r->compute,r->cohort_states,
+    s=lie_cuda_qwen4exp_compute_enqueue_from_ple(&r->compute,e);
+    if(s!=LIE_OK)return s;
+    s=lie_cuda_qwen4exp_compute_seal_cohort(&r->compute,r->cohort_states,
         r->cohort_tickets,r->cohort_count,r->cohort_gdn_cycle,
         r->cohort_pending,e);
     if(s==LIE_OK)r->phase=LIE_QWEN4EXP_RUNTIME_COHORT_FORWARD;
@@ -597,6 +598,11 @@ lie_status lie_cuda_qwen4exp_runtime_create(
         qsa_device_bytes=qsa_table_sizes.i32_bytes+qsa_table_sizes.i64_bytes+capacities+
             joined_id_bytes+status_bytes;
         qsa_host_bytes=qsa_device_bytes;
+        /* One pinned ID plane is retained by the SSD gather stage while the
+         * second supplies the earlier prefix's asynchronous H2D upload. */
+        if(joined_id_bytes>UINT64_MAX-qsa_host_bytes)
+            return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp QSA cohort host table size overflows");
+        qsa_host_bytes+=joined_id_bytes;
         if(qsa_device_bytes<qsa_table_sizes.i32_bytes||qsa_device_bytes>SIZE_MAX||
            qsa_host_bytes>o->host_scratch_budget_bytes)
             return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp QSA cohort tables exceed runtime resource limits");
@@ -1123,6 +1129,7 @@ lie_status lie_cuda_qwen4exp_runtime_begin_decode_cohort(
     s=lie_cuda_qwen4exp_graph_storage_options_get(r->storage,&graph,e);
     if(s==LIE_OK)s=lie_cuda_qwen4exp_graph_init(r->model,r->weights,&graph,
         r->layers,r->recurrent,r->attention,&r->ple,&r->compute,e);
+    if(s==LIE_OK)r->cohort_ple.layer=r->ple;
     if(s==LIE_OK)s=lie_cuda_qwen4exp_decoder_bind_weights(r->model,r->weights,
         r->layers,LIE_QWEN4EXP_Q2_LAYERS,&r->ple,e);
     if(s!=LIE_OK){r->cohort_count=0;return s;}
@@ -1152,6 +1159,34 @@ lie_status lie_cuda_qwen4exp_runtime_begin_decode_cohort(
     if(s==LIE_OK)s=lie_cuda_qwen4exp_gdn_cohort_bind_layers(r->model,
         r->cohort_gdn_cycle,r->cohort_pending,r->layers,
         LIE_QWEN4EXP_Q2_LAYERS,r->cohort_gdn_bindings,36u,e);
+    if(s!=LIE_OK)return cohort_start_rollback(r,s,e,e);
+
+    /* Match the serial runtime's split forward: enqueue embedding and all
+     * pre-PLE layers while the SSD row gather is outstanding. Keep this
+     * prefix token staging separate from cohort_ids_host, which the gather
+     * helper owns and rewrites when it submits the PLE read. */
+    uint32_t rows=0,ple_count=0;
+    if(s==LIE_OK)s=lie_cuda_qwen4exp_cohort_inputs_build(r->model,
+        r->cohort_states,r->cohort_tickets,count,r->cohort_prefix_ids_host,
+        count,r->row_ids,(uint32_t)r->row_id_capacity,r->cohort_row_scratch,
+        (uint32_t)r->row_id_capacity,&rows,&ple_count,e);
+    const lie_qwen4exp_config *profile=lie_qwen4exp_gguf_config(r->model);
+    if(s==LIE_OK&&(!profile||rows!=count||
+       (uint64_t)ple_count!=(uint64_t)count*profile->ple_heads))
+        s=fail(e,LIE_INVALID,"Qwen4Exp decode cohort prefix geometry is inconsistent");
+    if(s==LIE_OK)s=lie_cuda_qwen4exp_cohort_ids_upload(
+        (lie_cuda_span){r->cohort_prefix_ids_host,(uint64_t)count*sizeof(int32_t)},
+        r->cohort_ids_device,count,r->vocabulary,r->stream,e);
+    if(s==LIE_OK)s=lie_cuda_qwen4exp_compute_bind_cohort(&r->compute,
+        r->cohort_states,r->cohort_tickets,count,r->layers,
+        LIE_QWEN4EXP_Q2_LAYERS,&r->cohort_ple,r->cohort_ids_device,
+        graph.ple_words_host,LIE_CUDA_QMM_DECODE,e);
+    if(s==LIE_OK)s=cohort_workspace_bind(r,e);
+    if(s==LIE_OK)s=lie_cuda_qwen4exp_compute_bind_cohort(&r->compute,
+        r->cohort_states,r->cohort_tickets,count,r->layers,
+        LIE_QWEN4EXP_Q2_LAYERS,&r->cohort_ple,r->cohort_ids_device,
+        graph.ple_words_host,LIE_CUDA_QMM_DECODE,e);
+    if(s==LIE_OK)s=lie_cuda_qwen4exp_compute_enqueue_before_ple(&r->compute,e);
     if(s!=LIE_OK)return cohort_start_rollback(r,s,e,e);
     r->phase=LIE_QWEN4EXP_RUNTIME_COHORT_PLE_ADMISSION;
     s=cohort_try_ple_submit(r,e);

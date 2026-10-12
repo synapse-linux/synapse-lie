@@ -41,6 +41,21 @@ comparison is still absent; the reference-source comparison above remains the
 source-level basis. Raw SQLite profiles and run receipts are under the two
 evidence directories named above.
 
+### MultiDecoder decode now overlaps its CUDA prefix with SSD PLE gather
+
+The joined decode runtime now follows the serial path's split-forward ordering:
+it joins and uploads token IDs, binds the cohort and enqueues embedding plus all
+pre-PLE CUDA layers before submitting the SSD PLE gather. Once the gather
+retires, it binds the gathered table rows, enqueues the PLE-dependent suffix and
+seals the existing shared GDN/State completion frontier without enqueueing the
+model a second time. Prefix token staging has its own pinned HOST loan because
+the gather helper rewrites its separate joined-ID buffer. Both allocations are
+included in pinned-host admission and retained through stream completion. The
+focused cohort-seal fixture, strict GCC/Clang syntax and existing host contracts
+pass. CUDA compilation, actual overlap on Spark, numerical parity and any
+throughput benefit remain unverified; this change only removes an avoidable
+ordering bubble when the prefix and SSD read overlap successfully.
+
 The historical wide-prefill trace also exposes CUDA Graph node events, which
 separate that binary's decode replay kernels from its direct prefill kernels.
 Across26 graph replays, the captured kernel sum is2,693.3 ms (103.6 ms/replay).

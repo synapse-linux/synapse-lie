@@ -202,6 +202,13 @@ lie_status lie_cuda_qwen4exp_compute_submit_cohort(
     lie_cuda_qwen4exp_compute_args *,lie_cuda_qwen_state *const *,
     const lie_cuda_qwen_state_ticket *,uint32_t,lie_cuda_gdn_cycle *,
     lie_pending_rows_ticket,lie_error *);
+/* Seal a joined forward whose prefix was already enqueued while the SSD PLE
+ * gather ran and whose suffix/completion-status reduction are now queued.
+ * Caller must have enqueued the complete forward on the States' shared stream. */
+lie_status lie_cuda_qwen4exp_compute_seal_cohort(
+    lie_cuda_qwen4exp_compute_args *,lie_cuda_qwen_state *const *,
+    const lie_cuda_qwen_state_ticket *,uint32_t,lie_cuda_gdn_cycle *,
+    lie_pending_rows_ticket,lie_error *);
 /* Nonblocking joint frontier: inspect the shared GDN event and every State
  * event even if one reports an error. `ready` is true only when all retired. */
 lie_status lie_cuda_qwen4exp_compute_poll_cohort(

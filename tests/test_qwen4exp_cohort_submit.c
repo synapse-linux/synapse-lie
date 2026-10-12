@@ -164,6 +164,13 @@ int main(void) {
         state_seal_calls==2u&&completed_seals==2u&&!cancel_seals&&
         state_storage[0].status.phase==LIE_QWEN_STATE_SEALED&&
         state_storage[1].status.phase==LIE_QWEN_STATE_SEALED);
+    reset();
+    assert(lie_cuda_qwen4exp_compute_seal_cohort(&compute,states,tickets,2u,
+        &cycle,pending_ticket,NULL)==LIE_OK);
+    assert(!enqueue_calls&&cycle_seal_calls==1u&&!abort_calls&&
+        state_seal_calls==2u&&completed_seals==2u&&!cancel_seals&&
+        state_storage[0].status.phase==LIE_QWEN_STATE_SEALED&&
+        state_storage[1].status.phase==LIE_QWEN_STATE_SEALED);
     uint32_t ready=1u;state_done[0]=1u;state_done[1]=0u;cycle_done=0u;
     assert(lie_cuda_qwen4exp_compute_poll_cohort(&cycle,pending_ticket,states,
         tickets,2u,&ready,NULL)==LIE_OK&&!ready&&cycle_poll_calls==1u&&

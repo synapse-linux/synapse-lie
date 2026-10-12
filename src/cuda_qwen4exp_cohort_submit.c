@@ -35,10 +35,11 @@ static lie_status seal_cancelled(lie_cuda_qwen_state *const *states,
     return LIE_OK;
 }
 
-lie_status lie_cuda_qwen4exp_compute_submit_cohort(
+static lie_status submit_cohort_internal(
     lie_cuda_qwen4exp_compute_args *compute,lie_cuda_qwen_state *const *states,
     const lie_cuda_qwen_state_ticket *tickets,uint32_t count,
-    lie_cuda_gdn_cycle *cycle,lie_pending_rows_ticket pending,lie_error *e) {
+    lie_cuda_gdn_cycle *cycle,lie_pending_rows_ticket pending,
+    uint32_t enqueue_model,lie_error *e) {
     if(!compute||!states||!tickets||count<2u||
        count>LIE_CUDA_QWEN4EXP_COHORT_MAX_SLOTS||!cycle||
        !pending.owner||!pending.generation||
@@ -91,17 +92,20 @@ lie_status lie_cuda_qwen4exp_compute_submit_cohort(
     if(rows!=compute->decoder.rows)
         return fail(e,LIE_INVALID,"Qwen4Exp cohort submit row count differs from bound graph");
 
-    lie_status s=lie_cuda_qwen4exp_compute_enqueue(compute,e);
-    if(s!=LIE_OK) {
-        lie_error original={0};if(e)original=*e;
-        lie_error abort_error={0};
-        lie_status aborted=lie_cuda_gdn_cycle_abort(cycle,pending,&abort_error);
-        if(e)*e=original;
-        lie_status sealed=seal_cancelled(states,tickets,count,&original,e);
-        if(sealed!=LIE_OK)return sealed;
-        if(aborted!=LIE_OK) {if(e)*e=abort_error;return aborted;}
-        if(e)*e=original;
-        return s;
+    lie_status s=LIE_OK;
+    if(enqueue_model) {
+        s=lie_cuda_qwen4exp_compute_enqueue(compute,e);
+        if(s!=LIE_OK) {
+            lie_error original={0};if(e)original=*e;
+            lie_error abort_error={0};
+            lie_status aborted=lie_cuda_gdn_cycle_abort(cycle,pending,&abort_error);
+            if(e)*e=original;
+            lie_status sealed=seal_cancelled(states,tickets,count,&original,e);
+            if(sealed!=LIE_OK)return sealed;
+            if(aborted!=LIE_OK) {if(e)*e=abort_error;return aborted;}
+            if(e)*e=original;
+            return s;
+        }
     }
     s=lie_cuda_gdn_cycle_seal(cycle,pending,compute->completion_status,
         LIE_PENDING_EXECUTED,e);
@@ -125,6 +129,20 @@ lie_status lie_cuda_qwen4exp_compute_submit_cohort(
     }
     if(first!=LIE_OK&&e)*e=first_error;
     return first;
+}
+
+lie_status lie_cuda_qwen4exp_compute_submit_cohort(
+    lie_cuda_qwen4exp_compute_args *compute,lie_cuda_qwen_state *const *states,
+    const lie_cuda_qwen_state_ticket *tickets,uint32_t count,
+    lie_cuda_gdn_cycle *cycle,lie_pending_rows_ticket pending,lie_error *e) {
+    return submit_cohort_internal(compute,states,tickets,count,cycle,pending,1u,e);
+}
+
+lie_status lie_cuda_qwen4exp_compute_seal_cohort(
+    lie_cuda_qwen4exp_compute_args *compute,lie_cuda_qwen_state *const *states,
+    const lie_cuda_qwen_state_ticket *tickets,uint32_t count,
+    lie_cuda_gdn_cycle *cycle,lie_pending_rows_ticket pending,lie_error *e) {
+    return submit_cohort_internal(compute,states,tickets,count,cycle,pending,0u,e);
 }
 
 lie_status lie_cuda_qwen4exp_compute_poll_cohort(
