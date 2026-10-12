@@ -1,5 +1,32 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM original-IQ2 activation-fragment lookahead — 2026-10-13
+
+The first Kyojin `mpw2x` OPT16/32/128 activation-fragment schedule adapted to
+original IQ2 was screened on `.157`. The current-source OFF/ON binary pair
+differs only in `LIE_GLM53_IQ2_ACT_FRAGMENT_PIPELINE`; one unrelated device
+symbol has identical instructions apart from PC-relative literal addresses.
+The new schedule is reachable only through the full paired BM256/BN64 prefill
+route. Partial expert buckets retain the guarded loader. The saved original-Q2
+16K C1/chunk2048/TG128/cache0 ABBA test completed all four requests and the
+independent reviewer with exit 0. All 38 collection hashes verify. PP measured
+**437.235 OFF / 432.720 ON tok/s (−1.033%)**; both ON samples are slower than
+both OFF samples. Decode measured **13.5639 / 13.5659 tok/s (+0.015%)** on an
+unchanged dispatch and is only a guard. No output-ID or numerical quality gate
+was used. This exact option stays OFF.
+
+The device symbol uses 203 vs 155 VGPR and emits 56 vs 32 static WMMA across
+its alternative full/partial paths, with unchanged 35,072 B LDS and no spills.
+Those static counts suggest inspecting the duplicated path and accumulator
+lifetime; they do not establish a causal runtime bottleneck. The next port
+keeps Kyojin's scheduling idea while reducing path duplication before another
+same-source screen. Strong closure SHA256 `3cb15ee8b9ec808e08834dd314e0ecd5ca6ea17af8b51e0d3b2ed4fe7a90f125`,
+five-FD release SHA256 `573a8d54ff0f6d608c1d9f1a0d0190c1550bc11339261b4110fb9d375bac6c1c`.
+Two external scans found owned PID/groups absent, KFD empty, free ports, model
+metadata unchanged and all five original leases free. Q2/main's exact NON USE
+and GLM's read ACK are retained; no GLM reservation or future grant remains.
+[Complete 16K result](../config/glm53-iq2-act-fragment-core16k-157-20261013-r1-results.json).
+
 ## Accumulated GLM progress and phase selection — 2026-10-13
 
 The original-Q2 canonical 16K benchmark now records **436.074 PP / 13.599

@@ -18,6 +18,17 @@ tok/s (−0.27%)** against its own saved control and remains OFF. This marginal
 loss does not undo the earlier decode gain from about 12.2 to 13.6 tok/s.
 [Complete Q8 comparison](config/glm53-q8-triple-core16k-157-20261013-r1-results.json).
 
+The first original-IQ2 activation-fragment lookahead adapted from Kyojin's
+`mpw2x` schedule was tested on the same original-model 16K contract. Its own
+saved-binary control measured **437.235 PP tok/s** and the candidate
+**432.720 (−1.033%)**; AR decode was unchanged at about 13.56 tok/s. The
+option remains OFF. The pair differs in one build option, all four requests
+and independent review passed, and the GPU/lease window is externally closed.
+The extra 48 VGPR and duplicated static full/partial WMMA path make a narrower
+row-group specialization the next source candidate, without treating the
+static count as proof of the runtime slowdown.
+[IQ2 screen](config/glm53-iq2-act-fragment-core16k-157-20261013-r1-results.json).
+
 The original-Q8 [short-row MTP kernel](docs/GLM53-Q8-SHORT-ROWS.md) measured
 **6.415 versus 6.215 decode tok/s (+3.22%)** on the antirez GLM Q2 model at
 16K, with prefill unchanged. The paired-head [DSA AR decode kernel](docs/GLM53-DSA-DECODE-PAIR-HEADS.md)
