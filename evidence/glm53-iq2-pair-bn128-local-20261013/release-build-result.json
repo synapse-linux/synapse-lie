@@ -1,0 +1,17 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "argv": [
+    "cmake",
+    "--build",
+    "run/glm53-iq2-pair-bn128-local-20261013",
+    "--target",
+    "synapse-lie-bench",
+    "test_glm53_mmq_layout",
+    "test_glm53_executor_contract",
+    "-j",
+    "2"
+  ],
+  "exit_code": 0,
+  "gpu_masked": true,
+  "elapsed_seconds": 23.15900683403015
+}

@@ -24,6 +24,13 @@ historical comparison. [Progress ledger](../config/glm53-progress-since-oct11-20
 The kernel costs below remain the saved October 11 attribution, not a freshly
 instrumented breakdown of the 436 tok/s composition.
 
+The next routed-IQ2 source candidate is a phase-specific BM128/BN128 paired
+tile, adapted from Kyojin's row/token scheduling to the original IQ2 payload.
+It compiles in Release without spills, but has not yet passed an original-model
+performance screen. It stays OFF until a same-source 16K C1 comparison; its
+larger LDS allocation must be assessed alongside its lower VGPR count.
+[Local build receipt](../config/glm53-iq2-pair-bn128-local-20261013.json).
+
 The reference is the saved October 11 profile, measured uninstrumented at
 428.60 PP / 12.195 TG tok/s on 16K. The costs below are **GPU seconds per
 16K/TG128 request**, averaged across the two instrumented traces; they are

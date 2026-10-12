@@ -1,0 +1,59 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-iq2-pair-bn128-local.v1",
+  "source_commit_before_change": "c0b825c6228197419722a59eba036ad9b14eb338",
+  "upstream_kyojin_pin": "9b43d671640f227277dad68002679f9857aba336",
+  "candidate_option": "LIE_GLM53_IQ2_PAIR_BN128=ON",
+  "selected_profile_option": "LIE_GLM53_IQ2_PAIR_BN128=OFF",
+  "phase": "wide prefill expert buckets only; autoregressive decode unchanged",
+  "geometry": {
+    "selected": "BM256/BN64 paired original IQ2",
+    "candidate": "BM128/BN128 paired original IQ2",
+    "output_tiles_per_wave": 8,
+    "bounded_pair_capacity_2048_top8_288_experts": [539, 413],
+    "capacity_is_not_measured_task_count": true
+  },
+  "gpu_masked": true,
+  "model_opened": false,
+  "original_model_performance_measured": false,
+  "local_build": {
+    "profile": "cmake/glm53/KyojinCandidate.cmake",
+    "profile_sha256": "868850e856118c1e78abaaf095e161b145cdfaafa95e6096599ddb0c7c4be333",
+    "build_type": "Release",
+    "binary": "run/glm53-iq2-pair-bn128-local-20261013/synapse-lie-bench",
+    "binary_sha256": "58118746d46cdf807382451e93e735b5c2011145eabef5ed54f044b0142d0bdd",
+    "configure_exit_code": 0,
+    "build_exit_code": 0,
+    "focused_ctest_exit_code": 0,
+    "focused_ctest_count": 3,
+    "evidence": "evidence/glm53-iq2-pair-bn128-local-20261013"
+  },
+  "static_device_resources": {
+    "selected_bm256_bn64": {
+      "vgpr": 155,
+      "lds_bytes": 35072,
+      "private_bytes": 0,
+      "vgpr_spills": 0
+    },
+    "candidate_bm128_bn128": {
+      "vgpr": 143,
+      "lds_bytes": 42240,
+      "private_bytes": 0,
+      "vgpr_spills": 0
+    },
+    "audit": "evidence/glm53-iq2-pair-bn128-local-20261013/bn128-release-resource-audit.json"
+  },
+  "device_isolation": {
+    "added_device_symbols": 2,
+    "removed_device_symbols": 0,
+    "changed_existing_device_symbols": 7,
+    "changed_existing_symbols_only_differ_in_literal_addresses": true,
+    "audit": "evidence/glm53-iq2-pair-bn128-local-20261013/device-isolation-r2.json"
+  },
+  "failed_local_diagnostics_retained": {
+    "initial_ctest_exit_code": 8,
+    "cause": "The existing compact-layout test still asserted the selected BN64 capacity; the BN128 expectation was updated and all focused tests pass.",
+    "initial_resource_audit": "Non-Release candidate build; superseded by the Release resource audit, not a comparable performance result."
+  },
+  "next_gate": "Same-source original antirez Q2, canonical physical 16K IDs, C1 AR, context16512, chunk2048, TG128, cache0, no MTP; measure PP and TG separately after .157 coordination."
+}

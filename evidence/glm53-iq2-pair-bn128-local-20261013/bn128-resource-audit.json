@@ -1,0 +1,63 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "binaries": {
+    "candidate": {
+      "bytes": 9560184,
+      "path": "run/glm53-iq2-pair-bn128-local-20261013/synapse-lie-bench",
+      "sha256": "edc67117d206f71ffea3105e7d012133fd151beacb1b58b01aeec54a91c2fe5e"
+    },
+    "control": {
+      "bytes": 3346872,
+      "path": "run/glm53-iq2-act-fragment-off-local-20261013/synapse-lie-bench",
+      "sha256": "0adfc0d6164d01ef6f55a7087928f992e42eed49af7a224394ab04fd98ac6343"
+    }
+  },
+  "gpu_run": false,
+  "model_opened": false,
+  "schema": "synapse-lie.glm53-iq2-pair-bn128-local-resource.v1",
+  "target_kernels": {
+    "candidate": [
+      {
+        "code_bytes": 33456,
+        "device_sha256": "caa64fbcec02b6aaba234690c4d91a1773fdeebbb52e25159a995dff83a2eaf5",
+        "geometry": "BM128/BN128",
+        "resources": {
+          "group_segment_fixed_size": 42240,
+          "private_segment_fixed_size": 3224,
+          "sgpr_count": 87,
+          "sgpr_spill_count": 369,
+          "vgpr_count": 89,
+          "vgpr_spill_count": 131
+        }
+      },
+      {
+        "code_bytes": 33496,
+        "device_sha256": "d1bc99d61e1fe5160c369bce479d1dedf743259f1b85262597d59e7d7671d2e4",
+        "geometry": "BM256/BN64",
+        "resources": {
+          "group_segment_fixed_size": 35072,
+          "private_segment_fixed_size": 3448,
+          "sgpr_count": 87,
+          "sgpr_spill_count": 369,
+          "vgpr_count": 90,
+          "vgpr_spill_count": 132
+        }
+      }
+    ],
+    "control": [
+      {
+        "code_bytes": 19896,
+        "device_sha256": "e24dc8e5c331308d5fc52ad4a6ff3d4df80e0ade0461f446243a9faba91e3d82",
+        "geometry": "BM256/BN64",
+        "resources": {
+          "group_segment_fixed_size": 35072,
+          "private_segment_fixed_size": 0,
+          "sgpr_count": 34,
+          "sgpr_spill_count": 0,
+          "vgpr_count": 155,
+          "vgpr_spill_count": 0
+        }
+      }
+    ]
+  }
+}

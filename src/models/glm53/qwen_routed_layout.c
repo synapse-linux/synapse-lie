@@ -4,6 +4,9 @@
 #ifndef LIE_GLM53_IQ2_PAIR_ADAPTIVE
 #define LIE_GLM53_IQ2_PAIR_ADAPTIVE 0
 #endif
+#ifndef LIE_GLM53_IQ2_PAIR_BN128
+#define LIE_GLM53_IQ2_PAIR_BN128 0
+#endif
 
 static size_t reserve(size_t *cursor,size_t bytes) {
     const size_t offset=(*cursor+255u)&~(size_t)255u;
@@ -23,6 +26,8 @@ lie_status lie_glm53_routed_plan_make(uint32_t t,uint32_t h,uint32_t f,
     p.down_tile=p.assignments>=16*e?48:16;
 #if LIE_GLM53_IQ2_PAIR_ADAPTIVE
     const uint32_t wide_pair_tile=64;
+#elif LIE_GLM53_IQ2_PAIR_BN128
+    const uint32_t wide_pair_tile=128;
 #elif LIE_GLM53_IQ2_PAIR80
     const uint32_t wide_pair_tile=80;
 #else

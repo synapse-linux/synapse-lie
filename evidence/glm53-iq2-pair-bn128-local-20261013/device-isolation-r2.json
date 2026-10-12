@@ -1,0 +1,79 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "added_device_symbols": [
+    "_ZN17glm53_qwen_routed19RoutedF16GEMMKernelILNS_10WeightTypeE16ELi128ELi128ELi2ELb0ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS1_10EntT5_Ef6__halfE4typeEPKiSB_SB_SB_PKfPfPS5_mmS3_",
+    "_ZN17glm53_qwen_routed19RoutedF16GEMMKernelILNS_10WeightTypeE16ELi128ELi128ELi2ELb1ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS1_10EntT5_Ef6__halfE4typeEPKiSB_SB_SB_PKfPfPS5_mmS3_"
+  ],
+  "all_existing_changes_are_pc_relative_literal_relocations": true,
+  "candidate_binary_sha256": "58118746d46cdf807382451e93e735b5c2011145eabef5ed54f044b0142d0bdd",
+  "changed_existing_device_symbols": [
+    {
+      "different_instruction_lines": 2,
+      "instruction_counts": [
+        1064,
+        1064
+      ],
+      "only_pc_relative_literal_relocations": true,
+      "symbol": "_ZN17glm53_qwen_routed19RoutedF16GEMMKernelILNS_10WeightTypeE16ELi128ELi16ELi2ELb0ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS1_10EntT5_Ef6__halfE4typeEPKiSB_SB_SB_PKfPfPS5_mmS3_"
+    },
+    {
+      "different_instruction_lines": 2,
+      "instruction_counts": [
+        721,
+        721
+      ],
+      "only_pc_relative_literal_relocations": true,
+      "symbol": "_ZN17glm53_qwen_routed19RoutedF16GEMMKernelILNS_10WeightTypeE16ELi128ELi16ELi2ELb1ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS1_10EntT5_Ef6__halfE4typeEPKiSB_SB_SB_PKfPfPS5_mmS3_"
+    },
+    {
+      "different_instruction_lines": 2,
+      "instruction_counts": [
+        2689,
+        2689
+      ],
+      "only_pc_relative_literal_relocations": true,
+      "symbol": "_ZN17glm53_qwen_routed19RoutedF16GEMMKernelILNS_10WeightTypeE16ELi128ELi48ELi2ELb0ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS1_10EntT5_Ef6__halfE4typeEPKiSB_SB_SB_PKfPfPS5_mmS3_"
+    },
+    {
+      "different_instruction_lines": 2,
+      "instruction_counts": [
+        1483,
+        1483
+      ],
+      "only_pc_relative_literal_relocations": true,
+      "symbol": "_ZN17glm53_qwen_routed19RoutedF16GEMMKernelILNS_10WeightTypeE16ELi128ELi48ELi2ELb1ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS1_10EntT5_Ef6__halfE4typeEPKiSB_SB_SB_PKfPfPS5_mmS3_"
+    },
+    {
+      "different_instruction_lines": 2,
+      "instruction_counts": [
+        3426,
+        3426
+      ],
+      "only_pc_relative_literal_relocations": true,
+      "symbol": "_ZN17glm53_qwen_routed19RoutedF16GEMMKernelILNS_10WeightTypeE16ELi128ELi64ELi2ELb0ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS1_10EntT5_Ef6__halfE4typeEPKiSB_SB_SB_PKfPfPS5_mmS3_"
+    },
+    {
+      "different_instruction_lines": 2,
+      "instruction_counts": [
+        1875,
+        1875
+      ],
+      "only_pc_relative_literal_relocations": true,
+      "symbol": "_ZN17glm53_qwen_routed19RoutedF16GEMMKernelILNS_10WeightTypeE16ELi128ELi64ELi2ELb1ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS1_10EntT5_Ef6__halfE4typeEPKiSB_SB_SB_PKfPfPS5_mmS3_"
+    },
+    {
+      "different_instruction_lines": 2,
+      "instruction_counts": [
+        3331,
+        3331
+      ],
+      "only_pc_relative_literal_relocations": true,
+      "symbol": "_ZN17glm53_qwen_routed19RoutedF16GEMMKernelILNS_10WeightTypeE16ELi256ELi64ELi2ELb1ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS1_10EntT5_Ef6__halfE4typeEPKiSB_SB_SB_PKfPfPS5_mmS3_"
+    }
+  ],
+  "control_binary_sha256": "0adfc0d6164d01ef6f55a7087928f992e42eed49af7a224394ab04fd98ac6343",
+  "gpu_run": false,
+  "model_opened": false,
+  "removed_device_symbols": [],
+  "schema": "synapse-lie.glm53-iq2-pair-bn128-device-isolation.v2"
+}

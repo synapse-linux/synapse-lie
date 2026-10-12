@@ -1,5 +1,29 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM original-IQ2 paired BN128 candidate — 2026-10-13
+
+Kyojin's token-tile/row-ownership tradeoff now has a distinct original-IQ2
+candidate: `LIE_GLM53_IQ2_PAIR_BN128`. For wide prefill expert buckets it
+selects BM128/BN128 instead of the selected BM256/BN64, while preserving the
+original IQ2 decode, scale arithmetic, F32 SwiGLU and Q2 down path. Both
+geometries hold eight output tiles per wave; the candidate trades output-row
+reuse for more token rows per expert task. The bounded 2048-token/top8/288-
+expert task capacity changes from 539 to 413; this is an allocation bound,
+not a measured task count or speedup. The opt-in is OFF in the selected profile.
+
+A GPU-masked Release build of `synapse-lie-bench` and three focused CTests
+passed on localhost. The candidate BM128/BN128 device symbol uses 143 VGPR,
+42,240 B LDS, zero private scratch and zero spills. The selected BM256/BN64
+symbol uses 155 VGPR, 35,072 B LDS, zero scratch and zero spills. The larger
+LDS footprint could offset the register reduction; original-model throughput
+has **not** been measured. The first, non-Release resource comparison and the
+initial stale test expectation are retained as failed local diagnostics, then
+corrected in the Release build. No model was opened and `.157` was not used.
+The device diff adds only the paired and separate BM128/BN128 IQ2 symbols;
+seven existing symbol byte differences contain address literals only, with
+identical instruction counts and other instruction lines.
+[Local receipt](../config/glm53-iq2-pair-bn128-local-20261013.json).
+
 ## GLM original-IQ2 activation-fragment lookahead — 2026-10-13
 
 The first Kyojin `mpw2x` OPT16/32/128 activation-fragment schedule adapted to

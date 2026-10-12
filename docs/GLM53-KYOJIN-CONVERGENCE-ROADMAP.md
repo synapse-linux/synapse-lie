@@ -9,6 +9,12 @@ throughput are not assumed to transfer unchanged. Its scheduling, tiling,
 weight reuse, shape selection and speculative execution are hypotheses to
 adapt to the original Q2/Q8 block formats and measure in LIE.
 
+The current routed-IQ2 next step is a default-OFF BM128/BN128 paired prefill
+candidate. It changes row ownership and token width while retaining the
+original IQ2/Q2 bytes and decode dispatch. A masked Release build has zero
+spills; original-model PP/TG still need a matched screen before promotion.
+[Candidate receipt](../config/glm53-iq2-pair-bn128-local-20261013.json).
+
 ## Targets and current distance
 
 | Phase and context | LIE current reference | Kyojin published reference | Interpretation |

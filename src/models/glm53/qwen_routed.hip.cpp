@@ -15,6 +15,9 @@
 #ifndef LIE_GLM53_IQ2_PAIR_ADAPTIVE
 #define LIE_GLM53_IQ2_PAIR_ADAPTIVE 0
 #endif
+#ifndef LIE_GLM53_IQ2_PAIR_BN128
+#define LIE_GLM53_IQ2_PAIR_BN128 0
+#endif
 #ifndef LIE_GLM53_Q2_DOWN_BM256
 #define LIE_GLM53_Q2_DOWN_BM256 0
 #endif
@@ -187,6 +190,9 @@ extern "C" int lie_glm53_qwen_routed_projections_launch(void *opaque,
 #if LIE_GLM53_IQ2_PAIR80
         else if(p.pair_tile==80)separate<80>(stream,p,w[i],prepared,out[i]);
 #endif
+#if LIE_GLM53_IQ2_PAIR_BN128
+        else if(p.pair_tile==128)separate<128>(stream,p,w[i],prepared,out[i]);
+#endif
         else separate<64>(stream,p,w[i],prepared,out[i]);
         hipError_t rc=hipGetLastError();if(rc!=hipSuccess)return int(rc);
     }
@@ -223,6 +229,9 @@ extern "C" int lie_glm53_qwen_routed_launch(void *opaque,const lie_glm53_routed_
 #endif
 #if LIE_GLM53_IQ2_PAIR80
     else if(p.pair_tile==80)pair<80>(stream,p,gate,up,half_input,pt,bounds,tokens,slots,mid);
+#endif
+#if LIE_GLM53_IQ2_PAIR_BN128
+    else if(p.pair_tile==128)pair<128>(stream,p,gate,up,half_input,pt,bounds,tokens,slots,mid);
 #endif
     else pair<64>(stream,p,gate,up,half_input,pt,bounds,tokens,slots,mid);
     rc=hipGetLastError();if(rc!=hipSuccess)return int(rc);

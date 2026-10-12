@@ -65,6 +65,7 @@ option(LIE_GLM53_IQ2_COMPACT_PREFETCH "Experimental original-IQ2 compact half by
 option(LIE_GLM53_IQ2_PREFETCH_DEPTH2 "Experimental two-stage raw-IQ2 prefetch ring for paired BM256 prefill" OFF)
 option(LIE_GLM53_IQ2_ACT_FRAGMENT_PIPELINE "Prefill-only original-IQ2 LDS fragment lookahead for full BM256/BN64 tiles" OFF)
 option(LIE_GLM53_IQ2_PAIR80 "Experimental 80-token paired IQ2 expert tile" OFF)
+option(LIE_GLM53_IQ2_PAIR_BN128 "Experimental 128-token paired IQ2 tile with one output tile per wave" OFF)
 option(LIE_GLM53_IQ2_PAIR_BM256 "Experimental two-output-tile paired IQ2 gate/up GEMM" OFF)
 option(LIE_GLM53_IQ2_PAIR_ADAPTIVE "Experimental device-side per-expert IQ2 tile selection" OFF)
 option(LIE_GLM53_Q2_DOWN_BM256 "Experimental two-output-tile Q2 down GEMM" OFF)
@@ -216,6 +217,13 @@ endif()
 if(LIE_GLM53_IQ2_PAIR80 AND NOT LIE_GLM53_BATCH_PREFILL)
   message(FATAL_ERROR "IQ2 paired tile 80 requires explicit batched prefill")
 endif()
+if(LIE_GLM53_IQ2_PAIR_BN128 AND NOT LIE_GLM53_BATCH_PREFILL)
+  message(FATAL_ERROR "IQ2 paired tile 128 requires explicit batched prefill")
+endif()
+if(LIE_GLM53_IQ2_PAIR_BN128 AND
+   (LIE_GLM53_IQ2_PAIR80 OR LIE_GLM53_IQ2_PAIR_ADAPTIVE))
+  message(FATAL_ERROR "IQ2 paired tile 128 cannot share the tile 80/adaptive task encoding")
+endif()
 if(LIE_GLM53_IQ2_PAIR_BM256 AND NOT LIE_GLM53_BATCH_PREFILL)
   message(FATAL_ERROR "IQ2 paired BM256 requires explicit batched prefill")
 endif()
@@ -318,6 +326,7 @@ target_compile_definitions(lie_glm53 PUBLIC
   LIE_GLM53_Q8_WIDE_F16=$<BOOL:${LIE_GLM53_Q8_WIDE_F16}>
   LIE_GLM53_Q8_DENSE_I8_BK4=$<BOOL:${LIE_GLM53_Q8_DENSE_I8_BK4}>
   LIE_GLM53_IQ2_PAIR80=$<BOOL:${LIE_GLM53_IQ2_PAIR80}>
+  LIE_GLM53_IQ2_PAIR_BN128=$<BOOL:${LIE_GLM53_IQ2_PAIR_BN128}>
   LIE_GLM53_IQ2_PAIR_ADAPTIVE=$<BOOL:${LIE_GLM53_IQ2_PAIR_ADAPTIVE}>
   LIE_GLM53_INDEX_SCORE_TILE512=$<BOOL:${LIE_GLM53_INDEX_SCORE_TILE512}>
   LIE_GLM53_BATCH_FLAT_HC2_ALIAS=$<BOOL:${LIE_GLM53_BATCH_FLAT_HC2_ALIAS}>
@@ -448,6 +457,7 @@ if(LIE_GLM53_HIP)
       LIE_GLM53_IQ2_PREFETCH_DEPTH2=$<BOOL:${LIE_GLM53_IQ2_PREFETCH_DEPTH2}>
       LIE_GLM53_IQ2_ACT_FRAGMENT_PIPELINE=$<BOOL:${LIE_GLM53_IQ2_ACT_FRAGMENT_PIPELINE}>
       LIE_GLM53_IQ2_PAIR80=$<BOOL:${LIE_GLM53_IQ2_PAIR80}>
+      LIE_GLM53_IQ2_PAIR_BN128=$<BOOL:${LIE_GLM53_IQ2_PAIR_BN128}>
       LIE_GLM53_IQ2_PAIR_BM256=$<BOOL:${LIE_GLM53_IQ2_PAIR_BM256}>
       LIE_GLM53_IQ2_PAIR_ADAPTIVE=$<BOOL:${LIE_GLM53_IQ2_PAIR_ADAPTIVE}>
       LIE_GLM53_Q2_DOWN_BM256=$<BOOL:${LIE_GLM53_Q2_DOWN_BM256}>
