@@ -1,0 +1,87 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-gpu-window-result.v1",
+  "run_id": "glm53-hc-fused-decode-core2k-157-20261012-r1",
+  "plan_sha256": "81d29c0ad91228d7299bf7dee0c01424f5008bc7155100494d614b12f848cf20",
+  "host": "192.168.5.157",
+  "date": "2026-10-12",
+  "comparison": {
+    "suite": "original GLM-5.3-Flash Q2 C1 autoregressive core",
+    "physical_prompt_tokens": 2048,
+    "capacity": 4096,
+    "chunk": 2048,
+    "generated_tokens": 128,
+    "users": 1,
+    "cache": "off",
+    "mtp": false,
+    "order": ["control-a", "candidate-a", "candidate-b", "control-b"],
+    "only_runtime_difference": "LIE_GLM53_HC_FUSED_DECODE OFF/ON",
+    "quality_gate": false
+  },
+  "aggregate_tok_s": {
+    "control": {
+      "prefill": 508.0929107672606,
+      "decode": 13.0691689135164
+    },
+    "candidate": {
+      "prefill": 506.62789242535894,
+      "decode": 13.677306011513934
+    },
+    "candidate_delta_percent": {
+      "prefill": -0.28833670198022965,
+      "decode": 4.653219359408434
+    }
+  },
+  "samples": {
+    "control-a": {
+      "prefill_tok_s": 510.1809852821004,
+      "decode_tok_s": 13.069649257723881,
+      "prefill_ns": 4014261721,
+      "decode_ns": 9793682866
+    },
+    "candidate-a": {
+      "prefill_tok_s": 507.1283759781753,
+      "decode_tok_s": 13.676594622598104,
+      "prefill_ns": 4038425174,
+      "decode_ns": 9359054906
+    },
+    "candidate-b": {
+      "prefill_tok_s": 506.1283957501872,
+      "decode_tok_s": 13.678017474439491,
+      "prefill_ns": 4046404069,
+      "decode_ns": 9358081333
+    },
+    "control-b": {
+      "prefill_tok_s": 506.0218587725053,
+      "decode_tok_s": 13.068688604615462,
+      "prefill_ns": 4047255992,
+      "decode_ns": 9794402780
+    }
+  },
+  "interpretation": "Promising two-sample decode screen: candidate TG increased 4.65%, while PP decreased 0.29%. The option dispatches only in decode, so PP movement is phase-isolation noise, not a causal regression. Two samples per arm are insufficient to statistically qualify a small effect; repeat at 16K before promoting the optimization.",
+  "execution": {
+    "ssh_exit_code": 0,
+    "admitted": true,
+    "two_masked_preflights_exit_code": 0,
+    "four_benchmark_requests_exit_code": 0,
+    "independent_review_remote_exit_code": 0,
+    "independent_review_local_replay_sha256": "5b2084e26c50bf33fd5ea41c9c943fe68a145d1829cf5eefca0edf14ca1f6362",
+    "independent_review_local_replay_matches_remote": true,
+    "collected_artifact_count": 46,
+    "all_collected_hashes_verified_locally": true,
+    "physical_ids_file_sha256": "85d97306ecce205ae41e25b9898c48cd54e9125c0b782d391928ab29d2f1fff5",
+    "physical_ids_little_endian_sha256": "622f01dc382ad5d7678d0da3804dbea1c8d31999b578dfdac83dbb68b4e4605f"
+  },
+  "closure": {
+    "strong_closure_sha256": "630f7119c671f0fb84fbf5ec6616a8db2ca88a11816e0623e056024292f3598d",
+    "release_sha256": "92bfdb64802d0206300d77265c0c28a3ff1c8d3b23bea335ef98bf5b19fb0975",
+    "passed": true,
+    "owned_process_scans": 2,
+    "kfd_empty_in_both_scans": true,
+    "original_fds_released": 5,
+    "future_grant": false,
+    "model_stats_unchanged": true,
+    "ports_8000_19880": "not recorded by this runner"
+  },
+  "evidence_directory": "../evidence/glm53-hc-fused-decode-core2k-157-20261012-r1/remote-stage"
+}

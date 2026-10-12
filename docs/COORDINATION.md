@@ -1,5 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The decode-only `HC_FUSED_DECODE` 2K screen
+`glm53-hc-fused-decode-core2k-157-20261012-r1` is closed. Plan SHA256 is
+`81d29c0ad91228d7299bf7dee0c01424f5008bc7155100494d614b12f848cf20`; four
+original-model C1 requests and both masked preflights exited 0. Independent
+remote and replayed local reviews match, and all 46 collection hashes verify.
+The candidate measured +4.653% TG and −0.288% PP across two samples per arm;
+the phase-scoped kernel cannot cause the PP movement. This is a promising
+screen pending 16K confirmation. Strong closure SHA256 is
+`630f7119c671f0fb84fbf5ec6616a8db2ca88a11816e0623e056024292f3598d`; release
+SHA256 is
+`92bfdb64802d0206300d77265c0c28a3ff1c8d3b23bea335ef98bf5b19fb0975`.
+All five original FDs were held through collection, review and two empty-KFD
+retirement scans, then released; model stat was unchanged and no future grant
+remains. The user's standing direct authorization for GLM tests on `.157`
+whenever free was recorded; the live five-FD/KFD/registry/model barrier passed.
+The Q2 read-ACK transport was unavailable, and no peer ACK is claimed.
+[Plan and results](../config/glm53-hc-fused-decode-core2k-157-20261012-r1-results.json),
+[collected stage](../evidence/glm53-hc-fused-decode-core2k-157-20261012-r1/remote-stage/).
+
 The corrected GLM MTP prime-norms 16K window
 `glm53-mtp-prime-norms-core16k-157-20261012-r2` is strongly closed. Frozen
 plan SHA256 is `3534cfd7ca17c553872b2602e9fdf95f3974726587e0db86bf32f1747333e2b8`.

@@ -24,6 +24,15 @@ count. Rebuilt control and candidate fixtures pass; they observe zero and 90
 fused mHC calls respectively across the 90 decode layer-sites. This verifies
 host dispatch and tensor extents only, not kernel arithmetic or performance.
 
+The first matched original-model 2K ABBA screen on `.157` measured control at
+508.093 PP / 13.0692 TG tok/s and candidate at 506.628 PP / 13.6773 TG tok/s:
+−0.288% PP and +4.653% TG. The PP movement is not causal because the option
+dispatches only during decode. Four requests and two masked preflights exited
+0; remote and replayed CPU reviews match, all 46 collection hashes verify, and
+the strong closure/release receipts pass. Two samples per arm make this a
+promising decode screen, not a stable qualification; the next comparison uses
+the same binaries and a canonical 16K physical prompt. [Samples and receipt](../config/glm53-hc-fused-decode-core2k-157-20261012-r1-results.json).
+
 ## Decode mHC projection: four-wave candidate compiled — 2026-10-12
 
 The GLM mHC decode projection is a 16,384-to-24 original-BF16 matrix-vector

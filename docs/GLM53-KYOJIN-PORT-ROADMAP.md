@@ -81,6 +81,16 @@ while the candidate records all 90 attention/FFN layer-site calls for a decode
 step. The fixture validates binding shape and call routing, not device
 arithmetic, numerical agreement or throughput.
 
+The first matched original-model 2K ABBA screen completed on `.157`. With
+physical prompt IDs fixed, context4096, chunk2048, C1/TG128 and cache off, PP
+was 508.093 versus 506.628 tok/s (−0.288%) and TG was 13.0692 versus 13.6773
+tok/s (+4.653%). Since the switch dispatches only in decode, PP movement is
+noncausal phase-isolation noise. Each arm had two samples: this is a promising
+screen, not statistical qualification. Repeat at 16K before promoting it. All
+four runs, both masked preflights, the remote and replayed CPU review, and all
+46 collection hashes pass; the strong closure and five-FD release pass.
+[Full samples and receipts](../config/glm53-hc-fused-decode-core2k-157-20261012-r1-results.json).
+
 ### Active import: fused mHC prefill
 
 LIE now has an opt-in fused Kyojin mHC path in `LIE_GLM53_HC_FUSED_PREFILL`.
