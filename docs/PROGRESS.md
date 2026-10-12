@@ -11464,3 +11464,26 @@ Static gfx1151 metadata shows 10 VGPR/thread for the candidate versus 14 for
 the control, no spills in either, and a 16-byte shared partial array plus a
 CTA barrier in the candidate. This supports the occupancy hypothesis only;
 it does not show a speedup. [Static metadata](../config/glm53-hc-decode-wide-warp-static-metadata-20261012-r1.json).
+
+
+### GLM Q2 IQ2 scale-reuse gains retained in the prefill profile
+
+The original-format IQ2 compact loader now reuses each F16 superblock scale
+across four `BK=2` stages. A fixed 16K C1 ABBA run on `.157` used the same
+original Q2 GGUF, 16,384 physical prompt IDs, context16512, chunk2048, TG128
+and cache off. Aggregate prefill rose from 264.322 to 266.198 tok/s (+0.710%);
+decode measured 4.2460 versus 4.2430 tok/s (−0.073%, only 0.003 tok/s).
+All four requests generated 128 tokens and the independent timer/geometry
+review passed without a quality or output-ID gate. The code lives in the routed
+IQ2 prefill entry and is not dispatched for single-token decode. I therefore
+added it to the explicit `KyojinCandidate` batched-prefill profile while
+leaving the generic profile unchanged.
+
+The first frozen attempt stopped after candidate-a due to a plan path typo
+(`control/` versus staged `parent/`); that one sample is retained as diagnostic
+evidence only. The corrected r2 completed all four samples, independent review,
+two closure scans and five-FD release. All 46 remote artifacts verify against
+the collected SHA inventory. [Result receipt](../config/glm53-iq2-compact-scale-reuse-core16k-results-20261012.json),
+[profile rebuild receipt](../config/glm53-iq2-compact-scale-reuse-profile-build-20261012.json),
+[16K run evidence](../evidence/glm53-iq2-compact-scale-reuse-core16k-157-20261012-r2/),
+[implementation details](GLM53-IQ2-COMPACT-SCALE-REUSE.md).

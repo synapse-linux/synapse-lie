@@ -9,6 +9,8 @@
 # a multi-CTA projection grid; the standalone four-wave-per-row path is disabled
 # here because fused decode bypasses that matrix dispatch.
 # Apply with cmake -C cmake/glm53/KyojinCandidate.cmake -S cmake/glm53 -B <build>.
+# Original-IQ2 F16 scale reuse is selected for batched prefill after a matched
+# 16K ABBA measured +0.710% PP; the routed loader is not used by AR decode.
 # FORCE is deliberate: an existing experiment cache must not silently retain
 # scalar decode or disable contributors selected by this named composition.
 # Subsequent command-line -D options can still select an isolated experiment.
@@ -20,7 +22,7 @@ foreach(option IN ITEMS
     GREEDY_DECODE ARGMAX_WAVE_REDUCE QWEN_MMQ BATCH_PREFILL BATCH_FLAT_HC2_ALIAS PREFILL_CHUNK4096
     Q8_DECODE_PIPELINE Q8_DENSE_I8_BK4 Q8_SHORT_ROWS
     HC_FUSED_PREFILL HC_APPLY_FUSED_PREFILL HC_SPLIT_COLLAPSE_DECODE HC_FUSED_DECODE
-    BF16_MATRIX ROUTER_MATRIX IQ2_COMPACT_PREFETCH
+    BF16_MATRIX ROUTER_MATRIX IQ2_COMPACT_PREFETCH IQ2_SCALE_REUSE
     KYOJIN_KDA KDA_BLOCK_INVERSE KDA_FUSED_PREP IQ2_PAIR_BM256
     Q2_DOWN_PACKED_PIPELINE ROUTED_SKIP_PADDED_ACT
     INDEX_WMMA INDEX_WMMA_BOUND INDEX_REFINE_DPP
@@ -33,7 +35,7 @@ set(LIE_GLM53_HC_DECODE_WIDE_WARP OFF CACHE BOOL
   "Superseded by fused decode mHC projection in this composition" FORCE)
 foreach(option IN ITEMS
     BF16_GROUP8 Q8_WIDE_F16 Q8_WIDE_I8_BK4
-    IQ2_SCALE_REUSE IQ2_PAIR80 Q2_DOWN_BM256 Q2_HALF_OUTPUT
+    IQ2_PAIR80 Q2_DOWN_BM256 Q2_HALF_OUTPUT
     ROUTED_FAST_SWIGLU
     INDEX_CANDIDATE_DIAG INDEX_KEYMAX_PARALLEL INDEX_ROW4
     PV_SUM_IN_PV PV_LDS_DOUBLE Q8_PLACEMENT_FIXTURE

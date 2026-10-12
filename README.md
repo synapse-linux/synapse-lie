@@ -271,10 +271,11 @@ store with unchanged QK body and no extra registers or spill. Numerical,
 model and performance integration waits for the final grouped test window.
 
 The [GLM original-IQ2 compact-prefetch import](docs/GLM53-IQ2-COMPACT-PREFETCH.md)
-is default OFF. It ports two retained LIE/Qwen loader optimizations to the
-original antirez weights; offline gfx1151 compilation and resource inspection
-pass. Its model-quality and performance integration tests are deferred until
-the source import is complete.
+remains default OFF outside the explicit candidate profile. Its composed
+superblock-scale reuse measured **+0.71% prefill** at 16K on the original Q2
+model, with decode unchanged within measurement variation; the
+[KyojinCandidate profile](docs/GLM53-IQ2-COMPACT-SCALE-REUSE.md) now selects it
+only with batched prefill.
 
 An independent [80-token paired IQ2 prefill tile](docs/GLM53-IQ2-PAIR80.md)
 is also default OFF. It reduces the C17 full-chunk task bound from 539 to 489

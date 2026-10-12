@@ -1,0 +1,68 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "aggregate_tps": {
+    "candidate": {
+      "decode_tps": 4.24295357777319,
+      "prefill_tps": 266.19765860757593
+    },
+    "control": {
+      "decode_tps": 4.24603906622758,
+      "prefill_tps": 264.32175989773043
+    }
+  },
+  "artifact_count": 46,
+  "candidate_delta_percent": {
+    "decode_tps": -0.07266745327266788,
+    "prefill_tps": 0.7097027163300185
+  },
+  "five_original_fds_released": true,
+  "geometry": {
+    "cache": "off",
+    "chunk_tokens": 2048,
+    "context_capacity": 16512,
+    "generated_tokens": 128,
+    "model": "original antirez GLM-5.3-Flash Q2 GGUF",
+    "order": [
+      "candidate-a",
+      "control-a",
+      "control-b",
+      "candidate-b"
+    ],
+    "physical_prompt_tokens": 16384,
+    "users": 1
+  },
+  "independent_review_exit_code": 0,
+  "independent_review_passed": true,
+  "interpretation": "Scale reuse is a measured small prefill-only benefit: +0.710%. Decode differs by -0.073% (0.003 tok/s) and the source dispatch does not run during single-token decode, so this change is retained only in the explicit batched-prefill KyojinCandidate profile. Output-ID and task-quality checks were not gates.",
+  "local_artifact_hash_verification": "all_match",
+  "per_sample_tps": {
+    "candidate-a": {
+      "decode_tps": 4.247165986244247,
+      "prefill_tps": 266.12188806881437
+    },
+    "candidate-b": {
+      "decode_tps": 4.238749516893657,
+      "prefill_tps": 266.2734723055807
+    },
+    "control-a": {
+      "decode_tps": 4.245345810514342,
+      "prefill_tps": 264.14304529735745
+    },
+    "control-b": {
+      "decode_tps": 4.246732548392091,
+      "prefill_tps": 264.5007164922267
+    }
+  },
+  "plan_sha256": "f6e7ceee6f0205f577f5789790d9330b7293c855ac2ccb0cc46d114272011bf0",
+  "preceding_failed_window": {
+    "failure": "Frozen control argv used control/ while its staged_path was parent/; candidate-a completed but no matched comparison was possible.",
+    "run_id": "glm53-iq2-compact-scale-reuse-core16k-157-20261012-r1"
+  },
+  "quality_gate_used": false,
+  "release_sha256": "2e8caf12ab89ea08a7d4f806c8fafb620b383cda25a5b8b2adc7fbcc3ffc0f61",
+  "run_exit_code": 0,
+  "run_id": "glm53-iq2-compact-scale-reuse-core16k-157-20261012-r2",
+  "schema": "synapse-lie.glm53-iq2-scale-reuse-core16k-result.v1",
+  "strong_closure_passed": true,
+  "strong_closure_sha256": "468e9602e0dd87113a3b158e27be0d49096e525e7591e412842f69c413f829d8"
+}

@@ -1,0 +1,235 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "binaries": {
+    "candidate": {
+      "build_id": "glm53-qwen-mmq-layer-prefill-candidate-scopes-both-cfg607e1ef9fdf6",
+      "bytes": 3179048,
+      "path": "run/glm53-iq2-compact-scale-reuse-r1/candidate/synapse-lie-bench",
+      "sha256": "33b190c61609f8fb1734a5093e42429b2570b23634562bd85a4f4143a38e3a00",
+      "staged_path": "candidate/synapse-lie-bench"
+    },
+    "control": {
+      "build_id": "glm53-qwen-mmq-layer-prefill-candidate-scopes-both-cfg6e54d362e511",
+      "bytes": 3179048,
+      "path": "run/glm53-iq2-compact-scale-reuse-r1/control/synapse-lie-bench",
+      "sha256": "fe3b70f131d3e47f2ad3b2ad021218463b564053e71d3ccea53aec1bfcd6d6ab",
+      "staged_path": "parent/synapse-lie-bench"
+    }
+  },
+  "boot": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "command_timeout_seconds_each": 900,
+  "commands": [
+    {
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "16512",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "900000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/candidate-a.jsonl"
+      ],
+      "tag": "candidate-a"
+    },
+    {
+      "argv": [
+        "parent/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "16512",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "900000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/control-a.jsonl"
+      ],
+      "tag": "control-a"
+    },
+    {
+      "argv": [
+        "parent/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "16512",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "900000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/control-b.jsonl"
+      ],
+      "tag": "control-b"
+    },
+    {
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "16512",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "900000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/candidate-b.jsonl"
+      ],
+      "tag": "candidate-b"
+    }
+  ],
+  "coordination_file": "config/glm53-iq2-compact-scale-reuse-core16k-157-20261012-r2-coordination.json",
+  "cpu_limit_celsius": 98,
+  "future_grant": false,
+  "host": "192.168.5.157",
+  "input_preflights": [
+    {
+      "argv": [
+        "parent/synapse-lie-bench",
+        "--build-info"
+      ],
+      "tag": "preflight-control"
+    },
+    {
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--build-info"
+      ],
+      "tag": "preflight-candidate"
+    }
+  ],
+  "inputs": {
+    "core16k": {
+      "bytes": 78084,
+      "path": "evidence/glm53-existing-bench-input-16384-r1/physical-ids.json",
+      "sha256": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+      "staged_path": "physical-ids.json",
+      "token_count": 16384
+    }
+  },
+  "minimum_available_memory_bytes": 17179869184,
+  "model_path": "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+  "model_stat": [
+    53,
+    786094,
+    96505816384,
+    1787989371366313995,
+    1787989421761133727,
+    1787939182094821252
+  ],
+  "no_quality_gate": true,
+  "predecessor": {
+    "label": "glm53-iq2-compact-scale-reuse-core16k-157-20261012-r1",
+    "release_sha256": "8dddb4b4c4b7764cb8ef55580fc54e64b66739fb65ab87344c4e8a6b18b10010",
+    "retired_groups": [
+      1023223,
+      1023228,
+      1023229,
+      1023230
+    ],
+    "retired_identities": [
+      {
+        "pid": 1023226,
+        "start_ticks": 38526532
+      },
+      {
+        "pid": 1023228,
+        "start_ticks": 38526870
+      },
+      {
+        "pid": 1023229,
+        "start_ticks": 38526971
+      },
+      {
+        "pid": 1023230,
+        "start_ticks": 38527072
+      }
+    ],
+    "strong_closure_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-iq2-compact-scale-reuse-core16k-157-20261012-r1/evidence/strong-closure.json",
+    "strong_closure_sha256": "3ce69217f18a5c39638ad29bae5a9d741d09a60ac55cbf6bac96f15a8d95bd78"
+  },
+  "previous_registry_sha256": "5e4e4bf0d23eb50dbd7205d15bb1440025f66d940d7fabce26fc3776e27c30f8",
+  "review_interpretation": "The paired original-format binaries differ only in IQ2_SCALE_REUSE. Both retain compact IQ2 prefetch. This option dispatches only the IQ2 routed prefill loader. Compare two samples per arm in ABBA order and report all PP/TG values and failures; unchanged decode movement is noncausal. No quality gate.",
+  "review_requirements": "CPU-only independent review validates binary hashes/build IDs, exact 16384 physical IDs, C1 geometry, all phase timers, all four command exit codes and ABBA aggregation. It reports PP independently; decode comparison is withheld if emitted lengths/finish reasons differ. No numerical or greedy-identity gate.",
+  "reviewer": "tests/review_glm53_incremental_core16k.py",
+  "reviewer_sha256": "d9d07de47856b0aa44648f9c09114fca28bf81c4b65f12cffc3b874889bc3410",
+  "run_id": "glm53-iq2-compact-scale-reuse-core16k-157-20261012-r2",
+  "runner": "tools/glm53-incremental-core16k-window.py",
+  "runner_sha256": "3606b930a0281213589f3d42dca887aefa0d29c29488e87e7dec0a716f1d679e",
+  "schema": "synapse-lie.glm53-incremental-core16k-plan.v1",
+  "scope": "Four saved-binary original antirez GLM Q2 C1 requests on identical 16384 physical token IDs, context capacity16512, chunk2048, TG128, cache off. ABBA candidate/control/control/candidate. Only LIE_GLM53_IQ2_SCALE_REUSE differs; both arms keep LIE_GLM53_IQ2_COMPACT_PREFETCH ON and identical original IQ2_XXS weight representation, profile, prefill and decode dispatch otherwise. Primary outcome is prefill tok/s; decode is reported separately and treated as noncausal. Numerical or output-token differences are diagnostics, not a quality or performance veto. Five original FDs acquired before staging and held through collection, independent CPU timer/geometry review, two closure scans, then released. No remote build, conversion, installation, tuning or cleanup.",
+  "source_commit": "4b911626dd148fec0819c129df04dc2ca28b86b5",
+  "source_pins": {
+    "cmake/glm53/CMakeLists.txt": "08da5556436b3caa67c873752d0f2ad2331ca3dff26181721ee4e65d0f30f7dc",
+    "config/glm53-iq2-compact-scale-reuse-build-20261012.json": "326cfc04e16598c5ec35424347238266e34dab541a85bc45627f258cda96a1f5",
+    "evidence/glm53-existing-bench-input-16384-r1/physical-ids.json": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+    "src/models/glm53/qwen_routed_body.hip.inc": "d0a8786abdad3d70a33392c99de1b44d5e0b35f58f878a3ec64cdba021543053",
+    "tests/review_glm53_incremental_core16k.py": "d9d07de47856b0aa44648f9c09114fca28bf81c4b65f12cffc3b874889bc3410",
+    "tools/glm53-incremental-core16k-window.py": "3606b930a0281213589f3d42dca887aefa0d29c29488e87e7dec0a716f1d679e"
+  },
+  "stage": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-iq2-compact-scale-reuse-core16k-157-20261012-r2",
+  "user_authorization_basis": "Standing direct user instruction: run GLM optimization benchmarks on .157 whenever it is free, include small gains, and isolate prefill/decode changes. Latest Q2 r2 exact FINE establishes predecessor release; live read-only preflight showed empty KFD and unchanged GLM model metadata. The preceding r1 run admitted, completed both masked binary preflights and one candidate GPU sample, then strongly closed and released all five original FDs; it failed before the first control sample because the frozen control argv used the wrong staged prefix. This r2 corrects only that argv prefix; no source, binary, input, or benchmark geometry changes.",
+  "window_timeout_seconds": 4800
+}
