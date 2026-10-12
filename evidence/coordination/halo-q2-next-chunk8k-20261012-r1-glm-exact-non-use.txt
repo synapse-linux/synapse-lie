@@ -1,0 +1,9 @@
+EXACT NON USE .157 for halo-q2-next-chunk8k-20261012-r1 only.
+
+Frozen plan SHA256: 0577bf0cb1fda28b57e648c96b5e2d026a10e3acc07462fa465a3f49b9368ba2
+Frozen receipt SHA256: 209835b46f6bb1fb55b3ef36d17782e99b1718c9acd9241c7493c0afc55e4e6a
+Owner role: Synapse LIE GLM.
+
+I have no .157 stage, job, GPU client, FD, lease, waiter, reservation or conflicting window. I will not use .157 during this Q2 scope, from five-FD acquisition and remote stage through both masked preflights, the eight original-model requests, collection/hash/review/strong closure, release/keeper check and final GLM notice. No future grant is implied.
+
+The prior GLM scale-reuse proposal glm53-kyojin-scale-reuse-core16k-157-20261012-r1, plan SHA256 eff9b38bfe10e26e74e9a3d07e407049d7d5cafce8645215edd1fb0a6f2d61ab, was withdrawn before admission and remains unstaged/unrun. This is a separate plan; the withdrawal does not grant any subsequent GPU use.
