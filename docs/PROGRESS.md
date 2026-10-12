@@ -38,9 +38,26 @@ IDs, context 16,512 and eight prefill calls. Control measured 428.469 PP /
 12.9791 TG tok/s; candidate measured 428.009 PP / 13.5875 TG tok/s (+4.687%
 TG, −0.107% PP). The decode increment repeats the 2K result; prefill remains
 flat because dispatch is decode-only. All four requests, preflights, remote and
-replayed reviews, 46 artifact hashes and closure/release checks passed. Next
-measure the same switch at 128K before promoting the profile. [Samples and receipt](../config/glm53-hc-fused-decode-core16k-157-20261012-r1-results.json).
+replayed reviews, 46 artifact hashes and closure/release checks passed. This
+16K result was followed by the 128K screen below. [Samples and receipt](../config/glm53-hc-fused-decode-core16k-157-20261012-r1-results.json).
 [Phase-rate chart](figures/glm53-hc-fused-decode-screens-20261012.svg).
+
+The same matched pair also completed a 128K ABBA screen: 131,072 identical
+physical token IDs, context capacity 131,200, chunk 2048 and TG128.
+`HC_FUSED_DECODE` was the only runtime difference. Decode measured 12.884
+versus 12.333 tok/s (**+4.464%**); prefill measured 387.191 versus 390.124
+tok/s (−0.752%), a noncausal movement because the option does not dispatch
+during prefill. The decode lift remains close to the 2K/16K observations
+(+4.653%/+4.687%). This supports keeping the option decode-only in the
+accumulated Kyojin candidate profile, but two requests per arm are a screen,
+not statistical qualification. Independent review passed without a quality
+gate; all 46 artifact hashes match. Two external post-release scans found no
+owned process or group, KFD client, held original lease, or listener on
+8000/19880; model stats remained unchanged. Strong closure SHA256
+`7965cd47af52e77734bea38b290f50a8d1ba939bc1beae57bbc4b040b0f1c8c9`, release
+SHA256 `bfaa75681c4efd27e98bd2cdeaf848c57524fa6c1425e141cf4487e40b4b4bdf`.
+[Full samples and receipts](../config/glm53-hc-fused-decode-core128k-157-20261012-r5-results.json).
+[Phase-delta chart](figures/glm53-hc-fused-decode-phase-deltas-20261012.svg).
 
 ## Decode mHC projection: four-wave candidate compiled — 2026-10-12
 

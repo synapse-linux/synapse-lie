@@ -1,0 +1,154 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "aggregate_tok_s": {
+    "candidate": {
+      "decode_tps": 12.883586578129504,
+      "prefill_tps": 387.19143620607895
+    },
+    "control": {
+      "decode_tps": 12.333077697345614,
+      "prefill_tps": 390.1243210244871
+    }
+  },
+  "candidate_delta_percent": {
+    "decode_tps": 4.463678039605434,
+    "prefill_tps": -0.7517821013327763
+  },
+  "closure": {
+    "external_verification": {
+      "conclusion": "both scans show no owned process/group, KFD client, original-lease lock or listener on 8000/19880; model stat unchanged",
+      "scans": [
+        {
+          "at_utc": "2026-10-12T17:07:11.096304+00:00",
+          "kfd": [],
+          "lock_records": [],
+          "model_stat": [
+            53,
+            786094,
+            96505816384,
+            1787989371366313995,
+            1787989421761133727,
+            1787939182094821252
+          ],
+          "owned_pid_start_present": [],
+          "ports_8000_19880_listening": []
+        },
+        {
+          "at_utc": "2026-10-12T17:07:12.110986+00:00",
+          "kfd": [],
+          "lock_records": [],
+          "model_stat": [
+            53,
+            786094,
+            96505816384,
+            1787989371366313995,
+            1787989421761133727,
+            1787939182094821252
+          ],
+          "owned_pid_start_present": [],
+          "ports_8000_19880_listening": []
+        }
+      ]
+    },
+    "future_grant": false,
+    "model_stats_unchanged": true,
+    "original_fds_released": 5,
+    "owned_process_scans": 2,
+    "passed": true,
+    "ports_8000_19880": "both free in two external post-release scans",
+    "release_sha256": "bfaa75681c4efd27e98bd2cdeaf848c57524fa6c1425e141cf4487e40b4b4bdf",
+    "strong_closure_sha256": "7965cd47af52e77734bea38b290f50a8d1ba939bc1beae57bbc4b040b0f1c8c9"
+  },
+  "comparison": {
+    "cache": "off",
+    "chunk": 2048,
+    "context_capacity": 131200,
+    "generated_tokens": 128,
+    "mtp": false,
+    "only_runtime_difference": "LIE_GLM53_HC_FUSED_DECODE OFF/ON",
+    "order": [
+      "control-a",
+      "candidate-a",
+      "candidate-b",
+      "control-b"
+    ],
+    "physical_prompt_tokens": 131072,
+    "profile": "accumulated KyojinCandidate profile; 68 effective LIE_GLM53 cache keys compared earlier; only HC_FUSED_DECODE differs",
+    "quality_gate": false,
+    "suite": "original antirez GLM-5.3-Flash Q2 C1 autoregressive core",
+    "users": 1
+  },
+  "date": "2026-10-12",
+  "evidence_directory": "../evidence/glm53-hc-fused-decode-core128k-157-20261012-r5/remote",
+  "execution": {
+    "admitted": true,
+    "all_collected_hashes_verified_locally": true,
+    "collected_artifact_count": 46,
+    "four_benchmark_requests_exit_code": 0,
+    "independent_review_exit_code": 0,
+    "independent_review_passed": true,
+    "physical_ids_sha256": "f512bb905eddea76aa8c2d0a4e42a1e4e7845210c9a6ecf316f40c0e8d2d69f5",
+    "quality_gate_used": false,
+    "ssh_exit_code": 0,
+    "two_masked_preflights_exit_code": 0
+  },
+  "host": "192.168.5.157",
+  "interpretation": "ABBA order reduces linear drift. HC_FUSED_DECODE is the only runtime switch and dispatches in decode; prefill movement is noncausal noise. Two samples per arm screen the effect but do not statistically qualify a small gain. Token or numerical differences are diagnostic and are not performance gates.",
+  "plan_sha256": "dfc476c4bb33fdf234b397f0873899b4ddfbbc9d3555a4c9506498c476e18ca6",
+  "run_id": "glm53-hc-fused-decode-core128k-157-20261012-r5",
+  "samples": {
+    "candidate-a": {
+      "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-fused-decode-mhc-apply-prefill-cfg13e20caaaa42",
+      "decode_ns": 9935100645,
+      "decode_tok_s": 12.883613822716338,
+      "first_token_ns": 339970300385,
+      "jsonl_sha256": "c362998297245c14df5468418d568fb8e8c7ffcbe8e43f21ab39a5ce3b69a1fa",
+      "output_tokens": 128,
+      "physical_ids_sha256": "f512bb905eddea76aa8c2d0a4e42a1e4e7845210c9a6ecf316f40c0e8d2d69f5",
+      "prefill_ns": 338677131426,
+      "prefill_tok_s": 387.0116634333159,
+      "prompt_tokens": 131072,
+      "total_ns": 350159045493
+    },
+    "candidate-b": {
+      "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-fused-decode-mhc-apply-prefill-cfg13e20caaaa42",
+      "decode_ns": 9935142664,
+      "decode_tok_s": 12.8835593336579,
+      "first_token_ns": 339682622765,
+      "jsonl_sha256": "53225a6c13936f05a0eb73dc71db6f534daa1aa1c46047eadbc3966ee98e1380",
+      "output_tokens": 128,
+      "physical_ids_sha256": "f512bb905eddea76aa8c2d0a4e42a1e4e7845210c9a6ecf316f40c0e8d2d69f5",
+      "prefill_ns": 338362636211,
+      "prefill_tok_s": 387.3713760708042,
+      "prompt_tokens": 131072,
+      "total_ns": 349871627787
+    },
+    "control-a": {
+      "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-apply-prefill-cfg281d33fae255",
+      "decode_ns": 10381404079,
+      "decode_tok_s": 12.329738735333933,
+      "first_token_ns": 334909055571,
+      "jsonl_sha256": "698bc120a5f5382debd8cef9d996584afd3cf183753792117189eb1454e7b3cc",
+      "output_tokens": 128,
+      "physical_ids_sha256": "f512bb905eddea76aa8c2d0a4e42a1e4e7845210c9a6ecf316f40c0e8d2d69f5",
+      "prefill_ns": 333335546425,
+      "prefill_tok_s": 393.2133893481744,
+      "prompt_tokens": 131072,
+      "total_ns": 345540266380
+    },
+    "control-b": {
+      "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-apply-prefill-cfg281d33fae255",
+      "decode_ns": 10375782917,
+      "decode_tok_s": 12.336418468266224,
+      "first_token_ns": 339905334393,
+      "jsonl_sha256": "c1810bc825ad9fadf7f6b1defa3ff0e3d5757f6c730614b5d69269c334ced794",
+      "output_tokens": 128,
+      "physical_ids_sha256": "f512bb905eddea76aa8c2d0a4e42a1e4e7845210c9a6ecf316f40c0e8d2d69f5",
+      "prefill_ns": 338614357420,
+      "prefill_tok_s": 387.08340957151137,
+      "prompt_tokens": 131072,
+      "total_ns": 350531631443
+    }
+  },
+  "schema": "synapse-lie.glm53-gpu-window-result.v1"
+}

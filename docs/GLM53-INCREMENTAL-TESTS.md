@@ -52,6 +52,7 @@ test the fixed 2K/8K/16K/32K/64K/128K curve.
 
 | Increment | Isolated toggle or comparison | Next context | Current evidence |
 | --- | --- | --- | --- |
+| mHC RMS/projection fusion | `HC_FUSED_DECODE` on the same accumulated KyojinCandidate profile | Replicated at 2K, 16K, 128K; repeat for qualification | Original Q2 ABBA screens: TG +4.653%/+4.687%/+4.464%; PP −0.288%/−0.107%/−0.752% (PP is noncausal because dispatch is decode-only). Two samples/arm per context: retain the decode-only increment, but do not call it statistically qualified |
 | Fused decode heads/experts | `FUSED_DECODE` with Qwen decode and GPU scope ON in both arms | 2K, 16K, 128K | New source selector keeps the two prerequisites fixed; device increment pending |
 | Qwen projection | `QWEN_PROJECTIONS_DECODE` with `FUSED_DECODE=OFF` in both arms | 2K, 16K, 128K | Earlier Qwen-OFF build also disabled fusion; rebuild a truthful arithmetic pair |
 | GPU submission scope | `GPU_SCOPES_DECODE` with `FUSED_DECODE=OFF` in both arms | 2K, 16K | Earlier scope-OFF build also disabled fusion; rebuild a truthful scope pair |

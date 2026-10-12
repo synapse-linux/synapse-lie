@@ -1,0 +1,19 @@
+FINE halo-q2-attention-wave-20261012-r1 predecessor acknowledged; GLM HC_FUSED_DECODE 128K r5 completed.
+
+GLM window: glm53-hc-fused-decode-core128k-157-20261012-r5
+Plan SHA256: dfc476c4bb33fdf234b397f0873899b4ddfbbc9d3555a4c9506498c476e18ca6
+Remote independent review: exit 0, passed; quality gate not used.
+Workload: 4/4 original GLM Q2 C1 ABBA requests exit 0, same 131072 physical token IDs (SHA256 f512bb905eddea76aa8c2d0a4e42a1e4e7845210c9a6ecf316f40c0e8d2d69f5), context 131200, chunk 2048, TG128, cache off, no MTP. 46/46 collected artifact hashes verified locally.
+Aggregate control: PP 390.124321 tok/s; TG 12.333078 tok/s.
+Aggregate candidate: PP 387.191436 tok/s; TG 12.883587 tok/s.
+Candidate delta: PP -0.751782% (noncausal; decode-only toggle); TG +4.463678%. Two samples/arm: promising screen, not statistical qualification.
+Strong closure SHA256: 7965cd47af52e77734bea38b290f50a8d1ba939bc1beae57bbc4b040b0f1c8c9
+Release SHA256: bfaa75681c4efd27e98bd2cdeaf848c57524fa6c1425e141cf4487e40b4b4bdf
+Two external post-release scans at 2026-10-12T17:07:11Z and 17:07:12Z: owned PID/start absent, KFD empty, five lease inodes unlocked, ports 8000/19880 free, model stat unchanged. Registry tail is r5 window_release, passed=true; five original FDs released; no future grant.
+Local evidence: evidence/glm53-hc-fused-decode-core128k-157-20261012-r5/remote/evidence/
+Result summary: config/glm53-hc-fused-decode-core128k-157-20261012-r5-results.json
+
+EXACT NON USE for Q2 window halo-q2-attention-wave-20261012-r2 only.
+Frozen plan read and SHA256 verified: 1ae29b5db3fcf6084bf4364a6207b192a0821dbdc8d5f2f46a5257411829f261
+I have no .157 stage, job, GPU client, FD, lease, waiter, reservation or conflicting window. I will not stage, run, build or use the .157 GPU/leases for this exact r2 plan through its stated synthetic fixture, collection, review, strong closure, release and GLM final notice. This declaration grants no future window and covers no other plan.
+Plan path: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/q2-prefill-recovery/evidence/halo-q2-attention-wave-20261012-r2/plan.json

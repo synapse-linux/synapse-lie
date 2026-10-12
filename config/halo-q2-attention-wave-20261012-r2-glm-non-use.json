@@ -1,0 +1,12 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.peer-non-use.v1",
+  "run_id": "halo-q2-attention-wave-20261012-r2",
+  "plan_sha256": "1ae29b5db3fcf6084bf4364a6207b192a0821dbdc8d5f2f46a5257411829f261",
+  "peer": "synapse-lie-glm",
+  "declaration_path": "evidence/coordination/q2-attention-wave-r2-nonuse-and-glm-r5-fine.txt",
+  "declaration_sha256": "0b3b81e846b84b9cb0d11d8ecaa0206ded25f66de7f5932860eb4f1637cbc274",
+  "queue_thread": "01a0f71e-b42a-7f80-b04b-780e3c4bd45c",
+  "queue_status": "read-ack-received",
+  "scope": "Exact NON USE for the Q2 r2 synthetic fixture only; no .157 stage, job, GPU client, FD, lease, waiter or reservation; no future grant."
+}
