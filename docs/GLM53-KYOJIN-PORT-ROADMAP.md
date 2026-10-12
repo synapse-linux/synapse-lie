@@ -633,6 +633,16 @@ grouping measured −1.16% TG at 16K and remains OFF for that role; it does not
 veto the different short-row MTP or Q2/IQ2 adaptations. Numerical differences
 are diagnostic; invalid outputs or failed requests cannot supply rate evidence.
 
+The catalog and current C17 dispatch narrow that experiment further. Seven
+rank-2 Q8_0 layer-45 matrices (attention Q/A/B/output and shared expert
+gate/up/down) enter the Q8 dense W8A8 path for 2–3 rows. The two rank-3
+Q8_0 DSA K/V head banks use the per-head MMQ path. The two IQ2_XXS
+gate/up expert banks and one Q2_K down bank use routed MMQ. A shared-tile
+candidate must therefore be compared against W8A8, per-head MMQ or routed
+MMQ according to its tensor role; a single generic Q8 comparison would
+misattribute the result. These are source/catalog dispatch facts, not GPU
+time attribution.
+
 Milestones 1–3 are the prefill track. Milestone 1's matched performance screen
 is now complete but remains unqualified statistically; the next device
 measurement isolates AR versus MTP with KDA fusion disabled.
