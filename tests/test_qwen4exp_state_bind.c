@@ -27,6 +27,8 @@ static lie_cuda_span mock_sealed_status;
 static uint32_t mock_event_pending_polls,mock_commit_pending_polls;
 static uint32_t mock_async_commit,mock_accept_calls,mock_discard_calls;
 static uint32_t mock_cohort_validate_calls;
+static uint32_t mock_compute_validate_calls;
+static lie_status mock_compute_validate_status=LIE_OK;
 
 const lie_qwen4exp_config *lie_qwen4exp_gguf_config(const lie_qwen4exp_gguf *m) {
     return m?&model_config:NULL;
@@ -41,9 +43,10 @@ lie_status lie_cuda_qwen4exp_ple_cohort_validate(
     const lie_cuda_qwen4exp_ple_cohort_args *a,
     lie_cuda_qwen4exp_ple_sizes *out,lie_error *e) {
     (void)e;if(!a||!out||a->segment_count!=2u||!a->segments||
-       a->segments[0].row_offset!=0u||a->segments[0].rows!=2u||
-       a->segments[1].row_offset!=2u||a->segments[1].rows!=1u||
-       a->layer.ple.rows!=3u||a->layer.keep!=3u)return LIE_INVALID;
+       a->segments[0].row_offset!=0u||!a->segments[0].rows||
+       a->segments[1].row_offset!=a->segments[0].rows||!a->segments[1].rows||
+       a->layer.ple.rows!=a->segments[0].rows+a->segments[1].rows||
+       a->layer.keep!=a->layer.ple.rows)return LIE_INVALID;
     ++mock_cohort_validate_calls;memset(out,0,sizeof(*out));return LIE_OK;
 }
 lie_status lie_cuda_qwen_state_configuration(lie_cuda_qwen_state *s,
@@ -79,6 +82,19 @@ lie_status lie_cuda_qwen4exp_compute_enqueue(
     if(mock_enqueue_status!=LIE_OK&&e)
         memcpy(e->message,"mock enqueue failure",sizeof("mock enqueue failure"));
     return mock_enqueue_status;
+}
+lie_status lie_cuda_qwen4exp_compute_validate(
+    const lie_cuda_qwen4exp_compute_args *a,
+    lie_cuda_qwen4exp_compute_sizes *out,lie_error *e) {
+    (void)e;if(!a||!out||a->decoder.ple_cohort==NULL||
+       a->decoder.ple!=&a->decoder.ple_cohort->layer||
+       a->embedding.rows!=a->decoder.rows||a->head.mixer.rows!=a->decoder.rows||
+       a->decoder.mode!=LIE_CUDA_QMM_DECODE||
+       a->ple_words_host.bytes<(uint64_t)a->decoder.rows*16u*160u*2u)
+        return LIE_INVALID;
+    ++mock_compute_validate_calls;
+    if(mock_compute_validate_status!=LIE_OK)return mock_compute_validate_status;
+    memset(out,0,sizeof(*out));return LIE_OK;
 }
 lie_status lie_cuda_qwen_state_poll(lie_cuda_qwen_state *s,
     lie_cuda_qwen_state_ticket ticket,uint32_t *done,lie_error *e) {
@@ -402,6 +418,70 @@ int main(void) {
         assert(lie_cuda_qwen4exp_qsa_cohort_bind_states(&model,members,
             tickets,2,layers,LAYERS,LIE_CUDA_QMM_DECODE,NULL)==LIE_INVALID);
         assert(attention[RECURRENT].attention.rows==2u);
+        table_loans[1][0].address--;
+
+        lie_cuda_qwen4exp_ple_cohort_segment ple_segments[2]={
+            {.keep=1u,.status=span(0x78000000u,4u)},
+            {.keep=1u,.status=span(0x78000010u,4u)}};
+        lie_cuda_qwen4exp_ple_cohort_args ple_cohort={
+            .abi_version=LIE_CUDA_QWEN4EXP_PLE_COHORT_ABI,
+            .struct_bytes=sizeof(ple_cohort),.segment_count=2,
+            .segments=ple_segments,.layer=ple};
+        const uint64_t h_row=(uint64_t)model_config.hidden*model_config.hc_streams*2u;
+        const uint64_t pss_row=(uint64_t)(model_config.hc_low_rank/32u)*
+            model_config.hc_streams*sizeof(float);
+        attention[LAYERS-1u].ffn.readout.normed=span(0x79000000u,20480u);
+        attention[LAYERS-1u].ffn.readout.down_logits=span(0x79010000u,1280u);
+        attention[LAYERS-1u].ffn.readout.activations=span(0x79020000u,640u);
+        attention[LAYERS-1u].ffn.readout.mixed=span(0x79030000u,5120u);
+        lie_cuda_qwen4exp_compute_args joined={
+            .abi_version=LIE_CUDA_QWEN4EXP_COMPUTE_ABI,.struct_bytes=sizeof(joined),
+            .model=&model,.weights=(const lie_cuda_qwen4exp_weights *)(uintptr_t)0x12345000u,
+            .embedding={.abi_version=LIE_CUDA_QWEN4EXP_EMBEDDING_ABI,
+                .struct_bytes=sizeof(joined.embedding),
+                .output=span((uintptr_t)0x60000000u,h_row*ROWS)},
+            .decoder={.abi_version=LIE_CUDA_QWEN4EXP_DECODER_ABI,
+                .struct_bytes=sizeof(joined.decoder)},
+            .head={.abi_version=LIE_CUDA_QWEN4EXP_HEAD_ABI,
+                .struct_bytes=sizeof(joined.head),
+                .mixer={.abi_version=LIE_CUDA_QWEN4EXP_HC_READOUT_ABI,
+                    .struct_bytes=sizeof(joined.head.mixer),.rows=64u}},
+            .completion_status=span(0x79040000u,4u)};
+        assert(lie_cuda_qwen4exp_compute_bind_cohort(&joined,members,tickets,
+            2,layers,LAYERS,&ple_cohort,span(0x79050000u,8u),
+            span(0x79060000u,2u*16u*160u*2u),LIE_CUDA_QMM_DECODE,NULL)==LIE_OK);
+        assert(mock_compute_validate_calls==1u&&joined.embedding.rows==2u&&
+            joined.embedding.ids.data==(void *)(uintptr_t)0x79050000u&&
+            joined.decoder.rows==2u&&joined.decoder.layers==layers&&
+            joined.decoder.ple_cohort==&ple_cohort&&
+            joined.decoder.ple==&ple_cohort.layer&&ple_cohort.layer.ple.rows==2u&&
+            ple_segments[1].row_offset==1u&&ple_segments[1].tail.data==peer_ple[0].tail[0].data&&
+            joined.head.mixer.rows==2u&&joined.head.mixer.h.bytes==h_row*2u&&
+            joined.head.mixer.pss.bytes==pss_row*2u);
+        lie_cuda_qwen4exp_compute_args unchanged=joined;
+        lie_cuda_qwen4exp_ple_cohort_args unchanged_ple=ple_cohort;
+        lie_cuda_qwen4exp_ple_cohort_segment unchanged_segments[2];
+        lie_cuda_qwen4exp_recurrent_layer_args unchanged_recurrent[RECURRENT];
+        lie_cuda_qwen4exp_attention_layer_args unchanged_attention[LAYERS-RECURRENT];
+        memcpy(unchanged_segments,ple_segments,sizeof(unchanged_segments));
+        memcpy(unchanged_recurrent,recurrent,sizeof(unchanged_recurrent));
+        memcpy(unchanged_attention,attention+RECURRENT,sizeof(unchanged_attention));
+        mock_compute_validate_status=LIE_INVALID;
+        assert(lie_cuda_qwen4exp_compute_bind_cohort(&joined,members,tickets,
+            2,layers,LAYERS,&ple_cohort,span(0x79050000u,8u),
+            span(0x79060000u,2u*16u*160u*2u),LIE_CUDA_QMM_DECODE,NULL)==LIE_INVALID);
+        mock_compute_validate_status=LIE_OK;
+        assert(!memcmp(&joined,&unchanged,sizeof(joined))&&
+            !memcmp(&ple_cohort,&unchanged_ple,sizeof(ple_cohort))&&
+            !memcmp(ple_segments,unchanged_segments,sizeof(ple_segments))&&
+            !memcmp(recurrent,unchanged_recurrent,sizeof(unchanged_recurrent))&&
+            !memcmp(attention+RECURRENT,unchanged_attention,sizeof(unchanged_attention)));
+        tickets[1].generation++;
+        assert(lie_cuda_qwen4exp_compute_bind_cohort(&joined,members,tickets,
+            2,layers,LAYERS,&ple_cohort,span(0x79050000u,8u),
+            span(0x79060000u,2u*16u*160u*2u),LIE_CUDA_QMM_DECODE,NULL)==LIE_INVALID);
+        assert(!memcmp(&joined,&unchanged,sizeof(joined))&&
+            joined.decoder.ple_cohort==&ple_cohort);
         init_descriptors(layers,&ple,&stream_marker,8);
     }
     assert(lie_cuda_qwen4exp_decoder_bind_state(&model,&state,

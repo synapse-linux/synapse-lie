@@ -598,6 +598,163 @@ lie_status lie_cuda_qwen4exp_qsa_cohort_bind_states(
     return LIE_OK;
 }
 
+lie_status lie_cuda_qwen4exp_compute_bind_cohort(
+    lie_cuda_qwen4exp_compute_args *compute,lie_cuda_qwen_state *const *states,
+    const lie_cuda_qwen_state_ticket *tickets,uint32_t count,
+    lie_cuda_qwen4exp_decoder_layer *layers,uint32_t layer_count,
+    lie_cuda_qwen4exp_ple_cohort_args *ple_cohort,lie_cuda_span joined_ids,
+    lie_cuda_span joined_ple_words_host,uint32_t mode,lie_error *e) {
+    if(!compute||!states||!tickets||!layers||!ple_cohort||
+       !count||count>LIE_CUDA_QWEN4EXP_COHORT_MAX_SLOTS||
+       layer_count!=LIE_QWEN4EXP_Q2_LAYERS||mode!=LIE_CUDA_QMM_DECODE||
+       (uintptr_t)compute%_Alignof(lie_cuda_qwen4exp_compute_args)||
+       compute->abi_version!=LIE_CUDA_QWEN4EXP_COMPUTE_ABI||
+       compute->struct_bytes!=sizeof(*compute)||!compute->model||!compute->weights||
+       !valid_host(states,(uint64_t)count*sizeof(*states),_Alignof(lie_cuda_qwen_state *))||
+       !valid_host(tickets,(uint64_t)count*sizeof(*tickets),_Alignof(lie_cuda_qwen_state_ticket))||
+       !valid_host(layers,(uint64_t)layer_count*sizeof(*layers),_Alignof(lie_cuda_qwen4exp_decoder_layer))||
+       (uintptr_t)ple_cohort%_Alignof(lie_cuda_qwen4exp_ple_cohort_args)||
+       ple_cohort->abi_version!=LIE_CUDA_QWEN4EXP_PLE_COHORT_ABI||
+       ple_cohort->struct_bytes!=sizeof(*ple_cohort)||ple_cohort->reserved||
+       ple_cohort->segment_count!=count||
+       !ple_cohort->segments||
+       !valid_host(ple_cohort->segments,(uint64_t)count*sizeof(*ple_cohort->segments),
+           _Alignof(lie_cuda_qwen4exp_ple_cohort_segment)))
+        return fail(e,LIE_INVALID,"Invalid Qwen4Exp joined compute binding arguments");
+    const lie_qwen4exp_config *profile=lie_qwen4exp_gguf_config(compute->model);
+    if(!profile)return fail(e,LIE_INVALID,"Qwen4Exp joined compute has no model profile");
+
+    uint32_t total_rows=0;void *stream=NULL;
+    lie_cuda_qwen4exp_ple_cohort_segment segments[LIE_CUDA_QWEN4EXP_COHORT_MAX_SLOTS];
+    uint32_t kept[LIE_CUDA_QWEN4EXP_COHORT_MAX_SLOTS];
+    lie_cuda_span ple_status[LIE_CUDA_QWEN4EXP_COHORT_MAX_SLOTS];
+    memcpy(segments,ple_cohort->segments,(size_t)count*sizeof(*segments));
+    for(uint32_t i=0;i<count;++i) {
+        if(!states[i]||tickets[i].owner!=states[i]||!tickets[i].generation||
+           !segments[i].status.data||segments[i].status.bytes<sizeof(uint32_t))
+            return fail(e,LIE_INVALID,"Invalid Qwen4Exp joined State or PLE status loan");
+        lie_cuda_qwen_state_status state;
+        lie_status s=lie_cuda_qwen_state_snapshot(states[i],&state,e);if(s!=LIE_OK)return s;
+        lie_cuda_qwen_state_view view;
+        s=lie_cuda_qwen_state_borrow(states[i],&view,e);if(s!=LIE_OK)return s;
+        if(state.phase!=LIE_QWEN_STATE_ACTIVE||state.generation!=tickets[i].generation||
+           !state.rows||state.rows>UINT32_MAX-total_rows||!view.stream||
+           view.rows!=state.rows||view.current!=state.current)
+            return fail(e,LIE_INVALID,"Qwen4Exp joined State ticket is stale or inconsistent");
+        if(i==0u)stream=view.stream;
+        else if(view.stream!=stream)
+            return fail(e,LIE_INVALID,"Qwen4Exp joined States do not share the graph CUDA queue");
+        total_rows+=state.rows;kept[i]=segments[i].keep;ple_status[i]=segments[i].status;
+    }
+    if(total_rows>65535u)
+        return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp joined forward exceeds original row-table limits");
+    uint64_t id_bytes,ple_bytes;
+    if(!mul_u64(total_rows,sizeof(int32_t),&id_bytes)||
+       !mul_u64(total_rows,profile->ple_heads,&ple_bytes)||
+       !mul_u64(ple_bytes,profile->ple_dimension,&ple_bytes)||
+       !mul_u64(ple_bytes,sizeof(uint16_t),&ple_bytes)||
+       !span_has(joined_ids,id_bytes)||
+       (uintptr_t)joined_ids.data%_Alignof(int32_t)||
+       !span_has(joined_ple_words_host,ple_bytes)||
+       (uintptr_t)joined_ple_words_host.data%_Alignof(uint16_t))
+        return fail(e,LIE_INVALID,"Joined Qwen4Exp IDs or PLE rows do not cover the full cohort");
+
+    staged_layer staged_ops[LIE_QWEN4EXP_Q2_LAYERS];
+    lie_cuda_qwen4exp_decoder_layer staged_layers[LIE_QWEN4EXP_Q2_LAYERS];
+    for(uint32_t i=0;i<layer_count;++i) {
+        staged_layers[i]=layers[i];
+        if(layers[i].kind==LIE_QWEN4EXP_RECURRENT) {
+            if(!layers[i].operation.recurrent)
+                return fail(e,LIE_INVALID,"Qwen4Exp joined recurrent descriptor is missing");
+            staged_ops[i].recurrent=*layers[i].operation.recurrent;
+            staged_layers[i].operation.recurrent=&staged_ops[i].recurrent;
+        } else if(layers[i].kind==LIE_QWEN4EXP_QSA_ATTENTION) {
+            if(!layers[i].operation.attention)
+                return fail(e,LIE_INVALID,"Qwen4Exp joined QSA descriptor is missing");
+            staged_ops[i].attention=*layers[i].operation.attention;
+            staged_layers[i].operation.attention=&staged_ops[i].attention;
+        } else return fail(e,LIE_INVALID,"Unsupported Qwen4Exp joined decoder layer");
+    }
+    lie_cuda_qwen4exp_ple_cohort_segment bound_segments[LIE_CUDA_QWEN4EXP_COHORT_MAX_SLOTS];
+    memcpy(bound_segments,segments,(size_t)count*sizeof(*segments));
+    lie_cuda_qwen4exp_ple_cohort_args staged_ple=*ple_cohort;
+    staged_ple.segments=bound_segments;
+    lie_status s=lie_cuda_qwen4exp_qsa_cohort_bind_states(compute->model,
+        states,tickets,count,staged_layers,layer_count,mode,e);
+    if(s!=LIE_OK)return s;
+    s=lie_cuda_qwen4exp_ple_cohort_bind_states(compute->model,states,tickets,
+        kept,ple_status,count,&staged_ple,e);
+    if(s!=LIE_OK)return s;
+
+    lie_cuda_qwen4exp_compute_args staged_compute=*compute;
+    if(staged_compute.embedding.abi_version!=LIE_CUDA_QWEN4EXP_EMBEDDING_ABI||
+       staged_compute.embedding.struct_bytes!=sizeof(staged_compute.embedding)||
+       staged_compute.head.abi_version!=LIE_CUDA_QWEN4EXP_HEAD_ABI||
+       staged_compute.head.struct_bytes!=sizeof(staged_compute.head)||
+       staged_compute.head.mixer.abi_version!=LIE_CUDA_QWEN4EXP_HC_READOUT_ABI||
+       staged_compute.head.mixer.struct_bytes!=sizeof(staged_compute.head.mixer)||
+       staged_compute.head.mixer.rows<total_rows)
+        return fail(e,LIE_INVALID,"Qwen4Exp joined embedding or vocabulary head is not cohort-sized");
+    const lie_qwen4exp_layer *first_profile=lie_qwen4exp_gguf_layer(compute->model,0);
+    const lie_cuda_qwen4exp_hc_readout_args *first=first_profile?
+        readout_for_layer(&staged_layers[0],first_profile->kind):NULL;
+    const lie_cuda_qwen4exp_hc_readout_args *last_profile_readout=NULL;
+    const lie_qwen4exp_layer *last_profile=lie_qwen4exp_gguf_layer(compute->model,layer_count-1u);
+    lie_cuda_qwen4exp_hc_readout_args *last_ffn=last_profile?
+        ffn_readout_for_layer(&staged_layers[layer_count-1u],last_profile->kind):NULL;
+    if(!first||!last_ffn||first->stream!=stream||
+       !last_profile||!last_ffn->stream||last_ffn->stream!=stream)
+        return fail(e,LIE_INVALID,"Qwen4Exp joined forward lacks shared H/PSS or final head scratch");
+    last_profile_readout=first;
+    uint64_t h_row,pss_row,h_bytes,pss_bytes;
+    if(!mul_u64(profile->hidden,profile->hc_streams,&h_row)||
+       !mul_u64(h_row,sizeof(uint16_t),&h_row)||
+       !mul_u64(profile->hc_low_rank/32u,profile->hc_streams,&pss_row)||
+       !mul_u64(pss_row,sizeof(float),&pss_row)||
+       !mul_u64(h_row,total_rows,&h_bytes)||
+       !mul_u64(pss_row,total_rows,&pss_bytes)||
+       !span_has(last_profile_readout->h,h_bytes)||
+       !span_has(last_profile_readout->pss,pss_bytes))
+        return fail(e,LIE_BUFFER_SMALL,"Qwen4Exp joined H/PSS buffers do not cover all request rows");
+
+    lie_cuda_qwen4exp_embedding_args *embedding=&staged_compute.embedding;
+    embedding->ids=joined_ids;embedding->rows=total_rows;
+    embedding->vocabulary=profile->vocabulary;embedding->hidden=profile->hidden;
+    embedding->copies=profile->hc_streams;embedding->stream=stream;
+    lie_cuda_qwen4exp_decoder_args *decoder=&staged_compute.decoder;
+    if(decoder->abi_version!=LIE_CUDA_QWEN4EXP_DECODER_ABI||
+       decoder->struct_bytes!=sizeof(*decoder))
+        return fail(e,LIE_INVALID,"Qwen4Exp joined decoder ABI is invalid");
+    decoder->model=compute->model;decoder->rows=total_rows;decoder->mode=mode;
+    decoder->layer_count=layer_count;decoder->layers=staged_layers;
+    decoder->ple=&staged_ple.layer;decoder->ple_cohort=&staged_ple;
+    lie_cuda_qwen4exp_head_args *head=&staged_compute.head;
+    head->model=compute->model;head->weights=compute->weights;
+    head->mixer.rows=total_rows;head->mixer.stream=stream;head->mixer.mode=mode;
+    head->mixer.epsilon=(float)profile->rms_epsilon;
+    head->mixer.h=last_profile_readout->h;head->mixer.h.bytes=h_bytes;
+    head->mixer.pss=last_profile_readout->pss;head->mixer.pss.bytes=pss_bytes;
+    head->mixer.normed=last_ffn->normed;head->mixer.down_logits=last_ffn->down_logits;
+    head->mixer.activations=last_ffn->activations;head->mixer.mixed=last_ffn->mixed;
+    staged_compute.ple_words_host=joined_ple_words_host;
+    lie_cuda_qwen4exp_compute_sizes validated_sizes;
+    s=lie_cuda_qwen4exp_compute_validate(&staged_compute,&validated_sizes,e);
+    if(s!=LIE_OK)return s;
+
+    /* Commit all staged descriptors together after the full forward preflight. */
+    for(uint32_t i=0;i<layer_count;++i) {
+        if(layers[i].kind==LIE_QWEN4EXP_RECURRENT)
+            *layers[i].operation.recurrent=staged_ops[i].recurrent;
+        else *layers[i].operation.attention=staged_ops[i].attention;
+    }
+    lie_cuda_qwen4exp_ple_cohort_segment *output_segments=(void *)ple_cohort->segments;
+    memcpy(output_segments,bound_segments,(size_t)count*sizeof(*bound_segments));
+    staged_ple.segments=output_segments;*ple_cohort=staged_ple;
+    staged_compute.decoder.layers=layers;staged_compute.decoder.ple=&ple_cohort->layer;
+    staged_compute.decoder.ple_cohort=ple_cohort;*compute=staged_compute;
+    return LIE_OK;
+}
+
 lie_status lie_cuda_qwen4exp_compute_bind_state_mode(
     lie_cuda_qwen4exp_compute_args *compute,lie_cuda_qwen_state *state,
     lie_cuda_qwen_state_ticket ticket,lie_cuda_qwen4exp_decoder_layer *layers,

@@ -11141,3 +11141,16 @@ capacities, verifies binding, and rejects both a stale ticket and a swapped
 cache pointer without partially changing descriptors. This is still a binder:
 the runtime does not yet stage joined IDs/PLE rows, start/settle the GDN cycle,
 enqueue the shared forward or commit individual States.
+
+The Qwen state binder now also assembles a complete joined decode descriptor
+from the active slot tickets, per-slot QSA tables and PLE loans. It stages
+copies of all 48 layer descriptors, binds the joined embedding IDs and PLE host
+rows, selects the full joined HC/head rows, then calls the normal full-compute
+preflight; compute, layer descriptors and PLE segments are published together
+only on success. The host fixture checks row/ID/head wiring and verifies that a
+late preflight refusal leaves all caller descriptors unchanged. That fixture
+stubs the final compute preflight, so it proves transactional assembly and
+handoff only; it is not a successful full cohort graph validation or runtime
+execution. Four focused contracts pass normally and under ASan/UBSan. The
+runtime still must gather joined input buffers, begin/settle the GDN cycle,
+submit the graph, distribute acceptance/completion and commit each State.

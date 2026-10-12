@@ -71,6 +71,20 @@ lie_status lie_cuda_qwen4exp_qsa_cohort_bind_states(
     const lie_qwen4exp_gguf *,lie_cuda_qwen_state *const *,
     const lie_cuda_qwen_state_ticket *,uint32_t,
     lie_cuda_qwen4exp_decoder_layer *,uint32_t,uint32_t,lie_error *);
+/* Transactionally bind a joined decode forward. `cohort.segments` must
+ * already contain each slot's accepted count and independent device status
+ * loan; the helper derives tails and validates QSA tables. `joined_ids` and
+ * `joined_ple_words_host` are caller-owned contiguous buffers assembled from
+ * the active windows and retained through their consumers. The graph/workspace
+ * must already cover the joined rows and maximum slot cache capacity. This
+ * binds and validates only; submit, completion and per-State commit stay with
+ * the runtime owner. */
+lie_status lie_cuda_qwen4exp_compute_bind_cohort(
+    lie_cuda_qwen4exp_compute_args *,lie_cuda_qwen_state *const *,
+    const lie_cuda_qwen_state_ticket *,uint32_t,
+    lie_cuda_qwen4exp_decoder_layer *,uint32_t,
+    lie_cuda_qwen4exp_ple_cohort_args *,lie_cuda_span joined_ids,
+    lie_cuda_span joined_ple_words_host,uint32_t mode,lie_error *);
 lie_status lie_cuda_qwen4exp_compute_bind_state_mode(
     lie_cuda_qwen4exp_compute_args *,lie_cuda_qwen_state *,
     lie_cuda_qwen_state_ticket,lie_cuda_qwen4exp_decoder_layer *,
