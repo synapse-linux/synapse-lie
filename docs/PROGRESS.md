@@ -10904,3 +10904,13 @@ source/build candidate with no performance or runtime-correctness claim. Its
 2K C1 decode comparison waits for a coordinated GPU window.
 [Design, build hashes and proposed geometry](GLM53-KYOJIN-PORT-ROADMAP.md),
 [build receipt](../config/glm53-greedy-argmax-wave-build-20261012.json).
+
+The first frozen `.157` invocation exited 1 before admission and before any
+benchmark request. The remote runner could not find the predecessor strong
+closure at the path frozen in the plan: the verified proof is retained under
+the `cache-token-identity` worktree, not the remote `run/<label>` directory.
+No model process, GPU kernel, or remote stage was started; the original five
+lock files still match their frozen device/inode identities. The exact
+`admitted:false` result and SSH exit code are retained in the local evidence
+bundle. The next plan must bundle and hash-check the predecessor proof after
+acquiring all five original FDs, then store that proof in its own collection.
