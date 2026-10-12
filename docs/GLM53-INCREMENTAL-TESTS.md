@@ -25,7 +25,7 @@ test the fixed 2K/8K/16K/32K/64K/128K curve.
 | Increment | Isolated toggle or comparison | Next context | Current evidence |
 | --- | --- | --- | --- |
 | Qwen projection | `QWEN_PROJECTIONS_PREFILL` | 16K, 128K | +0.21% / +1.16% PP one-shot; repeat |
-| GPU submission scopes | `GPU_SCOPES_PREFILL` | After fallback source route | Current batched-prefill CMake contract requires this switch; OFF cannot compile in the same graph, so a truthful isolated comparison first needs a safe fallback |
+| GPU submission scopes | `GPU_SCOPES_PREFILL` | After fallback source route | Batched prefill uses an unconditional scope in `prefill.inc`; CMake also requires this switch ON. An OFF build of the same graph fails configuration, so an isolated comparison first needs a safe source-level route |
 | KDA block inverse | `KDA_BLOCK_INVERSE` | 16K, 128K | +4.27% / +10.28% PP one-shot on `.155`; repeat on `.157` |
 | KDA preparation fusion | `KDA_FUSED_PREP` above block inverse | 2K, 16K, 128K | Mixed total-time effect; repeat |
 | DSA matrix scorer | `INDEX_WMMA`, then `INDEX_WMMA_M64N128` | 16K, 128K | Connected; attribution pending |
