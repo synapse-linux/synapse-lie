@@ -144,8 +144,18 @@ typedef struct {
     lie_draft_sampling sampling;
     uint64_t device_budget_bytes,pinned_budget_bytes,metadata_budget_bytes;
 } lie_cuda_qwen4exp_sampling_options;
+typedef struct {
+    uint32_t abi_version,struct_bytes,profile_count,reserved;
+    const lie_draft_sampling *profiles; /* One immutable profile per State slot. */
+    uint64_t device_budget_bytes,pinned_budget_bytes,metadata_budget_bytes;
+} lie_cuda_qwen4exp_sampling_slots_options;
+#define LIE_CUDA_QWEN4EXP_SAMPLING_SLOTS_ABI 1u
 lie_status lie_cuda_qwen4exp_runtime_sampling_configure(
     lie_cuda_qwen4exp_runtime *,const lie_cuda_qwen4exp_sampling_options *,lie_error *);
+/* Same sampler and resource admission, with the original per-request policy
+ * preserved by physical State slot. profile_count must equal runtime slots. */
+lie_status lie_cuda_qwen4exp_runtime_sampling_configure_slots(
+    lie_cuda_qwen4exp_runtime *,const lie_cuda_qwen4exp_sampling_slots_options *,lie_error *);
 /* Begin only after committed logits are READY. Advance is nonblocking and
  * reports ready=0 without changing token. Success consumes the READY window.
  * Borrow the sampler completion FDs through sampling_fd and drain them in the

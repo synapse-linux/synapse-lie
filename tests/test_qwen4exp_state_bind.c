@@ -31,6 +31,8 @@ static uint32_t mock_async_commit,mock_accept_calls,mock_discard_calls;
 static uint32_t mock_cohort_validate_calls;
 static uint32_t mock_compute_validate_calls;
 static lie_status mock_compute_validate_status=LIE_OK;
+static uint32_t mock_qsa_upload_calls;
+static lie_status mock_qsa_upload_status=LIE_OK;
 static struct lie_pending_rows mock_pending_core;
 static struct lie_cuda_gdn_cycle mock_gdn_cycle={1u};
 static lie_status mock_pending_begin_status=LIE_OK,mock_gdn_begin_status=LIE_OK;
@@ -46,6 +48,18 @@ const lie_qwen4exp_layer *lie_qwen4exp_gguf_layer(const lie_qwen4exp_gguf *m,
 lie_status lie_qwen4exp_state_config(const lie_qwen4exp_gguf *m,
     lie_qwen_mlx_config *out,lie_error *e) {
     (void)e;if(!m||!out)return LIE_INVALID;*out=state_config;return LIE_OK;
+}
+lie_status lie_qwen4exp_ngram_options(const lie_qwen4exp_gguf *m,
+    lie_qwen_ngram_options *out,lie_error *e) {
+    (void)e;if(!m||!out)return LIE_INVALID;
+    *out=(lie_qwen_ngram_options){.abi_version=LIE_QWEN4EXP_NGRAM_OPTIONS_ABI,
+        .struct_bytes=sizeof(*out),.order=3u,.heads_per_order=8u,.eos_token=2u};
+    for(uint32_t i=0;i<LIE_QWEN4EXP_NGRAM_HEADS;++i) {
+        out->vocab[i]=320000u;out->offsets[i]=0u;
+    }
+    for(uint32_t i=0;i<LIE_QWEN4EXP_NGRAM_ORDER;++i)
+        out->multipliers[i]=UINT64_C(0x9e3779b97f4a7c15)*(i+1u);
+    return LIE_OK;
 }
 lie_status lie_cuda_qwen4exp_ple_cohort_validate(
     const lie_cuda_qwen4exp_ple_cohort_args *a,
@@ -134,6 +148,17 @@ lie_status lie_cuda_qwen4exp_compute_validate(
     ++mock_compute_validate_calls;
     if(mock_compute_validate_status!=LIE_OK)return mock_compute_validate_status;
     memset(out,0,sizeof(*out));return LIE_OK;
+}
+lie_status lie_cuda_qwen4exp_qsa_cohort_upload(
+    lie_row_tables_span host_ints,lie_row_tables_span host_pointers,
+    lie_row_tables_span host_capacities,lie_cuda_span device_ints,
+    lie_cuda_span device_pointers,lie_cuda_span device_capacities,
+    const lie_row_tables_info *layout,void *stream,lie_error *e) {
+    (void)e;
+    assert(host_ints.data&&host_pointers.data&&host_capacities.data&&
+        device_ints.data&&device_pointers.data&&device_capacities.data&&
+        layout&&layout->streams==2u&&layout->layers==12u&&stream);
+    ++mock_qsa_upload_calls;return mock_qsa_upload_status;
 }
 lie_status lie_cuda_qwen_state_poll(lie_cuda_qwen_state *s,
     lie_cuda_qwen_state_ticket ticket,uint32_t *done,lie_error *e) {
@@ -246,6 +271,52 @@ static void test_gdn_cohort_states(const lie_qwen4exp_gguf *model) {
         tickets,ids,banks,2u,begun,2u,&pending_ticket,NULL)==LIE_BACKEND_FAILED);
     assert(mock_gdn_abort_calls==1u&&pending_ticket.generation==71u&&
         memcmp(before,begun,sizeof(begun))==0);
+}
+
+static void test_gdn_cohort_layer_bind(const lie_qwen4exp_gguf *model,
+    lie_cuda_qwen4exp_decoder_layer *layers) {
+    lie_cuda_qwen4exp_gdn_multi_binding bindings[RECURRENT];
+    memset(bindings,0,sizeof(bindings));
+    for(uint32_t i=0;i<RECURRENT;++i) {
+        lie_cuda_qwen4exp_gdn_args *g=&layers[i].operation.recurrent->recurrent;
+        uintptr_t base=(uintptr_t)0xA0000000u+(uintptr_t)i*0x1000u;
+        g->convolution.encoded=span(base,256u);
+        g->a_log.encoded=span(base+0x200u,128u);
+        g->dt_bias.encoded=span(base+0x400u,128u);
+        g->norm.encoded=span(base+0x600u,256u);
+        g->gdn.epsilon=1.0e-5f;
+    }
+    lie_pending_rows_ticket ticket={.owner=&mock_pending_core,.generation=77u};
+    assert(lie_cuda_qwen4exp_gdn_cohort_bind_layers(model,&mock_gdn_cycle,ticket,
+        layers,LAYERS,bindings,RECURRENT,NULL)==LIE_OK);
+    uint32_t ordinal=0;
+    for(uint32_t i=0;i<LAYERS;++i)if(layers[i].kind==LIE_QWEN4EXP_RECURRENT) {
+        const lie_cuda_qwen4exp_gdn_multi_binding *b=&bindings[ordinal];
+        const lie_cuda_qwen4exp_gdn_args *g=&layers[i].operation.recurrent->recurrent;
+        assert(layers[i].operation.recurrent->multi_cycle==b&&
+            b->cycle_layer==ordinal&&b->owner==&mock_gdn_cycle&&
+            b->ticket.owner==ticket.owner&&b->ticket.generation==ticket.generation&&
+            b->weights.conv_w.data==g->convolution.encoded.data&&
+            b->weights.a_log.data==g->a_log.encoded.data&&
+            b->weights.dt_bias.data==g->dt_bias.encoded.data&&
+            b->weights.norm_w.data==g->norm.encoded.data&&
+            b->weights.epsilon==g->gdn.epsilon);
+        ++ordinal;
+    }
+    assert(ordinal==RECURRENT);
+    lie_cuda_qwen4exp_gdn_multi_binding before[RECURRENT];
+    memcpy(before,bindings,sizeof(before));
+    const lie_cuda_qwen4exp_gdn_multi_binding *layer_before[RECURRENT];
+    for(uint32_t i=0;i<RECURRENT;++i)
+        layer_before[i]=layers[i].operation.recurrent->multi_cycle;
+    lie_cuda_qwen4exp_gdn_args *last=&layers[RECURRENT-1u].operation.recurrent->recurrent;
+    lie_cuda_span saved=last->norm.encoded;last->norm.encoded=(lie_cuda_span){0};
+    assert(lie_cuda_qwen4exp_gdn_cohort_bind_layers(model,&mock_gdn_cycle,ticket,
+        layers,LAYERS,bindings,RECURRENT,NULL)==LIE_INVALID);
+    assert(!memcmp(before,bindings,sizeof(before)));
+    for(uint32_t i=0;i<RECURRENT;++i)
+        assert(layers[i].operation.recurrent->multi_cycle==layer_before[i]);
+    last->norm.encoded=saved;
 }
 static void init_descriptors(lie_cuda_qwen4exp_decoder_layer *layers,
     lie_cuda_qwen4exp_ple_args *ple,void *stream,uint32_t kv_bits) {
@@ -377,6 +448,7 @@ int main(void) {
     init_config();struct lie_qwen4exp_gguf model={0};int stream_marker;
     lie_cuda_qwen4exp_decoder_layer layers[LAYERS];lie_cuda_qwen4exp_ple_args ple;
     init_descriptors(layers,&ple,&stream_marker,8);
+    test_gdn_cohort_layer_bind(&model,layers);
     test_gdn_cohort_states(&model);
     {
         state.status.rows=2u;state.view.rows=2u;
@@ -430,6 +502,8 @@ int main(void) {
         lie_cuda_span position_spans[2],dummy_device_i32=span(0x75000000u,8192u);
         lie_cuda_span dummy_device_ptrs=span(0x75010000u,16384u);
         uint32_t cache_capacities[2]={CAPACITY,CAPACITY/2u};
+        _Alignas(16) uint8_t host_table_i32[8192],host_table_pointers[16384];
+        lie_row_tables_info table_info={0};
         memcpy(peer_layers,state_layers,sizeof(peer_layers));
         memcpy(peer_ple,state_ple,sizeof(peer_ple));
         for(uint32_t layer=RECURRENT;layer<LAYERS;++layer) {
@@ -444,47 +518,148 @@ int main(void) {
         }
         peer=state;peer.status=(lie_cuda_qwen_state_status){.position=77u,.rows=1u,
             .current=0u,.generation=51u,.phase=LIE_QWEN_STATE_ACTIVE};
+        int32_t state_tokens[]={123u},peer_tokens[]={456u};
+        int32_t state_history[]={17u,18u},peer_history[]={27u,28u};
         peer.cache_capacity=CAPACITY/2u;
         peer.view.position=span(0x76000000u,4u);peer.view.rows=1u;
         peer.view.current=0u;peer.view.layers=peer_layers;peer.view.ple=peer_ple;
+        peer.view.tokens=peer_tokens;peer.view.history=peer_history;
+        peer.view.history_tokens=2u;
         state.status=(lie_cuda_qwen_state_status){.position=1024u,.rows=1u,
             .current=1u,.generation=42u,.phase=LIE_QWEN_STATE_ACTIVE};
         state.view.rows=1u;state.view.current=1u;
+        state.view.tokens=state_tokens;state.view.history=state_history;
+        state.view.history_tokens=2u;
         lie_cuda_qwen_state *members[]={&state,&peer};
         lie_cuda_qwen_state_ticket tickets[]={{&state,42u},{&peer,51u}};
-        position_spans[0]=state.view.position;position_spans[1]=peer.view.position;
-        for(uint32_t slot=0;slot<2u;++slot) {
-            table_segments[slot]=(lie_row_tables_segment){.first=slot?77u:1024u,
-                .rows=1u,.pointers={(void *)&table_loans[slot][0],
-                    sizeof(table_loans[slot])}};
+        int32_t joined_tokens[2]={-1,-1};uint32_t joined_ple[32],ple_scratch[32];
+        uint32_t joined_rows=0,joined_ple_count=0;
+        assert(lie_cuda_qwen4exp_cohort_inputs_build(&model,members,tickets,2u,
+            joined_tokens,2u,joined_ple,32u,ple_scratch,32u,&joined_rows,
+            &joined_ple_count,NULL)==LIE_OK);
+        assert(joined_rows==2u&&joined_ple_count==32u&&
+            joined_tokens[0]==state_tokens[0]&&joined_tokens[1]==peer_tokens[0]);
+        lie_qwen_ngram_options ngram;assert(lie_qwen4exp_ngram_options(&model,&ngram,NULL)==LIE_OK);
+        uint32_t expected_state[16],expected_peer[16];int32_t tail[2];
+        assert(lie_qwen_ngram_plan(&ngram,state_history,2u,state_tokens,1u,
+            expected_state,16u,tail,2u));
+        assert(lie_qwen_ngram_plan(&ngram,peer_history,2u,peer_tokens,1u,
+            expected_peer,16u,tail,2u));
+        assert(!memcmp(joined_ple,expected_state,sizeof(expected_state))&&
+            !memcmp(joined_ple+16u,expected_peer,sizeof(expected_peer)));
+        int32_t joined_tokens_before[2];uint32_t joined_ple_before[32];
+        memcpy(joined_tokens_before,joined_tokens,sizeof(joined_tokens));
+        memcpy(joined_ple_before,joined_ple,sizeof(joined_ple));
+        joined_rows=73u;joined_ple_count=91u;peer_tokens[0]=-1;
+        assert(lie_cuda_qwen4exp_cohort_inputs_build(&model,members,tickets,2u,
+            joined_tokens,2u,joined_ple,32u,ple_scratch,32u,&joined_rows,
+            &joined_ple_count,NULL)==LIE_INVALID);
+        assert(joined_rows==73u&&joined_ple_count==91u&&
+            !memcmp(joined_tokens_before,joined_tokens,sizeof(joined_tokens))&&
+            !memcmp(joined_ple_before,joined_ple,sizeof(joined_ple)));
+        peer_tokens[0]=456;
+        lie_cuda_qwen4exp_qsa_cohort_resources qsa_resources={
+            .abi_version=LIE_CUDA_QWEN4EXP_QSA_COHORT_RESOURCES_ABI,
+            .struct_bytes=sizeof(qsa_resources),
+            .bindings=multi_bindings,.binding_capacity=model_config.full_attention_layers,
+            .storage=storage_bindings,.storage_capacity=model_config.full_attention_layers,
+            .segments=table_segments,.segment_capacity=2u,
+            .loans=&table_loans[0][0],.loan_capacity=2u*12u*6u,
+            .positions=position_spans,.position_capacity=2u,
+            .capacities=cache_capacities,.capacity_capacity=2u,
+            .host_ints={host_table_i32,sizeof(host_table_i32)},
+            .host_pointers={host_table_pointers,sizeof(host_table_pointers)},
+            .host_capacities={cache_capacities,sizeof(cache_capacities)},
+            .device_ints=dummy_device_i32,.device_pointers=dummy_device_ptrs,
+            .device_capacities=span(0x75020000u,sizeof(cache_capacities))};
+        mock_qsa_upload_status=LIE_OK;mock_qsa_upload_calls=0;
+        assert(lie_cuda_qwen4exp_qsa_cohort_prepare(&model,members,tickets,2u,
+            layers,LAYERS,&qsa_resources,NULL)==LIE_OK);
+        table_info=qsa_resources.layout;
+        assert(mock_qsa_upload_calls==1u);
+        assert(table_info.streams==2u&&table_info.layers==12u&&
+            table_info.pointer_fields==6u&&table_info.rows==2u&&
+            cache_capacities[0]==CAPACITY&&cache_capacities[1]==CAPACITY/2u&&
+            position_spans[0].data==state.view.position.data&&
+            position_spans[1].data==peer.view.position.data);
+        const int32_t *packed_i32=(const int32_t *)host_table_i32;
+        const int64_t *packed_pointers=(const int64_t *)host_table_pointers;
+        assert(packed_i32[table_info.positions]==1024&&
+            packed_i32[table_info.positions+1u]==77&&
+            packed_i32[table_info.stream_ids]==0&&
+            packed_i32[table_info.stream_ids+1u]==1&&
+            packed_i32[table_info.first]==1024&&packed_i32[table_info.first+1u]==77&&
+            packed_i32[table_info.counts]==1&&packed_i32[table_info.counts+1u]==1);
+        assert(packed_pointers[0]==(int64_t)(uintptr_t)state_layers[RECURRENT].k.data&&
+            packed_pointers[1]==(int64_t)(uintptr_t)peer_layers[RECURRENT].k.data);
+        assert(lie_cuda_qwen4exp_qsa_cohort_bind_layers(&model,layers,LAYERS,
+            storage_bindings,model_config.full_attention_layers,2u,NULL)==LIE_OK);
+        for(uint32_t q=0;q<model_config.full_attention_layers;++q)
+            assert(attention[RECURRENT+q].multi_storage==&storage_bindings[q]);
+        const lie_cuda_attn_multi_storage_binding *attached_before[12];
+        for(uint32_t q=0;q<model_config.full_attention_layers;++q)
+            attached_before[q]=attention[RECURRENT+q].multi_storage;
+        multi_bindings[11].layer=10u;
+        assert(lie_cuda_qwen4exp_qsa_cohort_bind_layers(&model,layers,LAYERS,
+            storage_bindings,model_config.full_attention_layers,2u,NULL)==LIE_INVALID);
+        for(uint32_t q=0;q<model_config.full_attention_layers;++q)
+            assert(attention[RECURRENT+q].multi_storage==attached_before[q]);
+        multi_bindings[11].layer=11u;
+        mock_qsa_upload_status=LIE_BACKEND_FAILED;
+        lie_row_tables_info layout_before=qsa_resources.layout;
+        assert(lie_cuda_qwen4exp_qsa_cohort_prepare(&model,members,tickets,2u,
+            layers,LAYERS,&qsa_resources,NULL)==LIE_BACKEND_FAILED);
+        assert(mock_qsa_upload_calls==2u&&
+            !memcmp(&layout_before,&qsa_resources.layout,sizeof(layout_before)));
+        for(uint32_t q=0;q<model_config.full_attention_layers;++q)
+            assert(attention[RECURRENT+q].multi_storage==attached_before[q]);
+        mock_qsa_upload_status=LIE_OK;
+        lie_cuda_attn_multi_binding bindings_before[12];
+        lie_cuda_attn_multi_storage_binding storage_before[12];
+        lie_row_tables_segment segments_before[2];
+        lie_row_pointer_loan loans_before[2][12u*6u];
+        lie_cuda_span positions_before[2];uint32_t capacities_before[2];
+        lie_row_tables_info info_before=table_info;
+        uint8_t host_i32_before[sizeof(host_table_i32)];
+        uint8_t host_pointers_before[sizeof(host_table_pointers)];
+        memcpy(bindings_before,multi_bindings,sizeof(bindings_before));
+        memcpy(storage_before,storage_bindings,sizeof(storage_before));
+        memcpy(segments_before,table_segments,sizeof(segments_before));
+        memcpy(loans_before,table_loans,sizeof(loans_before));
+        memcpy(positions_before,position_spans,sizeof(positions_before));
+        memcpy(capacities_before,cache_capacities,sizeof(capacities_before));
+        memcpy(host_i32_before,host_table_i32,sizeof(host_i32_before));
+        memcpy(host_pointers_before,host_table_pointers,sizeof(host_pointers_before));
+        int other_stream=0;peer.view.stream=&other_stream;
+        assert(lie_cuda_qwen4exp_qsa_cohort_bind_tables(&model,members,tickets,2u,
+            multi_bindings,model_config.full_attention_layers,
+            storage_bindings,model_config.full_attention_layers,
+            table_segments,2u,&table_loans[0][0],2u*12u*6u,
+            position_spans,2u,cache_capacities,2u,
+            (lie_row_tables_span){host_table_i32,sizeof(host_table_i32)},
+            (lie_row_tables_span){host_table_pointers,sizeof(host_table_pointers)},
+            dummy_device_i32,dummy_device_ptrs,
+            span(0x75020000u,sizeof(cache_capacities)),&table_info,NULL)==LIE_INVALID);
+        assert(!memcmp(bindings_before,multi_bindings,sizeof(bindings_before))&&
+            !memcmp(storage_before,storage_bindings,sizeof(storage_before))&&
+            !memcmp(segments_before,table_segments,sizeof(segments_before))&&
+            !memcmp(loans_before,table_loans,sizeof(loans_before))&&
+            !memcmp(positions_before,position_spans,sizeof(positions_before))&&
+            !memcmp(capacities_before,cache_capacities,sizeof(capacities_before))&&
+            !memcmp(&info_before,&table_info,sizeof(table_info))&&
+            !memcmp(host_i32_before,host_table_i32,sizeof(host_i32_before))&&
+            !memcmp(host_pointers_before,host_table_pointers,sizeof(host_pointers_before)));
+        peer.view.stream=state.view.stream;
+        for(uint32_t layer=0;layer<model_config.full_attention_layers;++layer) {
+            uint32_t q=layer;
+            attention[RECURRENT+layer].multi_storage=&storage_bindings[q];
         }
-        uint32_t ordinal=0;
-        for(uint32_t layer=RECURRENT;layer<LAYERS;++layer,++ordinal) {
-            for(uint32_t slot=0;slot<2u;++slot) {
-                const lie_cuda_qwen_layer_state *sl=slot?&peer_layers[layer]:&state_layers[layer];
-                lie_cuda_span fields[]={sl->k,sl->v,sl->k_scales,sl->v_scales,
-                    sl->index_keys,sl->pooled};
-                for(uint32_t field=0;field<6u;++field)
-                    table_loans[slot][ordinal*6u+field]=(lie_row_pointer_loan){
-                        (uint64_t)(uintptr_t)fields[field].data,fields[field].bytes};
-            }
-            uint32_t q=ordinal;
-            multi_bindings[q]=(lie_cuda_attn_multi_binding){
-                .abi_version=LIE_CUDA_ATTN_MULTI_BINDING_ABI,
-                .struct_bytes=sizeof(multi_bindings[q]),.layer=ordinal,
-                .tables={.abi_version=LIE_ROW_TABLES_ABI,
-                    .struct_bytes=sizeof(lie_row_tables_args),.streams=2,
-                    .layers=model_config.full_attention_layers,.pointer_fields=6,
-                    .pointer_alignment=16,
-                    .segments={(void *)table_segments,sizeof(table_segments)}},
-                .device_ints=dummy_device_i32,.device_pointers=dummy_device_ptrs,
-                .positions={(void *)position_spans,sizeof(position_spans)}};
-            storage_bindings[q]=(lie_cuda_attn_multi_storage_binding){
-                .abi_version=LIE_CUDA_ATTN_MULTI_STORAGE_BINDING_ABI,
-                .struct_bytes=sizeof(storage_bindings[q]),.binding=&multi_bindings[q],
-                .capacities={(void *)cache_capacities,sizeof(cache_capacities)},
-                .device_capacities=span(0x75020000u,sizeof(cache_capacities))};
-            attention[layer].multi_storage=&storage_bindings[q];
+        for(uint32_t layer=RECURRENT;layer<LAYERS;++layer) {
+            uint32_t q=layer-RECURRENT;
+            assert(multi_bindings[q].layer==q&&
+                multi_bindings[q].tables.segments.data==table_segments&&
+                multi_bindings[q].positions.data==position_spans&&
+                storage_bindings[q].capacities.data==cache_capacities);
         }
         for(uint32_t layer=0;layer<RECURRENT;++layer) {
             cycle_bindings[layer]=(lie_cuda_qwen4exp_gdn_multi_binding){

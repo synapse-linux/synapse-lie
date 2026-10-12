@@ -4,6 +4,27 @@
 
 ## DGX Spark Antirez Qwen3.8 path — October 12, 2026
 
+The shared sampling owner is no longer provisioned as a one-slot resource when
+the runtime owns multiple request States. It allocates the bounded per-slot
+profiles and decode row capacity from `state_slots`; a new ABI-checked runtime
+entry accepts one immutable sampling profile per physical slot, while the
+existing API broadcasts its single profile. The serial sample entry tags its
+input with `active_slot` instead of always using slot zero. Strict C17 syntax
+passes; the existing sampling-stream host contract passes normally and under
+ASan/UBSan. This does not yet submit a MultiDecoder sampling cohort or publish
+per-slot sampled tokens; those remain open.
+
+The QSA cohort setup is now exposed as one transactional preparation call:
+it constructs the packed tables, preflights and attaches the 12 attention
+descriptors, then queues the three H2D table copies on the State stream. The
+layout is published only after success and prior layer pointers are restored
+if state borrowing or upload submission fails. Its CPU contract injects an
+upload failure and verifies rollback. The CUDA uploader remains mocked in
+this contract; MultiDecoder does not invoke the primitive yet, and runtime
+must drain/retire a cohort after any partially submitted upload before reusing
+its loans. This closes the preparation API gap, not runtime integration or GPU
+qualification.
+
 The TensorFold request/KV memory policy is now restored as a separate C17
 `lie_qwen_request_policy` contract, distinct from LIE's text-prefix/protocol
 `lie_cache_policy`. Spark collective admission, slot accounting, growth,
@@ -11175,7 +11196,7 @@ on a partial CUDA-cycle begin calls `lie_cuda_gdn_cycle_abort` while preserving
 that ticket; the caller must retire both owners. The CPU contract stubs the
 core/cycle boundary to verify admitted IDs/rows, begin ordering and abort
 handling; it does not execute the device table uploads or GDN kernels. Runtime
-cohort admission/gather, joined QSA table construction, forward submission,
+cohort admission/gather, joined QSA table upload/consumption, forward submission,
 completion and per-State acceptance remain unimplemented.
 
 Multi-slot runtime creation now plans and constructs the shared pending-row/GDN
@@ -11188,3 +11209,98 @@ idle infrastructure today: `begin_slot_window` still selects one State, and
 the runtime does not yet call `lie_cuda_qwen4exp_gdn_cohort_begin` or enqueue a
 joined forward. The modified runtime passes strict C17 syntax checking against
 a minimal CUDA API declaration stub; a native CUDA build remains required.
+
+The C17 state binder now builds the HOST AttnStep tables from active Qwen
+States: model-order QSA cache loans, per-slot positions and actual cache
+capacities. It uses the production `lie_row_tables_layout` and `pack` routines,
+then creates the per-attention-layer multi-storage bindings and upload spans.
+The two-slot fixture checks different positions/capacities, packed row/stream
+indices, packed KV pointers and generated bindings. It rejects duplicate State
+owners and mismatched CUDA queues; the latter failure is checked to leave all
+output descriptors and HOST table bytes unchanged. The focused fixture passes
+normally and under ASan/UBSan. Runtime upload, GDN admission, and joined forward
+submission are still not wired; this source adapter alone does not run the
+collective path.
+
+The state binder also joins active slot token windows and plans each slot's
+physical Qwen PLE row IDs using the pinned Antirez hash options and the same C
+planner used by the serial runtime. Slot order is preserved for both arrays.
+The builder stages all per-slot hash plans before publishing joined tokens,
+PLE IDs and row counts; an invalid later slot leaves those outputs untouched.
+The two-slot CPU contract compares each joined PLE segment with the individual
+planner result and checks invalid-token rollback, normally and under ASan/UBSan.
+The new PLE cohort stage calls this builder and submits the joined physical IDs
+as one request to the existing bounded SSD gather. Its ticket retains each
+State generation, the joined-token and PLE-ID buffers, row counts and gather
+identity until H2D retirement. CPU tests verify the submitted request and that
+queue backpressure leaves the ticket untouched while preserving the valid plan.
+The result binder checks the I/O ticket and request witness, exact buffer
+identity and each original State generation before handing joined inputs to
+the existing transactional compute-cohort preflight. Its fixture verifies
+success and stale ticket, failed/cancelled result, buffer mismatch and changed
+State rejection. Three related CPU contracts pass normally and under ASan/UBSan.
+Runtime still needs to call the stage, enqueue PLE H2D, start shared GDN, submit
+the joined forward and commit every State after completion.
+
+The bound-cohort submit primitive now enqueues the joined compute once, seals
+the shared GDN numerical frontier with the same completion status, then seals
+each active State on that CUDA queue. Failed enqueue or GDN sealing aborts the
+cycle and tries to seal every State cancelled; partial per-State seal failure
+still attempts the remaining States and returns the first error. Four focused
+CPU contracts pass normally and under ASan/UBSan. The runtime has not yet
+called this primitive. A separate nonblocking poll now queries the GDN event
+and every State event even after one error; `ready` is true only once all
+frontiers retire, while each State remains READY for caller inspection and
+acceptance. Its fixture covers partial readiness and a completed GDN error
+while still draining all State events. Runtime integration, accepted-prefix
+selection, convolution/KV/PLE/history publication and per-State commit remain.
+
+The cohort lifecycle now has the next two primitives: `accept_cohort` validates
+the completed GDN cycle and every READY State, accepts full State windows,
+commits the shared GDN convolution state, resolves each State and seals the GDN
+acceptance frontier. `poll_accept_cohort` retires that frontier and all
+asynchronous State commits without blocking. This State owner only supports
+whole-window accept/reject; partial MTP prefix acceptance remains outside this
+layer. CPU fixtures cover acceptance order, refusal of partial windows,
+convolution/resolve/seal errors and asynchronous retirement. All four focused
+cohort CPU contracts pass in the normal build and ASan/UBSan (`detect_leaks=0`,
+because this environment's LeakSanitizer fails under ptrace). These helpers are
+still not called by runtime orchestration: QSA table upload/consumption,
+convolution/KV/PLE/history publication, coordinated rollback and per-State
+commit integration remain open. No GPU execution or performance claim follows.
+
+The QSA cohort binder's packed host integer/pointer arrays and per-slot
+capacities now have a dedicated upload primitive. It validates exact extents,
+separation and CUDA HOST/DEVICE pointer types before queuing three ordered H2D
+copies on the common stream; it stops on the first CUDA error. A simulated-CUDA
+CPU test verifies copy order/size/stream, insufficient-buffer and alias refusal,
+and partial queue failure. Five focused cohort CPU contracts pass. Runtime still
+does not call this uploader or retain the associated table loans through
+collective forward completion; after any partial H2D enqueue failure, the
+caller must drain before releasing or reusing those loans. No GPU upload or
+execution was tested.
+
+The forward-completion and acceptance-completion polls now preserve the
+first validation/error result while continuing to drain the shared GDN event
+and every State with a structurally usable ticket. A stale generation or
+unexpected phase forces `ready=0`; it no longer prevents observation of other
+in-flight members. Regression tests cover both forward and acceptance polls
+with a stale generation while all other events complete. All five focused CPU
+contracts pass normally and under ASan/UBSan (`detect_leaks=0`).
+
+The shared GDN owner now has a transactional model-layer binder. It checks the
+48-layer metadata schedule, all36 original recurrent weight views, common
+stream and epsilon, then maps cycle ordinals/ticket/owner onto the matching
+recurrent descriptors. A fixture verifies every binding and confirms that a
+missing final-layer norm leaves both output bindings and descriptor pointers
+unchanged. The five focused CPU contracts pass in the normal build and under
+ASan/UBSan (`detect_leaks=0`). Runtime still must call this binder as part of
+joined admission.
+
+The QSA table binder now also has a transactional graph attachment step. It
+checks the 48-layer schedule, all12 storage ordinals, row-table layout and
+device integer/pointer/capacity extents before assigning any attention-layer
+`multi_storage` pointer. The fixture attaches every layer, then injects a wrong
+final ordinal and verifies no pointer changes. Two directly affected CPU tests
+pass normally and under ASan/UBSan (`detect_leaks=0`). Runtime still must queue
+the H2D uploader and invoke this attachment before collective compute preflight.

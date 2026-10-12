@@ -3,6 +3,7 @@
 #define LIE_CUDA_QWEN4EXP_PLE_STAGE_H
 #include "lie/cuda_qwen4exp_compute.h"
 #include "lie/cuda_qwen4exp_ple_rows.h"
+#include "lie/cuda_qwen4exp_state.h"
 #include "lie/qwen4exp_ple_table.h"
 #ifdef __cplusplus
 extern "C" {
@@ -18,6 +19,21 @@ typedef struct {
     lie_qwen4exp_ple_table_ticket gather;
     uint32_t row_count;
 } lie_cuda_qwen4exp_ple_stage_ticket;
+
+#define LIE_CUDA_QWEN4EXP_PLE_COHORT_MAX_SLOTS 16u
+/* The joined gather borrows its physical row IDs and output until release and
+ * H2D completion. State tickets and joined IDs remain identity/lifetime
+ * witnesses for the subsequent cohort compute bind. */
+typedef struct {
+    const lie_qwen4exp_gguf *model;
+    uint32_t count,rows,ple_row_count;
+    lie_cuda_qwen_state_ticket states[LIE_CUDA_QWEN4EXP_PLE_COHORT_MAX_SLOTS];
+    int32_t *joined_ids;
+    uint32_t *ple_row_ids;
+    void *ple_words_host;
+    size_t ple_words_bytes;
+    lie_qwen4exp_ple_table_ticket gather;
+} lie_cuda_qwen4exp_ple_cohort_stage_ticket;
 
 /* Plan physical table IDs from the active state and immediately submit their
  * SSD gather to an existing bounded LIE I/O queue. row_ids, output, scratch,
@@ -42,6 +58,24 @@ lie_status lie_cuda_qwen4exp_ple_stage_try_submit(
     void *pinned_output,size_t output_bytes,void *scratch,size_t scratch_bytes,
     const lie_io_batch *row_read_io,lie_row_read_stats *,
     lie_cuda_qwen4exp_ple_stage_ticket *,uint32_t *would_block,lie_error *);
+/* Join active slot tokens and physical PLE IDs, then submit one bounded SSD
+ * gather. PLE row scratch may change on refusal; published joined arrays and
+ * ticket change only after their corresponding operation succeeds. */
+lie_status lie_cuda_qwen4exp_ple_cohort_stage_try_submit(
+    const lie_qwen4exp_gguf *,lie_cuda_qwen_state *const *,
+    const lie_cuda_qwen_state_ticket *,uint32_t,lie_qwen4exp_ple_table *,
+    lie_io *,int32_t *,uint32_t,uint32_t *,uint32_t,uint32_t *,uint32_t,
+    void *,size_t,void *,size_t,const lie_io_batch *,lie_row_read_stats *,
+    lie_cuda_qwen4exp_ple_cohort_stage_ticket *,uint32_t *,lie_error *);
+/* Bind a successfully taken joined SSD result to the cohort graph. The saved
+ * State generations, row IDs, output buffer and I/O ticket must all match. */
+lie_status lie_cuda_qwen4exp_compute_bind_ple_cohort_stage(
+    lie_cuda_qwen4exp_compute_args *,lie_cuda_qwen_state *const *,
+    const lie_cuda_qwen_state_ticket *,uint32_t,
+    lie_cuda_qwen4exp_decoder_layer *,uint32_t,
+    lie_cuda_qwen4exp_ple_cohort_args *,
+    const lie_cuda_qwen4exp_ple_cohort_stage_ticket *,const lie_io_result *,
+    uint32_t,lie_error *);
 
 /* After take_ticket reports a successful result, bind its gathered pinned
  * output to the full forward descriptor. This verifies the I/O ticket,

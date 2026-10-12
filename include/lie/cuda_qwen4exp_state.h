@@ -4,6 +4,7 @@
 #include "lie/cuda_qwen4exp_compute.h"
 #include "lie/cuda_gdn_cycle.h"
 #include "lie/cuda_gdn_pending.h"
+#include "lie/cuda_attn_multi.h"
 #include "lie/cuda_qwen_state.h"
 #include "lie/qwen4exp_gguf.h"
 #ifdef __cplusplus
@@ -54,6 +55,75 @@ lie_status lie_cuda_qwen4exp_gdn_cohort_begin(
     const uint64_t *,const uint32_t *,uint32_t,
     lie_cuda_qwen4exp_gdn_cohort_state *,uint32_t,
     lie_pending_rows_ticket *,lie_error *);
+/* Attach one shared retained GDN cycle/ticket to every recurrent layer in the
+ * validated 48-layer graph. The per-layer cycle ordinals and original typed
+ * weights are staged first; no layer descriptor or output binding changes on
+ * a preflight refusal. Caller retains bindings through forward drain. */
+lie_status lie_cuda_qwen4exp_gdn_cohort_bind_layers(
+    const lie_qwen4exp_gguf *,lie_cuda_gdn_cycle *,lie_pending_rows_ticket,
+    lie_cuda_qwen4exp_decoder_layer *,uint32_t,
+    lie_cuda_qwen4exp_gdn_multi_binding *,uint32_t,lie_error *);
+/* Build the original AttnStep HOST pointer/position/capacity table and the
+ * per-attention-layer multi-storage bindings from ACTIVE request States.
+ * HOST table buffers are packed here; caller queues exact copies to the
+ * supplied DEVICE spans on the graph stream before forward preflight. All
+ * descriptor arrays remain caller-owned through completion/drain. */
+lie_status lie_cuda_qwen4exp_qsa_cohort_bind_tables(
+    const lie_qwen4exp_gguf *,lie_cuda_qwen_state *const *,
+    const lie_cuda_qwen_state_ticket *,uint32_t,
+    lie_cuda_attn_multi_binding *,uint32_t,
+    lie_cuda_attn_multi_storage_binding *,uint32_t,
+    lie_row_tables_segment *,uint32_t,lie_row_pointer_loan *,uint32_t,
+    lie_cuda_span *,uint32_t,uint32_t *,uint32_t,
+    lie_row_tables_span,lie_row_tables_span,
+    lie_cuda_span,lie_cuda_span,lie_cuda_span,
+    lie_row_tables_info *,lie_error *);
+/* Attach the already packed/upload-queued per-layer QSA tables to the twelve
+ * attention descriptors. Validates each storage ordinal and device extent
+ * before publishing any descriptor pointer. The table owner stays borrowed
+ * through forward completion/drain. */
+lie_status lie_cuda_qwen4exp_qsa_cohort_bind_layers(
+    const lie_qwen4exp_gguf *,lie_cuda_qwen4exp_decoder_layer *,uint32_t,
+    lie_cuda_attn_multi_storage_binding *,uint32_t,uint32_t,lie_error *);
+typedef struct {
+    uint32_t abi_version,struct_bytes;
+    lie_cuda_attn_multi_binding *bindings;uint32_t binding_capacity;
+    lie_cuda_attn_multi_storage_binding *storage;uint32_t storage_capacity;
+    lie_row_tables_segment *segments;uint32_t segment_capacity;
+    lie_row_pointer_loan *loans;uint32_t loan_capacity;
+    lie_cuda_span *positions;uint32_t position_capacity;
+    uint32_t *capacities;uint32_t capacity_capacity;
+    lie_row_tables_span host_ints,host_pointers,host_capacities;
+    lie_cuda_span device_ints,device_pointers,device_capacities;
+    lie_row_tables_info layout;
+} lie_cuda_qwen4exp_qsa_cohort_resources;
+#define LIE_CUDA_QWEN4EXP_QSA_COHORT_RESOURCES_ABI 1u
+/* Full host preparation sequence: build packed tables, validate/attach the
+ * twelve attention layers, then queue all three H2D copies on their common
+ * stream. On upload failure, layer pointers are restored; if any earlier copy
+ * was queued, caller must drain that stream before reusing any table loan. */
+lie_status lie_cuda_qwen4exp_qsa_cohort_prepare(
+    const lie_qwen4exp_gguf *,lie_cuda_qwen_state *const *,
+    const lie_cuda_qwen_state_ticket *,uint32_t,
+    lie_cuda_qwen4exp_decoder_layer *,uint32_t,
+    lie_cuda_qwen4exp_qsa_cohort_resources *,lie_error *);
+/* Queue the exact packed QSA integer, pointer and capacity tables returned by
+ * the binder to their DEVICE loans on the common graph stream. The caller
+ * retains HOST sources and State/cache loans through forward drain. If a later
+ * copy fails, earlier copies may already be queued; drain the stream before
+ * releasing or reusing any source/destination loan. */
+lie_status lie_cuda_qwen4exp_qsa_cohort_upload(
+    lie_row_tables_span,lie_row_tables_span,lie_row_tables_span,
+    lie_cuda_span,lie_cuda_span,lie_cuda_span,
+    const lie_row_tables_info *,void *,lie_error *);
+/* Join ACTIVE decode/prefill token windows and their exact physical PLE row
+ * IDs in slot order. `ple_row_scratch` is caller-owned staging and may be
+ * modified on failure; joined outputs and counts change only on success. */
+lie_status lie_cuda_qwen4exp_cohort_inputs_build(
+    const lie_qwen4exp_gguf *,lie_cuda_qwen_state *const *,
+    const lie_cuda_qwen_state_ticket *,uint32_t,
+    int32_t *,uint32_t,uint32_t *,uint32_t,uint32_t *,uint32_t,
+    uint32_t *,uint32_t *,lie_error *);
 
 /* Bind one ACTIVE Qwen state window to the already weighted 48-layer graph.
  * The ticket must identify the current ACTIVE generation. This transaction
@@ -119,6 +189,30 @@ lie_status lie_cuda_qwen4exp_compute_bind_cohort(
     lie_cuda_qwen4exp_decoder_layer *,uint32_t,
     lie_cuda_qwen4exp_ple_cohort_args *,lie_cuda_span joined_ids,
     lie_cuda_span joined_ple_words_host,uint32_t mode,lie_error *);
+/* Submit an already bound joined forward, seal the shared GDN numerical
+ * frontier, then seal every participating State against the same status word.
+ * A failed enqueue/GDN seal aborts the cycle and seals all States cancelled. */
+lie_status lie_cuda_qwen4exp_compute_submit_cohort(
+    lie_cuda_qwen4exp_compute_args *,lie_cuda_qwen_state *const *,
+    const lie_cuda_qwen_state_ticket *,uint32_t,lie_cuda_gdn_cycle *,
+    lie_pending_rows_ticket,lie_error *);
+/* Nonblocking joint frontier: inspect the shared GDN event and every State
+ * event even if one reports an error. `ready` is true only when all retired. */
+lie_status lie_cuda_qwen4exp_compute_poll_cohort(
+    lie_cuda_gdn_cycle *,lie_pending_rows_ticket,lie_cuda_qwen_state *const *,
+    const lie_cuda_qwen_state_ticket *,uint32_t,uint32_t *ready,lie_error *);
+/* Accept a READY cohort only when each complete State window is retained.
+ * The explicit `kept_rows` therefore must equal each State's active row count;
+ * speculative partial-prefix acceptance needs a prefix-capable State owner. */
+lie_status lie_cuda_qwen4exp_compute_accept_cohort(
+    lie_cuda_gdn_cycle *,lie_pending_rows_ticket,lie_cuda_qwen_state *const *,
+    const lie_cuda_qwen_state_ticket *,uint32_t,const int32_t *kept_rows,
+    lie_cuda_span completion_status,lie_error *);
+/* Nonblocking acceptance retirement checks the GDN commit frontier and every
+ * State metadata commit, including already synchronous IDLE slots. */
+lie_status lie_cuda_qwen4exp_compute_poll_accept_cohort(
+    lie_cuda_gdn_cycle *,lie_pending_rows_ticket,lie_cuda_qwen_state *const *,
+    const lie_cuda_qwen_state_ticket *,uint32_t,uint32_t *ready,lie_error *);
 lie_status lie_cuda_qwen4exp_compute_bind_state_mode(
     lie_cuda_qwen4exp_compute_args *,lie_cuda_qwen_state *,
     lie_cuda_qwen_state_ticket,lie_cuda_qwen4exp_decoder_layer *,

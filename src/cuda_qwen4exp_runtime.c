@@ -886,38 +886,71 @@ lie_status lie_cuda_qwen4exp_runtime_ple_snapshot(lie_cuda_qwen4exp_runtime *r,l
     return lie_qwen4exp_ple_pipeline_snapshot(r->ple_pipeline,out,e);
 }
 
-lie_status lie_cuda_qwen4exp_runtime_sampling_configure(
-    lie_cuda_qwen4exp_runtime *r,const lie_cuda_qwen4exp_sampling_options *o,
-    lie_error *e) {
+static lie_status runtime_sampling_configure_profiles(
+    lie_cuda_qwen4exp_runtime *r,const lie_draft_sampling *profiles,
+    uint32_t profile_count,uint64_t device_budget,uint64_t pinned_budget,
+    uint64_t metadata_budget,lie_error *e) {
     lie_status s=owner(r,e);if(s!=LIE_OK)return s;
-    if(!o||(uintptr_t)o%_Alignof(lie_cuda_qwen4exp_sampling_options)||
+    if(!profiles||profile_count!=r->state_slots||profile_count>16u||
+       (uintptr_t)profiles%_Alignof(lie_draft_sampling)||
+       (uint64_t)profile_count*sizeof(*profiles)>UINTPTR_MAX-(uintptr_t)profiles||
        r->phase!=LIE_QWEN4EXP_RUNTIME_IDLE||r->committed||r->sampling_configured||
-       r->sampling_completion||r->sampler||
-       o->sampling.present>1u||!o->device_budget_bytes||!o->pinned_budget_bytes||
-       !o->metadata_budget_bytes)
-        return fail(e,LIE_INVALID,"Invalid Qwen4Exp sampling profile, lifecycle or resource budget");
-    if(o->sampling.present&&(!isfinite(o->sampling.options.temperature)||
-       !isfinite(o->sampling.options.top_p)||o->sampling.options.top_p<0.0||
-       o->sampling.options.top_p>1.0||!isfinite(o->sampling.min_p)||
-       o->sampling.min_p<0.0))
-        return fail(e,LIE_INVALID,"Qwen4Exp sampling profile contains an invalid temperature or probability");
-    if(o->metadata_budget_bytes<=lie_cuda_completion_storage())
+       r->sampling_completion||r->sampler||!device_budget||!pinned_budget||
+       !metadata_budget)
+        return fail(e,LIE_INVALID,"Invalid Qwen4Exp per-slot sampling profile, lifecycle or resource budget");
+    lie_draft_sampling copied[16];
+    for(uint32_t i=0;i<profile_count;++i) {
+        copied[i]=profiles[i];
+        if(copied[i].present>1u||
+           (copied[i].present&&(!isfinite(copied[i].options.temperature)||
+             !isfinite(copied[i].options.top_p)||copied[i].options.top_p<0.0||
+             copied[i].options.top_p>1.0||!isfinite(copied[i].min_p)||
+             copied[i].min_p<0.0)))
+            return fail(e,LIE_INVALID,"Qwen4Exp per-slot sampling profile contains an invalid temperature or probability");
+    }
+    if(metadata_budget<=lie_cuda_completion_storage())
         return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp sampling metadata budget leaves no storage for sampler state");
     lie_wake_options wake={10,lie_cuda_completion_storage()};
     s=lie_cuda_completion_create(r->stream,&wake,&r->sampling_completion,e);
     if(s!=LIE_OK)return s;
-    lie_draft_sampling profile=o->sampling;
     lie_cuda_sampling_streams_options sampler_options={
         .abi_version=LIE_CUDA_SAMPLING_STREAMS_ABI,
-        .struct_bytes=sizeof(sampler_options),.slots=1,.max_stream_rows=1,
-        .max_rows=1,.vocabulary=r->vocabulary,.sampling=&profile,
-        .device_budget_bytes=o->device_budget_bytes,
-        .pinned_budget_bytes=o->pinned_budget_bytes,
-        .metadata_budget_bytes=o->metadata_budget_bytes-lie_cuda_completion_storage()};
+        .struct_bytes=sizeof(sampler_options),.slots=profile_count,
+        .max_stream_rows=1,.max_rows=profile_count,
+        .vocabulary=r->vocabulary,.sampling=copied,
+        .device_budget_bytes=device_budget,
+        .pinned_budget_bytes=pinned_budget,
+        .metadata_budget_bytes=metadata_budget-lie_cuda_completion_storage()};
     s=lie_cuda_sampling_streams_create(r->memory,r->sampling_completion,
         &sampler_options,&r->sampler,e);
     if(s!=LIE_OK)return s;
-    r->sampling_profile=profile;r->sampling_configured=1;return LIE_OK;
+    r->sampling_profile=copied[0];r->sampling_configured=1;return LIE_OK;
+}
+
+lie_status lie_cuda_qwen4exp_runtime_sampling_configure(
+    lie_cuda_qwen4exp_runtime *r,const lie_cuda_qwen4exp_sampling_options *o,
+    lie_error *e) {
+    lie_status s=owner(r,e);if(s!=LIE_OK)return s;
+    if(!o||(uintptr_t)o%_Alignof(lie_cuda_qwen4exp_sampling_options))
+        return fail(e,LIE_INVALID,"Invalid Qwen4Exp sampling profile options");
+    lie_draft_sampling profiles[16];
+    const uint32_t count=r->state_slots;
+    if(!count||count>16u)
+        return fail(e,LIE_INVALID,"Qwen4Exp runtime has invalid sampling slot capacity");
+    for(uint32_t i=0;i<count;++i)profiles[i]=o->sampling;
+    return runtime_sampling_configure_profiles(r,profiles,count,
+        o->device_budget_bytes,o->pinned_budget_bytes,o->metadata_budget_bytes,e);
+}
+
+lie_status lie_cuda_qwen4exp_runtime_sampling_configure_slots(
+    lie_cuda_qwen4exp_runtime *r,
+    const lie_cuda_qwen4exp_sampling_slots_options *o,lie_error *e) {
+    if(!o||(uintptr_t)o%_Alignof(lie_cuda_qwen4exp_sampling_slots_options)||
+       o->abi_version!=LIE_CUDA_QWEN4EXP_SAMPLING_SLOTS_ABI||
+       o->struct_bytes!=sizeof(*o)||o->reserved)
+        return fail(e,LIE_INVALID,"Invalid Qwen4Exp per-slot sampling options ABI");
+    return runtime_sampling_configure_profiles(r,o->profiles,o->profile_count,
+        o->device_budget_bytes,o->pinned_budget_bytes,o->metadata_budget_bytes,e);
 }
 
 lie_status lie_cuda_qwen4exp_runtime_sampling_begin(
@@ -929,7 +962,8 @@ lie_status lie_cuda_qwen4exp_runtime_sampling_begin(
         return fail(e,LIE_INVALID,"Qwen4Exp sampling requires committed BF16 logits and an idle configured sampler");
     lie_cuda_qwen_state_status state={0};
     s=lie_cuda_qwen_state_snapshot(r->state,&state,e);if(s!=LIE_OK)return s;
-    int32_t starts[2]={0,1};uint32_t slots[1]={0};uint64_t positions[1]={state.position};
+    int32_t starts[2]={0,1};uint32_t slots[1]={r->active_slot};
+    uint64_t positions[1]={state.position};
     lie_cuda_sampling_streams_args args={
         .abi_version=LIE_CUDA_SAMPLING_STREAMS_ABI,
         .struct_bytes=sizeof(args),.streams=1,.source_rows=1,.single=1,

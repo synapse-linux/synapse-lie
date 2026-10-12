@@ -59,8 +59,8 @@ lie_status lie_qwen4exp_ple_table_gather_try_submit(lie_io *q,
 lie_status lie_qwen4exp_ple_table_gather_layout(const lie_qwen4exp_ple_table *t,
     uint32_t count,size_t *output_bytes,size_t *scratch_bytes,lie_error *e) {
     (void)e;
-    if(t!=&table||count!=12||!output_bytes||!scratch_bytes)return LIE_INVALID;
-    *output_bytes=3840;*scratch_bytes=48;return LIE_OK;
+    if(t!=&table||(count!=12u&&count!=20u)||!output_bytes||!scratch_bytes)return LIE_INVALID;
+    *output_bytes=(size_t)count*320u;*scratch_bytes=(size_t)count*4u;return LIE_OK;
 }
 
 int main(void) {
@@ -161,5 +161,44 @@ int main(void) {
         LIE_INVALID);
     assert(gather_calls==3&&untouched.row_count==0xFADEu&&
         ((unsigned char *)ids)[0]==0xA5);
+
+    struct lie_cuda_qwen_state peer={0};
+    const int32_t peer_tokens[]={7,8},peer_history[]={1,2};int stream=0;
+    state.view.stream=&stream;peer.status=(lie_cuda_qwen_state_status){
+        .rows=2u,.generation=42u,.phase=LIE_QWEN_STATE_ACTIVE};
+    peer.view=(lie_cuda_qwen_state_view){.stream=&stream,.tokens=peer_tokens,
+        .history=peer_history,.rows=2u,.history_tokens=2u};
+    lie_cuda_qwen_state *members[]={&state,&peer};
+    lie_cuda_qwen_state_ticket tickets[]={{&state,41u},{&peer,42u}};
+    int32_t joined_ids[5]={0};uint32_t joined_ple_ids[20]={0},ple_ids_scratch[20]={0};
+    unsigned char cohort_output[6400]={0},cohort_scratch[80]={0};
+    lie_row_read_stats cohort_stats={0};
+    lie_cuda_qwen4exp_ple_cohort_stage_ticket cohort_ticket={0};
+    assert(lie_cuda_qwen4exp_ple_cohort_stage_try_submit(&model,members,tickets,
+        2u,&table,&queue,joined_ids,5u,joined_ple_ids,20u,ple_ids_scratch,20u,
+        cohort_output,sizeof(cohort_output),cohort_scratch,sizeof(cohort_scratch),
+        NULL,&cohort_stats,&cohort_ticket,NULL,&error)==LIE_OK);
+    assert(gather_calls==4u&&observed.count==20u&&observed.row_ids==joined_ple_ids&&
+        observed.output==cohort_output&&observed.scratch==cohort_scratch&&
+        !memcmp(joined_ids,(int32_t[]){3,4,5,7,8},sizeof(joined_ids))&&
+        !memcmp(joined_ple_ids,expected,sizeof(expected))&&
+        cohort_ticket.model==&model&&cohort_ticket.count==2u&&
+        cohort_ticket.rows==5u&&cohort_ticket.ple_row_count==20u&&
+        cohort_ticket.states[0].owner==&state&&cohort_ticket.states[1].owner==&peer&&
+        cohort_ticket.joined_ids==joined_ids&&cohort_ticket.ple_row_ids==joined_ple_ids&&
+        cohort_ticket.gather.io.owner==&queue);
+    lie_qwen_ngram_options options;assert(lie_qwen4exp_ngram_options(&model,&options,NULL)==LIE_OK);
+    uint32_t expected_peer[8];int32_t peer_tail[2];
+    assert(lie_qwen_ngram_plan(&options,peer_history,2u,peer_tokens,2u,
+        expected_peer,8u,peer_tail,2u));
+    assert(!memcmp(joined_ple_ids+12u,expected_peer,sizeof(expected_peer)));
+    cohort_ticket.rows=0xdeadbeefu;gather_result=LIE_RESOURCE_LIMIT;
+    gather_would_block=1u;uint32_t cohort_blocked=0;
+    assert(lie_cuda_qwen4exp_ple_cohort_stage_try_submit(&model,members,tickets,
+        2u,&table,&queue,joined_ids,5u,joined_ple_ids,20u,ple_ids_scratch,20u,
+        cohort_output,sizeof(cohort_output),cohort_scratch,sizeof(cohort_scratch),
+        NULL,&cohort_stats,&cohort_ticket,&cohort_blocked,&error)==LIE_RESOURCE_LIMIT);
+    assert(cohort_blocked==1u&&gather_calls==5u&&cohort_ticket.rows==0xdeadbeefu&&
+        observed.count==20u&&observed.row_ids==joined_ple_ids);
     return 0;
 }
