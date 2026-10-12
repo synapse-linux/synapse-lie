@@ -1,0 +1,36 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-hc-apply-prefill-build-pair.v2",
+  "date": "2026-10-12",
+  "run_id": "glm53-hc-apply-prefill-current-r2",
+  "source_commit_before_change": "6b951fb4",
+  "source_file": "src/models/glm53/hc_batch.hip.inc",
+  "source_file_sha256": "5beacf92b099a906989e3b4624d97afb43cdad556f6635756b5bb1b6387230dc",
+  "change": "In the HC_APPLY_FUSED_PREFILL candidate kernel, store the collapsed attention/FFN-mixed values in out during the RMS accumulation pass, then normalize them in place. This removes a second residual read and duplicate collapse arithmetic. The control path is unchanged under the OFF compile definition.",
+  "build_commands": [
+    "cmake --build run/glm53-hc-apply-prefill-current-r1/control --target synapse-lie-bench test_glm53_numeric_gpu -j 4",
+    "cmake --build run/glm53-hc-apply-prefill-current-r1/candidate --target synapse-lie-bench test_glm53_numeric_gpu -j 4"
+  ],
+  "build_exit_code": 0,
+  "control": {
+    "hc_apply_fused_prefill": "OFF",
+    "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill",
+    "synapse-lie-bench_sha256": "94b174271936073682c03146d15c2d7c6f4f64ef2f02b846ce19f261a06f738a",
+    "test_glm53_numeric_gpu_sha256": "7c967464223b8b48e992985e5f54b37187203292088e2e07e9dee2f8103c5523"
+  },
+  "candidate": {
+    "hc_apply_fused_prefill": "ON",
+    "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-apply-prefill",
+    "synapse-lie-bench_sha256": "77f2aef8b58980e04d96c023360671608b8ba844e2a055af0517b5a9c089c2ed",
+    "test_glm53_numeric_gpu_sha256": "ad14b2c25f3bcbae7bbcfe8b4d7a5a52f75cebd69001c990150d9651a7897fee"
+  },
+  "host_tests": {
+    "glm53_batch_layout": "passed",
+    "glm53_batch_graph": "passed",
+    "ctest_exit_code": 0
+  },
+  "gpu_fixture_executed": false,
+  "original_model_run": false,
+  "performance_claim": false,
+  "note": "The prior frozen r1 ABBA plan pins the pre-change candidate binary and is stale. A fresh plan must pin these new artifacts and a current coordination predecessor."
+}

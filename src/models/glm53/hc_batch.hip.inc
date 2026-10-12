@@ -256,6 +256,9 @@ __global__ static void hc_apply_fused_onepass(float *out,float *split,
     const float *r=residual+(size_t)token*16384;
     const float *y=block+(size_t)token*4096;
     float local_sq=0.0f;
+    /* The collapsed attention output fits in `out`. Keep it there while the
+     * per-token RMS is reduced, then normalize in place. This avoids a second
+     * pass over all four residual streams and repeating the apply/mix math. */
     if(tid<256)for(unsigned d=tid;d<4096;d+=256) {
         float collapsed=0.0f;
 #pragma unroll
@@ -267,6 +270,7 @@ __global__ static void hc_apply_fused_onepass(float *out,float *split,
             collapsed+=v*coeff[h];
         }
         local_sq=fmaf(collapsed,collapsed,local_sq);
+        out[(size_t)token*4096+d]=collapsed;
     }
     if(tid<256) {
         const float wave=warp_sum_f32(local_sq);
@@ -280,16 +284,8 @@ __global__ static void hc_apply_fused_onepass(float *out,float *split,
     }
     __syncthreads();
     if(tid<256)for(unsigned d=tid;d<4096;d+=256) {
-        float collapsed=0.0f;
-#pragma unroll
-        for(unsigned h=0;h<4;++h) {
-            float v=y[d]*apply_coeff[4+h];
-#pragma unroll
-            for(unsigned g=0;g<4;++g)
-                v=fmaf(apply_coeff[8+g*4+h],r[(size_t)g*4096+d],v);
-            collapsed+=v*coeff[h];
-        }
-        out[(size_t)token*4096+d]=collapsed*inv_norm*norm[d];
+        float *value=out+(size_t)token*4096+d;
+        *value=(*value)*inv_norm*norm[d];
     }
 }
 #endif

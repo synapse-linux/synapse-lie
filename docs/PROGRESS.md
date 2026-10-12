@@ -11045,6 +11045,26 @@ both mHC switches enabled. Their coverage is buffer geometry and graph calls,
 not GPU arithmetic.
 [Build pair and hashes](../config/glm53-hc-apply-prefill-current-r1-build.json).
 
+### mHC apply fusion: reuse collapsed values during RMS
+
+While Q2 owns the coordinated `.157` window, the local mHC apply candidate was
+updated without changing its dispatch or control path. The fused kernel used
+to recompute each attention-apply→FFN-mix value and reread all four residual
+streams after the RMS reduction. It now stores each collapsed value in the
+output buffer during the first pass, accumulates the same sum of squares, and
+normalizes that buffer in place. This removes duplicate collapse arithmetic
+and the second residual read. The change is restricted to
+`LIE_GLM53_HC_APPLY_FUSED_PREFILL` (prefill chunks of at least 257 rows); decode
+is untouched.
+
+Both Release HIP benchmark/numeric-fixture pairs rebuilt successfully, and
+the focused CPU `glm53_batch_layout` and `glm53_batch_graph` CTests pass. The
+GPU fixture and original model were not run, so this is compile and host-graph
+evidence only, with no measured speedup or quality claim. The preceding r1
+ABBA plan pins the old candidate binary and is stale; any new GPU comparison
+must use a fresh plan and coordination predecessor.
+[Updated binary/source hashes](../config/glm53-hc-apply-prefill-current-r2-build.json).
+
 The canonical 2K C1 ABBA plan was frozen as
 `glm53-hc-apply-prefill-core2k-157-20261012-r1` (SHA256
 `cb0683f631c012176a7f3326496d0bc724b1530c71fdfb0e52f2fd6c51a0f456`). It

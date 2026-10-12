@@ -1405,3 +1405,17 @@ retained as aborted and must not be replayed against a newer registry tail. A
 new plan must pin the next Q2 FINE before another ABBA screen. If mHC apply
 helps PP but harms TG, retain it strictly on prefill; its dispatch currently
 leaves decode outside this option.
+
+### Local kernel follow-up: reuse collapsed values
+
+The current candidate now writes each attention-apply→FFN-mix value into the
+output buffer during the RMS accumulation pass, then normalizes that value
+in-place. The earlier implementation recomputed the same collapse and reread
+all four residual streams after the reduction. This should lower both
+arithmetic and residual traffic without changing the operation order before
+normalization. Release control/candidate HIP builds and the two focused CPU
+batch tests pass; no GPU fixture or model was run. Therefore this remains an
+unmeasured kernel optimization. The old r1 ABBA plan is stale because it pins
+the previous candidate binary; create a fresh plan against the current Q2
+predecessor before measuring it.
+[Current build hashes](../config/glm53-hc-apply-prefill-current-r2-build.json).
