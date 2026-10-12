@@ -1362,24 +1362,35 @@ step: map buffer lifetimes across batch stages and test a safe reuse/arena plan
 to reduce peak bytes and memory eviction. Keep2048 for prefill until such a
 change beats the canonical pair.
 
-### Decode candidate currently awaiting an original-model measurement
+### Decode candidate: argmax wave reduction
 
 The default-off `LIE_GLM53_ARGMAX_WAVE_REDUCE` changes only the last reduction
 of the GPU greedy-token path: the eight live lane winners are combined with
-shuffle offsets 4, 2 and 1, omitting two shuffle rounds over empty lanes. HIP
-gfx1151 syntax validation passes; this is not evidence of runtime speedup. The
-first `.157` ABBA window (`r7`) admitted and passed both GPU-masked build-info
-preflights, but failed before its first model request because the control
-binary was staged under `parent/` while the command invoked `control/`. It
-produced no PP/TG sample. Its artifacts are hash-verified, its owned workload
-is strongly closed, its five original FDs are released, and two external
-post-release scans found no owned process/group or KFD client and unchanged
-model metadata. The exact failure and receipts are retained under
-[`r7 evidence`](../evidence/glm53-greedy-argmax-wave-core2k-157-20261012-r7/local-review.json).
+shuffle offsets 4, 2 and 1, omitting two shuffle rounds over empty lanes. The
+original-GLM C1 ABBA screen at prompt2048/context4096 completed on the same
+binary pair (`r8`). Control averaged PP501.125/TG13.0446 tok/s; candidate
+averaged PP502.818/TG13.0484 tok/s. The TG delta is +0.029%, below a useful
+practical threshold and not qualified as stable. The +0.338% PP delta is not
+attributable to this decode-only switch and is treated as run drift. Keep the
+flag decode-only and experimental; do not count this as a performance gain.
+The exact geometry and receipts are in the
+[`r8 result record`](../config/glm53-greedy-argmax-wave-core2k-157-20261012-r8-results.json).
 
-A local plan validator now rejects this staging/argv mismatch before remote
-stage or lease acquisition; three focused tests cover the historical failing
-plan, a valid pair, and unsafe parent traversal. Correct the control staged
-path to `control/synapse-lie-bench` in the next frozen plan and run the
-candidate only after a fresh window. Until then this decode change remains an
-unmeasured candidate, not an optimization result.
+The earlier `r7` failure was a staged-path mismatch and yielded no performance
+sample. The plan validator now catches that mismatch before remote stage or
+lease acquisition. The repaired r8 run passed both masked preflights, all four
+requests, independent review, artifact hashing and strong closure. A future
+repeat would need a fresh coordinated window and is lower priority than the
+larger connected prefill candidates.
+
+### Next high-value prefill screen
+
+The fused mHC attention-apply→FFN-mix path is already connected behind
+`LIE_GLM53_HC_APPLY_FUSED_PREFILL` and applies only to prefill chunks with at
+least257 tokens. It has compile/layout coverage but no valid original-model
+performance attribution yet; earlier composed runs did not complete. Rebuild
+the control/candidate pair from the current source (the saved old pair is
+stale), change only this switch, then use one fresh, bounded canonical 2K C1
+ABBA screen when the GPU window is available. Keep this as the next priority
+over repeating the sub-threshold argmax screen. If it helps PP but harms TG,
+retain it strictly on the prefill dispatch, as the code path already permits.
