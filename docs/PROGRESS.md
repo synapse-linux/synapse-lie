@@ -1,5 +1,47 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## Accumulated GLM progress and phase selection — 2026-10-13
+
+The original-Q2 canonical 16K benchmark now records **436.074 PP / 13.599
+AR TG tok/s** for the selected PV composition, versus the retained October 11
+reference **428.599 / 12.195**. Both rows use per-request medians: observed
+progress is **+1.74% PP and +11.52% TG** between windows. Mean decode time for
+128 calls is **10.496→9.412 s**. This historical comparison remains separate
+from each candidate's isolated delta; no percentages from different parents
+are added. [Structured progress](../config/glm53-progress-since-oct11-20261013.json).
+
+The PV LDS-double screen's original remote reviewer exit 1 is preserved.
+Replaying that unchanged reviewer with its exact missing build receipt locally
+exits 0; all 46 collected hashes verify, and inference was not repeated.
+Its **430.700→436.074 PP (+1.248%)** pair supports selection in the explicit
+Kyojin candidate profile for prefill only. The tokens>16 launch guard keeps
+the option out of one-token decode, which was already at 13.595 tok/s in
+that pair's control. External post-release verification passed.
+[Recovered PV result](../config/glm53-pv-lds-double-core16k-157-20261012-r2-results.json).
+
+The independent Q8 K4096 triple-group screen completed four ABBA original-model
+requests and its frozen reviewer on `.157`, all exit 0, with 47 hashes verified.
+TG is **13.589→13.552 (−0.272%)**; both candidate samples are below both
+controls, so this additional toggle remains OFF. PP is an unchanged-route
+guard (432.019→430.337), not an attributed prefill result. This local regression
+does not erase the accumulated decode improvement. Collection, strong closure,
+five-FD release and external verification completed; no reservation remains.
+[Q8 samples and result](../config/glm53-q8-triple-core16k-157-20261013-r1-results.json).
+
+The next original-IQ2 `mpw2x` adaptation adds one-fragment-ahead activation
+loads only to full paired BM256/BN64 prefill tiles. Partial expert tiles keep
+the guarded loader, preserving skipped padded stores. The masked local build
+passes; the first device audit has unchanged 35,072 B LDS and zero spills but
+203 vs 155 VGPR. This warrants schedule inspection, not exclusion by a
+numerical oracle. No model performance result exists for this new option;
+the named composition keeps it OFF pending measurement. The 89 kernel cost
+entries below still come from the October 11 binary, not this new build.
+The initial byte comparison against the retained PV binary also finds changes
+in two non-target routed specializations; matching CMake options alone is not
+sufficient to call this an isolated fragment pair. A current-source OFF routed
+control is required before assigning any future timing delta to the fragment
+pipeline. The CPU phase-policy fixture passes; it is not model evidence.
+
 ## Kyojin MPW2x IQ2 prefetch-depth-2 candidate — 2026-10-12
 
 The source audit found LIE already emits `global_load` for routed IQ2 and
@@ -11656,7 +11698,9 @@ requests. Independent local review of the collected JSONL gives 430.700→436.07
 PP tok/s (+1.248%) and 13.5947→13.5990 AR TG tok/s (+0.031%) against its own
 composed-profile control. All four request exits were 0, but the frozen remote
 reviewer could not resolve its unstaged repository-relative build-receipt
-path, so the result is diagnostic rather than qualified. It is a prefill-only
-candidate; no decode gain is claimed. Raw artifacts, release/closure evidence
+path, initially leaving the result diagnostic rather than qualified. The
+October 13 entry above records the unchanged frozen reviewer replay and
+subsequent prefill-only selection; no decode gain is attributed to PV.
+Raw artifacts, release/closure evidence
 and the reproducible local review are retained under
 [`evidence/glm53-pv-lds-double-core16k-157-20261012-r2`](../evidence/glm53-pv-lds-double-core16k-157-20261012-r2/).

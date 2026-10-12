@@ -1,0 +1,25 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "future_grant": false,
+  "peer_declaration_gate_bypassed_by_user": true,
+  "peer_notices": {
+    "root_q2": "MCP send_message_to_thread failed transport twice; no delivery or read ACK claimed. Incoming Q2 reports own CPU-only work and no .157 job/FD/lease/reservation."
+  },
+  "plan_sha256": "9aa076e8327e149ed8a1a667038a3d9c85268b5459c0627442b48af60b134d8a",
+  "predecessor": {
+    "no_active_job_or_lease": true,
+    "release_sha256": "77d2f36b37e30ec680030184d378b6502a8e4ab771858dc1038544cffadf2671",
+    "run_id": "glm53-pv-lds-double-core16k-157-20261012-r2",
+    "strong_closure_sha256": "17a1d1371e2e12ae3afabab29c79d239fab462d1736e3d95ddb639455fce69ce"
+  },
+  "run_id": "glm53-q8-triple-core16k-157-20261013-r1",
+  "runtime_lease_barrier": true,
+  "schema": "synapse-lie.glm53-window-coordination.v1",
+  "user_authorization": {
+    "basis": "Standing explicit user authorization to continue the Kyojin-to-original-Q2 roadmap and benchmark on .157 whenever free, with previous explicit instruction to bypass repeated peer-permission requests. This single frozen decode comparison is protected by fresh five-original-FD, KFD, registry, predecessor retirement and model-metadata barriers. Peer MCP notices failed transport; no peer read ACK is claimed. Predecessor is strongly closed and externally verified; no future grant.",
+    "explicit": true,
+    "plan_sha256": "9aa076e8327e149ed8a1a667038a3d9c85268b5459c0627442b48af60b134d8a",
+    "run_id": "glm53-q8-triple-core16k-157-20261013-r1",
+    "scope": "One original-GLM Q2 decode-only K4096 triple-group lookahead screen: four saved-binary core C1 AR requests, physical16384/context16512/chunk2048/TG128/cache0, control/candidate/candidate/control. Sole binary option delta Q8_DECODE_TRIPLE_GROUPS OFF->ON; PV_LDS_DOUBLE remains OFF in both saved arms, IQ2_SCALE_REUSE ON. Two GPU-masked preflights. Collection/hash/CPU review/strong closure under five original FDs, release and external retirement. No build, install, conversion, model hash, tuning, service, container, Terminal Bench, cleanup or future grant."
+  }
+}

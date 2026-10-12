@@ -11,6 +11,8 @@
 # Apply with cmake -C cmake/glm53/KyojinCandidate.cmake -S cmake/glm53 -B <build>.
 # Original-IQ2 F16 scale reuse is selected for batched prefill after a matched
 # 16K ABBA measured +0.710% PP; the routed loader is not used by AR decode.
+# Sparse PV double buffering is prefill-only (tokens > 16): the original-Q2
+# 16K ABBA screen measured +1.248% PP, with AR decode effectively unchanged.
 # FORCE is deliberate: an existing experiment cache must not silently retain
 # scalar decode or disable contributors selected by this named composition.
 # Subsequent command-line -D options can still select an isolated experiment.
@@ -27,18 +29,18 @@ foreach(option IN ITEMS
     Q2_DOWN_PACKED_PIPELINE ROUTED_SKIP_PADDED_ACT
     INDEX_WMMA INDEX_WMMA_BOUND INDEX_REFINE_DPP
     INDEX_WMMA_M64N128 INDEX_WMMA_DIRECT_TOPK INDEX_SCORE_TILE512
-    PV_PACKED_PROBS PV_HEAD64 DECODE_INDEX_WAVE DSA_VERIFY_SPLIT
+    PV_PACKED_PROBS PV_HEAD64 PV_LDS_DOUBLE DECODE_INDEX_WAVE DSA_VERIFY_SPLIT
     DSA_DECODE_SPLIT DSA_DECODE_PAIR_HEADS)
   set(LIE_GLM53_${option} ON CACHE BOOL "Explicit Kyojin candidate composition" FORCE)
 endforeach()
 set(LIE_GLM53_HC_DECODE_WIDE_WARP OFF CACHE BOOL
   "Superseded by fused decode mHC projection in this composition" FORCE)
 foreach(option IN ITEMS
-    BF16_GROUP8 Q8_WIDE_F16 Q8_WIDE_I8_BK4
-    IQ2_PAIR80 IQ2_PREFETCH_DEPTH2 Q2_DOWN_BM256 Q2_HALF_OUTPUT
+    BF16_GROUP8 Q8_WIDE_F16 Q8_WIDE_I8_BK4 Q8_DECODE_TRIPLE_GROUPS
+    IQ2_PAIR80 IQ2_PREFETCH_DEPTH2 IQ2_ACT_FRAGMENT_PIPELINE Q2_DOWN_BM256 Q2_HALF_OUTPUT
     ROUTED_FAST_SWIGLU
     INDEX_CANDIDATE_DIAG INDEX_KEYMAX_PARALLEL INDEX_ROW4
-    PV_SUM_IN_PV PV_LDS_DOUBLE Q8_PLACEMENT_FIXTURE
+    PV_SUM_IN_PV Q8_PLACEMENT_FIXTURE
     KYOJIN_KDA_DECODE_GROUP)
   set(LIE_GLM53_${option} OFF CACHE BOOL "Excluded from this measured composition" FORCE)
 endforeach()

@@ -1,0 +1,48 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "baseline": {
+    "binary_sha256": "4d3f894350d19593bd2186a89f7e15ba2d7249e4973f1200b276182f3774e45c",
+    "decode_tps": 12.19461714924336,
+    "mean_decode_seconds_128_calls": 10.4960545445,
+    "prefill_tps": 428.5993800809245,
+    "source": "config/glm53-oct11-profile-core16k-157-20261012-r4-results.json",
+    "source_sha256": "31b1e0efd8645c0ee548e9050013a17f1801b30d5c10fe41d28e2433c6eeae0e"
+  },
+  "comparison": "Observed between saved windows; isolated attribution remains in each paired experiment. No historical percentages are summed.",
+  "geometry": {
+    "cache": "off",
+    "chunk": 2048,
+    "context_capacity": 16512,
+    "mode": "AR",
+    "mtp_draft_tokens": 0,
+    "output_limit": 128,
+    "physical_prompt_tokens": 16384,
+    "repetitions": 1,
+    "users": 1,
+    "warmups": 0
+  },
+  "last_isolated_pv_delta_percent": {
+    "decode_percent": 0.031371092739873596,
+    "prefill_percent": 1.2476345357476548
+  },
+  "last_isolated_q8_delta_percent": {
+    "decode_percent": -0.27242676652623476,
+    "prefill_percent": -0.38913171948652403
+  },
+  "observed_delta_percent": {
+    "decode": 11.516173681371523,
+    "prefill": 1.7439460724763212
+  },
+  "physical_ids_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5",
+  "q8_triple_promoted": false,
+  "quality_gate_used": false,
+  "reference_statistic": "per_request_median_tps in both rows, preserving October 11 reference",
+  "schema": "synapse-lie.glm53-historical-progress.v1",
+  "selected_composition": {
+    "binary_sha256": "45ca4fc0c3753f636d33414f856638857b9cd7444d98879275ea031a1cf159d9",
+    "decode_tps": 13.598970439928543,
+    "mean_decode_seconds_128_calls": 9.4124773545,
+    "prefill_tps": 436.07392213650365,
+    "source": "config/glm53-pv-lds-double-core16k-157-20261012-r2-results.json"
+  }
+}

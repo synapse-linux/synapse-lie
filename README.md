@@ -1,6 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 
-The [detailed Kyojin convergence roadmap](docs/GLM53-KYOJIN-CONVERGENCE-ROADMAP.md) lays out the PP, plain-AR decode and separate MTP targets, with Q2-specific ports and phase-only promotion rules. The [complete kernel-cost roadmap](docs/GLM53-KYOJIN-PORT-ROADMAP.md#complete-current-cost-roadmap--2026-10-12) maps all 89 current-profile prefill/decode kernel entries and cross-references historical traces, whole-model comparisons, phase-specific screens and published Kyojin rates. The [full kernel map](docs/figures/glm53-all-kernel-roadmap-20261012.csv) retains both traces and call counts. The [IQ2 depth-two prefetch screen](docs/GLM53-IQ2-PREFETCH-DEPTH2.md) did not improve matched 16K prefill and is not promoted. The PV LDS-double diagnostic screen improved PP by 1.25% with effectively flat TG; it is eligible for prefill only and awaits qualification after a reviewer-path issue.
+The [detailed Kyojin convergence roadmap](docs/GLM53-KYOJIN-CONVERGENCE-ROADMAP.md) lays out the PP, plain-AR decode and separate MTP targets, with Q2-specific ports and phase-only promotion rules. The [complete kernel-cost roadmap](docs/GLM53-KYOJIN-PORT-ROADMAP.md#complete-current-cost-roadmap--2026-10-12) maps all 89 saved-profile prefill/decode kernel entries and cross-references historical traces, whole-model comparisons, phase-specific screens and published Kyojin rates. The [full kernel map](docs/figures/glm53-all-kernel-roadmap-20261012.csv) retains both traces and call counts. The [IQ2 depth-two prefetch screen](docs/GLM53-IQ2-PREFETCH-DEPTH2.md) did not improve matched 16K prefill and is not promoted.
+
+The selected GLM composition now measures **436.074 PP / 13.599 AR TG tok/s**
+on the original Q2 16K benchmark. The retained October 11 reference was
+**428.599 / 12.195**: observed progress of **+1.74% PP / +11.52% TG** between
+windows, using per-request medians in both rows. The isolated latest PV change
+contributes **+1.25% PP** against its own control and is selected for prefill
+only; its unchanged decode route already measured 13.595 tok/s. Its original
+remote review failed on a missing staged receipt; replaying the unchanged
+reviewer locally with that pinned receipt passed, with all 46 collected hashes
+verified and no repeated inference. The failure remains recorded.
+[PV results](config/glm53-pv-lds-double-core16k-157-20261012-r2-results.json).
+
+An additional Q8 K4096 triple-group experiment measured **13.589→13.552 AR TG
+tok/s (−0.27%)** against its own saved control and remains OFF. This marginal
+loss does not undo the earlier decode gain from about 12.2 to 13.6 tok/s.
+[Complete Q8 comparison](config/glm53-q8-triple-core16k-157-20261013-r1-results.json).
 
 The original-Q8 [short-row MTP kernel](docs/GLM53-Q8-SHORT-ROWS.md) measured
 **6.415 versus 6.215 decode tok/s (+3.22%)** on the antirez GLM Q2 model at

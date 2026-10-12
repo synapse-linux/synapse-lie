@@ -3,6 +3,9 @@
 // See config/glm53-qwen-routed-port.json and THIRD_PARTY_GLM.md.
 // Only IQ2 paired and scaled Q2 specializations are instantiated.
 // Adaptations: bounded-list sentinel guard and original GLM clamp/SwiGLU.
+#ifndef LIE_GLM53_IQ2_ACT_FRAGMENT_PIPELINE
+#define LIE_GLM53_IQ2_ACT_FRAGMENT_PIPELINE 0
+#endif
 constexpr std::size_t kRoutedTileTokens = 16;
 
 struct Q4KBlock {
@@ -151,6 +154,9 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
       LIE_GLM53_IQ2_PREFETCH_DEPTH2 && kIQ2 && kPair && BM == 256 &&
       (BN == 64 || BN == 80);
   constexpr int kIQ2PrefetchSlots = kIQ2PrefetchDepth2 ? 2 : 1;
+  constexpr bool kIQ2ActFragmentPipeline =
+      LIE_GLM53_IQ2_ACT_FRAGMENT_PIPELINE && kIQ2 && kPair &&
+      BM == 256 && BN == 64;
   // Kyojin's grouped MoE pipeline keeps each wave's weights private and
   // ping-pongs only the shared activation tile. The Q2 down extension also
   // keeps its original two-bit codes packed until the consuming wave reads
@@ -836,6 +842,39 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
         }
         __builtin_memcpy(&a_lo[u], &h[0], 32);
         __builtin_memcpy(&a_hi[u], &h[8], 32);
+      }
+      if constexpr (kIQ2ActFragmentPipeline) {
+        // Kyojin mpw2x OPT16/32/128: one LDS activation fragment ahead,
+        // with a branch-free chain for a full row group. Adapt its schedule
+        // to LIE's original-IQ2 weights: each accumulator still consumes
+        // low then high K halves in the same order. Short expert tiles keep
+        // the existing guarded path; omitted padded LDS stores stay unread.
+        if (live_tok_tiles == kTokTiles) {
+          const auto load_fragment = [&](int q) {
+            const uint4* frag = s_act + bank * (kActPlaneBytes / 16) +
+                (kb * 4 + 2 * (q & 1)) * kActStride +
+                (q / 2) * 16 + sub_lane;
+            const uint4 parts[2] = {frag[0], frag[kActStride]};
+            v16h value;
+            __builtin_memcpy(&value, parts, sizeof(value));
+            return value;
+          };
+          v16h current = load_fragment(0);
+#pragma unroll
+          for (int q = 0; q < 2 * kTokTiles; ++q) {
+            v16h next = {};
+            if (q + 1 < 2 * kTokTiles) next = load_fragment(q + 1);
+#pragma unroll
+            for (int u = 0; u < kWaveRowTiles; ++u)
+              acc[u][q / 2] = Wmma((q & 1) ? a_hi[u] : a_lo[u],
+                                    current, acc[u][q / 2]);
+            current = next;
+            // Cap the software pipeline at two fragments rather than
+            // hoisting every token tile and spilling the accumulators.
+            __builtin_amdgcn_sched_barrier(0);
+          }
+          continue;
+        }
       }
 #pragma unroll
       for (int j = 0; j < kTokTiles; ++j) {

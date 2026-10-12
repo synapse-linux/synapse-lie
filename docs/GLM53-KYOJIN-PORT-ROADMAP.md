@@ -14,6 +14,16 @@ full kernel name, both trace costs, call count and assigned intervention.
 For the end-to-end sequence to Kyojin's PP and decode rates, see the separate
 [convergence roadmap](GLM53-KYOJIN-CONVERGENCE-ROADMAP.md).
 
+**Performance update, October 13:** selected composition 436.074 PP / 13.599
+AR TG tok/s; historical October 11 reference 428.599 / 12.195, using medians
+for both. The observed +11.52% TG progress is retained. PV double buffering
+adds +1.248% PP on its own pair and is now selected for prefill only after
+recovery of the unchanged frozen reviewer. The newer Q8 K4096 triple-group
+screen adds −0.272% TG and stays OFF. These isolated deltas do not replace the
+historical comparison. [Progress ledger](../config/glm53-progress-since-oct11-20261013.json).
+The kernel costs below remain the saved October 11 attribution, not a freshly
+instrumented breakdown of the 436 tok/s composition.
+
 The reference is the saved October 11 profile, measured uninstrumented at
 428.60 PP / 12.195 TG tok/s on 16K. The costs below are **GPU seconds per
 16K/TG128 request**, averaged across the two instrumented traces; they are
@@ -51,7 +61,7 @@ are documented in [the full result](GLM53-IQ2-PREFETCH-DEPTH2.md).
 
 | Area | PP seconds | TG seconds | Priority | Remaining work |
 | --- | ---: | ---: | --- | --- |
-| Routed IQ2 gate/up | 6.948811 | 1.361882 | P1 | Prefill: add a PF2 raw-weight register ring, then pipeline LDS activation fragments as a separate change. Reuse original IQ2 scales. Decode: adapt weight-load and activation reuse to the reached original-IQ2 vector shape, retaining its own arithmetic. |
+| Routed IQ2 gate/up | 6.948811 | 1.361882 | P1 | Prefill: the PF2 raw-weight ring was screened and stays OFF; activation-fragment lookahead now compiles as a separate candidate. Keep measured original-IQ2 scale reuse. Decode: adapt weight-load and activation reuse to the reached original-IQ2 vector shape, retaining its own arithmetic. |
 | Routed Q2 down | 4.143148 | 0.547854 | P1 | Prefill: adapt a measured prefetch schedule to original Q2_K, then compare per-shape row tiles. Decode: reduce repeated scale/activation reads in Q2DownRows. Treat half output as a separate representation experiment, not a prerequisite. |
 | Dense Q8 I8 WMMA | 4.441772 | 0.000000 | P1 | Attribute the reached matrix shapes, reuse packed tiles and block scales across more useful output rows, and compare shape-specific stages. Adapt Kyojin scheduling and shape selection to Q8_0; do not repeat an unchanged generic BK4 toggle. |
 | Dense Q8 F16 WMMA | 0.921071 | 0.000000 | P2 | Reuse dequantized weight fragments across token tiles and choose F16 versus I8 only per reached shape. Include packing and any extra materialization in the comparison. |

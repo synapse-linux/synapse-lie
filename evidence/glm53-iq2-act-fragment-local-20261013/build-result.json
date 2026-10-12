@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "nice",
+    "-n",
+    "10",
+    "cmake",
+    "--build",
+    "run/glm53-iq2-act-fragment-local-20261013",
+    "--target",
+    "synapse-lie-bench",
+    "-j",
+    "2"
+  ],
+  "gpu_masked": true,
+  "exit_code": 0,
+  "start_unix": 1791843234.4558394,
+  "finish_unix": 1791843255.002563
+}

@@ -1,0 +1,70 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "build_exit_code": 0,
+  "candidate_binary": "run/glm53-iq2-act-fragment-local-20261013/synapse-lie-bench",
+  "candidate_sha256": "69f50a886cbea7a5fded7f1a5a6e1f1764d43ed6535ae8bf0035c2c64702d845",
+  "candidate_target_kernel": {
+    "bytes": 21180,
+    "demangled": "void glm53_qwen_routed::RoutedF16GEMMKernel<(glm53_qwen_routed::WeightType)16, 256, 64, 2, true, false, false, false>(void const*, std::conditional<(glm53_qwen_routed::WeightType)16 == (glm53_qwen_routed::WeightType)10 && !false, float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+    "resources": {
+      "group_segment_fixed_size": 35072,
+      "private_segment_fixed_size": 0,
+      "sgpr_count": 34,
+      "sgpr_spill_count": 0,
+      "vgpr_count": 203,
+      "vgpr_spill_count": 0
+    },
+    "sha256": "08c9d77b1ccc88ae6d5bc12fcb1a7503c649ea11c062507488db579cb8a8c2d2",
+    "static_opcodes": {
+      "s_barrier": 10,
+      "s_waitcnt": 122,
+      "s_waitcnt_vscnt": 4,
+      "v_wmma_f32_16x16x16_f16": 56
+    },
+    "symbol": "_ZN17glm53_qwen_routed19RoutedF16GEMMKernelILNS_10WeightTypeE16ELi256ELi64ELi2ELb1ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS1_10EntT5_Ef6__halfE4typeEPKiSB_SB_SB_PKfPfPS5_mmS3_"
+  },
+  "codegen_reference": "run/glm53-roadmap-kyojin-pv-double-20261012/synapse-lie-bench",
+  "codegen_reference_sha256": "45ca4fc0c3753f636d33414f856638857b9cd7444d98879275ea031a1cf159d9",
+  "configure_exit_code": 0,
+  "control_target_kernel": {
+    "bytes": 20028,
+    "demangled": "void glm53_qwen_routed::RoutedF16GEMMKernel<(glm53_qwen_routed::WeightType)16, 256, 64, 2, true, false, false, false>(void const*, std::conditional<(glm53_qwen_routed::WeightType)16 == (glm53_qwen_routed::WeightType)10 && !false, float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+    "resources": {
+      "group_segment_fixed_size": 35072,
+      "private_segment_fixed_size": 0,
+      "sgpr_count": 34,
+      "sgpr_spill_count": 0,
+      "vgpr_count": 155,
+      "vgpr_spill_count": 0
+    },
+    "sha256": "3611ba170108219c4a83bfd32a2e0d5c2d9428e07531d29f019931130e7d7c1d",
+    "static_opcodes": {
+      "s_barrier": 10,
+      "s_waitcnt": 108,
+      "s_waitcnt_vscnt": 4,
+      "v_wmma_f32_16x16x16_f16": 32
+    },
+    "symbol": "_ZN17glm53_qwen_routed19RoutedF16GEMMKernelILNS_10WeightTypeE16ELi256ELi64ELi2ELb1ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS1_10EntT5_Ef6__halfE4typeEPKiSB_SB_SB_PKfPfPS5_mmS3_"
+  },
+  "cpu_phase_policy_ctest_exit_code": 0,
+  "device_audit": "evidence/glm53-iq2-act-fragment-local-20261013/device-audit.json",
+  "gpu_run": false,
+  "gpu_visibility_masked": true,
+  "model_opened": false,
+  "pair_isolated": false,
+  "profile_default": "OFF pending original-model screen",
+  "remaining": "Build a current-source fragment-OFF routed control; source revisions also change two non-target kernels versus the old PV binary. Diagnose full-tile branch/register lifetime before the model screen, without rejecting from an oracle or resource count alone.",
+  "schema": "synapse-lie.glm53-iq2-fragment-local.v1",
+  "source_files": {
+    "cmake/glm53/CMakeLists.txt": "26626090e40d392264c8bcd08bfe1300b2b88cc3e50c61d1e1ec0bbdf2d0147e",
+    "cmake/glm53/ExistingBench.cmake": "39da7e91500e145e1f7a0ba218b111a767686be81f2647e08730b6475df2c8d9",
+    "cmake/glm53/KyojinCandidate.cmake": "f0a5771f7758d0cc0826cbeb6d9ce6d5a372f256f40448dc078551629086fd0f",
+    "src/models/glm53/qwen_routed_body.hip.inc": "8a11f2e79c632b42280d7cf3e3b2bbc51c92e18d654be7000706f403df7533ca"
+  },
+  "source_head": "14dcb7c5141affc7ac993c9dbe827df20b70b64f",
+  "unexpected_non_target_symbol_differences": [
+    "_ZN17glm53_qwen_routed19RoutedF16GEMMKernelILNS_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS1_10EntT5_Ef6__halfE4typeEPKiSB_SB_SB_PKfPfPS5_mmS3_",
+    "_ZN17glm53_qwen_routed19RoutedF16GEMMKernelILNS_10WeightTypeE16ELi128ELi64ELi2ELb1ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS1_10EntT5_Ef6__halfE4typeEPKiSB_SB_SB_PKfPfPS5_mmS3_"
+  ],
+  "working_tree_patch_sha256": "dc6c911fa11cbb6cebb9591be826b2412a79ab9815ebd3fae1a1103941f55742"
+}

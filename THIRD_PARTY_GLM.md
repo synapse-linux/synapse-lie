@@ -9,6 +9,14 @@ verified. No EXL3 dequantizer or upstream numerical body is copied; the
 existing attributed LIE/Qwen original-format reader, WMMA products and
 copyright notices remain. [Implementation and source receipt](docs/GLM53-IQ2-WAVE-PIPELINE.md).
 
+The opt-in `IQ2_ACT_FRAGMENT_PIPELINE` extends that first-party adaptation
+using the one-fragment lookahead and scheduling-barrier ideas in the same
+pinned file's `mpw2x` OPT16/32/128 paths. It retains the original IQ2 decoder,
+per-accumulator low/high K order and partial-tile bounds. No EXL3 unpacker,
+upstream numerical body, new format or dependency is copied. Local compilation
+and register diagnostics are recorded separately from pending model timing in
+the [convergence roadmap](docs/GLM53-KYOJIN-CONVERGENCE-ROADMAP.md).
+
 The opt-in Q2 down packed pipeline extends that first-party scheduling
 adaptation to the existing original Q2_K reader. It keeps raw two-bit planes
 in LDS, reuses global scales and double-buffers activations; it copies no
