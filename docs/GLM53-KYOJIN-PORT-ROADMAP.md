@@ -55,6 +55,32 @@ not measured speedup forecasts.
 | State stores, pooling, IDs and embeddings | 0.009271 | 0.006776 | P3 | Fuse adjacent tiny passes or precompute immutable IDs where lifetime permits. Preserve recurrent/cache update order; no independent expensive performance campaign for tiny arithmetic. |
 | **All GPU kernels** | **38.146024** | **9.898802** | | All 89 entries assigned once. |
 
+### Decode Q8 shape priority from the same trace
+
+The Q8 decode family is already using LIE's original-Q8_0/Q8_1 kernel and
+Kyojin's transferable load/compute overlap; EXL3's int8 quantizer and Hadamard
+arithmetic are not part of this path. The measured specialization costs make
+the next decode experiment specific rather than another generic pipeline
+toggle:
+
+| Q8 decode specialization | Calls | Time/request | Share of four specialized kernels |
+| --- | ---: | ---: | ---: |
+| `q8_decode_pipeline<4096>` | 16,000 | 1.736771 s | 54.8% |
+| `q8_decode_pipeline<8192>` | 4,352 | 0.733744 s | 23.2% |
+| `q8_decode_pipeline<16384>` | 1,408 | 0.473245 s | 14.9% |
+| `q8_decode_pipeline<2048>` | 5,376 | 0.226045 s | 7.1% |
+| `mul_mat_vec_q_moe<Q8_0,1,false>` residual | 29,184 | 0.604534 s | separate fallback |
+
+The four specialized kernels total 3.169806 s; with the Q8 MMVQ residual the
+family costs 3.774340 s, or 38.1% of the 9.898802 s decode-kernel total. The
+4096 specialization alone is 17.5% of that total, so it is the first useful
+target for a decode-only follow-up. Its source already issues two independent
+eight-block groups before consuming either. Compare an additional K-group
+lookahead only after checking its emitted waits, VGPRs, occupancy and spills;
+retain the current Q8 path if the added registers do not buy a TG improvement.
+Report PP separately as a phase guard. This is a prioritization from the saved
+trace, not a predicted gain or a GPU result.
+
 ### Roadmap crosswalk for all analyzed timing evidence
 
 The table above is the complete per-kernel cost map for the 428.6-tok/s
