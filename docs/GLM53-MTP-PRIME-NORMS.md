@@ -41,3 +41,15 @@ The baseline branch retains its original buffer use. The failed window is
 resource-closed and supplies no PP/TG result. The corrected Release candidate
 has been rebuilt locally; a new coordinated GPU comparison is required.
 [Corrected build receipt](../config/glm53-mtp-prime-norms-r2-build-20261012.json).
+
+The corrected 16K original-Q2 MTP C1 comparison completed four requests in
+candidate/control/control/candidate order, with identical physical prompt
+IDs, chunk2048, TG128, draft3 and cache OFF. Independent review passed. The
+candidate averaged 5.819 decode t/s versus 6.103 control (−4.652%) and
+415.701 prefill t/s versus 417.719 control (−0.483%). It accepted 54 of 221
+drafts and needed 74 decode calls per request; control accepted 57 of 209
+and needed 71 calls. All four requests emitted 128 tokens. Output IDs were
+stable within each arm but differed between arms from the first token; this
+is a diagnostic, not a quality veto. The rate regression keeps the option
+OFF. The window's collection, strong closure, release and two external scans
+passed. [Complete results](../config/glm53-mtp-prime-norms-core16k-157-20261012-r2-results.json).

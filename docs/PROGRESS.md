@@ -10735,3 +10735,13 @@ input violates the GPU API. The candidate now writes the normalized embedding
 to `GB_NORM`, an independent existing workspace. Debug and ASan/UBSan focused
 CTest groups pass 3/3 each; a corrected Release candidate is built on `.155`
 but awaits a fresh original-model comparison.
+
+The corrected batched MTP prime normalization completed an original-Q2 16K
+C1 BAAB comparison on `.157`. Independent review passed four requests.
+Prefill averaged 415.701 versus 417.719 t/s (−0.483%) and decode 5.819
+versus 6.103 t/s (−4.652%). Candidate accepted fewer drafts and took more
+decode calls. All arms emitted 128 tokens; output IDs differ between the
+candidate and control from the first token, retained as a diagnostic without
+a quality veto. Strong closure, five-FD release and two external scans passed.
+The option stays OFF on measured performance.
+[Full samples and receipts](../config/glm53-mtp-prime-norms-core16k-157-20261012-r2-results.json).

@@ -1,0 +1,109 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-mtp-prime-norms-result.v1",
+  "run_id": "glm53-mtp-prime-norms-core16k-157-20261012-r2",
+  "plan_sha256": "3534cfd7ca17c553872b2602e9fdf95f3974726587e0db86bf32f1747333e2b8",
+  "workload_exit_code": 0,
+  "independent_review_exit_code": 0,
+  "independent_review_sha256": "73e3560924318b087a23b21171de0a7361a89c355c7573273f8638d393b72ae0",
+  "quality_gate_used": false,
+  "geometry": {
+    "prompt_tokens": 16384,
+    "context_capacity": 16512,
+    "prefill_chunk": 2048,
+    "users": 1,
+    "max_output_tokens": 128,
+    "mtp_draft_tokens": 3,
+    "cache": "off"
+  },
+  "samples": {
+    "candidate-a": {
+      "bench_sha256": "af25b744d8dad7fa9f33a836f734120c1357970b0b736a84f130d35d55d87c19",
+      "decode_calls": 74,
+      "decode_ns": 22062876769,
+      "decode_tps": 5.801600640758218,
+      "finish": "length",
+      "first_token_ns": 42106877409,
+      "mtp_accepted_tokens": 54,
+      "mtp_drafted_tokens": 221,
+      "output_tokens": 128,
+      "prefill_ns": 39359341220,
+      "prefill_tps": 416.2671297881037,
+      "total_ns": 64233268914
+    },
+    "candidate-b": {
+      "bench_sha256": "b57f3dd23d2ba1939d09fabd5bd454fd67256fc26c7be799af0ddcd0818f90c6",
+      "decode_calls": 74,
+      "decode_ns": 21930369767,
+      "decode_tps": 5.836654892732799,
+      "finish": "length",
+      "first_token_ns": 41025852076,
+      "mtp_accepted_tokens": 54,
+      "mtp_drafted_tokens": 221,
+      "output_tokens": 128,
+      "prefill_ns": 39466600648,
+      "prefill_tps": 415.13582956200895,
+      "total_ns": 63015961837
+    },
+    "control-a": {
+      "bench_sha256": "003fa3de20608c2de679707c1bd9028b53326fe22b3e7aeffe47cf87b80f1f78",
+      "decode_calls": 71,
+      "decode_ns": 20972477668,
+      "decode_tps": 6.1032369196560685,
+      "finish": "length",
+      "first_token_ns": 41489970439,
+      "mtp_accepted_tokens": 57,
+      "mtp_drafted_tokens": 209,
+      "output_tokens": 128,
+      "prefill_ns": 39147830244,
+      "prefill_tps": 418.51617057400256,
+      "total_ns": 62529366494
+    },
+    "control-b": {
+      "bench_sha256": "7c1835681c31088ff1145c9d7b505642fee7e009533e59ea051d286c6f2ee3a2",
+      "decode_calls": 71,
+      "decode_ns": 20974027336,
+      "decode_tps": 6.1027859814171075,
+      "finish": "length",
+      "first_token_ns": 41184992943,
+      "mtp_accepted_tokens": 57,
+      "mtp_drafted_tokens": 209,
+      "output_tokens": 128,
+      "prefill_ns": 39297262026,
+      "prefill_tps": 416.92472084085546,
+      "total_ns": 62218278545
+    }
+  },
+  "aggregate": {
+    "candidate": {
+      "decode_calls": 148,
+      "decode_tps": 5.819074975303614,
+      "mtp_accepted_tokens": 108,
+      "mtp_drafted_tokens": 442,
+      "prefill_tps": 415.70070998799474
+    },
+    "control": {
+      "decode_calls": 142,
+      "decode_tps": 6.103011442206877,
+      "mtp_accepted_tokens": 114,
+      "mtp_drafted_tokens": 418,
+      "prefill_tps": 417.7189299136253
+    }
+  },
+  "candidate_delta_percent": {
+    "decode_tps": -4.652399386631167,
+    "prefill_tps": -0.48315261318128133
+  },
+  "decode_comparison_valid": true,
+  "first_output_id_mismatch_index": 0,
+  "within_arm_output_ids_repeat_exactly": true,
+  "collection_sha256": "e8363c4476e002c751606f673ae9542af262d3b98a8eb9359e1ceefa0ec236a3",
+  "strong_closure_sha256": "b096ded0d79ec28256c22f8225a4751f13b35f3c0bfe67f671af665a843ebaf5",
+  "release_sha256": "d235677e2d4208ec9a89b9317a26489faea7eecc161de4c9893cf2ebaebd1dd9",
+  "external_checker_exit_code": 0,
+  "external_checker_scans": 2,
+  "external_kfd_empty": true,
+  "external_model_unchanged": true,
+  "external_original_leases_free": true,
+  "decision": "Keep LIE_GLM53_MTP_PRIME_NORMS OFF: corrected candidate reduced decode by 4.6524% and prefill by 0.4832% in the matched original-model 16K C1 comparison. Output divergence is diagnostic, not a quality veto."
+}

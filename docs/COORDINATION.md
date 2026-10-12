@@ -1,5 +1,33 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The corrected GLM MTP prime-norms 16K window
+`glm53-mtp-prime-norms-core16k-157-20261012-r2` is strongly closed. Frozen
+plan SHA256 is `3534cfd7ca17c553872b2602e9fdf95f3974726587e0db86bf32f1747333e2b8`.
+Four original-model requests and independent review exited 0. Collection
+SHA256 is `e8363c4476e002c751606f673ae9542af262d3b98a8eb9359e1ceefa0ec236a3`;
+strong closure SHA256 is `b096ded0d79ec28256c22f8225a4751f13b35f3c0bfe67f671af665a843ebaf5`;
+five-FD release SHA256 is `d235677e2d4208ec9a89b9317a26489faea7eecc161de4c9893cf2ebaebd1dd9`.
+An external checker exited 0 after verifying artifact hashes, two scans of
+eight owned process/group identities, empty KFD, free ports8000/19880,
+unchanged GLM model metadata and all five original leases free. Qwen3.6 and
+Point received the final notice; Q2/root's full FINE is retained in the
+shared coordination file because its Codex queue is full. No GLM `.157`
+job, FD, lease, waiter, reservation or future grant remains.
+[Result](../config/glm53-mtp-prime-norms-core16k-157-20261012-r2-results.json).
+
+The first prime-norms attempt `glm53-mtp-prime-norms-core16k-157-20261012-r1`
+is resource-closed but failed before any rate sample. Candidate-a exited 1
+with `Invalid GLM batched concatenation buffers`; the three later model
+requests and rate review did not run. Frozen plan SHA256 is
+`c3c80b5a99dc7f3944e9c1e475f0a831fb05e3a5f18bc7a09b374cddcc7843c9`.
+Collection/strong/release SHA256 are
+`f378a3200cadfef581ec010a0c8fdcf9c84f1ef4122ea6252a7e27dbf7e0f7c1` /
+`5e5d569ad5c3ff7d333c0f2bb2cbdcbcb4487d2265dfb02b02ad1c2816400f2a` /
+`edea1a7c2cf3c22819ede139d0edaa5a949f45d23946cd4f3d3de0865bc332d1`.
+The external checker exited 0 with the same closure properties as r2. The
+exact failed exit and source cause are retained in the
+[r1 result](../config/glm53-mtp-prime-norms-core16k-157-20261012-r1-results.json).
+
 The GLM MTP first-tail 16K window
 `glm53-mtp-first-tail-core16k-157-20261012-r1` is strongly closed. Frozen
 plan SHA256 is `defd80343a7a4cb291fe2e91343f1625d8b7261cc0a05045af971154818c687b`.
