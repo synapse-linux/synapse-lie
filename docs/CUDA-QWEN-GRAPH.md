@@ -1,12 +1,23 @@
 # C17 staged Qwen text graph
 
+October12 the subsequent Q8 algorithm adaptation compiles and passes component
+GPU gates: K32 integer-dot/original-F16-scale decode, independently rounded
+single-BF16 prefill, 192 shape comparisons and 104 cluster/buffered comparisons.
+The current headless client relinks while all 121 original link artifacts stay
+unchanged. Original-model quality and phase-specific throughput have not been
+tested for this arithmetic. The current interface still selects math by row
+count; explicit caller mode remains open. IQ2/Q2 retain component arithmetic
+pending their own algorithm adaptation. Prefill/decode acceptance and dispatch
+decisions remain independent; the measured results below describe the preceding
+`aa738517` checkpoint.
+
 October12 the [IQ2 read-only table comparison](../evidence/qwen38-antirez-dgxspark/qwen38-iq2-readonly-model8k-20261012-r1/comparison.json)
 preserves all six 8K/TG256 outputs. Median prefill is 506.549/544.360 tok/s;
 decode is 8.606/9.066 tok/s with overlapping trial ranges. The subsequent trace
 verifies 52 source hashes/all 22 imported-path checks and 26 graph replays.
 The [original tensor inventory and source review](../evidence/qwen38-antirez-dgxspark/qwen38-weight-type-audit-20261012-r3/review.json)
 distinguishes source Q8/IQ2/Q2/F16/F32/BF16 types from derived BF16 views and
-transient MMA operands. Current quantized GEMM still uses three-component
+transient MMA operands. That checkpoint's quantized GEMM uses three-component
 arithmetic rather than the reference group-dot/scale decode and single-BF16
 prefill strategies. Executed tiling/prefetch/fusion mechanisms therefore do
 not establish complete algorithmic parity. The detailed differences remain

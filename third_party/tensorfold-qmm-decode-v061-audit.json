@@ -932,5 +932,55 @@
     "full_algorithmic_parity": false,
     "matmul_difference": "Current Q8/IQ2/Q2 weights dequantize to float and use three transient BF16 components per MMA fragment; source affine decode performs integer-valued quantized dot then scale/bias group epilogues, and source prefill rounds dequantized weights to one BF16 operand.",
     "decode_down_boundary_difference": "Source generic MoE decode returns F32 contributions through HC weighted combine; current original-GGUF MoE down emits BF16 before grouped weighted combine."
+  },
+  "spark_antirez_q8_algorithm_adaptation_20261012": {
+    "performance_reference": "feature/dgx-spark@89eb38d9f552a1b7e8eb0379c7a152baf8e702d4",
+    "source_algorithm_paths": [
+      "kernels/cuda/qmm_decode.cu",
+      "kernels/cuda/qmm_prefill.cu"
+    ],
+    "adaptation": "Adapt the source quantized group-dot/FMA decode and rounded single-BF16 operand prefill algorithms to original signed Q8_0 blocks. Retain native F16 scales, zero bias, raw prefetch, swizzle, register reuse, L2 mapping and ordered split-K.",
+    "source_sha256": {
+      "kernels/cuda/q8_0_mm.cu": "55138f27ced688fd2ae5b54743548477cb22b43af682282a00a46327ec1595d7",
+      "kernels/cuda/spark_decode_tile.cuh": "b204218da08a898d0dde18f0b04ca688593c9550d805d949010ea7f3b421b3cd",
+      "kernels/cuda/spark_prefill.cuh": "3d349c64cb20e0d362f0794c233faf67b1a0691e9c5bd9ddf2cd50b091cc09d3",
+      "include/lie/cuda_q8_0_mm.h": "5891a5bb9f4806eb39cb22d2eae4302d8d685953bcd73826d108c109f141f881",
+      "tests/test_qwen4exp_q8_dense.c": "c62432f791a0c2adfca53dfa54f181f6fe61c131ee6db24f24754fab68f645b8"
+    },
+    "original_encoding_preserved": true,
+    "public_abi": 4,
+    "public_layout_unchanged": true,
+    "cuda_units_compiled": 1,
+    "c_fixture_units_compiled": 1,
+    "compiled_sm121": true,
+    "complete_headless_client_relinked": true,
+    "compiled_artifacts_reused_after_link_recipe_corrections": true,
+    "collection_review": "evidence/qwen38-antirez-dgxspark/qwen38-q8-algorithms-build-numeric-20261012-r3/collection-review.json",
+    "source_hashes_verified": 131,
+    "original_link_artifacts_unchanged": 121,
+    "qualified_fixture_inputs_unchanged": 5,
+    "artifact_hashes_verified": 14,
+    "q8_numeric_cases": 42,
+    "q8_full_signed_range": true,
+    "q8_varying_original_f16_scales": true,
+    "prefill_shape_cases": 192,
+    "prefill_shape_variants": 12,
+    "cluster_buffered_cases": 104,
+    "component_graph_replays": 6,
+    "headless_binary_sha256": "2d36e4af7f220a99771b69e0332ec2b0b7eed25bd5bc8cdb3f7b62473b02b842",
+    "original_lease_free": true,
+    "original_model_qualified": false,
+    "original_reference_quality_accepted": false,
+    "prefill_performance_accepted": false,
+    "decode_performance_accepted": false,
+    "acceptance_policy": "Retain and select PP-only or TG-only gains independently; regressions or no gain in the other path do not reject both implementations.",
+    "remaining": [
+      "IQ2_XXS/Q2_K group-dot/scale/bias decode adaptation",
+      "IQ2_XXS/Q2_K single-BF16 operand prefill adaptation",
+      "Explicit caller prefill/decode mode propagation instead of row-count classification",
+      "Reference K32 decode staging/split selection and unsplit prefill chain; current K64/split planning is retained",
+      "Source expert work assignment/stores and down/combine precision boundaries",
+      "Original-model quality and separate prefill/decode performance qualification"
+    ]
   }
 }

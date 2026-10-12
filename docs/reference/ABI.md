@@ -2158,6 +2158,19 @@ implementation without changing original resident matrix encoding. BF16 KV
 storage is a separate state contract. The unbound MTP block's Q4_K/MXFP4
 sources are outside the current AR profile.
 
+Q8 numerical adaptation retains ABI4/struct layout, shape/resource planning,
+guard semantics and stream/buffer lifetime. Short-row kernels now use exact
+signed-integer MMA operands followed by original F16 scales in K32 group order
+(zero affine bias); prefill rounds original `q*d` to one BF16 operand and keeps
+one FP32 accumulation chain. Cross-CTA/cluster/local reductions retain their
+ordered slice addition. The existing API still classifies math by row count;
+explicit caller prefill/decode mode, including short prefill pieces, remains
+unimplemented. K64 staging and optional prefill split-K retain their preceding
+policy; the single-operand FP32 chain is per slice, whereas the original affine
+prefill has one unsplit K chain. Component correctness does not qualify original-model quality
+or speed. PP and TG performance acceptance must remain separate, and a benefit
+limited to one path must not be discarded because the other path is unchanged.
+
 The wider-prefill implementation keeps those ABI versions and operand/arena
 layouts. For M>128/N>=128/K64-aligned dense shapes, the host plan now reports
 N128 grid geometry. The numerical kernel uses source-default128x128/eight

@@ -235,6 +235,13 @@ native BF16 embedding tables. Seventy-three small F32 auxiliary tensors have
 explicit derived BF16 runtime views; compressed matrix sources stay intact.
 The same progress record distinguishes active hardware mechanisms from the
 remaining quantized GEMM/routing/rounding differences against the Spark source.
+The subsequent Q8 algorithm adaptation now passes numerical GPU checks:
+K32 integer-dot/scale decode and single-BF16-operand prefill, 192 prefill-shape
+comparisons and 104 cluster/buffered comparisons. Original Q8 bytes stay intact;
+original-model quality and separate PP/TG performance remain unqualified for
+this arithmetic. IQ2/Q2 numerical adaptation and explicit execution-mode
+propagation remain open. A gain limited to prefill or decode is retained and
+qualified for that path independently.
 Full-model reference parity, quality and performance
 acceptance remain open. Resident weights retain their original encoding. See the [dispatch audit](docs/PROGRESS.md#actual-imported-path-dispatch-verified).
 The recurrent

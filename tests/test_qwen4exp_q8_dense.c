@@ -8,7 +8,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-enum { OUTPUTS = 67, Q8_BLOCK_BYTES = 34, ALL_K_BANDS = 4 };
+enum { OUTPUTS = 67, Q8_BLOCK_BYTES = 34, ALL_K_BANDS = 4, FULL_SIGNED_Q8 = 5 };
 typedef struct { void *data; size_t bytes; } allocation;
 
 static int cuda_ok(cudaError_t status, const char *where) {
@@ -51,11 +51,23 @@ static float fp16_scale(uint16_t bits) {
     return ldexpf(1.0f + (float)mantissa / 1024.0f, (int)exponent - 15);
 }
 
+static uint16_t scale_value(uint32_t output,uint32_t group,uint16_t fixed) {
+    /* Native F16 scales that are not BF16-representable, varying independently
+     * by output and group, distinguish group scaling from scaled-weight MMA. */
+    return fixed?fixed:(uint16_t)(0x3155u+(output*37u+group*71u)%511u);
+}
+
+static float bf16_value(uint16_t bits) {
+    const uint32_t wide=(uint32_t)bits<<16u;
+    float value;memcpy(&value,&wide,sizeof(value));return value;
+}
+
 static int input_value(uint32_t row, uint32_t col) {
     return (int)((row * 3u + col * 7u) % 9u) - 4;
 }
 
 static int weight_value(uint32_t output, uint32_t col, uint32_t active_band) {
+    if(active_band==FULL_SIGNED_Q8)return (int)((output*11u+col*3u)%256u)-128;
     if (active_band < ALL_K_BANDS && col % 64u / 16u != active_band) return 0;
     return (int)((output * 11u + col * 3u) % 15u) - 7;
 }
@@ -89,8 +101,9 @@ static int run_case(uint32_t rows, uint32_t output_f32, uint16_t scale_bits,
             uint8_t *encoded = host_weights +
                 (size_t)output_row * weight_row_bytes +
                 (size_t)block * Q8_BLOCK_BYTES;
-            encoded[0] = (uint8_t)scale_bits;
-            encoded[1] = (uint8_t)(scale_bits >> 8u);
+            const uint16_t scale=scale_value(output_row,block,scale_bits);
+            encoded[0] = (uint8_t)scale;
+            encoded[1] = (uint8_t)(scale >> 8u);
             int8_t *q = (int8_t *)(encoded + 2u);
             for (uint32_t lane = 0; lane < 32u; ++lane)
                 q[lane] = (int8_t)weight_value(output_row, block * 32u + lane, active_band);
@@ -150,10 +163,23 @@ static int run_case(uint32_t rows, uint32_t output_f32, uint16_t scale_bits,
     for (uint32_t row = 0; row < rows; ++row)
         for (uint32_t output_row = 0; output_row < OUTPUTS; ++output_row) {
             float expected = 0.0f;
-            const float scale = fp16_scale(scale_bits);
-            for (uint32_t col = 0; col < k; ++col)
-                expected = fmaf((float)input_value(row, col),
-                    scale * (float)weight_value(output_row, col, active_band), expected);
+            const uint32_t per=blocks/sizes.split_k;
+            for(uint32_t slice=0;slice<sizes.split_k;++slice) {
+                float part=0.f;
+                for(uint32_t g=slice*per;g<(slice+1u)*per;++g) {
+                    const float scale=fp16_scale(scale_value(output_row,g,scale_bits));
+                    float dot=0.f;
+                    for(uint32_t v=0;v<32u;++v) {
+                        const uint32_t col=g*32u+v;
+                        const float q=(float)weight_value(output_row,col,active_band);
+                        const float x=(float)input_value(row,col);
+                        if(rows>128u)part=fmaf(x,bf16_value(bf16_from_float(q*scale)),part);
+                        else dot+=x*q; /* Exact integer dot in this fixture. */
+                    }
+                    if(rows<=128u)part=fmaf(dot,scale,part);
+                }
+                expected+=part;
+            }
             const size_t at = (size_t)row * OUTPUTS + output_row;
             if (output_f32) {
                 const float actual = ((const float *)host_output)[at];
@@ -206,6 +232,12 @@ int main(void) {
     }
     if (ok) ok = run_case(129u, 1u, 0x3555u,
         256u, 256u, 0u, ALL_K_BANDS, stream);
+    for(uint32_t f32=0;f32<2u&&ok;++f32) {
+        ok=run_case(17u,f32,0u,256u,256u,0u,FULL_SIGNED_Q8,stream);
+        if(ok)ok=run_case(17u,f32,0u,256u,257u,1u,FULL_SIGNED_Q8,stream);
+        if(ok)ok=run_case(129u,f32,0u,256u,256u,0u,FULL_SIGNED_Q8,stream);
+        if(ok)ok=run_case(257u,f32,0u,256u,257u,0u,FULL_SIGNED_Q8,stream);
+    }
     /* Isolate every K16 operand inside a K64 tile. Omitting any operand
      * cannot be hidden by cancellation with another quarter of the tile. */
     for (uint32_t band = 0u; band < ALL_K_BANDS && ok; ++band) {
@@ -226,5 +258,7 @@ int main(void) {
         96u, 97u, 0u, ALL_K_BANDS, stream);
     const int sync_ok = cuda_ok(cudaStreamSynchronize(stream), "final synchronize");
     const int destroy_ok = cuda_ok(cudaStreamDestroy(stream), "destroy stream");
+    if(ok&&sync_ok&&destroy_ok)
+        puts("{\"scope\":\"synthetic-original-q8-algorithms\",\"decode_group32_scaled_dot\":true,\"prefill_single_bf16_operand\":true,\"full_signed_q8\":true,\"varying_native_f16_scales\":true,\"ordered_split_k\":true}");
     return ok && sync_ok && destroy_ok ? 0 : 1;
 }

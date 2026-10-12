@@ -1,5 +1,63 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark Q8 qualified fixture object paths — October 12, 2026
+
+R2 links the Q8 fixture, then exits 1 because prefill-shape/cluster fixture
+objects are in their separately qualified builds, not the wide-expert-N tree.
+No GPU fixture executes. Seven collected artifact hashes verify; release
+00:59:53 UTC and fresh two-scan closure find owned groups absent, compute empty,
+model unchanged and original lease free. Dedicated `.158` authorization
+conditionally admits `qwen38-q8-algorithms-build-numeric-20261012-r3`, plan SHA256
+`755a2f3075c45fd90a5173c091c85836464e7434b66aa3d0a548002b6bb56578`.
+It reuses R1 outputs without compilation and the actual qualified fixture C
+objects from the wide-N R2/cluster R2 builds. Bounds, original nonblocking lease,
+fresh identity/thermal/owned-tree/collection/closure protocol and exclusions
+remain unchanged. No model inference, performance run or future grant applies.
+
+R3 exits 0: Q8 numerical checks, 192 prefill-shape comparisons and 104 cluster/
+buffered comparisons with six graph replays pass. All 131 source hashes,
+14 collected hashes,121 original link artifacts and five qualified fixture
+inputs verify. The four successful R1 build outputs are reused byte-for-byte;
+no CUDA/C compilation is repeated. Release 01:03:09.932640 UTC and fresh two-scan
+closure find owned groups absent, compute empty, model metadata unchanged and
+original lease free. No future grant remains. Original-model quality and PP/TG
+performance acceptance are unqualified and remain independent for each path.
+
+## Dedicated Spark Q8 fixture-link correction — October 12, 2026
+
+R1 successfully compiles the Q8 CUDA unit/new C fixture and links the complete
+headless client, then exits 1: link-input evidence attempts to hash the replaced
+old fixture object, which was never built. No GPU fixture executes. Seven
+collected artifact hashes verify; release 00:57:19 UTC and fresh two-scan closure
+find owned groups absent, compute empty, model unchanged and original lease
+free. Dedicated `.158` authorization conditionally admits corrected frozen R2:
+`qwen38-q8-algorithms-build-numeric-20261012-r2`, plan SHA256
+`59453e038fd405521144925b168e5cafacf5717778bb8dc4b304644665330b58`.
+It reuses all four successful
+R1 build outputs byte-for-byte, links only the three fixtures and runs the same
+bounded component checks. No CUDA/C recompilation, model inference or benchmark
+is included. The original nonblocking lease/fresh identity/thermal/owned-tree/
+collection/closure protocol remains unchanged. No future grant is included.
+
+## Dedicated Spark Q8 algorithm adaptation — October 12, 2026
+
+The IQ2 comparison window is collected/strongly closed with the original lease
+free. Dedicated `.158` owner authorization conditionally admits
+`qwen38-q8-algorithms-build-numeric-20261012-r1`, frozen plan SHA256
+`7a0b0c21362abb75ccc1b764a51437cd41cf7d295d1aa4e0b53fe8bcaaae3331`.
+The source overlay preserves original Q8 bytes while separately adapting decode
+to K32 integer dots/F16 scale epilogues and prefill to a single rounded BF16
+operand. One CUDA unit and one numeric fixture C unit compile using captured
+flags; owned archives relink the current headless client and three component
+fixtures. Numeric Q8, prefill-shape and cluster/buffered checks run separately.
+Compile/relink is bounded to 900 seconds and each fixture to 300 seconds. Fresh
+host/boot/GPU/empty compute/model metadata and original exclusive nonblocking
+lease 66306:35395086 precede staging/build. Firmware-margin thermal/owned-tree
+ancestry-pidfd observation, collection/hash and two-scan closure apply.
+No original-model inference/performance measurement, `.157`, payload hash,
+conversion, install, tuning, service, foreign termination or future grant is
+included. Prefill/decode performance acceptance remains independent.
+
 ## Dedicated Spark IQ2 matched model comparison — October 12, 2026
 
 Corrected IQ2 build R2 exits0 and 17 collected hashes verify; release 00:25:27

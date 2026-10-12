@@ -59,7 +59,8 @@ template<int NT> struct tile16<true,NT> {
     __device__ __forceinline__ static source_fragment<PLANES,NT> decode_source(
         Loader load,int kb,unsigned *fallback=nullptr) {
         source_fragment<PLANES,NT> result={};
-        static_assert(PLANES==2||PLANES==3,"Native/quantized component count");
+        static_assert(PLANES>=1&&PLANES<=3,"Operand/component count");
+        static_assert(!CHECK_SOURCE||PLANES>1,"Exact native source decomposition");
         const int lane=threadIdx.x&31;
         // Each lane owns four original weights in the MMA B-fragment layout.
         // No dequantized weight plane is written to/read from shared memory.
@@ -78,18 +79,20 @@ template<int NT> struct tile16<true,NT> {
                     if(finite&&(__bfloat16_as_ushort(hi)&0x7fffu)==0x7f80u)
                         hi=__ushort_as_bfloat16((unsigned short)((bits>>16u&0x8000u)|0x7f7fu));
                 }
-                float residual=value-__bfloat162float(hi);
-                const __nv_bfloat16 lo=__float2bfloat16_rn(residual);
-                residual-=__bfloat162float(lo);
                 const int pair=v>>1,shift=(v&1)*16;
                 result.b[j][0][pair]|=(uint32_t)__bfloat16_as_ushort(hi)<<shift;
-                result.b[j][1][pair]|=(uint32_t)__bfloat16_as_ushort(lo)<<shift;
-                if constexpr(PLANES==3) {
-                    const __nv_bfloat16 tail=__float2bfloat16_rn(residual);
-                    result.b[j][2][pair]|=(uint32_t)__bfloat16_as_ushort(tail)<<shift;
-                    residual-=__bfloat162float(tail);
+                if constexpr(PLANES>1) {
+                    float residual=value-__bfloat162float(hi);
+                    const __nv_bfloat16 lo=__float2bfloat16_rn(residual);
+                    residual-=__bfloat162float(lo);
+                    result.b[j][1][pair]|=(uint32_t)__bfloat16_as_ushort(lo)<<shift;
+                    if constexpr(PLANES==3) {
+                        const __nv_bfloat16 tail=__float2bfloat16_rn(residual);
+                        result.b[j][2][pair]|=(uint32_t)__bfloat16_as_ushort(tail)<<shift;
+                        residual-=__bfloat162float(tail);
+                    }
+                    if constexpr(CHECK_SOURCE)exceptional|=!finite||residual!=0.f;
                 }
-                if constexpr(CHECK_SOURCE)exceptional|=!finite||residual!=0.f;
             }
             if constexpr(CHECK_SOURCE)if(exceptional)atomicOr(fallback,1u);
         }

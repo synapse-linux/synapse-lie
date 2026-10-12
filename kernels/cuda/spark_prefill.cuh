@@ -2,7 +2,8 @@
 // Register geometry, reuse, prefetch and L2 mapping adapted from the complete
 // feature/dgx-spark qmm_prefill.cu shape table at 89eb38d9 / TensorFold v0.6.1.
 // See third_party/tensorfold-v061-path/{LICENSE,NOTICE} and TensorFold-LICENSE.
-// Original GGUF encodings and their component arithmetic remain authoritative.
+// Original GGUF encodings stay resident. Q8 prefill follows the source's
+// single rounded BF16 operand; native float sources retain component arithmetic.
 #pragma once
 #include "spark_decode_tile.cuh"
 #include "cuda_spark_prefill_policy.h"
@@ -12,7 +13,7 @@
 namespace lie_spark_prefill {
 struct q8_source {
     using element=unsigned char;
-    static constexpr int bk=64,raw=68,planes=3,format=0;
+    static constexpr int bk=64,raw=68,planes=1,format=0;
     static constexpr bool exceptional=false;
     __device__ static const element *row(const element *w,unsigned n,unsigned k,unsigned k0) {
         return w+(size_t)n*(k/32u)*34u+(size_t)(k0/32u)*34u;

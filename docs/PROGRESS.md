@@ -4,6 +4,49 @@
 
 ## DGX Spark Antirez Qwen3.8 path — October 12, 2026
 
+The subsequent Q8 numerical adaptation now compiles and passes its component
+GPU gates. Decode multiplies exact signed Q8 operands, resets the dot for each
+K32 group and applies the original F16 scale in group order; Q8_0 has zero
+bias. Prefill separately rounds `q*d` to one BF16 operand and retains one FP32
+K chain. Both retain the original 34-byte blocks, prefetch, register reuse,
+swizzled activations, L2 bands and ordered split-K. The one-component fragment
+helper also provides the operand mechanism needed for further IQ2/Q2 ports;
+those expert algorithms have not yet been switched. Native float decomposition
+is unchanged. These are algorithm adaptations to source encodings, not removal
+of the reference path because its original quantization differs.
+
+The Q8 fixture passes 42 cases including all signed Q8 values, independently
+varying native F16 scales, K16 bands, K32 tails, local/cross-CTA split-K and
+aligned/odd-stride inputs. Its CPU numerical oracle distinguishes group scaling
+from rounded prefill operands; BF16 results compare exactly and F32 uses the
+declared tolerance. All 192 prefill-shape comparisons pass across 12 variants,
+and 104 cluster/buffered comparisons pass with six graph replays. One CUDA
+unit/one C fixture compile and the current complete headless client relinks;
+121 original link artifacts and five qualified fixture inputs stay unchanged.
+R1/R2 preserve two fixture-link recipe failures with no GPU execution. R3 reuses
+the four successful R1 artifacts byte-for-byte, without recompilation; all three
+GPU fixtures exit 0. [Collection/source review](../evidence/qwen38-antirez-dgxspark/qwen38-q8-algorithms-build-numeric-20261012-r3/collection-review.json)
+verifies 14 collected hashes and 131 source hashes. Release 01:03:09 UTC and fresh
+two-scan closure find owned groups absent, compute empty, model metadata
+unchanged and the original lease free. No future grant remains.
+
+The Q8 public layout/ABI4 and resource loans remain unchanged. This interface
+still chooses the two math specializations through its existing row-shape
+classification (`M<=128`/`M>128`); unlike the original affine API, it has no
+explicit execution-mode operand yet. Propagating the caller's prefill/decode
+mode, including short prefill windows, remains integration work. Current model
+tokens/quality and phase-specific performance have not been qualified for this
+new arithmetic. The latest measured checkpoint remains `aa738517` below.
+The retained K64 stage/split policy is also not full source correspondence:
+the reference decode stages K32 groups and its prefill has no split-K, while
+this interface can retain multiple prefill slices. The new single-operand K
+chain is currently per slice. Those policy differences remain to be adapted
+with the caller-mode contract, rather than counted as completed parity.
+Prefill and decode acceptance are independent: retain a proven PP-only or
+TG-only improvement in its own dispatcher, and evaluate regressions only for
+the affected path. Do not reject both paths or average PP/TG into one decision.
+The existing ten/four hardware-mechanism checklists retain their scope.
+
 The IQ2 cache adaptation replaces lane-varying constant-cache reads with
 immutable global read-only loads. Every original 2,048-byte codebook value and
 the dequantization/K16/component/SwiGLU/rounding order remain unchanged. One
@@ -81,8 +124,8 @@ do not justify leaving the following implementation differences unresolved.
 
 | Path | Spark reference implementation | Current original-GGUF implementation / remaining difference |
 | --- | --- | --- |
-| Quantized decode GEMM | Integer-valued quantized dot followed by ordered group scale/bias FMAs (`qmm_decode.cu`, `experts.cu`). | Dequantize original weights to float, split into three transient BF16 components and perform three MMA component passes. The group-dot/scale epilogue strategy remains to be adapted to each encoding. |
-| Quantized prefill GEMM | Round dequantized weight to one BF16 operand, one FP32 MMA chain over K (`qmm_prefill.cu`). | The adapted Q8/IQ2/Q2 path retains the three-component arithmetic. Source tile shapes/prefetch/register reuse execute, but the operand rounding and multiply strategy differ. |
+| Quantized decode GEMM | Integer-valued quantized dot followed by ordered group scale/bias FMAs (`qmm_decode.cu`, `experts.cu`). | Q8 K32 integer-dot/F16 scale adaptation now passes component gates. IQ2/Q2 still dequantize to float and use three BF16 components; adapt their group dots/scales/biases next. Explicit execution-mode propagation remains open. |
+| Quantized prefill GEMM | Round dequantized weight to one BF16 operand, one FP32 MMA chain over K (`qmm_prefill.cu`). | Q8 single-BF16 operand adaptation now passes all12 shape variants; retained prefill split-K still differs from the source's unsplit chain. IQ2/Q2 retain three-component arithmetic; adapt their operands/multiply separately. |
 | Expert decode scheduling/stores | Warp units cover 32 output columns, direct register epilogues and vectorized non-allocating weight loads. | Four-warp CTAs cover 64 columns per route; fused gate/up stages final accumulators through shared memory. Raw IQ2 block reuse/read-only codebook are active; source work assignment and store strategy remain different. |
 | Routing | Build the shared expert route plan for decode and prefill. | Grouped route planning runs for rows>1; one-row decode follows direct expert IDs. |
 | Down/weighted-combine precision | Decode down retains F32 contributions until HC weighted combination; prefill uses BF16. | Down emits BF16 for both modes before grouped weighted combination. This is an actual rounding-boundary difference, separate from stored Q2 weight type. |
@@ -126,7 +169,7 @@ uses this mode before its final prompt chunk and reports requested head/no-head
 window counts. The focused composition fixture passes normally and with
 ASan/UBSan (LSan disabled), including decoder/status failure propagation and
 an intentionally failing head. The complete CUDA client relinks from three
-compiled C units while all121 original link/response artifacts remain unchanged;
+compiled C units while all 121 original link/response artifacts remain unchanged;
 the target Spark CPU fixture also passes. An8K/TG16 Nsight trial confirms16
 vocabulary projections rather than19, and1,840 F16 HC upmix calls rather
 than1,843: all three intermediate heads are omitted. All1,880 dense wide calls,

@@ -16,6 +16,59 @@ namespace wmma=nvcuda::wmma;
 constexpr int TC_BM=128,TC_BN=64,TC_BK=64,TC_WARPS=4,TC_THREADS=128;
 constexpr int TC_STAGES=3;
 
+/* Adapt the source algorithm, not its four-bit storage: Q8_0 has exact signed
+ * integer operands and one native F16 scale per K32 group, with zero bias.
+ * Decode resets the dot at each group and applies scale in output order.
+ * Prefill independently rounds q*d to one BF16 operand and keeps one K chain.
+ * Both consume the same original raw bytes/prefetch/register geometry. */
+template<bool DECODE,int MT,class Block>
+__device__ __forceinline__ void consume_q8_tile(
+    lie_spark_decode::tile16<true> (&acc)[MT],const __nv_bfloat16 *x,
+    Block block) {
+    using Tile=lie_spark_decode::tile16<true>;
+    const int lane=threadIdx.x&31;
+    #pragma unroll
+    for(int group=0;group<TC_BK;group+=32) {
+        Tile dot[DECODE?MT:1];
+        if constexpr(DECODE)
+            #pragma unroll
+            for(int i=0;i<MT;++i)dot[i].clear();
+        #pragma unroll
+        for(int kb=group;kb<group+32;kb+=16) {
+            auto source=[&](int nr,int kc) {
+                const uint8_t *encoded=block(nr,kc);
+                if(!encoded)return 0.f;
+                const float q=(float)reinterpret_cast<const int8_t*>(encoded+2u)[kc%32];
+                if constexpr(DECODE)return q;
+                else return q*__half2float(*reinterpret_cast<const __half*>(encoded));
+            };
+            const auto operand=Tile::decode_source<1>(source,kb);
+            #pragma unroll
+            for(int i=0;i<MT;++i) {
+                uint32_t a[4];
+                Tile::load_activation_swizzled(a,x+i*16*TC_BK,kb);
+                if constexpr(DECODE)dot[i].multiply_fragment(a,operand);
+                else acc[i].multiply_fragment(a,operand);
+            }
+        }
+        if constexpr(DECODE)
+            #pragma unroll
+            for(int j=0;j<Tile::geometry::NT;++j)
+                #pragma unroll
+                for(int v=0;v<2;++v) {
+                    const uint8_t *encoded=block(j*8+(lane&3)*2+v,group);
+                    const float scale=encoded?
+                        __half2float(*reinterpret_cast<const __half*>(encoded)):0.f;
+                    #pragma unroll
+                    for(int i=0;i<MT;++i)
+                        #pragma unroll
+                        for(int h=0;h<2;++h)
+                            acc[i].acc[j][2*h+v]=__fmaf_rn(
+                                dot[i].acc[j][2*h+v],scale,acc[i].acc[j][2*h+v]);
+                }
+    }
+}
+
 __device__ __forceinline__ void async_copy_16(void *destination,const void *source,
                                                int valid_bytes) {
     const unsigned shared=(unsigned)__cvta_generic_to_shared(destination);
@@ -85,23 +138,29 @@ __global__ void q8_0_mm(const __nv_bfloat16 *__restrict__ x,
             const uint8_t *block=row+(uint64_t)group*34u;
             const float scale=__half2float(*reinterpret_cast<const __half*>(block));
             const int8_t q=reinterpret_cast<const int8_t*>(block+2u)[lane];
-            const float w=(float)q*scale;
             const uint32_t col=group*32u+lane;
 #pragma unroll
             for(uint32_t t=0;t<ROWS_PER_CTA;++t) {
                 const uint32_t mr=m0+t;
                 if(mr<m) {
                     const float xv=__bfloat162float(x[(uint64_t)mr*x_stride+col]);
-                    accum[t]=fmaf(xv,w,accum[t]);
+                    if(m>128u)accum[t]=__fmaf_rn(xv,
+                        __bfloat162float(__float2bfloat16_rn((float)q*scale)),accum[t]);
+                    else {
+                        float dot=xv*(float)q;
+                        for(int offset=16;offset;offset>>=1)
+                            dot+=__shfl_down_sync(0xffffffffu,dot,offset);
+                        accum[t]=__fmaf_rn(dot,scale,accum[t]);
+                    }
                 }
             }
         }
     }
-#pragma unroll
-    for(uint32_t t=0;t<ROWS_PER_CTA;++t) {
-        for(int offset=16;offset;offset>>=1)
-            accum[t]+=__shfl_down_sync(0xffffffffu,accum[t],offset);
-    }
+    if(m>128u)
+        #pragma unroll
+        for(uint32_t t=0;t<ROWS_PER_CTA;++t)
+            for(int offset=16;offset;offset>>=1)
+                accum[t]+=__shfl_down_sync(0xffffffffu,accum[t],offset);
     if(lane==0 && valid_n) {
 #pragma unroll
         for(uint32_t t=0;t<ROWS_PER_CTA;++t) {
@@ -115,10 +174,9 @@ __global__ void q8_0_mm(const __nv_bfloat16 *__restrict__ x,
     }
 }
 
-/* Original Q8 bytes are prefetched in raw K64 tiles, then decoded once per
- * warp/K16 into register component pairs. All M tiles reuse that fragment;
- * XOR-swizzled activation stages and L2 row bands follow Spark prefill.
- * K16/high/low/tail order and resident source representation are preserved. */
+/* Original Q8 bytes are prefetched in raw K64 tiles. BM16 decode uses integer
+ * group dots and scale epilogues; BM128 prefill uses a single rounded BF16
+ * weight. Both retain register reuse, swizzle, L2 bands and ordered split-K. */
 template<int BM,bool OUTPUT_F32,bool GUARDED,bool PIPELINED,bool REGISTER=true,bool CLUSTER=false>
 __global__ void q8_0_mm_tensorcore(const __nv_bfloat16 *__restrict__ x,
                                    const uint8_t *__restrict__ weights,
@@ -208,27 +266,18 @@ __global__ void q8_0_mm_tensorcore(const __nv_bfloat16 *__restrict__ x,
             }
         }
         __syncthreads();
-        for(int kb=0;kb<TC_BK;kb+=16) {
-            if constexpr(REGISTER) {
-                auto source=[&](int nr,int kc) {
+        if constexpr(REGISTER) {
+                auto block=[&](int nr,int kc)->const uint8_t* {
                     const uint32_t row=n0+(uint32_t)(warp*16+nr),col=k0+(uint32_t)kc;
-                    if(row>=n||col>=k)return 0.f;
-                    const uint8_t *block;
+                    if(row>=n||col>=k)return nullptr;
                     if constexpr(PIPELINED)
-                        block=compressed+(size_t)stage*TC_BN*68u+
+                        return compressed+(size_t)stage*TC_BN*68u+
                             (size_t)(warp*16+nr)*68u+(kc/32)*34u;
-                    else block=weights+(uint64_t)row*row_bytes+(uint64_t)(col/32u)*34u;
-                    const float scale=__half2float(*reinterpret_cast<const __half*>(block));
-                    return (float)reinterpret_cast<const int8_t*>(block+2u)[col%32u]*scale;
+                    else return weights+(uint64_t)row*row_bytes+(uint64_t)(col/32u)*34u;
                 };
-                const auto fragment=lie_spark_decode::tile16<true>::decode_source<3>(source,kb);
-                #pragma unroll
-                for(int t=0;t<tiles_per_warp;++t) {
-                    uint32_t a[4];
-                    lie_spark_decode::tile16<true>::load_activation_swizzled(a,x_tile+t*16*TC_BK,kb);
-                    acc[t].multiply_fragment(a,fragment);
-                }
-            } else {
+                consume_q8_tile<BM==16>(acc,x_tile,block);
+        } else {
+            for(int kb=0;kb<TC_BK;kb+=16) {
                 for(int t=0;t<tiles_per_warp;++t) {
                     const int tile=warp+TC_WARPS*t,mi=tile/n_tiles,ni=tile%n_tiles;
                     wmma::fragment<wmma::matrix_a,16,16,16,__nv_bfloat16,wmma::row_major> a;
@@ -376,24 +425,18 @@ __global__ void q8_0_mm_tensorcore_splitk(
             }
         }
         __syncthreads();
-        // Each staged K64 block contains four K16 MMA operands. Consume all
-        // four before advancing either the local split or the prefetch slot.
-#pragma unroll
-        for(int kb=0;kb<TC_BK;kb+=16) {
-            uint32_t a[4];lie_spark_decode::tile16<true>::load_activation_swizzled(a,x_tile,kb);
-            auto source=[&](int nr,int kc) {
+        {
+            auto block=[&](int nr,int kc)->const uint8_t* {
                 const uint32_t row=n0+(uint32_t)output_tile*SN+(uint32_t)nr;
-                if(row>=n)return 0.f;
+                if(row>=n)return nullptr;
                 const uint32_t col=k0+(uint32_t)kc;
-                const uint8_t *block;
                 if constexpr(PIPELINED)
-                    block=raw_weights+((size_t)warp*x_stages+stage)*SN*68u+
+                    return raw_weights+((size_t)warp*x_stages+stage)*SN*68u+
                         (size_t)nr*68u+(kc/32)*34u;
-                else block=weights+(uint64_t)row*row_bytes+(uint64_t)(col/32u)*34u;
-                return (float)reinterpret_cast<const int8_t*>(block+2u)[col%32u]*
-                    __half2float(*reinterpret_cast<const __half*>(block));
+                else return weights+(uint64_t)row*row_bytes+(uint64_t)(col/32u)*34u;
             };
-            acc.template multiply_source<3>(a,source,kb);
+            lie_spark_decode::tile16<true> group_acc[1];group_acc[0]=acc;
+            consume_q8_tile<true>(group_acc,x_tile,block);acc=group_acc[0];
         }
         __syncthreads();
     }

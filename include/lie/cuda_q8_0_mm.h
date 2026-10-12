@@ -16,10 +16,14 @@ extern "C" {
  * Eligible BM16 with 2..8 slices reduces in a hardware cluster, leaving the
  * required partial loan untouched; other shapes retain buffered reduction.
  * Narrower outputs keep the scalar four/sixteen-row kernels. Short-row Tensor
- * Core paths decode BF16 component pairs directly in lane registers, with
- * swizzled activation staging. Wide prefill reuses each weight fragment across
+ * Core decode paths multiply exact signed Q8 integers, then apply the original
+ * F16 scale in K32 group order (Q8_0 bias is zero). Prefill separately rounds
+ * each original q*d weight to one BF16 operand and retains one FP32 K chain.
+ * Both use lane registers and swizzled activation staging. Wide prefill reuses each weight fragment across
  * M16 tiles within each warp and maps blocks in L2 row bands. Wider tile
- * selection retains the preceding split-K policy and reduction order.
+ * selection retains the preceding split-K policy and reduction order. Decode
+ * and prefill algorithms are separate specializations; qualification and any
+ * performance acceptance must be reported independently for each path.
  * The checkpoint remains Q8_0 in place, with no persistent
  * dequantized or repacked dense-weight format. */
 typedef struct {
