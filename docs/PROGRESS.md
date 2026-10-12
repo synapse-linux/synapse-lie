@@ -57,6 +57,8 @@ The [current roadmap](GLM53-KYOJIN-PORT-ROADMAP.md#complete-current-cost-roadmap
 
 The minimum 600 tok/s target at the matched 16K point requires about 10.920 s less prefill wall time than the unprofiled 428.599 tok/s reference: 38.227 s to 27.307 s. That is a 28.57% latency reduction. The instrumented 38.146 s kernel sum ranks interventions but is not a directly subtractable budget for this target; candidate improvements must be measured on the fixed original-GGUF/C1/AR contract and cannot be added across separate screens.
 
+The Q8/I8 crosswalk now distinguishes Kyojin's transferable per-shape tuner policy from its non-transferable contiguous-F16 rocBLAS path. LIE's 16K trace has 4.442 s across three reached original-Q8 WMMA shapes. Existing exact-shape BK4 evidence is retained; the separate wide BK4 result is inconclusive and the BM256 variant spilled, so neither is being repeated as a generic toggle.
+
 The decode Q8 cost is now split by reached shape in the roadmap: its four
 specialized kernels cost 3.170 s, led by K=4096 at 1.737 s (54.8% of that
 specialized cost). Residual Q8 MMVQ contributes another 0.605 s. Since the
