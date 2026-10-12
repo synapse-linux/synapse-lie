@@ -46,7 +46,7 @@ option(LIE_GLM53_Q8_WIDE_F16 "Experimental F16 WMMA for the wide GLM Q8 prefill 
 option(LIE_GLM53_Q8_WIDE_I8_BK4 "Experimental four-block I8 WMMA stage for the wide GLM Q8 prefill projection" OFF)
 option(LIE_GLM53_Q8_DENSE_I8_BK4 "Experimental shape-selected four-block I8 stage for dense GLM Q8 prefill" OFF)
 option(LIE_GLM53_Q8_SHORT_ROWS "Experimental original-Q8 shared-weight GEMV for two or three MTP rows" OFF)
-option(LIE_GLM53_MTP_PREDICTOR_HISTORY "Reuse saved predictor DSA tails for accepted MTP prefixes" OFF)
+option(LIE_GLM53_MTP_PREDICTOR_HISTORY "Reuse the first predictor DSA tail for one-token MTP reconciliation" OFF)
 option(LIE_GLM53_Q8_DECODE_PIPELINE "Experimental original-Q8 decode with two independent K-group loads" OFF)
 option(LIE_GLM53_IQ2_SCALE_REUSE "Experimental original-IQ2 expert superblock scale reuse" OFF)
 option(LIE_GLM53_IQ2_COMPACT_PREFETCH "Experimental original-IQ2 compact half bytes and raw prefetch" OFF)

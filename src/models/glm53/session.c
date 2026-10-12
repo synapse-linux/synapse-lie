@@ -70,7 +70,7 @@ struct lie_glm53_session {
     buffer *latent[LIE_GLM53_TRUNK],*pool[LIE_GLM53_TRUNK],*tail[LIE_GLM53_TRUNK];
     buffer *mtp_latent,*mtp_pool,*mtp_tail,*mtp_predictor_checkpoint_tail,*mtp_carry;
 #if LIE_GLM53_MTP_PREDICTOR_HISTORY
-    buffer *mtp_predictor_history_tail[LIE_GLM53_MTP_MAX_DRAFT];
+    buffer *mtp_predictor_first_tail;
     uint32_t mtp_predictor_history_count;
 #endif
     buffer *mtp_pending_hidden;
@@ -216,8 +216,7 @@ static lie_status session_open_mode(const lie_glm53_model *model,uint32_t contex
         ALLOC(mtp_tail,2*4*128*4);
         ALLOC(mtp_predictor_checkpoint_tail,2*4*128*4);
 #if LIE_GLM53_MTP_PREDICTOR_HISTORY
-        for(unsigned slot=0;slot<LIE_GLM53_MTP_MAX_DRAFT;++slot)
-            ALLOC(mtp_predictor_history_tail[slot],2*4*128*4);
+        ALLOC(mtp_predictor_first_tail,2*4*128*4);
 #endif
         ALLOC(mtp_carry,4096*4);
         ALLOC(mtp_pending_hidden,4096*4);
@@ -751,10 +750,12 @@ lie_status lie_glm53_session_mtp_step(lie_glm53_session *s,int32_t token,
     if(status==LIE_OK)status=dsa_state(s,45,s->mtp_latent,s->mtp_pool,
         s->mtp_tail,s->mtp_position,e);
 #if LIE_GLM53_MTP_PREDICTOR_HISTORY
-    /* Later target verification changes trunk state, not this predictor tail.
-     * Each snapshot represents the consumed input prefix after this draft. */
-    if(status==LIE_OK)status=lie_glm53_gpu_copy(s->gpu,
-        s->mtp_predictor_history_tail[history_slot],s->mtp_tail,2u*4u*128u*4u,e);
+    /* Only the first draft consumes the pending target hidden state. Later
+     * drafts consume predictor hidden states, while accepted-prefix replay
+     * consumes verified target hidden states; their tails are not equivalent. */
+    if(status==LIE_OK && history_slot==0u)
+        status=lie_glm53_gpu_copy(s->gpu,s->mtp_predictor_first_tail,
+            s->mtp_tail,2u*4u*128u*4u,e);
 #endif
     if(status==LIE_OK)status=lie_glm53_gpu_add(s->gpu,s->hc[1],s->hc[0],
         s->attention,4096,1,e);
@@ -815,7 +816,7 @@ lie_status lie_glm53_session_mtp_step(lie_glm53_session *s,int32_t token,
     s->mtp_pending_valid=0;
     ++s->mtp_position;
 #if LIE_GLM53_MTP_PREDICTOR_HISTORY
-    s->mtp_predictor_history_count=history_slot+1u;
+    if(history_slot==0u)s->mtp_predictor_history_count=1u;
 #endif
     return LIE_OK;
 }
@@ -1019,18 +1020,15 @@ lie_status lie_glm53_session_mtp_reconcile_verified(lie_glm53_session *s,
         return LIE_OK;
     }
 #if LIE_GLM53_MTP_PREDICTOR_HISTORY
-    if(count<=s->mtp_predictor_history_count) {
-        /* A draft step consumed the pending input and each preceding accepted
-         * proposal. Its tail is already the state needed after `count` emitted
-         * tokens, even when the last emitted token corrects a mismatch. The
-         * accepted-all-plus-bonus case has one more row and keeps the replay
-         * fallback until that row can be advanced separately. */
+    if(count==1u && s->mtp_predictor_history_count) {
+        /* The first draft consumed the exact pending target input. For later
+         * drafts, predictor hidden inputs diverge from verified target hidden
+         * inputs, so a longer accepted prefix needs the replay fallback. */
         lie_status status=lie_gguf_payload_check_identity(s->payload,e);
         if(status==LIE_OK)status=lie_glm53_gpu_scope_begin(s->gpu,e);
         const int scope=status==LIE_OK;
-        if(status==LIE_OK && count<s->mtp_predictor_history_count)
-            status=lie_glm53_gpu_copy(s->gpu,s->mtp_tail,
-                s->mtp_predictor_history_tail[count-1u],2u*4u*128u*4u,e);
+        if(status==LIE_OK)status=lie_glm53_gpu_copy(s->gpu,s->mtp_tail,
+            s->mtp_predictor_first_tail,2u*4u*128u*4u,e);
         const size_t bytes=4096u*sizeof(float);
         if(status==LIE_OK && count==1u)
             status=lie_glm53_gpu_copy(s->gpu,s->mtp_pending_hidden,

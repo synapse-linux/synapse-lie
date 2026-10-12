@@ -9,6 +9,8 @@
   "build_testing": false,
   "gpu_run": false,
   "original_model_inference": false,
+  "superseded": true,
+  "superseded_reason": "Source review found that draft tails after the first step use predictor hidden inputs, while verified replay uses target hidden inputs. The three-tail ON binary is not suitable for performance comparison.",
   "arms": {
     "on": {
       "option": "LIE_GLM53_MTP_PREDICTOR_HISTORY=ON",

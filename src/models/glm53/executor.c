@@ -91,7 +91,7 @@ static uint64_t mtp_gpu_extra_bytes(uint32_t context) {
         (GLM53_VOCAB+GLM53_HIDDEN)*sizeof(float);
     const uint64_t predictor=(uint64_t)context*512u*2u+
         (uint64_t)(context/4u?context/4u:1u)*128u*2u+
-        (2u+LIE_GLM53_MTP_PREDICTOR_HISTORY*LIE_GLM53_MTP_MAX_DRAFT)*2u*4u*128u*4u+
+        (2u+LIE_GLM53_MTP_PREDICTOR_HISTORY)*2u*4u*128u*4u+
         2u*4096u*4u;
     return target_checkpoints+target_state_history+target_rows+predictor;
 }

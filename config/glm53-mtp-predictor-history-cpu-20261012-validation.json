@@ -55,5 +55,16 @@
       "failed_each_profile": 0
     }
   ],
+  "correction": {
+    "finding": "Only the first draft consumes target hidden input. Later drafts use predictor hidden input and cannot supply a tail equivalent to verified target replay.",
+    "change": "Store one 4 KiB first-draft DSA tail; use it only when reconciliation emits one token; retain rollback/replay for all other counts.",
+    "focused_debug_rebuild_exit_code": 0,
+    "focused_debug_ctest_exit_code": 0,
+    "focused_debug_tests_passed": 3,
+    "focused_asan_ubsan_rebuild_exit_code": 0,
+    "focused_asan_ubsan_ctest_command": "ASAN_OPTIONS=detect_leaks=0 ctest --test-dir run/glm53-mtp-predictor-history-asan --output-on-failure -R 'glm53_(session_lifetime|batch_graph|executor_contract)'",
+    "focused_asan_ubsan_ctest_exit_code": 0,
+    "focused_asan_ubsan_tests_passed": 3
+  },
   "limits": "These CPU fixtures do not execute the new predictor tail history through original-model GPU arithmetic. No decode throughput or task-quality claim follows."
 }

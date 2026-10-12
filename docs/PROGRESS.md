@@ -10686,17 +10686,17 @@ first token, so task quality is unassessed and was not used to reject the
 rate measurement. Strong closure, five-FD release and two external scans
 passed. [Complete result and samples](../config/glm53-bf16-router-combined-core128k-157-20261012-r2-results.json).
 
-An opt-in GLM MTP predictor-tail history now captures the three possible
-layer-45 DSA tails after draft steps and reuses the matching state when
-verification emits up to three tokens. It avoids predictor restore/re-prime
-for these accepted prefixes; zero output and full acceptance plus bonus keep
-their existing paths. The option adds 12 KiB of GPU state per MTP session and
-updates the memory estimate. Debug and ASan/UBSan CPU fixture suites pass,
-but no original-model device state or TG measurement exists. The .157 remains
+An opt-in GLM MTP predictor-tail history initially captured three layer-45
+DSA tails. Source review found that only the first is reusable: subsequent
+drafts consume predictor hidden states, whereas accepted-prefix replay uses
+verified target hidden states. The implementation now saves just the first
+4 KiB tail and uses it only when verification emits one token. Other counts
+retain rollback/replay. The earlier three-tail builds are superseded; no
+original-model device state or TG measurement exists. The `.157` remains
 unused by this source work. [Scope and validation](GLM53-MTP-PREDICTOR-HISTORY.md).
 
-The MTP history comparison now has saved ON/OFF Release bench executables
-built on `.155`. Their 59 GLM boolean options differ only at the history
-switch, and their SHA256 values are recorded in the
+The initial ON/OFF Release executables built on `.155` are retained only as
+superseded evidence in the
 [build receipt](../config/glm53-mtp-predictor-history-build-20261012.json).
-No original-model device run has used these binaries yet.
+Neither was used for original-model inference. Rebuild the corrected one-tail
+candidate before a matched `.157` comparison.
