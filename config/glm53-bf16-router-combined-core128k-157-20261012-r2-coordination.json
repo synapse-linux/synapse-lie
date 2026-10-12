@@ -1,0 +1,20 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "future_grant": false,
+  "peer_declaration_gate_bypassed_by_user": true,
+  "peer_notices": {
+    "q2_root": {
+      "read_ack": false,
+      "scope": "same frozen GLM combined-matrix 128K r2 plan; no GPU stage when sent"
+    }
+  },
+  "plan_sha256": "d9bfecf311924df0b0232d72195004fe6b4cdf2eaa2f9d0e6610b6df53ee3e2d",
+  "runtime_lease_barrier": true,
+  "schema": "synapse-lie.glm53-window-coordination.v1",
+  "user_authorization": {
+    "basis": "Direct user instruction: implement and measure antirez GLM with Kyojin optimizations on .157 when free, through 128K, keeping prefill and decode effects separate. This window measures BF16_MATRIX plus ROUTER_MATRIX prefill composition against both OFF after verified Q2 f32-store8k-r2 handover.",
+    "explicit": true,
+    "plan_sha256": "d9bfecf311924df0b0232d72195004fe6b4cdf2eaa2f9d0e6610b6df53ee3e2d",
+    "run_id": "glm53-bf16-router-combined-core128k-157-20261012-r2"
+  }
+}
