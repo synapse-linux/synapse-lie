@@ -1,0 +1,40 @@
+GLM53 IQ2 prefetch-depth-2 screen r2 — coordination request, not admission
+Date: 2026-10-12
+
+Frozen plan: glm53-kyojin-iq2-prefetch-depth2-core16k-157-20261012-r2
+Plan SHA256: 27135e111d5b521f2a88604fe6c68fc8261c860ade08e098a109c438b7d35375
+Plan state: PREPARATION_ONLY_NOT_ADMITTED
+Source commit: f1189f6c
+Source SHA256: 7b0d56e86c64b7328a1f0d0ef3fc1d93aa3a87e9242b50e39fb6b1c88662f35d
+Control binary SHA256: d70a77748698152ae8c53ca27467e5b9dfb491e4d1bdfdf6009ac4149c263c31
+Candidate binary SHA256: e5b4bef80f37c93ec7a076e31a5ae72c501f9da294428cc46bfafb8dd866b1d6
+
+Q2 predecessor halo-q2-next-chunk8k-20261012-r1:
+strong closure SHA256 d004aa46e7c8ae0e08cbee1bfc9765bb65540cc0ead3de4af2d7d76afa3b75cb;
+five-FD release SHA256 9fa3e9b8a63f01efd806bb1141e4781ae571b6b28b86775ac14d6b7f199b6012.
+
+The plan is an isolated four-request original GLM Q2 C1 AR ABBA comparison:
+16,384 physical IDs, context16,512, chunk2,048, TG128, cache0. Only
+LIE_GLM53_IQ2_PREFETCH_DEPTH2 differs, and its dispatch is prefill-only. The
+register-slot source removes an 8 KiB compiler-generated LDS frame seen in the
+superseded r1 candidate. No model was opened and no GPU execution occurred in
+the local builds.
+
+The prior r1 plan SHA256 was 3a68cb226f66febbbee6153b5bd0e9cb440dfbe65e1b96e0d3082565b5205379.
+Q2's r1 declaration and read ACK do not transfer to r2. New r2 requests were
+queued to Q2/main thread 01a0f71e-b42a-7f80-b04b-780e3c4bd45c (queue item
+01a131fa-03ed-7682-a308-e49ae32ac6e5) and Strix Point thread
+01a0fb73-1367-7313-b771-6e721a4155bc (queue item
+01a131f9-ff49-7e52-a0ff-9e1a26b57151). Queue acceptance alone is not a read
+ACK. Q2/main supplied its plan-bound declaration at
+worktrees/q2-prefill-recovery/evidence/coordination/glm53-kyojin-iq2-prefetch-depth2-core16k-157-20261012-r2-q2-main-exact-non-use.txt,
+SHA256 6c1e757f28898adf1e5e5771c33e839f735c41409e86b7bfec0dfec70ffce697.
+GLM read and verified it and sent the READ ACK. Point's declaration and READ
+ACK remain pending.
+
+No five-FD admission has occurred. No remote stage, lease acquisition,
+GPU/model access, or benchmark has started. Before any stage, the frozen plan
+requires both fresh plan-bound peer declarations, live registry/boot/KFD/
+model/device checks, all five original FDs, and two masked preflights. The
+complete collection/review/strong-closure/release/keeper/final-notice scope
+remains mandatory. No future grant is implied.

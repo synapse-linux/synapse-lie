@@ -1,0 +1,160 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-gpu-window-plan.v1",
+  "label": "glm53-kyojin-iq2-prefetch-depth2-core16k-157-20261012-r2",
+  "state": "PREPARATION_ONLY_NOT_ADMITTED",
+  "intent": "Measure the isolated incremental PP effect of the refined two-slot raw-IQ2 prefetch ring in the KyojinCandidate composed profile. The register-slot representation removes the prior compiler-generated 8 KiB LDS frame and has no private scratch in static codegen; the expected performance direction remains unknown.",
+  "owner": "Synapse LIE GLM",
+  "device": ".157",
+  "source_commit": "f1189f6c",
+  "build_profile": "cmake/glm53/KyojinCandidate.cmake",
+  "build_profile_sha256": "a0c84d89f4d6735255d877110da64a9bc658c83a8b04b130c49f8f112ae3297a",
+  "local_artifacts": {
+    "control": {
+      "path": "run/glm53-iq2-depth2-regslots-control-20261012/synapse-lie-bench",
+      "sha256": "d70a77748698152ae8c53ca27467e5b9dfb491e4d1bdfdf6009ac4149c263c31",
+      "bytes": 3346872,
+      "only_delta": "LIE_GLM53_IQ2_PREFETCH_DEPTH2=OFF"
+    },
+    "candidate": {
+      "path": "run/glm53-iq2-depth2-regslots-candidate-20261012/synapse-lie-bench",
+      "sha256": "e5b4bef80f37c93ec7a076e31a5ae72c501f9da294428cc46bfafb8dd866b1d6",
+      "bytes": 3346872,
+      "only_delta": "LIE_GLM53_IQ2_PREFETCH_DEPTH2=ON"
+    },
+    "fixed_options": {
+      "LIE_GLM53_IQ2_COMPACT_PREFETCH": "ON",
+      "LIE_GLM53_IQ2_SCALE_REUSE": "ON",
+      "LIE_GLM53_IQ2_PAIR_BM256": "ON",
+      "LIE_GLM53_PV_LDS_DOUBLE": "OFF",
+      "prefill_chunk": "override 4096 build default with --chunk 2048"
+    },
+    "static_receipt": "config/glm53-kyojin-iq2-prefetch-depth2-regslots-codegen-20261012-r1.json",
+    "source_sha256": "7b0d56e86c64b7328a1f0d0ef3fc1d93aa3a87e9242b50e39fb6b1c88662f35d"
+  },
+  "static_codegen_tradeoff": {
+    "target": "RoutedF16GEMMKernel<IQ2_XXS,256,64,2,pair>",
+    "control_lds_bytes": 35072,
+    "candidate_lds_bytes": 35072,
+    "control_private_bytes": 0,
+    "candidate_private_bytes": 0,
+    "control_vgpr": 217,
+    "candidate_vgpr": 217,
+    "control_sgpr": 32,
+    "candidate_sgpr": 31,
+    "control_global_load": 48,
+    "candidate_global_load": 50,
+    "control_s_waitcnt": 108,
+    "candidate_s_waitcnt": 106,
+    "control_barriers": 10,
+    "candidate_barriers": 10,
+    "control_wmma": 32,
+    "candidate_wmma": 32,
+    "control_scratch_instructions": 0,
+    "candidate_scratch_instructions": 0,
+    "static_only_not_performance_evidence": true
+  },
+  "model": {
+    "description": "Original antirez GLM-5.3-Flash Q2 GGUF",
+    "path": "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+    "identity_source": "Fresh five-original-FD admission and unchanged model stat verification before stage; no model hash",
+    "token_ids_sha256": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd"
+  },
+  "frozen_geometry": {
+    "benchmark": "synapse-lie-bench",
+    "suite": "core",
+    "mode": "AR",
+    "mtp": false,
+    "physical_prompt_tokens": 16384,
+    "context_tokens": 16512,
+    "chunk_tokens": 2048,
+    "chunks": 8,
+    "output_tokens": 128,
+    "users": 1,
+    "kv_cache_ram_mb": 0,
+    "warmups": 0,
+    "repetitions_per_request": 1,
+    "order": [
+      "control",
+      "candidate",
+      "candidate",
+      "control"
+    ],
+    "required_overrides": [
+      "--chunk 2048",
+      "--kv-cache-ram-mb 0"
+    ],
+    "request_template": [
+      "synapse-lie-bench",
+      "--suite",
+      "core",
+      "--model",
+      "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+      "--tokens-file",
+      "physical-ids.json",
+      "--context",
+      "16512",
+      "--chunk",
+      "2048",
+      "--users",
+      "1",
+      "--tg",
+      "128",
+      "--warmups",
+      "0",
+      "--repetitions",
+      "1",
+      "--timeout-ms",
+      "300000",
+      "--kv-cache-ram-mb",
+      "0"
+    ]
+  },
+  "admission_and_scope": {
+    "required_before_remote_stage": [
+      "Fresh plan-specific Q2, Point and GLM owner coordination for this r2 plan; confirm no conflicting .157 window. Prior r1 NON USE does not transfer.",
+      "Acquire and verify all five original FDs before staging either saved binary or physical-ID input",
+      "Read/hash this exact plan and verify live registry, boot epoch, KFD empty, model identity and device ownership",
+      "Two GPU-masked validate-input-only preflights"
+    ],
+    "run_limit": "Exactly four original-model C1 requests in frozen ABBA order; stop on first failure",
+    "cpu_temperature_limit_c": 100,
+    "prohibited": [
+      "build",
+      "install",
+      "model hash",
+      "conversion",
+      "tuning",
+      "server",
+      "container",
+      "Terminal Bench",
+      "MTP",
+      "quality-gate veto",
+      "foreign cleanup"
+    ],
+    "closure": [
+      "Collect and hash complete evidence set",
+      "Independent CPU review of canonical timers and separate PP/TG outputs; no quality/output equality veto",
+      "Retire only owned processes/groups and perform two external scans while retaining all five FDs",
+      "Strong closure, release all five FDs, verify external keeper release, send final notices"
+    ],
+    "future_grant": false
+  },
+  "measurement_contract": {
+    "attribution": "The candidate is prefill-dispatched. Record PP as the causal metric and TG separately as a guard; small positive PP movement remains a candidate and independent numerical/output diagnostics do not veto its performance sample.",
+    "comparison": "ABBA, same physical IDs, same binary pair, source and runtime options; retain every actual exit, partial output and canonical timing record.",
+    "promotion": "No default change from this screen alone; compare to the 428.6 PP reference and compose only after this toggle is independently reviewed.",
+    "gpu_run_performed": false,
+    "model_opened": false
+  },
+  "source_sha256": "7b0d56e86c64b7328a1f0d0ef3fc1d93aa3a87e9242b50e39fb6b1c88662f35d",
+  "supersedes": {
+    "plan": "glm53-kyojin-iq2-prefetch-depth2-core16k-157-20261012-r1",
+    "reason": "The previous candidate used a runtime-indexed [slot][row] array; exact function-level codegen showed an 8 KiB LDS frame. The replacement has different source and binary hashes and requires fresh coordination."
+  },
+  "q2_predecessor": {
+    "window": "halo-q2-next-chunk8k-20261012-r1",
+    "strong_closure_sha256": "d004aa46e7c8ae0e08cbee1bfc9765bb65540cc0ead3de4af2d7d76afa3b75cb",
+    "five_fd_release_sha256": "9fa3e9b8a63f01efd806bb1141e4781ae571b6b28b86775ac14d6b7f199b6012"
+  }
+}

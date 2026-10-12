@@ -49,5 +49,11 @@ must not be staged.
   variable `[[maybe_unused]]` corrected it.
 - The `uint4`-pair iteration built, then was replaced before qualification
   after static code showed private scratch.
+- The first final-plan/hash validation command exited 1 because its helper
+  treated a binary path string as a `pathlib.Path` when reading the CMake cache
+  (`AttributeError: 'str' object has no attribute 'parent'`). The corrected
+  validation then exited 0 and verified the plan/source/binary hashes,
+  `--build-info` exits, 68 effective options per arm and the single intended
+  cache delta.
 
 See [the machine-readable receipt](../../config/glm53-kyojin-iq2-prefetch-depth2-regslots-codegen-20261012-r1.json).

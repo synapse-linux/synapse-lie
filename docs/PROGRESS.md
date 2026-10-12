@@ -24,9 +24,13 @@ The corrected candidate/control builds pass, as does the routed target with
 scale reuse disabled. This makes the prefetch schedule a stronger GPU screen
 candidate, but static counts are not performance evidence. The prior frozen r1
 plan refers to superseded binaries and must not be run. Fresh plan-specific
-Q2/Point coordination and five-FD runtime checks are pending; no `.157` stage
-or run has started.
+Q2/Point coordination has been requested for replacement r2 plan
+(`27135e111d5b521f2a88604fe6c68fc8261c860ade08e098a109c438b7d35375`);
+Q2/main supplied its exact declaration and GLM read ACK, while Point's
+declaration and READ ACK remain pending. Fresh five-FD runtime checks are also
+pending; no `.157` stage or run has started.
 [Corrected codegen receipt](../config/glm53-kyojin-iq2-prefetch-depth2-regslots-codegen-20261012-r1.json),
+[replacement r2 plan](../config/glm53-kyojin-iq2-prefetch-depth2-core16k-157-20261012-r2.json),
 [prior r1 plan, superseded](../config/glm53-kyojin-iq2-prefetch-depth2-core16k-157-20261012-r1.json).
 The pinned Kyojin source also confirms two distinct transfers: a two-set A/W
 register ring and one-row-group-ahead activation-fragment loads. LIE currently
