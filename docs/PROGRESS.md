@@ -11127,3 +11127,17 @@ two-slot case with different row counts/parities and transactional refusal of
 a stale ticket. This binds PLE state only; it does not yet join token IDs,
 QSA/GDN cache/state tables, forward completion or per-slot commit in the
 runtime.
+
+The same layer now preflights QSA cohort tables against every active State:
+the table segment's absolute position and row count, per-slot position loan and
+actual cache capacity must match, and each QSA ordinal's six pointer loans
+must identify that slot's original K/V/scales/index/pooled planes. It also
+checks all 36 recurrent layers share one correctly ordered GDN-cycle ticket,
+and that all 48 layers have enough joined-row scratch on the same stream.
+After full preflight it specializes QSA to the cohort row count and maximum
+per-slot cache capacity, so subsequent workspace planning sees the actual
+joined shape. The two-slot fixture uses different positions and cache
+capacities, verifies binding, and rejects both a stale ticket and a swapped
+cache pointer without partially changing descriptors. This is still a binder:
+the runtime does not yet stage joined IDs/PLE rows, start/settle the GDN cycle,
+enqueue the shared forward or commit individual States.

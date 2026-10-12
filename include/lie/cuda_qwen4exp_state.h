@@ -7,6 +7,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
+#define LIE_CUDA_QWEN4EXP_COHORT_MAX_SLOTS 16u
 /* Adapts the validated Qwen4Exp autoregressive schedule to LIE's shared
  * dynamic state/cache implementation. Capacity cannot exceed model context;
  * this does not create model weights or an inference graph. */
@@ -61,6 +62,15 @@ lie_status lie_cuda_qwen4exp_ple_cohort_bind_states(
     const lie_cuda_qwen_state_ticket *,const uint32_t *,
     const lie_cuda_span *,uint32_t,lie_cuda_qwen4exp_ple_cohort_args *,
     lie_error *);
+/* Verify and specialize every QSA multi-storage binding for the same ACTIVE
+ * decode cohort. The prebuilt AttnStep tables must name each slot's exact
+ * position, capacity and original KV/index/pooled loans. On success, QSA
+ * descriptors carry the joined row count and first slot's common position;
+ * decoder/kernel preflight remains responsible for device-table integrity. */
+lie_status lie_cuda_qwen4exp_qsa_cohort_bind_states(
+    const lie_qwen4exp_gguf *,lie_cuda_qwen_state *const *,
+    const lie_cuda_qwen_state_ticket *,uint32_t,
+    lie_cuda_qwen4exp_decoder_layer *,uint32_t,uint32_t,lie_error *);
 lie_status lie_cuda_qwen4exp_compute_bind_state_mode(
     lie_cuda_qwen4exp_compute_args *,lie_cuda_qwen_state *,
     lie_cuda_qwen_state_ticket,lie_cuda_qwen4exp_decoder_layer *,

@@ -380,6 +380,224 @@ lie_status lie_cuda_qwen4exp_ple_cohort_bind_states(
     next.segments=cohort->segments;*cohort=next;return LIE_OK;
 }
 
+static int same_loan(lie_row_pointer_loan loan,lie_cuda_span span) {
+    return loan.address==(uint64_t)(uintptr_t)span.data&&loan.bytes==span.bytes;
+}
+static int valid_host(const void *p,uint64_t bytes,size_t alignment) {
+    uintptr_t at=(uintptr_t)p;
+    return at&&at%alignment==0u&&bytes<=SIZE_MAX&&bytes<=UINTPTR_MAX-at;
+}
+
+lie_status lie_cuda_qwen4exp_qsa_cohort_bind_states(
+    const lie_qwen4exp_gguf *model,lie_cuda_qwen_state *const *states,
+    const lie_cuda_qwen_state_ticket *tickets,uint32_t count,
+    lie_cuda_qwen4exp_decoder_layer *layers,uint32_t layer_count,
+    uint32_t mode,lie_error *e) {
+    if(!model||!states||!tickets||!layers||!count||
+       count>LIE_CUDA_QWEN4EXP_COHORT_MAX_SLOTS||
+       !valid_host(states,(uint64_t)count*sizeof(*states),_Alignof(lie_cuda_qwen_state *))||
+       !valid_host(tickets,(uint64_t)count*sizeof(*tickets),_Alignof(lie_cuda_qwen_state_ticket))||
+       !valid_host(layers,(uint64_t)layer_count*sizeof(*layers),_Alignof(lie_cuda_qwen4exp_decoder_layer))||
+       layer_count!=LIE_QWEN4EXP_Q2_LAYERS||mode!=LIE_CUDA_QMM_DECODE)
+        return fail(e,LIE_INVALID,"Invalid Qwen4Exp QSA cohort state binding arguments");
+    const lie_qwen4exp_config *profile=lie_qwen4exp_gguf_config(model);
+    lie_qwen_mlx_config expected;
+    lie_status status=lie_qwen4exp_state_config(model,&expected,e);
+    if(status!=LIE_OK)return status;
+    if(!profile||profile->trunk_layers!=layer_count||expected.layers!=layer_count||
+       expected.ple_count!=1u||!profile->context_length)
+        return fail(e,LIE_INVALID,"Qwen4Exp QSA cohort has no validated AR model profile");
+
+    lie_cuda_qwen_state_view views[LIE_CUDA_QWEN4EXP_COHORT_MAX_SLOTS];
+    lie_cuda_qwen_state_status snapshots[LIE_CUDA_QWEN4EXP_COHORT_MAX_SLOTS];
+    uint32_t capacities[LIE_CUDA_QWEN4EXP_COHORT_MAX_SLOTS];
+    uint32_t kv_bits[LIE_CUDA_QWEN4EXP_COHORT_MAX_SLOTS];
+    uint32_t total_rows=0,max_capacity=0;void *stream=NULL;
+    for(uint32_t slot=0;slot<count;++slot) {
+        if(!states[slot]||tickets[slot].owner!=states[slot]||!tickets[slot].generation)
+            return fail(e,LIE_INVALID,"Invalid Qwen4Exp QSA cohort State ticket");
+        for(uint32_t prior=0;prior<slot;++prior)if(states[prior]==states[slot])
+            return fail(e,LIE_INVALID,"Qwen4Exp QSA cohort repeats a request State");
+        const lie_qwen_mlx_config *state_config=NULL;
+        const lie_cuda_qwen_state_options *options=NULL;
+        status=lie_cuda_qwen_state_configuration(states[slot],&state_config,&options,e);
+        if(status!=LIE_OK)return status;
+        if(!state_config||!same_state_config(state_config,&expected)||!options||
+           options->capacity>profile->context_length||!options->max_rows||options->rope_axes)
+            return fail(e,LIE_INVALID,"Qwen4Exp QSA cohort slot uses an incompatible State profile");
+        status=lie_cuda_qwen_state_snapshot(states[slot],&snapshots[slot],e);
+        if(status!=LIE_OK)return status;
+        lie_cuda_qwen_state_status *state=&snapshots[slot];
+        if(state->phase!=LIE_QWEN_STATE_ACTIVE||state->generation!=tickets[slot].generation||
+           !state->rows||state->rows>options->max_rows||state->current>1u||
+           state->position>profile->context_length||
+           state->rows>profile->context_length-state->position||
+           state->rows>UINT32_MAX-total_rows)
+            return fail(e,LIE_INVALID,"Qwen4Exp QSA cohort slot is not a valid active window");
+        status=lie_cuda_qwen_state_borrow(states[slot],&views[slot],e);
+        if(status!=LIE_OK)return status;
+        if(!views[slot].stream||views[slot].current!=state->current||
+           views[slot].rows!=state->rows||!views[slot].layers||
+           !span_has(views[slot].position,sizeof(uint32_t)))
+            return fail(e,LIE_INVALID,"Qwen4Exp QSA cohort State view is incomplete");
+        if(slot==0u)stream=views[slot].stream;
+        else if(stream!=views[slot].stream)
+            return fail(e,LIE_INVALID,"Qwen4Exp QSA cohort States use different CUDA queues");
+        status=lie_cuda_qwen_state_cache_capacity(states[slot],&capacities[slot],e);
+        if(status!=LIE_OK)return status;
+        kv_bits[slot]=options->kv_bits;
+        if(capacities[slot]<state->position+state->rows||
+           capacities[slot]>profile->context_length)
+            return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp QSA cohort slot cache does not cover its window");
+        if(capacities[slot]>max_capacity)max_capacity=capacities[slot];
+        total_rows+=state->rows;
+    }
+    if(total_rows>65535u)
+        return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp QSA cohort exceeds original signed row-table limits");
+
+    uint32_t ordinal=0,recurrent_ordinal=0;
+    lie_cuda_gdn_cycle *cycle_owner=NULL;lie_pending_rows_ticket cycle_ticket={0};
+    for(uint32_t index=0;index<layer_count;++index) {
+        const lie_qwen4exp_layer *fact=lie_qwen4exp_gguf_layer(model,index);
+        if(!fact||layers[index].abi_version!=LIE_CUDA_QWEN4EXP_DECODER_ABI||
+           layers[index].struct_bytes!=sizeof(layers[index])||
+           layers[index].kind!=fact->kind)
+            return fail(e,LIE_INVALID,"Qwen4Exp cohort graph differs from the model layer order");
+        if(fact->kind==LIE_QWEN4EXP_RECURRENT) {
+            lie_cuda_qwen4exp_recurrent_layer_args *op=layers[index].operation.recurrent;
+            const void *streams[]={op?op->attention_readout.stream:NULL,
+                op?op->recurrent.stream:NULL,op?op->recurrent.gdn.stream:NULL,
+                op?op->attention_writeback.stream:NULL,op?op->ffn.readout.stream:NULL,
+                op?op->ffn.moe.stream:NULL,op?op->ffn.grouped_writeback.stream:NULL};
+            if(!op||op->abi_version!=LIE_CUDA_QWEN4EXP_RECURRENT_LAYER_ABI||
+               op->struct_bytes!=sizeof(*op)||!op->multi_cycle||
+               !streams_match(stream,streams,(uint32_t)(sizeof(streams)/sizeof(streams[0])))||
+               op->recurrent.rows<total_rows||op->recurrent.gdn.rows<total_rows||
+               op->attention_readout.rows<total_rows||
+               op->ffn.readout.rows<total_rows||op->ffn.moe.rows<total_rows||
+               op->attention_writeback.rows<total_rows||
+               op->ffn.grouped_writeback.rows<total_rows)
+                return fail(e,LIE_BUFFER_SMALL,"Qwen4Exp recurrent layer lacks cohort-sized scratch or GDN cycle binding");
+            const lie_cuda_qwen4exp_gdn_multi_binding *mb=op->multi_cycle;
+            if(mb->abi_version!=LIE_CUDA_QWEN4EXP_GDN_MULTI_BINDING_ABI||
+               mb->struct_bytes!=sizeof(*mb)||mb->reserved||!mb->owner||
+               mb->cycle_layer!=recurrent_ordinal||!mb->ticket.generation||
+               (recurrent_ordinal&&
+                (mb->owner!=cycle_owner||mb->ticket.owner!=cycle_ticket.owner||
+                 mb->ticket.generation!=cycle_ticket.generation)))
+                return fail(e,LIE_INVALID,"Qwen4Exp GDN cohort binding does not match recurrent layer order");
+            if(!recurrent_ordinal){cycle_owner=mb->owner;cycle_ticket=mb->ticket;}
+            ++recurrent_ordinal;
+            continue;
+        }
+        if(fact->kind!=LIE_QWEN4EXP_QSA_ATTENTION)
+            return fail(e,LIE_INVALID,"Unsupported Qwen4Exp cohort layer kind");
+        lie_cuda_qwen4exp_attention_layer_args *op=layers[index].operation.attention;
+        const void *streams[]={op?op->attention_readout.stream:NULL,
+            op?op->attention.stream:NULL,op?op->attention.prep.stream:NULL,
+            op?op->attention.index.stream:NULL,op?op->attention.selection.stream:NULL,
+            op?op->attention.attention.stream:NULL,op?op->attention.gate.stream:NULL,
+            op?op->attention_writeback.stream:NULL,op?op->ffn.readout.stream:NULL,
+            op?op->ffn.moe.stream:NULL,op?op->ffn.grouped_writeback.stream:NULL};
+        if(!op||op->abi_version!=LIE_CUDA_QWEN4EXP_ATTENTION_LAYER_ABI||
+           op->struct_bytes!=sizeof(*op)||!op->multi_storage||
+           !streams_match(stream,streams,(uint32_t)(sizeof(streams)/sizeof(streams[0])))||
+           op->attention.tile_rows||op->attention.tile_control.data||op->attention.tile_control.bytes||
+           op->attention.rows<total_rows||op->attention_readout.rows<total_rows||
+           op->attention.prep.rows<total_rows||op->attention.index.rows<total_rows||
+           op->attention.selection.rows<total_rows||op->attention.attention.rows<total_rows||
+           op->attention.gate.rows<total_rows||
+           op->ffn.readout.rows<total_rows||op->ffn.moe.rows<total_rows||
+           op->attention_writeback.rows<total_rows||
+           op->ffn.grouped_writeback.rows<total_rows)
+            return fail(e,LIE_BUFFER_SMALL,"Qwen4Exp QSA layer lacks cohort storage or scratch");
+        const lie_cuda_attn_multi_storage_binding *storage=op->multi_storage;
+        const lie_cuda_attn_multi_binding *binding=storage->binding;
+        if(storage->abi_version!=LIE_CUDA_ATTN_MULTI_STORAGE_BINDING_ABI||
+           storage->struct_bytes!=sizeof(*storage)||!binding||
+           binding->abi_version!=LIE_CUDA_ATTN_MULTI_BINDING_ABI||
+           binding->struct_bytes!=sizeof(*binding)||binding->layer!=ordinal||
+           binding->tables.abi_version!=LIE_ROW_TABLES_ABI||
+           binding->tables.struct_bytes!=sizeof(binding->tables)||
+           binding->tables.streams!=count||binding->tables.layers!=profile->full_attention_layers||
+           binding->tables.pointer_fields!=6u||binding->tables.auxiliary_fields||
+           binding->tables.pointer_alignment<16u||
+           binding->tables.segments.bytes<(uint64_t)count*sizeof(lie_row_tables_segment)||
+           !valid_host(binding->tables.segments.data,
+               (uint64_t)count*sizeof(lie_row_tables_segment),
+               _Alignof(lie_row_tables_segment))||
+           binding->positions.bytes<(uint64_t)count*sizeof(lie_cuda_span)||
+           !valid_host(binding->positions.data,(uint64_t)count*sizeof(lie_cuda_span),
+               _Alignof(lie_cuda_span))||
+           !valid_host(storage->capacities.data,(uint64_t)count*sizeof(uint32_t),_Alignof(uint32_t))||
+           storage->capacities.bytes!=(uint64_t)count*sizeof(uint32_t))
+            return fail(e,LIE_INVALID,"Qwen4Exp QSA cohort table metadata does not match its model ordinal or slots");
+        const lie_row_tables_segment *segments=binding->tables.segments.data;
+        const lie_cuda_span *positions=binding->positions.data;
+        const uint32_t *actual_capacities=storage->capacities.data;
+        const uint32_t layer_bits=op->attention.prep.bits;
+        const uint64_t pointer_bytes=(uint64_t)profile->full_attention_layers*
+            6u*sizeof(lie_row_pointer_loan);
+        for(uint32_t slot=0;slot<count;++slot) {
+            const lie_cuda_qwen_state_status *state=&snapshots[slot];
+            const lie_cuda_qwen_layer_state *sl=&views[slot].layers[index];
+            if(kv_bits[slot]!=layer_bits||segments[slot].first!=state->position||segments[slot].rows!=state->rows||
+               positions[slot].data!=views[slot].position.data||
+               positions[slot].bytes!=views[slot].position.bytes||
+               actual_capacities[slot]!=capacities[slot]||
+               segments[slot].pointers.bytes<pointer_bytes||
+               !valid_host(segments[slot].pointers.data,pointer_bytes,
+                   _Alignof(lie_row_pointer_loan)))
+                return fail(e,LIE_INVALID,"Qwen4Exp QSA cohort segment differs from an active State window");
+            const lie_row_pointer_loan *loans=(const lie_row_pointer_loan *)
+                ((const unsigned char *)segments[slot].pointers.data+
+                 (uint64_t)ordinal*6u*sizeof(lie_row_pointer_loan));
+            if(!same_loan(loans[0],sl->k)||!same_loan(loans[1],sl->v)||
+               (layer_bits&&(!same_loan(loans[2],sl->k_scales)||
+                          !same_loan(loans[3],sl->v_scales)))||
+               (!layer_bits&&(loans[2].address||loans[2].bytes||
+                            loans[3].address||loans[3].bytes))||
+               !same_loan(loans[4],sl->index_keys)||!same_loan(loans[5],sl->pooled))
+                return fail(e,LIE_INVALID,"Qwen4Exp QSA cohort pointer table does not name the slot's original cache loans");
+        }
+        ++ordinal;
+    }
+    if(ordinal!=profile->full_attention_layers||recurrent_ordinal!=profile->recurrent_layers)
+        return fail(e,LIE_INVALID,"Qwen4Exp cohort QSA layer count differs from model metadata");
+
+    /* Preflight has succeeded for every slot/layer. The remaining updates
+     * specialize descriptors and cannot fail. */
+    for(uint32_t index=0;index<layer_count;++index) {
+        if(layers[index].kind==LIE_QWEN4EXP_RECURRENT) {
+            lie_cuda_qwen4exp_recurrent_layer_args *op=layers[index].operation.recurrent;
+            op->recurrent.rows=op->recurrent.gdn.rows=total_rows;
+            op->recurrent.gdn.mode=LIE_CUDA_QMM_DECODE;
+            op->attention_readout.rows=op->attention_writeback.rows=total_rows;
+            op->ffn.readout.rows=op->ffn.moe.rows=op->ffn.grouped_writeback.rows=total_rows;
+            op->attention_readout.mode=op->ffn.readout.mode=op->ffn.moe.mode=LIE_CUDA_QMM_DECODE;
+            op->ffn.grouped_writeback.expert_output_f32=1u;
+        } else {
+            lie_cuda_qwen4exp_attention_layer_args *op=layers[index].operation.attention;
+            op->attention.rows=op->attention.prep.rows=op->attention.index.rows=
+                op->attention.selection.rows=op->attention.attention.rows=total_rows;
+            op->attention.gate.rows=total_rows;op->attention.mode=LIE_CUDA_QMM_DECODE;
+            op->attention.prep.capacity=op->attention.index.capacity=
+                op->attention.selection.capacity=op->attention.attention.capacity=max_capacity;
+            op->attention.prep.context=op->attention.index.context=
+                op->attention.selection.context=op->attention.attention.context=max_capacity;
+            op->attention.prep.position=views[0].position;
+            op->attention.index.position=views[0].position;
+            op->attention.selection.position=views[0].position;
+            op->attention.attention.position=views[0].position;
+            op->attention_readout.rows=op->attention_writeback.rows=total_rows;
+            op->ffn.readout.rows=op->ffn.moe.rows=op->ffn.grouped_writeback.rows=total_rows;
+            op->attention_readout.mode=op->ffn.readout.mode=op->ffn.moe.mode=LIE_CUDA_QMM_DECODE;
+            op->ffn.grouped_writeback.expert_output_f32=1u;
+        }
+    }
+    return LIE_OK;
+}
+
 lie_status lie_cuda_qwen4exp_compute_bind_state_mode(
     lie_cuda_qwen4exp_compute_args *compute,lie_cuda_qwen_state *state,
     lie_cuda_qwen_state_ticket ticket,lie_cuda_qwen4exp_decoder_layer *layers,

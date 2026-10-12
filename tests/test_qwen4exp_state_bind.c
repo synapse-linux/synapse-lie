@@ -282,6 +282,128 @@ int main(void) {
         assert(!memcmp(&preserved,&segments[0],sizeof(preserved)));
         state.status.rows=ROWS;state.view.rows=ROWS;
     }
+    {
+        struct lie_cuda_qwen_state peer;
+        lie_cuda_qwen_layer_state peer_layers[LAYERS];
+        lie_cuda_qwen_ple_state peer_ple[1];
+        lie_cuda_qwen4exp_gdn_multi_binding cycle_bindings[LAYERS]={0};
+        lie_cuda_gdn_cycle *cycle_owner=(lie_cuda_gdn_cycle *)(uintptr_t)0x77000000u;
+        lie_cuda_attn_multi_binding multi_bindings[model_config.full_attention_layers];
+        lie_cuda_attn_multi_storage_binding storage_bindings[model_config.full_attention_layers];
+        lie_row_tables_segment table_segments[2]={0};
+        lie_row_pointer_loan table_loans[2][12u*6u];
+        lie_cuda_span position_spans[2],dummy_device_i32=span(0x75000000u,8192u);
+        lie_cuda_span dummy_device_ptrs=span(0x75010000u,16384u);
+        uint32_t cache_capacities[2]={CAPACITY,CAPACITY/2u};
+        memcpy(peer_layers,state_layers,sizeof(peer_layers));
+        memcpy(peer_ple,state_ple,sizeof(peer_ple));
+        for(uint32_t layer=RECURRENT;layer<LAYERS;++layer) {
+            uintptr_t base=(uintptr_t)0x200000000u+(uintptr_t)layer*0x200000u;
+            const uint64_t kv_bytes=(uint64_t)(CAPACITY/2u)*512u;
+            peer_layers[layer].k=span(base+0x1000u,kv_bytes);
+            peer_layers[layer].v=span(base+0x81000u,kv_bytes);
+            peer_layers[layer].k_scales=span(base+0x101000u,(uint64_t)(CAPACITY/2u)*32u);
+            peer_layers[layer].v_scales=span(base+0x121000u,(uint64_t)(CAPACITY/2u)*32u);
+            peer_layers[layer].index_keys=span(base+0x141000u,(uint64_t)(CAPACITY/2u)*256u);
+            peer_layers[layer].pooled=span(base+0x1c1000u,(uint64_t)(CAPACITY/8u)*256u);
+        }
+        peer=state;peer.status=(lie_cuda_qwen_state_status){.position=77u,.rows=1u,
+            .current=0u,.generation=51u,.phase=LIE_QWEN_STATE_ACTIVE};
+        peer.cache_capacity=CAPACITY/2u;
+        peer.view.position=span(0x76000000u,4u);peer.view.rows=1u;
+        peer.view.current=0u;peer.view.layers=peer_layers;peer.view.ple=peer_ple;
+        state.status=(lie_cuda_qwen_state_status){.position=1024u,.rows=1u,
+            .current=1u,.generation=42u,.phase=LIE_QWEN_STATE_ACTIVE};
+        state.view.rows=1u;state.view.current=1u;
+        lie_cuda_qwen_state *members[]={&state,&peer};
+        lie_cuda_qwen_state_ticket tickets[]={{&state,42u},{&peer,51u}};
+        position_spans[0]=state.view.position;position_spans[1]=peer.view.position;
+        for(uint32_t slot=0;slot<2u;++slot) {
+            table_segments[slot]=(lie_row_tables_segment){.first=slot?77u:1024u,
+                .rows=1u,.pointers={(void *)&table_loans[slot][0],
+                    sizeof(table_loans[slot])}};
+        }
+        uint32_t ordinal=0;
+        for(uint32_t layer=RECURRENT;layer<LAYERS;++layer,++ordinal) {
+            for(uint32_t slot=0;slot<2u;++slot) {
+                const lie_cuda_qwen_layer_state *sl=slot?&peer_layers[layer]:&state_layers[layer];
+                lie_cuda_span fields[]={sl->k,sl->v,sl->k_scales,sl->v_scales,
+                    sl->index_keys,sl->pooled};
+                for(uint32_t field=0;field<6u;++field)
+                    table_loans[slot][ordinal*6u+field]=(lie_row_pointer_loan){
+                        (uint64_t)(uintptr_t)fields[field].data,fields[field].bytes};
+            }
+            uint32_t q=ordinal;
+            multi_bindings[q]=(lie_cuda_attn_multi_binding){
+                .abi_version=LIE_CUDA_ATTN_MULTI_BINDING_ABI,
+                .struct_bytes=sizeof(multi_bindings[q]),.layer=ordinal,
+                .tables={.abi_version=LIE_ROW_TABLES_ABI,
+                    .struct_bytes=sizeof(lie_row_tables_args),.streams=2,
+                    .layers=model_config.full_attention_layers,.pointer_fields=6,
+                    .pointer_alignment=16,
+                    .segments={(void *)table_segments,sizeof(table_segments)}},
+                .device_ints=dummy_device_i32,.device_pointers=dummy_device_ptrs,
+                .positions={(void *)position_spans,sizeof(position_spans)}};
+            storage_bindings[q]=(lie_cuda_attn_multi_storage_binding){
+                .abi_version=LIE_CUDA_ATTN_MULTI_STORAGE_BINDING_ABI,
+                .struct_bytes=sizeof(storage_bindings[q]),.binding=&multi_bindings[q],
+                .capacities={(void *)cache_capacities,sizeof(cache_capacities)},
+                .device_capacities=span(0x75020000u,sizeof(cache_capacities))};
+            attention[layer].multi_storage=&storage_bindings[q];
+        }
+        for(uint32_t layer=0;layer<RECURRENT;++layer) {
+            cycle_bindings[layer]=(lie_cuda_qwen4exp_gdn_multi_binding){
+                .abi_version=LIE_CUDA_QWEN4EXP_GDN_MULTI_BINDING_ABI,
+                .struct_bytes=sizeof(cycle_bindings[layer]),.cycle_layer=layer,
+                .owner=cycle_owner,.ticket={.owner=(const lie_pending_rows *)cycle_owner,
+                    .generation=9u}};
+            recurrent[layer].multi_cycle=&cycle_bindings[layer];
+            recurrent[layer].recurrent.rows=64u;
+            recurrent[layer].recurrent.gdn.rows=64u;
+            recurrent[layer].attention_readout.rows=64u;
+            recurrent[layer].attention_writeback.rows=64u;
+            recurrent[layer].ffn.readout.rows=64u;
+            recurrent[layer].ffn.moe.rows=64u;
+            recurrent[layer].ffn.grouped_writeback.rows=64u;
+        }
+        for(uint32_t layer=RECURRENT;layer<LAYERS;++layer) {
+            attention[layer].attention.rows=64u;
+            attention[layer].attention.tile_rows=0u;
+            attention[layer].attention.tile_control=(lie_cuda_span){0};
+            attention[layer].attention.prep.rows=64u;
+            attention[layer].attention.index.rows=64u;
+            attention[layer].attention.selection.rows=64u;
+            attention[layer].attention.attention.rows=64u;
+            attention[layer].attention.gate.rows=64u;
+            attention[layer].attention_readout.rows=64u;
+            attention[layer].attention_writeback.rows=64u;
+            attention[layer].ffn.readout.rows=64u;
+            attention[layer].ffn.moe.rows=64u;
+            attention[layer].ffn.grouped_writeback.rows=64u;
+        }
+        assert(lie_cuda_qwen4exp_qsa_cohort_bind_states(&model,members,
+            tickets,2,layers,LAYERS,LIE_CUDA_QMM_DECODE,NULL)==LIE_OK);
+        assert(attention[RECURRENT].attention.rows==2u&&
+            attention[RECURRENT].attention.prep.position.data==state.view.position.data&&
+            attention[RECURRENT].attention.index.position.data==state.view.position.data&&
+            attention[RECURRENT].attention.tile_rows==0u&&
+            attention[RECURRENT].attention.prep.capacity==CAPACITY&&
+            attention[RECURRENT].attention.attention.capacity==CAPACITY&&
+            recurrent[0].recurrent.rows==2u&&
+            recurrent[0].ffn.grouped_writeback.expert_output_f32==1u);
+        lie_cuda_span prior_position=attention[RECURRENT].attention.prep.position;
+        tickets[1].generation++;
+        assert(lie_cuda_qwen4exp_qsa_cohort_bind_states(&model,members,
+            tickets,2,layers,LAYERS,LIE_CUDA_QMM_DECODE,NULL)==LIE_INVALID);
+        assert(attention[RECURRENT].attention.prep.position.data==prior_position.data&&
+            attention[RECURRENT].attention.rows==2u);
+        tickets[1].generation--;
+        table_loans[1][0].address++;
+        assert(lie_cuda_qwen4exp_qsa_cohort_bind_states(&model,members,
+            tickets,2,layers,LAYERS,LIE_CUDA_QMM_DECODE,NULL)==LIE_INVALID);
+        assert(attention[RECURRENT].attention.rows==2u);
+        init_descriptors(layers,&ple,&stream_marker,8);
+    }
     assert(lie_cuda_qwen4exp_decoder_bind_state(&model,&state,
         (lie_cuda_qwen_state_ticket){&state,42},layers,LAYERS,&ple,NULL)==LIE_OK);
     assert(recurrent[0].attention_readout.rows==ROWS);
