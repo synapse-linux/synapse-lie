@@ -11330,3 +11330,9 @@ C17 runtime syntax and `git diff --check` pass; the six focused cohort contracts
 and compute composition pass normally and under ASan/UBSan. LeakSanitizer needs
 `ASAN_OPTIONS=detect_leaks=0` in this environment; no GPU execution was
 performed.
+
+The runtime now also keeps a separate 36-layer GDN bank selector for each
+request slot, advances it only after a committed serial window, and resets it
+when that slot is recycled. This preserves GDN parity as an independent state
+variable for the pending joined admission path. The runtime syntax check passes;
+the selector is not yet consumed by collective orchestration.

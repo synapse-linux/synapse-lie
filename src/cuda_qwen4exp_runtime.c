@@ -32,6 +32,10 @@ struct lie_cuda_qwen4exp_runtime {
     lie_cuda_qwen_state *state;
     lie_cuda_qwen_state **states;
     uint32_t state_count,state_slots,active_slot;
+    /* GDN's convolution/recurrent ping-pong owner advances independently of
+     * the State KV/PLE current-bank selector. Keep one selector per recurrent
+     * layer and request slot for the joined-cycle adapter. */
+    uint32_t cohort_gdn_banks[16][LIE_CUDA_QWEN4EXP_GDN_COHORT_MAX_LAYERS];
     lie_pending_rows *cohort_gdn_core;
     lie_cuda_gdn_cycle *cohort_gdn_cycle;
     lie_cuda_span cohort_gdn_arena;
@@ -895,6 +899,7 @@ lie_status lie_cuda_qwen4exp_runtime_slot_recycle(
         return fail(e,LIE_INVALID,"Qwen4Exp request State recycling requires an idle valid slot");
     s=graph_cache_clear(r,e);if(s!=LIE_OK)return s;
     s=lie_cuda_qwen_state_recycle(r->states[slot],e);if(s!=LIE_OK)return s;
+    memset(r->cohort_gdn_banks[slot],0,sizeof(r->cohort_gdn_banks[slot]));
     return LIE_OK;
 }
 
@@ -1004,6 +1009,9 @@ lie_status lie_cuda_qwen4exp_runtime_advance(lie_cuda_qwen4exp_runtime *r,
         if(s!=LIE_OK&&!done)return s;
         if(!done)return LIE_OK;
         r->compute_done=1;r->committed=committed;
+        if(committed)for(uint32_t layer=0;
+            layer<LIE_CUDA_QWEN4EXP_GDN_COHORT_MAX_LAYERS;++layer)
+            r->cohort_gdn_banks[r->active_slot][layer]^=1u;
         lie_status cleanup=release_ple(r,e);if(cleanup!=LIE_OK)return cleanup;
         if(s!=LIE_OK&&r->pending_error==LIE_OK) {
             r->pending_error=s;
