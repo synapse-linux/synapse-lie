@@ -1,10 +1,22 @@
 # C17 staged Qwen text graph
 
+October12 the [IQ2 read-only table comparison](../evidence/qwen38-antirez-dgxspark/qwen38-iq2-readonly-model8k-20261012-r1/comparison.json)
+preserves all six 8K/TG256 outputs. Median prefill is 506.549/544.360 tok/s;
+decode is 8.606/9.066 tok/s with overlapping trial ranges. The subsequent trace
+verifies 52 source hashes/all 22 imported-path checks and 26 graph replays.
+The [original tensor inventory and source review](../evidence/qwen38-antirez-dgxspark/qwen38-weight-type-audit-20261012-r3/review.json)
+distinguishes source Q8/IQ2/Q2/F16/F32/BF16 types from derived BF16 views and
+transient MMA operands. Current quantized GEMM still uses three-component
+arithmetic rather than the reference group-dot/scale decode and single-BF16
+prefill strategies. Executed tiling/prefetch/fusion mechanisms therefore do
+not establish complete algorithmic parity. The detailed differences remain
+in the existing [progress record](PROGRESS.md#actual-weight-formats-and-remaining-algorithm-differences).
+
 October12 the shared intermediate-prefill controller now follows the source
 `logits=end==limit` policy. The complete CUDA client links against unchanged
 qualified numerical archives. An8K/TG16 trace confirms16 vocabulary projections
 instead of19 and1,840 F16 upmix calls instead of1,843, while all1,880 dense wide
-calls,192 IQ2/192 Q2 grouped calls and26 graph replays remain active. Two
+calls,192 IQ2/192 Q2 grouped calls and 26 graph replays remain active. Two
 unprofiled8K/TG256 trials preserve the preceding full outputs exactly; focused
 CPU, ASan/UBSan and target-host composition checks pass. The
 [current controller review](../evidence/qwen38-antirez-dgxspark/qwen38-intermediate-head-model-20261012-r1/dispatch-review.json)
@@ -116,7 +128,7 @@ bitwise; all four2K/8K TG16 outputs exactly preserve the pre-fusion checkpoint.
 The common attention-normalization arena loan prevents REC/QSA scratch aliasing;
 the same stream/capture scheduling remains, with52 successful graph replays.
 This confirms execution and token preservation for these cases, not original
-reference parity, physical256K acceptance or comparative performance.
+reference parity, physical 256K acceptance or comparative performance.
 Earlier validation statements below describe their preceding checkpoints.
 
 October 11 r2: the current Antirez runtime and numerical paths below compile

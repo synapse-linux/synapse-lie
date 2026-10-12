@@ -83,7 +83,7 @@ __device__ __forceinline__ float iq2_xxs_value_parts(
     const uint32_t sign7 = (aux >> (7u * sub)) & 127u;
     const uint32_t signs = sign7 ^ ((__popc(sign7) & 1u) << 7u);
     const uint32_t magnitude =
-        (uint32_t)((lie_qwen4exp_iq2xxs_grid[code] >> (8u * lane)) & 255u);
+        (uint32_t)((__ldg(lie_qwen4exp_iq2xxs_grid+code) >> (8u * lane)) & 255u);
     const float d = __half2float(*reinterpret_cast<const __half *>(scale_bytes));
     const float scale = (float)((aux >> 27u) | 1u) * 0.125f;
     const float signed_magnitude = (signs & (1u << lane)) ? -(float)magnitude : (float)magnitude;

@@ -2136,6 +2136,28 @@ unchanged. Benchmark schema v1 adds `prefill_windows`, `prefill_logit_windows`
 and `prefill_no_logits_windows` to identify requested work; these counters are
 host dispatch records, not a replacement for GPU execution traces.
 
+The IQ2 codebook cache adaptation changes no public layout/version, resident
+weight encoding, descriptor, dispatch predicate or mathematical operation.
+The original 2 KiB module table uses immutable global storage and read-only u64
+loads in place of lane-varying constant loads. The all 256-code GPU comparison
+links the identical enhanced fixture to preceding/candidate archives and
+compares 1,830,400 BF16 results byte-for-byte. A matched original-model 8K/TG256
+comparison preserves all six full outputs, and its subsequent trace verifies
+the existing imported paths/fusions/graphs. Median PP improves7.464% in the
+recorded sequential trials; TG ranges overlap. These results do not establish
+original-reference quality, algorithmic parity or physical 256K acceptance.
+
+The original GGUF catalogue has native BF16 token/PLE embeddings, Q8_0 dense
+projections, IQ2_XXS routed gate/up, Q2_K routed down, F16 HC and F32 auxiliary
+tensors. `weights_view` preserves source type and byte extent. The separate
+`weights_bf16_view` exposes an explicit derived runtime representation for 73
+F32 GDN convolution/norm and PLE convolution tensors (3,040,256 device bytes),
+retaining the original F32 spans; it must not be described as their stored
+type. Quantized matrix kernels use transient BF16 components inside their MMA
+implementation without changing original resident matrix encoding. BF16 KV
+storage is a separate state contract. The unbound MTP block's Q4_K/MXFP4
+sources are outside the current AR profile.
+
 The wider-prefill implementation keeps those ABI versions and operand/arena
 layouts. For M>128/N>=128/K64-aligned dense shapes, the host plan now reports
 N128 grid geometry. The numerical kernel uses source-default128x128/eight

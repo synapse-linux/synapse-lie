@@ -4,6 +4,97 @@
 
 ## DGX Spark Antirez Qwen3.8 path — October 12, 2026
 
+The IQ2 cache adaptation replaces lane-varying constant-cache reads with
+immutable global read-only loads. Every original 2,048-byte codebook value and
+the dequantization/K16/component/SwiGLU/rounding order remain unchanged. One
+CUDA unit and one enhanced fixture unit compile, and the complete headless
+client relinks against unchanged qualified objects/archives. Embedded PTX
+confirms byte-identical constant/global tables and read-only u64 loads.
+The baseline and candidate pass all 256-code, distinct gate/up sign/scale,
+16/64-route grouped/direct and poisoned-repeat comparisons: 1,830,400 BF16
+outputs match exactly. Varied cases contain 571 distinct finite outputs, with
+both signs. All 121 original link artifacts and unchanged archive members are
+preserved. [Numeric review](../evidence/qwen38-antirez-dgxspark/qwen38-iq2-readonly-build-numeric-20261012-r2/numeric-review.json)
+and 17 collected hashes verify; release 00:25:27 UTC and fresh closure find own
+trees/groups absent, compute empty, model metadata unchanged and original
+lease free. Failed R1's include-response working-directory error is preserved.
+The matched 8K/TG256 comparison now exits 0: one resident warmup and three
+unprofiled measured trials per client, with identical original weights,
+physical IDs, capacity 262144/chunk 2048/BF16 KV/no MTP/SSD KV, one host and four
+PLE I/O workers. All six full256 outputs preserve the preceding checkpoint.
+
+| IQ2 table path | Median prefill tok/s | Median decode tok/s | Prefill seconds | Decode seconds (255 steps) |
+| --- | ---: | ---: | ---: | ---: |
+| Constant (`51d35e61` controller) | 506.549 | 8.606 | 16.172178 | 29.631936 |
+| Immutable read-only | 544.360 | 9.066 | 15.048874 | 28.125908 |
+
+Prefill improves 7.464% in these sequential trials. Decode median improves 5.355%,
+but its ranges overlap (8.552..8.989 versus 8.932..9.389 tok/s); a decode gain is
+not statistically established. The subsequent 8K/TG16 trace preserves its exact
+prefix and verifies all 22 imported-path checks against 52 source hashes:
+16 vocabulary projections/three omitted intermediate heads, 1,840 F16 upmix,
+1,880 dense wide, 192 IQ2/192 Q2 grouped calls, 912 within-layer/874 inter-layer
+norm fusions and 26 graph replays. See the [full comparison](../evidence/qwen38-antirez-dgxspark/qwen38-iq2-readonly-model8k-20261012-r1/comparison.json)
+and [dispatch review](../evidence/qwen38-antirez-dgxspark/qwen38-iq2-readonly-model8k-20261012-r1/dispatch-review.json).
+Collection verifies 30 artifact hashes, release 00:33:46 UTC; fresh two-scan
+closure finds owned groups absent, compute empty, model metadata unchanged and
+the original lease free. No future grant remains. Original-reference quality,
+physical 256K acceptance and HTTP integration remain open. The existing
+ten-item/four-item numerical-mechanism checklists are unchanged.
+
+### Actual weight formats and remaining algorithm differences
+
+The requested [read-only GGUF header/source audit](../evidence/qwen38-antirez-dgxspark/qwen38-weight-type-audit-20261012-r3/review.json)
+records all 1,256 tensor descriptors from the original `.158` file. The directory
+ends at 11,025,350 bytes; no tensor payload is read/hashed/converted and CUDA is
+not initialized. Model identity/size/mtime are unchanged. Stored types are:
+
+| Stored format | AR/global tensors used by the profile | Additional unbound MTP block |
+| --- | ---: | ---: |
+| IQ2_XXS | 96 routed gate/up | 0 |
+| Q2_K | 48 routed down | 0 |
+| Q8_0 | 327 dense/output/shared projections | 10 |
+| F16 | 290 HC projections/injections | 8 |
+| F32 | 461 router/norm/GDN/PLE auxiliaries | 11 |
+| BF16 | 2 embedding tables | 0 |
+| Q4_K | 0 | 2 |
+| MXFP4 | 0 | 1 |
+
+The two native BF16 tensors are `token_embd.weight` (1,271,398,400 bytes) and
+the file-backed `per_layer_token_embd.weight` PLE table (102,400,491,520 bytes).
+The loader preserves every original resident descriptor/type/byte extent.
+It separately prepares 73 BF16 runtime views from F32 GDN conv/norm and PLE
+convolution tensors, totalling 3,040,256 device bytes; their original F32
+sources remain resident. These explicit casts round auxiliary values. They
+are not BF16 source weights or full dense/expert matrix conversions. All48
+routed gate/up/down and shared dense source formats are verified individually.
+The additional `blk.48` MTP block is not bound by this AR client; its Q4_K/MXFP4
+formats must not be inferred to describe the 48-layer Q2 trunk. The first two
+metadata-audit attempts retain their actual exit 1 because the reporting script
+omitted these auxiliary type IDs; the corrected inventory exits 0.
+
+Source review is against `feature/dgx-spark@89eb38d9`: the current CUDA tree
+adds 19 paths and changes no original numerical CUDA file. Retaining those files
+does not mean the Q2 client dispatches the original affine quantized matmul.
+Different stored encodings require adapting the algorithm to Q8/IQ2/Q2; they
+do not justify leaving the following implementation differences unresolved.
+
+| Path | Spark reference implementation | Current original-GGUF implementation / remaining difference |
+| --- | --- | --- |
+| Quantized decode GEMM | Integer-valued quantized dot followed by ordered group scale/bias FMAs (`qmm_decode.cu`, `experts.cu`). | Dequantize original weights to float, split into three transient BF16 components and perform three MMA component passes. The group-dot/scale epilogue strategy remains to be adapted to each encoding. |
+| Quantized prefill GEMM | Round dequantized weight to one BF16 operand, one FP32 MMA chain over K (`qmm_prefill.cu`). | The adapted Q8/IQ2/Q2 path retains the three-component arithmetic. Source tile shapes/prefetch/register reuse execute, but the operand rounding and multiply strategy differ. |
+| Expert decode scheduling/stores | Warp units cover 32 output columns, direct register epilogues and vectorized non-allocating weight loads. | Four-warp CTAs cover 64 columns per route; fused gate/up stages final accumulators through shared memory. Raw IQ2 block reuse/read-only codebook are active; source work assignment and store strategy remain different. |
+| Routing | Build the shared expert route plan for decode and prefill. | Grouped route planning runs for rows>1; one-row decode follows direct expert IDs. |
+| Down/weighted-combine precision | Decode down retains F32 contributions until HC weighted combination; prefill uses BF16. | Down emits BF16 for both modes before grouped weighted combination. This is an actual rounding-boundary difference, separate from stored Q2 weight type. |
+| Shared numerical mechanisms | GDN/QSA/PLE, graph capture, split-K and HC reductions/fusions. | Imported kernels and adapted paths execute in traces; preserved current tokens establish checkpoint preservation, not complete original-reference numerical parity. |
+| Request/controller integration | Serial request/prefix retention, full sampling and optional startup policies. | C17 asynchronous PLE/compute/state and decode graphs execute; this headless client uses physical IDs/greedy argmax. Full request/cache/sampler and HTTP binding remain separate integration work. |
+
+The extra component passes and expert scheduling differences are source-visible
+work differences. Their contribution to the throughput gap is not quantified
+by source inspection alone. The priority is adapting those numerical paths,
+with explicit rounding contracts; the completed hardware-mechanism checklist
+must not be presented as full algorithmic parity.
+
 The numerical/dispatch qualification below is checkpointed at `07497b8b`.
 A matched N64/wider128 8K comparison passes against its sealed clients:
 TG256, one warmup and three measured trials each, without Nsight. All six
@@ -227,7 +318,7 @@ reports zero errors/warnings. All four2K/8K TG16 model trials preserve the
 retained exact tokens; fusion counts,64,214 kernel calls and52 graph replays
 stay unchanged. The register/shared-memory tradeoff is measured in the trace;
 this is not a qualified throughput gain or original-reference parity.
-Build/numeric r1 preserves its actual exit1: all build/numeric steps exit0,
+Build/numeric r1 preserves its actual exit 1: all build/numeric steps exit0,
 but the final sanitizer executable was outside PATH and did not start. The
 separate absolute-path racecheck passes without repeating build/numeric work.
 [Build collection](../evidence/qwen38-antirez-dgxspark/qwen38-direct-lane-build-numeric-20261011-r1/collection-review.json)
@@ -3109,7 +3200,7 @@ The optional `modern-http-recall` route starts a separately bound server and
 native C benchmark for one cold, two-turn corpus. It records actual server
 context/RoPE/chunk, complete request history, physical calibration, independent
 seeded answer checks and partial/final artifacts. Quality misses retain both
-turns and actual exit1; transport/timeouts and cleanup failures stay separate.
+turns and actual exit 1; transport/timeouts and cleanup failures stay separate.
 Explicit GTT/RAM budgets are required for 512K/1M-capacity windows. The
 [protocol](development/protocols/LONG-CONTEXT-RECALL-GPU-PROTOCOL.md) defines the
 ladder and three distinct seeds, with short controls for each RoPE profile.
@@ -3786,7 +3877,7 @@ changes; kernel bodies, full mask stride and workspace limits are unchanged.
 preserves sources, executable identities, actual exits and all 36 verified
 portable archive members.
 The first source check guessed the base recipe count incorrectly and retains
-actual exit1; the corrected check binds the full recorded set, including KVC.
+actual exit 1; the corrected check binds the full recorded set, including KVC.
 Local HIP 7.2 cross-compilation for `gfx1150` now builds both complete providers
 and links all five consumers, with all four stage exits0 and CPU peak80 C.
 Devices are hidden and no resulting executable or model is run.

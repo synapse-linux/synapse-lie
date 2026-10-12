@@ -204,7 +204,8 @@ done:
 /* The production gate/up ABI has fixed Qwen geometry and a 512-expert source
  * extent. Only ten experts are selected by this fixture; all other rows stay
  * uninitialized and therefore also catch an unexpected route-map read. */
-static int run_gate_up_case(cudaStream_t stream, uint32_t varied,uint32_t route_tile) {
+static int run_gate_up_case(cudaStream_t stream, uint32_t varied,uint32_t route_tile,
+                           FILE *output) {
     allocation x={0},gate_weights={0},up_weights={0},ids={0};
     allocation direct={0},grouped={0},direct_status={0},grouped_status={0};
     allocation members={0},items={0},counts={0};
@@ -242,6 +243,24 @@ static int run_gate_up_case(cudaStream_t stream, uint32_t varied,uint32_t route_
                 ((row*3u+block_index)%6u)*0x400u+(row%7u)*0x20u):UINT16_C(0x3c00);
             memcpy(block,&gate_scale,sizeof(gate_scale));
             memcpy(up_block,&up_scale,sizeof(up_scale));
+            if(varied) {
+                /* Cover every original codebook entry and lane, with distinct
+                 * gate/up signs/scales, rather than varying only grid-zero d. */
+                for(uint32_t group=0;group<8u;++group) {
+                    uint8_t *gate_qs=block+2u+group*8u;
+                    uint8_t *up_qs=up_block+2u+group*8u;
+                    uint32_t gate_aux=((row+block_index+group)%16u)<<28u;
+                    uint32_t up_aux=((row*3u+block_index+group)%16u)<<28u;
+                    for(uint32_t sub=0;sub<4u;++sub) {
+                        gate_qs[sub]=(uint8_t)(row+37u*block_index+53u*group+71u*sub);
+                        up_qs[sub]=(uint8_t)(3u*row+19u*block_index+47u*group+61u*sub+17u);
+                        gate_aux|=((row+11u*block_index+7u*group+29u*sub)&127u)<<(7u*sub);
+                        up_aux|=((5u*row+13u*block_index+23u*group+31u*sub)&127u)<<(7u*sub);
+                    }
+                    memcpy(gate_qs+4u,&gate_aux,sizeof(gate_aux));
+                    memcpy(up_qs+4u,&up_aux,sizeof(up_aux));
+                }
+            }
         }
     if(!device_alloc(&x,input_bytes,host_x)||
        !device_alloc(&ids,id_bytes,host_ids)||
@@ -349,6 +368,7 @@ static int run_gate_up_case(cudaStream_t stream, uint32_t varied,uint32_t route_
                 cudaMemcpyDeviceToHost),"copy repeated IQ2_XXS")&&
             memcmp(host_direct,host_grouped,output_bytes)==0;
     }
+    if(ok&&output&&fwrite(host_direct,1u,output_bytes,output)!=output_bytes)ok=0;
     if(!ok)fprintf(stderr,"IQ2_XXS gate/up grouped/direct/oracle/repeat comparison failed (varied=%u)\n",varied);
 done:
     cudaStreamSynchronize(stream);
@@ -361,7 +381,11 @@ done:
     return ok;
 }
 
-int main(void) {
+int main(int argc,char **argv) {
+    if(argc!=1&&(argc!=3||strcmp(argv[1],"--iq2-output")!=0)) {
+        fputs("Usage: test-qwen4exp-q2-grouped [--iq2-output PATH]\n",stderr);
+        return 2;
+    }
     int devices=0;
     const cudaError_t query=cudaGetDeviceCount(&devices);
     if (query!=cudaSuccess) {
@@ -371,13 +395,18 @@ int main(void) {
     cudaStream_t stream=NULL;
     if (!cuda_ok(cudaStreamCreateWithFlags(&stream,cudaStreamNonBlocking),
                  "create stream")) return 1;
+    FILE *output=argc==3?fopen(argv[2],"wb"):NULL;
+    if(argc==3&&!output) {
+        perror("IQ2 output file");cudaStreamDestroy(stream);return 1;
+    }
     const int q2_down=run_case(stream,16u)&&run_case(stream,0u);
-    const int iq2_gate_up=q2_down&&run_gate_up_case(stream,0u,16u)&&
-        run_gate_up_case(stream,1u,16u)&&run_gate_up_case(stream,0u,0u)&&
-        run_gate_up_case(stream,1u,0u);
+    const int iq2_gate_up=q2_down&&run_gate_up_case(stream,0u,16u,output)&&
+        run_gate_up_case(stream,1u,16u,output)&&run_gate_up_case(stream,0u,0u,output)&&
+        run_gate_up_case(stream,1u,0u,output);
     const int sync_ok=cuda_ok(cudaStreamSynchronize(stream),"final synchronize");
     const int destroy_ok=cuda_ok(cudaStreamDestroy(stream),"destroy stream");
-    if (iq2_gate_up && sync_ok && destroy_ok)
-        puts("{\"scope\":\"synthetic-qwen-q2-prefill-experts\",\"q2_k_down_grouped_vs_direct_exact\":true,\"iq2_xxs_gate_up_grouped_vs_direct_exact\":true,\"bf16_oracles\":true,\"distinct_gate_up_repeat_exact\":true,\"route_tiles\":[16,64],\"gate_rows\":65,\"wide_route_weight_reuse\":true,\"grouped_n128\":true,\"down_output_rows\":137}");
-    return q2_down&&iq2_gate_up&&sync_ok&&destroy_ok?0:1;
+    const int output_ok=!output||fclose(output)==0;
+    if (iq2_gate_up && sync_ok && destroy_ok && output_ok)
+        puts("{\"scope\":\"synthetic-qwen-q2-prefill-experts\",\"q2_k_down_grouped_vs_direct_exact\":true,\"iq2_xxs_gate_up_grouped_vs_direct_exact\":true,\"bf16_oracles\":true,\"distinct_gate_up_repeat_exact\":true,\"all_iq2_codes\":true,\"route_tiles\":[16,64],\"gate_rows\":65,\"wide_route_weight_reuse\":true,\"grouped_n128\":true,\"down_output_rows\":137}");
+    return q2_down&&iq2_gate_up&&sync_ok&&destroy_ok&&output_ok?0:1;
 }

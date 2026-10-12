@@ -227,6 +227,14 @@ this controller change improves median prefill from453.803 to505.804 tok/s
 (11.459%); decode remains similar at8.797/8.865 tok/s. These results use
 synthetic physical IDs, not prose/reference quality. See the
 [all-trial timings and limits](docs/PROGRESS.md#dgx-spark-antirez-qwen38-path--october-12-2026).
+The subsequent IQ2 read-only codebook adaptation preserves all six 8K/TG256
+outputs and improves matched median prefill from 506.549 to 544.360 tok/s;
+decode medians are 8.606/9.066 tok/s with overlapping trial ranges. The original
+GGUF header confirms Q8 dense, IQ2/Q2 experts, F16 HC, F32 auxiliaries and two
+native BF16 embedding tables. Seventy-three small F32 auxiliary tensors have
+explicit derived BF16 runtime views; compressed matrix sources stay intact.
+The same progress record distinguishes active hardware mechanisms from the
+remaining quantized GEMM/routing/rounding differences against the Spark source.
 Full-model reference parity, quality and performance
 acceptance remain open. Resident weights retain their original encoding. See the [dispatch audit](docs/PROGRESS.md#actual-imported-path-dispatch-verified).
 The recurrent

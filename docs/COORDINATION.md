@@ -1,5 +1,81 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark IQ2 matched model comparison — October 12, 2026
+
+Corrected IQ2 build R2 exits0 and 17 collected hashes verify; release 00:25:27
+UTC and fresh two-scan closure find owned trees/groups absent, compute empty,
+model metadata unchanged and original lease free. The same enhanced fixture
+produces 3,660,800 identical bytes (1,830,400 BF16 values) for constant and
+read-only kernels, covering all256 codes and16/64 routes. Embedded PTX confirms
+constant versus global storage and read-only u64 loads;121 original link
+artifacts and every unchanged archive member remain identical.
+Dedicated `.158` owner authorization conditionally admits
+`qwen38-iq2-readonly-model8k-20261012-r1`, frozen plan SHA256
+`0b7a794ee44697b88afb862109017257c1111d1ebe9dcc1998345d65ed0fb97c`.
+Baseline `bb9f9fc6873206b382e1a268d35d6db265a2743e22a63e048d2e0b99a6b25506`
+and candidate `4774302b999d0b4558a9e95fe532357abca686c0db24ecaff00d4ddc6bc92c34`
+use identical original Q2 weights, synthetic8K physical IDs, capacity262144,
+chunk2048/TG256/BF16 KV/no MTP/SSD KV/one host and four PLE I/O workers.
+Each client has one resident-weight warmup and three unprofiled measured
+trials; all full256 outputs must preserve the qualified checkpoint exactly.
+A subsequent candidate8K/TG16 graph-node Nsight trial checks dispatch, fusion,
+head omission and graph replay. Each trial is bounded to600 seconds and child
+to900 seconds. Fresh host/boot/GPU/empty compute/model metadata and original
+exclusive nonblocking lease66306:35395086 precede staging/execution; firmware
+thermal/owned ancestry-pidfd observation, collection/hash and two-scan closure
+apply. No `.157`, build, model conversion/payload hash, installation, tuning,
+service, foreign termination or future grant is included. Sequential trial
+order does not establish randomized statistics or original-reference quality.
+
+The window exits 0 and 30 collected artifact hashes verify; release 00:33:46.525724
+UTC. Fresh two-scan closure verifies owned groups absent, compute empty, model
+metadata unchanged and original lease free. All six full256 outputs and the
+profiled 16-token prefix preserve the preceding checkpoint. Median PP is
+506.549 versus 544.360 tok/s (+7.464%); median TG is 8.606 versus 9.066 tok/s,
+with overlapping trial ranges. The trace verifies 52 source hashes/all 22 path
+checks, three omitted heads, unchanged fusions and 26 graph replays. No future
+grant remains. The later requested tensor-type audit reads only the bounded
+GGUF directory (ending at 11,025,350 bytes); no payload/GPU/build/lease is used,
+and original file metadata remains unchanged. Its two incomplete type-reporting
+attempts retain actual exit 1; corrected R3 exits 0 and records all 1,256 tensors.
+
+## Dedicated Spark IQ2 build working-directory correction — October 12, 2026
+
+R1 exits1 before producing a CUDA object or running any GPU fixture: the
+captured nvcc command's relative include response file was resolved from the
+supervisor directory. Seven collected hashes verify; release00:23:42 UTC and
+fresh two-scan closure find owned trees/groups absent, compute empty, model
+metadata unchanged and original lease free. Dedicated `.158` owner authorization
+conditionally admits `qwen38-iq2-readonly-build-numeric-20261012-r2`, frozen plan
+SHA256 `a518dd54d84fc0eb14196ce7a6307f7236f1e925050c59e22af1193a293b870c`.
+The three source hashes, fixture scope, bounds and original lease protocol
+are unchanged. Captured commands now run in their original CMake build working
+directory; every output remains absolute in the new owned build directory.
+No model inference or future grant is included; R1 evidence remains intact.
+
+## Dedicated Spark IQ2 read-only codebook adaptation — October 12, 2026
+
+The intermediate-head model window is collected and strongly closed; local
+checkpoint `51d35e61` retains the qualified C17 controller. Dedicated `.158`
+owner authorization conditionally admits
+`qwen38-iq2-readonly-build-numeric-20261012-r1`, frozen plan SHA256
+`1b13af957471301dca9ab5e3651ada5f4f631526646b432de5527a4e35c6f631`.
+Three hash-bound files change only IQ2 codebook storage/cache loads and extend
+the grouped fixture to all 256 codes, distinct gate/up signs/scales and output
+capture. Every original codebook byte and arithmetic operation is preserved.
+One expert CUDA unit and one fixture C unit compile with captured flags;
+the current headless client relinks against an owned archive, preserving every
+other archive member and all original link artifacts. The same enhanced GPU
+fixture links separately to constant-cache baseline and read-only candidate;
+3,660,800 output bytes must match exactly across 16/64-route cases and poisoned
+repeats. Embedded PTX must confirm global read-only versus constant storage.
+Build is bounded to 900 seconds and each fixture to 300 seconds. Fresh host,
+boot, GPU, empty compute/model metadata and original exclusive nonblocking
+lease66306:35395086 precede staging/build; firmware-margin thermal and owned
+ancestry/pidfd observation, collection/hash and two-scan closure apply.
+No model inference/performance claim, `.157`, conversion/model payload hash,
+installation, tuning, service, foreign termination or future grant is included.
+
 ## Dedicated Spark intermediate-head original-model qualification — October 12, 2026
 
 Corrected link R2 exits0, the target C fixture passes, and121 original link/
@@ -4226,7 +4302,7 @@ reinterpretation of the prior failed campaign.
 The 2026-10-02 direct-benchmark follow-up uses only .161, not .157/.158.
 The first eight-depth `single` window ended FAILED at CPU85 C during the 8K
 warmup, with no OOM. It preserved its partial JSONL, 114 thermal observations,
-actual exit1, model-stat identity and complete owned cleanup. A fresh collector
+actual exit 1, model-stat identity and complete owned cleanup. A fresh collector
 found child/supervisor absent, private lease free and llama restored. Two
 subsequent cooled 0/4K reference and LIE windows plus two 256K-capacity
 loading windows exited0 under separate admission; each restored llama and freed
