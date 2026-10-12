@@ -12,6 +12,9 @@ Candidate binary SHA256: e5b4bef80f37c93ec7a076e31a5ae72c501f9da294428cc46bfafb8
 Q2 predecessor halo-q2-next-chunk8k-20261012-r1:
 strong closure SHA256 d004aa46e7c8ae0e08cbee1bfc9765bb65540cc0ead3de4af2d7d76afa3b75cb;
 five-FD release SHA256 9fa3e9b8a63f01efd806bb1141e4781ae571b6b28b86775ac14d6b7f199b6012.
+Q2/main later delivered its FINE for this predecessor in the current thread,
+confirming the same strong-closure and release hashes. This closes the Q2
+predecessor only; it is not an admission for the GLM r2 window.
 
 The plan is an isolated four-request original GLM Q2 C1 AR ABBA comparison:
 16,384 physical IDs, context16,512, chunk2,048, TG128, cache0. Only
@@ -30,7 +33,11 @@ ACK. Q2/main supplied its plan-bound declaration at
 worktrees/q2-prefill-recovery/evidence/coordination/glm53-kyojin-iq2-prefetch-depth2-core16k-157-20261012-r2-q2-main-exact-non-use.txt,
 SHA256 6c1e757f28898adf1e5e5771c33e839f735c41409e86b7bfec0dfec70ffce697.
 GLM read and verified it and sent the READ ACK. Point's declaration and READ
-ACK remain pending.
+ACK remain pending. After the Q2 predecessor FINE, a concise status/follow-up
+was queued to Point thread 01a0fb73-1367-7313-b771-6e721a4155bc as item
+01a131fd-de8a-7233-a036-5d22caffad00. The Codex MCP read/wait endpoints were
+unavailable at localhost:35765; queue acceptance is not a Point declaration
+or READ ACK.
 
 No five-FD admission has occurred. No remote stage, lease acquisition,
 GPU/model access, or benchmark has started. Before any stage, the frozen plan
