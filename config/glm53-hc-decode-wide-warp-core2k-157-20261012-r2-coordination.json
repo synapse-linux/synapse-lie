@@ -1,0 +1,15 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "future_grant": false,
+  "peer_declaration_gate_bypassed_by_user": true,
+  "peer_notices": {},
+  "plan_sha256": "376bdb6c2cc9e337dde3cf182e1c593954377a5fad109cd50ff3ee11c5e5eb80",
+  "runtime_lease_barrier": true,
+  "schema": "synapse-lie.glm53-window-coordination.v1",
+  "user_authorization": {
+    "basis": "Direct user instruction: test each GLM optimization on .157 when free, including small gains; isolate each prefill or decode increment. This window measures HC_DECODE_WIDE_WARP at 2K ABBA.",
+    "explicit": true,
+    "plan_sha256": "376bdb6c2cc9e337dde3cf182e1c593954377a5fad109cd50ff3ee11c5e5eb80",
+    "run_id": "glm53-hc-decode-wide-warp-core2k-157-20261012-r2"
+  }
+}

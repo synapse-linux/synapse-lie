@@ -11373,3 +11373,23 @@ The peer MCP endpoint refused both Q2 notices; no delivery is claimed.
 [Plan](../config/glm53-kyojin-ar-integrated-core16k-157-20261012-r1-plan.json),
 [result](../evidence/glm53-kyojin-ar-integrated-core16k-157-20261012-r1/result.json),
 [raw evidence](../evidence/glm53-kyojin-ar-integrated-core16k-157-20261012-r1/).
+
+### Wide-wave mHC decode candidate prepared for original-model measurement
+
+The BF16 mHC decode candidate replaces one wavefront per output row with four
+cooperating wavefronts while retaining the original BF16 weights and F32
+activations. The matched Kyojin-profile binaries differ only in
+`LIE_GLM53_HC_DECODE_WIDE_WARP`; both and the diagnostic GPU fixture compile.
+No GPU performance result exists yet.
+
+The first 2K C1 ABBA launch attempt, plan SHA256
+`2535c94dc487cceca823b803783b5c9efdb87525aa31253aabe8988a1ae86f2a`, acquired
+and released the five original FDs, then aborted before stage creation because
+the predecessor strong-closure path was not canonical. The registry stayed at
+the Q2 r4 release and KFD remained empty. The corrected r2 plan is frozen at
+SHA256 `376bdb6c2cc9e337dde3cf182e1c593954377a5fad109cd50ff3ee11c5e5eb80`.
+It measures only the decode option with the original 2K physical IDs, C1,
+TG128 and cache off. The plan was queued to Q2/root for its requested
+plan-bound NON USE; no r2 stage or workload has started.
+[Build pair](../config/glm53-hc-decode-wide-warp-local-build-20261012-r1.json),
+[r2 plan](../config/glm53-hc-decode-wide-warp-core2k-157-20261012-r2-plan.json).

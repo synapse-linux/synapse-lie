@@ -1,0 +1,246 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "binaries": {
+    "candidate": {
+      "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-apply-prefill-cfg82e07aefbc8b",
+      "bytes": 3331568,
+      "path": "run/glm53-hc-decode-wide-warp-r1/candidate/synapse-lie-bench",
+      "sha256": "722dac8224e9c812a9ebf68483ad2432635bea632eff8ffe10a9cd4c5aa15551",
+      "staged_path": "candidate/synapse-lie-bench"
+    },
+    "control": {
+      "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-apply-prefill-cfg18cd5f3cda38",
+      "bytes": 3331560,
+      "path": "run/glm53-hc-decode-wide-warp-r1/control/synapse-lie-bench",
+      "sha256": "5aedf2fabb373297d45a68a907fc1f26f4edd0b14c3195703516c95dd7819f4a",
+      "staged_path": "control/synapse-lie-bench"
+    }
+  },
+  "boot": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "command_timeout_seconds_each": 300,
+  "commands": [
+    {
+      "argv": [
+        "control/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "4096",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "300000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/control-a.jsonl"
+      ],
+      "tag": "control-a"
+    },
+    {
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "4096",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "300000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/candidate-a.jsonl"
+      ],
+      "tag": "candidate-a"
+    },
+    {
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "4096",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "300000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/candidate-b.jsonl"
+      ],
+      "tag": "candidate-b"
+    },
+    {
+      "argv": [
+        "control/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "4096",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "300000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/control-b.jsonl"
+      ],
+      "tag": "control-b"
+    }
+  ],
+  "coordination_file": "config/glm53-hc-decode-wide-warp-core2k-157-20261012-r1-coordination.json",
+  "cpu_limit_celsius": 98,
+  "future_grant": false,
+  "host": "192.168.5.157",
+  "input_preflights": [
+    {
+      "argv": [
+        "control/synapse-lie-bench",
+        "--build-info"
+      ],
+      "tag": "preflight-control"
+    },
+    {
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--build-info"
+      ],
+      "tag": "preflight-candidate"
+    }
+  ],
+  "inputs": {
+    "core2k": {
+      "bytes": 11785,
+      "path": "evidence/glm53-existing-bench-input-2048-r1/physical-ids.json",
+      "sha256": "85d97306ecce205ae41e25b9898c48cd54e9125c0b782d391928ab29d2f1fff5",
+      "staged_path": "physical-ids.json",
+      "token_count": 2048
+    }
+  },
+  "minimum_available_memory_bytes": 17179869184,
+  "model_path": "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+  "model_stat": [
+    53,
+    786094,
+    96505816384,
+    1787989371366313995,
+    1787989421761133727,
+    1787939182094821252
+  ],
+  "no_quality_gate": true,
+  "predecessor": {
+    "label": "halo-q2-attention-pipeline-20261012-r4",
+    "manifest_sha256": "a9437a6a2dee8b11f362a5e66f58e384a58b85422113497952d23c8dcb31cb51",
+    "release_sha256": "1f3cfc948ea610637862225683635778c99edc4383cd8dc71287b70d1934bfe2",
+    "retired_groups": [
+      1021113,
+      1021119
+    ],
+    "retired_identities": [
+      {
+        "group": 1021113,
+        "pid": 1021113,
+        "session": 1021113,
+        "start_ticks": 37744897,
+        "state": "R"
+      },
+      {
+        "pid": 1021119,
+        "start_ticks": 37744912
+      },
+      {
+        "group": 1021119,
+        "pid": 1021120,
+        "session": 1021119,
+        "start_ticks": 37744915,
+        "state": "R"
+      },
+      {
+        "group": 1021119,
+        "pid": 1021121,
+        "session": 1021119,
+        "start_ticks": 37744940,
+        "state": "R"
+      },
+      {
+        "pid": 1021119,
+        "start_ticks": 37744912
+      }
+    ],
+    "strong_closure_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/evidence/glm53-hc-decode-wide-warp-157-preflight-r1/predecessor/strong-closure.json",
+    "strong_closure_sha256": "92982c3f781530f36f7081af416b67bf1c1ba271731aea929115e9546c968846"
+  },
+  "previous_registry_sha256": "9e3637662192515b43175943abd35fc3f5f62bc525f117166e72e90bb0d7b26a",
+  "review_requirements": "Independent CPU-only check of staged build IDs, exact 2048 physical IDs, C1 AR geometry, PP/TG timers, four full completions and ABBA aggregates. Report changes in both phases; only TG is causally targeted. No token identity, numerical tolerance or quality threshold can veto the performance sample.",
+  "reviewer": "tests/review_glm53_hc_decode_wide_warp_core2k_157_20261012_r1.py",
+  "reviewer_sha256": "4a02869f836a77455c67828b2826cc1d0828e0994c4f6b5a1d7bf6be8eb5d076",
+  "run_id": "glm53-hc-decode-wide-warp-core2k-157-20261012-r1",
+  "runner": "tools/glm53-hc-decode-wide-warp-core2k-157-20261012-r1-window.py",
+  "runner_sha256": "37c969dc15a59f40890311183e3461bfea8b4b899d411c8ec94da9a8dad1124f",
+  "schema": "synapse-lie.glm53-gpu-window.v1",
+  "scope": "Four canonical original-antirez GLM Q2 AR C1 requests at physical 2K; control/candidate ABBA. The only build-option difference is LIE_GLM53_HC_DECODE_WIDE_WARP OFF/ON; measure TG as the target and record PP as a non-target phase observation. Same model, physical token IDs, context 4096, chunk 2048, TG128, cache off, one user and no MTP. Numeric/token outcomes are diagnostics, not a quality gate.",
+  "source_pins": {
+    "cmake/glm53/CMakeLists.txt": "d3cc3ad41843698d9bd63df02a0ad08f4a78dcbba6778bb766b6056d061f65f1",
+    "cmake/glm53/KyojinCandidate.cmake": "96ff98bf0a013f1761a1ef4606b6c37528b258c4c7013adf678847a0d6b90b32",
+    "config/glm53-hc-decode-wide-warp-local-build-20261012-r1.json": "6181ca46104c65cac7f47bc2cfad878b2c779004ba7ae065a2372a9e74061b96",
+    "evidence/glm53-existing-bench-input-2048-r1/physical-ids.json": "85d97306ecce205ae41e25b9898c48cd54e9125c0b782d391928ab29d2f1fff5",
+    "src/models/glm53/hc_decode.hip.inc": "52bb95217d0c7e8fa4afda1e8c4e0cf95ed7bdaf083dd9d90a14205fc231a4ef",
+    "src/models/glm53/session.c": "ae6c76c4ba67528b9af79fa3272b0df4fbd8dbc36cc7cd527e7e65fc6f9bece3",
+    "tests/review_glm53_hc_decode_wide_warp_core2k_157_20261012_r1.py": "4a02869f836a77455c67828b2826cc1d0828e0994c4f6b5a1d7bf6be8eb5d076",
+    "tools/glm53-hc-decode-wide-warp-core2k-157-20261012-r1-window.py": "37c969dc15a59f40890311183e3461bfea8b4b899d411c8ec94da9a8dad1124f"
+  },
+  "stage": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-hc-decode-wide-warp-core2k-157-20261012-r1",
+  "window_timeout_seconds": 2400
+}
