@@ -10965,3 +10965,12 @@ predecessor and retains the same saved ABBA pair, IDs and geometry. Plan SHA256
 is `2bfdadc3386e4f375d36b413dd39be941cb662bdceb17753abd001d8cc50e5c4`.
 Static plan, source, binary and coordination hashes pass locally; no runtime
 sample exists yet.
+
+The first r3 local invocation exited 1 before SSH because the runner constant
+still named the r2 reviewer file. No original FD, remote stage or GPU client
+was opened. Its actual exit and failure classification are retained in
+`evidence/glm53-greedy-argmax-wave-core2k-157-20261012-r3/local-failure.json`.
+The corrected r4 changes only the frozen run/reviewer paths and their hashes;
+all model inputs, binaries, Q2 predecessor and ABBA geometry remain pinned.
+Plan SHA256 is `315fa20d00c608b194f846c399a8ec8ece9f54a0ea1d9f8f0fa5025b95472a4a`.
+The runner now points to the exact reviewer whose hash is pinned by the plan.
