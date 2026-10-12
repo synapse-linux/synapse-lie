@@ -11117,3 +11117,13 @@ run caught and fixed an undersized trace buffer in the decoder test fixture.
 The runtime still does not construct or commit the joined per-slot state, so
 this is a composable kernel stage, not a completed MultiDecoder path. CUDA
 build, GPU execution and performance acceptance remain pending.
+
+The state-binding layer can now construct those PLE segments from multiple
+active Qwen State tickets. It verifies model/state geometry, generation,
+accepted-prefix bounds, common CUDA stream and both PLE tail banks, then runs
+the PLE cohort's complete preflight before publishing any descriptor changes.
+The state-binding contract passes normally and under ASan/UBSan, including a
+two-slot case with different row counts/parities and transactional refusal of
+a stale ticket. This binds PLE state only; it does not yet join token IDs,
+QSA/GDN cache/state tables, forward completion or per-slot commit in the
+runtime.

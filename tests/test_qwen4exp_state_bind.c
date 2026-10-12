@@ -26,6 +26,7 @@ static uint32_t mock_enqueue_calls,mock_seal_calls;
 static lie_cuda_span mock_sealed_status;
 static uint32_t mock_event_pending_polls,mock_commit_pending_polls;
 static uint32_t mock_async_commit,mock_accept_calls,mock_discard_calls;
+static uint32_t mock_cohort_validate_calls;
 
 const lie_qwen4exp_config *lie_qwen4exp_gguf_config(const lie_qwen4exp_gguf *m) {
     return m?&model_config:NULL;
@@ -35,6 +36,15 @@ const lie_qwen4exp_layer *lie_qwen4exp_gguf_layer(const lie_qwen4exp_gguf *m,
 lie_status lie_qwen4exp_state_config(const lie_qwen4exp_gguf *m,
     lie_qwen_mlx_config *out,lie_error *e) {
     (void)e;if(!m||!out)return LIE_INVALID;*out=state_config;return LIE_OK;
+}
+lie_status lie_cuda_qwen4exp_ple_cohort_validate(
+    const lie_cuda_qwen4exp_ple_cohort_args *a,
+    lie_cuda_qwen4exp_ple_sizes *out,lie_error *e) {
+    (void)e;if(!a||!out||a->segment_count!=2u||!a->segments||
+       a->segments[0].row_offset!=0u||a->segments[0].rows!=2u||
+       a->segments[1].row_offset!=2u||a->segments[1].rows!=1u||
+       a->layer.ple.rows!=3u||a->layer.keep!=3u)return LIE_INVALID;
+    ++mock_cohort_validate_calls;memset(out,0,sizeof(*out));return LIE_OK;
 }
 lie_status lie_cuda_qwen_state_configuration(lie_cuda_qwen_state *s,
     const lie_qwen_mlx_config **c,const lie_cuda_qwen_state_options **o,
@@ -233,6 +243,45 @@ int main(void) {
     init_config();struct lie_qwen4exp_gguf model={0};int stream_marker;
     lie_cuda_qwen4exp_decoder_layer layers[LAYERS];lie_cuda_qwen4exp_ple_args ple;
     init_descriptors(layers,&ple,&stream_marker,8);
+    {
+        state.status.rows=2u;state.view.rows=2u;
+        struct lie_cuda_qwen_state peer;
+        lie_cuda_qwen_ple_state peer_ple[1]={{{
+            span(0x72000000u,(uint64_t)3u*3u*4u*2560u*2u),
+            span(0x73000000u,(uint64_t)3u*3u*4u*2560u*2u)}}};
+        peer=state;peer.status=(lie_cuda_qwen_state_status){.position=77,.rows=1,
+            .current=0,.generation=51,.phase=LIE_QWEN_STATE_ACTIVE};
+        peer.view.rows=1;peer.view.current=0;peer.view.ple=peer_ple;
+        lie_cuda_qwen_state *members[]={&state,&peer};
+        lie_cuda_qwen_state_ticket tickets[]={{&state,42},{&peer,51}};
+        uint32_t kept[]={1,0};
+        lie_cuda_span statuses[]={span(0x74000000u,4),span(0x74000010u,4)};
+        lie_cuda_qwen4exp_ple_cohort_segment segments[2]={{0}};
+        lie_cuda_qwen4exp_ple_cohort_args cohort={
+            .abi_version=LIE_CUDA_QWEN4EXP_PLE_COHORT_ABI,
+            .struct_bytes=sizeof(cohort),.segment_count=2,.segments=segments,
+            .layer={.abi_version=LIE_CUDA_QWEN4EXP_PLE_ABI,
+                .struct_bytes=sizeof(cohort.layer),
+                .ple={.abi_version=LIE_CUDA_PLE_ABI,
+                    .struct_bytes=sizeof(cohort.layer.ple),.rows=64,
+                    .stream=&stream_marker}}};
+        assert(lie_cuda_qwen4exp_ple_cohort_bind_states(&model,members,
+            tickets,kept,statuses,2,&cohort,NULL)==LIE_OK);
+        assert(mock_cohort_validate_calls==1u&&cohort.layer.ple.rows==3u&&
+            segments[0].row_offset==0u&&segments[0].rows==2u&&
+            segments[0].keep==1u&&segments[0].tail.data==state_ple[0].tail[1].data&&
+            segments[0].candidate.data==state_ple[0].tail[0].data&&
+            segments[1].row_offset==2u&&segments[1].rows==1u&&
+            segments[1].tail.data==peer_ple[0].tail[0].data&&
+            segments[1].candidate.data==peer_ple[0].tail[1].data&&
+            segments[1].status.data==statuses[1].data);
+        tickets[1].generation++;
+        lie_cuda_qwen4exp_ple_cohort_segment preserved=segments[0];
+        assert(lie_cuda_qwen4exp_ple_cohort_bind_states(&model,members,
+            tickets,kept,statuses,2,&cohort,NULL)==LIE_INVALID);
+        assert(!memcmp(&preserved,&segments[0],sizeof(preserved)));
+        state.status.rows=ROWS;state.view.rows=ROWS;
+    }
     assert(lie_cuda_qwen4exp_decoder_bind_state(&model,&state,
         (lie_cuda_qwen_state_ticket){&state,42},layers,LAYERS,&ple,NULL)==LIE_OK);
     assert(recurrent[0].attention_readout.rows==ROWS);

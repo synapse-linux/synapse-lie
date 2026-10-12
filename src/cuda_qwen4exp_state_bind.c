@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 typedef union {
     lie_cuda_qwen4exp_recurrent_layer_args recurrent;
@@ -292,6 +293,91 @@ lie_status lie_cuda_qwen4exp_decoder_bind_state_mode(
     s=LIE_OK;
 done:
     free(staged);return s;
+}
+
+lie_status lie_cuda_qwen4exp_ple_cohort_bind_states(
+    const lie_qwen4exp_gguf *model,lie_cuda_qwen_state *const *states,
+    const lie_cuda_qwen_state_ticket *tickets,const uint32_t *kept,
+    const lie_cuda_span *statuses,uint32_t count,
+    lie_cuda_qwen4exp_ple_cohort_args *cohort,lie_error *e) {
+    if(!model||!states||!tickets||!kept||!statuses||!cohort||
+       (uintptr_t)cohort%_Alignof(lie_cuda_qwen4exp_ple_cohort_args)||
+       cohort->abi_version!=LIE_CUDA_QWEN4EXP_PLE_COHORT_ABI||
+       cohort->struct_bytes!=sizeof(*cohort)||cohort->reserved||
+       count==0u||count>LIE_CUDA_QWEN4EXP_PLE_COHORT_MAX_SEGMENTS||
+       cohort->segment_count!=count||!cohort->segments||
+       (uintptr_t)cohort->segments%_Alignof(lie_cuda_qwen4exp_ple_cohort_segment)||
+       cohort->layer.abi_version!=LIE_CUDA_QWEN4EXP_PLE_ABI||
+       cohort->layer.struct_bytes!=sizeof(cohort->layer)||
+       cohort->layer.ple.abi_version!=LIE_CUDA_PLE_ABI||
+       cohort->layer.ple.struct_bytes!=sizeof(cohort->layer.ple)||
+       !cohort->layer.ple.rows||!cohort->layer.ple.stream)
+        return fail(e,LIE_INVALID,"Invalid Qwen4Exp PLE cohort state binding arguments");
+
+    lie_qwen_mlx_config expected;
+    lie_status s=lie_qwen4exp_state_config(model,&expected,e);if(s!=LIE_OK)return s;
+    const lie_qwen4exp_config *profile=lie_qwen4exp_gguf_config(model);
+    if(!profile||expected.ple_count!=1u||expected.layers!=LIE_QWEN4EXP_Q2_LAYERS||
+       profile->trunk_layers!=LIE_QWEN4EXP_Q2_LAYERS||
+       profile->context_length==0u)
+        return fail(e,LIE_INVALID,"Qwen4Exp PLE cohort has no validated AR state profile");
+    if(expected.ple_kernel<2u||!expected.ngram_size||!expected.hc_streams||!expected.hidden)
+        return fail(e,LIE_INVALID,"Qwen4Exp PLE cohort state profile has invalid tail geometry");
+    uint64_t tail_bytes=expected.ple_kernel-1u;
+    if(!mul_u64(tail_bytes,expected.ngram_size,&tail_bytes)||
+       !mul_u64(tail_bytes,expected.hc_streams,&tail_bytes)||
+       !mul_u64(tail_bytes,expected.hidden,&tail_bytes)||
+       !mul_u64(tail_bytes,sizeof(uint16_t),&tail_bytes))
+        return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp PLE cohort tail extent overflows");
+
+    lie_cuda_qwen4exp_ple_cohort_segment staged[LIE_CUDA_QWEN4EXP_PLE_COHORT_MAX_SEGMENTS];
+    uint32_t rows=0;void *stream=cohort->layer.ple.stream;
+    for(uint32_t i=0;i<count;++i) {
+        if(!states[i]||tickets[i].owner!=states[i]||!tickets[i].generation||
+           !statuses[i].data||statuses[i].bytes<sizeof(uint32_t)||
+           (uintptr_t)statuses[i].data%_Alignof(uint32_t))
+            return fail(e,LIE_INVALID,"Invalid Qwen4Exp PLE cohort slot ticket or status loan");
+        for(uint32_t j=0;j<i;++j)if(states[j]==states[i])
+            return fail(e,LIE_INVALID,"Qwen4Exp PLE cohort repeats a request state slot");
+        const lie_qwen_mlx_config *state_config=NULL;
+        const lie_cuda_qwen_state_options *options=NULL;
+        s=lie_cuda_qwen_state_configuration(states[i],&state_config,&options,e);
+        if(s!=LIE_OK)return s;
+        if(!state_config||!same_state_config(state_config,&expected)||!options||
+           options->capacity>profile->context_length||!options->max_rows||
+           options->rope_axes)
+            return fail(e,LIE_INVALID,"Qwen4Exp PLE cohort slot uses an incompatible state profile");
+        lie_cuda_qwen_state_status state;
+        s=lie_cuda_qwen_state_snapshot(states[i],&state,e);if(s!=LIE_OK)return s;
+        if(state.phase!=LIE_QWEN_STATE_ACTIVE||state.generation!=tickets[i].generation||
+           !state.rows||state.rows>options->max_rows||kept[i]>state.rows||
+           state.current>1u||state.position>profile->context_length||
+           state.rows>profile->context_length-state.position||
+           state.rows>UINT32_MAX-rows)
+            return fail(e,LIE_INVALID,"Qwen4Exp PLE cohort slot is not a valid active window");
+        lie_cuda_qwen_state_view view;
+        s=lie_cuda_qwen_state_borrow(states[i],&view,e);if(s!=LIE_OK)return s;
+        if(view.stream!=stream||view.current!=state.current||view.rows!=state.rows||
+           !view.ple||!span_has(view.ple[0].tail[state.current],tail_bytes)||
+           !span_has(view.ple[0].tail[1u-state.current],tail_bytes))
+            return fail(e,LIE_INVALID,"Qwen4Exp PLE cohort state tail does not match the shared graph");
+        staged[i]=(lie_cuda_qwen4exp_ple_cohort_segment){
+            .row_offset=rows,.rows=state.rows,.keep=kept[i],
+            .tail=view.ple[0].tail[state.current],
+            .candidate=view.ple[0].tail[1u-state.current],.status=statuses[i]};
+        rows+=state.rows;
+    }
+    if(!rows||rows>cohort->layer.ple.rows)
+        return fail(e,LIE_BUFFER_SMALL,"Qwen4Exp PLE cohort exceeds the shared graph row extent");
+    lie_cuda_qwen4exp_ple_cohort_args next=*cohort;
+    next.segments=staged;next.layer.ple.rows=rows;next.layer.keep=rows;
+    next.layer.ple.buffers[LIE_PLE_TAIL]=staged[0].tail;
+    next.layer.ple.buffers[LIE_PLE_STATUS]=staged[0].status;
+    next.layer.tail_candidate=staged[0].candidate;
+    lie_cuda_qwen4exp_ple_sizes sizes;
+    s=lie_cuda_qwen4exp_ple_cohort_validate(&next,&sizes,e);if(s!=LIE_OK)return s;
+    memcpy((void *)cohort->segments,staged,(size_t)count*sizeof(*staged));
+    next.segments=cohort->segments;*cohort=next;return LIE_OK;
 }
 
 lie_status lie_cuda_qwen4exp_compute_bind_state_mode(

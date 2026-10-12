@@ -50,6 +50,17 @@ lie_status lie_cuda_qwen4exp_decoder_bind_state_mode(
     const lie_qwen4exp_gguf *,lie_cuda_qwen_state *,lie_cuda_qwen_state_ticket,
     lie_cuda_qwen4exp_decoder_layer *,uint32_t layer_count,
     lie_cuda_qwen4exp_ple_args *,uint32_t mode,lie_error *);
+/* Build the per-request PLE state loans for a joined row cohort. Each ticket
+ * must be ACTIVE on the graph's stream; `kept` is the accepted prefix length
+ * for that slot and `statuses` supplies one independent device U32 per slot.
+ * Segment storage is caller-owned and must remain live through PLE enqueue.
+ * The helper only binds state; decoder validation still checks all workspace,
+ * alias and cohort geometry before any kernel is submitted. */
+lie_status lie_cuda_qwen4exp_ple_cohort_bind_states(
+    const lie_qwen4exp_gguf *,lie_cuda_qwen_state *const *,
+    const lie_cuda_qwen_state_ticket *,const uint32_t *,
+    const lie_cuda_span *,uint32_t,lie_cuda_qwen4exp_ple_cohort_args *,
+    lie_error *);
 lie_status lie_cuda_qwen4exp_compute_bind_state_mode(
     lie_cuda_qwen4exp_compute_args *,lie_cuda_qwen_state *,
     lie_cuda_qwen_state_ticket,lie_cuda_qwen4exp_decoder_layer *,
