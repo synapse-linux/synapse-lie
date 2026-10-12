@@ -6,6 +6,9 @@ The original-Q8 [short-row MTP kernel](docs/GLM53-Q8-SHORT-ROWS.md) measured
 measured **12.962 versus 12.825 tok/s (+1.07%)** without MTP. Both are
 selected by the explicit Kyojin candidate profile for their respective
 runtime paths; their combined performance and task quality remain open.
+An additional opt-in [small-batch expert preparation](docs/GLM53-KYOJIN-PORT-ROADMAP.md)
+removes one routed compaction launch for two- or three-token MTP verification;
+its HIP kernel compiles, and its original-model performance is unmeasured.
 
 The combined GLM `BF16_MATRIX` + `ROUTER_MATRIX` prefill path measured
 **388.754 versus 317.331 tokens/s (+22.508%) at 128K** on the original

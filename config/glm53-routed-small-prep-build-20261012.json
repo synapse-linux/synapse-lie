@@ -1,0 +1,20 @@
+{
+  "schema": "synapse-lie.glm53-routed-small-prep-masked-build.v1",
+  "date": "2026-10-12",
+  "host": ".155 (localhost)",
+  "gpu_masked": true,
+  "configuration": "cmake -C cmake/glm53/KyojinCandidate.cmake -DLIE_GLM53_ROUTED_SMALL_PREP=ON -S cmake/glm53 -B /tmp/glm53-routed-small-prep-20261012",
+  "configuration_exit_code": 0,
+  "build": "env HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1 nice -n 19 ionice -c3 cmake --build /tmp/glm53-routed-small-prep-20261012 --target lie_glm53_qwen_routed --parallel 1",
+  "build_exit_code": 0,
+  "target": "lie_glm53_qwen_routed",
+  "archive_sha256": "f61aa0b6f9d6359ceda5a0996bd14561ac080943e8c7c70340ca219303385900",
+  "cache_sha256": "f60638ea3c7178658321a7ddb86e75d21457787e0a4483b1fac53975740b0047",
+  "flags": {
+    "LIE_GLM53_ROUTED_SMALL_PREP": true,
+    "LIE_GLM53_BATCH_PREFILL": true,
+    "LIE_GLM53_QWEN_MMQ": true,
+    "LIE_GLM53_MTP": true
+  },
+  "scope": "HIP object and static archive only; no model inference, GPU access or throughput claim"
+}

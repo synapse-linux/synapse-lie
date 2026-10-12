@@ -21,6 +21,9 @@
 #ifndef LIE_GLM53_Q2_DOWN_PACKED_PIPELINE
 #define LIE_GLM53_Q2_DOWN_PACKED_PIPELINE 0
 #endif
+#ifndef LIE_GLM53_ROUTED_SMALL_PREP
+#define LIE_GLM53_ROUTED_SMALL_PREP 0
+#endif
 
 namespace glm53_qwen_routed {
 enum class WeightType : std::uint32_t {
@@ -38,8 +41,9 @@ __device__ __forceinline__ float SiluF(float x) {return x*SigmoidF(x);}
 
 /* C17 bounds the complete list; negative sentinels let unused CTAs retire
  * before numerical work. A single device scan avoids a host count wait. */
-__global__ void compact_bounds(const int32_t *bounds,int32_t *padded,
-    int32_t *pair,int32_t *down,uint32_t experts,uint32_t pair_rows,uint32_t down_rows) {
+template<bool kSmall> __global__ void compact_bounds(const int32_t *bounds,int32_t *padded,
+    int32_t *pair,int32_t *down,uint32_t experts,uint32_t pair_rows,uint32_t down_rows,
+    const int32_t *src,const int32_t *dst,int32_t *tokens,int32_t *slots) {
 #if LIE_GLM53_IQ2_PAIR_ADAPTIVE
     (void)pair_rows;
 #endif
@@ -48,7 +52,12 @@ __global__ void compact_bounds(const int32_t *bounds,int32_t *padded,
     for(uint32_t e=0;e<experts;++e) {
         const uint32_t rows=uint32_t(bounds[e+1]-bounds[e]);
         const uint32_t n=(rows+15u)/16u*16u;
-        padded[e]=start;start+=int32_t(n);
+        const int32_t base=start;
+        padded[e]=base;start+=int32_t(n);
+        if constexpr(kSmall)for(uint32_t i=0;i<rows;++i) {
+            tokens[base+i]=src[bounds[e]+i];
+            slots[base+i]=dst[bounds[e]+i];
+        }
 #if LIE_GLM53_IQ2_PAIR_ADAPTIVE
         const uint32_t n64=(n+63u)/64u;
         const uint32_t n80=(n+79u)/80u;
@@ -87,12 +96,25 @@ static int prepare(hipStream_t stream,const lie_glm53_routed_plan &p,
     auto *half_input=reinterpret_cast<__half *>(at(p.half_offset));
     hipError_t rc=hipMemsetAsync(tokens,0xff,p.scratch_bytes-p.token_offset,stream);
     if(rc!=hipSuccess)return int(rc);
-    hipLaunchKernelGGL(compact_bounds,dim3(1),dim3(32),0,stream,
-        read(r.bounds_offset),bounds,pt,dt,p.experts,p.pair_tile,p.down_tile);
+    /* Tiny MTP verification batches have at most 24 assignments. The bounds
+     * scan already visits every expert; copy their live rows in that CTA and
+     * avoid a second 288-CTA launch. Larger prefill batches retain parallel
+     * compaction. This changes scheduling only, not the map or quantization. */
+    const bool small_prep=LIE_GLM53_ROUTED_SMALL_PREP && p.tokens>=2 && p.tokens<=3;
+    if(small_prep)
+        hipLaunchKernelGGL(compact_bounds<true>,dim3(1),dim3(32),0,stream,
+            read(r.bounds_offset),bounds,pt,dt,p.experts,p.pair_tile,p.down_tile,
+            read(r.ids_src_offset),read(r.ids_dst_offset),tokens,slots);
+    else
+        hipLaunchKernelGGL(compact_bounds<false>,dim3(1),dim3(32),0,stream,
+            read(r.bounds_offset),bounds,pt,dt,p.experts,p.pair_tile,p.down_tile,
+            nullptr,nullptr,nullptr,nullptr);
     rc=hipGetLastError();if(rc!=hipSuccess)return int(rc);
-    hipLaunchKernelGGL(compact_rows,dim3(p.experts),dim3(128),0,stream,
-        read(r.bounds_offset),bounds,read(r.ids_src_offset),read(r.ids_dst_offset),tokens,slots);
-    rc=hipGetLastError();if(rc!=hipSuccess)return int(rc);
+    if(!small_prep) {
+        hipLaunchKernelGGL(compact_rows,dim3(p.experts),dim3(128),0,stream,
+            read(r.bounds_offset),bounds,read(r.ids_src_offset),read(r.ids_dst_offset),tokens,slots);
+        rc=hipGetLastError();if(rc!=hipSuccess)return int(rc);
+    }
     hipLaunchKernelGGL(narrow,dim3((size_t(p.tokens)*p.hidden+255)/256),dim3(256),0,stream,
         input,half_input,size_t(p.tokens)*p.hidden);
     rc=hipGetLastError();if(rc!=hipSuccess)return int(rc);

@@ -59,6 +59,7 @@ option(LIE_GLM53_Q2_DOWN_BM256 "Experimental two-output-tile Q2 down GEMM" OFF)
 option(LIE_GLM53_Q2_DOWN_PACKED_PIPELINE "Experimental packed Q2 down weights with wave-private staging" OFF)
 option(LIE_GLM53_Q2_HALF_OUTPUT "Experimental F16 routed Q2 output and ordered combine" OFF)
 option(LIE_GLM53_ROUTED_SKIP_PADDED_ACT "Experimental omission of unused routed activation LDS stores" OFF)
+option(LIE_GLM53_ROUTED_SMALL_PREP "Compact two- or three-token routed rows in the bounds CTA" OFF)
 option(LIE_GLM53_ROUTED_FAST_SWIGLU "Experimental fast exponential in routed paired SwiGLU" OFF)
 option(LIE_GLM53_INDEX_WMMA "Experimental Kyojin-style matrix DSA index scorer" OFF)
 option(LIE_GLM53_INDEX_WMMA_M64N128 "Experimental 64-query by 128-key original-format DSA tile" OFF)
@@ -415,6 +416,7 @@ if(LIE_GLM53_HIP)
       LIE_GLM53_Q2_DOWN_PACKED_PIPELINE=$<BOOL:${LIE_GLM53_Q2_DOWN_PACKED_PIPELINE}>
       LIE_GLM53_Q2_HALF_OUTPUT=$<BOOL:${LIE_GLM53_Q2_HALF_OUTPUT}>
       LIE_GLM53_ROUTED_SKIP_PADDED_ACT=$<BOOL:${LIE_GLM53_ROUTED_SKIP_PADDED_ACT}>
+      LIE_GLM53_ROUTED_SMALL_PREP=$<BOOL:${LIE_GLM53_ROUTED_SMALL_PREP}>
       LIE_GLM53_ROUTED_FAST_SWIGLU=$<BOOL:${LIE_GLM53_ROUTED_FAST_SWIGLU}>)
     target_link_libraries(lie_glm53_qwen_routed PRIVATE lie_glm53)
     target_link_libraries(lie_glm53_gpu PRIVATE lie_glm53_qwen_routed)

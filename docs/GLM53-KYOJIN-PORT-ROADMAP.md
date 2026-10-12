@@ -667,6 +667,17 @@ explicit Kyojin candidate profile now selects it. The Q2_K/IQ2_XXS
 short-row reader adaptation remains open.
 [Mechanism and complete result](GLM53-Q8-SHORT-ROWS.md).
 
+The next source-only MTP slice targets routed IQ2/Q2 preparation before a new
+reader. At two or three verification rows, the existing compact expert path
+launches `compact_bounds` over 288 experts, then `compact_rows` over 288 CTAs
+even though at most 24 assignments are live. Opt-in
+`LIE_GLM53_ROUTED_SMALL_PREP` copies those live map rows during the existing
+bounds scan and omits the second launch. It keeps the same original-format
+IQ2/Q2 GEMM, padded layout and sentinel initialization; one-row AR and larger
+prefill batches retain their previous route. The switch is default OFF and is
+not part of the measured Kyojin candidate profile. A masked HIP build and a
+matched original-Q2 MTP comparison are required before any performance claim.
+
 The next screening order is plain autoregressive GLM first for optimizations
 that reach both AR and MTP. MTP uses the same original GGUF as its target:
 `lie_backend_open_mtp` requires the target and predictor paths to have the

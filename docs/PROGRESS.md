@@ -10818,3 +10818,14 @@ routes. Two Release executables compiled on `.155` with GPU devices masked;
 Both masked build-info calls exit 0. No original-model GPU rate is claimed.
 [Design](GLM53-DSA-DECODE-PAIR-HEADS.md),
 [binary hashes](../config/glm53-dsa-decode-pair-heads-build-20261012.json).
+
+### GLM short-row expert preparation — 2026-10-12
+
+The routed IQ2/Q2 MTP path already reuses original-format expert weights
+within its GEMM tiles. Source audit found a separate fixed launch cost: a
+288-CTA compaction kernel follows a one-CTA bounds scan even when a two- or
+three-token verification batch has at most 24 live expert assignments. An
+opt-in `LIE_GLM53_ROUTED_SMALL_PREP` route moves only those live row copies
+into the existing bounds scan and skips the compaction launch. It retains
+the same padded map, original-format expert kernels and larger-batch route.
+The switch is default OFF, with no original-model rate claimed yet.
