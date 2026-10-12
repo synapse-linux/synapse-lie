@@ -71,7 +71,31 @@ share of the measured gap.
 
 ## Where LIE spends the time
 
-The only saved detailed 16K stage trace for the WMMA-index candidate
+The latest full-profile `.157` binary was measured at 16K in
+[`glm53-oct11-profile-core16k-157-20261012-r4`](../config/glm53-oct11-profile-core16k-157-20261012-r4-results.json).
+It reports executor phase timers, but **does not contain a per-kernel or
+per-family trace**. Its current cost breakdown is therefore:
+
+| Measurement on the 428.6-tok/s binary | Value |
+|---|---:|
+| Physical prompt | 16,384 tokens, eight 2,048-token calls |
+| Mean executor prefill time | 38.213 s |
+| Median executor prefill time | 38.227 s |
+| Sample range | 38.124–38.274 s |
+| Aggregate executor prefill rate | 428.757 tok/s |
+| Time required for 600 tok/s on this prompt | 27.307 s |
+| Remaining reduction to reach 600 | 10.906 s (28.5% of current prefill time) |
+
+All four samples use the same original Q2 physical IDs, C1, context capacity
+16,512, chunk 2,048, TG128, cache off and zero warmups. Source commit is
+`59e8845b8c97e636799dd9386f9450ba4cb9d53d`; binary SHA256 is
+`4d3f894350d19593bd2186a89f7e15ba2d7249e4973f1200b276182f3774e45c`.
+`GPU_SCOPES=ON` in the build does not mean per-kernel costs were recorded:
+the saved request records contain only whole-prefill and whole-decode
+durations. The current family costs cannot be reconstructed from them or by
+scaling the older trace.
+
+The only saved detailed 16K stage trace for the earlier WMMA-index candidate
 is from `.155`, not the latest `.157` four-request matrix comparison. It uses the same physical
 16K IDs as its own `.155` scalar comparator **and the `.157` arms**, with
 the 8 x 2,048/TG128/cache-off contract, but an experimental scorer and a
@@ -98,8 +122,10 @@ time. Even deleting the entire **experimental** index stage would leave over
 57.493 seconds of executor prefill but has no matching stage trace; its
 5.610% gain cannot be assigned wholly to PV. A Kyojin-like reported
 634–637 tok/s at exactly 16K would imply about 25.7–25.8 seconds, but Kyojin
-has no matched 16K point. The gap is an indicative scale, not a kernel
-attribution.
+has no matched 16K point. This old stage table is a search guide, not the
+cost breakdown of the 428.6 tok/s binary. A fresh trace of that binary is
+required before assigning any of its 10.906-second target gap to experts,
+PV, Q8, KDA or index work.
 
 The 18.068-second expert sum is **historical**, not a measurement of the
 current 284.971 tok/s binary. The `.155` trace used executable SHA256
