@@ -1,0 +1,33 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "future_grant": false,
+  "peer_declaration_gate_bypassed_by_user": true,
+  "peer_notices": {
+    "point": {
+      "queue_id": "01a12f06-ed28-7613-95d0-fab1b8a9cc50",
+      "read_ack": false,
+      "thread": "01a0fb73-1367-7313-b771-6e721a4155bc"
+    },
+    "q2_root": {
+      "queue_error": "queue cannot contain more than 100 submissions",
+      "read_ack": false,
+      "shared_intent": "evidence/coordination/glm53-mtp-verify-batch-head-core16k-157-20261012-r1-intent.txt",
+      "shared_intent_sha256": "f6272de7abd3b042dfbc9b15d6fc9ceafeee56b8f96c59799672e4e535c0f962",
+      "thread": "01a0f71e-b42a-7f80-b04b-780e3c4bd45c"
+    },
+    "qwen36": {
+      "queue_id": "01a12f06-f43e-7c71-b4d1-22e7c98122f9",
+      "read_ack": false,
+      "thread": "01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3"
+    }
+  },
+  "plan_sha256": "f905801e9fe47ca57ad4606c61af127d11b25dc520ed4370363cf6460174ccbf",
+  "runtime_lease_barrier": true,
+  "schema": "synapse-lie.glm53-window-coordination.v1",
+  "user_authorization": {
+    "basis": "User standing instruction to optimize antirez GLM prefill/decode and benchmark with synapse-lie-bench on .157 when free; Q2 halo-q2-gufo-hc-prefetch-20261012-r1 is strongly closed and released.",
+    "explicit": true,
+    "plan_sha256": "f905801e9fe47ca57ad4606c61af127d11b25dc520ed4370363cf6460174ccbf",
+    "run_id": "glm53-mtp-verify-batch-head-core16k-157-20261012-r1"
+  }
+}
