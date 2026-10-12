@@ -8,6 +8,7 @@
 #include "qwen4exp_quant_tile.cuh"
 #include "cuda_spark_prefill_policy.h"
 #include "qwen4exp_iq2xxs_grid.cuh"
+#include "qwen4exp_expert_decode.cuh"
 #include <cuda_bf16.h>
 #include <cuda_fp16.h>
 #include <cuda_runtime.h>
@@ -182,425 +183,6 @@ __device__ __forceinline__ void queue_expert_block_tile_uncommitted(
     }
 }
 
-
-__global__ void qwen4exp_q2_expert_mm(
-    const __nv_bfloat16 *__restrict__ x, const uint8_t *__restrict__ weights,
-    const int32_t *__restrict__ expert_ids, void *__restrict__ output,
-    uint32_t rows, uint32_t output_rows, uint32_t physical_k,
-    uint32_t logical_k, uint32_t input_stride, uint32_t experts,
-    uint32_t top_k, uint32_t weight_type, uint32_t shared_expert_id,
-    uint32_t input_per_route, uint32_t output_bf16,
-    uint32_t *status) {
-    const uint32_t lane = threadIdx.x & 31u;
-    const uint32_t warp = threadIdx.x >> 5u;
-    const uint32_t routed_row = blockIdx.y;
-    const uint32_t out_first = blockIdx.x * LIE_CUDA_QWEN4EXP_OUTPUT_ROWS_PER_CTA;
-    const uint32_t token = routed_row / top_k;
-    const int32_t expert_id = expert_ids[routed_row];
-    if (shared_expert_id && expert_id == (int32_t)shared_expert_id) {
-        if (threadIdx.x == 0) {
-            for (uint32_t t = 0; t < LIE_CUDA_QWEN4EXP_OUTPUT_ROWS_PER_CTA; ++t) {
-                const uint32_t out_row = out_first + t;
-                if (out_row >= output_rows) break;
-                const uint64_t at = (uint64_t)routed_row * output_rows + out_row;
-                if (output_bf16) static_cast<__nv_bfloat16 *>(output)[at] = __float2bfloat16_rn(0.0f);
-                else static_cast<float *>(output)[at] = 0.0f;
-            }
-        }
-        return;
-    }
-    if (expert_id < 0 || (uint32_t)expert_id >= experts) {
-        if (threadIdx.x == 0) {
-            atomicOr(status, 1u);
-            for (uint32_t t = 0; t < LIE_CUDA_QWEN4EXP_OUTPUT_ROWS_PER_CTA; ++t) {
-                const uint32_t out_row = out_first + t;
-                if (out_row >= output_rows) break;
-                const uint64_t at = (uint64_t)routed_row * output_rows + out_row;
-                if (output_bf16) static_cast<__nv_bfloat16 *>(output)[at] = __float2bfloat16_rn(0.0f);
-                else static_cast<float *>(output)[at] = 0.0f;
-            }
-        }
-        return;
-    }
-    const uint64_t row_bytes =
-        (uint64_t)(physical_k / 256u) * (weight_type == LIE_CUDA_QWEN4EXP_EXPERT_IQ2_XXS ? 66u : 84u);
-    const uint8_t *row_weights[LIE_CUDA_QWEN4EXP_OUTPUT_ROWS_PER_CTA];
-    uint32_t valid[LIE_CUDA_QWEN4EXP_OUTPUT_ROWS_PER_CTA];
-    for (uint32_t t = 0; t < LIE_CUDA_QWEN4EXP_OUTPUT_ROWS_PER_CTA; ++t) {
-        const uint32_t out_row = out_first + t;
-        valid[t] = out_row < output_rows;
-        row_weights[t] = valid[t] ? weights +
-            ((uint64_t)(uint32_t)expert_id * output_rows + out_row) * row_bytes : weights;
-    }
-    const uint32_t input_row = input_per_route ? routed_row : token;
-    const __nv_bfloat16 *row_x = x + (uint64_t)input_row * input_stride;
-    float sums[LIE_CUDA_QWEN4EXP_OUTPUT_ROWS_PER_CTA] = {0.f, 0.f, 0.f, 0.f};
-    for (uint32_t k = threadIdx.x; k < physical_k; k += blockDim.x) {
-        const float xv = k < logical_k ? __bfloat162float(row_x[k]) : 0.0f;
-        for (uint32_t t = 0; t < LIE_CUDA_QWEN4EXP_OUTPUT_ROWS_PER_CTA; ++t) {
-            if (!valid[t]) continue;
-            const float wv = weight_type == LIE_CUDA_QWEN4EXP_EXPERT_IQ2_XXS
-                ? iq2_xxs_value(row_weights[t], k) : q2_k_value(row_weights[t], k);
-            sums[t] = fmaf(xv, wv, sums[t]);
-        }
-    }
-    for (int offset = 16; offset; offset >>= 1)
-        for (uint32_t t = 0; t < LIE_CUDA_QWEN4EXP_OUTPUT_ROWS_PER_CTA; ++t)
-            sums[t] += __shfl_down_sync(0xffffffffu, sums[t], offset);
-    __shared__ float warp_sum[4][LIE_CUDA_QWEN4EXP_OUTPUT_ROWS_PER_CTA];
-    if (lane == 0)
-        for (uint32_t t = 0; t < LIE_CUDA_QWEN4EXP_OUTPUT_ROWS_PER_CTA; ++t)
-            warp_sum[warp][t] = sums[t];
-    __syncthreads();
-    if (warp == 0) {
-        for (uint32_t t = 0; t < LIE_CUDA_QWEN4EXP_OUTPUT_ROWS_PER_CTA; ++t) {
-            float total = lane < 4 ? warp_sum[lane][t] : 0.0f;
-            for (int offset = 2; offset; offset >>= 1)
-                total += __shfl_down_sync(0xffffffffu, total, offset);
-            if (lane == 0 && valid[t]) {
-                const uint32_t out_row = out_first + t;
-                const uint64_t at = (uint64_t)routed_row * output_rows + out_row;
-                if (output_bf16) static_cast<__nv_bfloat16 *>(output)[at] = __float2bfloat16_rn(total);
-                else static_cast<float *>(output)[at] = total;
-            }
-        }
-    }
-    (void)rows;
-}
-
-__device__ __forceinline__ void queue_single_route_x_tile_uncommitted(
-    const __nv_bfloat16 *x,__nv_bfloat16 *destination,uint32_t input_row,
-    uint32_t logical_k,uint32_t input_stride,uint32_t k0,uint32_t stage,int tid) {
-    __nv_bfloat16 *tile=destination+(size_t)stage*PREFILL_M*PREFILL_K;
-    for(int at=tid;at<PREFILL_M*PREFILL_K/8;at+=PREFILL_THREADS) {
-        const uint32_t row=(uint32_t)at/(PREFILL_K/8);
-        const uint32_t col=k0+((uint32_t)at%(PREFILL_K/8))*8u;
-        const bool valid=row==0u&&col<logical_k;
-        const __nv_bfloat16 *source=valid?
-            x+(uint64_t)input_row*input_stride+col:x;
-        const uint32_t remaining=valid?logical_k-col:0u;
-        const int bytes=(int)(remaining>=8u?16u:remaining*2u);
-        async_copy_16(tile+lie_spark_decode::activation_at<true>((int)row,(int)(col-k0)),source,bytes);
-    }
-}
-
-/* Single-route Tensor Core path keeps decode and small-batch expert work on
- * the same 16x64 Spark tile as grouped prefill. One real activation row is
- * padded to 16 rows; the output rows are reused across all four warps. The
- * original compressed 256-value blocks are staged twice and reused for their
- * four K64 products, while the activation tile uses three async stages. */
-template<bool PIPELINED>
-__global__ void qwen4exp_q2_expert_mm_register_decode(
-    const __nv_bfloat16 *__restrict__ x,const uint8_t *__restrict__ weights,
-    const int32_t *__restrict__ expert_ids,void *__restrict__ output,
-    uint32_t output_rows,uint32_t physical_k,uint32_t logical_k,
-    uint32_t input_stride,uint32_t experts,uint32_t top_k,uint32_t weight_type,
-    uint32_t shared_expert_id,uint32_t input_per_route,uint32_t output_bf16,
-    uint32_t *status) {
-    const int tid=threadIdx.x,warp=tid>>5,lane=tid&31;
-    const uint32_t routed_row=blockIdx.y,out_first=blockIdx.x*PREFILL_N;
-    const int32_t expert_id=__ldg(expert_ids+routed_row);
-    if(shared_expert_id&&expert_id==(int32_t)shared_expert_id) {
-        for(uint32_t col=out_first+(uint32_t)tid;col<out_first+PREFILL_N;col+=PREFILL_THREADS)
-            if(col<output_rows) {
-                const size_t at=(size_t)routed_row*output_rows+col;
-                if(output_bf16)static_cast<__nv_bfloat16*>(output)[at]=__float2bfloat16_rn(0.f);
-                else static_cast<float*>(output)[at]=0.f;
-            }
-        return;
-    }
-    if(expert_id<0||(uint32_t)expert_id>=experts) {
-        if(tid==0)atomicOr(status,1u);
-        for(uint32_t col=out_first+(uint32_t)tid;col<out_first+PREFILL_N;col+=PREFILL_THREADS)
-            if(col<output_rows) {
-                const size_t at=(size_t)routed_row*output_rows+col;
-                if(output_bf16)static_cast<__nv_bfloat16*>(output)[at]=__float2bfloat16_rn(0.f);
-                else static_cast<float*>(output)[at]=0.f;
-            }
-        return;
-    }
-
-    const uint32_t input_row=input_per_route?routed_row:routed_row/top_k;
-    const uint64_t row_bytes=(uint64_t)(physical_k/256u)*
-        (weight_type==LIE_CUDA_QWEN4EXP_EXPERT_IQ2_XXS?66u:84u);
-    const uint8_t *expert_weights=weights+
-        (uint64_t)(uint32_t)expert_id*output_rows*row_bytes;
-    constexpr int x_stages=PIPELINED?PREFILL_STAGES:1;
-    extern __shared__ __align__(32) unsigned char shared_bytes[];
-    __nv_bfloat16 *sx=reinterpret_cast<__nv_bfloat16*>(shared_bytes);
-    const size_t x_bytes=(size_t)x_stages*PREFILL_M*PREFILL_K*sizeof(__nv_bfloat16);
-    uint8_t *compressed=reinterpret_cast<uint8_t*>(shared_bytes+x_bytes);
-    __shared__ __align__(32) float staged[PREFILL_WARPS*16*16];
-    lie_spark_decode::tile16<true> acc[1];
-    acc[0].clear();
-
-    const uint32_t k_tiles=(physical_k+PREFILL_K-1u)/PREFILL_K;
-    const uint32_t weight_blocks=physical_k/256u;
-    int next_tile=0,queued=0;
-    if constexpr(PIPELINED) {
-        queue_single_route_x_tile_uncommitted(x,sx,input_row,logical_k,
-            input_stride,0u,0u,tid);
-        queue_expert_block_tile_uncommitted(expert_weights,row_bytes,weight_type,
-            out_first,output_rows,0u,compressed,0u,tid);
-        asm volatile("cp.async.commit_group;" ::: "memory");
-        ++next_tile;++queued;
-        if(next_tile<(int)k_tiles) {
-            queue_single_route_x_tile_uncommitted(x,sx,input_row,logical_k,
-                input_stride,(uint32_t)next_tile*PREFILL_K,
-                (uint32_t)next_tile%PREFILL_STAGES,tid);
-            asm volatile("cp.async.commit_group;" ::: "memory");
-            ++next_tile;++queued;
-        }
-    }
-    for(uint32_t tile_index=0;tile_index<k_tiles;++tile_index) {
-        const uint32_t k0=tile_index*PREFILL_K;
-        const uint32_t x_stage=PIPELINED?(tile_index%PREFILL_STAGES):0u;
-        __nv_bfloat16 *x_tile=sx+(size_t)x_stage*PREFILL_M*PREFILL_K;
-        if constexpr(PIPELINED) {
-            wait_route_x_groups(queued);
-            __syncthreads();
-        } else {
-            for(int at=tid;at<PREFILL_M*PREFILL_K;at+=PREFILL_THREADS) {
-                const uint32_t row=(uint32_t)at/PREFILL_K;
-                const uint32_t col=k0+(uint32_t)at%PREFILL_K;
-                const bool valid=row==0u&&col<logical_k;
-                x_tile[lie_spark_decode::activation_at<true>(at/PREFILL_K,at%PREFILL_K)]=
-                    valid?x[(uint64_t)input_row*input_stride+col]:
-                    __float2bfloat16_rn(0.f);
-            }
-        }
-        if constexpr(PIPELINED) {
-            if(next_tile<(int)k_tiles) {
-                queue_single_route_x_tile_uncommitted(x,sx,input_row,
-                    logical_k,input_stride,
-                    (uint32_t)next_tile*PREFILL_K,
-                    (uint32_t)next_tile%PREFILL_STAGES,tid);
-                if(tile_index%4u==0u&&tile_index/4u+1u<weight_blocks)
-                    queue_expert_block_tile_uncommitted(expert_weights,row_bytes,
-                        weight_type,out_first,output_rows,tile_index/4u+1u,
-                        compressed,(tile_index/4u+1u)%PREFILL_WEIGHT_STAGES,tid);
-                asm volatile("cp.async.commit_group;" ::: "memory");
-                ++next_tile;++queued;
-            }
-        }
-        __syncthreads();
-        auto source=[&](int nr,int kc) -> lie_qwen4exp_quant::value {
-            const uint32_t row=out_first+(uint32_t)(warp*16+nr),col=k0+(uint32_t)kc;
-            if(row>=output_rows||col>=physical_k)return {};
-            if constexpr(PIPELINED) {
-                const uint8_t *block=compressed+
-                    (size_t)((tile_index/4u)%PREFILL_WEIGHT_STAGES)*PREFILL_N*PREFILL_WEIGHT_STRIDE+
-                    (size_t)(warp*16+nr)*PREFILL_WEIGHT_STRIDE;
-                const uint32_t local=col%256u;
-                return weight_type==LIE_CUDA_QWEN4EXP_EXPERT_IQ2_XXS?
-                    iq2_xxs_quant_parts(block,block+block[68],local):q2_k_quant(block,local);
-            } else return expert_quant(expert_weights+(uint64_t)row*row_bytes,weight_type,col);
-        };
-        if(weight_type==LIE_CUDA_QWEN4EXP_EXPERT_IQ2_XXS)
-            lie_qwen4exp_quant::decode<32,false>(acc,x_tile,source);
-        else lie_qwen4exp_quant::decode<16,true>(acc,x_tile,source);
-        __syncthreads();
-        if constexpr(PIPELINED)--queued;
-    }
-    float *slot=staged+(size_t)warp*16*16;
-    acc[0].store(slot);
-    __syncwarp();
-    for(int col=lane;col<16;col+=32) {
-        const uint32_t out_row=out_first+(uint32_t)warp*16u+(uint32_t)col;
-        if(out_row<output_rows) {
-            const size_t at=(size_t)routed_row*output_rows+out_row;
-            if(output_bf16)static_cast<__nv_bfloat16*>(output)[at]=
-                __float2bfloat16_rn(slot[col]);
-            else static_cast<float*>(output)[at]=slot[col];
-        }
-    }
-    __syncwarp();
-}
-
-__global__ void qwen4exp_iq2_gate_up(
-    const __nv_bfloat16 *__restrict__ x,
-    const uint8_t *__restrict__ gate_weights,
-    const uint8_t *__restrict__ up_weights,
-    const int32_t *__restrict__ expert_ids,
-    __nv_bfloat16 *__restrict__ output,
-    uint32_t output_rows, uint32_t physical_k, uint32_t input_stride,
-    uint32_t top_k, uint32_t experts, uint32_t shared_expert_id,
-    float swiglu_limit, uint32_t *status) {
-    const uint32_t lane = threadIdx.x & 31u;
-    const uint32_t warp = threadIdx.x >> 5u;
-    const uint32_t routed_row = blockIdx.y;
-    const uint32_t out_first = blockIdx.x * LIE_CUDA_QWEN4EXP_OUTPUT_ROWS_PER_CTA;
-    const uint32_t token = routed_row / top_k;
-    const int32_t expert_id = expert_ids[routed_row];
-    if (expert_id == (int32_t)shared_expert_id) {
-        if (threadIdx.x == 0)
-            for (uint32_t t = 0; t < LIE_CUDA_QWEN4EXP_OUTPUT_ROWS_PER_CTA; ++t) {
-                const uint32_t out_row = out_first + t;
-                if (out_row >= output_rows) break;
-                output[(uint64_t)routed_row * output_rows + out_row] = __float2bfloat16_rn(0.0f);
-            }
-        return;
-    }
-    if (expert_id < 0 || (uint32_t)expert_id >= experts) {
-        if (threadIdx.x == 0) {
-            atomicOr(status, 1u);
-            for (uint32_t t = 0; t < LIE_CUDA_QWEN4EXP_OUTPUT_ROWS_PER_CTA; ++t) {
-                const uint32_t out_row = out_first + t;
-                if (out_row >= output_rows) break;
-                output[(uint64_t)routed_row * output_rows + out_row] = __float2bfloat16_rn(0.0f);
-            }
-        }
-        return;
-    }
-    const uint32_t out_row=out_first+warp;
-    if(out_row>=output_rows)return;
-    const uint64_t row_bytes=(uint64_t)(physical_k/256u)*66u;
-    const __nv_bfloat16 *row_x=x+(uint64_t)token*input_stride;
-    const uint64_t at=(uint64_t)(uint32_t)expert_id*output_rows+out_row;
-    const uint8_t *gate_row=gate_weights+at*row_bytes;
-    const uint8_t *up_row=up_weights+at*row_bytes;
-    float gate_total=0.f,up_total=0.f;
-    for(uint32_t group=0;group<physical_k;group+=32u) {
-        const auto gate=expert_quant(gate_row,LIE_CUDA_QWEN4EXP_EXPERT_IQ2_XXS,group+lane);
-        const auto up=expert_quant(up_row,LIE_CUDA_QWEN4EXP_EXPERT_IQ2_XXS,group+lane);
-        const float xv=__bfloat162float(row_x[group+lane]);
-        float gd=xv*gate.q,ud=xv*up.q;
-        for(int offset=16;offset;offset>>=1) {
-            gd+=__shfl_down_sync(0xffffffffu,gd,offset);
-            ud+=__shfl_down_sync(0xffffffffu,ud,offset);
-        }
-        gate_total=__fmaf_rn(gd,gate.scale,gate_total);
-        up_total=__fmaf_rn(ud,up.scale,up_total);
-    }
-    if(lane==0)output[(uint64_t)routed_row*output_rows+out_row]=
-        __float2bfloat16_rn(swiglu(gate_total,up_total,swiglu_limit));
-}
-
-/* Single-route gate/up keeps the decode path fused while applying the Spark
- * 16x64 Tensor Core tile. One live activation row is padded to 16; both
- * original IQ2_XXS matrices are staged in two compressed-block slots and
- * reused across their four K64 products. The SwiGLU epilogue remains fused. */
-__global__ void qwen4exp_iq2_gate_up_register_decode(
-    const __nv_bfloat16 *__restrict__ x,const uint8_t *__restrict__ gate_weights,
-    const uint8_t *__restrict__ up_weights,const int32_t *__restrict__ expert_ids,
-    __nv_bfloat16 *__restrict__ output,uint32_t output_rows,uint32_t physical_k,
-    uint32_t input_stride,uint32_t top_k,uint32_t experts,
-    uint32_t shared_expert_id,float swiglu_limit,uint32_t *status) {
-    const int tid=threadIdx.x,warp=tid>>5,lane=tid&31;
-    const uint32_t routed_row=blockIdx.y,out_first=blockIdx.x*PREFILL_N;
-    const int32_t expert_id=__ldg(expert_ids+routed_row);
-    if(expert_id==(int32_t)shared_expert_id) {
-        for(uint32_t col=out_first+(uint32_t)tid;col<out_first+PREFILL_N;col+=PREFILL_THREADS)
-            if(col<output_rows)output[(size_t)routed_row*output_rows+col]=
-                __float2bfloat16_rn(0.f);
-        return;
-    }
-    if(expert_id<0||(uint32_t)expert_id>=experts) {
-        if(tid==0)atomicOr(status,1u);
-        for(uint32_t col=out_first+(uint32_t)tid;col<out_first+PREFILL_N;col+=PREFILL_THREADS)
-            if(col<output_rows)output[(size_t)routed_row*output_rows+col]=
-                __float2bfloat16_rn(0.f);
-        return;
-    }
-    const uint32_t input_row=routed_row/top_k;
-    const uint64_t row_bytes=(uint64_t)(physical_k/256u)*66u;
-    const uint8_t *expert_gate=gate_weights+
-        (uint64_t)(uint32_t)expert_id*output_rows*row_bytes;
-    const uint8_t *expert_up=up_weights+
-        (uint64_t)(uint32_t)expert_id*output_rows*row_bytes;
-
-    extern __shared__ __align__(32) unsigned char shared_bytes[];
-    __nv_bfloat16 *sx=reinterpret_cast<__nv_bfloat16*>(shared_bytes);
-    const size_t x_bytes=(size_t)PREFILL_STAGES*PREFILL_M*PREFILL_K*
-        sizeof(__nv_bfloat16);
-    const size_t compressed_bytes=(size_t)PREFILL_WEIGHT_STAGES*PREFILL_N*
-        PREFILL_WEIGHT_STRIDE;
-    uint8_t *compressed_gate=reinterpret_cast<uint8_t*>(shared_bytes+x_bytes);
-    uint8_t *compressed_up=compressed_gate+compressed_bytes;
-    __shared__ __align__(32) float staged_gate[PREFILL_WARPS*16*16];
-    __shared__ __align__(32) float staged_up[PREFILL_WARPS*16*16];
-    lie_spark_decode::tile16<true> gate_acc[1],up_acc[1];
-    gate_acc[0].clear();
-    up_acc[0].clear();
-
-    const uint32_t k_tiles=physical_k/PREFILL_K;
-    const uint32_t weight_blocks=physical_k/256u;
-    int next_tile=0,queued=0;
-    queue_single_route_x_tile_uncommitted(x,sx,input_row,physical_k,
-        input_stride,0u,0u,tid);
-    queue_expert_block_tile_uncommitted(expert_gate,row_bytes,
-        LIE_CUDA_QWEN4EXP_EXPERT_IQ2_XXS,out_first,output_rows,0u,
-        compressed_gate,0u,tid);
-    queue_expert_block_tile_uncommitted(expert_up,row_bytes,
-        LIE_CUDA_QWEN4EXP_EXPERT_IQ2_XXS,out_first,output_rows,0u,
-        compressed_up,0u,tid);
-    asm volatile("cp.async.commit_group;" ::: "memory");
-    ++next_tile;++queued;
-    if(next_tile<(int)k_tiles) {
-        queue_single_route_x_tile_uncommitted(x,sx,input_row,physical_k,
-            input_stride,(uint32_t)next_tile*PREFILL_K,
-            (uint32_t)next_tile%PREFILL_STAGES,tid);
-        asm volatile("cp.async.commit_group;" ::: "memory");
-        ++next_tile;++queued;
-    }
-    for(uint32_t tile_index=0;tile_index<k_tiles;++tile_index) {
-        const uint32_t k0=tile_index*PREFILL_K;
-        const uint32_t x_stage=tile_index%PREFILL_STAGES;
-        __nv_bfloat16 *x_tile=sx+(size_t)x_stage*PREFILL_M*PREFILL_K;
-        wait_route_x_groups(queued);
-        __syncthreads();
-        const uint32_t weight_stage=(tile_index/4u)%PREFILL_WEIGHT_STAGES;
-        const uint8_t *raw_gate=compressed_gate+
-            (size_t)weight_stage*PREFILL_N*PREFILL_WEIGHT_STRIDE;
-        const uint8_t *raw_up=compressed_up+
-            (size_t)weight_stage*PREFILL_N*PREFILL_WEIGHT_STRIDE;
-        if(next_tile<(int)k_tiles) {
-            queue_single_route_x_tile_uncommitted(x,sx,input_row,physical_k,
-                input_stride,(uint32_t)next_tile*PREFILL_K,
-                (uint32_t)next_tile%PREFILL_STAGES,tid);
-            if(tile_index%4u==0u&&tile_index/4u+1u<weight_blocks) {
-                const uint32_t next_weight=(tile_index/4u+1u)%PREFILL_WEIGHT_STAGES;
-                queue_expert_block_tile_uncommitted(expert_gate,row_bytes,
-                    LIE_CUDA_QWEN4EXP_EXPERT_IQ2_XXS,out_first,output_rows,
-                    tile_index/4u+1u,compressed_gate,next_weight,tid);
-                queue_expert_block_tile_uncommitted(expert_up,row_bytes,
-                    LIE_CUDA_QWEN4EXP_EXPERT_IQ2_XXS,out_first,output_rows,
-                    tile_index/4u+1u,compressed_up,next_weight,tid);
-            }
-            asm volatile("cp.async.commit_group;" ::: "memory");
-            ++next_tile;++queued;
-        }
-        __syncthreads();
-        auto gate_source=[&](int nr,int kc) -> lie_qwen4exp_quant::value {
-            if(out_first+(uint32_t)(warp*16+nr)>=output_rows)return {};
-            const uint8_t *block=raw_gate+(size_t)(warp*16+nr)*PREFILL_WEIGHT_STRIDE;
-            return iq2_xxs_quant_parts(block,block+block[68],k0%256u+(uint32_t)kc);
-        };
-        auto up_source=[&](int nr,int kc) -> lie_qwen4exp_quant::value {
-            if(out_first+(uint32_t)(warp*16+nr)>=output_rows)return {};
-            const uint8_t *block=raw_up+(size_t)(warp*16+nr)*PREFILL_WEIGHT_STRIDE;
-            return iq2_xxs_quant_parts(block,block+block[68],k0%256u+(uint32_t)kc);
-        };
-        lie_qwen4exp_quant::decode<32,false>(gate_acc,x_tile,gate_source);
-        lie_qwen4exp_quant::decode<32,false>(up_acc,x_tile,up_source);
-        // Raw gate/up and activation slots stay live through both consumers.
-        __syncthreads();
-        --queued;
-    }
-    float *gate_slot=staged_gate+(size_t)warp*16*16;
-    float *up_slot=staged_up+(size_t)warp*16*16;
-    gate_acc[0].store(gate_slot);
-    up_acc[0].store(up_slot);
-    __syncwarp();
-    for(int col=lane;col<16;col+=32) {
-        const uint32_t out_row=out_first+(uint32_t)warp*16u+(uint32_t)col;
-        if(out_row<output_rows) {
-            const float value=swiglu(gate_slot[col],up_slot[col],swiglu_limit);
-            output[(size_t)routed_row*output_rows+out_row]=__float2bfloat16_rn(value);
-        }
-    }
-    __syncwarp();
-}
 
 /* Prefill variant: one CTA reuses each decoded weight across four routes in
  * the same expert group. Every item is still scattered to its original route
@@ -1188,32 +770,21 @@ static lie_status expert_enqueue_impl(
             else launch(std::integral_constant<int,64>{},std::integral_constant<int,64>{});
         } else launch(std::integral_constant<int,16>{},std::integral_constant<int,64>{});
     } else {
-        const bool input_aligned=(a->input_stride%8u)==0u&&
-            ((uintptr_t)a->x.data%16u)==0u;
-        const bool weights_aligned=a->weight_type==LIE_CUDA_QWEN4EXP_EXPERT_IQ2_XXS?
-            ((uintptr_t)a->weights.data%2u)==0u:
-            ((uintptr_t)a->weights.data%4u)==0u;
-        const bool aligned=input_aligned&&weights_aligned;
-        const size_t shared_bytes=aligned?
-            ((size_t)PREFILL_STAGES*PREFILL_M*PREFILL_K*sizeof(__nv_bfloat16)+
-             (size_t)PREFILL_WEIGHT_STAGES*PREFILL_N*PREFILL_WEIGHT_STRIDE):
-            ((size_t)PREFILL_M*PREFILL_K*sizeof(__nv_bfloat16));
-        if(aligned)qwen4exp_q2_expert_mm_register_decode<true><<<
-            dim3(sizes.grid_output,sizes.grid_rows),PREFILL_THREADS,shared_bytes,stream>>>(
-            static_cast<const __nv_bfloat16 *>(a->x.data),
-            static_cast<const uint8_t *>(a->weights.data),
-            static_cast<const int32_t *>(a->expert_ids.data),a->output.data,
-            a->output_rows,a->physical_k,a->logical_k,a->input_stride,
-            a->experts,a->top_k,a->weight_type,a->shared_expert_id,
-            a->input_per_route,a->output_bf16,static_cast<uint32_t *>(a->status.data));
-        else qwen4exp_q2_expert_mm_register_decode<false><<<
-            dim3(sizes.grid_output,sizes.grid_rows),PREFILL_THREADS,shared_bytes,stream>>>(
-            static_cast<const __nv_bfloat16 *>(a->x.data),
-            static_cast<const uint8_t *>(a->weights.data),
-            static_cast<const int32_t *>(a->expert_ids.data),a->output.data,
-            a->output_rows,a->physical_k,a->logical_k,a->input_stride,
-            a->experts,a->top_k,a->weight_type,a->shared_expert_id,
-            a->input_per_route,a->output_bf16,static_cast<uint32_t *>(a->status.data));
+        const uint64_t units=(uint64_t)sizes.grid_rows*sizes.grid_output;
+        const uint64_t needed=(units+lie_qwen4exp_decode::WARPS-1u)/lie_qwen4exp_decode::WARPS;
+        const uint32_t blocks=(uint32_t)(needed>65535u?65535u:needed);
+        auto launch=[&](auto iq2) {
+            constexpr bool IQ2=decltype(iq2)::value;
+            lie_qwen4exp_decode::kernel<IQ2,false><<<blocks,128,0,stream>>>(
+                static_cast<const __nv_bfloat16 *>(a->x.data),
+                static_cast<const uint8_t *>(a->weights.data),nullptr,
+                static_cast<const int32_t *>(a->expert_ids.data),a->output.data,
+                a->output_rows,a->physical_k,a->logical_k,a->input_stride,
+                a->top_k,a->experts,a->shared_expert_id,a->input_per_route,
+                a->output_bf16,0.f,static_cast<uint32_t *>(a->status.data),units);
+        };
+        if(a->weight_type==LIE_CUDA_QWEN4EXP_EXPERT_IQ2_XXS)launch(std::true_type{});
+        else launch(std::false_type{});
     }
     return cuda_result(cudaGetLastError(), e);
 }
@@ -1296,45 +867,17 @@ extern "C" lie_status lie_cuda_qwen4exp_gate_up_enqueue(
             else launch(std::integral_constant<int,64>{},std::integral_constant<int,64>{});
         } else launch(std::integral_constant<int,16>{},std::integral_constant<int,64>{});
     } else {
-        bool aligned=(a->input_stride%8u)==0u&&
-            ((uintptr_t)a->x.data%16u)==0u&&
-            ((uintptr_t)a->gate_weights.data%2u)==0u&&
-            ((uintptr_t)a->up_weights.data%2u)==0u;
-        const size_t requested=(size_t)PREFILL_STAGES*PREFILL_M*PREFILL_K*
-            sizeof(__nv_bfloat16)+
-            (size_t)2u*PREFILL_WEIGHT_STAGES*PREFILL_N*PREFILL_WEIGHT_STRIDE;
-        if(aligned) {
-            static thread_local bool configured=false;
-            if(!configured) {
-                const cudaError_t code=cudaFuncSetAttribute(
-                    qwen4exp_iq2_gate_up_register_decode,
-                    cudaFuncAttributeMaxDynamicSharedMemorySize,(int)requested);
-                if(code==cudaSuccess)configured=true;
-                else {(void)cudaGetLastError();aligned=false;}
-            }
-        }
-        if(aligned)qwen4exp_iq2_gate_up_register_decode<<<
-            dim3(sizes.grid_output,sizes.grid_rows),PREFILL_THREADS,requested,stream>>>(
+        const uint64_t units=(uint64_t)sizes.grid_rows*sizes.grid_output;
+        const uint64_t needed=(units+lie_qwen4exp_decode::WARPS-1u)/lie_qwen4exp_decode::WARPS;
+        const uint32_t blocks=(uint32_t)(needed>65535u?65535u:needed);
+        lie_qwen4exp_decode::kernel<true,true><<<blocks,128,0,stream>>>(
             static_cast<const __nv_bfloat16 *>(a->x.data),
             static_cast<const uint8_t *>(a->gate_weights.data),
             static_cast<const uint8_t *>(a->up_weights.data),
-            static_cast<const int32_t *>(a->expert_ids.data),
-            static_cast<__nv_bfloat16 *>(a->output.data),a->output_rows,
-            a->physical_k,a->input_stride,a->top_k,a->experts,
-            a->shared_expert_id,a->swiglu_limit,
-            static_cast<uint32_t *>(a->status.data));
-        else qwen4exp_iq2_gate_up<<<
-            dim3((a->output_rows+LIE_CUDA_QWEN4EXP_OUTPUT_ROWS_PER_CTA-1u)/
-                 LIE_CUDA_QWEN4EXP_OUTPUT_ROWS_PER_CTA,sizes.grid_rows),
-            128,0,stream>>>(
-            static_cast<const __nv_bfloat16 *>(a->x.data),
-            static_cast<const uint8_t *>(a->gate_weights.data),
-            static_cast<const uint8_t *>(a->up_weights.data),
-            static_cast<const int32_t *>(a->expert_ids.data),
-            static_cast<__nv_bfloat16 *>(a->output.data), a->output_rows,
-            a->physical_k, a->input_stride, a->top_k, a->experts,
-            a->shared_expert_id, a->swiglu_limit,
-            static_cast<uint32_t *>(a->status.data));
+            static_cast<const int32_t *>(a->expert_ids.data),a->output.data,
+            a->output_rows,a->physical_k,a->physical_k,a->input_stride,
+            a->top_k,a->experts,a->shared_expert_id,0u,1u,a->swiglu_limit,
+            static_cast<uint32_t *>(a->status.data),units);
     }
     return cuda_result(cudaGetLastError(), e);
 }

@@ -10,6 +10,7 @@ extern "C" {
 
 #define LIE_CUDA_QWEN4EXP_Q2_EXPERTS_ABI 5u
 enum { LIE_CUDA_QWEN4EXP_OUTPUT_ROWS_PER_CTA = 4u };
+enum { LIE_CUDA_QWEN4EXP_DECODE_OUTPUT_ROWS_PER_WARP = 32u };
 enum { LIE_CUDA_QWEN4EXP_PREFILL_OUTPUT_ROWS_PER_CTA = 64u };
 /* Grouped default64-route prefill selects N128/eight warps for output width
  * >=128; explicit16-route and narrow output shapes retain N64/four warps.
@@ -42,7 +43,9 @@ typedef struct {
 } lie_cuda_qwen4exp_expert_args;
 typedef struct {
     uint64_t input_bytes, weight_bytes, expert_id_bytes, output_bytes;
-    /* All Q2 expert projections use 64-output-row tiles. */
+    /* Decode warp units cover32 output rows; prefill tiles cover64 or128.
+     * grid_rows/grid_output describe route/column units. Decode flattens those
+     * units over four independent warps per block, with a bounded stride loop. */
     uint32_t grid_rows, grid_output, grid_groups;
     lie_cuda_expert_plan_sizes route_plan;
 } lie_cuda_qwen4exp_expert_sizes;
@@ -60,8 +63,7 @@ typedef struct {
 typedef struct {
     uint64_t input_bytes, gate_weight_bytes, up_weight_bytes;
     uint64_t expert_id_bytes, output_bytes;
-    /* The Tensor Core path uses 64-output-row tiles; scalar fallback derives
-     * its own four-row grid. */
+    /* Decode uses32 columns per warp; grouped prefill retains64/128 tiles. */
     uint32_t grid_rows, grid_output, grid_groups;
     lie_cuda_expert_plan_sizes route_plan;
 } lie_cuda_qwen4exp_gate_up_sizes;

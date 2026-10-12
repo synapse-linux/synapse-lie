@@ -1,5 +1,39 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark expert warp decode qualification — October 12, 2026
+
+The decode-F32 window is collected and strongly closed with original lease
+free at02:17:30.381019 UTC. Dedicated `.158` authorization conditionally admits
+`qwen38-expert-warp-build-numeric-20261012-r1`, frozen plan SHA256
+`c94d8a8c04abdf431752e9061b361c77e79f9416e07a7445f87c4d0c0104e29f`.
+Three CUDA/23 C changed/header-dependent linked units and one C fixture rebuild,
+checking119 original link inputs and preserving unchanged archive members.
+The decode-only adaptation uses N32 warp units, two register stages, original
+IQ2/Q2 nonallocating loads and direct paired stores without shared staging.
+The retained prefill kernels are unchanged. Independent numerical checks cover
+18 varied projection cases/36 phase oracles, two constant Q2 cases, five fused
+IQ2 cases and a65535-row synthetic grid-stride/signed-invalid-ID case. Compiled
+PTX and resource usage are collected. Build is bounded to900 seconds and the
+fixture to300. Only after numerical success, one original-model functional
+2048+1/TG4 case uses capacity262144/BF16 KV, no warmup/MTP/SSD KV, one repetition,
+90,000MiB host/device bounds and a600-second outer limit. No quality/performance
+claim is included. Fresh host/boot/GPU/empty-compute/model-stat checks and the
+original exclusive nonblocking lease66306:35395086 precede staging. Firmware
+thermal/owned ancestry-pidfd observation, collection/hash and two-scan closure
+apply. No `.157`, model payload hash/conversion, installation, tuning, service,
+foreign termination or future grant.
+
+The window exits0:18 varied projection cases/36 phase checks, two constant Q2
+cases, five fused IQ2 cases and the65535-row stride/invalid-ID fixture pass.
+The2048+1/TG4 original-model run preserves the preceding four output IDs.
+All18 collected hashes/1025 source hashes and119 original link inputs verify;
+unchanged archive members remain intact. PTX/resource review confirms no shared
+staging/access/barrier instructions or local spills in the new kernels, while
+compiled static shared allocation is1024 bytes per entry. Release02:39:23.580513
+UTC and fresh two-scan closure find owned groups absent, compute empty, model
+metadata unchanged and the original lease free. No future grant remains.
+Original-reference quality and separate PP/TG performance stay unqualified.
+
 ## Dedicated Spark decode F32 combination qualification — October 12, 2026
 
 The explicit-phase R2 window is collected and strongly closed, with original

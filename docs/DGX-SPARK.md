@@ -16,6 +16,15 @@ the2048+1/TG4 functional model transition. Prefill retains the preceding BF16
 path; its routed/shared combination still has separate rounding boundaries
 from source CUDA. Neither component correctness nor the functional pass
 qualifies a PP/TG gain or original-reference model quality.
+The next expert-decode increment adapts source N32 warp units, two register
+stages and direct paired epilogues to original IQ2/Q2 blocks. It removes the
+padded activation/raw-block/output shared staging while preserving all four
+prefill numerical bodies. Phase-specific GPU oracles, odd/two-byte alignments,
+a65535-row grid-stride/invalid-ID fixture and the2048+1/TG4 checkpoint pass.
+PTX confirms no shared staging instructions or local spills; compiled static
+shared allocation remains1024 bytes per new entry. Direct-ID routing and the
+fixed bounded grid still need source grouped-routing/occupancy adaptation.
+This is numerical/functional qualification, without a decode-speed claim.
 
 The reference branch `feature/dgx-spark` starts from `develop` and incorporates
 qualified checkpoint `07427b1`. Its owned C17/CUDA text engine executes all 48

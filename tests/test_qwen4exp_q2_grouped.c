@@ -206,7 +206,7 @@ done:
  * entries, signs, partial groups, N tails, F32/BF16 and nonaligned strides.
  * Each phase is checked against its own reference, not the other phase. */
 static int run_quant_case(cudaStream_t stream,int iq2,int output_bf16,
-                          int odd_stride,uint32_t route_tile) {
+                          int odd_stride,uint32_t route_tile,unsigned weight_offset) {
     enum { R=17,N=137,E=3,T=2,K=768 };
     const unsigned logical=iq2?K:(odd_stride?639u:640u),stride=logical+(odd_stride?(iq2?1u:2u):0u);
     const size_t row_bytes=3u*(iq2?66u:84u),wb=E*N*row_bytes;
@@ -246,7 +246,9 @@ static int run_quant_case(cudaStream_t stream,int iq2,int output_bf16,
             memcpy(b+80u,&scale,2u);memcpy(b+82u,&minimum,2u);
         }
     }
-    if(!device_alloc(&x,xb,hx)||!device_alloc(&w,wb,hw)||!device_alloc(&ids,sizeof(hi),hi))goto done;
+    if(!device_alloc(&x,xb,hx)||!device_alloc(&w,wb+weight_offset,NULL)||
+       !cuda_ok(cudaMemcpy((uint8_t *)w.data+weight_offset,hw,wb,cudaMemcpyHostToDevice),
+            "copy offset encoded weights")||!device_alloc(&ids,sizeof(hi),hi))goto done;
     lie_cuda_expert_plan route={.abi_version=LIE_CUDA_EXPERT_ABI,.struct_bytes=sizeof(route),
         .rows=R,.slots=T,.experts=E+1u,.prefill=1u,.stream=stream,.picks=span(ids),.route_tile=route_tile};
     lie_cuda_expert_plan_sizes rs;
@@ -262,7 +264,8 @@ static int run_quant_case(cudaStream_t stream,int iq2,int output_bf16,
             .input_stride=stride,.experts=E,.top_k=T,
             .weight_type=iq2?LIE_CUDA_QWEN4EXP_EXPERT_IQ2_XXS:LIE_CUDA_QWEN4EXP_EXPERT_Q2_K,
             .shared_expert_id=E,.input_per_route=1u,.output_bf16=(unsigned)output_bf16,
-            .grouped_prefill=phase,.stream=stream,.x=span(x),.weights=span(w),.expert_ids=span(ids),
+            .grouped_prefill=phase,.stream=stream,.x=span(x),
+            .weights={(uint8_t *)w.data+weight_offset,wb},.expert_ids=span(ids),
             .output=span(out[phase]),.status=span(status[phase]),.route_plan=route};
         if(!cuda_ok(cudaMemsetAsync(out[phase].data,0xff,ob,stream),"poison varied projection")||
            lie_cuda_qwen4exp_expert_enqueue(&a,&error)!=LIE_OK)goto done;
@@ -514,6 +517,52 @@ done:
     return ok;
 }
 
+/* Force a second warp-unit stride beyond the bounded65535-block grid. The
+ * constant Q2 fixture also checks odd N stores, partial K and signed invalid
+ * IDs without reading any original model. */
+static int run_decode_stride_case(cudaStream_t stream) {
+    enum { R=65535,N=129,K=256,L=250 };
+    const size_t xb=(size_t)R*K*2u,wb=N*84u,ob=(size_t)R*N*4u;
+    uint16_t *hx=malloc(xb);uint8_t *hw=calloc(1u,wb);
+    int32_t *hi=calloc(R,4u);float *ho=malloc(ob);
+    allocation x={0},w={0},ids={0},out={0},status={0};int ok=0;
+    lie_error e={0};
+    if(!hx||!hw||!hi||!ho)goto done;
+    for(size_t i=0;i<xb/2u;++i)hx[i]=UINT16_C(0x3f80);
+    for(unsigned col=0;col<N;++col) {
+        uint8_t *b=hw+col*84u;memset(b,1,16u);memset(b+16u,0x55,64u);
+        b[80]=0u;b[81]=0x3cu;
+    }
+    hi[31]=1;hi[R-2]=2;hi[R-1]=-1;
+    if(!device_alloc(&x,xb,hx)||!device_alloc(&w,wb,hw)||
+       !device_alloc(&ids,(size_t)R*4u,hi)||!device_alloc(&out,ob,NULL)||
+       !device_alloc(&status,4u,NULL)||
+       !cuda_ok(cudaMemsetAsync(out.data,0xff,ob,stream),"poison stride output"))goto done;
+    lie_cuda_qwen4exp_expert_args a={.abi_version=LIE_CUDA_QWEN4EXP_Q2_EXPERTS_ABI,
+        .struct_bytes=sizeof(a),.rows=R,.output_rows=N,.physical_k=K,.logical_k=L,
+        .input_stride=K,.experts=1u,.top_k=1u,.shared_expert_id=1u,
+        .weight_type=LIE_CUDA_QWEN4EXP_EXPERT_Q2_K,.stream=stream,
+        .x=span(x),.weights=span(w),.expert_ids=span(ids),.output=span(out),.status=span(status)};
+    if(lie_cuda_qwen4exp_expert_enqueue(&a,&e)!=LIE_OK||
+       !cuda_ok(cudaStreamSynchronize(stream),"complete stride output"))goto done;
+    uint32_t fault=0;
+    if(!cuda_ok(cudaMemcpy(ho,out.data,ob,cudaMemcpyDeviceToHost),"stride output")||
+       !cuda_ok(cudaMemcpy(&fault,status.data,4u,cudaMemcpyDeviceToHost),"stride fault")||fault!=1u)goto done;
+    ok=1;
+    for(unsigned row=0;row<R&&ok;++row)for(unsigned col=0;col<N;++col) {
+        const float expected=hi[row]?0.f:(float)L;
+        if(ho[(size_t)row*N+col]!=expected) {
+            fprintf(stderr,"decode stride mismatch row=%u col=%u got=%.9g expected=%.9g\n",
+                row,col,(double)ho[(size_t)row*N+col],(double)expected);ok=0;break;
+        }
+    }
+done:
+    if(!ok)fprintf(stderr,"decode stride/invalid-ID fixture failed: %s\n",e.message);
+    cudaStreamSynchronize(stream);free(hx);free(hw);free(hi);free(ho);
+    device_free(&x);device_free(&w);device_free(&ids);device_free(&out);device_free(&status);
+    return ok;
+}
+
 int main(int argc,char **argv) {
     if(argc!=1&&(argc!=3||strcmp(argv[1],"--iq2-output")!=0)) {
         fputs("Usage: test-qwen4exp-q2-grouped [--iq2-output PATH]\n",stderr);
@@ -537,7 +586,10 @@ int main(int argc,char **argv) {
         for(int bf16=0;bf16<2&&q2_down;++bf16)
             for(int odd=0;odd<2&&q2_down;++odd)
                 for(unsigned tile=0;tile<2u&&q2_down;++tile)
-                    q2_down=run_quant_case(stream,iq2,bf16,odd,tile?16u:0u);
+                    q2_down=run_quant_case(stream,iq2,bf16,odd,tile?16u:0u,0u);
+    for(int bf16=0;bf16<2&&q2_down;++bf16)
+        q2_down=run_quant_case(stream,0,bf16,1,0u,2u);
+    if(q2_down)q2_down=run_decode_stride_case(stream);
     const int iq2_gate_up=q2_down&&run_gate_up_case(stream,0u,16u,0u,output)&&
         run_gate_up_case(stream,1u,16u,0u,output)&&run_gate_up_case(stream,0u,0u,0u,output)&&
         run_gate_up_case(stream,1u,0u,0u,output)&&
@@ -546,6 +598,6 @@ int main(int argc,char **argv) {
     const int destroy_ok=cuda_ok(cudaStreamDestroy(stream),"destroy stream");
     const int output_ok=!output||fclose(output)==0;
     if (iq2_gate_up && sync_ok && destroy_ok && output_ok)
-        puts("{\"scope\":\"synthetic-qwen-q2-prefill-experts\",\"q2_k_down_grouped_vs_direct_exact\":true,\"iq2_xxs_gate_up_separate_phase_oracles\":true,\"bf16_oracles\":true,\"distinct_gate_up_repeat_exact\":true,\"unaligned_gate_up\":true,\"all_iq2_codes\":true,\"route_tiles\":[16,64],\"gate_rows\":65,\"wide_route_weight_reuse\":true,\"grouped_n128\":true,\"down_output_rows\":137}");
+        puts("{\"scope\":\"synthetic-qwen-q2-phase-experts\",\"q2_k_down_grouped_vs_direct_exact\":true,\"iq2_xxs_gate_up_separate_phase_oracles\":true,\"bf16_oracles\":true,\"distinct_gate_up_repeat_exact\":true,\"unaligned_gate_up\":true,\"all_iq2_codes\":true,\"route_tiles\":[16,64],\"gate_rows\":65,\"wide_route_weight_reuse\":true,\"grouped_n128\":true,\"down_output_rows\":137,\"projection_phase_cases\":18,\"two_byte_q2_weights\":true,\"decode_grid_stride_rows\":65535,\"signed_invalid_ids\":true,\"decode_columns_per_warp\":32,\"decode_register_stages\":2}");
     return q2_down&&iq2_gate_up&&sync_ok&&destroy_ok&&output_ok?0:1;
 }

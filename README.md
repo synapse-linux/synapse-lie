@@ -251,6 +251,10 @@ eleven-slot weighted HC combination and BF16 residual FMA; prefill retains its
 preceding BF16 path. All42 HC GPU cases and the2048+1/TG4 model transition pass.
 Independent PP/TG performance acceptance and original-reference quality remain
 open; a gain in either phase selects only that phase's optimized path.
+Expert decode now also uses32-column warp units, two register stages, original
+IQ2/Q2 vector payload loads and direct paired stores. Independent phase oracles
+and the2048+1/TG4 checkpoint pass; the retained prefill bodies are unchanged.
+Decode grouping/launch capacity and separate PP/TG acceptance remain open.
 A gain confirmed only for prefill selects that path while decode retains its
 qualified baseline; the corresponding rule applies to a decode-only gain.
 Inconclusive results remain pending, and neither phase rejects a gain in the other.

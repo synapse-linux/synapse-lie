@@ -109,7 +109,8 @@ lie_status lie_cuda_qwen4exp_expert_plan(
     if (grid_groups > UINT32_MAX)
         return invalid(e, "Qwen4Exp Q2 expert route grid overflows");
     const uint32_t column_tile=a->grouped_prefill?
-        lie_spark_grouped_prefill_width(route_sizes.tile,a->output_rows):64u;
+        lie_spark_grouped_prefill_width(route_sizes.tile,a->output_rows):
+            LIE_CUDA_QWEN4EXP_DECODE_OUTPUT_ROWS_PER_WARP;
     *out = (lie_cuda_qwen4exp_expert_sizes){
         .input_bytes = input_elements * 2u,
         .weight_bytes = weights,
@@ -199,7 +200,8 @@ lie_status lie_cuda_qwen4exp_gate_up_plan(
         return invalid(e, "Qwen4Exp gate/up route grid overflows");
 
     const uint32_t column_tile=a->grouped_prefill?
-        lie_spark_grouped_prefill_width(route_sizes.tile,a->output_rows):64u;
+        lie_spark_grouped_prefill_width(route_sizes.tile,a->output_rows):
+            LIE_CUDA_QWEN4EXP_DECODE_OUTPUT_ROWS_PER_WARP;
     *out = (lie_cuda_qwen4exp_gate_up_sizes){
         .input_bytes = input_elements * 2u,
         .gate_weight_bytes = weight_rows * weight_blocks * 66u,

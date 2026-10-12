@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Provenance and dependency boundaries
 
+`kernels/cuda/qwen4exp_expert_decode.cuh` adapts the retained
+`feature/dgx-spark@89eb38d9`/TensorFold `experts.cu` N32/four-warp units,
+two register stages and paired epilogues to original IQ2_XXS/Q2_K encodings.
+It retains `MIT AND Apache-2.0`, the existing TensorFold pin/license notices
+and the independently verified GGML IQ2 codebook. Raw groups use bounded vector
+nonallocating loads and native alignment fallbacks; no tensor is repacked or
+converted. C17 launch geometry and synthetic fixtures are first-party MIT.
+All four retained prefill numerical bodies remain byte-identical. The source,
+compiled resource/PTX and independent phase-oracle receipts distinguish this
+port from still-open decode grouping/occupancy and quality/performance gates.
+No DS4 or sibling-workspace source/artifact is introduced.
+
 The grouped HC F32 decode path adapts the retained TensorFold CUDA
 `families/qwen4_exp/cuda/glue.py::_hc_writeback` and `hc_fused.py::_write_norm`
 through `feature/dgx-spark@89eb38d9`'s `hc.cu`/`hc_write_norm.cu`: eleven ordered

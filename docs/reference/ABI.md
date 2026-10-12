@@ -2192,6 +2192,23 @@ qualify model quality or phase throughput. A PP-only/TG-only gain selects only
 the corresponding optimized path and retains the other qualified baseline;
 inconclusive performance remains unqualified.
 
+Expert ABI5 and gate/up ABI3 retain their layouts and lifetimes while reporting
+N32 decode warp units in `grid_output`; `grid_rows` remains the route count.
+Decode flattens route/column units over four independent warps per block and
+uses a64-bit stride loop with a65535-block bound. Prefill retains its64/128
+column tiles and route-plan sizes. Two register stages load original IQ2 K32
+or Q2 K16 groups; vector payload reads use nonallocating cache hints and safe
+two-byte fallbacks. BF16 activations are loaded directly, respecting logical
+K padding and odd strides. Scale/minimum FMAs stay ordered by group; fused
+gate/up retains its BF16 epilogue. F32/BF16 paired stores handle odd output
+strides and tails without a shared accumulator stage. Shared IDs produce zero;
+other invalid signed IDs OR status and produce zero for their route. Existing
+sticky-status and publication rules remain. CPU/sanitizer, independent GPU
+phase oracles and short original-model checkpoint checks pass. Decode grouped
+routes/prepared occupancy capacity and independent PP/TG speed acceptance
+remain open; the compiled kernels report1024 static shared bytes despite
+having no shared staging/access/barrier instructions or local spills.
+
 `lie_cuda_qwen4exp_runtime_begin_window(runtime, ids, rows, mode, logits, error)`
 is the preferred additive client entry. `logits=0` is allowed only for prefill.
 The runtime threads mode through the new explicit compute/decoder state binders

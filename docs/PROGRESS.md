@@ -4,6 +4,41 @@
 
 ## DGX Spark Antirez Qwen3.8 path — October 12, 2026
 
+Expert decode now adapts the Spark N32 warp unit, four independent warps per
+CTA, two register stages and direct paired output epilogue to IQ2_XXS/Q2_K.
+Activations enter registers directly; original encoded payloads use vector
+nonallocating loads with four-/two-byte alignment fallbacks. IQ2 retains K32
+signed-integer dots/scales, Q2 retains K16 integer dots/group minimum FMAs,
+and fused gate/up retains the BF16 SwiGLU boundaries. Down retains the F32
+precision contract below. The previous padded16x64 decode activation/raw-block
+and output staging is removed. The four retained prefill numerical bodies
+remain byte-identical; phase selection, stream and caller loans are unchanged.
+
+Three focused CPU tests pass normally and with ASan/UBSan; the strict C17
+contract syntax check passes. Dedicated `.158` compiles three CUDA/23 C affected
+linked units and one fixture, preserving119 original inputs/unchanged archive
+members. All18 varied projection cases/36 independent phase checks, two
+constant Q2 cases and five fused IQ2 cases pass. They cover all IQ2 codes,
+nonzero Q2 minima, native F16 scales, F32/BF16 outputs, odd strides, two-byte
+Q2 weight bases, logical639/640 versus physical768 and N137 output tails.
+A65535-row synthetic case passes beyond the bounded grid's first stride,
+including shared/signed-invalid IDs, logical250/physical256 and odd N129.
+The original-model2048+1/TG4 functional run exits0 and preserves the preceding
+four IDs `[11,11,68,0]`; this is short checkpoint evidence, not model quality.
+[Collection review](../evidence/qwen38-antirez-dgxspark/qwen38-expert-warp-build-numeric-20261012-r1/collection-review.json)
+verifies18 artifact hashes/1025 source hashes. The client SHA256 is
+`036dc945292e3e0ab5abafb82921d4f7f2d835e792b7b193d68cd89e3a23ede5`.
+PTX confirms MMA, vector nonallocating payload loads, paired stores and no
+shared staging/access/barrier instructions in all three new kernels. Compiled
+resources report96 registers for projections and136 for fused gate/up, with
+zero stack/local bytes; each entry still reports1024 static shared bytes.
+Do not describe that resource allocation as zero shared bytes. Release02:39:23
+UTC and fresh two-scan closure verify owned groups absent, compute empty,
+model metadata unchanged and the original lease free. No future grant remains.
+Decode route grouping and occupancy-derived launch capacity, Q8 decode K32
+staging, prefill HC combination, original-reference quality and independent
+PP/TG performance remain open. Existing hardware checklists retain their scope.
+
 Decode down/HC now follows the source CUDA precision boundary: routed Q2 and
 shared Q8 down outputs remain F32, the eleven route weights enter ordered F32
 FMAs, the combined branch rounds once to BF16, and residual blending uses one
@@ -33,7 +68,8 @@ Release02:17:30 UTC and fresh two-scan closure find owned groups absent,
 compute empty, model metadata unchanged and the original lease free. No future
 grant remains. This closes the decode precision/weighted-combine source gap;
 prefill's separate combination still differs from the source CUDA eleven-slot
-sum/FMA sequence. Source expert work assignment, routing, decode staging,
+sum/FMA sequence. The subsequent warp/register increment above closes expert
+work assignment/stores/staging; routing, launch capacity, Q8 staging,
 original-reference quality and separate PP/TG performance remain open. The
 existing ten/four hardware checklists retain their scope and numbering.
 
@@ -74,8 +110,8 @@ compute empty, model metadata unchanged and original lease free. The first
 R2 SSH timeout occurred before staging; its log and authoritative absence
 witness are retained. No future grant remains. This is functional transition
 evidence, without reference-token/quality or performance acceptance. Separate
-PP/TG acceptance and source decode staging/work assignment remain open; the
-subsequent decode precision increment above closes that recorded gap.
+PP/TG acceptance and Q8 source decode staging remain open; the subsequent
+increments above close the recorded expert warp/staging and precision gaps.
 
 The IQ2_XXS/Q2_K numerical algorithms are now adapted and pass separate
 prefill/decode GPU oracles. Direct decode uses exact signed IQ2 magnitudes in
@@ -117,10 +153,10 @@ selects its new decode path and keeps the qualified prefill baseline. Unchanged
 or regressed performance in one phase does not reject the other phase's gain.
 An inconclusive measurement remains pending rather than proving no gain.
 Numerical component correctness is separate from either performance decision.
-Source expert work assignment/stores, prefill HC combination boundaries and
+Prefill HC combination boundaries, decode route/launch-capacity policy and
 original-reference qualification remain open; the existing ten/four
-hardware-mechanism checklists are unchanged. Decode down/HC precision now
-passes the source CUDA comparison recorded above.
+hardware-mechanism checklists are unchanged. Decode down/HC precision and
+expert warp/stores/register staging now pass the comparisons recorded above.
 
 The subsequent Q8 numerical adaptation now compiles and passes its component
 GPU gates. Decode multiplies exact signed Q8 operands, resets the dot for each
@@ -232,16 +268,16 @@ metadata-audit attempts retain their actual exit 1 because the reporting script
 omitted these auxiliary type IDs; the corrected inventory exits 0.
 
 Source review is against `feature/dgx-spark@89eb38d9`: the current CUDA tree
-adds 19 paths and changes no original numerical CUDA file. Retaining those files
+adds21 paths and changes no original numerical CUDA file. Retaining those files
 does not mean the Q2 client dispatches the original affine quantized matmul.
 Different stored encodings require adapting the algorithm to Q8/IQ2/Q2; they
 do not justify leaving the following implementation differences unresolved.
 
 | Path | Spark reference implementation | Current original-GGUF implementation / remaining difference |
 | --- | --- | --- |
-| Quantized decode GEMM | Integer-valued quantized dot followed by ordered group scale/bias FMAs (`qmm_decode.cu`, `experts.cu`). | Q8 K32 integer-dot/F16 scale and IQ2 K32/Q2 K16 integer-dot/group scale/bias adaptations pass separate component oracles. Explicit phase is propagated; source decode staging/work assignment remain open. |
+| Quantized decode GEMM | Integer-valued quantized dot followed by ordered group scale/bias FMAs (`qmm_decode.cu`, `experts.cu`). | Q8 K32 integer-dot/F16 scale and IQ2 K32/Q2 K16 integer-dot/group scale/bias adaptations pass separate component oracles. IQ2/Q2 now use direct register group stages; Q8's retained K64 staging still differs from source K32. |
 | Quantized prefill GEMM | Round dequantized weight to one BF16 operand, one FP32 MMA chain over K (`qmm_prefill.cu`). | Explicit Q8 prefill uses one unsplit K chain at any M and passes all12 shape variants. Grouped IQ2/Q2 single-BF16 operands pass independent prefill oracles with one unsplit K chain. |
-| Expert decode scheduling/stores | Warp units cover 32 output columns, direct register epilogues and vectorized non-allocating weight loads. | Four-warp CTAs cover 64 columns per route; fused gate/up stages final accumulators through shared memory. Raw IQ2 block reuse/read-only codebook are active; source work assignment and store strategy remain different. |
+| Expert decode scheduling/stores | Warp units cover32 output columns, two register stages, direct paired epilogues and vectorized nonallocating loads. Grouped route items and prepared occupancy capacity bound the grid. | N32/four-warp units, two register stages, original payload nonallocating loads and direct paired F32/BF16 epilogues now execute and pass phase oracles. Direct IDs and a65535-block grid bound remain; grouped decode routing and occupancy capacity still need adaptation. |
 | Routing | Build the shared expert route plan for decode and prefill. | Explicit prefill groups routes, including one token; decode follows direct expert IDs. Grouped decode remains a source scheduling difference. |
 | Down/weighted-combine precision | Decode down retains F32 contributions; HC combines all11 slots with ordered F32 FMAs, one BF16 branch rounding and one BF16 residual FMA. Prefill down uses BF16. | Decode now matches that source CUDA sequence and passes16 independent GPU cases plus model functional transition. Prefill down remains BF16, but its separate routed/shared combination and product/add roundings still differ from source CUDA's11-slot/FMA sequence. |
 | Shared numerical mechanisms | GDN/QSA/PLE, graph capture, split-K and HC reductions/fusions. | Imported kernels and adapted paths execute in traces; preserved current tokens establish checkpoint preservation, not complete original-reference numerical parity. |

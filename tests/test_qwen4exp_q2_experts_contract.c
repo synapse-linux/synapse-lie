@@ -14,7 +14,7 @@ int main(void) {
     lie_cuda_qwen4exp_expert_sizes down_sizes;
     assert(lie_cuda_qwen4exp_expert_plan(&down,&down_sizes,&error)==LIE_OK);
     assert(down_sizes.grid_rows==11);
-    assert(down_sizes.grid_output==40);
+    assert(down_sizes.grid_output==80);
     assert(down_sizes.output_bytes==(uint64_t)11*2560*2);
 
     /* Grouped prefill computes the full 16-route item with one Tensor Core
@@ -44,7 +44,7 @@ int main(void) {
     lie_cuda_qwen4exp_gate_up_sizes gate_up_sizes;
     assert(lie_cuda_qwen4exp_gate_up_plan(&gate_up,&gate_up_sizes,&error)==LIE_OK);
     assert(gate_up_sizes.grid_rows==22);
-    assert(gate_up_sizes.grid_output==10);
+    assert(gate_up_sizes.grid_output==20);
     assert(gate_up_sizes.output_bytes==(uint64_t)22*640*2);
 
     gate_up.grouped_prefill=1;gate_up.expert_ids=grouped_plan.picks;
