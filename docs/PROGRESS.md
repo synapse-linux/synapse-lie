@@ -10934,7 +10934,16 @@ closes. The exact declaration is retained at
 `evidence/coordination/halo-q2-q8-store-tile-20261012-r1-glm-exact-non-use.txt`
 (SHA256 `dfaace7f4e4326170be83a54ccf0bba79bc8c93e7378ae8b431bf26deb4a31dd`).
 The direct thread transport failed, and `codex queue` rejected the message at
-its 100-submission limit; neither delivery nor read acknowledgment is claimed.
+its 100-submission limit; at that point no delivery or read acknowledgment was
+known.
+
+Q2 subsequently sent a read acknowledgment for the exact declaration and
+confirmed fresh admission of `halo-q2-q8-store-tile-20261012-r1`. That admission
+supersedes the row-random registry tail frozen as the GLM r2 predecessor. The
+committed r2 is therefore retained as an unrun stale plan; it must not be
+launched after Q2 closes. A new GLM plan will pin the Q2 window's own verified
+release and strong-closure receipts before attempting admission. No GLM stage,
+FD, model access, GPU job or benchmark request has been made for r2.
 
 A local instruction review found two empty shuffle/merge rounds in the
 eight-wave final combine. Only lanes0–7 carry wave winners, so the useful tree
