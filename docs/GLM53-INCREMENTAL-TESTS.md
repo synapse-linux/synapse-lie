@@ -218,3 +218,12 @@ movement is noncausal. This confirms the 16K prefill direction at 128K,
 while leaving composition with ROUTER_MATRIX and the full curve unmeasured.
 The .157 was handed to Q2/root after the verified release; no further GLM
 GPU window is active.
+
+Source dispatch inspection confirms that the two dense-matrix switches are
+already composable: `BF16_MATRIX` selects type-30 BF16 weights and
+`ROUTER_MATRIX` selects the type-0 F32 router at `FFN_GATE_INP`. The saved
+composite binary enables both. The current variant inventory has separate
+BF16-OFF and router-OFF binaries but no binary with both switches OFF. A
+combined-versus-both-OFF rate claim therefore needs that reference built
+and a new same-window original-model comparison; the isolated percentages
+cannot be added. Decode dispatch remains unchanged by these switches.
