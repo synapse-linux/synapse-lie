@@ -11316,3 +11316,17 @@ device integer/pointer/capacity extents before assigning any attention-layer
 final ordinal and verifies no pointer changes. Two directly affected CPU tests
 pass normally and under ASan/UBSan (`detect_leaks=0`). Runtime still must queue
 the H2D uploader and invoke this attachment before collective compute preflight.
+
+The multi-slot runtime now also admits one independent device completion-status
+word per State. Cohort PLE binding requires these separate words so a slot's
+numerical failure cannot be hidden by another slot's status; their aggregate
+device allocation is charged to the existing cohort device budget and retired
+with the QSA/token resources. This closes the resource-allocation prerequisite
+only. The shared forward submit now clears every joined PLE status word on the
+model stream before embedding/layer work, and the compute composition fixture
+checks reset order and each slot's exact status loan. Runtime orchestration
+still does not yet initialize or consume the cohort status resources. Strict
+C17 runtime syntax and `git diff --check` pass; the six focused cohort contracts
+and compute composition pass normally and under ASan/UBSan. LeakSanitizer needs
+`ASAN_OPTIONS=detect_leaks=0` in this environment; no GPU execution was
+performed.

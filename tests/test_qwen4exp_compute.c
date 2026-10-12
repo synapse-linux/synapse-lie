@@ -14,6 +14,8 @@ static lie_cuda_qwen4exp_attention_layer_args attention[QSA];
 static int order[8];
 static size_t order_count;
 static uint32_t status_reset_calls;
+static uint32_t reset_before_model[40];
+static uintptr_t reset_status[40];
 static uint32_t cohort_status_expected;
 static lie_status head_error,status_error,decoder_suffix_error;
 static const uint64_t PLE_WORDS_BYTES=(uint64_t)ROWS*16u*160u*2u;
@@ -46,14 +48,20 @@ lie_status lie_cuda_qwen4exp_embedding_enqueue(const lie_cuda_qwen4exp_embedding
 lie_status lie_cuda_qwen4exp_ple_words_upload_enqueue(lie_cuda_span host,
     lie_cuda_span device,uint64_t bytes,void *stream,lie_error *e) {
     (void)e;if(!host.data||!device.data||bytes!=PLE_WORDS_BYTES||!stream||
-       status_reset_calls!=RECURRENT)return LIE_INVALID;
+       status_reset_calls!=RECURRENT+(cohort_status_expected?cohort_status_expected+1u:0u))
+        return LIE_INVALID;
     order[order_count++]=1;return LIE_OK;
 }
 lie_status lie_cuda_qwen4exp_gdn_status_reset_enqueue(void *stream,
     lie_cuda_span status,lie_error *e) {
-    (void)e;if(stream!=(void *)(uintptr_t)0x4000||
-       status.data!=(void *)(uintptr_t)0x3210000||status.bytes!=sizeof(uint32_t))
+    (void)e;if(stream!=(void *)(uintptr_t)0x4000||status.bytes!=sizeof(uint32_t)||
+       (status.data!=(void *)(uintptr_t)0x3210000&&
+        status.data!=(void *)(uintptr_t)0x3300000&&
+        status.data!=(void *)(uintptr_t)0x3310000&&
+        status.data!=(void *)(uintptr_t)0x3320000)||status_reset_calls>=40u)
         return LIE_INVALID;
+    reset_before_model[status_reset_calls]=(uint32_t)order_count;
+    reset_status[status_reset_calls]=(uintptr_t)status.data;
     ++status_reset_calls;return LIE_OK;
 }
 lie_status lie_cuda_qwen4exp_decoder_validate(const lie_cuda_qwen4exp_decoder_args *a,
@@ -78,7 +86,8 @@ lie_status lie_cuda_qwen4exp_decoder_enqueue_from_ple(
 }
 lie_status lie_cuda_qwen4exp_head_validate(const lie_cuda_qwen4exp_head_args *a,
     lie_cuda_qwen4exp_head_sizes *z,lie_error *e) {
-    (void)e;if(!a||!z||!a->model||!a->weights||a->mixer.rows!=1)return LIE_INVALID;
+    (void)e;if(!a||!z||!a->model||!a->weights||
+       a->mixer.rows!=(cohort_status_expected?ROWS:1u))return LIE_INVALID;
     *z=(lie_cuda_qwen4exp_head_sizes){.mixer={.h_bytes=UINT64_C(4)*HIDDEN*2,
         .pss_bytes=160},.logits_bytes=32};
     return LIE_OK;
@@ -216,10 +225,17 @@ int main(void) {
     cohort.layer.keep=1;cohort.layer.tail_candidate=ple_segments[0].candidate;
     cohort.layer.ple.buffers[LIE_PLE_TAIL]=ple_segments[0].tail;
     a.decoder.ple=&cohort.layer;a.decoder.ple_cohort=&cohort;
+    a.head.mixer.rows=ROWS;
+    a.head.mixer.h=span(0x2000000,(uint64_t)ROWS*4u*HIDDEN*2u);
+    a.head.mixer.pss=span(0x2100000,(uint64_t)ROWS*160u);
     assert(lie_cuda_qwen4exp_compute_validate(&a,&sizes,&error)==LIE_OK);
     assert(sizes.status.source_count==STATUS_SOURCES+1u);
-    status_reset_calls=RECURRENT;order_count=0;
-    assert(lie_cuda_qwen4exp_compute_enqueue_from_ple_no_logits(&a,&error)==LIE_OK);
-    assert(order_count==3&&order[0]==1&&order[1]==4&&order[2]==6);
+    status_reset_calls=0;order_count=0;
+    assert(lie_cuda_qwen4exp_compute_enqueue_before_ple(&a,&error)==LIE_OK);
+    assert(status_reset_calls==RECURRENT+2u);
+    assert(reset_status[RECURRENT]==(uintptr_t)ple_segments[0].status.data&&
+        reset_status[RECURRENT+1u]==(uintptr_t)ple_segments[1].status.data);
+    assert(reset_before_model[RECURRENT]==0u&&reset_before_model[RECURRENT+1u]==0u);
+    assert(order_count==2&&order[0]==2&&order[1]==3);
     return 0;
 }

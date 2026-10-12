@@ -226,6 +226,16 @@ static lie_status enqueue_before_ple(const lie_cuda_qwen4exp_embedding_args *emb
             layer->operation.recurrent->recurrent.status,e);
         if(s!=LIE_OK)return s;
     }
+    /* Joined PLE uses one sticky numerical word per request State. Reset all
+     * of them on the same ordered queue before any embedding/layer work can
+     * report a new fault; the serial PLE status remains graph-owned. */
+    if(decoder->ple_cohort) {
+        for(uint32_t i=0;i<decoder->ple_cohort->segment_count;++i) {
+            s=lie_cuda_qwen4exp_gdn_status_reset_enqueue(embedding->stream,
+                decoder->ple_cohort->segments[i].status,e);
+            if(s!=LIE_OK)return s;
+        }
+    }
     s=lie_cuda_qwen4exp_embedding_enqueue(embedding,e);if(s!=LIE_OK)return s;
     return lie_cuda_qwen4exp_decoder_enqueue_before_ple(decoder,e);
 }

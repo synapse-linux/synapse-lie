@@ -41,6 +41,7 @@ struct lie_cuda_qwen4exp_runtime {
     lie_row_tables_segment qsa_segments[16];
     lie_row_pointer_loan qsa_loans[16u*12u*6u];
     lie_cuda_span qsa_positions[16];
+    lie_cuda_span cohort_statuses[16];
     void *qsa_host_ints,*qsa_host_pointers,*qsa_host_capacities;
     void *cohort_ids_host;
     lie_cuda_span cohort_ids_device;
@@ -156,6 +157,13 @@ static lie_status qsa_cohort_resources_create(lie_cuda_qwen4exp_runtime *r,
     s=lie_cuda_memory_allocate(r->memory,(size_t)capacities,&device_capacities,e);
     r->qsa_resources.device_capacities=(lie_cuda_span){device_capacities,device_capacities?capacities:0u};
     if(s!=LIE_OK)return s;
+    void *device_statuses=NULL;
+    const uint64_t status_bytes=(uint64_t)r->state_slots*sizeof(uint32_t);
+    s=lie_cuda_memory_allocate(r->memory,(size_t)status_bytes,&device_statuses,e);
+    if(s!=LIE_OK)return s;
+    for(uint32_t slot=0;slot<r->state_slots;++slot)
+        r->cohort_statuses[slot]=(lie_cuda_span){
+            (unsigned char *)device_statuses+(size_t)slot*sizeof(uint32_t),sizeof(uint32_t)};
     memset(&r->qsa_resources,0,sizeof(r->qsa_resources));
     r->qsa_resources.abi_version=LIE_CUDA_QWEN4EXP_QSA_COHORT_RESOURCES_ABI;
     r->qsa_resources.struct_bytes=sizeof(r->qsa_resources);
@@ -190,6 +198,13 @@ static lie_status qsa_cohort_resources_close(lie_cuda_qwen4exp_runtime *r,
             (lie_cache_buffer){device[i]->data,device[i]->bytes},e);
         if(s!=LIE_OK)return s;
         *device[i]=(lie_cuda_span){0};
+    }
+    if(r->cohort_statuses[0].data) {
+        lie_status s=lie_cuda_memory_retire(r->memory,
+            (lie_cache_buffer){r->cohort_statuses[0].data,
+                (size_t)r->state_slots*sizeof(uint32_t)},e);
+        if(s!=LIE_OK)return s;
+        memset(r->cohort_statuses,0,sizeof(r->cohort_statuses));
     }
     void **host[]={&r->qsa_host_ints,&r->qsa_host_pointers,
         &r->qsa_host_capacities,&r->cohort_ids_host};
@@ -465,13 +480,16 @@ lie_status lie_cuda_qwen4exp_runtime_create(
         s=qsa_cohort_table_plan(model,state_slots,&qsa_table_sizes,e);if(s!=LIE_OK)return s;
         const uint64_t capacities=(uint64_t)state_slots*sizeof(uint32_t);
         const uint64_t joined_id_bytes=(uint64_t)state_slots*sizeof(int32_t);
+        const uint64_t status_bytes=(uint64_t)state_slots*sizeof(uint32_t);
         if(qsa_table_sizes.i64_bytes>UINT64_MAX-qsa_table_sizes.i32_bytes||
            capacities>UINT64_MAX-qsa_table_sizes.i32_bytes-qsa_table_sizes.i64_bytes||
            joined_id_bytes>UINT64_MAX-qsa_table_sizes.i32_bytes-
-               qsa_table_sizes.i64_bytes-capacities)
+               qsa_table_sizes.i64_bytes-capacities||
+           status_bytes>UINT64_MAX-qsa_table_sizes.i32_bytes-
+               qsa_table_sizes.i64_bytes-capacities-joined_id_bytes)
             return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp QSA cohort table size overflows");
         qsa_device_bytes=qsa_table_sizes.i32_bytes+qsa_table_sizes.i64_bytes+capacities+
-            joined_id_bytes;
+            joined_id_bytes+status_bytes;
         qsa_host_bytes=qsa_device_bytes;
         if(qsa_device_bytes<qsa_table_sizes.i32_bytes||qsa_device_bytes>SIZE_MAX||
            qsa_host_bytes>o->host_scratch_budget_bytes)
