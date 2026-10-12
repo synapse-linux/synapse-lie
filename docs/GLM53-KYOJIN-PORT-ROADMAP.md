@@ -618,16 +618,17 @@ introduce a new on-disk quantization or an EXL3/Hadamard conversion.
 | --- | --- | --- |
 | `exl3_dec_gemv_r`: decode one weight tile once for 2–8 verification rows | Decode original Q8_0 tiles, reuse each tile across 2–3 GLM MTP rows, and use the existing Q8_1 activation packing and F32 output contract. The analogous Q2_K/IQ2_XXS readers are separate variants for roles where those types are actually hot. | `batch_matrix` currently routes batched quantized weights to Qwen MMQ. Add an opt-in short-row route, first for a traced Q8_0 MTP projection, and compare against the unchanged MMQ under the same MTP request. Keep BF16 `bf16_group<4>` as its own control. |
 | `EXL3_VERIFY_FUSE`: one launch around decode projection | Preserve the launch-reduction and tile-sharing structure, replace EXL3 trellis decoding with the original Q8_0/Q2_K/IQ2_XXS reader, and omit EXL3 Hadamards that GLM does not execute. | Attribute projection and launch cost separately from DSA verification and target replay. A fused candidate must run the original GLM math; its benefit is measured in MTP TG, not inferred from EXL3. |
-| `exl3_gemv_int8_kernel.cuh`: packed activation dot and residual correction | Evaluate its integer-dot/dataflow idea with GGML Q8_0 block scales and Q8_1 activations; for Q2_K/IQ2_XXS, derive the appropriate zero-point/codebook correction rather than reusing the EXL3 affine formula. | Compare against LIE's Q8 decode pipeline and Qwen MMQ for the actual role. Retain only a reachable, phase-selected original-format variant after isolated PP/TG measurement. |
+| `exl3_gemv_int8_kernel.cuh`: packed activation dot and residual correction | LIE's Q8 decode pipeline already adapts independent K-group loads to Q8_0 weights and Q8_1 activations. Evaluate the remaining integer-dot/residual-correction dataflow with GGML Q8_0 block scales; for Q2_K/IQ2_XXS, derive the appropriate zero-point/codebook correction rather than reusing the EXL3 affine formula. | Compare each new variant against LIE's Q8 decode pipeline or Qwen MMQ for the actual role. Retain only a reachable, phase-selected original-format variant after isolated PP/TG measurement. |
 | `exl3_moe_prefill.cu` `mpw2`: activation and decoded-weight reuse across output tiles | The IQ2 gate/up BM256 and Q2 down BM256 ports already use original GGUF readers. Continue adapting prefetch, scale reuse and output ownership independently. | Isolate `IQ2_SCALE_REUSE`, `IQ2_COMPACT_PREFETCH`, `Q2_DOWN_PACKED_PIPELINE` and tile alternatives before composing them. |
 
-The immediate short-row implementation target is the original-Q8_0 MTP
-projection, because a 2–3-row MMQ is reachable today. First record its role,
-shape and GPU phase timing; then build a reader that decodes a Q8_0 block once
-per output tile and applies it to each verification row. Check scale and row
-addressing with a small original-format fixture, then run a same-window
-original-model AR/MTP comparison on `.157`. A hot Q2_K/IQ2_XXS role gets the
-same scheduling experiment with its own reader. The earlier original-Q8 KDA
+The layer-45 catalog already contains nine Q8_0, one Q2_K and two IQ2_XXS
+tensors, so all three original-format readers belong in the short-row audit;
+the count alone does not show which projection dominates MTP time. First
+record the reached role, shape and GPU phase timing. Build the first shared-tile
+reader for a reached Q8_0 2–3-row projection, then extend the same scheduling
+experiment to reached Q2_K/IQ2_XXS roles with their own scale and packing
+logic. Check row addressing with small original-format fixtures, then run
+same-window original-model MTP comparisons on `.157`. The earlier original-Q8 KDA
 grouping measured −1.16% TG at 16K and remains OFF for that role; it does not
 veto the different short-row MTP or Q2/IQ2 adaptations. Numerical differences
 are diagnostic; invalid outputs or failed requests cannot supply rate evidence.
