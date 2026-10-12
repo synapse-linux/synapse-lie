@@ -88,9 +88,11 @@ static int compact_layout(void) {
         CHECK(p.down_offset+(size_t)p.down_capacity*4<=p.scratch_bytes);
         ++plans;
     }
-    lie_glm53_routed_plan p,prior;memset(&p,0xa5,sizeof(p));prior=p;
+    lie_glm53_routed_plan p,prior,wide;memset(&p,0xa5,sizeof(p));prior=p;
     CHECK(lie_glm53_routed_plan_make(0,4096,2048,288,8,&p,NULL)==LIE_INVALID);
-    CHECK(lie_glm53_routed_plan_make(2049,4096,2048,288,8,&p,NULL)==LIE_INVALID);
+    CHECK(lie_glm53_routed_plan_make(4096,4096,2048,288,8,&wide,NULL)==LIE_OK);
+    CHECK(wide.tokens==4096 && wide.assignments==32768);
+    CHECK(lie_glm53_routed_plan_make(4097,4096,2048,288,8,&p,NULL)==LIE_INVALID);
     CHECK(lie_glm53_routed_plan_make(1,4097,2048,288,8,&p,NULL)==LIE_INVALID);
     CHECK(lie_glm53_routed_plan_make(1,4096,640,288,8,&p,NULL)==LIE_INVALID);
     CHECK(lie_glm53_routed_plan_make(1,4096,2048,1,1,&p,NULL)==LIE_INVALID);
@@ -133,6 +135,16 @@ static int routed_grid(void) {
     printf("{\"checks\":%u,\"plans\":%u,\"bucket_geometries\":%u,"
         "\"all_tiles_covered_once\":true,\"dense_grid_unchanged\":true,"
         "\"gpu_access\":false,\"model_forward\":false}\n",checks,plans,buckets);
+    return 0;
+}
+
+static int routed_short_prep_policy(void) {
+    CHECK(!lie_glm53_routed_short_prep(0,1));
+    CHECK(!lie_glm53_routed_short_prep(1,0));
+    CHECK(lie_glm53_routed_short_prep(1,1));
+    CHECK(lie_glm53_routed_short_prep(1,2));
+    CHECK(lie_glm53_routed_short_prep(1,3));
+    CHECK(!lie_glm53_routed_short_prep(1,4));
     return 0;
 }
 /* The recorded model-role specification is independent of the new test-case
@@ -203,6 +215,7 @@ static int full_shapes(void) {
     return 0;
 }
 int main(int argc,char **argv) {
+    CHECK(routed_short_prep_policy()==0);
     if(argc==2 && !strcmp(argv[1],"--dense-only"))return dense_layout();
     if(argc==2 && !strcmp(argv[1],"--compact-experts-only"))return compact_layout();
     if(argc==2 && !strcmp(argv[1],"--routed-grid-only"))return routed_grid();
@@ -233,10 +246,12 @@ int main(int argc,char **argv) {
         CHECK(shared.scratch_bytes>=shared.counts_offset+(size_t)shared.id_blocks*289*4);
         CHECK(shared.scratch_bytes%256==0 && shared.scratch_bytes<=UINT64_C(2147483648));
     }
-    lie_glm53_mmq_plan gate,down,ragged;
+    lie_glm53_mmq_plan gate,down,ragged,wide_gate;
     CHECK(lie_glm53_mmq_plan_make(16,4096,2048,2048,288,8,0,0,&gate,NULL)==LIE_OK);
     CHECK(gate.weight_bytes==UINT64_C(622854144)); /* 16 IQ2 blocks *66 *2048 *288. */
     CHECK(gate.output_bytes==UINT64_C(134217728));
+    CHECK(lie_glm53_mmq_plan_make(16,4096,2048,4096,288,8,0,0,&wide_gate,NULL)==LIE_OK);
+    CHECK(wide_gate.tokens==4096 && wide_gate.assignments==32768);
     CHECK(lie_glm53_mmq_plan_make(10,2048,4096,2048,288,8,1,0,&down,NULL)==LIE_OK);
     CHECK(down.weight_bytes==UINT64_C(792723456)); /* 8 Q2 blocks *84 *4096 *288. */
     CHECK(down.input_bytes==gate.output_bytes && down.output_bytes==UINT64_C(268435456));
@@ -245,7 +260,7 @@ int main(int argc,char **argv) {
     CHECK(refusal(13,4096,2048,32,288,8,0,0,LIE_UNSUPPORTED)==0);
     CHECK(refusal(8,128,2048,32,288,8,0,0,LIE_INVALID)==0);
     CHECK(refusal(16,4096,2048,0,288,8,0,0,LIE_INVALID)==0);
-    CHECK(refusal(16,4096,2048,2049,288,8,0,0,LIE_INVALID)==0);
+    CHECK(refusal(16,4096,2048,4097,288,8,0,0,LIE_INVALID)==0);
     CHECK(refusal(16,4096,2048,32,289,8,0,0,LIE_INVALID)==0);
     CHECK(refusal(16,4096,2048,32,288,9,0,0,LIE_INVALID)==0);
     CHECK(refusal(16,4096,2048,32,3,8,0,0,LIE_INVALID)==0);

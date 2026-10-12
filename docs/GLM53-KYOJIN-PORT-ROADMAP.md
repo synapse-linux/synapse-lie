@@ -667,19 +667,21 @@ explicit Kyojin candidate profile now selects it. The Q2_K/IQ2_XXS
 short-row reader adaptation remains open.
 [Mechanism and complete result](GLM53-Q8-SHORT-ROWS.md).
 
-The next source-only MTP slice targets routed IQ2/Q2 preparation before a new
-reader. At two or three verification rows, the existing compact expert path
-launches `compact_bounds` over 288 experts, then `compact_rows` over 288 CTAs
-even though at most 24 assignments are live. Opt-in
-`LIE_GLM53_ROUTED_SMALL_PREP` copies those live map rows during the existing
-bounds scan and omits the second launch. It keeps the same original-format
-IQ2/Q2 GEMM, padded layout and sentinel initialization; one-row AR and larger
-prefill batches retain their previous route. The switch is default OFF and is
-not part of the measured Kyojin candidate profile. Matched ON/OFF
-`synapse-lie-bench` executables compile on `.155` with the GPU masked; their
-63 GLM booleans differ only in this switch. A matched original-Q2 MTP
-comparison is required before any performance claim.
-[Build pair](../config/glm53-routed-small-prep-build-20261012.json).
+The first source-only routed-preparation slice targeted two/three-row MTP
+verification and skipped the separate 288-CTA compaction launch. Its 16K
+candidate timed out before `input` or PP/TG events, so it has no performance
+conclusion. The follow-up broadens the same default-OFF scheduling option to
+one-row autoregressive decode as well: at one to three rows there are at most
+24 live assignments, while the same original-format IQ2/Q2 kernels, padded
+maps and sentinel initialization remain in use. The larger prefill route is
+unchanged. The new build ID suffix distinguishes this 1–3-row candidate from
+the earlier 2–3-row one. GPU-masked HIP compile and three focused host tests
+pass; the fixture now encodes the source-supported 4096-token planner limit.
+This does not establish a rate. A fresh original-GLM AR comparison is needed
+to test the newly reached decode path. The older MTP timeout remains preserved
+and is not reused as evidence against this change. [Local validation and
+failures](../evidence/glm53-routed-short-prep-1to3-local/validation.json).
+[Prior MTP build receipt](../config/glm53-routed-small-prep-build-20261012.json).
 
 The next screening order is plain autoregressive GLM first for optimizations
 that reach both AR and MTP. MTP uses the same original GGUF as its target:

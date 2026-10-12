@@ -16,6 +16,11 @@ typedef struct lie_glm53_routed_plan {
     size_t half_offset,scaled_offset,inverse_offset,bounds_offset;
     size_t token_offset,slot_offset,pair_offset,down_offset,scratch_bytes;
 } lie_glm53_routed_plan;
+/* One-token AR and two/three-token verification can fold row compaction into
+ * bounds preparation; larger batches keep the parallel compaction launch. */
+static inline int lie_glm53_routed_short_prep(int enabled,uint32_t tokens) {
+    return enabled && tokens>=1u && tokens<=3u;
+}
 lie_status lie_glm53_routed_plan_make(uint32_t tokens,uint32_t hidden,
     uint32_t ff,uint32_t experts,uint32_t slots,lie_glm53_routed_plan *,lie_error *);
 int lie_glm53_qwen_routed_launch(void *stream,const lie_glm53_routed_plan *,

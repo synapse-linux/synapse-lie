@@ -1,5 +1,26 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## Routed short-preparation now reaches one-token AR — 2026-10-12 UTC
+
+The existing opt-in `LIE_GLM53_ROUTED_SMALL_PREP` previously covered only
+two/three-row MTP verification. The timeout there occurred before the bench
+emitted an input receipt and produced no performance result. Source review
+showed the same avoidable `compact_rows` launch on ordinary one-token AR
+decode, across the original Q2_K/IQ2_XXS expert path. The candidate now selects
+the in-bounds row-copy path for one through three rows, still capped at 24
+assignments; larger prefill uses parallel compaction unchanged. No arithmetic,
+quantization, map layout or model behavior is intentionally changed. The CMake
+build ID now ends in `-routed-short-prep-1to3`, so it cannot be confused with
+the earlier 2–3-row MTP candidate. The option remains default OFF. The
+original-format HIP kernel and existing benchmark compile with GPU visibility
+masked; `--build-info` reports the new build ID. Three focused CTest cases
+pass, including the host policy check for tokens 1–3 and preserved 4096-token
+planner support. The initial tests exposed stale 2049-token rejection
+expectations; those fixtures now test the actual 4097 upper boundary.
+Original-model decode performance has not been measured; the separate Q2 GPU
+admission currently excludes GLM from `.157`.
+[Validation, binary and failures](../evidence/glm53-routed-short-prep-1to3-local/validation.json).
+
 ## GLM original-Q8 short-row MTP decode measured at 16K — 2026-10-12 UTC
 
 The original antirez GLM Q2 MTP comparison on `.157` changed only the dense
@@ -10838,15 +10859,13 @@ Both masked build-info calls exit 0. No original-model GPU rate is claimed.
 
 ### GLM short-row expert preparation — 2026-10-12
 
-The routed IQ2/Q2 MTP path already reuses original-format expert weights
-within its GEMM tiles. Source audit found a separate fixed launch cost: a
-288-CTA compaction kernel follows a one-CTA bounds scan even when a two- or
-three-token verification batch has at most 24 live expert assignments. An
-opt-in `LIE_GLM53_ROUTED_SMALL_PREP` route moves only those live row copies
-into the existing bounds scan and skips the compaction launch. It retains
-the same padded map, original-format expert kernels and larger-batch route.
-The switch is default OFF. Matched ON/OFF `synapse-lie-bench` executables
-compile on `.155` with the GPU masked; their 63 GLM boolean options differ
-only in this switch. Their build IDs and hashes are retained in the
-[build receipt](../config/glm53-routed-small-prep-build-20261012.json).
-No original-model rate is claimed yet.
+The routed IQ2/Q2 path already reuses original-format expert weights within
+its GEMM tiles. The initial `LIE_GLM53_ROUTED_SMALL_PREP` candidate moved
+two/three-row MTP copies into the bounds scan to skip a following 288-CTA
+compaction launch. Its original-model request timed out before an input/job
+receipt, so it has no performance result. A follow-up now extends that same
+candidate to one-row AR, where the routed path runs for each generated token;
+larger prefill and the quantized kernels remain unchanged. This separate
+1–3-row build is default OFF and needs fresh AR measurement after its masked
+compile and host validation. The original MTP timeout is retained as a failure,
+not as evidence against the newly included one-row path.

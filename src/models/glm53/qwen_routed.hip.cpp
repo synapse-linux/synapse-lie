@@ -96,11 +96,12 @@ static int prepare(hipStream_t stream,const lie_glm53_routed_plan &p,
     auto *half_input=reinterpret_cast<__half *>(at(p.half_offset));
     hipError_t rc=hipMemsetAsync(tokens,0xff,p.scratch_bytes-p.token_offset,stream);
     if(rc!=hipSuccess)return int(rc);
-    /* Tiny MTP verification batches have at most 24 assignments. The bounds
-     * scan already visits every expert; copy their live rows in that CTA and
-     * avoid a second 288-CTA launch. Larger prefill batches retain parallel
-     * compaction. This changes scheduling only, not the map or quantization. */
-    const bool small_prep=LIE_GLM53_ROUTED_SMALL_PREP && p.tokens>=2 && p.tokens<=3;
+    /* One-token AR and two/three-token MTP batches have at most 24
+     * assignments. The bounds scan already visits every expert; copy their
+     * live rows in that CTA and avoid a second 288-CTA launch. Larger prefill
+     * batches retain parallel compaction. This changes scheduling only, not
+     * the map or quantization. */
+    const bool small_prep=lie_glm53_routed_short_prep(LIE_GLM53_ROUTED_SMALL_PREP,p.tokens)!=0;
     if(small_prep)
         hipLaunchKernelGGL(compact_bounds<true>,dim3(1),dim3(32),0,stream,
             read(r.bounds_offset),bounds,pt,dt,p.experts,p.pair_tile,p.down_tile,

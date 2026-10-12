@@ -11,7 +11,7 @@ extern "C" {
  * Dense input/output are [tokens,K]/[tokens,M]. Routed IDs are [tokens,slots],
  * output is [tokens,slots,M]; unique_inputs selects [tokens,slots,K] rather
  * than shared [tokens,K]. Scratch and maps remain alive through completion.
- * A plan refusal leaves OUT untouched. Maximum2048 tokens,288 banks/top8.
+ * A plan refusal leaves OUT untouched. Maximum4096 tokens,288 banks/top8.
  * The tiled activation encoding is the original per-format Qwen MMQ layout,
  * distinct from vector Q8_1; stored original weights are never converted. */
 typedef struct lie_glm53_mmq_plan {
