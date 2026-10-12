@@ -3,6 +3,10 @@
 # Include the screened KDA fused-prep variant: its isolated 128K sample improved
 # prefill and total time; keep generic/default profiles unchanged pending the
 # integrated model run.
+# Include decode-only mHC split/collapse after a matched 16K ABBA measured
+# +0.224% TG and +0.134% PP; keep it phase-scoped and global default OFF.
+# Include the four-wave mHC projection only in the explicit candidate profile;
+# its original-model decode effect has not yet been measured.
 # Apply with cmake -C cmake/glm53/KyojinCandidate.cmake -S cmake/glm53 -B <build>.
 # FORCE is deliberate: an existing experiment cache must not silently retain
 # scalar decode or disable contributors selected by this named composition.
@@ -14,7 +18,7 @@ foreach(option IN ITEMS
     GPU_SCOPES GPU_SCOPES_PREFILL GPU_SCOPES_DECODE FUSED_DECODE
     GREEDY_DECODE ARGMAX_WAVE_REDUCE QWEN_MMQ BATCH_PREFILL BATCH_FLAT_HC2_ALIAS PREFILL_CHUNK4096
     Q8_DECODE_PIPELINE Q8_DENSE_I8_BK4 Q8_SHORT_ROWS
-    HC_FUSED_PREFILL HC_APPLY_FUSED_PREFILL
+    HC_FUSED_PREFILL HC_APPLY_FUSED_PREFILL HC_SPLIT_COLLAPSE_DECODE
     BF16_MATRIX ROUTER_MATRIX IQ2_COMPACT_PREFETCH
     KYOJIN_KDA KDA_BLOCK_INVERSE KDA_FUSED_PREP IQ2_PAIR_BM256
     Q2_DOWN_PACKED_PIPELINE ROUTED_SKIP_PADDED_ACT
@@ -24,11 +28,12 @@ foreach(option IN ITEMS
     DSA_DECODE_SPLIT DSA_DECODE_PAIR_HEADS)
   set(LIE_GLM53_${option} ON CACHE BOOL "Explicit Kyojin candidate composition" FORCE)
 endforeach()
+set(LIE_GLM53_HC_DECODE_WIDE_WARP ON CACHE BOOL
+  "Explicit four-wave original-BF16 mHC decode candidate" FORCE)
 foreach(option IN ITEMS
     BF16_GROUP8 Q8_WIDE_F16 Q8_WIDE_I8_BK4
     IQ2_SCALE_REUSE IQ2_PAIR80 Q2_DOWN_BM256 Q2_HALF_OUTPUT
     ROUTED_FAST_SWIGLU
-    HC_SPLIT_COLLAPSE_DECODE
     INDEX_CANDIDATE_DIAG INDEX_KEYMAX_PARALLEL INDEX_ROW4
     PV_SUM_IN_PV PV_LDS_DOUBLE Q8_PLACEMENT_FIXTURE
     KYOJIN_KDA_DECODE_GROUP)

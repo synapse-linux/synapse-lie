@@ -1,0 +1,64 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-kyojin-ar-integrated-current-pair.v1",
+  "date": "2026-10-12",
+  "source_commit": "865f859c2a326a22418635512e74dce4d5023382",
+  "purpose": "Fresh local pair for a broad integrated screen: current explicit KyojinCandidate profile versus the generic HIP/AR parent. This measures the whole composition and does not attribute individual imports.",
+  "gpu_visible": false,
+  "original_model_opened": false,
+  "gpu_fixture_executed": false,
+  "performance_claim": false,
+  "builds": {
+    "control": {
+      "configure_command": "HIP_VISIBLE_DEVICES='' cmake -S cmake/glm53 -B run/glm53-kyojin-parent-current-r1 -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DCMAKE_C_COMPILER=/usr/bin/cc -DCMAKE_HIP_COMPILER=/opt/rocm/lib/llvm/bin/clang++ -DLIE_GLM53_HIP=ON -DLIE_GLM53_BENCH=ON -DLIE_GLM53_MTP=OFF",
+      "build_command": "HIP_VISIBLE_DEVICES='' cmake --build run/glm53-kyojin-parent-current-r1 --target synapse-lie-bench -j 4",
+      "configure_exit_code": 0,
+      "build_exit_code": 0,
+      "path": "run/glm53-kyojin-parent-current-r1/synapse-lie-bench",
+      "bytes": 1104400,
+      "sha256": "b6874ec32334034475eb3116f5921bf5d64eceee206dca03bee0e9f5925c0367",
+      "build_id": "glm53-owned-existing-bench-cfga9e8b17f2c87",
+      "key_flags": {
+        "HIP": "ON",
+        "BENCH": "ON",
+        "MTP": "OFF",
+        "BATCH_PREFILL": "OFF",
+        "QWEN_MMQ": "OFF",
+        "HC_FUSED_PREFILL": "OFF",
+        "HC_APPLY_FUSED_PREFILL": "OFF",
+        "HC_SPLIT_COLLAPSE_DECODE": "OFF",
+        "KYOJIN_KDA": "OFF",
+        "KDA_FUSED_PREP": "OFF"
+      }
+    },
+    "candidate": {
+      "configure_command": "HIP_VISIBLE_DEVICES='' cmake -C cmake/glm53/KyojinCandidate.cmake -S cmake/glm53 -B run/glm53-hc-apply-prefill-current-r4/candidate -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DCMAKE_C_COMPILER=/usr/bin/cc -DCMAKE_HIP_COMPILER=/opt/rocm/lib/llvm/bin/clang++",
+      "build_command": "HIP_VISIBLE_DEVICES='' cmake --build run/glm53-hc-apply-prefill-current-r4/candidate --target synapse-lie-bench -j 4",
+      "configure_exit_code": 0,
+      "build_exit_code": 0,
+      "path": "run/glm53-hc-apply-prefill-current-r4/candidate/synapse-lie-bench",
+      "bytes": 3331560,
+      "sha256": "f247428b92dc48ab6121f3639c8ae5dc21073d5f188ab583f3d9805a4957abeb",
+      "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-apply-prefill-cfg450e584e5079",
+      "key_flags": {
+        "HIP": "ON",
+        "BENCH": "ON",
+        "MTP": "ON",
+        "BATCH_PREFILL": "ON",
+        "QWEN_MMQ": "ON",
+        "HC_FUSED_PREFILL": "ON",
+        "HC_APPLY_FUSED_PREFILL": "ON",
+        "HC_SPLIT_COLLAPSE_DECODE": "ON",
+        "KYOJIN_KDA": "ON",
+        "KDA_FUSED_PREP": "ON"
+      }
+    }
+  },
+  "comparison_limits": [
+    "The broad control intentionally has the generic HIP/AR feature set; candidate and control are not expected to have equal kernel dispatch graphs.",
+    "This screen can establish integrated PP/TG behavior only. It cannot attribute the change to any single Kyojin import.",
+    "AR C1 requests must be identical in physical IDs, chunk, context, output limit and cache policy; no quality gate is used.",
+    "Any dispatch or configuration mismatch is retained as evidence, not hidden by relabeling the baseline."
+  ],
+  "next": "Fresh .157 coordination and five-FD admission are required. Start with the fixed 16K C1 ABBA; if parent and candidate both complete, use the same pair for a separate 128K ABBA."
+}

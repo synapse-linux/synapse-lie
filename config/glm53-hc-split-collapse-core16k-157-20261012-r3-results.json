@@ -1,0 +1,116 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "aggregate": {
+    "candidate": {
+      "decode_tps": 12.976784133692497,
+      "prefill_tps": 428.40737918868365
+    },
+    "control": {
+      "decode_tps": 12.947792233927226,
+      "prefill_tps": 427.8357115709966
+    }
+  },
+  "all_preflight_and_model_exit_codes_zero": true,
+  "candidate_delta_percent": {
+    "decode_tps": 0.2239138475616187,
+    "prefill_tps": 0.13361849004795978
+  },
+  "candidate_sha256": "f247428b92dc48ab6121f3639c8ae5dc21073d5f188ab583f3d9805a4957abeb",
+  "cmake_profile_at_test": "cmake/glm53/KyojinCandidate.cmake",
+  "cmake_profile_post_test_sha256": "710e2162e4cce548f67ddb50ce1f53d1ec662a03314a406c30ad912eb2c0ba8f",
+  "cmake_profile_sha256_at_test": "676bcfa8545d73014026d35fda69faff7a907c4bfa717c9f21353812d0ba5997",
+  "collected_artifact_count": 46,
+  "collection_sha256": "6b2576fc9e188ec6f165e74e9587440a77f6c12bfad9b243fa25aba3bacb1647",
+  "control_sha256": "809447b2a54cf7f98439fb3037c71b526ce2e8ac2b38907055629af3f9df1713",
+  "decode_comparison_valid": true,
+  "decode_option_profile_state": {
+    "candidate": "ON",
+    "control": "OFF",
+    "current_KyojinCandidate_profile": "ON",
+    "global_default": "OFF"
+  },
+  "external_checker_sha256": "912371a242a34c48739bcd61c62ce60217a2ade085792ce92f47adeafc1fa7ca",
+  "external_closure_passed": true,
+  "external_closure_sha256": "76a3a1fc7469dff70bcb38cc36310bbd1683832e3b217bb45892b17ddeb213ae",
+  "external_scans": 2,
+  "future_grant": false,
+  "interpretation": "Marginal positive TG result; both candidate TG samples exceed both control samples. Keep available for composition, but do not treat +0.224% as a large or additive gain. PP is diagnostic and unchanged in practice.",
+  "kfd_empty": true,
+  "local_hash_verification": {
+    "failures": 0,
+    "total": 46,
+    "verified": 46
+  },
+  "model_requests": 4,
+  "model_stats_unchanged": true,
+  "order": [
+    "candidate-a",
+    "control-a",
+    "control-b",
+    "candidate-b"
+  ],
+  "original_lease_lock_probes_available_then_released": true,
+  "output_token_equality_used_as_gate": false,
+  "output_tokens_per_arm": 128,
+  "plan_sha256": "9a747ba5558b67357da6f21cd7d3478b6f2afe7e134055170899d104f79fa35c",
+  "ports_8000_19880_free": true,
+  "quality_gate_used": false,
+  "release_sha256": "f7f06dcf535fdee85bc3d8f6d632ba88e2f24e800b84b4b601fd411ca4cba0d8",
+  "review_exit_code": 0,
+  "review_sha256": "f1b04bcb2cf66c66a9bfd8917c47880bb5138b4959436028bc0707b880e85501",
+  "run_id": "glm53-hc-split-collapse-core16k-157-20261012-r3",
+  "samples": {
+    "candidate-a": {
+      "bench_sha256": "a595e3c92ebc947d21214074c46f11e8870f1b76f92d433008e004a3f5e6b255",
+      "decode_calls": 128,
+      "decode_ns": 9862572690,
+      "decode_tps": 12.97835808396967,
+      "finish": "length",
+      "first_token_ns": 52352595696,
+      "output_tokens": 128,
+      "prefill_ns": 38187202499,
+      "prefill_tps": 429.0442590139732,
+      "total_ns": 62466683092
+    },
+    "candidate-b": {
+      "bench_sha256": "955f977020358d4335e925ca940cc23ecd5605b4ad082efaf2034fc8259304f1",
+      "decode_calls": 128,
+      "decode_ns": 9864965147,
+      "decode_tps": 12.975210565130647,
+      "finish": "length",
+      "first_token_ns": 39573496632,
+      "output_tokens": 128,
+      "prefill_ns": 38300742368,
+      "prefill_tps": 427.772387349043,
+      "total_ns": 49708819037
+    },
+    "control-a": {
+      "bench_sha256": "01c7fdc703f3d3980577a02833ce557d79f62764c9268568b6d7c5395c5a8015",
+      "decode_calls": 128,
+      "decode_ns": 9888761685,
+      "decode_tps": 12.94398672729264,
+      "finish": "length",
+      "first_token_ns": 39564030687,
+      "output_tokens": 128,
+      "prefill_ns": 38292098067,
+      "prefill_tps": 427.8689553999569,
+      "total_ns": 49709411123
+    },
+    "control-b": {
+      "bench_sha256": "ff2d4edc41b3dd74b4afd8865a3f9c6437062dcb1417a4bbe96fe3a1e777cbf4",
+      "decode_calls": 128,
+      "decode_ns": 9882948841,
+      "decode_tps": 12.951599978842792,
+      "finish": "length",
+      "first_token_ns": 39647742936,
+      "output_tokens": 128,
+      "prefill_ns": 38298048837,
+      "prefill_tps": 427.802472907479,
+      "total_ns": 49784929588
+    }
+  },
+  "schema": "synapse-lie.glm53-hc-split-collapse-core16k-result.v1",
+  "scope": "Original antirez GLM-5.3-Flash Q2, 16384 physical prompt tokens, context16512, chunk2048, C1, TG128, cache0, ABBA candidate/control/control/candidate; no quality gate.",
+  "source_sha256": "10296cf01094721568d5f8525fa37ac9606b20f1bbcaf86f94feb2db998f4f2f",
+  "strong_closure_sha256": "e0c793aae29beecf868d74fd77a4e04784d68896477028adb04656b49616ea80"
+}

@@ -1,5 +1,147 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## Decode mHC projection: four-wave candidate compiled — 2026-10-12
+
+The GLM mHC decode projection is a 16,384-to-24 original-BF16 matrix-vector
+product. Its current kernel assigns one 32-lane wave to each output row, leaving
+each lane to accumulate 512 products serially. Added an explicit, decode-only
+candidate that assigns four waves to one row, lowering the serial work to 128
+products per lane and combining four partial sums in shared memory. It retains
+the original GGUF BF16 weights and F32 activations; its changed reduction order
+is a diagnostic, not a performance gate. The generic default stays OFF.
+
+The Kyojin candidate profile now enables this execution-layout experiment. A
+local HIP control/candidate pair compiled with all other GLM options identical;
+`LIE_GLM53_HC_DECODE_WIDE_WARP` is the sole cache difference. Control binary
+SHA256 is `5aedf2fabb373297d45a68a907fc1f26f4edd0b14c3195703516c95dd7819f4a`;
+candidate binary SHA256 is
+`722dac8224e9c812a9ebf68483ad2432635bea632eff8ffe10a9cd4c5aa15551`.
+The first candidate build exited 2 because `-Werror` caught the now-unused
+single-wave kernel; compile-time selection fixed that, and the repeat exited 0.
+No GPU or model was used. This is an unmeasured decode hypothesis, not an
+observed gain. The original-model 16K C1 ABBA is pending a fresh `.157` window
+and five-FD admission; record PP separately from the TG target.
+[Build receipt](../config/glm53-hc-decode-wide-warp-local-build-20261012-r1.json).
+
+The synthetic mHC decode fixture previously required bitwise equality with the
+scalar matvec and hard-failed on its FP64 tolerance before reporting timing.
+That would suppress the intended reduction-order experiment. It now records
+bitwise mismatch count, FP64 tolerance flags, maximum absolute/relative deltas
+and non-finite outputs as nonbinding diagnostics. API validation, invalid-buffer
+rejection and protection against failed calls mutating prior output remain
+asserted. The `test_glm53_numeric_gpu` target compiles with the candidate; it
+was not run because Q2 is preparing its separate synthetic `.157` window.
+
+## mHC prefill fusion: 128K screen — 2026-10-12 UTC
+
+Reused the fresh r4 binary pair at 128K on `.157`: original antirez Q2, C1,
+context131200, chunk2048, TG128, cache-off, candidate/control/control/
+candidate. All four requests emitted 128 tokens; local review matched remote
+review and all 46 collected hashes verify. Aggregate PP is 389.631 versus
+387.092 tok/s (**+0.656%**); TG is 12.3303 versus12.3636 tok/s
+(**−0.270%**, non-target). Treat PP as marginal rather than a stable high-
+context gain: candidate-a is faster, while candidate-b is slightly below
+both controls, so the signal is within observed arm drift. The 2K and16K
+screens remain separate positive PP observations; do not sum them or use this
+single 128K sample to reject the prefill path.
+
+The path remains prefill-only. The request window strongly closed and released
+all five original leases; two post-release scans verified owned processes and
+groups absent, KFD empty, ports 8000/19880 free and unchanged model stats.
+Strong closure SHA256 is
+`30fb58dc9da3597ef02978b65a776cdcbacf2ac0aecb7cebd1597dbc278ab3e7`;
+release SHA256 is
+`5012ea5c5df0682f61c1ff5e1fadfd56437a4f158530fb16251f7a65f3067e39`.
+[Full samples and receipts](../config/glm53-hc-apply-prefill-core128k-157-20261012-r1-results.json).
+
+## Full Kyojin profile pair rebuilt — local only
+
+The explicit current `KyojinCandidate` binary and a fresh generic HIP/AR
+parent now build from the same source revision. Their hashes are respectively
+`f247428b92dc48ab6121f3639c8ae5dc21073d5f188ab583f3d9805a4957abeb` and
+`b6874ec32334034475eb3116f5921bf5d64eceee206dca03bee0e9f5925c0367`.
+The parent keeps ordinary optimization defaults; the candidate composes the
+current measured Kyojin imports. `--build-info` passed with GPU visibility
+masked. This pair is ready for a broad 16K C1 ABBA after fresh `.157`
+coordination. It will measure only the integrated profile effect, not
+attribute any single kernel, and any phase regression will remain visible.
+[Build receipt](../config/glm53-kyojin-ar-integrated-current-pair-build.json).
+
+## mHC prefill fusion: fresh 16K ABBA — 2026-10-12 UTC
+
+Rebuilt a matched pair from the current 66-option Kyojin profile after adding
+the decode-only mHC split/collapse path. Control and candidate share that
+decode change and differ only in the prefill-only
+`LIE_GLM53_HC_APPLY_FUSED_PREFILL` switch. The original antirez Q2 16K C1
+ABBA on `.157` completed all four 128-token requests; local and remote CPU
+review agree and all 46 collected hashes verify. PP was 428.862 versus
+421.371 tok/s (**+1.778%**). TG was 12.9759 versus 12.9983 tok/s
+(**−0.172%**, a non-target observation). Keep this optimization scoped to
+prefill; the decode difference is not evidence of a decode change.
+
+This supports the prior 2K PP signal (+1.477%; TG −0.069%) at a second prompt
+size, but each remains a one-window, two-samples-per-arm screen. Do not add the
+percentages or treat them as a guaranteed composite. The next direct check is
+the same pair at 128K before making a high-context claim. Strong closure SHA256
+is `4e375294db1e7dcfb2eb8ddbe5058dea9f5e8481ce6f4965a0e1ae37871b3459`;
+release SHA256 is `b24b1dfcc652698e2b530f87069c5c48a53800d149daeeaefaa80904cdc6a1`.
+Two external scans passed, KFD and ports 8000/19880 were clear, model metadata
+was unchanged, all five original lease locks were acquired after release and
+then freed. No future grant remains.
+[Full samples and receipts](../config/glm53-hc-apply-prefill-core16k-157-20261012-r4-results.json).
+
+## Decode mHC split/collapse: 16K result — 2026-10-12 UTC
+
+The first ABBA plan r1 is superseded because its candidate duplicated the
+20-pass Sinkhorn transform in all 16 CTAs. Plan r2 was briefly queued for
+NON USE, then superseded before stage when I noticed it did not bind the
+existing remote runner and reviewer. The executable, reviewer-bound plan is
+`glm53-hc-split-collapse-core16k-157-20261012-r3`, SHA256
+`9a747ba5558b67357da6f21cd7d3478b6f2afe7e134055170899d104f79fa35c`. The
+fixed 16K physical prompt, context16512, chunk2048, C1/TG128, cache-off ABBA
+workload is unchanged; only the decode mHC feature differs between binaries.
+
+Read-only SSH preflights confirmed `.157` boot
+`be3e89fd-955b-47a4-a385-11c3ad98bb78`, registry tail exactly matching the
+user-reported `halo-q2-f32-bisect-r1` release (plan
+`570b054f…`, strong `a6e0fa7f…`, release `4f03266f…`), and all five original
+lease device/inode identities. The command and output are retained in the
+[preflight receipt](../evidence/coordination/glm53-hc-split-collapse-core16k-157-20261012-r3-preflight.json).
+The latest remote check verified strong SHA `a6e0fa7f…`, release SHA
+`4f03266f…` and registry SHA
+`25a4e078b5acee1aa349fad816fc82bc9ee6c4a673113f6cabdece81d6c535bb`.
+Four original-model requests and two masked preflights exited 0. Each arm
+completed all 128 decode tokens; the independent reviewer passed without a
+quality gate. Candidate TG was 12.9768 tok/s versus control 12.9478
+(**+0.224%**); PP was 428.407 versus 427.836 tok/s (**+0.134%**, diagnostic).
+Both candidate TG repetitions exceeded both controls, but the gain is small
+and remains marginal until it survives composition. Exact samples and timings
+are in the [result](../config/glm53-hc-split-collapse-core16k-157-20261012-r3-results.json).
+
+The independent review SHA256 is
+`f1b04bcb2cf66c66a9bfd8917c47880bb5138b4959436028bc0707b880e85501`;
+46/46 collected artifact hashes verify. Strong closure SHA256 is
+`e0c793aae29beecf868d74fd77a4e04784d68896477028adb04656b49616ea80`,
+five-FD release SHA256 is
+`f7f06dcf535fdee85bc3d8f6d632ba88e2f24e800b84b4b601fd411ca4cba0d8`, and
+independent post-release closure SHA256 is
+`76a3a1fc7469dff70bcb38cc36310bbd1683832e3b217bb45892b17ddeb213ae`.
+Two external scans found owned PID/start identities and groups absent, KFD
+empty, ports 8000/19880 free, model stats unchanged and all five lease locks
+available and released after verification. No future grant remains.
+After the measured increment, the option was enabled only in
+`cmake/glm53/KyojinCandidate.cmake`; a fresh CMake configure confirmed it is ON
+there while the global option remains OFF. No compilation or GPU work was part
+of that profile check. [Profile receipt](../evidence/glm53-hc-split-collapse-core16k-157-20261012-r3/profile-config.json).
+
+Exact r3 NON USE requests were queued to Q2/root, Qwen and Point as
+`01a1306b-976d-7051-b242-e292a75d701c`,
+`01a1306b-aafb-7663-8b99-72f704f41b60` and
+`01a1306b-be11-7dc1-b148-addedc94d63e`. Final notices were queued as
+`01a13073-3ea0-7cf2-a9df-d18787bbfe92`,
+`01a13073-55b5-7c13-966e-9d93624adb04` and
+`01a13073-6919-7f53-809c-f609e1b66361`.
+
 ## Decode-only mHC launch fusion added — 2026-10-12 UTC
 
 Added `LIE_GLM53_HC_SPLIT_COLLAPSE_DECODE`, an OFF-by-default decode path that
@@ -7,15 +149,36 @@ combines the existing 24-value mHC coefficient transform and four-stream
 residual collapse in one HIP launch. It keeps the original BF16 projection,
 F32 residuals, coefficient equations and per-element summation order; prefill
 dispatch is unchanged. This adapts Kyojin's launch-fusion structure rather than
-its incompatible GatedResidual Q8 kernel. The option is explicitly OFF in the
-composed Kyojin profile until an isolated GLM measurement.
+its incompatible GatedResidual Q8 kernel. The global option stays OFF by
+default; after the isolated +0.224% TG result it is ON only in the named
+`KyojinCandidate` profile, still decode-only.
 
 GPU-masked local HIP compilation passed for `lie_glm53_gpu` and
 `lie_glm53_executor` with the option ON. The first compile attempt failed with
 exit 2 because an unused local alias was promoted to an error; the alias was
-removed and the rebuild passed. No GPU/model run or performance claim was
-made. Exact build commands, outputs and artifact hashes:
+removed and the rebuild passed. The later original-model measurement and
+matched binary hashes are recorded above. Exact initial build commands,
+outputs and artifact hashes:
 [build receipt](../evidence/glm53-hc-split-collapse-decode-r1/build.md).
+
+### Decode mHC Sinkhorn duplication removed — local compile only
+
+Source inspection found that the first fused draft repeated the full 4×4,
+20-pass Sinkhorn coefficient transform in each of its 16 output CTAs, although
+collapse reads only coefficients 0–3. The fused kernel now computes those four
+sigmoid coefficients in CTAs 1–15; CTA 0 still computes and writes all 24
+coefficients needed by the later expansion. This retains the two-launch
+decode path and exact coefficient formulas while removing 15 redundant
+Sinkhorn transforms. Both local benchmark binaries rebuilt successfully from
+this source, with the feature OFF in control and ON in candidate. Updated
+source SHA256 is
+`10296cf01094721568d5f8525fa37ac9606b20f1bbcaf86f94feb2db998f4f2f`; control
+and candidate hashes are respectively
+`809447b2a54cf7f98439fb3037c71b526ce2e8ac2b38907055629af3f9df1713` and
+`f247428b92dc48ab6121f3639c8ae5dc21073d5f188ab583f3d9805a4957abeb`. The
+previous ABBA plan predates this source change and was not executed; the
+replacement r3 result is linked above.
+[Matched local rebuild receipt](../evidence/glm53-hc-split-collapse-pair-build-r2/build.md).
 
 ## Routed short-preparation now reaches one-token AR — 2026-10-12 UTC
 

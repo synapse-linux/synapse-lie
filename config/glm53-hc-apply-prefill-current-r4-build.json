@@ -1,0 +1,51 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-hc-apply-prefill-build-pair.v4",
+  "date": "2026-10-12",
+  "run_id": "glm53-hc-apply-prefill-current-r4",
+  "source_commit": "865f859c2a326a22418635512e74dce4d5023382",
+  "source_modified": true,
+  "source_files": {
+    "cmake/glm53/KyojinCandidate.cmake": "710e2162e4cce548f67ddb50ce1f53d1ec662a03314a406c30ad912eb2c0ba8f",
+    "src/models/glm53/numeric.hip.inc": "10296cf01094721568d5f8525fa37ac9606b20f1bbcaf86f94feb2db998f4f2f",
+    "src/models/glm53/hc_batch.hip.inc": "48e676ba98e7e9724220cc594d5e5313a2df9cc9a71333e55cfd84faacca9680"
+  },
+  "purpose": "Fresh matched ABBA binaries for the prefill-only mHC attention-apply-to-FFN-mix fusion. Both include the same current Kyojin profile, including decode-only HC split/collapse; only HC_APPLY_FUSED_PREFILL differs.",
+  "configure_and_build": {
+    "control": "HIP_VISIBLE_DEVICES='' cmake -C cmake/glm53/KyojinCandidate.cmake -S cmake/glm53 -B run/glm53-hc-apply-prefill-current-r4/control -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DCMAKE_C_COMPILER=/usr/bin/cc -DCMAKE_HIP_COMPILER=/opt/rocm/lib/llvm/bin/clang++ -DLIE_GLM53_HC_APPLY_FUSED_PREFILL=OFF && cmake --build run/glm53-hc-apply-prefill-current-r4/control --target synapse-lie-bench -j 4",
+    "candidate": "HIP_VISIBLE_DEVICES='' cmake -C cmake/glm53/KyojinCandidate.cmake -S cmake/glm53 -B run/glm53-hc-apply-prefill-current-r4/candidate -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DCMAKE_C_COMPILER=/usr/bin/cc -DCMAKE_HIP_COMPILER=/opt/rocm/lib/llvm/bin/clang++ && cmake --build run/glm53-hc-apply-prefill-current-r4/candidate --target synapse-lie-bench -j 4",
+    "configure_exit_code": 0,
+    "build_exit_code": 0,
+    "gpu_visible": false,
+    "gpu_fixture_executed": false,
+    "original_model_run": false,
+    "performance_claim": false
+  },
+  "common_profile": {
+    "option_count": 66,
+    "hc_split_collapse_decode": "ON",
+    "hc_apply_fused_prefill": "OFF in control; ON in candidate"
+  },
+  "control": {
+    "binary": "run/glm53-hc-apply-prefill-current-r4/control/synapse-lie-bench",
+    "bytes": 3304776,
+    "sha256": "d5d4b2a4bd758d61da565a2485050fb6242e1863b2e2e9ff0647e86c3d1e3138",
+    "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-cfgd35e62c657b9",
+    "options_sha256": "0ad2a560d200c8aece546287086d746c20ffdab03841eb65863756068fbd7226",
+    "cmakecache_sha256": "e2367c25c685b9f46811ebf3c85a42460a0152762c169a101320d27759a45555"
+  },
+  "candidate": {
+    "binary": "run/glm53-hc-apply-prefill-current-r4/candidate/synapse-lie-bench",
+    "bytes": 3331560,
+    "sha256": "f247428b92dc48ab6121f3639c8ae5dc21073d5f188ab583f3d9805a4957abeb",
+    "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-apply-prefill-cfg450e584e5079",
+    "options_sha256": "954ea74c631c97b8455ccb2f9f3359a8d78093503977172033906c00c6c2ee0a",
+    "cmakecache_sha256": "e3f506bdd684d6a4f80dc6ea1fbd0aa1f3ee8a8f4452c02e56e8c7be10122da0"
+  },
+  "validation": {
+    "build_info_exit_code": 0,
+    "phase_delta_is_prefill_only": true,
+    "current_profile_source_sha256": "710e2162e4cce548f67ddb50ce1f53d1ec662a03314a406c30ad912eb2c0ba8f"
+  },
+  "next_measurement": "After fresh .157 ownership coordination and registry/lease admission, run matched original-model ABBA at canonical 16K and 128K with identical 2048 chunk, C1, TG128, cache disabled, physical prompt IDs and both binaries. Attribute PP to the prefill-only switch; report TG separately as a non-target check."
+}

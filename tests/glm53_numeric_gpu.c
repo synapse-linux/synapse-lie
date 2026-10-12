@@ -624,11 +624,17 @@ int main(int argc,char **argv) {
     if(hc_decode_only) {
         CHECK(munmap(hc_decode_host,hc_decode_host_bytes)==0);
         printf("{\"checks\":%zu,\"hc_decode\":true,\"FP64_checks\":%zu,"
-            "\"max_abs_error\":%.17g,\"full_original_output_bytes_equal\":true,"
+            "\"quality_gate\":false,\"bitwise_output_mismatches\":%zu,"
+            "\"fp64_tolerance_flags\":%zu,\"nonfinite_values\":%zu,"
+            "\"max_abs_vs_matvec\":%.17g,\"max_abs_vs_fp64\":%.17g,"
+            "\"max_rel_vs_fp64\":%.17g,"
             "\"rotating_matrices\":90,\"mapped_readonly_weight_bytes\":%zu,"
             "\"reference_seconds\":%.9f,\"candidate_seconds\":%.9f,"
             "\"original_model\":false,\"canonical_performance\":false,\"pass\":true}\n",
-            checks,hc_decode_fp64,peak,hc_decode_host_bytes,
+            checks,hc_decode_fp64,hc_decode_bitwise_mismatches,
+            hc_decode_fp64_tolerance_flags,hc_decode_nonfinite_values,
+            hc_decode_max_abs_vs_matvec,hc_decode_max_abs_vs_fp64,
+            hc_decode_max_rel_vs_fp64,hc_decode_host_bytes,
             hc_decode_reference_seconds,hc_decode_candidate_seconds);
         return 0;
     }

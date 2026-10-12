@@ -379,7 +379,14 @@ __global__ static void hc_split_collapse_decode(float *collapsed,float *split,
     __shared__ float coefficients[24];
     if(!threadIdx.x) {
         float *out=coefficients;
+        if(blockIdx.x) {
+            /* Collapse consumes only the first four coefficients. Avoid
+             * repeating the 4x4 Sinkhorn transform in every output tile. */
+            for(unsigned i=0;i<4;++i)
+                out[i]=1/(1+expf(-(mix[i]*scale[0]+base[i])))+1e-6f;
+        } else {
 #include "hc_split_body.hip.inc"
+        }
     }
     __syncthreads();
     const unsigned i=blockIdx.x*blockDim.x+threadIdx.x;
