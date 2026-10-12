@@ -360,10 +360,12 @@ performance acceptance are pending. `off` retains the preceding gather path.
 
 The direct Antirez Q2 benchmark also accepts `--sessions 2..16`. It repeats the
 physical-token prompt across independent States, prefills those States serially,
-then runs collective decode with per-slot GPU greedy sampling. JSONL reports
-aggregate token counts and session-major outputs. This exercises the current
-cohort runtime from the direct client; it does not enable HTTP batching or
-claim GPU performance until the updated CUDA client is built and qualified.
+then runs collective decode with per-slot GPU sampling. `--temperature`,
+`--top-k`, `--top-p`, `--min-p` and `--seed` select the shared sampler profile;
+temperature zero retains the GPU argmax path by default. JSONL records the
+profile, aggregate token counts and session-major outputs. This exercises the
+current cohort runtime from the direct client; it does not enable HTTP batching
+or claim GPU performance until the updated CUDA client is built and qualified.
 
 `--io-workers 1..64` controls SSD PLE read participants (default4;64 selects
 the native Spark profile and16 the source fallback). With read-ahead enabled,

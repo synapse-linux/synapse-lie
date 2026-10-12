@@ -582,10 +582,10 @@ binds the five original Q8 projections, full-cohort QSA tables, gate and output
 through the Spark AttnStep/multi-storage controller. The Q2 attention layer can
 select that adapter as its cohort attention stage while preserving ordered
 readout, HC write-back and FFN; a CPU contract verifies routing and decode-only
-preflight. Its parent MultiDecoder scheduler and joint state/forward owner are
-still missing. GPU compilation, original-model execution and independent
-speed/quality acceptance remain pending; these source adapters are not executed
-GPU optimizations.
+preflight. The runtime now invokes the cohort QSA, retained GDN cycle, joined
+PLE gather, prefix/suffix compute and per-slot State commit adapters. Their
+CUDA compilation, original-model execution and independent speed/quality
+acceptance remain pending; host composition is not device qualification.
 
 The C17 submit primitive now consumes an already bound decode cohort: one
 compute enqueue, a shared GDN cycle seal and one completion seal per active
@@ -593,9 +593,10 @@ State. Enqueue/GDN-seal failures abort the cycle and fence all States as
 cancelled; partial State-seal failures still attempt the remaining fences.
 Its nonblocking poll checks the shared GDN event and every State event, reports
 READY only after all retire, and continues draining States after an error. CPU
-contracts cover submit and partial/error completion transitions. Runtime
-invocation, accepted-prefix convolution/KV/PLE/history publication and
-per-slot State commit remain open.
+contracts cover submit and partial/error completion transitions. The runtime
+now invokes the submit/poll/accept lifecycle and publishes accepted per-slot
+logits. Partial MTP prefix acceptance remains unsupported by this State
+lifecycle.
 
 The C17 state binder now also joins active slot token windows and plans their
 physical PLE row IDs in slot order with the exact model n-gram hash options.
@@ -617,8 +618,9 @@ decode now queues embedding and pre-PLE layers before the SSD gather, then
 queues the PLE-dependent suffix and seals the existing shared completion
 frontier after the read retires. Prefix and gather use distinct pinned joined-ID
 staging. This removes the prior host ordering bubble in source; actual device
-overlap and its performance effect remain unverified. CUDA-graph capture, mixed
-prefill/decode and per-slot cohort sampling remain open. The C runtime passes
+overlap and its performance effect remain unverified. Per-slot cohort sampling
+is now wired to the direct benchmark; production history/penalties/grammar,
+CUDA-graph capture and mixed prefill/decode remain open. The C runtime passes
 strict syntax checks and focused host contracts; full CUDA compilation,
 original-model execution and performance/quality acceptance remain pending.
 
@@ -633,18 +635,18 @@ original-model execution and performance/quality acceptance remain pending.
 | [x] Shared forward submit/completion | One forward enqueue seals the shared GDN and every State; nonblocking poll drains every usable completion frontier even when another ticket is stale, and exposes READY only if all members validate and retire. |
 | [x] Full-window accept/commit | GDN convolution acceptance and each State commit are sealed/polled together; a stale member does not prevent draining other commits. Partial MTP prefix acceptance is unsupported by this State lifecycle. |
 | [x] QSA table upload primitive | The new helper validates exact packed extents, non-overlapping pinned HOST/device loans and queues integer, pointer and capacity H2D copies in order on the shared stream. Its CPU contract checks order, bounds, alias rejection and mid-sequence CUDA failure; after partial submission, the caller must drain before releasing any loan. |
-| [x] Transactional QSA cohort preparation primitive | One entry point builds cohort tables, validates/attaches all QSA layer descriptors, and queues H2D before publishing the layout; on failure it restores prior layer pointers. CPU contract injects upload failure. Runtime invocation and real CUDA consumption remain open; after partial submission, caller must drain loans and retire/abort the cohort. |
+| [x] Transactional QSA cohort preparation primitive | One entry point builds cohort tables, validates/attaches all QSA layer descriptors, and queues H2D before publishing the layout; on failure it restores prior layer pointers. CPU contract injects upload failure. Runtime invocation is connected; real CUDA consumption remains unverified. After partial submission, caller must drain loans and retire/abort the cohort. |
 | [x] Runtime QSA preparation and consumption | Multi-slot runtime reserves and retains pinned HOST/device joined IDs, AttnStep arrays, capacities, per-State completion words, joined graph rows and per-slot head rows; decode admission invokes QSA preparation/upload, PLE/ID staging, and the collective submit path. CPU/syntax checked; device consumption remains unverified. |
 | [x] MultiDecoder runtime orchestration (decode-only source path) | Runtime joins one decode token per selected slot, uploads IDs, overlaps the pre-PLE CUDA prefix with the SSD gather, then executes the PLE-dependent suffix, polls completion and commits all States; per-slot GDN parity advances only after acceptance. Device overlap remains unverified; mixed prefill/decode and CUDA graph capture remain open. |
 | [ ] Transactional publication and client output | Runtime publishes per-slot logits only after cohort acceptance. The direct benchmark client now has a `--sessions` path that prefills independent States and uses collective decode plus slot-matched GPU sampling. Production HTTP/client binding, request history/penalties, mixed prefill/decode and end-to-end transactional error recovery remain open. |
-| [x] GDN multi/pending cycle (source adapter; GPU acceptance pending) | Native original Q8/F32 projection binds into the unchanged retained front/tree/back owner, including full-cycle alias preflight, pending rows, accepted-prefix replay and convolution acceptance. Q2 recurrent layers can now select the retained cycle and pass their H/PSS, readout/FFN scratch and model weights into that same retained-state alias preflight; the cycle's convolution, A-log, dt-bias, norm and epsilon must exactly match the layer tensors. Focused host fixtures cover cycle and recurrent-layer dispatch. The MultiDecoder caller and GPU acceptance remain open. |
-| [x] QSA collective decode (source adapter; GPU acceptance pending) | Original five Q8 projections now bind to AttnStep/multi tables, independent per-slot positions, cache pointers and capacities instead of serial attention state. The 48-layer decoder also checks each table's attention ordinal against the model schedule before enqueue. Host composition covers preflight and enqueue failures. The MultiDecoder caller and GPU acceptance remain open. |
+| [x] GDN multi/pending cycle (source adapter; GPU acceptance pending) | Native original Q8/F32 projection binds into the unchanged retained front/tree/back owner, including full-cycle alias preflight, pending rows, accepted-prefix replay and convolution acceptance. Q2 recurrent layers pass their H/PSS, readout/FFN scratch and model weights through that retained-state preflight; the runtime now begins, seals, polls and accepts the joined cycle. Focused host fixtures cover cycle and recurrent-layer dispatch. GPU acceptance remains open. |
+| [x] QSA collective decode (source adapter; GPU acceptance pending) | Original five Q8 projections bind to AttnStep/multi tables, independent per-slot positions, cache pointers and capacities instead of serial attention state. The 48-layer decoder checks each table's attention ordinal before enqueue, and the runtime prepares/uploads tables and invokes the collective attention stage. Host composition covers preflight and enqueue failures; GPU acceptance remains open. |
 | [x] PLE next-piece futures (source binding; GPU acceptance pending) | Forecast raw active tail before current gather; exact U32-key depth-two cache; independent future/direct lanes and shared SSD gather pool. Four pinned outputs remain loaned through H2D/state completion. Runtime ABI6 and bench bind this path, with explicit off fallback. |
 | [ ] Request prefix cache | Longest-match retention/fork/restore of complete recurrent/KV/PLE/history state, tied to Q2 request slots. Dynamic allocation itself is already connected. |
 | [x] Request memory policy (C17 binding; collective GPU acceptance pending) | TensorFold admission, wait/termination, cache growth/finish and output-limit policy is restored under `lie_qwen_request_policy`, separate from LIE text-prefix cache policy. Collective sources bind it, and the benchmark client now uses the shared `lie_grammar_constraint_*` API. Host build passes for the collective client compile target; full model build and GPU acceptance remain pending. |
 | [x] MultiDecoder GPU cohort sampling source path | Accepted BF16 logits rows are sent to the existing shared GPU sampler with one stream per cohort member, using that physical slot's immutable sampling profile and post-commit absolute position. Results return as slot/token pairs in caller cohort order; successful take consumes the accepted cohort. Strict syntax checked; device sampling and quality remain unverified. |
-| [x] Direct benchmark cohort client binding | `synapse-lie-bench --sessions 2..16` duplicates one physical-token prompt into independent States, uses slot-selected next-chunk PLE forecasts during serial prefill, samples each initial row using its selected slot, then uses joined decode and the GPU cohort sampler. JSON reports aggregate and per-session prompt counts and session-major outputs. Strict GCC/Clang host syntax passes; CUDA build, device execution, memory admission and quality remain unverified. |
-| [ ] Complete sampling binding | Serial and cohort paths now use the shared GPU sampler, with per-slot profiles and absolute positions. Request history/penalties and grammar integration with cohort picks still need wiring; XGrammar-enabled and CUDA acceptance remain pending. |
+| [x] Direct benchmark cohort client binding | `synapse-lie-bench --sessions 2..16` duplicates one physical-token prompt into independent States, uses slot-selected next-chunk PLE forecasts during serial prefill, samples each initial row using its selected slot, then uses joined decode and the GPU cohort sampler. JSON reports the sampler profile, aggregate/per-session prompt counts and session-major outputs. Strict GCC/Clang host syntax passes; CUDA build, device execution, memory admission and quality remain unverified. |
+| [ ] Complete sampling binding | Serial and cohort paths now use the shared GPU sampler, including temperature/top-k/top-p/min-p and seed with post-commit absolute positions. Request history/penalties and grammar integration with cohort picks still need wiring; XGrammar-enabled and CUDA acceptance remain pending. |
 
 Text/tokenizer/request preparation and the Q2 provider for HTTP/direct client
 selection also need integration; these are client/core bindings rather than

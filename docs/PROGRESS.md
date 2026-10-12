@@ -6,20 +6,28 @@
 
 ### Direct benchmark now exercises collective decode and GPU cohort sampling
 
-Added `--sessions 1..16` to the direct Antirez Q2 benchmark. For multiple
+Added `--sessions 1..16` and explicit `--temperature`, `--top-k`, `--top-p`,
+`--min-p` and `--seed` options to the direct Antirez Q2 benchmark. For multiple
 sessions it creates independent runtime States, prefills each physical-token
 prompt, samples each initial committed BF16 row using that State's physical
 slot, then submits one decode cohort per token step and uses the existing GPU
-sampler to return slot/token pairs. Serial prefill now uses slot-selected
-`begin_slot_prefetched`, so each State forecasts its own next PLE chunk through
-the same bounded pipeline. Output is session-major and records total
-and per-session prompt counts, aggregate output tokens and decode throughput.
+sampler to return slot/token pairs. Non-greedy single-session runs use that same
+GPU sampler; temperature zero retains the direct GPU argmax path. Serial
+prefill now uses slot-selected `begin_slot_prefetched`, so each State forecasts
+its own next PLE chunk through the same bounded pipeline. Output is
+session-major and records the sampler profile, total and per-session prompt
+counts, aggregate output tokens and decode throughput.
 The admission plan accounts for per-State cache bytes, joined graph/PLE rows,
 session output storage and a dedicated bounded sampler budget. The original
 single-session prefetched path is unchanged. Strict GCC/Clang C17 syntax and
 `git diff --check` pass. This host has no `nvcc`, so CUDA compilation, GPU
 execution, numerical parity and concurrent performance remain unverified; the
-benchmark feature does not establish production HTTP batching.
+benchmark feature does not establish production HTTP batching. The host-only
+CLI/profile fixture passes (exit 0), including locale-neutral decimal parsing
+and invalid-range rejection. ASan/UBSan also pass with leak scanning disabled;
+the initial harness error and environment-level LeakSanitizer failure are
+retained alongside the result in
+[`sampling-cli-options-host-r1`](../evidence/qwen38-antirez-dgxspark/sampling-cli-options-host-r1/).
 
 The direct client closes one concrete source-integration gap in the cohort
 sampling path. Request history/penalties, grammar, HTTP dispatch, mixed

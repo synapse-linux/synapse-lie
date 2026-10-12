@@ -15,6 +15,7 @@
 #include <errno.h>
 #include <inttypes.h>
 #include <limits.h>
+#include <math.h>
 #include <poll.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -26,13 +27,17 @@
 #define MAX_TOKEN_FILE (16u*1024u*1024u)
 #define MAX_CONTEXT 262144u
 #define MAX_ROWS (65535u/11u)
-#define SAMPLER_DEVICE_BUDGET (UINT64_C(16)*MIB)
-#define SAMPLER_PINNED_BUDGET (UINT64_C(16)*MIB)
-#define SAMPLER_METADATA_BUDGET (UINT64_C(2)*MIB)
+#define GREEDY_SAMPLER_DEVICE_BUDGET (UINT64_C(16)*MIB)
+#define GREEDY_SAMPLER_PINNED_BUDGET (UINT64_C(16)*MIB)
+#define GREEDY_SAMPLER_METADATA_BUDGET (UINT64_C(2)*MIB)
 
 typedef struct {
     const char *model,*tokens,*output;
     uint32_t context,chunk,outputs,warmups,repetitions,kv_bits,timeout,io_workers,sessions;
+    uint32_t top_k;
+    double temperature,top_p,min_p;
+    uint64_t seed;
+    uint64_t sampler_device_budget,sampler_pinned_budget,sampler_metadata_budget;
     uint64_t memory_budget,host_budget,workspace_budget;
     uint32_t plan_only,expert_decode_grouped,shared_expert_fusion,gdn_projection_fusion,qsa_projection_fusion,ple_read_ahead;
 } options;
@@ -43,8 +48,13 @@ static void usage(FILE *out) {
     fputs("Usage: synapse-lie-bench --backend antirez-q2 --model FILE.gguf --tokens FILE [options]\n"
           "  --context N             Context capacity (default 262144)\n"
           "  --chunk N               Physical prefill rows per forward (default 2048)\n"
-          "  --output-tokens N       Fixed greedy output count (default 256)\n"
+          "  --output-tokens N       Fixed output token count (default 256)\n"
           "  --sessions N            Use N States and collective decode; prefill stays serial (1..16)\n"
+          "  --temperature N         Sampling temperature (default 0/greedy)\n"
+          "  --top-k N               Sampling top-k (default 0/unrestricted)\n"
+          "  --top-p N               Sampling top-p in [0,1] (default 1)\n"
+          "  --min-p N               Sampling min-p (default 0)\n"
+          "  --seed N                Sampling seed (default 0)\n"
           "  --kv-bits 0|4|8         BF16, packed U4 or I8 KV (default 0/BF16)\n"
           "  --expert-decode direct|grouped  Expert decode path (default direct)\n"
           "  --shared-experts separate|prefill|decode|both  Q8 fusion (default separate)\n"
@@ -66,12 +76,33 @@ static int number(const char *s,uint64_t *out) {
     for(;*s;++s) {if(*s<'0'||*s>'9')return 0;unsigned d=(unsigned)(*s-'0');if(n>(UINT64_MAX-d)/10u)return 0;n=n*10u+d;}
     *out=n;return 1;
 }
+static int decimal(const char *s,double *out) {
+    if(!s||!*s||!out)return 0;
+    uint64_t whole=0,fraction=0,scale=1;uint32_t digits=0,fractional=0;
+    int point=0;
+    for(;*s;++s) {
+        if(*s=='.'&&!point){point=1;continue;}
+        if(*s<'0'||*s>'9')return 0;
+        const uint32_t d=(uint32_t)(*s-'0');++digits;
+        if(point) {
+            if(++fractional>9u)return 0;
+            fraction=fraction*10u+d;scale*=10u;
+        } else {
+            if(whole>(UINT64_MAX-d)/10u)return 0;
+            whole=whole*10u+d;
+        }
+    }
+    if(!digits)return 0;
+    *out=(double)whole+(double)fraction/(double)scale;
+    return isfinite(*out);
+}
 static int account_bytes(uint64_t *total,uint64_t add) {
     if(!total||add>UINT64_MAX-*total)return 0;
     *total+=add;return 1;
 }
 static int options_parse(int argc,char **argv,options *out) {
-    options o={.context=MAX_CONTEXT,.chunk=2048,.outputs=256,.sessions=1u,.warmups=1,
+    options o={.context=MAX_CONTEXT,.chunk=2048,.outputs=256,.sessions=1u,
+        .top_p=1.0,.warmups=1,
         .repetitions=3,.timeout=3600,.io_workers=4u,.ple_read_ahead=1u};
     for(int i=1;i<argc;++i) {
         const char *key=argv[i];if(!strcmp(key,"--backend")) {if(++i>=argc||strcmp(argv[i],"antirez-q2"))return 0;continue;}
@@ -113,11 +144,22 @@ static int options_parse(int argc,char **argv,options *out) {
             else if(!strcmp(v,"off"))o.ple_read_ahead=0u;
             else return 0;
         }
+        else if(!strcmp(key,"--temperature")) {
+            if(!decimal(v,&o.temperature)||o.temperature>1000.0)return 0;
+        }
+        else if(!strcmp(key,"--top-p")) {
+            if(!decimal(v,&o.top_p)||o.top_p>1.0)return 0;
+        }
+        else if(!strcmp(key,"--min-p")) {
+            if(!decimal(v,&o.min_p)||o.min_p>1.0)return 0;
+        }
         else if(!number(v,&n))return 0;
         else if(!strcmp(key,"--context")&&n<=MAX_CONTEXT)o.context=(uint32_t)n;
         else if(!strcmp(key,"--chunk")&&n<=MAX_ROWS)o.chunk=(uint32_t)n;
         else if(!strcmp(key,"--output-tokens")&&n<=4096)o.outputs=(uint32_t)n;
         else if(!strcmp(key,"--sessions")&&n>=1u&&n<=16u)o.sessions=(uint32_t)n;
+        else if(!strcmp(key,"--top-k")&&n<=INT32_MAX)o.top_k=(uint32_t)n;
+        else if(!strcmp(key,"--seed"))o.seed=n;
         else if(!strcmp(key,"--kv-bits")&&(n==0||n==4||n==8))o.kv_bits=(uint32_t)n;
         else if(!strcmp(key,"--io-workers")&&n>=1&&n<=LIE_ROW_READ_WORKERS)o.io_workers=(uint32_t)n;
         else if(!strcmp(key,"--memory-budget-mib")&&n<=UINT64_MAX/MIB)o.memory_budget=n*MIB;
@@ -283,6 +325,55 @@ static int prefill_session(lie_cuda_qwen4exp_runtime *runtime,uint32_t slot,
     return 0;
 }
 
+static lie_draft_sampling sampling_profile(const options *o) {
+    lie_draft_sampling profile={0};
+    profile.present=o->temperature>0.0?1u:0u;
+    profile.options.seed=o->seed;
+    profile.options.temperature=o->temperature;
+    profile.options.top_p=o->top_p;
+    profile.options.top_k=o->top_k;
+    profile.min_p=o->min_p;
+    return profile;
+}
+
+static int sampling_budget(options *o,uint32_t vocabulary) {
+    if(!o||!vocabulary)return 0;
+    if(o->sessions==1u&&o->temperature==0.0) {
+        o->sampler_device_budget=o->sampler_pinned_budget=
+            o->sampler_metadata_budget=0u;
+        return 1;
+    }
+    if(o->temperature==0.0) {
+        o->sampler_device_budget=GREEDY_SAMPLER_DEVICE_BUDGET;
+        o->sampler_pinned_budget=GREEDY_SAMPLER_PINNED_BUDGET;
+        o->sampler_metadata_budget=GREEDY_SAMPLER_METADATA_BUDGET;
+        return 1;
+    }
+    const uint64_t rows=o->sessions,cells=rows*(uint64_t)vocabulary;
+    /* Bound the original sampler's temporary planes before reserving model
+     * workspace. Full nucleus needs more simultaneous vocabulary planes than
+     * a bounded top-k group; the fixed margins cover row plans and SDK state. */
+    const uint64_t device_per_cell=o->top_k?64u:192u;
+    if(cells>(UINT64_MAX-UINT64_C(32)*MIB)/device_per_cell||
+       cells>(UINT64_MAX-UINT64_C(8)*MIB)/48u||
+       cells>(UINT64_MAX-UINT64_C(8)*MIB)/16u)
+        return 0;
+    o->sampler_device_budget=UINT64_C(32)*MIB+cells*device_per_cell;
+    o->sampler_pinned_budget=UINT64_C(8)*MIB+cells*48u;
+    o->sampler_metadata_budget=UINT64_C(8)*MIB+cells*16u;
+    return 1;
+}
+
+static int configure_sampler(lie_cuda_qwen4exp_runtime *runtime,
+    const options *o,lie_error *e) {
+    lie_cuda_qwen4exp_sampling_options sampling={0};
+    sampling.sampling=sampling_profile(o);
+    sampling.device_budget_bytes=o->sampler_device_budget;
+    sampling.pinned_budget_bytes=o->sampler_pinned_budget;
+    sampling.metadata_budget_bytes=o->sampler_metadata_budget;
+    return (int)lie_cuda_qwen4exp_runtime_sampling_configure(runtime,&sampling,e);
+}
+
 static int run_trial(const options *o,const lie_qwen4exp_gguf *model,
     lie_cuda_qwen4exp_weights *weights,lie_qwen4exp_ple_table *table,
     lie_io *io,lie_cuda_memory *memory,int device,int sms,
@@ -301,6 +392,8 @@ static int run_trial(const options *o,const lie_qwen4exp_gguf *model,
     uint64_t start=now_ns(),deadline=start+(uint64_t)o->timeout*UINT64_C(1000000000);
     uint32_t prefill_windows=0;lie_status s=LIE_OK;
     uint64_t prefill_ns=0,first=0,decode_start=0;
+    const int use_sampler=o->sessions>1u||o->temperature>0.0;
+    if(use_sampler)s=(lie_status)configure_sampler(runtime,o,e);
     if(o->sessions==1u) {
         uint32_t cursor=0;
         while(cursor<prompt_count) {
@@ -316,7 +409,11 @@ static int run_trial(const options *o,const lie_qwen4exp_gguf *model,
             if(s!=LIE_OK)break;
         }
         prefill_ns=now_ns()-start;
-        if(s==LIE_OK)s=lie_cuda_qwen4exp_runtime_argmax(runtime,&reply[0],e);
+        if(s==LIE_OK) {
+            if(o->temperature>0.0)status=sample_one(runtime,deadline,&reply[0],e);
+            else status=(int)lie_cuda_qwen4exp_runtime_argmax(runtime,&reply[0],e);
+            if(status)s=(lie_status)status;
+        }
         if(s==LIE_OK)first=now_ns();
         decode_start=first;
         for(uint32_t emitted=1;s==LIE_OK&&emitted<o->outputs;++emitted) {
@@ -324,14 +421,12 @@ static int run_trial(const options *o,const lie_qwen4exp_gguf *model,
             s=lie_cuda_qwen4exp_runtime_begin_window(runtime,&token,1,
                 LIE_CUDA_QMM_DECODE,1u,e);if(s!=LIE_OK)break;
             status=drive(runtime,deadline,e);if(status){s=(lie_status)status;break;}
-            s=lie_cuda_qwen4exp_runtime_argmax(runtime,&reply[emitted],e);
+            if(o->temperature>0.0) {
+                status=sample_one(runtime,deadline,&reply[emitted],e);
+                s=(lie_status)status;
+            } else s=lie_cuda_qwen4exp_runtime_argmax(runtime,&reply[emitted],e);
         }
     } else {
-        lie_cuda_qwen4exp_sampling_options sampling={0};
-        sampling.device_budget_bytes=SAMPLER_DEVICE_BUDGET;
-        sampling.pinned_budget_bytes=SAMPLER_PINNED_BUDGET;
-        sampling.metadata_budget_bytes=SAMPLER_METADATA_BUDGET;
-        s=lie_cuda_qwen4exp_runtime_sampling_configure(runtime,&sampling,e);
         for(uint32_t slot=0;s==LIE_OK&&slot<o->sessions;++slot) {
             uint64_t prefill_start=now_ns();
             status=prefill_session(runtime,slot,prompt,prompt_count,
@@ -384,6 +479,7 @@ static int run_trial(const options *o,const lie_qwen4exp_gguf *model,
         const char *shared[]={"separate","prefill","decode","both"};
         uint32_t io_threads=o->io_workers+o->ple_read_ahead;
         fprintf(out,"],\"expert_decode\":\"%s\",\"shared_experts\":\"%s\",\"gdn_projection\":\"%s\",\"qsa_projection\":\"%s\",\"io_workers\":%u,\"io_threads_max\":%u,\"io_worker_stack_bytes\":%"PRIu64",\"host_submission_threads\":1,\"ple_read_ahead\":%s",o->expert_decode_grouped?"grouped":"direct",shared[o->shared_expert_fusion],shared[o->gdn_projection_fusion],shared[o->qsa_projection_fusion],o->io_workers,io_threads,(uint64_t)io_threads*LIE_IO_WORKER_STACK_BYTES,o->ple_read_ahead?"true":"false");
+        fprintf(out,",\"sampling_profile\":{\"temperature\":%.9g,\"top_k\":%u,\"top_p\":%.9g,\"min_p\":%.9g,\"seed\":%"PRIu64"}",o->temperature,o->top_k,o->top_p,o->min_p,o->seed);
         lie_read_ahead_state ps={0};
         if(o->ple_read_ahead) {
             s=lie_cuda_qwen4exp_runtime_ple_snapshot(runtime,&ps,e);
@@ -439,9 +535,12 @@ int lie_antirez_q2_bench_main(int argc,char **argv) {
     if(!budget||budget>available.available_bytes||!host_budget||host_budget>host_limit) {
         fputs("Requested benchmark budget exceeds currently observed memory\n",stderr);result=2;goto done;
     }
-    const uint64_t sampler_device=o.sessions>1u?SAMPLER_DEVICE_BUDGET:0u;
-    const uint64_t sampler_pinned=o.sessions>1u?SAMPLER_PINNED_BUDGET:0u;
-    const uint64_t sampler_metadata=o.sessions>1u?SAMPLER_METADATA_BUDGET:0u;
+    if(!sampling_budget(&o,cfg->vocabulary)) {
+        fputs("Sampling memory estimate overflows\n",stderr);result=2;goto done;
+    }
+    const uint64_t sampler_device=o.sampler_device_budget;
+    const uint64_t sampler_pinned=o.sampler_pinned_budget;
+    const uint64_t sampler_metadata=o.sampler_metadata_budget;
     if(budget<=sampler_device||host_budget<=sampler_pinned+sampler_metadata) {
         fputs("Insufficient observed memory for the requested session sampler\n",stderr);result=2;goto done;
     }
@@ -553,7 +652,38 @@ int lie_antirez_q2_bench_main(int argc,char **argv) {
         total_budget-combined_accounted:budget-runtime_device_accounted;
     o.workspace_budget=workspace_headroom;
     const char *phase_names[]={"separate","prefill","decode","both"};
-    fprintf(out,"{\"event\":\"plan\",\"schema\":\"synapse-lie.antirez-q2-bench.v1\",\"engine\":\"lie-owned-c17-cuda\",\"sampling\":\"greedy-gpu-argmax-bf16\",\"sessions\":%u,\"context\":%u,\"prompt_tokens\":%u,\"output_limit\":%u,\"chunk\":%u,\"kv_bits\":%u,\"weight_bytes\":%"PRIu64",\"state_device_bytes_per_session\":%"PRIu64",\"state_device_bytes\":%"PRIu64",\"graph_device_bytes\":%"PRIu64",\"known_device_bytes\":%"PRIu64",\"workspace_headroom_bytes\":%"PRIu64",\"known_host_bytes\":%"PRIu64",\"known_shared_bytes\":%"PRIu64",\"memory_integrated\":%s,\"ple_file_bytes\":%"PRIu64",\"device_budget_bytes\":%"PRIu64",\"host_budget_bytes\":%"PRIu64",\"io_workers\":%u,\"io_threads_max\":%u,\"io_worker_stack_bytes\":%"PRIu64",\"io_queue_bytes\":%zu,\"gdn_projection\":\"%s\",\"qsa_projection\":\"%s\",\"ple_read_ahead\":%s,\"ple_future_host_bytes\":%"PRIu64",\"host_submission_threads\":1,\"mtp\":false,\"plan_only\":%s}\n",o.sessions,o.context,prompt_count,o.outputs,o.chunk,o.kv_bits,wz.resident_bytes,sz.device_bytes,sz.device_bytes*o.sessions,gz.storage.device_bytes,device_accounted,workspace_headroom,host_accounted,observation.integrated?combined_accounted:UINT64_C(0),observation.integrated?"true":"false",pz.table_file_bytes,total_budget,total_host_budget,o.io_workers,o.io_workers+o.ple_read_ahead,(uint64_t)(o.io_workers+o.ple_read_ahead)*LIE_IO_WORKER_STACK_BYTES,io_bytes,phase_names[o.gdn_projection_fusion],phase_names[o.qsa_projection_fusion],o.ple_read_ahead?"true":"false",pipeline_sizes.own_host_bytes,o.plan_only?"true":"false");
+    fprintf(out,
+        "{\"event\":\"plan\",\"schema\":\"synapse-lie.antirez-q2-bench.v1\","
+        "\"engine\":\"lie-owned-c17-cuda\",\"sampling\":\"bf16-gpu-sampling\","
+        "\"sampling_profile\":{\"temperature\":%.9g,\"top_k\":%u,"
+        "\"top_p\":%.9g,\"min_p\":%.9g,\"seed\":%"PRIu64"},"
+        "\"sampler_budgets\":{\"device_bytes\":%"PRIu64","
+        "\"pinned_bytes\":%"PRIu64",\"metadata_bytes\":%"PRIu64"},"
+        "\"sessions\":%u,\"context\":%u,\"prompt_tokens\":%u,"
+        "\"output_limit\":%u,\"chunk\":%u,\"kv_bits\":%u,"
+        "\"weight_bytes\":%"PRIu64",\"state_device_bytes_per_session\":%"PRIu64","
+        "\"state_device_bytes\":%"PRIu64",\"graph_device_bytes\":%"PRIu64","
+        "\"known_device_bytes\":%"PRIu64",\"workspace_headroom_bytes\":%"PRIu64","
+        "\"known_host_bytes\":%"PRIu64",\"known_shared_bytes\":%"PRIu64","
+        "\"memory_integrated\":%s,\"ple_file_bytes\":%"PRIu64","
+        "\"device_budget_bytes\":%"PRIu64",\"host_budget_bytes\":%"PRIu64","
+        "\"io_workers\":%u,\"io_threads_max\":%u,"
+        "\"io_worker_stack_bytes\":%"PRIu64",\"io_queue_bytes\":%zu,"
+        "\"gdn_projection\":\"%s\",\"qsa_projection\":\"%s\","
+        "\"ple_read_ahead\":%s,\"ple_future_host_bytes\":%"PRIu64","
+        "\"host_submission_threads\":1,\"mtp\":false,\"plan_only\":%s}\n",
+        o.temperature,o.top_k,o.top_p,o.min_p,o.seed,o.sampler_device_budget,
+        o.sampler_pinned_budget,o.sampler_metadata_budget,o.sessions,o.context,
+        prompt_count,o.outputs,o.chunk,o.kv_bits,wz.resident_bytes,sz.device_bytes,
+        sz.device_bytes*o.sessions,gz.storage.device_bytes,device_accounted,
+        workspace_headroom,host_accounted,
+        observation.integrated?combined_accounted:UINT64_C(0),
+        observation.integrated?"true":"false",pz.table_file_bytes,total_budget,
+        total_host_budget,o.io_workers,o.io_workers+o.ple_read_ahead,
+        (uint64_t)(o.io_workers+o.ple_read_ahead)*LIE_IO_WORKER_STACK_BYTES,
+        io_bytes,phase_names[o.gdn_projection_fusion],
+        phase_names[o.qsa_projection_fusion],o.ple_read_ahead?"true":"false",
+        pipeline_sizes.own_host_bytes,o.plan_only?"true":"false");
     if(fflush(out)){goto done;}
     if(o.plan_only){result=0;goto done;}
     if(!o.workspace_budget) {
