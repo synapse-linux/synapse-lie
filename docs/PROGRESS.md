@@ -14,9 +14,22 @@ existing K8192/K16384 two-group device functions are byte-identical between
 the saved control and new candidate. New three-group functions use 25 VGPR
 against 19 for the two-group functions, with zero spills and zero LDS. A
 static block-order check covers all 256/512 Q8 blocks exactly once and in
-the same order. No model/GPU inference was run for this local receipt; a
-matched original-Q2 C1 screen must establish any AR TG benefit.
+the same order. No model/GPU inference was run for this local receipt; the
+subsequent matched original-Q2 C1 result is recorded below.
 [Local receipt](../config/glm53-q8-decode-triple-long-local-20261013.json).
+
+The 16K C1/chunk2048/TG128/cache0/no-MTP ABBA screen then completed four
+original-model requests and independent review with exit 0. Two-group AR TG
+was **13.57525 tok/s**, three-group AR TG **13.56547 tok/s (−0.0721%)**;
+both candidate samples were below both controls. Prefill moved
+441.752→439.917 tok/s on an unchanged dispatch and is a timing guard, not
+a causal prefill regression. This exact long-shape variant stays OFF in the
+named profile. All 47 collection hashes passed, as did the external two-scan
+process/GPU/model/port/five-lock retirement check. Strong closure SHA256
+`07c24822cd2ba07cfd13054df2d69b778940019c4680d12e4d3840b8837013c8`;
+release SHA256
+`8874cc50dfa3393e163d2e4887ee570bd8c68dd53017fe1317861ebd9f80418f`.
+[Measured result](../config/glm53-q8-decode-triple-long-core16k-157-20261013-r1-results.json).
 
 ## GLM original-Q2 down BN64 prefill screen — 2026-10-13
 

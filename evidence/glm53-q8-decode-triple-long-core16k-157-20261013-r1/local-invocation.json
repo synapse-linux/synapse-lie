@@ -1,0 +1,7 @@
+{
+  "at": "2026-10-12T23:40:06.784697+00:00",
+  "plan_sha256": "e3bab1f2d52eb170a88ef98e68e3264df69f748e757086a834af02588bf35fee",
+  "remote_stage": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-q8-decode-triple-long-core16k-157-20261013-r1",
+  "runner_sha256": "3606b930a0281213589f3d42dca887aefa0d29c29488e87e7dec0a716f1d679e",
+  "scope": "One isolated original-GLM Q2 Q8 long-shape decode screen: saved two-group control and opt-in three-group K8192/K16384 candidate, four C1 AR core16K requests ABBA, physical16384/context16512/chunk2048/TG128/cache0/no MTP. Five original FDs before stage; two masked identity preflights; collection/hash/independent CPU review/strong closure under FDs; release and external retirement. No remote build/install/conversion/model hash/tuning/service/container/Terminal Bench/foreign cleanup/future grant."
+}

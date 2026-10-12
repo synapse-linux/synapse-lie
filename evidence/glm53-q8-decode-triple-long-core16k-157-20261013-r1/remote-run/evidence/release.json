@@ -1,0 +1,46 @@
+{
+  "at": "2026-10-12T23:43:27.832398+00:00",
+  "boot_id": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "collection_sha256": "1e6d09414e4ea10197cec9eb0013e37265f138fa989ef2b3c088b91160392d8a",
+  "error": null,
+  "event": "window_release",
+  "future_grant": false,
+  "label": "glm53-q8-decode-triple-long-core16k-157-20261013-r1",
+  "original_fds_released": [
+    {
+      "device": 53,
+      "fd": 7,
+      "inode": 5078770,
+      "released_at": "2026-10-12T23:43:27.832330+00:00"
+    },
+    {
+      "device": 53,
+      "fd": 6,
+      "inode": 3228451,
+      "released_at": "2026-10-12T23:43:27.832354+00:00"
+    },
+    {
+      "device": 53,
+      "fd": 5,
+      "inode": 3206482,
+      "released_at": "2026-10-12T23:43:27.832363+00:00"
+    },
+    {
+      "device": 53,
+      "fd": 4,
+      "inode": 3232146,
+      "released_at": "2026-10-12T23:43:27.832369+00:00"
+    },
+    {
+      "device": 53,
+      "fd": 3,
+      "inode": 4486194,
+      "released_at": "2026-10-12T23:43:27.832376+00:00"
+    }
+  ],
+  "owner": "synapse-lie-glm",
+  "passed": true,
+  "plan_sha256": "e3bab1f2d52eb170a88ef98e68e3264df69f748e757086a834af02588bf35fee",
+  "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-q8-decode-triple-long-core16k-157-20261013-r1/evidence/release.json",
+  "strong_closure_sha256": "07c24822cd2ba07cfd13054df2d69b778940019c4680d12e4d3840b8837013c8"
+}

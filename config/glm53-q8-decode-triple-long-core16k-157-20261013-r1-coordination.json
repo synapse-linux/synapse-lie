@@ -1,0 +1,17 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "future_grant": false,
+  "peer_declaration_gate_bypassed_by_user": true,
+  "plan_sha256": "e3bab1f2d52eb170a88ef98e68e3264df69f748e757086a834af02588bf35fee",
+  "previous_glm_release_sha256": "bfa493dabf25db85210a48521bf0f007ee2e6bfa9049a9d4013238a6a3f3c1cc",
+  "previous_glm_strong_sha256": "3c7fb5eafbff2d5094f8f4ab63dff578b5cff2d6aeed2ea4a6e5ae3d66990b68",
+  "run_id": "glm53-q8-decode-triple-long-core16k-157-20261013-r1",
+  "runtime_lease_barrier": true,
+  "schema": "synapse-lie.glm53-incremental-core16k-coordination.v1",
+  "user_authorization": {
+    "basis": "Standing user authorization to follow the Kyojin roadmap and test GLM on .157 when free, and to avoid repetitive peer permission requests. Prior GLM BN64 r1 is strongly closed and externally released. Notify Q2 of this fresh plan; mandatory live five-original-FD/KFD/registry/model barriers remain. No future grant.",
+    "explicit": true,
+    "plan_sha256": "e3bab1f2d52eb170a88ef98e68e3264df69f748e757086a834af02588bf35fee",
+    "run_id": "glm53-q8-decode-triple-long-core16k-157-20261013-r1"
+  }
+}

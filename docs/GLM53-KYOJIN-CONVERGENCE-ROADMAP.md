@@ -166,9 +166,11 @@ screen; do not re-run a workload just to repair its local evidence path.
    exact toggle stays OFF. Preserve the existing two-group winner. Analyze
    Q8 activation/weight reuse and reached K8192/K16384 schedules separately;
    the negative K4096 result does not exclude different shape adaptations.
-   A separate K8192/K16384 three-group candidate now passes local Release
-   build and static audit (25 versus 19 VGPR, zero spills); its model TG
-   screen remains pending.
+   A separate K8192/K16384 three-group candidate passed local Release
+   build and static audit (25 versus 19 VGPR, zero spills), then measured
+   **13.57525→13.56547 AR TG tok/s (−0.0721%)** in a matched model pair.
+   This exact variant also stays OFF. A further Q8 attempt needs a different
+   data-reuse or load-placement mechanism, not another group-count toggle.
 2. Compose decode-only mHC fusion and paired-head DSA on one fixed current
    parent; their isolated gains were measured on older parents and cannot be
    summed.
@@ -203,7 +205,7 @@ composition; it does not retroactively erase measured speedups.
 ## What counts as progress
 
 The project is not at the target yet: 600 tok/s requires 39.99% over the
-canonical October 11 reference, or 37.59% over the latest 436.074 PP result.
+canonical October 11 reference, or 35.82% over the latest 441.750 PP screen.
 No matched current LIE 8K/32K/64K/256K curve or plain-AR Kyojin reference
 exists. The accumulated AR gain to 13.599 tok/s remains visible even when an
 individual new candidate is slower. Small gains matter because the PP hot path has several

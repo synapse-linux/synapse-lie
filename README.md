@@ -18,10 +18,11 @@ An additional Q8 K4096 triple-group experiment measured **13.589→13.552 AR TG
 tok/s (−0.27%)** against its own saved control and remains OFF. This marginal
 loss does not undo the earlier decode gain from about 12.2 to 13.6 tok/s.
 [Complete Q8 comparison](config/glm53-q8-triple-core16k-157-20261013-r1-results.json).
-A separate original-Q8 three-group decode trial now targets only K8192 and
+A separate original-Q8 three-group decode trial targeted only K8192 and
 K16384 while K4096 keeps its selected two-group route. Its GPU-masked build
-and static code audit passed; original-model TG is pending.
-[Long-shape local receipt](config/glm53-q8-decode-triple-long-local-20261013.json).
+and static code audit passed, but a matched original-model screen measured
+**13.5753→13.5655 AR TG tok/s (−0.072%)**. It remains OFF in the named profile.
+[Long-shape result](config/glm53-q8-decode-triple-long-core16k-157-20261013-r1-results.json).
 
 The first original-IQ2 activation-fragment lookahead adapted from Kyojin's
 `mpw2x` schedule was tested on the same original-model 16K contract. Its own
