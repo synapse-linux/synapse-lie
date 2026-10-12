@@ -35,7 +35,20 @@
       "configure_exit": 0,
       "routed_target_build_exit": 0,
       "LIE_GLM53_IQ2_PREFETCH_DEPTH2": "ON",
-      "LIE_GLM53_IQ2_SCALE_REUSE": "OFF"
+      "LIE_GLM53_IQ2_SCALE_REUSE": "OFF",
+      "target_static_device_code": {
+        "assembly_exit": 0,
+        "lds_bytes": 35072,
+        "private_bytes": 0,
+        "vgpr_count": 217,
+        "sgpr_count": 32,
+        "global_load_instructions": 50,
+        "s_waitcnt_instructions": 104,
+        "s_barrier_instructions": 10,
+        "wmma_instructions": 32,
+        "ds_read_write_instructions": 117,
+        "scratch_load_store_instructions": 0
+      }
     }
   },
   "target_kernel": "RoutedF16GEMMKernel<WeightType::kIQ2_XXS, BM=256, BN=64, BK=2, kPair=true>",

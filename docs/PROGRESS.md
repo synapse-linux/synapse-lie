@@ -21,8 +21,10 @@ slot array with separate per-stage arrays removes the extra LDS and leaves zero
 private scratch: both arms use 35,072 B LDS and 217 VGPR, with 32 WMMA and 10
 barriers; candidate global loads rise 48→50 while `s_waitcnt` falls 108→106.
 The corrected candidate/control builds pass, as does the routed target with
-scale reuse disabled. This makes the prefetch schedule a stronger GPU screen
-candidate, but static counts are not performance evidence. The prior frozen r1
+scale reuse disabled. That alternative also has 35,072 B LDS, zero private
+scratch, 217 VGPR and 32 WMMA in exact symbol codegen. This makes the prefetch
+schedule a stronger GPU screen candidate, but static counts are not
+performance evidence. The prior frozen r1
 plan refers to superseded binaries and must not be run. Fresh plan-specific
 Q2/Point coordination has been requested for replacement r2 plan
 (`27135e111d5b521f2a88604fe6c68fc8261c860ade08e098a109c438b7d35375`);

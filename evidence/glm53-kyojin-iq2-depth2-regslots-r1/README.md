@@ -44,6 +44,9 @@ must not be staged.
 - Control configure/build/build-info: 0/0/0.
 - Candidate configure/build/build-info: 0/0/0.
 - Candidate routed-target build with scale reuse disabled: 0.
+- Scale-reuse-OFF depth-2 target assembly: exit 0; 35,072 B LDS, zero private
+  bytes/scratch, 217 VGPR, 32 WMMA and 10 barriers. Its static wait count is
+  104 versus 106 for the scale-reuse-ON candidate.
 - Initial control compile after the first source edit exited 2 because
   `iq2_slot` was unused under `-Werror` with the feature OFF. Marking the
   variable `[[maybe_unused]]` corrected it.
