@@ -1,5 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## Decode-only mHC launch fusion added — 2026-10-12 UTC
+
+Added `LIE_GLM53_HC_SPLIT_COLLAPSE_DECODE`, an OFF-by-default decode path that
+combines the existing 24-value mHC coefficient transform and four-stream
+residual collapse in one HIP launch. It keeps the original BF16 projection,
+F32 residuals, coefficient equations and per-element summation order; prefill
+dispatch is unchanged. This adapts Kyojin's launch-fusion structure rather than
+its incompatible GatedResidual Q8 kernel. The option is explicitly OFF in the
+composed Kyojin profile until an isolated GLM measurement.
+
+GPU-masked local HIP compilation passed for `lie_glm53_gpu` and
+`lie_glm53_executor` with the option ON. The first compile attempt failed with
+exit 2 because an unused local alias was promoted to an error; the alias was
+removed and the rebuild passed. No GPU/model run or performance claim was
+made. Exact build commands, outputs and artifact hashes:
+[build receipt](../evidence/glm53-hc-split-collapse-decode-r1/build.md).
+
 ## Routed short-preparation now reaches one-token AR — 2026-10-12 UTC
 
 The existing opt-in `LIE_GLM53_ROUTED_SMALL_PREP` previously covered only

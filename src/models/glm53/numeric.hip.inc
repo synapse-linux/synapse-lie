@@ -370,6 +370,49 @@ extern "C" lie_status lie_glm53_gpu_hc_split(lie_glm53_gpu *g,lie_glm53_gpu_buff
     hipLaunchKernelGGL(hc_split,dim3(1),dim3(1),0,g->stream,out->data,mix->data,scale->data,base->data);
     return complete(g,e);
 }
+/* Decode-only launch fusion: compute the 24 mHC coefficients and collapse
+ * the four residual streams in one launch. Each output tile derives the tiny
+ * coefficient transform locally; this avoids a device-wide dependency while
+ * keeping the original collapse operation order. */
+__global__ static void hc_split_collapse_decode(float *collapsed,float *split,
+    const float *residual,const float *mix,const float *scale,const float *base) {
+    __shared__ float coefficients[24];
+    if(!threadIdx.x) {
+        float *out=coefficients;
+#include "hc_split_body.hip.inc"
+    }
+    __syncthreads();
+    const unsigned i=blockIdx.x*blockDim.x+threadIdx.x;
+    if(i<4096) {
+        float sum=0.0f;
+#pragma unroll
+        for(unsigned h=0;h<4;++h)
+            sum+=residual[(size_t)h*4096+i]*coefficients[h];
+        collapsed[i]=sum;
+    }
+    if(blockIdx.x==0 && threadIdx.x<24)split[threadIdx.x]=coefficients[threadIdx.x];
+}
+extern "C" lie_status lie_glm53_gpu_hc_split_collapse_decode(lie_glm53_gpu *g,
+    lie_glm53_gpu_buffer *collapsed,lie_glm53_gpu_buffer *split,
+    const lie_glm53_gpu_buffer *residual,const lie_glm53_gpu_buffer *mix,
+    const lie_glm53_gpu_buffer *scale,const lie_glm53_gpu_buffer *base,
+    lie_error *e) {
+    lie_status s=owned(g,e);if(s!=LIE_OK)return s;
+    if(!has(g,collapsed,4096*4,true) || !has(g,split,24*4,true) ||
+       !has(g,residual,16384*4) || !has(g,mix,24*4) ||
+       !has(g,scale,3*4) || !has(g,base,24*4) ||
+       overlaps(collapsed,split) || overlaps(collapsed,residual) ||
+       overlaps(collapsed,mix) || overlaps(collapsed,scale) ||
+       overlaps(collapsed,base) || overlaps(split,residual) ||
+       overlaps(split,mix) || overlaps(split,scale) || overlaps(split,base) ||
+       overlaps(collapsed,g->routes_buffer) || overlaps(split,g->routes_buffer) ||
+       overlaps(residual,g->routes_buffer) || overlaps(mix,g->routes_buffer) ||
+       overlaps(scale,g->routes_buffer) || overlaps(base,g->routes_buffer))
+        return fail(e,LIE_INVALID,"Invalid GLM decode mHC split/collapse buffers");
+    hipLaunchKernelGGL(hc_split_collapse_decode,dim3(16),dim3(256),0,g->stream,
+        collapsed->data,split->data,residual->data,mix->data,scale->data,base->data);
+    return complete(g,e);
+}
 __global__ static void hc_collapse(float *out,const float *residual,const float *split,uint32_t n,int mean) {
     out+=static_cast<size_t>(blockIdx.y)*n;
     residual+=static_cast<size_t>(blockIdx.y)*4*n;

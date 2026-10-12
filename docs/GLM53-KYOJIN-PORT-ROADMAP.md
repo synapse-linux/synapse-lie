@@ -19,6 +19,20 @@ on the complete model. Imported files, compiled kernels and isolated
 instruction-count reductions are intermediate work. Numerical diagnostics
 do not decide whether a candidate gets a performance run.
 
+### Active import: decode-only mHC split/collapse fusion
+
+`LIE_GLM53_HC_SPLIT_COLLAPSE_DECODE` now fuses the existing original-format
+mHC coefficient transform and four-stream collapse into one HIP launch, only
+when the session phase is decode. It preserves BF16 weights, F32 activations,
+the existing coefficient routine, and per-output residual summation order;
+prefill still uses the established path. The fused kernel recomputes the small
+24-value coefficient transform per output tile to avoid a cross-block
+synchronization or scratch buffer. This transfers Kyojin's launch-fusion idea,
+not its GatedResidual Q8 arithmetic, which does not match GLM mHC. The option is
+OFF in the composed profile pending an isolated original-model decode test.
+Local HIP compilation is the next check; source compilation alone is not a
+performance result.
+
 ### Active import: fused mHC prefill
 
 LIE now has an opt-in fused Kyojin mHC path in `LIE_GLM53_HC_FUSED_PREFILL`.

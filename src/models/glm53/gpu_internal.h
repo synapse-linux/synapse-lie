@@ -207,6 +207,11 @@ lie_status lie_glm53_gpu_add(lie_glm53_gpu *, lie_glm53_gpu_buffer *,
 lie_status lie_glm53_gpu_hc_split(lie_glm53_gpu *, lie_glm53_gpu_buffer *,
     const lie_glm53_gpu_buffer *mix, const lie_glm53_gpu_buffer *scale,
     const lie_glm53_gpu_buffer *base, lie_error *);
+lie_status lie_glm53_gpu_hc_split_collapse_decode(lie_glm53_gpu *,
+    lie_glm53_gpu_buffer *collapsed, lie_glm53_gpu_buffer *split,
+    const lie_glm53_gpu_buffer *residual, const lie_glm53_gpu_buffer *mix,
+    const lie_glm53_gpu_buffer *scale, const lie_glm53_gpu_buffer *base,
+    lie_error *);
 lie_status lie_glm53_gpu_hc_collapse(lie_glm53_gpu *, lie_glm53_gpu_buffer *,
     const lie_glm53_gpu_buffer *residual, const lie_glm53_gpu_buffer *split,
     uint32_t width, int mean, lie_error *);

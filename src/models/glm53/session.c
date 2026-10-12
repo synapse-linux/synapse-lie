@@ -53,6 +53,9 @@
 #ifndef LIE_GLM53_KYOJIN_KDA_DECODE_GROUP
 #define LIE_GLM53_KYOJIN_KDA_DECODE_GROUP 0
 #endif
+#ifndef LIE_GLM53_HC_SPLIT_COLLAPSE_DECODE
+#define LIE_GLM53_HC_SPLIT_COLLAPSE_DECODE 0
+#endif
 #ifndef LIE_GLM53_INDEX_CANDIDATE_DIAG
 #define LIE_GLM53_INDEX_CANDIDATE_DIAG 0
 #endif
@@ -542,6 +545,15 @@ static lie_status matrix_pair(lie_glm53_session *s,unsigned layer,
 static lie_status hc_pre(lie_glm53_session *s,unsigned layer,buffer *residual,int ffn,lie_error *e) {
     DO(lie_glm53_gpu_rms(s->gpu,s->flat,residual,NULL,16384,1e-5f,e));
     DO(matrix(s,layer,ffn?LIE_GLM53_HC_FFN_FN:LIE_GLM53_HC_ATTN_FN,s->mix,s->flat,0,e));
+#if LIE_GLM53_HC_SPLIT_COLLAPSE_DECODE
+    if(s->phase==LIE_GLM53_DECODE) {
+        DO(lie_glm53_gpu_hc_split_collapse_decode(s->gpu,s->collapsed,s->split,
+            residual,s->mix,s->weights[layer][ffn?LIE_GLM53_HC_FFN_SCALE:LIE_GLM53_HC_ATTN_SCALE],
+            s->weights[layer][ffn?LIE_GLM53_HC_FFN_BASE:LIE_GLM53_HC_ATTN_BASE],e));
+        return lie_glm53_gpu_rms(s->gpu,s->norm,s->collapsed,
+            s->weights[layer][ffn?LIE_GLM53_FFN_NORM:LIE_GLM53_ATTN_NORM],4096,1e-5f,e);
+    }
+#endif
     DO(lie_glm53_gpu_hc_split(s->gpu,s->split,s->mix,s->weights[layer][ffn?LIE_GLM53_HC_FFN_SCALE:LIE_GLM53_HC_ATTN_SCALE],s->weights[layer][ffn?LIE_GLM53_HC_FFN_BASE:LIE_GLM53_HC_ATTN_BASE],e));
     DO(lie_glm53_gpu_hc_collapse(s->gpu,s->collapsed,residual,s->split,4096,0,e));
     return lie_glm53_gpu_rms(s->gpu,s->norm,s->collapsed,s->weights[layer][ffn?LIE_GLM53_FFN_NORM:LIE_GLM53_ATTN_NORM],4096,1e-5f,e);

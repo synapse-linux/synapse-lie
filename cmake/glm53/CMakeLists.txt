@@ -34,6 +34,8 @@ option(LIE_GLM53_BATCH_FLAT_HC2_ALIAS "Reuse the retired prefill flat buffer as 
 option(LIE_GLM53_BATCH_STAGE_REUSE "Reuse retired attention/pre-FFN batch storage for temporary DSA planes" OFF)
 option(LIE_GLM53_PREFILL_CHUNK4096 "Use Kyojin-style 4096-row outer prefill chunks" OFF)
 option(LIE_GLM53_HC_FUSED_PREFILL "Experimental Kyojin fused original-BF16 mHC prefill" OFF)
+option(LIE_GLM53_HC_SPLIT_COLLAPSE_DECODE
+  "Fuse the original-format mHC split and residual collapse for decode only" OFF)
 option(LIE_GLM53_HC_APPLY_FUSED_PREFILL
   "Fuse attention mHC apply with following FFN mHC prefill"
   ${LIE_GLM53_HC_FUSED_PREFILL})
@@ -286,6 +288,7 @@ add_library(lie_glm53 STATIC
   "${LIE_ROOT}/src/state_layout.c")
 target_include_directories(lie_glm53 PUBLIC "${LIE_ROOT}/include")
 target_compile_definitions(lie_glm53 PUBLIC
+  LIE_GLM53_HC_SPLIT_COLLAPSE_DECODE=$<BOOL:${LIE_GLM53_HC_SPLIT_COLLAPSE_DECODE}>
   LIE_GLM53_HC_FUSED_PREFILL=$<BOOL:${LIE_GLM53_HC_FUSED_PREFILL}>
   LIE_GLM53_HC_APPLY_FUSED_PREFILL=$<BOOL:${LIE_GLM53_HC_APPLY_FUSED_PREFILL}>
   LIE_GLM53_Q8_WIDE_F16=$<BOOL:${LIE_GLM53_Q8_WIDE_F16}>
@@ -337,6 +340,7 @@ if(LIE_GLM53_HIP)
   find_package(Threads REQUIRED)
   target_link_libraries(lie_glm53_gpu PRIVATE Threads::Threads lie_glm53_qwen_quant lie_glm53)
   target_compile_definitions(lie_glm53_gpu PRIVATE
+    LIE_GLM53_HC_SPLIT_COLLAPSE_DECODE=$<BOOL:${LIE_GLM53_HC_SPLIT_COLLAPSE_DECODE}>
     LIE_GLM53_HC_FUSED_PREFILL=$<BOOL:${LIE_GLM53_HC_FUSED_PREFILL}>
     LIE_GLM53_HC_APPLY_FUSED_PREFILL=$<BOOL:${LIE_GLM53_HC_APPLY_FUSED_PREFILL}>
     LIE_GLM53_Q8_DECODE_PIPELINE=$<BOOL:${LIE_GLM53_Q8_DECODE_PIPELINE}>
