@@ -28,8 +28,8 @@
   "build_info_exit_code": 0,
   "build_pair": {
     "candidate": {
-      "binary_bytes": 9339712,
-      "binary_sha256": "c5c46a4ecf5ca3a58fdff3ddbca8eab4f6ebb22ba874a652c69322eab4456a65",
+      "binary_bytes": 9339936,
+      "binary_sha256": "2f907d2676039a025d3da35762ad78f7efc28449314f54d0c9a7e23bc3c0d2e4",
       "build_info": {
         "build_id": "glm53-gpu-greedy-decode-candidate-qwen-both-scopes-both-q8-decode-pipeline-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-routed-short-prep-1to3",
         "dense_sampling": "owned-C17-greedy; GLM-template-Low",
@@ -55,8 +55,8 @@
       }
     },
     "control": {
-      "binary_bytes": 9339712,
-      "binary_sha256": "6c802db4ee630f2ed9166eb7102c8acf5c0087e52a54d5aef1291eebe954de1e",
+      "binary_bytes": 9339936,
+      "binary_sha256": "b054d7216ab829ac03375856452afbfabcd72eab0cdcb785af4d3d0cfa171bdc",
       "build_info": {
         "build_id": "glm53-gpu-greedy-decode-candidate-qwen-both-scopes-both-q8-decode-pipeline-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads",
         "dense_sampling": "owned-C17-greedy; GLM-template-Low",
@@ -83,9 +83,9 @@
     }
   },
   "build_target": "synapse-lie-bench",
-  "candidate_generated_core_bench_sha256": "55ff00793290b48469e8bbd6bbff303d9a1b069d22e7caf4545969e69081db0b",
+  "candidate_generated_core_bench_sha256": "177a10e9f65a0fac81fe9e90a50a8fd35830b56ab8874ab29de6d318e06b7646",
   "configuration_exit_code": 0,
-  "control_generated_core_bench_sha256": "55ff00793290b48469e8bbd6bbff303d9a1b069d22e7caf4545969e69081db0b",
+  "control_generated_core_bench_sha256": "177a10e9f65a0fac81fe9e90a50a8fd35830b56ab8874ab29de6d318e06b7646",
   "date": "2026-10-12",
   "frozen_core_bench_source_sha256": "061c5eeae854536076cfc61797e38cba79195a38a5eacd44628c7223d115211c",
   "generated_core_bench_sha256": "55ff00793290b48469e8bbd6bbff303d9a1b069d22e7caf4545969e69081db0b",
@@ -101,6 +101,6 @@
   "schema": "synapse-lie.glm53-timeout-partial-progress-build.v1",
   "scope": "Compiler/build validation only; no model load or GPU access.",
   "source_manifest_sha256": "5fb85c59b47ade889335b99d26126154931de9f42206c6c8b7f37e0c57ecf152",
-  "source_patch_sha256": "73f671f213e182de2d6729943a8519dc7425798d86926a4b37534f0a67fa919a",
-  "timeout_behavior": "Failure-only JSONL partial event reports elapsed_ns and per-active-job generated_tokens, first_token_ns and last_event_ns. Existing complete request event sequence and success timing are unchanged."
+  "source_patch_sha256": "882b18c49f99e7144a6b2f038f6449c8fa0f43e8c26004fc4e931a168a92c0d6",
+  "timeout_behavior": "On either generation-deadline or retirement-deadline failure, emit a partial JSONL event with elapsed_ns, rep, warmup, and per-user generated_tokens, first_token_ns, last_event_ns, terminal. Normal successful event sequence and successful request timings are unchanged."
 }
