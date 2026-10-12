@@ -183,3 +183,10 @@ movement is noncausal. The first candidate's first-token and total times
 include an unexplained cold interval, so those wall times are not a stable
 latency improvement. The 16K prefill gain merits a 128K repeat after Q2's
 next coordinated window; isolated percentages cannot be added directly.
+
+The separate [geometry-aware reviewer](../tests/review_glm53_incremental_core.py)
+is prepared for a 128K BAAB window: it checks 131072 physical IDs, 64 complete
+2048-token prefill calls and capacity131200. A CPU-only replay of the saved
+16K router window reproduces its reported delta, while a deliberately
+mismatched 128K plan fails before comparison. This is reviewer validation,
+not a 128K model result or GPU reservation.
