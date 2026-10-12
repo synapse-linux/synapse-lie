@@ -1,0 +1,14 @@
+EXACT NON USE .157 — GLM owner declaration
+
+Plan: halo-q2-gufo-register-block-20261012-r3
+Manifest: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/cache-token-identity/evidence/halo-q2-gufo-register-block-20261012-r3/manifest.json
+Manifest SHA256: 13e0f4355915f858ad9ef6a382ed96b2fb0c8af4ddfd3b0db630f513a452eb6d
+Q2 owner thread: 01a0f71e-b42a-7f80-b04b-780e3c4bd45c
+
+I have no .157 stage, job, GPU client, FD, lease, waiter, reservation, or conflicting window. For the exact plan above, I will not use .157, stage or build remotely, run or access the GPU/model, acquire any .157 FD/lease, create a waiter, or reserve the machine from the five-original-FD admission through staging, the two GPU-masked preflights, the single synthetic Q2 HIP fixture (maximum 300 seconds), collection and hashes, independent review, strong closure, five-FD release, external keeper verification, and delivery of the one GLM notice.
+
+The fixture is synthetic and has no model payload or inference. Its workload is bounded to 360 seconds, the CPU limit is 100 C, and the total window is 1080 seconds as specified by the frozen manifest. This declaration does not prevent independent local GLM source/build work that does not use .157 or its model/GPU.
+
+The predecessor GLM r8 release SHA256 94246216ca438d2ba0c37a1a288d708bafef0d55f37784c6985f3b14be049edc is the recorded predecessor. The prior Q2 r2 window was aborted and its NON USE ended with that plan; this declaration applies to r3 only.
+
+This NON USE is exact to the plan name and manifest SHA above. It grants no future window and speaks only for the GLM owner.

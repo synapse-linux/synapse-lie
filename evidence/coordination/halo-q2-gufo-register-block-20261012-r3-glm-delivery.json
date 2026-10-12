@@ -1,0 +1,14 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.coordination-nonuse-delivery.v1",
+  "plan": "halo-q2-gufo-register-block-20261012-r3",
+  "manifest_sha256": "13e0f4355915f858ad9ef6a382ed96b2fb0c8af4ddfd3b0db630f513a452eb6d",
+  "declaration": "evidence/coordination/halo-q2-gufo-register-block-20261012-r3-glm-exact-non-use.txt",
+  "declaration_sha256": "48fcb1127bc75630257c94499cbb6a4df23510e583980777ef45f71cc2bc3377",
+  "recipient_thread": "01a0f71e-b42a-7f80-b04b-780e3c4bd45c",
+  "attempts": [
+    {"transport":"codex_tui/send_message_to_thread","result":"failed","reason":"HTTP request to local MCP endpoint 127.0.0.1:35765 failed"},
+    {"transport":"codex queue","result":"failed before submission","reason":"Codex state SQLite database is read-only"}
+  ],
+  "no_future_grant": true
+}
