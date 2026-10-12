@@ -32,7 +32,7 @@ test the fixed 2K/8K/16K/32K/64K/128K curve.
 | DSA bound/refinement | `INDEX_WMMA_BOUND`, then `INDEX_REFINE_DPP`, then CTA cap 1024/512/256/128, with `INDEX_WMMA_DIRECT_TOPK=OFF` in both arms | 16K, 128K | Direct top-k bypasses exact refinement; toggling DPP in the current composite would be a no-op |
 | DSA direct top-k | `INDEX_WMMA_DIRECT_TOPK` | 128K | +8.04% PP one-shot; repeat |
 | DSA alternatives | `INDEX_ROW4`, `INDEX_KEYMAX_PARALLEL` | 128K, 256K | Alternative routes, not additive to every scorer |
-| Sparse PV packed probabilities | `PV_PACKED_PROBS` | 16K, 128K | Combined import result; isolate |
+| Sparse PV packed probabilities | `PV_PACKED_PROBS` with `PV_HEAD64=OFF` in both arms | 16K, 128K | CMake requires packed probabilities when HEAD64 is ON. The saved composite-versus-packed-OFF pair also changes HEAD64 and cannot attribute this increment; a same-HEAD64-OFF binary pair is prepared |
 | Sparse PV shared values | `PV_HEAD64` above packed probabilities | 128K | Fresh 16K BAAB: 422.091 vs 387.062 PP t/s (+9.050%), 12.790 vs 12.795 TG t/s (noncausal). Retain for prefill. The earlier 2K ABBA first control was cold; its late pair was +1.21% PP |
 | Sparse PV normalization | `PV_SUM_IN_PV` versus packed-probability path | 16K, 128K | Mutually exclusive route; isolate |
 | Sparse PV LDS staging | `PV_LDS_DOUBLE` | 16K, 128K | Source-connected; measure full request |
@@ -40,7 +40,7 @@ test the fixed 2K/8K/16K/32K/64K/128K curve.
 | IQ2 scale and prefetch | `IQ2_SCALE_REUSE`, then `IQ2_COMPACT_PREFETCH` | Fresh 16K control repeat, then 128K | Compact prefetch ON 415.139 versus OFF 403.727 PP t/s (+2.827%) in fresh `.157` BAAB; both candidate samples exceed both controls, but controls drift. Retain prefill candidate and repeat before whole-curve promotion. Scale reuse is separate and untested |
 | IQ2 tiling | `IQ2_PAIR80`, then `IQ2_PAIR_ADAPTIVE` | 16K, 128K | Shape alternatives; isolate each |
 | Q2 down tiles | `Q2_DOWN_BM256` | 16K, 128K | −3.19% / +1.06% PP one-shot; context dispatch may be useful |
-| Q2 down load pipeline | `Q2_DOWN_PACKED_PIPELINE` | 16K, 128K | +0.67% PP in one repeat-control screen; confirm |
+| Q2 down load pipeline | `Q2_DOWN_PACKED_PIPELINE` | 16K, 128K | +0.67% PP in one repeat-control screen; original-format isolated 16K pair prepared for confirmation |
 | Q2 routed output | `Q2_HALF_OUTPUT` | 16K, 128K | Separate output representation |
 | Routed expert epilogue | `ROUTED_SKIP_PADDED_ACT`, then `ROUTED_FAST_SWIGLU` | 16K, 128K | Separate kernels; no combined attribution yet |
 | Dense matrices | `BF16_MATRIX`, then `ROUTER_MATRIX` | 16K, 128K | Distinct weight shapes; keep independent |
