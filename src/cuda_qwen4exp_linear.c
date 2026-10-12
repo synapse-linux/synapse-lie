@@ -3,6 +3,7 @@
 #include "lie/cuda_q8_0_mm.h"
 #include "lie/cuda_qwen_bf16_mm.h"
 #include "lie/cuda_qwen4exp_scalar_mm.h"
+#include "lie/cuda_modelopt_prefill8w.h"
 #include "lie/gguf.h"
 #include <stdio.h>
 
@@ -11,10 +12,40 @@ static lie_status fail(lie_error *e,lie_status status,const char *message) {
     return status;
 }
 
-static lie_status dense_dispatch(const lie_cuda_qwen4exp_tensor_view *weight,
+uint32_t lie_cuda_qwen4exp_dense_q8_decode_profile(void) {
+#ifdef LIE_Q8_K64_DECODE
+    return 64u;
+#else
+    return 32u;
+#endif
+}
+static lie_status recorded(const lie_cuda_qwen4exp_tensor_view *w,
+    uint32_t m,uint32_t n,uint32_t k,uint32_t mode,uint32_t path,
+    uint32_t reason,uint32_t rows,uint32_t split,uint32_t f32,lie_status s) {
+    if(s==LIE_OK) {
+        const uint32_t key[10]={mode,w->type,m,n,k,path,reason,rows,split,f32};
+        lie_qwen4exp_profile_record(w->profile,key);
+    }
+    return s;
+}
+
+static int original_fp8_prefill_source(const lie_cuda_qwen4exp_tensor_view *weight,
+    uint32_t k,uint32_t n) {
+    const lie_qwen4exp_tensor *source=weight?weight->source:NULL;
+    const lie_gguf_tensor_info *info=source?source->info:NULL;
+    return weight&&weight->owner&&weight->fp8_prefill_budget_bytes&&info&&
+        weight->type==LIE_GGUF_Q8_0&&weight->rank==2u&&k%64u==0u&&n>=128u&&
+        info->type==LIE_GGUF_Q8_0&&info->rank==2u&&
+        info->data_bytes==weight->encoded.bytes&&
+        info->dimensions[0]==k&&info->dimensions[1]==n&&
+        info->dimensions[0]<=UINT32_MAX&&info->dimensions[1]<=UINT32_MAX;
+}
+
+static lie_status dense_dispatch_policy(const lie_cuda_qwen4exp_tensor_view *weight,
     uint32_t m,uint32_t input_stride,lie_cuda_span x,lie_cuda_span output,
     uint32_t output_f32,void *stream,const lie_cuda_span *guard,
-    lie_cuda_span partials,uint32_t mode,lie_error *e,uint32_t enqueue) {
+    lie_cuda_span partials,uint32_t mode,lie_error *e,uint32_t enqueue,
+    uint32_t q8_k64_decode) {
     if(!weight || !weight->encoded.data || (weight->rank!=1 && weight->rank!=2) || !m || !stream ||
        mode>LIE_CUDA_QMM_PREFILL || output_f32>1 || ((partials.data==NULL)!=(partials.bytes==0u)) || !weight->dimensions[0] ||
        (weight->rank==2 && !weight->dimensions[1]) ||
@@ -23,7 +54,47 @@ static lie_status dense_dispatch(const lie_cuda_qwen4exp_tensor_view *weight,
         return fail(e,LIE_INVALID,"Invalid Qwen4Exp dense projection descriptor");
     const uint32_t k=(uint32_t)weight->dimensions[0];
     const uint32_t n=weight->rank==1?1u:(uint32_t)weight->dimensions[1];
+    uint32_t use_q8_k64=q8_k64_decode;
+#ifdef LIE_Q8_K64_DECODE
+    if(mode==LIE_CUDA_QMM_DECODE&&weight->type==LIE_GGUF_Q8_0)use_q8_k64=1u;
+#endif
+    if(use_q8_k64&&(mode!=LIE_CUDA_QMM_DECODE||weight->type!=LIE_GGUF_Q8_0))
+        return fail(e,LIE_UNSUPPORTED,
+            "Explicit K64 decode requires original Q8_0 weights and decode phase");
     if(weight->type==LIE_GGUF_Q8_0) {
+        uint32_t reason=mode==LIE_CUDA_QMM_DECODE?LIE_Q4_FP8_DECODE:
+            !weight->fp8_prefill_budget_bytes?LIE_Q4_FP8_DISABLED:
+            guard?LIE_Q4_FP8_GUARDED:
+            !original_fp8_prefill_source(weight,k,n)?LIE_Q4_FP8_GEOMETRY:
+            LIE_Q4_FP8_SCRATCH;
+        /* TensorFold's W8A8 path is an explicit, budgeted prefill candidate.
+         * It stages a derivative from the original Q8_0 bytes, uses the
+         * phase-local partial loan for int8 activations/scales, and never
+         * changes the decode or guarded fallback. */
+        if(enqueue&&!guard&&mode==LIE_CUDA_QMM_PREFILL&&
+           original_fp8_prefill_source(weight,k,n)&&partials.data) {
+            const uint64_t x8_bytes=(uint64_t)m*k;
+            const uint64_t scale_bytes=(uint64_t)m*sizeof(float);
+            if(x8_bytes<=UINT64_MAX-scale_bytes&&
+               x8_bytes+scale_bytes<=partials.bytes&&x8_bytes<=SIZE_MAX) {
+                lie_cuda_qwen4exp_fp8_prefill_view fp8={0};
+                lie_status staged=lie_cuda_qwen4exp_weights_fp8_prefill_view(
+                    weight->owner,weight->source,stream,&fp8,e);
+                if(staged==LIE_OK) {
+                    lie_cuda_span x8={partials.data,x8_bytes};
+                    lie_cuda_span row_scale={(unsigned char *)partials.data+
+                        (size_t)x8_bytes,scale_bytes};
+                    lie_status s=lie_cuda_qwen4exp_dense_q8_fp8_prefill_enqueue(weight,m,
+                        input_stride,fp8.npad,0u,x,x8,row_scale,fp8.fp8_weights,
+                        fp8.group_scales,output,output_f32,stream,e);
+                    return recorded(weight,m,n,k,mode,LIE_Q4_PATH_FP8,
+                        LIE_Q4_FP8_SELECTED,128u,1u,output_f32,s);
+                }
+                if(staged!=LIE_RESOURCE_LIMIT&&staged!=LIE_UNSUPPORTED)return staged;
+                reason=staged==LIE_RESOURCE_LIMIT?LIE_Q4_FP8_BUDGET:LIE_Q4_FP8_UNSUPPORTED;
+                if(e)e->message[0]='\0';
+            }
+        }
         const lie_cuda_q8_0_mm_args args={
             .abi_version=LIE_CUDA_Q8_0_MM_ABI,.struct_bytes=sizeof(args),
             .m=m,.n=n,.k=k,.input_stride=input_stride,.output_f32=output_f32,.mode=mode,
@@ -31,12 +102,31 @@ static lie_status dense_dispatch(const lie_cuda_qwen4exp_tensor_view *weight,
             .partials=partials
         };
         lie_cuda_q8_0_mm_sizes sizes;
+        lie_status s;
         if(guard) {
-            lie_status s=lie_cuda_q8_0_mm_guard_validate(&args,*guard,&sizes,e);
-            return s!=LIE_OK||!enqueue?s:lie_cuda_q8_0_mm_guarded_enqueue(&args,*guard,e);
+            s=lie_cuda_q8_0_mm_guard_validate(&args,*guard,&sizes,e);
+            if(s!=LIE_OK||!enqueue)return s;
+            s=use_q8_k64?
+                lie_cuda_q8_0_mm_k64_decode_guarded_enqueue(&args,*guard,e):
+                lie_cuda_q8_0_mm_guarded_enqueue(&args,*guard,e);
+        } else {
+            s=lie_cuda_q8_0_mm_validate(&args,&sizes,e);
+            if(s!=LIE_OK||!enqueue)return s;
+            s=use_q8_k64?lie_cuda_q8_0_mm_k64_decode_enqueue(&args,e):
+                lie_cuda_q8_0_mm_enqueue(&args,e);
         }
-        lie_status s=lie_cuda_q8_0_mm_validate(&args,&sizes,e);
-        return s!=LIE_OK || !enqueue?s:lie_cuda_q8_0_mm_enqueue(&args,e);
+        uint32_t split=sizes.split_k,rows=sizes.rows_per_cta;
+        if(use_q8_k64&&n>=64u) {
+            uint64_t bytes=0;uint32_t planned=0;
+            if(lie_cuda_q8_0_mm_k64_decode_partial_bytes(m,n,k,&bytes,&planned,NULL)==LIE_OK)
+                split=partials.data?planned:(planned>4u?4u:planned);
+            rows=partials.data?(m<=16u?16u:m<=32u?32u:64u):16u;
+        }
+        const uint32_t path=n<64u?LIE_Q4_PATH_Q8_SCALAR:
+            mode==LIE_CUDA_QMM_PREFILL?LIE_Q4_PATH_Q8_PREFILL:
+            (use_q8_k64||(!partials.data&&sizes.split_k>1u))?
+                LIE_Q4_PATH_Q8_K64:LIE_Q4_PATH_Q8_K32;
+        return recorded(weight,m,n,k,mode,path,reason,rows,split,output_f32,s);
     }
     if(guard)return fail(e,LIE_UNSUPPORTED,
         "Guarded Qwen4Exp dense projection currently requires original Q8_0 weights");
@@ -56,7 +146,10 @@ static lie_status dense_dispatch(const lie_cuda_qwen4exp_tensor_view *weight,
             if(sizes.partial_bytes)args.partials=partials;
         }
         lie_status s=lie_cuda_qwen_bf16_mm_validate(&args,&sizes,e);
-        return s!=LIE_OK || !enqueue?s:lie_cuda_qwen_bf16_mm_enqueue(&args,e);
+        if(s!=LIE_OK||!enqueue)return s;
+        s=lie_cuda_qwen_bf16_mm_enqueue(&args,e);
+        return recorded(weight,m,n,k,mode,LIE_Q4_PATH_BF16,LIE_Q4_FP8_NON_Q8,
+            0u,args.split_k,output_f32,s);
     }
     if(weight->type==LIE_GGUF_F16 || weight->type==LIE_GGUF_F32) {
         const lie_cuda_qwen4exp_scalar_mm_args args={
@@ -67,10 +160,38 @@ static lie_status dense_dispatch(const lie_cuda_qwen4exp_tensor_view *weight,
         };
         lie_cuda_qwen4exp_scalar_mm_sizes sizes;
         lie_status s=lie_cuda_qwen4exp_scalar_mm_validate(&args,&sizes,e);
-        return s!=LIE_OK || !enqueue?s:lie_cuda_qwen4exp_scalar_mm_enqueue(&args,e);
+        if(s!=LIE_OK||!enqueue)return s;
+        s=lie_cuda_qwen4exp_scalar_mm_enqueue(&args,e);
+        return recorded(weight,m,n,k,mode,weight->type==LIE_GGUF_F16?
+            LIE_Q4_PATH_F16:LIE_Q4_PATH_F32,LIE_Q4_FP8_NON_Q8,
+            sizes.block_m,sizes.split_k,output_f32,s);
     }
     return fail(e,LIE_UNSUPPORTED,
         "Qwen4Exp dense projection source type has no CUDA operator");
+}
+
+static lie_status dense_dispatch(const lie_cuda_qwen4exp_tensor_view *weight,
+    uint32_t m,uint32_t input_stride,lie_cuda_span x,lie_cuda_span output,
+    uint32_t output_f32,void *stream,const lie_cuda_span *guard,
+    lie_cuda_span partials,uint32_t mode,lie_error *e,uint32_t enqueue) {
+    return dense_dispatch_policy(weight,m,input_stride,x,output,output_f32,stream,
+        guard,partials,mode,e,enqueue,0u);
+}
+
+lie_status lie_cuda_qwen4exp_dense_mm_k64_decode_enqueue_with_partials(
+    const lie_cuda_qwen4exp_tensor_view *weight,uint32_t m,uint32_t input_stride,
+    lie_cuda_span x,lie_cuda_span output,uint32_t output_f32,void *stream,
+    lie_cuda_span partials,lie_error *e) {
+    return dense_dispatch_policy(weight,m,input_stride,x,output,output_f32,stream,
+        NULL,partials,LIE_CUDA_QMM_DECODE,e,1u,1u);
+}
+
+lie_status lie_cuda_qwen4exp_dense_mm_k64_decode_guarded_enqueue_with_partials(
+    const lie_cuda_qwen4exp_tensor_view *weight,uint32_t m,uint32_t input_stride,
+    lie_cuda_span x,lie_cuda_span output,uint32_t output_f32,void *stream,
+    lie_cuda_span upstream_status,lie_cuda_span partials,lie_error *e) {
+    return dense_dispatch_policy(weight,m,input_stride,x,output,output_f32,stream,
+        &upstream_status,partials,LIE_CUDA_QMM_DECODE,e,1u,1u);
 }
 
 lie_status lie_cuda_qwen4exp_dense_mm_enqueue(
@@ -167,4 +288,61 @@ lie_status lie_cuda_qwen4exp_dense_mm_guarded_validate_with_partials_mode(
     lie_cuda_span guard,lie_cuda_span partials,uint32_t mode,lie_error *e) {
     return dense_dispatch(weight,m,input_stride,x,output,output_f32,stream,&guard,
         partials,mode,e,0);
+}
+
+static lie_status q8_fp8_prefill_policy(
+    const lie_cuda_qwen4exp_tensor_view *weight,uint32_t m,uint32_t input_stride,
+    uint32_t npad,uint32_t tile,lie_cuda_span x,lie_cuda_span x8,
+    lie_cuda_span row_scale,lie_cuda_span fp8_weights,lie_cuda_span group_scales,
+    lie_cuda_span output,uint32_t output_f32,void *stream,lie_error *e,
+    uint32_t enqueue) {
+    if(!weight || !weight->encoded.data || weight->type!=LIE_GGUF_Q8_0 ||
+       weight->rank!=2u || weight->dimensions[0]>UINT32_MAX ||
+       weight->dimensions[1]>UINT32_MAX)
+        return fail(e,LIE_UNSUPPORTED,
+            "W8A8 prefill requires an original rank-two Q8_0 matrix");
+    const uint32_t k=(uint32_t)weight->dimensions[0];
+    const uint32_t n=(uint32_t)weight->dimensions[1];
+    const uint64_t blocks=k/32u;
+    if(!k || !n || input_stride<k || output_f32>1u ||
+       (blocks && (uint64_t)n>UINT64_MAX/34u/blocks) ||
+       (uint64_t)n*blocks*34u>weight->encoded.bytes)
+        return fail(e,LIE_INVALID,"Invalid Q8_0 W8A8 prefill weight or input extent");
+    const lie_cuda_modelopt_quantize8_args quant={
+        .abi_version=1u,.struct_bytes=sizeof(quant),.m=m,.k=k,
+        .input_stride=input_stride,.stream=stream,.input=x,.x8=x8,
+        .row_scale=row_scale};
+    const lie_cuda_modelopt_prefill8w_args mm={
+        .abi_version=1u,.struct_bytes=sizeof(mm),.m=m,.n=n,.k=k,
+        .npad=npad,.group=64u,.tile=tile,.l64=0u,.f32=output_f32,
+        .stream=stream,.x8=x8,.row_scale=row_scale,.weight=fp8_weights,
+        .group_scale=group_scales,.output=output};
+    lie_cuda_modelopt_quantize8_sizes qz;
+    lie_status s=lie_cuda_modelopt_quantize8_validate(&quant,&qz,e);
+    if(s!=LIE_OK)return s;
+    lie_cuda_modelopt_prefill8w_sizes mz;
+    s=lie_cuda_modelopt_prefill8w_validate(&mm,&mz,e);
+    if(s!=LIE_OK)return s;
+    if(!enqueue)return LIE_OK;
+    s=lie_cuda_modelopt_quantize8_enqueue(&quant,e);
+    if(s!=LIE_OK)return s;
+    return lie_cuda_modelopt_prefill8w_enqueue(&mm,e);
+}
+
+lie_status lie_cuda_qwen4exp_dense_q8_fp8_prefill_validate(
+    const lie_cuda_qwen4exp_tensor_view *weight,uint32_t m,uint32_t input_stride,
+    uint32_t npad,uint32_t tile,lie_cuda_span x,lie_cuda_span x8,
+    lie_cuda_span row_scale,lie_cuda_span fp8_weights,lie_cuda_span group_scales,
+    lie_cuda_span output,uint32_t output_f32,void *stream,lie_error *e) {
+    return q8_fp8_prefill_policy(weight,m,input_stride,npad,tile,x,x8,row_scale,
+        fp8_weights,group_scales,output,output_f32,stream,e,0u);
+}
+
+lie_status lie_cuda_qwen4exp_dense_q8_fp8_prefill_enqueue(
+    const lie_cuda_qwen4exp_tensor_view *weight,uint32_t m,uint32_t input_stride,
+    uint32_t npad,uint32_t tile,lie_cuda_span x,lie_cuda_span x8,
+    lie_cuda_span row_scale,lie_cuda_span fp8_weights,lie_cuda_span group_scales,
+    lie_cuda_span output,uint32_t output_f32,void *stream,lie_error *e) {
+    return q8_fp8_prefill_policy(weight,m,input_stride,npad,tile,x,x8,row_scale,
+        fp8_weights,group_scales,output,output_f32,stream,e,1u);
 }

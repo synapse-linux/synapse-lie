@@ -2193,6 +2193,74 @@ implementation without changing original resident matrix encoding. BF16 KV
 storage is a separate state contract. The unbound MTP block's Q4_K/MXFP4
 sources are outside the current AR profile.
 
+The Qwen4Exp weights ABI5 tensor view additionally carries its original model
+owner/tensor identity and the admitted optional FP8 prefill budget. Only an
+unchanged original Q8_0 view can request the owner's lazy E4M3 sidecar; derived
+and joined views do not qualify. With a nonzero budget, unguarded PREFILL
+dispatch may use TensorFold W8A8 when the planned shared scratch holds the
+quantized activation rows and F32 row scales. Decode, guarded calls, and the
+zero-budget profile keep native Q8_0 execution. The direct benchmark's
+`--fp8-prefill-budget-mib` charges the full sidecar ceiling to memory admission.
+This opt-in path has host contract coverage; CUDA numerical, model-quality and
+performance acceptance remain pending.
+
+### Qwen4Exp packed expert operands (SP02)
+
+Weights ABI7 extends the snapshot with packed sidecar bytes; clients rebuild
+against the corresponding header before creating a weight owner.
+
+`lie_expert_pack_plan` and `lie_expert_pack` define a lossless 32-row tile
+layout for original IQ2_XXS gate/up pairs and Q2_K down matrices. The plan
+reports one source matrix's bytes, packed pair/down bytes and bounded host
+staging. The IQ2 pair keeps each half scale and all code bytes plus the
+complete sign/scale auxiliary word per group32. The Q2 tile keeps both F16
+block scalars, each scale/minimum nibble and every 2-bit code per group16.
+`logical_k` does not truncate physical-K payload. `lie_expert_unpack` is an
+exact byte recovery check, not model forward.
+
+The CUDA weight owner exposes `packed_experts_view(layer)` and
+`packed_experts_release(layer)`. A view owns one layer's gate/up and down
+sidecars in one allocation; the caller completes dependent work on the ordered
+queue before release. The owner checks remaining `resident_budget_bytes` after
+reserving `fp8_prefill_budget_bytes` and stages one expert at a time from the
+pinned GGUF. Original `weights_view` spans remain unchanged. A failed
+retirement retains the sidecar for a checked retry. `weights_snapshot` appends
+`packed_expert_bytes`, included in loaded/resident totals. Existing inference
+kernels do not select this layout; SP03/04/06 bind and qualify consumers. The
+direct bench also reports this resident subset as
+`execution_profile.packed_expert_bytes` (zero until a caller stages a view).
+
+### Qwen4Exp resolved execution diagnostics (SP01)
+
+Weights ABI6 appends a borrowed creator-owned dispatch profile to tensor views;
+runtime ABI8 appends graph statistics to the runtime snapshot. Rebuild clients
+and all enclosing descriptors. The fixed 256-entry shape histogram records
+successful host dense dispatches by phase, source type, M/N/K, selected kernel
+family, FP8 decision, row tile, split count and output type. Zero BF16 row tile
+means unspecified by this dispatcher. Joined typed views retain diagnostics;
+only original source identity permits an FP8 derivative. Overflow and all
+counters saturate; overflow makes the shape inventory incomplete.
+
+`direct_enqueues` count submitted calls; `capture_enqueues` count graph
+construction and are **not** extra device executions. Prefix/suffix capture
+attempts, successful captures, replays, disable events and PLE-pointer/window
+invalidations are separate runtime counters. MoE counts record actual grouped
+and shared-fused selections. FP8 stages/hits/denials/failures reset per trial;
+resident bytes describe the retained cross-trial sidecar cache. Snapshot/reset
+are creator-thread-only; reset is permitted between retired trials, not during
+capture. There are no diagnostic CUDA events, allocations, waits or logs in
+numerical dispatch. CUDA traces remain authoritative for device kernel counts,
+fused operators bypassing dense dispatch, and timing.
+
+The direct bench appends `execution_profile` with schema
+`synapse-lie.qwen4exp-dispatch.v1` after the measured interval. `prefill_tps`
+uses all prompt tokens divided by PP-only time. `prefill_to_first_sample_s`
+and `_tps` include first sampling for every session before decode begins;
+for C1 that duration equals TTFT, while C>1 retains first-session TTFT
+separately. `decode_tps` still excludes each session's first output token.
+Configuration and existing timing fields are preserved. Profiling runs must
+not be compared as throughput benchmarks against uninstrumented campaigns.
+
 The preceding Q8 numerical adaptation retained ABI4/struct layout, shape/resource
 planning, guard semantics and stream/buffer lifetime. Decode kernels use exact
 signed-integer MMA operands followed by original F16 scales in K32 group order

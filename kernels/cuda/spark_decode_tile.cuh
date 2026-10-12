@@ -16,9 +16,9 @@ __device__ __forceinline__ int activation_at(int row,int col,int stride=64) {
 }
 // Source prefill uses row bands sized for a 12 MiB activation working set.
 // Keep 64-bit indexing so valid public shapes cannot overflow the flattened grid.
-template<int BM,int BN>
+template<int BM,int BN,bool SOURCE_GROUPED=false>
 __device__ __forceinline__ uint2 dense_origin(unsigned m,unsigned n,unsigned k) {
-    if constexpr(BM==16)return make_uint2(blockIdx.y*BM,blockIdx.x*BN);
+    if constexpr(BM==16&&!SOURCE_GROUPED)return make_uint2(blockIdx.y*BM,blockIdx.x*BN);
     const unsigned rows=(m+BM-1u)/BM,cols=(n+BN-1u)/BN;
     const unsigned long long budget=(12ull<<20)/((unsigned long long)BM*k*2u);
     const unsigned group=budget<1u?1u:(budget<rows?(unsigned)budget:rows);

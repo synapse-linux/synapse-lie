@@ -77,6 +77,7 @@ struct lie_cuda_qwen4exp_runtime {
     lie_cuda_qwen4exp_attention_layer_args capture_attention[LIE_QWEN4EXP_Q2_LAYERS];
     lie_cuda_qwen4exp_ple_args capture_ple;
     lie_cuda_graph_context *graph_context;
+    lie_qwen4exp_graph_profile graphs;
     qwen4exp_decode_graph *decode_graphs,*active_graph;
     lie_cuda_qwen4exp_expert_launch expert_decode_launch;
     lie_cuda_row_reduce_device argmax_device;
@@ -294,6 +295,7 @@ static lie_status graph_for_window(lie_cuda_qwen4exp_runtime *r,
          * same (at a final non-step-aligned capacity). Retire its graph pair
          * before reusing this bounded key slot. */
         s=graph_pair_clear(r,g,e);if(s!=LIE_OK)return s;
+        lie_qwen4exp_profile_increment(&r->graphs.window_invalidations);
     }
     g->parity=parity;g->cache_capacity=cache_capacity;g->context_bucket=bucket;
     *out=g;return LIE_OK;
@@ -340,6 +342,7 @@ static void capture_bind(lie_cuda_qwen4exp_runtime *r,void *stream,
 static lie_status graph_capture_disable(lie_cuda_qwen4exp_runtime *r,
     lie_error *e) {
     r->graph_disabled=1;
+    lie_qwen4exp_profile_increment(&r->graphs.disabled);
     lie_error ignored={0};
     lie_status s=lie_cuda_graph_context_abort(r->graph_context,&ignored);
     if(s==LIE_OK)s=graph_cache_clear(r,&ignored);
@@ -354,14 +357,19 @@ static lie_status graph_capture(lie_cuda_qwen4exp_runtime *r,
     qwen4exp_decode_graph *g,uint32_t suffix,lie_error *e) {
     lie_cuda_graph_capture *capture=suffix?&g->suffix:&g->prefix;
     void *capture_stream=NULL;
+    lie_qwen4exp_profile_increment(&r->graphs.capture_attempts[suffix]);
     lie_status s=lie_cuda_graph_capture_begin_ordered(r->graph_context,capture,
         &capture_stream,e);
     if(s!=LIE_OK)return graph_capture_disable(r,e);
     capture_bind(r,capture_stream,g->context_bucket);
-    s=suffix?lie_cuda_qwen4exp_compute_enqueue_from_ple(&r->capture_compute,e):
+    s=lie_cuda_qwen4exp_weights_profile_capture(r->weights,1u,e);
+    if(s==LIE_OK)s=suffix?lie_cuda_qwen4exp_compute_enqueue_from_ple(&r->capture_compute,e):
         lie_cuda_qwen4exp_compute_enqueue_before_ple(&r->capture_compute,e);
+    lie_status reset=lie_cuda_qwen4exp_weights_profile_capture(r->weights,0u,NULL);
+    if(s==LIE_OK)s=reset;
     if(s==LIE_OK)s=lie_cuda_graph_capture_end(r->graph_context,capture,e);
     if(s==LIE_OK)s=lie_cuda_graph_capture_finish(r->graph_context,capture,e);
+    if(s==LIE_OK)lie_qwen4exp_profile_increment(&r->graphs.captures[suffix]);
     /* The direct enqueue that precedes this function is the actual first
      * execution. Capture records the same body without executing it again. */
     return s==LIE_OK?LIE_OK:graph_capture_disable(r,e);
@@ -372,7 +380,9 @@ static lie_status graph_launch(lie_cuda_qwen4exp_runtime *r,
     lie_cuda_graph_capture *capture=suffix?&g->suffix:&g->prefix;
     if(!capture->finished)
         return fail(e,LIE_INVALID,"Qwen4Exp decode graph replay has no completed capture");
-    return lie_cuda_graph_capture_launch(r->graph_context,capture,r->stream,e);
+    lie_status s=lie_cuda_graph_capture_launch(r->graph_context,capture,r->stream,e);
+    if(s==LIE_OK)lie_qwen4exp_profile_increment(&r->graphs.replays[suffix]);
+    return s;
 }
 static lie_status io_status(lie_io_status status,lie_error *e) {
     switch(status) {
@@ -1402,8 +1412,10 @@ lie_status lie_cuda_qwen4exp_runtime_advance(lie_cuda_qwen4exp_runtime *r,
                     /* Suffix captures include the H2D source. A rotated slot
                      * requires a new suffix, never replay a stale host loan. */
                     if(r->active_graph&&r->active_graph->suffix.finished&&
-                       r->active_graph->ple_host!=gathered.data)
+                       r->active_graph->ple_host!=gathered.data) {
                         s=lie_cuda_graph_capture_close(r->graph_context,&r->active_graph->suffix,e);
+                        if(s==LIE_OK)lie_qwen4exp_profile_increment(&r->graphs.ple_pointer_invalidations);
+                    }
                 }
             } else s=lie_cuda_qwen4exp_compute_bind_ple_stage(&r->compute,r->state,
                     r->state_ticket,&r->ple_ticket,&r->io_result,e);
@@ -1800,7 +1812,7 @@ lie_status lie_cuda_qwen4exp_runtime_snapshot(
         .output_f32=r->options.output_f32,.mode=r->mode,.active_slot=r->active_slot,
         .state_slots=r->state_slots,.generation=r->generation,
         .workspace_bytes=r->workspace_bytes,.ple_scratch_bytes=r->ple_scratch_bytes,
-        .last_error=r->last_error};
+        .last_error=r->last_error,.graphs=r->graphs};
     return LIE_OK;
 }
 

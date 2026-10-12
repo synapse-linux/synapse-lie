@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/cuda_q8_0_mm.h"
+#include "lie/cuda_nvfp4_qmmf.h"
 #include <assert.h>
 #include <stdint.h>
 
@@ -33,8 +34,71 @@ static void source_policy(void) {
     }
 }
 
+static void dgx_k64_policy(void) {
+    lie_error error={0};uint64_t bytes=0;uint32_t split=0;
+    assert(lie_cuda_q8_0_mm_k64_decode_partial_bytes(1u,64u,4096u,
+        &bytes,&split,&error)==LIE_OK);
+    assert(split==8u&&bytes==4096u);
+    assert(lie_cuda_q8_0_mm_k64_decode_partial_bytes(1u,512u,2560u,
+        &bytes,&split,&error)==LIE_OK);
+    assert(split==4u&&bytes==16384u);
+    assert(lie_cuda_q8_0_mm_k64_decode_partial_bytes(1u,6144u,6144u,
+        &bytes,&split,&error)==LIE_OK);
+    assert(split==2u&&bytes==49152u);
+    assert(lie_cuda_q8_0_mm_k64_decode_partial_bytes(1u,512u,96u,
+        &bytes,&split,&error)==LIE_OK);
+    assert(split==1u&&bytes==0u);
+    /* Preserve the K64 split count while sizing for the generic K32 ABI
+     * validator, whose source policy can require a larger partial loan. */
+    assert(lie_cuda_q8_0_mm_k64_decode_partial_bytes(1u,2560u,6144u,
+        &bytes,&split,&error)==LIE_OK);
+    assert(split==8u&&bytes==2560u*8u*4u);
+    assert(lie_cuda_q8_0_mm_k64_decode_partial_bytes(1u,64u,4096u,
+        &bytes,&split,&error)==LIE_OK);
+    lie_cuda_q8_0_mm_args loan={
+        .abi_version=LIE_CUDA_Q8_0_MM_ABI,.struct_bytes=sizeof(loan),
+        .m=1u,.n=64u,.k=4096u,.input_stride=4096u,
+        .x={(void *)(uintptr_t)0x100000u,8192u},
+        .weights={(void *)(uintptr_t)0x200000u,278528u},
+        .output={(void *)(uintptr_t)0x400000u,128u},
+        .partials={(void *)(uintptr_t)0x500000u,bytes},
+        .stream=(void *)(uintptr_t)1u,.mode=LIE_CUDA_QMM_DECODE};
+    lie_cuda_q8_0_mm_sizes sizes;
+    assert(lie_cuda_q8_0_mm_validate(&loan,&sizes,&error)==LIE_OK);
+    assert(lie_cuda_q8_0_mm_k64_decode_partial_bytes(0u,64u,4096u,
+        &bytes,&split,&error)==LIE_INVALID);
+}
+
+static void dgx_k64_source_parity(void) {
+    const uint32_t rows[]={1u,16u,17u,32u,33u,64u,129u};
+    const uint32_t columns[]={64u,320u,512u,2560u,6144u};
+    const uint32_t widths[]={128u,2560u,4096u,6144u,10240u};
+    lie_error error={0};
+    for(unsigned r=0;r<sizeof(rows)/sizeof(rows[0]);++r)
+        for(unsigned n=0;n<sizeof(columns)/sizeof(columns[0]);++n)
+            for(unsigned k=0;k<sizeof(widths)/sizeof(widths[0]);++k) {
+                const uint32_t npad=(columns[n]+63u)&~63u;
+                const lie_cuda_nvfp4_qmmf_args source={
+                    .abi_version=1u,.struct_bytes=sizeof(source),
+                    .mode=LIE_CUDA_QMMF_FP8,.m=rows[r],.n=columns[n],
+                    .k=widths[k],.npad=npad,.x_stride=widths[k],
+                    .compute_major=9u};
+                lie_cuda_nvfp4_qmmf_sizes source_sizes;
+                assert(lie_cuda_nvfp4_qmmf_plan(&source,&source_sizes,
+                    &error)==LIE_OK);
+                uint64_t bytes=0u;uint32_t adapted_split=0u;
+                assert(lie_cuda_q8_0_mm_k64_decode_partial_bytes(rows[r],
+                    columns[n],widths[k],&bytes,&adapted_split,&error)==LIE_OK);
+                assert(adapted_split==source_sizes.split_k);
+                assert(source_sizes.bucket==(rows[r]<=16u?16u:
+                    rows[r]<=32u?32u:64u));
+            }
+}
+
 int main(void) {
     source_policy();
+    dgx_k64_policy();
+    dgx_k64_source_parity();
     lie_cuda_q8_0_mm_args args = {
         .abi_version = LIE_CUDA_Q8_0_MM_ABI,
         .struct_bytes = sizeof(args),

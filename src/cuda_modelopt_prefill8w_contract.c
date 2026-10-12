@@ -66,6 +66,31 @@ lie_status lie_cuda_modelopt_fp8_groups_validate(const lie_cuda_modelopt_fp8_gro
         return fail(e,LIE_INVALID,"Invalid ModelOpt FP8 scale-group GPU spans");
     *out=z;return LIE_OK;
 }
+lie_status lie_cuda_q8_0_stage_fp8_plan(const lie_cuda_q8_0_stage_fp8_args *a,
+    lie_cuda_q8_0_stage_fp8_sizes *out,lie_error *e) {
+    if(!a || !out || a->abi_version!=1 || a->struct_bytes!=sizeof(*a) ||
+       !a->n || a->n>INT_MAX || !a->npad || a->npad<a->n ||
+       a->npad>INT_MAX || a->npad%128 || !a->k || a->k>INT_MAX || a->k%64)
+        return fail(e,LIE_INVALID,"Invalid Q8_0 to FP8 staging geometry");
+    const uint64_t input=(uint64_t)a->n*(a->k/32u)*34u;
+    const uint64_t output=(uint64_t)a->npad*a->k;
+    const uint64_t scales=(uint64_t)a->npad*(a->k/64u)*2u;
+    if(input>SIZE_MAX || output>SIZE_MAX || scales>SIZE_MAX)
+        return fail(e,LIE_RESOURCE_LIMIT,"Q8_0 to FP8 staging exceeds address space");
+    *out=(lie_cuda_q8_0_stage_fp8_sizes){input,output,scales};return LIE_OK;
+}
+lie_status lie_cuda_q8_0_stage_fp8_validate(const lie_cuda_q8_0_stage_fp8_args *a,
+    lie_cuda_q8_0_stage_fp8_sizes *out,lie_error *e) {
+    lie_cuda_q8_0_stage_fp8_sizes z;
+    lie_status s=lie_cuda_q8_0_stage_fp8_plan(a,&z,e);if(s!=LIE_OK)return s;
+    if(!out || !a->stream || !span(a->q8_0,z.q8_0_bytes,2) ||
+       !span(a->fp8,z.fp8_bytes,16) || !span(a->group_scale,z.group_scale_bytes,16) ||
+       overlap(a->q8_0,z.q8_0_bytes,a->fp8,z.fp8_bytes) ||
+       overlap(a->q8_0,z.q8_0_bytes,a->group_scale,z.group_scale_bytes) ||
+       overlap(a->fp8,z.fp8_bytes,a->group_scale,z.group_scale_bytes))
+        return fail(e,LIE_INVALID,"Invalid Q8_0 to FP8 staging GPU spans");
+    *out=z;return LIE_OK;
+}
 lie_status lie_cuda_modelopt_prefill8w_plan(const lie_cuda_modelopt_prefill8w_args *a,
     lie_cuda_modelopt_prefill8w_sizes *out,lie_error *e) {
     if(!a || !out || a->abi_version!=1 || a->struct_bytes!=sizeof(*a) ||

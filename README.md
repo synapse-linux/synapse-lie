@@ -183,6 +183,30 @@ the source now adapts Spark's 16x64 Tensor Core tiles to original IQ2_XXS
 gate/up and Q2_K down weights, with fused gate/up and grouped prefill routing.
 Q8_0 and wide native F16/F32 projections have Spark-derived Tensor Core
 prefetch/split-K paths; BF16 projections share their planned split-K scratch.
+The optional adapted Q8 K64 dense-decode profile can be selected with
+`make spark SPARK_Q8_K64_DECODE=ON`; it remains off by default pending CUDA
+and model qualification.
+An experimental TensorFold W8A8 E4M3 dense-prefill route is available only
+when explicitly admitted with `synapse-lie-bench --fp8-prefill-budget-mib N`;
+the budget covers retained converted weights and is charged to device-memory
+admission. On `.158`, matched 8K/64K trials improved median prefill by about
+5.4%, while decode was 0.6–1.1% lower. Output IDs diverged from native Q8 at
+the first generated token, so the candidate remains opt-in pending quality
+acceptance; decode stays on native Q8_0.
+The [Spark performance roadmap](docs/DGX-SPARK.md#performance-gap-analysis-and-roadmap--2026-10-12)
+records the selected-path comparison, dominant expert/layout costs and fixed
+implementation steps. FP8's changed generated state can also change measured
+TG; its prefill-only dispatch does not establish a decode-kernel regression.
+SP02 now provides lossless IQ2_XXS/Q2_K expert packing in 32-row GPU operand
+tiles with bounded per-layer CUDA sidecars; original tensor views remain
+available. The packed layout is qualified on synthetic fields and original
+model slices, while kernel selection and PP/TG measurements belong to the
+following roadmap steps.
+SP01 now adds resolved per-trial dispatch/FP8/graph diagnostics and both
+PP-only and PP-through-first-sample rates to the direct bench. The
+[current 8K CUDA profile](docs/DGX-SPARK.md#sp01-completed--resolved-execution-profile-2026-10-13)
+confirms native K32 decode, prefill-only FP8 and stable graph reuse; its
+section timings are profiling evidence, separate from throughput benchmarks.
 Q8_0/F16 HC up projection and ordered stream mixing now share a Tensor Core
 kernel, with an optional intermediate for numerical inspection. A complete
 model CUDA trace confirms3,104 native F16 fusion calls and zero separate HC

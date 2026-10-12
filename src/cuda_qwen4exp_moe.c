@@ -2,6 +2,16 @@
 #include "lie/cuda_qwen4exp_moe.h"
 #include "cuda_qwen4exp_moe_internal.h"
 
+static lie_status record_moe(const lie_cuda_qwen4exp_moe_args *a,lie_status s) {
+    lie_qwen4exp_dispatch_profile *p=a->gate_experts.profile;
+    if(s==LIE_OK&&p) {
+        const unsigned grouped=a->mode==LIE_CUDA_QMM_PREFILL||a->decode_launch.abi_version;
+        lie_qwen4exp_profile_count *n=&p->moe[a->mode][grouped][!!a->shared_expert_fused];
+        lie_qwen4exp_profile_increment(p->capturing?&n->captured:&n->direct);
+    }
+    return s;
+}
+
 lie_status lie_cuda_qwen4exp_moe_enqueue(
     const lie_cuda_qwen4exp_moe_args *a, lie_error *e) {
     lie_cuda_qwen4exp_moe_sizes sizes;
@@ -90,11 +100,12 @@ lie_status lie_cuda_qwen4exp_moe_enqueue(
     };
     st = lie_cuda_qwen4exp_expert_enqueue_view_sticky(&a->down_experts, &down, e);
     if (st != LIE_OK) return st;
-    if(a->shared_expert_fused)return LIE_OK;
+    if(a->shared_expert_fused)return record_moe(a,LIE_OK);
     st = lie_cuda_qwen4exp_dense_mm_enqueue_with_partials_mode(&a->shared_down,
         a->rows,640u,a->shared_activations,a->shared_down_output,!grouped_prefill,a->stream,
         a->q8_partials,a->mode,e);
     if (st != LIE_OK) return st;
-    return lie_cuda_qwen4exp_moe_pack_shared_enqueue(a->shared_down_output,
+    st=lie_cuda_qwen4exp_moe_pack_shared_enqueue(a->shared_down_output,
         a->expert_outputs, a->rows, !grouped_prefill, a->stream, e);
+    return record_moe(a,st);
 }

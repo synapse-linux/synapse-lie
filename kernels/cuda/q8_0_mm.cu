@@ -15,7 +15,11 @@
 namespace {
 namespace wmma=nvcuda::wmma;
 constexpr int TC_BM=128,TC_BN=64,TC_BK=64,TC_WARPS=4,TC_THREADS=128;
-constexpr int TC_STAGES=3;
+constexpr int TC_Q8_GROUP_BYTES=36,TC_Q8_K64_ROW_BYTES=2*TC_Q8_GROUP_BYTES;
+/* Match the DGX QMMF lane pipeline depth after adapting each K64 tile to two
+ * original Q8_0 K32 blocks. Q8 block headers stay in their bounded padded
+ * staging rows; no persistent conversion is introduced. */
+constexpr int TC_STAGES=4;
 
 /* Adapt the source algorithm, not its four-bit storage: Q8_0 has exact signed
  * integer operands and one native F16 scale per K32 group, with zero bias.
@@ -84,18 +88,41 @@ __device__ __forceinline__ void async_copy_4(void *destination,const void *sourc
         "r"(shared),"l"(source),"r"(valid_bytes) : "memory");
 }
 
+/* Q8_0's 34-byte blocks alternate between 4-byte alignments. Stage each
+ * K32 group in a padded 36-byte row so every cp.async source/destination is
+ * aligned and the final halfword never reads into the next block. */
+__device__ __forceinline__ void stage_q8_group(uint8_t *destination,
+    const uint8_t *source,bool valid) {
+    if(!valid) {
+        for(unsigned i=0;i<TC_Q8_GROUP_BYTES/4u;++i)
+            reinterpret_cast<uint32_t *>(destination)[i]=0u;
+        return;
+    }
+    const bool half_aligned=((uintptr_t)source&2u)!=0u;
+    const uint8_t *payload=source+(half_aligned?2u:0u);
+    uint8_t *staged_payload=destination+(half_aligned?4u:0u);
+    if(half_aligned)
+        *reinterpret_cast<uint16_t *>(destination+2u)=
+            *reinterpret_cast<const uint16_t *>(source);
+    for(unsigned chunk=0;chunk<8u;++chunk)
+        async_copy_4(staged_payload+chunk*4u,payload+chunk*4u,4);
+    if(!half_aligned)
+        *reinterpret_cast<uint16_t *>(destination+32u)=
+            *reinterpret_cast<const uint16_t *>(source+32u);
+}
+
 __device__ __forceinline__ void wait_prefetch_groups(int queued) {
     if(queued>=3)asm volatile("cp.async.wait_group 2;" ::: "memory");
     else if(queued==2)asm volatile("cp.async.wait_group 1;" ::: "memory");
     else asm volatile("cp.async.wait_group 0;" ::: "memory");
 }
 
-template<int BM,bool REGISTER=true>
+template<int BM,bool REGISTER=true,bool SOURCE_GROUPED=false>
 __device__ __forceinline__ void queue_q8_tile(
     const __nv_bfloat16 *x,const uint8_t *weights,__nv_bfloat16 *x_destination,
     uint8_t *weight_destination,uint32_t m,uint32_t n,uint32_t k,
     uint32_t stride,uint32_t k0,uint32_t stage,int tid) {
-    const uint2 origin=lie_spark_decode::dense_origin<BM,TC_BN>(m,n,k);
+    const uint2 origin=lie_spark_decode::dense_origin<BM,TC_BN,SOURCE_GROUPED>(m,n,k);
     for(int at=tid;at<BM*TC_BK/8;at+=TC_THREADS) {
         const uint32_t row=origin.x+(uint32_t)at/(TC_BK/8);
         const uint32_t col=k0+((uint32_t)at%(TC_BK/8))*8u;
@@ -107,14 +134,15 @@ __device__ __forceinline__ void queue_q8_tile(
     const uint64_t row_bytes=(uint64_t)(k/32u)*34u;
     const uint64_t tile_offset=(uint64_t)(k0/32u)*34u;
     uint8_t *weight_stage=weight_destination+
-        (size_t)stage*TC_BN*68u;
-    for(int at=tid;at<TC_BN*17;at+=TC_THREADS) {
-        const uint32_t row=origin.y+(uint32_t)at/17u;
-        const uint32_t byte=((uint32_t)at%17u)*4u;
+        (size_t)stage*TC_BN*TC_Q8_K64_ROW_BYTES;
+    for(int at=tid;at<TC_BN*2;at+=TC_THREADS) {
+        const uint32_t row=origin.y+(uint32_t)at/2u;
+        const uint32_t group=(uint32_t)at%2u;
         const bool valid=row<n;
         const uint8_t *source=valid?
-            weights+(uint64_t)row*row_bytes+tile_offset+byte:weights;
-        async_copy_4(weight_stage+(size_t)(at/17)*68u+byte,source,valid?4:0);
+            weights+(uint64_t)row*row_bytes+tile_offset+group*34u:weights;
+        stage_q8_group(weight_stage+(size_t)(at/2)*TC_Q8_K64_ROW_BYTES+
+            group*TC_Q8_GROUP_BYTES,source,valid);
     }
     asm volatile("cp.async.commit_group;" ::: "memory");
 }
@@ -178,7 +206,8 @@ __global__ void q8_0_mm(const __nv_bfloat16 *__restrict__ x,
 /* Original Q8 bytes are prefetched in raw K64 tiles. Explicit DECODE uses
  * integer group dots/scales; PREFILL uses one rounded BF16 operand independent
  * of BM. Only decode splits K; both retain register reuse, swizzle and L2. */
-template<int BM,bool OUTPUT_F32,bool GUARDED,bool PIPELINED,bool REGISTER=true,bool CLUSTER=false,bool DECODE=true>
+template<int BM,bool OUTPUT_F32,bool GUARDED,bool PIPELINED,bool REGISTER=true,
+         bool CLUSTER=false,bool DECODE=true,bool SOURCE_GROUPED=false>
 __global__ void q8_0_mm_tensorcore(const __nv_bfloat16 *__restrict__ x,
                                    const uint8_t *__restrict__ weights,
                                    void *__restrict__ output,
@@ -187,7 +216,7 @@ __global__ void q8_0_mm_tensorcore(const __nv_bfloat16 *__restrict__ x,
                                    const unsigned *__restrict__ upstream) {
     if constexpr(GUARDED)if(*upstream)return;
     const int tid=threadIdx.x,warp=tid>>5,lane=tid&31;
-    const uint2 origin=lie_spark_decode::dense_origin<BM,TC_BN>(m,n,k);
+    const uint2 origin=lie_spark_decode::dense_origin<BM,TC_BN,SOURCE_GROUPED>(m,n,k);
     const uint32_t m0=origin.x,n0=origin.y;
     const uint64_t row_bytes=(uint64_t)(k/32u)*34u;
     extern __shared__ __align__(32) unsigned char shared_bytes[];
@@ -212,7 +241,7 @@ __global__ void q8_0_mm_tensorcore(const __nv_bfloat16 *__restrict__ x,
     if constexpr(PIPELINED) {
         while(next_tile<(int)tiles_per_slice&&queued<TC_STAGES-1) {
             const uint32_t stage=(uint32_t)next_tile%TC_STAGES;
-            queue_q8_tile<BM,REGISTER>(x,weights,
+            queue_q8_tile<BM,REGISTER,SOURCE_GROUPED>(x,weights,
                 sx+(size_t)stage*BM*TC_BK,compressed,m,n,k,x_stride,
                 (first_tile+(uint32_t)next_tile)*TC_BK,stage,tid);
             ++next_tile;
@@ -239,10 +268,14 @@ __global__ void q8_0_mm_tensorcore(const __nv_bfloat16 *__restrict__ x,
             float value=0.f;
             if(row<n&&col<k) {
                 const uint8_t *block;
-                if constexpr(PIPELINED)
-                    block=compressed+(size_t)stage*TC_BN*68u+
-                        (size_t)(at/TC_BK)*68u+((uint32_t)at%TC_BK/32u)*34u;
-                else
+                if constexpr(PIPELINED) {
+                    const uint8_t *source=weights+(uint64_t)row*row_bytes+
+                        (uint64_t)(col/32u)*34u;
+                    block=compressed+(size_t)stage*TC_BN*TC_Q8_K64_ROW_BYTES+
+                        (size_t)(at/TC_BK)*TC_Q8_K64_ROW_BYTES+
+                        ((uint32_t)at%TC_BK/32u)*TC_Q8_GROUP_BYTES+
+                        ((uintptr_t)source&2u);
+                } else
                     block=weights+(uint64_t)row*row_bytes+(uint64_t)(col/32u)*34u;
                 const float scale=__half2float(*reinterpret_cast<const __half*>(block));
                 const int8_t q=reinterpret_cast<const int8_t*>(block+2u)[col%32u];
@@ -259,7 +292,7 @@ __global__ void q8_0_mm_tensorcore(const __nv_bfloat16 *__restrict__ x,
         if constexpr(PIPELINED) {
             if(next_tile<(int)tiles_per_slice) {
                 const uint32_t next_stage=(uint32_t)next_tile%TC_STAGES;
-                queue_q8_tile<BM,REGISTER>(x,weights,
+                queue_q8_tile<BM,REGISTER,SOURCE_GROUPED>(x,weights,
                     sx+(size_t)next_stage*BM*TC_BK,compressed,m,n,k,x_stride,
                     (first_tile+(uint32_t)next_tile)*TC_BK,next_stage,tid);
                 ++next_tile;
@@ -271,10 +304,13 @@ __global__ void q8_0_mm_tensorcore(const __nv_bfloat16 *__restrict__ x,
                 auto block=[&](int nr,int kc)->const uint8_t* {
                     const uint32_t row=n0+(uint32_t)(warp*16+nr),col=k0+(uint32_t)kc;
                     if(row>=n||col>=k)return nullptr;
-                    if constexpr(PIPELINED)
-                        return compressed+(size_t)stage*TC_BN*68u+
-                            (size_t)(warp*16+nr)*68u+(kc/32)*34u;
-                    else return weights+(uint64_t)row*row_bytes+(uint64_t)(col/32u)*34u;
+                    if constexpr(PIPELINED) {
+                        const uint8_t *source=weights+(uint64_t)row*row_bytes+
+                            (uint64_t)(col/32u)*34u;
+                        return compressed+(size_t)stage*TC_BN*TC_Q8_K64_ROW_BYTES+
+                            (size_t)(warp*16+nr)*TC_Q8_K64_ROW_BYTES+
+                            (kc/32)*TC_Q8_GROUP_BYTES+((uintptr_t)source&2u);
+                    } else return weights+(uint64_t)row*row_bytes+(uint64_t)(col/32u)*34u;
                 };
                 consume_q8_tile<DECODE>(acc,x_tile,block);
         } else {
@@ -298,10 +334,13 @@ __global__ void q8_0_mm_tensorcore(const __nv_bfloat16 *__restrict__ x,
     }
 
     if constexpr(CLUSTER) {
-        static_assert(BM==16&&REGISTER,"Cluster decode tile");
+        static_assert(BM<=64&&REGISTER,"Cluster decode tile");
         qmm_frag::wait<0>();__syncthreads();
         float *mine=reinterpret_cast<float*>(shared_bytes);
-        acc[0].store(mine+warp*16,TC_BN);
+        for(int t=0;t<tiles_per_warp;++t) {
+            const int tile=warp+TC_WARPS*t,mi=tile/n_tiles,ni=tile%n_tiles;
+            acc[t].store(mine+mi*16*TC_BN+ni*16,TC_BN);
+        }
         lie_spark_cluster::finish_ordered<BM,TC_BN,OUTPUT_F32>(mine,output,m,n,m0,n0,split_k);
         return;
     }
@@ -359,24 +398,25 @@ __device__ __forceinline__ void queue_split_x_tile(
     }
     const uint32_t output_n0=blockIdx.x*(4u/SPLITS)*16u;
     uint8_t *raw=weight_destination+
-        ((size_t)warp*STAGES+(uint32_t)stage)*16u*68u;
+        ((size_t)warp*STAGES+(uint32_t)stage)*16u*TC_Q8_K64_ROW_BYTES;
     const uint64_t row_bytes=(uint64_t)(k/32u)*34u;
     const uint64_t tile_offset=(uint64_t)(k0/32u)*34u;
-    for(int at=lane;at<16*17;at+=32) {
-        const uint32_t row=output_n0+output_tile*16u+(uint32_t)at/17u;
-        const uint32_t byte=((uint32_t)at%17u)*4u;
+    for(int at=lane;at<16*2;at+=32) {
+        const uint32_t row=output_n0+output_tile*16u+(uint32_t)at/2u;
+        const uint32_t group=(uint32_t)at%2u;
         const bool valid=row<n;
         const uint8_t *source=valid?
-            weights+(uint64_t)row*row_bytes+tile_offset+byte:weights;
-        async_copy_4(raw+(size_t)(at/17)*68u+byte,source,valid?4:0);
+            weights+(uint64_t)row*row_bytes+tile_offset+group*34u:weights;
+        stage_q8_group(raw+(size_t)(at/2)*TC_Q8_K64_ROW_BYTES+
+            group*TC_Q8_GROUP_BYTES,source,valid);
     }
     asm volatile("cp.async.commit_group;" ::: "memory");
 }
 
 /* Decode/small-batch Q8 uses two or four independent K slices, distributed
- * across four warps over 16x16 output fragments. Aligned activations and
- * compressed Q8 rows use two-stage cp.async buffers; FP32 partials are reduced
- * in slice order inside the CTA. */
+ * across four warps over 16x16 output fragments. Its K64 tiles use the same
+ * four-stage cp.async lookahead as the main path; Q8 scales remain attached
+ * to each native K32 block. FP32 partials are reduced in slice order in-CTA. */
 template<int SPLITS,bool OUTPUT_F32,bool GUARDED,bool PIPELINED>
 __global__ void q8_0_mm_tensorcore_splitk(
     const __nv_bfloat16 *__restrict__ x,const uint8_t *__restrict__ weights,
@@ -390,7 +430,7 @@ __global__ void q8_0_mm_tensorcore_splitk(
     const uint32_t m0=blockIdx.y*SM,n0=blockIdx.x*(OUTPUT_TILES*SN);
     const uint32_t blocks_per_slice=(k/TC_BK)/SPLITS;
     const uint64_t row_bytes=(uint64_t)(k/32u)*34u;
-    constexpr int x_stages=PIPELINED?2:1;
+    constexpr int x_stages=PIPELINED?TC_STAGES:1;
     extern __shared__ __align__(32) unsigned char shared_bytes[];
     __nv_bfloat16 *sx=reinterpret_cast<__nv_bfloat16*>(shared_bytes);
     const size_t x_bytes=(size_t)TC_WARPS*x_stages*SM*TC_BK*sizeof(__nv_bfloat16);
@@ -399,17 +439,24 @@ __global__ void q8_0_mm_tensorcore_splitk(
     lie_spark_decode::tile16<true> acc;
     acc.clear();
 
+    int next_tile=0,queued=0;
     if constexpr(PIPELINED) {
-        const uint32_t first_k=(uint32_t)split*blocks_per_slice*TC_BK;
-        queue_split_x_tile<x_stages,SPLITS>(x,weights,sx,raw_weights,m,n,k,x_stride,
-            first_k,0,tid);
+        while(next_tile<(int)blocks_per_slice&&queued<TC_STAGES-1) {
+            const uint32_t first_k=((uint32_t)split*blocks_per_slice+
+                (uint32_t)next_tile)*TC_BK;
+            const uint32_t stage=(uint32_t)next_tile%TC_STAGES;
+            queue_split_x_tile<x_stages,SPLITS>(x,weights,sx,raw_weights,m,n,k,x_stride,
+                first_k,(int)stage,tid);
+            ++next_tile;
+            ++queued;
+        }
     }
     for(uint32_t tile=0;tile<blocks_per_slice;++tile) {
         const uint32_t k0=((uint32_t)split*blocks_per_slice+tile)*TC_BK;
-        const uint32_t stage=PIPELINED?(tile%(uint32_t)x_stages):0u;
+        const uint32_t stage=PIPELINED?(tile%(uint32_t)TC_STAGES):0u;
         __nv_bfloat16 *x_tile=sx+((size_t)warp*x_stages+stage)*SM*TC_BK;
         if constexpr(PIPELINED) {
-            asm volatile("cp.async.wait_group 0;" ::: "memory");
+            wait_prefetch_groups(queued);
             __syncthreads();
         }
         if constexpr(!PIPELINED)for(int at=lane;at<SM*TC_BK;at+=32) {
@@ -418,12 +465,14 @@ __global__ void q8_0_mm_tensorcore_splitk(
             x_tile[lie_spark_decode::activation_at<true>(at/TC_BK,at%TC_BK)]=
                 row<m?x[(uint64_t)row*x_stride+k0+col]:__float2bfloat16_rn(0.f);
         }
-        if constexpr(PIPELINED) {
-            if(tile+1u<blocks_per_slice) {
-                const uint32_t next_k=k0+TC_BK;
-                queue_split_x_tile<x_stages,SPLITS>(x,weights,sx,raw_weights,m,n,k,
-                    x_stride,next_k,(int)((tile+1u)%(uint32_t)x_stages),tid);
-            }
+        if constexpr(PIPELINED)if(next_tile<(int)blocks_per_slice) {
+            const uint32_t next_k=((uint32_t)split*blocks_per_slice+
+                (uint32_t)next_tile)*TC_BK;
+            const uint32_t next_stage=(uint32_t)next_tile%TC_STAGES;
+            queue_split_x_tile<x_stages,SPLITS>(x,weights,sx,raw_weights,m,n,k,
+                x_stride,next_k,(int)next_stage,tid);
+            ++next_tile;
+            ++queued;
         }
         __syncthreads();
         {
@@ -431,15 +480,19 @@ __global__ void q8_0_mm_tensorcore_splitk(
                 const uint32_t row=n0+(uint32_t)output_tile*SN+(uint32_t)nr;
                 if(row>=n)return nullptr;
                 const uint32_t col=k0+(uint32_t)kc;
-                if constexpr(PIPELINED)
-                    return raw_weights+((size_t)warp*x_stages+stage)*SN*68u+
-                        (size_t)nr*68u+(kc/32)*34u;
-                else return weights+(uint64_t)row*row_bytes+(uint64_t)(col/32u)*34u;
+                if constexpr(PIPELINED) {
+                    const uint8_t *source=weights+(uint64_t)row*row_bytes+
+                        (uint64_t)(col/32u)*34u;
+                    return raw_weights+((size_t)warp*x_stages+stage)*SN*
+                        TC_Q8_K64_ROW_BYTES+(size_t)nr*TC_Q8_K64_ROW_BYTES+
+                        (kc/32)*TC_Q8_GROUP_BYTES+((uintptr_t)source&2u);
+                } else return weights+(uint64_t)row*row_bytes+(uint64_t)(col/32u)*34u;
             };
             lie_spark_decode::tile16<true> group_acc[1];group_acc[0]=acc;
             consume_q8_tile<true>(group_acc,x_tile,block);acc=group_acc[0];
         }
         __syncthreads();
+        if constexpr(PIPELINED)--queued;
     }
 
     acc.store(partial+warp*SM*SN,SN);
@@ -469,9 +522,10 @@ static lie_status cuda_result(cudaError_t result,lie_error *e) {
 template<int SPLITS,bool OUTPUT_F32,bool GUARDED,bool PIPELINED>
 static lie_status launch_split_tensorcore(const lie_cuda_q8_0_mm_args *a,
     lie_cuda_span guard,const dim3 &grid,lie_error *e) {
-    const size_t shared=(size_t)TC_WARPS*(PIPELINED?2u:1u)*16u*TC_BK*
+    const size_t stages=PIPELINED?TC_STAGES:1u;
+    const size_t shared=(size_t)TC_WARPS*stages*16u*TC_BK*
         sizeof(__nv_bfloat16)+(PIPELINED?
-            (size_t)TC_WARPS*2u*16u*68u:0u);
+            (size_t)TC_WARPS*stages*16u*TC_Q8_K64_ROW_BYTES:0u);
     constexpr size_t static_shared=(size_t)TC_WARPS*16u*16u*sizeof(float);
     if(static_shared+shared>48u*1024u) {
         static thread_local bool configured=false;
@@ -510,14 +564,23 @@ static uint32_t split_k_for(const lie_cuda_q8_0_mm_args *a) {
     return split;
 }
 
-template<int BM,bool OUTPUT_F32,bool GUARDED,bool PIPELINED,bool DECODE>
+/* TensorFold qmmf's K64 lane-kernel policy, adapted to original Q8_0 blocks.
+ * Q8 still scales at K32 boundaries inside each K64 tile; split shape uses
+ * the source's 192 CTA target, eight K64 groups per slice, and up to eight
+ * slices. The legacy K32 source policy above remains independent. */
+static uint32_t k64_rows_per_cta(uint32_t m) {
+    return m<=16u?16u:m<=32u?32u:64u;
+}
+
+template<int BM,bool OUTPUT_F32,bool GUARDED,bool PIPELINED,bool DECODE,
+         bool SOURCE_GROUPED=false>
 static lie_status launch_tensorcore(const lie_cuda_q8_0_mm_args *a,
                                     lie_cuda_span guard,const dim3 &grid,
                                     lie_error *e,uint32_t split_k=1u,bool allow_cluster=true) {
     const size_t shared=(size_t)(PIPELINED?TC_STAGES:1)*BM*TC_BK*sizeof(__nv_bfloat16)+
-        (PIPELINED?(size_t)TC_STAGES*TC_BN*68u:0u);
-    if constexpr(BM==16)if(allow_cluster&&split_k>1u&&split_k<=8u) {
-        auto kernel=q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,true,true,DECODE>;
+        (PIPELINED?(size_t)TC_STAGES*TC_BN*TC_Q8_K64_ROW_BYTES:0u);
+    if constexpr(BM<=64)if(allow_cluster&&split_k>1u&&split_k<=8u) {
+        auto kernel=q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,true,true,DECODE,SOURCE_GROUPED>;
         const size_t cluster_shared=shared<(size_t)BM*TC_BN*sizeof(float)?
             (size_t)BM*TC_BN*sizeof(float):shared;
         cudaLaunchConfig_t config;cudaLaunchAttribute attribute;bool eligible=false;
@@ -534,12 +597,12 @@ static lie_status launch_tensorcore(const lie_cuda_q8_0_mm_args *a,
         static thread_local bool configured=false;
         if(!configured) {
             const cudaError_t code=cudaFuncSetAttribute(
-                q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,true,false,DECODE>,
+                q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,true,false,DECODE,SOURCE_GROUPED>,
                 cudaFuncAttributeMaxDynamicSharedMemorySize,(int)shared);
             if(code!=cudaSuccess) {
                 if constexpr(PIPELINED) {
                     (void)cudaGetLastError();
-                    return launch_tensorcore<BM,OUTPUT_F32,GUARDED,false,DECODE>(
+                    return launch_tensorcore<BM,OUTPUT_F32,GUARDED,false,DECODE,SOURCE_GROUPED>(
                         a,guard,grid,e,split_k,allow_cluster);
                 }
                 return cuda_result(code,e);
@@ -547,7 +610,7 @@ static lie_status launch_tensorcore(const lie_cuda_q8_0_mm_args *a,
             configured=true;
         }
     }
-    q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,true,false,DECODE><<<grid,TC_THREADS,shared,
+    q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,true,false,DECODE,SOURCE_GROUPED><<<grid,TC_THREADS,shared,
         static_cast<cudaStream_t>(a->stream)>>>(
         static_cast<const __nv_bfloat16*>(a->x.data),
         static_cast<const uint8_t*>(a->weights.data),a->output.data,
@@ -642,11 +705,34 @@ static lie_status enqueue(const lie_cuda_q8_0_mm_args *a,lie_cuda_span guard,lie
     lie_status status=GUARDED?lie_cuda_q8_0_mm_guard_validate(a,guard,&sizes,e):
         lie_cuda_q8_0_mm_validate(a,&sizes,e);
     if(status!=LIE_OK)return status;
-    // Numeric-only K64 comparison uses the requested slice order with its
-    // preceding row geometry. It is not the historical policy benchmark.
-    if constexpr(DECODE)if(!allow_k32&&a->partials.data) {
-        sizes.rows_per_cta=a->m>128u?128u:16u;
+    if constexpr(DECODE)if(!allow_k32&&a->n>=TC_BN) {
+        sizes.rows_per_cta=k64_rows_per_cta(a->m);
         sizes.grid_m=(a->m+sizes.rows_per_cta-1u)/sizes.rows_per_cta;
+        uint64_t required_partials=0u;
+        uint32_t split=1u;
+        status=lie_cuda_q8_0_mm_k64_decode_partial_bytes(a->m,a->n,a->k,
+            &required_partials,&split,e);
+        if(status!=LIE_OK)return status;
+        if(a->partials.data) {
+            if(required_partials>a->partials.bytes) {
+                if(e)std::snprintf(e->message,sizeof(e->message),
+                    "K64 Q8 split-K partial loan is smaller than the DGX lane policy requires");
+                return LIE_BUFFER_SMALL;
+            }
+            sizes.split_k=split;
+            sizes.partials_bytes=required_partials;
+            sizes.grid_n=(a->n+TC_BN-1u)/TC_BN;
+        } else {
+            /* Local split-K distributes work across four warps and supports
+             * two/four slices. Larger source choices use the four-slice local
+             * fallback; a caller loan enables the full up-to-eight policy. */
+            if(split>4u)split=4u;
+            sizes.split_k=split;
+            sizes.partials_bytes=0u;
+            sizes.grid_m=(a->m+15u)/16u;
+            const uint32_t columns_per_cta=TC_BN/split;
+            sizes.grid_n=(a->n+columns_per_cta-1u)/columns_per_cta;
+        }
     }
     if constexpr(!DECODE)if(a->n>=128u&&a->k%64u==0u) {
         if(allow_prefill)return launch_wide_prefill<OUTPUT_F32,GUARDED>(a,guard,sizes,e);
@@ -668,6 +754,31 @@ static lie_status enqueue(const lie_cuda_q8_0_mm_args *a,lie_cuda_span guard,lie
             return async_x?launch_k32_decode<16u,OUTPUT_F32,GUARDED,true>(a,guard,sizes,e,allow_cluster):
                 launch_k32_decode<16u,OUTPUT_F32,GUARDED,false>(a,guard,sizes,e,allow_cluster);
         }
+        if constexpr(DECODE)if(!allow_k32&&sizes.partials_bytes&&sizes.split_k>1u) {
+            const bool aligned=(a->input_stride%8u)==0u&&
+                ((uintptr_t)a->x.data%16u)==0u&&
+                ((uintptr_t)a->weights.data%4u)==0u&&a->k%TC_BK==0u;
+            const dim3 split_grid(sizes.grid_n,sizes.grid_m,sizes.split_k);
+            if(sizes.rows_per_cta==128u)
+                return aligned?launch_tensorcore<TC_BM,OUTPUT_F32,GUARDED,true,DECODE,true>(
+                    a,guard,split_grid,e,sizes.split_k,allow_cluster):
+                    launch_tensorcore<TC_BM,OUTPUT_F32,GUARDED,false,DECODE,true>(
+                    a,guard,split_grid,e,sizes.split_k,allow_cluster);
+            if(sizes.rows_per_cta==64u)
+                return aligned?launch_tensorcore<64,OUTPUT_F32,GUARDED,true,DECODE,true>(
+                    a,guard,split_grid,e,sizes.split_k,allow_cluster):
+                    launch_tensorcore<64,OUTPUT_F32,GUARDED,false,DECODE,true>(
+                    a,guard,split_grid,e,sizes.split_k,allow_cluster);
+            if(sizes.rows_per_cta==32u)
+                return aligned?launch_tensorcore<32,OUTPUT_F32,GUARDED,true,DECODE,true>(
+                    a,guard,split_grid,e,sizes.split_k,allow_cluster):
+                    launch_tensorcore<32,OUTPUT_F32,GUARDED,false,DECODE,true>(
+                    a,guard,split_grid,e,sizes.split_k,allow_cluster);
+            return aligned?launch_tensorcore<16,OUTPUT_F32,GUARDED,true,DECODE,true>(
+                a,guard,split_grid,e,sizes.split_k,allow_cluster):
+                launch_tensorcore<16,OUTPUT_F32,GUARDED,false,DECODE,true>(
+                a,guard,split_grid,e,sizes.split_k,allow_cluster);
+        }
         if(sizes.partials_bytes&&sizes.split_k>1u) {
             const bool aligned=(a->input_stride%8u)==0u&&
                 ((uintptr_t)a->x.data%16u)==0u&&
@@ -678,12 +789,23 @@ static lie_status enqueue(const lie_cuda_q8_0_mm_args *a,lie_cuda_span guard,lie
                     a,guard,split_grid,e,sizes.split_k,allow_cluster):
                     launch_tensorcore<TC_BM,OUTPUT_F32,GUARDED,false,DECODE>(
                     a,guard,split_grid,e,sizes.split_k,allow_cluster);
+            if(sizes.rows_per_cta==64u)
+                return aligned?launch_tensorcore<64,OUTPUT_F32,GUARDED,true,DECODE>(
+                    a,guard,split_grid,e,sizes.split_k,allow_cluster):
+                    launch_tensorcore<64,OUTPUT_F32,GUARDED,false,DECODE>(
+                    a,guard,split_grid,e,sizes.split_k,allow_cluster);
+            if(sizes.rows_per_cta==32u)
+                return aligned?launch_tensorcore<32,OUTPUT_F32,GUARDED,true,DECODE>(
+                    a,guard,split_grid,e,sizes.split_k,allow_cluster):
+                    launch_tensorcore<32,OUTPUT_F32,GUARDED,false,DECODE>(
+                    a,guard,split_grid,e,sizes.split_k,allow_cluster);
             return aligned?launch_tensorcore<16,OUTPUT_F32,GUARDED,true,DECODE>(
                 a,guard,split_grid,e,sizes.split_k,allow_cluster):
                 launch_tensorcore<16,OUTPUT_F32,GUARDED,false,DECODE>(
                 a,guard,split_grid,e,sizes.split_k,allow_cluster);
         }
-        const uint32_t split_k=DECODE&&a->partials.data?sizes.split_k:split_k_for(a);
+        const uint32_t split_k=DECODE&&!allow_k32?sizes.split_k:
+            DECODE&&a->partials.data?sizes.split_k:split_k_for(a);
         if(split_k>1u) {
             const bool aligned=(a->input_stride%8u)==0u&&
                 ((uintptr_t)a->x.data%16u)==0u&&
@@ -697,9 +819,30 @@ static lie_status enqueue(const lie_cuda_q8_0_mm_args *a,lie_cuda_span guard,lie
         const bool aligned=(a->input_stride%8u)==0u&&
             ((uintptr_t)a->x.data%16u)==0u&&
             ((uintptr_t)a->weights.data%4u)==0u&&a->k%TC_BK==0u;
+        if constexpr(DECODE)if(!allow_k32) {
+            /* Keep TensorFold's grouped row-band tile order for every explicit
+             * K64 candidate, including BM16 and unsplit shapes. */
+            if(sizes.rows_per_cta==128u)
+                return aligned?launch_tensorcore<TC_BM,OUTPUT_F32,GUARDED,true,DECODE,true>(a,guard,grid,e):
+                    launch_tensorcore<TC_BM,OUTPUT_F32,GUARDED,false,DECODE,true>(a,guard,grid,e);
+            if(sizes.rows_per_cta==64u)
+                return aligned?launch_tensorcore<64,OUTPUT_F32,GUARDED,true,DECODE,true>(a,guard,grid,e):
+                    launch_tensorcore<64,OUTPUT_F32,GUARDED,false,DECODE,true>(a,guard,grid,e);
+            if(sizes.rows_per_cta==32u)
+                return aligned?launch_tensorcore<32,OUTPUT_F32,GUARDED,true,DECODE,true>(a,guard,grid,e):
+                    launch_tensorcore<32,OUTPUT_F32,GUARDED,false,DECODE,true>(a,guard,grid,e);
+            return aligned?launch_tensorcore<16,OUTPUT_F32,GUARDED,true,DECODE,true>(a,guard,grid,e):
+                launch_tensorcore<16,OUTPUT_F32,GUARDED,false,DECODE,true>(a,guard,grid,e);
+        }
         if(sizes.rows_per_cta==128u)
             status=aligned?launch_tensorcore<TC_BM,OUTPUT_F32,GUARDED,true,DECODE>(a,guard,grid,e):
                 launch_tensorcore<TC_BM,OUTPUT_F32,GUARDED,false,DECODE>(a,guard,grid,e);
+        else if(sizes.rows_per_cta==64u)
+            status=aligned?launch_tensorcore<64,OUTPUT_F32,GUARDED,true,DECODE>(a,guard,grid,e):
+                launch_tensorcore<64,OUTPUT_F32,GUARDED,false,DECODE>(a,guard,grid,e);
+        else if(sizes.rows_per_cta==32u)
+            status=aligned?launch_tensorcore<32,OUTPUT_F32,GUARDED,true,DECODE>(a,guard,grid,e):
+                launch_tensorcore<32,OUTPUT_F32,GUARDED,false,DECODE>(a,guard,grid,e);
         else
             status=aligned?launch_tensorcore<16,OUTPUT_F32,GUARDED,true,DECODE>(a,guard,grid,e):
                 launch_tensorcore<16,OUTPUT_F32,GUARDED,false,DECODE>(a,guard,grid,e);
@@ -735,6 +878,20 @@ extern "C" lie_status lie_cuda_q8_0_mm_guarded_enqueue(const lie_cuda_q8_0_mm_ar
     lie_cuda_span guard,lie_error *e) {
     if(!a)return LIE_INVALID;
     return a->output_f32?enqueue_mode<true,true>(a,guard,e):enqueue_mode<false,true>(a,guard,e);
+}
+
+extern "C" lie_status lie_cuda_q8_0_mm_k64_decode_enqueue(
+    const lie_cuda_q8_0_mm_args *a,lie_error *e) {
+    if(!a||a->mode!=LIE_CUDA_QMM_DECODE)return LIE_INVALID;
+    return a->output_f32?enqueue<true,false,true>(a,{0},e,true,false,false):
+        enqueue<false,false,true>(a,{0},e,true,false,false);
+}
+
+extern "C" lie_status lie_cuda_q8_0_mm_k64_decode_guarded_enqueue(
+    const lie_cuda_q8_0_mm_args *a,lie_cuda_span guard,lie_error *e) {
+    if(!a||a->mode!=LIE_CUDA_QMM_DECODE)return LIE_INVALID;
+    return a->output_f32?enqueue<true,true,true>(a,guard,e,true,false,false):
+        enqueue<false,true,true>(a,guard,e,true,false,false);
 }
 
 #ifdef LIE_CUDA_NUMERIC_TESTS

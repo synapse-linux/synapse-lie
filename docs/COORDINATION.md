@@ -1,5 +1,88 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark SP01 execution profile — October 13, 2026
+
+The owner request “ok procedi con SP01” authorizes one bounded .158 build and
+8K/TG32 CUDA trace of the current diagnostic counters, FP8 prefill budget
+4096 MiB, BF16 KV, C1, chunk 2048, native Q8 decode, existing default fusion
+policies. No throughput campaign or kernel optimization is included. The
+existing dedicated-host authorization applies; fresh boot/GPU/model-stat,
+empty compute/reference checks and the original EX|NB lease 66306:35395086
+precede build/run. Persistent source, bounded owned containers, firmware fan
+step monitoring, evidence collection and two-scan retirement apply. No .157,
+model conversion/hash, reference restart, tuning or future grant. Frozen plan
+and receipts: `../evidence/qwen38-sp01-profile-20261013-r1/`.
+
+R1 build and model run exit 0, but Nsight 2026.3's hardware tracing returns no
+kernel events, so trace qualification fails. Its outputs and empty trace are
+preserved. R2 uses the **same SHA-verified executable** with documented
+`--trace=cuda-sw --cuda-graph-trace=node:host-only`; no rebuild or extra arm.
+Fresh original-lease and closure/admission checks apply. R2 plan SHA256
+`8601b70a188ec1b025511f3efd3265dcdf8e2774a1fcf821c25271bc7b887fee`.
+
+R2 exits 0 with 62,396 kernel events and 14 successful dispatch/counter
+reconciliations. R1/R2 collected manifests verify 17/13 files. Two final scans
+verify 344 owned PID/start identities and their groups absent, both owned
+windows' containers removed, compute clients empty, TensorFold still stopped,
+model metadata unchanged, original lease 66306:35395086 acquired nonblocking
+and released. Source/binary identity and the complete closure are in
+`../evidence/qwen38-sp01-profile-20261013-r2/collection-review.json`.
+No GPU work, lease, reservation or future grant remains.
+
+## Dedicated Q8_0 versus TensorFold W8A8 E4M3 prefill comparison — October 12, 2026
+
+R3 completed and was collected/hash verified. Frozen plan SHA256
+`a148c5213ec2dd81abe930c3fbee22d9d1a8e6bb3931263dd5fa63d36873a75b`, source
+manifest SHA256 `ed2b40d8243e4bb0b7286b7604b34d1d363e6c62f614adb40818988cbbb7a7dd`,
+archive SHA256 `974dbac2e2161d999b2c7ebf6e9903f455f49a2e38c7cb916daf6b97fcf00f54`.
+Matched 8K/64K prompt trials measured +5.37%/+5.49% median prefill and
+−1.11%/−0.62% median decode. Output IDs diverged at token 0; no quality gate
+was run, so W8A8 remains opt-in and decode remains native Q8. The full CUDA
+build and run exited 0. Thermal maximum was 63°C GPU with fan step 10/12 and
+no recorded violations. Strong closure verified no owned compute work, the
+original model metadata was unchanged, and the original lease was released.
+Full results: `../evidence/q2-q8-fp8-prefill-perf-20261012-r3/`. No future
+GPU grant is implied.
+
+## Dedicated Spark integrated Q8 K64 runtime build — October 12, 2026
+
+R2 exits0 and is collected/hash verified. Frozen plan SHA256
+`51cef77e5ca6b9dac9c5e8a54e3e4eb10ba359cf2d719d68cb10c05603e52375`; source
+archive SHA256 `b3e77b849bbf3259505f8b7c4d9af08a1f3eb955f4f53f95cc03dc1eb70e13bd`.
+The headless C/CUDA runtime and `test-qwen4exp-q8-dense` target compile with
+`LIE_Q8_K64_DECODE=ON`. Compile-command checks confirm the option reaches both
+`cuda_qwen4exp_linear.c` and `cuda_qwen4exp_compute.c`. No fixture executes and
+no model or performance trial runs. Collection verifies five artifacts; two
+closure scans find no owned identities/groups, compute apps are empty, model
+metadata is unchanged and the original lease is free.
+
+R1 exits1 during CMake configure because its source archive omitted
+`third_party/ryu-source.json`; no project target compiled. Its actual configure
+failure, two empty closure scans, unchanged model metadata and free original
+lease are preserved in the
+[R1 collection review](../evidence/qwen38-antirez-dgxspark/q8-k64-integrated-build-20261012-r1/collection-review.json).
+The successful [R2 collection review](../evidence/qwen38-antirez-dgxspark/q8-k64-integrated-build-20261012-r2/collection-review.json)
+closes this build gate. No future grant is implied.
+
+## Dedicated Spark Q8 K64 original-block alignment numeric fixture — October 12, 2026
+
+R2 exits0 and is collected/hash verified. Frozen plan SHA256
+`48f49e4951bbdc7ba811469e7064e573d566e50c5ff08aea3c3e93fdd105da86`; source
+archive SHA256 `a044acf9e873b8733cad12e44a446356cba15dec15343dbaf3d5bb8dbde1006e`.
+The Q8 K64 CUDA unit compiles and its synthetic fixture passes48 direct K64
+checks,109 decode oracle checks,59 matching-slice comparisons and11 prefill
+checks. No model or performance trial runs. The original lease is free, compute
+apps are empty, model metadata is unchanged, and two closure scans find no
+owned identities or groups. Review verifies five collected artifacts.
+
+R1 exits1 at the harness before child launch: the observer looked for the lease
+under the wrong worktree root. Its actual observer exit125, two empty closure
+scans, unchanged model metadata and free original lease are preserved in the
+[R1 collection review](../evidence/qwen38-antirez-dgxspark/q8-k64-aligned-stage-gpu-20261012-r1/collection-review.json).
+No kernel compilation or numerical execution occurred in R1. The successful
+[R2 collection review](../evidence/qwen38-antirez-dgxspark/q8-k64-aligned-stage-gpu-20261012-r2/collection-review.json)
+supersedes it for this numerical gate. No future grant is implied.
+
 ## Dedicated Spark independent typed GDN phase comparison — October 12, 2026
 
 The mixed GDN numerical/functional window is strongly closed, original lease

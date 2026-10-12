@@ -147,10 +147,36 @@ static lie_status q8_projection_bytes(const lie_cuda_qwen4exp_tensor_view *weigh
         return s;
     }
     lie_status s=lie_cuda_q8_0_mm_partial_bytes(rows,outputs,k,out,&split,e);
+    /* The optional TensorFold W8A8 prefill adapter reuses this phase-local
+     * loan for int8 activations followed by one BF16 scale per row. Reserve
+     * it only for a complete original tensor view and only when its owner has
+     * explicitly admitted the FP8 sidecar budget. */
+    if(s==LIE_OK&&weight->fp8_prefill_budget_bytes&&weight->source&&
+       weight->source->info&&weight->source->info->type==LIE_GGUF_Q8_0&&
+       weight->source->info->rank==2u&&weight->source->info->data_bytes==weight->encoded.bytes&&
+       weight->source->info->dimensions[0]==k&&
+       weight->source->info->dimensions[1]==outputs&&k%64u==0u&&outputs>=128u) {
+        uint64_t activation_bytes=(uint64_t)rows*k;
+        uint64_t scale_bytes=(uint64_t)rows*sizeof(float);
+        if(activation_bytes>UINT64_MAX-scale_bytes)
+            return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp W8A8 prefill scratch extent overflows");
+        activation_bytes+=scale_bytes;
+        if(activation_bytes>*out)*out=activation_bytes;
+    }
+#ifdef LIE_Q8_K64_DECODE
+    if(s==LIE_OK&&outputs>=64u) {
+        uint64_t k64_bytes=0u;uint32_t k64_split=0u;
+        s=lie_cuda_q8_0_mm_k64_decode_partial_bytes(rows,outputs,k,
+            &k64_bytes,&k64_split,e);
+        if(s==LIE_OK&&k64_bytes>*out)*out=k64_bytes;
+        (void)k64_split;
+    }
+#else
     /* A zero-split shape still borrows the source-policy marker so every
      * runtime Q8 projection uses BM16/32/64, rather than the no-loan API's
      * retained local-split compatibility path. It is never read or written. */
     if(s==LIE_OK&&outputs>=64u&&!*out)*out=4u;
+#endif
     (void)split;return s;
 }
 static lie_status add_q8_projection(lie_cuda_qwen4exp_workspace_request *r,
@@ -387,6 +413,14 @@ lie_status lie_cuda_qwen4exp_workspace_decoder_plan(
     s=lie_cuda_q8_0_mm_partial_bytes(a->rows,320u,(uint32_t)head_wide,
         &head_q8_partials,&head_split,e);
     if(s!=LIE_OK)return s;
+#ifdef LIE_Q8_K64_DECODE
+    uint64_t head_k64_partials=0u;uint32_t head_k64_split=0u;
+    s=lie_cuda_q8_0_mm_k64_decode_partial_bytes(a->rows,320u,
+        (uint32_t)head_wide,&head_k64_partials,&head_k64_split,e);
+    if(s!=LIE_OK)return s;
+    if(head_k64_partials>head_q8_partials)head_q8_partials=head_k64_partials;
+    (void)head_k64_split;
+#endif
     (void)head_split;
     s=add_max(requests,&count,FAMILY_Q8_PARTIALS,0,head_q8_partials,e);
     if(s!=LIE_OK)return s;
@@ -670,6 +704,14 @@ lie_status lie_cuda_qwen4exp_workspace_decoder_bind(
     s=lie_cuda_q8_0_mm_partial_bytes(staged_head.rows,320u,
         (uint32_t)head_wide,&head_q8_partials,&head_split,e);
     if(s!=LIE_OK)goto done;
+#ifdef LIE_Q8_K64_DECODE
+    uint64_t head_k64_partials=0u;uint32_t head_k64_split=0u;
+    s=lie_cuda_q8_0_mm_k64_decode_partial_bytes(staged_head.rows,320u,
+        (uint32_t)head_wide,&head_k64_partials,&head_k64_split,e);
+    if(s!=LIE_OK)goto done;
+    if(head_k64_partials>head_q8_partials)head_q8_partials=head_k64_partials;
+    (void)head_k64_split;
+#endif
     (void)head_split;
     s=span_for(w,FAMILY_Q8_PARTIALS,0,head_q8_partials,
         &staged_head.q8_partials,e);if(s!=LIE_OK)goto done;

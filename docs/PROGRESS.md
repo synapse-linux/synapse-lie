@@ -2,6 +2,72 @@
 
 # Development progress
 
+Current Spark performance work is tracked by the fixed
+[SP01–SP18 roadmap](DGX-SPARK.md#fixed-implementation-roadmap), with the
+[source/trace diagnosis](DGX-SPARK.md#performance-gap-analysis-and-roadmap--2026-10-12).
+The October12 offline audit changes priorities and records owner guidelines;
+it does not claim new kernel implementation, GPU results or a conversion
+percentage. Earlier source/qualification records below retain their dates.
+
+## SP02 closed: lossless Spark expert packing — October 13, 2026
+
+The [fixed roadmap](DGX-SPARK.md#fixed-implementation-roadmap) marks SP02
+complete. C17 packing follows the source 32-row lane layout while preserving
+the exact IQ2_XXS and Q2_K GGUF fields, including the down matrix's physical
+768/logical 640 distinction. The CUDA weight owner now exposes lazy per-layer
+packed views with a pre-read resident-budget check, bounded host staging,
+original raw views and retryable release. Two ASan/UBSan CPU fixtures pass;
+50,304 bytes of original gate/up/down payload from `.158` also round-trip
+exactly. The [SP02 record](DGX-SPARK.md#sp02-completed--lossless-packed-expert-operands-october-13-2026)
+contains size, provenance and test details. No inference path selects the new
+view yet and there is no new PP/TG performance claim; SP03 and SP04 now adapt
+the prefill kernels, followed by SP06 decode.
+
+## SP01 closed: resolved Spark execution profile — October 13, 2026
+
+The [fixed roadmap](DGX-SPARK.md#fixed-implementation-roadmap) now marks SP01
+complete; SP02–SP18 keep their identifiers and remain open. Shared C17 counters
+and `synapse-lie-bench` JSON distinguish actual dense paths, FP8 staging/cache
+and fallback reasons, MoE selections, graph capture versus replay, and PP-only
+versus PP-through-first-sample. Four ASan/UBSan fixtures and the `.158` CUDA
+build pass. One successful 8K/TG32 trace reconciles 14 checks against the exact
+executable; the unsuccessful hardware-tracing attempt is retained and only
+the profiler was retried, with no rebuild or throughput campaign.
+
+Routed IQ2/Q2 experts consume 68.81% of PP kernel time; TG costs 44.68 ms/step
+in routed experts and 44.05 ms/step in native Q8 dense. Prefix/suffix each
+capture 2/replay 29 with zero PLE/window invalidations, so repeated PLE recapture
+is not the observed C1 bottleneck. FP8 remains prefill-only. Source, raw trace,
+full metrics, limits and closure are linked in the
+[SP01 result](DGX-SPARK.md#sp01-completed--resolved-execution-profile-2026-10-13).
+Next is SP02: lossless packed IQ2/Q2 operands following the reference layout.
+No SP02 implementation or new speedup is claimed in this checkpoint.
+
+## DGX Q8 decode algorithms adapted to original Q8_0 alignment — October 12, 2026
+
+The optional Q8 K64 Tensor Core path now preserves the DGX QMMF tile geometry,
+grouped row-band scheduling, split policy, register reuse and four-stage
+lookahead while reading Antirez's original 34-byte Q8_0 blocks. The adaptation
+stages each native K32 block into a padded36-byte shared row so async copies
+remain four-byte aligned across alternating source rows; the F16 scale and
+payload stay in their original Q8_0 representation. The K64 GPU oracle passes
+48 checks over BM16/32/64, local and loaned split-K, aligned async staging,
+odd-stride fallback, BF16/F32 outputs and two-byte-aligned source weights.
+The retained K32 decode and prefill fixtures also pass: 109 decode oracle
+checks,59 matching-slice comparisons and11 prefill checks. The full headless
+CUDA runtime and Q8 fixture target compile with `LIE_Q8_K64_DECODE=ON`; this
+qualifies build integration, not model-level numerical behavior, quality or
+speed ([integrated build review](../evidence/qwen38-antirez-dgxspark/q8-k64-integrated-build-20261012-r2/collection-review.json)). K32 remains the default until separate model and phase-performance
+evidence supports enabling K64. A CMake build with `LIE_Q8_K64_DECODE=ON` now compiles
+the headless CUDA runtime and the Q8 GPU-fixture target; compile-command checks
+confirm the option reaches both dense dispatch and compute compilation. The
+fixture target was built but not run in this build-only window. The first
+numeric attempt exited125 because the harness pointed the observer at the
+wrong lock root; no child was launched. R2 corrected the supervisor, built the
+CUDA unit and fixture, and exited0. The frozen plan, collection hashes and
+strong closure are recorded in
+[`q8-k64-aligned-stage-gpu-20261012-r2`](../evidence/qwen38-antirez-dgxspark/q8-k64-aligned-stage-gpu-20261012-r2/collection-review.json).
+
 ## DGX Spark Antirez Qwen3.8 path — October 12, 2026
 
 ### Direct benchmark now exercises collective decode and GPU cohort sampling
@@ -947,7 +1013,7 @@ and four PLE I/O workers remain.
 | QSA | 552 score,552 selection and552 attention-chunk calls;384 pooling calls. |
 | PLE | 32 embedding,32 convolution and32 gate calls; host SSD row gathering is outside the CUDA trace. |
 | GPU original ArgMax | 32 reduction calls. |
-| Dense BF16 and original affine/NVFP4 matmul | Zero original-format matrix calls for this checkpoint. Their applicable mechanisms are adapted to its GGUF formats as listed above; the full original affine prefill path is not used. |
+| Dense BF16 and original affine/NVFP4 matmul | Zero original-format matrix calls for this checkpoint. Applicable mechanisms are adapted to its GGUF formats as listed above; the full original affine prefill path is not used. Source comparison maps `nvfp4_qmmf`'s K64/N64/four-warp lane pipeline to the Q8 K64 Tensor Core candidate (`TC_BK=64`, native scales at each K32 boundary), with BM16/32/64 row buckets, the source 12 MiB grouped row-band tile order (including BM16), and the source 192-CTA/up-to-eight split policy. Each 34-byte Q8 block now stages in a padded36-byte row, keeping async payload copies aligned on alternating rows and bounding halfword header/tail reads. Non-split and loaned split-K use four async lookahead stages; ordered clusters cover each row bucket and retain buffered fallback. Public guarded/unguarded Q8 and GGUF dense bridges expose K64 decode; `LIE_Q8_K64_DECODE=ON` routes Q8 dense linear decode through this bridge and sizes shared workspace for the maximum K32/K64 loan extent, including PLE's wide projection. Fused expert kernels remain separately dispatched. The K64 split count is retained while its public scratch sizing covers the existing K32 validator too. A CPU contract compares the adapted split planner to the retained DGX QMMF planner on 175 row/N/K shapes; default/profile workspace binding and dense dispatch contracts pass. The CUDA Q8 fixture compiles and passes 48 direct K64 checks (all row buckets, local and loaned split-K, odd-stride fallback, aligned async staging, and a two-byte weight base). ASan/UBSan pass with leak detection disabled because LSan fails under the environment's ptrace. The focused CUDA fixture and integrated runtime build are qualified; full client execution, model-level numerical validation, quality and performance remain open. See the [K64 collection review](../evidence/qwen38-antirez-dgxspark/q8-k64-aligned-stage-gpu-20261012-r2/collection-review.json), plus the [dispatch](../evidence/qwen38-antirez-dgxspark/q8-k64-dense-bridge-local-20261012-r1/summary.json), [shape policy](../evidence/qwen38-antirez-dgxspark/q8-k64-policy-local-20261012-r1/summary.json) and [workspace profile](../evidence/qwen38-antirez-dgxspark/q8-k64-workspace-profile-local-20261012-r1/summary.json) receipts. |
 | Narrow native projections | 6,912 scalar **GPU** kernels remain where the Tensor Core shape predicate is false. |
 
 The [execution audit for that snapshot](../evidence/qwen38-antirez-dgxspark/qwen38-wide-prefill-model-20261012-r1/dispatch-audit.json)
@@ -11192,6 +11258,16 @@ Q8_0 Tensor Core path, with their scratch and dispatch connected to the full
 Qwen forward. This source comparison does not qualify CUDA compilation or
 runtime behavior.
 
+## 2026-10-12: Remove unreachable scalar grouped expert kernels
+
+The Qwen CUDA dispatcher launches the grouped register-MMA IQ2_XXS/Q2_K
+prefill kernels for both asynchronous and synchronous staging. Two older scalar
+grouped kernels had no call sites and duplicated the direct-weight path; they
+and one exclusive helper were removed. Source search confirms no remaining
+references and `git diff --check` passes. This environment has neither NVCC nor
+CUDA headers, so the changed CUDA translation unit still needs a CUDA-equipped
+compile; no GPU run or benchmark was attempted.
+
 ## Q2 shared sampling adapter — October 12, 2026
 
 The Qwen4Exp runtime now offers an optional single-request sampling lifecycle
@@ -11460,3 +11536,72 @@ request slot, advances it only after a committed serial window, and resets it
 when that slot is recycled. This preserves GDN parity as an independent state
 variable for the pending joined admission path. The runtime syntax check passes;
 the selector is not yet consumed by collective orchestration.
+
+## 2026-10-12: Q8_0 staging for the W8A8 E4M3 prompt kernel
+
+Added a source-layout adapter that reads original GGUF Q8_0 K32 blocks,
+dequantizes each pair only during staging, computes one BF16 E4M3 scale per
+output-column/K64 group, and writes the fragment order consumed by
+`qmm_prefill8w`. The original resident Q8_0 bytes remain unchanged. The C
+contract checks padded geometry, overflow, alignment, span lengths and aliasing.
+An explicit dense-projection bridge now reuses those staged weights, quantizes
+each BF16 activation chunk and enqueues the imported W8 MMA after it on the same
+stream. A host-owner fixture verifies lazy single staging, cache reuse, same-
+stream enforcement, budget accounting and retryable retirement; it passes with
+GCC, Clang and ASan/UBSan. The dense bridge contract verifies validation and
+enqueue ordering. This makes the FP8 prompt algorithm an explicit
+prefill candidate instead of rejecting it because the checkpoint is Q8_0.
+The original-weight owner now lazily retains per-tensor sidecars under a
+separately admitted byte budget, returns cached spans only on their staging
+stream, and retires them with the owner. The dense runtime now selects W8A8
+only for eligible unguarded Q8 prefill calls when that budget is nonzero and
+the shared phase workspace has enough space for int8 activations and F32 row
+scales; otherwise it retains native Q8. Decode and guarded calls are unchanged.
+The direct benchmark exposes `--fp8-prefill-budget-mib` and includes the full
+sidecar ceiling in device admission. A host contract verifies opt-in routing
+and quantize-before-MMA order; strict Clang syntax and that contract pass.
+No benchmark or GPU test was run; `nvcc` is unavailable in this local
+environment.
+
+The dedicated `.158` comparison then completed on the same original Q2 GGUF,
+binary, prompts, 256K capacity and 2K chunk. With one warmup and three measured
+trials per arm, the W8A8 sidecar raised median prefill from 653.511 to 688.616
+tok/s at 8K (+5.37%) and from 694.833 to 732.962 tok/s at 64K (+5.49%).
+Median decode was slightly lower: 7.773 to 7.687 tok/s at 8K (−1.11%) and
+7.728 to 7.679 tok/s at 64K (−0.62%). All four arms produced repeatable
+outputs within the arm, while native-Q8 and W8A8 output IDs diverged at token
+0. This establishes a steady-state prefill gain, not quality equivalence; the
+route therefore remains opt-in and decode remains native Q8 pending quality
+acceptance. The full CUDA build and comparative run exited 0. The build also
+required an explicit CMake dependency from the recurrent-layer target to the
+GDN-cycle target. R1 and R2 build/harness failures remain preserved alongside
+the successful R3 evidence; the lease was released and postflight found no
+owned GPU work. See the [R3 collected evidence](../evidence/q2-q8-fp8-prefill-perf-20261012-r3/analysis.json)
+and [thermal summary](../evidence/q2-q8-fp8-prefill-perf-20261012-r3/thermal-summary.json).
+
+## 2026-10-12: Spark/Q2 source-gap diagnosis and fixed performance roadmap
+
+Completed an offline comparison against `feature/dgx-spark@89eb38d9`, including
+current uncommitted candidate code and retained Nsight traces. All110 shared
+CUDA files are byte-identical; Q2 adds24 files. The selected weight/dispatch
+path differs: the reference packs lane-oriented affine4/expert operands,
+while the Q2 adapter largely consumes original row-major GGUF blocks and
+repeats decoding work. Existing Tensor Core use does not close that layout gap.
+Historical8K Q2 trace extraction puts63.06% of GPU prefill in IQ2 gate/up plus
+Q2 down. Decode expert kernels take40.65ms/token and Q8 dense28.49ms/token;
+these old-source values prioritize work but are not the current FP8-r3 profile.
+The r3 build also leaves the K64 candidate OFF and selects direct experts,
+separate shared/GDN/QSA projections and BF16 KV; Spark r7 used affine4/group32,
+collective flow and KV8. Present/imported and actually selected paths are now
+explicitly distinguished.
+
+FP8 is already prefill-only. Its changed output/state can change MoE routes and
+observed TG with the same decode kernels; the earlier small TG decrease is
+not an isolated decode-kernel regression. The2,600 PP/53 TG owner target is
+preserved separately from retained Spark r7's2,597 PP/32.2 AR TG at8K.
+`docs/DGX-SPARK.md` now contains the source/evidence comparison and fixed
+SP01–SP18 implementation roadmap, with lossless original-format packing and
+expert kernels first. Worktree `AGENTS.md` records the owner's anti-drift
+guidelines, phase-specific default selection, stable roadmap and milestone
+validation. No implementation checkbox was closed by this analysis. No new
+GPU run, SSH operation, build, benchmark or model conversion was performed.

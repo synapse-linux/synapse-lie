@@ -46,6 +46,33 @@ lie_status lie_cuda_q8_0_mm_partial_bytes(uint32_t m,uint32_t n,uint32_t k,
     return LIE_OK;
 }
 
+lie_status lie_cuda_q8_0_mm_k64_decode_partial_bytes(uint32_t m,uint32_t n,
+    uint32_t k,uint64_t *bytes,uint32_t *split_k,lie_error *e) {
+    if(!m||!n||!k||m>262140u||n>INT_MAX||k>INT_MAX||k%32u||!bytes||!split_k)
+        return invalid(e,"Invalid Q8_0 K64 candidate scratch shape");
+    const uint32_t output_tiles=(n+63u)/64u;
+    const uint32_t k64_groups=k/64u;
+    uint32_t split=1u;
+    while(n>=64u&&k%64u==0u&&split<8u&&(uint64_t)output_tiles*split<192u&&
+          k64_groups%(split*2u)==0u&&k64_groups/(split*2u)>=8u)
+        split*=2u;
+    const uint64_t elements=(uint64_t)m*n;
+    if(split>1u&&elements>UINT64_MAX/(4u*split))
+        return invalid(e,"Q8_0 K64 candidate partial extent overflows");
+    uint64_t candidate_bytes=split>1u?elements*split*4u:0u;
+    uint64_t source_bytes=0u;uint32_t source_split=0u;
+    lie_status source=lie_cuda_q8_0_mm_partial_bytes(m,n,k,
+        &source_bytes,&source_split,e);
+    if(source!=LIE_OK)return source;
+    *split_k=split;
+    /* The legacy validator is still part of the public enqueue ABI. Reserve
+     * enough for both its K32 loan check and this K64 launch; K64 writes only
+     * its own split prefix. */
+    *bytes=candidate_bytes>source_bytes?candidate_bytes:source_bytes;
+    (void)source_split;
+    return LIE_OK;
+}
+
 lie_status lie_cuda_q8_0_mm_plan(const lie_cuda_q8_0_mm_args *a,
                                   lie_cuda_q8_0_mm_sizes *out,lie_error *e) {
     if(!a || !out || a->abi_version!=LIE_CUDA_Q8_0_MM_ABI ||

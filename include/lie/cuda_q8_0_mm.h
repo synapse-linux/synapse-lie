@@ -36,15 +36,26 @@ typedef struct {
  * The planner reports zero partials_bytes in PREFILL even with a loan. */
 lie_status lie_cuda_q8_0_mm_partial_bytes(uint32_t m,uint32_t n,uint32_t k,
     uint64_t *bytes,uint32_t *split_k,lie_error *);
+/* DGX TensorFold QMMF K64 split policy adapted to Q8_0: target192 output
+ * CTAs, at least8 K64 groups per slice and up to8 splits. Returns a loan
+ * extent accepted by both legacy K32 ABI validation and the K64 decode path;
+ * split_k reports the K64 launch split. */
+lie_status lie_cuda_q8_0_mm_k64_decode_partial_bytes(uint32_t m,uint32_t n,
+    uint32_t k,uint64_t *bytes,uint32_t *split_k,lie_error *);
 /* Metadata-only planning/validation. Calls enqueue work on the borrowed stream;
  * buffers and stream must outlive actual completion. No allocation or host wait. */
 lie_status lie_cuda_q8_0_mm_plan(const lie_cuda_q8_0_mm_args *,lie_cuda_q8_0_mm_sizes *,lie_error *);
 lie_status lie_cuda_q8_0_mm_validate(const lie_cuda_q8_0_mm_args *,lie_cuda_q8_0_mm_sizes *,lie_error *);
 lie_status lie_cuda_q8_0_mm_enqueue(const lie_cuda_q8_0_mm_args *,lie_error *);
+/* Explicit adapted DGX K64 Tensor Core decode, including QMMF-shaped splits
+ * and clusters. This bypasses default Q8 K32 policy; callers can size ordered
+ * partials with lie_cuda_q8_0_mm_k64_decode_partial_bytes. */
+lie_status lie_cuda_q8_0_mm_k64_decode_enqueue(const lie_cuda_q8_0_mm_args *,lie_error *);
 /* Guarded variant preserves every output byte when the immutable device U32
  * status is nonzero. The guard must be disjoint from all matrix operands. */
 lie_status lie_cuda_q8_0_mm_guard_validate(const lie_cuda_q8_0_mm_args *,lie_cuda_span,lie_cuda_q8_0_mm_sizes *,lie_error *);
 lie_status lie_cuda_q8_0_mm_guarded_enqueue(const lie_cuda_q8_0_mm_args *,lie_cuda_span,lie_error *);
+lie_status lie_cuda_q8_0_mm_k64_decode_guarded_enqueue(const lie_cuda_q8_0_mm_args *,lie_cuda_span,lie_error *);
 #ifdef __cplusplus
 }
 #endif

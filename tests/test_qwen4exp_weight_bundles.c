@@ -7,12 +7,28 @@ static lie_qwen4exp_layer layer;
 static lie_gguf_tensor_info tensors[10];
 static unsigned allocations,uploads,retirements,live,fail_allocate,fail_upload,fail_retire;
 static uint64_t allocation_bytes=UINT64_C(16480)*80*34;
+static uint64_t fp8_allocation_bytes;
+static uint64_t packed_allocation_bytes;
+static unsigned packed_reads;
+static unsigned fp8_stage_calls;
+lie_status lie_cuda_q8_0_stage_fp8_plan(const lie_cuda_q8_0_stage_fp8_args *a,
+    lie_cuda_q8_0_stage_fp8_sizes *z,lie_error *e) {
+    (void)e;
+    if(!a||!z||a->n!=128u||a->npad!=128u||a->k!=64u)return LIE_INVALID;
+    *z=(lie_cuda_q8_0_stage_fp8_sizes){128u*2u*34u,128u*64u,128u*2u};
+    return LIE_OK;
+}
+lie_status lie_cuda_q8_0_stage_fp8_enqueue(const lie_cuda_q8_0_stage_fp8_args *a,
+    lie_error *e) {
+    (void)e;assert(a&&a->stream&&a->fp8.data&&a->group_scale.data);
+    ++fp8_stage_calls;return LIE_OK;
+}
 const lie_qwen4exp_config *lie_qwen4exp_gguf_config(const lie_qwen4exp_gguf *m) {assert(m);return &config;}
 const lie_qwen4exp_layer *lie_qwen4exp_gguf_layer(const lie_qwen4exp_gguf *m,uint32_t i) {assert(m);return i?NULL:&layer;}
 const lie_gguf_file *lie_qwen4exp_gguf_file(const lie_qwen4exp_gguf *m) {assert(m);return (const lie_gguf_file *)(uintptr_t)0x1000;}
 const lie_gguf_tensor_info *lie_gguf_tensor_at(const lie_gguf_file *f,size_t i) {assert(f);return i<10?tensors+i:NULL;}
 lie_status lie_cuda_memory_allocate(lie_cuda_memory *m,uint64_t n,void **out,lie_error *e) {
-    (void)e;assert(m&&n==allocation_bytes&&out&&!*out);++allocations;
+    (void)e;assert(m&&(n==allocation_bytes||n==fp8_allocation_bytes||n==packed_allocation_bytes)&&out&&!*out);++allocations;
     if(fail_allocate)return LIE_RESOURCE_LIMIT;
     *out=aligned_alloc(16,(size_t)n);assert(*out);++live;return LIE_OK;
 }
@@ -22,12 +38,23 @@ lie_status lie_cuda_weight_source_upload(lie_cuda_weight_source *s,const char *n
     return uploads==fail_upload?LIE_BACKEND_FAILED:LIE_OK;
 }
 lie_status lie_cuda_memory_retire(lie_cuda_memory *m,lie_cache_buffer b,lie_error *e) {
-    (void)e;assert(m&&live==1&&b.data&&b.bytes==allocation_bytes);++retirements;
+    (void)e;assert(m&&live==1&&b.data&&(b.bytes==allocation_bytes||b.bytes==fp8_allocation_bytes||b.bytes==packed_allocation_bytes));++retirements;
     if(fail_retire){fail_retire=0;return LIE_BACKEND_FAILED;}
     free(b.data);--live;return LIE_OK;
 }
 lie_status lie_cuda_weight_tensor_retire(lie_cuda_weight_tensor **p,lie_error *e) {(void)p;(void)e;assert(0);return LIE_INVALID;}
 lie_status lie_cuda_weight_source_close(lie_cuda_weight_source **s,lie_error *e) {(void)e;assert(!live&&s&&*s);*s=NULL;return LIE_OK;}
+lie_status lie_gguf_tensor_read(const lie_gguf_file *file,size_t tensor,
+    uint64_t offset,void *out,size_t bytes,lie_error *e) {
+    (void)e;assert(file&&tensor<3u&&offset==0u&&out);
+    ++packed_reads;
+    for(size_t i=0;i<bytes;++i)((unsigned char *)out)[i]=(unsigned char)(i*37u+tensor*19u);
+    return LIE_OK;
+}
+cudaError_t cudaMemcpy(void *dst,const void *src,size_t bytes,int kind) {
+    assert(dst&&src&&kind==cudaMemcpyHostToDevice);memcpy(dst,src,bytes);return cudaSuccess;
+}
+const char *cudaGetErrorString(cudaError_t code) {(void)code;return "CUDA mock failure";}
 static void catalogue(void) {
     config=(lie_qwen4exp_config){.trunk_layers=1};layer=(lie_qwen4exp_layer){.kind=LIE_QWEN4EXP_RECURRENT};
     const uint32_t fields[]={0,1,5,6},columns[]={10240,6144,48,48};
@@ -43,8 +70,8 @@ static lie_cuda_qwen4exp_weights *make_owner(void) {
     lie_cuda_qwen4exp_weights *w=calloc(1,sizeof(*w));assert(w);
     w->owner=pthread_self();w->model=(const lie_qwen4exp_gguf *)(uintptr_t)0x2000;
     w->memory=(lie_cuda_memory *)(uintptr_t)0x3000;w->source=(lie_cuda_weight_source *)(uintptr_t)0x4000;
-    w->tensor_count=10;w->resident_count=layer.kind==LIE_QWEN4EXP_RECURRENT?4u:5u;w->spans=calloc(10,sizeof(*w->spans));
-    w->order=malloc(w->resident_count*sizeof(*w->order));assert(w->spans&&w->order);
+    w->tensor_count=10;w->resident_count=layer.kind==LIE_QWEN4EXP_RECURRENT?4u:5u;w->spans=calloc(10,sizeof(*w->spans));w->fp8_prefill=calloc(10,sizeof(*w->fp8_prefill));
+    w->order=malloc(w->resident_count*sizeof(*w->order));assert(w->spans&&w->fp8_prefill&&w->order);
     const uint32_t fields[]={0,1,5,6},qsa_fields[]={0,1,2,6,7};
     memcpy(w->order,layer.kind==LIE_QWEN4EXP_RECURRENT?fields:qsa_fields,w->resident_count*sizeof(*w->order));
     assert(collect_projection_bundles(w->model,10,w->projection_bundles,&w->projection_bundle_count,NULL)==LIE_OK);
@@ -118,6 +145,112 @@ int main(void) {
     assert(collect_projection_bundles((void *)(uintptr_t)0x2000,10,bundles,&n,NULL)==LIE_OK&&!n);
     tensors[7].type=LIE_GGUF_Q8_0;layer.attention[7].index=6;
     assert(collect_projection_bundles((void *)(uintptr_t)0x2000,10,bundles,&n,NULL)==LIE_INVALID);
-    puts("GDN/QSA raw bundles: adjacent original views, one allocation, partial upload, failed-retire retry and metadata refusal PASS (HOST ONLY)");
+    catalogue();allocations=retirements=live=fp8_stage_calls=0u;fail_retire=0u;
+    fp8_allocation_bytes=128u*64u+128u*2u;
+    tensors[2]=(lie_gguf_tensor_info){.name="candidate",.type=LIE_GGUF_Q8_0,
+        .rank=2,.dimensions={64u,128u},.data_bytes=128u*2u*34u};
+    w=make_owner();w->loaded=1u;w->resident_bytes=tensors[2].data_bytes;
+    w->resident_budget_bytes=w->resident_bytes+fp8_allocation_bytes;
+    w->fp8_prefill_budget_bytes=fp8_allocation_bytes;
+    w->spans[2]=(lie_cuda_span){(void *)(uintptr_t)0x50000000u,tensors[2].data_bytes};
+    lie_qwen4exp_tensor candidate={.index=2u,.info=tensors+2};
+    lie_cuda_qwen4exp_fp8_prefill_view fp8={0};void *stream=(void *)(uintptr_t)0x60000000u;
+    assert(lie_cuda_qwen4exp_weights_fp8_prefill_view(w,&candidate,stream,&fp8,NULL)==LIE_OK);
+    assert(fp8.n==128u&&fp8.npad==128u&&fp8.k==64u&&fp8.fp8_weights.bytes==8192u&&fp8.group_scales.bytes==256u);
+    assert(fp8_stage_calls==1u&&allocations==1u&&live==1u);
+    lie_cuda_qwen4exp_fp8_prefill_view reused={0};
+    assert(lie_cuda_qwen4exp_weights_fp8_prefill_view(w,&candidate,stream,&reused,NULL)==LIE_OK);
+    assert(reused.fp8_weights.data==fp8.fp8_weights.data&&fp8_stage_calls==1u&&allocations==1u);
+    assert(lie_cuda_qwen4exp_weights_fp8_prefill_view(w,&candidate,
+        (void *)(uintptr_t)0x70000000u,&reused,NULL)==LIE_INVALID);
+    lie_qwen4exp_dispatch_profile profile;
+    assert(lie_cuda_qwen4exp_weights_profile_snapshot(w,&profile,NULL)==LIE_OK);
+    assert(profile.fp8_stages==1u&&profile.fp8_hits==1u&&!profile.fp8_budget_denials);
+    assert(lie_cuda_qwen4exp_weights_profile_capture(w,1u,NULL)==LIE_OK);
+    assert(lie_cuda_qwen4exp_weights_profile_reset(w,NULL)==LIE_INVALID);
+    assert(lie_cuda_qwen4exp_weights_profile_capture(w,0u,NULL)==LIE_OK);
+    assert(lie_cuda_qwen4exp_weights_profile_reset(w,NULL)==LIE_OK);
+    assert(lie_cuda_qwen4exp_weights_profile_snapshot(w,&profile,NULL)==LIE_OK);
+    assert(!profile.fp8_stages&&!profile.fp8_hits);
+    assert(lie_cuda_qwen4exp_weights_fp8_prefill_view(w,&candidate,stream,&reused,NULL)==LIE_OK);
+    assert(reused.fp8_weights.data==fp8.fp8_weights.data&&fp8_stage_calls==1u);
+    lie_cuda_qwen4exp_weights_state state;
+    assert(lie_cuda_qwen4exp_weights_snapshot(w,&state,NULL)==LIE_OK);
+    assert(state.fp8_prefill_budget_bytes==fp8_allocation_bytes&&state.fp8_prefill_bytes==fp8_allocation_bytes);
+    void *sidecar=fp8.fp8_weights.data;fail_retire=1u;
+    assert(lie_cuda_qwen4exp_weights_close(&w,NULL)==LIE_BACKEND_FAILED&&w&&live==1u);
+    assert(w->fp8_prefill[2].allocation.data==sidecar);
+    assert(lie_cuda_qwen4exp_weights_close(&w,NULL)==LIE_OK&&!w&&!live&&retirements==2u);
+    w=make_owner();w->loaded=1u;w->resident_bytes=tensors[2].data_bytes;
+    w->resident_budget_bytes=w->resident_bytes+1024u;
+    w->fp8_prefill_budget_bytes=1024u;
+    w->spans[2]=(lie_cuda_span){(void *)(uintptr_t)0x50000000u,tensors[2].data_bytes};
+    const unsigned staged_before=fp8_stage_calls,allocations_before=allocations;
+    assert(lie_cuda_qwen4exp_weights_fp8_prefill_view(w,&candidate,stream,
+        &fp8,NULL)==LIE_RESOURCE_LIMIT);
+    assert(lie_cuda_qwen4exp_weights_fp8_prefill_view(w,&candidate,stream,
+        &fp8,NULL)==LIE_RESOURCE_LIMIT);
+    assert(fp8_stage_calls==staged_before&&allocations==allocations_before&&
+        w->fp8_prefill[2].denied==1u);
+    assert(lie_cuda_qwen4exp_weights_profile_snapshot(w,&profile,NULL)==LIE_OK);
+    assert(profile.fp8_budget_denials==2u&&!profile.fp8_stages&&!profile.fp8_hits);
+    assert(lie_cuda_qwen4exp_weights_close(&w,NULL)==LIE_OK&&!w&&!live);
+    /* SP02 owner: one synthetic original-Q2 layer, bounded admission,
+     * original spans untouched, retryable retirement. */
+    catalogue();config.hidden=256u;config.expert_width=32u;config.experts=1u;
+    config.down_logical_width=640u;config.down_physical_width=768u;
+    lie_expert_pack_layout iq,q2;
+    assert(lie_expert_pack_plan(LIE_EXPERT_PACK_IQ2_PAIR,32u,256u,256u,&iq,NULL)==LIE_OK);
+    assert(lie_expert_pack_plan(LIE_EXPERT_PACK_Q2_DOWN,256u,768u,640u,&q2,NULL)==LIE_OK);
+    packed_allocation_bytes=iq.packed_bytes+q2.packed_bytes;
+    tensors[0]=(lie_gguf_tensor_info){.type=LIE_GGUF_IQ2_XXS,.rank=3u,
+        .dimensions={256u,32u,1u},.data_bytes=iq.source_bytes};
+    tensors[1]=tensors[0];
+    tensors[2]=(lie_gguf_tensor_info){.type=LIE_GGUF_Q2_K,.rank=3u,
+        .dimensions={768u,256u,1u},.data_bytes=q2.source_bytes};
+    layer.gate_experts=(lie_qwen4exp_tensor){.index=0u,.info=tensors};
+    layer.up_experts=(lie_qwen4exp_tensor){.index=1u,.info=tensors+1};
+    layer.down_experts=(lie_qwen4exp_tensor){.index=2u,.info=tensors+2};
+    w=calloc(1,sizeof(*w));assert(w);w->owner=pthread_self();
+    w->model=(const lie_qwen4exp_gguf *)(uintptr_t)0x2000;
+    w->memory=(lie_cuda_memory *)(uintptr_t)0x3000;
+    w->source=(lie_cuda_weight_source *)(uintptr_t)0x4000;
+    w->loaded=1u;w->tensor_count=10u;
+    w->spans=calloc(10,sizeof(*w->spans));w->fp8_prefill=calloc(10,sizeof(*w->fp8_prefill));
+    assert(w->spans&&w->fp8_prefill);
+    w->resident_bytes=iq.source_bytes*2u+q2.source_bytes;
+    w->fp8_prefill_budget_bytes=1u;
+    w->resident_budget_bytes=w->resident_bytes+packed_allocation_bytes;
+    lie_cuda_qwen4exp_packed_experts_view pv={0};
+    unsigned before=allocations;
+    assert(lie_cuda_qwen4exp_weights_packed_experts_view(w,0u,&pv,NULL)==LIE_RESOURCE_LIMIT);
+    assert(allocations==before&&packed_reads==0u);
+    w->resident_budget_bytes++;
+    assert(lie_cuda_qwen4exp_weights_packed_experts_view(w,0u,&pv,NULL)==LIE_OK);
+    assert(packed_reads==3u&&pv.gate_up.bytes==iq.packed_bytes&&pv.down.bytes==q2.packed_bytes);
+    assert(lie_cuda_qwen4exp_weights_packed_experts_view(w,0u,&pv,NULL)==LIE_OK);
+    assert(packed_reads==3u);
+    assert(lie_cuda_qwen4exp_weights_snapshot(w,&state,NULL)==LIE_OK);
+    assert(state.packed_expert_bytes==packed_allocation_bytes&&
+        state.resident_bytes==w->resident_bytes+packed_allocation_bytes);
+    unsigned char *raw0=malloc((size_t)iq.source_bytes),*raw1=malloc((size_t)iq.source_bytes),
+        *raw2=malloc((size_t)q2.source_bytes);
+    assert(raw0&&raw1&&raw2);
+    assert(lie_expert_unpack(&iq,pv.gate_up.data,(size_t)pv.gate_up.bytes,raw0,raw1,NULL)==LIE_OK);
+    assert(lie_expert_unpack(&q2,pv.down.data,(size_t)pv.down.bytes,raw2,NULL,NULL)==LIE_OK);
+    for(size_t i=0;i<(size_t)iq.source_bytes;++i) {
+        assert(raw0[i]==(unsigned char)(i*37u));
+        assert(raw1[i]==(unsigned char)(i*37u+19u));
+    }
+    for(size_t i=0;i<(size_t)q2.source_bytes;++i)
+        assert(raw2[i]==(unsigned char)(i*37u+38u));
+    free(raw0);free(raw1);free(raw2);
+    fail_retire=1u;
+    assert(lie_cuda_qwen4exp_weights_packed_experts_release(w,0u,NULL)==LIE_BACKEND_FAILED);
+    assert(w->packed_experts[0].allocation.data&&w->packed_expert_bytes==packed_allocation_bytes);
+    assert(lie_cuda_qwen4exp_weights_packed_experts_release(w,0u,NULL)==LIE_OK);
+    assert(!w->packed_expert_bytes&&!live);
+    assert(lie_cuda_qwen4exp_weights_close(&w,NULL)==LIE_OK&&!w);
+    puts("Qwen4Exp Q8_0 W8 sidecar: one-time staging, stream identity, budget accounting and retryable owner retirement PASS (HOST ONLY)");
     return 0;
 }

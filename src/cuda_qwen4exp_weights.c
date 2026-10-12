@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/cuda_qwen4exp_weights.h"
 #include "lie/cuda_memory.h"
+#include "lie/cuda_modelopt_prefill8w.h"
 #include "lie/gguf_source.h"
 #include "lie/weight_decode.h"
 #include <cuda_runtime_api.h>
@@ -29,6 +30,19 @@ typedef struct {
 } bf16_view_entry;
 
 typedef struct {
+    uint32_t tensor_index,n,npad,k,ready,denied;
+    lie_cuda_span allocation,fp8_weights,group_scales;
+    void *stream;
+} fp8_prefill_entry;
+
+typedef struct {
+    lie_cuda_span allocation;
+    lie_expert_pack_layout gate_up,down;
+    uint64_t pair_bytes;
+    uint32_t experts,ready;
+} packed_expert_entry;
+
+typedef struct {
     bf16_view_entry entries[LIE_QWEN4EXP_BF16_VIEW_LIMIT];
     uint32_t count;
     uint64_t bytes,max_source_bytes,max_elements;
@@ -41,6 +55,7 @@ typedef struct {
 } projection_bundle;
 
 struct lie_cuda_qwen4exp_weights {
+    lie_qwen4exp_dispatch_profile profile;
     pthread_t owner;
     const lie_qwen4exp_gguf *model;
     lie_direct_reader *reader;
@@ -51,17 +66,21 @@ struct lie_cuda_qwen4exp_weights {
     uint32_t *order;
     cscale_entry *cscales;
     bf16_view_entry *bf16_views;
+    fp8_prefill_entry *fp8_prefill;
     lie_cuda_span cscale_arena;
     lie_cuda_span bf16_arena;
     /* One raw allocation per eligible GDN qkv/z/b/a or QSA q/k/v/iq/ik group.
      * Original Q8/F32 encodings and spans[] remain
      * exact original tensor views; only storage owns retirement. */
     projection_bundle projection_bundles[LIE_QWEN4EXP_Q2_LAYERS];
+    packed_expert_entry packed_experts[LIE_QWEN4EXP_Q2_LAYERS];
     uint32_t projection_bundle_count;
     uint32_t tensor_count,resident_count,loaded_count,loaded,failed;
     uint32_t cscale_count,cscale_ready,cscale_mode;
     uint32_t bf16_count,bf16_ready;
     uint64_t source_bytes,cscale_bytes,bf16_bytes,resident_bytes,loaded_bytes;
+    uint64_t resident_budget_bytes,fp8_prefill_budget_bytes,fp8_prefill_bytes;
+    uint64_t packed_expert_bytes;
     uint64_t ple_file_bytes,metadata_bytes;
 };
 
@@ -386,6 +405,14 @@ static bf16_view_entry *find_bf16_view(bf16_view_entry *entries,uint32_t count,
         if(entries[i].tensor_index==index)return &entries[i];
     return NULL;
 }
+static fp8_prefill_entry *find_fp8_prefill(fp8_prefill_entry *entries,
+    uint32_t count,uint32_t index) {
+    for(uint32_t i=0;i<count;++i)
+        if((entries[i].allocation.data||entries[i].denied) &&
+           entries[i].tensor_index==index)
+            return &entries[i];
+    return NULL;
+}
 static lie_status plan_internal(const lie_qwen4exp_gguf *model,
     const lie_cuda_qwen4exp_weights_options *o,lie_cuda_qwen4exp_weights_sizes *out,
     uint32_t enforce_budget,lie_error *e) {
@@ -416,6 +443,7 @@ static lie_status plan_internal(const lie_qwen4exp_gguf *model,
        !add_bytes(&metadata,scales.bytes) ||
        !add_bytes(&metadata,scales.max_source_bytes) ||
        !add_bytes(&metadata,(uint64_t)casts.count*sizeof(bf16_view_entry)) ||
+       !add_bytes(&metadata,(uint64_t)n*sizeof(fp8_prefill_entry)) ||
        !add_bytes(&metadata,casts.bytes) ||
        !add_bytes(&metadata,casts.max_source_bytes)) {
         free(seen);free(order);
@@ -442,11 +470,15 @@ static lie_status plan_internal(const lie_qwen4exp_gguf *model,
     uint64_t resident_bytes=cs.bytes;
     if(!add_bytes(&resident_bytes,scales.bytes) || !add_bytes(&resident_bytes,casts.bytes))
         return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp total resident weight plan overflows");
-    if(scales.bytes>SIZE_MAX || scales.max_source_bytes>SIZE_MAX ||
+    uint64_t admitted_bytes=resident_bytes;
+    if(!add_bytes(&admitted_bytes,o->fp8_prefill_budget_bytes))
+        return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp FP8 prefill admission overflows");
+    if(o->fp8_prefill_budget_bytes>SIZE_MAX ||
+       scales.bytes>SIZE_MAX || scales.max_source_bytes>SIZE_MAX ||
        casts.bytes>SIZE_MAX || casts.max_source_bytes>SIZE_MAX ||
        casts.max_elements>SIZE_MAX/sizeof(uint16_t))
         return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp cscale preparation exceeds the host address space");
-    if(enforce_budget && resident_bytes>o->resident_budget_bytes)
+    if(enforce_budget && admitted_bytes>o->resident_budget_bytes)
         return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp AR weights exceed the admitted resident budget");
     if(metadata>o->metadata_budget_bytes)
         return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp CUDA weight metadata exceeds its budget");
@@ -455,7 +487,8 @@ static lie_status plan_internal(const lie_qwen4exp_gguf *model,
         .bf16_tensor_count=casts.count,.source_bytes=cs.bytes,.cscale_bytes=scales.bytes,
         .bf16_view_bytes=casts.bytes,.resident_bytes=resident_bytes,
         .ple_file_bytes=ple_bytes,
-        .metadata_bytes=metadata,.max_tensor_bytes=max_tensor_bytes};
+        .metadata_bytes=metadata,.max_tensor_bytes=max_tensor_bytes,
+        .fp8_prefill_budget_bytes=o->fp8_prefill_budget_bytes};
     *out=result;return LIE_OK;
 }
 
@@ -475,33 +508,36 @@ lie_status lie_cuda_qwen4exp_weights_create(const lie_qwen4exp_gguf *model,
     w->cscale_count=z.cscale_tensor_count;w->source_bytes=z.source_bytes;
     w->bf16_count=z.bf16_tensor_count;w->bf16_bytes=z.bf16_view_bytes;
     w->cscale_bytes=z.cscale_bytes;w->resident_bytes=z.resident_bytes;
+    w->resident_budget_bytes=o->resident_budget_bytes;
+    w->fp8_prefill_budget_bytes=o->fp8_prefill_budget_bytes;
     w->ple_file_bytes=z.ple_file_bytes;w->metadata_bytes=z.metadata_bytes;
     w->spans=calloc(w->tensor_count,sizeof(*w->spans));w->order=calloc(w->resident_count,sizeof(*w->order));
     w->cscales=calloc(w->cscale_count,sizeof(*w->cscales));
     w->bf16_views=calloc(w->bf16_count,sizeof(*w->bf16_views));
+    w->fp8_prefill=calloc(w->tensor_count,sizeof(*w->fp8_prefill));
     uint8_t *seen=calloc(w->tensor_count,1);
     if(!w->spans || !w->order || !w->cscales ||
-       (w->bf16_count && !w->bf16_views) || !seen) {
-        free(seen);free(w->spans);free(w->order);free(w->cscales);free(w->bf16_views);free(w);
+       (w->bf16_count && !w->bf16_views) || !w->fp8_prefill || !seen) {
+        free(seen);free(w->spans);free(w->order);free(w->cscales);free(w->bf16_views);free(w->fp8_prefill);free(w);
         return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate Qwen4Exp resident tensor catalogue");
     }
     collect_state cs={0};s=collect_all(model,seen,w->order,&cs,e);free(seen);
-    if(s!=LIE_OK) {free(w->spans);free(w->order);free(w->cscales);free(w->bf16_views);free(w);return s;}
+    if(s!=LIE_OK) {free(w->spans);free(w->order);free(w->cscales);free(w->bf16_views);free(w->fp8_prefill);free(w);return s;}
     cscale_plan scales={0};s=collect_cscales(model,&scales,e);
-    if(s!=LIE_OK) {free(w->spans);free(w->order);free(w->cscales);free(w->bf16_views);free(w);return s;}
+    if(s!=LIE_OK) {free(w->spans);free(w->order);free(w->cscales);free(w->bf16_views);free(w->fp8_prefill);free(w);return s;}
     bf16_view_plan casts={0};s=collect_bf16_views(model,&casts,e);
-    if(s!=LIE_OK) {free(w->spans);free(w->order);free(w->cscales);free(w->bf16_views);free(w);return s;}
+    if(s!=LIE_OK) {free(w->spans);free(w->order);free(w->cscales);free(w->bf16_views);free(w->fp8_prefill);free(w);return s;}
     if(cs.count!=w->resident_count || cs.bytes!=w->source_bytes ||
        scales.count!=w->cscale_count || scales.bytes!=w->cscale_bytes ||
        casts.count!=w->bf16_count || casts.bytes!=w->bf16_bytes) {
-        free(w->spans);free(w->order);free(w->cscales);free(w->bf16_views);free(w);
+        free(w->spans);free(w->order);free(w->cscales);free(w->bf16_views);free(w->fp8_prefill);free(w);
         return fail(e,LIE_BACKEND_FAILED,"Qwen4Exp resident plan changed while creating its owner");
     }
     memcpy(w->cscales,scales.entries,(size_t)scales.count*sizeof(*w->cscales));
     if(casts.count)memcpy(w->bf16_views,casts.entries,(size_t)casts.count*sizeof(*w->bf16_views));
     s=collect_projection_bundles(model,w->tensor_count,w->projection_bundles,&w->projection_bundle_count,e);
     if(s!=LIE_OK) {
-        free(w->spans);free(w->order);free(w->cscales);free(w->bf16_views);free(w);return s;
+        free(w->spans);free(w->order);free(w->cscales);free(w->bf16_views);free(w->fp8_prefill);free(w);return s;
     }
     lie_cuda_weight_source_options source_options={.max_loans=2,
         .metadata_budget_bytes=o->metadata_budget_bytes};
@@ -720,7 +756,10 @@ lie_status lie_cuda_qwen4exp_weights_view(const lie_cuda_qwen4exp_weights *w,
     lie_cuda_span encoded=w->spans[t->index];
     if(!encoded.data || encoded.bytes!=info->data_bytes)
         return fail(e,LIE_BACKEND_FAILED,"Qwen4Exp resident tensor span differs from its GGUF descriptor");
-    lie_cuda_qwen4exp_tensor_view value={.encoded=encoded,.type=info->type,.rank=info->rank};
+    lie_cuda_qwen4exp_tensor_view value={.encoded=encoded,.type=info->type,
+        .rank=info->rank,.owner=(lie_cuda_qwen4exp_weights *)w,.source=t,
+        .fp8_prefill_budget_bytes=w->fp8_prefill_budget_bytes,
+        .profile=&((lie_cuda_qwen4exp_weights *)w)->profile};
     memcpy(value.dimensions,info->dimensions,sizeof(value.dimensions));
     *out=value;return LIE_OK;
 }
@@ -743,7 +782,8 @@ lie_status lie_cuda_qwen4exp_weights_norm_view(const lie_cuda_qwen4exp_weights *
         return fail(e,LIE_BACKEND_FAILED,"Qwen4Exp cscale view exceeds its retained gamma arena");
     lie_cuda_qwen4exp_tensor_view value={
         .encoded={(unsigned char *)w->cscale_arena.data+(size_t)entry->offset,entry->bytes},
-        .type=LIE_GGUF_F32,.rank=entry->rank};
+        .type=LIE_GGUF_F32,.rank=entry->rank,
+        .profile=&((lie_cuda_qwen4exp_weights *)w)->profile};
     memcpy(value.dimensions,info->dimensions,sizeof(value.dimensions));
     *out=value;return LIE_OK;
 }
@@ -774,9 +814,231 @@ lie_status lie_cuda_qwen4exp_weights_bf16_view(const lie_cuda_qwen4exp_weights *
         return fail(e,LIE_BACKEND_FAILED,"Qwen4Exp BF16 cast view exceeds its retained arena");
     lie_cuda_qwen4exp_tensor_view value={
         .encoded={(unsigned char *)w->bf16_arena.data+(size_t)entry->offset,entry->bytes},
-        .type=LIE_GGUF_BF16,.rank=entry->rank};
+        .type=LIE_GGUF_BF16,.rank=entry->rank,
+        .profile=&((lie_cuda_qwen4exp_weights *)w)->profile};
     memcpy(value.dimensions,info->dimensions,sizeof(value.dimensions));
     *out=value;return LIE_OK;
+}
+lie_status lie_cuda_qwen4exp_weights_fp8_prefill_view(
+    lie_cuda_qwen4exp_weights *w,const lie_qwen4exp_tensor *t,void *stream,
+    lie_cuda_qwen4exp_fp8_prefill_view *out,lie_error *e) {
+    if(!w || !t || !t->info || !stream || !out || t->index>=w->tensor_count)
+        return fail(e,LIE_INVALID,"Invalid Qwen4Exp FP8 prefill weight request");
+    if(!owner(w))return fail(e,LIE_WRONG_OWNER,"Qwen4Exp FP8 prefill weights belong to another creator");
+    if(!w->loaded || w->failed)
+        return fail(e,LIE_INVALID,"Qwen4Exp FP8 prefill staging requires loaded original weights");
+    if(!w->fp8_prefill_budget_bytes)
+        return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp FP8 prefill staging was not admitted");
+    const lie_gguf_file *file=lie_qwen4exp_gguf_file(w->model);
+    const lie_gguf_tensor_info *info=lie_gguf_tensor_at(file,t->index);
+    if(info!=t->info)return fail(e,LIE_INVALID,"Qwen4Exp FP8 prefill tensor belongs to another model");
+    if(info->type!=LIE_GGUF_Q8_0 || info->rank!=2 ||
+       !info->dimensions[0] || !info->dimensions[1] ||
+       info->dimensions[0]>UINT32_MAX || info->dimensions[1]>UINT32_MAX ||
+       info->dimensions[1]>UINT32_MAX-127u || info->dimensions[0]%64u)
+        return fail(e,LIE_UNSUPPORTED,"FP8 prefill staging requires a K64-aligned Q8_0 matrix");
+    fp8_prefill_entry *entry=find_fp8_prefill(w->fp8_prefill,w->tensor_count,
+        (uint32_t)t->index);
+    if(entry) {
+        if(entry->denied) {
+            lie_qwen4exp_profile_increment(&w->profile.fp8_budget_denials);
+            return fail(e,LIE_RESOURCE_LIMIT,
+                "Qwen4Exp FP8 prefill sidecar was skipped at the admitted budget");
+        }
+        if(!entry->ready)return fail(e,LIE_BACKEND_FAILED,"Qwen4Exp FP8 prefill sidecar is incomplete");
+        if(entry->stream!=stream)
+            return fail(e,LIE_INVALID,"Qwen4Exp FP8 prefill sidecar must stay on its staging stream");
+        *out=(lie_cuda_qwen4exp_fp8_prefill_view){entry->fp8_weights,
+            entry->group_scales,entry->n,entry->npad,entry->k};
+        lie_qwen4exp_profile_increment(&w->profile.fp8_hits);
+        return LIE_OK;
+    }
+    const uint32_t n=(uint32_t)info->dimensions[1],k=(uint32_t)info->dimensions[0];
+    const uint32_t npad=(n+127u)&~127u;
+    lie_cuda_span source=w->spans[t->index];
+    if(!source.data || source.bytes!=info->data_bytes)
+        return fail(e,LIE_BACKEND_FAILED,"Qwen4Exp FP8 prefill source Q8_0 view is missing");
+    lie_cuda_q8_0_stage_fp8_args stage={.abi_version=1u,
+        .struct_bytes=sizeof(stage),.n=n,.npad=npad,.k=k,.stream=stream,
+        .q8_0=source};
+    lie_cuda_q8_0_stage_fp8_sizes sizes;
+    lie_status s=lie_cuda_q8_0_stage_fp8_plan(&stage,&sizes,e);if(s!=LIE_OK)return s;
+    if(sizes.fp8_bytes>UINT64_MAX-sizes.group_scale_bytes)
+        return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp FP8 prefill sidecar size overflows");
+    const uint64_t allocation_bytes=sizes.fp8_bytes+sizes.group_scale_bytes;
+    if(w->fp8_prefill_bytes>w->fp8_prefill_budget_bytes ||
+       w->resident_bytes>w->resident_budget_bytes ||
+       w->packed_expert_bytes>w->resident_budget_bytes-w->resident_bytes ||
+       w->fp8_prefill_bytes>w->resident_budget_bytes-w->resident_bytes-w->packed_expert_bytes ||
+       allocation_bytes>w->fp8_prefill_budget_bytes-w->fp8_prefill_bytes ||
+       allocation_bytes>w->resident_budget_bytes-w->resident_bytes-w->packed_expert_bytes-w->fp8_prefill_bytes) {
+        entry=&w->fp8_prefill[t->index];
+        entry->tensor_index=(uint32_t)t->index;entry->denied=1u;
+        lie_qwen4exp_profile_increment(&w->profile.fp8_budget_denials);
+        return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp FP8 prefill sidecar exceeds its admitted budget");
+    }
+    void *allocation=NULL;
+    s=lie_cuda_memory_allocate(w->memory,allocation_bytes,&allocation,e);
+    if(s!=LIE_OK)return s;
+    if(!allocation)return fail(e,LIE_BACKEND_FAILED,
+        "Qwen4Exp FP8 prefill allocator returned an empty sidecar");
+    entry=&w->fp8_prefill[t->index];
+    entry->tensor_index=(uint32_t)t->index;entry->n=n;entry->npad=npad;entry->k=k;
+    entry->allocation=(lie_cuda_span){allocation,allocation_bytes};entry->stream=stream;
+    entry->fp8_weights=(lie_cuda_span){allocation,sizes.fp8_bytes};
+    entry->group_scales=(lie_cuda_span){(unsigned char*)allocation+sizes.fp8_bytes,
+        sizes.group_scale_bytes};
+    stage.fp8=entry->fp8_weights;stage.group_scale=entry->group_scales;
+    s=lie_cuda_q8_0_stage_fp8_enqueue(&stage,e);
+    if(s!=LIE_OK) {
+        lie_qwen4exp_profile_increment(&w->profile.fp8_stage_failures);
+        lie_status retired=lie_cuda_memory_retire(w->memory,
+            (lie_cache_buffer){allocation,allocation_bytes},e);
+        if(retired==LIE_OK)*entry=(fp8_prefill_entry){0};
+        else w->fp8_prefill_bytes+=allocation_bytes;
+        return retired==LIE_OK?s:retired;
+    }
+    entry->ready=1u;w->fp8_prefill_bytes+=allocation_bytes;
+    lie_qwen4exp_profile_increment(&w->profile.fp8_stages);
+    *out=(lie_cuda_qwen4exp_fp8_prefill_view){entry->fp8_weights,
+        entry->group_scales,n,npad,k};
+    return LIE_OK;
+}
+static lie_status packed_layer_plan(lie_cuda_qwen4exp_weights *w,uint32_t layer,
+    lie_expert_pack_layout *pair,lie_expert_pack_layout *down,
+    uint32_t *experts,uint64_t *pair_bytes,uint64_t *total,lie_error *e) {
+    const lie_qwen4exp_config *c=lie_qwen4exp_gguf_config(w->model);
+    const lie_qwen4exp_layer *l=c&&layer<c->trunk_layers?
+        lie_qwen4exp_gguf_layer(w->model,layer):NULL;
+    if(!l || layer>=LIE_QWEN4EXP_Q2_LAYERS)
+        return fail(e,LIE_INVALID,"Invalid Qwen4Exp packed expert layer");
+    const lie_gguf_tensor_info *g=l->gate_experts.info,*u=l->up_experts.info,
+        *d=l->down_experts.info;
+    if(!g || !u || !d || g->type!=LIE_GGUF_IQ2_XXS ||
+       u->type!=LIE_GGUF_IQ2_XXS || d->type!=LIE_GGUF_Q2_K ||
+       g->rank!=3u || u->rank!=3u || d->rank!=3u ||
+       g->dimensions[0]!=u->dimensions[0] ||
+       g->dimensions[1]!=u->dimensions[1] ||
+       g->dimensions[2]!=u->dimensions[2] ||
+       g->dimensions[0]!=d->dimensions[1] ||
+       g->dimensions[1]!=c->expert_width ||
+       g->dimensions[2]!=c->experts || d->dimensions[2]!=c->experts ||
+       d->dimensions[0]!=c->down_physical_width ||
+       g->dimensions[0]>UINT32_MAX || d->dimensions[0]>UINT32_MAX ||
+       g->dimensions[1]>UINT32_MAX || d->dimensions[1]>UINT32_MAX)
+        return fail(e,LIE_INVALID,"Packed expert descriptors differ from the original Q2 catalogue");
+    lie_status s=lie_expert_pack_plan(LIE_EXPERT_PACK_IQ2_PAIR,
+        (uint32_t)g->dimensions[1],(uint32_t)g->dimensions[0],
+        (uint32_t)g->dimensions[0],pair,e);
+    if(s!=LIE_OK)return s;
+    s=lie_expert_pack_plan(LIE_EXPERT_PACK_Q2_DOWN,
+        (uint32_t)d->dimensions[1],(uint32_t)d->dimensions[0],
+        c->down_logical_width,down,e);
+    if(s!=LIE_OK)return s;
+    const uint64_t n=c->experts;
+    if(!n || n>UINT32_MAX || pair->source_bytes>UINT64_MAX/n ||
+       down->source_bytes>UINT64_MAX/n ||
+       g->data_bytes!=pair->source_bytes*n ||
+       u->data_bytes!=pair->source_bytes*n ||
+       d->data_bytes!=down->source_bytes*n ||
+       pair->packed_bytes>UINT64_MAX/n || down->packed_bytes>UINT64_MAX/n)
+        return fail(e,LIE_INVALID,"Packed expert extent differs from original GGUF bytes");
+    *pair_bytes=pair->packed_bytes*n;
+    if(down->packed_bytes*n>UINT64_MAX-*pair_bytes)
+        return fail(e,LIE_RESOURCE_LIMIT,"Packed expert layer extent overflows");
+    *total=*pair_bytes+down->packed_bytes*n;
+    *experts=(uint32_t)n;
+    return LIE_OK;
+}
+lie_status lie_cuda_qwen4exp_weights_packed_experts_view(
+    lie_cuda_qwen4exp_weights *w,uint32_t layer,
+    lie_cuda_qwen4exp_packed_experts_view *out,lie_error *e) {
+    if(!w || !out)return fail(e,LIE_INVALID,"Invalid packed expert view request");
+    if(!owner(w))return fail(e,LIE_WRONG_OWNER,"Packed experts belong to another creator");
+    if(!w->loaded || w->failed)
+        return fail(e,LIE_INVALID,"Packed experts require loaded original weights");
+    lie_expert_pack_layout pair,down;
+    uint32_t experts;uint64_t pair_bytes,total;
+    lie_status s=packed_layer_plan(w,layer,&pair,&down,&experts,&pair_bytes,&total,e);
+    if(s!=LIE_OK)return s;
+    packed_expert_entry *entry=&w->packed_experts[layer];
+    if(entry->allocation.data) {
+        if(!entry->ready)
+            return fail(e,LIE_BACKEND_FAILED,"Packed expert sidecar is incomplete; release it before retry");
+    } else {
+        /* FP8 ceiling is reserved even when its sidecars have not been built. */
+        if(w->resident_bytes>w->resident_budget_bytes ||
+           w->fp8_prefill_budget_bytes>w->resident_budget_bytes-w->resident_bytes ||
+           w->packed_expert_bytes>w->resident_budget_bytes-w->resident_bytes-w->fp8_prefill_budget_bytes ||
+           total>w->resident_budget_bytes-w->resident_bytes-w->fp8_prefill_budget_bytes-w->packed_expert_bytes ||
+           total>SIZE_MAX || pair.host_staging_bytes>SIZE_MAX ||
+           down.host_staging_bytes>SIZE_MAX)
+            return fail(e,LIE_RESOURCE_LIMIT,"Packed expert layer exceeds the admitted resident or host staging budget");
+        const uint64_t scratch_bytes=pair.host_staging_bytes>down.host_staging_bytes?
+            pair.host_staging_bytes:down.host_staging_bytes;
+        unsigned char *scratch=malloc((size_t)scratch_bytes);
+        if(!scratch)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate bounded packed expert staging");
+        void *device=NULL;
+        s=lie_cuda_memory_allocate(w->memory,total,&device,e);
+        if(s!=LIE_OK) {free(scratch);return s;}
+        if(!device) {free(scratch);return fail(e,LIE_BACKEND_FAILED,
+            "Packed expert allocator returned an empty sidecar");}
+        entry->allocation=(lie_cuda_span){device,total};entry->gate_up=pair;
+        entry->down=down;entry->pair_bytes=pair_bytes;entry->experts=experts;
+        w->packed_expert_bytes+=total;
+        const lie_qwen4exp_layer *l=lie_qwen4exp_gguf_layer(w->model,layer);
+        const lie_gguf_file *file=lie_qwen4exp_gguf_file(w->model);
+        for(uint32_t expert=0;expert<experts;++expert) {
+            unsigned char *src0=scratch,*src1=src0+(size_t)pair.source_bytes;
+            unsigned char *packed=src1+(size_t)pair.source_bytes;
+            s=lie_gguf_tensor_read(file,l->gate_experts.index,
+                (uint64_t)expert*pair.source_bytes,src0,(size_t)pair.source_bytes,e);
+            if(s!=LIE_OK)break;
+            s=lie_gguf_tensor_read(file,l->up_experts.index,
+                (uint64_t)expert*pair.source_bytes,src1,(size_t)pair.source_bytes,e);
+            if(s!=LIE_OK)break;
+            s=lie_expert_pack(&pair,src0,src1,packed,(size_t)pair.packed_bytes,e);
+            if(s!=LIE_OK)break;
+            cudaError_t code=cudaMemcpy((unsigned char *)device+(uint64_t)expert*pair.packed_bytes,
+                packed,(size_t)pair.packed_bytes,cudaMemcpyHostToDevice);
+            if(code!=cudaSuccess) {s=fail(e,LIE_BACKEND_FAILED,cudaGetErrorString(code));break;}
+            packed=src0+(size_t)down.source_bytes;
+            s=lie_gguf_tensor_read(file,l->down_experts.index,
+                (uint64_t)expert*down.source_bytes,src0,(size_t)down.source_bytes,e);
+            if(s!=LIE_OK)break;
+            s=lie_expert_pack(&down,src0,NULL,packed,(size_t)down.packed_bytes,e);
+            if(s!=LIE_OK)break;
+            code=cudaMemcpy((unsigned char *)device+pair_bytes+(uint64_t)expert*down.packed_bytes,
+                packed,(size_t)down.packed_bytes,cudaMemcpyHostToDevice);
+            if(code!=cudaSuccess) {s=fail(e,LIE_BACKEND_FAILED,cudaGetErrorString(code));break;}
+        }
+        free(scratch);
+        if(s!=LIE_OK) {
+            lie_status retired=lie_cuda_qwen4exp_weights_packed_experts_release(w,layer,e);
+            return retired==LIE_OK?s:retired;
+        }
+        entry->ready=1u;
+    }
+    *out=(lie_cuda_qwen4exp_packed_experts_view){
+        .gate_up={entry->allocation.data,entry->pair_bytes},
+        .down={(unsigned char *)entry->allocation.data+entry->pair_bytes,
+               entry->allocation.bytes-entry->pair_bytes},
+        .gate_up_layout=entry->gate_up,.down_layout=entry->down,
+        .experts=entry->experts,.layer=layer};
+    return LIE_OK;
+}
+lie_status lie_cuda_qwen4exp_weights_packed_experts_release(
+    lie_cuda_qwen4exp_weights *w,uint32_t layer,lie_error *e) {
+    if(!w || layer>=LIE_QWEN4EXP_Q2_LAYERS)
+        return fail(e,LIE_INVALID,"Invalid packed expert release request");
+    if(!owner(w))return fail(e,LIE_WRONG_OWNER,"Packed experts belong to another creator");
+    packed_expert_entry *entry=&w->packed_experts[layer];
+    if(!entry->allocation.data)return LIE_OK;
+    lie_status s=lie_cuda_memory_retire(w->memory,
+        (lie_cache_buffer){entry->allocation.data,entry->allocation.bytes},e);
+    if(s!=LIE_OK)return s;
+    w->packed_expert_bytes-=entry->allocation.bytes;
+    *entry=(packed_expert_entry){0};return LIE_OK;
 }
 lie_status lie_cuda_qwen4exp_weights_snapshot(const lie_cuda_qwen4exp_weights *w,
     lie_cuda_qwen4exp_weights_state *out,lie_error *e) {
@@ -788,9 +1050,31 @@ lie_status lie_cuda_qwen4exp_weights_snapshot(const lie_cuda_qwen4exp_weights *w
         .bf16_views_ready=w->bf16_ready,.cscale_bytes=w->cscale_bytes,
         .bf16_view_bytes=w->bf16_bytes,
         .loaded_tensors=w->loaded_count,.resident_tensors=w->resident_count,
-        .resident_bytes=w->resident_bytes,.loaded_bytes=w->loaded_bytes,
-        .ple_file_bytes=w->ple_file_bytes};
+        .resident_bytes=w->resident_bytes+w->fp8_prefill_bytes+w->packed_expert_bytes,
+        .loaded_bytes=w->loaded_bytes+w->fp8_prefill_bytes+w->packed_expert_bytes,
+        .ple_file_bytes=w->ple_file_bytes,
+        .fp8_prefill_budget_bytes=w->fp8_prefill_budget_bytes,
+        .fp8_prefill_bytes=w->fp8_prefill_bytes,
+        .packed_expert_bytes=w->packed_expert_bytes};
     return LIE_OK;
+}
+lie_status lie_cuda_qwen4exp_weights_profile_snapshot(const lie_cuda_qwen4exp_weights *w,
+    lie_qwen4exp_dispatch_profile *out,lie_error *e) {
+    if(!w||!out)return fail(e,LIE_INVALID,"Missing Qwen4Exp dispatch profile");
+    if(!owner(w))return fail(e,LIE_WRONG_OWNER,"Qwen4Exp dispatch profile belongs to another creator");
+    *out=w->profile;return LIE_OK;
+}
+lie_status lie_cuda_qwen4exp_weights_profile_reset(lie_cuda_qwen4exp_weights *w,lie_error *e) {
+    if(!w)return fail(e,LIE_INVALID,"Missing Qwen4Exp dispatch profile");
+    if(!owner(w))return fail(e,LIE_WRONG_OWNER,"Qwen4Exp dispatch profile belongs to another creator");
+    if(w->profile.capturing)return fail(e,LIE_INVALID,"Cannot reset a capturing Qwen4Exp profile");
+    memset(&w->profile,0,sizeof(w->profile));return LIE_OK;
+}
+lie_status lie_cuda_qwen4exp_weights_profile_capture(lie_cuda_qwen4exp_weights *w,
+    uint32_t capturing,lie_error *e) {
+    if(!w||capturing>1u)return fail(e,LIE_INVALID,"Invalid Qwen4Exp profile capture scope");
+    if(!owner(w))return fail(e,LIE_WRONG_OWNER,"Qwen4Exp dispatch profile belongs to another creator");
+    w->profile.capturing=capturing;return LIE_OK;
 }
 lie_status lie_cuda_qwen4exp_weights_close(lie_cuda_qwen4exp_weights **out,lie_error *e) {
     if(!out)return fail(e,LIE_INVALID,"Missing Qwen4Exp CUDA weight close handle");
@@ -828,6 +1112,18 @@ lie_status lie_cuda_qwen4exp_weights_close(lie_cuda_qwen4exp_weights **out,lie_e
         if(s!=LIE_OK)return s;
         w->bf16_arena=(lie_cuda_span){0};
     }
+    for(uint32_t i=0;i<w->tensor_count;++i) {
+        fp8_prefill_entry *entry=&w->fp8_prefill[i];
+        if(!entry->allocation.data)continue;
+        lie_status s=lie_cuda_memory_retire(w->memory,
+            (lie_cache_buffer){entry->allocation.data,entry->allocation.bytes},e);
+        if(s!=LIE_OK)return s;
+        *entry=(fp8_prefill_entry){0};
+    }
+    for(uint32_t i=0;i<LIE_QWEN4EXP_Q2_LAYERS;++i) {
+        lie_status s=lie_cuda_qwen4exp_weights_packed_experts_release(w,i,e);
+        if(s!=LIE_OK)return s;
+    }
     lie_status s=lie_cuda_weight_source_close(&w->source,e);if(s!=LIE_OK)return s;
-    free(w->spans);free(w->order);free(w->cscales);free(w->bf16_views);free(w);*out=NULL;return LIE_OK;
+    free(w->spans);free(w->order);free(w->cscales);free(w->bf16_views);free(w->fp8_prefill);free(w);*out=NULL;return LIE_OK;
 }

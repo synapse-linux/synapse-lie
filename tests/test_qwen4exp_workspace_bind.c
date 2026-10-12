@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/cuda_qwen4exp_workspace.h"
+#include "lie/cuda_q8_0_mm.h"
 #include <assert.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -270,9 +271,33 @@ int main(void) {
     assert(qsa_ffn_final&&qsa_ffn_final->request.last_use==4u&&
         (head_up_output->offset+head_up_output->request.bytes<=qsa_ffn_final->offset||
          qsa_ffn_final->offset+qsa_ffn_final->request.bytes<=head_up_output->offset));
+    uint64_t expected_q8_partials=0u;uint32_t expected_q8_split=0u;
+    assert(lie_cuda_q8_0_mm_partial_bytes(ROWS,320u,10240u,
+        &expected_q8_partials,&expected_q8_split,&error)==LIE_OK);
+#ifdef LIE_Q8_K64_DECODE
+    uint64_t expected_k64_partials=0u;uint32_t expected_k64_split=0u;
+    assert(lie_cuda_q8_0_mm_k64_decode_partial_bytes(ROWS,320u,10240u,
+        &expected_k64_partials,&expected_k64_split,&error)==LIE_OK);
+    if(expected_k64_partials>expected_q8_partials)
+        expected_q8_partials=expected_k64_partials;
+    const uint32_t projection_shapes[][2]={{2560u,512u},{2560u,10240u},
+        {2560u,2560u},{10240u,320u}};
+    for(uint32_t i=0;i<sizeof(projection_shapes)/sizeof(projection_shapes[0]);++i) {
+        uint64_t source_bytes=0u,k64_bytes=0u;uint32_t source_split=0u,k64_split=0u;
+        assert(lie_cuda_q8_0_mm_partial_bytes(ROWS,projection_shapes[i][1],
+            projection_shapes[i][0],&source_bytes,&source_split,&error)==LIE_OK);
+        assert(lie_cuda_q8_0_mm_k64_decode_partial_bytes(ROWS,
+            projection_shapes[i][1],projection_shapes[i][0],&k64_bytes,
+            &k64_split,&error)==LIE_OK);
+        if(source_bytes>expected_q8_partials)expected_q8_partials=source_bytes;
+        if(k64_bytes>expected_q8_partials)expected_q8_partials=k64_bytes;
+    }
+#else
+    assert(expected_q8_partials==32u*ROWS*320u*4u);
+#endif
     assert(q8_partials&&q8_partials->request.first_use==0u&&
-        q8_partials->request.last_use==4u&&q8_partials->request.bytes==
-        32u*ROWS*320u*4u);
+        q8_partials->request.last_use==4u&&
+        q8_partials->request.bytes==expected_q8_partials);
     lie_cuda_memory memory={.stream=&stream_marker};
     lie_cuda_qwen4exp_workspace *owner=NULL;
     assert(lie_cuda_qwen4exp_workspace_create(&memory,&layout,&owner,&error)==LIE_OK);

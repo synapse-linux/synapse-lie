@@ -13,7 +13,7 @@
 extern "C" {
 #endif
 
-#define LIE_CUDA_QWEN4EXP_RUNTIME_ABI 7u
+#define LIE_CUDA_QWEN4EXP_RUNTIME_ABI 8u
 typedef struct lie_cuda_qwen4exp_runtime lie_cuda_qwen4exp_runtime;
 typedef struct {
     uint32_t abi_version,struct_bytes;
@@ -37,8 +37,9 @@ typedef struct {
     uint32_t reserved;
     /* Number of independently admitted request States sharing this model,
      * graph/workspace and CUDA queue. Zero preserves one slot. Multi-slot
-     * admission reserves joined-decode QSA/head/PLE resources, but until the
-     * cohort runtime entry is wired, request windows still execute serially. */
+     * admission reserves joined-decode QSA/head/PLE resources. Ordinary
+     * windows remain single-request; begin_decode_cohort joins one decode row
+     * per selected slot. Mixed-phase/multi-row cohort windows are unsupported. */
     uint32_t state_slots;
 } lie_cuda_qwen4exp_runtime_options;
 typedef enum {
@@ -61,6 +62,7 @@ typedef struct {
     uint32_t committed,vocabulary,output_f32,mode,active_slot,state_slots;
     uint64_t generation,workspace_bytes,ple_scratch_bytes;
     lie_status last_error;
+    lie_qwen4exp_graph_profile graphs;
 } lie_cuda_qwen4exp_runtime_status;
 
 /* C17 forward/session owner shared by direct benchmark, server and other

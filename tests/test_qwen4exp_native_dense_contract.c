@@ -4,11 +4,47 @@
 #include "lie/cuda_qwen4exp_linear.h"
 #include "lie/cuda_qwen_bf16_mm.h"
 #include "lie/cuda_q8_0_mm.h"
+#include "lie/cuda_modelopt_prefill8w.h"
 #include <assert.h>
 #include <stdint.h>
 
-static uint32_t native_calls, bf16_calls, q8_calls, expected_split;
+static uint32_t native_calls, bf16_calls, q8_calls, q8_k64_calls,
+    q8_k64_guarded_calls, expected_split;
 static lie_cuda_span expected_partials;
+static uint32_t fp8_prefill_order;
+static uint32_t fp8_weight_stage_calls;
+
+lie_status lie_cuda_qwen4exp_weights_fp8_prefill_view(
+    lie_cuda_qwen4exp_weights *owner,const lie_qwen4exp_tensor *tensor,
+    void *stream,lie_cuda_qwen4exp_fp8_prefill_view *out,lie_error *e) {
+    (void)e;
+    assert(owner==(lie_cuda_qwen4exp_weights *)(uintptr_t)0xabcdef00u);
+    assert(tensor&&tensor->info&&tensor->info->type==LIE_GGUF_Q8_0);
+    assert(stream==(void *)(uintptr_t)1u&&out);
+    ++fp8_weight_stage_calls;
+    *out=(lie_cuda_qwen4exp_fp8_prefill_view){
+        .fp8_weights={(void *)(uintptr_t)0x80000000u,512u*2560u},
+        .group_scales={(void *)(uintptr_t)0x90000000u,512u*40u*2u},
+        .n=512u,.npad=512u,.k=2560u};
+    return LIE_OK;
+}
+
+lie_status lie_cuda_modelopt_quantize8_enqueue(
+    const lie_cuda_modelopt_quantize8_args *a,lie_error *e) {
+    lie_cuda_modelopt_quantize8_sizes z;
+    assert(fp8_prefill_order==0u);
+    lie_status s=lie_cuda_modelopt_quantize8_validate(a,&z,e);
+    if(s==LIE_OK)fp8_prefill_order=1u;
+    return s;
+}
+lie_status lie_cuda_modelopt_prefill8w_enqueue(
+    const lie_cuda_modelopt_prefill8w_args *a,lie_error *e) {
+    lie_cuda_modelopt_prefill8w_sizes z;
+    assert(fp8_prefill_order==1u);
+    lie_status s=lie_cuda_modelopt_prefill8w_validate(a,&z,e);
+    if(s==LIE_OK)fp8_prefill_order=2u;
+    return s;
+}
 
 lie_status lie_cuda_qwen4exp_scalar_mm_enqueue(
     const lie_cuda_qwen4exp_scalar_mm_args *a, lie_error *e) {
@@ -42,6 +78,20 @@ lie_status lie_cuda_q8_0_mm_enqueue(const lie_cuda_q8_0_mm_args *a, lie_error *e
 lie_status lie_cuda_q8_0_mm_guarded_enqueue(
     const lie_cuda_q8_0_mm_args *a, lie_cuda_span guard, lie_error *e) {
     (void)a; (void)guard; (void)e; assert(0); return LIE_INVALID;
+}
+lie_status lie_cuda_q8_0_mm_k64_decode_enqueue(
+    const lie_cuda_q8_0_mm_args *a,lie_error *e) {
+    lie_cuda_q8_0_mm_sizes z;
+    assert(a->mode==LIE_CUDA_QMM_DECODE&&a->m==1u&&a->n==512u&&a->k==2560u);
+    assert(lie_cuda_q8_0_mm_validate(a,&z,e)==LIE_OK);
+    ++q8_k64_calls;return LIE_OK;
+}
+lie_status lie_cuda_q8_0_mm_k64_decode_guarded_enqueue(
+    const lie_cuda_q8_0_mm_args *a,lie_cuda_span guard,lie_error *e) {
+    lie_cuda_q8_0_mm_sizes z;
+    assert(a->mode==LIE_CUDA_QMM_DECODE&&guard.data&&guard.bytes==4u);
+    assert(lie_cuda_q8_0_mm_guard_validate(a,guard,&z,e)==LIE_OK);
+    ++q8_k64_guarded_calls;return LIE_OK;
 }
 
 static lie_cuda_span span(uintptr_t address, uint64_t bytes) {
@@ -118,12 +168,96 @@ int main(void) {
     a.output = span(0x30000000u, 512u * sizeof(float));
     assert(lie_cuda_qwen4exp_dense_mm_enqueue(&w, a.m, a.input_stride,
         a.x, a.output, a.output_f32, a.stream, &e) == LIE_OK);
+#ifdef LIE_Q8_K64_DECODE
+    assert(q8_calls==0u&&q8_k64_calls==1u);
+#else
     assert(q8_calls == 1u);
+#endif
+    assert(lie_cuda_qwen4exp_dense_mm_k64_decode_enqueue_with_partials(&w,
+        a.m,a.input_stride,a.x,a.output,a.output_f32,a.stream,(lie_cuda_span){0},
+        &e)==LIE_OK);
+#ifdef LIE_Q8_K64_DECODE
+    assert(q8_k64_calls==2u&&q8_calls==0u);
+#else
+    assert(q8_k64_calls==1u&&q8_calls==1u);
+#endif
+    assert(lie_cuda_qwen4exp_dense_mm_k64_decode_guarded_enqueue_with_partials(&w,
+        a.m,a.input_stride,a.x,a.output,a.output_f32,a.stream,span(0x60000000u,4u),
+        (lie_cuda_span){0},&e)==LIE_OK);
+    assert(q8_k64_guarded_calls==1u);
+
+    /* The adapted W8A8 path validates original Q8_0 dimensions and reuses
+     * caller-owned FP8 weights, quantizing the chunk before its FP8 MMA. */
+    a.m=129u;a.input_stride=2560u;a.output_f32=0u;
+    a.x=span(0x10000000u,(uint64_t)a.m*a.input_stride*2u);
+    const lie_cuda_span x8=span(0x20000000u,(uint64_t)a.m*2560u);
+    const lie_cuda_span row_scale=span(0x30000000u,(uint64_t)a.m*4u);
+    const lie_cuda_span fp8_weights=span(0x40000000u,512u*2560u);
+    const lie_cuda_span fp8_groups=span(0x60000000u,512u*40u*2u);
+    a.output=span(0x70000000u,(uint64_t)a.m*512u*2u);
+    w.dimensions[0]=2560u;w.dimensions[1]=512u;
+    w.encoded=span(0x50000000u,(uint64_t)512u*(2560u/32u)*34u);
+    assert(lie_cuda_qwen4exp_dense_q8_fp8_prefill_validate(&w,a.m,
+        a.input_stride,512u,1u,a.x,x8,row_scale,fp8_weights,fp8_groups,
+        a.output,a.output_f32,a.stream,&e)==LIE_OK);
+    assert(lie_cuda_qwen4exp_dense_q8_fp8_prefill_enqueue(&w,a.m,
+        a.input_stride,512u,1u,a.x,x8,row_scale,fp8_weights,fp8_groups,
+        a.output,a.output_f32,a.stream,&e)==LIE_OK);
+    assert(fp8_prefill_order==2u);
+
+    /* An explicitly budgeted owner view selects the adapted TensorFold
+     * algorithm only for Q8 prefill. The original decoder Q8 dispatch above
+     * remains unchanged, and the projection workspace supplies x8 plus F32
+     * row-scale staging without a runtime allocation. */
+    lie_gguf_tensor_info info={.type=LIE_GGUF_Q8_0,.rank=2u,
+        .data_bytes=w.encoded.bytes,.dimensions={2560u,512u}};
+    lie_qwen4exp_tensor source={.index=0u,.info=&info};
+    w.owner=(lie_cuda_qwen4exp_weights *)(uintptr_t)0xabcdef00u;
+    lie_qwen4exp_dispatch_profile profile={0};w.profile=&profile;
+    w.source=&source;w.fp8_prefill_budget_bytes=1u;
+    a.partials=span(0xa0000000u,(uint64_t)a.m*a.k+(uint64_t)a.m*4u);
+    fp8_prefill_order=0u;
+    const uint32_t q8_calls_before_fp8=q8_calls;
+    assert(lie_cuda_qwen4exp_dense_mm_validate_with_partials_mode(&w,a.m,
+        a.input_stride,a.x,a.output,a.output_f32,a.stream,a.partials,
+        LIE_CUDA_QMM_PREFILL,&e)==LIE_OK);
+    assert(!profile.count&&!fp8_weight_stage_calls);
+    assert(lie_cuda_qwen4exp_dense_mm_enqueue_with_partials_mode(&w,a.m,
+        a.input_stride,a.x,a.output,a.output_f32,a.stream,a.partials,
+        LIE_CUDA_QMM_PREFILL,&e)==LIE_OK);
+    assert(fp8_weight_stage_calls==1u&&fp8_prefill_order==2u&&
+        q8_calls==q8_calls_before_fp8);
+    assert(profile.count==1u&&profile.bins[0].direct==1u&&
+        !profile.bins[0].captured&&profile.bins[0].key[0]==LIE_CUDA_QMM_PREFILL&&
+        profile.bins[0].key[5]==LIE_Q4_PATH_FP8&&
+        profile.bins[0].key[6]==LIE_Q4_FP8_SELECTED);
+    profile.capturing=1u;fp8_prefill_order=0u;
+    assert(lie_cuda_qwen4exp_dense_mm_enqueue_with_partials_mode(&w,a.m,
+        a.input_stride,a.x,a.output,a.output_f32,a.stream,a.partials,
+        LIE_CUDA_QMM_PREFILL,&e)==LIE_OK);
+    assert(profile.count==1u&&profile.bins[0].direct==1u&&profile.bins[0].captured==1u);
+    profile.capturing=0u;
 
     /* Unsupported storage types are rejected instead of selecting CPU math. */
     w.type = (lie_gguf_tensor_type)31;
     assert(lie_cuda_qwen4exp_dense_mm_enqueue(&w, a.m, a.input_stride,
         a.x, a.output, a.output_f32, a.stream, &e) == LIE_UNSUPPORTED);
+    assert(lie_cuda_qwen4exp_dense_mm_k64_decode_enqueue_with_partials(&w,
+        a.m,a.input_stride,a.x,a.output,a.output_f32,a.stream,(lie_cuda_span){0},
+        &e)==LIE_UNSUPPORTED);
+    assert(profile.count==1u&&profile.bins[0].direct==1u);
+    /* Bounded diagnostics keep known keys after capacity and saturate rather
+     * than wrapping; dropped shapes are visible to consumers. */
+    uint32_t key[10]={0};memset(&profile,0,sizeof(profile));
+    for(uint32_t i=0;i<LIE_QWEN4EXP_PROFILE_BINS;++i) {
+        key[2]=i;lie_qwen4exp_profile_record(&profile,key);
+    }
+    key[2]=LIE_QWEN4EXP_PROFILE_BINS;lie_qwen4exp_profile_record(&profile,key);
+    assert(profile.count==LIE_QWEN4EXP_PROFILE_BINS&&profile.overflow_calls==1u);
+    key[2]=0;lie_qwen4exp_profile_record(&profile,key);
+    assert(profile.bins[0].direct==2u);
+    profile.bins[0].direct=UINT64_MAX;lie_qwen4exp_profile_record(&profile,key);
+    assert(profile.bins[0].direct==UINT64_MAX);
 
     a.partials = (lie_cuda_span){0}; a.m = 129u; a.n = 67u; a.k = 256u;
     a.input_stride = 256u;
