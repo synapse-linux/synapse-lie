@@ -1,0 +1,404 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "binaries": {
+    "candidate": {
+      "build_id": "glm53-gpu-greedy-decode-candidate-qwen-both-scopes-both-q8-decode-pipeline-mtp-verify-batch-head-dsa-decode-pair-heads",
+      "bytes": 3298088,
+      "path": "run/glm53-dsa-pair-heads-pair-20261012/on-synapse-lie-bench",
+      "sha256": "dc0ccda6522622e4cc40435cd8507addbd592ee867808fab66fa7c2925ba1cd4",
+      "staged_path": "candidate/synapse-lie-bench"
+    },
+    "control": {
+      "build_id": "glm53-gpu-greedy-decode-candidate-qwen-both-scopes-both-q8-decode-pipeline-mtp-verify-batch-head",
+      "bytes": 3298080,
+      "path": "run/glm53-dsa-pair-heads-pair-20261012/off-synapse-lie-bench",
+      "sha256": "4e01830fad5caef0628cad34ad3ab639119abd061091a48970c59fdd7520b52b",
+      "staged_path": "parent/synapse-lie-bench"
+    }
+  },
+  "boot": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "command_timeout_seconds_each": 1000,
+  "commands": [
+    {
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "16512",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "1000000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/candidate-a.jsonl"
+      ],
+      "tag": "candidate-a"
+    },
+    {
+      "argv": [
+        "parent/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "16512",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "1000000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/control-a.jsonl"
+      ],
+      "tag": "control-a"
+    },
+    {
+      "argv": [
+        "parent/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "16512",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "1000000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/control-b.jsonl"
+      ],
+      "tag": "control-b"
+    },
+    {
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "16512",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "1000000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/candidate-b.jsonl"
+      ],
+      "tag": "candidate-b"
+    }
+  ],
+  "coordination_file": "config/glm53-dsa-decode-pair-heads-core16k-157-20261012-r1-coordination.json",
+  "cpu_limit_celsius": 98,
+  "future_grant": false,
+  "host": "192.168.5.157",
+  "input_preflights": [
+    {
+      "argv": [
+        "parent/synapse-lie-bench",
+        "--build-info"
+      ],
+      "tag": "preflight-control"
+    },
+    {
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--build-info"
+      ],
+      "tag": "preflight-candidate"
+    }
+  ],
+  "inputs": {
+    "core16k": {
+      "bytes": 78084,
+      "path": "evidence/glm53-existing-bench-input-16384-r1/physical-ids.json",
+      "sha256": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+      "staged_path": "physical-ids.json",
+      "token_count": 16384
+    }
+  },
+  "minimum_available_memory_bytes": 17179869184,
+  "model_path": "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+  "model_stat": [
+    53,
+    786094,
+    96505816384,
+    1787989371366313995,
+    1787989421761133727,
+    1787939182094821252
+  ],
+  "no_quality_gate": true,
+  "predecessor": {
+    "label": "halo-iq2-gufo-corpus8k-20261012-r1",
+    "release_sha256": "579c809fa548c7a88c34fbaf0e745ce3075aa8a43dcfa0bf94e4ac6916085d26",
+    "retired_groups": [
+      1012141,
+      1012145
+    ],
+    "retired_identities": [
+      {
+        "group": 1012141,
+        "pid": 1012141,
+        "session": 1012141,
+        "start_ticks": 35186893,
+        "state": "R"
+      },
+      {
+        "pid": 1012145,
+        "start_ticks": 35186926
+      },
+      {
+        "group": 1012145,
+        "pid": 1012152,
+        "session": 1012145,
+        "start_ticks": 35187031,
+        "state": "S"
+      },
+      {
+        "group": 1012145,
+        "pid": 1012251,
+        "session": 1012145,
+        "start_ticks": 35191284,
+        "state": "S"
+      },
+      {
+        "group": 1012145,
+        "pid": 1012333,
+        "session": 1012145,
+        "start_ticks": 35194811,
+        "state": "S"
+      },
+      {
+        "group": 1012145,
+        "pid": 1012421,
+        "session": 1012145,
+        "start_ticks": 35198338,
+        "state": "S"
+      },
+      {
+        "group": 1012145,
+        "pid": 1012505,
+        "session": 1012145,
+        "start_ticks": 35201840,
+        "state": "S"
+      },
+      {
+        "group": 1012145,
+        "pid": 1012577,
+        "session": 1012145,
+        "start_ticks": 35205343,
+        "state": "S"
+      },
+      {
+        "group": 1012145,
+        "pid": 1012659,
+        "session": 1012145,
+        "start_ticks": 35208846,
+        "state": "R"
+      },
+      {
+        "group": 1012145,
+        "pid": 1012152,
+        "session": 1012145,
+        "start_ticks": 35187031,
+        "state": "S"
+      },
+      {
+        "group": 1012145,
+        "pid": 1012251,
+        "session": 1012145,
+        "start_ticks": 35191284,
+        "state": "S"
+      },
+      {
+        "group": 1012145,
+        "pid": 1012333,
+        "session": 1012145,
+        "start_ticks": 35194811,
+        "state": "S"
+      },
+      {
+        "group": 1012145,
+        "pid": 1012421,
+        "session": 1012145,
+        "start_ticks": 35198338,
+        "state": "S"
+      },
+      {
+        "group": 1012145,
+        "pid": 1012505,
+        "session": 1012145,
+        "start_ticks": 35201840,
+        "state": "S"
+      },
+      {
+        "group": 1012145,
+        "pid": 1012577,
+        "session": 1012145,
+        "start_ticks": 35205343,
+        "state": "S"
+      },
+      {
+        "group": 1012145,
+        "pid": 1012659,
+        "session": 1012145,
+        "start_ticks": 35208846,
+        "state": "R"
+      },
+      {
+        "group": 1012145,
+        "pid": 1012146,
+        "session": 1012145,
+        "start_ticks": 35186928,
+        "state": "R"
+      },
+      {
+        "group": 1012145,
+        "pid": 1012147,
+        "session": 1012145,
+        "start_ticks": 35186953,
+        "state": "R"
+      },
+      {
+        "group": 1012145,
+        "pid": 1012150,
+        "session": 1012145,
+        "start_ticks": 35186979,
+        "state": "R"
+      },
+      {
+        "group": 1012145,
+        "pid": 1012151,
+        "session": 1012145,
+        "start_ticks": 35187005,
+        "state": "R"
+      },
+      {
+        "group": 1012145,
+        "pid": 1012152,
+        "session": 1012145,
+        "start_ticks": 35187031,
+        "state": "R"
+      },
+      {
+        "group": 1012145,
+        "pid": 1012251,
+        "session": 1012145,
+        "start_ticks": 35191284,
+        "state": "R"
+      },
+      {
+        "group": 1012145,
+        "pid": 1012333,
+        "session": 1012145,
+        "start_ticks": 35194811,
+        "state": "R"
+      },
+      {
+        "group": 1012145,
+        "pid": 1012421,
+        "session": 1012145,
+        "start_ticks": 35198338,
+        "state": "R"
+      },
+      {
+        "group": 1012145,
+        "pid": 1012505,
+        "session": 1012145,
+        "start_ticks": 35201840,
+        "state": "R"
+      },
+      {
+        "group": 1012145,
+        "pid": 1012577,
+        "session": 1012145,
+        "start_ticks": 35205343,
+        "state": "R"
+      },
+      {
+        "group": 1012145,
+        "pid": 1012659,
+        "session": 1012145,
+        "start_ticks": 35208846,
+        "state": "R"
+      },
+      {
+        "pid": 1012145,
+        "start_ticks": 35186926
+      }
+    ],
+    "strong_closure_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-iq2-gufo-corpus8k-20261012-r1/strong-closure.json",
+    "strong_closure_sha256": "730437520d426b8c81f65fd974c87c113c91e8461d954161ac0ebb86ecb14bee"
+  },
+  "previous_registry_sha256": "dd0bce33920159c136ef893afe330883a1a6142596b08d355eccf4245f579e73",
+  "review_interpretation": "The AR 16K BAAB comparison isolates DSA decode head pairing. Record PP, TG and complete request exits. Numerical and output-token differences are diagnostic, not a performance veto. Compare TG only when emitted lengths and finish reasons match.",
+  "review_requirements": "Independent CPU review validates staged hashes, fixed physical IDs, C1 AR geometry, eight prefill calls, cache0, successful requests, timers and BAAB aggregate. Valid EOS is accepted.",
+  "reviewer": "tests/review_glm53_incremental_core16k.py",
+  "reviewer_sha256": "d9d07de47856b0aa44648f9c09114fca28bf81c4b65f12cffc3b874889bc3410",
+  "run_id": "glm53-dsa-decode-pair-heads-core16k-157-20261012-r1",
+  "runner": "tools/glm53-incremental-core16k-window.py",
+  "runner_sha256": "3606b930a0281213589f3d42dca887aefa0d29c29488e87e7dec0a716f1d679e",
+  "schema": "synapse-lie.glm53-dsa-decode-pair-heads-core16k-plan.v1",
+  "scope": "Matched ON/OFF/OFF/ON original antirez GLM-5.3-Flash Q2 AR 16K C1 comparison. Only paired-head DSA split decode differs. Same physical IDs, chunk2048, TG128, cache0, MTP disabled. Five original FDs before stage through collection, independent review and strong closure, then release and external check. No quality veto, remote build, conversion, installation, tuning or foreign cleanup.",
+  "source_pins": {
+    "config/glm53-dsa-decode-pair-heads-build-20261012.json": "59641cf7d182a04bff814645c265b05fdcf82a147b9252984d264d8cc49e196f",
+    "evidence/glm53-existing-bench-input-16384-r1/physical-ids.json": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+    "tests/review_glm53_incremental_core16k.py": "d9d07de47856b0aa44648f9c09114fca28bf81c4b65f12cffc3b874889bc3410",
+    "tools/glm53-incremental-core16k-window.py": "3606b930a0281213589f3d42dca887aefa0d29c29488e87e7dec0a716f1d679e"
+  },
+  "stage": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-dsa-decode-pair-heads-core16k-157-20261012-r1",
+  "user_authorization_basis": "User standing instruction to optimize antirez GLM and benchmark with synapse-lie-bench on .157 when free; Q2 halo-iq2-gufo-corpus8k-20261012-r1 is strongly closed and released.",
+  "window_timeout_seconds": 5000
+}

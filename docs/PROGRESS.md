@@ -1,5 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM paired-head DSA AR decode measured at 16K — 2026-10-12 UTC
+
+The original antirez GLM Q2 `synapse-lie-bench` AR comparison on `.157`
+changed only the paired-head DSA decode option. Four C1 requests in
+ON/OFF/OFF/ON order used identical 16K physical IDs, chunk2048, TG128,
+cache off and no MTP. Decode measured 12.962178 versus 12.824930 tok/s
+(+1.070161%); prefill measured 428.788745 versus 427.996845 tok/s
+(+0.185025%, noncausal for this decode option). All four 128-token output
+sequences were identical. Workload and independent review exited 0; 46/46
+artifact hashes, strong closure, five-FD release and two external scans
+passed. The option remains opt-in until an integrated, longer-context
+comparison. [Result](../config/glm53-dsa-decode-pair-heads-core16k-157-20261012-r1-results.json).
+
 ## GLM BF16/router composition reference built — 2026-10-12 UTC
 
 The original-weight `synapse-lie-bench` reference with both prefill matrix

@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # GLM-5.3-Flash: Kyojin port roadmap
 
+The first original-format AR paired-head DSA import now has a matched
+`.157` 16K result: 12.962178 versus 12.824930 decode tok/s (+1.070161%)
+with exact 128-token output IDs in all four BAAB arms. Prefill dispatch is
+unchanged and the +0.185025% PP movement is noncausal. The switch remains
+opt-in pending longer-context and integrated trials.
+[Detailed mechanism and result](GLM53-DSA-DECODE-PAIR-HEADS.md).
+
 This is the implementation order for completing the useful Kyojin execution
 paths in LIE, using the original antirez GGUF and the existing C17 executor.
 It supersedes the next-step ordering in the chronological experiment reports.

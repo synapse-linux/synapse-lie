@@ -34,3 +34,13 @@ diagnostics rather than a performance veto. Compare decode only for complete
 requests with comparable emitted lengths and finish reasons. The candidate
 may lose occupancy from extra registers despite sharing key reads; retain
 both arms until the model rate resolves that tradeoff.
+
+The original-model AR comparison is complete at 16K. The ON/OFF/OFF/ON
+sequence measured 12.962178 versus 12.824930 decode tok/s, a 1.070161%
+gain for paired heads. Prefill measured 428.788745 versus 427.996845
+tok/s (+0.185025%); that difference is outside this decode-only change.
+All four requests completed 128 decode tokens with identical output IDs.
+The independent rate review, 46 artifact hashes, strong closure, five-FD
+release and two external scans passed. This is two samples per arm at one
+context length; the option stays opt-in pending integrated and longer-context
+measurements. [Frozen plan and complete result](../config/glm53-dsa-decode-pair-heads-core16k-157-20261012-r1-results.json).

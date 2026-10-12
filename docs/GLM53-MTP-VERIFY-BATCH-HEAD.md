@@ -11,6 +11,14 @@ opt-in adaptation that calls its existing original-Q8 batched projection
 once for two or three rows. It does not import Kyojin's EXL3 weight format,
 change the predictor, or alter plain autoregressive decode.
 
+The benchmark passes the same original `GLM-5.3-Flash-Q2.gguf` path as both
+`--model` and `--model-mtp`. `lie_backend_open_mtp` checks that target and
+predictor resolve to the same device/inode, opens the model once, and admits
+MTP only when its embedded layer-45 predictor is ready. The retained draft
+and acceptance counters confirm that the embedded predictor ran. The
+paired-head DSA experiment instead runs in AR mode with `--model-mtp` absent,
+so its decode result does not depend on these predictor files or counters.
+
 `LIE_GLM53_MTP_VERIFY_BATCH_HEAD` defaults OFF and requires MTP and Qwen
 MMQ. A single verified row still uses the original matrix call. The
 batched path uses the existing 4096-by-154880 Q8 dense planner and scratch
