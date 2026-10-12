@@ -4,6 +4,43 @@
 
 ## DGX Spark Antirez Qwen3.8 path — October 12, 2026
 
+GDN input projection now has independently selected typed paths:
+`--gdn-projection separate|prefill|decode|both` (default separate).
+The retained original-model catalogue has Q8 qkv/z and **F32 beta/alpha**.
+These raw tensors load directly into exact adjacent slices of one45,547,520-byte
+owning allocation, without conversion or another resident copy. Selection uses
+one N16384/K2560 Q8 projection and one N96/K2560 F32 projection, then a two-plane
+pack, replacing four projections plus pack. Homogeneous Q8 checkpoints use
+one N16480 projection directly into packed input. Separate projection keeps
+the same original child views. Runtime phase masks rebind after every graph
+bootstrap, including one-row prefill. Existing projected scratch remains
+reserved, and the F32 pair's partial capacity is planned before allocation.
+
+Ten focused host contracts and the actual CLI parser pass normally and with
+ASan/UBSan, including mixed bundle ownership, errors/retry, adjacency, enqueue
+composition, independent phases and ABI refusal. R1's all-Q8 assumption passed
+four synthetic GPU shapes but failed the fused actual-model gate before forward;
+its separate arm preserved28699/378/2058/1996. This failure is retained, collected
+and strongly closed (release05:57:05.021138 UTC), with23 artifact hashes checked.
+R2's corrected mixed path passes all eight synthetic GPU shapes (1,280 sampled
+BF16 oracle checks, full finite outputs and exact prefill fixture comparisons),
+and both original-model functional arms exit0. Separate retains the previous
+four IDs; both changes them to95992/15328/72098/220. This is execution evidence,
+not reference quality or a performance measurement. Review verifies24 collected
+hashes,1,026 source hashes and119 retained link inputs. R2 rebuilds17 C/one CUDA
+unit plus one fixture, reusing unchanged R1 artifacts. Binary SHA256 is
+`9953142525c454d30d9c079c825e3762673cb934da17389145266f00a9e8eee3`.
+Original lease released06:11:04.298342 UTC; fresh two scans find owned groups
+absent, compute empty, unchanged model metadata and original lease free.
+An initial R2 SSH timeout was before staging, confirmed by a read-only check.
+No future grant remains. Independent PP/TG and reference-quality acceptance
+remain open. Concatenation changes Q8 split choice and enables
+the native F32 Tensor Core path; neither exact model tokens nor a speed gain
+is assumed. A gain in either phase remains a candidate for that phase alone.
+This implements typed input projection, not source multi-decoder/tree GDN,
+QSA multi, PLE next-chunk read-ahead, full request/cache/sampling or HTTP.
+Existing checklist numbering and scope are preserved.
+
 The Q2 physical-token client now connects the original native64 SSD PLE pool
 through the existing shared C17 I/O queue, replacing its hard-coded participant
 limit with `--io-workers 1..64`;16 retains the source fallback
@@ -45,9 +82,9 @@ absent, compute empty, original lease free and model metadata unchanged.
 No future grant remains. Existing numerical checklists retain their numbering
 and scope. The next concrete numerical difference is GDN input projection:
 the source projects packed qkv/z/b/a in one operation, while the GGUF path
-still submits four Q8 projections and a pack. Adapting that concatenated
-projection must retain each original matrix, phase arithmetic and independent
-prefill/decode selection; it is not closed by the I/O work.
+at that checkpoint submitted four Q8 projections and a pack. The concatenated
+implementation above retains original matrices and independent phase selection;
+its numerical, performance and quality acceptance remain separate gates.
 
 The four-arm shared-Q8 phase comparison is now collected and strongly closed.
 All arms use the same sealed `c9eac6f0` client, original Q2/Q8 GGUF, grouped

@@ -38,6 +38,36 @@ static int dense(const lie_cuda_qwen4exp_tensor_view *v) {
     return v&&(v->type==LIE_GGUF_Q8_0||v->type==LIE_GGUF_BF16||
                v->type==LIE_GGUF_F16||v->type==LIE_GGUF_F32);
 }
+/* One projection for homogeneous Q8; two typed projections for Q8/F32.
+ * Native F32 beta/alpha remain raw F32, using the existing dense operator. */
+static lie_status joint_projection(const lie_cuda_qwen4exp_gdn_args *a,
+    lie_cuda_qwen4exp_tensor_view *out,lie_cuda_qwen4exp_tensor_view *rates,
+    lie_error *e) {
+    const lie_cuda_qwen4exp_tensor_view *views[]={&a->qkv,&a->gate,&a->beta,&a->alpha};
+    const uint32_t columns[]={CHANNELS,VALUE,NV,NV};
+    uint32_t native=a->beta.type;
+    if(a->qkv.type!=LIE_GGUF_Q8_0 || a->gate.type!=LIE_GGUF_Q8_0 ||
+       (native!=LIE_GGUF_Q8_0 && native!=LIE_GGUF_F32) || a->alpha.type!=native)
+        return invalid(e,"Joint GDN requires original Q8 qkv/z and matching Q8 or F32 beta/alpha");
+    uintptr_t base=(uintptr_t)a->qkv.encoded.data;uint64_t bytes=0,q8_bytes=0;
+    for(unsigned i=0;i<4;++i) {
+        uint64_t width=views[i]->type==LIE_GGUF_Q8_0?
+            (uint64_t)columns[i]*(HIDDEN/32u)*34u:(uint64_t)columns[i]*HIDDEN*4u;
+        unsigned alignment=views[i]->type==LIE_GGUF_Q8_0?2u:4u;
+        if(!present(views[i]->encoded,width,alignment) || views[i]->encoded.bytes!=width ||
+           bytes>UINTPTR_MAX-base || (uintptr_t)views[i]->encoded.data!=base+bytes ||
+           width>UINTPTR_MAX-base-bytes)
+            return invalid(e,"Joint GDN projection requires exact adjacent original typed views");
+        bytes+=width;if(i==1)q8_bytes=bytes;
+    }
+    lie_cuda_qwen4exp_tensor_view v=a->qkv,r={0};
+    if(native==LIE_GGUF_Q8_0) {v.encoded.bytes=bytes;v.dimensions[1]=PROJECTION;}
+    else {
+        v.encoded.bytes=q8_bytes;v.dimensions[1]=CHANNELS+VALUE;
+        r=a->beta;r.encoded.bytes=bytes-q8_bytes;r.dimensions[1]=2u*NV;
+    }
+    *out=v;*rates=r;return LIE_OK;
+}
 static lie_cuda_span slice(lie_cuda_span s,uint64_t offset,uint64_t bytes) {
     if(!s.data||offset>s.bytes||bytes>s.bytes-offset)return (lie_cuda_span){0};
     return (lie_cuda_span){(uint8_t *)s.data+offset,bytes};
@@ -68,6 +98,7 @@ lie_status lie_cuda_qwen4exp_gdn_plan(const lie_cuda_qwen4exp_gdn_args *a,
     if(!a||!out)return invalid(e,"Missing Qwen4Exp GDN plan input");
     if(a->abi_version!=LIE_CUDA_QWEN4EXP_GDN_ABI||a->struct_bytes!=sizeof(*a))
         return invalid_field(e,"ABI");
+    if(a->projection_fused>1u)return invalid_field(e,"projection_fused");
     if(!a->rows||a->rows>262140u)return invalid_field(e,"rows");
     if(a->input_stride!=HIDDEN)return invalid_field(e,"input_stride");
     if(!a->stream)return invalid_field(e,"stream");
@@ -89,6 +120,10 @@ lie_status lie_cuda_qwen4exp_gdn_plan(const lie_cuda_qwen4exp_gdn_args *a,
     if(!dense(&a->beta))return invalid_field(e,"beta.type");
     if(!dense(&a->alpha))return invalid_field(e,"alpha.type");
     if(!dense(&a->output))return invalid_field(e,"output.type");
+    if(a->projection_fused) {
+        lie_cuda_qwen4exp_tensor_view joint,rates;
+        lie_status s=joint_projection(a,&joint,&rates,e);if(s!=LIE_OK)return s;
+    }
     if(a->convolution.type!=LIE_GGUF_BF16)
         return invalid_field(e,"convolution.type");
     if(a->a_log.type!=LIE_GGUF_F32)return invalid_field(e,"a_log.type");
@@ -141,6 +176,19 @@ lie_status lie_cuda_qwen4exp_gdn_validate(const lie_cuda_qwen4exp_gdn_args *a,
     s=check_projection(a,&a->gate,VALUE,qkv_bytes,e);if(s!=LIE_OK)return s;
     s=check_projection(a,&a->beta,NV,qkv_bytes+gate_bytes,e);if(s!=LIE_OK)return s;
     s=check_projection(a,&a->alpha,NV,qkv_bytes+gate_bytes+beta_bytes,e);if(s!=LIE_OK)return s;
+    if(a->projection_fused) {
+        lie_cuda_qwen4exp_tensor_view joint,rates;
+        s=joint_projection(a,&joint,&rates,e);if(s!=LIE_OK)return s;
+        lie_cuda_span target=rates.encoded.data?a->projected:a->packed_projection;
+        s=lie_cuda_qwen4exp_dense_mm_validate(&joint,a->rows,a->input_stride,
+            a->x,target,0,a->stream,e);if(s!=LIE_OK)return s;
+        if(rates.encoded.data) {
+            uint64_t offset=(uint64_t)a->rows*(CHANNELS+VALUE)*2u;
+            s=lie_cuda_qwen4exp_dense_mm_validate(&rates,a->rows,a->input_stride,
+                a->x,slice(a->projected,offset,(uint64_t)a->rows*2u*NV*2u),
+                0,a->stream,e);if(s!=LIE_OK)return s;
+        }
+    }
 
     lie_cuda_gdn_args g=core_args(a);lie_cuda_gdn_sizes gz;
     uintptr_t status_ptr=(uintptr_t)a->status.data;
@@ -222,20 +270,37 @@ lie_status lie_cuda_qwen4exp_gdn_enqueue(const lie_cuda_qwen4exp_gdn_args *a,
     const lie_cuda_span gate=slice(a->projected,qkv_bytes,gate_bytes);
     const lie_cuda_span beta=slice(a->projected,qkv_bytes+gate_bytes,beta_bytes);
     const lie_cuda_span alpha=slice(a->projected,qkv_bytes+gate_bytes+beta_bytes,beta_bytes);
-    s=lie_cuda_qwen4exp_dense_mm_enqueue_with_partials_mode(&a->qkv,a->rows,
-        a->input_stride,a->x,qkv,0,a->stream,a->q8_partials,a->gdn.mode,e);
-    if(s!=LIE_OK)return s;
-    s=lie_cuda_qwen4exp_dense_mm_enqueue_with_partials_mode(&a->gate,a->rows,
-        a->input_stride,a->x,gate,0,a->stream,a->q8_partials,a->gdn.mode,e);
-    if(s!=LIE_OK)return s;
-    s=lie_cuda_qwen4exp_dense_mm_enqueue_with_partials_mode(&a->beta,a->rows,
-        a->input_stride,a->x,beta,0,a->stream,a->q8_partials,a->gdn.mode,e);
-    if(s!=LIE_OK)return s;
-    s=lie_cuda_qwen4exp_dense_mm_enqueue_with_partials_mode(&a->alpha,a->rows,
-        a->input_stride,a->x,alpha,0,a->stream,a->q8_partials,a->gdn.mode,e);
-    if(s!=LIE_OK)return s;
-    s=lie_cuda_qwen4exp_gdn_pack_enqueue(a->rows,a->projected,a->packed_projection,a->stream,e);
-    if(s!=LIE_OK)return s;
+    if(a->projection_fused) {
+        lie_cuda_qwen4exp_tensor_view joint,rates;
+        s=joint_projection(a,&joint,&rates,e);if(s!=LIE_OK)return s;
+        lie_cuda_span target=rates.encoded.data?a->projected:a->packed_projection;
+        s=lie_cuda_qwen4exp_dense_mm_enqueue_with_partials_mode(&joint,a->rows,
+            a->input_stride,a->x,target,0,a->stream,a->q8_partials,a->gdn.mode,e);
+        if(s!=LIE_OK)return s;
+        if(rates.encoded.data) {
+            uint64_t offset=(uint64_t)a->rows*(CHANNELS+VALUE)*2u;
+            s=lie_cuda_qwen4exp_dense_mm_enqueue_with_partials_mode(&rates,a->rows,
+                a->input_stride,a->x,slice(a->projected,offset,(uint64_t)a->rows*2u*NV*2u),
+                0,a->stream,a->q8_partials,a->gdn.mode,e);if(s!=LIE_OK)return s;
+            s=lie_cuda_qwen4exp_gdn_pack_typed_enqueue(a->rows,a->projected,
+                a->packed_projection,a->stream,e);if(s!=LIE_OK)return s;
+        }
+    } else {
+        s=lie_cuda_qwen4exp_dense_mm_enqueue_with_partials_mode(&a->qkv,a->rows,
+            a->input_stride,a->x,qkv,0,a->stream,a->q8_partials,a->gdn.mode,e);
+        if(s!=LIE_OK)return s;
+        s=lie_cuda_qwen4exp_dense_mm_enqueue_with_partials_mode(&a->gate,a->rows,
+            a->input_stride,a->x,gate,0,a->stream,a->q8_partials,a->gdn.mode,e);
+        if(s!=LIE_OK)return s;
+        s=lie_cuda_qwen4exp_dense_mm_enqueue_with_partials_mode(&a->beta,a->rows,
+            a->input_stride,a->x,beta,0,a->stream,a->q8_partials,a->gdn.mode,e);
+        if(s!=LIE_OK)return s;
+        s=lie_cuda_qwen4exp_dense_mm_enqueue_with_partials_mode(&a->alpha,a->rows,
+            a->input_stride,a->x,alpha,0,a->stream,a->q8_partials,a->gdn.mode,e);
+        if(s!=LIE_OK)return s;
+        s=lie_cuda_qwen4exp_gdn_pack_enqueue(a->rows,a->projected,a->packed_projection,a->stream,e);
+        if(s!=LIE_OK)return s;
+    }
     lie_cuda_gdn_args g=core_args(a);
     s=lie_cuda_gdn_guard_enqueue(&g,a->status,e);if(s!=LIE_OK)return s;
     s=lie_cuda_qwen4exp_dense_mm_enqueue_with_partials_mode(&a->output,a->rows,VALUE,

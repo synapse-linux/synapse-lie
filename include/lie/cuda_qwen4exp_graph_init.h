@@ -8,7 +8,7 @@
 extern "C" {
 #endif
 
-#define LIE_CUDA_QWEN4EXP_GRAPH_INIT_ABI 1u
+#define LIE_CUDA_QWEN4EXP_GRAPH_INIT_ABI 2u
 #define LIE_CUDA_QWEN4EXP_GRAPH_STATUS_WORDS 101u
 
 typedef struct {

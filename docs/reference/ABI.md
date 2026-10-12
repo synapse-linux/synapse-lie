@@ -2047,6 +2047,36 @@ K chain and neither requires nor writes it. The helper remains a conservative
 decode envelope. `lie_cuda_q8_0_mm_partial_bytes` reports its required capacity
 without inspecting a device or allocating memory.
 
+Qwen4Exp GDN ABI **4** appends `projection_fused` (0 or1). When enabled,
+qkv/z must be Q8_0 and beta/alpha matching Q8_0 or F32. All four raw spans must
+be exact and adjacent in that order, with no padding; validation refuses any
+type, extent, address, alignment or overlap mismatch before enqueue. Homogeneous
+Q8 uses one N16480/K2560 projection directly into `packed_projection`. The
+actual Q8/F32 model uses N16384 Q8 plus N96 native F32 projections and a two-plane
+pack. Zero retains four projections plus pack. The existing `projected` scratch
+remains reserved/validated. Stream, sticky status and state lifetimes are unchanged.
+Composite versions are recurrent layer9, decoder6, compute9 and graph-init2;
+rebuild all consumers together. Runtime ABI **4** appends `gdn_projection_fusion`
+(bit0 prefill, bit1 decode) and zero `reserved`. Phase binding follows explicit
+mode, including M1 prefill, after every graph bootstrap; choices are immutable.
+Workspace planning/binding reserves native pair partials even for a separate
+bootstrap, because later windows can select fusion in the other phase.
+
+`lie_cuda_weight_source_upload` loads exact original bytes into an exclusive
+caller-owned device slice without allocating, converting or taking a source
+loan. ReadAhead-backed sources refuse before I/O. The caller retains the owning
+allocation through actual stream retirement, including partial failure; the
+source never frees the slice. Post-I/O failure poisons the source. Qwen's opaque
+weight owner uses one raw parent per eligible GDN group; exact child views retain
+their original types/extents. Only the parent retires; failed retirement preserves
+it and all child views for retry. Resident bytes remain the original tensor sum;
+added metadata and partial scratch are budgeted. Host contracts pass. Homogeneous
+Q8 synthetic GPU cases pass; R1 refused the actual mixed model. Corrected R2
+passes eight homogeneous/mixed GPU shapes and both original-model functional
+arms, with changed fused greedy IDs and no reference-quality acceptance. Concatenation can change Q8 split
+order and native F32 dispatch/accumulation, so numerical/quality and independent
+PP/TG acceptance remain distinct.
+
 Qwen4Exp dense descriptors now carry a `q8_partials` loan through HC readout,
 QSA, GDN, MoE/router and PLE. The decoder workspace planner reserves one
 maximum-sized span with a whole-forward lifetime and binds it to those

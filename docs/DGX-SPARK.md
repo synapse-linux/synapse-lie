@@ -504,3 +504,32 @@ PLE uses a fixed C17 read pool and sessions support int8 KV. The full recipe
 target still requires repeated matched long-context/concurrent measurements and
 the remaining base-engine fast paths/client integration; MTP/vision remain with
 the other fork.
+
+## Original typed concatenated GDN projection
+
+The Q2 runtime adapts the source packed qkv/z/b/a projection to the actual
+mixed encoding: Q8 qkv/z and F32 beta/alpha. All four raw tensors share exact
+adjacent slices of one45,547,520-byte allocation, loaded directly from file
+ranges. Child views retain source encoding and extent. `--gdn-projection`
+selects separate, prefill, decode or both, independently of shared-expert
+selection. Runtime choices rebind after every graph bootstrap. The mixed path
+uses one N16384 Q8 and one N96 native F32 projection plus a two-plane pack,
+replacing four projections plus pack. A homogeneous Q8 group uses one N16480
+projection directly. Core GDN/state publication, status and output projection
+remain unchanged. Existing projected scratch remains; native-pair partials
+are budgeted before allocation for both phases. Borrowed uploads and parent
+retirement belong to the shared C17 core.
+
+This adapts `src/cuda_qwen_collective_forward.c` at the recorded Spark pin,
+using original-format dense operators. It does not establish source collective
+controller, multi-sequence/tree GDN or complete parity. Ten focused host
+contracts and actual CLI parsing pass normally and with ASan/UBSan. R1 passed
+homogeneous Q8 GPU cases but refused actual-model fusion because its all-Q8
+assumption was incorrect; that failure is collected and strongly closed.
+The corrected mixed path passes all eight GPU shapes and both original-model
+functional arms. Separate retains the previous four output IDs, while both
+changes them, so functional success does not establish reference quality.
+Independent PP/TG and quality acceptance remain open. Collection verifies24
+artifact hashes,1,026 source hashes and119 parent link inputs; strong closure
+releases the original lease06:11:04.298342 UTC with no future grant. Q8 split choice and native F32 dispatch can change accumulation.
+Gains are selected independently per phase.

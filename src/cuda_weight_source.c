@@ -111,9 +111,10 @@ static lie_status retire(lie_cuda_weight_tensor *t,lie_error *e) {
     if(t->state==SLOT_LOAN)--p->state.loans;else --p->state.retained;
     free_slot(t);return LIE_OK;
 }
-lie_status lie_cuda_weight_source_take(lie_cuda_weight_source *p,const char *name,lie_cuda_weight_tensor **out,lie_error *e) {
-    lie_status s=check(p,0,e);if(s!=LIE_OK)return s;
-    if(!name || !out || *out)return fail(e,LIE_INVALID,"Invalid CUDA weight tensor destination");
+static lie_status resolve_source(lie_cuda_weight_source *p,const char *name,
+    lie_weight_source *out,size_t *out_key,lie_error *e) {
+    if(!name)return fail(e,LIE_INVALID,"Missing CUDA weight tensor name");
+    lie_status s=LIE_OK;
     lie_weight_component component={0};lie_weight_source range={0};size_t key=SIZE_MAX;
     if(p->index) {
         key=lie_weight_index_find(p->index,name);
@@ -128,6 +129,36 @@ lie_status lie_cuda_weight_source_take(lie_cuda_weight_source *p,const char *nam
     } else return fail(e,LIE_INVALID,"CUDA weight source has no model catalogue");
     if(!range.bytes || range.bytes>SIZE_MAX)
         return fail(e,LIE_INVALID,"CUDA weight source requires a nonempty addressable tensor");
+    *out=range;*out_key=key;return LIE_OK;
+}
+lie_status lie_cuda_weight_source_upload(lie_cuda_weight_source *p,const char *name,
+    lie_cuda_span destination,lie_error *e) {
+    lie_status s=check(p,0,e);if(s!=LIE_OK)return s;
+    if(p->ahead)return fail(e,LIE_UNSUPPORTED,"Borrowed CUDA weight upload does not consume ReadAhead loans");
+    lie_weight_source range={0};size_t key=SIZE_MAX;
+    s=resolve_source(p,name,&range,&key,e);if(s!=LIE_OK)return s;
+    uintptr_t at=(uintptr_t)destination.data;
+    if(!at || destination.bytes!=range.bytes || destination.bytes>UINTPTR_MAX-at)
+        return fail(e,LIE_INVALID,"Invalid borrowed CUDA weight upload extent");
+    for(uint32_t i=0;i<p->max_loans;++i) {
+        lie_cuda_span other=p->slots[i].span;uintptr_t b=(uintptr_t)other.data;
+        if(p->slots[i].state!=SLOT_FREE && b &&
+           (at<=b?b-at<destination.bytes:at-b<other.bytes))
+            return fail(e,LIE_INVALID,"Borrowed CUDA weight upload overlaps a source-owned tensor");
+    }
+    if(range.bytes>UINT64_MAX-p->state.source_bytes || p->state.direct_tensors==UINT64_MAX)
+        return fail(e,LIE_RESOURCE_LIMIT,"Borrowed CUDA weight upload accounting overflows");
+    s=lie_direct_reader_device(p->reader,&range,destination.data,(size_t)destination.bytes,e);
+    if(s==LIE_OK)s=lie_weight_source_check(&range,e);
+    if(s==LIE_OK && p->touch && range.file)s=p->touch(p->touch_context,range.file,e);
+    if(s!=LIE_OK) {p->state.failed=1;return s;}
+    ++p->state.direct_tensors;p->state.source_bytes+=range.bytes;return LIE_OK;
+}
+lie_status lie_cuda_weight_source_take(lie_cuda_weight_source *p,const char *name,lie_cuda_weight_tensor **out,lie_error *e) {
+    lie_status s=check(p,0,e);if(s!=LIE_OK)return s;
+    if(!name || !out || *out)return fail(e,LIE_INVALID,"Invalid CUDA weight tensor destination");
+    lie_weight_source range={0};size_t key=SIZE_MAX;
+    s=resolve_source(p,name,&range,&key,e);if(s!=LIE_OK)return s;
     if(p->free_head>=p->max_loans)return fail(e,LIE_RESOURCE_LIMIT,"CUDA weight tensor loan slots exhausted");
     if(range.bytes>UINT64_MAX-p->state.source_bytes)
         return fail(e,LIE_RESOURCE_LIMIT,"CUDA weight source accounting overflows");

@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-#define LIE_CUDA_QWEN4EXP_GDN_ABI 3u
+#define LIE_CUDA_QWEN4EXP_GDN_ABI 4u
 typedef struct {
     uint32_t abi_version,struct_bytes,rows,input_stride;
     void *stream;
@@ -26,6 +26,10 @@ typedef struct {
     /* Caller-owned recurrent/convolution state and scratch. Projection,
      * parameters, and value output are supplied by this operator. */
     lie_cuda_gdn_args gdn;
+    /* 0 retains four projections plus pack. 1 requires adjacent raw views:
+     * homogeneous Q8 projects directly; Q8 qkv/z plus F32 beta/alpha uses
+     * two typed projections and pack, preserving original encodings. */
+    uint32_t projection_fused;
 } lie_cuda_qwen4exp_gdn_args;
 typedef struct {
     uint32_t projection_width,channels,value_width;

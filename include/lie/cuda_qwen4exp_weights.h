@@ -46,7 +46,10 @@ lie_status lie_cuda_qwen4exp_weights_plan(const lie_qwen4exp_gguf *,
  * reproduce TensorFold cscale detection and the BF16 casts used for GDN and
  * PLE convolutions, retaining both derived arenas and all original GGUF
  * encodings. A partial handle is returned for checked close on failure. No CPU
- * forward or PLE preload occurs. Model, reader and memory outlive this owner. */
+ * forward or PLE preload occurs. Eligible original Q8 qkv/z and Q8/F32 beta/alpha tensors share
+ * one raw adjacent allocation, uploaded directly into exact child views; no
+ * new resident copy, quantization or device repack is introduced. Model,
+ * reader and memory outlive this owner. */
 lie_status lie_cuda_qwen4exp_weights_create(const lie_qwen4exp_gguf *,
     lie_direct_reader *,lie_cuda_memory *,const lie_cuda_qwen4exp_weights_options *,
     lie_cuda_qwen4exp_weights **,lie_error *);

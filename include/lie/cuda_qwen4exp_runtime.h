@@ -11,7 +11,7 @@
 extern "C" {
 #endif
 
-#define LIE_CUDA_QWEN4EXP_RUNTIME_ABI 3u
+#define LIE_CUDA_QWEN4EXP_RUNTIME_ABI 4u
 typedef struct lie_cuda_qwen4exp_runtime lie_cuda_qwen4exp_runtime;
 typedef struct {
     uint32_t abi_version,struct_bytes;
@@ -26,6 +26,8 @@ typedef struct {
     uint64_t workspace_device_budget_bytes,host_scratch_budget_bytes;
     uint64_t metadata_budget_bytes;
     lie_cuda_gdn_launch gdn_launch;
+    /* bit0 prefill, bit1 decode; zero preserves separate input projections. */
+    uint32_t gdn_projection_fusion,reserved;
 } lie_cuda_qwen4exp_runtime_options;
 typedef enum {
     LIE_QWEN4EXP_RUNTIME_IDLE,

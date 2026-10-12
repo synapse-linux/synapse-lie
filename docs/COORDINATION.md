@@ -1,5 +1,59 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark original-Q8 GDN projection qualification — October 12, 2026
+
+R2 exits0: all eight homogeneous/mixed GPU shapes and both original-model
+functional arms pass. Separate retains prior IDs; fusion changes them, so no
+reference-quality or speed acceptance follows. Review verifies24 artifact
+hashes,1,026 source hashes and119 parent inputs. Initial R2 SSH timeout occurred
+before staging, confirmed read-only; the successful retry is preserved.
+Original lease released06:11:04.298342 UTC. Fresh two scans find owned groups
+absent, compute empty, model metadata unchanged and original lease free.
+No job, reservation or future grant remains. Admissions and R1 failure follow.
+
+R1 is collected/hash verified and strongly closed, original lease released
+05:57:05.021138 UTC. Compilation and four homogeneous Q8 GPU shapes pass;
+separate original-model execution retains IDs28699/378/2058/1996. The fused
+model arm exits3 before forwarding because the initial all-Q8 assumption is
+wrong: retained catalogue beta/alpha are F32. No performance acceptance follows.
+All23 collected hashes verify; fresh two scans find owned groups absent,
+compute empty, model metadata unchanged and original lease free.
+
+Existing dedicated `.158` authorization conditionally admits corrected
+`qwen38-gdn-projection-build-numeric-20261012-r2`, frozen plan SHA256
+`784a78b1b6fdeb31631bd3bbeb40424a031d070de1e70203c1260a5ee8d2964b`.
+R2 rebuilds17 C/one CUDA unit plus the expanded fixture from checked119 R1
+inputs. The actual mixed original-Q8/F32 tensors share one raw parent;
+qkv/z and beta/alpha use separate typed projections plus a two-plane pack.
+Native F32 scratch is budgeted before allocation, independently of phase choice.
+Four additional mixed GPU shapes check both typed projections and the pack;
+the same two original-model arms follow only after numerical success.
+Original R1 bounds, firmware-margin observer, fresh EX|NB admission and
+collection/strong closure apply. No speed/quality acceptance or future grant.
+
+The native SSD pool comparison is strongly closed, original lease released
+05:20:31.939512 UTC. Existing dedicated `.158` authorization conditionally
+admits `qwen38-gdn-projection-build-numeric-20261012-r1`, frozen plan SHA256
+`bbc3058a28ce5c784b90144d37317ab6fe56bc4d2362e726c82b6c0a29235b61`.
+Rebuild38 C/11 CUDA units in the complete changed-header closure plus one
+projection fixture, preserving119 checked parent inputs/unchanged archive
+members. CUDA numerical bodies are unchanged. Original Q8 qkv/z/b/a tensors
+load directly into adjacent slices of one owning allocation; a phase-selected
+single projection writes packed GDN input. Defaults stay separate.
+
+Synthetic GPU cases cover M1 decode and M1/17/2048 prefill, independent sparse
+BF16 oracles for each selected K order, tensor boundaries and full unsplit
+prefill equality. Only after success, two original-model2048+1/TG4 arms run
+separate/both at capacity262144/chunk2048/BF16 KV, grouped experts/shared fusion
+decode-only, four I/O participants and one numerical owner. No PP/TG speed or
+reference-quality acceptance is included. Build/fixture/child limits are
+900/300/600 seconds; trial limit300 seconds, no warmup, one repetition,
+90,000MiB device/host bounds. Fresh host/boot/GPU/empty-compute/model-stat checks
+and original EX|NB lease66306:35395086 precede staging. Firmware-margin thermal
+and owned-tree pidfd observation, collection/hash and fresh two-scan/leasefree
+closure apply. No `.157`, payload hash/conversion, install, tuning, service,
+profiler, foreign termination, reservation or future grant is included.
+
 ## Dedicated Spark native SSD PLE pool comparison — October 12, 2026
 
 This window exits0 with one C-only rebuild and all four plan/inference commands

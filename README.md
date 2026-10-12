@@ -321,6 +321,14 @@ and asynchronous SSD PLE gathering, and exposes committed final logits to its
 caller. The `synapse-lie-bench --backend antirez-q2` source now drives that
 runtime with pre-tokenized physical IDs, defaults to 256K context, 2K prefill
 chunks and 256 greedy outputs, and writes PP/TTFT/decode measurements as JSONL.
+`--gdn-projection separate|prefill|decode|both` independently selects the
+concatenated typed GDN input projection (default separate). The new path
+loads adjacent raw qkv/z/b/a views into one owning allocation. The actual Q8/F32
+model uses two typed projections plus pack; homogeneous Q8 needs one projection.
+Host contracts, eight mixed/homogeneous GPU shapes and original-model functional
+execution pass. Fusion changes greedy output; reference-quality and independent
+phase performance acceptance remain open.
+
 `--io-workers 1..64` controls the persistent SSD PLE read pool (default4;
 64 selects the native Spark profile and16 the source fallback participant count).
 The matched8K comparison shows no gain for64 on the repeated physical-ID prompt,

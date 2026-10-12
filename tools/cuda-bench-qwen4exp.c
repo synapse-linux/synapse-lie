@@ -30,7 +30,7 @@ typedef struct {
     const char *model,*tokens,*output;
     uint32_t context,chunk,outputs,warmups,repetitions,kv_bits,timeout,io_workers;
     uint64_t memory_budget,host_budget,workspace_budget;
-    uint32_t plan_only,expert_decode_grouped,shared_expert_fusion;
+    uint32_t plan_only,expert_decode_grouped,shared_expert_fusion,gdn_projection_fusion;
 } options;
 
 static void usage(FILE *out) {
@@ -41,6 +41,7 @@ static void usage(FILE *out) {
           "  --kv-bits 0|4|8         BF16, packed U4 or I8 KV (default 0/BF16)\n"
           "  --expert-decode direct|grouped  Expert decode path (default direct)\n"
           "  --shared-experts separate|prefill|decode|both  Q8 fusion (default separate)\n"
+          "  --gdn-projection separate|prefill|decode|both  Joint Q8 input projection (default separate)\n"
           "  --io-workers N          Fixed SSD PLE read participants, 1..64 (default 4; native 64)\n"
           "  --memory-budget-mib N   Upper bound for this run (default: observed free GPU memory)\n"
           "  --host-budget-mib N     Host metadata/staging bound (default: observed available host memory)\n"
@@ -82,6 +83,13 @@ static int options_parse(int argc,char **argv,options *out) {
             else if(!strcmp(v,"prefill"))o.shared_expert_fusion=1u;
             else if(!strcmp(v,"decode"))o.shared_expert_fusion=2u;
             else if(!strcmp(v,"both"))o.shared_expert_fusion=3u;
+            else return 0;
+        }
+        else if(!strcmp(key,"--gdn-projection")) {
+            if(!strcmp(v,"separate"))o.gdn_projection_fusion=0u;
+            else if(!strcmp(v,"prefill"))o.gdn_projection_fusion=1u;
+            else if(!strcmp(v,"decode"))o.gdn_projection_fusion=2u;
+            else if(!strcmp(v,"both"))o.gdn_projection_fusion=3u;
             else return 0;
         }
         else if(!number(v,&n))return 0;
@@ -151,7 +159,8 @@ static int runtime_create(const lie_qwen4exp_gguf *model,
         .graph_device_budget_bytes=o->memory_budget,.graph_pinned_budget_bytes=o->host_budget,
         .workspace_device_budget_bytes=o->workspace_budget,.host_scratch_budget_bytes=o->host_budget,
         .metadata_budget_bytes=o->host_budget,.gdn_launch=*launch,
-        .expert_decode_grouped=o->expert_decode_grouped,.shared_expert_fusion=o->shared_expert_fusion};
+        .expert_decode_grouped=o->expert_decode_grouped,.shared_expert_fusion=o->shared_expert_fusion,
+        .gdn_projection_fusion=o->gdn_projection_fusion};
     if(ro.gdn_launch.device!=device||ro.gdn_launch.sms!=(uint32_t)sms) {
         snprintf(e->message,sizeof(e->message),"GDN launch does not match the selected CUDA device");
         return (int)LIE_INVALID;
@@ -200,7 +209,7 @@ static int run_trial(const options *o,const lie_qwen4exp_gguf *model,
         fprintf(out,"{\"event\":\"trial\",\"schema\":\"synapse-lie.antirez-q2-bench.v1\",\"index\":%u,\"prompt_tokens\":%u,\"output_tokens\":%u,\"context\":%u,\"chunk\":%u,\"kv_bits\":%u,\"prefill_windows\":%u,\"prefill_logit_windows\":1,\"prefill_no_logits_windows\":%u,\"prefill_s\":%.9f,\"ttft_s\":%.9f,\"decode_s\":%.9f,\"decode_tps\":%.6f,\"tokens\":[",trial-o->warmups,prompt_count,emitted,o->context,o->chunk,o->kv_bits,prefill_windows,prefill_windows-1u,pp,(double)(first-start)/1e9,decode,emitted>1&&decode>0?(double)(emitted-1)/decode:0.0);
         for(uint32_t i=0;i<emitted;++i)fprintf(out,"%s%d",i?",":"",reply[i]);
         const char *shared[]={"separate","prefill","decode","both"};
-        fprintf(out,"],\"expert_decode\":\"%s\",\"shared_experts\":\"%s\",\"io_workers\":%u,\"io_worker_stack_bytes\":%"PRIu64",\"host_submission_threads\":1}\n",o->expert_decode_grouped?"grouped":"direct",shared[o->shared_expert_fusion],o->io_workers,(uint64_t)o->io_workers*LIE_IO_WORKER_STACK_BYTES);if(fflush(out))s=LIE_BACKEND_FAILED;
+        fprintf(out,"],\"expert_decode\":\"%s\",\"shared_experts\":\"%s\",\"gdn_projection\":\"%s\",\"io_workers\":%u,\"io_worker_stack_bytes\":%"PRIu64",\"host_submission_threads\":1}\n",o->expert_decode_grouped?"grouped":"direct",shared[o->shared_expert_fusion],shared[o->gdn_projection_fusion],o->io_workers,(uint64_t)o->io_workers*LIE_IO_WORKER_STACK_BYTES);if(fflush(out))s=LIE_BACKEND_FAILED;
     }
     free(reply);
     if(s==LIE_OK) {lie_status close=lie_cuda_qwen4exp_runtime_close(&runtime,e);if(close!=LIE_OK){diagnostic("runtime retirement",close,e);return 4;}}
@@ -333,7 +342,8 @@ int lie_antirez_q2_bench_main(int argc,char **argv) {
     uint64_t workspace_headroom=observation.integrated?
         budget-combined_accounted:budget-device_accounted;
     o.workspace_budget=workspace_headroom;
-    fprintf(out,"{\"event\":\"plan\",\"schema\":\"synapse-lie.antirez-q2-bench.v1\",\"engine\":\"lie-owned-c17-cuda\",\"sampling\":\"greedy-gpu-argmax-bf16\",\"context\":%u,\"prompt_tokens\":%u,\"output_limit\":%u,\"chunk\":%u,\"kv_bits\":%u,\"weight_bytes\":%"PRIu64",\"state_device_bytes\":%"PRIu64",\"graph_device_bytes\":%"PRIu64",\"known_device_bytes\":%"PRIu64",\"workspace_headroom_bytes\":%"PRIu64",\"known_host_bytes\":%"PRIu64",\"known_shared_bytes\":%"PRIu64",\"memory_integrated\":%s,\"ple_file_bytes\":%"PRIu64",\"device_budget_bytes\":%"PRIu64",\"host_budget_bytes\":%"PRIu64",\"io_workers\":%u,\"io_worker_stack_bytes\":%"PRIu64",\"io_queue_bytes\":%zu,\"host_submission_threads\":1,\"mtp\":false,\"plan_only\":%s}\n",o.context,prompt_count,o.outputs,o.chunk,o.kv_bits,wz.resident_bytes,sz.device_bytes,gz.storage.device_bytes,device_accounted,workspace_headroom,host_accounted,observation.integrated?combined_accounted:UINT64_C(0),observation.integrated?"true":"false",pz.table_file_bytes,budget,host_budget,o.io_workers,(uint64_t)o.io_workers*LIE_IO_WORKER_STACK_BYTES,io_bytes,o.plan_only?"true":"false");
+    const char *phase_names[]={"separate","prefill","decode","both"};
+    fprintf(out,"{\"event\":\"plan\",\"schema\":\"synapse-lie.antirez-q2-bench.v1\",\"engine\":\"lie-owned-c17-cuda\",\"sampling\":\"greedy-gpu-argmax-bf16\",\"context\":%u,\"prompt_tokens\":%u,\"output_limit\":%u,\"chunk\":%u,\"kv_bits\":%u,\"weight_bytes\":%"PRIu64",\"state_device_bytes\":%"PRIu64",\"graph_device_bytes\":%"PRIu64",\"known_device_bytes\":%"PRIu64",\"workspace_headroom_bytes\":%"PRIu64",\"known_host_bytes\":%"PRIu64",\"known_shared_bytes\":%"PRIu64",\"memory_integrated\":%s,\"ple_file_bytes\":%"PRIu64",\"device_budget_bytes\":%"PRIu64",\"host_budget_bytes\":%"PRIu64",\"io_workers\":%u,\"io_worker_stack_bytes\":%"PRIu64",\"io_queue_bytes\":%zu,\"gdn_projection\":\"%s\",\"host_submission_threads\":1,\"mtp\":false,\"plan_only\":%s}\n",o.context,prompt_count,o.outputs,o.chunk,o.kv_bits,wz.resident_bytes,sz.device_bytes,gz.storage.device_bytes,device_accounted,workspace_headroom,host_accounted,observation.integrated?combined_accounted:UINT64_C(0),observation.integrated?"true":"false",pz.table_file_bytes,budget,host_budget,o.io_workers,(uint64_t)o.io_workers*LIE_IO_WORKER_STACK_BYTES,io_bytes,phase_names[o.gdn_projection_fusion],o.plan_only?"true":"false");
     if(fflush(out)){goto done;}
     if(o.plan_only){result=0;goto done;}
     if(!o.workspace_budget) {

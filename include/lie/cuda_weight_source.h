@@ -42,6 +42,15 @@ lie_status lie_cuda_weight_source_create_gguf(const lie_qwen4exp_gguf *,lie_dire
 lie_status lie_cuda_weight_source_observe(lie_cuda_weight_source *,void *context,
     lie_status (*touch)(void *,const lie_weight_file *,lie_error *),lie_error *);
 lie_status lie_cuda_weight_source_take(lie_cuda_weight_source *,const char *name,lie_cuda_weight_tensor **,lie_error *);
+/* Upload original bytes into an exclusive caller-owned device slice on this
+ * source's compute queue. Exact tensor extent, no allocation/conversion or
+ * device-to-device copy. ReadAhead sources are refused before I/O. The caller
+ * retains the complete owning allocation through actual stream retirement,
+ * including partial failure; the source never frees the slice. Failure after
+ * upload begins poisons the source. Adjacent original tensors can thus share
+ * one parent allocation without another resident copy. */
+lie_status lie_cuda_weight_source_upload(lie_cuda_weight_source *,const char *name,
+    lie_cuda_span destination,lie_error *);
 /* Same get, additionally verifying the exact borrowed checkpoint descriptor
  * before taking a future, allocating GPU storage or reading any payload. */
 lie_status lie_cuda_weight_source_component(lie_cuda_weight_source *,const lie_weight_component *,lie_cuda_weight_tensor **,lie_error *);
