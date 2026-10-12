@@ -1,0 +1,7 @@
+{
+  "at": "2026-10-12T11:34:45.286184+00:00",
+  "plan_sha256": "413768e7954547a0c8dfdd06b07302692e25499284dc2b73f4d1106cbe76aea2",
+  "remote_stage": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-greedy-argmax-wave-core2k-157-20261012-r7",
+  "runner_sha256": "6da9cbd41c8fe35bdc2787b14bda4cf88bd4cd4ee00a7f5e2251e24d7ea74913",
+  "scope": "Four canonical original-antirez GLM Q2 AR C1 requests at 2K prompt; compare candidate wave-local GPU greedy argmax against original shared-memory reduction. Only ARGMAX_WAVE_REDUCE differs; both use the same GREEDY_DECODE path, composed profile, inputs, chunk, context and output budget. Predecessor is the completed Q2 synthetic Q2/Q8 store-tile window. This is the first locally self-consistent invocation after preserving the pre-SSH r3 constant mismatch. Adds an explicit local reviewer-path assertion to the frozen runner before remote admission. The frozen local dry check invokes the runner coordination validator with this exact file before SSH. The predecessor lease receipt list is validated against the five exact frozen path/device/inode tuples."
+}

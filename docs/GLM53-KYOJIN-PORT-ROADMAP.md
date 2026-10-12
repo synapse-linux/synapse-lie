@@ -1361,3 +1361,25 @@ score/scratch/model allocations add to that. Most promising source-level next
 step: map buffer lifetimes across batch stages and test a safe reuse/arena plan
 to reduce peak bytes and memory eviction. Keep2048 for prefill until such a
 change beats the canonical pair.
+
+### Decode candidate currently awaiting an original-model measurement
+
+The default-off `LIE_GLM53_ARGMAX_WAVE_REDUCE` changes only the last reduction
+of the GPU greedy-token path: the eight live lane winners are combined with
+shuffle offsets 4, 2 and 1, omitting two shuffle rounds over empty lanes. HIP
+gfx1151 syntax validation passes; this is not evidence of runtime speedup. The
+first `.157` ABBA window (`r7`) admitted and passed both GPU-masked build-info
+preflights, but failed before its first model request because the control
+binary was staged under `parent/` while the command invoked `control/`. It
+produced no PP/TG sample. Its artifacts are hash-verified, its owned workload
+is strongly closed, its five original FDs are released, and two external
+post-release scans found no owned process/group or KFD client and unchanged
+model metadata. The exact failure and receipts are retained under
+[`r7 evidence`](../evidence/glm53-greedy-argmax-wave-core2k-157-20261012-r7/local-review.json).
+
+A local plan validator now rejects this staging/argv mismatch before remote
+stage or lease acquisition; three focused tests cover the historical failing
+plan, a valid pair, and unsafe parent traversal. Correct the control staged
+path to `control/synapse-lie-bench` in the next frozen plan and run the
+candidate only after a fresh window. Until then this decode change remains an
+unmeasured candidate, not an optimization result.

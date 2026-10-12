@@ -1,0 +1,29 @@
+{
+  "artifacts": {
+    "candidate/synapse-lie-bench": "16e699d2f97ba3921ae571e4a8616158bf1c790a80d923ea7c219d9d765a7f35",
+    "evidence/admission.json": "2359f61aa7bc0520988896592f3ef6bb8e4a054348465908efa426900806d6e8",
+    "evidence/control-a.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/control-a.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/coordination.json": "c221a74fbb8fdba895709089bf40d217ea90a3e5de69e76688418fb75f801ea0",
+    "evidence/failure.json": "9d4684da6ce23bcddb9c24660a83ba2ff5ec07d270d0fd479087918c63f82dbe",
+    "evidence/plan.json": "413768e7954547a0c8dfdd06b07302692e25499284dc2b73f4d1106cbe76aea2",
+    "evidence/predecessor-strong-closure.json": "02a7bdf31f28f7fe9ad622a6883710346aac15337cf268eddcbee7909c30b901",
+    "evidence/preflight-candidate.child.json": "8a6796a9eff006943b86bd69bcfe766b5bc668e9e45ba69a8f333e88a782958d",
+    "evidence/preflight-candidate.result.json": "c81ea005c6004d86ef0a68fc33fdf2b7f4f110f7c0ff4fcb535ed12981a68dc8",
+    "evidence/preflight-candidate.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/preflight-candidate.stdout": "e934afd9ea206143455bbadb662e08fc0e19fff8a39867157886be7efa42d583",
+    "evidence/preflight-control.child.json": "14da87cf1f2d3ace8dec78c09171ef124c64e44ef09966a29b6f4e16f5d9779c",
+    "evidence/preflight-control.result.json": "4995d4542b5527f2761173af8fb9b0f4f29ad4d01774e38b1d9638940b6f3310",
+    "evidence/preflight-control.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/preflight-control.stdout": "d2c67cdfee01d87e53248e03eb3af9a8774eefc8cfcb7ae82de30bb94d60e05e",
+    "evidence/preflight.json": "d50901d8220093dd4d5410dd4bec3f409a566d5188eb15d89fe00ee1f18fdc0d",
+    "evidence/retirement-scan-1.json": "8a775168745f7b0766aabd8a6c999547fdc2ba76e3fe19fdf99c40db240e13c1",
+    "evidence/retirement-scan-2.json": "8e3cadd37f6a2f838ffac8e1f8b3cbb497eb01a307c4bfc810c0c3a7148bdb68",
+    "evidence/reviewer.py": "013ec29c350641f06335324e1fd8e0173f773799904d5d61f082c15d570eee71",
+    "evidence/runner.py": "6da9cbd41c8fe35bdc2787b14bda4cf88bd4cd4ee00a7f5e2251e24d7ea74913",
+    "evidence/strong-closure.json": "cf482a53a5ce8ca8f5b3f47b640b6dd63adfd2d3c3380dc62f1f868027dd525e",
+    "parent/synapse-lie-bench": "9273ed479d255098b7a79ecc275387f357927975851512f69629018ff29245b2",
+    "physical-ids.json": "85d97306ecce205ae41e25b9898c48cd54e9125c0b782d391928ab29d2f1fff5"
+  },
+  "at": "2026-10-12T11:34:54.264882+00:00"
+}

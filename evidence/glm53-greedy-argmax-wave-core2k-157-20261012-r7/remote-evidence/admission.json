@@ -1,0 +1,15 @@
+{
+  "at": "2026-10-12T11:34:51.795309+00:00",
+  "boot_id": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "event": "window_admit",
+  "label": "glm53-greedy-argmax-wave-core2k-157-20261012-r7",
+  "owner": "synapse-lie-glm",
+  "plan_sha256": "413768e7954547a0c8dfdd06b07302692e25499284dc2b73f4d1106cbe76aea2",
+  "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-greedy-argmax-wave-core2k-157-20261012-r7/evidence/admission.json",
+  "supervisor": {
+    "pgrp": 1017122,
+    "pid": 1017125,
+    "start": 36452019,
+    "state": "R"
+  }
+}
