@@ -1,5 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The GLM `KDA_BLOCK_INVERSE` 16K BAAB window
+`glm53-kda-block-inverse-core16k-157-20261012-r1` is strongly closed.
+Frozen plan SHA256 is `a18778bab33f1e386bf237904044c97d4d68902107c927b74a31713b1f2a3dec`.
+Four original-model requests, two GPU-masked preflights and independent
+review exited 0; all 46 artifact hashes verify. Strong closure SHA256 is
+`05012ca0bb865f0b03952920c0367a6891ee26d2af19733042b2ce8a66f7f2a4`;
+five-FD release SHA256 is `e90d92cab1c39326fd50366410fdf974af2764f729635368ae37e56234630f9f`.
+Two external scans found eight owned PID/start identities and eight groups
+absent, KFD empty, ports 8000/19880 free, unchanged GLM model metadata and
+all five original leases free. Q2/root received preparation, start and final
+notices. No GLM `.157` job, FD, lease, waiter, reservation or future grant
+remains. The next GPU run requires fresh coordination and admission.
+[Results](../config/glm53-kda-block-inverse-core16k-157-20261012-r1-results.json).
+
 The GLM `DECODE_INDEX_WAVE` 2K ABBA window
 `glm53-dsa-wave-core2k-157-20261012-r1` is strongly closed. Frozen plan
 SHA256 is `a61371bad1bd9ecc77a0b0ea45a286399b5cf9dce4b78fdde02fa5d3315f182f`.

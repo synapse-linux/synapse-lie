@@ -1,5 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM KDA block inverse isolated at 16K — 2026-10-12 UTC
+
+With `KDA_FUSED_PREP=OFF` in both saved binaries, the only changed source
+selection was `KDA_BLOCK_INVERSE`. On `.157`, four original-model C1 16K
+requests using identical physical IDs, chunk2048, TG128 and cache off
+measured 420.071 PP tokens/s with the block inverse versus 405.810 without
+it, **+3.514%** in a candidate/control/control/candidate bracket. The two
+candidate samples were 420.822/419.323 and controls 404.560/407.069.
+Decode dispatch was identical; 12.785 versus 12.792 TG tokens/s is a
+noncausal −0.050% movement. All requests and independent review exited 0,
+46/46 artifact hashes matched, and strong closure plus two external scans
+released the five original FDs with KFD empty. The current fused preparation
+route bypasses this inverse, so the +3.514% must be compared against fused
+preparation ON before changing the composed prefill path.
+[Exact samples and receipts](../config/glm53-kda-block-inverse-core16k-157-20261012-r1-results.json).
+
 ## GLM DSA wave decode increment at 2K — 2026-10-12 UTC
 
 The original GLM Q2 model and same 2048 physical IDs were measured on `.157`

@@ -26,7 +26,7 @@ test the fixed 2K/8K/16K/32K/64K/128K curve.
 | --- | --- | --- | --- |
 | Qwen single-vector prefill projection | `QWEN_PROJECTIONS_PREFILL` | 16K, 128K | Batched layer matrices use Qwen MMQ independently; this switch reaches the final per-token output-head projection. The +0.21% / +1.16% PP one-shots need repeat |
 | GPU submission scopes | `GPU_SCOPES_PREFILL` | After fallback source route | Batched prefill uses an unconditional scope in `prefill.inc`; CMake also requires this switch ON. An OFF build of the same graph fails configuration, so an isolated comparison first needs a safe source-level route |
-| KDA block inverse | `KDA_BLOCK_INVERSE` with `KDA_FUSED_PREP=OFF` in both arms | 16K, 128K | Fused preparation bypasses the standalone inverse switch; +4.27% / +10.28% PP one-shot on `.155` needs a truthful repeat on `.157` |
+| KDA block inverse | `KDA_BLOCK_INVERSE` with `KDA_FUSED_PREP=OFF` in both arms | 128K | Fresh `.157` 16K BAAB: 420.071 vs 405.810 PP t/s (+3.514%); TG unchanged/noncausal. Retain as candidate, then compare against the fused-prep ON route because it bypasses this inverse |
 | KDA preparation fusion | `KDA_FUSED_PREP` above block inverse | 2K, 16K, 128K | Mixed total-time effect; repeat |
 | DSA matrix scorer | `INDEX_WMMA`, then `INDEX_WMMA_M64N128` | 16K, 128K | Connected; attribution pending |
 | DSA bound/refinement | `INDEX_WMMA_BOUND`, then `INDEX_REFINE_DPP`, then CTA cap 1024/512/256/128, with `INDEX_WMMA_DIRECT_TOPK=OFF` in both arms | 16K, 128K | Direct top-k bypasses exact refinement; toggling DPP in the current composite would be a no-op |
@@ -82,3 +82,9 @@ The next [DSA wave 2K ABBA window](../config/glm53-dsa-wave-core2k-157-20261012-
 measured +0.389% TG with two stable samples per arm and unchanged prefill
 dispatch. Its four requests and independent review passed, 46/46 artifact
 hashes matched, and the same five-FD and two-scan closure completed.
+
+The [KDA block inverse 16K BAAB window](../config/glm53-kda-block-inverse-core16k-157-20261012-r1-results.json)
+measured +3.514% PP with fused preparation disabled in both arms, stable
+controls and unchanged decode dispatch. It is a valid isolated increment but
+cannot be added to the currently fused KDA path without a route comparison.
+All four requests, independent review, 46/46 hashes and closure passed.

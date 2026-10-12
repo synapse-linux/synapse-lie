@@ -1,5 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+At 16K, the isolated `KDA_BLOCK_INVERSE` path with fused KDA preparation
+disabled measured **420.071 versus 405.810 prefill tokens/s (+3.514%)** on
+the original GLM Q2 model. This is a retained prefill candidate; the fused
+preparation path bypasses the inverse and still needs a direct comparison.
+[Complete samples](config/glm53-kda-block-inverse-core16k-157-20261012-r1-results.json).
+
 An isolated original-model GLM 16K C1 comparison on `.157` measured
 **422.091 versus 387.062 prefill tokens/s (+9.050%)** for the prefill-only
 `PV_HEAD64` path, with matched saved binaries and 16384 physical token IDs.

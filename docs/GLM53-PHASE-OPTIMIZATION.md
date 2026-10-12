@@ -19,6 +19,12 @@ dispatch. `PV_HEAD64` remains prefill-only and is retained on that basis.
 [2K screen](../config/glm53-pv-head64-core2k-157-20261012-r1-results.json),
 [16K replication](../config/glm53-pv-head64-core16k-157-20261012-r1-results.json).
 
+The [16K KDA block inverse bracket](../config/glm53-kda-block-inverse-core16k-157-20261012-r1-results.json)
+measured +3.514% PP with `KDA_FUSED_PREP=OFF` in both binaries and unchanged
+decode dispatch. The fused preparation kernel bypasses the standalone inverse;
+this candidate must be compared against fused preparation ON before it can
+replace that prefill route. Numerical differences remain diagnostic.
+
 ## Batched prefill stage storage reuse (source candidate)
 
 `LIE_GLM53_BATCH_STAGE_REUSE` reuses three retired buffer owners during DSA
