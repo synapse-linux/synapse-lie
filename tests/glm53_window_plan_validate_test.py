@@ -10,6 +10,10 @@ SPEC = importlib.util.spec_from_file_location(
     "glm53_window_plan_validate", ROOT / "tools/glm53-window-plan-validate.py")
 MODULE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(MODULE)
+R8_SPEC = importlib.util.spec_from_file_location(
+    "glm53_argmax_r8_window", ROOT / "tools/glm53-greedy-argmax-wave-core2k-157-20261012-r8-window.py")
+R8 = importlib.util.module_from_spec(R8_SPEC)
+R8_SPEC.loader.exec_module(R8)
 
 
 class WindowPlanValidateTest(unittest.TestCase):
@@ -43,6 +47,28 @@ class WindowPlanValidateTest(unittest.TestCase):
         }
         with self.assertRaisesRegex(ValueError, "unsafe staged_path"):
             MODULE.validate_plan(plan)
+
+    def test_r8_rejects_unstaged_control_before_remote_admission(self):
+        plan = {
+            "binaries": {
+                "control": {"staged_path": "parent/synapse-lie-bench"},
+                "candidate": {"staged_path": "candidate/synapse-lie-bench"},
+            },
+            "input_preflights": [
+                {"tag": "preflight-control", "argv": ["parent/synapse-lie-bench", "--build-info"]},
+            ],
+            "commands": [
+                {"tag": "control-a", "argv": ["control/synapse-lie-bench", "--suite", "core"]},
+            ],
+        }
+        with self.assertRaises(AssertionError):
+            R8.validate_staged_executables(plan)
+
+    def test_r8_checks_path_map_before_any_lease_open(self):
+        source = (ROOT / "tools/glm53-greedy-argmax-wave-core2k-157-20261012-r8-window.py").read_text()
+        remote_body = source.split("def remote():", 1)[1].split("def local():", 1)[0]
+        self.assertLess(remote_body.index("validate_staged_executables(plan)"),
+                        remote_body.index("os.open(path, os.O_RDWR | os.O_NOFOLLOW)"))
 
 
 if __name__ == "__main__":
