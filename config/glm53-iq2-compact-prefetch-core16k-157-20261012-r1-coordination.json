@@ -1,0 +1,15 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "future_grant": false,
+  "peer_declaration_gate_bypassed_by_user": true,
+  "peer_notices": {},
+  "plan_sha256": "5369351aeada229b8931511e2a3517403fe4b1539fcb44086392de68e8298115",
+  "runtime_lease_barrier": true,
+  "schema": "synapse-lie.glm53-window-coordination.v1",
+  "user_authorization": {
+    "basis": "Direct user instruction: test each GLM optimization on .157 when free, including small gains; isolate each prefill or decode increment. This window measures IQ2_COMPACT_PREFETCH at 16K BAAB with all other GLM switches identical.",
+    "explicit": true,
+    "plan_sha256": "5369351aeada229b8931511e2a3517403fe4b1539fcb44086392de68e8298115",
+    "run_id": "glm53-iq2-compact-prefetch-core16k-157-20261012-r1"
+  }
+}
