@@ -1,0 +1,24 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-window-pre-admission-abort.v1",
+  "run_id": "glm53-hc-apply-prefill-core2k-157-20261012-r1",
+  "plan_sha256": "cb0683f631c012176a7f3326496d0bc724b1530c71fdfb0e52f2fd6c51a0f456",
+  "local_runner_exit_code": 1,
+  "ssh_exit_code": 1,
+  "remote_result": {
+    "admitted": false,
+    "error": "AssertionError()",
+    "passed": false,
+    "plan_sha256": "cb0683f631c012176a7f3326496d0bc724b1530c71fdfb0e52f2fd6c51a0f456",
+    "run_id": "glm53-hc-apply-prefill-core2k-157-20261012-r1"
+  },
+  "remote_stage_created": false,
+  "model_loaded": false,
+  "benchmark_commands_started": false,
+  "original_fds": {
+    "any_acquired_descriptors_are_closed_by_runner_finally": true,
+    "exact_count_acquired": "unknown because remote assertion had no traceback"
+  },
+  "classification": "Remote pre-admission AssertionError with no detail. The runner sets admitted and creates the stage only after lease, predecessor, state, authorization and source checks. Preserve as failure; do not rerun this frozen plan against a newer registry tail.",
+  "no_future_grant": true
+}

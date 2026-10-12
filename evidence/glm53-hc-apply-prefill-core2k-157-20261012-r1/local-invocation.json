@@ -1,0 +1,7 @@
+{
+  "at": "2026-10-12T12:15:51.871893+00:00",
+  "plan_sha256": "cb0683f631c012176a7f3326496d0bc724b1530c71fdfb0e52f2fd6c51a0f456",
+  "remote_stage": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-hc-apply-prefill-core2k-157-20261012-r1",
+  "runner_sha256": "689818ba009bb0b2c5d3d36908284a6aaa5163c774b59242b215da716cd24a93",
+  "scope": "Four canonical original-antirez GLM Q2 AR C1 requests at 2K prompt; compare candidate fused attention-site mHC apply plus following FFN-site mHC prefill against the separate apply/mix path. Only HC_APPLY_FUSED_PREFILL differs; both retain HC_FUSED_PREFILL and identical profile, physical input, chunk, context, output budget and decode path. Predecessor is the completed Q8 Gufo packed-rows window. ABBA control/candidate/candidate/control; CPU-only timer/geometry review, diagnostics only, no quality gate."
+}
