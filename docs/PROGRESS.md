@@ -10915,6 +10915,27 @@ lock files still match their frozen device/inode identities. The exact
 bundle. The next plan must bundle and hash-check the predecessor proof after
 acquiring all five original FDs, then store that proof in its own collection.
 
+The Q2 owner subsequently closed `halo-q2-row-random8k-20261012-r1` with
+manifest SHA256 `d7cdc07a350b872bdcc5b9513cf953a936def5b80cd657471c9a01f490697d79`,
+strong-closure SHA256 `22ea63d3a085d47fe171e1307302cdec3bd9dd8ac73bf6f09dfd6769d7e8a4f8`,
+and five-FD release SHA256 `9b1d000e167aebdba5e7c2938d1842585b06d35c38f070f4b985406f65b98645`.
+All three local receipts were rehashed. A corrected r2 freezes the same four
+2K C1 requests and ABBA order, and bundles the strong-closure bytes; on `.157`
+it checks the Q2 release at the current registry tail only after acquiring all
+five original FDs, then validates the bundled proof before staging. Plan SHA256
+is `98d874d6bbb907f8151aae669fb5f89d8550f02fce12bd39b7c68b17569ced37`.
+This checkpoint contains no runtime sample; performance remains unmeasured.
+
+Before GLM admission, Q2 requested exclusive `.157` non-use for its new
+synthetic-only `halo-q2-q8-store-tile-20261012-r1` window. Its manifest was
+rehashed to `c6ce48b9f5a02f33626e09da0b60dd268a1e082f5fd2a5f2042d428d9b203003`.
+GLM has no job or held FD and will keep the candidate local until that window
+closes. The exact declaration is retained at
+`evidence/coordination/halo-q2-q8-store-tile-20261012-r1-glm-exact-non-use.txt`
+(SHA256 `dfaace7f4e4326170be83a54ccf0bba79bc8c93e7378ae8b431bf26deb4a31dd`).
+The direct thread transport failed, and `codex queue` rejected the message at
+its 100-submission limit; neither delivery nor read acknowledgment is claimed.
+
 A local instruction review found two empty shuffle/merge rounds in the
 eight-wave final combine. Only lanes0–7 carry wave winners, so the useful tree
 is offsets4,2,1. The candidate now starts at offset4, removing two rounds
