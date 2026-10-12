@@ -1,5 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM IQ2 paired BM256 isolated at 16K — 2026-10-12 UTC
+
+Four original-model C1 requests on `.157` compared the saved IQ2 gate/up
+BM256 variant with its exact OFF control at 16K physical tokens,
+chunk2048/TG128/cache off. ON measured 413.904 PP t/s versus 417.437 OFF
+(−0.846% observed); samples were 418.985/408.944 versus 419.753/415.146.
+The overlapping and drifting samples do not establish a stable regression,
+but they supply no positive increment to compose. Decode dispatch was
+unchanged, with 12.783 versus 12.779 TG t/s. Preserve both binaries and
+repeat a relevant point before changing the composite default. All four
+requests and independent review exited 0, 46/46 artifact hashes matched,
+and the five original FDs were released with two passing external closure
+scans. Quality diagnostics did not veto a performance result.
+[Full samples and closure hashes](../config/glm53-iq2-bm256-core16k-157-20261012-r1-results.json).
+
 ## GLM KDA fused preparation versus block inverse — 2026-10-12 UTC
 
 On `.157`, four original GLM-5.3-Flash Q2 C1 requests at 16K physical tokens,

@@ -36,7 +36,7 @@ test the fixed 2K/8K/16K/32K/64K/128K curve.
 | Sparse PV shared values | `PV_HEAD64` above packed probabilities | 128K | Fresh 16K BAAB: 422.091 vs 387.062 PP t/s (+9.050%), 12.790 vs 12.795 TG t/s (noncausal). Retain for prefill. The earlier 2K ABBA first control was cold; its late pair was +1.21% PP |
 | Sparse PV normalization | `PV_SUM_IN_PV` versus packed-probability path | 16K, 128K | Mutually exclusive route; isolate |
 | Sparse PV LDS staging | `PV_LDS_DOUBLE` | 16K, 128K | Source-connected; measure full request |
-| IQ2 paired gate/up | `IQ2_PAIR_BM256` | 16K, 128K | Connected; isolate from other MoE imports |
+| IQ2 paired gate/up | `IQ2_PAIR_BM256` | 128K, or a 16K control repeat | Fresh `.157` 16K BAAB: ON 413.904 versus OFF 417.437 PP t/s (−0.846% observed, overlapping/drifting samples). No measured gain; retain both saved variants, do not count this as a positive increment or discard the adaptation after one window |
 | IQ2 scale and prefetch | `IQ2_SCALE_REUSE`, then `IQ2_COMPACT_PREFETCH` | 16K, 128K | Combined compact/PV result +0.839% PP; separate |
 | IQ2 tiling | `IQ2_PAIR80`, then `IQ2_PAIR_ADAPTIVE` | 16K, 128K | Shape alternatives; isolate each |
 | Q2 down tiles | `Q2_DOWN_BM256` | 16K, 128K | −3.19% / +1.06% PP one-shot; context dispatch may be useful |
@@ -99,3 +99,11 @@ small gain. TG was 12.796 versus 12.795 with unchanged decode dispatch.
 Independent review, 46/46 artifact hashes, strong closure, five-FD release
 and both external scans passed. The earlier standalone inverse +3.514% is
 already inside the control route and cannot be added to the fused route.
+
+The [IQ2 paired BM256 16K comparison](../config/glm53-iq2-bm256-core16k-157-20261012-r1-results.json)
+changed only that prefill switch. ON measured 413.904 versus OFF 417.437 PP
+t/s (−0.846% observed), with candidate samples 418.985/408.944 and controls
+419.753/415.146. Decode dispatch was unchanged (12.783 versus 12.779 TG
+t/s). The source adaptation remains available, but this window supplies no
+positive increment to compose. All four original-model requests, independent
+review, 46/46 hashes, five-FD release and two external closure scans passed.
