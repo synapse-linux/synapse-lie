@@ -35,6 +35,11 @@ operate under the test environment's ptrace; rerunning with
 they cover allocation/teardown and host contracts, **not** the GPU tail
 contents or model performance. [Exact validation exits](../config/glm53-mtp-predictor-history-cpu-20261012-validation.json).
 
+Matched Release `synapse-lie-bench` binaries are saved locally with only this
+option changed across 59 GLM boolean CMake settings. Both masked identity
+commands exit 0. [Build receipt, hashes and paths](../config/glm53-mtp-predictor-history-build-20261012.json).
+These builds do not establish device MTP support or a performance gain.
+
 Next device evaluation should compare saved OFF and ON MTP binaries with the
 same original antirez model and physical IDs, recording draft/accept counts,
 TG, predictor work and memory separately from plain AR. A focused device

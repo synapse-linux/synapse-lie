@@ -1,0 +1,42 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-mtp-predictor-history-build.v1",
+  "host": ".155 localhost",
+  "source_commit_before_receipt": "5da82c1b6db2b9c77a7a6152c39f5b433b29a0e4",
+  "build_type": "Release",
+  "profile": "cmake/glm53/KyojinCandidate.cmake",
+  "target": "synapse-lie-bench",
+  "build_testing": false,
+  "gpu_run": false,
+  "original_model_inference": false,
+  "arms": {
+    "on": {
+      "option": "LIE_GLM53_MTP_PREDICTOR_HISTORY=ON",
+      "binary": "run/glm53-mtp-predictor-history-pair-20261012/on-synapse-lie-bench",
+      "binary_sha256": "f74040f58f2e50ac034af00231432badde3b97ae7f8f65a1be2e7b7fc8910924",
+      "binary_bytes": 3298336,
+      "cache": "run/glm53-mtp-predictor-history-pair-20261012/on-CMakeCache.txt",
+      "configure_exit_code": 0,
+      "build_exit_code": 0,
+      "masked_build_info_exit_code": 0
+    },
+    "off": {
+      "option": "LIE_GLM53_MTP_PREDICTOR_HISTORY=OFF",
+      "binary": "run/glm53-mtp-predictor-history-pair-20261012/off-synapse-lie-bench",
+      "binary_sha256": "05dc4d9aab052c56396081934b7bca11f96f8547d414d2c2153b9101cb7350a8",
+      "binary_bytes": 3297952,
+      "cache": "run/glm53-mtp-predictor-history-pair-20261012/off-CMakeCache.txt",
+      "configure_exit_code": 0,
+      "build_exit_code": 0,
+      "masked_build_info_exit_code": 0
+    }
+  },
+  "configure_pattern": "cmake -C cmake/glm53/KyojinCandidate.cmake -S cmake/glm53 -B run/glm53-mtp-predictor-history-bench -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DLIE_GLM53_MTP_PREDICTOR_HISTORY=<ON|OFF>",
+  "build_command": "nice -n 19 ionice -c3 cmake --build run/glm53-mtp-predictor-history-bench --target synapse-lie-bench -j1",
+  "masked_build_info_pattern": "ROCR_VISIBLE_DEVICES=-1 HIP_VISIBLE_DEVICES=-1 run/glm53-mtp-predictor-history-pair-20261012/<on|off>-synapse-lie-bench --build-info",
+  "cache_comparison": {
+    "lie_glm53_bool_option_count_each": 59,
+    "only_difference": "LIE_GLM53_MTP_PREDICTOR_HISTORY: ON versus OFF"
+  },
+  "limits": "Compilation and masked identity only. No device predictor-state or decode-rate result; build-info's static unsupported-MTP label is not a runtime MTP qualification."
+}

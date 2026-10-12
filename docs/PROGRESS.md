@@ -10694,3 +10694,9 @@ their existing paths. The option adds 12 KiB of GPU state per MTP session and
 updates the memory estimate. Debug and ASan/UBSan CPU fixture suites pass,
 but no original-model device state or TG measurement exists. The .157 remains
 unused by this source work. [Scope and validation](GLM53-MTP-PREDICTOR-HISTORY.md).
+
+The MTP history comparison now has saved ON/OFF Release bench executables
+built on `.155`. Their 59 GLM boolean options differ only at the history
+switch, and their SHA256 values are recorded in the
+[build receipt](../config/glm53-mtp-predictor-history-build-20261012.json).
+No original-model device run has used these binaries yet.
