@@ -18,9 +18,17 @@ static lie_status prepare(lie_cuda_gdn_cycle *owner,lie_pending_rows_ticket tick
        a->abi_version!=LIE_CUDA_QWEN4EXP_GDN_CYCLE_ABI||a->struct_bytes!=sizeof(*a)||
        a->projection.mode!=LIE_CUDA_QMM_DECODE||
        a->projection.packed_projection.data||a->projection.packed_projection.bytes||
+       a->reserved||a->extra_outer_count>240u||
+       ((a->extra_outer_count==0u)!=(a->extra_outer==NULL))||
        ((a->guard.data==NULL)!=(a->guard.bytes==0u))||
        (a->guard.data&&a->guard.bytes!=4u))
         return bad(e,"Invalid native GDN cycle ABI, phase or borrowed projection binding");
+    const uint64_t extra_bytes=(uint64_t)a->extra_outer_count*sizeof(lie_cuda_span);
+    if(extra_bytes && ((uintptr_t)a->extra_outer%_Alignof(lie_cuda_span) ||
+       extra_bytes>UINTPTR_MAX-(uintptr_t)a->extra_outer ||
+       overlap((lie_cuda_span){(void *)a,sizeof(*a)},
+               (lie_cuda_span){(void *)a->extra_outer,extra_bytes})))
+        return bad(e,"Invalid native GDN enclosing-operand list");
     lie_status s=lie_cuda_gdn_cycle_layer(owner,ticket,layer,&a->weights,round,e);if(s!=LIE_OK)return s;
     if(round->front.nk!=16u||round->front.nv!=48u||a->projection.rows!=round->front.rows||
        a->projection.stream!=round->front.stream||a->output.rank!=2u||
@@ -47,11 +55,16 @@ static lie_status prepare(lie_cuda_gdn_cycle *owner,lie_pending_rows_ticket tick
         projection->beta.encoded,projection->alpha.encoded,a->output.encoded,
         projection->x,projection->projected,projection->q8_partials,a->branch_output,
         a->guard,{(void *)a,sizeof(*a)}};
-    for(unsigned i=0;i<sizeof(outer)/sizeof(outer[0]);++i)
-        for(unsigned j=0;j<i;++j)if(overlap(outer[i],outer[j]))
+    enum { BASE_COUNT=sizeof(outer)/sizeof(outer[0]) };
+    lie_cuda_span all[256];
+    for(unsigned i=0;i<BASE_COUNT;++i)all[i]=outer[i];
+    uint32_t count=BASE_COUNT;
+    if(extra_bytes)all[count++]=(lie_cuda_span){(void *)a->extra_outer,extra_bytes};
+    for(uint32_t i=0;i<a->extra_outer_count;++i)all[count++]=a->extra_outer[i];
+    for(uint32_t i=0;i<count;++i)
+        for(uint32_t j=0;j<i;++j)if(overlap(all[i],all[j]))
             return bad(e,"Native GDN cycle enclosing operands overlap");
-    return lie_cuda_gdn_cycle_outer_validate(owner,ticket,outer,
-        (uint32_t)(sizeof(outer)/sizeof(outer[0])),e);
+    return lie_cuda_gdn_cycle_outer_validate(owner,ticket,all,count,e);
 }
 lie_status lie_cuda_qwen4exp_gdn_cycle_validate(lie_cuda_gdn_cycle *owner,
     lie_pending_rows_ticket ticket,uint32_t layer,const lie_cuda_qwen4exp_gdn_cycle_args *a,lie_error *e) {

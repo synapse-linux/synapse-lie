@@ -46,6 +46,14 @@ refusal. These source paths pass focused host CTests and ASan/UBSan; their CUDA
 build and original-model GPU acceptance remain pending. The MultiDecoder
 caller, request prefix/memory policy and complete sampling remain open.
 
+The Qwen4Exp GDN cycle adapter now accepts additional enclosing-layer spans
+and feeds them through the retained cycle's full-state/scratch alias preflight.
+Its host composition fixture verifies that a disjoint live operand is accepted,
+an operand aliasing retained per-stream state is rejected, and a malformed
+span-list descriptor submits no numerical work. This creates the preflight
+boundary needed to compose the cycle safely inside a recurrent layer; recurrent
+layer dispatch and the full MultiDecoder owner remain open.
+
 QSA packed input is now adapted in source. The original five Q8 matrices
 q/k/v/index-q/index-k occupy one37,949,440-byte owning raw allocation per
 attention layer, with exact original tensor views and no conversion or extra

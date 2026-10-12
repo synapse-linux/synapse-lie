@@ -21,13 +21,18 @@ lie_status lie_cuda_qwen4exp_gdn_projection_validate(
     const lie_cuda_qwen4exp_gdn_projection_args *,lie_error *);
 lie_status lie_cuda_qwen4exp_gdn_projection_enqueue(
     const lie_cuda_qwen4exp_gdn_projection_args *,lie_error *);
-#define LIE_CUDA_QWEN4EXP_GDN_CYCLE_ABI 1u
+#define LIE_CUDA_QWEN4EXP_GDN_CYCLE_ABI 2u
 typedef struct {
     uint32_t abi_version,struct_bytes;
     lie_cuda_qwen4exp_gdn_projection_args projection;
     lie_cuda_gdn_cycle_weights weights;
     lie_cuda_qwen4exp_tensor_view output;
     lie_cuda_span branch_output,guard;
+    /* Additional live operands owned by the enclosing layer. They join the
+     * cycle's complete retained-state/scratch alias preflight. Exclude spans
+     * already listed by this descriptor (projection inputs and branch output). */
+    const lie_cuda_span *extra_outer;
+    uint32_t extra_outer_count,reserved;
 } lie_cuda_qwen4exp_gdn_cycle_args;
 /* Native cohort projection -> original retained front/tree/back -> original
  * Q8 output projection. packed_projection in projection must be empty; the
