@@ -2225,8 +2225,9 @@ queue before release. The owner checks remaining `resident_budget_bytes` after
 reserving `fp8_prefill_budget_bytes` and stages one expert at a time from the
 pinned GGUF. Original `weights_view` spans remain unchanged. A failed
 retirement retains the sidecar for a checked retry. `weights_snapshot` appends
-`packed_expert_bytes`, included in loaded/resident totals. SP03 binds an IQ2
-gate/up prefill consumer; SP04/06 still need Q2 down and decode consumers. The
+`packed_expert_bytes`, included in loaded/resident totals. SP03 binds the IQ2
+gate/up prefill consumer and SP04 binds Q2 down; SP06 still needs the decode
+consumer. The
 direct bench also reports this resident subset as
 `execution_profile.packed_expert_bytes` (zero until a caller stages a view).
 
@@ -2246,7 +2247,29 @@ runtime before releasing a weight sidecar. The direct benchmark includes the
 SP16/17. Its plan emits `packed_gate_up_prefill` and
 `packed_gate_up_bytes`; the trial's `execution_profile` emits direct and
 capture enqueue counts for the selected packed path. Captured enqueues count
-graph construction, not replayed GPU work.
+graph construction, not replayed GPU work. MoE ABI9 and runtime ABI10 append
+the independent SP04 down loan and selector described below; ABI8/9 here
+describe when the SP03 fields were introduced.
+
+### Qwen4Exp packed Q2_K down prefill ABI (SP04)
+
+Expert ABI8 appends an optional 16-byte-aligned `packed_weights` span of
+exact original-Q2_K byte extent. It requires Q2_K grouped prefill, a
+32-row-aligned output width and K64-aligned logical width; the original
+weight span remains required. The contract checks the packed extent,
+alignment and nonoverlap with all operands and route scratch. MoE ABI9
+appends `packed_down` and rejects it outside prefill. Runtime ABI10 appends
+`packed_down_prefill`; the C17 owner stages 48 down-only views from the
+original GGUF, charges `packed_expert_bytes` and retains them until weight
+owner retirement. Gate/up-only and down-only views can coexist without
+duplicating either sidecar. The full SP02 combined view remains available
+for future consumers.
+
+The direct bench admits 15,854,469,120 extra device bytes when
+`--packed-down-prefill on` is selected. Its plan emits
+`packed_down_prefill` and `packed_down_bytes`; the trial profile emits
+`packed_down_prefill.direct_enqueues` and `capture_enqueues`.
+Decode always passes an empty packed span and reads original Q2_K.
 
 ### Qwen4Exp resolved execution diagnostics (SP01)
 

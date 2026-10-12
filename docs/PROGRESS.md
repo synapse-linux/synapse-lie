@@ -9,6 +9,29 @@ The October12 offline audit changes priorities and records owner guidelines;
 it does not claim new kernel implementation, GPU results or a conversion
 percentage. Earlier source/qualification records below retain their dates.
 
+## SP04 closed: packed Q2_K down prefill — October 13, 2026
+
+The [fixed roadmap](DGX-SPARK.md#fixed-implementation-roadmap) now marks SP04
+complete. The C17 weight owner stages a lossless down-only tile; CUDA grouped
+prefill reads group16 codes, F16 scale/minimum and retains the original BF16
+weight boundary. Logical K640 uses ten K64 iterations while physical K768
+and its padding remain in the source. Decode continues on original Q2_K.
+An original layer-0/expert-0 GGUF slice and varied synthetic operands pass
+bitwise raw/packed BF16 comparison and an independent numerical oracle.
+
+On `.158`, the same 8K/C1 binary submits the packed path 192 times and
+produces the same eight output IDs. One unprofiled raw/packed pair measures
+654.49 → 671.76 prefill tok/s (+2.64%). Matched CUDA traces reduce the
+192 down launches from 1,792.80 to 1,309.17 GPU ms (−26.98%), with profiled
+prefill 653.14 → 680.55 tok/s. The down-only sidecar costs 15.85 GB across
+48 layers; SP16/17 still own broad default-policy acceptance, so the selector
+remains opt-in. The first CUDA fixture crashed from a host temporary-array
+bound error; a later real-slice test failed because its GGUF header offset
+was omitted. Both exits are preserved, and the corrected final build and all
+three CUDA fixtures pass. [SP04 evidence](../evidence/qwen38-sp04-packed-down-20261013-r5/analysis.json)
+includes 13 verified output hashes and the two-scan independent closure.
+SP05 source expert launch policy is next.
+
 ## SP03 closed: packed IQ2 gate/up prefill — October 13, 2026
 
 The [fixed roadmap](DGX-SPARK.md#fixed-implementation-roadmap) now marks SP03

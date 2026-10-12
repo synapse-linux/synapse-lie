@@ -1109,12 +1109,19 @@ construction refusal budget; it is not prefill/decode throughput or GPU cost.
 ## Spark packed expert diagnostics
 
 The direct Antirez Q2 benchmark reports `packed_gate_up_prefill` and
-`packed_gate_up_bytes` in its plan. Its trial `execution_profile` reports
+`packed_gate_up_bytes`, plus the independent SP04
+`packed_down_prefill`/`packed_down_bytes`, in its plan. Its trial
+`execution_profile` reports
 `packed_expert_bytes` actually resident and
 `packed_gate_up_prefill.direct_enqueues` / `capture_enqueues` from the C17 MoE
-dispatch. Direct counts are submitted host calls; captured counts describe
+dispatch, with the same two counters under `packed_down_prefill`. Direct
+counts are submitted host calls; captured counts describe
 graph construction, not replayed GPU calls. A nonzero resident byte count
 alone does not prove kernel selection. The `.158` SP03 trace joins demangled
 CUDA names to kernel duration for that proof; PP-only excludes initial sample
 while PP-through-first-sample includes it. Fixed-route operator milliseconds,
 traced kernel milliseconds and whole-window PP are separate measurements.
+The SP04 matched trace selects the packed down kernel 192 times and reduces
+its summed GPU duration from 1,792.80 to 1,309.17 ms; the single unprofiled
+8K trial improves PP from 654.49 to 671.76 tok/s. Decode still reads
+original Q2_K and remains independently measured.

@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-#define LIE_CUDA_QWEN4EXP_MOE_ABI 8u
+#define LIE_CUDA_QWEN4EXP_MOE_ABI 9u
 typedef struct {
     uint32_t abi_version, struct_bytes, rows, input_stride,mode;
     float swiglu_limit;
@@ -33,6 +33,8 @@ typedef struct {
     uint32_t shared_expert_fused;
     /* Optional SP03 resident IQ2 gate/up tile pair; prefill only. */
     lie_cuda_span packed_gate_up;
+    /* Optional SP04 resident Q2_K down tile; prefill only. */
+    lie_cuda_span packed_down;
 } lie_cuda_qwen4exp_moe_args;
 
 typedef struct {

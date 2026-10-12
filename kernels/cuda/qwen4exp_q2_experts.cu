@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT AND Apache-2.0
-// Direct CUDA execution of original Antirez IQ2_XXS/Q2_K expert bytes.
-// The IQ2_XXS codebook is the hash-verified upstream table in this directory;
-// no weights are decoded, repacked or converted during loading.
+// CUDA execution of original Antirez IQ2_XXS/Q2_K expert bytes or optional
+// lossless 32-row prefill sidecars. Original resident bytes remain available
+// for decode. The IQ2_XXS codebook is the hash-verified upstream table here.
 #include "lie/cuda_qwen4exp_q2_experts.h"
 #include "lie/cuda_kernel_setup.h"
 #include "experts.cuh"
@@ -195,6 +195,41 @@ __device__ __forceinline__ void queue_packed_iq2_pair_block_uncommitted(
     }
 }
 
+template<int BN,int THREADS>
+__device__ __forceinline__ void queue_packed_q2_down_block_uncommitted(
+    const uint8_t *expert,uint32_t blocks_k,uint32_t block_index,
+    uint32_t out_first,uint32_t output_rows,uint8_t *destination,
+    uint32_t stage,int tid) {
+    constexpr uint32_t tile_bytes=2688u,copy_bytes=(BN/32u)*tile_bytes;
+    uint8_t *target=destination+(size_t)stage*copy_bytes;
+    for(uint32_t at=(uint32_t)tid;at<copy_bytes/16u;at+=THREADS) {
+        const uint32_t row_tile=at/(tile_bytes/16u);
+        const uint32_t offset=(at%(tile_bytes/16u))*16u;
+        const uint32_t first=out_first+row_tile*32u;
+        const bool valid=first<output_rows;
+        const uint8_t *source=valid?
+            expert+((uint64_t)(first/32u)*blocks_k+block_index)*tile_bytes+offset:expert;
+        async_copy_16(target+at*16u,source,valid?16:0);
+    }
+}
+
+__device__ __forceinline__ float packed_q2_down_value(
+    const uint8_t *stage,uint32_t row,uint32_t local_k) {
+    const uint8_t *tile=stage+(size_t)(row/32u)*2688u;
+    const uint32_t local_row=row%32u,group=local_k/16u;
+    const uint8_t *plane=tile+128u+group*160u;
+    const uint32_t code=plane[32u+local_row*4u+(local_k%16u)/4u];
+    const uint32_t q=(code>>((local_k%4u)*2u))&3u;
+    const uint8_t scale=plane[local_row];
+    const uint8_t *halves=tile+local_row*4u;
+    const uint16_t hd=(uint16_t)halves[0]|((uint16_t)halves[1]<<8u);
+    const uint16_t hm=(uint16_t)halves[2]|((uint16_t)halves[3]<<8u);
+    const float d=__half2float(__ushort_as_half(hd));
+    const float dmin=__half2float(__ushort_as_half(hm));
+    return lie_qwen4exp_quant::value{(float)q,
+        d*(float)(scale&15u),-dmin*(float)(scale>>4u)}.weight();
+}
+
 template<int NT>
 __device__ __forceinline__ void decode_packed_iq2_pair(
     lie_spark_decode::source_fragment<1,NT> (&fragments)[2],
@@ -251,7 +286,8 @@ __device__ __forceinline__ void decode_packed_iq2_pair(
 /* Grouped16/64-route prefill decodes each lane's original expert bytes into MMA
  * BF16 operand registers, with XOR-swizzled activations. Raw 256-element blocks
  * retain two async stages and four K64 uses; no shared dequantized planes. */
-template<bool PIPELINED,int BM=PREFILL_M,int BN=PREFILL_N,bool SHARED=false>
+template<bool PIPELINED,int BM=PREFILL_M,int BN=PREFILL_N,bool SHARED=false,
+         bool PACKED=false>
 __global__ void qwen4exp_q2_expert_mm_grouped_register_prefill(
     const __nv_bfloat16 *__restrict__ x,const uint8_t *__restrict__ weights,
     const int32_t *__restrict__ items,const int32_t *__restrict__ members,
@@ -260,7 +296,8 @@ __global__ void qwen4exp_q2_expert_mm_grouped_register_prefill(
     uint32_t input_stride,uint32_t top_k,uint32_t experts,
     uint32_t weight_type,uint32_t shared_expert_id,uint32_t input_per_route,
     uint32_t output_bf16,uint32_t route_tile,uint32_t groups_per_item,
-    uint32_t *status,const uint8_t *shared_w0=nullptr,
+    uint32_t *status,const uint8_t *packed_weights=nullptr,
+    const uint8_t *shared_w0=nullptr,
     const uint8_t *shared_w1=nullptr) {
     constexpr int WM=BM==64&&BN==128?2:1,WN=4,THREADS=WM*WN*32;
     constexpr int MT=BM/WM/16,NT=BN/WN/8;
@@ -315,6 +352,9 @@ __global__ void qwen4exp_q2_expert_mm_grouped_register_prefill(
     const uint64_t row_bytes=(uint64_t)(physical_k/256u)*
         (weight_type==LIE_CUDA_QWEN4EXP_EXPERT_IQ2_XXS?66u:84u);
     const uint8_t *expert_weights=weights+(uint64_t)(uint32_t)expert_id*output_rows*row_bytes;
+    const uint8_t *expert_packed=PACKED?
+        packed_weights+(uint64_t)(uint32_t)expert_id*(output_rows/32u)*
+            (physical_k/256u)*2688u:nullptr;
     extern __shared__ __align__(32) unsigned char shared_bytes[];
     __nv_bfloat16 *sx=reinterpret_cast<__nv_bfloat16*>(shared_bytes);
     constexpr int x_stages=PIPELINED?PREFILL_STAGES:1;
@@ -322,13 +362,16 @@ __global__ void qwen4exp_q2_expert_mm_grouped_register_prefill(
     lie_spark_decode::tile16<true,NT> acc[MT];
     for(int mi=0;mi<MT;++mi)acc[mi].clear();
 
-    const uint32_t k_tiles=(physical_k+PREFILL_K-1u)/PREFILL_K;
+    const uint32_t k_tiles=((PACKED?logical_k:physical_k)+PREFILL_K-1u)/PREFILL_K;
     const uint32_t weight_blocks=physical_k/256u;
     int next_tile=0,queued=0;
     if constexpr(PIPELINED) {
         queue_route_x_tile_uncommitted<BM,THREADS>(x,sx,route,active,logical_k,
             input_stride,top_k,input_per_route,0u,tid);
-        queue_expert_block_tile_uncommitted<BN,THREADS>(expert_weights,row_bytes,weight_type,
+        if constexpr(PACKED)
+            queue_packed_q2_down_block_uncommitted<BN,THREADS>(expert_packed,
+                physical_k/256u,0u,out_first,output_rows,compressed,0u,tid);
+        else queue_expert_block_tile_uncommitted<BN,THREADS>(expert_weights,row_bytes,weight_type,
             out_first,output_rows,0u,compressed,0u,tid);
         asm volatile("cp.async.commit_group;" ::: "memory");
         ++next_tile;++queued;
@@ -364,10 +407,15 @@ __global__ void qwen4exp_q2_expert_mm_grouped_register_prefill(
                     sx+(size_t)(next_tile%PREFILL_STAGES)*BM*PREFILL_K,
                     route,active,logical_k,input_stride,top_k,input_per_route,
                     (uint32_t)next_tile*PREFILL_K,tid);
-                if(tile_index%4u==0u&&tile_index/4u+1u<weight_blocks)
-                    queue_expert_block_tile_uncommitted<BN,THREADS>(expert_weights,row_bytes,
-                        weight_type,out_first,output_rows,tile_index/4u+1u,
-                        compressed,(tile_index/4u+1u)%PREFILL_WEIGHT_STAGES,tid);
+                if(tile_index%4u==0u&&tile_index/4u+1u<weight_blocks) {
+                    if constexpr(PACKED)
+                        queue_packed_q2_down_block_uncommitted<BN,THREADS>(expert_packed,
+                            physical_k/256u,tile_index/4u+1u,out_first,output_rows,
+                            compressed,(tile_index/4u+1u)%PREFILL_WEIGHT_STAGES,tid);
+                    else queue_expert_block_tile_uncommitted<BN,THREADS>(expert_weights,row_bytes,
+                            weight_type,out_first,output_rows,tile_index/4u+1u,
+                            compressed,(tile_index/4u+1u)%PREFILL_WEIGHT_STAGES,tid);
+                }
                 asm volatile("cp.async.commit_group;" ::: "memory");
                 ++next_tile;
                 ++queued;
@@ -377,8 +425,12 @@ __global__ void qwen4exp_q2_expert_mm_grouped_register_prefill(
         for(int kb=0;kb<PREFILL_K;kb+=16) {
             auto source=[&](int nr,int kc) {
                 const uint32_t row=(uint32_t)(wn*(BN/WN)+nr),col=k0+(uint32_t)kc;
-                if(out_first+row>=output_rows||col>=physical_k)return 0.f;
+                if(out_first+row>=output_rows||col>=(PACKED?logical_k:physical_k))return 0.f;
                 if constexpr(PIPELINED) {
+                    if constexpr(PACKED)
+                        return packed_q2_down_value(compressed+
+                            (size_t)weight_stage*(BN/32u)*2688u,row,
+                            k0%256u+(uint32_t)kc);
                     const uint8_t *block=compressed+
                         ((size_t)weight_stage*BN+row)*PREFILL_WEIGHT_STRIDE;
                     const uint32_t local=k0%256u+(uint32_t)kc;
@@ -681,14 +733,36 @@ static lie_status expert_enqueue_impl(
         const bool weights_aligned=a->weight_type==LIE_CUDA_QWEN4EXP_EXPERT_IQ2_XXS?
             ((uintptr_t)a->weights.data%2u)==0u:
             ((uintptr_t)a->weights.data%4u)==0u;
-        const bool aligned=input_aligned&&weights_aligned;
+        bool aligned=input_aligned&&weights_aligned;
+        bool packed=aligned&&a->packed_weights.data;
+        if(aligned&&bm==64u&&bn==128u) {
+            static thread_local bool ready[2][2]={};
+            bool &configured=ready[!!a->shared_weights.data][packed];
+            if(!configured) {
+                const size_t requested=(size_t)PREFILL_STAGES*bm*PREFILL_K*sizeof(__nv_bfloat16)+
+                    (packed?(size_t)PREFILL_WEIGHT_STAGES*(bn/32u)*2688u:
+                        (size_t)PREFILL_WEIGHT_STAGES*bn*PREFILL_WEIGHT_STRIDE);
+                const void *symbol=packed?
+                    (a->shared_weights.data?
+                        reinterpret_cast<const void *>(qwen4exp_q2_expert_mm_grouped_register_prefill<true,64,128,true,true>):
+                        reinterpret_cast<const void *>(qwen4exp_q2_expert_mm_grouped_register_prefill<true,64,128,false,true>)):
+                    (a->shared_weights.data?
+                        reinterpret_cast<const void *>(qwen4exp_q2_expert_mm_grouped_register_prefill<true,64,128,true,false>):
+                        reinterpret_cast<const void *>(qwen4exp_q2_expert_mm_grouped_register_prefill<true,64,128,false,false>));
+                const cudaError_t code=cudaFuncSetAttribute(symbol,
+                    cudaFuncAttributeMaxDynamicSharedMemorySize,(int)requested);
+                if(code==cudaSuccess)configured=true;
+                else {(void)cudaGetLastError();aligned=false;packed=false;}
+            }
+        }
         const size_t shared_bytes=(size_t)(aligned?PREFILL_STAGES:1u)*bm*PREFILL_K*sizeof(__nv_bfloat16)+
-            (aligned?(size_t)PREFILL_WEIGHT_STAGES*bn*PREFILL_WEIGHT_STRIDE:0u);
+            (aligned?(packed?(size_t)PREFILL_WEIGHT_STAGES*(bn/32u)*2688u:
+                (size_t)PREFILL_WEIGHT_STAGES*bn*PREFILL_WEIGHT_STRIDE):0u);
         auto launch=[&](auto block_rows,auto block_columns,auto shared_mode) {
             constexpr bool SHARED=decltype(shared_mode)::value;
             constexpr int BM=decltype(block_rows)::value,BN=decltype(block_columns)::value;
             constexpr int THREADS=(BM==64&&BN==128?8:4)*32;
-            if(aligned)qwen4exp_q2_expert_mm_grouped_register_prefill<true,BM,BN,SHARED><<<
+            if(packed&&aligned)qwen4exp_q2_expert_mm_grouped_register_prefill<true,BM,BN,SHARED,true><<<
                 dim3(sizes.grid_output, sizes.grid_groups),THREADS,shared_bytes,stream>>>(
                 static_cast<const __nv_bfloat16 *>(a->x.data),
                 static_cast<const uint8_t *>(a->weights.data),
@@ -699,6 +773,20 @@ static lie_status expert_enqueue_impl(
                 a->top_k, a->experts, a->weight_type, a->shared_expert_id,
                 a->input_per_route, a->output_bf16, route_tile, groups_per_item,
                 static_cast<uint32_t *>(a->status.data),
+                static_cast<const uint8_t *>(a->packed_weights.data),
+                static_cast<const uint8_t *>(a->shared_weights.data));
+            else if(aligned)qwen4exp_q2_expert_mm_grouped_register_prefill<true,BM,BN,SHARED><<<
+                dim3(sizes.grid_output, sizes.grid_groups),THREADS,shared_bytes,stream>>>(
+                static_cast<const __nv_bfloat16 *>(a->x.data),
+                static_cast<const uint8_t *>(a->weights.data),
+                static_cast<const int32_t *>(a->route_plan.items.data),
+                static_cast<const int32_t *>(a->route_plan.members.data),
+                static_cast<const int32_t *>(a->route_plan.counts.data), a->output.data,
+                a->output_rows, a->physical_k, a->logical_k, a->input_stride,
+                a->top_k, a->experts, a->weight_type, a->shared_expert_id,
+                a->input_per_route, a->output_bf16, route_tile, groups_per_item,
+                static_cast<uint32_t *>(a->status.data),
+                nullptr,
                 static_cast<const uint8_t *>(a->shared_weights.data));
             else qwen4exp_q2_expert_mm_grouped_register_prefill<false,BM,BN,SHARED><<<
                 dim3(sizes.grid_output, sizes.grid_groups),THREADS,shared_bytes,stream>>>(
@@ -711,6 +799,7 @@ static lie_status expert_enqueue_impl(
                 a->top_k, a->experts, a->weight_type, a->shared_expert_id,
                 a->input_per_route, a->output_bf16, route_tile, groups_per_item,
                 static_cast<uint32_t *>(a->status.data),
+                nullptr,
                 static_cast<const uint8_t *>(a->shared_weights.data));
         };
         auto shape=[&](auto shared_mode) {

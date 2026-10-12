@@ -77,6 +77,19 @@ int main(void) {
     assert(lie_cuda_qwen4exp_expert_plan(&down,&down_sizes,&error)==LIE_OK);
     assert(down_sizes.route_plan.tile==64u&&down_sizes.grid_groups==22u);
     assert(down_sizes.grid_output==20u);
+    down.packed_weights=(lie_cuda_span){(void *)(uintptr_t)0x90000000u,
+        UINT64_C(512)*2560u*3u*84u};
+    assert(lie_cuda_qwen4exp_expert_plan(&down,&down_sizes,&error)==LIE_OK);
+    assert(down_sizes.packed_weight_bytes==down.packed_weights.bytes);
+    down.packed_weights.bytes=0u;
+    assert(lie_cuda_qwen4exp_expert_plan(&down,&down_sizes,&error)==LIE_INVALID);
+    down.packed_weights.bytes=UINT64_C(512)*2560u*3u*84u;
+    down.logical_k=639u;
+    assert(lie_cuda_qwen4exp_expert_plan(&down,&down_sizes,&error)==LIE_INVALID);
+    down.logical_k=640u;
+    down.grouped_prefill=0u;
+    assert(lie_cuda_qwen4exp_expert_plan(&down,&down_sizes,&error)==LIE_INVALID);
+    down.grouped_prefill=1u;down.packed_weights=(lie_cuda_span){0};
 
     /* An explicit final prefill chunk can contain one token. Both expert
      * projections must retain prefill arithmetic and its grouped route plan. */

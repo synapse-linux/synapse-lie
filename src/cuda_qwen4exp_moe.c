@@ -12,6 +12,10 @@ static lie_status record_moe(const lie_cuda_qwen4exp_moe_args *a,lie_status s) {
             lie_qwen4exp_profile_count *packed=&p->packed_gate_up_prefill;
             lie_qwen4exp_profile_increment(p->capturing?&packed->captured:&packed->direct);
         }
+        if(a->packed_down.data) {
+            lie_qwen4exp_profile_count *packed=&p->packed_down_prefill;
+            lie_qwen4exp_profile_increment(p->capturing?&packed->captured:&packed->direct);
+        }
     }
     return s;
 }
@@ -101,7 +105,8 @@ lie_status lie_cuda_qwen4exp_moe_enqueue(
         .x = a->routed_activations, .expert_ids = a->expert_ids,
         .output = a->expert_outputs, .status = a->status,
         .route_plan = route_plan, .decode_launch=a->decode_launch,
-        .shared_weights=a->shared_expert_fused?a->shared_down.encoded:(lie_cuda_span){0}
+        .shared_weights=a->shared_expert_fused?a->shared_down.encoded:(lie_cuda_span){0},
+        .packed_weights=a->packed_down
     };
     st = lie_cuda_qwen4exp_expert_enqueue_view_sticky(&a->down_experts, &down, e);
     if (st != LIE_OK) return st;

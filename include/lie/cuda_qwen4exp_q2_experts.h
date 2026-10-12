@@ -8,7 +8,7 @@
 extern "C" {
 #endif
 
-#define LIE_CUDA_QWEN4EXP_Q2_EXPERTS_ABI 7u
+#define LIE_CUDA_QWEN4EXP_Q2_EXPERTS_ABI 8u
 #define LIE_CUDA_QWEN4EXP_EXPERT_LAUNCH_ABI 2u
 /* Prepared once by the current device/context owner before graph capture.
  * Capacities are specific to the original-format grouped-decode kernels;
@@ -56,10 +56,14 @@ typedef struct {
      * Consumes the shared route's own activation and writes its route slot.
      * Both fields zero retain the separate shared-expert path. */
     lie_cuda_span shared_weights;
+    /* Optional SP02 lossless Q2_K down tile. Grouped prefill alone reads it;
+     * original Q2_K remains mandatory and decode always uses it. */
+    lie_cuda_span packed_weights;
 } lie_cuda_qwen4exp_expert_args;
 typedef struct {
     uint64_t input_bytes, weight_bytes, expert_id_bytes, output_bytes;
     uint64_t shared_weight_bytes;
+    uint64_t packed_weight_bytes;
     /* Decode warp units cover32 output rows; prefill tiles cover64 or128.
      * grid_rows/grid_output describe route/column units. Decode flattens those
      * units over four independent warps per block, with a bounded stride loop.

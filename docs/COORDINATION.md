@@ -1,5 +1,31 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark SP04 packed-Q2-down windows — October 13, 2026
+
+The owner's SP04 request admitted bounded work on the dedicated `.158` only.
+Five frozen windows used the original 66306:35395086 EX|NB lease, the
+unchanged original GGUF 66306:34742053 and the firmware-margin fan observer.
+R1 CUDA build exited 0 but the expanded host fixture exited 139 because its
+fourth phase wrote past a three-element oracle array. A bounded GDB
+diagnostic used a fresh lease and exited 0 after capturing that host crash.
+R2 corrected the fixture: targeted CUDA build, isolated/full GPU tests and
+raw/packed 8K model arms all exited 0. R3 reused the SHA-verified R2 model
+binary for matched Nsight CUDA traces; both arms exited 0. R4 introduced an
+original GGUF slice fixture but read 256 bytes before its payload, so raw
+oracle validation exited 1. R5 corrected the GGUF header offset: CUDA build,
+isolated packed, real-slice and full operator fixtures all exited 0.
+R1/R4 failures retain actual logs and exit codes.
+
+Each window retained model metadata, lease identity, owned process/container
+retirement and two closure scans. The independent final R5
+[postflight receipt](../evidence/qwen38-sp04-packed-down-20261013-r5/postflight.json)
+finds four owned containers and their PID/start groups absent, no compute
+apps, unchanged model stat and the original lease free. The
+[SP04 analysis](../evidence/qwen38-sp04-packed-down-20261013-r5/analysis.json)
+verifies 13 collected artifact hashes. No job, FD, lease, reservation or
+future grant remains on `.158`; any later window requires fresh admission.
+No `.157` resource was used.
+
 ## Dedicated Spark SP03 packed-IQ2 windows — October 13, 2026
 
 Four bounded `.158` windows used the original 66306:35395086 EX|NB lease,

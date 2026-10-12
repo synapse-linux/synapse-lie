@@ -70,7 +70,15 @@ int main(void) {
     args.shared_gate.type=LIE_GGUF_Q8_0;
     assert(lie_cuda_qwen4exp_moe_plan(&args, &sizes, &error) == LIE_OK);
     assert(sizes.route_plan.pairs == 11u); /* One-row prefill still groups. */
+    args.packed_down=(lie_cuda_span){(void *)(uintptr_t)0x90000000u,
+        UINT64_C(512)*2560u*3u*84u};
+    assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_OK);
+    args.packed_down.bytes=0u;
+    assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_INVALID);
+    args.packed_down.bytes=UINT64_C(512)*2560u*3u*84u;
     args.mode=LIE_CUDA_QMM_DECODE;
+    assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_INVALID);
+    args.packed_down=(lie_cuda_span){0};
     assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_OK);
     assert(sizes.shared_down_bytes==2560u*4u);
     assert(sizes.expert_output_bytes==11u*2560u*4u);

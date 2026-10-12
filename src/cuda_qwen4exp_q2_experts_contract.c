@@ -87,6 +87,11 @@ lie_status lie_cuda_qwen4exp_expert_plan(
         (a->weight_type == LIE_CUDA_QWEN4EXP_EXPERT_IQ2_XXS &&
          a->logical_k != a->physical_k) || a->grouped_prefill > 1u || a->grouped_decode > 1u ||
         (a->grouped_prefill && a->grouped_decode) ||
+        ((!a->packed_weights.data) != (!a->packed_weights.bytes)) ||
+        (a->packed_weights.data &&
+         (!a->grouped_prefill || a->weight_type!=LIE_CUDA_QWEN4EXP_EXPERT_Q2_K ||
+          a->output_rows%32u || a->logical_k%64u ||
+          ((uintptr_t)a->packed_weights.data%16u))) ||
         ((!a->shared_weights.data) != (!a->shared_weights.bytes)) ||
         (a->shared_weights.data &&
          (a->weight_type != LIE_CUDA_QWEN4EXP_EXPERT_Q2_K ||
@@ -136,6 +141,7 @@ lie_status lie_cuda_qwen4exp_expert_plan(
         .output_bytes = output_count * output_element_bytes,
         .shared_weight_bytes = a->shared_weights.data ?
             (uint64_t)a->output_rows*(a->logical_k/32u)*34u : 0u,
+        .packed_weight_bytes = a->packed_weights.data ? weights : 0u,
         .grid_rows = (uint32_t)id_count,
         .grid_output = (a->output_rows + column_tile - 1u) / column_tile,
         .grid_groups = (uint32_t)grid_groups,
@@ -160,12 +166,14 @@ lie_status lie_cuda_qwen4exp_expert_validate(
         !span_valid(a->expert_ids, s.expert_id_bytes, 4) ||
         !span_valid(a->output, s.output_bytes, a->output_bf16 ? 2u : 4u) ||
         !span_valid(a->status, 4, 4) ||
-        (s.shared_weight_bytes && !span_valid(a->shared_weights,s.shared_weight_bytes,2u)))
+        (s.shared_weight_bytes && !span_valid(a->shared_weights,s.shared_weight_bytes,2u)) ||
+        (s.packed_weight_bytes && !span_valid(a->packed_weights,s.packed_weight_bytes,16u)))
         return invalid(e, "Invalid Qwen4Exp Q2 expert stream or buffer span");
     const lie_cuda_span spans[] = {a->x, a->weights, a->expert_ids, a->output, a->status,
-        a->shared_weights};
+        a->shared_weights,a->packed_weights};
     const uint64_t sizes[] = {s.input_bytes, s.weight_bytes, s.expert_id_bytes,
-                              s.output_bytes, 4u, s.shared_weight_bytes};
+                              s.output_bytes, 4u, s.shared_weight_bytes,
+                              s.packed_weight_bytes};
     for (size_t i = 0; i < sizeof(spans) / sizeof(spans[0]); ++i)
         for (size_t j = i + 1; j < sizeof(spans) / sizeof(spans[0]); ++j)
             if (overlaps(spans[i], sizes[i], spans[j], sizes[j]))

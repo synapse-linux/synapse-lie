@@ -205,6 +205,13 @@ CUDA test agrees bit-for-bit and the 8K model trace cuts gate/up GPU time by
 44.6%. The extra 20.76 GB and one unexplained slow unprofiled run keep the
 candidate opt-in until the integrated default-policy gate. See the
 [SP03 record](docs/DGX-SPARK.md#sp03-completed-packed-iq2-gateup-prefill--october-13-2026).
+SP04 now binds the lossless Q2_K down tile to prefill with
+`--packed-down-prefill on`; decode keeps the original Q2_K bytes.
+The original GGUF down slice passes bitwise/raw/oracle comparison, and a
+matched 8K CUDA trace reduces down GPU time by 26.98% over 192 calls.
+The 15.85 GB sidecar and single unprofiled 8K comparison keep this selector
+opt-in until the integrated default gate. See the
+[SP04 record](docs/DGX-SPARK.md#sp04-completed-packed-q2_k-down-prefill--october-13-2026).
 SP01 now adds resolved per-trial dispatch/FP8/graph diagnostics and both
 PP-only and PP-through-first-sample rates to the direct bench. The
 [current 8K CUDA profile](docs/DGX-SPARK.md#sp01-completed--resolved-execution-profile-2026-10-13)

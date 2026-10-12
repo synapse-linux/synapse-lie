@@ -80,6 +80,7 @@ struct lie_cuda_qwen4exp_weights {
     projection_bundle projection_bundles[LIE_QWEN4EXP_Q2_LAYERS];
     packed_expert_entry packed_experts[LIE_QWEN4EXP_Q2_LAYERS];
     packed_gate_up_entry packed_gate_up[LIE_QWEN4EXP_Q2_LAYERS];
+    packed_gate_up_entry packed_down[LIE_QWEN4EXP_Q2_LAYERS];
     uint32_t projection_bundle_count;
     uint32_t tensor_count,resident_count,loaded_count,loaded,failed;
     uint32_t cscale_count,cscale_ready,cscale_mode;
@@ -1028,6 +1029,77 @@ lie_status lie_cuda_qwen4exp_weights_packed_gate_up_release(
     w->packed_expert_bytes-=entry->allocation.bytes;
     *entry=(packed_gate_up_entry){0};return LIE_OK;
 }
+lie_status lie_cuda_qwen4exp_weights_packed_down_view(
+    lie_cuda_qwen4exp_weights *w,uint32_t layer,lie_cuda_span *out,lie_error *e) {
+    if(!w||!out)return fail(e,LIE_INVALID,"Invalid packed down view request");
+    if(!owner(w))return fail(e,LIE_WRONG_OWNER,"Packed down belongs to another creator");
+    if(!w->loaded||w->failed)return fail(e,LIE_INVALID,"Packed down requires loaded original weights");
+    lie_expert_pack_layout pair,down;uint32_t experts;
+    uint64_t pair_bytes,total;
+    lie_status s=packed_layer_plan(w,layer,&pair,&down,&experts,&pair_bytes,&total,e);
+    if(s!=LIE_OK)return s;
+    packed_expert_entry *full=&w->packed_experts[layer];
+    if(full->allocation.data) {
+        if(!full->ready)return fail(e,LIE_BACKEND_FAILED,"Packed expert sidecar is incomplete");
+        *out=(lie_cuda_span){(unsigned char *)full->allocation.data+full->pair_bytes,
+            full->allocation.bytes-full->pair_bytes};
+        return LIE_OK;
+    }
+    packed_gate_up_entry *entry=&w->packed_down[layer];
+    if(entry->allocation.data) {
+        if(!entry->ready)return fail(e,LIE_BACKEND_FAILED,
+            "Packed down sidecar is incomplete; release it before retry");
+        *out=entry->allocation;return LIE_OK;
+    }
+    const uint64_t bytes=total-pair_bytes;
+    if(w->resident_bytes>w->resident_budget_bytes ||
+       w->fp8_prefill_budget_bytes>w->resident_budget_bytes-w->resident_bytes ||
+       w->packed_expert_bytes>w->resident_budget_bytes-w->resident_bytes-w->fp8_prefill_budget_bytes ||
+       bytes>w->resident_budget_bytes-w->resident_bytes-w->fp8_prefill_budget_bytes-w->packed_expert_bytes ||
+       bytes>SIZE_MAX || down.host_staging_bytes>SIZE_MAX)
+        return fail(e,LIE_RESOURCE_LIMIT,"Packed down exceeds admitted resident or staging budget");
+    unsigned char *scratch=malloc((size_t)down.host_staging_bytes);
+    if(!scratch)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate bounded down staging");
+    void *device=NULL;
+    s=lie_cuda_memory_allocate(w->memory,bytes,&device,e);
+    if(s!=LIE_OK){free(scratch);return s;}
+    if(!device){free(scratch);return fail(e,LIE_BACKEND_FAILED,
+        "Packed down allocator returned an empty sidecar");}
+    entry->allocation=(lie_cuda_span){device,bytes};
+    w->packed_expert_bytes+=bytes;
+    const lie_qwen4exp_layer *l=lie_qwen4exp_gguf_layer(w->model,layer);
+    const lie_gguf_file *file=lie_qwen4exp_gguf_file(w->model);
+    for(uint32_t expert=0;expert<experts;++expert) {
+        unsigned char *packed=scratch+(size_t)down.source_bytes;
+        s=lie_gguf_tensor_read(file,l->down_experts.index,
+            (uint64_t)expert*down.source_bytes,scratch,(size_t)down.source_bytes,e);
+        if(s!=LIE_OK)break;
+        s=lie_expert_pack(&down,scratch,NULL,packed,(size_t)down.packed_bytes,e);
+        if(s!=LIE_OK)break;
+        cudaError_t code=cudaMemcpy((unsigned char *)device+(uint64_t)expert*down.packed_bytes,
+            packed,(size_t)down.packed_bytes,cudaMemcpyHostToDevice);
+        if(code!=cudaSuccess){s=fail(e,LIE_BACKEND_FAILED,cudaGetErrorString(code));break;}
+    }
+    free(scratch);
+    if(s!=LIE_OK) {
+        lie_status retired=lie_cuda_qwen4exp_weights_packed_down_release(w,layer,e);
+        return retired==LIE_OK?s:retired;
+    }
+    entry->ready=1u;*out=entry->allocation;return LIE_OK;
+}
+lie_status lie_cuda_qwen4exp_weights_packed_down_release(
+    lie_cuda_qwen4exp_weights *w,uint32_t layer,lie_error *e) {
+    if(!w||layer>=LIE_QWEN4EXP_Q2_LAYERS)
+        return fail(e,LIE_INVALID,"Invalid packed down release request");
+    if(!owner(w))return fail(e,LIE_WRONG_OWNER,"Packed down belongs to another creator");
+    packed_gate_up_entry *entry=&w->packed_down[layer];
+    if(!entry->allocation.data)return LIE_OK;
+    lie_status s=lie_cuda_memory_retire(w->memory,
+        (lie_cache_buffer){entry->allocation.data,entry->allocation.bytes},e);
+    if(s!=LIE_OK)return s;
+    w->packed_expert_bytes-=entry->allocation.bytes;
+    *entry=(packed_gate_up_entry){0};return LIE_OK;
+}
 lie_status lie_cuda_qwen4exp_weights_packed_experts_view(
     lie_cuda_qwen4exp_weights *w,uint32_t layer,
     lie_cuda_qwen4exp_packed_experts_view *out,lie_error *e) {
@@ -1200,6 +1272,8 @@ lie_status lie_cuda_qwen4exp_weights_close(lie_cuda_qwen4exp_weights **out,lie_e
     }
     for(uint32_t i=0;i<LIE_QWEN4EXP_Q2_LAYERS;++i) {
         lie_status s=lie_cuda_qwen4exp_weights_packed_gate_up_release(w,i,e);
+        if(s!=LIE_OK)return s;
+        s=lie_cuda_qwen4exp_weights_packed_down_release(w,i,e);
         if(s!=LIE_OK)return s;
     }
     for(uint32_t i=0;i<LIE_QWEN4EXP_Q2_LAYERS;++i) {

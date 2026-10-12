@@ -125,6 +125,12 @@ lie_status lie_cuda_qwen4exp_weights_packed_gate_up_view(
     lie_cuda_qwen4exp_weights *,uint32_t layer,lie_cuda_span *,lie_error *);
 lie_status lie_cuda_qwen4exp_weights_packed_gate_up_release(
     lie_cuda_qwen4exp_weights *,uint32_t layer,lie_error *);
+/* Independent down-only sidecar avoids retaining a duplicate gate/up pair
+ * when SP03 and SP04 are enabled together. */
+lie_status lie_cuda_qwen4exp_weights_packed_down_view(
+    lie_cuda_qwen4exp_weights *,uint32_t layer,lie_cuda_span *,lie_error *);
+lie_status lie_cuda_qwen4exp_weights_packed_down_release(
+    lie_cuda_qwen4exp_weights *,uint32_t layer,lie_error *);
 lie_status lie_cuda_qwen4exp_weights_snapshot(const lie_cuda_qwen4exp_weights *,
     lie_cuda_qwen4exp_weights_state *,lie_error *);
 /* Creator-thread cumulative host dispatch/cache counters. Reset only between
