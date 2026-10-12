@@ -76,6 +76,11 @@ rejection and protection against failed calls mutating prior output remain
 asserted. The `test_glm53_numeric_gpu` target compiles with the candidate; it
 was not run because Q2 is preparing its separate synthetic `.157` window.
 
+An effective CMake-cache audit found 68 `LIE_GLM53_*` options in each saved
+HC_FUSED_DECODE arm, with that decode-only switch as the only difference. The
+2K/16K rate screens therefore measure its contribution atop the accumulated
+candidate profile. [Audit receipt](../config/glm53-hc-fused-decode-composition-audit-20261012.json).
+
 ## mHC prefill fusion: 128K screen — 2026-10-12 UTC
 
 Reused the fresh r4 binary pair at 128K on `.157`: original antirez Q2, C1,

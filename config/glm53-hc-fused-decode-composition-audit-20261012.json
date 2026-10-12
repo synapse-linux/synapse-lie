@@ -1,0 +1,34 @@
+{
+  "128k_plan": "config/glm53-hc-fused-decode-core128k-157-20261012-r1-plan.json",
+  "SPDX-License-Identifier": "MIT",
+  "arms": {
+    "candidate": {
+      "binary_sha256": "646d0a66d511b0fd0a97a43101f562d1ce5df6ad18fb6950d19b1d98e34633a3",
+      "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-fused-decode-mhc-apply-prefill-cfg13e20caaaa42",
+      "cache_path": "run/glm53-hc-fused-decode-local-r1/candidate/CMakeCache.txt",
+      "cache_sha256": "215bd1cbd8fbe91672f67572db3b80e31bfd303366ce7b9072719b73df923390"
+    },
+    "control": {
+      "binary_sha256": "2ea3926ed5ab5e87c846ee4bbe83dd8071c51102dc13499bd59987a4643b6007",
+      "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-apply-prefill-cfg281d33fae255",
+      "cache_path": "run/glm53-hc-fused-decode-pair-r1/control/CMakeCache.txt",
+      "cache_sha256": "b3f963deac4697775f8aead768baaae055862d3d01904d28b5703b09a6483afa"
+    }
+  },
+  "conclusion": "All current composed KyojinCandidate flags in the saved pair are aligned between arms. This is an incremental comparison against the accumulated profile, not an isolated build containing only HC_FUSED_DECODE.",
+  "date": "2026-10-12",
+  "differences": {
+    "LIE_GLM53_HC_FUSED_DECODE": {
+      "candidate": "ON",
+      "control": "OFF"
+    }
+  },
+  "effective_lie_glm53_option_count_per_arm": 68,
+  "schema": "synapse-lie.glm53-build-option-pair-audit.v1",
+  "scope": "Read-only audit that the saved HC_FUSED_DECODE pair differs in one effective LIE_GLM53 CMake switch; no GPU/model access.",
+  "screens": {
+    "16k": "config/glm53-hc-fused-decode-core16k-157-20261012-r1-results.json",
+    "2k": "config/glm53-hc-fused-decode-core2k-157-20261012-r1-results.json"
+  },
+  "source_pair_receipt": "config/glm53-hc-fused-decode-pair-build-20261012-r1.json"
+}

@@ -100,6 +100,12 @@ generic default. Next, check the same isolated switch at 128K before deciding
 whether to retain it in the broader profile. [16K samples and receipts](../config/glm53-hc-fused-decode-core16k-157-20261012-r1-results.json).
 [2K/16K phase-rate chart](figures/glm53-hc-fused-decode-screens-20261012.svg).
 
+The matched control and candidate preserve the accumulated `KyojinCandidate`
+profile: a read-only audit found 68 effective `LIE_GLM53_*` cache options in
+each arm, with `HC_FUSED_DECODE` as the sole difference. This makes the next
+128K screen an incremental test on the composed profile rather than a test of
+the mHC kernel in isolation. [Effective-option audit](../config/glm53-hc-fused-decode-composition-audit-20261012.json).
+
 ### Active import: fused mHC prefill
 
 LIE now has an opt-in fused Kyojin mHC path in `LIE_GLM53_HC_FUSED_PREFILL`.
