@@ -102,6 +102,18 @@ original-IQ2 candidate with register/spill inspection; do not replace the
 current path based on Kyojin's EXL3 instruction or rate data.
 [Audit receipt](../config/glm53-kyojin-mpw2x-global-load-codegen-20261012-r1.json).
 
+The next source candidate applies the distinct MPW2x scheduling idea rather
+than adding an address-space cast: default-OFF
+`LIE_GLM53_IQ2_PREFETCH_DEPTH2` keeps two raw original-IQ2 stages in a modulo-2
+register ring while the paired BM256 prefill kernel consumes the current
+stage. Its scale is stored per ring slot so crossing the eight-block GGUF
+superblock boundary cannot corrupt the pending stage. The CMake option refuses
+to build without compact IQ2 prefetch, batched prefill and paired BM256. It is
+only called from the prefill graph. Control/candidate builds differ by this
+one option and compile successfully; no rate is known. Compare prefill PP first
+against the exact KyojinCandidate parent, with TG reported as a separate guard.
+[Build receipt](../config/glm53-kyojin-mpw2x-prefetch-build-pair-20261012.json).
+
 The remaining profiler-span gaps are 0.205731 s
 for prefill and 0.855444 s for decode. They
 include runtime/submission/waits and profiler effects; they are not a measure

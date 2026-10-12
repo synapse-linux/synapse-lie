@@ -1,5 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## Kyojin MPW2x IQ2 prefetch-depth-2 candidate — 2026-10-12
+
+The source audit found LIE already emits `global_load` for routed IQ2 and
+overlaps one K stage. I added an opt-in two-slot raw-IQ2 prefetch ring to the
+paired BM256 batched-prefill route, keeping the existing GGUF decoder and
+arithmetic. Each slot retains the scale for its own superblock so a farther
+prefetch cannot overwrite the scale still needed by the intervening stage.
+The switch requires batched prefill, compact IQ2 loads, and paired BM256; the
+named Kyojin profile leaves it OFF. It is reachable only from `prefill.inc`,
+so the decode path is unchanged.
+
+Control and candidate Release builds compile with GPU visibility masked. Their
+CMake caches differ only in `LIE_GLM53_IQ2_PREFETCH_DEPTH2` OFF/ON. The negative
+CMake dependency check exits 1 with the expected compact-load requirement, and
+a stage-slot simulation covers scale transitions through 64 K stages. These
+checks establish build integration and ring bookkeeping, not device runtime
+or performance. No model was opened. A fresh `.157` ABBA screen remains
+pending. [Build-pair receipt](../config/glm53-kyojin-mpw2x-prefetch-build-pair-20261012.json).
+
 ## Kyojin MPW2x routed-IQ2 load-path audit — 2026-10-12
 
 Compiled the actual LIE `RoutedF16GEMMKernel<IQ2_XXS,256,64,2,pair>` for
