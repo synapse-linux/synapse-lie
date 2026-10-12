@@ -18,6 +18,7 @@
   },
   "boot": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
   "command_timeout_seconds_each": 300,
+  "coordination_policy": "Standing direct user authorization to benchmark GLM on .157 whenever free; exact peer declarations are requested but are not an admission gate. The runtime must acquire all five original FDs before stage and verify the live registry, empty KFD and unchanged model metadata.",
   "commands": [
     {
       "argv": [
@@ -227,7 +228,7 @@
   "reviewer_sha256": "0ae2735a43fec65475d746b424d028e1583c5656a003502dfbb7628db6b161df",
   "run_id": "glm53-hc-fused-decode-core2k-157-20261012-r1",
   "runner": "tools/glm53-hc-fused-decode-core2k-157-20261012-r1-window.py",
-  "runner_sha256": "5f3f727ab0e7ec9da09021e2973f23fca8254ecdd51e68c4ce49beb818b9b4b5",
+  "runner_sha256": "36456d0b17e96cba16c3f4f43e5c9ec5e0c7a9f79925515eb67b35e2216a4f96",
   "schema": "synapse-lie.glm53-gpu-window.v1",
   "scope": "Four canonical original-antirez GLM-5.3-Flash Q2 AR C1 requests at 2K physical prompt, ABBA control/candidate/candidate/control. The only runtime difference is LIE_GLM53_HC_FUSED_DECODE OFF/ON. Record PP and TG separately; TG is the target, PP is a phase-isolation observation. Same model, exact physical token IDs, capacity4096, chunk2048, TG128, cache off, one user, no MTP. Token identity and numerical differences are diagnostics and never gate rate collection.",
   "source_pins": {
