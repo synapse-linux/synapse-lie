@@ -321,7 +321,7 @@ they are not recoverable-time estimates.
 | Small-first KDA gates and paired/concatenated input consumers | Not connected; original Q8_0 weights differ from Kyojin's F16 concatenation | Reuse one activation preparation across F_A/G_A/BETA and keep outputs live without adding persistent buffers; measure both phases |
 | Fused KDA G_B projection with gated norm and grouped low-rank output | Not connected for original Q8_0 | Qualify original F32 gate/norm arithmetic and state first; target DECODE launch and traffic cost |
 | Shape-specific GEMM solution selection | One manual original-format routed Q2 tile trial improves its kernel but not complete prefill; no tuning cache | Retain the 48-tile default and require a positive whole-request result before further shape selection |
-| EXL3 MoE pack and speculative MTP decode | Different weights and decoding contract | Separate model-format/state work; their published rates do not transfer to antirez GGUF |
+| EXL3 MoE pack and speculative MTP decode | Their literal weight readers differ; original-format MoE tile reuse and layer-45 MTP are now connected as separate candidates | Adapt any remaining useful short-row or launch-sharing algorithm to Q8_0/Q2_K/IQ2_XXS and compare it on the original model; published EXL3 rates do not transfer |
 
 The two largest present prefill numerical targets are sparse QK/PV (17.074s)
 and routed IQ2/Q2 expert products (17.375s). Kyojin's EXL3 expert kernels
@@ -477,11 +477,16 @@ is no evidence that callbacks or extra host threads solve the dominant
 prefill cost. C17 reactive ownership can queue dependencies and reuse retired
 scratch; numerical tiling and fusion must still provide the compute gain.
 
-Kyojin's EXL3 quantization and Q8R sidecars are not antirez IQ2_XXS/Q2_K/Q8_0.
-They are excluded from this port plan. Owned Qwen expert/dense ports remain
-in place. No external engine, Python/Torch/Triton runtime or model conversion
-is introduced. Both reviewed license files are MIT and retained with the
-selected source archive.
+Kyojin's EXL3 quantization and Q8R sidecars are not antirez
+IQ2_XXS/Q2_K/Q8_0. Their readers and scale equations cannot be copied
+verbatim, but their tile scheduling, row sharing and launch reduction remain
+adaptation candidates. The original GGUF readers stay inside LIE; the
+short-row Q8_0/Q2_K/IQ2_XXS adaptation and the different-operator mHC
+adaptation are tracked in the
+[port roadmap](GLM53-KYOJIN-PORT-ROADMAP.md). Owned Qwen expert/dense ports
+remain in place. No external engine, Python/Torch/Triton runtime or model
+conversion is introduced. Both reviewed license files are MIT and retained
+with the selected source archive.
 
 ## Next bounded implementation and evidence
 
