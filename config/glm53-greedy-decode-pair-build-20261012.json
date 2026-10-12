@@ -1,0 +1,78 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "builds": {
+    "candidate": {
+      "build_info": {
+        "build_id": "glm53-gpu-greedy-decode-candidate-qwen-both-scopes-both-q8-decode-pipeline-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads",
+        "dense_sampling": "owned-C17-greedy; GLM-template-Low",
+        "engine": "LIE-owned-GLM53-HIP-F32router-prefill-candidate",
+        "event": "identity",
+        "execution": "LIE-reactive-ready-batch",
+        "mode": "ar",
+        "output_limit": 128,
+        "ownership": "C17 GLM graph/state/contracts; selected HIP operators",
+        "pp_target": 2048,
+        "prefill_chunk": 4096,
+        "program": "synapse-lie-bench",
+        "repetitions": 1,
+        "schema": "synapse-lie.bench.v1",
+        "scope": "simplified direct executor; physical-prefix reuse, not HTTP conversation/cache restore or independent kernels",
+        "source_pin": "Kyojin chunk KDA: 9b43d671640f227277dad68002679f9857aba336; Qwen MMQ: Gufo f783fedb9bea2ec7de941f6da4e02f4a4596b29e + retained LIE; residual Flash KDA: kyuz0 4738e702dbb1eeba2a3296b9bbd153e586a76f70",
+        "suite": "single",
+        "synthetic": false,
+        "timing_clock": "CLOCK_MONOTONIC",
+        "unsupported": "MTP, cold-file loading, allocation-exact HIP peak, quality/FP64 oracle",
+        "wall_clock_scope": "CLOCK_REALTIME for telemetry correlation only; durations use monotonic phase bounds",
+        "warmups": 1
+      },
+      "bytes": 9339936,
+      "path": "run/glm53-bench-partial-timeout-control-20261012/synapse-lie-bench",
+      "sha256": "b054d7216ab829ac03375856452afbfabcd72eab0cdcb785af4d3d0cfa171bdc"
+    },
+    "control": {
+      "build_info": {
+        "build_id": "glm53-index-wmma16-prefill-candidate-qwen-both-scopes-both-q8-decode-pipeline-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads",
+        "dense_sampling": "owned-C17-greedy; GLM-template-Low",
+        "engine": "LIE-owned-GLM53-HIP-F32router-prefill-candidate",
+        "event": "identity",
+        "execution": "LIE-reactive-ready-batch",
+        "mode": "ar",
+        "output_limit": 128,
+        "ownership": "C17 GLM graph/state/contracts; selected HIP operators",
+        "pp_target": 2048,
+        "prefill_chunk": 4096,
+        "program": "synapse-lie-bench",
+        "repetitions": 1,
+        "schema": "synapse-lie.bench.v1",
+        "scope": "simplified direct executor; physical-prefix reuse, not HTTP conversation/cache restore or independent kernels",
+        "source_pin": "Kyojin chunk KDA: 9b43d671640f227277dad68002679f9857aba336; Qwen MMQ: Gufo f783fedb9bea2ec7de941f6da4e02f4a4596b29e + retained LIE; residual Flash KDA: kyuz0 4738e702dbb1eeba2a3296b9bbd153e586a76f70",
+        "suite": "single",
+        "synthetic": false,
+        "timing_clock": "CLOCK_MONOTONIC",
+        "unsupported": "MTP, cold-file loading, allocation-exact HIP peak, quality/FP64 oracle",
+        "wall_clock_scope": "CLOCK_REALTIME for telemetry correlation only; durations use monotonic phase bounds",
+        "warmups": 1
+      },
+      "bytes": 9339616,
+      "path": "run/glm53-bench-greedy-decode-control-20261012/synapse-lie-bench",
+      "sha256": "baf5c79ead0ec5a5ab051d65c92d330c8fb066776911217d257c25afbfaf4cfe"
+    }
+  },
+  "date": "2026-10-12",
+  "generated_bench_source_sha256": {
+    "candidate": "177a10e9f65a0fac81fe9e90a50a8fd35830b56ab8874ab29de6d318e06b7646",
+    "control": "177a10e9f65a0fac81fe9e90a50a8fd35830b56ab8874ab29de6d318e06b7646"
+  },
+  "generated_bench_sources_equal": true,
+  "gpu_masked_compile": true,
+  "only_different_glm_boolean_flag": {
+    "LIE_GLM53_GREEDY_DECODE": [
+      "ON",
+      "OFF"
+    ]
+  },
+  "proposed_measurement": "Original Q2 C1 AR, physical 2048 IDs, context4096/chunk2048/TG128, cache0, no MTP, BAAB, report PP/TG separately. Window not frozen or admitted pending Q2 r2 closure.",
+  "routed_small_prep": "OFF in both arms",
+  "runtime_performance_test": false,
+  "schema": "synapse-lie.glm53-greedy-decode-pair-build.v1"
+}

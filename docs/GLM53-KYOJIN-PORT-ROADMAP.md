@@ -1143,6 +1143,16 @@ per generated token in source-level transfer volume, but its extra GPU argmax
 and synchronization costs still need phase-isolated timing. Full rates and
 artifact hashes are in the [result record](../config/glm53-greedy-decode-2k-155-20261010-r3-results.json).
 
+A fresh candidate/control pair has now been compiled against the current source
+and the timeout-progress benchmark adapter. Both arms keep routed short prep
+OFF and use the same composed Kyojin profile; their only differing GLM boolean
+is `LIE_GLM53_GREEDY_DECODE`. This removes the mixed-feature ambiguity from the
+older pair and gives the next timeout a partial generated-token record. Both
+builds and `--build-info` pass with GPU devices masked; no model run was made.
+The proposed 2K C1 BAAB geometry remains physical IDs, context4096/chunk2048,
+TG128, cache-off, no MTP. It has not been frozen or admitted while Q2 r2 owns
+the shared window. [Build pair and hashes](../config/glm53-greedy-decode-pair-build-20261012.json).
+
 ## Q8 BK4 same-host full-request screen
 
 Four matched original-antirez Q2 C1 requests were collected on `.155`: two
