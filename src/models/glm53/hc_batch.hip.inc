@@ -257,8 +257,9 @@ __global__ static void hc_apply_fused_onepass(float *out,float *split,
     const float *y=block+(size_t)token*4096;
     float local_sq=0.0f;
     float staged[16];
-    /* Retain this thread's 16 collapsed values across the RMS reduction.
-     * That avoids both repeating apply/mix and a global temporary write/read. */
+    /* Stage this thread's 16 collapsed values across the RMS reduction.
+     * This avoids repeating apply/mix and a global temporary; inspect VGPR
+     * allocation/spills in the device object before judging the tradeoff. */
 #pragma unroll
     for(unsigned i=0;i<16;++i)if(tid<256) {
         const unsigned d=tid+256*i;

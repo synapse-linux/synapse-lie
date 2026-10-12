@@ -11068,11 +11068,13 @@ must use a fresh plan and coordination predecessor.
 ### mHC apply fusion: keep collapsed values in registers
 
 The next local variant removes the global output scratch from the preceding
-candidate. Each participating thread now retains its 16 collapsed values
-across the RMS reduction and writes each normalized result once. This keeps
-the single apply/mix pass and single residual read while removing the
-temporary output write/reload. The extra per-thread register use is a tradeoff
-that still needs GPU resource/performance measurement; no speedup is claimed.
+candidate. Each participating thread stages its 16 collapsed values across
+the RMS reduction and writes each normalized result once. This keeps the
+single apply/mix pass and single residual read while removing the temporary
+output write/reload. The fixed-size local array is intended for register
+allocation, but VGPR usage and compiler spills have not been inspected; that
+tradeoff still needs GPU resource/performance measurement, and no speedup is
+claimed.
 Both control and candidate HIP binaries rebuilt, and the same two focused CPU
 CTest cases pass. No GPU fixture or model ran. The first compile attempt had a
 `#pragma unroll` placement error (exit 2), corrected before the successful
