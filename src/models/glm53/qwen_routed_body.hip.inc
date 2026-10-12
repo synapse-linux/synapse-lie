@@ -147,6 +147,10 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
   // The Q2 half-output instantiation has no F32 epilogue or pointer branch.
   static_assert(!kStoreHalf || kScaled);
   constexpr bool kIQ2 = kType == WeightType::kIQ2_XXS;
+  constexpr bool kIQ2PrefetchDepth2 =
+      LIE_GLM53_IQ2_PREFETCH_DEPTH2 && kIQ2 && kPair && BM == 256 &&
+      (BN == 64 || BN == 80);
+  constexpr int kIQ2PrefetchSlots = kIQ2PrefetchDepth2 ? 2 : 1;
   // Kyojin's grouped MoE pipeline keeps each wave's weights private and
   // ping-pongs only the shared activation tile. The Q2 down extension also
   // keeps its original two-bit codes packed until the consuming wave reads
@@ -242,14 +246,15 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
   // stage is committed, so nothing waits on the loads before the compute.
   uint4 f_codes[kWaveRowTiles];
 #if LIE_GLM53_IQ2_COMPACT_PREFETCH
-  uint2 f_iq2_group[kWaveRowTiles];
+  uint2 f_iq2_group[kIQ2PrefetchSlots][kWaveRowTiles];
 #if !LIE_GLM53_IQ2_SCALE_REUSE
-  __half f_iq2_d[kWaveRowTiles];
+  __half f_iq2_d[kIQ2PrefetchSlots][kWaveRowTiles];
 #endif
 #endif
 #if LIE_GLM53_IQ2_SCALE_REUSE
   // IQ2's F16 superblock scale is unchanged across four BK=2 stages.
   float iq2_block_scale[kWaveRowTiles] = {};
+  float iq2_stage_scale[kIQ2PrefetchSlots][kWaveRowTiles] = {};
 #endif
   // Paired gate/up tiles reuse the full quantized block over four stages.
   // Keep its remaining codes in registers alongside the cached header.
@@ -308,6 +313,8 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
   };
 
   const auto fetch_weights = [&](int kb0) {
+    const int iq2_slot =
+        kIQ2PrefetchDepth2 ? ((kb0 / BK) & (kIQ2PrefetchSlots - 1)) : 0;
 #pragma unroll
     for (int u = 0; u < kWaveRowTiles; ++u) {
       if constexpr (kQ5) {
@@ -325,7 +332,8 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
 #if LIE_GLM53_IQ2_COMPACT_PREFETCH
         // Prefetch only the original ten encoded bytes. Expansion waits until
         // LDS commit, after current-stage WMMA has consumed its operands.
-        __builtin_memcpy(&f_iq2_group[u], block + 2 + (sb32 % 8) * 8, 8);
+        __builtin_memcpy(&f_iq2_group[iq2_slot][u],
+                         block + 2 + (sb32 % 8) * 8, 8);
 #if LIE_GLM53_IQ2_SCALE_REUSE
         // The F16 superblock scale covers four BK=2 stages. Load it once,
         // alongside the first compact group, and reuse its exact widened
@@ -335,8 +343,9 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
           __builtin_memcpy(&d, block, 2);
           iq2_block_scale[u] = __half2float(d);
         }
+        iq2_stage_scale[iq2_slot][u] = iq2_block_scale[u];
 #else
-        __builtin_memcpy(&f_iq2_d[u], block, 2);
+        __builtin_memcpy(&f_iq2_d[iq2_slot][u], block, 2);
 #endif
 #else
         uint2 group;
@@ -505,18 +514,20 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
     }
   };
 
-  const auto commit_weights = [&]() {
+  const auto commit_weights = [&](int kb0) {
+    const int iq2_slot =
+        kIQ2PrefetchDepth2 ? ((kb0 / BK) & (kIQ2PrefetchSlots - 1)) : 0;
 #pragma unroll
     for (int u = 0; u < kWaveRowTiles; ++u) {
       const int row = (tid >> 1) + (u * 128);
       std::uint32_t scale_bias = 0;
 #if LIE_GLM53_IQ2_COMPACT_PREFETCH
       if constexpr (kIQ2) {
-        const uint2 group = f_iq2_group[u];
+        const uint2 group = f_iq2_group[iq2_slot][u];
 #if LIE_GLM53_IQ2_SCALE_REUSE
-        const float block_scale = iq2_block_scale[u];
+        const float block_scale = iq2_stage_scale[iq2_slot][u];
 #else
-        const __half d = f_iq2_d[u];
+        const __half d = f_iq2_d[iq2_slot][u];
 #endif
         uint2 signed_codes[4];
 #pragma unroll
@@ -820,6 +831,9 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
   };
 
   fetch_weights(0);
+  if constexpr (kIQ2PrefetchDepth2) {
+    if (BK < num_kb) fetch_weights(BK);
+  }
   fetch_activations(0);
   if constexpr (kWavePipeline) {
     commit_activations(0);
@@ -831,13 +845,16 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
       // Keep future global prefetches in flight. Every current-stage load
       // is consumed through an ordinary data dependency before its store.
       asm volatile("s_waitcnt lgkmcnt(0)\n\ts_barrier" ::: "memory");
-      commit_weights();
+      commit_weights(kb0);
       __builtin_amdgcn_wave_barrier();
       const int bank = (kb0 / BK) & 1;
-      if (kb0 + BK < num_kb) {
+      if constexpr (kIQ2PrefetchDepth2) {
+        if (kb0 + 2 * BK < num_kb)
+          fetch_weights(kb0 + 2 * BK);
+      } else if (kb0 + BK < num_kb) {
         fetch_weights(kb0 + BK);
-        commit_activations(bank ^ 1);
       }
+      if (kb0 + BK < num_kb) commit_activations(bank ^ 1);
       if (kb0 + 2 * BK < num_kb) fetch_activations(kb0 + 2 * BK);
       compute_stage(bank, kb0);
     }
@@ -845,7 +862,7 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
     __syncthreads();
   } else {
     for (int kb0 = 0; kb0 < num_kb; kb0 += BK) {
-      commit_weights();
+      commit_weights(kb0);
       commit_activations(0);
       __syncthreads();
       if (kb0 + BK < num_kb) {
