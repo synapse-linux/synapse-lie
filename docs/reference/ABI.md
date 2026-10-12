@@ -2298,6 +2298,19 @@ and capture. `--shared-experts separate|prefill|decode|both` selects it in the
 physical-token benchmark, default separate; trial v1 records `shared_experts`.
 Each phase requires independent numerical, quality and performance acceptance.
 
+The same benchmark's v1 plan/trial JSON adds `io_workers` (1..64),
+`io_worker_stack_bytes` and `host_submission_threads` (1); the plan additionally
+reports `io_queue_bytes`. `--io-workers 64` selects the native SSD profile,
+using the existing shared C17 I/O task batch. Default4 preserves the preceding
+Q2 profile because the matched8K comparison shows no observed gain for64.
+The fixed FIFO worker participates
+and the other workers are helpers; no model forward moves to those threads.
+Requested512KiB stacks per participant enter the existing host/shared-memory
+admission before allocation. The client creates one pool before the trial loop
+and retains it through all result loans and checked close. Original Q2/IQ2/Q8
+weights, BF16 PLE rows, CUDA kernels and runtime-options ABI3 are unchanged.
+These additive JSON fields do not qualify throughput or reference-model quality.
+
 HC grouped ABI3 retains ABI2's layout, storage flag, span validation and
 borrowed lifetimes, while adopting source CUDA combination for BF16 prefill
 too: all eleven router weights enter ordered F32 FMAs, the branch rounds once

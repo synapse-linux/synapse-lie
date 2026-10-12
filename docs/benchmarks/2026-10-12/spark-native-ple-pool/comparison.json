@@ -1,0 +1,213 @@
+{
+  "schema": "synapse-lie.spark-native-ple-pool.v1",
+  "plan_sha256": "34e0cdafcb2f49fd121cc93881520e7a7bcd278beda914b99b264ce523022974",
+  "binary_sha256": "172137e1ec512b004e20f5608ba38d971ef58569444ce210b1e86f0b2d5df1d8",
+  "prompt_sha256": "e41a833407759e0030bb6aba21fa7b1031dc37a0c0e5ab248356f403dae7f4d5",
+  "expected_full256_sha256": "7fa685bf1f1d222386f4f448a6809df6584bd06ef0ed7709068c99901f78c344",
+  "source_checkpoint": "be0f920e64da8f49f50e07d27d0913d64c52a843",
+  "arms": {
+    "io4": {
+      "io_workers": 4,
+      "samples": [
+        {
+          "arm": "io4",
+          "io_workers": 4,
+          "repetition": 0,
+          "prefill_s": 12.90786838,
+          "ttft_s": 12.907930684,
+          "decode_s": 32.349172162,
+          "prefill_tps": 634.6516526844225,
+          "decode_tps": 7.882736495481142
+        },
+        {
+          "arm": "io4",
+          "io_workers": 4,
+          "repetition": 1,
+          "prefill_s": 12.889812147,
+          "ttft_s": 12.889872403,
+          "decode_s": 32.108164473,
+          "prefill_tps": 635.5406817861672,
+          "decode_tps": 7.941905250125133
+        },
+        {
+          "arm": "io4",
+          "io_workers": 4,
+          "repetition": 2,
+          "prefill_s": 12.895901902,
+          "ttft_s": 12.895963119,
+          "decode_s": 31.671197081,
+          "prefill_tps": 635.240564192685,
+          "decode_tps": 8.051479688242607
+        }
+      ],
+      "metrics": {
+        "prefill_s": {
+          "samples": [
+            12.90786838,
+            12.889812147,
+            12.895901902
+          ],
+          "median": 12.895901902,
+          "minimum": 12.889812147,
+          "maximum": 12.90786838
+        },
+        "ttft_s": {
+          "samples": [
+            12.907930684,
+            12.889872403,
+            12.895963119
+          ],
+          "median": 12.895963119,
+          "minimum": 12.889872403,
+          "maximum": 12.907930684
+        },
+        "decode_s": {
+          "samples": [
+            32.349172162,
+            32.108164473,
+            31.671197081
+          ],
+          "median": 32.108164473,
+          "minimum": 31.671197081,
+          "maximum": 32.349172162
+        },
+        "prefill_tps": {
+          "samples": [
+            634.6516526844225,
+            635.5406817861672,
+            635.240564192685
+          ],
+          "median": 635.240564192685,
+          "minimum": 634.6516526844225,
+          "maximum": 635.5406817861672,
+          "baseline_change_percent": 0.0
+        },
+        "decode_tps": {
+          "samples": [
+            7.882736495481142,
+            7.941905250125133,
+            8.051479688242607
+          ],
+          "median": 7.941905250125133,
+          "minimum": 7.882736495481142,
+          "maximum": 8.051479688242607,
+          "baseline_change_percent": 0.0
+        }
+      },
+      "full256_parent_exact": true
+    },
+    "io64": {
+      "io_workers": 64,
+      "samples": [
+        {
+          "arm": "io64",
+          "io_workers": 64,
+          "repetition": 0,
+          "prefill_s": 12.870137256,
+          "ttft_s": 12.870203992,
+          "decode_s": 32.428638387,
+          "prefill_tps": 636.5122482420245,
+          "decode_tps": 7.863419886979419
+        },
+        {
+          "arm": "io64",
+          "io_workers": 64,
+          "repetition": 1,
+          "prefill_s": 12.901637133,
+          "ttft_s": 12.901701741,
+          "decode_s": 32.171213474,
+          "prefill_tps": 634.9581774429527,
+          "decode_tps": 7.926340739558515
+        },
+        {
+          "arm": "io64",
+          "io_workers": 64,
+          "repetition": 2,
+          "prefill_s": 12.886478437,
+          "ttft_s": 12.886538325,
+          "decode_s": 32.448042688,
+          "prefill_tps": 635.7050950769383,
+          "decode_tps": 7.858717471864785
+        }
+      ],
+      "metrics": {
+        "prefill_s": {
+          "samples": [
+            12.870137256,
+            12.901637133,
+            12.886478437
+          ],
+          "median": 12.886478437,
+          "minimum": 12.870137256,
+          "maximum": 12.901637133
+        },
+        "ttft_s": {
+          "samples": [
+            12.870203992,
+            12.901701741,
+            12.886538325
+          ],
+          "median": 12.886538325,
+          "minimum": 12.870203992,
+          "maximum": 12.901701741
+        },
+        "decode_s": {
+          "samples": [
+            32.428638387,
+            32.171213474,
+            32.448042688
+          ],
+          "median": 32.428638387,
+          "minimum": 32.171213474,
+          "maximum": 32.448042688
+        },
+        "prefill_tps": {
+          "samples": [
+            636.5122482420245,
+            634.9581774429527,
+            635.7050950769383
+          ],
+          "median": 635.7050950769383,
+          "minimum": 634.9581774429527,
+          "maximum": 636.5122482420245,
+          "baseline_change_percent": 0.07312676652562189
+        },
+        "decode_tps": {
+          "samples": [
+            7.863419886979419,
+            7.926340739558515,
+            7.858717471864785
+          ],
+          "median": 7.863419886979419,
+          "minimum": 7.858717471864785,
+          "maximum": 7.926340739558515,
+          "baseline_change_percent": -0.9882435092571473
+        }
+      },
+      "full256_parent_exact": true
+    }
+  },
+  "memory": {
+    "io4": {
+      "known_host_bytes": 1457958972,
+      "known_device_bytes": 53274352608,
+      "known_shared_bytes": 54732311580,
+      "io_worker_stack_bytes": 2097152,
+      "io_queue_bytes": 2960
+    },
+    "io64": {
+      "known_host_bytes": 1489416252,
+      "known_device_bytes": 53274352608,
+      "known_shared_bytes": 54763768860,
+      "io_worker_stack_bytes": 33554432,
+      "io_queue_bytes": 2960
+    }
+  },
+  "collected_hashes": 22,
+  "source_files_verified": 1025,
+  "original_link_artifacts": 119,
+  "recompiled_c_units": 1,
+  "recompiled_cuda_units": 0,
+  "lease_released": "2026-10-12T05:20:31.939512+00:00",
+  "scope": "Actual8192 physical prompt IDs; context capacity262144; chunk2048; TG256 with255 timed decode calls. One warmup and three resident-weight measurements per arm; same sealed binary/original weights/arithmetic. Grouped routed decode, shared fusion only in decode; BF16 KV, no MTP/SSD KV. All six full256 outputs equal the qualified same-arithmetic parent. One numerical owner. Sequential4/64 order, no confidence interval; synthetic IDs, no prose/reference quality or long-context claim. Phase acceptance is independent."
+}

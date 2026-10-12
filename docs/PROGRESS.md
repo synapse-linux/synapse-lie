@@ -4,6 +4,51 @@
 
 ## DGX Spark Antirez Qwen3.8 path — October 12, 2026
 
+The Q2 physical-token client now connects the original native64 SSD PLE pool
+through the existing shared C17 I/O queue, replacing its hard-coded participant
+limit with `--io-workers 1..64`;16 retains the source fallback
+participant count. One FIFO I/O worker plus helpers are created once before
+all trials; the numerical owner remains one thread. Plan/trial v1 records the
+participant count and requested stack bytes, already charged to the host/shared
+budget, and the plan also exposes queue bytes. The original BF16 SSD table,
+weights and all numerical/core implementations remain unchanged.
+The actual CLI parser passes default/explicit1/4/16/64 and invalid/overflow
+controls normally and with ASan/UBSan. Three focused CTests for bounded I/O,
+single-plane SSD row reading and asynchronous Q2 gather pass in both builds.
+Dedicated `.158` recompiles only one C client, preserving119 checked parent
+link inputs and no CUDA rebuild. The same-binary8K/TG256 comparison at4/64
+is collected and strongly closed. All six full256 outputs match the qualified
+parent exactly, preserving routed work across the I/O comparison.
+
+| SSD read participants | Prefill token/s (range) | Decode token/s (range) |
+| --- | ---: | ---: |
+| 4 | 635.241 (634.652–635.541) | 7.942 (7.883–8.051) |
+| 64 | 635.705 (634.958–636.512) | 7.863 (7.859–7.926) |
+
+Observed PP changes+0.073% and TG−0.988%, with overlapping ranges: neither
+phase has a qualified64-participant gain here. Keep4 as the default, while64
+remains available for workloads with more distinct SSD reads. No generic
+regression/gain or optimum is inferred from this repeated synthetic prompt.
+The source-native64 candidate was measured with explicit4/64 arguments; after
+selection, only the default/help text changes back to4, with focused host
+parser validation and no numerical change. Stacks are32MiB at64 versus2MiB at4;
+the extra30MiB exactly matches host/shared-accounting growth, with identical
+device and queue bytes. Full-model quality and long-context performance remain
+open. [Complete samples](benchmarks/2026-10-12/spark-native-ple-pool/comparison.json),
+[CSV](benchmarks/2026-10-12/spark-native-ple-pool/comparison.csv) and
+[graph](benchmarks/2026-10-12/spark-native-ple-pool/comparison.svg) retain the data.
+Review verifies22 collected artifact hashes and1,025 source hashes. Sampled
+process thread counts peak at7/67 for4/64 I/O participants respectively;
+these include support threads and do not change the single numerical owner.
+Original lease released05:20:31.939512 UTC; fresh two scans verify owned groups
+absent, compute empty, original lease free and model metadata unchanged.
+No future grant remains. Existing numerical checklists retain their numbering
+and scope. The next concrete numerical difference is GDN input projection:
+the source projects packed qkv/z/b/a in one operation, while the GGUF path
+still submits four Q8 projections and a pack. Adapting that concatenated
+projection must retain each original matrix, phase arithmetic and independent
+prefill/decode selection; it is not closed by the I/O work.
+
 The four-arm shared-Q8 phase comparison is now collected and strongly closed.
 All arms use the same sealed `c9eac6f0` client, original Q2/Q8 GGUF, grouped
 routed decode, actual8192-token prompt, capacity262144, chunk2048, BF16 KV,

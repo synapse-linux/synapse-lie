@@ -28,7 +28,7 @@
 
 typedef struct {
     const char *model,*tokens,*output;
-    uint32_t context,chunk,outputs,warmups,repetitions,kv_bits,timeout;
+    uint32_t context,chunk,outputs,warmups,repetitions,kv_bits,timeout,io_workers;
     uint64_t memory_budget,host_budget,workspace_budget;
     uint32_t plan_only,expert_decode_grouped,shared_expert_fusion;
 } options;
@@ -41,6 +41,7 @@ static void usage(FILE *out) {
           "  --kv-bits 0|4|8         BF16, packed U4 or I8 KV (default 0/BF16)\n"
           "  --expert-decode direct|grouped  Expert decode path (default direct)\n"
           "  --shared-experts separate|prefill|decode|both  Q8 fusion (default separate)\n"
+          "  --io-workers N          Fixed SSD PLE read participants, 1..64 (default 4; native 64)\n"
           "  --memory-budget-mib N   Upper bound for this run (default: observed free GPU memory)\n"
           "  --host-budget-mib N     Host metadata/staging bound (default: observed available host memory)\n"
           "  --warmups N --repetitions N  Resident-weight trials (default 1 and 3)\n"
@@ -61,7 +62,7 @@ static int account_bytes(uint64_t *total,uint64_t add) {
 }
 static int options_parse(int argc,char **argv,options *out) {
     options o={.context=MAX_CONTEXT,.chunk=2048,.outputs=256,.warmups=1,
-        .repetitions=3,.timeout=3600};
+        .repetitions=3,.timeout=3600,.io_workers=4u};
     for(int i=1;i<argc;++i) {
         const char *key=argv[i];if(!strcmp(key,"--backend")) {if(++i>=argc||strcmp(argv[i],"antirez-q2"))return 0;continue;}
         if(!strcmp(key,"--help"))return 0;
@@ -88,6 +89,7 @@ static int options_parse(int argc,char **argv,options *out) {
         else if(!strcmp(key,"--chunk")&&n<=MAX_ROWS)o.chunk=(uint32_t)n;
         else if(!strcmp(key,"--output-tokens")&&n<=4096)o.outputs=(uint32_t)n;
         else if(!strcmp(key,"--kv-bits")&&(n==0||n==4||n==8))o.kv_bits=(uint32_t)n;
+        else if(!strcmp(key,"--io-workers")&&n>=1&&n<=LIE_ROW_READ_WORKERS)o.io_workers=(uint32_t)n;
         else if(!strcmp(key,"--memory-budget-mib")&&n<=UINT64_MAX/MIB)o.memory_budget=n*MIB;
         else if(!strcmp(key,"--host-budget-mib")&&n<=UINT64_MAX/MIB)o.host_budget=n*MIB;
         else if(!strcmp(key,"--warmups")&&n<=64)o.warmups=(uint32_t)n;
@@ -198,7 +200,7 @@ static int run_trial(const options *o,const lie_qwen4exp_gguf *model,
         fprintf(out,"{\"event\":\"trial\",\"schema\":\"synapse-lie.antirez-q2-bench.v1\",\"index\":%u,\"prompt_tokens\":%u,\"output_tokens\":%u,\"context\":%u,\"chunk\":%u,\"kv_bits\":%u,\"prefill_windows\":%u,\"prefill_logit_windows\":1,\"prefill_no_logits_windows\":%u,\"prefill_s\":%.9f,\"ttft_s\":%.9f,\"decode_s\":%.9f,\"decode_tps\":%.6f,\"tokens\":[",trial-o->warmups,prompt_count,emitted,o->context,o->chunk,o->kv_bits,prefill_windows,prefill_windows-1u,pp,(double)(first-start)/1e9,decode,emitted>1&&decode>0?(double)(emitted-1)/decode:0.0);
         for(uint32_t i=0;i<emitted;++i)fprintf(out,"%s%d",i?",":"",reply[i]);
         const char *shared[]={"separate","prefill","decode","both"};
-        fprintf(out,"],\"expert_decode\":\"%s\",\"shared_experts\":\"%s\"}\n",o->expert_decode_grouped?"grouped":"direct",shared[o->shared_expert_fusion]);if(fflush(out))s=LIE_BACKEND_FAILED;
+        fprintf(out,"],\"expert_decode\":\"%s\",\"shared_experts\":\"%s\",\"io_workers\":%u,\"io_worker_stack_bytes\":%"PRIu64",\"host_submission_threads\":1}\n",o->expert_decode_grouped?"grouped":"direct",shared[o->shared_expert_fusion],o->io_workers,(uint64_t)o->io_workers*LIE_IO_WORKER_STACK_BYTES);if(fflush(out))s=LIE_BACKEND_FAILED;
     }
     free(reply);
     if(s==LIE_OK) {lie_status close=lie_cuda_qwen4exp_runtime_close(&runtime,e);if(close!=LIE_OK){diagnostic("runtime retirement",close,e);return 4;}}
@@ -268,7 +270,10 @@ int lie_antirez_q2_bench_main(int argc,char **argv) {
     lie_qwen4exp_ple_table_options po={LIE_QWEN4EXP_PLE_TABLE_ABI,sizeof(po),(uint32_t)ple_rows,host_budget};
     lie_qwen4exp_ple_table_sizes pz;s=lie_qwen4exp_ple_table_plan(model,&po,&pz,&e);
     if(s!=LIE_OK){diagnostic("SSD PLE plan",s,&e);result=2;goto done;}
-    lie_io_options io_options={.slots=2,.argument_bytes=sizeof(lie_qwen4exp_ple_table_gather_request),.workers=4,.memory_budget_bytes=SIZE_MAX};
+    /* Match the Spark native SSD reader with one persistent pool. The FIFO
+     * I/O worker participates in row dispatch; the remaining workers are
+     * precreated helpers. Numerical submission stays on this owner thread. */
+    lie_io_options io_options={.slots=2,.argument_bytes=sizeof(lie_qwen4exp_ple_table_gather_request),.workers=o.io_workers,.memory_budget_bytes=SIZE_MAX};
     size_t io_bytes=0;if(lie_io_storage(&io_options,&io_bytes)!=LIE_IO_OK){fputs("Cannot size bounded PLE I/O queue\n",stderr);result=2;goto done;}io_options.memory_budget_bytes=io_bytes;
     lie_cuda_memory_options mo={LIE_CUDA_MEMORY_ABI,sizeof(mo),{LIE_CACHE_POOL_ABI,sizeof(lie_cache_pool_options),8192,8192,budget},UINT64_MAX};
     /* Decode graph ownership uses the shared queued allocator, including its
@@ -328,7 +333,7 @@ int lie_antirez_q2_bench_main(int argc,char **argv) {
     uint64_t workspace_headroom=observation.integrated?
         budget-combined_accounted:budget-device_accounted;
     o.workspace_budget=workspace_headroom;
-    fprintf(out,"{\"event\":\"plan\",\"schema\":\"synapse-lie.antirez-q2-bench.v1\",\"engine\":\"lie-owned-c17-cuda\",\"sampling\":\"greedy-gpu-argmax-bf16\",\"context\":%u,\"prompt_tokens\":%u,\"output_limit\":%u,\"chunk\":%u,\"kv_bits\":%u,\"weight_bytes\":%"PRIu64",\"state_device_bytes\":%"PRIu64",\"graph_device_bytes\":%"PRIu64",\"known_device_bytes\":%"PRIu64",\"workspace_headroom_bytes\":%"PRIu64",\"known_host_bytes\":%"PRIu64",\"known_shared_bytes\":%"PRIu64",\"memory_integrated\":%s,\"ple_file_bytes\":%"PRIu64",\"device_budget_bytes\":%"PRIu64",\"host_budget_bytes\":%"PRIu64",\"mtp\":false,\"plan_only\":%s}\n",o.context,prompt_count,o.outputs,o.chunk,o.kv_bits,wz.resident_bytes,sz.device_bytes,gz.storage.device_bytes,device_accounted,workspace_headroom,host_accounted,observation.integrated?combined_accounted:UINT64_C(0),observation.integrated?"true":"false",pz.table_file_bytes,budget,host_budget,o.plan_only?"true":"false");
+    fprintf(out,"{\"event\":\"plan\",\"schema\":\"synapse-lie.antirez-q2-bench.v1\",\"engine\":\"lie-owned-c17-cuda\",\"sampling\":\"greedy-gpu-argmax-bf16\",\"context\":%u,\"prompt_tokens\":%u,\"output_limit\":%u,\"chunk\":%u,\"kv_bits\":%u,\"weight_bytes\":%"PRIu64",\"state_device_bytes\":%"PRIu64",\"graph_device_bytes\":%"PRIu64",\"known_device_bytes\":%"PRIu64",\"workspace_headroom_bytes\":%"PRIu64",\"known_host_bytes\":%"PRIu64",\"known_shared_bytes\":%"PRIu64",\"memory_integrated\":%s,\"ple_file_bytes\":%"PRIu64",\"device_budget_bytes\":%"PRIu64",\"host_budget_bytes\":%"PRIu64",\"io_workers\":%u,\"io_worker_stack_bytes\":%"PRIu64",\"io_queue_bytes\":%zu,\"host_submission_threads\":1,\"mtp\":false,\"plan_only\":%s}\n",o.context,prompt_count,o.outputs,o.chunk,o.kv_bits,wz.resident_bytes,sz.device_bytes,gz.storage.device_bytes,device_accounted,workspace_headroom,host_accounted,observation.integrated?combined_accounted:UINT64_C(0),observation.integrated?"true":"false",pz.table_file_bytes,budget,host_budget,o.io_workers,(uint64_t)o.io_workers*LIE_IO_WORKER_STACK_BYTES,io_bytes,o.plan_only?"true":"false");
     if(fflush(out)){goto done;}
     if(o.plan_only){result=0;goto done;}
     if(!o.workspace_budget) {

@@ -321,6 +321,16 @@ and asynchronous SSD PLE gathering, and exposes committed final logits to its
 caller. The `synapse-lie-bench --backend antirez-q2` source now drives that
 runtime with pre-tokenized physical IDs, defaults to 256K context, 2K prefill
 chunks and 256 greedy outputs, and writes PP/TTFT/decode measurements as JSONL.
+`--io-workers 1..64` controls the persistent SSD PLE read pool (default4;
+64 selects the native Spark profile and16 the source fallback participant count).
+The matched8K comparison shows no gain for64 on the repeated physical-ID prompt,
+so the preceding4-participant default is retained. Its FIFO I/O worker counts
+as one participant, with up to63 precreated helpers; numerical submission
+remains on one owner. The pool is reused across trials, not created per token.
+Plan/trial records expose participants and requested stack bytes; all stacks
+are charged to the host/shared-memory budget before model allocation. Explicit4
+reproduces the preceding Q2 client's participant count. This SSD PLE reader is
+independent of optional SSD KV persistence.
 It has no tokenizer, MTP or vision; greedy sampling uses the original BF16 GPU
 argmax and reads back only its winning index. Strict host syntax and CMake
 configuration pass. The earlier CUDA client builds on DGX Spark and accepts the

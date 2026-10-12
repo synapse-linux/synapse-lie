@@ -1,5 +1,39 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark native SSD PLE pool comparison — October 12, 2026
+
+This window exits0 with one C-only rebuild and all four plan/inference commands
+complete. All six full256 sequences match the qualified parent. Source archive,
+manifest and119 retained numerical/core link inputs verify. Neither PP nor TG
+shows an accepted64-participant gain on the repeated8K prompt; default4 is
+retained, native64 remains available. Original lease released05:20:31.939512 UTC.
+Fresh two scans verify owned identities/groups absent, compute empty, original
+lease free and model metadata unchanged. No future grant remains. Admission
+of the source-native64 candidate follows; its explicit4/64 measurements are
+unchanged by the subsequent default/help-text choice.
+
+The shared-Q8 four-arm comparison is strongly closed, original lease released
+05:03:07.617463 UTC. Existing dedicated `.158` authorization conditionally
+admits `qwen38-ple-pool-build-perf8k-20261012-r1`, frozen plan SHA256
+`34e0cdafcb2f49fd121cc93881520e7a7bcd278beda914b99b264ce523022974`.
+Only the changed C client recompiles; all1,022 core/numerical source files and
+119 actual linked inputs are hash checked against the qualified parent.
+The existing C17 SSD queue precreates its FIFO worker and helpers once;
+`--io-workers 1..64` selects participants, native default64, with one numerical
+submission owner. All requested stacks are charged before allocation.
+Same-binary explicit4/native64 arms use identical8192 physical IDs, grouped
+routed decode and shared fusion decode-only, capacity262144/chunk2048/TG256,
+BF16 KV, one warmup plus three resident-weight measurements per arm and90,000MiB
+device/host limits. All256 output IDs must equal the qualified same-arithmetic
+parent in every trial. PP/TG are reported independently; no randomized-order,
+confidence-interval, prose/reference-quality or long-context claim. Build/child
+limits are900 seconds; each trial has600 seconds. Fresh host/boot/GPU/empty-
+compute/model-stat checks and original EX|NB lease66306:35395086 precede staging.
+Firmware-margin thermal/owned-tree pidfd observation, collection/hash and
+fresh two-scan/leasefree closure apply. No `.157`, CUDA rebuild, payload hash,
+conversion, install, tuning, service, profiler, foreign termination or future
+grant is included.
+
 ## Dedicated Spark independent shared-Q8 phase comparison — October 12, 2026
 
 This window exits0: all eight commands complete, all three measured outputs
