@@ -89,7 +89,9 @@ lie_status lie_cuda_qwen4exp_moe_plan(
     if (!a || !out || a->abi_version != LIE_CUDA_QWEN4EXP_MOE_ABI ||
         a->struct_bytes != sizeof(*a) || a->mode>LIE_CUDA_QMM_PREFILL || !a->rows || a->rows > 65535u / ROUTES ||
         a->input_stride < HIDDEN || a->input_stride > INT_MAX || !a->stream ||
-        !isfinite(a->swiglu_limit) || a->swiglu_limit < 0.f || a->shared_expert_fused>1u)
+        !isfinite(a->swiglu_limit) || a->swiglu_limit < 0.f || a->shared_expert_fused>1u ||
+        ((!a->packed_gate_up.data)!=(!a->packed_gate_up.bytes)) ||
+        (a->packed_gate_up.data && a->mode!=LIE_CUDA_QMM_PREFILL))
         return invalid(e, "Invalid Qwen4Exp MoE ABI, dimensions, stream or activation limit");
 
     if(a->decode_launch.abi_version) {
@@ -216,7 +218,7 @@ lie_status lie_cuda_qwen4exp_moe_validate(
         a->router_logits, a->shared_logit, a->logits, a->expert_ids, a->route_weights,
         a->routed_activations, a->shared_gate_logits, a->shared_up_logits,
         a->shared_activations, a->shared_down_output, a->expert_outputs, a->status,
-        a->q8_partials
+        a->q8_partials,a->packed_gate_up
     };
     const uint64_t bytes[] = {
         s.input_bytes, s.router_weight_bytes, s.shared_router_weight_bytes,
@@ -226,7 +228,7 @@ lie_status lie_cuda_qwen4exp_moe_validate(
         s.expert_id_bytes, s.route_weight_bytes, s.routed_activation_bytes,
         s.shared_gate_logits_bytes, s.shared_up_logits_bytes, s.shared_activation_bytes,
         s.shared_down_bytes, s.expert_output_bytes, s.status_bytes,
-        a->q8_partials.bytes
+        a->q8_partials.bytes,a->packed_gate_up.data?2u*s.gate_weight_bytes:0u
     };
     const unsigned alignment[] = {
         2u, native_dense_alignment(a->router.type),
@@ -236,10 +238,11 @@ lie_status lie_cuda_qwen4exp_moe_validate(
         native_dense_alignment(a->shared_down.type),
         4u, 4u, 4u, 4u, 4u, 2u, 4u, 4u, 2u,
         a->mode==LIE_CUDA_QMM_DECODE?4u:2u,
-        a->mode==LIE_CUDA_QMM_DECODE?4u:2u, 4u,4u
+        a->mode==LIE_CUDA_QMM_DECODE?4u:2u, 4u,4u,16u
     };
     for (size_t i = 0; i < sizeof(spans) / sizeof(spans[0]); ++i) {
-        if(i==sizeof(spans)/sizeof(spans[0])-1u&&!bytes[i]) {
+        if((i==sizeof(spans)/sizeof(spans[0])-1u ||
+            i==sizeof(spans)/sizeof(spans[0])-2u)&&!bytes[i]) {
             if(spans[i].data||spans[i].bytes)
                 return invalid(e,"Empty Qwen4Exp MoE Q8 scratch must have no loan");
             continue;

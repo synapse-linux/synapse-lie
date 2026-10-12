@@ -2225,10 +2225,28 @@ queue before release. The owner checks remaining `resident_budget_bytes` after
 reserving `fp8_prefill_budget_bytes` and stages one expert at a time from the
 pinned GGUF. Original `weights_view` spans remain unchanged. A failed
 retirement retains the sidecar for a checked retry. `weights_snapshot` appends
-`packed_expert_bytes`, included in loaded/resident totals. Existing inference
-kernels do not select this layout; SP03/04/06 bind and qualify consumers. The
+`packed_expert_bytes`, included in loaded/resident totals. SP03 binds an IQ2
+gate/up prefill consumer; SP04/06 still need Q2 down and decode consumers. The
 direct bench also reports this resident subset as
 `execution_profile.packed_expert_bytes` (zero until a caller stages a view).
+
+### Qwen4Exp packed gate/up prefill ABI (SP03)
+
+Gate/up ABI6 appends an optional 16-byte-aligned `packed_gate_up` span. It
+must contain at least the lossless pair extent for all experts and is accepted
+only in grouped prefill. MoE ABI8 passes the same loan through to gate/up;
+decode rejects it. Runtime ABI9 appends `packed_gate_up_prefill`, an explicit
+admission selector that stages all 48 layer sidecars before model execution
+and binds them only for prefill. The CUDA weight owner exposes a gate/up-only
+view/release pair, charges `packed_expert_bytes` before allocation, retains
+original IQ2 views and rejects incomplete staging. Callers must close the
+runtime before releasing a weight sidecar. The direct benchmark includes the
+20,761,804,800-byte sidecar ceiling in memory admission when
+`--packed-gate-up-prefill on` is selected; the default remains raw pending
+SP16/17. Its plan emits `packed_gate_up_prefill` and
+`packed_gate_up_bytes`; the trial's `execution_profile` emits direct and
+capture enqueue counts for the selected packed path. Captured enqueues count
+graph construction, not replayed GPU work.
 
 ### Qwen4Exp resolved execution diagnostics (SP01)
 

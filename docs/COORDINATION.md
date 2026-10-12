@@ -1,5 +1,21 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark SP03 packed-IQ2 windows — October 13, 2026
+
+Four bounded `.158` windows used the original 66306:35395086 EX|NB lease,
+unchanged original GGUF 66306:34742053, the existing firmware-fan observer
+and owned containers only. R1 build exited 1 at CMake because the general
+test suite requires OpenSSL development files absent from the image. R2 used
+the existing targeted GPU-test configuration: CUDA build, operator fixture
+and one 8K packed-model trial exited 0. R3 reused the exact binary for a raw
+control; R4 reused it for matched raw/packed CUDA traces. Each run retained
+its actual exit code, logs, model stat and original-lease release. An
+independent final two-scan check found all seven owned PID/start groups and
+containers absent, no compute clients, unchanged model stat and the original
+lease free. Full local [SP03 analysis](../evidence/qwen38-sp03-packed-iq2-20261013-r4/analysis.json)
+and [postflight receipt](../evidence/qwen38-sp03-packed-iq2-20261013-r4/postflight.json)
+are retained. No job, FD, lease, reservation or future grant remains.
+
 ## Dedicated Spark SP01 execution profile — October 13, 2026
 
 The owner request “ok procedi con SP01” authorizes one bounded .158 build and

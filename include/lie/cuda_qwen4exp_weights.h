@@ -119,6 +119,12 @@ lie_status lie_cuda_qwen4exp_weights_packed_experts_view(
     lie_cuda_qwen4exp_packed_experts_view *,lie_error *);
 lie_status lie_cuda_qwen4exp_weights_packed_experts_release(
     lie_cuda_qwen4exp_weights *,uint32_t layer,lie_error *);
+/* Gate/up-only resident view for SP03: avoids charging the Q2 down sidecar
+ * until a down consumer is selected. Shares the same lossless pair layout. */
+lie_status lie_cuda_qwen4exp_weights_packed_gate_up_view(
+    lie_cuda_qwen4exp_weights *,uint32_t layer,lie_cuda_span *,lie_error *);
+lie_status lie_cuda_qwen4exp_weights_packed_gate_up_release(
+    lie_cuda_qwen4exp_weights *,uint32_t layer,lie_error *);
 lie_status lie_cuda_qwen4exp_weights_snapshot(const lie_cuda_qwen4exp_weights *,
     lie_cuda_qwen4exp_weights_state *,lie_error *);
 /* Creator-thread cumulative host dispatch/cache counters. Reset only between

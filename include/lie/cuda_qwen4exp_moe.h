@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-#define LIE_CUDA_QWEN4EXP_MOE_ABI 7u
+#define LIE_CUDA_QWEN4EXP_MOE_ABI 8u
 typedef struct {
     uint32_t abi_version, struct_bytes, rows, input_stride,mode;
     float swiglu_limit;
@@ -31,6 +31,8 @@ typedef struct {
     /* Phase-local candidate: Q8 shared gate/up/down join routed kernels.
      * Zero preserves the separately dispatched shared expert. */
     uint32_t shared_expert_fused;
+    /* Optional SP03 resident IQ2 gate/up tile pair; prefill only. */
+    lie_cuda_span packed_gate_up;
 } lie_cuda_qwen4exp_moe_args;
 
 typedef struct {

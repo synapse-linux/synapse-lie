@@ -1,0 +1,78 @@
+{
+  "supervisor": {
+    "pid": 3700015,
+    "start_ticks": 46284250,
+    "group": 3700015,
+    "parent": 3700014,
+    "state": "R"
+  },
+  "started_ns": 1791845778458175252,
+  "argv": [
+    "/build/test-qwen4exp-q2-grouped"
+  ],
+  "image": "sha256:05620ace4085baa58e1e4049cd6e9512c5c54959d32744019766672a5d2c824a",
+  "gpu": true,
+  "memory_budget_mib": 8192,
+  "environment": {
+    "LC_ALL": "C"
+  },
+  "mounts": [
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/80e201d11a5274ce",
+      "/src",
+      false
+    ],
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/qwen38-sp03-packed-iq2-20261013-r2",
+      "/build",
+      false
+    ],
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/qwen38-sp03-packed-iq2-20261013-r2",
+      "/evidence",
+      true
+    ]
+  ],
+  "thermal_profile": "fan-controller-firmware-margin-v1",
+  "exit_code": 0,
+  "errors": [],
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "container": "52dff36df182c1774956272fa24300768b78a637e38dde662f724f23970f1933",
+  "child": {
+    "pid": 3705656,
+    "start_ticks": 46296454,
+    "group": 3705656,
+    "parent": 3705631,
+    "state": "R"
+  },
+  "state_after": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "2026-10-12T22:56:18.70801887Z",
+    "FinishedAt": "2026-10-12T22:56:22.021860158Z"
+  },
+  "container_exit_code": 0,
+  "owned_processes": [
+    {
+      "pid": 3705656,
+      "start_ticks": 46296454,
+      "group": 3705656,
+      "parent": 3705631,
+      "state": "R"
+    }
+  ],
+  "container_removed": true,
+  "ended_ns": 1791845782453490256,
+  "signals": []
+}

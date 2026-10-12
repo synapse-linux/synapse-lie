@@ -1,0 +1,2344 @@
+{
+  "supervisor": {
+    "pid": 3700015,
+    "start_ticks": 46284250,
+    "group": 3700015,
+    "parent": 3700014,
+    "state": "R"
+  },
+  "started_ns": 1791845658986703498,
+  "argv": [
+    "bash",
+    "-lc",
+    "cmake -S /src -B /build -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DLIE_QWEN4EXP_GPU_TESTS=ON -DLIE_TARGET_PLATFORM=dgx-spark -DLIE_CORE_ONLY=ON -DLIE_CUDA_KERNELS=ON -DLIE_GUFO_RUNTIME=OFF -DCMAKE_CUDA_COMPILER=/usr/local/cuda/bin/nvcc -DCMAKE_CUDA_ARCHITECTURES=121 -DLIE_BUILD_ID=qwen38-sp03-packed-iq2-20261013-r2 && cmake --build /build --target test-qwen4exp-q2-grouped synapse-lie-bench -j2"
+  ],
+  "image": "sha256:05620ace4085baa58e1e4049cd6e9512c5c54959d32744019766672a5d2c824a",
+  "gpu": false,
+  "memory_budget_mib": 8192,
+  "environment": {
+    "LC_ALL": "C",
+    "CUDA_VISIBLE_DEVICES": "-1"
+  },
+  "mounts": [
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/80e201d11a5274ce",
+      "/src",
+      false
+    ],
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/qwen38-sp03-packed-iq2-20261013-r2",
+      "/build",
+      true
+    ]
+  ],
+  "thermal_profile": "fan-controller-firmware-margin-v1",
+  "exit_code": 0,
+  "errors": [],
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "container": "f4c359bbfef726fe1da9caeb96ab53b8656182ebed367498c2d72a9798bcab7b",
+  "child": {
+    "pid": 3700148,
+    "start_ticks": 46284511,
+    "group": 3700148,
+    "parent": 3700125,
+    "state": "S"
+  },
+  "state_after": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "2026-10-12T22:54:19.286243554Z",
+    "FinishedAt": "2026-10-12T22:56:17.563762987Z"
+  },
+  "container_exit_code": 0,
+  "owned_processes": [
+    {
+      "pid": 3700148,
+      "start_ticks": 46284511,
+      "group": 3700148,
+      "parent": 3700125,
+      "state": "S"
+    },
+    {
+      "pid": 3700208,
+      "start_ticks": 46284517,
+      "group": 3700148,
+      "parent": 3700148,
+      "state": "S"
+    },
+    {
+      "pid": 3700313,
+      "start_ticks": 46284599,
+      "group": 3700148,
+      "parent": 3700208,
+      "state": "S"
+    },
+    {
+      "pid": 3700314,
+      "start_ticks": 46284599,
+      "group": 3700314,
+      "parent": 3700313,
+      "state": "S"
+    },
+    {
+      "pid": 3700315,
+      "start_ticks": 46284599,
+      "group": 3700314,
+      "parent": 3700314,
+      "state": "S"
+    },
+    {
+      "pid": 3700326,
+      "start_ticks": 46284619,
+      "group": 3700314,
+      "parent": 3700315,
+      "state": "S"
+    },
+    {
+      "pid": 3700327,
+      "start_ticks": 46284619,
+      "group": 3700314,
+      "parent": 3700326,
+      "state": "R"
+    },
+    {
+      "pid": 3700366,
+      "start_ticks": 46284677,
+      "group": 3700148,
+      "parent": 3700148,
+      "state": "S"
+    },
+    {
+      "pid": 3700420,
+      "start_ticks": 46284741,
+      "group": 3700420,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3700421,
+      "start_ticks": 46284741,
+      "group": 3700420,
+      "parent": 3700420,
+      "state": "S"
+    },
+    {
+      "pid": 3700422,
+      "start_ticks": 46284741,
+      "group": 3700420,
+      "parent": 3700421,
+      "state": "R"
+    },
+    {
+      "pid": 3700423,
+      "start_ticks": 46284741,
+      "group": 3700423,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3700538,
+      "start_ticks": 46284836,
+      "group": 3700538,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3700539,
+      "start_ticks": 46284836,
+      "group": 3700538,
+      "parent": 3700538,
+      "state": "S"
+    },
+    {
+      "pid": 3700540,
+      "start_ticks": 46284836,
+      "group": 3700538,
+      "parent": 3700539,
+      "state": "R"
+    },
+    {
+      "pid": 3700546,
+      "start_ticks": 46284847,
+      "group": 3700546,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3700547,
+      "start_ticks": 46284847,
+      "group": 3700546,
+      "parent": 3700546,
+      "state": "S"
+    },
+    {
+      "pid": 3700548,
+      "start_ticks": 46284847,
+      "group": 3700546,
+      "parent": 3700547,
+      "state": "R"
+    },
+    {
+      "pid": 3700621,
+      "start_ticks": 46284891,
+      "group": 3700621,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3700622,
+      "start_ticks": 46284891,
+      "group": 3700621,
+      "parent": 3700621,
+      "state": "S"
+    },
+    {
+      "pid": 3700646,
+      "start_ticks": 46284928,
+      "group": 3700621,
+      "parent": 3700622,
+      "state": "S"
+    },
+    {
+      "pid": 3700647,
+      "start_ticks": 46284928,
+      "group": 3700621,
+      "parent": 3700646,
+      "state": "R"
+    },
+    {
+      "pid": 3700699,
+      "start_ticks": 46285031,
+      "group": 3700699,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3700700,
+      "start_ticks": 46285031,
+      "group": 3700699,
+      "parent": 3700699,
+      "state": "S"
+    },
+    {
+      "pid": 3700709,
+      "start_ticks": 46285045,
+      "group": 3700621,
+      "parent": 3700622,
+      "state": "S"
+    },
+    {
+      "pid": 3700710,
+      "start_ticks": 46285045,
+      "group": 3700621,
+      "parent": 3700709,
+      "state": "R"
+    },
+    {
+      "pid": 3700713,
+      "start_ticks": 46285070,
+      "group": 3700699,
+      "parent": 3700700,
+      "state": "S"
+    },
+    {
+      "pid": 3700714,
+      "start_ticks": 46285070,
+      "group": 3700699,
+      "parent": 3700713,
+      "state": "R"
+    },
+    {
+      "pid": 3700815,
+      "start_ticks": 46285178,
+      "group": 3700815,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3700816,
+      "start_ticks": 46285178,
+      "group": 3700815,
+      "parent": 3700815,
+      "state": "S"
+    },
+    {
+      "pid": 3700817,
+      "start_ticks": 46285178,
+      "group": 3700815,
+      "parent": 3700816,
+      "state": "R"
+    },
+    {
+      "pid": 3700819,
+      "start_ticks": 46285182,
+      "group": 3700819,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3700820,
+      "start_ticks": 46285182,
+      "group": 3700819,
+      "parent": 3700819,
+      "state": "S"
+    },
+    {
+      "pid": 3700827,
+      "start_ticks": 46285194,
+      "group": 3700819,
+      "parent": 3700820,
+      "state": "S"
+    },
+    {
+      "pid": 3700833,
+      "start_ticks": 46285194,
+      "group": 3700819,
+      "parent": 3700827,
+      "state": "S"
+    },
+    {
+      "pid": 3700834,
+      "start_ticks": 46285194,
+      "group": 3700819,
+      "parent": 3700833,
+      "state": "R"
+    },
+    {
+      "pid": 3700852,
+      "start_ticks": 46285209,
+      "group": 3700852,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3700853,
+      "start_ticks": 46285209,
+      "group": 3700852,
+      "parent": 3700852,
+      "state": "S"
+    },
+    {
+      "pid": 3700868,
+      "start_ticks": 46285297,
+      "group": 3700852,
+      "parent": 3700853,
+      "state": "S"
+    },
+    {
+      "pid": 3700869,
+      "start_ticks": 46285297,
+      "group": 3700852,
+      "parent": 3700868,
+      "state": "R"
+    },
+    {
+      "pid": 3700872,
+      "start_ticks": 46285307,
+      "group": 3700819,
+      "parent": 3700820,
+      "state": "S"
+    },
+    {
+      "pid": 3700873,
+      "start_ticks": 46285307,
+      "group": 3700819,
+      "parent": 3700872,
+      "state": "S"
+    },
+    {
+      "pid": 3700874,
+      "start_ticks": 46285307,
+      "group": 3700819,
+      "parent": 3700873,
+      "state": "R"
+    },
+    {
+      "pid": 3700895,
+      "start_ticks": 46285336,
+      "group": 3700895,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3700896,
+      "start_ticks": 46285336,
+      "group": 3700895,
+      "parent": 3700895,
+      "state": "S"
+    },
+    {
+      "pid": 3700905,
+      "start_ticks": 46285381,
+      "group": 3700895,
+      "parent": 3700896,
+      "state": "S"
+    },
+    {
+      "pid": 3700906,
+      "start_ticks": 46285382,
+      "group": 3700895,
+      "parent": 3700905,
+      "state": "R"
+    },
+    {
+      "pid": 3700921,
+      "start_ticks": 46285423,
+      "group": 3700895,
+      "parent": 3700896,
+      "state": "S"
+    },
+    {
+      "pid": 3700922,
+      "start_ticks": 46285423,
+      "group": 3700895,
+      "parent": 3700921,
+      "state": "R"
+    },
+    {
+      "pid": 3701183,
+      "start_ticks": 46286916,
+      "group": 3700895,
+      "parent": 3700896,
+      "state": "S"
+    },
+    {
+      "pid": 3701184,
+      "start_ticks": 46286916,
+      "group": 3700895,
+      "parent": 3701183,
+      "state": "R"
+    },
+    {
+      "pid": 3701339,
+      "start_ticks": 46287915,
+      "group": 3700852,
+      "parent": 3700853,
+      "state": "S"
+    },
+    {
+      "pid": 3701340,
+      "start_ticks": 46287915,
+      "group": 3700852,
+      "parent": 3701339,
+      "state": "R"
+    },
+    {
+      "pid": 3701364,
+      "start_ticks": 46288011,
+      "group": 3700895,
+      "parent": 3700896,
+      "state": "S"
+    },
+    {
+      "pid": 3701365,
+      "start_ticks": 46288011,
+      "group": 3700895,
+      "parent": 3701364,
+      "state": "S"
+    },
+    {
+      "pid": 3701366,
+      "start_ticks": 46288011,
+      "group": 3700895,
+      "parent": 3701365,
+      "state": "R"
+    },
+    {
+      "pid": 3701417,
+      "start_ticks": 46288205,
+      "group": 3701417,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3701418,
+      "start_ticks": 46288205,
+      "group": 3701417,
+      "parent": 3701417,
+      "state": "S"
+    },
+    {
+      "pid": 3701429,
+      "start_ticks": 46288240,
+      "group": 3701417,
+      "parent": 3701418,
+      "state": "S"
+    },
+    {
+      "pid": 3701430,
+      "start_ticks": 46288240,
+      "group": 3701417,
+      "parent": 3701429,
+      "state": "R"
+    },
+    {
+      "pid": 3701460,
+      "start_ticks": 46288304,
+      "group": 3701460,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3701461,
+      "start_ticks": 46288304,
+      "group": 3701460,
+      "parent": 3701460,
+      "state": "S"
+    },
+    {
+      "pid": 3701472,
+      "start_ticks": 46288341,
+      "group": 3701460,
+      "parent": 3701461,
+      "state": "S"
+    },
+    {
+      "pid": 3701473,
+      "start_ticks": 46288341,
+      "group": 3701460,
+      "parent": 3701472,
+      "state": "R"
+    },
+    {
+      "pid": 3701550,
+      "start_ticks": 46288480,
+      "group": 3701550,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3701551,
+      "start_ticks": 46288480,
+      "group": 3701550,
+      "parent": 3701550,
+      "state": "S"
+    },
+    {
+      "pid": 3701552,
+      "start_ticks": 46288480,
+      "group": 3701550,
+      "parent": 3701551,
+      "state": "R"
+    },
+    {
+      "pid": 3701602,
+      "start_ticks": 46288537,
+      "group": 3701602,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3701603,
+      "start_ticks": 46288537,
+      "group": 3701602,
+      "parent": 3701602,
+      "state": "S"
+    },
+    {
+      "pid": 3701620,
+      "start_ticks": 46288590,
+      "group": 3701602,
+      "parent": 3701603,
+      "state": "S"
+    },
+    {
+      "pid": 3701621,
+      "start_ticks": 46288590,
+      "group": 3701602,
+      "parent": 3701620,
+      "state": "S"
+    },
+    {
+      "pid": 3701622,
+      "start_ticks": 46288590,
+      "group": 3701602,
+      "parent": 3701621,
+      "state": "R"
+    },
+    {
+      "pid": 3701644,
+      "start_ticks": 46288607,
+      "group": 3701644,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3701645,
+      "start_ticks": 46288608,
+      "group": 3701644,
+      "parent": 3701644,
+      "state": "S"
+    },
+    {
+      "pid": 3701659,
+      "start_ticks": 46288694,
+      "group": 3701644,
+      "parent": 3701645,
+      "state": "S"
+    },
+    {
+      "pid": 3701660,
+      "start_ticks": 46288694,
+      "group": 3701644,
+      "parent": 3701659,
+      "state": "R"
+    },
+    {
+      "pid": 3701681,
+      "start_ticks": 46288816,
+      "group": 3701644,
+      "parent": 3701645,
+      "state": "S"
+    },
+    {
+      "pid": 3701682,
+      "start_ticks": 46288816,
+      "group": 3701644,
+      "parent": 3701681,
+      "state": "R"
+    },
+    {
+      "pid": 3701704,
+      "start_ticks": 46288873,
+      "group": 3701644,
+      "parent": 3701645,
+      "state": "S"
+    },
+    {
+      "pid": 3701705,
+      "start_ticks": 46288873,
+      "group": 3701644,
+      "parent": 3701704,
+      "state": "S"
+    },
+    {
+      "pid": 3701719,
+      "start_ticks": 46288936,
+      "group": 3701644,
+      "parent": 3701705,
+      "state": "R"
+    },
+    {
+      "pid": 3701722,
+      "start_ticks": 46288939,
+      "group": 3701722,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3701724,
+      "start_ticks": 46288939,
+      "group": 3701722,
+      "parent": 3701722,
+      "state": "S"
+    },
+    {
+      "pid": 3701740,
+      "start_ticks": 46288979,
+      "group": 3701722,
+      "parent": 3701724,
+      "state": "S"
+    },
+    {
+      "pid": 3701741,
+      "start_ticks": 46288979,
+      "group": 3701722,
+      "parent": 3701740,
+      "state": "R"
+    },
+    {
+      "pid": 3701781,
+      "start_ticks": 46289262,
+      "group": 3701722,
+      "parent": 3701724,
+      "state": "S"
+    },
+    {
+      "pid": 3701782,
+      "start_ticks": 46289262,
+      "group": 3701722,
+      "parent": 3701781,
+      "state": "R"
+    },
+    {
+      "pid": 3701825,
+      "start_ticks": 46289482,
+      "group": 3701722,
+      "parent": 3701724,
+      "state": "S"
+    },
+    {
+      "pid": 3701826,
+      "start_ticks": 46289482,
+      "group": 3701722,
+      "parent": 3701825,
+      "state": "S"
+    },
+    {
+      "pid": 3701827,
+      "start_ticks": 46289482,
+      "group": 3701722,
+      "parent": 3701826,
+      "state": "R"
+    },
+    {
+      "pid": 3701861,
+      "start_ticks": 46289572,
+      "group": 3701861,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3701862,
+      "start_ticks": 46289572,
+      "group": 3701861,
+      "parent": 3701861,
+      "state": "S"
+    },
+    {
+      "pid": 3701873,
+      "start_ticks": 46289606,
+      "group": 3701861,
+      "parent": 3701862,
+      "state": "S"
+    },
+    {
+      "pid": 3701874,
+      "start_ticks": 46289606,
+      "group": 3701861,
+      "parent": 3701873,
+      "state": "R"
+    },
+    {
+      "pid": 3701917,
+      "start_ticks": 46289825,
+      "group": 3701861,
+      "parent": 3701862,
+      "state": "S"
+    },
+    {
+      "pid": 3701918,
+      "start_ticks": 46289825,
+      "group": 3701861,
+      "parent": 3701917,
+      "state": "R"
+    },
+    {
+      "pid": 3701919,
+      "start_ticks": 46289829,
+      "group": 3700852,
+      "parent": 3700853,
+      "state": "S"
+    },
+    {
+      "pid": 3701920,
+      "start_ticks": 46289829,
+      "group": 3700852,
+      "parent": 3701919,
+      "state": "S"
+    },
+    {
+      "pid": 3701921,
+      "start_ticks": 46289829,
+      "group": 3700852,
+      "parent": 3701920,
+      "state": "R"
+    },
+    {
+      "pid": 3701968,
+      "start_ticks": 46290021,
+      "group": 3701968,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3701969,
+      "start_ticks": 46290021,
+      "group": 3701968,
+      "parent": 3701968,
+      "state": "S"
+    },
+    {
+      "pid": 3701980,
+      "start_ticks": 46290056,
+      "group": 3701968,
+      "parent": 3701969,
+      "state": "S"
+    },
+    {
+      "pid": 3701981,
+      "start_ticks": 46290056,
+      "group": 3701968,
+      "parent": 3701980,
+      "state": "R"
+    },
+    {
+      "pid": 3702028,
+      "start_ticks": 46290294,
+      "group": 3702028,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3702029,
+      "start_ticks": 46290294,
+      "group": 3702028,
+      "parent": 3702028,
+      "state": "S"
+    },
+    {
+      "pid": 3702036,
+      "start_ticks": 46290300,
+      "group": 3702028,
+      "parent": 3702029,
+      "state": "S"
+    },
+    {
+      "pid": 3702040,
+      "start_ticks": 46290300,
+      "group": 3702028,
+      "parent": 3702036,
+      "state": "S"
+    },
+    {
+      "pid": 3702043,
+      "start_ticks": 46290300,
+      "group": 3702028,
+      "parent": 3702040,
+      "state": "R"
+    },
+    {
+      "pid": 3702060,
+      "start_ticks": 46290318,
+      "group": 3702028,
+      "parent": 3702029,
+      "state": "S"
+    },
+    {
+      "pid": 3702061,
+      "start_ticks": 46290318,
+      "group": 3702028,
+      "parent": 3702060,
+      "state": "R"
+    },
+    {
+      "pid": 3702100,
+      "start_ticks": 46290605,
+      "group": 3702028,
+      "parent": 3702029,
+      "state": "S"
+    },
+    {
+      "pid": 3702101,
+      "start_ticks": 46290605,
+      "group": 3702028,
+      "parent": 3702100,
+      "state": "R"
+    },
+    {
+      "pid": 3702102,
+      "start_ticks": 46290633,
+      "group": 3701968,
+      "parent": 3701969,
+      "state": "S"
+    },
+    {
+      "pid": 3702103,
+      "start_ticks": 46290633,
+      "group": 3701968,
+      "parent": 3702102,
+      "state": "R"
+    },
+    {
+      "pid": 3702149,
+      "start_ticks": 46290829,
+      "group": 3702149,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3702150,
+      "start_ticks": 46290829,
+      "group": 3702149,
+      "parent": 3702149,
+      "state": "S"
+    },
+    {
+      "pid": 3702161,
+      "start_ticks": 46290863,
+      "group": 3702149,
+      "parent": 3702150,
+      "state": "S"
+    },
+    {
+      "pid": 3702162,
+      "start_ticks": 46290863,
+      "group": 3702149,
+      "parent": 3702161,
+      "state": "R"
+    },
+    {
+      "pid": 3702210,
+      "start_ticks": 46290982,
+      "group": 3702210,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3702211,
+      "start_ticks": 46290982,
+      "group": 3702210,
+      "parent": 3702210,
+      "state": "S"
+    },
+    {
+      "pid": 3702230,
+      "start_ticks": 46291016,
+      "group": 3702210,
+      "parent": 3702211,
+      "state": "S"
+    },
+    {
+      "pid": 3702231,
+      "start_ticks": 46291016,
+      "group": 3702210,
+      "parent": 3702230,
+      "state": "R"
+    },
+    {
+      "pid": 3702260,
+      "start_ticks": 46291192,
+      "group": 3702260,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3702261,
+      "start_ticks": 46291193,
+      "group": 3702260,
+      "parent": 3702260,
+      "state": "S"
+    },
+    {
+      "pid": 3702270,
+      "start_ticks": 46291202,
+      "group": 3702260,
+      "parent": 3702261,
+      "state": "S"
+    },
+    {
+      "pid": 3702271,
+      "start_ticks": 46291202,
+      "group": 3702260,
+      "parent": 3702270,
+      "state": "R"
+    },
+    {
+      "pid": 3702304,
+      "start_ticks": 46291292,
+      "group": 3702260,
+      "parent": 3702261,
+      "state": "S"
+    },
+    {
+      "pid": 3702305,
+      "start_ticks": 46291292,
+      "group": 3702260,
+      "parent": 3702304,
+      "state": "S"
+    },
+    {
+      "pid": 3702306,
+      "start_ticks": 46291293,
+      "group": 3702260,
+      "parent": 3702305,
+      "state": "R"
+    },
+    {
+      "pid": 3702332,
+      "start_ticks": 46291318,
+      "group": 3702332,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3702333,
+      "start_ticks": 46291318,
+      "group": 3702332,
+      "parent": 3702332,
+      "state": "S"
+    },
+    {
+      "pid": 3702339,
+      "start_ticks": 46291318,
+      "group": 3702332,
+      "parent": 3702333,
+      "state": "R"
+    },
+    {
+      "pid": 3702406,
+      "start_ticks": 46291349,
+      "group": 3702406,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3702407,
+      "start_ticks": 46291349,
+      "group": 3702406,
+      "parent": 3702406,
+      "state": "S"
+    },
+    {
+      "pid": 3702465,
+      "start_ticks": 46291390,
+      "group": 3702406,
+      "parent": 3702407,
+      "state": "S"
+    },
+    {
+      "pid": 3702466,
+      "start_ticks": 46291391,
+      "group": 3702406,
+      "parent": 3702465,
+      "state": "R"
+    },
+    {
+      "pid": 3702483,
+      "start_ticks": 46291422,
+      "group": 3702483,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3702484,
+      "start_ticks": 46291422,
+      "group": 3702483,
+      "parent": 3702483,
+      "state": "S"
+    },
+    {
+      "pid": 3702491,
+      "start_ticks": 46291432,
+      "group": 3702483,
+      "parent": 3702484,
+      "state": "S"
+    },
+    {
+      "pid": 3702492,
+      "start_ticks": 46291432,
+      "group": 3702483,
+      "parent": 3702491,
+      "state": "S"
+    },
+    {
+      "pid": 3702498,
+      "start_ticks": 46291432,
+      "group": 3702483,
+      "parent": 3702492,
+      "state": "R"
+    },
+    {
+      "pid": 3702524,
+      "start_ticks": 46291486,
+      "group": 3702524,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3702525,
+      "start_ticks": 46291486,
+      "group": 3702524,
+      "parent": 3702524,
+      "state": "S"
+    },
+    {
+      "pid": 3702536,
+      "start_ticks": 46291523,
+      "group": 3702524,
+      "parent": 3702525,
+      "state": "S"
+    },
+    {
+      "pid": 3702537,
+      "start_ticks": 46291523,
+      "group": 3702524,
+      "parent": 3702536,
+      "state": "R"
+    },
+    {
+      "pid": 3702565,
+      "start_ticks": 46291603,
+      "group": 3702565,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3702566,
+      "start_ticks": 46291603,
+      "group": 3702565,
+      "parent": 3702565,
+      "state": "S"
+    },
+    {
+      "pid": 3702577,
+      "start_ticks": 46291640,
+      "group": 3702565,
+      "parent": 3702566,
+      "state": "S"
+    },
+    {
+      "pid": 3702578,
+      "start_ticks": 46291640,
+      "group": 3702565,
+      "parent": 3702577,
+      "state": "R"
+    },
+    {
+      "pid": 3702607,
+      "start_ticks": 46291691,
+      "group": 3702607,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3702608,
+      "start_ticks": 46291691,
+      "group": 3702607,
+      "parent": 3702607,
+      "state": "S"
+    },
+    {
+      "pid": 3702625,
+      "start_ticks": 46291769,
+      "group": 3702607,
+      "parent": 3702608,
+      "state": "S"
+    },
+    {
+      "pid": 3702627,
+      "start_ticks": 46291770,
+      "group": 3702607,
+      "parent": 3702625,
+      "state": "S"
+    },
+    {
+      "pid": 3702628,
+      "start_ticks": 46291770,
+      "group": 3702607,
+      "parent": 3702627,
+      "state": "R"
+    },
+    {
+      "pid": 3702648,
+      "start_ticks": 46291789,
+      "group": 3702648,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3702649,
+      "start_ticks": 46291789,
+      "group": 3702648,
+      "parent": 3702648,
+      "state": "S"
+    },
+    {
+      "pid": 3702660,
+      "start_ticks": 46291828,
+      "group": 3702648,
+      "parent": 3702649,
+      "state": "S"
+    },
+    {
+      "pid": 3702661,
+      "start_ticks": 46291828,
+      "group": 3702648,
+      "parent": 3702660,
+      "state": "R"
+    },
+    {
+      "pid": 3702682,
+      "start_ticks": 46291919,
+      "group": 3702406,
+      "parent": 3702407,
+      "state": "S"
+    },
+    {
+      "pid": 3702683,
+      "start_ticks": 46291919,
+      "group": 3702406,
+      "parent": 3702682,
+      "state": "R"
+    },
+    {
+      "pid": 3702684,
+      "start_ticks": 46291941,
+      "group": 3702648,
+      "parent": 3702649,
+      "state": "S"
+    },
+    {
+      "pid": 3702685,
+      "start_ticks": 46291941,
+      "group": 3702648,
+      "parent": 3702684,
+      "state": "R"
+    },
+    {
+      "pid": 3702712,
+      "start_ticks": 46292071,
+      "group": 3702712,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3702713,
+      "start_ticks": 46292071,
+      "group": 3702712,
+      "parent": 3702712,
+      "state": "S"
+    },
+    {
+      "pid": 3702724,
+      "start_ticks": 46292106,
+      "group": 3702712,
+      "parent": 3702713,
+      "state": "S"
+    },
+    {
+      "pid": 3702725,
+      "start_ticks": 46292106,
+      "group": 3702712,
+      "parent": 3702724,
+      "state": "R"
+    },
+    {
+      "pid": 3702802,
+      "start_ticks": 46292192,
+      "group": 3702802,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3702803,
+      "start_ticks": 46292192,
+      "group": 3702802,
+      "parent": 3702802,
+      "state": "S"
+    },
+    {
+      "pid": 3702812,
+      "start_ticks": 46292212,
+      "group": 3702802,
+      "parent": 3702803,
+      "state": "S"
+    },
+    {
+      "pid": 3702813,
+      "start_ticks": 46292212,
+      "group": 3702802,
+      "parent": 3702812,
+      "state": "R"
+    },
+    {
+      "pid": 3702856,
+      "start_ticks": 46292271,
+      "group": 3702856,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3702857,
+      "start_ticks": 46292271,
+      "group": 3702856,
+      "parent": 3702856,
+      "state": "S"
+    },
+    {
+      "pid": 3702874,
+      "start_ticks": 46292327,
+      "group": 3702856,
+      "parent": 3702857,
+      "state": "S"
+    },
+    {
+      "pid": 3702875,
+      "start_ticks": 46292327,
+      "group": 3702856,
+      "parent": 3702874,
+      "state": "S"
+    },
+    {
+      "pid": 3702876,
+      "start_ticks": 46292327,
+      "group": 3702856,
+      "parent": 3702875,
+      "state": "R"
+    },
+    {
+      "pid": 3702907,
+      "start_ticks": 46292351,
+      "group": 3702907,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3702908,
+      "start_ticks": 46292351,
+      "group": 3702907,
+      "parent": 3702907,
+      "state": "S"
+    },
+    {
+      "pid": 3702922,
+      "start_ticks": 46292388,
+      "group": 3702907,
+      "parent": 3702908,
+      "state": "S"
+    },
+    {
+      "pid": 3702923,
+      "start_ticks": 46292388,
+      "group": 3702907,
+      "parent": 3702922,
+      "state": "R"
+    },
+    {
+      "pid": 3702929,
+      "start_ticks": 46292419,
+      "group": 3702929,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3702930,
+      "start_ticks": 46292420,
+      "group": 3702929,
+      "parent": 3702929,
+      "state": "S"
+    },
+    {
+      "pid": 3702939,
+      "start_ticks": 46292439,
+      "group": 3702929,
+      "parent": 3702930,
+      "state": "S"
+    },
+    {
+      "pid": 3702940,
+      "start_ticks": 46292439,
+      "group": 3702929,
+      "parent": 3702939,
+      "state": "R"
+    },
+    {
+      "pid": 3702981,
+      "start_ticks": 46292496,
+      "group": 3702981,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3702982,
+      "start_ticks": 46292496,
+      "group": 3702981,
+      "parent": 3702981,
+      "state": "S"
+    },
+    {
+      "pid": 3702986,
+      "start_ticks": 46292496,
+      "group": 3702986,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3702987,
+      "start_ticks": 46292496,
+      "group": 3702986,
+      "parent": 3702986,
+      "state": "S"
+    },
+    {
+      "pid": 3703016,
+      "start_ticks": 46292554,
+      "group": 3702981,
+      "parent": 3702982,
+      "state": "S"
+    },
+    {
+      "pid": 3703017,
+      "start_ticks": 46292554,
+      "group": 3702981,
+      "parent": 3703016,
+      "state": "S"
+    },
+    {
+      "pid": 3703018,
+      "start_ticks": 46292554,
+      "group": 3702981,
+      "parent": 3703017,
+      "state": "R"
+    },
+    {
+      "pid": 3703021,
+      "start_ticks": 46292556,
+      "group": 3702986,
+      "parent": 3702987,
+      "state": "S"
+    },
+    {
+      "pid": 3703022,
+      "start_ticks": 46292556,
+      "group": 3702986,
+      "parent": 3703021,
+      "state": "S"
+    },
+    {
+      "pid": 3703023,
+      "start_ticks": 46292556,
+      "group": 3702986,
+      "parent": 3703022,
+      "state": "R"
+    },
+    {
+      "pid": 3703045,
+      "start_ticks": 46292572,
+      "group": 3703045,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3703046,
+      "start_ticks": 46292572,
+      "group": 3703045,
+      "parent": 3703045,
+      "state": "S"
+    },
+    {
+      "pid": 3703089,
+      "start_ticks": 46292652,
+      "group": 3703045,
+      "parent": 3703046,
+      "state": "S"
+    },
+    {
+      "pid": 3703090,
+      "start_ticks": 46292652,
+      "group": 3703045,
+      "parent": 3703089,
+      "state": "R"
+    },
+    {
+      "pid": 3703092,
+      "start_ticks": 46292662,
+      "group": 3703092,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3703093,
+      "start_ticks": 46292662,
+      "group": 3703092,
+      "parent": 3703092,
+      "state": "S"
+    },
+    {
+      "pid": 3703100,
+      "start_ticks": 46292673,
+      "group": 3703092,
+      "parent": 3703093,
+      "state": "S"
+    },
+    {
+      "pid": 3703101,
+      "start_ticks": 46292673,
+      "group": 3703092,
+      "parent": 3703100,
+      "state": "S"
+    },
+    {
+      "pid": 3703105,
+      "start_ticks": 46292673,
+      "group": 3703092,
+      "parent": 3703101,
+      "state": "R"
+    },
+    {
+      "pid": 3703179,
+      "start_ticks": 46292762,
+      "group": 3703179,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3703181,
+      "start_ticks": 46292762,
+      "group": 3703179,
+      "parent": 3703179,
+      "state": "S"
+    },
+    {
+      "pid": 3703196,
+      "start_ticks": 46292780,
+      "group": 3703179,
+      "parent": 3703181,
+      "state": "S"
+    },
+    {
+      "pid": 3703197,
+      "start_ticks": 46292781,
+      "group": 3703179,
+      "parent": 3703196,
+      "state": "R"
+    },
+    {
+      "pid": 3703199,
+      "start_ticks": 46292782,
+      "group": 3703199,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3703200,
+      "start_ticks": 46292782,
+      "group": 3703199,
+      "parent": 3703199,
+      "state": "S"
+    },
+    {
+      "pid": 3703203,
+      "start_ticks": 46292783,
+      "group": 3703199,
+      "parent": 3703200,
+      "state": "S"
+    },
+    {
+      "pid": 3703204,
+      "start_ticks": 46292783,
+      "group": 3703199,
+      "parent": 3703203,
+      "state": "S"
+    },
+    {
+      "pid": 3703205,
+      "start_ticks": 46292783,
+      "group": 3703199,
+      "parent": 3703204,
+      "state": "R"
+    },
+    {
+      "pid": 3703310,
+      "start_ticks": 46292894,
+      "group": 3703310,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3703311,
+      "start_ticks": 46292894,
+      "group": 3703310,
+      "parent": 3703310,
+      "state": "S"
+    },
+    {
+      "pid": 3703318,
+      "start_ticks": 46292897,
+      "group": 3703318,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3703319,
+      "start_ticks": 46292897,
+      "group": 3703318,
+      "parent": 3703318,
+      "state": "S"
+    },
+    {
+      "pid": 3703320,
+      "start_ticks": 46292897,
+      "group": 3703318,
+      "parent": 3703319,
+      "state": "R"
+    },
+    {
+      "pid": 3703348,
+      "start_ticks": 46292911,
+      "group": 3703348,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3703349,
+      "start_ticks": 46292911,
+      "group": 3703348,
+      "parent": 3703348,
+      "state": "S"
+    },
+    {
+      "pid": 3703361,
+      "start_ticks": 46292918,
+      "group": 3703361,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3703362,
+      "start_ticks": 46292918,
+      "group": 3703361,
+      "parent": 3703361,
+      "state": "S"
+    },
+    {
+      "pid": 3703368,
+      "start_ticks": 46292975,
+      "group": 3703348,
+      "parent": 3703349,
+      "state": "S"
+    },
+    {
+      "pid": 3703369,
+      "start_ticks": 46292976,
+      "group": 3703348,
+      "parent": 3703368,
+      "state": "S"
+    },
+    {
+      "pid": 3703370,
+      "start_ticks": 46292976,
+      "group": 3703348,
+      "parent": 3703369,
+      "state": "R"
+    },
+    {
+      "pid": 3703371,
+      "start_ticks": 46292985,
+      "group": 3703361,
+      "parent": 3703362,
+      "state": "S"
+    },
+    {
+      "pid": 3703372,
+      "start_ticks": 46292985,
+      "group": 3703361,
+      "parent": 3703371,
+      "state": "S"
+    },
+    {
+      "pid": 3703373,
+      "start_ticks": 46292985,
+      "group": 3703361,
+      "parent": 3703372,
+      "state": "R"
+    },
+    {
+      "pid": 3703393,
+      "start_ticks": 46293041,
+      "group": 3703348,
+      "parent": 3703349,
+      "state": "S"
+    },
+    {
+      "pid": 3703394,
+      "start_ticks": 46293042,
+      "group": 3703348,
+      "parent": 3703393,
+      "state": "R"
+    },
+    {
+      "pid": 3703395,
+      "start_ticks": 46293055,
+      "group": 3703361,
+      "parent": 3703362,
+      "state": "S"
+    },
+    {
+      "pid": 3703396,
+      "start_ticks": 46293055,
+      "group": 3703361,
+      "parent": 3703395,
+      "state": "R"
+    },
+    {
+      "pid": 3703417,
+      "start_ticks": 46293185,
+      "group": 3703348,
+      "parent": 3703349,
+      "state": "S"
+    },
+    {
+      "pid": 3703418,
+      "start_ticks": 46293186,
+      "group": 3703348,
+      "parent": 3703417,
+      "state": "R"
+    },
+    {
+      "pid": 3703419,
+      "start_ticks": 46293205,
+      "group": 3703361,
+      "parent": 3703362,
+      "state": "S"
+    },
+    {
+      "pid": 3703420,
+      "start_ticks": 46293205,
+      "group": 3703361,
+      "parent": 3703419,
+      "state": "R"
+    },
+    {
+      "pid": 3703499,
+      "start_ticks": 46293685,
+      "group": 3703348,
+      "parent": 3703349,
+      "state": "S"
+    },
+    {
+      "pid": 3703500,
+      "start_ticks": 46293685,
+      "group": 3703348,
+      "parent": 3703499,
+      "state": "R"
+    },
+    {
+      "pid": 3703543,
+      "start_ticks": 46293912,
+      "group": 3703348,
+      "parent": 3703349,
+      "state": "S"
+    },
+    {
+      "pid": 3703544,
+      "start_ticks": 46293912,
+      "group": 3703348,
+      "parent": 3703543,
+      "state": "S"
+    },
+    {
+      "pid": 3703545,
+      "start_ticks": 46293912,
+      "group": 3703348,
+      "parent": 3703544,
+      "state": "R"
+    },
+    {
+      "pid": 3703593,
+      "start_ticks": 46294110,
+      "group": 3703593,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3703594,
+      "start_ticks": 46294110,
+      "group": 3703593,
+      "parent": 3703593,
+      "state": "S"
+    },
+    {
+      "pid": 3703605,
+      "start_ticks": 46294144,
+      "group": 3703593,
+      "parent": 3703594,
+      "state": "S"
+    },
+    {
+      "pid": 3703606,
+      "start_ticks": 46294144,
+      "group": 3703593,
+      "parent": 3703605,
+      "state": "R"
+    },
+    {
+      "pid": 3703627,
+      "start_ticks": 46294176,
+      "group": 3703361,
+      "parent": 3703362,
+      "state": "S"
+    },
+    {
+      "pid": 3703628,
+      "start_ticks": 46294176,
+      "group": 3703361,
+      "parent": 3703627,
+      "state": "R"
+    },
+    {
+      "pid": 3703641,
+      "start_ticks": 46294257,
+      "group": 3703641,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3703642,
+      "start_ticks": 46294257,
+      "group": 3703641,
+      "parent": 3703641,
+      "state": "S"
+    },
+    {
+      "pid": 3703643,
+      "start_ticks": 46294257,
+      "group": 3703641,
+      "parent": 3703642,
+      "state": "R"
+    },
+    {
+      "pid": 3703681,
+      "start_ticks": 46294275,
+      "group": 3703681,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3703682,
+      "start_ticks": 46294275,
+      "group": 3703681,
+      "parent": 3703681,
+      "state": "S"
+    },
+    {
+      "pid": 3703694,
+      "start_ticks": 46294309,
+      "group": 3703681,
+      "parent": 3703682,
+      "state": "S"
+    },
+    {
+      "pid": 3703695,
+      "start_ticks": 46294309,
+      "group": 3703681,
+      "parent": 3703694,
+      "state": "R"
+    },
+    {
+      "pid": 3703719,
+      "start_ticks": 46294472,
+      "group": 3703681,
+      "parent": 3703682,
+      "state": "S"
+    },
+    {
+      "pid": 3703720,
+      "start_ticks": 46294472,
+      "group": 3703681,
+      "parent": 3703719,
+      "state": "S"
+    },
+    {
+      "pid": 3703721,
+      "start_ticks": 46294472,
+      "group": 3703681,
+      "parent": 3703720,
+      "state": "R"
+    },
+    {
+      "pid": 3703743,
+      "start_ticks": 46294530,
+      "group": 3703743,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3703744,
+      "start_ticks": 46294530,
+      "group": 3703743,
+      "parent": 3703743,
+      "state": "S"
+    },
+    {
+      "pid": 3703755,
+      "start_ticks": 46294566,
+      "group": 3703743,
+      "parent": 3703744,
+      "state": "S"
+    },
+    {
+      "pid": 3703756,
+      "start_ticks": 46294567,
+      "group": 3703743,
+      "parent": 3703755,
+      "state": "R"
+    },
+    {
+      "pid": 3703776,
+      "start_ticks": 46294608,
+      "group": 3703361,
+      "parent": 3703362,
+      "state": "S"
+    },
+    {
+      "pid": 3703777,
+      "start_ticks": 46294608,
+      "group": 3703361,
+      "parent": 3703776,
+      "state": "S"
+    },
+    {
+      "pid": 3703778,
+      "start_ticks": 46294608,
+      "group": 3703361,
+      "parent": 3703777,
+      "state": "R"
+    },
+    {
+      "pid": 3703781,
+      "start_ticks": 46294679,
+      "group": 3703743,
+      "parent": 3703744,
+      "state": "S"
+    },
+    {
+      "pid": 3703782,
+      "start_ticks": 46294679,
+      "group": 3703743,
+      "parent": 3703781,
+      "state": "R"
+    },
+    {
+      "pid": 3703850,
+      "start_ticks": 46294828,
+      "group": 3703850,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3703851,
+      "start_ticks": 46294828,
+      "group": 3703850,
+      "parent": 3703850,
+      "state": "S"
+    },
+    {
+      "pid": 3703857,
+      "start_ticks": 46294828,
+      "group": 3703850,
+      "parent": 3703851,
+      "state": "R"
+    },
+    {
+      "pid": 3703902,
+      "start_ticks": 46294933,
+      "group": 3703902,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3703903,
+      "start_ticks": 46294933,
+      "group": 3703902,
+      "parent": 3703902,
+      "state": "S"
+    },
+    {
+      "pid": 3703904,
+      "start_ticks": 46294933,
+      "group": 3703902,
+      "parent": 3703903,
+      "state": "R"
+    },
+    {
+      "pid": 3703993,
+      "start_ticks": 46295049,
+      "group": 3703993,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3703994,
+      "start_ticks": 46295049,
+      "group": 3703993,
+      "parent": 3703993,
+      "state": "S"
+    },
+    {
+      "pid": 3703995,
+      "start_ticks": 46295049,
+      "group": 3703993,
+      "parent": 3703994,
+      "state": "R"
+    },
+    {
+      "pid": 3703997,
+      "start_ticks": 46295051,
+      "group": 3703997,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3703998,
+      "start_ticks": 46295051,
+      "group": 3703997,
+      "parent": 3703997,
+      "state": "S"
+    },
+    {
+      "pid": 3703999,
+      "start_ticks": 46295051,
+      "group": 3703997,
+      "parent": 3703998,
+      "state": "R"
+    },
+    {
+      "pid": 3704052,
+      "start_ticks": 46295109,
+      "group": 3704052,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3704053,
+      "start_ticks": 46295109,
+      "group": 3704052,
+      "parent": 3704052,
+      "state": "S"
+    },
+    {
+      "pid": 3704054,
+      "start_ticks": 46295109,
+      "group": 3704052,
+      "parent": 3704053,
+      "state": "R"
+    },
+    {
+      "pid": 3704083,
+      "start_ticks": 46295167,
+      "group": 3704083,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3704089,
+      "start_ticks": 46295168,
+      "group": 3704083,
+      "parent": 3704083,
+      "state": "R"
+    },
+    {
+      "pid": 3704119,
+      "start_ticks": 46295188,
+      "group": 3704119,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3704120,
+      "start_ticks": 46295188,
+      "group": 3704119,
+      "parent": 3704119,
+      "state": "S"
+    },
+    {
+      "pid": 3704146,
+      "start_ticks": 46295214,
+      "group": 3704146,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3704147,
+      "start_ticks": 46295214,
+      "group": 3704146,
+      "parent": 3704146,
+      "state": "S"
+    },
+    {
+      "pid": 3704164,
+      "start_ticks": 46295271,
+      "group": 3704119,
+      "parent": 3704120,
+      "state": "S"
+    },
+    {
+      "pid": 3704165,
+      "start_ticks": 46295271,
+      "group": 3704119,
+      "parent": 3704164,
+      "state": "R"
+    },
+    {
+      "pid": 3704168,
+      "start_ticks": 46295272,
+      "group": 3704146,
+      "parent": 3704147,
+      "state": "S"
+    },
+    {
+      "pid": 3704169,
+      "start_ticks": 46295272,
+      "group": 3704146,
+      "parent": 3704168,
+      "state": "S"
+    },
+    {
+      "pid": 3704170,
+      "start_ticks": 46295272,
+      "group": 3704146,
+      "parent": 3704169,
+      "state": "R"
+    },
+    {
+      "pid": 3704195,
+      "start_ticks": 46295322,
+      "group": 3704195,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3704196,
+      "start_ticks": 46295322,
+      "group": 3704195,
+      "parent": 3704195,
+      "state": "S"
+    },
+    {
+      "pid": 3704207,
+      "start_ticks": 46295371,
+      "group": 3704195,
+      "parent": 3704196,
+      "state": "S"
+    },
+    {
+      "pid": 3704208,
+      "start_ticks": 46295371,
+      "group": 3704195,
+      "parent": 3704207,
+      "state": "R"
+    },
+    {
+      "pid": 3704233,
+      "start_ticks": 46295465,
+      "group": 3704195,
+      "parent": 3704196,
+      "state": "S"
+    },
+    {
+      "pid": 3704234,
+      "start_ticks": 46295465,
+      "group": 3704195,
+      "parent": 3704233,
+      "state": "S"
+    },
+    {
+      "pid": 3704235,
+      "start_ticks": 46295465,
+      "group": 3704195,
+      "parent": 3704234,
+      "state": "R"
+    },
+    {
+      "pid": 3704344,
+      "start_ticks": 46295614,
+      "group": 3704344,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3704345,
+      "start_ticks": 46295614,
+      "group": 3704344,
+      "parent": 3704344,
+      "state": "S"
+    },
+    {
+      "pid": 3704416,
+      "start_ticks": 46295737,
+      "group": 3704416,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3704417,
+      "start_ticks": 46295737,
+      "group": 3704416,
+      "parent": 3704416,
+      "state": "S"
+    },
+    {
+      "pid": 3704418,
+      "start_ticks": 46295737,
+      "group": 3704416,
+      "parent": 3704417,
+      "state": "R"
+    },
+    {
+      "pid": 3704515,
+      "start_ticks": 46295852,
+      "group": 3704515,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3704542,
+      "start_ticks": 46295885,
+      "group": 3704119,
+      "parent": 3704120,
+      "state": "S"
+    },
+    {
+      "pid": 3704543,
+      "start_ticks": 46295885,
+      "group": 3704119,
+      "parent": 3704542,
+      "state": "R"
+    },
+    {
+      "pid": 3704585,
+      "start_ticks": 46295959,
+      "group": 3704585,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3704586,
+      "start_ticks": 46295959,
+      "group": 3704585,
+      "parent": 3704585,
+      "state": "S"
+    },
+    {
+      "pid": 3704587,
+      "start_ticks": 46295959,
+      "group": 3704585,
+      "parent": 3704586,
+      "state": "R"
+    },
+    {
+      "pid": 3704657,
+      "start_ticks": 46296064,
+      "group": 3704119,
+      "parent": 3704120,
+      "state": "S"
+    },
+    {
+      "pid": 3704658,
+      "start_ticks": 46296064,
+      "group": 3704119,
+      "parent": 3704657,
+      "state": "S"
+    },
+    {
+      "pid": 3704659,
+      "start_ticks": 46296064,
+      "group": 3704119,
+      "parent": 3704658,
+      "state": "R"
+    },
+    {
+      "pid": 3704669,
+      "start_ticks": 46296076,
+      "group": 3704669,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3704761,
+      "start_ticks": 46296176,
+      "group": 3704761,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3704762,
+      "start_ticks": 46296177,
+      "group": 3704761,
+      "parent": 3704761,
+      "state": "S"
+    },
+    {
+      "pid": 3704763,
+      "start_ticks": 46296177,
+      "group": 3704761,
+      "parent": 3704762,
+      "state": "R"
+    },
+    {
+      "pid": 3704764,
+      "start_ticks": 46296177,
+      "group": 3704764,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3704765,
+      "start_ticks": 46296177,
+      "group": 3704764,
+      "parent": 3704764,
+      "state": "S"
+    },
+    {
+      "pid": 3704766,
+      "start_ticks": 46296178,
+      "group": 3704764,
+      "parent": 3704765,
+      "state": "R"
+    },
+    {
+      "pid": 3705077,
+      "start_ticks": 46296288,
+      "group": 3705077,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3705078,
+      "start_ticks": 46296288,
+      "group": 3705077,
+      "parent": 3705077,
+      "state": "S"
+    },
+    {
+      "pid": 3705079,
+      "start_ticks": 46296288,
+      "group": 3705077,
+      "parent": 3705078,
+      "state": "R"
+    },
+    {
+      "pid": 3705085,
+      "start_ticks": 46296292,
+      "group": 3705085,
+      "parent": 3700366,
+      "state": "S"
+    },
+    {
+      "pid": 3705086,
+      "start_ticks": 46296293,
+      "group": 3705085,
+      "parent": 3705085,
+      "state": "S"
+    },
+    {
+      "pid": 3705087,
+      "start_ticks": 46296293,
+      "group": 3705085,
+      "parent": 3705086,
+      "state": "S"
+    },
+    {
+      "pid": 3705088,
+      "start_ticks": 46296293,
+      "group": 3705085,
+      "parent": 3705087,
+      "state": "R"
+    }
+  ],
+  "container_removed": true,
+  "ended_ns": 1791845778430910064,
+  "signals": []
+}

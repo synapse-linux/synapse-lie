@@ -250,6 +250,31 @@ int main(void) {
     assert(w->packed_experts[0].allocation.data&&w->packed_expert_bytes==packed_allocation_bytes);
     assert(lie_cuda_qwen4exp_weights_packed_experts_release(w,0u,NULL)==LIE_OK);
     assert(!w->packed_expert_bytes&&!live);
+    /* SP03 may retain only the IQ2 pair; source tensors and Q2 down stay raw. */
+    packed_allocation_bytes=iq.packed_bytes;
+    lie_cuda_span pair={0},again={0};
+    const unsigned reads_before=packed_reads;
+    assert(lie_cuda_qwen4exp_weights_packed_gate_up_view(w,0u,&pair,NULL)==LIE_OK);
+    assert(pair.bytes==iq.packed_bytes&&packed_reads==reads_before+2u&&live==1u);
+    assert(w->packed_gate_up[0].ready);
+    assert(lie_cuda_qwen4exp_weights_packed_gate_up_view(w,0u,&again,NULL)==LIE_OK);
+    assert(again.data==pair.data&&packed_reads==reads_before+2u);
+    raw0=malloc((size_t)iq.source_bytes);raw1=malloc((size_t)iq.source_bytes);
+    assert(raw0&&raw1);
+    assert(lie_expert_unpack(&iq,pair.data,(size_t)pair.bytes,
+        raw0,raw1,NULL)==LIE_OK);
+    for(size_t i=0;i<(size_t)iq.source_bytes;++i) {
+        assert(raw0[i]==(unsigned char)(i*37u));
+        assert(raw1[i]==(unsigned char)(i*37u+19u));
+    }
+    free(raw0);free(raw1);
+    assert(lie_cuda_qwen4exp_weights_snapshot(w,&state,NULL)==LIE_OK);
+    assert(state.packed_expert_bytes==iq.packed_bytes);
+    fail_retire=1u;
+    assert(lie_cuda_qwen4exp_weights_packed_gate_up_release(w,0u,NULL)==LIE_BACKEND_FAILED);
+    assert(w->packed_gate_up[0].allocation.data==pair.data);
+    assert(lie_cuda_qwen4exp_weights_packed_gate_up_release(w,0u,NULL)==LIE_OK);
+    assert(!w->packed_expert_bytes&&!live);
     assert(lie_cuda_qwen4exp_weights_close(&w,NULL)==LIE_OK&&!w);
     puts("Qwen4Exp Q8_0 W8 sidecar: one-time staging, stream identity, budget accounting and retryable owner retirement PASS (HOST ONLY)");
     return 0;

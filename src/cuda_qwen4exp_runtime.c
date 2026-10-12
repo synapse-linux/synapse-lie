@@ -29,6 +29,7 @@ struct lie_cuda_qwen4exp_runtime {
     lie_io *io;
     lie_cuda_memory *memory;
     lie_cuda_qwen4exp_runtime_options options;
+    lie_cuda_span packed_gate_up[LIE_QWEN4EXP_Q2_LAYERS];
     lie_cuda_qwen_state *state;
     lie_cuda_qwen_state **states;
     uint32_t state_count,state_slots,active_slot;
@@ -418,7 +419,7 @@ static lie_status storage_sizes(const lie_qwen4exp_config *c,
        (o->qsa_tile_rows&& (o->qsa_tile_rows>256u||o->qsa_tile_rows>o->max_rows))||
        o->output_f32>1u||o->reserve_positions>16u||o->expert_decode_grouped>1u||o->shared_expert_fusion>3u||
        o->gdn_projection_fusion>3u||o->qsa_projection_fusion>3u||o->reserved||
-       o->state_slots>16u||
+       o->state_slots>16u||o->packed_gate_up_prefill>1u||
        o->ple_read_ahead>1u||o->ple_workers>64u||(o->ple_read_ahead&&!o->ple_workers)||
        !o->state_device_budget_bytes||!o->state_pinned_budget_bytes||
        !o->graph_device_budget_bytes||!o->graph_pinned_budget_bytes||
@@ -565,6 +566,8 @@ static void bind_phase_policy(lie_cuda_qwen4exp_runtime *r,uint32_t mode) {
         if(r->options.expert_decode_grouped)ffn->moe.decode_launch=r->expert_decode_launch;
         ffn->moe.shared_expert_fused=!!(r->options.shared_expert_fusion &
             (mode==LIE_CUDA_QMM_PREFILL?1u:2u));
+        ffn->moe.packed_gate_up=mode==LIE_CUDA_QMM_PREFILL?
+            r->packed_gate_up[i]:(lie_cuda_span){0};
         if(layer->kind==LIE_QWEN4EXP_RECURRENT)
             r->recurrent[i].recurrent.projection_fused=!!(r->options.gdn_projection_fusion &
                 (mode==LIE_CUDA_QMM_PREFILL?1u:2u));
@@ -765,6 +768,16 @@ lie_status lie_cuda_qwen4exp_runtime_create(
         return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate Qwen4Exp graph keys or request State table");
     }
     *out=r;
+
+    /* Build the pair before pinning the runtime queue. The weight owner
+     * retains it across trials and retires it after every runtime closes. */
+    if(o->packed_gate_up_prefill) {
+        for(uint32_t i=0;i<LIE_QWEN4EXP_Q2_LAYERS;++i) {
+            s=lie_cuda_qwen4exp_weights_packed_gate_up_view(weights,i,
+                &r->packed_gate_up[i],e);
+            if(s!=LIE_OK)return s;
+        }
+    }
 
     s=cuda_ok(cudaGetDevice(&r->device),e);if(s!=LIE_OK)return s;
     if(r->device!=o->gdn_launch.device)

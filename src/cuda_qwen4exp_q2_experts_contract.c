@@ -190,6 +190,8 @@ lie_status lie_cuda_qwen4exp_gate_up_plan(
         a->grouped_decode > 1u || (a->grouped_prefill && a->grouped_decode) ||
         !isfinite(a->swiglu_limit) ||
         a->swiglu_limit < 0.f ||
+        ((!a->packed_gate_up.data) != (!a->packed_gate_up.bytes)) ||
+        (a->packed_gate_up.data && !a->grouped_prefill) ||
         ((!a->shared_gate_weights.data) != (!a->shared_gate_weights.bytes)) ||
         ((!a->shared_up_weights.data) != (!a->shared_up_weights.bytes)) ||
         ((!a->shared_gate_weights.data) != (!a->shared_up_weights.data)))
@@ -242,6 +244,8 @@ lie_status lie_cuda_qwen4exp_gate_up_plan(
             (uint64_t)a->output_rows*(a->physical_k/32u)*34u : 0u,
         .shared_up_weight_bytes = a->shared_up_weights.data ?
             (uint64_t)a->output_rows*(a->physical_k/32u)*34u : 0u,
+        .packed_gate_up_bytes = a->packed_gate_up.data ?
+            2u*weight_rows*weight_blocks*66u : 0u,
         .grid_rows = (uint32_t)routed_rows,
         .grid_output = (a->output_rows + column_tile - 1u) / column_tile,
         .grid_groups = (uint32_t)grid_groups,
@@ -269,12 +273,16 @@ lie_status lie_cuda_qwen4exp_gate_up_validate(
         !span_valid(a->status, 4u, 4u) ||
         (s.shared_gate_weight_bytes &&
          (!span_valid(a->shared_gate_weights,s.shared_gate_weight_bytes,2u) ||
-          !span_valid(a->shared_up_weights,s.shared_up_weight_bytes,2u))))
+          !span_valid(a->shared_up_weights,s.shared_up_weight_bytes,2u))) ||
+        (s.packed_gate_up_bytes &&
+         !span_valid(a->packed_gate_up,s.packed_gate_up_bytes,16u)))
         return invalid(e, "Invalid Qwen4Exp IQ2_XXS gate/up loan span");
     const lie_cuda_span spans[] = {a->x, a->gate_weights, a->up_weights,
-        a->expert_ids, a->output, a->status,a->shared_gate_weights,a->shared_up_weights};
+        a->expert_ids, a->output, a->status,a->shared_gate_weights,a->shared_up_weights,
+        a->packed_gate_up};
     const uint64_t sizes[] = {s.input_bytes, s.gate_weight_bytes, s.up_weight_bytes,
-        s.expert_id_bytes, s.output_bytes, 4u,s.shared_gate_weight_bytes,s.shared_up_weight_bytes};
+        s.expert_id_bytes, s.output_bytes, 4u,s.shared_gate_weight_bytes,s.shared_up_weight_bytes,
+        s.packed_gate_up_bytes};
     for (size_t i = 0; i < sizeof(spans) / sizeof(spans[0]); ++i)
         for (size_t j = i + 1u; j < sizeof(spans) / sizeof(spans[0]); ++j)
             if (overlaps(spans[i], sizes[i], spans[j], sizes[j]))

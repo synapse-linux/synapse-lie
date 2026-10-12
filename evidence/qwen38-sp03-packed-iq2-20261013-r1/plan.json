@@ -1,0 +1,27 @@
+{
+  "schema": "synapse-lie.sp03-packed-iq2-plan.v1",
+  "run_id": "qwen38-sp03-packed-iq2-20261013-r1",
+  "authorization": "Owner request: procedi con SP03; .158 dedicated to this worktree",
+  "host": "192.168.5.158",
+  "boot_id": "e76bcfaa-1fb9-44df-8644-087a8a8ae5ff",
+  "source_archive_sha256": "80e201d11a5274ceb5bd3c083fa178829d8750dcf0e77338b7a25540ae2a06b7",
+  "source_manifest_sha256": "75fa0b439bd560310f18414fe60ae715e9d6515208207ee4435535e6ef198f76",
+  "runner_sha256": "44dc82d6014f78e2c0db3c933290383187996a0452e583c62b290fe44303dd46",
+  "benchmark_sha256": "fc26bef9ec316cade54c3139bf4fbfabbe80191e62f661ceebbbcfe590d062f7",
+  "input_sha256": "e41a833407759e0030bb6aba21fa7b1031dc37a0c0e5ab248356f403dae7f4d5",
+  "lease": "original 66306:35395086 EX|NB",
+  "model": "read-only 66306:34742053",
+  "commands": [
+    "bounded CUDA build",
+    "one synthetic original-IQ2 parity and fixed-route GPU timing",
+    "one 8K physical-ID original-model packed dispatch"
+  ],
+  "context_capacity": 262144,
+  "chunk": 2048,
+  "kv_bits": 0,
+  "model_output_tokens": 8,
+  "memory_budget_mib": 90000,
+  "host_budget_mib": 90000,
+  "thermal_profile": "fan-controller-firmware-margin-v1",
+  "closure": "owned process/container retirement, two postflight scans, unchanged model stat, release original lease; no future grant"
+}

@@ -41,6 +41,7 @@ typedef struct {
     uint64_t sampler_device_budget,sampler_pinned_budget,sampler_metadata_budget;
     uint64_t memory_budget,host_budget,workspace_budget,fp8_prefill_budget;
     uint32_t plan_only,expert_decode_grouped,shared_expert_fusion,gdn_projection_fusion,qsa_projection_fusion,ple_read_ahead;
+    uint32_t packed_gate_up_prefill;
 } options;
 
 int lie_antirez_q2_bench_main(int argc,char **argv);
@@ -59,6 +60,7 @@ static void usage(FILE *out) {
           "  --kv-bits 0|4|8         BF16, packed U4 or I8 KV (default 0/BF16)\n"
           "  --expert-decode direct|grouped  Expert decode path (default direct)\n"
           "  --shared-experts separate|prefill|decode|both  Q8 fusion (default separate)\n"
+          "  --packed-gate-up-prefill on|off  SP03 IQ2 tile candidate (default off)\n"
           "  --gdn-projection separate|prefill|decode|both  Typed Q8/F32 input projection (default separate)\n"
           "  --qsa-projection separate|prefill|decode|both  Joint Q8 input projection (default separate)\n"
           "  --io-workers N          Fixed SSD PLE read participants, 1..64 (default 4; native 64)\n"
@@ -125,6 +127,11 @@ static int options_parse(int argc,char **argv,options *out) {
             else if(!strcmp(v,"prefill"))o.shared_expert_fusion=1u;
             else if(!strcmp(v,"decode"))o.shared_expert_fusion=2u;
             else if(!strcmp(v,"both"))o.shared_expert_fusion=3u;
+            else return 0;
+        }
+        else if(!strcmp(key,"--packed-gate-up-prefill")) {
+            if(!strcmp(v,"on"))o.packed_gate_up_prefill=1u;
+            else if(!strcmp(v,"off"))o.packed_gate_up_prefill=0u;
             else return 0;
         }
         else if(!strcmp(key,"--gdn-projection")) {
@@ -251,7 +258,8 @@ static int runtime_create(const lie_qwen4exp_gguf *model,
         .expert_decode_grouped=o->expert_decode_grouped,.shared_expert_fusion=o->shared_expert_fusion,
         .gdn_projection_fusion=o->gdn_projection_fusion,
         .qsa_projection_fusion=o->qsa_projection_fusion,
-        .ple_read_ahead=o->ple_read_ahead,.ple_workers=o->io_workers};
+        .ple_read_ahead=o->ple_read_ahead,.ple_workers=o->io_workers,
+        .packed_gate_up_prefill=o->packed_gate_up_prefill};
     if(ro.gdn_launch.device!=device||ro.gdn_launch.sms!=(uint32_t)sms) {
         snprintf(e->message,sizeof(e->message),"GDN launch does not match the selected CUDA device");
         return (int)LIE_INVALID;
@@ -396,7 +404,9 @@ static lie_status execution_profile(FILE *out,lie_cuda_qwen4exp_weights *weights
         "\"compiled_q8_decode_k\":%u,\"overflow_calls\":%"PRIu64","
         "\"fp8\":{\"budget_bytes\":%"PRIu64",\"resident_bytes\":%"PRIu64","
         "\"stages\":%"PRIu64",\"cache_hits\":%"PRIu64",\"budget_denials\":%"PRIu64","
-        "\"stage_failures\":%"PRIu64"},\"packed_expert_bytes\":%"PRIu64",\"graphs\":{"
+        "\"stage_failures\":%"PRIu64"},\"packed_expert_bytes\":%"PRIu64","
+        "\"packed_gate_up_prefill\":{\"direct_enqueues\":%"PRIu64","
+        "\"capture_enqueues\":%"PRIu64"},\"graphs\":{"
         "\"prefix\":{\"attempts\":%"PRIu64",\"captures\":%"PRIu64",\"replays\":%"PRIu64"},"
         "\"suffix\":{\"attempts\":%"PRIu64",\"captures\":%"PRIu64",\"replays\":%"PRIu64"},"
         "\"disabled\":%"PRIu64",\"ple_pointer_invalidations\":%"PRIu64","
@@ -404,6 +414,7 @@ static lie_status execution_profile(FILE *out,lie_cuda_qwen4exp_weights *weights
         lie_cuda_qwen4exp_dense_q8_decode_profile(),p.overflow_calls,
         ws.fp8_prefill_budget_bytes,ws.fp8_prefill_bytes,p.fp8_stages,p.fp8_hits,
         p.fp8_budget_denials,p.fp8_stage_failures,ws.packed_expert_bytes,
+        p.packed_gate_up_prefill.direct,p.packed_gate_up_prefill.captured,
         rs.graphs.capture_attempts[0],rs.graphs.captures[0],rs.graphs.replays[0],
         rs.graphs.capture_attempts[1],rs.graphs.captures[1],rs.graphs.replays[1],
         rs.graphs.disabled,rs.graphs.ple_pointer_invalidations,rs.graphs.window_invalidations);
@@ -670,9 +681,25 @@ int lie_antirez_q2_bench_main(int argc,char **argv) {
     lie_cuda_qwen4exp_graph_storage_sizes gz;
     s=lie_cuda_qwen4exp_graph_storage_plan(model,&go,&gz,&e);
     if(s!=LIE_OK){diagnostic("graph storage plan",s,&e);result=2;goto done;}
+    lie_expert_pack_layout gate_up_layout={0};
+    uint64_t packed_gate_up_bytes=0;
+    if(o.packed_gate_up_prefill) {
+        s=lie_expert_pack_plan(LIE_EXPERT_PACK_IQ2_PAIR,cfg->expert_width,
+            cfg->hidden,cfg->hidden,&gate_up_layout,&e);
+        if(s!=LIE_OK || !cfg->experts ||
+           gate_up_layout.packed_bytes>UINT64_MAX/cfg->experts/cfg->trunk_layers) {
+            diagnostic("packed gate/up plan",s==LIE_OK?LIE_RESOURCE_LIMIT:s,&e);
+            result=2;goto done;
+        }
+        packed_gate_up_bytes=gate_up_layout.packed_bytes*cfg->experts*cfg->trunk_layers;
+    }
     uint64_t device_accounted=wz.resident_bytes,host_accounted=gguf_stats.header_bytes;
     if(!account_bytes(&device_accounted,wz.fp8_prefill_budget_bytes)) {
         fputs("FP8 prefill sidecar admission overflows the device memory estimate\n",stderr);
+        result=2;goto done;
+    }
+    if(!account_bytes(&device_accounted,packed_gate_up_bytes)) {
+        fputs("Packed gate/up sidecars overflow the device memory estimate\n",stderr);
         result=2;goto done;
     }
     uint64_t runtime_rows=(uint64_t)graph_rows*cfg->ple_heads;
@@ -732,6 +759,7 @@ int lie_antirez_q2_bench_main(int argc,char **argv) {
         "\"sessions\":%u,\"context\":%u,\"prompt_tokens\":%u,"
         "\"output_limit\":%u,\"chunk\":%u,\"kv_bits\":%u,"
         "\"weight_bytes\":%"PRIu64",\"fp8_prefill_budget_bytes\":%"PRIu64","
+        "\"packed_gate_up_prefill\":%s,\"packed_gate_up_bytes\":%"PRIu64","
         "\"state_device_bytes_per_session\":%"PRIu64","
         "\"state_device_bytes\":%"PRIu64",\"graph_device_bytes\":%"PRIu64","
         "\"known_device_bytes\":%"PRIu64",\"workspace_headroom_bytes\":%"PRIu64","
@@ -746,7 +774,8 @@ int lie_antirez_q2_bench_main(int argc,char **argv) {
         o.temperature,o.top_k,o.top_p,o.min_p,o.seed,o.sampler_device_budget,
         o.sampler_pinned_budget,o.sampler_metadata_budget,o.sessions,o.context,
         prompt_count,o.outputs,o.chunk,o.kv_bits,wz.resident_bytes,
-        wz.fp8_prefill_budget_bytes,sz.device_bytes,
+        wz.fp8_prefill_budget_bytes,o.packed_gate_up_prefill?"true":"false",
+        packed_gate_up_bytes,sz.device_bytes,
         sz.device_bytes*o.sessions,gz.storage.device_bytes,device_accounted,
         workspace_headroom,host_accounted,
         observation.integrated?combined_accounted:UINT64_C(0),

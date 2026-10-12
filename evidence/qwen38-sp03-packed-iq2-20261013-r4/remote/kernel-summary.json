@@ -1,0 +1,630 @@
+{
+  "raw": [
+    {
+      "kernel": "void <unnamed>::qwen4exp_iq2_gate_up_grouped_register_prefill<(bool)1, (int)64, (int)128, (bool)0, (bool)0>(const __nv_bfloat16 *, const unsigned char *, const unsigned char *, const unsigned char *, const int *, const int *, const int *, __nv_bfloat16 *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int, unsigned int, unsigned int *, const unsigned char *, const unsigned char *)",
+      "calls": 192,
+      "gpu_ms": 6375.815818,
+      "max_registers": 127
+    },
+    {
+      "kernel": "void <unnamed>::qwen4exp_q2_expert_mm_grouped_register_prefill<(bool)1, (int)64, (int)128, (bool)0>(const __nv_bfloat16 *, const unsigned char *, const int *, const int *, const int *, void *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int *, const unsigned char *, const unsigned char *)",
+      "calls": 192,
+      "gpu_ms": 1790.124794,
+      "max_registers": 64
+    },
+    {
+      "kernel": "void <unnamed>::upmix<(bool)0, (int)32, (int)128, (int)8, (bool)1>(lie_cuda_qwen4exp_hc_readout_args)",
+      "calls": 384,
+      "gpu_ms": 1161.542319,
+      "max_registers": 82
+    },
+    {
+      "kernel": "void lie_spark_prefill::dense_register_prefill<lie_spark_prefill::q8_source, (int)128, (int)128, (int)2, (int)4, (int)3, (bool)0, (bool)0>(const __nv_bfloat16 *, const T1::element *, void *, float *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, const unsigned int *, bool)",
+      "calls": 865,
+      "gpu_ms": 980.274137,
+      "max_registers": 126
+    },
+    {
+      "kernel": "void <unnamed>::chunks_storage<(bool)0, (unsigned int)5, (bool)1, (bool)0>(lie_cuda_attention_args)",
+      "calls": 384,
+      "gpu_ms": 629.574209,
+      "max_registers": 226
+    },
+    {
+      "kernel": "void <unnamed>::grouped_writeback<(bool)1, (bool)0>(lie_cuda_qwen4exp_hc_grouped_args, lie_cuda_qwen4exp_hc_readout_args)",
+      "calls": 184,
+      "gpu_ms": 212.262633,
+      "max_registers": 56
+    },
+    {
+      "kernel": "void lie_spark_prefill::dense_register_prefill<lie_spark_prefill::native_source<__half>, (int)128, (int)128, (int)2, (int)4, (int)3, (bool)1, (bool)0>(const __nv_bfloat16 *, const T1::element *, void *, float *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, const unsigned int *, bool)",
+      "calls": 384,
+      "gpu_ms": 194.341749,
+      "max_registers": 127
+    },
+    {
+      "kernel": "void <unnamed>::chain_kernel<float, (int)128, (int)32, (bool)1>(const T1 *, const T1 *, const __nv_bfloat16 *, const float *, const float *, const float *, float *, __nv_bfloat16 *, int, int, int, const unsigned int *)",
+      "calls": 144,
+      "gpu_ms": 138.128429,
+      "max_registers": 187
+    },
+    {
+      "kernel": "void <unnamed>::single_branch_writeback<(bool)1>(lie_cuda_qwen4exp_hc_branch_args, lie_cuda_qwen4exp_hc_readout_args)",
+      "calls": 192,
+      "gpu_ms": 120.729784,
+      "max_registers": 64
+    },
+    {
+      "kernel": "void <unnamed>::scalar_mm<__half, (bool)1>(const __nv_bfloat16 *, const T1 *, void *, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "calls": 384,
+      "gpu_ms": 108.306912,
+      "max_registers": 36
+    },
+    {
+      "kernel": "void lie_spark_prefill::dense_register_prefill<lie_spark_prefill::q8_source, (int)128, (int)128, (int)2, (int)4, (int)3, (bool)0, (bool)1>(const __nv_bfloat16 *, const T1::element *, void *, float *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, const unsigned int *, bool)",
+      "calls": 56,
+      "gpu_ms": 85.199159,
+      "max_registers": 126
+    },
+    {
+      "kernel": "void <unnamed>::pack_projection<(bool)0>(const __nv_bfloat16 *, __nv_bfloat16 *, unsigned int)",
+      "calls": 144,
+      "gpu_ms": 82.382616,
+      "max_registers": 16
+    },
+    {
+      "kernel": "void lie_spark_prefill::dense_register_prefill<lie_spark_prefill::native_source<float>, (int)128, (int)128, (int)2, (int)4, (int)3, (bool)1, (bool)0>(const __nv_bfloat16 *, const T1::element *, void *, float *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, const unsigned int *, bool)",
+      "calls": 192,
+      "gpu_ms": 74.848382,
+      "max_registers": 128
+    },
+    {
+      "kernel": "void <unnamed>::front_kernel<(int)16, (int)48, (bool)1>(const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, const float *, const float *, float *, float *, __nv_bfloat16 *, float *, float *, const unsigned int *)",
+      "calls": 144,
+      "gpu_ms": 72.574688,
+      "max_registers": 34
+    },
+    {
+      "kernel": "void lie_spark_prefill::dense_register_prefill<lie_spark_prefill::q8_source, (int)128, (int)128, (int)2, (int)4, (int)3, (bool)1, (bool)0>(const __nv_bfloat16 *, const T1::element *, void *, float *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, const unsigned int *, bool)",
+      "calls": 384,
+      "gpu_ms": 72.091815,
+      "max_registers": 126
+    },
+    {
+      "kernel": "void <unnamed>::scalar_mm<float, (bool)0>(const __nv_bfloat16 *, const T1 *, void *, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "calls": 288,
+      "gpu_ms": 58.920399,
+      "max_registers": 36
+    },
+    {
+      "kernel": "void <unnamed>::back_kernel<(int)16, (int)48, (bool)1>(const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, float, __nv_bfloat16 *, float *, const unsigned int *)",
+      "calls": 144,
+      "gpu_ms": 54.565263,
+      "max_registers": 24
+    },
+    {
+      "kernel": "void <unnamed>::merge_storage<(bool)0, (unsigned int)5, (bool)1>(lie_cuda_attention_args)",
+      "calls": 384,
+      "gpu_ms": 40.272349,
+      "max_registers": 91
+    },
+    {
+      "kernel": "<unnamed>::scores(lie_cuda_qsa_score_args, unsigned int, const unsigned int *)",
+      "calls": 384,
+      "gpu_ms": 32.144261,
+      "max_registers": 106
+    },
+    {
+      "kernel": "<unnamed>::pack_rows(const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, __nv_bfloat16 *, unsigned int, const unsigned int *, bool)",
+      "calls": 48,
+      "gpu_ms": 22.901875,
+      "max_registers": 16
+    },
+    {
+      "kernel": "void <unnamed>::gate<(bool)0>(lie_cuda_attn_gate_args, const unsigned int *)",
+      "calls": 48,
+      "gpu_ms": 15.820528,
+      "max_registers": 26
+    },
+    {
+      "kernel": "void <unnamed>::prep<(unsigned int)0, (unsigned int)0, (bool)0>(lie_cuda_attn_prep_args, const unsigned int *)",
+      "calls": 48,
+      "gpu_ms": 14.097108,
+      "max_registers": 42
+    },
+    {
+      "kernel": "void <unnamed>::small<(unsigned int)4, (unsigned int)4, (unsigned int)512>(lie_cuda_qsa_select_args, unsigned int, const unsigned int *, const unsigned int *)",
+      "calls": 192,
+      "gpu_ms": 10.928342,
+      "max_registers": 32
+    },
+    {
+      "kernel": "void <unnamed>::pack_shared_down<__nv_bfloat16>(const T1 *, T1 *, unsigned int)",
+      "calls": 192,
+      "gpu_ms": 10.510841,
+      "max_registers": 16
+    },
+    {
+      "kernel": "<unnamed>::tile_control(lie_cuda_attn_block_args, unsigned int, unsigned int, unsigned int)",
+      "calls": 432,
+      "gpu_ms": 10.417942,
+      "max_registers": 17
+    },
+    {
+      "kernel": "void <unnamed>::scalar_mm<float, (bool)1>(const __nv_bfloat16 *, const T1 *, void *, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "calls": 192,
+      "gpu_ms": 7.392507,
+      "max_registers": 36
+    },
+    {
+      "kernel": "void <unnamed>::grouped_writeback<(bool)0, (bool)0>(lie_cuda_qwen4exp_hc_grouped_args, lie_cuda_qwen4exp_hc_readout_args)",
+      "calls": 8,
+      "gpu_ms": 7.138776,
+      "max_registers": 48
+    },
+    {
+      "kernel": "void <unnamed>::reduce_partials<(bool)1>(const float *, void *, unsigned long, unsigned int)",
+      "calls": 577,
+      "gpu_ms": 6.904574,
+      "max_registers": 40
+    },
+    {
+      "kernel": "void <unnamed>::select<(unsigned int)512, (unsigned int)10, (bool)0>(const float *, int *, float *, unsigned int, unsigned int, const unsigned int *)",
+      "calls": 192,
+      "gpu_ms": 6.269436,
+      "max_registers": 38
+    },
+    {
+      "kernel": "void <unnamed>::small<(unsigned int)2, (unsigned int)4, (unsigned int)512>(lie_cuda_qsa_select_args, unsigned int, const unsigned int *, const unsigned int *)",
+      "calls": 96,
+      "gpu_ms": 4.777625,
+      "max_registers": 31
+    },
+    {
+      "kernel": "<unnamed>::pack_router_logits(const float *, const float *, float *, unsigned int)",
+      "calls": 192,
+      "gpu_ms": 4.549055,
+      "max_registers": 16
+    },
+    {
+      "kernel": "<unnamed>::down_activation(lie_cuda_qwen4exp_hc_readout_args)",
+      "calls": 385,
+      "gpu_ms": 4.105146,
+      "max_registers": 27
+    },
+    {
+      "kernel": "<unnamed>::normed(lie_cuda_qwen4exp_hc_readout_args)",
+      "calls": 9,
+      "gpu_ms": 3.018013,
+      "max_registers": 30
+    },
+    {
+      "kernel": "void <unnamed>::conv<(unsigned int)2560, (unsigned int)4, (unsigned int)4, (unsigned int)3>(lie_cuda_ple_args)",
+      "calls": 4,
+      "gpu_ms": 2.970559,
+      "max_registers": 36
+    },
+    {
+      "kernel": "<unnamed>::qwen4exp_gdn_status_kernel(const float *, unsigned long, const __nv_bfloat16 *, unsigned long, const __nv_bfloat16 *, unsigned long, unsigned int *)",
+      "calls": 144,
+      "gpu_ms": 2.783066,
+      "max_registers": 16
+    },
+    {
+      "kernel": "<unnamed>::shared_swiglu(const float *, const float *, __nv_bfloat16 *, unsigned long, float)",
+      "calls": 192,
+      "gpu_ms": 2.675675,
+      "max_registers": 18
+    },
+    {
+      "kernel": "void <unnamed>::gate<(unsigned int)2560, (unsigned int)4>(lie_cuda_ple_args)",
+      "calls": 4,
+      "gpu_ms": 2.644061,
+      "max_registers": 48
+    },
+    {
+      "kernel": "<unnamed>::plan_storage(lie_cuda_attention_args)",
+      "calls": 384,
+      "gpu_ms": 2.091263,
+      "max_registers": 19
+    },
+    {
+      "kernel": "void <unnamed>::writeback<(unsigned int)0, (unsigned int)2560, (unsigned int)4, (unsigned int)0, (unsigned int)0, (bool)0>(lie_cuda_hc_writeback_args, const unsigned int *)",
+      "calls": 8,
+      "gpu_ms": 1.625823,
+      "max_registers": 20
+    },
+    {
+      "kernel": "<unnamed>::plan_offsets(int, int, int, int *, int *, int *)",
+      "calls": 192,
+      "gpu_ms": 1.505728,
+      "max_registers": 39
+    },
+    {
+      "kernel": "void <unnamed>::lookup<(bool)0>(lie_cuda_qwen4exp_embedding_args)",
+      "calls": 4,
+      "gpu_ms": 1.110432,
+      "max_registers": 16
+    },
+    {
+      "kernel": "<unnamed>::plan_rank(const int *, int, int, int *, int *, int *)",
+      "calls": 192,
+      "gpu_ms": 0.709599,
+      "max_registers": 42
+    },
+    {
+      "kernel": "<unnamed>::plan_scatter(const int *, int, int, const int *, const int *, int *)",
+      "calls": 192,
+      "gpu_ms": 0.467647,
+      "max_registers": 16
+    },
+    {
+      "kernel": "void <unnamed>::embed_bf16<(unsigned int)16, (unsigned int)160, (bool)0>(lie_cuda_ple_args)",
+      "calls": 4,
+      "gpu_ms": 0.375808,
+      "max_registers": 28
+    },
+    {
+      "kernel": "void conv_tail<(bool)1>(const __nv_bfloat16 *, const __nv_bfloat16 *, __nv_bfloat16 *, unsigned int, unsigned int, unsigned int, const unsigned int *)",
+      "calls": 144,
+      "gpu_ms": 0.320064,
+      "max_registers": 16
+    },
+    {
+      "kernel": "void <unnamed>::pool<(unsigned int)0>(lie_cuda_qsa_score_args, const unsigned int *)",
+      "calls": 48,
+      "gpu_ms": 0.281504,
+      "max_registers": 40
+    },
+    {
+      "kernel": "void <unnamed>::small<(unsigned int)1, (unsigned int)4, (unsigned int)512>(lie_cuda_qsa_select_args, unsigned int, const unsigned int *, const unsigned int *)",
+      "calls": 96,
+      "gpu_ms": 0.201344,
+      "max_registers": 26
+    },
+    {
+      "kernel": "void <unnamed>::upmix<(bool)0, (int)16, (int)64, (int)4, (bool)1>(lie_cuda_qwen4exp_hc_readout_args)",
+      "calls": 1,
+      "gpu_ms": 0.06224,
+      "max_registers": 56
+    },
+    {
+      "kernel": "void <unnamed>::native_tensorcore<__half, (int)16, (bool)1, (bool)1, (bool)1, (bool)1, (bool)0>(const __nv_bfloat16 *, const T1 *, void *, float *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "calls": 1,
+      "gpu_ms": 0.038048,
+      "max_registers": 40
+    },
+    {
+      "kernel": "<unnamed>::status_or_kernel(<unnamed>::status_sources, unsigned int *)",
+      "calls": 4,
+      "gpu_ms": 0.018272,
+      "max_registers": 38
+    },
+    {
+      "kernel": "<unnamed>::prefix(lie_cuda_ple_args, unsigned int, __nv_bfloat16 *)",
+      "calls": 4,
+      "gpu_ms": 0.01648,
+      "max_registers": 16
+    },
+    {
+      "kernel": "void lie_reduce_pinned::at::native::reduce_kernel<(int)512, (int)1, lie_reduce_pinned::at::native::ReduceOp<__nv_bfloat16, lie_reduce_pinned::at::native::ArgMaxOps<float>, unsigned int, long, (int)4, (int)4>>(const unsigned int *, T3)",
+      "calls": 1,
+      "gpu_ms": 0.010176,
+      "max_registers": 40
+    }
+  ],
+  "packed": [
+    {
+      "kernel": "void <unnamed>::qwen4exp_iq2_gate_up_grouped_register_prefill<(bool)1, (int)64, (int)128, (bool)0, (bool)1>(const __nv_bfloat16 *, const unsigned char *, const unsigned char *, const unsigned char *, const int *, const int *, const int *, __nv_bfloat16 *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int, unsigned int, unsigned int *, const unsigned char *, const unsigned char *)",
+      "calls": 192,
+      "gpu_ms": 3532.101801,
+      "max_registers": 121
+    },
+    {
+      "kernel": "void <unnamed>::qwen4exp_q2_expert_mm_grouped_register_prefill<(bool)1, (int)64, (int)128, (bool)0>(const __nv_bfloat16 *, const unsigned char *, const int *, const int *, const int *, void *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int *, const unsigned char *, const unsigned char *)",
+      "calls": 192,
+      "gpu_ms": 1803.201036,
+      "max_registers": 64
+    },
+    {
+      "kernel": "void <unnamed>::upmix<(bool)0, (int)32, (int)128, (int)8, (bool)1>(lie_cuda_qwen4exp_hc_readout_args)",
+      "calls": 384,
+      "gpu_ms": 1171.323328,
+      "max_registers": 82
+    },
+    {
+      "kernel": "void lie_spark_prefill::dense_register_prefill<lie_spark_prefill::q8_source, (int)128, (int)128, (int)2, (int)4, (int)3, (bool)0, (bool)0>(const __nv_bfloat16 *, const T1::element *, void *, float *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, const unsigned int *, bool)",
+      "calls": 865,
+      "gpu_ms": 993.307103,
+      "max_registers": 126
+    },
+    {
+      "kernel": "void <unnamed>::chunks_storage<(bool)0, (unsigned int)5, (bool)1, (bool)0>(lie_cuda_attention_args)",
+      "calls": 384,
+      "gpu_ms": 632.060815,
+      "max_registers": 226
+    },
+    {
+      "kernel": "void <unnamed>::grouped_writeback<(bool)1, (bool)0>(lie_cuda_qwen4exp_hc_grouped_args, lie_cuda_qwen4exp_hc_readout_args)",
+      "calls": 184,
+      "gpu_ms": 213.525065,
+      "max_registers": 56
+    },
+    {
+      "kernel": "void lie_spark_prefill::dense_register_prefill<lie_spark_prefill::native_source<__half>, (int)128, (int)128, (int)2, (int)4, (int)3, (bool)1, (bool)0>(const __nv_bfloat16 *, const T1::element *, void *, float *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, const unsigned int *, bool)",
+      "calls": 384,
+      "gpu_ms": 200.169568,
+      "max_registers": 127
+    },
+    {
+      "kernel": "void <unnamed>::chain_kernel<float, (int)128, (int)32, (bool)1>(const T1 *, const T1 *, const __nv_bfloat16 *, const float *, const float *, const float *, float *, __nv_bfloat16 *, int, int, int, const unsigned int *)",
+      "calls": 144,
+      "gpu_ms": 139.130184,
+      "max_registers": 187
+    },
+    {
+      "kernel": "void <unnamed>::single_branch_writeback<(bool)1>(lie_cuda_qwen4exp_hc_branch_args, lie_cuda_qwen4exp_hc_readout_args)",
+      "calls": 192,
+      "gpu_ms": 118.956253,
+      "max_registers": 64
+    },
+    {
+      "kernel": "void <unnamed>::scalar_mm<__half, (bool)1>(const __nv_bfloat16 *, const T1 *, void *, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "calls": 384,
+      "gpu_ms": 105.417992,
+      "max_registers": 36
+    },
+    {
+      "kernel": "void lie_spark_prefill::dense_register_prefill<lie_spark_prefill::q8_source, (int)128, (int)128, (int)2, (int)4, (int)3, (bool)0, (bool)1>(const __nv_bfloat16 *, const T1::element *, void *, float *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, const unsigned int *, bool)",
+      "calls": 56,
+      "gpu_ms": 84.798319,
+      "max_registers": 126
+    },
+    {
+      "kernel": "void <unnamed>::pack_projection<(bool)0>(const __nv_bfloat16 *, __nv_bfloat16 *, unsigned int)",
+      "calls": 144,
+      "gpu_ms": 84.543535,
+      "max_registers": 16
+    },
+    {
+      "kernel": "void <unnamed>::front_kernel<(int)16, (int)48, (bool)1>(const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, const float *, const float *, float *, float *, __nv_bfloat16 *, float *, float *, const unsigned int *)",
+      "calls": 144,
+      "gpu_ms": 75.975043,
+      "max_registers": 34
+    },
+    {
+      "kernel": "void lie_spark_prefill::dense_register_prefill<lie_spark_prefill::native_source<float>, (int)128, (int)128, (int)2, (int)4, (int)3, (bool)1, (bool)0>(const __nv_bfloat16 *, const T1::element *, void *, float *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, const unsigned int *, bool)",
+      "calls": 192,
+      "gpu_ms": 74.768098,
+      "max_registers": 128
+    },
+    {
+      "kernel": "void lie_spark_prefill::dense_register_prefill<lie_spark_prefill::q8_source, (int)128, (int)128, (int)2, (int)4, (int)3, (bool)1, (bool)0>(const __nv_bfloat16 *, const T1::element *, void *, float *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, const unsigned int *, bool)",
+      "calls": 384,
+      "gpu_ms": 73.960339,
+      "max_registers": 126
+    },
+    {
+      "kernel": "void <unnamed>::scalar_mm<float, (bool)0>(const __nv_bfloat16 *, const T1 *, void *, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "calls": 288,
+      "gpu_ms": 60.117807,
+      "max_registers": 36
+    },
+    {
+      "kernel": "void <unnamed>::back_kernel<(int)16, (int)48, (bool)1>(const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, float, __nv_bfloat16 *, float *, const unsigned int *)",
+      "calls": 144,
+      "gpu_ms": 54.879319,
+      "max_registers": 24
+    },
+    {
+      "kernel": "void <unnamed>::merge_storage<(bool)0, (unsigned int)5, (bool)1>(lie_cuda_attention_args)",
+      "calls": 384,
+      "gpu_ms": 40.37505,
+      "max_registers": 91
+    },
+    {
+      "kernel": "<unnamed>::scores(lie_cuda_qsa_score_args, unsigned int, const unsigned int *)",
+      "calls": 384,
+      "gpu_ms": 32.385072,
+      "max_registers": 106
+    },
+    {
+      "kernel": "<unnamed>::pack_rows(const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, __nv_bfloat16 *, unsigned int, const unsigned int *, bool)",
+      "calls": 48,
+      "gpu_ms": 23.188299,
+      "max_registers": 16
+    },
+    {
+      "kernel": "void <unnamed>::gate<(bool)0>(lie_cuda_attn_gate_args, const unsigned int *)",
+      "calls": 48,
+      "gpu_ms": 15.67575,
+      "max_registers": 26
+    },
+    {
+      "kernel": "void <unnamed>::prep<(unsigned int)0, (unsigned int)0, (bool)0>(lie_cuda_attn_prep_args, const unsigned int *)",
+      "calls": 48,
+      "gpu_ms": 13.678985,
+      "max_registers": 42
+    },
+    {
+      "kernel": "void <unnamed>::pack_shared_down<__nv_bfloat16>(const T1 *, T1 *, unsigned int)",
+      "calls": 192,
+      "gpu_ms": 11.155095,
+      "max_registers": 16
+    },
+    {
+      "kernel": "void <unnamed>::small<(unsigned int)4, (unsigned int)4, (unsigned int)512>(lie_cuda_qsa_select_args, unsigned int, const unsigned int *, const unsigned int *)",
+      "calls": 192,
+      "gpu_ms": 10.913333,
+      "max_registers": 32
+    },
+    {
+      "kernel": "<unnamed>::tile_control(lie_cuda_attn_block_args, unsigned int, unsigned int, unsigned int)",
+      "calls": 432,
+      "gpu_ms": 10.611377,
+      "max_registers": 17
+    },
+    {
+      "kernel": "void <unnamed>::scalar_mm<float, (bool)1>(const __nv_bfloat16 *, const T1 *, void *, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "calls": 192,
+      "gpu_ms": 8.493011,
+      "max_registers": 36
+    },
+    {
+      "kernel": "void <unnamed>::grouped_writeback<(bool)0, (bool)0>(lie_cuda_qwen4exp_hc_grouped_args, lie_cuda_qwen4exp_hc_readout_args)",
+      "calls": 8,
+      "gpu_ms": 7.131062,
+      "max_registers": 48
+    },
+    {
+      "kernel": "void <unnamed>::reduce_partials<(bool)1>(const float *, void *, unsigned long, unsigned int)",
+      "calls": 577,
+      "gpu_ms": 7.03436,
+      "max_registers": 40
+    },
+    {
+      "kernel": "void <unnamed>::select<(unsigned int)512, (unsigned int)10, (bool)0>(const float *, int *, float *, unsigned int, unsigned int, const unsigned int *)",
+      "calls": 192,
+      "gpu_ms": 6.2654,
+      "max_registers": 38
+    },
+    {
+      "kernel": "void <unnamed>::small<(unsigned int)2, (unsigned int)4, (unsigned int)512>(lie_cuda_qsa_select_args, unsigned int, const unsigned int *, const unsigned int *)",
+      "calls": 96,
+      "gpu_ms": 4.863987,
+      "max_registers": 31
+    },
+    {
+      "kernel": "<unnamed>::pack_router_logits(const float *, const float *, float *, unsigned int)",
+      "calls": 192,
+      "gpu_ms": 4.464345,
+      "max_registers": 16
+    },
+    {
+      "kernel": "<unnamed>::down_activation(lie_cuda_qwen4exp_hc_readout_args)",
+      "calls": 385,
+      "gpu_ms": 4.201243,
+      "max_registers": 27
+    },
+    {
+      "kernel": "<unnamed>::shared_swiglu(const float *, const float *, __nv_bfloat16 *, unsigned long, float)",
+      "calls": 192,
+      "gpu_ms": 3.298938,
+      "max_registers": 18
+    },
+    {
+      "kernel": "<unnamed>::normed(lie_cuda_qwen4exp_hc_readout_args)",
+      "calls": 9,
+      "gpu_ms": 3.075933,
+      "max_registers": 30
+    },
+    {
+      "kernel": "void <unnamed>::conv<(unsigned int)2560, (unsigned int)4, (unsigned int)4, (unsigned int)3>(lie_cuda_ple_args)",
+      "calls": 4,
+      "gpu_ms": 3.008796,
+      "max_registers": 36
+    },
+    {
+      "kernel": "<unnamed>::qwen4exp_gdn_status_kernel(const float *, unsigned long, const __nv_bfloat16 *, unsigned long, const __nv_bfloat16 *, unsigned long, unsigned int *)",
+      "calls": 144,
+      "gpu_ms": 2.769055,
+      "max_registers": 16
+    },
+    {
+      "kernel": "void <unnamed>::gate<(unsigned int)2560, (unsigned int)4>(lie_cuda_ple_args)",
+      "calls": 4,
+      "gpu_ms": 2.745149,
+      "max_registers": 48
+    },
+    {
+      "kernel": "<unnamed>::plan_storage(lie_cuda_attention_args)",
+      "calls": 384,
+      "gpu_ms": 2.265662,
+      "max_registers": 19
+    },
+    {
+      "kernel": "void <unnamed>::writeback<(unsigned int)0, (unsigned int)2560, (unsigned int)4, (unsigned int)0, (unsigned int)0, (bool)0>(lie_cuda_hc_writeback_args, const unsigned int *)",
+      "calls": 8,
+      "gpu_ms": 1.715195,
+      "max_registers": 20
+    },
+    {
+      "kernel": "<unnamed>::plan_offsets(int, int, int, int *, int *, int *)",
+      "calls": 192,
+      "gpu_ms": 1.534398,
+      "max_registers": 39
+    },
+    {
+      "kernel": "void <unnamed>::lookup<(bool)0>(lie_cuda_qwen4exp_embedding_args)",
+      "calls": 4,
+      "gpu_ms": 1.272158,
+      "max_registers": 16
+    },
+    {
+      "kernel": "<unnamed>::plan_rank(const int *, int, int, int *, int *, int *)",
+      "calls": 192,
+      "gpu_ms": 0.698238,
+      "max_registers": 42
+    },
+    {
+      "kernel": "<unnamed>::plan_scatter(const int *, int, int, const int *, const int *, int *)",
+      "calls": 192,
+      "gpu_ms": 0.435358,
+      "max_registers": 16
+    },
+    {
+      "kernel": "void <unnamed>::embed_bf16<(unsigned int)16, (unsigned int)160, (bool)0>(lie_cuda_ple_args)",
+      "calls": 4,
+      "gpu_ms": 0.389472,
+      "max_registers": 28
+    },
+    {
+      "kernel": "void conv_tail<(bool)1>(const __nv_bfloat16 *, const __nv_bfloat16 *, __nv_bfloat16 *, unsigned int, unsigned int, unsigned int, const unsigned int *)",
+      "calls": 144,
+      "gpu_ms": 0.329312,
+      "max_registers": 16
+    },
+    {
+      "kernel": "void <unnamed>::pool<(unsigned int)0>(lie_cuda_qsa_score_args, const unsigned int *)",
+      "calls": 48,
+      "gpu_ms": 0.293376,
+      "max_registers": 40
+    },
+    {
+      "kernel": "void <unnamed>::small<(unsigned int)1, (unsigned int)4, (unsigned int)512>(lie_cuda_qsa_select_args, unsigned int, const unsigned int *, const unsigned int *)",
+      "calls": 96,
+      "gpu_ms": 0.198432,
+      "max_registers": 26
+    },
+    {
+      "kernel": "void <unnamed>::upmix<(bool)0, (int)16, (int)64, (int)4, (bool)1>(lie_cuda_qwen4exp_hc_readout_args)",
+      "calls": 1,
+      "gpu_ms": 0.062656,
+      "max_registers": 56
+    },
+    {
+      "kernel": "void <unnamed>::native_tensorcore<__half, (int)16, (bool)1, (bool)1, (bool)1, (bool)1, (bool)0>(const __nv_bfloat16 *, const T1 *, void *, float *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "calls": 1,
+      "gpu_ms": 0.039967,
+      "max_registers": 40
+    },
+    {
+      "kernel": "<unnamed>::status_or_kernel(<unnamed>::status_sources, unsigned int *)",
+      "calls": 4,
+      "gpu_ms": 0.018496,
+      "max_registers": 38
+    },
+    {
+      "kernel": "<unnamed>::prefix(lie_cuda_ple_args, unsigned int, __nv_bfloat16 *)",
+      "calls": 4,
+      "gpu_ms": 0.01632,
+      "max_registers": 16
+    },
+    {
+      "kernel": "void lie_reduce_pinned::at::native::reduce_kernel<(int)512, (int)1, lie_reduce_pinned::at::native::ReduceOp<__nv_bfloat16, lie_reduce_pinned::at::native::ArgMaxOps<float>, unsigned int, long, (int)4, (int)4>>(const unsigned int *, T3)",
+      "calls": 1,
+      "gpu_ms": 0.011168,
+      "max_registers": 40
+    }
+  ]
+}

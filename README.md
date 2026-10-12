@@ -197,11 +197,14 @@ The [Spark performance roadmap](docs/DGX-SPARK.md#performance-gap-analysis-and-r
 records the selected-path comparison, dominant expert/layout costs and fixed
 implementation steps. FP8's changed generated state can also change measured
 TG; its prefill-only dispatch does not establish a decode-kernel regression.
-SP02 now provides lossless IQ2_XXS/Q2_K expert packing in 32-row GPU operand
+SP02 provides lossless IQ2_XXS/Q2_K expert packing in 32-row GPU operand
 tiles with bounded per-layer CUDA sidecars; original tensor views remain
-available. The packed layout is qualified on synthetic fields and original
-model slices, while kernel selection and PP/TG measurements belong to the
-following roadmap steps.
+available. SP03 now binds the IQ2 gate/up pair to prefill when admitted with
+`--packed-gate-up-prefill on`; decode remains on original IQ2. A fixed-route
+CUDA test agrees bit-for-bit and the 8K model trace cuts gate/up GPU time by
+44.6%. The extra 20.76 GB and one unexplained slow unprofiled run keep the
+candidate opt-in until the integrated default-policy gate. See the
+[SP03 record](docs/DGX-SPARK.md#sp03-completed-packed-iq2-gateup-prefill--october-13-2026).
 SP01 now adds resolved per-trial dispatch/FP8/graph diagnostics and both
 PP-only and PP-through-first-sample rates to the direct bench. The
 [current 8K CUDA profile](docs/DGX-SPARK.md#sp01-completed--resolved-execution-profile-2026-10-13)

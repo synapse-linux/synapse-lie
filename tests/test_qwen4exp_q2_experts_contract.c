@@ -62,6 +62,16 @@ int main(void) {
     assert(lie_cuda_qwen4exp_gate_up_plan(&gate_up,&gate_up_sizes,&error)==LIE_OK);
     assert(gate_up_sizes.route_plan.tile==64u&&gate_up_sizes.grid_groups==22u);
     assert(gate_up_sizes.grid_output==5u);
+    gate_up.packed_gate_up=(lie_cuda_span){(void *)(uintptr_t)0x90000000u,
+        UINT64_C(2)*512u*640u*10u*66u};
+    assert(lie_cuda_qwen4exp_gate_up_plan(&gate_up,&gate_up_sizes,&error)==LIE_OK);
+    assert(gate_up_sizes.packed_gate_up_bytes==gate_up.packed_gate_up.bytes);
+    gate_up.packed_gate_up.bytes=0u;
+    assert(lie_cuda_qwen4exp_gate_up_plan(&gate_up,&gate_up_sizes,&error)==LIE_INVALID);
+    gate_up.packed_gate_up.bytes=UINT64_C(2)*512u*640u*10u*66u;
+    gate_up.grouped_prefill=0u;
+    assert(lie_cuda_qwen4exp_gate_up_plan(&gate_up,&gate_up_sizes,&error)==LIE_INVALID);
+    gate_up.grouped_prefill=1u;gate_up.packed_gate_up=(lie_cuda_span){0};
     down.route_plan=grouped_plan;
     down.route_plan.stream=down.stream;
     assert(lie_cuda_qwen4exp_expert_plan(&down,&down_sizes,&error)==LIE_OK);

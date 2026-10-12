@@ -9,6 +9,23 @@ The October12 offline audit changes priorities and records owner guidelines;
 it does not claim new kernel implementation, GPU results or a conversion
 percentage. Earlier source/qualification records below retain their dates.
 
+## SP03 closed: packed IQ2 gate/up prefill — October 13, 2026
+
+The [fixed roadmap](DGX-SPARK.md#fixed-implementation-roadmap) now marks SP03
+complete. The C17 weight owner stages only the lossless IQ2 gate/up tile pair;
+the CUDA prefill kernel loads its aligned code/sign/scale groups into register
+MMA fragments and retains fused SwiGLU/scatter. Decode keeps original IQ2.
+On `.158`, fixed-route outputs agree bit-for-bit and gate/up falls from 1.684
+to 0.973 ms/call. The actual 8K model dispatches this path 192 times, matches
+eight raw-control output IDs, and matched CUDA traces show 6,375.82 to
+3,532.10 ms of gate/up GPU work (−44.6%). Profiled PP rises from 652.17 to
+838.93 tok/s. One earlier unprofiled packed result is only 426.55 tok/s
+versus the raw 654.45 tok/s; its cause remains unproven. The 20.76 GB
+sidecar and that outlier keep automatic-default acceptance in SP16/17 open.
+The [SP03 result](DGX-SPARK.md#sp03-completed-packed-iq2-gateup-prefill--october-13-2026)
+links the failed initial CMake attempt, successful CUDA/CPU checks, traces and
+independent .158 closure. SP04 Q2 down prefill is next.
+
 ## SP02 closed: lossless Spark expert packing — October 13, 2026
 
 The [fixed roadmap](DGX-SPARK.md#fixed-implementation-roadmap) marks SP02
@@ -19,9 +36,9 @@ packed views with a pre-read resident-budget check, bounded host staging,
 original raw views and retryable release. Two ASan/UBSan CPU fixtures pass;
 50,304 bytes of original gate/up/down payload from `.158` also round-trip
 exactly. The [SP02 record](DGX-SPARK.md#sp02-completed--lossless-packed-expert-operands-october-13-2026)
-contains size, provenance and test details. No inference path selects the new
-view yet and there is no new PP/TG performance claim; SP03 and SP04 now adapt
-the prefill kernels, followed by SP06 decode.
+contains size, provenance and test details. At that SP02 checkpoint no
+inference path selected the new view; SP03 now consumes the IQ2 pair. SP04
+still adapts Q2 down prefill, followed by SP06 decode.
 
 ## SP01 closed: resolved Spark execution profile — October 13, 2026
 

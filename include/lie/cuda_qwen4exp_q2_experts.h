@@ -68,7 +68,7 @@ typedef struct {
     lie_cuda_expert_plan_sizes route_plan;
 } lie_cuda_qwen4exp_expert_sizes;
 
-#define LIE_CUDA_QWEN4EXP_GATE_UP_ABI 5u
+#define LIE_CUDA_QWEN4EXP_GATE_UP_ABI 6u
 typedef struct {
     uint32_t abi_version, struct_bytes;
     uint32_t rows, output_rows, physical_k, input_stride;
@@ -80,11 +80,15 @@ typedef struct {
     lie_cuda_qwen4exp_expert_launch decode_launch;
     /* Either both original Q8_0 shared matrices, or both empty. */
     lie_cuda_span shared_gate_weights,shared_up_weights;
+    /* Optional SP02 gate/up pair sidecar. Only grouped PREFILL may read it;
+     * original spans remain required and DECODE always uses them. */
+    lie_cuda_span packed_gate_up;
 } lie_cuda_qwen4exp_gate_up_args;
 typedef struct {
     uint64_t input_bytes, gate_weight_bytes, up_weight_bytes;
     uint64_t expert_id_bytes, output_bytes;
     uint64_t shared_gate_weight_bytes,shared_up_weight_bytes;
+    uint64_t packed_gate_up_bytes;
     /* Decode uses32 columns per warp; grouped prefill retains64/128 tiles. */
     uint32_t grid_rows, grid_output, grid_groups;
     lie_cuda_expert_plan_sizes route_plan;

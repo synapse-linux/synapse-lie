@@ -1105,3 +1105,16 @@ configure the server or the supervising campaign deadline.
 C17 [root schema admission](../development/C17-SAMPLING.md#root-schema-admission)
 adds no serving metric or inference thread. Its bounded work counter is a
 construction refusal budget; it is not prefill/decode throughput or GPU cost.
+
+## Spark packed expert diagnostics
+
+The direct Antirez Q2 benchmark reports `packed_gate_up_prefill` and
+`packed_gate_up_bytes` in its plan. Its trial `execution_profile` reports
+`packed_expert_bytes` actually resident and
+`packed_gate_up_prefill.direct_enqueues` / `capture_enqueues` from the C17 MoE
+dispatch. Direct counts are submitted host calls; captured counts describe
+graph construction, not replayed GPU calls. A nonzero resident byte count
+alone does not prove kernel selection. The `.158` SP03 trace joins demangled
+CUDA names to kernel duration for that proof; PP-only excludes initial sample
+while PP-through-first-sample includes it. Fixed-route operator milliseconds,
+traced kernel milliseconds and whole-window PP are separate measurements.

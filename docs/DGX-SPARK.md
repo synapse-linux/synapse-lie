@@ -68,14 +68,15 @@ instruction stalls or occupancy requires a current focused profile.
 
 **SP02 supplies lossless internal expert packing.** It reorders original
 IQ2/Q2 codes and scales into source-derived lane/block organization while
-preserving all sign and minimum terms. SP03/04/06 still have to select those
-operands in kernels. The checkpoint remains in its original encoding; only the
+preserving all sign and minimum terms. SP03 now consumes the IQ2 gate/up pair
+for admitted prefill; SP04/06 still have to consume Q2 down and decode operands.
+The checkpoint remains in its original encoding; only the
 separate FP8 candidate adds a lossy derived representation and needs its own
 numerical/quality check. Q8 dense packing remains SP07.
 
 | Section | Already present or exercised | Gap in the selected Q2 path |
 | --- | --- | --- |
-| Routed experts | Grouped prefill, fused IQ2 gate/up, Q2 down, MMA, async staging, register decode and route planner; SP02 now supplies lossless packed sidecars | The selected kernels still read original row-major blocks and expand coefficients individually. SP03/04/06 must consume the packed views. Grouped decode is available but the r3 bench selects direct. |
+| Routed experts | Grouped prefill, fused IQ2 gate/up, Q2 down, MMA, async staging, register decode and route planner; SP02 supplies lossless packed sidecars, and SP03 consumes the IQ2 pair for admitted prefill | Q2 down prefill and routed decode still read original row-major blocks. SP04/06 must consume the remaining packed operands. The default C1 benchmark remains raw until the packed sidecar's cold-run and memory effects are accepted. |
 | Dense Q8 | BF16 MMA, native scales, K32 pipeline, split-K/clusters; K64 candidate built and operator-checked | Raw block layout remains; K64 is OFF in the r3 build. The qualified MLX reference itself uses group32, so merely choosing K64 is not proof of parity or speed. |
 | Dense FP8 prefill | Imported E4M3 MMA body plus Q8 staging; measured PP gain at 8K/64K | Only eligible unguarded Q8 calls with sufficient scratch/budget select it; actual coverage/fallback counts are absent from r3. First-output divergence has not been numerically localized. |
 | GDN projections | Mixed Q8 qkv/z plus F32 beta/alpha bundle, phase selectors and functional execution | r3 selects separate projections. The source uses one packed projection; native type differences require a Q8 pair plus F32 rates, not forced all-Q8 casting. |
@@ -257,7 +258,47 @@ are in [SP02 evidence](../evidence/qwen38-sp02-packed-experts-20261013/).
 Exact source-block byte recovery implies identical decoded coefficient values
 for the existing decoder, including Q2 minimum subtraction and padding. This
 is a data-layout qualification, not a new GPU kernel, dispatch selection or
-speedup: SP03/04/06 will consume the owned views and qualify their phase paths.
+speedup at the time of SP02. SP03 now consumes the IQ2 pair; SP04/06 still need
+down-prefill and decode consumers.
+
+### SP03 completed: packed IQ2 gate/up prefill — October 13, 2026
+
+`qwen4exp_q2_experts.cu` now stages the SP02 32-row gate/up pair in aligned
+16-byte copies. Its register decoder reads group32 codes, signs and F16 scale
+once per MMA fragment, then reuses both BF16 gate/up fragments across the M
+tiles. The fused SwiGLU/scatter epilogue and original-weight decode path stay
+separate. The C17 weight owner can stage only the IQ2 pair, retain it across
+trials, account for it before CUDA allocation and retry failed retirement.
+The runtime binds all 48 admitted layer views to prefill only; the MoE and
+gate/up contracts reject a packed loan in decode. `synapse-lie-bench` records
+the admitted bytes and actual packed prefill enqueue count.
+
+The `.158` original-IQ2 GPU fixture compares every BF16 output bit on its
+fixed route against the raw grouped path. The timed 65-row/64-route-tile case
+falls from **1.684 to 0.973 ms** per gate/up call (16 calls each). An actual
+8K/C1/chunk2048/BF16-KV model run selects the packed path **192 times** and
+produces the same eight tokens as the identical-binary raw control. Matched
+8K/one-output CUDA traces find **6,375.82 → 3,532.10 GPU ms** across those
+192 gate/up calls (−44.6%); the other dominant kernels remain within roughly
+1% of their raw times. In that profiled pair total PP is **652.17 → 838.93
+tok/s**. One earlier unprofiled packed run measured **426.55 tok/s** versus
+the identical-binary raw **654.45 tok/s** despite matching output tokens;
+the cause is not established by these receipts. The packed sidecar adds
+**20,761,804,800 device bytes** for 48 layers. Consequently the candidate
+remains an explicit benchmark/runtime admission pending cold-run, full-output
+quality and default-policy acceptance in SP16/17. This closes SP03's stated
+operator, kernel-millisecond and actual-dispatch gates; it does not claim a
+stable unprofiled end-to-end gain.
+
+The initial BUILD_TESTING=ON container failed at CMake because the Spark image
+lacks OpenSSL headers; R2 used the existing targeted CUDA-test mode and
+compiled successfully. The three focused ASan/UBSan CPU contracts, the CUDA
+numerical fixture, model trials and matched traces pass. All seven owned
+containers are removed, their PID/start identities absent in two independent
+scans, the model stat is unchanged, and the original lease is free. Raw data,
+exit codes, hashes and review are in [SP03 analysis](../evidence/qwen38-sp03-packed-iq2-20261013-r4/analysis.json),
+with the [failed build](../evidence/qwen38-sp03-packed-iq2-20261013-r1/remote/build-window/command.log)
+preserved.
 
 ### Fixed implementation roadmap
 
@@ -270,8 +311,8 @@ PROGRESS when they close, with evidence; do not create another checklist.
 | ID / status | Reference → candidate / concrete work | Completion evidence |
 | --- | --- | --- |
 | SP01 [x] Resolved execution profile | `cuda_qwen_collective_forward.c`, `qmm_api.cu`, `experts.cu` → `cuda_qwen4exp_linear.c`, runtime and `cuda-bench-qwen4exp.c`. Record compiled K32/K64 selection, per-phase selected shape/path, expert grouping, fusion policy, FP8 staged bytes/hits/fallback reasons, graph capture/replay and KV dtype. Emit configuration outside timed loops; report both PP-only and PP-to-first-sample. | Closed 2026-10-13: shared bounded counters, normalized PP timing, 4 ASan/UBSan fixtures, CUDA build, R2 exact-binary 8K/TG32 trace and 14 reconciliations. [Results](#sp01-completed--resolved-execution-profile-2026-10-13); r3 throughput retained. |
-| SP02 [x] Packed IQ2/Q2 operands | `expert4.c::lie_expert4_pack`, `cuda_qwen_weights.c::moe`, `experts.cuh::Geo` → lossless typed packer and lazy owned layer views in `cuda_qwen4exp_weights.c`. Gate/up code/sign/scale pairs and Q2 code/scale/minimum planes use contiguous 32-row lane tiles. | Closed 2026-10-13: exhaustive 0–255 source-field inversion, real `.158` gate/up/down slices, physical-K padding, admitted 727.5 MiB/layer sidecar with 1.61 MiB host staging, retryable owner cleanup. See [SP02 result](#sp02-completed--lossless-packed-expert-operands-october-13-2026). Consumer kernels and measurements remain SP03/04/06. |
-| SP03 [ ] Packed IQ2 prefill | `experts_prefill.cu::prefill_kernel/load/compute` → `qwen4exp_q2_experts.cu`. Replace repeated individual coefficient expansion with register code-vector decoding reused across M tiles, packed gate/up loads and source BF16 rounding, while retaining fused SwiGLU/scatter. Depends on SP02. | Original-IQ2 operator agreement and lower gate/up GPU milliseconds on the fixed route set; actual model dispatch recorded. |
+| SP02 [x] Packed IQ2/Q2 operands | `expert4.c::lie_expert4_pack`, `cuda_qwen_weights.c::moe`, `experts.cuh::Geo` → lossless typed packer and lazy owned layer views in `cuda_qwen4exp_weights.c`. Gate/up code/sign/scale pairs and Q2 code/scale/minimum planes use contiguous 32-row lane tiles. | Closed 2026-10-13: exhaustive 0–255 source-field inversion, real `.158` gate/up/down slices, physical-K padding, admitted 727.5 MiB/layer sidecar with 1.61 MiB host staging, retryable owner cleanup. See [SP02 result](#sp02-completed--lossless-packed-expert-operands-october-13-2026). SP03 now consumes the IQ2 pair; SP04/06 remain. |
+| SP03 [x] Packed IQ2 prefill | `experts_prefill.cu::prefill_kernel/load/compute` → `qwen4exp_q2_experts.cu`. Packed 32-row gate/up staging and register code-vector decode reuse across M tiles, source BF16 rounding and fused SwiGLU/scatter are integrated through the C17 owner/runtime. Decode remains raw. | Closed 2026-10-13: exact fixed-route BF16 outputs, 1.684→0.973 ms/operator, actual 192-call model dispatch and 6,375.82→3,532.10 GPU ms in matched trace. [Results](#sp03-completed-packed-iq2-gateup-prefill--october-13-2026). Candidate remains opt-in because one cold unprofiled PP run regressed and the 20.76 GB sidecar needs default-policy acceptance. |
 | SP04 [ ] Packed Q2 down prefill | Same source prefill body → Q2 down adapter. Preserve per-16 scale/minimum arithmetic and the existing BF16 weight boundary while consuming packed code blocks; handle logical width640 / physical768 without extra useful work or lost padding checks. Depends on SP02. | Correct down outputs and padding on fixed real operands, reduced down milliseconds; no output-precision shortcut. |
 | SP05 [ ] Source expert launch policy | `experts.cu::plan_kernel/plan_offsets`, `experts_prefill.cu::Pre` → expert contracts/launch in Q2. Preserve route-item grouping and choose source-style BM/BN/stage/occupancy by actual packed byte and register use, including short/tail groups. Replace the fixed two-stage adaptation where source policy supports more overlap. | Selected kernels, route counts, registers/spills and achieved time agree; choose winning shapes from a bounded model-shape set, not an exhaustive tuning campaign. |
 | SP06 [ ] Packed expert decode | `experts.cu::Stage/load_stage/compute_stage` → `qwen4exp_expert_decode.cuh`. Reuse source vector/register loads and two-stage schedule with IQ2 lookup and Q2 scale/minimum decoding at group granularity. Resolve direct/grouped selection for C1 and cohorts from the same source policy. Depends on SP02. | Fixed-token and fixed-route measurements separately show expert speed and numerical correctness; shared/fused dispatch is explicit. |
