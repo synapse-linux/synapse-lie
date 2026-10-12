@@ -444,8 +444,18 @@ static lie_status prefill_batch(lie_glm53_session *s,const int32_t *tokens,
         if(status==LIE_OK && last && capture_mtp) {
             const lie_gguf_tensor *output=lie_glm53_weight(s->model,
                 LIE_GLM53_GLOBAL_LAYER,LIE_GLM53_OUTPUT);
-            if(!output || output->rank!=2 || output->ne[0]!=4096 || output->ne[1]!=154880)
+            if(!output || output->rank!=2 || output->type!=8 ||
+               output->ne[0]!=4096 || output->ne[1]!=154880)
                 status=fail(e,LIE_BACKEND_FAILED,"Unexpected GLM shared output-head geometry");
+#if LIE_GLM53_MTP_VERIFY_BATCH_HEAD
+            /* The verification rows already occupy contiguous token-major
+             * storage. One existing Q8 batch projection packs them together;
+             * the single-row control retains its selected decode GEMV. */
+            if(status==LIE_OK && n>1)
+                status=batch_matrix(s,LIE_GLM53_GLOBAL_LAYER,LIE_GLM53_OUTPUT,
+                    s->mtp_logits,s->mtp_hidden,n,0,0,NULL,e);
+            else
+#endif
             for(uint32_t i=0;status==LIE_OK && i<n;++i)
                 status=matrix(s,LIE_GLM53_GLOBAL_LAYER,LIE_GLM53_OUTPUT,
                     s->mtp_logits_rows[i],s->mtp_hidden_rows[i],0,e);

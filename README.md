@@ -6,9 +6,12 @@ antirez Q2 model. Four C1 requests used identical physical IDs and chunk2048;
 plain decode stayed at 12.168 tokens/s. Generated IDs differed across arms,
 so task quality remains unassessed. [Full comparison and closure](config/glm53-bf16-router-combined-core128k-157-20261012-r2-results.json).
 
-An opt-in [MTP predictor-tail history](docs/GLM53-MTP-PREDICTOR-HISTORY.md)
-now avoids replaying accepted draft prefixes in source. It is CPU-validated
-and awaits original-model GPU state and decode-rate measurement.
+An opt-in [MTP verification output-head batch](docs/GLM53-MTP-VERIFY-BATCH-HEAD.md)
+now projects two or three verified rows together through the existing
+original-Q8 batched kernel. Matched HIP builds pass local checks; original-model
+performance on `.157` remains to be measured. The earlier
+[predictor-tail history](docs/GLM53-MTP-PREDICTOR-HISTORY.md) and prime-norms
+experiments regressed MTP decode in matched 16K screens and remain OFF.
 
 The isolated GLM `ROUTER_MATRIX` prefill path measured **421.184 versus
 379.744 tokens/s (+10.913%) at 16K** and **389.141 versus 352.582

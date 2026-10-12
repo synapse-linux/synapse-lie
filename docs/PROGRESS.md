@@ -10745,3 +10745,20 @@ candidate and control from the first token, retained as a diagnostic without
 a quality veto. Strong closure, five-FD release and two external scans passed.
 The option stays OFF on measured performance.
 [Full samples and receipts](../config/glm53-mtp-prime-norms-core16k-157-20261012-r2-results.json).
+
+### GLM MTP verification output-head batch — 2026-10-12
+
+Source inspection of the original-Q2 MTP target graph found that verification
+projects up to three contiguous hidden rows through the Q8 output head with
+one single-row launch per row. A default-OFF
+`LIE_GLM53_MTP_VERIFY_BATCH_HEAD` route uses the already connected original-Q8
+batched projection for two or three verification rows; single-row and plain
+AR execution retain their existing dispatch. This ports Kyojin's short-batch
+verification scheduling to LIE's original-weight operator without changing
+the predictor. The ON/OFF Kyojin-candidate Release pair is compiled on `.155`
+with GPU devices masked; its 61 GLM boolean flags differ only in this switch.
+The batch graph and session-lifetime CTests pass 2/2. There is no GPU-rate
+result yet, so the option stays OFF pending a fixed 16K C1 matched comparison
+on `.157`. Numerical/output differences will be recorded separately from
+PP/TG and request exits. [Design and limits](GLM53-MTP-VERIFY-BATCH-HEAD.md),
+[build hashes and paths](../config/glm53-mtp-verify-batch-head-build-20261012.json).
