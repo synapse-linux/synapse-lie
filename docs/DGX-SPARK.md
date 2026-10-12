@@ -13,8 +13,10 @@ Decode now also retains F32 routed/shared down outputs through the ordered
 eleven-slot HC sum, rounds the branch once and applies one BF16 residual FMA.
 Its16 independent source-CUDA comparisons pass within42 HC GPU cases, as does
 the2048+1/TG4 functional model transition. Prefill retains the preceding BF16
-path; its routed/shared combination still has separate rounding boundaries
-from source CUDA. Neither component correctness nor the functional pass
+down storage. The subsequent HC ABI3 correction adopts the source eleven-slot
+combination and BF16 residual FMA for prefill too. All42 plain/fused cases now
+compare against the generic Spark CUDA kernel; changed prefill rounding changes
+the functional checkpoint IDs. Neither component correctness nor the functional pass
 qualifies a PP/TG gain or original-reference model quality.
 The next expert-decode increment adapts source N32 warp units, two register
 stages and direct paired epilogues to original IQ2/Q2 blocks. It removes the

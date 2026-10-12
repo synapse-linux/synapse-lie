@@ -33,6 +33,9 @@ int main(void) {
     assert(sizes.inject==sizeof(inject)&&sizes.expert_outputs==EXPERT_BYTES);
     assert(sizes.route_weights==sizeof(route_weights)&&sizes.logits==sizeof(logits));
     assert(sizes.fault==sizeof(fault));
+    args.abi_version=2u;
+    assert(lie_cuda_qwen4exp_hc_grouped_validate(&args,&sizes,&error)==LIE_INVALID);
+    args.abi_version=LIE_CUDA_QWEN4EXP_HC_GROUPED_ABI;
 
     args.expert_output_f32=1u;
     assert(lie_cuda_qwen4exp_hc_grouped_validate(&args,&sizes,&error)==LIE_INVALID);

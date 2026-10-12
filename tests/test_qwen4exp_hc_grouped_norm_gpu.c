@@ -108,16 +108,21 @@ static int run(uint32_t rows,uint32_t type,uint32_t inplace,uint32_t expert_f32,
         .norm={.encoded=span(a[10]),.type=type,.rank=2,.dimensions={H,S}}};
     lie_cuda_qwen4exp_hc_readout_args q=r;q.h=y.hout;q.pss=y.pss;q.normed=span(a[7]);
     lie_error e={0};lie_status s;
-    if(expert_f32) {
-        /* Compare against the qualified Spark source CUDA implementation,
-         * independently of the grouped/fused kernels under test. */
-        lie_cuda_hc_writeback_args w={.abi_version=LIE_CUDA_HC_ABI,
-            .struct_bytes=sizeof(w),.rows=rows,.dims=H,.streams=S,.mode=2u,
-            .slots=11u,.y_f32=1u,.stream=stream,.h=y.h,.hout=y.hout,.pss=y.pss,
-            .inject=y.inject,.y=y.expert_outputs,.weights=y.route_weights};
-        s=lie_cuda_hc_writeback_guard_enqueue(&w,y.fault,&e);
-    } else s=lie_cuda_qwen4exp_hc_grouped_kernel(&y,&e);
+    /* Both phases compare against the qualified generic Spark implementation,
+     * independently of the grouped/fused kernels under test. Deliberately
+     * varied slot11 weights differ from sigmoid(logits[512]), so the prefill
+     * cases reject recomputing shared gating in write-back. */
+    lie_cuda_hc_writeback_args w={.abi_version=LIE_CUDA_HC_ABI,
+        .struct_bytes=sizeof(w),.rows=rows,.dims=H,.streams=S,.mode=2u,
+        .slots=11u,.y_f32=expert_f32,.stream=stream,.h=y.h,.hout=y.hout,.pss=y.pss,
+        .inject=y.inject,.y=y.expert_outputs,.weights=y.route_weights};
+    s=lie_cuda_hc_writeback_guard_enqueue(&w,y.fault,&e);
     if(s==LIE_OK)s=lie_cuda_qwen4exp_hc_readout_normed_kernel(&q,&e);
+    if(s==LIE_OK)s=lie_cuda_qwen4exp_hc_grouped_kernel(&x,&e);
+    if(s!=LIE_OK||!check(cudaStreamSynchronize(stream))||
+       !equal(a[inplace?0:2],a[inplace?1:3],"plain residual")||
+       !equal(a[4],a[5],"plain partial sums"))goto done;
+    if(!check(cudaMemcpyAsync(x.h.data,h,hbytes,cudaMemcpyHostToDevice,stream)))goto done;
     if(s==LIE_OK)s=lie_cuda_qwen4exp_hc_grouped_norm_kernel(&x,&r,&e);
     if(s!=LIE_OK){fprintf(stderr,"enqueue: %s\n",e.message);goto done;}
     if(!check(cudaStreamSynchronize(stream))||!equal(a[inplace?0:2],a[inplace?1:3],"residual")||
@@ -150,6 +155,6 @@ int main(void) {
     for(size_t t=0;t<4u&&ok;++t)for(size_t r=0;r<2u&&ok;++r)
         for(uint32_t inplace=0;inplace<2u&&ok;++inplace)ok=run(rows[r],types[t],inplace,1u,stream);
     const int sync=check(cudaStreamSynchronize(stream)),destroy=check(cudaStreamDestroy(stream));
-    if(ok&&sync&&destroy)puts("{\"scope\":\"synthetic-hc-grouped-norm\",\"cases\":42,\"decode_f32_cases\":16,\"decode_spark_reference\":true,\"f32_precision_witness\":true,\"residual_pss_norm_exact\":true,\"sticky_fault\":true}");
+    if(ok&&sync&&destroy)puts("{\"scope\":\"synthetic-hc-grouped-norm\",\"cases\":42,\"prefill_bf16_cases\":26,\"decode_f32_cases\":16,\"both_phases_spark_reference\":true,\"plain_and_fused\":true,\"f32_precision_witness\":true,\"residual_pss_norm_exact\":true,\"sticky_fault\":true}");
     return ok&&sync&&destroy?0:1;
 }

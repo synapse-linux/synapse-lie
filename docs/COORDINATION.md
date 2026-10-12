@@ -1,5 +1,36 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark prefill HC source combination — October 12, 2026
+
+This window exits0 and is collected/hash verified and strongly closed.
+All42 independent plain/fused HC cases and the model transition pass; changed
+prefill roundings change checkpoint IDs. Review verifies18 artifact/1025 source
+hashes and119 parent inputs. Original lease released03:50:05.948979 UTC;
+fresh two scans find no owned identities/groups, compute empty and model
+metadata unchanged. First closure SSH exit255 and successful retry are
+preserved. No future grant remains. Completed admission record follows.
+
+The Q8 R2 window is collected/hash verified and strongly closed, original
+lease free at 03:35:16.356283 UTC. Existing dedicated `.158` authorization
+conditionally admits `qwen38-prefill-hc-build-numeric-20261012-r1`, frozen
+plan SHA256 `7f5e2a21c8376c5ee84023cec83e9327af64c6e920453669f7c73962824df003`.
+One CUDA and 19 C affected units plus one fixture rebuild against 119 actual
+parent inputs, preserving unchanged archive members. Prefill keeps BF16 down
+storage and adopts source eleven-slot F32 combination/one BF16 residual FMA;
+decode F32 arithmetic is retained. HC semantic ABI3 keeps the struct layout.
+All 42 plain/fused HC cases compare against the unchanged generic Spark
+CUDA oracle, including 26 BF16 cases, 16 F32 cases, four norm formats,
+in-place/out-of-place and sticky faults. Unrelated Q8 fixtures are not rerun.
+After numerical success, the bounded 2048+1/TG4 original-model functional
+case repeats with grouped experts/context262144/BF16 KV/no MTP or SSD KV.
+Changed prefill rounding may change IDs; no quality or speed acceptance.
+Build/fixture/model bounds are 900/300/600 seconds and host/device budgets
+90,000 MiB. Fresh host/boot/GPU/empty-compute/modelstat and original EX|NB
+lease66306:35395086 precede staging. Firmware thermal/owned-tree pidfd
+observation, collection/hash and two-scan closure apply. No `.157`, model
+hash/conversion, dependency install, tuning, service or foreign termination;
+no future grant remains after closure.
+
 ## Dedicated Spark Q8 fully asynchronous bulk copy — October 12, 2026
 
 R2 exits0 and is collected/hash verified and strongly closed. Its21 K32 plus

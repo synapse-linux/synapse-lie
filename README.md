@@ -249,6 +249,10 @@ original-model functional qualification is recorded in the progress document.
 Decode now retains F32 routed/shared down outputs until the source CUDA
 eleven-slot weighted HC combination and BF16 residual FMA; prefill retains its
 preceding BF16 path. All42 HC GPU cases and the2048+1/TG4 model transition pass.
+The subsequent prefill correction also adopts the ordered eleven-slot/FMA
+combination while keeping BF16 down storage. Both phases' plain/fused HC
+entries now pass42 comparisons against the generic Spark CUDA kernel;
+the deliberate prefill rounding change alters functional output IDs.
 Independent PP/TG performance acceptance and original-reference quality remain
 open; a gain in either phase selects only that phase's optimized path.
 Expert decode now also uses32-column warp units, two register stages, original

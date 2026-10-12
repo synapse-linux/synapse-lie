@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-#define LIE_CUDA_QWEN4EXP_HC_GROUPED_ABI 2u
+#define LIE_CUDA_QWEN4EXP_HC_GROUPED_ABI 3u
 typedef struct {
     uint32_t abi_version, struct_bytes, rows,expert_output_f32;
     void *stream;
@@ -20,15 +20,14 @@ typedef struct {
 
 /* TensorFold Qwen4Exp grouped MoE write-back. Inputs are BF16 H and inject,
  * expert outputs [rows,11,2560], F32 route weights [rows,11] and packed
- * logits [rows,513]. The first ten outputs are accumulated in route order;
- * the shared branch uses sigmoid(BF16(logits[512])) and the final expert slot.
- * It preserves the separate BF16 roundings for routed sum, shared product,
- * grouped branch, branch*inject and residual add, then writes HOUT and ordered
- * group sums PSS [rows,10,4]. H/HOUT may alias exactly.
- * expert_output_f32=1 selects source CUDA decode: F32 down outputs, all eleven
- * slot-weight FMAs in order, one BF16 branch rounding and one BF16 residual
- * FMA. Zero preserves the preceding BF16 prefill combination above. Both the
- * plain and fused-normalization entries use the same precision contract.
+ * logits [rows,513]. Router weights include the final shared-expert slot.
+ * Both phases accumulate all eleven slot-weight FMAs in F32 route order,
+ * round the branch once to BF16 and apply one BF16 residual FMA, then write
+ * HOUT and ordered group sums PSS [rows,10,4]. H/HOUT may alias exactly.
+ * expert_output_f32=1 selects F32 down storage for source CUDA decode;
+ * zero selects BF16 down storage for prefill. Logits retain their borrowed
+ * descriptor/validation contract; write-back does not recompute shared gating.
+ * Plain and fused-normalization entries have the same precision contract.
  * A nonzero immutable device fault suppresses every read/write. All spans and
  * the stream are borrowed through completion; submission does not wait or allocate. */
 lie_status lie_cuda_qwen4exp_hc_grouped_layout(

@@ -36,8 +36,10 @@ through `feature/dgx-spark@89eb38d9`'s `hc.cu`/`hc_write_norm.cu`: eleven ordere
 slot-weight FMAs, one BF16 branch rounding and compiled-artifact BF16 residual
 FMA. Numerical files retain `MIT AND Apache-2.0` and the recorded TensorFold
 licenses/notices. C17 precision/span/phase/workspace contracts and the fixture
-are first-party MIT. Prefill retains its previously attributed Metal-derived
-combination. The fixture compares decode against the unchanged qualified
+are first-party MIT. HC semantic ABI3 now adapts the same eleven-slot CUDA
+combination and residual FMA to BF16 prefill down storage, replacing the
+preceding attributed Metal-derived separate roundings. The fixture compares
+both phases' plain/fused entries against the unchanged qualified
 generic CUDA kernel and contains a precision witness; it is not an independent
 model quality oracle. No new upstream, DS4 or sibling-workspace artifact, model
 conversion or resident-weight format change is introduced.

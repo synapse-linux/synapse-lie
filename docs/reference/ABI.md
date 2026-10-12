@@ -2250,6 +2250,17 @@ Trial schema v1 adds `expert_decode` to record that choice. Prefill remains on
 its existing path regardless of the option. Numerical/functionality evidence
 does not qualify separate PP/TG performance or original-reference quality.
 
+HC grouped ABI3 retains ABI2's layout, storage flag, span validation and
+borrowed lifetimes, while adopting source CUDA combination for BF16 prefill
+too: all eleven router weights enter ordered F32 FMAs, the branch rounds once
+to BF16 and residual blending uses one BF16 FMA. `expert_output_f32` selects
+down storage only (0 BF16 prefill,1 F32 decode). Write-back does not recompute
+the shared sigmoid; its logits descriptor retains validation/lifetime rules.
+Plain and fused-normalization entries use the same arithmetic, matching the
+unchanged generic Spark kernel in all42 cases. Earlier ABI2 clients must be
+rebuilt and are rejected. The deliberate prefill rounding correction changes
+functional token IDs; quality and independent PP/TG acceptance remain open.
+
 `lie_cuda_qwen4exp_runtime_begin_window(runtime, ids, rows, mode, logits, error)`
 is the preferred additive client entry. `logits=0` is allowed only for prefill.
 The runtime threads mode through the new explicit compute/decoder state binders
