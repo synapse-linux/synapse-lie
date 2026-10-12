@@ -1,5 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The GLM `ROUTER_MATRIX` 16K BAAB window
+`glm53-router-matrix-core16k-157-20261012-r1` is strongly closed.
+Frozen plan SHA256 is
+`8340ca2ae5b238d3e1782942b4526cc0d551e1f13104af6d58710e7983f378ab`.
+Four original-model requests, two GPU-masked preflights and independent review
+exited 0; all 46 collected artifact hashes verify. Strong closure SHA256 is
+`d3b7ae2acad1460e9adfff1ce64bca9988334d73a78e1b6645bf44309bd552b2`;
+five-FD release SHA256 is
+`dbb561825dee753d792dbc63c14b96ff08c3baf38fabe9a9e67fb10e7b860357`.
+Two external scans found all owned PID/start identities and groups absent,
+KFD empty, ports 8000/19880 free, unchanged model metadata and all five
+original leases reacquired and released. Q2/root received the FINE and the
+exact non-use declaration for its subsequent synthetic attention window.
+No GLM `.157` job, FD, lease, waiter, reservation or future grant remains.
+[Result](../config/glm53-router-matrix-core16k-157-20261012-r1-results.json).
+
 The GLM `BF16_MATRIX` 16K BAAB window
 `glm53-bf16-matrix-core16k-157-20261012-r1` is resource-closed with a
 retained independent-review failure. Frozen plan SHA256 is

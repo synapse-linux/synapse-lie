@@ -1,5 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM F32 router matrix prefill isolated at 16K — 2026-10-12 UTC
+
+Four original-model C1 requests on `.157` changed only `ROUTER_MATRIX` above
+the same BF16-enabled composite. With identical 16K physical IDs, chunk2048,
+TG128 and cache off, ON measured 421.184 versus OFF 379.744 prefill tokens/s
+(+10.913% observed). Both candidate samples exceeded both controls. Decode
+dispatch was unchanged; 12.783 versus 12.786 tokens/s is noncausal. All four
+requests and the revised independent review exited 0; 46/46 collected
+artifacts hash-verified. Strong closure, five original FD release and two
+external scans passed; Q2/root received the final handover. Both arms
+generated 128 tokens but differed at the first generated ID, so task quality
+remains unassessed. The first candidate's first-token/total wall time included
+an unexplained cold interval. A 128K rate comparison remains open.
+[Full result](../config/glm53-router-matrix-core16k-157-20261012-r1-results.json).
+
 ## GLM incremental reviewer accepts valid EOS completion — 2026-10-12 UTC
 
 The reviewer for future 16K C1 comparisons now accepts a successful early

@@ -43,7 +43,7 @@ test the fixed 2K/8K/16K/32K/64K/128K curve.
 | Q2 down load pipeline | `Q2_DOWN_PACKED_PIPELINE` | 128K | Fresh `.157` 16K BAAB: ON 417.035 versus OFF 407.417 PP t/s (+2.361%); both candidate samples above both controls. Retain prefill-only; decode dispatch unchanged |
 | Q2 routed output | `Q2_HALF_OUTPUT` | 16K, 128K | Separate output representation |
 | Routed expert activation/epilogue | `ROUTED_SKIP_PADDED_ACT`, then `ROUTED_FAST_SWIGLU` | 128K or after a source change | Skip-padded ON 417.029 versus OFF 416.648 PP t/s (+0.092%) in fresh 16K BAAB, with overlapping samples. No attributable increment to compose; retain the source option. Fast SwiGLU is separate and untested |
-| Dense matrices | `BF16_MATRIX`, then `ROUTER_MATRIX` | BF16 at 128K; router still untested | BF16 ON 412.369 versus OFF 370.974 PP t/s (+11.159%) in 16K BAAB; all ON samples above all OFF samples. The frozen full PP/TG review failed because OFF stopped decode at 12 tokens, while ON emitted 128. A separate read-only review verified equal 16K prefill work and exit0 in all arms; retain PP-only finding, no TG comparison. Router is a separate shape |
+| Dense matrices | `BF16_MATRIX`, then `ROUTER_MATRIX` | Both at 128K | BF16 ON 412.369 versus OFF 370.974 PP t/s (+11.159%) in 16K BAAB; only prefill is comparable because OFF stopped after 12 generated tokens. Router ON 421.184 versus OFF 379.744 PP t/s (+10.913%) in a separate 16K BAAB; all candidate samples exceed all controls. Router decode dispatch is unchanged |
 | Wide/dense Q8 | `Q8_WIDE_F16` versus `Q8_WIDE_I8_BK4`; `Q8_DENSE_I8_BK4` separately | 16K, 128K | Alternatives and shape-selected route; one-shots inconclusive |
 | mHC fusion | `HC_FUSED_PREFILL`, then `HC_APPLY_FUSED_PREFILL` | 2K, 16K | Connected; earlier composite did not complete |
 | Buffer ownership | `BATCH_FLAT_HC2_ALIAS`, then `BATCH_STAGE_REUSE` | 128K | Stage reuse saves planned 384 MiB; no causal speed gain yet |
@@ -169,3 +169,17 @@ finish reasons differ. A CPU-only replay of the retained BF16 records passes
 with the same +11.159% prefill result and no decode delta; deliberately
 corrupting an EOS call count fails. This does not change the frozen BF16
 reviewer or its historical exit 1.
+
+The [ROUTER_MATRIX 16K comparison](../config/glm53-router-matrix-core16k-157-20261012-r1-results.json)
+held BF16 matrix and every other composite option fixed. The candidate's
+two prefill samples were 422.334/420.041 tokens/s, both above the controls'
+380.052/379.436. Aggregate ON 421.184 versus OFF 379.744 gives an observed
+**+10.913%**. All four original-model requests and the revised independent
+review passed; 46/46 artifacts hash-verified, followed by strong closure,
+five-FD release and two external scans. Both arms emitted 128 tokens, but
+their first generated IDs differed; this is a quality diagnostic, not a
+performance veto. Decode dispatch is identical and its −0.021% measured
+movement is noncausal. The first candidate's first-token and total times
+include an unexplained cold interval, so those wall times are not a stable
+latency improvement. The 16K prefill gain merits a 128K repeat after Q2's
+next coordinated window; isolated percentages cannot be added directly.

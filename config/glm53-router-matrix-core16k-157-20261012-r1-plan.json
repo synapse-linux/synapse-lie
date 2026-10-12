@@ -1,0 +1,245 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "binaries": {
+    "candidate": {
+      "build_id": "glm53-gpu-greedy-decode-candidate-qwen-both-scopes-both-q8-decode-pipeline",
+      "bytes": 3283936,
+      "path": "run/glm53-isolated-pv-head64-20261012/on/synapse-lie-bench",
+      "sha256": "d18b36e0faa69f23d5f9a27774350b82223435c1b58f065e2c80c331d2072375",
+      "staged_path": "candidate/synapse-lie-bench"
+    },
+    "control": {
+      "build_id": "glm53-gpu-greedy-decode-candidate-qwen-both-scopes-both-q8-decode-pipeline",
+      "bytes": 3283808,
+      "path": "run/glm53-isolated-options-20261012/router-matrix-off/synapse-lie-bench",
+      "sha256": "81d19cf901087619b43decda073a2b6ad5f84c0b254952b9b4b5be9874752e49",
+      "staged_path": "parent/synapse-lie-bench"
+    }
+  },
+  "boot": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "command_timeout_seconds_each": 600,
+  "commands": [
+    {
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "16512",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "600000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/candidate-a.jsonl"
+      ],
+      "tag": "candidate-a"
+    },
+    {
+      "argv": [
+        "parent/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "16512",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "600000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/control-a.jsonl"
+      ],
+      "tag": "control-a"
+    },
+    {
+      "argv": [
+        "parent/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "16512",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "600000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/control-b.jsonl"
+      ],
+      "tag": "control-b"
+    },
+    {
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "16512",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "600000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/candidate-b.jsonl"
+      ],
+      "tag": "candidate-b"
+    }
+  ],
+  "coordination_file": "config/glm53-router-matrix-core16k-157-20261012-r1-coordination.json",
+  "cpu_limit_celsius": 98,
+  "future_grant": false,
+  "host": "192.168.5.157",
+  "input_preflights": [
+    {
+      "argv": [
+        "parent/synapse-lie-bench",
+        "--build-info"
+      ],
+      "tag": "preflight-control"
+    },
+    {
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--build-info"
+      ],
+      "tag": "preflight-candidate"
+    }
+  ],
+  "inputs": {
+    "core16k": {
+      "bytes": 78084,
+      "path": "evidence/glm53-existing-bench-input-16384-r1/physical-ids.json",
+      "sha256": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+      "staged_path": "physical-ids.json",
+      "token_count": 16384
+    }
+  },
+  "minimum_available_memory_bytes": 17179869184,
+  "model_path": "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+  "model_stat": [
+    53,
+    786094,
+    96505816384,
+    1787989371366313995,
+    1787989421761133727,
+    1787939182094821252
+  ],
+  "no_quality_gate": true,
+  "predecessor": {
+    "label": "halo-q2-prefill-residual8k-20261012-r1",
+    "release_sha256": "4f654348530e0d067a6438bdbae9524e31fee91a450dc75481e2f14cc9fc5623",
+    "retired_groups": [
+      1003774,
+      1003778
+    ],
+    "retired_identities": [
+      {
+        "pid": 1003774,
+        "start_ticks": 33040785
+      },
+      {
+        "pid": 1003778,
+        "start_ticks": 33040816
+      },
+      {
+        "pid": 1003784,
+        "start_ticks": 33040869
+      },
+      {
+        "pid": 1003889,
+        "start_ticks": 33045423
+      },
+      {
+        "pid": 1003984,
+        "start_ticks": 33049526
+      },
+      {
+        "pid": 1004068,
+        "start_ticks": 33053253
+      },
+      {
+        "pid": 1003779,
+        "start_ticks": 33040818
+      },
+      {
+        "pid": 1003782,
+        "start_ticks": 33040844
+      }
+    ],
+    "strong_closure_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-q2-prefill-residual8k-20261012-r1/strong-closure.json",
+    "strong_closure_sha256": "fafb21ed23dbb0d7005133298b8a5fcd2931a0f58d73ab068ebd432ec9e8487c"
+  },
+  "previous_registry_sha256": "34f3465d49f36906b2bc5261c763694b6dd4387d0d88bae5b20bbd49c3de1bbd",
+  "review_interpretation": "BAAB order compares saved original-model ROUTER_MATRIX ON and OFF binaries. The F32 router batched prefill matrix is the only changed route; decode movement is noncausal. Valid early EOS is accepted, with no cross-arm decode delta when output lengths or finish reasons differ.",
+  "review_requirements": "CPU-only independent review validates exact binary hashes, 16384 physical IDs, C1 core geometry, successful requests, each PP timer and BAAB aggregate. Early EOS is valid. Decode delta is unavailable if lengths or finish reasons differ. Numerical differences are diagnostic, not a performance veto.",
+  "reviewer": "tests/review_glm53_incremental_core16k.py",
+  "reviewer_sha256": "d9d07de47856b0aa44648f9c09114fca28bf81c4b65f12cffc3b874889bc3410",
+  "run_id": "glm53-router-matrix-core16k-157-20261012-r1",
+  "runner": "tools/glm53-incremental-core16k-window.py",
+  "runner_sha256": "3606b930a0281213589f3d42dca887aefa0d29c29488e87e7dec0a716f1d679e",
+  "schema": "synapse-lie.glm53-incremental-core16k-plan.v1",
+  "scope": "Four saved-binary original GLM Q2 C1 16K physical-ID requests in ON/OFF/OFF/ON BAAB order, chunk2048/TG128/cache0. Only LIE_GLM53_ROUTER_MATRIX differs; all other GLM switches and original weights identical. It selects the F32 router matrix only for batched prefill; decode movement is noncausal. No quality gate. Five original FDs before stage through review and strong closure; no remote build, conversion, installation, tuning or cleanup.",
+  "source_pins": {
+    "evidence/glm53-existing-bench-input-16384-r1/physical-ids.json": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+    "tests/review_glm53_incremental_core16k.py": "d9d07de47856b0aa44648f9c09114fca28bf81c4b65f12cffc3b874889bc3410",
+    "tools/glm53-incremental-core16k-window.py": "3606b930a0281213589f3d42dca887aefa0d29c29488e87e7dec0a716f1d679e"
+  },
+  "stage": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-router-matrix-core16k-157-20261012-r1",
+  "user_authorization_basis": "Direct user instruction: test each GLM optimization on .157 when free, including small gains; isolate each prefill or decode increment. This window measures ROUTER_MATRIX at 16K BAAB after Q2 handover.",
+  "window_timeout_seconds": 1800
+}
