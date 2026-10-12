@@ -4,6 +4,36 @@
 
 ## DGX Spark Antirez Qwen3.8 path — October 12, 2026
 
+### Kernel-time triage from existing 8K Nsight captures
+
+I aggregated CUDA kernel durations from the already-collected 8K/context-256K,
+TG16 traces for `qwen38-iq2-readonly-model8k-20261012-r1` and
+`qwen38-wide-prefill-model-20261012-r1`. These are instrumented dispatch
+profiles, not accepted throughput measurements. The binaries select different
+sets of kernels and differ in head/fusion behavior, so the delta is diagnostic
+and cannot be attributed to one isolated kernel. Durations below are summed
+device kernel time, not wall time; CUDA event/capture work outside kernels is
+not represented.
+
+| Kernel family | IQ2 read-only profile | Wide-prefill profile | Triage |
+| --- | ---: | ---: | --- |
+| IQ2 MoE gate/up | 7,656.9 ms (46.5%) | 5,599.3 ms (49.6%) | Largest cost in both. The grouped prefill kernel alone drops from 7,153.2 ms/192 calls to 4,436.4 ms/96 calls; decode calls and routing differ too. Highest priority for a matched, isolated kernel comparison. |
+| Q8 dense projections | 2,921.4 ms (17.7%) | 2,099.3 ms (18.6%) | Second-largest family. The wide path's dense-register prefill accounts for 948.9 ms/432 calls; profile the remaining Q8 variants separately before changing decode. |
+| Q2 MoE down | 2,397.6 ms (14.6%) | 1,335.2 ms (11.8%) | Third-largest. Grouped prefill is 2,291.8 ms/192 calls vs 1,147.7 ms/96 calls. A high-value next candidate after gate/up. |
+| HC readout | 1,813.2 ms (11.0%) | 1,100.6 ms (9.8%) | Material but below the MoE/dense families. |
+| Attention/KV | 661.9 ms (4.0%) | 227.8 ms (2.0%) | Smaller on this 8K prompt; revisit at larger cached contexts where attention work changes. |
+| PLE | 300.1 ms (1.8%) | 188.3 ms (1.7%) | Not the current bottleneck in this trace. |
+| GDN projections/state kernels | 8.8 ms (0.1%) | 8.1 ms (0.1%) | Do not prioritize GDN based on this profile. |
+| All kernels | 16,477.0 ms | 11,282.9 ms | Profiled sum falls 31.5%, but this is not a throughput claim: captures are instrumented, and the binaries change several dispatch/fusion decisions. |
+
+The practical next kernel work is therefore: (1) isolate grouped IQ2 gate/up
+prefill against the Spark reference tile/scheduling choices, (2) measure Q8
+dense prefill variants, (3) isolate Q2 down. Keep decode measurements separate:
+the same family totals mix prefill and generated-token calls. A direct original
+TensorFold-vs-LIE full-model kernel-time comparison is still absent; the
+reference-source comparison above remains the source-level basis. Raw SQLite
+profiles and run receipts are under the two evidence directories named above.
+
 Multi-slot runtime admission now includes the storage needed for joined decode
 table preparation: packed AttnStep HOST/device integer and pointer planes,
 pinned per-slot cache capacities, metadata arrays, joined decode graph rows,
