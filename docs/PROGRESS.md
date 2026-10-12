@@ -12,6 +12,9 @@ IDs, eight calls, no cached tokens, timers and successful request exits;
 there is no decode or total-time comparison. Collection contained 46/46
 verified artifacts, followed by strong closure, release of five original
 FDs and two passing external scans. Q2/root received the FINE handover.
+Both repetitions within each arm produced identical token IDs, but ON and
+OFF diverged from the first generated token. Treat output quality as an
+open diagnostic rather than a prefill-performance veto.
 [Full evidence and limited interpretation](../config/glm53-bf16-matrix-core16k-157-20261012-r1-results.json).
 
 ## GLM routed activation staging isolated at 16K — 2026-10-12 UTC

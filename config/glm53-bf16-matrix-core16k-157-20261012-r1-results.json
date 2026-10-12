@@ -6,7 +6,7 @@
   "decision": {
     "decode": "not comparable: OFF control emitted only 12 tokens and stop, ON emitted 128 and length",
     "prefill": "retain BF16_MATRIX ON; +11.159% observed at16K with both ON samples above both OFF samples; valid prefix work verified, repeat at another context before full-curve claim",
-    "quality": "diagnostic; OFF short stop requires separate output investigation, but does not veto prefill timer comparison"
+    "quality": "diagnostic only: each arm repeats its exact output, but ON and OFF differ at the first generated token and OFF stops after 12. This needs a separate quality investigation; no automatic performance veto."
   },
   "external_scan_sha256": [
     "ef39d5ea79b9e586168ef419e0fff4fc7f92255924ec530a6315a2c0c833cfec",
@@ -34,6 +34,16 @@
     "failure": "control-a: request did not complete with frozen input (control output 12/stop; candidate output 128/length)",
     "full_pp_tg_review_valid": false,
     "stderr_sha256": "a874659dc8fe552cc6d1b66c9b6dc35535c7ced05bc1636e5caa889f985ea99a"
+  },
+  "output_diagnostic": {
+    "candidate_first_token_id": 7941,
+    "candidate_output_tokens": 128,
+    "candidate_runs_identical": true,
+    "control_first_token_id": 50160,
+    "control_output_tokens": 12,
+    "control_runs_identical": true,
+    "first_generated_token_differs_between_arms": true,
+    "quality_qualification": false
   },
   "plan_sha256": "7545f42cd8df3f71ac9cb269e5af1c4cbeb20be0da89009f11f90037aa6711e3",
   "prefill_only_review": {

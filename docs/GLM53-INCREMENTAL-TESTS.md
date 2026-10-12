@@ -157,4 +157,6 @@ timers for all four arms. This supports a **prefill-only** rate comparison;
 decode and total request times cannot be compared. All 46 artifact hashes,
 five-FD release and two external closure scans passed. Numerical and stop
 differences warrant a separate quality investigation but do not erase the
-measured prefill work.
+measured prefill work. Both repetitions within each arm generated identical
+IDs, while the two arms differed at the first generated token (7941 versus
+50160); the divergence is repeatable, not merely a mismatched output length.
