@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: MIT
-# Compile the retained existing first-party benchmark without altering its
-# workload, timing, reactive core, reports or qualified source snapshot.
+# Compile the retained first-party benchmark without altering its workload,
+# success-path timing or reactive core; timeout diagnostics add a partial token
+# count only on failure. Keep the qualified dependency source snapshot frozen.
 set(glm_bench_core "${LIE_ROOT}/.deps/glm53-lie-bench-core")
 file(READ "${LIE_ROOT}/config/glm53-lie-bench-source.json" glm_bench_manifest)
 string(JSON glm_bench_count LENGTH "${glm_bench_manifest}" files)

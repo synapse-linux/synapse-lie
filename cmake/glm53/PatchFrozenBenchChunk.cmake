@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: MIT
-# Preserve the SHA-pinned benchmark snapshot. Build a private copy with one
-# explicit chunk-size control so 2048/4096 can be compared by the same runner.
+# Preserve the SHA-pinned benchmark snapshot. Build a private copy with an
+# explicit chunk-size control and failure-only partial-progress diagnostics;
+# successful request timing and output remain unchanged.
 function(lie_glm53_patch_frozen_bench_chunk source_path output_path)
   file(READ "${source_path}" source)
   macro(replace_exact old new)
@@ -52,6 +53,12 @@ function(lie_glm53_patch_frozen_core_chunk source_path output_path)
   replace_core_exact(
     "if(!started||!core||!wait_core(core,LIE_READY,started+(uint64_t)timeout*1000000u)){snprintf(error,256,\"core readiness failed\");goto done;}"
     "if(!started||!core||!wait_core(core,LIE_READY,started+(uint64_t)timeout*1000000u)){if(core){lie_core_info startup_info={0};lie_core_snapshot(core,&startup_info);if(startup_info.error[0])snprintf(error,256,\"core readiness failed (state=%u): %.190s\",(unsigned)startup_info.state,startup_info.error);else snprintf(error,256,\"core readiness failed (state=%u)\",(unsigned)startup_info.state);}else snprintf(error,256,\"core readiness failed (core creation failed)\");goto done;}")
+  replace_core_exact(
+    "typedef struct { int32_t *prompt;size_t count;bool initialized;int32_t output[LIE_CORE_MAX_OUTPUT];size_t output_count; } witness;"
+    "typedef struct { int32_t *prompt;size_t count;bool initialized;int32_t output[LIE_CORE_MAX_OUTPUT];size_t output_count; } witness;\nstatic void emit_partial(FILE *f,uint64_t begin,uint64_t observed,const consumer *rows,unsigned users) {\n    json_object *o=event(\"partial\"),*jobs=json_object_new_array();number(o,\"elapsed_ns\",observed-begin);\n    if(jobs){for(unsigned i=0;i<users;++i)if(!rows[i].terminal){json_object *job=json_object_new_object();number(job,\"user\",i);number(job,\"generated_tokens\",rows[i].tokens);number(job,\"first_token_ns\",rows[i].first?rows[i].first-rows[i].start:0);number(job,\"last_event_ns\",observed-rows[i].start);json_object_array_add(jobs,job);}json_object_object_add(o,\"jobs\",jobs);}\n    (void)emit(f,o);\n}")
+  replace_core_exact(
+    "if(interrupted||!now()||now()>=deadline){snprintf(error,256,\"interrupted or core deadline exceeded\");goto done;}"
+    "uint64_t observed=now();if(interrupted||!observed||observed>=deadline){snprintf(error,256,\"interrupted or core deadline exceeded\");if(observed>=begin)emit_partial(f,begin,observed,rows,users);goto done;}")
   file(MAKE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/generated")
   file(WRITE "${output_path}" "${source}")
 endfunction()

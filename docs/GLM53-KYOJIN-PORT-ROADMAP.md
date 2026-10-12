@@ -669,19 +669,29 @@ short-row reader adaptation remains open.
 
 The first source-only routed-preparation slice targeted two/three-row MTP
 verification and skipped the separate 288-CTA compaction launch. Its 16K
-candidate timed out before `input` or PP/TG events, so it has no performance
-conclusion. The follow-up broadens the same default-OFF scheduling option to
+candidate timed out without a completed `input` receipt or PP/TG timers, so it
+has no performance conclusion. The follow-up broadens the same default-OFF scheduling option to
 one-row autoregressive decode as well: at one to three rows there are at most
 24 live assignments, while the same original-format IQ2/Q2 kernels, padded
 maps and sentinel initialization remain in use. The larger prefill route is
 unchanged. The new build ID suffix distinguishes this 1–3-row candidate from
 the earlier 2–3-row one. GPU-masked HIP compile and three focused host tests
 pass; the fixture now encodes the source-supported 4096-token planner limit.
-This does not establish a rate. A fresh original-GLM AR comparison is needed
-to test the newly reached decode path. The older MTP timeout remains preserved
-and is not reused as evidence against this change. [Local validation and
-failures](../evidence/glm53-routed-short-prep-1to3-local/validation.json).
-[Prior MTP build receipt](../config/glm53-routed-small-prep-build-20261012.json).
+An original-GLM AR 2K BAAB screen then completed candidate A at PP502.819/TG13.045
+tok/s, but control A exceeded the whole-request 700 s watchdog without job
+retirement or PP/TG timers. The bench writes its physical-input witness after
+generation, so the stalled phase is unknown. The window stopped before the
+other three requests and has no independent performance comparison. Keep the
+candidate unqualified; neither promote nor reject it based on this run. The
+older MTP timeout also remains separate evidence. A separate CPU audit passed
+31 collected hashes and two post-release scans. [AR result](../config/glm53-routed-short-prep-ar-core2k-157-20261012-r1-results.json),
+[local validation and failures](../evidence/glm53-routed-short-prep-1to3-local/validation.json),
+and [prior MTP build receipt](../config/glm53-routed-small-prep-build-20261012.json).
+The timeout path in the frozen bench adapter now emits elapsed time, token
+count and first-token latency only when a request fails its deadline. This
+preserves the successful benchmark event sequence and timing scope while making
+the next timeout diagnostic phase-informative. Its GPU-masked build is recorded
+in [the partial-progress build receipt](../config/glm53-timeout-partial-progress-build-20261012.json).
 
 The next screening order is plain autoregressive GLM first for optimizations
 that reach both AR and MTP. MTP uses the same original GGUF as its target:
