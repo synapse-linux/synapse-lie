@@ -272,6 +272,22 @@ the already measured row-width or mapped/device placement experiments.
 Keep phase-specific prefill changes separate from decode and group the full
 context curve, original-model MTP and task integration at the end.
 
+### Kyojin GEMV transfer boundary
+
+The transferable multi-row weight reuse is already represented by
+`Q8ShortRowsKernel<2|3>`: for two or three MTP rows it loads each original
+Q8_0 weight block once and applies it to every row, while keeping the current
+Q8_1 activation pack and F32 output. Dispatch is limited to I8 mode and
+`m >= 128`; this is source coverage, not evidence of a speedup. Kyojin's
+`exl3_gemv_int8_kernel.cuh` arithmetic is specific to its EXL3 `mul1` affine
+codebook, trellis extraction and Hadamard transform, so copying that dot-product
+formula into GGUF Q8 would be incorrect. The next plausible transfer is launch
+and activation-traffic reduction around the original Q8 path: `prepare()` still
+quantizes activations in a separate kernel before projection. A fused variant
+must avoid recomputing the full-row scale/reduction for every output-row CTA;
+otherwise it trades one launch for duplicated work. Keep it a decode-only
+candidate and require matched end-to-end TG evidence before promotion.
+
 ## Fixed starting point
 
 | Context | Current candidate PP | Current candidate plain TG | Saved parent PP | Saved parent plain TG |
