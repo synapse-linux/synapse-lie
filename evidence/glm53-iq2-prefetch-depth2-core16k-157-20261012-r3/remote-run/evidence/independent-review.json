@@ -1,0 +1,87 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "aggregate": {
+    "candidate": {
+      "decode_per_request_median_tps": 13.593782308257241,
+      "decode_tps": 13.593782168012828,
+      "prefill_per_request_median_tps": 429.0347961378365,
+      "prefill_tps": 429.03470771974736
+    },
+    "control": {
+      "decode_per_request_median_tps": 13.590650136774999,
+      "decode_tps": 13.590650136664271,
+      "prefill_per_request_median_tps": 431.0565427603607,
+      "prefill_tps": 431.0564094588555
+    }
+  },
+  "candidate_delta_percent": {
+    "decode_percent": 0.023045485808714794,
+    "prefill_percent": -0.4690109449123292
+  },
+  "decode_comparison_valid": true,
+  "interpretation": "Report each canonical PP/TG timer, per-arm medians and elapsed aggregate rates, first-token and total time. The candidate is prefill-dispatched: PP is causal and TG is a guard. Numerical/output-ID differences are diagnostic, never a veto. Confirm physical IDs, cache-off geometry, binary identity and actual command exits.",
+  "passed": true,
+  "physical_ids_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5",
+  "quality_gate_used": false,
+  "sample_order": [
+    "control-a",
+    "candidate-a",
+    "candidate-b",
+    "control-b"
+  ],
+  "samples": {
+    "candidate-a": {
+      "arm": "candidate",
+      "bench_sha256": "1fe86c5011756c65b3865052658d97853dc6de83ed954a262ad29b41b0d2d61f",
+      "decode_calls": 128,
+      "decode_ns": 9417026078,
+      "decode_tps": 13.592401564973132,
+      "finish": "length",
+      "first_token_ns": 39847951435,
+      "output_tokens": 128,
+      "prefill_ns": 38170716517,
+      "prefill_tps": 429.22956378623644,
+      "total_ns": 49532328953
+    },
+    "candidate-b": {
+      "arm": "candidate",
+      "bench_sha256": "43ac73417b50226b29c499e7bb39cfbcdd739761c2f38801697e4820278fe74b",
+      "decode_calls": 128,
+      "decode_ns": 9415113266,
+      "decode_tps": 13.59516305154135,
+      "finish": "length",
+      "first_token_ns": 39569994584,
+      "output_tokens": 128,
+      "prefill_ns": 38205388750,
+      "prefill_tps": 428.8400284894366,
+      "total_ns": 49263677039
+    },
+    "control-a": {
+      "arm": "control",
+      "bench_sha256": "b9d95ca3697c11d4188f45cf59c75d93f12a2aa2ff264e853aaa3da0380f63b8",
+      "decode_calls": 128,
+      "decode_ns": 9418266534,
+      "decode_tps": 13.590611344234018,
+      "finish": "length",
+      "first_token_ns": 53482649655,
+      "output_tokens": 128,
+      "prefill_ns": 37987809833,
+      "prefill_tps": 431.2962519299342,
+      "total_ns": 63175262281
+    },
+    "control-b": {
+      "arm": "control",
+      "bench_sha256": "d47311319554f8bf2c500f34c086a28b02f63380212adc7b8624acde177c7098",
+      "decode_calls": 128,
+      "decode_ns": 9418212768,
+      "decode_tps": 13.590688929315979,
+      "finish": "length",
+      "first_token_ns": 39412632599,
+      "output_tokens": 128,
+      "prefill_ns": 38030083141,
+      "prefill_tps": 430.8168335907872,
+      "total_ns": 49110816029
+    }
+  },
+  "schema": "synapse-lie.glm53-iq2-depth2-core16k-review.v1"
+}

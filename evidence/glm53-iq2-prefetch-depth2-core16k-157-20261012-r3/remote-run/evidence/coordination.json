@@ -1,0 +1,24 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "future_grant": false,
+  "peer_declaration_gate_bypassed_by_user": true,
+  "peer_notices": {},
+  "plan_sha256": "0313efd1eeed7f9b2c474b3b7769f3b7fece7a35b4a7660e8ff93b8b38552863",
+  "q2_closed_predecessor": {
+    "future_grant": false,
+    "label": "halo-q2-next-chunk8k-20261012-r1",
+    "no_active_job_or_lease": true,
+    "release_sha256": "9fa3e9b8a63f01efd806bb1141e4781ae571b6b28b86775ac14d6b7f199b6012",
+    "strong_closure_sha256": "d004aa46e7c8ae0e08cbee1bfc9765bb65540cc0ead3de4af2d7d76afa3b75cb"
+  },
+  "run_id": "glm53-iq2-prefetch-depth2-core16k-157-20261012-r3",
+  "runtime_lease_barrier": true,
+  "schema": "synapse-lie.glm53-window-coordination.v1",
+  "user_authorization": {
+    "basis": "Direct user instruction to complete the GLM/Kyojin optimization roadmap and run GLM performance tests on .157 when free. The user supplied the Q2 predecessor FINE; a fresh read-only .157 check at plan freeze found KFD empty, CPU 37.75 C, unchanged model metadata, and the registry tail at the Q2 release. This authorizes this single frozen IQ2 prefill screen only; the five-original-FD and live ownership barriers remain mandatory. No future grant.",
+    "explicit": true,
+    "plan_sha256": "0313efd1eeed7f9b2c474b3b7769f3b7fece7a35b4a7660e8ff93b8b38552863",
+    "run_id": "glm53-iq2-prefetch-depth2-core16k-157-20261012-r3",
+    "scope": "This single frozen four-request IQ2 depth-two original-GLM prefill screen, including two masked preflights, full collection/review/strong closure and five-FD release; no future window."
+  }
+}

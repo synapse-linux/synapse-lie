@@ -39,6 +39,14 @@ chunk2048, TG128 and cache-off contract. Kyojin's published curve is a useful
 directional reference, not a matched baseline. Candidate deltas are measured
 against one fixed parent and are never added arithmetically.
 
+The latest Kyojin-inspired original-IQ2 depth-two prefetch screen used that
+matched contract and changed only `LIE_GLM53_IQ2_PREFETCH_DEPTH2`. The candidate
+measured 429.035 PP / 13.594 TG tok/s against 431.056 / 13.591 for its ABBA
+control (−0.469% PP, +0.023% TG); it is not promoted. This small negative screen
+does not alter the 428.599 tok/s October 11 reference or count toward the 600
+target. The two-request-per-arm result and a first-control first-token outlier
+are documented in [the full result](GLM53-IQ2-PREFETCH-DEPTH2.md).
+
 | Area | PP seconds | TG seconds | Priority | Remaining work |
 | --- | ---: | ---: | --- | --- |
 | Routed IQ2 gate/up | 6.948811 | 1.361882 | P1 | Prefill: add a PF2 raw-weight register ring, then pipeline LDS activation fragments as a separate change. Reuse original IQ2 scales. Decode: adapt weight-load and activation reuse to the reached original-IQ2 vector shape, retaining its own arithmetic. |

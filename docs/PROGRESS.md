@@ -11626,3 +11626,17 @@ and free ports. There is no future grant. [Structured result](../config/glm53-pr
 [per-kernel CSV](../evidence/glm53-prefill-kernel-costs-core16k-157-20261012-r2/kernel-costs.csv).
 Final notices to Q2/main, Qwen3.6 and Strix Point were queued successfully;
 Q2/main subsequently read the closure and confirmed it has no new .157 work.
+
+### Kyojin-inspired original-IQ2 depth-two prefetch screen
+
+The 16K C1/AR ABBA screen on `.157` (`glm53-iq2-prefetch-depth2-core16k-157-20261012-r3`)
+completed all four requests. Candidate aggregate is 429.035 PP / 13.594 TG
+tok/s versus 431.056 / 13.591 for control: −0.469% PP and +0.023% TG.
+It is not promoted; no quality/output gate was used. The CPU review passed and
+all 37 remote inventory hashes verify. Strong closure SHA256
+`68bac5e7cfc25eae3452db579e82f9021444dd4fabf8959cab0950a8b034b8a5`, release
+SHA256 `6865cd2a7f815bc83c4f250c0de3a236049f39860a5cd3ee6449ed6be616ec73`.
+An external post-release check found two empty owned-process/group scans, empty
+KFD, free ports 8000/19880, unchanged model metadata and all five original
+locks reacquired and released. No future grant remains. [Full result and
+evidence](GLM53-IQ2-PREFETCH-DEPTH2.md).
