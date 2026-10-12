@@ -185,6 +185,16 @@ lie_status lie_cuda_qwen4exp_runtime_sampling_configure_slots(
 lie_status lie_cuda_qwen4exp_runtime_sampling_begin(lie_cuda_qwen4exp_runtime *,lie_error *);
 lie_status lie_cuda_qwen4exp_runtime_sampling_advance(
     lie_cuda_qwen4exp_runtime *,uint32_t *ready,int32_t *physical_token_id,lie_error *);
+/* Submit one BF16 logits row per accepted decode-cohort State. Profiles and
+ * absolute sampling positions are selected by physical slot; advance returns
+ * tokens and their slot IDs in the original cohort order. Success consumes the
+ * committed cohort. */
+lie_status lie_cuda_qwen4exp_runtime_cohort_sampling_begin(
+    lie_cuda_qwen4exp_runtime *,lie_error *);
+lie_status lie_cuda_qwen4exp_runtime_cohort_sampling_advance(
+    lie_cuda_qwen4exp_runtime *,uint32_t *ready,uint32_t *slots,
+    uint32_t slot_capacity,int32_t *physical_token_ids,
+    uint32_t token_capacity,uint32_t *count,lie_error *);
 int lie_cuda_qwen4exp_runtime_sampling_fd(const lie_cuda_qwen4exp_runtime *,unsigned kind);
 lie_status lie_cuda_qwen4exp_runtime_snapshot(
     lie_cuda_qwen4exp_runtime *,lie_cuda_qwen4exp_runtime_status *,lie_error *);

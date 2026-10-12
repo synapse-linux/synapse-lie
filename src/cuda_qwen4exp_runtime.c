@@ -1590,6 +1590,92 @@ lie_status lie_cuda_qwen4exp_runtime_sampling_advance(
     *token=selected;*ready=1;return LIE_OK;
 }
 
+lie_status lie_cuda_qwen4exp_runtime_cohort_sampling_begin(
+    lie_cuda_qwen4exp_runtime *r,lie_error *e) {
+    lie_status s=owner(r,e);if(s!=LIE_OK)return s;
+    if(r->phase!=LIE_QWEN4EXP_RUNTIME_READY||!r->committed||!r->wants_logits||
+       r->cohort_count<2u||!r->sampling_configured||!r->sampler||
+       r->sampling_active||r->compute.head.output_f32)
+        return fail(e,LIE_INVALID,"Qwen4Exp cohort sampling requires accepted BF16 logits and an idle configured sampler");
+    int32_t starts[LIE_CUDA_QWEN4EXP_COHORT_MAX_SLOTS+1u];
+    uint64_t positions[LIE_CUDA_QWEN4EXP_COHORT_MAX_SLOTS];
+    uint32_t slots[LIE_CUDA_QWEN4EXP_COHORT_MAX_SLOTS];
+    for(uint32_t i=0;i<r->cohort_count;++i) {
+        lie_cuda_qwen_state_status state={0};
+        s=lie_cuda_qwen_state_snapshot(r->cohort_states[i],&state,e);
+        if(s!=LIE_OK)return s;
+        if(state.phase!=LIE_QWEN_STATE_READY||
+           state.generation!=r->cohort_tickets[i].generation||
+           r->cohort_slots[i]>=r->state_slots)
+            return fail(e,LIE_INVALID,"Qwen4Exp cohort sampling State is not the accepted physical slot");
+        starts[i]=(int32_t)i;slots[i]=r->cohort_slots[i];
+        positions[i]=state.position;
+    }
+    starts[r->cohort_count]=(int32_t)r->cohort_count;
+    lie_cuda_sampling_streams_args args={
+        .abi_version=LIE_CUDA_SAMPLING_STREAMS_ABI,
+        .struct_bytes=sizeof(args),.streams=r->cohort_count,
+        .source_rows=r->cohort_count,.single=0u,
+        .logits=r->compute.head.logits,.guard=r->compute.completion_status,
+        .starts=starts,.slots=slots,.positions=positions};
+    lie_cuda_sampling_streams_ticket ticket={0};
+    s=lie_cuda_sampling_streams_begin(r->sampler,&args,&ticket,e);
+    if(s==LIE_OK) {
+        r->sampling_ticket=ticket;r->sampling_active=1u;return LIE_OK;
+    }
+    lie_cuda_sampling_streams_status sampler_state={0};
+    if(lie_cuda_sampling_streams_snapshot(r->sampler,&sampler_state,NULL)==LIE_OK&&
+       sampler_state.phase!=LIE_SAMPLE_STREAMS_IDLE) {
+        r->sampling_ticket=ticket;r->sampling_active=1u;
+    }
+    return s;
+}
+
+lie_status lie_cuda_qwen4exp_runtime_cohort_sampling_advance(
+    lie_cuda_qwen4exp_runtime *r,uint32_t *ready,uint32_t *slots,
+    uint32_t slot_capacity,int32_t *tokens,uint32_t token_capacity,
+    uint32_t *count,lie_error *e) {
+    lie_status s=owner(r,e);if(s!=LIE_OK)return s;
+    if(!ready||!slots||!tokens||!count||
+       (uintptr_t)ready%_Alignof(uint32_t)||
+       (uintptr_t)slots%_Alignof(uint32_t)||
+       (uintptr_t)tokens%_Alignof(int32_t)||
+       (uintptr_t)count%_Alignof(uint32_t)||
+       r->phase!=LIE_QWEN4EXP_RUNTIME_READY||!r->committed||
+       !r->sampling_active||!r->sampler||r->cohort_count<2u||
+       slot_capacity<r->cohort_count||token_capacity<r->cohort_count)
+        return fail(e,LIE_INVALID,"Invalid Qwen4Exp cohort sampling advance or output spans");
+    const size_t output_bytes=(size_t)r->cohort_count*sizeof(uint32_t);
+    const size_t token_bytes=(size_t)r->cohort_count*sizeof(int32_t);
+    if(host_overlap(ready,sizeof(*ready),slots,output_bytes)||
+       host_overlap(ready,sizeof(*ready),tokens,token_bytes)||
+       host_overlap(ready,sizeof(*ready),count,sizeof(*count))||
+       host_overlap(slots,output_bytes,tokens,token_bytes)||
+       host_overlap(slots,output_bytes,count,sizeof(*count))||
+       host_overlap(tokens,token_bytes,count,sizeof(*count)))
+        return fail(e,LIE_INVALID,"Qwen4Exp cohort sampling outputs overlap");
+    *ready=0u;
+    uint32_t done=0;
+    s=lie_cuda_sampling_streams_observe(r->sampler,r->sampling_ticket,&done,e);
+    if(s!=LIE_OK)return s;
+    if(!done)return LIE_OK;
+    int32_t selected[LIE_CUDA_QWEN4EXP_COHORT_MAX_SLOTS];
+    s=lie_cuda_sampling_streams_take(r->sampler,r->sampling_ticket,selected,
+        r->cohort_count,e);
+    if(s!=LIE_OK)return s;
+    r->sampling_ticket=(lie_cuda_sampling_streams_ticket){0};r->sampling_active=0u;
+    for(uint32_t i=0;i<r->cohort_count;++i)
+        if(selected[i]<0||(uint32_t)selected[i]>=r->vocabulary)
+            return fail(e,LIE_BACKEND_FAILED,"Qwen4Exp cohort sampler returned an ID outside the physical vocabulary");
+    for(uint32_t i=0;i<r->cohort_count;++i) {
+        slots[i]=r->cohort_slots[i];tokens[i]=selected[i];
+    }
+    *count=r->cohort_count;*ready=1u;
+    r->cohort_count=0u;r->phase=LIE_QWEN4EXP_RUNTIME_IDLE;
+    r->committed=0u;r->compute_done=0u;
+    return LIE_OK;
+}
+
 int lie_cuda_qwen4exp_runtime_sampling_fd(
     const lie_cuda_qwen4exp_runtime *r,unsigned kind) {
     return r&&r->sampler?lie_cuda_sampling_streams_fd(r->sampler,kind):-1;

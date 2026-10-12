@@ -56,6 +56,19 @@ pass. CUDA compilation, actual overlap on Spark, numerical parity and any
 throughput benefit remain unverified; this change only removes an avoidable
 ordering bubble when the prefix and SSD read overlap successfully.
 
+### MultiDecoder now submits one GPU sampling stream per accepted State
+
+The joined runtime can now sample its contiguous BF16 vocabulary rows through
+the existing `lie_cuda_sampling_streams` owner. It constructs one singleton row
+range per member, selects each immutable profile by physical State slot, and
+uses the accepted State's absolute position for deterministic RNG. Nonblocking
+advance returns paired physical slot/token arrays in cohort order, validating
+capacity and aliasing before it consumes the accepted cohort. This reuses the
+established CUDA sampler and its bounded completion bridge; it adds no sampler
+kernel or CPU numerical fallback. Strict C17 syntax passes. GPU execution,
+sampling distribution/quality, per-request penalty/history wiring and grammar
+integration with cohort output remain open.
+
 The historical wide-prefill trace also exposes CUDA Graph node events, which
 separate that binary's decode replay kernels from its direct prefill kernels.
 Across26 graph replays, the captured kernel sum is2,693.3 ms (103.6 ms/replay).
