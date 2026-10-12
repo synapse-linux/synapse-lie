@@ -1,0 +1,29 @@
+<!-- SPDX-License-Identifier: MIT -->
+# GLM predictor batch priming normalization
+
+`LIE_GLM53_MTP_PRIME_NORMS` is an opt-in experiment, OFF by default. It
+requires MTP admission and changes only the predictor's batched priming path.
+The target-model prefill and ordinary autoregressive decode paths are
+unchanged.
+
+The single-token predictor step normalizes the token embedding with
+`NEXTN_ENORM` and the input hidden state with `NEXTN_HNORM` before
+concatenating them for `NEXTN_EH_PROJ`. Before this change, batched priming
+computed the normalized embedding but concatenated the raw embedding and raw
+hidden state. The selected path now concatenates the normalized embedding and
+an in-place normalized hidden state. The existing batched RMS operation allows
+in-place input/output, uses the same 4096-element width and `1e-5` epsilon,
+and the hidden-state buffer is not read again after the projection.
+
+This asymmetry could affect predictor DSA state when a prompt is primed or an
+accepted prefix is replayed. Whether the correction improves draft acceptance,
+generation rate or output remains unmeasured. It is independent of the
+first-tail history experiment, which regressed decode by 11.468% at 16K and
+remains OFF.
+
+The selected HIP benchmark executable compiles locally with devices masked.
+Session-lifetime, executor-contract and batch-graph CTests pass 3/3 in Debug
+and 3/3 with ASan/UBSan (`ASAN_OPTIONS=detect_leaks=0`). These CPU/fake-GPU
+checks cannot validate original-weight numerical behavior or performance.
+The next qualification is a matched original-Q2 MTP ON/OFF comparison on
+`.157`, using identical physical token IDs and no concurrent GPU owner.

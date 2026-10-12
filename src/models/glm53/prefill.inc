@@ -113,8 +113,15 @@ static lie_status mtp_prime_batch(lie_glm53_session *s,uint32_t position,
         s->global[LIE_GLM53_TOKEN_EMBD],b[GB_TOKENS],n,e);
     if(status==LIE_OK)status=lie_glm53_gpu_rms_batch(s->gpu,b[GB_HC0],
         b[GB_COLLAPSED],s->weights[45][LIE_GLM53_NEXTN_ENORM],4096,n,e);
+#if LIE_GLM53_MTP_PRIME_NORMS
+    if(status==LIE_OK)status=lie_glm53_gpu_rms_batch(s->gpu,b[GB_HC1],
+        b[GB_HC1],s->weights[45][LIE_GLM53_NEXTN_HNORM],4096,n,e);
+    if(status==LIE_OK)status=lie_glm53_gpu_concat_batch(s->gpu,b[GB_FLAT],
+        b[GB_HC0],b[GB_HC1],4096,n,e);
+#else
     if(status==LIE_OK)status=lie_glm53_gpu_concat_batch(s->gpu,b[GB_FLAT],
         b[GB_COLLAPSED],b[GB_HC1],4096,n,e);
+#endif
     if(status==LIE_OK)status=batch_matrix(s,45,LIE_GLM53_NEXTN_EH_PROJ,
         b[GB_COLLAPSED],b[GB_FLAT],n,0,0,NULL,e);
     if(status==LIE_OK)status=lie_glm53_gpu_rms_batch(s->gpu,b[GB_NORM],

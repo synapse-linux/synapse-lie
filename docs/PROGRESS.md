@@ -10712,3 +10712,13 @@ OFF 6.091 t/s (−11.468%); ON accepted fewer drafts and needed more decode
 calls, while prefill dispatch did not change. Generated IDs first differ at
 index117, recorded as a diagnostic without a quality veto. The measured rate
 regression keeps the option OFF. [Samples and receipts](../config/glm53-mtp-first-tail-core16k-157-20261012-r1-results.json).
+
+Source review of the predictor found a separate batch/single-token mismatch:
+batched priming computed normalized nextn embeddings but concatenated raw
+embeddings and hidden states; single-token stepping normalizes both. An opt-in
+`LIE_GLM53_MTP_PRIME_NORMS` branch now uses the normalized pair only for
+batched predictor priming. Local HIP compilation with devices masked succeeds;
+three focused Debug CTests and the same three ASan/UBSan CTests pass. It is
+OFF by default and has no original-model rate result yet. The matched MTP
+device comparison must wait for a free, coordinated `.157` window.
+[Design and limits](GLM53-MTP-PRIME-NORMS.md).
