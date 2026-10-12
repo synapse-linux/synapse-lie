@@ -40,7 +40,7 @@ test the fixed 2K/8K/16K/32K/64K/128K curve.
 | IQ2 scale and prefetch | `IQ2_SCALE_REUSE`, then `IQ2_COMPACT_PREFETCH` | Fresh 16K control repeat, then 128K | Compact prefetch ON 415.139 versus OFF 403.727 PP t/s (+2.827%) in fresh `.157` BAAB; both candidate samples exceed both controls, but controls drift. Retain prefill candidate and repeat before whole-curve promotion. Scale reuse is separate and untested |
 | IQ2 tiling | `IQ2_PAIR80`, then `IQ2_PAIR_ADAPTIVE` | 16K, 128K | Shape alternatives; isolate each |
 | Q2 down tiles | `Q2_DOWN_BM256` | 16K, 128K | −3.19% / +1.06% PP one-shot; context dispatch may be useful |
-| Q2 down load pipeline | `Q2_DOWN_PACKED_PIPELINE` | 16K, 128K | +0.67% PP in one repeat-control screen; original-format isolated 16K pair prepared for confirmation |
+| Q2 down load pipeline | `Q2_DOWN_PACKED_PIPELINE` | 128K | Fresh `.157` 16K BAAB: ON 417.035 versus OFF 407.417 PP t/s (+2.361%); both candidate samples above both controls. Retain prefill-only; decode dispatch unchanged |
 | Q2 routed output | `Q2_HALF_OUTPUT` | 16K, 128K | Separate output representation |
 | Routed expert epilogue | `ROUTED_SKIP_PADDED_ACT`, then `ROUTED_FAST_SWIGLU` | 16K, 128K | Separate kernels; no combined attribution yet |
 | Dense matrices | `BF16_MATRIX`, then `ROUTER_MATRIX` | 16K, 128K | Distinct weight shapes; keep independent |
@@ -114,4 +114,13 @@ t/s (+2.827%), with candidate samples 416.444/413.842 above controls
 408.849/398.732. The controls drifted, so retain the increment but repeat
 before treating its size as stable. Decode dispatch was unchanged (12.785
 versus 12.787 TG t/s). Four requests, independent review, 46/46 artifact
+hashes, five-FD release and both external closure scans passed.
+
+The [Q2 down packed-pipeline 16K comparison](../config/glm53-q2-down-packed-core16k-157-20261012-r1-results.json)
+changed only the original-format routed Q2_K prefill switch. ON measured
+417.035 versus OFF 407.417 PP t/s (+2.361%), with candidate samples
+416.162/417.912 above controls 408.632/406.209. Decode dispatch was
+unchanged (12.784 versus 12.781 TG t/s). Retain the prefill candidate;
+the result is an isolated increment, not a percentage to add to the other
+independent tests. Four requests, independent review, 46/46 artifact
 hashes, five-FD release and both external closure scans passed.

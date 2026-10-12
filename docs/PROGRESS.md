@@ -1,5 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM Q2 down packed pipeline isolated at 16K — 2026-10-12 UTC
+
+The original Q2_K routed-down load pipeline was isolated in four original
+GLM-5.3-Flash Q2 C1 requests on `.157` using 16K physical IDs,
+chunk2048/TG128/cache off. ON measured 417.035 PP t/s versus 407.417 OFF
+(+2.361%); both candidate samples (416.162/417.912) exceeded both controls
+(408.632/406.209). Decode dispatch was identical (12.784 versus 12.781 TG
+t/s). Retain this prefill-only increment; its percentage cannot be added to
+the separately measured IQ2 or PV deltas. All four requests, independent
+review, 46/46 artifact hashes, release of the five original FDs and two
+external closure scans passed. No quality diagnostic veto was applied.
+[Exact samples and closure hashes](../config/glm53-q2-down-packed-core16k-157-20261012-r1-results.json).
+
 ## GLM original-Q8 short-row source candidate — 2026-10-12 UTC
 
 Kyojin's multi-row decoded-weight reuse was adapted as a default-OFF
