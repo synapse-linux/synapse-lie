@@ -4,6 +4,39 @@
 
 ## DGX Spark Antirez Qwen3.8 path — October 12, 2026
 
+Decode down/HC now follows the source CUDA precision boundary: routed Q2 and
+shared Q8 down outputs remain F32, the eleven route weights enter ordered F32
+FMAs, the combined branch rounds once to BF16, and residual blending uses one
+BF16 FMA. The runtime binds this path only for explicit DECODE. PREFILL retains
+its preceding BF16 down outputs and separate routed/shared combination. State
+binding, workspace planning and FFN composition agree on the precision flag,
+including one-row prefill; the larger decode scratch is accounted before use.
+No resident weight encoding, thread, stream or synchronization is added.
+
+Nine focused CPU tests pass normally and with ASan/UBSan, and seven strict C17
+units pass syntax checks. On dedicated `.158`, two CUDA/21 C affected linked
+units and one fixture compile while119 original link inputs and unchanged
+archive members remain verified. All42 GPU HC cases pass:26 retained BF16
+cases and16 F32 cases compared to the qualified generic Spark CUDA kernel.
+Residual, ordered PSS and normalization match bit-for-bit across four norm
+encodings and in-place/out-of-place operation; sticky faults suppress writes.
+The F32 fixtures include a witness that premature BF16 slot rounding changes
+the result. The original-model functional2048+1/TG4 case also exits0.
+Its first output, produced by unchanged prefill, remains token11. Subsequent
+decode IDs change: the preceding `[11,68,11,13]` becomes `[11,11,68,0]`.
+The functional gate verifies execution/phase transition, not token parity or
+quality for this deliberate precision change.
+[Collection review](../evidence/qwen38-antirez-dgxspark/qwen38-decode-f32-build-numeric-20261012-r1/collection-review.json)
+verifies16 collected hashes and1023 source hashes. The new client SHA256 is
+`606ec0de151daa2200b5a623cc85db30c9517e623c997913f84893d43917eb75`.
+Release02:17:30 UTC and fresh two-scan closure find owned groups absent,
+compute empty, model metadata unchanged and the original lease free. No future
+grant remains. This closes the decode precision/weighted-combine source gap;
+prefill's separate combination still differs from the source CUDA eleven-slot
+sum/FMA sequence. Source expert work assignment, routing, decode staging,
+original-reference quality and separate PP/TG performance remain open. The
+existing ten/four hardware checklists retain their scope and numbering.
+
 Explicit execution phase now crosses the C17 runtime, all48 layers, PLE,
 HC/router/shared projections, expert dispatch and final head. The model client
 uses `runtime_begin_window(..., mode, logits, ...)`; it marks every prompt
@@ -41,7 +74,8 @@ compute empty, model metadata unchanged and original lease free. The first
 R2 SSH timeout occurred before staging; its log and authoritative absence
 witness are retained. No future grant remains. This is functional transition
 evidence, without reference-token/quality or performance acceptance. Separate
-PP/TG acceptance and source decode staging/work assignment/precision remain open.
+PP/TG acceptance and source decode staging/work assignment remain open; the
+subsequent decode precision increment above closes that recorded gap.
 
 The IQ2_XXS/Q2_K numerical algorithms are now adapted and pass separate
 prefill/decode GPU oracles. Direct decode uses exact signed IQ2 magnitudes in
@@ -83,9 +117,10 @@ selects its new decode path and keeps the qualified prefill baseline. Unchanged
 or regressed performance in one phase does not reject the other phase's gain.
 An inconclusive measurement remains pending rather than proving no gain.
 Numerical component correctness is separate from either performance decision.
-Source expert work assignment/stores,
-decode down/HC precision boundaries and original-model qualification remain
-open; the existing ten/four hardware-mechanism checklists are unchanged.
+Source expert work assignment/stores, prefill HC combination boundaries and
+original-reference qualification remain open; the existing ten/four
+hardware-mechanism checklists are unchanged. Decode down/HC precision now
+passes the source CUDA comparison recorded above.
 
 The subsequent Q8 numerical adaptation now compiles and passes its component
 GPU gates. Decode multiplies exact signed Q8 operands, resets the dot for each
@@ -208,7 +243,7 @@ do not justify leaving the following implementation differences unresolved.
 | Quantized prefill GEMM | Round dequantized weight to one BF16 operand, one FP32 MMA chain over K (`qmm_prefill.cu`). | Explicit Q8 prefill uses one unsplit K chain at any M and passes all12 shape variants. Grouped IQ2/Q2 single-BF16 operands pass independent prefill oracles with one unsplit K chain. |
 | Expert decode scheduling/stores | Warp units cover 32 output columns, direct register epilogues and vectorized non-allocating weight loads. | Four-warp CTAs cover 64 columns per route; fused gate/up stages final accumulators through shared memory. Raw IQ2 block reuse/read-only codebook are active; source work assignment and store strategy remain different. |
 | Routing | Build the shared expert route plan for decode and prefill. | Explicit prefill groups routes, including one token; decode follows direct expert IDs. Grouped decode remains a source scheduling difference. |
-| Down/weighted-combine precision | Decode down retains F32 contributions until HC weighted combination; prefill uses BF16. | Down emits BF16 for both modes before grouped weighted combination. This is an actual rounding-boundary difference, separate from stored Q2 weight type. |
+| Down/weighted-combine precision | Decode down retains F32 contributions; HC combines all11 slots with ordered F32 FMAs, one BF16 branch rounding and one BF16 residual FMA. Prefill down uses BF16. | Decode now matches that source CUDA sequence and passes16 independent GPU cases plus model functional transition. Prefill down remains BF16, but its separate routed/shared combination and product/add roundings still differ from source CUDA's11-slot/FMA sequence. |
 | Shared numerical mechanisms | GDN/QSA/PLE, graph capture, split-K and HC reductions/fusions. | Imported kernels and adapted paths execute in traces; preserved current tokens establish checkpoint preservation, not complete original-reference numerical parity. |
 | Request/controller integration | Serial request/prefix retention, full sampling and optional startup policies. | C17 asynchronous PLE/compute/state and decode graphs execute; this headless client uses physical IDs/greedy argmax. Full request/cache/sampler and HTTP binding remain separate integration work. |
 

@@ -75,7 +75,7 @@ lie_status lie_cuda_qwen4exp_moe_enqueue(
         .struct_bytes = sizeof(down), .rows = a->rows, .output_rows = 2560u,
         .physical_k = 768u, .logical_k = 640u, .input_stride = 640u,
         .experts = 512u, .top_k = 11u, .shared_expert_id = 512u,
-        .input_per_route = 1u, .output_bf16 = 1u,
+        .input_per_route = 1u, .output_bf16 = grouped_prefill,
         .grouped_prefill = grouped_prefill, .stream = a->stream,
         .x = a->routed_activations, .expert_ids = a->expert_ids,
         .output = a->expert_outputs, .status = a->status,
@@ -84,9 +84,9 @@ lie_status lie_cuda_qwen4exp_moe_enqueue(
     st = lie_cuda_qwen4exp_expert_enqueue_view_sticky(&a->down_experts, &down, e);
     if (st != LIE_OK) return st;
     st = lie_cuda_qwen4exp_dense_mm_enqueue_with_partials_mode(&a->shared_down,
-        a->rows,640u,a->shared_activations,a->shared_down_output,0u,a->stream,
+        a->rows,640u,a->shared_activations,a->shared_down_output,!grouped_prefill,a->stream,
         a->q8_partials,a->mode,e);
     if (st != LIE_OK) return st;
     return lie_cuda_qwen4exp_moe_pack_shared_enqueue(a->shared_down_output,
-        a->expert_outputs, a->rows, a->stream, e);
+        a->expert_outputs, a->rows, !grouped_prefill, a->stream, e);
 }

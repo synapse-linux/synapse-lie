@@ -181,8 +181,10 @@ lie_status lie_cuda_qwen4exp_moe_plan(
         .shared_gate_logits_bytes = shared_elements * 4u,
         .shared_up_logits_bytes = shared_elements * 4u,
         .shared_activation_bytes = shared_elements * 2u,
-        .shared_down_bytes = shared_elements * (HIDDEN / WIDTH) * 2u,
-        .expert_output_bytes = routed_down_elements * 2u,
+        .shared_down_bytes = shared_elements * (HIDDEN / WIDTH) *
+            (a->mode==LIE_CUDA_QMM_DECODE?4u:2u),
+        .expert_output_bytes = routed_down_elements *
+            (a->mode==LIE_CUDA_QMM_DECODE?4u:2u),
         .status_bytes = 4u,
         .route_plan = route_plan_sizes
     };
@@ -220,7 +222,9 @@ lie_status lie_cuda_qwen4exp_moe_validate(
         2u, 2u, 2u, native_dense_alignment(a->shared_gate.type),
         native_dense_alignment(a->shared_up.type),
         native_dense_alignment(a->shared_down.type),
-        4u, 4u, 4u, 4u, 4u, 2u, 4u, 4u, 2u, 2u, 2u, 4u,4u
+        4u, 4u, 4u, 4u, 4u, 2u, 4u, 4u, 2u,
+        a->mode==LIE_CUDA_QMM_DECODE?4u:2u,
+        a->mode==LIE_CUDA_QMM_DECODE?4u:2u, 4u,4u
     };
     for (size_t i = 0; i < sizeof(spans) / sizeof(spans[0]); ++i) {
         if(i==sizeof(spans)/sizeof(spans[0])-1u&&!bytes[i]) {

@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Provenance and dependency boundaries
 
+The grouped HC F32 decode path adapts the retained TensorFold CUDA
+`families/qwen4_exp/cuda/glue.py::_hc_writeback` and `hc_fused.py::_write_norm`
+through `feature/dgx-spark@89eb38d9`'s `hc.cu`/`hc_write_norm.cu`: eleven ordered
+slot-weight FMAs, one BF16 branch rounding and compiled-artifact BF16 residual
+FMA. Numerical files retain `MIT AND Apache-2.0` and the recorded TensorFold
+licenses/notices. C17 precision/span/phase/workspace contracts and the fixture
+are first-party MIT. Prefill retains its previously attributed Metal-derived
+combination. The fixture compares decode against the unchanged qualified
+generic CUDA kernel and contains a precision witness; it is not an independent
+model quality oracle. No new upstream, DS4 or sibling-workspace artifact, model
+conversion or resident-weight format change is introduced.
+
 The Qwen4Exp explicit execution-mode propagation is first-party MIT C17
 runtime/binding/contract code. Its Q8 CUDA selector adapts the retained,
 attributed Spark/TensorFold prefill and decode mechanisms to original GGML

@@ -9,6 +9,13 @@ functional run pass; original-reference quality and phase-specific performance
 remain separate gates. A confirmed gain in either phase selects only that
 phase's optimized path, keeping the other qualified baseline. See the current
 [implementation and qualification record](PROGRESS.md#dgx-spark-antirez-qwen38-path--october-12-2026).
+Decode now also retains F32 routed/shared down outputs through the ordered
+eleven-slot HC sum, rounds the branch once and applies one BF16 residual FMA.
+Its16 independent source-CUDA comparisons pass within42 HC GPU cases, as does
+the2048+1/TG4 functional model transition. Prefill retains the preceding BF16
+path; its routed/shared combination still has separate rounding boundaries
+from source CUDA. Neither component correctness nor the functional pass
+qualifies a PP/TG gain or original-reference model quality.
 
 The reference branch `feature/dgx-spark` starts from `develop` and incorporates
 qualified checkpoint `07427b1`. Its owned C17/CUDA text engine executes all 48
@@ -82,9 +89,12 @@ dedicated grouped-versus-direct GPU test now passes on `.158` (1/1), with
 bit-identical synthetic IQ2_XXS gate/up and Q2_K down outputs. This checks
 isolated operators, not a full model forward, and claims no speedup. The readout
 consumes original
-source encodings; the grouped path retains all 11 BF16 down outputs and applies
-TensorFold's BF16 rounding boundaries for routed sum, shared sigmoid/product,
+source encodings. Prefill retains all11 BF16 down outputs and the preceding
+Metal-derived rounding boundaries for routed sum, shared sigmoid/product,
 branch, injection product and residual add before producing ordered PSS groups.
+Explicit decode instead retains F32 routed/shared down outputs, combines all11
+route weights with ordered F32 FMAs, rounds once and uses the source CUDA BF16
+residual FMA. This phase-specific path is selected through HC grouped ABI2.
 The C17 enqueue path uses caller-owned workspaces with checked cross-stage
 aliases on one stream. A recurrent GDN
 subgraph now binds the four separate dense projections, packs their BF16 rows into the

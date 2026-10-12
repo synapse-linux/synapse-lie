@@ -9,6 +9,13 @@ ownership, tickets, asynchronous accept/discard and retirement are unchanged;
 mode controls the numerical dispatch without adding a thread or synchronization.
 CPU/ASan binding checks and the `.158`2048+1/TG4 functional transition pass.
 This does not qualify original-reference output or performance.
+The binder also stages grouped HC `expert_output_f32` with that mode: DECODE
+retains F32 routed/shared down scratch and selects source CUDA eleven-slot
+combination/residual FMA; PREFILL retains BF16 scratch and its preceding
+combination. The MoE/arena plans account four versus two bytes per down value
+before binding. FFN validation rejects a phase/precision mismatch. The42-case
+GPU comparison and2048+1/TG4 model transition pass; state-bank publication and
+loan retirement semantics remain unchanged.
 
 The additive [original physical State/five-slot owner](CUDA-QWEN-SLOTS.md)
 now provides the actual original single CONV/double REC/global PLE layout and

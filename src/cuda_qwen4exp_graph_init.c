@@ -121,6 +121,7 @@ static void init_ffn(lie_cuda_qwen4exp_ffn_args *a,uint32_t rows,float epsilon,
     a->grouped_writeback.abi_version=LIE_CUDA_QWEN4EXP_HC_GROUPED_ABI;
     a->grouped_writeback.struct_bytes=sizeof(a->grouped_writeback);
     a->grouped_writeback.rows=rows;a->grouped_writeback.stream=stream;
+    a->grouped_writeback.expert_output_f32=rows==1u;
     a->grouped_writeback.h=h;a->grouped_writeback.hout=h;
     a->grouped_writeback.pss=pss;
 }

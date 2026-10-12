@@ -33,7 +33,9 @@ lie_status lie_cuda_qwen4exp_ffn_validate(
     const lie_cuda_qwen4exp_hc_readout_args *r = &a->readout;
     const lie_cuda_qwen4exp_moe_args *m = &a->moe;
     const lie_cuda_qwen4exp_hc_grouped_args *w = &a->grouped_writeback;
-    if (r->mode != m->mode || r->rows != m->rows || r->rows != w->rows || r->stream != m->stream ||
+    if (r->mode != m->mode ||
+        w->expert_output_f32!=(m->mode==LIE_CUDA_QMM_DECODE) ||
+        r->rows != m->rows || r->rows != w->rows || r->stream != m->stream ||
         r->stream != w->stream || r->mixed.data != m->x.data ||
         r->injection.data != w->inject.data || r->h.data != w->h.data ||
         r->h.data != w->hout.data || r->pss.data != w->pss.data ||

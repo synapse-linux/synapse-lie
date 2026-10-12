@@ -2053,8 +2053,9 @@ maximum-sized span with a whole-forward lifetime and binds it to those
 operators, including the final HC mixer. The scratch is reused because every
 projection is ordered on the same stream. The nested descriptor layout changes
 are versioned by their public ABI constants: Q8 matmul 5; HC readout 6;
-attention 3; GDN 3; MoE 4; router 3; PLE 2; FFN 4; recurrent layer 5;
-attention layer 4; head 3; decoder 2; and compute 5. Rebuild all consumers of these
+attention 3; GDN 3; MoE 5; router 3; PLE 2; grouped HC 2; FFN 5;
+recurrent layer 6; attention layer 5; head 3; decoder 3; and compute 6.
+Rebuild all consumers of these
 headers together. This contract describes the submitted implementation; CUDA
 compilation and device qualification are separate evidence gates.
 
@@ -2203,6 +2204,23 @@ runtime-options ABI1. Legacy runtime/state convenience entries infer decode
 for one row; legacy dense conveniences retain their M128 boundary. They do not
 replace explicit phase for model clients. There is no thread-local/global
 execution phase, allocation, additional host worker or stream synchronization.
+
+Grouped HC ABI2 uses the former padding word as `expert_output_f32` (0 or1).
+Zero retains the BF16 prefill output/combination contract. One consumes F32
+`expert_outputs[rows,11,2560]`, combines all eleven F32 route weights using
+ordered FMAs, rounds the branch once to BF16 and blends with H using one BF16
+FMA. Its expert span requires four-byte alignment/capacity; zero requires two.
+Both plain and fused-normalization entries share the flag and sticky guard.
+MoE ABI5 plans four-byte routed/shared down outputs for DECODE and two-byte
+outputs for PREFILL. Shared packing copies the matching type without rounding.
+FFN rejects a precision flag inconsistent with explicit execution mode. Graph
+initialization, transactional state binding and workspace binding set it
+coherently; nested consumers use the versions listed above. H/PSS remain
+BF16/F32 and existing aliases/lifetimes remain. The42-case GPU comparison and
+functional2048+1/TG4 transition pass; original-reference quality and independent
+phase performance remain separate gates. Prefill still retains its preceding
+separate routed/shared combination, rather than claiming source CUDA rounding
+parity for that phase.
 
 The wider-prefill implementation keeps those ABI versions and operand/arena
 layouts. For M>128/N>=128/K64-aligned dense shapes, the host plan now reports

@@ -8,7 +8,7 @@
 extern "C" {
 #endif
 
-#define LIE_CUDA_QWEN4EXP_FFN_ABI 4u
+#define LIE_CUDA_QWEN4EXP_FFN_ABI 5u
 typedef struct {
     uint32_t abi_version, struct_bytes;
     lie_cuda_qwen4exp_hc_readout_args readout;

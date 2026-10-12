@@ -30,7 +30,7 @@ lie_status lie_cuda_qwen4exp_hc_grouped_layout(
     lie_cuda_qwen4exp_hc_grouped_sizes *out, lie_error *e) {
     if (!a || !out || a->abi_version != LIE_CUDA_QWEN4EXP_HC_GROUPED_ABI ||
         a->struct_bytes != sizeof(*a) || !a->rows || a->rows > 65535u / ROUTES ||
-        !a->stream)
+        !a->stream || a->expert_output_f32>1u)
         return invalid(e, "Invalid Qwen4Exp grouped HC ABI, row count or stream");
 
     uint64_t rows = a->rows, h_elements, route_elements, pss_elements;
@@ -41,7 +41,7 @@ lie_status lie_cuda_qwen4exp_hc_grouped_layout(
         !multiply(pss_elements, STREAMS, &pss_elements) ||
         h_elements > UINT64_MAX / 2u || route_elements > UINT64_MAX / 4u ||
         pss_elements > UINT64_MAX / 4u ||
-        route_elements > UINT64_MAX / HIDDEN / 2u ||
+        route_elements > UINT64_MAX / HIDDEN / 4u ||
         rows > UINT64_MAX / ROUTER_LOGITS / 4u)
         return invalid(e, "Qwen4Exp grouped HC extent overflows");
 
@@ -49,7 +49,7 @@ lie_status lie_cuda_qwen4exp_hc_grouped_layout(
         .h = h_elements * 2u,
         .pss = pss_elements * 4u,
         .inject = rows * STREAMS * 2u,
-        .expert_outputs = route_elements * HIDDEN * 2u,
+        .expert_outputs = route_elements * HIDDEN * (a->expert_output_f32?4u:2u),
         .route_weights = route_elements * 4u,
         .logits = rows * ROUTER_LOGITS * 4u,
         .fault = 4u
@@ -67,7 +67,7 @@ lie_status lie_cuda_qwen4exp_hc_grouped_validate(
         a->expert_outputs, a->route_weights, a->logits, a->fault};
     const uint64_t bytes[] = {s.h, s.h, s.pss, s.inject, s.expert_outputs,
         s.route_weights, s.logits, s.fault};
-    const unsigned alignment[] = {16u, 16u, 4u, 2u, 2u, 4u, 4u, 4u};
+    const unsigned alignment[] = {16u, 16u, 4u, 2u, a->expert_output_f32?4u:2u, 4u, 4u, 4u};
     const char *const names[] = {"h", "hout", "pss", "inject",
         "expert_outputs", "route_weights", "logits", "fault"};
     for (size_t i = 0; i < sizeof(spans) / sizeof(spans[0]); ++i) {

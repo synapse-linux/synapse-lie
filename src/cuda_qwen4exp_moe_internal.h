@@ -10,7 +10,7 @@ lie_status lie_cuda_qwen4exp_moe_swiglu_enqueue(
     uint32_t rows, uint32_t width, float limit, void *stream, lie_error *);
 lie_status lie_cuda_qwen4exp_moe_pack_shared_enqueue(
     lie_cuda_span shared, lie_cuda_span expert_outputs,
-    uint32_t rows, void *stream, lie_error *);
+    uint32_t rows, uint32_t output_f32, void *stream, lie_error *);
 #ifdef __cplusplus
 }
 #endif

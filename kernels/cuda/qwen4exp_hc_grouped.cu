@@ -5,6 +5,7 @@
 // Retain third_party/tensorfold-v061-path/LICENSE and NOTICE.
 #include "cuda_qwen4exp_hc_internal.h"
 #include "hc_reduce.cuh"
+#include "bf16_vector.cuh"
 #include <cuda_bf16.h>
 #include <cuda_fp16.h>
 #include <cuda_runtime.h>
@@ -33,14 +34,14 @@ __device__ __forceinline__ float norm_weight(
         (float)((const int8_t *)(block+2u))[index%32u];
 }
 
-template<bool NORMALIZE>
+template<bool NORMALIZE,bool EXPERT_F32>
 __global__ void grouped_writeback(lie_cuda_qwen4exp_hc_grouped_args a,
     lie_cuda_qwen4exp_hc_readout_args r) {
     const unsigned row = blockIdx.x, thread = threadIdx.x;
     if (*(const unsigned *)a.fault.data) return;
 
     __shared__ B shared_scale;
-    if (thread == 0) {
+    if constexpr(!EXPERT_F32)if (thread == 0) {
         const float logit = as_float(round_bf16(
             ((const float *)a.logits.data)[(uint64_t)row * LOGITS + LOGITS - 1u]));
         const float sigmoid = 1.0f / (1.0f + expf(-logit));
@@ -55,20 +56,34 @@ __global__ void grouped_writeback(lie_cuda_qwen4exp_hc_grouped_args a,
         const unsigned d = tile * 512u + thread * 4u;
         float routed[4] = {0.f, 0.f, 0.f, 0.f};
         if (d < HIDDEN) {
-            for (unsigned route = 0; route < ROUTED; ++route) {
+            for (unsigned route = 0; route < (EXPERT_F32?ROUTES:ROUTED); ++route) {
                 const float weight = weights[(uint64_t)row * ROUTES + route];
-                const B *y = expert_outputs + ((uint64_t)row * ROUTES + route) * HIDDEN + d;
+                const uint64_t at=((uint64_t)row*ROUTES+route)*HIDDEN+d;
+                float4 values;
+                if constexpr(EXPERT_F32)
+                    values=lie_bf16_vector::load_float4((const float *)a.expert_outputs.data+at);
+                else {
+                    const uint2 bits=lie_bf16_vector::load4(expert_outputs+at);
+                    values=make_float4(lie_bf16_vector::component(bits,0),
+                        lie_bf16_vector::component(bits,1),lie_bf16_vector::component(bits,2),
+                        lie_bf16_vector::component(bits,3));
+                }
                 #pragma unroll
                 for (unsigned j = 0; j < 4; ++j)
-                    routed[j] = __fmaf_rn(as_float(y[j]), weight, routed[j]);
+                    routed[j] = __fmaf_rn(lie_bf16_vector::component(values,j), weight, routed[j]);
             }
-            const B *shared_y = expert_outputs +
-                ((uint64_t)row * ROUTES + ROUTED) * HIDDEN + d;
-            #pragma unroll
-            for (unsigned j = 0; j < 4; ++j) {
-                const B routed_bf16 = round_bf16(routed[j]);
-                const B shared_bf16 = round_bf16(as_float(shared_y[j]) * as_float(shared_scale));
-                branch[tile][j] = round_bf16(as_float(routed_bf16) + as_float(shared_bf16));
+            if constexpr(EXPERT_F32) {
+                #pragma unroll
+                for(unsigned j=0;j<4;++j)branch[tile][j]=round_bf16(routed[j]);
+            } else {
+                const B *shared_y = expert_outputs +
+                    ((uint64_t)row * ROUTES + ROUTED) * HIDDEN + d;
+                #pragma unroll
+                for (unsigned j = 0; j < 4; ++j) {
+                    const B routed_bf16 = round_bf16(routed[j]);
+                    const B shared_bf16 = round_bf16(as_float(shared_y[j]) * as_float(shared_scale));
+                    branch[tile][j] = round_bf16(as_float(routed_bf16) + as_float(shared_bf16));
+                }
             }
         } else {
             #pragma unroll
@@ -95,8 +110,12 @@ __global__ void grouped_writeback(lie_cuda_qwen4exp_hc_grouped_args a,
                 result[j] = round_bf16(0.f);
                 if (column < HIDDEN) {
                     const uint64_t offset = ((uint64_t)row * STREAMS + stream) * HIDDEN + column;
-                    const B product = round_bf16(as_float(branch[tile][j]) * as_float(injection));
-                    result[j] = round_bf16(as_float(h[offset]) + as_float(product));
+                    if constexpr(EXPERT_F32)
+                        result[j]=__hfma(branch[tile][j],injection,h[offset]);
+                    else {
+                        const B product = round_bf16(as_float(branch[tile][j]) * as_float(injection));
+                        result[j] = round_bf16(as_float(h[offset]) + as_float(product));
+                    }
                     hout[offset] = result[j];
                 }
                 values[tile][j] = as_float(result[j]);
@@ -151,14 +170,21 @@ lie_status backend_error(cudaError_t status, lie_error *e) {
 
 extern "C" lie_status lie_cuda_qwen4exp_hc_grouped_kernel(
     const lie_cuda_qwen4exp_hc_grouped_args *a, lie_error *e) {
-    grouped_writeback<false><<<a->rows,128,0,(cudaStream_t)a->stream>>>(
-        *a,lie_cuda_qwen4exp_hc_readout_args{});
+    if(a->expert_output_f32)
+        grouped_writeback<false,true><<<a->rows,128,0,(cudaStream_t)a->stream>>>(
+            *a,lie_cuda_qwen4exp_hc_readout_args{});
+    else
+        grouped_writeback<false,false><<<a->rows,128,0,(cudaStream_t)a->stream>>>(
+            *a,lie_cuda_qwen4exp_hc_readout_args{});
     return backend_error(cudaGetLastError(), e);
 }
 
 extern "C" lie_status lie_cuda_qwen4exp_hc_grouped_norm_kernel(
     const lie_cuda_qwen4exp_hc_grouped_args *a,
     const lie_cuda_qwen4exp_hc_readout_args *r,lie_error *e) {
-    grouped_writeback<true><<<a->rows,128,0,(cudaStream_t)a->stream>>>(*a,*r);
+    if(a->expert_output_f32)
+        grouped_writeback<true,true><<<a->rows,128,0,(cudaStream_t)a->stream>>>(*a,*r);
+    else
+        grouped_writeback<true,false><<<a->rows,128,0,(cudaStream_t)a->stream>>>(*a,*r);
     return backend_error(cudaGetLastError(), e);
 }

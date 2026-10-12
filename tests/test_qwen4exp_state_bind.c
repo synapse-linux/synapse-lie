@@ -364,6 +364,9 @@ int main(void) {
         recurrent[0].recurrent.gdn.rows==1);
     assert(attention[LAYERS-1u].attention.tile_rows==1&&
         attention[LAYERS-1u].attention.selection.rows==1);
+    for(uint32_t i=0;i<LAYERS;++i)
+        assert((i<RECURRENT?recurrent[i].ffn.grouped_writeback.expert_output_f32:
+            attention[i].ffn.grouped_writeback.expert_output_f32)==1u);
 
     /* Explicit one-row prefill must override the legacy row convention. */
     assert(lie_cuda_qwen4exp_decoder_bind_state_mode(&model,&state,
@@ -371,9 +374,11 @@ int main(void) {
     assert(recurrent[0].recurrent.gdn.mode==LIE_GDN_PREFILL&&ple.ple.mode==LIE_CUDA_QMM_PREFILL);
     for(uint32_t i=0;i<LAYERS;++i) {
         if(i<RECURRENT)assert(recurrent[i].attention_readout.mode==LIE_CUDA_QMM_PREFILL&&
-            recurrent[i].ffn.readout.mode==LIE_CUDA_QMM_PREFILL&&recurrent[i].ffn.moe.mode==LIE_CUDA_QMM_PREFILL);
+            recurrent[i].ffn.readout.mode==LIE_CUDA_QMM_PREFILL&&recurrent[i].ffn.moe.mode==LIE_CUDA_QMM_PREFILL&&
+            recurrent[i].ffn.grouped_writeback.expert_output_f32==0u);
         else assert(attention[i].attention.mode==LIE_CUDA_QMM_PREFILL&&
-            attention[i].attention_readout.mode==LIE_CUDA_QMM_PREFILL&&attention[i].ffn.moe.mode==LIE_CUDA_QMM_PREFILL);
+            attention[i].attention_readout.mode==LIE_CUDA_QMM_PREFILL&&attention[i].ffn.moe.mode==LIE_CUDA_QMM_PREFILL&&
+            attention[i].ffn.grouped_writeback.expert_output_f32==0u);
     }
     const lie_cuda_qwen4exp_recurrent_layer_args phase_before=recurrent[0];
     const lie_cuda_qwen4exp_ple_args phase_ple_before=ple;

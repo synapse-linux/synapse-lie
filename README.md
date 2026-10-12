@@ -246,6 +246,11 @@ decode phase through all48 layers, PLE and the final head, including one-row
 prefill chunks. Q8 prefill uses an unsplit K chain; decode retains its separate
 split-K/cluster policy. CPU/sanitizer and CUDA component checks pass; the
 original-model functional qualification is recorded in the progress document.
+Decode now retains F32 routed/shared down outputs until the source CUDA
+eleven-slot weighted HC combination and BF16 residual FMA; prefill retains its
+preceding BF16 path. All42 HC GPU cases and the2048+1/TG4 model transition pass.
+Independent PP/TG performance acceptance and original-reference quality remain
+open; a gain in either phase selects only that phase's optimized path.
 A gain confirmed only for prefill selects that path while decode retains its
 qualified baseline; the corresponding rule applies to a decode-only gain.
 Inconclusive results remain pending, and neither phase rejects a gain in the other.

@@ -1,5 +1,34 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark decode F32 combination qualification — October 12, 2026
+
+The explicit-phase R2 window is collected and strongly closed, with original
+lease free at01:56:52.499155 UTC. Dedicated `.158` owner authorization conditionally
+admits `qwen38-decode-f32-build-numeric-20261012-r1`, frozen plan SHA256
+`a117933c386ccbd8faf96526e1b124f8873ec67907cb1ad3eb6d209d3a988491`.
+Two CUDA/21 C affected linked units and one C fixture rebuild with captured
+flags;119 qualified parent artifacts and unchanged archive members are checked
+and retained. The42-case HC fixture preserves26 BF16 prefill comparisons and
+adds16 F32 decode comparisons against the qualified generic Spark CUDA HC
+kernel, with meaningful precision witnesses, four norm encodings, in-place
+operation and sticky fault. Build is bounded to900 seconds and fixture to300.
+Only after numeric success, one original-model functional2048+1/TG4 case uses
+capacity262144, BF16 KV, no MTP/SSD KV, no warmup and one repetition, with
+90,000MiB device/host accounting bounds and a600-second outer limit. It makes
+no performance or original-reference quality claim. Fresh host/boot/GPU/empty
+compute/model-stat checks and original exclusive nonblocking lease66306:35395086
+precede staging. Firmware-margin thermal and owned ancestry/pidfd observation,
+collection/hash and two-scan closure apply. No `.157`, model payload hash,
+conversion, install, tuning, service, foreign termination or future grant.
+
+The window exits0: all42 HC component cases and the original-model2048+1/TG4
+functional transition pass. All16 collected hashes/1023 source hashes and119
+original link inputs verify, with unchanged archive members preserved.
+Release02:17:30.381019 UTC and fresh two-scan closure find owned groups absent,
+compute empty, model metadata unchanged and the original lease free. No future
+grant remains. Original-reference quality and independent PP/TG performance
+acceptance remain unqualified.
+
 ## Dedicated Spark explicit phase qualification — October 12, 2026
 
 R1 compiles all44 affected units (10 CUDA/34 C) and three C fixtures. Q8,

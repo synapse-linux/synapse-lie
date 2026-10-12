@@ -446,6 +446,7 @@ static lie_status bind_moe(const lie_cuda_qwen4exp_workspace *w,uint32_t family,
     if(s!=LIE_OK)return s;
     a->moe.x=a->readout.mixed;
     a->grouped_writeback.rows=a->readout.rows;
+    a->grouped_writeback.expert_output_f32=a->moe.mode==LIE_CUDA_QMM_DECODE;
     a->grouped_writeback.stream=a->readout.stream;
     a->grouped_writeback.h=a->readout.h;
     a->grouped_writeback.hout=a->readout.h;

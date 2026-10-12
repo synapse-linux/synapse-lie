@@ -2,7 +2,9 @@
 /* GPU comparison: fused residual/norm against separate existing kernels. */
 #include "cuda_qwen4exp_hc_internal.h"
 #include "cuda_qwen4exp_hc_readout_internal.h"
+#include "lie/cuda_hc.h"
 #include <cuda_runtime_api.h>
+#include <math.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -23,6 +25,23 @@ static lie_cuda_span span(allocation a) {return (lie_cuda_span){a.data,a.bytes};
 static uint16_t bf(float x) {
     uint32_t b;memcpy(&b,&x,4);b+=0x7fffu+((b>>16u)&1u);return (uint16_t)(b>>16u);
 }
+static float from_bf(uint16_t x) {
+    uint32_t b=(uint32_t)x<<16u;float f;memcpy(&f,&b,4u);return f;
+}
+/* The decode fixture must distinguish retaining F32 down values from rounding
+ * each slot to BF16. This is a fixture witness, not a CPU model forward. */
+static int precision_witness(const float *experts,const float *weights,uint32_t rows) {
+    for(uint32_t row=0;row<rows;++row)for(uint32_t d=0;d<H;++d) {
+        float full=0.f,rounded=0.f;
+        for(uint32_t route=0;route<11u;++route) {
+            const float x=experts[((size_t)row*11u+route)*H+d];
+            const float w=weights[(size_t)row*11u+route];
+            full=fmaf(x,w,full);rounded=fmaf(from_bf(bf(x)),w,rounded);
+        }
+        if(bf(full)!=bf(rounded))return 1;
+    }
+    return 0;
+}
 static int equal(allocation a,allocation b,const char *name) {
     void *x=malloc(a.bytes),*y=malloc(b.bytes);int ok=0;
     if(x&&y&&a.bytes==b.bytes)ok=check(cudaMemcpy(x,a.data,a.bytes,cudaMemcpyDeviceToHost))&&
@@ -37,19 +56,29 @@ static int poisoned(allocation a) {
     }
     free(x);return ok;
 }
-static int run(uint32_t rows,uint32_t type,uint32_t inplace,cudaStream_t stream) {
+static int run(uint32_t rows,uint32_t type,uint32_t inplace,uint32_t expert_f32,
+    cudaStream_t stream) {
     allocation a[13]={{0}};int ok=0;
     /* H0,H1,O0,O1,P0,P1,N0,N1,experts,inject,norm,weights,logits and fault. */
     allocation fault={0};
     const size_t hbytes=(size_t)rows*W*2u,pbytes=(size_t)rows*CHUNKS*S*4u;
     const size_t nbytes=type==LIE_GGUF_F32?W*4u:type==LIE_GGUF_Q8_0?W/32u*34u:W*2u;
-    uint16_t *h=malloc(hbytes),*experts=malloc((size_t)rows*11u*H*2u),*inject=malloc((size_t)rows*S*2u);
+    const size_t expert_bytes=(size_t)rows*11u*H*(expert_f32?4u:2u);
+    uint16_t *h=malloc(hbytes),*inject=malloc((size_t)rows*S*2u);
+    void *experts=malloc(expert_bytes);
     uint8_t *norm=calloc(1u,nbytes);
     float *weights=malloc((size_t)rows*11u*4u),*logits=calloc((size_t)rows*513u,4u);
     if(!h||!experts||!inject||!norm||!weights||!logits)goto done;
     for(size_t i=0;i<hbytes/2u;++i)h[i]=bf((float)((int)(i%29u)-14)*.03125f);
-    for(size_t i=0;i<(size_t)rows*11u*H;++i)experts[i]=bf((float)((int)(i%37u)-18)*.09375f);
+    for(size_t i=0;i<(size_t)rows*11u*H;++i) {
+        const float x=(float)((int)(i%37u)-18)*.09375f;
+        if(expert_f32)((float *)experts)[i]=x+(float)((int)(i%11u)-5)*.00031f;
+        else ((uint16_t *)experts)[i]=bf(x);
+    }
     for(size_t i=0;i<(size_t)rows*11u;++i)weights[i]=(float)((int)(i%19u)-7)*.037f;
+    if(expert_f32&&!precision_witness(experts,weights,rows)) {
+        fputs("HC decode fixture lacks an F32 precision witness\n",stderr);goto done;
+    }
     for(size_t i=0;i<rows;++i)logits[i*513u+512u]=(float)((int)(i%13u)-6)*.19f;
     for(size_t i=0;i<(size_t)rows*S;++i)inject[i]=bf((float)((int)(i%7u)-2)*.25f);
     for(size_t i=0;i<W;++i) {
@@ -65,11 +94,11 @@ static int run(uint32_t rows,uint32_t type,uint32_t inplace,cudaStream_t stream)
     if(!alloc(&a[0],hbytes,h)||!alloc(&a[1],hbytes,h)||!alloc(&a[2],hbytes,NULL)||
        !alloc(&a[3],hbytes,NULL)||!alloc(&a[4],pbytes,NULL)||!alloc(&a[5],pbytes,NULL)||
        !alloc(&a[6],hbytes,NULL)||!alloc(&a[7],hbytes,NULL)||
-       !alloc(&a[8],(size_t)rows*11u*H*2u,experts)||!alloc(&a[9],(size_t)rows*S*2u,inject)||
+       !alloc(&a[8],expert_bytes,experts)||!alloc(&a[9],(size_t)rows*S*2u,inject)||
        !alloc(&a[10],nbytes,norm)||!alloc(&a[11],(size_t)rows*11u*4u,weights)||
        !alloc(&a[12],(size_t)rows*513u*4u,logits)||!alloc(&fault,4u,&zero))goto done;
     lie_cuda_qwen4exp_hc_grouped_args x={.abi_version=LIE_CUDA_QWEN4EXP_HC_GROUPED_ABI,
-        .struct_bytes=sizeof(x),.rows=rows,.stream=stream,.h=span(a[0]),
+        .struct_bytes=sizeof(x),.rows=rows,.expert_output_f32=expert_f32,.stream=stream,.h=span(a[0]),
         .hout=span(a[inplace?0:2]),.pss=span(a[4]),.expert_outputs=span(a[8]),
         .inject=span(a[9]),.fault=span(fault),.route_weights=span(a[11]),.logits=span(a[12])};
     lie_cuda_qwen4exp_hc_grouped_args y=x;y.h=span(a[1]);y.hout=span(a[inplace?1:3]);y.pss=span(a[5]);
@@ -78,7 +107,16 @@ static int run(uint32_t rows,uint32_t type,uint32_t inplace,cudaStream_t stream)
         .h=x.hout,.pss=x.pss,.normed=span(a[6]),
         .norm={.encoded=span(a[10]),.type=type,.rank=2,.dimensions={H,S}}};
     lie_cuda_qwen4exp_hc_readout_args q=r;q.h=y.hout;q.pss=y.pss;q.normed=span(a[7]);
-    lie_error e={0};lie_status s=lie_cuda_qwen4exp_hc_grouped_kernel(&y,&e);
+    lie_error e={0};lie_status s;
+    if(expert_f32) {
+        /* Compare against the qualified Spark source CUDA implementation,
+         * independently of the grouped/fused kernels under test. */
+        lie_cuda_hc_writeback_args w={.abi_version=LIE_CUDA_HC_ABI,
+            .struct_bytes=sizeof(w),.rows=rows,.dims=H,.streams=S,.mode=2u,
+            .slots=11u,.y_f32=1u,.stream=stream,.h=y.h,.hout=y.hout,.pss=y.pss,
+            .inject=y.inject,.y=y.expert_outputs,.weights=y.route_weights};
+        s=lie_cuda_hc_writeback_guard_enqueue(&w,y.fault,&e);
+    } else s=lie_cuda_qwen4exp_hc_grouped_kernel(&y,&e);
     if(s==LIE_OK)s=lie_cuda_qwen4exp_hc_readout_normed_kernel(&q,&e);
     if(s==LIE_OK)s=lie_cuda_qwen4exp_hc_grouped_norm_kernel(&x,&r,&e);
     if(s!=LIE_OK){fprintf(stderr,"enqueue: %s\n",e.message);goto done;}
@@ -94,7 +132,8 @@ static int run(uint32_t rows,uint32_t type,uint32_t inplace,cudaStream_t stream)
        !check(cudaStreamSynchronize(stream)))goto done;
     ok=poisoned(a[inplace?0:2])&&poisoned(a[4])&&poisoned(a[6]);
 done:
-    if(!ok)fprintf(stderr,"HC grouped/norm failed rows=%u type=%u inplace=%u\n",rows,type,inplace);
+    if(!ok)fprintf(stderr,"HC grouped/norm failed rows=%u type=%u inplace=%u expert_f32=%u\n",
+        rows,type,inplace,expert_f32);
     cudaStreamSynchronize(stream);
     for(size_t i=0;i<13u;++i)if(a[i].data)cudaFree(a[i].data);
     if(fault.data)cudaFree(fault.data);
@@ -106,9 +145,11 @@ int main(void) {
     const uint32_t types[]={LIE_GGUF_F32,LIE_GGUF_F16,LIE_GGUF_BF16,LIE_GGUF_Q8_0};
     const uint32_t rows[]={1u,17u,129u};int ok=1;
     for(size_t t=0;t<4u&&ok;++t)for(size_t r=0;r<3u&&ok;++r)
-        for(uint32_t inplace=0;inplace<2u&&ok;++inplace)ok=run(rows[r],types[t],inplace,stream);
-    for(uint32_t inplace=0;inplace<2u&&ok;++inplace)ok=run(2048u,LIE_GGUF_F32,inplace,stream);
+        for(uint32_t inplace=0;inplace<2u&&ok;++inplace)ok=run(rows[r],types[t],inplace,0u,stream);
+    for(uint32_t inplace=0;inplace<2u&&ok;++inplace)ok=run(2048u,LIE_GGUF_F32,inplace,0u,stream);
+    for(size_t t=0;t<4u&&ok;++t)for(size_t r=0;r<2u&&ok;++r)
+        for(uint32_t inplace=0;inplace<2u&&ok;++inplace)ok=run(rows[r],types[t],inplace,1u,stream);
     const int sync=check(cudaStreamSynchronize(stream)),destroy=check(cudaStreamDestroy(stream));
-    if(ok&&sync&&destroy)puts("{\"scope\":\"synthetic-hc-grouped-norm\",\"cases\":26,\"residual_pss_norm_exact\":true,\"sticky_fault\":true}");
+    if(ok&&sync&&destroy)puts("{\"scope\":\"synthetic-hc-grouped-norm\",\"cases\":42,\"decode_f32_cases\":16,\"decode_spark_reference\":true,\"f32_precision_witness\":true,\"residual_pss_norm_exact\":true,\"sticky_fault\":true}");
     return ok&&sync&&destroy?0:1;
 }

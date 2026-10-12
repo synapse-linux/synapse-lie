@@ -71,7 +71,9 @@ lie_status lie_cuda_qwen4exp_dense_mm_enqueue(
     assert(output_f32 == 1 || output_f32 == 0);
     if (out.data == (void *)(uintptr_t)0x3010) step(expected_grouped?4:3);
     else if (out.data == (void *)(uintptr_t)0x3020) step(expected_grouped?5:4);
-    else if (out.data == (void *)(uintptr_t)0x3050) step(expected_grouped?8:7);
+    else if (out.data == (void *)(uintptr_t)0x3050) {
+        assert(output_f32==!expected_grouped);step(expected_grouped?8:7);
+    }
     else assert(!"unexpected dense projection destination");
     return LIE_OK;
 }
@@ -104,6 +106,7 @@ lie_status lie_cuda_qwen4exp_expert_enqueue_view_sticky(
     (void)e;
     assert(w && a && a->status.data == status && a->stream == stream);
     assert(a->input_per_route && a->grouped_prefill == expected_grouped);
+    assert(a->output_bf16==expected_grouped);
     if(expected_grouped)assert(a->route_plan.rows==expected_rows&&
         a->route_plan.route_tile==0&&a->route_plan.picks.data==a->expert_ids.data);
     step(expected_grouped?7:6); /* OR down faults without clearing gate/up status. */
@@ -112,11 +115,12 @@ lie_status lie_cuda_qwen4exp_expert_enqueue_view_sticky(
 
 lie_status lie_cuda_qwen4exp_moe_pack_shared_enqueue(
     lie_cuda_span shared, lie_cuda_span outputs, uint32_t rows,
-    void *q, lie_error *e) {
+    uint32_t output_f32, void *q, lie_error *e) {
     (void)e;
     assert(shared.data == (void *)(uintptr_t)0x3050);
     assert(outputs.data == (void *)(uintptr_t)0x3060);
     assert(rows == expected_rows && q == stream);
+    assert(output_f32==!expected_grouped);
     step(expected_grouped?9:8);
     return LIE_OK;
 }

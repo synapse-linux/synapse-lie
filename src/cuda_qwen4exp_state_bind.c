@@ -193,6 +193,7 @@ lie_status lie_cuda_qwen4exp_decoder_bind_state_mode(
             r->attention_readout.mode=mode;r->ffn.readout.mode=mode;r->ffn.moe.mode=mode;
             r->attention_writeback.rows=status.rows;r->ffn.readout.rows=status.rows;
             r->ffn.moe.rows=status.rows;r->ffn.grouped_writeback.rows=status.rows;
+            r->ffn.grouped_writeback.expert_output_f32=mode==LIE_CUDA_QMM_DECODE;
             lie_cuda_gdn_args *g=&r->recurrent.gdn;
             g->buffers[LIE_GDN_STATE_IN]=state_layer->recurrent[status.current];
             g->buffers[LIE_GDN_STATE_OUT]=state_layer->recurrent[1u-status.current];
@@ -221,6 +222,7 @@ lie_status lie_cuda_qwen4exp_decoder_bind_state_mode(
             q->ffn.readout.mode=mode;q->ffn.moe.mode=mode;
             q->attention_writeback.rows=status.rows;q->ffn.readout.rows=status.rows;
             q->ffn.moe.rows=status.rows;q->ffn.grouped_writeback.rows=status.rows;
+            q->ffn.grouped_writeback.expert_output_f32=mode==LIE_CUDA_QMM_DECODE;
             lie_cuda_qwen4exp_attention_args *a=&q->attention;
             a->prep.rows=status.rows;a->prep.capacity=cache_capacity;
             a->prep.context=context;a->prep.position=view.position;

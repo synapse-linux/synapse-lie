@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-#define LIE_CUDA_QWEN4EXP_MOE_ABI 4u
+#define LIE_CUDA_QWEN4EXP_MOE_ABI 5u
 typedef struct {
     uint32_t abi_version, struct_bytes, rows, input_stride,mode;
     float swiglu_limit;
@@ -43,8 +43,8 @@ typedef struct {
  * GGUF encoding (Q8_0/F32/F16/BF16); routed gate/up use original IQ2_XXS and
  * routed down uses original Q2_K. All buffers are
  * caller-owned, no allocation or synchronization occurs, and every loan must
- * remain alive through stream completion. `expert_outputs` is BF16
- * [rows,11,2560], including the separate shared expert in slot 10;
+ * remain alive through stream completion. `expert_outputs` and shared down
+ * are F32 for DECODE and BF16 for PREFILL, [rows,11,2560], including the separate shared expert in slot 10;
  * `route_weights` and packed `logits` remain available for the following
  * hyper-connection grouped write-back. Inspect status before publishing
  * outputs; a nonzero value invalidates them. Multi-row calls also require the

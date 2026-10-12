@@ -68,6 +68,8 @@ int main(void) {
     assert(sizes.route_plan.pairs == 11u); /* One-row prefill still groups. */
     args.mode=LIE_CUDA_QMM_DECODE;
     assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_OK);
+    assert(sizes.shared_down_bytes==2560u*4u);
+    assert(sizes.expert_output_bytes==11u*2560u*4u);
     assert(sizes.route_plan.pairs == 0u);
     assert(sizes.route_plan.members_bytes == 0u);
     return 0;
