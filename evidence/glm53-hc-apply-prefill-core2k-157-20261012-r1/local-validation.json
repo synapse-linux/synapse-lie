@@ -1,0 +1,21 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-window-local-validation.v1",
+  "run_id": "glm53-hc-apply-prefill-core2k-157-20261012-r1",
+  "plan_sha256": "cb0683f631c012176a7f3326496d0bc724b1530c71fdfb0e52f2fd6c51a0f456",
+  "reviewer_sha256": "d3a8209efa463554c1634eef75d5bf3df3a0c92dd6608667e8bde6d75c35ebae",
+  "runner_sha256": "689818ba009bb0b2c5d3d36908284a6aaa5163c774b59242b215da716cd24a93",
+  "predecessor_manifest_sha256": "a2688256af49331f7aa3a098d74d6b96cb7d09446c6d8efc6e95be75f31d35ed",
+  "predecessor_strong_closure_sha256": "7fad27527367fca47a9a1651bb3fd2688bc755d82233141c78ffaf36d55cebfa",
+  "predecessor_release_sha256": "a8c00b65e95222224a323c4f1fe428dcc8ad98d59c5ccd98358134d5e383648f",
+  "local_validation": {
+    "test_file": "tests/glm53_hc_apply_plan_validate_test.py",
+    "exit_code": 0,
+    "tests_passed": 5,
+    "tests_failed": 0,
+    "remote_ssh_started": false,
+    "gpu_accessed": false,
+    "model_accessed": false
+  },
+  "scope": "Static plan/pair/coordination/hash/staging validation only; no runtime admission."
+}

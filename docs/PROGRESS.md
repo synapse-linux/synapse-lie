@@ -11044,3 +11044,12 @@ focused C17 `glm53_batch_layout` and `glm53_batch_graph` tests also pass with
 both mHC switches enabled. Their coverage is buffer geometry and graph calls,
 not GPU arithmetic.
 [Build pair and hashes](../config/glm53-hc-apply-prefill-current-r1-build.json).
+
+The canonical 2K C1 ABBA plan is now frozen as
+`glm53-hc-apply-prefill-core2k-157-20261012-r1` (SHA256
+`cb0683f631c012176a7f3326496d0bc724b1530c71fdfb0e52f2fd6c51a0f456`). It
+reuses the exact physical IDs and PP/TG geometry from the argmax screen,
+changes only `HC_APPLY_FUSED_PREFILL`, pins the current binary pair and latest
+Q2 Q8 packed-rows closure, and includes a five-FD pre-stage barrier. Local plan
+validation passes five focused checks. No remote admission or model request
+has been made yet.

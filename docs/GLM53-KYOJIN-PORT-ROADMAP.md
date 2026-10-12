@@ -1398,6 +1398,8 @@ same build. See the [current pair build record](../config/glm53-hc-apply-prefill
 The C17 batch-layout and batch-graph fixtures pass with both mHC switches on;
 they validate buffer sizing and graph invocation only, not arithmetic or
 performance. The next useful step is a fresh, bounded canonical 2K C1 ABBA
-screen once a new GPU window is coordinated. Keep this ahead of repeating the
-sub-threshold argmax screen. If it helps PP but harms TG, retain it strictly on
+screen using the exact current pair. Frozen plan
+`glm53-hc-apply-prefill-core2k-157-20261012-r1` uses the newly completed Q2 Q8
+packed-rows window as its predecessor, carries the five-FD admission barrier,
+and grants no future window. If it helps PP but harms TG, retain it strictly on
 prefill; its dispatch currently leaves decode outside this option.
