@@ -75,6 +75,7 @@ lie_status lie_cuda_qwen4exp_decoder_validate(
         .layer_count=a->layer_count,.ple_layer=config->ple_layer};
     void *stream=NULL;lie_cuda_span residual={0},pss={0};
     uint64_t residual_bytes=0,pss_bytes=0;
+    uint32_t attention_ordinal=0;
     for(uint32_t i=0;i<a->layer_count;++i) {
         const lie_qwen4exp_layer *profile=lie_qwen4exp_gguf_layer(a->model,i);
         if(!profile)return invalid(e,"Qwen4Exp decoder profile omits a scheduled layer");
@@ -83,6 +84,15 @@ lie_status lie_cuda_qwen4exp_decoder_validate(
         lie_status s=layer_validate(&a->layers[i],profile->kind,a->rows,
             &kind,&layer_stream,&h,&h_bytes,&layer_pss,&layer_pss_bytes,e);
         if(s!=LIE_OK)return s;
+        if(kind==LIE_QWEN4EXP_QSA_ATTENTION) {
+            const lie_cuda_qwen4exp_attention_layer_args *op=a->layers[i].operation.attention;
+            if(op->multi_storage) {
+                const lie_cuda_attn_multi_binding *binding=op->multi_storage->binding;
+                if(!binding||binding->layer!=attention_ordinal)
+                    return invalid(e,"Qwen4Exp QSA cohort table ordinal differs from decoder schedule");
+            }
+            ++attention_ordinal;
+        }
         if(attention_readout(&a->layers[i])->mode!=a->mode)
             return invalid(e,"Qwen4Exp decoder layer phase differs from its window");
         if(kind!=profile->kind||!layer_stream||!h.data||!h_bytes||

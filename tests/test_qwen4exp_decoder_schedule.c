@@ -13,6 +13,8 @@ static lie_qwen4exp_config model_config;
 static lie_qwen4exp_layer model_layers[LAYERS];
 static lie_cuda_qwen4exp_recurrent_layer_args recurrent[LAYERS];
 static lie_cuda_qwen4exp_attention_layer_args attention[LAYERS];
+static lie_cuda_attn_multi_binding qsa_bindings[LAYERS];
+static lie_cuda_attn_multi_storage_binding qsa_storage_bindings[LAYERS];
 static int calls[LAYERS+1];
 static size_t call_count;
 static int ple_calls;
@@ -134,6 +136,7 @@ lie_status lie_cuda_qwen4exp_ple_enqueue(const lie_cuda_qwen4exp_ple_args *a,
 static void init(void) {
     model_config=(lie_qwen4exp_config){.stored_layers=LAYERS+1u,
         .trunk_layers=LAYERS,.predictor_layers=1u,.ple_layer=PLE_AT};
+    uint32_t qsa_ordinal=0;
     for(uint32_t i=0;i<LAYERS;++i) {
         model_layers[i].kind=(i%4u==1u)?LIE_QWEN4EXP_QSA_ATTENTION:LIE_QWEN4EXP_RECURRENT;
         if(model_layers[i].kind==LIE_QWEN4EXP_RECURRENT) {
@@ -146,6 +149,14 @@ static void init(void) {
             attention[i].attention_readout.stream=(void *)(uintptr_t)0x4000;
             attention[i].attention_readout.h=(lie_cuda_span){(void *)(uintptr_t)0x8000,128};
             attention[i].attention_readout.pss=(lie_cuda_span){(void *)(uintptr_t)0x9000,32};
+            qsa_bindings[i]=(lie_cuda_attn_multi_binding){
+                .abi_version=LIE_CUDA_ATTN_MULTI_BINDING_ABI,
+                .struct_bytes=sizeof(qsa_bindings[i]),.layer=qsa_ordinal++};
+            qsa_storage_bindings[i]=(lie_cuda_attn_multi_storage_binding){
+                .abi_version=LIE_CUDA_ATTN_MULTI_STORAGE_BINDING_ABI,
+                .struct_bytes=sizeof(qsa_storage_bindings[i]),
+                .binding=&qsa_bindings[i]};
+            attention[i].multi_storage=&qsa_storage_bindings[i];
         }
     }
 }
@@ -178,6 +189,10 @@ int main(void) {
     model_config.predictor_layers=0u;
     assert(lie_cuda_qwen4exp_decoder_validate(&args,&sizes,&error)==LIE_INVALID);
     model_config.predictor_layers=1u;
+    qsa_bindings[5].layer=0u;
+    assert(lie_cuda_qwen4exp_decoder_validate(&args,&sizes,&error)==LIE_INVALID);
+    qsa_bindings[5].layer=1u;
+    assert(lie_cuda_qwen4exp_decoder_validate(&args,&sizes,&error)==LIE_OK);
 
     assert(lie_cuda_qwen4exp_decoder_enqueue_before_ple(&args,&error)==LIE_OK);
     assert(call_count==PLE_AT&&ple_calls==0&&refresh_count==1u);

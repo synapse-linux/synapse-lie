@@ -11096,3 +11096,11 @@ wrapper; removing that stale linker option lets the fixture build. A full
 repository CPU build advances beyond those failures but still stops in separate
 store/checkpoint fixture links (`lie_reasoning_format_init` and
 `lie_penalty_options_valid`). No GPU build or model inference was run.
+
+The 48-layer Q2 decoder now verifies every selected QSA multi-storage binding
+against that layer's attention ordinal in the validated model schedule. A
+cross-wired but individually valid table can no longer direct an attention
+layer into another layer's KV/index cache. The decoder schedule CPU contract
+passes with both the correctly ordered cohort tables and an intentionally
+misbound second table. This closes binding identity validation; construction
+and execution of a joined multi-slot forward remain unimplemented.
