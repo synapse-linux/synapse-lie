@@ -1,0 +1,84 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "aggregate": {
+    "candidate": {
+      "decode_per_request_median_tps": 14.472922717407169,
+      "decode_tps": 14.47292178993505,
+      "prefill_per_request_median_tps": 436.5792949607891,
+      "prefill_tps": 436.5777270908745
+    },
+    "control": {
+      "decode_per_request_median_tps": 14.468464196433814,
+      "decode_tps": 14.468463357661996,
+      "prefill_per_request_median_tps": 452.5686676371912,
+      "prefill_tps": 452.5679729017315
+    }
+  },
+  "build_pair_receipt": "config/glm53-q8-recon-hgemm-codegen-20261013-r2.json",
+  "candidate_delta_percent": {
+    "decode_percent": 0.030814829210545902,
+    "prefill_percent": -3.5332252320755875
+  },
+  "collection_hashes_verified_locally": true,
+  "collection_inventory_entries": 47,
+  "decision": "Keep LIE_GLM53_Q8_RECON_HGEMM OFF in selected profile. This padded default-HIPBLAS route regressed prefill 3.533%; Kyojin per-shape rocBLAS tuning and stable reconstruction reuse remain untested.",
+  "decode_comparison_valid": true,
+  "external_release_check_exit_code": 0,
+  "external_release_check_path": "evidence/glm53-q8-recon-hgemm-core16k-157-20261013-r2/external-release-check.json",
+  "future_grant": false,
+  "geometry": {
+    "cache": "off",
+    "chunk": 2048,
+    "context_capacity": 16512,
+    "mode": "ar",
+    "mtp_draft_tokens": 0,
+    "order": [
+      "control-a",
+      "candidate-a",
+      "candidate-b",
+      "control-b"
+    ],
+    "physical_prompt_tokens": 16384,
+    "suite": "core",
+    "tg": 128,
+    "users": 1
+  },
+  "independent_review_passed": true,
+  "limits": "Two matched requests per arm at 16K; no long-context or statistical qualification; numeric-output quality was not evaluated.",
+  "numerical_quality_evaluated": false,
+  "physical_ids_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5",
+  "plan_sha256": "bc48378e4083679b726167d96d65278144a10bf0ea73852d8a2aed606ce702b2",
+  "quality_gate_used": false,
+  "release_sha256": "2236360713f835c2a02e21dde8f1ed5bb19daec06712a350ecd7c04bb77c4706",
+  "review_exit_code": 0,
+  "run_id": "glm53-q8-recon-hgemm-core16k-157-20261013-r2",
+  "sample_rates": {
+    "candidate-a": {
+      "decode_tps": 14.476586490366044,
+      "finish": "length",
+      "output_tokens": 128,
+      "prefill_tps": 435.7519500859556
+    },
+    "candidate-b": {
+      "decode_tps": 14.469258944448294,
+      "finish": "length",
+      "output_tokens": 128,
+      "prefill_tps": 437.4066398356226
+    },
+    "control-a": {
+      "decode_tps": 14.4649805575264,
+      "finish": "length",
+      "output_tokens": 128,
+      "prefill_tps": 453.1293952906594
+    },
+    "control-b": {
+      "decode_tps": 14.47194783534123,
+      "finish": "length",
+      "output_tokens": 128,
+      "prefill_tps": 452.007939983723
+    }
+  },
+  "schema": "synapse-lie.glm53-q8-recon-hgemm-core16k-result.v1",
+  "strong_closure_sha256": "6e70c027f5b77b071c66f0be7867d23fad9ce13231b2de67bdbe27e0e72dc760",
+  "workload_exit_code": 0
+}

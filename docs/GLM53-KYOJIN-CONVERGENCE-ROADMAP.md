@@ -202,7 +202,7 @@ screen; do not re-run a workload just to repair its local evidence path.
    profile alone, because the fused kernel still performs its normalization
    and packing and may change occupancy.
    [Local receipt](../config/glm53-kda-pack-output-codegen-20261013-r1.json).
-4. **Locally prepared larger Kyojin transfer:** its `LinearEXL3.reconstruct_hgemm` uses
+4. **Measured larger Kyojin transfer:** its `LinearEXL3.reconstruct_hgemm` uses
    temporarily reconstructed F16 weights for sufficiently wide prefill, a
    library GEMM, and an F16 output followed by F32 widening when required.
    Its ROCm path also selects a per-shape rocBLAS solution. Adapt this schedule
@@ -216,13 +216,16 @@ screen; do not re-run a workload just to repair its local evidence path.
    PP separately against the selected W8A8 path. These two GEMM kernels
    currently total 2.293 s/request; activation packing is accounted for
    separately and cannot be assigned wholly to these shapes. Begin with the
-   installed hipBLAS/rocBLAS baseline and tune only if the full operator wins;
-   no weight conversion or persistent cache is required for the first screen.
-   The exact-shape Q8_0 implementation and matched local OFF/ON Release
-   binaries are prepared, with graph/layout/sanitizer checks passed; no
-   original-model rate is yet measured. The first screen uses default
-   HIPBLAS; a negative result would leave Kyojin's per-shape rocBLAS
-   solution search untested. Kyojin's EXL3 representation and
+   installed hipBLAS/rocBLAS baseline, then profile the four stages before
+   spending a separate window on tuning or cache. No model conversion or
+   persistent cache was required for the first screen.
+   The exact-shape Q8_0 implementation passed graph/layout/sanitizer checks.
+   Its original-model 16K ABBA screen measured **452.568→436.578 PP tok/s
+   (−3.533%)** with decode flat; keep the option OFF. This first screen uses
+   default HIPBLAS. Separate unpack/narrow/GEMM/widen time in a bounded
+   candidate trace before deciding whether stable reconstruction reuse or
+   Kyojin's per-shape rocBLAS solution search is the useful next transfer.
+   Kyojin's EXL3 representation and
    rates are not a prediction for Q8_0.
    Kyojin also has an opt-in prefill reconstruction cache (`hadP`, default
    OFF), keyed by weight identity across outer chunks. The selected LIE trace
@@ -235,6 +238,7 @@ screen; do not re-run a workload just to repair its local evidence path.
    a follow-up only if the uncached GEMM route is viable; it cannot improve
    the existing I8 path by itself.
    [Current padded build receipt](../config/glm53-q8-recon-hgemm-codegen-20261013-r2.json),
+   [matched 16K result](../config/glm53-q8-recon-hgemm-core16k-157-20261013-r2-results.json),
    [Pinned Kyojin source](https://github.com/Yamz-Labs/kyojin/blob/9b43d671640f227277dad68002679f9857aba336/exllamav3/modules/quant/exl3.py),
    [ROCm GEMM implementation](https://github.com/Yamz-Labs/kyojin/blob/9b43d671640f227277dad68002679f9857aba336/exllamav3/exllamav3_ext/hgemm.cu).
 5. Re-profile DSA index and sparse PV at 128K. Kyojin's default GLM sparse

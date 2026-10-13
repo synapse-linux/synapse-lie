@@ -77,19 +77,22 @@ the prior kernels. The selected profile and default leave the option OFF.
 The full four-stage operator, including repeated weight reconstruction, must
 beat the current weight/activation packing plus I8 WMMA; the 2.293 s kernel
 subtotal is not a predicted saving. GPU-masked local Release builds and
-focused C17 graph/layout checks pass. Original-weight inference, numerical
-comparison and performance remain unmeasured pending a fresh coordinated
-`.157` admission. The schedule adapts Kyojin's `LinearEXL3.reconstruct_hgemm`
+focused C17 graph/layout checks pass. The coordinated original-weight 16K
+ABBA screen measured **452.568→436.578 PP tok/s (−3.533%)**, while AR TG
+was **14.468→14.473 tok/s**; the option stays OFF. Numerical quality was
+not evaluated or used as a performance gate. The schedule adapts Kyojin's
+`LinearEXL3.reconstruct_hgemm`
 and ROCm library-GEMM selection; its EXL3 packing code was not copied.
 The first screen uses the installed HIPBLAS default heuristic. Kyojin then
-searches rocBLAS solutions by shape and retains same-output winners, so a
-negative default-heuristic result would not reject the tuned version of this
-transfer. A positive result would still require checking the two shapes and
-total request independently before selecting it for prefill.
+searches rocBLAS solutions by shape and retains same-output winners, so this
+negative default-heuristic result does not reject the tuned version of this
+transfer. Reconstruction and GEMM costs need separation before a cache or
+per-shape solution is selected.
 The original unpadded local pair was replaced before GPU qualification because
 it missed Kyojin's ROCm input pitch. Its r1 receipt remains historical;
 the [current matched local build receipt](../config/glm53-q8-recon-hgemm-codegen-20261013-r2.json)
 pins the padded pair.
+[Matched original-model result](../config/glm53-q8-recon-hgemm-core16k-157-20261013-r2-results.json).
 
 Two OFF-by-default, exact-BK4-shape ports are prepared. A `WM2/WN4`
 ownership split keeps BN128 but raised static VGPR **203→235** and LDS load

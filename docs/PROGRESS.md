@@ -12155,8 +12155,8 @@ unpacks original Q8_0 blocks to temporary F16 weights, converts the F32
 activation, calls HIPBLAS F16 GEMM with F32 accumulation, then restores F32
 output. It uses Kyojin's K+64 F16 input pitch and the existing C17-owned
 expert scratch, 112.25 MiB at N2048. AR decode and all other prefill shapes
-retain the old route. The selected
-profile and generic default keep the new route OFF. No model conversion,
+retain the old route. The selected profile and generic default keep the new
+route OFF. No model conversion,
 persistent reconstructed weights or new quantization was introduced.
 
 GPU-masked local gfx1151 Release control/candidate builds pass and differ in
@@ -12176,3 +12176,28 @@ The first unpadded local pair was superseded before original-model testing
 after checking Kyojin's ROCm K+64 input pitch. It remains a historical
 receipt. The padded matched pair and its focused tests are recorded in the
 [current local receipt](../config/glm53-q8-recon-hgemm-codegen-20261013-r2.json).
+
+### GLM original-Q8 reconstruction/GEMM 16K screen — 2026-10-13
+
+The padded candidate and matched control were frozen under plan SHA256
+`bc48378e4083679b726167d96d65278144a10bf0ea73852d8a2aed606ce702b2`.
+The `.157` runner acquired the five original FDs before stage, then completed
+two GPU-masked build preflights, four original-model C1 16K ABBA requests and
+independent review, all exit 0. The same 16,384 physical token IDs,
+context 16,512, chunk 2,048, TG128, cache-off and no-MTP geometry was used
+in every request. Its 47 collected file hashes verify locally. Aggregate PP
+was **452.568→436.578 tok/s (−3.533%)**; AR TG was
+**14.468→14.473 tok/s (+0.031%)**, consistent with an unchanged decode path.
+This comparison did not evaluate numerical quality or use it as an eligibility
+gate. The selected profile keeps the option OFF. It does not rule out
+Kyojin's per-shape rocBLAS tuning or reuse of reconstructed F16 weights.
+
+Strong closure SHA256 is
+`6e70c027f5b77b071c66f0be7867d23fad9ce13231b2de67bdbe27e0e72dc760`;
+five-FD release SHA256 is
+`2236360713f835c2a02e21dde8f1ed5bb19daec06712a350ecd7c04bb77c4706`.
+The external verifier exited 0 with two empty owned-process/group scans,
+empty KFD, ports 8000/19880 free, unchanged model metadata and all five
+original locks reacquired/released. Q2, Qwen3.6 and Point received FINE
+notices; there is no GLM job, FD, lease or future grant on `.157`.
+[Result](../config/glm53-q8-recon-hgemm-core16k-157-20261013-r2-results.json).
