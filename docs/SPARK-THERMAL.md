@@ -1,5 +1,16 @@
 # Dedicated Spark benchmark thermal telemetry
 
+The separately admitted `.156` HTTP service uses a service-only ACPI guard of
+100 C at the owner's direction. All seven firmware ACPI critical trips are
+104.8 C; startup requires at least 4 C between the selected guard and the
+lowest trip, and each observation checks the trip has not changed. This
+service checks the GPU driver's reported thermal headroom with a 5 C guard and
+retains the NVMe sensor limits. The `.156` host has no active
+`dgx-fan-control` service or executable, so this profile does not report fan
+steps. It neither writes sensor limits nor changes cooling or GPU clocks.
+The benchmark profile below and its default limits are unchanged.
+
+
 The owner confirms that `.158` has an installed dynamic fan controller and
 directs using its power level to monitor benchmarks, rather than a generic
 85C stop. `spark-container.py` now explicitly accepts the

@@ -6,12 +6,66 @@ import fcntl
 import hashlib
 import importlib.util
 import json
+import math
 import os
 from pathlib import Path
 import signal
 import socket
 import subprocess
 import time
+
+
+class ServiceThermal:
+    """Service-only ACPI guard with firmware GPU headroom, read-only telemetry."""
+
+    def __init__(self, query, gpu_uuid, acpi_limit_c, thermal_root=Path('/sys/class/thermal')):
+        if type(acpi_limit_c) not in (int, float) or not math.isfinite(acpi_limit_c) or acpi_limit_c != 100:
+            raise RuntimeError('The admitted service ACPI guard must be 100 C')
+        self.query, self.gpu_uuid, self.acpi_limit_c = query, gpu_uuid, float(acpi_limit_c)
+        self.trips = {}
+        for directory in sorted(thermal_root.glob('thermal_zone*')):
+            if (directory / 'type').read_text().strip() != 'acpitz':
+                continue
+            critical = []
+            for kind in sorted(directory.glob('trip_point_*_type')):
+                if kind.read_text().strip() == 'critical':
+                    path = kind.with_name(kind.name[:-5] + '_temp')
+                    value = int(path.read_text()) / 1000
+                    critical.append(value)
+                    self.trips[path] = value
+            if not critical:
+                raise RuntimeError('ACPI zone has no firmware critical trip')
+        if not self.trips or min(self.trips.values()) - self.acpi_limit_c < 4:
+            raise RuntimeError('ACPI guard needs at least 4 C below firmware critical trip')
+
+    def configure(self, sensors):
+        out = []
+        for sensor in sensors:
+            item = dict(sensor)
+            if item['name'] == 'acpitz':
+                item.update(limit_c=self.acpi_limit_c, firmware_critical_c=min(self.trips.values()),
+                            firmware_margin_c=min(self.trips.values())-self.acpi_limit_c,
+                            policy='service-acpi-100-gpu-firmware-margin')
+            out.append(item)
+        return out
+
+    def observe(self, row):
+        for path, value in self.trips.items():
+            if int(path.read_text()) / 1000 != value:
+                raise RuntimeError('ACPI firmware trip changed during service')
+        fields = [s.strip() for s in self.query([
+            'nvidia-smi', '--query-gpu=uuid,temperature.gpu,temperature.gpu.tlimit',
+            '--format=csv,noheader,nounits']).strip().split(',')]
+        if len(fields) != 3 or fields[0] != self.gpu_uuid:
+            raise RuntimeError('Unexpected GPU thermal identity/count')
+        current, margin = float(fields[1]), float(fields[2])
+        if not math.isfinite(current) or not math.isfinite(margin):
+            raise RuntimeError('Invalid GPU thermal telemetry')
+        row.update(thermal_policy='service-acpi-100-gpu-firmware-margin',
+                   gpu_thermal_sample_c=current, gpu_thermal_margin_c=margin,
+                   gpu_thermal_guard_margin_c=5.0)
+        if not 0 <= current <= 150 or margin <= 5:
+            row['violations'].append('GPU firmware thermal margin reached or invalid reading')
 
 
 def main():
@@ -37,6 +91,9 @@ def main():
             raise RuntimeError('Artifact escapes the service release')
         if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
             raise RuntimeError('Service artifact hash mismatch: ' + relative)
+    if 'acpi_limit_c' in plan:
+        observer.THERMAL_MONITOR = ServiceThermal(observer.query, observer.GPU,
+                                                 plan['acpi_limit_c'])
     model = Path(plan['model'])
     def model_stat():
         s = model.stat()

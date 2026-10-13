@@ -1,5 +1,22 @@
 # DS4 / synapse-lie coordination
 
+## .156 LIE service ACPI100 admission — October 13, 2026
+
+After the r2 thermal closure, a fresh read-only preflight found boot
+`7bd02634-13df-4102-b285-587c13eca15b`, unchanged original model metadata,
+original lease66306:8258315 available, both LIE ports free, expected GPU UUID,
+zero compute clients and ACPI firmware critical trips104.8°C. Plan
+`0e7d25f2f23f88e584e801f599b0d1b2d8be1cb036248e8cd857455d077dbcb0`
+was hashed with the new service-only ACPI100 supervisor and the same verified
+server binary. The new release is isolated at `releases/20261013-r3`;
+`synapse-lie-qwen-156-r3.service` is currently LIVE with Restart=no. Its own
+original lease remains held for the lifetime of the service; this is no closure
+or future grant. First post-test check: active, API model ready, 43 thermal
+observations without violations, ACPI limit100, NVMe limits unchanged. No
+.157 use, model conversion, host package installation, fan tuning or foreign
+process termination. Evidence:
+`evidence/qwen38-serving-http-20261013-r1/acpi100-service-20261013-r1/`.
+
 ## Spark HTTP deployment — October 13, 2026
 
 Isolated dependency image: `sha256:01359afa954045ab56e4f9d296d2ba70bcbba26d7193ee921e62985917358d5f`.
@@ -16,8 +33,8 @@ performed. Frozen r2 plan
 held its original own lease66306:8258315 while serving port8000; management
 bound loopback19880. Unit `synapse-lie-qwen-156.service` has Restart=no and
 is not enabled at boot. Original weights remain read-only and unconverted;
-no host dependency installation or foreign process termination. Functional
-HTTP/Pi checks use this admitted running service, not a new GPU window.
+no host dependency installation or foreign process termination. The earlier
+functional HTTP/Pi checks used that admitted r2 service.
 The initial r1 service was stopped and its own children retired before r2.
 Evidence and failed attempts: `evidence/qwen38-serving-http-20261013-r1/`.
 

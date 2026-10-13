@@ -2,6 +2,35 @@
 
 # Development progress
 
+## .156 ACPI guard100 and HTTP prefill — October 13, 2026
+
+The owner raised the .156 service ACPI sensor guard from85 to100°C. The
+firmware critical trip on all seven ACPI zones is104.8°C, leaving4.8°C between
+the service guard and firmware critical. The service-only observer verifies the
+trip on each observation and refuses startup if the margin drops below4°C.
+It uses the GPU driver's thermal headroom with a5°C guard; NVMe keeps its
+reported82.85/85°C limits. The .156 host has no active dgx-fan-control service
+or executable, so this profile does not claim fan-step telemetry. The existing
+Spark benchmark thermal profile is unchanged. Synthetic firmware/driver tests
+pass; no host tuning or fan configuration changed.
+
+Fresh .156 admission verified boot, model metadata, original own lease availability,
+free ports, expected GPU UUID and zero compute clients. Frozen r3 plan
+`0e7d25f2f23f88e584e801f599b0d1b2d8be1cb036248e8cd857455d077dbcb0`
+starts a new transient service with Restart=no. Real telemetry reports ACPI
+limits100°C, GPU driver headroom and unchanged NVMe limits; 43 initial samples
+showed zero violations. The API lists the ready original Q2 model.
+
+An API request using the retained natural-language case confirmed exactly2048
+physical prompt tokens, chunk2048, one completed prefill call and zero cached
+tokens. Thinking was off and output was limited to one token to isolate prefill.
+After one warmup at1015.38 tok/s, three identical API trials measured1108.17,
+1166.10 and1180.76 tok/s: median **1166.10 prefill tok/s** (1756.29ms).
+This is executor prefill time returned in `lie_timings`, not end-to-end HTTP
+latency or a decode result. Evidence:
+`evidence/qwen38-serving-http-20261013-r1/acpi100-service-20261013-r1/` and
+`evidence/qwen38-serving-http-20261013-r1/prefill-api-20261013-r1/`.
+
 ## .156 API prefill request interrupted — October 13, 2026
 
 An API measurement against the already running .156 service used user text
@@ -10,7 +39,7 @@ output cap1. The API did not confirm the final physical count. It received
 no HTTP response: the supervisor retired the service when two ACPI sensors
 reached its configured85.0°C threshold (GPU reading75°C). The run result says
 exit125, owned children absent and own lease released. No restart was attempted.
-There is therefore no current API prefill rate at2048 physical tokens. Prior
+At that time no API prefill rate at2048 physical tokens was available. Prior
 successful API responses measured shorter prompts only:284 tokens at344.36
 prefill tok/s and326 tokens at389.34 prefill tok/s. These are request timing
 records, not a fixed2048 result. The Pi request with1696 input tokens did not
