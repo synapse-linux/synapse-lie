@@ -2,8 +2,7 @@
 # Synapse LIE
 
 The Spark Qwen worktree also provides the shared C17/CUDA executor on
-`http://192.168.5.156:8000/v1`, model `qwen3.8-flash-next-lie`. Local Pi:
-`pi --provider synapse-lie-spark2 --model qwen3.8-flash-next-lie --thinking medium`.
+`http://192.168.5.156:8000/v1`, model `qwen3.8-flash-next-lie`. Local Pi defaults to this provider and model, so start it with `pi`.
 Chat, SSE, reasoning and a Pi read-tool round trip are functionally verified.
 This deployment permits one active sequence, a262144-token configured context
 and4096 output tokens; long-context serving is not qualified by these smoke

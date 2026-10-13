@@ -23,7 +23,11 @@ and reasoning separated into `reasoning_content`. Pi with thinking medium
 passed a complete read-tool round trip and final answer, including thinking
 blocks in both assistant turns. The verified `synapse-lie-spark2` provider was
 added to local Pi configuration, preserving existing providers and a private
-backup. Default HTTP thinking is off; requests enable it through
+backup. Global Pi defaults now select it without CLI model/provider/thinking
+flags; previous `dwarfstar4-157` defaults are backed up. The existing global
+`max` thinking preference resolves to `high` for this model. A normal new Pi
+request selected LIE on .156, returned a reasoning block and answer391. Existing
+sessions may restore their saved model and require a new session or `/model`. Default HTTP thinking is off; requests enable it through
 `chat_template_kwargs.enable_thinking`. A sandbox-only Pi connection failure
 and an early deployment integrity refusal are retained alongside successes.
 Evidence: `evidence/qwen38-serving-http-20261013-r1/`.
