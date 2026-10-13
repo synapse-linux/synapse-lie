@@ -60,6 +60,7 @@ endif()
 option(LIE_GLM53_Q8_WIDE_F16 "Experimental F16 WMMA for the wide GLM Q8 prefill projection" OFF)
 option(LIE_GLM53_Q8_WIDE_I8_BK4 "Experimental four-block I8 WMMA stage for the wide GLM Q8 prefill projection" OFF)
 option(LIE_GLM53_Q8_DENSE_I8_BK4 "Experimental shape-selected four-block I8 stage for dense GLM Q8 prefill" OFF)
+option(LIE_GLM53_Q8_RECON_HGEMM "Experimental original-Q8 F16 reconstruction and library GEMM on two prefill shapes" OFF)
 option(LIE_GLM53_Q8_BK4_WAVE24 "Experimental two-row/four-token wave ownership on exact original-Q8 BK4 prefill shapes" OFF)
 option(LIE_GLM53_Q8_BK4_BN64 "Experimental 64-token tile on exact original-Q8 BK4 prefill shapes" OFF)
 option(LIE_GLM53_Q8_SHORT_ROWS "Experimental original-Q8 shared-weight GEMV for two or three MTP rows" OFF)
@@ -322,6 +323,10 @@ if(LIE_GLM53_KDA_PACK_OUTPUT AND
    (NOT LIE_GLM53_KYOJIN_KDA OR NOT LIE_GLM53_QWEN_MMQ))
   message(FATAL_ERROR "Packed KDA output requires chunk KDA and Qwen Q8 projections")
 endif()
+if(LIE_GLM53_Q8_RECON_HGEMM AND
+   (NOT LIE_GLM53_BATCH_PREFILL OR NOT LIE_GLM53_QWEN_MMQ))
+  message(FATAL_ERROR "Q8 reconstruction GEMM requires batched prefill and Qwen Q8 projections")
+endif()
 if(LIE_GLM53_PV_SUM_IN_PV AND NOT LIE_GLM53_BATCH_PREFILL)
   message(FATAL_ERROR "Sparse PV normalization candidate requires explicit batched prefill")
 endif()
@@ -430,6 +435,7 @@ if(LIE_GLM53_HIP)
   find_package(Threads REQUIRED)
   target_link_libraries(lie_glm53_gpu PRIVATE Threads::Threads lie_glm53_qwen_quant lie_glm53)
   target_compile_definitions(lie_glm53_gpu PRIVATE
+    LIE_GLM53_Q8_RECON_HGEMM=$<BOOL:${LIE_GLM53_Q8_RECON_HGEMM}>
     LIE_GLM53_HC_SPLIT_COLLAPSE_DECODE=$<BOOL:${LIE_GLM53_HC_SPLIT_COLLAPSE_DECODE}>
     LIE_GLM53_HC_FUSED_DECODE=$<BOOL:${LIE_GLM53_HC_FUSED_DECODE}>
     LIE_GLM53_HC_DECODE_WIDE_WARP=$<BOOL:${LIE_GLM53_HC_DECODE_WIDE_WARP}>
@@ -553,6 +559,14 @@ if(LIE_GLM53_HIP)
       LIE_GLM53_Q8_SHORT_ROWS=$<BOOL:${LIE_GLM53_Q8_SHORT_ROWS}>)
     target_link_libraries(lie_glm53_qwen_dense PRIVATE lie_glm53)
     target_link_libraries(lie_glm53_gpu PRIVATE lie_glm53_qwen_dense)
+    if(LIE_GLM53_Q8_RECON_HGEMM)
+      find_package(hipblas REQUIRED)
+      set_source_files_properties("${LIE_ROOT}/src/models/glm53/q8_recon_hgemm.hip.cpp" PROPERTIES LANGUAGE HIP)
+      add_library(lie_glm53_q8_recon_hgemm STATIC
+        "${LIE_ROOT}/src/models/glm53/q8_recon_hgemm.hip.cpp")
+      target_link_libraries(lie_glm53_q8_recon_hgemm PRIVATE lie_glm53 roc::hipblas)
+      target_link_libraries(lie_glm53_gpu PRIVATE lie_glm53_q8_recon_hgemm roc::hipblas)
+    endif()
     set_source_files_properties("${LIE_ROOT}/src/models/glm53/bf16_matrix.hip.cpp" PROPERTIES LANGUAGE HIP)
     add_library(lie_glm53_bf16_matrix STATIC "${LIE_ROOT}/src/models/glm53/bf16_matrix.hip.cpp")
     target_compile_options(lie_glm53_bf16_matrix PRIVATE -ffp-contract=off)
@@ -637,6 +651,7 @@ if(LIE_GLM53_HIP)
     LIE_GLM53_BF16_MATRIX=$<BOOL:${LIE_GLM53_BF16_MATRIX}>
     LIE_GLM53_KYOJIN_KDA=$<BOOL:${LIE_GLM53_KYOJIN_KDA}>
     LIE_GLM53_KDA_PACK_OUTPUT=$<BOOL:${LIE_GLM53_KDA_PACK_OUTPUT}>
+    LIE_GLM53_Q8_RECON_HGEMM=$<BOOL:${LIE_GLM53_Q8_RECON_HGEMM}>
     LIE_GLM53_KYOJIN_KDA_DECODE_GROUP=$<BOOL:${LIE_GLM53_KYOJIN_KDA_DECODE_GROUP}>
     LIE_GLM53_KDA_QKV_DECODE_GROUP=$<BOOL:${LIE_GLM53_KDA_QKV_DECODE_GROUP}>
     LIE_GLM53_BATCH_PREFILL=$<BOOL:${LIE_GLM53_BATCH_PREFILL}>
@@ -745,6 +760,7 @@ if(BUILD_TESTING)
     LIE_GLM53_ROUTER_MATRIX=$<BOOL:${LIE_GLM53_ROUTER_MATRIX}>
     LIE_GLM53_BF16_MATRIX=$<BOOL:${LIE_GLM53_BF16_MATRIX}>
     LIE_GLM53_KYOJIN_KDA=$<BOOL:${LIE_GLM53_KYOJIN_KDA}>
+    LIE_GLM53_Q8_RECON_HGEMM=$<BOOL:${LIE_GLM53_Q8_RECON_HGEMM}>
     LIE_GLM53_KDA_QKV_DECODE_GROUP=$<BOOL:${LIE_GLM53_KDA_QKV_DECODE_GROUP}>
     LIE_GLM53_BATCH_PREFILL=$<BOOL:${LIE_GLM53_BATCH_PREFILL}>
     LIE_GLM53_PREFILL_CHUNK4096=$<BOOL:${LIE_GLM53_PREFILL_CHUNK4096}>
@@ -798,6 +814,7 @@ if(BUILD_TESTING)
     LIE_GLM53_BF16_MATRIX=$<BOOL:${LIE_GLM53_BF16_MATRIX}>
     LIE_GLM53_KYOJIN_KDA=$<BOOL:${LIE_GLM53_KYOJIN_KDA}>
     LIE_GLM53_KDA_PACK_OUTPUT=$<BOOL:${LIE_GLM53_KDA_PACK_OUTPUT}>
+    LIE_GLM53_Q8_RECON_HGEMM=$<BOOL:${LIE_GLM53_Q8_RECON_HGEMM}>
     LIE_GLM53_KDA_QKV_DECODE_GROUP=$<BOOL:${LIE_GLM53_KDA_QKV_DECODE_GROUP}>
     LIE_GLM53_INDEX_CANDIDATE_DIAG=$<BOOL:${LIE_GLM53_INDEX_CANDIDATE_DIAG}>
     LIE_GLM53_BATCH_PREFILL=1 LIE_GLM53_PREFILL_CHUNK4096=$<BOOL:${LIE_GLM53_PREFILL_CHUNK4096}>

@@ -26,3 +26,22 @@ lie_status lie_glm53_dense_plan_make(uint32_t k,uint32_t m,uint32_t n,
     p.scratch_bytes=(p.scratch_bytes+255u)&~(size_t)255u;
     *out=p;return LIE_OK;
 }
+lie_status lie_glm53_q8_recon_plan_make(uint32_t k,uint32_t m,uint32_t n,
+    lie_glm53_q8_recon_plan *out,lie_error *e) {
+    if(!out || n<1024 || n>4096 ||
+       !((k==4096 && m==8192) || (k==8192 && m==4096))) {
+        if(e)snprintf(e->message,sizeof(e->message),
+            "Invalid original-Q8 reconstruction geometry");
+        return LIE_INVALID;
+    }
+    lie_glm53_q8_recon_plan p={0};
+    p.columns=k;p.rows=m;p.tokens=n;
+    p.input_bytes=(size_t)n*k*4;
+    p.output_bytes=(size_t)n*m*4;
+    p.weight_bytes=(size_t)m*(k/32)*34;
+    p.weights_offset=0;
+    p.input_offset=(size_t)m*k*2;
+    p.output_offset=p.input_offset+(size_t)n*k*2;
+    p.workspace_bytes=p.output_offset+(size_t)n*m*2;
+    *out=p;return LIE_OK;
+}

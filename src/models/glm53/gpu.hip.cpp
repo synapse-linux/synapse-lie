@@ -11,6 +11,9 @@
 #include <pthread.h>
 #include <cstdio>
 #include <cstdlib>
+#if LIE_GLM53_Q8_RECON_HGEMM
+#include <hipblas/hipblas.h>
+#endif
 
 struct lie_glm53_gpu_buffer {
     lie_glm53_gpu *owner;
@@ -23,6 +26,9 @@ struct lie_glm53_gpu_buffer {
 };
 struct lie_glm53_gpu {
     hipStream_t stream;
+#if LIE_GLM53_Q8_RECON_HGEMM
+    hipblasHandle_t q8_hgemm;
+#endif
     pthread_t owner;
     lie_glm53_gpu_buffer *buffers;
     bool failed;
@@ -87,6 +93,16 @@ extern "C" lie_status lie_glm53_gpu_open(lie_glm53_gpu **out, lie_error *e) {
     rc=hipSetDevice(0);
     if (rc==hipSuccess) rc=hipStreamCreateWithFlags(&g->stream,hipStreamNonBlocking);
     if (rc!=hipSuccess) { std::free(g); return checked(nullptr,rc,e); }
+#if LIE_GLM53_Q8_RECON_HGEMM
+    hipblasStatus_t blas=hipblasCreate(&g->q8_hgemm);
+    if(blas==HIPBLAS_STATUS_SUCCESS)blas=hipblasSetStream(g->q8_hgemm,g->stream);
+    if(blas!=HIPBLAS_STATUS_SUCCESS) {
+        if(g->q8_hgemm)hipblasDestroy(g->q8_hgemm);
+        hipError_t destroy=hipStreamDestroy(g->stream);std::free(g);
+        if(destroy!=hipSuccess)return checked(nullptr,destroy,e);
+        return fail(e,LIE_BACKEND_FAILED,"Cannot initialize original-Q8 GEMM handle");
+    }
+#endif
     *out=g; return LIE_OK;
 }
 extern "C" lie_status lie_glm53_gpu_close(lie_glm53_gpu **ptr, lie_error *e) {
@@ -101,10 +117,15 @@ extern "C" lie_status lie_glm53_gpu_close(lie_glm53_gpu **ptr, lie_error *e) {
         if (first==hipSuccess) first=rc;
         std::free(b);
     }
+    bool blas_failed=false;
+#if LIE_GLM53_Q8_RECON_HGEMM
+    blas_failed=hipblasDestroy(g->q8_hgemm)!=HIPBLAS_STATUS_SUCCESS;
+#endif
     hipError_t rc=hipStreamDestroy(g->stream);
     if (first==hipSuccess) first=rc;
     std::free(g); *ptr=nullptr;
-    return checked(nullptr,first,e);
+    if(first!=hipSuccess)return checked(nullptr,first,e);
+    return blas_failed?fail(e,LIE_BACKEND_FAILED,"Cannot close original-Q8 GEMM handle"):LIE_OK;
 }
 extern "C" lie_status lie_glm53_gpu_alloc(lie_glm53_gpu *g, size_t bytes, lie_glm53_gpu_buffer **out, lie_error *e) {
     if (!out) return fail(e,LIE_INVALID,"Missing GPU buffer output");
@@ -224,6 +245,9 @@ extern "C" lie_status lie_glm53_gpu_kda_prefill(lie_glm53_gpu *g,
 #include "qwen_mmq_wrapper.hip.inc"
 #include "qwen_routed_wrapper.hip.inc"
 #include "qwen_dense_wrapper.hip.inc"
+#if LIE_GLM53_Q8_RECON_HGEMM
+#include "q8_recon_wrapper.hip.inc"
+#endif
 
 #include "index_scores_prefill.hip.inc"
 #include "dsa.hip.inc"

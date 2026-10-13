@@ -407,6 +407,27 @@ lie_status lie_glm53_gpu_qwen_dense_prepared(lie_glm53_gpu *g,
     if(inject_dense==1)return LIE_BACKEND_FAILED;
     return LIE_OK;
 }
+lie_status lie_glm53_gpu_q8_reconstruct(lie_glm53_gpu *g,
+    const lie_glm53_q8_recon_plan *p,lie_glm53_gpu_buffer *out,
+    const lie_glm53_gpu_buffer *w,const lie_glm53_gpu_buffer *x,
+    lie_glm53_gpu_buffer *workspace,lie_error *e) {
+    CHECK(scope_active && p && p->tokens==block_tokens &&
+        p->tokens>=1024 && !g->routes_buffer);
+    lie_glm53_q8_recon_plan canonical;
+    CHECK(lie_glm53_q8_recon_plan_make(p->columns,p->rows,p->tokens,
+        &canonical,e)==LIE_OK);
+    CHECK(!memcmp(p,&canonical,sizeof(canonical)));
+    lie_status binding=inventory_record(g,w,8,p->columns,p->rows,1,
+        "lie_glm53_gpu_qwen_dense",e);
+    if(binding!=LIE_OK)return binding;
+    CHECK(out->bytes>=p->output_bytes && x->bytes>=p->input_bytes &&
+        w->bytes>=p->weight_bytes && workspace->bytes>=p->workspace_bytes &&
+        out!=x && out!=w && out!=workspace && x!=w && x!=workspace &&
+        w!=workspace);
+    ++dense_calls;GO("dense_q8");
+    if(inject_dense==1)return LIE_BACKEND_FAILED;
+    return LIE_OK;
+}
 lie_status lie_glm53_gpu_routes_begin(lie_glm53_gpu *g,lie_glm53_gpu_buffer *maps,
     const lie_glm53_gpu_buffer *ids,uint32_t t,uint32_t ex,uint32_t u,
     lie_glm53_gpu_routes_ticket *ticket,lie_error *e) {

@@ -65,6 +65,22 @@ validation. The two kernels' 2.293 s/request ranks the opportunity; the
 separate activation-packing cost must be included in a whole-operator
 comparison, and no gain is projected from the source contrast alone.
 
+An opt-in `LIE_GLM53_Q8_RECON_HGEMM` candidate now implements that comparison
+without changing the stored Q8_0 model. For K4096/M8192 and K8192/M4096 at
+N1024–4096, it unpacks original Q8_0 blocks into temporary F16 weights,
+narrows the F32 input, calls HIPBLAS F16 GEMM with F32 accumulation, and
+widens the result into the existing F32 graph buffer. The C17 batch planner
+uses the already owned expert scratch; N2048 requires 112 MiB, below its
+256 MiB allocation. Other prefill shapes and all autoregressive decode use
+the prior kernels. The selected profile and default leave the option OFF.
+The full four-stage operator, including repeated weight reconstruction, must
+beat the current weight/activation packing plus I8 WMMA; the 2.293 s kernel
+subtotal is not a predicted saving. GPU-masked local Release builds and
+focused C17 graph/layout checks pass. Original-weight inference, numerical
+comparison and performance remain unmeasured pending a free coordinated
+`.157` window. The schedule adapts Kyojin's `LinearEXL3.reconstruct_hgemm`
+and ROCm library-GEMM selection; its EXL3 packing code was not copied.
+
 Two OFF-by-default, exact-BK4-shape ports are prepared. A `WM2/WN4`
 ownership split keeps BN128 but raised static VGPR **203→235** and LDS load
 instructions **152→164** with unchanged 64 WMMA and 28 global loads; it is a

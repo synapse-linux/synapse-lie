@@ -45,6 +45,17 @@ static int dense_layout(void) {
         CHECK(!memcmp(&p,&prior,sizeof(p)));
     }
     CHECK(lie_glm53_dense_plan_make(128,8192,2048,NULL,NULL)==LIE_INVALID);
+    for(unsigned shape=0;shape<2;++shape) {
+        unsigned k=shape?8192:4096,m=shape?4096:8192;
+        lie_glm53_q8_recon_plan recon;
+        CHECK(lie_glm53_q8_recon_plan_make(k,m,2048,&recon,NULL)==LIE_OK);
+        CHECK(recon.workspace_bytes==117440512u &&
+            recon.workspace_bytes<2048u*32768u*4u &&
+            recon.input_offset==67108864u &&
+            recon.output_offset==recon.input_offset+2048u*k*2u);
+        CHECK(lie_glm53_q8_recon_plan_make(k,m,512,&recon,NULL)==LIE_INVALID);
+    }
+    CHECK(lie_glm53_q8_recon_plan_make(4096,4096,2048,&(lie_glm53_q8_recon_plan){0},NULL)==LIE_INVALID);
     printf("{\"dense_plans\":88,\"checks\":%u,\"gpu_access\":false,\"pass\":true}\n",checks);
     return 0;
 }

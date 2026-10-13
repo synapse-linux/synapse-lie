@@ -10,6 +10,11 @@ An opt-in [KDA output-packing candidate](docs/GLM53-KYOJIN-CONVERGENCE-ROADMAP.m
 now combines prefill KDA normalization with Q8_1 packing for the original
 Q8_0 output projection. GPU-masked builds and the C17 batch-graph test pass;
 original-model performance is pending, so the selected profile keeps it OFF.
+An opt-in [original-Q8 reconstruction/GEMM candidate](docs/GLM53-CURRENT-PROFILE-20261013.md)
+adapts Kyojin's temporary F16 plus ROCm library-GEMM schedule to two reached
+GLM prefill shapes. It retains original Q8_0 weights and the existing decode
+route. Matched local builds and C17/sanitizer fixtures pass; model speed is
+unmeasured and the selected profile keeps it OFF.
 The matched
 original-Q2 16K wave-router pair improves batched prefill
 **441.780→454.048 tok/s (+2.777%)**. A separate decode-only pair improves

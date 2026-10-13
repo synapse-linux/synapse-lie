@@ -9,6 +9,20 @@ static lie_status batch_matrix(lie_glm53_session *s,unsigned layer,
     if(!t || t->rank<2 || t->rank>3)
         return fail(e,LIE_BACKEND_FAILED,"Missing Flash batched matrix binding");
     const buffer *w=layer==LIE_GLM53_GLOBAL_LAYER?s->global[role]:s->weights[layer][role];
+#if LIE_GLM53_Q8_RECON_HGEMM
+    if(t->type==8 && !routed && !unique && t->rank==2 && tokens>=1024 &&
+       ((t->ne[0]==4096 && t->ne[1]==8192) ||
+        (t->ne[0]==8192 && t->ne[1]==4096))) {
+        lie_glm53_q8_recon_plan recon;
+        lie_status status=lie_glm53_q8_recon_plan_make((uint32_t)t->ne[0],
+            (uint32_t)t->ne[1],tokens,&recon,e);
+        if(status!=LIE_OK)return status;
+        if(recon.workspace_bytes>s->batch_plan.bytes[GB_EXPERT])
+            return fail(e,LIE_RESOURCE_LIMIT,"Flash Q8 reconstruction scratch exceeds plan");
+        return lie_glm53_gpu_q8_reconstruct(s->gpu,&recon,out,w,x,
+            s->batch[GB_EXPERT],e);
+    }
+#endif
     if(t->type==8 && !routed && !unique && t->rank==2) {
         lie_glm53_dense_plan p;
         lie_status status=lie_glm53_dense_plan_make((uint32_t)t->ne[0],

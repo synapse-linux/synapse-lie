@@ -42,6 +42,10 @@ lie_status lie_glm53_gpu_qwen_dense(lie_glm53_gpu *,const lie_glm53_dense_plan *
 lie_status lie_glm53_gpu_qwen_dense_prepared(lie_glm53_gpu *,
     const lie_glm53_dense_plan *,const lie_glm53_gpu_buffer *packed,
     const lie_glm53_dense_projection *,lie_error *);
+lie_status lie_glm53_gpu_q8_reconstruct(lie_glm53_gpu *,
+    const lie_glm53_q8_recon_plan *,lie_glm53_gpu_buffer *out,
+    const lie_glm53_gpu_buffer *weights,const lie_glm53_gpu_buffer *input,
+    lie_glm53_gpu_buffer *workspace,lie_error *);
 lie_status lie_glm53_gpu_open(lie_glm53_gpu **, lie_error *);
 lie_status lie_glm53_gpu_close(lie_glm53_gpu **, lie_error *);
 /* No nesting. Buffers must remain alive through end even after a launch,
