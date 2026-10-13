@@ -6482,3 +6482,22 @@ reservation or conflict. MCP delivery failed at the local endpoint and
 exact declaration and no future grant. GLM will not use `.157` during this Q2
 fixture window. [Declaration](../evidence/coordination/halo-q2-gufo-register-wide-20261012-r1-glm-exact-non-use.txt),
 [delivery record](../evidence/coordination/halo-q2-gufo-register-wide-20261012-r1-glm-delivery.json).
+
+The later GLM original-Q8 BK4 BN64 window
+`glm53-q8-bk4-bn64-core16k-157-20261013-r1` used frozen plan SHA256
+`00f39dfb3fbf205ae48e6c10ad83d336246107247d2a2c0a57c5c70b3c6a10d4`.
+Q2 reported no active `.157` conflict at preparation; the user's standing
+direct-admission authorization was recorded without claiming a plan-bound
+peer read ACK. Runtime acquired all five original FDs before stage and checked
+the immediately preceding GLM window's release, registry, KFD and model stat.
+Two masked preflights, four original-Q2 16K C1 ABBA commands and independent
+CPU review exited0. All 47 final artifact hashes verify; candidate PP fell
+455.211→452.356 tok/s. Strong closure SHA256 is
+`e9a60a38bb0fd216085767ac16a181ba540bda5a9a07e57ed601019cfc12d053`
+and five-FD release SHA256 is
+`9e2a326aab0d9eb6201c093a302767fad1ac55ea6bf3db1c2e57eb3e94a3f3e7`.
+The independent post-release checker exited0: all owned PID/start identities
+and groups absent in two scans, KFD empty, 8000/19880 free, unchanged model
+stat and all five original leases reacquired/released. START and FINE reached
+Q2 through `codex queue`; there is no GLM job, FD, lease, waiter, reservation
+or future grant on `.157`. [Result](../config/glm53-q8-bk4-bn64-core16k-157-20261013-r1-results.json).

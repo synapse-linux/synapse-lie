@@ -18,6 +18,10 @@ spills. Its matched original-Q2 16K comparison measured
 prefetch screen used a different BM256/BN64 tile.
 [Static audit](config/glm53-iq2-prefetch-bn128-codegen-20261013-r1.json) and
 [original-model result](config/glm53-iq2-prefetch-bn128-core16k-157-20261013-r2-results.json).
+The saved profile now [attributes Q8 I8 cost by reached shape](config/glm53-q8-shape-attribution-20261013.json).
+An exact-shape original-Q8 BN64 tile measured **455.211→452.356 PP tok/s
+(−0.627%)** at 16K with unchanged AR decode and remains OFF.
+[Matched result](config/glm53-q8-bk4-bn64-core16k-157-20261013-r1-results.json).
 
 Before the BN128 selection, the GLM candidate composition measured
 **436.074 PP / 13.599 AR TG tok/s** on the original Q2 16K benchmark.

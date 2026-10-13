@@ -1,0 +1,126 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "aggregate": {
+    "candidate": {
+      "decode_per_request_median_tps": 14.475980860477208,
+      "decode_tps": 14.47598023506703,
+      "prefill_per_request_median_tps": 452.35653797641385,
+      "prefill_tps": 452.3559721121835
+    },
+    "control": {
+      "decode_per_request_median_tps": 14.475753124773528,
+      "decode_tps": 14.475753027248935,
+      "prefill_per_request_median_tps": 455.2122471933318,
+      "prefill_tps": 455.2110479549079
+    }
+  },
+  "collected_evidence": {
+    "collection.json": {
+      "artifacts_verified": 47,
+      "sha256": "bcdbb07a2e4914594d420a0555639dcad5ca5996074e4c3c3edbd5a0b1a1087f"
+    },
+    "run-collection.json": {
+      "artifacts_verified": 38,
+      "sha256": "4cb62e14a0da47c56f94e0e24d825ffc8b01b49ecdd7aa6e0bd423e4b51a92a3"
+    }
+  },
+  "command_exit_codes": {
+    "candidate-a": 0,
+    "candidate-b": 0,
+    "control-a": 0,
+    "control-b": 0,
+    "preflight-candidate": 0,
+    "preflight-control": 0,
+    "review": 0
+  },
+  "delta_percent": {
+    "decode_percent": 0.0015695751210298425,
+    "prefill_percent": -0.6271982755144401
+  },
+  "external_release": {
+    "at": "2026-10-13T01:08:43.826791+00:00",
+    "five_original_locks_reacquired_and_released": 5,
+    "kfd": [],
+    "label": "glm53-q8-bk4-bn64-core16k-157-20261013-r1",
+    "listeners_8000_19880": [],
+    "model_stat": [
+      53,
+      786094,
+      96505816384,
+      1787989371366313995,
+      1787989421761133727,
+      1787939182094821252
+    ],
+    "owned_process_group_scans": [
+      0,
+      0
+    ],
+    "passed": true,
+    "plan_sha256": "00f39dfb3fbf205ae48e6c10ad83d336246107247d2a2c0a57c5c70b3c6a10d4",
+    "registry_sha256": "ef5f23537756bb14a9caace52b312e305c8d2438ebc32f6cbadf904b09dd4d85",
+    "release_sha256": "9e2a326aab0d9eb6201c093a302767fad1ac55ea6bf3db1c2e57eb3e94a3f3e7"
+  },
+  "external_release_sha256": "b44a3e8baef9182f1cda29f0f94c960e9316563fd2e324b78fbe1a8ef86050e1",
+  "geometry": {
+    "ar_output_limit": 128,
+    "cache": "off",
+    "chunk_tokens": 2048,
+    "context_capacity": 16512,
+    "mtp": "off",
+    "order": [
+      "control-a",
+      "candidate-a",
+      "candidate-b",
+      "control-b"
+    ],
+    "physical_prompt_tokens": 16384,
+    "users": 1
+  },
+  "independent_review_sha256": "5218f835d822c7b43305a7c52d0ec3e7f6539c0d09848839a7c5d5f2a60e943d",
+  "interpretation": "BN64 reduces per-CTA VGPR/LDS but doubles token CTAs and therefore likely duplicates weight traffic; this is an inference from launch geometry, not a measured traffic counter. The observed full-request PP change is negative.",
+  "mean_prefill_seconds": {
+    "candidate": 36.219263169,
+    "control": 35.992096575
+  },
+  "no_future_grant": true,
+  "plan_sha256": "00f39dfb3fbf205ae48e6c10ad83d336246107247d2a2c0a57c5c70b3c6a10d4",
+  "quality_gate_used": false,
+  "release5fd_sha256": "9e2a326aab0d9eb6201c093a302767fad1ac55ea6bf3db1c2e57eb3e94a3f3e7",
+  "reviewer_sha256": "e68f9c952241169220235f6f1bc4b1a0332e5a86d56f0feb564f314801a9fd71",
+  "run_id": "glm53-q8-bk4-bn64-core16k-157-20261013-r1",
+  "sample_rates": {
+    "candidate-a": {
+      "ar_tg_tps": 14.472971969361295,
+      "decode_ns": 8844071575,
+      "output_tokens": 128,
+      "pp_tps": 452.8624751110509,
+      "prefill_ns": 36178753817
+    },
+    "candidate-b": {
+      "ar_tg_tps": 14.47898975159312,
+      "decode_ns": 8840395787,
+      "output_tokens": 128,
+      "pp_tps": 451.85060084177684,
+      "prefill_ns": 36259772521
+    },
+    "control-a": {
+      "ar_tg_tps": 14.476941292245614,
+      "decode_ns": 8841646686,
+      "output_tokens": 128,
+      "pp_tps": 455.95110307770176,
+      "prefill_ns": 35933677733
+    },
+    "control-b": {
+      "ar_tg_tps": 14.47456495730144,
+      "decode_ns": 8843098247,
+      "output_tokens": 128,
+      "pp_tps": 454.47339130896177,
+      "prefill_ns": 36050515417
+    }
+  },
+  "schema": "synapse-lie.glm53-q8-bk4-bn64-core16k-result.v1",
+  "selection": "OFF for canonical 16K; all candidate PP samples slower than both controls. AR TG effectively unchanged. 128K not measured.",
+  "source_change": "Exact original-Q8_0/Q8_1 BK4 K4096/M8192 and K8192/M4096 prefill dispatch uses existing BN64 tile instead of selected BN128; all other paths unchanged.",
+  "source_commit": "febedad6",
+  "strong_closure_sha256": "e9a60a38bb0fd216085767ac16a181ba540bda5a9a07e57ed601019cfc12d053"
+}

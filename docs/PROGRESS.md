@@ -12021,9 +12021,23 @@ the same two M/K shapes: 171 VGPR and 27 KiB LDS, versus 203 VGPR and 36 KiB
 for the selected BN128 body, both without spills. That BN64 device body is
 byte-identical in control and candidate objects. It doubles the number of
 token CTAs and may duplicate original-Q8 weight reads, so static resource
-counts do not establish a speedup. The next decision needs one matched
-original-model 16K PP/TG screen on `.157` when admitted; neither option is
-promoted from this static result.
+counts do not establish a speedup. The matched original-model 16K PP/TG screen
+below settles BN64 at this context; neither option was promoted by static
+code generation alone.
 [Wave receipt](../config/glm53-q8-bk4-wave24-codegen-20261013-r1.json),
 [BN64 receipt](../config/glm53-q8-bk4-bn64-codegen-20261013-r1.json),
 [shape roadmap](GLM53-CURRENT-PROFILE-20261013.md).
+
+The matched BN64 screen has now completed with four original-Q2 16K C1 ABBA
+requests, all exits 0 and 47 collected artifact hashes verified. The parent
+measured **455.211 PP / 14.475753 AR TG tok/s**; BN64 measured **452.356 PP /
+14.475980 AR TG tok/s**. Prefill fell **0.627%** and its mean time rose
+35.992→36.219 s/request; both BN64 PP samples were below both controls.
+No output-ID/quality veto was applied. BN64 remains OFF for 16K; 128K and
+WM2/WN4 remain unmeasured. Strong closure SHA256
+`e9a60a38bb0fd216085767ac16a181ba540bda5a9a07e57ed601019cfc12d053`
+and five-FD release SHA256
+`9e2a326aab0d9eb6201c093a302767fad1ac55ea6bf3db1c2e57eb3e94a3f3e7`
+were followed by an exit-0 external check: two empty owned PID/group scans,
+empty KFD, free 8000/19880 listeners, unchanged model stat and all five
+original locks reacquired/released. [Result](../config/glm53-q8-bk4-bn64-core16k-157-20261013-r1-results.json).

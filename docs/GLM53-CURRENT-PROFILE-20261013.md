@@ -55,10 +55,21 @@ existing original-Q8 numerical body: **171 VGPR, 27 KiB LDS, no spills**
 versus **203 VGPR, 36 KiB LDS, no spills** for BN128. Its body is byte-identical
 across the two local builds. BN64 halves per-CTA WMMA but doubles token CTAs,
 so total useful work is unchanged while weight traffic may grow. These are
-code-generation observations, not a prefill speedup. The next comparison is
-canonical 16K ABBA with packing and full-request time included.
+code-generation observations; the canonical 16K ABBA result below includes
+packing and full-request time.
 [WM2/WN4 receipt](../config/glm53-q8-bk4-wave24-codegen-20261013-r1.json),
 [BN64 receipt](../config/glm53-q8-bk4-bn64-codegen-20261013-r1.json).
+
+That [matched BN64 comparison](../config/glm53-q8-bk4-bn64-core16k-157-20261013-r1-results.json)
+has now completed on `.157`: **455.211→452.356 PP tok/s (−0.627%)**,
+while one-token AR TG stayed **14.476→14.476 tok/s**. Both candidate PP
+samples were slower than both controls. The full-request result includes the
+Q8_1 pack, which costs **0.551 s** separately in the selected-profile trace.
+BN64 remains OFF at 16K. Its doubled token grid likely repeated weight
+traffic; that mechanism follows the launch geometry and has not been
+separately measured with memory counters. WM2/WN4 has only static evidence
+and remains OFF as well. The next Q8 candidate must reduce weight/activation
+traffic or useful WMMA work rather than only lower per-CTA registers.
 
 The wave top-8 router now costs **0.00857 s for 336 calls** in these traces.
 The older 428.6 tok/s binary spent 1.054 s in its scalar prefill router.
