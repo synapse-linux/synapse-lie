@@ -1,0 +1,16 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "future_grant": false,
+  "peer_declaration_gate_bypassed_by_user": true,
+  "peer_response_required": false,
+  "plan_sha256": "6e6d466ac5e60423e528b0fa7f4251dc0877533b6650070d3c8deffae9a239a3",
+  "run_id": "glm53-q2-half-output-core16k-157-20261013-r1",
+  "runtime_lease_barrier": true,
+  "schema": "synapse-lie.glm53-incremental-core16k-coordination.v1",
+  "user_authorization": {
+    "basis": "Standing user request to test Kyojin adaptations and benchmark GLM on .157 when free, using correctness differences as diagnostics rather than automatic performance vetoes and earlier explicit peer-declaration bypass. Prior GLM KDA screen is strongly closed/released; fresh read-only preflight found its release registry tail and KFD empty. Runtime five-original-FD, registry and model checks remain mandatory; no future grant or prospective peer ACK is claimed.",
+    "explicit": true,
+    "plan_sha256": "6e6d466ac5e60423e528b0fa7f4251dc0877533b6650070d3c8deffae9a239a3",
+    "run_id": "glm53-q2-half-output-core16k-157-20261013-r1"
+  }
+}
