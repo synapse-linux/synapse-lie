@@ -1,0 +1,63 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-q8-recon-hgemm-codegen.v1",
+  "source_commit": "3e75176bc50918caa1bc65312efecc012470fced",
+  "upstream_kyojin_pin": "9b43d671640f227277dad68002679f9857aba336",
+  "method": "GPU-masked local gfx1151 Release builds on .155; Kyojin K+64 F16 input pitch; exact C17 option comparison",
+  "gpu_run": false,
+  "original_weight_access": false,
+  "performance_claim": false,
+  "sole_glm_option_delta": {
+    "LIE_GLM53_Q8_RECON_HGEMM": [
+      "OFF",
+      "ON"
+    ]
+  },
+  "arms": {
+    "control": {
+      "recon_option": "OFF",
+      "binary_path": "run/glm53-q8-recon-padded-control-20261013/synapse-lie-bench",
+      "binary_sha256": "8221aa2e6aa534aa2c968cc764ff3208ebebed36eae7f50ce05434b7640d1da9",
+      "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-iq2-pair-bn128-q2-down-bn64-packed-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-fused-decode-mhc-apply-prefill-cfg3babc915aa0f",
+      "objects_sha256": {
+        "qwen_dense": "db11c045d40d4cce09be3045350519b80ba1441c6eeca945ddeebfdb29e6bbf9",
+        "qwen_mmq": "314c1140bd8323e8de12f691cbdc54af6f625c6b2040c0223059b77a4859a753"
+      }
+    },
+    "candidate": {
+      "recon_option": "ON",
+      "binary_path": "run/glm53-q8-recon-padded-hgemm-20261013/synapse-lie-bench",
+      "binary_sha256": "6836e5f5e91e90aa0fe8698370f57f59defd2caf4bf2061b5cad9613a8df77a7",
+      "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-iq2-pair-bn128-q2-down-bn64-packed-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-fused-decode-mhc-apply-prefill-cfg83b19a6f6322",
+      "objects_sha256": {
+        "qwen_dense": "db11c045d40d4cce09be3045350519b80ba1441c6eeca945ddeebfdb29e6bbf9",
+        "qwen_mmq": "314c1140bd8323e8de12f691cbdc54af6f625c6b2040c0223059b77a4859a753"
+      },
+      "new_reconstruction_hip_object_sha256": "84c951a14d801de90970dca8062568a64de837349941fbd0b9c4964e8f71f01d"
+    }
+  },
+  "target_shapes": [
+    [
+      4096,
+      8192
+    ],
+    [
+      8192,
+      4096
+    ]
+  ],
+  "prefill_token_range": [
+    1024,
+    4096
+  ],
+  "workspace_bytes_at_2048": 117702656,
+  "decode_route_changed": false,
+  "focused_checks": {
+    "release_layout_graph_ctest": "2/2 pass after rebuilding the candidate",
+    "asan_ubsan_layout_graph_ctest": "2/2 pass with ASAN_OPTIONS=detect_leaks=0; default LeakSanitizer failed under ptrace",
+    "incomplete_all_ctest": "11/22 tests could not run or failed because only focused targets were built; focused rerun passed",
+    "local_failure_evidence": "evidence/glm53-q8-recon-padded-local-20261013/commands.json"
+  },
+  "supersedes_local_receipt": "config/glm53-q8-recon-hgemm-codegen-20261013-r1.json",
+  "input_pitch_extra_f16": 64
+}

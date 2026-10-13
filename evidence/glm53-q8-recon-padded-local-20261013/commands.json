@@ -1,0 +1,43 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-q8-recon-padded-local-commands.v1",
+  "host": ".155 (localhost)",
+  "gpu_masked": true,
+  "original_weight_access": false,
+  "source_commit": "3e75176bc50918caa1bc65312efecc012470fced",
+  "commands": [
+    {
+      "description": "Candidate gfx1151 Release rebuild after shift-only narrow conversion",
+      "exit_code": 0
+    },
+    {
+      "description": "Unfiltered CTest in a deliberately focused build tree",
+      "exit_code": 8,
+      "failure": "11/22 tests not run or failed because their executables were not built; not a model-path verdict"
+    },
+    {
+      "description": "Focused Release glm53_mmq_layout and glm53_batch_graph CTest",
+      "exit_code": 0,
+      "tests_passed": 2
+    },
+    {
+      "description": "Focused ASan/UBSan build",
+      "exit_code": 0
+    },
+    {
+      "description": "Focused ASan/UBSan CTest with default LeakSanitizer",
+      "exit_code": 8,
+      "failure": "LeakSanitizer fatal under ptrace restriction"
+    },
+    {
+      "description": "Focused ASan/UBSan CTest with ASAN_OPTIONS=detect_leaks=0",
+      "exit_code": 0,
+      "tests_passed": 2
+    },
+    {
+      "description": "One SHA256 command with a guessed qwen_dense object path",
+      "exit_code": 1,
+      "failure": "Guessed path absent; object paths rediscovered and both arms verified hash-identical"
+    }
+  ]
+}
