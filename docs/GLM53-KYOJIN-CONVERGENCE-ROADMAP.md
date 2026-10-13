@@ -9,7 +9,7 @@ throughput are not assumed to transfer unchanged. Its scheduling, tiling,
 weight reuse, shape selection and speculative execution are hypotheses to
 adapt to the original Q2/Q8 block formats and measure in LIE.
 
-The latest [selected-binary 16K kernel profile](GLM53-CURRENT-PROFILE-20261013.md)
+The saved 454 tok/s [16K kernel profile](GLM53-CURRENT-PROFILE-20261013.md)
 places routed IQ2, dense Q8, sparse PV, routed Q2_K and KDA at the front of
 prefill work. Decode is led by original-Q8 pipelines. Its scalar top-8 router
 cost 0.616 s in that trace; the subsequent matched decode-only wave screen
@@ -31,12 +31,15 @@ decode dispatch is unchanged. Output-ID divergence is recorded separately
 from the performance decision. [Screen result](../config/glm53-kda-qkv-f16-core16k-157-20261013-r2-results.json).
 The next PP experiment must address a larger measured cost than QKV
 intermediate traffic.
-[The original-block MoE tile port](GLM53-MPW2-ORIGINAL-BLOCK-PORT.md)
-identifies the unported Kyojin ownership/barrier schedule, its IQ2_XXS and
-Q2_K mappings, and the isolated prefill-only qualification sequence. The
-older 454 tok/s profile attributes 10.308 s/request to those two routed
-families; this is a prioritization signal, not a projected gain on the current
-build.
+[The corrected original-block MoE audit](GLM53-MPW2-ORIGINAL-BLOCK-PORT.md)
+shows that Kyojin's wave-private weight ownership and two-bank activation
+pipeline are already present in the selected IQ2_XXS/Q2_K prefill path.
+Remaining source differences are layout, resource and shape choices, plus
+Kyojin's per-shape dense GEMM solution search and different two-pass GLM
+sparse QK/PV tile geometry. Its one-shot KV1 path is optional, not its default.
+The older 454 tok/s profile
+attributes 10.308 s/request to the routed families; this is a prioritization
+signal, not a projected gain on the current 467 tok/s build.
 
 The BM128/BN128 paired prefill candidate changes row ownership and token width
 while retaining the original IQ2/Q2 bytes and decode dispatch. Its matched
@@ -72,24 +75,24 @@ from the other phase's timer.
 | Phase and context | LIE current reference | Kyojin published reference | Interpretation |
 | --- | ---: | ---: | --- |
 | PP 8K | matched LIE baseline still to be measured on the current composed binary | 634 tok/s | First short-context curve checkpoint |
-| PP 16K | 428.599 tok/s (Oct 11 baseline); current selected performance profile 465.825 tok/s | no published point | Exact LIE gate: reach 600 tok/s, then compare the Kyojin curve directionally |
+| PP 16K | 428.599 tok/s (Oct 11 baseline); latest matched selected-control 467.560 tok/s | no published point | Exact LIE gate: reach 600 tok/s, then compare the Kyojin curve directionally |
 | PP 32K | current matched baseline pending | 637 tok/s | Kyojin's published peak; LIE must use identical original-model inputs between arms |
 | PP 64K | current matched baseline pending | 613 tok/s | Track index/DSA growth separately from matrix throughput |
 | PP 128K | BF16/router composition 388.754 vs its own 317.331 tok/s control; not the latest 16K composition | 589 tok/s | Measure the composed winners here after the isolated 16K screens |
 | PP 256K | current matched baseline pending | 567 tok/s | Kyojin supports this point; LIE's HTTP context target is 256K, but benchmark capacity and memory must be verified |
-| AR TG 16K | 12.195 tok/s (Oct 11 baseline); current selected performance profile about 14.48 tok/s | no comparable plain-AR figure | The decode-only router gained +6.577% in its isolated pair; the later prefill-only changes do not claim a decode gain |
+| AR TG 16K | 12.195 tok/s (Oct 11 baseline); latest matched selected-control 14.480 tok/s | no comparable plain-AR figure | The decode-only router gained +6.577% in its isolated pair; the later prefill-only changes do not claim a decode gain |
 | MTP TG | not qualified for GLM | approximately 30–32 tok/s | Separate target: needs a correct draft/verify/accept/reject path and accepted-token accounting |
 
 The 600 tok/s PP milestone on the canonical 16K baseline means reducing
 prefill from 38.227 s to 27.307 s: 10.920 s less latency, or 39.99% more
 throughput. This is a whole-request target. Kernel durations from instrumented
 traces rank work but are not savings that can be subtracted one-for-one.
-The latest composed 16K candidate's 465.825 tok/s corresponds to 35.172 s of
-prefill; reaching 600 from that measured point still requires about **7.865 s**
-less prefill, or **28.80%** more throughput. This rate comes from the matched
-Q2-half-output pair with KDA packing already enabled in both arms. The saved
-kernel-cost trace predates those two promotions; a matched long-context curve
-remains open. [Current matched result](../config/glm53-q2-half-output-core16k-157-20261013-r1-results.json).
+The latest selected-control 16K rate of 467.560 tok/s corresponds to 35.042 s
+of prefill; reaching 600 still requires about **7.735 s** less latency, or
+**28.32%** more throughput. This rate comes from the corrected KDA F16 ABBA
+screen's unchanged control arm; the candidate is OFF. The saved kernel-cost
+trace predates recent promotions and this screen; a matched long-context
+curve remains open. [Current matched result](../config/glm53-kda-qkv-f16-core16k-157-20261013-r2-results.json).
 Kyojin's 8K/32K/64K/128K/256K rates are useful targets, not a controlled
 speedup ratio: its model pack, token IDs, warmup and source/binary provenance
 differ. There is no published Kyojin 16K point.

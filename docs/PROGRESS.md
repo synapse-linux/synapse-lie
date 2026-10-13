@@ -22,11 +22,13 @@ External verification found two empty owned-process scans, empty KFD, free
 ports 8000/19880, unchanged model metadata and all five original locks
 reacquired/released. No GLM `.157` job or future grant remains.
 [Matched result](../config/glm53-kda-qkv-f16-core16k-157-20261013-r2-results.json).
-The next source transfer is the
-[original-block MoE tile schedule](GLM53-MPW2-ORIGINAL-BLOCK-PORT.md):
-Kyojin's wave-private weight stage and double-buffered shared activations
-are still absent from LIE's IQ2_XXS/Q2_K prefill MMQ loop. Earlier negative
-tile-width and prefetch-only trials do not measure that structural change.
+The [corrected original-block MoE audit](GLM53-MPW2-ORIGINAL-BLOCK-PORT.md)
+found a mistaken dispatch attribution in the previous roadmap: selected
+IQ2_XXS/Q2_K prefill already uses LIE's wave-private weight stage and
+double-buffered shared activations. The Gufo MMQ loop is not the selected
+routed-expert prefill path. A duplicate MPW2 port is withdrawn; the next
+decision uses a fresh selected-binary profile and targets a mechanism still
+absent on a reached hot shape.
 
 ## GLM KDA F16 Q/K/V intermediate corrected after first model screen — 2026-10-13
 

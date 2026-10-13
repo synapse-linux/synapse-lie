@@ -1,81 +1,73 @@
 <!-- SPDX-License-Identifier: MIT -->
-# Port Kyojin's MoE tile schedule to original GLM Q2 blocks
+# Kyojin MPW2 and the selected original-block GLM MoE route
 
 The selected original-antirez-Q2 16K C1 screen runs at 467.560 PP tok/s and
-14.480 ordinary AR TG tok/s. At 16,384 prompt tokens, 600 PP tok/s would
-require reducing the current 35.042 s prefill to 27.307 s, a 7.735 s or
-22.1% reduction. The saved 454 tok/s kernel profile attributes 6.394 s to
-routed IQ2_XXS gate/up and 3.914 s to Q2_K down. Those are older-profile
-diagnostic costs, not a prediction of savings on the current 467 tok/s build.
-They nevertheless put the two MoE matrix families ahead of small producer/
-consumer changes such as the measured KDA F16 intermediate, which gave no
-16K gain.
+14.480 ordinary AR TG tok/s. At 16,384 prompt tokens, 600 PP tok/s requires
+reducing the 35.042 s prefill to 27.307 s: 7.735 s, or 22.1% of current
+latency. The saved 454 tok/s profile attributes 6.394 s to routed IQ2_XXS
+gate/up and 3.914 s to Q2_K down. These are *older-composition diagnostic*
+costs; they are not the cost of the 467 tok/s binary or projected savings.
 
-## What remains different from Kyojin
+## Corrected source audit
 
-Pinned Kyojin `exl3_moe_prefill.cu` `mpw2_gemm_kernel` gives each wave adjacent
-output-column tiles, decodes its weight fragments into a wave-private LDS
-stage, and reads the resulting WMMA fragments without a block-wide barrier.
-The activation operand is shared across the block in two XOR-swizzled LDS
-banks; global activation and weight reads are prefetched one to four K steps
-ahead. The source explicitly calls out decompression and barrier cost, not
-just token-tile geometry. Kyojin's EXL3 bitstream, F16 operands and reported
-rates cannot be used as LIE numerical or performance results.
+An earlier version of this page said the selected LIE MoE prefill used pinned
+Gufo `mul_mat_q_process_tile` with four block barriers per K step and lacked
+Kyojin's wave-private weights and double-buffered activations. That was
+incorrect. The selected IQ2 and Q2 kernels are first-party
+`RoutedF16GEMMKernel` instantiations in
+`src/models/glm53/qwen_routed_body.hip.inc`, launched from
+`src/models/glm53/qwen_routed.hip.cpp`. Their `kWavePipeline` path gives each
+wave its own encoded-weight rows, ping-pongs two shared activation banks,
+uses a wave barrier after committing weights and one block barrier per K
+stage. The selected IQ2 BM128/BN128 and packed Q2 down BN64 both reach that
+path. The Gufo MMQ tile remains relevant to other roles, including the
+original Q4_K KDA Q/K projection, but its barriers cannot be charged to
+these routed experts. [IQ2 pipeline](GLM53-IQ2-WAVE-PIPELINE.md) and
+[Q2 pipeline](GLM53-Q2-PACKED-PIPELINE.md) record the earlier ports.
 
-LIE's selected Gufo-derived `mul_mat_q_process_tile` still shares both the
-original-block weight tile and the packed Q8_1 activation tile across four
-warps. In each K step it loads the weight tile, loads activation data, runs
-the integer WMMA dot and uses four block-wide synchronization points before
-the next step. The selected IQ2 BN128 and Q2 BN64 policies already reuse a
-decoded output row across token tiles. The earlier depth-two IQ2 raw-weight
-ring and activation-fragment trials did **not** introduce a wave-private
-weight stage or Kyojin's double-buffered swizzled activation flow. Their
-negative whole-model results therefore do not measure this structural port.
+Kyojin's pinned `exl3_moe_prefill.cu` `mpw2_gemm_kernel` also uses 8 waves,
+wave-private decoded weights, a shared two-bank activation stage and a
+global-load prefetch ring. Those concepts have already been adapted to the
+original GGUF IQ2_XXS/Q2_K readers. The remaining differences are specific
+layout and resource decisions, not an absent pipeline:
 
-The original GGUF formats remain IQ2_XXS for routed gate/up, Q2_K for down,
-and Q8_1 with its per-block scale/sum for activations. Q2_K's correction
-terms and IQ2_XXS's codebook/sign/scale semantics must be carried into the
-new WMMA fragment mapping. A raw EXL3 decoder or F16-weight replacement
-would test a different model representation.
+| Kyojin mechanism | Selected LIE path | Existing evidence / next decision |
+| --- | --- | --- |
+| XOR-swizzled shared F16 activation fragments | Padded activation stride `BN+1`; both implementations already use direct LDS fragment reads | Audit gfx1151 bank conflicts before testing a new layout; source alone does not prove a gain. |
+| Prefetch 1–4 K steps and optional A-fragment lookahead | One K step in the selected BM128/BN128 IQ2 path; two activation banks | IQ2 BN128 depth-two lost 454.401→449.079 PP tok/s; the BM256 activation-fragment trials also lost. These are geometry-specific negatives, not a ban on a changed layout. |
+| Two output-row groups per wave where occupancy permits | Selected IQ2 BM128 and Q2 BM128 use one; BM256 IQ2 and four-wave Q2 alternatives exist | Four-wave Q2 added 48 private bytes/thread and lost 455.057→449.191 PP tok/s. Q2 BM256 had context-dependent signs. A new candidate must avoid that scratch lifetime and target a reached shape. |
+| Shape-specific library GEMM selection for dense matrices | Native Q8_0/Q8_1 I8 WMMA is selected; optional Q8_0→F16 HIPBLAS path uses its default heuristic | The F16 route lost 452.568→436.578 PP tok/s; its GEMM costs 3.096 s in a diagnostic trace. Kyojin's per-shape rocBLAS solution search is *not* implemented in LIE. Screen a tuned solution against the native full operator, including unpack/pack and output conversion. |
+| GLM sparse QK/PV schedule | Separate original-format QK/statistics and PV kernels, with packed probabilities, 64-head value reuse and two-bank PV LDS already selected | Kyojin also defaults to two passes (`EXL3_DSA_LAT_2P=64:4:16:4:1`); its one-shot `KV1` path is optional. The selected two-pass structure is already ported. Compare per-pass tile geometry, score traffic and reached context rather than assuming fusion wins. |
 
-## Implementation order
+Kyojin's EXL3 trellis decoder and its bit-specific multiply shortcut do not
+operate on the original IQ2_XXS codebook/signs or Q2_K affine scales. A
+candidate must preserve those model bytes and adapt the useful load, layout
+and scheduling idea to their actual decoder. Different EXL3 rates are not
+controlled LIE performance evidence.
 
-1. **Freeze the selected reference.** Use the existing selected 16K physical
-   IDs, C1/chunk2048/TG128/cache0/no-MTP contract and current build as
-   parent. Refresh the current binary's MoE cost attribution before claiming
-   a kernel share: the 10.308 s subtotal comes from the earlier 454 tok/s
-   trace. Keep PP and ordinary AR TG separate.
-2. **Build a first-party IQ2_XXS prefill specialization.** Start with the
-   reached routed gate/up shape, the current stable expert map, and a
-   wave-private decoded weight stage. Keep the current Q8_1 pack and all
-   codebook/sign/scale arithmetic. Let each wave own two adjacent 16-token
-   columns and output-row fragments; share one activation stage across waves.
-   The first version uses one-step prefetch, so a measured improvement can be
-   attributed to the ownership/barrier change before adding a deeper ring.
-3. **Adapt the same schedule independently to Q2_K down.** Keep its original
-   block scales, min corrections, the selected packed BN64 reader, and F16
-   prefill output/combine boundary. Choose the token and output-row geometry
-   from actual GLM Q2 shapes and occupancy, not Kyojin's EXL3 MT128 constants.
-   IQ2 and Q2 may select different winners.
-4. **Measure the pipeline rather than a single instruction count.** For each
-   specialization record static VGPR/LDS/spills, barrier and global-load
-   counts, then a GPU component on `.157` with the reached expert/row
-   distribution. GPU-masked compilation and CPU fixtures run on `.155`.
-   A lower instruction count that raises spills or reduces active waves is
-   not a sufficient win. Move to an original-model ABBA 16K comparison only
-   after the GPU-masked build and component screen work.
-5. **Select by phase and context.** Both switches affect only batched
-   prefill; one-token decode retains its own Q2/IQ2 path. Promote even a
-   small reliable PP gain without charging it to TG. Preserve actual exits,
-   timer validity, raw IDs and independent hashes. Numerical/output-ID
-   differences are diagnostics, never an automatic performance veto. After
-   the canonical 16K parent improves, check 128K before widening the
-   selection; avoid a full context curve for an unqualified small screen.
+## Next measurable sequence
 
-The concrete kernel decision is whether the original-block decoder can write
-the required integer WMMA fragments in a wave-private LDS region with fewer
-block barriers while preserving Q8_1 scale application. If that mapping
-spills or duplicates too many block loads, test a smaller output-row group
-or a hybrid shared-weight/private-fragment variant before abandoning the
-schedule. This is the unresolved transfer from Kyojin, distinct from the
-already measured tile-width and prefetch-only variants.
+1. Obtain a fresh **467 tok/s composition** kernel trace on the fixed original
+   16K physical IDs, C1/chunk2048/TG128/cache0/no-MTP. Attribute IQ2, Q2,
+   dense Q8 and sparse QK/PV again. The saved 454 tok/s trace ranks suspects
+   but cannot decide which one now consumes the missing 7.735 s.
+2. For a reached hot shape, compare Kyojin's remaining mechanism at the
+   **whole-operator** boundary: swizzled LDS for original IQ2/Q2,
+   shape-tuned rocBLAS for transient original Q8, or a measured change to
+   the already two-pass sparse attention. Check occupancy, VGPR, LDS, scratch,
+   bank behavior and useful bytes before an original-model screen. Repeating the existing wave-private
+   port or unaltered losing switch is not a new experiment.
+3. Keep IQ2 and Q2 switches limited to batched prefill. Select a PP gain
+   independently of ordinary AR TG; a decode improvement needs its own
+   reached decode path. Record complete PP/TG/TTFT, output IDs and actual
+   command exits. Output divergence is a diagnostic, not an automatic
+   performance veto. After a matched 16K gain, measure the composed winner
+   at 128K before expanding the context curve.
+
+GPU-masked builds and CPU fixtures may run on localhost `.155`; original-model
+performance and GPU profiling belong on a free, coordinated `.157` window.
+
+Source references: pinned Kyojin
+[`mpw2_gemm_kernel`](https://github.com/Yamz-Labs/kyojin/blob/9b43d671640f227277dad68002679f9857aba336/exllamav3/exllamav3_ext/quant/exl3_moe_prefill.cu#L703),
+[GLM sparse-attention selection](https://github.com/Yamz-Labs/kyojin/blob/9b43d671640f227277dad68002679f9857aba336/exllamav3/modules/attention_fn/dsa_triton.py#L1572),
+and [per-shape rocBLAS tuner](https://github.com/Yamz-Labs/kyojin/blob/9b43d671640f227277dad68002679f9857aba336/exllamav3/exllamav3_ext/hgemm.cu#L209).

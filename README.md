@@ -14,9 +14,11 @@ intermediate uses the original Q4_K Q/K and Q8_0 V weights. Its first model
 screen failed because of an incorrect Q/K binding; the corrected path compiles
 and passes focused C17 tests. The matched [16K model screen](config/glm53-kda-qkv-f16-core16k-157-20261013-r2-results.json)
 measured 467.560→465.783 PP tok/s and keeps the option OFF.
-The next [Kyojin MoE tile port](docs/GLM53-MPW2-ORIGINAL-BLOCK-PORT.md)
-targets the still distinct wave-private weight stage and shared activation
-schedule on the original IQ2_XXS/Q2_K blocks.
+The corrected [Kyojin MoE path audit](docs/GLM53-MPW2-ORIGINAL-BLOCK-PORT.md)
+shows that the selected original IQ2_XXS/Q2_K prefill kernels already use
+wave-private weights and double-buffered activations. Remaining candidates
+concern reached-shape layout/occupancy, tuned dense Q8 GEMM and the already
+two-pass sparse QK/PV; a fresh profile of the current composition is needed.
 An opt-in [original-Q8 reconstruction/GEMM candidate](docs/GLM53-CURRENT-PROFILE-20261013.md)
 adapts Kyojin's temporary F16 plus ROCm library-GEMM schedule to two reached
 GLM prefill shapes. It retains original Q8_0 weights and the existing decode
