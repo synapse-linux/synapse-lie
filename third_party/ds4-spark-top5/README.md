@@ -128,3 +128,14 @@ internal opt-in) after its section profile exposes a major prefill regression.
 These two paths are evaluated separately; the HC improvement is retained.
 Numerical, whole-model and quality status belongs to SP11 and PROGRESS.
 The remaining DS4 cuBLAS F16/Q8 component routes are not implemented here.
+
+## Qwen35 tokenizer import
+
+`ds4_qwen4_unicode.inc` is fetched unchanged from the same pinned commit.
+`src/qwen_gguf_split.inc` preserves `ds4.c::bpe_tokenize_text_qwen35` branch
+order and Unicode classes, with counted input and checked failure propagation.
+`src/qwen_gguf_tokenizer.c` adapts byte encoding, hash tables and the original
+lowest-rank/leftmost BPE merge loop to the LIE GGUF metadata API. Adjacent symbol
+ranges replace per-merge allocations; no ranks, IDs or normalized bytes change.
+Allocation/invalid metadata errors return statuses instead of exiting the host.
+The tokenizer is a shared C17 library; HTTP executor binding is pending.

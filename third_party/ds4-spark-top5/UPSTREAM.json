@@ -4,7 +4,8 @@
   "commit": "31a4f814eb0c1c653d5ca1a3ca9e68ffa6aac29e",
   "files_sha256": {
     "LICENSE": "4a8a1358f5b048627d71e4988de0bafd386f4988991929629e6cb9e29b7b9b2f",
-    "ds4_qwen4_cuda.cuh": "d85a7e05877e650d017779f6f5592ddcc06b67e1944f889afd1503f99e17f2bc"
+    "ds4_qwen4_cuda.cuh": "d85a7e05877e650d017779f6f5592ddcc06b67e1944f889afd1503f99e17f2bc",
+    "ds4_qwen4_unicode.inc": "7ba13d74558dd013f38f691908bddcddb81c7874a5ab582e5bbc865764617b61"
   },
-  "use": "Read-only source snapshot for native decode kernel adaptations. Not an external engine dependency."
+  "use": "Pinned MIT source for native CUDA decode adaptations and Qwen35 tokenizer Unicode classes; no external engine delegation."
 }

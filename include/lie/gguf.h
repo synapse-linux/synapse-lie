@@ -90,6 +90,12 @@ lie_status lie_gguf_metadata_array_string(const lie_gguf_file *, const char *,
                                           size_t element, const char **value,
                                           size_t *bytes, lie_error *);
 
+/* One linear pass over an immutable string array. Views borrow the GGUF
+ * header until close; no tensor payload or per-element prefix rescanning. */
+typedef struct { const char *data;size_t bytes; } lie_gguf_string;
+lie_status lie_gguf_metadata_array_strings(const lie_gguf_file *,const char *,
+    lie_gguf_string *,size_t,size_t *,lie_error *);
+
 #ifdef __cplusplus
 }
 #endif

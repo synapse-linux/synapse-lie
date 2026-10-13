@@ -2,6 +2,26 @@
 
 # Development progress
 
+## Qwen GGUF tokenizer for .156 — October 13, 2026
+
+Imported DS4's pinned Qwen35 split order/Unicode classes and byte-BPE algorithm
+into the shared C17 tokenizer. Vocabulary/merge indices borrow original GGUF
+metadata; new linear string-array access avoids quadratic startup rescanning.
+Literal content and trusted framing have separate control-token recognition.
+Output pieces preserve raw byte identity for the stream decoder. No Python
+runtime, model payload read, GPU operation or inference change is involved.
+
+Host ASan/UBSan tests pass byte-level round trips, ranked merges, single-digit
+splitting, literal/control separation, embedded NUL, malformed UTF8 refusal,
+capacity refusal without partial output and bounded vocabulary allocation.
+A metadata-only fixture collected from the actual .156 model matches all2048
+reference IDs in each of four retained rendered prompts (8192 IDs total).
+Evidence: `evidence/qwen38-serving-tokenizer-20261013-r1/`.
+
+This is tokenizer qualification, not proof of generated-text correctness or
+HTTP readiness. The .156 service still requires executor/runtime binding and
+the complete HTTP/Pi check. The faster original IQ2 path remains selected.
+
 ## Shared CUDA resources for the requested .156 service — October 13, 2026
 
 Extracted the actual Q2 benchmark startup/retirement sequence into

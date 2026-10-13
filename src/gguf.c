@@ -719,3 +719,23 @@ lie_status lie_gguf_metadata_array_string(const lie_gguf_file *f, const char *ke
     }
     return error(e, LIE_INVALID, "GGUF string-array element is unavailable");
 }
+
+lie_status lie_gguf_metadata_array_strings(const lie_gguf_file *f,const char *key,
+    lie_gguf_string *out,size_t capacity,size_t *required,lie_error *e) {
+    if(!f||!key||!required||(!out&&capacity))
+        return error(e,LIE_INVALID,"Invalid GGUF string-array view destination");
+    const gguf_metadata *m;
+    lie_status s=metadata_by_key(f,key,&m,e);if(s!=LIE_OK)return s;
+    if(m->type!=LIE_GGUF_ARRAY||m->array_type!=LIE_GGUF_STRING||m->array_count>SIZE_MAX)
+        return error(e,LIE_INVALID,"GGUF metadata is not a string array");
+    if(capacity<m->array_count){*required=(size_t)m->array_count;return LIE_BUFFER_SMALL;}
+    size_t at=m->value_offset;
+    for(size_t i=0;i<(size_t)m->array_count;++i) {
+        if(at>f->header_length||f->header_length-at<8u)
+            return error(e,LIE_INVALID,"Corrupt GGUF string-array header");
+        const uint64_t n=le64(f->header+at);at+=8u;
+        if(n>f->header_length-at)return error(e,LIE_INVALID,"Corrupt GGUF string-array value");
+        out[i]=(lie_gguf_string){(const char *)f->header+at,(size_t)n};at+=(size_t)n;
+    }
+    *required=(size_t)m->array_count;return LIE_OK;
+}
