@@ -57,6 +57,13 @@ and focused ASan/UBSan CPU histogram and parser tests pass. The opt-in host
 copy synchronizes the GPU stream, so that diagnostic run must not be used as
 a performance sample. No original-model histogram has been collected yet.
 
+The older [original-model routed-count probe](GLM53-ROUTED-CAPACITY.md)
+uses the same 16K physical IDs and reports only total live pair/down tasks
+per call (mean 423.86 pair tasks at the older 64-row tile). It does not save
+per-expert boundaries or the 16-row-group distribution. Those aggregate
+counts cannot establish how many BN128 IQ2 tasks enter the 6/7/8-group
+branches; the new histogram remains necessary before selecting them.
+
 After that diagnostic, compare the paired binaries with the original
 physical-16K C1/chunk2048/TG128/cache0/no-MTP contract; report PP and AR TG
 separately. The 256-VGPR body may lower occupancy, so do not promote it from
