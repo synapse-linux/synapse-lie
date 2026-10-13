@@ -312,8 +312,8 @@ composition; it does not retroactively erase measured speedups.
 ## What counts as progress
 
 The project is not at the target yet: 600 tok/s requires 39.99% over the
-canonical October 11 reference, or 32.14% over the latest selected 454.048 PP
-screen.
+canonical October 11 reference, or 30.39% over the current 460.156 PP
+screen with prefill-only KDA output packing selected.
 No matched current LIE 8K/32K/64K/256K curve or plain-AR Kyojin reference
 exists. The accumulated AR gain to 13.599 tok/s remains visible even when an
 individual new candidate is slower. Small gains matter because the PP hot path has several
