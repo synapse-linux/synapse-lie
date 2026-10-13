@@ -1,5 +1,17 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark native projections — October 13, 2026
+
+Frozen plan `eab13be2fa22c603dbe73c5a2a56cef7a418229e928de058586a80eae65aaf32`
+uses the original66306:35395086 EX|NB lease and verifies boot/GPU/model stat.
+Build,16 numeric cases and paired full8K/chunk2048/TG256 commands exit0.
+Collected19 artifact hashes are verified; independent closure SHA256
+`e7a8080dc5eab8b404bc8dba5aa2add9f02b0314aadbcd07614dc586effd7ea7` confirms
+owned groups/containers absent in two scans, empty GPU, unchanged original
+model metadata and released original lease. No future grant, .157 access,
+model hash/conversion, foreign process or tuning. Local evidence lives under
+`evidence/qwen38-ds4-native-projections-20261013-r1/`.
+
 ## Dedicated Spark direct Q8 import and section diagnosis — October 13, 2026
 
 Owner-authorized R1/R2/R4 windows preserve all failures and actual exits.

@@ -168,13 +168,17 @@ static lie_status dense_dispatch_policy(const lie_cuda_qwen4exp_tensor_view *wei
         lie_cuda_qwen4exp_scalar_mm_sizes sizes;
         lie_status s=lie_cuda_qwen4exp_scalar_mm_validate(&args,&sizes,e);
         if(s!=LIE_OK||!enqueue)return s;
-        s=mode==LIE_CUDA_QMM_DECODE&&m==1u&&n==4u&&k==10240u&&
+        const int ds4_native=mode==LIE_CUDA_QMM_DECODE&&m<=8u&&n>4u;
+        s=ds4_native?lie_cuda_qwen4exp_scalar_mm_ds4_decode_enqueue(&args,e):
+            mode==LIE_CUDA_QMM_DECODE&&m==1u&&n==4u&&k==10240u&&
             weight->type==LIE_GGUF_F16&&output_f32?
             lie_cuda_qwen4exp_scalar_mm_n4_split8_decode_enqueue(&args,e):
             lie_cuda_qwen4exp_scalar_mm_enqueue(&args,e);
-        return recorded(weight,m,n,k,mode,weight->type==LIE_GGUF_F16?
-            LIE_Q4_PATH_F16:LIE_Q4_PATH_F32,LIE_Q4_FP8_NON_Q8,
-            sizes.block_m,sizes.split_k,output_f32,s);
+        return recorded(weight,m,n,k,mode,ds4_native?
+            (weight->type==LIE_GGUF_F16?LIE_Q4_PATH_F16_DS4:LIE_Q4_PATH_F32_DS4):
+            weight->type==LIE_GGUF_F16?LIE_Q4_PATH_F16:LIE_Q4_PATH_F32,LIE_Q4_FP8_NON_Q8,
+            ds4_native?(m<=2u?m:m<=4u?4u:8u):sizes.block_m,
+            ds4_native?1u:sizes.split_k,output_f32,s);
     }
     return fail(e,LIE_UNSUPPORTED,
         "Qwen4Exp dense projection source type has no CUDA operator");

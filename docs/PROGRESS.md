@@ -3,6 +3,48 @@
 # Development progress
 
 
+## Direct DS4 native projection import qualified — October 13, 2026
+
+SP10 closes the current native decode projections with pinned DS4 `dot`,
+`matvec_rows` and `matvec_f16_split`. The C17 common dense bridge selects the
+original-weight F32/F16 kernels for decode M1..8/N>4; existing N1/N4 routes
+remain separate. Prefill retains its previous dispatch. BF16 activation loans,
+strides and BF16/F32 stores adapt the boundary; source lane traversal, vector
+loads and reductions are retained. No allocations, host waits or weight casts.
+
+All 16 independent double-dot, scratch-preservation and graph replay cases
+pass; the focused native contract also passes ASan/UBSan. CUDA-event medians
+of two 64-call batches on fixed operands are 0.768→0.197 ms for F32 N96/K2560,
+1.497→0.288 ms for F32 N512/K2560 and 1.463→0.399 ms for F16 N320/K10240.
+These warm-weight timings are not whole-model layer costs.
+
+The complete original-Q2 comparison uses physical8192 IDs, capacity262144,
+chunk2048, C1, TG256, KV8, 64 I/O workers/read-ahead, all compatible packed,
+shared, GDN/QSA features and FP8 prefill4096 MiB; no MTP. One warmup and
+three measured trials per arm, PP=8192/prefill_s and TG=255/decode_s:
+
+| Trial | Control PP | Candidate PP | Control TG | Candidate TG |
+|---|---:|---:|---:|---:|
+| 1 | 1020.485 | 1020.511 | 18.631 | 19.286 |
+| 2 | 1019.123 | 1020.391 | 18.837 | 19.095 |
+| 3 | 1020.895 | 1019.675 | 19.037 | 19.311 |
+| Median tok/s | **1020.485** | **1020.391** | **18.837** | **19.286** |
+
+PP −0.009%, TG +2.386%. Runtime bins verify `f16_ds4_native` for HC-down
+(194 direct/194 captured enqueues) and `f32_ds4_native` for GDN rates (72/72)
+and router (96/96). Each arm is deterministic; cross-arm outputs diverge at
+index1 with 3/256 IDs matching. Changed reductions and free-running expert
+routes prevent an isolated-kernel causal claim. Synthetic input IDs establish
+timing, not natural-language quality; that gate and long contexts stay open
+under SP16/SP18. This does not achieve the 49 TG goal.
+
+Evidence: `evidence/qwen38-ds4-native-projections-20261013-r1/analysis.json`,
+collected raw logs/hashes and independent closure. Plan SHA256
+`eab13be2fa22c603dbe73c5a2a56cef7a418229e928de058586a80eae65aaf32`;
+candidate binary `107c5754f74ed54a880a1bcb1ac4fb5c535e0ce706e1dc10b7de08acdffbd7f5`.
+Build, numeric and model commands exit0. GPU max59°C, fan step8/12,
+no violations. Prior Q8 section timings below predate this native import.
+
 ## Direct DS4 dense Q8 import qualified — October 13, 2026
 
 SP07/SP08 follow-up imports pinned `matvec_q8` and `matvec_q8_split` from
@@ -82,7 +124,7 @@ threads with coordinator), and the same C17 reactive/graph owner.
 Retain DS4 on those measured kernel winners and Spark on the other shapes.
 The next priorities within the existing roadmap are joined Q8 GDN/QSA input
 cost (SP07/SP08), remaining native/HC work (SP10/SP11), and measurement of
-uncovered scheduling/PLE time (SP14). No checklist IDs or parity percentage
+uncovered scheduling/PLE time (SP15). No checklist IDs or parity percentage
 changed. Source presence, selected GPU execution and overall speed remain
 separate claims.
 

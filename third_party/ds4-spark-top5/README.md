@@ -88,3 +88,17 @@ joined GDN/QSA input projections, GDN/QSA output projections and output head.
 merely resident packed weights. The old Spark path is accessible only in the
 numeric fixture for paired comparison; performance acceptance is recorded in
 SP07/SP08 and PROGRESS, not inferred from the import.
+
+`ds4_spark_native_decode.cuh` imports `dot`, `matvec_rows` and
+`matvec_f16_split` for original F32/F16 native projections. ROWS1/2/4/8,
+source vector-load eligibility, K strides and XOR/ordered-eight-warp sums
+are retained. BF16 input stride and BF16/F32 output adapt LIE's loans;
+validated partial scratch is untouched. The actual C17 dense bridge selects
+it for decode M<=8/N>4, including GDN rates, router and F16 HC-down. The
+`f16_ds4_native`/`f32_ds4_native` counters record real selection. SP10 records
+16 numeric/graph cases and the complete model comparison, not bitwise parity.
+
+`reference/SOURCES.json` inventories additional unmodified official sources
+at the same pin, with URLs, byte counts and SHA256. These host/SSD/CUDA source
+files are read-only reference material and are not linked into LIE. Merely
+retaining them does not constitute an implementation import or acceptance.

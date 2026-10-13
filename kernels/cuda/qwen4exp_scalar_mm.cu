@@ -10,6 +10,7 @@
 #include "spark_cluster.cuh"
 #include "spark_prefill.cuh"
 #include "ds4_spark_decode.cuh"
+#include "ds4_spark_native_decode.cuh"
 #include <cuda_bf16.h>
 #include <cuda_fp16.h>
 #include <cuda_runtime.h>
@@ -540,6 +541,38 @@ static lie_status enqueue_impl(
                 static_cast<const __half *>(a->weights.data), a->output.data, a->m, a->n, a->k, a->input_stride);
     }
     return cuda_result(cudaGetLastError(), e);
+}
+
+template<unsigned TYPE,unsigned ROWS,bool F32>
+static lie_status ds4_native_launch(const lie_cuda_qwen4exp_scalar_mm_args *a,lie_error *e) {
+    const auto stream=static_cast<cudaStream_t>(a->stream);
+    const uint64_t stride=(uint64_t)a->k*(TYPE==0?4u:2u);
+    const bool split=TYPE==1&&a->n<=1024u&&a->k>=4096u&&a->k%1024u==0u&&
+        !(((uintptr_t)a->x.data|(uintptr_t)a->weights.data)&7u)&&a->input_stride%4u==0u;
+    if(split)lie_ds4_spark::native_f16_split<ROWS,F32><<<a->n,256,0,stream>>>(
+        a->output.data,(const char *)a->weights.data,(const __nv_bfloat16 *)a->x.data,
+        a->m,a->k,a->n,stride,a->input_stride);
+    else lie_ds4_spark::native_matvec_rows<TYPE,ROWS,F32><<<(a->n+3u)/4u,128,0,stream>>>(
+        a->output.data,(const char *)a->weights.data,(const __nv_bfloat16 *)a->x.data,
+        a->m,a->k,a->n,stride,a->input_stride);
+    return cuda_result(cudaGetLastError(),e);
+}
+template<unsigned TYPE,bool F32>
+static lie_status ds4_native_rows(const lie_cuda_qwen4exp_scalar_mm_args *a,lie_error *e) {
+    if(a->m==1u)return ds4_native_launch<TYPE,1,F32>(a,e);
+    if(a->m==2u)return ds4_native_launch<TYPE,2,F32>(a,e);
+    if(a->m<=4u)return ds4_native_launch<TYPE,4,F32>(a,e);
+    return ds4_native_launch<TYPE,8,F32>(a,e);
+}
+extern "C" lie_status lie_cuda_qwen4exp_scalar_mm_ds4_decode_enqueue(
+    const lie_cuda_qwen4exp_scalar_mm_args *a,lie_error *e) {
+    lie_cuda_qwen4exp_scalar_mm_sizes sizes;
+    lie_status s=lie_cuda_qwen4exp_scalar_mm_validate(a,&sizes,e);
+    if(s!=LIE_OK)return s;
+    if(a->m>8u)return LIE_UNSUPPORTED;
+    if(a->weight_type==LIE_GGUF_F32)return a->output_f32?
+        ds4_native_rows<0,true>(a,e):ds4_native_rows<0,false>(a,e);
+    return a->output_f32?ds4_native_rows<1,true>(a,e):ds4_native_rows<1,false>(a,e);
 }
 
 extern "C" lie_status lie_cuda_qwen4exp_scalar_mm_enqueue(

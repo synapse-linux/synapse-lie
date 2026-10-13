@@ -385,6 +385,10 @@ the matched all-feature 8K/chunk2048/TG256 comparison improves median decode
 Generated IDs differ; broader model quality remains open.
 The [complete chunk2048 prefill comparison](docs/PROGRESS.md#complete-ds4-moe-prefill-comparison-at-chunk2048--october-13-2026)
 tests gate/up, down and shared Q8 together with all compatible features.
+The [native DS4 projection import](docs/PROGRESS.md#direct-ds4-native-projection-import-qualified--october-13-2026)
+selects original F16/F32 decode for HC-down, router and GDN rates. The complete
+8K/chunk2048 comparison reaches19.29 TG versus18.84, with PP stable near1020;
+synthetic timing inputs do not establish natural-language quality.
 The [direct dense-Q8 import](docs/PROGRESS.md#direct-ds4-dense-q8-import-qualified--october-13-2026)
 passes numerical/graph checks and selects DS4 on measured shapes; joined
 inputs/head retain faster Spark kernels. The output projection drops

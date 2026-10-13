@@ -1,0 +1,37 @@
+{
+  "commit": "31a4f814eb0c1c653d5ca1a3ca9e68ffa6aac29e",
+  "license": "../LICENSE",
+  "scope": "Read-only primary-source reference, not linked or claimed as reimplemented. Runtime kernel imports are recorded in the parent README.",
+  "files": {
+    "ds4.c": {
+      "url": "https://raw.githubusercontent.com/matrixfede/ds4/31a4f814eb0c1c653d5ca1a3ca9e68ffa6aac29e/ds4.c",
+      "sha256": "70bbf80db7bd48f2885f1f86da0e585bb23477e3508af17518300a13ea93c977",
+      "bytes": 3924865
+    },
+    "ds4_cuda.cu": {
+      "url": "https://raw.githubusercontent.com/matrixfede/ds4/31a4f814eb0c1c653d5ca1a3ca9e68ffa6aac29e/ds4_cuda.cu",
+      "sha256": "e7e0b4f174e9de8119f8a21f318896aa857f5709324042cd59fb199d2c83a263",
+      "bytes": 1565331
+    },
+    "ds4.h": {
+      "url": "https://raw.githubusercontent.com/matrixfede/ds4/31a4f814eb0c1c653d5ca1a3ca9e68ffa6aac29e/ds4.h",
+      "sha256": "e3bdab439fdb4459fa7105e05f7209ee77190a98d97d58b6dde8c3730f2a22da",
+      "bytes": 31988
+    },
+    "ds4_ssd.c": {
+      "url": "https://raw.githubusercontent.com/matrixfede/ds4/31a4f814eb0c1c653d5ca1a3ca9e68ffa6aac29e/ds4_ssd.c",
+      "sha256": "6f093186ee5cde476f08f808a993f46665ab25ac0c1b8c207cb404c7b94cd999",
+      "bytes": 7602
+    },
+    "ds4_engram.c": {
+      "url": "https://raw.githubusercontent.com/matrixfede/ds4/31a4f814eb0c1c653d5ca1a3ca9e68ffa6aac29e/ds4_engram.c",
+      "sha256": "d812c2b81645a5e47001452dcbf613c64c254a8bbb43f694125d3a94f3531b6c",
+      "bytes": 11966
+    },
+    "README.md": {
+      "url": "https://raw.githubusercontent.com/matrixfede/ds4/31a4f814eb0c1c653d5ca1a3ca9e68ffa6aac29e/README.md",
+      "sha256": "d61ff9a3153916ab88917cbfab0ca1a8c2e42b138b71a1ca0d74d05f391ff113",
+      "bytes": 13916
+    }
+  }
+}
