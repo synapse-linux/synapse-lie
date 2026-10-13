@@ -202,22 +202,26 @@ screen; do not re-run a workload just to repair its local evidence path.
    profile alone, because the fused kernel still performs its normalization
    and packing and may change occupancy.
    [Local receipt](../config/glm53-kda-pack-output-codegen-20261013-r1.json).
-4. **Next larger Kyojin transfer:** its `LinearEXL3.reconstruct_hgemm` uses
+4. **Locally prepared larger Kyojin transfer:** its `LinearEXL3.reconstruct_hgemm` uses
    temporarily reconstructed F16 weights for sufficiently wide prefill, a
    library GEMM, and an F16 output followed by F32 widening when required.
    Its ROCm path also selects a per-shape rocBLAS solution. Adapt this schedule
    to the *original Q8_0* blocks only for the reached K4096/M8192 and
    K8192/M4096, N>=1024 prefill shapes; leave decode and all other matrices
    untouched. At N2048, F16 weights+input+output require 112 MiB, within
-   the existing 256 MiB `GB_EXPERT` extent if its lifetime is reused after
-   KDA. Check the actual layout/alias boundary before wiring it. Compare
+   the existing 256 MiB `GB_EXPERT` extent; the new C17 plan and GPU wrapper
+   check that lifetime/alias boundary. Compare
    reconstruction, input conversion, GEMM, output widening and whole-request
    PP separately against the selected W8A8 path. These two GEMM kernels
    currently total 2.293 s/request; activation packing is accounted for
    separately and cannot be assigned wholly to these shapes. Begin with the
    installed hipBLAS/rocBLAS baseline and tune only if the full operator wins;
    no weight conversion or persistent cache is required for the first screen.
-   Kyojin's EXL3 representation and rates are not a prediction for Q8_0.
+   The exact-shape Q8_0 implementation and matched local OFF/ON Release
+   binaries are prepared, with graph/layout/sanitizer checks passed; no
+   original-model rate is yet measured. Kyojin's EXL3 representation and
+   rates are not a prediction for Q8_0.
+   [Local build receipt](../config/glm53-q8-recon-hgemm-codegen-20261013-r1.json),
    [Pinned Kyojin source](https://github.com/Yamz-Labs/kyojin/blob/9b43d671640f227277dad68002679f9857aba336/exllamav3/modules/quant/exl3.py),
    [ROCm GEMM implementation](https://github.com/Yamz-Labs/kyojin/blob/9b43d671640f227277dad68002679f9857aba336/exllamav3/exllamav3_ext/hgemm.cu).
 5. Re-profile DSA index and sparse PV at 128K. Kyojin's default GLM sparse
