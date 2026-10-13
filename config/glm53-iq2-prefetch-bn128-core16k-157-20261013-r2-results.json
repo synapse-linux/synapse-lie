@@ -1,0 +1,134 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "aggregate": {
+    "candidate": {
+      "decode_per_request_median_tps": 14.473442782884891,
+      "decode_tps": 14.473442587278232,
+      "prefill_per_request_median_tps": 449.07869797007015,
+      "prefill_tps": 449.07856408793225
+    },
+    "control": {
+      "decode_per_request_median_tps": 14.482396513490986,
+      "decode_tps": 14.482396348538927,
+      "prefill_per_request_median_tps": 454.4011413316683,
+      "prefill_tps": 454.4010329683907
+    }
+  },
+  "benchmark_command_exit_codes": {
+    "candidate-a": 0,
+    "candidate-b": 0,
+    "control-a": 0,
+    "control-b": 0,
+    "preflight-candidate": 0,
+    "preflight-control": 0,
+    "review": 0
+  },
+  "binary_sha256": {
+    "candidate": "b9318538ca538926711fa9cca7dd6bfe761c930991d2f5e3cd871245e37588bb",
+    "control": "b5e982e6ee2f06de7223dae5ce96f23c141446e2e2f3f9ec24116d75b26b8043"
+  },
+  "candidate_delta_percent": {
+    "decode_percent": -0.061825136152959814,
+    "prefill_percent": -1.17131531275122
+  },
+  "collection_artifact_count": 47,
+  "collection_sha256": "bd822c1cbb4375fae48693afceb9a21f9b87c23ca54ac4ef3cf3cb00562c0592",
+  "decision": "OFF for canonical 16K: both candidate PP samples slower; 128K unmeasured; decode phase unchanged",
+  "effective_option_delta": {
+    "LIE_GLM53_IQ2_PREFETCH_DEPTH2_BN128": [
+      "OFF",
+      "ON"
+    ]
+  },
+  "external_release_check_exit_code": 0,
+  "external_release_check_sha256": "39008c06793e65cad7d7c7db7cb6f649d8ece72aec79eaf42cbb230df3de534e",
+  "geometry": {
+    "context_capacity": 16512,
+    "kv_cache_ram_mb": 0,
+    "mtp": false,
+    "order": [
+      "control-a",
+      "candidate-a",
+      "candidate-b",
+      "control-b"
+    ],
+    "output_limit": 128,
+    "physical_prompt_tokens": 16384,
+    "prefill_chunk": 2048,
+    "repetitions": 1,
+    "users": 1,
+    "warmups": 0
+  },
+  "independent_review_sha256": "1a28f4b67735777e5deb277feadf26a33f3dc474f0181114eff5bd0c85edcc0b",
+  "interpretation": "Original antirez GLM Q2 physical-token benchmark. An isolated 16K prefill regression is measured; output-token identity is not a promotion veto. Static ISA counts are not performance evidence.",
+  "mean_decode_seconds": {
+    "candidate": 8.8437840015,
+    "control": 8.83831632
+  },
+  "mean_prefill_seconds": {
+    "candidate": 36.483593986,
+    "control": 36.056256063
+  },
+  "plan_sha256": "099a8830baf91ca6c66847679222ac23ce9bc11078ca679d3e7f5a1c423c75ee",
+  "predecessor": "halo-q2-r13-malformed-free32k-20261013-r1",
+  "quality_gate_used": false,
+  "release_sha256": "f82c7265ee4fd0287b50dffcdee45f331af146a589dd9a92250a839dbf6dd945",
+  "run_id": "glm53-iq2-prefetch-bn128-core16k-157-20261013-r2",
+  "samples": {
+    "candidate-a": {
+      "arm": "candidate",
+      "bench_sha256": "9d94a1edae685cde3ee19d4424c381dc800a23e8a94bc67b156b045d994fb050",
+      "decode_calls": 128,
+      "decode_ns": 8844812122,
+      "decode_tps": 14.471760195066357,
+      "finish": "length",
+      "first_token_ns": 37983610318,
+      "output_tokens": 128,
+      "prefill_ns": 36503514370,
+      "prefill_tps": 448.8334967951745,
+      "total_ns": 47144856021
+    },
+    "candidate-b": {
+      "arm": "candidate",
+      "bench_sha256": "f99a4d8dd0fb7b207db85a751a4933055356f656093f6de9bb37e36064314455",
+      "decode_calls": 128,
+      "decode_ns": 8842755881,
+      "decode_tps": 14.475125370703424,
+      "finish": "length",
+      "first_token_ns": 37834374761,
+      "output_tokens": 128,
+      "prefill_ns": 36463673602,
+      "prefill_tps": 449.3238991449658,
+      "total_ns": 46989940627
+    },
+    "control-a": {
+      "arm": "control",
+      "bench_sha256": "dc2267c0200633a17e9cea880e6d9a47fef0bcd7c005d9fa3fec891e8fdb39ee",
+      "decode_calls": 128,
+      "decode_ns": 8837373067,
+      "decode_tps": 14.483942120534675,
+      "finish": "length",
+      "first_token_ns": 49720943876,
+      "output_tokens": 128,
+      "prefill_ns": 36038648389,
+      "prefill_tps": 454.62304310504754,
+      "total_ns": 58857075420
+    },
+    "control-b": {
+      "arm": "control",
+      "bench_sha256": "5dbac9747d623cec8bf275cf7d106336d233272c1aa2ab1c95cc85f4e1e721e8",
+      "decode_calls": 128,
+      "decode_ns": 8839259573,
+      "decode_tps": 14.480850906447298,
+      "finish": "length",
+      "first_token_ns": 37412026552,
+      "output_tokens": 128,
+      "prefill_ns": 36073863737,
+      "prefill_tps": 454.17923955828905,
+      "total_ns": 46563985365
+    }
+  },
+  "schema": "synapse-lie.glm53-iq2-prefetch-bn128-core16k-result.v1",
+  "ssh_exit_code": 0,
+  "strong_closure_sha256": "825da9b55bed89c1d041de3065a3f0579b25162db70795f977796bb3c2ecf1c9"
+}

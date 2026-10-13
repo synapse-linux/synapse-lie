@@ -129,7 +129,7 @@ not one-token AR decode. No useful TG increment is attributed to PV.
 
 | Kyojin mechanism | LIE/Q2 adaptation | Phase and current evidence | Next isolated work |
 | --- | --- | --- | --- |
-| `mpw2` / `mpw2x`: reuse decoded weights and activations over multiple expert output tiles; overlap next K-slice loads | Keep antirez IQ2_XXS/Q2_K readers, scales, codebooks and routed metadata. Reorganize ownership so one loaded original-format block feeds several output rows; do not substitute EXL3 unpack code or convert weights | PP P1. The selected 454 tok/s profile spends 6.394 s in routed IQ2 gate/up and 3.914 s in Q2 down. Earlier depth-two raw-weight prefetch measured −0.469% PP on BM256/BN64; activation-fragment V1/V2 measured −1.033%/−0.735%. The distinct BM128/BN128 original-IQ2 tile gained +0.234% on its own pair and is selected for wide prefill | Measure the new BM128/BN128 depth-two ring against its matched OFF binary before deciding; both builds and the reviewer are ready locally. Then transfer useful load/row ownership to original Q2_K down. Keep decode dispatch independent and report whole-request PP |
+| `mpw2` / `mpw2x`: reuse decoded weights and activations over multiple expert output tiles; overlap next K-slice loads | Keep antirez IQ2_XXS/Q2_K readers, scales, codebooks and routed metadata. Reorganize ownership so one loaded original-format block feeds several output rows; do not substitute EXL3 unpack code or convert weights | PP P1. The selected 454 tok/s profile spends 6.394 s in routed IQ2 gate/up and 3.914 s in Q2 down. Depth-two prefetch lost −0.469% on BM256/BN64 and now −1.171% on the reached BM128/BN128; activation-fragment V1/V2 lost −1.033%/−0.735%. The distinct BM128/BN128 original-IQ2 tile itself gained +0.234% and stays selected | Keep both depth-two rings OFF at 16K. Test the remaining Kyojin mechanism: decoded-weight and activation reuse across output rows with original IQ2/Q2 layouts, starting at the measured Q8/I8 and Q2-down costs. Revisit 128K prefetch only if its profile shows a different bottleneck |
 | Per-shape GEMM tuning and winner selection | Retain LIE's original quantized loaders and W8A8/I8 or WMMA operands. Tune exact M/N/K and row groups; include pack, scale and scratch costs | PP P1 dense Q8/I8 costs 4.431 s in the selected-profile trace; prior generic BK4 and BM256 experiments were inconclusive or spilled | Enumerate only reached 16K shapes. Build a small shape matrix, screen one tile per comparison, then keep winners per shape rather than setting a global tile |
 | Q8 GEMV load/compute pipeline | Preserve GGUF Q8_0 weights and Q8_1 activation scales. Reuse the already connected independent block groups; transfer Kyojin's overlap schedule, not EXL3's int8 residual formula | AR TG P1: the selected-profile trace puts the four Q8 pipeline shapes plus other Q8 vectors at 3.879 s, 43.4% of its 8.940 s decode kernel sum. Triple-group K4096 measured 13.589→13.552 TG (−0.272%) and remains OFF | Preserve the two-group route. Examine repeated activation/weight delivery on reached K shapes independently; do not carry the slower triple-group settings into the composition |
 | Shape-specialized output tiles and split reductions | Adapt Kyojin's row grouping to LIE's actual IQ2/Q2 block stride, row tails and expert assignment map; include reduction/merge traffic | PP for expert GEMMs; TG for one-row expert vectors. Existing Q2-down BM256 showed context-dependent signs (−3.19% at 16K, +1.06% at 128K in one-shot screens). Packed original-Q2_K BN64 measured +0.530% whole-request PP against BN48 in a matched 16K pair | Keep BN64 on wide prefill only in the named profile. Check its accumulated composition and recheck 128K before long-context selection; keep decode on its independent path |
@@ -180,13 +180,13 @@ screen; do not re-run a workload just to repair its local evidence path.
    unchanged 32 static WMMA instructions. Its [ISA audit](../config/glm53-iq2-prefetch-bn128-load-isa-20261013-r1.json)
    finds global rather than flat loads in both arms, so Kyojin's explicit
    global-address-space trick is already realized in this compiled path.
-   It remains OFF until a matched
-   original-model ABBA PP test. The
-   [frozen-input draft](../config/glm53-iq2-prefetch-bn128-core16k-157-20261013-r1-draft.json)
-   and independent reviewer are ready locally; the draft awaits fresh `.157`
-   predecessor and coordination fields. If PP improves, select this toggle
-   only for prefill and measure decode separately. Then apply the same original-format scheduling
-   method to Q2_K down and the remaining IQ2 K-loop cost.
+   The [original-Q2 16K ABBA result](../config/glm53-iq2-prefetch-bn128-core16k-157-20261013-r2-results.json)
+   is **454.401→449.079 PP tok/s (−1.171%)** with TG effectively flat;
+   both candidate PP samples lost. The BM128 ring therefore stays OFF at 16K.
+   Move to output-row and activation reuse on reached original IQ2/Q2 shapes,
+   and prioritize the larger dense Q8/I8 and Q2-down costs before another
+   prefetch-depth variant. A separate 128K result would be needed to decide
+   that context.
 3. Test dense Q8/I8 output-row reuse on the top measured shapes; tune exact
    tile combinations while retaining Q8 block-scale/activation-pack costs.
 4. Re-profile DSA index and sparse PV at 128K. Index scores and sparse selected

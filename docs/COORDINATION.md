@@ -1,8 +1,8 @@
 <!-- SPDX-License-Identifier: MIT -->
 
 The GLM BM128/BN128 IQ2 prefetch comparison
-`glm53-iq2-prefetch-bn128-core16k-157-20261013-r2` is frozen but has **not**
-been admitted. [Plan](../config/glm53-iq2-prefetch-bn128-core16k-157-20261013-r2-plan.json)
+`glm53-iq2-prefetch-bn128-core16k-157-20261013-r2` is strongly closed.
+[Plan](../config/glm53-iq2-prefetch-bn128-core16k-157-20261013-r2-plan.json)
 SHA256 is `099a8830baf91ca6c66847679222ac23ce9bc11078ca679d3e7f5a1c423c75ee`.
 The read-only `.157` preflight verified the preceding Q2
 `halo-q2-r13-malformed-free32k-20261013-r1` strong closure and five-FD
@@ -10,11 +10,21 @@ release, the registry tail, empty KFD and unchanged original GLM model
 metadata. The earlier r1 plan and its exact-non-use request were withdrawn
 before stage when the Q2 response did not arrive; Q2 was notified of the
 replacement. The r2 [coordination record](../config/glm53-iq2-prefetch-bn128-core16k-157-20261013-r2-coordination.json)
-uses the already documented user-authorized direct-admission peer bypass. The
-five original FDs and runtime registry/KFD/model checks must still pass before
-stage. The binaries, input and four benchmark commands are identical across
-r1 and r2. No GLM `.157` stage, GPU job, FD, lease, waiter or reservation has
-started. There is no future grant.
+used the already documented user-authorized direct-admission peer bypass. The
+five original FDs and runtime registry/KFD/model checks passed before stage.
+The binaries, input and four benchmark commands were identical across r1 and
+r2. All four original-model requests, two masked preflights and independent
+review exited 0; all 47 collection hashes verify. The candidate regressed
+prefill **454.401→449.079 tok/s (−1.171%)**, so it remains OFF. Strong closure
+SHA256 is `825da9b55bed89c1d041de3065a3f0579b25162db70795f977796bb3c2ecf1c9`;
+five-FD release SHA256 is
+`f82c7265ee4fd0287b50dffcdee45f331af146a589dd9a92250a839dbf6dd945`.
+The external checker exited 0 with two empty owned-process/group scans,
+empty KFD, free ports8000/19880, unchanged model metadata and all five
+original locks reacquired and released. Q2 received START and FINE notices;
+no prospective Q2 read ACK is claimed. No GLM `.157` job, FD, lease, waiter,
+reservation or future grant remains.
+[Result](../config/glm53-iq2-prefetch-bn128-core16k-157-20261013-r2-results.json).
 
 The decode-only GLM original-Q2 wave top-8 screen
 `glm53-route-top8-wave-decode-core16k-157-20261013-r1` is strongly closed.

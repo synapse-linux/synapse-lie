@@ -13,9 +13,11 @@ and [decode result](config/glm53-route-top8-wave-decode-core16k-157-20261013-r1-
 remain separate from the historical 428.599 PP / 12.195 TG baseline.
 An opt-in depth-two prefetch for the currently selected BM128/BN128 IQ2 tile
 has a GPU-masked Release build and a target-only device-code change with no
-spills. It remains OFF until an original-model PP comparison; the earlier
-negative prefetch screen used a different BM256/BN64 tile.
-[Static audit](config/glm53-iq2-prefetch-bn128-codegen-20261013-r1.json).
+spills. Its matched original-Q2 16K comparison measured
+**454.401→449.079 PP tok/s (−1.171%)** and remains OFF; the earlier negative
+prefetch screen used a different BM256/BN64 tile.
+[Static audit](config/glm53-iq2-prefetch-bn128-codegen-20261013-r1.json) and
+[original-model result](config/glm53-iq2-prefetch-bn128-core16k-157-20261013-r2-results.json).
 
 Before the BN128 selection, the GLM candidate composition measured
 **436.074 PP / 13.599 AR TG tok/s** on the original Q2 16K benchmark.

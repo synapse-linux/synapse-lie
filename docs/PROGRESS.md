@@ -11958,8 +11958,8 @@ symbol, 143→147 VGPR, 42→44 SGPR, no private bytes or spills, and unchanged
 performance result. The first local builds accidentally omitted
 `CMAKE_BUILD_TYPE=Release`; their alarming scratch/spill counts and two
 failed audit invocations are preserved as invalid preflight evidence, then
-corrected without using the model or GPU. A matched original-Q2 16K ABBA
-screen remains pending a new `.157` window after Q2 closes.
+corrected without using the model or GPU. A later matched original-Q2 16K
+ABBA screen measured the final Release pair on `.157`.
 [Static receipt](../config/glm53-iq2-prefetch-bn128-codegen-20261013-r1.json).
 The [16K ABBA draft](../config/glm53-iq2-prefetch-bn128-core16k-157-20261013-r1-draft.json)
 pins both Release binaries, the original 16,384 physical IDs, C1/chunk2048/TG128,
@@ -11977,12 +11977,27 @@ request were withdrawn before stage because the response did not arrive. The
 keeps the exact binaries and four benchmark commands and uses the documented
 user-authorized direct-admission lease gate. Its SHA256 is
 `099a8830baf91ca6c66847679222ac23ce9bc11078ca679d3e7f5a1c423c75ee`.
-Q2 received the replacement notice; no GPU run has begun.
+Q2 received the replacement and START/FINE notices. All four original-model
+requests, two masked preflights and independent review exited 0. The same
+physical 16K prompt, C1/chunk2048/TG128, cache0 and no-MTP contract yielded:
+
+| Phase | OFF control | ON depth-two ring | Change |
+| --- | ---: | ---: | ---: |
+| Prefill | 454.401 tok/s | 449.079 tok/s | −1.171% |
+| AR decode | 14.482 tok/s | 14.473 tok/s | −0.062% |
+
+Both ON prefill samples were slower than both OFF samples; mean prefill time
+rose from 36.056 to 36.484 s per request. The review used no output-token
+quality veto. The option stays OFF for the canonical 16K profile; 128K has
+not been measured. All 47 collected artifacts hash-verify, strong closure and
+five-FD release passed, and an external checker found two empty owned
+process/group scans, empty KFD, free ports 8000/19880, unchanged model metadata
+and all five leases reacquirable. [Result](../config/glm53-iq2-prefetch-bn128-core16k-157-20261013-r2-results.json).
 The Kyojin `mpw2x` source also avoids generic flat weight loads because its
 LDS wait could otherwise drain those outstanding loads. The reached LIE
 BM128/BN128 kernel already emits global loads in both arms: 44 OFF and 45 ON,
 with zero flat loads and the same 68 static `lgkmcnt(0)` waits. An explicit
-address-space cast has no demonstrated work left to do on this kernel; the
-raw-group ring still needs its original-model timing. These are static ISA
-counts, not memory-traffic or latency measurements.
+address-space cast has no demonstrated work left to do on this kernel. These
+static ISA counts are not memory-traffic or latency measurements; the whole
+model ABBA result above is the actual performance evidence.
 [ISA receipt](../config/glm53-iq2-prefetch-bn128-load-isa-20261013-r1.json).

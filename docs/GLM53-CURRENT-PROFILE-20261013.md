@@ -54,6 +54,9 @@ The 600 PP tok/s 16K milestone still requires **8.778 s** less prefill
 latency from the 454.048 tok/s measured point. The kernel figures rank work;
 they are not savings that can be added or subtracted directly from the
 unprofiled timer. The latest composition has no matched 128K profile yet.
+The later isolated BM128/BN128 IQ2 depth-two prefetch screen measured
+**454.401→449.079 PP tok/s (−1.171%)** and remains OFF, so it does not
+change this selected-profile cost table. [Matched result](../config/glm53-iq2-prefetch-bn128-core16k-157-20261013-r2-results.json).
 
 The first profile plan stopped before stage/admission because its copied
 runner expected a `future_grant` field in an older strong-closure format.
