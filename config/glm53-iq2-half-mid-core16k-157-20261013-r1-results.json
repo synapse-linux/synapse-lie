@@ -1,0 +1,93 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "aggregate": {
+    "candidate": {
+      "decode_per_request_median_tps": 14.478989164915259,
+      "decode_tps": 14.478988921217699,
+      "prefill_per_request_median_tps": 466.42035526840823,
+      "prefill_tps": 466.41970110350854
+    },
+    "control": {
+      "decode_per_request_median_tps": 14.484670726514842,
+      "decode_tps": 14.48467023746356,
+      "prefill_per_request_median_tps": 466.5719145037031,
+      "prefill_tps": 466.5711313844861
+    }
+  },
+  "build_pair_receipt": "config/glm53-iq2-half-mid-codegen-20261013-r1.json",
+  "candidate_delta_percent": {
+    "decode_percent": -0.039222958843521116,
+    "prefill_percent": -0.032455990264157464
+  },
+  "collection_hashes_verified_locally": true,
+  "collection_inventory_entries": 47,
+  "collection_sha256": "e6a561df9895574df556f11c3b956563420b86858a2326f95132d928706e2f19",
+  "decision": "Keep LIE_GLM53_IQ2_HALF_MID OFF in the selected Kyojin performance profile at 16K: matched PP changed 466.571 to 466.420 tok/s (-0.0325%), within run noise and without a demonstrated gain. AR decode source path is unchanged; its -0.0392% timer movement is a guard. The 128/128 generated-ID difference is recorded as a numerical diagnostic, not used to veto performance. Generic default stays OFF.",
+  "decode_comparison_valid": true,
+  "external_release_check_exit_code": 0,
+  "five_original_locks_reacquired_and_released": 5,
+  "future_grant": false,
+  "geometry": {
+    "cache": "off",
+    "chunk": 2048,
+    "context_capacity": 16512,
+    "mode": "ar",
+    "mtp_draft_tokens": 0,
+    "order": [
+      "control-a",
+      "candidate-a",
+      "candidate-b",
+      "control-b"
+    ],
+    "physical_ids_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5",
+    "physical_prompt_tokens": 16384,
+    "suite": "core",
+    "tg": 128,
+    "users": 1
+  },
+  "independent_review_passed": true,
+  "limits": "Two requests per arm at physical 16K. No longer-context curve or task-quality qualification; this experiment does not establish dynamic memory traffic or occupancy.",
+  "numerical_diagnostic": {
+    "candidate_repeat_identical": true,
+    "control_repeat_identical": true,
+    "different_generated_ids": 128,
+    "first_control_candidate_id_difference": 0,
+    "generated_ids_per_request": 128,
+    "quality_gate_used": false,
+    "quality_not_evaluated": true
+  },
+  "plan_sha256": "ef22179121d7e664d3cae67ef5878dc3f97afec63eb06da7e673325c17801082",
+  "release_sha256": "58f5ccd68062a869c65d8508cada57803288582da1c56af1a81238b75e0d377f",
+  "remote_runner_exit_code": 0,
+  "review_exit_code": 0,
+  "run_id": "glm53-iq2-half-mid-core16k-157-20261013-r1",
+  "sample_rates": {
+    "candidate-a": {
+      "decode_tps": 14.47711073622565,
+      "finish": "length",
+      "output_tokens": 128,
+      "prefill_tps": 466.9727281722771
+    },
+    "candidate-b": {
+      "decode_tps": 14.480867593604868,
+      "finish": "length",
+      "output_tokens": 128,
+      "prefill_tps": 465.86798236453944
+    },
+    "control-a": {
+      "decode_tps": 14.487332257433112,
+      "finish": "length",
+      "output_tokens": 128,
+      "prefill_tps": 467.1763823956403
+    },
+    "control-b": {
+      "decode_tps": 14.482009195596575,
+      "finish": "length",
+      "output_tokens": 128,
+      "prefill_tps": 465.9674466117659
+    }
+  },
+  "schema": "synapse-lie.glm53-iq2-half-mid-core16k-result.v1",
+  "source_commit": "037c263f0967ce2e186b9503db0cc5b9edf4a748",
+  "strong_closure_sha256": "2f4165840e9a81803184f80e7fc96458967b0a5fbc7ce92e7ba9ffc18cf2a3e1"
+}

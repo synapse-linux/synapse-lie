@@ -1,0 +1,56 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "commands": [
+    {
+      "exit_code": 0,
+      "kind": "control_gpu_masked_configure"
+    },
+    {
+      "exit_code": 2,
+      "failure": "evidence/glm53-iq2-half-mid-local-20261013/build-failure.json",
+      "kind": "control_gpu_masked_initial_build"
+    },
+    {
+      "exit_code": 0,
+      "kind": "control_gpu_masked_corrected_build"
+    },
+    {
+      "exit_code": 0,
+      "kind": "candidate_gpu_masked_configure"
+    },
+    {
+      "exit_code": 0,
+      "kind": "candidate_gpu_masked_build"
+    },
+    {
+      "exit_code": 0,
+      "kind": "candidate_focused_ctest",
+      "tests": [
+        "glm53_batch_graph",
+        "glm53_executor_contract"
+      ]
+    },
+    {
+      "exit_code": 0,
+      "kind": "read_only_remote_preflight"
+    },
+    {
+      "exit_code": 0,
+      "kind": "gpu_window_runner_ssh"
+    },
+    {
+      "exit_code": 0,
+      "kind": "external_keeper_release_verification"
+    },
+    {
+      "exit_code": 0,
+      "kind": "remote_evidence_copy"
+    },
+    {
+      "exit_code": 0,
+      "kind": "local_collection_hash_verification"
+    }
+  ],
+  "run_id": "glm53-iq2-half-mid-core16k-157-20261013-r1",
+  "schema": "synapse-lie.glm53-iq2-half-mid-local-command-exits.v1"
+}

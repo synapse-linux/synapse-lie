@@ -1,5 +1,30 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM paired-IQ2 F16 middle screen — 2026-10-13
+
+An opt-in prefill-only variant writes the paired original-IQ2 SwiGLU middle
+as F16 and widens it in the existing Q2 row scaler. At a full 2K/top-8/2048
+chunk it halves the logical middle write/read from 128 to 64 MiB; one-token
+AR decode remains on the F32 path. Two GPU-masked Release binaries differed
+only in `LIE_GLM53_IQ2_HALF_MID=OFF→ON`, and the focused batch-graph and
+executor-contract CTests passed. An initial compile error was preserved and
+corrected before either model run.
+
+The original-weight physical-16K C1/chunk2048/TG128/cache0/noMTP ABBA
+comparison measured **466.571→466.420 PP tok/s (−0.032%)** and
+**14.485→14.479 AR TG tok/s**. All four requests and independent review
+exited 0; 47 artifact hashes verified. Each arm reproduced its own 128
+greedy output IDs, while all 128 IDs differed between arms from the first
+token. This is a numerical diagnostic, not the reason for leaving the
+variant OFF: it did not demonstrate a prefill gain. Strong closure SHA256
+`2f4165840e9a81803184f80e7fc96458967b0a5fbc7ce92e7ba9ffc18cf2a3e1`;
+release SHA256
+`58f5ccd68062a869c65d8508cada57803288582da1c56af1a81238b75e0d377f`.
+External verification passed with empty KFD, five original locks released,
+unchanged model metadata and no owned process. This does not measure the
+128K curve, actual DRAM traffic or task quality.
+[Result](../config/glm53-iq2-half-mid-core16k-157-20261013-r1-results.json).
+
 ## GLM routed Q2 half-output prefill gain — 2026-10-13
 
 The original-Q2_K down producer can write rounded F16 expert outputs into

@@ -286,10 +286,15 @@ traffic and occupancy before adding that buffer. A smaller boundary experiment
 keeps this gather unchanged and stores paired IQ2 SwiGLU output as F16 only
 when prefill has more than 16 tokens. It cuts the logical middle write/read
 from 128 to 64 MiB for a 2K/top-8/2048 chunk; the row scaler widens on
-consumption and one-token decode stays F32. The variant is compiled and awaits
-a matched original-model 16K result; extra F16 rounding is a separate quality
-diagnostic. Fusing the current expert
-combiner with the following mHC expansion would remove one 32 MiB F32
+consumption and one-token decode stays F32. The matched original-model 16K
+ABBA result is **466.571→466.420 PP tok/s (−0.032%)**, with unchanged decode
+source and **14.485→14.479 AR TG tok/s**. There is no demonstrated gain, so
+the option stays OFF. Both arms reproduced their own 128 generated IDs; all
+128 differed across arms starting at token zero. This is a numerical
+diagnostic, not a performance veto. The physical memory-traffic and occupancy
+question remains; a wider expert-sorted gather cannot be inferred to win from
+this boundary screen. [Matched result](../config/glm53-iq2-half-mid-core16k-157-20261013-r1-results.json).
+Fusing the current expert combiner with the following mHC expansion would remove one 32 MiB F32
 intermediate write and read per full chunk/layer, but it would preserve the
 eight expert reads and the mHC residual traffic; it is a lower-priority
 candidate until the 6.394 s IQ2 path is reduced.
