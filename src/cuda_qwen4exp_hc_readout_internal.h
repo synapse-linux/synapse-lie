@@ -17,6 +17,8 @@ lie_status lie_cuda_qwen4exp_hc_f16_upmix_kernel(
     const lie_cuda_qwen4exp_hc_readout_args *, lie_error *);
 lie_status lie_cuda_qwen4exp_hc_ds4_upmix_kernel(
     const lie_cuda_qwen4exp_hc_readout_args *, lie_error *);
+lie_status lie_cuda_qwen4exp_hc_ds4_prefill_kernel(
+    const lie_cuda_qwen4exp_hc_readout_args *, lie_error *);
 /* Internal continuation after the same-queue fused write/norm producer. */
 lie_status lie_cuda_qwen4exp_hc_readout_from_norm_enqueue(
     const lie_cuda_qwen4exp_hc_readout_args *, lie_error *);

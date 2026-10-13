@@ -3,6 +3,153 @@
 # Development progress
 
 
+## Measurement scope corrected to fixed2K — October 13, 2026
+
+The owner clarified that2048 means the physical prompt length as well as the
+chunk. Only fixed2048-token comparisons are now authorized for peak-speed
+optimization. Longer-prefill/context performance and curve work are deferred
+until the peak target is reached. The8K results below remain historical and
+must not be presented as fixed2K gains. Current fixed2K HC comparison reuses
+the same complete compiled binaries and identical IDs1..2048, chunk2048,
+TG256, one warmup/three trials, all compatible features. No rebuild or repeated
+kernel fixture. Frozen plan
+`1dfa5ddfa1eb5546cdc6da176f3dfdb51c12f8b4d7ba1c9b28d7344187345d87`;
+results under `evidence/qwen38-ds4-hc-fixed2048-20261013-r1/analysis.json`.
+
+| Fixed2048 trial | Control PP | Selected PP | Control TG | Selected TG |
+|---|---:|---:|---:|---:|
+| 1 | 1008.479 | 1109.110 | 19.385 | 19.768 |
+| 2 | 1010.369 | 1107.483 | 19.045 | 19.417 |
+| 3 | 1006.481 | 1109.843 | 19.432 | 19.718 |
+| Median tok/s | **1008.479** | **1109.110** | **19.385** | **19.718** |
+
+The fixed2K result confirms **PP+9.978%**. TG+1.719% is not attributed to a
+changed decode kernel: dispatch is unchanged, trial ranges overlap, and
+free-generation routes may differ. The imported HC prefill remains automatic.
+Every recorded trial has exactly2048 prompt tokens, chunk2048 and256 outputs;
+PP=2048/prefill_s, TG=255/decode_s. Capacity262144 is the unchanged allocation
+limit, not the prompt length or a long-context test. Each arm is deterministic;
+cross-arm IDs differ from index0, with8/256 matching. Synthetic IDs are timing
+evidence, not natural-language quality. No throughput extrapolation to longer
+contexts is claimed or scheduled.
+
+Both arms exit0 and collected hashes match. Selected binary is unchanged R2
+`1dbb3d4aff6875f4a5407cac5b891f2ad72196f5869387896b1ec9bc72987ab2`;
+control `107c5754f74ed54a880a1bcb1ac4fb5c535e0ce706e1dc10b7de08acdffbd7f5`.
+Independent closure `366c8ace95ff2d1abf87cff426e7041b9e54ed09c0573ea99fb978ce79d5821e`:
+owned process/container retired, original lease free, model metadata unchanged.
+GPU maximum59°C, fan step5/12, no violations. SP11's selected implementation
+now has the explicitly requested fixed2K gain comparison as well.
+
+## SP11 closed: direct DS4 HC prefill selected — October 13, 2026
+
+The complete selected path retains DS4 short-F16 HC component preparation,
+projection and fused stream mixing, and restores faster Spark native prefill.
+All existing decode and compatible packed/shared/GDN/QSA/FP8 features remain
+active. The same28 native/graph and3 HC numerical cases are reused because
+the numerical kernels are unchanged; four host contracts pass ASan/UBSan.
+
+Original Q2 weights, physical8192 input IDs, capacity262144, chunk2048, C1,
+TG256, KV8,64 I/O workers/read-ahead, FP8 prefill4096MiB, no MTP; one warmup,
+three trials. PP=8192/prefill_s, TG=255/decode_s:
+
+| Trial | Control PP | Selected PP | Control TG | Selected TG |
+|---|---:|---:|---:|---:|
+| 1 | 1021.864 | 1122.855 | 19.899 | 19.125 |
+| 2 | 1022.670 | 1123.858 | 19.672 | 20.009 |
+| 3 | 1020.552 | 1124.974 | 19.395 | 20.333 |
+| Median tok/s | **1021.864** | **1123.858** | **19.672** | **20.009** |
+
+PP **+9.981%**; TG+1.717% has overlapping ranges and is not an isolated decode
+gain. HC becomes the automatic F16 prefill default; no runtime user option.
+The explicit build override retains a diagnostic control. Native TF32 remains
+unselected. The paired section profile below confirms the actual half kernel
+and pack execute385 times, taking410.148 ms versus1176.685 ms for previous
+HC up/mix over8K (−65.14%). Those are instrumented R1 section times, not R2
+throughput or a new isolated operator benchmark.
+
+The complete source path preserves the C17 reactive owner: scratch is
+planned before execution, both kernels enqueue on the caller's stream, with
+no model rewriting, new host wait or per-token allocation. Upstream dense
+cuBLAS routes remain a concrete import gap; retaining the slower TF32 fallback
+as reference is not completion of those routes.
+
+Each arm is deterministic; cross-arm IDs diverge at index0 (6/256 matching),
+so free-running expert routes can differ. Synthetic IDs establish timing only.
+Natural-language quality and broader context remain SP16/SP18;49 TG is still
+unachieved. SP11 closes current-checkpoint HC implementation/8K selection,
+not the whole algorithmic or performance roadmap.
+
+Evidence `evidence/qwen38-ds4-native-prefill-20261013-r2/analysis.json`,
+frozen plan `1652f2c7409464023f6574af13495eb594406973fd343a836d62f3bd3ade04db`,
+selected binary `1dbb3d4aff6875f4a5407cac5b891f2ad72196f5869387896b1ec9bc72987ab2`.
+Build/model exit0; numerical evidence source R1. Independent closure
+`7ede88de95e8242ecd7a282bd9665829c48c3beffaa1a3312b8c6a58c28844c6`:
+owned groups/containers absent, original lease free and model metadata
+unchanged. Maximum59°C/fan step8/12, no violations. Only CMake default selection,
+provenance comments, host test stub and docs change after the frozen comparison;
+its CUDA computation and phase selection are retained.
+
+## DS4 native prefill candidate imported — October 13, 2026
+
+SP11 follow-up imports the pinned DS4 short-F16 component pipeline for HC,
+including power-of-two activation scaling, residual plane,64x64/eight-warp
+MMA and source stream-order mixing with LIE BF16 boundaries. The common
+native bridge also exposes the source `matrix_tc` fallback with separate
+TF32 corrections and K256 accumulation limits. This does not implement the
+source cuBLAS F16/Q8 routes or change decode dispatch.
+
+C17 workspace planning accounts for the HC temporary half components before
+submission; original weights remain read-only. Internal qualification build
+selection wires both paths into the existing inference owner. Default build
+selection awaits measurement. Three focused HC/workspace tests pass ASan and
+UBSan with the candidate planner enabled. GPU checks cover double-dot native
+outputs, tail/stride/alignment, graph replay, and HC compact/materialized
+output at full2048 rows. Build,28 native numeric cases,3 HC cases and the complete model comparison
+all exit0. HC's tested projections/mixes match the control exactly, including
+compact output at2048 rows. Four host contracts pass ASan/UBSan.
+
+Complete unprofiled original-Q2,8K/chunk2048/C1/TG256, all compatible features,
+KV8,64 I/O workers/read-ahead, FP8 prefill4096MiB and no MTP; one warmup and
+three trials per arm:
+
+| Trial | Control PP | Candidate PP | Control TG | Candidate TG |
+|---|---:|---:|---:|---:|
+| 1 | 1020.578 | 360.826 | 20.118 | 19.581 |
+| 2 | 1020.253 | 360.728 | 19.435 | 19.463 |
+| 3 | 1019.954 | 360.776 | 19.347 | 19.443 |
+| Median tok/s | **1020.253** | **360.776** | **19.435** | **19.463** |
+
+PP regresses64.639%; TG+0.141% is not a demonstrated improvement. The
+candidate is not promoted. The two imports must be attributed separately:
+native `matrix_tc` is the upstream fallback, while upstream selects cuBLAS
+for these full-prefill dense shapes. HC uses the source-selected short-F16
+component path. No claim that both cause the regression; a separate paired
+section profile diagnoses the unchanged complete binaries. SP11 stays open. Frozen plan `c3c1bcc56b77a30fed8c4e85d4eb3ba3b5066090518e709a228285bbc42423bb`,
+local evidence `evidence/qwen38-ds4-native-prefill-20261013-r1/`.
+Candidate binary SHA256 `6d69ba1ec4cf438eb5613d2809b4f468a9e201f43ea064b12573e297c6ba84d4`;
+independent closure `29a90a9960d8e15fe630b6652d9696e259cf7b60eb399f92f88b55d6cfeffb83`.
+GPU max58°C, fan step8/12, no violations. Model text quality remains unqualified.
+
+Separate paired Nsight section profile (same complete binaries/features,
+8K/chunk2048/TG16; not throughput) resolves the combined regression:
+
+| Prefill GPU section, total per8K | Control ms | Candidate ms |
+|---|---:|---:|
+| HC up/mix | 1176.685 | 405.154 |
+| HC activation component pack | — | 4.994 |
+| Native TF32 fallback | — | 15811.614 |
+
+Both HC kernels execute385 times (384 layer calls plus final head). HC thus
+improves separately; it is not rejected with TF32. The fallback accounts for
+the regression. Profile plan `464980c86c258b57204b34918549f667a10abc6ffedf2b6511c00db9b445726c`,
+independent closure `72c69d737e8c9b9084df1261c07cf041dc8959a08053231627e66b644cdaf511`;
+collected report/SQLite hashes match. A follow-up whole-path selection keeps
+HC components and restores Spark native prefill, reusing identical-kernel
+numeric evidence. Its complete model acceptance is pending; no extra
+per-file numerical rerun is needed.
+
+
 ## Direct DS4 native projection import qualified — October 13, 2026
 
 SP10 closes the current native decode projections with pinned DS4 `dot`,

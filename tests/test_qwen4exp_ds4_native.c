@@ -23,8 +23,10 @@ static double hf(uint16_t x) {
     double f=e?ldexp(1.+(x&1023u)/1024.,(int)e-15):ldexp(x&1023u,-24);
     return x&0x8000u?-f:f;
 }
+static int prefill;
 static int launch(const lie_cuda_qwen4exp_scalar_mm_args *a,int source) {
-    lie_error e={0};lie_status s=source?lie_cuda_qwen4exp_scalar_mm_ds4_decode_enqueue(a,&e):
+    lie_error e={0};lie_status s=source?(prefill?lie_cuda_qwen4exp_scalar_mm_ds4_prefill_enqueue(a,&e):
+        lie_cuda_qwen4exp_scalar_mm_ds4_decode_enqueue(a,&e)):
         lie_cuda_qwen4exp_scalar_mm_enqueue(a,&e);
     if(s==LIE_OK)return 1;
     fprintf(stderr,"native enqueue: %s\n",e.message);return 0;
@@ -56,14 +58,18 @@ static int one(unsigned m,unsigned n,unsigned k,unsigned xs,unsigned type,unsign
         .weights={(char *)dw+offset,wb},.output={dy,ob},.partials={dp,pb}};
     if(!launch(&a,1)||!good(cudaStreamSynchronize(stream),"complete")||
        !good(cudaMemcpy(ho,dy,ob,cudaMemcpyDeviceToHost),"download"))goto done;
+    /* Exhaust small tails; sample deterministic boundary/interior rows for
+     * full2048 tiles to keep the independent FP64 reference bounded. */
     for(unsigned t=0;t<m;++t)for(unsigned r=0;r<n;++r) {
+        if(m>=2048u&&t>1u&&t+2u<m&&t%127u)continue;
+        if(m>=2048u&&r>1u&&r+2u<n&&r%31u)continue;
         double sum=0,ab=0;
         for(unsigned i=0;i<k;++i) {
             const size_t at=(size_t)r*k+i;
             const double w=type==LIE_GGUF_F32?((float *)hw)[at]:hf(((uint16_t *)hw)[at]);
             const double v=fb(hx[(size_t)t*xs+i])*w;sum+=v;ab+=fabs(v);
         }
-        const double ops=(k+31u)/32u+32u,u=0x1p-24;
+        const double ops=prefill?k+32u:(k+31u)/32u+32u,u=0x1p-24;
         const double bound=ab*ops*u/(1.-ops*u)+1e-9;
         const double lo=f32?sum-bound:fb(bf((float)(sum-bound)));
         const double hi=f32?sum+bound:fb(bf((float)(sum+bound)));
@@ -85,7 +91,7 @@ static int one(unsigned m,unsigned n,unsigned k,unsigned xs,unsigned type,unsign
        !good(cudaGraphLaunch(exec,stream),"graph launch")||
        !good(cudaStreamSynchronize(stream),"graph complete")||
        !good(cudaMemcpy(hg,dy,ob,cudaMemcpyDeviceToHost),"graph output")||memcmp(ho,hg,ob))goto done;
-    const int timed=m==1u&&!offset&&((n==96u&&!f32)||(n==512u&&f32)||(n==320u&&f32));
+    const int timed=!prefill&&m==1u&&!offset&&((n==96u&&!f32)||(n==512u&&f32)||(n==320u&&f32));
     float ms[4]={0};
     if(timed) {
         if(!good(cudaEventCreate(&start),"timer")||!good(cudaEventCreate(&end),"timer"))goto done;
@@ -110,7 +116,9 @@ done:
     if(dp)cudaFree(dp);
     free(hx);free(hw);free(ho);free(hg);return ok;
 }
-int main(void) {
+int main(int argc,char **argv) {
+    prefill=argc==2&&!strcmp(argv[1],"--prefill");
+    if(argc!=1&&!prefill)return 2;
     int devices=0;if(!good(cudaGetDeviceCount(&devices),"devices"))return 1;
     if(!devices)return 77;
     cudaStream_t stream=NULL;if(!good(cudaStreamCreateWithFlags(&stream,cudaStreamNonBlocking),"stream"))return 1;
@@ -122,5 +130,14 @@ int main(void) {
         for(unsigned f=0;f<2u&&ok;++f) {
             const unsigned *s=shapes[i];ok=one(s[0],s[1],s[2],s[3],s[4],f,s[5],stream);
         }
+    if(prefill) {
+        const unsigned cases[][6]={{17,67,70,73,0,4},{33,65,256,256,1,2},
+            {129,96,320,320,1,0},{2048,96,2560,2560,0,0},
+            {2048,512,2560,2560,0,0},{2048,320,10240,10240,1,0}};
+        for(unsigned i=0;i<sizeof(cases)/sizeof(cases[0])&&ok;++i)
+            for(unsigned f=0;f<2u&&ok;++f) {
+                const unsigned *s=cases[i];ok=one(s[0],s[1],s[2],s[3],s[4],f,s[5],stream);
+            }
+    }
     ok=good(cudaStreamDestroy(stream),"close stream")&&ok;return ok?0:1;
 }

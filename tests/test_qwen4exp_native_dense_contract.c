@@ -60,6 +60,10 @@ lie_status lie_cuda_qwen4exp_scalar_mm_enqueue(
     ++native_calls;
     return s;
 }
+lie_status lie_cuda_qwen4exp_scalar_mm_ds4_prefill_enqueue(
+    const lie_cuda_qwen4exp_scalar_mm_args *a,lie_error *e) {
+    return lie_cuda_qwen4exp_scalar_mm_enqueue(a,e);
+}
 lie_status lie_cuda_qwen4exp_scalar_mm_ds4_decode_enqueue(
     const lie_cuda_qwen4exp_scalar_mm_args *a,lie_error *e) {
     assert(a->m<=8u&&a->n>4u);

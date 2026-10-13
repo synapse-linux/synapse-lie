@@ -168,6 +168,14 @@ static lie_status dense_dispatch_policy(const lie_cuda_qwen4exp_tensor_view *wei
         lie_cuda_qwen4exp_scalar_mm_sizes sizes;
         lie_status s=lie_cuda_qwen4exp_scalar_mm_validate(&args,&sizes,e);
         if(s!=LIE_OK||!enqueue)return s;
+#ifdef LIE_DS4_NATIVE_TF32_CANDIDATE
+        if(mode==LIE_CUDA_QMM_PREFILL) {
+            s=lie_cuda_qwen4exp_scalar_mm_ds4_prefill_enqueue(&args,e);
+            return recorded(weight,m,n,k,mode,weight->type==LIE_GGUF_F16?
+                LIE_Q4_PATH_F16_DS4_TC:LIE_Q4_PATH_F32_DS4_TC,
+                LIE_Q4_FP8_NON_Q8,16u,1u,output_f32,s);
+        }
+#endif
         const int ds4_native=mode==LIE_CUDA_QMM_DECODE&&m<=8u&&n>4u;
         s=ds4_native?lie_cuda_qwen4exp_scalar_mm_ds4_decode_enqueue(&args,e):
             mode==LIE_CUDA_QMM_DECODE&&m==1u&&n==4u&&k==10240u&&

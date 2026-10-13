@@ -11,6 +11,7 @@
 #include "spark_prefill.cuh"
 #include "ds4_spark_decode.cuh"
 #include "ds4_spark_native_decode.cuh"
+#include "ds4_spark_native_prefill.cuh"
 #include <cuda_bf16.h>
 #include <cuda_fp16.h>
 #include <cuda_runtime.h>
@@ -653,3 +654,21 @@ extern "C" lie_status lie_test_native_mm_buffered_enqueue(
     return enqueue_impl(a,e,false);
 }
 #endif
+
+extern "C" lie_status lie_cuda_qwen4exp_scalar_mm_ds4_prefill_enqueue(
+    const lie_cuda_qwen4exp_scalar_mm_args *a,lie_error *e) {
+    lie_cuda_qwen4exp_scalar_mm_sizes sizes;
+    lie_status st=lie_cuda_qwen4exp_scalar_mm_validate(a,&sizes,e);
+    if(st!=LIE_OK)return st;
+    const dim3 grid((a->n+63u)/64u,1u,min(8u,(a->m+15u)/16u));
+#define DS4_TC(TYPE,F32) lie_ds4_spark::matrix_tc<TYPE,F32><<<grid,128,0,(cudaStream_t)a->stream>>>( \
+    a->output.data,(const __nv_bfloat16 *)a->x.data,(const char *)a->weights.data, \
+    a->m,a->k,a->n,(uint64_t)a->k*(TYPE==0?4u:2u),a->input_stride)
+    if(a->weight_type==LIE_GGUF_F32) {
+        if(a->output_f32){DS4_TC(0,true);}else{DS4_TC(0,false);}
+    } else {
+        if(a->output_f32){DS4_TC(1,true);}else{DS4_TC(1,false);}
+    }
+#undef DS4_TC
+    return cuda_result(cudaGetLastError(),e);
+}

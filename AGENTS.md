@@ -90,6 +90,14 @@ performance objective. They add no permission or inter-thread approval gate.
   prompt/output counts, KV precision, MTP status, chunk, session count and
   timing definition. Kernel comparisons need fixed activations/routes; free
   generation with different tokens is only an end-to-end comparison.
+- Owner clarification, 2026-10-13: gain comparisons must use exactly2048
+  physical prompt tokens AND chunk2048, with the identical fixed prompt and
+  output length in every arm/trial. Chunk2048 over an8K prompt is not the
+  requested2K comparison. Retain prior8K evidence as historical; do not use it
+  to claim the requested fixed2K gain. Numerical corner/shape fixtures remain
+  separate from performance comparisons. Optimize the fixed2K peak first;
+  do not schedule longer-prefill/context performance windows or curve tuning
+  until the peak target is reached. Long-context roadmap items stay deferred.
 - The owner requires chunk2048 for performance tests. Compare the complete
   active implementation with all compatible features enabled, including routed
   gate/up, down and shared Q8 together. Do not spend performance windows on

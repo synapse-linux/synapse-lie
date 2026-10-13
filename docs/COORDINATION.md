@@ -1,5 +1,41 @@
 # DS4 / synapse-lie coordination
 
+## Fixed2048 owner correction — October 13, 2026
+
+Only fixed2048-token prompt/chunk performance windows are authorized until
+the peak target is reached; longer-context and curve work is deferred.
+Frozen benchmark-only plan
+`1dfa5ddfa1eb5546cdc6da176f3dfdb51c12f8b4d7ba1c9b28d7344187345d87`
+reuses the accepted binaries, under fresh original66306:35395086 EX|NB custody.
+Both complete arms exit0, every trial verifies2048 inputs/256 outputs, and
+collected hashes match. Independent closure
+`366c8ace95ff2d1abf87cff426e7041b9e54ed09c0573ea99fb978ce79d5821e`
+confirms owned processes/container absent in two scans, original model stat
+unchanged and lease released. No outstanding job, reservation or future grant.
+
+## Dedicated Spark native prefill comparison — October 13, 2026
+
+Plan `c3c1bcc56b77a30fed8c4e85d4eb3ba3b5066090518e709a228285bbc42423bb`
+passes build,28 native numeric/graph cases,3 HC cases and both full model
+arms under original66306:35395086 EX|NB custody. Its candidate is slower in
+prefill and is not promoted. Collected hashes match; independent closure
+`29a90a9960d8e15fe630b6652d9696e259cf7b60eb399f92f88b55d6cfeffb83`
+confirms both scans empty, all three owned containers/groups retired,
+original model metadata unchanged and original lease released. No future grant.
+The separate paired profile freezes plan
+`464980c86c258b57204b34918549f667a10abc6ffedf2b6511c00db9b445726c`
+on the same complete binaries/features/chunk2048; it exits0, with collected
+hashes verified and independent closure
+`72c69d737e8c9b9084df1261c07cf041dc8959a08053231627e66b644cdaf511`.
+The final HC-only selection (Spark native prefill retained) uses frozen plan
+`1652f2c7409464023f6574af13495eb594406973fd343a836d62f3bd3ade04db`;
+identical-kernel numeric evidence is reused, followed by the complete model
+comparison under a new original lease. Build/model exit0; collected hashes
+match. Independent closure
+`7ede88de95e8242ecd7a282bd9665829c48c3beffaa1a3312b8c6a58c28844c6`
+confirms two scans, both owned containers/groups absent, unchanged model
+metadata and original lease free. No current job, reservation or future grant.
+
 ## Dedicated Spark native projections — October 13, 2026
 
 Frozen plan `eab13be2fa22c603dbe73c5a2a56cef7a418229e928de058586a80eae65aaf32`

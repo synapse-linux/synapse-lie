@@ -46,6 +46,13 @@ lie_status lie_cuda_qwen4exp_scalar_mm_enqueue(
  * The conservative partial loan is validated but unused. No allocation/wait. */
 lie_status lie_cuda_qwen4exp_scalar_mm_ds4_decode_enqueue(
     const lie_cuda_qwen4exp_scalar_mm_args *,lie_error *);
+/* Direct DS4 matrix_tc prefill candidate: four TF32 component products,
+ * separate correction sums, K256 accumulation boundaries. Original F16/F32
+ * weights, BF16 input, stride and both output types. Existing ABI/loan checks
+ * apply; scratch remains untouched. No allocation or synchronization.
+ * Selection requires the internal qualification build, not a user option. */
+lie_status lie_cuda_qwen4exp_scalar_mm_ds4_prefill_enqueue(
+    const lie_cuda_qwen4exp_scalar_mm_args *,lie_error *);
 /* Exact decode-only N4/K10240 F16-weight/F32-output route. The caller owns phase
  * selection; this entry point refuses every other geometry/source type. */
 lie_status lie_cuda_qwen4exp_scalar_mm_n4_rowcta_decode_enqueue(

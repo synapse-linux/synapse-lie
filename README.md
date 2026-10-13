@@ -385,6 +385,11 @@ the matched all-feature 8K/chunk2048/TG256 comparison improves median decode
 Generated IDs differ; broader model quality remains open.
 The [complete chunk2048 prefill comparison](docs/PROGRESS.md#complete-ds4-moe-prefill-comparison-at-chunk2048--october-13-2026)
 tests gate/up, down and shared Q8 together with all compatible features.
+The [HC prefill import](docs/PROGRESS.md#sp11-closed-direct-ds4-hc-prefill-selected--october-13-2026)
+is automatic for native F16: fixed2048-token prompt/chunk PP improves1008→1109
+tok/s (+9.98%), with TG19.72 tok/s and unchanged decode dispatch. The slower
+DS4 TF32 fallback stays unselected. Peak optimization now uses only fixed2K;
+longer-context work is deferred, and text quality remains a separate gate.
 The [native DS4 projection import](docs/PROGRESS.md#direct-ds4-native-projection-import-qualified--october-13-2026)
 selects original F16/F32 decode for HC-down, router and GDN rates. The complete
 8K/chunk2048 comparison reaches19.29 TG versus18.84, with PP stable near1020;

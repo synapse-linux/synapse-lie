@@ -102,3 +102,29 @@ it for decode M<=8/N>4, including GDN rates, router and F16 HC-down. The
 at the same pin, with URLs, byte counts and SHA256. These host/SSD/CUDA source
 files are read-only reference material and are not linked into LIE. Merely
 retaining them does not constitute an implementation import or acceptance.
+
+The prefill import contains `matrix_tc`, `pack_half_components`,
+`dense_f16_components` and the `hc_rows` stream epilogue into
+`ds4_spark_native_prefill.cuh`. TF32 keeps the source64x16 padded planes,
+separate correction accumulator, four MMA products and K256 flush; C17
+`cuda_qwen4exp_linear.c` selects it for native prefill in the internal
+qualification build. This is DS4's matrix fallback, not its cuBLAS dense path.
+The source-selected short-F16 HC path uses row powers-of-two, scaled residual,
+64x64/eight-warp half MMA and separate FP32 accumulators. Its runtime caller
+is `cuda_qwen4exp_hc_readout.c`; the component scratch is budgeted and lent by
+`cuda_qwen4exp_workspace_bind.c`, including the final head. Model weights stay
+original; only activations are prepared transiently. Existing decode is intact.
+HC fuses the source `hc_rows` stream loop after each projection, retaining
+LIE's BF16 projection/gate/product boundaries and optional materialized up
+output. Unaligned F16 loans retain the existing staged kernel. The generic
+native TF32 scratch loan remains untouched; HC explicitly consumes its shared
+phase-local scratch and submits pack/projection on the same stream.
+
+The short-F16 HC path is automatic after the complete fixed2048-token/chunk
+comparison confirms PP9.98% improvement; prior8K data is historical. The internal `LIE_DS4_NATIVE_PREFILL_CANDIDATE`
+build definition defaults on; OFF retains a diagnostic control only.
+The TF32 fallback remains unselected (`LIE_DS4_NATIVE_TF32_CANDIDATE` is
+internal opt-in) after its section profile exposes a major prefill regression.
+These two paths are evaluated separately; the HC improvement is retained.
+Numerical, whole-model and quality status belongs to SP11 and PROGRESS.
+The remaining DS4 cuBLAS F16/Q8 component routes are not implemented here.

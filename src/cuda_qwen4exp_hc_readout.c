@@ -29,6 +29,10 @@ static lie_status enqueue(const lie_cuda_qwen4exp_hc_readout_args *a,
     if (lie_cuda_qwen4exp_hc_readout_upmix_eligible(a)) {
         if (a->mode == LIE_CUDA_QMM_DECODE && a->rows == 1u)
             return lie_cuda_qwen4exp_hc_ds4_upmix_kernel(a,e);
+#ifdef LIE_DS4_NATIVE_PREFILL_CANDIDATE
+        if(a->mode==LIE_CUDA_QMM_PREFILL&&a->up.type==LIE_GGUF_F16)
+            return lie_cuda_qwen4exp_hc_ds4_prefill_kernel(a,e);
+#endif
         return a->up.type==LIE_GGUF_F16?
             lie_cuda_qwen4exp_hc_f16_upmix_kernel(a,e):
             lie_cuda_qwen4exp_hc_q8_upmix_kernel(a,e);

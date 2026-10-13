@@ -43,6 +43,21 @@ if(LIE_DS4_RUNTIME_CACHE AND NOT LIE_KVC_INTERCHANGE)
 endif()
 option(LIE_CUDA_KERNELS "Build the native DGX Spark CUDA Qwen executor and kernels" OFF)
 option(LIE_Q8_K64_DECODE "Route Qwen Q8 dense decode through the adapted DGX K64 Tensor Core path" OFF)
+# Qualified short-F16 HC prefill is automatic. Explicit OFF is retained only
+# for source-bound diagnostic control builds, not a runtime/user switch.
+# Fixed2048 prompt/chunk comparison: PP+9.98%; see docs/PROGRESS.md.
+if(NOT DEFINED LIE_DS4_NATIVE_PREFILL_CANDIDATE)
+  set(LIE_DS4_NATIVE_PREFILL_CANDIDATE ON)
+endif()
+if(LIE_DS4_NATIVE_PREFILL_CANDIDATE)
+  set_property(SOURCE src/cuda_qwen4exp_hc_readout.c src/cuda_qwen4exp_workspace_bind.c
+    APPEND PROPERTY COMPILE_DEFINITIONS LIE_DS4_NATIVE_PREFILL_CANDIDATE=1)
+endif()
+# The measured TF32 fallback is retained for diagnosis, not selected with HC.
+if(LIE_DS4_NATIVE_TF32_CANDIDATE)
+  set_property(SOURCE src/cuda_qwen4exp_linear.c APPEND PROPERTY
+    COMPILE_DEFINITIONS LIE_DS4_NATIVE_TF32_CANDIDATE=1)
+endif()
 option(LIE_QWEN4EXP_GPU_TESTS "Build only targeted Qwen4Exp CUDA qualification tests without the general test suite" OFF)
 if(LIE_Q8_K64_DECODE AND NOT LIE_CUDA_KERNELS)
   message(FATAL_ERROR "LIE_Q8_K64_DECODE requires LIE_CUDA_KERNELS")
@@ -2252,6 +2267,10 @@ if(LIE_CUDA_KERNELS)
     target_link_libraries(test-qwen4exp-ds4-native PRIVATE lie_cuda_qwen4exp_scalar_mm CUDA::cudart m)
     add_test(NAME qwen4exp-ds4-native-gpu COMMAND test-qwen4exp-ds4-native)
     set_tests_properties(qwen4exp-ds4-native-gpu PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 300)
+    add_test(NAME qwen4exp-ds4-native-prefill-gpu COMMAND test-qwen4exp-ds4-native --prefill)
+    set_tests_properties(qwen4exp-ds4-native-prefill-gpu PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 300)
+    add_test(NAME qwen4exp-ds4-hc-prefill-gpu COMMAND test-qwen4exp-hc-q8-upmix --ds4-prefill)
+    set_tests_properties(qwen4exp-ds4-hc-prefill-gpu PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 300)
     add_executable(test-qwen4exp-native-dense tests/test_qwen4exp_native_dense.c)
     target_compile_features(test-qwen4exp-native-dense PRIVATE c_std_17)
     target_compile_options(test-qwen4exp-native-dense PRIVATE -UNDEBUG)

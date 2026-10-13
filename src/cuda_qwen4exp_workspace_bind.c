@@ -135,8 +135,18 @@ static lie_status q8_projection_bytes(const lie_cuda_qwen4exp_tensor_view *weigh
     const uint32_t k=(uint32_t)weight->dimensions[0];
     const uint32_t outputs=weight->rank==1u?1u:(uint32_t)weight->dimensions[1];
     uint32_t split=0;
-    if(weight->type==LIE_GGUF_F16||weight->type==LIE_GGUF_F32)
-        return lie_cuda_qwen4exp_scalar_mm_partial_bytes(rows,outputs,k,out,&split,e);
+    if(weight->type==LIE_GGUF_F16||weight->type==LIE_GGUF_F32) {
+        lie_status s=lie_cuda_qwen4exp_scalar_mm_partial_bytes(rows,outputs,k,out,&split,e);
+#ifdef LIE_DS4_NATIVE_PREFILL_CANDIDATE
+        /* HC up uses source half-component preparation inside this existing
+         * phase-local loan. Reserve during planning, never during enqueue. */
+        if(s==LIE_OK&&weight->type==LIE_GGUF_F16&&k==320u&&outputs==10240u) {
+            const uint64_t bytes=(uint64_t)rows*1284u;
+            if(bytes>*out)*out=bytes;
+        }
+#endif
+        return s;
+    }
     if(weight->type==LIE_GGUF_BF16) {
         const lie_cuda_qwen_bf16_mm_args args={
             .abi_version=LIE_CUDA_QWEN_BF16_MM_ABI,.struct_bytes=sizeof(args),
@@ -420,6 +430,9 @@ lie_status lie_cuda_qwen4exp_workspace_decoder_plan(
     if(s!=LIE_OK)return s;
     if(head_k64_partials>head_q8_partials)head_q8_partials=head_k64_partials;
     (void)head_k64_split;
+#endif
+#ifdef LIE_DS4_NATIVE_PREFILL_CANDIDATE
+    if((uint64_t)a->rows*1284u>head_q8_partials)head_q8_partials=(uint64_t)a->rows*1284u;
 #endif
     (void)head_split;
     s=add_max(requests,&count,FAMILY_Q8_PARTIALS,0,head_q8_partials,e);
@@ -711,6 +724,9 @@ lie_status lie_cuda_qwen4exp_workspace_decoder_bind(
     if(s!=LIE_OK)goto done;
     if(head_k64_partials>head_q8_partials)head_q8_partials=head_k64_partials;
     (void)head_k64_split;
+#endif
+#ifdef LIE_DS4_NATIVE_PREFILL_CANDIDATE
+    if((uint64_t)a->rows*1284u>head_q8_partials)head_q8_partials=(uint64_t)a->rows*1284u;
 #endif
     (void)head_split;
     s=span_for(w,FAMILY_Q8_PARTIALS,0,head_q8_partials,

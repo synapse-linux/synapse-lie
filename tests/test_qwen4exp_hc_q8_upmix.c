@@ -72,7 +72,10 @@ static int equal(allocation a,allocation b,const char *name) {
     }
     free(x);free(y);return ok;
 }
+static int ds4_prefill;
 static lie_status fused(const lie_cuda_qwen4exp_hc_readout_args *a,lie_error *e) {
+    if(ds4_prefill&&a->mode==LIE_CUDA_QMM_PREFILL&&a->up.type==LIE_GGUF_F16)
+        return lie_cuda_qwen4exp_hc_ds4_prefill_kernel(a,e);
     if(a->mode==LIE_CUDA_QMM_DECODE)
         return lie_cuda_qwen4exp_hc_ds4_upmix_kernel(a,e);
     return a->up.type==LIE_GGUF_F16?
@@ -81,6 +84,7 @@ static lie_status fused(const lie_cuda_qwen4exp_hc_readout_args *a,lie_error *e)
 }
 static int run_case(uint32_t type,uint32_t rows,uint16_t scale,uint32_t unaligned,
     uint32_t exceptional,uint32_t ds4,cudaStream_t stream) {
+    allocation scratch={0};
     allocation x={0},normed={0},weights={0},up_fast={0},up_ref={0},mixed_fast={0},mixed_ref={0};
     const size_t weight_bytes=type==LIE_GGUF_F16?(size_t)WIDE*LOW*2u:
         (size_t)WIDE*(LOW/32u)*34u;
@@ -109,7 +113,7 @@ static int run_case(uint32_t type,uint32_t rows,uint16_t scale,uint32_t unaligne
     }
     for(size_t i=0;i<(size_t)rows*LOW;++i)hx[i]=bf16((float)((int)(i%9u)-4)*0.125f);
     for(size_t i=0;i<(size_t)rows*WIDE;++i)hn[i]=bf16((float)((int)(i%23u)-11)*0.0625f);
-    if(!allocate(&x,(size_t)rows*LOW*2u,hx)||
+    if(!allocate(&scratch,(size_t)rows*1284u,NULL)||!allocate(&x,(size_t)rows*LOW*2u,hx)||
        !allocate(&normed,(size_t)rows*WIDE*2u,hn)||
        !allocate(&weights,weight_bytes+offset,hw)||
        !allocate(&up_fast,(size_t)rows*WIDE*2u,NULL)||
@@ -119,7 +123,7 @@ static int run_case(uint32_t type,uint32_t rows,uint16_t scale,uint32_t unaligne
     lie_cuda_qwen4exp_hc_readout_args a={
         .abi_version=LIE_CUDA_QWEN4EXP_HC_READOUT_ABI,.struct_bytes=sizeof(a),
         .rows=rows,.mode=ds4?LIE_CUDA_QMM_DECODE:LIE_CUDA_QMM_PREFILL,
-        .stream=stream,.activations=span(x),.normed=span(normed),
+        .stream=stream,.q8_partials=span(scratch),.activations=span(x),.normed=span(normed),
         .up={.encoded={(uint8_t *)weights.data+offset,weight_bytes},
              .type=type,.rank=2,.dimensions={LOW,WIDE}},
         .up_output=span(up_fast),.mixed=span(mixed_fast)};
@@ -132,7 +136,7 @@ static int run_case(uint32_t type,uint32_t rows,uint16_t scale,uint32_t unaligne
     if(s==LIE_OK)s=fused(&a,&e);
     if(s!=LIE_OK){fprintf(stderr,"HC upmix enqueue: %s\n",e.message);goto done;}
     if(!cuda_ok(cudaStreamSynchronize(stream),"HC upmix synchronize"))goto done;
-    if(ds4) {
+    if(ds4||ds4_prefill) {
         if(!near(up_fast,up_ref,"projection")||!near(mixed_fast,mixed_ref,"mix"))goto done;
     } else if(!equal(up_fast,up_ref,"projection")||!equal(mixed_fast,mixed_ref,"mix"))goto done;
     /* Normal model execution omits the full intermediate; its output must
@@ -142,7 +146,7 @@ static int run_case(uint32_t type,uint32_t rows,uint16_t scale,uint32_t unaligne
     s=fused(&a,&e);
     if(s!=LIE_OK){fprintf(stderr,"HC compact upmix enqueue: %s\n",e.message);goto done;}
     if(!cuda_ok(cudaStreamSynchronize(stream),"HC compact upmix synchronize"))goto done;
-    ok=ds4?near(mixed_fast,mixed_ref,"compact mix"):equal(mixed_fast,mixed_ref,"compact mix");
+    ok=(ds4||ds4_prefill)?near(mixed_fast,mixed_ref,"compact mix"):equal(mixed_fast,mixed_ref,"compact mix");
     if(ok&&ds4&&!unaligned&&!exceptional&&scale==0x3c00u) {
         cudaEvent_t start=NULL,stop=NULL;
         float elapsed[4]={0.f};
@@ -166,14 +170,25 @@ done:
     if(!ok)fprintf(stderr,"HC upmix case failed: type=%u M=%u scale=%04x unaligned=%u exceptional=%u\n",
         type,rows,(unsigned)scale,unaligned,exceptional);
     cudaStreamSynchronize(stream);
-    release(&x);release(&normed);release(&weights);release(&up_fast);release(&up_ref);
+    release(&scratch);release(&x);release(&normed);release(&weights);release(&up_fast);release(&up_ref);
     release(&mixed_fast);release(&mixed_ref);free(hw);free(hx);free(hn);return ok;
 }
-int main(void) {
+int main(int argc,char **argv) {
+    ds4_prefill=argc==2&&!strcmp(argv[1],"--ds4-prefill");
+    if(argc!=1&&!ds4_prefill)return 2;
     int devices=0;
     if(cudaGetDeviceCount(&devices)!=cudaSuccess||!devices)return 77;
     cudaStream_t stream=NULL;
     if(!cuda_ok(cudaStreamCreateWithFlags(&stream,cudaStreamNonBlocking),"create stream"))return 1;
+    if(ds4_prefill) {
+        int ok=1;const unsigned cases[]={17u,65u,2048u};
+        for(unsigned i=0;i<3u&&ok;++i)
+            ok=run_case(LIE_GGUF_F16,cases[i],0x3555u,0u,0u,0u,stream);
+        int synced=cuda_ok(cudaStreamSynchronize(stream),"final synchronize");
+        int closed=cuda_ok(cudaStreamDestroy(stream),"close stream");
+        if(ok&&synced&&closed)puts("{\"scope\":\"ds4-half-components-hc-prefill\",\"cases\":3,\"compact_and_materialized\":true}");
+        return ok&&synced&&closed?0:1;
+    }
     const uint32_t rows[]={1u,4u,16u,17u,33u,129u};
     int ok=1;
     for(size_t i=0;i<sizeof(rows)/sizeof(rows[0])&&ok;++i) {
