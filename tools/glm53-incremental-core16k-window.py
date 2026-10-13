@@ -263,6 +263,8 @@ def remote():
         elif plan["schema"] == "synapse-lie.glm53-counter-calibration-plan.v1":
             assert len(plan["binaries"]) == 1 and len(plan["commands"]) == 6
             assert len(plan["input_preflights"]) == 1
+            profiler = Path("/opt/rocm/bin/rocprofv3")
+            assert plan["installed_rocprofv3_sha256"] == sha(profiler.read_bytes())
             assert plan["input_preflights"][0]["argv"] == [
                 "candidate/glm53-counter-probe", "--build-info"]
             expected = (("valu", "SQ_INSTS_VALU", "valu"),
