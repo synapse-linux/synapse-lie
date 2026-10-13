@@ -280,9 +280,15 @@ LIE's paired original-IQ2 kernel and device-built compact list already cover
 those two scheduling ideas. Kyojin additionally gathers each token into
 expert-sorted F16 rows; LIE currently keeps one narrowed token row and loads
 it through the compact index in each paired GEMM. That is a real unported
-memory-layout difference, but a full 2K/top-8/4096 gather would add 128 MiB
-of F16 row storage per routed layer. Measure the selected IQ2 kernel's memory
-traffic and occupancy before adding that buffer. A smaller boundary experiment
+memory-layout difference. Rechecking the current buffer lifetimes shows a
+cheaper memory plan than a new allocation: a padded 2K/top-8/4096 F16 gather
+needs at most **161.75 MiB**, while the existing `GB_EXPERT` output reservation
+is **256 MiB** and is not consumed until Q2 down finishes. At 1K the figures
+are 97.75 MiB and 128 MiB. A prefill-only gather can borrow that output
+reservation, then let Q2 down overwrite it after IQ2 gate/up completes.
+This still adds a full gather/write and one launch per layer, so it needs an
+isolated full-request screen; it does not require another persistent GPU
+allocation. A smaller boundary experiment
 keeps this gather unchanged and stores paired IQ2 SwiGLU output as F16 only
 when prefill has more than 16 tokens. It cuts the logical middle write/read
 from 128 to 64 MiB for a 2K/top-8/2048 chunk; the row scaler widens on
@@ -292,7 +298,7 @@ source and **14.485→14.479 AR TG tok/s**. There is no demonstrated gain, so
 the option stays OFF. Both arms reproduced their own 128 generated IDs; all
 128 differed across arms starting at token zero. This is a numerical
 diagnostic, not a performance veto. The physical memory-traffic and occupancy
-question remains; a wider expert-sorted gather cannot be inferred to win from
+question remains; the expert-sorted gather cannot be inferred to win from
 this boundary screen. [Matched result](../config/glm53-iq2-half-mid-core16k-157-20261013-r1-results.json).
 The flat PP result after halving that intermediate makes an output-only
 bandwidth fix a weak next bet. A second Kyojin source adaptation separated
@@ -303,10 +309,18 @@ rose **25,728→42,240 bytes**. The original-model matched 16K ABBA measured
 **467.346→414.407 PP tok/s (−11.328%)** and **14.482→14.480 AR TG tok/s**.
 All four 128-token outputs matched. The two projection passes cost more than
 the register reduction saved, so the option stays OFF and the same two-launch
-algorithm needs no repeat at 16K. The next IQ2 implementation candidate
-should preserve the single paired GEMM while putting matching gate/up rows in
-one wave's epilogue; that can remove its cross-wave barriers without loading
-the activation tile twice. [Split result](../config/glm53-iq2-split-core16k-157-20261013-r1-results.json).
+algorithm needs no repeat at 16K. [Split result](../config/glm53-iq2-split-core16k-157-20261013-r1-results.json).
+A following single-GEMM candidate placed matching gate/up rows in one wave's
+epilogue. The selected BN128 kernel's static `s_barrier` count fell **18→2**,
+without spill and with unchanged 42,240-byte LDS allocation. Its matched
+original-Q2 16K ABBA measured **466.648→465.672 PP tok/s (−0.209%)** and
+**14.487→14.482 AR TG tok/s**. All four output-ID sequences matched.
+The control-arm spread exceeds the PP difference, so this screen establishes
+no whole-request gain and the option stays OFF. It also shows that eliminating
+those epilogue barriers alone will not close the 600 tok/s gap. The next IQ2
+port should test the expert-sorted input gather in the existing `GB_EXPERT`
+allocation, including its gather kernel and all affected layer calls.
+[Wave-local result](../config/glm53-iq2-pair-wave-core16k-157-20261013-r1-results.json).
 The next diagnostic should use the same
 original 16K input and selected F32 parent to collect reached-IQ2 per-kernel
 `SQ_INSTS_VALU`, `SQ_INSTS_LDS`, `SQ_INSTS_VMEM_RD`, `SQ_WAVES` and

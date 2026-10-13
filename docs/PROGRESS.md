@@ -12326,3 +12326,31 @@ The external verifier exited 0 with empty KFD and ports 8000/19880, two
 empty owned-process scans, unchanged model metadata and all five locks
 reacquired/released. No GLM job or future grant remains on `.157`.
 [Matched result](../config/glm53-iq2-split-core16k-157-20261013-r1-results.json).
+
+### GLM paired IQ2 wave-local epilogue screen — 2026-10-13
+
+A second opt-in candidate retains the selected paired original-IQ2 GEMM and
+maps eight matching gate/up rows to each wave. Its SwiGLU epilogue writes F32
+middle rows after wave-local synchronization. The selected BN128 gfx1151 ISA
+has **2 rather than 18 static `s_barrier` instructions**, 145 rather than
+143 VGPR, unchanged 42,240-byte LDS allocation and no private spill. The
+batch-graph and executor-contract tests pass.
+
+The separate `.157` five-FD ABBA window completed all four original-model
+16K C1/chunk2048/TG128/cache-off/no-MTP commands and independent review,
+all exit 0. All 47 collected hashes verify locally. Aggregate PP was
+**466.648→465.672 tok/s (−0.209%)**; AR TG was **14.487→14.482 tok/s** with
+unchanged decode dispatch. The two controls span 468.558 and 464.753 PP
+tok/s, wider than the aggregate difference; no improvement is established.
+All four 128-token output-ID sequences were identical. The option remains
+OFF. The next IQ2 experiment should address activation gathering/reuse,
+borrowing the already allocated expert-output buffer for sorted F16 rows.
+
+Strong closure SHA256
+`59d9e9a73a6f032ad6de4c5e3ee8ef70ff99ec11b80745a24ee0c911ff7330b8`;
+five-FD release SHA256
+`e1097cccfcaf4cdb8db97fc855aac22414eddffc906da202b473c67b44f45222`.
+External verification exited 0 with empty KFD and ports 8000/19880, two
+empty owned-process scans, unchanged model metadata and all five locks
+reacquired/released. No GLM job or future grant remains on `.157`.
+[Matched result](../config/glm53-iq2-pair-wave-core16k-157-20261013-r1-results.json).
