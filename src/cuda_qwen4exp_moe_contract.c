@@ -4,6 +4,7 @@
 #include <limits.h>
 #include <math.h>
 #include <stdio.h>
+#include <stdint.h>
 
 enum { HIDDEN = 2560u, ROUTED = 512u, ROUTES = 11u, WIDTH = 640u, DOWN_K = 768u };
 
@@ -91,9 +92,8 @@ lie_status lie_cuda_qwen4exp_moe_plan(
         a->input_stride < HIDDEN || a->input_stride > INT_MAX || !a->stream ||
         !isfinite(a->swiglu_limit) || a->swiglu_limit < 0.f || a->shared_expert_fused>1u ||
         ((!a->packed_gate_up.data)!=(!a->packed_gate_up.bytes)) ||
-        (a->packed_gate_up.data && a->mode!=LIE_CUDA_QMM_PREFILL) ||
         ((!a->packed_down.data)!=(!a->packed_down.bytes)) ||
-        (a->packed_down.data && a->mode!=LIE_CUDA_QMM_PREFILL))
+        (a->packed_down.data && ((uintptr_t)a->packed_down.data%16u)))
         return invalid(e, "Invalid Qwen4Exp MoE ABI, dimensions, stream or activation limit");
 
     if(a->decode_launch.abi_version) {

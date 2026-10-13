@@ -200,18 +200,24 @@ TG; its prefill-only dispatch does not establish a decode-kernel regression.
 SP02 provides lossless IQ2_XXS/Q2_K expert packing in 32-row GPU operand
 tiles with bounded per-layer CUDA sidecars; original tensor views remain
 available. SP03 now binds the IQ2 gate/up pair to prefill when admitted with
-`--packed-gate-up-prefill on`; decode remains on original IQ2. A fixed-route
+`--packed-gate-up-prefill on`; its retained qualification used original-IQ2
+decode. A fixed-route
 CUDA test agrees bit-for-bit and the 8K model trace cuts gate/up GPU time by
 44.6%. The extra 20.76 GB and one unexplained slow unprofiled run keep the
 candidate opt-in until the integrated default-policy gate. See the
 [SP03 record](docs/DGX-SPARK.md#sp03-completed-packed-iq2-gateup-prefill--october-13-2026).
 SP04 now binds the lossless Q2_K down tile to prefill with
-`--packed-down-prefill on`; decode keeps the original Q2_K bytes.
+`--packed-down-prefill on`; its retained qualification used original-Q2_K decode.
 The original GGUF down slice passes bitwise/raw/oracle comparison, and a
 matched 8K CUDA trace reduces down GPU time by 26.98% over 192 calls.
 The 15.85 GB sidecar and single unprofiled 8K comparison keep this selector
 opt-in until the integrated default gate. See the
 [SP04 record](docs/DGX-SPARK.md#sp04-completed-packed-q2_k-down-prefill--october-13-2026).
+SP06 separately selects lossless packed gate/up or down decode with
+`--packed-expert-decode off|gate-up|down|both`. The combined SP01–SP06
+all-feature 8K/C1/TG256 comparison passes with identical output tokens:
+median prefill 887.701→888.194 and decode 8.114→9.120 tok/s. This is an
+opt-in 8K result; longer contexts and automatic policy remain SP16/17.
 SP05 sizes expert async stages from the packed IQ2/Q2 bytes and fixes the
 shared-Q8 dynamic-memory allocation when packed prefill and shared fusion
 run together. On `.158`, a matched 8K all-compatible-feature benchmark keeps

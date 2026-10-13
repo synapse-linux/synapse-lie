@@ -8,7 +8,8 @@ static const void *stream = (const void *)(uintptr_t)0x1000;
 static const void *status = (const void *)(uintptr_t)0x2000;
 static int order[10];
 static uint32_t used;
-static uint32_t expected_rows=1u,expected_grouped,expected_decode,expected_fused;
+static uint32_t expected_rows=1u,expected_grouped,expected_decode,expected_fused,
+    expected_packed;
 #define HAS_ROUTE (expected_grouped||expected_decode)
 
 static void step(int value) {
@@ -62,6 +63,7 @@ lie_status lie_cuda_qwen4exp_gate_up_enqueue_views(
     if(expected_decode)assert(a->decode_launch.gate_up_blocks==2u);
     assert(a->shared_gate_weights.data==(expected_fused?(void *)(uintptr_t)0x4040:NULL));
     assert(a->shared_up_weights.data==(expected_fused?(void *)(uintptr_t)0x4050:NULL));
+    assert(a->packed_gate_up.data==(expected_packed?(void *)(uintptr_t)0x5000:NULL));
     step(HAS_ROUTE?3:2); /* Clear status before producing faults. */
     return LIE_OK;
 }
@@ -117,6 +119,7 @@ lie_status lie_cuda_qwen4exp_expert_enqueue_view_sticky(
     assert(a->grouped_decode==expected_decode);
     if(expected_decode)assert(a->decode_launch.q2_blocks==8u);
     assert(a->shared_weights.data==(expected_fused?(void *)(uintptr_t)0x4060:NULL));
+    assert(a->packed_weights.data==(expected_packed?(void *)(uintptr_t)0x6000:NULL));
     step(HAS_ROUTE?7:6); /* OR down faults without clearing gate/up status. */
     return LIE_OK;
 }
@@ -193,6 +196,9 @@ int main(void) {
     /* A fused phase has only router, optional route plan, gate/up and sticky
      * down. Shared matrices must reach those leaves; no separate FFN calls. */
     expected_fused=1u;a.shared_expert_fused=1u;
+    expected_packed=1u;
+    a.packed_gate_up=(lie_cuda_span){(void *)(uintptr_t)0x5000,64u};
+    a.packed_down=(lie_cuda_span){(void *)(uintptr_t)0x6000,64u};
     profile.capturing=1u;
     for(uint32_t phase=0u;phase<3u;++phase) {
         expected_grouped=phase==0u;expected_decode=phase==2u;used=0u;
@@ -206,5 +212,9 @@ int main(void) {
         assert(used==(HAS_ROUTE?4u:3u));
         assert(order[0]==1&&order[used-2u]==(HAS_ROUTE?3:2)&&order[used-1u]==(HAS_ROUTE?7:6));
     }
+    assert(profile.packed_gate_up_prefill.captured==1u&&
+        profile.packed_down_prefill.captured==1u);
+    assert(profile.packed_gate_up_decode.captured==2u&&
+        profile.packed_down_decode.captured==2u);
     return 0;
 }

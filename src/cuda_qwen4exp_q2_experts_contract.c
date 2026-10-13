@@ -89,7 +89,7 @@ lie_status lie_cuda_qwen4exp_expert_plan(
         (a->grouped_prefill && a->grouped_decode) ||
         ((!a->packed_weights.data) != (!a->packed_weights.bytes)) ||
         (a->packed_weights.data &&
-         (!a->grouped_prefill || a->weight_type!=LIE_CUDA_QWEN4EXP_EXPERT_Q2_K ||
+         (a->weight_type!=LIE_CUDA_QWEN4EXP_EXPERT_Q2_K ||
           a->output_rows%32u || a->logical_k%64u ||
           ((uintptr_t)a->packed_weights.data%16u))) ||
         ((!a->shared_weights.data) != (!a->shared_weights.bytes)) ||
@@ -199,7 +199,7 @@ lie_status lie_cuda_qwen4exp_gate_up_plan(
         !isfinite(a->swiglu_limit) ||
         a->swiglu_limit < 0.f ||
         ((!a->packed_gate_up.data) != (!a->packed_gate_up.bytes)) ||
-        (a->packed_gate_up.data && !a->grouped_prefill) ||
+        (a->packed_gate_up.data && ((uintptr_t)a->packed_gate_up.data%16u)) ||
         ((!a->shared_gate_weights.data) != (!a->shared_gate_weights.bytes)) ||
         ((!a->shared_up_weights.data) != (!a->shared_up_weights.bytes)) ||
         ((!a->shared_gate_weights.data) != (!a->shared_up_weights.data)))

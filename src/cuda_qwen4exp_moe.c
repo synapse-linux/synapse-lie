@@ -9,11 +9,13 @@ static lie_status record_moe(const lie_cuda_qwen4exp_moe_args *a,lie_status s) {
         lie_qwen4exp_profile_count *n=&p->moe[a->mode][grouped][!!a->shared_expert_fused];
         lie_qwen4exp_profile_increment(p->capturing?&n->captured:&n->direct);
         if(a->packed_gate_up.data) {
-            lie_qwen4exp_profile_count *packed=&p->packed_gate_up_prefill;
+            lie_qwen4exp_profile_count *packed=a->mode==LIE_CUDA_QMM_PREFILL?
+                &p->packed_gate_up_prefill:&p->packed_gate_up_decode;
             lie_qwen4exp_profile_increment(p->capturing?&packed->captured:&packed->direct);
         }
         if(a->packed_down.data) {
-            lie_qwen4exp_profile_count *packed=&p->packed_down_prefill;
+            lie_qwen4exp_profile_count *packed=a->mode==LIE_CUDA_QMM_PREFILL?
+                &p->packed_down_prefill:&p->packed_down_decode;
             lie_qwen4exp_profile_increment(p->capturing?&packed->captured:&packed->direct);
         }
     }

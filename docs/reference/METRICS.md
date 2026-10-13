@@ -1123,5 +1123,11 @@ while PP-through-first-sample includes it. Fixed-route operator milliseconds,
 traced kernel milliseconds and whole-window PP are separate measurements.
 The SP04 matched trace selects the packed down kernel 192 times and reduces
 its summed GPU duration from 1,792.80 to 1,309.17 ms; the single unprofiled
-8K trial improves PP from 654.49 to 671.76 tok/s. Decode still reads
-original Q2_K and remains independently measured.
+8K trial improves PP from 654.49 to 671.76 tok/s. Decode used original Q2_K
+in that retained trial. The SP06 candidate adds separate
+`packed_gate_up_decode` and `packed_down_decode` enqueue counters. They
+distinguish decode selection from prefill; captured enqueues still describe
+graph construction, not replayed GPU calls. The combined SP01–SP06 8K/C1
+comparison passes with identical 256-token outputs, median PP
+887.701→888.194 and TG 8.114→9.120 tok/s. Fixed-route instrumented
+operator timings and the uninstrumented model rates remain distinct evidence.

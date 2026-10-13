@@ -5,9 +5,37 @@
 Current Spark performance work is tracked by the fixed
 [SP01–SP18 roadmap](DGX-SPARK.md#fixed-implementation-roadmap), with the
 [source/trace diagnosis](DGX-SPARK.md#performance-gap-analysis-and-roadmap--2026-10-12).
+SP01–SP06 implementation and the combined 8K/C1 GPU gate are recorded below.
+The earlier separate measurements remain diagnostic; long-context and
+automatic default selection remain later roadmap items.
 The October12 offline audit changes priorities and records owner guidelines;
 it does not claim new kernel implementation, GPU results or a conversion
 percentage. Earlier source/qualification records below retain their dates.
+
+## SP06 closed: packed expert decode and combined SP01–SP06 gate — October 13, 2026
+
+The [fixed roadmap](DGX-SPARK.md#fixed-implementation-roadmap) now marks SP06
+complete. The source N32/four-warp/two-register-stage decode consumes the
+lossless SP02 IQ2 gate/up and Q2 down tiles with original group arithmetic.
+The C17 owner independently selects packed prefill and packed gate/up/down
+decode. The complete CUDA fixture passes direct and grouped parity; a
+fixed-route Nsight trace pairs identical launches and shows grouped Q2 down
+median **1.348→0.616 ms** and IQ2 gate/up **51.125→47.040 ms**.
+
+On dedicated `.158`, the requested combined SP01–SP06 test uses one binary,
+all compatible features, C1/8K physical IDs, capacity256K, chunk2048, KV8,
+TG256, one warmup and three trials. The only arm difference is packed decode
+`off` versus `both`. All three paired output sequences agree exactly. Median
+PP is **887.701→888.194 tok/s** (+0.06%) and TG is **8.114→9.120 tok/s**
+(+12.40%). Both packed prefill paths select 192 times per trial; candidate
+packed IQ2 and Q2 decode each record 96 direct and 96 capture enqueues,
+versus zero in control. Build, CUDA fixture, both model arms and fixed-route
+profile exit 0. Independent two-scan closure confirms no owned work, no GPU
+clients, unchanged original model metadata and released lease. The
+[SP06 record](DGX-SPARK.md#sp06-completed-packed-iq2q2-expert-decode--october-13-2026)
+links the [integrated analysis](../evidence/qwen38-sp01-sp06-integrated-20261013-r1/analysis.json).
+This is an 8K/C1 result; SP12/16/17 still own quality, long-context and
+automatic production policy.
 
 ## SP05 closed: Spark expert launch policy — October 13, 2026
 
@@ -30,7 +58,7 @@ fix. Median PP is **887.49 → 886.69 tok/s** (−0.09%); median TG is
 item without claiming a throughput gain or a long-context test. The
 [SP05 record](DGX-SPARK.md#sp05-completed-source-expert-launch-policy--october-13-2026)
 links the [analysis](../evidence/qwen38-sp05-expert-launch-20261013-r5/analysis.json)
-and five independently closed windows. SP06 packed expert decode is next.
+and five independently closed windows. SP06 completion is recorded above.
 
 ## SP04 closed: packed Q2_K down prefill — October 13, 2026
 

@@ -33,6 +33,8 @@ typedef struct {
     lie_qwen4exp_profile_count moe[2][2][2]; /* mode,grouped,shared-fused */
     lie_qwen4exp_profile_count packed_gate_up_prefill;
     lie_qwen4exp_profile_count packed_down_prefill;
+    lie_qwen4exp_profile_count packed_gate_up_decode;
+    lie_qwen4exp_profile_count packed_down_decode;
     lie_qwen4exp_dispatch_bin bins[LIE_QWEN4EXP_PROFILE_BINS];
 } lie_qwen4exp_dispatch_profile;
 typedef struct {

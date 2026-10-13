@@ -56,8 +56,8 @@ typedef struct {
      * Consumes the shared route's own activation and writes its route slot.
      * Both fields zero retain the separate shared-expert path. */
     lie_cuda_span shared_weights;
-    /* Optional SP02 lossless Q2_K down tile. Grouped prefill alone reads it;
-     * original Q2_K remains mandatory and decode always uses it. */
+    /* Optional SP02 lossless Q2_K down tile. Grouped prefill or SP06 decode
+     * reads it; the original Q2_K span remains mandatory for fallback. */
     lie_cuda_span packed_weights;
 } lie_cuda_qwen4exp_expert_args;
 typedef struct {
@@ -84,8 +84,8 @@ typedef struct {
     lie_cuda_qwen4exp_expert_launch decode_launch;
     /* Either both original Q8_0 shared matrices, or both empty. */
     lie_cuda_span shared_gate_weights,shared_up_weights;
-    /* Optional SP02 gate/up pair sidecar. Only grouped PREFILL may read it;
-     * original spans remain required and DECODE always uses them. */
+    /* Optional SP02 gate/up pair sidecar for grouped prefill or SP06 decode.
+     * Original spans remain mandatory for fallback. */
     lie_cuda_span packed_gate_up;
 } lie_cuda_qwen4exp_gate_up_args;
 typedef struct {

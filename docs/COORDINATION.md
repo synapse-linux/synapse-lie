@@ -1,5 +1,33 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark SP01–SP06 combined windows — October 13, 2026
+
+The owner requested SP01–SP06 be tested together, with all compatible
+features enabled, on dedicated `.158`. The frozen integrated plan SHA256 is
+`3a1eb5be73e7c4683321a1410c50db4c765b2b7a7cfb52d594ea7cb918624d2c`;
+source archive SHA256 is
+`a27c830f5fdf54b0732174090255dc9d7fdea35a24fa888457d7d1c71f120fbe`.
+The original 66306:35395086 EX|NB lease and unchanged read-only GGUF
+66306:34742053 were checked before the bounded CUDA build and GPU runs.
+Build, full grouped/packed numerical fixture, resource inspection, baseline
+and candidate original-model arms all exited 0. The same binary used one
+warmup and three trials per arm with every compatible SP01–SP06 feature;
+only packed expert decode differed. The [analysis](../evidence/qwen38-sp01-sp06-integrated-20261013-r1/analysis.json)
+verifies all three identical 256-token output sequences, matched dispatch
+counts and median PP/TG. The [independent postflight](../evidence/qwen38-sp01-sp06-integrated-20261013-r1/remote/postflight.json)
+checks five owned containers and PID/start groups absent in two scans,
+empty compute clients, unchanged original model metadata and free lease.
+
+One subsequent fixed-route Nsight diagnostic reused the SHA-verified
+fixture binary under a fresh lease and frozen plan SHA256
+`9e05dd31ba7837cbf85ebbca6e82f355f791f0b9cd495017e0ba975dac32f181`.
+Profile and SQLite export exited 0; paired raw/packed expert durations are in
+the same analysis. Its [independent closure](../evidence/qwen38-sp06-fixed-route-profile-20261013-r1/remote/postflight.json)
+finds the owned container and groups absent in two scans, no compute client,
+unchanged model metadata and the original lease free. No `.157` resource was
+used. No job, FD, lease, waiter, reservation or future grant remains on
+`.158`; a later GPU window requires fresh admission.
+
 ## Dedicated Spark SP05 expert-launch windows — October 13, 2026
 
 The owner admitted five bounded SP05 windows on dedicated `.158`, each with

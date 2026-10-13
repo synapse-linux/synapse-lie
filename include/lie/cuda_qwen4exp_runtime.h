@@ -13,7 +13,7 @@
 extern "C" {
 #endif
 
-#define LIE_CUDA_QWEN4EXP_RUNTIME_ABI 10u
+#define LIE_CUDA_QWEN4EXP_RUNTIME_ABI 11u
 typedef struct lie_cuda_qwen4exp_runtime lie_cuda_qwen4exp_runtime;
 typedef struct {
     uint32_t abi_version,struct_bytes;
@@ -41,11 +41,13 @@ typedef struct {
      * windows remain single-request; begin_decode_cohort joins one decode row
      * per selected slot. Mixed-phase/multi-row cohort windows are unsupported. */
     uint32_t state_slots;
-    /* Diagnostic SP03 candidate. Caller admits 48 lossless gate/up sidecars;
-     * decode continues to read original IQ2 weights. */
+    /* Diagnostic SP03 candidate. Caller admits 48 lossless gate/up sidecars. */
     uint32_t packed_gate_up_prefill;
     /* Diagnostic SP04 candidate: lossless down-only sidecars in prefill. */
     uint32_t packed_down_prefill;
+    /* SP06 decode selector: bit0 IQ2 gate/up, bit1 Q2 down. Sidecars are
+     * admitted when either phase selects them; zero retains original decode. */
+    uint32_t packed_expert_decode;
 } lie_cuda_qwen4exp_runtime_options;
 typedef enum {
     LIE_QWEN4EXP_RUNTIME_IDLE,

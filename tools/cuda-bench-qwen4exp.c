@@ -41,7 +41,7 @@ typedef struct {
     uint64_t sampler_device_budget,sampler_pinned_budget,sampler_metadata_budget;
     uint64_t memory_budget,host_budget,workspace_budget,fp8_prefill_budget;
     uint32_t plan_only,expert_decode_grouped,shared_expert_fusion,gdn_projection_fusion,qsa_projection_fusion,ple_read_ahead;
-    uint32_t packed_gate_up_prefill,packed_down_prefill;
+    uint32_t packed_gate_up_prefill,packed_down_prefill,packed_expert_decode;
 } options;
 
 int lie_antirez_q2_bench_main(int argc,char **argv);
@@ -62,6 +62,7 @@ static void usage(FILE *out) {
           "  --shared-experts separate|prefill|decode|both  Q8 fusion (default separate)\n"
           "  --packed-gate-up-prefill on|off  SP03 IQ2 tile candidate (default off)\n"
           "  --packed-down-prefill on|off  SP04 Q2 down tile candidate (default off)\n"
+          "  --packed-expert-decode off|gate-up|down|both  SP06 tile decode (default off)\n"
           "  --gdn-projection separate|prefill|decode|both  Typed Q8/F32 input projection (default separate)\n"
           "  --qsa-projection separate|prefill|decode|both  Joint Q8 input projection (default separate)\n"
           "  --io-workers N          Fixed SSD PLE read participants, 1..64 (default 4; native 64)\n"
@@ -138,6 +139,13 @@ static int options_parse(int argc,char **argv,options *out) {
         else if(!strcmp(key,"--packed-down-prefill")) {
             if(!strcmp(v,"on"))o.packed_down_prefill=1u;
             else if(!strcmp(v,"off"))o.packed_down_prefill=0u;
+            else return 0;
+        }
+        else if(!strcmp(key,"--packed-expert-decode")) {
+            if(!strcmp(v,"off"))o.packed_expert_decode=0u;
+            else if(!strcmp(v,"gate-up"))o.packed_expert_decode=1u;
+            else if(!strcmp(v,"down"))o.packed_expert_decode=2u;
+            else if(!strcmp(v,"both"))o.packed_expert_decode=3u;
             else return 0;
         }
         else if(!strcmp(key,"--gdn-projection")) {
@@ -266,7 +274,8 @@ static int runtime_create(const lie_qwen4exp_gguf *model,
         .qsa_projection_fusion=o->qsa_projection_fusion,
         .ple_read_ahead=o->ple_read_ahead,.ple_workers=o->io_workers,
         .packed_gate_up_prefill=o->packed_gate_up_prefill,
-        .packed_down_prefill=o->packed_down_prefill};
+        .packed_down_prefill=o->packed_down_prefill,
+        .packed_expert_decode=o->packed_expert_decode};
     if(ro.gdn_launch.device!=device||ro.gdn_launch.sms!=(uint32_t)sms) {
         snprintf(e->message,sizeof(e->message),"GDN launch does not match the selected CUDA device");
         return (int)LIE_INVALID;
@@ -415,6 +424,10 @@ static lie_status execution_profile(FILE *out,lie_cuda_qwen4exp_weights *weights
         "\"packed_gate_up_prefill\":{\"direct_enqueues\":%"PRIu64","
         "\"capture_enqueues\":%"PRIu64"},"
         "\"packed_down_prefill\":{\"direct_enqueues\":%"PRIu64","
+        "\"capture_enqueues\":%"PRIu64"},"
+        "\"packed_gate_up_decode\":{\"direct_enqueues\":%"PRIu64","
+        "\"capture_enqueues\":%"PRIu64"},"
+        "\"packed_down_decode\":{\"direct_enqueues\":%"PRIu64","
         "\"capture_enqueues\":%"PRIu64"},\"graphs\":{"
         "\"prefix\":{\"attempts\":%"PRIu64",\"captures\":%"PRIu64",\"replays\":%"PRIu64"},"
         "\"suffix\":{\"attempts\":%"PRIu64",\"captures\":%"PRIu64",\"replays\":%"PRIu64"},"
@@ -425,6 +438,8 @@ static lie_status execution_profile(FILE *out,lie_cuda_qwen4exp_weights *weights
         p.fp8_budget_denials,p.fp8_stage_failures,ws.packed_expert_bytes,
         p.packed_gate_up_prefill.direct,p.packed_gate_up_prefill.captured,
         p.packed_down_prefill.direct,p.packed_down_prefill.captured,
+        p.packed_gate_up_decode.direct,p.packed_gate_up_decode.captured,
+        p.packed_down_decode.direct,p.packed_down_decode.captured,
         rs.graphs.capture_attempts[0],rs.graphs.captures[0],rs.graphs.replays[0],
         rs.graphs.capture_attempts[1],rs.graphs.captures[1],rs.graphs.replays[1],
         rs.graphs.disabled,rs.graphs.ple_pointer_invalidations,rs.graphs.window_invalidations);
@@ -693,7 +708,7 @@ int lie_antirez_q2_bench_main(int argc,char **argv) {
     if(s!=LIE_OK){diagnostic("graph storage plan",s,&e);result=2;goto done;}
     lie_expert_pack_layout gate_up_layout={0};
     uint64_t packed_gate_up_bytes=0;
-    if(o.packed_gate_up_prefill) {
+    if(o.packed_gate_up_prefill || (o.packed_expert_decode&1u)) {
         s=lie_expert_pack_plan(LIE_EXPERT_PACK_IQ2_PAIR,cfg->expert_width,
             cfg->hidden,cfg->hidden,&gate_up_layout,&e);
         if(s!=LIE_OK || !cfg->experts ||
@@ -705,7 +720,7 @@ int lie_antirez_q2_bench_main(int argc,char **argv) {
     }
     lie_expert_pack_layout down_layout={0};
     uint64_t packed_down_bytes=0;
-    if(o.packed_down_prefill) {
+    if(o.packed_down_prefill || (o.packed_expert_decode&2u)) {
         s=lie_expert_pack_plan(LIE_EXPERT_PACK_Q2_DOWN,cfg->hidden,
             cfg->down_physical_width,cfg->down_logical_width,&down_layout,&e);
         if(s!=LIE_OK || !cfg->experts ||
@@ -787,6 +802,7 @@ int lie_antirez_q2_bench_main(int argc,char **argv) {
         "\"weight_bytes\":%"PRIu64",\"fp8_prefill_budget_bytes\":%"PRIu64","
         "\"packed_gate_up_prefill\":%s,\"packed_gate_up_bytes\":%"PRIu64","
         "\"packed_down_prefill\":%s,\"packed_down_bytes\":%"PRIu64","
+        "\"packed_expert_decode\":\"%s\","
         "\"state_device_bytes_per_session\":%"PRIu64","
         "\"state_device_bytes\":%"PRIu64",\"graph_device_bytes\":%"PRIu64","
         "\"known_device_bytes\":%"PRIu64",\"workspace_headroom_bytes\":%"PRIu64","
@@ -803,7 +819,7 @@ int lie_antirez_q2_bench_main(int argc,char **argv) {
         prompt_count,o.outputs,o.chunk,o.kv_bits,wz.resident_bytes,
         wz.fp8_prefill_budget_bytes,o.packed_gate_up_prefill?"true":"false",
         packed_gate_up_bytes,o.packed_down_prefill?"true":"false",
-        packed_down_bytes,sz.device_bytes,
+        packed_down_bytes,(const char *[]) {"off","gate-up","down","both"}[o.packed_expert_decode],sz.device_bytes,
         sz.device_bytes*o.sessions,gz.storage.device_bytes,device_accounted,
         workspace_headroom,host_accounted,
         observation.integrated?combined_accounted:UINT64_C(0),

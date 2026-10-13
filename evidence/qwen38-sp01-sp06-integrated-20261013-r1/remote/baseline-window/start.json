@@ -1,0 +1,60 @@
+{
+  "supervisor": {
+    "pid": 3883565,
+    "start_ticks": 47077679,
+    "group": 3883565,
+    "parent": 3883564,
+    "state": "R"
+  },
+  "started_ns": 1791853725716170339,
+  "argv": [
+    "bash",
+    "/evidence/benchmark.sh",
+    "baseline"
+  ],
+  "image": "sha256:05620ace4085baa58e1e4049cd6e9512c5c54959d32744019766672a5d2c824a",
+  "gpu": true,
+  "memory_budget_mib": 110000,
+  "environment": {
+    "LC_ALL": "C",
+    "HF_HUB_OFFLINE": "1"
+  },
+  "mounts": [
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/a27c830f5fdf54b0",
+      "/src",
+      false
+    ],
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/qwen38-sp01-sp06-integrated-20261013-r1",
+      "/build",
+      false
+    ],
+    [
+      "/home/paperboy/ds4-launcher/models/gguf",
+      "/model",
+      false
+    ],
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/qwen38-sp01-sp06-integrated-20261013-r1",
+      "/evidence",
+      true
+    ]
+  ],
+  "thermal_profile": "fan-controller-firmware-margin-v1",
+  "exit_code": 125,
+  "errors": [],
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "container": "b83b148c4c14bc956836666cc9d63bd4be025f834240b1d1a8c6780a15ac4b61",
+  "child": {
+    "pid": 3889418,
+    "start_ticks": 47091181,
+    "group": 3889418,
+    "parent": 3889394,
+    "state": "S"
+  }
+}

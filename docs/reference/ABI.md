@@ -2227,16 +2227,16 @@ pinned GGUF. Original `weights_view` spans remain unchanged. A failed
 retirement retains the sidecar for a checked retry. `weights_snapshot` appends
 `packed_expert_bytes`, included in loaded/resident totals. SP03 binds the IQ2
 gate/up prefill consumer and SP04 binds Q2 down; SP06 still needs the decode
-consumer. The
+consumer in the last qualified release. The
 direct bench also reports this resident subset as
 `execution_profile.packed_expert_bytes` (zero until a caller stages a view).
 
 ### Qwen4Exp packed gate/up prefill ABI (SP03)
 
 Gate/up ABI6 appends an optional 16-byte-aligned `packed_gate_up` span. It
-must contain at least the lossless pair extent for all experts and is accepted
-only in grouped prefill. MoE ABI8 passes the same loan through to gate/up;
-decode rejects it. Runtime ABI9 appends `packed_gate_up_prefill`, an explicit
+must contain at least the lossless pair extent for all experts. At SP03 it was
+accepted only in grouped prefill; SP06 extends it to decode. MoE ABI8 passes
+the same loan through to gate/up. Runtime ABI9 appends `packed_gate_up_prefill`, an explicit
 admission selector that stages all 48 layer sidecars before model execution
 and binds them only for prefill. The CUDA weight owner exposes a gate/up-only
 view/release pair, charges `packed_expert_bytes` before allocation, retains
@@ -2254,11 +2254,12 @@ describe when the SP03 fields were introduced.
 ### Qwen4Exp packed Q2_K down prefill ABI (SP04)
 
 Expert ABI8 appends an optional 16-byte-aligned `packed_weights` span of
-exact original-Q2_K byte extent. It requires Q2_K grouped prefill, a
+exact original-Q2_K byte extent. It requires Q2_K and, at introduction,
+grouped prefill; SP06 extends it to decode. The contract retains a
 32-row-aligned output width and K64-aligned logical width; the original
 weight span remains required. The contract checks the packed extent,
 alignment and nonoverlap with all operands and route scratch. MoE ABI9
-appends `packed_down` and rejects it outside prefill. Runtime ABI10 appends
+appends `packed_down`; at SP04 it rejected this loan outside prefill. Runtime ABI10 appends
 `packed_down_prefill`; the C17 owner stages 48 down-only views from the
 original GGUF, charges `packed_expert_bytes` and retains them until weight
 owner retirement. Gate/up-only and down-only views can coexist without
@@ -2269,7 +2270,27 @@ The direct bench admits 15,854,469,120 extra device bytes when
 `--packed-down-prefill on` is selected. Its plan emits
 `packed_down_prefill` and `packed_down_bytes`; the trial profile emits
 `packed_down_prefill.direct_enqueues` and `capture_enqueues`.
-Decode always passes an empty packed span and reads original Q2_K.
+That SP04 result used original Q2_K for decode.
+
+### Qwen4Exp packed expert decode (SP06)
+
+Runtime-options ABI11 adds `packed_expert_decode`: bit0 selects the SP02
+IQ2 gate/up pair, bit1 selects Q2_K down, and zero retains original decode.
+The owner admits a sidecar when either its prefill flag or its decode bit is
+set, then binds it only in the selected phase. The gate/up and down contracts
+accept optional aligned spans in direct or grouped decode, preserve original
+source spans for fallback, and check full extents and nonoverlap. CUDA decode
+keeps the source N32/four-warp/two-register-stage schedule, loading packed
+code/sign/scale or Q2 code/scale/minimum fields per group. Shared Q8_0 stays
+independently fused or separate. Benchmark
+`--packed-expert-decode off|gate-up|down|both` is a diagnostic selector; the
+plan reports its selection and resident bytes, and trial diagnostics add
+`packed_gate_up_decode`/`packed_down_decode` direct and capture enqueues.
+The direct/grouped CUDA numerical fixture and the combined SP01–SP06
+8K/C1/TG256 model gate pass with exact paired output tokens. That gate
+measures a +12.40% median TG change with no new sidecar allocation when
+prefill already admits both views. Long-context and default-policy acceptance
+remain SP16/17; counters alone do not establish a performance gain.
 
 ### Qwen4Exp resolved execution diagnostics (SP01)
 

@@ -3,7 +3,7 @@
 // four independent warp units, N32, two register stages and direct epilogues.
 // TensorFold numerical provenance: 191188075bca56a7c71074a79375eb4c1cb22e1c
 // and 17c73e189f5e6a5304cda7ea37f086f9c49b4788. Retain their recorded licenses.
-// Original GGUF bytes are read in place; no persistent decoded weight copy.
+// Decode reads original GGUF blocks or the lossless SP02 lane-tiled sidecar.
 #pragma once
 #include "bf16_vector.cuh"
 #include "qmm_frag.cuh"
@@ -74,10 +74,11 @@ template<bool IQ2,unsigned MATRICES,bool GROUPED> struct stage {
     float scale[MATRICES][4],bias[4],sum,sum_b;
 };
 
-template<bool IQ2,unsigned MATRICES,bool GROUPED>
+template<bool IQ2,unsigned MATRICES,bool GROUPED,bool PACKED>
 __device__ __forceinline__ void load(stage<IQ2,MATRICES,GROUPED> &s,const B *x,const B *xb,
     bool v0,bool v1,
-    const uint8_t *w0,const uint8_t *w1,unsigned group,unsigned logical_k,
+    const uint8_t *w0,const uint8_t *w1,const uint8_t *packed,
+    unsigned group,unsigned logical_k,
     uint64_t row_bytes,unsigned first,unsigned output_rows,unsigned lane) {
     constexpr unsigned GROUP=IQ2?32u:16u;
     const unsigned local=group&255u,g=local/GROUP;
@@ -110,23 +111,46 @@ __device__ __forceinline__ void load(stage<IQ2,MATRICES,GROUPED> &s,const B *x,c
             s.raw[m][j]={};s.scale[m][j]=0.f;
             if constexpr(!IQ2)s.bias[j]=0.f;
             if(row>=output_rows)continue;
-            const uint8_t *block=weights+(uint64_t)row*row_bytes+
-                (uint64_t)(group/256u)*(IQ2?66u:84u);
-            if constexpr(IQ2) {
-                s.raw[m][j]=nc_words<2u>(block+2u+g*8u);
-                s.scale[m][j]=__half2float(__ushort_as_half(nc_half(block)))*
-                    (float)((s.raw[m][j].y>>27u)|1u)*.125f;
+            if constexpr(PACKED) {
+                const unsigned blocks=(unsigned)(row_bytes/(IQ2?66u:84u));
+                const unsigned local_row=row&31u;
+                const uint8_t *tile=packed+
+                    ((uint64_t)(row/32u)*blocks+group/256u)*(IQ2?4224u:2688u);
+                if constexpr(IQ2) {
+                    const uint8_t *payload=tile+128u+((g*2u+m)*32u+local_row)*8u;
+                    s.raw[m][j]=nc_words<2u>(payload);
+                    s.scale[m][j]=__half2float(__ushort_as_half(
+                        nc_half(tile+(m*32u+local_row)*2u)))*
+                        (float)((s.raw[m][j].y>>27u)|1u)*.125f;
+                } else {
+                    const uint8_t *plane=tile+128u+g*160u;
+                    s.raw[m][j].x=__ldg(reinterpret_cast<const unsigned *>(
+                        plane+32u+local_row*4u));
+                    const unsigned scale=__ldg(plane+local_row);
+                    s.scale[m][j]=__half2float(__ushort_as_half(
+                        nc_half(tile+local_row*4u)))*(float)(scale&15u);
+                    s.bias[j]=-__half2float(__ushort_as_half(
+                        nc_half(tile+local_row*4u+2u)))*(float)(scale>>4u);
+                }
             } else {
-                s.raw[m][j]=nc_words<4u>(block+16u+(g/8u)*32u+(g&1u)*16u);
-                const unsigned scale=__ldg(block+g);
-                s.scale[m][j]=__half2float(__ushort_as_half(nc_half(block+80u)))*(float)(scale&15u);
-                s.bias[j]=-__half2float(__ushort_as_half(nc_half(block+82u)))*(float)(scale>>4u);
+                const uint8_t *block=weights+(uint64_t)row*row_bytes+
+                    (uint64_t)(group/256u)*(IQ2?66u:84u);
+                if constexpr(IQ2) {
+                    s.raw[m][j]=nc_words<2u>(block+2u+g*8u);
+                    s.scale[m][j]=__half2float(__ushort_as_half(nc_half(block)))*
+                        (float)((s.raw[m][j].y>>27u)|1u)*.125f;
+                } else {
+                    s.raw[m][j]=nc_words<4u>(block+16u+(g/8u)*32u+(g&1u)*16u);
+                    const unsigned scale=__ldg(block+g);
+                    s.scale[m][j]=__half2float(__ushort_as_half(nc_half(block+80u)))*(float)(scale&15u);
+                    s.bias[j]=-__half2float(__ushort_as_half(nc_half(block+82u)))*(float)(scale>>4u);
+                }
             }
         }
     }
 }
 
-template<bool IQ2>
+template<bool IQ2,bool PACKED>
 __device__ __forceinline__ float integer(uint4 raw,unsigned k,unsigned group) {
     if constexpr(IQ2) {
         const unsigned sub=k/8u,sign7=(raw.y>>(sub*7u))&127u;
@@ -134,10 +158,13 @@ __device__ __forceinline__ float integer(uint4 raw,unsigned k,unsigned group) {
         const unsigned code=(raw.x>>(sub*8u))&255u;
         const float mag=(float)((__ldg(lie_qwen4exp_iq2xxs_grid+code)>>((k&7u)*8u))&255u);
         return signs&(1u<<(k&7u))?-mag:mag;
-    } else return (float)((word(raw,k/4u)>>((k&3u)*8u+((group/16u)&7u)/2u*2u))&3u);
+    } else {
+        if constexpr(PACKED)return (float)((raw.x>>(k*2u))&3u);
+        else return (float)((word(raw,k/4u)>>((k&3u)*8u+((group/16u)&7u)/2u*2u))&3u);
+    }
 }
 
-template<bool IQ2,unsigned MATRICES,bool GROUPED>
+template<bool IQ2,unsigned MATRICES,bool GROUPED,bool PACKED>
 __device__ __forceinline__ void compute(float (&acc)[MATRICES][4][GROUPED?4:2],
     const stage<IQ2,MATRICES,GROUPED> &s,unsigned group,unsigned lane) {
     constexpr unsigned GROUP=IQ2?32u:16u;
@@ -156,8 +183,8 @@ __device__ __forceinline__ void compute(float (&acc)[MATRICES][4][GROUPED?4:2],
             for(unsigned j=0;j<4u;++j) {
                 const uint4 raw=s.raw[m][j];
                 const unsigned k=t*(GROUP/4u)+step*4u;
-                const unsigned b0=lie_bf16_vector::pack_pair(integer<IQ2>(raw,k,group),integer<IQ2>(raw,k+1u,group));
-                const unsigned b1=lie_bf16_vector::pack_pair(integer<IQ2>(raw,k+2u,group),integer<IQ2>(raw,k+3u,group));
+                const unsigned b0=lie_bf16_vector::pack_pair(integer<IQ2,PACKED>(raw,k,group),integer<IQ2,PACKED>(raw,k+1u,group));
+                const unsigned b1=lie_bf16_vector::pack_pair(integer<IQ2,PACKED>(raw,k+2u,group),integer<IQ2,PACKED>(raw,k+3u,group));
                 qmm_frag::mma(dot[m][j],a,b0,b1);
             }
     }
@@ -266,7 +293,7 @@ __device__ __forceinline__ void shared_q8_projection(
 /* Each warp owns one (route-item,N32) unit. Grouped items have <=16
  * routes, mapped to gq and gq+8 exactly as the source Spark decode. The direct
  * specialization retains one row for the qualified baseline. No CTA staging. */
-template<bool IQ2,bool GATE,bool GROUPED=false,bool SHARED=false>
+template<bool IQ2,bool GATE,bool GROUPED=false,bool SHARED=false,bool PACKED=false>
 __global__ void __launch_bounds__(WARPS*32u) kernel(
     const B *__restrict__ x,const uint8_t *__restrict__ w0,
     const uint8_t *__restrict__ w1,const int32_t *__restrict__ ids,
@@ -276,7 +303,8 @@ __global__ void __launch_bounds__(WARPS*32u) kernel(
     unsigned input_stride,unsigned top_k,unsigned experts,
     unsigned shared_expert_id,unsigned input_per_route,unsigned output_bf16,
     float limit,unsigned *status,uint64_t units,
-    const uint8_t *shared_w0=nullptr,const uint8_t *shared_w1=nullptr) {
+    const uint8_t *shared_w0=nullptr,const uint8_t *shared_w1=nullptr,
+    const uint8_t *packed=nullptr) {
     constexpr unsigned GROUP=IQ2?32u:16u,MATRICES=GATE?2u:1u;
     const unsigned lane=threadIdx.x&31u,gq=lane>>2u,columns=(output_rows+31u)/32u;
     if constexpr(GROUPED) {
@@ -309,19 +337,25 @@ __global__ void __launch_bounds__(WARPS*32u) kernel(
             const B *row_b=x+(uint64_t)input_row_b*input_stride;
             const uint64_t row_bytes=(uint64_t)(physical_k/256u)*(IQ2?66u:84u);
             const uint64_t expert=(uint64_t)(unsigned)id*output_rows*row_bytes;
+            const uint64_t packed_expert=(uint64_t)(unsigned)id*(output_rows/32u)*
+                (physical_k/256u)*(IQ2?4224u:2688u);
             const unsigned groups=physical_k/GROUP;
             #pragma unroll
             for(unsigned d=0;d<DEPTH;++d)if(d<groups)
-                load(stages[d],row_x,row_b,v0,v1,w0+expert,GATE?w1+expert:nullptr,
+                load<IQ2,MATRICES,GROUPED,PACKED>(stages[d],row_x,row_b,v0,v1,
+                    PACKED?nullptr:w0+expert,GATE&&!PACKED?w1+expert:nullptr,
+                    PACKED?packed+packed_expert:nullptr,
                     d*GROUP,logical_k,row_bytes,first,output_rows,lane);
             for(unsigned g0=0;g0<groups;g0+=DEPTH) {
                 #pragma unroll
                 for(unsigned d=0;d<DEPTH;++d) {
                     const unsigned g=g0+d;
                     if(g<groups) {
-                        compute(acc,stages[d],g*GROUP,lane);
+                        compute<IQ2,MATRICES,GROUPED,PACKED>(acc,stages[d],g*GROUP,lane);
                         if(g+DEPTH<groups)
-                            load(stages[d],row_x,row_b,v0,v1,w0+expert,GATE?w1+expert:nullptr,
+                            load<IQ2,MATRICES,GROUPED,PACKED>(stages[d],row_x,row_b,v0,v1,
+                                PACKED?nullptr:w0+expert,GATE&&!PACKED?w1+expert:nullptr,
+                                PACKED?packed+packed_expert:nullptr,
                                 (g+DEPTH)*GROUP,logical_k,row_bytes,first,output_rows,lane);
                     }
                 }

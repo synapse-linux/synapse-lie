@@ -77,7 +77,11 @@ int main(void) {
     assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_INVALID);
     args.packed_down.bytes=UINT64_C(512)*2560u*3u*84u;
     args.mode=LIE_CUDA_QMM_DECODE;
-    assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_INVALID);
+    assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_OK);
+    args.packed_gate_up=(lie_cuda_span){(void *)(uintptr_t)0xa0000000u,
+        UINT64_C(2)*512u*640u*10u*66u};
+    assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_OK);
+    args.packed_gate_up=(lie_cuda_span){0};
     args.packed_down=(lie_cuda_span){0};
     assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_OK);
     assert(sizes.shared_down_bytes==2560u*4u);

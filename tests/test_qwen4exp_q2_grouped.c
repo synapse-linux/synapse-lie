@@ -216,11 +216,13 @@ static int run_quant_case_ex(cudaStream_t stream,int iq2,int output_bf16,
     const size_t row_bytes=3u*(iq2?66u:84u),wb=E*N*row_bytes;
     const size_t xb=R*T*stride*2u,ob=R*T*N*(output_bf16?2u:4u);
     uint16_t *hx=malloc(xb);uint8_t *hw=calloc(1u,wb);
-    int32_t hi[R*T];void *ho[4]={malloc(ob),malloc(ob),malloc(ob),packed?malloc(ob):NULL};
-    allocation x={0},w={0},pw={0},ids={0},out[4]={{0}},status[4]={{0}};
+    int32_t hi[R*T];void *ho[6]={malloc(ob),malloc(ob),malloc(ob),packed?malloc(ob):NULL,
+        packed?malloc(ob):NULL,packed?malloc(ob):NULL};
+    allocation x={0},w={0},pw={0},ids={0},out[6]={{0}},status[6]={{0}};
     allocation members={0},items={0},counts={0};
     int ok=0;lie_error error={0};
-    if(!hx||!hw||!ho[0]||!ho[1]||!ho[2]||(packed&&!ho[3]))goto done;
+    if(!hx||!hw||!ho[0]||!ho[1]||!ho[2]||
+       (packed&&(!ho[3]||!ho[4]||!ho[5])))goto done;
     for(unsigned r=0;r<R*T;++r) {
         hi[r]=real_slice?0:(r%7u==0u?E:(int32_t)(r%E));
         for(unsigned k=0;k<stride;++k)
@@ -292,8 +294,8 @@ static int run_quant_case_ex(cudaStream_t stream,int iq2,int output_bf16,
        !device_alloc(&counts,rs.counts_bytes,NULL))goto done;
     route.members=span(members);route.items=span(items);route.counts=span(counts);
     if(lie_cuda_experts_route_enqueue(&route,&error)!=LIE_OK)goto done;
-    for(unsigned phase=0;phase<(packed?4u:3u);++phase) {
-        if(phase==2u) {
+    for(unsigned phase=0;phase<(packed?6u:3u);++phase) {
+        if(phase==2u||phase==4u) {
             route.prefill=0u;route.route_tile=0u;
             if(lie_cuda_experts_route_enqueue(&route,&error)!=LIE_OK)goto done;
         }
@@ -307,25 +309,26 @@ static int run_quant_case_ex(cudaStream_t stream,int iq2,int output_bf16,
             .input_stride=stride,.experts=E,.top_k=T,
             .weight_type=iq2?LIE_CUDA_QWEN4EXP_EXPERT_IQ2_XXS:LIE_CUDA_QWEN4EXP_EXPERT_Q2_K,
             .shared_expert_id=E,.input_per_route=1u,.output_bf16=(unsigned)output_bf16,
-            .grouped_prefill=phase==1u||phase==3u,.grouped_decode=phase==2u,.stream=stream,.x=span(x),
+            .grouped_prefill=phase==1u||phase==3u,
+            .grouped_decode=phase==2u||phase==4u,.stream=stream,.x=span(x),
             .weights={(uint8_t *)w.data+weight_offset,wb},.expert_ids=span(ids),
             .output=span(out[phase]),.status=span(status[phase]),.route_plan=route,
-            .packed_weights=phase==3u?span(pw):(lie_cuda_span){0},
+            .packed_weights=(phase>=3u)?span(pw):(lie_cuda_span){0},
             .decode_launch=prepared_launch};
-        if(phase==2u)a.decode_launch.iq2_blocks=a.decode_launch.q2_blocks=1u;
+        if(phase==2u||phase==4u)a.decode_launch.iq2_blocks=a.decode_launch.q2_blocks=1u;
         if(!cuda_ok(cudaMemsetAsync(out[phase].data,0xff,ob,stream),"poison varied projection")||
            lie_cuda_qwen4exp_expert_enqueue(&a,&error)!=LIE_OK)goto done;
     }
     if(!cuda_ok(cudaStreamSynchronize(stream),"complete varied projection"))goto done;
-    for(unsigned phase=0;phase<(packed?4u:3u);++phase) {
+    for(unsigned phase=0;phase<(packed?6u:3u);++phase) {
         uint32_t fault=UINT32_MAX;
         if(!cuda_ok(cudaMemcpy(ho[phase],out[phase].data,ob,cudaMemcpyDeviceToHost),"projection output")||
            !cuda_ok(cudaMemcpy(&fault,status[phase].data,4u,cudaMemcpyDeviceToHost),"projection fault")||fault)goto done;
     }
     unsigned phase_differences=0;ok=1;
     for(unsigned r=0;r<R*T&&ok;++r)for(unsigned col=0;col<N&&ok;++col) {
-        float expected[4];
-        for(unsigned phase=0;phase<(packed?4u:3u);++phase) {
+        float expected[6];
+        for(unsigned phase=0;phase<(packed?6u:3u);++phase) {
             const float want=hi[r]==E?0.f:oracle_projection(hx+(size_t)r*stride,
                 hw+((size_t)hi[r]*N+col)*row_bytes,logical,iq2,phase!=1u&&phase!=3u);
             expected[phase]=want;
@@ -345,6 +348,12 @@ static int run_quant_case_ex(cudaStream_t stream,int iq2,int output_bf16,
     }
     if(ok&&packed&&memcmp(ho[1],ho[3],ob)) {
         fputs("Packed Q2 down differs bitwise from raw grouped prefill\n",stderr);ok=0;
+    }
+    if(ok&&packed&&memcmp(ho[2],ho[4],ob)) {
+        fputs("Packed Q2 down differs bitwise from raw grouped decode\n",stderr);ok=0;
+    }
+    if(ok&&packed&&memcmp(ho[0],ho[5],ob)) {
+        fputs("Packed Q2 down differs bitwise from raw direct decode\n",stderr);ok=0;
     }
     if(ok&&!phase_differences) {fputs("Quant fixture does not distinguish phases\n",stderr);ok=0;}
     if(ok) {
@@ -370,9 +379,9 @@ static int run_quant_case_ex(cudaStream_t stream,int iq2,int output_bf16,
 done:
     if(!ok&&error.message[0])fprintf(stderr,"varied projection: %s\n",error.message);
     cudaStreamSynchronize(stream);free(hx);free(hw);
-    for(unsigned phase=0;phase<4u;++phase)free(ho[phase]);
+    for(unsigned phase=0;phase<6u;++phase)free(ho[phase]);
     device_free(&x);device_free(&w);device_free(&pw);device_free(&ids);
-    for(unsigned phase=0;phase<4u;++phase) {device_free(&out[phase]);device_free(&status[phase]);}
+    for(unsigned phase=0;phase<6u;++phase) {device_free(&out[phase]);device_free(&status[phase]);}
     device_free(&members);device_free(&items);device_free(&counts);return ok;
 }
 static int run_quant_case(cudaStream_t stream,int iq2,int output_bf16,
@@ -662,6 +671,28 @@ static int run_gate_up_case(cudaStream_t stream, uint32_t varied,uint32_t route_
             cuda_ok(cudaMemcpy(host_grouped,grouped.data,output_bytes,cudaMemcpyDeviceToHost),"copy grouped decode")&&
             cuda_ok(cudaMemcpy(&grouped_fault,grouped_status.data,4u,cudaMemcpyDeviceToHost),"grouped decode fault")&&
             !grouped_fault&&memcmp(host_direct,host_grouped,output_bytes)==0;
+    }
+    if(ok&&check_packed) {
+        args.packed_gate_up=span(packed_gate_up);
+        ok=cuda_ok(cudaMemsetAsync(grouped.data,0xff,output_bytes,stream),
+                "poison packed grouped decode")&&
+            lie_cuda_qwen4exp_gate_up_enqueue_views(&gate,&up,&args,&error)==LIE_OK&&
+            cuda_ok(cudaStreamSynchronize(stream),"complete packed grouped decode")&&
+            cuda_ok(cudaMemcpy(host_grouped,grouped.data,output_bytes,cudaMemcpyDeviceToHost),
+                "copy packed grouped decode")&&
+            memcmp(host_direct,host_grouped,output_bytes)==0;
+        if(ok) {
+            args.grouped_decode=0u;args.route_plan=(lie_cuda_expert_plan){0};
+            ok=cuda_ok(cudaMemsetAsync(grouped.data,0xff,output_bytes,stream),
+                    "poison packed direct decode")&&
+                lie_cuda_qwen4exp_gate_up_enqueue_views(&gate,&up,&args,&error)==LIE_OK&&
+                cuda_ok(cudaStreamSynchronize(stream),"complete packed direct decode")&&
+                cuda_ok(cudaMemcpy(host_grouped,grouped.data,output_bytes,cudaMemcpyDeviceToHost),
+                    "copy packed direct decode")&&
+                memcmp(host_direct,host_grouped,output_bytes)==0;
+            args.grouped_decode=1u;args.route_plan=route;
+        }
+        args.packed_gate_up=(lie_cuda_span){0};
     }
     /* Invalid route picks poison the complete grouped operation; no matrix or
      * activation output may be consumed, and the leaf propagates counts[2]. */

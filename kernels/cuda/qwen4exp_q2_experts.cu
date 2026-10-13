@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT AND Apache-2.0
 // CUDA execution of original Antirez IQ2_XXS/Q2_K expert bytes or optional
-// lossless 32-row prefill sidecars. Original resident bytes remain available
-// for decode. The IQ2_XXS codebook is the hash-verified upstream table here.
+// lossless 32-row sidecars for prefill and decode. Original resident bytes
+// remain available for fallback. The IQ2 codebook is hash-verified upstream.
 #include "lie/cuda_qwen4exp_q2_experts.h"
 #include "lie/cuda_kernel_setup.h"
 #include "experts.cuh"
@@ -838,12 +838,13 @@ static lie_status expert_enqueue_impl(
     } else {
         const uint64_t units=(uint64_t)(a->grouped_decode?sizes.grid_groups:sizes.grid_rows)*sizes.grid_output;
         const uint64_t needed=(units+lie_qwen4exp_decode::WARPS-1u)/lie_qwen4exp_decode::WARPS;
-        auto launch=[&](auto iq2,auto grouped,auto shared_mode) {
-            constexpr bool IQ2=decltype(iq2)::value,GROUPED=decltype(grouped)::value,SHARED=decltype(shared_mode)::value;
+        auto launch=[&](auto iq2,auto grouped,auto shared_mode,auto packed_mode) {
+            constexpr bool IQ2=decltype(iq2)::value,GROUPED=decltype(grouped)::value;
+            constexpr bool SHARED=decltype(shared_mode)::value,PACKED=decltype(packed_mode)::value;
             const uint32_t capacity=GROUPED?(SHARED?a->decode_launch.shared_q2_blocks:
                 IQ2?a->decode_launch.iq2_blocks:a->decode_launch.q2_blocks):65535u;
             const uint32_t blocks=(uint32_t)(needed>capacity?capacity:needed);
-            lie_qwen4exp_decode::kernel<IQ2,false,GROUPED,SHARED><<<blocks,128,0,stream>>>(
+            lie_qwen4exp_decode::kernel<IQ2,false,GROUPED,SHARED,PACKED><<<blocks,128,0,stream>>>(
                 static_cast<const __nv_bfloat16 *>(a->x.data),
                 static_cast<const uint8_t *>(a->weights.data),nullptr,
                 static_cast<const int32_t *>(a->expert_ids.data),
@@ -853,12 +854,18 @@ static lie_status expert_enqueue_impl(
                 a->output_rows,a->physical_k,a->logical_k,a->input_stride,
                 a->top_k,a->experts,a->shared_expert_id,a->input_per_route,
                 a->output_bf16,0.f,static_cast<uint32_t *>(a->status.data),units,
-                static_cast<const uint8_t *>(a->shared_weights.data));
+                static_cast<const uint8_t *>(a->shared_weights.data),nullptr,
+                static_cast<const uint8_t *>(a->packed_weights.data));
         };
         auto format=[&](auto grouped) {
-            if(a->weight_type==LIE_CUDA_QWEN4EXP_EXPERT_IQ2_XXS)launch(std::true_type{},grouped,std::false_type{});
-            else if(a->shared_weights.data)launch(std::false_type{},grouped,std::true_type{});
-            else launch(std::false_type{},grouped,std::false_type{});
+            if(a->weight_type==LIE_CUDA_QWEN4EXP_EXPERT_IQ2_XXS)
+                launch(std::true_type{},grouped,std::false_type{},std::false_type{});
+            else if(a->shared_weights.data) {
+                if(a->packed_weights.data)launch(std::false_type{},grouped,std::true_type{},std::true_type{});
+                else launch(std::false_type{},grouped,std::true_type{},std::false_type{});
+            } else if(a->packed_weights.data)
+                launch(std::false_type{},grouped,std::false_type{},std::true_type{});
+            else launch(std::false_type{},grouped,std::false_type{},std::false_type{});
         };
         if(a->grouped_decode)format(std::true_type{});else format(std::false_type{});
     }
@@ -1004,11 +1011,12 @@ extern "C" lie_status lie_cuda_qwen4exp_gate_up_enqueue(
     } else {
         const uint64_t units=(uint64_t)(a->grouped_decode?sizes.grid_groups:sizes.grid_rows)*sizes.grid_output;
         const uint64_t needed=(units+lie_qwen4exp_decode::WARPS-1u)/lie_qwen4exp_decode::WARPS;
-        auto launch=[&](auto grouped,auto shared_mode) {
+        auto launch=[&](auto grouped,auto shared_mode,auto packed_mode) {
         constexpr bool GROUPED=decltype(grouped)::value,SHARED=decltype(shared_mode)::value;
+        constexpr bool PACKED=decltype(packed_mode)::value;
         const uint32_t capacity=GROUPED?(SHARED?a->decode_launch.shared_gate_up_blocks:a->decode_launch.gate_up_blocks):65535u;
         const uint32_t blocks=(uint32_t)(needed>capacity?capacity:needed);
-        lie_qwen4exp_decode::kernel<true,true,GROUPED,SHARED><<<blocks,128,0,stream>>>(
+        lie_qwen4exp_decode::kernel<true,true,GROUPED,SHARED,PACKED><<<blocks,128,0,stream>>>(
             static_cast<const __nv_bfloat16 *>(a->x.data),
             static_cast<const uint8_t *>(a->gate_weights.data),
             static_cast<const uint8_t *>(a->up_weights.data),
@@ -1020,11 +1028,16 @@ extern "C" lie_status lie_cuda_qwen4exp_gate_up_enqueue(
             a->top_k,a->experts,a->shared_expert_id,0u,1u,a->swiglu_limit,
             static_cast<uint32_t *>(a->status.data),units,
             static_cast<const uint8_t *>(a->shared_gate_weights.data),
-            static_cast<const uint8_t *>(a->shared_up_weights.data));
+            static_cast<const uint8_t *>(a->shared_up_weights.data),
+            static_cast<const uint8_t *>(a->packed_gate_up.data));
         };
         auto grouped=[&](auto shared_mode) {
-            if(a->grouped_decode)launch(std::true_type{},shared_mode);
-            else launch(std::false_type{},shared_mode);
+            if(a->grouped_decode) {
+                if(a->packed_gate_up.data)launch(std::true_type{},shared_mode,std::true_type{});
+                else launch(std::true_type{},shared_mode,std::false_type{});
+            } else if(a->packed_gate_up.data)
+                launch(std::false_type{},shared_mode,std::true_type{});
+            else launch(std::false_type{},shared_mode,std::false_type{});
         };
         if(a->shared_gate_weights.data)grouped(std::true_type{});else grouped(std::false_type{});
     }

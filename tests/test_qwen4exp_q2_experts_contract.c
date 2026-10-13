@@ -80,7 +80,8 @@ int main(void) {
     assert(lie_cuda_qwen4exp_gate_up_plan(&gate_up,&gate_up_sizes,&error)==LIE_INVALID);
     gate_up.packed_gate_up.bytes=UINT64_C(2)*512u*640u*10u*66u;
     gate_up.grouped_prefill=0u;
-    assert(lie_cuda_qwen4exp_gate_up_plan(&gate_up,&gate_up_sizes,&error)==LIE_INVALID);
+    assert(lie_cuda_qwen4exp_gate_up_plan(&gate_up,&gate_up_sizes,&error)==LIE_OK);
+    assert(gate_up_sizes.grid_output==20u);
     gate_up.grouped_prefill=1u;gate_up.packed_gate_up=(lie_cuda_span){0};
     down.route_plan=grouped_plan;
     down.route_plan.stream=down.stream;
@@ -98,7 +99,8 @@ int main(void) {
     assert(lie_cuda_qwen4exp_expert_plan(&down,&down_sizes,&error)==LIE_INVALID);
     down.logical_k=640u;
     down.grouped_prefill=0u;
-    assert(lie_cuda_qwen4exp_expert_plan(&down,&down_sizes,&error)==LIE_INVALID);
+    assert(lie_cuda_qwen4exp_expert_plan(&down,&down_sizes,&error)==LIE_OK);
+    assert(down_sizes.grid_output==80u);
     down.grouped_prefill=1u;down.packed_weights=(lie_cuda_span){0};
 
     /* An explicit final prefill chunk can contain one token. Both expert
@@ -125,10 +127,18 @@ int main(void) {
     gate_up.decode_launch=prepared;gate_up.route_plan=grouped_plan;
     assert(lie_cuda_qwen4exp_gate_up_plan(&gate_up,&gate_up_sizes,&error)==LIE_OK);
     assert(gate_up_sizes.route_plan.tile==16u&&gate_up_sizes.grid_output==20u);
+    gate_up.packed_gate_up=(lie_cuda_span){(void *)(uintptr_t)0x90000000u,
+        UINT64_C(2)*512u*640u*10u*66u};
+    assert(lie_cuda_qwen4exp_gate_up_plan(&gate_up,&gate_up_sizes,&error)==LIE_OK);
+    gate_up.packed_gate_up=(lie_cuda_span){0};
     down.grouped_prefill=0u;down.grouped_decode=1u;down.decode_launch=prepared;
     down.route_plan=grouped_plan;down.route_plan.stream=down.stream;
     assert(lie_cuda_qwen4exp_expert_plan(&down,&down_sizes,&error)==LIE_OK);
     assert(down_sizes.route_plan.tile==16u&&down_sizes.grid_output==80u);
+    down.packed_weights=(lie_cuda_span){(void *)(uintptr_t)0x90000000u,
+        UINT64_C(512)*2560u*3u*84u};
+    assert(lie_cuda_qwen4exp_expert_plan(&down,&down_sizes,&error)==LIE_OK);
+    down.packed_weights=(lie_cuda_span){0};
     down.decode_launch.q2_blocks=0u;
     assert(lie_cuda_qwen4exp_expert_plan(&down,&down_sizes,&error)==LIE_INVALID);
     down.decode_launch=prepared;down.grouped_prefill=1u;
