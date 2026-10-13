@@ -27,9 +27,12 @@ the `kda_output.weight` projector directly from KDA normalization. It targets
 the measured 1.156 s `finish` pass and the immediate Q8 packing pass, but
 the 0.551 s quantizer total includes other projections and is **not** the
 savings estimate for this role. The two local gfx1151 builds and C17 graph
-test pass; original-model performance remains unmeasured. The selected
-profile keeps `LIE_GLM53_KDA_PACK_OUTPUT` OFF.
-[Build receipt](../config/glm53-kda-pack-output-codegen-20261013-r1.json).
+test pass. A later matched original-model 16K ABBA comparison measured
+**454.815→460.156 PP tok/s (+1.174%)**; the explicit Kyojin composition now
+enables `LIE_GLM53_KDA_PACK_OUTPUT` for prefill. This kernel-cost table remains
+the earlier 454 tok/s composition, so its costs are not a post-promotion trace.
+[Build receipt](../config/glm53-kda-pack-output-codegen-20261013-r1.json),
+[matched result](../config/glm53-kda-pack-output-core16k-157-20261013-r1-results.json).
 
 The saved raw traces now have a reproducible [Q8 shape attribution](../config/glm53-q8-shape-attribution-20261013.json)
 from [the offline reader](../tools/glm53-q8-shape-attribution.py). Grid Y

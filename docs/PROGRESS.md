@@ -1,6 +1,6 @@
 <!-- SPDX-License-Identifier: MIT -->
 
-## GLM KDA output packing candidate — 2026-10-13
+## GLM KDA output packing promoted for prefill — 2026-10-13
 
 The selected-profile 16K trace attributes about 1.156 s/request to the
 prefill KDA `finish` pass. Its F32 result is immediately repacked as Q8_1 for
@@ -15,13 +15,23 @@ Both GPU-masked gfx1151 Release builds completed on `.155`. Their KDA and
 Q8 HIP object hashes are identical, since both paths compile into those
 objects and the build option selects the C17 graph route. The candidate
 batch-graph and dense-layout CTests pass. The dense-layout test was updated
-to reject 4097 rows, matching the current 4096-token planner limit. This is
-a source/build qualification only: no original-weight inference, numerical
-comparison or rate claim has been made for the new path. The .157 GPU is
-occupied by a separate admitted Q2 window; measure a fixed 16K ABBA
-control/candidate pair when its strong release is reported. Keep
-`LIE_GLM53_KDA_PACK_OUTPUT` OFF until the actual PP result is positive.
-[Local build receipt](../config/glm53-kda-pack-output-codegen-20261013-r1.json).
+to reject 4097 rows, matching the current 4096-token planner limit.
+
+The matched original-weight physical-16K ABBA screen on `.157` measured
+**454.815→460.156 PP tok/s (+1.174%)**. Each candidate PP sample exceeded
+both controls. AR TG was **14.452→14.470 tok/s** on an unchanged decode
+route; this small difference is diagnostic, not a decode gain claim. All four
+model commands, independent review, 47 collection hashes and the external
+five-FD release check passed. Strong closure SHA256
+`2fbc3fa0b532f07f44d7f851a4b01f38c643b40a6eaaa3f4e098a2af434cacfa`;
+release SHA256
+`9b35778d12cef6dc43e9d3126fa9170003888f4fd4155b3fbc34a8ce312420ca`.
+The explicit Kyojin composition now enables `LIE_GLM53_KDA_PACK_OUTPUT`
+for prefill; the generic default remains OFF. Two samples per arm at 16K do
+not establish the full context curve or task quality. No numerical or output-ID
+check was used as a performance veto.
+[Local build receipt](../config/glm53-kda-pack-output-codegen-20261013-r1.json),
+[matched result](../config/glm53-kda-pack-output-core16k-157-20261013-r1-results.json).
 
 ## GLM original-IQ2 CTA table staging screen — 2026-10-13
 

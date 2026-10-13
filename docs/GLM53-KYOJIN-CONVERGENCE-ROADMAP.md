@@ -192,16 +192,20 @@ screen; do not re-run a workload just to repair its local evidence path.
    IQ2/Q2 shapes, and prioritize dense Q8/I8 and Q2-down costs before another
    prefetch-depth variant. A separate 128K result would be needed to decide
    that context.
-3. **Locally prepared:** fuse the prefill KDA `finish` normalization into the
+3. **Promoted in the explicit prefill composition:** fuse the prefill KDA `finish` normalization into the
    next original-Q8 projection's Q8_1 activation packing. The source keeps
    Kyojin's selected chunk KDA core and original Q8_0 weights; C17 chooses
    only the KDA prefill branch. Two GPU-masked gfx1151 builds and focused
    batch-graph/dense-layout tests pass, with byte-identical KDA and Q8 HIP
-   objects. Measure the canonical 16K whole-model PP/AR ABBA pair after the
-   current Q2 .157 window closes. Do not infer a 1.156 s gain from the `finish`
-   profile alone, because the fused kernel still performs its normalization
-   and packing and may change occupancy.
-   [Local receipt](../config/glm53-kda-pack-output-codegen-20261013-r1.json).
+   objects. The original-weight physical-16K ABBA comparison measured
+   **454.815→460.156 PP tok/s (+1.174%)** and **14.452→14.470 TG tok/s**;
+   decode dispatch is unchanged, so no TG gain is attributed to this port.
+   Keep the option prefill-only and verify it on longer contexts before
+   treating it as a curve-wide improvement. The observed gain is far below
+   the 1.156 s `finish` profile cost because the fused kernel still performs
+   normalization and packing.
+   [Local receipt](../config/glm53-kda-pack-output-codegen-20261013-r1.json),
+   [matched result](../config/glm53-kda-pack-output-core16k-157-20261013-r1-results.json).
 4. **Measured larger Kyojin transfer:** its `LinearEXL3.reconstruct_hgemm` uses
    temporarily reconstructed F16 weights for sufficiently wide prefill, a
    library GEMM, and an F16 output followed by F32 widening when required.
