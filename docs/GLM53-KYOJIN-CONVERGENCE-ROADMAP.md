@@ -613,8 +613,9 @@ four-wave PV prefill candidate reaches **481.909 PP tok/s** at 16K. Reaching
 16K prefill latency. The earlier 467.560 selected-control trace still ranks
 kernel families, but does not profile the later four-wave composition.
 No matched current LIE 8K/32K/64K/256K curve or plain-AR Kyojin reference
-exists. The accumulated AR gain to **14.480 tok/s** remains visible even when an
-individual new candidate is slower. Small gains matter because the PP hot path has several
+exists. The latest matched ordered-IQ2 AR candidate reaches **15.104 tok/s**;
+the earlier **14.480 tok/s** figure belongs to an older composition. Small
+gains matter because the PP hot path has several
 multi-second families and the TG path repeats its dominant work for every
 generated token. The current evidence points to separate PP and TG policies,
 not a single universal kernel configuration. Each newly measured positive
