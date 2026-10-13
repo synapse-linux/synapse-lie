@@ -6818,3 +6818,19 @@ all five original locks free. The registry tail is this window's release.
 No GLM `.157` job, FD, lease, waiter, reservation or future grant remains;
 another GPU window requires fresh coordination.
 [Diagnostic result](../config/glm53-iq2-live-histogram-core16k-157-20261013-r1-results.json).
+
+The subsequent `glm53-iq2-live-tiles-core16k-157-20261013-r1` used frozen
+plan SHA256 `3e6e8662450879b6cc2f1fe7bc88340d0bcb714884f8332c7bce56aeb45dae06`.
+Coordination, START and FINE were queued to Q2/main, Qwen3.6 and Point.
+Runtime acquired all five original FDs before stage. Two GPU-masked
+preflights, four original-model 16K ABBA commands and independent review
+exited 0; both collection manifests' 77 evidence hash entries verified.
+Strong closure SHA256 is
+`521707c0d176a2ada517fe8349778be50a293eb2620782213ea80c5718c9edbe`;
+five-FD release SHA256 is
+`d09a82da10926c10ff5285c4c2191c7b33d3a46e4cc3bfa48137373f84f55f9f`.
+The external keeper found both owned-process scans empty, KFD empty, unchanged
+model metadata and all five original locks free. No GLM `.157` job, FD,
+lease, waiter, reservation or future grant remains; any next GPU window
+requires fresh coordination.
+[Result](../config/glm53-iq2-live-tiles-core16k-157-20261013-r1-results.json).

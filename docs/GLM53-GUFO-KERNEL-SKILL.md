@@ -16,7 +16,7 @@ The immediately useful parts, checked against LIE's current code, are:
 | --- | --- | --- |
 | Compare one reached shape and a complete request with identical production weights, prompt and cache state | The Q8 BN256 ABBA used exact physical 16K, C1/chunk2048/TG128/cache0; it lost 2.284% PP despite halving logical repeated weight reads | Keep BN256 OFF. Do not infer a bandwidth win from CTA count or a synthetic `hipMalloc` operator alone. |
 | Profile stage totals, launch counts, GPU busy time and wall span separately from model loading | The 467.560-tok/s trace predates the selected 481.909-tok/s four-wave PV build. The first BN256 control command spent about five minutes including cold model readiness, while its timed PP was about 34 seconds | Refresh one selected-bin production profile before assigning current cost to IQ2, Q8 or PV; report readiness separately from PP/TG. |
-| Tune real ragged MoE shapes, not only full tiles, and inspect VGPR/LDS and generated ISA | The isolated original-IQ2 6/7/8 live-tile candidate raises VGPR 143→256. A one-request original-model histogram now finds 33,063 of 94,450 tasks (35.006%) in those branches | The reached frequency justifies a same-parent performance screen of the isolated candidate. Keep the synchronized histogram's timing out of PP/TG results. |
+| Tune real ragged MoE shapes, not only full tiles, and inspect VGPR/LDS and generated ISA | The original-model histogram found 33,063 of 94,450 tasks (35.006%) in the 6/7/8 branches, but the isolated candidate raised VGPR 143→256 and lost 4.904% PP in a matched ABBA | Keep the 6/7/8 option OFF. Inspect an eight-only specialization statically before any further original-model run; histogram timing is excluded from PP/TG. |
 | Reproduce production weight placement in GEMV microbenchmarks | LIE registers original GGUF weights with `hipHostRegisterMapped` in `src/models/glm53/numeric.hip.inc`; its scratch uses `hipMalloc` | Make the next Q8 K4096 decode operator probe read mapped Q8_0 weights and report the full request. Existing group-count and two-row toggles were slower; examine coalescing, scale reuse and dynamic traffic instead of increasing tile size alone. |
 | Separate ordinary AR from speculative verification and compare generated-token throughput | LIE's 15.104-tok/s AR and 6.213-tok/s MTP numbers are separate workloads | Use the already built MTP burst trace to locate predictor, verify and correction cost before transferring Gufo's batch/weight-reuse ideas. Keep MTP results out of the AR checkpoint. |
 
@@ -26,4 +26,5 @@ are recorded as diagnostics, not vetoes on measured PP/TG gains. Valid input,
 memory safety, command exit and timer identity remain necessary to interpret a
 performance sample. Its advice to keep only winners also applies to phase
 scope: a prefill winner can be selected without changing decode, and vice
-versa. The BN256 candidate is a measured prefill regression and stays OFF.
+versa. The BN256 and 6/7/8 live-tile candidates are measured prefill
+regressions and stay OFF.

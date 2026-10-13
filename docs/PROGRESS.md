@@ -12859,3 +12859,20 @@ external five-lock keeper scans passed. The frequency makes the isolated
 candidate worth a canonical ABBA performance screen, despite its 143→256
 VGPR/thread risk. [Result](../config/glm53-iq2-live-histogram-core16k-157-20261013-r1-results.json),
 [implementation context](GLM53-IQ2-LIVE-TILES.md).
+
+### GLM original-IQ2 live-tile ABBA result — 2026-10-13
+
+The isolated Kyojin-style 6/7/8-tile branch was measured on `.157` with the
+original antirez Q2 model, the same 16,384 physical token IDs and
+C1/chunk2048/TG128/cache0/no-MTP in four ABBA requests. Prefill was
+**483.915 control versus 460.182 candidate tok/s (−4.904%)**; ordinary AR
+TG was 14.953 versus 14.936 tok/s on unchanged decode dispatch. Both
+candidate PP samples lost to both controls. Independent review, all 77
+collection hashes, strong closure, five-FD release and external keeper scans
+passed. Numerical quality was diagnostic, not a veto. Keep the option OFF
+and preserve the selected 481.909-tok/s checkpoint. The Gufo skill's
+ragged-shape guidance identified a reached candidate, but the full-model
+test rejects this implementation. Static 143→256 VGPR/thread is a possible
+explanation, not a measured bottleneck. Inspect an eight-only form statically
+before another full-model window. [Result](../config/glm53-iq2-live-tiles-core16k-157-20261013-r1-results.json),
+[mechanism](GLM53-IQ2-LIVE-TILES.md).
