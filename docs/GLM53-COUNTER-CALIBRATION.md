@@ -5,7 +5,10 @@ The selected original-Q2 16K profile spends 6.382 s in routed IQ2, 4.431 s
 in dense Q8 and 3.943 s in sparse PV. Recent static changes to IQ2 reduced
 loads, barriers or register use without improving whole-request prefill.
 Before changing another Kyojin-derived schedule, the next GPU diagnostic
-must distinguish executed instruction work from memory and occupancy effects.
+must first establish whether the installed counters report their known
+instruction controls accurately. A later model profile can then attribute
+executed instructions; instruction counts alone do not establish latency,
+DRAM traffic, occupancy or a memory bottleneck.
 It cannot substitute for the unprofiled `synapse-lie-bench` PP/TG comparison.
 
 The local GPU-masked [probe](../tests/glm53_counter_probe.hip) has one
@@ -31,9 +34,10 @@ remains excluded.
 
 After calibration, one admitted profile of the saved selected GLM binary
 can filter the reached IQ2, Q8 and sparse-PV bodies. Use the qualified
-instruction counters and the existing kernel-duration trace to choose a
-source mechanism. In particular, do not infer a memory bottleneck solely
-from the 6.382 s IQ2 duration or from static load counts. The model profile
+instruction counters and the existing kernel-duration trace to narrow the
+source mechanism, then test one concrete load/compute or layout hypothesis
+with the original model. In particular, do not infer a memory bottleneck solely
+from the 6.382 s IQ2 duration or from static or dynamic load counts. The model profile
 and the following candidate's canonical unprofiled PP/TG screen are distinct
 windows and results.
 
