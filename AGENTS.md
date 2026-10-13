@@ -90,6 +90,11 @@ performance objective. They add no permission or inter-thread approval gate.
   prompt/output counts, KV precision, MTP status, chunk, session count and
   timing definition. Kernel comparisons need fixed activations/routes; free
   generation with different tokens is only an end-to-end comparison.
+- The owner requires chunk2048 for performance tests. Compare the complete
+  active implementation with all compatible features enabled, including routed
+  gate/up, down and shared Q8 together. Do not spend performance windows on
+  smaller chunks or incomplete marginal variants unless the owner changes this
+  instruction. Fixed-operand correctness checks precede the full-model run.
 - Keep the C17 model/core/reactive owner shared by bench and future clients.
   CUDA numerical work stays on the GPU. More CPU threads, HTTP work, tokenizer
   work, MTP or vision are not substitutes for closing this C1 kernel gap; MTP

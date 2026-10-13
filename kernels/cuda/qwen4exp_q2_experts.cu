@@ -753,11 +753,14 @@ static lie_status expert_enqueue_impl(
         st = cuda_result(cudaMemsetAsync(a->status.data, 0, sizeof(uint32_t), stream), e);
         if (st != LIE_OK) return st;
     }
-    if(source_decode&&a->rows==1u&&!a->grouped_prefill) {
+    if(source_decode&&((a->rows==1u&&!a->grouped_prefill)||
+        (a->rows==2048u&&a->grouped_prefill))) {
+        auto dispatch=[&](auto prefill_mode) {
+        constexpr bool PREFILL=decltype(prefill_mode)::value;
         auto launch=[&](auto iq2,auto packed_mode,auto shared_mode) {
             constexpr bool IQ2=decltype(iq2)::value,PACKED=decltype(packed_mode)::value;
             constexpr bool SHARED=decltype(shared_mode)::value;
-            lie_ds4_spark::moe_mv<IQ2,false,PACKED,SHARED><<<
+            lie_ds4_spark::moe_mv<IQ2,false,PACKED,SHARED,PREFILL><<<
                 dim3((a->output_rows+3u)/4u,a->top_k,a->rows),128,0,stream>>>(
                 a->output.data,(const __nv_bfloat16 *)a->x.data,
                 (const int32_t *)a->expert_ids.data,(const uint8_t *)a->weights.data,
@@ -766,7 +769,7 @@ static lie_status expert_enqueue_impl(
                 a->experts,a->top_k,a->logical_k,a->output_rows,a->physical_k,
                 a->input_stride,a->shared_expert_id,a->input_per_route,a->output_bf16,
                 0.f,(uint32_t *)a->status.data,
-                a->grouped_decode?(const int32_t *)a->route_plan.counts.data:nullptr);
+                (a->grouped_decode||a->grouped_prefill)?(const int32_t *)a->route_plan.counts.data:nullptr);
         };
         if(a->weight_type==LIE_CUDA_QWEN4EXP_EXPERT_IQ2_XXS)
             launch(std::true_type{},std::false_type{},std::false_type{});
@@ -775,6 +778,9 @@ static lie_status expert_enqueue_impl(
             else launch(std::false_type{},std::true_type{},std::false_type{});
         } else if(a->shared_weights.data)launch(std::false_type{},std::false_type{},std::true_type{});
         else launch(std::false_type{},std::false_type{},std::false_type{});
+        };
+        if(a->grouped_prefill)dispatch(std::true_type{});
+        else dispatch(std::false_type{});
         return cuda_result(cudaGetLastError(),e);
     }
     if (a->grouped_prefill) {
@@ -944,10 +950,13 @@ static lie_status gate_up_enqueue_impl(
     cudaStream_t stream = static_cast<cudaStream_t>(a->stream);
     st = cuda_result(cudaMemsetAsync(a->status.data, 0, sizeof(uint32_t), stream), e);
     if (st != LIE_OK) return st;
-    if(source_decode&&a->rows==1u&&!a->grouped_prefill) {
+    if(source_decode&&((a->rows==1u&&!a->grouped_prefill)||
+        (a->rows==2048u&&a->grouped_prefill))) {
+        auto dispatch=[&](auto prefill_mode) {
+        constexpr bool PREFILL=decltype(prefill_mode)::value;
         auto launch=[&](auto packed_mode,auto shared_mode) {
             constexpr bool PACKED=decltype(packed_mode)::value,SHARED=decltype(shared_mode)::value;
-            lie_ds4_spark::moe_mv<true,true,PACKED,SHARED><<<
+            lie_ds4_spark::moe_mv<true,true,PACKED,SHARED,PREFILL><<<
                 dim3((a->output_rows+3u)/4u,a->top_k,a->rows),128,0,stream>>>(
                 a->output.data,(const __nv_bfloat16 *)a->x.data,
                 (const int32_t *)a->expert_ids.data,(const uint8_t *)a->gate_weights.data,
@@ -956,13 +965,16 @@ static lie_status gate_up_enqueue_impl(
                 a->experts,a->top_k,a->physical_k,a->output_rows,a->physical_k,
                 a->input_stride,a->shared_expert_id,0u,1u,a->swiglu_limit,
                 (uint32_t *)a->status.data,
-                a->grouped_decode?(const int32_t *)a->route_plan.counts.data:nullptr);
+                (a->grouped_decode||a->grouped_prefill)?(const int32_t *)a->route_plan.counts.data:nullptr);
         };
         if(a->packed_gate_up.data) {
             if(a->shared_gate_weights.data)launch(std::true_type{},std::true_type{});
             else launch(std::true_type{},std::false_type{});
         } else if(a->shared_gate_weights.data)launch(std::false_type{},std::true_type{});
         else launch(std::false_type{},std::false_type{});
+        };
+        if(a->grouped_prefill)dispatch(std::true_type{});
+        else dispatch(std::false_type{});
         return cuda_result(cudaGetLastError(),e);
     }
     if (a->grouped_prefill) {

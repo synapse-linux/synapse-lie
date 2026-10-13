@@ -75,11 +75,19 @@ __device__ __forceinline__ float4 activation4(const B *x,unsigned i,unsigned k) 
         i+3u<k?__bfloat162float(x[i+3u]):0.f);
 }
 
+// Match the existing prefill operand boundary before the source dot traversal.
+// Decode still consumes the original dequantized float values.
+template<bool PREFILL>
+__device__ __forceinline__ float4 phase_weights(float4 v) {
+    if constexpr(PREFILL)return make_float4(rounded(v.x),rounded(v.y),rounded(v.z),rounded(v.w));
+    return v;
+}
+
 // Upstream moe_mv: four independent output warps, route slots in grid.y,
 // tokens in grid.z; shared IQ2 code/sign tables, four-value routed loads and
 // source XOR reduction. The optional shared Q8 slot uses upstream's scalar
 // Q8 dot traversal in the same launch. All arithmetic still executes on CUDA.
-template<bool IQ2,bool GATE,bool PACKED,bool SHARED>
+template<bool IQ2,bool GATE,bool PACKED,bool SHARED,bool PREFILL=false>
 __global__ void moe_mv(void *out,const B *x,const int32_t *selected,
     const uint8_t *w0,const uint8_t *w1,const uint8_t *packed,
     const uint8_t *sh0,const uint8_t *sh1,
@@ -112,8 +120,12 @@ __global__ void moe_mv(void *out,const B *x,const int32_t *selected,
             const uint64_t srb=(uint64_t)(K/32u)*34u;
             for(unsigned i=lane;i<K;i+=32u) {
                 const float xv=__bfloat162float(xt[i]);
-                a+=value<8>((const char *)sh0+row*srb,i)*xv;
-                if constexpr(GATE)b+=value<8>((const char *)sh1+row*srb,i)*xv;
+                const float wa=value<8>((const char *)sh0+row*srb,i);
+                a+=(PREFILL?rounded(wa):wa)*xv;
+                if constexpr(GATE) {
+                    const float wb=value<8>((const char *)sh1+row*srb,i);
+                    b+=(PREFILL?rounded(wb):wb)*xv;
+                }
             }
             a=sum(a);if constexpr(GATE)b=sum(b);
         }
@@ -124,12 +136,12 @@ __global__ void moe_mv(void *out,const B *x,const int32_t *selected,
             (physical_k/256u)*(IQ2?4224u:2688u):nullptr;
         for(unsigned i=lane*4u;i<K;i+=128u) {
             const float4 xv=activation4(xt,i,K);
-            const float4 av=expert_value4<IQ2,PACKED>(PACKED?nullptr:w0+off,
-                pw,row,i,physical_k,0u,grid_table,sign_table);
+            const float4 av=phase_weights<PREFILL>(expert_value4<IQ2,PACKED>(PACKED?nullptr:w0+off,
+                pw,row,i,physical_k,0u,grid_table,sign_table));
             a+=av.x*xv.x;a+=av.y*xv.y;a+=av.z*xv.z;a+=av.w*xv.w;
             if constexpr(GATE) {
-                const float4 bv=expert_value4<IQ2,PACKED>(PACKED?nullptr:w1+off,
-                    pw,row,i,physical_k,1u,grid_table,sign_table);
+                const float4 bv=phase_weights<PREFILL>(expert_value4<IQ2,PACKED>(PACKED?nullptr:w1+off,
+                    pw,row,i,physical_k,1u,grid_table,sign_table));
                 b+=bv.x*xv.x;b+=bv.y*xv.y;b+=bv.z*xv.z;b+=bv.w*xv.w;
             }
         }

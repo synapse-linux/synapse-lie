@@ -55,3 +55,11 @@ The fixed-route numeric fixture retains the prior Spark kernel as a paired
 timing control and independently checks decoded values against a double-dot
 oracle. Build, numeric and model qualification status is recorded in the
 existing SP06/SP09 entries, not inferred from this source inventory.
+
+The owner-requested full-chunk prefill experiment retains the same `moe_mv`
+structure with tokens in grid.z, rounding decoded weights to the existing
+BF16 prefill operand boundary. Its complete IQ2 gate/up, Q2 down and shared
+Q8 path is tested at chunk2048, together with all active model features.
+The frozen candidate source and receipts are preserved under
+`evidence/qwen38-ds4-moe-prefill2048-20261013-r2/`; phase-selection decisions
+and measured results are recorded in `docs/PROGRESS.md`.
