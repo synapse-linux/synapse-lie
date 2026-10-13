@@ -51,23 +51,24 @@ from the other phase's timer.
 | Phase and context | LIE current reference | Kyojin published reference | Interpretation |
 | --- | ---: | ---: | --- |
 | PP 8K | matched LIE baseline still to be measured on the current composed binary | 634 tok/s | First short-context curve checkpoint |
-| PP 16K | 428.599 tok/s (Oct 11 baseline); latest router pair 441.780 control / 454.048 candidate | no published point | Exact LIE gate: reach 600 tok/s, then compare the Kyojin curve directionally |
+| PP 16K | 428.599 tok/s (Oct 11 baseline); current selected performance profile 465.825 tok/s | no published point | Exact LIE gate: reach 600 tok/s, then compare the Kyojin curve directionally |
 | PP 32K | current matched baseline pending | 637 tok/s | Kyojin's published peak; LIE must use identical original-model inputs between arms |
 | PP 64K | current matched baseline pending | 613 tok/s | Track index/DSA growth separately from matrix throughput |
 | PP 128K | BF16/router composition 388.754 vs its own 317.331 tok/s control; not the latest 16K composition | 589 tok/s | Measure the composed winners here after the isolated 16K screens |
 | PP 256K | current matched baseline pending | 567 tok/s | Kyojin supports this point; LIE's HTTP context target is 256K, but benchmark capacity and memory must be verified |
-| AR TG 16K | 12.195 tok/s (Oct 11 baseline); latest decode-wave pair 13.572 control / 14.465 candidate | no comparable plain-AR figure | New isolated +6.577% AR TG gain from the decode-only router; continue toward the Kyojin curve without counting MTP work |
+| AR TG 16K | 12.195 tok/s (Oct 11 baseline); current selected performance profile about 14.48 tok/s | no comparable plain-AR figure | The decode-only router gained +6.577% in its isolated pair; the later prefill-only changes do not claim a decode gain |
 | MTP TG | not qualified for GLM | approximately 30–32 tok/s | Separate target: needs a correct draft/verify/accept/reject path and accepted-token accounting |
 
 The 600 tok/s PP milestone on the canonical 16K baseline means reducing
 prefill from 38.227 s to 27.307 s: 10.920 s less latency, or 39.99% more
 throughput. This is a whole-request target. Kernel durations from instrumented
 traces rank work but are not savings that can be subtracted one-for-one.
-The latest router screen's 454.048 tok/s corresponds to 36.084 s of prefill;
-reaching 600 from that measured point still requires about **8.778 s** less
-prefill, or **32.14%** more throughput. This rate is one isolated pair; the
-composed 16K kernel profile is recorded above, while a matched long-context
-curve remains open.
+The latest composed 16K candidate's 465.825 tok/s corresponds to 35.172 s of
+prefill; reaching 600 from that measured point still requires about **7.865 s**
+less prefill, or **28.80%** more throughput. This rate comes from the matched
+Q2-half-output pair with KDA packing already enabled in both arms. The saved
+kernel-cost trace predates those two promotions; a matched long-context curve
+remains open. [Current matched result](../config/glm53-q2-half-output-core16k-157-20261013-r1-results.json).
 Kyojin's 8K/32K/64K/128K/256K rates are useful targets, not a controlled
 speedup ratio: its model pack, token IDs, warmup and source/binary provenance
 differ. There is no published Kyojin 16K point.
@@ -281,7 +282,13 @@ expert-sorted F16 rows; LIE currently keeps one narrowed token row and loads
 it through the compact index in each paired GEMM. That is a real unported
 memory-layout difference, but a full 2K/top-8/4096 gather would add 128 MiB
 of F16 row storage per routed layer. Measure the selected IQ2 kernel's memory
-traffic and occupancy before adding that buffer. Fusing the current expert
+traffic and occupancy before adding that buffer. A smaller boundary experiment
+keeps this gather unchanged and stores paired IQ2 SwiGLU output as F16 only
+when prefill has more than 16 tokens. It cuts the logical middle write/read
+from 128 to 64 MiB for a 2K/top-8/2048 chunk; the row scaler widens on
+consumption and one-token decode stays F32. The variant is compiled and awaits
+a matched original-model 16K result; extra F16 rounding is a separate quality
+diagnostic. Fusing the current expert
 combiner with the following mHC expansion would remove one 32 MiB F32
 intermediate write and read per full chunk/layer, but it would preserve the
 eight expert reads and the mHC residual traffic; it is a lower-priority

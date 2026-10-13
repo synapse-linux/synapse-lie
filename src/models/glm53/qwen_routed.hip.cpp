@@ -48,6 +48,40 @@ __device__ __forceinline__ float SiluF(float x) {return x*SigmoidF(x);}
 #include "qwen_routed_body.hip.inc"
 #include "scaled-rows.inc"
 
+#if LIE_GLM53_IQ2_HALF_MID
+/* Match the original power-of-two row scaling after widening the optional
+ * F16 SwiGLU boundary. The original F32 path remains the decode route. */
+__global__ void PackQ2ScaledHalfRowsKernel(const __half *x,__half *out,
+    float *inverse,std::size_t cols) {
+    const unsigned tid=threadIdx.x;
+    const unsigned lane=tid&31u,wave=tid>>5u;
+    const std::size_t row=blockIdx.x;
+    __shared__ float maxima[8];
+    __shared__ float multiplier;
+    float local=0.0F;
+    for(std::size_t c=tid;c<cols;c+=256)
+        local=fmaxf(local,fabsf(__half2float(x[row*cols+c])));
+    for(unsigned offset=16;offset;offset>>=1)
+        local=fmaxf(local,__shfl_down(local,offset,32));
+    if(lane==0)maxima[wave]=local;
+    __syncthreads();
+    if(tid==0) {
+        float peak=0.0F;
+        for(unsigned i=0;i<8;++i)peak=fmaxf(peak,maxima[i]);
+        const unsigned bits=__builtin_bit_cast(unsigned,peak);
+        const int exponent=int((bits>>23)&255U)-127;
+        int shift=peak==0.0F?0:13-exponent;
+        shift=shift<-120?-120:shift>120?120:shift;
+        multiplier=__builtin_bit_cast(float,unsigned(127+shift)<<23);
+        inverse[row]=__builtin_bit_cast(float,unsigned(127-shift)<<23);
+    }
+    __syncthreads();
+    for(std::size_t c=tid;c<cols;c+=256)
+        out[row*cols+c]=__float2half_rn(
+            __half2float(x[row*cols+c])*multiplier);
+}
+#endif
+
 /* C17 bounds the complete list; negative sentinels let unused CTAs retire
  * before numerical work. A single device scan avoids a host count wait. */
 template<bool kSmall> __global__ void compact_bounds(const int32_t *bounds,int32_t *padded,
@@ -130,20 +164,38 @@ static int prepare(hipStream_t stream,const lie_glm53_routed_plan &p,
     rc=hipGetLastError();if(rc!=hipSuccess)return int(rc);
     return int(hipSuccess);
 }
-template<int BN> static void pair(hipStream_t stream,const lie_glm53_routed_plan &p,
+template<int BN,bool kHalfMid=false> static void pair(hipStream_t stream,const lie_glm53_routed_plan &p,
     const void *gate,const void *up,const __half *input,const int32_t *tiles,
     const int32_t *bounds,const int32_t *tokens,const int32_t *slots,float *out) {
 #if LIE_GLM53_IQ2_PAIR_BM256
     if constexpr(BN==64 || BN==80) {
-        hipLaunchKernelGGL((RoutedF16GEMMKernel<WeightType::kIQ2_XXS,256,BN,2,true>),
+        hipLaunchKernelGGL((RoutedF16GEMMKernel<WeightType::kIQ2_XXS,256,BN,2,true,false,false,kHalfMid>),
             dim3((p.ff+127)/128,p.pair_capacity),dim3(256),0,stream,
-            gate,input,tiles,bounds,tokens,slots,nullptr,out,nullptr,p.ff,p.hidden,up);
+            gate,input,tiles,bounds,tokens,slots,nullptr,
+            kHalfMid?nullptr:out,kHalfMid?reinterpret_cast<__half *>(out):nullptr,
+            p.ff,p.hidden,up);
         return;
     }
 #endif
-    hipLaunchKernelGGL((RoutedF16GEMMKernel<WeightType::kIQ2_XXS,128,BN,2,true>),
+    hipLaunchKernelGGL((RoutedF16GEMMKernel<WeightType::kIQ2_XXS,128,BN,2,true,false,false,kHalfMid>),
         dim3((p.ff+63)/64,p.pair_capacity),dim3(256),0,stream,
-        gate,input,tiles,bounds,tokens,slots,nullptr,out,nullptr,p.ff,p.hidden,up);
+        gate,input,tiles,bounds,tokens,slots,nullptr,
+        kHalfMid?nullptr:out,kHalfMid?reinterpret_cast<__half *>(out):nullptr,
+        p.ff,p.hidden,up);
+}
+template<int BN> static void pair_phase(hipStream_t stream,const lie_glm53_routed_plan &p,
+    const void *gate,const void *up,const __half *input,const int32_t *tiles,
+    const int32_t *bounds,const int32_t *tokens,const int32_t *slots,float *out,
+    bool half_mid) {
+#if LIE_GLM53_IQ2_HALF_MID
+    if(half_mid) {
+        pair<BN,true>(stream,p,gate,up,input,tiles,bounds,tokens,slots,out);
+        return;
+    }
+#else
+    (void)half_mid;
+#endif
+    pair<BN>(stream,p,gate,up,input,tiles,bounds,tokens,slots,out);
 }
 template<int BN> static void down(hipStream_t stream,const lie_glm53_routed_plan &p,
     const void *w,const __half *input,const float *inverse,const int32_t *tiles,
@@ -237,19 +289,26 @@ extern "C" int lie_glm53_qwen_routed_launch(void *opaque,const lie_glm53_routed_
     auto *inverse=reinterpret_cast<float *>(at(p.inverse_offset));
     hipError_t rc=static_cast<hipError_t>(prepare(stream,p,r,maps,input,scratch));
     if(rc!=hipSuccess)return int(rc);
-    if(p.pair_tile==16)pair<16>(stream,p,gate,up,half_input,pt,bounds,tokens,slots,mid);
-    else if(p.pair_tile==48)pair<48>(stream,p,gate,up,half_input,pt,bounds,tokens,slots,mid);
+    const bool half_mid=LIE_GLM53_IQ2_HALF_MID && p.tokens>16;
+    if(p.pair_tile==16)pair_phase<16>(stream,p,gate,up,half_input,pt,bounds,tokens,slots,mid,half_mid);
+    else if(p.pair_tile==48)pair_phase<48>(stream,p,gate,up,half_input,pt,bounds,tokens,slots,mid,half_mid);
 #if LIE_GLM53_IQ2_PAIR_ADAPTIVE
-    else if(p.pair_tile==64)pair<80>(stream,p,gate,up,half_input,pt,bounds,tokens,slots,mid);
+    else if(p.pair_tile==64)pair_phase<80>(stream,p,gate,up,half_input,pt,bounds,tokens,slots,mid,half_mid);
 #endif
 #if LIE_GLM53_IQ2_PAIR80
-    else if(p.pair_tile==80)pair<80>(stream,p,gate,up,half_input,pt,bounds,tokens,slots,mid);
+    else if(p.pair_tile==80)pair_phase<80>(stream,p,gate,up,half_input,pt,bounds,tokens,slots,mid,half_mid);
 #endif
 #if LIE_GLM53_IQ2_PAIR_BN128
-    else if(p.pair_tile==128)pair<128>(stream,p,gate,up,half_input,pt,bounds,tokens,slots,mid);
+    else if(p.pair_tile==128)pair_phase<128>(stream,p,gate,up,half_input,pt,bounds,tokens,slots,mid,half_mid);
 #endif
-    else pair<64>(stream,p,gate,up,half_input,pt,bounds,tokens,slots,mid);
+    else pair_phase<64>(stream,p,gate,up,half_input,pt,bounds,tokens,slots,mid,half_mid);
     rc=hipGetLastError();if(rc!=hipSuccess)return int(rc);
+#if LIE_GLM53_IQ2_HALF_MID
+    if(half_mid)
+        hipLaunchKernelGGL(PackQ2ScaledHalfRowsKernel,dim3(p.assignments),dim3(256),0,stream,
+            reinterpret_cast<const __half *>(mid),scaled,inverse,p.ff);
+    else
+#endif
     hipLaunchKernelGGL(PackQ2ScaledRowsKernel,dim3(p.assignments),dim3(256),0,stream,
         mid,scaled,inverse,p.ff);
     rc=hipGetLastError();if(rc!=hipSuccess)return int(rc);

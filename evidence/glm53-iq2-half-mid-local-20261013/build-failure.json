@@ -1,0 +1,7 @@
+{
+  "schema": "synapse-lie.glm53-iq2-half-mid-build-failure.v1",
+  "command": "env HIP_VISIBLE_DEVICES= ROCR_VISIBLE_DEVICES= cmake --build run/glm53-iq2-half-mid-control-20261013 --target synapse-lie-bench -j2",
+  "exit_code": 2,
+  "compiler_error": "qwen_routed_body.hip.inc:163:44: use of undeclared identifier 'kIQ2'",
+  "correction": "The static assertion now names WeightType::kIQ2_XXS directly, before the kIQ2 local declaration. No benchmark ran on the failed build."
+}

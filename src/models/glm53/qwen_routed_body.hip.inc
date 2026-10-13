@@ -160,7 +160,8 @@ __launch_bounds__(kWaves * 32) __global__ void RoutedF16GEMMKernel(
   constexpr bool kResidual = kQ2 && !kScaled;
   static_assert(!kScaled || (kQ2 && !kPacked && !kPair));
   // The Q2 half-output instantiation has no F32 epilogue or pointer branch.
-  static_assert(!kStoreHalf || kScaled);
+  static_assert(!kStoreHalf || kScaled ||
+                (kType == WeightType::kIQ2_XXS && kPair && !kPacked));
   constexpr bool kIQ2 = kType == WeightType::kIQ2_XXS;
   [[maybe_unused]] constexpr bool kIq2LdsTable =
       LIE_GLM53_IQ2_LDS_TABLE && kIQ2 && kPair && BM == 128 && BN == 128;
@@ -1105,7 +1106,7 @@ __launch_bounds__(kWaves * 32) __global__ void RoutedF16GEMMKernel(
                     (value - __half2float(values[v])) * 4096.0F);
                 packed_values[v] = __builtin_bit_cast(
                     std::uint32_t, __halves2half2(values[v], residual));
-              } else if constexpr (kIQ2) {
+              } else if constexpr (kIQ2 && !kStoreHalf) {
                 wide_values[v] = value;
               }
             }
@@ -1120,7 +1121,7 @@ __launch_bounds__(kWaves * 32) __global__ void RoutedF16GEMMKernel(
                 if (r_block + r + 1 < m_i)
                   packed_out[offset + 1] = packed_values[1];
               }
-            } else if constexpr (kIQ2) {
+            } else if constexpr (kIQ2 && !kStoreHalf) {
               if (m % 2 == 0 && r_block + r + 1 < m_i)
                 *reinterpret_cast<float2*>(out + offset) =
                     make_float2(wide_values[0], wide_values[1]);
