@@ -1,0 +1,64 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-q8-recon-local-commands.v1",
+  "host": ".155 (localhost)",
+  "gpu_masked": true,
+  "original_weight_access": false,
+  "commands": [
+    {
+      "description": "First candidate Release build",
+      "exit_code": 2,
+      "failure": "gpu.hip.cpp ignored hipStreamDestroy return value under -Werror; fixed before final build"
+    },
+    {
+      "description": "Final candidate Release synapse-lie-bench build",
+      "exit_code": 0
+    },
+    {
+      "description": "Matched control Release synapse-lie-bench build",
+      "exit_code": 0
+    },
+    {
+      "description": "First sanitizer configure with HIP and bench disabled",
+      "exit_code": 1,
+      "failure": "Named Kyojin profile requires MTP benchmark admission"
+    },
+    {
+      "description": "Second sanitizer configure with MTP disabled but dependent option still enabled",
+      "exit_code": 1,
+      "failure": "MTP verification head requires MTP and Qwen MMQ"
+    },
+    {
+      "description": "Sanitizer configure with named profile and HIP compiler; GPU masked",
+      "exit_code": 0
+    },
+    {
+      "description": "First focused sanitizer build",
+      "exit_code": 2,
+      "failure": "CPU session lifetime fixture lacked optional Q8 reconstruction stub; fixed before final build"
+    },
+    {
+      "description": "Final focused sanitizer build: batch graph, MMQ layout, session lifetime",
+      "exit_code": 0
+    },
+    {
+      "description": "First four focused ASan/UBSan CTests",
+      "exit_code": 8,
+      "failure": "LeakSanitizer fatal under host ptrace restriction, before asserting model-path defects"
+    },
+    {
+      "description": "Four focused ASan/UBSan CTests with ASAN_OPTIONS=detect_leaks=0",
+      "exit_code": 0,
+      "tests": [
+        "glm53_mmq_layout",
+        "glm53_dense_layout",
+        "glm53_session_lifetime",
+        "glm53_batch_graph"
+      ]
+    },
+    {
+      "description": "Final candidate Release CTests: graph and layout",
+      "exit_code": 0
+    }
+  ]
+}
