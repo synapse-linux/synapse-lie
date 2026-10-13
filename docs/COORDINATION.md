@@ -1,5 +1,24 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark DS4 shared-kernel review — October 13, 2026
+
+Five bounded `.158` windows tested read-only adaptations from
+`matrixfede/ds4@spark-top5-experts` (`31a4f814eb0c1c653d5ca1a3ca9e68ffa6aac29e`)
+against LIE's Q2 paths. Their frozen plan SHA256 values are
+`3ceb7527f2c070f09d0191712f8e568fda4d3efdc9a2f844a0e4c9d2bc42b91a`,
+`8beaa3eee5665750a0b3fb843bedb039080d09ca1477ae6fca421e315dda9d91`,
+`52ce537ce0d265de6dd127fbba900c68c9a1d5cede6ae10b59570bf7f77e656f`,
+`c69f1cfc60efd3a2dda48bbd0e2a76c27c3dc02a1c053e5cbc950bb60d149fb2`
+and `7b5aa6bd8a9992fa5924c3c7525026ab6bc80d573f84dc7c67fa0e231f86540f`.
+The first run retained its actual exit 125 after a stale fixture expectation;
+the remaining four exit 0. Each window had fresh original EX|NB admission,
+immutable GGUF stat checks, collected command exits and independent two-scan
+closure. All five closures confirm no owned process/container or GPU compute
+client, unchanged model metadata and the original lease free. The
+[comparison](../evidence/qwen38-ds4-hc-split8-model-20261013-r1/analysis.json)
+records the rejected Q8/HC candidates and SP12 mapping fixture. There is no
+`.157` job, model conversion/hash, foreign termination or future GPU grant.
+
 ## Dedicated Spark SP10 model and SP12 staging window — October 13, 2026
 
 The user's active SP08–SP12 goal admitted a bounded original-model SP10

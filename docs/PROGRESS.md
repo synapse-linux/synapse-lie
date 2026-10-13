@@ -12,15 +12,52 @@ The October12 offline audit changes priorities and records owner guidelines;
 it does not claim new kernel implementation, GPU results or a conversion
 percentage. Earlier source/qualification records below retain their dates.
 
+## DS4 shared-kernel comparison: Q2 decode gap — October 13, 2026
+
+Read-only reference `matrixfede/ds4` branch `spark-top5-experts` at
+`31a4f814eb0c1c653d5ca1a3ca9e68ffa6aac29e` confirms that the Q2
+reference already reports **22.6 tok/s** without MTP, using 128
+teacher-forced decode tokens. Its **49 tok/s** result is for healed top-5 Q4
+with MTP, `--hc-q8` and `--head-gptq`. LIE's current **11.685 tok/s** uses
+256 free-running Q2 tokens at 8K/C1. These are different workloads, so the
+ratio is a direction and not a matched speedup claim. Dense Q8 and native
+F16/F32 paths are material to both Q2 and Q4; optimizing Q2/Q4 expert
+quantization alone cannot close the whole gap.
+
+Adapted the reference's eight-consecutive-Q8-values-per-lane matvec to the
+LIE lossless packed Q8 layout for a numeric/shape comparison. All 130 decode
+oracles and 11 prefill checks pass, but the selected packed K32 path is faster
+on all tested decode shapes: at N2560/K6144, 5.52 versus 5.74–6.39 ms per
+128 calls; at N10240/K2560, 9.26–9.56 versus 11.71–11.75 ms; at the
+N248320/K2560 head, 90.79–93.42 versus 148.74–151.33 ms per 32 calls.
+The lane-eight candidate is therefore rejected for decode; prefill selection
+is unaffected. The first fixture run exited 1 because its packed-M17
+rows-per-CTA expectation was stale; the corrected numerical and shape windows
+exited 0. Both outcomes are retained in local evidence.
+
+The reference's eight-warp F16 HC down shape N320/K10240 passed the numerical
+fixture and beat an isolated native path without borrowed scratch. The real
+model already lends split-K scratch (`split_k=32`), so that isolated comparison
+overstated its benefit. With every compatible feature active, replacing only
+the HC decode kernel produced median prefill **1020.757→1020.305 tok/s** and
+decode **11.685→11.681 tok/s**; generated IDs diverged at position 1 in each
+of three paired trials. This candidate is rejected and the normal HC
+selection remains as before. The N4/K10240 padded Tensor Core candidate was
+also slower than scalar native in M1 and M2048 fixtures and is rejected in
+both phases. Rejected experimental kernels and hooks were removed from the
+source after the evidence was collected. SP09 shared-expert phase policy,
+SP10's remaining native shapes and SP11 HC layout/fusion remain open.
+[Raw comparison and independent closures](../evidence/qwen38-ds4-hc-split8-model-20261013-r1/analysis.json).
+
 ## SP12 in progress: original Q8 to FP8 prefill staging — October 13, 2026
 
 The unchanged TensorFold W8A8 prefill body already runs on original Q8
 weights through a derived E4M3 sidecar. A new CUDA fixture reconstructs
 every one of 32,768 staged FP8 fragment bytes from independently decoded
 original Q8 blocks, including 16,128 padded bytes, and checks all 512 BF16
-group scales. It passes on `.158`; its source now also checks activation
-fragment order and row scales, pending the next CUDA build. This closes the
-weight-stage mapping question for the tested shapes, not the operator/logit/
+group scales. The next `.158` CUDA fixture also passes 2,176 activation
+fragment bytes, 17 row scales, a zero row and an odd input stride. This closes
+the staged weight/activation mapping question for the tested shapes, not the operator/logit/
 text quality or automatic cache-coverage gates of SP12. The
 [bounded review](../evidence/qwen38-sp10-sp12-numeric-20261013-r1/analysis.json)
 records the actual fixture and model exits plus independent closure.
