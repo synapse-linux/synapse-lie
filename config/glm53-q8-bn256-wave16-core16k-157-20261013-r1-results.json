@@ -1,0 +1,124 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "actual_ssh_exit_code": 0,
+  "aggregate": {
+    "candidate": {
+      "decode_per_request_median_tps": 14.925929599597131,
+      "decode_tps": 14.925929489821984,
+      "prefill_per_request_median_tps": 472.0892972044038,
+      "prefill_tps": 472.015436071661
+    },
+    "control": {
+      "decode_per_request_median_tps": 14.934109239995282,
+      "decode_tps": 14.934108063834817,
+      "prefill_per_request_median_tps": 483.05380202532916,
+      "prefill_tps": 483.050307849083
+    }
+  },
+  "build_option_delta": {
+    "LIE_GLM53_Q8_BK4_BN256_WAVE16": [
+      "OFF",
+      "ON"
+    ]
+  },
+  "candidate_delta_percent": {
+    "decode_percent": -0.0547643955559618,
+    "prefill_percent": -2.2844146040518876
+  },
+  "decision": "Reject BN256 wave16 on the canonical 16K prefill path; it loses 2.284% PP in same-window ABBA. Ordinary AR decode is unchanged-path and flat. Keep existing 128x128 BK4 dispatch selected. No numerical quality gate was used.",
+  "decode_comparison_valid": true,
+  "evidence_path": "evidence/glm53-q8-bn256-wave16-core16k-157-20261013-r1",
+  "external_keeper_sha256": "856c49a4bdfbcd22bb49af5cd5f5eaf736b002b26a4035524f57c76d933d1a13",
+  "future_grant": false,
+  "geometry": {
+    "context_capacity": 16512,
+    "kv_cache_ram_mb": 0,
+    "mtp": false,
+    "order": [
+      "control-a",
+      "candidate-a",
+      "candidate-b",
+      "control-b"
+    ],
+    "ordinary_ar_output_limit": 128,
+    "physical_prompt_tokens": 16384,
+    "prefill_chunk": 2048,
+    "users": 1
+  },
+  "limits": "Two requests per arm on one machine/window; not a long-context result or causal per-kernel cost decomposition. The first request includes cold model readiness outside canonical PP timer.",
+  "model": "original antirez GLM-5.3-Flash Q2 GGUF",
+  "plan_sha256": "6389fa22a1baa3ce5a7cae762c9424b0ce9ad15c74f7cfc5dd9ad447b60f7921",
+  "release_sha256": "7892101b798fcdff56e55cba01dbac90e812a7932eeba81ed58ced022497dece",
+  "review_passed": true,
+  "review_sha256": "608ebef3381229d49d27d20cf636546b9d9e5b75a9425ef3ed6abf7335b7ec27",
+  "run_id": "glm53-q8-bn256-wave16-core16k-157-20261013-r1",
+  "samples": {
+    "candidate-a": {
+      "arm": "candidate",
+      "bench_sha256": "d1b0f435b7ce314398f147531172bb538f45dad8cbfc4c8f96fede27d386ee1a",
+      "decode_calls": 128,
+      "decode_ns": 8576415779,
+      "decode_tps": 14.92464956204871,
+      "finish": "length",
+      "first_token_ns": 37658118733,
+      "output_tokens": 128,
+      "prefill_ns": 35144899074,
+      "prefill_tps": 466.1842950666144,
+      "total_ns": 47098179372
+    },
+    "candidate-b": {
+      "arm": "candidate",
+      "bench_sha256": "02832a9a333e07e54cce15bdf3f64077de35923000bc536e41deb349d42c894b",
+      "decode_calls": 128,
+      "decode_ns": 8574944890,
+      "decode_tps": 14.927209637145552,
+      "finish": "length",
+      "first_token_ns": 36538070534,
+      "output_tokens": 128,
+      "prefill_ns": 34276559412,
+      "prefill_tps": 477.99429934219324,
+      "total_ns": 45956145805
+    },
+    "control-a": {
+      "arm": "control",
+      "bench_sha256": "98316da9e1c90b96caf6d28d724bcdc6bd5afdd219811269f86c76c21955eee3",
+      "decode_calls": 128,
+      "decode_ns": 8573389243,
+      "decode_tps": 14.92991818894837,
+      "finish": "length",
+      "first_token_ns": 282392804601,
+      "output_tokens": 128,
+      "prefill_ns": 33826569721,
+      "prefill_tps": 484.35298450698616,
+      "total_ns": 291787731440
+    },
+    "control-b": {
+      "arm": "control",
+      "bench_sha256": "5f3d7d59a5e0cac0c36305a058e00f26dfd02b18bf22138b6a4e56dcad5b5512",
+      "decode_calls": 128,
+      "decode_ns": 8568578587,
+      "decode_tps": 14.938300291042193,
+      "finish": "length",
+      "first_token_ns": 36234871251,
+      "output_tokens": 128,
+      "prefill_ns": 34009014829,
+      "prefill_tps": 481.75461954367216,
+      "total_ns": 45675520033
+    }
+  },
+  "schema": "synapse-lie.glm53-q8-bn256-wave16-core16k-results.v1",
+  "static_resources": {
+    "candidate": {
+      "lds_bytes": 55296,
+      "threads_per_cta": 512,
+      "vgpr_per_thread": 196
+    },
+    "control": {
+      "lds_bytes": 36864,
+      "threads_per_cta": 256,
+      "vgpr_per_thread": 203
+    },
+    "reported_spills": 0
+  },
+  "strong_closure_sha256": "1e729cf822c181033513aaaaa39d519e1e311378aec1cc8d38dcb51d034324f9"
+}

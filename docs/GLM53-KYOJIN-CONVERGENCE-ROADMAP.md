@@ -313,8 +313,8 @@ screen; do not re-run a workload just to repair its local evidence path.
    fraction without using its synchronized trace as a speed sample. Its
    2K/top-8/288-expert mean is only 56.9 assignments per expert, so do not
    assume Kyojin's cases are common in this routing distribution. Then
-   screen the independent live-tile candidate after the higher-priority Q8
-   BN256 model comparison. Static codegen does not establish a performance
+   screen the independent live-tile candidate after the completed Q8 BN256
+   model comparison. Static codegen does not establish a performance
    sign. [Diagnostic and limits](GLM53-IQ2-LIVE-TILES.md).
 3. **Promoted in the explicit prefill composition:** fuse the prefill KDA `finish` normalization into the
    next original-Q8 projection's Q8_1 activation packing. The source keeps
@@ -511,17 +511,22 @@ The next Q8 change must alter weight/scale traffic, activation reuse or useful
 WMMA work rather than merely switch BK4/BK2 or shrink the token tile.
 [Q8 dispatch result](../config/glm53-q8-bk4-recheck-core16k-157-20261013-r1-results.json).
 
-A [BN256 sixteen-wave original-Q8 tile](GLM53-Q8-BN256-WAVE16.md) now compiles
+A [BN256 sixteen-wave original-Q8 tile](GLM53-Q8-BN256-WAVE16.md) compiles
 as an independent opt-in full bench build for both reached BK4 output types.
 At N=2,048 it halves the logical repeated weight reads relative to BN128 by
 halving the CTA count. Relative to the selected eight-wave control it changes
 36,864→55,296 LDS bytes and 203→196 VGPR per thread, without reported spills.
 The two local binaries have pinned hashes and twelve identical common dense
 device-function bodies; a partial 256-token tail uses the selected BN128 tile.
-Actual DRAM reuse and GPU residency are unknown;
-no original-model performance or launch result exists.
-Prioritize this wider-reuse screen once `.157` is available, retaining the
-separate BN128 sixteen-wave candidate as a fallback experiment.
+Its original-model physical-16K ABBA screen measured **483.050→472.015 PP
+tok/s (−2.284%)** with unchanged-path AR TG **14.934→14.926 tok/s**. All four
+requests and independent review passed. Keep BN256 OFF; extra LDS and
+512-thread residency remain hypotheses for the loss, not proven causes.
+Actual DRAM reuse and GPU residency were not profiled. The separate BN128
+sixteen-wave candidate is still unmeasured. The Gufo kernel-optimization
+skill's instruction to compare complete production traffic, not just logical
+weight reuse, explains why halved CTA count was not a promotion criterion.
+[Measured result](../config/glm53-q8-bn256-wave16-core16k-157-20261013-r1-results.json).
 
 The next diagnostic should use the same original 16K input and the saved
 467.560-PP binary, filtering the reached paired-IQ2 kernel before collecting

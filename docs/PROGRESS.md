@@ -12823,3 +12823,26 @@ only after the priority Q8 BN256 comparison, then decide whether to keep or
 retarget the 6/7/8 specialization based on observed task frequency.
 [Build receipt](../config/glm53-iq2-live-histogram-local-20261013-r1.json),
 [scope](GLM53-IQ2-LIVE-TILES.md).
+
+### GLM Q8 BN256 original-model result and Gufo skill audit — 2026-10-13
+
+The four frozen original-Q2 physical-16K C1/chunk2048/TG128/cache0/no-MTP
+ABBA requests on `.157` and independent review exited 0. Prefill was
+**483.050 control versus 472.015 candidate tok/s (−2.284%)**. Ordinary AR
+decode was **14.934 versus 14.926 tok/s** on its unchanged dispatch. The
+BN256 option remains OFF; the best 481.909-tok/s selected PV checkpoint is
+unchanged. The new tile uses 55,296 versus 36,864 LDS bytes/CTA and 512
+versus 256 threads/CTA, but this run does not isolate the cause of its loss.
+All 77 collected evidence hash entries, strong closure and two external
+keeper scans passed; the five original locks are free and no GLM `.157`
+window remains. [Raw summary](../config/glm53-q8-bn256-wave16-core16k-157-20261013-r1-results.json),
+[mechanism and result](GLM53-Q8-BN256-WAVE16.md).
+
+The official Gufo `optimize-kernel` skill was read from the independently
+fetched pin and verified byte-identical to current upstream `main`. Its
+production-traffic, ragged-shape, stage-profile and mapped-weight guidance
+now directs the next GLM diagnostics: refresh the selected-bin cost profile,
+measure actual IQ2 live-tile frequencies, then examine reached Q8 K4096
+decode memory behavior before another grouped-row variant. Numerical
+diagnostics remain nonbinding for performance selection per the user's
+instruction. [Transfer audit](GLM53-GUFO-KERNEL-SKILL.md).

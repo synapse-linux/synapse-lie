@@ -6786,3 +6786,20 @@ free ports 8000/19880, unchanged model stat and all five original locks
 reacquired/released. No `.157` GLM job, FD, lease, waiter, reservation or
 future grant remains; another GPU window requires fresh coordination.
 [Result](../config/glm53-iq2-arith-signs-core16k-157-20261013-r1-results.json).
+
+The subsequent `glm53-q8-bn256-wave16-core16k-157-20261013-r1` used frozen
+plan SHA256 `6389fa22a1baa3ce5a7cae762c9424b0ce9ad15c74f7cfc5dd9ad447b60f7921`.
+Its first MCP peer notices failed at transport without claimed delivery;
+the frozen-plan `codex queue` fallback then delivered coordination, START
+and FINE to Q2/main, Qwen3.6 and Point. Runtime acquired all five original
+FDs before staging. Two GPU-masked preflights, four original-model ABBA
+commands and independent review exited 0. Both collection manifests'
+77 evidence hash entries verified. Strong closure SHA256 is
+`1e729cf822c181033513aaaaa39d519e1e311378aec1cc8d38dcb51d034324f9`;
+release SHA256 is
+`7892101b798fcdff56e55cba01dbac90e812a7932eeba81ed58ced022497dece`.
+Two external scans found owned PID/start identities absent, KFD empty and
+all five original locks free. The registry tail is this window's release.
+No GLM `.157` job, FD, lease, waiter, reservation or future grant remains;
+another GPU window requires fresh coordination.
+[Result](../config/glm53-q8-bn256-wave16-core16k-157-20261013-r1-results.json).

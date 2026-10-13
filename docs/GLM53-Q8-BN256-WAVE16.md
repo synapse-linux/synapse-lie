@@ -65,3 +65,30 @@ The [locally validated draft plan](../config/glm53-q8-bn256-wave16-core16k-157-2
 pins the binaries, physical token IDs and independent reviewer. It is marked
 non-executable until the live predecessor, registry, model witness and five-FD
 admission have been refreshed and the plan has been frozen.
+
+## Original-model result
+
+After the Q2 window closed, the frozen [plan](../config/glm53-q8-bn256-wave16-core16k-157-20261013-r1-plan.json)
+ran four original-weight requests in control/candidate/candidate/control order
+on `.157`. All commands and the independent review exited 0. The same 16,384
+physical token IDs, eight 2,048-token prefill calls, 128 ordinary AR output
+tokens, cache-off state and no-MTP mode were verified for each request.
+
+| Phase | BN128 control | BN256 candidate | Change |
+| --- | ---: | ---: | ---: |
+| Prefill | 483.050 tok/s | 472.015 tok/s | −2.284% |
+| Ordinary AR decode | 14.934 tok/s | 14.926 tok/s | −0.055% |
+
+The unchanged decode dispatch is only a guard. The prefill loss is larger than
+the 2.598-tok/s spread between control samples and the candidate's best
+477.994 tok/s remains below the control's worst 481.755 tok/s. Keep BN256 OFF
+for the canonical 16K path. Its extra LDS and 512-thread CTA may be part of
+the cost, but this run does not isolate a causal kernel bottleneck. The first
+command's cold model load is outside the canonical prefill timer.
+
+The [result receipt](../config/glm53-q8-bn256-wave16-core16k-157-20261013-r1-results.json)
+links the raw local evidence. Both collection manifests' 77 evidence-file
+hash entries verified; strong closure, release of all five original FDs and
+two external empty-process/KFD/free-lock scans passed. No quality score or
+output-ID agreement was used as a performance veto. This result does not
+measure longer contexts or the separate BN128 sixteen-wave variant.
