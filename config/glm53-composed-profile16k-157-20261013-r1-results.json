@@ -1,0 +1,447 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "archive": {
+    "bytes": 31536394,
+    "path": "evidence/glm53-composed-profile16k-157-20261013-r1/remote-evidence.tar.zst",
+    "sha256": "acbe6f7d2ebcc129af83a299dbf48059bba87bfcc69a81fa601e30d3330e8aa9"
+  },
+  "collection_artifacts_sha256_verified": 58,
+  "collection_sha256": "d2d7b558ed058d12b38134c198b96ca353f3989fba1c5138b9f62f27351070ba",
+  "exits": {
+    "external_release_check": 0,
+    "independent_review": 0,
+    "profile_a": 0,
+    "profile_b": 0,
+    "workload": 0
+  },
+  "historical_profile": {
+    "binary_sha256": "44152668ac444aabb9ab1dbe57a0923e20da4ea53dfae68a79df13525e83e84e",
+    "canonical_pp_tps": 454.04784831452156,
+    "source": "config/glm53-current-prefill-profile16k-157-20261013-r2-results.json"
+  },
+  "independent_review_sha256": "83aa00ccc3fe6ab354390a768ea993f39da01f71ab13fd824f8a05688b0a7c27",
+  "input_sha256": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+  "jobs": {
+    "profile-a": {
+      "decode_ns_profiled_diagnostic": 9179917414,
+      "decode_tps_profiled_diagnostic": 13.943480559508224,
+      "output_ids_sha256": "301103249240fa952383221bad161e6289ac8124bc1578b517f36eaa5bf8ddb2",
+      "prefill_ns_profiled_diagnostic": 35090758936,
+      "prefill_tps_profiled_diagnostic": 466.9035522965413
+    },
+    "profile-b": {
+      "decode_ns_profiled_diagnostic": 9118145371,
+      "decode_tps_profiled_diagnostic": 14.03794245341825,
+      "output_ids_sha256": "301103249240fa952383221bad161e6289ac8124bc1578b517f36eaa5bf8ddb2",
+      "prefill_ns_profiled_diagnostic": 35118521041,
+      "prefill_tps_profiled_diagnostic": 466.5344528851909
+    }
+  },
+  "limits": [
+    "Profiled rates and kernel sums are diagnostics; do not substitute them for unprofiled PP/TG.",
+    "Historical 454 tok/s and current 467 tok/s traces use different binary compositions; stage deltas are observations, not isolated causal effects.",
+    "Numerical/task quality not assessed in this profile."
+  ],
+  "phases": {
+    "decode": {
+      "busy_union_seconds_per_trace": [
+        8.397490204,
+        8.307009088
+      ],
+      "kernel_sum_seconds_per_trace": [
+        8.397490204,
+        8.307009088
+      ],
+      "span_seconds_per_trace": [
+        9.180104338,
+        9.118330187
+      ],
+      "stages": [
+        {
+          "calls_per_trace": [
+            35840,
+            35840
+          ],
+          "mean_kernel_seconds": 3.5769461835,
+          "name": "Other"
+        },
+        {
+          "calls_per_trace": [
+            10752,
+            10752
+          ],
+          "mean_kernel_seconds": 1.3562934165,
+          "name": "Routed IQ2 vectors"
+        },
+        {
+          "calls_per_trace": [
+            8704,
+            8704
+          ],
+          "mean_kernel_seconds": 0.791115158,
+          "name": "GLM Q4_K vectors"
+        },
+        {
+          "calls_per_trace": [
+            29184,
+            29184
+          ],
+          "mean_kernel_seconds": 0.605904921,
+          "name": "Qwen Q8 vectors"
+        },
+        {
+          "calls_per_trace": [
+            11008,
+            11008
+          ],
+          "mean_kernel_seconds": 0.6055263375,
+          "name": "Original BF16/F32 vectors"
+        },
+        {
+          "calls_per_trace": [
+            5376,
+            5376
+          ],
+          "mean_kernel_seconds": 0.550889225,
+          "name": "Routed Q2 vectors"
+        },
+        {
+          "calls_per_trace": [
+            49280,
+            49280
+          ],
+          "mean_kernel_seconds": 0.39594961,
+          "name": "mHC and normalization"
+        },
+        {
+          "calls_per_trace": [
+            4352,
+            4352
+          ],
+          "mean_kernel_seconds": 0.1311338385,
+          "name": "Flash KDA"
+        },
+        {
+          "calls_per_trace": [
+            65664,
+            65664
+          ],
+          "mean_kernel_seconds": 0.0782907645,
+          "name": "Activation packing"
+        },
+        {
+          "calls_per_trace": [
+            10752,
+            10752
+          ],
+          "mean_kernel_seconds": 0.074841147,
+          "name": "Expert routing"
+        },
+        {
+          "calls_per_trace": [
+            1408,
+            1408
+          ],
+          "mean_kernel_seconds": 0.064052319,
+          "name": "DSA prefill scores"
+        },
+        {
+          "calls_per_trace": [
+            52479,
+            52479
+          ],
+          "mean_kernel_seconds": 0.059131809,
+          "name": "Runtime fill/copy kernels"
+        },
+        {
+          "calls_per_trace": [
+            1408,
+            1408
+          ],
+          "mean_kernel_seconds": 0.0454198495,
+          "name": "DSA parallel selection"
+        },
+        {
+          "calls_per_trace": [
+            16512,
+            16512
+          ],
+          "mean_kernel_seconds": 0.016755067,
+          "name": "Activation and expert combination"
+        }
+      ],
+      "hot_q8_kernels": [
+        {
+          "name": "Q8 decode pipeline K4096",
+          "mean_kernel_seconds": 1.780908775,
+          "calls_per_trace": [
+            16000,
+            16000
+          ]
+        },
+        {
+          "name": "Q8 decode pipeline K8192",
+          "mean_kernel_seconds": 0.7349028535,
+          "calls_per_trace": [
+            4352,
+            4352
+          ]
+        },
+        {
+          "name": "Other Q8 vectors",
+          "mean_kernel_seconds": 0.605904921,
+          "calls_per_trace": [
+            29184,
+            29184
+          ]
+        },
+        {
+          "name": "Q8 decode pipeline K16384",
+          "mean_kernel_seconds": 0.4858397735,
+          "calls_per_trace": [
+            1408,
+            1408
+          ]
+        },
+        {
+          "name": "Q8 decode pipeline K2048",
+          "mean_kernel_seconds": 0.2260700375,
+          "calls_per_trace": [
+            5376,
+            5376
+          ]
+        }
+      ],
+      "hot_q8_pipeline_sum_seconds": 3.2277214395000002,
+      "hot_q8_all_sum_seconds": 3.8336263605000003
+    },
+    "prefill": {
+      "busy_union_seconds_per_trace": [
+        34.882103118,
+        34.902767543
+      ],
+      "kernel_sum_seconds_per_trace": [
+        34.882103118,
+        34.902767543
+      ],
+      "span_seconds_per_trace": [
+        35.087454937,
+        35.111084362
+      ],
+      "stages": [
+        {
+          "calls_per_trace": [
+            336,
+            336
+          ],
+          "mean_kernel_seconds": 6.382476428,
+          "name": "Routed IQ2 paired F16"
+        },
+        {
+          "calls_per_trace": [
+            2368,
+            2368
+          ],
+          "mean_kernel_seconds": 4.430519196,
+          "name": "Qwen dense Q8 I8"
+        },
+        {
+          "calls_per_trace": [
+            2464,
+            2464
+          ],
+          "mean_kernel_seconds": 3.9431420765,
+          "name": "DSA sparse WMMA PV"
+        },
+        {
+          "calls_per_trace": [
+            336,
+            336
+          ],
+          "mean_kernel_seconds": 3.7070582395,
+          "name": "Routed Q2 scaled F16"
+        },
+        {
+          "calls_per_trace": [
+            2176,
+            2176
+          ],
+          "mean_kernel_seconds": 3.5326343825,
+          "name": "Flash Kyojin chunk KDA"
+        },
+        {
+          "calls_per_trace": [
+            1280,
+            1280
+          ],
+          "mean_kernel_seconds": 2.993525485,
+          "name": "mHC and normalization"
+        },
+        {
+          "calls_per_trace": [
+            544,
+            544
+          ],
+          "mean_kernel_seconds": 2.799177796,
+          "name": "GLM Q4_K MMQ"
+        },
+        {
+          "calls_per_trace": [
+            2464,
+            2464
+          ],
+          "mean_kernel_seconds": 2.2040360275,
+          "name": "DSA sparse WMMA QK"
+        },
+        {
+          "calls_per_trace": [
+            3810,
+            3810
+          ],
+          "mean_kernel_seconds": 1.359473898,
+          "name": "Activation packing"
+        },
+        {
+          "calls_per_trace": [
+            968,
+            968
+          ],
+          "mean_kernel_seconds": 0.9152812625,
+          "name": "Qwen dense Q8 F16"
+        },
+        {
+          "calls_per_trace": [
+            336,
+            336
+          ],
+          "mean_kernel_seconds": 0.624970196,
+          "name": "Compensated F32 router matrix"
+        },
+        {
+          "calls_per_trace": [
+            1021,
+            1021
+          ],
+          "mean_kernel_seconds": 0.58068405,
+          "name": "Other"
+        },
+        {
+          "calls_per_trace": [
+            154,
+            154
+          ],
+          "mean_kernel_seconds": 0.4128828175,
+          "name": "Qwen Q8 MMQ"
+        },
+        {
+          "calls_per_trace": [
+            330,
+            330
+          ],
+          "mean_kernel_seconds": 0.3464222665,
+          "name": "Compensated BF16 matrix"
+        },
+        {
+          "calls_per_trace": [
+            11,
+            11
+          ],
+          "mean_kernel_seconds": 0.1369314145,
+          "name": "DSA dense WMMA attention"
+        },
+        {
+          "calls_per_trace": [
+            2464,
+            2464
+          ],
+          "mean_kernel_seconds": 0.1298079215,
+          "name": "DSA sparse query packing"
+        },
+        {
+          "calls_per_trace": [
+            22,
+            22
+          ],
+          "mean_kernel_seconds": 0.1295259165,
+          "name": "Flash dense KV expansion"
+        },
+        {
+          "calls_per_trace": [
+            360,
+            360
+          ],
+          "mean_kernel_seconds": 0.1138586855,
+          "name": "Activation and expert combination"
+        },
+        {
+          "calls_per_trace": [
+            77,
+            77
+          ],
+          "mean_kernel_seconds": 0.0465246155,
+          "name": "DSA parallel selection"
+        },
+        {
+          "calls_per_trace": [
+            77,
+            77
+          ],
+          "mean_kernel_seconds": 0.025972732,
+          "name": "DSA index F32 query packing"
+        },
+        {
+          "calls_per_trace": [
+            2016,
+            2016
+          ],
+          "mean_kernel_seconds": 0.0255763945,
+          "name": "Expert routing"
+        },
+        {
+          "calls_per_trace": [
+            8,
+            8
+          ],
+          "mean_kernel_seconds": 0.02394389,
+          "name": "Qwen Q8 vectors"
+        },
+        {
+          "calls_per_trace": [
+            22,
+            22
+          ],
+          "mean_kernel_seconds": 0.020882767,
+          "name": "MHA cache packing"
+        },
+        {
+          "calls_per_trace": [
+            22,
+            22
+          ],
+          "mean_kernel_seconds": 0.0050389425,
+          "name": "MHA weight expansion"
+        },
+        {
+          "calls_per_trace": [
+            1465,
+            1465
+          ],
+          "mean_kernel_seconds": 0.0020879295,
+          "name": "Runtime fill/copy kernels"
+        }
+      ]
+    }
+  },
+  "plan_sha256": "578c4259e5204a20359f542efb26aa794f93d45000c53b3d5b0b9dea243c4ee5",
+  "profiled_requests": 2,
+  "release_five_original_fds_sha256": "fc9f728fad03733c565efed7bef98505036af7cec260062bb953f93fc1822f42",
+  "run_id": "glm53-composed-profile16k-157-20261013-r1",
+  "schema": "synapse-lie.glm53-composed-profile16k-results.v1",
+  "selected_binary_sha256": "e49f49611b90f7b2e8226ec7c601faf5e071a9bab7717071213ca7bf58d59ea8",
+  "strong_closure_sha256": "87287c3d0ca003e73b7252c16ce3df3291afb5beac553d0035c9ddf61998d80f",
+  "unprofiled_canonical_control": {
+    "decode_tps": 14.480264288670453,
+    "prefill_tps": 467.559871827156,
+    "source": "config/glm53-kda-qkv-f16-core16k-157-20261013-r2-results.json"
+  }
+}

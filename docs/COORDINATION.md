@@ -1,5 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The selected-bin GLM original-Q2 profile
+`glm53-composed-profile16k-157-20261013-r1` is strongly closed. Frozen
+[plan](../config/glm53-composed-profile16k-157-20261013-r1-plan.json)
+SHA256 is `578c4259e5204a20359f542efb26aa794f93d45000c53b3d5b0b9dea243c4ee5`.
+Five original FDs preceded stage; two GPU-masked preflights, two 16K C1
+`rocprofv3` requests, independent review and external release check exited 0.
+The 30.1 MiB local compressed archive passed its integrity check and all
+58/58 collection/staged-input hashes verified. Strong closure SHA256 is
+`87287c3d0ca003e73b7252c16ce3df3291afb5beac553d0035c9ddf61998d80f`;
+five-FD release SHA256 is
+`fc9f728fad03733c565efed7bef98505036af7cec260062bb953f93fc1822f42`.
+Two owned-process/group scans were empty, KFD empty, ports 8000/19880 free,
+model metadata unchanged and all five original locks reacquired/released.
+Q2/main, Qwen3.6 and Point received plan, START and FINE queue notices;
+Q2/main supplied a plan-bound non-use declaration. No GLM `.157` job, FD,
+lease, waiter, reservation or future grant remains.
+[Result](../config/glm53-composed-profile16k-157-20261013-r1-results.json).
+
 The corrected GLM KDA F16 original-Q2 screen
 `glm53-kda-qkv-f16-core16k-157-20261013-r2` is strongly closed. Frozen
 [plan](../config/glm53-kda-qkv-f16-core16k-157-20261013-r2-plan.json)

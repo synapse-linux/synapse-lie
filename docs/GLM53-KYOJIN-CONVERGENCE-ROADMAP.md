@@ -9,12 +9,14 @@ throughput are not assumed to transfer unchanged. Its scheduling, tiling,
 weight reuse, shape selection and speculative execution are hypotheses to
 adapt to the original Q2/Q8 block formats and measure in LIE.
 
-The saved 454 tok/s [16K kernel profile](GLM53-CURRENT-PROFILE-20261013.md)
-places routed IQ2, dense Q8, sparse PV, routed Q2_K and KDA at the front of
-prefill work. Decode is led by original-Q8 pipelines. Its scalar top-8 router
-cost 0.616 s in that trace; the subsequent matched decode-only wave screen
-improved AR TG **13.572→14.465 tok/s (+6.577%)** and selected a separate
-decode switch. Prefill in that pair had an unchanged dispatch.
+The fresh selected **467.560 PP / 14.480 AR TG**
+[16K kernel profile](GLM53-CURRENT-PROFILE-20261013.md) puts routed IQ2
+(6.382 s), original-Q8 dense I8 (4.431 s), sparse PV (3.943 s), routed Q2_K
+(3.707 s), and KDA (3.533 s) at the front of prefill work. Decode is led by
+the original-Q8 pipeline: 3.228 s across four reached K shapes, with K4096
+alone at 1.781 s; other Q8 vectors add 0.606 s. A prior matched wave-router
+screen improved AR TG **13.572→14.465 tok/s (+6.577%)** and selected a
+separate decode switch. Prefill in that pair had an unchanged dispatch.
 [Decode result](../config/glm53-route-top8-wave-decode-core16k-157-20261013-r1-results.json).
 
 The next isolated KDA transfer is `LIE_GLM53_KDA_QKV_F16`: retain original
@@ -37,9 +39,8 @@ pipeline are already present in the selected IQ2_XXS/Q2_K prefill path.
 Remaining source differences are layout, resource and shape choices, plus
 Kyojin's per-shape dense GEMM solution search and different two-pass GLM
 sparse QK/PV tile geometry. Its one-shot KV1 path is optional, not its default.
-The older 454 tok/s profile
-attributes 10.308 s/request to the routed families; this is a prioritization
-signal, not a projected gain on the current 467 tok/s build.
+The current selected profile attributes **10.090 s/request** to the routed
+families; this is a prioritization signal, not a projected gain.
 
 The BM128/BN128 paired prefill candidate changes row ownership and token width
 while retaining the original IQ2/Q2 bytes and decode dispatch. Its matched
@@ -90,9 +91,10 @@ traces rank work but are not savings that can be subtracted one-for-one.
 The latest selected-control 16K rate of 467.560 tok/s corresponds to 35.042 s
 of prefill; reaching 600 still requires about **7.735 s** less latency, or
 **28.32%** more throughput. This rate comes from the corrected KDA F16 ABBA
-screen's unchanged control arm; the candidate is OFF. The saved kernel-cost
-trace predates recent promotions and this screen; a matched long-context
-curve remains open. [Current matched result](../config/glm53-kda-qkv-f16-core16k-157-20261013-r2-results.json).
+screen's unchanged control arm; the candidate is OFF. The fresh kernel-cost
+trace uses that exact control binary. A matched long-context curve remains
+open. [Current matched result](../config/glm53-kda-qkv-f16-core16k-157-20261013-r2-results.json),
+[fresh cost profile](../config/glm53-composed-profile16k-157-20261013-r1-results.json).
 Kyojin's 8K/32K/64K/128K/256K rates are useful targets, not a controlled
 speedup ratio: its model pack, token IDs, warmup and source/binary provenance
 differ. There is no published Kyojin 16K point.
@@ -154,15 +156,15 @@ not one-token AR decode. No useful TG increment is attributed to PV.
 
 | Kyojin mechanism | LIE/Q2 adaptation | Phase and current evidence | Next isolated work |
 | --- | --- | --- | --- |
-| `mpw2` / `mpw2x`: keep one wave's weight fragments across token rows and reuse activation fragments across output-row groups | Keep antirez IQ2_XXS/Q2_K readers, scales, codebooks and routed metadata. The selected IQ2 BN128 and Q2 BN64 kernels already reuse a decoded output row's weights across eight and four token tiles respectively; distinct output rows cannot share their weights. A four-wave Q2 BN64 candidate instead gives each wave two output-row groups and reuses its activation fragment between them | PP P1. Selected profile spends 6.394 s in routed IQ2 gate/up and 3.914 s in Q2 down. Depth-two prefetch lost −0.469% on BM256/BN64 and −1.171% on BM128/BN128; activation-fragment V1/V2 lost −1.033%/−0.735%. Four-wave Q2 raised VGPR 97→161 and introduced 48 private bytes/thread; matched original-model PP fell **455.057→449.191 tok/s (−1.289%)** | Keep depth-two and four-wave options OFF at 16K. A new Q2 down port must remove the scratch lifetime and change useful work before another model screen. For IQ2, target decoder/scale or memory work rather than claiming new token-tile weight reuse. Revisit 128K only with its own profile |
+| `mpw2` / `mpw2x`: keep one wave's weight fragments across token rows and reuse activation fragments across output-row groups | Keep antirez IQ2_XXS/Q2_K readers, scales, codebooks and routed metadata. The selected IQ2 BN128 and Q2 BN64 kernels already reuse a decoded output row's weights across eight and four token tiles respectively; distinct output rows cannot share their weights. A four-wave Q2 BN64 candidate instead gives each wave two output-row groups and reuses its activation fragment between them | PP P1. Current selected profile spends 6.382 s in routed IQ2 gate/up and 3.707 s in Q2 down. Depth-two prefetch lost −0.469% on BM256/BN64 and −1.171% on BM128/BN128; activation-fragment V1/V2 lost −1.033%/−0.735%. Four-wave Q2 raised VGPR 97→161 and introduced 48 private bytes/thread; matched original-model PP fell **455.057→449.191 tok/s (−1.289%)** | Keep depth-two and four-wave options OFF at 16K. A new Q2 down port must remove the scratch lifetime and change useful work before another model screen. For IQ2, target decoder/scale or memory work rather than claiming new token-tile weight reuse. Revisit 128K only with its own profile |
 | Per-shape GEMM tuning and winner selection | Retain LIE's original quantized loaders and W8A8/I8 or WMMA operands. Tune exact M/N/K and row groups; include pack, scale and scratch costs | PP P1 dense Q8/I8 costs 4.431 s and its Q8_1 pack 0.551 s in the selected-profile trace. [Shape attribution](../config/glm53-q8-shape-attribution-20261013.json): BK4/M8192 1.181 s, BK4/M4096 1.113 s, BK2/M4096 0.916 s. BK4 BN64 measured 455.211→452.356 PP (−0.627%); K16384/M4096 F16 WMMA measured 455.254→449.121 PP (−1.347%) after the earlier FP64-only fixture stop. WM2/WN4 raised VGPR/LDS loads in a static screen; earlier BM256 spilled | Keep BN64 and wide F16 OFF at 16K. The two BK4 shapes cost 2.293 s, more than the wide BK2 shape. Inspect a schedule that reduces original-Q8 weight/scale or activation traffic there, with full pack/request accounting; do not repeat a tile change that doubles token CTAs |
-| Q8 GEMV load/compute pipeline | Preserve GGUF Q8_0 weights and Q8_1 activation scales. Reuse the already connected independent block groups; transfer Kyojin's overlap schedule, not EXL3's int8 residual formula | AR TG P1: the selected-profile trace puts the four Q8 pipeline shapes plus other Q8 vectors at 3.879 s, 43.4% of its 8.940 s decode kernel sum. Triple-group K4096 measured 13.589→13.552 TG (−0.272%). A two-row K4096 variant shares input loads and reduces static global loads by 25% per two rows, yet matched TG fell 14.479→14.361 (−0.811%) | Preserve the two-group, one-row route. Profile dynamic memory and occupancy before another grouped-row trial; fewer static loads alone are insufficient. Keep both negative decode variants OFF |
+| Q8 GEMV load/compute pipeline | Preserve GGUF Q8_0 weights and Q8_1 activation scales. Reuse the already connected independent block groups; transfer Kyojin's overlap schedule, not EXL3's int8 residual formula | AR TG P1: the current selected-profile trace puts the four Q8 pipeline shapes plus other Q8 vectors at 3.834 s, 45.9% of its 8.352 s decode kernel sum; K4096 alone costs 1.781 s. Triple-group K4096 measured 13.589→13.552 TG (−0.272%). A two-row K4096 variant shares input loads and reduces static global loads by 25% per two rows, yet matched TG fell 14.479→14.361 (−0.811%) | Preserve the two-group, one-row route. Profile dynamic memory and occupancy before another grouped-row trial; fewer static loads alone are insufficient. Keep both negative decode variants OFF |
 | Shape-specialized output tiles and split reductions | Adapt Kyojin's row grouping to LIE's actual IQ2/Q2 block stride, row tails and expert assignment map; include reduction/merge traffic | PP for expert GEMMs; TG for one-row expert vectors. Existing Q2-down BM256 showed context-dependent signs (−3.19% at 16K, +1.06% at 128K in one-shot screens). Packed original-Q2_K BN64 measured +0.530% whole-request PP against BN48 in a matched 16K pair. F16 Q2 output and matching combine then measured +1.291% PP on the composed 460 tok/s parent, with decode unchanged | Keep BN64 and F16 output on prefill only in the explicit performance profile. The F16 boundary has a real historical GLM logit difference and requires a separate quality review before release-default use. Check 128K before long-context selection; keep decode on its independent path |
-| Fused/split attention with online softmax | Preserve DSA selected-key semantics and query/key indexing. Reuse Q/K tiles and PV fragments where their lifetime permits; count partial-output merge and LDS use | PP P1 selected-profile sparse DSA PV costs 4.044 s and QK 2.177 s. PV LDS-double is selected for PP only (+1.248%); paired-head DSA previously measured +1.07% AR TG in a separate screen | Prioritize 128K DSA index/score/PV profiling, then independently test query/key reuse, PV tile shape and split-key merge. Count full attention traffic, including reductions; keep decode selection separate |
+| Fused/split attention with online softmax | Preserve DSA selected-key semantics and query/key indexing. Reuse Q/K tiles and PV fragments where their lifetime permits; count partial-output merge and LDS use | PP P1 current selected-profile sparse DSA PV costs 3.943 s and QK 2.204 s. PV LDS-double is selected for PP only (+1.248%); paired-head DSA previously measured +1.07% AR TG in a separate screen | Prioritize 128K DSA index/score/PV profiling, then independently test query/key reuse, PV tile shape and split-key merge. Count full attention traffic, including reductions; keep decode selection separate |
 | GPU greedy selection and reduced host readback | Keep logits on device for argmax and only transfer the selected token/diagnostics. Preserve tie behavior and non-finite reporting | AR TG low priority: saved argmax gain was only +0.029%; MTP host readback can matter more because each verification has wider logits | Fold into a larger decode composition after Q8/DSA work. For MTP separately time device verify, accepted burst, correction/replay and host synchronization |
 | GPU expert top-k routing | Adapt Kyojin's GPU-parallel corrected top-k to the original GLM sigmoid/bias/top-8 contract, with one wave per token and lower-ID ties | PP wave route measured 441.780→454.048 tok/s (+2.777%); a separate one-token AR route measured 13.572→14.465 TG tok/s (+6.577%) | Keep the two independently selected phase dispatches. The profiled prefill router costs 0.00857 s for 336 calls; focus on larger kernels and check 128K composition |
 | MTP speculative verification | Implement draft-state and target-state advancement, accepted-prefix commit, mismatch correction and replay using GLM's embedded predictor | MTP TG only. The approximately 30–32 tok/s Kyojin figure is not comparable to LIE's 12.2 tok/s one-token AR | Complete state/partial-accept contracts first, then measure acceptance length and full end-to-end tokens/s at the same output length. Keep AR fallback and report both accepted tokens/s and generated tokens/s |
-| KDA, mHC, routing and residual fusion | Move only the producer/consumer boundary that saves a materialized pass; retain each original Q2/Q8/BF16 format and update order | Selected-profile PP KDA costs 3.891 s; mHC/normalization 2.958 s. Earlier KDA block-16 gained +4.27% PP at 16K and +10.28% at 128K in separate one-sample screens. Decode mHC fusion gained +4.65%/+4.69% TG at 2K/16K with flat PP | Keep decode mHC decode-only and prefill apply→mix prefill-only. Compare against the current composed parent; do not add historical percentages |
+| KDA, mHC, routing and residual fusion | Move only the producer/consumer boundary that saves a materialized pass; retain each original Q2/Q8/BF16 format and update order | Current selected-profile PP KDA costs 3.533 s; mHC/normalization 2.994 s. Earlier KDA block-16 gained +4.27% PP at 16K and +10.28% at 128K in separate one-sample screens. Decode mHC fusion gained +4.65%/+4.69% TG at 2K/16K with flat PP | Keep decode mHC decode-only and prefill apply→mix prefill-only. Compare against the current composed parent; do not add historical percentages |
 
 This distinction matters because register width is not the quantization cost.
 Q2 and Q8 values can both occupy 32-bit registers after unpacking, while the
@@ -314,8 +316,9 @@ screen; do not re-run a workload just to repair its local evidence path.
    after each isolated change has a positive target-phase result.
 
 The next high-cost comparison is routed IQ2 and dense Q8, not another host
-callback or launch-only fusion: the saved 16K trace has only 0.202 s outside
-the GPU busy union, while those two kernel families cost 6.394 s and 4.431 s.
+callback or launch-only fusion: the current selected 16K trace has about 0.207 s
+outside the GPU busy union, while those two kernel families cost 6.382 s and
+4.431 s.
 Kyojin already groups gate and up and uses a device-built expert tile list;
 LIE's paired original-IQ2 kernel and device-built compact list already cover
 those two scheduling ideas. Kyojin additionally gathers each token into
@@ -413,7 +416,7 @@ the reached Q8 BK4 dense shapes and one-token Q8 decode separately.
 Fusing the current expert combiner with the following mHC expansion would remove one 32 MiB F32
 intermediate write and read per full chunk/layer, but it would preserve the
 eight expert reads and the mHC residual traffic; it is a lower-priority
-candidate until the 6.394 s IQ2 path is reduced.
+candidate until the 6.382 s IQ2 path is reduced.
 
 ### 3. AR TG wave: target repeated per-token costs
 

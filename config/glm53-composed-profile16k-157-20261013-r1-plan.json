@@ -1,0 +1,233 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "binaries": {
+    "profile": {
+      "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-iq2-pair-bn128-q2-down-bn64-packed-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-fused-decode-mhc-apply-prefill-cfg2ff19f7f2da9",
+      "bytes": 3704616,
+      "path": "run/glm53-kda-qkv-f16-control-20261013/synapse-lie-bench",
+      "sha256": "e49f49611b90f7b2e8226ec7c601faf5e071a9bab7717071213ca7bf58d59ea8",
+      "staged_path": "candidate/synapse-lie-bench"
+    }
+  },
+  "boot": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "command_timeout_seconds_each": 900,
+  "commands": [
+    {
+      "argv": [
+        "/opt/rocm/bin/rocprofv3",
+        "--kernel-trace",
+        "--hip-runtime-trace",
+        "--memory-copy-trace",
+        "--scratch-memory-trace",
+        "--stats",
+        "--output-format",
+        "csv",
+        "--output-directory",
+        "evidence/trace-a",
+        "--output-file",
+        "trace",
+        "--",
+        "candidate/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "16512",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "900000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/profile-a.jsonl"
+      ],
+      "tag": "profile-a"
+    },
+    {
+      "argv": [
+        "/opt/rocm/bin/rocprofv3",
+        "--kernel-trace",
+        "--hip-runtime-trace",
+        "--memory-copy-trace",
+        "--scratch-memory-trace",
+        "--stats",
+        "--output-format",
+        "csv",
+        "--output-directory",
+        "evidence/trace-b",
+        "--output-file",
+        "trace",
+        "--",
+        "candidate/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "16512",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "900000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/profile-b.jsonl"
+      ],
+      "tag": "profile-b"
+    }
+  ],
+  "coordination_file": "config/glm53-composed-profile16k-157-20261013-r1-coordination.json",
+  "cpu_limit_celsius": 98,
+  "future_grant": false,
+  "host": "192.168.5.157",
+  "input_preflights": [
+    {
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--build-info"
+      ],
+      "tag": "profile-build-info"
+    },
+    {
+      "argv": [
+        "/opt/rocm/bin/rocprofv3",
+        "--version"
+      ],
+      "tag": "rocprof-version"
+    }
+  ],
+  "inputs": {
+    "physical_ids": {
+      "bytes": 78084,
+      "path": "evidence/glm53-existing-bench-input-16384-r1/physical-ids.json",
+      "sha256": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+      "staged_path": "physical-ids.json"
+    },
+    "predecessor_strong": {
+      "bytes": 2044,
+      "path": "evidence/glm53-kda-qkv-f16-core16k-157-20261013-r2/remote-stage/evidence/strong-closure.json",
+      "sha256": "2a31431d81179886a63064bbe7ea3798651669544d9dc27ae86919208615803f",
+      "staged_path": "evidence/predecessor-strong-closure.json"
+    },
+    "stage_classifier": {
+      "bytes": 27263,
+      "path": "tools/analyze-glm53-runtime-trace.py",
+      "sha256": "bf3a278d22b2732ad87d1287c15f9f4fb08e3e36962d3339772473879a1d024d",
+      "staged_path": "tools/analyze-glm53-runtime-trace.py"
+    },
+    "stage_trace_reader": {
+      "bytes": 8483,
+      "path": "tools/glm53-kernel-stage-trace.py",
+      "sha256": "742fdbd635baf4b4461b36c7bf9997204c977fbc11c1a602ffcd747d59e91b78",
+      "staged_path": "tools/glm53-kernel-stage-trace.py"
+    }
+  },
+  "minimum_available_bytes": 17179869184,
+  "no_external_cleanup": true,
+  "predecessor": {
+    "label": "glm53-kda-qkv-f16-core16k-157-20261013-r2",
+    "release_sha256": "e0498d0c8ccd5c5682dc65ebdaf18151c50937e630c4c290bbfec65dfadeda2d",
+    "retired_groups": [
+      1048708,
+      1048754,
+      1048761,
+      1048715,
+      1048768,
+      1048714,
+      1048713,
+      1048774
+    ],
+    "retired_identities": [
+      {
+        "pid": 1048711,
+        "start_ticks": 42851670
+      },
+      {
+        "pid": 1048754,
+        "start_ticks": 42856693
+      },
+      {
+        "pid": 1048761,
+        "start_ticks": 42861297
+      },
+      {
+        "pid": 1048715,
+        "start_ticks": 42852089
+      },
+      {
+        "pid": 1048768,
+        "start_ticks": 42865901
+      },
+      {
+        "pid": 1048714,
+        "start_ticks": 42851988
+      },
+      {
+        "pid": 1048713,
+        "start_ticks": 42851887
+      },
+      {
+        "pid": 1048774,
+        "start_ticks": 42870506
+      }
+    ],
+    "strong_closure_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-kda-qkv-f16-core16k-157-20261013-r2/evidence/strong-closure.json",
+    "strong_closure_sha256": "2a31431d81179886a63064bbe7ea3798651669544d9dc27ae86919208615803f"
+  },
+  "previous_binary_sha256": "e49f49611b90f7b2e8226ec7c601faf5e071a9bab7717071213ca7bf58d59ea8",
+  "previous_physical_ids_sha256": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+  "previous_profile_result_sha256": "1dd191852d6456ffd7fd377d2c791278e220c1c50610162dd2db9e1d8c27e4a6",
+  "previous_registry_sha256": "5912a251f99c863c85894f2a68a47b26ec3e100b3c71991c265a7ff0cc695de5",
+  "previous_run": "glm53-kda-qkv-f16-core16k-157-20261013-r2",
+  "profiler": {
+    "path": "/opt/rocm/bin/rocprofv3",
+    "profile_mode": "kernel, HIP runtime, memory copy and scratch traces; diagnostic timings only",
+    "sha256": "ecae3de73277b3c095b6c2fc1368e84241ea0a664f187ec3d983a5ea056d2efc"
+  },
+  "release_checker": "tools/glm53-prefill-kernel-cost-release-check.py",
+  "release_checker_sha256": "fd5f74412652c48320bbdef05e3302173e6fb4e6aaf4415d551d8a736a8dd81b",
+  "result_policy": {
+    "kernel_costs": "Report both traces and each stage separately. Do not scale profiler time to canonical unprofiled PP/TG or claim the old 454 tok/s trace is current.",
+    "output_ids": "Diagnostic equality only; never reject a performance candidate for ID divergence alone."
+  },
+  "reviewer": "tools/review-glm53-current-prefill-profile.py",
+  "reviewer_sha256": "9dc9e388deae52371a4fad2a859f03fb44f6593868e62d14c836df1da89839a7",
+  "run_id": "glm53-composed-profile16k-157-20261013-r1",
+  "runner": "tools/glm53-current-prefill-profile-window.py",
+  "runner_sha256": "2aa6c1c30be1cc342b83ff7879d9963c9a5d8f4afdc04e4bb2ca2d8a964b5536",
+  "schema": "synapse-lie.glm53-prefill-kernel-cost-window.v1",
+  "scope": "Two diagnostic rocprofv3 traces of the exact selected 467.560-tok/s control binary from the original antirez GLM Q2 16K C1 ABBA screen, using identical physical IDs, context16512, chunk2048, TG128, cache0 and no MTP. Profiled kernel costs are diagnostics; canonical PP/TG remains the uninstrumented ABBA result. No build, model hash/conversion, server, tuning or quality gate. Five original FDs before stage, held through collection, independent CPU review and strong closure, then released and externally verified; no future grant.",
+  "source_pins": {
+    "cmake/glm53/KyojinCandidate.cmake": "355d67a83c3cc771fefc3ce050424548138450a59b0994e8141b34b2b684f1d6",
+    "config/glm53-kda-qkv-f16-core16k-157-20261013-r2-results.json": "1dd191852d6456ffd7fd377d2c791278e220c1c50610162dd2db9e1d8c27e4a6",
+    "tools/analyze-glm53-runtime-trace.py": "bf3a278d22b2732ad87d1287c15f9f4fb08e3e36962d3339772473879a1d024d",
+    "tools/glm53-kernel-stage-trace.py": "742fdbd635baf4b4461b36c7bf9997204c977fbc11c1a602ffcd747d59e91b78"
+  },
+  "user_authorization_basis": "Standing user request to complete the Kyojin convergence roadmap and benchmark/profile GLM on .157 when available. Last GLM r2 screen is strongly closed; fresh registry/KFD/model checks and five-FD admission remain mandatory. Peer notices are authorized; no future grant.",
+  "window_timeout_seconds": 2400
+}

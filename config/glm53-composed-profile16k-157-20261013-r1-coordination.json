@@ -1,0 +1,29 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "closed_predecessor": {
+    "future_grant": false,
+    "label": "glm53-kda-qkv-f16-core16k-157-20261013-r2",
+    "no_active_job_or_lease": true,
+    "release_sha256": "e0498d0c8ccd5c5682dc65ebdaf18151c50937e630c4c290bbfec65dfadeda2d",
+    "strong_closure_sha256": "2a31431d81179886a63064bbe7ea3798651669544d9dc27ae86919208615803f"
+  },
+  "future_grant": false,
+  "peer_declaration_gate_bypassed_by_user": true,
+  "peer_notice_limit": "Queue acceptance is delivery only, not a peer read ACK. A fresh conflict or occupied original FD aborts before stage.",
+  "peer_notice_queue": {
+    "Point": "01a133cf-0c8a-7190-baa0-6498e49d1bc6",
+    "Q2/main": "01a133ce-c9df-79f0-9bd4-5b62eb7e9964",
+    "Qwen3.6": "01a133ce-ffe3-7961-88b2-00f259dfec44"
+  },
+  "peer_response_required": false,
+  "plan_sha256": "578c4259e5204a20359f542efb26aa794f93d45000c53b3d5b0b9dea243c4ee5",
+  "run_id": "glm53-composed-profile16k-157-20261013-r1",
+  "runtime_lease_barrier": true,
+  "schema": "synapse-lie.glm53-coordination.v1",
+  "user_authorization": {
+    "basis": "Standing user request to complete the Kyojin convergence roadmap and benchmark/profile GLM on .157 when available. Last GLM r2 screen is strongly closed; fresh registry/KFD/model checks and five-FD admission remain mandatory. Peer notices are authorized; no future grant.",
+    "explicit": true,
+    "plan_sha256": "578c4259e5204a20359f542efb26aa794f93d45000c53b3d5b0b9dea243c4ee5",
+    "run_id": "glm53-composed-profile16k-157-20261013-r1"
+  }
+}

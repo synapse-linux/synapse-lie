@@ -1,5 +1,63 @@
 <!-- SPDX-License-Identifier: MIT -->
-# GLM Q2: cost of the selected 454 tok/s composition
+# GLM Q2: selected-composition kernel costs
+
+## Current 467.560 PP / 14.480 AR TG composition
+
+The exact selected original-antirez-Q2 control binary (`e49f4961…`) was
+profiled twice on `.157` with the fixed 16,384 physical IDs, C1,
+chunk2048, context16512, TG128, cache off and MTP off. Both requests,
+independent review and external five-FD release verification exited 0;
+58/58 collected hashes verify against the saved archive and pinned local
+inputs. Both generated-token sequences match. The separately measured,
+**unprofiled** reference remains **467.560 PP / 14.480 ordinary AR TG
+tok/s**. The instrumented requests measured 466.904/466.534 PP and
+13.943/14.038 TG tok/s; their kernel sums are diagnostic attribution,
+not rates to substitute for the unprofiled reference.
+
+| Prefill family | Mean GPU kernel seconds/request | Share of 34.892 s kernel sum | Next discriminating experiment |
+| --- | ---: | ---: | --- |
+| Routed IQ2_XXS gate/up | 6.382 | 18.3% | Measure reached BN128 decoder/scale traffic and LDS bank behavior; its wave-private weight and two-bank activation schedule is already present. |
+| Dense original Q8_0 I8 WMMA | 4.431 | 12.7% | Compare exact reached shapes against a *tuned* transient-F16 rocBLAS solution including Q8 unpack, input packing and output conversion; the default HIPBLAS solution lost. |
+| DSA sparse PV | 3.943 | 11.3% | Inspect probability/value reuse and scratch at the selected two-pass geometry; keep QK and PV costs distinct. |
+| Routed Q2_K down | 3.707 | 10.6% | Change work/layout only with a spill-free BN64 implementation; the earlier four-wave port allocated private scratch and lost. |
+| Flash chunk KDA | 3.533 | 10.1% | Inspect remaining inverse/finish work after the selected packing change. |
+| mHC and normalization | 2.994 | 8.6% | Identify remaining materialization at its actual consumer boundary. |
+| Q4_K projections | 2.799 | 8.0% | Inspect original-format MMQ unpack/load behavior on its reached KDA shapes. |
+| DSA sparse QK | 2.204 | 6.3% | Compare selected-key score tiles and scratch traffic with Kyojin's two-pass geometry. |
+
+IQ2 and Q2 together cost **10.090 s**, or **28.9%** of prefill kernel time.
+This is an upper bound on work in those families, not a realizable saving.
+The 600 PP tok/s milestone requires whole-request prefill to fall from
+**35.042 s to 27.307 s** (7.735 s, 22.1% of current latency). No single
+minor launch reduction can close that gap.
+
+| Decode family or reached Q8 shape | Mean GPU kernel seconds/128 tokens | Calls/trace |
+| --- | ---: | ---: |
+| Q8 decode pipeline K4096 | 1.781 | 16,000 |
+| Routed IQ2_XXS vectors | 1.356 | 10,752 |
+| Q4_K vectors | 0.791 | 8,704 |
+| Q8 decode pipeline K8192 | 0.735 | 4,352 |
+| Other original-Q8 vectors | 0.606 | 29,184 |
+| BF16/F32 vectors | 0.606 | 11,008 |
+| Routed Q2_K vectors | 0.551 | 5,376 |
+| Q8 decode pipeline K16384 | 0.486 | 1,408 |
+| Q8 decode pipeline K2048 | 0.226 | 5,376 |
+
+The four Q8 pipeline shapes sum to **3.228 s**; with other Q8 vectors the
+family sums to **3.834 s**, **45.9%** of the mean **8.352 s** decode kernel
+sum. K4096 alone is 21.3%. This makes a shape-specific original-Q8 decode
+schedule the first decode experiment. It must improve end-to-end ordinary
+AR TG, because the earlier two-row K4096 and triple-group variants reduced
+or rearranged loads but lost in whole-request tests. Grouped Q8_1 input is
+already packed once per projection group, so another identical packing cache
+would duplicate an existing optimization.
+
+The current profile replaces the old 454 tok/s composition for priority
+ranking. It does not measure Kyojin on the same model pack or establish a
+cross-engine speedup ratio. The archive, exact plan, closure and per-kernel
+decode attribution are in the [machine-readable result](../config/glm53-composed-profile16k-157-20261013-r1-results.json).
+
+## Historical 454 tok/s composition
 
 Two `rocprofv3` traces on `.157` used the exact selected original-antirez-Q2
 `synapse-lie-bench` binary, 16,384 physical prompt IDs, C1, chunk2048,

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Profile the selected 454-tok/s 16K original-GLM binary on .157."""
+"""Profile a frozen selected 16K original-GLM binary on .157."""
 
 import base64
 import datetime as dt

@@ -94,7 +94,7 @@ def main():
         "schema": "synapse-lie.glm53-prefill-kernel-cost-review.v1",
         "SPDX-License-Identifier": "MIT",
         "passed": True,
-        "scope": "Two profiled 16K C1 requests using the exact selected 454.048-tok/s candidate binary; diagnostic stage costs, not canonical unprofiled throughput or quality qualification.",
+        "scope": "Two profiled 16K C1 requests using the exact binary in the frozen plan; diagnostic stage costs, not canonical unprofiled throughput or quality qualification.",
         "input_geometry": {"physical_tokens": 16384, "chunks": 8, "chunk_tokens": 2048,
                            "tg": 128, "cache": "off", "mtp": "off"},
         "output_ids_repeat_between_profile_runs": output_hashes[0] == output_hashes[1],

@@ -4,9 +4,9 @@
 The selected original-antirez-Q2 16K C1 screen runs at 467.560 PP tok/s and
 14.480 ordinary AR TG tok/s. At 16,384 prompt tokens, 600 PP tok/s requires
 reducing the 35.042 s prefill to 27.307 s: 7.735 s, or 22.1% of current
-latency. The saved 454 tok/s profile attributes 6.394 s to routed IQ2_XXS
-gate/up and 3.914 s to Q2_K down. These are *older-composition diagnostic*
-costs; they are not the cost of the 467 tok/s binary or projected savings.
+latency. A fresh profile of that exact selected binary attributes **6.382 s**
+to routed IQ2_XXS gate/up and **3.707 s** to Q2_K down per 16K request.
+These instrumented GPU costs rank work; they are not projected savings.
 
 ## Corrected source audit
 
@@ -55,10 +55,10 @@ counts cannot be converted into a time ratio or a bandwidth diagnosis.
 
 ## Next measurable sequence
 
-1. Obtain a fresh **467 tok/s composition** kernel trace on the fixed original
-   16K physical IDs, C1/chunk2048/TG128/cache0/no-MTP. Attribute IQ2, Q2,
-   dense Q8 and sparse QK/PV again. The saved 454 tok/s trace ranks suspects
-   but cannot decide which one now consumes the missing 7.735 s.
+1. The fresh **467 tok/s composition** profile is complete on the fixed
+   original 16K physical IDs, C1/chunk2048/TG128/cache0/no-MTP. IQ2/Q2
+   together cost 10.090 s; dense Q8 costs 4.431 s and sparse QK/PV together
+   6.147 s of instrumented GPU time. [Exact cost table](GLM53-CURRENT-PROFILE-20261013.md).
 2. For a reached hot shape, compare Kyojin's remaining mechanism at the
    **whole-operator** boundary: swizzled LDS for original IQ2/Q2,
    shape-tuned rocBLAS for transient original Q8, or a measured change to

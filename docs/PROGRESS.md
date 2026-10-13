@@ -1,5 +1,26 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## Selected 467 tok/s GLM original-Q2 kernel profile — 2026-10-13
+
+The exact selected `e49f4961…` binary from the unchanged control of the
+corrected KDA F16 screen completed two original-antirez-Q2 16K C1,
+chunk2048/TG128/cache0/no-MTP `rocprofv3` requests on `.157`. Both profiled
+requests, independent review, five-FD workload closure and external release
+verification exited 0. The archived raw data and four staged local inputs
+passed **58/58** hash checks. Mean instrumented GPU kernel sums were 34.892 s
+prefill and 8.352 s decode per 128 tokens. Routed IQ2/Q2 cost 6.382/3.707 s;
+dense Q8 I8 4.431 s; sparse PV/QK 3.943/2.204 s; KDA 3.533 s. Four reached
+Q8 decode-pipeline K shapes cost 3.228 s, including 1.781 s at K4096; other
+Q8 vectors add 0.606 s. The independent unprofiled control remains
+**467.560 PP / 14.480 AR TG tok/s**; profiler timing is not substituted for
+that benchmark. The selected path already has Kyojin-style wave-private
+MoE weights and two-bank activation staging. Next PP work targets a changed
+reached-shape layout or tuned full Q8 operator; next AR work targets the
+reached K4096 Q8 pipeline while preserving original Q8_0/Q8_1 bytes.
+No GLM `.157` job, FD, lease, waiter, reservation or future grant remains.
+[Full current cost table](GLM53-CURRENT-PROFILE-20261013.md),
+[machine-readable result](../config/glm53-composed-profile16k-157-20261013-r1-results.json).
+
 ## GLM KDA F16 original-Q4_K/Q8_0 16K screen — 2026-10-13
 
 The corrected KDA Q/K/V F16 producer/consumer path completed four original

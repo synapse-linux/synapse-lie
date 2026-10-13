@@ -3,7 +3,10 @@
 The [detailed Kyojin convergence roadmap](docs/GLM53-KYOJIN-CONVERGENCE-ROADMAP.md) lays out the PP, plain-AR decode and separate MTP targets, with Q2-specific ports and phase-only promotion rules. The [complete kernel-cost roadmap](docs/GLM53-KYOJIN-PORT-ROADMAP.md#complete-current-cost-roadmap--2026-10-12) maps all 89 saved-profile prefill/decode kernel entries and cross-references historical traces, whole-model comparisons, phase-specific screens and published Kyojin rates. The [full kernel map](docs/figures/glm53-all-kernel-roadmap-20261012.csv) retains both traces and call counts. The [IQ2 depth-two prefetch screen](docs/GLM53-IQ2-PREFETCH-DEPTH2.md) did not improve matched 16K prefill and is not promoted.
 
 The latest [selected-binary cost profile](docs/GLM53-CURRENT-PROFILE-20261013.md)
-ranks the remaining original-Q2 16K prefill and decode kernels. The matched
+ranks the remaining original-Q2 16K prefill and decode kernels on the exact
+467.560 PP / 14.480 AR TG control binary. Routed IQ2/Q2 cost 10.090 s of
+prefill GPU time; Q8 decode pipelines plus other Q8 vectors cost 3.834 s
+per 128 tokens. The matched
 original-IQ2 [CTA table-staging screen](config/glm53-iq2-lds-table-core16k-157-20261013-r1-results.json)
 measured 455.252→444.084 PP tok/s; the opt-in switch stays off.
 The [KDA output-packing path](docs/PROGRESS.md) combines prefill KDA
@@ -18,7 +21,7 @@ The corrected [Kyojin MoE path audit](docs/GLM53-MPW2-ORIGINAL-BLOCK-PORT.md)
 shows that the selected original IQ2_XXS/Q2_K prefill kernels already use
 wave-private weights and double-buffered activations. Remaining candidates
 concern reached-shape layout/occupancy, tuned dense Q8 GEMM and the already
-two-pass sparse QK/PV; a fresh profile of the current composition is needed.
+two-pass sparse QK/PV; the current composition profile is now linked above.
 An opt-in [original-Q8 reconstruction/GEMM candidate](docs/GLM53-CURRENT-PROFILE-20261013.md)
 adapts Kyojin's temporary F16 plus ROCm library-GEMM schedule to two reached
 GLM prefill shapes. It retains original Q8_0 weights and the existing decode
