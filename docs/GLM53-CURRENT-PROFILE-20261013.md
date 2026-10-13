@@ -162,10 +162,13 @@ Eliminating the measured 0.138 s output-widening pass would still require
 about **36.1%** GEMM savings, assuming no new output-store cost. Kyojin's
 20–35% improvement is reported for its own EXL3 shapes and does not prove
 either threshold on LIE's original Q8_0 layout. A bounded operator-level
-solution scan on the two reached LIE shapes should precede another full-model
-ABBA; include Q8 unpack, input narrowing, output format and GEMM in the
-comparison. This makes a negative default HIPBLAS result actionable without
-spending a model window on a tuner that cannot beat the complete operator.
+solution scan on the two reached LIE shapes was completed on `.157`:
+**7.49%** combined GEMM gain, far below the **40.56%** full-operator gate.
+The tuned route therefore stays OFF without another full-model ABBA.
+Its frozen probe skipped the output-bit comparison for negative signed
+rocBLAS indices; the timing remains useful, but numerical equivalence is
+unmeasured. The source/reviewer are corrected for any later use.
+[Operator screen](../config/glm53-q8-rocblas-scan-157-20261013-r1-results.json).
 The original unpadded local pair was replaced before GPU qualification because
 it missed Kyojin's ROCm input pitch. Its r1 receipt remains historical;
 the [current matched local build receipt](../config/glm53-q8-recon-hgemm-codegen-20261013-r2.json)

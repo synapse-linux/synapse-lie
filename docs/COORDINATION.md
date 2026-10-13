@@ -6750,3 +6750,22 @@ ports 8000/19880 free, unchanged model stat and all five original locks
 reacquired/released. No GLM job, FD, lease, waiter, reservation or future
 grant remains on `.157`; a new GPU window needs fresh coordination.
 [Result](../config/glm53-iq2-uniform-tiles-core16k-157-20261013-r1-results.json).
+
+The later `glm53-q8-rocblas-scan-157-20261013-r1` used frozen plan SHA256
+`2ef4bbf547418f2b34be81b2d47cf9a0913fe73d91a4db87556de471a97a15f9`.
+Q2/main's exact non-use declaration was read and hash verified; START and
+FINE notices were delivered to Q2/main, Qwen3.6 and Point. Runtime acquired
+five original FDs before staging one isolated scan binary. One masked
+preflight, two bounded synthetic-operand GPU commands and independent timing
+review exited 0; all 28 collected hashes verify. The timing gain was 7.49%
+GEMM-only, below the saved 40.56% full-operator gate. A signed-index bug
+skipped output comparison; the numerical diagnostic is explicitly invalid.
+Strong closure SHA256 is
+`48f53b3eb11a6e96653b858d18dde162bf15d209a699061107c73ed19d1fe550`;
+five-FD release SHA256 is
+`c632ee090307b85ed3cc6a83795584b43fe42e04d9675b495ccf6335e3124ecf`.
+The external checker exited 0: two empty owned-process scans, empty KFD,
+free ports 8000/19880, unchanged model stat and all five original locks
+reacquired/released. No `.157` GLM job, FD, lease, waiter, reservation or
+future grant remains. A later GPU window needs fresh coordination.
+[Measured result](../config/glm53-q8-rocblas-scan-157-20261013-r1-results.json).

@@ -34,7 +34,13 @@ scan on the two reached original-Q8 shapes comes before another full-model
 window. Kyojin's improvement on EXL3 cannot be credited to these shapes.
 The [bounded operator probe](GLM53-Q8-ROCBLAS-SCAN.md) now implements that
 scan with LIE's exact GEMM layout and an independent result reviewer;
-its local GPU-masked build passes and the `.157` measurement is pending.
+its `.157` synthetic-operand screen found only **7.49%** combined GEMM gain
+on the two reached shapes, versus **40.56%** needed to tie the saved full
+operator with conversion costs held fixed. Keep this tuner OFF. Valid
+negative rocBLAS solution indices caused the frozen probe to skip its
+output-bit comparison; the timing stands, numerical equivalence is untested,
+and the tool/reviewer have been corrected without rerunning GPU work.
+[Measured screen](../config/glm53-q8-rocblas-scan-157-20261013-r1-results.json).
 
 The next isolated KDA transfer is `LIE_GLM53_KDA_QKV_F16`: retain original
 Q4_K Q/K and Q8_0 V weights, using pinned MMQ and Q8_1/BK4 WMMA respectively,
@@ -292,19 +298,19 @@ screen; do not re-run a workload just to repair its local evidence path.
    conversion, and **0.138 s** to output widening. The diagnostic dense
    path is about **1.255 s** slower than the separate selected-control
    trace, agreeing in sign and scale with the matched unprofiled ABBA loss.
-   Kyojin's per-shape rocBLAS solution search remains untested, but its
+   Kyojin's per-shape rocBLAS solution search has now been screened on the
+   two reached original-Q8 shapes, but its
    cited 20–35% gains for EXL3 shapes would save only 0.619–1.083 s if
    they transferred directly to this 3.096 s GEMM; do not assume they do.
    The diagnostic 1.255 s dense-path deficit would require a **40.5%**
    improvement in that GEMM for tuning alone to break even with selected
    W8A8. Even a hypothetical 35% library win plus the measured upper bound
    of 0.102 s saved by a 2 GiB stable reconstruction cache still leaves
-   about 0.07 s of the deficit. This does not rule out a stronger rocBLAS
-   solution, but it puts a bounded solution probe behind the larger current
-   IQ2 and DSA costs; do not spend a full original-model ABBA window on a
-   solution that misses the operator-level break-even threshold.
-   Kyojin's EXL3 representation and
-   rates are not a prediction for Q8_0.
+   about 0.07 s of the deficit. The measured 7.49% GEMM-only rocBLAS solution
+   gain also misses the 40.56% gate. Do not spend a full original-model ABBA
+   window on this measured solution. A fundamentally different Q8 reuse or
+   fusion mechanism remains open, after the larger routed IQ2 and DSA costs.
+   Kyojin's EXL3 representation and rates are not a prediction for Q8_0.
    Kyojin also has an opt-in prefill reconstruction cache (`hadP`, default
    OFF), keyed by weight identity across outer chunks. The selected LIE trace
    has 272 calls per reached BK4 shape over eight 2K chunks. The independent

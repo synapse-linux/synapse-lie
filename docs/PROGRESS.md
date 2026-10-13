@@ -1,15 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 
-## Kyojin rocBLAS original-Q8 operator scan prepared — 2026-10-13
+## Kyojin rocBLAS original-Q8 operator scan completed — 2026-10-13
 
 The missing Kyojin per-shape ROCm solution search now has a first-party
 isolated HIP probe for LIE's two reached original-Q8 reconstruction GEMM
 shapes, with the same F16/F32 types and K+64 input pitch. GPU-masked
-compilation and deterministic build-info pass. No GPU scan or model run has
-been performed for this probe yet. The saved full-request cost implies a
-40.55% GEMM reduction merely to tie native Q8, so the scan is the gate
-before porting a tuner into the executor.
-[Scope and source mapping](GLM53-Q8-ROCBLAS-SCAN.md).
+compilation and deterministic build-info pass. The `.157` five-FD operator
+screen completed both shapes and independent timing review with exit 0;
+all 28 collected hashes verify. Across 66 valid solutions on each shape,
+the weighted GEMM gain was **7.49%**, below the **40.56%** saved full-operator
+break-even. Keep the tuner OFF and spend the next original-model window on
+routed IQ2 or DSA, not this exact Q8 reconstruction route. Negative signed
+solution indices exposed a skipped output-bit comparison in the frozen probe;
+zero differences in that log are *not* numerical evidence. The local source
+and reviewer now require an explicit performed flag. Strong closure,
+five-FD release and external post-release verification passed; `.157` is free.
+[Result and source mapping](GLM53-Q8-ROCBLAS-SCAN.md).
 
 ## Original-IQ2 ordered decode selected — 2026-10-13
 

@@ -53,6 +53,11 @@ adapts Kyojin's temporary F16 plus ROCm library-GEMM schedule to two reached
 GLM prefill shapes. It retains original Q8_0 weights and the existing decode
 route. Matched local builds and C17/sanitizer fixtures pass; its matched
 16K model screen measured 452.568→436.578 PP tok/s and keeps it OFF.
+Its later [per-shape rocBLAS scan](docs/GLM53-Q8-ROCBLAS-SCAN.md) measured
+only **7.49% GEMM-only gain** against a **40.56%** full-operator break-even;
+the native Q8 route remains selected. The frozen scan skipped its numerical
+comparison for valid negative rocBLAS indices; that diagnostic is explicitly
+unqualified and the probe/reviewer are corrected.
 The matched
 original-Q2 16K wave-router pair improves batched prefill
 **441.780→454.048 tok/s (+2.777%)**. A separate decode-only pair improves

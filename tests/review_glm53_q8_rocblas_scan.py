@@ -70,22 +70,27 @@ def main():
                 raise ValueError(f"{tag}: finalist set differs from first screen")
         fastest_default = min(row["ms"] for row in defaults)
         best = fastest_default
-        winner = -1
+        winner = 0
+        winner_is_default = True
         for index in expected_finalists:
             times = [row["ms"] for row in finalists if row["index"] == index and row["ms"] > 0]
             if times and min(times) < best:
                 winner, best = index, min(times)
+                winner_is_default = False
         if (end.get("shape") != shape or end.get("winner") != winner or
+                end.get("winner_is_default") is not winner_is_default or
                 not close(end.get("default_ms", -1), fastest_default) or
                 not close(end.get("winner_ms", -1), best) or
                 not close(end.get("gemm_gain_percent", -1), (1 - best / fastest_default) * 100) or
                 end.get("quality_gate_used") is not False or
+                end.get("output_comparison_performed") is winner_is_default or
                 not 0 <= end.get("output_bits_different", -1) <= end.get("output_values", -1) == m * 2048):
             raise ValueError(f"{tag}: aggregate or numerical diagnostic inconsistent")
         rows.append({"shape": shape, "k": k, "rows": m,
                      "solution_count": head["solutions"], "valid_solution_count": len(valid),
                      "default_ms": fastest_default, "winner_index": winner,
                      "winner_ms": best, "gemm_gain_percent": end["gemm_gain_percent"],
+                     "output_comparison_performed": end["output_comparison_performed"],
                      "output_bits_different": end["output_bits_different"],
                      "output_values": end["output_values"],
                      "raw_solution_count": len(solutions)})

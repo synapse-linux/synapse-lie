@@ -179,15 +179,18 @@ int main(int argc, char **argv) {
                         round, screened[i].solution, trial);
         }
     }
-    int winner = -1; // -1 is the HIPBLAS default; solution index 0 is valid.
+    // rocBLAS solution indices are signed: negative values are valid too.
+    int winner = 0;
+    bool winner_is_default = true;
     float winner_ms = default_best;
     for (size_t i = 0; i < finalists; ++i)
         if (finalist_best[i] < winner_ms) {
             winner = screened[i].solution;
+            winner_is_default = false;
             winner_ms = finalist_best[i];
         }
     size_t changed = 0;
-    if (winner >= 0) {
+    if (!winner_is_default) {
         require(baseline(), "default HIPBLAS reference failed");
         hip(hipMemcpyAsync(reference, output, output_count * sizeof(__half),
                            hipMemcpyDeviceToDevice, stream), "capture default result");
@@ -200,10 +203,11 @@ int main(int argc, char **argv) {
                       hipMemcpyDeviceToHost), "copy selected result");
         for (size_t i = 0; i < output_count; ++i) changed += original[i] != selected[i];
     }
-    std::printf("{\"event\":\"complete\",\"shape\":\"%s\",\"solutions\":%d,\"valid_solutions\":%zu,\"default_ms\":%.9g,\"winner\":%d,\"winner_ms\":%.9g,\"gemm_gain_percent\":%.9g,\"output_bits_different\":%zu,\"output_values\":%zu,\"quality_gate_used\":false}\n",
+    std::printf("{\"event\":\"complete\",\"shape\":\"%s\",\"solutions\":%d,\"valid_solutions\":%zu,\"default_ms\":%.9g,\"winner\":%d,\"winner_is_default\":%s,\"winner_ms\":%.9g,\"gemm_gain_percent\":%.9g,\"output_comparison_performed\":%s,\"output_bits_different\":%zu,\"output_values\":%zu,\"quality_gate_used\":false}\n",
                 argv[2], int(count), screened.size(), default_best, winner,
+                winner_is_default ? "true" : "false",
                 winner_ms, (1.0f - winner_ms / default_best) * 100.0f,
-                changed, output_count);
+                winner_is_default ? "false" : "true", changed, output_count);
     std::fflush(stdout);
     roc(rocblas_destroy_handle(rocblas), "destroy rocBLAS handle");
     require(hipblasDestroy(hipblas) == HIPBLAS_STATUS_SUCCESS, "destroy HIPBLAS handle");
