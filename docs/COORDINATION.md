@@ -1,5 +1,18 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark GDN convention qualification — October 13, 2026
+
+Frozen plan `1481d39baba67a77fb25fc897051e17f3b9d2e69c07de73691ebe20f2a7e1231`
+completed build,40 serial numerical cases and4 exact2048 quality cases with
+exit0 under original66306:35395086 EX|NB lease custody. Quality acceptance is
+partial; command success is not a semantic certificate. Collected hashes
+verify; independent closure `acd7f1f061c0ad3b52f98f094710c873729d9f060be5641b6c85ec94b1957e41` confirms two
+empty owned-process/container/compute scans, unchanged original model metadata
+and released lease. GPU54°C max, fan step5/12, zero thermal violations.
+No .157 use, model payload hash/conversion, foreign termination, outstanding
+owned job/reservation or future grant. Any next window needs fresh admission.
+
+
 ## Dedicated Spark text-quality diagnosis — October 13, 2026
 
 The four paired exact2048 recipe quality cases completed under plan

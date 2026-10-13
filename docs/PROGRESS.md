@@ -2,6 +2,41 @@
 
 # Development progress
 
+## SP16 GDN correction passes CUDA; text coherence restored — October 13, 2026
+
+The folded-A/tiled-head GGUF correction builds successfully on dedicated .158.
+The existing scalar GPU oracle passes20 cases in GGUF mode and20 in unchanged
+TensorFold mode, spanning24/48 heads, prefill/decode, replay, chunk/graph
+identity, immutable inputs and guarded faults. Maximum GGUF tolerance ratios
+are0.00160 for recurrent state and0.25563 for outputs (acceptance limit1).
+The standalone GDN fixture is now also built under LIE_QWEN4EXP_GPU_TESTS,
+without enabling unrelated BUILD_TESTING targets.
+
+Four original-GGUF natural-language cases at exactly2048 input/chunk and512
+output tokens now produce coherent topical text. This is **partial task
+acceptance**, not a broad quality pass: SPSC and library responses truncate
+at512; the library answer also contains a sorting-reasoning error. The weather
+answer completes at430 tokens. The key-location answer quotes the exact
+sentence and ends at10 tokens but omits the requested memo rewrite. Both EOS
+positions are assessed before the benchmark's forced continuation to512.
+SP16 stays open and shared-Q8 vector default promotion remains withheld.
+
+These quality runs have no warmup and only one trial per distinct prompt;
+their timings are not a matched gain comparison. Next compare the baseline
+and shared-Q8 candidate with the GDN correction applied to both, always at
+fixed2048/chunk2048; never promote speed against the broken forward.
+Cohort/tree CUDA builds, but this numerical run covers serial execution only;
+cohort numerical qualification remains separate.
+
+Evidence: `evidence/qwen38-ds4-gdn-convention-gpu2048-20261013-r1/` (`numeric-review.json`, `responses.txt`,
+`semantic-review.json`, collected hashes and independent closure). Candidate
+binary SHA256 `2e0bad3d20f13f69b14f0838548b4f5392d81733c7fd9b5f3a08bdbf3ae18986`.
+Plan `1481d39baba67a77fb25fc897051e17f3b9d2e69c07de73691ebe20f2a7e1231`;
+closure `acd7f1f061c0ad3b52f98f094710c873729d9f060be5641b6c85ec94b1957e41`. All commands exit0. Maximum54°C,
+fan step5/12, zero violations, original model stat unchanged, lease released.
+No remaining owned process/container/compute client, no future grant.
+
+
 ## SP16 GGUF GDN convention correction — October 13, 2026
 
 Static comparison against pinned DS4 `gdn_prep`/`gdn_scan` identified two

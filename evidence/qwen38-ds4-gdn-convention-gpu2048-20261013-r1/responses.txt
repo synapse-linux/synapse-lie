@@ -1,0 +1,71 @@
+case-0 / candidate
+Question: Explain how a lock-free ring buffer can pass messages between one writer and one reader without a mutex.
+EOS: False; tokens: 512
+A lock-free ring buffer (also known as a Single-Producer Single-Consumer or SPSC queue) achieves thread safety without mutexes by relying on **atomic operations** and **memory ordering guarantees** provided by the CPU and compiler.
+
+Here is the step-by-step logical deduction of how this works.
+
+### 1. The Core Concept: Separation of Concerns
+In a standard queue, a mutex protects the entire data structure. In a lock-free SPSC queue, we split the state into two distinct parts:
+*   **The Producer (Writer)** only modifies the `write_index` (head).
+*   **The Consumer (Reader)** only modifies the `read_index` (tail).
+
+Because they modify different variables, they do not need to lock the same resource. The challenge is ensuring that when the Consumer reads data, it sees the data the Producer wrote, and when the Producer writes data, it doesn't overwrite data the Consumer hasn't read yet.
+
+### 2. The Data Structure
+The buffer consists of:
+1.  A fixed-size array of slots (e.g., `T buffer[N]`).
+2.  An atomic `write_index` (owned by the Producer).
+3.  An atomic `read_index` (owned by the Consumer).
+
+### 3. The Producer (Writer) Logic
+The Producer wants to write a message. It must ensure it does not overwrite data that the Consumer has not yet read.
+
+**Steps:**
+1.  **Calculate Next Index:** The Producer calculates `next_write = (write_index + 1) % N`.
+2.  **Check for Fullness:** It compares `next_write` against the `read_index`.
+    *   If `next_write == read_index`, the buffer is full. The Producer must wait or fail.
+    *   *Crucial Detail:* The Producer reads the `read_index` using an **atomic load**.
+3.  **Write the Data:** If there is space, the Producer writes the message into `buffer[write_index]`.
+4.  **Publish the Index:** The Producer updates `write_index` to `next_write` using an **atomic store**.
+
+**Why this is safe:**
+*   The Producer never touches `read_index` (except to read it).
+*   The Producer never touches `buffer[read_index]` unless the buffer is empty (which is safe).
+*   The atomic store of `write
+
+case-1 / candidate
+Question: A librarian has to shelve a cart of books that are already in call-number order. Describe a practical way to merge them into the stacks and what goes wrong if two carts arrive at once.
+EOS: False; tokens: 512
+A practical way to merge a single cart of books (already in call-number order) into the main stacks is to use a **sequential insertion method** that leverages the existing order of both the cart and the stacks. Here’s how it works:
+
+### Practical Merging Method (Single Cart)
+1. **Start at the beginning of the cart**: Take the first book (lowest call number).
+2. **Find its position in the stacks**: Use the call number to locate the correct shelf location. Since the stacks are ordered, you can use binary search or linear scan depending on shelf organization.
+3. **Insert the book**: Place it in the correct spot. If the shelf is full, shift subsequent books right to make space.
+4. **Proceed to the next book**: Because the cart is already sorted, the next book will have a higher call number than the previous one. This means you can start searching from the position where you just inserted the last book, rather than restarting from the beginning of the stacks. This significantly reduces search time.
+5. **Repeat until the cart is empty**.
+
+This method is efficient because the sorted order of the cart allows for **incremental searching**, avoiding redundant scans of the stacks.
+
+### What Goes Wrong if Two Carts Arrive at Once?
+If two carts arrive simultaneously, the simple sequential insertion method breaks down due to **interleaving and ordering conflicts**:
+
+1. **Loss of Global Order**: Each cart is internally sorted, but the two carts are not merged with each other. If you process Cart A completely first, then Cart B, you may insert books from Cart B into positions that should have been occupied by books from Cart A (or vice versa), resulting in a disordered stack.
+2. **Inefficient Search**: If you try to merge both carts simultaneously without a proper merge algorithm, you lose the advantage of incremental searching. You may need to restart searches frequently, leading to O(n²) behavior instead of O(n).
+3. **Physical Space Issues**: Inserting books from two carts independently can cause repeated shifting of books in the stacks, increasing wear and tear, and potentially causing misshelving if shifts are not carefully managed.
+4. **Error-Prone Manual Merging**: Without a systematic approach, librarians may misplace books, especially when call numbers from the two carts are close together (e.g., Cart A has 100.1, Cart B has 100.2,
+
+case-2 / candidate
+Question: Write a few paragraphs on why weather forecasts get worse further into the future, using the idea of sensitive dependence rather than a list of model names.
+EOS: True; tokens: 430
+The degradation of weather forecasts over time is fundamentally rooted in the chaotic nature of the atmosphere, a phenomenon often described as sensitive dependence on initial conditions. The atmosphere is a complex, non-linear system where tiny variations in the starting state—such as a slight difference in temperature, pressure, or humidity at a specific point—can grow exponentially as the system evolves. Because we can never measure the current state of the atmosphere with perfect precision, there is always a small margin of error in our initial data. In a chaotic system, these minute errors do not remain small; instead, they amplify rapidly, leading to vastly different outcomes as time progresses. This means that even if our mathematical models were perfect, the inherent uncertainty in the starting conditions would eventually render long-term predictions meaningless.
+
+As the forecast horizon extends, the "butterfly effect" becomes increasingly dominant. In the short term, the large-scale forces driving weather patterns, such as high-pressure systems or jet streams, are strong enough to overwhelm small initial errors, allowing for relatively accurate predictions. However, as time moves forward, the cumulative effect of countless small-scale interactions—like local wind gusts or minor temperature fluctuations—begins to dominate the larger picture. These small-scale features, which are difficult to observe and model accurately, introduce noise that grows until it completely obscures the signal of the larger weather patterns. Consequently, the range of possible future states widens dramatically, turning a specific forecast into a broad probability distribution.
+
+Ultimately, the limit of predictability is not defined by the complexity of the equations we use, but by the physical reality of chaos. The atmosphere acts as a vast amplifier of uncertainty, where the distance between two similar initial states grows exponentially rather than linearly. This exponential divergence means that beyond a certain threshold—typically around one to two weeks for mid-latitude weather—the difference between two slightly different initial conditions becomes as large as the difference between completely unrelated weather scenarios. At this point, the forecast loses its deterministic value, not because the science is flawed, but because the system itself has become too sensitive to the imperfections of our knowledge to yield a reliable specific outcome.
+
+case-3 / candidate
+Question: You are editing a short memo that already contains this sentence: The spare key is taped under the third drawer. Quote that sentence, then rewrite the memo so a contractor can find the key without reading the rest.
+EOS: True; tokens: 10
+The spare key is taped under the third drawer.
