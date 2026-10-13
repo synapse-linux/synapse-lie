@@ -11941,3 +11941,23 @@ subsequent prefill-only selection; no decode gain is attributed to PV.
 Raw artifacts, release/closure evidence
 and the reproducible local review are retained under
 [`evidence/glm53-pv-lds-double-core16k-157-20261012-r2`](../evidence/glm53-pv-lds-double-core16k-157-20261012-r2/).
+
+### GLM paired-IQ2 BM128/BN128 prefetch candidate — 2026-10-13
+
+The selected 454 tok/s profile reaches a BM128/BN128 routed-IQ2 gate/up
+tile, while the earlier −0.469% depth-two prefetch screen tested BM256/BN64.
+An independent `LIE_GLM53_IQ2_PREFETCH_DEPTH2_BN128` option now applies the
+two-slot original-IQ2 raw-group ring only to the reached BM128/BN128 prefill
+kernel. The named profile and all defaults keep it OFF.
+
+On `.155`, GPU-masked `Release -O3` OFF/ON builds succeeded with 78 GLM
+options differing only in this switch. The OFF build has zero device-symbol
+differences from the saved measured control; ON changes one paired-IQ2 kernel
+symbol, 143→147 VGPR, 42→44 SGPR, no private bytes or spills, and unchanged
+32 static WMMA instructions. This is code-generation evidence, not a model
+performance result. The first local builds accidentally omitted
+`CMAKE_BUILD_TYPE=Release`; their alarming scratch/spill counts and two
+failed audit invocations are preserved as invalid preflight evidence, then
+corrected without using the model or GPU. A matched original-Q2 16K ABBA
+screen remains pending a new `.157` window after Q2 closes.
+[Static receipt](../config/glm53-iq2-prefetch-bn128-codegen-20261013-r1.json).

@@ -6,6 +6,11 @@
 #ifndef LIE_GLM53_IQ2_ACT_FRAGMENT_PIPELINE
 #define LIE_GLM53_IQ2_ACT_FRAGMENT_PIPELINE 0
 #endif
+#ifndef LIE_GLM53_IQ2_PREFETCH_DEPTH2_BN128
+#define LIE_GLM53_IQ2_PREFETCH_DEPTH2_BN128 0
+#endif
+#define LIE_GLM53_IQ2_PREFETCH_RING \
+  (LIE_GLM53_IQ2_PREFETCH_DEPTH2 || LIE_GLM53_IQ2_PREFETCH_DEPTH2_BN128)
 constexpr std::size_t kRoutedTileTokens = 16;
 
 struct Q4KBlock {
@@ -151,8 +156,10 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
   static_assert(!kStoreHalf || kScaled);
   constexpr bool kIQ2 = kType == WeightType::kIQ2_XXS;
   constexpr bool kIQ2PrefetchDepth2 =
-      LIE_GLM53_IQ2_PREFETCH_DEPTH2 && kIQ2 && kPair && BM == 256 &&
-      (BN == 64 || BN == 80);
+      kIQ2 && kPair &&
+      ((LIE_GLM53_IQ2_PREFETCH_DEPTH2 && BM == 256 &&
+        (BN == 64 || BN == 80)) ||
+       (LIE_GLM53_IQ2_PREFETCH_DEPTH2_BN128 && BM == 128 && BN == 128));
   constexpr int kIQ2PrefetchSlots = kIQ2PrefetchDepth2 ? 2 : 1;
   constexpr bool kIQ2ActFragmentPipeline =
       LIE_GLM53_IQ2_ACT_FRAGMENT_PIPELINE && kIQ2 && kPair &&
@@ -254,7 +261,7 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
   // stage is committed, so nothing waits on the loads before the compute.
   uint4 f_codes[kWaveRowTiles];
 #if LIE_GLM53_IQ2_COMPACT_PREFETCH
-#if LIE_GLM53_IQ2_PREFETCH_DEPTH2
+#if LIE_GLM53_IQ2_PREFETCH_RING
   // Keep each stage in a separate per-thread array. Runtime indexing into a
   // combined [slot][row] array makes ROCm materialize an 8 KiB LDS frame for
   // this 256-thread specialization.
@@ -274,7 +281,7 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
 #if LIE_GLM53_IQ2_SCALE_REUSE
   // IQ2's F16 superblock scale is unchanged across four BK=2 stages.
   float iq2_block_scale[kWaveRowTiles] = {};
-#if LIE_GLM53_IQ2_PREFETCH_DEPTH2
+#if LIE_GLM53_IQ2_PREFETCH_RING
   float iq2_stage_scale0[kWaveRowTiles];
   float iq2_stage_scale1[kWaveRowTiles];
 #else
@@ -359,7 +366,7 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
         // LDS commit, after current-stage WMMA has consumed its operands.
         uint2 encoded_group;
         __builtin_memcpy(&encoded_group, block + 2 + (sb32 % 8) * 8, 8);
-#if LIE_GLM53_IQ2_PREFETCH_DEPTH2
+#if LIE_GLM53_IQ2_PREFETCH_RING
         if (iq2_slot == 0)
           f_iq2_group0[u] = encoded_group;
         else
@@ -376,7 +383,7 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
           __builtin_memcpy(&d, block, 2);
           iq2_block_scale[u] = __half2float(d);
         }
-#if LIE_GLM53_IQ2_PREFETCH_DEPTH2
+#if LIE_GLM53_IQ2_PREFETCH_RING
         if (iq2_slot == 0)
           iq2_stage_scale0[u] = iq2_block_scale[u];
         else
@@ -387,7 +394,7 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
 #else
         __half d;
         __builtin_memcpy(&d, block, 2);
-#if LIE_GLM53_IQ2_PREFETCH_DEPTH2
+#if LIE_GLM53_IQ2_PREFETCH_RING
         if (iq2_slot == 0)
           f_iq2_d0[u] = d;
         else
@@ -572,21 +579,21 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
       std::uint32_t scale_bias = 0;
 #if LIE_GLM53_IQ2_COMPACT_PREFETCH
       if constexpr (kIQ2) {
-#if LIE_GLM53_IQ2_PREFETCH_DEPTH2
+#if LIE_GLM53_IQ2_PREFETCH_RING
         const uint2 group = iq2_slot == 0 ? f_iq2_group0[u]
                                           : f_iq2_group1[u];
 #else
         const uint2 group = f_iq2_group[0][u];
 #endif
 #if LIE_GLM53_IQ2_SCALE_REUSE
-#if LIE_GLM53_IQ2_PREFETCH_DEPTH2
+#if LIE_GLM53_IQ2_PREFETCH_RING
         const float block_scale = iq2_slot == 0 ? iq2_stage_scale0[u]
                                                 : iq2_stage_scale1[u];
 #else
         const float block_scale = iq2_stage_scale[0][u];
 #endif
 #else
-#if LIE_GLM53_IQ2_PREFETCH_DEPTH2
+#if LIE_GLM53_IQ2_PREFETCH_RING
         const __half d = iq2_slot == 0 ? f_iq2_d0[u] : f_iq2_d1[u];
 #else
         const __half d = f_iq2_d[0][u];

@@ -48,7 +48,7 @@ def normalize_pc_literals(lines):
     return result
 
 
-def inspect(binary, scratch):
+def inspect(binary, scratch, target_shape):
     copy = scratch / binary.name
     shutil.copyfile(binary, copy)
     command(LLVM / 'llvm-objdump', '--offloading', copy)
@@ -65,10 +65,10 @@ def inspect(binary, scratch):
                 offset = sym['st_value'] - section['sh_addr']
                 body = section.data()[offset:offset + sym['st_size']]
                 symbols.setdefault(sym.name, set()).add(digest(body))
-                if 'RoutedF16GEMMKernel' not in sym.name:
+                if not sym.name.startswith('_ZN17glm53_qwen_routed19RoutedF16GEMMKernel'):
                     continue
                 name = command(LLVM / 'llvm-cxxfilt', sym.name).strip()
-                if ', 256, 64, 2, true,' not in name:
+                if f', {target_shape[0]}, {target_shape[1]}, 2, true,' not in name:
                     continue
                 block = next(part for part in re.split(r'(?=^  - \.args:)', notes, flags=re.M)
                              if f'.name:           {sym.name}' in part)
@@ -84,7 +84,7 @@ def inspect(binary, scratch):
                                'sha256': digest(body), 'resources': resources,
                                'static_opcodes': selected})
     if len(routed) != 1:
-        raise ValueError(f'Expected one IQ2 paired BM256/BN64 kernel, found {len(routed)}')
+        raise ValueError(f'Expected one IQ2 paired BM{target_shape[0]}/BN{target_shape[1]} kernel, found {len(routed)}')
     return {'binary_sha256': digest(binary.read_bytes()), 'target_kernel': routed[0],
             'device_function_hashes': {k: sorted(v) for k, v in symbols.items()}}
 
@@ -94,14 +94,16 @@ def main():
     parser.add_argument('--control', required=True, type=Path)
     parser.add_argument('--candidate', required=True, type=Path)
     parser.add_argument('--output', required=True, type=Path)
+    parser.add_argument('--target-shape', choices=('256,64', '128,128'), default='256,64')
     args = parser.parse_args()
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(prefix='device-pair-', dir=args.output.parent) as tmp:
         root = Path(tmp)
         for arm in ('control', 'candidate'):
             (root / arm).mkdir()
-        control = inspect(args.control, root / 'control')
-        candidate = inspect(args.candidate, root / 'candidate')
+        target_shape = tuple(map(int, args.target_shape.split(',')))
+        control = inspect(args.control, root / 'control', target_shape)
+        candidate = inspect(args.candidate, root / 'candidate', target_shape)
         keys = set(control['device_function_hashes']) | set(candidate['device_function_hashes'])
         differences = sorted(key for key in keys if control['device_function_hashes'].get(key) !=
                              candidate['device_function_hashes'].get(key))
@@ -109,6 +111,13 @@ def main():
         non_target = {}
         for key in differences:
             if key == target:
+                continue
+            if (key not in control['device_function_hashes'] or
+                    key not in candidate['device_function_hashes']):
+                non_target[key] = {
+                    'control_present': key in control['device_function_hashes'],
+                    'candidate_present': key in candidate['device_function_hashes'],
+                }
                 continue
             before = symbol_asm(root / 'control', key)
             after = symbol_asm(root / 'candidate', key)

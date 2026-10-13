@@ -173,8 +173,13 @@ screen; do not re-run a workload just to repair its local evidence path.
    both screens. Both activation schedules stay OFF. The separate BM128/BN128
    original-IQ2 row/token geometry then measured **437.208→438.233 PP tok/s
    (+0.234%)** on its own ABBA pair and is selected for wide prefill in the
-   named profile. Confirm it in composition, then use the same original-format
-   scheduling method for Q2_K down and the remaining IQ2 K-loop cost.
+   named profile. The negative depth-two raw-weight result was for BM256/BN64,
+   so it does not measure the selected BM128/BN128 tile. A separate opt-in
+   BN128 ring now has a GPU-masked Release build: only the paired-IQ2
+   BM128/BN128 device symbol changes, with 143→147 VGPR, zero spills and
+   unchanged 32 static WMMA instructions. It remains OFF until a matched
+   original-model ABBA PP test; then apply the same original-format scheduling
+   method to Q2_K down and the remaining IQ2 K-loop cost.
 3. Test dense Q8/I8 output-row reuse on the top measured shapes; tune exact
    tile combinations while retaining Q8 block-scale/activation-pack costs.
 4. Re-profile DSA index and sparse PV at 128K. Index scores and sparse selected
@@ -230,7 +235,8 @@ composition; it does not retroactively erase measured speedups.
 ## What counts as progress
 
 The project is not at the target yet: 600 tok/s requires 39.99% over the
-canonical October 11 reference, or 35.82% over the latest 441.750 PP screen.
+canonical October 11 reference, or 32.14% over the latest selected 454.048 PP
+screen.
 No matched current LIE 8K/32K/64K/256K curve or plain-AR Kyojin reference
 exists. The accumulated AR gain to 13.599 tok/s remains visible even when an
 individual new candidate is slower. Small gains matter because the PP hot path has several

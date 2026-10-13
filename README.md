@@ -11,6 +11,11 @@ the wave router independently for batched prefill and one-token decode.
 [Prefill result](config/glm53-route-top8-wave-core16k-157-20261013-r1-results.json)
 and [decode result](config/glm53-route-top8-wave-decode-core16k-157-20261013-r1-results.json)
 remain separate from the historical 428.599 PP / 12.195 TG baseline.
+An opt-in depth-two prefetch for the currently selected BM128/BN128 IQ2 tile
+has a GPU-masked Release build and a target-only device-code change with no
+spills. It remains OFF until an original-model PP comparison; the earlier
+negative prefetch screen used a different BM256/BN64 tile.
+[Static audit](config/glm53-iq2-prefetch-bn128-codegen-20261013-r1.json).
 
 Before the BN128 selection, the GLM candidate composition measured
 **436.074 PP / 13.599 AR TG tok/s** on the original Q2 16K benchmark.

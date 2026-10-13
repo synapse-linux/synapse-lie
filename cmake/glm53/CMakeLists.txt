@@ -69,6 +69,7 @@ option(LIE_GLM53_Q8_DECODE_TRIPLE_LONG "Decode-only three-group lookahead for or
 option(LIE_GLM53_IQ2_SCALE_REUSE "Experimental original-IQ2 expert superblock scale reuse" OFF)
 option(LIE_GLM53_IQ2_COMPACT_PREFETCH "Experimental original-IQ2 compact half bytes and raw prefetch" OFF)
 option(LIE_GLM53_IQ2_PREFETCH_DEPTH2 "Experimental two-stage raw-IQ2 prefetch ring for paired BM256 prefill" OFF)
+option(LIE_GLM53_IQ2_PREFETCH_DEPTH2_BN128 "Experimental two-stage raw-IQ2 prefetch ring for paired BM128/BN128 prefill" OFF)
 option(LIE_GLM53_IQ2_ACT_FRAGMENT_PIPELINE "Prefill-only original-IQ2 LDS fragment lookahead for full BM256/BN64 tiles" OFF)
 option(LIE_GLM53_IQ2_PAIR80 "Experimental 80-token paired IQ2 expert tile" OFF)
 option(LIE_GLM53_IQ2_PAIR_BN128 "Experimental 128-token paired IQ2 tile with one output tile per wave" OFF)
@@ -219,6 +220,11 @@ if(LIE_GLM53_IQ2_PREFETCH_DEPTH2 AND NOT LIE_GLM53_IQ2_COMPACT_PREFETCH)
 endif()
 if(LIE_GLM53_IQ2_PREFETCH_DEPTH2 AND NOT LIE_GLM53_IQ2_PAIR_BM256)
   message(FATAL_ERROR "IQ2 prefetch depth 2 requires paired BM256 prefill")
+endif()
+if(LIE_GLM53_IQ2_PREFETCH_DEPTH2_BN128 AND
+   (NOT LIE_GLM53_BATCH_PREFILL OR NOT LIE_GLM53_IQ2_COMPACT_PREFETCH OR
+    NOT LIE_GLM53_IQ2_PAIR_BN128))
+  message(FATAL_ERROR "IQ2 BN128 prefetch depth 2 requires compact paired BN128 batched prefill")
 endif()
 if(LIE_GLM53_IQ2_ACT_FRAGMENT_PIPELINE AND
    (NOT LIE_GLM53_BATCH_PREFILL OR NOT LIE_GLM53_IQ2_PAIR_BM256))
@@ -473,6 +479,7 @@ if(LIE_GLM53_HIP)
       LIE_GLM53_IQ2_SCALE_REUSE=$<BOOL:${LIE_GLM53_IQ2_SCALE_REUSE}>
       LIE_GLM53_IQ2_COMPACT_PREFETCH=$<BOOL:${LIE_GLM53_IQ2_COMPACT_PREFETCH}>
       LIE_GLM53_IQ2_PREFETCH_DEPTH2=$<BOOL:${LIE_GLM53_IQ2_PREFETCH_DEPTH2}>
+      LIE_GLM53_IQ2_PREFETCH_DEPTH2_BN128=$<BOOL:${LIE_GLM53_IQ2_PREFETCH_DEPTH2_BN128}>
       LIE_GLM53_IQ2_ACT_FRAGMENT_PIPELINE=$<BOOL:${LIE_GLM53_IQ2_ACT_FRAGMENT_PIPELINE}>
       LIE_GLM53_IQ2_PAIR80=$<BOOL:${LIE_GLM53_IQ2_PAIR80}>
       LIE_GLM53_IQ2_PAIR_BN128=$<BOOL:${LIE_GLM53_IQ2_PAIR_BN128}>
