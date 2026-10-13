@@ -5,10 +5,12 @@ The [detailed Kyojin convergence roadmap](docs/GLM53-KYOJIN-CONVERGENCE-ROADMAP.
 The latest [selected-binary cost profile](docs/GLM53-CURRENT-PROFILE-20261013.md)
 ranks the remaining original-Q2 16K prefill and decode kernels. The matched
 original-Q2 16K wave-router pair improves batched prefill
-**441.780→454.048 tok/s (+2.777%)**. The named Kyojin profile selects it for
-prefill only; one-token decode keeps the scalar router. The matched
-[result and limitations](config/glm53-route-top8-wave-core16k-157-20261013-r1-results.json)
-are recorded separately from the historical 428.599 PP / 12.195 TG baseline.
+**441.780→454.048 tok/s (+2.777%)**. A separate decode-only pair improves
+AR TG **13.572→14.465 tok/s (+6.577%)**. The named Kyojin profile selects
+the wave router independently for batched prefill and one-token decode.
+[Prefill result](config/glm53-route-top8-wave-core16k-157-20261013-r1-results.json)
+and [decode result](config/glm53-route-top8-wave-decode-core16k-157-20261013-r1-results.json)
+remain separate from the historical 428.599 PP / 12.195 TG baseline.
 
 Before the BN128 selection, the GLM candidate composition measured
 **436.074 PP / 13.599 AR TG tok/s** on the original Q2 16K benchmark.

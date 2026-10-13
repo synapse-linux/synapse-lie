@@ -1,5 +1,26 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM decode-only wave top-8 selection — 2026-10-13
+
+The current 16K trace identified **0.616 s** in the scalar one-token expert
+router. A separate default-OFF `LIE_GLM53_ROUTE_TOP8_WAVE_DECODE` candidate
+reuses the original-GGUF wave selection while keeping the selected batched
+prefill wave route unchanged. The existing 454.048-PP binary was reused as
+control without rebuilding it. On the original antirez GLM Q2 model,
+four C1/chunk2048/TG128/cache0/no-MTP ABBA requests and independent review
+exited 0. AR TG improved **13.572→14.465 tok/s (+6.577%)**, saving
+**0.582 s per 128-token decode**; both candidate samples exceeded both
+controls. Prefill was 455.336→454.781 tok/s (−0.122%) on an unchanged
+dispatch and is a timing guard. All four 128-token outputs had identical IDs.
+The named Kyojin profile selects the wave route separately for **decode and
+batched prefill**; the default outside that profile remains OFF. Two samples
+per arm do not qualify the full context curve. All 47 collection hashes and
+external release checks passed. Strong closure SHA256
+`acc8a20817232ed88702293aa55f9728f317522df65c29348d8e4217b45f1f7b`;
+release SHA256
+`6011cd9a92b043e3d332fd67bc42d7de00bb7dd4045e41c3cea9b92aa307c95f`.
+[Measured result](../config/glm53-route-top8-wave-decode-core16k-157-20261013-r1-results.json).
+
 ## GLM selected-composition kernel profile — 2026-10-13
 
 Two diagnostic 16K C1 original-Q2 traces of the selected 454.048 PP / 13.553

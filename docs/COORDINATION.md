@@ -1,5 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The decode-only GLM original-Q2 wave top-8 screen
+`glm53-route-top8-wave-decode-core16k-157-20261013-r1` is strongly closed.
+Frozen plan SHA256 is
+`6e5c4732e1e4bf140c243b89bccbeaf476c61fad8006cfc78ace3a94b1c4a604`.
+Four C1 AR 16K ABBA requests, two masked preflights and independent review
+exited 0; all 47 collection hashes verify. The existing selected prefill-wave
+binary was reused as scalar-decode control. Five original FDs were held before
+stage through collection, review and two empty retirement scans. Strong
+closure SHA256 is
+`acc8a20817232ed88702293aa55f9728f317522df65c29348d8e4217b45f1f7b`;
+five-FD release SHA256 is
+`6011cd9a92b043e3d332fd67bc42d7de00bb7dd4045e41c3cea9b92aa307c95f`.
+External verification exited 0: owned PID/start/groups absent, KFD empty,
+ports 8000/19880 free, model metadata unchanged and all five original locks
+reacquired/released. Q2/main, Qwen3.6 and Point received START/FINE notices.
+No GLM `.157` job, FD, lease, waiter, reservation or future grant remains.
+[Result](../config/glm53-route-top8-wave-decode-core16k-157-20261013-r1-results.json).
+
 The selected-binary GLM original-Q2 diagnostic profile
 `glm53-current-prefill-profile16k-157-20261013-r2` is strongly closed.
 Frozen plan SHA256 is

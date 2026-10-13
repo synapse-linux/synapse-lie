@@ -11,9 +11,11 @@ adapt to the original Q2/Q8 block formats and measure in LIE.
 
 The latest [selected-binary 16K kernel profile](GLM53-CURRENT-PROFILE-20261013.md)
 places routed IQ2, dense Q8, sparse PV, routed Q2_K and KDA at the front of
-prefill work. Decode is led by original-Q8 pipelines; its scalar top-8 router
-is a separate 0.616 s target. The profile is diagnostic; the uninstrumented
-454.048 PP / 13.553 AR TG tok/s pair below remains the rate reference.
+prefill work. Decode is led by original-Q8 pipelines. Its scalar top-8 router
+cost 0.616 s in that trace; the subsequent matched decode-only wave screen
+improved AR TG **13.572→14.465 tok/s (+6.577%)** and selected a separate
+decode switch. Prefill in that pair had an unchanged dispatch.
+[Decode result](../config/glm53-route-top8-wave-decode-core16k-157-20261013-r1-results.json).
 
 The BM128/BN128 paired prefill candidate changes row ownership and token width
 while retaining the original IQ2/Q2 bytes and decode dispatch. Its matched
@@ -37,6 +39,13 @@ prefill latency. One-token AR still launches the scalar router; its
 not establish the 128K curve.
 [Matched router result](../config/glm53-route-top8-wave-core16k-157-20261013-r1-results.json).
 
+The following **separate** decode-only switch now selects the same wave
+algorithm for direct single-token routing. Its original-Q2 ABBA pair measured
+13.572→14.465 AR TG tok/s, with batched prefill unchanged. Thus both phases
+now have independently selected implementations; neither gain is inferred
+from the other phase's timer.
+[Matched decode result](../config/glm53-route-top8-wave-decode-core16k-157-20261013-r1-results.json).
+
 ## Targets and current distance
 
 | Phase and context | LIE current reference | Kyojin published reference | Interpretation |
@@ -47,7 +56,7 @@ not establish the 128K curve.
 | PP 64K | current matched baseline pending | 613 tok/s | Track index/DSA growth separately from matrix throughput |
 | PP 128K | BF16/router composition 388.754 vs its own 317.331 tok/s control; not the latest 16K composition | 589 tok/s | Measure the composed winners here after the isolated 16K screens |
 | PP 256K | current matched baseline pending | 567 tok/s | Kyojin supports this point; LIE's HTTP context target is 256K, but benchmark capacity and memory must be verified |
-| AR TG 16K | 12.195 tok/s (Oct 11 baseline); 13.599 in the pre-BN128 composition, 13.553 in the latest unchanged-decode screen | no comparable plain-AR figure | Observed historical +11.52% gain in an earlier composition; improve one-token decode without counting MTP work |
+| AR TG 16K | 12.195 tok/s (Oct 11 baseline); latest decode-wave pair 13.572 control / 14.465 candidate | no comparable plain-AR figure | New isolated +6.577% AR TG gain from the decode-only router; continue toward the Kyojin curve without counting MTP work |
 | MTP TG | not qualified for GLM | approximately 30–32 tok/s | Separate target: needs a correct draft/verify/accept/reject path and accepted-token accounting |
 
 The 600 tok/s PP milestone on the canonical 16K baseline means reducing
@@ -56,8 +65,9 @@ throughput. This is a whole-request target. Kernel durations from instrumented
 traces rank work but are not savings that can be subtracted one-for-one.
 The latest router screen's 454.048 tok/s corresponds to 36.084 s of prefill;
 reaching 600 from that measured point still requires about **8.778 s** less
-prefill, or **32.14%** more throughput. This rate is one isolated pair,
-pending a composed-profile and long-context run.
+prefill, or **32.14%** more throughput. This rate is one isolated pair; the
+composed 16K kernel profile is recorded above, while a matched long-context
+curve remains open.
 Kyojin's 8K/32K/64K/128K/256K rates are useful targets, not a controlled
 speedup ratio: its model pack, token IDs, warmup and source/binary provenance
 differ. There is no published Kyojin 16K point.

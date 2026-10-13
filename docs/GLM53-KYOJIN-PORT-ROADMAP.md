@@ -18,7 +18,8 @@ The [October 13 selected-composition profile](GLM53-CURRENT-PROFILE-20261013.md)
 supersedes the saved 428.6-tok/s cost **ranking** for near-term work: routed
 IQ2 6.394 s, dense Q8 I8 4.431 s, sparse PV 4.044 s, routed Q2_K 3.914 s
 and KDA 3.891 s lead 16K prefill. Q8 decode kernels and vectors total 3.879
-s; scalar decode top-8 still costs 0.616 s and warrants its own AR test.
+s. Scalar decode top-8 cost 0.616 s in that trace; a later decode-only wave
+screen improved AR TG 13.572→14.465 tok/s and is selected independently.
 The 89-row map below remains the historical complete trace, not a profile of
 the selected 454.048-tok/s binary.
 
@@ -1195,9 +1196,9 @@ prefill-only in the named profile and check 128K before extending its scope.
 
 ### Router top-8 source transfer — 2026-10-13
 
-The saved 428.6 PP trace assigns 1.054 s to `route_top8` across 336 calls. LIE
-currently scans 288 corrected expert scores eight times in one GPU thread per
-token. Pinned Kyojin's GLM routing path computes the same class of corrected
+The saved 428.6 PP trace assigns 1.054 s to `route_top8` across 336 calls. The
+former scalar path scans 288 corrected expert scores eight times in one GPU
+thread per token. Pinned Kyojin's GLM routing path computes the same class of corrected
 top-k selection on GPU via `torch.topk` (`block_sparse_mlp_routing.py`, source
 pin `9b43d671`); its Python/Torch implementation is not the LIE executor.
 The opt-in `LIE_GLM53_ROUTE_TOP8_WAVE` adapts the parallel selection idea to
@@ -1209,8 +1210,17 @@ original-Q2 ABBA 16K `synapse-lie-bench` pair on `.157` measured
 **441.780→454.048 PP tok/s (+2.777%)**, saving **1.002 s** per prefill; TG
 was 13.575→13.553 tok/s on the unchanged scalar decode route. All 128 output
 IDs matched across all four requests. The named profile selects the wave route
-for batched prefill only. The historical 1.054 s cost was a useful ceiling,
-not a current profile. [Measured result](../config/glm53-route-top8-wave-core16k-157-20261013-r1-results.json).
+for batched prefill in that first screen. The historical 1.054 s cost was a
+useful ceiling, not a current profile.
+[Prefill result](../config/glm53-route-top8-wave-core16k-157-20261013-r1-results.json).
+
+The subsequent selected-binary profile found **0.616 s** in the still-scalar
+one-token route. An independent `ROUTE_TOP8_WAVE_DECODE` ABBA comparison reused
+the saved control binary and measured **13.572→14.465 AR TG tok/s (+6.577%)**,
+saving 0.582 s per 128-token decode. Batched prefill was unchanged and its
+−0.122% timing movement was a guard. The named profile now selects the wave
+router separately in both phases; neither CMake option implies the other.
+[Decode result](../config/glm53-route-top8-wave-decode-core16k-157-20261013-r1-results.json).
 
 ### Long-context and decode details
 

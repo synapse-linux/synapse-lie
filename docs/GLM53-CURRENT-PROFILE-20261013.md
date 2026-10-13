@@ -35,7 +35,7 @@ that is a separate candidate.
 | Other Q8 vectors | 0.698 | Distinguish their roles and share prepared activation where compatible. |
 | Routed IQ2_XXS vectors | 1.354 | Adapt original-IQ2 load reuse and address work to single-token vectors. |
 | Q4_K vectors | 0.788 | Inspect unpack/scale reuse by role. |
-| Scalar expert top-8 | 0.616 | Compare a **separate decode-only** one-wave launch against the scalar control; keep it off until AR TG is measured. |
+| Scalar expert top-8 | 0.616 | The later decode-only one-wave comparison improved AR TG by 6.577% and is now selected separately from prefill. |
 | BF16/F32 vectors | 0.605 | Reduce repeated projection/materialization only at reached shapes. |
 | Routed Q2_K vectors | 0.548 | Reuse original-Q2 scales and routed metadata. |
 | mHC and normalization | 0.403 | Retain the selected decode fusion; isolate any remaining consumer pass. |
@@ -43,8 +43,10 @@ that is a separate candidate.
 The four Q8 pipeline shapes plus other Q8 vectors cost about **3.879 s**, or
 43.4% of the **8.940 s** decode kernel sum. The generic classifier reports the
 pipeline under “Other”; this table uses the actual kernel names. The wave
-router remains prefill-only in the selected profile, so its scalar decode
-cost is real and has a separate potential improvement. Earlier K4096 and
+router was prefill-only in this profiled binary, so its scalar decode cost was
+real. A subsequent matched decode-only screen selected the wave route at
+**13.572→14.465 AR TG tok/s (+6.577%)**; the profile cost table remains the
+pre-selection attribution. Earlier K4096 and
 K8192/16384 triple-lookahead variants regressed matched AR TG; repeat neither
 unchanged.
 
@@ -63,4 +65,5 @@ five-FD release SHA256
 `6c43d53c9023d6befc17606ae219e76a3b66788510bc86aeb8941a0502a112a8`.
 [Machine-readable costs](../config/glm53-current-prefill-profile16k-157-20261013-r2-results.json),
 [canonical rate pair](../config/glm53-route-top8-wave-core16k-157-20261013-r1-results.json),
+[decode-only result](../config/glm53-route-top8-wave-decode-core16k-157-20261013-r1-results.json),
 [profile plan](../config/glm53-current-prefill-profile16k-157-20261013-r2-plan.json).
