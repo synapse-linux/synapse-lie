@@ -752,13 +752,15 @@ static lie_status launch_ds4_q8(const lie_cuda_q8_0_mm_args *a,
 
 template<bool OUTPUT_F32,bool GUARDED,bool DECODE>
 static lie_status enqueue(const lie_cuda_q8_0_mm_args *a,lie_cuda_span guard,lie_error *e,
-    bool allow_cluster=true,bool allow_prefill=true,bool allow_k32=true,bool allow_ds4=true) {
+    bool allow_cluster=true,bool allow_prefill=true,bool allow_k32=true,bool allow_ds4=true,
+    bool force_ds4=false) {
     lie_cuda_q8_0_mm_sizes sizes;
     lie_status status=GUARDED?lie_cuda_q8_0_mm_guard_validate(a,guard,&sizes,e):
         lie_cuda_q8_0_mm_validate(a,&sizes,e);
     if(status!=LIE_OK)return status;
     if constexpr(DECODE)if(allow_k32&&allow_ds4) {
-        const unsigned warps=lie_cuda_q8_0_mm_ds4_decode_warps(a);
+        const unsigned warps=force_ds4?lie_cuda_q8_0_mm_ds4_decode_warps(a):
+            lie_cuda_q8_0_mm_ds4_decode_selected(a);
         if(warps) {
             if(a->m==1u)return launch_ds4_q8<1u,OUTPUT_F32,GUARDED>(a,guard,warps,e);
             if(a->m==2u)return launch_ds4_q8<2u,OUTPUT_F32,GUARDED>(a,guard,warps,e);
@@ -988,6 +990,14 @@ extern "C" lie_status lie_cuda_q8_0_mm_k64_decode_guarded_enqueue(
 }
 
 #ifdef LIE_CUDA_NUMERIC_TESTS
+extern "C" lie_status lie_test_q8_0_mm_ds4_enqueue(
+    const lie_cuda_q8_0_mm_args *a,lie_cuda_span guard,lie_error *e) {
+    if(!a||a->mode!=LIE_CUDA_QMM_DECODE)return LIE_INVALID;
+    if(guard.data)return a->output_f32?enqueue<true,true,true>(a,guard,e,true,true,true,true,true):
+        enqueue<false,true,true>(a,guard,e,true,true,true,true,true);
+    return a->output_f32?enqueue<true,false,true>(a,guard,e,true,true,true,true,true):
+        enqueue<false,false,true>(a,guard,e,true,true,true,true,true);
+}
 extern "C" lie_status lie_test_q8_0_mm_spark_enqueue(
     const lie_cuda_q8_0_mm_args *a,lie_cuda_span guard,lie_error *e) {
     if(!a)return LIE_INVALID;

@@ -82,7 +82,7 @@ lie_status lie_cuda_qwen_bf16_mm_enqueue(
 lie_status lie_cuda_q8_0_mm_enqueue(const lie_cuda_q8_0_mm_args *a, lie_error *e) {
     lie_cuda_q8_0_mm_sizes z;
     assert(a->mode == LIE_CUDA_QMM_DECODE);
-    assert(a->m == 1u && a->n == 512u && a->k == 2560u);
+    assert(a->m==1u&&((a->n==512u&&a->k==2560u)||(a->n==2560u&&a->k==6144u)));
     assert(a->stream == (void *)(uintptr_t)1u);
     assert(lie_cuda_q8_0_mm_validate(a, &z, e) == LIE_OK);
     ++q8_calls;
@@ -202,8 +202,7 @@ int main(void) {
     assert(q8_calls==0u&&q8_k64_calls==1u);
 #else
     assert(q8_calls == 1u);
-    assert(ds4_profile.count==1u&&ds4_profile.bins[0].key[5]==LIE_Q4_PATH_Q8_DS4&&
-        ds4_profile.bins[0].key[7]==1u&&ds4_profile.bins[0].key[8]==1u);
+    assert(ds4_profile.count==1u&&ds4_profile.bins[0].key[5]==LIE_Q4_PATH_Q8_K64);
 #endif
     assert(lie_cuda_qwen4exp_dense_mm_k64_decode_enqueue_with_partials(&w,
         a.m,a.input_stride,a.x,a.output,a.output_f32,a.stream,(lie_cuda_span){0},
@@ -217,6 +216,19 @@ int main(void) {
         a.m,a.input_stride,a.x,a.output,a.output_f32,a.stream,span(0x60000000u,4u),
         (lie_cuda_span){0},&e)==LIE_OK);
     assert(q8_k64_guarded_calls==1u);
+
+#ifndef LIE_Q8_K64_DECODE
+    /* Actual selected DS4 shape must be reported even with a packed loan. */
+    w.dimensions[0]=6144u;w.dimensions[1]=2560u;
+    w.encoded=span(0x50000000u,2560u*(6144u/32u)*34u);
+    w.packed_q8_codes=span(0x60000000u,2560u*6144u);
+    w.packed_q8_scales=span(0x70000000u,2560u*(6144u/32u)*2u);
+    a.x=span(0x10000000u,6144u*2u);a.output=span(0x30000000u,2560u*4u);
+    assert(lie_cuda_qwen4exp_dense_mm_enqueue(&w,1u,6144u,a.x,a.output,1u,a.stream,&e)==LIE_OK);
+    const lie_qwen4exp_dispatch_bin *last=&ds4_profile.bins[ds4_profile.count-1u];
+    assert(last->key[5]==LIE_Q4_PATH_Q8_DS4&&last->key[7]==1u&&last->key[8]==1u);
+    w.packed_q8_codes=w.packed_q8_scales=(lie_cuda_span){0};
+#endif
 
     /* The adapted W8A8 path validates original Q8_0 dimensions and reuses
      * caller-owned FP8 weights, quantizing the chunk before its FP8 MMA. */

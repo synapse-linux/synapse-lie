@@ -199,7 +199,7 @@ static int run_case_offset(uint32_t rows, uint32_t output_f32, uint16_t scale_bi
         fprintf(stderr, "Q8_0 validate (M=%u): %s\n", rows, error.message);
         goto done;
     }
-    const uint32_t expected_rows_per_cta = mode==LIE_CUDA_QMM_DECODE&&partial_loan?
+    const uint32_t expected_rows_per_cta = mode==LIE_CUDA_QMM_DECODE&&(partial_loan||use_packed_profile)?
         (rows<=16u?16u:rows<=32u?32u:64u):rows>128u?128u:16u;
     if (sizes.rows_per_cta != expected_rows_per_cta) {
         fprintf(stderr, "Q8_0 tile mismatch (M=%u): got %u expected %u\n",

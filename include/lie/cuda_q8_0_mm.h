@@ -20,10 +20,11 @@ lie_status lie_cuda_q8_0_pack_enqueue(lie_cuda_span raw,uint32_t n,uint32_t k,
     lie_cuda_span codes,lie_cuda_span scales,void *stream,lie_error *);
 /* Original GGML Q8_0 [N,K] blocks (34 bytes per K32), BF16 X[M,stride],
  * F32/BF16 output[M,N]. mode is explicit DECODE/PREFILL regardless of M.
- * Aligned decode M<=8 uses the imported DS4 eight-quant/lane raw Q8 dot,
+ * The imported DS4 eight-quant/lane raw Q8 dot supports aligned decode M<=8,
  * source XOR reduction and native F16 scales (eight warps/row for N<=1024,
  * K>=4096). BF16 inputs and F32/BF16 outputs retain their loan boundaries.
- * Other decode shapes use signed-integer MMA dots and F16 group-scale FMAs;
+ * The selected M1 shapes are N2560/K6144 and N320/K10240, based on paired
+ * source timings. Other shapes retain signed-integer MMA/F16 group FMAs;
  * a caller-owned partial loan selects source BM16/32/64 decode and ordered
  * cross-CTA split-K: target160 column CTAs, at least eight K32 groups/slice,
  * at most32 slices, with N2560/K6144 overriding split to8. Eligible2..8
@@ -64,10 +65,13 @@ lie_status lie_cuda_q8_0_mm_k64_decode_partial_bytes(uint32_t m,uint32_t n,
  * buffers and stream must outlive actual completion. No allocation or host wait. */
 lie_status lie_cuda_q8_0_mm_plan(const lie_cuda_q8_0_mm_args *,lie_cuda_q8_0_mm_sizes *,lie_error *);
 lie_status lie_cuda_q8_0_mm_validate(const lie_cuda_q8_0_mm_args *,lie_cuda_q8_0_mm_sizes *,lie_error *);
-/* Selection after validation: 4 = four independent output warps/CTA,
+/* Eligibility after validation: 4 = four independent output warps/CTA,
  * 8 = eight cooperating warps/output, 0 = Spark fallback. Metadata only;
  * does not validate extents or replace the unchanged conservative loan plan. */
 uint32_t lie_cuda_q8_0_mm_ds4_decode_warps(const lie_cuda_q8_0_mm_args *);
+/* Automatic phase/shape policy: eligible DS4 warps only for measured winners,
+ * otherwise0 (Spark). The complete source kernels remain in numeric tests. */
+uint32_t lie_cuda_q8_0_mm_ds4_decode_selected(const lie_cuda_q8_0_mm_args *);
 lie_status lie_cuda_q8_0_mm_enqueue(const lie_cuda_q8_0_mm_args *,lie_error *);
 /* Explicit adapted DGX K64 Tensor Core decode, including QMMF-shaped splits
  * and clusters. This bypasses default Q8 K32 policy; callers can size ordered

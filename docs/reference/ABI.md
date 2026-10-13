@@ -2669,10 +2669,13 @@ silently interpreted with new fields.
 ### Raw DS4 Q8 decode selection — October 13, 2026
 
 Q8 matmul ABI7 retains its argument layout and conservative scratch validator.
-The default enqueue may select the raw DS4 path for aligned BF16 M1..8 decode;
+The default enqueue selects raw DS4 for aligned BF16 M1 N2560/K6144 or
+N320/K10240 decode, the fixed-operand winners. Other shapes retain Spark;
 `lie_cuda_q8_0_mm_ds4_decode_warps` reports4 independent output warps or8
 cooperating warps for N<=1024/K>=4096, and0 for Spark fallback. It is a
-metadata selector after validation, not an extent validator. Original Q8
+eligibility query after validation, not an extent validator.
+`lie_cuda_q8_0_mm_ds4_decode_selected` reports the automatic measured-shape
+selection. Original Q8
 codes and F16 scales remain unchanged; the original dot and XOR reduction
 may round differently from K32 MMA. Optional packed planes and scratch stay
 borrowed and validated but the raw path does not consume or modify them.

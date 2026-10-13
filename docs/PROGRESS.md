@@ -3,16 +3,104 @@
 # Development progress
 
 
-## Direct DS4 dense Q8 import — October 13, 2026
+## Direct DS4 dense Q8 import qualified — October 13, 2026
 
-SP07/SP08 follow-up: imported the pinned `matvec_q8` and `matvec_q8_split`
-with their original raw-weight traversal and source reductions. The common
-C17 dense bridge selects them for eligible M1..8 decode, including joined
-GDN/QSA and the output head; prefill stays Spark. Added resolved path counters,
-a double-dot numeric/graph/guard fixture and paired retained-Spark timing.
-Focused host contracts pass under ASan/UBSan. CUDA qualification and the
-single all-feature original-model comparison at chunk2048 are pending.
-No new roadmap identifiers or percentage claim.
+SP07/SP08 follow-up imports pinned `matvec_q8` and `matvec_q8_split` from
+`matrixfede/ds4@31a4f814eb0c1c653d5ca1a3ca9e68ffa6aac29e`. The original raw-Q8
+loads, eight quants per lane, F16 scaling, XOR sum and ordered eight-warp
+reduction are preserved. BF16 activation/output loans, input stride and the
+immutable guard adapt the source to the shared C17 owner. No new allocation,
+synchronization, model conversion or HTTP dependency is introduced.
+
+All 28 independent double-dot/graph/guard cases pass. Fixed-operand times
+below are medians of two CUDA-event batches, each 64 calls. They reuse the
+same weights/activations and are **not cold full-model layer times**:
+
+| Decode matrix N × K | Spark packed ms/64 calls | DS4 raw ms/64 calls | Automatic selection |
+|---|---:|---:|---|
+| 320 × 10240 | 0.484 | 0.334 | DS4 |
+| 2560 × 6144 | 3.018 | 1.073 | DS4 |
+| 10240 × 2560 | 4.901 | 6.079 | Spark |
+| 16384 × 2560 | 10.451 | 12.740 | Spark |
+| 13952 × 2560 | 8.025 | 11.217 | Spark |
+| 248320 × 2560 | 180.682 | 202.777 | Spark |
+
+The source supports M1..8; the measured automatic policy selects M1
+N2560/K6144 and N320/K10240. The complete raw source remains available to
+numeric tests, including the large matrices where Spark wins. This is a
+measured shape decision, not rejection for Q2/Q8 incompatibility. Actual
+model counters confirm `q8_ds4_raw` for GDN/QSA output (96 direct and 96
+captured enqueues); joined GDN/QSA inputs and vocabulary head use
+`q8_packed_k32`. The Q8 split8 shape is numerically qualified but is not
+selected by this checkpoint's F16 HC-down weights. Prefill stays Spark.
+
+The single unprofiled comparison uses original Q2 weights, physical input
+8192, capacity262144, chunk2048, C1, output256, KV8, 64 I/O workers plus
+read-ahead, all compatible packed/shared/GDN/QSA features, FP8 prefill budget
+4096 MiB and no MTP. One warmup and three trials per arm:
+
+| Trial | Control PP tok/s | Candidate PP tok/s | Control TG tok/s | Candidate TG tok/s |
+|---|---:|---:|---:|---:|
+| 1 | 1019.408 | 1019.532 | 18.706 | 18.899 |
+| 2 | 1019.983 | 1019.349 | 19.060 | 18.715 |
+| 3 | 1018.361 | 1019.639 | 18.844 | 18.679 |
+| Median | **1019.408** | **1019.532** | **18.844** | **18.715** |
+
+There is **no demonstrated full-model throughput gain**: PP +0.012%, TG
+−0.688%, with overlapping trial ranges. Each arm is deterministic, but
+sequences diverge at output index1 (6/256 IDs match). This changes expert
+routes; token identity alone is neither numeric acceptance nor rejection.
+The synthetic physical IDs 1..8192 establish timing, not text quality.
+
+Because the overall gain was absent, one separate paired Nsight diagnosis
+uses the same complete binaries/features/chunk, TG16 and 14 complete
+lookup-to-lookup decode intervals. Instrumentation applies; these numbers
+are **not another throughput benchmark**:
+
+| Section | Control GPU ms/token | Candidate GPU ms/token |
+|---|---:|---:|
+| Joined GDN Q8 input | 6.899 | 6.870 |
+| Joined QSA Q8 input | 1.954 | 1.955 |
+| GDN/QSA Q8 output (changed) | 4.449 | 4.114 |
+| Q8 vocabulary head | 2.880 | 2.875 |
+| Routed IQ2 gate/up + shared Q8 | 5.342 | 5.309 |
+| Routed Q2 down + shared Q8 | 3.385 | 3.368 |
+| Native F16 Tensor Core | 3.647 | 3.606 |
+| Native F32 Tensor Core | 2.277 | 2.273 |
+| HC up/mix | 3.056 | 3.026 |
+| HC N4 F16 | 0.312 | 0.297 |
+
+The changed output projection drops 4.449→4.114 ms/token (−7.52%), much less
+than its warm fixed-operand ratio. Total kernel union drops 41.559→41.090
+ms/token; uncovered wall time rises 11.297→12.420 ms/token. That interval
+includes CPU submission, I/O, transfers, waiting and profiler effects; it is
+not a measurement of CPU model arithmetic. The trace confirms a kernel gain
+but cannot causally assign the increased gap to SSD or reactive scheduling.
+Both arms use one host submission thread, 64 I/O workers (65 maximum I/O
+threads with coordinator), and the same C17 reactive/graph owner.
+
+Retain DS4 on those measured kernel winners and Spark on the other shapes.
+The next priorities within the existing roadmap are joined Q8 GDN/QSA input
+cost (SP07/SP08), remaining native/HC work (SP10/SP11), and measurement of
+uncovered scheduling/PLE time (SP14). No checklist IDs or parity percentage
+changed. Source presence, selected GPU execution and overall speed remain
+separate claims.
+
+Validation includes ASan/UBSan host contracts, 130 retained-Spark decode
+oracle checks, 11 prefill checks and four new automatic-selection/graph/guard
+checks. R1 build exited1 on an obsolete CUDA fixture API signature; R2's new
+28-case fixture passed but the old packed fallback fixture failed a stale
+row-tile metadata expectation. Both failures are retained. R3 was staged but
+never admitted/run; R4 validates the corrected fallback and selected shapes,
+reusing the already-qualified arithmetic rather than repeating all 28 cases.
+
+[Model review](../evidence/qwen38-ds4-q8-decode-20261013-r4/analysis.json),
+[section profile](../evidence/qwen38-ds4-q8-profile-20261013-r1/analysis.json).
+CUDA build, final numeric, original-model and paired-profile commands exit0.
+Independent closures confirm owned groups/containers absent, unchanged
+original model stat and the lease released. Full-model peak59°C, fan step8/12,
+zero recorded policy violations. Quality and long-context acceptance remain
+open; no `.157` use, model hash/conversion or future GPU grant.
 
 Current Spark performance work is tracked by the fixed
 [SP01–SP18 roadmap](DGX-SPARK.md#fixed-implementation-roadmap), with the

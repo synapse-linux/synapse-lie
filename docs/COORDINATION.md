@@ -1,5 +1,31 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark direct Q8 import and section diagnosis — October 13, 2026
+
+Owner-authorized R1/R2/R4 windows preserve all failures and actual exits.
+R1 build exits1 on the CUDA fixture API signature; closure SHA256
+`0b977dfd20140d7f491289c592d084fd5cdd7dbe74a5e0eab30ab369d293e463`.
+R2 builds and passes all28 direct-source cases, then exits1 on the old packed
+fixture's row-tile expectation; closure SHA256
+`0a212da8de622f47f89a2a40ee70028b1251a579beadffe7b7eb01702e0f790f`.
+R3 is staged but never admitted or run. R4 freezes the measured shape policy,
+plan SHA256 `a994ceba5bc7008ecf635953053f2f7920f43367d643543056f7c2ae5d47fb98`.
+Build, targeted numeric and the complete paired 8K/chunk2048 model commands
+exit0. Its independent closure SHA256 is
+`e457a0bf60745cf11bb2a4fff9fa65beb66c6adeb51fbfccd28d9a9a3c0296fa`.
+
+With no overall throughput gain, the separately frozen paired section
+profile uses plan SHA256
+`ae36c8987bf2870a3d62895e9eac75b1e0ca2d85978ee3a7037722043998b68a`;
+profile commands exit0, collected SQLite/report hashes match. Independent
+closure SHA256 `b03b94a1173f246f137b2b587cb3b8d68920c9b82dd9823434747940cef163cc`.
+Every admitted window verifies boot/GPU/model metadata, empty compute and
+fresh original66306:35395086 EX|NB custody. Closures confirm owned process
+identities and containers absent in two scans, original GGUF unchanged and
+lease free. No `.157` work, original model hash/conversion, foreign process
+termination or future grant.
+
+
 ## Dedicated Spark complete DS4 MoE prefill at chunk2048 — October 13, 2026
 
 The owner requested the complete DS4 path also be measured in prefill,

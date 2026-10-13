@@ -125,7 +125,7 @@ static lie_status dense_dispatch_policy(const lie_cuda_qwen4exp_tensor_view *wei
                 split=partials.data?planned:(planned>4u?4u:planned);
             rows=partials.data?(m<=16u?16u:m<=32u?32u:64u):16u;
         }
-        const uint32_t ds4=use_q8_k64?0u:lie_cuda_q8_0_mm_ds4_decode_warps(&args);
+        const uint32_t ds4=use_q8_k64?0u:lie_cuda_q8_0_mm_ds4_decode_selected(&args);
         if(ds4) {rows=m<=2u?m:m<=4u?4u:8u;split=1u;}
         const uint32_t path=ds4==8u?LIE_Q4_PATH_Q8_DS4_SPLIT8:
             ds4==4u?LIE_Q4_PATH_Q8_DS4:n<64u?LIE_Q4_PATH_Q8_SCALAR:

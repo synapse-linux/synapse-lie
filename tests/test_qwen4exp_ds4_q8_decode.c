@@ -11,6 +11,9 @@
 
 extern lie_status lie_test_q8_0_mm_spark_enqueue(
     const lie_cuda_q8_0_mm_args *,lie_cuda_span,lie_error *);
+extern lie_status lie_test_q8_0_mm_ds4_enqueue(
+    const lie_cuda_q8_0_mm_args *,lie_cuda_span,lie_error *);
+static int selected_only;
 static int good(cudaError_t c,const char *where) {
     if(c==cudaSuccess)return 1;
     fprintf(stderr,"%s: %s\n",where,cudaGetErrorString(c));return 0;
@@ -28,7 +31,8 @@ static double half(uint16_t u) {
 }
 static int launch(const lie_cuda_q8_0_mm_args *a,lie_cuda_span guard,int spark) {
     lie_error e={0};lie_status s=spark?lie_test_q8_0_mm_spark_enqueue(a,guard,&e):
-        guard.data?lie_cuda_q8_0_mm_guarded_enqueue(a,guard,&e):lie_cuda_q8_0_mm_enqueue(a,&e);
+        selected_only?(guard.data?lie_cuda_q8_0_mm_guarded_enqueue(a,guard,&e):
+            lie_cuda_q8_0_mm_enqueue(a,&e)):lie_test_q8_0_mm_ds4_enqueue(a,guard,&e);
     if(s==LIE_OK)return 1;
     fprintf(stderr,"Q8 enqueue: %s\n",e.message);return 0;
 }
@@ -139,7 +143,7 @@ static int one(unsigned m,unsigned n,unsigned k,unsigned stride,unsigned offset,
        !good(cudaStreamBeginCapture(stream,cudaStreamCaptureModeThreadLocal),"capture"))goto done;
     const int launched=launch(&a,(lie_cuda_span){guard,4u},0);
     if(!good(cudaStreamEndCapture(stream,&graph),"end capture")||!launched||
-       !good(cudaGraphInstantiate(&exec,graph,NULL,NULL,0u),"instantiate")||
+       !good(cudaGraphInstantiate(&exec,graph,0u),"instantiate")||
        !good(cudaGraphLaunch(exec,stream),"graph run")||
        !good(cudaStreamSynchronize(stream),"graph complete"))goto done;
     void *captured=malloc(ob);if(!captured)goto done;
@@ -176,7 +180,9 @@ done:
     free(hx);free(hw);free(ho);
     return ok;
 }
-int main(void) {
+int main(int argc,char **argv) {
+    selected_only=argc==2&&strcmp(argv[1],"--selected-only")==0;
+    if(argc!=1&&!selected_only)return 2;
     int devices=0;if(!good(cudaGetDeviceCount(&devices),"devices"))return 1;
     if(!devices)return 77;
     cudaStream_t stream=NULL;
@@ -192,7 +198,8 @@ int main(void) {
     for(unsigned i=0;i<sizeof(shapes)/sizeof(shapes[0])&&ok;++i)
         for(unsigned f=0;f<2u&&ok;++f) {
             const unsigned *s=shapes[i];
-            ok=one(s[0],s[1],s[2],s[3],s[4],f,s[5],stream,s[6]&&f);
+            if(selected_only&&i!=8u&&i!=9u)continue;
+            ok=one(s[0],s[1],s[2],s[3],s[4],f,s[5],stream,s[6]&&f&&!selected_only);
         }
     ok=good(cudaStreamDestroy(stream),"destroy stream")&&ok;
     return ok?0:1;

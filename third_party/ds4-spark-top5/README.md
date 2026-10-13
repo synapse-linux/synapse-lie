@@ -68,11 +68,15 @@ and measured results are recorded in `docs/PROGRESS.md`.
 
 `kernels/cuda/ds4_spark_q8_decode.cuh` imports `matvec_q8` (upstream1144)
 and `matvec_q8_split` (1261), selected through `q8_0_mm.cu::enqueue` and
-`cuda_q8_0_mm_contract.c::lie_cuda_q8_0_mm_ds4_decode_warps`. Each lane loads
+`cuda_q8_0_mm_contract.c::lie_cuda_q8_0_mm_ds4_decode_selected`. Each lane loads
 eight original signed codes with four halfword loads, multiplies the dot by
 the native F16 scale, and retains the source XOR sum. Short/wide N<=1024,
 K>=4096 uses eight cooperating warps and the ordered source warp reduction;
 other eligible M<=8 shapes use four independent output warps per CTA.
+The complete source supports all those shapes; paired timings select only
+M1 N2560/K6144 and N320/K10240 by default. Larger joined input projections
+and the output head retain faster packed Spark MMA. The numeric-only
+`lie_test_q8_0_mm_ds4_enqueue` keeps the entire direct-source path testable.
 
 Only the input loader (BF16 loan plus stride), BF16/F32 output epilogue and
 immutable device guard are adapted. The raw resident Q8 bytes are consumed
