@@ -1,0 +1,76 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "aggregate": {
+    "candidate": {
+      "decode_per_request_median_tps": 14.48166359795568,
+      "decode_tps": 14.481663472822904,
+      "prefill_per_request_median_tps": 467.1641209584637,
+      "prefill_tps": 467.16394102974897
+    },
+    "control": {
+      "decode_per_request_median_tps": 14.483519168235649,
+      "decode_tps": 14.48351881384851,
+      "prefill_per_request_median_tps": 467.116789437395,
+      "prefill_tps": 467.1132575923815
+    }
+  },
+  "build_pair_receipt": "config/glm53-q8-bk4-recheck-codegen-20261013-r1.json",
+  "candidate_delta_percent": {
+    "decode_percent": -0.0128100156422839,
+    "prefill_percent": 0.01085035300190107
+  },
+  "collection_hashes_verified_locally": true,
+  "collection_inventory_entries": 47,
+  "collection_sha256": "975fea055564b1d4a6c0ea2aa47641f9fa9efd94d47f94982cf3a64e673ed094",
+  "decision": "Retain selected LIE_GLM53_Q8_DENSE_I8_BK4 ON for now. The BK2 fallback is statistically indistinguishable from BK4 at canonical 16K: +0.01085% PP is far smaller than the 2.57 tok/s spread between BK4 controls. Lower static VGPR/LDS for BK2 did not establish a full-request gain. No same-shape repeat without a new traffic/reuse mechanism.",
+  "external_release_check_exit_code": 0,
+  "five_original_locks_reacquired_and_released": 5,
+  "future_grant": false,
+  "geometry": "Original antirez GLM Q2, 16384 physical IDs, context16512, C1, chunk2048, AR TG128, cache0, no MTP; ABBA, two requests per arm",
+  "independent_review_passed": true,
+  "limits": "Two samples per arm at 16K do not qualify long-context performance or quality. The window isolates dispatch, not per-shape kernel time. Static register/LDS counts do not measure dynamic stalls.",
+  "numerical_diagnostic": {
+    "cross_arm_equal": true,
+    "output_id_sha256_by_sample": {
+      "candidate-a": "8de26a310e6f7f030ae9e6ca5fe934992275675bfb8835740e22caaffd577cd2",
+      "candidate-b": "8de26a310e6f7f030ae9e6ca5fe934992275675bfb8835740e22caaffd577cd2",
+      "control-a": "8de26a310e6f7f030ae9e6ca5fe934992275675bfb8835740e22caaffd577cd2",
+      "control-b": "8de26a310e6f7f030ae9e6ca5fe934992275675bfb8835740e22caaffd577cd2"
+    },
+    "quality_gate_used": false
+  },
+  "plan_sha256": "0116768b638e74ec32574f9c1165f5598bf6fdfec7134b3fb1cc485fa51422fb",
+  "release_sha256": "70850062e00ad6b4df0d4614bfc4c03a43a6d96947bc64c5410fc6897aed8ebd",
+  "remote_runner_exit_code": 0,
+  "review_exit_code": 0,
+  "run_id": "glm53-q8-bk4-recheck-core16k-157-20261013-r1",
+  "sample_rates": {
+    "candidate-a": {
+      "decode_tps": 14.483009752021015,
+      "prefill_tps": 467.45404550007686
+    },
+    "candidate-b": {
+      "decode_tps": 14.480317443890344,
+      "prefill_tps": 466.8741964168505
+    },
+    "control-a": {
+      "decode_tps": 14.481253605849117,
+      "prefill_tps": 468.4012286549149
+    },
+    "control-b": {
+      "decode_tps": 14.48578473062218,
+      "prefill_tps": 465.8323502198751
+    }
+  },
+  "schema": "synapse-lie.glm53-q8-bk4-recheck-core16k-result.v1",
+  "source_commit": "852f2dd0f927b33e2d7b624d5e45e46516855a1b",
+  "static_isa": {
+    "both_dense_bodies_identical_between_builds": true,
+    "candidate_bk2_lds_bytes": 18432,
+    "candidate_bk2_vgpr": 180,
+    "control_bk4_lds_bytes": 36864,
+    "control_bk4_vgpr": 203,
+    "source": "GPU-masked gfx1151 disassembly; static resources do not establish whole-request performance"
+  },
+  "strong_closure_sha256": "4476a39d3c68598a2a512b4dcfd06d3e339666db4ce8171603e5083622e87d48"
+}

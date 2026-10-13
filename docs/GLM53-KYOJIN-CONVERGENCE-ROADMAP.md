@@ -337,6 +337,17 @@ enough reuse across more than one projection to pay for the copy. The current
 whole-request result cannot identify the exact gather cost on its own.
 [Sorted-input result](../config/glm53-iq2-sorted-input-core16k-157-20261013-r1-results.json).
 
+The selected original-Q8 dense BK4 dispatch was also checked directly
+against BK2 on its two reached wide-prefill shapes. BK2 reduced static
+resources from 203 to 180 VGPR and from 36,864 to 18,432 LDS bytes per CTA,
+but matched whole-request PP was **467.113→467.164 tok/s (+0.011%)**, below
+the 2.57 tok/s spread between the two BK4 controls. AR TG was
+**14.484→14.482 tok/s** and all four 128-token outputs matched. This is
+no measurable win for changing the existing dispatch; BK4 remains selected.
+The next Q8 change must alter weight/scale traffic, activation reuse or useful
+WMMA work rather than merely switch BK4/BK2 or shrink the token tile.
+[Q8 dispatch result](../config/glm53-q8-bk4-recheck-core16k-157-20261013-r1-results.json).
+
 The next diagnostic should use the same
 original 16K input and selected F32 parent to collect reached-IQ2 per-kernel
 `SQ_INSTS_VALU`, `SQ_INSTS_LDS`, `SQ_INSTS_VMEM_RD`, `SQ_WAVES` and

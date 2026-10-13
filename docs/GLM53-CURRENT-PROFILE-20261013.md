@@ -132,6 +132,17 @@ separately measured with memory counters. WM2/WN4 has only static evidence
 and remains OFF as well. The next Q8 candidate must reduce weight/activation
 traffic or useful WMMA work rather than only lower per-CTA registers.
 
+The previously selected exact-shape BK4 option has now been isolated against
+BK2 on original weights. BK2 lowers static resources from **203 to 180 VGPR**
+and **36,864 to 18,432 LDS bytes** per CTA, without spill. Matched physical
+16K C1 ABBA PP was **467.113→467.164 tok/s (+0.011%)**, below the control
+sample spread; AR TG was **14.484→14.482 tok/s** and all four 128-token
+outputs matched. There is no demonstrated gain from reverting those two
+prefill shapes to BK2, so the selected BK4 policy remains in place. The
+current cost ranking is from the older 454 tok/s trace, not a new profile of
+this exact 467 tok/s build.
+[BK4/BK2 result](../config/glm53-q8-bk4-recheck-core16k-157-20261013-r1-results.json).
+
 The older, previously unmeasured original-Q8 K16384/M4096 F16 WMMA option
 has now been tested despite its FP64 fixture flags. It changes only prefill
 for `n>=96`, preserves original Q8_0 weights, and leaves AR decode dispatch

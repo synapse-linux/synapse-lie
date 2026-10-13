@@ -12382,3 +12382,30 @@ External verification exited 0 with empty KFD and ports 8000/19880, two
 empty owned-process scans, unchanged model metadata and all five original
 locks reacquired/released. No GLM `.157` job or future grant remains.
 [Matched result](../config/glm53-iq2-sorted-input-core16k-157-20261013-r1-results.json).
+
+### GLM exact-shape Q8 BK4 versus BK2 recheck — 2026-10-13
+
+The selected original-Q8 dense BK4 path for K4096/M8192 and K8192/M4096
+wide prefill lacked an isolated original-weight comparison to the BK2
+fallback. A GPU-masked Release pair has only
+`LIE_GLM53_Q8_DENSE_I8_BK4` ON→OFF as an option delta; both BK2 and BK4
+device bodies are byte-identical across builds. BK2 uses 180 rather than
+203 VGPR and 18,432 rather than 36,864 LDS bytes per CTA. Focused batch
+layout and executor-contract tests pass.
+
+The `.157` five-FD 16K C1/chunk2048/TG128/cache-off/no-MTP ABBA window
+completed four original-model commands and independent review with exit 0;
+all 47 collected hashes verify. Aggregate PP was **467.113→467.164 tok/s
+(+0.011%)**, smaller than the spread between controls. AR TG was
+**14.484→14.482 tok/s** and all four 128-token output-ID sequences matched.
+BK2 has no demonstrated full-request advantage, so the selected BK4 policy
+is retained. A further Q8 trial needs a new data-reuse or traffic mechanism.
+
+Strong closure SHA256
+`4476a39d3c68598a2a512b4dcfd06d3e339666db4ce8171603e5083622e87d48`;
+five-FD release SHA256
+`70850062e00ad6b4df0d4614bfc4c03a43a6d96947bc64c5410fc6897aed8ebd`.
+External verification exited 0 with empty KFD and ports 8000/19880, two
+empty owned-process scans, unchanged model metadata and all five original
+locks reacquired/released. No GLM `.157` job or future grant remains.
+[Matched result](../config/glm53-q8-bk4-recheck-core16k-157-20261013-r1-results.json).

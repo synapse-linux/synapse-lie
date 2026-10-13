@@ -1,5 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The GLM original-Q8 dense BK4 versus BK2 comparison
+`glm53-q8-bk4-recheck-core16k-157-20261013-r1` is strongly closed.
+Frozen [plan](../config/glm53-q8-bk4-recheck-core16k-157-20261013-r1-plan.json)
+SHA256 is `0116768b638e74ec32574f9c1165f5598bf6fdfec7134b3fb1cc485fa51422fb`.
+Five original FDs preceded stage. Two masked preflights, four original-model
+C1 16K ABBA requests and independent review exited 0; all 47 collected
+hashes verified. BK2 versus selected BK4 PP was **467.113→467.164 tok/s
+(+0.011%)**, below sample spread, so selected BK4 remains ON. Strong closure
+SHA256 is `4476a39d3c68598a2a512b4dcfd06d3e339666db4ce8171603e5083622e87d48`;
+five-FD release SHA256 is
+`70850062e00ad6b4df0d4614bfc4c03a43a6d96947bc64c5410fc6897aed8ebd`.
+External verification exited 0 with two empty owned-process/group scans,
+empty KFD, free ports 8000/19880, unchanged model metadata and all five
+original locks reacquired/released. Q2, Qwen3.6 and Point received the plan,
+START and FINE notices; Q2 reported a plan-specific non-conflict. No GLM
+`.157` job, FD, lease, waiter, reservation or future grant remains.
+[Result](../config/glm53-q8-bk4-recheck-core16k-157-20261013-r1-results.json).
+
 The GLM original-IQ2 expert-sorted input comparison
 `glm53-iq2-sorted-input-core16k-157-20261013-r1` is strongly closed.
 Frozen [plan](../config/glm53-iq2-sorted-input-core16k-157-20261013-r1-plan.json)
