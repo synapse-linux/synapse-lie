@@ -49,6 +49,12 @@ wave-private weights and two activation banks remain in place, so the next
 IQ2 experiment must target dynamic decoder/scale or weight-transaction cost
 rather than assume a static LDS-layout reduction is a speedup.
 [XOR screen](GLM53-IQ2-ACT-XOR.md).
+An independent [uniform IQ2 tile schedule](GLM53-IQ2-UNIFORM-TILES.md)
+adapts Kyojin's block-uniform row-group idea without cloning the WMMA chain:
+it zero-fills short buckets and removes their repeated per-stage tail check.
+The GPU-masked candidate retains 32 static WMMA and no spills, but raises
+VGPR 143→189; its original-weight PP/TG screen remains pending. The
+selected profile stays unchanged until that screen.
 
 The BM128/BN128 paired prefill candidate changes row ownership and token width
 while retaining the original IQ2/Q2 bytes and decode dispatch. Its matched

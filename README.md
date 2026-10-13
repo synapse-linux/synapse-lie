@@ -27,6 +27,10 @@ remaining Kyojin LDS mapping to the selected paired BM128/BN128 prefill tile.
 It compiles without spills, but its matched original-Q2 16K screen loses
 **468.093→453.039 PP tok/s (−3.216%)**; one-token decode stays flat.
 The switch remains OFF.
+An opt-in [uniform IQ2 token-tile schedule](docs/GLM53-IQ2-UNIFORM-TILES.md)
+now adapts Kyojin's block-uniform row-group idea to the original Q2 model.
+Its GPU-masked build and focused host tests pass; the original-weight
+PP/TG comparison is pending, so the selected profile remains unchanged.
 An opt-in [original-Q8 reconstruction/GEMM candidate](docs/GLM53-CURRENT-PROFILE-20261013.md)
 adapts Kyojin's temporary F16 plus ROCm library-GEMM schedule to two reached
 GLM prefill shapes. It retains original Q8_0 weights and the existing decode

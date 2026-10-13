@@ -12544,3 +12544,17 @@ The external post-release check exited 0 with two empty owned-process scans,
 empty KFD, free ports 8000/19880, unchanged model stat and all five locks
 free. There is no GLM `.157` job or future grant.
 [Matched result](../config/glm53-iq2-act-xor-core16k-157-20261013-r1-results.json).
+
+### GLM original-IQ2 uniform tile candidate — 2026-10-13
+
+The Kyojin `mpw2x` block-uniform row-group idea is adapted to the selected
+paired original-IQ2 BM128/BN128 prefill path. A naive duplicated full/partial
+WMMA chain compiled but expanded the target to 255 VGPR/60 static WMMA;
+that form was not run on the model. The revised opt-in path zero-fills short
+expert buckets and executes one uniform eight-tile chain, leaving live
+output emission and ordinary AR decode unchanged. The candidate compiles
+GPU-masked on `.155`; the target keeps 32 static WMMA and no spills, with
+143→189 VGPR. The new OFF control has a byte-identical selected device
+body to the measured 467.560 PP profile. Two focused CTests pass. This is
+source/static progress only; model PP/TG and quality are not yet measured.
+[Candidate and limits](GLM53-IQ2-UNIFORM-TILES.md).

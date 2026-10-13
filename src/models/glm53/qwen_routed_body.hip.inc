@@ -12,6 +12,9 @@
 #ifndef LIE_GLM53_IQ2_ACT_XOR
 #define LIE_GLM53_IQ2_ACT_XOR 0
 #endif
+#ifndef LIE_GLM53_IQ2_UNIFORM_TILES
+#define LIE_GLM53_IQ2_UNIFORM_TILES 0
+#endif
 #define LIE_GLM53_IQ2_PREFETCH_RING \
   (LIE_GLM53_IQ2_PREFETCH_DEPTH2 || LIE_GLM53_IQ2_PREFETCH_DEPTH2_BN128)
 constexpr std::size_t kRoutedTileTokens = 16;
@@ -174,6 +177,8 @@ __launch_bounds__(kWaves * 32) __global__ void RoutedF16GEMMKernel(
       LIE_GLM53_IQ2_LDS_TABLE && kIQ2 && kPair && BM == 128 && BN == 128;
   constexpr bool kIq2ActXor =
       LIE_GLM53_IQ2_ACT_XOR && kIQ2 && kPair && BM == 128 && BN == 128;
+  constexpr bool kIq2UniformTiles =
+      LIE_GLM53_IQ2_UNIFORM_TILES && kIQ2 && kPair && BM == 128 && BN == 128;
   constexpr bool kIQ2PrefetchDepth2 =
       kIQ2 && kPair &&
       ((LIE_GLM53_IQ2_PREFETCH_DEPTH2 && BM == 256 &&
@@ -382,7 +387,8 @@ __launch_bounds__(kWaves * 32) __global__ void RoutedF16GEMMKernel(
       // it at commit instead of carrying four live per-thread slots.
     } else if constexpr ((kPair || ((kQ5 || kQ8 || kQ2) && BN >= 48)) &&
                   kTokTiles > 1) {
-      a_slot[i] = (chunk < kActChunks && c_row < bucket_rows)
+      a_slot[i] = (chunk < kActChunks &&
+                   (kIq2UniformTiles || c_row < bucket_rows))
                       ? ((kIq2ActXor ? (sub ^ ((t >> 1) & 3)) : sub) * kActStride) + t
                       : -1;
     } else {
@@ -980,10 +986,11 @@ __launch_bounds__(kWaves * 32) __global__ void RoutedF16GEMMKernel(
           // reuse of each weight decode. This is a compiler barrier only.
           asm volatile("" ::: "memory");
         }
-        // A short expert bucket has no output in the remaining token
-        // tiles, so omit their WMMA work.
+        // Uniform IQ2 tiles consume zero-padded activation rows in short
+        // buckets. This removes the repeated per-stage tail branch without
+        // duplicating the WMMA chain or changing any live output row.
         if constexpr ((kPair || ((kQ5 || kQ8 || kQ2) && BN >= 48)) &&
-                      kTokTiles > 1) {
+                      kTokTiles > 1 && !kIq2UniformTiles) {
           if (j >= live_tok_tiles)
             continue;
         }
