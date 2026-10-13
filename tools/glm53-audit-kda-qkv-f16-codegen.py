@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Record a matched GPU-masked build pair for the original-Q8 KDA QKV trial."""
+"""Record a matched GPU-masked build pair for original Q4_K/Q8_0 KDA QKV."""
 
 import argparse
 import hashlib
@@ -11,7 +11,7 @@ import subprocess
 
 OPTION = "LIE_GLM53_KDA_QKV_F16"
 EXPECTED_OBJECTS = {
-    "session.c.o", "core-bench-chunk.c.o", "lie-bench-chunk.c.o",
+    "session.c.o", "qwen_mmq.hip.cpp.o", "core-bench-chunk.c.o", "lie-bench-chunk.c.o",
     "state-bench.c.o",
 }
 
@@ -68,6 +68,11 @@ def main():
     if delta != {OPTION: ["OFF", "ON"]}:
         raise ValueError(f"Unexpected GLM option delta: {delta}")
     control, candidate = arm(args.control_dir), arm(args.candidate_dir)
+    overlay_path = Path("generated/glm53-q4k-half/mmq_kernel.inc")
+    overlay_control = digest(args.control_dir / overlay_path)
+    overlay_candidate = digest(args.candidate_dir / overlay_path)
+    if overlay_control != overlay_candidate:
+        raise ValueError("Q4_K MMQ source overlay differs between builds")
     ac, bc = control["objects_sha256"], candidate["objects_sha256"]
     if ac.keys() != bc.keys():
         raise ValueError("Object set differs between builds")
@@ -79,6 +84,8 @@ def main():
         "schema": "synapse-lie.glm53-kda-qkv-f16-codegen.v1",
         "scope": "GPU-masked Release build identity only; no inference or performance claim.",
         "sole_glm_option_delta": delta,
+        "identical_generated_q4k_mmq_overlay_sha256": overlay_control,
+        "mmq_object_byte_delta_note": "The generated numerical source hashes match; the MMQ object may also contain a build-directory include path. Its differing object hash alone is not a kernel-change claim.",
         "changed_objects": sorted(changed),
         "arms": {"control": control, "candidate": candidate},
     }

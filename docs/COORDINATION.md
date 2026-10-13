@@ -1,5 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The GLM KDA F16 original-Q2 screen
+`glm53-kda-qkv-f16-core16k-157-20261013-r1` is strongly closed after a
+candidate binding failure. Frozen [plan](../config/glm53-kda-qkv-f16-core16k-157-20261013-r1-plan.json)
+SHA256 is `34882beeffed755071fd693cb45452c25a997fe2d4faec930b0ba11dfab476a5`.
+Five original FDs preceded stage. Both masked preflights and the first control
+exited 0; the first candidate exited 1 at layer 0 because it expected Q8_0
+for original Q4_K KDA Q/K. The remaining ABBA requests were not launched, so
+there is no candidate throughput result. All 32 collected hashes verify.
+Strong closure SHA256 is
+`257efe0d55b892e6d77c2ccb6a8c075ee1f10e4e52ff82c8fe17bf7828773359`;
+five-FD release SHA256 is
+`9e8bd8e1b60acf50d145a04ca63922a28f44d566157a9bd9294492ae4633f5bc`.
+An external failure-aware check verified two empty owned-process scans, empty
+KFD, free ports 8000/19880, unchanged model metadata and all five original
+locks reacquired/released. Q2/main, Qwen3.6 and Point received the FINE and
+Q4_K correction notices. No GLM `.157` job, FD, lease, waiter, reservation
+or future grant remains. [Failure result](../config/glm53-kda-qkv-f16-core16k-157-20261013-r1-results.json).
+
 The GLM original-Q2 sparse-PV output split comparison
 `glm53-pv-osplit2-core16k-157-20261013-r1` is strongly closed. Frozen
 [plan](../config/glm53-pv-osplit2-core16k-157-20261013-r1-plan.json)

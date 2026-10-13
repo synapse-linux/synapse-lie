@@ -174,6 +174,9 @@ typedef struct lie_glm53_mmq_projection {
 lie_status lie_glm53_gpu_qwen_mmq_group(lie_glm53_gpu *,lie_glm53_gpu_buffer *scratch,
     const lie_glm53_gpu_buffer *input,const lie_glm53_mmq_projection *,uint32_t count,
     const lie_glm53_gpu_routes_ticket *,lie_error *);
+lie_status lie_glm53_gpu_qwen_mmq_kda_half(lie_glm53_gpu *,
+    lie_glm53_gpu_buffer *scratch,const lie_glm53_gpu_buffer *input,
+    const lie_glm53_mmq_projection *,uint32_t count,lie_error *);
 /* Compact paired IQ2 + Flash clamp/SwiGLU + scaled Q2. Requires a live
  * route ticket. All views are checked before any scratch or output write. */
 lie_status lie_glm53_gpu_qwen_routed(lie_glm53_gpu *,const lie_glm53_routed_plan *,

@@ -10,8 +10,9 @@ The [KDA output-packing path](docs/PROGRESS.md) combines prefill KDA
 normalization with Q8_1 packing for the original Q8_0 output projection.
 Its matched 16K screen gained 1.174% PP and the explicit performance profile
 selects it for prefill. A separate opt-in Kyojin-inspired F16 Q/K/V
-intermediate now compiles and passes focused C17 tests; original-model
-performance and numerical drift remain to be measured.
+intermediate uses the original Q4_K Q/K and Q8_0 V weights. Its first model
+screen failed because of an incorrect Q/K binding; the corrected path compiles
+and passes focused C17 tests, while model performance remains to be measured.
 An opt-in [original-Q8 reconstruction/GEMM candidate](docs/GLM53-CURRENT-PROFILE-20261013.md)
 adapts Kyojin's temporary F16 plus ROCm library-GEMM schedule to two reached
 GLM prefill shapes. It retains original Q8_0 weights and the existing decode

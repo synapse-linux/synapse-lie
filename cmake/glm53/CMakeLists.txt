@@ -528,8 +528,22 @@ if(LIE_GLM53_HIP)
         message(FATAL_ERROR "Selected Qwen matrix source differs: ${name}")
       endif()
     endforeach()
+    # Keep the upstream-pinned body immutable. A checked local overlay adds
+    # only an F16 write-back specialization for dense Q4_K KDA Q/K.
+    find_package(Python3 REQUIRED COMPONENTS Interpreter)
+    set(glm_mmq_half_overlay "${CMAKE_CURRENT_BINARY_DIR}/generated/glm53-q4k-half")
+    execute_process(COMMAND "${Python3_EXECUTABLE}"
+      "${LIE_ROOT}/tools/prepare-glm53-q4k-kda-half.py"
+      --source "${glm_mmq_port}/mmq_kernel.inc"
+      --manifest "${LIE_ROOT}/config/glm53-qwen-mmq-port.json"
+      --output "${glm_mmq_half_overlay}/mmq_kernel.inc"
+      RESULT_VARIABLE glm_mmq_half_result ERROR_VARIABLE glm_mmq_half_error)
+    if(NOT glm_mmq_half_result EQUAL 0)
+      message(FATAL_ERROR "Q4_K KDA half overlay failed: ${glm_mmq_half_error}")
+    endif()
     set_source_files_properties("${LIE_ROOT}/src/models/glm53/qwen_mmq.hip.cpp" PROPERTIES LANGUAGE HIP)
     add_library(lie_glm53_qwen_mmq STATIC "${LIE_ROOT}/src/models/glm53/qwen_mmq.hip.cpp")
+    target_include_directories(lie_glm53_qwen_mmq SYSTEM BEFORE PRIVATE "${glm_mmq_half_overlay}")
     target_include_directories(lie_glm53_qwen_mmq SYSTEM PRIVATE "${glm_mmq_port}" "${glm_qwen_port}")
     target_compile_options(lie_glm53_qwen_mmq PRIVATE -Wno-unused-function)
     target_link_libraries(lie_glm53_qwen_mmq PRIVATE lie_glm53)

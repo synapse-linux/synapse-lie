@@ -184,26 +184,33 @@ static lie_status batch_kda_qkv_half(lie_glm53_session *s,unsigned layer,
         LIE_GLM53_KDA_V};
     for(unsigned i=0;i<3;++i) {
         const lie_gguf_tensor *t=lie_glm53_weight(s->model,layer,roles[i]);
-        if(!t || t->type!=8 || t->rank!=2 || t->ne[0]!=4096 ||
+        if(!t || t->type!=(i==2?8u:12u) || t->rank!=2 || t->ne[0]!=4096 ||
            t->ne[1]!=8192)
             return fail(e,LIE_BACKEND_FAILED,"Unexpected Flash KDA QKV binding");
     }
-    lie_glm53_dense_plan p;
-    lie_status status=lie_glm53_dense_plan_make(4096,8192,n,&p,e);
+    lie_glm53_mmq_projection qk[2];
+    for(unsigned i=0;i<2;++i) {
+        lie_status status=lie_glm53_mmq_plan_make(12,4096,8192,n,1,1,0,0,
+            &qk[i].plan,e);
+        if(status!=LIE_OK)return status;
+        if(qk[i].plan.scratch_bytes>s->batch_plan.bytes[GB_SCRATCH])
+            return fail(e,LIE_RESOURCE_LIMIT,"Flash half Q4_K scratch exceeds plan");
+        qk[i].out=s->batch[i==0?GB_Q:GB_K];
+        qk[i].weights=s->weights[layer][roles[i]];
+    }
+    lie_status status=lie_glm53_gpu_qwen_mmq_kda_half(s->gpu,
+        s->batch[GB_SCRATCH],s->batch[GB_NORM],qk,2,e);
     if(status!=LIE_OK)return status;
-    if(p.mode!=LIE_GLM53_DENSE_I8_BK4 ||
-       p.scratch_bytes>s->batch_plan.bytes[GB_SCRATCH])
-        return fail(e,LIE_RESOURCE_LIMIT,"Flash half QKV projection exceeds plan");
-    lie_glm53_dense_projection group[2]={
-        {s->batch[GB_Q],s->weights[layer][roles[0]]},
-        {s->batch[GB_K],s->weights[layer][roles[1]]}};
-    status=lie_glm53_gpu_qwen_dense_kda_half(s->gpu,&p,
-        s->batch[GB_SCRATCH],s->batch[GB_NORM],group,2,e);
+    lie_glm53_dense_plan dense;
+    status=lie_glm53_dense_plan_make(4096,8192,n,&dense,e);
     if(status!=LIE_OK)return status;
-    group[0].out=s->batch[GB_V];
-    group[0].weights=s->weights[layer][roles[2]];
-    return lie_glm53_gpu_qwen_dense_kda_half(s->gpu,&p,
-        s->batch[GB_SCRATCH],s->batch[GB_NORM],group,1,e);
+    if(dense.mode!=LIE_GLM53_DENSE_I8_BK4 ||
+       dense.scratch_bytes>s->batch_plan.bytes[GB_SCRATCH])
+        return fail(e,LIE_RESOURCE_LIMIT,"Flash half Q8 V scratch exceeds plan");
+    const lie_glm53_dense_projection v={s->batch[GB_V],
+        s->weights[layer][roles[2]]};
+    return lie_glm53_gpu_qwen_dense_kda_half(s->gpu,&dense,
+        s->batch[GB_SCRATCH],s->batch[GB_NORM],&v,1,e);
 }
 #endif
 static lie_status batch_kda(lie_glm53_session *s,unsigned layer,uint32_t n,

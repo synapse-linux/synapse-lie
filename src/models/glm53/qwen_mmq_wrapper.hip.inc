@@ -62,10 +62,10 @@ extern "C" lie_status lie_glm53_gpu_routes_end(lie_glm53_gpu *g,
      * may overwrite maps only after those consumers; scope_end/close drain. */
     g->routes_buffer=nullptr;return LIE_OK;
 }
-extern "C" lie_status lie_glm53_gpu_qwen_mmq_group(lie_glm53_gpu *g,
+static lie_status qwen_mmq_group_checked(lie_glm53_gpu *g,
     lie_glm53_gpu_buffer *scratch,const lie_glm53_gpu_buffer *input,
     const lie_glm53_mmq_projection *projection,uint32_t count,
-    const lie_glm53_gpu_routes_ticket *ticket,lie_error *e) {
+    const lie_glm53_gpu_routes_ticket *ticket,bool half_output,lie_error *e) {
     lie_status s=owned(g,e);if(s!=LIE_OK)return s;
 #if !LIE_GLM53_QWEN_MMQ
     (void)scratch;(void)input;(void)projection;(void)count;(void)ticket;
@@ -77,6 +77,16 @@ extern "C" lie_status lie_glm53_gpu_qwen_mmq_group(lie_glm53_gpu *g,
     for(uint32_t i=0;i<count;++i)plans[i]=projection[i].plan;
     lie_glm53_mmq_group group;
     s=lie_glm53_mmq_group_make(plans,count,&group,e);if(s!=LIE_OK)return s;
+    if(half_output) {
+        if(ticket || count!=2)
+            return fail(e,LIE_INVALID,"Invalid half KDA Q/K group");
+        for(uint32_t i=0;i<count;++i) {
+            const auto &p=group.plan[i];
+            if(p.type!=12 || p.columns!=4096 || p.rows!=8192 ||
+               p.tokens<512 || p.experts!=1 || p.slots!=1 || p.unique_inputs)
+                return fail(e,LIE_INVALID,"Invalid half KDA Q/K plan");
+        }
+    }
     const lie_glm53_mmq_routes *routes=nullptr;
     const lie_glm53_gpu_buffer *maps=nullptr;
     if(group.plan[0].experts>1) {
@@ -96,7 +106,8 @@ extern "C" lie_status lie_glm53_gpu_qwen_mmq_group(lie_glm53_gpu *g,
      * aliases and active maps, before the first packing or launch. */
     for(uint32_t i=0;i<count;++i) {
         const auto &d=projection[i];const auto &p=group.plan[i];
-        if(!has(g,d.out,p.output_bytes,true) || !has(g,d.weights,p.weight_bytes) ||
+        if(!has(g,d.out,half_output?p.output_bytes/2:p.output_bytes,true) ||
+           !has(g,d.weights,p.weight_bytes) ||
            (reinterpret_cast<uintptr_t>(d.out->data)&3) ||
            (reinterpret_cast<uintptr_t>(d.weights->data)&3) ||
            overlaps(d.out,input) || overlaps(d.out,scratch) ||
@@ -117,13 +128,27 @@ extern "C" lie_status lie_glm53_gpu_qwen_mmq_group(lie_glm53_gpu *g,
             if(s!=LIE_OK)return s;
             previous_layout=group.layout[i];
         }
-        s=checked(g,static_cast<hipError_t>(lie_glm53_qwen_mmq_project_launch(g->stream,
-            &p,projection[i].weights->data,scratch->data,routes,maps?maps->data:nullptr,
-            projection[i].out->data)),e);
+        s=checked(g,static_cast<hipError_t>(half_output?
+            lie_glm53_qwen_mmq_kda_half_project_launch(g->stream,&p,
+                projection[i].weights->data,scratch->data,projection[i].out->data):
+            lie_glm53_qwen_mmq_project_launch(g->stream,&p,
+                projection[i].weights->data,scratch->data,routes,maps?maps->data:nullptr,
+                projection[i].out->data)),e);
         if(s!=LIE_OK)return s;
     }
     return complete(g,e);
 #endif
+}
+extern "C" lie_status lie_glm53_gpu_qwen_mmq_group(lie_glm53_gpu *g,
+    lie_glm53_gpu_buffer *scratch,const lie_glm53_gpu_buffer *input,
+    const lie_glm53_mmq_projection *projection,uint32_t count,
+    const lie_glm53_gpu_routes_ticket *ticket,lie_error *e) {
+    return qwen_mmq_group_checked(g,scratch,input,projection,count,ticket,false,e);
+}
+extern "C" lie_status lie_glm53_gpu_qwen_mmq_kda_half(lie_glm53_gpu *g,
+    lie_glm53_gpu_buffer *scratch,const lie_glm53_gpu_buffer *input,
+    const lie_glm53_mmq_projection *projection,uint32_t count,lie_error *e) {
+    return qwen_mmq_group_checked(g,scratch,input,projection,count,nullptr,true,e);
 }
 
 extern "C" lie_status lie_glm53_gpu_qwen_mmq(lie_glm53_gpu *g,

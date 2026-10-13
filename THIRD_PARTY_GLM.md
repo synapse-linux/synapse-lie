@@ -151,16 +151,18 @@ upstream executor or model state. Original weight bytes remain unchanged,
 while activation arithmetic changes. Operator passes and model output drift
 are reported separately. [Source, evidence and limits](docs/GLM53-DENSE-Q8.md).
 
-The opt-in chunk-KDA F16 Q/K/V experiment retains a first-party copy of the
-pinned Q8 numerical body in `src/models/glm53/w8a8_port.hip.inc`. Relative to
-the recorded `w8a8.inc` SHA256, it adds only a distinct F16 output epilogue;
-the mHC activation epilogue is not reused. Kyojin's pinned
+The opt-in chunk-KDA F16 Q/K/V experiment retains the original Q4_K Q/K
+weights and Q8_0 V weights. `tools/prepare-glm53-q4k-kda-half.py` checks the
+recorded Gufo MMQ source hash and generates a build-local overlay with an
+F16 write-back specialization for dense Q4_K Q/K; the ordinary F32 MMQ
+specializations retain their bodies. `src/models/glm53/w8a8_port.hip.inc`
+retains a first-party copy of the pinned Q8 numerical body and adds a distinct
+F16 output epilogue for V; the mHC epilogue is not reused. Kyojin's pinned
 `gated_delta_net.py` motivates the producer/consumer boundary, but no Kyojin
-EXL3 kernel or stored weight format is imported. LIE's original Q8_0 weights,
-Q8_1 packed activations and F32 recurrent history remain owned and unchanged.
-The opt-in F16 narrowing may alter outputs because LIE's direct Q8 WMMA
-accumulates in F32; numerical drift and model throughput require separate
-measurement. The generic build default remains OFF.
+EXL3 kernel or stored weight format is imported. Q8_1 packed activations and
+F32 recurrent history remain owned and unchanged. F16 narrowing may alter
+outputs; numerical drift and model throughput require separate measurement.
+The generic build default remains OFF.
 
 The compact expert prefill port selects four small files from the retained
 owned LIE-Q2 snapshot based on independently pinned Gufo f783fedb: the original

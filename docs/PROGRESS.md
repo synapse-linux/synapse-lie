@@ -1,23 +1,30 @@
 <!-- SPDX-License-Identifier: MIT -->
 
-## GLM KDA F16 Q/K/V intermediate implemented for screening — 2026-10-13
+## GLM KDA F16 Q/K/V intermediate corrected after first model screen — 2026-10-13
 
 Kyojin's pinned `gated_delta_net.py` keeps the chunk-KDA Q/K/V projection
 intermediate in F16 to avoid a large F32 write and subsequent read. LIE now
-has an opt-in `LIE_GLM53_KDA_QKV_F16` path for original Q8_0 4096×8192
-Q/K/V projections when the prefill chunk contains at least 512 tokens. The
-existing BK4 WMMA kernel writes F16 directly; KDA prepare and F32 recurrent
-history publication read that representation. The separate mHC F16 epilogue
-is untouched. Short prefill chunks and one-token decode keep their F32 path.
+has an opt-in `LIE_GLM53_KDA_QKV_F16` path for the original Q4_K Q/K and
+Q8_0 V 4096×8192 projections when the prefill chunk contains at least 512
+tokens. The pinned Gufo MMQ Q4_K body gets a checked, generated F16
+write-back specialization for Q/K; the BK4 WMMA Q8_0 port writes F16 for V.
+KDA prepare and F32 recurrent-history publication read these intermediates.
+The separate mHC F16 epilogue is untouched. Short prefill chunks and
+one-token decode keep their F32 path.
 The buffers remain C17-owned and allocated at their existing capacity.
 
 The option defaults OFF and is not yet in the explicit performance profile.
-GPU-masked Release compilation and six focused CTests pass on `.155`. There
-is no original-model PP/TG result yet, and unlike Kyojin's F16 reconstruction
-path, LIE's direct Q8 kernel can incur F16 rounding drift. Numerical/output-ID
-differences will be recorded as diagnostics, not a performance veto. Next is
-a matched original-Q2 16K ABBA comparison on `.157` when the coordinated GPU
-window is free, followed by a phase-only promotion decision.
+The first `.157` screen was stopped after a successful control and a candidate
+exit 1 at layer 0: its original-weight binding incorrectly expected Q8_0 for
+Q/K. Thus it supplied **no candidate PP/TG result**. The failed run, actual
+exits, 32 verified artifacts and strong five-FD closure are retained in
+[`r1` evidence](../evidence/glm53-kda-qkv-f16-core16k-157-20261013-r1/remote-stage/evidence/collection.json)
+and the [tracked failure result](../config/glm53-kda-qkv-f16-core16k-157-20261013-r1-results.json).
+The corrected Q4_K/Q8_0 path now has a GPU-masked Release build and seven
+focused CTests on `.155`; original-model throughput is still unmeasured.
+F16 narrowing can alter outputs. Numerical/output-ID differences are
+diagnostic, not an automatic performance veto. A new coordinated 16K ABBA
+screen must compare the corrected candidate with a matching control.
 
 ## GLM sparse-PV output split candidate — 2026-10-13
 

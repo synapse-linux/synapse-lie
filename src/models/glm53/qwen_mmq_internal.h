@@ -91,6 +91,8 @@ int lie_glm53_qwen_mmq_pack_launch(void *,const lie_glm53_mmq_plan *,const float
     const lie_glm53_mmq_routes *,const void *maps,void *packed);
 int lie_glm53_qwen_mmq_project_launch(void *,const lie_glm53_mmq_plan *,const void *weights,
     const void *packed,const lie_glm53_mmq_routes *,const void *maps,float *out);
+int lie_glm53_qwen_mmq_kda_half_project_launch(void *,const lie_glm53_mmq_plan *,
+    const void *weights,const void *packed,void *out);
 
 #ifdef __cplusplus
 }

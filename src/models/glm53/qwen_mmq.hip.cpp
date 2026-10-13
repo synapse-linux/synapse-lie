@@ -12,7 +12,7 @@ namespace glm53_qwen_mmq {
 
 namespace {
 template<glm53_qwen_mmq::ggml_type type,int tile,bool check,bool sanitize,
-         bool raw_stride16=false>
+         bool raw_stride16=false,bool half_output=false>
 void multiply(hipStream_t stream,const lie_glm53_mmq_plan &p,
     const void *w,const void *packed,const int32_t *dst_ids,
     const int32_t *bounds,float *output,uint32_t column_grid) {
@@ -29,7 +29,7 @@ void multiply(hipStream_t stream,const lie_glm53_mmq_plan &p,
     /* C17 selects only the launch grid. Logical tile count, packed strides,
      * bank bounds, per-tile arithmetic and the original grid-stride body stay
      * unchanged. The standalone control passes the full assignment grid. */
-    hipLaunchKernelGGL((mul_mat_q<type,tile,check,sanitize,raw_stride16>),
+    hipLaunchKernelGGL((mul_mat_q<type,tile,check,sanitize,raw_stride16,half_output>),
         dim3((p.rows+mmq_y-1)/mmq_y,column_grid,p.experts),
         dim3(warp_size,nwarps),shared,stream,
         static_cast<const char *>(w),static_cast<const int *>(packed),
@@ -40,36 +40,36 @@ void multiply(hipStream_t stream,const lie_glm53_mmq_plan &p,
         nullptr,nullptr,nullptr,nullptr,0.0f);
     (void)cc;
 }
-template<glm53_qwen_mmq::ggml_type type,int tile>
+template<glm53_qwen_mmq::ggml_type type,int tile,bool half_output=false>
 void choose(hipStream_t stream,const lie_glm53_mmq_plan &p,const void *w,
     const void *packed,const int32_t *ids,const int32_t *bounds,float *output,
     uint32_t column_grid) {
     if constexpr(type==glm53_qwen_mmq::GGML_TYPE_IQ2_XXS) {
         if(p.experts>1 && p.columns==4096 && p.rows%64==0) {
-            multiply<type,tile,false,false,true>(stream,p,w,packed,ids,bounds,output,column_grid);
+            multiply<type,tile,false,false,true,half_output>(stream,p,w,packed,ids,bounds,output,column_grid);
             return;
         }
     }
     if constexpr(type==glm53_qwen_mmq::GGML_TYPE_Q8_0) {
         if(p.experts==1) {
-            if(p.rows%64)multiply<type,tile,true,true>(stream,p,w,packed,ids,bounds,output,column_grid);
-            else multiply<type,tile,false,true>(stream,p,w,packed,ids,bounds,output,column_grid);
+            if(p.rows%64)multiply<type,tile,true,true,false,half_output>(stream,p,w,packed,ids,bounds,output,column_grid);
+            else multiply<type,tile,false,true,false,half_output>(stream,p,w,packed,ids,bounds,output,column_grid);
             return;
         }
     }
-    if(p.rows%64)multiply<type,tile,true,false>(stream,p,w,packed,ids,bounds,output,column_grid);
-    else multiply<type,tile,false,false>(stream,p,w,packed,ids,bounds,output,column_grid);
+    if(p.rows%64)multiply<type,tile,true,false,false,half_output>(stream,p,w,packed,ids,bounds,output,column_grid);
+    else multiply<type,tile,false,false,false,half_output>(stream,p,w,packed,ids,bounds,output,column_grid);
 }
-template<glm53_qwen_mmq::ggml_type type>
+template<glm53_qwen_mmq::ggml_type type,bool half_output=false>
 void dispatch(hipStream_t stream,const lie_glm53_mmq_plan &p,const void *w,
     const void *packed,const int32_t *ids,const int32_t *bounds,float *output,
     uint32_t column_grid=0) {
     if(!column_grid)column_grid=(p.assignments+p.tile_columns-1)/p.tile_columns;
     switch(p.tile_columns) {
-    case 16:choose<type,16>(stream,p,w,packed,ids,bounds,output,column_grid);break;
-    case 32:choose<type,32>(stream,p,w,packed,ids,bounds,output,column_grid);break;
-    case 64:choose<type,64>(stream,p,w,packed,ids,bounds,output,column_grid);break;
-    case 80:choose<type,80>(stream,p,w,packed,ids,bounds,output,column_grid);break;
+    case 16:choose<type,16,half_output>(stream,p,w,packed,ids,bounds,output,column_grid);break;
+    case 32:choose<type,32,half_output>(stream,p,w,packed,ids,bounds,output,column_grid);break;
+    case 64:choose<type,64,half_output>(stream,p,w,packed,ids,bounds,output,column_grid);break;
+    case 80:choose<type,80,half_output>(stream,p,w,packed,ids,bounds,output,column_grid);break;
     }
 }
 template<int tile,bool check>
@@ -194,14 +194,18 @@ extern "C" int lie_glm53_qwen_mmq_pack_launch(void *opaque,
     }
     return static_cast<int>(hipGetLastError());
 }
-extern "C" int lie_glm53_qwen_mmq_project_launch(void *opaque,
+static int project_checked(void *opaque,
     const lie_glm53_mmq_plan *plan,const void *weights,const void *packed,
-    const lie_glm53_mmq_routes *routes,const void *maps,float *output) {
+    const lie_glm53_mmq_routes *routes,const void *maps,float *output,
+    bool half_output) {
     using namespace glm53_qwen_mmq;
     lie_glm53_mmq_plan p;lie_glm53_mmq_routes r;
     if(!opaque || !plan || !weights || !packed || !output ||
        lie_glm53_mmq_plan_make(plan->type,plan->columns,plan->rows,plan->tokens,
         plan->experts,plan->slots,plan->unique_inputs,plan->tile_columns,&p,nullptr)!=LIE_OK)
+        return static_cast<int>(hipErrorInvalidValue);
+    if(half_output && (p.type!=12 || p.columns!=4096 || p.rows!=8192 ||
+       p.tokens<512 || p.experts!=1 || p.slots!=1 || p.unique_inputs))
         return static_cast<int>(hipErrorInvalidValue);
     const int32_t *dst=nullptr,*bounds=nullptr;
     hipStream_t stream=static_cast<hipStream_t>(opaque);
@@ -218,10 +222,25 @@ extern "C" int lie_glm53_qwen_mmq_project_launch(void *opaque,
     switch(p.type) {
     case 8:dispatch<GGML_TYPE_Q8_0>(stream,p,weights,packed,dst,bounds,output,column_grid);break;
     case 10:dispatch<GGML_TYPE_Q2_K>(stream,p,weights,packed,dst,bounds,output,column_grid);break;
-    case 12:dispatch<GGML_TYPE_Q4_K>(stream,p,weights,packed,dst,bounds,output,column_grid);break;
+    case 12:
+        if(half_output)
+            dispatch<GGML_TYPE_Q4_K,true>(stream,p,weights,packed,dst,bounds,output,column_grid);
+        else dispatch<GGML_TYPE_Q4_K>(stream,p,weights,packed,dst,bounds,output,column_grid);
+        break;
     case 16:dispatch<GGML_TYPE_IQ2_XXS>(stream,p,weights,packed,dst,bounds,output,column_grid);break;
     }
     return static_cast<int>(hipGetLastError());
+}
+extern "C" int lie_glm53_qwen_mmq_project_launch(void *opaque,
+    const lie_glm53_mmq_plan *plan,const void *weights,const void *packed,
+    const lie_glm53_mmq_routes *routes,const void *maps,float *output) {
+    return project_checked(opaque,plan,weights,packed,routes,maps,output,false);
+}
+extern "C" int lie_glm53_qwen_mmq_kda_half_project_launch(void *opaque,
+    const lie_glm53_mmq_plan *plan,const void *weights,const void *packed,
+    void *output) {
+    return project_checked(opaque,plan,weights,packed,nullptr,nullptr,
+        static_cast<float *>(output),true);
 }
 
 extern "C" int lie_glm53_qwen_mmq_launch(void *opaque,
