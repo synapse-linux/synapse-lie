@@ -859,8 +859,9 @@ LeakSanitizer failure remains preserved and unsuppressed.
 
 The opt-in four-wave GLM sparse-PV prefill trial adapts Kyojin's CTA geometry
 while retaining LIE's original latent format and 64-head value sharing.
-Its GPU-masked gfx1151 build is complete; original-model PP/TG remains unmeasured.
-[Trial and static limits](docs/GLM53-PV-4WAVE.md).
+Its original-Q2 16K ABBA measured 468.030→481.909 PP tok/s (+2.965%) and
+flat ordinary AR TG; the explicit prefill profile selects it while the generic
+default remains OFF. [Result and limits](docs/GLM53-PV-4WAVE.md).
 
 Remaining gates are persistent mixed-phase
 GPU state and cancellation/fault retirement, independent original-model quality,

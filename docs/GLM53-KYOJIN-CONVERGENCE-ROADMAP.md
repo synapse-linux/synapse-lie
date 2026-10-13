@@ -126,7 +126,7 @@ from the other phase's timer.
 | Phase and context | LIE current reference | Kyojin published reference | Interpretation |
 | --- | ---: | ---: | --- |
 | PP 8K | matched LIE baseline still to be measured on the current composed binary | 634 tok/s | First short-context curve checkpoint |
-| PP 16K | 428.599 tok/s (Oct 11 baseline); latest matched selected-control 467.560 tok/s | no published point | Exact LIE gate: reach 600 tok/s, then compare the Kyojin curve directionally |
+| PP 16K | 428.599 tok/s (Oct 11 baseline); retained selected-control milestone 467.560 tok/s; latest matched four-wave PV candidate 481.909 tok/s | no published point | Exact LIE gate: reach 600 tok/s, then compare the Kyojin curve directionally |
 | PP 32K | current matched baseline pending | 637 tok/s | Kyojin's published peak; LIE must use identical original-model inputs between arms |
 | PP 64K | current matched baseline pending | 613 tok/s | Track index/DSA growth separately from matrix throughput |
 | PP 128K | BF16/router composition 388.754 vs its own 317.331 tok/s control; not the latest 16K composition | 589 tok/s | Measure the composed winners here after the isolated 16K screens |
@@ -145,6 +145,13 @@ screen's unchanged control arm; the candidate is OFF. The fresh kernel-cost
 trace uses that exact control binary. A matched long-context curve remains
 open. [Current matched result](../config/glm53-kda-qkv-f16-core16k-157-20261013-r2-results.json),
 [fresh cost profile](../config/glm53-composed-profile16k-157-20261013-r1-results.json).
+After selecting the independently screened four-wave sparse PV variant for
+prefill, the latest matched 16K candidate is **481.909 tok/s**, or 33.998 s
+for 16,384 tokens. Relative to this new point, the 600 tok/s milestone still
+needs about **6.691 s** less prefill time (24.5% more throughput). The older
+467.560 point remains the fixed profile reference; do not subtract kernel
+times measured there from the new candidate as if it had a fresh profile.
+[Four-wave result](../config/glm53-pv-4wave-core16k-157-20261013-r1-results.json).
 The 16K trace contains 6.382 s routed IQ2, 4.431 s dense Q8, 3.943 s
 sparse PV, 3.707 s routed Q2 and 3.533 s KDA. Even deleting the entire
 IQ2 stage would save less than the 7.735 s target. A plausible route to
@@ -389,7 +396,10 @@ screen; do not re-run a workload just to repair its local evidence path.
    value reuse but uses four 128-column output CTAs and four waves each.
    The GPU-masked original-format build has no spills and reduces LDS
    30,720→18,432 bytes/CTA while increasing VGPR 93→151. Its matched
-   16K PP/TG result is pending; neither resource change is a speed claim.
+   original-Q2 16K ABBA measured **468.030→481.909 PP tok/s (+2.965%)**,
+   with both candidate samples above both controls and AR TG flat. The
+   explicit prefill profile now selects this variant instead of OSPLIT2;
+   long-context behavior and the composed curve remain to be measured.
 6. **Measured Q2 transfer:** the original-Q2 down half-output/ordered-combine
    boundary cuts logical producer/consumer traffic at each full 2K chunk from
    256 to 128 MiB and raised matched 16K PP **459.889→465.825 tok/s

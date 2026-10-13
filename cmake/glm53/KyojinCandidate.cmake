@@ -13,6 +13,8 @@
 # 16K ABBA measured +0.710% PP; the routed loader is not used by AR decode.
 # Sparse PV double buffering is prefill-only (tokens > 16): the original-Q2
 # 16K ABBA screen measured +1.248% PP, with AR decode effectively unchanged.
+# The four-wave/four-split sparse PV variant replaced the two-split variant
+# after a matched original-Q2 16K ABBA measured +2.965% PP and flat AR TG.
 # Wide paired IQ2 BN128 is selected for prefill after a 16K ABBA screen measured
 # +0.234% PP; one-token decode dispatch is unchanged. Long contexts are pending.
 # Original-Q2_K down BN64 keeps the packed two-bank pipeline and measured
@@ -35,7 +37,7 @@ foreach(option IN ITEMS
     Q2_DOWN_PACKED_PIPELINE Q2_HALF_OUTPUT ROUTED_SKIP_PADDED_ACT
     INDEX_WMMA INDEX_WMMA_BOUND INDEX_REFINE_DPP
     INDEX_WMMA_M64N128 INDEX_WMMA_DIRECT_TOPK INDEX_SCORE_TILE512
-    PV_PACKED_PROBS PV_HEAD64 PV_LDS_DOUBLE PV_OSPLIT2 DECODE_INDEX_WAVE DSA_VERIFY_SPLIT
+    PV_PACKED_PROBS PV_HEAD64 PV_LDS_DOUBLE PV_4WAVE_SPLIT4 DECODE_INDEX_WAVE DSA_VERIFY_SPLIT
     ROUTE_TOP8_WAVE ROUTE_TOP8_WAVE_DECODE
     DSA_DECODE_SPLIT DSA_DECODE_PAIR_HEADS)
   set(LIE_GLM53_${option} ON CACHE BOOL "Explicit Kyojin candidate composition" FORCE)
@@ -47,7 +49,7 @@ foreach(option IN ITEMS
     IQ2_PAIR80 IQ2_PREFETCH_DEPTH2 IQ2_PREFETCH_DEPTH2_BN128 IQ2_ACT_FRAGMENT_PIPELINE IQ2_LDS_TABLE IQ2_ARITH_SIGNS IQ2_ACT_XOR IQ2_UNIFORM_TILES IQ2_HALF_MID IQ2_SPLIT_PROJECTIONS IQ2_PAIR_WAVE_EPILOGUE IQ2_SORTED_INPUT Q2_DOWN_BM256 Q2_DOWN_WAVE4
     ROUTED_FAST_SWIGLU
     INDEX_CANDIDATE_DIAG INDEX_KEYMAX_PARALLEL INDEX_ROW4
-    PV_SUM_IN_PV Q8_PLACEMENT_FIXTURE
+    PV_SUM_IN_PV PV_OSPLIT2 Q8_PLACEMENT_FIXTURE
     KYOJIN_KDA_DECODE_GROUP Q8_RECON_HGEMM)
   set(LIE_GLM53_${option} OFF CACHE BOOL "Excluded from this measured composition" FORCE)
 endforeach()

@@ -24,12 +24,23 @@ The local `.155` GPU-masked Release pair compiles. The
 binds both binaries and shows PV LDS **30,720→18,432 bytes/CTA**, VGPR
 **93→151/thread**, and zero spills/private segment in both arms. QK and
 query-narrowing device function hashes are identical. These register and
-static-code numbers do not establish occupancy or speed. The candidate is
-ready for an isolated original-Q2 16K `synapse-lie-bench` ABBA comparison on
-`.157` after the current Q2 window closes. The output token IDs and
-numerical difference will be recorded as diagnostics, not used as a
-performance veto; PP and ordinary AR TG are judged separately.
+static-code numbers do not establish occupancy or speed. The `.157`
+original-Q2 physical-16K C1/chunk2048/TG128/cache-off/no-MTP
+`synapse-lie-bench` ABBA completed two requests per arm. The independent
+review reports **468.030→481.909 PP tok/s (+2.965%)**: the candidate's
+482.207 and 481.611 tok/s both exceed the controls' 469.201 and 466.864.
+Ordinary AR TG is **15.104→15.108 tok/s**, consistent with unchanged decode
+dispatch. All four 128-token output-ID sequences match as a diagnostic, not
+an exhaustive quality claim. All 47 collection hashes match locally. Strong
+closure SHA256 is `b40a533abfd1b266ef7b3df44b2fba5a44de8330c89b4eb08c96df0f45669a57`;
+five-FD release SHA256 is `6ae51534c317cf50accecdffcd4fda5ac6991dd95942b3f707ff42e1d325b9af`.
+The external check reacquired/released all five locks and found no owned
+processes, KFD clients or listeners on ports 8000/19880. The explicit
+`KyojinCandidate.cmake` profile now selects the four-wave variant for
+prefill and turns the two-split variant off; the generic default remains OFF.
+[Matched result](../config/glm53-pv-4wave-core16k-157-20261013-r1-results.json).
 
 The retained **467.560 PP / 14.480 AR TG** 16K control remains the historical
-milestone. A fresh matched control is required to attribute this new option;
-it does not redefine that milestone. Long-context selection is pending.
+milestone. The fresh matched control for this option is 468.030 PP tok/s;
+it does not redefine that milestone. Composed and long-context selection are
+pending.

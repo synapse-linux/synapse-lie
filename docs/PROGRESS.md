@@ -12699,3 +12699,28 @@ No GPU run or model access has occurred for this probe. GLM retains exact
 non-use of `.157` during the active Q2 headless-terminal window; a later
 GLM window requires fresh predecessor and admission.
 [Control and limits](GLM53-COUNTER-CALIBRATION.md).
+
+### GLM Kyojin four-wave sparse PV prefill selection — 2026-10-13
+
+The opt-in original-format four-wave/four-output-split sparse PV candidate
+completed a matched `.157` original-Q2 physical-16K C1/chunk2048/TG128/
+cache-off/no-MTP ABBA using `synapse-lie-bench`. All four model requests and
+the independent review exited 0; all 47 staged collection hashes match.
+Aggregate PP improved **468.030→481.909 tok/s (+2.965%)**, with both
+candidate samples above both controls. Ordinary AR TG remained flat at
+**15.104→15.108 tok/s** on its unchanged decode dispatch. All four 128-token
+output-ID sequences match, recorded only as a numerical diagnostic.
+
+The named `KyojinCandidate.cmake` profile now selects four-wave PV for
+prefill and disables the older two-split PV variant. A GPU-masked `.155`
+rebuild after that profile edit reproduces the measured candidate binary
+SHA256 `72a05e4f3dfc3c93c86ceb34ecf8dfa3f6d53f0123649f85b190c7879d1d281c`.
+The generic default remains OFF. Strong closure SHA256 is
+`b40a533abfd1b266ef7b3df44b2fba5a44de8330c89b4eb08c96df0f45669a57`;
+release SHA256 is
+`6ae51534c317cf50accecdffcd4fda5ac6991dd95942b3f707ff42e1d325b9af`.
+The external verifier found both owned-process scans empty, KFD empty, ports
+8000/19880 free, unchanged model metadata and all five original locks free.
+No GLM `.157` job or future grant remains. The next performance step is a
+fresh composed and long-context PP/TG comparison; this isolated 16K pair
+does not qualify the 128K curve. [Result](../config/glm53-pv-4wave-core16k-157-20261013-r1-results.json).
