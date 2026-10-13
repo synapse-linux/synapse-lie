@@ -271,6 +271,22 @@ screen; do not re-run a workload just to repair its local evidence path.
    original Q4_K and lower-cost KDA/mHC/routing passes. Consolidate only
    after each isolated change has a positive target-phase result.
 
+The next high-cost comparison is routed IQ2 and dense Q8, not another host
+callback or launch-only fusion: the saved 16K trace has only 0.202 s outside
+the GPU busy union, while those two kernel families cost 6.394 s and 4.431 s.
+Kyojin already groups gate and up and uses a device-built expert tile list;
+LIE's paired original-IQ2 kernel and device-built compact list already cover
+those two scheduling ideas. Kyojin additionally gathers each token into
+expert-sorted F16 rows; LIE currently keeps one narrowed token row and loads
+it through the compact index in each paired GEMM. That is a real unported
+memory-layout difference, but a full 2K/top-8/4096 gather would add 128 MiB
+of F16 row storage per routed layer. Measure the selected IQ2 kernel's memory
+traffic and occupancy before adding that buffer. Fusing the current expert
+combiner with the following mHC expansion would remove one 32 MiB F32
+intermediate write and read per full chunk/layer, but it would preserve the
+eight expert reads and the mHC residual traffic; it is a lower-priority
+candidate until the 6.394 s IQ2 path is reduced.
+
 ### 3. AR TG wave: target repeated per-token costs
 
 1. **Screen completed:** Q8 K4096 triple-group lookahead gives −0.272% TG
