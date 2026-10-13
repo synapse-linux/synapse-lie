@@ -8,10 +8,13 @@ Server SHA256: `a2af4e5c82d7ceab17bf631351ea2b8b0aa99c2b187b143456643e66a496b144
 Independent build closure: `4b4a92a3019e0414a87e2be32ae599a17cfd73d85ec027a42369d32ee7559c29`;
 original .158 lease released, owned jobs/containers absent. No .157 use.
 
-The separately authorized .156 service is LIVE, not closed. Frozen r2 plan
+The separately authorized .156 service has now stopped after an ACPI sensor
+reached its configured85.0°C limit. The supervisor reports exit125, no owned
+children and its original lease released; no new admission or restart was
+performed. Frozen r2 plan
 `75a4c8bb805e0e85f2b80c45599f2795d89a373e40bd30c7d74a392bf7df3a31`
-holds its original own lease66306:8258315 while serving port8000; management
-binds loopback19880. Unit `synapse-lie-qwen-156.service` has Restart=no and
+held its original own lease66306:8258315 while serving port8000; management
+bound loopback19880. Unit `synapse-lie-qwen-156.service` has Restart=no and
 is not enabled at boot. Original weights remain read-only and unconverted;
 no host dependency installation or foreign process termination. Functional
 HTTP/Pi checks use this admitted running service, not a new GPU window.

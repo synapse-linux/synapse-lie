@@ -2,6 +2,21 @@
 
 # Development progress
 
+## .156 API prefill request interrupted — October 13, 2026
+
+An API measurement against the already running .156 service used user text
+extracted from the retained fixed2048 rendered case, with thinking off and
+output cap1. The API did not confirm the final physical count. It received
+no HTTP response: the supervisor retired the service when two ACPI sensors
+reached its configured85.0°C threshold (GPU reading75°C). The run result says
+exit125, owned children absent and own lease released. No restart was attempted.
+There is therefore no current API prefill rate at2048 physical tokens. Prior
+successful API responses measured shorter prompts only:284 tokens at344.36
+prefill tok/s and326 tokens at389.34 prefill tok/s. These are request timing
+records, not a fixed2048 result. The Pi request with1696 input tokens did not
+retain the raw API timing field. Evidence:
+`evidence/qwen38-serving-http-20261013-r1/prefill-api-20261013-r1/`.
+
 ## Qwen HTTP and Pi functional qualification — October 13, 2026
 
 Full CUDA server and general bench now compile against the shared executor.
@@ -12,7 +27,7 @@ A first real HTTP request exposed rejection of the core's materialized neutral
 penalties; the executor now accepts neutral values and still refuses active
 unsupported penalties. Focused ASan/UBSan executor and steering tests pass.
 
-Release r2 is live on .156:8000 as `qwen3.8-flash-next-lie`, under its own
+Release r2 was live on .156:8000 as `qwen3.8-flash-next-lie`, under its own
 lease and transient `synapse-lie-qwen-156.service` (Restart=no). Context limit
 262144, chunk2048, one active sequence, output cap4096. KV8 is active within
 requests; cross-request prefix snapshots remain unsupported. Non-expanded IQ2
