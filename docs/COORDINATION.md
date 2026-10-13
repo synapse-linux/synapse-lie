@@ -1,5 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The GLM BM128/BN128 IQ2 prefetch comparison
+`glm53-iq2-prefetch-bn128-core16k-157-20261013-r1` is frozen but has **not**
+been admitted. [Plan](../config/glm53-iq2-prefetch-bn128-core16k-157-20261013-r1-plan.json)
+SHA256 is `22f8dc5b0d4443dc837539ec2e9b25ca7730f821922a54a61a5f507d264a9f63`.
+The read-only `.157` preflight verified the preceding Q2
+`halo-q2-r13-malformed-free32k-20261013-r1` strong closure and five-FD
+release, the registry tail, empty KFD and unchanged original GLM model
+metadata. The [coordination record](../config/glm53-iq2-prefetch-bn128-core16k-157-20261013-r1-coordination.json)
+deliberately rejects admission while Q2's plan-bound exact non-use response is
+pending. No GLM `.157` stage, GPU job, FD, lease, waiter or reservation has
+started. There is no future grant.
+
 The decode-only GLM original-Q2 wave top-8 screen
 `glm53-route-top8-wave-decode-core16k-157-20261013-r1` is strongly closed.
 Frozen plan SHA256 is
