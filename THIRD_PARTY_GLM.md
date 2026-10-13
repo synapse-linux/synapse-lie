@@ -161,8 +161,9 @@ F16 output epilogue for V; the mHC epilogue is not reused. Kyojin's pinned
 `gated_delta_net.py` motivates the producer/consumer boundary, but no Kyojin
 EXL3 kernel or stored weight format is imported. Q8_1 packed activations and
 F32 recurrent history remain owned and unchanged. F16 narrowing may alter
-outputs; numerical drift and model throughput require separate measurement.
-The generic build default remains OFF.
+outputs. The original-model 16K comparison found no demonstrated throughput
+gain and divergent output IDs; the latter remains a separate diagnostic.
+The generic build default and explicit selected profile remain OFF.
 
 The compact expert prefill port selects four small files from the retained
 owned LIE-Q2 snapshot based on independently pinned Gufo f783fedb: the original

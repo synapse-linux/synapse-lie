@@ -23,10 +23,14 @@ but write Q/K/V as F16 and consume them directly in chunk KDA. This adapts
 Kyojin's reduced intermediate traffic without assuming EXL3 numerics or
 copying its format. The first 16K screen failed on a wrong Q/K Q8_0 binding
 before measuring the candidate; its failure and strong closure are retained.
-The corrected original-format route compiles and passes focused CPU fixtures;
-its model throughput remains pending. Plain AR decode is unchanged. If PP
-improves, select it only for prefill; if it loses, retain the source as a
-measured adaptation and move to the next ranked cost.
+The corrected original-format route compiles and passes focused CPU fixtures.
+Its matched original-model 16K screen measured **467.560→465.783 PP tok/s
+(−0.380%)** and **14.480→14.476 AR TG tok/s**. The PP deficit is below
+control spread, so it has no demonstrated gain and remains OFF. The AR
+decode dispatch is unchanged. Output-ID divergence is recorded separately
+from the performance decision. [Screen result](../config/glm53-kda-qkv-f16-core16k-157-20261013-r2-results.json).
+The next PP experiment must address a larger measured cost than QKV
+intermediate traffic.
 
 The BM128/BN128 paired prefill candidate changes row ownership and token width
 while retaining the original IQ2/Q2 bytes and decode dispatch. Its matched

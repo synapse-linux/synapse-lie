@@ -1,5 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The corrected GLM KDA F16 original-Q2 screen
+`glm53-kda-qkv-f16-core16k-157-20261013-r2` is strongly closed. Frozen
+[plan](../config/glm53-kda-qkv-f16-core16k-157-20261013-r2-plan.json)
+SHA256 is `dd1155cecd4a3643f86d227729b930451cc1886694092f89a76f473586e5048f`.
+Five original FDs preceded stage. Two masked preflights, four original-model
+C1 16K ABBA requests and independent review exited 0; 47/47 collected
+hashes verify. PP was **467.560→465.783 tok/s (−0.380%)** and AR TG
+**14.480→14.476 tok/s**; the prefill-only option remains OFF because no gain
+was demonstrated. Strong closure SHA256 is
+`2a31431d81179886a63064bbe7ea3798651669544d9dc27ae86919208615803f`;
+five-FD release SHA256 is
+`e0498d0c8ccd5c5682dc65ebdaf18151c50937e630c4c290bbfec65dfadeda2d`.
+External verification exited 0 with two empty owned-process scans, empty
+KFD, free ports 8000/19880, unchanged model metadata and all five original
+locks reacquired/released. Q2/main, Qwen3.6 and Point received plan, START
+and FINE notices; Q2/main acknowledged a plan-specific non-conflict. No GLM
+`.157` job, FD, lease, waiter, reservation or future grant remains.
+[Result](../config/glm53-kda-qkv-f16-core16k-157-20261013-r2-results.json).
+
 The GLM KDA F16 original-Q2 screen
 `glm53-kda-qkv-f16-core16k-157-20261013-r1` is strongly closed after a
 candidate binding failure. Frozen [plan](../config/glm53-kda-qkv-f16-core16k-157-20261013-r1-plan.json)
