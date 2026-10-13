@@ -1,0 +1,16 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "future_grant": false,
+  "peer_declaration_gate_bypassed_by_user": true,
+  "peer_response_required": false,
+  "plan_sha256": "221a4d90769b0ea8ec1b086476762367e6aad9cdc3dd8150e7d61462c518151d",
+  "run_id": "glm53-kda-pack-output-core16k-157-20261013-r1",
+  "runtime_lease_barrier": true,
+  "schema": "synapse-lie.glm53-incremental-core16k-coordination.v1",
+  "user_authorization": {
+    "basis": "Standing user request to complete the Kyojin roadmap and benchmark GLM on .157 when free, with an earlier explicit peer-declaration bypass. The latest GLM profile window is strongly closed/released; fresh read-only preflight found its release registry tail, KFD empty and unchanged GLM model metadata. Runtime five-original-FD, registry and model checks remain mandatory; no future grant or prospective peer ACK is claimed.",
+    "explicit": true,
+    "plan_sha256": "221a4d90769b0ea8ec1b086476762367e6aad9cdc3dd8150e7d61462c518151d",
+    "run_id": "glm53-kda-pack-output-core16k-157-20261013-r1"
+  }
+}
