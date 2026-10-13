@@ -1,0 +1,16 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "future_grant": false,
+  "peer_declaration_gate_bypassed_by_user": true,
+  "peer_response_required": false,
+  "plan_sha256": "0116768b638e74ec32574f9c1165f5598bf6fdfec7134b3fb1cc485fa51422fb",
+  "run_id": "glm53-q8-bk4-recheck-core16k-157-20261013-r1",
+  "runtime_lease_barrier": true,
+  "schema": "synapse-lie.glm53-incremental-core16k-coordination.v1",
+  "user_authorization": {
+    "basis": "Standing user request to adapt the faster Kyojin scheduling to original antirez GLM Q2, benchmark GLM performance on .157 whenever free and preserve numerical differences as diagnostics rather than automatic performance vetoes. The selected Q8 BK4 prefill choice lacked an isolated original-weight comparison against BK2. Explicit peer-declaration bypass was previously authorized. The preceding GLM sorted-IQ2 window is strongly closed/released; fresh read-only preflight verified exact registry tail, empty KFD and stable model metadata. Runtime five-original-FD, registry and model checks remain mandatory; no future grant.",
+    "explicit": true,
+    "plan_sha256": "0116768b638e74ec32574f9c1165f5598bf6fdfec7134b3fb1cc485fa51422fb",
+    "run_id": "glm53-q8-bk4-recheck-core16k-157-20261013-r1"
+  }
+}
