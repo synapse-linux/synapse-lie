@@ -1,15 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 
 The GLM BM128/BN128 IQ2 prefetch comparison
-`glm53-iq2-prefetch-bn128-core16k-157-20261013-r1` is frozen but has **not**
-been admitted. [Plan](../config/glm53-iq2-prefetch-bn128-core16k-157-20261013-r1-plan.json)
-SHA256 is `22f8dc5b0d4443dc837539ec2e9b25ca7730f821922a54a61a5f507d264a9f63`.
+`glm53-iq2-prefetch-bn128-core16k-157-20261013-r2` is frozen but has **not**
+been admitted. [Plan](../config/glm53-iq2-prefetch-bn128-core16k-157-20261013-r2-plan.json)
+SHA256 is `099a8830baf91ca6c66847679222ac23ce9bc11078ca679d3e7f5a1c423c75ee`.
 The read-only `.157` preflight verified the preceding Q2
 `halo-q2-r13-malformed-free32k-20261013-r1` strong closure and five-FD
 release, the registry tail, empty KFD and unchanged original GLM model
-metadata. The [coordination record](../config/glm53-iq2-prefetch-bn128-core16k-157-20261013-r1-coordination.json)
-deliberately rejects admission while Q2's plan-bound exact non-use response is
-pending. No GLM `.157` stage, GPU job, FD, lease, waiter or reservation has
+metadata. The earlier r1 plan and its exact-non-use request were withdrawn
+before stage when the Q2 response did not arrive; Q2 was notified of the
+replacement. The r2 [coordination record](../config/glm53-iq2-prefetch-bn128-core16k-157-20261013-r2-coordination.json)
+uses the already documented user-authorized direct-admission peer bypass. The
+five original FDs and runtime registry/KFD/model checks must still pass before
+stage. The binaries, input and four benchmark commands are identical across
+r1 and r2. No GLM `.157` stage, GPU job, FD, lease, waiter or reservation has
 started. There is no future grant.
 
 The decode-only GLM original-Q2 wave top-8 screen

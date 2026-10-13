@@ -11971,10 +11971,13 @@ or model witness. It cannot be admitted or run until the current Q2 `.157`
 window closes and those fields are verified and frozen for a new GLM window.
 That later Q2 window has now closed. A read-only `.157` preflight supplied its
 verified strong/release receipts, current registry hash, empty KFD and the
-unchanged GLM model witness. The [frozen plan](../config/glm53-iq2-prefetch-bn128-core16k-157-20261013-r1-plan.json)
-is fixed at SHA256
-`22f8dc5b0d4443dc837539ec2e9b25ca7730f821922a54a61a5f507d264a9f63`;
-Q2's exact non-use response is still pending, so no GPU run has begun.
+unchanged GLM model witness. The first frozen plan and its Q2 exact-non-use
+request were withdrawn before stage because the response did not arrive. The
+[replacement plan](../config/glm53-iq2-prefetch-bn128-core16k-157-20261013-r2-plan.json)
+keeps the exact binaries and four benchmark commands and uses the documented
+user-authorized direct-admission lease gate. Its SHA256 is
+`099a8830baf91ca6c66847679222ac23ce9bc11078ca679d3e7f5a1c423c75ee`.
+Q2 received the replacement notice; no GPU run has begun.
 The Kyojin `mpw2x` source also avoids generic flat weight loads because its
 LDS wait could otherwise drain those outstanding loads. The reached LIE
 BM128/BN128 kernel already emits global loads in both arms: 44 OFF and 45 ON,
