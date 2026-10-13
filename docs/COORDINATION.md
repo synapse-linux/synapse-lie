@@ -1,5 +1,17 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark expert weight-layout comparison — October 13, 2026
+
+Frozen plan `18051a23043ce82ca381eb0813837bbf0a0cf844979fb00b6a017261f8aedad1`
+compares complete fixed2048 paths on the same accepted binary, under fresh
+original66306:35395086 EX|NB custody and verified boot/GPU/model metadata.
+Both memory plans and model arms exit0. Hash-verified collection and independent
+two-scan closure `fc56e4db741214f32a5958549ecb55fff7003470772bd0c952b04697b4eb64bb`
+confirm the owned container/process identities absent, empty compute, unchanged
+original model and lease released. A first launch before staging completed
+exited2 without a controller or GPU job. No `.157` work, model hash/conversion,
+foreign termination, outstanding job, reservation or future grant.
+
 ## Dedicated Spark small n-gram request comparison — October 13, 2026
 
 Frozen plan `d082990ddb751dcb7b0aeb094c79e22a62aae4338f3371e208fb8f79a9a5ceb1`

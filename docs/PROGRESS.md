@@ -3,6 +3,47 @@
 # Development progress
 
 
+## DS4 original versus packed expert layout — October 13, 2026
+
+The direct DS4 `moe_mv` implementation was already selected, but its prior
+fixed-route timing compared Spark versus DS4 on packed operands, not DS4
+raw versus packed. A same-binary complete fixed2048/chunk2048/TG256 comparison
+now isolates that remaining difference. Both prefill packed paths, shared
+experts, dense Q8, GDN/QSA and FP8 policy remain active. Only expert decode
+reads original row-contiguous weights in the candidate; both memory plans
+pass before either arm loads weights. No rebuild or repeated numeric fixture.
+
+| Trial | Packed PP | Original PP | Packed TG | Original TG |
+|---|---:|---:|---:|---:|
+| 1 | 1110.219 | 1107.878 | 19.766 | 20.477 |
+| 2 | 1108.051 | 1108.351 | 19.905 | 20.191 |
+| 3 | 1107.555 | 1107.534 | 20.073 | 20.249 |
+| Median tok/s | **1108.051** | **1107.878** | **19.905** | **20.249** |
+
+Original layout TG +1.725%, PP −0.016%; all 256 generated IDs match in every
+pair. Numerical dispatch is identical except the expected packed expert
+counters and residency fields. However, preserving fast packed prefill while
+retaining original decode weights adds **36,616,273,920 bytes (34.10 GiB)**:
+known shared memory rises from61,744,046,992 to98,360,320,912 bytes, with
+weight residency51,760,243,200→88,376,517,120 bytes. The raw implementation
+is retained and functional, not excluded for quantization incompatibility.
+It is not promoted as the universal default for this small gain and large
+memory cost. Recovering the source's contiguous decode access without this
+duplicate residency remains an SP06 layout issue. This measured difference
+does not explain the gap to49 tok/s; prioritize larger remaining costs.
+
+Evidence: `evidence/qwen38-ds4-moe-layout-fixed2048-20261013-r1/analysis.json`.
+Same binary `8aa89722dc8092c3b4e75bfe2c1a8aca0845603f117a3d8b3b17656660c52d31`;
+plan `18051a23043ce82ca381eb0813837bbf0a0cf844979fb00b6a017261f8aedad1`.
+Model exit0, outputs hash-verified; independent closure
+`fc56e4db741214f32a5958549ecb55fff7003470772bd0c952b04697b4eb64bb`
+confirms owned process/container retirement, empty compute, unchanged model
+metadata and free original lease. GPU58°C/fan step5/12, no violations.
+The first launch preceded completed staging and exited2 before any controller
+or GPU work; the subsequent launch used the verified plan hash. Initial local
+review wrongly required residency counters to match; its failure is retained,
+and the corrected review verifies exactly the four expected field changes.
+
 ## DS4 small n-gram request dispatch imported — October 13, 2026
 
 SP15 remains open. `qwen4exp_ple_pipeline.c::read_rows` now follows the
