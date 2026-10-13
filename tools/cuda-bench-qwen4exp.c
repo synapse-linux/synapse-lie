@@ -442,6 +442,7 @@ static lie_status execution_profile(FILE *out,lie_cuda_qwen4exp_weights *weights
 #else
     fputs(",\"q8_native_pair_decode\":false",out);
 #endif
+    fprintf(out,",\"iq2_packed_kind\":%u",lie_cuda_qwen4exp_weights_gate_up_kind(weights));
     const char *paths[]={"q8_mma_k32","q8_mma_k64","q8_prefill",
         "bf16_mm","f16_mm","f32_mm","fp8_prefill","q8_scalar","q8_packed_k32",
         "q8_ds4_raw","q8_ds4_raw_split8","f16_ds4_native","f32_ds4_native","f16_ds4_tf32_prefill","f32_ds4_tf32_prefill","q8_ds4_packed","q8_ds4_packed_split8"};
@@ -691,6 +692,9 @@ int lie_antirez_q2_bench_main(int argc,char **argv) {
         .metadata_budget_bytes=host_budget,.fp8_prefill_budget_bytes=o.fp8_prefill_budget};
     wo.packed_resident=(o.packed_gate_up_prefill?(o.packed_expert_decode&1u):0u)|
         (o.packed_down_prefill?(o.packed_expert_decode&2u):0u);
+#ifdef LIE_DS4_IQ2_EXPANDED_CANDIDATE
+    wo.packed_gate_up_kind=LIE_EXPERT_PACK_IQ2_PAIR_EXPANDED;
+#endif
     wo.packed_dense_decode=o.packed_dense_decode;
     wo.packed_joint_decode=o.packed_dense_decode&&o.packed_joint_decode?
         ((o.gdn_projection_fusion&2u)?1u:0u)|
@@ -752,7 +756,7 @@ int lie_antirez_q2_bench_main(int argc,char **argv) {
     lie_expert_pack_layout gate_up_layout={0};
     uint64_t packed_gate_up_bytes=0;
     if(o.packed_gate_up_prefill || (o.packed_expert_decode&1u)) {
-        s=lie_expert_pack_plan(LIE_EXPERT_PACK_IQ2_PAIR,cfg->expert_width,
+        s=lie_expert_pack_plan(wo.packed_gate_up_kind?wo.packed_gate_up_kind:LIE_EXPERT_PACK_IQ2_PAIR,cfg->expert_width,
             cfg->hidden,cfg->hidden,&gate_up_layout,&e);
         if(s!=LIE_OK || !cfg->experts ||
            gate_up_layout.packed_bytes>UINT64_MAX/cfg->experts/cfg->trunk_layers) {
@@ -788,8 +792,8 @@ int lie_antirez_q2_bench_main(int argc,char **argv) {
     }
     /* Packed storage replaces the original device tensors when both phases
      * use it. Mixed raw/packed phases retain the explicitly charged sidecar. */
-    if(wz.packed_resident_bytes>device_accounted) {result=2;goto done;}
-    device_accounted-=wz.packed_resident_bytes;
+    if(wz.packed_resident_storage_bytes>device_accounted) {result=2;goto done;}
+    device_accounted-=wz.packed_resident_storage_bytes;
     uint64_t runtime_rows=(uint64_t)graph_rows*cfg->ple_heads;
     uint64_t runtime_ids=runtime_rows*sizeof(uint32_t);
     lie_qwen4exp_ple_pipeline_sizes pipeline_sizes={0};
@@ -853,6 +857,7 @@ int lie_antirez_q2_bench_main(int argc,char **argv) {
         "\"packed_dense_decode\":%s,\"packed_dense_decode_bytes\":%"PRIu64","
         "\"packed_joint_decode_mask\":%u,\"packed_joint_decode_bytes\":%"PRIu64","
         "\"packed_resident_mask\":%u,\"replaced_raw_expert_bytes\":%"PRIu64","
+        "\"iq2_packed_kind\":%u,\"packed_resident_storage_bytes\":%"PRIu64","
         "\"state_device_bytes_per_session\":%"PRIu64","
         "\"state_device_bytes\":%"PRIu64",\"graph_device_bytes\":%"PRIu64","
         "\"known_device_bytes\":%"PRIu64",\"workspace_headroom_bytes\":%"PRIu64","
@@ -872,7 +877,9 @@ int lie_antirez_q2_bench_main(int argc,char **argv) {
         packed_down_bytes,(const char *[]) {"off","gate-up","down","both"}[o.packed_expert_decode],
         o.packed_dense_decode?"true":"false",wz.packed_dense_decode_bytes,
         wo.packed_joint_decode,wz.packed_joint_decode_bytes,
-        wo.packed_resident,wz.packed_resident_bytes,sz.device_bytes,
+        wo.packed_resident,wz.packed_resident_bytes,
+        wo.packed_gate_up_kind?wo.packed_gate_up_kind:LIE_EXPERT_PACK_IQ2_PAIR,
+        wz.packed_resident_storage_bytes,sz.device_bytes,
         sz.device_bytes*o.sessions,gz.storage.device_bytes,device_accounted,
         workspace_headroom,host_accounted,
         observation.integrated?combined_accounted:UINT64_C(0),

@@ -32,6 +32,7 @@ enum {
 
 typedef struct { void *data; size_t bytes; } allocation;
 static lie_cuda_qwen4exp_expert_launch prepared_launch;
+static uint32_t iq2_kind=LIE_EXPERT_PACK_IQ2_PAIR;
 
 static int cuda_ok(cudaError_t status, const char *where) {
     if (status == cudaSuccess) return 1;
@@ -499,7 +500,7 @@ static int run_gate_up_case(cudaStream_t stream, uint32_t varied,uint32_t route_
         .dimensions={GATE_PHYSICAL_K,GATE_OUTPUT_ROWS,GATE_EXPERTS}};
     lie_cuda_qwen4exp_tensor_view packed_gate=gate,packed_up=up;
     packed_gate.encoded=packed_up.encoded=(lie_cuda_span){0};
-    packed_gate.packed_only=packed_up.packed_only=LIE_EXPERT_PACK_IQ2_PAIR;
+    packed_gate.packed_only=packed_up.packed_only=iq2_kind;
     lie_cuda_qwen4exp_gate_up_args args={
         .abi_version=LIE_CUDA_QWEN4EXP_GATE_UP_ABI,
         .struct_bytes=sizeof(args),.rows=GATE_ROWS,
@@ -540,7 +541,7 @@ static int run_gate_up_case(cudaStream_t stream, uint32_t varied,uint32_t route_
     ok=copied&&direct_fault==0u&&grouped_fault==0u;
     if(ok&&check_packed) {
         lie_expert_pack_layout layout={0};
-        if(lie_expert_pack_plan(LIE_EXPERT_PACK_IQ2_PAIR,GATE_OUTPUT_ROWS,
+        if(lie_expert_pack_plan(iq2_kind,GATE_OUTPUT_ROWS,
             GATE_PHYSICAL_K,GATE_PHYSICAL_K,&layout,&error)!=LIE_OK)goto done;
         uint8_t *host_tiles=malloc((size_t)layout.packed_bytes);
         if(!host_tiles ||
@@ -560,6 +561,7 @@ static int run_gate_up_case(cudaStream_t stream, uint32_t varied,uint32_t route_
         host_packed=malloc(output_bytes);
         if(!host_packed)goto done;
         args.packed_gate_up=span(packed_gate_up);
+        args.packed_gate_up_kind=iq2_kind;
         if(!cuda_ok(cudaMemsetAsync(grouped.data,0xff,grouped.bytes,stream),
                     "poison packed gate/up output") ||
            lie_cuda_qwen4exp_gate_up_enqueue_views(&packed_gate,&packed_up,&args,&error)!=LIE_OK ||
@@ -570,13 +572,14 @@ static int run_gate_up_case(cudaStream_t stream, uint32_t varied,uint32_t route_
             fprintf(stderr,"packed IQ2 gate/up differs from raw grouped prefill: %s\n",
                 error.message);ok=0;
         }
-        if(ok) {
+        if(ok && iq2_kind!=LIE_EXPERT_PACK_IQ2_PAIR_EXPANDED) {
             cudaEvent_t start=NULL,stop=NULL;
             float elapsed[2]={0.f,0.f};
             if(!cuda_ok(cudaEventCreate(&start),"create gate/up timer") ||
                !cuda_ok(cudaEventCreate(&stop),"create gate/up timer"))ok=0;
             for(unsigned path=0;ok&&path<2u;++path) {
                 args.packed_gate_up=path?span(packed_gate_up):(lie_cuda_span){0};
+                args.packed_gate_up_kind=path?iq2_kind:0u;
                 if(lie_cuda_qwen4exp_gate_up_enqueue_views(&gate,&up,&args,&error)!=LIE_OK ||
                    !cuda_ok(cudaStreamSynchronize(stream),"warm gate/up route")) {ok=0;break;}
                 if(!cuda_ok(cudaEventRecord(start,stream),"start gate/up timer")) {ok=0;break;}
@@ -597,6 +600,7 @@ static int run_gate_up_case(cudaStream_t stream, uint32_t varied,uint32_t route_
                 GATE_ROWS,route_sizes.tile,elapsed[0]/16.f,elapsed[1]/16.f);
         }
         args.packed_gate_up=(lie_cuda_span){0};
+        args.packed_gate_up_kind=0u;
     }
     uint32_t phase_differences=0;
     if(ok&&varied) {
@@ -677,6 +681,7 @@ static int run_gate_up_case(cudaStream_t stream, uint32_t varied,uint32_t route_
     }
     if(ok&&check_packed) {
         args.packed_gate_up=span(packed_gate_up);
+        args.packed_gate_up_kind=iq2_kind;
         ok=cuda_ok(cudaMemsetAsync(grouped.data,0xff,output_bytes,stream),
                 "poison packed grouped decode")&&
             lie_cuda_qwen4exp_gate_up_enqueue_views(&packed_gate,&packed_up,&args,&error)==LIE_OK&&
@@ -696,6 +701,7 @@ static int run_gate_up_case(cudaStream_t stream, uint32_t varied,uint32_t route_
             args.grouped_decode=1u;args.route_plan=route;
         }
         args.packed_gate_up=(lie_cuda_span){0};
+        args.packed_gate_up_kind=0u;
     }
     /* Invalid route picks poison the complete grouped operation; no matrix or
      * activation output may be consumed, and the leaf propagates counts[2]. */
@@ -928,10 +934,12 @@ done:
 }
 
 int main(int argc,char **argv) {
+    const int expanded=argc==2&&!strcmp(argv[1],"--expanded-iq2");
+    if(expanded)iq2_kind=LIE_EXPERT_PACK_IQ2_PAIR_EXPANDED;
     const int packed_only=argc==2&&!strcmp(argv[1],"--packed-down-only");
     const int real_down=argc==3&&!strcmp(argv[1],"--real-down-slice");
-    if(argc!=1&&!packed_only&&!real_down&&(argc!=3||strcmp(argv[1],"--iq2-output")!=0)) {
-        fputs("Usage: test-qwen4exp-q2-grouped [--iq2-output PATH|--packed-down-only|--real-down-slice PATH]\n",stderr);
+    if(argc!=1&&!expanded&&!packed_only&&!real_down&&(argc!=3||strcmp(argv[1],"--iq2-output")!=0)) {
+        fputs("Usage: test-qwen4exp-q2-grouped [--expanded-iq2|--iq2-output PATH|--packed-down-only|--real-down-slice PATH]\n",stderr);
         return 2;
     }
     int devices=0;
@@ -947,6 +955,12 @@ int main(int argc,char **argv) {
     if(lie_cuda_qwen4exp_experts_prepare_shared(NULL,&prepared_launch,&prepare_error)!=LIE_OK) {
         fprintf(stderr,"Prepare grouped expert decode: %s\n",prepare_error.message);
         cudaStreamDestroy(stream);return 1;
+    }
+    if(expanded) {
+        const int ok=run_gate_up_case(stream,1u,0u,1u,NULL)&&
+            run_gate_up_case(stream,1u,16u,1u,NULL);
+        const int retired=cuda_ok(cudaStreamDestroy(stream),"retire expanded IQ2 fixture");
+        return ok&&retired?0:1;
     }
     if(packed_only) {
         const int ok=run_quant_case_ex(stream,0,1,0u,0u,0u,1,NULL);

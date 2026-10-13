@@ -8,7 +8,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-#define LIE_CUDA_QWEN4EXP_WEIGHTS_ABI 10u
+#define LIE_CUDA_QWEN4EXP_WEIGHTS_ABI 11u
 typedef struct lie_cuda_qwen4exp_weights lie_cuda_qwen4exp_weights;
 /* Encoded device bytes plus their validated GGUF interpretation. CUDA kernels
  * dispatch on type/rank/dimensions; callers never infer format from byte size. */
@@ -49,6 +49,8 @@ typedef struct {
     /* bit0 GDN, bit1 QSA: admit packed Q8 bundle prefixes for selected
      * decode fusion. A mask bit requires packed_dense_decode. */
     uint32_t packed_joint_decode;
+    /* Zero/original or explicit expanded IQ2 pair representation. */
+    uint32_t packed_gate_up_kind;
 } lie_cuda_qwen4exp_weights_options;
 typedef struct {
     uint32_t tensor_count,resident_tensor_count;
@@ -66,6 +68,8 @@ typedef struct {
     uint64_t packed_resident_bytes;
     uint64_t packed_dense_decode_bytes;
     uint64_t packed_joint_decode_bytes;
+    /* Actual replacement allocation, distinct from original replaced bytes. */
+    uint64_t packed_resident_storage_bytes;
 } lie_cuda_qwen4exp_weights_sizes;
 typedef struct {
     uint32_t loaded,failed,loaded_tensors,resident_tensors;
@@ -82,9 +86,11 @@ typedef struct {
 } lie_cuda_qwen4exp_weights_state;
 /* Metadata-only plan for the 48-layer AR working set. The original BF16 PLE
  * remains file-backed; the separate MTP block is not loaded by this AR owner.
- * resident_budget_bytes must cover the original resident set plus the
+ * resident_budget_bytes must cover the resident set after packed replacement
+ * (including any expanded IQ2 storage), plus the
  * opt-in fp8_prefill_budget_bytes and selected packed dense/joint bytes before any
  * payload read. A zero FP8 budget preserves native Q8 prefill. */
+uint32_t lie_cuda_qwen4exp_weights_gate_up_kind(const lie_cuda_qwen4exp_weights *);
 lie_status lie_cuda_qwen4exp_weights_plan(const lie_qwen4exp_gguf *,
     const lie_cuda_qwen4exp_weights_options *,lie_cuda_qwen4exp_weights_sizes *,lie_error *);
 /* Creator/device-only blocking startup. Reads each admitted original tensor

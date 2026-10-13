@@ -89,6 +89,20 @@ int main(void) {
     assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_OK);
     args.mode=LIE_CUDA_QMM_PREFILL;
     assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_OK);
+    args.packed_gate_up_kind=LIE_EXPERT_PACK_IQ2_PAIR_EXPANDED;
+    /* Old metadata cannot be dispatched with a new physical tile stride. */
+    assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_INVALID);
+    args.gate_experts.packed_only=args.up_experts.packed_only=LIE_EXPERT_PACK_IQ2_PAIR_EXPANDED;
+    args.packed_gate_up.bytes=UINT64_C(512)*20u*10u*12416u;
+    assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_OK);
+    assert(sizes.packed_gate_up_bytes==args.packed_gate_up.bytes);
+    args.mode=LIE_CUDA_QMM_DECODE;
+    assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_OK);
+    args.mode=LIE_CUDA_QMM_PREFILL;
+    args.packed_gate_up_kind=0u;
+    assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_INVALID);
+    args.gate_experts.packed_only=args.up_experts.packed_only=LIE_EXPERT_PACK_IQ2_PAIR;
+    args.packed_gate_up.bytes=UINT64_C(2)*512u*640u*10u*66u;
     args.down_experts.packed_only=LIE_EXPERT_PACK_IQ2_PAIR;
     assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_INVALID);
     args.down_experts.packed_only=LIE_EXPERT_PACK_Q2_DOWN;

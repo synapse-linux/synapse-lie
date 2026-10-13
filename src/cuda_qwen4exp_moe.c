@@ -75,7 +75,7 @@ lie_status lie_cuda_qwen4exp_moe_enqueue(
         .status = a->status, .route_plan = route_plan, .decode_launch=a->decode_launch,
         .shared_gate_weights=a->shared_expert_fused?a->shared_gate.encoded:(lie_cuda_span){0},
         .shared_up_weights=a->shared_expert_fused?a->shared_up.encoded:(lie_cuda_span){0},
-        .packed_gate_up=a->packed_gate_up
+        .packed_gate_up=a->packed_gate_up, .packed_gate_up_kind=a->packed_gate_up_kind
     };
     st = lie_cuda_qwen4exp_gate_up_enqueue_views(
         &a->gate_experts, &a->up_experts, &gate_up, e);

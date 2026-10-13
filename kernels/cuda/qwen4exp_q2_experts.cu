@@ -182,7 +182,7 @@ template<int BN,int THREADS>
 __device__ __forceinline__ void queue_packed_iq2_pair_block_uncommitted(
     const uint8_t *expert,uint32_t blocks_k,uint32_t block_index,
     uint32_t out_first,uint32_t output_rows,uint8_t *destination,
-    uint32_t stage,int tid) {
+    uint32_t stage,int tid,uint32_t source_tile_bytes) {
     constexpr uint32_t tile_bytes=4224u,copy_bytes=(BN/32u)*tile_bytes;
     uint8_t *target=destination+(size_t)stage*copy_bytes;
     for(uint32_t at=(uint32_t)tid;at<copy_bytes/16u;at+=THREADS) {
@@ -191,7 +191,7 @@ __device__ __forceinline__ void queue_packed_iq2_pair_block_uncommitted(
         const uint32_t first=out_first+row_tile*32u;
         const bool valid=first<output_rows;
         const uint8_t *source=valid?
-            expert+((uint64_t)(first/32u)*blocks_k+block_index)*tile_bytes+offset:expert;
+            expert+((uint64_t)(first/32u)*blocks_k+block_index)*source_tile_bytes+offset:expert;
         async_copy_16(target+at*16u,source,valid?16:0);
     }
 }
@@ -501,7 +501,7 @@ __global__ void qwen4exp_iq2_gate_up_grouped_register_prefill(
     __nv_bfloat16 *__restrict__ output,uint32_t output_rows,uint32_t physical_k,
     uint32_t input_stride,uint32_t top_k,uint32_t experts,uint32_t shared_expert_id,
     float swiglu_limit,uint32_t route_tile,uint32_t groups_per_item,uint32_t *status,const uint8_t *shared_w0=nullptr,
-    const uint8_t *shared_w1=nullptr) {
+    const uint8_t *shared_w1=nullptr,uint32_t iq2_tile_bytes=4224u) {
     constexpr int WM=BM==64&&BN==128?2:1,WN=4,THREADS=WM*WN*32;
     constexpr int MT=BM/WM/16,NT=BN/WN/8;
     const int tid=threadIdx.x,warp=tid>>5,lane=tid&31,wm=warp/WN,wn=warp%WN;
@@ -553,7 +553,7 @@ __global__ void qwen4exp_iq2_gate_up_grouped_register_prefill(
     const uint8_t *expert_gate=PACKED?nullptr:gate_weights+(uint64_t)(uint32_t)expert_id*output_rows*row_bytes;
     const uint8_t *expert_up=PACKED?nullptr:up_weights+(uint64_t)(uint32_t)expert_id*output_rows*row_bytes;
     const uint8_t *expert_packed=packed_weights?
-        packed_weights+(uint64_t)(uint32_t)expert_id*(output_rows/32u)*(physical_k/256u)*4224u:nullptr;
+        packed_weights+(uint64_t)(uint32_t)expert_id*(output_rows/32u)*(physical_k/256u)*iq2_tile_bytes:nullptr;
     extern __shared__ __align__(32) unsigned char shared_bytes[];
     __nv_bfloat16 *sx=reinterpret_cast<__nv_bfloat16*>(shared_bytes);
     constexpr int x_stages=PIPELINED?X_STAGES:1;
@@ -575,7 +575,7 @@ __global__ void qwen4exp_iq2_gate_up_grouped_register_prefill(
             if(s==0) {
                 if constexpr(PACKED)
                     queue_packed_iq2_pair_block_uncommitted<BN,THREADS>(expert_packed,
-                        weight_blocks,0u,out_first,output_rows,compressed_gate,0u,tid);
+                        weight_blocks,0u,out_first,output_rows,compressed_gate,0u,tid,iq2_tile_bytes);
                 else {
                     queue_expert_block_tile_uncommitted<BN,THREADS>(expert_gate,row_bytes,
                         LIE_CUDA_QWEN4EXP_EXPERT_IQ2_XXS,out_first,output_rows,0u,
@@ -621,7 +621,7 @@ __global__ void qwen4exp_iq2_gate_up_grouped_register_prefill(
                     if constexpr(PACKED)
                         queue_packed_iq2_pair_block_uncommitted<BN,THREADS>(expert_packed,
                             weight_blocks,next_weight,out_first,output_rows,
-                            compressed_gate,weight_stage,tid);
+                            compressed_gate,weight_stage,tid,iq2_tile_bytes);
                     else {
                         queue_expert_block_tile_uncommitted<BN,THREADS>(expert_gate,row_bytes,
                             LIE_CUDA_QWEN4EXP_EXPERT_IQ2_XXS,out_first,output_rows,
@@ -947,7 +947,9 @@ static lie_status gate_up_enqueue_impl(
     if(source_decode&&a->rows==1u&&!a->grouped_prefill) {
         auto launch=[&](auto packed_mode,auto shared_mode) {
             constexpr bool PACKED=decltype(packed_mode)::value,SHARED=decltype(shared_mode)::value;
-            lie_ds4_spark::moe_mv<true,true,PACKED,SHARED><<<
+            auto format=[&](auto expanded_mode) {
+            constexpr bool EXPANDED=PACKED&&decltype(expanded_mode)::value;
+            lie_ds4_spark::moe_mv<true,true,PACKED,SHARED,EXPANDED><<<
                 dim3((a->output_rows+3u)/4u,a->top_k,a->rows),128,0,stream>>>(
                 a->output.data,(const __nv_bfloat16 *)a->x.data,
                 (const int32_t *)a->expert_ids.data,(const uint8_t *)a->gate_weights.data,
@@ -957,6 +959,9 @@ static lie_status gate_up_enqueue_impl(
                 a->input_stride,a->shared_expert_id,0u,1u,a->swiglu_limit,
                 (uint32_t *)a->status.data,
                 a->grouped_decode?(const int32_t *)a->route_plan.counts.data:nullptr);
+            };
+            if(a->packed_gate_up_kind==LIE_EXPERT_PACK_IQ2_PAIR_EXPANDED)format(std::true_type{});
+            else format(std::false_type{});
         };
         if(a->packed_gate_up.data) {
             if(a->shared_gate_weights.data)launch(std::true_type{},std::true_type{});
@@ -1030,7 +1035,8 @@ static lie_status gate_up_enqueue_impl(
                 a->shared_expert_id, a->swiglu_limit, route_tile, groups_per_item,
                 static_cast<uint32_t *>(a->status.data),
                 static_cast<const uint8_t *>(a->shared_gate_weights.data),
-                static_cast<const uint8_t *>(a->shared_up_weights.data));
+                static_cast<const uint8_t *>(a->shared_up_weights.data),
+                lie_expert_iq2_pair_tile_bytes(a->packed_gate_up_kind));
             else if(packed&&aligned)qwen4exp_iq2_gate_up_grouped_register_prefill<true,BM,BN,SHARED,true><<<
                 dim3(sizes.grid_output, sizes.grid_groups),THREADS,shared_bytes,stream>>>(
                 static_cast<const __nv_bfloat16 *>(a->x.data),
@@ -1045,7 +1051,8 @@ static lie_status gate_up_enqueue_impl(
                 a->shared_expert_id, a->swiglu_limit, route_tile, groups_per_item,
                 static_cast<uint32_t *>(a->status.data),
                 static_cast<const uint8_t *>(a->shared_gate_weights.data),
-                static_cast<const uint8_t *>(a->shared_up_weights.data));
+                static_cast<const uint8_t *>(a->shared_up_weights.data),
+                lie_expert_iq2_pair_tile_bytes(a->packed_gate_up_kind));
             else if(aligned)qwen4exp_iq2_gate_up_grouped_register_prefill<true,BM,BN,SHARED><<<
                 dim3(sizes.grid_output, sizes.grid_groups),THREADS,shared_bytes,stream>>>(
                 static_cast<const __nv_bfloat16 *>(a->x.data),
@@ -1060,7 +1067,8 @@ static lie_status gate_up_enqueue_impl(
                 a->shared_expert_id, a->swiglu_limit, route_tile, groups_per_item,
                 static_cast<uint32_t *>(a->status.data),
                 static_cast<const uint8_t *>(a->shared_gate_weights.data),
-                static_cast<const uint8_t *>(a->shared_up_weights.data));
+                static_cast<const uint8_t *>(a->shared_up_weights.data),
+                lie_expert_iq2_pair_tile_bytes(a->packed_gate_up_kind));
             else qwen4exp_iq2_gate_up_grouped_register_prefill<false,BM,BN,SHARED><<<
                 dim3(sizes.grid_output, sizes.grid_groups),THREADS,shared_bytes,stream>>>(
                 static_cast<const __nv_bfloat16 *>(a->x.data),
@@ -1075,7 +1083,8 @@ static lie_status gate_up_enqueue_impl(
                 a->shared_expert_id, a->swiglu_limit, route_tile, groups_per_item,
                 static_cast<uint32_t *>(a->status.data),
                 static_cast<const uint8_t *>(a->shared_gate_weights.data),
-                static_cast<const uint8_t *>(a->shared_up_weights.data));
+                static_cast<const uint8_t *>(a->shared_up_weights.data),
+                lie_expert_iq2_pair_tile_bytes(a->packed_gate_up_kind));
         };
         auto shape=[&](auto shared_mode) {
             if(bm==64u) {
@@ -1107,7 +1116,8 @@ static lie_status gate_up_enqueue_impl(
             static_cast<uint32_t *>(a->status.data),units,
             static_cast<const uint8_t *>(a->shared_gate_weights.data),
             static_cast<const uint8_t *>(a->shared_up_weights.data),
-            static_cast<const uint8_t *>(a->packed_gate_up.data));
+            static_cast<const uint8_t *>(a->packed_gate_up.data),
+            lie_expert_iq2_pair_tile_bytes(a->packed_gate_up_kind));
         };
         auto grouped=[&](auto shared_mode) {
             if(a->grouped_decode) {

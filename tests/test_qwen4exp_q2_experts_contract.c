@@ -76,6 +76,13 @@ int main(void) {
         UINT64_C(2)*512u*640u*10u*66u};
     assert(lie_cuda_qwen4exp_gate_up_plan(&gate_up,&gate_up_sizes,&error)==LIE_OK);
     assert(gate_up_sizes.packed_gate_up_bytes==gate_up.packed_gate_up.bytes);
+    gate_up.packed_gate_up_kind=LIE_EXPERT_PACK_IQ2_PAIR_EXPANDED;
+    assert(lie_cuda_qwen4exp_gate_up_plan(&gate_up,&gate_up_sizes,&error)==LIE_OK);
+    const uint64_t expanded_bytes=UINT64_C(512)*20u*10u*12416u;
+    assert(gate_up_sizes.packed_gate_up_bytes==expanded_bytes);
+    gate_up.packed_gate_up_kind=LIE_EXPERT_PACK_Q2_DOWN;
+    assert(lie_cuda_qwen4exp_gate_up_plan(&gate_up,&gate_up_sizes,&error)==LIE_INVALID);
+    gate_up.packed_gate_up_kind=0u;
     gate_up.packed_gate_up.bytes=0u;
     assert(lie_cuda_qwen4exp_gate_up_plan(&gate_up,&gate_up_sizes,&error)==LIE_INVALID);
     gate_up.packed_gate_up.bytes=UINT64_C(2)*512u*640u*10u*66u;
@@ -185,6 +192,23 @@ int main(void) {
     assert(lie_cuda_qwen4exp_gate_up_plan(&gate_up,&gate_up_sizes,&error)==LIE_OK);
     assert(gate_up_sizes.shared_gate_weight_bytes==640u*80u*34u);
     gate_up.shared_gate_weights.bytes=0u;
+    assert(lie_cuda_qwen4exp_gate_up_plan(&gate_up,&gate_up_sizes,&error)==LIE_INVALID);
+    /* Detect short expanded storage and overlap beyond the old packed extent. */
+    gate_up.shared_gate_weights=gate_up.shared_up_weights=(lie_cuda_span){0};
+    gate_up.grouped_prefill=gate_up.grouped_decode=0u;
+    gate_up.packed_gate_up_kind=LIE_EXPERT_PACK_IQ2_PAIR_EXPANDED;
+    gate_up.packed_gate_up=(lie_cuda_span){(void *)(uintptr_t)0x90000000u,expanded_bytes};
+    gate_up.x=(lie_cuda_span){(void *)(uintptr_t)0x10000000u,5120u};
+    gate_up.expert_ids=(lie_cuda_span){(void *)(uintptr_t)0x20000000u,44u};
+    gate_up.output=(lie_cuda_span){(void *)(uintptr_t)0x30000000u,11u*640u*2u};
+    gate_up.status=(lie_cuda_span){(void *)(uintptr_t)0x40000000u,4u};
+    assert(lie_cuda_qwen4exp_gate_up_validate(&gate_up,&gate_up_sizes,&error)==LIE_OK);
+    --gate_up.packed_gate_up.bytes;
+    assert(lie_cuda_qwen4exp_gate_up_validate(&gate_up,&gate_up_sizes,&error)==LIE_INVALID);
+    ++gate_up.packed_gate_up.bytes;
+    gate_up.status.data=(void *)((uintptr_t)gate_up.packed_gate_up.data+expanded_bytes-4u);
+    assert(lie_cuda_qwen4exp_gate_up_validate(&gate_up,&gate_up_sizes,&error)==LIE_INVALID);
+    gate_up.packed_gate_up=(lie_cuda_span){0};
     assert(lie_cuda_qwen4exp_gate_up_plan(&gate_up,&gate_up_sizes,&error)==LIE_INVALID);
     return 0;
 }

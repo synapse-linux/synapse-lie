@@ -79,7 +79,7 @@ __device__ __forceinline__ void load(stage<IQ2,MATRICES,GROUPED> &s,const B *x,c
     bool v0,bool v1,
     const uint8_t *w0,const uint8_t *w1,const uint8_t *packed,
     unsigned group,unsigned logical_k,
-    uint64_t row_bytes,unsigned first,unsigned output_rows,unsigned lane) {
+    uint64_t row_bytes,unsigned first,unsigned output_rows,unsigned lane,unsigned iq2_tile_bytes) {
     constexpr unsigned GROUP=IQ2?32u:16u;
     const unsigned local=group&255u,g=local/GROUP;
     s.x=v0?activation<GROUP,GROUPED>(x,group,logical_k,lane):uint4{};
@@ -115,7 +115,7 @@ __device__ __forceinline__ void load(stage<IQ2,MATRICES,GROUPED> &s,const B *x,c
                 const unsigned blocks=(unsigned)(row_bytes/(IQ2?66u:84u));
                 const unsigned local_row=row&31u;
                 const uint8_t *tile=packed+
-                    ((uint64_t)(row/32u)*blocks+group/256u)*(IQ2?4224u:2688u);
+                    ((uint64_t)(row/32u)*blocks+group/256u)*(IQ2?iq2_tile_bytes:2688u);
                 if constexpr(IQ2) {
                     const uint8_t *payload=tile+128u+((g*2u+m)*32u+local_row)*8u;
                     s.raw[m][j]=nc_words<2u>(payload);
@@ -314,7 +314,7 @@ __global__ void __launch_bounds__(WARPS*32u) kernel(
     unsigned shared_expert_id,unsigned input_per_route,unsigned output_bf16,
     float limit,unsigned *status,uint64_t units,
     const uint8_t *shared_w0=nullptr,const uint8_t *shared_w1=nullptr,
-    const uint8_t *packed=nullptr) {
+    const uint8_t *packed=nullptr,unsigned iq2_tile_bytes=4224u) {
     constexpr unsigned GROUP=IQ2?32u:16u,MATRICES=GATE?2u:1u;
     const unsigned lane=threadIdx.x&31u,gq=lane>>2u,columns=(output_rows+31u)/32u;
     if constexpr(GROUPED) {
@@ -348,7 +348,7 @@ __global__ void __launch_bounds__(WARPS*32u) kernel(
             const uint64_t row_bytes=(uint64_t)(physical_k/256u)*(IQ2?66u:84u);
             const uint64_t expert=(uint64_t)(unsigned)id*output_rows*row_bytes;
             const uint64_t packed_expert=(uint64_t)(unsigned)id*(output_rows/32u)*
-                (physical_k/256u)*(IQ2?4224u:2688u);
+                (physical_k/256u)*(IQ2?iq2_tile_bytes:2688u);
             /* The final GGUF K256 block may contain padding (640 -> 768).
              * Keep its physical row stride, but never load/MMA whole groups
              * whose activations are outside the logical projection. */
@@ -358,7 +358,7 @@ __global__ void __launch_bounds__(WARPS*32u) kernel(
                 load<IQ2,MATRICES,GROUPED,PACKED>(stages[d],row_x,row_b,v0,v1,
                     PACKED?nullptr:w0+expert,GATE&&!PACKED?w1+expert:nullptr,
                     PACKED?packed+packed_expert:nullptr,
-                    d*GROUP,logical_k,row_bytes,first,output_rows,lane);
+                    d*GROUP,logical_k,row_bytes,first,output_rows,lane,iq2_tile_bytes);
             for(unsigned g0=0;g0<groups;g0+=DEPTH) {
                 #pragma unroll
                 for(unsigned d=0;d<DEPTH;++d) {
@@ -369,7 +369,7 @@ __global__ void __launch_bounds__(WARPS*32u) kernel(
                             load<IQ2,MATRICES,GROUPED,PACKED>(stages[d],row_x,row_b,v0,v1,
                                 PACKED?nullptr:w0+expert,GATE&&!PACKED?w1+expert:nullptr,
                                 PACKED?packed+packed_expert:nullptr,
-                                (g+DEPTH)*GROUP,logical_k,row_bytes,first,output_rows,lane);
+                                (g+DEPTH)*GROUP,logical_k,row_bytes,first,output_rows,lane,iq2_tile_bytes);
                     }
                 }
             }

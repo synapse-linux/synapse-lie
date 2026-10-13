@@ -34,6 +34,11 @@ enum {
     LIE_EXPERT_IQ2_TILE_BYTES=4224,
     LIE_EXPERT_IQ2_EXPANDED_TILE_BYTES=12416
 };
+/* Zero keeps the original packed ABI default. No extent-based inference. */
+static inline uint32_t lie_expert_iq2_pair_tile_bytes(uint32_t kind) {
+    return !kind || kind==LIE_EXPERT_PACK_IQ2_PAIR?LIE_EXPERT_IQ2_TILE_BYTES:
+        kind==LIE_EXPERT_PACK_IQ2_PAIR_EXPANDED?LIE_EXPERT_IQ2_EXPANDED_TILE_BYTES:0u;
+}
 typedef struct {
     uint32_t kind,n,k,logical_k,blocks_k,tiles_n;
     uint64_t source_bytes,packed_bytes,host_staging_bytes;

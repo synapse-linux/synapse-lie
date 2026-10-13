@@ -9,7 +9,7 @@ static const void *status = (const void *)(uintptr_t)0x2000;
 static int order[10];
 static uint32_t used;
 static uint32_t expected_rows=1u,expected_grouped,expected_decode,expected_fused,
-    expected_packed;
+    expected_packed,expected_kind;
 #define HAS_ROUTE (expected_grouped||expected_decode)
 
 static void step(int value) {
@@ -63,6 +63,7 @@ lie_status lie_cuda_qwen4exp_gate_up_enqueue_views(
     if(expected_decode)assert(a->decode_launch.gate_up_blocks==2u);
     assert(a->shared_gate_weights.data==(expected_fused?(void *)(uintptr_t)0x4040:NULL));
     assert(a->shared_up_weights.data==(expected_fused?(void *)(uintptr_t)0x4050:NULL));
+    assert(a->packed_gate_up_kind==expected_kind);
     assert(a->packed_gate_up.data==(expected_packed?(void *)(uintptr_t)0x5000:NULL));
     step(HAS_ROUTE?3:2); /* Clear status before producing faults. */
     return LIE_OK;
@@ -197,6 +198,7 @@ int main(void) {
      * down. Shared matrices must reach those leaves; no separate FFN calls. */
     expected_fused=1u;a.shared_expert_fused=1u;
     expected_packed=1u;
+    expected_kind=a.packed_gate_up_kind=LIE_EXPERT_PACK_IQ2_PAIR_EXPANDED;
     a.packed_gate_up=(lie_cuda_span){(void *)(uintptr_t)0x5000,64u};
     a.packed_down=(lie_cuda_span){(void *)(uintptr_t)0x6000,64u};
     profile.capturing=1u;

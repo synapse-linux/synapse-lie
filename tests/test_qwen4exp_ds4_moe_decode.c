@@ -50,6 +50,7 @@ static lie_status launch(int gate,int source,lie_cuda_qwen4exp_gate_up_args *g,
 }
 
 static int correctness_only;
+static uint32_t iq2_kind=LIE_EXPERT_PACK_IQ2_PAIR;
 static int run(cudaStream_t stream,int gate,int shared,unsigned odd) {
     const unsigned E=gate?512u:16u,T=11u,N=gate?640u:2560u,P=gate?2560u:768u;
     const unsigned K=gate?P:(odd?639u:640u),stride=K+odd;
@@ -101,7 +102,7 @@ static int run(cudaStream_t stream,int gate,int shared,unsigned odd) {
         }
     }
     lie_expert_pack_layout layout;
-    if(lie_expert_pack_plan(gate?LIE_EXPERT_PACK_IQ2_PAIR:LIE_EXPERT_PACK_Q2_DOWN,
+    if(lie_expert_pack_plan(gate?iq2_kind:LIE_EXPERT_PACK_Q2_DOWN,
         N,P,K,&layout,&e)!=LIE_OK)goto done;
     uint8_t *packed=malloc((size_t)layout.packed_bytes*E);
     if(!packed)goto done;
@@ -140,6 +141,7 @@ static int run(cudaStream_t stream,int gate,int shared,unsigned odd) {
         g.gate_weights=d.weights=use_packed?(lie_cuda_span){0}:(lie_cuda_span){(uint8_t *)w[0].data+2u,wb};
         g.up_weights=(!gate||use_packed)?(lie_cuda_span){0}:(lie_cuda_span){(uint8_t *)w[1].data+2u,wb};
         g.packed_gate_up=d.packed_weights=use_packed?span(pw):(lie_cuda_span){0};
+        g.packed_gate_up_kind=gate&&use_packed?iq2_kind:0u;
         uint32_t fault=1u;
         if(launch(gate,1,&g,&d,&e)!=LIE_OK||!gpu(cudaStreamSynchronize(stream))||
            !gpu(cudaMemcpy(output,out.data,ob,cudaMemcpyDeviceToHost))||
@@ -210,7 +212,9 @@ done:
 }
 
 int main(int argc,char **argv) {
-    correctness_only=argc==2&&strcmp(argv[1],"--correctness-only")==0;
+    const int expanded=argc==2&&strcmp(argv[1],"--expanded-iq2")==0;
+    if(expanded)iq2_kind=LIE_EXPERT_PACK_IQ2_PAIR_EXPANDED;
+    correctness_only=expanded||(argc==2&&strcmp(argv[1],"--correctness-only")==0);
     if(argc!=1&&!correctness_only)return 2;
     int count=0;if(cudaGetDeviceCount(&count)!=cudaSuccess||!count)return 77;
     cudaStream_t stream=NULL;if(!gpu(cudaStreamCreateWithFlags(&stream,cudaStreamNonBlocking)))return 1;

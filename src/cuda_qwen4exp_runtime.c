@@ -576,6 +576,8 @@ static void bind_phase_policy(lie_cuda_qwen4exp_runtime *r,uint32_t mode) {
         ffn->moe.packed_gate_up=(mode==LIE_CUDA_QMM_PREFILL?
             r->options.packed_gate_up_prefill:!!(r->options.packed_expert_decode&1u))?
             r->packed_gate_up[i]:(lie_cuda_span){0};
+        ffn->moe.packed_gate_up_kind=ffn->moe.packed_gate_up.data?
+            lie_cuda_qwen4exp_weights_gate_up_kind(r->weights):0u;
         ffn->moe.packed_down=(mode==LIE_CUDA_QMM_PREFILL?
             r->options.packed_down_prefill:!!(r->options.packed_expert_decode&2u))?
             r->packed_down[i]:(lie_cuda_span){0};

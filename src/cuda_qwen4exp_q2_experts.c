@@ -59,8 +59,8 @@ lie_status lie_cuda_qwen4exp_gate_up_enqueue_views(
     const lie_cuda_qwen4exp_tensor_view *up,
     const lie_cuda_qwen4exp_gate_up_args *args, lie_error *e) {
     if (!gate || !up || !args ||
-        !expert_storage(gate,LIE_EXPERT_PACK_IQ2_PAIR,args->packed_gate_up)||
-        !expert_storage(up,LIE_EXPERT_PACK_IQ2_PAIR,args->packed_gate_up)||
+        !expert_storage(gate,args->packed_gate_up_kind?args->packed_gate_up_kind:LIE_EXPERT_PACK_IQ2_PAIR,args->packed_gate_up)||
+        !expert_storage(up,args->packed_gate_up_kind?args->packed_gate_up_kind:LIE_EXPERT_PACK_IQ2_PAIR,args->packed_gate_up)||
         gate->rank != 3 || up->rank != 3 ||
         gate->type != LIE_GGUF_IQ2_XXS || up->type != LIE_GGUF_IQ2_XXS ||
         gate->dimensions[0] != args->physical_k ||

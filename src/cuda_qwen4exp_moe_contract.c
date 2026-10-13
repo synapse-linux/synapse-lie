@@ -35,8 +35,9 @@ static int view_shape(const lie_cuda_qwen4exp_tensor_view *v, uint32_t rank,
                       uint32_t type, const uint64_t *dims) {
     if (!v || v->rank != rank || v->type != type) return 0;
     if(v->packed_only) {
-        if(v->encoded.data||v->encoded.bytes||v->packed_only!=
-           (type==LIE_GGUF_IQ2_XXS?LIE_EXPERT_PACK_IQ2_PAIR:LIE_EXPERT_PACK_Q2_DOWN))return 0;
+        if(v->encoded.data||v->encoded.bytes||
+           (type==LIE_GGUF_IQ2_XXS?!lie_expert_iq2_pair_tile_bytes(v->packed_only):
+            v->packed_only!=LIE_EXPERT_PACK_Q2_DOWN))return 0;
     } else if(!v->encoded.data)return 0;
     for (uint32_t i = 0; i < rank; ++i)
         if (v->dimensions[i] != dims[i]) return 0;
@@ -95,6 +96,12 @@ lie_status lie_cuda_qwen4exp_moe_plan(
         a->struct_bytes != sizeof(*a) || a->mode>LIE_CUDA_QMM_PREFILL || !a->rows || a->rows > 65535u / ROUTES ||
         a->input_stride < HIDDEN || a->input_stride > INT_MAX || !a->stream ||
         !isfinite(a->swiglu_limit) || a->swiglu_limit < 0.f || a->shared_expert_fused>1u ||
+        !lie_expert_iq2_pair_tile_bytes(a->packed_gate_up_kind) ||
+        (a->packed_gate_up_kind && !a->packed_gate_up.data) ||
+        (a->gate_experts.packed_only && a->gate_experts.packed_only!=
+            (a->packed_gate_up_kind?a->packed_gate_up_kind:LIE_EXPERT_PACK_IQ2_PAIR)) ||
+        (a->up_experts.packed_only && a->up_experts.packed_only!=
+            (a->packed_gate_up_kind?a->packed_gate_up_kind:LIE_EXPERT_PACK_IQ2_PAIR)) ||
         ((!a->packed_gate_up.data)!=(!a->packed_gate_up.bytes)) ||
         ((!a->packed_down.data)!=(!a->packed_down.bytes)) ||
         (a->packed_down.data && ((uintptr_t)a->packed_down.data%16u)))
@@ -188,6 +195,8 @@ lie_status lie_cuda_qwen4exp_moe_plan(
         if (route_status != LIE_OK) return route_status;
     }
     *out = (lie_cuda_qwen4exp_moe_sizes){
+        .packed_gate_up_bytes=a->packed_gate_up.data?
+            (UINT64_C(512)*640u/32u)*10u*lie_expert_iq2_pair_tile_bytes(a->packed_gate_up_kind):0u,
         .input_bytes = input_bytes,
         .router_weight_bytes = router_bytes,
         .shared_router_weight_bytes = shared_router_bytes,
@@ -241,7 +250,7 @@ lie_status lie_cuda_qwen4exp_moe_validate(
         s.expert_id_bytes, s.route_weight_bytes, s.routed_activation_bytes,
         s.shared_gate_logits_bytes, s.shared_up_logits_bytes, s.shared_activation_bytes,
         s.shared_down_bytes, s.expert_output_bytes, s.status_bytes,
-        a->q8_partials.bytes,a->packed_gate_up.data?2u*s.gate_weight_bytes:0u,
+        a->q8_partials.bytes,s.packed_gate_up_bytes,
         a->packed_down.data?s.down_weight_bytes:0u
     };
     const unsigned alignment[] = {

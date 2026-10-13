@@ -74,7 +74,7 @@ typedef struct {
     lie_cuda_expert_plan_sizes route_plan;
 } lie_cuda_qwen4exp_expert_sizes;
 
-#define LIE_CUDA_QWEN4EXP_GATE_UP_ABI 7u
+#define LIE_CUDA_QWEN4EXP_GATE_UP_ABI 8u
 typedef struct {
     uint32_t abi_version, struct_bytes;
     uint32_t rows, output_rows, physical_k, input_stride;
@@ -90,6 +90,8 @@ typedef struct {
      * Empty original spans require this packed loan; raw fallback is then
      * unavailable. The caller must select packed consumers in both phases. */
     lie_cuda_span packed_gate_up;
+    /* Explicit IQ2 pair pack kind; zero preserves the original SP02 layout. */
+    uint32_t packed_gate_up_kind;
 } lie_cuda_qwen4exp_gate_up_args;
 typedef struct {
     uint64_t input_bytes, gate_weight_bytes, up_weight_bytes;

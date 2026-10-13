@@ -95,7 +95,8 @@ struct lie_cuda_qwen4exp_weights {
     uint64_t packed_expert_bytes;
     uint64_t packed_dense_bytes,packed_dense_reserved_bytes;
     uint64_t packed_joint_bytes,packed_joint_reserved_bytes;
-    uint64_t packed_reserved_bytes;
+    uint64_t packed_reserved_bytes,packed_source_bytes;
+    uint32_t packed_gate_up_kind;
     uint32_t packed_resident;
     uint32_t packed_dense_decode;
     uint32_t packed_joint_decode;
@@ -454,15 +455,15 @@ static uint32_t packed_source_kind(const lie_cuda_qwen4exp_weights *w,uint32_t i
     for(uint32_t i=0;i<c->trunk_layers;++i) {
         const lie_qwen4exp_layer *l=lie_qwen4exp_gguf_layer(w->model,i);
         if((w->packed_resident&1u)&&(index==l->gate_experts.index||index==l->up_experts.index))
-            return LIE_EXPERT_PACK_IQ2_PAIR;
+            return w->packed_gate_up_kind;
         if((w->packed_resident&2u)&&index==l->down_experts.index)
             return LIE_EXPERT_PACK_Q2_DOWN;
     }
     return 0u;
 }
 static lie_status packed_resident_plan(const lie_qwen4exp_gguf *model,uint32_t mask,
-    uint64_t *bytes,lie_error *e) {
-    *bytes=0u;
+    uint32_t kind,uint64_t *bytes,uint64_t *storage,lie_error *e) {
+    *bytes=0u;*storage=0u;
     if(mask>3u)return fail(e,LIE_INVALID,"Invalid packed expert residency mask");
     if(!mask)return LIE_OK;
     const lie_qwen4exp_config *c=lie_qwen4exp_gguf_config(model);
@@ -475,6 +476,20 @@ static lie_status packed_resident_plan(const lie_qwen4exp_gguf *model,uint32_t m
                !add_bytes(bytes,t[j]->info->data_bytes))
                 return fail(e,LIE_INVALID,"Invalid original expert residency extent");
         }
+        if(mask&1u) {
+            lie_expert_pack_layout packed;
+            const lie_gguf_tensor_info *info=l->gate_experts.info;
+            if(info->dimensions[0]>UINT32_MAX||info->dimensions[1]>UINT32_MAX||
+               !info->dimensions[2])return fail(e,LIE_INVALID,"Invalid IQ2 residency shape");
+            lie_status st=lie_expert_pack_plan(kind,(uint32_t)info->dimensions[1],
+                (uint32_t)info->dimensions[0],(uint32_t)info->dimensions[0],&packed,e);
+            if(st!=LIE_OK)return st;
+            if(packed.packed_bytes>UINT64_MAX/info->dimensions[2]||
+               !add_bytes(storage,packed.packed_bytes*info->dimensions[2]))
+                return fail(e,LIE_RESOURCE_LIMIT,"Packed IQ2 residency overflows");
+        }
+        if((mask&2u)&&!add_bytes(storage,l->down_experts.info->data_bytes))
+            return fail(e,LIE_RESOURCE_LIMIT,"Packed Q2 residency overflows");
     }
     return LIE_OK;
 }
@@ -483,6 +498,7 @@ static lie_status plan_internal(const lie_qwen4exp_gguf *model,
     uint32_t enforce_budget,lie_error *e) {
     if(!model || !o || !out || o->abi_version!=LIE_CUDA_QWEN4EXP_WEIGHTS_ABI ||
        o->struct_bytes!=sizeof(*o) || !o->resident_budget_bytes || !o->metadata_budget_bytes||
+       !lie_expert_iq2_pair_tile_bytes(o->packed_gate_up_kind) ||
        o->packed_resident>3u || o->packed_dense_decode>1u ||
        o->packed_joint_decode>3u ||
        (o->packed_joint_decode&&!o->packed_dense_decode))
@@ -567,9 +583,14 @@ static lie_status plan_internal(const lie_qwen4exp_gguf *model,
     }
     free(seen);free(order);
     uint64_t resident_bytes=cs.bytes;
-    uint64_t packed_bytes=0;
-    s=packed_resident_plan(model,o->packed_resident,&packed_bytes,e);if(s!=LIE_OK)return s;
+    uint64_t packed_bytes=0,packed_storage=0;
+    s=packed_resident_plan(model,o->packed_resident,
+        o->packed_gate_up_kind?o->packed_gate_up_kind:LIE_EXPERT_PACK_IQ2_PAIR,
+        &packed_bytes,&packed_storage,e);if(s!=LIE_OK)return s;
     if(packed_bytes>cs.bytes)return fail(e,LIE_INVALID,"Packed residency exceeds original expert extents");
+    resident_bytes-=packed_bytes;
+    if(!add_bytes(&resident_bytes,packed_storage))
+        return fail(e,LIE_RESOURCE_LIMIT,"Expanded packed residency overflows");
     if(!add_bytes(&resident_bytes,scales.bytes) ||
        !add_bytes(&resident_bytes,casts.bytes) ||
        !add_bytes(&resident_bytes,packed_dense_bytes) ||
@@ -594,12 +615,15 @@ static lie_status plan_internal(const lie_qwen4exp_gguf *model,
         .ple_file_bytes=ple_bytes,
         .metadata_bytes=metadata,.max_tensor_bytes=max_tensor_bytes,
         .fp8_prefill_budget_bytes=o->fp8_prefill_budget_bytes,
-        .packed_resident_bytes=packed_bytes,
+        .packed_resident_bytes=packed_bytes,.packed_resident_storage_bytes=packed_storage,
         .packed_dense_decode_bytes=packed_dense_bytes,
         .packed_joint_decode_bytes=packed_joint_bytes};
     *out=result;return LIE_OK;
 }
 
+uint32_t lie_cuda_qwen4exp_weights_gate_up_kind(const lie_cuda_qwen4exp_weights *w) {
+    return w?w->packed_gate_up_kind:0u;
+}
 lie_status lie_cuda_qwen4exp_weights_plan(const lie_qwen4exp_gguf *model,
     const lie_cuda_qwen4exp_weights_options *o,lie_cuda_qwen4exp_weights_sizes *out,lie_error *e) {
     return plan_internal(model,o,out,1,e);
@@ -616,9 +640,11 @@ lie_status lie_cuda_qwen4exp_weights_create(const lie_qwen4exp_gguf *model,
     w->cscale_count=z.cscale_tensor_count;w->source_bytes=z.source_bytes;
     w->bf16_count=z.bf16_tensor_count;w->bf16_bytes=z.bf16_view_bytes;
     w->cscale_bytes=z.cscale_bytes;
-    w->resident_bytes=z.resident_bytes-z.packed_resident_bytes-
+    w->resident_bytes=z.resident_bytes-z.packed_resident_storage_bytes-
         z.packed_dense_decode_bytes-z.packed_joint_decode_bytes;
-    w->packed_reserved_bytes=z.packed_resident_bytes;w->packed_resident=o->packed_resident;
+    w->packed_reserved_bytes=z.packed_resident_storage_bytes;
+    w->packed_source_bytes=z.packed_resident_bytes;w->packed_resident=o->packed_resident;
+    w->packed_gate_up_kind=o->packed_gate_up_kind?o->packed_gate_up_kind:LIE_EXPERT_PACK_IQ2_PAIR;
     w->packed_dense_reserved_bytes=z.packed_dense_decode_bytes;
     w->packed_dense_decode=o->packed_dense_decode;
     w->packed_joint_reserved_bytes=z.packed_joint_decode_bytes;
@@ -913,7 +939,7 @@ lie_status lie_cuda_qwen4exp_weights_load(lie_cuda_qwen4exp_weights *w,lie_error
         if(!add_bytes(&w->loaded_bytes,span.bytes)) {w->failed=1;return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp uploaded byte accounting overflows");}
     }
     lie_status s=lie_gguf_file_check(file,e);if(s!=LIE_OK) {w->failed=1;return s;}
-    if(w->loaded_bytes!=w->source_bytes-w->packed_reserved_bytes || w->loaded_count!=w->resident_count) {
+    if(w->loaded_bytes!=w->source_bytes-w->packed_source_bytes || w->loaded_count!=w->resident_count) {
         w->failed=1;return fail(e,LIE_BACKEND_FAILED,"Qwen4Exp source upload does not match its admitted plan");
     }
     s=prepare_cscales(w,e);if(s!=LIE_OK) {w->failed=1;return s;}
@@ -1203,7 +1229,7 @@ static lie_status packed_layer_plan(lie_cuda_qwen4exp_weights *w,uint32_t layer,
        g->dimensions[0]>UINT32_MAX || d->dimensions[0]>UINT32_MAX ||
        g->dimensions[1]>UINT32_MAX || d->dimensions[1]>UINT32_MAX)
         return fail(e,LIE_INVALID,"Packed expert descriptors differ from the original Q2 catalogue");
-    lie_status s=lie_expert_pack_plan(LIE_EXPERT_PACK_IQ2_PAIR,
+    lie_status s=lie_expert_pack_plan(w->packed_gate_up_kind,
         (uint32_t)g->dimensions[1],(uint32_t)g->dimensions[0],
         (uint32_t)g->dimensions[0],pair,e);
     if(s!=LIE_OK)return s;

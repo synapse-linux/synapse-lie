@@ -201,6 +201,8 @@ lie_status lie_cuda_qwen4exp_gate_up_plan(
         a->grouped_decode > 1u || (a->grouped_prefill && a->grouped_decode) ||
         !isfinite(a->swiglu_limit) ||
         a->swiglu_limit < 0.f ||
+        !lie_expert_iq2_pair_tile_bytes(a->packed_gate_up_kind) ||
+        (a->packed_gate_up_kind && !a->packed_gate_up.data) ||
         ((!a->packed_gate_up.data) != (!a->packed_gate_up.bytes)) ||
         (a->packed_gate_up.data && ((uintptr_t)a->packed_gate_up.data%16u)) ||
         ((!a->shared_gate_weights.data) != (!a->shared_gate_weights.bytes)) ||
@@ -242,6 +244,10 @@ lie_status lie_cuda_qwen4exp_gate_up_plan(
     if (grid_groups > UINT32_MAX)
         return invalid(e, "Qwen4Exp gate/up route grid overflows");
 
+    const uint64_t packed_tiles=(weight_rows/32u)*weight_blocks;
+    const uint32_t packed_tile_bytes=lie_expert_iq2_pair_tile_bytes(a->packed_gate_up_kind);
+    if(a->packed_gate_up.data && packed_tiles>SIZE_MAX/packed_tile_bytes)
+        return invalid(e,"Qwen4Exp packed IQ2 gate/up exceeds addressable memory");
     const uint32_t column_tile=a->grouped_prefill?
         lie_spark_grouped_prefill_width(route_sizes.tile,a->output_rows):
             LIE_CUDA_QWEN4EXP_DECODE_OUTPUT_ROWS_PER_WARP;
@@ -256,7 +262,7 @@ lie_status lie_cuda_qwen4exp_gate_up_plan(
         .shared_up_weight_bytes = a->shared_up_weights.data ?
             (uint64_t)a->output_rows*(a->physical_k/32u)*34u : 0u,
         .packed_gate_up_bytes = a->packed_gate_up.data ?
-            2u*weight_rows*weight_blocks*66u : 0u,
+            packed_tiles*packed_tile_bytes : 0u,
         .grid_rows = (uint32_t)routed_rows,
         .grid_output = (a->output_rows + column_tile - 1u) / column_tile,
         .grid_groups = (uint32_t)grid_groups,

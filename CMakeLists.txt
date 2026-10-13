@@ -44,6 +44,10 @@ endif()
 option(LIE_CUDA_KERNELS "Build the native DGX Spark CUDA Qwen executor and kernels" OFF)
 option(LIE_Q8_K64_DECODE "Route Qwen Q8 dense decode through the adapted DGX K64 Tensor Core path" OFF)
 # Internal complete-path qualification build, not a runtime user switch.
+if(LIE_DS4_IQ2_EXPANDED_CANDIDATE)
+  set_property(SOURCE tools/cuda-bench-qwen4exp.c
+    APPEND PROPERTY COMPILE_DEFINITIONS LIE_DS4_IQ2_EXPANDED_CANDIDATE=1)
+endif()
 # Spark exponent/subtract pair transport adapted to signed Q8; qualification only.
 if(LIE_Q8_NATIVE_PAIR_CANDIDATE)
   set_property(SOURCE kernels/cuda/q8_0_mm.cu tools/cuda-bench-qwen4exp.c

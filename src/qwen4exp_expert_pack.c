@@ -62,6 +62,28 @@ static lie_status transfer(const lie_expert_pack_layout *p,const void *s0,
         const size_t stride=p->kind==LIE_EXPERT_PACK_IQ2_PAIR_EXPANDED?
             LIE_EXPERT_IQ2_EXPANDED_TILE_BYTES:LIE_EXPERT_IQ2_TILE_BYTES;
         const size_t tile_bytes=bk*stride;
+        /* Build small invocation-local tables once, not per coefficient. No
+         * mutable global initialization and no model arithmetic on the CPU. */
+        uint32_t magnitudes[256],sign_codes[128];
+        if(!unpack && p->kind==LIE_EXPERT_PACK_IQ2_PAIR_EXPANDED) {
+            for(uint32_t index=0;index<256u;++index) {
+                uint32_t code=0u;
+                for(uint32_t c=0;c<8u;++c) {
+                    const uint32_t magnitude=(uint32_t)(lie_qwen4exp_iq2xxs_grid[index]>>(8u*c))&255u;
+                    if(magnitude!=8u&&magnitude!=25u&&magnitude!=43u)
+                        return invalid(e,"Unsupported IQ2 magnitude in pinned codebook");
+                    code|=(magnitude==8u?0u:magnitude==25u?1u:2u)<<(4u*c);
+                }
+                magnitudes[index]=code;
+            }
+            for(uint32_t sign7=0;sign7<128u;++sign7) {
+                uint32_t parity=sign7,code=0u;
+                parity^=parity>>4u;parity^=parity>>2u;parity^=parity>>1u;
+                const uint32_t signs=sign7|((parity&1u)<<7u);
+                for(uint32_t c=0;c<8u;++c)code|=((signs>>c)&1u)<<(4u*c+2u);
+                sign_codes[sign7]=code;
+            }
+        }
         const uint8_t *raw[2];uint8_t *packed;
         if(unpack) {raw[0]=d0;raw[1]=d1;packed=(uint8_t *)s0;}
         else {raw[0]=s0;raw[1]=s1;packed=d0;}
@@ -82,25 +104,12 @@ static lie_status transfer(const lie_expert_pack_layout *p,const void *s0,
                             ((uint32_t)src[6]<<16u)|((uint32_t)src[7]<<24u);
                         uint8_t *codes=base+LIE_EXPERT_IQ2_TILE_BYTES+
                             ((group*2u+mat)*32u+lane)*16u;
-                        memset(codes,0,16u);
                         for(uint32_t part=0;part<4u;++part) {
-                            const uint64_t grid=lie_qwen4exp_iq2xxs_grid[src[part]];
-                            const uint32_t sign7=(aux>>(7u*part))&127u;
-                            uint32_t parity=sign7;
-                            parity^=parity>>4u;parity^=parity>>2u;parity^=parity>>1u;
-                            const uint32_t signs=sign7|((parity&1u)<<7u);
-                            for(uint32_t c=0;c<8u;++c) {
-                                const uint32_t magnitude=(uint32_t)(grid>>(8u*c))&255u;
-                                if(magnitude!=8u&&magnitude!=25u&&magnitude!=43u)
-                                    return invalid(e,"Unsupported IQ2 magnitude in pinned codebook");
-                                const uint32_t level=magnitude==8u?0u:magnitude==25u?1u:2u;
-                                const uint32_t at=part*8u+c;
-                                /* Spare nibble bits carry the group scale so
-                                 * decode need not fetch the original ID/aux plane. */
-                                const uint32_t scale_bit=at<4u?((aux>>(28u+at))&1u):0u;
-                                const uint32_t code=level|(((signs>>c)&1u)<<2u)|(scale_bit<<3u);
-                                codes[at/2u]|=(uint8_t)(code<<((at%2u)*4u));
-                            }
+                            uint32_t code=magnitudes[src[part]]|sign_codes[(aux>>(7u*part))&127u];
+                            if(!part)for(uint32_t c=0;c<4u;++c)
+                                code|=((aux>>(28u+c))&1u)<<(4u*c+3u);
+                            for(uint32_t byte=0;byte<4u;++byte)
+                                codes[part*4u+byte]=(uint8_t)(code>>(8u*byte));
                         }
                     }
                 }

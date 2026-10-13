@@ -2,6 +2,35 @@
 
 # Development progress
 
+## SP06 expanded IQ2 runtime integration — October 13, 2026
+
+The expanded kind now propagates from the C17 weight owner through runtime
+phase binding and MoE arguments to the DS4 decode launch. The owner separates
+original bytes replaced from actual packed allocation bytes; admission and
+bench planning account for the extra storage without retaining a duplicate
+old packed plane. Gate/up ABI is8; MoE and weight-owner ABI are11.
+
+Prefill retains its original4224-byte shared-memory staging and coefficient
+arithmetic, while reading the prefix at the explicit12416-byte global tile
+stride. The Spark fallback also consumes that stride. Only the expanded DS4
+C1 decode instantiation uses the table-free signed-magnitude reader. This is
+source integration, pending CUDA compilation and numeric qualification; the
+qualified default remains unchanged.
+
+The C packer builds invocation-local magnitude/sign tables to avoid scalar
+coefficient reconstruction throughout the complete model load. Exhaustive
+codec identity still passes. Four focused ASan/UBSan CPU tests pass, including
+format/metadata mismatch rejection, expanded extent accounting, truncated
+loans, overlap beyond the old allocation extent, and propagation into both
+MoE phases. Evidence and actual command exits:
+`evidence/qwen38-iq2-expanded-integration-20261013-r1/`.
+
+GPU correctness fixtures now offer `--expanded-iq2` for DS4 decode and grouped
+prefill/fallback parity, without collecting small-shape timing comparisons.
+They have not run yet. Remaining: CUDA build, numeric fixtures, actual owner
+memory admission and loading/retirement, then the complete fixed2048-prompt,
+chunk2048 comparison. No new PP/TG result or49 tok/s claim is established.
+
 ## SP06 lossless expanded IQ2 operand representation — October 13, 2026
 
 Added the distinct C17 pack kind `LIE_EXPERT_PACK_IQ2_PAIR_EXPANDED`.
@@ -36,7 +65,7 @@ runtime admission: owner budget/loading/retirement must distinguish original
 source bytes from larger packed-resident bytes. Reusing the original prefix
 for prefill avoids retaining a second full old packed allocation.
 
-Remaining integration in this same SP06 follow-up: explicit layout propagation
+At the codec checkpoint, remaining integration was explicit layout propagation
 and span checks, owner allocation/accounting, prefill global tile stride
 while retaining its compact shared stage, decode launch selection, and then
 one combined GPU numeric/full fixed2048 comparison. No intermediate full-model

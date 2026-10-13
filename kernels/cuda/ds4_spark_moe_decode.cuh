@@ -19,7 +19,7 @@ __device__ __forceinline__ unsigned load32(const uint8_t *p) {
 // representation. Same DS4 value4 output and original scale arithmetic;
 // a register byte-permute replaces data-dependent IQ2 grid/sign table loads.
 // Callers must pass the expanded expert base and an i divisible by4.
-// Kept separate until typed owner/dispatch integration is complete.
+// Selected only for the explicitly validated expanded packed kind.
 __device__ __forceinline__ float4 expert_value4_expanded(
     const uint8_t *packed,unsigned row,unsigned i,unsigned physical_k,unsigned matrix) {
     const unsigned j=i%256u,blocks=physical_k/256u;
@@ -122,7 +122,7 @@ __device__ __forceinline__ float shared_q8_part8(const uint8_t *row,
 // tokens in grid.z; shared IQ2 code/sign tables, four-value routed loads and
 // source XOR reduction. The optional shared Q8 slot uses upstream's scalar
 // Q8 dot traversal in the same launch. All arithmetic still executes on CUDA.
-template<bool IQ2,bool GATE,bool PACKED,bool SHARED>
+template<bool IQ2,bool GATE,bool PACKED,bool SHARED,bool EXPANDED=false>
 __global__ void moe_mv(void *out,const B *x,const int32_t *selected,
     const uint8_t *w0,const uint8_t *w1,const uint8_t *packed,
     const uint8_t *sh0,const uint8_t *sh1,
@@ -134,9 +134,9 @@ __global__ void moe_mv(void *out,const B *x,const int32_t *selected,
         if(!threadIdx.x)atomicOr(status,1u);
         return;
     }
-    __shared__ uint64_t grid_table[IQ2?256:1];
-    __shared__ uint8_t sign_table[IQ2?128:1];
-    if constexpr (IQ2) {
+    __shared__ uint64_t grid_table[IQ2&&!EXPANDED?256:1];
+    __shared__ uint8_t sign_table[IQ2&&!EXPANDED?128:1];
+    if constexpr (IQ2&&!EXPANDED) {
         for(unsigned i=threadIdx.x;i<256u;i+=blockDim.x)
             grid_table[i]=lie_qwen4exp_iq2xxs_grid[i];
         for(unsigned i=threadIdx.x;i<128u;i+=blockDim.x)
@@ -175,14 +175,18 @@ __global__ void moe_mv(void *out,const B *x,const int32_t *selected,
         const uint64_t rb=(uint64_t)(physical_k/256u)*(IQ2?66u:84u);
         const uint64_t off=(uint64_t)(unsigned)e*M*rb;
         const uint8_t *pw=PACKED?packed+(uint64_t)(unsigned)e*(M/32u)*
-            (physical_k/256u)*(IQ2?4224u:2688u):nullptr;
+            (physical_k/256u)*(IQ2?(EXPANDED?12416u:4224u):2688u):nullptr;
         for(unsigned i=lane*4u;i<K;i+=128u) {
             const float4 xv=activation4(xt,i,K);
-            const float4 av=expert_value4<IQ2,PACKED>(PACKED?nullptr:w0+off,
+            float4 av;
+            if constexpr(IQ2&&PACKED&&EXPANDED)av=expert_value4_expanded(pw,row,i,physical_k,0u);
+            else av=expert_value4<IQ2,PACKED>(PACKED?nullptr:w0+off,
                 pw,row,i,physical_k,0u,grid_table,sign_table);
             a+=av.x*xv.x;a+=av.y*xv.y;a+=av.z*xv.z;a+=av.w*xv.w;
             if constexpr(GATE) {
-                const float4 bv=expert_value4<IQ2,PACKED>(PACKED?nullptr:w1+off,
+                float4 bv;
+                if constexpr(IQ2&&PACKED&&EXPANDED)bv=expert_value4_expanded(pw,row,i,physical_k,1u);
+                else bv=expert_value4<IQ2,PACKED>(PACKED?nullptr:w1+off,
                     pw,row,i,physical_k,1u,grid_table,sign_table);
                 b+=bv.x*xv.x;b+=bv.y*xv.y;b+=bv.z*xv.z;b+=bv.w*xv.w;
             }
