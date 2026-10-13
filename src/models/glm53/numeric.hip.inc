@@ -445,6 +445,7 @@ extern "C" lie_status lie_glm53_gpu_hc_expand(lie_glm53_gpu *g,lie_glm53_gpu_buf
     hipLaunchKernelGGL(hc_expand,dim3((4*n+255)/256),dim3(256),0,g->stream,out->data,block->data,residual->data,split->data,n);
     return complete(g,e);
 }
+#if !LIE_GLM53_ROUTE_TOP8_WAVE || !LIE_GLM53_ROUTE_TOP8_WAVE_DECODE
 __global__ static void route_top8(int32_t *ids,float *weight,const float *logits,const float *bias) {
     ids+=static_cast<size_t>(blockIdx.x)*8;weight+=static_cast<size_t>(blockIdx.x)*8;
     logits+=static_cast<size_t>(blockIdx.x)*288;
@@ -459,11 +460,12 @@ __global__ static void route_top8(int32_t *ids,float *weight,const float *logits
     total=fmaxf(total,6.103515625e-5f);
     for (unsigned slot=0;slot<8;++slot) weight[slot]=weight[slot]/total*2.5f;
 }
-#if LIE_GLM53_ROUTE_TOP8_WAVE
+#endif
+#if LIE_GLM53_ROUTE_TOP8_WAVE || LIE_GLM53_ROUTE_TOP8_WAVE_DECODE
 /* Kyojin performs GPU top-k over all experts. Keep the original sigmoid,
  * correction bias, stable lower-ID ties and scaling, but spread one token's
  * 288 experts across a wave rather than scanning them eight times in one lane.
- * This entry is used only by batched prefill; one-token AR keeps its kernel. */
+ * The two launch sites select prefill and decode independently. */
 __global__ static void route_top8_wave(int32_t *ids,float *weight,
     const float *logits,const float *bias) {
     const unsigned lane=threadIdx.x;
@@ -526,7 +528,13 @@ __global__ static void route_top8_wave(int32_t *ids,float *weight,
 extern "C" lie_status lie_glm53_gpu_route(lie_glm53_gpu *g,lie_glm53_gpu_buffer *ids,lie_glm53_gpu_buffer *weights,const lie_glm53_gpu_buffer *logits,const lie_glm53_gpu_buffer *bias,lie_error *e) {
     lie_status s=owned(g,e); if (s!=LIE_OK) return s;
     if (!has(g,ids,8*4,true) || !has(g,weights,8*4,true) || !has(g,logits,288*4) || !has(g,bias,288*4) || overlaps(ids,weights) || overlaps(ids,logits) || overlaps(ids,bias) || overlaps(weights,logits) || overlaps(weights,bias)) return fail(e,LIE_INVALID,"Invalid GLM router buffers");
-    hipLaunchKernelGGL(route_top8,dim3(1),dim3(1),0,g->stream,reinterpret_cast<int32_t *>(ids->data),weights->data,logits->data,bias->data);
+#if LIE_GLM53_ROUTE_TOP8_WAVE_DECODE
+    hipLaunchKernelGGL(route_top8_wave,dim3(1),dim3(32),0,g->stream,
+        reinterpret_cast<int32_t *>(ids->data),weights->data,logits->data,bias->data);
+#else
+    hipLaunchKernelGGL(route_top8,dim3(1),dim3(1),0,g->stream,
+        reinterpret_cast<int32_t *>(ids->data),weights->data,logits->data,bias->data);
+#endif
     return complete(g,e);
 }
 

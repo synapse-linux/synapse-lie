@@ -1,0 +1,35 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "candidate_build_exit": 0,
+  "candidate_build_masked": true,
+  "candidate_profile": "cmake/glm53/KyojinCandidate.cmake with -DLIE_GLM53_ROUTE_TOP8_WAVE_DECODE=ON",
+  "control_profile": "cmake/glm53/KyojinCandidate.cmake as of measured prefill-wave candidate, semantically decode option OFF",
+  "first_build_error": "Unused scalar route_top8 kernel under both wave routes; corrected by compile guard before successful second build.",
+  "first_build_exit": 2,
+  "original_model_performance_measured": false,
+  "pair": {
+    "candidate": {
+      "binary": "run/glm53-route-top8-wave-decode-candidate-20261013/synapse-lie-bench",
+      "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-iq2-pair-bn128-q2-down-bn64-packed-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-fused-decode-mhc-apply-prefill-cfgf68750966553",
+      "build_info_exit": 0,
+      "bytes": 3462040,
+      "sha256": "15cefa8aa9838d5a90364ec7c5396c2fb37bb3841056bdf2cb5f0bfd84abecbf"
+    },
+    "control": {
+      "binary": "run/glm53-route-top8-wave-local-20261013/synapse-lie-bench",
+      "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-iq2-pair-bn128-q2-down-bn64-packed-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-fused-decode-mhc-apply-prefill-cfg12884fdc8ba0",
+      "build_info_exit": 0,
+      "bytes": 3466512,
+      "reuse": "Existing qualified 454.048-PP prefill-wave binary; decode scalar. No control rebuild.",
+      "sha256": "44152668ac444aabb9ab1dbe57a0923e20da4ea53dfae68a79df13525e83e84e"
+    },
+    "effective_option_delta": {
+      "ROUTE_TOP8_WAVE_DECODE": [
+        "OFF",
+        "ON"
+      ]
+    }
+  },
+  "phase": "decode-only one-wave original GLM top-8; batched prefill remains selected wave",
+  "schema": "synapse-lie.glm53-incremental-core16k-build.v1"
+}

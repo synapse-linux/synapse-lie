@@ -52,6 +52,10 @@ option(LIE_GLM53_BF16_MATRIX "Experimental compensated BF16 matrix prefill" OFF)
 option(LIE_GLM53_BF16_GROUP8 "Experimental eight-token original-order BF16 grouping for index roles only" OFF)
 option(LIE_GLM53_ROUTER_MATRIX "Experimental compensated F32 router matrix prefill" OFF)
 option(LIE_GLM53_ROUTE_TOP8_WAVE "Prefill-only wave-parallel original GLM router top-8" OFF)
+option(LIE_GLM53_ROUTE_TOP8_WAVE_DECODE "Decode-only wave-parallel original GLM router top-8 with batched prefill" OFF)
+if(LIE_GLM53_ROUTE_TOP8_WAVE_DECODE AND NOT LIE_GLM53_BATCH_PREFILL)
+  message(FATAL_ERROR "Decode-only wave router requires batched prefill dispatch")
+endif()
 option(LIE_GLM53_Q8_WIDE_F16 "Experimental F16 WMMA for the wide GLM Q8 prefill projection" OFF)
 option(LIE_GLM53_Q8_WIDE_I8_BK4 "Experimental four-block I8 WMMA stage for the wide GLM Q8 prefill projection" OFF)
 option(LIE_GLM53_Q8_DENSE_I8_BK4 "Experimental shape-selected four-block I8 stage for dense GLM Q8 prefill" OFF)
@@ -394,6 +398,7 @@ if(LIE_GLM53_HIP)
     LIE_GLM53_HC_APPLY_FUSED_PREFILL=$<BOOL:${LIE_GLM53_HC_APPLY_FUSED_PREFILL}>
     LIE_GLM53_Q8_DECODE_PIPELINE=$<BOOL:${LIE_GLM53_Q8_DECODE_PIPELINE}>
     LIE_GLM53_ROUTE_TOP8_WAVE=$<BOOL:${LIE_GLM53_ROUTE_TOP8_WAVE}>
+    LIE_GLM53_ROUTE_TOP8_WAVE_DECODE=$<BOOL:${LIE_GLM53_ROUTE_TOP8_WAVE_DECODE}>
     LIE_GLM53_QWEN_MMQ=$<BOOL:${LIE_GLM53_QWEN_MMQ}>
     LIE_GLM53_BF16_GROUP8=$<BOOL:${LIE_GLM53_BF16_GROUP8}>
     LIE_GLM53_Q2_HALF_OUTPUT=$<BOOL:${LIE_GLM53_Q2_HALF_OUTPUT}>
