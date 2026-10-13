@@ -5,6 +5,7 @@
 #include "spark_cluster.cuh"
 #include "spark_prefill.cuh"
 #include "qwen4exp_q8_decode.cuh"
+#include "ds4_spark_q8_decode.cuh"
 #include <cuda_bf16.h>
 #include <cuda_fp16.h>
 #include <cuda_runtime.h>
@@ -731,13 +732,40 @@ static lie_status launch_k32_selected(const lie_cuda_q8_0_mm_args *a,lie_cuda_sp
         launch_k32_decode<BM,OUTPUT_F32,GUARDED,ASYNC_X,false>(a,guard,sizes,e,allow_cluster);
 }
 
+template<unsigned ROWS,bool OUTPUT_F32,bool GUARDED>
+static lie_status launch_ds4_q8(const lie_cuda_q8_0_mm_args *a,
+    lie_cuda_span guard,unsigned warps,lie_error *e) {
+    const uint64_t stride=(uint64_t)(a->k/32u)*34u;
+    const auto stream=static_cast<cudaStream_t>(a->stream);
+    if(warps==8u)
+        lie_ds4_spark::matvec_q8_split<ROWS,OUTPUT_F32,GUARDED><<<a->n,256,0,stream>>>(
+            a->output.data,static_cast<const char *>(a->weights.data),
+            static_cast<const __nv_bfloat16 *>(a->x.data),a->m,a->k,a->n,stride,
+            a->input_stride,static_cast<const unsigned *>(guard.data));
+    else
+        lie_ds4_spark::matvec_q8<ROWS,OUTPUT_F32,GUARDED><<<(a->n+3u)/4u,128,0,stream>>>(
+            a->output.data,static_cast<const char *>(a->weights.data),
+            static_cast<const __nv_bfloat16 *>(a->x.data),a->m,a->k,a->n,stride,
+            a->input_stride,static_cast<const unsigned *>(guard.data));
+    return cuda_result(cudaGetLastError(),e);
+}
+
 template<bool OUTPUT_F32,bool GUARDED,bool DECODE>
 static lie_status enqueue(const lie_cuda_q8_0_mm_args *a,lie_cuda_span guard,lie_error *e,
-    bool allow_cluster=true,bool allow_prefill=true,bool allow_k32=true) {
+    bool allow_cluster=true,bool allow_prefill=true,bool allow_k32=true,bool allow_ds4=true) {
     lie_cuda_q8_0_mm_sizes sizes;
     lie_status status=GUARDED?lie_cuda_q8_0_mm_guard_validate(a,guard,&sizes,e):
         lie_cuda_q8_0_mm_validate(a,&sizes,e);
     if(status!=LIE_OK)return status;
+    if constexpr(DECODE)if(allow_k32&&allow_ds4) {
+        const unsigned warps=lie_cuda_q8_0_mm_ds4_decode_warps(a);
+        if(warps) {
+            if(a->m==1u)return launch_ds4_q8<1u,OUTPUT_F32,GUARDED>(a,guard,warps,e);
+            if(a->m==2u)return launch_ds4_q8<2u,OUTPUT_F32,GUARDED>(a,guard,warps,e);
+            if(a->m<=4u)return launch_ds4_q8<4u,OUTPUT_F32,GUARDED>(a,guard,warps,e);
+            return launch_ds4_q8<8u,OUTPUT_F32,GUARDED>(a,guard,warps,e);
+        }
+    }
     if constexpr(DECODE)if(!allow_k32&&a->n>=TC_BN) {
         sizes.rows_per_cta=k64_rows_per_cta(a->m);
         sizes.grid_m=(a->m+sizes.rows_per_cta-1u)/sizes.rows_per_cta;
@@ -960,6 +988,20 @@ extern "C" lie_status lie_cuda_q8_0_mm_k64_decode_guarded_enqueue(
 }
 
 #ifdef LIE_CUDA_NUMERIC_TESTS
+extern "C" lie_status lie_test_q8_0_mm_spark_enqueue(
+    const lie_cuda_q8_0_mm_args *a,lie_cuda_span guard,lie_error *e) {
+    if(!a)return LIE_INVALID;
+    if(a->mode==LIE_CUDA_QMM_PREFILL) {
+        if(guard.data)return a->output_f32?enqueue<true,true,false>(a,guard,e):
+            enqueue<false,true,false>(a,guard,e);
+        return a->output_f32?enqueue<true,false,false>(a,guard,e):
+            enqueue<false,false,false>(a,guard,e);
+    }
+    if(guard.data)return a->output_f32?enqueue<true,true,true>(a,guard,e,true,true,true,false):
+        enqueue<false,true,true>(a,guard,e,true,true,true,false);
+    return a->output_f32?enqueue<true,false,true>(a,guard,e,true,true,true,false):
+        enqueue<false,false,true>(a,guard,e,true,true,true,false);
+}
 extern "C" lie_status lie_test_q8_0_mm_legacy_decode_enqueue(
     const lie_cuda_q8_0_mm_args *a,lie_cuda_span guard,lie_error *e) {
     if(!a||a->mode!=LIE_CUDA_QMM_DECODE)return LIE_INVALID;

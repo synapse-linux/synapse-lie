@@ -188,6 +188,7 @@ int main(void) {
         LIE_CUDA_QMM_PREFILL,&e)==LIE_OK);
     assert(n4_split8_calls==1u&&native_calls==3u);
 
+    lie_qwen4exp_dispatch_profile ds4_profile={0};w.profile=&ds4_profile;
     /* Original Q8_0 must reach its CUDA operator, not a host fallback. */
     w.type = LIE_GGUF_Q8_0;
     w.dimensions[0] = 2560u; w.dimensions[1] = 512u;
@@ -201,6 +202,8 @@ int main(void) {
     assert(q8_calls==0u&&q8_k64_calls==1u);
 #else
     assert(q8_calls == 1u);
+    assert(ds4_profile.count==1u&&ds4_profile.bins[0].key[5]==LIE_Q4_PATH_Q8_DS4&&
+        ds4_profile.bins[0].key[7]==1u&&ds4_profile.bins[0].key[8]==1u);
 #endif
     assert(lie_cuda_qwen4exp_dense_mm_k64_decode_enqueue_with_partials(&w,
         a.m,a.input_stride,a.x,a.output,a.output_f32,a.stream,(lie_cuda_span){0},

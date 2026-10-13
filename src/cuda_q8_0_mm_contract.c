@@ -17,6 +17,12 @@ static int overlaps(lie_cuda_span a,uint64_t an,lie_cuda_span b,uint64_t bn) {
     uintptr_t x=(uintptr_t)a.data,y=(uintptr_t)b.data;
     return an && bn && (x<y?y-x<an:x-y<bn);
 }
+uint32_t lie_cuda_q8_0_mm_ds4_decode_warps(const lie_cuda_q8_0_mm_args *a) {
+    if(!a||a->mode!=LIE_CUDA_QMM_DECODE||!a->m||a->m>8u||
+       !a->n||!a->k||a->k%32u||!a->x.data||(uintptr_t)a->x.data%8u||
+       a->input_stride<a->k||(a->m>1u&&a->input_stride%4u))return 0u;
+    return a->n<=1024u&&a->k>=4096u?8u:4u;
+}
 lie_status lie_cuda_q8_0_pack_plan(uint32_t n,uint32_t k,
     lie_cuda_q8_0_pack_sizes *out,lie_error *e) {
     if(!out||n<64u||n>INT_MAX||!k||k>2097120u||k%32u)

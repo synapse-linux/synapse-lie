@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
-/* CUDA numeric check for Qwen's original-encoding dense Q8_0 matmul tiles. */
+/* CUDA numeric check for the retained Spark Q8_0 MMA fallback tiles.
+ * The default DS4 path has its independent double-dot/graph/guard fixture. */
 #include "lie/cuda_q8_0_mm.h"
 #include <cuda_runtime_api.h>
 #include <math.h>
@@ -9,6 +10,8 @@
 #include <string.h>
 
 extern lie_status lie_test_q8_0_mm_legacy_decode_enqueue(
+    const lie_cuda_q8_0_mm_args *,lie_cuda_span,lie_error *);
+extern lie_status lie_test_q8_0_mm_spark_enqueue(
     const lie_cuda_q8_0_mm_args *,lie_cuda_span,lie_error *);
 static unsigned decode_comparisons,k32_comparisons,prefill_checks,decode_oracle_checks;
 static unsigned k64_profile_checks,packed_profile_checks;
@@ -218,7 +221,7 @@ static int run_case_offset(uint32_t rows, uint32_t output_f32, uint16_t scale_bi
                 rows,k,error.message);
             goto done;
         }
-    } else status = lie_cuda_q8_0_mm_enqueue(&args, &error);
+    } else status = lie_test_q8_0_mm_spark_enqueue(&args, (lie_cuda_span){0}, &error);
     if (status != LIE_OK) {
         fprintf(stderr, "Q8_0 enqueue (M=%u): %s\n", rows, error.message);
         goto done;

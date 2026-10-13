@@ -385,7 +385,9 @@ the matched all-feature 8K/chunk2048/TG256 comparison improves median decode
 Generated IDs differ; broader model quality remains open.
 The [complete chunk2048 prefill comparison](docs/PROGRESS.md#complete-ds4-moe-prefill-comparison-at-chunk2048--october-13-2026)
 tests gate/up, down and shared Q8 together with all compatible features.
-Using the direct DS4 path for prefill reduces median PP1020.772→166.052 tok/s;
+The next dense-Q8 import connects the original DS4 raw `matvec_q8` and
+`matvec_q8_split` algorithms to GDN/QSA/head decode; CUDA/model acceptance
+is pending. Using the direct DS4 MoE path for prefill reduces median PP1020.772→166.052 tok/s;
 the selected implementation therefore keeps Spark prefill and DS4 decode.
 SP12's original Q8→FP8 staging now passes a 32,768-byte fragment and
 512-scale GPU check plus 2,176 activation bytes and 17 row scales; operator,

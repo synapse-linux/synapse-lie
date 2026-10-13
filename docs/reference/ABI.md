@@ -2664,3 +2664,25 @@ composition validates original adjacency and that count before assigning the
 joint planes; individual child packed spans are never reinterpreted as a
 concatenated matrix. Version-6/8/9 descriptors are rejected rather than
 silently interpreted with new fields.
+
+
+### Raw DS4 Q8 decode selection — October 13, 2026
+
+Q8 matmul ABI7 retains its argument layout and conservative scratch validator.
+The default enqueue may select the raw DS4 path for aligned BF16 M1..8 decode;
+`lie_cuda_q8_0_mm_ds4_decode_warps` reports4 independent output warps or8
+cooperating warps for N<=1024/K>=4096, and0 for Spark fallback. It is a
+metadata selector after validation, not an extent validator. Original Q8
+codes and F16 scales remain unchanged; the original dot and XOR reduction
+may round differently from K32 MMA. Optional packed planes and scratch stay
+borrowed and validated but the raw path does not consume or modify them.
+PREFILL selection is independent. Explicit K64 comparison bypasses DS4.
+The immutable nonzero device guard suppresses all writes, including graph
+replay. Stream, loan retirement, capture and C17 owner rules are unchanged.
+
+Dispatch profile v1 gains additive `q8_ds4_raw` and `q8_ds4_raw_split8` path
+names; existing numeric enum values and the ten-key bin layout are stable.
+`rows_per_cta` is the1/2/4/8 token bucket and `split_k=1` means no cross-CTA
+split; the split8 name identifies the internal eight-warp reduction.
+`compiled_q8_decode_k` describes the native group/default fallback, not the
+resolved kernel. Packed resident bytes do not assert those bytes were read.

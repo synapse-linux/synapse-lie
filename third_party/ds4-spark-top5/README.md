@@ -65,3 +65,22 @@ selected for prefill after the complete 2K slowdown; production retains the
 qualified decode path. The frozen candidate source and receipts are preserved under
 `evidence/qwen38-ds4-moe-prefill2048-20261013-r2/`; phase-selection decisions
 and measured results are recorded in `docs/PROGRESS.md`.
+
+`kernels/cuda/ds4_spark_q8_decode.cuh` imports `matvec_q8` (upstream1144)
+and `matvec_q8_split` (1261), selected through `q8_0_mm.cu::enqueue` and
+`cuda_q8_0_mm_contract.c::lie_cuda_q8_0_mm_ds4_decode_warps`. Each lane loads
+eight original signed codes with four halfword loads, multiplies the dot by
+the native F16 scale, and retains the source XOR sum. Short/wide N<=1024,
+K>=4096 uses eight cooperating warps and the ordered source warp reduction;
+other eligible M<=8 shapes use four independent output warps per CTA.
+
+Only the input loader (BF16 loan plus stride), BF16/F32 output epilogue and
+immutable device guard are adapted. The raw resident Q8 bytes are consumed
+even when a packed sidecar exists. No new weight copy, allocation, host wait,
+state owner or model conversion is introduced. Unaligned/multirow fallback
+and all prefill keep Spark. Real callers include the common dense bridge,
+joined GDN/QSA input projections, GDN/QSA output projections and output head.
+`q8_ds4_raw` / `q8_ds4_raw_split8` profile bins distinguish selection from
+merely resident packed weights. The old Spark path is accessible only in the
+numeric fixture for paired comparison; performance acceptance is recorded in
+SP07/SP08 and PROGRESS, not inferred from the import.

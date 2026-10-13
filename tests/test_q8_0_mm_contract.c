@@ -95,7 +95,27 @@ static void dgx_k64_source_parity(void) {
             }
 }
 
+static void ds4_decode_policy(void) {
+    lie_cuda_q8_0_mm_args a={.m=1u,.n=2560u,.k=6144u,.input_stride=6144u,
+        .mode=LIE_CUDA_QMM_DECODE,.x={(void *)(uintptr_t)0x100000u,12288u}};
+    assert(lie_cuda_q8_0_mm_ds4_decode_warps(&a)==4u);
+    a.n=320u;a.k=a.input_stride=10240u;
+    assert(lie_cuda_q8_0_mm_ds4_decode_warps(&a)==8u);
+    a.m=8u;assert(lie_cuda_q8_0_mm_ds4_decode_warps(&a)==8u);
+    a.m=9u;assert(!lie_cuda_q8_0_mm_ds4_decode_warps(&a));
+    a.m=2u;a.input_stride++;
+    assert(!lie_cuda_q8_0_mm_ds4_decode_warps(&a));
+    a.m=1u;assert(lie_cuda_q8_0_mm_ds4_decode_warps(&a)==8u);
+    a.x.data=(void *)(uintptr_t)0x100002u;
+    assert(!lie_cuda_q8_0_mm_ds4_decode_warps(&a));
+    a.x.data=(void *)(uintptr_t)0x100000u;
+    a.mode=LIE_CUDA_QMM_PREFILL;
+    assert(!lie_cuda_q8_0_mm_ds4_decode_warps(&a));
+    assert(!lie_cuda_q8_0_mm_ds4_decode_warps(NULL));
+}
+
 int main(void) {
+    ds4_decode_policy();
     source_policy();
     dgx_k64_policy();
     dgx_k64_source_parity();

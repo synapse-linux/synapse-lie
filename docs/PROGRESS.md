@@ -2,6 +2,18 @@
 
 # Development progress
 
+
+## Direct DS4 dense Q8 import — October 13, 2026
+
+SP07/SP08 follow-up: imported the pinned `matvec_q8` and `matvec_q8_split`
+with their original raw-weight traversal and source reductions. The common
+C17 dense bridge selects them for eligible M1..8 decode, including joined
+GDN/QSA and the output head; prefill stays Spark. Added resolved path counters,
+a double-dot numeric/graph/guard fixture and paired retained-Spark timing.
+Focused host contracts pass under ASan/UBSan. CUDA qualification and the
+single all-feature original-model comparison at chunk2048 are pending.
+No new roadmap identifiers or percentage claim.
+
 Current Spark performance work is tracked by the fixed
 [SP01–SP18 roadmap](DGX-SPARK.md#fixed-implementation-roadmap), with the
 [source/trace diagnosis](DGX-SPARK.md#performance-gap-analysis-and-roadmap--2026-10-12).
