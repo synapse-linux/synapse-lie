@@ -1,5 +1,27 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark shared Q8 vector qualification — October 13, 2026
+
+Plan `049117323f77bb89097b59db9f8ba5c7110ff1fba67cf260b5368488cf86979c`
+completed build,6 source-codec/fault cases and complete paired fixed2048 model
+comparison with exit0 under original66306:35395086 EX|NB custody. Collected
+hashes verify; independent closure
+`ea0fe28c9486d9dc673dc17863ea7875feae44eb3d2934cc677089c773af72a4`
+confirms two empty owned-process/container/compute scans, unchanged original
+model metadata and lease release. GPU59°C/fan step5/12, zero violations.
+No `.157` use, model hash/conversion, foreign termination, remaining owned job
+or reservation, or future grant.
+
+## Dedicated Spark packed Q8 section profile — October 13, 2026
+
+Plan `382e57052b2cc45b650428f8557a7a86a64995fc1069023886c3eb8f596645e1`
+completed one fixed2048 candidate trace with exit0 under original exclusive
+lease custody. Output hashes verify; independent closure
+`417ce21d002becb37f07db2c58e80e10d4f63966446bbb7a12f4e30ddb90e2e1`
+confirms two scans without owned processes/containers/compute clients,
+unchanged model metadata and lease release. No `.157` use or future grant.
+The subsequent shared-Q8 candidate has a separate frozen plan and admission.
+
 ## Dedicated Spark packed Q8 complete fixed2K comparison — October 13, 2026
 
 Plan `bad37b2c81d62e079fb85964b585c0cbbd40cd80d424bd885e442e8bbae51c72`

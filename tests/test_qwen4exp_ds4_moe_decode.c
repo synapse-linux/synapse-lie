@@ -49,6 +49,7 @@ static lie_status launch(int gate,int source,lie_cuda_qwen4exp_gate_up_args *g,
         lie_test_qwen4exp_spark_expert_enqueue(d,e);
 }
 
+static int correctness_only;
 static int run(cudaStream_t stream,int gate,int shared,unsigned odd) {
     const unsigned E=gate?512u:16u,T=11u,N=gate?640u:2560u,P=gate?2560u:768u;
     const unsigned K=gate?P:(odd?639u:640u),stride=K+odd;
@@ -168,7 +169,7 @@ static int run(cudaStream_t stream,int gate,int shared,unsigned odd) {
         if(!phase)memcpy(raw_output,output,ob);
         else if(memcmp(raw_output,output,ob)) {fputs("DS4 raw/packed output differs\n",stderr);goto done;}
     }
-    if(!odd) {
+    if(!odd&&!correctness_only) {
         cudaEvent_t start=NULL,stop=NULL;float ms[4]={0.f};
         int timed=gpu(cudaEventCreate(&start))&&gpu(cudaEventCreate(&stop));
         for(unsigned pass=0;pass<4u&&timed;++pass) {
@@ -208,7 +209,9 @@ done:
     return ok;
 }
 
-int main(void) {
+int main(int argc,char **argv) {
+    correctness_only=argc==2&&strcmp(argv[1],"--correctness-only")==0;
+    if(argc!=1&&!correctness_only)return 2;
     int count=0;if(cudaGetDeviceCount(&count)!=cudaSuccess||!count)return 77;
     cudaStream_t stream=NULL;if(!gpu(cudaStreamCreateWithFlags(&stream,cudaStreamNonBlocking)))return 1;
     int ok=1;

@@ -3,6 +3,65 @@
 # Development progress
 
 
+## SP07 per-projection packed Q8 attribution — October 13, 2026
+
+The complete packed-Q8 candidate was profiled once at physical2048/chunk2048,
+TG256 with the same trace settings as the retained accepted binary. Both
+analyses use252 complete steady decode intervals, excluding capture windows.
+These are instrumented section times, not additional throughput benchmarks;
+generated activations/routes differ between binaries.
+
+| Q8 projection | Accepted ms/token | Packed DS4 ms/token |
+| --- | ---: | ---: |
+| Joined GDN,36 calls/token | 6.785 | 9.896 |
+| Joined QSA,12 calls/token | 1.920 | 2.868 |
+| Vocabulary head,1 call/token | 2.873 | 4.323 |
+| HC Q8 up,1 call/token | 0.119 | 0.180 |
+
+No winner appears among these distinct shapes in this trace. GPU-event union
+rises38.361→45.315 ms/token; time outside recorded GPU activity is only0.972 ms
+for the candidate. No extra host thread or callback would address that gap.
+The supported packed-source implementation remains available, but its broad
+automatic selection stays off. Source dense Q8 is not rejected merely for its
+encoding; it has now been adapted, executed and measured on this layout.
+Evidence: `evidence/qwen38-ds4-packed-profile2048-20261013-r1/analysis.json` and
+`projection-comparison.json`. Plan
+`382e57052b2cc45b650428f8557a7a86a64995fc1069023886c3eb8f596645e1`;
+independent closure `417ce21d002becb37f07db2c58e80e10d4f63966446bbb7a12f4e30ddb90e2e1`.
+
+## SP09 shared Q8 vector traversal imported — October 13, 2026
+
+`ds4_spark_moe_decode.cuh::shared_q8_part8` now reuses the pinned
+`ds4_qwen4_cuda.cuh::matvec_q8` eight-quant dot, four half-aligned U16 code
+loads, native scale after the dot, two-iteration unroll and source XOR sum
+inside the existing fused shared MoE decode slot. Gate and up reuse the same
+activation vectors; routed IQ2/Q2 work is unchanged. `activation4` preserves
+bounds and supports half-aligned BF16 loans. The existing source scalar shared
+traversal remains the control during qualification. This adds no allocation,
+copy, thread or kernel launch and does not change prefill.
+
+The actual caller remains `qwen4exp_q2_experts.cu` gate/up and down enqueue;
+the internal build selection covers both. The existing fixed-route fixture
+now supports `--correctness-only`, exercising the source-codec oracle,
+raw/packed equality, planner-fault suppression and invalid signed IDs without
+synthetic timing loops. CUDA build and all6 source-codec/raw-packed/fault cases
+pass. The complete original-model fixed2048/chunk2048/TG256 comparison gives
+control PP1113.592/TG25.675963 versus candidate PP1114.337/TG26.123148:
+TG +1.74165%, PP +0.06687% (prefill effectively unchanged). All three candidate
+TG values26.079–26.151 exceed all controls25.674–25.752. Both arms retain the
+same dispatch profile and are internally deterministic, but only14/256 IDs
+match between arms, diverging at index2. Thus the observed gain includes any
+routing change; it is not isolated shared-kernel timing or language-quality
+qualification. The faster source candidate is retained for quality assessment;
+its internal build selection remains diagnostic until that gate passes.
+SP09 remains open: fused/separate policy and quality acceptance are unfinished.
+
+Evidence: `evidence/qwen38-ds4-shared-vector2048-20261013-r1/analysis.json`;
+plan `049117323f77bb89097b59db9f8ba5c7110ff1fba67cf260b5368488cf86979c`;
+candidate `a5600f4c5a11ddb1da80db574ca77b2a67d482faf4cee27977103c6a45548b54`;
+independent closure `ea0fe28c9486d9dc673dc17863ea7875feae44eb3d2934cc677089c773af72a4`.
+GPU59°C/fan step5/12/zero violations. No49 TG claim or longer-context run.
+
 ## SP07 packed DS4 complete fixed2K comparison — October 13, 2026
 
 CUDA build,18 packed/raw numeric cases and complete paired original-model

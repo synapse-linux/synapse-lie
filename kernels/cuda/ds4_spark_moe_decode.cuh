@@ -75,6 +75,26 @@ __device__ __forceinline__ float4 activation4(const B *x,unsigned i,unsigned k) 
         i+3u<k?__bfloat162float(x[i+3u]):0.f);
 }
 
+// Eight-quant dot from the pinned matvec_q8, reused for the shared slot.
+// The native Q8 block may be only half aligned: keep four U16 loads and
+// apply its one F16 scale after the eight-product dot, exactly as upstream.
+__device__ __forceinline__ float shared_q8_part8(const uint8_t *row,
+    unsigned i,const float4 &v,const float4 &u) {
+    const uint8_t *block=row+(i/32u)*34u;
+    const float scale=__half2float(*(const __half *)block);
+    const uint16_t *q=(const uint16_t *)(block+2u+i%32u);
+    const unsigned q01=q[0],q23=q[1],q45=q[2],q67=q[3];
+    float part=(float)(int8_t)q01*v.x;
+    part+=(float)(int8_t)(q01>>8)*v.y;
+    part+=(float)(int8_t)q23*v.z;
+    part+=(float)(int8_t)(q23>>8)*v.w;
+    part+=(float)(int8_t)q45*u.x;
+    part+=(float)(int8_t)(q45>>8)*u.y;
+    part+=(float)(int8_t)q67*u.z;
+    part+=(float)(int8_t)(q67>>8)*u.w;
+    return part*scale;
+}
+
 // Upstream moe_mv: four independent output warps, route slots in grid.y,
 // tokens in grid.z; shared IQ2 code/sign tables, four-value routed loads and
 // source XOR reduction. The optional shared Q8 slot uses upstream's scalar
@@ -110,11 +130,22 @@ __global__ void moe_mv(void *out,const B *x,const int32_t *selected,
     if(shared) {
         if constexpr(SHARED) {
             const uint64_t srb=(uint64_t)(K/32u)*34u;
+#ifdef LIE_DS4_SHARED_Q8_VECTOR_CANDIDATE
+            // K is a complete Q8 block span; activation4 also supports
+            // half-aligned per-route strides without widening the loan.
+            #pragma unroll 2
+            for(unsigned i=lane*8u;i<K;i+=256u) {
+                const float4 v=activation4(xt,i,K),u=activation4(xt,i+4u,K);
+                a+=shared_q8_part8(sh0+row*srb,i,v,u);
+                if constexpr(GATE)b+=shared_q8_part8(sh1+row*srb,i,v,u);
+            }
+#else
             for(unsigned i=lane;i<K;i+=32u) {
                 const float xv=__bfloat162float(xt[i]);
                 a+=value<8>((const char *)sh0+row*srb,i)*xv;
                 if constexpr(GATE)b+=value<8>((const char *)sh1+row*srb,i)*xv;
             }
+#endif
             a=sum(a);if constexpr(GATE)b=sum(b);
         }
     } else if(e>=0&&(unsigned)e<NE) {

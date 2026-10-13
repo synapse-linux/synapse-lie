@@ -49,6 +49,11 @@ if(LIE_DS4_PACKED_Q8_CANDIDATE)
     src/cuda_qwen4exp_linear.c tests/test_qwen4exp_native_dense_contract.c
     APPEND PROPERTY COMPILE_DEFINITIONS LIE_DS4_PACKED_Q8_CANDIDATE=1)
 endif()
+# Source matvec_q8 traversal in the shared MoE slot; qualification build only.
+if(LIE_DS4_SHARED_Q8_VECTOR_CANDIDATE)
+  set_property(SOURCE kernels/cuda/qwen4exp_q2_experts.cu
+    APPEND PROPERTY COMPILE_DEFINITIONS LIE_DS4_SHARED_Q8_VECTOR_CANDIDATE=1)
+endif()
 # Qualified short-F16 HC prefill is automatic. Explicit OFF is retained only
 # for source-bound diagnostic control builds, not a runtime/user switch.
 # Fixed2048 prompt/chunk comparison: PP+9.98%; see docs/PROGRESS.md.
