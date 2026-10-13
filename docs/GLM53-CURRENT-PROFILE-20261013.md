@@ -59,8 +59,8 @@ scratch checks, instead of repeating a generic BK4 or BM256 switch.
 Kyojin's broader prefill difference is temporary F16 weight reconstruction
 followed by a tuned library GEMM. For the two reached Q8 shapes, an original-
 Q8_0 adaptation can compare that full pipeline against the current W8A8
-operator. The 112 MiB F16 weight/input/output footprint at N2048 fits the
-existing 256 MiB expert scratch by size; lifetime and GPU fit still need
+operator. The 112.25 MiB padded F16 weight/input/output footprint at N2048 fits
+the existing 256 MiB expert scratch by size; lifetime and GPU fit still need
 validation. The two kernels' 2.293 s/request ranks the opportunity; the
 separate activation-packing cost must be included in a whole-operator
 comparison, and no gain is projected from the source contrast alone.
@@ -68,24 +68,28 @@ comparison, and no gain is projected from the source contrast alone.
 An opt-in `LIE_GLM53_Q8_RECON_HGEMM` candidate now implements that comparison
 without changing the stored Q8_0 model. For K4096/M8192 and K8192/M4096 at
 N1024–4096, it unpacks original Q8_0 blocks into temporary F16 weights,
-narrows the F32 input, calls HIPBLAS F16 GEMM with F32 accumulation, and
+narrows the F32 input directly into a K+64 row pitch, calls HIPBLAS F16 GEMM
+with F32 accumulation, and
 widens the result into the existing F32 graph buffer. The C17 batch planner
-uses the already owned expert scratch; N2048 requires 112 MiB, below its
+uses the already owned expert scratch; N2048 requires 112.25 MiB, below its
 256 MiB allocation. Other prefill shapes and all autoregressive decode use
 the prior kernels. The selected profile and default leave the option OFF.
 The full four-stage operator, including repeated weight reconstruction, must
 beat the current weight/activation packing plus I8 WMMA; the 2.293 s kernel
 subtotal is not a predicted saving. GPU-masked local Release builds and
 focused C17 graph/layout checks pass. Original-weight inference, numerical
-comparison and performance remain unmeasured pending a free coordinated
-`.157` window. The schedule adapts Kyojin's `LinearEXL3.reconstruct_hgemm`
+comparison and performance remain unmeasured pending a fresh coordinated
+`.157` admission. The schedule adapts Kyojin's `LinearEXL3.reconstruct_hgemm`
 and ROCm library-GEMM selection; its EXL3 packing code was not copied.
 The first screen uses the installed HIPBLAS default heuristic. Kyojin then
 searches rocBLAS solutions by shape and retains same-output winners, so a
 negative default-heuristic result would not reject the tuned version of this
 transfer. A positive result would still require checking the two shapes and
 total request independently before selecting it for prefill.
-[Matched local build receipt](../config/glm53-q8-recon-hgemm-codegen-20261013-r1.json).
+The original unpadded local pair was replaced before GPU qualification because
+it missed Kyojin's ROCm input pitch. Its r1 receipt remains historical;
+the [current matched local build receipt](../config/glm53-q8-recon-hgemm-codegen-20261013-r2.json)
+pins the padded pair.
 
 Two OFF-by-default, exact-BK4-shape ports are prepared. A `WM2/WN4`
 ownership split keeps BN128 but raised static VGPR **203→235** and LDS load

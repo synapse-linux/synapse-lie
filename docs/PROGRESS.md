@@ -12153,8 +12153,9 @@ implementation rather than only a roadmap item. `LIE_GLM53_Q8_RECON_HGEMM`
 selects K4096/M8192 and K8192/M4096 for batched prefill N1024–4096. It
 unpacks original Q8_0 blocks to temporary F16 weights, converts the F32
 activation, calls HIPBLAS F16 GEMM with F32 accumulation, then restores F32
-output. It uses the existing C17-owned expert scratch, 112 MiB at N2048;
-AR decode and all other prefill shapes retain the old route. The selected
+output. It uses Kyojin's K+64 F16 input pitch and the existing C17-owned
+expert scratch, 112.25 MiB at N2048. AR decode and all other prefill shapes
+retain the old route. The selected
 profile and generic default keep the new route OFF. No model conversion,
 persistent reconstructed weights or new quantization was introduced.
 
@@ -12165,9 +12166,13 @@ because this host disallows LeakSanitizer under ptrace; rerunning with leak
 detection disabled passed four focused ASan/UBSan cases. The first sanitizer
 build also found a missing CPU fixture stub, which was added and rebuilt.
 These are static/CPU checks, not original-weight inference or numerical/GPU
-proof. The Q2 owner currently occupies `.157`, so the matched original-model
-16K C1/chunk2048/TG128/cache0 ABBA screen remains pending. Performance and
+proof. The previous Q2 window is strongly closed and released; the matched
+original-model 16K C1/chunk2048/TG128/cache0 ABBA screen still needs its own
+fresh admission. Performance and
 quality are both unknown. A numeric difference from F16 staging will be
 reported diagnostically, without using an uncalibrated quality gate to hide
 a possible speed improvement.
-[Local receipt](../config/glm53-q8-recon-hgemm-codegen-20261013-r1.json).
+The first unpadded local pair was superseded before original-model testing
+after checking Kyojin's ROCm K+64 input pitch. It remains a historical
+receipt. The padded matched pair and its focused tests are recorded in the
+[current local receipt](../config/glm53-q8-recon-hgemm-codegen-20261013-r2.json).

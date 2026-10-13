@@ -208,8 +208,9 @@ screen; do not re-run a workload just to repair its local evidence path.
    Its ROCm path also selects a per-shape rocBLAS solution. Adapt this schedule
    to the *original Q8_0* blocks only for the reached K4096/M8192 and
    K8192/M4096, N>=1024 prefill shapes; leave decode and all other matrices
-   untouched. At N2048, F16 weights+input+output require 112 MiB, within
-   the existing 256 MiB `GB_EXPERT` extent; the new C17 plan and GPU wrapper
+   untouched. At N2048, F16 weights+input+output require 112.25 MiB with
+   Kyojin's K+64 F16 input pitch, within the existing 256 MiB `GB_EXPERT`
+   extent; the new C17 plan and GPU wrapper
    check that lifetime/alias boundary. Compare
    reconstruction, input conversion, GEMM, output widening and whole-request
    PP separately against the selected W8A8 path. These two GEMM kernels
@@ -233,7 +234,7 @@ screen; do not re-run a workload just to repair its local evidence path.
    C17-owned stable admission policy and explicit hit/miss evidence. This is
    a follow-up only if the uncached GEMM route is viable; it cannot improve
    the existing I8 path by itself.
-   [Local build receipt](../config/glm53-q8-recon-hgemm-codegen-20261013-r1.json),
+   [Current padded build receipt](../config/glm53-q8-recon-hgemm-codegen-20261013-r2.json),
    [Pinned Kyojin source](https://github.com/Yamz-Labs/kyojin/blob/9b43d671640f227277dad68002679f9857aba336/exllamav3/modules/quant/exl3.py),
    [ROCm GEMM implementation](https://github.com/Yamz-Labs/kyojin/blob/9b43d671640f227277dad68002679f9857aba336/exllamav3/exllamav3_ext/hgemm.cu).
 5. Re-profile DSA index and sparse PV at 128K. Kyojin's default GLM sparse

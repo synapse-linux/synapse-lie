@@ -28,11 +28,14 @@ __global__ void unpack_weights(__half *out,const Q8Block *blocks,size_t count) {
     dst[0]=__floats2half2_rn(a,b);
     dst[1]=__floats2half2_rn(c,d);
 }
-__global__ void narrow_input(__half *out,const float *input,size_t quartets) {
+__global__ void narrow_input(__half *out,const float *input,size_t quartets,
+    uint32_t columns,uint32_t pitch) {
     size_t i=(size_t)blockIdx.x*blockDim.x+threadIdx.x;
     if(i>=quartets)return;
     float4 value=reinterpret_cast<const float4 *>(input)[i];
-    __half2 *dst=reinterpret_cast<__half2 *>(out)+i*2;
+    unsigned shift=columns==4096?10u:11u;
+    size_t row=i>>shift,col=i&(((size_t)1<<shift)-1);
+    __half2 *dst=reinterpret_cast<__half2 *>(out+row*pitch+col*4);
     dst[0]=__floats2half2_rn(value.x,value.y);
     dst[1]=__floats2half2_rn(value.z,value.w);
 }
@@ -64,12 +67,12 @@ extern "C" int lie_glm53_q8_recon_hgemm_launch(void *opaque,void *blas_opaque,
     if(hipGetLastError()!=hipSuccess)return -2;
     size_t input_quartets=(size_t)p.tokens*p.columns/4;
     hipLaunchKernelGGL(glm53_q8_recon::narrow_input,dim3((input_quartets+255)/256),
-        dim3(256),0,stream,x,input,input_quartets);
+        dim3(256),0,stream,x,input,input_quartets,p.columns,p.input_pitch);
     if(hipGetLastError()!=hipSuccess)return -3;
     float alpha=1.0f,beta=0.0f;
     if(hipblasGemmEx(handle,HIPBLAS_OP_T,HIPBLAS_OP_N,int(p.rows),int(p.tokens),
          int(p.columns),&alpha,w,HIP_R_16F,int(p.columns),x,HIP_R_16F,
-         int(p.columns),&beta,y,HIP_R_16F,int(p.rows),
+         int(p.input_pitch),&beta,y,HIP_R_16F,int(p.rows),
          HIPBLAS_COMPUTE_32F,HIPBLAS_GEMM_DEFAULT)!=HIPBLAS_STATUS_SUCCESS)
         return -4;
     size_t output_quartets=(size_t)p.tokens*p.rows/4;

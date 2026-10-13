@@ -14,7 +14,7 @@ typedef struct lie_glm53_dense_plan {
     size_t input_bytes,output_bytes,weight_bytes,scratch_bytes;
 } lie_glm53_dense_plan;
 typedef struct lie_glm53_q8_recon_plan {
-    uint32_t columns,rows,tokens;
+    uint32_t columns,rows,tokens,input_pitch;
     size_t input_bytes,output_bytes,weight_bytes;
     size_t weights_offset,input_offset,output_offset,workspace_bytes;
 } lie_glm53_q8_recon_plan;

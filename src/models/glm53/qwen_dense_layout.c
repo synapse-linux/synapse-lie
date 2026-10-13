@@ -36,12 +36,15 @@ lie_status lie_glm53_q8_recon_plan_make(uint32_t k,uint32_t m,uint32_t n,
     }
     lie_glm53_q8_recon_plan p={0};
     p.columns=k;p.rows=m;p.tokens=n;
+    /* Kyojin's ROCm prefill GEMM avoids an unfavorable power-of-two input
+     * row pitch with 64 extra F16 elements. Fuse this into F32 narrowing. */
+    p.input_pitch=k+64;
     p.input_bytes=(size_t)n*k*4;
     p.output_bytes=(size_t)n*m*4;
     p.weight_bytes=(size_t)m*(k/32)*34;
     p.weights_offset=0;
     p.input_offset=(size_t)m*k*2;
-    p.output_offset=p.input_offset+(size_t)n*k*2;
+    p.output_offset=p.input_offset+(size_t)n*p.input_pitch*2;
     p.workspace_bytes=p.output_offset+(size_t)n*m*2;
     *out=p;return LIE_OK;
 }

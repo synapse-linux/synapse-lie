@@ -49,10 +49,11 @@ static int dense_layout(void) {
         unsigned k=shape?8192:4096,m=shape?4096:8192;
         lie_glm53_q8_recon_plan recon;
         CHECK(lie_glm53_q8_recon_plan_make(k,m,2048,&recon,NULL)==LIE_OK);
-        CHECK(recon.workspace_bytes==117440512u &&
+        CHECK(recon.input_pitch==k+64u &&
+            recon.workspace_bytes==117702656u &&
             recon.workspace_bytes<2048u*32768u*4u &&
             recon.input_offset==67108864u &&
-            recon.output_offset==recon.input_offset+2048u*k*2u);
+            recon.output_offset==recon.input_offset+2048u*(k+64u)*2u);
         CHECK(lie_glm53_q8_recon_plan_make(k,m,512,&recon,NULL)==LIE_INVALID);
     }
     CHECK(lie_glm53_q8_recon_plan_make(4096,4096,2048,&(lie_glm53_q8_recon_plan){0},NULL)==LIE_INVALID);
