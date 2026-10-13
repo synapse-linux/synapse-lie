@@ -39,6 +39,17 @@
 #ifndef LIE_GLM53_IQ2_SORTED_INPUT
 #define LIE_GLM53_IQ2_SORTED_INPUT 0
 #endif
+#ifndef LIE_GLM53_IQ2_LIVE_TILES_ENABLED
+#define LIE_GLM53_IQ2_LIVE_TILES_ENABLED 0
+#endif
+
+#if LIE_GLM53_IQ2_LIVE_TILES_ENABLED
+extern "C" void lie_glm53_iq2_live_tiles_launch(
+    void *opaque,const lie_glm53_routed_plan *plan,const void *gate,
+    const void *up,const __half *input,const std::int32_t *tiles,
+    const std::int32_t *bounds,const std::int32_t *tokens,
+    const std::int32_t *slots,float *out);
+#endif
 
 namespace glm53_qwen_routed {
 enum class WeightType : std::uint32_t {
@@ -216,6 +227,13 @@ template<int BN,bool kHalfMid=false,bool kSortedInput=false> static void pair(hi
             gate,input,tiles,bounds,tokens,slots,nullptr,
             kHalfMid?nullptr:out,kHalfMid?reinterpret_cast<__half *>(out):nullptr,
             p.ff,p.hidden,up);
+        return;
+    }
+#endif
+#if LIE_GLM53_IQ2_LIVE_TILES_ENABLED
+    if constexpr (BN == 128 && !kHalfMid && !kSortedInput) {
+        ::lie_glm53_iq2_live_tiles_launch(stream,&p,gate,up,input,
+            tiles,bounds,tokens,slots,out);
         return;
     }
 #endif

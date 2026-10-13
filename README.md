@@ -262,6 +262,12 @@ not a new long-context curve or statistical/task qualification.
 [Complete measurements and receipts](config/glm53-composed-core2k-155-20261010-results.json).
 The [incremental GLM test register](docs/GLM53-INCREMENTAL-TESTS.md) tracks
 each prefill and decode switch before composing small gains.
+The current original-Q2 16K prefill checkpoint is **481.909 tok/s** and the
+separately screened one-token decode checkpoint is **15.104 tok/s**. The
+[Kyojin convergence roadmap](docs/GLM53-KYOJIN-CONVERGENCE-ROADMAP.md) tracks
+the 600 tok/s prefill milestone and the unresolved longer-context curve.
+An [isolated IQ2 live-tile candidate](docs/GLM53-IQ2-LIVE-TILES.md) now builds
+behind a default-OFF prefill switch; it has no model timing yet.
 
 Prefill/decode composition is independently selectable for Qwen projections:
 `LIE_GLM53_QWEN_PROJECTIONS_PREFILL` and

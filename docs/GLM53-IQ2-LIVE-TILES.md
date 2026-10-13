@@ -24,9 +24,22 @@ executed WMMA count. The generic-lambda form also changes four other routed
 device bodies, although they keep their original runtime loop. That prevents
 attributing a whole-model comparison solely to IQ2 specialization.
 
-Next, isolate the selected IQ2 body from the other routed instantiations and
-record the actual 6/7/8-tile occupancy histogram in a separate diagnostic.
-Then test the isolated variant at canonical physical-16K C1 and compare
-prefill and ordinary decode separately. The current patch is a retained
-prototype, not an enabled option or a measured regression. Kyojin also keeps
-`mpw2x` opt-in; its published throughput cannot be assigned to this one mode.
+The next build isolates that prototype behind the default-OFF
+`LIE_GLM53_IQ2_LIVE_TILES` option. The specialized body lives in a separate
+HIP translation unit and is called only by the original-IQ2 BM128/BN128
+batched-prefill route. The existing routed object retains all 17 device
+functions byte-for-byte between the GPU-masked control and candidate. The
+candidate adds exactly one original-IQ2 device kernel; its object has 256
+VGPR/thread, 42,240 bytes LDS/CTA, zero reported register spills, and 116
+static WMMA sites across mutually exclusive branches. The original selected
+body remains 143 VGPR/thread, 19,792 bytes and 32 static WMMA sites.
+[Audited build pair](../config/glm53-iq2-live-isolated-codegen-20261013-r1.json).
+The whole `synapse-lie-bench` binaries link and have distinct build IDs.
+
+This is an isolation and compile result, not a throughput result. A direct
+6/7/8-tile occupancy histogram is still needed to estimate how often this
+specialization can help. Then compare the paired binaries with the original
+physical-16K C1/chunk2048/TG128/cache0/no-MTP contract; report PP and AR TG
+separately. The 256-VGPR body may lower occupancy, so do not promote it from
+static instruction counts. Kyojin also keeps `mpw2x` opt-in; its published
+throughput cannot be assigned to this one mode.

@@ -81,6 +81,7 @@ option(LIE_GLM53_IQ2_LDS_TABLE "Prefill-only original-IQ2 code and sign tables s
 option(LIE_GLM53_IQ2_ARITH_SIGNS "Prefill-only arithmetic original-IQ2 parity/sign masks in routed experts" OFF)
 option(LIE_GLM53_IQ2_ACT_XOR "Prefill-only Kyojin-style XOR-swizzled LDS activations for paired IQ2 BM128/BN128" OFF)
 option(LIE_GLM53_IQ2_UNIFORM_TILES "Prefill-only uniform token-tile schedule for paired IQ2 BM128/BN128" OFF)
+option(LIE_GLM53_IQ2_LIVE_TILES "Prefill-only Kyojin mpw2x live-tile specialization for original paired IQ2 BM128/BN128" OFF)
 option(LIE_GLM53_IQ2_PREFETCH_DEPTH2 "Experimental two-stage raw-IQ2 prefetch ring for paired BM256 prefill" OFF)
 option(LIE_GLM53_IQ2_PREFETCH_DEPTH2_BN128 "Experimental two-stage raw-IQ2 prefetch ring for paired BM128/BN128 prefill" OFF)
 option(LIE_GLM53_IQ2_ACT_FRAGMENT_PIPELINE "Prefill-only original-IQ2 LDS fragment lookahead for full BM256/BN64 tiles" OFF)
@@ -300,6 +301,11 @@ endif()
 if(LIE_GLM53_IQ2_UNIFORM_TILES AND
    (NOT LIE_GLM53_BATCH_PREFILL OR NOT LIE_GLM53_IQ2_PAIR_BN128))
   message(FATAL_ERROR "IQ2 uniform token tiles require paired BN128 batched prefill")
+endif()
+if(LIE_GLM53_IQ2_LIVE_TILES AND
+   (NOT LIE_GLM53_BATCH_PREFILL OR NOT LIE_GLM53_IQ2_PAIR_BN128 OR
+    NOT LIE_GLM53_IQ2_COMPACT_PREFETCH))
+  message(FATAL_ERROR "IQ2 live-tile specialization requires compact paired BN128 batched prefill")
 endif()
 if(LIE_GLM53_IQ2_PAIR_BN128 AND
    (LIE_GLM53_IQ2_PAIR80 OR LIE_GLM53_IQ2_PAIR_ADAPTIVE))
@@ -624,6 +630,7 @@ if(LIE_GLM53_HIP)
     target_include_directories(lie_glm53_qwen_routed SYSTEM PRIVATE "${glm_routed_port}" "${glm_qwen_port}")
     target_compile_options(lie_glm53_qwen_routed PRIVATE -Wno-unused-function)
     target_compile_definitions(lie_glm53_qwen_routed PRIVATE
+      LIE_GLM53_IQ2_LIVE_TILES_ENABLED=$<BOOL:${LIE_GLM53_IQ2_LIVE_TILES}>
       LIE_GLM53_IQ2_SCALE_REUSE=$<BOOL:${LIE_GLM53_IQ2_SCALE_REUSE}>
       LIE_GLM53_IQ2_COMPACT_PREFETCH=$<BOOL:${LIE_GLM53_IQ2_COMPACT_PREFETCH}>
       LIE_GLM53_IQ2_LDS_TABLE=$<BOOL:${LIE_GLM53_IQ2_LDS_TABLE}>
@@ -651,6 +658,18 @@ if(LIE_GLM53_HIP)
       LIE_GLM53_ROUTED_FAST_SWIGLU=$<BOOL:${LIE_GLM53_ROUTED_FAST_SWIGLU}>)
     target_link_libraries(lie_glm53_qwen_routed PRIVATE lie_glm53)
     target_link_libraries(lie_glm53_gpu PRIVATE lie_glm53_qwen_routed)
+    if(LIE_GLM53_IQ2_LIVE_TILES)
+      set_source_files_properties("${LIE_ROOT}/src/models/glm53/qwen_routed_live.hip.cpp" PROPERTIES LANGUAGE HIP)
+      add_library(lie_glm53_qwen_routed_live STATIC
+        "${LIE_ROOT}/src/models/glm53/qwen_routed_live.hip.cpp")
+      target_include_directories(lie_glm53_qwen_routed_live SYSTEM PRIVATE
+        "${glm_routed_port}" "${glm_qwen_port}")
+      target_compile_options(lie_glm53_qwen_routed_live PRIVATE -Wno-unused-function)
+      get_target_property(_glm53_routed_defs lie_glm53_qwen_routed COMPILE_DEFINITIONS)
+      target_compile_definitions(lie_glm53_qwen_routed_live PRIVATE ${_glm53_routed_defs})
+      target_link_libraries(lie_glm53_qwen_routed_live PRIVATE lie_glm53)
+      target_link_libraries(lie_glm53_gpu PRIVATE lie_glm53_qwen_routed_live)
+    endif()
     set(glm_dense_port "${LIE_ROOT}/.deps/glm53-qwen-dense-kernels-v1")
     file(READ "${LIE_ROOT}/config/glm53-qwen-dense-port.json" glm_dense_manifest)
     string(JSON glm_dense_count LENGTH "${glm_dense_manifest}" files)

@@ -12764,3 +12764,17 @@ per-wave instructions, and no model speedup is claimed. The option remains
 OFF in the named performance profile. An original-Q2 ABBA comparison on
 `.157` must wait for the active Q2 window's strong closure and new admission.
 [Mechanism and limits](GLM53-Q8-BK4-WAVE16.md).
+
+### GLM original-IQ2 live-tile specialization isolated — 2026-10-13
+
+The pinned Kyojin `mpw2x` 6/7/8 live-tile K-loop split is now an independent,
+default-OFF original-IQ2 BM128/BN128 batched-prefill option. Two GPU-masked
+gfx1151 Release `synapse-lie-bench` binaries compile and link. Their only GLM
+CMake option delta is `LIE_GLM53_IQ2_LIVE_TILES=OFF→ON`; all 17 existing
+routed device functions are byte-identical, and the candidate adds one
+selected IQ2 body. Its 143→256 VGPR/thread increase has no reported spills,
+but is an occupancy risk. No original-weight timing or quality result is
+claimed. Before a model comparison, record the actual live-tile histogram;
+after the higher-priority Q8 BN256 screen, compare the IQ2 pair on the
+canonical physical-16K C1 contract. [Codegen receipt](../config/glm53-iq2-live-isolated-codegen-20261013-r1.json),
+[mechanism and limits](GLM53-IQ2-LIVE-TILES.md).

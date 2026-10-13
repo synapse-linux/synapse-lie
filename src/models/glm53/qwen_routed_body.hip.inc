@@ -18,6 +18,9 @@
 #ifndef LIE_GLM53_IQ2_ARITH_SIGNS
 #define LIE_GLM53_IQ2_ARITH_SIGNS 0
 #endif
+#ifndef LIE_GLM53_IQ2_LIVE_TILES_BODY
+#define LIE_GLM53_IQ2_LIVE_TILES_BODY 0
+#endif
 #define LIE_GLM53_IQ2_PREFETCH_RING \
   (LIE_GLM53_IQ2_PREFETCH_DEPTH2 || LIE_GLM53_IQ2_PREFETCH_DEPTH2_BN128)
 constexpr std::size_t kRoutedTileTokens = 16;
@@ -194,6 +197,9 @@ __launch_bounds__(kWaves * 32) __global__ void RoutedF16GEMMKernel(
       LIE_GLM53_IQ2_ACT_XOR && kIQ2 && kPair && BM == 128 && BN == 128;
   constexpr bool kIq2UniformTiles =
       LIE_GLM53_IQ2_UNIFORM_TILES && kIQ2 && kPair && BM == 128 && BN == 128;
+#if LIE_GLM53_IQ2_LIVE_TILES_BODY
+  constexpr bool kIq2LiveTiles = kIQ2 && kPair && BM == 128 && BN == 128;
+#endif
   constexpr bool kIQ2PrefetchDepth2 =
       kIQ2 && kPair &&
       ((LIE_GLM53_IQ2_PREFETCH_DEPTH2 && BM == 256 &&
@@ -828,7 +834,12 @@ __launch_bounds__(kWaves * 32) __global__ void RoutedF16GEMMKernel(
 
   const __half2 magic = __floats2half2_rn(kSigned ? -1152.0F : -1024.0F,
                                           kSigned ? -1152.0F : -1024.0F);
+#if LIE_GLM53_IQ2_LIVE_TILES_BODY
+  const auto compute_stage = [&](int bank, int kb0, auto live_count) {
+    constexpr int kKnownLive = decltype(live_count)::value;
+#else
   const auto compute_stage = [&](int bank, int kb0) {
+#endif
     uint4 raw[kWaveRowTiles][BK];
     if constexpr (!kSigned && !kQ2) {
 #pragma unroll
@@ -1010,8 +1021,16 @@ __launch_bounds__(kWaves * 32) __global__ void RoutedF16GEMMKernel(
         // duplicating the WMMA chain or changing any live output row.
         if constexpr ((kPair || ((kQ5 || kQ8 || kQ2) && BN >= 48)) &&
                       kTokTiles > 1 && !kIq2UniformTiles) {
+#if LIE_GLM53_IQ2_LIVE_TILES_BODY
+          if constexpr (kIq2LiveTiles && kKnownLive != 0) {
+            if (j >= kKnownLive) continue;
+          } else {
+            if (j >= live_tok_tiles) continue;
+          }
+#else
           if (j >= live_tok_tiles)
             continue;
+#endif
         }
         const uint4* frag =
             s_act + bank * (kActPlaneBytes / 16) +
@@ -1062,7 +1081,11 @@ __launch_bounds__(kWaves * 32) __global__ void RoutedF16GEMMKernel(
   if constexpr (kWavePipeline) {
     commit_activations(0);
     if (BK < num_kb) fetch_activations(BK);
+#if LIE_GLM53_IQ2_LIVE_TILES_BODY
+    const auto process_wave_stage = [&](int kb0, auto live_count) {
+#else
     const auto process_wave_stage = [&](int kb0) {
+#endif
       // The previous iteration has finished with the other activation bank.
       // The two lanes loading each weight row and all lanes consuming it
       // belong to the same wave; only activations need a block barrier.
@@ -1080,10 +1103,33 @@ __launch_bounds__(kWaves * 32) __global__ void RoutedF16GEMMKernel(
       }
       if (kb0 + BK < num_kb) commit_activations(bank ^ 1);
       if (kb0 + 2 * BK < num_kb) fetch_activations(kb0 + 2 * BK);
+#if LIE_GLM53_IQ2_LIVE_TILES_BODY
+      compute_stage(bank, kb0, live_count);
+#else
       compute_stage(bank, kb0);
+#endif
     };
+#if LIE_GLM53_IQ2_LIVE_TILES_BODY
+    const auto run_wave_stages = [&](auto live_count) __attribute__((always_inline)) {
+      for (int kb0 = 0; kb0 < num_kb; kb0 += BK)
+        process_wave_stage(kb0, live_count);
+    };
+    if constexpr (kIq2LiveTiles) {
+      // Kyojin mpw2x OPT32: branch once per expert tile, outside the K loop.
+      // Only the common 6/7/8 live-tile counts duplicate the numerical chain.
+      switch (live_tok_tiles) {
+        case 6: run_wave_stages(std::integral_constant<int, 6>{}); break;
+        case 7: run_wave_stages(std::integral_constant<int, 7>{}); break;
+        case 8: run_wave_stages(std::integral_constant<int, 8>{}); break;
+        default: run_wave_stages(std::integral_constant<int, 0>{}); break;
+      }
+    } else {
+      run_wave_stages(std::integral_constant<int, 0>{});
+    }
+#else
     for (int kb0 = 0; kb0 < num_kb; kb0 += BK)
       process_wave_stage(kb0);
+#endif
     // The epilogue reuses both activation banks and the weight stage.
     __syncthreads();
   } else {
@@ -1095,7 +1141,11 @@ __launch_bounds__(kWaves * 32) __global__ void RoutedF16GEMMKernel(
         fetch_weights(kb0 + BK);
         fetch_activations(kb0 + BK);
       }
+#if LIE_GLM53_IQ2_LIVE_TILES_BODY
+      compute_stage(0, kb0, std::integral_constant<int, 0>{});
+#else
       compute_stage(0, kb0);
+#endif
       __syncthreads();
     }
   }

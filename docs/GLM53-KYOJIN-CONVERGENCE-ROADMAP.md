@@ -302,13 +302,15 @@ screen; do not re-run a workload just to repair its local evidence path.
    before compiling duplicate K-loop bodies or predicting a gain. Kyojin
    keeps `mpw2x` opt-in, so its published rate is not evidence for this
    particular specialization.
-   A [GPU-masked local prototype](GLM53-IQ2-LIVE-TILES.md) now confirms the
-   compile-time 6/7/8 split is possible with original IQ2_XXS weights. The
-   selected body rises from 143 to 256 VGPR/thread and four other routed
-   device bodies change because of the shared lambda. Keep this prototype
-   separate from the next BN256 model screen; first isolate the numerical
-   symbol and collect a real live-tile histogram. Static codegen does not
-   establish a performance sign.
+   A [GPU-masked local prototype](GLM53-IQ2-LIVE-TILES.md) confirmed the
+   compile-time 6/7/8 split is possible with original IQ2_XXS weights, but
+   its generic lambda changed four other routed device bodies. The isolated
+   opt-in build now resolves that attribution problem: all 17 existing routed
+   bodies are byte-identical in the paired builds and one selected IQ2 body
+   is added. Its 143→256 VGPR/thread increase remains a serious occupancy
+   risk. Collect a real live-tile histogram, then screen this independent
+   candidate after the higher-priority Q8 BN256 model comparison. Static
+   codegen does not establish a performance sign.
 3. **Promoted in the explicit prefill composition:** fuse the prefill KDA `finish` normalization into the
    next original-Q8 projection's Q8_1 activation packing. The source keeps
    Kyojin's selected chunk KDA core and original Q8_0 weights; C17 chooses
