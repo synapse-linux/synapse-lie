@@ -9,6 +9,29 @@ The October12 offline audit changes priorities and records owner guidelines;
 it does not claim new kernel implementation, GPU results or a conversion
 percentage. Earlier source/qualification records below retain their dates.
 
+## SP05 closed: Spark expert launch policy — October 13, 2026
+
+The [fixed roadmap](DGX-SPARK.md#fixed-implementation-roadmap) now marks SP05
+complete. Source expert-order route items remain unchanged. The C/CUDA launch
+policy sizes separate activation and packed-IQ2/Q2 weight rings from their
+actual bytes and reserves enough dynamic shared memory for the fused Q8
+branch. This corrects the packed-plus-shared underallocation found by the
+all-feature baseline. The deeper 4/3-stage wide candidate lost 1.18% prefill
+in a matched 8K run, so the final wide model path retains 3/2. An explicit
+16-route packed tile uses 4/3; numerical fixtures cover both route tiles.
+
+On dedicated `.158`, one warmup and three all-compatible-feature trials per
+arm use C1, 8K physical IDs, capacity256K, chunk2048, KV8 and TG32. Packed
+gate/up and down, grouped decode, shared/GDN/QSA fusion in both phases, FP8
+prefill, PLE read-ahead and io64 are enabled together. All 32 output IDs and
+dispatch counts agree. The SP04 control includes only the same shared-buffer
+fix. Median PP is **887.49 → 886.69 tok/s** (−0.09%); median TG is
+**8.055 → 8.045 tok/s** (−0.12%). This closes the launch-policy and safety
+item without claiming a throughput gain or a long-context test. The
+[SP05 record](DGX-SPARK.md#sp05-completed-source-expert-launch-policy--october-13-2026)
+links the [analysis](../evidence/qwen38-sp05-expert-launch-20261013-r5/analysis.json)
+and five independently closed windows. SP06 packed expert decode is next.
+
 ## SP04 closed: packed Q2_K down prefill — October 13, 2026
 
 The [fixed roadmap](DGX-SPARK.md#fixed-implementation-roadmap) now marks SP04
@@ -30,7 +53,7 @@ bound error; a later real-slice test failed because its GGUF header offset
 was omitted. Both exits are preserved, and the corrected final build and all
 three CUDA fixtures pass. [SP04 evidence](../evidence/qwen38-sp04-packed-down-20261013-r5/analysis.json)
 includes 13 verified output hashes and the two-scan independent closure.
-SP05 source expert launch policy is next.
+SP05 closes the subsequent launch policy and shared-buffer issue above.
 
 ## SP03 closed: packed IQ2 gate/up prefill — October 13, 2026
 

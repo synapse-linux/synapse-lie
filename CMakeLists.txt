@@ -749,7 +749,7 @@ if(BUILD_TESTING)
   add_test(NAME qwen4exp-original-weight-binding-cpu COMMAND test-qwen4exp-bind)
   add_executable(test-qwen4exp-q2-experts-contract
     tests/test_qwen4exp_q2_experts_contract.c src/cuda_qwen4exp_q2_experts_contract.c)
-  target_include_directories(test-qwen4exp-q2-experts-contract PRIVATE include)
+  target_include_directories(test-qwen4exp-q2-experts-contract PRIVATE include src)
   target_compile_features(test-qwen4exp-q2-experts-contract PRIVATE c_std_17)
   target_compile_options(test-qwen4exp-q2-experts-contract PRIVATE -UNDEBUG)
   add_test(NAME qwen4exp-q2-experts-output-tile-contract-cpu

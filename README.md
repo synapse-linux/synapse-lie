@@ -212,6 +212,13 @@ matched 8K CUDA trace reduces down GPU time by 26.98% over 192 calls.
 The 15.85 GB sidecar and single unprofiled 8K comparison keep this selector
 opt-in until the integrated default gate. See the
 [SP04 record](docs/DGX-SPARK.md#sp04-completed-packed-q2_k-down-prefill--october-13-2026).
+SP05 sizes expert async stages from the packed IQ2/Q2 bytes and fixes the
+shared-Q8 dynamic-memory allocation when packed prefill and shared fusion
+run together. On `.158`, a matched 8K all-compatible-feature benchmark keeps
+the faster 3/2-stage wide shape: median prefill is 887.49 tok/s for the
+SP04 control and 886.69 tok/s for the final policy, with the same 32 output
+IDs. The [SP05 record](docs/DGX-SPARK.md#sp05-completed-source-expert-launch-policy--october-13-2026)
+includes the enabled options, short-route numerical tests and exact receipts.
 SP01 now adds resolved per-trial dispatch/FP8/graph diagnostics and both
 PP-only and PP-through-first-sample rates to the direct bench. The
 [current 8K CUDA profile](docs/DGX-SPARK.md#sp01-completed--resolved-execution-profile-2026-10-13)

@@ -1,5 +1,29 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark SP05 expert-launch windows — October 13, 2026
+
+The owner admitted five bounded SP05 windows on dedicated `.158`, each with
+fresh boot/GPU/model-stat checks and the original 66306:35395086 EX|NB lease.
+R1 built CUDA and passed the grouped operator fixture, but the model child
+exited 2 before loading because its requested host budget exceeded observed
+memory; the window exited 125. R2 accepted the observed-memory plan but the
+old SP04 control child exited 4 and the window exited 125 on a
+packed-plus-shared CUDA access: its routed buffer was 46,080 bytes
+while shared Q8 down needed 47,104. R3 built the corrected SP05 candidate,
+passed the fixture and all-compatible-feature model trials. R4 rebuilt the
+frozen SP04 control with only that shared-buffer correction and rejected the
+wide 4/3-stage candidate on matched throughput. R5 built the final wide
+3/2-stage policy, passed packed 16/64-route fixtures and matched all-feature
+SP04/SP05 trials. The [analysis](../evidence/qwen38-sp05-expert-launch-20261013-r5/analysis.json)
+verifies final output hashes, token/dispatch identity and all five actual
+exit codes. The [independent R5 postflight](../evidence/qwen38-sp05-expert-launch-20261013-r5/postflight.json)
+finds all five final-window containers and their PID/start groups absent in
+two scans, empty compute clients, unchanged original GGUF stat and the
+original lease free. Each failed/intermediate window also has an independent
+two-scan closure receipt. No `.157` resource was used. No job, FD, lease,
+reservation or future grant remains on `.158`; another window requires
+fresh admission.
+
 ## Dedicated Spark SP04 packed-Q2-down windows — October 13, 2026
 
 The owner's SP04 request admitted bounded work on the dedicated `.158` only.

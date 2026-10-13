@@ -401,7 +401,7 @@ static int run_gate_up_case(cudaStream_t stream, uint32_t varied,uint32_t route_
     const size_t input_bytes=(size_t)GATE_ROWS*stride*2u;
     const size_t id_bytes=(size_t)GATE_ROWS*11u*sizeof(int32_t);
     const size_t output_bytes=(size_t)GATE_ROWS*11u*GATE_OUTPUT_ROWS*2u;
-    const int check_packed=varied&&route_tile==0u&&!odd_stride;
+    const int check_packed=varied&&!odd_stride;
     host_x=malloc(input_bytes);host_ids=malloc(id_bytes);
     host_expert=calloc(1u,one_expert_bytes);
     host_up=calloc(1u,one_expert_bytes);
@@ -938,6 +938,8 @@ int main(int argc,char **argv) {
         q2_down=run_quant_case(stream,0,bf16,1,0u,2u);
     for(int bf16=0;bf16<2&&q2_down;++bf16)
         q2_down=run_quant_case_ex(stream,0,bf16,0u,0u,0u,1,NULL);
+    for(int bf16=0;bf16<2&&q2_down;++bf16)
+        q2_down=run_quant_case_ex(stream,0,bf16,0u,16u,0u,1,NULL);
     if(q2_down)q2_down=run_decode_stride_case(stream);
     const int iq2_gate_up=q2_down&&run_gate_up_case(stream,0u,16u,0u,output)&&
         run_gate_up_case(stream,1u,16u,0u,output)&&run_gate_up_case(stream,0u,0u,0u,output)&&
@@ -956,7 +958,7 @@ int main(int argc,char **argv) {
     const int destroy_ok=cuda_ok(cudaStreamDestroy(stream),"destroy stream");
     const int output_ok=!output||fclose(output)==0;
     if (iq2_gate_up && sync_ok && destroy_ok && output_ok)
-        puts("{\"scope\":\"synthetic-qwen-q2-phase-experts\",\"q2_k_down_grouped_vs_direct_exact\":true,\"packed_q2_down_grouped_bitwise\":true,\"packed_down_cases\":2,\"iq2_xxs_gate_up_separate_phase_oracles\":true,\"bf16_oracles\":true,\"distinct_gate_up_repeat_exact\":true,\"unaligned_gate_up\":true,\"all_iq2_codes\":true,\"route_tiles\":[16,64],\"gate_rows\":65,\"wide_route_weight_reuse\":true,\"grouped_n128\":true,\"down_output_rows\":137,\"projection_phase_cases\":18,\"grouped_decode_exact\":true,\"grouped_decode_rows_per_item\":16,\"prepared_launch_stride\":true,\"grouped_route_fault\":true,\"two_byte_q2_weights\":true,\"decode_grid_stride_rows\":65535,\"signed_invalid_ids\":true,\"decode_columns_per_warp\":32,\"decode_register_stages\":2}");
+        puts("{\"scope\":\"synthetic-qwen-q2-phase-experts\",\"q2_k_down_grouped_vs_direct_exact\":true,\"packed_q2_down_grouped_bitwise\":true,\"packed_down_cases\":4,\"iq2_xxs_gate_up_separate_phase_oracles\":true,\"bf16_oracles\":true,\"distinct_gate_up_repeat_exact\":true,\"unaligned_gate_up\":true,\"all_iq2_codes\":true,\"packed_route_tiles\":[16,64],\"route_tiles\":[16,64],\"gate_rows\":65,\"wide_route_weight_reuse\":true,\"grouped_n128\":true,\"down_output_rows\":137,\"projection_phase_cases\":18,\"grouped_decode_exact\":true,\"grouped_decode_rows_per_item\":16,\"prepared_launch_stride\":true,\"grouped_route_fault\":true,\"two_byte_q2_weights\":true,\"decode_grid_stride_rows\":65535,\"signed_invalid_ids\":true,\"decode_columns_per_warp\":32,\"decode_register_stages\":2}");
     if(shared_q8)printf("{\"shared_q8_phase_checks\":%u,\"routed_baseline_bitwise\":true,\"shared_q8_independent_oracles\":true}\n",shared_q8_checks);
     return q2_down&&iq2_gate_up&&shared_q8&&sync_ok&&destroy_ok&&output_ok?0:1;
 }

@@ -1,9 +1,19 @@
 /* SPDX-License-Identifier: MIT */
 /* Host-only launch geometry checks for the Qwen4Exp tiled Q2 operators. */
 #include "lie/cuda_qwen4exp_q2_experts.h"
+#include "cuda_spark_prefill_policy.h"
 #include <assert.h>
 
 int main(void) {
+    lie_spark_expert_prefill_shape shape=lie_spark_expert_prefill_launch(64u,640u,1u,1u,1u);
+    assert(shape.bm==64u&&shape.bn==128u&&shape.threads==256u);
+    assert(shape.x_stages==3u&&shape.weight_stages==2u&&shape.shared_bytes==69632u);
+    shape=lie_spark_expert_prefill_launch(64u,2560u,1u,0u,1u);
+    assert(shape.x_stages==3u&&shape.weight_stages==2u&&shape.shared_bytes==47104u);
+    shape=lie_spark_expert_prefill_launch(16u,640u,1u,1u,1u);
+    assert(shape.bm==16u&&shape.x_stages==4u&&shape.weight_stages==3u&&shape.shared_bytes==33536u);
+    shape=lie_spark_expert_prefill_launch(64u,640u,0u,1u,1u);
+    assert(shape.x_stages==3u&&shape.weight_stages==2u&&shape.shared_bytes==69632u);
     lie_error error={0};
     lie_cuda_qwen4exp_expert_args down={
         .abi_version=LIE_CUDA_QWEN4EXP_Q2_EXPERTS_ABI,
