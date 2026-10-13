@@ -3,6 +3,41 @@
 # Development progress
 
 
+## SP15 fixed-2048 C1 submission attribution closed — October 13, 2026
+
+The current accepted binary `a1df5a7a1c231964a3d21d7b9e525169472d74467a6cf62ec4f80344d72cddd3`
+was profiled with the complete active path, exactly 2048 physical input tokens,
+chunk 2048 and 256 outputs. The 252 complete steady decode intervals exclude
+initial capture windows. Instrumented times are attribution, not throughput
+benchmark results; the latest unprofiled medians remain PP1112.255/TG25.678.
+
+| Current GPU timeline | Prefill, ms per 2048 tokens | Decode, ms per token |
+| --- | ---: | ---: |
+| Wall interval | 1918.777 | 39.522 |
+| Union of GPU kernels/copies/memsets | 1877.966 | 38.361 |
+| Outside recorded GPU activity | 40.811 | 1.161 |
+
+The largest decode kernels are joined GDN Q8 (6.785 ms), routed gate/up with
+fused shared Q8 (5.145 ms), routed down with fused shared Q8 (3.189 ms), and
+GDN output Q8 (3.051 ms). HC mix/down cost 2.982/2.932 ms and the Q8 head
+2.873 ms. These kernel times are not additive with overlapping host API time.
+Prefill is dominated by grouped IQ2 gate/up (1032.138 ms) and Q2 down
+(200.745 ms). Next implementation work therefore targets GPU kernels, not
+additional small host setup changes. The 49 TG target remains unmet.
+
+SP15 is closed for the current fixed-2048 C1 path: bounded persistent workers,
+private descriptor/workspace setup reuse and residual submission/I/O gaps are
+accounted for. This does not qualify longer contexts or concurrent cohorts.
+The largest remaining decode gaps are reduce-to-next-lookup (0.470 ms/token),
+route-plan-to-MoE (0.240 ms/token) and status-to-reduce (0.165 ms/token).
+No speedup is inferred from callback or worker count, or from comparing this
+2K profile with historical 8K traces.
+
+Evidence: `evidence/qwen38-ds4-current-profile2048-20261013-r1/analysis.json`,
+verified collected output hashes and independent two-scan closure
+`3942ab60eaa5c334bac9144a9c0a15657af9b5674f402c1621810d24af7a5e1a`.
+Plan `2a86a70c8bd6bc35b8c16d4d0b5614ab9b0353c5b304abd9538e18c7ca8d3054`.
+
 ## SP15 runtime-owned transactional binding staging — October 13, 2026
 
 Single-window and cohort runtime workspace binding now use a private staging
@@ -22,10 +57,27 @@ staging, dirty staging reuse across prefill/decode, and the existing binding,
 alias and failure checks. Evidence:
 `evidence/qwen38-ds4-bind-staging-20261013-r1/host-ctest.log`.
 
-No new GPU window was run for this isolated allocation change. CUDA compilation
-and combined original-model comparison remain pending; the last qualified
-complete fixed2K baseline stays PP1113.630/TG25.625. SP15 remains open for
-residual planning/submission work. DS4 cuBLAS prefill paths remain unintegrated;
+The same-window decoder layout is now passed from the runtime planner into
+the private binder, avoiding a second complete operator/layout plan without
+caching across changing contexts. The compatibility wrapper still plans its
+own caller-supplied descriptors. The runtime computes and consumes the private
+prepared plan without intervening descriptor mutation; workspace capacity and
+layout validation remain mandatory. Focused ASan/UBSan passes for both paths.
+
+The combined original-model fixed2048/chunk2048/TG256 comparison now passes:
+control PP1115.734/TG25.653, selected PP1112.255/TG25.678. TG +0.099% and
+PP −0.312% are effectively unchanged, not an appreciable speedup. All256 IDs
+and numerical profile fields match in each pair. These setup changes remain
+automatic, with no numerical or device-memory change. The result shifts the
+next diagnostic toward current GPU section times, not more tiny host changes.
+Plan `2bf679c89c7a1f655b86a98a7531ed6533eba95e897cb6ef76a0c454bbf250dc`;
+selected binary `a1df5a7a1c231964a3d21d7b9e525169472d74467a6cf62ec4f80344d72cddd3`.
+Build/model exit0; collected hashes verified. Independent closure
+`626bae25b95161df5018ef4ae8ad650969a23e218baeafbea77bbf8c253c4899`
+confirms owned groups/containers absent, original model unchanged and original
+lease released. GPU58°C/fan step5/12, zero violations. Full paired trials are
+in `evidence/qwen38-ds4-bind-staging-20261013-r1/analysis.json`.
+SP15 residual attribution is closed by the current profile above. DS4 cuBLAS prefill paths remain unintegrated;
 they require an owned CUDA-library context and admitted scratch before launch,
 not per-forward handle allocation or an untracked global handle. No numerical
 kernel change, new CLI switch, model conversion or MTP/vision work occurred.

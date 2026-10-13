@@ -535,7 +535,7 @@ static lie_status cohort_workspace_bind(lie_cuda_qwen4exp_runtime *r,
         r->workspace_bytes=layout.total_bytes;
     }
     return lie_qwen4exp_workspace_decoder_bind_staged(&r->compute.decoder,
-        &r->compute.head.mixer,&r->ple,r->workspace,r->binding_stage,
+        &r->compute.head.mixer,&r->ple,r->workspace,&layout,r->binding_stage,
         LIE_QWEN4EXP_Q2_LAYERS,e);
 }
 
@@ -1003,7 +1003,7 @@ static lie_status begin(lie_cuda_qwen4exp_runtime *r,uint32_t slot,
         r->workspace_bytes=layout.total_bytes;
     }
     s=lie_qwen4exp_workspace_decoder_bind_staged(&r->compute.decoder,
-        &r->compute.head.mixer,&r->ple,r->workspace,r->binding_stage,
+        &r->compute.head.mixer,&r->ple,r->workspace,&layout,r->binding_stage,
         LIE_QWEN4EXP_Q2_LAYERS,e);
     if(s!=LIE_OK)return cancel_and_seal(r,s,e);
     /* Workspace binding replaces the per-layer scratch spans after the first

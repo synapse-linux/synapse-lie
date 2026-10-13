@@ -306,10 +306,10 @@ int main(void) {
     static lie_qwen4exp_workspace_bind_stage staging[LAYERS];
     memset(staging,0xa5,sizeof(staging));
     assert(lie_qwen4exp_workspace_decoder_bind_staged(&decoder,&head_mixer,
-        &ple,owner,staging,LAYERS-1u,&error)==LIE_INVALID);
+        &ple,owner,&layout,staging,LAYERS-1u,&error)==LIE_INVALID);
     assert(!head_mixer.up_output.data);
     lie_status bind_status=lie_qwen4exp_workspace_decoder_bind_staged(&decoder,
-        &head_mixer,&ple,owner,staging,LAYERS,&error);
+        &head_mixer,&ple,owner,&layout,staging,LAYERS,&error);
     if(bind_status!=LIE_OK)fprintf(stderr,"workspace bind: status=%d %s\n",bind_status,error.message);
     assert(bind_status==LIE_OK);
     assert(head_mixer.up_output.data&&
@@ -404,7 +404,7 @@ int main(void) {
     /* Reuse dirty staging after changing phase; only fresh descriptor copies
      * may reach the commit. No allocation is needed by the staged entry. */
     assert(lie_qwen4exp_workspace_decoder_bind_staged(&decoder,&head_mixer,&ple,
-        owner,staging,LAYERS,&error)==LIE_OK);
+        owner,&layout,staging,LAYERS,&error)==LIE_OK);
     assert(!recurrent[0].recurrent.gdn.buffers[LIE_GDN_Q].data&&
         !recurrent[0].recurrent.gdn.buffers[LIE_GDN_Q].bytes);
     assert(!recurrent[0].recurrent.gdn.buffers[LIE_GDN_Y].data&&

@@ -653,6 +653,7 @@ lie_status lie_qwen4exp_workspace_decoder_bind_staged(
     const lie_cuda_qwen4exp_decoder_args *a,
     lie_cuda_qwen4exp_hc_readout_args *head_mixer,lie_cuda_qwen4exp_ple_args *ple,
     const lie_cuda_qwen4exp_workspace *w,
+    const lie_cuda_qwen4exp_workspace_layout *prepared,
     lie_qwen4exp_workspace_bind_stage *staged,uint32_t capacity,lie_error *e) {
     if(!staged||capacity<LIE_QWEN4EXP_Q2_LAYERS||
        (uintptr_t)staged%_Alignof(lie_qwen4exp_workspace_bind_stage))
@@ -665,8 +666,13 @@ lie_status lie_qwen4exp_workspace_decoder_bind_staged(
        !empty(head_mixer->up_output))
         return fail(e,LIE_INVALID,"Invalid Qwen4Exp decoder workspace bind input");
     lie_cuda_qwen4exp_workspace_layout expected;
-    lie_status s=lie_cuda_qwen4exp_workspace_decoder_plan(a,&expected,e);if(s!=LIE_OK)return s;
-    s=lie_cuda_qwen4exp_workspace_require_layout(w,&expected,e);if(s!=LIE_OK)return s;
+    lie_status s=LIE_OK;
+    if(!prepared) {
+        s=lie_cuda_qwen4exp_workspace_decoder_plan(a,&expected,e);
+        if(s!=LIE_OK)return s;
+        prepared=&expected;
+    }
+    s=lie_cuda_qwen4exp_workspace_require_layout(w,prepared,e);if(s!=LIE_OK)return s;
     void *stream=NULL;s=lie_cuda_qwen4exp_workspace_stream(w,&stream,e);if(s!=LIE_OK)return s;
     lie_cuda_qwen4exp_ple_args staged_ple=*ple;
     lie_cuda_qwen4exp_hc_readout_args staged_head=*head_mixer;
@@ -750,7 +756,7 @@ lie_status lie_cuda_qwen4exp_workspace_decoder_bind(
     lie_qwen4exp_workspace_bind_stage *staged=calloc(
         LIE_QWEN4EXP_Q2_LAYERS,sizeof(*staged));
     if(!staged)return fail(e,LIE_RESOURCE_LIMIT,"Cannot stage Qwen4Exp workspace bindings");
-    lie_status s=lie_qwen4exp_workspace_decoder_bind_staged(a,head_mixer,ple,w,
+    lie_status s=lie_qwen4exp_workspace_decoder_bind_staged(a,head_mixer,ple,w,NULL,
         staged,LIE_QWEN4EXP_Q2_LAYERS,e);
     free(staged);return s;
 }

@@ -1,5 +1,29 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark current fixed-2048 profile — October 13, 2026
+
+Plan `2a86a70c8bd6bc35b8c16d4d0b5614ab9b0353c5b304abd9538e18c7ca8d3054`
+completed the current accepted binary profile with exit0 under original
+66306:35395086 EX|NB custody. Collected JSON, SQLite and profiler output hashes
+verify. Independent closure
+`3942ab60eaa5c334bac9144a9c0a15657af9b5674f402c1621810d24af7a5e1a`
+records two scans without owned processes/containers or compute clients,
+unchanged model metadata and released original lease. No `.157` use, model
+conversion/hash, foreign termination or future grant. Any subsequent window
+requires fresh admission.
+
+## Dedicated Spark prepared binding staging — October 13, 2026
+
+Plan `2bf679c89c7a1f655b86a98a7531ed6533eba95e897cb6ef76a0c454bbf250dc`
+passes incremental build and complete fixed2048/chunk2048/TG256 comparison
+under fresh original66306:35395086 EX|NB custody, verified boot/GPU/model stat.
+Collected output hashes match; independent closure
+`626bae25b95161df5018ef4ae8ad650969a23e218baeafbea77bbf8c253c4899`
+confirms owned process/container identities absent in two scans, empty compute,
+unchanged model metadata and released original lease. No `.157` use, model
+hash/conversion, foreign termination or future grant. A subsequent current
+GPU-section profile requires its own fresh admission.
+
 ## Dedicated Spark private workspace lookup — October 13, 2026
 
 Plan `94bfac3b0c3e04646c3e47944283406e18c80661798d5c924955f19b096c4f6d`
