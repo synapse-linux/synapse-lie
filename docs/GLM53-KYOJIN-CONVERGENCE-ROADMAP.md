@@ -153,6 +153,14 @@ static instruction reductions cannot be added as if they were kernel-time
 reductions. The recent arithmetic-sign screen reinforces that limit: four
 fewer static loads in the selected IQ2 kernel changed whole-request PP by
 only −0.184%, within the control spread.
+Those five families total 21.996 s in the instrumented request. If every
+other cost were fixed, meeting the 7.735 s whole-request gap solely there
+would require reducing their *combined time* by at least 35.2% (about 1.54×
+combined kernel throughput). Focusing only on IQ2, Q8 and PV would require
+52.4% of their 14.756 s total. These are scale checks, not speedup forecasts:
+instrumentation and kernel overlap prevent treating the saved durations as
+additive end-to-end savings. They explain why the next measurements must
+identify a substantial mechanism in more than one reached family.
 Kyojin's 8K/32K/64K/128K/256K rates are useful targets, not a controlled
 speedup ratio: its model pack, token IDs, warmup and source/binary provenance
 differ. There is no published Kyojin 16K point.
