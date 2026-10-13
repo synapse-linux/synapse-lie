@@ -337,6 +337,13 @@ screen; do not re-run a workload just to repair its local evidence path.
    split-output difference with a bounded register/LDS cost. Index scores and sparse selected
    keys grow differently from dense matrix work; carry the winning shape only
    across contexts where it remains faster.
+   Kyojin also trims QK to the last visible selected-key tile. A local port
+   compiled, but a full dispatch audit showed **zero useful tile reduction**
+   on the canonical `--chunk 2048` route: LIE's sparse WMMA path is ineligible
+   for the first chunk (`position+tokens == 2048`), and later chunks have
+   2,051 selected slots, filling all 33 64-key tiles. The no-op option was
+   removed before any GPU window. This does not reject a different sparse
+   tile or indexer optimization that changes work actually executed.
    The [probability-sharing screen](GLM53-PV-PRECOMPUTE.md) adapted
    Kyojin's stored-score two-pass policy to LIE's two-output-split PV:
    computing F16 probabilities once in a separate global pass reduced
@@ -439,12 +446,15 @@ The next Q8 change must alter weight/scale traffic, activation reuse or useful
 WMMA work rather than merely switch BK4/BK2 or shrink the token tile.
 [Q8 dispatch result](../config/glm53-q8-bk4-recheck-core16k-157-20261013-r1-results.json).
 
-The next diagnostic should use the same
-original 16K input and selected F32 parent to collect reached-IQ2 per-kernel
-`SQ_INSTS_VALU`, `SQ_INSTS_LDS`, `SQ_INSTS_VMEM_RD`, `SQ_WAVES` and
-`TCC_EA_RDREQ`/`TCC_EA_RDREQ_32B` counters, first verifying which are
-exposed for gfx1151 by the installed ROCm profiler inside the admitted
-window. A same-repository gfx1151 control already found that `SQ_WAVES_sum`
+The next diagnostic should use the same original 16K input and the saved
+467.560-PP binary, filtering the reached paired-IQ2 kernel before collecting
+counters. The installed gfx1151 catalog exposes `SQ_INSTS_VALU`,
+`SQ_INSTS_LDS`, `SQ_INSTS_TEX_LOAD`, `SQ_WAVE_CYCLES`, `SQ_BUSY_CYCLES` and
+`SQ_WAVES_sum`; it does **not** list `SQ_INSTS_VMEM_RD` or the proposed
+`TCC_EA_RDREQ` counters. Do not submit unsupported names. Calibrate each
+non-wave counter against a known instruction/load fixture in an admitted
+window before using it to infer a decoder-versus-memory bottleneck. A
+same-repository gfx1151 control already found that `SQ_WAVES_sum`
 matched its known fixture, while derived `FETCH_SIZE` reported exactly half
 the known 256 MiB payload in 10/10 runs; that bandwidth metric is
 **unqualified** and must not be corrected by an assumed factor of two.

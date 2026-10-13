@@ -1,5 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM QK route and IQ2 counter audit — 2026-10-13
+
+A Kyojin-inspired visible-key trim compiled locally, then was removed before
+GPU testing: at canonical `--chunk 2048`, sparse WMMA QK is not called for
+the first 2K chunk, and every later chunk consumes 2,051 selected slots,
+already filling all 33 64-key tiles. It could not reduce work in this
+benchmark. The saved 467.560-PP binary remains the next paired-IQ2 profiler
+input. The installed gfx1151 counter catalog lacks the previously proposed
+`SQ_INSTS_VMEM_RD` and `TCC_EA_RDREQ` names; usable counter requests must be
+calibrated rather than assumed. No `.157` job was started for this audit.
+
 ## Kyojin rocBLAS original-Q8 operator scan completed — 2026-10-13
 
 The missing Kyojin per-shape ROCm solution search now has a first-party
