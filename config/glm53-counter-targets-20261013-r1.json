@@ -1,0 +1,62 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "interpretation": "Exact reached kernel names in two saved instrumented traces; durations rank targets but are not a new canonical PP/TG rate.",
+  "schema": "synapse-lie.glm53-counter-targets.v1",
+  "selected_binary_sha256": "e49f49611b90f7b2e8226ec7c601faf5e071a9bab7717071213ca7bf58d59ea8",
+  "source_archive_sha256": "acbe6f7d2ebcc129af83a299dbf48059bba87bfcc69a81fa601e30d3330e8aa9",
+  "source_profile": "config/glm53-composed-profile16k-157-20261013-r1-results.json",
+  "source_profile_sha256": "f4b07cf09a896f24ca9c74849a52fd24fec702a2fc53c1d92ec0ebf82e48ea5b",
+  "synthetic_or_counter_measurement": false,
+  "targets": {
+    "iq2_pair_prefill": {
+      "calls_per_trace": 336,
+      "kernel": "void glm53_qwen_routed::RoutedF16GEMMKernel<(glm53_qwen_routed::WeightType)16, 128, 128, 2, true, false, false, false, 8, false>(void const*, std::conditional<(((glm53_qwen_routed::WeightType)16)==((glm53_qwen_routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+      "kernel_seconds_per_trace": [
+        6.380647708,
+        6.384305148
+      ],
+      "mean_kernel_seconds": 6.382476428,
+      "profiler_regex": ".*RoutedF16GEMMKernel<\\(glm53_qwen_routed::WeightType\\)16, 128, 128, 2, true, false.*"
+    },
+    "q2_down_prefill": {
+      "calls_per_trace": 336,
+      "kernel": "void glm53_qwen_routed::RoutedF16GEMMKernel<(glm53_qwen_routed::WeightType)10, 128, 64, 2, false, false, true, true, 8, false>(void const*, std::conditional<(((glm53_qwen_routed::WeightType)10)==((glm53_qwen_routed::WeightType)10))&&(!(true)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+      "kernel_seconds_per_trace": [
+        3.703873397,
+        3.710243082
+      ],
+      "mean_kernel_seconds": 3.7070582395,
+      "profiler_regex": ".*RoutedF16GEMMKernel<\\(glm53_qwen_routed::WeightType\\)10, 128, 64, 2, false, false.*"
+    },
+    "q8_dense_bk4_prefill": {
+      "calls_per_trace": 544,
+      "kernel": "void glm53_qwen_dense::W8A8BlockedWmmaGEMMKernel<128, 128, 4, 4, 2, false, false>(void const*, void const*, std::conditional<(false)||(false), __half, float>::type*, unsigned long, unsigned long, unsigned long)",
+      "kernel_seconds_per_trace": [
+        2.29762084,
+        2.299297761
+      ],
+      "mean_kernel_seconds": 2.2984593005,
+      "profiler_regex": ".*W8A8BlockedWmmaGEMMKernel<128, 128, 4, 4, 2, false, false>.*"
+    },
+    "q8_k4096_decode": {
+      "calls_per_trace": 16000,
+      "kernel": "void glm53_qwen::q8_decode_pipeline<4096u>(glm53_qwen::block_q8_0 const*, glm53_qwen::block_q8_1 const*, float*, unsigned int)",
+      "kernel_seconds_per_trace": [
+        1.823167498,
+        1.738650052
+      ],
+      "mean_kernel_seconds": 1.780908775,
+      "profiler_regex": ".*glm53_qwen::q8_decode_pipeline<4096u>.*"
+    },
+    "sparse_pv_prefill": {
+      "calls_per_trace": 2464,
+      "kernel": "glm53_qwen_latent::latent_pv(__half const*, int const*, float const*, float const*, float*, unsigned int, unsigned int)",
+      "kernel_seconds_per_trace": [
+        3.940609513,
+        3.94567464
+      ],
+      "mean_kernel_seconds": 3.9431420765,
+      "profiler_regex": ".*glm53_qwen_latent::latent_pv\\(.*"
+    }
+  }
+}

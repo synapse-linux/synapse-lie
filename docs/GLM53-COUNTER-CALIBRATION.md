@@ -40,6 +40,12 @@ with the original model. In particular, do not infer a memory bottleneck solely
 from the 6.382 s IQ2 duration or from static or dynamic load counts. The model profile
 and the following candidate's canonical unprofiled PP/TG screen are distinct
 windows and results.
+The [exact target list](../config/glm53-counter-targets-20261013-r1.json) is
+regenerated from both archived 16K traces by
+[`glm53-counter-targets.py`](../tools/glm53-counter-targets.py). It binds the
+IQ2 pair, Q2 down, reached Q8 BK4, sparse PV and decode K4096 names to the
+saved binary and archive hashes; a later model counter profile must use
+these reached symbols rather than a guessed kernel name.
 
 The local source, HIP build, static audit and reviewer syntax checks do not
 run the GPU or access the original model. The Q2 owner has a frozen `.157`
