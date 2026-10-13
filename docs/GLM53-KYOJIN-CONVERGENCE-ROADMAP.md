@@ -319,17 +319,18 @@ the GPU busy union, while those two kernel families cost 6.394 s and 4.431 s.
 Kyojin already groups gate and up and uses a device-built expert tile list;
 LIE's paired original-IQ2 kernel and device-built compact list already cover
 those two scheduling ideas. Kyojin additionally gathers each token into
-expert-sorted F16 rows; LIE currently keeps one narrowed token row and loads
-it through the compact index in each paired GEMM. That is a real unported
-memory-layout difference. Rechecking the current buffer lifetimes shows a
+expert-sorted F16 rows; LIE's selected path keeps one narrowed token row and
+loads it through the compact index. This layout was ported as an opt-in and
+later measured **467.230→458.919 PP tok/s** at 16K, so it remains OFF; the
+matched result is recorded below. Rechecking the buffer lifetimes had shown a
 cheaper memory plan than a new allocation: a padded 2K/top-8/4096 F16 gather
 needs at most **161.75 MiB**, while the existing `GB_EXPERT` output reservation
 is **256 MiB** and is not consumed until Q2 down finishes. At 1K the figures
 are 97.75 MiB and 128 MiB. A prefill-only gather can borrow that output
 reservation, then let Q2 down overwrite it after IQ2 gate/up completes.
-This still adds a full gather/write and one launch per layer, so it needs an
-isolated full-request screen; it does not require another persistent GPU
-allocation. A smaller boundary experiment
+This still adds a full gather/write and one launch per layer, which the
+later full-request screen includes; it needs no persistent GPU allocation.
+A smaller boundary experiment
 keeps this gather unchanged and stores paired IQ2 SwiGLU output as F16 only
 when prefill has more than 16 tokens. It cuts the logical middle write/read
 from 128 to 64 MiB for a 2K/top-8/2048 chunk; the row scaler widens on
