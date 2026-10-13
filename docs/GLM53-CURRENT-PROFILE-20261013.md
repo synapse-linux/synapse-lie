@@ -76,12 +76,17 @@ and reuse the resulting register fragment over the token tiles: eight for the
 selected IQ2 BN128, four for Q2 BN64. Distinct output rows have distinct
 weights, so the remaining Kyojin transfer is **activation-fragment reuse
 across two output-row groups per wave**, plus a different global/LDS schedule.
-An opt-in four-wave Q2 down BN64 port now implements that ownership without
+An opt-in four-wave Q2 down BN64 port implements that ownership without
 changing original Q2_K bytes or the AR decode path. Its local gfx1151 build
 has 161 versus 97 VGPR and 48 versus 0 private bytes per thread; ISA contains
-two scratch loads and four scratch stores. This is a static warning, not a
-speed measurement. It remains OFF pending a matched original-model test.
-[Codegen audit](../config/glm53-q2-down-wave4-codegen-20261013-r1.json).
+two scratch loads and four scratch stores. The matched original-model 16K
+ABBA screen measured **455.057→449.191 PP tok/s (−1.289%)**. Both candidate
+samples lost to both controls. AR TG was **14.479→14.476 tok/s**, on an
+unchanged dispatch. The scratch traffic is a plausible contributor, not a
+measured causal attribution. This exact option remains OFF. A further Q2 down
+port needs to eliminate the new scratch lifetime before another full-model
+screen. [Codegen audit](../config/glm53-q2-down-wave4-codegen-20261013-r1.json),
+[matched result](../config/glm53-q2-down-wave4-core16k-157-20261013-r1-results.json).
 
 The wave top-8 router now costs **0.00857 s for 336 calls** in these traces.
 The older 428.6 tok/s binary spent 1.054 s in its scalar prefill router.

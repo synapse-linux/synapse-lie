@@ -1,6 +1,6 @@
 <!-- SPDX-License-Identifier: MIT -->
 
-## GLM original-Q2 four-wave ownership screen prepared — 2026-10-13
+## GLM original-Q2 four-wave ownership screen — 2026-10-13
 
 The selected Q2 down BN64 prefill kernel spends 3.914 s/request in the 16K
 profile. Its eight waves each own one 16-row output group and reuse that
@@ -12,8 +12,14 @@ gfx1151 Release control/candidate builds and bench identities pass. The only
 effective CMake delta is `LIE_GLM53_Q2_DOWN_WAVE4`; all 17 existing device
 symbols keep their resource and opcode sequence. The new body has 161 versus
 97 VGPR, 48 versus 0 private bytes/thread, two scratch loads and four scratch
-stores. This warns of a likely register/lifetime cost. It remains OFF; no
-original-model rate is claimed yet. [Static receipt](../config/glm53-q2-down-wave4-codegen-20261013-r1.json).
+stores. Four original-model C1 16K ABBA requests and independent review exited
+0. Prefill regressed **455.057→449.191 tok/s (−1.289%)**; both candidate
+samples lost to both controls. AR TG was **14.479→14.476 tok/s** on an unchanged
+dispatch. All 47 final artifact hashes and external release checks passed;
+strong closure SHA256 `9bfa14baba920bd33160ab2ddc80f89851b670074be6a8d173e0affb49b5ac61`,
+five-FD release SHA256 `91aa00391661d3334d5853c9c922a532d375a6b61e56578a0cf35eeeb5a4a6de`.
+The option remains OFF. [Static receipt](../config/glm53-q2-down-wave4-codegen-20261013-r1.json),
+[matched result](../config/glm53-q2-down-wave4-core16k-157-20261013-r1-results.json).
 
 ## GLM decode-only wave top-8 selection — 2026-10-13
 

@@ -1,5 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The GLM original-Q2 down four-wave comparison
+`glm53-q2-down-wave4-core16k-157-20261013-r1` is strongly closed. Frozen
+[plan](../config/glm53-q2-down-wave4-core16k-157-20261013-r1-plan.json)
+SHA256 is `b1f9d622e93866d9f030c8ca3195d33a5399be6a9086bb7b9e62387eb46464f6`.
+Five original FDs were acquired before stage. Two masked preflights, four
+original-model C1 16K ABBA requests and independent review exited 0. All 47
+final collection hashes verify. PP fell **455.057→449.191 tok/s (−1.289%)**,
+so the candidate remains OFF. Strong closure SHA256 is
+`9bfa14baba920bd33160ab2ddc80f89851b670074be6a8d173e0affb49b5ac61`;
+five-FD release SHA256 is
+`91aa00391661d3334d5853c9c922a532d375a6b61e56578a0cf35eeeb5a4a6de`.
+The external checker exited 0 with two empty owned-process/group scans,
+empty KFD, free ports8000/19880, unchanged model metadata and all five
+original locks reacquired/released. Q2 sent a read ACK/no-conflict report
+after admission; its prior notice and START were delivered, and Q2, Qwen3.6
+and Point received FINE notices. There is no GLM `.157` job, FD, lease,
+waiter, reservation or future grant. [Result](../config/glm53-q2-down-wave4-core16k-157-20261013-r1-results.json).
+
 The GLM BM128/BN128 IQ2 prefetch comparison
 `glm53-iq2-prefetch-bn128-core16k-157-20261013-r2` is strongly closed.
 [Plan](../config/glm53-iq2-prefetch-bn128-core16k-157-20261013-r2-plan.json)
