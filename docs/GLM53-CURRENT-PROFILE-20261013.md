@@ -1,7 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # GLM Q2: selected-composition kernel costs
 
-## Current 467.560 PP / 14.480 AR TG composition
+## Profiled 467.560 PP / 14.480 AR TG composition
+
+A later [ordered-IQ2 decode comparison](GLM53-IQ2-ORDERED-DECODE.md)
+selects a separate decode-only change at **15.104 AR TG tok/s** against its
+own 14.478 control. The kernel costs below still belong to the earlier
+467.560/14.480 binary; they have not been reprofiled after this selection.
 
 The exact selected original-antirez-Q2 control binary (`e49f4961…`) was
 profiled twice on `.157` with the fixed 16,384 physical IDs, C1,
@@ -149,6 +154,18 @@ searches rocBLAS solutions by shape and retains same-output winners, so this
 negative default-heuristic result does not reject the tuned version of this
 transfer. Reconstruction and GEMM costs need separation before a cache or
 per-shape solution is selected.
+The saved 16K trace quantifies the next gate: the F16 GEMM alone costs
+3.096 s, and the full reconstruction route loses about 1.255 s against the
+native Q8 route. Holding every other stage fixed, a selected rocBLAS solution
+must save **at least 40.5% of that GEMM time** merely to tie the native path.
+Eliminating the measured 0.138 s output-widening pass would still require
+about **36.1%** GEMM savings, assuming no new output-store cost. Kyojin's
+20–35% improvement is reported for its own EXL3 shapes and does not prove
+either threshold on LIE's original Q8_0 layout. A bounded operator-level
+solution scan on the two reached LIE shapes should precede another full-model
+ABBA; include Q8 unpack, input narrowing, output format and GEMM in the
+comparison. This makes a negative default HIPBLAS result actionable without
+spending a model window on a tuner that cannot beat the complete operator.
 The original unpadded local pair was replaced before GPU qualification because
 it missed Kyojin's ROCm input pitch. Its r1 receipt remains historical;
 the [current matched local build receipt](../config/glm53-q8-recon-hgemm-codegen-20261013-r2.json)

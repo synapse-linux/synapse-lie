@@ -26,6 +26,12 @@ PP 467.800→465.945 tok/s moved less than the control spread. The named
 profile selects this decode-only port. This is the latest 16K TG checkpoint,
 not a measured 128K curve or a GLM quality qualification.
 [Details](GLM53-IQ2-ORDERED-DECODE.md).
+For prefill, the saved Q8 reconstruction trace puts the missing per-shape
+rocBLAS tuning behind a concrete gate: with the current conversion passes,
+its 3.096 s F16 GEMM must improve at least 40.5% merely to offset the
+1.255 s full-operator deficit against native Q8. An operator-only solution
+scan on the two reached original-Q8 shapes comes before another full-model
+window. Kyojin's improvement on EXL3 cannot be credited to these shapes.
 
 The next isolated KDA transfer is `LIE_GLM53_KDA_QKV_F16`: retain original
 Q4_K Q/K and Q8_0 V weights, using pinned MMQ and Q8_1/BK4 WMMA respectively,
