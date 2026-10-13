@@ -76,11 +76,19 @@ static lie_status read_rows(const lie_io_task *task,const void *key,size_t bytes
     lie_status s=lie_qwen4exp_ple_table_gather_layout(p->table,(uint32_t)(bytes/sizeof(uint32_t)),&output,&scratch,e);
     if(s!=LIE_OK)return s;
     if(output>p->sizes.output_bytes||scratch>p->sizes.scratch_bytes)return fail(e,LIE_INVALID,"PLE future exceeds its slot buffers");
+    /* DS4 qwen4_ngram_read (Linux), pinned at
+     * 31a4f814eb0c1c653d5ca1a3ca9e68ffa6aac29e: requests below 256 rows
+     * stay on one reader. This is already an asynchronous I/O worker, not
+     * the numerical submission owner. Keep the persistent pool for larger
+     * requests and the checked sorted/deduplicated BF16 gather for both.
+     * Upstream MIT: third_party/ds4-spark-top5/LICENSE. */
+    uint32_t count=(uint32_t)(bytes/sizeof(uint32_t));
+    const lie_io_batch *batch=count<256u?NULL:lie_io_pool_batch(p->pool);
     if(pthread_mutex_lock(&p->mutex))return fail(e,LIE_BACKEND_FAILED,"Cannot enter shared SSD gather batch");
     s=lie_io_task_cancelled(task)?LIE_CANCELLED:
         lie_qwen4exp_ple_table_gather(p->table,key,(uint32_t)(bytes/sizeof(uint32_t)),
             b->output,p->sizes.output_bytes,b->scratch,p->sizes.scratch_bytes,
-            lie_io_pool_batch(p->pool),&b->stats,e);
+            batch,&b->stats,e);
     if(pthread_mutex_unlock(&p->mutex))return fail(e,LIE_BACKEND_FAILED,"Cannot leave shared SSD gather batch");
     if(s==LIE_OK)b->bytes=output;
     return s;

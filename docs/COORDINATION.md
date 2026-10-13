@@ -1,5 +1,17 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark small n-gram request comparison — October 13, 2026
+
+Frozen plan `d082990ddb751dcb7b0aeb094c79e22a62aae4338f3371e208fb8f79a9a5ceb1`
+reacquires original66306:35395086 EX|NB custody after boot/GPU/model-stat and
+empty-compute checks. Incremental build and complete paired fixed2048/chunk2048
+model comparison exit0; unchanged numerical-kernel evidence is reused.
+Collected output hashes match. Independent two-scan closure
+`fafc9d2cf089c3f148f6c7967e816b19c200eee6658e232ce3f3198c6066392c`
+confirms both owned containers/process identities absent, empty compute,
+unchanged original GGUF metadata and original lease released. No `.157` use,
+model payload hash/conversion, foreign termination, remaining job or future grant.
+
 ## Fixed2048 owner correction — October 13, 2026
 
 Only fixed2048-token prompt/chunk performance windows are authorized until

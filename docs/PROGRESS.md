@@ -3,6 +3,52 @@
 # Development progress
 
 
+## DS4 small n-gram request dispatch imported — October 13, 2026
+
+SP15 remains open. `qwen4exp_ple_pipeline.c::read_rows` now follows the
+Linux `qwen4_ngram_read` threshold from the pinned DS4 reference: requests
+below 256 rows use the existing asynchronous reader without helper-pool
+fanout; requests at or above 256 retain the persistent pool. Both future
+and direct lanes use this callback. Checked BF16 reads, sorted unique rows,
+inverse gather, cancellation, loans and prefix/GPU overlap are preserved.
+The complete fixed2048 comparison below verifies identical generated tokens
+and numerical dispatch. The automatic small-request policy is retained; its
+median gain remains provisional because the three-trial ranges overlap.
+
+The focused pipeline CPU fixture passes with ASan/UBSan (LSan disabled for
+the host ptrace limitation), covering 64/255/256-row dispatch boundaries,
+output ordering, future hits, errors and retirement. The first fixture run
+failed because its mock submitted 256 jobs to a pool bounded at 64; the mock
+now partitions rows over 64 jobs as the actual row reader does. Both logs
+are retained in `evidence/qwen38-ds4-small-ngram-20261013-r1/`.
+The complete paired GPU comparison uses the same 2048 prompt IDs,
+chunk2048, TG256, C1, KV8, all compatible features, one warmup and three trials.
+The configured 64-reader pool remains available for prefill; decode-sized
+requests now stay on their existing asynchronous I/O worker.
+
+| Trial | Control PP | Selected PP | Control TG | Selected TG |
+|---|---:|---:|---:|---:|
+| 1 | 1110.123 | 1106.004 | 20.000 | 20.408 |
+| 2 | 1110.679 | 1112.990 | 19.739 | 21.282 |
+| 3 | 1107.107 | 1108.807 | 19.438 | 19.228 |
+| Median tok/s | **1110.123** | **1108.807** | **19.739** | **20.408** |
+
+PP −0.119%, TG +3.391% by medians. One decode trial regresses; this is not
+proof of a stable 3.4% gain. All 256 generated IDs and execution profiles match
+in every pair. These synthetic timing prompts do not qualify general model
+quality. No new numerical kernels or original-weight conversion are involved.
+Candidate binary SHA256
+`8aa89722dc8092c3b4e75bfe2c1a8aca0845603f117a3d8b3b17656660c52d31`;
+frozen plan `d082990ddb751dcb7b0aeb094c79e22a62aae4338f3371e208fb8f79a9a5ceb1`.
+Build/model exit0; output hashes and 15 collected files reviewed in
+`evidence/qwen38-ds4-small-ngram-20261013-r1/analysis.json`.
+Independent closure
+`fafc9d2cf089c3f148f6c7967e816b19c200eee6658e232ce3f3198c6066392c`
+confirms two empty scans, unchanged model metadata and released original lease.
+GPU peak58°C, fan step8/12, zero thermal violations. SP15 remains open: this
+small-request import does not explain all residual submission/I/O time or
+achieve the 49 tok/s decode target.
+
 ## Measurement scope corrected to fixed2K — October 13, 2026
 
 The owner clarified that2048 means the physical prompt length as well as the
