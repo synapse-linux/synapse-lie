@@ -5,14 +5,29 @@
 Current Spark performance work is tracked by the fixed
 [SP01–SP18 roadmap](DGX-SPARK.md#fixed-implementation-roadmap), with the
 [source/trace diagnosis](DGX-SPARK.md#performance-gap-analysis-and-roadmap--2026-10-12).
-SP01–SP07 implementation and their 8K/C1 GPU gates are recorded below.
-The earlier separate measurements remain diagnostic; long-context and
-automatic default selection remain later roadmap items.
+SP01–SP08 implementation and their 8K/C1 GPU gates are recorded below.
+The earlier separate measurements remain diagnostic; long-context and the
+broader automatic policy remain later roadmap items.
 The October12 offline audit changes priorities and records owner guidelines;
 it does not claim new kernel implementation, GPU results or a conversion
 percentage. Earlier source/qualification records below retain their dates.
 
-## SP08 in progress: packed joint GDN/QSA decode — October 13, 2026
+## SP10 in progress: one-row native F32/F16 projection — October 13, 2026
+
+The original N1/K2560 F32 decode projection uses one active warp of a
+four-warp CUDA block. A shape-limited CUDA candidate now stripes the original
+F32/F16 dot product over four warps, keeps F32 accumulation and the caller's
+BF16/F32 output boundary, and leaves prefill and other native shapes on their
+existing paths. Its 11-case numerical fixture passes independent source-FMA
+oracles and matches the prior narrow output within the stated tolerance.
+On the dedicated `.158`, paired CUDA events over 512 identical F32/N1/K2560
+launches measured 7.340/7.339 ms for the old kernel and 2.099/2.098 ms for
+the candidate, about **3.50×** isolated speedup. The candidate is selected
+only for M1/N1/K≥1024 in current source; this source-selection change and its
+whole-model PP/TG and quality effect remain to be measured before SP10 closes.
+[Numeric and timing review](../evidence/qwen38-sp08-sp10-phase-20261013-r1/analysis.json).
+
+## SP08 closed: packed joint GDN/QSA decode — October 13, 2026
 
 The existing adjacent raw Q8 projection bundles now have a separate,
 admission-budgeted packed decode view when GDN or QSA decode fusion is selected.
@@ -20,10 +35,9 @@ The C17 weight owner packs each complete Q8 prefix on its ordered CUDA queue:
 N16384 qkv/z plus original F32 rates for the actual mixed GDN, or N13952 for
 the five-Q8 QSA projection. Original child spans and native prefill are kept.
 The two joined C compositions select the bundle's packed K32 view only in
-decode. The direct bench enables this candidate only with
-`--packed-joint-decode on`, derives its mask from the chosen decode fusion
-phases and reports its additional bytes separately. The default stays off
-pending SP08 acceptance.
+decode. The direct bench derives its default joint mask from selected decode
+fusion and packed dense admission; `--packed-joint-decode off` keeps the raw
+diagnostic path. The additional bytes are reported separately.
 
 Focused host contracts and ASan/UBSan cover prefix geometry, view propagation,
 budgeted allocation and retryable retirement. A fresh `.158` window built the
@@ -32,9 +46,23 @@ produce **identical BF16 output at every column** against raw K32, with 14
 independent boundary oracles. The existing typed GDN fixture passes all eight
 mixed/homogeneous phase cases. The [numeric window and independent closure](../evidence/qwen38-sp08-joint-packed-20261013-r1/remote/qwen38-sp08-joint-packed-20261013-r1/postflight.json)
 record three successful commands, absent owned processes/containers, unchanged
-model metadata and a released `.158` lease. **SP08 remains unchecked** until
-actual-model projection/path counts and independent PP/TG phase comparisons
-are verified; these synthetic fixtures are not whole-model speed evidence.
+model metadata and a released `.158` lease.
+
+A second frozen same-binary original-model window compares raw joined decode
+with packed joined decode at C1/8K physical IDs, chunk2048, capacity256K,
+KV8 and TG256, with all other compatible features unchanged. One warmup and
+three trials per arm keep **all 256 generated IDs identical** in every trial.
+Actual N16384 GDN and N13952 QSA decode bins change from `q8_mma_k32` to
+`q8_packed_k32`; their direct/captured counts are respectively 72/72 and
+24/24 per trial. Prefill FP8 dispatch, F32 rate types, MoE and graph counts
+are identical. Median PP is **1021.035→1020.709 tok/s (−0.03%)**; median
+TG is **10.309→11.441 tok/s (+10.98%)**. The exact added sidecar is
+2,059,714,560 bytes (1.92 GiB). This is the accepted 8K/C1 decode selection;
+64K/128K and cross-engine quality remain later roadmap gates. The
+[phase review](../evidence/qwen38-sp08-sp10-phase-20261013-r1/analysis.json)
+and [independent closure](../evidence/qwen38-sp08-sp10-phase-20261013-r1/remote/postflight.json)
+verify four exit-0 commands, absent owned groups/containers in two scans,
+unchanged model metadata and a released `.158` lease.
 
 ## SP07 closed: lossless packed dense Q8 decode — October 13, 2026
 

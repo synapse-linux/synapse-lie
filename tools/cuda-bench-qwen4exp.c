@@ -65,7 +65,7 @@ static void usage(FILE *out) {
           "  --packed-down-prefill on|off  SP04 Q2 down tile candidate (default off)\n"
           "  --packed-expert-decode off|gate-up|down|both  SP06 tile decode (default off)\n"
           "  --packed-dense-decode on|off  Diagnostic Q8 K32 packed override (default on)\n"
-          "  --packed-joint-decode on|off  SP08 joint Q8 decode candidate (default off)\n"
+          "  --packed-joint-decode on|off  Packed joint Q8 for selected decode fusion (default on)\n"
           "  --gdn-projection separate|prefill|decode|both  Typed Q8/F32 input projection (default separate)\n"
           "  --qsa-projection separate|prefill|decode|both  Joint Q8 input projection (default separate)\n"
           "  --io-workers N          Fixed SSD PLE read participants, 1..64 (default 4; native 64)\n"
@@ -114,6 +114,7 @@ static int options_parse(int argc,char **argv,options *out) {
         .top_p=1.0,.warmups=1,
         .repetitions=3,.timeout=3600,.io_workers=4u,.ple_read_ahead=1u,
         .packed_dense_decode=1u};
+    uint32_t packed_joint_explicit=0u;
     for(int i=1;i<argc;++i) {
         const char *key=argv[i];if(!strcmp(key,"--backend")) {if(++i>=argc||strcmp(argv[i],"antirez-q2"))return 0;continue;}
         if(!strcmp(key,"--help"))return 0;
@@ -161,6 +162,7 @@ static int options_parse(int argc,char **argv,options *out) {
             if(!strcmp(v,"on"))o.packed_joint_decode=1u;
             else if(!strcmp(v,"off"))o.packed_joint_decode=0u;
             else return 0;
+            packed_joint_explicit=1u;
         }
         else if(!strcmp(key,"--gdn-projection")) {
             if(!strcmp(v,"separate"))o.gdn_projection_fusion=0u;
@@ -207,6 +209,9 @@ static int options_parse(int argc,char **argv,options *out) {
         else if(!strcmp(key,"--timeout")&&n>=1&&n<=86400)o.timeout=(uint32_t)n;
         else return 0;
     }
+    if(!packed_joint_explicit)
+        o.packed_joint_decode=o.packed_dense_decode&&
+            !!((o.gdn_projection_fusion|o.qsa_projection_fusion)&2u);
     if(!o.model||!o.tokens||!o.context||!o.chunk||!o.outputs||
        o.chunk>o.context||o.outputs>=o.context||o.warmups+o.repetitions>128||
        (o.packed_joint_decode&&(!o.packed_dense_decode||

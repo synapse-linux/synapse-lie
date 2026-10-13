@@ -1164,7 +1164,8 @@ CUDA-event comparison is an isolated operator diagnostic.
 SP08 adds `packed_joint_decode_mask` and `packed_joint_decode_bytes` to the
 direct plan, and `packed_joint_decode_bytes` to the execution profile. These
 bytes are additional to `packed_dense_decode_bytes`; no child sidecar is
-silently reused as a joined layout. `q8_packed_k32` for N16384/N13952 will
-establish selected joint decode only after an actual-model run. Synthetic
-all-column equality and boundary oracles establish the current numerical
-candidate, without a phase-specific throughput claim.
+silently reused as a joined layout. The original-model 8K/C1 comparison
+records `q8_packed_k32` for N16384/N13952 with the same direct/captured counts
+as raw joined K32, unchanged generated IDs and 10.309→11.441 tok/s median
+decode. Synthetic all-column equality and boundary oracles provide the
+separate operator-level numerical check.

@@ -78,6 +78,44 @@ __global__ void scalar_mm(const __nv_bfloat16 *__restrict__ x,
     }
 }
 
+// The one-output decode projection otherwise leaves three of four warps idle.
+// Keep the original F16/F32 bytes and source-FMA dot product, partitioning K
+// across four warps before the final ordered four-part reduction. This path
+// does not change the wide Tensor Core or prefill policies.
+template<class Weight, bool OUTPUT_F32>
+__global__ void narrow_one_mm(const __nv_bfloat16 *__restrict__ x,
+                              const Weight *__restrict__ weights,
+                              void *__restrict__ output,
+                              uint32_t m,uint32_t k,uint32_t stride) {
+    const unsigned lane=threadIdx.x&31u,warp=threadIdx.x>>5u;
+    float accum[4]={0.f,0.f,0.f,0.f};
+    for(uint32_t col=threadIdx.x;col<k;col+=128u) {
+        const float weight=weight_float(weights[col]);
+#pragma unroll
+        for(unsigned row=0;row<4u;++row)
+            if(row<m)accum[row]=fmaf(
+                __bfloat162float(x[(uint64_t)row*stride+col]),weight,accum[row]);
+    }
+    __shared__ float partial[4][4];
+#pragma unroll
+    for(unsigned row=0;row<4u;++row) {
+        float value=accum[row];
+        for(unsigned offset=16u;offset;offset>>=1u)
+            value+=__shfl_down_sync(0xffffffffu,value,offset);
+        if(lane==0u)partial[warp][row]=value;
+    }
+    __syncthreads();
+    if(warp==0u)for(unsigned row=0;row<m;++row) {
+        float value=lane<4u?partial[lane][row]:0.f;
+        value+=__shfl_down_sync(0xffffffffu,value,2);
+        value+=__shfl_down_sync(0xffffffffu,value,1);
+        if(lane==0u) {
+            if constexpr(OUTPUT_F32)static_cast<float *>(output)[row]=value;
+            else static_cast<__nv_bfloat16 *>(output)[row]=__float2bfloat16_rn(value);
+        }
+    }
+}
+
 __device__ __forceinline__ void async_copy_16(
     void *destination, const void *source, int bytes) {
     const unsigned address = (unsigned)__cvta_generic_to_shared(destination);
@@ -410,7 +448,8 @@ static lie_status wide_prefill_dispatch(const lie_cuda_qwen4exp_scalar_mm_args *
 }
 
 static lie_status enqueue_impl(
-    const lie_cuda_qwen4exp_scalar_mm_args *a,lie_error *e,bool allow_cluster,bool allow_prefill=true) {
+    const lie_cuda_qwen4exp_scalar_mm_args *a,lie_error *e,bool allow_cluster,
+    bool allow_prefill=true,bool allow_narrow=true) {
     lie_cuda_qwen4exp_scalar_mm_sizes sizes;
     lie_status st = lie_cuda_qwen4exp_scalar_mm_validate(a, &sizes, e);
     if (st != LIE_OK) return st;
@@ -419,6 +458,28 @@ static lie_status enqueue_impl(
         sizes.block_n=64u;sizes.grid_n=(a->n+63u)/64u;
     }
     cudaStream_t stream = static_cast<cudaStream_t>(a->stream);
+    if(allow_narrow&&a->n==1u&&a->m==1u&&a->k>=1024u) {
+        if(a->weight_type==LIE_GGUF_F32) {
+            if(a->output_f32)narrow_one_mm<float,true><<<1,128,0,stream>>>(
+                static_cast<const __nv_bfloat16 *>(a->x.data),
+                static_cast<const float *>(a->weights.data),a->output.data,
+                a->m,a->k,a->input_stride);
+            else narrow_one_mm<float,false><<<1,128,0,stream>>>(
+                static_cast<const __nv_bfloat16 *>(a->x.data),
+                static_cast<const float *>(a->weights.data),a->output.data,
+                a->m,a->k,a->input_stride);
+        } else {
+            if(a->output_f32)narrow_one_mm<__half,true><<<1,128,0,stream>>>(
+                static_cast<const __nv_bfloat16 *>(a->x.data),
+                static_cast<const __half *>(a->weights.data),a->output.data,
+                a->m,a->k,a->input_stride);
+            else narrow_one_mm<__half,false><<<1,128,0,stream>>>(
+                static_cast<const __nv_bfloat16 *>(a->x.data),
+                static_cast<const __half *>(a->weights.data),a->output.data,
+                a->m,a->k,a->input_stride);
+        }
+        return cuda_result(cudaGetLastError(),e);
+    }
     if (sizes.block_n == BN) {
         bool clustered=false;
         if (a->weight_type == LIE_GGUF_F32)
@@ -462,6 +523,10 @@ extern "C" lie_status lie_cuda_qwen4exp_scalar_mm_enqueue(
     return enqueue_impl(a,e,true);
 }
 #ifdef LIE_CUDA_NUMERIC_TESTS
+extern "C" lie_status lie_test_native_mm_legacy_narrow_enqueue(
+    const lie_cuda_qwen4exp_scalar_mm_args *a,lie_error *e) {
+    return enqueue_impl(a,e,true,true,false);
+}
 extern "C" lie_status lie_test_native_mm_legacy_prefill_enqueue(
     const lie_cuda_qwen4exp_scalar_mm_args *a,lie_error *e) {
     return enqueue_impl(a,e,true,false);

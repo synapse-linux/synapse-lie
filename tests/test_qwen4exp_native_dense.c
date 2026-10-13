@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: MIT */
-/* Synthetic CUDA parity fixture for original F16/F32 wide projections. */
+/* Synthetic CUDA parity fixture for original F16/F32 wide and narrow projections. */
 #include "lie/cuda_qwen4exp_scalar_mm.h"
 #include "lie/gguf.h"
 #include <cuda_runtime_api.h>
@@ -9,6 +9,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+
+extern lie_status lie_test_native_mm_legacy_narrow_enqueue(
+    const lie_cuda_qwen4exp_scalar_mm_args *,lie_error *);
 
 static int cuda_ok(cudaError_t status, const char *where) {
     if (status == cudaSuccess) return 1;
@@ -121,6 +124,53 @@ static int run_case(uint32_t rows, uint32_t outputs, uint32_t k,
                 goto done;
             }
         }
+    if (rows == 1u && outputs == 1u && k == 2560u) {
+        const float candidate = output_f32 ? ((float *)hy)[0] : from_bf16(((uint16_t *)hy)[0]);
+        if (lie_test_native_mm_legacy_narrow_enqueue(&a,&e) != LIE_OK ||
+            !cuda_ok(cudaStreamSynchronize(stream),"legacy narrow completion") ||
+            !cuda_ok(cudaMemcpy(hy,dy,y_bytes,cudaMemcpyDeviceToHost),"legacy narrow download"))
+            goto done;
+        const float legacy = output_f32 ? ((float *)hy)[0] : from_bf16(((uint16_t *)hy)[0]);
+        const float tolerance = .0001f + fabsf(legacy) * (output_f32 ? .00002f : .008f);
+        if (!isfinite(legacy) || fabsf(candidate-legacy) > tolerance) {
+            fprintf(stderr,"narrow candidate differs from legacy type=%u: %.9g vs %.9g\n",
+                type,candidate,legacy);
+            goto done;
+        }
+        if (type == LIE_GGUF_F32 && output_f32 && !special) {
+            cudaEvent_t start = NULL,stop = NULL;
+            float elapsed[4] = {0.f};
+            if (!cuda_ok(cudaEventCreate(&start),"narrow timer start") ||
+                !cuda_ok(cudaEventCreate(&stop),"narrow timer stop")) {
+                if (start) cudaEventDestroy(start);
+                if (stop) cudaEventDestroy(stop);
+                goto done;
+            }
+            int timing_ok = 1;
+            for(unsigned pass=0;pass<4u && timing_ok;++pass) {
+                const unsigned narrow=pass&1u;
+                for(unsigned i=0;i<16u;++i) {
+                    const lie_status s=narrow?lie_cuda_qwen4exp_scalar_mm_enqueue(&a,&e):
+                        lie_test_native_mm_legacy_narrow_enqueue(&a,&e);
+                    if(s!=LIE_OK){timing_ok=0;break;}
+                }
+                if(timing_ok)timing_ok=cuda_ok(cudaStreamSynchronize(stream),"narrow warmup");
+                if(timing_ok)timing_ok=cuda_ok(cudaEventRecord(start,stream),"narrow timer begin");
+                for(unsigned i=0;i<512u && timing_ok;++i) {
+                    const lie_status s=narrow?lie_cuda_qwen4exp_scalar_mm_enqueue(&a,&e):
+                        lie_test_native_mm_legacy_narrow_enqueue(&a,&e);
+                    if(s!=LIE_OK)timing_ok=0;
+                }
+                if(timing_ok)timing_ok=cuda_ok(cudaEventRecord(stop,stream),"narrow timer end")&&
+                    cuda_ok(cudaEventSynchronize(stop),"narrow timer completion")&&
+                    cuda_ok(cudaEventElapsedTime(&elapsed[pass],start,stop),"narrow timer elapsed");
+            }
+            cudaEventDestroy(start);cudaEventDestroy(stop);
+            if(!timing_ok)goto done;
+            printf("{\"narrow_f32_k2560_ms_per_512\":{\"legacy\":[%.6f,%.6f],\"candidate\":[%.6f,%.6f]}}\n",
+                elapsed[0],elapsed[2],elapsed[1],elapsed[3]);
+        }
+    }
     ok = 1;
 done:
     if (dx) cudaFree(dx);
@@ -142,12 +192,16 @@ int main(void) {
         run_case(129u, 67u, 256u, 256u, LIE_GGUF_F16, 0u, 0u, 0u, stream) &&
         run_case(2048u, 513u, 2560u, 2560u, LIE_GGUF_F32, 1u, 1u, 0u, stream) &&
         run_case(129u, 67u, 2560u, 2560u, LIE_GGUF_F32, 0u, 0u, 0u, stream) &&
+        run_case(1u, 1u, 2560u, 2560u, LIE_GGUF_F32, 0u, 1u, 0u, stream) &&
+        run_case(1u, 1u, 2560u, 2560u, LIE_GGUF_F16, 0u, 0u, 0u, stream) &&
+        run_case(1u, 1u, 2560u, 2560u, LIE_GGUF_F32, 0u, 1u, 1u, stream) &&
+        run_case(1u, 1u, 2560u, 2560u, LIE_GGUF_F32, 0u, 1u, 2u, stream) &&
         run_case(17u, 31u, 70u, 71u, LIE_GGUF_F16, 0u, 1u, 0u, stream) &&
         run_case(1u, 67u, 256u, 256u, LIE_GGUF_F32, 1u, 1u, 1u, stream) &&
         run_case(1u, 67u, 256u, 256u, LIE_GGUF_F32, 1u, 1u, 2u, stream);
     const int sync_ok = cuda_ok(cudaStreamSynchronize(stream), "final completion");
     const int close_ok = cuda_ok(cudaStreamDestroy(stream), "stream close");
     if(ok && sync_ok && close_ok)
-        puts("{\"scope\":\"synthetic-native-f16-f32\",\"cases\":9,\"source_fma_oracles\":true,\"wide_f32_m2048\":true}");
+        puts("{\"scope\":\"synthetic-native-f16-f32\",\"cases\":13,\"source_fma_oracles\":true,\"wide_f32_m2048\":true,\"narrow_n1_k2560\":true}");
     return ok && sync_ok && close_ok ? 0 : 1;
 }

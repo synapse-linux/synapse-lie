@@ -755,7 +755,7 @@ runtime graphs borrow either view, and retires each allocation after dependent
 work. A failed retirement retains the allocation for checked retry. This
 changes no request State, KV cache, PLE/SSD ownership or reactive thread count.
 
-SP08's opt-in joint Q8 prefix is a third, separately admitted storage class.
+SP08's selected joint Q8 prefix is a third, separately admitted storage class.
 It is packed after the raw bundle uploads, before dependent runtime graphs
 borrow it, and retired before the raw bundle parent. A retirement failure
 retains the sidecar and owner for checked retry. The two joined projections

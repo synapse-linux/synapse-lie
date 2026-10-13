@@ -1,5 +1,23 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark SP08 phase and SP10 numeric window — October 13, 2026
+
+The user's active SP08–SP12 goal admitted one bounded original-model phase
+comparison and narrow native operator check on dedicated `.158`. Frozen plan
+SHA256 `dcba6fd9ccd15d142317f6629489f00ab4bc820a99e1183ebe5f2c22df7e9b68`;
+source SHA256 `d0f9eb70552cdd04c95429c45086c843b1f093536881b5428a81dcaabf1bda6e`.
+Fresh boot/GPU/model metadata, empty compute clients and the original
+66306:35395086 EX|NB lease were checked before the CUDA build. The build,
+SP10 native numeric/timing fixture, SP08 raw joined control and packed joined
+model trial all exited 0. The [review](../evidence/qwen38-sp08-sp10-phase-20261013-r1/analysis.json)
+verifies identical 256-token outputs, unchanged unrelated dispatch and graph
+counts, and phase-specific medians. The independent
+[two-scan closure](../evidence/qwen38-sp08-sp10-phase-20261013-r1/remote/postflight.json)
+finds all four owned groups/containers absent, empty GPU compute clients,
+unchanged original GGUF metadata and the original lease free. SP10's isolated
+operator result is not a whole-model gain claim. No `.157` work, model
+hash/conversion, foreign process termination or future grant occurred.
+
 ## Dedicated Spark SP08 joint Q8 numeric window — October 13, 2026
 
 The user's active SP08–SP12 goal admitted a bounded SP08 numeric/build window
