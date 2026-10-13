@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Run one frozen, isolated original-GLM 16K BAAB comparison on .157."""
+"""Run a frozen GLM model comparison or bounded operator scan on .157."""
 
 import base64
 import datetime as dt
@@ -248,7 +248,18 @@ def remote():
         assert sha(predecessor_strong.read_bytes()) == predecessor_strong_sha
         assert plan["run_id"] == RUN_ID and plan["host"] == "192.168.5.157"
         assert Path(plan["predecessor"]["strong_closure_path"]) == predecessor_strong
-        assert len(plan["commands"]) == 4 and len(plan["input_preflights"]) == 2
+        if plan["schema"] == "synapse-lie.glm53-incremental-core16k-plan.v1":
+            assert len(plan["commands"]) == 4 and len(plan["input_preflights"]) == 2
+        elif plan["schema"] == "synapse-lie.glm53-q8-solution-scan-plan.v1":
+            assert len(plan["binaries"]) == 1 and not plan["inputs"]
+            assert len(plan["commands"]) == 2 and len(plan["input_preflights"]) == 1
+            assert plan["input_preflights"][0]["argv"] == [
+                "candidate/glm53-q8-rocblas-scan", "--build-info"]
+            assert [command["argv"] for command in plan["commands"]] == [
+                ["candidate/glm53-q8-rocblas-scan", "--shape", "k4096-m8192"],
+                ["candidate/glm53-q8-rocblas-scan", "--shape", "k8192-m4096"]]
+        else:
+            raise ValueError("unsupported frozen GLM window schema")
         assert sha(registry.read_bytes()) == plan["previous_registry_sha256"]
         assert plan["runner_sha256"] == sha(bundle["runner_source"].encode())
         assert plan["reviewer_sha256"] == sha(bundle["review_source"].encode())

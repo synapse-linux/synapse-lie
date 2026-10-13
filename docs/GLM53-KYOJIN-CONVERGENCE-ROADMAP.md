@@ -32,6 +32,9 @@ its 3.096 s F16 GEMM must improve at least 40.5% merely to offset the
 1.255 s full-operator deficit against native Q8. An operator-only solution
 scan on the two reached original-Q8 shapes comes before another full-model
 window. Kyojin's improvement on EXL3 cannot be credited to these shapes.
+The [bounded operator probe](GLM53-Q8-ROCBLAS-SCAN.md) now implements that
+scan with LIE's exact GEMM layout and an independent result reviewer;
+its local GPU-masked build passes and the `.157` measurement is pending.
 
 The next isolated KDA transfer is `LIE_GLM53_KDA_QKV_F16`: retain original
 Q4_K Q/K and Q8_0 V weights, using pinned MMQ and Q8_1/BK4 WMMA respectively,
