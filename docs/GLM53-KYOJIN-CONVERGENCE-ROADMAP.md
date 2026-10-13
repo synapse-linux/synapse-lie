@@ -177,7 +177,10 @@ screen; do not re-run a workload just to repair its local evidence path.
    so it does not measure the selected BM128/BN128 tile. A separate opt-in
    BN128 ring now has a GPU-masked Release build: only the paired-IQ2
    BM128/BN128 device symbol changes, with 143→147 VGPR, zero spills and
-   unchanged 32 static WMMA instructions. It remains OFF until a matched
+   unchanged 32 static WMMA instructions. Its [ISA audit](../config/glm53-iq2-prefetch-bn128-load-isa-20261013-r1.json)
+   finds global rather than flat loads in both arms, so Kyojin's explicit
+   global-address-space trick is already realized in this compiled path.
+   It remains OFF until a matched
    original-model ABBA PP test. The
    [frozen-input draft](../config/glm53-iq2-prefetch-bn128-core16k-157-20261013-r1-draft.json)
    and independent reviewer are ready locally; the draft awaits fresh `.157`

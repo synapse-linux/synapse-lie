@@ -1,0 +1,45 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "arms": {
+    "candidate": {
+      "binary": "run/glm53-iq2-prefetch-bn128-local-20261013/synapse-lie-bench",
+      "binary_sha256": "b9318538ca538926711fa9cca7dd6bfe761c930991d2f5e3cd871245e37588bb",
+      "buffer_load": 0,
+      "flat_load": 0,
+      "global_load": 45,
+      "registers": {
+        "group_segment_fixed_size": 42240,
+        "private_segment_fixed_size": 0,
+        "sgpr_count": 44,
+        "sgpr_spill_count": 0,
+        "vgpr_count": 147,
+        "vgpr_spill_count": 0
+      },
+      "s_waitcnt_lgkmcnt_0": 68,
+      "target_symbol_sha256": "60e96bce1cef5842afab218e99563ed689aed8970d00807f5b7412722b46216d"
+    },
+    "control": {
+      "binary": "run/glm53-iq2-prefetch-bn128-off-local-20261013/synapse-lie-bench",
+      "binary_sha256": "b5e982e6ee2f06de7223dae5ce96f23c141446e2e2f3f9ec24116d75b26b8043",
+      "buffer_load": 0,
+      "flat_load": 0,
+      "global_load": 44,
+      "registers": {
+        "group_segment_fixed_size": 42240,
+        "private_segment_fixed_size": 0,
+        "sgpr_count": 42,
+        "sgpr_spill_count": 0,
+        "vgpr_count": 143,
+        "vgpr_spill_count": 0
+      },
+      "s_waitcnt_lgkmcnt_0": 68,
+      "target_symbol_sha256": "3e70aabf24b2d77f8bfffb532bf245ddf1b77eb2dc660285cf6e63db371b09e2"
+    }
+  },
+  "audit_source_sha256": "ee4f4b2c3d123a0497c78783c0bb67c7f5aabbeb8275e8988fb932dfc57efcba",
+  "gpu_run": false,
+  "interpretation": "Both arms use global loads and no flat loads for this complete kernel. The Kyojin global-address-space optimization is already present in generated LIE code; adding an explicit address-space cast for this path has no established benefit. Only original-model ABBA can determine whether depth-two prefetch is faster.",
+  "method": "llvm-objdump disassembly of only RoutedF16GEMMKernel<IQ2_XXS,128,128,2,true>; counts are static opcodes, not dynamic traffic or performance",
+  "model_opened": false,
+  "schema": "synapse-lie.glm53-iq2-prefetch-bn128-load-isa.v1"
+}

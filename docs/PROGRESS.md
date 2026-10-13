@@ -11969,3 +11969,11 @@ and timing parsing only and is not a performance result for this candidate.
 The draft deliberately has no predecessor, registry hash, coordination record
 or model witness. It cannot be admitted or run until the current Q2 `.157`
 window closes and those fields are verified and frozen for a new GLM window.
+The Kyojin `mpw2x` source also avoids generic flat weight loads because its
+LDS wait could otherwise drain those outstanding loads. The reached LIE
+BM128/BN128 kernel already emits global loads in both arms: 44 OFF and 45 ON,
+with zero flat loads and the same 68 static `lgkmcnt(0)` waits. An explicit
+address-space cast has no demonstrated work left to do on this kernel; the
+raw-group ring still needs its original-model timing. These are static ISA
+counts, not memory-traffic or latency measurements.
+[ISA receipt](../config/glm53-iq2-prefetch-bn128-load-isa-20261013-r1.json).
