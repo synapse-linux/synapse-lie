@@ -1,5 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM selected-composition kernel profile — 2026-10-13
+
+Two diagnostic 16K C1 original-Q2 traces of the selected 454.048 PP / 13.553
+AR TG tok/s binary completed on `.157`; both commands, independent review and
+external release verification exited 0. All 58 collection hashes passed.
+Current prefill kernel cost is led by routed IQ2 6.394 s, dense Q8 I8 4.431 s,
+DSA PV 4.044 s, routed Q2 down 3.914 s and KDA 3.891 s. Wave top-8 itself is
+now 0.00857 s across 336 calls. The decode Q8 family costs 3.879 s including
+3.181 s in four `q8_decode_pipeline` shapes; scalar top-8 costs 0.616 s.
+These are instrumented kernel times, not another PP/TG benchmark. The first
+profile plan stopped before admission/stage on a legacy receipt field; its
+failure is preserved and the corrected r2 run is complete. Strong closure
+SHA256 `cb2ffff161955dea251c4eaff3dff881906f83d54fe9563dccb78aa416a983d4`;
+release SHA256 `6c43d53c9023d6befc17606ae219e76a3b66788510bc86aeb8941a0502a112a8`.
+[Full cost and priority analysis](GLM53-CURRENT-PROFILE-20261013.md),
+[machine-readable result](../config/glm53-current-prefill-profile16k-157-20261013-r2-results.json).
+
 ## GLM batched router top-8 wave candidate — 2026-10-13
 
 The saved 16K trace assigns 1.054 s to a single-thread-per-token corrected

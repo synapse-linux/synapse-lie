@@ -9,6 +9,12 @@ throughput are not assumed to transfer unchanged. Its scheduling, tiling,
 weight reuse, shape selection and speculative execution are hypotheses to
 adapt to the original Q2/Q8 block formats and measure in LIE.
 
+The latest [selected-binary 16K kernel profile](GLM53-CURRENT-PROFILE-20261013.md)
+places routed IQ2, dense Q8, sparse PV, routed Q2_K and KDA at the front of
+prefill work. Decode is led by original-Q8 pipelines; its scalar top-8 router
+is a separate 0.616 s target. The profile is diagnostic; the uninstrumented
+454.048 PP / 13.553 AR TG tok/s pair below remains the rate reference.
+
 The BM128/BN128 paired prefill candidate changes row ownership and token width
 while retaining the original IQ2/Q2 bytes and decode dispatch. Its matched
 original-Q2 16K screen measured **437.208→438.233 PP tok/s (+0.234%)** with

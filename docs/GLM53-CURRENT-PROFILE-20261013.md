@@ -1,0 +1,66 @@
+<!-- SPDX-License-Identifier: MIT -->
+# GLM Q2: cost of the selected 454 tok/s composition
+
+Two `rocprofv3` traces on `.157` used the exact selected original-antirez-Q2
+`synapse-lie-bench` binary, 16,384 physical prompt IDs, C1, chunk2048,
+context16512, TG128, cache off and ordinary autoregressive decode. The
+instrumented requests are **diagnostic kernel attribution**. The separate
+unprofiled ABBA comparison remains the rate reference: **454.048 PP and
+13.553 AR TG tok/s** for its candidate arm. Both profile commands, independent
+review and external release verification exited 0. The local 27 MB compressed
+archive preserves the raw 270 MB evidence; all 58 collection hashes were
+verified against the archive and pinned local inputs.
+
+| Prefill kernel family | Mean seconds/request | Share of 35.843 s kernel sum | Next Kyojin transfer to test on original blocks |
+| --- | ---: | ---: | --- |
+| Routed IQ2_XXS gate/up | 6.394 | 17.8% | Reuse original-format weight and activation fragments across expert output rows; inspect register/load scheduling at the reached BN128 tile. |
+| Dense Q8_0 I8 WMMA | 4.431 | 12.4% | Tune actual M/N/K shapes and block-scale reuse, including packing cost. |
+| DSA sparse PV | 4.044 | 11.3% | Reuse value fragments across heads/queries and reduce LDS/probability traffic beyond the already selected double buffer. |
+| Routed Q2_K down | 3.914 | 10.9% | Adapt Kyojin's output-tile ownership and activation reuse to the selected packed BN64 original-Q2_K reader. |
+| Flash chunk KDA | 3.891 | 10.9% | Target `finish` (about 1.156 s) and the intra/off inverse (about 1.022 s) with fewer intermediate passes. |
+| mHC and normalization | 2.958 | 8.3% | Remove remaining prefill materialization after the selected apply→mix route. |
+| Q4_K projections | 2.789 | 7.8% | Adapt load/unpack scheduling to the original Q4_K role; retain its weight format. |
+| DSA sparse QK | 2.177 | 6.1% | Reuse selected key fragments and consider a bounded QK/PV tile only after counting its scratch/LDS cost. |
+
+The wave top-8 router now costs **0.00857 s for 336 calls** in these traces.
+The older 428.6 tok/s binary spent 1.054 s in its scalar prefill router.
+The matched unprofiled pair saved 1.002 s whole-prefill latency, so another
+standalone prefill top-8 rewrite has little remaining ceiling. The profile
+still spends about 0.623 s in the distinct F32 router **matrix** operation;
+that is a separate candidate.
+
+| Decode kernel family | Mean seconds/request | Next isolated test |
+| --- | ---: | --- |
+| Q8_0 pipeline, K4096/8192/16384/2048 | 3.181 | Keep the selected two-group route; test a different activation/block-scale reuse mechanism for the reached shapes. |
+| Other Q8 vectors | 0.698 | Distinguish their roles and share prepared activation where compatible. |
+| Routed IQ2_XXS vectors | 1.354 | Adapt original-IQ2 load reuse and address work to single-token vectors. |
+| Q4_K vectors | 0.788 | Inspect unpack/scale reuse by role. |
+| Scalar expert top-8 | 0.616 | Compare a **separate decode-only** one-wave launch against the scalar control; keep it off until AR TG is measured. |
+| BF16/F32 vectors | 0.605 | Reduce repeated projection/materialization only at reached shapes. |
+| Routed Q2_K vectors | 0.548 | Reuse original-Q2 scales and routed metadata. |
+| mHC and normalization | 0.403 | Retain the selected decode fusion; isolate any remaining consumer pass. |
+
+The four Q8 pipeline shapes plus other Q8 vectors cost about **3.879 s**, or
+43.4% of the **8.940 s** decode kernel sum. The generic classifier reports the
+pipeline under “Other”; this table uses the actual kernel names. The wave
+router remains prefill-only in the selected profile, so its scalar decode
+cost is real and has a separate potential improvement. Earlier K4096 and
+K8192/16384 triple-lookahead variants regressed matched AR TG; repeat neither
+unchanged.
+
+The 600 PP tok/s 16K milestone still requires **8.778 s** less prefill
+latency from the 454.048 tok/s measured point. The kernel figures rank work;
+they are not savings that can be added or subtracted directly from the
+unprofiled timer. The latest composition has no matched 128K profile yet.
+
+The first profile plan stopped before stage/admission because its copied
+runner expected a `future_grant` field in an older strong-closure format.
+Its five locks were released and the registry remained unchanged. The r2
+runner verifies that field in the signed release receipt, then completed its
+full window. Strong closure SHA256
+`cb2ffff161955dea251c4eaff3dff881906f83d54fe9563dccb78aa416a983d4`;
+five-FD release SHA256
+`6c43d53c9023d6befc17606ae219e76a3b66788510bc86aeb8941a0502a112a8`.
+[Machine-readable costs](../config/glm53-current-prefill-profile16k-157-20261013-r2-results.json),
+[canonical rate pair](../config/glm53-route-top8-wave-core16k-157-20261013-r1-results.json),
+[profile plan](../config/glm53-current-prefill-profile16k-157-20261013-r2-plan.json).

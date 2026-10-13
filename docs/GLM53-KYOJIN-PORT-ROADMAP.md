@@ -14,6 +14,14 @@ full kernel name, both trace costs, call count and assigned intervention.
 For the end-to-end sequence to Kyojin's PP and decode rates, see the separate
 [convergence roadmap](GLM53-KYOJIN-CONVERGENCE-ROADMAP.md).
 
+The [October 13 selected-composition profile](GLM53-CURRENT-PROFILE-20261013.md)
+supersedes the saved 428.6-tok/s cost **ranking** for near-term work: routed
+IQ2 6.394 s, dense Q8 I8 4.431 s, sparse PV 4.044 s, routed Q2_K 3.914 s
+and KDA 3.891 s lead 16K prefill. Q8 decode kernels and vectors total 3.879
+s; scalar decode top-8 still costs 0.616 s and warrants its own AR test.
+The 89-row map below remains the historical complete trace, not a profile of
+the selected 454.048-tok/s binary.
+
 **Performance update, October 13:** the pre-BN128 composition measured 436.074
 PP / 13.599 AR TG tok/s; historical October 11 reference was 428.599 /
 12.195, using medians for both. The observed +11.52% TG progress is retained.

@@ -1,5 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The selected-binary GLM original-Q2 diagnostic profile
+`glm53-current-prefill-profile16k-157-20261013-r2` is strongly closed.
+Frozen plan SHA256 is
+`c64b5548d26af14c8b2152cf61a14051c0c34beb64f7b7caa13b46f2bee3d144`.
+Two 16K C1 rocprof traces, two masked preflights and independent review exited
+0; all 58 collection hashes verify. Five original FDs were held before stage
+through collection, review and two empty retirement scans. Strong closure
+SHA256 is
+`cb2ffff161955dea251c4eaff3dff881906f83d54fe9563dccb78aa416a983d4`;
+five-FD release SHA256 is
+`6c43d53c9023d6befc17606ae219e76a3b66788510bc86aeb8941a0502a112a8`.
+External verification exited 0: owned PID/start/groups absent, KFD empty,
+ports 8000/19880 free, model metadata unchanged and all five locks
+reacquired/released. Q2/main, Qwen3.6 and Point received START/FINE notices.
+No GLM `.157` job, FD, lease, waiter, reservation or future grant remains.
+The r1 preflight stopped before admission or stage on a legacy strong-receipt
+field and did not change the registry; its failure is retained locally.
+[Result](../config/glm53-current-prefill-profile16k-157-20261013-r2-results.json).
+
 The GLM original-Q2 wave top-8 16K screen
 `glm53-route-top8-wave-core16k-157-20261013-r1` is strongly closed.
 Frozen plan SHA256 is
