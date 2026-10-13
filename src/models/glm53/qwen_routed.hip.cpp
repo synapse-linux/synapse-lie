@@ -36,6 +36,9 @@
 #ifndef LIE_GLM53_IQ2_SPLIT_PROJECTIONS
 #define LIE_GLM53_IQ2_SPLIT_PROJECTIONS 0
 #endif
+#ifndef LIE_GLM53_IQ2_SORTED_INPUT
+#define LIE_GLM53_IQ2_SORTED_INPUT 0
+#endif
 
 namespace glm53_qwen_routed {
 enum class WeightType : std::uint32_t {
@@ -130,6 +133,20 @@ __global__ void narrow(const float *input,__half *out,size_t count) {
     const size_t i=size_t(blockIdx.x)*blockDim.x+threadIdx.x;
     if(i<count)out[i]=__float2half_rn(input[i]);
 }
+#if LIE_GLM53_IQ2_SORTED_INPUT
+/* Write compact expert-rank rows into the existing expert-output buffer.
+ * Its consumer (Q2 down) runs after paired IQ2 and overwrites the buffer.
+ * Invalid padded rows stay zero; the routed kernel skips their WMMA work. */
+__global__ void sorted_narrow(const float *input,const int32_t *rows_in,
+    __half *out,size_t rows,size_t cols) {
+    const size_t row=blockIdx.x;
+    if(row>=rows)return;
+    const int32_t src=rows_in[row];
+    for(size_t c=threadIdx.x;c<cols;c+=blockDim.x)
+        out[row*cols+c]=src<0?__float2half(0.0F):
+            __float2half_rn(input[size_t(src)*cols+c]);
+}
+#endif
 #if LIE_GLM53_IQ2_SPLIT_PROJECTIONS
 /* Kyojin's projection/activation boundary adapted to original IQ2_XXS.
  * Gate is written in-place into the existing F32 middle allocation; the
@@ -150,7 +167,8 @@ __global__ void split_swiglu(float *gate,const float *up,size_t count) {
 }
 #endif
 static int prepare(hipStream_t stream,const lie_glm53_routed_plan &p,
-    const lie_glm53_mmq_routes &r,const void *maps,const float *input,void *scratch) {
+    const lie_glm53_mmq_routes &r,const void *maps,const float *input,void *scratch,
+    bool narrow_input=true) {
     auto at=[&](size_t n){return static_cast<char *>(scratch)+n;};
     auto read=[&](size_t n){return reinterpret_cast<const int32_t *>(static_cast<const char *>(maps)+n);};
     auto *bounds=reinterpret_cast<int32_t *>(at(p.bounds_offset));
@@ -181,17 +199,19 @@ static int prepare(hipStream_t stream,const lie_glm53_routed_plan &p,
             read(r.bounds_offset),bounds,read(r.ids_src_offset),read(r.ids_dst_offset),tokens,slots);
         rc=hipGetLastError();if(rc!=hipSuccess)return int(rc);
     }
-    hipLaunchKernelGGL(narrow,dim3((size_t(p.tokens)*p.hidden+255)/256),dim3(256),0,stream,
-        input,half_input,size_t(p.tokens)*p.hidden);
-    rc=hipGetLastError();if(rc!=hipSuccess)return int(rc);
+    if(narrow_input) {
+        hipLaunchKernelGGL(narrow,dim3((size_t(p.tokens)*p.hidden+255)/256),dim3(256),0,stream,
+            input,half_input,size_t(p.tokens)*p.hidden);
+        rc=hipGetLastError();if(rc!=hipSuccess)return int(rc);
+    }
     return int(hipSuccess);
 }
-template<int BN,bool kHalfMid=false> static void pair(hipStream_t stream,const lie_glm53_routed_plan &p,
+template<int BN,bool kHalfMid=false,bool kSortedInput=false> static void pair(hipStream_t stream,const lie_glm53_routed_plan &p,
     const void *gate,const void *up,const __half *input,const int32_t *tiles,
     const int32_t *bounds,const int32_t *tokens,const int32_t *slots,float *out) {
 #if LIE_GLM53_IQ2_PAIR_BM256
     if constexpr(BN==64 || BN==80) {
-        hipLaunchKernelGGL((RoutedF16GEMMKernel<WeightType::kIQ2_XXS,256,BN,2,true,false,false,kHalfMid>),
+        hipLaunchKernelGGL((RoutedF16GEMMKernel<WeightType::kIQ2_XXS,256,BN,2,true,false,false,kHalfMid,8,kSortedInput>),
             dim3((p.ff+127)/128,p.pair_capacity),dim3(256),0,stream,
             gate,input,tiles,bounds,tokens,slots,nullptr,
             kHalfMid?nullptr:out,kHalfMid?reinterpret_cast<__half *>(out):nullptr,
@@ -199,7 +219,7 @@ template<int BN,bool kHalfMid=false> static void pair(hipStream_t stream,const l
         return;
     }
 #endif
-    hipLaunchKernelGGL((RoutedF16GEMMKernel<WeightType::kIQ2_XXS,128,BN,2,true,false,false,kHalfMid>),
+    hipLaunchKernelGGL((RoutedF16GEMMKernel<WeightType::kIQ2_XXS,128,BN,2,true,false,false,kHalfMid,8,kSortedInput>),
         dim3((p.ff+63)/64,p.pair_capacity),dim3(256),0,stream,
         gate,input,tiles,bounds,tokens,slots,nullptr,
         kHalfMid?nullptr:out,kHalfMid?reinterpret_cast<__half *>(out):nullptr,
@@ -208,7 +228,15 @@ template<int BN,bool kHalfMid=false> static void pair(hipStream_t stream,const l
 template<int BN> static void pair_phase(hipStream_t stream,const lie_glm53_routed_plan &p,
     const void *gate,const void *up,const __half *input,const int32_t *tiles,
     const int32_t *bounds,const int32_t *tokens,const int32_t *slots,float *out,
-    bool half_mid) {
+    bool half_mid,bool sorted_input) {
+#if LIE_GLM53_IQ2_SORTED_INPUT
+    if constexpr(BN==128)if(sorted_input) {
+        pair<BN,false,true>(stream,p,gate,up,input,tiles,bounds,tokens,slots,out);
+        return;
+    }
+#else
+    (void)sorted_input;
+#endif
 #if LIE_GLM53_IQ2_HALF_MID
     if(half_mid) {
         pair<BN,true>(stream,p,gate,up,input,tiles,bounds,tokens,slots,out);
@@ -309,8 +337,20 @@ extern "C" int lie_glm53_qwen_routed_launch(void *opaque,const lie_glm53_routed_
     auto *half_input=reinterpret_cast<__half *>(at(p.half_offset));
     auto *scaled=reinterpret_cast<__half *>(at(p.scaled_offset));
     auto *inverse=reinterpret_cast<float *>(at(p.inverse_offset));
-    hipError_t rc=static_cast<hipError_t>(prepare(stream,p,r,maps,input,scratch));
+    const bool sorted_input=LIE_GLM53_IQ2_SORTED_INPUT && p.tokens>=1024 &&
+        p.pair_tile==128 && p.output_bytes/2>=size_t(p.compact_rows)*p.hidden;
+    hipError_t rc=static_cast<hipError_t>(prepare(stream,p,r,maps,input,scratch,
+        !sorted_input));
     if(rc!=hipSuccess)return int(rc);
+    if(sorted_input) {
+#if LIE_GLM53_IQ2_SORTED_INPUT
+        hipLaunchKernelGGL(sorted_narrow,dim3(p.compact_rows),dim3(256),0,stream,
+            input,tokens,reinterpret_cast<__half *>(output),p.compact_rows,p.hidden);
+        rc=hipGetLastError();if(rc!=hipSuccess)return int(rc);
+#endif
+    }
+    const __half *pair_input=sorted_input?
+        reinterpret_cast<const __half *>(output):half_input;
     const bool split_mid=LIE_GLM53_IQ2_SPLIT_PROJECTIONS && p.tokens>16 &&
         p.pair_tile==128;
     const bool half_mid=LIE_GLM53_IQ2_HALF_MID && p.tokens>16 && !split_mid;
@@ -327,18 +367,18 @@ extern "C" int lie_glm53_qwen_routed_launch(void *opaque,const lie_glm53_routed_
 #else
     (void)split_mid;
 #endif
-    if(p.pair_tile==16)pair_phase<16>(stream,p,gate,up,half_input,pt,bounds,tokens,slots,mid,half_mid);
-    else if(p.pair_tile==48)pair_phase<48>(stream,p,gate,up,half_input,pt,bounds,tokens,slots,mid,half_mid);
+    if(p.pair_tile==16)pair_phase<16>(stream,p,gate,up,pair_input,pt,bounds,tokens,slots,mid,half_mid,sorted_input);
+    else if(p.pair_tile==48)pair_phase<48>(stream,p,gate,up,pair_input,pt,bounds,tokens,slots,mid,half_mid,sorted_input);
 #if LIE_GLM53_IQ2_PAIR_ADAPTIVE
-    else if(p.pair_tile==64)pair_phase<80>(stream,p,gate,up,half_input,pt,bounds,tokens,slots,mid,half_mid);
+    else if(p.pair_tile==64)pair_phase<80>(stream,p,gate,up,pair_input,pt,bounds,tokens,slots,mid,half_mid,sorted_input);
 #endif
 #if LIE_GLM53_IQ2_PAIR80
-    else if(p.pair_tile==80)pair_phase<80>(stream,p,gate,up,half_input,pt,bounds,tokens,slots,mid,half_mid);
+    else if(p.pair_tile==80)pair_phase<80>(stream,p,gate,up,pair_input,pt,bounds,tokens,slots,mid,half_mid,sorted_input);
 #endif
 #if LIE_GLM53_IQ2_PAIR_BN128
-    else if(p.pair_tile==128)pair_phase<128>(stream,p,gate,up,half_input,pt,bounds,tokens,slots,mid,half_mid);
+    else if(p.pair_tile==128)pair_phase<128>(stream,p,gate,up,pair_input,pt,bounds,tokens,slots,mid,half_mid,sorted_input);
 #endif
-    else pair_phase<64>(stream,p,gate,up,half_input,pt,bounds,tokens,slots,mid,half_mid);
+    else pair_phase<64>(stream,p,gate,up,pair_input,pt,bounds,tokens,slots,mid,half_mid,sorted_input);
     rc=hipGetLastError();if(rc!=hipSuccess)return int(rc);
 #if LIE_GLM53_IQ2_HALF_MID
     if(half_mid)

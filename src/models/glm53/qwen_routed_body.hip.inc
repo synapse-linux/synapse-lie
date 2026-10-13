@@ -129,7 +129,7 @@ __device__ __forceinline__ void Iq2HalfBytesToHalves(
 
 template<WeightType kType, int BM, int BN, int BK, bool kPair = false,
          bool kPacked = false, bool kScaled = false, bool kStoreHalf = false,
-         int kWaves = 8>
+         int kWaves = 8, bool kSortedInput = false>
 __launch_bounds__(kWaves * 32) __global__ void RoutedF16GEMMKernel(
     const void* __restrict__ w,
     const std::conditional_t<kType == WeightType::kQ2_K && !kScaled, float,
@@ -163,6 +163,7 @@ __launch_bounds__(kWaves * 32) __global__ void RoutedF16GEMMKernel(
   static_assert(!kStoreHalf || kScaled ||
                 (kType == WeightType::kIQ2_XXS && kPair && !kPacked));
   constexpr bool kIQ2 = kType == WeightType::kIQ2_XXS;
+  static_assert(!kSortedInput || (kIQ2 && kPair && BM == 128 && BN == 128));
   constexpr bool kPairWaveLocal =
       LIE_GLM53_IQ2_PAIR_WAVE_EPILOGUE && kIQ2 && kPair && !kStoreHalf &&
       BM == 128 && BN == 128;
@@ -354,7 +355,8 @@ __launch_bounds__(kWaves * 32) __global__ void RoutedF16GEMMKernel(
     const int c_row = t_local + t;
     const std::int32_t src = (chunk < kActChunks && t < task_rows &&
                               c_row < bucket_rows)
-                                 ? rows_in[bucket_begin + c_row]
+                                 ? (kSortedInput ? bucket_begin + c_row
+                                                 : rows_in[bucket_begin + c_row])
                                  : -1;
     if constexpr (kWaves == 4)
       a_index[i] = src;
