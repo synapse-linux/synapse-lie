@@ -175,6 +175,13 @@ its programs are in `build/strix-point/`. The command fetches the pinned provide
 source, builds the HIP backend and LIE, and reuses a verified provider on repeat
 builds. It does not download model weights. See [build instructions](docs/guides/BUILD.md)
 for dependencies, advanced options, the Gufo comparison control and CPU tests.
+**Spark Q2 quality status (October 13):** the current throughput baseline and
+shared-Q8 vector candidate both fail four paired text-quality checks at2048
+input tokens; the copy-quote case also fails with FP8 prefill disabled. Their
+reported PP/TG values measure execution speed, not usable
+text-generation quality. Candidate promotion is withheld while the common
+numerical path is diagnosed; see the [failure evidence](docs/PROGRESS.md#sp16-text-quality-failure-in-both-spark-q2-paths--october-13-2026).
+
 On DGX Spark, `make spark` compiles the headless CUDA inference client and the
 Antirez Q2 GGUF/operator path for SM 12.1 into `build/spark/`. This executes
 through `synapse-lie-bench`; the Spark executor is not yet connected to HTTP. The model's FFN

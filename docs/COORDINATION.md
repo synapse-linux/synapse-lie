@@ -1,5 +1,25 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark text-quality diagnosis — October 13, 2026
+
+The four paired exact2048 recipe quality cases completed under plan
+`428ff194c6b7f9eb3c075ac1da6bbb1960458c2dbad632f66ef3a23df8a2bf78`.
+All eight commands exit0 but both arms fail semantic acceptance. Collected
+hashes verify; independent closure
+`0d5dd32eba92d21adafd32985e2b4bc78732bc456e792c902d74a1e38a3b939e`
+confirms two empty owned-process/container/compute scans, unchanged model
+metadata and released original lease.
+
+The subsequent one-case native-prefill diagnostic, plan
+`ede35b106a6b171c7b9ab586a0d734bc4cf11ea92ae67bb9b3ac97cfa2e63e44`,
+reacquires original66306:35395086 EX|NB custody and also exits0 while failing
+the text task. FP8 budget/dispatch are zero. Its independent closure
+`cc1257629c0459edb05524e42e01558f654f8922ffd7cc737ab365b6daa92896`
+confirms two empty owned-resource/compute scans, unchanged model metadata and
+lease release. No `.157` use, tensor payload hash, model conversion, foreign
+termination, remaining owned job/reservation or future grant. Tokenizer ID
+verification read only4,851,673 GGUF metadata bytes, not tensor data.
+
 ## Dedicated Spark shared Q8 vector qualification — October 13, 2026
 
 Plan `049117323f77bb89097b59db9f8ba5c7110ff1fba67cf260b5368488cf86979c`

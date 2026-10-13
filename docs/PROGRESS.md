@@ -3,6 +3,48 @@
 # Development progress
 
 
+## SP16 text-quality failure in both Spark Q2 paths — October 13, 2026
+
+**The current Spark Q2 timing baseline is not qualified for usable text
+inference.** Four paired natural-language checks fail in both the accepted
+throughput baseline and shared-Q8 vector candidate. Neither answers the task;
+responses are incoherent token fragments and repeated punctuation, with no
+`im_end` within512 generated tokens. The exact-copy task fails in both arms.
+The candidate is not promoted, and the common numerical path needs diagnosis
+before further performance promotion. Earlier PP/TG results remain measured
+execution rates, not proof of correct language-model behavior.
+
+Inputs reuse the four pinned TensorFold recipe `NATURAL` questions, prefixed
+by that recipe's seeded prose to produce exactly2048 physical prompt tokens,
+chunk2048. The unchanged checkpoint chat template disables thinking. This is
+a documented fixed2K adaptation, not the unmodified upstream suite. Offline
+tokenizer verification matches all248077 available token IDs to the GGUF token
+metadata (248320 padded vocabulary), reading4,851,673 metadata bytes and no
+tensor payload. There are no unknown output IDs. The eight runs use existing
+binaries, all compatible features, zero warmups and one512-token continuation;
+they are quality checks, not new throughput comparisons.
+
+The observed LIE failure appears in both paths from the beginning of generation, so it
+cannot be attributed solely to the new shared-Q8 decode reduction. The identical
+copy-quote case also fails after disabling only FP8 prefill:512 incoherent
+outputs, no `im_end`, no requested sentence. The plan and resolved dispatch
+confirm a zero FP8 budget and no FP8 kernel selection. FP8 is therefore not the
+sole cause. Next diagnosis must locate the first divergence in the common
+forward against the pinned reference on the same GGUF, rather than assuming
+a tokenizer issue or attributing failure to the new decode candidate. A good
+reference output on this exact checkpoint has not yet been established here.
+Native diagnostic evidence:
+`evidence/qwen38-ds4-native-prefill-quality2048-20261013-r1/analysis.json`;
+plan `ede35b106a6b171c7b9ab586a0d734bc4cf11ea92ae67bb9b3ac97cfa2e63e44`;
+independent closure `cc1257629c0459edb05524e42e01558f654f8922ffd7cc737ab365b6daa92896`.
+Evidence: `evidence/qwen38-ds4-shared-quality2048-20261013-r1/` contains frozen
+prompts, tokenizer mapping verification, decoded responses and semantic review.
+Plan `428ff194c6b7f9eb3c075ac1da6bbb1960458c2dbad632f66ef3a23df8a2bf78`;
+independent closure `0d5dd32eba92d21adafd32985e2b4bc78732bc456e792c902d74a1e38a3b939e`.
+The command exits are0, but semantic acceptance is **FAIL for both arms**.
+SP16 and default promotion remain open; component numeric checks are not
+relabelled as original-model quality acceptance.
+
 ## SP07 per-projection packed Q8 attribution — October 13, 2026
 
 The complete packed-Q8 candidate was profiled once at physical2048/chunk2048,
