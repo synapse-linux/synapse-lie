@@ -12874,5 +12874,9 @@ and preserve the selected 481.909-tok/s checkpoint. The Gufo skill's
 ragged-shape guidance identified a reached candidate, but the full-model
 test rejects this implementation. Static 143→256 VGPR/thread is a possible
 explanation, not a measured bottleneck. Inspect an eight-only form statically
-before another full-model window. [Result](../config/glm53-iq2-live-tiles-core16k-157-20261013-r1-results.json),
+before another full-model window. The eight-only object lowers static VGPR
+from 256 to 191 and body size from 30,288 to 23,188 bytes, while retaining
+the selected body's 42,240-byte LDS footprint. It is not yet linked or
+measured with original weights. [Result](../config/glm53-iq2-live-tiles-core16k-157-20261013-r1-results.json),
+[eight-only static audit](../config/glm53-iq2-live8-static-20261013-r2.json),
 [mechanism](GLM53-IQ2-LIVE-TILES.md).

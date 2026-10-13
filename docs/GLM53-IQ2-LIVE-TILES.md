@@ -100,7 +100,15 @@ and external keeper scans passed. No numerical quality gate was used.
 The branch frequency and static resource difference do not establish why the
 candidate lost. A narrower eight-tile-only form would cover 26,767 of the
 94,450 observed tasks (28.340%) without duplicating the six/seven branches.
-First compare its generated VGPR, LDS and ISA against the selected body under
-GPU-masked compilation. A full-model test is justified only if that codegen
-addresses a specific cost; otherwise return to decoder/scale and activation
-traffic on the already reached original-IQ2 path.
+An [eight-only source patch](../experiments/glm53-iq2-live8-only.patch)
+compiled with the same gfx1151 Release flags and GPU visibility masked.
+Its [static audit](../config/glm53-iq2-live8-static-20261013-r2.json)
+reports **191 VGPR/thread**, 42,240 bytes LDS/CTA, zero reported spills and
+23,188 body bytes. That is narrower than the rejected 6/7/8 body's
+256 VGPR and 30,288 bytes, but still exceeds the selected body's 143 VGPR
+and 19,792 bytes. The 60 static WMMA sites span two exclusive branches;
+they are not executed work. This patch is an object-only experiment and has
+not been linked into a complete bench or measured with original weights.
+A full-model test needs an isolated opt-in build and matched request; if it
+also loses, return to decoder/scale and activation traffic on the already
+reached original-IQ2 path.

@@ -1,0 +1,69 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "decision": "Eight-only specialization reduces static VGPR from 256 to 191 compared with the rejected 6/7/8 candidate, but remains above the selected 143. Static codegen does not establish speed or numerical behavior; do not promote without an original-model matched request.",
+  "eight_only_device_image_sha256": "d69451e23bd4291ea8efa11de0e50b70217e9e322290a142b1eff9707f8c23f0",
+  "eight_only_kernel": {
+    "body_sha256": "541d5d90e0253721ab2fb35b45b4243fbfe86d1623722cc821b29d6c03e0e363",
+    "bytes": 23188,
+    "name": "void glm53_qwen_routed_live::RoutedF16GEMMKernel<(glm53_qwen_routed_live::WeightType)16, 128, 128, 2, true, false, false, false, 8, false>(void const*, std::conditional<(glm53_qwen_routed_live::WeightType)16 == (glm53_qwen_routed_live::WeightType)10 && !false, float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+    "opcode_sequence_sha256": "2d3b6c66a2b684a89a286b148f39dfb9cc7ef847e22238bc6b2f32dd5ded19c9",
+    "resources": {
+      "group_segment_fixed_size": 42240,
+      "private_segment_fixed_size": 0,
+      "sgpr_count": 44,
+      "sgpr_spill_count": 0,
+      "vgpr_count": 191,
+      "vgpr_spill_count": 0
+    },
+    "static_ds_load": 164,
+    "static_global_load": 58,
+    "static_scratch_load": 0,
+    "static_scratch_store": 0,
+    "static_wmma": 60
+  },
+  "eight_only_object_sha256": "801fcc74bab0e9dfbca9732019d0fbe70fefea3b5c47534c8eded3e154dede22",
+  "eight_only_source_body_sha256": "0e295897e3b7c1ba191670f891e471acb4418405a01ecd2334ee26d777e103d6",
+  "limitations": "Copied local translation unit changes only switch cases and their comment, but is not yet linked into a complete LIE bench. Static WMMA counts span mutually exclusive branches and are not executed-operation counts.",
+  "observed_eight_tile_task_fraction": 0.2833986236103759,
+  "schema": "synapse-lie.glm53-iq2-live8-codegen-comparison.v1",
+  "scope": "GPU-masked local gfx1151 object compilation only; no original-model inference or throughput",
+  "selected_original_iq2_kernel": {
+    "body_sha256": "ccb2378c296f0012150b9791f89cca4a59ef067b5be4c78192e31fda17bfd212",
+    "bytes": 19792,
+    "name": "void glm53_qwen_routed::RoutedF16GEMMKernel<(glm53_qwen_routed::WeightType)16, 128, 128, 2, true, false, false, false, 8, false>(void const*, std::conditional<(glm53_qwen_routed::WeightType)16 == (glm53_qwen_routed::WeightType)10 && !false, float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+    "opcode_sequence_sha256": "843ac39ef38e2aed662811974c9a5e52ebbfad8935c8308d687eb1e77986a2df",
+    "resources": {
+      "group_segment_fixed_size": 42240,
+      "private_segment_fixed_size": 0,
+      "sgpr_count": 42,
+      "sgpr_spill_count": 0,
+      "vgpr_count": 143,
+      "vgpr_spill_count": 0
+    },
+    "static_ds_load": 102,
+    "static_global_load": 44,
+    "static_scratch_load": 0,
+    "static_scratch_store": 0,
+    "static_wmma": 32
+  },
+  "six_seven_eight_kernel": {
+    "body_sha256": "082b115acd5cb8d8bfb4876f287e8a25451342efb312d5478d6f955b8cb91ddb",
+    "bytes": 30288,
+    "name": "void glm53_qwen_routed_live::RoutedF16GEMMKernel<(glm53_qwen_routed_live::WeightType)16, 128, 128, 2, true, false, false, false, 8, false>(void const*, std::conditional<(glm53_qwen_routed_live::WeightType)16 == (glm53_qwen_routed_live::WeightType)10 && !false, float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+    "opcode_sequence_sha256": "7568c0f17505eeda7b17059c7b919368e15e5a92d3d694d90c632108b75bc754",
+    "resources": {
+      "group_segment_fixed_size": 42240,
+      "private_segment_fixed_size": 0,
+      "sgpr_count": 44,
+      "sgpr_spill_count": 0,
+      "vgpr_count": 256,
+      "vgpr_spill_count": 0
+    },
+    "static_ds_load": 288,
+    "static_global_load": 86,
+    "static_scratch_load": 0,
+    "static_scratch_store": 0,
+    "static_wmma": 116
+  },
+  "source_patch": "experiments/glm53-iq2-live8-only.patch"
+}

@@ -1,0 +1,14 @@
+--- a/src/models/glm53/qwen_routed_body.hip.inc
++++ b/src/models/glm53/qwen_routed_body.hip.inc
+@@ -1116,10 +1116,8 @@
+     };
+     if constexpr (kIq2LiveTiles) {
+       // Kyojin mpw2x OPT32: branch once per expert tile, outside the K loop.
+-      // Only the common 6/7/8 live-tile counts duplicate the numerical chain.
++      // Only the full eight-tile count duplicates the numerical chain.
+       switch (live_tok_tiles) {
+-        case 6: run_wave_stages(std::integral_constant<int, 6>{}); break;
+-        case 7: run_wave_stages(std::integral_constant<int, 7>{}); break;
+         case 8: run_wave_stages(std::integral_constant<int, 8>{}); break;
+         default: run_wave_stages(std::integral_constant<int, 0>{}); break;
+       }

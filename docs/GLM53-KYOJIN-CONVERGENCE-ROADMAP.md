@@ -315,11 +315,13 @@ screen; do not re-run a workload just to repair its local evidence path.
    of 56.9 assignments per expert had hidden this skew. The isolated 6/7/8
    candidate then lost **483.915→460.182 PP tok/s (−4.904%)** in the
    original-model 16K ABBA, with unchanged AR dispatch. Keep it OFF.
-   The 256-VGPR body is a plausible cost, not a diagnosed cause. Inspect
-   an eight-only version's generated resources and ISA before allocating
-   another full-model window; return to original-IQ2 decoder/scale and
-   activation traffic if static codegen does not resolve a concrete cost.
-   [Diagnostic, performance and limits](GLM53-IQ2-LIVE-TILES.md).
+   The 256-VGPR body is a plausible cost, not a diagnosed cause. A local
+   eight-only object lowers this to 191 VGPR/thread and 23,188 body bytes;
+   it still exceeds the selected 143 VGPR/thread and is unmeasured. Connect
+   this narrower form as an isolated opt-in build before deciding whether
+   it earns a matched full-model window. Return to original-IQ2 decoder/scale
+   and activation traffic if the request still loses.
+   [Diagnostic, static screen, performance and limits](GLM53-IQ2-LIVE-TILES.md).
 3. **Promoted in the explicit prefill composition:** fuse the prefill KDA `finish` normalization into the
    next original-Q8 projection's Q8_1 activation packing. The source keeps
    Kyojin's selected chunk KDA core and original Q8_0 weights; C17 chooses
