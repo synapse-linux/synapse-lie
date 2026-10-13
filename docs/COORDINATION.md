@@ -1,5 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The GLM original-IQ2 expert-sorted input comparison
+`glm53-iq2-sorted-input-core16k-157-20261013-r1` is strongly closed.
+Frozen [plan](../config/glm53-iq2-sorted-input-core16k-157-20261013-r1-plan.json)
+SHA256 is `84461ee21461a1cf5463cccb03655697aa421ff591a2211913cb2821b9b069d3`.
+Five original FDs preceded stage. Two masked preflights, four original-model
+C1 16K ABBA requests and independent review exited 0; all 47 collected
+hashes verified. PP regressed **467.230→458.919 tok/s (−1.779%)**, so the
+candidate remains OFF. Strong closure SHA256 is
+`cc27f2638cc36936f50a0e7ea68452cf6c834601f451532af17f9d8c3dc921dc`;
+five-FD release SHA256 is
+`c54c43904ec0b84208fb50d259ad51ce0f6f5d314ee5fc0dd5e4649203422f34`.
+External verification exited 0 with two empty owned-process/group scans,
+empty KFD, free ports 8000/19880, unchanged model metadata and all five
+original locks reacquired/released. Q2, Qwen3.6 and Point received the plan,
+START and FINE notices; Q2 reported a plan-specific non-conflict. No GLM
+`.157` job, FD, lease, waiter, reservation or future grant remains.
+[Result](../config/glm53-iq2-sorted-input-core16k-157-20261013-r1-results.json).
+
 The GLM original-IQ2 CTA-table comparison
 `glm53-iq2-lds-table-core16k-157-20261013-r1` is strongly closed.
 Frozen [plan](../config/glm53-iq2-lds-table-core16k-157-20261013-r1-plan.json)

@@ -12354,3 +12354,31 @@ External verification exited 0 with empty KFD and ports 8000/19880, two
 empty owned-process scans, unchanged model metadata and all five locks
 reacquired/released. No GLM job or future grant remains on `.157`.
 [Matched result](../config/glm53-iq2-pair-wave-core16k-157-20261013-r1-results.json).
+
+### GLM original-IQ2 expert-sorted input screen — 2026-10-13
+
+An opt-in prefill path gathers F16 activations in expert-rank order into the
+already reserved expert-output allocation before the paired original-IQ2
+gate/up GEMM. Q2 down overwrites that allocation after the paired GEMM;
+one-token AR uses the selected path. The matched GPU-masked Release pair has
+only `LIE_GLM53_IQ2_SORTED_INPUT` OFF/ON as a GLM option delta. The selected
+paired BN128 kernel has 40 rather than 44 static global-load instructions,
+the same 143 VGPR and 42,240-byte LDS allocation, and no spill. Focused
+batch-graph and executor-contract tests pass.
+
+The `.157` five-FD 16K C1/chunk2048/TG128/cache-off/no-MTP ABBA window
+completed all four original-model commands and independent review with exit
+0; all 47 collected hashes verify. Aggregate PP was **467.230→458.919
+tok/s (−1.779%)**. AR TG was **14.479→14.485 tok/s**; all four 128-token
+output-ID sequences matched. The complete gather plus paired kernel loses
+despite fewer static loads, so the option remains OFF. The next IQ2 transfer
+must remove a larger cost or fold expert ordering into an existing operation.
+
+Strong closure SHA256
+`cc27f2638cc36936f50a0e7ea68452cf6c834601f451532af17f9d8c3dc921dc`;
+five-FD release SHA256
+`c54c43904ec0b84208fb50d259ad51ce0f6f5d314ee5fc0dd5e4649203422f34`.
+External verification exited 0 with empty KFD and ports 8000/19880, two
+empty owned-process scans, unchanged model metadata and all five original
+locks reacquired/released. No GLM `.157` job or future grant remains.
+[Matched result](../config/glm53-iq2-sorted-input-core16k-157-20261013-r1-results.json).

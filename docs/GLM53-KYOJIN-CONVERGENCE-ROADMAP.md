@@ -317,10 +317,26 @@ original-Q2 16K ABBA measured **466.648→465.672 PP tok/s (−0.209%)** and
 **14.487→14.482 AR TG tok/s**. All four output-ID sequences matched.
 The control-arm spread exceeds the PP difference, so this screen establishes
 no whole-request gain and the option stays OFF. It also shows that eliminating
-those epilogue barriers alone will not close the 600 tok/s gap. The next IQ2
-port should test the expert-sorted input gather in the existing `GB_EXPERT`
-allocation, including its gather kernel and all affected layer calls.
+those epilogue barriers alone will not close the 600 tok/s gap.
 [Wave-local result](../config/glm53-iq2-pair-wave-core16k-157-20261013-r1-results.json).
+
+The next Kyojin data-layout transfer sorted original-IQ2 F16 activations by
+expert rank in the existing `GB_EXPERT` output allocation. The paired BN128
+kernel then indexed that contiguous input directly; one-token decode kept
+the selected token-major path. Static gfx1151 global-load instructions in
+the paired kernel fell **44→40**, with the same 143 VGPR, 42,240-byte LDS
+allocation and no spill. In the full-request original-Q2 16K ABBA screen,
+however, PP fell **467.230→458.919 tok/s (−1.779%)** while AR TG stayed
+**14.479→14.485 tok/s**. The two candidate PP samples, 459.326 and 458.514,
+were below both controls, 468.409 and 466.057. All four 128-token output-ID
+sequences matched. The gather/write and launch cost outweigh the saved
+indirect loads at this geometry, so the option remains OFF; another standalone
+copy of this gather at 16K has no basis. A future sorted-input attempt needs
+to **fuse preparation with an already required operation** or demonstrate
+enough reuse across more than one projection to pay for the copy. The current
+whole-request result cannot identify the exact gather cost on its own.
+[Sorted-input result](../config/glm53-iq2-sorted-input-core16k-157-20261013-r1-results.json).
+
 The next diagnostic should use the same
 original 16K input and selected F32 parent to collect reached-IQ2 per-kernel
 `SQ_INSTS_VALU`, `SQ_INSTS_LDS`, `SQ_INSTS_VMEM_RD`, `SQ_WAVES` and
@@ -335,10 +351,11 @@ is used to attribute this GLM kernel. Counter collection is for bottleneck
 attribution; use the
 normal unprofiled core run for PP/TG.
 [Counter calibration](../config/q2-counter-calibration-results.json).
-If the IQ2 path spends most work in
-decoder instructions, port a codebook/scale schedule before allocating
-expert-sorted rows. If memory transactions dominate, test the sorted gather
-with its complete buffer and launch cost. The same diagnostic should cover
+If the IQ2 path spends most work in decoder instructions, port a codebook/scale
+schedule that retains the original IQ2 bytes. If memory transactions dominate,
+investigate reuse within the paired kernel or a fused gather/route operation;
+the separately launched sorted gather has already lost in the full request.
+The same diagnostic should cover
 the reached Q8 BK4 dense shapes and one-token Q8 decode separately.
 Fusing the current expert combiner with the following mHC expansion would remove one 32 MiB F32
 intermediate write and read per full chunk/layer, but it would preserve the
