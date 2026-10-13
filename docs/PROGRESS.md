@@ -1,5 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM original-Q8 two-row decode screen — 2026-10-13
+
+The selected K4096 Q8 decode kernel costs about 1.737 s/request in the saved
+16K profile. An opt-in kernel shares each Q8_1 activation block between two
+original-Q8_0 output rows while retaining independent scales and accumulation
+order. GPU-masked gfx1151 builds show 12 global-load instructions per two-row
+CTA versus 16 for two original CTAs, with 28 versus 19 VGPR, no reported spill
+or private segment; the four existing Q8 device kernels keep identical ISA.
+The matched original-model C1 16K ABBA screen completed four requests and
+independent review with exit 0. AR TG regressed **14.479→14.361 tok/s
+(−0.811%)**; PP was 455.543→454.697 tok/s on unchanged dispatch. All 47
+collection hashes and external release checks passed. Strong closure SHA256
+`c8e93e6a040f3e14d49d4379b5f5c9de72f17782153783a6fd04471cdafe4e57`;
+five-FD release SHA256
+`a98ff3ffc42d8f618516cd9070bfa289dccf270821db7257a817e486085583a2`.
+The option remains OFF. [Result](../config/glm53-q8-decode-rows2-core16k-157-20261013-r1-results.json).
+
 ## GLM original-Q8 wide F16 recheck — 2026-10-13
 
 The historical K16384/M4096 Q8 prefill trial had stopped before model PP/TG

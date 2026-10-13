@@ -125,6 +125,14 @@ pre-selection attribution. Earlier K4096 and
 K8192/16384 triple-lookahead variants regressed matched AR TG; repeat neither
 unchanged.
 
+A separate K4096 two-output-row Q8 decode kernel reduced static global-load
+instructions from 16 to 12 per two output rows with no reported spill, but
+the matched original-model screen measured **14.479→14.361 AR TG tok/s
+(−0.811%)**. Its PP dispatch was unchanged. The option remains OFF; fewer
+load instructions alone did not establish a memory bottleneck or a speedup.
+[Codegen](../config/glm53-q8-decode-rows2-codegen-20261013-r1.json),
+[matched result](../config/glm53-q8-decode-rows2-core16k-157-20261013-r1-results.json).
+
 The 600 PP tok/s 16K milestone still requires **8.778 s** less prefill
 latency from the 454.048 tok/s measured point. The kernel figures rank work;
 they are not savings that can be added or subtracted directly from the

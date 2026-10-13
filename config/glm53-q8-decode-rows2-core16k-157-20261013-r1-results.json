@@ -1,0 +1,116 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "aggregate": {
+    "candidate": {
+      "decode_tps": 14.361138122426667,
+      "prefill_median_tps": 454.6968809975988,
+      "prefill_tps": 454.69656970487
+    },
+    "control": {
+      "decode_tps": 14.478592116665295,
+      "prefill_median_tps": 455.5453058265093,
+      "prefill_tps": 455.5430096100234
+    }
+  },
+  "candidate_binary_sha256": "48f87a0971cf4d1fdeccd539dc17e4aef52bdf00888f32036961949e7846a352",
+  "candidate_delta_percent": {
+    "decode_percent": -0.8112252440859558,
+    "prefill_percent": -0.1858089987766487
+  },
+  "collection_all_hashes_verified": true,
+  "collection_entries": 47,
+  "control_binary_sha256": "5a3fa25bdf6dcbb3854c52a7c24aaf327cccf0d7e5d9b25932f01d999c8d6709",
+  "decision": "Do not select two-row K4096 Q8 decode at 16K: candidate loses 0.811% AR TG; prefill dispatch is unchanged.",
+  "decode_comparison_valid": true,
+  "external_release_check": {
+    "at": "2026-10-13T01:46:15.995900+00:00",
+    "five_original_locks_reacquired_and_released": 5,
+    "kfd": [],
+    "label": "glm53-q8-decode-rows2-core16k-157-20261013-r1",
+    "listeners_8000_19880": [],
+    "model_stat": [
+      53,
+      786094,
+      96505816384,
+      1787989371366313995,
+      1787989421761133727,
+      1787939182094821252
+    ],
+    "owned_process_group_scans": [
+      0,
+      0
+    ],
+    "passed": true,
+    "plan_sha256": "7d99eba158dd3e91972edbd110a7f98b9be4caf48a376dead6e76d81e93213e6",
+    "registry_sha256": "92ea19ee7736f73294d48dff7399045670af086ef7cc6cecb23980111dbeb4d7",
+    "release_sha256": "a98ff3ffc42d8f618516cd9070bfa289dccf270821db7257a817e486085583a2"
+  },
+  "external_release_check_exit_code": 0,
+  "independent_review_exit_code": 0,
+  "limitations": "Two samples per arm, one original model and one 16K prompt; no 128K inference or statistical confidence claim. Static load reduction does not prove dynamic bottleneck.",
+  "only_cmake_delta": {
+    "LIE_GLM53_Q8_DECODE_ROWS2": [
+      "OFF",
+      "ON"
+    ]
+  },
+  "plan_sha256": "7d99eba158dd3e91972edbd110a7f98b9be4caf48a376dead6e76d81e93213e6",
+  "quality_gate_used": false,
+  "release_sha256": "a98ff3ffc42d8f618516cd9070bfa289dccf270821db7257a817e486085583a2",
+  "run_id": "glm53-q8-decode-rows2-core16k-157-20261013-r1",
+  "samples": {
+    "candidate-a": {
+      "arm": "candidate",
+      "bench_sha256": "a8f8b94a91ce5b0a5301c715d32d48be35bff3babab86a9b3ebe477e5afcce8a",
+      "decode_calls": 128,
+      "decode_ns": 8911644473,
+      "decode_tps": 14.36323008484093,
+      "finish": "length",
+      "output_tokens": 128,
+      "prefill_ns": 36003006664,
+      "prefill_tps": 455.0731041133471
+    },
+    "candidate-b": {
+      "arm": "candidate",
+      "bench_sha256": "25a1ed8cc2fbb00e74d7b48aab169f239671202ef93cae3ee4ec8b532391eeec",
+      "decode_calls": 128,
+      "decode_ns": 8914240761,
+      "decode_tps": 14.359046769300065,
+      "finish": "length",
+      "output_tokens": 128,
+      "prefill_ns": 36062634872,
+      "prefill_tps": 454.3206578818504
+    },
+    "control-a": {
+      "arm": "control",
+      "bench_sha256": "ef38fa6d7e916894c527233b769db81ebe8c65b57a9bb757542ccea54655c449",
+      "decode_calls": 128,
+      "decode_ns": 8841549675,
+      "decode_tps": 14.477100135729318,
+      "finish": "length",
+      "output_tokens": 128,
+      "prefill_ns": 35885120655,
+      "prefill_tps": 456.568062220439
+    },
+    "control-b": {
+      "arm": "control",
+      "bench_sha256": "7e0175581c2a65dded853888ac1c67c6a57d7e60b1a601fa370c2cc6f6442d1e",
+      "decode_calls": 128,
+      "decode_ns": 8839727478,
+      "decode_tps": 14.480084405154102,
+      "finish": "length",
+      "output_tokens": 128,
+      "prefill_ns": 36046616434,
+      "prefill_tps": 454.5225494325796
+    }
+  },
+  "schema": "synapse-lie.glm53-q8-decode-rows2-core16k-result.v1",
+  "scope": "Original antirez GLM Q2, physical16K C1/chunk2048/TG128/cache0/noMTP, two samples per arm ABBA on .157",
+  "strong_closure_sha256": "c8e93e6a040f3e14d49d4379b5f5c9de72f17782153783a6fd04471cdafe4e57",
+  "workload_exit_codes": {
+    "candidate-a": 0,
+    "candidate-b": 0,
+    "control-a": 0,
+    "control-b": 0
+  }
+}

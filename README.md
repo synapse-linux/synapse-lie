@@ -33,6 +33,12 @@ original model without treating its FP64 fixture flags as a performance veto.
 It regressed matched 16K prefill **455.254→449.121 tok/s (−1.347%)**; AR
 decode stayed near 14.48 tok/s on its unchanged path. The option remains OFF.
 [Result](config/glm53-q8-wide-f16-core16k-157-20261013-r1-results.json).
+A separate original-Q8 K4096 decode port shares Q8_1 activation blocks
+between two output rows. It reduced static global-load instructions without
+spilling, but the matched original-model 16K screen measured **14.479→14.361
+AR TG tok/s (−0.811%)**. It also remains OFF.
+[Static audit](config/glm53-q8-decode-rows2-codegen-20261013-r1.json),
+[matched result](config/glm53-q8-decode-rows2-core16k-157-20261013-r1-results.json).
 
 Before the BN128 selection, the GLM candidate composition measured
 **436.074 PP / 13.599 AR TG tok/s** on the original Q2 16K benchmark.
