@@ -497,6 +497,15 @@ The next Q8 change must alter weight/scale traffic, activation reuse or useful
 WMMA work rather than merely switch BK4/BK2 or shrink the token tile.
 [Q8 dispatch result](../config/glm53-q8-bk4-recheck-core16k-157-20261013-r1-results.json).
 
+A [BN256 sixteen-wave original-Q8 tile](GLM53-Q8-BN256-WAVE16.md) now compiles
+locally for both reached BK4 output types. At N=2,048 it halves the logical
+repeated weight reads relative to BN128 by halving the CTA count. It raises
+LDS to 55,296 bytes and VGPR to 196 per thread, with no reported spills;
+actual DRAM reuse and GPU residency are unknown. The source patch and static
+receipt are saved, but no original-model performance or launch result exists.
+Prioritize this wider-reuse screen once `.157` is available, retaining the
+separate BN128 sixteen-wave candidate as a fallback experiment.
+
 The next diagnostic should use the same original 16K input and the saved
 467.560-PP binary, filtering the reached paired-IQ2 kernel before collecting
 counters. The installed gfx1151 catalog exposes `SQ_INSTS_VALU`,
