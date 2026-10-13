@@ -48,6 +48,7 @@ option(LIE_GLM53_KYOJIN_KDA_DECODE_GROUP "Group original-Q8 KDA decode input pro
 option(LIE_GLM53_KDA_QKV_DECODE_GROUP "Group original-format KDA Q/K/V decode projections under one prepared activation" OFF)
 option(LIE_GLM53_KDA_BLOCK_INVERSE "Experimental Kyojin-style block-16 KDA triangular solve" OFF)
 option(LIE_GLM53_KDA_FUSED_PREP "Experimental staged one-CTA KDA intra/off-diagonal preparation and block-16 solve" OFF)
+option(LIE_GLM53_KDA_PACK_OUTPUT "Experimental prefill KDA norm and Q8_1 output packing in one pass" OFF)
 option(LIE_GLM53_BF16_MATRIX "Experimental compensated BF16 matrix prefill" OFF)
 option(LIE_GLM53_BF16_GROUP8 "Experimental eight-token original-order BF16 grouping for index roles only" OFF)
 option(LIE_GLM53_ROUTER_MATRIX "Experimental compensated F32 router matrix prefill" OFF)
@@ -316,6 +317,10 @@ if(LIE_GLM53_KDA_BLOCK_INVERSE AND NOT LIE_GLM53_KYOJIN_KDA)
 endif()
 if(LIE_GLM53_KDA_FUSED_PREP AND NOT LIE_GLM53_KYOJIN_KDA)
   message(FATAL_ERROR "Fused KDA preparation requires explicit Kyojin chunk KDA")
+endif()
+if(LIE_GLM53_KDA_PACK_OUTPUT AND
+   (NOT LIE_GLM53_KYOJIN_KDA OR NOT LIE_GLM53_QWEN_MMQ))
+  message(FATAL_ERROR "Packed KDA output requires chunk KDA and Qwen Q8 projections")
 endif()
 if(LIE_GLM53_PV_SUM_IN_PV AND NOT LIE_GLM53_BATCH_PREFILL)
   message(FATAL_ERROR "Sparse PV normalization candidate requires explicit batched prefill")
@@ -605,7 +610,7 @@ if(LIE_GLM53_HIP)
     endforeach()
     set_source_files_properties("${LIE_ROOT}/src/models/glm53/kda_chunk.hip.cpp" PROPERTIES LANGUAGE HIP)
     add_library(lie_glm53_kda_chunk STATIC "${LIE_ROOT}/src/models/glm53/kda_chunk.hip.cpp")
-    target_include_directories(lie_glm53_kda_chunk SYSTEM PRIVATE "${glm_kda_chunk_port}")
+    target_include_directories(lie_glm53_kda_chunk SYSTEM PRIVATE "${glm_kda_chunk_port}" "${glm_dense_port}")
     target_compile_options(lie_glm53_kda_chunk PRIVATE -Wno-unused-function
       -ffp-contract=off -mllvm -disable-lsr)
     target_compile_definitions(lie_glm53_kda_chunk PRIVATE BRL=1 UNI=1 OPQ=15
@@ -631,6 +636,7 @@ if(LIE_GLM53_HIP)
     LIE_GLM53_ROUTER_MATRIX=$<BOOL:${LIE_GLM53_ROUTER_MATRIX}>
     LIE_GLM53_BF16_MATRIX=$<BOOL:${LIE_GLM53_BF16_MATRIX}>
     LIE_GLM53_KYOJIN_KDA=$<BOOL:${LIE_GLM53_KYOJIN_KDA}>
+    LIE_GLM53_KDA_PACK_OUTPUT=$<BOOL:${LIE_GLM53_KDA_PACK_OUTPUT}>
     LIE_GLM53_KYOJIN_KDA_DECODE_GROUP=$<BOOL:${LIE_GLM53_KYOJIN_KDA_DECODE_GROUP}>
     LIE_GLM53_KDA_QKV_DECODE_GROUP=$<BOOL:${LIE_GLM53_KDA_QKV_DECODE_GROUP}>
     LIE_GLM53_BATCH_PREFILL=$<BOOL:${LIE_GLM53_BATCH_PREFILL}>
@@ -791,6 +797,7 @@ if(BUILD_TESTING)
     LIE_GLM53_ROUTER_MATRIX=$<BOOL:${LIE_GLM53_ROUTER_MATRIX}>
     LIE_GLM53_BF16_MATRIX=$<BOOL:${LIE_GLM53_BF16_MATRIX}>
     LIE_GLM53_KYOJIN_KDA=$<BOOL:${LIE_GLM53_KYOJIN_KDA}>
+    LIE_GLM53_KDA_PACK_OUTPUT=$<BOOL:${LIE_GLM53_KDA_PACK_OUTPUT}>
     LIE_GLM53_KDA_QKV_DECODE_GROUP=$<BOOL:${LIE_GLM53_KDA_QKV_DECODE_GROUP}>
     LIE_GLM53_INDEX_CANDIDATE_DIAG=$<BOOL:${LIE_GLM53_INDEX_CANDIDATE_DIAG}>
     LIE_GLM53_BATCH_PREFILL=1 LIE_GLM53_PREFILL_CHUNK4096=$<BOOL:${LIE_GLM53_PREFILL_CHUNK4096}>

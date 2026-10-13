@@ -1,5 +1,28 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM KDA output packing candidate — 2026-10-13
+
+The selected-profile 16K trace attributes about 1.156 s/request to the
+prefill KDA `finish` pass. Its F32 result is immediately repacked as Q8_1 for
+the original Q8_0 `kda_output.weight` projection. An opt-in prefill-only
+candidate normalizes each 128-value KDA head and emits the existing Q8_1
+tile layout in the same CTA, then launches the unchanged Q8 WMMA projector
+against that prepared scratch. It removes the intermediate F32 write/read
+and a separate quantizer launch for this projection. The normal KDA core,
+weight bytes, other Q8 roles and one-token decode dispatch are unchanged.
+
+Both GPU-masked gfx1151 Release builds completed on `.155`. Their KDA and
+Q8 HIP object hashes are identical, since both paths compile into those
+objects and the build option selects the C17 graph route. The candidate
+batch-graph and dense-layout CTests pass. The dense-layout test was updated
+to reject 4097 rows, matching the current 4096-token planner limit. This is
+a source/build qualification only: no original-weight inference, numerical
+comparison or rate claim has been made for the new path. The .157 GPU is
+occupied by a separate admitted Q2 window; measure a fixed 16K ABBA
+control/candidate pair when its strong release is reported. Keep
+`LIE_GLM53_KDA_PACK_OUTPUT` OFF until the actual PP result is positive.
+[Local build receipt](../config/glm53-kda-pack-output-codegen-20261013-r1.json).
+
 ## GLM original-IQ2 CTA table staging screen — 2026-10-13
 
 The selected paired BM128/BN128 IQ2_XXS prefill kernel spends 6.394 s/request

@@ -33,3 +33,32 @@ extern "C" lie_status lie_glm53_gpu_qwen_dense(lie_glm53_gpu *g,
     return s==LIE_OK?complete(g,e):s;
 #endif
 }
+extern "C" lie_status lie_glm53_gpu_qwen_dense_prepared(lie_glm53_gpu *g,
+    const lie_glm53_dense_plan *plan,const lie_glm53_gpu_buffer *packed,
+    const lie_glm53_dense_projection *projection,lie_error *e) {
+    lie_status s=owned(g,e);if(s!=LIE_OK)return s;
+#if !LIE_GLM53_QWEN_MMQ
+    (void)plan;(void)packed;(void)projection;
+    return fail(e,LIE_UNSUPPORTED,"GLM Q8 dense candidate is not compiled");
+#else
+    lie_glm53_dense_plan p;
+    if(!plan || !projection)return fail(e,LIE_INVALID,"Invalid prepared Flash Q8 projection");
+    s=lie_glm53_dense_plan_make(plan->columns,plan->rows,plan->tokens,&p,e);
+    if(s!=LIE_OK)return s;
+    if(p.mode==LIE_GLM53_DENSE_F16 || !has(g,packed,p.scratch_bytes) ||
+       !has(g,projection->out,p.output_bytes,true) ||
+       !has(g,projection->weights,p.weight_bytes) ||
+       (reinterpret_cast<uintptr_t>(packed->data)&255) ||
+       (reinterpret_cast<uintptr_t>(projection->out->data)&15) ||
+       (reinterpret_cast<uintptr_t>(projection->weights->data)&1) ||
+       overlaps(packed,projection->out) || overlaps(packed,projection->weights) ||
+       overlaps(projection->out,projection->weights) ||
+       overlaps(packed,g->routes_buffer) ||
+       overlaps(projection->out,g->routes_buffer) ||
+       overlaps(projection->weights,g->routes_buffer))
+        return fail(e,LIE_INVALID,"Invalid prepared Flash Q8 buffers");
+    s=checked(g,static_cast<hipError_t>(lie_glm53_qwen_dense_project_prepared(
+        g->stream,&p,packed->data,projection->weights->data,projection->out->data)),e);
+    return s==LIE_OK?complete(g,e):s;
+#endif
+}

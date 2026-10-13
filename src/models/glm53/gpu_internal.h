@@ -39,6 +39,9 @@ typedef struct lie_glm53_dense_projection {
 lie_status lie_glm53_gpu_qwen_dense(lie_glm53_gpu *,const lie_glm53_dense_plan *,
     lie_glm53_gpu_buffer *scratch,const lie_glm53_gpu_buffer *input,
     const lie_glm53_dense_projection *,uint32_t count,lie_error *);
+lie_status lie_glm53_gpu_qwen_dense_prepared(lie_glm53_gpu *,
+    const lie_glm53_dense_plan *,const lie_glm53_gpu_buffer *packed,
+    const lie_glm53_dense_projection *,lie_error *);
 lie_status lie_glm53_gpu_open(lie_glm53_gpu **, lie_error *);
 lie_status lie_glm53_gpu_close(lie_glm53_gpu **, lie_error *);
 /* No nesting. Buffers must remain alive through end even after a launch,
@@ -298,6 +301,9 @@ lie_status lie_glm53_gpu_kda_prefill(lie_glm53_gpu *,
 lie_status lie_glm53_gpu_kda_chunk(lie_glm53_gpu *,
     lie_glm53_gpu_buffer *const *,lie_glm53_gpu_buffer *scratch,
     uint32_t heads,uint32_t tokens,lie_error *);
+lie_status lie_glm53_gpu_kda_chunk_packed(lie_glm53_gpu *,
+    lie_glm53_gpu_buffer *const *,lie_glm53_gpu_buffer *scratch,
+    lie_glm53_gpu_buffer *packed,uint32_t heads,uint32_t tokens,lie_error *);
 /* Private multi-token primitives. Inputs/outputs are token-major F32; original
  * weight types and existing reduction bodies remain unchanged. T=1..2048.
  * A whole causal suffix is admitted before state mutation. No host expert

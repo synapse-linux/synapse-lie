@@ -192,16 +192,26 @@ screen; do not re-run a workload just to repair its local evidence path.
    IQ2/Q2 shapes, and prioritize dense Q8/I8 and Q2-down costs before another
    prefetch-depth variant. A separate 128K result would be needed to decide
    that context.
-3. Test dense Q8/I8 output-row reuse on the top measured shapes; tune exact
+3. **Locally prepared:** fuse the prefill KDA `finish` normalization into the
+   next original-Q8 projection's Q8_1 activation packing. The source keeps
+   Kyojin's selected chunk KDA core and original Q8_0 weights; C17 chooses
+   only the KDA prefill branch. Two GPU-masked gfx1151 builds and focused
+   batch-graph/dense-layout tests pass, with byte-identical KDA and Q8 HIP
+   objects. Measure the canonical 16K whole-model PP/AR ABBA pair after the
+   current Q2 .157 window closes. Do not infer a 1.156 s gain from the `finish`
+   profile alone, because the fused kernel still performs its normalization
+   and packing and may change occupancy.
+   [Local receipt](../config/glm53-kda-pack-output-codegen-20261013-r1.json).
+4. Test dense Q8/I8 output-row reuse on the top measured shapes; tune exact
    tile combinations while retaining Q8 block-scale/activation-pack costs.
-4. Re-profile DSA index and sparse PV at 128K. Kyojin's default GLM sparse
+5. Re-profile DSA index and sparse PV at 128K. Kyojin's default GLM sparse
    prefill already uses two-pass QK/statistics and PV with stored F32 scores,
    as does the current LIE port. A one-shot online-softmax rewrite is not an
    unported default Kyojin gain; test only a specific tile, key-load, or
    split-output difference with a bounded register/LDS cost. Index scores and sparse selected
    keys grow differently from dense matrix work; carry the winning shape only
    across contexts where it remains faster.
-5. Apply the same reuse/row ownership method to Q2 down, original Q4_K and
+6. Apply the same reuse/row ownership method to Q2 down, original Q4_K and
    lower-cost KDA/mHC/routing passes. Consolidate only after each isolated
    change has a positive target-phase result.
 

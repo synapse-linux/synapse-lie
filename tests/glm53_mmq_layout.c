@@ -38,7 +38,7 @@ static int dense_layout(void) {
             CHECK(p.scratch_bytes>=last && p.scratch_bytes-last<256);
         }
     const unsigned bad[][3]={{0,4,1},{31,4,1},{16416,4,1},{32,0,1},
-        {32,3,1},{32,154884,1},{32,4,0},{32,4,2049}};
+        {32,3,1},{32,154884,1},{32,4,0},{32,4,4097}};
     lie_glm53_dense_plan p,prior;memset(&p,0xa5,sizeof(p));prior=p;
     for(unsigned i=0;i<sizeof(bad)/sizeof(bad[0]);++i) {
         CHECK(lie_glm53_dense_plan_make(bad[i][0],bad[i][1],bad[i][2],&p,NULL)==LIE_INVALID);

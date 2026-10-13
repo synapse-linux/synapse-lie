@@ -6,6 +6,10 @@ The latest [selected-binary cost profile](docs/GLM53-CURRENT-PROFILE-20261013.md
 ranks the remaining original-Q2 16K prefill and decode kernels. The matched
 original-IQ2 [CTA table-staging screen](config/glm53-iq2-lds-table-core16k-157-20261013-r1-results.json)
 measured 455.252→444.084 PP tok/s; the opt-in switch stays off.
+An opt-in [KDA output-packing candidate](docs/GLM53-KYOJIN-CONVERGENCE-ROADMAP.md#2-pp-wave-prioritize-large-current-costs-and-genuine-kyojin-transfers)
+now combines prefill KDA normalization with Q8_1 packing for the original
+Q8_0 output projection. GPU-masked builds and the C17 batch-graph test pass;
+original-model performance is pending, so the selected profile keeps it OFF.
 The matched
 original-Q2 16K wave-router pair improves batched prefill
 **441.780→454.048 tok/s (+2.777%)**. A separate decode-only pair improves

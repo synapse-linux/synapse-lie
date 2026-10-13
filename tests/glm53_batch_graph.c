@@ -392,6 +392,21 @@ lie_status lie_glm53_gpu_qwen_dense(lie_glm53_gpu *g,const lie_glm53_dense_plan 
     if(inject_dense==(int)count)return LIE_BACKEND_FAILED;
     return LIE_OK;
 }
+lie_status lie_glm53_gpu_qwen_dense_prepared(lie_glm53_gpu *g,
+    const lie_glm53_dense_plan *p,const lie_glm53_gpu_buffer *packed,
+    const lie_glm53_dense_projection *d,lie_error *e) {
+    CHECK(scope_active && p && packed && d && p->tokens==block_tokens &&
+        p->mode!=LIE_GLM53_DENSE_F16 && packed->bytes>=p->scratch_bytes &&
+        !g->routes_buffer);
+    lie_status binding=inventory_record(g,d->weights,8,p->columns,p->rows,1,
+        "lie_glm53_gpu_qwen_dense",e);
+    if(binding!=LIE_OK)return binding;
+    CHECK(d->out->bytes>=p->output_bytes && d->weights->bytes>=p->weight_bytes &&
+        d->out!=packed && d->out!=d->weights && packed!=d->weights);
+    ++dense_calls;GO("dense_q8");
+    if(inject_dense==1)return LIE_BACKEND_FAILED;
+    return LIE_OK;
+}
 lie_status lie_glm53_gpu_routes_begin(lie_glm53_gpu *g,lie_glm53_gpu_buffer *maps,
     const lie_glm53_gpu_buffer *ids,uint32_t t,uint32_t ex,uint32_t u,
     lie_glm53_gpu_routes_ticket *ticket,lie_error *e) {
@@ -635,6 +650,14 @@ lie_status lie_glm53_gpu_kda_chunk(lie_glm53_gpu *g,lie_glm53_gpu_buffer *const 
     ++kda_chunk_calls;
     if(inject_kda_chunk)return LIE_BACKEND_FAILED;
     return lie_glm53_gpu_kda_prefill(g,b,NULL,NULL,heads,t,e);
+}
+lie_status lie_glm53_gpu_kda_chunk_packed(lie_glm53_gpu *g,
+    lie_glm53_gpu_buffer *const *b,lie_glm53_gpu_buffer *scratch,
+    lie_glm53_gpu_buffer *packed,uint32_t heads,uint32_t t,lie_error *e) {
+    CHECK(packed && packed!=scratch && packed->bytes>=
+        ((size_t)(t+15)/16)*(heads*128/32)*576);
+    for(unsigned i=0;i<GLM_KDA_BUFFERS;++i)CHECK(packed!=b[i]);
+    return lie_glm53_gpu_kda_chunk(g,b,scratch,heads,t,e);
 }
 lie_status lie_glm53_gpu_dsa_batch(lie_glm53_gpu *g,
     lie_glm53_gpu_buffer *const b[GB_BUFFERS],lie_glm53_gpu_buffer *latent,

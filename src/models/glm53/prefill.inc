@@ -185,7 +185,25 @@ static lie_status batch_kda(lie_glm53_session *s,unsigned layer,uint32_t n,
         /* The previous layer's expert output has been consumed before this
          * layer. FIFO submission owns this existing allocation through the
          * KDA state/history publication and the subsequent FFN reuse. */
+#if LIE_GLM53_KDA_PACK_OUTPUT
+        const lie_gguf_tensor *output=lie_glm53_weight(s->model,layer,LIE_GLM53_KDA_OUTPUT);
+        if(!output || output->type!=8 || output->rank!=2 ||
+           output->ne[0]!=8192 || output->ne[1]!=4096)
+            return fail(e,LIE_BACKEND_FAILED,"Unexpected packed Flash KDA output projection");
+        lie_glm53_dense_plan dense;
+        BD(lie_glm53_dense_plan_make(8192,4096,n,&dense,e));
+        if(dense.mode==LIE_GLM53_DENSE_F16 ||
+           dense.scratch_bytes>s->batch_plan.bytes[GB_SCRATCH])
+            return fail(e,LIE_RESOURCE_LIMIT,"Packed Flash KDA output exceeds plan");
+        BD(lie_glm53_gpu_kda_chunk_packed(s->gpu,inputs,b[GB_EXPERT],
+            b[GB_SCRATCH],64,n,e));
+        const lie_glm53_dense_projection group={b[GB_ATTN],
+            s->weights[layer][LIE_GLM53_KDA_OUTPUT]};
+        return lie_glm53_gpu_qwen_dense_prepared(s->gpu,&dense,b[GB_SCRATCH],
+            &group,e);
+#else
         BD(lie_glm53_gpu_kda_chunk(s->gpu,inputs,b[GB_EXPERT],64,n,e));
+#endif
     } else
 #endif
     BD(lie_glm53_gpu_kda_prefill(s->gpu,inputs,

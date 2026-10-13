@@ -22,6 +22,15 @@ verified against the archive and pinned local inputs.
 | Q4_K projections | 2.789 | 7.8% | Adapt load/unpack scheduling to the original Q4_K role; retain its weight format. |
 | DSA sparse QK | 2.177 | 6.1% | Reuse selected key fragments and consider a bounded QK/PV tile only after counting its scratch/LDS cost. |
 
+An opt-in prefill-only KDA port now writes the existing tiled Q8_1 input of
+the `kda_output.weight` projector directly from KDA normalization. It targets
+the measured 1.156 s `finish` pass and the immediate Q8 packing pass, but
+the 0.551 s quantizer total includes other projections and is **not** the
+savings estimate for this role. The two local gfx1151 builds and C17 graph
+test pass; original-model performance remains unmeasured. The selected
+profile keeps `LIE_GLM53_KDA_PACK_OUTPUT` OFF.
+[Build receipt](../config/glm53-kda-pack-output-codegen-20261013-r1.json).
+
 The saved raw traces now have a reproducible [Q8 shape attribution](../config/glm53-q8-shape-attribution-20261013.json)
 from [the offline reader](../tools/glm53-q8-shape-attribution.py). Grid Y
 counts workgroups; the output-row counts below follow from its tile size.

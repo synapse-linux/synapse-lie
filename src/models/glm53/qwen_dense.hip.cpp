@@ -107,3 +107,14 @@ extern "C" int lie_glm53_qwen_dense_launch(void *opaque,const lie_glm53_dense_pl
         rc=glm53_qwen_dense::project(stream,p,weights[i],scratch,outputs[i]);
     return int(rc);
 }
+extern "C" int lie_glm53_qwen_dense_project_prepared(void *opaque,
+    const lie_glm53_dense_plan *plan,const void *packed,const void *weights,
+    float *out) {
+    lie_glm53_dense_plan p;
+    if(!opaque || !plan || !packed || !weights || !out ||
+       lie_glm53_dense_plan_make(plan->columns,plan->rows,plan->tokens,&p,nullptr)!=LIE_OK ||
+       p.mode==LIE_GLM53_DENSE_F16)
+        return int(hipErrorInvalidValue);
+    return int(glm53_qwen_dense::project(static_cast<hipStream_t>(opaque),p,
+        weights,packed,out));
+}

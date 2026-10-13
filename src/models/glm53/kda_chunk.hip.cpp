@@ -14,6 +14,7 @@
 #define LIE_GLM53_KDA_FUSED_PREP 0
 #endif
 namespace glm53_kda_chunk {
+#include "layout.inc"
 #if LIE_GLM53_KDA_FUSED_PREP
 #include "kda-fused-prep.inc"
 #else
@@ -171,6 +172,26 @@ __global__ static void finish(float *out,const uint16_t *raw,const float *gate,
     __syncthreads();s=__shfl(sum32(lane<4?partial[lane]:0),0,32);
     out[at]=x*rsqrtf(s/128.0f+1e-5f)*norm[d]*sig(gate[at]);
 }
+/* The next KDA output projection consumes Q8_1 tiled activations. Produce
+ * them while the normalized value is live, avoiding the F32 materialization
+ * and the following full-input quantizer pass. Each wave owns one K32 block. */
+__global__ static void finish_pack(void *packed,const uint16_t *raw,
+    const float *gate,const float *norm,unsigned heads) {
+    unsigned token=blockIdx.x,head=blockIdx.y,d=threadIdx.x,lane=d&31,wave=d>>5;
+    size_t at=((size_t)token*heads+head)*128+d;
+    float x=bf2f(raw[at]),s=sum32(x*x);
+    __shared__ float partial[4];if(!lane)partial[wave]=s;
+    __syncthreads();s=__shfl(sum32(lane<4?partial[lane]:0),0,32);
+    x=x*rsqrtf(s/128.0f+1e-5f)*norm[d]*sig(gate[at]);
+    float max_abs=fabsf(x);
+    for(unsigned off=16;off;off>>=1)max_abs=fmaxf(max_abs,__shfl_xor(max_abs,off));
+    float scale=max_abs/127.0f;
+    float inverse=scale!=0.0f?1.0f/scale:0.0f;
+    int8_t code=(int8_t)roundf(x*inverse);
+    int8_t *tile=Q8ActTile(packed,(size_t)heads*4,token/16,(size_t)head*4+wave);
+    tile[((lane>>4)*256)+((token&15)*16)+(lane&15)]=code;
+    if(!lane)*reinterpret_cast<float *>(tile+kQ8ActScaleOffset+(token&15)*4)=scale;
+}
 __global__ static void save_history(float *history,const float *q,const float *k,
     const float *v,unsigned heads,unsigned tokens) {
     unsigned c=blockIdx.x*256+threadIdx.x,p=heads*128;
@@ -187,7 +208,8 @@ __global__ static void save_history(float *history,const float *q,const float *k
 }
 }
 extern "C" int lie_glm53_kda_chunk_launch(void *opaque,
-    const lie_glm53_kda_chunk_plan *plan,float *const *b,void *workspace) {
+    const lie_glm53_kda_chunk_plan *plan,float *const *b,void *workspace,
+    void *packed_output) {
     lie_glm53_kda_chunk_plan p;
     if(!opaque || !plan || !b || !workspace ||
        lie_glm53_kda_chunk_make(plan->heads,plan->tokens,&p,nullptr)!=LIE_OK)
@@ -225,8 +247,13 @@ extern "C" int lie_glm53_kda_chunk_launch(void *opaque,
     KERNEL(transpose_state,dim3(p.heads,64),dim3(256),h,b[GLM_KDA_STATE],p.heads);
     KERNEL(kda_fused_h_o,dim3(p.heads),dim3(256),q,k,v,g,beta,akk,aqk,o,
         h,h,1.0f,int(p.tokens),int(p.heads),int(p.heads),nullptr,-1,nullptr,-1);
-    KERNEL(finish,dim3(p.tokens,p.heads),dim3(128),b[GLM_KDA_OUT],o,b[GLM_KDA_OUT_GATE],
-        b[GLM_KDA_OUT_NORM],p.heads);
+    if(packed_output) {
+        KERNEL(finish_pack,dim3(p.tokens,p.heads),dim3(128),packed_output,o,
+            b[GLM_KDA_OUT_GATE],b[GLM_KDA_OUT_NORM],p.heads);
+    } else {
+        KERNEL(finish,dim3(p.tokens,p.heads),dim3(128),b[GLM_KDA_OUT],o,
+            b[GLM_KDA_OUT_GATE],b[GLM_KDA_OUT_NORM],p.heads);
+    }
     KERNEL(transpose_state,dim3(p.heads,64),dim3(256),b[GLM_KDA_STATE],h,p.heads);
     KERNEL(save_history,dim3((p.heads*128+255)/256),dim3(256),b[GLM_KDA_CONV],
         b[GLM_KDA_Q],b[GLM_KDA_K],b[GLM_KDA_V],p.heads,p.tokens);
