@@ -31,6 +31,12 @@
   "method": "GPU-masked local gfx1151 Release builds; exact C17 option comparison",
   "original_weight_access": false,
   "performance_claim": false,
+  "sole_glm_option_delta": {
+    "LIE_GLM53_KDA_PACK_OUTPUT": [
+      "OFF",
+      "ON"
+    ]
+  },
   "schema": "synapse-lie.glm53-kda-pack-output-codegen.v1",
   "source_commit": "d7a89ef7433225265ca7483602433509f837283d",
   "target_shape": {
