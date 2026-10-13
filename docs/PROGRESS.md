@@ -2,6 +2,38 @@
 
 # Development progress
 
+## SP07 source-tile Q8 CUDA qualification — October 13, 2026
+
+The Spark Ntile-major Q8 code layout is built, selected and measured. The
+candidate GPU binary passes130 dense decode oracle checks,21 packed checks
+with exact byte inversion,11 prefill checks and18 DS4 packed/raw numerical
+and graph cases. The full matched comparison uses exactly2048 physical
+prompt tokens, chunk2048, C1, KV8, TG256, one warmup and three trials, with
+all compatible features enabled in both arms.
+
+| Code layout | Median prefill tok/s | Median decode tok/s |
+| --- | ---: | ---: |
+| Existing group-major | 1135.314 | 26.039 |
+| Spark source tile-major | 1138.322 | 25.842 |
+
+Decode changes−0.759%; every candidate trial is below every control trial.
+Prefill changes+0.265% but does not consume the changed code plane; this is
+not evidence of a prefill algorithm improvement. All256 output tokens are
+identical in each paired trial, and execution profiles match. The candidate
+explicitly reports `source_tile_n64_k32`; both joint Q8 projection owners
+reach the changed packed reader. This excludes an unused-import explanation.
+
+The lossless layout adaptation remains available for further kernel work,
+but is not the default. This measured result rejects promotion of this
+layout alone, not the Spark/DS4 algorithms or Q8 adaptation in general.
+No broad natural-language quality claim follows from the timing corpus.
+Evidence: `evidence/qwen38-spark-q8-source-tile-gpu2048-20261013-r1/analysis.json`.
+The existing current-binary profile still identifies joined Q8 GDN input,
+routed expert gate/up and down, and HC operations as the major remaining
+costs; an unchanged rerun or another layout-only benchmark is not the next
+step. SP07 status and SP01–SP18 numbering remain unchanged.
+
+
 ## SP07 source-tile Q8 code layout implemented — October 13, 2026
 
 Static comparison with `feature/dgx-spark@89eb38d9` /

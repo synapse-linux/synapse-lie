@@ -1,5 +1,18 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark source-tile Q8 window — October 13, 2026
+
+Frozen plan `43cdc12c5180dbd44c7edd03a8d5b052177293e63dfe6a0eb7881eb3ee2e7bf8` completed CUDA build,
+numerical qualification and both complete fixed2048 comparison arms with
+exit0. Collected output hashes verify. Independent closure
+`3a5d55df8b72323f6848d8fd8f39fa58ea39ccfe31b40225aea13dccd738015b` confirms two scans without
+owned processes/containers/compute clients, unchanged original model
+metadata and release of original66306:35395086 EX|NB lease. GPU maximum59°C,
+fan step5/12, zero thermal violations. No .157 use, model payload hash or
+conversion, foreign process termination, outstanding job/reservation or
+future grant. A subsequent window requires fresh admission.
+
+
 ## Dedicated Spark corrected comparison and profile — October 13, 2026
 
 Plan `e176046eb767d3d14b965081f3666862658271ebf74d07088caaaa45d3f74e71` completes scalar/vector shared-Q8 comparison after

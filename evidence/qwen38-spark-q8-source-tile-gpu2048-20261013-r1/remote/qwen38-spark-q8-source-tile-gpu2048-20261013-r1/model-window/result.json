@@ -1,0 +1,125 @@
+{
+  "supervisor": {
+    "pid": 942493,
+    "start_ticks": 53508761,
+    "group": 942493,
+    "parent": 942492,
+    "state": "R"
+  },
+  "started_ns": 1791917965538750041,
+  "argv": [
+    "bash",
+    "/evidence/benchmark.sh"
+  ],
+  "image": "sha256:05620ace4085baa58e1e4049cd6e9512c5c54959d32744019766672a5d2c824a",
+  "gpu": true,
+  "memory_budget_mib": 110000,
+  "environment": {
+    "LC_ALL": "C",
+    "HF_HUB_OFFLINE": "1"
+  },
+  "mounts": [
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/qwen38-spark-q8-source-tile-gpu2048-20261013-r1",
+      "/src",
+      false
+    ],
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/qwen38-spark-q8-source-tile-gpu2048-20261013-r1",
+      "/build",
+      false
+    ],
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/qwen38-ds4-gdn-convention-gpu2048-20261013-r1",
+      "/control",
+      false
+    ],
+    [
+      "/home/paperboy/ds4-launcher/models/gguf",
+      "/model",
+      false
+    ],
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/qwen38-spark-q8-source-tile-gpu2048-20261013-r1",
+      "/evidence",
+      true
+    ]
+  ],
+  "thermal_profile": "fan-controller-firmware-margin-v1",
+  "exit_code": 0,
+  "errors": [],
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "container": "b4e657d43ecd5b2575f87c1fe33530e1068256ef46c6d7669d5fdaf1c8e620c0",
+  "child": {
+    "pid": 945367,
+    "start_ticks": 53515159,
+    "group": 945367,
+    "parent": 945344,
+    "state": "S"
+  },
+  "state_after": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "2026-10-13T18:59:25.772356112Z",
+    "FinishedAt": "2026-10-13T19:01:59.726746068Z"
+  },
+  "container_exit_code": 0,
+  "owned_processes": [
+    {
+      "pid": 945367,
+      "start_ticks": 53515159,
+      "group": 945367,
+      "parent": 945344,
+      "state": "S"
+    },
+    {
+      "pid": 945465,
+      "start_ticks": 53515173,
+      "group": 945367,
+      "parent": 945367,
+      "state": "S"
+    },
+    {
+      "pid": 945466,
+      "start_ticks": 53515173,
+      "group": 945466,
+      "parent": 945465,
+      "state": "S"
+    },
+    {
+      "pid": 945467,
+      "start_ticks": 53515173,
+      "group": 945466,
+      "parent": 945466,
+      "state": "R"
+    },
+    {
+      "pid": 945499,
+      "start_ticks": 53515212,
+      "group": 945367,
+      "parent": 945367,
+      "state": "D"
+    },
+    {
+      "pid": 947422,
+      "start_ticks": 53522839,
+      "group": 945367,
+      "parent": 945367,
+      "state": "R"
+    }
+  ],
+  "container_removed": true,
+  "ended_ns": 1791918120519762700,
+  "signals": []
+}

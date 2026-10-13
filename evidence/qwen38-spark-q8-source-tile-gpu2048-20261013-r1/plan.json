@@ -1,0 +1,55 @@
+{
+  "schema": "synapse-lie.ds4-native-prefill.v1",
+  "run_id": "qwen38-spark-q8-source-tile-gpu2048-20261013-r1",
+  "authorization": "Owner requests direct MIT DS4 and Spark kernel reuse and has authorized experiments on dedicated .158",
+  "scope": "CUDA build, exact packed-byte inversion and Spark/DS4 numerical gates, then matched complete fixed2048 prompt/chunk2048 C1 KV8 TG256 arms. No long-context runs.",
+  "host": "192.168.5.158",
+  "boot_id": "e76bcfaa-1fb9-44df-8644-087a8a8ae5ff",
+  "gpu_uuid": "GPU-3c776c03-84d7-ca7e-5851-643dbf837f3c",
+  "lease_dev_inode": [
+    66306,
+    35395086
+  ],
+  "model_stat": [
+    66306,
+    34742053,
+    147207127040,
+    1789830972390000000,
+    1789969692273704384
+  ],
+  "control_binary_sha256": "2e0bad3d20f13f69b14f0838548b4f5392d81733c7fd9b5f3a08bdbf3ae18986",
+  "inputs": {
+    "benchmark.sh": "d11ca102e98368a44d1dac59710392d542ce6f6a60e16c88e19a92f934c202ba",
+    "build.sh": "0d513708365a2d2465da32526bed7142632b5b978dd917cbb2ec65e15672daff",
+    "delta/CMakeLists.txt": "bdc4757a4a42b562b2c6638ab79d06ed105492309b1f23ee6ace324c03f8826d",
+    "delta/include/lie/cuda_q8_0_mm.h": "23e2dfdec369150154de1e1abdc66b26f961a9af1620d24a1cecabaf0101cf6f",
+    "delta/kernels/cuda/ds4_spark_q8_decode.cuh": "49e2fc308fcd38e2027e31044d4e70c78e70f9d0a2c284bda957e269d46ce96b",
+    "delta/kernels/cuda/q8_0_mm.cu": "35e156c66a782286c4cb21324367e93816694ff438199d5edaa61e8472e128d4",
+    "delta/kernels/cuda/q8_decode_layout.cuh": "301f9bfbb0e2cd50eb4e041a088005a685b6c7231b8ccfeb90ca935165be13fe",
+    "delta/kernels/cuda/qwen4exp_q8_decode.cuh": "415c095aa3ec9a595ea33a10951d65367504023863676b2d70e7e155968b6f1e",
+    "delta/src/cuda_q8_0_mm_contract.c": "56d51ec97d8f9835474a280832981b0247b91103639f963e7057768f67d3b8c3",
+    "delta/tests/test_q8_0_mm_contract.c": "a5553c405624e5aaca5b20d2935fe53e5ac106aba884d8fab00d37e5146a1817",
+    "delta/tests/test_qwen4exp_q8_dense.c": "8ccb5c7ae032dad3aca18165984f9ac4f13998a0e3e3ea1c3b92e56765b5eefd",
+    "delta/tools/cuda-bench-qwen4exp.c": "3cc1f039c718e87d2223157cc2a36543efe0d993f5c429fda749611da4d3cd8f",
+    "numeric.sh": "0115a279d765670d8e56609f182b01ba5d771f56e46d6ea394d90b1282bf2de8",
+    "postflight.py": "947ce64c64b45b842caef384e87a041e06ee3d1950a1e08b7b020273f9bde465",
+    "prior-postflight.json": "0a56e43a21820f3e517ebddd88f6fde1566698e7aecd76008b116026c049e2d3",
+    "prompt-2048.ids": "072c0d3cf1d405dac2799a1396c6cb8915eb9a72db2658f68bee958f84bb97d8",
+    "window.py": "bd81c95986d76b41a82c2e2329da87ff73d0efe5b4d17c8eff28d82dc7db2c5e"
+  },
+  "closure": "independent two-scan process/container/GPU/model/lease verification; no future grant",
+  "base_files": {
+    "CMakeLists.txt": "03a645381a09127ba4ac46db419b8c91ba4fb519b0972ef312d5706af95d7323",
+    "include/lie/gdn_convention.h": "eeb8f7dc9d895c8fa8350e7195934e016e835831d75458a777bb5df0503d6133",
+    "kernels/cuda/ds4_spark_moe_decode.cuh": "22d7d25448bbfff82461916f157f95fb5c683ee6c64413e0ded7ce2ff0a3a7db",
+    "kernels/cuda/gdn_decode.cu": "748bf57d0ae95a544274f1093c992812264e16afda16d9a0e7039b5c0f02a5bd",
+    "kernels/cuda/gdn_io.cu": "784a66dd645f821f758e17733c8d0c0b1d4ae77e239533c77d20140a2eb35307",
+    "kernels/cuda/gdn_prefill.cu": "f4511d442e26e91e1dc73f0545469b92fab1bb7da0ff87546892f84528b7484e",
+    "tools/spark-run.py": "b2ef47095bf70afbfbf518c9cc43ac9a3e87a62841166c96c5765609dbd70a47",
+    "tools/spark-container.py": "c06a2eb35340e78e7bf4a4c597a1f68f4a79f5f13fa23e4d21dffcd7b645f13d"
+  },
+  "quality_policy": "Lossless byte inversion, numerical/guard/graph checks before model runs. Record IDs and phase dispatch; exact sequence expected for an address-only change. No promotion before review.",
+  "build_id_policy": "Retain the previous build label so unchanged CUDA objects are reused; candidate identity is the frozen source manifest and resulting binary SHA256.",
+  "prior_window": "Corrected profile independent closure 0a56e43a21820f3e517ebddd88f6fde1566698e7aecd76008b116026c049e2d3",
+  "selection": "candidate=/build source-tile Q8; control=/control existing group-major Q8. Both corrected GDN/shared-vector ON/native-prefill ON, broad DS4 packed selection OFF. Only lossless code ordering differs numerically."
+}
