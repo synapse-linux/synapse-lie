@@ -69,3 +69,21 @@ physical-16K C1/chunk2048/TG128/cache0/no-MTP contract; report PP and AR TG
 separately. The 256-VGPR body may lower occupancy, so do not promote it from
 static instruction counts. Kyojin also keeps `mpw2x` opt-in; its published
 throughput cannot be assigned to this one mode.
+
+## Original-model task frequency
+
+The one-request [diagnostic](../config/glm53-iq2-live-histogram-core16k-157-20261013-r1-results.json)
+ran on `.157` with the original 16,384 physical token IDs, eight 2K prefill
+calls, C1, cache off and MTP off. It emitted 336 reviewed routed histogram
+events covering 94,450 nonempty original-IQ2 tasks. The live-tile counts for
+one through eight groups were 30,070 / 12,372 / 8,201 / 6,003 / 4,741 /
+3,525 / 2,771 / 26,767. Thus **33,063 tasks (35.006%)** enter the 6/7/8
+cases from Kyojin's `mpw2x` split. The eight-group case alone accounts for
+28.340% of all tasks. The earlier per-expert mean did not predict this skew.
+
+The diagnostic copies device boundaries to the host and synchronizes the
+stream, so its PP/TG timings are deliberately excluded. Both collection
+manifests, independent review, strong closure, five-FD release and two
+external keeper scans passed. This frequency justifies a matched performance
+screen of the isolated candidate; it does not prove a speedup, especially
+with the candidate's 256 versus 143 VGPR/thread.

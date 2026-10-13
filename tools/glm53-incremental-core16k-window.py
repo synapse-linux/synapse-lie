@@ -167,6 +167,9 @@ def run_command(stage, command, args, timeout, masked=False):
     tag = command["tag"]
     assert not state()["kfd"], "KFD before command"
     env = os.environ | {"LC_ALL": "C", "TZ": "UTC", "PYTHONNOUSERSITE": "1"}
+    diagnostic_env = command.get("diagnostic_env", {})
+    assert diagnostic_env in ({}, {"LIE_GLM53_IQ2_LIVE_HISTOGRAM": "1"})
+    env.update(diagnostic_env)
     if masked:
         env.update({k: "" for k in ("ROCR_VISIBLE_DEVICES", "HIP_VISIBLE_DEVICES", "CUDA_VISIBLE_DEVICES")})
     started_at = utc()
@@ -260,6 +263,19 @@ def remote():
             assert [command["argv"] for command in plan["commands"]] == [
                 ["candidate/glm53-q8-rocblas-scan", "--shape", "k4096-m8192"],
                 ["candidate/glm53-q8-rocblas-scan", "--shape", "k8192-m4096"]]
+        elif plan["schema"] == "synapse-lie.glm53-iq2-live-histogram-plan.v1":
+            assert list(plan["binaries"]) == ["candidate"]
+            assert list(plan["inputs"]) == ["core16k"]
+            assert plan["input_preflights"] == [{"tag": "preflight-candidate",
+                "argv": ["candidate/synapse-lie-bench", "--build-info"]}]
+            assert plan["commands"] == [{"tag": "histogram",
+                "diagnostic_env": {"LIE_GLM53_IQ2_LIVE_HISTOGRAM": "1"},
+                "argv": ["candidate/synapse-lie-bench", "--suite", "core",
+                    "--model", str(MODEL), "--tokens-file", "physical-ids.json",
+                    "--context", "16512", "--chunk", "2048", "--users", "1",
+                    "--tg", "1", "--warmups", "0", "--repetitions", "1",
+                    "--timeout-ms", "300000", "--kv-cache-ram-mb", "0",
+                    "--output", "evidence/histogram.jsonl"]}]
         elif plan["schema"] == "synapse-lie.glm53-counter-calibration-plan.v1":
             assert len(plan["binaries"]) == 1 and len(plan["commands"]) == 6
             assert len(plan["input_preflights"]) == 1

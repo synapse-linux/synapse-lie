@@ -12846,3 +12846,16 @@ measure actual IQ2 live-tile frequencies, then examine reached Q8 K4096
 decode memory behavior before another grouped-row variant. Numerical
 diagnostics remain nonbinding for performance selection per the user's
 instruction. [Transfer audit](GLM53-GUFO-KERNEL-SKILL.md).
+
+### GLM original-IQ2 live-tile histogram — 2026-10-13
+
+One bounded original-Q2 physical-16K C1/chunk2048/TG1/cache0/no-MTP
+diagnostic on `.157` completed with exit 0 and independent review. It counted
+336 routed events and 94,450 nonempty IQ2 tasks; **33,063 (35.006%)** enter
+the Kyojin 6/7/8 live-tile cases, including 26,767 eight-tile tasks. The
+opt-in host copy/sync invalidates its timing as a PP/TG sample. Both
+collection manifests' 39 evidence hash entries, strong closure and two
+external five-lock keeper scans passed. The frequency makes the isolated
+candidate worth a canonical ABBA performance screen, despite its 143→256
+VGPR/thread risk. [Result](../config/glm53-iq2-live-histogram-core16k-157-20261013-r1-results.json),
+[implementation context](GLM53-IQ2-LIVE-TILES.md).
