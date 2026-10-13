@@ -1,0 +1,32 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "closed_predecessor": {
+    "future_grant": false,
+    "label": "glm53-q8-recon-hgemm-core16k-157-20261013-r2",
+    "no_active_job_or_lease": true,
+    "release_sha256": "2236360713f835c2a02e21dde8f1ed5bb19daec06712a350ecd7c04bb77c4706",
+    "strong_closure_sha256": "6e70c027f5b77b071c66f0be7867d23fad9ce13231b2de67bdbe27e0e72dc760"
+  },
+  "future_grant": false,
+  "notice_delivery": {
+    "point": "01a13334-0c8a-7212-91a4-e915b6e44c1c",
+    "q2": "01a13333-b50f-7bc2-a6d7-feae10d3d251",
+    "qwen36": "01a13333-eb8e-7401-8e51-1c87c913415f"
+  },
+  "notice_transport": "codex queue accepted all three notices; acceptance is not a peer read ACK",
+  "peer_declaration_gate_bypassed_by_user": true,
+  "peer_response_required": false,
+  "plan_sha256": "ff265dd24a718a66d9b776783091b121e641ea2def5ba525498381ae0d16cd3b",
+  "q2_notified": true,
+  "q2_plan_specific_read_ack": true,
+  "q2_read_ack_text": "Q2/main reported read/hash verification of exact r1 profile plan and no .157 job/FD/lease/waiter/reservation or conflicting window through external verification; this is not GPU admission or future grant.",
+  "run_id": "glm53-q8-recon-stage-profile16k-157-20261013-r1",
+  "runtime_lease_barrier": true,
+  "schema": "synapse-lie.glm53-prefill-kernel-cost-coordination.v1",
+  "user_authorization": {
+    "basis": "Standing user request to complete the Kyojin roadmap, investigate the exact original-Q8 path and profile GLM on .157 when free. Prior GLM 16K ABBA window is strongly closed and externally verified, and a fresh read-only check found its registry release tail with empty KFD. User-authorized direct peer-declaration bypass plus live five-original-FD/registry/KFD/model checks; no future grant.",
+    "explicit": true,
+    "plan_sha256": "ff265dd24a718a66d9b776783091b121e641ea2def5ba525498381ae0d16cd3b",
+    "run_id": "glm53-q8-recon-stage-profile16k-157-20261013-r1"
+  }
+}
