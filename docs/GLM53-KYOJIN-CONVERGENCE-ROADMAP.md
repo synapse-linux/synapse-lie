@@ -314,6 +314,12 @@ screen; do not re-run a workload just to repair its local evidence path.
    split-output difference with a bounded register/LDS cost. Index scores and sparse selected
    keys grow differently from dense matrix work; carry the winning shape only
    across contexts where it remains faster.
+   The [probability-sharing screen](GLM53-PV-PRECOMPUTE.md) adapted
+   Kyojin's stored-score two-pass policy to LIE's two-output-split PV:
+   computing F16 probabilities once in a separate global pass reduced
+   **468.043→461.031 PP tok/s (−1.498%)** with flat AR TG. It stays OFF;
+   a future PV attempt needs a cheaper producer/consumer boundary rather
+   than another full-score materialization.
    The opt-in LIE `PV_OSPLIT2` transfer now splits the 512-wide latent PV
    output between two CTAs while keeping the saved score/statistics pass and
    selected-key order. The matched gfx1151 static audit reduces sparse-PV
@@ -447,9 +453,9 @@ candidate until the 6.382 s IQ2 path is reduced.
    **13.57525→13.56547 AR TG tok/s (−0.0721%)** in a matched model pair.
    This exact variant also stays OFF. A further Q8 attempt needs a different
    data-reuse or load-placement mechanism, not another group-count toggle.
-2. Compose decode-only mHC fusion and paired-head DSA on one fixed current
-   parent; their isolated gains were measured on older parents and cannot be
-   summed.
+2. The current selected profile already composes decode-only mHC fusion and
+   paired-head DSA. Keep their dispatch selected; remeasure only when another
+   decode change is composed with them on the same parent.
 3. Profile IQ2 vector, expert routing and DSA attention by tensor role. Reduce
    repeated block-scale/address work and activation delivery before expanding
    tiles; measure the full AR request to catch synchronization or merge costs.
@@ -480,11 +486,12 @@ composition; it does not retroactively erase measured speedups.
 
 ## What counts as progress
 
-The project is not at the target yet: 600 tok/s requires 39.99% over the
-canonical October 11 reference, or 28.80% over the current 465.825 PP
-screen with both prefill-only KDA packing and Q2 half-output selected.
+The project is not at the target yet: 600 tok/s requires **28.33%** over
+the current **467.560 PP** selected-control reference, or **7.735 s** less
+16K prefill latency. The probability-sharing candidate above did not move
+that selected reference because it remains OFF.
 No matched current LIE 8K/32K/64K/256K curve or plain-AR Kyojin reference
-exists. The accumulated AR gain to 13.599 tok/s remains visible even when an
+exists. The accumulated AR gain to **14.480 tok/s** remains visible even when an
 individual new candidate is slower. Small gains matter because the PP hot path has several
 multi-second families and the TG path repeats its dominant work for every
 generated token. The current evidence points to separate PP and TG policies,

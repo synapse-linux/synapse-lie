@@ -1,5 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM sparse-PV shared probabilities screened — 2026-10-13
+
+An opt-in Kyojin-informed prefill path computes selected-key F16
+probabilities once for LIE's two PV output-split CTAs. GPU-masked builds,
+the gfx1151 no-spill audit and focused C17 graph/contract tests passed.
+The original antirez-Q2 16K C1/chunk2048/TG128/cache0/no-MTP ABBA on
+`.157` measured **468.043→461.031 PP tok/s (−1.498%)** and
+**14.4807→14.4800 ordinary AR TG tok/s**. All four requests, independent
+review, 47 collected hashes, strong closure and external five-lock release
+verification passed. This extra global producer costs more than it saves in
+the full request, so `LIE_GLM53_PV_PRECOMPUTE_PROBS` remains OFF. The
+selected 467.560 PP / 14.480 TG composition is unchanged. No GLM `.157`
+job, FD, lease, waiter, reservation or future grant remains.
+[Details](GLM53-PV-PRECOMPUTE.md),
+[machine-readable result](../config/glm53-pv-precompute-core16k-157-20261013-r1-results.json).
+
 ## Selected 467 tok/s GLM original-Q2 kernel profile — 2026-10-13
 
 The exact selected `e49f4961…` binary from the unchanged control of the
@@ -20,9 +36,8 @@ reached K4096 Q8 pipeline while preserving original Q8_0/Q8_1 bytes.
 No GLM `.157` job, FD, lease, waiter, reservation or future grant remains.
 [Full current cost table](GLM53-CURRENT-PROFILE-20261013.md),
 [machine-readable result](../config/glm53-composed-profile16k-157-20261013-r1-results.json).
-The first still-missing Kyojin MoE mechanism, the
-[IQ2 activation XOR LDS layout](GLM53-IQ2-ACT-XOR.md), is now an opt-in
-prefill-only port. Its GPU-masked build has no spill; model PP remains unmeasured.
+The [IQ2 activation XOR LDS layout](GLM53-IQ2-ACT-XOR.md) was screened
+later and lost at 16K, so it also remains OFF.
 
 ## GLM KDA F16 original-Q4_K/Q8_0 16K screen — 2026-10-13
 

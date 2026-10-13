@@ -32,6 +32,11 @@ now adapts Kyojin's block-uniform row-group idea to the original Q2 model.
 Its GPU-masked build and focused host tests pass, but matched original-weight
 prefill falls **467.721→414.967 tok/s (−11.279%)**; decode stays flat.
 The switch remains OFF in the selected profile.
+An opt-in [sparse-PV probability-sharing screen](docs/GLM53-PV-PRECOMPUTE.md)
+reuses F16 probabilities across the two selected prefill output-split CTAs.
+Its matched original-Q2 16K run measured **468.043→461.031 PP tok/s
+(−1.498%)** with flat ordinary AR decode, so this global-pass variant
+also stays OFF.
 An opt-in [original-Q8 reconstruction/GEMM candidate](docs/GLM53-CURRENT-PROFILE-20261013.md)
 adapts Kyojin's temporary F16 plus ROCm library-GEMM schedule to two reached
 GLM prefill shapes. It retains original Q8_0 weights and the existing decode

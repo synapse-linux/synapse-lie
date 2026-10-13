@@ -1,0 +1,47 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "closed_predecessor": {
+    "future_grant": false,
+    "label": "glm53-iq2-uniform-tiles-core16k-157-20261013-r1",
+    "no_active_job_or_lease": true,
+    "release_sha256": "4c4b0920fda1fb0ba353addef68d74ec5b8652c8f9be7bf085e2cfd457e4cfd7",
+    "strong_closure_sha256": "5fe61c86ea3dc40a211ab9f9ff99a5d07d4731fe4a25a9e00b7775f5b5ab53a5"
+  },
+  "external_release_check_passed": true,
+  "final_notice_message_ids": {
+    "Point": "01a13423-f06d-75c0-82f9-a7a21cf6647c",
+    "Q2/main": "01a13423-f02c-7ae0-8c56-7a5a1431a3d0",
+    "Qwen3.6": "01a13423-f04d-71e0-be2b-af802097a54c"
+  },
+  "future_grant": false,
+  "peer_declaration_gate_bypassed_by_user": true,
+  "peer_notice_limit": "Queue delivery is notification only, not peer read ACK; any occupied original FD, KFD or registry mismatch aborts before stage.",
+  "peer_notice_queue": {
+    "Point": "01a0fb73-1367-7313-b771-6e721a4155bc",
+    "Q2/main": "01a0f71e-b42a-7f80-b04b-780e3c4bd45c",
+    "Qwen3.6": "01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3"
+  },
+  "peer_response_required": false,
+  "plan_notice_message_ids": {
+    "Point": "01a1341e-42d1-71c2-9435-5253c0e4be8f",
+    "Q2/main": "01a1341e-428c-70d0-ba56-e62814bce14e",
+    "Qwen3.6": "01a1341e-42af-72c3-9dc5-18bdcca64685"
+  },
+  "plan_sha256": "77bd5b72bba4962ae35b05916aec517f62b8a85385937a0ea4b6597fb15af0e9",
+  "release_sha256": "919da6007d54c96e6d1fd1307577787b433b98e6424bfe955ca43ec43e454e44",
+  "run_id": "glm53-pv-precompute-core16k-157-20261013-r1",
+  "runtime_lease_barrier": true,
+  "schema": "synapse-lie.glm53-incremental-core16k-coordination.v1",
+  "start_notice_message_ids": {
+    "Point": "01a1341f-5d81-7342-a613-03924e356af3",
+    "Q2/main": "01a1341f-5d3e-7733-a132-46d495a0422f",
+    "Qwen3.6": "01a1341f-5d60-7841-b730-438d7e7a8177"
+  },
+  "strong_closure_sha256": "651b47651ca72f7147b61ed730549e933124a7b7db77c8a09c8dcc4f17f4cd79",
+  "user_authorization": {
+    "basis": "Standing user request to pursue Kyojin-derived GLM PP/TG improvements and benchmark GLM on .157 when free. Fresh read-only registry/KFD/model check found previous GLM uniform-tile window strongly closed and released. Use documented user-authorized direct-admission peer-declaration bypass with runtime five-original-FD, KFD, registry and model checks; no future grant or prospective peer read ACK is claimed.",
+    "explicit": true,
+    "plan_sha256": "77bd5b72bba4962ae35b05916aec517f62b8a85385937a0ea4b6597fb15af0e9",
+    "run_id": "glm53-pv-precompute-core16k-157-20261013-r1"
+  }
+}
