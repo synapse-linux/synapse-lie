@@ -12201,3 +12201,36 @@ empty KFD, ports 8000/19880 free, unchanged model metadata and all five
 original locks reacquired/released. Q2, Qwen3.6 and Point received FINE
 notices; there is no GLM job, FD, lease or future grant on `.157`.
 [Result](../config/glm53-q8-recon-hgemm-core16k-157-20261013-r2-results.json).
+
+### GLM Q8 reconstruction stage attribution — 2026-10-13
+
+Two bounded original-model 16K C1 `rocprofv3` traces of the padded candidate
+completed under five original FDs. Both profile requests, masked preflights
+and independent review exited 0; all 58 collected hashes verify locally.
+Mean profiled GPU kernel time per request was **3.096 s** for the rocBLAS
+F16 GEMM, **0.247 s** for original-Q8_0 unpack, **0.209 s** for F32 input
+narrowing into K+64 pitch and **0.138 s** for output widening. The candidate's
+remaining native W8A8 and packing took **2.161 s + 0.387 s**. A separate
+saved selected-control trace has **4.431 s + 0.551 s** for all native W8A8
+and packing; that cross-window diagnostic difference is **1.255 s**, close
+to the matched unprofiled PP-time regression. The control trace is not a
+same-window causal comparison.
+
+The 2 GiB stable reconstruction cache Kyojin offers could retain 32 of the
+68 equal-size F16 matrices. With one cold chunk and seven hits per retained
+matrix, it can save at most **0.102 s** of measured unpack time; even all
+4.25 GiB could save at most **0.216 s** after the first chunk. This makes
+cache-only work a poor next step. A tuned per-shape rocBLAS solution remains
+untested, but the native W8A8 route is currently faster. The next priority
+returns to the larger routed-IQ2 and remaining native-Q8 costs rather than
+assuming the EXL3 reconstruction strategy transfers profitably.
+
+Strong closure SHA256 is
+`9e837758fe3d76c4557badf3c6d021cea209a1947774c577d7d97ec7bb31e7b0`;
+five-FD release SHA256 is
+`f4e13d7057962fba460b1a47251c625c5186cccca809b3e0e7b58d250ad28105`.
+The external verifier exited 0 with two empty owned scans, KFD empty, ports
+8000/19880 free, unchanged model metadata and all five original locks
+reacquired/released. FINE was delivered to Q2, Qwen3.6 and Point, and no
+GLM job/lease or future grant remains on `.157`.
+[Stage profile result](../config/glm53-q8-recon-stage-profile16k-157-20261013-r1-results.json).

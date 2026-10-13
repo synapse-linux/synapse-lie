@@ -222,9 +222,14 @@ screen; do not re-run a workload just to repair its local evidence path.
    The exact-shape Q8_0 implementation passed graph/layout/sanitizer checks.
    Its original-model 16K ABBA screen measured **452.568→436.578 PP tok/s
    (−3.533%)** with decode flat; keep the option OFF. This first screen uses
-   default HIPBLAS. Separate unpack/narrow/GEMM/widen time in a bounded
-   candidate trace before deciding whether stable reconstruction reuse or
-   Kyojin's per-shape rocBLAS solution search is the useful next transfer.
+   default HIPBLAS. Two candidate traces attribute **3.096 s** to the
+   library GEMM and only **0.247 s** to unpack, **0.209 s** to input
+   conversion, and **0.138 s** to output widening. The diagnostic dense
+   path is about **1.255 s** slower than the separate selected-control
+   trace, agreeing in sign and scale with the matched unprofiled ABBA loss.
+   Kyojin's per-shape rocBLAS solution search remains untested, but its
+   cited 20–35% gains for EXL3 shapes would save only 0.619–1.083 s if
+   they transferred directly to this 3.096 s GEMM; do not assume they do.
    Kyojin's EXL3 representation and
    rates are not a prediction for Q8_0.
    Kyojin also has an opt-in prefill reconstruction cache (`hadP`, default
@@ -234,11 +239,16 @@ screen; do not re-run a workload just to repair its local evidence path.
    shape and 68 original-Q8 matrices in all. Their reconstructed F16 weights
    would occupy 4.25 GiB; a 2 GiB budget can retain at most 32. A plain LRU
    would evict entries before the next chunk, so any LIE adaptation needs a
-   C17-owned stable admission policy and explicit hit/miss evidence. This is
-   a follow-up only if the uncached GEMM route is viable; it cannot improve
-   the existing I8 path by itself.
+   C17-owned stable admission policy and explicit hit/miss evidence. Even
+   a perfect 2 GiB stable admission of 32/68 equal-size matrices across
+   the seven later chunks could save at most **0.102 s** of the observed
+   0.247 s unpack cost; retaining all 4.25 GiB would save at most
+   **0.216 s** after the first chunk. Cache alone cannot recover the
+   1.255 s diagnostic dense-path gap, so defer it until GEMM is competitive.
+   It cannot improve the existing I8 path by itself.
    [Current padded build receipt](../config/glm53-q8-recon-hgemm-codegen-20261013-r2.json),
    [matched 16K result](../config/glm53-q8-recon-hgemm-core16k-157-20261013-r2-results.json),
+   [candidate stage profile](../config/glm53-q8-recon-stage-profile16k-157-20261013-r1-results.json),
    [Pinned Kyojin source](https://github.com/Yamz-Labs/kyojin/blob/9b43d671640f227277dad68002679f9857aba336/exllamav3/modules/quant/exl3.py),
    [ROCm GEMM implementation](https://github.com/Yamz-Labs/kyojin/blob/9b43d671640f227277dad68002679f9857aba336/exllamav3/exllamav3_ext/hgemm.cu).
 5. Re-profile DSA index and sparse PV at 128K. Kyojin's default GLM sparse

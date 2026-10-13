@@ -93,6 +93,17 @@ it missed Kyojin's ROCm input pitch. Its r1 receipt remains historical;
 the [current matched local build receipt](../config/glm53-q8-recon-hgemm-codegen-20261013-r2.json)
 pins the padded pair.
 [Matched original-model result](../config/glm53-q8-recon-hgemm-core16k-157-20261013-r2-results.json).
+Two candidate `rocprofv3` traces explain the loss: mean library F16 GEMM
+**3.096 s**, Q8 unpack **0.247 s**, input narrowing **0.209 s**, output
+widening **0.138 s** per 16K request. The remaining native W8A8 kernels and
+their input packing cost **2.161 s + 0.387 s**. A separate selected-control
+trace puts all native W8A8 kernels and packing at **4.431 s + 0.551 s**;
+the diagnostic dense-path gap is about **1.255 s**, close to the matched
+unprofiled PP-time loss. The trace control uses another saved binary/window,
+so only the matched unprofiled ABBA pair is causal evidence. A 2 GiB stable
+cache for 32 of 68 reconstructed weights could save at most about **0.102 s**
+of the observed unpack time across eight chunks; it cannot close this gap
+alone. [Stage profile](../config/glm53-q8-recon-stage-profile16k-157-20261013-r1-results.json).
 
 Two OFF-by-default, exact-BK4-shape ports are prepared. A `WM2/WN4`
 ownership split keeps BN128 but raised static VGPR **203→235** and LDS load

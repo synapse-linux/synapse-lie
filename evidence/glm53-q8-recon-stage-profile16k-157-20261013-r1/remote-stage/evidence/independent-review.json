@@ -1,0 +1,1387 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "classifier_sha256": "bf3a278d22b2732ad87d1287c15f9f4fb08e3e36962d3339772473879a1d024d",
+  "input_geometry": {
+    "cache": "off",
+    "chunk_tokens": 2048,
+    "chunks": 8,
+    "mtp": "off",
+    "physical_tokens": 16384,
+    "tg": 128
+  },
+  "output_id_comparison_is_diagnostic_only": true,
+  "output_ids_repeat_between_profile_runs": true,
+  "passed": true,
+  "reviewer_sha256": "fd5e81a99b725cf0789bc038b04ef32592e7f496926598d83374887307a0ffe5",
+  "samples": {
+    "profile-a": {
+      "bench_jsonl_sha256": "44f962fe5f45e1887150f5054e69e5ef73399740d4d6bc2860b5e82eb20129f4",
+      "by_prefill_chunk": [
+        {
+          "prompt_depth_tokens": 2048,
+          "stage_kernel_sum_ns": {
+            "Activation and expert combination": 78834007,
+            "Activation packing": 109026475,
+            "Compensated BF16 matrix": 9956656,
+            "Compensated F32 router matrix": 77731853,
+            "DSA dense WMMA attention": 148031469,
+            "Expert routing": 3139290,
+            "Flash Kyojin chunk KDA": 608851722,
+            "Flash dense KV expansion": 120165578,
+            "GLM Q4_K MMQ": 352934100,
+            "MHA cache packing": 20939280,
+            "MHA weight expansion": 5050885,
+            "Other": 465553667,
+            "Qwen Q8 vectors": 3008812,
+            "Qwen dense Q8 F16": 114884898,
+            "Qwen dense Q8 I8": 268661756,
+            "Routed IQ2 paired F16": 844403372,
+            "Routed Q2 scaled F16": 516795861,
+            "Runtime fill/copy kernels": 250792,
+            "mHC and normalization": 377253724
+          }
+        },
+        {
+          "prompt_depth_tokens": 4096,
+          "stage_kernel_sum_ns": {
+            "Activation and expert combination": 79159898,
+            "Activation packing": 172262273,
+            "Compensated BF16 matrix": 49651813,
+            "Compensated F32 router matrix": 78549002,
+            "DSA index F32 query packing": 3658035,
+            "DSA parallel selection": 5713428,
+            "DSA sparse WMMA PV": 575120818,
+            "DSA sparse WMMA QK": 311098264,
+            "DSA sparse query packing": 17601750,
+            "Expert routing": 3197527,
+            "Flash Kyojin chunk KDA": 483953322,
+            "GLM Q4_K MMQ": 352548735,
+            "Other": 478225489,
+            "Qwen Q8 MMQ": 62295281,
+            "Qwen Q8 vectors": 2997973,
+            "Qwen dense Q8 F16": 115360334,
+            "Qwen dense Q8 I8": 268519978,
+            "Routed IQ2 paired F16": 817076544,
+            "Routed Q2 scaled F16": 502644105,
+            "Runtime fill/copy kernels": 294354,
+            "mHC and normalization": 376137651
+          }
+        },
+        {
+          "prompt_depth_tokens": 6144,
+          "stage_kernel_sum_ns": {
+            "Activation and expert combination": 79528525,
+            "Activation packing": 172386150,
+            "Compensated BF16 matrix": 49756328,
+            "Compensated F32 router matrix": 78364448,
+            "DSA index F32 query packing": 3662081,
+            "DSA parallel selection": 6175097,
+            "DSA sparse WMMA PV": 576608245,
+            "DSA sparse WMMA QK": 309870350,
+            "DSA sparse query packing": 17808942,
+            "Expert routing": 3169646,
+            "Flash Kyojin chunk KDA": 484402721,
+            "GLM Q4_K MMQ": 353500326,
+            "Other": 487892705,
+            "Qwen Q8 MMQ": 61954374,
+            "Qwen Q8 vectors": 2995573,
+            "Qwen dense Q8 F16": 114931026,
+            "Qwen dense Q8 I8": 267969547,
+            "Routed IQ2 paired F16": 811085536,
+            "Routed Q2 scaled F16": 500132692,
+            "Runtime fill/copy kernels": 291396,
+            "mHC and normalization": 375763342
+          }
+        },
+        {
+          "prompt_depth_tokens": 8192,
+          "stage_kernel_sum_ns": {
+            "Activation and expert combination": 79668685,
+            "Activation packing": 172336387,
+            "Compensated BF16 matrix": 50262036,
+            "Compensated F32 router matrix": 78409285,
+            "DSA index F32 query packing": 3663038,
+            "DSA parallel selection": 6435933,
+            "DSA sparse WMMA PV": 576820257,
+            "DSA sparse WMMA QK": 309168730,
+            "DSA sparse query packing": 17821061,
+            "Expert routing": 3201927,
+            "Flash Kyojin chunk KDA": 483081464,
+            "GLM Q4_K MMQ": 349883647,
+            "Other": 490562064,
+            "Qwen Q8 MMQ": 62094455,
+            "Qwen Q8 vectors": 2995333,
+            "Qwen dense Q8 F16": 114672764,
+            "Qwen dense Q8 I8": 267733526,
+            "Routed IQ2 paired F16": 786143062,
+            "Routed Q2 scaled F16": 485324590,
+            "Runtime fill/copy kernels": 293194,
+            "mHC and normalization": 374792969
+          }
+        },
+        {
+          "prompt_depth_tokens": 10240,
+          "stage_kernel_sum_ns": {
+            "Activation and expert combination": 79253497,
+            "Activation packing": 172174616,
+            "Compensated BF16 matrix": 49809286,
+            "Compensated F32 router matrix": 78335606,
+            "DSA index F32 query packing": 3641440,
+            "DSA parallel selection": 6622128,
+            "DSA sparse WMMA PV": 577639476,
+            "DSA sparse WMMA QK": 311574280,
+            "DSA sparse query packing": 17974515,
+            "Expert routing": 3079606,
+            "Flash Kyojin chunk KDA": 482951030,
+            "GLM Q4_K MMQ": 346215697,
+            "Other": 510788606,
+            "Qwen Q8 MMQ": 62236528,
+            "Qwen Q8 vectors": 2981933,
+            "Qwen dense Q8 F16": 114246638,
+            "Qwen dense Q8 I8": 267889379,
+            "Routed IQ2 paired F16": 783929470,
+            "Routed Q2 scaled F16": 481777147,
+            "Runtime fill/copy kernels": 288314,
+            "mHC and normalization": 375233894
+          }
+        },
+        {
+          "prompt_depth_tokens": 12288,
+          "stage_kernel_sum_ns": {
+            "Activation and expert combination": 79388694,
+            "Activation packing": 172047519,
+            "Compensated BF16 matrix": 50155037,
+            "Compensated F32 router matrix": 78351285,
+            "DSA index F32 query packing": 3641162,
+            "DSA parallel selection": 6811203,
+            "DSA sparse WMMA PV": 577717836,
+            "DSA sparse WMMA QK": 311149840,
+            "DSA sparse query packing": 17929544,
+            "Expert routing": 3184687,
+            "Flash Kyojin chunk KDA": 483217241,
+            "GLM Q4_K MMQ": 346037258,
+            "Other": 508109358,
+            "Qwen Q8 MMQ": 62193929,
+            "Qwen Q8 vectors": 2999693,
+            "Qwen dense Q8 F16": 114560842,
+            "Qwen dense Q8 I8": 266108690,
+            "Routed IQ2 paired F16": 772476809,
+            "Routed Q2 scaled F16": 476756824,
+            "Runtime fill/copy kernels": 293351,
+            "mHC and normalization": 374130911
+          }
+        },
+        {
+          "prompt_depth_tokens": 14336,
+          "stage_kernel_sum_ns": {
+            "Activation and expert combination": 79067542,
+            "Activation packing": 172110073,
+            "Compensated BF16 matrix": 49801802,
+            "Compensated F32 router matrix": 78327530,
+            "DSA index F32 query packing": 3643758,
+            "DSA parallel selection": 7005921,
+            "DSA sparse WMMA PV": 578256435,
+            "DSA sparse WMMA QK": 314122575,
+            "DSA sparse query packing": 17823387,
+            "Expert routing": 3167487,
+            "Flash Kyojin chunk KDA": 499642679,
+            "GLM Q4_K MMQ": 346634641,
+            "Other": 514224864,
+            "Qwen Q8 MMQ": 62226323,
+            "Qwen Q8 vectors": 2991133,
+            "Qwen dense Q8 F16": 114926991,
+            "Qwen dense Q8 I8": 269178576,
+            "Routed IQ2 paired F16": 795346536,
+            "Routed Q2 scaled F16": 487380101,
+            "Runtime fill/copy kernels": 292309,
+            "mHC and normalization": 374464222
+          }
+        },
+        {
+          "prompt_depth_tokens": 16384,
+          "stage_kernel_sum_ns": {
+            "Activation and expert combination": 79247611,
+            "Activation packing": 171924151,
+            "Compensated BF16 matrix": 50100964,
+            "Compensated F32 router matrix": 77723858,
+            "DSA index F32 query packing": 3636438,
+            "DSA parallel selection": 7204952,
+            "DSA sparse WMMA PV": 578769523,
+            "DSA sparse WMMA QK": 317400602,
+            "DSA sparse query packing": 17660789,
+            "Expert routing": 3169162,
+            "Flash Kyojin chunk KDA": 482731207,
+            "GLM Q4_K MMQ": 345649309,
+            "Other": 518442436,
+            "Qwen Q8 MMQ": 62794589,
+            "Qwen Q8 vectors": 2990133,
+            "Qwen dense Q8 F16": 115008796,
+            "Qwen dense Q8 I8": 267344580,
+            "Routed IQ2 paired F16": 801078968,
+            "Routed Q2 scaled F16": 490198114,
+            "Runtime fill/copy kernels": 291156,
+            "mHC and normalization": 374961446
+          }
+        }
+      ],
+      "kernel_dispatches": 329403,
+      "limits": [
+        "Profiler callbacks alter runtime; use the separately saved unprofiled job for PP/TG.",
+        "Kernel sums can exceed wall time when GPU streams overlap; gap is not solely CPU scheduling.",
+        "Kernel names and counts identify paths, not model quality or original-weight numerical agreement."
+      ],
+      "output_ids_sha256_diagnostic_only": "ccdf7da9397cf0bea21640ade5e14cfc6961b2fcb4b77b07db2fa3b730076c59",
+      "prefill_busy_union_ns": 37330022696,
+      "prefill_gap_ns": 395810502,
+      "prefill_kernel_costs": [
+        {
+          "calls": 336,
+          "duration_ns": 6411540297,
+          "name": "void glm53_qwen_routed::RoutedF16GEMMKernel<(glm53_qwen_routed::WeightType)16, 128, 128, 2, true, false, false, false, 8>(void const*, std::conditional<(((glm53_qwen_routed::WeightType)16)==((glm53_qwen_routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)"
+        },
+        {
+          "calls": 2464,
+          "duration_ns": 4040932590,
+          "name": "glm53_qwen_latent::latent_pv(__half const*, int const*, float const*, float const*, float*, unsigned int, unsigned int)"
+        },
+        {
+          "calls": 336,
+          "duration_ns": 3941009434,
+          "name": "void glm53_qwen_routed::RoutedF16GEMMKernel<(glm53_qwen_routed::WeightType)10, 128, 64, 2, false, false, true, false, 8>(void const*, std::conditional<(((glm53_qwen_routed::WeightType)10)==((glm53_qwen_routed::WeightType)10))&&(!(true)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)"
+        },
+        {
+          "calls": 544,
+          "duration_ns": 3098213165,
+          "name": "Cijk_Alik_Bljk_HHS_BH_MT128x128x32_MI16x16x16x1_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM1_AF1EM1_AMAS3_ASE_ASGT_ASLT_ASM_ASAE01_ASCE01_ASEM1_AAC0_BL1_BS1_CLR0_DTLA0_DTLB0_DTVA0_DTVB0_DVO0_ETSP_EPS1_ELFLR0_EMLL0_FSSC10_FL0_GLVWA8_GLVWB8_GRCGA1_GRCGB1_GRPM1_GRVW8_GSU1_GSUASB_GLS0_ISA1151_IU1_K1_KLA_LBSPPA128_LBSPPB128_LPA8_LPB8_LDL1_LRVW16_LWPMn1_LDW0_FMA_MIAV1_MDA2_MO40_MMFGLC_MKFGSU256_NTA0_NTB0_NTC0_NTD0_NEPBS0_NLCA1_NLCB1_ONLL1_OPLV0_PK0_PAP0_PGR1_PLR0_PKA0_SIA3_SLW1_SS1_SU0_SUM0_SUS0_SCIUI1_SPO0_SRVW0_SSO0_SVW2_SNLL0_TSGRA0_TSGRB0_TT4_64_TLDS1_UMLDSA1_UMLDSB1_U64SL1_USFGROn1_VAW2_VSn1_VW2_VWB2_VFLRP0_WSGRA1_WSGRB1_WS32_WG32_4_1_WGM4"
+        },
+        {
+          "calls": 544,
+          "duration_ns": 2793403713,
+          "name": "void glm53_qwen_mmq::mul_mat_q<(glm53_qwen_mmq::ggml_type)12, 80, false, false, false>(char const*, int const*, int const*, int const*, float*, float*, HIP_vector_type<unsigned int, 3u>, int, int, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>, char const*, long, float const*, float const*, float*, __half*, float)"
+        },
+        {
+          "calls": 2464,
+          "duration_ns": 2184384641,
+          "name": "glm53_qwen_latent::latent_qk_stats(__half const*, __half const*, int const*, float*, float*, unsigned int, unsigned int)"
+        },
+        {
+          "calls": 920,
+          "duration_ns": 2041717891,
+          "name": "void glm53_qwen_dense::W8A8BlockedWmmaGEMMKernel<128, 128, 2, 4, 2, false>(void const*, void const*, std::conditional<false, __half, float>::type*, unsigned long, unsigned long, unsigned long)"
+        },
+        {
+          "calls": 360,
+          "duration_ns": 1566146969,
+          "name": "hc_apply_fused_onepass(float*, float*, float const*, float const*, unsigned char const*, float const*, float const*, float const*)"
+        },
+        {
+          "calls": 272,
+          "duration_ns": 1165516586,
+          "name": "glm53_kda_chunk::finish(float*, unsigned short const*, float const*, float const*, unsigned int)"
+        },
+        {
+          "calls": 272,
+          "duration_ns": 1020573392,
+          "name": "glm53_kda_chunk::kda_intra_off_inverse_kernel(unsigned short const*, unsigned short const*, float const*, unsigned short const*, unsigned short*, float*, unsigned short*, float, int, int, int)"
+        },
+        {
+          "calls": 360,
+          "duration_ns": 952490886,
+          "name": "hc_fused_onepass(float*, float*, float const*, unsigned char const*, float const*, float const*, float const*)"
+        },
+        {
+          "calls": 968,
+          "duration_ns": 918592289,
+          "name": "void glm53_qwen_dense::DenseF16GEMMKernel<256, 128, 1, 4, 2, 1>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long)"
+        },
+        {
+          "calls": 272,
+          "duration_ns": 740443256,
+          "name": "glm53_kda_chunk::kda_fused_h_o(unsigned short const*, unsigned short const*, unsigned short const*, float const*, unsigned short const*, unsigned short const*, unsigned short const*, unsigned short*, float const*, float*, float, int, int, int, float*, int, float*, int)"
+        },
+        {
+          "calls": 272,
+          "duration_ns": 705766162,
+          "name": "glm53_kda_chunk::prepare(unsigned short*, unsigned short*, unsigned short*, float*, unsigned short*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, unsigned int)"
+        },
+        {
+          "calls": 336,
+          "duration_ns": 625792867,
+          "name": "void glm53_router_matrix::project<32, 64, 1, 4>(float*, float const*, float const*, unsigned int, unsigned int, unsigned int)"
+        },
+        {
+          "calls": 336,
+          "duration_ns": 521982661,
+          "name": "experts_combine(float*, float const*, float const*, float const*)"
+        },
+        {
+          "calls": 360,
+          "duration_ns": 470016532,
+          "name": "hc_expand_vec4(float*, float const*, float const*, float const*)"
+        },
+        {
+          "calls": 154,
+          "duration_ns": 438080768,
+          "name": "void glm53_qwen_mmq::quantize_mmq_q8_1<(glm53_qwen_mmq::mmq_q8_1_ds_layout)0>(float const*, int const*, void*, long, long, long, long, long, int, int)"
+        },
+        {
+          "calls": 154,
+          "duration_ns": 435795479,
+          "name": "void glm53_qwen_mmq::mul_mat_q<(glm53_qwen_mmq::ggml_type)8, 80, false, true, false>(char const*, int const*, int const*, int const*, float*, float*, HIP_vector_type<unsigned int, 3u>, int, int, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>, char const*, long, float const*, float const*, float*, __half*, float)"
+        },
+        {
+          "calls": 1464,
+          "duration_ns": 385613026,
+          "name": "glm53_qwen_dense::QuantizeQ8TiledVec4Kernel(float const*, void*, unsigned long, unsigned long)"
+        },
+        {
+          "calls": 336,
+          "duration_ns": 324263201,
+          "name": "glm53_qwen_routed::PackQ2ScaledRowsKernel(float const*, __half*, float*, unsigned long)"
+        },
+        {
+          "calls": 253,
+          "duration_ns": 321101739,
+          "name": "void glm53_bf16_matrix::project<64, 64, 2, 4>(float*, unsigned short const*, float const*, unsigned int, unsigned int, unsigned int)"
+        },
+        {
+          "calls": 77,
+          "duration_ns": 263804702,
+          "name": "index_scores_wmma64x128(float*, __half const*, __half const*, float const*, unsigned int, unsigned int, unsigned int)"
+        },
+        {
+          "calls": 544,
+          "duration_ns": 246345872,
+          "name": "glm53_q8_recon::unpack_weights(__half*, glm53_q8_recon::Q8Block const*, unsigned long)"
+        },
+        {
+          "calls": 544,
+          "duration_ns": 223538042,
+          "name": "glm53_kda_chunk::transpose_state(float*, float const*, unsigned int)"
+        },
+        {
+          "calls": 544,
+          "duration_ns": 208490842,
+          "name": "glm53_q8_recon::narrow_input(__half*, float const*, unsigned long, unsigned int, unsigned int)"
+        },
+        {
+          "calls": 272,
+          "duration_ns": 151205149,
+          "name": "glm53_kda_chunk::gate_prefix(float*, unsigned int, unsigned int)"
+        },
+        {
+          "calls": 11,
+          "duration_ns": 148031469,
+          "name": "void glm53_qwen_mha::FlashDenseAttentionKernel<32u, 16u, false, false>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)"
+        },
+        {
+          "calls": 544,
+          "duration_ns": 137645801,
+          "name": "glm53_q8_recon::widen_output(float*, __half const*, unsigned long)"
+        },
+        {
+          "calls": 2464,
+          "duration_ns": 124619988,
+          "name": "glm53_qwen_latent::narrow_scaled_query(float const*, __half*, unsigned long)"
+        },
+        {
+          "calls": 22,
+          "duration_ns": 120165578,
+          "name": "void glm53_qwen_mha::MhaProjectionKernel<256, 128, 1, 4, 2, 1>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long)"
+        },
+        {
+          "calls": 360,
+          "duration_ns": 112165798,
+          "name": "swiglu_vector(float*, float const*, float const*, unsigned int, float)"
+        },
+        {
+          "calls": 904,
+          "duration_ns": 101688141,
+          "name": "void glm53_qwen_dense::W8A8BlockedWmmaGEMMKernel<64, 128, 4, 2, 4, false>(void const*, void const*, std::conditional<false, __half, float>::type*, unsigned long, unsigned long, unsigned long)"
+        },
+        {
+          "calls": 272,
+          "duration_ns": 83066304,
+          "name": "void glm53_qwen_mmq::quantize_mmq_q8_1<(glm53_qwen_mmq::mmq_q8_1_ds_layout)1>(float const*, int const*, void*, long, long, long, long, long, int, int)"
+        },
+        {
+          "calls": 336,
+          "duration_ns": 49113792,
+          "name": "glm53_qwen_routed::narrow(float const*, __half*, unsigned long)"
+        },
+        {
+          "calls": 77,
+          "duration_ns": 45968662,
+          "name": "void glm53_index::partial_topk<8192u, 256u, true, false>(int*, float*, unsigned int, unsigned int)"
+        },
+        {
+          "calls": 77,
+          "duration_ns": 38392183,
+          "name": "void glm53_bf16_matrix::project<32, 32, 1, 2>(float*, unsigned short const*, float const*, unsigned int, unsigned int, unsigned int)"
+        },
+        {
+          "calls": 968,
+          "duration_ns": 34118593,
+          "name": "glm53_qwen_dense::narrow(float const*, __half*, unsigned long)"
+        },
+        {
+          "calls": 77,
+          "duration_ns": 25545952,
+          "name": "index_pack_query_halves(float const*, __half*, unsigned long)"
+        },
+        {
+          "calls": 8,
+          "duration_ns": 23960583,
+          "name": "void glm53_qwen::mul_mat_vec_q_moe<(glm53_qwen::ggml_type)8, 1, false>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)"
+        },
+        {
+          "calls": 22,
+          "duration_ns": 20939280,
+          "name": "glm53_qwen_mha::narrow_kv(float const*, __half*, unsigned long)"
+        },
+        {
+          "calls": 336,
+          "duration_ns": 12505511,
+          "name": "glm53_qwen_mmq::mm_ids_bounds_kernel(int*, int*, int, int)"
+        },
+        {
+          "calls": 336,
+          "duration_ns": 10082938,
+          "name": "void glm53_qwen_routed::compact_bounds<false>(int const*, int*, int*, int*, unsigned int, unsigned int, unsigned int, int const*, int const*, int*, int*)"
+        },
+        {
+          "calls": 336,
+          "duration_ns": 8409047,
+          "name": "route_top8_wave(int*, float*, float const*, float const*)"
+        },
+        {
+          "calls": 184,
+          "duration_ns": 7364202,
+          "name": "rms_vector(float*, float const*, float const*, unsigned int, float)"
+        },
+        {
+          "calls": 8,
+          "duration_ns": 6705291,
+          "name": "hc_repeat(float*, float const*, unsigned int)"
+        },
+        {
+          "calls": 88,
+          "duration_ns": 4605175,
+          "name": "latent_store(__half*, float const*, unsigned int)"
+        },
+        {
+          "calls": 11,
+          "duration_ns": 3800353,
+          "name": "glm53_qwen_mha::expand_v_q8(unsigned char const*, __half*)"
+        },
+        {
+          "calls": 88,
+          "duration_ns": 3481119,
+          "name": "batch_pool(__half*, float const*, float const*, float const*, float const*, float const*, unsigned short const*, unsigned int)"
+        },
+        {
+          "calls": 1442,
+          "duration_ns": 2246788,
+          "name": "__amd_rocclr_fillBufferAligned"
+        },
+        {
+          "calls": 272,
+          "duration_ns": 1788799,
+          "name": "glm53_kda_chunk::save_history(float*, float const*, float const*, float const*, unsigned int, unsigned int)"
+        },
+        {
+          "calls": 336,
+          "duration_ns": 1453329,
+          "name": "glm53_qwen_mmq::mm_ids_rank_kernel(int const*, int*, int*, int, int, int, int)"
+        },
+        {
+          "calls": 11,
+          "duration_ns": 1250532,
+          "name": "glm53_qwen_mha::expand_k_q8(unsigned char const*, __half*)"
+        },
+        {
+          "calls": 336,
+          "duration_ns": 1165488,
+          "name": "glm53_qwen_routed::compact_rows(int const*, int const*, int const*, int const*, int*, int*)"
+        },
+        {
+          "calls": 8,
+          "duration_ns": 981335,
+          "name": "batch_embeddings(float*, unsigned char const*, int const*)"
+        },
+        {
+          "calls": 336,
+          "duration_ns": 940819,
+          "name": "route_fault(unsigned int*, int const*, float const*)"
+        },
+        {
+          "calls": 336,
+          "duration_ns": 835138,
+          "name": "glm53_qwen_mmq::mm_ids_scatter_kernel(int const*, int const*, int const*, int const*, int*, int*, int, int, int, int, int, int)"
+        },
+        {
+          "calls": 88,
+          "duration_ns": 148240,
+          "name": "batch_pool_tail(float*, float const*, float const*, unsigned int, unsigned int, float*)"
+        },
+        {
+          "calls": 23,
+          "duration_ns": 48078,
+          "name": "__amd_rocclr_copyBuffer"
+        },
+        {
+          "calls": 8,
+          "duration_ns": 14279,
+          "name": "hc_collapse(float*, float const*, float const*, unsigned int, int)"
+        },
+        {
+          "calls": 8,
+          "duration_ns": 11960,
+          "name": "glm53_qwen::quantize_q8_1(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)"
+        }
+      ],
+      "prefill_kernel_sum_ns": 37330022696,
+      "prefill_span_ns": 37725833198,
+      "prefill_stage_costs": [
+        {
+          "calls": 336,
+          "duration_ns": 6411540297,
+          "kernel_sum_percent": 17.175291719517254,
+          "name": "Routed IQ2 paired F16"
+        },
+        {
+          "calls": 2464,
+          "duration_ns": 4040932590,
+          "kernel_sum_percent": 10.824886507323221,
+          "name": "DSA sparse WMMA PV"
+        },
+        {
+          "calls": 2176,
+          "duration_ns": 4008831386,
+          "kernel_sum_percent": 10.738893513797825,
+          "name": "Flash Kyojin chunk KDA"
+        },
+        {
+          "calls": 2861,
+          "duration_ns": 3973799189,
+          "kernel_sum_percent": 10.645048949905412,
+          "name": "Other"
+        },
+        {
+          "calls": 336,
+          "duration_ns": 3941009434,
+          "kernel_sum_percent": 10.557211459778427,
+          "name": "Routed Q2 scaled F16"
+        },
+        {
+          "calls": 1280,
+          "duration_ns": 3002738159,
+          "kernel_sum_percent": 8.043761943176506,
+          "name": "mHC and normalization"
+        },
+        {
+          "calls": 544,
+          "duration_ns": 2793403713,
+          "kernel_sum_percent": 7.482994949529778,
+          "name": "GLM Q4_K MMQ"
+        },
+        {
+          "calls": 2464,
+          "duration_ns": 2184384641,
+          "kernel_sum_percent": 5.851549190818097,
+          "name": "DSA sparse WMMA QK"
+        },
+        {
+          "calls": 1824,
+          "duration_ns": 2143406032,
+          "kernel_sum_percent": 5.7417753250647525,
+          "name": "Qwen dense Q8 I8"
+        },
+        {
+          "calls": 3538,
+          "duration_ns": 1314267644,
+          "kernel_sum_percent": 3.5206719661084667,
+          "name": "Activation packing"
+        },
+        {
+          "calls": 968,
+          "duration_ns": 918592289,
+          "kernel_sum_percent": 2.4607332721992408,
+          "name": "Qwen dense Q8 F16"
+        },
+        {
+          "calls": 696,
+          "duration_ns": 634148459,
+          "kernel_sum_percent": 1.6987625862546034,
+          "name": "Activation and expert combination"
+        },
+        {
+          "calls": 336,
+          "duration_ns": 625792867,
+          "kernel_sum_percent": 1.6763795513766329,
+          "name": "Compensated F32 router matrix"
+        },
+        {
+          "calls": 154,
+          "duration_ns": 435795479,
+          "kernel_sum_percent": 1.1674128423358727,
+          "name": "Qwen Q8 MMQ"
+        },
+        {
+          "calls": 330,
+          "duration_ns": 359493922,
+          "kernel_sum_percent": 0.9630155463005401,
+          "name": "Compensated BF16 matrix"
+        },
+        {
+          "calls": 11,
+          "duration_ns": 148031469,
+          "kernel_sum_percent": 0.3965480283939445,
+          "name": "DSA dense WMMA attention"
+        },
+        {
+          "calls": 2464,
+          "duration_ns": 124619988,
+          "kernel_sum_percent": 0.333833142869622,
+          "name": "DSA sparse query packing"
+        },
+        {
+          "calls": 22,
+          "duration_ns": 120165578,
+          "kernel_sum_percent": 0.3219006293636034,
+          "name": "Flash dense KV expansion"
+        },
+        {
+          "calls": 77,
+          "duration_ns": 45968662,
+          "kernel_sum_percent": 0.12314126453752638,
+          "name": "DSA parallel selection"
+        },
+        {
+          "calls": 77,
+          "duration_ns": 25545952,
+          "kernel_sum_percent": 0.06843272560543423,
+          "name": "DSA index F32 query packing"
+        },
+        {
+          "calls": 2016,
+          "duration_ns": 25309332,
+          "kernel_sum_percent": 0.06779886582472384,
+          "name": "Expert routing"
+        },
+        {
+          "calls": 8,
+          "duration_ns": 23960583,
+          "kernel_sum_percent": 0.06418582489254,
+          "name": "Qwen Q8 vectors"
+        },
+        {
+          "calls": 22,
+          "duration_ns": 20939280,
+          "kernel_sum_percent": 0.05609233128659119,
+          "name": "MHA cache packing"
+        },
+        {
+          "calls": 22,
+          "duration_ns": 5050885,
+          "kernel_sum_percent": 0.013530356092018166,
+          "name": "MHA weight expansion"
+        },
+        {
+          "calls": 1465,
+          "duration_ns": 2294866,
+          "kernel_sum_percent": 0.00614750764736583,
+          "name": "Runtime fill/copy kernels"
+        }
+      ],
+      "trace_csv": "evidence/trace-a/trace_kernel_trace.csv",
+      "trace_csv_sha256": "5a1b9c90e179bbe6b21ab41be225ed0bbb705f082acf92d6a41ab12852093334"
+    },
+    "profile-b": {
+      "bench_jsonl_sha256": "0d346e3a334db34ff38a95bc5d1ce3c2b90a7bdc8935fb658425d1a1950e1e2a",
+      "by_prefill_chunk": [
+        {
+          "prompt_depth_tokens": 2048,
+          "stage_kernel_sum_ns": {
+            "Activation and expert combination": 79167476,
+            "Activation packing": 108831064,
+            "Compensated BF16 matrix": 9911096,
+            "Compensated F32 router matrix": 77826923,
+            "DSA dense WMMA attention": 151537019,
+            "Expert routing": 3155927,
+            "Flash Kyojin chunk KDA": 486309499,
+            "Flash dense KV expansion": 120966109,
+            "GLM Q4_K MMQ": 357048745,
+            "MHA cache packing": 20954761,
+            "MHA weight expansion": 5031967,
+            "Other": 462446277,
+            "Qwen Q8 vectors": 2997253,
+            "Qwen dense Q8 F16": 114283977,
+            "Qwen dense Q8 I8": 293346675,
+            "Routed IQ2 paired F16": 853039749,
+            "Routed Q2 scaled F16": 521241675,
+            "Runtime fill/copy kernels": 264838,
+            "mHC and normalization": 441865502
+          }
+        },
+        {
+          "prompt_depth_tokens": 4096,
+          "stage_kernel_sum_ns": {
+            "Activation and expert combination": 79602477,
+            "Activation packing": 172087812,
+            "Compensated BF16 matrix": 48035276,
+            "Compensated F32 router matrix": 77993891,
+            "DSA index F32 query packing": 3761636,
+            "DSA parallel selection": 5766265,
+            "DSA sparse WMMA PV": 576433432,
+            "DSA sparse WMMA QK": 310107276,
+            "DSA sparse query packing": 18722084,
+            "Expert routing": 3184808,
+            "Flash Kyojin chunk KDA": 486145621,
+            "GLM Q4_K MMQ": 356251063,
+            "Other": 480807726,
+            "Qwen Q8 MMQ": 62558074,
+            "Qwen Q8 vectors": 2997213,
+            "Qwen dense Q8 F16": 115219015,
+            "Qwen dense Q8 I8": 270486715,
+            "Routed IQ2 paired F16": 823648397,
+            "Routed Q2 scaled F16": 505861423,
+            "Runtime fill/copy kernels": 306714,
+            "mHC and normalization": 377572980
+          }
+        },
+        {
+          "prompt_depth_tokens": 6144,
+          "stage_kernel_sum_ns": {
+            "Activation and expert combination": 79541839,
+            "Activation packing": 172312005,
+            "Compensated BF16 matrix": 48109960,
+            "Compensated F32 router matrix": 78154519,
+            "DSA index F32 query packing": 3757794,
+            "DSA parallel selection": 6157337,
+            "DSA sparse WMMA PV": 577440668,
+            "DSA sparse WMMA QK": 310912728,
+            "DSA sparse query packing": 18898638,
+            "Expert routing": 3188247,
+            "Flash Kyojin chunk KDA": 485630167,
+            "GLM Q4_K MMQ": 352788786,
+            "Other": 484039124,
+            "Qwen Q8 MMQ": 62032084,
+            "Qwen Q8 vectors": 2992933,
+            "Qwen dense Q8 F16": 114626861,
+            "Qwen dense Q8 I8": 270200816,
+            "Routed IQ2 paired F16": 810165397,
+            "Routed Q2 scaled F16": 497291302,
+            "Runtime fill/copy kernels": 305712,
+            "mHC and normalization": 376264385
+          }
+        },
+        {
+          "prompt_depth_tokens": 8192,
+          "stage_kernel_sum_ns": {
+            "Activation and expert combination": 79673039,
+            "Activation packing": 172268493,
+            "Compensated BF16 matrix": 48332396,
+            "Compensated F32 router matrix": 77324901,
+            "DSA index F32 query packing": 3729198,
+            "DSA parallel selection": 6386854,
+            "DSA sparse WMMA PV": 577226634,
+            "DSA sparse WMMA QK": 309685372,
+            "DSA sparse query packing": 18812153,
+            "Expert routing": 3169453,
+            "Flash Kyojin chunk KDA": 562336075,
+            "GLM Q4_K MMQ": 348701523,
+            "Other": 491441565,
+            "Qwen Q8 MMQ": 61805330,
+            "Qwen Q8 vectors": 2986052,
+            "Qwen dense Q8 F16": 114559711,
+            "Qwen dense Q8 I8": 271328734,
+            "Routed IQ2 paired F16": 782775741,
+            "Routed Q2 scaled F16": 482133930,
+            "Runtime fill/copy kernels": 322912,
+            "mHC and normalization": 375870794
+          }
+        },
+        {
+          "prompt_depth_tokens": 10240,
+          "stage_kernel_sum_ns": {
+            "Activation and expert combination": 79679525,
+            "Activation packing": 171887694,
+            "Compensated BF16 matrix": 47343695,
+            "Compensated F32 router matrix": 77068872,
+            "DSA index F32 query packing": 3731715,
+            "DSA parallel selection": 6610129,
+            "DSA sparse WMMA PV": 577907281,
+            "DSA sparse WMMA QK": 310860648,
+            "DSA sparse query packing": 18655298,
+            "Expert routing": 3167136,
+            "Flash Kyojin chunk KDA": 484673873,
+            "GLM Q4_K MMQ": 346659004,
+            "Other": 500037616,
+            "Qwen Q8 MMQ": 62175001,
+            "Qwen Q8 vectors": 2994493,
+            "Qwen dense Q8 F16": 124217933,
+            "Qwen dense Q8 I8": 269260668,
+            "Routed IQ2 paired F16": 784135867,
+            "Routed Q2 scaled F16": 481544183,
+            "Runtime fill/copy kernels": 302956,
+            "mHC and normalization": 375715559
+          }
+        },
+        {
+          "prompt_depth_tokens": 12288,
+          "stage_kernel_sum_ns": {
+            "Activation and expert combination": 79711276,
+            "Activation packing": 172068613,
+            "Compensated BF16 matrix": 47843166,
+            "Compensated F32 router matrix": 76621195,
+            "DSA index F32 query packing": 3730678,
+            "DSA parallel selection": 6889439,
+            "DSA sparse WMMA PV": 578133105,
+            "DSA sparse WMMA QK": 310312049,
+            "DSA sparse query packing": 18407803,
+            "Expert routing": 3196688,
+            "Flash Kyojin chunk KDA": 484232323,
+            "GLM Q4_K MMQ": 346660249,
+            "Other": 510507614,
+            "Qwen Q8 MMQ": 62145322,
+            "Qwen Q8 vectors": 2988333,
+            "Qwen dense Q8 F16": 114166389,
+            "Qwen dense Q8 I8": 267688745,
+            "Routed IQ2 paired F16": 773214187,
+            "Routed Q2 scaled F16": 477095359,
+            "Runtime fill/copy kernels": 305636,
+            "mHC and normalization": 375359211
+          }
+        },
+        {
+          "prompt_depth_tokens": 14336,
+          "stage_kernel_sum_ns": {
+            "Activation and expert combination": 79409645,
+            "Activation packing": 172028013,
+            "Compensated BF16 matrix": 47370734,
+            "Compensated F32 router matrix": 77618212,
+            "DSA index F32 query packing": 3728117,
+            "DSA parallel selection": 7029482,
+            "DSA sparse WMMA PV": 578346520,
+            "DSA sparse WMMA QK": 314774493,
+            "DSA sparse query packing": 18001424,
+            "Expert routing": 3188007,
+            "Flash Kyojin chunk KDA": 493334495,
+            "GLM Q4_K MMQ": 347223149,
+            "Other": 515576038,
+            "Qwen Q8 MMQ": 61983364,
+            "Qwen Q8 vectors": 2979933,
+            "Qwen dense Q8 F16": 114578188,
+            "Qwen dense Q8 I8": 268816964,
+            "Routed IQ2 paired F16": 795451250,
+            "Routed Q2 scaled F16": 487731243,
+            "Runtime fill/copy kernels": 304955,
+            "mHC and normalization": 376751973
+          }
+        },
+        {
+          "prompt_depth_tokens": 16384,
+          "stage_kernel_sum_ns": {
+            "Activation and expert combination": 79489482,
+            "Activation packing": 171696223,
+            "Compensated BF16 matrix": 47501851,
+            "Compensated F32 router matrix": 76983871,
+            "DSA index F32 query packing": 3723115,
+            "DSA parallel selection": 7215033,
+            "DSA sparse WMMA PV": 579030627,
+            "DSA sparse WMMA QK": 317839381,
+            "DSA sparse query packing": 17731944,
+            "Expert routing": 3187290,
+            "Flash Kyojin chunk KDA": 484662912,
+            "GLM Q4_K MMQ": 347035683,
+            "Other": 523298206,
+            "Qwen Q8 MMQ": 62139000,
+            "Qwen Q8 vectors": 2992692,
+            "Qwen dense Q8 F16": 114754417,
+            "Qwen dense Q8 I8": 268002380,
+            "Routed IQ2 paired F16": 802937520,
+            "Routed Q2 scaled F16": 491178884,
+            "Runtime fill/copy kernels": 306672,
+            "mHC and normalization": 377051924
+          }
+        }
+      ],
+      "kernel_dispatches": 329403,
+      "limits": [
+        "Profiler callbacks alter runtime; use the separately saved unprofiled job for PP/TG.",
+        "Kernel sums can exceed wall time when GPU streams overlap; gap is not solely CPU scheduling.",
+        "Kernel names and counts identify paths, not model quality or original-weight numerical agreement."
+      ],
+      "output_ids_sha256_diagnostic_only": "ccdf7da9397cf0bea21640ade5e14cfc6961b2fcb4b77b07db2fa3b730076c59",
+      "prefill_busy_union_ns": 37418350424,
+      "prefill_gap_ns": 281385633,
+      "prefill_kernel_costs": [
+        {
+          "calls": 336,
+          "duration_ns": 6425368108,
+          "name": "void glm53_qwen_routed::RoutedF16GEMMKernel<(glm53_qwen_routed::WeightType)16, 128, 128, 2, true, false, false, false, 8>(void const*, std::conditional<(((glm53_qwen_routed::WeightType)16)==((glm53_qwen_routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)"
+        },
+        {
+          "calls": 2464,
+          "duration_ns": 4044518267,
+          "name": "glm53_qwen_latent::latent_pv(__half const*, int const*, float const*, float const*, float*, unsigned int, unsigned int)"
+        },
+        {
+          "calls": 336,
+          "duration_ns": 3944077999,
+          "name": "void glm53_qwen_routed::RoutedF16GEMMKernel<(glm53_qwen_routed::WeightType)10, 128, 64, 2, false, false, true, false, 8>(void const*, std::conditional<(((glm53_qwen_routed::WeightType)10)==((glm53_qwen_routed::WeightType)10))&&(!(true)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)"
+        },
+        {
+          "calls": 544,
+          "duration_ns": 3092888462,
+          "name": "Cijk_Alik_Bljk_HHS_BH_MT128x128x32_MI16x16x16x1_SN_1LDSB0_APM1_ABV0_ACED0_AF0EM1_AF1EM1_AMAS3_ASE_ASGT_ASLT_ASM_ASAE01_ASCE01_ASEM1_AAC0_BL1_BS1_CLR0_DTLA0_DTLB0_DTVA0_DTVB0_DVO0_ETSP_EPS1_ELFLR0_EMLL0_FSSC10_FL0_GLVWA8_GLVWB8_GRCGA1_GRCGB1_GRPM1_GRVW8_GSU1_GSUASB_GLS0_ISA1151_IU1_K1_KLA_LBSPPA128_LBSPPB128_LPA8_LPB8_LDL1_LRVW16_LWPMn1_LDW0_FMA_MIAV1_MDA2_MO40_MMFGLC_MKFGSU256_NTA0_NTB0_NTC0_NTD0_NEPBS0_NLCA1_NLCB1_ONLL1_OPLV0_PK0_PAP0_PGR1_PLR0_PKA0_SIA3_SLW1_SS1_SU0_SUM0_SUS0_SCIUI1_SPO0_SRVW0_SSO0_SVW2_SNLL0_TSGRA0_TSGRB0_TT4_64_TLDS1_UMLDSA1_UMLDSB1_U64SL1_USFGROn1_VAW2_VSn1_VW2_VWB2_VFLRP0_WSGRA1_WSGRB1_WS32_WG32_4_1_WGM4"
+        },
+        {
+          "calls": 544,
+          "duration_ns": 2802368202,
+          "name": "void glm53_qwen_mmq::mul_mat_q<(glm53_qwen_mmq::ggml_type)12, 80, false, false, false>(char const*, int const*, int const*, int const*, float*, float*, HIP_vector_type<unsigned int, 3u>, int, int, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>, char const*, long, float const*, float const*, float*, __half*, float)"
+        },
+        {
+          "calls": 2464,
+          "duration_ns": 2184491947,
+          "name": "glm53_qwen_latent::latent_qk_stats(__half const*, __half const*, int const*, float*, float*, unsigned int, unsigned int)"
+        },
+        {
+          "calls": 920,
+          "duration_ns": 2076816200,
+          "name": "void glm53_qwen_dense::W8A8BlockedWmmaGEMMKernel<128, 128, 2, 4, 2, false>(void const*, void const*, std::conditional<false, __half, float>::type*, unsigned long, unsigned long, unsigned long)"
+        },
+        {
+          "calls": 360,
+          "duration_ns": 1574241782,
+          "name": "hc_apply_fused_onepass(float*, float*, float const*, float const*, unsigned char const*, float const*, float const*, float const*)"
+        },
+        {
+          "calls": 272,
+          "duration_ns": 1180699804,
+          "name": "glm53_kda_chunk::finish(float*, unsigned short const*, float const*, float const*, unsigned int)"
+        },
+        {
+          "calls": 272,
+          "duration_ns": 1031231714,
+          "name": "glm53_kda_chunk::kda_intra_off_inverse_kernel(unsigned short const*, unsigned short const*, float const*, unsigned short const*, unsigned short*, float*, unsigned short*, float, int, int, int)"
+        },
+        {
+          "calls": 360,
+          "duration_ns": 1019546174,
+          "name": "hc_fused_onepass(float*, float*, float const*, unsigned char const*, float const*, float const*, float const*)"
+        },
+        {
+          "calls": 968,
+          "duration_ns": 926406491,
+          "name": "void glm53_qwen_dense::DenseF16GEMMKernel<256, 128, 1, 4, 2, 1>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long)"
+        },
+        {
+          "calls": 272,
+          "duration_ns": 801705264,
+          "name": "glm53_kda_chunk::kda_fused_h_o(unsigned short const*, unsigned short const*, unsigned short const*, float const*, unsigned short const*, unsigned short const*, unsigned short const*, unsigned short*, float const*, float*, float, int, int, int, float*, int, float*, int)"
+        },
+        {
+          "calls": 272,
+          "duration_ns": 706089560,
+          "name": "glm53_kda_chunk::prepare(unsigned short*, unsigned short*, unsigned short*, float*, unsigned short*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, unsigned int)"
+        },
+        {
+          "calls": 336,
+          "duration_ns": 619592384,
+          "name": "void glm53_router_matrix::project<32, 64, 1, 4>(float*, float const*, float const*, unsigned int, unsigned int, unsigned int)"
+        },
+        {
+          "calls": 336,
+          "duration_ns": 523317102,
+          "name": "experts_combine(float*, float const*, float const*, float const*)"
+        },
+        {
+          "calls": 360,
+          "duration_ns": 468924198,
+          "name": "hc_expand_vec4(float*, float const*, float const*, float const*)"
+        },
+        {
+          "calls": 154,
+          "duration_ns": 436822387,
+          "name": "void glm53_qwen_mmq::quantize_mmq_q8_1<(glm53_qwen_mmq::mmq_q8_1_ds_layout)0>(float const*, int const*, void*, long, long, long, long, long, int, int)"
+        },
+        {
+          "calls": 154,
+          "duration_ns": 434838175,
+          "name": "void glm53_qwen_mmq::mul_mat_q<(glm53_qwen_mmq::ggml_type)8, 80, false, true, false>(char const*, int const*, int const*, int const*, float*, float*, HIP_vector_type<unsigned int, 3u>, int, int, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>, char const*, long, float const*, float const*, float*, __half*, float)"
+        },
+        {
+          "calls": 1464,
+          "duration_ns": 388213374,
+          "name": "glm53_qwen_dense::QuantizeQ8TiledVec4Kernel(float const*, void*, unsigned long, unsigned long)"
+        },
+        {
+          "calls": 336,
+          "duration_ns": 324988552,
+          "name": "glm53_qwen_routed::PackQ2ScaledRowsKernel(float const*, __half*, float*, unsigned long)"
+        },
+        {
+          "calls": 253,
+          "duration_ns": 305519172,
+          "name": "void glm53_bf16_matrix::project<64, 64, 2, 4>(float*, unsigned short const*, float const*, unsigned int, unsigned int, unsigned int)"
+        },
+        {
+          "calls": 77,
+          "duration_ns": 261129214,
+          "name": "index_scores_wmma64x128(float*, __half const*, __half const*, float const*, unsigned int, unsigned int, unsigned int)"
+        },
+        {
+          "calls": 544,
+          "duration_ns": 247830349,
+          "name": "glm53_q8_recon::unpack_weights(__half*, glm53_q8_recon::Q8Block const*, unsigned long)"
+        },
+        {
+          "calls": 544,
+          "duration_ns": 208684600,
+          "name": "glm53_q8_recon::narrow_input(__half*, float const*, unsigned long, unsigned int, unsigned int)"
+        },
+        {
+          "calls": 11,
+          "duration_ns": 151537019,
+          "name": "void glm53_qwen_mha::FlashDenseAttentionKernel<32u, 16u, false, false>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)"
+        },
+        {
+          "calls": 272,
+          "duration_ns": 150505961,
+          "name": "glm53_kda_chunk::gate_prefix(float*, unsigned int, unsigned int)"
+        },
+        {
+          "calls": 544,
+          "duration_ns": 138348493,
+          "name": "glm53_q8_recon::widen_output(float*, __half const*, unsigned long)"
+        },
+        {
+          "calls": 2464,
+          "duration_ns": 129229344,
+          "name": "glm53_qwen_latent::narrow_scaled_query(float const*, __half*, unsigned long)"
+        },
+        {
+          "calls": 22,
+          "duration_ns": 120966109,
+          "name": "void glm53_qwen_mha::MhaProjectionKernel<256, 128, 1, 4, 2, 1>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long)"
+        },
+        {
+          "calls": 360,
+          "duration_ns": 112957657,
+          "name": "swiglu_vector(float*, float const*, float const*, unsigned int, float)"
+        },
+        {
+          "calls": 904,
+          "duration_ns": 102315497,
+          "name": "void glm53_qwen_dense::W8A8BlockedWmmaGEMMKernel<64, 128, 4, 2, 4, false>(void const*, void const*, std::conditional<false, __half, float>::type*, unsigned long, unsigned long, unsigned long)"
+        },
+        {
+          "calls": 544,
+          "duration_ns": 95319748,
+          "name": "glm53_kda_chunk::transpose_state(float*, float const*, unsigned int)"
+        },
+        {
+          "calls": 272,
+          "duration_ns": 81541819,
+          "name": "void glm53_qwen_mmq::quantize_mmq_q8_1<(glm53_qwen_mmq::mmq_q8_1_ds_layout)1>(float const*, int const*, void*, long, long, long, long, long, int, int)"
+        },
+        {
+          "calls": 336,
+          "duration_ns": 48876511,
+          "name": "glm53_qwen_routed::narrow(float const*, __half*, unsigned long)"
+        },
+        {
+          "calls": 77,
+          "duration_ns": 46054539,
+          "name": "void glm53_index::partial_topk<8192u, 256u, true, false>(int*, float*, unsigned int, unsigned int)"
+        },
+        {
+          "calls": 77,
+          "duration_ns": 38929002,
+          "name": "void glm53_bf16_matrix::project<32, 32, 1, 2>(float*, unsigned short const*, float const*, unsigned int, unsigned int, unsigned int)"
+        },
+        {
+          "calls": 968,
+          "duration_ns": 32725354,
+          "name": "glm53_qwen_dense::narrow(float const*, __half*, unsigned long)"
+        },
+        {
+          "calls": 77,
+          "duration_ns": 26162253,
+          "name": "index_pack_query_halves(float const*, __half*, unsigned long)"
+        },
+        {
+          "calls": 8,
+          "duration_ns": 23928902,
+          "name": "void glm53_qwen::mul_mat_vec_q_moe<(glm53_qwen::ggml_type)8, 1, false>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)"
+        },
+        {
+          "calls": 22,
+          "duration_ns": 20954761,
+          "name": "glm53_qwen_mha::narrow_kv(float const*, __half*, unsigned long)"
+        },
+        {
+          "calls": 336,
+          "duration_ns": 12570838,
+          "name": "glm53_qwen_mmq::mm_ids_bounds_kernel(int*, int*, int, int)"
+        },
+        {
+          "calls": 336,
+          "duration_ns": 10113335,
+          "name": "void glm53_qwen_routed::compact_bounds<false>(int const*, int*, int*, int*, unsigned int, unsigned int, unsigned int, int const*, int const*, int*, int*)"
+        },
+        {
+          "calls": 336,
+          "duration_ns": 8434860,
+          "name": "route_top8_wave(int*, float*, float const*, float const*)"
+        },
+        {
+          "calls": 184,
+          "duration_ns": 7597232,
+          "name": "rms_vector(float*, float const*, float const*, unsigned int, float)"
+        },
+        {
+          "calls": 8,
+          "duration_ns": 6128982,
+          "name": "hc_repeat(float*, float const*, unsigned int)"
+        },
+        {
+          "calls": 88,
+          "duration_ns": 4624738,
+          "name": "latent_store(__half*, float const*, unsigned int)"
+        },
+        {
+          "calls": 11,
+          "duration_ns": 3786156,
+          "name": "glm53_qwen_mha::expand_v_q8(unsigned char const*, __half*)"
+        },
+        {
+          "calls": 88,
+          "duration_ns": 3419280,
+          "name": "batch_pool(__half*, float const*, float const*, float const*, float const*, float const*, unsigned short const*, unsigned int)"
+        },
+        {
+          "calls": 1442,
+          "duration_ns": 2372877,
+          "name": "__amd_rocclr_fillBufferAligned"
+        },
+        {
+          "calls": 272,
+          "duration_ns": 1772914,
+          "name": "glm53_kda_chunk::save_history(float*, float const*, float const*, float const*, unsigned int, unsigned int)"
+        },
+        {
+          "calls": 336,
+          "duration_ns": 1460088,
+          "name": "glm53_qwen_mmq::mm_ids_rank_kernel(int const*, int*, int*, int, int, int, int)"
+        },
+        {
+          "calls": 11,
+          "duration_ns": 1245811,
+          "name": "glm53_qwen_mha::expand_k_q8(unsigned char const*, __half*)"
+        },
+        {
+          "calls": 336,
+          "duration_ns": 1155645,
+          "name": "glm53_qwen_routed::compact_rows(int const*, int const*, int const*, int const*, int*, int*)"
+        },
+        {
+          "calls": 8,
+          "duration_ns": 972299,
+          "name": "batch_embeddings(float*, unsigned char const*, int const*)"
+        },
+        {
+          "calls": 336,
+          "duration_ns": 967103,
+          "name": "route_fault(unsigned int*, int const*, float const*)"
+        },
+        {
+          "calls": 336,
+          "duration_ns": 849022,
+          "name": "glm53_qwen_mmq::mm_ids_scatter_kernel(int const*, int const*, int const*, int const*, int*, int*, int, int, int, int, int, int)"
+        },
+        {
+          "calls": 88,
+          "duration_ns": 143396,
+          "name": "batch_pool_tail(float*, float const*, float const*, unsigned int, unsigned int, float*)"
+        },
+        {
+          "calls": 23,
+          "duration_ns": 47518,
+          "name": "__amd_rocclr_copyBuffer"
+        },
+        {
+          "calls": 8,
+          "duration_ns": 13960,
+          "name": "hc_collapse(float*, float const*, float const*, unsigned int, int)"
+        },
+        {
+          "calls": 8,
+          "duration_ns": 11920,
+          "name": "glm53_qwen::quantize_q8_1(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)"
+        }
+      ],
+      "prefill_kernel_sum_ns": 37418350424,
+      "prefill_span_ns": 37699736057,
+      "prefill_stage_costs": [
+        {
+          "calls": 336,
+          "duration_ns": 6425368108,
+          "kernel_sum_percent": 17.17170328245895,
+          "name": "Routed IQ2 paired F16"
+        },
+        {
+          "calls": 2464,
+          "duration_ns": 4044518267,
+          "kernel_sum_percent": 10.808916537394603,
+          "name": "DSA sparse WMMA PV"
+        },
+        {
+          "calls": 2861,
+          "duration_ns": 3968154166,
+          "kernel_sum_percent": 10.604834582592503,
+          "name": "Other"
+        },
+        {
+          "calls": 2176,
+          "duration_ns": 3967324965,
+          "kernel_sum_percent": 10.602618554919973,
+          "name": "Flash Kyojin chunk KDA"
+        },
+        {
+          "calls": 336,
+          "duration_ns": 3944077999,
+          "kernel_sum_percent": 10.54049137470871,
+          "name": "Routed Q2 scaled F16"
+        },
+        {
+          "calls": 1280,
+          "duration_ns": 3076452328,
+          "kernel_sum_percent": 8.221774325002778,
+          "name": "mHC and normalization"
+        },
+        {
+          "calls": 544,
+          "duration_ns": 2802368202,
+          "kernel_sum_percent": 7.489288464738335,
+          "name": "GLM Q4_K MMQ"
+        },
+        {
+          "calls": 2464,
+          "duration_ns": 2184491947,
+          "kernel_sum_percent": 5.838023114987117,
+          "name": "DSA sparse WMMA QK"
+        },
+        {
+          "calls": 1824,
+          "duration_ns": 2179131697,
+          "kernel_sum_percent": 5.82369792443419,
+          "name": "Qwen dense Q8 I8"
+        },
+        {
+          "calls": 3538,
+          "duration_ns": 1313179917,
+          "kernel_sum_percent": 3.509454324201665,
+          "name": "Activation packing"
+        },
+        {
+          "calls": 968,
+          "duration_ns": 926406491,
+          "kernel_sum_percent": 2.4758079404959714,
+          "name": "Qwen dense Q8 F16"
+        },
+        {
+          "calls": 696,
+          "duration_ns": 636274759,
+          "kernel_sum_percent": 1.700435085433097,
+          "name": "Activation and expert combination"
+        },
+        {
+          "calls": 336,
+          "duration_ns": 619592384,
+          "kernel_sum_percent": 1.6558516796683682,
+          "name": "Compensated F32 router matrix"
+        },
+        {
+          "calls": 154,
+          "duration_ns": 434838175,
+          "kernel_sum_percent": 1.1620987298282832,
+          "name": "Qwen Q8 MMQ"
+        },
+        {
+          "calls": 330,
+          "duration_ns": 344448174,
+          "kernel_sum_percent": 0.9205327602551718,
+          "name": "Compensated BF16 matrix"
+        },
+        {
+          "calls": 11,
+          "duration_ns": 151537019,
+          "kernel_sum_percent": 0.40498049027517974,
+          "name": "DSA dense WMMA attention"
+        },
+        {
+          "calls": 2464,
+          "duration_ns": 129229344,
+          "kernel_sum_percent": 0.3453635516682551,
+          "name": "DSA sparse query packing"
+        },
+        {
+          "calls": 22,
+          "duration_ns": 120966109,
+          "kernel_sum_percent": 0.3232801757140335,
+          "name": "Flash dense KV expansion"
+        },
+        {
+          "calls": 77,
+          "duration_ns": 46054539,
+          "kernel_sum_percent": 0.12308008898879941,
+          "name": "DSA parallel selection"
+        },
+        {
+          "calls": 77,
+          "duration_ns": 26162253,
+          "kernel_sum_percent": 0.06991824252952536,
+          "name": "DSA index F32 query packing"
+        },
+        {
+          "calls": 2016,
+          "duration_ns": 25437556,
+          "kernel_sum_percent": 0.06798150028464227,
+          "name": "Expert routing"
+        },
+        {
+          "calls": 8,
+          "duration_ns": 23928902,
+          "kernel_sum_percent": 0.0639496443024706,
+          "name": "Qwen Q8 vectors"
+        },
+        {
+          "calls": 22,
+          "duration_ns": 20954761,
+          "kernel_sum_percent": 0.056001295520926246,
+          "name": "MHA cache packing"
+        },
+        {
+          "calls": 22,
+          "duration_ns": 5031967,
+          "kernel_sum_percent": 0.013447858986248933,
+          "name": "MHA weight expansion"
+        },
+        {
+          "calls": 1465,
+          "duration_ns": 2420395,
+          "kernel_sum_percent": 0.006468470610205113,
+          "name": "Runtime fill/copy kernels"
+        }
+      ],
+      "trace_csv": "evidence/trace-b/trace_kernel_trace.csv",
+      "trace_csv_sha256": "ad160b0ed11668b421a3613cf912e83ea65d126e9051d04a591ae32ff91e8871"
+    }
+  },
+  "schema": "synapse-lie.glm53-q8-recon-kernel-cost-review.v1",
+  "scope": "Two profiled 16K C1 requests using the saved padded original-Q8 reconstruction/HIPBLAS candidate binary; diagnostic per-kernel stage costs, not canonical unprofiled throughput or quality qualification.",
+  "trace_reader_sha256": "742fdbd635baf4b4461b36c7bf9997204c977fbc11c1a602ffcd747d59e91b78"
+}

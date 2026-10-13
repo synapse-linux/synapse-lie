@@ -1,0 +1,95 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "collection_hashes_verified_locally": true,
+  "collection_inventory_entries": 58,
+  "comparison_profile": "evidence/glm53-current-prefill-profile16k-157-20261013-r2/independent-review.json",
+  "comparison_profile_is_separate_window_and_binary": true,
+  "diagnostic_comparison": {
+    "candidate_minus_reference_dense_seconds": 1.25541546,
+    "hypothetical_20_percent_library_gemm_saving_seconds": 0.6191101627000001,
+    "hypothetical_2gib_stable_32_of_68_weights_upper_bound_seconds": 0.10174216314705883,
+    "hypothetical_35_percent_library_gemm_saving_seconds": 1.0834427847249999,
+    "hypothetical_full_68_weights_after_first_chunk_upper_bound_seconds": 0.2162020966875,
+    "hypothetical_full_unpack_elimination_seconds": 0.2470881105
+  },
+  "external_release_check_exit_code": 0,
+  "five_original_locks_reacquired_and_released": 5,
+  "future_grant": false,
+  "independent_review_passed": true,
+  "interpretation": "The default-HIPBLAS F16 GEMM is the dominant added cost. Full elimination of measured Q8 unpack alone cannot recover the matched unprofiled prefill regression. Kyojin per-shape tuning is untested; the cited 20-35 percent source improvement is a hypothetical range for different EXL3 shapes, not a GLM Q8 prediction.",
+  "kernel_dispatches_per_candidate_trace": [
+    329403,
+    329403
+  ],
+  "limits": "Profiler kernel sums are diagnostic and the older selected control is a separate build/window. The causal whole-request delta comes only from the preceding matched unprofiled ABBA result.",
+  "mean_profiled_seconds": {
+    "dense_q8_pack_remaining": 0.3869132,
+    "dense_remaining_plus_recon_plus_pack": 6.237405856500001,
+    "dense_w8a8_remaining": 2.1612688645,
+    "input_f32_to_padded_f16": 0.208587721,
+    "library_f16_gemm": 3.0955508135,
+    "output_f16_to_f32": 0.137997147,
+    "q8_recon_four_stages": 3.689223792,
+    "q8_unpack": 0.2470881105
+  },
+  "numerical_quality_evaluated": false,
+  "older_selected_control_mean_seconds": {
+    "dense_q8_pack_remaining": 0.551041908,
+    "dense_w8a8_plus_pack": 4.9819903965000005,
+    "dense_w8a8_remaining": 4.4309484885,
+    "input_f32_to_padded_f16": 0.0,
+    "library_f16_gemm": 0.0,
+    "output_f16_to_f32": 0.0,
+    "q8_unpack": 0.0
+  },
+  "older_selected_control_sample_costs": {
+    "profile-a": {
+      "dense_q8_pack_remaining": 0.548808412,
+      "dense_w8a8_remaining": 4.427564933,
+      "input_f32_to_padded_f16": 0.0,
+      "library_f16_gemm": 0.0,
+      "output_f16_to_f32": 0.0,
+      "q8_unpack": 0.0
+    },
+    "profile-b": {
+      "dense_q8_pack_remaining": 0.553275404,
+      "dense_w8a8_remaining": 4.434332044,
+      "input_f32_to_padded_f16": 0.0,
+      "library_f16_gemm": 0.0,
+      "output_f16_to_f32": 0.0,
+      "q8_unpack": 0.0
+    }
+  },
+  "plan_sha256": "ff265dd24a718a66d9b776783091b121e641ea2def5ba525498381ae0d16cd3b",
+  "profiled_candidate_binary_sha256": "6836e5f5e91e90aa0fe8698370f57f59defd2caf4bf2061b5cad9613a8df77a7",
+  "profiled_samples": {
+    "profile-a": {
+      "dense_q8_pack_remaining": 0.385613026,
+      "dense_w8a8_remaining": 2.143406032,
+      "input_f32_to_padded_f16": 0.208490842,
+      "library_f16_gemm": 3.098213165,
+      "output_f16_to_f32": 0.137645801,
+      "q8_unpack": 0.246345872
+    },
+    "profile-b": {
+      "dense_q8_pack_remaining": 0.388213374,
+      "dense_w8a8_remaining": 2.179131697,
+      "input_f32_to_padded_f16": 0.2086846,
+      "library_f16_gemm": 3.092888462,
+      "output_f16_to_f32": 0.138348493,
+      "q8_unpack": 0.247830349
+    }
+  },
+  "quality_gate_used": false,
+  "release_sha256": "f4e13d7057962fba460b1a47251c625c5186cccca809b3e0e7b58d250ad28105",
+  "review_exit_code": 0,
+  "run_id": "glm53-q8-recon-stage-profile16k-157-20261013-r1",
+  "same_output_ids_diagnostic_only": true,
+  "schema": "synapse-lie.glm53-q8-recon-stage-profile-result.v1",
+  "strong_closure_sha256": "9e837758fe3d76c4557badf3c6d021cea209a1947774c577d7d97ec7bb31e7b0",
+  "two_profile_commands_exit_code": [
+    0,
+    0
+  ],
+  "unprofiled_matched_result": "config/glm53-q8-recon-hgemm-core16k-157-20261013-r2-results.json"
+}
