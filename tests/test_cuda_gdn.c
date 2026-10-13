@@ -43,6 +43,8 @@ static void fill(lie_cuda_gdn_args *a) {
         size_t n=a->buffers[i].bytes;void *p=malloc(n);CHECK(p);
         if (i==LIE_GDN_STATE_IN || i==LIE_GDN_A_LOG || i==LIE_GDN_DT_BIAS) {
             float *v=p;for (size_t j=0;j<n/4;++j) v[j]=((int)((j*73+i*7)%101)-50)/1024.0f;
+            if(i==LIE_GDN_A_LOG && a->convention==LIE_GDN_GGUF_TILED)
+                for(size_t j=0;j<n/4;++j)v[j]=-expf(v[j]);
         } else {
             uint16_t *v=p;
             for (size_t j=0;j<n/2;++j) v[j]=bf16(i==LIE_GDN_NORM?0.8f+(j%13)/64.0f:((int)((j*73+i*7)%101)-50)/128.0f);
@@ -81,8 +83,9 @@ static void tail_check(const lie_cuda_gdn_args *a) {
     }
     free(p);free(in);free(out);
 }
+static unsigned convention;
 static void run(unsigned nv,unsigned rows,unsigned mode,lie_cuda_gdn_launch launch,cudaStream_t stream) {
-    lie_cuda_gdn_args a={.abi_version=1,.struct_bytes=sizeof(a),.mode=mode,.rows=rows,.nk=nv/3,.nv=nv,.epsilon=1e-6f,.launch=launch,.stream=stream};
+    lie_cuda_gdn_args a={.abi_version=1,.struct_bytes=sizeof(a),.mode=mode,.convention=convention,.rows=rows,.nk=nv/3,.nv=nv,.epsilon=1e-6f,.launch=launch,.stream=stream};
     alloc(&a);fill(&a);lie_cuda_gdn_sizes s=layout(&a);
     void *initial=readback(a.buffers[LIE_GDN_STATE_IN],s.bytes[LIE_GDN_STATE_IN]);
     void *conv=readback(a.buffers[LIE_GDN_CONV_IN],s.bytes[LIE_GDN_CONV_IN]);
@@ -141,7 +144,10 @@ static void run(unsigned nv,unsigned rows,unsigned mode,lie_cuda_gdn_launch laun
     printf("{\"scope\":\"synthetic-gpu-deltanet\",\"nv\":%u,\"rows\":%u,\"prefill\":%u,\"state_tolerance_ratio\":%.9g,\"output_tolerance_ratio\":%.9g,\"chunk_exact\":true,\"graph_exact\":true,\"input_immutable\":true,\"guard_zero_exact_and_fault_preserved\":true,\"decode_replay_checked\":%s}\n",nv,rows,mode,sr,yr,mode?"false":"true");fflush(stdout);
     release(&ref);release(&chunk);release(&a);
 }
-int main(void) {
+int main(int argc,char **argv) {
+    if(argc==2 && !strcmp(argv[1],"--gguf-tiled"))convention=LIE_GDN_GGUF_TILED;
+    else if(argc!=1) {fprintf(stderr,"Usage: %s [--gguf-tiled]\n",argv[0]);return 2;}
+    printf("GDN weight convention: %s\n",convention?"gguf-tiled-folded-a":"tensorfold-grouped-a-log");
     cudaStream_t stream;CUDA(cudaStreamCreateWithFlags(&stream,cudaStreamNonBlocking));lie_cuda_gdn_launch launch;lie_error e={0};ok(lie_cuda_gdn_prepare(&launch,&e),&e);
     const unsigned rows[]={1,2,7,33,65};
     for (unsigned nv=24;nv<=48;nv+=24) for (unsigned mode=0;mode<2;++mode) for (unsigned i=0;i<sizeof(rows)/sizeof(*rows);++i) run(nv,rows[i],mode,launch,stream);

@@ -3,7 +3,7 @@
 """Import/check the complete pinned original GDN tree and replay numerical body.
 
 This is a source fidelity check, never GPU correctness/performance evidence.
-Only immutable early guards are added to separate guarded instantiations.
+Immutable guards and explicit GGUF tiled-head selection are documented adaptations.
 """
 import argparse
 import hashlib
@@ -19,7 +19,7 @@ HEADER = '''// SPDX-License-Identifier: MIT AND Apache-2.0
 // Numerical body: TensorFold 17c73e189f5e6a5304cda7ea37f086f9c49b4788,
 // src/tensorfold/cuda/kernels/gdn.cu, Apache-2.0.
 // License: third_party/tensorfold-v061-path/LICENSE.
-// Complete tree/replay device body; only immutable early guards are added.
+// Complete tree/replay body with immutable guards and GGUF tiled-head selection.
 // The C ABI launch wrappers below are first-party MIT.
 #include "lie/cuda_gdn_tree.h"
 #include <cuda_bf16.h>
@@ -30,14 +30,15 @@ namespace lie_original_gdn_tree {
 '''
 END = "} // namespace lie_original_gdn_tree\n\n// First-party C ABI launch wrappers (MIT).\n"
 CHANGES = (
+    ("head / (hv / hk)", "convention == LIE_GDN_GGUF_TILED ? head % hk : head / (hv / hk)"),
     ("template <typename QK, int SLOTS, int R, int WARPS, bool CHAIN>\n__global__",
      "template <typename QK, int SLOTS, int R, int WARPS, bool CHAIN, bool GUARDED>\n__global__"),
     ("const long long* __restrict__ final_table) {",
-     "const long long* __restrict__ final_table, const unsigned* guard) {\n    if constexpr (GUARDED) { if (*guard) return; }"),
+     "const long long* __restrict__ final_table, const unsigned* guard,unsigned convention) {\n    if constexpr (GUARDED) { if (*guard) return; }"),
     ("template <typename QK, int R, int WARPS>\n__global__",
      "template <typename QK, int R, int WARPS, bool GUARDED>\n__global__"),
     ("const int* __restrict__ counts, int count_stride, float* __restrict__ out, int hk, int hv, int dv) {",
-     "const int* __restrict__ counts, int count_stride, float* __restrict__ out, int hk, int hv, int dv, const unsigned* guard) {\n    if constexpr (GUARDED) { if (*guard) return; }"),
+     "const int* __restrict__ counts, int count_stride, float* __restrict__ out, int hk, int hv, int dv, const unsigned* guard,unsigned convention) {\n    if constexpr (GUARDED) { if (*guard) return; }"),
 )
 
 
@@ -58,7 +59,7 @@ def main():
     original = text[text.index("namespace {") + len("namespace {"):text.index(marker)]
     guarded = original
     for old, new in CHANGES:
-        if guarded.count(old) != 1:
+        if guarded.count(old) != (2 if old == "head / (hv / hk)" else 1):
             raise SystemExit("Original GDN signature occurs other than once")
         guarded = guarded.replace(old, new)
     expected = HEADER + guarded + END
@@ -68,7 +69,7 @@ def main():
             file.write(expected)
     actual = dest.read_text()
     if not actual.startswith(expected):
-        raise SystemExit("Complete original GDN numerical body differs beyond the four guard additions")
+        raise SystemExit("Complete original GDN numerical body differs beyond guards and explicit GGUF tiled-head adaptation")
     restored = guarded
     for old, new in reversed(CHANGES):
         restored = restored.replace(new, old)
@@ -97,7 +98,7 @@ def main():
     report = {"exit_code": 0, "scope": "Complete numerical body source comparison only",
               "upstream_pin": PIN, "upstream_path": SOURCE, "upstream_sha256": SOURCE_SHA256,
               "original_body_sha256": digest(original.encode()),
-              "guarded_body_sha256": digest(guarded.encode()), "complete_body_equal_after_guard_removal": True,
+              "guarded_body_sha256": digest(guarded.encode()), "complete_body_equal_after_documented_adaptations": True,
               "guard_additions": 4, "gpu_run": False, "numerical_qualified": False,
               "dispatch_verified_against_original": not args.write,
               "separate_operation_rounding_flags_verified": not args.write,

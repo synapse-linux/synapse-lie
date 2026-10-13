@@ -39,14 +39,16 @@ static __global__ void front(lie_cuda_gdn_args a,float *q,float *k,__nv_bfloat16
         size_t at=(size_t)r*pw+c+a.nv*128+h;
         float av=val(a.buffers[LIE_GDN_PROJECTION].data,at+a.nv)+((float*)a.buffers[LIE_GDN_DT_BIAS].data)[h];
         float sp=av>20?av:log1pf(expf(av));
-        g[r*a.nv+h]=expf(-expf(((float*)a.buffers[LIE_GDN_A_LOG].data)[h])*sp);
+        float stored=((float*)a.buffers[LIE_GDN_A_LOG].data)[h];
+        float decay=a.convention==LIE_GDN_GGUF_TILED?stored:-expf(stored);
+        g[r*a.nv+h]=expf(decay*sp);
         b[r*a.nv+h]=rb(1/(1+expf(-val(a.buffers[LIE_GDN_PROJECTION].data,at))));
     }
 }
 static __global__ void recurrence(lie_cuda_gdn_args a,const float *q,const float *k,const __nv_bfloat16 *v,
                                  const float *g,const float *b,float *last,__nv_bfloat16 *y) {
     unsigned row=blockIdx.x*blockDim.x+threadIdx.x;if (row>=a.nv*128) return;
-    unsigned hv=row/128,hk=hv/(a.nv/a.nk);double s[128];
+    unsigned hv=row/128,hk=a.convention==LIE_GDN_GGUF_TILED?hv%a.nk:hv/(a.nv/a.nk);double s[128];
     for (unsigned i=0;i<128;++i) s[i]=((float*)a.buffers[LIE_GDN_STATE_IN].data)[(size_t)row*128+i];
     for (unsigned r=0;r<a.rows;++r) {
         size_t base=((size_t)r*a.nk+hk)*128;double mem=0;

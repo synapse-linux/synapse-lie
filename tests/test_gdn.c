@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 /* CPU contract/order fixture; fake device addresses never dereferenced. */
 #include "lie/cuda_gdn.h"
+#include <cuda_runtime_api.h>
 #include <assert.h>
 #include <math.h>
 #include <stdio.h>
@@ -9,7 +10,17 @@ static unsigned calls,fail_at,trace[5];static lie_cuda_span last_guard;
 static lie_status step(unsigned id) { trace[calls++]=id;return calls==fail_at?LIE_BACKEND_FAILED:LIE_OK; }
 lie_status lie_cuda_gdn_device(const lie_cuda_gdn_args *a,lie_error *e) { (void)a;(void)e;return step(0); }
 #define STEP(name,id) lie_status lie_cuda_gdn_##name(const lie_cuda_gdn_args *a,lie_cuda_span g,lie_error *e) { (void)a;(void)e;last_guard=g;return step(id); }
-STEP(decode,1) STEP(front,2) STEP(prefill,3) STEP(back,4) STEP(replay,5) STEP(tail,6)
+lie_status lie_cuda_gdn_decode(const lie_cuda_gdn_args *a,lie_cuda_span g,uint32_t sticky,lie_error *e) {
+    (void)a;(void)e;(void)sticky;last_guard=g;return step(1);
+}
+const char *cudaGetErrorString(cudaError_t code) { (void)code;return "Unexpected CUDA call in host fixture"; }
+cudaError_t cudaMemcpyAsync(void *d,const void *s,size_t n,int kind,cudaStream_t stream) {
+    (void)d;(void)s;(void)n;(void)kind;(void)stream;assert(0);return cudaErrorUnknown;
+}
+lie_status lie_cuda_window_shift_serial_enqueue(const lie_cuda_window_shift_serial_args *a,lie_error *e) {
+    (void)a;(void)e;assert(0);return LIE_BACKEND_FAILED;
+}
+ STEP(front,2) STEP(prefill,3) STEP(back,4) STEP(replay,5) STEP(tail,6)
 static void spans(lie_cuda_gdn_args *a) {
     lie_cuda_gdn_sizes s;assert(lie_cuda_gdn_layout(a,&s,NULL)==LIE_OK);
     for (unsigned i=0;i<LIE_GDN_BUFFER_COUNT;++i)
@@ -19,7 +30,9 @@ int main(void) {
     lie_cuda_gdn_args a={.abi_version=1,.struct_bytes=sizeof(a),.rows=33,.nk=16,.nv=48,.epsilon=1e-6f,
         .launch={1,sizeof(lie_cuda_gdn_launch),48,0},.stream=(void*)1};
     lie_cuda_gdn_sizes s;lie_error e={0};
+    for(unsigned convention=0;convention<=LIE_GDN_GGUF_TILED;++convention)
     for (unsigned mode=0;mode<3;++mode) {
+        a.convention=convention;
         a.mode=mode;spans(&a);assert(lie_cuda_gdn_validate(&a,&s,&e)==LIE_OK);
         assert(s.channels==10240 && s.projection_width==16480 && s.bytes[LIE_GDN_STATE_IN]==3145728);
         unsigned n=mode==1?5:3;calls=fail_at=0;assert(lie_cuda_gdn_enqueue(&a,&e)==LIE_OK && calls==n);
@@ -47,6 +60,7 @@ int main(void) {
     assert(s.bytes[LIE_GDN_STATE_IN]>0);
     for (unsigned mode=0;mode<2;++mode) { lie_cuda_gdn_args b=a;b.mode=mode;assert(lie_cuda_gdn_layout(&b,&s,&e)==LIE_INVALID); }
     lie_cuda_gdn_args b=a;b.epsilon=NAN;assert(lie_cuda_gdn_layout(&b,&s,&e)==LIE_INVALID);
+    b=a;b.convention=2;assert(lie_cuda_gdn_layout(&b,&s,&e)==LIE_INVALID);
     b=a;b.nk=8;assert(lie_cuda_gdn_layout(&b,&s,&e)==LIE_INVALID);
     b=a;b.rows=1048577;assert(lie_cuda_gdn_layout(&b,&s,&e)==LIE_INVALID);
     b=a;b.stream=NULL;assert(lie_cuda_gdn_validate(&b,&s,&e)==LIE_INVALID);

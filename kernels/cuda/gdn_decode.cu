@@ -58,14 +58,14 @@ __global__ void __launch_bounds__(1024) chain_kernel(
         const __nv_bfloat16* __restrict__ norm_w, float eps, int rows,
         __nv_bfloat16* __restrict__ out, float* __restrict__ xs, float* __restrict__ state_out,
         float* __restrict__ k_save, __nv_bfloat16* __restrict__ v_save, float* __restrict__ g_save,
-        float* __restrict__ b_save,const unsigned *guard,unsigned *status) {
+        float* __restrict__ b_save,const unsigned *guard,unsigned *status,unsigned convention) {
     /* Only the serial variant writes its status. Other value-head CTAs can
      * write it in this launch, so its entry read must also be atomic. */
     if constexpr(STICKY) { if(atomicOr(status,0u))return; }
     else if constexpr(GUARDED) { if(*guard)return; }
     constexpr int C = 2 * NK * DK + NV * DV;          // conv channels: q | k | v
     constexpr int PW = C + NV * DV + 2 * NV;          // projection row: qkv | z | b | a
-    const int hv = blockIdx.x, hk = hv / (NV / NK);
+    const int hv = blockIdx.x, hk = convention == LIE_GDN_GGUF_TILED ? hv % NK : hv / (NV / NK);
     const int t = threadIdx.x, warp = t >> 5, lane = t & 31;
     __shared__ float qs[DK], ks[DK], vs[DV], ys[DV];
     __shared__ float gates[2], rinv;
@@ -110,7 +110,7 @@ __global__ void __launch_bounds__(1024) chain_kernel(
         } else if (warp == 2 && lane == 0) {
             const float b = __bfloat162float(P[(size_t)r * PW + C + NV * DV + hv]);
             const float a = __bfloat162float(P[(size_t)r * PW + C + NV * DV + NV + hv]);
-            gates[0] = expf(-expf(a_log[hv]) * softplusf_(a + dt_bias[hv]));
+            gates[0] = expf((convention == LIE_GDN_GGUF_TILED ? a_log[hv] : -expf(a_log[hv])) * softplusf_(a + dt_bias[hv]));
             gates[1] = bf(sigmoidf_(b));
         }
         __syncthreads();
@@ -129,7 +129,7 @@ __global__ void __launch_bounds__(1024) chain_kernel(
         }
         // what a replay of this row needs
         if (k_save != nullptr) {
-            if (t < DK && hv % (NV / NK) == 0) k_save[((size_t)r * NK + hk) * DK + t] = ks[t];
+            if (t < DK && (convention == LIE_GDN_GGUF_TILED ? hv < NK : hv % (NV / NK) == 0)) k_save[((size_t)r * NK + hk) * DK + t] = ks[t];
             if (t < DV) v_save[((size_t)r * NV + hv) * DV + t] = __float2bfloat16_rn(vs[t]);
             if (t == 0) { g_save[r * NV + hv] = g; b_save[r * NV + hv] = beta; }
         }
@@ -175,9 +175,9 @@ template <int NK, int NV,bool GUARDED>
 __global__ void __launch_bounds__(1024) replay_kernel(
         const float* __restrict__ state_in, const float* __restrict__ k_save,
         const __nv_bfloat16* __restrict__ v_save, const float* __restrict__ g_save,
-        const float* __restrict__ b_save, int rows, float* __restrict__ state_out,const unsigned *guard) {
+        const float* __restrict__ b_save, int rows, float* __restrict__ state_out,const unsigned *guard,unsigned convention) {
     if constexpr(GUARDED) { if(*guard)return; }
-    const int hv = blockIdx.x, hk = hv / (NV / NK);
+    const int hv = blockIdx.x, hk = convention == LIE_GDN_GGUF_TILED ? hv % NK : hv / (NV / NK);
     const int t = threadIdx.x, warp = t >> 5, lane = t & 31;
     __shared__ float vs[DV];
     float s[4][4];
@@ -210,7 +210,7 @@ extern "C" lie_status lie_cuda_gdn_decode(const lie_cuda_gdn_args *a,lie_cuda_sp
             gp<float>(a,LIE_GDN_DT_BIAS),gp<__nv_bfloat16>(a,LIE_GDN_NORM),a->epsilon,a->rows,
             gp<__nv_bfloat16>(a,LIE_GDN_OUTPUT),gp<float>(a,LIE_GDN_SUMS),gp<float>(a,LIE_GDN_STATE_OUT),
             gp<float>(a,LIE_GDN_K),gp<__nv_bfloat16>(a,LIE_GDN_V),gp<float>(a,LIE_GDN_G),gp<float>(a,LIE_GDN_BETA),
-            (const unsigned*)guard.data,sticky?(unsigned*)guard.data:nullptr);
+            (const unsigned*)guard.data,sticky?(unsigned*)guard.data:nullptr,a->convention);
     };
     if(sticky) { if(a->nv==48)launch(chain_kernel<16,48,true,true>);else launch(chain_kernel<8,24,true,true>); }
     else if(guard.data) { if(a->nv==48)launch(chain_kernel<16,48,true,false>);else launch(chain_kernel<8,24,true,false>); }
@@ -221,7 +221,7 @@ extern "C" lie_status lie_cuda_gdn_replay(const lie_cuda_gdn_args *a,lie_cuda_sp
     auto launch=[&](auto kernel) {
         kernel<<<a->nv,1024,0,gs(a)>>>(gp<float>(a,LIE_GDN_STATE_IN),gp<float>(a,LIE_GDN_K),
             gp<__nv_bfloat16>(a,LIE_GDN_V),gp<float>(a,LIE_GDN_G),gp<float>(a,LIE_GDN_BETA),a->rows,
-            gp<float>(a,LIE_GDN_STATE_OUT),(const unsigned*)guard.data);
+            gp<float>(a,LIE_GDN_STATE_OUT),(const unsigned*)guard.data,a->convention);
     };
     if(guard.data) { if(a->nv==48)launch(replay_kernel<16,48,true>);else launch(replay_kernel<8,24,true>); }
     else { if(a->nv==48)launch(replay_kernel<16,48,false>);else launch(replay_kernel<8,24,false>); }

@@ -168,7 +168,7 @@ static lie_status linear(lie_cuda_qwen_collective *p,lie_qcol_batch *b,const lie
     const lie_qwen_gdn_weight_layout *l=&h->gdn_layout;
     const uint32_t nk=p->c->key_heads,nv=p->c->value_heads,pw=b->b.layout->projection_width;
     lie_cuda_gdn_cycle_weights weights={lie_cuda_qwen_branch_parameter(&w->branch,0,l->conv_offset,(uint64_t)(2*nk+nv)*128*4*2),lie_cuda_qwen_branch_parameter(&w->branch,1,l->a_log_offset,(uint64_t)nv*4),
-        lie_cuda_qwen_branch_parameter(&w->branch,2,l->dt_bias_offset,(uint64_t)nv*4),lie_cuda_qwen_branch_parameter(&w->branch,3,l->norm_offset,256),(float)p->c->rms_epsilon};
+        lie_cuda_qwen_branch_parameter(&w->branch,2,l->dt_bias_offset,(uint64_t)nv*4),lie_cuda_qwen_branch_parameter(&w->branch,3,l->norm_offset,256),(float)p->c->rms_epsilon,LIE_GDN_TENSORFOLD};
     lie_cuda_span proj=sub(tensor(b,LIE_QWB_PROJ),b->b.layout->options.prefill?0:(uint64_t)p->linear*b->b.layout->options.rows*pw*2,(uint64_t)b->rows*pw*2);
     lie_cuda_qmm_args a=mm(p,b,pw,p->c->hidden,&w->branch.input,tensor(b,LIE_QWB_MIXED),tensor(b,LIE_QWB_XS_MIXED),proj);
     TRY(lie_cuda_qmm_guarded_enqueue_summed(&a,guard(b),e));

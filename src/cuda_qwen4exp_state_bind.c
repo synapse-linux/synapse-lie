@@ -380,7 +380,7 @@ lie_status lie_cuda_qwen4exp_gdn_cohort_bind_layers(
             .owner=cycle,.ticket=ticket,
             .weights={.conv_w=g->convolution.encoded,.a_log=g->a_log.encoded,
                 .dt_bias=g->dt_bias.encoded,.norm_w=g->norm.encoded,
-                .epsilon=g->gdn.epsilon}};
+                .epsilon=g->gdn.epsilon,.convention=g->gdn.convention}};
         ++ordinal;
     }
     if(ordinal!=profile->recurrent_layers)

@@ -1,0 +1,40 @@
+{
+  "scope": "static implementation audit and host contracts; no GPU or model qualification",
+  "reference_pin": "31a4f814eb0c1c653d5ca1a3ca9e68ffa6aac29e",
+  "reference": "third_party/ds4-spark-top5/ds4_qwen4_cuda.cuh",
+  "reference_functions": [
+    "gdn_prep",
+    "gdn_scan"
+  ],
+  "differences_corrected": [
+    "GGUF ssm_a is folded -exp(A_log), not A_log",
+    "GGUF value head h uses key head h % Hk, not h / (Hv/Hk)"
+  ],
+  "host_build_exit_codes": [
+    1,
+    1,
+    0,
+    0,
+    0
+  ],
+  "host_ctest_exit_codes": [
+    8,
+    8,
+    0,
+    0
+  ],
+  "host_passed": 16,
+  "cycle_convention_followup_passed": 4,
+  "gpu_build": false,
+  "gpu_numeric": false,
+  "model_quality": "pending; previous baseline fails",
+  "performance": "no new result; comparisons must use exactly 2048 physical tokens and chunk2048",
+  "hashes": {
+    "kernels/cuda/gdn_decode.cu": "748bf57d0ae95a544274f1093c992812264e16afda16d9a0e7039b5c0f02a5bd",
+    "kernels/cuda/gdn_io.cu": "784a66dd645f821f758e17733c8d0c0b1d4ae77e239533c77d20140a2eb35307",
+    "kernels/cuda/gdn_multi_io.cu": "876fc858a7d7923022cdb31cb7c1d3be7cfa56297e87ab576a8ad3f1c6cabc69",
+    "kernels/cuda/gdn_prefill.cu": "f4511d442e26e91e1dc73f0545469b92fab1bb7da0ff87546892f84528b7484e",
+    "kernels/cuda/gdn_tree.cu": "2479e6af08f2f549bbf9dae66cd201fa628c1236d767bc7327170135a23a76bd",
+    "third_party/ds4-spark-top5/ds4_qwen4_cuda.cuh": "d85a7e05877e650d017779f6f5592ddcc06b67e1944f889afd1503f99e17f2bc"
+  }
+}

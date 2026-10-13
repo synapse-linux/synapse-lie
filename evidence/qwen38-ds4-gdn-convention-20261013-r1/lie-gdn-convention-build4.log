@@ -1,0 +1,10 @@
+[0/1] Re-running CMake...
+-- Configuring done (0.2s)
+-- Generating done (0.1s)
+-- Build files have been written to: /tmp/lie-ds4-decode-host-20261013
+[1/7] Building C object CMakeFiles/test-qwen4exp-ple-cohort-bind.dir/tests/test_qwen4exp_ple_cohort_bind.c.o
+[2/7] Building C object CMakeFiles/test-qwen4exp-ple-cohort-bind.dir/src/cuda_qwen4exp_ple_cohort_bind.c.o
+[3/7] Building C object CMakeFiles/test-gdn.dir/tests/test_gdn.c.o
+[4/7] Building C object CMakeFiles/test-gdn.dir/src/cuda_gdn.c.o
+[5/7] Linking C executable test-qwen4exp-ple-cohort-bind
+[6/7] Linking C executable test-gdn

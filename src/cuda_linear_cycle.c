@@ -7,7 +7,7 @@ static lie_status binding(const lie_cuda_linear_cycle_args *a,lie_cuda_gdn_cycle
     lie_pending_rows_ticket ticket,uint32_t li,lie_error *e) {
     const lie_cuda_gdn_round_args *r=&a->round;
     lie_cuda_gdn_cycle_weights w={r->front.buffers[LIE_GDN_IO_CONV_W],r->front.buffers[LIE_GDN_IO_A_LOG],
-        r->front.buffers[LIE_GDN_IO_DT_BIAS],r->back.buffers[LIE_GDN_IO_NORM_W],r->back.epsilon};
+        r->front.buffers[LIE_GDN_IO_DT_BIAS],r->back.buffers[LIE_GDN_IO_NORM_W],r->back.epsilon,r->front.convention};
     lie_cuda_gdn_round_args c;lie_status s=lie_cuda_gdn_cycle_layer(cycle,ticket,li,&w,&c,e);if(s!=LIE_OK)return s;
     if(r->front.rows!=c.front.rows || r->front.streams!=c.front.streams || r->front.nk!=c.front.nk || r->front.nv!=c.front.nv ||
        r->front.stream!=c.front.stream || r->front.launch.device!=c.front.launch.device || r->tree.nodes!=c.tree.nodes ||

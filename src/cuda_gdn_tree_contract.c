@@ -48,7 +48,7 @@ static int strided(uint32_t streams, uint32_t width, uint32_t stride, uint64_t *
 }
 lie_status lie_cuda_gdn_tree_layout(const lie_cuda_gdn_tree_args *a, lie_cuda_gdn_tree_sizes *out, lie_error *e) {
     lie_cuda_gdn_tree_sizes s = {0}; uint64_t ps, pk, pv, pg;
-    if (!a || !out || a->abi_version != LIE_CUDA_GDN_TREE_ABI || a->struct_bytes != sizeof(*a) ||
+    if (!a || !out || a->abi_version != LIE_CUDA_GDN_TREE_ABI || a->struct_bytes != sizeof(*a) || a->convention > LIE_GDN_GGUF_TILED ||
         !a->streams || a->streams > 65535u || !a->max_rows || a->max_rows > INT32_MAX || a->slots > 32u ||
         a->table_mode > 1u || a->save_final > 1u || (!a->table_mode && (a->streams != 1u || a->max_rows < a->nodes)) ||
         (a->slots && (a->max_rows > 1024u || a->save_final || a->nodes > INT32_MAX / 3u)) ||
@@ -179,7 +179,7 @@ lie_status lie_cuda_gdn_tree_validate(const lie_cuda_gdn_tree_args *a,lie_cuda_g
 }
 lie_status lie_cuda_gdn_replay_layout(const lie_cuda_gdn_replay_args *a, lie_cuda_gdn_replay_sizes *out, lie_error *e) {
     lie_cuda_gdn_replay_sizes s = {0};
-    if (!a || !out || a->abi_version != LIE_CUDA_GDN_TREE_ABI || a->struct_bytes != sizeof(*a) ||
+    if (!a || !out || a->abi_version != LIE_CUDA_GDN_TREE_ABI || a->struct_bytes != sizeof(*a) || a->convention > LIE_GDN_GGUF_TILED ||
         !a->layers || !a->streams || (uint64_t)a->layers * a->streams > 65535u || a->in_place > 1u ||
         !strided(a->streams, a->width, a->row_stride, &s.bytes[LIE_GDN_REPLAY_ROWS]) ||
         !strided(a->streams, 1u, a->count_stride, &s.bytes[LIE_GDN_REPLAY_COUNTS]) ||

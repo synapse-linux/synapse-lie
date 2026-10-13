@@ -33,6 +33,7 @@ class Fidelity(unittest.TestCase):
 
     def test_counterexamples(self):
         cases = (
+            (NATIVE, "? a_log[hv] :", "? -expf(a_log[hv]) :"),
             (NATIVE, 'src - (TAPS - 1)', 'src - TAPS'),
             (NATIVE, '__shfl_xor_sync', '__shfl_down_sync'),
             (NATIVE, 'g[r * NV + hv] = expf(', 'g[r * NV + hv] = exp2f('),

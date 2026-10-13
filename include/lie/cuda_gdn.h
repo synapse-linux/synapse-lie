@@ -2,6 +2,7 @@
 #ifndef LIE_CUDA_GDN_H
 #define LIE_CUDA_GDN_H
 #include "lie/cuda_qmm.h"
+#include "lie/gdn_convention.h"
 #include "lie/cuda_window_shift.h"
 #ifdef __cplusplus
 extern "C" {
@@ -15,7 +16,7 @@ typedef enum {
     LIE_GDN_CONV_IN,    /* BF16 [3,C] */
     LIE_GDN_CONV_WEIGHT,/* BF16 [C,4] */
     LIE_GDN_STATE_IN,   /* F32 [nv,128,128] */
-    LIE_GDN_A_LOG,      /* F32 [nv] */
+    LIE_GDN_A_LOG,      /* F32 [nv]: A_log, or folded A for GGUF_TILED */
     LIE_GDN_DT_BIAS,    /* F32 [nv] */
     LIE_GDN_NORM,       /* BF16 [128] */
     LIE_GDN_OUTPUT,     /* BF16 [rows,nv,128] */
@@ -37,6 +38,7 @@ typedef struct {
     lie_cuda_gdn_launch launch;
     void *stream;
     lie_cuda_span buffers[LIE_GDN_BUFFER_COUNT];
+    uint32_t convention; /* lie_gdn_convention; immutable with weights/state. */
 } lie_cuda_gdn_args;
 typedef struct {
     uint32_t channels,projection_width;

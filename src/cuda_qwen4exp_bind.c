@@ -219,6 +219,7 @@ static void apply_layer(const lie_qwen4exp_layer *profile,
     if (profile->kind==LIE_QWEN4EXP_RECURRENT) {
         lie_cuda_qwen4exp_gdn_args *g=&layer->operation.recurrent->recurrent;
         g->qkv=views[16];g->gate=views[17];g->convolution=views[18];
+        g->gdn.convention=LIE_GDN_GGUF_TILED;
         g->dt_bias=views[19];g->a_log=views[20];g->beta=views[21];
         g->alpha=views[22];g->norm=views[23];g->output=views[24];
     } else {

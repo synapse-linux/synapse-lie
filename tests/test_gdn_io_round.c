@@ -76,6 +76,13 @@ int main(void) {
             lie_cuda_gdn_round_args a=fixture(nv,rows[k],streams,(int)pending),saved=a;
             lie_cuda_span g=memory(8,0,4);
             assert(lie_cuda_gdn_round_validate(&a,NULL)==LIE_OK);
+            a.front.convention=LIE_GDN_GGUF_TILED;
+            assert(lie_cuda_gdn_round_validate(&a,NULL)==LIE_INVALID);
+            a.back.convention=a.tree.convention=LIE_GDN_GGUF_TILED;
+            assert(lie_cuda_gdn_round_validate(&a,NULL)==LIE_OK);
+            a.front.convention=2;
+            assert(lie_cuda_gdn_round_validate(&a,NULL)==LIE_INVALID);
+            a.front.convention=a.back.convention=a.tree.convention=0;
             reset(UINT_MAX);assert(lie_cuda_gdn_round_enqueue(&a,NULL)==LIE_OK);
             assert(calls==3 && !guarded_calls && stages[0]==0 && stages[1]==1 && stages[2]==2);
             reset(UINT_MAX);assert(lie_cuda_gdn_round_guard_enqueue(&a,g,NULL)==LIE_OK);

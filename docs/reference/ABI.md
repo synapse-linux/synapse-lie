@@ -2689,3 +2689,14 @@ names; existing numeric enum values and the ten-key bin layout are stable.
 split; the split8 name identifies the internal eight-warp reduction.
 `compiled_q8_decode_k` describes the native group/default fallback, not the
 resolved kernel. Packed resident bytes do not assert those bytes were read.
+
+### CUDA GDN weight convention
+
+`lie_cuda_gdn_args`, IO, tree and replay descriptors append `convention`;
+`struct_bytes` must match the rebuilt descriptor. Zero (`LIE_GDN_TENSORFOLD`)
+keeps A_log and grouped value heads. `LIE_GDN_GGUF_TILED` consumes folded
+`-exp(A_log)` directly and maps value head h to key head h modulo nk. Other
+values are rejected. This immutable weight/state format is selected by the
+GGUF binder, not a user performance switch. Cycle weights carry it to all
+three stages; mixed front/tree/back conventions are invalid. State and saved
+K/V/G/beta belong to the same convention for their entire lifetime.

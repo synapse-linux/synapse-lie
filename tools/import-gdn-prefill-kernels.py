@@ -2,8 +2,8 @@
 # SPDX-License-Identifier: MIT
 """Restore/check the complete pinned prefill body, including its register prefetch.
 
-Source equality only. Guard additions are removable; the existing C ABI
-and its prepared head/SM dispatch stay unchanged. No numerical acceptance.
+Source equality only. Guard and GGUF tiled-head adaptations are explicitly reversible;
+the prepared head/SM dispatch stays unchanged. No numerical acceptance.
 """
 from pathlib import Path
 import argparse
@@ -30,10 +30,11 @@ namespace {
 '''
 END = '} // namespace\n'
 CHANGES = (
+    ("head / (hv / hk)", "convention == LIE_GDN_GGUF_TILED ? head % hk : head / (hv / hk)"),
     ('template <typename QK, int ROWS, int STEPS>\n__global__',
      'template <typename QK, int ROWS, int STEPS, bool GUARDED>\n__global__'),
     ('float* __restrict__ last, __nv_bfloat16* __restrict__ y, int W, int hk, int hv) {',
-     'float* __restrict__ last, __nv_bfloat16* __restrict__ y, int W, int hk, int hv, const unsigned* guard) {\n    if constexpr (GUARDED) { if (*guard) return; }'),
+     'float* __restrict__ last, __nv_bfloat16* __restrict__ y, int W, int hk, int hv, const unsigned* guard,unsigned convention) {\n    if constexpr (GUARDED) { if (*guard) return; }'),
 )
 
 
@@ -65,7 +66,7 @@ def main():
         target.write_text(HEADER + guarded + END + wrappers)
     native = target.read_text()
     if not native.startswith(HEADER + guarded + END):
-        raise SystemExit('Complete original prefill body differs beyond immutable guards')
+        raise SystemExit('Complete original prefill body differs beyond guards and explicit GGUF tiled-head adaptation')
     wrappers = native[len(HEADER + guarded + END):]
     if 'chain_kernel<float,ROWS,32,GUARDED>' not in wrappers or 'dim3(a->nv,128/ROWS),2*ROWS' not in wrappers:
         raise SystemExit('Prepared prefill launch geometry differs')
@@ -82,7 +83,7 @@ def main():
     print(json.dumps({'exit_code': 0, 'scope': 'Complete source/launch fidelity only; no numerical model or GPU acceptance',
                       'upstream_pin': PIN, 'upstream_path': SOURCE, 'upstream_sha256': SHA,
                       'original_body_sha256': digest(original.encode()), 'native_sha256': digest(native.encode()),
-                      'complete_body_equal_after_guard_removal': True, 'prefetch_complete': True,
+                      'complete_body_equal_after_documented_adaptations': True, 'prefetch_complete': True,
                       'guard_changes': 2, 'native_key_instantiation': 'F32 (existing C17 Qwen frontend)',
                       'original_bf16_template_retained_but_not_selected': True, 'gpu_qualified': False}, sort_keys=True))
 

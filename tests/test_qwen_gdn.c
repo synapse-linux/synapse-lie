@@ -122,7 +122,7 @@ static void replay(lie_cuda_qwen_gdn *p) {
         uint32_t before_sync=syncs;numeric=0;
         for(unsigned li=0;li<p->sizes.core.layers;++li) {
             lie_cuda_gdn_cycle_weights w={{fake(4u*(2u*p->sizes.nk+p->sizes.nv)*128u*2u),4u*(2u*p->sizes.nk+p->sizes.nv)*128u*2u},
-                {fake(p->sizes.nv*4u),p->sizes.nv*4u},{fake(p->sizes.nv*4u),p->sizes.nv*4u},{fake(256),256},1e-6f};
+                {fake(p->sizes.nv*4u),p->sizes.nv*4u},{fake(p->sizes.nv*4u),p->sizes.nv*4u},{fake(256),256},1e-6f,LIE_GDN_TENSORFOLD};
             lie_cuda_gdn_round_args a;assert(lie_cuda_gdn_cycle_layer(v.cycle,ticket,li,&w,&a,NULL)==LIE_OK);
             assert(!a.tree.buffers[LIE_GDN_TREE_Y].data && a.front.rows==(round?4u:6u));
             if(round)assert(a.tree.pending_nodes==6 && a.tree.pending_width==2);
@@ -238,7 +238,7 @@ static lie_status attempted_round(lie_cuda_qwen_gdn *p) {
     STEP(lie_cuda_gdn_cycle_begin(v.cycle,ticket,(lie_cuda_span){&state,sizeof(state)},NULL));
     for(unsigned li=0;li<p->sizes.core.layers;++li) {
         lie_cuda_gdn_cycle_weights w={{fake(4u*(2u*p->sizes.nk+p->sizes.nv)*128u*2u),4u*(2u*p->sizes.nk+p->sizes.nv)*128u*2u},
-            {fake(p->sizes.nv*4u),p->sizes.nv*4u},{fake(p->sizes.nv*4u),p->sizes.nv*4u},{fake(256),256},1e-6f};
+            {fake(p->sizes.nv*4u),p->sizes.nv*4u},{fake(p->sizes.nv*4u),p->sizes.nv*4u},{fake(256),256},1e-6f,LIE_GDN_TENSORFOLD};
         lie_cuda_gdn_round_args a;STEP(lie_cuda_gdn_cycle_layer(v.cycle,ticket,li,&w,&a,NULL));
         STEP(lie_cuda_gdn_cycle_enqueue(v.cycle,ticket,li,&a,(lie_cuda_span){0},NULL));
     }

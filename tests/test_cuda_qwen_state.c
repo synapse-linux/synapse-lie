@@ -188,7 +188,7 @@ static lie_cuda_qwen_state *original_create(void) {
 static lie_cuda_gdn_round_args original_layer(lie_cuda_qwen_state *s,lie_cuda_qwen_state_ticket t,unsigned li) {
     uintptr_t base=UINT64_C(0x100000000)+(uint64_t)li*UINT64_C(0x100000);
     lie_cuda_gdn_cycle_weights w={{(void *)base,5120u*4u*2u},{(void *)(base+65536),24u*4u},
-        {(void *)(base+65536+128),24u*4u},{(void *)(base+65536+256),128u*2u},1e-5f};
+        {(void *)(base+65536+128),24u*4u},{(void *)(base+65536+256),128u*2u},1e-5f,LIE_GDN_TENSORFOLD};
     lie_cuda_gdn_round_args a;ok(lie_cuda_qwen_cycle_layer(s,t,li,&w,&a,&error));return a;
 }
 static void original_lifecycle(void) {

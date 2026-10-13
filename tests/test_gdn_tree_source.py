@@ -15,6 +15,7 @@ NATIVE = "kernels/cuda/gdn_tree.cu"
 def main():
     originals = {path: (ROOT / path).read_text() for path in (SOURCE, NATIVE, "CMakeLists.txt")}
     cases = [(None, None, None),
+        (NATIVE, "head % hk", "head / (hv / hk)"),
         (NATIVE, "mem = mem + s[i] * k[i];", "mem = fmaf(s[i], k[i], mem);"),
         (NATIVE, "if constexpr (GUARDED) { if (*guard) return; }", "if (*guard) return;"),
         (NATIVE, "if (a->slots <= 8) return TREE(8, 2, 4, false);", "if (a->slots <= 7) return TREE(8, 2, 4, false);"),
@@ -39,11 +40,11 @@ def main():
             else:
                 assert r.returncode == 0, (r.stdout, r.stderr)
                 receipt = json.loads(r.stdout)
-                assert receipt["complete_body_equal_after_guard_removal"]
+                assert receipt["complete_body_equal_after_documented_adaptations"]
                 assert receipt["dispatch_verified_against_original"]
                 assert receipt["separate_operation_rounding_flags_verified"]
                 assert not receipt["gpu_run"] and not receipt["numerical_qualified"]
-    print(json.dumps({"exit_code": 0, "accepted_control": 1, "refused_mutations": 6,
+    print(json.dumps({"exit_code": 0, "accepted_control": 1, "refused_mutations": 7,
                       "scope": "Source-fidelity counterexamples only; no GPU numerical evidence"}))
 
 

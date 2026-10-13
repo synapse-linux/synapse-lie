@@ -43,7 +43,7 @@ template <int NK, int NV,bool GUARDED>
 __global__ void __launch_bounds__(128) front_kernel(
         const __nv_bfloat16* __restrict__ P, const __nv_bfloat16* __restrict__ cs, const __nv_bfloat16* __restrict__ cw, const float* __restrict__ a_log,
         const float* __restrict__ dt_bias, float* __restrict__ q, float* __restrict__ k,
-        __nv_bfloat16* __restrict__ v, float* __restrict__ g, float* __restrict__ beta,const unsigned *guard) {
+        __nv_bfloat16* __restrict__ v, float* __restrict__ g, float* __restrict__ beta,const unsigned *guard,unsigned convention) {
     if constexpr(GUARDED) { if(*guard)return; }
     constexpr int C = 2 * NK * DK + NV * DV, PW = C + NV * DV + 2 * NV;
     const int r = blockIdx.x, head = blockIdx.y, t = threadIdx.x, warp = t >> 5, lane = t & 31;
@@ -71,7 +71,7 @@ __global__ void __launch_bounds__(128) front_kernel(
     if (t == 0) {
         const float b = __bfloat162float(P[(size_t)r * PW + C + NV * DV + hv]);
         const float a = __bfloat162float(P[(size_t)r * PW + C + NV * DV + NV + hv]);
-        g[r * NV + hv] = expf(-expf(a_log[hv]) * softplusf_(a + dt_bias[hv]));
+        g[r * NV + hv] = expf((convention == LIE_GDN_GGUF_TILED ? a_log[hv] : -expf(a_log[hv])) * softplusf_(a + dt_bias[hv]));
         beta[r * NV + hv] = bf(sigmoidf_(b));
     }
 }
@@ -112,7 +112,7 @@ extern "C" lie_status lie_cuda_gdn_front(const lie_cuda_gdn_args *a,lie_cuda_spa
         kernel<<<dim3(a->rows,a->nk+a->nv),128,0,gs(a)>>>(gp<__nv_bfloat16>(a,LIE_GDN_PROJECTION),
             gp<__nv_bfloat16>(a,LIE_GDN_CONV_IN),gp<__nv_bfloat16>(a,LIE_GDN_CONV_WEIGHT),gp<float>(a,LIE_GDN_A_LOG),
             gp<float>(a,LIE_GDN_DT_BIAS),gp<float>(a,LIE_GDN_Q),gp<float>(a,LIE_GDN_K),gp<__nv_bfloat16>(a,LIE_GDN_V),
-            gp<float>(a,LIE_GDN_G),gp<float>(a,LIE_GDN_BETA),(const unsigned*)guard.data);
+            gp<float>(a,LIE_GDN_G),gp<float>(a,LIE_GDN_BETA),(const unsigned*)guard.data,a->convention);
     };
     if(guard.data) { if(a->nv==48)launch(front_kernel<16,48,true>);else launch(front_kernel<8,24,true>); }
     else { if(a->nv==48)launch(front_kernel<16,48,false>);else launch(front_kernel<8,24,false>); }

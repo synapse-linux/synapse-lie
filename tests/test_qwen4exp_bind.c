@@ -277,6 +277,7 @@ int main(void) {
         assert_view(attention_readout->inject_weight,&profile[i].attn_inject,LIE_GGUF_F16);
         if(profile[i].kind==LIE_QWEN4EXP_RECURRENT) {
             assert_view(recurrent[i].attention_readout.down,&profile[i].attn_down,LIE_GGUF_F16);
+            assert(recurrent[i].recurrent.gdn.convention==LIE_GDN_GGUF_TILED);
             assert_view(recurrent[i].recurrent.qkv,&profile[i].recurrent[0],LIE_GGUF_Q8_0);
             assert_view(recurrent[i].recurrent.gate,&profile[i].recurrent[1],LIE_GGUF_Q8_0);
             assert_bf16_view(recurrent[i].recurrent.convolution,&profile[i].recurrent[2]);

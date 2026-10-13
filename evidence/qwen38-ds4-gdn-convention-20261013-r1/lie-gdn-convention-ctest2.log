@@ -1,0 +1,79 @@
+Test project /tmp/lie-ds4-decode-host-20261013
+      Start  51: qwen4exp-original-weight-binding-cpu
+ 1/15 Test  #51: qwen4exp-original-weight-binding-cpu .....   Passed    0.00 sec
+      Start  59: qwen4exp-decoder-workspace-binding-cpu
+ 2/15 Test  #59: qwen4exp-decoder-workspace-binding-cpu ...   Passed    0.03 sec
+      Start  60: qwen4exp-active-state-binding-cpu
+ 3/15 Test  #60: qwen4exp-active-state-binding-cpu ........   Passed    0.01 sec
+      Start  71: qwen4exp-ple-cohort-result-binding-cpu
+Could not find executable /tmp/lie-ds4-decode-host-20261013/test-qwen4exp-ple-cohort-bind
+Looked in the following places:
+/tmp/lie-ds4-decode-host-20261013/test-qwen4exp-ple-cohort-bind
+/tmp/lie-ds4-decode-host-20261013/test-qwen4exp-ple-cohort-bind
+/tmp/lie-ds4-decode-host-20261013/Release/test-qwen4exp-ple-cohort-bind
+/tmp/lie-ds4-decode-host-20261013/Release/test-qwen4exp-ple-cohort-bind
+/tmp/lie-ds4-decode-host-20261013/Debug/test-qwen4exp-ple-cohort-bind
+/tmp/lie-ds4-decode-host-20261013/Debug/test-qwen4exp-ple-cohort-bind
+/tmp/lie-ds4-decode-host-20261013/MinSizeRel/test-qwen4exp-ple-cohort-bind
+/tmp/lie-ds4-decode-host-20261013/MinSizeRel/test-qwen4exp-ple-cohort-bind
+/tmp/lie-ds4-decode-host-20261013/RelWithDebInfo/test-qwen4exp-ple-cohort-bind
+/tmp/lie-ds4-decode-host-20261013/RelWithDebInfo/test-qwen4exp-ple-cohort-bind
+/tmp/lie-ds4-decode-host-20261013/Deployment/test-qwen4exp-ple-cohort-bind
+/tmp/lie-ds4-decode-host-20261013/Deployment/test-qwen4exp-ple-cohort-bind
+/tmp/lie-ds4-decode-host-20261013/Development/test-qwen4exp-ple-cohort-bind
+/tmp/lie-ds4-decode-host-20261013/Development/test-qwen4exp-ple-cohort-bind
+tmp/lie-ds4-decode-host-20261013/test-qwen4exp-ple-cohort-bind
+tmp/lie-ds4-decode-host-20261013/test-qwen4exp-ple-cohort-bind
+tmp/lie-ds4-decode-host-20261013/Release/test-qwen4exp-ple-cohort-bind
+tmp/lie-ds4-decode-host-20261013/Release/test-qwen4exp-ple-cohort-bind
+tmp/lie-ds4-decode-host-20261013/Debug/test-qwen4exp-ple-cohort-bind
+tmp/lie-ds4-decode-host-20261013/Debug/test-qwen4exp-ple-cohort-bind
+tmp/lie-ds4-decode-host-20261013/MinSizeRel/test-qwen4exp-ple-cohort-bind
+tmp/lie-ds4-decode-host-20261013/MinSizeRel/test-qwen4exp-ple-cohort-bind
+tmp/lie-ds4-decode-host-20261013/RelWithDebInfo/test-qwen4exp-ple-cohort-bind
+tmp/lie-ds4-decode-host-20261013/RelWithDebInfo/test-qwen4exp-ple-cohort-bind
+tmp/lie-ds4-decode-host-20261013/Deployment/test-qwen4exp-ple-cohort-bind
+tmp/lie-ds4-decode-host-20261013/Deployment/test-qwen4exp-ple-cohort-bind
+tmp/lie-ds4-decode-host-20261013/Development/test-qwen4exp-ple-cohort-bind
+tmp/lie-ds4-decode-host-20261013/Development/test-qwen4exp-ple-cohort-bind
+Unable to find executable: /tmp/lie-ds4-decode-host-20261013/test-qwen4exp-ple-cohort-bind
+ 4/15 Test  #71: qwen4exp-ple-cohort-result-binding-cpu ...***Not Run   0.00 sec
+      Start 143: gdn-cycle-owner-cpu
+ 5/15 Test #143: gdn-cycle-owner-cpu ......................   Passed    0.01 sec
+      Start 144: gdn-cycle-fields-owner-cpu
+ 6/15 Test #144: gdn-cycle-fields-owner-cpu ...............   Passed    0.01 sec
+      Start 145: gdn-cycle-factory-owner-cpu
+ 7/15 Test #145: gdn-cycle-factory-owner-cpu ..............   Passed    0.01 sec
+      Start 146: qwen4exp-gdn-retained-cycle-cpu
+ 8/15 Test #146: qwen4exp-gdn-retained-cycle-cpu ..........   Passed    0.00 sec
+      Start 151: qwen-gdn-owner-cpu
+ 9/15 Test #151: qwen-gdn-owner-cpu .......................   Passed    0.56 sec
+      Start 247: gdn-tree-contract-cpu
+10/15 Test #247: gdn-tree-contract-cpu ....................   Passed    0.01 sec
+      Start 248: gdn-io-round-contract-cpu
+11/15 Test #248: gdn-io-round-contract-cpu ................   Passed    0.01 sec
+      Start 264: gdn-io-original-source-cpu
+12/15 Test #264: gdn-io-original-source-cpu ...............   Passed    0.02 sec
+      Start 265: gdn-io-source-rejections-cpu
+13/15 Test #265: gdn-io-source-rejections-cpu .............   Passed    0.24 sec
+      Start 266: gdn-tree-original-source-cpu
+14/15 Test #266: gdn-tree-original-source-cpu .............   Passed    0.02 sec
+      Start 267: gdn-tree-source-rejections-cpu
+15/15 Test #267: gdn-tree-source-rejections-cpu ...........***Failed    0.03 sec
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/qwen38-antirez-dgxspark/tests/test_gdn_tree_source.py", line 51, in <module>
+    main()
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/qwen38-antirez-dgxspark/tests/test_gdn_tree_source.py", line 42, in main
+    assert receipt["complete_body_equal_after_guard_removal"]
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'complete_body_equal_after_guard_removal'
+
+
+87% tests passed, 2 tests failed out of 15
+
+Total Test time (real) =   0.95 sec
+
+The following tests FAILED:
+	 71 - qwen4exp-ple-cohort-result-binding-cpu (Not Run)
+	267 - gdn-tree-source-rejections-cpu (Failed)
+Errors while running CTest

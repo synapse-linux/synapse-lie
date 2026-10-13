@@ -72,7 +72,7 @@ static lie_cuda_span memory(unsigned bank,unsigned index,uint64_t bytes) {
 }
 static lie_cuda_gdn_cycle_weights weights(unsigned nv) {
     unsigned nk=nv/3u;return (lie_cuda_gdn_cycle_weights){memory(10,0,(2u*nk+nv)*128u*4u*2u),
-        memory(10,1,nv*4u),memory(10,2,nv*4u),memory(10,3,256u),1e-6f};
+        memory(10,1,nv*4u),memory(10,2,nv*4u),memory(10,3,256u),1e-6f,LIE_GDN_TENSORFOLD};
 }
 static lie_cuda_span host(const void *data,size_t bytes) {return (lie_cuda_span){(void *)data,bytes};}
 static lie_pending_rows_status status(fixture *f) {
@@ -218,7 +218,9 @@ static void forward(fixture *f,unsigned nv,lie_cuda_span guard) {
     numerical_calls=0;fail_stage=UINT_MAX;
     for(unsigned li=0;li<2;++li) {
         lie_cuda_gdn_round_args a;
+        w.convention=li?LIE_GDN_GGUF_TILED:LIE_GDN_TENSORFOLD;
         assert(lie_cuda_gdn_cycle_layer(f->cycle,f->ticket,li,&w,&a,NULL)==LIE_OK);
+        assert(a.front.convention==w.convention && a.tree.convention==w.convention && a.back.convention==w.convention);
         if(separate_fields) {
             uint64_t index=(uint64_t)status(f).current_parity*2u+li;
             uint64_t stride[]={0,8u*(nv/3u)*128u*4u,8u*nv*128u*2u,8u*nv*4u,8u*nv*4u};

@@ -9,7 +9,7 @@ static lie_status bad(lie_error *e,const char *m) {
 }
 lie_status lie_cuda_gdn_layout(const lie_cuda_gdn_args *a,lie_cuda_gdn_sizes *s,lie_error *e) {
     if (!a || !s || a->abi_version!=LIE_CUDA_GDN_ABI || a->struct_bytes!=sizeof(*a) ||
-        a->mode>LIE_GDN_REPLAY || a->rows>1048576 || (!a->rows && a->mode!=LIE_GDN_REPLAY) ||
+        a->convention > LIE_GDN_GGUF_TILED || a->mode>LIE_GDN_REPLAY || a->rows>1048576 || (!a->rows && a->mode!=LIE_GDN_REPLAY) ||
         !((a->nk==16 && a->nv==48) || (a->nk==8 && a->nv==24)) ||
         !isfinite(a->epsilon) || a->epsilon<=0)
         return bad(e,"Invalid DeltaNet ABI, mode, heads, rows or epsilon");

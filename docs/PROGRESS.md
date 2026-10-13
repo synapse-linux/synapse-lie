@@ -2,6 +2,39 @@
 
 # Development progress
 
+## SP16 GGUF GDN convention correction — October 13, 2026
+
+Static comparison against pinned DS4 `gdn_prep`/`gdn_scan` identified two
+concrete adapter errors: the original `ssm_a` bytes already contain
+`-exp(A_log)`, and value head `h` selects key head `h % 16`. The TensorFold
+core was instead interpreting those bytes as A_log and selecting `h / 3`.
+Attention query/gate ordering was checked and agrees (interleaved per head).
+
+The GGUF weight binder now automatically selects an explicit weight convention.
+CUDA front/decode consumes the folded decay directly; decode, prefill, tree
+and replay use tiled key-head selection. Decode's saved-key publication retains
+exactly one writer per key head. Reactive cohort descriptors propagate the
+same convention and reject mismatches; TensorFold-format callers keep their
+original convention. No model file, weight precision or user option changes.
+The appended descriptor field is checked with struct_bytes; dependent binaries
+must be rebuilt. Source-fidelity checks enumerate the format adaptations and
+retain the original pinned bodies and contraction/dispatch checks.
+
+Host ASan/UBSan:16 focused tests pass, including binding, cycle ownership,
+IO/tree contracts and source mutation rejection. Four cycle tests also pass
+after adding mixed-convention propagation coverage. The prefill source check
+accepts the adapted control and rejects8 mutations. Earlier failed attempts
+are retained: a pre-existing host GDN fixture needed a private refusing CUDA
+stub and its updated decode signature; source-check expectations also needed
+the explicit adaptations. Evidence:
+`evidence/qwen38-ds4-gdn-convention-20261013-r1/audit.json`.
+
+**SP16 remains open.** CUDA compilation, synthetic GPU numerical qualification
+(the GDN GPU fixture with `--gguf-tiled`), and same-model
+fixed2048/chunk2048 text replay are pending. This correction does not yet prove
+that it resolves every text-quality failure, nor establish new PP/TG rates.
+
+
 
 ## SP16 text-quality failure in both Spark Q2 paths — October 13, 2026
 

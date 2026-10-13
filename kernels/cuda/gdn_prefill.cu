@@ -81,13 +81,13 @@ template <typename QK, int ROWS, int STEPS, bool GUARDED>
 __global__ void __launch_bounds__(2 * ROWS) chain_kernel(
         const QK* __restrict__ q, const QK* __restrict__ k, const __nv_bfloat16* __restrict__ v,
         const float* __restrict__ g, const float* __restrict__ beta, const float* __restrict__ state,
-        float* __restrict__ last, __nv_bfloat16* __restrict__ y, int W, int hk, int hv, const unsigned* guard) {
+        float* __restrict__ last, __nv_bfloat16* __restrict__ y, int W, int hk, int hv, const unsigned* guard,unsigned convention) {
     if constexpr (GUARDED) { if (*guard) return; }
     __shared__ float4 ks[STEPS][DK / 4], qs[STEPS][DK / 4];
     __shared__ float gs[STEPS], bs[STEPS];
     __shared__ __align__(16) __nv_bfloat16 vs[STEPS][ROWS];
     const int head = blockIdx.x, row = blockIdx.y * ROWS + (threadIdx.x >> 1), half = threadIdx.x & 1;
-    const int key_head = head / (hv / hk);
+    const int key_head = convention == LIE_GDN_GGUF_TILED ? head % hk : head / (hv / hk);
     float s[64];
     const float* s0 = state + (static_cast<size_t>(head) * DV + row) * DK;
 #pragma unroll
@@ -152,7 +152,7 @@ __global__ void __launch_bounds__(2 * ROWS) chain_kernel(
 template <int ROWS,bool GUARDED> static void launch(const lie_cuda_gdn_args *a,lie_cuda_span guard) {
     chain_kernel<float,ROWS,32,GUARDED><<<dim3(a->nv,128/ROWS),2*ROWS,0,gs(a)>>>(gp<float>(a,LIE_GDN_Q),gp<float>(a,LIE_GDN_K),
         gp<__nv_bfloat16>(a,LIE_GDN_V),gp<float>(a,LIE_GDN_G),gp<float>(a,LIE_GDN_BETA),gp<float>(a,LIE_GDN_STATE_IN),
-        gp<float>(a,LIE_GDN_STATE_OUT),gp<__nv_bfloat16>(a,LIE_GDN_Y),a->rows,a->nk,a->nv,(const unsigned*)guard.data);
+        gp<float>(a,LIE_GDN_STATE_OUT),gp<__nv_bfloat16>(a,LIE_GDN_Y),a->rows,a->nk,a->nv,(const unsigned*)guard.data,a->convention);
 }
 extern "C" lie_status lie_cuda_gdn_prefill(const lie_cuda_gdn_args *a,lie_cuda_span guard,lie_error *e) {
     if(guard.data) { if(a->nv>=a->launch.sms)launch<128,true>(a,guard);else launch<64,true>(a,guard); }

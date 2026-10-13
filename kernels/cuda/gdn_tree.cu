@@ -2,7 +2,7 @@
 // Numerical body: TensorFold 17c73e189f5e6a5304cda7ea37f086f9c49b4788,
 // src/tensorfold/cuda/kernels/gdn.cu, Apache-2.0.
 // License: third_party/tensorfold-v061-path/LICENSE.
-// Complete tree/replay device body; only immutable early guards are added.
+// Complete tree/replay body with immutable guards and GGUF tiled-head selection.
 // The C ABI launch wrappers below are first-party MIT.
 #include "lie/cuda_gdn_tree.h"
 #include <cuda_bf16.h>
@@ -96,14 +96,14 @@ __global__ void __launch_bounds__(32 * WARPS) tree_kernel(
         const float* __restrict__ g, const float* __restrict__ beta, const float* __restrict__ state,
         const long long* __restrict__ table, const int* __restrict__ starts, const int* __restrict__ plan,
         int nodes, __nv_bfloat16* __restrict__ y, int hk, int hv, int dv, Pending<QK> pending, float* final_state,
-        const long long* __restrict__ final_table, const unsigned* guard) {
+        const long long* __restrict__ final_table, const unsigned* guard,unsigned convention) {
     if constexpr (GUARDED) { if (*guard) return; }
     extern __shared__ float4 smem[];
     int* order = reinterpret_cast<int*>(smem + WARPS * SLOTS * R * 32);
     const int warp = threadIdx.x >> 5, lane = threadIdx.x & 31;
     const int head = blockIdx.y, stream = blockIdx.z;
     const int value0 = (blockIdx.x * WARPS + warp) * R;
-    const int key_head = head / (hv / hk);
+    const int key_head = convention == LIE_GDN_GGUF_TILED ? head % hk : head / (hv / hk);
     const int begin = starts ? starts[stream] : 0, end = starts ? starts[stream + 1] : nodes;
     if (!CHAIN) {
         for (int i = threadIdx.x; i < 3 * (end - begin); i += 32 * WARPS) order[i] = plan[3 * begin + i];
@@ -218,13 +218,13 @@ __global__ void __launch_bounds__(32 * WARPS) tree_kernel(
 template <typename QK, int R, int WARPS, bool GUARDED>
 __global__ void __launch_bounds__(32 * WARPS) replay_kernel(
         const long long* __restrict__ table, int layers, const int* __restrict__ rows, int row_stride,
-        const int* __restrict__ counts, int count_stride, float* __restrict__ out, int hk, int hv, int dv, const unsigned* guard) {
+        const int* __restrict__ counts, int count_stride, float* __restrict__ out, int hk, int hv, int dv, const unsigned* guard,unsigned convention) {
     if constexpr (GUARDED) { if (*guard) return; }
     const int warp = threadIdx.x >> 5, lane = threadIdx.x & 31;
     const int head = blockIdx.y, stream = blockIdx.z / layers, layer = blockIdx.z % layers;
     const int value0 = (blockIdx.x * WARPS + warp) * R;
     if (value0 >= dv) return;
-    const int key_head = head / (hv / hk);
+    const int key_head = convention == LIE_GDN_GGUF_TILED ? head % hk : head / (hv / hk);
     const auto* k = reinterpret_cast<const QK*>(table[4 * layer]);
     const auto* v = reinterpret_cast<const __nv_bfloat16*>(table[4 * layer + 1]);
     const auto* g = reinterpret_cast<const float*>(table[4 * layer + 2]);
@@ -302,7 +302,7 @@ static lie_status launch_tree(const lie_cuda_gdn_tree_args* a, const lie_cuda_gd
         operand<const int>(a, LIE_GDN_TREE_PLAN), static_cast<int>(a->nodes),
         operand<__nv_bfloat16>(a, LIE_GDN_TREE_Y), static_cast<int>(a->hk), static_cast<int>(a->hv),
         static_cast<int>(a->dv), pending, operand<float>(a, LIE_GDN_TREE_FINAL_STATE),
-        operand<const long long>(a, LIE_GDN_TREE_FINAL_TABLE), static_cast<const unsigned*>(guard.data));
+        operand<const long long>(a, LIE_GDN_TREE_FINAL_TABLE), static_cast<const unsigned*>(guard.data),a->convention);
     return result(cudaGetLastError(), e);
 }
 template <typename QK, bool GUARDED>
@@ -342,7 +342,7 @@ static lie_status launch_replay(const lie_cuda_gdn_replay_args* a, const lie_cud
             static_cast<const int*>(a->buffers[LIE_GDN_REPLAY_ROWS].data), static_cast<int>(a->row_stride),
             static_cast<const int*>(a->buffers[LIE_GDN_REPLAY_COUNTS].data), static_cast<int>(a->count_stride),
             static_cast<float*>(a->buffers[LIE_GDN_REPLAY_OUT].data), static_cast<int>(a->hk),
-            static_cast<int>(a->hv), static_cast<int>(a->dv), static_cast<const unsigned*>(guard.data));
+            static_cast<int>(a->hv), static_cast<int>(a->dv), static_cast<const unsigned*>(guard.data),a->convention);
     return result(cudaGetLastError(), e);
 }
 template <bool GUARDED>

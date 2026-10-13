@@ -21,6 +21,7 @@ static lie_status validate(const lie_cuda_gdn_round_args *a,unsigned before_y,li
     status = lie_cuda_gdn_tree_validate_mode(t, &ts,before_y,e); if (status != LIE_OK) return status;
     status = lie_cuda_gdn_io_validate_mode(b, &bs,before_y,e); if (status != LIE_OK) return status;
     if (f->kind != LIE_GDN_IO_FRONT || b->kind != LIE_GDN_IO_BACK ||
+        f->convention != t->convention || f->convention != b->convention ||
         f->rows != t->nodes || f->rows != b->rows || f->streams != t->streams ||
         f->nk != t->hk || f->nk != b->nk || f->nv != t->hv || f->nv != b->nv ||
         t->dv != 128u || t->key_type != LIE_GDN_TREE_F32 || t->table_mode != 1u || t->save_final ||

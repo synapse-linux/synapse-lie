@@ -23,6 +23,7 @@ typedef struct {
     /* Immutable HOST span[streams] in CONV_TABLE order; each describes
      * BF16[3,(2*nk+nv)*128]. Front only; back requires exact zero. */
     lie_cuda_span conv_loans;
+    uint32_t convention; /* lie_gdn_convention; immutable with weights/state. */
 } lie_cuda_gdn_io_args;
 typedef struct {
     uint32_t threads, grid_x, grid_y, grid_z, shared_bytes;

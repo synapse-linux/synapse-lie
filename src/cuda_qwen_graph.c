@@ -249,7 +249,7 @@ lie_status lie_cuda_qwen_graph_step(lie_cuda_qwen_graph *g,const void *host,size
                     lie_cuda_qwen_branch_parameter(&w->branch,0,h->gdn_layout.conv_offset,(uint64_t)(2u*g->c->key_heads+g->c->value_heads)*128u*4u*2u),
                     lie_cuda_qwen_branch_parameter(&w->branch,1,h->gdn_layout.a_log_offset,(uint64_t)g->c->value_heads*4u),
                     lie_cuda_qwen_branch_parameter(&w->branch,2,h->gdn_layout.dt_bias_offset,(uint64_t)g->c->value_heads*4u),
-                    lie_cuda_qwen_branch_parameter(&w->branch,3,h->gdn_layout.norm_offset,128u*2u),(float)g->c->rms_epsilon};
+                    lie_cuda_qwen_branch_parameter(&w->branch,3,h->gdn_layout.norm_offset,128u*2u),(float)g->c->rms_epsilon,LIE_GDN_TENSORFOLD};
                 lie_cuda_gdn_round_args round;r=lie_cuda_qwen_cycle_layer(g->state,g->ticket,g->linear,&weights,&round,e);if(r!=LIE_OK)goto failed;
                 lie_cuda_linear_cycle_args a;r=lie_qwen_graph_linear_cycle(&b,g->layer,w,&round,&a,e);if(r!=LIE_OK)goto failed;
                 profiles[0]=prompt_profile(g,&a.attention_hc,&w->hc[0]);profiles[1]=prompt_profile(g,&a.mlp_hc,&w->hc[1]);

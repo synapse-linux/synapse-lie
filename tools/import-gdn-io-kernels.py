@@ -13,9 +13,10 @@ SOURCE = 'third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cud
 DEST = 'kernels/cuda/gdn_multi_io.cu'
 SHA = 'fd834e01a4cb181290312bdc02c753518044ce8cf419ac603beb5b13d1e2f63c'
 CHANGES = (
+    ('-expf(a_log[hv])', '(convention == LIE_GDN_GGUF_TILED ? a_log[hv] : -expf(a_log[hv]))', 1),
     ('template <int NK, int NV>', 'template <int NK, int NV, bool GUARDED>', 2),
     ('float* __restrict__ beta) {',
-     'float* __restrict__ beta, const unsigned* guard) {\n    if constexpr (GUARDED) { if (*guard) return; }', 1),
+     'float* __restrict__ beta, const unsigned* guard,unsigned convention) {\n    if constexpr (GUARDED) { if (*guard) return; }', 1),
     ('float* __restrict__ xs) {',
      'float* __restrict__ xs, const unsigned* guard) {\n    if constexpr (GUARDED) { if (*guard) return; }', 1),
 )
@@ -46,7 +47,7 @@ def main():
         raise SystemExit('Complete original GDN IO namespace boundary differs')
     body, wrappers = native.split(start, 1)[1].split(end, 1)
     if body != expected:
-        raise SystemExit('Complete original GDN IO body differs beyond immutable guards')
+        raise SystemExit('Complete original GDN IO body differs beyond guards and explicit GGUF folded-A adaptation')
     restored = body
     for before, after, _ in reversed(CHANGES):
         restored = restored.replace(after, before)
@@ -65,7 +66,7 @@ def main():
     # code; an additive launch-side change also needs explicit requalification.
     if digest(wrappers.encode()) != WRAPPERS_SHA:
         raise SystemExit('C17 GDN IO launch/prepare wrapper identity differs')
-    if digest(native.encode()) != '4b5b3299521a247ae32b18f586e0bba9ea73024fd765d48a8c01922d272254b1':
+    if digest(native.encode()) != '876fc858a7d7923022cdb31cb7c1d3be7cfa56297e87ab576a8ad3f1c6cabc69':
         raise SystemExit('Complete GDN IO numerical translation unit identity differs')
     flags = (a.root / 'CMakeLists.txt').read_text()
     if 'target_compile_options(lie_cuda_gdn_io PRIVATE $<$<COMPILE_LANGUAGE:CUDA>:-O3;--fmad=false>)' not in flags:
@@ -73,10 +74,10 @@ def main():
     print(json.dumps(dict(exit_code=0, scope='Complete numerical source/launch fidelity only; no GPU or model acceptance',
         original_pin='17c73e189f5e6a5304cda7ea37f086f9c49b4788', original_sha256=SHA,
         original_body_sha256=digest(original.encode()), native_sha256=digest(native.encode()),
-        complete_body_equal_after_guard_removal=True, immutable_guarded_kernels=2,
+        complete_body_equal_after_documented_adaptations=True, immutable_guarded_kernels=2,
         heads=[24,48], gpu_threads_per_block=128, wrapper_sha256=WRAPPERS_SHA, gpu_qualified=False)))
 
 
-WRAPPERS_SHA = '76151ff9e12ef087d88756add3b3dc80a3189698ace6238f74659385cdf6193f'
+WRAPPERS_SHA = '2f16f6dcba47123590e6156dccd4670b85132bae6f120fa57211b38f29d2ab5a'
 if __name__ == '__main__':
     main()

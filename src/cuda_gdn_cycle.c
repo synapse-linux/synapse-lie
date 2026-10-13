@@ -294,12 +294,12 @@ static lie_status layer(lie_cuda_gdn_cycle *p,uint32_t li,const lie_cuda_gdn_cyc
     uint32_t rows=info->rows,n=info->streams;uint64_t index=(uint64_t)info->current_parity*p->options.layers+li;
     lie_cuda_gdn_round_args a={.abi_version=LIE_CUDA_GDN_ROUND_ABI,.struct_bytes=sizeof(a)};
     a.front=(lie_cuda_gdn_io_args){.abi_version=1,.struct_bytes=sizeof(a.front),.kind=LIE_GDN_IO_FRONT,.rows=rows,
-        .streams=n,.nk=p->nk,.nv=p->nv,.launch=p->io_launch,.stream=p->stream};
+        .streams=n,.nk=p->nk,.nv=p->nv,.launch=p->io_launch,.stream=p->stream,.convention=w->convention};
     a.back=(lie_cuda_gdn_io_args){.abi_version=1,.struct_bytes=sizeof(a.back),.kind=LIE_GDN_IO_BACK,.rows=rows,
-        .nk=p->nk,.nv=p->nv,.epsilon=w->epsilon,.launch=p->io_launch,.stream=p->stream};
+        .nk=p->nk,.nv=p->nv,.epsilon=w->epsilon,.launch=p->io_launch,.stream=p->stream,.convention=w->convention};
     a.tree=(lie_cuda_gdn_tree_args){.abi_version=1,.struct_bytes=sizeof(a.tree),.nodes=rows,.streams=n,
         .max_rows=info->max_rows,.hk=p->nk,.hv=p->nv,.dv=128,.key_type=LIE_GDN_TREE_F32,.table_mode=1,
-        .launch=p->tree_launch,.stream=p->stream};
+        .launch=p->tree_launch,.stream=p->stream,.convention=w->convention};
     if(info->folds) {a.tree.pending_nodes=p->round.tables.args->saved_nodes;a.tree.pending_width=info->width;
         a.tree.pending_row_stride=info->width;a.tree.pending_count_stride=1;}
     lie_cuda_gdn_io_sizes f,b;lie_cuda_gdn_tree_sizes z;
@@ -415,7 +415,7 @@ lie_status lie_cuda_gdn_cycle_enqueue(lie_cuda_gdn_cycle *p,lie_pending_rows_tic
     else r=guard.data?lie_cuda_gdn_round_guard_validate(a,guard,e):lie_cuda_gdn_round_validate(a,e);
     if(r!=LIE_OK)return r;
     lie_cuda_gdn_cycle_weights w={a->front.buffers[LIE_GDN_IO_CONV_W],a->front.buffers[LIE_GDN_IO_A_LOG],
-        a->front.buffers[LIE_GDN_IO_DT_BIAS],a->back.buffers[LIE_GDN_IO_NORM_W],a->back.epsilon};
+        a->front.buffers[LIE_GDN_IO_DT_BIAS],a->back.buffers[LIE_GDN_IO_NORM_W],a->back.epsilon,a->front.convention};
     lie_cuda_gdn_round_args canonical;r=layer(p,li,&w,&canonical,e);if(r!=LIE_OK)return r;
     if(a->front.rows!=canonical.front.rows || a->front.streams!=canonical.front.streams ||
        a->front.nk!=p->nk || a->front.nv!=p->nv || a->tree.nodes!=canonical.tree.nodes ||

@@ -2,7 +2,7 @@
 // Complete numerical body: TensorFold 17c73e189f5e6a5304cda7ea37f086f9c49b4788,
 // src/tensorfold/families/qwen4_exp/cuda/gdn_io.cu, Apache-2.0.
 // License/NOTICE: third_party/tensorfold-v061-path/{LICENSE,NOTICE}.
-// Only immutable early guards added; original 128-thread lane/order retained.
+// Immutable guards and GGUF folded-A selection; original 128-thread lane/order retained.
 // The C17 ABI wrappers below are first-party MIT.
 #include "lie/cuda_gdn_io.h"
 #include <cuda_bf16.h>
@@ -45,7 +45,7 @@ __global__ void __launch_bounds__(128) front_kernel(
         const __nv_bfloat16* __restrict__ P, const long long* __restrict__ conv_ptrs, const int* __restrict__ sid,
         const int* __restrict__ win, const __nv_bfloat16* __restrict__ cw, const float* __restrict__ a_log,
         const float* __restrict__ dt_bias, float* __restrict__ q, float* __restrict__ k,
-        __nv_bfloat16* __restrict__ v, float* __restrict__ g, float* __restrict__ beta, const unsigned* guard) {
+        __nv_bfloat16* __restrict__ v, float* __restrict__ g, float* __restrict__ beta, const unsigned* guard,unsigned convention) {
     if constexpr (GUARDED) { if (*guard) return; }
     constexpr int C = 2 * NK * DK + NV * DV, PW = C + NV * DV + 2 * NV;
     const int r = blockIdx.x, head = blockIdx.y, t = threadIdx.x, warp = t >> 5, lane = t & 31;
@@ -74,7 +74,7 @@ __global__ void __launch_bounds__(128) front_kernel(
     if (t == 0) {
         const float b = __bfloat162float(P[(size_t)r * PW + C + NV * DV + hv]);
         const float a = __bfloat162float(P[(size_t)r * PW + C + NV * DV + NV + hv]);
-        g[r * NV + hv] = expf(-expf(a_log[hv]) * softplusf_(a + dt_bias[hv]));
+        g[r * NV + hv] = expf((convention == LIE_GDN_GGUF_TILED ? a_log[hv] : -expf(a_log[hv])) * softplusf_(a + dt_bias[hv]));
         beta[r * NV + hv] = bf(sigmoidf_(b));
     }
 }
@@ -129,7 +129,7 @@ lie_status launch(const lie_cuda_gdn_io_args *a, const unsigned *guard, lie_erro
             ptr<int>(a,LIE_GDN_IO_SID),ptr<int>(a,LIE_GDN_IO_WINDOWS),
             ptr<__nv_bfloat16>(a,LIE_GDN_IO_CONV_W),ptr<float>(a,LIE_GDN_IO_A_LOG),
             ptr<float>(a,LIE_GDN_IO_DT_BIAS),ptr<float>(a,LIE_GDN_IO_Q),ptr<float>(a,LIE_GDN_IO_K),
-            ptr<__nv_bfloat16>(a,LIE_GDN_IO_V),ptr<float>(a,LIE_GDN_IO_G),ptr<float>(a,LIE_GDN_IO_BETA),guard);
+            ptr<__nv_bfloat16>(a,LIE_GDN_IO_V),ptr<float>(a,LIE_GDN_IO_G),ptr<float>(a,LIE_GDN_IO_BETA),guard,a->convention);
     else
         back_kernel<NK, NV, GUARDED><<<dim3(a->rows, NV), 128, 0, stream>>>(
             ptr<__nv_bfloat16>(a,LIE_GDN_IO_Y),ptr<__nv_bfloat16>(a,LIE_GDN_IO_P),

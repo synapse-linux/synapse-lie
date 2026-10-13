@@ -40,7 +40,7 @@ typedef struct {
     lie_status (*retire_host)(void *,lie_cuda_gdn_cycle_field,lie_cuda_span,lie_error *);
     lie_status (*retire_device)(void *,lie_cuda_gdn_cycle_field,lie_cuda_span,lie_error *);
 } lie_cuda_gdn_table_factory;
-typedef struct { lie_cuda_span conv_w,a_log,dt_bias,norm_w;float epsilon; } lie_cuda_gdn_cycle_weights;
+typedef struct { lie_cuda_span conv_w,a_log,dt_bias,norm_w;float epsilon;uint32_t convention; } lie_cuda_gdn_cycle_weights;
 typedef struct {
     lie_cuda_span counts; /* Immutable HOST I32[streams]. */
     lie_cuda_span projection,convolution,starts;

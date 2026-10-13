@@ -31,7 +31,7 @@ static unsigned alignment(unsigned i) {
 lie_status lie_cuda_gdn_io_layout(const lie_cuda_gdn_io_args *a, lie_cuda_gdn_io_sizes *out, lie_error *e) {
     lie_cuda_gdn_io_sizes s = {0};
     if (!a || !out || a->abi_version != LIE_CUDA_GDN_IO_ABI || a->struct_bytes != sizeof(*a) ||
-        a->kind > LIE_GDN_IO_BACK || !a->rows ||
+        a->convention > LIE_GDN_GGUF_TILED || a->kind > LIE_GDN_IO_BACK || !a->rows ||
         !((a->nk == 8u && a->nv == 24u) || (a->nk == 16u && a->nv == 48u)) ||
         a->rows > INT32_MAX / a->nv || a->rows > INT32_MAX / 4u ||
         (a->kind == LIE_GDN_IO_FRONT ? (!a->streams || a->streams > 65535u || a->epsilon != 0.0f) :

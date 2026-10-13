@@ -2,6 +2,7 @@
 #ifndef LIE_CUDA_GDN_TREE_H
 #define LIE_CUDA_GDN_TREE_H
 #include "lie/cuda_qmm.h"
+#include "lie/gdn_convention.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -35,6 +36,7 @@ typedef struct {
      * pointed-to F32[hv,dv,128] state in device TABLE/FINAL_TABLE order.
      * Zero in single-state mode; final_loans also zero without save_final. */
     lie_cuda_span state_loans, final_loans;
+    uint32_t convention; /* lie_gdn_convention; immutable with weights/state. */
 } lie_cuda_gdn_tree_args;
 typedef struct {
     uint32_t value_rows, warps, slot_capacity, threads;
@@ -60,6 +62,7 @@ typedef struct {
      * in stream-major/layer-minor order. Device TABLE contains K/V/G/B for
      * each layer, followed by those state addresses, exactly as upstream. */
     lie_cuda_span layer_loans, state_loans;
+    uint32_t convention; /* lie_gdn_convention; immutable with weights/state. */
 } lie_cuda_gdn_replay_args;
 typedef struct {
     uint32_t threads, grid_x, grid_y, grid_z;
