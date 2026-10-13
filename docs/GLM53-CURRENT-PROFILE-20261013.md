@@ -148,6 +148,11 @@ unprofiled timer. The latest composition has no matched 128K profile yet.
 The later isolated BM128/BN128 IQ2 depth-two prefetch screen measured
 **454.401→449.079 PP tok/s (−1.171%)** and remains OFF, so it does not
 change this selected-profile cost table. [Matched result](../config/glm53-iq2-prefetch-bn128-core16k-157-20261013-r2-results.json).
+An isolated CTA-local table staging port for this exact paired IQ2 tile then
+measured **455.252→444.084 PP tok/s (−2.453%)** despite 44→38 static global
+loads and unchanged 143 VGPR with no spill. It remains OFF; the full-request
+screen does not support treating the codebook's cached global gathers as the
+dominant IQ2 cost. [Matched result](../config/glm53-iq2-lds-table-core16k-157-20261013-r1-results.json).
 
 The first profile plan stopped before stage/admission because its copied
 runner expected a `future_grant` field in an older strong-closure format.

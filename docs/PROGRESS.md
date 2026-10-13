@@ -1,5 +1,27 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM original-IQ2 CTA table staging screen — 2026-10-13
+
+The selected paired BM128/BN128 IQ2_XXS prefill kernel spends 6.394 s/request
+in the saved 16K trace. An opt-in prefill-only variant stages its original
+codebook and sign-high table once per CTA, then performs the unchanged compact
+half-high decode from LDS. The GPU-masked gfx1151 build changes exactly this
+one device symbol: 44→38 static global loads, 102→110 LDS loads, 42,240→45,312
+bytes LDS, 143 VGPR and no spill in both arms. The matched original-model
+physical16K C1/chunk2048/TG128/cache0/noMTP ABBA run measured
+**455.252→444.084 PP tok/s (−2.453%)**; both candidate samples were below
+both controls. AR TG was **14.480→14.478 tok/s** on the unchanged route.
+All four 128-token output sequences were identical. The output check is
+diagnostic, not a quality veto; the performance loss keeps
+`LIE_GLM53_IQ2_LDS_TABLE` OFF. Four model commands, both masked preflights,
+independent review, all 47 collected hashes and the external release check
+passed. Strong closure SHA256
+`cf1b38a29ad97db6836b15c7c6284356bf58f173198f252a62c5be393506459f`;
+five-FD release SHA256
+`6c68b38e1cd7424d021f7d69eec838f81afb023bbb8e7f31b71f7a674a0aae28`.
+[Static audit](../config/glm53-iq2-lds-table-codegen-20261013-r1.json),
+[matched result](../config/glm53-iq2-lds-table-core16k-157-20261013-r1-results.json).
+
 ## GLM original-Q8 two-row decode screen — 2026-10-13
 
 The selected K4096 Q8 decode kernel costs about 1.737 s/request in the saved

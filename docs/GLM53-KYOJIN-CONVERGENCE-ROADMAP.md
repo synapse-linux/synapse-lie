@@ -184,13 +184,21 @@ screen; do not re-run a workload just to repair its local evidence path.
    is **454.401→449.079 PP tok/s (−1.171%)** with TG effectively flat;
    both candidate PP samples lost. The BM128 ring therefore stays OFF at 16K.
    The selected IQ2 BN128 already reuses each decoded row across eight token
-   tiles. Move to decoder work or activation delivery on reached original
+   tiles. A CTA-local code/sign table port then changed only that paired
+   original-IQ2 kernel, with 44→38 static global loads and no spills, but
+   whole-model 16K PP fell **455.252→444.084 tok/s (−2.453%)**. It remains
+   OFF. The table strategy is not a demonstrated memory bottleneck on this
+   selected shape. Move to decoder work or activation delivery on reached original
    IQ2/Q2 shapes, and prioritize dense Q8/I8 and Q2-down costs before another
    prefetch-depth variant. A separate 128K result would be needed to decide
    that context.
 3. Test dense Q8/I8 output-row reuse on the top measured shapes; tune exact
    tile combinations while retaining Q8 block-scale/activation-pack costs.
-4. Re-profile DSA index and sparse PV at 128K. Index scores and sparse selected
+4. Re-profile DSA index and sparse PV at 128K. Kyojin's default GLM sparse
+   prefill already uses two-pass QK/statistics and PV with stored F32 scores,
+   as does the current LIE port. A one-shot online-softmax rewrite is not an
+   unported default Kyojin gain; test only a specific tile, key-load, or
+   split-output difference with a bounded register/LDS cost. Index scores and sparse selected
    keys grow differently from dense matrix work; carry the winning shape only
    across contexts where it remains faster.
 5. Apply the same reuse/row ownership method to Q2 down, original Q4_K and

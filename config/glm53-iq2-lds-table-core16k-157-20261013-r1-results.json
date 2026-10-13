@@ -1,0 +1,136 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "aggregate": {
+    "candidate": {
+      "decode_per_request_median_tps": 14.478220475656958,
+      "decode_tps": 14.478219868232584,
+      "prefill_per_request_median_tps": 444.08457428720544,
+      "prefill_tps": 444.0835933607185
+    },
+    "control": {
+      "decode_per_request_median_tps": 14.479708417960158,
+      "decode_tps": 14.479708261842461,
+      "prefill_per_request_median_tps": 455.25488556217203,
+      "prefill_tps": 455.2520958564164
+    }
+  },
+  "candidate_binary_sha256": "97164efd7a12be4bd726a22f683215e78d6f0c65a8abb1a3f217128f65005da6",
+  "candidate_delta_percent": {
+    "decode_percent": -0.01027916849539734,
+    "prefill_percent": -2.453256689502503
+  },
+  "collection_all_hashes_verified": true,
+  "collection_entries": 47,
+  "control_binary_sha256": "23b1419951570fbc6bcb0c5cc3d14dd10e11fedb7dc4d20c06e660a394e2470a",
+  "decision": "Keep LIE_GLM53_IQ2_LDS_TABLE OFF at original-model 16K; both candidate PP samples lost to both controls. AR TG unchanged.",
+  "decode_comparison_valid": true,
+  "external_release_check": {
+    "at": "2026-10-13T02:00:09.163515+00:00",
+    "five_original_locks_reacquired_and_released": 5,
+    "kfd": [],
+    "label": "glm53-iq2-lds-table-core16k-157-20261013-r1",
+    "listeners_8000_19880": [],
+    "model_stat": [
+      53,
+      786094,
+      96505816384,
+      1787989371366313995,
+      1787989421761133727,
+      1787939182094821252
+    ],
+    "owned_process_group_scans": [
+      0,
+      0
+    ],
+    "passed": true,
+    "plan_sha256": "edcbf6c40c888db4d338838c3bad31ca3205b9b3df22be325dc85373fa1804b5",
+    "registry_sha256": "bb9e0c90e28ee2c91d2105c778c13e9db37caed4ce696ccca8fc947f694a0961",
+    "release_sha256": "6c68b38e1cd7424d021f7d69eec838f81afb023bbb8e7f31b71f7a674a0aae28"
+  },
+  "external_release_check_exit_code": 0,
+  "independent_review_exit_code": 0,
+  "limitation": "Two requests per arm at one context. Static ISA savings do not establish a memory bottleneck; no 128K inference from this screen.",
+  "only_cmake_delta": {
+    "LIE_GLM53_IQ2_LDS_TABLE": [
+      "OFF",
+      "ON"
+    ]
+  },
+  "output_id_diagnostic": {
+    "candidate_replay_exact": true,
+    "control_replay_exact": true,
+    "control_vs_candidate_exact": true,
+    "length": 128,
+    "quality_gate_used": false
+  },
+  "plan_sha256": "edcbf6c40c888db4d338838c3bad31ca3205b9b3df22be325dc85373fa1804b5",
+  "release_sha256": "6c68b38e1cd7424d021f7d69eec838f81afb023bbb8e7f31b71f7a674a0aae28",
+  "run_id": "glm53-iq2-lds-table-core16k-157-20261013-r1",
+  "samples": {
+    "candidate-a": {
+      "arm": "candidate",
+      "bench_sha256": "68aedce9d645171edbe681207cb75367c22b72993bfd7707a6e89f3185b7eeb4",
+      "decode_calls": 128,
+      "decode_ns": 8842676731,
+      "decode_tps": 14.475254936241997,
+      "finish": "length",
+      "first_token_ns": 38237917167,
+      "output_tokens": 128,
+      "prefill_ns": 36948787575,
+      "prefill_tps": 443.42456343778963,
+      "total_ns": 47393784467
+    },
+    "candidate-b": {
+      "arm": "candidate",
+      "bench_sha256": "50123b752d211925158dd65defec9d9067ab40e874200007710cc060553a5e59",
+      "decode_calls": 128,
+      "decode_ns": 8839055024,
+      "decode_tps": 14.48118601507192,
+      "finish": "length",
+      "first_token_ns": 38105419968,
+      "output_tokens": 128,
+      "prefill_ns": 36839121931,
+      "prefill_tps": 444.74458513662125,
+      "total_ns": 47240882672
+    },
+    "control-a": {
+      "arm": "control",
+      "bench_sha256": "02d1c0da84258373536483397c3938996fd96f7ff043d2bc269631be601b9e0d",
+      "decode_calls": 128,
+      "decode_ns": 8840875012,
+      "decode_tps": 14.478204909159054,
+      "finish": "length",
+      "first_token_ns": 37348667792,
+      "output_tokens": 128,
+      "prefill_ns": 35899763203,
+      "prefill_tps": 456.3818403858122,
+      "total_ns": 46497314944
+    },
+    "control-b": {
+      "arm": "control",
+      "bench_sha256": "86725430693282d623ffec47759e92a2d9a0460aaf3cf4606512e78b6f821995",
+      "decode_calls": 128,
+      "decode_ns": 8839039208,
+      "decode_tps": 14.48121192676126,
+      "finish": "length",
+      "first_token_ns": 37523314815,
+      "output_tokens": 128,
+      "prefill_ns": 36077939477,
+      "prefill_tps": 454.12793073853186,
+      "total_ns": 46664716903
+    }
+  },
+  "schema": "synapse-lie.glm53-iq2-lds-table-core16k-result.v1",
+  "scope": "Original antirez GLM-5.3-Flash Q2 physical16K C1/chunk2048/TG128/cache0/noMTP ABBA; isolated paired original-IQ2 BM128/BN128 prefill CTA table staging",
+  "source_commit": "b254755c",
+  "strong_closure_sha256": "cf1b38a29ad97db6836b15c7c6284356bf58f173198f252a62c5be393506459f",
+  "workload_exit_codes": {
+    "candidate-a": 0,
+    "candidate-b": 0,
+    "control-a": 0,
+    "control-b": 0,
+    "preflight-candidate": 0,
+    "preflight-control": 0,
+    "review": 0
+  }
+}
