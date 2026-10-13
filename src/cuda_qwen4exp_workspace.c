@@ -107,11 +107,12 @@ lie_status lie_cuda_qwen4exp_workspace_layout_validate(
     return LIE_OK;
 }
 
-lie_status lie_cuda_qwen4exp_workspace_layout_view(
+/* The public layout API accepts caller-owned mutable plans and validates
+ * them on every call. A workspace owns a private copy validated at creation;
+ * its thousands of per-window borrows need only this checked lookup. */
+static lie_status validated_layout_view(
     const lie_cuda_qwen4exp_workspace_layout *p,lie_cuda_span arena,
     uint32_t id,lie_cuda_span *out,lie_error *e) {
-    lie_status s=lie_cuda_qwen4exp_workspace_layout_validate(p,e);
-    if(s!=LIE_OK)return s;
     if(!out||!arena.data||arena.bytes<p->total_bytes||
        p->total_bytes>UINTPTR_MAX-(uintptr_t)arena.data)
         return fail(e,LIE_INVALID,"Qwen4Exp workspace arena is smaller than its plan");
@@ -126,6 +127,13 @@ lie_status lie_cuda_qwen4exp_workspace_layout_view(
         return LIE_OK;
     }
     return fail(e,LIE_INVALID,"Unknown Qwen4Exp workspace request ID");
+}
+
+lie_status lie_cuda_qwen4exp_workspace_layout_view(
+    const lie_cuda_qwen4exp_workspace_layout *p,lie_cuda_span arena,
+    uint32_t id,lie_cuda_span *out,lie_error *e) {
+    lie_status s=lie_cuda_qwen4exp_workspace_layout_validate(p,e);
+    return s==LIE_OK?validated_layout_view(p,arena,id,out,e):s;
 }
 
 lie_status lie_cuda_qwen4exp_workspace_create(
@@ -178,7 +186,7 @@ lie_status lie_cuda_qwen4exp_workspace_view(
         for(uint32_t i=0;i<w->layout.entry_count;++i)if(w->layout.entries[i].request.id==id)
             return fail(e,LIE_INVALID,"Empty Qwen4Exp workspace has no nonempty request view");
     }
-    return lie_cuda_qwen4exp_workspace_layout_view(&w->layout,
+    return validated_layout_view(&w->layout,
         (lie_cuda_span){w->base,w->layout.total_bytes},id,out,e);
 }
 

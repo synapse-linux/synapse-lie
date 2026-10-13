@@ -440,7 +440,10 @@ startup classifies TensorFold cscale and binds derived F32 gamma values for HC,
 QSA and PLE while retaining raw GGUF weights. A C17 runtime now owns active
 hybrid-state windows, cache admission/commit, graph storage, reusable workspace
 and asynchronous SSD PLE gathering, and exposes committed final logits to its
-caller. The `synapse-lie-bench --backend antirez-q2` source now drives that
+caller. Decode reuses immutable weight descriptors prepared at startup; the
+workspace owner reuses its validated private layout while checking every
+buffer lookup. State/cache/loan checks remain per window. The
+`synapse-lie-bench --backend antirez-q2` source now drives that
 runtime with pre-tokenized physical IDs, defaults to 256K context, 2K prefill
 chunks and 256 greedy outputs, and writes PP/TTFT/decode measurements as JSONL.
 `--gdn-projection separate|prefill|decode|both` independently selects the

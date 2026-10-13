@@ -3,6 +3,45 @@
 # Development progress
 
 
+## SP15 private workspace lookup qualified — October 13, 2026
+
+The shared C17 workspace owner now uses the layout copy validated at creation
+for buffer lookup. Previously each of thousands of per-window borrows called
+the public layout-view API, repeating its quadratic cross-entry validation.
+Public caller-owned layouts still receive full validation on every call;
+private lookups retain owner/pin/retirement, span extent, overflow, alignment
+and ID checks. Original plans cannot mutate the owner's copied layout.
+This extends DS4-style setup reuse in LIE's resource contract without changing
+CUDA numerical work, model weights or reactive scheduling boundaries.
+
+Both focused workspace/decoder-binding CPU fixtures pass ASan/UBSan, including
+caller-plan corruption independence and invalid public-layout rejection.
+Incremental CUDA build and complete fixed2048/chunk2048/TG256 original-Q2
+comparison pass with all compatible features, C1/KV8, one warmup/three trials.
+
+| Trial | Descriptor-only PP | Selected PP | Descriptor-only TG | Selected TG |
+|---|---:|---:|---:|---:|
+| 1 | 1106.745 | 1118.331 | 21.520 | 25.575 |
+| 2 | 1109.034 | 1113.193 | 21.586 | 25.641 |
+| 3 | 1111.467 | 1113.630 | 20.647 | 25.625 |
+| Median tok/s | **1109.034** | **1113.630** | **21.520** | **25.625** |
+
+Decode **+19.076%**; prefill +0.414% is small. All256 generated IDs and every
+numerical execution-profile field match for every pair. The change is the
+automatic shared-core behavior, with no new runtime switch or extra GPU memory.
+The preceding descriptor change separately measured +6.969%; the two windows
+have their own paired controls, so their percentages are not added together.
+SP15 remains open for residual per-window planning/staging and submission
+costs. The49 tok/s objective is not achieved; no new long-context test occurred.
+
+Evidence: `evidence/qwen38-ds4-workspace-reuse-20261013-r1/analysis.json`.
+Plan `94bfac3b0c3e04646c3e47944283406e18c80661798d5c924955f19b096c4f6d`;
+candidate `4b6cd42f014b3f4edf4f16f8155db16dcfa7423d9f020882515a18cc8c343eeb`.
+Build/model exit0; output hashes verified. Independent closure
+`852850829d5d6b44bc8b12b4adea8f8a51f7a77c6640e306664d66014d329812`
+confirms owned processes/containers absent in two scans, unchanged model
+metadata and original lease free. GPU59°C/fan step8/12, zero violations.
+
 ## SP15 decode descriptor reuse implemented — October 13, 2026
 
 Reanalysis of the retained native-prefill profile isolates10.345 ms/token
@@ -30,8 +69,22 @@ cannot retain a previous window's State or workspace bindings. The focused
 static-bootstrap fixture destroys/reconstructs the live descriptor arrays
 twice and verifies payload and internal pointer independence under ASan/UBSan.
 It passes; an initial test-local variable-name compiler failure is retained.
-The CUDA runtime build and complete fixed2048 comparison remain pending, so
-no performance gain or SP15 completion is claimed yet.
+CUDA runtime build and complete fixed2048/chunk2048/TG256 comparison now pass.
+Control medians PP1107.538/TG19.729; descriptor reuse PP1109.638/TG21.104:
+TG **+6.969%**, PP +0.190% (effectively unchanged). All three candidate decode
+trials (21.545,20.981,21.104) exceed the three controls (19.524,19.729,19.961).
+Every pair has identical256-token output and identical numerical execution
+profiles. The implementation remains automatic in the shared C17 runtime.
+This timing corpus is not broader natural-language quality qualification.
+
+Frozen plan `75f40d126d77dc88fe838c79fabbfa0caa9e5a01d3d958b8084f3ecfde76644c`;
+candidate SHA256 `76829365488bdf6f8c81bd5db53aa329bdd8011540154b4e7e59ce9798b2a4f8`.
+Build/model exit0, output hashes verified; independent closure
+`15c0aa3a5621a64b97ce387d9c4f01ca3a43819f1b2664b4dae8692f9ce328e7`
+confirms owned groups/containers absent, unchanged model and original lease
+released. GPU58°C/fan step5/12, no violations. Full trial data live alongside
+this step's `analysis.json`. SP15 remains open: workspace binding still
+revalidates private immutable layouts repeatedly and stages layer bindings.
 
 ## DS4 original versus packed expert layout — October 13, 2026
 

@@ -1,5 +1,28 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark private workspace lookup — October 13, 2026
+
+Plan `94bfac3b0c3e04646c3e47944283406e18c80661798d5c924955f19b096c4f6d`
+passes incremental build and complete paired fixed2048/chunk2048 comparison
+under fresh original66306:35395086 EX|NB custody, boot/GPU/model-stat checks.
+Output hashes match; independent closure
+`852850829d5d6b44bc8b12b4adea8f8a51f7a77c6640e306664d66014d329812`
+confirms both owned groups/containers absent in two scans, empty compute,
+unchanged model and original lease released. No `.157` use, model payload hash
+or conversion, foreign termination, remaining job/reservation or future grant.
+
+## Dedicated Spark decode descriptor reuse — October 13, 2026
+
+Frozen plan `75f40d126d77dc88fe838c79fabbfa0caa9e5a01d3d958b8084f3ecfde76644c`
+passes incremental build and complete paired fixed2048 model comparison under
+fresh original66306:35395086 EX|NB admission and boot/GPU/model-stat checks.
+Outputs hash-verified; independent closure
+`15c0aa3a5621a64b97ce387d9c4f01ca3a43819f1b2664b4dae8692f9ce328e7`
+confirms two empty owned-process/container/compute scans, unchanged original
+model and released lease. No `.157` work, model payload hash/conversion,
+foreign termination or future grant. The following workspace experiment
+requires its own fresh admission, not this released custody.
+
 ## Dedicated Spark expert weight-layout comparison — October 13, 2026
 
 Frozen plan `18051a23043ce82ca381eb0813837bbf0a0cf844979fb00b6a017261f8aedad1`

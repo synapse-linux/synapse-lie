@@ -81,6 +81,17 @@ int main(void) {
     assert(lie_cuda_qwen4exp_workspace_view(owner,10,&first,&error)==LIE_OK);
     assert(lie_cuda_qwen4exp_workspace_view(owner,20,&second,&error)==LIE_OK);
     assert(first.data==second.data);
+    /* Creation owns a validated copy, independent of subsequent caller edits.
+     * Raw public layouts must still reject corruption on each view request. */
+    lie_cuda_qwen4exp_workspace_layout original=p;
+    p.entries[1].request.id=p.entries[0].request.id;
+    assert(lie_cuda_qwen4exp_workspace_layout_view(&p,
+        (lie_cuda_span){first.data,original.total_bytes},10,&second,&error)==LIE_INVALID);
+    assert(lie_cuda_qwen4exp_workspace_view(owner,20,&second,&error)==LIE_OK);
+    assert(second.data==first.data&&second.bytes==256);
+    assert(lie_cuda_qwen4exp_workspace_view(owner,999,&second,&error)==LIE_INVALID);
+    assert(lie_cuda_qwen4exp_workspace_view(owner,20,NULL,&error)==LIE_INVALID);
+    p=original;
     memory.fail_retire=1;
     assert(lie_cuda_qwen4exp_workspace_close(&owner,&error)==LIE_BACKEND_FAILED);
     assert(owner&&memory.pins==1&&memory.retirements==0);
