@@ -45,6 +45,14 @@ candidate must preserve those model bytes and adapt the useful load, layout
 and scheduling idea to their actual decoder. Different EXL3 rates are not
 controlled LIE performance evidence.
 
+A [GPU-masked audit of the exact selected 467 tok/s control
+binary](../config/glm53-selected-moe-static-audit-20261013.json) confirms
+the routed IQ2 BM128/BN128 specialization uses 143 VGPR and 42,240 LDS bytes,
+while Q2 down BN64 uses 98 VGPR and 24,832 LDS bytes. Neither has a private
+segment or reported register spill. Their static global-load counts are 44
+and 78 respectively, but the two kernels perform different work; these
+counts cannot be converted into a time ratio or a bandwidth diagnosis.
+
 ## Next measurable sequence
 
 1. Obtain a fresh **467 tok/s composition** kernel trace on the fixed original

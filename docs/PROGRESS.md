@@ -29,6 +29,11 @@ double-buffered shared activations. The Gufo MMQ loop is not the selected
 routed-expert prefill path. A duplicate MPW2 port is withdrawn; the next
 decision uses a fresh selected-binary profile and targets a mechanism still
 absent on a reached hot shape.
+[The selected-object static audit](../config/glm53-selected-moe-static-audit-20261013.json)
+extracts the actual IQ2 BN128 and Q2 down BN64 gfx1151 specializations from
+the 467 tok/s control build: 143/98 VGPR, 42,240/24,832 LDS bytes, no
+private segment or register spill. This is dispatch and resource evidence,
+not a new throughput result.
 
 ## GLM KDA F16 Q/K/V intermediate corrected after first model screen — 2026-10-13
 
