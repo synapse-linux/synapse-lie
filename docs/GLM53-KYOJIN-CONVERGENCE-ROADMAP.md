@@ -295,13 +295,33 @@ diagnostic, not a performance veto. The physical memory-traffic and occupancy
 question remains; a wider expert-sorted gather cannot be inferred to win from
 this boundary screen. [Matched result](../config/glm53-iq2-half-mid-core16k-157-20261013-r1-results.json).
 The flat PP result after halving that intermediate makes an output-only
-bandwidth fix a weak next bet. The next diagnostic should use the same
+bandwidth fix a weak next bet. A second Kyojin source adaptation separated
+gate/up IQ2 GEMMs and F32 SwiGLU for wide prefill buckets, while retaining
+the original Q2/Q8 bytes and paired one-token decode. The nonpaired kernel's
+static register count fell **255→130 VGPR** with no spill; its LDS allocation
+rose **25,728→42,240 bytes**. The original-model matched 16K ABBA measured
+**467.346→414.407 PP tok/s (−11.328%)** and **14.482→14.480 AR TG tok/s**.
+All four 128-token outputs matched. The two projection passes cost more than
+the register reduction saved, so the option stays OFF and the same two-launch
+algorithm needs no repeat at 16K. The next IQ2 implementation candidate
+should preserve the single paired GEMM while putting matching gate/up rows in
+one wave's epilogue; that can remove its cross-wave barriers without loading
+the activation tile twice. [Split result](../config/glm53-iq2-split-core16k-157-20261013-r1-results.json).
+The next diagnostic should use the same
 original 16K input and selected F32 parent to collect reached-IQ2 per-kernel
 `SQ_INSTS_VALU`, `SQ_INSTS_LDS`, `SQ_INSTS_VMEM_RD`, `SQ_WAVES` and
 `TCC_EA_RDREQ`/`TCC_EA_RDREQ_32B` counters, first verifying which are
 exposed for gfx1151 by the installed ROCm profiler inside the admitted
-window. Counter collection is for bottleneck attribution; use the
-normal unprofiled core run for PP/TG. If the IQ2 path spends most work in
+window. A same-repository gfx1151 control already found that `SQ_WAVES_sum`
+matched its known fixture, while derived `FETCH_SIZE` reported exactly half
+the known 256 MiB payload in 10/10 runs; that bandwidth metric is
+**unqualified** and must not be corrected by an assumed factor of two.
+Each instruction or memory counter needs its own declared control before it
+is used to attribute this GLM kernel. Counter collection is for bottleneck
+attribution; use the
+normal unprofiled core run for PP/TG.
+[Counter calibration](../config/q2-counter-calibration-results.json).
+If the IQ2 path spends most work in
 decoder instructions, port a codebook/scale schedule before allocating
 expert-sorted rows. If memory transactions dominate, test the sorted gather
 with its complete buffer and launch cost. The same diagnostic should cover

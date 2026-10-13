@@ -12297,3 +12297,32 @@ The external verifier exited 0 with two empty owned scans, KFD empty, ports
 reacquired/released. FINE was delivered to Q2, Qwen3.6 and Point, and no
 GLM job/lease or future grant remains on `.157`.
 [Stage profile result](../config/glm53-q8-recon-stage-profile16k-157-20261013-r1-results.json).
+
+### GLM original-IQ2 split projection screen — 2026-10-13
+
+An opt-in prefill path adapts Kyojin's separate gate/up projection and
+activation boundary to the original IQ2_XXS GGUF weights. It reuses the
+existing F32 middle and output allocations; one-token AR remains on the
+paired kernel. A GPU-masked Release codegen check shows the nonpaired
+BN128 kernel at 130 rather than 255 VGPR, no spill, with 42,240 rather than
+25,728 LDS bytes. The unchanged paired kernel retains 143 VGPR. Focused
+batch-graph and executor-contract tests pass.
+
+The `.157` five-FD window used the same physical 16K C1/chunk2048/TG128,
+cache-off, no-MTP contract in a control/candidate/candidate/control sequence.
+All four model commands and independent review exited 0; 47 collected hashes
+verified locally. Aggregate prefill **467.346→414.407 tok/s (−11.328%)**;
+AR decode **14.482→14.480 tok/s**, with unchanged decode dispatch. All four
+128-token output sequences matched. This is an unequivocal performance loss,
+so `LIE_GLM53_IQ2_SPLIT_PROJECTIONS` remains OFF in the selected profile.
+The next IQ2 candidate should keep gate/up in one kernel and replace only
+the cross-wave paired epilogue with wave-local ownership.
+
+Strong closure SHA256
+`dfb6f606e5e3b4a60309bb01fdcc9d4414551bf483be26806c96d871952e922c`;
+five-FD release SHA256
+`f08d28d88d1a712408853477b705cb95d5777fe9230c129db3c2008d22900149`.
+The external verifier exited 0 with empty KFD and ports 8000/19880, two
+empty owned-process scans, unchanged model metadata and all five locks
+reacquired/released. No GLM job or future grant remains on `.157`.
+[Matched result](../config/glm53-iq2-split-core16k-157-20261013-r1-results.json).
