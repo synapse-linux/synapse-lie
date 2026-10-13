@@ -6,6 +6,7 @@
 #include "lie/cuda_graph_context.h"
 #include "lie/cuda_completion.h"
 #include "lie/cuda_sampling_streams.h"
+#include "qwen4exp_descriptor_snapshot.h"
 #include <cuda_runtime_api.h>
 #include <pthread.h>
 #include <stdint.h>
@@ -73,6 +74,7 @@ struct lie_cuda_qwen4exp_runtime {
     lie_cuda_qwen4exp_attention_layer_args attention[LIE_QWEN4EXP_Q2_LAYERS];
     lie_cuda_qwen4exp_ple_args ple;
     lie_cuda_qwen4exp_compute_args compute;
+    lie_qwen4exp_descriptor_snapshot decode_descriptors;
     lie_cuda_qwen4exp_compute_args capture_compute;
     lie_cuda_qwen4exp_decoder_layer capture_layers[LIE_QWEN4EXP_Q2_LAYERS];
     lie_cuda_qwen4exp_recurrent_layer_args capture_recurrent[LIE_QWEN4EXP_Q2_LAYERS];
@@ -901,6 +903,14 @@ lie_status lie_cuda_qwen4exp_runtime_create(
     bind_phase_policy(r,LIE_CUDA_QMM_DECODE);
     s=lie_cuda_qwen4exp_decoder_bind_weights(model,weights,r->layers,
         LIE_QWEN4EXP_Q2_LAYERS,&r->ple,e);if(s!=LIE_OK)return s;
+    /* Preserve the validated, immutable decode bindings before any State or
+     * workspace aliases are attached. DS4 keeps graph weight bindings across
+     * token steps; LIE restores its own typed descriptors and still performs
+     * per-window State, cache, workspace and graph-lifetime checks below. */
+    lie_qwen4exp_descriptor_snapshot *saved=&r->decode_descriptors;
+    lie_qwen4exp_descriptor_copy(saved->layers,saved->recurrent,saved->attention,
+        &saved->ple,&saved->compute,r->layers,r->recurrent,r->attention,
+        &r->ple,&r->compute);
     s=lie_cuda_graph_context_create(memory,lie_cuda_graph_context_storage(),
         &r->graph_context,e);if(s!=LIE_OK)return s;
     return LIE_OK;
@@ -943,14 +953,21 @@ static lie_status begin(lie_cuda_qwen4exp_runtime *r,uint32_t slot,
     if(s!=LIE_OK)return s;
     r->active_graph=NULL;
 
-    lie_cuda_qwen4exp_graph_init_options graph;
-    s=lie_cuda_qwen4exp_graph_storage_options_get(r->storage,&graph,e);
-    if(s!=LIE_OK)return s;
-    s=lie_cuda_qwen4exp_graph_init(r->model,r->weights,&graph,r->layers,
-        r->recurrent,r->attention,&r->ple,&r->compute,e);if(s!=LIE_OK)return s;
-    bind_phase_policy(r,mode);
-    s=lie_cuda_qwen4exp_decoder_bind_weights(r->model,r->weights,r->layers,
-        LIE_QWEN4EXP_Q2_LAYERS,&r->ple,e);if(s!=LIE_OK)return s;
+    if(mode==LIE_CUDA_QMM_DECODE) {
+        const lie_qwen4exp_descriptor_snapshot *saved=&r->decode_descriptors;
+        lie_qwen4exp_descriptor_copy(r->layers,r->recurrent,r->attention,
+            &r->ple,&r->compute,saved->layers,saved->recurrent,saved->attention,
+            &saved->ple,&saved->compute);
+    } else {
+        lie_cuda_qwen4exp_graph_init_options graph;
+        s=lie_cuda_qwen4exp_graph_storage_options_get(r->storage,&graph,e);
+        if(s!=LIE_OK)return s;
+        s=lie_cuda_qwen4exp_graph_init(r->model,r->weights,&graph,r->layers,
+            r->recurrent,r->attention,&r->ple,&r->compute,e);if(s!=LIE_OK)return s;
+        bind_phase_policy(r,mode);
+        s=lie_cuda_qwen4exp_decoder_bind_weights(r->model,r->weights,r->layers,
+            LIE_QWEN4EXP_Q2_LAYERS,&r->ple,e);if(s!=LIE_OK)return s;
+    }
     s=lie_cuda_qwen_state_begin(r->state,ids,rows,&r->state_ticket,e);
     if(s!=LIE_OK)return s;
     r->generation=r->state_ticket.generation;r->pending_error=LIE_OK;

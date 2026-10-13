@@ -3,6 +3,36 @@
 # Development progress
 
 
+## SP15 decode descriptor reuse implemented — October 13, 2026
+
+Reanalysis of the retained native-prefill profile isolates10.345 ms/token
+between `reduce_kernel` and the next `lookup`, versus about12.23 ms/token
+outside kernel execution overall. This is historical8K instrumented evidence,
+including the first captures; it is not a fresh performance test or proof that
+all that time is descriptor work. Artifact:
+`evidence/qwen38-ds4-descriptor-reuse-20261013-r1/historical-gaps.json`.
+
+Source review finds `cuda_qwen4exp_runtime.c::begin` rebuilding the complete
+48-layer static graph and staging immutable weight views for every token.
+DS4's `qwen4_graph_forward_tokens` reuses its persistent graph resources.
+LIE now snapshots its validated decode descriptors at runtime creation, before
+any State/workspace binding, and restores that snapshot for single-window
+decode. `qwen4exp_descriptor_snapshot.h` rewires layer and decoder pointers
+back into the live runtime arrays. This is C17 core behavior shared by clients,
+not a benchmark-only shortcut. The added metadata is included in the runtime's
+existing `sizeof` admission. No per-token allocation, CUDA synchronization,
+weight conversion, or new CLI option is introduced.
+
+Prefill and cohort bootstrap remain unchanged. State tickets, cache growth,
+workspace planning/binding, final-head alias refresh, graph invalidation and
+PLE loan retirement still run on every admitted window. An immutable snapshot
+cannot retain a previous window's State or workspace bindings. The focused
+static-bootstrap fixture destroys/reconstructs the live descriptor arrays
+twice and verifies payload and internal pointer independence under ASan/UBSan.
+It passes; an initial test-local variable-name compiler failure is retained.
+The CUDA runtime build and complete fixed2048 comparison remain pending, so
+no performance gain or SP15 completion is claimed yet.
+
 ## DS4 original versus packed expert layout — October 13, 2026
 
 The direct DS4 `moe_mv` implementation was already selected, but its prior

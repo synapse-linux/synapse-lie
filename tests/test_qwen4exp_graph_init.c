@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/cuda_qwen4exp_graph_init.h"
+#include "../src/qwen4exp_descriptor_snapshot.h"
 #include <assert.h>
 #include <stdint.h>
 #include <stdlib.h>
@@ -88,6 +89,34 @@ int main(void) {
     assert(lie_cuda_qwen4exp_graph_init(&model,
         (const lie_cuda_qwen4exp_weights *)&weights_marker,&o,layers,recurrent,
         attention,&ple,&compute,&error)==LIE_OK);
+    /* Snapshot immutable descriptors, then simulate destructive per-window
+     * State/workspace/cohort binding. Restore must preserve encoded loans and
+     * reset all transient fields without retaining pointers into the snapshot. */
+    {
+    lie_qwen4exp_descriptor_snapshot *saved=calloc(1,sizeof(*saved));
+    assert(saved);
+    lie_qwen4exp_descriptor_copy(saved->layers,saved->recurrent,saved->attention,
+        &saved->ple,&saved->compute,layers,recurrent,attention,&ple,&compute);
+    assert(saved->compute.decoder.layers==saved->layers);
+    assert(saved->compute.decoder.ple==&saved->ple);
+    for(unsigned pass=0;pass<2;++pass) {
+        memset(layers,0xa5,sizeof(layers));memset(recurrent,0xa5,sizeof(recurrent));
+        memset(attention,0xa5,sizeof(attention));memset(&ple,0xa5,sizeof(ple));
+        memset(&compute,0xa5,sizeof(compute));
+        lie_qwen4exp_descriptor_copy(layers,recurrent,attention,&ple,&compute,
+            saved->layers,saved->recurrent,saved->attention,&saved->ple,&saved->compute);
+        assert(compute.decoder.layers==layers&&compute.decoder.ple==&ple);
+        assert(!memcmp(recurrent,saved->recurrent,sizeof(recurrent)));
+        assert(!memcmp(attention,saved->attention,sizeof(attention)));
+        assert(!memcmp(&ple,&saved->ple,sizeof(ple)));
+        for(uint32_t i=0;i<LAYERS;++i) {
+            if(layers[i].kind==LIE_QWEN4EXP_RECURRENT)
+                assert(layers[i].operation.recurrent==&recurrent[i]);
+            else assert(layers[i].operation.attention==&attention[i]);
+        }
+    }
+    free(saved);
+    }
     assert(compute.model==&model&&compute.weights==(void *)&weights_marker);
     assert(compute.decoder.layer_count==LAYERS&&compute.decoder.rows==ROWS);
     assert(compute.embedding.output.data==o.h.data&&compute.head.logits.data==o.logits.data);
