@@ -3,6 +3,33 @@
 # Development progress
 
 
+## SP15 runtime-owned transactional binding staging — October 13, 2026
+
+Single-window and cohort runtime workspace binding now use a private staging
+array embedded in the C17 runtime owner. Its size is included automatically
+in the existing `sizeof(lie_cuda_qwen4exp_runtime)` metadata admission.
+`lie_qwen4exp_workspace_decoder_bind_staged` copies each live descriptor into
+that bounded scratch and applies changes only after the entire transaction
+succeeds. No staging pointer escapes. State/workspace binding still executes
+per window; its temporary allocation no longer does.
+
+The public compatibility binder retains its allocating wrapper for callers
+without persistent staging. Both actual runtime call sites use the private
+nonallocating entry, in `cohort_workspace_bind` and `begin`. This follows the
+source engine's setup reuse while preserving LIE's typed transactional binding.
+The focused decoder-workspace fixture passes ASan/UBSan, covering insufficient
+staging, dirty staging reuse across prefill/decode, and the existing binding,
+alias and failure checks. Evidence:
+`evidence/qwen38-ds4-bind-staging-20261013-r1/host-ctest.log`.
+
+No new GPU window was run for this isolated allocation change. CUDA compilation
+and combined original-model comparison remain pending; the last qualified
+complete fixed2K baseline stays PP1113.630/TG25.625. SP15 remains open for
+residual planning/submission work. DS4 cuBLAS prefill paths remain unintegrated;
+they require an owned CUDA-library context and admitted scratch before launch,
+not per-forward handle allocation or an untracked global handle. No numerical
+kernel change, new CLI switch, model conversion or MTP/vision work occurred.
+
 ## SP15 private workspace lookup qualified — October 13, 2026
 
 The shared C17 workspace owner now uses the layout copy validated at creation

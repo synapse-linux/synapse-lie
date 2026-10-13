@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/cuda_qwen4exp_workspace.h"
+#include "../src/qwen4exp_workspace_bind_internal.h"
 #include "lie/cuda_q8_0_mm.h"
 #include <assert.h>
 #include <stdint.h>
@@ -302,8 +303,13 @@ int main(void) {
     lie_cuda_qwen4exp_workspace *owner=NULL;
     assert(lie_cuda_qwen4exp_workspace_create(&memory,&layout,&owner,&error)==LIE_OK);
     head_mixer.rows=2u; /* Per-slot head rows over the joined decoder rows. */
-    lie_status bind_status=lie_cuda_qwen4exp_workspace_decoder_bind(&decoder,
-        &head_mixer,&ple,owner,&error);
+    static lie_qwen4exp_workspace_bind_stage staging[LAYERS];
+    memset(staging,0xa5,sizeof(staging));
+    assert(lie_qwen4exp_workspace_decoder_bind_staged(&decoder,&head_mixer,
+        &ple,owner,staging,LAYERS-1u,&error)==LIE_INVALID);
+    assert(!head_mixer.up_output.data);
+    lie_status bind_status=lie_qwen4exp_workspace_decoder_bind_staged(&decoder,
+        &head_mixer,&ple,owner,staging,LAYERS,&error);
     if(bind_status!=LIE_OK)fprintf(stderr,"workspace bind: status=%d %s\n",bind_status,error.message);
     assert(bind_status==LIE_OK);
     assert(head_mixer.up_output.data&&
@@ -395,8 +401,10 @@ int main(void) {
         assert(layout.entries[i].request.id!=2u*32u+10u);
     }
     assert(lie_cuda_qwen4exp_workspace_create(&memory,&layout,&owner,&error)==LIE_OK);
-    assert(lie_cuda_qwen4exp_workspace_decoder_bind(&decoder,&head_mixer,&ple,
-        owner,&error)==LIE_OK);
+    /* Reuse dirty staging after changing phase; only fresh descriptor copies
+     * may reach the commit. No allocation is needed by the staged entry. */
+    assert(lie_qwen4exp_workspace_decoder_bind_staged(&decoder,&head_mixer,&ple,
+        owner,staging,LAYERS,&error)==LIE_OK);
     assert(!recurrent[0].recurrent.gdn.buffers[LIE_GDN_Q].data&&
         !recurrent[0].recurrent.gdn.buffers[LIE_GDN_Q].bytes);
     assert(!recurrent[0].recurrent.gdn.buffers[LIE_GDN_Y].data&&

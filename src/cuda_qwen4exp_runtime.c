@@ -7,6 +7,7 @@
 #include "lie/cuda_completion.h"
 #include "lie/cuda_sampling_streams.h"
 #include "qwen4exp_descriptor_snapshot.h"
+#include "qwen4exp_workspace_bind_internal.h"
 #include <cuda_runtime_api.h>
 #include <pthread.h>
 #include <stdint.h>
@@ -75,6 +76,7 @@ struct lie_cuda_qwen4exp_runtime {
     lie_cuda_qwen4exp_ple_args ple;
     lie_cuda_qwen4exp_compute_args compute;
     lie_qwen4exp_descriptor_snapshot decode_descriptors;
+    lie_qwen4exp_workspace_bind_stage binding_stage[LIE_QWEN4EXP_Q2_LAYERS];
     lie_cuda_qwen4exp_compute_args capture_compute;
     lie_cuda_qwen4exp_decoder_layer capture_layers[LIE_QWEN4EXP_Q2_LAYERS];
     lie_cuda_qwen4exp_recurrent_layer_args capture_recurrent[LIE_QWEN4EXP_Q2_LAYERS];
@@ -532,8 +534,9 @@ static lie_status cohort_workspace_bind(lie_cuda_qwen4exp_runtime *r,
         if(s!=LIE_OK)return s;
         r->workspace_bytes=layout.total_bytes;
     }
-    return lie_cuda_qwen4exp_workspace_decoder_bind(&r->compute.decoder,
-        &r->compute.head.mixer,&r->ple,r->workspace,e);
+    return lie_qwen4exp_workspace_decoder_bind_staged(&r->compute.decoder,
+        &r->compute.head.mixer,&r->ple,r->workspace,r->binding_stage,
+        LIE_QWEN4EXP_Q2_LAYERS,e);
 }
 
 static lie_status cohort_bind_and_submit(lie_cuda_qwen4exp_runtime *r,
@@ -999,8 +1002,9 @@ static lie_status begin(lie_cuda_qwen4exp_runtime *r,uint32_t slot,
             &r->workspace,e);if(s!=LIE_OK)return cancel_and_seal(r,s,e);
         r->workspace_bytes=layout.total_bytes;
     }
-    s=lie_cuda_qwen4exp_workspace_decoder_bind(&r->compute.decoder,
-        &r->compute.head.mixer,&r->ple,r->workspace,e);
+    s=lie_qwen4exp_workspace_decoder_bind_staged(&r->compute.decoder,
+        &r->compute.head.mixer,&r->ple,r->workspace,r->binding_stage,
+        LIE_QWEN4EXP_Q2_LAYERS,e);
     if(s!=LIE_OK)return cancel_and_seal(r,s,e);
     /* Workspace binding replaces the per-layer scratch spans after the first
      * state bind. Refresh aliases borrowed by the final head from the now-bound

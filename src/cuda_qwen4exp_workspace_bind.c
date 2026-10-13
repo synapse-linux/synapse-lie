@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 /* Bind TensorFold Qwen4Exp transient decoder workspaces to one planned arena. */
 #include "lie/cuda_qwen4exp_workspace.h"
+#include "qwen4exp_workspace_bind_internal.h"
 #include "lie/cuda_q8_0_mm.h"
 #include "lie/cuda_qwen_bf16_mm.h"
 #include "lie/cuda_qwen4exp_scalar_mm.h"
@@ -47,11 +48,6 @@ enum {
     PLE_GATED,PLE_NROW,PLE_PSS,PLE_SLOT_COUNT
 };
 enum { HEAD_UP_OUTPUT };
-
-typedef union {
-    lie_cuda_qwen4exp_recurrent_layer_args recurrent;
-    lie_cuda_qwen4exp_attention_layer_args attention;
-} staged_layer;
 
 static lie_status fail(lie_error *e,lie_status s,const char *message) {
     if(e)snprintf(e->message,sizeof(e->message),"%s",message);
@@ -653,10 +649,14 @@ static lie_status bind_ple(const lie_qwen4exp_gguf *model,
         key_bytes>value_bytes?key_bytes:value_bytes,&a->q8_partials,e);
 }
 
-lie_status lie_cuda_qwen4exp_workspace_decoder_bind(
+lie_status lie_qwen4exp_workspace_decoder_bind_staged(
     const lie_cuda_qwen4exp_decoder_args *a,
     lie_cuda_qwen4exp_hc_readout_args *head_mixer,lie_cuda_qwen4exp_ple_args *ple,
-    const lie_cuda_qwen4exp_workspace *w,lie_error *e) {
+    const lie_cuda_qwen4exp_workspace *w,
+    lie_qwen4exp_workspace_bind_stage *staged,uint32_t capacity,lie_error *e) {
+    if(!staged||capacity<LIE_QWEN4EXP_Q2_LAYERS||
+       (uintptr_t)staged%_Alignof(lie_qwen4exp_workspace_bind_stage))
+        return fail(e,LIE_INVALID,"Invalid Qwen4Exp workspace binding staging loan");
     if(!a||!head_mixer||!ple||!w||a->ple!=ple||
        a->layer_count!=LIE_QWEN4EXP_Q2_LAYERS||
        head_mixer->abi_version!=LIE_CUDA_QWEN4EXP_HC_READOUT_ABI||
@@ -668,8 +668,6 @@ lie_status lie_cuda_qwen4exp_workspace_decoder_bind(
     lie_status s=lie_cuda_qwen4exp_workspace_decoder_plan(a,&expected,e);if(s!=LIE_OK)return s;
     s=lie_cuda_qwen4exp_workspace_require_layout(w,&expected,e);if(s!=LIE_OK)return s;
     void *stream=NULL;s=lie_cuda_qwen4exp_workspace_stream(w,&stream,e);if(s!=LIE_OK)return s;
-    staged_layer *staged=calloc(a->layer_count,sizeof(*staged));
-    if(!staged)return fail(e,LIE_RESOURCE_LIMIT,"Cannot stage Qwen4Exp workspace bindings");
     lie_cuda_qwen4exp_ple_args staged_ple=*ple;
     lie_cuda_qwen4exp_hc_readout_args staged_head=*head_mixer;
     for(uint32_t i=0;i<a->layer_count;++i) {
@@ -740,5 +738,19 @@ lie_status lie_cuda_qwen4exp_workspace_decoder_bind(
     *ple=staged_ple;
     *head_mixer=staged_head;
 done:
+    return s;
+}
+
+/* Compatibility entry point for callers without persistent staging. Runtime
+ * submission uses the bounded private loan above, allocated with its owner. */
+lie_status lie_cuda_qwen4exp_workspace_decoder_bind(
+    const lie_cuda_qwen4exp_decoder_args *a,
+    lie_cuda_qwen4exp_hc_readout_args *head_mixer,lie_cuda_qwen4exp_ple_args *ple,
+    const lie_cuda_qwen4exp_workspace *w,lie_error *e) {
+    lie_qwen4exp_workspace_bind_stage *staged=calloc(
+        LIE_QWEN4EXP_Q2_LAYERS,sizeof(*staged));
+    if(!staged)return fail(e,LIE_RESOURCE_LIMIT,"Cannot stage Qwen4Exp workspace bindings");
+    lie_status s=lie_qwen4exp_workspace_decoder_bind_staged(a,head_mixer,ple,w,
+        staged,LIE_QWEN4EXP_Q2_LAYERS,e);
     free(staged);return s;
 }
