@@ -463,6 +463,13 @@ is used to attribute this GLM kernel. Counter collection is for bottleneck
 attribution; use the
 normal unprofiled core run for PP/TG.
 [Counter calibration](../config/q2-counter-calibration-results.json).
+An isolated [arithmetic-sign candidate](GLM53-IQ2-ARITH-SIGNS.md) now ports
+the Kyojin arithmetic-decoder idea to original IQ2 parity masks. Its
+GPU-masked selected-kernel audit shows 44→40 static global loads and no
+register/spill change, at the cost of eight more integer multiplies and four
+bit-count instructions. This gives a concrete PP-only hypothesis for the
+next original-model ABBA window; it does not replace the counter calibration
+or establish a gain in advance.
 If the IQ2 path spends most work in decoder instructions, port a codebook/scale
 schedule that retains the original IQ2 bytes. If memory transactions dominate,
 investigate reuse within the paired kernel or a fused gather/route operation;

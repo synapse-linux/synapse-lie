@@ -1,5 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## Original-IQ2 arithmetic sign masks prepared — 2026-10-13
+
+The next isolated Kyojin arithmetic-decoder adaptation replaces four
+per-stage sign-table gathers in the selected paired IQ2 BM128/BN128 prefill
+kernel with exact integer sign/parity masks. An exhaustive 128-code CPU proof
+and two GPU-masked Release builds passed on `.155`. The selected symbol alone
+changes; static global loads fall 44→40 while integer multiplies rise 2→10,
+with unchanged 143 VGPR, 42,240 LDS bytes, 32 WMMA and zero spill. This is
+not a measured speedup. The opt-in switch remains OFF pending the frozen
+original-model 16K ABBA comparison on `.157`.
+[Source audit and next gate](GLM53-IQ2-ARITH-SIGNS.md).
+
 ## GLM QK route and IQ2 counter audit — 2026-10-13
 
 A Kyojin-inspired visible-key trim compiled locally, then was removed before

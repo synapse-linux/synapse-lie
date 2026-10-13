@@ -15,6 +15,9 @@
 #ifndef LIE_GLM53_IQ2_UNIFORM_TILES
 #define LIE_GLM53_IQ2_UNIFORM_TILES 0
 #endif
+#ifndef LIE_GLM53_IQ2_ARITH_SIGNS
+#define LIE_GLM53_IQ2_ARITH_SIGNS 0
+#endif
 #define LIE_GLM53_IQ2_PREFETCH_RING \
   (LIE_GLM53_IQ2_PREFETCH_DEPTH2 || LIE_GLM53_IQ2_PREFETCH_DEPTH2_BN128)
 constexpr std::size_t kRoutedTileTokens = 16;
@@ -114,6 +117,18 @@ __device__ __forceinline__ void CodesToHalves(std::uint32_t codes,
 
 #if LIE_GLM53_IQ2_COMPACT_PREFETCH
 #include "iq2_half_high.inc"
+
+// Original IQ2 stores seven signs; the eighth closes even parity. Spread
+// each nibble into byte sign bits, retaining the exact ggml ksigns64 mask.
+// This trades one irregular table fetch per code for integer instructions.
+__device__ __forceinline__ uint2 Iq2ArithmeticSignMask(unsigned code) {
+  const unsigned signs = code | ((__popc(code) & 1U) << 7U);
+  const unsigned low =
+      (__umul24(signs & 15U, 0x00204081U) & 0x01010101U) << 7U;
+  const unsigned high =
+      (__umul24((signs >> 4U) & 15U, 0x00204081U) & 0x01010101U) << 7U;
+  return make_uint2(low, high);
+}
 
 // The original IQ2 decoder produces signed magnitudes 8, 25 and 43. Their
 // F16 bits are exact; reconstruct the low byte after compact LDS staging and
@@ -689,7 +704,11 @@ __launch_bounds__(kWaves * 32) __global__ void RoutedF16GEMMKernel(
           {
             magnitude =
                 reinterpret_cast<const uint2*>(glm_iq2_half_high_grid)[code];
-            mask = reinterpret_cast<const uint2*>(ksigns64)[sign];
+            if constexpr (LIE_GLM53_IQ2_ARITH_SIGNS && kPair &&
+                          BM == 128 && BN == 128)
+              mask = Iq2ArithmeticSignMask(sign);
+            else
+              mask = reinterpret_cast<const uint2*>(ksigns64)[sign];
           }
           signed_codes[part] =
               make_uint2(magnitude.x ^ (mask.x & 0x80808080U),

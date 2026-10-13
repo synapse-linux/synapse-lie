@@ -5,6 +5,11 @@ the remaining Kyojin dense-GEMM transfer for the two reached GLM prefill
 shapes. It is an isolated operator probe; the original-Q2 model path remains
 on its selected I8 WMMA kernel pending measured evidence.
 
+An opt-in [original-IQ2 arithmetic sign-mask port](docs/GLM53-IQ2-ARITH-SIGNS.md)
+is ready for a matched 16K prefill screen. Its GPU-masked build removes four
+static sign-table loads in the reached paired expert kernel with unchanged
+WMMA and register usage; no throughput gain has yet been claimed.
+
 The [ordered original-IQ2 decode port](docs/GLM53-IQ2-ORDERED-DECODE.md)
 adapts the previously measured Qwen packed-sign vector dot to GLM's reached
 decode kernel. Its original-Q2 16K comparison improves plain AR decode

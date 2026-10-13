@@ -76,6 +76,7 @@ option(LIE_GLM53_Q8_DECODE_TRIPLE_LONG "Decode-only three-group lookahead for or
 option(LIE_GLM53_IQ2_SCALE_REUSE "Experimental original-IQ2 expert superblock scale reuse" OFF)
 option(LIE_GLM53_IQ2_COMPACT_PREFETCH "Experimental original-IQ2 compact half bytes and raw prefetch" OFF)
 option(LIE_GLM53_IQ2_LDS_TABLE "Prefill-only original-IQ2 code and sign tables staged once per routed CTA" OFF)
+option(LIE_GLM53_IQ2_ARITH_SIGNS "Prefill-only arithmetic original-IQ2 parity/sign masks in routed experts" OFF)
 option(LIE_GLM53_IQ2_ACT_XOR "Prefill-only Kyojin-style XOR-swizzled LDS activations for paired IQ2 BM128/BN128" OFF)
 option(LIE_GLM53_IQ2_UNIFORM_TILES "Prefill-only uniform token-tile schedule for paired IQ2 BM128/BN128" OFF)
 option(LIE_GLM53_IQ2_PREFETCH_DEPTH2 "Experimental two-stage raw-IQ2 prefetch ring for paired BM256 prefill" OFF)
@@ -246,6 +247,10 @@ if(LIE_GLM53_IQ2_COMPACT_PREFETCH AND NOT LIE_GLM53_BATCH_PREFILL)
 endif()
 if(LIE_GLM53_IQ2_LDS_TABLE AND NOT LIE_GLM53_IQ2_COMPACT_PREFETCH)
   message(FATAL_ERROR "IQ2 LDS tables require compact original-IQ2 prefetch")
+endif()
+if(LIE_GLM53_IQ2_ARITH_SIGNS AND
+   (NOT LIE_GLM53_IQ2_COMPACT_PREFETCH OR NOT LIE_GLM53_IQ2_PAIR_BN128))
+  message(FATAL_ERROR "IQ2 arithmetic signs require compact prefetch and paired BN128")
 endif()
 if(LIE_GLM53_IQ2_PREFETCH_DEPTH2 AND NOT LIE_GLM53_BATCH_PREFILL)
   message(FATAL_ERROR "IQ2 prefetch depth 2 requires explicit batched prefill")
@@ -599,6 +604,7 @@ if(LIE_GLM53_HIP)
       LIE_GLM53_IQ2_SCALE_REUSE=$<BOOL:${LIE_GLM53_IQ2_SCALE_REUSE}>
       LIE_GLM53_IQ2_COMPACT_PREFETCH=$<BOOL:${LIE_GLM53_IQ2_COMPACT_PREFETCH}>
       LIE_GLM53_IQ2_LDS_TABLE=$<BOOL:${LIE_GLM53_IQ2_LDS_TABLE}>
+      LIE_GLM53_IQ2_ARITH_SIGNS=$<BOOL:${LIE_GLM53_IQ2_ARITH_SIGNS}>
       LIE_GLM53_IQ2_ACT_XOR=$<BOOL:${LIE_GLM53_IQ2_ACT_XOR}>
       LIE_GLM53_IQ2_UNIFORM_TILES=$<BOOL:${LIE_GLM53_IQ2_UNIFORM_TILES}>
       LIE_GLM53_IQ2_PREFETCH_DEPTH2=$<BOOL:${LIE_GLM53_IQ2_PREFETCH_DEPTH2}>
