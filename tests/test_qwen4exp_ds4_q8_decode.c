@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: MIT */
-/* Independent double-dot oracle for the imported raw DS4 Q8 path. */
+/* Independent double-dot oracle for raw/packed DS4 Q8 source arithmetic. */
 #include "lie/cuda_q8_0_mm.h"
 #include <cuda_runtime_api.h>
 #include <float.h>
@@ -13,7 +13,9 @@ extern lie_status lie_test_q8_0_mm_spark_enqueue(
     const lie_cuda_q8_0_mm_args *,lie_cuda_span,lie_error *);
 extern lie_status lie_test_q8_0_mm_ds4_enqueue(
     const lie_cuda_q8_0_mm_args *,lie_cuda_span,lie_error *);
-static int selected_only;
+extern lie_status lie_test_q8_0_mm_ds4_packed_enqueue(
+    const lie_cuda_q8_0_mm_args *,lie_cuda_span,lie_error *);
+static int selected_only,packed_source;
 static int good(cudaError_t c,const char *where) {
     if(c==cudaSuccess)return 1;
     fprintf(stderr,"%s: %s\n",where,cudaGetErrorString(c));return 0;
@@ -31,6 +33,7 @@ static double half(uint16_t u) {
 }
 static int launch(const lie_cuda_q8_0_mm_args *a,lie_cuda_span guard,int spark) {
     lie_error e={0};lie_status s=spark?lie_test_q8_0_mm_spark_enqueue(a,guard,&e):
+        packed_source?lie_test_q8_0_mm_ds4_packed_enqueue(a,guard,&e):
         selected_only?(guard.data?lie_cuda_q8_0_mm_guarded_enqueue(a,guard,&e):
             lie_cuda_q8_0_mm_enqueue(a,&e)):lie_test_q8_0_mm_ds4_enqueue(a,guard,&e);
     if(s==LIE_OK)return 1;
@@ -130,6 +133,16 @@ static int one(unsigned m,unsigned n,unsigned k,unsigned stride,unsigned offset,
         if(fabs(actual-want)>max_error)max_error=fabs(actual-want);
         ++checked;
     }
+    if(packed_source) {
+        // Storage adaptation must preserve the source arithmetic bit for bit.
+        if(lie_test_q8_0_mm_ds4_enqueue(&a,(lie_cuda_span){0},&e)!=LIE_OK||
+           !good(cudaStreamSynchronize(stream),"raw source complete"))goto done;
+        void *raw=malloc(ob);if(!raw)goto done;
+        const int identical=good(cudaMemcpy(raw,out,ob,cudaMemcpyDeviceToHost),
+            "raw source download")&&memcmp(raw,ho,ob)==0;
+        free(raw);
+        if(!identical) {fputs("Packed DS4 differs from raw source arithmetic\n",stderr);goto done;}
+    }
     if(expected) {
         uint8_t *p=malloc(pb);if(!p)goto done;
         int untouched=good(cudaMemcpy(p,scratch,pb,cudaMemcpyDeviceToHost),"scratch download");
@@ -162,9 +175,9 @@ static int one(unsigned m,unsigned n,unsigned k,unsigned stride,unsigned offset,
         if(!elapsed(&a,1,&spark[repeat])||!elapsed(&a,0,&ds4[repeat]))goto done;
     }
     printf("{\"m\":%u,\"n\":%u,\"k\":%u,\"stride\":%u,\"x_offset\":%u,\"f32\":%u,\"ds4_warps\":%u,"
-        "\"oracle_outputs\":%u,\"max_abs_error\":%.9g,\"graph_guard\":true,\"timed_calls\":%u,"
+        "\"packed_source\":%s,\"oracle_outputs\":%u,\"max_abs_error\":%.9g,\"graph_guard\":true,\"timed_calls\":%u,"
         "\"spark_ms\":[%.6f,%.6f],\"ds4_ms\":[%.6f,%.6f]}\n",
-        m,n,k,stride,offset,f32,expected,checked,max_error,timed?64u:0u,
+        m,n,k,stride,offset,f32,expected,packed_source?"true":"false",checked,max_error,timed?64u:0u,
         spark[0],spark[1],ds4[0],ds4[1]);
     ok=1;
 done:
@@ -182,7 +195,8 @@ done:
 }
 int main(int argc,char **argv) {
     selected_only=argc==2&&strcmp(argv[1],"--selected-only")==0;
-    if(argc!=1&&!selected_only)return 2;
+    packed_source=argc==2&&strcmp(argv[1],"--packed-source")==0;
+    if(argc!=1&&!selected_only&&!packed_source)return 2;
     int devices=0;if(!good(cudaGetDeviceCount(&devices),"devices"))return 1;
     if(!devices)return 77;
     cudaStream_t stream=NULL;
@@ -199,7 +213,8 @@ int main(int argc,char **argv) {
         for(unsigned f=0;f<2u&&ok;++f) {
             const unsigned *s=shapes[i];
             if(selected_only&&i!=8u&&i!=9u)continue;
-            ok=one(s[0],s[1],s[2],s[3],s[4],f,s[5],stream,s[6]&&f&&!selected_only);
+            if(packed_source&&(s[1]<64u||!s[5]))continue;
+            ok=one(s[0],s[1],s[2],s[3],s[4],f,s[5],stream,s[6]&&f&&!selected_only&&!packed_source);
         }
     ok=good(cudaStreamDestroy(stream),"destroy stream")&&ok;
     return ok?0:1;

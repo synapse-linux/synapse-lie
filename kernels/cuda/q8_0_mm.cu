@@ -732,21 +732,25 @@ static lie_status launch_k32_selected(const lie_cuda_q8_0_mm_args *a,lie_cuda_sp
         launch_k32_decode<BM,OUTPUT_F32,GUARDED,ASYNC_X,false>(a,guard,sizes,e,allow_cluster);
 }
 
-template<unsigned ROWS,bool OUTPUT_F32,bool GUARDED>
+template<unsigned ROWS,bool OUTPUT_F32,bool GUARDED,bool PACKED=false>
 static lie_status launch_ds4_q8(const lie_cuda_q8_0_mm_args *a,
     lie_cuda_span guard,unsigned warps,lie_error *e) {
     const uint64_t stride=(uint64_t)(a->k/32u)*34u;
     const auto stream=static_cast<cudaStream_t>(a->stream);
     if(warps==8u)
-        lie_ds4_spark::matvec_q8_split<ROWS,OUTPUT_F32,GUARDED><<<a->n,256,0,stream>>>(
+        lie_ds4_spark::matvec_q8_split<ROWS,OUTPUT_F32,GUARDED,PACKED><<<a->n,256,0,stream>>>(
             a->output.data,static_cast<const char *>(a->weights.data),
             static_cast<const __nv_bfloat16 *>(a->x.data),a->m,a->k,a->n,stride,
-            a->input_stride,static_cast<const unsigned *>(guard.data));
+            a->input_stride,static_cast<const unsigned *>(guard.data),
+            static_cast<const uint8_t *>(a->packed_codes.data),
+            static_cast<const uint16_t *>(a->packed_scales.data),(a->n+63u)&~63u);
     else
-        lie_ds4_spark::matvec_q8<ROWS,OUTPUT_F32,GUARDED><<<(a->n+3u)/4u,128,0,stream>>>(
+        lie_ds4_spark::matvec_q8<ROWS,OUTPUT_F32,GUARDED,PACKED><<<(a->n+3u)/4u,128,0,stream>>>(
             a->output.data,static_cast<const char *>(a->weights.data),
             static_cast<const __nv_bfloat16 *>(a->x.data),a->m,a->k,a->n,stride,
-            a->input_stride,static_cast<const unsigned *>(guard.data));
+            a->input_stride,static_cast<const unsigned *>(guard.data),
+            static_cast<const uint8_t *>(a->packed_codes.data),
+            static_cast<const uint16_t *>(a->packed_scales.data),(a->n+63u)&~63u);
     return cuda_result(cudaGetLastError(),e);
 }
 
@@ -990,6 +994,30 @@ extern "C" lie_status lie_cuda_q8_0_mm_k64_decode_guarded_enqueue(
 }
 
 #ifdef LIE_CUDA_NUMERIC_TESTS
+// Source DS4 arithmetic over losslessly packed Q8 planes. Qualification entry
+// only; the accepted phase/shape selector remains unchanged until measured.
+template<bool F32,bool GUARDED>
+static lie_status packed_ds4_test(const lie_cuda_q8_0_mm_args *a,
+    lie_cuda_span guard,lie_error *e) {
+    lie_cuda_q8_0_mm_sizes sizes;
+    lie_status s=GUARDED?lie_cuda_q8_0_mm_guard_validate(a,guard,&sizes,e):
+        lie_cuda_q8_0_mm_validate(a,&sizes,e);
+    if(s!=LIE_OK)return s;
+    const unsigned warps=lie_cuda_q8_0_mm_ds4_decode_warps(a);
+    if(!warps||!a->packed_codes.data||!a->packed_scales.data)return LIE_INVALID;
+    if(a->m==1u)return launch_ds4_q8<1u,F32,GUARDED,true>(a,guard,warps,e);
+    if(a->m==2u)return launch_ds4_q8<2u,F32,GUARDED,true>(a,guard,warps,e);
+    if(a->m<=4u)return launch_ds4_q8<4u,F32,GUARDED,true>(a,guard,warps,e);
+    return launch_ds4_q8<8u,F32,GUARDED,true>(a,guard,warps,e);
+}
+extern "C" lie_status lie_test_q8_0_mm_ds4_packed_enqueue(
+    const lie_cuda_q8_0_mm_args *a,lie_cuda_span guard,lie_error *e) {
+    if(!a)return LIE_INVALID;
+    if(guard.data)return a->output_f32?packed_ds4_test<true,true>(a,guard,e):
+        packed_ds4_test<false,true>(a,guard,e);
+    return a->output_f32?packed_ds4_test<true,false>(a,guard,e):
+        packed_ds4_test<false,false>(a,guard,e);
+}
 extern "C" lie_status lie_test_q8_0_mm_ds4_enqueue(
     const lie_cuda_q8_0_mm_args *a,lie_cuda_span guard,lie_error *e) {
     if(!a||a->mode!=LIE_CUDA_QMM_DECODE)return LIE_INVALID;

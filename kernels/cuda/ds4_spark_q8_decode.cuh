@@ -10,20 +10,29 @@ namespace lie_ds4_spark {
 // Preserve the source's eight quants/lane, two iterations in flight, native
 // F16 scale after the dot and XOR reduction. Only the activation/output loan
 // types, input stride and immutable device guard differ from the source.
-template<unsigned ROWS, bool OUTPUT_F32, bool GUARDED>
+template<unsigned ROWS, bool OUTPUT_F32, bool GUARDED, bool PACKED=false>
 __global__ void matvec_q8(void *out, const char *w, const B *x,
         unsigned T, unsigned K, unsigned M, uint64_t stride,
-        unsigned input_stride, const unsigned *guard) {
+        unsigned input_stride, const unsigned *guard,
+        const uint8_t *codes=nullptr, const uint16_t *scales=nullptr,
+        unsigned padded_n=0u) {
     if constexpr (GUARDED) if (*guard) return;
     const unsigned row = blockIdx.x*4+threadIdx.x/32, lane = threadIdx.x&31;
     if (row >= M) return;
-    const char *wr = w+(uint64_t)row*stride;
+    const char *wr = PACKED ? nullptr : w+(uint64_t)row*stride;
     float acc[ROWS] = {};
     #pragma unroll 2
     for (unsigned i = lane*8; i < K; i += 256) {
-        const char *b = wr+(i/32)*34;
-        const float scale = __half2float(*(const __half *)b);
-        const uint16_t *q = (const uint16_t *)(b+2+i%32);
+        // Only the source address differs: original signed codes and native
+        // F16 scales remain exact. Lane ownership, eight-value dot, K order
+        // and source reduction are shared by both storage layouts.
+        const uint64_t at = (uint64_t)(i/32)*padded_n+row;
+        const char *b = PACKED ? nullptr : wr+(i/32)*34;
+        const float scale = __half2float(PACKED ?
+            reinterpret_cast<const __half *>(scales)[at] : *(const __half *)b);
+        const uint16_t *q = PACKED ?
+            reinterpret_cast<const uint16_t *>(codes+at*32u+i%32u) :
+            (const uint16_t *)(b+2+i%32);
         const unsigned q01 = q[0], q23 = q[1], q45 = q[2], q67 = q[3];
         #pragma unroll
         for (unsigned t = 0; t < ROWS; t++) if (t < T) {
@@ -52,19 +61,28 @@ __global__ void matvec_q8(void *out, const char *w, const B *x,
 
 // Source short/wide policy: eight warps share a row, interleaved K traversal,
 // warp partials combined in source order. No cross-CTA scratch or host wait.
-template<unsigned ROWS, bool OUTPUT_F32, bool GUARDED>
+template<unsigned ROWS, bool OUTPUT_F32, bool GUARDED, bool PACKED=false>
 __global__ void matvec_q8_split(void *out, const char *w, const B *x,
         unsigned T, unsigned K, unsigned M, uint64_t stride,
-        unsigned input_stride, const unsigned *guard) {
+        unsigned input_stride, const unsigned *guard,
+        const uint8_t *codes=nullptr, const uint16_t *scales=nullptr,
+        unsigned padded_n=0u) {
     if constexpr (GUARDED) if (*guard) return;
     const unsigned row = blockIdx.x, warp = threadIdx.x/32, lane = threadIdx.x&31;
     __shared__ float part[8][ROWS];
-    const char *wr = w+(uint64_t)row*stride;
+    const char *wr = PACKED ? nullptr : w+(uint64_t)row*stride;
     float acc[ROWS] = {};
     for (unsigned i = (warp*32+lane)*8; i < K; i += 2048) {
-        const char *b = wr+(i/32)*34;
-        const float scale = __half2float(*(const __half *)b);
-        const uint16_t *q = (const uint16_t *)(b+2+i%32);
+        // Only the source address differs: original signed codes and native
+        // F16 scales remain exact. Lane ownership, eight-value dot, K order
+        // and source reduction are shared by both storage layouts.
+        const uint64_t at = (uint64_t)(i/32)*padded_n+row;
+        const char *b = PACKED ? nullptr : wr+(i/32)*34;
+        const float scale = __half2float(PACKED ?
+            reinterpret_cast<const __half *>(scales)[at] : *(const __half *)b);
+        const uint16_t *q = PACKED ?
+            reinterpret_cast<const uint16_t *>(codes+at*32u+i%32u) :
+            (const uint16_t *)(b+2+i%32);
         const unsigned q01 = q[0], q23 = q[1], q45 = q[2], q67 = q[3];
         #pragma unroll
         for (unsigned t = 0; t < ROWS; t++) if (t < T) {

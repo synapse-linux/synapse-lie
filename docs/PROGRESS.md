@@ -3,6 +3,30 @@
 # Development progress
 
 
+## SP07 follow-up: DS4 Q8 arithmetic over packed planes — October 13, 2026
+
+The current profile prioritizes joined GDN Q8 (6.785 ms/token), then other
+Q8 projections/head. `ds4_spark_q8_decode.cuh::matvec_q8` and
+`matvec_q8_split` now have a compile-time packed-storage specialization.
+It uses the existing exact code/F16-scale planes and retains the pinned
+DS4 eight-quants-per-lane dot, two-iteration unroll, K traversal, XOR reduction
+and ordered eight-warp split epilogue. No new weight copy, requantization,
+activation arithmetic, workspace allocation or prefill path is introduced.
+
+The explicit numerical entry in `q8_0_mm.cu` validates complete packed loans
+before dispatch. `test-qwen4exp-ds4-q8-decode --packed-source` checks the
+independent FP64 oracle, raw-source bit equality, unused scratch, capture/replay
+and device guards, including column tails and the full joined/head shapes.
+This mode disables synthetic timing loops: it is a correctness fixture, not a
+replacement for the required complete fixed2048/chunk2048 model comparison.
+
+Status: source and fixture implemented; CUDA compilation/execution pending.
+The qualified automatic selector still uses its prior kernels. No performance
+gain or SP07 requalification is claimed. Next gate is the focused packed/raw
+GPU fixture, then complete runtime selection and a fixed2K comparison if it
+passes. The existing source raw-Q8 result does not establish performance for
+this different storage access pattern.
+
 ## SP15 fixed-2048 C1 submission attribution closed — October 13, 2026
 
 The current accepted binary `a1df5a7a1c231964a3d21d7b9e525169472d74467a6cf62ec4f80344d72cddd3`
