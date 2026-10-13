@@ -4,6 +4,7 @@
 #include <assert.h>
 static lie_qwen4exp_config config;
 static lie_qwen4exp_layer layer;
+static const lie_qwen4exp_global global={.ple_table={.index=9u}};
 static lie_gguf_tensor_info tensors[10];
 static unsigned allocations,uploads,retirements,live,fail_allocate,fail_upload,fail_retire;
 static uint64_t allocation_bytes=UINT64_C(16480)*80*34;
@@ -14,8 +15,8 @@ static unsigned fp8_stage_calls;
 lie_status lie_cuda_q8_0_stage_fp8_plan(const lie_cuda_q8_0_stage_fp8_args *a,
     lie_cuda_q8_0_stage_fp8_sizes *z,lie_error *e) {
     (void)e;
-    if(!a||!z||a->n!=128u||a->npad!=128u||a->k!=64u)return LIE_INVALID;
-    *z=(lie_cuda_q8_0_stage_fp8_sizes){128u*2u*34u,128u*64u,128u*2u};
+    if(!a||!z||!a->n||a->npad!=((a->n+127u)&~127u)||a->k!=64u)return LIE_INVALID;
+    *z=(lie_cuda_q8_0_stage_fp8_sizes){(uint64_t)a->n*2u*34u,(uint64_t)a->npad*64u,(uint64_t)a->npad*2u};
     return LIE_OK;
 }
 lie_status lie_cuda_q8_0_stage_fp8_enqueue(const lie_cuda_q8_0_stage_fp8_args *a,
@@ -24,11 +25,12 @@ lie_status lie_cuda_q8_0_stage_fp8_enqueue(const lie_cuda_q8_0_stage_fp8_args *a
     ++fp8_stage_calls;return LIE_OK;
 }
 const lie_qwen4exp_config *lie_qwen4exp_gguf_config(const lie_qwen4exp_gguf *m) {assert(m);return &config;}
+const lie_qwen4exp_global *lie_qwen4exp_gguf_global(const lie_qwen4exp_gguf *m) {assert(m);return &global;}
 const lie_qwen4exp_layer *lie_qwen4exp_gguf_layer(const lie_qwen4exp_gguf *m,uint32_t i) {assert(m);return i?NULL:&layer;}
 const lie_gguf_file *lie_qwen4exp_gguf_file(const lie_qwen4exp_gguf *m) {assert(m);return (const lie_gguf_file *)(uintptr_t)0x1000;}
 const lie_gguf_tensor_info *lie_gguf_tensor_at(const lie_gguf_file *f,size_t i) {assert(f);return i<10?tensors+i:NULL;}
 lie_status lie_cuda_memory_allocate(lie_cuda_memory *m,uint64_t n,void **out,lie_error *e) {
-    (void)e;assert(m&&(n==allocation_bytes||n==fp8_allocation_bytes||n==packed_allocation_bytes)&&out&&!*out);++allocations;
+    (void)e;assert(m&&(n==allocation_bytes||n==fp8_allocation_bytes||n==2u*fp8_allocation_bytes||n==packed_allocation_bytes)&&out&&!*out);++allocations;
     if(fail_allocate)return LIE_RESOURCE_LIMIT;
     *out=aligned_alloc(16,(size_t)n);assert(*out);++live;return LIE_OK;
 }
@@ -38,7 +40,7 @@ lie_status lie_cuda_weight_source_upload(lie_cuda_weight_source *s,const char *n
     return uploads==fail_upload?LIE_BACKEND_FAILED:LIE_OK;
 }
 lie_status lie_cuda_memory_retire(lie_cuda_memory *m,lie_cache_buffer b,lie_error *e) {
-    (void)e;assert(m&&live==1&&b.data&&(b.bytes==allocation_bytes||b.bytes==fp8_allocation_bytes||b.bytes==packed_allocation_bytes));++retirements;
+    (void)e;assert(m&&live>=1&&b.data&&(b.bytes==allocation_bytes||b.bytes==fp8_allocation_bytes||b.bytes==2u*fp8_allocation_bytes||b.bytes==packed_allocation_bytes));++retirements;
     if(fail_retire){fail_retire=0;return LIE_BACKEND_FAILED;}
     free(b.data);--live;return LIE_OK;
 }
@@ -195,6 +197,39 @@ int main(void) {
     assert(lie_cuda_qwen4exp_weights_profile_snapshot(w,&profile,NULL)==LIE_OK);
     assert(profile.fp8_budget_denials==2u&&!profile.fp8_stages&&!profile.fp8_hits);
     assert(lie_cuda_qwen4exp_weights_close(&w,NULL)==LIE_OK&&!w&&!live);
+    /* A registered joined Q8 projection has its own cache key. The original
+     * first-child cache and the joined cache may coexist; a forged span or
+     * a suffix containing F32 rates cannot stage through either key. */
+    catalogue();w=make_owner();w->loaded=1u;
+    tensors[2]=(lie_gguf_tensor_info){.type=LIE_GGUF_Q8_0,.rank=2u,
+        .dimensions={64u,128u},.data_bytes=128u*2u*34u};
+    tensors[3]=tensors[2];candidate=(lie_qwen4exp_tensor){.index=2u,.info=tensors+2};
+    allocation_bytes=2u*tensors[2].data_bytes;
+    fp8_allocation_bytes=128u*64u+128u*2u;
+    w->resident_bytes=allocation_bytes;w->fp8_prefill_budget_bytes=3u*fp8_allocation_bytes;
+    w->resident_budget_bytes=w->resident_bytes+w->fp8_prefill_budget_bytes;
+    b=w->projection_bundles;
+    *b=(projection_bundle){.indices={2u,3u},.count=2u,
+        .offsets={0u,128u*2u*34u},.bytes=allocation_bytes};
+    assert(lie_cuda_memory_allocate(w->memory,allocation_bytes,&b->storage.data,NULL)==LIE_OK);
+    b->storage.bytes=allocation_bytes;w->spans[2]=(lie_cuda_span){b->storage.data,tensors[2].data_bytes};
+    w->spans[3]=(lie_cuda_span){(unsigned char *)b->storage.data+tensors[2].data_bytes,tensors[3].data_bytes};
+    lie_cuda_qwen4exp_tensor_view joined={.encoded=b->storage,.type=LIE_GGUF_Q8_0,
+        .rank=2u,.dimensions={64u,256u},.owner=w,.source=&candidate};
+    assert(lie_cuda_qwen4exp_weights_fp8_prefill_view(w,&candidate,stream,&fp8,NULL)==LIE_OK);
+    assert(lie_cuda_qwen4exp_weights_fp8_prefill_projection_view(&joined,stream,&reused,NULL)==LIE_OK);
+    assert(reused.n==256u&&reused.fp8_weights.data!=fp8.fp8_weights.data&&live==3u);
+    void *joined_cache=reused.fp8_weights.data;
+    assert(lie_cuda_qwen4exp_weights_fp8_prefill_projection_view(&joined,stream,&reused,NULL)==LIE_OK);
+    assert(reused.fp8_weights.data==joined_cache&&live==3u);
+    --joined.encoded.bytes;
+    assert(lie_cuda_qwen4exp_weights_fp8_prefill_projection_view(&joined,stream,&reused,NULL)==LIE_UNSUPPORTED);
+    ++joined.encoded.bytes;tensors[3].type=LIE_GGUF_F32;
+    assert(lie_cuda_qwen4exp_weights_fp8_prefill_projection_view(&joined,stream,&reused,NULL)==LIE_UNSUPPORTED);
+    tensors[3].type=LIE_GGUF_Q8_0;fail_retire=1u;
+    assert(lie_cuda_qwen4exp_weights_close(&w,NULL)==LIE_BACKEND_FAILED&&w&&live==3u);
+    assert(lie_cuda_qwen4exp_weights_close(&w,NULL)==LIE_OK&&!w&&!live);
+
     /* SP02 owner: one synthetic original-Q2 layer, bounded admission,
      * original spans untouched, retryable retirement. */
     catalogue();config.hidden=256u;config.expert_width=32u;config.experts=1u;
@@ -275,6 +310,28 @@ int main(void) {
     assert(w->packed_gate_up[0].allocation.data==pair.data);
     assert(lie_cuda_qwen4exp_weights_packed_gate_up_release(w,0u,NULL)==LIE_OK);
     assert(!w->packed_expert_bytes&&!live);
+    /* With both consumers packed, no raw GPU allocation is admitted. Verify
+     * catalogue identity, metadata-only views, accounting and checked close. */
+    uint64_t replacement=0u;
+    assert(packed_resident_plan(w->model,3u,&replacement,NULL)==LIE_OK);
+    assert(replacement==iq.source_bytes*2u+q2.source_bytes);
+    assert(packed_resident_plan(w->model,4u,&replacement,NULL)==LIE_INVALID);
+    w->packed_resident=3u;w->resident_bytes=0u;
+    packed_allocation_bytes=iq.packed_bytes+q2.packed_bytes;
+    w->resident_budget_bytes=packed_allocation_bytes+w->fp8_prefill_budget_bytes;
+    assert(lie_cuda_qwen4exp_weights_packed_experts_view(w,0u,&pv,NULL)==LIE_OK);
+    lie_cuda_qwen4exp_tensor_view view={0};
+    assert(lie_cuda_qwen4exp_weights_view(w,&layer.gate_experts,&view,NULL)==LIE_OK);
+    assert(view.packed_only==LIE_EXPERT_PACK_IQ2_PAIR&&!view.encoded.data&&!view.encoded.bytes);
+    assert(view.type==LIE_GGUF_IQ2_XXS&&view.dimensions[0]==256u&&view.dimensions[1]==32u);
+    assert(lie_cuda_qwen4exp_weights_view(w,&layer.down_experts,&view,NULL)==LIE_OK);
+    assert(view.packed_only==LIE_EXPERT_PACK_Q2_DOWN&&view.dimensions[0]==768u);
+    assert(lie_cuda_qwen4exp_weights_snapshot(w,&state,NULL)==LIE_OK);
+    assert(state.packed_resident==3u&&state.resident_bytes==packed_allocation_bytes);
+    w->failed=1u;
+    assert(lie_cuda_qwen4exp_weights_view(w,&layer.down_experts,&view,NULL)==LIE_INVALID);
+    fail_retire=1u;
+    assert(lie_cuda_qwen4exp_weights_close(&w,NULL)==LIE_BACKEND_FAILED&&w&&live==1u);
     assert(lie_cuda_qwen4exp_weights_close(&w,NULL)==LIE_OK&&!w);
     puts("Qwen4Exp Q8_0 W8 sidecar: one-time staging, stream identity, budget accounting and retryable owner retirement PASS (HOST ONLY)");
     return 0;

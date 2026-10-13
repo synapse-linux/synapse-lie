@@ -14,10 +14,14 @@ static lie_cuda_span expected_partials;
 static uint32_t fp8_prefill_order;
 static uint32_t fp8_weight_stage_calls;
 
-lie_status lie_cuda_qwen4exp_weights_fp8_prefill_view(
-    lie_cuda_qwen4exp_weights *owner,const lie_qwen4exp_tensor *tensor,
+lie_status lie_cuda_qwen4exp_weights_fp8_prefill_projection_view(
+    const lie_cuda_qwen4exp_tensor_view *view,
     void *stream,lie_cuda_qwen4exp_fp8_prefill_view *out,lie_error *e) {
     (void)e;
+    lie_cuda_qwen4exp_weights *owner=view->owner;
+    const lie_qwen4exp_tensor *tensor=view->source;
+    if(view->dimensions[1]!=512u||view->encoded.bytes!=tensor->info->data_bytes)
+        return LIE_UNSUPPORTED;
     assert(owner==(lie_cuda_qwen4exp_weights *)(uintptr_t)0xabcdef00u);
     assert(tensor&&tensor->info&&tensor->info->type==LIE_GGUF_Q8_0);
     assert(stream==(void *)(uintptr_t)1u&&out);

@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-#define LIE_CUDA_QWEN4EXP_MOE_ABI 9u
+#define LIE_CUDA_QWEN4EXP_MOE_ABI 10u
 typedef struct {
     uint32_t abi_version, struct_bytes, rows, input_stride,mode;
     float swiglu_limit;

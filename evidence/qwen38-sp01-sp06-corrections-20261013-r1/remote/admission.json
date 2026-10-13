@@ -1,0 +1,11 @@
+{
+  "boot_id": "e76bcfaa-1fb9-44df-8644-087a8a8ae5ff",
+  "gpu": "GPU-3c776c03-84d7-ca7e-5851-643dbf837f3c, 41, 0",
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "compute_clients": [],
+  "reference_running": false
+}

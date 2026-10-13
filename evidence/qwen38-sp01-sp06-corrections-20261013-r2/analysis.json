@@ -1,0 +1,3858 @@
+{
+  "schema": "synapse-lie.sp01-sp06-corrections-review.v1",
+  "scope": "end-to-end all-feature 8K comparison; expanded lossy FP8 prefill coverage may change routes; no isolated TG claim",
+  "arms": {
+    "baseline": {
+      "plan": {
+        "event": "plan",
+        "schema": "synapse-lie.antirez-q2-bench.v1",
+        "engine": "lie-owned-c17-cuda",
+        "sampling": "bf16-gpu-sampling",
+        "sampling_profile": {
+          "temperature": 0,
+          "top_k": 0,
+          "top_p": 1,
+          "min_p": 0,
+          "seed": 0
+        },
+        "sampler_budgets": {
+          "device_bytes": 0,
+          "pinned_bytes": 0,
+          "metadata_bytes": 0
+        },
+        "sessions": 1,
+        "context": 262144,
+        "prompt_tokens": 8192,
+        "output_limit": 256,
+        "chunk": 2048,
+        "kv_bits": 8,
+        "weight_bytes": 43294671360,
+        "fp8_prefill_budget_bytes": 4294967296,
+        "packed_gate_up_prefill": true,
+        "packed_gate_up_bytes": 20761804800,
+        "packed_down_prefill": true,
+        "packed_down_bytes": 15854469120,
+        "packed_expert_decode": "both",
+        "state_device_bytes_per_session": 6665355280,
+        "state_device_bytes": 6665355280,
+        "graph_device_bytes": 42768276,
+        "known_device_bytes": 90914036652,
+        "workspace_headroom_bytes": 20208239895,
+        "known_host_bytes": 1563772324,
+        "known_shared_bytes": 92477808976,
+        "memory_integrated": true,
+        "ple_file_bytes": 102400491520,
+        "device_budget_bytes": 112686048871,
+        "host_budget_bytes": 112686048871,
+        "io_workers": 64,
+        "io_threads_max": 65,
+        "io_worker_stack_bytes": 34078720,
+        "io_queue_bytes": 2960,
+        "gdn_projection": "both",
+        "qsa_projection": "both",
+        "ple_read_ahead": true,
+        "ple_future_host_bytes": 56140360,
+        "host_submission_threads": 1,
+        "mtp": false,
+        "plan_only": false
+      },
+      "trials": [
+        {
+          "index": 0,
+          "prefill_s": 9.228120346,
+          "prefill_tps": 887.721409,
+          "ttft_s": 9.228187242,
+          "decode_s": 28.000169217,
+          "decode_tps": 9.107088
+        },
+        {
+          "index": 1,
+          "prefill_s": 9.222651331,
+          "prefill_tps": 888.247827,
+          "ttft_s": 9.222717412,
+          "decode_s": 28.259495251,
+          "decode_tps": 9.023516
+        },
+        {
+          "index": 2,
+          "prefill_s": 9.227796536,
+          "prefill_tps": 887.75256,
+          "ttft_s": 9.22788012,
+          "decode_s": 27.767438925,
+          "decode_tps": 9.183418
+        }
+      ],
+      "median": {
+        "prefill_tps": 887.75256,
+        "decode_tps": 9.107088,
+        "prefill_s": 9.227796536,
+        "decode_s": 28.000169217,
+        "ttft_s": 9.22788012
+      },
+      "token_sha256": [
+        "7a0110ec2b2a16315b68793009f1b6fc7a437c1b799186fd83072d468482dbe6",
+        "7a0110ec2b2a16315b68793009f1b6fc7a437c1b799186fd83072d468482dbe6",
+        "7a0110ec2b2a16315b68793009f1b6fc7a437c1b799186fd83072d468482dbe6"
+      ],
+      "all_trial_tokens_identical": true,
+      "profiles": [
+        {
+          "schema": "synapse-lie.qwen4exp-dispatch.v1",
+          "compiled_q8_decode_k": 32,
+          "overflow_calls": 0,
+          "fp8": {
+            "budget_bytes": 4294967296,
+            "resident_bytes": 583925760,
+            "stages": 0,
+            "cache_hits": 144,
+            "budget_denials": 0,
+            "stage_failures": 0
+          },
+          "packed_expert_bytes": 36616273920,
+          "packed_gate_up_prefill": {
+            "direct_enqueues": 192,
+            "capture_enqueues": 0
+          },
+          "packed_down_prefill": {
+            "direct_enqueues": 192,
+            "capture_enqueues": 0
+          },
+          "packed_gate_up_decode": {
+            "direct_enqueues": 96,
+            "capture_enqueues": 96
+          },
+          "packed_down_decode": {
+            "direct_enqueues": 96,
+            "capture_enqueues": 96
+          },
+          "graphs": {
+            "prefix": {
+              "attempts": 2,
+              "captures": 2,
+              "replays": 253
+            },
+            "suffix": {
+              "attempts": 2,
+              "captures": 2,
+              "replays": 253
+            },
+            "disabled": 0,
+            "ple_pointer_invalidations": 0,
+            "window_invalidations": 0
+          },
+          "dense": [
+            {
+              "phase": "prefill",
+              "gguf_type": 1,
+              "m": 2048,
+              "n": 320,
+              "k": 10240,
+              "path": "f16_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 128,
+              "split_k": 2,
+              "output_f32": 1,
+              "direct_enqueues": 384,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 1,
+              "m": 2048,
+              "n": 4,
+              "k": 10240,
+              "path": "f16_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 4,
+              "split_k": 1,
+              "output_f32": 1,
+              "direct_enqueues": 384,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 8,
+              "m": 2048,
+              "n": 16384,
+              "k": 2560,
+              "path": "q8_prefill",
+              "fp8_reason": "source_or_geometry",
+              "rows_per_cta": 128,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 144,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 0,
+              "m": 2048,
+              "n": 96,
+              "k": 2560,
+              "path": "f32_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 128,
+              "split_k": 8,
+              "output_f32": 0,
+              "direct_enqueues": 144,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 8,
+              "m": 2048,
+              "n": 2560,
+              "k": 6144,
+              "path": "fp8_prefill",
+              "fp8_reason": "selected",
+              "rows_per_cta": 128,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 144,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 0,
+              "m": 2048,
+              "n": 512,
+              "k": 2560,
+              "path": "f32_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 128,
+              "split_k": 2,
+              "output_f32": 1,
+              "direct_enqueues": 192,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 0,
+              "m": 2048,
+              "n": 1,
+              "k": 2560,
+              "path": "f32_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 4,
+              "split_k": 1,
+              "output_f32": 1,
+              "direct_enqueues": 192,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 8,
+              "m": 2048,
+              "n": 10240,
+              "k": 2560,
+              "path": "q8_prefill",
+              "fp8_reason": "guarded",
+              "rows_per_cta": 128,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 4,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 8,
+              "m": 2048,
+              "n": 2560,
+              "k": 2560,
+              "path": "q8_prefill",
+              "fp8_reason": "guarded",
+              "rows_per_cta": 128,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 4,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 8,
+              "m": 2048,
+              "n": 13952,
+              "k": 2560,
+              "path": "q8_prefill",
+              "fp8_reason": "source_or_geometry",
+              "rows_per_cta": 128,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 48,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 8,
+              "m": 2048,
+              "n": 2560,
+              "k": 6144,
+              "path": "q8_prefill",
+              "fp8_reason": "guarded",
+              "rows_per_cta": 128,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 48,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 1,
+              "m": 1,
+              "n": 320,
+              "k": 10240,
+              "path": "f16_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 16,
+              "split_k": 32,
+              "output_f32": 1,
+              "direct_enqueues": 1,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 8,
+              "m": 1,
+              "n": 248320,
+              "k": 2560,
+              "path": "q8_prefill",
+              "fp8_reason": "scratch",
+              "rows_per_cta": 128,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 1,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 1,
+              "m": 1,
+              "n": 320,
+              "k": 10240,
+              "path": "f16_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 16,
+              "split_k": 32,
+              "output_f32": 1,
+              "direct_enqueues": 194,
+              "capture_enqueues": 194
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 1,
+              "m": 1,
+              "n": 4,
+              "k": 10240,
+              "path": "f16_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 4,
+              "split_k": 1,
+              "output_f32": 1,
+              "direct_enqueues": 192,
+              "capture_enqueues": 192
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 8,
+              "m": 1,
+              "n": 16384,
+              "k": 2560,
+              "path": "q8_mma_k32",
+              "fp8_reason": "decode",
+              "rows_per_cta": 16,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 72,
+              "capture_enqueues": 72
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 0,
+              "m": 1,
+              "n": 96,
+              "k": 2560,
+              "path": "f32_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 16,
+              "split_k": 8,
+              "output_f32": 0,
+              "direct_enqueues": 72,
+              "capture_enqueues": 72
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 8,
+              "m": 1,
+              "n": 2560,
+              "k": 6144,
+              "path": "q8_mma_k32",
+              "fp8_reason": "decode",
+              "rows_per_cta": 16,
+              "split_k": 8,
+              "output_f32": 0,
+              "direct_enqueues": 96,
+              "capture_enqueues": 96
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 0,
+              "m": 1,
+              "n": 512,
+              "k": 2560,
+              "path": "f32_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 16,
+              "split_k": 8,
+              "output_f32": 1,
+              "direct_enqueues": 96,
+              "capture_enqueues": 96
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 0,
+              "m": 1,
+              "n": 1,
+              "k": 2560,
+              "path": "f32_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 4,
+              "split_k": 1,
+              "output_f32": 1,
+              "direct_enqueues": 96,
+              "capture_enqueues": 96
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 8,
+              "m": 1,
+              "n": 10240,
+              "k": 2560,
+              "path": "q8_mma_k32",
+              "fp8_reason": "decode",
+              "rows_per_cta": 16,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 2,
+              "capture_enqueues": 2
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 8,
+              "m": 1,
+              "n": 2560,
+              "k": 2560,
+              "path": "q8_mma_k32",
+              "fp8_reason": "decode",
+              "rows_per_cta": 16,
+              "split_k": 4,
+              "output_f32": 0,
+              "direct_enqueues": 2,
+              "capture_enqueues": 2
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 8,
+              "m": 1,
+              "n": 13952,
+              "k": 2560,
+              "path": "q8_mma_k32",
+              "fp8_reason": "decode",
+              "rows_per_cta": 16,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 24,
+              "capture_enqueues": 24
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 8,
+              "m": 1,
+              "n": 248320,
+              "k": 2560,
+              "path": "q8_mma_k32",
+              "fp8_reason": "decode",
+              "rows_per_cta": 16,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 2,
+              "capture_enqueues": 2
+            }
+          ],
+          "moe": [
+            {
+              "phase": "decode",
+              "grouped": true,
+              "shared_fused": true,
+              "direct_enqueues": 96,
+              "capture_enqueues": 96
+            },
+            {
+              "phase": "prefill",
+              "grouped": true,
+              "shared_fused": true,
+              "direct_enqueues": 192,
+              "capture_enqueues": 0
+            }
+          ]
+        },
+        {
+          "schema": "synapse-lie.qwen4exp-dispatch.v1",
+          "compiled_q8_decode_k": 32,
+          "overflow_calls": 0,
+          "fp8": {
+            "budget_bytes": 4294967296,
+            "resident_bytes": 583925760,
+            "stages": 0,
+            "cache_hits": 144,
+            "budget_denials": 0,
+            "stage_failures": 0
+          },
+          "packed_expert_bytes": 36616273920,
+          "packed_gate_up_prefill": {
+            "direct_enqueues": 192,
+            "capture_enqueues": 0
+          },
+          "packed_down_prefill": {
+            "direct_enqueues": 192,
+            "capture_enqueues": 0
+          },
+          "packed_gate_up_decode": {
+            "direct_enqueues": 96,
+            "capture_enqueues": 96
+          },
+          "packed_down_decode": {
+            "direct_enqueues": 96,
+            "capture_enqueues": 96
+          },
+          "graphs": {
+            "prefix": {
+              "attempts": 2,
+              "captures": 2,
+              "replays": 253
+            },
+            "suffix": {
+              "attempts": 2,
+              "captures": 2,
+              "replays": 253
+            },
+            "disabled": 0,
+            "ple_pointer_invalidations": 0,
+            "window_invalidations": 0
+          },
+          "dense": [
+            {
+              "phase": "prefill",
+              "gguf_type": 1,
+              "m": 2048,
+              "n": 320,
+              "k": 10240,
+              "path": "f16_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 128,
+              "split_k": 2,
+              "output_f32": 1,
+              "direct_enqueues": 384,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 1,
+              "m": 2048,
+              "n": 4,
+              "k": 10240,
+              "path": "f16_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 4,
+              "split_k": 1,
+              "output_f32": 1,
+              "direct_enqueues": 384,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 8,
+              "m": 2048,
+              "n": 16384,
+              "k": 2560,
+              "path": "q8_prefill",
+              "fp8_reason": "source_or_geometry",
+              "rows_per_cta": 128,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 144,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 0,
+              "m": 2048,
+              "n": 96,
+              "k": 2560,
+              "path": "f32_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 128,
+              "split_k": 8,
+              "output_f32": 0,
+              "direct_enqueues": 144,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 8,
+              "m": 2048,
+              "n": 2560,
+              "k": 6144,
+              "path": "fp8_prefill",
+              "fp8_reason": "selected",
+              "rows_per_cta": 128,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 144,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 0,
+              "m": 2048,
+              "n": 512,
+              "k": 2560,
+              "path": "f32_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 128,
+              "split_k": 2,
+              "output_f32": 1,
+              "direct_enqueues": 192,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 0,
+              "m": 2048,
+              "n": 1,
+              "k": 2560,
+              "path": "f32_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 4,
+              "split_k": 1,
+              "output_f32": 1,
+              "direct_enqueues": 192,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 8,
+              "m": 2048,
+              "n": 10240,
+              "k": 2560,
+              "path": "q8_prefill",
+              "fp8_reason": "guarded",
+              "rows_per_cta": 128,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 4,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 8,
+              "m": 2048,
+              "n": 2560,
+              "k": 2560,
+              "path": "q8_prefill",
+              "fp8_reason": "guarded",
+              "rows_per_cta": 128,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 4,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 8,
+              "m": 2048,
+              "n": 13952,
+              "k": 2560,
+              "path": "q8_prefill",
+              "fp8_reason": "source_or_geometry",
+              "rows_per_cta": 128,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 48,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 8,
+              "m": 2048,
+              "n": 2560,
+              "k": 6144,
+              "path": "q8_prefill",
+              "fp8_reason": "guarded",
+              "rows_per_cta": 128,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 48,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 1,
+              "m": 1,
+              "n": 320,
+              "k": 10240,
+              "path": "f16_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 16,
+              "split_k": 32,
+              "output_f32": 1,
+              "direct_enqueues": 1,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 8,
+              "m": 1,
+              "n": 248320,
+              "k": 2560,
+              "path": "q8_prefill",
+              "fp8_reason": "scratch",
+              "rows_per_cta": 128,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 1,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 1,
+              "m": 1,
+              "n": 320,
+              "k": 10240,
+              "path": "f16_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 16,
+              "split_k": 32,
+              "output_f32": 1,
+              "direct_enqueues": 194,
+              "capture_enqueues": 194
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 1,
+              "m": 1,
+              "n": 4,
+              "k": 10240,
+              "path": "f16_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 4,
+              "split_k": 1,
+              "output_f32": 1,
+              "direct_enqueues": 192,
+              "capture_enqueues": 192
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 8,
+              "m": 1,
+              "n": 16384,
+              "k": 2560,
+              "path": "q8_mma_k32",
+              "fp8_reason": "decode",
+              "rows_per_cta": 16,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 72,
+              "capture_enqueues": 72
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 0,
+              "m": 1,
+              "n": 96,
+              "k": 2560,
+              "path": "f32_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 16,
+              "split_k": 8,
+              "output_f32": 0,
+              "direct_enqueues": 72,
+              "capture_enqueues": 72
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 8,
+              "m": 1,
+              "n": 2560,
+              "k": 6144,
+              "path": "q8_mma_k32",
+              "fp8_reason": "decode",
+              "rows_per_cta": 16,
+              "split_k": 8,
+              "output_f32": 0,
+              "direct_enqueues": 96,
+              "capture_enqueues": 96
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 0,
+              "m": 1,
+              "n": 512,
+              "k": 2560,
+              "path": "f32_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 16,
+              "split_k": 8,
+              "output_f32": 1,
+              "direct_enqueues": 96,
+              "capture_enqueues": 96
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 0,
+              "m": 1,
+              "n": 1,
+              "k": 2560,
+              "path": "f32_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 4,
+              "split_k": 1,
+              "output_f32": 1,
+              "direct_enqueues": 96,
+              "capture_enqueues": 96
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 8,
+              "m": 1,
+              "n": 10240,
+              "k": 2560,
+              "path": "q8_mma_k32",
+              "fp8_reason": "decode",
+              "rows_per_cta": 16,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 2,
+              "capture_enqueues": 2
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 8,
+              "m": 1,
+              "n": 2560,
+              "k": 2560,
+              "path": "q8_mma_k32",
+              "fp8_reason": "decode",
+              "rows_per_cta": 16,
+              "split_k": 4,
+              "output_f32": 0,
+              "direct_enqueues": 2,
+              "capture_enqueues": 2
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 8,
+              "m": 1,
+              "n": 13952,
+              "k": 2560,
+              "path": "q8_mma_k32",
+              "fp8_reason": "decode",
+              "rows_per_cta": 16,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 24,
+              "capture_enqueues": 24
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 8,
+              "m": 1,
+              "n": 248320,
+              "k": 2560,
+              "path": "q8_mma_k32",
+              "fp8_reason": "decode",
+              "rows_per_cta": 16,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 2,
+              "capture_enqueues": 2
+            }
+          ],
+          "moe": [
+            {
+              "phase": "decode",
+              "grouped": true,
+              "shared_fused": true,
+              "direct_enqueues": 96,
+              "capture_enqueues": 96
+            },
+            {
+              "phase": "prefill",
+              "grouped": true,
+              "shared_fused": true,
+              "direct_enqueues": 192,
+              "capture_enqueues": 0
+            }
+          ]
+        },
+        {
+          "schema": "synapse-lie.qwen4exp-dispatch.v1",
+          "compiled_q8_decode_k": 32,
+          "overflow_calls": 0,
+          "fp8": {
+            "budget_bytes": 4294967296,
+            "resident_bytes": 583925760,
+            "stages": 0,
+            "cache_hits": 144,
+            "budget_denials": 0,
+            "stage_failures": 0
+          },
+          "packed_expert_bytes": 36616273920,
+          "packed_gate_up_prefill": {
+            "direct_enqueues": 192,
+            "capture_enqueues": 0
+          },
+          "packed_down_prefill": {
+            "direct_enqueues": 192,
+            "capture_enqueues": 0
+          },
+          "packed_gate_up_decode": {
+            "direct_enqueues": 96,
+            "capture_enqueues": 96
+          },
+          "packed_down_decode": {
+            "direct_enqueues": 96,
+            "capture_enqueues": 96
+          },
+          "graphs": {
+            "prefix": {
+              "attempts": 2,
+              "captures": 2,
+              "replays": 253
+            },
+            "suffix": {
+              "attempts": 2,
+              "captures": 2,
+              "replays": 253
+            },
+            "disabled": 0,
+            "ple_pointer_invalidations": 0,
+            "window_invalidations": 0
+          },
+          "dense": [
+            {
+              "phase": "prefill",
+              "gguf_type": 1,
+              "m": 2048,
+              "n": 320,
+              "k": 10240,
+              "path": "f16_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 128,
+              "split_k": 2,
+              "output_f32": 1,
+              "direct_enqueues": 384,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 1,
+              "m": 2048,
+              "n": 4,
+              "k": 10240,
+              "path": "f16_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 4,
+              "split_k": 1,
+              "output_f32": 1,
+              "direct_enqueues": 384,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 8,
+              "m": 2048,
+              "n": 16384,
+              "k": 2560,
+              "path": "q8_prefill",
+              "fp8_reason": "source_or_geometry",
+              "rows_per_cta": 128,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 144,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 0,
+              "m": 2048,
+              "n": 96,
+              "k": 2560,
+              "path": "f32_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 128,
+              "split_k": 8,
+              "output_f32": 0,
+              "direct_enqueues": 144,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 8,
+              "m": 2048,
+              "n": 2560,
+              "k": 6144,
+              "path": "fp8_prefill",
+              "fp8_reason": "selected",
+              "rows_per_cta": 128,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 144,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 0,
+              "m": 2048,
+              "n": 512,
+              "k": 2560,
+              "path": "f32_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 128,
+              "split_k": 2,
+              "output_f32": 1,
+              "direct_enqueues": 192,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 0,
+              "m": 2048,
+              "n": 1,
+              "k": 2560,
+              "path": "f32_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 4,
+              "split_k": 1,
+              "output_f32": 1,
+              "direct_enqueues": 192,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 8,
+              "m": 2048,
+              "n": 10240,
+              "k": 2560,
+              "path": "q8_prefill",
+              "fp8_reason": "guarded",
+              "rows_per_cta": 128,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 4,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 8,
+              "m": 2048,
+              "n": 2560,
+              "k": 2560,
+              "path": "q8_prefill",
+              "fp8_reason": "guarded",
+              "rows_per_cta": 128,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 4,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 8,
+              "m": 2048,
+              "n": 13952,
+              "k": 2560,
+              "path": "q8_prefill",
+              "fp8_reason": "source_or_geometry",
+              "rows_per_cta": 128,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 48,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 8,
+              "m": 2048,
+              "n": 2560,
+              "k": 6144,
+              "path": "q8_prefill",
+              "fp8_reason": "guarded",
+              "rows_per_cta": 128,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 48,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 1,
+              "m": 1,
+              "n": 320,
+              "k": 10240,
+              "path": "f16_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 16,
+              "split_k": 32,
+              "output_f32": 1,
+              "direct_enqueues": 1,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 8,
+              "m": 1,
+              "n": 248320,
+              "k": 2560,
+              "path": "q8_prefill",
+              "fp8_reason": "scratch",
+              "rows_per_cta": 128,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 1,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 1,
+              "m": 1,
+              "n": 320,
+              "k": 10240,
+              "path": "f16_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 16,
+              "split_k": 32,
+              "output_f32": 1,
+              "direct_enqueues": 194,
+              "capture_enqueues": 194
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 1,
+              "m": 1,
+              "n": 4,
+              "k": 10240,
+              "path": "f16_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 4,
+              "split_k": 1,
+              "output_f32": 1,
+              "direct_enqueues": 192,
+              "capture_enqueues": 192
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 8,
+              "m": 1,
+              "n": 16384,
+              "k": 2560,
+              "path": "q8_mma_k32",
+              "fp8_reason": "decode",
+              "rows_per_cta": 16,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 72,
+              "capture_enqueues": 72
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 0,
+              "m": 1,
+              "n": 96,
+              "k": 2560,
+              "path": "f32_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 16,
+              "split_k": 8,
+              "output_f32": 0,
+              "direct_enqueues": 72,
+              "capture_enqueues": 72
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 8,
+              "m": 1,
+              "n": 2560,
+              "k": 6144,
+              "path": "q8_mma_k32",
+              "fp8_reason": "decode",
+              "rows_per_cta": 16,
+              "split_k": 8,
+              "output_f32": 0,
+              "direct_enqueues": 96,
+              "capture_enqueues": 96
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 0,
+              "m": 1,
+              "n": 512,
+              "k": 2560,
+              "path": "f32_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 16,
+              "split_k": 8,
+              "output_f32": 1,
+              "direct_enqueues": 96,
+              "capture_enqueues": 96
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 0,
+              "m": 1,
+              "n": 1,
+              "k": 2560,
+              "path": "f32_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 4,
+              "split_k": 1,
+              "output_f32": 1,
+              "direct_enqueues": 96,
+              "capture_enqueues": 96
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 8,
+              "m": 1,
+              "n": 10240,
+              "k": 2560,
+              "path": "q8_mma_k32",
+              "fp8_reason": "decode",
+              "rows_per_cta": 16,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 2,
+              "capture_enqueues": 2
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 8,
+              "m": 1,
+              "n": 2560,
+              "k": 2560,
+              "path": "q8_mma_k32",
+              "fp8_reason": "decode",
+              "rows_per_cta": 16,
+              "split_k": 4,
+              "output_f32": 0,
+              "direct_enqueues": 2,
+              "capture_enqueues": 2
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 8,
+              "m": 1,
+              "n": 13952,
+              "k": 2560,
+              "path": "q8_mma_k32",
+              "fp8_reason": "decode",
+              "rows_per_cta": 16,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 24,
+              "capture_enqueues": 24
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 8,
+              "m": 1,
+              "n": 248320,
+              "k": 2560,
+              "path": "q8_mma_k32",
+              "fp8_reason": "decode",
+              "rows_per_cta": 16,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 2,
+              "capture_enqueues": 2
+            }
+          ],
+          "moe": [
+            {
+              "phase": "decode",
+              "grouped": true,
+              "shared_fused": true,
+              "direct_enqueues": 96,
+              "capture_enqueues": 96
+            },
+            {
+              "phase": "prefill",
+              "grouped": true,
+              "shared_fused": true,
+              "direct_enqueues": 192,
+              "capture_enqueues": 0
+            }
+          ]
+        }
+      ],
+      "observed_peak_cuda_process_mib": 78544.0,
+      "max_gpu_c": 59.0,
+      "max_fan_step": 8
+    },
+    "candidate": {
+      "plan": {
+        "event": "plan",
+        "schema": "synapse-lie.antirez-q2-bench.v1",
+        "engine": "lie-owned-c17-cuda",
+        "sampling": "bf16-gpu-sampling",
+        "sampling_profile": {
+          "temperature": 0,
+          "top_k": 0,
+          "top_p": 1,
+          "min_p": 0,
+          "seed": 0
+        },
+        "sampler_budgets": {
+          "device_bytes": 0,
+          "pinned_bytes": 0,
+          "metadata_bytes": 0
+        },
+        "sessions": 1,
+        "context": 262144,
+        "prompt_tokens": 8192,
+        "output_limit": 256,
+        "chunk": 2048,
+        "kv_bits": 8,
+        "weight_bytes": 43294671360,
+        "fp8_prefill_budget_bytes": 4294967296,
+        "packed_gate_up_prefill": true,
+        "packed_gate_up_bytes": 20761804800,
+        "packed_down_prefill": true,
+        "packed_down_bytes": 15854469120,
+        "packed_expert_decode": "both",
+        "packed_resident_mask": 3,
+        "replaced_raw_expert_bytes": 36616273920,
+        "state_device_bytes_per_session": 6665355280,
+        "state_device_bytes": 6665355280,
+        "graph_device_bytes": 42768276,
+        "known_device_bytes": 54297762732,
+        "workspace_headroom_bytes": 57674417671,
+        "known_host_bytes": 1563776180,
+        "known_shared_bytes": 55861538912,
+        "memory_integrated": true,
+        "ple_file_bytes": 102400491520,
+        "device_budget_bytes": 113535956583,
+        "host_budget_bytes": 113535956583,
+        "io_workers": 64,
+        "io_threads_max": 65,
+        "io_worker_stack_bytes": 34078720,
+        "io_queue_bytes": 2960,
+        "gdn_projection": "both",
+        "qsa_projection": "both",
+        "ple_read_ahead": true,
+        "ple_future_host_bytes": 56140360,
+        "host_submission_threads": 1,
+        "mtp": false,
+        "plan_only": false
+      },
+      "trials": [
+        {
+          "index": 0,
+          "prefill_s": 8.045727901,
+          "prefill_tps": 1018.180095,
+          "ttft_s": 8.045790925,
+          "decode_s": 27.36078347,
+          "decode_tps": 9.319909
+        },
+        {
+          "index": 1,
+          "prefill_s": 8.041060912,
+          "prefill_tps": 1018.771041,
+          "ttft_s": 8.041123264,
+          "decode_s": 27.363508562,
+          "decode_tps": 9.31898
+        },
+        {
+          "index": 2,
+          "prefill_s": 8.019759816,
+          "prefill_tps": 1021.476975,
+          "ttft_s": 8.019830472,
+          "decode_s": 27.459022869,
+          "decode_tps": 9.286565
+        }
+      ],
+      "median": {
+        "prefill_tps": 1018.771041,
+        "decode_tps": 9.31898,
+        "prefill_s": 8.041060912,
+        "decode_s": 27.363508562,
+        "ttft_s": 8.041123264
+      },
+      "token_sha256": [
+        "48be242926918717fc56feadd8400d16c4340047b3b76fe9de27472d286ac2f5",
+        "48be242926918717fc56feadd8400d16c4340047b3b76fe9de27472d286ac2f5",
+        "48be242926918717fc56feadd8400d16c4340047b3b76fe9de27472d286ac2f5"
+      ],
+      "all_trial_tokens_identical": true,
+      "profiles": [
+        {
+          "schema": "synapse-lie.qwen4exp-dispatch.v1",
+          "compiled_q8_decode_k": 32,
+          "overflow_calls": 0,
+          "fp8": {
+            "budget_bytes": 4294967296,
+            "resident_bytes": 2583060480,
+            "stages": 0,
+            "cache_hits": 336,
+            "budget_denials": 0,
+            "stage_failures": 0
+          },
+          "packed_expert_bytes": 36616273920,
+          "packed_resident_mask": 3,
+          "weight_resident_bytes": 45877731840,
+          "packed_gate_up_prefill": {
+            "direct_enqueues": 192,
+            "capture_enqueues": 0
+          },
+          "packed_down_prefill": {
+            "direct_enqueues": 192,
+            "capture_enqueues": 0
+          },
+          "packed_gate_up_decode": {
+            "direct_enqueues": 96,
+            "capture_enqueues": 96
+          },
+          "packed_down_decode": {
+            "direct_enqueues": 96,
+            "capture_enqueues": 96
+          },
+          "graphs": {
+            "prefix": {
+              "attempts": 2,
+              "captures": 2,
+              "replays": 253
+            },
+            "suffix": {
+              "attempts": 2,
+              "captures": 2,
+              "replays": 253
+            },
+            "disabled": 0,
+            "ple_pointer_invalidations": 0,
+            "window_invalidations": 0
+          },
+          "dense": [
+            {
+              "phase": "prefill",
+              "gguf_type": 1,
+              "m": 2048,
+              "n": 320,
+              "k": 10240,
+              "path": "f16_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 128,
+              "split_k": 2,
+              "output_f32": 1,
+              "direct_enqueues": 384,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 1,
+              "m": 2048,
+              "n": 4,
+              "k": 10240,
+              "path": "f16_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 4,
+              "split_k": 1,
+              "output_f32": 1,
+              "direct_enqueues": 384,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 8,
+              "m": 2048,
+              "n": 16384,
+              "k": 2560,
+              "path": "fp8_prefill",
+              "fp8_reason": "selected",
+              "rows_per_cta": 128,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 144,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 0,
+              "m": 2048,
+              "n": 96,
+              "k": 2560,
+              "path": "f32_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 128,
+              "split_k": 8,
+              "output_f32": 0,
+              "direct_enqueues": 144,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 8,
+              "m": 2048,
+              "n": 2560,
+              "k": 6144,
+              "path": "fp8_prefill",
+              "fp8_reason": "selected",
+              "rows_per_cta": 128,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 144,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 0,
+              "m": 2048,
+              "n": 512,
+              "k": 2560,
+              "path": "f32_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 128,
+              "split_k": 2,
+              "output_f32": 1,
+              "direct_enqueues": 192,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 0,
+              "m": 2048,
+              "n": 1,
+              "k": 2560,
+              "path": "f32_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 4,
+              "split_k": 1,
+              "output_f32": 1,
+              "direct_enqueues": 192,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 8,
+              "m": 2048,
+              "n": 10240,
+              "k": 2560,
+              "path": "q8_prefill",
+              "fp8_reason": "guarded",
+              "rows_per_cta": 128,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 4,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 8,
+              "m": 2048,
+              "n": 2560,
+              "k": 2560,
+              "path": "q8_prefill",
+              "fp8_reason": "guarded",
+              "rows_per_cta": 128,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 4,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 8,
+              "m": 2048,
+              "n": 13952,
+              "k": 2560,
+              "path": "fp8_prefill",
+              "fp8_reason": "selected",
+              "rows_per_cta": 128,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 48,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 8,
+              "m": 2048,
+              "n": 2560,
+              "k": 6144,
+              "path": "q8_prefill",
+              "fp8_reason": "guarded",
+              "rows_per_cta": 128,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 48,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 1,
+              "m": 1,
+              "n": 320,
+              "k": 10240,
+              "path": "f16_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 16,
+              "split_k": 32,
+              "output_f32": 1,
+              "direct_enqueues": 1,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 8,
+              "m": 1,
+              "n": 248320,
+              "k": 2560,
+              "path": "q8_prefill",
+              "fp8_reason": "scratch",
+              "rows_per_cta": 128,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 1,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 1,
+              "m": 1,
+              "n": 320,
+              "k": 10240,
+              "path": "f16_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 16,
+              "split_k": 32,
+              "output_f32": 1,
+              "direct_enqueues": 194,
+              "capture_enqueues": 194
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 1,
+              "m": 1,
+              "n": 4,
+              "k": 10240,
+              "path": "f16_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 4,
+              "split_k": 1,
+              "output_f32": 1,
+              "direct_enqueues": 192,
+              "capture_enqueues": 192
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 8,
+              "m": 1,
+              "n": 16384,
+              "k": 2560,
+              "path": "q8_mma_k32",
+              "fp8_reason": "decode",
+              "rows_per_cta": 16,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 72,
+              "capture_enqueues": 72
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 0,
+              "m": 1,
+              "n": 96,
+              "k": 2560,
+              "path": "f32_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 16,
+              "split_k": 8,
+              "output_f32": 0,
+              "direct_enqueues": 72,
+              "capture_enqueues": 72
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 8,
+              "m": 1,
+              "n": 2560,
+              "k": 6144,
+              "path": "q8_mma_k32",
+              "fp8_reason": "decode",
+              "rows_per_cta": 16,
+              "split_k": 8,
+              "output_f32": 0,
+              "direct_enqueues": 96,
+              "capture_enqueues": 96
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 0,
+              "m": 1,
+              "n": 512,
+              "k": 2560,
+              "path": "f32_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 16,
+              "split_k": 8,
+              "output_f32": 1,
+              "direct_enqueues": 96,
+              "capture_enqueues": 96
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 0,
+              "m": 1,
+              "n": 1,
+              "k": 2560,
+              "path": "f32_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 4,
+              "split_k": 1,
+              "output_f32": 1,
+              "direct_enqueues": 96,
+              "capture_enqueues": 96
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 8,
+              "m": 1,
+              "n": 10240,
+              "k": 2560,
+              "path": "q8_mma_k32",
+              "fp8_reason": "decode",
+              "rows_per_cta": 16,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 2,
+              "capture_enqueues": 2
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 8,
+              "m": 1,
+              "n": 2560,
+              "k": 2560,
+              "path": "q8_mma_k32",
+              "fp8_reason": "decode",
+              "rows_per_cta": 16,
+              "split_k": 4,
+              "output_f32": 0,
+              "direct_enqueues": 2,
+              "capture_enqueues": 2
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 8,
+              "m": 1,
+              "n": 13952,
+              "k": 2560,
+              "path": "q8_mma_k32",
+              "fp8_reason": "decode",
+              "rows_per_cta": 16,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 24,
+              "capture_enqueues": 24
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 8,
+              "m": 1,
+              "n": 248320,
+              "k": 2560,
+              "path": "q8_mma_k32",
+              "fp8_reason": "decode",
+              "rows_per_cta": 16,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 2,
+              "capture_enqueues": 2
+            }
+          ],
+          "moe": [
+            {
+              "phase": "decode",
+              "grouped": true,
+              "shared_fused": true,
+              "direct_enqueues": 96,
+              "capture_enqueues": 96
+            },
+            {
+              "phase": "prefill",
+              "grouped": true,
+              "shared_fused": true,
+              "direct_enqueues": 192,
+              "capture_enqueues": 0
+            }
+          ]
+        },
+        {
+          "schema": "synapse-lie.qwen4exp-dispatch.v1",
+          "compiled_q8_decode_k": 32,
+          "overflow_calls": 0,
+          "fp8": {
+            "budget_bytes": 4294967296,
+            "resident_bytes": 2583060480,
+            "stages": 0,
+            "cache_hits": 336,
+            "budget_denials": 0,
+            "stage_failures": 0
+          },
+          "packed_expert_bytes": 36616273920,
+          "packed_resident_mask": 3,
+          "weight_resident_bytes": 45877731840,
+          "packed_gate_up_prefill": {
+            "direct_enqueues": 192,
+            "capture_enqueues": 0
+          },
+          "packed_down_prefill": {
+            "direct_enqueues": 192,
+            "capture_enqueues": 0
+          },
+          "packed_gate_up_decode": {
+            "direct_enqueues": 96,
+            "capture_enqueues": 96
+          },
+          "packed_down_decode": {
+            "direct_enqueues": 96,
+            "capture_enqueues": 96
+          },
+          "graphs": {
+            "prefix": {
+              "attempts": 2,
+              "captures": 2,
+              "replays": 253
+            },
+            "suffix": {
+              "attempts": 2,
+              "captures": 2,
+              "replays": 253
+            },
+            "disabled": 0,
+            "ple_pointer_invalidations": 0,
+            "window_invalidations": 0
+          },
+          "dense": [
+            {
+              "phase": "prefill",
+              "gguf_type": 1,
+              "m": 2048,
+              "n": 320,
+              "k": 10240,
+              "path": "f16_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 128,
+              "split_k": 2,
+              "output_f32": 1,
+              "direct_enqueues": 384,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 1,
+              "m": 2048,
+              "n": 4,
+              "k": 10240,
+              "path": "f16_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 4,
+              "split_k": 1,
+              "output_f32": 1,
+              "direct_enqueues": 384,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 8,
+              "m": 2048,
+              "n": 16384,
+              "k": 2560,
+              "path": "fp8_prefill",
+              "fp8_reason": "selected",
+              "rows_per_cta": 128,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 144,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 0,
+              "m": 2048,
+              "n": 96,
+              "k": 2560,
+              "path": "f32_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 128,
+              "split_k": 8,
+              "output_f32": 0,
+              "direct_enqueues": 144,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 8,
+              "m": 2048,
+              "n": 2560,
+              "k": 6144,
+              "path": "fp8_prefill",
+              "fp8_reason": "selected",
+              "rows_per_cta": 128,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 144,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 0,
+              "m": 2048,
+              "n": 512,
+              "k": 2560,
+              "path": "f32_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 128,
+              "split_k": 2,
+              "output_f32": 1,
+              "direct_enqueues": 192,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 0,
+              "m": 2048,
+              "n": 1,
+              "k": 2560,
+              "path": "f32_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 4,
+              "split_k": 1,
+              "output_f32": 1,
+              "direct_enqueues": 192,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 8,
+              "m": 2048,
+              "n": 10240,
+              "k": 2560,
+              "path": "q8_prefill",
+              "fp8_reason": "guarded",
+              "rows_per_cta": 128,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 4,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 8,
+              "m": 2048,
+              "n": 2560,
+              "k": 2560,
+              "path": "q8_prefill",
+              "fp8_reason": "guarded",
+              "rows_per_cta": 128,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 4,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 8,
+              "m": 2048,
+              "n": 13952,
+              "k": 2560,
+              "path": "fp8_prefill",
+              "fp8_reason": "selected",
+              "rows_per_cta": 128,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 48,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 8,
+              "m": 2048,
+              "n": 2560,
+              "k": 6144,
+              "path": "q8_prefill",
+              "fp8_reason": "guarded",
+              "rows_per_cta": 128,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 48,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 1,
+              "m": 1,
+              "n": 320,
+              "k": 10240,
+              "path": "f16_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 16,
+              "split_k": 32,
+              "output_f32": 1,
+              "direct_enqueues": 1,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 8,
+              "m": 1,
+              "n": 248320,
+              "k": 2560,
+              "path": "q8_prefill",
+              "fp8_reason": "scratch",
+              "rows_per_cta": 128,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 1,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 1,
+              "m": 1,
+              "n": 320,
+              "k": 10240,
+              "path": "f16_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 16,
+              "split_k": 32,
+              "output_f32": 1,
+              "direct_enqueues": 194,
+              "capture_enqueues": 194
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 1,
+              "m": 1,
+              "n": 4,
+              "k": 10240,
+              "path": "f16_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 4,
+              "split_k": 1,
+              "output_f32": 1,
+              "direct_enqueues": 192,
+              "capture_enqueues": 192
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 8,
+              "m": 1,
+              "n": 16384,
+              "k": 2560,
+              "path": "q8_mma_k32",
+              "fp8_reason": "decode",
+              "rows_per_cta": 16,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 72,
+              "capture_enqueues": 72
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 0,
+              "m": 1,
+              "n": 96,
+              "k": 2560,
+              "path": "f32_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 16,
+              "split_k": 8,
+              "output_f32": 0,
+              "direct_enqueues": 72,
+              "capture_enqueues": 72
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 8,
+              "m": 1,
+              "n": 2560,
+              "k": 6144,
+              "path": "q8_mma_k32",
+              "fp8_reason": "decode",
+              "rows_per_cta": 16,
+              "split_k": 8,
+              "output_f32": 0,
+              "direct_enqueues": 96,
+              "capture_enqueues": 96
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 0,
+              "m": 1,
+              "n": 512,
+              "k": 2560,
+              "path": "f32_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 16,
+              "split_k": 8,
+              "output_f32": 1,
+              "direct_enqueues": 96,
+              "capture_enqueues": 96
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 0,
+              "m": 1,
+              "n": 1,
+              "k": 2560,
+              "path": "f32_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 4,
+              "split_k": 1,
+              "output_f32": 1,
+              "direct_enqueues": 96,
+              "capture_enqueues": 96
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 8,
+              "m": 1,
+              "n": 10240,
+              "k": 2560,
+              "path": "q8_mma_k32",
+              "fp8_reason": "decode",
+              "rows_per_cta": 16,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 2,
+              "capture_enqueues": 2
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 8,
+              "m": 1,
+              "n": 2560,
+              "k": 2560,
+              "path": "q8_mma_k32",
+              "fp8_reason": "decode",
+              "rows_per_cta": 16,
+              "split_k": 4,
+              "output_f32": 0,
+              "direct_enqueues": 2,
+              "capture_enqueues": 2
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 8,
+              "m": 1,
+              "n": 13952,
+              "k": 2560,
+              "path": "q8_mma_k32",
+              "fp8_reason": "decode",
+              "rows_per_cta": 16,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 24,
+              "capture_enqueues": 24
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 8,
+              "m": 1,
+              "n": 248320,
+              "k": 2560,
+              "path": "q8_mma_k32",
+              "fp8_reason": "decode",
+              "rows_per_cta": 16,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 2,
+              "capture_enqueues": 2
+            }
+          ],
+          "moe": [
+            {
+              "phase": "decode",
+              "grouped": true,
+              "shared_fused": true,
+              "direct_enqueues": 96,
+              "capture_enqueues": 96
+            },
+            {
+              "phase": "prefill",
+              "grouped": true,
+              "shared_fused": true,
+              "direct_enqueues": 192,
+              "capture_enqueues": 0
+            }
+          ]
+        },
+        {
+          "schema": "synapse-lie.qwen4exp-dispatch.v1",
+          "compiled_q8_decode_k": 32,
+          "overflow_calls": 0,
+          "fp8": {
+            "budget_bytes": 4294967296,
+            "resident_bytes": 2583060480,
+            "stages": 0,
+            "cache_hits": 336,
+            "budget_denials": 0,
+            "stage_failures": 0
+          },
+          "packed_expert_bytes": 36616273920,
+          "packed_resident_mask": 3,
+          "weight_resident_bytes": 45877731840,
+          "packed_gate_up_prefill": {
+            "direct_enqueues": 192,
+            "capture_enqueues": 0
+          },
+          "packed_down_prefill": {
+            "direct_enqueues": 192,
+            "capture_enqueues": 0
+          },
+          "packed_gate_up_decode": {
+            "direct_enqueues": 96,
+            "capture_enqueues": 96
+          },
+          "packed_down_decode": {
+            "direct_enqueues": 96,
+            "capture_enqueues": 96
+          },
+          "graphs": {
+            "prefix": {
+              "attempts": 2,
+              "captures": 2,
+              "replays": 253
+            },
+            "suffix": {
+              "attempts": 2,
+              "captures": 2,
+              "replays": 253
+            },
+            "disabled": 0,
+            "ple_pointer_invalidations": 0,
+            "window_invalidations": 0
+          },
+          "dense": [
+            {
+              "phase": "prefill",
+              "gguf_type": 1,
+              "m": 2048,
+              "n": 320,
+              "k": 10240,
+              "path": "f16_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 128,
+              "split_k": 2,
+              "output_f32": 1,
+              "direct_enqueues": 384,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 1,
+              "m": 2048,
+              "n": 4,
+              "k": 10240,
+              "path": "f16_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 4,
+              "split_k": 1,
+              "output_f32": 1,
+              "direct_enqueues": 384,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 8,
+              "m": 2048,
+              "n": 16384,
+              "k": 2560,
+              "path": "fp8_prefill",
+              "fp8_reason": "selected",
+              "rows_per_cta": 128,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 144,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 0,
+              "m": 2048,
+              "n": 96,
+              "k": 2560,
+              "path": "f32_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 128,
+              "split_k": 8,
+              "output_f32": 0,
+              "direct_enqueues": 144,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 8,
+              "m": 2048,
+              "n": 2560,
+              "k": 6144,
+              "path": "fp8_prefill",
+              "fp8_reason": "selected",
+              "rows_per_cta": 128,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 144,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 0,
+              "m": 2048,
+              "n": 512,
+              "k": 2560,
+              "path": "f32_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 128,
+              "split_k": 2,
+              "output_f32": 1,
+              "direct_enqueues": 192,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 0,
+              "m": 2048,
+              "n": 1,
+              "k": 2560,
+              "path": "f32_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 4,
+              "split_k": 1,
+              "output_f32": 1,
+              "direct_enqueues": 192,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 8,
+              "m": 2048,
+              "n": 10240,
+              "k": 2560,
+              "path": "q8_prefill",
+              "fp8_reason": "guarded",
+              "rows_per_cta": 128,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 4,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 8,
+              "m": 2048,
+              "n": 2560,
+              "k": 2560,
+              "path": "q8_prefill",
+              "fp8_reason": "guarded",
+              "rows_per_cta": 128,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 4,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 8,
+              "m": 2048,
+              "n": 13952,
+              "k": 2560,
+              "path": "fp8_prefill",
+              "fp8_reason": "selected",
+              "rows_per_cta": 128,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 48,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 8,
+              "m": 2048,
+              "n": 2560,
+              "k": 6144,
+              "path": "q8_prefill",
+              "fp8_reason": "guarded",
+              "rows_per_cta": 128,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 48,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 1,
+              "m": 1,
+              "n": 320,
+              "k": 10240,
+              "path": "f16_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 16,
+              "split_k": 32,
+              "output_f32": 1,
+              "direct_enqueues": 1,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "prefill",
+              "gguf_type": 8,
+              "m": 1,
+              "n": 248320,
+              "k": 2560,
+              "path": "q8_prefill",
+              "fp8_reason": "scratch",
+              "rows_per_cta": 128,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 1,
+              "capture_enqueues": 0
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 1,
+              "m": 1,
+              "n": 320,
+              "k": 10240,
+              "path": "f16_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 16,
+              "split_k": 32,
+              "output_f32": 1,
+              "direct_enqueues": 194,
+              "capture_enqueues": 194
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 1,
+              "m": 1,
+              "n": 4,
+              "k": 10240,
+              "path": "f16_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 4,
+              "split_k": 1,
+              "output_f32": 1,
+              "direct_enqueues": 192,
+              "capture_enqueues": 192
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 8,
+              "m": 1,
+              "n": 16384,
+              "k": 2560,
+              "path": "q8_mma_k32",
+              "fp8_reason": "decode",
+              "rows_per_cta": 16,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 72,
+              "capture_enqueues": 72
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 0,
+              "m": 1,
+              "n": 96,
+              "k": 2560,
+              "path": "f32_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 16,
+              "split_k": 8,
+              "output_f32": 0,
+              "direct_enqueues": 72,
+              "capture_enqueues": 72
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 8,
+              "m": 1,
+              "n": 2560,
+              "k": 6144,
+              "path": "q8_mma_k32",
+              "fp8_reason": "decode",
+              "rows_per_cta": 16,
+              "split_k": 8,
+              "output_f32": 0,
+              "direct_enqueues": 96,
+              "capture_enqueues": 96
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 0,
+              "m": 1,
+              "n": 512,
+              "k": 2560,
+              "path": "f32_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 16,
+              "split_k": 8,
+              "output_f32": 1,
+              "direct_enqueues": 96,
+              "capture_enqueues": 96
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 0,
+              "m": 1,
+              "n": 1,
+              "k": 2560,
+              "path": "f32_mm",
+              "fp8_reason": "non_q8",
+              "rows_per_cta": 4,
+              "split_k": 1,
+              "output_f32": 1,
+              "direct_enqueues": 96,
+              "capture_enqueues": 96
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 8,
+              "m": 1,
+              "n": 10240,
+              "k": 2560,
+              "path": "q8_mma_k32",
+              "fp8_reason": "decode",
+              "rows_per_cta": 16,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 2,
+              "capture_enqueues": 2
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 8,
+              "m": 1,
+              "n": 2560,
+              "k": 2560,
+              "path": "q8_mma_k32",
+              "fp8_reason": "decode",
+              "rows_per_cta": 16,
+              "split_k": 4,
+              "output_f32": 0,
+              "direct_enqueues": 2,
+              "capture_enqueues": 2
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 8,
+              "m": 1,
+              "n": 13952,
+              "k": 2560,
+              "path": "q8_mma_k32",
+              "fp8_reason": "decode",
+              "rows_per_cta": 16,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 24,
+              "capture_enqueues": 24
+            },
+            {
+              "phase": "decode",
+              "gguf_type": 8,
+              "m": 1,
+              "n": 248320,
+              "k": 2560,
+              "path": "q8_mma_k32",
+              "fp8_reason": "decode",
+              "rows_per_cta": 16,
+              "split_k": 1,
+              "output_f32": 0,
+              "direct_enqueues": 2,
+              "capture_enqueues": 2
+            }
+          ],
+          "moe": [
+            {
+              "phase": "decode",
+              "grouped": true,
+              "shared_fused": true,
+              "direct_enqueues": 96,
+              "capture_enqueues": 96
+            },
+            {
+              "phase": "prefill",
+              "grouped": true,
+              "shared_fused": true,
+              "direct_enqueues": 192,
+              "capture_enqueues": 0
+            }
+          ]
+        }
+      ],
+      "observed_peak_cuda_process_mib": 45500.0,
+      "max_gpu_c": 59.0,
+      "max_fan_step": 8
+    }
+  },
+  "percent_change": {
+    "prefill_tps": 14.758445866942926,
+    "decode_tps": 2.326671269674785
+  },
+  "paired_tokens_match": [
+    false,
+    false,
+    false
+  ],
+  "resources": {
+    "baseline": [
+      {
+        "kernel": "void lie_qwen4exp_decode::kernel<true, true, false, false, false>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int*, unsigned long, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 139,
+          "STACK": 0,
+          "SHARED": 1024,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void lie_qwen4exp_decode::kernel<true, true, false, false, true>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int*, unsigned long, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 141,
+          "STACK": 0,
+          "SHARED": 1024,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void lie_qwen4exp_decode::kernel<true, true, true, false, true>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int*, unsigned long, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 168,
+          "STACK": 32,
+          "SHARED": 1024,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void lie_qwen4exp_decode::kernel<true, true, false, true, false>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int*, unsigned long, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 244,
+          "STACK": 0,
+          "SHARED": 1024,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void lie_qwen4exp_decode::kernel<true, true, false, true, true>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int*, unsigned long, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 254,
+          "STACK": 0,
+          "SHARED": 1024,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void lie_qwen4exp_decode::kernel<true, true, true, true, true>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int*, unsigned long, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 255,
+          "STACK": 24,
+          "SHARED": 1024,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void lie_qwen4exp_decode::kernel<false, false, false, false, false>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int*, unsigned long, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 96,
+          "STACK": 0,
+          "SHARED": 1024,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void lie_qwen4exp_decode::kernel<false, false, false, false, true>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int*, unsigned long, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 96,
+          "STACK": 0,
+          "SHARED": 1024,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void lie_qwen4exp_decode::kernel<false, false, false, true, false>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int*, unsigned long, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 128,
+          "STACK": 8,
+          "SHARED": 1024,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void lie_qwen4exp_decode::kernel<false, false, false, true, true>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int*, unsigned long, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 128,
+          "STACK": 0,
+          "SHARED": 1024,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void lie_qwen4exp_decode::kernel<true, false, false, false, false>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int*, unsigned long, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 96,
+          "STACK": 0,
+          "SHARED": 1024,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void lie_qwen4exp_decode::kernel<false, false, true, false, true>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int*, unsigned long, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 96,
+          "STACK": 8,
+          "SHARED": 1024,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void lie_qwen4exp_decode::kernel<false, false, true, true, true>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int*, unsigned long, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 160,
+          "STACK": 0,
+          "SHARED": 1024,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void lie_qwen4exp_decode::kernel<true, true, true, true, false>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int*, unsigned long, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 255,
+          "STACK": 24,
+          "SHARED": 1024,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void lie_qwen4exp_decode::kernel<false, false, true, true, false>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int*, unsigned long, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 167,
+          "STACK": 0,
+          "SHARED": 1024,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void lie_qwen4exp_decode::kernel<true, true, true, false, false>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int*, unsigned long, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 168,
+          "STACK": 8,
+          "SHARED": 1024,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void lie_qwen4exp_decode::kernel<false, false, true, false, false>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int*, unsigned long, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 152,
+          "STACK": 0,
+          "SHARED": 1024,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void lie_qwen4exp_decode::kernel<true, false, true, false, false>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int*, unsigned long, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 128,
+          "STACK": 0,
+          "SHARED": 1024,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_iq2_gate_up_grouped_register_prefill<false, 16, 64, false, false, 3, 2>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, __nv_bfloat16*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 72,
+          "STACK": 0,
+          "SHARED": 1152,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_iq2_gate_up_grouped_register_prefill<false, 64, 64, false, false, 3, 2>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, __nv_bfloat16*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 127,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_iq2_gate_up_grouped_register_prefill<false, 64, 128, false, false, 3, 2>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, __nv_bfloat16*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 168,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_iq2_gate_up_grouped_register_prefill<false, 16, 64, true, false, 3, 2>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, __nv_bfloat16*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 76,
+          "STACK": 0,
+          "SHARED": 1152,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_iq2_gate_up_grouped_register_prefill<false, 64, 64, true, false, 3, 2>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, __nv_bfloat16*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 128,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_iq2_gate_up_grouped_register_prefill<false, 64, 128, true, false, 3, 2>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, __nv_bfloat16*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 140,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_iq2_gate_up_grouped_register_prefill<true, 16, 64, false, false, 3, 2>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, __nv_bfloat16*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 64,
+          "STACK": 0,
+          "SHARED": 1152,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_iq2_gate_up_grouped_register_prefill<true, 64, 64, false, false, 3, 2>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, __nv_bfloat16*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 125,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_iq2_gate_up_grouped_register_prefill<true, 64, 128, false, false, 3, 2>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, __nv_bfloat16*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 126,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_iq2_gate_up_grouped_register_prefill<true, 16, 64, false, true, 3, 2>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, __nv_bfloat16*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 56,
+          "STACK": 0,
+          "SHARED": 1152,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_iq2_gate_up_grouped_register_prefill<true, 64, 64, false, true, 3, 2>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, __nv_bfloat16*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 123,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_iq2_gate_up_grouped_register_prefill<true, 64, 128, false, true, 3, 2>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, __nv_bfloat16*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 121,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_iq2_gate_up_grouped_register_prefill<true, 16, 64, false, true, 4, 3>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, __nv_bfloat16*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 56,
+          "STACK": 0,
+          "SHARED": 1152,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_iq2_gate_up_grouped_register_prefill<true, 64, 64, false, true, 4, 3>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, __nv_bfloat16*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 121,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_iq2_gate_up_grouped_register_prefill<true, 64, 128, false, true, 4, 3>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, __nv_bfloat16*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 121,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_iq2_gate_up_grouped_register_prefill<true, 16, 64, true, false, 3, 2>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, __nv_bfloat16*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 64,
+          "STACK": 0,
+          "SHARED": 1152,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_iq2_gate_up_grouped_register_prefill<true, 64, 64, true, false, 3, 2>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, __nv_bfloat16*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 125,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_iq2_gate_up_grouped_register_prefill<true, 64, 128, true, false, 3, 2>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, __nv_bfloat16*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 130,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_iq2_gate_up_grouped_register_prefill<true, 16, 64, true, true, 3, 2>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, __nv_bfloat16*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 64,
+          "STACK": 0,
+          "SHARED": 1152,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_iq2_gate_up_grouped_register_prefill<true, 64, 64, true, true, 3, 2>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, __nv_bfloat16*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 122,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_iq2_gate_up_grouped_register_prefill<true, 64, 128, true, true, 3, 2>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, __nv_bfloat16*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 128,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_iq2_gate_up_grouped_register_prefill<true, 16, 64, true, true, 4, 3>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, __nv_bfloat16*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 64,
+          "STACK": 0,
+          "SHARED": 1152,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_iq2_gate_up_grouped_register_prefill<true, 64, 64, true, true, 4, 3>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, __nv_bfloat16*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 122,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_iq2_gate_up_grouped_register_prefill<true, 64, 128, true, true, 4, 3>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, __nv_bfloat16*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 128,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_q2_expert_mm_grouped_register_prefill<false, 16, 64, false, false, 3, 2>(__nv_bfloat16 const*, unsigned char const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 64,
+          "STACK": 0,
+          "SHARED": 1152,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_q2_expert_mm_grouped_register_prefill<true, 16, 64, false, false, 3, 2>(__nv_bfloat16 const*, unsigned char const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 48,
+          "STACK": 0,
+          "SHARED": 1152,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_q2_expert_mm_grouped_register_prefill<true, 16, 64, false, true, 3, 2>(__nv_bfloat16 const*, unsigned char const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 44,
+          "STACK": 0,
+          "SHARED": 1152,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_q2_expert_mm_grouped_register_prefill<true, 16, 64, false, true, 4, 3>(__nv_bfloat16 const*, unsigned char const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 44,
+          "STACK": 0,
+          "SHARED": 1152,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_q2_expert_mm_grouped_register_prefill<false, 64, 64, false, false, 3, 2>(__nv_bfloat16 const*, unsigned char const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 72,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_q2_expert_mm_grouped_register_prefill<true, 64, 64, false, false, 3, 2>(__nv_bfloat16 const*, unsigned char const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 63,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_q2_expert_mm_grouped_register_prefill<true, 64, 64, false, true, 3, 2>(__nv_bfloat16 const*, unsigned char const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 62,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_q2_expert_mm_grouped_register_prefill<true, 64, 64, false, true, 4, 3>(__nv_bfloat16 const*, unsigned char const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 62,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_q2_expert_mm_grouped_register_prefill<false, 64, 128, false, false, 3, 2>(__nv_bfloat16 const*, unsigned char const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 72,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_q2_expert_mm_grouped_register_prefill<false, 16, 64, true, false, 3, 2>(__nv_bfloat16 const*, unsigned char const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 56,
+          "STACK": 0,
+          "SHARED": 1152,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_q2_expert_mm_grouped_register_prefill<true, 16, 64, true, false, 3, 2>(__nv_bfloat16 const*, unsigned char const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 46,
+          "STACK": 0,
+          "SHARED": 1152,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_q2_expert_mm_grouped_register_prefill<true, 16, 64, true, true, 3, 2>(__nv_bfloat16 const*, unsigned char const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 40,
+          "STACK": 0,
+          "SHARED": 1152,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_q2_expert_mm_grouped_register_prefill<true, 16, 64, true, true, 4, 3>(__nv_bfloat16 const*, unsigned char const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 40,
+          "STACK": 0,
+          "SHARED": 1152,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_q2_expert_mm_grouped_register_prefill<false, 64, 64, true, false, 3, 2>(__nv_bfloat16 const*, unsigned char const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 70,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_q2_expert_mm_grouped_register_prefill<true, 64, 64, true, false, 3, 2>(__nv_bfloat16 const*, unsigned char const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 63,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_q2_expert_mm_grouped_register_prefill<true, 64, 64, true, true, 3, 2>(__nv_bfloat16 const*, unsigned char const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 62,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_q2_expert_mm_grouped_register_prefill<true, 64, 64, true, true, 4, 3>(__nv_bfloat16 const*, unsigned char const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 62,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_q2_expert_mm_grouped_register_prefill<false, 64, 128, true, false, 3, 2>(__nv_bfloat16 const*, unsigned char const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 72,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_q2_expert_mm_grouped_register_prefill<true, 64, 128, false, false, 3, 2>(__nv_bfloat16 const*, unsigned char const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 64,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_q2_expert_mm_grouped_register_prefill<true, 64, 128, true, false, 3, 2>(__nv_bfloat16 const*, unsigned char const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 64,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_q2_expert_mm_grouped_register_prefill<true, 64, 128, false, true, 3, 2>(__nv_bfloat16 const*, unsigned char const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 62,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_q2_expert_mm_grouped_register_prefill<true, 64, 128, false, true, 4, 3>(__nv_bfloat16 const*, unsigned char const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 62,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_q2_expert_mm_grouped_register_prefill<true, 64, 128, true, true, 3, 2>(__nv_bfloat16 const*, unsigned char const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 62,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_q2_expert_mm_grouped_register_prefill<true, 64, 128, true, true, 4, 3>(__nv_bfloat16 const*, unsigned char const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 62,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      }
+    ],
+    "candidate": [
+      {
+        "kernel": "void lie_qwen4exp_decode::kernel<true, true, false, false, false>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int*, unsigned long, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 128,
+          "STACK": 0,
+          "SHARED": 1024,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void lie_qwen4exp_decode::kernel<true, true, false, false, true>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int*, unsigned long, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 128,
+          "STACK": 0,
+          "SHARED": 1024,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void lie_qwen4exp_decode::kernel<true, true, false, true, false>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int*, unsigned long, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 251,
+          "STACK": 0,
+          "SHARED": 1024,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void lie_qwen4exp_decode::kernel<true, true, false, true, true>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int*, unsigned long, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 254,
+          "STACK": 0,
+          "SHARED": 1024,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void lie_qwen4exp_decode::kernel<false, false, false, false, false>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int*, unsigned long, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 96,
+          "STACK": 0,
+          "SHARED": 1024,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void lie_qwen4exp_decode::kernel<false, false, false, false, true>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int*, unsigned long, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 95,
+          "STACK": 0,
+          "SHARED": 1024,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void lie_qwen4exp_decode::kernel<false, false, false, true, false>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int*, unsigned long, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 142,
+          "STACK": 0,
+          "SHARED": 1024,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void lie_qwen4exp_decode::kernel<false, false, false, true, true>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int*, unsigned long, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 127,
+          "STACK": 0,
+          "SHARED": 1024,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void lie_qwen4exp_decode::kernel<true, false, false, false, false>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int*, unsigned long, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 96,
+          "STACK": 0,
+          "SHARED": 1024,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void lie_qwen4exp_decode::kernel<true, true, true, true, true>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int*, unsigned long, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 255,
+          "STACK": 8,
+          "SHARED": 1024,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void lie_qwen4exp_decode::kernel<false, false, true, true, true>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int*, unsigned long, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 158,
+          "STACK": 0,
+          "SHARED": 1024,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void lie_qwen4exp_decode::kernel<true, true, true, false, true>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int*, unsigned long, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 168,
+          "STACK": 0,
+          "SHARED": 1024,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void lie_qwen4exp_decode::kernel<false, false, true, false, true>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int*, unsigned long, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 123,
+          "STACK": 0,
+          "SHARED": 1024,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void lie_qwen4exp_decode::kernel<true, true, true, true, false>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int*, unsigned long, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 255,
+          "STACK": 8,
+          "SHARED": 1024,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void lie_qwen4exp_decode::kernel<false, false, true, true, false>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int*, unsigned long, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 165,
+          "STACK": 0,
+          "SHARED": 1024,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void lie_qwen4exp_decode::kernel<true, true, true, false, false>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int*, unsigned long, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 167,
+          "STACK": 0,
+          "SHARED": 1024,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void lie_qwen4exp_decode::kernel<false, false, true, false, false>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int*, unsigned long, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 117,
+          "STACK": 0,
+          "SHARED": 1024,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void lie_qwen4exp_decode::kernel<true, false, true, false, false>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int*, unsigned long, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 96,
+          "STACK": 0,
+          "SHARED": 1024,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_iq2_gate_up_grouped_register_prefill<false, 16, 64, false, false, 3, 2>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, __nv_bfloat16*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 72,
+          "STACK": 0,
+          "SHARED": 1152,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_iq2_gate_up_grouped_register_prefill<false, 64, 64, false, false, 3, 2>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, __nv_bfloat16*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 127,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_iq2_gate_up_grouped_register_prefill<false, 64, 128, false, false, 3, 2>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, __nv_bfloat16*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 168,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_iq2_gate_up_grouped_register_prefill<false, 16, 64, true, false, 3, 2>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, __nv_bfloat16*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 76,
+          "STACK": 0,
+          "SHARED": 1152,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_iq2_gate_up_grouped_register_prefill<false, 64, 64, true, false, 3, 2>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, __nv_bfloat16*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 128,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_iq2_gate_up_grouped_register_prefill<false, 64, 128, true, false, 3, 2>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, __nv_bfloat16*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 140,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_iq2_gate_up_grouped_register_prefill<true, 16, 64, false, false, 3, 2>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, __nv_bfloat16*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 64,
+          "STACK": 0,
+          "SHARED": 1152,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_iq2_gate_up_grouped_register_prefill<true, 64, 64, false, false, 3, 2>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, __nv_bfloat16*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 125,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_iq2_gate_up_grouped_register_prefill<true, 64, 128, false, false, 3, 2>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, __nv_bfloat16*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 126,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_iq2_gate_up_grouped_register_prefill<true, 16, 64, false, true, 3, 2>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, __nv_bfloat16*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 56,
+          "STACK": 0,
+          "SHARED": 1152,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_iq2_gate_up_grouped_register_prefill<true, 64, 64, false, true, 3, 2>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, __nv_bfloat16*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 123,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_iq2_gate_up_grouped_register_prefill<true, 64, 128, false, true, 3, 2>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, __nv_bfloat16*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 121,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_iq2_gate_up_grouped_register_prefill<true, 16, 64, false, true, 4, 3>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, __nv_bfloat16*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 56,
+          "STACK": 0,
+          "SHARED": 1152,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_iq2_gate_up_grouped_register_prefill<true, 64, 64, false, true, 4, 3>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, __nv_bfloat16*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 121,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_iq2_gate_up_grouped_register_prefill<true, 64, 128, false, true, 4, 3>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, __nv_bfloat16*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 121,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_iq2_gate_up_grouped_register_prefill<true, 16, 64, true, false, 3, 2>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, __nv_bfloat16*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 64,
+          "STACK": 0,
+          "SHARED": 1152,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_iq2_gate_up_grouped_register_prefill<true, 64, 64, true, false, 3, 2>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, __nv_bfloat16*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 125,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_iq2_gate_up_grouped_register_prefill<true, 64, 128, true, false, 3, 2>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, __nv_bfloat16*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 130,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_iq2_gate_up_grouped_register_prefill<true, 16, 64, true, true, 3, 2>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, __nv_bfloat16*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 64,
+          "STACK": 0,
+          "SHARED": 1152,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_iq2_gate_up_grouped_register_prefill<true, 64, 64, true, true, 3, 2>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, __nv_bfloat16*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 122,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_iq2_gate_up_grouped_register_prefill<true, 64, 128, true, true, 3, 2>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, __nv_bfloat16*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 128,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_iq2_gate_up_grouped_register_prefill<true, 16, 64, true, true, 4, 3>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, __nv_bfloat16*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 64,
+          "STACK": 0,
+          "SHARED": 1152,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_iq2_gate_up_grouped_register_prefill<true, 64, 64, true, true, 4, 3>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, __nv_bfloat16*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 122,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_iq2_gate_up_grouped_register_prefill<true, 64, 128, true, true, 4, 3>(__nv_bfloat16 const*, unsigned char const*, unsigned char const*, unsigned char const*, int const*, int const*, int const*, __nv_bfloat16*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 128,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_q2_expert_mm_grouped_register_prefill<false, 16, 64, false, false, 3, 2>(__nv_bfloat16 const*, unsigned char const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 64,
+          "STACK": 0,
+          "SHARED": 1152,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_q2_expert_mm_grouped_register_prefill<true, 16, 64, false, false, 3, 2>(__nv_bfloat16 const*, unsigned char const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 48,
+          "STACK": 0,
+          "SHARED": 1152,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_q2_expert_mm_grouped_register_prefill<true, 16, 64, false, true, 3, 2>(__nv_bfloat16 const*, unsigned char const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 44,
+          "STACK": 0,
+          "SHARED": 1152,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_q2_expert_mm_grouped_register_prefill<true, 16, 64, false, true, 4, 3>(__nv_bfloat16 const*, unsigned char const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 44,
+          "STACK": 0,
+          "SHARED": 1152,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_q2_expert_mm_grouped_register_prefill<false, 64, 64, false, false, 3, 2>(__nv_bfloat16 const*, unsigned char const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 72,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_q2_expert_mm_grouped_register_prefill<true, 64, 64, false, false, 3, 2>(__nv_bfloat16 const*, unsigned char const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 63,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_q2_expert_mm_grouped_register_prefill<true, 64, 64, false, true, 3, 2>(__nv_bfloat16 const*, unsigned char const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 62,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_q2_expert_mm_grouped_register_prefill<true, 64, 64, false, true, 4, 3>(__nv_bfloat16 const*, unsigned char const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 62,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_q2_expert_mm_grouped_register_prefill<false, 64, 128, false, false, 3, 2>(__nv_bfloat16 const*, unsigned char const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 72,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_q2_expert_mm_grouped_register_prefill<false, 16, 64, true, false, 3, 2>(__nv_bfloat16 const*, unsigned char const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 56,
+          "STACK": 0,
+          "SHARED": 1152,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_q2_expert_mm_grouped_register_prefill<true, 16, 64, true, false, 3, 2>(__nv_bfloat16 const*, unsigned char const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 46,
+          "STACK": 0,
+          "SHARED": 1152,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_q2_expert_mm_grouped_register_prefill<true, 16, 64, true, true, 3, 2>(__nv_bfloat16 const*, unsigned char const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 40,
+          "STACK": 0,
+          "SHARED": 1152,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_q2_expert_mm_grouped_register_prefill<true, 16, 64, true, true, 4, 3>(__nv_bfloat16 const*, unsigned char const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 40,
+          "STACK": 0,
+          "SHARED": 1152,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_q2_expert_mm_grouped_register_prefill<false, 64, 64, true, false, 3, 2>(__nv_bfloat16 const*, unsigned char const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 70,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_q2_expert_mm_grouped_register_prefill<true, 64, 64, true, false, 3, 2>(__nv_bfloat16 const*, unsigned char const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 63,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_q2_expert_mm_grouped_register_prefill<true, 64, 64, true, true, 3, 2>(__nv_bfloat16 const*, unsigned char const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 61,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_q2_expert_mm_grouped_register_prefill<true, 64, 64, true, true, 4, 3>(__nv_bfloat16 const*, unsigned char const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 61,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_q2_expert_mm_grouped_register_prefill<false, 64, 128, true, false, 3, 2>(__nv_bfloat16 const*, unsigned char const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 72,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_q2_expert_mm_grouped_register_prefill<true, 64, 128, false, false, 3, 2>(__nv_bfloat16 const*, unsigned char const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 64,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_q2_expert_mm_grouped_register_prefill<true, 64, 128, true, false, 3, 2>(__nv_bfloat16 const*, unsigned char const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 64,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_q2_expert_mm_grouped_register_prefill<true, 64, 128, false, true, 3, 2>(__nv_bfloat16 const*, unsigned char const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 63,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_q2_expert_mm_grouped_register_prefill<true, 64, 128, false, true, 4, 3>(__nv_bfloat16 const*, unsigned char const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 63,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_q2_expert_mm_grouped_register_prefill<true, 64, 128, true, true, 3, 2>(__nv_bfloat16 const*, unsigned char const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 64,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      },
+      {
+        "kernel": "void (anonymous namespace)::qwen4exp_q2_expert_mm_grouped_register_prefill<true, 64, 128, true, true, 4, 3>(__nv_bfloat16 const*, unsigned char const*, int const*, int const*, int const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int*, unsigned char const*, unsigned char const*, unsigned char const*)",
+        "resources": {
+          "REG": 64,
+          "STACK": 0,
+          "SHARED": 1536,
+          "LOCAL": 0
+        }
+      }
+    ]
+  },
+  "window_exit": 0,
+  "closure": {
+    "schema": "synapse-lie.sp01-sp06-independent-closure.v1",
+    "owned_containers_checked": 5,
+    "scans": [
+      {
+        "time_ns": 1791858019871890341,
+        "owned_live": [],
+        "containers_remaining": [],
+        "compute_clients": "",
+        "model_stat": [
+          66306,
+          34742053,
+          147207127040,
+          1789830972390000000,
+          1789969692273704384
+        ],
+        "lease": {
+          "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+          "device": 66306,
+          "inode": 35395086
+        }
+      },
+      {
+        "time_ns": 1791858020965229509,
+        "owned_live": [],
+        "containers_remaining": [],
+        "compute_clients": "",
+        "model_stat": [
+          66306,
+          34742053,
+          147207127040,
+          1789830972390000000,
+          1789969692273704384
+        ],
+        "lease": {
+          "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+          "device": 66306,
+          "inode": 35395086
+        }
+      }
+    ],
+    "release_confirmed": true
+  },
+  "source_manifest_sha256": "789786a8afc114b0031b7aa5a08f5f5e1b438f03a1da9c739ba6cdf8c5206c95",
+  "source_archive_sha256": "07176e926af5625fd44716629e8fcb5f3922e72d82ea93a6d963a3e45ab64067",
+  "first_output_divergence": 0,
+  "avoided_raw_gpu_bytes": 36616273920,
+  "observed_peak_reduction_mib": 33044.0
+}

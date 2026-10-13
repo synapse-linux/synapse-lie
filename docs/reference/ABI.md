@@ -2292,6 +2292,34 @@ measures a +12.40% median TG change with no new sidecar allocation when
 prefill already admits both views. Long-context and default-policy acceptance
 remain SP16/17; counters alone do not establish a performance gain.
 
+### SP01–SP06 correction contracts
+
+Weights ABI **8** adds `packed_resident` (IQ2 pair bit0, Q2 down bit1).
+The plan reports the original expert bytes replaced as
+`packed_resident_bytes`; replacement preserves the original total byte count,
+whereas mixed-phase sidecars still add their full size. Load skips selected
+raw GPU uploads and directly stages the lossless packed layouts. A typed
+`packed_only` view retains its original catalogue/type/dimensions with an
+empty `encoded` span. Runtime creation rejects such ownership unless **both**
+prefill and decode select the corresponding packed consumer. The MoE and
+leaf contracts require that packed loan and reject a missing raw fallback;
+a failed load never exposes usable views. Allocations remain owned until
+ordered consumer retirement, with checked retry on failed close.
+
+Expert-launch ABI **3** adds four capacities prepared from the actual packed
+CUDA template, covering down/gate-up with and without shared Q8 fusion.
+Q2 expert ABI **9**, gate/up ABI **7**, MoE ABI **10** and FFN ABI **8** carry
+those descriptors and admit typed packed-only storage. Launch preparation
+still occurs before capture; no occupancy query enters the token loop.
+
+`weights_fp8_prefill_projection_view` accepts an original Q8 matrix or the
+exact registered contiguous Q8 prefix of a fused GDN/QSA projection bundle.
+It checks the source catalogue, parent address, full Q8 extent and K geometry.
+Native F32 rate suffixes are excluded. Joined entries have a separate cache
+from their original children, preserve stream identity, share the admitted
+FP8 budget, and participate in retryable owner retirement. This extends the
+existing opt-in lossy prefill path; native Q8 decode remains unchanged.
+
 ### Qwen4Exp resolved execution diagnostics (SP01)
 
 Weights ABI6 appends a borrowed creator-owned dispatch profile to tensor views;

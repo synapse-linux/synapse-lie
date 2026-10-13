@@ -6,6 +6,12 @@ static lie_status invalid(lie_error *e, const char *message) {
     if (e) snprintf(e->message, sizeof(e->message), "%s", message);
     return LIE_INVALID;
 }
+static int expert_storage(const lie_cuda_qwen4exp_tensor_view *v,
+    uint32_t kind,lie_cuda_span packed) {
+    if(!v)return 0;
+    if(!v->packed_only)return v->encoded.data!=NULL;
+    return v->packed_only==kind&&!v->encoded.data&&!v->encoded.bytes&&packed.data&&packed.bytes;
+}
 
 /* CUDA continuation entry: same validation and math as the public clearing
  * entry, but keep faults from the immediately preceding gate/up projection. */
@@ -15,7 +21,7 @@ extern lie_status lie_cuda_qwen4exp_expert_enqueue_sticky(
 lie_status lie_cuda_qwen4exp_expert_enqueue_view(
     const lie_cuda_qwen4exp_tensor_view *weight,
     const lie_cuda_qwen4exp_expert_args *args, lie_error *e) {
-    if (!weight || !args || !weight->encoded.data || weight->rank != 3 ||
+    if (!weight || !args || !expert_storage(weight,LIE_EXPERT_PACK_Q2_DOWN,args->packed_weights) || weight->rank != 3 ||
         (weight->type != LIE_GGUF_IQ2_XXS && weight->type != LIE_GGUF_Q2_K))
         return invalid(e, "Qwen4Exp expert kernel requires an original IQ2_XXS or Q2_K tensor view");
     if (weight->dimensions[0] != args->physical_k ||
@@ -33,7 +39,7 @@ lie_status lie_cuda_qwen4exp_expert_enqueue_view(
 lie_status lie_cuda_qwen4exp_expert_enqueue_view_sticky(
     const lie_cuda_qwen4exp_tensor_view *weight,
     const lie_cuda_qwen4exp_expert_args *args, lie_error *e) {
-    if (!weight || !args || !weight->encoded.data || weight->rank != 3 ||
+    if (!weight || !args || !expert_storage(weight,LIE_EXPERT_PACK_Q2_DOWN,args->packed_weights) || weight->rank != 3 ||
         (weight->type != LIE_GGUF_IQ2_XXS && weight->type != LIE_GGUF_Q2_K))
         return invalid(e, "Qwen4Exp sticky expert continuation requires an original IQ2_XXS or Q2_K tensor view");
     if (weight->dimensions[0] != args->physical_k ||
@@ -52,7 +58,9 @@ lie_status lie_cuda_qwen4exp_gate_up_enqueue_views(
     const lie_cuda_qwen4exp_tensor_view *gate,
     const lie_cuda_qwen4exp_tensor_view *up,
     const lie_cuda_qwen4exp_gate_up_args *args, lie_error *e) {
-    if (!gate || !up || !args || !gate->encoded.data || !up->encoded.data ||
+    if (!gate || !up || !args ||
+        !expert_storage(gate,LIE_EXPERT_PACK_IQ2_PAIR,args->packed_gate_up)||
+        !expert_storage(up,LIE_EXPERT_PACK_IQ2_PAIR,args->packed_gate_up)||
         gate->rank != 3 || up->rank != 3 ||
         gate->type != LIE_GGUF_IQ2_XXS || up->type != LIE_GGUF_IQ2_XXS ||
         gate->dimensions[0] != args->physical_k ||

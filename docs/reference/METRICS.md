@@ -1131,3 +1131,20 @@ graph construction, not replayed GPU calls. The combined SP01–SP06 8K/C1
 comparison passes with identical 256-token outputs, median PP
 887.701→888.194 and TG 8.114→9.120 tok/s. Fixed-route instrumented
 operator timings and the uninstrumented model rates remain distinct evidence.
+
+The SP01–SP06 correction adds `packed_resident_mask` to the plan and trial
+profile. `replaced_raw_expert_bytes` in the plan identifies the original GPU
+storage avoided when both phases use packed operands. `packed_expert_bytes`
+still counts actual packed storage; it is no longer necessarily an **extra**
+copy. Trial `weight_resident_bytes` includes base weights, packed storage and
+staged FP8. `fp8.stages`, cache hits and selected dense shapes distinguish
+registered fused GDN/QSA FP8 usage from the previous native-Q8 fallback.
+These are owner/dispatch counters, not performance or quality claims.
+
+The corrected all-feature 8K/C1 comparison verifies GDN N16384 (144 calls)
+and QSA N13952 (48 calls) select FP8, with144→336 cache hits and no staging
+failures/denials. PP medians887.753→1018.771 and TG9.107→9.319 tok/s include
+changed prompt state/output IDs; they do not isolate a decode kernel effect.
+The observed process peak78,544→45,500 MiB is sampled from NVIDIA's process
+allocation report, while exact avoided raw bytes are36,616,273,920. Neither
+value is total host RSS. Both graph halves retain2 captures/253 replays.

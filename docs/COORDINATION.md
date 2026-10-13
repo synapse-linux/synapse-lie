@@ -1,5 +1,38 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark SP01–SP06 corrections — October 13, 2026
+
+The owner request “risolvi” admits one coherent correction and comparison on
+user-dedicated `.158`: bounded CUDA build, full numerical expert fixture,
+resource inspection, then retained SP06 versus corrected all-feature 8K
+runs (one warmup and three TG256 trials each). Original weights stay read-only;
+lossless packed residency replaces redundant raw expert device copies only
+when both phases select packed consumers. The existing opt-in FP8 budget now
+also covers registered fused Q8 projections; this changes prefill arithmetic
+coverage and must not be described as an isolated decode comparison.
+Fresh boot/GPU/model metadata, empty compute/reference checks and original
+66306:35395086 EX|NB admission precede the window. Persistent source, owned
+containers, existing firmware-margin fan observer, collected actual exits,
+two-scan closure and original-lease release apply. No `.157`, foreign process
+termination, model hash/conversion, service, tuning or future grant is involved.
+Frozen inputs and receipts: `../evidence/qwen38-sp01-sp06-corrections-20261013-r1/`.
+R1's CUDA numerical objects compile, but the C bench build exits1 on its
+new trailing option initializer under `-Werror`; no model run starts. The
+collected independent postflight confirms the sole owned container/group is
+absent in two scans, model metadata unchanged and original lease free.
+R2 corrects that initializer, reuses only the owned build directory and
+reacquires fresh original admission. Frozen plan SHA256 is
+`0f7d20e3f0c8e954b7290220c3c3b9f7b60f2d651d90eca760d76ad8a27cd95f`;
+source archive SHA256 is
+`07176e926af5625fd44716629e8fcb5f3922e72d82ea93a6d963a3e45ab64067`.
+All five commands exit0. The [review](../evidence/qwen38-sp01-sp06-corrections-20261013-r2/analysis.json)
+verifies28 collected artifacts and actual model timings/dispatch. The
+[independent postflight](../evidence/qwen38-sp01-sp06-corrections-20261013-r2/postflight.json)
+checks all five owned containers and PID/start groups absent in two scans,
+empty compute clients, unchanged original model stat and original lease free.
+No job, FD, lease, waiter, reservation or future grant remains on `.158`.
+No `.157` resource was used.
+
 ## Dedicated Spark SP01–SP06 combined windows — October 13, 2026
 
 The owner requested SP01–SP06 be tested together, with all compatible

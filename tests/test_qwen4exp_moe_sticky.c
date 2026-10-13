@@ -184,7 +184,7 @@ int main(void) {
     expected_grouped=0u;expected_decode=1u;used=0u;
     a.mode=LIE_CUDA_QMM_DECODE;
     a.decode_launch=(lie_cuda_qwen4exp_expert_launch){
-        LIE_CUDA_QWEN4EXP_EXPERT_LAUNCH_ABI,sizeof(a.decode_launch),4u,8u,2u,3u,5u,0};
+        LIE_CUDA_QWEN4EXP_EXPERT_LAUNCH_ABI,sizeof(a.decode_launch),4u,8u,2u,3u,5u,8u,2u,3u,5u,0};
     assert(lie_cuda_qwen4exp_moe_enqueue(&a,&e)==LIE_OK);
     assert(used==9u);
     for(uint32_t i=0;i<9u;++i)assert(order[i]==(int)i+1);
@@ -205,7 +205,7 @@ int main(void) {
         a.mode=expected_grouped?LIE_CUDA_QMM_PREFILL:LIE_CUDA_QMM_DECODE;
         if(phase==1u)a.decode_launch=(lie_cuda_qwen4exp_expert_launch){0};
         if(phase==2u)a.decode_launch=(lie_cuda_qwen4exp_expert_launch){
-            LIE_CUDA_QWEN4EXP_EXPERT_LAUNCH_ABI,sizeof(a.decode_launch),4u,8u,2u,3u,5u,0};
+            LIE_CUDA_QWEN4EXP_EXPERT_LAUNCH_ABI,sizeof(a.decode_launch),4u,8u,2u,3u,5u,8u,2u,3u,5u,0};
         assert(lie_cuda_qwen4exp_moe_enqueue(&a,&e)==LIE_OK);
         assert(profile.moe[a.mode][!!HAS_ROUTE][1].captured==1u&&
             !profile.moe[a.mode][!!HAS_ROUTE][1].direct);

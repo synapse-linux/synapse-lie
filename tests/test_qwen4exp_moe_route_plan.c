@@ -81,20 +81,39 @@ int main(void) {
     args.packed_gate_up=(lie_cuda_span){(void *)(uintptr_t)0xa0000000u,
         UINT64_C(2)*512u*640u*10u*66u};
     assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_OK);
+    /* A lossless packed replacement retains geometry, never a fake raw span.
+     * Both phase plans require the matching packed loan before dispatch. */
+    args.gate_experts.encoded=args.up_experts.encoded=args.down_experts.encoded=(lie_cuda_span){0};
+    args.gate_experts.packed_only=args.up_experts.packed_only=LIE_EXPERT_PACK_IQ2_PAIR;
+    args.down_experts.packed_only=LIE_EXPERT_PACK_Q2_DOWN;
+    assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_OK);
+    args.mode=LIE_CUDA_QMM_PREFILL;
+    assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_OK);
+    args.down_experts.packed_only=LIE_EXPERT_PACK_IQ2_PAIR;
+    assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_INVALID);
+    args.down_experts.packed_only=LIE_EXPERT_PACK_Q2_DOWN;
     args.packed_gate_up=(lie_cuda_span){0};
     args.packed_down=(lie_cuda_span){0};
+    assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_INVALID);
+    args.gate_experts=view(LIE_GGUF_IQ2_XXS,3,2560,640,512);
+    args.up_experts=args.gate_experts;
+    args.down_experts=view(LIE_GGUF_Q2_K,3,768,2560,512);
+    args.mode=LIE_CUDA_QMM_DECODE;
     assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_OK);
     assert(sizes.shared_down_bytes==2560u*4u);
     assert(sizes.expert_output_bytes==11u*2560u*4u);
     assert(sizes.route_plan.pairs == 0u);
     assert(sizes.route_plan.members_bytes == 0u);
     args.decode_launch=(lie_cuda_qwen4exp_expert_launch){
-        LIE_CUDA_QWEN4EXP_EXPERT_LAUNCH_ABI,sizeof(args.decode_launch),4u,8u,2u,3u,5u,0};
+        LIE_CUDA_QWEN4EXP_EXPERT_LAUNCH_ABI,sizeof(args.decode_launch),4u,8u,2u,3u,5u,8u,2u,3u,5u,0};
     assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_OK);
     assert(sizes.route_plan.pairs==11u&&sizes.route_plan.tile==16u);
     args.rows=2048u;
     assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_OK);
     assert(sizes.route_plan.tile==16u&&sizes.route_plan.max_items==1921u);
+    args.decode_launch.packed_q2_blocks=0u;
+    assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_INVALID);
+    args.decode_launch.packed_q2_blocks=8u;
     args.decode_launch.gate_up_blocks=0u;
     assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_INVALID);
     return 0;

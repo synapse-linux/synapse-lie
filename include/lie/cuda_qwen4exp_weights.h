@@ -8,7 +8,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-#define LIE_CUDA_QWEN4EXP_WEIGHTS_ABI 7u
+#define LIE_CUDA_QWEN4EXP_WEIGHTS_ABI 8u
 typedef struct lie_cuda_qwen4exp_weights lie_cuda_qwen4exp_weights;
 /* Encoded device bytes plus their validated GGUF interpretation. CUDA kernels
  * dispatch on type/rank/dimensions; callers never infer format from byte size. */
@@ -18,28 +18,37 @@ typedef struct {
     uint64_t dimensions[LIE_GGUF_RANK_LIMIT];
     /* Present only on an original resident view. These let an explicitly
      * budgeted prefill adapter request a retained derivative without guessing
-     * a tensor from its address or dimensions. Joined views may retain the
-     * origin; only an exact source extent/shape qualifies for its derivative. */
+     * a tensor from its address or dimensions. A joined view retains its
+     * origin; the owner admits only its exact registered Q8 projection bundle. */
     lie_cuda_qwen4exp_weights *owner;
     const lie_qwen4exp_tensor *source;
     uint64_t fp8_prefill_budget_bytes;
     /* Borrowed owner diagnostics, also retained by joined typed views. */
     lie_qwen4exp_dispatch_profile *profile;
+    /* Zero is original storage. Packed-only expert views carry shape/type
+     * metadata and an empty encoded span; the matching MoE packed loan is
+     * mandatory. Values use lie_expert_pack_kind. */
+    uint32_t packed_only;
 } lie_cuda_qwen4exp_tensor_view;
 typedef struct {
     uint32_t abi_version,struct_bytes;
     uint64_t resident_budget_bytes,metadata_budget_bytes,fp8_prefill_budget_bytes;
+    /* Gate/up bit0, down bit1: load lossless packed storage directly. Set
+     * only when every consumer phase has selected the corresponding loader. */
+    uint32_t packed_resident;
 } lie_cuda_qwen4exp_weights_options;
 typedef struct {
     uint32_t tensor_count,resident_tensor_count;
     uint32_t cscale_tensor_count,bf16_tensor_count;
-    /* source_bytes are original device tensors; cscale_bytes are derived F32
+    /* source_bytes are original encoded tensor sizes; cscale_bytes are derived F32
      * gammas; bf16_view_bytes count only extra storage for non-BF16 sources.
      * bf16_tensor_count covers all GDN/PLE runtime views; resident_bytes
-     * excludes the separately reported optional FP8 ceiling and lazy packed
-     * expert sidecars, which admit against remaining resident budget. */
+     * includes lossless packed replacements but excludes the optional FP8
+     * ceiling and duplicate packed sidecars needed by mixed-phase consumers.
+     * packed_resident_bytes is the original storage replaced by packing. */
     uint64_t source_bytes,cscale_bytes,bf16_view_bytes,resident_bytes;
     uint64_t ple_file_bytes,metadata_bytes,max_tensor_bytes,fp8_prefill_budget_bytes;
+    uint64_t packed_resident_bytes;
 } lie_cuda_qwen4exp_weights_sizes;
 typedef struct {
     uint32_t loaded,failed,loaded_tensors,resident_tensors;
@@ -50,6 +59,7 @@ typedef struct {
     uint64_t resident_bytes,loaded_bytes,cscale_bytes,bf16_view_bytes,ple_file_bytes;
     uint64_t fp8_prefill_budget_bytes,fp8_prefill_bytes;
     uint64_t packed_expert_bytes;
+    uint32_t packed_resident;
 } lie_cuda_qwen4exp_weights_state;
 /* Metadata-only plan for the 48-layer AR working set. The original BF16 PLE
  * remains file-backed; the separate MTP block is not loaded by this AR owner.
@@ -62,8 +72,9 @@ lie_status lie_cuda_qwen4exp_weights_plan(const lie_qwen4exp_gguf *,
  * through the shared direct-reader/O_DIRECT fallback and detaches its raw bytes
  * into the shared CUDA allocator. It reads small norm/control tensors to
  * reproduce TensorFold cscale detection and the BF16 casts used for GDN and
- * PLE convolutions, retaining both derived arenas and all original GGUF
- * encodings. A partial handle is returned for checked close on failure. No CPU
+ * PLE convolutions, retaining derived arenas and original GGUF encodings
+ * except experts explicitly replaced by lossless packed residency. A partial
+ * handle is returned for checked close on failure. No CPU
  * forward or PLE preload occurs. Each eligible GDN Q8 qkv/z plus Q8/F32
  * beta/alpha group and each QSA Q8 q/k/v/index-q/index-k group share one raw
  * adjacent parent, uploaded directly into exact child views; no
@@ -76,7 +87,8 @@ lie_status lie_cuda_qwen4exp_weights_create(const lie_qwen4exp_gguf *,
     lie_cuda_qwen4exp_weights **,lie_error *);
 lie_status lie_cuda_qwen4exp_weights_load(lie_cuda_qwen4exp_weights *,lie_error *);
 /* Immutable device span for a bound AR tensor, valid after load until close.
- * A missing/foreign descriptor returns an empty span. All kernels must retain
+ * A missing/foreign descriptor or a packed-only expert returns an empty span;
+ * weights_view retains the latter's validated type and dimensions. Kernels retain
  * their consumers on the same ordered CUDA queue before owner close. */
 lie_cuda_span lie_cuda_qwen4exp_weights_span(const lie_cuda_qwen4exp_weights *,
     const lie_qwen4exp_tensor *);
@@ -103,16 +115,22 @@ typedef struct {
 lie_status lie_cuda_qwen4exp_weights_fp8_prefill_view(
     lie_cuda_qwen4exp_weights *,const lie_qwen4exp_tensor *,void *stream,
     lie_cuda_qwen4exp_fp8_prefill_view *,lie_error *);
+/* Original tensor or registered homogeneous-Q8 projection bundle. The bundle
+ * cache is distinct from each child cache; native F32 rates are excluded. */
+lie_status lie_cuda_qwen4exp_weights_fp8_prefill_projection_view(
+    const lie_cuda_qwen4exp_tensor_view *,void *stream,
+    lie_cuda_qwen4exp_fp8_prefill_view *,lie_error *);
 typedef struct {
     lie_cuda_span gate_up,down;
     lie_expert_pack_layout gate_up_layout,down_layout;
     uint32_t experts,layer;
 } lie_cuda_qwen4exp_packed_experts_view;
-/* Lazy, lossless, owner-retained device sidecar for one layer. Each expert's
- * gate/up pair and down matrix are packed in Geo tile order; the original
- * views remain valid for fallback. Reserved FP8 bytes are excluded from the
+/* Lossless, owner-retained packed storage for one layer, loaded at startup
+ * when it replaces raw residency, otherwise lazy. Each expert's gate/up pair
+ * and down matrix use Geo tile order; mixed-phase owners retain original views
+ * for fallback. Reserved FP8 bytes are excluded from the
  * available resident budget. No stage is attempted if the sidecar will not
- * fit. Existing raw kernels never consume this view; SP03/04/06 will bind it.
+ * fit. Only packed SP03/04/06 loaders consume this view.
  * Release only after all dependent work on the ordered CUDA queue completes. */
 lie_status lie_cuda_qwen4exp_weights_packed_experts_view(
     lie_cuda_qwen4exp_weights *,uint32_t layer,

@@ -12,6 +12,39 @@ The October12 offline audit changes priorities and records owner guidelines;
 it does not claim new kernel implementation, GPU results or a conversion
 percentage. Earlier source/qualification records below retain their dates.
 
+## SP01–SP06 corrections verified — October 13, 2026
+
+The existing [roadmap items](DGX-SPARK.md#sp01sp06-correction-review--october-13-2026)
+now include packed-only expert residency, vector Q2 prefill fragments, actual
+packed-kernel capacities, useful-K640 decode and IQ2 lookup reuse. Registered
+GDN/QSA Q8 bundles now use the existing opt-in FP8 cache, preserving F32 rates
+and native Q8 decode. No roadmap identifier is added or closed by renumbering.
+
+Seven focused ASan/UBSan host tests and the complete CUDA expert fixture pass,
+including packed-only storage, direct/grouped oracles and24 shared-Q8 checks.
+R1 retains its C initializer build failure and verified closure; R2 corrects
+it and all five build/numeric/resource/model commands exit0. On `.158`, the
+SHA-verified retained SP06 control and corrected executable use identical
+8K/C1/chunk2048/KV8/capacity256K/TG256 settings with every compatible feature,
+one warmup and three measured trials. Median PP **887.753→1018.771 tok/s
+(+14.76%)**, TG **9.107→9.319 (+2.33%)**; TTFT **9.228→8.041s**. Outputs
+are repeatable within each arm but differ from the first token across arms
+because prefill FP8 coverage expands. These are end-to-end rates; quality
+acceptance and isolated decode attribution remain separate.
+
+GDN/QSA FP8 now dispatches144+48 additional prefill calls; cache hits rise
+144→336 with zero budget denials/failures. Native F32 rates and decode dense
+paths remain selected as before. Packed-only residency eliminates34.10 GiB
+of duplicate raw expert storage. With the added FP8 storage, the observed
+CUDA process peak is **76.70→44.43 GiB**. Graph halves retain2 captures and
+253 replays, zero invalidations. Max GPU59°C, fan step8/12. The
+[review](../evidence/qwen38-sp01-sp06-corrections-20261013-r2/analysis.json)
+verifies28 collected artifacts and timing/counter assertions. Independent
+postflight finds all five owned containers/groups absent, unchanged model
+metadata, empty compute clients and the original lease released. SP07–SP18
+remain the existing concrete work; these corrections do not close the
+approximately2600 PP/53 TG objective or the FP8 quality/long-context gates.
+
 ## SP06 closed: packed expert decode and combined SP01–SP06 gate — October 13, 2026
 
 The [fixed roadmap](DGX-SPARK.md#fixed-implementation-roadmap) now marks SP06

@@ -65,12 +65,15 @@ lie_status lie_cuda_qwen4exp_ffn_validate(
         m->route_weights, m->routed_activations, m->shared_gate_logits,
         m->shared_up_logits, m->shared_activations, m->shared_down_output,
         m->expert_outputs, m->status, m->route_members, m->route_items,
-        m->route_counts, m->route_rank, m->route_hist
+        m->route_counts, m->route_rank, m->route_hist,
+        m->packed_gate_up,m->packed_down
     };
     const uint64_t moe_bytes[] = {
         sizes.moe.input_bytes, sizes.moe.router_weight_bytes,
-        sizes.moe.shared_router_weight_bytes, sizes.moe.gate_weight_bytes,
-        sizes.moe.up_weight_bytes, sizes.moe.down_weight_bytes,
+        sizes.moe.shared_router_weight_bytes,
+        m->gate_experts.packed_only?0u:sizes.moe.gate_weight_bytes,
+        m->up_experts.packed_only?0u:sizes.moe.up_weight_bytes,
+        m->down_experts.packed_only?0u:sizes.moe.down_weight_bytes,
         sizes.moe.shared_gate_weight_bytes, sizes.moe.shared_up_weight_bytes,
         sizes.moe.shared_down_weight_bytes, sizes.moe.router_logits_bytes,
         sizes.moe.shared_logit_bytes, sizes.moe.logits_bytes,
@@ -80,7 +83,8 @@ lie_status lie_cuda_qwen4exp_ffn_validate(
         sizes.moe.shared_down_bytes, sizes.moe.expert_output_bytes,
         sizes.moe.status_bytes, sizes.moe.route_plan.members_bytes,
         sizes.moe.route_plan.items_bytes, sizes.moe.route_plan.counts_bytes,
-        sizes.moe.route_plan.rank_bytes, sizes.moe.route_plan.hist_bytes
+        sizes.moe.route_plan.rank_bytes, sizes.moe.route_plan.hist_bytes,
+        m->packed_gate_up.bytes,m->packed_down.bytes
     };
     const lie_cuda_span hc_spans[] = {w->h, w->hout, w->pss, w->inject,
         w->expert_outputs, w->route_weights, w->logits, w->fault};

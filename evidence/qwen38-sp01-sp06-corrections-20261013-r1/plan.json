@@ -1,0 +1,42 @@
+{
+  "schema": "synapse-lie.sp01-sp06-corrections-plan.v1",
+  "run_id": "qwen38-sp01-sp06-corrections-20261013-r1",
+  "authorization": "Owner request risolvi; correct SP01-SP06; dedicated .158",
+  "host": "192.168.5.158",
+  "boot_id": "e76bcfaa-1fb9-44df-8644-087a8a8ae5ff",
+  "source_archive_sha256": "d5838b69c49b017710c9ba4e135042d9bf6b48f72462590136bfb6a24922a600",
+  "source_manifest_sha256": "1ef77e93ffb6b5ce94a026b397a93b278858885110b64a97b707647a49897850",
+  "runner_sha256": "780d1e12f5d8648b63eea21fe0b90bc614e0f8332feb314202449e640ae0966e",
+  "benchmark_sha256": "f41bdfa2d7b9829732ac90841304f3ba1d01ba8ff2f057846f36657c9c984292",
+  "input_sha256": "e41a833407759e0030bb6aba21fa7b1031dc37a0c0e5ab248356f403dae7f4d5",
+  "lease": "original 66306:35395086 EX|NB",
+  "model": "read-only 66306:34742053",
+  "commands": [
+    "bounded CUDA build",
+    "complete raw/packed and packed-only numerical expert fixture",
+    "read-only CUDA resource inspection",
+    "retained SP06 versus corrected all-feature 8K model: one warmup plus three TG256 trials each"
+  ],
+  "context_capacity": 262144,
+  "chunk": 2048,
+  "kv_bits": 8,
+  "model_output_tokens": 256,
+  "memory_budget": "observed available (container observer bound 110000 MiB)",
+  "host_budget": "observed available",
+  "all_compatible_features": [
+    "grouped decode",
+    "shared expert fusion both phases",
+    "packed IQ2 gate/up prefill",
+    "packed Q2 down prefill",
+    "packed IQ2/Q2 decode candidate",
+    "GDN projection both phases",
+    "QSA projection both phases",
+    "PLE read ahead",
+    "64 I/O workers",
+    "FP8 prefill 4096 MiB budget"
+  ],
+  "thermal_profile": "fan-controller-firmware-margin-v1",
+  "closure": "owned process/container retirement, two independent postflight scans, unchanged model stat, release original lease; no future grant",
+  "baseline_binary_sha256": "2850fd67cbce4d1e5fba3d74258aee016107833e669af6e36e4f6104c6c89bfe",
+  "comparison_scope": "end-to-end; same model/prompt/options; candidate adds fused projection FP8 coverage, lossless residency replacement, vector fragment reuse, logical decode width, exact packed launch capacity"
+}

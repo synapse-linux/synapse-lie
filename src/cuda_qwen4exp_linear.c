@@ -36,8 +36,7 @@ static int original_fp8_prefill_source(const lie_cuda_qwen4exp_tensor_view *weig
     return weight&&weight->owner&&weight->fp8_prefill_budget_bytes&&info&&
         weight->type==LIE_GGUF_Q8_0&&weight->rank==2u&&k%64u==0u&&n>=128u&&
         info->type==LIE_GGUF_Q8_0&&info->rank==2u&&
-        info->data_bytes==weight->encoded.bytes&&
-        info->dimensions[0]==k&&info->dimensions[1]==n&&
+        info->dimensions[0]==k&&
         info->dimensions[0]<=UINT32_MAX&&info->dimensions[1]<=UINT32_MAX;
 }
 
@@ -78,8 +77,8 @@ static lie_status dense_dispatch_policy(const lie_cuda_qwen4exp_tensor_view *wei
             if(x8_bytes<=UINT64_MAX-scale_bytes&&
                x8_bytes+scale_bytes<=partials.bytes&&x8_bytes<=SIZE_MAX) {
                 lie_cuda_qwen4exp_fp8_prefill_view fp8={0};
-                lie_status staged=lie_cuda_qwen4exp_weights_fp8_prefill_view(
-                    weight->owner,weight->source,stream,&fp8,e);
+                lie_status staged=lie_cuda_qwen4exp_weights_fp8_prefill_projection_view(
+                    weight,stream,&fp8,e);
                 if(staged==LIE_OK) {
                     lie_cuda_span x8={partials.data,x8_bytes};
                     lie_cuda_span row_scale={(unsigned char *)partials.data+

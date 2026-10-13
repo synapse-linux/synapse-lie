@@ -213,21 +213,33 @@ __device__ __forceinline__ void queue_packed_q2_down_block_uncommitted(
     }
 }
 
-__device__ __forceinline__ float packed_q2_down_value(
-    const uint8_t *stage,uint32_t row,uint32_t local_k) {
-    const uint8_t *tile=stage+(size_t)(row/32u)*2688u;
-    const uint32_t local_row=row%32u,group=local_k/16u;
-    const uint8_t *plane=tile+128u+group*160u;
-    const uint32_t code=plane[32u+local_row*4u+(local_k%16u)/4u];
-    const uint32_t q=(code>>((local_k%4u)*2u))&3u;
-    const uint8_t scale=plane[local_row];
-    const uint8_t *halves=tile+local_row*4u;
-    const uint16_t hd=(uint16_t)halves[0]|((uint16_t)halves[1]<<8u);
-    const uint16_t hm=(uint16_t)halves[2]|((uint16_t)halves[3]<<8u);
-    const float d=__half2float(__ushort_as_half(hd));
-    const float dmin=__half2float(__ushort_as_half(hm));
-    return lie_qwen4exp_quant::value{(float)q,
-        d*(float)(scale&15u),-dmin*(float)(scale>>4u)}.weight();
+template<int NT>
+__device__ __forceinline__ lie_spark_decode::source_fragment<1,NT> decode_packed_q2_down(
+    const uint8_t *stage,uint32_t out_first,uint32_t output_rows,
+    uint32_t local_k,int wn,int lane) {
+    lie_spark_decode::source_fragment<1,NT> result={};
+    #pragma unroll
+    for(int j=0;j<NT;++j) {
+        const uint32_t row=(uint32_t)(wn*(NT*8)+j*8+(lane>>2));
+        if(out_first+row>=output_rows)continue;
+        const uint8_t *tile=stage+(size_t)(row/32u)*2688u;
+        const uint32_t r=row&31u,group=local_k/16u;
+        const uint8_t *plane=tile+128u+group*160u;
+        const uint32_t codes=*reinterpret_cast<const uint32_t *>(plane+32u+r*4u);
+        const uint32_t scale=plane[r];
+        const uint32_t halves=*reinterpret_cast<const uint32_t *>(tile+r*4u);
+        const float d=__half2float(__ushort_as_half((uint16_t)halves))*(float)(scale&15u);
+        const float bias=-__half2float(__ushort_as_half((uint16_t)(halves>>16u)))*(float)(scale>>4u);
+        #pragma unroll
+        for(int v=0;v<4;++v) {
+            const unsigned k=(unsigned)(lane&3)*2u+(v&1u)+(v>>1u)*8u;
+            const float q=(float)((codes>>(k*2u))&3u);
+            const float weight=__fmaf_rn(q,d,bias);
+            result.b[j][0][v>>1u]|=(uint32_t)__bfloat16_as_ushort(
+                __float2bfloat16_rn(weight))<<((v&1u)*16u);
+        }
+    }
+    return result;
 }
 
 template<int NT>
@@ -352,7 +364,7 @@ __global__ void qwen4exp_q2_expert_mm_grouped_register_prefill(
 
     const uint64_t row_bytes=(uint64_t)(physical_k/256u)*
         (weight_type==LIE_CUDA_QWEN4EXP_EXPERT_IQ2_XXS?66u:84u);
-    const uint8_t *expert_weights=weights+(uint64_t)(uint32_t)expert_id*output_rows*row_bytes;
+    const uint8_t *expert_weights=PACKED?nullptr:weights+(uint64_t)(uint32_t)expert_id*output_rows*row_bytes;
     const uint8_t *expert_packed=PACKED?
         packed_weights+(uint64_t)(uint32_t)expert_id*(output_rows/32u)*
             (physical_k/256u)*2688u:nullptr;
@@ -434,10 +446,6 @@ __global__ void qwen4exp_q2_expert_mm_grouped_register_prefill(
                 const uint32_t row=(uint32_t)(wn*(BN/WN)+nr),col=k0+(uint32_t)kc;
                 if(out_first+row>=output_rows||col>=(PACKED?logical_k:physical_k))return 0.f;
                 if constexpr(PIPELINED) {
-                    if constexpr(PACKED)
-                        return packed_q2_down_value(compressed+
-                            (size_t)weight_stage*(BN/32u)*2688u,row,
-                            k0%256u+(uint32_t)kc);
                     const uint8_t *block=compressed+
                         ((size_t)weight_stage*BN+row)*PREFILL_WEIGHT_STRIDE;
                     const uint32_t local=k0%256u+(uint32_t)kc;
@@ -447,7 +455,12 @@ __global__ void qwen4exp_q2_expert_mm_grouped_register_prefill(
                 } else return expert_weight_value(expert_weights+
                     (uint64_t)(out_first+row)*row_bytes,weight_type,col);
             };
-            const auto fragment=lie_spark_decode::tile16<true,NT>::template decode_source<1>(source,kb);
+            lie_spark_decode::source_fragment<1,NT> fragment={};
+            if constexpr(PACKED)
+                fragment=decode_packed_q2_down<NT>(compressed+
+                    (size_t)weight_stage*(BN/32u)*2688u,
+                    out_first,output_rows,k0%256u+(uint32_t)kb,wn,lane);
+            else fragment=lie_spark_decode::tile16<true,NT>::template decode_source<1>(source,kb);
             #pragma unroll
             for(int mi=0;mi<MT;++mi)if((uint32_t)(wm*(BM/WM)+mi*16)<active_rows) {
                 uint32_t a[4];lie_spark_decode::tile16<true,NT>::load_activation_swizzled(a,x_tile+(wm*(BM/WM)+mi*16)*PREFILL_K,kb);
@@ -536,8 +549,8 @@ __global__ void qwen4exp_iq2_gate_up_grouped_register_prefill(
     }
 
     const uint64_t row_bytes=(uint64_t)(physical_k/256u)*66u;
-    const uint8_t *expert_gate=gate_weights+(uint64_t)(uint32_t)expert_id*output_rows*row_bytes;
-    const uint8_t *expert_up=up_weights+(uint64_t)(uint32_t)expert_id*output_rows*row_bytes;
+    const uint8_t *expert_gate=PACKED?nullptr:gate_weights+(uint64_t)(uint32_t)expert_id*output_rows*row_bytes;
+    const uint8_t *expert_up=PACKED?nullptr:up_weights+(uint64_t)(uint32_t)expert_id*output_rows*row_bytes;
     const uint8_t *expert_packed=packed_weights?
         packed_weights+(uint64_t)(uint32_t)expert_id*(output_rows/32u)*(physical_k/256u)*4224u:nullptr;
     extern __shared__ __align__(32) unsigned char shared_bytes[];
@@ -699,10 +712,16 @@ extern "C" lie_status lie_cuda_qwen4exp_experts_prepare_shared(
         reinterpret_cast<const void *>(lie_qwen4exp_decode::kernel<false,false,true>),
         reinterpret_cast<const void *>(lie_qwen4exp_decode::kernel<true,true,true>),
         reinterpret_cast<const void *>(lie_qwen4exp_decode::kernel<false,false,true,true>),
-        reinterpret_cast<const void *>(lie_qwen4exp_decode::kernel<true,true,true,true>)};
+        reinterpret_cast<const void *>(lie_qwen4exp_decode::kernel<true,true,true,true>),
+        reinterpret_cast<const void *>(lie_qwen4exp_decode::kernel<false,false,true,false,true>),
+        reinterpret_cast<const void *>(lie_qwen4exp_decode::kernel<true,true,true,false,true>),
+        reinterpret_cast<const void *>(lie_qwen4exp_decode::kernel<false,false,true,true,true>),
+        reinterpret_cast<const void *>(lie_qwen4exp_decode::kernel<true,true,true,true,true>)};
     uint32_t *caps[]={&p.iq2_blocks,&p.q2_blocks,&p.gate_up_blocks,
-        &p.shared_q2_blocks,&p.shared_gate_up_blocks};
-    for(unsigned i=0;i<5u;++i) {
+        &p.shared_q2_blocks,&p.shared_gate_up_blocks,
+        &p.packed_q2_blocks,&p.packed_gate_up_blocks,
+        &p.packed_shared_q2_blocks,&p.packed_shared_gate_up_blocks};
+    for(unsigned i=0;i<9u;++i) {
         uint64_t capacity=0;
         st=lie_cuda_kernel_setup_capacity(setup,symbols[i],128u,0u,&capacity,e);
         if(st!=LIE_OK)return st;
@@ -771,6 +790,10 @@ static lie_status expert_enqueue_impl(
         }
         const size_t shared_bytes=aligned?policy.shared_bytes:
             (size_t)bm*PREFILL_K*sizeof(__nv_bfloat16);
+        if(!packed&&!a->weights.data) {
+            if(e)std::snprintf(e->message,sizeof(e->message),"Packed-only down requires aligned packed CUDA staging");
+            return LIE_UNSUPPORTED;
+        }
         auto launch=[&](auto block_rows,auto block_columns,auto shared_mode) {
             constexpr bool SHARED=decltype(shared_mode)::value;
             constexpr int BM=decltype(block_rows)::value,BN=decltype(block_columns)::value;
@@ -841,8 +864,10 @@ static lie_status expert_enqueue_impl(
         auto launch=[&](auto iq2,auto grouped,auto shared_mode,auto packed_mode) {
             constexpr bool IQ2=decltype(iq2)::value,GROUPED=decltype(grouped)::value;
             constexpr bool SHARED=decltype(shared_mode)::value,PACKED=decltype(packed_mode)::value;
-            const uint32_t capacity=GROUPED?(SHARED?a->decode_launch.shared_q2_blocks:
-                IQ2?a->decode_launch.iq2_blocks:a->decode_launch.q2_blocks):65535u;
+            const uint32_t capacity=GROUPED?(PACKED?
+                (SHARED?a->decode_launch.packed_shared_q2_blocks:a->decode_launch.packed_q2_blocks):
+                (SHARED?a->decode_launch.shared_q2_blocks:
+                 IQ2?a->decode_launch.iq2_blocks:a->decode_launch.q2_blocks)):65535u;
             const uint32_t blocks=(uint32_t)(needed>capacity?capacity:needed);
             lie_qwen4exp_decode::kernel<IQ2,false,GROUPED,SHARED,PACKED><<<blocks,128,0,stream>>>(
                 static_cast<const __nv_bfloat16 *>(a->x.data),
@@ -936,6 +961,10 @@ extern "C" lie_status lie_cuda_qwen4exp_gate_up_enqueue(
         }
         const size_t shared_bytes=aligned?policy.shared_bytes:
             (size_t)bm*PREFILL_K*sizeof(__nv_bfloat16);
+        if((!aligned||!packed)&&(!a->gate_weights.data||!a->up_weights.data)) {
+            if(e)std::snprintf(e->message,sizeof(e->message),"Packed-only gate/up requires aligned packed CUDA staging");
+            return LIE_UNSUPPORTED;
+        }
         auto launch=[&](auto block_rows,auto block_columns,auto shared_mode) {
             constexpr bool SHARED=decltype(shared_mode)::value;
             constexpr int BM=decltype(block_rows)::value,BN=decltype(block_columns)::value;
@@ -1014,7 +1043,9 @@ extern "C" lie_status lie_cuda_qwen4exp_gate_up_enqueue(
         auto launch=[&](auto grouped,auto shared_mode,auto packed_mode) {
         constexpr bool GROUPED=decltype(grouped)::value,SHARED=decltype(shared_mode)::value;
         constexpr bool PACKED=decltype(packed_mode)::value;
-        const uint32_t capacity=GROUPED?(SHARED?a->decode_launch.shared_gate_up_blocks:a->decode_launch.gate_up_blocks):65535u;
+        const uint32_t capacity=GROUPED?(PACKED?
+            (SHARED?a->decode_launch.packed_shared_gate_up_blocks:a->decode_launch.packed_gate_up_blocks):
+            (SHARED?a->decode_launch.shared_gate_up_blocks:a->decode_launch.gate_up_blocks)):65535u;
         const uint32_t blocks=(uint32_t)(needed>capacity?capacity:needed);
         lie_qwen4exp_decode::kernel<true,true,GROUPED,SHARED,PACKED><<<blocks,128,0,stream>>>(
             static_cast<const __nv_bfloat16 *>(a->x.data),

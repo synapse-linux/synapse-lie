@@ -718,6 +718,10 @@ lie_status lie_cuda_qwen4exp_runtime_create(
     s=lie_cuda_qwen4exp_weights_snapshot(weights,&weight_state,e);if(s!=LIE_OK)return s;
     if(!weight_state.loaded||weight_state.failed)
         return fail(e,LIE_INVALID,"Qwen4Exp runtime requires fully loaded original weights");
+    const uint32_t both_phases=(o->packed_gate_up_prefill?(o->packed_expert_decode&1u):0u)|
+        (o->packed_down_prefill?(o->packed_expert_decode&2u):0u);
+    if(weight_state.packed_resident&~both_phases)
+        return fail(e,LIE_INVALID,"Packed-only residency requires packed consumers in both phases");
 
     lie_cuda_qwen_state_options state_options={
         .capacity=o->context_capacity,.max_rows=o->max_rows,.kv_bits=o->kv_bits,

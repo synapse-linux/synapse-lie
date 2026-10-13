@@ -218,6 +218,17 @@ SP06 separately selects lossless packed gate/up or down decode with
 all-feature 8K/C1/TG256 comparison passes with identical output tokens:
 median prefill 887.701→888.194 and decode 8.114→9.120 tok/s. This is an
 opt-in 8K result; longer contexts and automatic policy remain SP16/17.
+The subsequent [SP01–SP06 correction](docs/DGX-SPARK.md#sp01sp06-correction-review--october-13-2026)
+loads a single lossless expert representation when both phases use packed
+operands, avoiding 34.10 GiB of duplicate raw GPU weights. Mixed-phase policies
+retain their raw fallback. It also fixes actual packed launch capacities,
+removes padded decode groups, reuses quantized register fragments and admits
+registered fused Q8 projections into the existing opt-in FP8 prefill cache.
+Seven ASan/UBSan tests and the complete CUDA fixture pass. Matched 8K/C1,
+KV8, TG256 medians improve **887.753→1018.771 PP (+14.76%)** and
+**9.107→9.319 TG (+2.33%)**. Sampled CUDA process peak falls76.70→44.43 GiB.
+Expanded FP8 prefill changes output tokens; quality/default acceptance remains
+open, so this is an end-to-end performance result, not an isolated TG gain.
 SP05 sizes expert async stages from the packed IQ2/Q2 bytes and fixes the
 shared-Q8 dynamic-memory allocation when packed prefill and shared fusion
 run together. On `.158`, a matched 8K all-compatible-feature benchmark keeps

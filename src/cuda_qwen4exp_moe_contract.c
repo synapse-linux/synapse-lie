@@ -33,7 +33,11 @@ static int overlaps(lie_cuda_span a, uint64_t an, lie_cuda_span b, uint64_t bn) 
 }
 static int view_shape(const lie_cuda_qwen4exp_tensor_view *v, uint32_t rank,
                       uint32_t type, const uint64_t *dims) {
-    if (!v || v->rank != rank || v->type != type || !v->encoded.data) return 0;
+    if (!v || v->rank != rank || v->type != type) return 0;
+    if(v->packed_only) {
+        if(v->encoded.data||v->encoded.bytes||v->packed_only!=
+           (type==LIE_GGUF_IQ2_XXS?LIE_EXPERT_PACK_IQ2_PAIR:LIE_EXPERT_PACK_Q2_DOWN))return 0;
+    } else if(!v->encoded.data)return 0;
     for (uint32_t i = 0; i < rank; ++i)
         if (v->dimensions[i] != dims[i]) return 0;
     return 1;
@@ -102,6 +106,8 @@ lie_status lie_cuda_qwen4exp_moe_plan(
     } else if(a->decode_launch.struct_bytes||a->decode_launch.iq2_blocks||
               a->decode_launch.q2_blocks||a->decode_launch.gate_up_blocks||
               a->decode_launch.shared_q2_blocks||a->decode_launch.shared_gate_up_blocks||
+              a->decode_launch.packed_q2_blocks||a->decode_launch.packed_gate_up_blocks||
+              a->decode_launch.packed_shared_q2_blocks||a->decode_launch.packed_shared_gate_up_blocks||
               a->decode_launch.device)
         return invalid(e,"Empty Qwen4Exp MoE decode launch must be all zero");
     const uint64_t router_dims[2] = {HIDDEN, ROUTED};
@@ -123,6 +129,9 @@ lie_status lie_cuda_qwen4exp_moe_plan(
        (a->shared_gate.type!=LIE_GGUF_Q8_0 || a->shared_up.type!=LIE_GGUF_Q8_0 ||
         a->shared_down.type!=LIE_GGUF_Q8_0))
         return invalid(e,"Fused Qwen4Exp shared expert requires original Q8_0 matrices");
+    if(((a->gate_experts.packed_only||a->up_experts.packed_only)&&!a->packed_gate_up.data)||
+       (a->down_experts.packed_only&&!a->packed_down.data))
+        return invalid(e,"Packed-only experts require their selected phase's packed loans");
 
     uint64_t id_rows, input_elements, router_bytes, shared_router_bytes;
     uint64_t iq2_weight_bytes, down_weight_bytes, shared_gate_bytes, shared_up_bytes,
@@ -224,7 +233,9 @@ lie_status lie_cuda_qwen4exp_moe_validate(
     };
     const uint64_t bytes[] = {
         s.input_bytes, s.router_weight_bytes, s.shared_router_weight_bytes,
-        s.gate_weight_bytes, s.up_weight_bytes, s.down_weight_bytes,
+        a->gate_experts.packed_only?0u:s.gate_weight_bytes,
+        a->up_experts.packed_only?0u:s.up_weight_bytes,
+        a->down_experts.packed_only?0u:s.down_weight_bytes,
         s.shared_gate_weight_bytes, s.shared_up_weight_bytes, s.shared_down_weight_bytes,
         s.router_logits_bytes, s.shared_logit_bytes, s.logits_bytes,
         s.expert_id_bytes, s.route_weight_bytes, s.routed_activation_bytes,
@@ -244,7 +255,7 @@ lie_status lie_cuda_qwen4exp_moe_validate(
         a->mode==LIE_CUDA_QMM_DECODE?4u:2u, 4u,4u,16u,16u
     };
     for (size_t i = 0; i < sizeof(spans) / sizeof(spans[0]); ++i) {
-        if(i>=sizeof(spans)/sizeof(spans[0])-3u&&!bytes[i]) {
+        if(((i>=3u&&i<=5u)||i>=sizeof(spans)/sizeof(spans[0])-3u)&&!bytes[i]) {
             if(spans[i].data||spans[i].bytes)
                 return invalid(e,"Empty Qwen4Exp MoE optional buffer must have no loan");
             continue;

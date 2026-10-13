@@ -168,35 +168,44 @@ template<bool IQ2,unsigned MATRICES,bool GROUPED,bool PACKED>
 __device__ __forceinline__ void compute(float (&acc)[MATRICES][4][GROUPED?4:2],
     const stage<IQ2,MATRICES,GROUPED> &s,unsigned group,unsigned lane) {
     constexpr unsigned GROUP=IQ2?32u:16u;
-    float dot[MATRICES][4][4]={};
     const unsigned t=lane&3u;
-    #pragma unroll
-    for(unsigned step=0;step<GROUP/16u;++step) {
-        /* Source decode stages each quad lane's contiguous GROUP/4 inputs.
-         * Adapt B's K coordinates to the same permutation, rather than
-         * staging a padded activation tile or transposing registers. */
-        uint32_t a[4]={word(s.x,step*2u),0u,word(s.x,step*2u+1u),0u};
-        if constexpr(GROUPED) {a[1]=word(s.xb,step*2u);a[3]=word(s.xb,step*2u+1u);}
-        #pragma unroll
-        for(unsigned m=0;m<MATRICES;++m)
-            #pragma unroll
-            for(unsigned j=0;j<4u;++j) {
-                const uint4 raw=s.raw[m][j];
-                const unsigned k=t*(GROUP/4u)+step*4u;
-                const unsigned b0=lie_bf16_vector::pack_pair(integer<IQ2,PACKED>(raw,k,group),integer<IQ2,PACKED>(raw,k+1u,group));
-                const unsigned b1=lie_bf16_vector::pack_pair(integer<IQ2,PACKED>(raw,k+2u,group),integer<IQ2,PACKED>(raw,k+3u,group));
-                qmm_frag::mma(dot[m][j],a,b0,b1);
-            }
-    }
+    /* Finish one independent N8 fragment before the next. Each output keeps
+     * the source MMA/FMA order, while only one dot fragment remains live.
+     * IQ2's lane consumes one codebook entry and sign byte for both K16 MMAs. */
     #pragma unroll
     for(unsigned m=0;m<MATRICES;++m)
         #pragma unroll
-        for(unsigned j=0;j<4u;++j)
+        for(unsigned j=0;j<4u;++j) {
+            float dot[4]={};
+            const uint4 raw=s.raw[m][j];
+            uint64_t magnitudes=0;unsigned signs=0;
+            if constexpr(IQ2) {
+                const unsigned code=(raw.x>>(t*8u))&255u;
+                magnitudes=__ldg(lie_qwen4exp_iq2xxs_grid+code);
+                const unsigned sign7=(raw.y>>(t*7u))&127u;
+                signs=sign7^((__popc(sign7)&1u)<<7u);
+            }
+            #pragma unroll
+            for(unsigned step=0;step<GROUP/16u;++step) {
+                uint32_t a[4]={word(s.x,step*2u),0u,word(s.x,step*2u+1u),0u};
+                if constexpr(GROUPED) {a[1]=word(s.xb,step*2u);a[3]=word(s.xb,step*2u+1u);}
+                float q[4];
+                #pragma unroll
+                for(unsigned v=0;v<4u;++v) {
+                    if constexpr(IQ2) {
+                        const unsigned at=step*4u+v;
+                        const float mag=(float)((magnitudes>>(at*8u))&255u);
+                        q[v]=(signs&(1u<<at))?-mag:mag;
+                    } else q[v]=integer<false,PACKED>(raw,t*4u+v,group);
+                }
+                qmm_frag::mma(dot,a,lie_bf16_vector::pack_pair(q[0],q[1]),
+                    lie_bf16_vector::pack_pair(q[2],q[3]));
+            }
             #pragma unroll
             for(unsigned v=0;v<(GROUPED?4u:2u);++v) {
                 const unsigned source=(t*2u+(v&1u))*4u;
                 const float scale=__shfl_sync(0xffffffffu,s.scale[m][j],source);
-                acc[m][j][v]=__fmaf_rn(dot[m][j][v],scale,acc[m][j][v]);
+                acc[m][j][v]=__fmaf_rn(dot[v],scale,acc[m][j][v]);
                 if constexpr(!IQ2) {
                     const float bias=__shfl_sync(0xffffffffu,s.bias[j],source);
                     float sum=s.sum;
@@ -204,6 +213,7 @@ __device__ __forceinline__ void compute(float (&acc)[MATRICES][4][GROUPED?4:2],
                     acc[m][j][v]=__fmaf_rn(sum,bias,acc[m][j][v]);
                 }
             }
+        }
 }
 
 /* The shared expert retains its original Q8_0 groups (F16 scale +32 I8).
@@ -339,7 +349,10 @@ __global__ void __launch_bounds__(WARPS*32u) kernel(
             const uint64_t expert=(uint64_t)(unsigned)id*output_rows*row_bytes;
             const uint64_t packed_expert=(uint64_t)(unsigned)id*(output_rows/32u)*
                 (physical_k/256u)*(IQ2?4224u:2688u);
-            const unsigned groups=physical_k/GROUP;
+            /* The final GGUF K256 block may contain padding (640 -> 768).
+             * Keep its physical row stride, but never load/MMA whole groups
+             * whose activations are outside the logical projection. */
+            const unsigned groups=(logical_k+GROUP-1u)/GROUP;
             #pragma unroll
             for(unsigned d=0;d<DEPTH;++d)if(d<groups)
                 load<IQ2,MATRICES,GROUPED,PACKED>(stages[d],row_x,row_b,v0,v1,

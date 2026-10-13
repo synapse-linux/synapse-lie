@@ -8,15 +8,16 @@
 extern "C" {
 #endif
 
-#define LIE_CUDA_QWEN4EXP_Q2_EXPERTS_ABI 8u
-#define LIE_CUDA_QWEN4EXP_EXPERT_LAUNCH_ABI 2u
+#define LIE_CUDA_QWEN4EXP_Q2_EXPERTS_ABI 9u
+#define LIE_CUDA_QWEN4EXP_EXPERT_LAUNCH_ABI 3u
 /* Prepared once by the current device/context owner before graph capture.
- * Capacities are specific to the original-format grouped-decode kernels;
- * they cannot be borrowed from the packed Spark expert kernels. */
+ * Each capacity belongs to its exact raw/packed and shared specialization. */
 typedef struct {
     uint32_t abi_version,struct_bytes;
     uint32_t iq2_blocks,q2_blocks,gate_up_blocks;
     uint32_t shared_q2_blocks,shared_gate_up_blocks;
+    uint32_t packed_q2_blocks,packed_gate_up_blocks;
+    uint32_t packed_shared_q2_blocks,packed_shared_gate_up_blocks;
     int32_t device;
 } lie_cuda_qwen4exp_expert_launch;
 enum { LIE_CUDA_QWEN4EXP_OUTPUT_ROWS_PER_CTA = 4u };
@@ -57,7 +58,8 @@ typedef struct {
      * Both fields zero retain the separate shared-expert path. */
     lie_cuda_span shared_weights;
     /* Optional SP02 lossless Q2_K down tile. Grouped prefill or SP06 decode
-     * reads it; the original Q2_K span remains mandatory for fallback. */
+     * reads it. An empty original span requires this packed loan and a
+     * supported packed launch; raw fallback then returns UNSUPPORTED. */
     lie_cuda_span packed_weights;
 } lie_cuda_qwen4exp_expert_args;
 typedef struct {
@@ -72,7 +74,7 @@ typedef struct {
     lie_cuda_expert_plan_sizes route_plan;
 } lie_cuda_qwen4exp_expert_sizes;
 
-#define LIE_CUDA_QWEN4EXP_GATE_UP_ABI 6u
+#define LIE_CUDA_QWEN4EXP_GATE_UP_ABI 7u
 typedef struct {
     uint32_t abi_version, struct_bytes;
     uint32_t rows, output_rows, physical_k, input_stride;
@@ -85,7 +87,8 @@ typedef struct {
     /* Either both original Q8_0 shared matrices, or both empty. */
     lie_cuda_span shared_gate_weights,shared_up_weights;
     /* Optional SP02 gate/up pair sidecar for grouped prefill or SP06 decode.
-     * Original spans remain mandatory for fallback. */
+     * Empty original spans require this packed loan; raw fallback is then
+     * unavailable. The caller must select packed consumers in both phases. */
     lie_cuda_span packed_gate_up;
 } lie_cuda_qwen4exp_gate_up_args;
 typedef struct {
@@ -98,7 +101,7 @@ typedef struct {
     lie_cuda_expert_plan_sizes route_plan;
 } lie_cuda_qwen4exp_gate_up_sizes;
 
-/* No device query in validation. Prepare queries occupancy of the five exact
+/* No device query in validation. Prepare queries occupancy of the nine exact
  * IQ2/Q2 kernels once; NULL setup retains per-call queries. The descriptor owns
  * no allocation or registry and remains valid only in the owner's context. */
 lie_status lie_cuda_qwen4exp_expert_launch_validate(

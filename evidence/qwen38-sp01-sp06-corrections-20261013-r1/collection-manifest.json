@@ -1,0 +1,49 @@
+{
+  "files": [
+    {
+      "path": "remote/prompt-8192.ids",
+      "bytes": 39853,
+      "sha256": "e41a833407759e0030bb6aba21fa7b1031dc37a0c0e5ab248356f403dae7f4d5"
+    },
+    {
+      "path": "remote/plan.json",
+      "bytes": 2143,
+      "sha256": "eeaa71d604e359bf72294162a891fddebc45faa0c128402183ba5845ed45d489"
+    },
+    {
+      "path": "remote/benchmark.sh",
+      "bytes": 719,
+      "sha256": "f41bdfa2d7b9829732ac90841304f3ba1d01ba8ff2f057846f36657c9c984292"
+    },
+    {
+      "path": "remote/admission.json",
+      "bytes": 339,
+      "sha256": "3c307ad4c5e64f6c1a10b2c96290dbd8cb69c1978850c32610d00d9fb7196d0b"
+    },
+    {
+      "path": "remote/window-result.json",
+      "bytes": 1560,
+      "sha256": "b7e63c446673b4aa49ca25145bdfa6a747e3d335778af245f4e9c17dea3967d2"
+    },
+    {
+      "path": "remote/build-window/start.json",
+      "bytes": 1692,
+      "sha256": "5c92b7a17a3327f8af7863a0a779dea917eb7670b7824562bdf48aac08419be5"
+    },
+    {
+      "path": "remote/build-window/observations.jsonl",
+      "bytes": 263670,
+      "sha256": "ddf7f132a452585ea5f0e7f295308a7af0304c2418f6850f5efd40403acbeff2"
+    },
+    {
+      "path": "remote/build-window/command.log",
+      "bytes": 146164,
+      "sha256": "923656917a581fee06de1b6b31cf40e17c3f963bb3df4f2a4d7cbee81f759870"
+    },
+    {
+      "path": "remote/build-window/result.json",
+      "bytes": 46491,
+      "sha256": "43b043b66479bb654a8078da59ae5b2052a9d8582261d72afb7cf17e6a22e0a3"
+    }
+  ]
+}

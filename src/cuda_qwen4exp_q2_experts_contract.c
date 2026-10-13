@@ -25,7 +25,9 @@ lie_status lie_cuda_qwen4exp_expert_launch_validate(
     const lie_cuda_qwen4exp_expert_launch *p,lie_error *e) {
     if(!p||p->abi_version!=LIE_CUDA_QWEN4EXP_EXPERT_LAUNCH_ABI||
        p->struct_bytes!=sizeof(*p)||!p->iq2_blocks||!p->q2_blocks||
-       !p->gate_up_blocks||!p->shared_q2_blocks||!p->shared_gate_up_blocks||p->device<0)
+       !p->gate_up_blocks||!p->shared_q2_blocks||!p->shared_gate_up_blocks||
+       !p->packed_q2_blocks||!p->packed_gate_up_blocks||
+       !p->packed_shared_q2_blocks||!p->packed_shared_gate_up_blocks||p->device<0)
         return invalid(e,"Invalid Qwen4Exp grouped-decode launch descriptor");
     return LIE_OK;
 }
@@ -162,7 +164,8 @@ lie_status lie_cuda_qwen4exp_expert_validate(
         if (st != LIE_OK) return st;
     }
     if (!a->stream || !span_valid(a->x, s.input_bytes, 2) ||
-        !span_valid(a->weights, s.weight_bytes, 2) ||
+        ((a->weights.data||!a->packed_weights.data)?
+         !span_valid(a->weights, s.weight_bytes, 2):a->weights.bytes!=0u) ||
         !span_valid(a->expert_ids, s.expert_id_bytes, 4) ||
         !span_valid(a->output, s.output_bytes, a->output_bf16 ? 2u : 4u) ||
         !span_valid(a->status, 4, 4) ||
@@ -171,7 +174,7 @@ lie_status lie_cuda_qwen4exp_expert_validate(
         return invalid(e, "Invalid Qwen4Exp Q2 expert stream or buffer span");
     const lie_cuda_span spans[] = {a->x, a->weights, a->expert_ids, a->output, a->status,
         a->shared_weights,a->packed_weights};
-    const uint64_t sizes[] = {s.input_bytes, s.weight_bytes, s.expert_id_bytes,
+    const uint64_t sizes[] = {s.input_bytes, a->weights.data?s.weight_bytes:0u, s.expert_id_bytes,
                               s.output_bytes, 4u, s.shared_weight_bytes,
                               s.packed_weight_bytes};
     for (size_t i = 0; i < sizeof(spans) / sizeof(spans[0]); ++i)
@@ -274,8 +277,10 @@ lie_status lie_cuda_qwen4exp_gate_up_validate(
         if (st != LIE_OK) return st;
     }
     if (!span_valid(a->x, s.input_bytes, 2u) ||
-        !span_valid(a->gate_weights, s.gate_weight_bytes, 2u) ||
-        !span_valid(a->up_weights, s.up_weight_bytes, 2u) ||
+        ((a->gate_weights.data||!a->packed_gate_up.data)?
+         !span_valid(a->gate_weights, s.gate_weight_bytes, 2u):a->gate_weights.bytes!=0u) ||
+        ((a->up_weights.data||!a->packed_gate_up.data)?
+         !span_valid(a->up_weights, s.up_weight_bytes, 2u):a->up_weights.bytes!=0u) ||
         !span_valid(a->expert_ids, s.expert_id_bytes, 4u) ||
         !span_valid(a->output, s.output_bytes, 2u) ||
         !span_valid(a->status, 4u, 4u) ||
@@ -288,7 +293,8 @@ lie_status lie_cuda_qwen4exp_gate_up_validate(
     const lie_cuda_span spans[] = {a->x, a->gate_weights, a->up_weights,
         a->expert_ids, a->output, a->status,a->shared_gate_weights,a->shared_up_weights,
         a->packed_gate_up};
-    const uint64_t sizes[] = {s.input_bytes, s.gate_weight_bytes, s.up_weight_bytes,
+    const uint64_t sizes[] = {s.input_bytes,a->gate_weights.data?s.gate_weight_bytes:0u,
+        a->up_weights.data?s.up_weight_bytes:0u,
         s.expert_id_bytes, s.output_bytes, 4u,s.shared_gate_weight_bytes,s.shared_up_weight_bytes,
         s.packed_gate_up_bytes};
     for (size_t i = 0; i < sizeof(spans) / sizeof(spans[0]); ++i)

@@ -121,7 +121,7 @@ int main(void) {
     assert(lie_cuda_qwen4exp_gate_up_plan(&gate_up,&gate_up_sizes,&error)==LIE_INVALID);
 
     const lie_cuda_qwen4exp_expert_launch prepared={
-        LIE_CUDA_QWEN4EXP_EXPERT_LAUNCH_ABI,sizeof(prepared),4u,8u,2u,3u,5u,0};
+        LIE_CUDA_QWEN4EXP_EXPERT_LAUNCH_ABI,sizeof(prepared),4u,8u,2u,3u,5u,8u,2u,3u,5u,0};
     grouped_plan.prefill=0u;grouped_plan.route_tile=0u;
     gate_up.grouped_prefill=0u;gate_up.grouped_decode=1u;
     gate_up.decode_launch=prepared;gate_up.route_plan=grouped_plan;

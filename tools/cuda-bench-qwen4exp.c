@@ -421,6 +421,7 @@ static lie_status execution_profile(FILE *out,lie_cuda_qwen4exp_weights *weights
         "\"fp8\":{\"budget_bytes\":%"PRIu64",\"resident_bytes\":%"PRIu64","
         "\"stages\":%"PRIu64",\"cache_hits\":%"PRIu64",\"budget_denials\":%"PRIu64","
         "\"stage_failures\":%"PRIu64"},\"packed_expert_bytes\":%"PRIu64","
+        "\"packed_resident_mask\":%u,\"weight_resident_bytes\":%"PRIu64","
         "\"packed_gate_up_prefill\":{\"direct_enqueues\":%"PRIu64","
         "\"capture_enqueues\":%"PRIu64"},"
         "\"packed_down_prefill\":{\"direct_enqueues\":%"PRIu64","
@@ -436,6 +437,7 @@ static lie_status execution_profile(FILE *out,lie_cuda_qwen4exp_weights *weights
         lie_cuda_qwen4exp_dense_q8_decode_profile(),p.overflow_calls,
         ws.fp8_prefill_budget_bytes,ws.fp8_prefill_bytes,p.fp8_stages,p.fp8_hits,
         p.fp8_budget_denials,p.fp8_stage_failures,ws.packed_expert_bytes,
+        ws.packed_resident,ws.resident_bytes,
         p.packed_gate_up_prefill.direct,p.packed_gate_up_prefill.captured,
         p.packed_down_prefill.direct,p.packed_down_prefill.captured,
         p.packed_gate_up_decode.direct,p.packed_gate_up_decode.captured,
@@ -650,8 +652,11 @@ int lie_antirez_q2_bench_main(int argc,char **argv) {
     /* Carry the resolved observed defaults into runtime creation too; the
      * runtime validates nonzero budgets independently of this plan. */
     o.memory_budget=budget;o.host_budget=host_budget;
-    lie_cuda_qwen4exp_weights_options wo={LIE_CUDA_QWEN4EXP_WEIGHTS_ABI,
-        sizeof(wo),budget,host_budget,o.fp8_prefill_budget};
+    lie_cuda_qwen4exp_weights_options wo={.abi_version=LIE_CUDA_QWEN4EXP_WEIGHTS_ABI,
+        .struct_bytes=sizeof(wo),.resident_budget_bytes=budget,
+        .metadata_budget_bytes=host_budget,.fp8_prefill_budget_bytes=o.fp8_prefill_budget};
+    wo.packed_resident=(o.packed_gate_up_prefill?(o.packed_expert_decode&1u):0u)|
+        (o.packed_down_prefill?(o.packed_expert_decode&2u):0u);
     lie_cuda_qwen4exp_weights_sizes wz;s=lie_cuda_qwen4exp_weights_plan(model,&wo,&wz,&e);
     if(s!=LIE_OK){diagnostic("weight plan",s,&e);result=2;goto done;}
     uint64_t per_state_device=budget/o.sessions,per_state_host=host_budget/o.sessions;
@@ -743,6 +748,10 @@ int lie_antirez_q2_bench_main(int argc,char **argv) {
         fputs("Packed down sidecars overflow the device memory estimate\n",stderr);
         result=2;goto done;
     }
+    /* Packed storage replaces the original device tensors when both phases
+     * use it. Mixed raw/packed phases retain the explicitly charged sidecar. */
+    if(wz.packed_resident_bytes>device_accounted) {result=2;goto done;}
+    device_accounted-=wz.packed_resident_bytes;
     uint64_t runtime_rows=(uint64_t)graph_rows*cfg->ple_heads;
     uint64_t runtime_ids=runtime_rows*sizeof(uint32_t);
     lie_qwen4exp_ple_pipeline_sizes pipeline_sizes={0};
@@ -803,6 +812,7 @@ int lie_antirez_q2_bench_main(int argc,char **argv) {
         "\"packed_gate_up_prefill\":%s,\"packed_gate_up_bytes\":%"PRIu64","
         "\"packed_down_prefill\":%s,\"packed_down_bytes\":%"PRIu64","
         "\"packed_expert_decode\":\"%s\","
+        "\"packed_resident_mask\":%u,\"replaced_raw_expert_bytes\":%"PRIu64","
         "\"state_device_bytes_per_session\":%"PRIu64","
         "\"state_device_bytes\":%"PRIu64",\"graph_device_bytes\":%"PRIu64","
         "\"known_device_bytes\":%"PRIu64",\"workspace_headroom_bytes\":%"PRIu64","
@@ -819,7 +829,8 @@ int lie_antirez_q2_bench_main(int argc,char **argv) {
         prompt_count,o.outputs,o.chunk,o.kv_bits,wz.resident_bytes,
         wz.fp8_prefill_budget_bytes,o.packed_gate_up_prefill?"true":"false",
         packed_gate_up_bytes,o.packed_down_prefill?"true":"false",
-        packed_down_bytes,(const char *[]) {"off","gate-up","down","both"}[o.packed_expert_decode],sz.device_bytes,
+        packed_down_bytes,(const char *[]) {"off","gate-up","down","both"}[o.packed_expert_decode],
+        wo.packed_resident,wz.packed_resident_bytes,sz.device_bytes,
         sz.device_bytes*o.sessions,gz.storage.device_bytes,device_accounted,
         workspace_headroom,host_accounted,
         observation.integrated?combined_accounted:UINT64_C(0),

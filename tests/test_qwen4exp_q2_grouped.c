@@ -311,11 +311,11 @@ static int run_quant_case_ex(cudaStream_t stream,int iq2,int output_bf16,
             .shared_expert_id=E,.input_per_route=1u,.output_bf16=(unsigned)output_bf16,
             .grouped_prefill=phase==1u||phase==3u,
             .grouped_decode=phase==2u||phase==4u,.stream=stream,.x=span(x),
-            .weights={(uint8_t *)w.data+weight_offset,wb},.expert_ids=span(ids),
+            .weights=phase>=3u?(lie_cuda_span){0}:(lie_cuda_span){(uint8_t *)w.data+weight_offset,wb},.expert_ids=span(ids),
             .output=span(out[phase]),.status=span(status[phase]),.route_plan=route,
             .packed_weights=(phase>=3u)?span(pw):(lie_cuda_span){0},
             .decode_launch=prepared_launch};
-        if(phase==2u||phase==4u)a.decode_launch.iq2_blocks=a.decode_launch.q2_blocks=1u;
+        if(phase==2u||phase==4u)a.decode_launch.iq2_blocks=a.decode_launch.q2_blocks=a.decode_launch.packed_q2_blocks=1u;
         if(!cuda_ok(cudaMemsetAsync(out[phase].data,0xff,ob,stream),"poison varied projection")||
            lie_cuda_qwen4exp_expert_enqueue(&a,&error)!=LIE_OK)goto done;
     }
@@ -497,6 +497,9 @@ static int run_gate_up_case(cudaStream_t stream, uint32_t varied,uint32_t route_
     const lie_cuda_qwen4exp_tensor_view up={
         .encoded=span(up_weights),.type=LIE_GGUF_IQ2_XXS,.rank=3,
         .dimensions={GATE_PHYSICAL_K,GATE_OUTPUT_ROWS,GATE_EXPERTS}};
+    lie_cuda_qwen4exp_tensor_view packed_gate=gate,packed_up=up;
+    packed_gate.encoded=packed_up.encoded=(lie_cuda_span){0};
+    packed_gate.packed_only=packed_up.packed_only=LIE_EXPERT_PACK_IQ2_PAIR;
     lie_cuda_qwen4exp_gate_up_args args={
         .abi_version=LIE_CUDA_QWEN4EXP_GATE_UP_ABI,
         .struct_bytes=sizeof(args),.rows=GATE_ROWS,
@@ -559,7 +562,7 @@ static int run_gate_up_case(cudaStream_t stream, uint32_t varied,uint32_t route_
         args.packed_gate_up=span(packed_gate_up);
         if(!cuda_ok(cudaMemsetAsync(grouped.data,0xff,grouped.bytes,stream),
                     "poison packed gate/up output") ||
-           lie_cuda_qwen4exp_gate_up_enqueue_views(&gate,&up,&args,&error)!=LIE_OK ||
+           lie_cuda_qwen4exp_gate_up_enqueue_views(&packed_gate,&packed_up,&args,&error)!=LIE_OK ||
            !cuda_ok(cudaStreamSynchronize(stream),"complete packed gate/up") ||
            !cuda_ok(cudaMemcpy(host_packed,grouped.data,output_bytes,
                     cudaMemcpyDeviceToHost),"copy packed gate/up output") ||
@@ -662,7 +665,7 @@ static int run_gate_up_case(cudaStream_t stream, uint32_t varied,uint32_t route_
     if(ok) {
         route.prefill=0u;route.route_tile=0u;
         args.grouped_prefill=0u;args.grouped_decode=1u;args.route_plan=route;
-        args.decode_launch=prepared_launch;args.decode_launch.gate_up_blocks=2u;
+        args.decode_launch=prepared_launch;args.decode_launch.gate_up_blocks=args.decode_launch.packed_gate_up_blocks=2u;
         args.output=span(grouped);args.status=span(grouped_status);
         ok=lie_cuda_experts_route_enqueue(&route,&error)==LIE_OK&&
             cuda_ok(cudaMemsetAsync(grouped.data,0xff,output_bytes,stream),"poison grouped decode")&&
@@ -676,7 +679,7 @@ static int run_gate_up_case(cudaStream_t stream, uint32_t varied,uint32_t route_
         args.packed_gate_up=span(packed_gate_up);
         ok=cuda_ok(cudaMemsetAsync(grouped.data,0xff,output_bytes,stream),
                 "poison packed grouped decode")&&
-            lie_cuda_qwen4exp_gate_up_enqueue_views(&gate,&up,&args,&error)==LIE_OK&&
+            lie_cuda_qwen4exp_gate_up_enqueue_views(&packed_gate,&packed_up,&args,&error)==LIE_OK&&
             cuda_ok(cudaStreamSynchronize(stream),"complete packed grouped decode")&&
             cuda_ok(cudaMemcpy(host_grouped,grouped.data,output_bytes,cudaMemcpyDeviceToHost),
                 "copy packed grouped decode")&&
@@ -685,7 +688,7 @@ static int run_gate_up_case(cudaStream_t stream, uint32_t varied,uint32_t route_
             args.grouped_decode=0u;args.route_plan=(lie_cuda_expert_plan){0};
             ok=cuda_ok(cudaMemsetAsync(grouped.data,0xff,output_bytes,stream),
                     "poison packed direct decode")&&
-                lie_cuda_qwen4exp_gate_up_enqueue_views(&gate,&up,&args,&error)==LIE_OK&&
+                lie_cuda_qwen4exp_gate_up_enqueue_views(&packed_gate,&packed_up,&args,&error)==LIE_OK&&
                 cuda_ok(cudaStreamSynchronize(stream),"complete packed direct decode")&&
                 cuda_ok(cudaMemcpy(host_grouped,grouped.data,output_bytes,cudaMemcpyDeviceToHost),
                     "copy packed direct decode")&&
@@ -856,7 +859,7 @@ static int run_shared_q8_case(cudaStream_t stream,int gate,unsigned rows,
                 if(fused) {
                     a.shared_gate_weights=(lie_cuda_span){(uint8_t *)shared[0].data+2u,sb};
                     a.shared_up_weights=(lie_cuda_span){(uint8_t *)shared[1].data+2u,sb};
-                    a.decode_launch.shared_gate_up_blocks=2u;
+                    a.decode_launch.shared_gate_up_blocks=a.decode_launch.packed_shared_gate_up_blocks=2u;
                 }
                 if(lie_cuda_qwen4exp_gate_up_enqueue(&a,&e)!=LIE_OK)goto done;
             } else {
@@ -869,7 +872,7 @@ static int run_shared_q8_case(cudaStream_t stream,int gate,unsigned rows,
                     .output=dest,.status=span(status),.route_plan=route,.decode_launch=prepared_launch};
                 if(fused) {
                     a.shared_weights=(lie_cuda_span){(uint8_t *)shared[0].data+2u,sb};
-                    a.decode_launch.shared_q2_blocks=2u;
+                    a.decode_launch.shared_q2_blocks=a.decode_launch.packed_shared_q2_blocks=2u;
                 }
                 if(lie_cuda_qwen4exp_expert_enqueue(&a,&e)!=LIE_OK)goto done;
             }

@@ -78,7 +78,9 @@ static lie_status stage_source(const lie_cuda_qwen4exp_weights *weights,
     lie_status s=lie_cuda_qwen4exp_weights_view(weights,source->tensor,&view,e);
     if (s!=LIE_OK) return s;
     const lie_gguf_tensor_info *info=source->tensor->info;
-    if (!view.encoded.data || view.encoded.bytes!=info->data_bytes ||
+    if ((view.packed_only?
+         ((source->encoding!=BIND_IQ2&&source->encoding!=BIND_Q2K)||view.encoded.data||view.encoded.bytes):
+         (!view.encoded.data || view.encoded.bytes!=info->data_bytes)) ||
         view.type!=info->type ||
         view.rank!=info->rank || memcmp(view.dimensions,info->dimensions,
             sizeof(view.dimensions))!=0)

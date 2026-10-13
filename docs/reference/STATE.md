@@ -735,3 +735,15 @@ publishes `retired`. The retained consumer accepts CLOSED demand and continues
 until semantic TURN_END; it neither treats that interval as a collection error
 nor declares the response complete early. This rule also applies after the
 creating background stream disconnects. Invalid credit operations remain errors.
+
+## Spark lossless packed weight residency
+
+The original GGUF remains read-only and is separate from request/KV state.
+When both numerical phases select a packed expert loader, the weight owner
+can retain only that lossless packed representation. Typed original metadata
+remains available, but raw device spans are empty and cannot be used as a
+fallback. Mixed-phase ownership retains both representations and charges both.
+The runtime rejects incompatible phase policies before creating its state or
+graphs. Weight loans outlive all request graphs and consumers; checked close
+retains unreleased allocations after a retirement failure. No KV/SSD policy
+or reactive submission-owner count changes with this optimization.
