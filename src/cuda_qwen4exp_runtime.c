@@ -1869,6 +1869,68 @@ lie_status lie_cuda_qwen4exp_runtime_snapshot(
     return LIE_OK;
 }
 
+lie_status lie_cuda_qwen4exp_runtime_checkpoint_state(
+    lie_cuda_qwen4exp_runtime *r,lie_cuda_qwen_state **out,lie_error *e) {
+    lie_status s=owner(r,e);if(s!=LIE_OK)return s;
+    if(!out||r->state_slots!=1u||r->sampling_active||
+       (r->phase!=LIE_QWEN4EXP_RUNTIME_IDLE&&r->phase!=LIE_QWEN4EXP_RUNTIME_READY))
+        return fail(e,LIE_UNSUPPORTED,"Qwen4Exp checkpoint requires a retired single-State window");
+    *out=r->states[0];return LIE_OK;
+}
+
+static lie_status checkpoint_logits(lie_cuda_qwen4exp_runtime *r,
+    float *values,size_t count,int restore,lie_error *e) {
+    lie_status s=owner(r,e);if(s!=LIE_OK)return s;
+    if(!values||count!=r->vocabulary||r->state_slots!=1u||r->sampling_active||
+       (restore?r->phase!=LIE_QWEN4EXP_RUNTIME_IDLE:
+        r->phase!=LIE_QWEN4EXP_RUNTIME_READY||!r->committed||!r->wants_logits)||
+       !r->compute.head.logits.data)
+        return fail(e,LIE_INVALID,"Qwen4Exp checkpoint logits are not available");
+    const size_t stride=r->compute.head.output_f32?sizeof(float):sizeof(uint16_t);
+    if(count>SIZE_MAX/stride||r->compute.head.logits.bytes<count*stride)
+        return fail(e,LIE_INVALID,"Qwen4Exp checkpoint logits extent mismatch");
+    if(r->compute.head.output_f32) {
+        s=cuda_ok(cudaMemcpy(restore?r->compute.head.logits.data:values,
+            restore?values:r->compute.head.logits.data,count*sizeof(float),
+            restore?cudaMemcpyHostToDevice:cudaMemcpyDeviceToHost),e);
+    } else {
+        uint16_t *bf16=malloc(count*sizeof(*bf16));
+        if(!bf16)return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp checkpoint logits staging allocation failed");
+        if(restore) {
+            for(size_t i=0;i<count;++i) {
+                uint32_t bits;memcpy(&bits,&values[i],sizeof(bits));
+                if(bits&UINT32_C(0xffff)) {free(bf16);
+                    return fail(e,LIE_INVALID,"Qwen4Exp checkpoint logits are not exact BF16 values");}
+                bf16[i]=(uint16_t)(bits>>16);
+            }
+        }
+        s=cuda_ok(cudaMemcpy(restore?r->compute.head.logits.data:bf16,
+            restore?bf16:r->compute.head.logits.data,count*sizeof(*bf16),
+            restore?cudaMemcpyHostToDevice:cudaMemcpyDeviceToHost),e);
+        if(s==LIE_OK&&!restore)for(size_t i=0;i<count;++i) {
+            uint32_t bits=(uint32_t)bf16[i]<<16;
+            memcpy(&values[i],&bits,sizeof(bits));
+        }
+        free(bf16);
+    }
+    if(s!=LIE_OK){r->phase=LIE_QWEN4EXP_RUNTIME_FAILED;return s;}
+    if(restore) {
+        r->phase=LIE_QWEN4EXP_RUNTIME_READY;r->committed=1u;
+        r->wants_logits=1u;r->mode=LIE_CUDA_QMM_PREFILL;
+        r->compute_done=1u;
+    }
+    return LIE_OK;
+}
+
+lie_status lie_cuda_qwen4exp_runtime_checkpoint_logits_read(
+    lie_cuda_qwen4exp_runtime *r,float *values,size_t count,lie_error *e) {
+    return checkpoint_logits(r,values,count,0,e);
+}
+lie_status lie_cuda_qwen4exp_runtime_checkpoint_logits_write(
+    lie_cuda_qwen4exp_runtime *r,const float *values,size_t count,lie_error *e) {
+    return checkpoint_logits(r,(float *)values,count,1,e);
+}
+
 static lie_status graph_close(lie_cuda_qwen4exp_runtime *r,lie_error *e) {
     if(r->graph_context) {
         lie_status s=lie_cuda_graph_context_abort(r->graph_context,e);

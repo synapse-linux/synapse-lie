@@ -533,13 +533,12 @@ higher concurrency and larger contexts increase memory requirements.
 ## KV cache in RAM and on disk
 
 These checkpoint options require a model provider that exposes complete prefix
-state (`prefix_state=true` in `/actuator/llm`). The current DGX Spark
-`qwen4exp-cuda` provider reports `prefix_state=false` and `state_format=none`:
-it keeps KV8 for the active request but cannot save or restore the complete
-hybrid state across requests. Its service therefore sets
-`--kv-cache-ram-mb 0` and leaves `--kv-disk-dir` unset; attempting either
-checkpoint cache is refused at admission. SSD checkpoint support in the shared
-core does not by itself provide this model state binding.
+state (`prefix_state=true` in `/actuator/llm`). The DGX Spark `qwen4exp-cuda`
+provider now saves and restores completed text-prefill frontiers, including
+KV8, recurrent and convolution banks, PLE tails, token history and final
+logits. Its state format is `qwen4exp-cuda-aligned-v1`. A frontier after decode
+is skipped because the pending recurrent cycle is not yet checkpointed. This
+does not interrupt inference. MTP and vision remain separate capabilities.
 
 RAM retention uses a lazily allocated 4 GiB budget by default. Use
 `--kv-cache-ram-mb 0` to disable it, or a larger value for more retained
@@ -550,10 +549,11 @@ To persist KV checkpoints on disk, add these options to the server command:
 
 ```sh
 --kv-disk-dir /absolute/path/to/lie-cache \
---kv-disk-space-mb 16384 --kv-disk-staging-mb 8192
+--kv-disk-space-mb 81920 --kv-disk-staging-mb 8192
 ```
 
 LIE creates the final private directory; its parent must already exist.
+The example sets an 80 GiB SSD quota (81,920 MiB), not a preallocation.
 The directory holds LIE-owned checkpoints. Its quota limits retained disk usage;
 the staging budget bounds in-flight state transfers. Keep enough staging space
 for one checkpoint. RAM and SSD can be enabled independently. SSD persistence
@@ -561,6 +561,13 @@ is **off unless explicitly configured**. Experimental MTP follows the same
 cache defaults when its provider admits complete predictor state; see the
 [MTP guide](../development/MTP.md#cache-and-remaining-gates) for configuration
 and qualification limits.
+
+For a 256K-token Spark server, use `--context 262144 --prefill-chunk 2048`
+with the SSD options above. The original Q2 model has a verified 2,048-token
+SSD reuse at this configured context; a complete 256K-token prefill and
+cross-process restart have not been qualified by that check. Cold prompts
+still require prefill. RAM retention stays at its 4 GiB default unless
+`--kv-cache-ram-mb` changes it.
 
 All `--kv-*` options configure inference state, never model weights. Budget
 options ending in `-mb` use binary MiB (1,048,576 bytes). These names also apply

@@ -866,14 +866,20 @@ static lie_status cache_step(lie_core *w,lie_job *j,bool restore,lie_cache_reaso
     lie_status rc=restore?lie_prefix_cache_restore_scope(&w->cache,j->sequence,j->prompt,steering_restore_limit(j),w->options.cache_policy.enabled?1:j->prefill.chunk_tokens,j->request.cache.flags,j->cache_scope,&reused,error):
         lie_prefix_cache_capture_scope(&w->cache,j->sequence,tokens,frontier,w->options.cache_policy.enabled?&metadata:NULL,
                                         w->options.cache_policy.enabled&&frontier>j->tokens?j->tokens:0,j->request.cache.flags,j->cache_scope,error);
+    /* A provider may decline a particular live frontier (for example a
+     * decode-pending cycle) while still supporting completed prefill state.
+     * This is a skipped checkpoint, never a failed inference request. */
+    if(!restore&&rc==LIE_UNSUPPORTED){++w->cache.info.skipped;rc=LIE_OK;goto capture_done;}
     if(!restore&&rc==LIE_OK&&w->store){
         lie_state *state=lie_prefix_cache_find_scope(&w->cache,tokens,frontier,j->cache_scope),*temporary=NULL;
         if(!state){lie_state_layout layout;uint64_t bytes=0;
             rc=lie_state_plan(j->sequence,&layout,&bytes,error);
+            if(rc==LIE_UNSUPPORTED){rc=LIE_OK;goto capture_done;}
             if(rc==LIE_OK&&layout.token_count!=frontier){rc=LIE_BACKEND_FAILED;snprintf(error->message,sizeof(error->message),"SSD capture token frontier mismatch");}
             if(rc==LIE_OK&&lie_store_can_write(w->store,bytes)){
                 rc=lie_state_capture(j->sequence,&layout,w->options.ssd.staging_bytes,&temporary,error);
                 if(rc==LIE_RESOURCE_LIMIT)rc=LIE_OK;
+                if(rc==LIE_UNSUPPORTED){++w->cache.info.skipped;rc=LIE_OK;goto capture_done;}
                 if(temporary&&(!lie_state_scope_equal(temporary,j->cache_scope)||memcmp(lie_state_tokens(temporary),tokens,frontier*sizeof(*tokens)))){
                     lie_state_destroy(&temporary);rc=LIE_BACKEND_FAILED;snprintf(error->message,sizeof(error->message),"SSD capture token contents mismatch");}
                 if(temporary)(void)lie_state_compress(&temporary,w->options.ssd.staging_bytes);
@@ -884,6 +890,7 @@ static lie_status cache_step(lie_core *w,lie_job *j,bool restore,lie_cache_reaso
                                              w->options.cache_policy.enabled&&frontier>j->tokens?j->tokens:0,j->request.cache.flags);
         lie_state_destroy(&temporary);
     }
+capture_done:
     bool b=clock_ns(&end);
     pthread_mutex_lock(&j->gate);
     if(!a||!b||end<start)j->info.timing_valid=false;
@@ -1391,9 +1398,10 @@ static bool step(lie_core *w, size_t index) {
     j->ssd_ticket =
         j->text_lookup
             ? lie_store_read_text_scoped_key(w->store, key, key_bytes,
-                                      j->prefill.chunk_tokens, j->request.cache.flags,j->cache_scope)
+                                      w->options.cache_policy.enabled?1u:j->prefill.chunk_tokens,
+                                      j->request.cache.flags,j->cache_scope)
             : lie_store_read_scoped_key(w->store, j->prompt, steering_restore_limit(j),
-                                        j->prefill.chunk_tokens,
+                                        w->options.cache_policy.enabled?1u:j->prefill.chunk_tokens,
                                         j->request.cache.flags, j->cache_scope);
     if (j->ssd_ticket)
       return true;

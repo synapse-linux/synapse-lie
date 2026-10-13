@@ -266,7 +266,11 @@ static lie_state *read_state(lie_store *s){
         lie_state *state=fd<0?NULL:lie_state_file_read(fd,&s->identity,s->domain,s->info.staging_budget_bytes-input,&s->cancel);
         if(fd>=0)close(fd);
         if(state){const lie_state_layout *l=lie_state_description(state);
-            if(!lie_state_scope_equal(state,s->scope)||l->token_count!=e->tokens||l->prefill_chunk!=s->chunk||
+            /* chunk=1 is the DS4 continuation policy: unaligned stored
+             * frontiers may be extended. The provider still validates the
+             * saved actual chunk geometry before any device upload. */
+            if(!lie_state_scope_equal(state,s->scope)||l->token_count!=e->tokens||
+               (s->chunk!=1u&&l->prefill_chunk!=s->chunk)||
                (!s->text&&memcmp(lie_state_tokens(state),s->tokens,e->tokens*sizeof(*s->tokens))))lie_state_destroy(&state);
         }
         if(state&&!lie_cache_metadata_copy(&s->metadata,&e->metadata))lie_state_destroy(&state);

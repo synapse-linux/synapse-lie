@@ -486,6 +486,7 @@ lie_status lie_gguf_file_check(const lie_gguf_file *f, lie_error *e) {
     if (!f || f->fd < 0) return error(e, LIE_INVALID, "Missing GGUF file");
     return unchanged(f) ? LIE_OK : error(e, LIE_BACKEND_FAILED, "Pinned GGUF file changed");
 }
+int lie_gguf_file_fd(const lie_gguf_file *f) { return f ? f->fd : -1; }
 
 lie_status lie_gguf_file_stats(const lie_gguf_file *f, lie_gguf_stats *out, lie_error *e) {
     if (!f || !out) return error(e, LIE_INVALID, "Missing GGUF statistics destination");

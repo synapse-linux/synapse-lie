@@ -1836,6 +1836,10 @@ if(LIE_CUDA_KERNELS)
   target_link_libraries(lie_cuda_qwen_state PUBLIC lie_cuda_memory)
   target_include_directories(lie_cuda_qwen_state PUBLIC include)
   target_link_libraries(lie_cuda_qwen_state PUBLIC lie_cuda_qwen_state_contract lie_cuda_qwen_cycle_contract lie_cuda_gdn_cycle CUDA::cudart Threads::Threads)
+  add_library(lie_cuda_qwen_checkpoint STATIC src/cuda_qwen_checkpoint.c)
+  target_compile_features(lie_cuda_qwen_checkpoint PUBLIC c_std_17)
+  target_include_directories(lie_cuda_qwen_checkpoint PUBLIC include PRIVATE src)
+  target_link_libraries(lie_cuda_qwen_checkpoint PUBLIC lie_cuda_qwen_state lie_state CUDA::cudart Threads::Threads)
   add_library(lie_cuda_qwen4exp_state STATIC
     src/cuda_qwen4exp_state.c src/cuda_qwen4exp_state_bind.c
     src/cuda_qwen4exp_ple_rows.c src/cuda_qwen4exp_ple_stage.c
@@ -2234,7 +2238,7 @@ if(LIE_CUDA_KERNELS)
   target_compile_features(lie_cuda_qwen4exp_executor PUBLIC c_std_17)
   target_include_directories(lie_cuda_qwen4exp_executor PUBLIC include)
   target_link_libraries(lie_cuda_qwen4exp_executor PUBLIC lie_cuda_qwen4exp_admission
-    lie_qwen_gguf_tokenizer lie_qwen_chat lie_dispatch Threads::Threads)
+    lie_cuda_qwen_checkpoint lie_store lie_qwen_gguf_tokenizer lie_qwen_chat lie_dispatch Threads::Threads)
   if(LIE_CORE_ONLY)
     set(q2_bench_target synapse-lie-bench)
   else()

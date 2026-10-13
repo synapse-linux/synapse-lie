@@ -53,6 +53,9 @@ typedef struct {
 lie_status lie_gguf_open(const char *, lie_gguf_file **, lie_error *);
 void lie_gguf_close(lie_gguf_file **);
 lie_status lie_gguf_file_check(const lie_gguf_file *, lie_error *);
+/* Borrowed read-only descriptor for complete SSD identity hashing. Its inode
+ * remains pinned until lie_gguf_close; callers must not seek, write or close. */
+int lie_gguf_file_fd(const lie_gguf_file *);
 lie_status lie_gguf_file_stats(const lie_gguf_file *, lie_gguf_stats *, lie_error *);
 size_t lie_gguf_tensor_count(const lie_gguf_file *);
 const lie_gguf_tensor_info *lie_gguf_tensor_at(const lie_gguf_file *, size_t);

@@ -68,8 +68,6 @@ lie_status lie_sequence_sampling_logits(lie_sequence *s UNUSED, float *p UNUSED,
 
 
 
-int lie_backend_prefix_state_supported(void) { return 0; }
-const char *lie_backend_state_format(void) { return "none"; }
 lie_status lie_model_attention_dispatch_snapshot(lie_model *m UNUSED,
     lie_attention_dispatch_info *out,lie_error *e) {
   if(!out||out->abi_version!=LIE_ATTENTION_DISPATCH_ABI||out->struct_bytes!=sizeof(*out)) {
@@ -79,12 +77,7 @@ lie_status lie_model_attention_dispatch_snapshot(lie_model *m UNUSED,
   lie_attention_dispatch_info_init(out);
   return LIE_OK;
 }
-lie_status lie_model_state_identity(lie_model *m UNUSED,lie_state_identity *id UNUSED,uint64_t *d UNUSED,lie_error *e){return unavailable(e);}
-lie_status lie_sequence_state_describe(lie_sequence *s UNUSED,const lie_state_layout *from UNUSED,lie_state_layout *out UNUSED,lie_error *e) { return unavailable(e); }
-lie_status lie_sequence_state_read(lie_sequence *s UNUSED,const lie_state_layout *l UNUSED,void *p UNUSED,size_t n UNUSED,lie_error *e) { return unavailable(e); }
-lie_status lie_sequence_state_write(lie_sequence *s UNUSED,const lie_state_layout *l UNUSED,const void *p UNUSED,size_t n UNUSED,lie_error *e) { return unavailable(e); }
 
-lie_status lie_model_chat_anchor(lie_model *m UNUSED,const int32_t *t UNUSED,size_t n UNUSED,size_t *o UNUSED,lie_error *e){return unavailable(e);}
 
 lie_status lie_backend_open_mtp(const char *p UNUSED,const lie_model_options *o UNUSED,uint32_t w UNUSED,const char *d UNUSED,uint32_t n UNUSED,lie_model **m UNUSED,lie_error *e){return unavailable(e);}
 lie_status lie_sequences_decode_mtp(lie_sequence *const *s UNUSED,const uint32_t *l UNUSED,size_t n UNUSED,lie_mtp_outcome *o UNUSED,lie_error *e){return unavailable(e);}
@@ -110,4 +103,3 @@ lie_status lie_sequence_configure_steering(lie_sequence *s UNUSED,const lie_stee
 lie_status lie_sequence_change_steering(lie_sequence *s UNUSED,const lie_steering_settings *o UNUSED,lie_error *e){return unavailable(e);}
 lie_status lie_sequence_steering_info(lie_sequence *s UNUSED,lie_steering_policy_info *o UNUSED,lie_error *e){return unavailable(e);}
 lie_status lie_sequence_steering_cache_scope(lie_sequence *s UNUSED,const unsigned char in[32] UNUSED,unsigned char out[32] UNUSED,lie_error *e){return unavailable(e);}
-

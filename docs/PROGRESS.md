@@ -2,6 +2,45 @@
 
 # Development progress
 
+## Qwen CUDA reusable prefix state — October 14, 2026
+
+The shared C17 core now binds the Qwen4Exp CUDA provider to RAM and opt-in
+SSD prefix checkpoints. The provider records a completed text-prefill frontier:
+physical token IDs, exact final logits, GDN recurrent/convolution banks, PLE
+tails, n-gram history, quantized attention K/V with scales, sparse keys and
+pooled indices. A decode-pending frontier is skipped without failing the
+request. The SSD model identity includes the original GGUF payload, runtime
+policy and CUDA device. The storage policy remains in the shared core, not HTTP.
+
+An exclusive original-Q2 test on `.158` configured context262144, chunk2048,
+RAM cache disabled and SSD quota81920 MiB. Two identical 2,048-token requests
+produced identical output. The first wrote a 266,915,616-byte checkpoint;
+the second read it with `ssd_cached_tokens=2048`, `prefill_calls=0`, SSD hit1
+and zero SSD errors. End-to-end request wall time was4.29 s then0.23 s;
+the cold request included2.06 s checkpoint capture. These are one-prompt
+functional timings, not a long-context throughput benchmark. The run exited0,
+removed its container and released the original `.158` lease. Result SHA256
+`1fd920676cf40f42435d2cd7068e4d1566b2033734c747665986df7df94fef64`;
+local evidence: `evidence/qwen38-kv-cache-20261014-r1/r12/`.
+
+Focused CTest and ASan/UBSan cache/core tests pass. LeakSanitizer was disabled
+for the sanitizer run because this execution environment traces child
+processes. A full 256K prefill, persistent restore after restart, Pi
+multi-turn reuse and extended output equivalence still need qualification.
+
+The same binary is serving on `.156` at `http://192.168.5.156:8000` under
+`synapse-lie-qwen-156-kv80-r4.service` with 256K configured context, a 4 GiB
+RAM cache and an 80 GiB SSD quota. `/v1/models` and the management API report
+the ready original-Q2 model and both caches enabled. Its first direct 2,048-token
+API request completed with one prefill call at 1,026.18 tok/s, one output token,
+and 2.13 s spent capturing the checkpoint. A repeated request was cancelled
+while queued behind a concurrent Pi request (`max-active=1`); the running Pi
+request was left untouched. This service check does not establish a `.156` cache
+hit. The live service retains its own thermal observer and lease; it is not a
+completed/retired GPU window. Local plan and response are under
+`evidence/qwen38-kv-cache-20261014-r1/service-156-r4/`.
+
+
 ## .156 ACPI guard100 and HTTP prefill — October 13, 2026
 
 The owner raised the .156 service ACPI sensor guard from85 to100°C. The
