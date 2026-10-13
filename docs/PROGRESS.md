@@ -12555,6 +12555,17 @@ expert buckets and executes one uniform eight-tile chain, leaving live
 output emission and ordinary AR decode unchanged. The candidate compiles
 GPU-masked on `.155`; the target keeps 32 static WMMA and no spills, with
 143→189 VGPR. The new OFF control has a byte-identical selected device
-body to the measured 467.560 PP profile. Two focused CTests pass. This is
-source/static progress only; model PP/TG and quality are not yet measured.
+body to the measured 467.560 PP profile. Two focused CTests pass. The
+subsequent `.157` original-Q2 16K C1 ABBA window completed four model
+requests and independent review with exit 0; all 47 hashes verify.
+Whole-request PP fell **467.721→414.967 tok/s (−11.279%)** with both
+candidates below both controls; ordinary AR TG was **14.478→14.479 tok/s**.
+The four output-ID sequences match as diagnostics. Uniform tiles stay OFF.
+Strong closure SHA256 is
+`5fe61c86ea3dc40a211ab9f9ff99a5d07d4731fe4a25a9e00b7775f5b5ab53a5`;
+five-FD release SHA256 is
+`4c4b0920fda1fb0ba353addef68d74ec5b8652c8f9be7bf085e2cfd457e4cfd7`.
+External verification exited 0 with no owned processes, empty KFD, free
+ports 8000/19880, unchanged model stat and all five original locks free.
+No `.157` GLM job or future grant remains.
 [Candidate and limits](GLM53-IQ2-UNIFORM-TILES.md).

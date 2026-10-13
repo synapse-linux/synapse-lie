@@ -6698,3 +6698,21 @@ ports 8000/19880 free, unchanged model stat and all five original locks
 reacquired/released. No GLM job, FD, lease, waiter, reservation or future
 grant remains on `.157`. A later window needs fresh admission.
 [Result](../config/glm53-iq2-act-xor-core16k-157-20261013-r1-results.json).
+
+The following `glm53-iq2-uniform-tiles-core16k-157-20261013-r1` used frozen
+plan SHA256 `b1b020404a3e97f76eafb0d6fea6735456afb1bd618bdf24f2f0bba86184751f`.
+Q2/main supplied a plan-bound non-use declaration; the three peer START
+and FINE notices were delivered through `codex queue`. Runtime acquired
+all five original FDs before stage and verified the previous GLM XOR
+release. Two masked preflights, four original-model 16K ABBA commands and
+independent review exited 0. All 47 collection hashes verify locally.
+Matched PP was 467.721→414.967 tok/s and AR TG 14.478→14.479 tok/s.
+Strong closure SHA256 is
+`5fe61c86ea3dc40a211ab9f9ff99a5d07d4731fe4a25a9e00b7775f5b5ab53a5`;
+five-FD release SHA256 is
+`4c4b0920fda1fb0ba353addef68d74ec5b8652c8f9be7bf085e2cfd457e4cfd7`.
+The external checker exited 0: two empty owned-process scans, empty KFD,
+ports 8000/19880 free, unchanged model stat and all five original locks
+reacquired/released. No GLM job, FD, lease, waiter, reservation or future
+grant remains on `.157`; a new GPU window needs fresh coordination.
+[Result](../config/glm53-iq2-uniform-tiles-core16k-157-20261013-r1-results.json).
