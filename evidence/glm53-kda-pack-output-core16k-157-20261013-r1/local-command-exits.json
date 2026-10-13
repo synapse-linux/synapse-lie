@@ -1,0 +1,33 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "commands": [
+    {
+      "exit_code": 127,
+      "failure": "Remote fish parsed an unquoted Python one-liner; no stage, model access or GPU operation occurred.",
+      "kind": "initial_read_only_remote_preflight"
+    },
+    {
+      "exit_code": 0,
+      "kind": "corrected_read_only_remote_preflight"
+    },
+    {
+      "exit_code": 0,
+      "kind": "gpu_window_runner_ssh"
+    },
+    {
+      "exit_code": 0,
+      "kind": "external_keeper_release_verification"
+    },
+    {
+      "exit_code": 0,
+      "kind": "remote_evidence_copy"
+    },
+    {
+      "exit_code": 0,
+      "kind": "named_profile_cmake_script_validation"
+    }
+  ],
+  "limits": "The first failed command was a read-only shell quoting error corrected before admission; its output remains in the tool transcript.",
+  "run_id": "glm53-kda-pack-output-core16k-157-20261013-r1",
+  "schema": "synapse-lie.glm53-kda-pack-output-local-command-exits.v1"
+}
