@@ -1,5 +1,17 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark native Q8 pair window — October 13, 2026
+
+Plan `36762a2f32ddd7abef88031110849922acf879c0bdb32c603b755eec5731bc24` completed build, exhaustive pair/dense
+numeric checks and complete fixed2048 comparison with exit0. Collected
+hashes verify; independent closure
+`0fcbc40a01d4fa361b7b1f14c3e35349c092a64128ea7e8d931157b761371828` confirms two empty owned-resource/
+compute scans, unchanged model metadata and released original66306:35395086
+lease. Maximum59°C, fan step5/12, zero violations. No .157 use, payload hash,
+model conversion, foreign process termination, remaining owned job or
+reservation, or future grant. A later window requires fresh admission.
+
+
 ## Dedicated Spark source-tile Q8 window — October 13, 2026
 
 Frozen plan `43cdc12c5180dbd44c7edd03a8d5b052177293e63dfe6a0eb7881eb3ee2e7bf8` completed CUDA build,

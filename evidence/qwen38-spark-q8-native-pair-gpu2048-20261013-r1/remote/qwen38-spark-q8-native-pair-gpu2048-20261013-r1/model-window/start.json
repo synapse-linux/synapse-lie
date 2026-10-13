@@ -1,0 +1,64 @@
+{
+  "supervisor": {
+    "pid": 952214,
+    "start_ticks": 53575492,
+    "group": 952214,
+    "parent": 952213,
+    "state": "R"
+  },
+  "started_ns": 1791918632808781141,
+  "argv": [
+    "bash",
+    "/evidence/benchmark.sh"
+  ],
+  "image": "sha256:05620ace4085baa58e1e4049cd6e9512c5c54959d32744019766672a5d2c824a",
+  "gpu": true,
+  "memory_budget_mib": 110000,
+  "environment": {
+    "LC_ALL": "C",
+    "HF_HUB_OFFLINE": "1"
+  },
+  "mounts": [
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/qwen38-spark-q8-native-pair-gpu2048-20261013-r1",
+      "/src",
+      false
+    ],
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/qwen38-spark-q8-native-pair-gpu2048-20261013-r1",
+      "/build",
+      false
+    ],
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/qwen38-ds4-gdn-convention-gpu2048-20261013-r1",
+      "/control",
+      false
+    ],
+    [
+      "/home/paperboy/ds4-launcher/models/gguf",
+      "/model",
+      false
+    ],
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/qwen38-spark-q8-native-pair-gpu2048-20261013-r1",
+      "/evidence",
+      true
+    ]
+  ],
+  "thermal_profile": "fan-controller-firmware-margin-v1",
+  "exit_code": 125,
+  "errors": [],
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "container": "ab5ffbb00e678c949a3545851259d6074bc343f1a1da7a8aa6274cf90002e748",
+  "child": {
+    "pid": 955051,
+    "start_ticks": 53581889,
+    "group": 955051,
+    "parent": 955026,
+    "state": "S"
+  }
+}

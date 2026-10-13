@@ -13,6 +13,7 @@ extern lie_status lie_test_q8_0_mm_legacy_decode_enqueue(
     const lie_cuda_q8_0_mm_args *,lie_cuda_span,lie_error *);
 extern lie_status lie_test_q8_0_mm_spark_enqueue(
     const lie_cuda_q8_0_mm_args *,lie_cuda_span,lie_error *);
+extern cudaError_t lie_test_q8_signed_pairs(uint32_t *,void *);
 static unsigned decode_comparisons,k32_comparisons,prefill_checks,decode_oracle_checks;
 static unsigned k64_profile_checks,packed_profile_checks;
 static uint32_t use_k64_profile,use_packed_profile;
@@ -322,6 +323,26 @@ static int run_case(uint32_t rows,uint32_t output_f32,uint16_t scale_bits,
         active_band,stream,phase_override,0u);
 }
 
+/* Exhaust all 256x256 byte pairs independently of the packed matrix codec.
+ * Integer -> host F32 -> high16 is exact throughout signed-Q8 range. */
+static int signed_pairs(cudaStream_t stream) {
+    allocation out={0};uint32_t *host=malloc(65536u*sizeof(*host));
+    int ok=host&&device_alloc(&out,65536u*sizeof(*host),NULL)&&
+        cuda_ok(lie_test_q8_signed_pairs(out.data,stream),"signed Q8 pairs")&&
+        cuda_ok(cudaStreamSynchronize(stream),"signed pair completion")&&
+        cuda_ok(cudaMemcpy(host,out.data,out.bytes,cudaMemcpyDeviceToHost),"signed pairs D2H");
+    for(unsigned i=0;i<65536u&&ok;++i) {
+        const int lo=(i&255u)<128u?(int)(i&255u):(int)(i&255u)-256;
+        const int hi=(i>>8u)<128u?(int)(i>>8u):(int)(i>>8u)-256;
+        const uint32_t expected=bf16_from_int(lo)|((uint32_t)bf16_from_int(hi)<<16u);
+        if(host[i]!=expected) {
+            fprintf(stderr,"Signed Q8 pair %u differs: %08x != %08x\n",i,host[i],expected);
+            ok=0;
+        }
+    }
+    device_free(&out);free(host);return ok;
+}
+
 int main(void) {
     int devices = 0;
     cudaError_t status = cudaGetDeviceCount(&devices);
@@ -335,7 +356,7 @@ int main(void) {
     if (!cuda_ok(cudaStreamCreateWithFlags(&stream, cudaStreamNonBlocking),
                  "create stream")) return 1;
     const uint32_t rows[] = {1u, 4u, 15u, 16u, 17u, 33u, 129u, 257u};
-    int ok = 1;
+    int ok = signed_pairs(stream);
     for (size_t i = 0; i < sizeof(rows) / sizeof(rows[0]) && ok; ++i) {
         const uint32_t output_f32 = (uint32_t)(i & 1u);
         ok = run_case(rows[i], output_f32, 0x3c00u,
@@ -427,6 +448,6 @@ int main(void) {
     const int sync_ok = cuda_ok(cudaStreamSynchronize(stream), "final synchronize");
     const int destroy_ok = cuda_ok(cudaStreamDestroy(stream), "destroy stream");
     if(ok&&sync_ok&&destroy_ok)
-        printf("{\"decode_oracle_checks\":%u,\"decode_comparisons\":%u,\"k32_decode_comparisons\":%u,\"k64_profile_checks\":%u,\"packed_profile_checks\":%u,\"prefill_checks\":%u,\"k32_stages\":4,\"source_row_tiles\":true,\"odd_k32_groups_per_slice\":true,\"two_byte_weight_base\":true,\"scope\":\"synthetic-original-q8-algorithms\",\"decode_group32_scaled_dot\":true,\"prefill_single_bf16_operand\":true,\"full_signed_q8\":true,\"varying_native_f16_scales\":true,\"ordered_split_k\":true}\n",decode_oracle_checks,decode_comparisons,k32_comparisons,k64_profile_checks,packed_profile_checks,prefill_checks);
+        printf("{\"signed_pair_patterns\":65536,\"decode_oracle_checks\":%u,\"decode_comparisons\":%u,\"k32_decode_comparisons\":%u,\"k64_profile_checks\":%u,\"packed_profile_checks\":%u,\"prefill_checks\":%u,\"k32_stages\":4,\"source_row_tiles\":true,\"odd_k32_groups_per_slice\":true,\"two_byte_weight_base\":true,\"scope\":\"synthetic-original-q8-algorithms\",\"decode_group32_scaled_dot\":true,\"prefill_single_bf16_operand\":true,\"full_signed_q8\":true,\"varying_native_f16_scales\":true,\"ordered_split_k\":true}\n",decode_oracle_checks,decode_comparisons,k32_comparisons,k64_profile_checks,packed_profile_checks,prefill_checks);
     return ok && sync_ok && destroy_ok ? 0 : 1;
 }

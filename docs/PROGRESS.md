@@ -2,6 +2,51 @@
 
 # Development progress
 
+## SP07 native BF16 pair adaptation qualified — October 13, 2026
+
+The `qmm_frag.cuh::pair` exponent/subtract method from the pinned Spark
+reference is now adapted to full signed Q8 bytes in `q8_bf16_pair.cuh`.
+The original four-bit source subtracts128; the signed-byte adapter subtracts
+128 or256 independently in each BF16 half, preserving exactly−128..127.
+`qwen4exp_q8_decode.cuh` uses halfword shared loads and native `bf16x2`
+instructions instead of scalar signed-byte-to-F32 conversions when the
+internal qualification build is enabled. Scale application, MMA, reduction,
+phase selection and the faster group-major code layout remain unchanged.
+
+CUDA build and all65536 byte-pair combinations pass exact bit comparison,
+plus130 decode oracle checks,21 packed/byte-inversion checks and11 prefill
+checks. Complete fixed2048/chunk2048, C1, KV8, TG256, one warmup and three
+trials gives median PP1138.488→1136.713 (−0.156%) and TG26.107→26.066
+(−0.158%). All256 output IDs match in all three pairs, execution profiles
+match and candidate metadata confirms native-pair selection. This is no
+appreciable throughput improvement; the candidate remains available but OFF
+by default. Neither native CUDA instructions nor source fidelity alone
+establish a speed gain. The benchmark corpus is not broader text-quality
+qualification.
+
+Evidence: `evidence/qwen38-spark-q8-native-pair-gpu2048-20261013-r1/analysis.json`.
+The source-tile and native-pair results close these two specific Q8
+hypotheses. Repeating their full-model timings unchanged is not useful;
+continue with the routed-expert execution/codec cost identified by the
+retained current-binary profile. No roadmap numbering or completion claim
+changes, and the49 tok/s target remains unmet.
+
+The retained trace also supports an operand-footprint comparison without
+another GPU run. Dividing a one-read weight payload by instrumented time
+(not a DRAM hardware counter) gives about235–237 GB/s for joined Q8 GDN/QSA
+and head,211–217 for HC F16, but124–126 for routed/shared expert kernels.
+The expert sections take7.752 ms/token for about0.966 GB of complete encoded
+weight blocks. Q2's estimate includes physical K768 padding, so even that
+payload need not all reach DRAM. Cache, redundant reads, lookups, activation
+traffic and instruction issue are excluded; these proxies identify a
+comparison to investigate, not a proven bandwidth ceiling. Next focus:
+`ds4_spark_moe_decode.cuh::expert_value4/moe_mv`, especially runtime IQ2
+codebook/sign expansion versus the reference's direct Q4 nibble decoder.
+Any alternative packed representation must retain exact decoded values,
+source reduction and an explicit admitted memory budget. Evidence and
+reproduction: `weight-footprint.py/json` in the same evidence directory.
+
+
 ## SP07 source-tile Q8 CUDA qualification — October 13, 2026
 
 The Spark Ntile-major Q8 code layout is built, selected and measured. The

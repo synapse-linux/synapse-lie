@@ -437,6 +437,11 @@ static lie_status execution_profile(FILE *out,lie_cuda_qwen4exp_weights *weights
     fprintf(out,",\"q8_packed_code_layout\":\"%s\"",
         lie_cuda_q8_0_pack_layout()==LIE_CUDA_Q8_PACK_SOURCE_TILE?
             "source_tile_n64_k32":"group_major_k32_n64");
+#ifdef LIE_Q8_NATIVE_PAIR_CANDIDATE
+    fputs(",\"q8_native_pair_decode\":true",out);
+#else
+    fputs(",\"q8_native_pair_decode\":false",out);
+#endif
     const char *paths[]={"q8_mma_k32","q8_mma_k64","q8_prefill",
         "bf16_mm","f16_mm","f32_mm","fp8_prefill","q8_scalar","q8_packed_k32",
         "q8_ds4_raw","q8_ds4_raw_split8","f16_ds4_native","f32_ds4_native","f16_ds4_tf32_prefill","f32_ds4_tf32_prefill","q8_ds4_packed","q8_ds4_packed_split8"};

@@ -1006,6 +1006,16 @@ extern "C" lie_status lie_cuda_q8_0_mm_k64_decode_guarded_enqueue(
 }
 
 #ifdef LIE_CUDA_NUMERIC_TESTS
+namespace {
+__global__ void signed_pair_oracle(uint32_t *out) {
+    const unsigned i=blockIdx.x*blockDim.x+threadIdx.x;
+    if(i<65536u)out[i]=lie_q8_bf16::pair((uint16_t)i);
+}
+}
+extern "C" cudaError_t lie_test_q8_signed_pairs(uint32_t *out,void *stream) {
+    signed_pair_oracle<<<256,256,0,(cudaStream_t)stream>>>(out);
+    return cudaGetLastError();
+}
 // Source DS4 arithmetic over losslessly packed Q8 planes. Qualification entry
 // only; the accepted phase/shape selector remains unchanged until measured.
 template<bool F32,bool GUARDED>

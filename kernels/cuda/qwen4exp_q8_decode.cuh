@@ -8,6 +8,7 @@
 #pragma once
 #include "qmm_frag.cuh"
 #include "q8_decode_layout.cuh"
+#include "q8_bf16_pair.cuh"
 #include "bf16_vector.cuh"
 #include <cooperative_groups.h>
 
@@ -158,8 +159,15 @@ __global__ void __launch_bounds__(128) kernel(const B *__restrict__ x,
                     reinterpret_cast<const int8_t *>(raw+row*32u+kt*16u+(lane&3u)*2u):
                     reinterpret_cast<const int8_t *>(raw+row*G::RAW_ROW+offset+2u+
                     kt*16u+(lane&3u)*2u);
+#ifdef LIE_Q8_NATIVE_PAIR_CANDIDATE
+                // Staged rows, offsets and lane pairs are all half aligned.
+                // Source pair construction adapts to full signed Q8 values.
+                const uint32_t b0=lie_q8_bf16::pair(*reinterpret_cast<const uint16_t *>(v));
+                const uint32_t b1=lie_q8_bf16::pair(*reinterpret_cast<const uint16_t *>(v+8));
+#else
                 const uint32_t b0=lie_bf16_vector::pack_pair((float)v[0],(float)v[1]);
                 const uint32_t b1=lie_bf16_vector::pack_pair((float)v[8],(float)v[9]);
+#endif
                 #pragma unroll
                 for(unsigned i=0;i<G::MT;++i) {
                     if(!kt)qmm_frag::mma0(dot[i][j],a[i],b0,b1);
