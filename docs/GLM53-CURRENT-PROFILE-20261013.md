@@ -56,6 +56,15 @@ LDS, prefetches one K stage and uses AMD integer WMMA. A new screen should
 change reuse/ownership for one of these reached shapes, with register and
 scratch checks, instead of repeating a generic BK4 or BM256 switch.
 
+Kyojin's broader prefill difference is temporary F16 weight reconstruction
+followed by a tuned library GEMM. For the two reached Q8 shapes, an original-
+Q8_0 adaptation can compare that full pipeline against the current W8A8
+operator. The 112 MiB F16 weight/input/output footprint at N2048 fits the
+existing 256 MiB expert scratch by size; lifetime and GPU fit still need
+validation. The two kernels' 2.293 s/request ranks the opportunity; the
+separate activation-packing cost must be included in a whole-operator
+comparison, and no gain is projected from the source contrast alone.
+
 Two OFF-by-default, exact-BK4-shape ports are prepared. A `WM2/WN4`
 ownership split keeps BN128 but raised static VGPR **203→235** and LDS load
 instructions **152→164** with unchanged 64 WMMA and 28 global loads; it is a
