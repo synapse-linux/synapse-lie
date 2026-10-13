@@ -71,6 +71,7 @@ option(LIE_GLM53_Q8_DECODE_TRIPLE_GROUPS "Decode-only three-group lookahead for 
 option(LIE_GLM53_Q8_DECODE_TRIPLE_LONG "Decode-only three-group lookahead for original Q8 K=8192/16384" OFF)
 option(LIE_GLM53_IQ2_SCALE_REUSE "Experimental original-IQ2 expert superblock scale reuse" OFF)
 option(LIE_GLM53_IQ2_COMPACT_PREFETCH "Experimental original-IQ2 compact half bytes and raw prefetch" OFF)
+option(LIE_GLM53_IQ2_LDS_TABLE "Prefill-only original-IQ2 code and sign tables staged once per routed CTA" OFF)
 option(LIE_GLM53_IQ2_PREFETCH_DEPTH2 "Experimental two-stage raw-IQ2 prefetch ring for paired BM256 prefill" OFF)
 option(LIE_GLM53_IQ2_PREFETCH_DEPTH2_BN128 "Experimental two-stage raw-IQ2 prefetch ring for paired BM128/BN128 prefill" OFF)
 option(LIE_GLM53_IQ2_ACT_FRAGMENT_PIPELINE "Prefill-only original-IQ2 LDS fragment lookahead for full BM256/BN64 tiles" OFF)
@@ -230,6 +231,9 @@ if(LIE_GLM53_IQ2_SCALE_REUSE AND NOT LIE_GLM53_BATCH_PREFILL)
 endif()
 if(LIE_GLM53_IQ2_COMPACT_PREFETCH AND NOT LIE_GLM53_BATCH_PREFILL)
   message(FATAL_ERROR "IQ2 compact prefetch requires explicit batched prefill")
+endif()
+if(LIE_GLM53_IQ2_LDS_TABLE AND NOT LIE_GLM53_IQ2_COMPACT_PREFETCH)
+  message(FATAL_ERROR "IQ2 LDS tables require compact original-IQ2 prefetch")
 endif()
 if(LIE_GLM53_IQ2_PREFETCH_DEPTH2 AND NOT LIE_GLM53_BATCH_PREFILL)
   message(FATAL_ERROR "IQ2 prefetch depth 2 requires explicit batched prefill")
@@ -502,6 +506,7 @@ if(LIE_GLM53_HIP)
     target_compile_definitions(lie_glm53_qwen_routed PRIVATE
       LIE_GLM53_IQ2_SCALE_REUSE=$<BOOL:${LIE_GLM53_IQ2_SCALE_REUSE}>
       LIE_GLM53_IQ2_COMPACT_PREFETCH=$<BOOL:${LIE_GLM53_IQ2_COMPACT_PREFETCH}>
+      LIE_GLM53_IQ2_LDS_TABLE=$<BOOL:${LIE_GLM53_IQ2_LDS_TABLE}>
       LIE_GLM53_IQ2_PREFETCH_DEPTH2=$<BOOL:${LIE_GLM53_IQ2_PREFETCH_DEPTH2}>
       LIE_GLM53_IQ2_PREFETCH_DEPTH2_BN128=$<BOOL:${LIE_GLM53_IQ2_PREFETCH_DEPTH2_BN128}>
       LIE_GLM53_IQ2_ACT_FRAGMENT_PIPELINE=$<BOOL:${LIE_GLM53_IQ2_ACT_FRAGMENT_PIPELINE}>

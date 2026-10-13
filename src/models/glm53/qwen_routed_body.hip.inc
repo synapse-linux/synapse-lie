@@ -162,6 +162,8 @@ __launch_bounds__(kWaves * 32) __global__ void RoutedF16GEMMKernel(
   // The Q2 half-output instantiation has no F32 epilogue or pointer branch.
   static_assert(!kStoreHalf || kScaled);
   constexpr bool kIQ2 = kType == WeightType::kIQ2_XXS;
+  [[maybe_unused]] constexpr bool kIq2LdsTable =
+      LIE_GLM53_IQ2_LDS_TABLE && kIQ2 && kPair && BM == 128 && BN == 128;
   constexpr bool kIQ2PrefetchDepth2 =
       kIQ2 && kPair &&
       ((LIE_GLM53_IQ2_PREFETCH_DEPTH2 && BM == 256 &&
@@ -235,6 +237,23 @@ __launch_bounds__(kWaves * 32) __global__ void RoutedF16GEMMKernel(
   const int tid = static_cast<int>(threadIdx.x);
   const int wave_id = tid >> 5;
   const int lane_id = tid & 31;
+#if LIE_GLM53_IQ2_LDS_TABLE
+  // Kyojin's wave-private weight stage keeps table reuse local to a CTA.
+  // Preserve the original IQ2_XXS bytes and compact half-high decoder:
+  // each lane publishes one grid word; the first 128 publish sign high bits.
+  // This replaces the per-stage code/sign global gathers only for prefill.
+  __shared__ uint2 iq2_tables[384];
+  if constexpr (kIq2LdsTable) {
+    iq2_tables[tid] =
+        reinterpret_cast<const uint2*>(glm_iq2_half_high_grid)[tid];
+    if (tid < 128) {
+      const uint2 mask = reinterpret_cast<const uint2*>(ksigns64)[tid];
+      iq2_tables[256 + tid] =
+          make_uint2(mask.x & 0x80808080U, mask.y & 0x80808080U);
+    }
+    __syncthreads();
+  }
+#endif
   const int sub_lane = lane_id & 15;
   const int half_id = lane_id >> 4;
   constexpr int kRows = kPair ? BM / 2 : BM;
@@ -628,9 +647,18 @@ __launch_bounds__(kWaves * 32) __global__ void RoutedF16GEMMKernel(
         for (int part = 0; part < 4; ++part) {
           const unsigned code = (group.x >> (8 * part)) & 255U;
           const unsigned sign = (group.y >> (7 * part)) & 127U;
-          const uint2 magnitude =
-              reinterpret_cast<const uint2*>(glm_iq2_half_high_grid)[code];
-          const uint2 mask = reinterpret_cast<const uint2*>(ksigns64)[sign];
+          uint2 magnitude, mask;
+#if LIE_GLM53_IQ2_LDS_TABLE
+          if constexpr (kIq2LdsTable) {
+            magnitude = iq2_tables[code];
+            mask = iq2_tables[256 + sign];
+          } else
+#endif
+          {
+            magnitude =
+                reinterpret_cast<const uint2*>(glm_iq2_half_high_grid)[code];
+            mask = reinterpret_cast<const uint2*>(ksigns64)[sign];
+          }
           signed_codes[part] =
               make_uint2(magnitude.x ^ (mask.x & 0x80808080U),
                          magnitude.y ^ (mask.y & 0x80808080U));
