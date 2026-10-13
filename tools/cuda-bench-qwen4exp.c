@@ -42,6 +42,7 @@ typedef struct {
     uint64_t memory_budget,host_budget,workspace_budget,fp8_prefill_budget;
     uint32_t plan_only,expert_decode_grouped,shared_expert_fusion,gdn_projection_fusion,qsa_projection_fusion,ple_read_ahead;
     uint32_t packed_gate_up_prefill,packed_down_prefill,packed_expert_decode,packed_dense_decode;
+    uint32_t packed_joint_decode;
 } options;
 
 int lie_antirez_q2_bench_main(int argc,char **argv);
@@ -64,6 +65,7 @@ static void usage(FILE *out) {
           "  --packed-down-prefill on|off  SP04 Q2 down tile candidate (default off)\n"
           "  --packed-expert-decode off|gate-up|down|both  SP06 tile decode (default off)\n"
           "  --packed-dense-decode on|off  Diagnostic Q8 K32 packed override (default on)\n"
+          "  --packed-joint-decode on|off  SP08 joint Q8 decode candidate (default off)\n"
           "  --gdn-projection separate|prefill|decode|both  Typed Q8/F32 input projection (default separate)\n"
           "  --qsa-projection separate|prefill|decode|both  Joint Q8 input projection (default separate)\n"
           "  --io-workers N          Fixed SSD PLE read participants, 1..64 (default 4; native 64)\n"
@@ -155,6 +157,11 @@ static int options_parse(int argc,char **argv,options *out) {
             else if(!strcmp(v,"off"))o.packed_dense_decode=0u;
             else return 0;
         }
+        else if(!strcmp(key,"--packed-joint-decode")) {
+            if(!strcmp(v,"on"))o.packed_joint_decode=1u;
+            else if(!strcmp(v,"off"))o.packed_joint_decode=0u;
+            else return 0;
+        }
         else if(!strcmp(key,"--gdn-projection")) {
             if(!strcmp(v,"separate"))o.gdn_projection_fusion=0u;
             else if(!strcmp(v,"prefill"))o.gdn_projection_fusion=1u;
@@ -201,7 +208,9 @@ static int options_parse(int argc,char **argv,options *out) {
         else return 0;
     }
     if(!o.model||!o.tokens||!o.context||!o.chunk||!o.outputs||
-       o.chunk>o.context||o.outputs>=o.context||o.warmups+o.repetitions>128)return 0;
+       o.chunk>o.context||o.outputs>=o.context||o.warmups+o.repetitions>128||
+       (o.packed_joint_decode&&(!o.packed_dense_decode||
+        !((o.gdn_projection_fusion|o.qsa_projection_fusion)&2u))))return 0;
     *out=o;return 1;
 }
 static int read_tokens(const char *path,uint32_t vocabulary,uint32_t limit,
@@ -429,6 +438,7 @@ static lie_status execution_profile(FILE *out,lie_cuda_qwen4exp_weights *weights
         "\"stages\":%"PRIu64",\"cache_hits\":%"PRIu64",\"budget_denials\":%"PRIu64","
         "\"stage_failures\":%"PRIu64"},\"packed_expert_bytes\":%"PRIu64","
         "\"packed_dense_decode_bytes\":%"PRIu64","
+        "\"packed_joint_decode_bytes\":%"PRIu64","
         "\"packed_resident_mask\":%u,\"weight_resident_bytes\":%"PRIu64","
         "\"packed_gate_up_prefill\":{\"direct_enqueues\":%"PRIu64","
         "\"capture_enqueues\":%"PRIu64"},"
@@ -445,7 +455,7 @@ static lie_status execution_profile(FILE *out,lie_cuda_qwen4exp_weights *weights
         lie_cuda_qwen4exp_dense_q8_decode_profile(),p.overflow_calls,
         ws.fp8_prefill_budget_bytes,ws.fp8_prefill_bytes,p.fp8_stages,p.fp8_hits,
         p.fp8_budget_denials,p.fp8_stage_failures,ws.packed_expert_bytes,
-        ws.packed_dense_decode_bytes,
+        ws.packed_dense_decode_bytes,ws.packed_joint_decode_bytes,
         ws.packed_resident,ws.resident_bytes,
         p.packed_gate_up_prefill.direct,p.packed_gate_up_prefill.captured,
         p.packed_down_prefill.direct,p.packed_down_prefill.captured,
@@ -667,6 +677,9 @@ int lie_antirez_q2_bench_main(int argc,char **argv) {
     wo.packed_resident=(o.packed_gate_up_prefill?(o.packed_expert_decode&1u):0u)|
         (o.packed_down_prefill?(o.packed_expert_decode&2u):0u);
     wo.packed_dense_decode=o.packed_dense_decode;
+    wo.packed_joint_decode=o.packed_dense_decode&&o.packed_joint_decode?
+        ((o.gdn_projection_fusion&2u)?1u:0u)|
+        ((o.qsa_projection_fusion&2u)?2u:0u):0u;
     lie_cuda_qwen4exp_weights_sizes wz;s=lie_cuda_qwen4exp_weights_plan(model,&wo,&wz,&e);
     if(s!=LIE_OK){diagnostic("weight plan",s,&e);result=2;goto done;}
     uint64_t per_state_device=budget/o.sessions,per_state_host=host_budget/o.sessions;
@@ -823,6 +836,7 @@ int lie_antirez_q2_bench_main(int argc,char **argv) {
         "\"packed_down_prefill\":%s,\"packed_down_bytes\":%"PRIu64","
         "\"packed_expert_decode\":\"%s\","
         "\"packed_dense_decode\":%s,\"packed_dense_decode_bytes\":%"PRIu64","
+        "\"packed_joint_decode_mask\":%u,\"packed_joint_decode_bytes\":%"PRIu64","
         "\"packed_resident_mask\":%u,\"replaced_raw_expert_bytes\":%"PRIu64","
         "\"state_device_bytes_per_session\":%"PRIu64","
         "\"state_device_bytes\":%"PRIu64",\"graph_device_bytes\":%"PRIu64","
@@ -842,6 +856,7 @@ int lie_antirez_q2_bench_main(int argc,char **argv) {
         packed_gate_up_bytes,o.packed_down_prefill?"true":"false",
         packed_down_bytes,(const char *[]) {"off","gate-up","down","both"}[o.packed_expert_decode],
         o.packed_dense_decode?"true":"false",wz.packed_dense_decode_bytes,
+        wo.packed_joint_decode,wz.packed_joint_decode_bytes,
         wo.packed_resident,wz.packed_resident_bytes,sz.device_bytes,
         sz.device_bytes*o.sessions,gz.storage.device_bytes,device_accounted,
         workspace_headroom,host_accounted,

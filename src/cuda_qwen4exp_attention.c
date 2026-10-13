@@ -50,6 +50,16 @@ static lie_status joint_projection(const lie_cuda_qwen4exp_attention_args *a,
     *out=a->q;out->dimensions[1]=PROJECTED_WIDTH;out->encoded.bytes=bytes;
     out->packed_q8_codes=(lie_cuda_span){0};
     out->packed_q8_scales=(lie_cuda_span){0};
+    if(a->q.packed_joint_q8_columns) {
+        if(a->q.packed_joint_q8_columns!=PROJECTED_WIDTH||
+           !a->q.packed_joint_q8_codes.data||
+           !a->q.packed_joint_q8_scales.data)
+            return invalid(e,"Joint QSA packed Q8 prefix differs from its original views");
+        out->packed_q8_codes=a->q.packed_joint_q8_codes;
+        out->packed_q8_scales=a->q.packed_joint_q8_scales;
+    }
+    out->packed_joint_q8_codes=out->packed_joint_q8_scales=(lie_cuda_span){0};
+    out->packed_joint_q8_columns=0u;
     return LIE_OK;
 }
 static lie_status projection_validate(const lie_cuda_qwen4exp_attention_args *a,

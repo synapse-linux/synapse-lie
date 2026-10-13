@@ -12,6 +12,19 @@ static uint64_t fp8_allocation_bytes;
 static uint64_t packed_allocation_bytes;
 static unsigned packed_reads;
 static unsigned fp8_stage_calls;
+static unsigned q8_joint_pack_calls;
+void *lie_cuda_weight_source_stream(const lie_cuda_weight_source *s) {
+    assert(s);return (void *)(uintptr_t)0x70000000u;
+}
+lie_status lie_cuda_q8_0_pack_enqueue(lie_cuda_span raw,uint32_t n,uint32_t k,
+    lie_cuda_span codes,lie_cuda_span scales,void *stream,lie_error *e) {
+    (void)e;assert(raw.data&&codes.data&&scales.data&&stream&&k==2560u);
+    lie_cuda_q8_0_pack_sizes z;
+    assert(lie_cuda_q8_0_pack_plan(n,k,&z,NULL)==LIE_OK);
+    assert(raw.bytes==(uint64_t)n*80u*34u&&
+        codes.bytes==z.code_bytes&&scales.bytes==z.scale_bytes);
+    ++q8_joint_pack_calls;return LIE_OK;
+}
 lie_status lie_cuda_q8_0_stage_fp8_plan(const lie_cuda_q8_0_stage_fp8_args *a,
     lie_cuda_q8_0_stage_fp8_sizes *z,lie_error *e) {
     (void)e;
@@ -113,6 +126,24 @@ int main(void) {
         assert(w->spans[index].bytes==tensors[index].data_bytes);
         assert((uintptr_t)w->spans[index].data==(uintptr_t)b->storage.data+b->offsets[i]);
     }
+    uint32_t prefix_columns=0u;uint64_t prefix_bytes=0u;
+    assert(projection_q8_prefix(lie_qwen4exp_gguf_file(w->model),b,
+        &prefix_columns,&prefix_bytes,NULL)==LIE_OK);
+    assert(prefix_columns==16384u&&prefix_bytes==UINT64_C(16384)*80u*34u);
+    lie_cuda_q8_0_pack_sizes joint_layout;
+    assert(lie_cuda_q8_0_pack_plan(prefix_columns,2560u,&joint_layout,NULL)==LIE_OK);
+    packed_allocation_bytes=joint_layout.code_bytes+joint_layout.scale_bytes;
+    w->packed_joint_decode=1u;w->packed_joint_reserved_bytes=packed_allocation_bytes;
+    w->loaded=1u;q8_joint_pack_calls=0u;
+    assert(prepare_packed_joint(w,NULL)==LIE_OK&&q8_joint_pack_calls==1u&&live==2u);
+    lie_cuda_qwen4exp_tensor_view first;
+    assert(lie_cuda_qwen4exp_weights_view(w,&layer.recurrent[0],&first,NULL)==LIE_OK);
+    assert(first.packed_joint_q8_columns==prefix_columns&&
+        first.packed_joint_q8_codes.bytes==joint_layout.code_bytes&&
+        first.packed_joint_q8_scales.bytes==joint_layout.scale_bytes);
+    void *joint_parent=b->packed_joint.data;fail_retire=1u;
+    assert(lie_cuda_qwen4exp_weights_close(&w,NULL)==LIE_BACKEND_FAILED&&w&&
+        b->packed_joint.data==joint_parent&&live==2u);
     assert(lie_cuda_qwen4exp_weights_close(&w,NULL)==LIE_OK&&!w&&!live);
     catalogue();
     projection_bundle bundles[LIE_QWEN4EXP_Q2_LAYERS];uint32_t n=99;
@@ -135,6 +166,9 @@ int main(void) {
     }
     w=make_owner();b=w->projection_bundles;
     assert(b->count==5&&b->bytes==allocation_bytes);
+    assert(projection_q8_prefix(lie_qwen4exp_gguf_file(w->model),b,
+        &prefix_columns,&prefix_bytes,NULL)==LIE_OK);
+    assert(prefix_columns==13952u&&prefix_bytes==allocation_bytes);
     for(unsigned i=0;i<5;++i) {
         uint32_t index=w->order[i];assert(find_projection_bundle(w,index)==b);
         assert(upload_projection_bundle_tensor(w,b,index,tensors+index,NULL)==LIE_OK);

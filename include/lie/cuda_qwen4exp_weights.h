@@ -8,7 +8,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-#define LIE_CUDA_QWEN4EXP_WEIGHTS_ABI 9u
+#define LIE_CUDA_QWEN4EXP_WEIGHTS_ABI 10u
 typedef struct lie_cuda_qwen4exp_weights lie_cuda_qwen4exp_weights;
 /* Encoded device bytes plus their validated GGUF interpretation. CUDA kernels
  * dispatch on type/rank/dimensions; callers never infer format from byte size. */
@@ -32,6 +32,10 @@ typedef struct {
     /* Decode-only lossless Q8 planes; original encoded stays available for
      * prefill, joined projections and the independent K64 candidate. */
     lie_cuda_span packed_q8_codes,packed_q8_scales;
+    /* First child of an admitted adjacent projection bundle may also carry
+     * the complete Q8 prefix for a decode-only joint projection. */
+    lie_cuda_span packed_joint_q8_codes,packed_joint_q8_scales;
+    uint32_t packed_joint_q8_columns;
 } lie_cuda_qwen4exp_tensor_view;
 typedef struct {
     uint32_t abi_version,struct_bytes;
@@ -42,6 +46,9 @@ typedef struct {
     /* Retain one exact planar Q8 sidecar for each eligible dense matrix,
      * including the tied vocabulary head; explicit zero keeps raw only. */
     uint32_t packed_dense_decode;
+    /* bit0 GDN, bit1 QSA: admit packed Q8 bundle prefixes for selected
+     * decode fusion. A mask bit requires packed_dense_decode. */
+    uint32_t packed_joint_decode;
 } lie_cuda_qwen4exp_weights_options;
 typedef struct {
     uint32_t tensor_count,resident_tensor_count;
@@ -52,28 +59,31 @@ typedef struct {
      * includes lossless packed replacements but excludes the optional FP8
      * ceiling and duplicate packed sidecars needed by mixed-phase consumers.
      * packed_resident_bytes is the original expert storage replaced by packing;
-     * packed_dense_decode_bytes is additive decode-only Q8 storage. */
+     * packed_dense_decode_bytes and packed_joint_decode_bytes are additive
+     * decode-only Q8 storage. */
     uint64_t source_bytes,cscale_bytes,bf16_view_bytes,resident_bytes;
     uint64_t ple_file_bytes,metadata_bytes,max_tensor_bytes,fp8_prefill_budget_bytes;
     uint64_t packed_resident_bytes;
     uint64_t packed_dense_decode_bytes;
+    uint64_t packed_joint_decode_bytes;
 } lie_cuda_qwen4exp_weights_sizes;
 typedef struct {
     uint32_t loaded,failed,loaded_tensors,resident_tensors;
     uint32_t cscale_ready,cscale_mode,cscale_tensors,bf16_tensors;
     uint32_t bf16_views_ready,reserved0,reserved1,reserved2;
     /* loaded_bytes includes original tensors, derived arenas, packed dense
-     * planes, staged FP8 sidecars and packed expert views. */
+     * and joint planes, staged FP8 sidecars and packed expert views. */
     uint64_t resident_bytes,loaded_bytes,cscale_bytes,bf16_view_bytes,ple_file_bytes;
     uint64_t fp8_prefill_budget_bytes,fp8_prefill_bytes;
     uint64_t packed_expert_bytes;
     uint32_t packed_resident;
     uint64_t packed_dense_decode_bytes;
+    uint64_t packed_joint_decode_bytes;
 } lie_cuda_qwen4exp_weights_state;
 /* Metadata-only plan for the 48-layer AR working set. The original BF16 PLE
  * remains file-backed; the separate MTP block is not loaded by this AR owner.
  * resident_budget_bytes must cover the original resident set plus the
- * opt-in fp8_prefill_budget_bytes and selected packed dense bytes before any
+ * opt-in fp8_prefill_budget_bytes and selected packed dense/joint bytes before any
  * payload read. A zero FP8 budget preserves native Q8 prefill. */
 lie_status lie_cuda_qwen4exp_weights_plan(const lie_qwen4exp_gguf *,
     const lie_cuda_qwen4exp_weights_options *,lie_cuda_qwen4exp_weights_sizes *,lie_error *);

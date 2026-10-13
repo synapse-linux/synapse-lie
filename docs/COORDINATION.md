@@ -1,5 +1,18 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark SP08 joint Q8 numeric window — October 13, 2026
+
+The user's active SP08–SP12 goal admitted a bounded SP08 numeric/build window
+on dedicated `.158`, with fresh boot/GPU/model-stat and original lease checks.
+Frozen plan SHA256 `bdaecb508ecb3ee83daef0ca19dcef59df639201aefec7052fc4805b5d337a4e`;
+source SHA256 `84e3fdae6353263e47dcfc0b88894888340c9763ba1cdc6a43d4fa6ec2cc61a8`.
+Build, packed N16384/N13952 numerical fixture and typed GDN projection fixture
+all exited 0. The independent [two-scan closure](../evidence/qwen38-sp08-joint-packed-20261013-r1/remote/qwen38-sp08-joint-packed-20261013-r1/postflight.json)
+finds all three owned groups/containers absent, empty GPU compute clients,
+unchanged original GGUF metadata and the original lease free. No `.157` work,
+foreign process termination, model hash/conversion or future grant occurred.
+This window did not execute full-model SP08 performance or quality arms.
+
 ## Dedicated Spark SP07 packed dense Q8 — October 13, 2026
 
 The user's SP07 instruction admitted three bounded windows on dedicated

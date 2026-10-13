@@ -111,6 +111,17 @@ int main(void) {
             assert(targets[0].data==a.packed_projection.data&&targets[1].data==a.branch_output.data);
         }
         assert(modes[0]==mode[i]);
+        const uint32_t joint_columns=native?16384u:16480u;
+        a.qkv.packed_joint_q8_columns=joint_columns;
+        a.qkv.packed_joint_q8_codes=reserve((uint64_t)joint_columns*2560u);
+        a.qkv.packed_joint_q8_scales=reserve((uint64_t)joint_columns*80u*2u);
+        lie_cuda_qwen4exp_tensor_view joined,rates;
+        assert(joint_projection(&a,&joined,&rates,NULL)==LIE_OK);
+        assert(joined.packed_q8_codes.data==a.qkv.packed_joint_q8_codes.data&&
+            joined.packed_q8_scales.data==a.qkv.packed_joint_q8_scales.data);
+        a.qkv.packed_joint_q8_columns=joint_columns-64u;
+        assert(joint_projection(&a,&joined,&rates,NULL)==LIE_INVALID);
+        a.qkv.packed_joint_q8_columns=0u;
         calls=pack_calls=projection_calls=0;fail_call=1;
         assert(lie_cuda_qwen4exp_gdn_enqueue(&a,NULL)==LIE_BACKEND_FAILED&&calls==1&&!pack_calls);
         fail_call=0;calls=0;lie_cuda_qwen4exp_gdn_args bad=a;bad.projection_fused=2;

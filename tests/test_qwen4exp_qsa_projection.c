@@ -81,6 +81,16 @@ int main(void) {
         assert(projection_validate(&a,NULL)==LIE_OK&&projection_enqueue(&a,NULL)==LIE_OK);
         assert(calls==1&&!packs&&guarded_calls==guard&&widths[0]==13952&&phases[0]==modes[i]);
         assert(targets[0].data==a.prep.projected.data);
+        a.q.packed_joint_q8_columns=13952u;
+        a.q.packed_joint_q8_codes=reserve(UINT64_C(13952)*2560u);
+        a.q.packed_joint_q8_scales=reserve(UINT64_C(13952)*80u*2u);
+        lie_cuda_qwen4exp_tensor_view joined;
+        assert(joint_projection(&a,&joined,NULL)==LIE_OK);
+        assert(joined.packed_q8_codes.data==a.q.packed_joint_q8_codes.data&&
+            joined.packed_q8_scales.data==a.q.packed_joint_q8_scales.data);
+        a.q.packed_joint_q8_columns=13888u;
+        assert(joint_projection(&a,&joined,NULL)==LIE_INVALID);
+        a.q.packed_joint_q8_columns=0u;
         calls=packs=0;fail_at=1;
         assert(projection_enqueue(&a,NULL)==LIE_BACKEND_FAILED&&calls==1&&!packs);
         fail_at=0;

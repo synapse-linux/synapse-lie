@@ -357,6 +357,10 @@ the same-binary comparison keeps all output IDs identical, changes median
 decode from 9.299 to 10.259 tok/s (+10.33%), and leaves prefill within 0.1%.
 The packed planes add 3.56 GiB. Exact-head and full test evidence is in the
 [SP07 roadmap result](docs/DGX-SPARK.md#sp07-completed-packed-dense-q8-decode--october-13-2026).
+SP08 adds an opt-in packed joint Q8 decode view for the GDN and QSA bundles.
+Its N16384/N13952 numerical fixtures match raw Q8 at every output column;
+original-model phase and quality acceptance remain open. See the
+[SP08 progress record](docs/PROGRESS.md#sp08-in-progress-packed-joint-gdnqsa-decode--october-13-2026).
 The shared Q8 expert can now join routed gate/up/SwiGLU and down with
 `--shared-experts separate|prefill|decode|both` (default `separate`). Prefill
 and decode are independent candidates; enabling one never enables the other.

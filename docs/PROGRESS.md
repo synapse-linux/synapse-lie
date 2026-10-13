@@ -12,6 +12,30 @@ The October12 offline audit changes priorities and records owner guidelines;
 it does not claim new kernel implementation, GPU results or a conversion
 percentage. Earlier source/qualification records below retain their dates.
 
+## SP08 in progress: packed joint GDN/QSA decode — October 13, 2026
+
+The existing adjacent raw Q8 projection bundles now have a separate,
+admission-budgeted packed decode view when GDN or QSA decode fusion is selected.
+The C17 weight owner packs each complete Q8 prefix on its ordered CUDA queue:
+N16384 qkv/z plus original F32 rates for the actual mixed GDN, or N13952 for
+the five-Q8 QSA projection. Original child spans and native prefill are kept.
+The two joined C compositions select the bundle's packed K32 view only in
+decode. The direct bench enables this candidate only with
+`--packed-joint-decode on`, derives its mask from the chosen decode fusion
+phases and reports its additional bytes separately. The default stays off
+pending SP08 acceptance.
+
+Focused host contracts and ASan/UBSan cover prefix geometry, view propagation,
+budgeted allocation and retryable retirement. A fresh `.158` window built the
+candidate and passed the joined Q8 GPU numeric fixture: N16384 and N13952
+produce **identical BF16 output at every column** against raw K32, with 14
+independent boundary oracles. The existing typed GDN fixture passes all eight
+mixed/homogeneous phase cases. The [numeric window and independent closure](../evidence/qwen38-sp08-joint-packed-20261013-r1/remote/qwen38-sp08-joint-packed-20261013-r1/postflight.json)
+record three successful commands, absent owned processes/containers, unchanged
+model metadata and a released `.158` lease. **SP08 remains unchecked** until
+actual-model projection/path counts and independent PP/TG phase comparisons
+are verified; these synthetic fixtures are not whole-model speed evidence.
+
 ## SP07 closed: lossless packed dense Q8 decode — October 13, 2026
 
 The C17 Qwen4Exp weight owner now admits and prepares aligned Q8 code/F16

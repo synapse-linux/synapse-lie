@@ -69,6 +69,18 @@ static lie_status joint_projection(const lie_cuda_qwen4exp_gdn_args *a,
     }
     v.packed_q8_codes=(lie_cuda_span){0};v.packed_q8_scales=(lie_cuda_span){0};
     r.packed_q8_codes=(lie_cuda_span){0};r.packed_q8_scales=(lie_cuda_span){0};
+    if(a->qkv.packed_joint_q8_columns) {
+        if(a->qkv.packed_joint_q8_columns!=v.dimensions[1]||
+           !a->qkv.packed_joint_q8_codes.data||
+           !a->qkv.packed_joint_q8_scales.data)
+            return invalid(e,"Joint GDN packed Q8 prefix differs from its typed view");
+        v.packed_q8_codes=a->qkv.packed_joint_q8_codes;
+        v.packed_q8_scales=a->qkv.packed_joint_q8_scales;
+    }
+    v.packed_joint_q8_codes=v.packed_joint_q8_scales=(lie_cuda_span){0};
+    v.packed_joint_q8_columns=0u;
+    r.packed_joint_q8_codes=r.packed_joint_q8_scales=(lie_cuda_span){0};
+    r.packed_joint_q8_columns=0u;
     *out=v;*rates=r;return LIE_OK;
 }
 static lie_cuda_span slice(lie_cuda_span s,uint64_t offset,uint64_t bytes) {

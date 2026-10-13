@@ -2643,7 +2643,7 @@ parents. INVALID close preserves all remaining handles for FD-driven retry.
 Runtime output/capture ownership includes the exact pinned source identity.
 No HTTP dependency, CPU model forward or GPU speed guarantee is introduced.
 
-### Antirez Q2 packed dense Q8 (weight ABI9, Q8 matmul ABI7)
+### Antirez Q2 packed dense Q8 (weight ABI10, Q8 matmul ABI7)
 
 `lie_cuda_qwen4exp_weights_options.packed_dense_decode` explicitly admits an
 additive, decode-only lossless Q8 sidecar. The planner reports its exact
@@ -2655,6 +2655,12 @@ resident; `lie_cuda_qwen4exp_tensor_view` adds borrowed `packed_q8_codes` and
 both K32 scales inside every K64 tile. Enqueue is ordered on the borrowed
 weight-owner queue before graph capture. Q8 matmul ABI7 accepts the complete
 pair only in decode, rejects overlapping/undersized loans, and retains the raw
-span for prefill and explicit K64 comparison. Joined projections clear child
-packed spans until a matching combined packed operand is owned. Version-6/8
-descriptors are rejected rather than silently interpreted with new fields.
+span for prefill and explicit K64 comparison. SP08 extends the weight ABI to
+10: `packed_joint_decode` bit0/bit1 admits a separate exact Q8 prefix for GDN/
+QSA decode fusion and requires `packed_dense_decode`. The planner reports
+`packed_joint_decode_bytes` separately. Only the first original child view
+carries the borrowed joint code/scale pair and exact column count. GDN/QSA
+composition validates original adjacency and that count before assigning the
+joint planes; individual child packed spans are never reinterpreted as a
+concatenated matrix. Version-6/8/9 descriptors are rejected rather than
+silently interpreted with new fields.

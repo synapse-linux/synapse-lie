@@ -58,6 +58,8 @@ typedef struct {
     uint32_t indices[5],count;
     uint64_t offsets[5],bytes;
     lie_cuda_span storage;
+    lie_cuda_span packed_joint;
+    uint32_t packed_joint_columns;
 } projection_bundle;
 
 struct lie_cuda_qwen4exp_weights {
@@ -92,9 +94,11 @@ struct lie_cuda_qwen4exp_weights {
     uint64_t resident_budget_bytes,fp8_prefill_budget_bytes,fp8_prefill_bytes;
     uint64_t packed_expert_bytes;
     uint64_t packed_dense_bytes,packed_dense_reserved_bytes;
+    uint64_t packed_joint_bytes,packed_joint_reserved_bytes;
     uint64_t packed_reserved_bytes;
     uint32_t packed_resident;
     uint32_t packed_dense_decode;
+    uint32_t packed_joint_decode;
     uint64_t ple_file_bytes,metadata_bytes;
 };
 
@@ -189,6 +193,23 @@ static projection_bundle *find_projection_bundle(lie_cuda_qwen4exp_weights *w,
     for(uint32_t i=0;i<w->projection_bundle_count;++i)for(unsigned j=0;j<w->projection_bundles[i].count;++j)
         if(w->projection_bundles[i].indices[j]==index)return &w->projection_bundles[i];
     return NULL;
+}
+static lie_status projection_q8_prefix(const lie_gguf_file *file,
+    const projection_bundle *b,uint32_t *columns,uint64_t *raw_bytes,
+    lie_error *e) {
+    uint64_t n=0u,bytes=0u;
+    for(uint32_t j=0;j<b->count;++j) {
+        const lie_gguf_tensor_info *t=lie_gguf_tensor_at(file,b->indices[j]);
+        if(!t||t->type!=LIE_GGUF_Q8_0)break;
+        if(t->rank!=2u||t->dimensions[0]!=2560u||
+           t->dimensions[1]>UINT32_MAX-n||b->offsets[j]!=bytes||
+           t->data_bytes>UINT64_MAX-bytes)
+            return fail(e,LIE_INVALID,"Invalid Qwen4Exp joint Q8 prefix");
+        n+=t->dimensions[1];bytes+=t->data_bytes;
+    }
+    if(n<64u||bytes!=n*(2560u/32u)*34u)
+        return fail(e,LIE_INVALID,"Qwen4Exp joint Q8 prefix has invalid extent");
+    *columns=(uint32_t)n;*raw_bytes=bytes;return LIE_OK;
 }
 static lie_status upload_projection_bundle_tensor(lie_cuda_qwen4exp_weights *w,
     projection_bundle *b,uint32_t index,const lie_gguf_tensor_info *info,
@@ -462,7 +483,9 @@ static lie_status plan_internal(const lie_qwen4exp_gguf *model,
     uint32_t enforce_budget,lie_error *e) {
     if(!model || !o || !out || o->abi_version!=LIE_CUDA_QWEN4EXP_WEIGHTS_ABI ||
        o->struct_bytes!=sizeof(*o) || !o->resident_budget_bytes || !o->metadata_budget_bytes||
-       o->packed_resident>3u || o->packed_dense_decode>1u)
+       o->packed_resident>3u || o->packed_dense_decode>1u ||
+       o->packed_joint_decode>3u ||
+       (o->packed_joint_decode&&!o->packed_dense_decode))
         return fail(e,LIE_INVALID,"Invalid Qwen4Exp CUDA weight plan request");
     const lie_gguf_file *file=lie_qwen4exp_gguf_file(model);
     lie_status s=lie_gguf_file_check(file,e);if(s!=LIE_OK)return s;
@@ -494,6 +517,22 @@ static lie_status plan_internal(const lie_qwen4exp_gguf *model,
     projection_bundle bundles[LIE_QWEN4EXP_Q2_LAYERS];uint32_t bundle_count=0;
     s=collect_projection_bundles(model,(uint32_t)n,bundles,&bundle_count,e);
     if(s!=LIE_OK) {free(seen);free(order);return s;}
+    uint64_t packed_joint_bytes=0u;
+    for(uint32_t i=0;i<bundle_count;++i) {
+        const projection_bundle *b=&bundles[i];
+        const uint32_t bit=b->count==4u?1u:2u;
+        if(!(o->packed_joint_decode&bit))continue;
+        uint32_t columns=0u;uint64_t raw_bytes=0u;
+        lie_cuda_q8_0_pack_sizes layout;
+        s=projection_q8_prefix(file,b,&columns,&raw_bytes,e);
+        if(s==LIE_OK)s=lie_cuda_q8_0_pack_plan(columns,2560u,&layout,e);
+        if(s!=LIE_OK||raw_bytes>b->bytes||
+           !add_bytes(&packed_joint_bytes,layout.code_bytes)||
+           !add_bytes(&packed_joint_bytes,layout.scale_bytes)) {
+            free(seen);free(order);
+            return s!=LIE_OK?s:fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp packed joint budget overflows");
+        }
+    }
     uint64_t metadata=sizeof(lie_cuda_qwen4exp_weights),source_metadata;
     if((uint64_t)n>UINT64_MAX/sizeof(lie_cuda_span) ||
        !add_bytes(&metadata,(uint64_t)n*sizeof(lie_cuda_span)) ||
@@ -533,7 +572,8 @@ static lie_status plan_internal(const lie_qwen4exp_gguf *model,
     if(packed_bytes>cs.bytes)return fail(e,LIE_INVALID,"Packed residency exceeds original expert extents");
     if(!add_bytes(&resident_bytes,scales.bytes) ||
        !add_bytes(&resident_bytes,casts.bytes) ||
-       !add_bytes(&resident_bytes,packed_dense_bytes))
+       !add_bytes(&resident_bytes,packed_dense_bytes) ||
+       !add_bytes(&resident_bytes,packed_joint_bytes))
         return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp total resident weight plan overflows");
     uint64_t admitted_bytes=resident_bytes;
     if(!add_bytes(&admitted_bytes,o->fp8_prefill_budget_bytes))
@@ -555,7 +595,8 @@ static lie_status plan_internal(const lie_qwen4exp_gguf *model,
         .metadata_bytes=metadata,.max_tensor_bytes=max_tensor_bytes,
         .fp8_prefill_budget_bytes=o->fp8_prefill_budget_bytes,
         .packed_resident_bytes=packed_bytes,
-        .packed_dense_decode_bytes=packed_dense_bytes};
+        .packed_dense_decode_bytes=packed_dense_bytes,
+        .packed_joint_decode_bytes=packed_joint_bytes};
     *out=result;return LIE_OK;
 }
 
@@ -575,10 +616,13 @@ lie_status lie_cuda_qwen4exp_weights_create(const lie_qwen4exp_gguf *model,
     w->cscale_count=z.cscale_tensor_count;w->source_bytes=z.source_bytes;
     w->bf16_count=z.bf16_tensor_count;w->bf16_bytes=z.bf16_view_bytes;
     w->cscale_bytes=z.cscale_bytes;
-    w->resident_bytes=z.resident_bytes-z.packed_resident_bytes-z.packed_dense_decode_bytes;
+    w->resident_bytes=z.resident_bytes-z.packed_resident_bytes-
+        z.packed_dense_decode_bytes-z.packed_joint_decode_bytes;
     w->packed_reserved_bytes=z.packed_resident_bytes;w->packed_resident=o->packed_resident;
     w->packed_dense_reserved_bytes=z.packed_dense_decode_bytes;
     w->packed_dense_decode=o->packed_dense_decode;
+    w->packed_joint_reserved_bytes=z.packed_joint_decode_bytes;
+    w->packed_joint_decode=o->packed_joint_decode;
     w->resident_budget_bytes=o->resident_budget_bytes;
     w->fp8_prefill_budget_bytes=o->fp8_prefill_budget_bytes;
     w->ple_file_bytes=z.ple_file_bytes;w->metadata_bytes=z.metadata_bytes;
@@ -802,6 +846,41 @@ static lie_status prepare_packed_dense(lie_cuda_qwen4exp_weights *w,lie_error *e
     return LIE_OK;
 }
 
+static lie_status prepare_packed_joint(lie_cuda_qwen4exp_weights *w,lie_error *e) {
+    if(!w->packed_joint_decode)return LIE_OK;
+    const lie_gguf_file *file=lie_qwen4exp_gguf_file(w->model);
+    void *stream=lie_cuda_weight_source_stream(w->source);
+    for(uint32_t i=0;i<w->projection_bundle_count;++i) {
+        projection_bundle *b=&w->projection_bundles[i];
+        const uint32_t bit=b->count==4u?1u:2u;
+        if(!(w->packed_joint_decode&bit))continue;
+        uint32_t columns=0u;uint64_t raw_bytes=0u;
+        lie_cuda_q8_0_pack_sizes layout;
+        lie_status s=projection_q8_prefix(file,b,&columns,&raw_bytes,e);
+        if(s!=LIE_OK)return s;
+        s=lie_cuda_q8_0_pack_plan(columns,2560u,&layout,e);
+        if(s!=LIE_OK)return s;
+        const uint64_t bytes=layout.code_bytes+layout.scale_bytes;
+        void *device=NULL;
+        s=lie_cuda_memory_allocate(w->memory,bytes,&device,e);
+        if(s!=LIE_OK)return s;
+        b->packed_joint=(lie_cuda_span){device,bytes};
+        b->packed_joint_columns=columns;
+        w->packed_joint_bytes+=bytes;
+        w->resident_bytes+=bytes;w->loaded_bytes+=bytes;
+        lie_cuda_span codes={device,layout.code_bytes};
+        lie_cuda_span scales={(uint8_t *)device+(size_t)layout.code_bytes,
+            layout.scale_bytes};
+        s=lie_cuda_q8_0_pack_enqueue((lie_cuda_span){b->storage.data,raw_bytes},
+            columns,2560u,codes,scales,stream,e);
+        if(s!=LIE_OK)return s;
+    }
+    if(w->packed_joint_bytes!=w->packed_joint_reserved_bytes)
+        return fail(e,LIE_BACKEND_FAILED,
+            "Qwen4Exp packed joint storage differs from its admitted plan");
+    return LIE_OK;
+}
+
 lie_status lie_cuda_qwen4exp_weights_load(lie_cuda_qwen4exp_weights *w,lie_error *e) {
     if(!owner(w))return fail(e,w?LIE_WRONG_OWNER:LIE_INVALID,"Qwen4Exp CUDA weights belong to another creator");
     if(w->failed || w->loaded || !w->source)return fail(e,LIE_INVALID,"Qwen4Exp CUDA weights are failed, loaded or unbound");
@@ -843,6 +922,7 @@ lie_status lie_cuda_qwen4exp_weights_load(lie_cuda_qwen4exp_weights *w,lie_error
         w->failed=1;return fail(e,LIE_BACKEND_FAILED,"Qwen4Exp resident upload does not match its admitted plan");
     }
     s=prepare_packed_dense(w,e);if(s!=LIE_OK) {w->failed=1;return s;}
+    s=prepare_packed_joint(w,e);if(s!=LIE_OK) {w->failed=1;return s;}
     w->loaded=1;
     if(w->packed_resident) {
         const lie_qwen4exp_config *c=lie_qwen4exp_gguf_config(w->model);
@@ -896,6 +976,22 @@ lie_status lie_cuda_qwen4exp_weights_view(const lie_cuda_qwen4exp_weights *w,
         value.packed_q8_codes=(lie_cuda_span){allocation.data,layout.code_bytes};
         value.packed_q8_scales=(lie_cuda_span){
             (uint8_t *)allocation.data+(size_t)layout.code_bytes,layout.scale_bytes};
+    }
+    for(uint32_t i=0;i<w->projection_bundle_count;++i) {
+        const projection_bundle *b=&w->projection_bundles[i];
+        if(!b->packed_joint.data||b->indices[0]!=t->index)continue;
+        lie_cuda_q8_0_pack_sizes layout;
+        lie_status s=lie_cuda_q8_0_pack_plan(b->packed_joint_columns,2560u,
+            &layout,e);
+        if(s!=LIE_OK||b->packed_joint.bytes!=layout.code_bytes+layout.scale_bytes)
+            return fail(e,LIE_BACKEND_FAILED,"Qwen4Exp packed joint view differs from admitted extent");
+        value.packed_joint_q8_codes=(lie_cuda_span){b->packed_joint.data,
+            layout.code_bytes};
+        value.packed_joint_q8_scales=(lie_cuda_span){
+            (uint8_t *)b->packed_joint.data+(size_t)layout.code_bytes,
+            layout.scale_bytes};
+        value.packed_joint_q8_columns=b->packed_joint_columns;
+        break;
     }
     memcpy(value.dimensions,info->dimensions,sizeof(value.dimensions));
     *out=value;return LIE_OK;
@@ -1379,7 +1475,8 @@ lie_status lie_cuda_qwen4exp_weights_snapshot(const lie_cuda_qwen4exp_weights *w
         .fp8_prefill_budget_bytes=w->fp8_prefill_budget_bytes,
         .fp8_prefill_bytes=w->fp8_prefill_bytes,
         .packed_expert_bytes=w->packed_expert_bytes,.packed_resident=w->packed_resident,
-        .packed_dense_decode_bytes=w->packed_dense_bytes};
+        .packed_dense_decode_bytes=w->packed_dense_bytes,
+        .packed_joint_decode_bytes=w->packed_joint_bytes};
     return LIE_OK;
 }
 lie_status lie_cuda_qwen4exp_weights_profile_snapshot(const lie_cuda_qwen4exp_weights *w,
@@ -1425,6 +1522,12 @@ lie_status lie_cuda_qwen4exp_weights_close(lie_cuda_qwen4exp_weights **out,lie_e
     }
     for(uint32_t i=0;i<w->projection_bundle_count;++i) {
         projection_bundle *b=&w->projection_bundles[i];
+        if(b->packed_joint.data) {
+            lie_status s=lie_cuda_memory_retire(w->memory,
+                (lie_cache_buffer){b->packed_joint.data,b->packed_joint.bytes},e);
+            if(s!=LIE_OK)return s;
+            b->packed_joint=(lie_cuda_span){0};b->packed_joint_columns=0u;
+        }
         if(!b->storage.data)continue;
         lie_status s=lie_cuda_memory_retire(w->memory,
             (lie_cache_buffer){b->storage.data,b->storage.bytes},e);
