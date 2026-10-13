@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The Spark Qwen worktree also provides the shared C17/CUDA executor on
+`http://192.168.5.156:8000/v1`, model `qwen3.8-flash-next-lie`. Local Pi:
+`pi --provider synapse-lie-spark2 --model qwen3.8-flash-next-lie --thinking medium`.
+Chat, SSE, reasoning and a Pi read-tool round trip are functionally verified.
+This deployment permits one active sequence, a262144-token configured context
+and4096 output tokens; long-context serving is not qualified by these smoke
+checks. Prefix snapshots, constrained grammar and active sampling penalties
+are not supported by this CUDA binding. See [progress](docs/PROGRESS.md).
+
 Synapse LIE is a local GPU inference engine with an OpenAI-compatible HTTP API
 and a command-line benchmark tool. Its shared C17 core manages reactive
 scheduling, concurrent requests, cancellation, metrics and prompt caching.

@@ -796,7 +796,7 @@ if(BUILD_TESTING)
   target_compile_features(test-qwen4exp-executor PRIVATE c_std_17)
   target_compile_options(test-qwen4exp-executor PRIVATE -UNDEBUG -ffunction-sections -fdata-sections)
   target_link_options(test-qwen4exp-executor PRIVATE -Wl,--gc-sections)
-  target_link_libraries(test-qwen4exp-executor PRIVATE lie_qwen_gguf_tokenizer Threads::Threads)
+  target_link_libraries(test-qwen4exp-executor PRIVATE lie_qwen_gguf_tokenizer lie_sampling Threads::Threads)
   add_test(NAME qwen4exp-executor-lifecycle-cpu COMMAND test-qwen4exp-executor)
   add_executable(test-qwen4exp-resources tests/test_qwen4exp_resources.c
     src/cuda_qwen4exp_resources.c)

@@ -184,8 +184,12 @@ lie_status lie_sequence_configure(lie_sequence *q,const lie_generation_options *
     if(!o||q->started||o->abi_version!=LIE_GENERATION_ABI||o->struct_bytes!=sizeof(*o)||
        !isfinite(o->temperature)||o->temperature<0||!isfinite(o->top_p)||o->top_p<0||o->top_p>1||
        !isfinite(o->min_p)||o->min_p<0||o->min_p>1||o->top_k<0)return LIE_INVALID;
+    lie_penalty_options penalties;
+    if(!lie_penalty_options_resolve(NULL,&o->penalties,&penalties))return LIE_INVALID;
+    /* The core materializes all default fields before dispatch. Presence of
+     * a field is not an active transform: neutral resolved policies are valid. */
     if(o->frequency_penalty||o->presence_penalty||o->logit_bias_count||o->logprobs||o->top_logprobs||
-       (o->penalties.set&~(LIE_PENALTY_FREQUENCY|LIE_PENALTY_PRESENCE)))
+       penalties.repeat_penalty!=1.0f||lie_dry_enabled(&penalties.dry))
         return fail(e,LIE_UNSUPPORTED,"CUDA executor penalty, bias and logprob bindings are not available");
     q->generation=*o;return LIE_OK;
 }

@@ -71,13 +71,19 @@ lie_status lie_steering_bank_load(const char *path, const lie_steering_geometry 
   uint64_t consumed = 0;
   unsigned char chunk[16384];
   while (consumed < bytes) {
-    size_t wanted = bytes - consumed < sizeof(chunk) ? (size_t)(bytes-consumed) : sizeof(chunk);
-    size_t got = 0;
+    uint32_t wanted = bytes - consumed < sizeof(chunk) ? (uint32_t)(bytes-consumed) : (uint32_t)sizeof(chunk);
+    uint32_t got = 0;
     while (got < wanted) {
-      ssize_t n = read(fd, chunk+got, wanted-got);
+      /* Keep the actual destination extent explicit for fortified libc and
+       * reject an inconsistent short-read frontier before pointer arithmetic. */
+      if (got >= sizeof(chunk) || wanted-got > sizeof(chunk)-got) {
+        status=LIE_INVALID; reason="invalid steering read extent"; goto fail;
+      }
+      const uint32_t remaining = wanted-got;
+      ssize_t n = read(fd, chunk+got, remaining);
       if (n < 0 && errno == EINTR) continue;
-      if (n <= 0) { status=LIE_INVALID; reason="cannot read complete steering bank"; goto fail; }
-      got += (size_t)n;
+      if (n <= 0 || (size_t)n > remaining) { status=LIE_INVALID; reason="cannot read complete steering bank"; goto fail; }
+      got += (uint32_t)n;
     }
     if (!EVP_DigestUpdate(file_hash, chunk, got) ||
         !EVP_DigestUpdate(scope_hash, chunk, got)) goto hash_fail;

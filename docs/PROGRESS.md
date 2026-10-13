@@ -2,6 +2,32 @@
 
 # Development progress
 
+## Qwen HTTP and Pi functional qualification — October 13, 2026
+
+Full CUDA server and general bench now compile against the shared executor.
+The owner authorized dependencies in an isolated Docker image on .158; host
+packages were not changed. Build attempts retained steering/GCC13 fortify and
+vendor warning failures before the bounded counter and vendor flag fixes.
+A first real HTTP request exposed rejection of the core's materialized neutral
+penalties; the executor now accepts neutral values and still refuses active
+unsupported penalties. Focused ASan/UBSan executor and steering tests pass.
+
+Release r2 is live on .156:8000 as `qwen3.8-flash-next-lie`, under its own
+lease and transient `synapse-lie-qwen-156.service` (Restart=no). Context limit
+262144, chunk2048, one active sequence, output cap4096. KV8 is active within
+requests; cross-request prefix snapshots remain unsupported. Non-expanded IQ2
+remains selected. No new throughput or long-context qualification is claimed.
+
+Real HTTP checks passed model listing, non-thinking chat, SSE, tool call/result
+and reasoning separated into `reasoning_content`. Pi with thinking medium
+passed a complete read-tool round trip and final answer, including thinking
+blocks in both assistant turns. The verified `synapse-lie-spark2` provider was
+added to local Pi configuration, preserving existing providers and a private
+backup. Default HTTP thinking is off; requests enable it through
+`chat_template_kwargs.enable_thinking`. A sandbox-only Pi connection failure
+and an early deployment integrity refusal are retained alongside successes.
+Evidence: `evidence/qwen38-serving-http-20261013-r1/`.
+
 ## Qwen binding to the existing core — October 13, 2026
 
 The shared C17 admission module now owns the benchmark's complete memory plan
@@ -34,9 +60,9 @@ lifecycle, tokenizer/prompt policy). These simulate completion and are not
 GPU inference evidence. The build-only .158 window passes (exit0): both the updated physical-token
 bench and CUDA executor archive compile. Independent closure confirms two
 empty scans and the released original lease; no new throughput is claimed. Logs: `evidence/qwen38-serving-core-20261013-r1/`.
-Full HTTP build is pending missing json-c/libllhttp/libcurl/OpenSSL development
-dependencies in the available CUDA image. The .156 service is not deployed and
-Pi configuration is unchanged. The qualified non-expanded IQ2 path stays selected.
+At this checkpoint HTTP dependencies and deployment were pending; the entry
+above records their subsequent completion. The qualified non-expanded IQ2
+path stays selected.
 
 ## Qwen GGUF tokenizer for .156 — October 13, 2026
 

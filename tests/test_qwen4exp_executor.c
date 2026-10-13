@@ -45,6 +45,14 @@ int main(void) {
     assert(lie_gguf_open(path,&m.file,&e)==LIE_OK);
     assert(lie_qwen_gguf_tokenizer_create(m.file,1048576,&m.tokenizer,&e)==LIE_OK);
     lie_sequence *q=NULL;assert(lie_sequence_create(&m,&q,&e)==LIE_OK);running=q;
+    lie_generation_options generation=q->generation;
+    lie_penalty_options_init(&generation.penalties);
+    generation.penalties.set=LIE_PENALTY_FIELDS;
+    assert(lie_sequence_configure(q,&generation,&e)==LIE_OK);
+    generation.penalties.repeat_penalty=1.1f;
+    assert(lie_sequence_configure(q,&generation,&e)==LIE_UNSUPPORTED);
+    generation.penalties.repeat_penalty=1.0f;
+    assert(lie_sequence_configure(q,&generation,&e)==LIE_OK);
     int32_t ids[]={97,98,99,100,101};
     assert(lie_sequence_prefill(q,ids,5,&e)==LIE_INVALID&&calls==0);
     assert(lie_sequence_prefill(q,ids,2,&e)==LIE_OK&&calls==1);
