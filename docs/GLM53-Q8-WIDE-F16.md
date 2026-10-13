@@ -74,6 +74,10 @@ samples (449.097 and 449.144) were below both controls (456.082 and 454.429).
 AR decode measured 14.481→14.471 tok/s, a guard on its unchanged path. The
 old FP64 fixture flags were not used as a performance veto. This option
 remains OFF for 16K prefill; the result does not establish behavior at 128K.
+The generated-ID diagnostic is also unambiguous for this prompt: both
+controls produced the same 128 IDs, both candidates produced the same 128
+IDs, and the candidate differs from the control at token 0. This establishes
+a model-output change, not whether the change helps or harms task quality.
 [Frozen plan](../config/glm53-q8-wide-f16-core16k-157-20261013-r1-plan.json),
 [full result](../config/glm53-q8-wide-f16-core16k-157-20261013-r1-results.json).
 

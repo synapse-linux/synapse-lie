@@ -36,6 +36,8 @@ rows did not improve the full decode request. Greater per-wave work or lower
 occupancy may contribute, but the experiment did not isolate a cause. The
 option remains OFF. This pair has two samples per arm at 16K and does not
 qualify long contexts. [Full result](../config/glm53-q8-decode-rows2-core16k-157-20261013-r1-results.json).
+All four requests generated the same 128 IDs, a diagnostic observation rather
+than proof that every intermediate value is identical.
 
 All 47 final collection hashes verified. Strong closure SHA256 is
 `c8e93e6a040f3e14d49d4379b5f5c9de72f17782153783a6fd04471cdafe4e57`;

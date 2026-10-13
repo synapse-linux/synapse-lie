@@ -54,6 +54,17 @@
       "ON"
     ]
   },
+  "output_id_diagnostic": {
+    "candidate_ids_sha256": "4b1851cc9e929c37a4f1bd23bab74dbfd56b6f480e9486d08cce2d0ef6e00546",
+    "candidate_matches_control": true,
+    "candidate_repetitions_identical": true,
+    "control_ids_sha256": "4b1851cc9e929c37a4f1bd23bab74dbfd56b6f480e9486d08cce2d0ef6e00546",
+    "control_repetitions_identical": true,
+    "first_divergence": null,
+    "matching_positions": 128,
+    "meaning": "Diagnostic only; different greedy IDs do not determine task quality, and identical IDs do not prove numerical equivalence.",
+    "output_tokens_per_request": 128
+  },
   "plan_sha256": "7d99eba158dd3e91972edbd110a7f98b9be4caf48a376dead6e76d81e93213e6",
   "quality_gate_used": false,
   "release_sha256": "a98ff3ffc42d8f618516cd9070bfa289dccf270821db7257a817e486085583a2",

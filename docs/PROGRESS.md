@@ -16,6 +16,8 @@ collection hashes and external release checks passed. Strong closure SHA256
 five-FD release SHA256
 `a98ff3ffc42d8f618516cd9070bfa289dccf270821db7257a817e486085583a2`.
 The option remains OFF. [Result](../config/glm53-q8-decode-rows2-core16k-157-20261013-r1-results.json).
+All four generated sequences had identical 128 IDs; this was not a promotion
+gate.
 
 ## GLM original-Q8 wide F16 recheck — 2026-10-13
 
@@ -32,6 +34,9 @@ verification passed. Strong closure SHA256
 five-FD release SHA256
 `037b5bf73c716ec8197bf3e20395578352b4ce174e1fc66809ecf995bfb1334b`.
 The option remains OFF at 16K. [Result](../config/glm53-q8-wide-f16-core16k-157-20261013-r1-results.json).
+Both controls agreed on all 128 generated IDs, as did both candidates, but
+the candidate differed from the control starting at token 0. This is a real
+output change for the tested prompt, not a task-quality verdict.
 
 ## GLM original-Q2 four-wave ownership screen — 2026-10-13
 

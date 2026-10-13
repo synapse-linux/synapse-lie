@@ -133,6 +133,14 @@ load instructions alone did not establish a memory bottleneck or a speedup.
 [Codegen](../config/glm53-q8-decode-rows2-codegen-20261013-r1.json),
 [matched result](../config/glm53-q8-decode-rows2-core16k-157-20261013-r1-results.json).
 
+The decode wrapper already quantizes its Q8_1 input **once per projection
+group**, then launches every descriptor in that group against the shared
+scratch. The C17 graph already groups paired matrices, including shared
+expert gate/up. A separate Q/K/V grouping exists but its earlier 2K screen
+was mixed/negative and stays OFF. There is no repeated packing *inside* the
+reached groups to remove; a future cache must identify a repeated input
+across distinct groups and account for its lifetime.
+
 The 600 PP tok/s 16K milestone still requires **8.778 s** less prefill
 latency from the 454.048 tok/s measured point. The kernel figures rank work;
 they are not savings that can be added or subtracted directly from the
