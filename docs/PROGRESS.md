@@ -12724,3 +12724,17 @@ The external verifier found both owned-process scans empty, KFD empty, ports
 No GLM `.157` job or future grant remains. The next performance step is a
 fresh composed and long-context PP/TG comparison; this isolated 16K pair
 does not qualify the 128K curve. [Result](../config/glm53-pv-4wave-core16k-157-20261013-r1-results.json).
+
+### GLM original-Q8 sixteen-wave BK4 candidate — 2026-10-13
+
+An opt-in 512-thread 128x128 tile now distributes the two reached BK4
+original-Q8 prefill projections across sixteen waves, leaving one-token
+decode unchanged. GPU-masked local Release builds of both complete bench
+executables pass; their build IDs and hashes are retained. The
+gfx1151 code-object comparison reports 203→162 VGPR/thread, unchanged
+36,864-byte LDS and zero spills for both F32 and F16 output variants.
+This is static preparation only: twice as many waves can offset fewer
+per-wave instructions, and no model speedup is claimed. The option remains
+OFF in the named performance profile. An original-Q2 ABBA comparison on
+`.157` must wait for the active Q2 window's strong closure and new admission.
+[Mechanism and limits](GLM53-Q8-BK4-WAVE16.md).

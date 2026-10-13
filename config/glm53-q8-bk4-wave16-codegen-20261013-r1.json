@@ -1,0 +1,118 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "executables": {
+    "candidate": {
+      "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-iq2-pair-bn128-q2-down-bn64-packed-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-fused-decode-mhc-apply-prefill-cfg2e9f05e07ea6",
+      "identity_exit_code": 0,
+      "path": "run/glm53-q8-wave16-local-20261013/synapse-lie-bench",
+      "sha256": "08b8016e0357982db5cd3ac4e437c697f8065e3189f0574f32f4630831ba4421"
+    },
+    "control": {
+      "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-iq2-pair-bn128-q2-down-bn64-packed-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-fused-decode-mhc-apply-prefill-cfgaceae3124921",
+      "identity_exit_code": 0,
+      "path": "run/glm53-q8-wave16-control-local-20261013/synapse-lie-bench",
+      "sha256": "e6948ec9f22be0163f6a1a3d58209a856c0c188824c3b3138b157fa3e22c3230"
+    }
+  },
+  "kernels": {
+    "f32_output": {
+      "candidate": {
+        "device_image_sha256": "d138791cdaeedf9d4c0a48a02fef8d6dd95a0a5474b34b85324d7434ea5caea8",
+        "kernel": {
+          "demangled": "void glm53_qwen_dense::W8A8BlockedWmmaGEMMKernel<128, 128, 4, 4, 4, false, false>(void const*, void const*, std::conditional<false || false, __half, float>::type*, unsigned long, unsigned long, unsigned long)",
+          "function_bytes": 8680,
+          "function_sha256": "ef0234a07a946998893b089f1d3c60ae7a427864c5e82f86b634a9180e2c8bf1",
+          "resources": {
+            "group_segment_fixed_size": 36864,
+            "private_segment_fixed_size": 0,
+            "sgpr_count": 30,
+            "sgpr_spill_count": 0,
+            "vgpr_count": 162,
+            "vgpr_spill_count": 0
+          },
+          "static_ds_load": 92,
+          "static_global_load": 22,
+          "static_wmma": 32
+        },
+        "object_sha256": "a9905a0553de287b1baf1113fb38563f65afb4644fdabb3b05e7c6592191dc7e"
+      },
+      "control": {
+        "device_image_sha256": "9cb9a6478b048fe569654ff7621ba7d4ea398665e4b830a06b5380bcefa97d87",
+        "kernel": {
+          "demangled": "void glm53_qwen_dense::W8A8BlockedWmmaGEMMKernel<128, 128, 4, 4, 2, false, false>(void const*, void const*, std::conditional<false || false, __half, float>::type*, unsigned long, unsigned long, unsigned long)",
+          "function_bytes": 15168,
+          "function_sha256": "fe550f82e920d8cb32ba032c8adf60fcd18d31af9bdf87f108418c90323d7e35",
+          "resources": {
+            "group_segment_fixed_size": 36864,
+            "private_segment_fixed_size": 0,
+            "sgpr_count": 31,
+            "sgpr_spill_count": 0,
+            "vgpr_count": 203,
+            "vgpr_spill_count": 0
+          },
+          "static_ds_load": 152,
+          "static_global_load": 28,
+          "static_wmma": 64
+        },
+        "object_sha256": "68ae6e3bcf99f8219bc53c071142decc52d6b80406c595595eb72f72d83b925d"
+      }
+    },
+    "half_output": {
+      "candidate": {
+        "device_image_sha256": "d138791cdaeedf9d4c0a48a02fef8d6dd95a0a5474b34b85324d7434ea5caea8",
+        "kernel": {
+          "demangled": "void glm53_qwen_dense::W8A8BlockedWmmaGEMMKernel<128, 128, 4, 4, 4, false, true>(void const*, void const*, std::conditional<false || true, __half, float>::type*, unsigned long, unsigned long, unsigned long)",
+          "function_bytes": 9036,
+          "function_sha256": "ea3bfcea266c046debf155dec104d956c7807f82916128ca2f97fb785dbbc4c6",
+          "resources": {
+            "group_segment_fixed_size": 36864,
+            "private_segment_fixed_size": 0,
+            "sgpr_count": 30,
+            "sgpr_spill_count": 0,
+            "vgpr_count": 162,
+            "vgpr_spill_count": 0
+          },
+          "static_ds_load": 92,
+          "static_global_load": 22,
+          "static_wmma": 32
+        },
+        "object_sha256": "a9905a0553de287b1baf1113fb38563f65afb4644fdabb3b05e7c6592191dc7e"
+      },
+      "control": {
+        "device_image_sha256": "9cb9a6478b048fe569654ff7621ba7d4ea398665e4b830a06b5380bcefa97d87",
+        "kernel": {
+          "demangled": "void glm53_qwen_dense::W8A8BlockedWmmaGEMMKernel<128, 128, 4, 4, 2, false, true>(void const*, void const*, std::conditional<false || true, __half, float>::type*, unsigned long, unsigned long, unsigned long)",
+          "function_bytes": 15876,
+          "function_sha256": "75ac30b5186d37a02fa1209caf4b52dc894478fa538da92083bc449daae2bebe",
+          "resources": {
+            "group_segment_fixed_size": 36864,
+            "private_segment_fixed_size": 0,
+            "sgpr_count": 31,
+            "sgpr_spill_count": 0,
+            "vgpr_count": 203,
+            "vgpr_spill_count": 0
+          },
+          "static_ds_load": 152,
+          "static_global_load": 28,
+          "static_wmma": 64
+        },
+        "object_sha256": "68ae6e3bcf99f8219bc53c071142decc52d6b80406c595595eb72f72d83b925d"
+      }
+    }
+  },
+  "limitations": "Per-wave static opcodes and VGPR reductions do not prove occupancy, launch feasibility, numerical equivalence, or full-request speedup.",
+  "option_delta": {
+    "LIE_GLM53_Q8_BK4_WAVE16": [
+      "OFF",
+      "ON"
+    ]
+  },
+  "schema": "synapse-lie.glm53-q8-bk4-wave16-codegen.v1",
+  "scope": "GPU-masked local gfx1151 Release compilation and device code inspection, without GPU execution or original-model performance qualification",
+  "source_sha256": {
+    "cmake/glm53/CMakeLists.txt": "553648cb1008dbab4fa9d7b33a442be6c343361c8d7b28850fa87a07d3ea1291",
+    "cmake/glm53/KyojinCandidate.cmake": "ca6697ed06a25a525f83d942fc66945fc7abe9f6e3d0550f34d6af9e7c9a90bf",
+    "src/models/glm53/qwen_dense.hip.cpp": "0d5a2cf15aa5b44e531b119b4290608b369e4c4e83e956c1a486c4b22c75cd7c",
+    "src/models/glm53/w8a8_port.hip.inc": "1782f759f58077eb4ef2cd4ca7e21da122feedb6ef0b5d03d05d2d8b8ab8bca6"
+  }
+}

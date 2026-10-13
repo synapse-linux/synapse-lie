@@ -111,11 +111,14 @@ __device__ __forceinline__ float HcScaledSilu(float value) {
 /// they contribute exactly zero without divergence. y is [batch][m].
 template<int BM, int BN, int BK, int WM, int WN, bool kHcDown = false,
          bool kOutputHalf = false>
-__launch_bounds__(256) __global__ void W8A8BlockedWmmaGEMMKernel(
+__launch_bounds__(WM * WN * 32) __global__ void W8A8BlockedWmmaGEMMKernel(
     const void* __restrict__ w, const void* __restrict__ x_blocks,
     std::conditional_t<kHcDown || kOutputHalf, __half, float>* __restrict__ y,
     std::size_t batch, std::size_t m, std::size_t k) {
-  static_assert(WM * WN == 8, "256 threads is 8 waves");
+  constexpr int kWaves = WM * WN;
+  constexpr int kThreads = kWaves * 32;
+  static_assert(kWaves == 8 || kWaves == 16,
+                "the Q8 tile uses eight or sixteen waves");
   static_assert(BM % (16 * WM) == 0 && BN % (16 * WN) == 0);
   static_assert(BN / 16 <= 8,
                 "the activation stage assigns one wave per token subtile");
@@ -131,7 +134,8 @@ __launch_bounds__(256) __global__ void W8A8BlockedWmmaGEMMKernel(
   constexpr int kBBytes = BK * kTokTiles * 32 * 16;
   constexpr int kDxBytes = BK * kTokTiles * 16 * 4;
   constexpr int kLdsBytes = kABytes + kDwBytes + kBBytes + kDxBytes;
-  static_assert(kLdsBytes >= 8 * 512 * 4, "epilogue transposes 16 KB");
+  static_assert(kLdsBytes >= kWaves * 16 * 32 * sizeof(float),
+                "the epilogue needs one scratch tile per wave");
   static_assert(kWaveRowTiles % 2 == 0, "the epilogue pairs row tiles");
   __shared__ __attribute__((aligned(16))) std::uint8_t lds[kLdsBytes];
   auto* s_a = reinterpret_cast<int32x4_t(*)[kRowTiles][32]>(lds);
@@ -170,13 +174,15 @@ __launch_bounds__(256) __global__ void W8A8BlockedWmmaGEMMKernel(
 
   // Staging registers for the next K stage, fetched one stage ahead so the
   // scattered 34-byte block reads overlap the WMMA work.
-  constexpr int kPrefetch = (BM * BK) / 256;
+  static_assert((BM * BK) % kThreads == 0,
+                "each weight-stage item has one loader");
+  constexpr int kPrefetch = (BM * BK) / kThreads;
   int32x4_t r_q0[kPrefetch];
   int32x4_t r_q1[kPrefetch];
   float r_dw[kPrefetch];
   int32x4_t r_b[BK];
   float r_dx[BK];
-  const int b_tile = wave_id;  // one wave per token subtile
+  const int b_tile = wave_id;  // the first token-tile waves stage activations
 
   const int num_kb = static_cast<int>(num_blocks);
   const int m_i = static_cast<int>(m);
@@ -184,20 +190,20 @@ __launch_bounds__(256) __global__ void W8A8BlockedWmmaGEMMKernel(
   float row_live[kPrefetch];
 #pragma unroll
   for (int p = 0; p < kPrefetch; ++p) {
-    const int r = static_cast<int>(r_block) + (((p * 256) + tid) / BK);
+    const int r = static_cast<int>(r_block) + (((p * kThreads) + tid) / BK);
     const int r_clamped = (r < m_i) ? r : (m_i - 1);
     w_row[p] = w_blocks + (static_cast<std::size_t>(r_clamped) * num_blocks);
     row_live[p] = (r < m_i) ? 1.0F : 0.0F;
   }
-  const auto* b_base = static_cast<const std::int8_t*>(x_blocks) +
-                       ((tt_block + static_cast<std::size_t>(b_tile)) *
-                        num_blocks * kQ8ActTileBytes);
   const bool b_live = b_tile < kTokTiles;
+  const auto* b_base = static_cast<const std::int8_t*>(x_blocks) +
+                       ((tt_block + static_cast<std::size_t>(b_live ? b_tile : 0)) *
+                        num_blocks * kQ8ActTileBytes);
 
   const auto fetch_stage = [&](int kb0) {
 #pragma unroll
     for (int p = 0; p < kPrefetch; ++p) {
-      const int kb = kb0 + (((p * 256) + tid) % BK);
+      const int kb = kb0 + (((p * kThreads) + tid) % BK);
       const int kb_clamped = (kb < num_kb) ? kb : (num_kb - 1);
       const Q8_0Block& blk = w_row[p][kb_clamped];
       __builtin_memcpy(&r_q0[p], blk.qs + 0, 16);
@@ -222,7 +228,7 @@ __launch_bounds__(256) __global__ void W8A8BlockedWmmaGEMMKernel(
   const auto commit_stage = [&]() {
 #pragma unroll
     for (int p = 0; p < kPrefetch; ++p) {
-      const int idx = (p * 256) + tid;
+      const int idx = (p * kThreads) + tid;
       const int rr = idx / BK;
       const int kk = idx % BK;
       const int rs = rr / 16;
@@ -307,7 +313,7 @@ __launch_bounds__(256) __global__ void W8A8BlockedWmmaGEMMKernel(
   // line (half lines cost a read-modify-write on the fabric).
   __syncthreads();
   constexpr unsigned kOutputStride = kHcDown ? 36 : 32;
-  static_assert(8 * 16 * kOutputStride * sizeof(float) <= sizeof(lds));
+  static_assert(kWaves * 16 * kOutputStride * sizeof(float) <= sizeof(lds));
   float* tile_scratch =
       reinterpret_cast<float*>(lds) + wave_id * 16 * kOutputStride;
 #pragma unroll

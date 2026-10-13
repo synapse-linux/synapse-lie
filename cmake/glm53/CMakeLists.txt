@@ -63,6 +63,7 @@ option(LIE_GLM53_Q8_WIDE_I8_BK4 "Experimental four-block I8 WMMA stage for the w
 option(LIE_GLM53_Q8_DENSE_I8_BK4 "Experimental shape-selected four-block I8 stage for dense GLM Q8 prefill" OFF)
 option(LIE_GLM53_Q8_RECON_HGEMM "Experimental original-Q8 F16 reconstruction and library GEMM on two prefill shapes" OFF)
 option(LIE_GLM53_Q8_BK4_WAVE24 "Experimental two-row/four-token wave ownership on exact original-Q8 BK4 prefill shapes" OFF)
+option(LIE_GLM53_Q8_BK4_WAVE16 "Experimental sixteen-wave 128x128 original-Q8 BK4 prefill tile" OFF)
 option(LIE_GLM53_Q8_BK4_BN64 "Experimental 64-token tile on exact original-Q8 BK4 prefill shapes" OFF)
 option(LIE_GLM53_Q8_SHORT_ROWS "Experimental original-Q8 shared-weight GEMV for two or three MTP rows" OFF)
 option(LIE_GLM53_MTP_PREDICTOR_HISTORY "Reuse the first predictor DSA tail for one-token MTP reconciliation" OFF)
@@ -231,10 +232,15 @@ endif()
 if(LIE_GLM53_Q8_BK4_WAVE24 AND NOT LIE_GLM53_Q8_DENSE_I8_BK4)
   message(FATAL_ERROR "Q8 BK4 wave-ownership candidate requires exact-shape BK4 dispatch")
 endif()
+if(LIE_GLM53_Q8_BK4_WAVE16 AND NOT LIE_GLM53_Q8_DENSE_I8_BK4)
+  message(FATAL_ERROR "Q8 BK4 sixteen-wave candidate requires exact-shape BK4 dispatch")
+endif()
 if(LIE_GLM53_Q8_BK4_BN64 AND NOT LIE_GLM53_Q8_DENSE_I8_BK4)
   message(FATAL_ERROR "Q8 BK4 BN64 candidate requires exact-shape BK4 dispatch")
 endif()
-if(LIE_GLM53_Q8_BK4_BN64 AND LIE_GLM53_Q8_BK4_WAVE24)
+if((LIE_GLM53_Q8_BK4_BN64 AND LIE_GLM53_Q8_BK4_WAVE24) OR
+   (LIE_GLM53_Q8_BK4_BN64 AND LIE_GLM53_Q8_BK4_WAVE16) OR
+   (LIE_GLM53_Q8_BK4_WAVE24 AND LIE_GLM53_Q8_BK4_WAVE16))
   message(FATAL_ERROR "Choose one original-Q8 BK4 tile experiment")
 endif()
 if(LIE_GLM53_Q8_WIDE_I8_BK4 AND LIE_GLM53_Q8_WIDE_F16)
@@ -655,6 +661,7 @@ if(LIE_GLM53_HIP)
       LIE_GLM53_Q8_WIDE_I8_BK4=$<BOOL:${LIE_GLM53_Q8_WIDE_I8_BK4}>
       LIE_GLM53_Q8_DENSE_I8_BK4=$<BOOL:${LIE_GLM53_Q8_DENSE_I8_BK4}>
       LIE_GLM53_Q8_BK4_WAVE24=$<BOOL:${LIE_GLM53_Q8_BK4_WAVE24}>
+      LIE_GLM53_Q8_BK4_WAVE16=$<BOOL:${LIE_GLM53_Q8_BK4_WAVE16}>
       LIE_GLM53_Q8_BK4_BN64=$<BOOL:${LIE_GLM53_Q8_BK4_BN64}>
       LIE_GLM53_Q8_SHORT_ROWS=$<BOOL:${LIE_GLM53_Q8_SHORT_ROWS}>)
     target_link_libraries(lie_glm53_qwen_dense PRIVATE lie_glm53)
