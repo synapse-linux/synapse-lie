@@ -1,5 +1,22 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark SP10 model and SP12 staging window — October 13, 2026
+
+The user's active SP08–SP12 goal admitted a bounded original-model SP10
+candidate comparison and SP12 FP8 staging fixture on dedicated `.158`. Frozen
+plan SHA256 `e7c1886252bfde6b3a06ff7e681fb9561a68e536d3e2a8acbeb8d8ec3d5b7b6f`;
+source SHA256 `4110bcb8f692d0bbdbcfa74263f5885de156cca552d574342ebe3ffa490ef01f`.
+The previous four-container closure was checked before a fresh original
+66306:35395086 EX|NB lease; boot, GPU, empty compute clients and unchanged
+model metadata were verified. CUDA build, native F16/F32 numeric/timing,
+original Q8→FP8 staging numeric and full-model SP10 candidate all exited 0.
+The [review](../evidence/qwen38-sp10-sp12-numeric-20261013-r1/analysis.json)
+verifies identical 256-token outputs and dispatch counts versus the retained
+SP08 joint arm. Independent [two-scan closure](../evidence/qwen38-sp10-sp12-numeric-20261013-r1/remote/postflight.json)
+finds all four owned groups/containers absent, empty GPU compute clients,
+unchanged original GGUF metadata and the original lease free. No `.157` work,
+model hash/conversion, foreign process termination or future grant occurred.
+
 ## Dedicated Spark SP08 phase and SP10 numeric window — October 13, 2026
 
 The user's active SP08–SP12 goal admitted one bounded original-model phase

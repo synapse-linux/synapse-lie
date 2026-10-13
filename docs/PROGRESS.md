@@ -12,7 +12,20 @@ The October12 offline audit changes priorities and records owner guidelines;
 it does not claim new kernel implementation, GPU results or a conversion
 percentage. Earlier source/qualification records below retain their dates.
 
-## SP10 in progress: one-row native F32/F16 projection — October 13, 2026
+## SP12 in progress: original Q8 to FP8 prefill staging — October 13, 2026
+
+The unchanged TensorFold W8A8 prefill body already runs on original Q8
+weights through a derived E4M3 sidecar. A new CUDA fixture reconstructs
+every one of 32,768 staged FP8 fragment bytes from independently decoded
+original Q8 blocks, including 16,128 padded bytes, and checks all 512 BF16
+group scales. It passes on `.158`; its source now also checks activation
+fragment order and row scales, pending the next CUDA build. This closes the
+weight-stage mapping question for the tested shapes, not the operator/logit/
+text quality or automatic cache-coverage gates of SP12. The
+[bounded review](../evidence/qwen38-sp10-sp12-numeric-20261013-r1/analysis.json)
+records the actual fixture and model exits plus independent closure.
+
+## SP10 in progress: narrow native F32/F16 projections — October 13, 2026
 
 The original N1/K2560 F32 decode projection uses one active warp of a
 four-warp CUDA block. A shape-limited CUDA candidate now stripes the original
@@ -23,9 +36,16 @@ oracles and matches the prior narrow output within the stated tolerance.
 On the dedicated `.158`, paired CUDA events over 512 identical F32/N1/K2560
 launches measured 7.340/7.339 ms for the old kernel and 2.099/2.098 ms for
 the candidate, about **3.50×** isolated speedup. The candidate is selected
-only for M1/N1/K≥1024 in current source; this source-selection change and its
-whole-model PP/TG and quality effect remain to be measured before SP10 closes.
-[Numeric and timing review](../evidence/qwen38-sp08-sp10-phase-20261013-r1/analysis.json).
+only for M1/N1/K≥1024 in current source. A second source/binary with the
+candidate selected, otherwise matching the retained SP08 joint control,
+runs the original model with the same physical 8K prompt, C1/chunk2048,
+capacity256K/KV8/TG256 and one warmup plus three trials. Median PP is
+**1020.709→1020.757 tok/s (+0.005%)**; median TG is
+**11.441→11.685 tok/s (+2.13%)**. All 256 generated IDs agree in all three
+trials, and resolved dispatch and graph counts agree. The additional 13-case
+fixture covers F16/F32 and extreme F32 values. This qualifies the one-row
+path; the remaining N4 F16/HC projections and whole-SP10 selection still
+need their independent phase comparison. [Operator and model review](../evidence/qwen38-sp10-sp12-numeric-20261013-r1/analysis.json).
 
 ## SP08 closed: packed joint GDN/QSA decode — October 13, 2026
 

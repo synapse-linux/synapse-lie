@@ -449,13 +449,18 @@ static lie_status wide_prefill_dispatch(const lie_cuda_qwen4exp_scalar_mm_args *
 
 static lie_status enqueue_impl(
     const lie_cuda_qwen4exp_scalar_mm_args *a,lie_error *e,bool allow_cluster,
-    bool allow_prefill=true,bool allow_narrow=true) {
+    bool allow_prefill=true,bool allow_narrow=true,bool padded_n4=false) {
     lie_cuda_qwen4exp_scalar_mm_sizes sizes;
     lie_status st = lie_cuda_qwen4exp_scalar_mm_validate(a, &sizes, e);
     if (st != LIE_OK) return st;
     if(lie_spark_prefill_eligible(a->m,a->n,a->k)) {
         if(allow_prefill)return wide_prefill_dispatch(a,sizes,e);
         sizes.block_n=64u;sizes.grid_n=(a->n+63u)/64u;
+    }
+    if(padded_n4&&a->n==4u&&a->k%64u==0u&&a->k>=1024u) {
+        sizes.block_n=BN;sizes.grid_n=1u;
+        sizes.block_m=a->m>128u?128u:16u;
+        sizes.grid_m=(a->m+sizes.block_m-1u)/sizes.block_m;
     }
     cudaStream_t stream = static_cast<cudaStream_t>(a->stream);
     if(allow_narrow&&a->n==1u&&a->m==1u&&a->k>=1024u) {
@@ -523,6 +528,12 @@ extern "C" lie_status lie_cuda_qwen4exp_scalar_mm_enqueue(
     return enqueue_impl(a,e,true);
 }
 #ifdef LIE_CUDA_NUMERIC_TESTS
+extern "C" lie_status lie_test_native_mm_padded_n4_enqueue(
+    const lie_cuda_qwen4exp_scalar_mm_args *a,lie_error *e) {
+    if(!a||a->n!=4u||a->k%64u||a->k<1024u)
+        return LIE_INVALID;
+    return enqueue_impl(a,e,true,true,true,true);
+}
 extern "C" lie_status lie_test_native_mm_legacy_narrow_enqueue(
     const lie_cuda_qwen4exp_scalar_mm_args *a,lie_error *e) {
     return enqueue_impl(a,e,true,true,false);

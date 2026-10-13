@@ -364,8 +364,11 @@ prefill within 0.04%; the sidecars add 1.92 GiB. Selected decode fusion uses
 this path by default; `--packed-joint-decode off` retains the raw diagnostic.
 [SP08 result](docs/PROGRESS.md#sp08-closed-packed-joint-gdnqsa-decode--october-13-2026).
 An SP10 M1/N1 native F32/F16 candidate passes isolated numerical checks and
-reduces paired F32 operator time 7.34→2.10 ms per 512 calls; its whole-model
-effect and remaining narrow shapes are still under qualification.
+reduces paired F32 operator time 7.34→2.10 ms per 512 calls. In the original
+8K/C1 model comparison it raises decode 11.441→11.685 tok/s (+2.13%) with
+identical generated IDs; N4 F16/HC shapes remain under qualification.
+SP12's original Q8→FP8 staging now passes a 32,768-byte fragment and
+512-scale GPU check; activation, logit and text quality remain to be tested.
 The shared Q8 expert can now join routed gate/up/SwiGLU and down with
 `--shared-experts separate|prefill|decode|both` (default `separate`). Prefill
 and decode are independent candidates; enabling one never enables the other.
