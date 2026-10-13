@@ -219,7 +219,9 @@ screen; do not re-run a workload just to repair its local evidence path.
    no weight conversion or persistent cache is required for the first screen.
    The exact-shape Q8_0 implementation and matched local OFF/ON Release
    binaries are prepared, with graph/layout/sanitizer checks passed; no
-   original-model rate is yet measured. Kyojin's EXL3 representation and
+   original-model rate is yet measured. The first screen uses default
+   HIPBLAS; a negative result would leave Kyojin's per-shape rocBLAS
+   solution search untested. Kyojin's EXL3 representation and
    rates are not a prediction for Q8_0.
    [Local build receipt](../config/glm53-q8-recon-hgemm-codegen-20261013-r1.json),
    [Pinned Kyojin source](https://github.com/Yamz-Labs/kyojin/blob/9b43d671640f227277dad68002679f9857aba336/exllamav3/modules/quant/exl3.py),

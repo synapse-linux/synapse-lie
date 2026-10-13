@@ -36,7 +36,7 @@
   },
   "reviewer": "tests/review_glm53_q8_recon_hgemm_core16k.py",
   "quality_gate": false,
-  "phase_policy": "Promote only if prefill improves; decode is unchanged and is a noise guard",
+  "phase_policy": "Promote only if prefill improves; decode is unchanged and is a noise guard. A loss from the default HIPBLAS heuristic leaves per-shape rocBLAS tuning untested and does not reject that follow-up",
   "pending_before_freeze": [
     "Strong closure and five-FD release of current Q2 .157 window",
     "Fresh registry and model witness read-only checks",
