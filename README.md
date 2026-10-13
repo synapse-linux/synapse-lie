@@ -6,10 +6,12 @@ The latest [selected-binary cost profile](docs/GLM53-CURRENT-PROFILE-20261013.md
 ranks the remaining original-Q2 16K prefill and decode kernels. The matched
 original-IQ2 [CTA table-staging screen](config/glm53-iq2-lds-table-core16k-157-20261013-r1-results.json)
 measured 455.252→444.084 PP tok/s; the opt-in switch stays off.
-An opt-in [KDA output-packing candidate](docs/GLM53-KYOJIN-CONVERGENCE-ROADMAP.md#2-pp-wave-prioritize-large-current-costs-and-genuine-kyojin-transfers)
-now combines prefill KDA normalization with Q8_1 packing for the original
-Q8_0 output projection. GPU-masked builds and the C17 batch-graph test pass;
-original-model performance is pending, so the selected profile keeps it OFF.
+The [KDA output-packing path](docs/PROGRESS.md) combines prefill KDA
+normalization with Q8_1 packing for the original Q8_0 output projection.
+Its matched 16K screen gained 1.174% PP and the explicit performance profile
+selects it for prefill. A separate opt-in Kyojin-inspired F16 Q/K/V
+intermediate now compiles and passes focused C17 tests; original-model
+performance and numerical drift remain to be measured.
 An opt-in [original-Q8 reconstruction/GEMM candidate](docs/GLM53-CURRENT-PROFILE-20261013.md)
 adapts Kyojin's temporary F16 plus ROCm library-GEMM schedule to two reached
 GLM prefill shapes. It retains original Q8_0 weights and the existing decode

@@ -15,7 +15,7 @@ lie_status lie_glm53_kda_chunk_make(uint32_t heads,uint32_t tokens,
     lie_glm53_kda_chunk_plan *,lie_error *);
 int lie_glm53_kda_chunk_launch(void *stream,
     const lie_glm53_kda_chunk_plan *,float *const *buffers,void *workspace,
-    void *packed_output);
+    void *packed_output,int half_qkv);
 #ifdef __cplusplus
 }
 #endif

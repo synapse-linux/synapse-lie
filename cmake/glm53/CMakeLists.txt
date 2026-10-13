@@ -49,6 +49,7 @@ option(LIE_GLM53_KDA_QKV_DECODE_GROUP "Group original-format KDA Q/K/V decode pr
 option(LIE_GLM53_KDA_BLOCK_INVERSE "Experimental Kyojin-style block-16 KDA triangular solve" OFF)
 option(LIE_GLM53_KDA_FUSED_PREP "Experimental staged one-CTA KDA intra/off-diagonal preparation and block-16 solve" OFF)
 option(LIE_GLM53_KDA_PACK_OUTPUT "Experimental prefill KDA norm and Q8_1 output packing in one pass" OFF)
+option(LIE_GLM53_KDA_QKV_F16 "Experimental Kyojin prefill-only F16 Q/K/V projection intermediate" OFF)
 option(LIE_GLM53_BF16_MATRIX "Experimental compensated BF16 matrix prefill" OFF)
 option(LIE_GLM53_BF16_GROUP8 "Experimental eight-token original-order BF16 grouping for index roles only" OFF)
 option(LIE_GLM53_ROUTER_MATRIX "Experimental compensated F32 router matrix prefill" OFF)
@@ -347,6 +348,11 @@ endif()
 if(LIE_GLM53_KDA_PACK_OUTPUT AND
    (NOT LIE_GLM53_KYOJIN_KDA OR NOT LIE_GLM53_QWEN_MMQ))
   message(FATAL_ERROR "Packed KDA output requires chunk KDA and Qwen Q8 projections")
+endif()
+if(LIE_GLM53_KDA_QKV_F16 AND
+   (NOT LIE_GLM53_KYOJIN_KDA OR NOT LIE_GLM53_QWEN_MMQ OR
+    NOT LIE_GLM53_Q8_DENSE_I8_BK4 OR NOT LIE_GLM53_BATCH_PREFILL))
+  message(FATAL_ERROR "KDA F16 QKV requires chunk KDA, Q8 BK4 and batched prefill")
 endif()
 if(LIE_GLM53_Q8_RECON_HGEMM AND
    (NOT LIE_GLM53_BATCH_PREFILL OR NOT LIE_GLM53_QWEN_MMQ))
@@ -686,6 +692,7 @@ if(LIE_GLM53_HIP)
     LIE_GLM53_BF16_MATRIX=$<BOOL:${LIE_GLM53_BF16_MATRIX}>
     LIE_GLM53_KYOJIN_KDA=$<BOOL:${LIE_GLM53_KYOJIN_KDA}>
     LIE_GLM53_KDA_PACK_OUTPUT=$<BOOL:${LIE_GLM53_KDA_PACK_OUTPUT}>
+    LIE_GLM53_KDA_QKV_F16=$<BOOL:${LIE_GLM53_KDA_QKV_F16}>
     LIE_GLM53_Q8_RECON_HGEMM=$<BOOL:${LIE_GLM53_Q8_RECON_HGEMM}>
     LIE_GLM53_KYOJIN_KDA_DECODE_GROUP=$<BOOL:${LIE_GLM53_KYOJIN_KDA_DECODE_GROUP}>
     LIE_GLM53_KDA_QKV_DECODE_GROUP=$<BOOL:${LIE_GLM53_KDA_QKV_DECODE_GROUP}>

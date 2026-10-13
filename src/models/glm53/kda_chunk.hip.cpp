@@ -1,10 +1,11 @@
 /* SPDX-License-Identifier: MIT */
 /* Owned preparation/state adapter around the selected Kyojin numerical loop.
- * Original GGUF projections and persistent state stay F32; the chunk arithmetic
- * has explicit BF16 rounding and is subject to independent qualification. */
+ * Persistent state stays F32. Prefill Q/K/V may enter as F16; the chunk
+ * arithmetic has explicit BF16 rounding and is subject to qualification. */
 #include "gpu_internal.h"
 #include "kda_chunk_internal.h"
 #include <hip/hip_runtime.h>
+#include <hip/hip_fp16.h>
 #include <cmath>
 #include <cstdint>
 #ifndef LIE_GLM53_KDA_BLOCK_INVERSE
@@ -30,6 +31,13 @@ __device__ static float sig(float x) {return 1.0f/(1.0f+expf(-x));}
 /* Read every convolution source from the original suffix or saved three-row
  * frontier. Separate destinations allow independent token workgroups. History
  * is published by a later FIFO kernel after all these reads have completed. */
+template<bool kHalfInput>
+__device__ static float current_qkv(const float *x,size_t index) {
+    if constexpr(kHalfInput)
+        return __half2float(reinterpret_cast<const __half *>(x)[index]);
+    return x[index];
+}
+template<bool kHalfInput>
 __global__ static void prepare(uint16_t *q,uint16_t *k,uint16_t *v,float *gate,
     uint16_t *beta,const float *xq,const float *xk,const float *xv,
     const float *history,const float *wq,const float *wk,const float *wv,
@@ -43,7 +51,7 @@ __global__ static void prepare(uint16_t *q,uint16_t *k,uint16_t *v,float *gate,
         for(unsigned tap=0;tap<4;++tap) {
             int row=(int)token-3+(int)tap;
             float source=row<0?history[(size_t)kind*3*p+(row+3)*p+c]:
-                x[kind][(size_t)row*p+c];
+                current_qkv<kHalfInput>(x[kind],(size_t)row*p+c);
             a[kind]=fmaf(source,weights[kind][(size_t)c*4+tap],a[kind]);
         }
         a[kind]=a[kind]/(1.0f+expf(-a[kind]));
@@ -192,6 +200,7 @@ __global__ static void finish_pack(void *packed,const uint16_t *raw,
     tile[((lane>>4)*256)+((token&15)*16)+(lane&15)]=code;
     if(!lane)*reinterpret_cast<float *>(tile+kQ8ActScaleOffset+(token&15)*4)=scale;
 }
+template<bool kHalfInput>
 __global__ static void save_history(float *history,const float *q,const float *k,
     const float *v,unsigned heads,unsigned tokens) {
     unsigned c=blockIdx.x*256+threadIdx.x,p=heads*128;
@@ -202,18 +211,20 @@ __global__ static void save_history(float *history,const float *q,const float *k
         for(unsigned j=0;j<3;++j)old[j]=history[(size_t)kind*3*p+j*p+c];
         for(unsigned j=0;j<3;++j) {
             int token=(int)tokens-3+(int)j;
-            history[(size_t)kind*3*p+j*p+c]=token<0?old[token+3]:input[kind][(size_t)token*p+c];
+            history[(size_t)kind*3*p+j*p+c]=token<0?old[token+3]:
+                current_qkv<kHalfInput>(input[kind],(size_t)token*p+c);
         }
     }
 }
 }
 extern "C" int lie_glm53_kda_chunk_launch(void *opaque,
     const lie_glm53_kda_chunk_plan *plan,float *const *b,void *workspace,
-    void *packed_output) {
+    void *packed_output,int half_qkv) {
     lie_glm53_kda_chunk_plan p;
-    if(!opaque || !plan || !b || !workspace ||
+    if(!opaque || !plan || !b || !workspace || (half_qkv!=0 && half_qkv!=1) ||
        lie_glm53_kda_chunk_make(plan->heads,plan->tokens,&p,nullptr)!=LIE_OK)
         return int(hipErrorInvalidValue);
+    if(half_qkv && p.tokens<512)return int(hipErrorInvalidValue);
     auto stream=static_cast<hipStream_t>(opaque);auto *w=static_cast<unsigned char *>(workspace);
     auto *q=reinterpret_cast<uint16_t *>(w+p.q),*k=reinterpret_cast<uint16_t *>(w+p.k),
          *v=reinterpret_cast<uint16_t *>(w+p.v),*beta=reinterpret_cast<uint16_t *>(w+p.beta),
@@ -223,10 +234,17 @@ extern "C" int lie_glm53_kda_chunk_launch(void *opaque,
     unsigned chunks=(p.tokens+63)/64;
 #define KERNEL(fn,grid,block,...) do {hipLaunchKernelGGL(glm53_kda_chunk::fn,grid,block,0,stream,__VA_ARGS__); \
     hipError_t err=hipGetLastError();if(err!=hipSuccess)return int(err);} while(0)
-    KERNEL(prepare,dim3(p.heads,p.tokens),dim3(128),q,k,v,g,beta,
-        b[GLM_KDA_Q],b[GLM_KDA_K],b[GLM_KDA_V],b[GLM_KDA_CONV],
-        b[GLM_KDA_Q_CONV],b[GLM_KDA_K_CONV],b[GLM_KDA_V_CONV],
-        b[GLM_KDA_GATE],b[GLM_KDA_BETA],b[GLM_KDA_A_LOG],b[GLM_KDA_DT_BIAS],p.heads);
+    if(half_qkv) {
+        KERNEL(prepare<true>,dim3(p.heads,p.tokens),dim3(128),q,k,v,g,beta,
+            b[GLM_KDA_Q],b[GLM_KDA_K],b[GLM_KDA_V],b[GLM_KDA_CONV],
+            b[GLM_KDA_Q_CONV],b[GLM_KDA_K_CONV],b[GLM_KDA_V_CONV],
+            b[GLM_KDA_GATE],b[GLM_KDA_BETA],b[GLM_KDA_A_LOG],b[GLM_KDA_DT_BIAS],p.heads);
+    } else {
+        KERNEL(prepare<false>,dim3(p.heads,p.tokens),dim3(128),q,k,v,g,beta,
+            b[GLM_KDA_Q],b[GLM_KDA_K],b[GLM_KDA_V],b[GLM_KDA_CONV],
+            b[GLM_KDA_Q_CONV],b[GLM_KDA_K_CONV],b[GLM_KDA_V_CONV],
+            b[GLM_KDA_GATE],b[GLM_KDA_BETA],b[GLM_KDA_A_LOG],b[GLM_KDA_DT_BIAS],p.heads);
+    }
     KERNEL(gate_prefix,dim3(p.heads,chunks),dim3(128),g,p.heads,p.tokens);
 #if LIE_GLM53_KDA_FUSED_PREP
     KERNEL(kda_intra_off_inverse_kernel,dim3(p.heads,chunks,1),dim3(256),q,k,g,beta,
@@ -255,8 +273,13 @@ extern "C" int lie_glm53_kda_chunk_launch(void *opaque,
             b[GLM_KDA_OUT_GATE],b[GLM_KDA_OUT_NORM],p.heads);
     }
     KERNEL(transpose_state,dim3(p.heads,64),dim3(256),b[GLM_KDA_STATE],h,p.heads);
-    KERNEL(save_history,dim3((p.heads*128+255)/256),dim3(256),b[GLM_KDA_CONV],
-        b[GLM_KDA_Q],b[GLM_KDA_K],b[GLM_KDA_V],p.heads,p.tokens);
+    if(half_qkv) {
+        KERNEL(save_history<true>,dim3((p.heads*128+255)/256),dim3(256),b[GLM_KDA_CONV],
+            b[GLM_KDA_Q],b[GLM_KDA_K],b[GLM_KDA_V],p.heads,p.tokens);
+    } else {
+        KERNEL(save_history<false>,dim3((p.heads*128+255)/256),dim3(256),b[GLM_KDA_CONV],
+            b[GLM_KDA_Q],b[GLM_KDA_K],b[GLM_KDA_V],p.heads,p.tokens);
+    }
 #undef KERNEL
     return int(hipSuccess);
 }

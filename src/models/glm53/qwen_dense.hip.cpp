@@ -11,7 +11,7 @@ __device__ __forceinline__ float SiluF(float x) {
     return x/(1.0F+__expf(-x));
 }
 #include "layout.inc"
-#include "w8a8.inc"
+#include "w8a8_port.hip.inc"
 #include "q8_short_rows.hip.inc"
 #include "f16-fragments.inc"
 #include "q8-halves.inc"
@@ -92,6 +92,28 @@ static hipError_t project(hipStream_t stream,const lie_glm53_dense_plan &p,
     }
     return hipGetLastError();
 }
+static hipError_t project_kda_half(hipStream_t stream,
+    const lie_glm53_dense_plan &p,const void *w,const void *scratch,__half *out) {
+    // The chunked KDA Q/K/V projections are original Q8_0 4096x8192.
+    // Preserve the selected BK4 numerical body and narrow only its store.
+    if(p.columns!=4096 || p.rows!=8192 || p.tokens<512 ||
+       p.mode!=LIE_GLM53_DENSE_I8_BK4)
+        return hipErrorInvalidValue;
+#if LIE_GLM53_Q8_BK4_BN64
+    hipLaunchKernelGGL((W8A8BlockedWmmaGEMMKernel<128,64,4,4,2,false,true>),
+        dim3((p.tokens+63)/64,(p.rows+127)/128),dim3(256),0,stream,
+        w,scratch,out,p.tokens,p.rows,p.columns);
+#elif LIE_GLM53_Q8_BK4_WAVE24
+    hipLaunchKernelGGL((W8A8BlockedWmmaGEMMKernel<128,128,4,2,4,false,true>),
+        dim3((p.tokens+127)/128,(p.rows+127)/128),dim3(256),0,stream,
+        w,scratch,out,p.tokens,p.rows,p.columns);
+#else
+    hipLaunchKernelGGL((W8A8BlockedWmmaGEMMKernel<128,128,4,4,2,false,true>),
+        dim3((p.tokens+127)/128,(p.rows+127)/128),dim3(256),0,stream,
+        w,scratch,out,p.tokens,p.rows,p.columns);
+#endif
+    return hipGetLastError();
+}
 }
 extern "C" int lie_glm53_qwen_dense_launch(void *opaque,const lie_glm53_dense_plan *plan,
     const float *input,void *scratch,const void *const *weights,float *const *outputs,
@@ -105,6 +127,25 @@ extern "C" int lie_glm53_qwen_dense_launch(void *opaque,const lie_glm53_dense_pl
     hipError_t rc=glm53_qwen_dense::prepare(stream,p,input,scratch);
     for(uint32_t i=0;rc==hipSuccess && i<count;++i)
         rc=glm53_qwen_dense::project(stream,p,weights[i],scratch,outputs[i]);
+    return int(rc);
+}
+extern "C" int lie_glm53_qwen_dense_kda_half(void *opaque,
+    const lie_glm53_dense_plan *plan,const float *input,void *scratch,
+    const void *const *weights,void *const *outputs,uint32_t count) {
+    lie_glm53_dense_plan p;
+    if(!opaque || !plan || !input || !scratch || !weights || !outputs ||
+       !count || count>2 ||
+       lie_glm53_dense_plan_make(plan->columns,plan->rows,plan->tokens,&p,nullptr)!=LIE_OK ||
+       p.columns!=4096 || p.rows!=8192 || p.tokens<512 ||
+       p.mode!=LIE_GLM53_DENSE_I8_BK4)
+        return int(hipErrorInvalidValue);
+    for(uint32_t i=0;i<count;++i)
+        if(!weights[i] || !outputs[i])return int(hipErrorInvalidValue);
+    auto stream=static_cast<hipStream_t>(opaque);
+    hipError_t rc=glm53_qwen_dense::prepare(stream,p,input,scratch);
+    for(uint32_t i=0;rc==hipSuccess && i<count;++i)
+        rc=glm53_qwen_dense::project_kda_half(stream,p,weights[i],scratch,
+            static_cast<__half *>(outputs[i]));
     return int(rc);
 }
 extern "C" int lie_glm53_qwen_dense_project_prepared(void *opaque,

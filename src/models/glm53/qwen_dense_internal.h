@@ -28,6 +28,9 @@ lie_status lie_glm53_dense_plan_make(uint32_t columns,uint32_t rows,
 int lie_glm53_qwen_dense_launch(void *stream,const lie_glm53_dense_plan *,
     const float *input,void *scratch,const void *const *weights,
     float *const *outputs,uint32_t count);
+int lie_glm53_qwen_dense_kda_half(void *stream,const lie_glm53_dense_plan *,
+    const float *input,void *scratch,const void *const *weights,
+    void *const *outputs,uint32_t count);
 int lie_glm53_qwen_dense_project_prepared(void *stream,
     const lie_glm53_dense_plan *,const void *packed,const void *weights,float *out);
 int lie_glm53_q8_recon_hgemm_launch(void *stream,void *blas_handle,

@@ -17,6 +17,15 @@ improved AR TG **13.572→14.465 tok/s (+6.577%)** and selected a separate
 decode switch. Prefill in that pair had an unchanged dispatch.
 [Decode result](../config/glm53-route-top8-wave-decode-core16k-157-20261013-r1-results.json).
 
+The next isolated KDA transfer is `LIE_GLM53_KDA_QKV_F16`: retain original
+Q8_0 weights and the selected Q8_1/BK4 WMMA kernel, but write Q/K/V as F16
+and consume them directly in chunk KDA. This adapts Kyojin's reduced
+intermediate traffic without assuming EXL3 numerics or copying its format.
+The path is implemented, GPU-masked build and focused CTests pass, and the
+16K original-model performance screen remains pending. Plain AR decode is
+unchanged. If PP improves, select it only for prefill; if it loses, retain
+the source as a measured adaptation and move to the next ranked cost.
+
 The BM128/BN128 paired prefill candidate changes row ownership and token width
 while retaining the original IQ2/Q2 bytes and decode dispatch. Its matched
 original-Q2 16K screen measured **437.208→438.233 PP tok/s (+0.234%)** with

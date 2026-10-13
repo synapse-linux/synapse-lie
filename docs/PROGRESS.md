@@ -1,5 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM KDA F16 Q/K/V intermediate implemented for screening — 2026-10-13
+
+Kyojin's pinned `gated_delta_net.py` keeps the chunk-KDA Q/K/V projection
+intermediate in F16 to avoid a large F32 write and subsequent read. LIE now
+has an opt-in `LIE_GLM53_KDA_QKV_F16` path for original Q8_0 4096×8192
+Q/K/V projections when the prefill chunk contains at least 512 tokens. The
+existing BK4 WMMA kernel writes F16 directly; KDA prepare and F32 recurrent
+history publication read that representation. The separate mHC F16 epilogue
+is untouched. Short prefill chunks and one-token decode keep their F32 path.
+The buffers remain C17-owned and allocated at their existing capacity.
+
+The option defaults OFF and is not yet in the explicit performance profile.
+GPU-masked Release compilation and six focused CTests pass on `.155`. There
+is no original-model PP/TG result yet, and unlike Kyojin's F16 reconstruction
+path, LIE's direct Q8 kernel can incur F16 rounding drift. Numerical/output-ID
+differences will be recorded as diagnostics, not a performance veto. Next is
+a matched original-Q2 16K ABBA comparison on `.157` when the coordinated GPU
+window is free, followed by a phase-only promotion decision.
+
 ## GLM sparse-PV output split candidate — 2026-10-13
 
 Kyojin's opt-in output split has been adapted to LIE's native sparse-PV

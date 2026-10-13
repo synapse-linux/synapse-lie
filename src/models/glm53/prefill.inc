@@ -177,12 +177,50 @@ static lie_status batch_hc_pre(lie_glm53_session *s,unsigned layer,
         s->weights[layer][ffn?LIE_GLM53_FFN_NORM:LIE_GLM53_ATTN_NORM],4096,n,e);
 #endif
 }
+#if LIE_GLM53_KDA_QKV_F16
+static lie_status batch_kda_qkv_half(lie_glm53_session *s,unsigned layer,
+    uint32_t n,lie_error *e) {
+    const lie_glm53_role roles[3]={LIE_GLM53_KDA_Q,LIE_GLM53_KDA_K,
+        LIE_GLM53_KDA_V};
+    for(unsigned i=0;i<3;++i) {
+        const lie_gguf_tensor *t=lie_glm53_weight(s->model,layer,roles[i]);
+        if(!t || t->type!=8 || t->rank!=2 || t->ne[0]!=4096 ||
+           t->ne[1]!=8192)
+            return fail(e,LIE_BACKEND_FAILED,"Unexpected Flash KDA QKV binding");
+    }
+    lie_glm53_dense_plan p;
+    lie_status status=lie_glm53_dense_plan_make(4096,8192,n,&p,e);
+    if(status!=LIE_OK)return status;
+    if(p.mode!=LIE_GLM53_DENSE_I8_BK4 ||
+       p.scratch_bytes>s->batch_plan.bytes[GB_SCRATCH])
+        return fail(e,LIE_RESOURCE_LIMIT,"Flash half QKV projection exceeds plan");
+    lie_glm53_dense_projection group[2]={
+        {s->batch[GB_Q],s->weights[layer][roles[0]]},
+        {s->batch[GB_K],s->weights[layer][roles[1]]}};
+    status=lie_glm53_gpu_qwen_dense_kda_half(s->gpu,&p,
+        s->batch[GB_SCRATCH],s->batch[GB_NORM],group,2,e);
+    if(status!=LIE_OK)return status;
+    group[0].out=s->batch[GB_V];
+    group[0].weights=s->weights[layer][roles[2]];
+    return lie_glm53_gpu_qwen_dense_kda_half(s->gpu,&p,
+        s->batch[GB_SCRATCH],s->batch[GB_NORM],group,1,e);
+}
+#endif
 static lie_status batch_kda(lie_glm53_session *s,unsigned layer,uint32_t n,
     int capture_state_history,lie_error *e) {
     buffer **b=s->batch;
-    BD(batch_matrix_pair(s,layer,LIE_GLM53_KDA_Q,LIE_GLM53_KDA_K,
-        b[GB_Q],b[GB_K],b[GB_NORM],n,0,NULL,e));
-    BD(BM(LIE_GLM53_KDA_V,GB_V,GB_NORM));BD(BM(LIE_GLM53_KDA_F_A,GB_LOWRANK,GB_NORM));
+#if LIE_GLM53_KDA_QKV_F16
+    const int half_qkv=n>=512;
+    if(half_qkv) {
+        BD(batch_kda_qkv_half(s,layer,n,e));
+    } else
+#endif
+    {
+        BD(batch_matrix_pair(s,layer,LIE_GLM53_KDA_Q,LIE_GLM53_KDA_K,
+            b[GB_Q],b[GB_K],b[GB_NORM],n,0,NULL,e));
+        BD(BM(LIE_GLM53_KDA_V,GB_V,GB_NORM));
+    }
+    BD(BM(LIE_GLM53_KDA_F_A,GB_LOWRANK,GB_NORM));
     BD(BM(LIE_GLM53_KDA_F_B,GB_GATE,GB_LOWRANK));BD(BM(LIE_GLM53_KDA_BETA,GB_BETA,GB_NORM));
     BD(BM(LIE_GLM53_KDA_G_A,GB_LOWRANK,GB_NORM));BD(BM(LIE_GLM53_KDA_G_B,GB_OUT_GATE,GB_LOWRANK));
     buffer *inputs[GLM_KDA_BUFFERS]={b[GB_KDA_OUT],s->conv[layer],s->recurrent[layer],
@@ -209,14 +247,25 @@ static lie_status batch_kda(lie_glm53_session *s,unsigned layer,uint32_t n,
         if(dense.mode==LIE_GLM53_DENSE_F16 ||
            dense.scratch_bytes>s->batch_plan.bytes[GB_SCRATCH])
             return fail(e,LIE_RESOURCE_LIMIT,"Packed Flash KDA output exceeds plan");
-        BD(lie_glm53_gpu_kda_chunk_packed(s->gpu,inputs,b[GB_EXPERT],
-            b[GB_SCRATCH],64,n,e));
+#if LIE_GLM53_KDA_QKV_F16
+        if(half_qkv)
+            BD(lie_glm53_gpu_kda_chunk_packed_half(s->gpu,inputs,b[GB_EXPERT],
+                b[GB_SCRATCH],64,n,e));
+        else
+#endif
+            BD(lie_glm53_gpu_kda_chunk_packed(s->gpu,inputs,b[GB_EXPERT],
+                b[GB_SCRATCH],64,n,e));
         const lie_glm53_dense_projection group={b[GB_ATTN],
             s->weights[layer][LIE_GLM53_KDA_OUTPUT]};
         return lie_glm53_gpu_qwen_dense_prepared(s->gpu,&dense,b[GB_SCRATCH],
             &group,e);
 #else
-        BD(lie_glm53_gpu_kda_chunk(s->gpu,inputs,b[GB_EXPERT],64,n,e));
+#if LIE_GLM53_KDA_QKV_F16
+        if(half_qkv)
+            BD(lie_glm53_gpu_kda_chunk_half(s->gpu,inputs,b[GB_EXPERT],64,n,e));
+        else
+#endif
+            BD(lie_glm53_gpu_kda_chunk(s->gpu,inputs,b[GB_EXPERT],64,n,e));
 #endif
     } else
 #endif

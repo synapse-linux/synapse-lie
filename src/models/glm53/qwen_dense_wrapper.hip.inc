@@ -1,8 +1,8 @@
 /* SPDX-License-Identifier: MIT */
-extern "C" lie_status lie_glm53_gpu_qwen_dense(lie_glm53_gpu *g,
+static lie_status qwen_dense_checked(lie_glm53_gpu *g,
     const lie_glm53_dense_plan *plan,lie_glm53_gpu_buffer *scratch,
     const lie_glm53_gpu_buffer *input,const lie_glm53_dense_projection *group,
-    uint32_t count,lie_error *e) {
+    uint32_t count,bool half,lie_error *e) {
     lie_status s=owned(g,e);if(s!=LIE_OK)return s;
 #if !LIE_GLM53_QWEN_MMQ
     (void)plan;(void)scratch;(void)input;(void)group;(void)count;
@@ -13,10 +13,14 @@ extern "C" lie_status lie_glm53_gpu_qwen_dense(lie_glm53_gpu *g,
         return fail(e,LIE_INVALID,"Invalid Flash Q8 dense group");
     s=lie_glm53_dense_plan_make(plan->columns,plan->rows,plan->tokens,&p,e);
     if(s!=LIE_OK)return s;
+    if(half && (p.columns!=4096 || p.rows!=8192 || p.tokens<512 ||
+                p.mode!=LIE_GLM53_DENSE_I8_BK4))
+        return fail(e,LIE_INVALID,"Invalid Flash KDA half projection");
     const lie_glm53_gpu_buffer *b[]={scratch,input,group[0].out,group[0].weights,
         count==2?group[1].out:nullptr,count==2?group[1].weights:nullptr};
-    const size_t bytes[]={p.scratch_bytes,p.input_bytes,p.output_bytes,p.weight_bytes,
-        p.output_bytes,p.weight_bytes};
+    const size_t output_bytes=half?p.output_bytes/2:p.output_bytes;
+    const size_t bytes[]={p.scratch_bytes,p.input_bytes,output_bytes,p.weight_bytes,
+        output_bytes,p.weight_bytes};
     const bool writable[]={true,false,true,false,true,false};
     for(uint32_t i=0;i<2+2*count;++i) {
         if(!has(g,b[i],bytes[i],writable[i]) ||
@@ -27,11 +31,29 @@ extern "C" lie_status lie_glm53_gpu_qwen_dense(lie_glm53_gpu *g,
             return fail(e,LIE_INVALID,"Aliased Flash Q8 dense group");
     }
     const void *weights[]={group[0].weights->data,count==2?group[1].weights->data:nullptr};
-    float *outputs[]={group[0].out->data,count==2?group[1].out->data:nullptr};
-    s=checked(g,static_cast<hipError_t>(lie_glm53_qwen_dense_launch(g->stream,&p,
-        input->data,scratch->data,weights,outputs,count)),e);
+    if(half) {
+        void *outputs[]={group[0].out->data,count==2?group[1].out->data:nullptr};
+        s=checked(g,static_cast<hipError_t>(lie_glm53_qwen_dense_kda_half(g->stream,&p,
+            input->data,scratch->data,weights,outputs,count)),e);
+    } else {
+        float *outputs[]={group[0].out->data,count==2?group[1].out->data:nullptr};
+        s=checked(g,static_cast<hipError_t>(lie_glm53_qwen_dense_launch(g->stream,&p,
+            input->data,scratch->data,weights,outputs,count)),e);
+    }
     return s==LIE_OK?complete(g,e):s;
 #endif
+}
+extern "C" lie_status lie_glm53_gpu_qwen_dense(lie_glm53_gpu *g,
+    const lie_glm53_dense_plan *plan,lie_glm53_gpu_buffer *scratch,
+    const lie_glm53_gpu_buffer *input,const lie_glm53_dense_projection *group,
+    uint32_t count,lie_error *e) {
+    return qwen_dense_checked(g,plan,scratch,input,group,count,false,e);
+}
+extern "C" lie_status lie_glm53_gpu_qwen_dense_kda_half(lie_glm53_gpu *g,
+    const lie_glm53_dense_plan *plan,lie_glm53_gpu_buffer *scratch,
+    const lie_glm53_gpu_buffer *input,const lie_glm53_dense_projection *group,
+    uint32_t count,lie_error *e) {
+    return qwen_dense_checked(g,plan,scratch,input,group,count,true,e);
 }
 extern "C" lie_status lie_glm53_gpu_qwen_dense_prepared(lie_glm53_gpu *g,
     const lie_glm53_dense_plan *plan,const lie_glm53_gpu_buffer *packed,
