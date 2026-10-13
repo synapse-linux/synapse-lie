@@ -12001,3 +12001,29 @@ address-space cast has no demonstrated work left to do on this kernel. These
 static ISA counts are not memory-traffic or latency measurements; the whole
 model ABBA result above is the actual performance evidence.
 [ISA receipt](../config/glm53-iq2-prefetch-bn128-load-isa-20261013-r1.json).
+
+### GLM selected-profile Q8 shape attribution and tile screens — 2026-10-13
+
+An offline reader replayed both retained original-Q2 16K ROCm traces without
+model or GPU access. Its 2,368 Q8 I8 calls/request sum to the already
+reported 4.430948 s/request. The two reached BK4 forms account for 2.293229 s:
+M8192 is 1.180529 s across 272 calls and M4096 is 1.112700 s across 272
+calls. BK2/M4096 adds 0.916445 s across 112 calls. Grid and tile identify M;
+K attribution to K4096/M8192 and K8192/M4096 follows source dispatch,
+not a profiler field. [Raw-trace attribution](../config/glm53-q8-shape-attribution-20261013.json).
+
+Two exact-BK4 prefill options keep the original Q8_0 weights, Q8_1 activation
+pack and AMD integer WMMA. Both are OFF in the selected profile. GPU-masked
+Release builds on `.155` succeeded. The two-row/four-token wave split raises
+VGPR 203→235 and static LDS loads 152→164 with no spill or global-load/WMMA
+reduction. The BN64 option selects an already compiled numerical body for
+the same two M/K shapes: 171 VGPR and 27 KiB LDS, versus 203 VGPR and 36 KiB
+for the selected BN128 body, both without spills. That BN64 device body is
+byte-identical in control and candidate objects. It doubles the number of
+token CTAs and may duplicate original-Q8 weight reads, so static resource
+counts do not establish a speedup. The next decision needs one matched
+original-model 16K PP/TG screen on `.157` when admitted; neither option is
+promoted from this static result.
+[Wave receipt](../config/glm53-q8-bk4-wave24-codegen-20261013-r1.json),
+[BN64 receipt](../config/glm53-q8-bk4-bn64-codegen-20261013-r1.json),
+[shape roadmap](GLM53-CURRENT-PROFILE-20261013.md).

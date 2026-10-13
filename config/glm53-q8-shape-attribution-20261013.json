@@ -1,0 +1,204 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "archive_sha256": "e711ec6f5c5af53df9960678761c6a68e5788be42693612189a6ebb40d3018f9",
+  "q8_i8_calls_per_request": 2368,
+  "q8_i8_mean_seconds": 4.4309484885,
+  "schema": "synapse-lie.glm53-q8-shape-attribution.v1",
+  "scope": "Saved selected-composition GLM original-Q2 16K C1 ROCm traces; diagnostic kernel time, not canonical rate or numerical qualification.",
+  "shape_key_limit": "The trace gives tile and grid, not K or model tensor identity. Any K mapping from dispatch policy is an inference.",
+  "shapes": [
+    {
+      "calls_per_request": 272,
+      "grid_x_threads_y_blocks": [
+        4096,
+        64
+      ],
+      "inferred_output_rows_from_grid": 8192,
+      "input_tokens_per_dispatch_from_grid": 2048,
+      "seconds": {
+        "a": 1.178451011,
+        "b": 1.182607933,
+        "mean": 1.180529472
+      },
+      "tile": {
+        "BK": 4,
+        "BM": 128,
+        "BN": 128,
+        "WM": 4,
+        "WN": 2
+      }
+    },
+    {
+      "calls_per_request": 272,
+      "grid_x_threads_y_blocks": [
+        4096,
+        32
+      ],
+      "inferred_output_rows_from_grid": 4096,
+      "input_tokens_per_dispatch_from_grid": 2048,
+      "seconds": {
+        "a": 1.111911208,
+        "b": 1.113489352,
+        "mean": 1.11270028
+      },
+      "tile": {
+        "BK": 4,
+        "BM": 128,
+        "BN": 128,
+        "WM": 4,
+        "WN": 2
+      }
+    },
+    {
+      "calls_per_request": 112,
+      "grid_x_threads_y_blocks": [
+        4096,
+        32
+      ],
+      "inferred_output_rows_from_grid": 4096,
+      "input_tokens_per_dispatch_from_grid": 2048,
+      "seconds": {
+        "a": 0.916617864,
+        "b": 0.916273131,
+        "mean": 0.9164454975
+      },
+      "tile": {
+        "BK": 2,
+        "BM": 128,
+        "BN": 128,
+        "WM": 4,
+        "WN": 2
+      }
+    },
+    {
+      "calls_per_request": 672,
+      "grid_x_threads_y_blocks": [
+        4096,
+        16
+      ],
+      "inferred_output_rows_from_grid": 2048,
+      "input_tokens_per_dispatch_from_grid": 2048,
+      "seconds": {
+        "a": 0.733754233,
+        "b": 0.73363918,
+        "mean": 0.7336967065
+      },
+      "tile": {
+        "BK": 2,
+        "BM": 128,
+        "BN": 128,
+        "WM": 4,
+        "WN": 2
+      }
+    },
+    {
+      "calls_per_request": 48,
+      "grid_x_threads_y_blocks": [
+        4096,
+        96
+      ],
+      "inferred_output_rows_from_grid": 12288,
+      "input_tokens_per_dispatch_from_grid": 2048,
+      "seconds": {
+        "a": 0.308942618,
+        "b": 0.309661303,
+        "mean": 0.3093019605
+      },
+      "tile": {
+        "BK": 2,
+        "BM": 128,
+        "BN": 128,
+        "WM": 4,
+        "WN": 2
+      }
+    },
+    {
+      "calls_per_request": 88,
+      "grid_x_threads_y_blocks": [
+        4096,
+        12
+      ],
+      "inferred_output_rows_from_grid": 1536,
+      "input_tokens_per_dispatch_from_grid": 2048,
+      "seconds": {
+        "a": 0.071974983,
+        "b": 0.072356408,
+        "mean": 0.0721656955
+      },
+      "tile": {
+        "BK": 2,
+        "BM": 128,
+        "BN": 128,
+        "WM": 4,
+        "WN": 2
+      }
+    },
+    {
+      "calls_per_request": 544,
+      "grid_x_threads_y_blocks": [
+        4096,
+        2
+      ],
+      "inferred_output_rows_from_grid": 128,
+      "input_tokens_per_dispatch_from_grid": 2048,
+      "seconds": {
+        "a": 0.058514617,
+        "b": 0.058638342,
+        "mean": 0.0585764795
+      },
+      "tile": {
+        "BK": 4,
+        "BM": 64,
+        "BN": 128,
+        "WM": 2,
+        "WN": 4
+      }
+    },
+    {
+      "calls_per_request": 88,
+      "grid_x_threads_y_blocks": [
+        4096,
+        8
+      ],
+      "inferred_output_rows_from_grid": 512,
+      "input_tokens_per_dispatch_from_grid": 2048,
+      "seconds": {
+        "a": 0.028884099,
+        "b": 0.029154138,
+        "mean": 0.0290191185
+      },
+      "tile": {
+        "BK": 4,
+        "BM": 64,
+        "BN": 128,
+        "WM": 2,
+        "WN": 4
+      }
+    },
+    {
+      "calls_per_request": 272,
+      "grid_x_threads_y_blocks": [
+        4096,
+        1
+      ],
+      "inferred_output_rows_from_grid": 64,
+      "input_tokens_per_dispatch_from_grid": 2048,
+      "seconds": {
+        "a": 0.0185143,
+        "b": 0.018512257,
+        "mean": 0.0185132785
+      },
+      "tile": {
+        "BK": 4,
+        "BM": 64,
+        "BN": 128,
+        "WM": 2,
+        "WN": 4
+      }
+    }
+  ],
+  "trace_csv_sha256": {
+    "a": "da82160e1c92d5ae0219ac223899259f155c5da31844a13887e9f1a6f6997704",
+    "b": "727d2c9af4b108506c75e9e2e308d84ecb370ab0c4dcfe32cb12a4d70c6fc75c"
+  }
+}

@@ -22,6 +22,44 @@ verified against the archive and pinned local inputs.
 | Q4_K projections | 2.789 | 7.8% | Adapt load/unpack scheduling to the original Q4_K role; retain its weight format. |
 | DSA sparse QK | 2.177 | 6.1% | Reuse selected key fragments and consider a bounded QK/PV tile only after counting its scratch/LDS cost. |
 
+The saved raw traces now have a reproducible [Q8 shape attribution](../config/glm53-q8-shape-attribution-20261013.json)
+from [the offline reader](../tools/glm53-q8-shape-attribution.py). Grid Y
+counts workgroups; the output-row counts below follow from its tile size.
+Each row reports the mean of the two profiled requests, including every
+occurrence across the eight 2K prefill chunks.
+
+| Original-Q8 I8 WMMA tile | Output rows from grid | Calls/request | Kernel seconds/request |
+| --- | ---: | ---: | ---: |
+| 128×128×BK4 | 8,192 | 272 | 1.181 |
+| 128×128×BK4 | 4,096 | 272 | 1.113 |
+| 128×128×BK2 | 4,096 | 112 | 0.916 |
+| 128×128×BK2 | 2,048 | 672 | 0.734 |
+| 128×128×BK2 | 12,288 | 48 | 0.309 |
+| All other Q8 I8 tiles | 64–1,536 | 992 | 0.178 |
+
+The first two BK4 shapes account for **2.293 s** of the 4.431 s Q8 I8
+kernel cost. Their source dispatch selects K4096/M8192 and K8192/M4096;
+that K assignment follows the LIE dispatch policy, since the ROCm trace
+records grid/tile dimensions but not K or tensor identity. The BK2 4,096-row
+shape is likely the K16384/M4096 path; that K is likewise an inference. The
+existing kernel already stages Q8_0 weights and Q8_1 activations together in
+LDS, prefetches one K stage and uses AMD integer WMMA. A new screen should
+change reuse/ownership for one of these reached shapes, with register and
+scratch checks, instead of repeating a generic BK4 or BM256 switch.
+
+Two OFF-by-default, exact-BK4-shape ports are prepared. A `WM2/WN4`
+ownership split keeps BN128 but raised static VGPR **203→235** and LDS load
+instructions **152→164** with unchanged 64 WMMA and 28 global loads; it is a
+low-priority screen, with no measured rate yet. The BN64 port reuses the
+existing original-Q8 numerical body: **171 VGPR, 27 KiB LDS, no spills**
+versus **203 VGPR, 36 KiB LDS, no spills** for BN128. Its body is byte-identical
+across the two local builds. BN64 halves per-CTA WMMA but doubles token CTAs,
+so total useful work is unchanged while weight traffic may grow. These are
+code-generation observations, not a prefill speedup. The next comparison is
+canonical 16K ABBA with packing and full-request time included.
+[WM2/WN4 receipt](../config/glm53-q8-bk4-wave24-codegen-20261013-r1.json),
+[BN64 receipt](../config/glm53-q8-bk4-bn64-codegen-20261013-r1.json).
+
 The wave top-8 router now costs **0.00857 s for 336 calls** in these traces.
 The older 428.6 tok/s binary spent 1.054 s in its scalar prefill router.
 The matched unprofiled pair saved 1.002 s whole-prefill latency, so another

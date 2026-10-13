@@ -63,8 +63,22 @@ static hipError_t project(hipStream_t stream,const lie_glm53_dense_plan &p,
     }
 #endif
     else if(p.mode==LIE_GLM53_DENSE_I8_BK4) {
+#if LIE_GLM53_Q8_BK4_BN64
+        // Reuse the already compiled original-Q8_0/Q8_1 BN64 numerical body
+        // for the two reached BK4 prefill matrices. This halves per-CTA
+        // accumulator/LDS footprints while doubling token-grid ownership.
+        hipLaunchKernelGGL((W8A8BlockedWmmaGEMMKernel<128,64,4,4,2>),
+            dim3((n+63)/64,(m+127)/128),dim3(256),0,stream,w,scratch,out,n,m,k);
+#elif LIE_GLM53_Q8_BK4_WAVE24
+        // The two exact prefill shapes share their Q8_0 and Q8_1 LDS stage
+        // across two row waves and four token waves. The K32 dot and scale
+        // accumulation order for each output element is unchanged.
+        hipLaunchKernelGGL((W8A8BlockedWmmaGEMMKernel<128,128,4,2,4>),
+            dim3((n+127)/128,(m+127)/128),dim3(256),0,stream,w,scratch,out,n,m,k);
+#else
         hipLaunchKernelGGL((W8A8BlockedWmmaGEMMKernel<128,128,4,4,2>),
             dim3((n+127)/128,(m+127)/128),dim3(256),0,stream,w,scratch,out,n,m,k);
+#endif
     }
     else if(m<=512 && n>=96) {
         hipLaunchKernelGGL((W8A8BlockedWmmaGEMMKernel<64,128,4,2,4>),
