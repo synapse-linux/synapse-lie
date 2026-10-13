@@ -1,0 +1,16 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "future_grant": false,
+  "peer_declaration_gate_bypassed_by_user": true,
+  "peer_response_required": false,
+  "plan_sha256": "dd1155cecd4a3643f86d227729b930451cc1886694092f89a76f473586e5048f",
+  "run_id": "glm53-kda-qkv-f16-core16k-157-20261013-r2",
+  "runtime_lease_barrier": true,
+  "schema": "synapse-lie.glm53-incremental-core16k-coordination.v1",
+  "user_authorization": {
+    "basis": "Standing user request to adapt Kyojin GLM algorithms to original antirez Q2, test GLM performance on .157 when free and judge prefill/decode separately without numerical gates. User-authorized direct-admission peer-declaration bypass applies; peer notices remain required. Fresh read-only preflight observed empty KFD, unchanged model and released r1 predecessor. Runtime five-original-FD, registry and model checks remain mandatory; no future grant.",
+    "explicit": true,
+    "plan_sha256": "dd1155cecd4a3643f86d227729b930451cc1886694092f89a76f473586e5048f",
+    "run_id": "glm53-kda-qkv-f16-core16k-157-20261013-r2"
+  }
+}
