@@ -22,6 +22,10 @@ shows that the selected original IQ2_XXS/Q2_K prefill kernels already use
 wave-private weights and double-buffered activations. Remaining candidates
 concern reached-shape layout/occupancy, tuned dense Q8 GEMM and the already
 two-pass sparse QK/PV; the current composition profile is now linked above.
+An opt-in [IQ2 activation XOR layout](docs/GLM53-IQ2-ACT-XOR.md) ports the
+remaining Kyojin LDS mapping to the selected paired BM128/BN128 prefill tile.
+It compiles without spills and awaits an isolated original-model PP screen;
+one-token decode is unchanged.
 An opt-in [original-Q8 reconstruction/GEMM candidate](docs/GLM53-CURRENT-PROFILE-20261013.md)
 adapts Kyojin's temporary F16 plus ROCm library-GEMM schedule to two reached
 GLM prefill shapes. It retains original Q8_0 weights and the existing decode

@@ -20,6 +20,9 @@ reached K4096 Q8 pipeline while preserving original Q8_0/Q8_1 bytes.
 No GLM `.157` job, FD, lease, waiter, reservation or future grant remains.
 [Full current cost table](GLM53-CURRENT-PROFILE-20261013.md),
 [machine-readable result](../config/glm53-composed-profile16k-157-20261013-r1-results.json).
+The first still-missing Kyojin MoE mechanism, the
+[IQ2 activation XOR LDS layout](GLM53-IQ2-ACT-XOR.md), is now an opt-in
+prefill-only port. Its GPU-masked build has no spill; model PP remains unmeasured.
 
 ## GLM KDA F16 original-Q4_K/Q8_0 16K screen — 2026-10-13
 

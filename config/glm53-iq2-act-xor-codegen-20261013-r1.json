@@ -1,0 +1,71 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-iq2-act-xor-codegen.v1",
+  "method": "GPU-masked gfx1151 Release HIP object ISA comparison against exact selected 467 tok/s control",
+  "option_delta": {
+    "LIE_GLM53_IQ2_ACT_XOR": [
+      "OFF",
+      "ON"
+    ]
+  },
+  "device_symbols": 17,
+  "byte_changed_symbols": [
+    "void glm53_qwen_routed::RoutedF16GEMMKernel<(glm53_qwen_routed::WeightType)16, 128, 128, 2, true, false, false, false, 8, false>(void const*, std::conditional<(glm53_qwen_routed::WeightType)16 == (glm53_qwen_routed::WeightType)10 && !false, float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+    "void glm53_qwen_routed::RoutedF16GEMMKernel<(glm53_qwen_routed::WeightType)16, 256, 64, 2, true, false, false, false, 8, false>(void const*, std::conditional<(glm53_qwen_routed::WeightType)16 == (glm53_qwen_routed::WeightType)10 && !false, float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+    "void glm53_qwen_routed::RoutedF16GEMMKernel<(glm53_qwen_routed::WeightType)16, 128, 64, 2, true, false, false, false, 8, false>(void const*, std::conditional<(glm53_qwen_routed::WeightType)16 == (glm53_qwen_routed::WeightType)10 && !false, float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)"
+  ],
+  "opcode_or_resource_changed_symbols": [
+    "void glm53_qwen_routed::RoutedF16GEMMKernel<(glm53_qwen_routed::WeightType)16, 128, 128, 2, true, false, false, false, 8, false>(void const*, std::conditional<(glm53_qwen_routed::WeightType)16 == (glm53_qwen_routed::WeightType)10 && !false, float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)"
+  ],
+  "control": {
+    "binary_sha256": "e49f49611b90f7b2e8226ec7c601faf5e071a9bab7717071213ca7bf58d59ea8",
+    "routed_object_sha256": "ece8a0e6ba4f5704cf861d77f098f00ef6edbd11b8f0cea624b10ab255c3d7cc",
+    "target": {
+      "body_sha256": "ccb2378c296f0012150b9791f89cca4a59ef067b5be4c78192e31fda17bfd212",
+      "bytes": 19792,
+      "resources": {
+        "group_segment_fixed_size": 42240,
+        "private_segment_fixed_size": 0,
+        "sgpr_count": 42,
+        "sgpr_spill_count": 0,
+        "vgpr_count": 143,
+        "vgpr_spill_count": 0
+      },
+      "opcode_sequence_sha256": "843ac39ef38e2aed662811974c9a5e52ebbfad8935c8308d687eb1e77986a2df",
+      "static_wmma": 32,
+      "static_global_load": 44,
+      "static_ds_load": 102,
+      "static_scratch_load": 0,
+      "static_scratch_store": 0
+    },
+    "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-iq2-pair-bn128-q2-down-bn64-packed-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-fused-decode-mhc-apply-prefill-cfg2ff19f7f2da9",
+    "path": "run/glm53-kda-qkv-f16-control-20261013/synapse-lie-bench",
+    "bytes": 3704616
+  },
+  "candidate": {
+    "binary_sha256": "ab538a4e5f09dffff5965988592bb86235d16438b4762b4de8d7ed8842be132b",
+    "routed_object_sha256": "b99d749cbe78108ae8756814790ca639a50a32b51df8ef56a1a3b536f0db0986",
+    "target": {
+      "body_sha256": "3a833b35dd957a6e03c80d215f5289e83992471b7494cefca1a9bd3bb9bd205a",
+      "bytes": 20044,
+      "resources": {
+        "group_segment_fixed_size": 41984,
+        "private_segment_fixed_size": 0,
+        "sgpr_count": 42,
+        "sgpr_spill_count": 0,
+        "vgpr_count": 146,
+        "vgpr_spill_count": 0
+      },
+      "opcode_sequence_sha256": "e32281a72b8a350cb6a259b766db145358461e0f27e2ff8831c6703616e934b6",
+      "static_wmma": 32,
+      "static_global_load": 44,
+      "static_ds_load": 102,
+      "static_scratch_load": 0,
+      "static_scratch_store": 0
+    },
+    "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-iq2-pair-bn128-q2-down-bn64-packed-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-fused-decode-mhc-apply-prefill-cfg7db278d885db",
+    "path": "run/glm53-iq2-act-xor-candidate-20261013/synapse-lie-bench",
+    "bytes": 3704616
+  },
+  "interpretation": "Only selected IQ2 BM128/BN128 ISA/resources change; two other IQ2 body hashes differ only in relocation bytes. Static resource counts do not establish a performance gain or memory-bank behavior."
+}

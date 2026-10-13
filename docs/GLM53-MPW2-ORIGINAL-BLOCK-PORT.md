@@ -33,7 +33,7 @@ layout and resource decisions, not an absent pipeline:
 
 | Kyojin mechanism | Selected LIE path | Existing evidence / next decision |
 | --- | --- | --- |
-| XOR-swizzled shared F16 activation fragments | Padded activation stride `BN+1`; both implementations already use direct LDS fragment reads | Audit gfx1151 bank conflicts before testing a new layout; source alone does not prove a gain. |
+| XOR-swizzled shared F16 activation fragments | Selected path uses padded stride `BN+1`; an [opt-in original-IQ2 BM128/BN128 XOR port](GLM53-IQ2-ACT-XOR.md) now uses unpadded LDS with the source's four-chunk XOR mapping | GPU-masked ISA changes only this selected specialization: 143→146 VGPR, 42,240→41,984 LDS bytes, no spill. A matched original-model PP screen is still needed; source and static counts do not prove a gain. |
 | Prefetch 1–4 K steps and optional A-fragment lookahead | One K step in the selected BM128/BN128 IQ2 path; two activation banks | IQ2 BN128 depth-two lost 454.401→449.079 PP tok/s; the BM256 activation-fragment trials also lost. These are geometry-specific negatives, not a ban on a changed layout. |
 | Two output-row groups per wave where occupancy permits | Selected IQ2 BM128 and Q2 BM128 use one; BM256 IQ2 and four-wave Q2 alternatives exist | Four-wave Q2 added 48 private bytes/thread and lost 455.057→449.191 PP tok/s. Q2 BM256 had context-dependent signs. A new candidate must avoid that scratch lifetime and target a reached shape. |
 | Shape-specific library GEMM selection for dense matrices | Native Q8_0/Q8_1 I8 WMMA is selected; optional Q8_0→F16 HIPBLAS path uses its default heuristic | The F16 route lost 452.568→436.578 PP tok/s; its GEMM costs 3.096 s in a diagnostic trace. Kyojin's per-shape rocBLAS solution search is *not* implemented in LIE. Screen a tuned solution against the native full operator, including unpack/pack and output conversion. |
@@ -60,7 +60,7 @@ counts cannot be converted into a time ratio or a bandwidth diagnosis.
    together cost 10.090 s; dense Q8 costs 4.431 s and sparse QK/PV together
    6.147 s of instrumented GPU time. [Exact cost table](GLM53-CURRENT-PROFILE-20261013.md).
 2. For a reached hot shape, compare Kyojin's remaining mechanism at the
-   **whole-operator** boundary: swizzled LDS for original IQ2/Q2,
+   **whole-operator** boundary: the staged IQ2 activation XOR candidate,
    shape-tuned rocBLAS for transient original Q8, or a measured change to
    the already two-pass sparse attention. Check occupancy, VGPR, LDS, scratch,
    bank behavior and useful bytes before an original-model screen. Repeating the existing wave-private

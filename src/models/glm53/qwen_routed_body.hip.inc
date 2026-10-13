@@ -9,6 +9,9 @@
 #ifndef LIE_GLM53_IQ2_PREFETCH_DEPTH2_BN128
 #define LIE_GLM53_IQ2_PREFETCH_DEPTH2_BN128 0
 #endif
+#ifndef LIE_GLM53_IQ2_ACT_XOR
+#define LIE_GLM53_IQ2_ACT_XOR 0
+#endif
 #define LIE_GLM53_IQ2_PREFETCH_RING \
   (LIE_GLM53_IQ2_PREFETCH_DEPTH2 || LIE_GLM53_IQ2_PREFETCH_DEPTH2_BN128)
 constexpr std::size_t kRoutedTileTokens = 16;
@@ -169,6 +172,8 @@ __launch_bounds__(kWaves * 32) __global__ void RoutedF16GEMMKernel(
       BM == 128 && BN == 128;
   [[maybe_unused]] constexpr bool kIq2LdsTable =
       LIE_GLM53_IQ2_LDS_TABLE && kIQ2 && kPair && BM == 128 && BN == 128;
+  constexpr bool kIq2ActXor =
+      LIE_GLM53_IQ2_ACT_XOR && kIQ2 && kPair && BM == 128 && BN == 128;
   constexpr bool kIQ2PrefetchDepth2 =
       kIQ2 && kPair &&
       ((LIE_GLM53_IQ2_PREFETCH_DEPTH2 && BM == 256 &&
@@ -205,7 +210,11 @@ __launch_bounds__(kWaves * 32) __global__ void RoutedF16GEMMKernel(
   constexpr int kScaleBytes = (kQ2 ? 4 : 1) * BK * BM * 4;
   // One slot of padding per activation quarter plane: the eight chunks of
   // a token then land on eight bank groups when they are written.
-  constexpr int kActStride = BN + 1;
+  // Kyojin's swizzle makes the four 16-byte chunks of one K block land in
+  // different LDS banks across adjacent token rows without a padded pitch.
+  // Restrict this layout to the reached paired IQ2 tile: all other kernels
+  // keep their established padded layout and address calculations.
+  constexpr int kActStride = BN + (kIq2ActXor ? 0 : 1);
   constexpr int kActPlaneBytes = BK * 4 * kActStride * 16;
   constexpr int kActBytes = (kResidual || kWavePipeline ? 2 : 1) * kActPlaneBytes;
   // The epilogue transposes one 16x16 tile per wave through the same
@@ -374,15 +383,19 @@ __launch_bounds__(kWaves * 32) __global__ void RoutedF16GEMMKernel(
     } else if constexpr ((kPair || ((kQ5 || kQ8 || kQ2) && BN >= 48)) &&
                   kTokTiles > 1) {
       a_slot[i] = (chunk < kActChunks && c_row < bucket_rows)
-                      ? (sub * kActStride) + t
+                      ? ((kIq2ActXor ? (sub ^ ((t >> 1) & 3)) : sub) * kActStride) + t
                       : -1;
     } else {
       // The separate IQ2 specialization still reads its complete tile.
-      a_slot[i] = chunk < kActChunks ? (sub * kActStride) + t : -1;
+      a_slot[i] = chunk < kActChunks
+                      ? ((kIq2ActXor ? (sub ^ ((t >> 1) & 3)) : sub) * kActStride) + t
+                      : -1;
     }
 #else
     if constexpr (kWaves != 4)
-      a_slot[i] = chunk < kActChunks ? (sub * kActStride) + t : -1;
+      a_slot[i] = chunk < kActChunks
+                      ? ((kIq2ActXor ? (sub ^ ((t >> 1) & 3)) : sub) * kActStride) + t
+                      : -1;
 #endif
   }
 
@@ -980,7 +993,14 @@ __launch_bounds__(kWaves * 32) __global__ void RoutedF16GEMMKernel(
         uint4 b[4];
 #pragma unroll
         for (int q = 0; q < 4; ++q) {
-          b[q] = frag[q * kActStride];
+          if constexpr (kIq2ActXor) {
+            const int t = j * 16 + sub_lane;
+            const int sub = kb * 4 + q;
+            b[q] = s_act[bank * (kActPlaneBytes / 16) +
+                         (sub ^ ((t >> 1) & 3)) * kActStride + t];
+          } else {
+            b[q] = frag[q * kActStride];
+          }
         }
         v16h b_lo;
         v16h b_hi;
