@@ -532,6 +532,15 @@ higher concurrency and larger contexts increase memory requirements.
 
 ## KV cache in RAM and on disk
 
+These checkpoint options require a model provider that exposes complete prefix
+state (`prefix_state=true` in `/actuator/llm`). The current DGX Spark
+`qwen4exp-cuda` provider reports `prefix_state=false` and `state_format=none`:
+it keeps KV8 for the active request but cannot save or restore the complete
+hybrid state across requests. Its service therefore sets
+`--kv-cache-ram-mb 0` and leaves `--kv-disk-dir` unset; attempting either
+checkpoint cache is refused at admission. SSD checkpoint support in the shared
+core does not by itself provide this model state binding.
+
 RAM retention uses a lazily allocated 4 GiB budget by default. Use
 `--kv-cache-ram-mb 0` to disable it, or a larger value for more retained
 checkpoints. This cache reuses matching prompts; it does not eliminate the
