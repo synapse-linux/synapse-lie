@@ -292,6 +292,16 @@ screen; do not re-run a workload just to repair its local evidence path.
    IQ2/Q2 shapes, and prioritize dense Q8/I8 and Q2-down costs before another
    prefetch-depth variant. A separate 128K result would be needed to decide
    that context.
+   One remaining pinned Kyojin `mpw2x` experiment specializes the *live*
+   expert-row-group count (6/7/8) outside its K loop. A LIE port would
+   specialize `live_tok_tiles` while still skipping inactive WMMA; this is
+   different from the rejected zero-padded uniform tile, which executed
+   extra WMMA. At a 2K chunk, top-8 routing provides 16,384 assignments to
+   288 experts, or 56.9 rows/expert on average, but the saved trace lacks an
+   expert occupancy histogram. Measure the actual 6/7/8-tile frequency
+   before compiling duplicate K-loop bodies or predicting a gain. Kyojin
+   keeps `mpw2x` opt-in, so its published rate is not evidence for this
+   particular specialization.
 3. **Promoted in the explicit prefill composition:** fuse the prefill KDA `finish` normalization into the
    next original-Q8 projection's Q8_1 activation packing. The source keeps
    Kyojin's selected chunk KDA core and original Q8_0 weights; C17 chooses
