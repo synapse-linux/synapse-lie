@@ -4,14 +4,30 @@
 
 Kyojin's opt-in output split has been adapted to LIE's native sparse-PV
 prefill without changing QK/statistics or one-token decode. The experimental
-`LIE_GLM53_PV_OSPLIT2` option is OFF in the selected profile. Two GPU-masked
+`LIE_GLM53_PV_OSPLIT2` option was OFF in the selected profile. Two GPU-masked
 Release builds differ only in that option; focused batch-graph and
 executor-contract CTests pass. Static gfx1151 codegen for `latent_pv`
 changes from 137 VGPR/55,296 LDS bytes to 93 VGPR/30,720 LDS bytes, with
 zero spills. The candidate duplicates score/probability staging across its
-two output partitions. Original-model PP/TG evidence is pending; static
-resources alone are not a performance result.
-[Codegen receipt](../config/glm53-pv-osplit2-codegen-20261013-r1.json).
+two output partitions. On physical 16K C1/chunk2048/TG128/cache0/noMTP,
+the original-model ABBA comparison measured **466.594→467.431 PP tok/s
+(+0.179%)** and **14.479→14.479 AR TG tok/s**. All four 128-token output-ID
+sequences matched, four requests and independent review exited 0, and all
+47 collection hashes verify. The PP difference is smaller than the
+3.89 tok/s spread between the two controls, so this is a provisional
+prefill-only promotion, not a robust full-curve gain. The option is ON in the
+explicit performance profile; decode is unchanged. A composed matched run
+and long-context follow-up remain necessary.
+
+Strong closure SHA256 is
+`afb5035135374422c2d3b4ee04d581591cdd5e8957826923551fbd61b53dc4af`;
+five-FD release SHA256 is
+`2286919c91faa2841cfca5fbbe384ed36b6bcfb779c4c6c5857e283a8915d441`.
+The external checker passed with two empty owned-process scans, empty KFD,
+free ports 8000/19880, unchanged model metadata and all five original locks
+reacquired/released. No GLM .157 job or future grant remains.
+[Codegen receipt](../config/glm53-pv-osplit2-codegen-20261013-r1.json),
+[original-model result](../config/glm53-pv-osplit2-core16k-157-20261013-r1-results.json).
 
 ## GLM paired-IQ2 F16 middle screen — 2026-10-13
 

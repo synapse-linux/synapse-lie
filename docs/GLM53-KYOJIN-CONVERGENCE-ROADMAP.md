@@ -275,9 +275,11 @@ screen; do not re-run a workload just to repair its local evidence path.
    output between two CTAs while keeping the saved score/statistics pass and
    selected-key order. The matched gfx1151 static audit reduces sparse-PV
    VGPR **137→93** and LDS **55,296→30,720 bytes** with no spill; it doubles
-   probability staging. These resource counts do not establish throughput.
-   Qualify its full-request PP and AR TG on physical 16K before promotion,
-   then check whether its behavior changes at 128K.
+   probability staging. The original-Q2 16K ABBA screen measured
+   **466.594→467.431 PP tok/s (+0.179%)** with flat AR TG, a signal below
+   the 3.89 tok/s control spread. Retain it provisionally in the explicit
+   prefill profile, then qualify its contribution in the next composed
+   comparison and determine whether its behavior changes at 128K.
 6. **Measured Q2 transfer:** the original-Q2 down half-output/ordered-combine
    boundary cuts logical producer/consumer traffic at each full 2K chunk from
    256 to 128 MiB and raised matched 16K PP **459.889→465.825 tok/s

@@ -1,0 +1,102 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "aggregate": {
+    "candidate": {
+      "decode_per_request_median_tps": 14.479471547685002,
+      "decode_tps": 14.479469632800923,
+      "prefill_per_request_median_tps": 467.4311321540577,
+      "prefill_tps": 467.43103537275374
+    },
+    "control": {
+      "decode_per_request_median_tps": 14.479243066682129,
+      "decode_tps": 14.479242929639259,
+      "prefill_per_request_median_tps": 466.6019650095754,
+      "prefill_tps": 466.593852624619
+    }
+  },
+  "build_pair_receipt": "config/glm53-pv-osplit2-codegen-20261013-r1.json",
+  "candidate_delta_percent": {
+    "decode_percent": 0.0015657114309508557,
+    "prefill_percent": 0.17942429876123267
+  },
+  "collection_hashes_verified_locally": true,
+  "collection_inventory_entries": 47,
+  "collection_sha256": "9d67ed773fcec1cdda227a756f410b930abca915565be42b58f58262454377b9",
+  "decision": "Provisionally select LIE_GLM53_PV_OSPLIT2 only in the explicit prefill performance profile. The same-window +0.179% full-request PP signal is smaller than the 3.89 tok/s control spread; AR decode is unchanged. Re-evaluate in a composed, paired original-model comparison and at long context; no robust full-curve gain claimed.",
+  "external_release_check_exit_code": 0,
+  "five_original_locks_reacquired_and_released": 5,
+  "future_grant": false,
+  "geometry": "Original antirez GLM Q2, physical16K/context16512, C1/chunk2048/TG128/cache0/noMTP; ABBA two requests per arm",
+  "independent_review_passed": true,
+  "limits": "Two samples per arm at 16K; no 128K curve or per-kernel runtime trace. Static occupancy evidence is directional, not throughput. Output-ID equality is diagnostic, not the promotion gate.",
+  "numerical_diagnostic": {
+    "cross_arm_equal": true,
+    "output_id_sha256_by_sample": {
+      "candidate-a": "301103249240fa952383221bad161e6289ac8124bc1578b517f36eaa5bf8ddb2",
+      "candidate-b": "301103249240fa952383221bad161e6289ac8124bc1578b517f36eaa5bf8ddb2",
+      "control-a": "301103249240fa952383221bad161e6289ac8124bc1578b517f36eaa5bf8ddb2",
+      "control-b": "301103249240fa952383221bad161e6289ac8124bc1578b517f36eaa5bf8ddb2"
+    },
+    "quality_gate_used": false
+  },
+  "plan_sha256": "b9e23192a328dd30a72371a797a0803573a668877c6fc2aa226b6064c6908288",
+  "release_sha256": "2286919c91faa2841cfca5fbbe384ed36b6bcfb779c4c6c5857e283a8915d441",
+  "remote_runner_exit_code": 0,
+  "run_id": "glm53-pv-osplit2-core16k-157-20261013-r1",
+  "sample_rates": {
+    "candidate-a": {
+      "decode_tps": 14.474205950896447,
+      "prefill_tps": 467.64382581751664
+    },
+    "candidate-b": {
+      "decode_tps": 14.484737144473556,
+      "prefill_tps": 467.21843849059877
+    },
+    "control-a": {
+      "decode_tps": 14.477834422999944,
+      "prefill_tps": 468.5475381286242
+    },
+    "control-b": {
+      "decode_tps": 14.480651710364313,
+      "prefill_tps": 464.6563918905266
+    }
+  },
+  "schema": "synapse-lie.glm53-pv-osplit2-core16k-result.v1",
+  "source_commit": "bb925af79fd6bde2a576c10e8f5fff9963e35072",
+  "static_isa": {
+    "candidate_pv": {
+      "demangled": "glm53_qwen_latent::latent_pv(__half const*, int const*, float const*, float const*, float*, unsigned int, unsigned int)",
+      "function_bytes": 8228,
+      "function_sha256": "3ce3db2262c33c947c4b20f292bdb649d7086191aee2efb9b5706bd3224cb1fc",
+      "resources": {
+        "group_segment_fixed_size": 30720,
+        "private_segment_fixed_size": 0,
+        "sgpr_count": 24,
+        "sgpr_spill_count": 0,
+        "vgpr_count": 93,
+        "vgpr_spill_count": 0
+      },
+      "static_ds_load": 10,
+      "static_global_load": 37,
+      "static_wmma": 4
+    },
+    "control_pv": {
+      "demangled": "glm53_qwen_latent::latent_pv(__half const*, int const*, float const*, float const*, float*, unsigned int, unsigned int)",
+      "function_bytes": 14772,
+      "function_sha256": "9aab60328a7b08ea8a9ff202cbc3093f67a779651de59b02947b868022828351",
+      "resources": {
+        "group_segment_fixed_size": 55296,
+        "private_segment_fixed_size": 0,
+        "sgpr_count": 23,
+        "sgpr_spill_count": 0,
+        "vgpr_count": 137,
+        "vgpr_spill_count": 0
+      },
+      "static_ds_load": 12,
+      "static_global_load": 37,
+      "static_wmma": 8
+    },
+    "qk_and_narrow_functions_identical": true
+  },
+  "strong_closure_sha256": "afb5035135374422c2d3b4ee04d581591cdd5e8957826923551fbd61b53dc4af"
+}
