@@ -12640,3 +12640,30 @@ External verification exited 0 with no owned processes, empty KFD, free
 ports 8000/19880, unchanged model stat and all five original locks free.
 No `.157` GLM job or future grant remains.
 [Candidate and limits](GLM53-IQ2-UNIFORM-TILES.md).
+
+### GLM original-IQ2 arithmetic sign-mask screen — 2026-10-13
+
+The Kyojin arithmetic-decoder idea was adapted to the original antirez
+IQ2_XXS parity/sign encoding in the selected paired BM128/BN128 prefill
+kernel. Exhaustive 128-code comparison matches the pinned GGUF sign table;
+the GPU-masked gfx1151 pair changes only this device body. Static global
+loads fall 44→40, but integer multiplies rise 2→10 and bit-count
+instructions 0→4; WMMA, 143 VGPR, 42,240-byte LDS and zero private bytes
+are unchanged.
+
+The `.157` five-FD original-model 16K C1/chunk2048/TG128/cache-off/no-MTP
+ABBA window completed four commands and independent review with exit 0;
+all 47 collection hashes verify locally. Aggregate PP was **467.032→466.174
+tok/s (−0.184%)**; the difference is smaller than the control sample spread.
+AR TG was **15.095→15.098 tok/s** on an unchanged decode path. All four
+128-token outputs matched as a diagnostic. Keep the arithmetic-sign option
+OFF: fewer static table loads did not establish a useful prefill gain.
+
+Strong closure SHA256 is
+`cd586decfd1e00d8445f38faa4214fd5ccb7e66df5429924cd7f2e1432a540c3`;
+five-FD release SHA256 is
+`59f4882e455e4b37002592d10f4291ad4a4163dd830e6ca2a2d9aedf2ff6690f`.
+External verification exited 0 with two empty owned-process scans, empty
+KFD, free ports 8000/19880, unchanged model stat and five original locks
+reacquired/released. No GLM `.157` job or future grant remains.
+[Result](../config/glm53-iq2-arith-signs-core16k-157-20261013-r1-results.json).

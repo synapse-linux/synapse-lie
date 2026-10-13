@@ -6769,3 +6769,20 @@ free ports 8000/19880, unchanged model stat and all five original locks
 reacquired/released. No `.157` GLM job, FD, lease, waiter, reservation or
 future grant remains. A later GPU window needs fresh coordination.
 [Measured result](../config/glm53-q8-rocblas-scan-157-20261013-r1-results.json).
+
+The following `glm53-iq2-arith-signs-core16k-157-20261013-r1` used frozen
+plan SHA256 `3ead3229b45b944875a1a1082c070aa8c2fb2af5e6ef1170a393e7f86c309b46`.
+Q2/main read and acknowledged exact non-use; START and FINE were queued to
+Q2/main, Qwen3.6 and Point. Runtime acquired all five original FDs before
+stage. Two masked preflights, four original-model 16K ABBA requests and
+independent review exited 0; all 47 collection hashes verify locally.
+Matched PP was 467.032→466.174 tok/s and ordinary AR TG
+15.095→15.098 tok/s on an unchanged decode path. Strong closure SHA256 is
+`cd586decfd1e00d8445f38faa4214fd5ccb7e66df5429924cd7f2e1432a540c3`;
+five-FD release SHA256 is
+`59f4882e455e4b37002592d10f4291ad4a4163dd830e6ca2a2d9aedf2ff6690f`.
+The external checker exited 0: two empty owned-process scans, empty KFD,
+free ports 8000/19880, unchanged model stat and all five original locks
+reacquired/released. No `.157` GLM job, FD, lease, waiter, reservation or
+future grant remains; another GPU window requires fresh coordination.
+[Result](../config/glm53-iq2-arith-signs-core16k-157-20261013-r1-results.json).

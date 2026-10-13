@@ -1,14 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 
-The [original-Q8 rocBLAS shape scan](docs/GLM53-Q8-ROCBLAS-SCAN.md) prepares
-the remaining Kyojin dense-GEMM transfer for the two reached GLM prefill
-shapes. It is an isolated operator probe; the original-Q2 model path remains
-on its selected I8 WMMA kernel pending measured evidence.
+The [original-Q8 rocBLAS shape scan](docs/GLM53-Q8-ROCBLAS-SCAN.md) found
+7.49% GEMM-only improvement on two reached GLM prefill shapes, below the
+40.56% needed to offset reconstruction and conversion. The original-Q2
+model path remains on its selected I8 WMMA kernel.
 
 An opt-in [original-IQ2 arithmetic sign-mask port](docs/GLM53-IQ2-ARITH-SIGNS.md)
-is ready for a matched 16K prefill screen. Its GPU-masked build removes four
-static sign-table loads in the reached paired expert kernel with unchanged
-WMMA and register usage; no throughput gain has yet been claimed.
+removed four static sign-table loads in the reached paired prefill kernel,
+but its original-model 16K comparison measured **467.032→466.174 PP tok/s**.
+The switch stays OFF; ordinary decode used an unchanged kernel.
 
 The [ordered original-IQ2 decode port](docs/GLM53-IQ2-ORDERED-DECODE.md)
 adapts the previously measured Qwen packed-sign vector dot to GLM's reached
