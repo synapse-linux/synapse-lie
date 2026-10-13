@@ -51,6 +51,76 @@ void q8_decode_pipeline(const block_q8_0 *__restrict__ weights,
     if(lane==0)output[row]=isfinite(sum)?sum:0.0f;
 }
 
+/* One wave owns two output rows of the reached K4096 Q8 decode shape.
+ * The Q8_1 activation codes and scale are fetched once for both rows;
+ * original Q8_0 weight bytes and each row's accumulation order are retained.
+ * No prefill or MTP row path selects this opt-in kernel. */
+struct Q8DecodeSharedInput {
+    int codes[2];
+    __half scale;
+};
+struct Q8DecodeRowWeights {
+    int codes[2];
+    __half scale;
+};
+static __device__ __forceinline__ Q8DecodeSharedInput q8_decode_input(
+    const block_q8_1 *x,int part) {
+    Q8DecodeSharedInput s;
+#pragma unroll
+    for(int i=0;i<2;++i)s.codes[i]=get_int_b4(x->qs,part+i);
+    s.scale=__low2half(x->ds);
+    return s;
+}
+static __device__ __forceinline__ Q8DecodeRowWeights q8_decode_weights(
+    const block_q8_0 *w,int part) {
+    Q8DecodeRowWeights s;
+#pragma unroll
+    for(int i=0;i<2;++i)s.codes[i]=get_int_b2(w->qs,part+i);
+    s.scale=w->d;
+    return s;
+}
+static __device__ __forceinline__ float q8_decode_shared_dot(
+    const Q8DecodeRowWeights &w,const Q8DecodeSharedInput &x) {
+    return vec_dot_q8_0_q8_1_impl<float,2>(w.codes,x.codes,
+        __half2float(w.scale),__half2float(x.scale));
+}
+template<unsigned Columns> __launch_bounds__(32,1) static __global__
+void q8_decode_pipeline_rows2(const block_q8_0 *__restrict__ weights,
+    const block_q8_1 *__restrict__ input,float *__restrict__ output,
+    uint32_t rows) {
+    static_assert(Columns==4096);
+    constexpr unsigned blocks=Columns/32;
+    const unsigned row0=blockIdx.x*2;
+    if(row0>=rows)return;
+    const unsigned row1=row0+1;
+    const unsigned lane=threadIdx.x%32;
+    const int part=2*(lane%4);
+    const block_q8_0 *w0=weights+static_cast<size_t>(row0)*blocks+lane/4;
+    const block_q8_0 *w1=weights+static_cast<size_t>(row1<rows?row1:row0)*blocks+lane/4;
+    const block_q8_1 *x=input+lane/4;
+    float sum0=0.0f,sum1=0.0f;
+#pragma unroll 1
+    for(unsigned group=0;group<blocks;group+=16) {
+        const Q8DecodeSharedInput x0=q8_decode_input(x,part);
+        const Q8DecodeSharedInput x1=q8_decode_input(x+8,part);
+        const Q8DecodeRowWeights a0=q8_decode_weights(w0,part);
+        const Q8DecodeRowWeights a1=q8_decode_weights(w0+8,part);
+        const Q8DecodeRowWeights b0=q8_decode_weights(w1,part);
+        const Q8DecodeRowWeights b1=q8_decode_weights(w1+8,part);
+        sum0+=q8_decode_shared_dot(a0,x0);
+        sum0+=q8_decode_shared_dot(a1,x1);
+        sum1+=q8_decode_shared_dot(b0,x0);
+        sum1+=q8_decode_shared_dot(b1,x1);
+        w0+=16;w1+=16;x+=16;
+    }
+    sum0=warp_reduce_sum<32>(sum0);
+    sum1=warp_reduce_sum<32>(sum1);
+    if(lane==0) {
+        output[row0]=isfinite(sum0)?sum0:0.0f;
+        if(row1<rows)output[row1]=isfinite(sum1)?sum1:0.0f;
+    }
+}
+
 /* Decode-only Kyojin scheduling trial for selected original-Q8 shapes.
  * Keep original Q8_0/Q8_1 arithmetic and accumulation order, but make three
  * independent eight-block groups available before consuming them. K=4096

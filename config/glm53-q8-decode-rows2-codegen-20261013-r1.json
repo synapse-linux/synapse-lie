@@ -1,0 +1,58 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "candidate_kernel": {
+    "body_sha256": "4080934dfff6eb67585bed0ec7c939e6612d754fff505ef804c56e4713d0771a",
+    "bytes": 1000,
+    "opcode_sequence_sha256": "4d9a90ec58539892e8e0779a75d74e9064bda55178e7be0462d2fded46835ece",
+    "resources": {
+      "group_segment_fixed_size": 0,
+      "private_segment_fixed_size": 0,
+      "sgpr_count": 14,
+      "sgpr_spill_count": 0,
+      "vgpr_count": 28,
+      "vgpr_spill_count": 0
+    },
+    "static_global_load": 12,
+    "static_instructions": 176,
+    "static_scratch_load": 0,
+    "static_scratch_store": 0
+  },
+  "candidate_name": "void glm53_qwen::q8_decode_pipeline_rows2<4096u>(glm53_qwen::block_q8_0 const*, glm53_qwen::block_q8_1 const*, float*, unsigned int)",
+  "candidate_object": {
+    "device_image_sha256": "49510f2363648cd5bbb6838d062c6c5f52e1f03ca2d8780b86b3a562cc7e571f",
+    "object_sha256": "ae31d86519f122f59226d023d06c4cefa3385151b1c333d11d809e36a3f076fd"
+  },
+  "changed_shared_q8_isa": [],
+  "cmake_option_delta": {
+    "LIE_GLM53_Q8_DECODE_ROWS2": [
+      "OFF",
+      "ON"
+    ]
+  },
+  "control_kernel": {
+    "body_sha256": "3fcdc62f4fcef72f8f62e3ae97e4b2130913f6cdb395cc364a4c39e8f4b4f173",
+    "bytes": 644,
+    "opcode_sequence_sha256": "bac2eb28a1a9b8b25e059694dcd786fe31536775db3b1e5a72b207fd9fa7162f",
+    "resources": {
+      "group_segment_fixed_size": 0,
+      "private_segment_fixed_size": 0,
+      "sgpr_count": 11,
+      "sgpr_spill_count": 0,
+      "vgpr_count": 19,
+      "vgpr_spill_count": 0
+    },
+    "static_global_load": 8,
+    "static_instructions": 117,
+    "static_scratch_load": 0,
+    "static_scratch_store": 0
+  },
+  "control_name": "void glm53_qwen::q8_decode_pipeline<4096u>(glm53_qwen::block_q8_0 const*, glm53_qwen::block_q8_1 const*, float*, unsigned int)",
+  "control_object": {
+    "device_image_sha256": "1e6df645d2d92cdea8c3dee63deea86fb8dcbb005d71bb26385bf03735f77f6c",
+    "object_sha256": "e5ce57b0e20db645eaca0269a6697339f840401ccbc0c9dd7998284aa1b57052"
+  },
+  "limitations": "Static instructions per CTA do not prove dynamic traffic, numerical equivalence or model speed.",
+  "schema": "synapse-lie.glm53-q8-decode-rows2-codegen.v1",
+  "scope": "GPU-masked local gfx1151 Release object comparison; no model inference",
+  "shared_q8_kernels": 4
+}

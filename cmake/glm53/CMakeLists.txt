@@ -66,6 +66,7 @@ option(LIE_GLM53_MTP_PREDICTOR_HISTORY "Reuse the first predictor DSA tail for o
 option(LIE_GLM53_MTP_PRIME_NORMS "Match one-token nextn normalization during batched MTP predictor priming" OFF)
 option(LIE_GLM53_MTP_VERIFY_BATCH_HEAD "Project MTP verification rows through one Q8 batched output head" OFF)
 option(LIE_GLM53_Q8_DECODE_PIPELINE "Experimental original-Q8 decode with two independent K-group loads" OFF)
+option(LIE_GLM53_Q8_DECODE_ROWS2 "Experimental original-Q8 K4096 decode sharing Q8_1 input across two output rows" OFF)
 option(LIE_GLM53_Q8_DECODE_TRIPLE_GROUPS "Decode-only three-group lookahead for original Q8 K=4096" OFF)
 option(LIE_GLM53_Q8_DECODE_TRIPLE_LONG "Decode-only three-group lookahead for original Q8 K=8192/16384" OFF)
 option(LIE_GLM53_IQ2_SCALE_REUSE "Experimental original-IQ2 expert superblock scale reuse" OFF)
@@ -119,6 +120,12 @@ if(LIE_GLM53_MTP_VERIFY_BATCH_HEAD AND (NOT LIE_GLM53_MTP OR NOT LIE_GLM53_QWEN_
 endif()
 if(LIE_GLM53_Q8_DECODE_TRIPLE_GROUPS AND NOT LIE_GLM53_Q8_DECODE_PIPELINE)
   message(FATAL_ERROR "Q8 three-group decode requires the original-Q8 decode pipeline")
+endif()
+if(LIE_GLM53_Q8_DECODE_ROWS2 AND NOT LIE_GLM53_Q8_DECODE_PIPELINE)
+  message(FATAL_ERROR "Q8 two-row decode requires the original-Q8 decode pipeline")
+endif()
+if(LIE_GLM53_Q8_DECODE_ROWS2 AND LIE_GLM53_Q8_DECODE_TRIPLE_GROUPS)
+  message(FATAL_ERROR "Choose one Q8 K4096 decode experiment")
 endif()
 if(LIE_GLM53_Q8_DECODE_TRIPLE_LONG AND NOT LIE_GLM53_Q8_DECODE_PIPELINE)
   message(FATAL_ERROR "Q8 long-shape three-group decode requires the original-Q8 decode pipeline")
@@ -397,6 +404,7 @@ if(LIE_GLM53_HIP)
   set_source_files_properties("${LIE_ROOT}/src/models/glm53/qwen_quant.hip.cpp" PROPERTIES LANGUAGE HIP)
   add_library(lie_glm53_qwen_quant STATIC "${LIE_ROOT}/src/models/glm53/qwen_quant.hip.cpp")
   target_compile_definitions(lie_glm53_qwen_quant PRIVATE
+    LIE_GLM53_Q8_DECODE_ROWS2=$<BOOL:${LIE_GLM53_Q8_DECODE_ROWS2}>
     LIE_GLM53_Q8_DECODE_TRIPLE_GROUPS=$<BOOL:${LIE_GLM53_Q8_DECODE_TRIPLE_GROUPS}>
     LIE_GLM53_Q8_DECODE_TRIPLE_LONG=$<BOOL:${LIE_GLM53_Q8_DECODE_TRIPLE_LONG}>)
   target_include_directories(lie_glm53_qwen_quant SYSTEM PRIVATE "${glm_qwen_port}")
