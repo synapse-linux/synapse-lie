@@ -64,10 +64,23 @@ metadata unchanged. The .155 host refused SSH, and the next .157 window was
 handed to core; GLM has no queued GPU job. Four start and four final thread
 notices were attempted, but MCP transport failed and delivery is not claimed.
 
-Next measurement, after a fresh coordinated GPU window: compare the corrected
-candidate and original I8 numerical fixtures on identical inputs, then run
-the frozen same-host 16K/TG128 original-model control and candidate even if
-the FP64-only flag persists, preserving their actual exits and comparing
-greedy IDs/logits, PP, TG and dense kernel attribution. The option cannot be
-promoted without a useful same-host performance gain and independent quality
-evidence. The reactive inference path was not changed.
+The corrected, prefill-only candidate has now completed a separate frozen
+same-host original-model comparison. The only effective build option delta was
+`LIE_GLM53_Q8_WIDE_F16=OFF/ON`; the original Q8_0 blocks, physical 16,384 IDs,
+C1/chunk2048/TG128/cache0/no-MTP geometry and one-token decode dispatch were
+unchanged. All four ABBA requests and independent review exited 0. Aggregate
+prefill measured **455.254→449.121 tok/s (−1.347%)**; the two candidate
+samples (449.097 and 449.144) were below both controls (456.082 and 454.429).
+AR decode measured 14.481→14.471 tok/s, a guard on its unchanged path. The
+old FP64 fixture flags were not used as a performance veto. This option
+remains OFF for 16K prefill; the result does not establish behavior at 128K.
+[Frozen plan](../config/glm53-q8-wide-f16-core16k-157-20261013-r1-plan.json),
+[full result](../config/glm53-q8-wide-f16-core16k-157-20261013-r1-results.json).
+
+All 47 final collection hashes verified. Strong closure SHA256 is
+`21b74d703784a27b74390c51cfc64849dfee0cafc3f7092484b1e1cafce6ae37`;
+five-FD release SHA256 is
+`037b5bf73c716ec8197bf3e20395578352b4ce174e1fc66809ecf995bfb1334b`.
+An external checker found both owned-process scans empty, KFD empty, ports
+8000/19880 free, model metadata unchanged and all five original locks free.
+The reactive inference path was not changed.

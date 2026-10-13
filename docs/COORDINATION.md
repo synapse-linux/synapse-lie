@@ -1,5 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The GLM original-Q8 wide F16 comparison
+`glm53-q8-wide-f16-core16k-157-20261013-r1` is strongly closed. Frozen
+[plan](../config/glm53-q8-wide-f16-core16k-157-20261013-r1-plan.json) SHA256
+`0677e01414532c489540ff0762ed2f6395050d3c4324d8326dba9fc411ad58b0`.
+Five original FDs were acquired before stage. Two masked preflights, four
+original-model C1 16K ABBA requests and independent review exited 0; all 47
+final hashes verify. PP fell **455.254→449.121 tok/s (−1.347%)**, so the
+candidate remains OFF. Strong closure SHA256
+`21b74d703784a27b74390c51cfc64849dfee0cafc3f7092484b1e1cafce6ae37`;
+five-FD release SHA256
+`037b5bf73c716ec8197bf3e20395578352b4ce174e1fc66809ecf995bfb1334b`.
+External verification exited 0 with two empty owned-process/group scans,
+empty KFD, free ports8000/19880, unchanged model metadata and all five
+original locks reacquired/released. Q2 read and acknowledged its exact non-use
+after admission; the prior notice, START and Q2/Qwen3.6/Point FINE messages
+were delivered. No GLM `.157` job, FD, lease, waiter, reservation or future
+grant remains. [Result](../config/glm53-q8-wide-f16-core16k-157-20261013-r1-results.json).
+
 The GLM original-Q2 down four-wave comparison
 `glm53-q2-down-wave4-core16k-157-20261013-r1` is strongly closed. Frozen
 [plan](../config/glm53-q2-down-wave4-core16k-157-20261013-r1-plan.json)

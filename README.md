@@ -28,6 +28,11 @@ screen measured **455.057→449.191 PP tok/s (−1.289%)** and left AR decode
 unchanged, so it remains OFF. The port introduced private scratch traffic.
 [Static audit](config/glm53-q2-down-wave4-codegen-20261013-r1.json),
 [matched result](config/glm53-q2-down-wave4-core16k-157-20261013-r1-results.json).
+The older original-Q8 wide F16 prefill path has now been rechecked on the
+original model without treating its FP64 fixture flags as a performance veto.
+It regressed matched 16K prefill **455.254→449.121 tok/s (−1.347%)**; AR
+decode stayed near 14.48 tok/s on its unchanged path. The option remains OFF.
+[Result](config/glm53-q8-wide-f16-core16k-157-20261013-r1-results.json).
 
 Before the BN128 selection, the GLM candidate composition measured
 **436.074 PP / 13.599 AR TG tok/s** on the original Q2 16K benchmark.
@@ -511,12 +516,12 @@ but its original16K model run had no steady PV gain, a 5.385s PV outlier and
 generated-ID divergence at token20. The candidate was rejected; active source
 and benchmark are restored exactly. [Measured trial](docs/GLM53-PV-RECIPROCAL.md).
 
-The next Kyojin shape-policy experiment routes only the original-Q8
-K16384/M4096 prefill projection through LIE's existing F16 WMMA body. It is
-default OFF. The first .157 numerical fixture reports 42/136 FP64 tolerance
-flags, and a fixture cleanup bug was corrected afterward; the original-model
-benchmark did not start. There is no performance or quality claim yet.
-[Trial and retained evidence](docs/GLM53-Q8-WIDE-F16.md).
+An earlier Kyojin shape-policy experiment routes only the original-Q8
+K16384/M4096 prefill projection through LIE's existing F16 WMMA body. The
+first .157 numerical fixture reported 42/136 FP64 tolerance flags and stopped
+before model timing. The corrected, prefill-only candidate subsequently
+completed a full original-model ABBA comparison and lost 1.347% PP at 16K,
+so it remains OFF. [Trial and retained evidence](docs/GLM53-Q8-WIDE-F16.md).
 
 A format-preserving IQ2 scale-reuse candidate is now default OFF: it caches
 the original superblock's scale across four prefill stages. Matched gfx1151

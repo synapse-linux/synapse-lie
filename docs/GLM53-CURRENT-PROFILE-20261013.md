@@ -71,6 +71,15 @@ separately measured with memory counters. WM2/WN4 has only static evidence
 and remains OFF as well. The next Q8 candidate must reduce weight/activation
 traffic or useful WMMA work rather than only lower per-CTA registers.
 
+The older, previously unmeasured original-Q8 K16384/M4096 F16 WMMA option
+has now been tested despite its FP64 fixture flags. It changes only prefill
+for `n>=96`, preserves original Q8_0 weights, and leaves AR decode dispatch
+unchanged. The matched 16K comparison measured **455.254→449.121 PP tok/s
+(−1.347%)** and **14.481→14.471 AR TG tok/s**. Both candidate PP samples
+lost to both controls. The option remains OFF; its failure is based on full
+model performance, not the old numerical fixture.
+[Result](../config/glm53-q8-wide-f16-core16k-157-20261013-r1-results.json).
+
 The routed IQ2 and Q2 paths already decode each output row once per K stage
 and reuse the resulting register fragment over the token tiles: eight for the
 selected IQ2 BN128, four for Q2 BN64. Distinct output rows have distinct

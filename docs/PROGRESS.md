@@ -1,5 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM original-Q8 wide F16 recheck — 2026-10-13
+
+The historical K16384/M4096 Q8 prefill trial had stopped before model PP/TG
+because a numerical fixture exceeded its FP64 tolerance. The corrected
+`n>=96` dispatch was rebuilt against the selected composition with only
+`LIE_GLM53_Q8_WIDE_F16=OFF/ON` changed. Four original-model physical-16K C1
+ABBA requests, both masked preflights and independent review exited 0. The
+candidate regressed prefill **455.254→449.121 tok/s (−1.347%)**; AR decode
+remained about **14.48 tok/s** on unchanged dispatch. The fixture flags were
+not used as a performance veto. All 47 collection hashes and external release
+verification passed. Strong closure SHA256
+`21b74d703784a27b74390c51cfc64849dfee0cafc3f7092484b1e1cafce6ae37`;
+five-FD release SHA256
+`037b5bf73c716ec8197bf3e20395578352b4ce174e1fc66809ecf995bfb1334b`.
+The option remains OFF at 16K. [Result](../config/glm53-q8-wide-f16-core16k-157-20261013-r1-results.json).
+
 ## GLM original-Q2 four-wave ownership screen — 2026-10-13
 
 The selected Q2 down BN64 prefill kernel spends 3.914 s/request in the 16K
