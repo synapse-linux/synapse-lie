@@ -1,0 +1,45 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-q8-recon-hgemm-codegen.v1",
+  "source_commit": "0e78ad6ffde356433f3c8fab4839208d6bf77b98",
+  "upstream_kyojin_pin": "9b43d671640f227277dad68002679f9857aba336",
+  "method": "GPU-masked local gfx1151 Release builds on .155; exact C17 option comparison",
+  "gpu_run": false,
+  "original_weight_access": false,
+  "performance_claim": false,
+  "sole_glm_option_delta": {
+    "LIE_GLM53_Q8_RECON_HGEMM": ["OFF", "ON"]
+  },
+  "arms": {
+    "control": {
+      "recon_option": "OFF",
+      "binary_path": "run/glm53-q8-recon-control-20261013/synapse-lie-bench",
+      "binary_sha256": "a44a6217bf0a725977067c8666e850a3acf08a8f239e07afd0969f447bfbc9d8",
+      "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-iq2-pair-bn128-q2-down-bn64-packed-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-fused-decode-mhc-apply-prefill-cfg3babc915aa0f",
+      "objects_sha256": {
+        "qwen_dense": "db11c045d40d4cce09be3045350519b80ba1441c6eeca945ddeebfdb29e6bbf9",
+        "qwen_mmq": "314c1140bd8323e8de12f691cbdc54af6f625c6b2040c0223059b77a4859a753"
+      }
+    },
+    "candidate": {
+      "recon_option": "ON",
+      "binary_path": "run/glm53-q8-recon-hgemm-20261013/synapse-lie-bench",
+      "binary_sha256": "abe1d8b676d46f346d536a35ad084b7774a6a1a1633b2e79758a5bacc483849f",
+      "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-iq2-pair-bn128-q2-down-bn64-packed-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-fused-decode-mhc-apply-prefill-cfg83b19a6f6322",
+      "objects_sha256": {
+        "qwen_dense": "db11c045d40d4cce09be3045350519b80ba1441c6eeca945ddeebfdb29e6bbf9",
+        "qwen_mmq": "314c1140bd8323e8de12f691cbdc54af6f625c6b2040c0223059b77a4859a753"
+      },
+      "new_reconstruction_hip_object_sha256": "2efc3993c3660bb75b7e23ed5287000fa8d1b8eca8756af96478cbcc5a479ade"
+    }
+  },
+  "target_shapes": [[4096, 8192], [8192, 4096]],
+  "prefill_token_range": [1024, 4096],
+  "workspace_bytes_at_2048": 117440512,
+  "decode_route_changed": false,
+  "focused_checks": {
+    "release_graph_layout_ctest": "3/3 pass",
+    "asan_ubsan_graph_layout_lifetime_ctest": "4/4 pass with ASAN_OPTIONS=detect_leaks=0; LeakSanitizer under ptrace failed before that rerun",
+    "local_failure_evidence": "evidence/glm53-q8-recon-local-20261013/commands.json"
+  }
+}

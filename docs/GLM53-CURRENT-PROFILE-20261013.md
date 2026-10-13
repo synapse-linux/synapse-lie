@@ -80,6 +80,7 @@ focused C17 graph/layout checks pass. Original-weight inference, numerical
 comparison and performance remain unmeasured pending a free coordinated
 `.157` window. The schedule adapts Kyojin's `LinearEXL3.reconstruct_hgemm`
 and ROCm library-GEMM selection; its EXL3 packing code was not copied.
+[Matched local build receipt](../config/glm53-q8-recon-hgemm-codegen-20261013-r1.json).
 
 Two OFF-by-default, exact-BK4-shape ports are prepared. A `WM2/WN4`
 ownership split keeps BN128 but raised static VGPR **203→235** and LDS load

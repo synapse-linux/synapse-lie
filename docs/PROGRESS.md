@@ -12170,3 +12170,4 @@ proof. The Q2 owner currently occupies `.157`, so the matched original-model
 quality are both unknown. A numeric difference from F16 staging will be
 reported diagnostically, without using an uncalibrated quality gate to hide
 a possible speed improvement.
+[Local receipt](../config/glm53-q8-recon-hgemm-codegen-20261013-r1.json).
