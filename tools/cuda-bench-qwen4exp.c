@@ -8,6 +8,7 @@
 #include "lie/cuda_reduce.h"
 #include "lie/cuda_qwen4exp_runtime.h"
 #include "lie/cuda_qwen4exp_resources.h"
+#include "lie/cuda_qwen4exp_admission.h"
 #include "lie/cuda_qwen4exp_linear.h"
 #include "lie/cuda_qwen4exp_weights.h"
 #include "lie/gguf.h"
@@ -106,10 +107,6 @@ static int decimal(const char *s,double *out) {
     if(!digits)return 0;
     *out=(double)whole+(double)fraction/(double)scale;
     return isfinite(*out);
-}
-static int account_bytes(uint64_t *total,uint64_t add) {
-    if(!total||add>UINT64_MAX-*total)return 0;
-    *total+=add;return 1;
 }
 static int options_parse(int argc,char **argv,options *out) {
     options o={.context=MAX_CONTEXT,.chunk=2048,.outputs=256,.sessions=1u,
@@ -278,34 +275,6 @@ static lie_status runtime_retire(lie_cuda_qwen4exp_runtime **r,uint64_t deadline
         if(poll(fds,2,50)<0&&errno!=EINTR)return LIE_BACKEND_FAILED;
     }
 }
-static int runtime_create(const lie_qwen4exp_gguf *model,
-    lie_cuda_qwen4exp_weights *weights,lie_qwen4exp_ple_table *table,
-    lie_io *io,lie_cuda_memory *memory,const options *o,int device,int sms,
-    const lie_cuda_gdn_launch *launch,
-    lie_cuda_qwen4exp_runtime **runtime,lie_error *e) {
-    lie_cuda_qwen4exp_runtime_options ro={
-        .abi_version=LIE_CUDA_QWEN4EXP_RUNTIME_ABI,.struct_bytes=sizeof(ro),
-        .context_capacity=o->context,.max_rows=o->chunk,.kv_bits=o->kv_bits,
-        .qsa_tile_rows=o->chunk<256u?o->chunk:256u,
-        .state_device_budget_bytes=o->memory_budget,.state_pinned_budget_bytes=o->host_budget,
-        .graph_device_budget_bytes=o->memory_budget,.graph_pinned_budget_bytes=o->host_budget,
-        .workspace_device_budget_bytes=o->workspace_budget,.host_scratch_budget_bytes=o->host_budget,
-        .metadata_budget_bytes=o->host_budget,.gdn_launch=*launch,
-        .state_slots=o->sessions,
-        .expert_decode_grouped=o->expert_decode_grouped,.shared_expert_fusion=o->shared_expert_fusion,
-        .gdn_projection_fusion=o->gdn_projection_fusion,
-        .qsa_projection_fusion=o->qsa_projection_fusion,
-        .ple_read_ahead=o->ple_read_ahead,.ple_workers=o->io_workers,
-        .packed_gate_up_prefill=o->packed_gate_up_prefill,
-        .packed_down_prefill=o->packed_down_prefill,
-        .packed_expert_decode=o->packed_expert_decode};
-    if(ro.gdn_launch.device!=device||ro.gdn_launch.sms!=(uint32_t)sms) {
-        snprintf(e->message,sizeof(e->message),"GDN launch does not match the selected CUDA device");
-        return (int)LIE_INVALID;
-    }
-    return (int)lie_cuda_qwen4exp_runtime_create(model,weights,table,io,memory,&ro,runtime,e);
-}
-
 static int wait_sampling_fds(lie_cuda_qwen4exp_runtime *runtime,uint64_t deadline,
     lie_error *e) {
     if(now_ns()>=deadline) {
@@ -505,14 +474,14 @@ static lie_status execution_profile(FILE *out,lie_cuda_qwen4exp_weights *weights
 
 static int run_trial(const options *o,const lie_qwen4exp_gguf *model,
     lie_cuda_qwen4exp_weights *weights,lie_qwen4exp_ple_table *table,
-    lie_io *io,lie_cuda_memory *memory,int device,int sms,
-    const lie_cuda_gdn_launch *launch,const int32_t *prompt,
+    lie_io *io,lie_cuda_memory *memory,
+    const lie_cuda_qwen4exp_runtime_options *runtime_options,const int32_t *prompt,
     uint32_t prompt_count,uint32_t trial,FILE *out,
     lie_error *e) {
     lie_status reset=lie_cuda_qwen4exp_weights_profile_reset(weights,e);
     if(reset!=LIE_OK){diagnostic("profile reset",reset,e);return 3;}
-    lie_cuda_qwen4exp_runtime *runtime=NULL;int status=runtime_create(model,weights,
-        table,io,memory,o,device,sms,launch,&runtime,e);
+    lie_cuda_qwen4exp_runtime *runtime=NULL;int status=lie_cuda_qwen4exp_runtime_create(model,weights,
+        table,io,memory,runtime_options,&runtime,e);
     uint64_t retire_deadline=now_ns()+(uint64_t)o->timeout*UINT64_C(1000000000);
     if(status!=LIE_OK){diagnostic("runtime startup",(lie_status)status,e);if(runtime&&runtime_retire(&runtime,retire_deadline,e)!=LIE_OK)return 4;return 3;}
     if((size_t)o->sessions>SIZE_MAX/(size_t)o->outputs/sizeof(int32_t))
@@ -658,190 +627,51 @@ int lie_antirez_q2_bench_main(int argc,char **argv) {
     if(!cfg||o.context>cfg->context_length||!read_tokens(o.tokens,cfg->vocabulary,o.context-o.outputs,&prompt,&prompt_count)||prompt_count+o.outputs>o.context) {
         fputs("Invalid physical-token prompt or context/output extent\n",stderr);result=2;goto done;
     }
-    lie_memory_live_options live;s=lie_memory_live_options_parse(getenv("TENSORFOLD_MEMORY_RESERVE_GIB"),&live,&e);
-    lie_memory_live_observation observation;lie_memory_live_result available;
-    if(s==LIE_OK)s=lie_cuda_memory_available_observation(&live,&observation,&available,&e);
-    if(s!=LIE_OK){diagnostic("memory observation",s,&e);goto done;}
-    uint64_t budget=o.memory_budget?o.memory_budget:available.available_bytes;
-    uint64_t host_limit=budget;
-    if(observation.host_known&&!observation.integrated) {
-        s=lie_memory_live_host_staging(&live,observation.host_total_bytes,
-            observation.host_available_bytes,&host_limit,&e);
-        if(s!=LIE_OK){diagnostic("host staging observation",s,&e);result=2;goto done;}
-    } else if(observation.host_known&&observation.host_available_bytes<host_limit) {
-        host_limit=observation.host_available_bytes;
-    }
-    uint64_t host_budget=o.host_budget?o.host_budget:host_limit;
-    if(!budget||budget>available.available_bytes||!host_budget||host_budget>host_limit) {
-        fputs("Requested benchmark budget exceeds currently observed memory\n",stderr);result=2;goto done;
-    }
-    if(!sampling_budget(&o,cfg->vocabulary)) {
-        fputs("Sampling memory estimate overflows\n",stderr);result=2;goto done;
-    }
-    const uint64_t sampler_device=o.sampler_device_budget;
-    const uint64_t sampler_pinned=o.sampler_pinned_budget;
-    const uint64_t sampler_metadata=o.sampler_metadata_budget;
-    if(budget<=sampler_device||host_budget<=sampler_pinned+sampler_metadata) {
-        fputs("Insufficient observed memory for the requested session sampler\n",stderr);result=2;goto done;
-    }
-    const uint64_t total_budget=budget,total_host_budget=host_budget;
-    budget-=sampler_device;host_budget-=sampler_pinned+sampler_metadata;
-    /* Carry the resolved observed defaults into runtime creation too; the
-     * runtime validates nonzero budgets independently of this plan. */
-    o.memory_budget=budget;o.host_budget=host_budget;
-    lie_cuda_qwen4exp_weights_options wo={.abi_version=LIE_CUDA_QWEN4EXP_WEIGHTS_ABI,
-        .struct_bytes=sizeof(wo),.resident_budget_bytes=budget,
-        .metadata_budget_bytes=host_budget,.fp8_prefill_budget_bytes=o.fp8_prefill_budget};
-    wo.packed_resident=(o.packed_gate_up_prefill?(o.packed_expert_decode&1u):0u)|
-        (o.packed_down_prefill?(o.packed_expert_decode&2u):0u);
+    if(!sampling_budget(&o,cfg->vocabulary)){result=2;goto done;}
+    lie_cuda_qwen4exp_admission_options admission_options={
+        .context=o.context,
+        .chunk=o.chunk,
+        .outputs=o.outputs,
+        .sessions=o.sessions,
+        .kv_bits=o.kv_bits,
+        .io_workers=o.io_workers,
+        .expert_decode_grouped=o.expert_decode_grouped,
+        .shared_expert_fusion=o.shared_expert_fusion,
+        .gdn_projection_fusion=o.gdn_projection_fusion,
+        .qsa_projection_fusion=o.qsa_projection_fusion,
+        .ple_read_ahead=o.ple_read_ahead,
+        .packed_gate_up_prefill=o.packed_gate_up_prefill,
+        .packed_down_prefill=o.packed_down_prefill,
+        .packed_expert_decode=o.packed_expert_decode,
+        .packed_dense_decode=o.packed_dense_decode,
+        .packed_joint_decode=o.packed_joint_decode,
+        .memory_budget=o.memory_budget,
+        .host_budget=o.host_budget,
+        .fp8_prefill_budget=o.fp8_prefill_budget,
+        .sampler_device_budget=o.sampler_device_budget,
+        .sampler_pinned_budget=o.sampler_pinned_budget,
+        .sampler_metadata_budget=o.sampler_metadata_budget,
+        .prompt_count=prompt_count};
 #ifdef LIE_DS4_IQ2_EXPANDED_CANDIDATE
-    wo.packed_gate_up_kind=LIE_EXPERT_PACK_IQ2_PAIR_EXPANDED;
+    admission_options.packed_gate_up_kind=LIE_EXPERT_PACK_IQ2_PAIR_EXPANDED;
 #endif
-    wo.packed_dense_decode=o.packed_dense_decode;
-    wo.packed_joint_decode=o.packed_dense_decode&&o.packed_joint_decode?
-        ((o.gdn_projection_fusion&2u)?1u:0u)|
-        ((o.qsa_projection_fusion&2u)?2u:0u):0u;
-    lie_cuda_qwen4exp_weights_sizes wz;s=lie_cuda_qwen4exp_weights_plan(model,&wo,&wz,&e);
-    if(s!=LIE_OK){diagnostic("weight plan",s,&e);result=2;goto done;}
-    uint64_t per_state_device=budget/o.sessions,per_state_host=host_budget/o.sessions;
-    lie_cuda_qwen_state_options so={.capacity=o.context,.max_rows=o.chunk,
-        .kv_bits=o.kv_bits,.device_budget_bytes=per_state_device,.pinned_budget_bytes=per_state_host};
-    lie_cuda_qwen_state_sizes sz;s=lie_cuda_qwen4exp_state_plan(model,&so,0,&sz,&e);
-    if(s!=LIE_OK){diagnostic("state/cache plan",s,&e);result=2;goto done;}
-    lie_direct_reader_sizes dr;s=lie_direct_reader_plan(&dr,&e);
-    if(s!=LIE_OK||wz.max_tensor_bytes>UINT64_MAX-dr.total_bytes-LIE_DIRECT_READ_ALIGN) {
-        diagnostic("direct Reader plan",s==LIE_OK?LIE_RESOURCE_LIMIT:s,&e);result=2;goto done;
-    }
-    uint64_t reader_budget=dr.total_bytes+wz.max_tensor_bytes+LIE_DIRECT_READ_ALIGN;
-    uint32_t graph_rows=o.chunk>o.sessions?o.chunk:o.sessions;
-    uint64_t ple_rows=(uint64_t)graph_rows*cfg->ple_heads;
-    if(ple_rows>UINT32_MAX){fputs("PLE row admission exceeds U32\n",stderr);result=2;goto done;}
-    lie_qwen4exp_ple_table_options po={LIE_QWEN4EXP_PLE_TABLE_ABI,sizeof(po),(uint32_t)ple_rows,host_budget};
-    lie_qwen4exp_ple_table_sizes pz;s=lie_qwen4exp_ple_table_plan(model,&po,&pz,&e);
-    if(s!=LIE_OK){diagnostic("SSD PLE plan",s,&e);result=2;goto done;}
-    /* Match the Spark native SSD reader with one persistent pool. The FIFO
-     * I/O worker participates in row dispatch; the remaining workers are
-     * precreated helpers. Numerical submission stays on this owner thread. */
-    size_t io_argument=sizeof(lie_qwen4exp_ple_table_gather_request);
-    if(o.ple_read_ahead&&lie_read_ahead_argument_bytes()>io_argument)io_argument=lie_read_ahead_argument_bytes();
-    lie_io_options io_options={.slots=2,.argument_bytes=io_argument,
-        .workers=o.ple_read_ahead?1u:o.io_workers,.memory_budget_bytes=SIZE_MAX};
-    size_t io_bytes=0;if(lie_io_storage(&io_options,&io_bytes)!=LIE_IO_OK){fputs("Cannot size bounded PLE I/O queue\n",stderr);result=2;goto done;}io_options.memory_budget_bytes=io_bytes;
-    lie_cuda_memory_options mo={LIE_CUDA_MEMORY_ABI,sizeof(mo),{LIE_CACHE_POOL_ABI,sizeof(lie_cache_pool_options),8192,8192,budget},UINT64_MAX};
-    /* Decode graph ownership uses the shared queued allocator, including its
-     * bounded event/private-pool metadata. Plan and create the same profile. */
-    const uint32_t memory_events=128u;
-    uint64_t mem_metadata=0;s=lie_cuda_memory_plan_queued(&mo,memory_events,&mem_metadata,&e);if(s!=LIE_OK){diagnostic("CUDA allocator plan",s,&e);result=2;goto done;}mo.metadata_budget_bytes=mem_metadata;
-    int device=-1,sms=0,threads=0;cudaError_t ce=cudaGetDevice(&device);if(ce==cudaSuccess)ce=cudaDeviceGetAttribute(&sms,cudaDevAttrMultiProcessorCount,device);
-    if(ce==cudaSuccess)ce=cudaDeviceGetAttribute(&threads,cudaDevAttrMaxThreadsPerMultiProcessor,device);
-    if(ce!=cudaSuccess){fprintf(stderr,"CUDA device query failed: %s\n",cudaGetErrorString(ce));goto done;}
-    lie_cuda_gdn_launch launch={0};s=lie_cuda_gdn_prepare(&launch,&e);if(s!=LIE_OK){diagnostic("GDN launch preparation",s,&e);goto done;}
-    if(launch.device!=device||launch.sms!=(uint32_t)sms){fputs("GDN launch belongs to a different CUDA device\n",stderr);goto done;}
-    lie_cuda_row_reduce_device reduce_device={(uint32_t)sms,(uint32_t)threads};
-    lie_cuda_reduce_sizes reduce_sizes={0};
-    if(cfg->vocabulary>1u) {
-        s=lie_cuda_reduce_plan(LIE_CUDA_REDUCE_ARGMAX_BF16,1,cfg->vocabulary,
-            &reduce_device,&reduce_sizes,&e);
-        if(s!=LIE_OK){diagnostic("GPU argmax plan",s,&e);result=2;goto done;}
-    }
-    lie_cuda_qwen4exp_graph_storage_options go={
-        .abi_version=LIE_CUDA_QWEN4EXP_GRAPH_STORAGE_ABI,.struct_bytes=sizeof(go),
-        .graph={.abi_version=LIE_CUDA_QWEN4EXP_GRAPH_INIT_ABI,
-            .struct_bytes=sizeof(lie_cuda_qwen4exp_graph_init_options),
-            .rows=graph_rows,.head_rows=o.sessions,.kv_bits=o.kv_bits,
-            .qsa_tile_rows=o.chunk<256u?o.chunk:256u,.output_f32=0,
-            .gdn_launch=launch},
-        .device_budget_bytes=budget,.pinned_budget_bytes=host_budget};
-    lie_cuda_qwen4exp_graph_storage_sizes gz;
-    s=lie_cuda_qwen4exp_graph_storage_plan(model,&go,&gz,&e);
-    if(s!=LIE_OK){diagnostic("graph storage plan",s,&e);result=2;goto done;}
-    lie_expert_pack_layout gate_up_layout={0};
-    uint64_t packed_gate_up_bytes=0;
-    if(o.packed_gate_up_prefill || (o.packed_expert_decode&1u)) {
-        s=lie_expert_pack_plan(wo.packed_gate_up_kind?wo.packed_gate_up_kind:LIE_EXPERT_PACK_IQ2_PAIR,cfg->expert_width,
-            cfg->hidden,cfg->hidden,&gate_up_layout,&e);
-        if(s!=LIE_OK || !cfg->experts ||
-           gate_up_layout.packed_bytes>UINT64_MAX/cfg->experts/cfg->trunk_layers) {
-            diagnostic("packed gate/up plan",s==LIE_OK?LIE_RESOURCE_LIMIT:s,&e);
-            result=2;goto done;
-        }
-        packed_gate_up_bytes=gate_up_layout.packed_bytes*cfg->experts*cfg->trunk_layers;
-    }
-    lie_expert_pack_layout down_layout={0};
-    uint64_t packed_down_bytes=0;
-    if(o.packed_down_prefill || (o.packed_expert_decode&2u)) {
-        s=lie_expert_pack_plan(LIE_EXPERT_PACK_Q2_DOWN,cfg->hidden,
-            cfg->down_physical_width,cfg->down_logical_width,&down_layout,&e);
-        if(s!=LIE_OK || !cfg->experts ||
-           down_layout.packed_bytes>UINT64_MAX/cfg->experts/cfg->trunk_layers) {
-            diagnostic("packed down plan",s==LIE_OK?LIE_RESOURCE_LIMIT:s,&e);
-            result=2;goto done;
-        }
-        packed_down_bytes=down_layout.packed_bytes*cfg->experts*cfg->trunk_layers;
-    }
-    uint64_t device_accounted=wz.resident_bytes,host_accounted=gguf_stats.header_bytes;
-    if(!account_bytes(&device_accounted,wz.fp8_prefill_budget_bytes)) {
-        fputs("FP8 prefill sidecar admission overflows the device memory estimate\n",stderr);
-        result=2;goto done;
-    }
-    if(!account_bytes(&device_accounted,packed_gate_up_bytes)) {
-        fputs("Packed gate/up sidecars overflow the device memory estimate\n",stderr);
-        result=2;goto done;
-    }
-    if(!account_bytes(&device_accounted,packed_down_bytes)) {
-        fputs("Packed down sidecars overflow the device memory estimate\n",stderr);
-        result=2;goto done;
-    }
-    /* Packed storage replaces the original device tensors when both phases
-     * use it. Mixed raw/packed phases retain the explicitly charged sidecar. */
-    if(wz.packed_resident_storage_bytes>device_accounted) {result=2;goto done;}
-    device_accounted-=wz.packed_resident_storage_bytes;
-    uint64_t runtime_rows=(uint64_t)graph_rows*cfg->ple_heads;
-    uint64_t runtime_ids=runtime_rows*sizeof(uint32_t);
-    lie_qwen4exp_ple_pipeline_sizes pipeline_sizes={0};
-    if(o.ple_read_ahead) {
-        lie_qwen4exp_ple_pipeline_options pp={(uint32_t)ple_rows,o.io_workers,host_budget};
-        s=lie_qwen4exp_ple_pipeline_plan_table_sizes(&pz,&pp,&pipeline_sizes,&e);
-        if(s!=LIE_OK){diagnostic("PLE read-ahead admission",s,&e);result=2;goto done;}
-    }
-    const uint64_t host_parts[]={wz.metadata_bytes,wz.cscale_bytes,wz.max_tensor_bytes,
-        dr.pinned_bytes,pz.metadata_bytes,o.ple_read_ahead?0u:pz.scratch_bytes,runtime_ids,
-        pipeline_sizes.own_host_bytes,pipeline_sizes.worker_stack_bytes,
-        o.ple_read_ahead?(uint64_t)pz.output_bytes*(LIE_QWEN4EXP_PLE_PIPELINE_SLOTS-1u):0u,
-        gz.storage.pinned_bytes,gz.metadata_bytes,
-        mem_metadata,(uint64_t)io_bytes,(uint64_t)io_options.workers*LIE_IO_WORKER_STACK_BYTES,
-        (uint64_t)prompt_count*sizeof(int32_t),sizeof(int64_t),
-        (uint64_t)o.outputs*o.sessions*sizeof(int32_t),UINT64_C(2)*MIB,
-        sampler_pinned,sampler_metadata};
-    int accounted=1;
-    for(uint32_t slot=0;slot<o.sessions;++slot) {
-        accounted=accounted&&account_bytes(&device_accounted,sz.device_bytes);
-        accounted=accounted&&account_bytes(&host_accounted,sz.pinned_bytes)&&
-            account_bytes(&host_accounted,sz.metadata_bytes);
-    }
-    accounted=accounted&&
-        account_bytes(&device_accounted,gz.storage.device_bytes)&&
-        account_bytes(&device_accounted,sampler_device)&&
-        account_bytes(&device_accounted,reduce_sizes.indices_bytes)&&
-        account_bytes(&device_accounted,reduce_sizes.scratch_bytes);
-    for(size_t i=0;i<sizeof(host_parts)/sizeof(host_parts[0]);++i)
-        accounted=accounted&&account_bytes(&host_accounted,host_parts[i]);
-    uint64_t combined_accounted=0;
-    lie_qwen4exp_memory_admission admission={
-        .device_bytes=device_accounted,.host_bytes=host_accounted,
-        .device_budget_bytes=total_budget,.host_budget_bytes=total_host_budget,
-        .integrated=observation.integrated};
-    s=accounted?lie_qwen4exp_memory_admission_check(&admission,
-        &combined_accounted,&e):LIE_RESOURCE_LIMIT;
-    if(s!=LIE_OK) {
-        if(!accounted)fputs("Complete known model memory estimate overflows\n",stderr);
-        else diagnostic("complete shared-memory admission",s,&e);
-        result=2;goto done;
-    }
-    uint64_t runtime_device_accounted=device_accounted-sampler_device;
-    uint64_t workspace_headroom=observation.integrated?
-        total_budget-combined_accounted:budget-runtime_device_accounted;
-    o.workspace_budget=workspace_headroom;
+    lie_cuda_qwen4exp_admission admitted;
+    s=lie_cuda_qwen4exp_admit(model,&admission_options,getenv("TENSORFOLD_MEMORY_RESERVE_GIB"),&admitted,&e);
+    if(s!=LIE_OK){diagnostic("shared model admission",s,&e);result=2;goto done;}
+    o.memory_budget=admitted.resolved.memory_budget;o.host_budget=admitted.resolved.host_budget;
+    o.workspace_budget=admitted.resolved.workspace_budget;
+    const lie_cuda_qwen4exp_weights_options wo=admitted.resources.weights;
+    const lie_cuda_qwen4exp_weights_sizes wz=admitted.weights;
+    const lie_cuda_qwen_state_sizes sz=admitted.state;
+    const lie_cuda_qwen4exp_graph_storage_sizes gz=admitted.graph;
+    const lie_qwen4exp_ple_table_sizes pz=admitted.ple;
+    const lie_qwen4exp_ple_pipeline_sizes pipeline_sizes=admitted.pipeline;
+    const lie_memory_live_observation observation=admitted.observation;
+    const size_t io_bytes=admitted.io_bytes;
+    const uint64_t packed_gate_up_bytes=admitted.packed_gate_up_bytes,packed_down_bytes=admitted.packed_down_bytes,
+        device_accounted=admitted.device_accounted,host_accounted=admitted.host_accounted,
+        combined_accounted=admitted.combined_accounted,total_budget=admitted.total_budget,
+        total_host_budget=admitted.total_host_budget,workspace_headroom=o.workspace_budget;
     const char *phase_names[]={"separate","prefill","decode","both"};
     fprintf(out,
         "{\"event\":\"plan\",\"schema\":\"synapse-lie.antirez-q2-bench.v1\","
@@ -897,17 +727,14 @@ int lie_antirez_q2_bench_main(int argc,char **argv) {
         fputs("Known model allocations leave no CUDA workspace headroom\n",stderr);
         result=2;goto done;
     }
-    const lie_cuda_qwen4exp_resources_options ro={
-        .abi_version=LIE_CUDA_QWEN4EXP_RESOURCES_ABI,.struct_bytes=sizeof(ro),
-        .memory_events=memory_events,.reader_budget_bytes=reader_budget,
-        .memory=mo,.weights=wo,.ple=po,.io=io_options};
+    const lie_cuda_qwen4exp_resources_options ro=admitted.resources;
     s=lie_cuda_qwen4exp_resources_create(model,&ro,&resources,&e);
     lie_cuda_qwen4exp_resources_view view={0};
     if(s==LIE_OK)s=lie_cuda_qwen4exp_resources_borrow(resources,&view,&e);
     if(s!=LIE_OK){diagnostic("resident model startup",s,&e);goto done;}
     memory=view.memory;weights=view.weights;table=view.table;io=view.io;
     for(uint32_t trial=0;trial<o.warmups+o.repetitions;++trial) {
-        int rc=run_trial(&o,model,weights,table,io,memory,device,sms,&launch,prompt,prompt_count,trial,out,&e);
+        int rc=run_trial(&o,model,weights,table,io,memory,&admitted.runtime,prompt,prompt_count,trial,out,&e);
         if(rc){result=rc;goto done;}
     }
     result=0;

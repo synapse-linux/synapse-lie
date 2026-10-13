@@ -209,3 +209,45 @@ lie_status lie_qwen_gguf_tokenizer_piece(const lie_qwen_gguf_tokenizer *v,int32_
     }
     return LIE_OK;
 }
+
+/* Preserve ordinary BPE boundaries while preventing literal content from
+ * becoming control IDs. Only segments selected by the shared prompt policy
+ * are separated; plain text spanning template/content boundaries stays joined. */
+lie_status lie_qwen_gguf_tokenizer_prompt(const lie_qwen_gguf_tokenizer *v,
+    const char *text,size_t bytes,const lie_prompt_span *content,size_t count,
+    int32_t *out,size_t capacity,size_t *required,lie_error *e) {
+    if(!v||!required||(!out&&capacity)||bytes>LIE_CHAT_BODY_BYTES||
+       v->control_count>LIE_PROMPT_MAX_SPECIALS)return LIE_INVALID;
+    lie_prompt_special *specials=calloc(v->control_count?v->control_count:1,sizeof(*specials));
+    if(!specials)return LIE_RESOURCE_LIMIT;
+    for(size_t i=0;i<v->control_count;++i) {
+        const lie_gguf_string p=v->tokens[v->controls[i]];
+        specials[i]=(lie_prompt_special){p.data,p.bytes};
+    }
+    lie_prompt_description d;lie_prompt_description_init(&d);
+    d.text=text;d.bytes=bytes;d.end=bytes;d.content=content;d.content_count=count;
+    d.specials=specials;d.special_count=v->control_count;
+    size_t segments=0;lie_prompt_status ps=lie_prompt_plan(&d,NULL,0,&segments);
+    if(ps!=LIE_PROMPT_OK&&ps!=LIE_PROMPT_BUFFER_SMALL){free(specials);return LIE_INVALID;}
+    uint64_t temporary=(uint64_t)segments*sizeof(lie_prompt_segment)+(uint64_t)bytes*sizeof(int32_t)+
+        (uint64_t)v->control_count*sizeof(*specials);
+    if(temporary>v->budget-v->owned){free(specials);return LIE_RESOURCE_LIMIT;}
+    lie_prompt_segment *plan=calloc(segments?segments:1,sizeof(*plan));
+    int32_t *ids=malloc((bytes?bytes:1)*sizeof(*ids));
+    if(!plan||!ids){free(plan);free(ids);free(specials);return LIE_RESOURCE_LIMIT;}
+    ps=lie_prompt_plan(&d,plan,segments,&segments);
+    lie_status s=ps==LIE_PROMPT_OK?LIE_OK:LIE_INVALID;size_t total=0;
+    /* Charge the outer temporary allocation against every inner BPE pass. */
+    lie_qwen_gguf_tokenizer bounded=*v;bounded.budget-=temporary;
+    for(size_t i=0;s==LIE_OK&&i<segments;++i) {
+        size_t n=0;s=lie_qwen_gguf_tokenizer_encode(&bounded,text+plan[i].offset,plan[i].bytes,
+            plan[i].parse_special,ids+total,bytes-total,&n,e);
+        if(s==LIE_OK)total+=n;
+    }
+    if(s==LIE_OK) {
+        if(total>capacity)s=LIE_BUFFER_SMALL;
+        else if(total)memcpy(out,ids,total*sizeof(*out));
+        *required=total;
+    }
+    free(ids);free(plan);free(specials);return s;
+}

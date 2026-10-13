@@ -1,5 +1,12 @@
 # DGX Spark engine port
 
+The October13 serving integration is recorded in `docs/PROGRESS.md`: the existing
+core executor binding and shared admission are implemented with CPU lifecycle
+coverage and successful CUDA compilation; full HTTP qualification and .156
+deployment remain pending.
+This does not close another SP item or add a performance result. Expanded IQ2
+remains disabled. The SP01–SP18 checklist below is unchanged.
+
 ## Performance gap analysis and roadmap — 2026-10-12
 
 This is the current performance work plan for `feature/qwen38-antirez-dgxspark`.

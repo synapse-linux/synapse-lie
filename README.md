@@ -500,7 +500,8 @@ Plan/trial records expose participants, maximum threads and requested stacks;
 read-ahead trials also expose cache hits/misses/duplicates. The earlier matched8K
 comparison found no gain for64 on repeated IDs, so4 remains default. This reader
 is independent of optional SSD KV persistence.
-It has no tokenizer, MTP or vision; greedy sampling uses the original BF16 GPU
+The physical-token client requires no tokenizer; MTP and vision are not bound.
+Greedy sampling uses the original BF16 GPU
 argmax and reads back only its winning index. Strict host syntax and CMake
 configuration pass. The earlier CUDA client builds on DGX Spark and accepts the
 Q2 checkpoint's header metadata; its `--plan-only` mode validates memory
@@ -584,3 +585,16 @@ the build, platform, model format and command used.
 Maintained by [Synapse Linux](https://github.com/synapse-linux).
 First-party code is [MIT licensed](LICENSE); bundled and linked components retain
 [their own licenses and attribution](third_party/README.md).
+
+### CUDA Qwen core binding status
+
+With `LIE_CUDA_KERNELS=ON` and `LIE_CORE_ONLY=OFF`, the existing HTTP server
+and general benchmark link the same owned C17 Qwen executor. Admission, loaded
+resources and numerical runtime are shared components; HTTP contains no model
+forward. This composition is under qualification, not a deployed endpoint.
+The initial binding admits one active sequence, native RoPE and KV8. It supports
+Qwen GGUF text/chat tokenization, greedy and temperature/top-k/top-p/min-p GPU
+sampling, EOS and cancellation. Prefix snapshots, constrained grammar,
+penalties/logprobs, MTP and vision are not yet bound. The original benchmark
+path remains available as `synapse-lie-kernel-bench` in the full composition.
+See `docs/PROGRESS.md` for build/test status and remaining serving work.

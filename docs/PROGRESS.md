@@ -2,6 +2,42 @@
 
 # Development progress
 
+## Qwen binding to the existing core — October 13, 2026
+
+The shared C17 admission module now owns the benchmark's complete memory plan
+and runtime options. The physical-token benchmark consumes this plan without
+its previous duplicate runtime initializer. No numerical kernel changes.
+
+`cuda_qwen4exp_executor.c` binds the same resources/runtime to the existing
+`lie_core` executor ABI. Full CUDA builds link the existing server and general
+bench to this provider; the diagnostic physical-token client is named
+`synapse-lie-kernel-bench` in that composition (headless naming is unchanged).
+Weights/readers stay resident across requests. Request runtime/state/sampler
+are retired between requests, like benchmark trials; cross-request CUDA graph
+retention is not implemented by this binding. Qwen rendering and the original
+GGUF tokenizer share the prompt policy, preserving ordinary BPE joins while
+keeping control-token spellings in user content literal.
+
+Implemented: bounded model admission, one active sequence, cumulative prefill,
+GPU greedy/temperature/top-k/top-p/min-p sampling, EOS/ignore-EOS, forced
+reasoning-close IDs, cancellation latch and checked parent retirement.
+Not bound: multiple active sequences/cohort dispatch, prefix snapshots,
+penalties/bias/logprobs, constrained grammar, MTP, vision and steering.
+Unsupported requests refuse explicitly. KV8 inside each request remains active;
+unsupported reusable prefix snapshots are a separate capability. The completed
+executor ABI drives the existing nonblocking runtime on the core owner; this
+is not a new asynchronous numerical scheduler claim. Intermediate core prefill
+calls currently retain logits because this ABI does not signal the final chunk.
+
+Three focused ASan/UBSan CPU fixtures pass (executor lifecycle, resource
+lifecycle, tokenizer/prompt policy). These simulate completion and are not
+GPU inference evidence. The build-only .158 window passes (exit0): both the updated physical-token
+bench and CUDA executor archive compile. Independent closure confirms two
+empty scans and the released original lease; no new throughput is claimed. Logs: `evidence/qwen38-serving-core-20261013-r1/`.
+Full HTTP build is pending missing json-c/libllhttp/libcurl/OpenSSL development
+dependencies in the available CUDA image. The .156 service is not deployed and
+Pi configuration is unchanged. The qualified non-expanded IQ2 path stays selected.
+
 ## Qwen GGUF tokenizer for .156 — October 13, 2026
 
 Imported DS4's pinned Qwen35 split order/Unicode classes and byte-BPE algorithm

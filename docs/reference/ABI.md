@@ -2700,3 +2700,14 @@ values are rejected. This immutable weight/state format is selected by the
 GGUF binder, not a user performance switch. Cycle weights carry it to all
 three stages; mixed front/tree/back conventions are invalid. State and saved
 K/V/G/beta belong to the same convention for their entire lifetime.
+
+## Owned Qwen4Exp CUDA executor binding
+
+The existing executor ABI can also be selected at link time by full CUDA
+builds. It keeps the completed-call owner contract and drives the same C17
+runtime as the physical-token client. Initial exposed width is one; unsupported
+batch, snapshot, grammar, penalty/logprob, MTP, vision and steering operations
+refuse without synthesizing capability. Runtime/state/sampler retire before
+the resident resource group; partial failed owners stay live until checked
+retirement succeeds. HTTP and general bench both use this binding. Host
+lifecycle tests are separate from pending CUDA/HTTP qualification.

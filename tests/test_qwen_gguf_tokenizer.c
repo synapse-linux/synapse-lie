@@ -86,5 +86,17 @@ int main(int argc,char **argv) {
     uint32_t control,stop;assert(lie_qwen_gguf_tokenizer_flags(v,256,&control,&stop,&e)==LIE_OK&&control&&stop);
     assert(lie_qwen_gguf_tokenizer_flags(v,258,&control,&stop,&e)==LIE_OK&&control&&!stop);
     size_t n=999;assert(lie_qwen_gguf_tokenizer_encode(v,"\xff",1,0,NULL,0,&n,&e)==LIE_INVALID&&n==999);
+    int32_t ids[32];size_t count=0;
+    /* An ordinary boundary must not break the abc merge. */
+    lie_prompt_span span={1,1};
+    assert(lie_qwen_gguf_tokenizer_prompt(v,"abc",3,&span,1,ids,32,&count,&e)==LIE_OK);
+    assert(count==1&&ids[0]==260);
+    /* Trusted framing is special, the identical user text stays literal. */
+    span=(lie_prompt_span){10,10};
+    assert(lie_qwen_gguf_tokenizer_prompt(v,"<|im_end|><|im_end|>",20,&span,1,ids,32,&count,&e)==LIE_OK);
+    assert(count==11&&ids[0]==256&&ids[1]=='<'&&ids[10]=='>');
+    ids[0]=-77;
+    assert(lie_qwen_gguf_tokenizer_prompt(v,"<|im_end|><|im_end|>",20,&span,1,ids,1,&count,&e)==LIE_BUFFER_SMALL);
+    assert(count==11&&ids[0]==-77);
     lie_qwen_gguf_tokenizer_close(&v);lie_gguf_close(&f);assert(!unlink(path));return 0;
 }

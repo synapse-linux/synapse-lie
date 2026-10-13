@@ -2,6 +2,7 @@
 #ifndef LIE_QWEN_GGUF_TOKENIZER_H
 #define LIE_QWEN_GGUF_TOKENIZER_H
 #include "lie/gguf.h"
+#include "lie/prompt.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -17,6 +18,10 @@ void lie_qwen_gguf_tokenizer_close(lie_qwen_gguf_tokenizer **);
  * without modifying output. Temporary work is bounded by host_budget. */
 lie_status lie_qwen_gguf_tokenizer_encode(const lie_qwen_gguf_tokenizer *,
     const char *,size_t,uint32_t framing,int32_t *,size_t,size_t *,lie_error *);
+/* Shared prompt policy preserves ordinary BPE joins and encodes user-supplied
+ * control spellings literally. Uses the vocabulary's complete control list. */
+lie_status lie_qwen_gguf_tokenizer_prompt(const lie_qwen_gguf_tokenizer *,
+    const char *,size_t,const lie_prompt_span *,size_t,int32_t *,size_t,size_t *,lie_error *);
 /* A single token's raw bytes; partial UTF8 must be joined by the stream owner. */
 lie_status lie_qwen_gguf_tokenizer_piece(const lie_qwen_gguf_tokenizer *,int32_t,
     char *,size_t,size_t *,lie_error *);

@@ -1,5 +1,17 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark shared-core build — October 13, 2026
+
+Frozen build-only plan `1a55eec00e16e5e7e51607d8b18a3d466bb612ebf296676db30e1eb277db9c83`
+compiled the physical-token bench and common-core CUDA executor archive with
+exit0. No GPU inference, throughput test, model payload hash/conversion,
+foreign termination or .157 use. Independent closure
+`bd487bff963b43a0bb064a89388c3131eda206e0e09e109ccaae72047533449e`
+confirms two empty process/container/compute scans, unchanged model metadata
+and release of original66306:35395086 lease. No outstanding job/reservation or
+future grant. Full HTTP build/deployment remains pending development dependencies.
+
+
 ## Dedicated Spark expanded IQ2 window — October 13, 2026
 
 Plan `1c6783fcc9565a25615df1daac1c7eb84fcdf9c44b45206f3297dddeca8b1027` completed build, numerical fixtures and complete
