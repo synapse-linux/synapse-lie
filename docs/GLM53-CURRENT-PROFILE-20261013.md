@@ -7,6 +7,10 @@ A later [ordered-IQ2 decode comparison](GLM53-IQ2-ORDERED-DECODE.md)
 selects a separate decode-only change at **15.104 AR TG tok/s** against its
 own 14.478 control. The kernel costs below still belong to the earlier
 467.560/14.480 binary; they have not been reprofiled after this selection.
+The later [four-wave sparse PV prefill comparison](GLM53-PV-4WAVE.md) selected
+**481.909 PP tok/s** against its own 468.030 control, with unchanged AR TG.
+This cost table also predates that prefill selection. Its 3.943 s sparse-PV
+entry is a ranking clue, not a cost measured on the new candidate binary.
 
 The exact selected original-antirez-Q2 control binary (`e49f4961…`) was
 profiled twice on `.157` with the fixed 16,384 physical IDs, C1,
