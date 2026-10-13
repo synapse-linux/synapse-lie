@@ -151,8 +151,14 @@
     "qwen_routed.hip.cpp.o",
     "state-bench.c.o"
   ],
+  "device_body_equal_between_builds": {
+    "BK2": true,
+    "BK4": true,
+    "all_routed_device_bodies": true
+  },
   "gpu_run": false,
   "limitations": "Static resources rank costs but do not establish full-request PP.",
+  "object_hash_note": "The sole compile-definition delta is propagated to several HIP units, changing object hashes even though both dense BK2/BK4 kernel bodies and all routed device bodies remain byte-identical; only the shape dispatch changes.",
   "schema": "synapse-lie.glm53-q8-bk4-recheck-codegen.v1",
   "scope": "GPU-masked local gfx1151 Release build, existing original-Q8 BK4 versus BK2 exact-shape dispatch; no model inference",
   "sole_glm_option_delta": {
