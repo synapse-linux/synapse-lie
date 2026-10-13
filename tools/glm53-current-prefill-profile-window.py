@@ -267,11 +267,11 @@ def remote():
         predecessor_strong_receipt = json.loads(predecessor_strong_data)
         assert predecessor_strong_receipt["passed"] is True
         assert len(predecessor_strong_receipt["original_fds"]) == 5
-        assert predecessor_strong_receipt["future_grant"] is False
         before = state()
         assert not before["kfd"], "KFD occupied"
         tail = json.loads(registry.read_text().splitlines()[-1])
         assert tail["event"] == "window_release" and tail["label"] == predecessor_label
+        assert tail["future_grant"] is False
         assert sha(Path(tail["receipt"]).read_bytes()) == tail["receipt_sha256"] == predecessor_release_sha
         assert plan["run_id"] == RUN_ID and plan["host"] == "192.168.5.157"
         assert plan["predecessor"]["strong_closure_sha256"] == predecessor_strong_sha

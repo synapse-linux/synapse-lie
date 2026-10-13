@@ -1,0 +1,22 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "future_grant": false,
+  "peer_declaration_gate_bypassed_by_user": true,
+  "plan_sha256": "c64b5548d26af14c8b2152cf61a14051c0c34beb64f7b7caa13b46f2bee3d144",
+  "q2_closed_predecessor": {
+    "future_grant": false,
+    "label": "glm53-route-top8-wave-core16k-157-20261013-r1",
+    "no_active_job_or_lease": true,
+    "release_sha256": "9061221f585851683ae9b8153282e44f47a1456ebc7300768d4003a39ed06f8d",
+    "strong_closure_sha256": "ce1f71dfa8375b5f7cd2d9cd0aa93781567ee4796bfd4acbecff1c751688d8bc"
+  },
+  "run_id": "glm53-current-prefill-profile16k-157-20261013-r2",
+  "runtime_lease_barrier": true,
+  "schema": "synapse-lie.glm53-coordination.v1",
+  "user_authorization": {
+    "basis": "Standing user request to complete the Kyojin convergence roadmap and profile the current GLM bottlenecks on .157 when available. The selected wave-router benchmark is strongly closed; r1 preflight acquired and released five locks but stopped before admission or stage due an old predecessor receipt field. This r2 corrects that receipt check; fresh coordination and five-FD live admission remain required.",
+    "explicit": true,
+    "plan_sha256": "c64b5548d26af14c8b2152cf61a14051c0c34beb64f7b7caa13b46f2bee3d144",
+    "run_id": "glm53-current-prefill-profile16k-157-20261013-r2"
+  }
+}
