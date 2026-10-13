@@ -69,6 +69,7 @@ option(LIE_GLM53_MTP_PREDICTOR_HISTORY "Reuse the first predictor DSA tail for o
 option(LIE_GLM53_MTP_PRIME_NORMS "Match one-token nextn normalization during batched MTP predictor priming" OFF)
 option(LIE_GLM53_MTP_VERIFY_BATCH_HEAD "Project MTP verification rows through one Q8 batched output head" OFF)
 option(LIE_GLM53_Q8_DECODE_PIPELINE "Experimental original-Q8 decode with two independent K-group loads" OFF)
+option(LIE_GLM53_IQ2_ORDERED_DECODE "Decode-only ordered packed signs for original IQ2_XXS vectors" OFF)
 option(LIE_GLM53_Q8_DECODE_ROWS2 "Experimental original-Q8 K4096 decode sharing Q8_1 input across two output rows" OFF)
 option(LIE_GLM53_Q8_DECODE_TRIPLE_GROUPS "Decode-only three-group lookahead for original Q8 K=4096" OFF)
 option(LIE_GLM53_Q8_DECODE_TRIPLE_LONG "Decode-only three-group lookahead for original Q8 K=8192/16384" OFF)
@@ -469,6 +470,20 @@ if(LIE_GLM53_HIP)
   endforeach()
   set_source_files_properties("${LIE_ROOT}/src/models/glm53/qwen_quant.hip.cpp" PROPERTIES LANGUAGE HIP)
   add_library(lie_glm53_qwen_quant STATIC "${LIE_ROOT}/src/models/glm53/qwen_quant.hip.cpp")
+  if(LIE_GLM53_IQ2_ORDERED_DECODE)
+    find_package(Python3 REQUIRED COMPONENTS Interpreter)
+    set(glm_iq2_ordered_overlay "${CMAKE_CURRENT_BINARY_DIR}/generated/glm53-iq2-ordered")
+    execute_process(COMMAND "${Python3_EXECUTABLE}"
+      "${LIE_ROOT}/tools/prepare-glm53-iq2-ordered-decode.py"
+      --source "${glm_qwen_port}/vecdotq.hpp"
+      --manifest "${LIE_ROOT}/config/glm53-qwen-quant-port.json"
+      --output "${glm_iq2_ordered_overlay}/vecdotq.hpp"
+      RESULT_VARIABLE glm_iq2_ordered_result ERROR_VARIABLE glm_iq2_ordered_error)
+    if(NOT glm_iq2_ordered_result EQUAL 0)
+      message(FATAL_ERROR "Original-IQ2 ordered vector overlay failed: ${glm_iq2_ordered_error}")
+    endif()
+    target_include_directories(lie_glm53_qwen_quant SYSTEM BEFORE PRIVATE "${glm_iq2_ordered_overlay}")
+  endif()
   target_compile_definitions(lie_glm53_qwen_quant PRIVATE
     LIE_GLM53_Q8_DECODE_ROWS2=$<BOOL:${LIE_GLM53_Q8_DECODE_ROWS2}>
     LIE_GLM53_Q8_DECODE_TRIPLE_GROUPS=$<BOOL:${LIE_GLM53_Q8_DECODE_TRIPLE_GROUPS}>
