@@ -1,0 +1,128 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "executables": {
+    "candidate": {
+      "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-iq2-pair-bn128-q2-down-bn64-packed-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-fused-decode-mhc-apply-prefill-cfg88a1c3273409",
+      "bytes": 3743280,
+      "identity_exit_code": 0,
+      "path": "run/glm53-q8-bn256-wave16-local-20261013/synapse-lie-bench",
+      "sha256": "0d109bbee3bf03b05a85875dd22a6dd35115830bc994b3d37b786146ac96f441"
+    },
+    "control": {
+      "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-iq2-pair-bn128-q2-down-bn64-packed-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-fused-decode-mhc-apply-prefill-cfg0e74269fddf3",
+      "bytes": 3704656,
+      "identity_exit_code": 0,
+      "path": "run/glm53-q8-bn256-wave16-control-local-20261013/synapse-lie-bench",
+      "sha256": "293b0e598eb9270f3f0bb8c4f3e056e74fd2a13b833efcadf4e9f2fc399a914f"
+    }
+  },
+  "function_isolation": {
+    "added_functions": 2,
+    "candidate_functions": 14,
+    "changed_common_functions": 0,
+    "control_functions": 12,
+    "identical_common_functions": 12,
+    "removed_functions": 0
+  },
+  "kernels": {
+    "f16_output": {
+      "candidate": {
+        "device_image_sha256": "e944882bbc4ea910289e784d19bf0696463685421c538e53355e72056dcc53ab",
+        "kernel": {
+          "demangled": "void glm53_qwen_dense::W8A8BlockedWmmaGEMMKernel<128, 256, 4, 4, 4, false, true>(void const*, void const*, std::conditional<false || true, __half, float>::type*, unsigned long, unsigned long, unsigned long)",
+          "function_bytes": 15676,
+          "function_sha256": "a9378b4de0a14ac8dbe1cc3c83fa56f1060e9aef65becca7fea274d1375f8853",
+          "resources": {
+            "group_segment_fixed_size": 55296,
+            "private_segment_fixed_size": 0,
+            "sgpr_count": 30,
+            "sgpr_spill_count": 0,
+            "vgpr_count": 196,
+            "vgpr_spill_count": 0
+          },
+          "static_ds_load": 152,
+          "static_global_load": 22,
+          "static_wmma": 64
+        },
+        "object_sha256": "4016c670d03cba5a58a91be6cd5bdc5f948484affcadbed46755aece8e376d22"
+      },
+      "control": {
+        "device_image_sha256": "e128d5d508a93d3d1cf0592eb7c5843ccc6c835d88d817197ea11975b1035b17",
+        "kernel": {
+          "demangled": "void glm53_qwen_dense::W8A8BlockedWmmaGEMMKernel<128, 128, 4, 4, 2, false, true>(void const*, void const*, std::conditional<false || true, __half, float>::type*, unsigned long, unsigned long, unsigned long)",
+          "function_bytes": 15876,
+          "function_sha256": "75ac30b5186d37a02fa1209caf4b52dc894478fa538da92083bc449daae2bebe",
+          "resources": {
+            "group_segment_fixed_size": 36864,
+            "private_segment_fixed_size": 0,
+            "sgpr_count": 31,
+            "sgpr_spill_count": 0,
+            "vgpr_count": 203,
+            "vgpr_spill_count": 0
+          },
+          "static_ds_load": 152,
+          "static_global_load": 28,
+          "static_wmma": 64
+        },
+        "object_sha256": "d72e978ab7968af09f8105bf972f59b85f00d766f976d8d1aa00b23af49a9be4"
+      }
+    },
+    "f32_output": {
+      "candidate": {
+        "device_image_sha256": "e944882bbc4ea910289e784d19bf0696463685421c538e53355e72056dcc53ab",
+        "kernel": {
+          "demangled": "void glm53_qwen_dense::W8A8BlockedWmmaGEMMKernel<128, 256, 4, 4, 4, false, false>(void const*, void const*, std::conditional<false || false, __half, float>::type*, unsigned long, unsigned long, unsigned long)",
+          "function_bytes": 14968,
+          "function_sha256": "61398f851fa4cd63606102a9a767368560739577e9503b2d25d1857c308f2022",
+          "resources": {
+            "group_segment_fixed_size": 55296,
+            "private_segment_fixed_size": 0,
+            "sgpr_count": 30,
+            "sgpr_spill_count": 0,
+            "vgpr_count": 196,
+            "vgpr_spill_count": 0
+          },
+          "static_ds_load": 152,
+          "static_global_load": 22,
+          "static_wmma": 64
+        },
+        "object_sha256": "4016c670d03cba5a58a91be6cd5bdc5f948484affcadbed46755aece8e376d22"
+      },
+      "control": {
+        "device_image_sha256": "e128d5d508a93d3d1cf0592eb7c5843ccc6c835d88d817197ea11975b1035b17",
+        "kernel": {
+          "demangled": "void glm53_qwen_dense::W8A8BlockedWmmaGEMMKernel<128, 128, 4, 4, 2, false, false>(void const*, void const*, std::conditional<false || false, __half, float>::type*, unsigned long, unsigned long, unsigned long)",
+          "function_bytes": 15168,
+          "function_sha256": "fe550f82e920d8cb32ba032c8adf60fcd18d31af9bdf87f108418c90323d7e35",
+          "resources": {
+            "group_segment_fixed_size": 36864,
+            "private_segment_fixed_size": 0,
+            "sgpr_count": 31,
+            "sgpr_spill_count": 0,
+            "vgpr_count": 203,
+            "vgpr_spill_count": 0
+          },
+          "static_ds_load": 152,
+          "static_global_load": 28,
+          "static_wmma": 64
+        },
+        "object_sha256": "d72e978ab7968af09f8105bf972f59b85f00d766f976d8d1aa00b23af49a9be4"
+      }
+    }
+  },
+  "limitations": "Compilation, static resources and isolated device changes do not establish GPU launch feasibility, numerical equivalence or full-request PP/TG.",
+  "option_delta": {
+    "LIE_GLM53_Q8_BK4_BN256_WAVE16": [
+      "OFF",
+      "ON"
+    ]
+  },
+  "schema": "synapse-lie.glm53-q8-bn256-wave16-codegen.v1",
+  "scope": "GPU-masked local gfx1151 Release builds and device-code inspection only; no inference or performance qualification",
+  "source_sha256": {
+    "cmake/glm53/CMakeLists.txt": "b44ee2e0ea96c5cfca59b5b960b9c74f703b61cd2d7068580840c9cb6e7146d1",
+    "cmake/glm53/KyojinCandidate.cmake": "a48b09eb1ce369bfaee33f03aa3ae0249fddfd2642eba02cf06b00fe9d93aa0a",
+    "src/models/glm53/qwen_dense.hip.cpp": "dc51738e908c11bfa42c7f9d29d8ca994fde9594b1c8920d784b17255c5b2884",
+    "src/models/glm53/w8a8_port.hip.inc": "1fbac2ba023c780ad151e26edeade2178fde138a6af22fd55b7255fceb9e4af6"
+  }
+}

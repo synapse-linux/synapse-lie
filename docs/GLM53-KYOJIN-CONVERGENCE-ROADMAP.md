@@ -498,11 +498,14 @@ WMMA work rather than merely switch BK4/BK2 or shrink the token tile.
 [Q8 dispatch result](../config/glm53-q8-bk4-recheck-core16k-157-20261013-r1-results.json).
 
 A [BN256 sixteen-wave original-Q8 tile](GLM53-Q8-BN256-WAVE16.md) now compiles
-locally for both reached BK4 output types. At N=2,048 it halves the logical
-repeated weight reads relative to BN128 by halving the CTA count. It raises
-LDS to 55,296 bytes and VGPR to 196 per thread, with no reported spills;
-actual DRAM reuse and GPU residency are unknown. The source patch and static
-receipt are saved, but no original-model performance or launch result exists.
+as an independent opt-in full bench build for both reached BK4 output types.
+At N=2,048 it halves the logical repeated weight reads relative to BN128 by
+halving the CTA count. Relative to the selected eight-wave control it changes
+36,864→55,296 LDS bytes and 203→196 VGPR per thread, without reported spills.
+The two local binaries have pinned hashes and twelve identical common dense
+device-function bodies; a partial 256-token tail uses the selected BN128 tile.
+Actual DRAM reuse and GPU residency are unknown;
+no original-model performance or launch result exists.
 Prioritize this wider-reuse screen once `.157` is available, retaining the
 separate BN128 sixteen-wave candidate as a fallback experiment.
 

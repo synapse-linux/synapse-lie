@@ -1,5 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The latest matched GLM original-Q2 16K checkpoint is **481.909 prefill / about
+15.1 ordinary decode tok/s**. The next Kyojin-inspired original-Q8
+[BN256 prefill tile](docs/GLM53-Q8-BN256-WAVE16.md) has a GPU-masked,
+hash-pinned bench pair ready for an original-model comparison; it has no
+measured performance result yet.
+
 The [original-Q8 rocBLAS shape scan](docs/GLM53-Q8-ROCBLAS-SCAN.md) found
 7.49% GEMM-only improvement on two reached GLM prefill shapes, below the
 40.56% needed to offset reconstruction and conversion. The original-Q2

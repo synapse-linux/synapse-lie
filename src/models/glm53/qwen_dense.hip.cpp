@@ -75,6 +75,15 @@ static hipError_t project(hipStream_t stream,const lie_glm53_dense_plan &p,
         // accumulation order for each output element is unchanged.
         hipLaunchKernelGGL((W8A8BlockedWmmaGEMMKernel<128,128,4,2,4>),
             dim3((n+127)/128,(m+127)/128),dim3(256),0,stream,w,scratch,out,n,m,k);
+#elif LIE_GLM53_Q8_BK4_BN256_WAVE16
+        // The packed input has only ceil(n/16) tiles. A partial 256-token
+        // tail must use the existing tile; the wide CTA stages all 16 tiles.
+        if (n % 256 == 0)
+            hipLaunchKernelGGL((W8A8BlockedWmmaGEMMKernel<128,256,4,4,4>),
+                dim3(n/256,(m+127)/128),dim3(512),0,stream,w,scratch,out,n,m,k);
+        else
+            hipLaunchKernelGGL((W8A8BlockedWmmaGEMMKernel<128,128,4,4,2>),
+                dim3((n+127)/128,(m+127)/128),dim3(256),0,stream,w,scratch,out,n,m,k);
 #elif LIE_GLM53_Q8_BK4_WAVE16
         // Four row waves x four token waves retain the 128x128 tile while
         // assigning half as many output fragments to each wave.
@@ -112,6 +121,15 @@ static hipError_t project_kda_half(hipStream_t stream,
     hipLaunchKernelGGL((W8A8BlockedWmmaGEMMKernel<128,128,4,2,4,false,true>),
         dim3((p.tokens+127)/128,(p.rows+127)/128),dim3(256),0,stream,
         w,scratch,out,p.tokens,p.rows,p.columns);
+#elif LIE_GLM53_Q8_BK4_BN256_WAVE16
+    if (p.tokens % 256 == 0)
+        hipLaunchKernelGGL((W8A8BlockedWmmaGEMMKernel<128,256,4,4,4,false,true>),
+            dim3(p.tokens/256,(p.rows+127)/128),dim3(512),0,stream,
+            w,scratch,out,p.tokens,p.rows,p.columns);
+    else
+        hipLaunchKernelGGL((W8A8BlockedWmmaGEMMKernel<128,128,4,4,2,false,true>),
+            dim3((p.tokens+127)/128,(p.rows+127)/128),dim3(256),0,stream,
+            w,scratch,out,p.tokens,p.rows,p.columns);
 #elif LIE_GLM53_Q8_BK4_WAVE16
     hipLaunchKernelGGL((W8A8BlockedWmmaGEMMKernel<128,128,4,4,4,false,true>),
         dim3((p.tokens+127)/128,(p.rows+127)/128),dim3(512),0,stream,

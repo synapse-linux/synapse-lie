@@ -120,7 +120,7 @@ __launch_bounds__(WM * WN * 32) __global__ void W8A8BlockedWmmaGEMMKernel(
   static_assert(kWaves == 8 || kWaves == 16,
                 "the Q8 tile uses eight or sixteen waves");
   static_assert(BM % (16 * WM) == 0 && BN % (16 * WN) == 0);
-  static_assert(BN / 16 <= 8,
+  static_assert(BN / 16 <= (kWaves == 16 ? 16 : 8),
                 "the activation stage assigns one wave per token subtile");
   constexpr int kRowTiles = BM / 16;
   constexpr int kTokTiles = BN / 16;

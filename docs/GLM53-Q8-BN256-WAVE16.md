@@ -8,13 +8,18 @@ whole. These timings are prioritization evidence, not a prediction of this
 candidate's gain.
 
 Kyojin uses shape-specific tiles to reuse weight fragments over more input
-tokens. The [reapplicable source patch](../experiments/glm53-q8-bn256-wave16.patch)
-adapts that idea to LIE's original Q8_0 weights and Q8_1 activations: the
+tokens. The saved [prototype patch](../experiments/glm53-q8-bn256-wave16.patch)
+at commit `d6d3a9b7` motivated the now independent
+`LIE_GLM53_Q8_BK4_BN256_WAVE16` option. It adapts that idea to LIE's
+original Q8_0 weights and Q8_1 activations: the
 existing BK4 prefill kernel keeps 128 output rows and sixteen waves but expands
 its token tile from 128 to 256. Both F32 and F16-output BK4 launch grids use
-256-token columns. Other matrices and one-token AR decode are untouched. The
-patch applies to the currently pinned sixteen-wave candidate; it has not been
-enabled in the named profile.
+256-token columns; a partial 256-token tail keeps the selected BN128 tile so
+the wide CTA cannot read beyond the packed input. Other matrices and one-token
+AR decode are untouched. The
+option defaults OFF, including in the named profile. The older 128x128
+sixteen-wave option remains separately selectable; CMake rejects conflicting
+tile options.
 
 At a 2,048-token chunk, each reached Q8 matrix occupies 34 MiB. The wider
 tile needs eight rather than sixteen CTAs per 128-row output block, halving
@@ -22,14 +27,25 @@ the **logical** repeated weight reads per projection call from 544 to 272 MiB.
 L2 may already satisfy much of that traffic, so these are not measured DRAM
 bytes or latency savings. The token GEMM work is unchanged.
 
-The [GPU-masked gfx1151 static receipt](../config/glm53-q8-bn256-wave16-static-20261013-r1.json)
-records a successful HIP object compile and `git apply --check`. Against the
+The initial [GPU-masked gfx1151 static receipt](../config/glm53-q8-bn256-wave16-static-20261013-r1.json)
+records a successful HIP object compile and `git apply --check` at the
+prototype commit. Against the
 BN128 sixteen-wave object, both BN256 outputs use 55,296 rather than 36,864
 bytes of LDS per CTA and 196 rather than 162 VGPR per thread, with no reported
 private bytes or spills. Static WMMA instructions per wave rise from 32 to 64
 while CTA count halves at N=2,048. This geometry may limit resident CTAs or
-increase scheduling cost. Neither launch feasibility, output agreement nor
-whole-request performance has been measured.
+increase scheduling cost.
+
+Two complete `synapse-lie-bench` executables were subsequently compiled
+locally with GPU visibility masked. Their CMake caches differ only in the new
+BN256 option, and the [paired build receipt](../config/glm53-q8-bn256-wave16-codegen-20261013-r1.json)
+pins both hashes and build IDs. All twelve control dense device-function
+bodies are byte-identical in the candidate; only the two BN256 F32/F16 BK4
+bodies are added for full 256-token tiles. Against the **selected
+eight-wave BN128 control**, BN256 changes 203→196 VGPR/thread and
+36,864→55,296 LDS bytes/CTA; both report zero spills. Compilation and
+static isolation establish neither launch feasibility, output agreement nor
+whole-request performance.
 
 Next, use a frozen original-weight physical-16K C1/chunk2048/TG128/cache0/
 no-MTP ABBA comparison on `.157` after the Q2 ownership window closes. Compare

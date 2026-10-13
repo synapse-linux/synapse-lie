@@ -2,13 +2,16 @@
 
 ## GLM original-Q8 BN256 tile screened locally — 2026-10-13
 
-The [BN256 sixteen-wave patch](GLM53-Q8-BN256-WAVE16.md) applies to the
-existing original-Q8 BK4 prefill candidate and passes GPU-masked gfx1151 HIP
-object compilation. Static inspection reports 55,296-byte LDS and 196 VGPR
-per thread for both F32/F16 output variants, with no spills. At chunk2048 it
-halves CTA count and logical repeated weight reads for the two reached 34-MiB
-Q8 matrices. No GPU run or throughput claim has been made. The current matched
-16K checkpoint remains 481.909 prefill and about 15.1 AR decode tok/s.
+The [BN256 sixteen-wave tile](GLM53-Q8-BN256-WAVE16.md) is now an independent,
+default-OFF original-Q8 BK4 prefill option. Two complete GPU-masked gfx1151
+`synapse-lie-bench` builds differ only in that CMake option, with hashes and
+build IDs pinned. Static inspection reports 55,296-byte LDS and 196 VGPR per
+thread for both F32/F16 output variants, with no spills; all twelve selected
+control dense device functions are byte-identical. Partial 256-token tails
+use the selected BN128 tile. At chunk2048 it halves CTA count and
+logical repeated weight reads for the two reached 34-MiB Q8 matrices. No GPU
+run or throughput claim has been made. The current matched 16K checkpoint
+remains 481.909 prefill and about 15.1 AR decode tok/s.
 
 ## GLM sparse-PV four-wave candidate prepared — 2026-10-13
 
