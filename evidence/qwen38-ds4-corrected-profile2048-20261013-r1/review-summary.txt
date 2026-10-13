@@ -1,0 +1,209 @@
+prefill {'wall_ms': 1882.554941, 'kernel_union_ms': 1835.849359, 'gpu_event_union_ms': 1836.351851, 'outside_gpu_events_ms': 46.20309}
+Largest kernels [
+  {
+    "name": "void <unnamed>::qwen4exp_iq2_gate_up_grouped_register_prefill<(bool)1, (int)64, (int)128, (bool)1, (bool)1, (int)3, (int)2>(const __nv_bfloat16 *, const unsigned char *, const unsigned char *, const unsigned char *, const int *, const int *, const int *, __nv_bfloat16 *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int, unsigned int, unsigned int *, const unsigned char *, const unsigned char *)",
+    "grid": [
+      5,
+      865,
+      1
+    ],
+    "calls": 48,
+    "ms": 1001.748169
+  },
+  {
+    "name": "void <unnamed>::qwen4exp_q2_expert_mm_grouped_register_prefill<(bool)1, (int)64, (int)128, (bool)1, (bool)1, (int)3, (int)2>(const __nv_bfloat16 *, const unsigned char *, const int *, const int *, const int *, void *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int *, const unsigned char *, const unsigned char *, const unsigned char *)",
+    "grid": [
+      20,
+      865,
+      1
+    ],
+    "calls": 48,
+    "ms": 194.893155
+  },
+  {
+    "name": "void lie_ds4_spark::dense_f16_components<(bool)1>(__nv_bfloat16 *, const __half *, const __half *, const __half *, const float *, unsigned int, unsigned int, unsigned int, const __nv_bfloat16 *, __nv_bfloat16 *)",
+    "grid": [
+      40,
+      32,
+      1
+    ],
+    "calls": 96,
+    "ms": 102.762177
+  },
+  {
+    "name": "void <unnamed>::grouped_writeback<(bool)1, (bool)0>(lie_cuda_qwen4exp_hc_grouped_args, lie_cuda_qwen4exp_hc_readout_args)",
+    "grid": [
+      2048,
+      1,
+      1
+    ],
+    "calls": 46,
+    "ms": 53.028338
+  },
+  {
+    "name": "void lie_spark_prefill::dense_register_prefill<lie_spark_prefill::native_source<__half>, (int)128, (int)128, (int)2, (int)4, (int)3, (bool)1, (bool)0>(const __nv_bfloat16 *, const T1::element *, void *, float *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, const unsigned int *, bool)",
+    "grid": [
+      3,
+      16,
+      2
+    ],
+    "calls": 96,
+    "ms": 48.804539
+  },
+  {
+    "name": "void <unnamed>::prefill8_kernel<(int)64, (int)128, (int)128, (int)2, (int)2, (int)3, (bool)0, (bool)1, (bool)0>(const unsigned char *, const __nv_bfloat16 *, const float *, const unsigned int *, const __nv_bfloat16 *, const __nv_bfloat16 *, void *, int, int, int, int, int)",
+    "grid": [
+      2048,
+      1,
+      1
+    ],
+    "calls": 36,
+    "ms": 40.337415
+  },
+  {
+    "name": "<unnamed>::q8_0_stage_fp8(const unsigned char *, unsigned char *, __nv_bfloat16 *, unsigned int, unsigned int, unsigned int)",
+    "grid": [
+      256,
+      40,
+      1
+    ],
+    "calls": 36,
+    "ms": 39.501421
+  },
+  {
+    "name": "void <unnamed>::chain_kernel<float, (int)128, (int)32, (bool)1>(const T1 *, const T1 *, const __nv_bfloat16 *, const float *, const float *, const float *, float *, __nv_bfloat16 *, int, int, int, const unsigned int *, unsigned int)",
+    "grid": [
+      48,
+      1,
+      1
+    ],
+    "calls": 36,
+    "ms": 34.356
+  },
+  {
+    "name": "void <unnamed>::single_branch_writeback<(bool)1>(lie_cuda_qwen4exp_hc_branch_args, lie_cuda_qwen4exp_hc_readout_args)",
+    "grid": [
+      2048,
+      1,
+      1
+    ],
+    "calls": 48,
+    "ms": 30.186627
+  },
+  {
+    "name": "void <unnamed>::chunks_storage<(bool)1, (unsigned int)5, (bool)1, (bool)0>(lie_cuda_attention_args)",
+    "grid": [
+      256,
+      2,
+      4
+    ],
+    "calls": 24,
+    "ms": 29.170315
+  }
+]
+Largest gaps [{"from": "normed", "to": "dense_register_prefill", "ms": 24.401883, "calls": 2, "maximum_ms": 24.401595}, {"from": "status_or_kernel", "to": "reduce_kernel", "ms": 11.1286, "calls": 1, "maximum_ms": 11.1286}, {"from": "small", "to": "plan_storage", "ms": 2.362829, "calls": 96, "maximum_ms": 2.008493}]
+steady_decode {'wall_ms': 38.93787018253968, 'kernel_union_ms': 37.75992203174603, 'gpu_event_union_ms': 37.802071484126984, 'outside_gpu_events_ms': 1.1357986984126984}
+Largest kernels [
+  {
+    "name": "void lie_qwen4exp_q8_decode::kernel<(unsigned int)16, (bool)0, (bool)0, (bool)1, (bool)0, (bool)1>(const __nv_bfloat16 *, const unsigned char *, const unsigned char *, const unsigned short *, void *, float *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, const unsigned int *)",
+    "grid": [
+      256,
+      1,
+      1
+    ],
+    "calls": 9072,
+    "ms": 6.778071853174603
+  },
+  {
+    "name": "void lie_ds4_spark::moe_mv<(bool)1, (bool)1, (bool)1, (bool)1>(void *, const __nv_bfloat16 *, const int *, const unsigned char *, const unsigned char *, const unsigned char *, const unsigned char *, const unsigned char *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int *, const int *)",
+    "grid": [
+      160,
+      11,
+      1
+    ],
+    "calls": 12096,
+    "ms": 4.627034468253968
+  },
+  {
+    "name": "void lie_ds4_spark::moe_mv<(bool)0, (bool)0, (bool)1, (bool)1>(void *, const __nv_bfloat16 *, const int *, const unsigned char *, const unsigned char *, const unsigned char *, const unsigned char *, const unsigned char *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int *, const int *)",
+    "grid": [
+      640,
+      11,
+      1
+    ],
+    "calls": 12096,
+    "ms": 3.1245285833333334
+  },
+  {
+    "name": "void lie_ds4_spark::matvec_q8<(unsigned int)1, (bool)0, (bool)0, (bool)0>(void *, const char *, const __nv_bfloat16 *, unsigned int, unsigned int, unsigned int, unsigned long, unsigned int, const unsigned int *, const unsigned char *, const unsigned short *, unsigned int)",
+    "grid": [
+      640,
+      1,
+      1
+    ],
+    "calls": 9072,
+    "ms": 3.0452174206349203
+  },
+  {
+    "name": "void lie_ds4_spark::hc_mix<(unsigned int)1>(__nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, const char *, unsigned int, unsigned int, unsigned int, unsigned long, __nv_bfloat16 *)",
+    "grid": [
+      640,
+      1,
+      1
+    ],
+    "calls": 24444,
+    "ms": 3.007030107142857
+  },
+  {
+    "name": "void lie_ds4_spark::native_f16_split<(unsigned int)1, (bool)1>(void *, const char *, const __nv_bfloat16 *, unsigned int, unsigned int, unsigned int, unsigned long, unsigned int)",
+    "grid": [
+      320,
+      1,
+      1
+    ],
+    "calls": 24444,
+    "ms": 2.9322040515873016
+  },
+  {
+    "name": "void lie_qwen4exp_q8_decode::kernel<(unsigned int)16, (bool)0, (bool)0, (bool)1, (bool)0, (bool)1>(const __nv_bfloat16 *, const unsigned char *, const unsigned char *, const unsigned short *, void *, float *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, const unsigned int *)",
+    "grid": [
+      3880,
+      1,
+      1
+    ],
+    "calls": 252,
+    "ms": 2.86593475
+  },
+  {
+    "name": "void lie_qwen4exp_q8_decode::kernel<(unsigned int)16, (bool)0, (bool)0, (bool)1, (bool)0, (bool)1>(const __nv_bfloat16 *, const unsigned char *, const unsigned char *, const unsigned short *, void *, float *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, const unsigned int *)",
+    "grid": [
+      218,
+      1,
+      1
+    ],
+    "calls": 3024,
+    "ms": 1.9345383412698414
+  },
+  {
+    "name": "void <unnamed>::chain_kernel<(int)16, (int)48, (bool)1, (bool)0>(const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, const float *, const float *, const float *, const __nv_bfloat16 *, float, int, __nv_bfloat16 *, float *, float *, float *, __nv_bfloat16 *, float *, float *, const unsigned int *, unsigned int *, unsigned int)",
+    "grid": [
+      48,
+      1,
+      1
+    ],
+    "calls": 9072,
+    "ms": 1.2533963214285713
+  },
+  {
+    "name": "void <unnamed>::single_branch_writeback<(bool)1>(lie_cuda_qwen4exp_hc_branch_args, lie_cuda_qwen4exp_hc_readout_args)",
+    "grid": [
+      1,
+      1,
+      1
+    ],
+    "calls": 12096,
+    "ms": 1.2261866468253968
+  }
+]
+Largest gaps [{"from": "reduce_kernel", "to": "lookup", "ms": 0.4540554841269841, "calls": 251, "maximum_ms": 1.668912}, {"from": "plan_kernel", "to": "moe_mv", "ms": 0.23955360317460317, "calls": 12096, "maximum_ms": 0.046112}, {"from": "status_or_kernel", "to": "reduce_kernel", "ms": 0.1595206507936508, "calls": 252, "maximum_ms": 0.489755}]
+closure 0a56e43a21820f3e517ebddd88f6fde1566698e7aecd76008b116026c049e2d3

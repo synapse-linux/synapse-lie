@@ -2,6 +2,63 @@
 
 # Development progress
 
+## SP09/SP16 corrected-model shared-Q8 comparison and section profile — October 13, 2026
+
+Both comparison arms now contain the identical GGUF folded-A/tiled-head GDN
+correction. At exactly2048 physical prompt tokens, chunk2048, C1, KV8, TG256,
+all compatible features, one warmup and three trials:
+
+| Path | Median prefill tok/s | Median decode tok/s |
+| --- | ---: | ---: |
+| Corrected scalar shared Q8 | 1136.872 | 25.718 |
+| Corrected DS4 vector shared Q8 | 1136.429 | 26.089 |
+
+Decode improves1.440%; prefill changes−0.039% (flat). All candidate decode
+trials26.068–26.114 exceed controls25.650–25.779. Both arms are internally
+token-deterministic with identical execution profiles, but differ from token27;
+changed MoE routes mean this is an end-to-end gain, not an isolated kernel
+speedup. The six shared-MoE numeric/fault cases pass. Shared-vector quality
+acceptance remains partial and default promotion is still withheld; SP09/SP16
+remain open. Evidence `evidence/qwen38-ds4-corrected-shared2048-20261013-r1/analysis.json`.
+
+A single subsequent current-binary trace replaces the obsolete broken-GDN
+profile for prioritization. It is instrumentation evidence, not a second
+throughput result. Over252 complete steady decode intervals:38.938 ms/token
+wall,37.802 ms GPU-event union,1.136 ms outside those events. Host API time
+can overlap GPU; outside-event time is not assigned wholly to CPU or SSD.
+Both graph halves have2 captures and253 replays, zero pointer/window
+invalidations. Repeated graph capture is not the observed C1 bottleneck.
+
+| Current GPU section | ms/token, instrumented |
+| --- | ---: |
+| Joined Q8 GDN input | 6.778 |
+| IQ2 routed/shared gate-up | 4.627 |
+| Q2 routed/shared down | 3.125 |
+| Q8 GDN output | 3.045 |
+| HC up/mix | 3.007 |
+| HC F16 down | 2.932 |
+| Vocabulary Q8 head | 2.866 |
+| Joined Q8 attention input | 1.935 |
+| GDN recurrent chain | 1.253 |
+
+Prefill GPU-event union is1836.352 ms per2048 tokens: IQ2 gate/up1001.748 ms,
+Q2 down194.893 ms, F16 HC up102.762 ms, F16 dense down48.804 ms. Accordingly,
+prioritize SP07/SP08 dense decode and SP06/SP09 MoE rather than further host
+thread/setup work. Preserve faster phase-specific selections. The retained
+DS4 cuBLAS F16/Q8 prefill paths remain an import gap, but their dense-only
+scope cannot remove the dominant expert-prefill cost. Direct DS4 GDN
+`gdn_scan`/`gdn_front` is also not the current TensorFold recurrent chain;
+its total measured chain budget is1.253 ms/token, not the whole decode gap.
+No new roadmap IDs, percentage-completion claim or default promotion.
+
+Profile evidence `evidence/qwen38-ds4-corrected-profile2048-20261013-r1/analysis.json`, trace SHA256
+`7fd39f749944725fac441bcc31639be3293311878ac830f69afae533911bf38f`. Raw SQLite/nsys artifacts remain locally and remotely
+with collected hashes; no need to duplicate those large binaries in Git.
+Both windows exit0, independently close and release the original lease.
+Comparison closure `423c4e66326e7cdc76e7ca39cf9e6c3f71f526688771a5068c3cf43b57f1d700`;
+profile closure `0a56e43a21820f3e517ebddd88f6fde1566698e7aecd76008b116026c049e2d3`. The49 tok/s target remains unmet.
+
+
 ## SP16 GDN correction passes CUDA; text coherence restored — October 13, 2026
 
 The folded-A/tiled-head GGUF correction builds successfully on dedicated .158.

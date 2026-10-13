@@ -1,0 +1,1610 @@
+{
+  "scope": "Current full fixed2048/chunk2048/TG256 instrumented trace; not a throughput measurement. Steady decode excludes its first two graph-capture windows and last incomplete interval. GPU event gaps cannot be assigned wholly to CPU or SSD. Host API times overlap GPU and must not be added to it.",
+  "plan_sha256": "206395e868d0b2152d7b13cf47349e2832219b838c971b54dc65105199312553",
+  "binary_sha256": "2e0bad3d20f13f69b14f0838548b4f5392d81733c7fd9b5f3a08bdbf3ae18986",
+  "trace_sha256": "7fd39f749944725fac441bcc31639be3293311878ac830f69afae533911bf38f",
+  "closure_sha256": "0a56e43a21820f3e517ebddd88f6fde1566698e7aecd76008b116026c049e2d3",
+  "execution_profile": {
+    "schema": "synapse-lie.qwen4exp-dispatch.v1",
+    "compiled_q8_decode_k": 32,
+    "overflow_calls": 0,
+    "fp8": {
+      "budget_bytes": 4294967296,
+      "resident_bytes": 2583060480,
+      "stages": 84,
+      "cache_hits": 0,
+      "budget_denials": 0,
+      "stage_failures": 0
+    },
+    "packed_expert_bytes": 36616273920,
+    "packed_dense_decode_bytes": 3822796800,
+    "packed_joint_decode_bytes": 2059714560,
+    "packed_resident_mask": 3,
+    "weight_resident_bytes": 51760243200,
+    "packed_gate_up_prefill": {
+      "direct_enqueues": 48,
+      "capture_enqueues": 0
+    },
+    "packed_down_prefill": {
+      "direct_enqueues": 48,
+      "capture_enqueues": 0
+    },
+    "packed_gate_up_decode": {
+      "direct_enqueues": 96,
+      "capture_enqueues": 96
+    },
+    "packed_down_decode": {
+      "direct_enqueues": 96,
+      "capture_enqueues": 96
+    },
+    "graphs": {
+      "prefix": {
+        "attempts": 2,
+        "captures": 2,
+        "replays": 253
+      },
+      "suffix": {
+        "attempts": 2,
+        "captures": 2,
+        "replays": 253
+      },
+      "disabled": 0,
+      "ple_pointer_invalidations": 0,
+      "window_invalidations": 0
+    },
+    "dense": [
+      {
+        "phase": "prefill",
+        "gguf_type": 1,
+        "m": 2048,
+        "n": 320,
+        "k": 10240,
+        "path": "f16_mm",
+        "fp8_reason": "non_q8",
+        "rows_per_cta": 128,
+        "split_k": 2,
+        "output_f32": 1,
+        "direct_enqueues": 96,
+        "capture_enqueues": 0
+      },
+      {
+        "phase": "prefill",
+        "gguf_type": 1,
+        "m": 2048,
+        "n": 4,
+        "k": 10240,
+        "path": "f16_mm",
+        "fp8_reason": "non_q8",
+        "rows_per_cta": 4,
+        "split_k": 1,
+        "output_f32": 1,
+        "direct_enqueues": 96,
+        "capture_enqueues": 0
+      },
+      {
+        "phase": "prefill",
+        "gguf_type": 8,
+        "m": 2048,
+        "n": 16384,
+        "k": 2560,
+        "path": "fp8_prefill",
+        "fp8_reason": "selected",
+        "rows_per_cta": 128,
+        "split_k": 1,
+        "output_f32": 0,
+        "direct_enqueues": 36,
+        "capture_enqueues": 0
+      },
+      {
+        "phase": "prefill",
+        "gguf_type": 0,
+        "m": 2048,
+        "n": 96,
+        "k": 2560,
+        "path": "f32_mm",
+        "fp8_reason": "non_q8",
+        "rows_per_cta": 128,
+        "split_k": 8,
+        "output_f32": 0,
+        "direct_enqueues": 36,
+        "capture_enqueues": 0
+      },
+      {
+        "phase": "prefill",
+        "gguf_type": 8,
+        "m": 2048,
+        "n": 2560,
+        "k": 6144,
+        "path": "fp8_prefill",
+        "fp8_reason": "selected",
+        "rows_per_cta": 128,
+        "split_k": 1,
+        "output_f32": 0,
+        "direct_enqueues": 36,
+        "capture_enqueues": 0
+      },
+      {
+        "phase": "prefill",
+        "gguf_type": 0,
+        "m": 2048,
+        "n": 512,
+        "k": 2560,
+        "path": "f32_mm",
+        "fp8_reason": "non_q8",
+        "rows_per_cta": 128,
+        "split_k": 2,
+        "output_f32": 1,
+        "direct_enqueues": 48,
+        "capture_enqueues": 0
+      },
+      {
+        "phase": "prefill",
+        "gguf_type": 0,
+        "m": 2048,
+        "n": 1,
+        "k": 2560,
+        "path": "f32_mm",
+        "fp8_reason": "non_q8",
+        "rows_per_cta": 4,
+        "split_k": 1,
+        "output_f32": 1,
+        "direct_enqueues": 48,
+        "capture_enqueues": 0
+      },
+      {
+        "phase": "prefill",
+        "gguf_type": 8,
+        "m": 2048,
+        "n": 10240,
+        "k": 2560,
+        "path": "q8_prefill",
+        "fp8_reason": "guarded",
+        "rows_per_cta": 128,
+        "split_k": 1,
+        "output_f32": 0,
+        "direct_enqueues": 1,
+        "capture_enqueues": 0
+      },
+      {
+        "phase": "prefill",
+        "gguf_type": 8,
+        "m": 2048,
+        "n": 2560,
+        "k": 2560,
+        "path": "q8_prefill",
+        "fp8_reason": "guarded",
+        "rows_per_cta": 128,
+        "split_k": 1,
+        "output_f32": 0,
+        "direct_enqueues": 1,
+        "capture_enqueues": 0
+      },
+      {
+        "phase": "prefill",
+        "gguf_type": 8,
+        "m": 2048,
+        "n": 13952,
+        "k": 2560,
+        "path": "fp8_prefill",
+        "fp8_reason": "selected",
+        "rows_per_cta": 128,
+        "split_k": 1,
+        "output_f32": 0,
+        "direct_enqueues": 12,
+        "capture_enqueues": 0
+      },
+      {
+        "phase": "prefill",
+        "gguf_type": 8,
+        "m": 2048,
+        "n": 2560,
+        "k": 6144,
+        "path": "q8_prefill",
+        "fp8_reason": "guarded",
+        "rows_per_cta": 128,
+        "split_k": 1,
+        "output_f32": 0,
+        "direct_enqueues": 12,
+        "capture_enqueues": 0
+      },
+      {
+        "phase": "prefill",
+        "gguf_type": 1,
+        "m": 1,
+        "n": 320,
+        "k": 10240,
+        "path": "f16_mm",
+        "fp8_reason": "non_q8",
+        "rows_per_cta": 16,
+        "split_k": 32,
+        "output_f32": 1,
+        "direct_enqueues": 1,
+        "capture_enqueues": 0
+      },
+      {
+        "phase": "prefill",
+        "gguf_type": 8,
+        "m": 1,
+        "n": 248320,
+        "k": 2560,
+        "path": "q8_prefill",
+        "fp8_reason": "scratch",
+        "rows_per_cta": 128,
+        "split_k": 1,
+        "output_f32": 0,
+        "direct_enqueues": 1,
+        "capture_enqueues": 0
+      },
+      {
+        "phase": "decode",
+        "gguf_type": 1,
+        "m": 1,
+        "n": 320,
+        "k": 10240,
+        "path": "f16_ds4_native",
+        "fp8_reason": "non_q8",
+        "rows_per_cta": 1,
+        "split_k": 1,
+        "output_f32": 1,
+        "direct_enqueues": 194,
+        "capture_enqueues": 194
+      },
+      {
+        "phase": "decode",
+        "gguf_type": 1,
+        "m": 1,
+        "n": 4,
+        "k": 10240,
+        "path": "f16_mm",
+        "fp8_reason": "non_q8",
+        "rows_per_cta": 4,
+        "split_k": 1,
+        "output_f32": 1,
+        "direct_enqueues": 192,
+        "capture_enqueues": 192
+      },
+      {
+        "phase": "decode",
+        "gguf_type": 8,
+        "m": 1,
+        "n": 16384,
+        "k": 2560,
+        "path": "q8_packed_k32",
+        "fp8_reason": "decode",
+        "rows_per_cta": 16,
+        "split_k": 1,
+        "output_f32": 0,
+        "direct_enqueues": 72,
+        "capture_enqueues": 72
+      },
+      {
+        "phase": "decode",
+        "gguf_type": 0,
+        "m": 1,
+        "n": 96,
+        "k": 2560,
+        "path": "f32_ds4_native",
+        "fp8_reason": "non_q8",
+        "rows_per_cta": 1,
+        "split_k": 1,
+        "output_f32": 0,
+        "direct_enqueues": 72,
+        "capture_enqueues": 72
+      },
+      {
+        "phase": "decode",
+        "gguf_type": 8,
+        "m": 1,
+        "n": 2560,
+        "k": 6144,
+        "path": "q8_ds4_raw",
+        "fp8_reason": "decode",
+        "rows_per_cta": 1,
+        "split_k": 1,
+        "output_f32": 0,
+        "direct_enqueues": 96,
+        "capture_enqueues": 96
+      },
+      {
+        "phase": "decode",
+        "gguf_type": 0,
+        "m": 1,
+        "n": 512,
+        "k": 2560,
+        "path": "f32_ds4_native",
+        "fp8_reason": "non_q8",
+        "rows_per_cta": 1,
+        "split_k": 1,
+        "output_f32": 1,
+        "direct_enqueues": 96,
+        "capture_enqueues": 96
+      },
+      {
+        "phase": "decode",
+        "gguf_type": 0,
+        "m": 1,
+        "n": 1,
+        "k": 2560,
+        "path": "f32_mm",
+        "fp8_reason": "non_q8",
+        "rows_per_cta": 4,
+        "split_k": 1,
+        "output_f32": 1,
+        "direct_enqueues": 96,
+        "capture_enqueues": 96
+      },
+      {
+        "phase": "decode",
+        "gguf_type": 8,
+        "m": 1,
+        "n": 10240,
+        "k": 2560,
+        "path": "q8_packed_k32",
+        "fp8_reason": "decode",
+        "rows_per_cta": 16,
+        "split_k": 1,
+        "output_f32": 0,
+        "direct_enqueues": 2,
+        "capture_enqueues": 2
+      },
+      {
+        "phase": "decode",
+        "gguf_type": 8,
+        "m": 1,
+        "n": 2560,
+        "k": 2560,
+        "path": "q8_packed_k32",
+        "fp8_reason": "decode",
+        "rows_per_cta": 16,
+        "split_k": 4,
+        "output_f32": 0,
+        "direct_enqueues": 2,
+        "capture_enqueues": 2
+      },
+      {
+        "phase": "decode",
+        "gguf_type": 8,
+        "m": 1,
+        "n": 13952,
+        "k": 2560,
+        "path": "q8_packed_k32",
+        "fp8_reason": "decode",
+        "rows_per_cta": 16,
+        "split_k": 1,
+        "output_f32": 0,
+        "direct_enqueues": 24,
+        "capture_enqueues": 24
+      },
+      {
+        "phase": "decode",
+        "gguf_type": 8,
+        "m": 1,
+        "n": 248320,
+        "k": 2560,
+        "path": "q8_packed_k32",
+        "fp8_reason": "decode",
+        "rows_per_cta": 16,
+        "split_k": 1,
+        "output_f32": 0,
+        "direct_enqueues": 2,
+        "capture_enqueues": 2
+      }
+    ],
+    "moe": [
+      {
+        "phase": "decode",
+        "grouped": true,
+        "shared_fused": true,
+        "direct_enqueues": 96,
+        "capture_enqueues": 96
+      },
+      {
+        "phase": "prefill",
+        "grouped": true,
+        "shared_fused": true,
+        "direct_enqueues": 48,
+        "capture_enqueues": 0
+      }
+    ]
+  },
+  "phases": {
+    "prefill": {
+      "unit": "ms/2048 prompt",
+      "intervals": 1,
+      "wall_ms": 1882.554941,
+      "kernel_union_ms": 1835.849359,
+      "gpu_event_union_ms": 1836.351851,
+      "outside_gpu_events_ms": 46.20309,
+      "kernels": [
+        {
+          "name": "void <unnamed>::qwen4exp_iq2_gate_up_grouped_register_prefill<(bool)1, (int)64, (int)128, (bool)1, (bool)1, (int)3, (int)2>(const __nv_bfloat16 *, const unsigned char *, const unsigned char *, const unsigned char *, const int *, const int *, const int *, __nv_bfloat16 *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int, unsigned int, unsigned int *, const unsigned char *, const unsigned char *)",
+          "grid": [
+            5,
+            865,
+            1
+          ],
+          "calls": 48,
+          "ms": 1001.748169
+        },
+        {
+          "name": "void <unnamed>::qwen4exp_q2_expert_mm_grouped_register_prefill<(bool)1, (int)64, (int)128, (bool)1, (bool)1, (int)3, (int)2>(const __nv_bfloat16 *, const unsigned char *, const int *, const int *, const int *, void *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int *, const unsigned char *, const unsigned char *, const unsigned char *)",
+          "grid": [
+            20,
+            865,
+            1
+          ],
+          "calls": 48,
+          "ms": 194.893155
+        },
+        {
+          "name": "void lie_ds4_spark::dense_f16_components<(bool)1>(__nv_bfloat16 *, const __half *, const __half *, const __half *, const float *, unsigned int, unsigned int, unsigned int, const __nv_bfloat16 *, __nv_bfloat16 *)",
+          "grid": [
+            40,
+            32,
+            1
+          ],
+          "calls": 96,
+          "ms": 102.762177
+        },
+        {
+          "name": "void <unnamed>::grouped_writeback<(bool)1, (bool)0>(lie_cuda_qwen4exp_hc_grouped_args, lie_cuda_qwen4exp_hc_readout_args)",
+          "grid": [
+            2048,
+            1,
+            1
+          ],
+          "calls": 46,
+          "ms": 53.028338
+        },
+        {
+          "name": "void lie_spark_prefill::dense_register_prefill<lie_spark_prefill::native_source<__half>, (int)128, (int)128, (int)2, (int)4, (int)3, (bool)1, (bool)0>(const __nv_bfloat16 *, const T1::element *, void *, float *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, const unsigned int *, bool)",
+          "grid": [
+            3,
+            16,
+            2
+          ],
+          "calls": 96,
+          "ms": 48.804539
+        },
+        {
+          "name": "void <unnamed>::prefill8_kernel<(int)64, (int)128, (int)128, (int)2, (int)2, (int)3, (bool)0, (bool)1, (bool)0>(const unsigned char *, const __nv_bfloat16 *, const float *, const unsigned int *, const __nv_bfloat16 *, const __nv_bfloat16 *, void *, int, int, int, int, int)",
+          "grid": [
+            2048,
+            1,
+            1
+          ],
+          "calls": 36,
+          "ms": 40.337415
+        },
+        {
+          "name": "<unnamed>::q8_0_stage_fp8(const unsigned char *, unsigned char *, __nv_bfloat16 *, unsigned int, unsigned int, unsigned int)",
+          "grid": [
+            256,
+            40,
+            1
+          ],
+          "calls": 36,
+          "ms": 39.501421
+        },
+        {
+          "name": "void <unnamed>::chain_kernel<float, (int)128, (int)32, (bool)1>(const T1 *, const T1 *, const __nv_bfloat16 *, const float *, const float *, const float *, float *, __nv_bfloat16 *, int, int, int, const unsigned int *, unsigned int)",
+          "grid": [
+            48,
+            1,
+            1
+          ],
+          "calls": 36,
+          "ms": 34.356
+        },
+        {
+          "name": "void <unnamed>::single_branch_writeback<(bool)1>(lie_cuda_qwen4exp_hc_branch_args, lie_cuda_qwen4exp_hc_readout_args)",
+          "grid": [
+            2048,
+            1,
+            1
+          ],
+          "calls": 48,
+          "ms": 30.186627
+        },
+        {
+          "name": "void <unnamed>::chunks_storage<(bool)1, (unsigned int)5, (bool)1, (bool)0>(lie_cuda_attention_args)",
+          "grid": [
+            256,
+            2,
+            4
+          ],
+          "calls": 24,
+          "ms": 29.170315
+        },
+        {
+          "name": "void <unnamed>::scalar_mm<__half, (bool)1>(const __nv_bfloat16 *, const T1 *, void *, unsigned int, unsigned int, unsigned int, unsigned int)",
+          "grid": [
+            1,
+            512,
+            1
+          ],
+          "calls": 96,
+          "ms": 26.971972
+        },
+        {
+          "name": "void <unnamed>::chunks_storage<(bool)1, (unsigned int)5, (bool)1, (bool)0>(lie_cuda_attention_args)",
+          "grid": [
+            256,
+            2,
+            3
+          ],
+          "calls": 24,
+          "ms": 20.600931
+        },
+        {
+          "name": "void <unnamed>::pack_projection<(bool)1>(const __nv_bfloat16 *, __nv_bfloat16 *, unsigned int)",
+          "grid": [
+            131840,
+            1,
+            1
+          ],
+          "calls": 36,
+          "ms": 20.55322
+        },
+        {
+          "name": "void lie_spark_prefill::dense_register_prefill<lie_spark_prefill::native_source<float>, (int)128, (int)128, (int)2, (int)4, (int)3, (bool)1, (bool)0>(const __nv_bfloat16 *, const T1::element *, void *, float *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, const unsigned int *, bool)",
+          "grid": [
+            4,
+            16,
+            2
+          ],
+          "calls": 48,
+          "ms": 18.795381
+        },
+        {
+          "name": "void <unnamed>::front_kernel<(int)16, (int)48, (bool)1>(const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, const float *, const float *, float *, float *, __nv_bfloat16 *, float *, float *, const unsigned int *, unsigned int)",
+          "grid": [
+            2048,
+            64,
+            1
+          ],
+          "calls": 36,
+          "ms": 18.518029
+        },
+        {
+          "name": "void lie_spark_prefill::dense_register_prefill<lie_spark_prefill::q8_source, (int)128, (int)128, (int)2, (int)4, (int)3, (bool)0, (bool)1>(const __nv_bfloat16 *, const T1::element *, void *, float *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, const unsigned int *, bool)",
+          "grid": [
+            20,
+            16,
+            1
+          ],
+          "calls": 13,
+          "ms": 18.444017
+        },
+        {
+          "name": "void <unnamed>::prefill8_kernel<(int)64, (int)128, (int)128, (int)2, (int)2, (int)3, (bool)0, (bool)1, (bool)0>(const unsigned char *, const __nv_bfloat16 *, const float *, const unsigned int *, const __nv_bfloat16 *, const __nv_bfloat16 *, void *, int, int, int, int, int)",
+          "grid": [
+            320,
+            1,
+            1
+          ],
+          "calls": 36,
+          "ms": 16.253735
+        },
+        {
+          "name": "<unnamed>::q8_0_stage_fp8(const unsigned char *, unsigned char *, __nv_bfloat16 *, unsigned int, unsigned int, unsigned int)",
+          "grid": [
+            40,
+            96,
+            1
+          ],
+          "calls": 36,
+          "ms": 14.535833
+        },
+        {
+          "name": "void <unnamed>::back_kernel<(int)16, (int)48, (bool)1>(const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, float, __nv_bfloat16 *, float *, const unsigned int *)",
+          "grid": [
+            2048,
+            48,
+            1
+          ],
+          "calls": 36,
+          "ms": 14.127007
+        },
+        {
+          "name": "void <unnamed>::chunks_storage<(bool)1, (unsigned int)5, (bool)1, (bool)0>(lie_cuda_attention_args)",
+          "grid": [
+            256,
+            2,
+            2
+          ],
+          "calls": 24,
+          "ms": 13.146754
+        },
+        {
+          "name": "void <unnamed>::prefill8_kernel<(int)64, (int)128, (int)128, (int)2, (int)2, (int)3, (bool)0, (bool)1, (bool)0>(const unsigned char *, const __nv_bfloat16 *, const float *, const unsigned int *, const __nv_bfloat16 *, const __nv_bfloat16 *, void *, int, int, int, int, int)",
+          "grid": [
+            1744,
+            1,
+            1
+          ],
+          "calls": 12,
+          "ms": 11.272854
+        },
+        {
+          "name": "<unnamed>::q8_0_stage_fp8(const unsigned char *, unsigned char *, __nv_bfloat16 *, unsigned int, unsigned int, unsigned int)",
+          "grid": [
+            218,
+            40,
+            1
+          ],
+          "calls": 12,
+          "ms": 11.192505
+        },
+        {
+          "name": "<unnamed>::quantize_rows(const __nv_bfloat16 *, unsigned char *, float *, int, int, int)",
+          "grid": [
+            2048,
+            1,
+            1
+          ],
+          "calls": 84,
+          "ms": 10.223708
+        },
+        {
+          "name": "void <unnamed>::chunks_storage<(bool)1, (unsigned int)5, (bool)1, (bool)0>(lie_cuda_attention_args)",
+          "grid": [
+            256,
+            2,
+            1
+          ],
+          "calls": 24,
+          "ms": 4.691539
+        },
+        {
+          "name": "void lie_spark_prefill::dense_register_prefill<lie_spark_prefill::q8_source, (int)128, (int)128, (int)2, (int)4, (int)3, (bool)0, (bool)0>(const __nv_bfloat16 *, const T1::element *, void *, float *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, const unsigned int *, bool)",
+          "grid": [
+            1940,
+            1,
+            1
+          ],
+          "calls": 1,
+          "ms": 4.400759
+        },
+        {
+          "name": "void <unnamed>::gate<(bool)0>(lie_cuda_attn_gate_args, const unsigned int *)",
+          "grid": [
+            2048,
+            24,
+            1
+          ],
+          "calls": 12,
+          "ms": 4.285722
+        },
+        {
+          "name": "void <unnamed>::native_tensorcore<float, (int)128, (bool)1, (bool)0, (bool)1, (bool)1, (bool)0>(const __nv_bfloat16 *, const T1 *, void *, float *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)",
+          "grid": [
+            2,
+            16,
+            8
+          ],
+          "calls": 36,
+          "ms": 4.234616
+        },
+        {
+          "name": "void <unnamed>::merge_storage<(bool)1, (unsigned int)5, (bool)1>(lie_cuda_attention_args)",
+          "grid": [
+            256,
+            2,
+            1
+          ],
+          "calls": 96,
+          "ms": 4.120985
+        },
+        {
+          "name": "void <unnamed>::prep<(unsigned int)8, (unsigned int)0, (bool)0>(lie_cuda_attn_prep_args, const unsigned int *)",
+          "grid": [
+            2048,
+            31,
+            1
+          ],
+          "calls": 12,
+          "ms": 3.748382
+        },
+        {
+          "name": "void lie_spark_prefill::dense_register_prefill<lie_spark_prefill::q8_source, (int)128, (int)128, (int)2, (int)4, (int)3, (bool)0, (bool)1>(const __nv_bfloat16 *, const T1::element *, void *, float *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, const unsigned int *, bool)",
+          "grid": [
+            80,
+            16,
+            1
+          ],
+          "calls": 1,
+          "ms": 2.529416
+        },
+        {
+          "name": "void <unnamed>::scalar_mm<float, (bool)1>(const __nv_bfloat16 *, const T1 *, void *, unsigned int, unsigned int, unsigned int, unsigned int)",
+          "grid": [
+            1,
+            512,
+            1
+          ],
+          "calls": 48,
+          "ms": 2.010445
+        },
+        {
+          "name": "<unnamed>::tile_control(lie_cuda_attn_block_args, unsigned int, unsigned int, unsigned int)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "calls": 108,
+          "ms": 1.917517
+        },
+        {
+          "name": "void <unnamed>::grouped_writeback<(bool)0, (bool)0>(lie_cuda_qwen4exp_hc_grouped_args, lie_cuda_qwen4exp_hc_readout_args)",
+          "grid": [
+            2048,
+            1,
+            1
+          ],
+          "calls": 2,
+          "ms": 1.713233
+        },
+        {
+          "name": "void <unnamed>::select<(unsigned int)512, (unsigned int)10, (bool)0>(const float *, int *, float *, unsigned int, unsigned int, const unsigned int *)",
+          "grid": [
+            2048,
+            1,
+            1
+          ],
+          "calls": 48,
+          "ms": 1.584528
+        },
+        {
+          "name": "lie_ds4_spark::pack_half_components(float *, __half *, __half *, const __nv_bfloat16 *, unsigned int, unsigned int)",
+          "grid": [
+            2048,
+            1,
+            1
+          ],
+          "calls": 96,
+          "ms": 1.280179
+        },
+        {
+          "name": "<unnamed>::down_activation(lie_cuda_qwen4exp_hc_readout_args)",
+          "grid": [
+            2048,
+            1,
+            1
+          ],
+          "calls": 96,
+          "ms": 1.225044
+        },
+        {
+          "name": "<unnamed>::pack_router_logits(const float *, const float *, float *, unsigned int)",
+          "grid": [
+            5,
+            2048,
+            1
+          ],
+          "calls": 48,
+          "ms": 1.124281
+        },
+        {
+          "name": "void <unnamed>::reduce_partials<(bool)1>(const float *, void *, unsigned long, unsigned int)",
+          "grid": [
+            1024,
+            1,
+            1
+          ],
+          "calls": 48,
+          "ms": 0.969616
+        },
+        {
+          "name": "void <unnamed>::reduce_partials<(bool)1>(const float *, void *, unsigned long, unsigned int)",
+          "grid": [
+            640,
+            1,
+            1
+          ],
+          "calls": 96,
+          "ms": 0.932245
+        },
+        {
+          "name": "<unnamed>::normed(lie_cuda_qwen4exp_hc_readout_args)",
+          "grid": [
+            2048,
+            1,
+            1
+          ],
+          "calls": 2,
+          "ms": 0.777017
+        }
+      ],
+      "gaps": [
+        {
+          "from": "normed",
+          "to": "dense_register_prefill",
+          "ms": 24.401883,
+          "calls": 2,
+          "maximum_ms": 24.401595
+        },
+        {
+          "from": "status_or_kernel",
+          "to": "reduce_kernel",
+          "ms": 11.1286,
+          "calls": 1,
+          "maximum_ms": 11.1286
+        },
+        {
+          "from": "small",
+          "to": "plan_storage",
+          "ms": 2.362829,
+          "calls": 96,
+          "maximum_ms": 2.008493
+        },
+        {
+          "from": "dense_f16_components",
+          "to": "q8_0_stage_fp8",
+          "ms": 1.094038,
+          "calls": 48,
+          "maximum_ms": 1.080502
+        },
+        {
+          "from": "scores",
+          "to": "small",
+          "ms": 1.061654,
+          "calls": 96,
+          "maximum_ms": 1.034614
+        },
+        {
+          "from": "lookup",
+          "to": "writeback",
+          "ms": 0.695897,
+          "calls": 1,
+          "maximum_ms": 0.695897
+        },
+        {
+          "from": "conv_tail",
+          "to": "q8_0_stage_fp8",
+          "ms": 0.669434,
+          "calls": 36,
+          "maximum_ms": 0.65945
+        },
+        {
+          "from": "quantize_rows",
+          "to": "prefill8_kernel",
+          "ms": 0.508315,
+          "calls": 84,
+          "maximum_ms": 0.484379
+        },
+        {
+          "from": "pack_router_logits",
+          "to": "select",
+          "ms": 0.4535,
+          "calls": 48,
+          "maximum_ms": 0.44038
+        },
+        {
+          "from": "tile_control",
+          "to": "scores",
+          "ms": 0.397308,
+          "calls": 96,
+          "maximum_ms": 0.012864
+        },
+        {
+          "from": "select",
+          "to": "plan_rank",
+          "ms": 0.380413,
+          "calls": 48,
+          "maximum_ms": 0.156798
+        },
+        {
+          "from": "prefill8_kernel",
+          "to": "prep",
+          "ms": 0.378779,
+          "calls": 12,
+          "maximum_ms": 0.325725
+        },
+        {
+          "from": "prep",
+          "to": "pool",
+          "ms": 0.291774,
+          "calls": 12,
+          "maximum_ms": 0.245214
+        },
+        {
+          "from": "grouped_writeback",
+          "to": "embed_bf16",
+          "ms": 0.278653,
+          "calls": 1,
+          "maximum_ms": 0.278653
+        },
+        {
+          "from": "plan_scatter",
+          "to": "qwen4exp_iq2_gate_up_grouped_register_prefill",
+          "ms": 0.198911,
+          "calls": 48,
+          "maximum_ms": 0.026336
+        },
+        {
+          "from": "qwen4exp_q2_expert_mm_grouped_register_prefill",
+          "to": "grouped_writeback",
+          "ms": 0.138942,
+          "calls": 48,
+          "maximum_ms": 0.077919
+        },
+        {
+          "from": "reduce_partials",
+          "to": "scalar_mm",
+          "ms": 0.105952,
+          "calls": 144,
+          "maximum_ms": 0.048288
+        },
+        {
+          "from": "chunks_storage",
+          "to": "merge_storage",
+          "ms": 0.103967,
+          "calls": 96,
+          "maximum_ms": 0.037856
+        },
+        {
+          "from": "qwen4exp_gdn_status_kernel",
+          "to": "single_branch_writeback",
+          "ms": 0.093344,
+          "calls": 36,
+          "maximum_ms": 0.08352
+        },
+        {
+          "from": "pack_projection",
+          "to": "front_kernel",
+          "ms": 0.083199,
+          "calls": 36,
+          "maximum_ms": 0.073279
+        }
+      ],
+      "host_cuda_api": [
+        {
+          "name": "cudaLaunchKernel_v7000",
+          "calls": 2348,
+          "ms": 1383.778655
+        },
+        {
+          "name": "cudaMemsetAsync_v3020",
+          "calls": 365,
+          "ms": 346.395687
+        },
+        {
+          "name": "cudaMalloc_v3020",
+          "calls": 84,
+          "ms": 110.17236
+        },
+        {
+          "name": "cuLibraryLoadData",
+          "calls": 23,
+          "ms": 6.513639
+        },
+        {
+          "name": "cuKernelGetName",
+          "calls": 2348,
+          "ms": 0.430606
+        },
+        {
+          "name": "cudaMemcpyAsync_v3020",
+          "calls": 5,
+          "ms": 0.096416
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "calls": 1,
+          "ms": 0.031967
+        },
+        {
+          "name": "cuLibraryGetKernel",
+          "calls": 41,
+          "ms": 0.024688
+        },
+        {
+          "name": "cudaEventRecord_v3020",
+          "calls": 1,
+          "ms": 0.004704
+        },
+        {
+          "name": "cudaEventQuery_v3020",
+          "calls": 2,
+          "ms": 0.003152
+        }
+      ]
+    },
+    "steady_decode": {
+      "unit": "ms/token",
+      "intervals": 252,
+      "wall_ms": 38.93787018253968,
+      "kernel_union_ms": 37.75992203174603,
+      "gpu_event_union_ms": 37.802071484126984,
+      "outside_gpu_events_ms": 1.1357986984126984,
+      "kernels": [
+        {
+          "name": "void lie_qwen4exp_q8_decode::kernel<(unsigned int)16, (bool)0, (bool)0, (bool)1, (bool)0, (bool)1>(const __nv_bfloat16 *, const unsigned char *, const unsigned char *, const unsigned short *, void *, float *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, const unsigned int *)",
+          "grid": [
+            256,
+            1,
+            1
+          ],
+          "calls": 9072,
+          "ms": 6.778071853174603
+        },
+        {
+          "name": "void lie_ds4_spark::moe_mv<(bool)1, (bool)1, (bool)1, (bool)1>(void *, const __nv_bfloat16 *, const int *, const unsigned char *, const unsigned char *, const unsigned char *, const unsigned char *, const unsigned char *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int *, const int *)",
+          "grid": [
+            160,
+            11,
+            1
+          ],
+          "calls": 12096,
+          "ms": 4.627034468253968
+        },
+        {
+          "name": "void lie_ds4_spark::moe_mv<(bool)0, (bool)0, (bool)1, (bool)1>(void *, const __nv_bfloat16 *, const int *, const unsigned char *, const unsigned char *, const unsigned char *, const unsigned char *, const unsigned char *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, unsigned int *, const int *)",
+          "grid": [
+            640,
+            11,
+            1
+          ],
+          "calls": 12096,
+          "ms": 3.1245285833333334
+        },
+        {
+          "name": "void lie_ds4_spark::matvec_q8<(unsigned int)1, (bool)0, (bool)0, (bool)0>(void *, const char *, const __nv_bfloat16 *, unsigned int, unsigned int, unsigned int, unsigned long, unsigned int, const unsigned int *, const unsigned char *, const unsigned short *, unsigned int)",
+          "grid": [
+            640,
+            1,
+            1
+          ],
+          "calls": 9072,
+          "ms": 3.0452174206349203
+        },
+        {
+          "name": "void lie_ds4_spark::hc_mix<(unsigned int)1>(__nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, const char *, unsigned int, unsigned int, unsigned int, unsigned long, __nv_bfloat16 *)",
+          "grid": [
+            640,
+            1,
+            1
+          ],
+          "calls": 24444,
+          "ms": 3.007030107142857
+        },
+        {
+          "name": "void lie_ds4_spark::native_f16_split<(unsigned int)1, (bool)1>(void *, const char *, const __nv_bfloat16 *, unsigned int, unsigned int, unsigned int, unsigned long, unsigned int)",
+          "grid": [
+            320,
+            1,
+            1
+          ],
+          "calls": 24444,
+          "ms": 2.9322040515873016
+        },
+        {
+          "name": "void lie_qwen4exp_q8_decode::kernel<(unsigned int)16, (bool)0, (bool)0, (bool)1, (bool)0, (bool)1>(const __nv_bfloat16 *, const unsigned char *, const unsigned char *, const unsigned short *, void *, float *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, const unsigned int *)",
+          "grid": [
+            3880,
+            1,
+            1
+          ],
+          "calls": 252,
+          "ms": 2.86593475
+        },
+        {
+          "name": "void lie_qwen4exp_q8_decode::kernel<(unsigned int)16, (bool)0, (bool)0, (bool)1, (bool)0, (bool)1>(const __nv_bfloat16 *, const unsigned char *, const unsigned char *, const unsigned short *, void *, float *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, const unsigned int *)",
+          "grid": [
+            218,
+            1,
+            1
+          ],
+          "calls": 3024,
+          "ms": 1.9345383412698414
+        },
+        {
+          "name": "void <unnamed>::chain_kernel<(int)16, (int)48, (bool)1, (bool)0>(const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, const float *, const float *, const float *, const __nv_bfloat16 *, float, int, __nv_bfloat16 *, float *, float *, float *, __nv_bfloat16 *, float *, float *, const unsigned int *, unsigned int *, unsigned int)",
+          "grid": [
+            48,
+            1,
+            1
+          ],
+          "calls": 9072,
+          "ms": 1.2533963214285713
+        },
+        {
+          "name": "void <unnamed>::single_branch_writeback<(bool)1>(lie_cuda_qwen4exp_hc_branch_args, lie_cuda_qwen4exp_hc_readout_args)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "calls": 12096,
+          "ms": 1.2261866468253968
+        },
+        {
+          "name": "void lie_ds4_spark::native_matvec_rows<(unsigned int)0, (unsigned int)1, (bool)1>(void *, const char *, const __nv_bfloat16 *, unsigned int, unsigned int, unsigned int, unsigned long, unsigned int)",
+          "grid": [
+            128,
+            1,
+            1
+          ],
+          "calls": 12096,
+          "ms": 1.2183103055555558
+        },
+        {
+          "name": "void <unnamed>::chunks_storage<(bool)1, (unsigned int)5, (bool)1, (bool)0>(lie_cuda_attention_args)",
+          "grid": [
+            1,
+            2,
+            5
+          ],
+          "calls": 3024,
+          "ms": 1.1428588055555557
+        },
+        {
+          "name": "void <unnamed>::grouped_writeback<(bool)1, (bool)1>(lie_cuda_qwen4exp_hc_grouped_args, lie_cuda_qwen4exp_hc_readout_args)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "calls": 11592,
+          "ms": 1.0325590317460318
+        },
+        {
+          "name": "void lie_ds4_spark::matvec_q8<(unsigned int)1, (bool)0, (bool)1, (bool)0>(void *, const char *, const __nv_bfloat16 *, unsigned int, unsigned int, unsigned int, unsigned long, unsigned int, const unsigned int *, const unsigned char *, const unsigned short *, unsigned int)",
+          "grid": [
+            640,
+            1,
+            1
+          ],
+          "calls": 3024,
+          "ms": 1.0059705674603174
+        },
+        {
+          "name": "void lie_ds4_spark::native_matvec_rows<(unsigned int)0, (unsigned int)1, (bool)0>(void *, const char *, const __nv_bfloat16 *, unsigned int, unsigned int, unsigned int, unsigned long, unsigned int)",
+          "grid": [
+            24,
+            1,
+            1
+          ],
+          "calls": 9072,
+          "ms": 0.319896626984127
+        },
+        {
+          "name": "void <unnamed>::narrow_one_mm<float, (bool)1>(const __nv_bfloat16 *, const T1 *, void *, unsigned int, unsigned int, unsigned int)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "calls": 12096,
+          "ms": 0.27399803968253966
+        },
+        {
+          "name": "void lie_ds4_spark::matvec_f16_split<(unsigned int)1, __nv_bfloat16>(float *, const char *, const T2 *, unsigned int, unsigned int, unsigned int, unsigned long)",
+          "grid": [
+            4,
+            1,
+            1
+          ],
+          "calls": 24192,
+          "ms": 0.2730157222222222
+        },
+        {
+          "name": "void <unnamed>::select<(unsigned int)512, (unsigned int)10, (bool)0>(const float *, int *, float *, unsigned int, unsigned int, const unsigned int *)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "calls": 12096,
+          "ms": 0.2538251507936508
+        },
+        {
+          "name": "<unnamed>::down_activation(lie_cuda_qwen4exp_hc_readout_args)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "calls": 24444,
+          "ms": 0.19497119444444447
+        },
+        {
+          "name": "void <unnamed>::small<(unsigned int)4, (unsigned int)4, (unsigned int)512>(lie_cuda_qsa_select_args, unsigned int, const unsigned int *, const unsigned int *)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "calls": 3024,
+          "ms": 0.16951293253968253
+        },
+        {
+          "name": "<unnamed>::qwen4exp_gdn_status_kernel(const float *, unsigned long, const __nv_bfloat16 *, unsigned long, const __nv_bfloat16 *, unsigned long, unsigned int *)",
+          "grid": [
+            256,
+            1,
+            1
+          ],
+          "calls": 9072,
+          "ms": 0.1414360595238095
+        },
+        {
+          "name": "<unnamed>::plan_kernel(const int *, int, int, int, int *, int *, int *)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "calls": 12096,
+          "ms": 0.13922962301587302
+        },
+        {
+          "name": "void lie_qwen4exp_q8_decode::kernel<(unsigned int)16, (bool)0, (bool)1, (bool)1, (bool)0, (bool)1>(const __nv_bfloat16 *, const unsigned char *, const unsigned char *, const unsigned short *, void *, float *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, const unsigned int *)",
+          "grid": [
+            160,
+            1,
+            1
+          ],
+          "calls": 252,
+          "ms": 0.12182971825396825
+        },
+        {
+          "name": "<unnamed>::normed(lie_cuda_qwen4exp_hc_readout_args)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "calls": 756,
+          "ms": 0.10682764285714286
+        },
+        {
+          "name": "<unnamed>::plan_storage(lie_cuda_attention_args)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "calls": 3024,
+          "ms": 0.08115174603174603
+        },
+        {
+          "name": "void <unnamed>::merge_storage<(bool)1, (unsigned int)5, (bool)1>(lie_cuda_attention_args)",
+          "grid": [
+            1,
+            2,
+            1
+          ],
+          "calls": 3024,
+          "ms": 0.062250964285714284
+        },
+        {
+          "name": "void <unnamed>::prep<(unsigned int)8, (unsigned int)0, (bool)0>(lie_cuda_attn_prep_args, const unsigned int *)",
+          "grid": [
+            1,
+            31,
+            1
+          ],
+          "calls": 3024,
+          "ms": 0.058363341269841267
+        },
+        {
+          "name": "<unnamed>::scores(lie_cuda_qsa_score_args, unsigned int, const unsigned int *)",
+          "grid": [
+            1,
+            32,
+            1
+          ],
+          "calls": 3024,
+          "ms": 0.05584270634920635
+        },
+        {
+          "name": "<unnamed>::pack_router_logits(const float *, const float *, float *, unsigned int)",
+          "grid": [
+            5,
+            1,
+            1
+          ],
+          "calls": 12096,
+          "ms": 0.04972325
+        },
+        {
+          "name": "void conv_tail<(bool)1>(const __nv_bfloat16 *, const __nv_bfloat16 *, __nv_bfloat16 *, unsigned int, unsigned int, unsigned int, const unsigned int *)",
+          "grid": [
+            120,
+            1,
+            1
+          ],
+          "calls": 9072,
+          "ms": 0.04086800396825396
+        },
+        {
+          "name": "<unnamed>::tile_control(lie_cuda_attn_block_args, unsigned int, unsigned int, unsigned int)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "calls": 6048,
+          "ms": 0.03853533333333333
+        },
+        {
+          "name": "void lie_qwen4exp_q8_decode::kernel<(unsigned int)16, (bool)0, (bool)1, (bool)1, (bool)1, (bool)1>(const __nv_bfloat16 *, const unsigned char *, const unsigned char *, const unsigned short *, void *, float *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, const unsigned int *)",
+          "grid": [
+            40,
+            1,
+            4
+          ],
+          "calls": 252,
+          "ms": 0.037581726190476186
+        },
+        {
+          "name": "void <unnamed>::gate<(unsigned int)2560, (unsigned int)4>(lie_cuda_ple_args)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "calls": 252,
+          "ms": 0.03559868650793651
+        },
+        {
+          "name": "void <unnamed>::pack_projection<(bool)1>(const __nv_bfloat16 *, __nv_bfloat16 *, unsigned int)",
+          "grid": [
+            65,
+            1,
+            1
+          ],
+          "calls": 9072,
+          "ms": 0.03160350793650794
+        },
+        {
+          "name": "void <unnamed>::grouped_writeback<(bool)0, (bool)1>(lie_cuda_qwen4exp_hc_grouped_args, lie_cuda_qwen4exp_hc_readout_args)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "calls": 504,
+          "ms": 0.022790174603174604
+        },
+        {
+          "name": "void <unnamed>::pool<(unsigned int)0>(lie_cuda_qsa_score_args, const unsigned int *)",
+          "grid": [
+            2,
+            1,
+            1
+          ],
+          "calls": 3024,
+          "ms": 0.020971706349206348
+        },
+        {
+          "name": "void <unnamed>::gate<(bool)0>(lie_cuda_attn_gate_args, const unsigned int *)",
+          "grid": [
+            1,
+            24,
+            1
+          ],
+          "calls": 3024,
+          "ms": 0.01612823015873016
+        },
+        {
+          "name": "void lie_reduce_pinned::at::native::reduce_kernel<(int)512, (int)1, lie_reduce_pinned::at::native::ReduceOp<__nv_bfloat16, lie_reduce_pinned::at::native::ArgMaxOps<float>, unsigned int, long, (int)4, (int)4>>(const unsigned int *, T3)",
+          "grid": [
+            1,
+            31,
+            1
+          ],
+          "calls": 252,
+          "ms": 0.008948484126984128
+        },
+        {
+          "name": "void <unnamed>::lookup<(bool)0>(lie_cuda_qwen4exp_embedding_args)",
+          "grid": [
+            1,
+            80,
+            1
+          ],
+          "calls": 252,
+          "ms": 0.005001603174603175
+        },
+        {
+          "name": "<unnamed>::status_or_kernel(<unnamed>::status_sources, unsigned int *)",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "calls": 252,
+          "ms": 0.004510190476190477
+        }
+      ],
+      "gaps": [
+        {
+          "from": "reduce_kernel",
+          "to": "lookup",
+          "ms": 0.4540554841269841,
+          "calls": 251,
+          "maximum_ms": 1.668912
+        },
+        {
+          "from": "plan_kernel",
+          "to": "moe_mv",
+          "ms": 0.23955360317460317,
+          "calls": 12096,
+          "maximum_ms": 0.046112
+        },
+        {
+          "from": "status_or_kernel",
+          "to": "reduce_kernel",
+          "ms": 0.1595206507936508,
+          "calls": 252,
+          "maximum_ms": 0.489755
+        },
+        {
+          "from": "tile_control",
+          "to": "gate",
+          "ms": 0.05736017063492063,
+          "calls": 3024,
+          "maximum_ms": 0.040319
+        },
+        {
+          "from": "tile_control",
+          "to": "scores",
+          "ms": 0.05398072619047619,
+          "calls": 3024,
+          "maximum_ms": 0.040927
+        },
+        {
+          "from": "prep",
+          "to": "pool",
+          "ms": 0.03499675396825397,
+          "calls": 3024,
+          "maximum_ms": 0.113631
+        },
+        {
+          "from": "kernel",
+          "to": "prep",
+          "ms": 0.033396742063492066,
+          "calls": 3024,
+          "maximum_ms": 0.029888
+        },
+        {
+          "from": "grouped_writeback",
+          "to": "embed_bf16",
+          "ms": 0.011691527777777778,
+          "calls": 252,
+          "maximum_ms": 0.033568
+        },
+        {
+          "from": "matvec_f16_split",
+          "to": "down_activation",
+          "ms": 0.010985781746031745,
+          "calls": 24192,
+          "maximum_ms": 0.002656
+        },
+        {
+          "from": "down_activation",
+          "to": "hc_mix",
+          "ms": 0.010920039682539682,
+          "calls": 24444,
+          "maximum_ms": 0.008128
+        },
+        {
+          "from": "native_f16_split",
+          "to": "matvec_f16_split",
+          "ms": 0.010095539682539683,
+          "calls": 24192,
+          "maximum_ms": 0.001856
+        },
+        {
+          "from": "chunks_storage",
+          "to": "merge_storage",
+          "ms": 0.006547488095238095,
+          "calls": 3024,
+          "maximum_ms": 0.01488
+        },
+        {
+          "from": "moe_mv",
+          "to": "moe_mv",
+          "ms": 0.005514130952380953,
+          "calls": 12096,
+          "maximum_ms": 0.00224
+        },
+        {
+          "from": "hc_mix",
+          "to": "kernel",
+          "ms": 0.0054476031746031744,
+          "calls": 12348,
+          "maximum_ms": 0.00176
+        },
+        {
+          "from": "hc_mix",
+          "to": "native_matvec_rows",
+          "ms": 0.0054187460317460315,
+          "calls": 12096,
+          "maximum_ms": 0.00016
+        },
+        {
+          "from": "single_branch_writeback",
+          "to": "native_f16_split",
+          "ms": 0.005315503968253968,
+          "calls": 12096,
+          "maximum_ms": 0.001312
+        },
+        {
+          "from": "pack_router_logits",
+          "to": "select",
+          "ms": 0.005283380952380953,
+          "calls": 12096,
+          "maximum_ms": 0.006848
+        },
+        {
+          "from": "select",
+          "to": "plan_kernel",
+          "ms": 0.0052562103174603175,
+          "calls": 12096,
+          "maximum_ms": 0.001184
+        },
+        {
+          "from": "narrow_one_mm",
+          "to": "pack_router_logits",
+          "ms": 0.005214686507936508,
+          "calls": 12096,
+          "maximum_ms": 0.00448
+        },
+        {
+          "from": "moe_mv",
+          "to": "grouped_writeback",
+          "ms": 0.005197535714285714,
+          "calls": 12096,
+          "maximum_ms": 0.002336
+        }
+      ],
+      "host_cuda_api": [
+        {
+          "name": "cudaGraphLaunch_v10000",
+          "calls": 504,
+          "ms": 2.1790351468253966
+        },
+        {
+          "name": "cudaEventQuery_v3020",
+          "calls": 35812,
+          "ms": 0.10958742857142857
+        },
+        {
+          "name": "cudaMemcpyAsync_v3020",
+          "calls": 1008,
+          "ms": 0.02625895634920635
+        },
+        {
+          "name": "cudaLaunchKernel_v7000",
+          "calls": 252,
+          "ms": 0.011413527777777778
+        },
+        {
+          "name": "cudaStreamSynchronize_v3020",
+          "calls": 252,
+          "ms": 0.008868
+        },
+        {
+          "name": "cudaMemsetAsync_v3020",
+          "calls": 252,
+          "ms": 0.007132107142857143
+        },
+        {
+          "name": "cudaEventRecord_v3020",
+          "calls": 252,
+          "ms": 0.0022769880952380954
+        },
+        {
+          "name": "cuKernelGetName",
+          "calls": 252,
+          "ms": 0.00037504761904761904
+        }
+      ]
+    }
+  }
+}

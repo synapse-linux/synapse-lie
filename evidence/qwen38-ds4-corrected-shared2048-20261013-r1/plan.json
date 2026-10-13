@@ -1,0 +1,45 @@
+{
+  "schema": "synapse-lie.ds4-native-prefill.v1",
+  "run_id": "qwen38-ds4-corrected-shared2048-20261013-r1",
+  "authorization": "Owner requests direct MIT DS4 and Spark kernel reuse and has authorized experiments on dedicated .158",
+  "scope": "Complete fixed2048/chunk2048/TG256 comparison after identical GGUF GDN correction. Build scalar shared-Q8 control OFF; existing corrected shared-vector ON candidate. All compatible features, one warmup and three trials per arm.",
+  "host": "192.168.5.158",
+  "boot_id": "e76bcfaa-1fb9-44df-8644-087a8a8ae5ff",
+  "gpu_uuid": "GPU-3c776c03-84d7-ca7e-5851-643dbf837f3c",
+  "lease_dev_inode": [
+    66306,
+    35395086
+  ],
+  "model_stat": [
+    66306,
+    34742053,
+    147207127040,
+    1789830972390000000,
+    1789969692273704384
+  ],
+  "control_binary_sha256": "2e0bad3d20f13f69b14f0838548b4f5392d81733c7fd9b5f3a08bdbf3ae18986",
+  "inputs": {
+    "benchmark.sh": "57d014497e77fc18094933c6bd5f9105b9c950389d4b7cac75037114c6ad71b7",
+    "build.sh": "b64929d1cf63d09c34bbf6f450ccbbee0ff5940432a1f0c5db8060957e2937eb",
+    "numeric.sh": "f9d40d192e1b34369384db3762973a0e64a62a4a1a5ea9fc66f96a1da240ee0f",
+    "postflight.py": "2dec46988119f974955aa4c34641b41a52f69ff245215a985e60502d6c386729",
+    "prior-postflight.json": "acd7f1f061c0ad3b52f98f094710c873729d9f060be5641b6c85ec94b1957e41",
+    "prompt-2048.ids": "072c0d3cf1d405dac2799a1396c6cb8915eb9a72db2658f68bee958f84bb97d8",
+    "window.py": "2d7907f0ebc2b4a09f606353869be14533f71a17ce0dd75e15a5c7501be59ca3"
+  },
+  "closure": "independent two-scan process/container/GPU/model/lease verification; no future grant",
+  "base_files": {
+    "CMakeLists.txt": "03a645381a09127ba4ac46db419b8c91ba4fb519b0972ef312d5706af95d7323",
+    "include/lie/gdn_convention.h": "eeb8f7dc9d895c8fa8350e7195934e016e835831d75458a777bb5df0503d6133",
+    "kernels/cuda/ds4_spark_moe_decode.cuh": "22d7d25448bbfff82461916f157f95fb5c683ee6c64413e0ded7ce2ff0a3a7db",
+    "kernels/cuda/gdn_decode.cu": "748bf57d0ae95a544274f1093c992812264e16afda16d9a0e7039b5c0f02a5bd",
+    "kernels/cuda/gdn_io.cu": "784a66dd645f821f758e17733c8d0c0b1d4ae77e239533c77d20140a2eb35307",
+    "kernels/cuda/gdn_prefill.cu": "f4511d442e26e91e1dc73f0545469b92fab1bb7da0ff87546892f84528b7484e",
+    "tools/spark-run.py": "b2ef47095bf70afbfbf518c9cc43ac9a3e87a62841166c96c5765609dbd70a47",
+    "tools/spark-container.py": "c06a2eb35340e78e7bf4a4c597a1f68f4a79f5f13fa23e4d21dffcd7b645f13d"
+  },
+  "quality_policy": "Source numeric bounds, finite model outputs and separate quality review. Greedy sequence identity is recorded as a diagnostic, not a rejection criterion.",
+  "build_id_policy": "Retain the previous build label so unchanged CUDA objects are reused; candidate identity is the frozen source manifest and resulting binary SHA256.",
+  "prior_window": "Corrected GDN independently closed acd7f1f061c0ad3b52f98f094710c873729d9f060be5641b6c85ec94b1957e41",
+  "selection": "benchmark control=/build newly compiled shared-vector OFF; candidate=/control existing corrected shared-vector ON. Core GDN correction is identical; no source delta."
+}

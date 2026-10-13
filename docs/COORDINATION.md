@@ -1,5 +1,21 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark corrected comparison and profile — October 13, 2026
+
+Plan `e176046eb767d3d14b965081f3666862658271ebf74d07088caaaa45d3f74e71` completes scalar/vector shared-Q8 comparison after
+identical GDN correction; build, six numeric cases and matched exact2048
+throughput arms exit0. Independent closure
+`423c4e66326e7cdc76e7ca39cf9e6c3f71f526688771a5068c3cf43b57f1d700` verifies empty owned resources, unchanged
+model metadata and original66306:35395086 lease release. Max59°C, fan step5/12,
+zero violations.
+
+Subsequent plan `206395e868d0b2152d7b13cf47349e2832219b838c971b54dc65105199312553` records one fixed2048 current-binary trace,
+exit0. Collected hashes verify; independent closure
+`0a56e43a21820f3e517ebddd88f6fde1566698e7aecd76008b116026c049e2d3` confirms two empty process/container/compute scans,
+unchanged model metadata and released original lease. No .157 use, foreign
+termination, model conversion/payload hash, owned job/reservation or future
+grant from either window. A later window requires fresh admission.
+
 ## Dedicated Spark GDN convention qualification — October 13, 2026
 
 Frozen plan `1481d39baba67a77fb25fc897051e17f3b9d2e69c07de73691ebe20f2a7e1231`

@@ -1,0 +1,64 @@
+{
+  "schema": "synapse-lie.ds4-corrected-shared-q8-fixed2048-review.v1",
+  "plan_sha256": "e176046eb767d3d14b965081f3666862658271ebf74d07088caaaa45d3f74e71",
+  "candidate_commit": "57e82285 corrected GDN, shared-vector ON",
+  "control_commit": "57e82285 identical source, shared-vector OFF",
+  "control_binary_sha256": "1f61dfcfa9d7af7928069b18dd15fe0b58aaf2ce0b120770ceb808ecfc03c86b",
+  "candidate_binary_sha256": "2e0bad3d20f13f69b14f0838548b4f5392d81733c7fd9b5f3a08bdbf3ae18986",
+  "model_stat": [
+    66306,
+    34742053,
+    147207127040,
+    1789830972390000000,
+    1789969692273704384
+  ],
+  "prefill_change_percent": -0.0389759686664104,
+  "decode_change_percent": 1.4401117216036763,
+  "paired_token_diagnostic": [
+    {
+      "index": 0,
+      "identical_tokens": 27,
+      "first_difference": 27,
+      "same_execution_profile": true
+    },
+    {
+      "index": 1,
+      "identical_tokens": 27,
+      "first_difference": 27,
+      "same_execution_profile": true
+    },
+    {
+      "index": 2,
+      "identical_tokens": 27,
+      "first_difference": 27,
+      "same_execution_profile": true
+    }
+  ],
+  "model_quality_qualified": false,
+  "independent_closure_sha256": "423c4e66326e7cdc76e7ca39cf9e6c3f71f526688771a5068c3cf43b57f1d700",
+  "files_collected": 21,
+  "interpretation": "Complete fixed2048/chunk2048 path with identical GGUF folded-A and tiled-head GDN correction; source DS4 eight-quant dot in shared MoE decode. Shared reduction differs from prior scalar traversal. Token equality is diagnostic; changed tokens change routing. Timing corpus IDs1..2048 do not establish natural-language quality.",
+  "thermal": {
+    "maximum_gpu_c": 59.0,
+    "maximum_fan_step": 5,
+    "violations": 0
+  },
+  "resolved_ds4": [
+    {
+      "phase": "decode",
+      "gguf_type": 8,
+      "m": 1,
+      "n": 2560,
+      "k": 6144,
+      "path": "q8_ds4_raw",
+      "fp8_reason": "decode",
+      "rows_per_cta": 1,
+      "split_k": 1,
+      "output_f32": 0,
+      "direct_enqueues": 96,
+      "capture_enqueues": 96
+    }
+  ]
+}
+control {"trials": [{"index": 0, "prefill_tps": 1136.872322, "decode_tps": 25.779468, "prefill_s": 1.8014336, "decode_s": 9.891592697}, {"index": 1, "prefill_tps": 1138.841763, "decode_tps": 25.649838, "prefill_s": 1.798318315, "decode_s": 9.941583426}, {"index": 2, "prefill_tps": 1134.331411, "decode_tps": 25.718213, "prefill_s": 1.805468825, "decode_s": 9.915152517}], "median_prefill_tps": 1136.872322, "median_decode_tps": 25.718213, "within_arm_token_deterministic": true}
+candidate {"trials": [{"index": 0, "prefill_tps": 1136.429215, "decode_tps": 26.067609, "prefill_s": 1.802136, "decode_s": 9.782255169}, {"index": 1, "prefill_tps": 1137.240206, "decode_tps": 26.114136, "prefill_s": 1.800850858, "decode_s": 9.76482617}, {"index": 2, "prefill_tps": 1135.920904, "decode_tps": 26.088584, "prefill_s": 1.802942435, "decode_s": 9.774390358}], "median_prefill_tps": 1136.429215, "median_decode_tps": 26.088584, "within_arm_token_deterministic": true}

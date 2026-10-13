@@ -1,0 +1,33 @@
+{
+  "schema": "synapse-lie.ds4-hc-fixed2048.v1",
+  "run_id": "qwen38-ds4-corrected-profile2048-20261013-r1",
+  "authorization": "User requested measured Q2 decode gap; dedicated .158",
+  "scope": "One current corrected-GDN shared-Q8-vector binary fixed2048/chunk2048/TG256 profile. Old profile has incorrect GDN and is historical. No throughput comparison.",
+  "host": "192.168.5.158",
+  "boot_id": "e76bcfaa-1fb9-44df-8644-087a8a8ae5ff",
+  "gpu_uuid": "GPU-3c776c03-84d7-ca7e-5851-643dbf837f3c",
+  "lease_dev_inode": [
+    66306,
+    35395086
+  ],
+  "model_stat": [
+    66306,
+    34742053,
+    147207127040,
+    1789830972390000000,
+    1789969692273704384
+  ],
+  "binary_sha256": "2e0bad3d20f13f69b14f0838548b4f5392d81733c7fd9b5f3a08bdbf3ae18986",
+  "inputs": {
+    "spark-run.py": "b2ef47095bf70afbfbf518c9cc43ac9a3e87a62841166c96c5765609dbd70a47",
+    "spark-container.py": "c06a2eb35340e78e7bf4a4c597a1f68f4a79f5f13fa23e4d21dffcd7b645f13d",
+    "window.py": "30e09db96e5f96d381c2ef16fe402ff28f5fc879327841795618a8aac16fe7d2",
+    "postflight.py": "e9b1953eb0874a16f59b05322ea94103cd28b1eb54d7be92b890d6e81d5e1674",
+    "benchmark.sh": "056b7292edd0466896b431bd3dd2c6babf746dc2be0f41e8ae754fe3cbcd8062",
+    "prompt-2048.ids": "072c0d3cf1d405dac2799a1396c6cb8915eb9a72db2658f68bee958f84bb97d8",
+    "prior-postflight.json": "423c4e66326e7cdc76e7ca39cf9e6c3f71f526688771a5068c3cf43b57f1d700"
+  },
+  "closure": "independent two-scan process/container/GPU/model/lease verification; no future grant",
+  "control_binary_sha256": "2e0bad3d20f13f69b14f0838548b4f5392d81733c7fd9b5f3a08bdbf3ae18986",
+  "prior_window": "Corrected shared-Q8 comparison independently closed423c4e66326e7cdc76e7ca39cf9e6c3f71f526688771a5068c3cf43b57f1d700"
+}
