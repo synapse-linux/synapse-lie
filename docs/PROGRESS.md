@@ -11961,3 +11961,11 @@ failed audit invocations are preserved as invalid preflight evidence, then
 corrected without using the model or GPU. A matched original-Q2 16K ABBA
 screen remains pending a new `.157` window after Q2 closes.
 [Static receipt](../config/glm53-iq2-prefetch-bn128-codegen-20261013-r1.json).
+The [16K ABBA draft](../config/glm53-iq2-prefetch-bn128-core16k-157-20261013-r1-draft.json)
+pins both Release binaries, the original 16,384 physical IDs, C1/chunk2048/TG128,
+and a separate [reviewer](../tests/review_glm53_iq2_prefetch_bn128_core16k.py).
+The reviewer passed a scratch replay of earlier GLM logs; that checks its event
+and timing parsing only and is not a performance result for this candidate.
+The draft deliberately has no predecessor, registry hash, coordination record
+or model witness. It cannot be admitted or run until the current Q2 `.157`
+window closes and those fields are verified and frozen for a new GLM window.

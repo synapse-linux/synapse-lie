@@ -178,7 +178,11 @@ screen; do not re-run a workload just to repair its local evidence path.
    BN128 ring now has a GPU-masked Release build: only the paired-IQ2
    BM128/BN128 device symbol changes, with 143→147 VGPR, zero spills and
    unchanged 32 static WMMA instructions. It remains OFF until a matched
-   original-model ABBA PP test; then apply the same original-format scheduling
+   original-model ABBA PP test. The
+   [frozen-input draft](../config/glm53-iq2-prefetch-bn128-core16k-157-20261013-r1-draft.json)
+   and independent reviewer are ready locally; the draft awaits fresh `.157`
+   predecessor and coordination fields. If PP improves, select this toggle
+   only for prefill and measure decode separately. Then apply the same original-format scheduling
    method to Q2_K down and the remaining IQ2 K-loop cost.
 3. Test dense Q8/I8 output-row reuse on the top measured shapes; tune exact
    tile combinations while retaining Q8 block-scale/activation-pack costs.
