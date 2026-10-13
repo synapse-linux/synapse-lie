@@ -114,8 +114,8 @@ def verify_prior_retirement(plan):
             "present_identities": present, "live_groups": live_groups}
 
 
-def drain_owned_kfd(pid, timeout_seconds=30):
-    """Wait only for this finished child's GPU client to disappear."""
+def drain_owned_kfd(pgrp, timeout_seconds=30):
+    """Wait for GPU clients in this owned child process group to disappear."""
     deadline = time.monotonic() + timeout_seconds
     samples = []
     while True:
@@ -124,10 +124,11 @@ def drain_owned_kfd(pid, timeout_seconds=30):
         clients = set(sample["kfd"])
         if not clients:
             return samples
-        if clients != {pid}:
+        owned = {row["pid"] for row in own_group_members(pgrp)}
+        if not clients.issubset(owned | {pgrp}):
             raise RuntimeError(f"foreign KFD client after child exit: {sorted(clients)}")
         if time.monotonic() >= deadline:
-            raise TimeoutError(f"owned KFD client {pid} did not retire")
+            raise TimeoutError(f"owned KFD clients in group {pgrp} did not retire")
         time.sleep(0.2)
 
 
@@ -182,7 +183,8 @@ def run_command(stage, command, args, timeout, masked=False):
             while child.poll() is None:
                 sample = state()
                 observations.append(sample)
-                assert set(sample["kfd"]).issubset(set() if masked else {child.pid}), "unexpected KFD during command"
+                owned = {row["pid"] for row in own_group_members(ident["pgrp"])}
+                assert set(sample["kfd"]).issubset(set() if masked else owned), "unexpected KFD during command"
                 assert time.monotonic() - started < timeout, "command timeout"
                 time.sleep(1)
         except BaseException as error:
@@ -258,6 +260,26 @@ def remote():
             assert [command["argv"] for command in plan["commands"]] == [
                 ["candidate/glm53-q8-rocblas-scan", "--shape", "k4096-m8192"],
                 ["candidate/glm53-q8-rocblas-scan", "--shape", "k8192-m4096"]]
+        elif plan["schema"] == "synapse-lie.glm53-counter-calibration-plan.v1":
+            assert len(plan["binaries"]) == 1 and len(plan["commands"]) == 6
+            assert len(plan["input_preflights"]) == 1
+            assert plan["input_preflights"][0]["argv"] == [
+                "candidate/glm53-counter-probe", "--build-info"]
+            expected = (("valu", "SQ_INSTS_VALU", "valu"),
+                        ("lds", "SQ_INSTS_LDS", "lds"),
+                        ("load", "SQ_INSTS_TEX_LOAD", "load"))
+            expected_commands = []
+            for name, counter, mode in expected:
+                for arm in ("base", mode):
+                    expected_commands.append((name + "-" + arm, counter, arm))
+            for command, (tag, counter, arm) in zip(plan["commands"], expected_commands):
+                argv = command["argv"]
+                assert command["tag"] == tag
+                assert argv == ["/opt/rocm/bin/rocprofv3", "--pmc", counter,
+                    "--kernel-trace", "--kernel-include-regex",
+                    ".*glm53_counter_" + arm + ".*", "--output-format",
+                    "csv", "json", "-d", "evidence/rocprof-" + tag,
+                    "-o", "probe", "--", "candidate/glm53-counter-probe", arm]
         else:
             raise ValueError("unsupported frozen GLM window schema")
         assert sha(registry.read_bytes()) == plan["previous_registry_sha256"]

@@ -9,6 +9,10 @@ An opt-in [original-IQ2 arithmetic sign-mask port](docs/GLM53-IQ2-ARITH-SIGNS.md
 removed four static sign-table loads in the reached paired prefill kernel,
 but its original-model 16K comparison measured **467.032→466.174 PP tok/s**.
 The switch stays OFF; ordinary decode used an unchanged kernel.
+The next [gfx1151 counter calibration](docs/GLM53-COUNTER-CALIBRATION.md)
+has a GPU-masked synthetic probe ready to distinguish executed VALU, LDS
+and global-load instructions before attributing the GLM hot paths. It is
+not a model or throughput result.
 
 The [ordered original-IQ2 decode port](docs/GLM53-IQ2-ORDERED-DECODE.md)
 adapts the previously measured Qwen packed-sign vector dot to GLM's reached

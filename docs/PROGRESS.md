@@ -12667,3 +12667,21 @@ External verification exited 0 with two empty owned-process scans, empty
 KFD, free ports 8000/19880, unchanged model stat and five original locks
 reacquired/released. No GLM `.157` job or future grant remains.
 [Result](../config/glm53-iq2-arith-signs-core16k-157-20261013-r1-results.json).
+
+### GLM gfx1151 counter calibration preparation — 2026-10-13
+
+The next high-priority measurement separates actual routed-IQ2 work from
+misleading static instruction counts. A new synthetic gfx1151 HIP probe
+compiles with GPU visibility masked on `.155`: its baseline and three
+variants cover 16,384 wave32 threads, five exact-output repetitions each,
+and exactly 32 additional VALU, LDS or flat-global-load instructions per
+wave in their respective device bodies. The code-object audit confirms no
+spills or private segment. A bounded six-command rocprof plan is supported
+by the existing five-FD GLM supervisor, with owned profiler-child KFD
+tracking; three focused process-group tests pass. The independent reviewer
+will compare CSV/JSON and require the median counter delta to match
+32×512 waves within 5% before that counter informs any model diagnosis.
+No GPU run or model access has occurred for this probe. GLM retains exact
+non-use of `.157` during the active Q2 headless-terminal window; a later
+GLM window requires fresh predecessor and admission.
+[Control and limits](GLM53-COUNTER-CALIBRATION.md).
