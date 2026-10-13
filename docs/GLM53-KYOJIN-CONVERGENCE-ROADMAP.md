@@ -31,6 +31,12 @@ decode dispatch is unchanged. Output-ID divergence is recorded separately
 from the performance decision. [Screen result](../config/glm53-kda-qkv-f16-core16k-157-20261013-r2-results.json).
 The next PP experiment must address a larger measured cost than QKV
 intermediate traffic.
+[The original-block MoE tile port](GLM53-MPW2-ORIGINAL-BLOCK-PORT.md)
+identifies the unported Kyojin ownership/barrier schedule, its IQ2_XXS and
+Q2_K mappings, and the isolated prefill-only qualification sequence. The
+older 454 tok/s profile attributes 10.308 s/request to those two routed
+families; this is a prioritization signal, not a projected gain on the current
+build.
 
 The BM128/BN128 paired prefill candidate changes row ownership and token width
 while retaining the original IQ2/Q2 bytes and decode dispatch. Its matched
