@@ -315,7 +315,7 @@ lie_status lie_sequence_close(lie_sequence **ptr,lie_error *e) {
 }
 
 int lie_backend_prefix_state_supported(void) { return 1; }
-const char *lie_backend_state_format(void) { return "qwen4exp-cuda-aligned-v1"; }
+const char *lie_backend_state_format(void) { return "qwen4exp-cuda-aligned-v2"; }
 
 lie_status lie_model_state_identity(lie_model *m,lie_state_identity *id,
                                     uint64_t *domain,lie_error *e) {
@@ -334,7 +334,7 @@ lie_status lie_model_state_identity(lie_model *m,lie_state_identity *id,
         snprintf(uuid+2u*i,3u,"%02x",(unsigned char)prop.uuid.bytes[i]);
     char policy[512];
     int n=snprintf(policy,sizeof(policy),
-        "lie-qwen4exp-cuda-aligned-v1/prefill-only/kv8/ctx=%u/chunk=%u/"
+        "lie-qwen4exp-cuda-aligned-v2/prefill-only/kv8/ctx=%u/chunk=%u/"
         "gpu=%s/cc=%d.%d/runtime=%d/driver=%d/"
         "gdn=%u/qsa=%u/packed-expert=%u/dense=%u",
         m->plan.resolved.context,m->plan.resolved.chunk,uuid,

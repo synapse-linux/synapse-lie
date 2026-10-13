@@ -2,6 +2,31 @@
 
 # Development progress
 
+## Qwen CUDA active-bank checkpoint — October 14, 2026
+
+The CUDA provider's aligned-v2 checkpoint saves only the accepted GDN
+recurrent/convolution bank and PLE tail at a completed prefill frontier.
+The other bank is the next window's output, so the restored state preserves
+the recorded parity and leaves that bank available for overwrite. KV and
+sparse-index sections still contain only committed token rows. The v2 SSD
+identity is separate from v1; no old checkpoint is interpreted as v2.
+
+On dedicated `.158`, the same original-Q2 2,048-token request with
+context262144, chunk2048, RAM disabled and SSD quota80 GiB produced the same
+one-token output as v1. Its second request reused all2,048 tokens from SSD,
+with zero prefill calls and zero SSD errors. The checkpoint fell from
+266,915,616 to151,268,576 bytes (−43.33%); one cold capture took
+2,056.33→1,295.24 ms (−37.01%). Request wall time was4.295→3.427 s cold
+and0.226→0.135 s hot. These are paired functional observations, not repeated
+throughput estimates. Full 256K prefill, suffix continuation and long-output
+equivalence remain separate checks. The GPU run exited0, removed its container,
+observed185 thermal samples without violation and released the original lease.
+Result SHA256 `a23e15cba0c03a38e46dcabb5c9868997b06dd7ea181dd3df00393efbb3b17d2`;
+local evidence: `evidence/qwen38-kv-cache-20261014-r1/r14/`.
+
+The `.156` service still runs the earlier v1 binary and is frozen by owner
+instruction. No v2 binary, configuration or cache was deployed there.
+
 ## Qwen CUDA reusable prefix state — October 14, 2026
 
 The shared C17 core now binds the Qwen4Exp CUDA provider to RAM and opt-in

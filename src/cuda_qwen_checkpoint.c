@@ -37,11 +37,9 @@ lie_status lie_cuda_qwen_checkpoint_extend(lie_state_layout *l,
         if(c->layer_types[i]==LIE_QWEN_LINEAR) {
             uint64_t recurrent=(uint64_t)c->value_heads*128u*128u*4u;
             uint64_t convolution=(uint64_t)3u*(2u*c->key_heads+c->value_heads)*128u*2u;
-            for(uint32_t bank=0;bank<2u;++bank) {
-                if(!add(l,LIE_STATE_RECURRENT,i*2u+bank,LIE_STATE_U8,recurrent)||
-                   !add(l,LIE_STATE_CONV,i*2u+bank,LIE_STATE_U8,convolution))
-                    return failure(e,LIE_RESOURCE_LIMIT,"CUDA Qwen checkpoint section limit");
-            }
+            if(!add(l,LIE_STATE_RECURRENT,i,LIE_STATE_U8,recurrent)||
+               !add(l,LIE_STATE_CONV,i,LIE_STATE_U8,convolution))
+                return failure(e,LIE_RESOURCE_LIMIT,"CUDA Qwen checkpoint section limit");
         } else if(c->layer_types[i]==LIE_QWEN_ATTENTION) {
             const uint64_t kv=n*(bits?64u*bits:1024u);
             if(!add(l,LIE_STATE_K,i,LIE_STATE_U8,kv)||
@@ -55,8 +53,8 @@ lie_status lie_cuda_qwen_checkpoint_extend(lie_state_layout *l,
     }
     const uint64_t tail=(uint64_t)(c->ple_kernel-1u)*c->ngram_size*
         c->hc_streams*c->hidden*2u;
-    for(uint32_t i=0;i<c->ple_count;++i)for(uint32_t bank=0;bank<2u;++bank)
-        if(!add(l,LIE_STATE_PLE,i*2u+bank,LIE_STATE_U8,tail))
+    for(uint32_t i=0;i<c->ple_count;++i)
+        if(!add(l,LIE_STATE_PLE,i,LIE_STATE_U8,tail))
             return failure(e,LIE_RESOURCE_LIMIT,"CUDA Qwen checkpoint section limit");
     return LIE_OK;
 }
@@ -79,16 +77,14 @@ static lie_status check_state(lie_cuda_qwen_state *s,const lie_state_layout *l,
     return LIE_OK;
 }
 static lie_cuda_span component(lie_cuda_qwen_state *s,
-    const lie_state_section *part) {
-    uint32_t i=part->layer,bank=i&1u;
+    const lie_state_section *part,uint32_t current) {
+    uint32_t i=part->layer;
     if(part->role==LIE_STATE_RECURRENT||part->role==LIE_STATE_CONV) {
-        i/=2u;
         if(i>=s->config.layers||s->config.layer_types[i]!=LIE_QWEN_LINEAR)return (lie_cuda_span){0};
-        return part->role==LIE_STATE_RECURRENT?s->layer[i].recurrent[bank]:s->layer[i].convolution[bank];
+        return part->role==LIE_STATE_RECURRENT?s->layer[i].recurrent[current]:s->layer[i].convolution[current];
     }
     if(part->role==LIE_STATE_PLE) {
-        i/=2u;
-        return i<s->config.ple_count?s->ple[i].tail[bank]:(lie_cuda_span){0};
+        return i<s->config.ple_count?s->ple[i].tail[current]:(lie_cuda_span){0};
     }
     if(i>=s->config.layers||s->config.layer_types[i]!=LIE_QWEN_ATTENTION)return (lie_cuda_span){0};
     const lie_cuda_qwen_layer_state *a=&s->layer[i];
@@ -128,7 +124,7 @@ static lie_status transfer(lie_cuda_qwen_state *s,const lie_state_layout *l,
         const lie_state_section *p=&l->sections[i];
         if(p->role==LIE_STATE_TOKENS||p->role==LIE_STATE_LOGITS||
            p->role==LIE_STATE_CACHE_SCOPE||p==meta||p==history)continue;
-        lie_cuda_span v=component(s,p);
+        lie_cuda_span v=component(s,p,scalar.current);
         if(!v.data||p->bytes>v.bytes||p->bytes>SIZE_MAX) {
             return failure(e,LIE_INVALID,"CUDA Qwen checkpoint component extent mismatch");
         }

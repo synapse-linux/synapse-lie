@@ -536,7 +536,8 @@ These checkpoint options require a model provider that exposes complete prefix
 state (`prefix_state=true` in `/actuator/llm`). The DGX Spark `qwen4exp-cuda`
 provider now saves and restores completed text-prefill frontiers, including
 KV8, recurrent and convolution banks, PLE tails, token history and final
-logits. Its state format is `qwen4exp-cuda-aligned-v1`. A frontier after decode
+logits. Its state format is `qwen4exp-cuda-aligned-v2`; only the accepted
+recurrent, convolution and PLE bank is stored. A frontier after decode
 is skipped because the pending recurrent cycle is not yet checkpointed. This
 does not interrupt inference. MTP and vision remain separate capabilities.
 
