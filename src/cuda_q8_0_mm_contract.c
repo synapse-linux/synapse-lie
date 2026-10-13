@@ -24,6 +24,10 @@ uint32_t lie_cuda_q8_0_mm_ds4_decode_warps(const lie_cuda_q8_0_mm_args *a) {
     return a->n<=1024u&&a->k>=4096u?8u:4u;
 }
 uint32_t lie_cuda_q8_0_mm_ds4_decode_selected(const lie_cuda_q8_0_mm_args *a) {
+#ifdef LIE_DS4_PACKED_Q8_CANDIDATE
+    if(a&&a->packed_codes.data&&a->packed_scales.data)
+        return lie_cuda_q8_0_mm_ds4_decode_warps(a);
+#endif
     if(!a||a->m!=1u||!((a->n==2560u&&a->k==6144u)||
         (a->n==320u&&a->k==10240u)))return 0u;
     return lie_cuda_q8_0_mm_ds4_decode_warps(a);

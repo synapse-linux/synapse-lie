@@ -235,7 +235,12 @@ int main(void) {
     a.x=span(0x10000000u,6144u*2u);a.output=span(0x30000000u,2560u*4u);
     assert(lie_cuda_qwen4exp_dense_mm_enqueue(&w,1u,6144u,a.x,a.output,1u,a.stream,&e)==LIE_OK);
     const lie_qwen4exp_dispatch_bin *last=&ds4_profile.bins[ds4_profile.count-1u];
-    assert(last->key[5]==LIE_Q4_PATH_Q8_DS4&&last->key[7]==1u&&last->key[8]==1u);
+#ifdef LIE_DS4_PACKED_Q8_CANDIDATE
+    assert(last->key[5]==LIE_Q4_PATH_Q8_DS4_PACKED);
+#else
+    assert(last->key[5]==LIE_Q4_PATH_Q8_DS4);
+#endif
+    assert(last->key[7]==1u&&last->key[8]==1u);
     w.packed_q8_codes=w.packed_q8_scales=(lie_cuda_span){0};
 #endif
 

@@ -43,6 +43,12 @@ if(LIE_DS4_RUNTIME_CACHE AND NOT LIE_KVC_INTERCHANGE)
 endif()
 option(LIE_CUDA_KERNELS "Build the native DGX Spark CUDA Qwen executor and kernels" OFF)
 option(LIE_Q8_K64_DECODE "Route Qwen Q8 dense decode through the adapted DGX K64 Tensor Core path" OFF)
+# Internal complete-path qualification build, not a runtime user switch.
+if(LIE_DS4_PACKED_Q8_CANDIDATE)
+  set_property(SOURCE kernels/cuda/q8_0_mm.cu src/cuda_q8_0_mm_contract.c
+    src/cuda_qwen4exp_linear.c tests/test_qwen4exp_native_dense_contract.c
+    APPEND PROPERTY COMPILE_DEFINITIONS LIE_DS4_PACKED_Q8_CANDIDATE=1)
+endif()
 # Qualified short-F16 HC prefill is automatic. Explicit OFF is retained only
 # for source-bound diagnostic control builds, not a runtime/user switch.
 # Fixed2048 prompt/chunk comparison: PP+9.98%; see docs/PROGRESS.md.

@@ -3,6 +3,41 @@
 # Development progress
 
 
+## SP07 packed DS4 complete fixed2K comparison — October 13, 2026
+
+CUDA build,18 packed/raw numeric cases and complete paired original-model
+fixed2048/chunk2048/TG256 runs all exit0. C1/KV8/io64/read-ahead, packed routed
+and shared paths, joined GDN/QSA and FP8 prefill remain enabled. One warmup and
+three trials per arm produce:
+
+| Complete path | Median prefill tok/s | Median decode tok/s |
+| --- | ---: | ---: |
+| Accepted Spark/DS4 phase selection | 1112.997 | 25.707 |
+| DS4 matvec on all eligible packed Q8 decode projections | 1112.444 | 21.811 |
+
+Prefill changes −0.050%; decode changes −15.155%. Both arms are deterministic
+within their three trials, but only17/256 output IDs match between arms, first
+difference at zero-based index2. The FP64/raw-source fixture passes; DS4 dot
+reduction differs from the accepted Spark MMA reduction. This is an end-to-end
+regression with changed routing, not an isolated measurement of each Q8 kernel
+or proof of a quality failure. The broad candidate is not promoted. Per-shape
+attribution remains necessary before rejecting individual projections; the
+import stays available for that evaluation, independently of prefill.
+
+The candidate source manifest and dispatch counters confirm the DS4 path for
+N16384/K2560 GDN, N13952/K2560 QSA and N248320/K2560 vocabulary head. The frozen
+binary still labels those bins `q8_ds4_raw`, although its compile-time branch
+consumes packed planes. That misleading label is now corrected to distinct
+`q8_ds4_packed`/`q8_ds4_packed_split8` IDs without changing kernel selection.
+Default CTest and candidate contract fixtures pass ASan/UBSan for this metadata
+correction. No rerun is claimed for the label-only source change.
+
+Evidence: `evidence/qwen38-ds4-packed-q8-model2048-20261013-r1/analysis.json`.
+Plan `bad37b2c81d62e079fb85964b585c0cbbd40cd80d424bd885e442e8bbae51c72`;
+candidate `009c0b0e9ad14ea325bf8aab09cffea57fa9f17e85bc7a06d86cce95cae9f4d4`;
+independent closure `ae80747fbdd2a91f751ae6477cf9b624b8c28abf3e4aef439e69f503d3487a74`.
+GPU58°C, fan step5/12, zero violations. The49 TG target remains unmet.
+
 ## SP07 follow-up: DS4 Q8 arithmetic over packed planes — October 13, 2026
 
 The current profile prioritizes joined GDN Q8 (6.785 ms/token), then other
@@ -20,12 +55,22 @@ and device guards, including column tails and the full joined/head shapes.
 This mode disables synthetic timing loops: it is a correctness fixture, not a
 replacement for the required complete fixed2048/chunk2048 model comparison.
 
-Status: source and fixture implemented; CUDA compilation/execution pending.
-The qualified automatic selector still uses its prior kernels. No performance
-gain or SP07 requalification is claimed. Next gate is the focused packed/raw
-GPU fixture, then complete runtime selection and a fixed2K comparison if it
-passes. The existing source raw-Q8 result does not establish performance for
-this different storage access pattern.
+CUDA build and all18 packed numerical cases now pass on `.158`: 3032 FP64
+oracle samples, exact raw-source output equality, unused scratch, graph replay
+and guarded output preservation. No synthetic timing loops ran. Evidence:
+`evidence/qwen38-ds4-packed-q8-20261013-r2/remote/qwen38-ds4-packed-q8-20261013-r2/packed-numeric.jsonl`.
+Plan `646ef0e864a9f4f24c11828d8f10234b276c598b2e9901661cdf73f70d13f994`;
+independent closure `3e6d4fd2713bd4f958fe21d726ea3cbced062e3fb527b2db721cce2936df0851`.
+The first plan stopped before admission on a CMake baseline hash mismatch;
+inspection identified only the already-explicit HC default difference. Its
+exit125 and independent closure remain retained, not overwritten.
+
+The same kernel is now connected to the complete C17 dense bridge through an
+internal diagnostic build definition. Selected-path metrics use the same shape
+predicate as CUDA enqueue. Guarded and unguarded decode share the imported
+path; prefill retains its prior selection. The accepted default is unchanged
+after the complete fixed2048/chunk2048 regression documented above. Numeric success alone
+is not a performance gain or text-quality qualification.
 
 ## SP15 fixed-2048 C1 submission attribution closed — October 13, 2026
 

@@ -754,6 +754,18 @@ static lie_status launch_ds4_q8(const lie_cuda_q8_0_mm_args *a,
     return cuda_result(cudaGetLastError(),e);
 }
 
+template<unsigned ROWS,bool OUTPUT_F32,bool GUARDED>
+static lie_status launch_ds4_q8_selected(const lie_cuda_q8_0_mm_args *a,
+    lie_cuda_span guard,unsigned warps,lie_error *e,bool force_raw) {
+#ifdef LIE_DS4_PACKED_Q8_CANDIDATE
+    if(!force_raw&&a->packed_codes.data)
+        return launch_ds4_q8<ROWS,OUTPUT_F32,GUARDED,true>(a,guard,warps,e);
+#else
+    (void)force_raw;
+#endif
+    return launch_ds4_q8<ROWS,OUTPUT_F32,GUARDED,false>(a,guard,warps,e);
+}
+
 template<bool OUTPUT_F32,bool GUARDED,bool DECODE>
 static lie_status enqueue(const lie_cuda_q8_0_mm_args *a,lie_cuda_span guard,lie_error *e,
     bool allow_cluster=true,bool allow_prefill=true,bool allow_k32=true,bool allow_ds4=true,
@@ -766,10 +778,10 @@ static lie_status enqueue(const lie_cuda_q8_0_mm_args *a,lie_cuda_span guard,lie
         const unsigned warps=force_ds4?lie_cuda_q8_0_mm_ds4_decode_warps(a):
             lie_cuda_q8_0_mm_ds4_decode_selected(a);
         if(warps) {
-            if(a->m==1u)return launch_ds4_q8<1u,OUTPUT_F32,GUARDED>(a,guard,warps,e);
-            if(a->m==2u)return launch_ds4_q8<2u,OUTPUT_F32,GUARDED>(a,guard,warps,e);
-            if(a->m<=4u)return launch_ds4_q8<4u,OUTPUT_F32,GUARDED>(a,guard,warps,e);
-            return launch_ds4_q8<8u,OUTPUT_F32,GUARDED>(a,guard,warps,e);
+            if(a->m==1u)return launch_ds4_q8_selected<1u,OUTPUT_F32,GUARDED>(a,guard,warps,e,force_ds4);
+            if(a->m==2u)return launch_ds4_q8_selected<2u,OUTPUT_F32,GUARDED>(a,guard,warps,e,force_ds4);
+            if(a->m<=4u)return launch_ds4_q8_selected<4u,OUTPUT_F32,GUARDED>(a,guard,warps,e,force_ds4);
+            return launch_ds4_q8_selected<8u,OUTPUT_F32,GUARDED>(a,guard,warps,e,force_ds4);
         }
     }
     if constexpr(DECODE)if(!allow_k32&&a->n>=TC_BN) {

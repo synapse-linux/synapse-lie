@@ -1,5 +1,28 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark packed Q8 complete fixed2K comparison — October 13, 2026
+
+Plan `bad37b2c81d62e079fb85964b585c0cbbd40cd80d424bd885e442e8bbae51c72`
+completed build, numerical gate and both original-model arms with exit0.
+Collected output hashes verify; independent closure
+`ae80747fbdd2a91f751ae6477cf9b624b8c28abf3e4aef439e69f503d3487a74`
+confirms two scans without owned process/container/compute clients, unchanged
+model metadata and released original66306:35395086 lease. GPU58°C/fan step5/12,
+zero violations. No `.157` use, model payload hash/conversion, foreign process
+termination, pending job/reservation or future grant.
+
+## Dedicated Spark packed Q8 numerical qualification — October 13, 2026
+
+Plan `646ef0e864a9f4f24c11828d8f10234b276c598b2e9901661cdf73f70d13f994`
+completed CUDA build and18 packed Q8 numeric/graph cases with exit0, under
+original66306:35395086 EX|NB custody. Collected output hash verifies; independent
+closure `3e6d4fd2713bd4f958fe21d726ea3cbced062e3fb527b2db721cce2936df0851`
+confirms two scans without owned processes/containers/compute clients, original
+model unchanged and lease released. The preceding r1 stopped before admission
+on a verified default-only CMake baseline difference; exit125 is retained.
+The following complete-model fixed2048 candidate window has its own frozen
+plan and admission. Neither closure grants future GPU use.
+
 ## Dedicated Spark current fixed-2048 profile — October 13, 2026
 
 Plan `2a86a70c8bd6bc35b8c16d4d0b5614ab9b0353c5b304abd9538e18c7ca8d3054`

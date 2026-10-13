@@ -127,12 +127,16 @@ static lie_status dense_dispatch_policy(const lie_cuda_qwen4exp_tensor_view *wei
         }
         const uint32_t ds4=use_q8_k64?0u:lie_cuda_q8_0_mm_ds4_decode_selected(&args);
         if(ds4) {rows=m<=2u?m:m<=4u?4u:8u;split=1u;}
-        const uint32_t path=ds4==8u?LIE_Q4_PATH_Q8_DS4_SPLIT8:
+        uint32_t path=ds4==8u?LIE_Q4_PATH_Q8_DS4_SPLIT8:
             ds4==4u?LIE_Q4_PATH_Q8_DS4:n<64u?LIE_Q4_PATH_Q8_SCALAR:
             mode==LIE_CUDA_QMM_PREFILL?LIE_Q4_PATH_Q8_PREFILL:
             args.packed_codes.data?LIE_Q4_PATH_Q8_PACKED_K32:
             (use_q8_k64||(!args.packed_codes.data&&!partials.data&&sizes.split_k>1u))?
                 LIE_Q4_PATH_Q8_K64:LIE_Q4_PATH_Q8_K32;
+#ifdef LIE_DS4_PACKED_Q8_CANDIDATE
+        if(ds4&&args.packed_codes.data)
+            path=ds4==8u?LIE_Q4_PATH_Q8_DS4_PACKED_SPLIT8:LIE_Q4_PATH_Q8_DS4_PACKED;
+#endif
         return recorded(weight,m,n,k,mode,path,reason,rows,split,output_f32,s);
     }
     if(guard)return fail(e,LIE_UNSUPPORTED,
