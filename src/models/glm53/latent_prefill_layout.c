@@ -23,5 +23,9 @@ lie_status lie_glm53_latent_prefill_plan_make(uint32_t position,uint32_t tokens,
     p.score_offset=(size_t)p.slice_tokens*64*512*2;
     p.stats_offset=p.score_offset+(size_t)p.slice_tokens*64*p.score_stride*4;
     p.workspace_bytes=p.stats_offset+(size_t)p.slice_tokens*64*2*4;
+#if LIE_GLM53_PV_PRECOMPUTE_PROBS
+    p.prob_offset=p.workspace_bytes;
+    p.workspace_bytes=p.prob_offset+(size_t)p.slice_tokens*64*p.score_stride*2;
+#endif
     *out=p;return LIE_OK;
 }

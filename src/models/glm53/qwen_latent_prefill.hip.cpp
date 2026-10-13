@@ -31,6 +31,26 @@ __global__ void narrow_scaled_query(const float *query,__half *narrowed,size_t c
     if(i<count)narrowed[i]=__float2half_rn(query[i]*0.0625f);
 }
 
+#if LIE_GLM53_PV_PRECOMPUTE_PROBS
+/* The two PV output-split CTAs use identical selected-key probabilities.
+ * Produce the same rounded half2 pair once, after QK has published scores
+ * and final per-head statistics; no extra score recomputation or reduction. */
+__global__ void prepare_pv_probabilities(const float *scores,const float *stats,
+    __half *probabilities,unsigned stride) {
+    const unsigned pair=blockIdx.x*blockDim.x+threadIdx.x;
+    if(pair>=stride/2)return;
+    const size_t head=blockIdx.y;
+    const size_t score_at=head*stride+(size_t)pair*2;
+    const float maximum=stats[head*2],sum=stats[head*2+1];
+    const float a=scores[score_at],b=scores[score_at+1];
+    const bool live=isfinite(maximum) && sum>0;
+    const float pa=live && isfinite(a)?__expf(a-maximum):0.0f;
+    const float pb=live && isfinite(b)?__expf(b-maximum):0.0f;
+    reinterpret_cast<__half2 *>(probabilities)[score_at/2]=
+        __floats2half2_rn(pa,pb);
+}
+#endif
+
 /* 32 heads share gathered K. Limit each QK reduction tile to64 dimensions
  * instead of holding512-dimensional fragments in registers. Original Qwen
  * fragment layout: lane&15 selects an A row/B column; accumulator i stores
@@ -141,7 +161,12 @@ __launch_bounds__(256,2)
 #endif
 __global__ void latent_pv(
     const __half *latent,const int32_t *selected,const float *scores,
-    const float *stats,float *out,unsigned position,unsigned stride) {
+    const float *stats,const __half *precomputed,float *out,unsigned position,unsigned stride) {
+#if LIE_GLM53_PV_PRECOMPUTE_PROBS
+    (void)scores;
+#else
+    (void)precomputed;
+#endif
     const unsigned tid=threadIdx.x,lane=tid&31,sub=lane&15,half=lane>>4,wave=tid>>5;
     const unsigned row=blockIdx.x,h0=(blockIdx.y/kPvOutputSplits)*kPvHeads;
     const unsigned d0=(blockIdx.y%kPvOutputSplits)*kPvOutputWidth;
@@ -168,6 +193,10 @@ __global__ void latent_pv(
         {
             unsigned head=tid/8,key=(tid&7)*2;
             size_t at=(size_t)row*64+h0+head;
+#if LIE_GLM53_PV_PRECOMPUTE_PROBS
+            *reinterpret_cast<__half2 *>(&probabilities[bank][head][key])=
+                *reinterpret_cast<const __half2 *>(precomputed+at*stride+start+key);
+#else
             float maximum=stats[at*2],sum=stats[at*2+1];
             float score0=scores[at*stride+start+key];
             float score1=scores[at*stride+start+key+1];
@@ -177,6 +206,7 @@ __global__ void latent_pv(
                 __expf(score1-maximum):0;
             *reinterpret_cast<__half2 *>(&probabilities[bank][head][key])=
                 __floats2half2_rn(probability0,probability1);
+#endif
         }
 #else
         for(unsigned i=tid;i<kPvHeads*16;i+=kPvThreads) {
@@ -253,6 +283,11 @@ extern "C" int lie_glm53_qwen_latent_prefill_launch(void *opaque,
     __half *narrowed=static_cast<__half *>(workspace);
     float *scores=reinterpret_cast<float *>(static_cast<unsigned char *>(workspace)+p.score_offset);
     float *stats=reinterpret_cast<float *>(static_cast<unsigned char *>(workspace)+p.stats_offset);
+#if LIE_GLM53_PV_PRECOMPUTE_PROBS
+    __half *probabilities=reinterpret_cast<__half *>(static_cast<unsigned char *>(workspace)+p.prob_offset);
+#else
+    __half *probabilities=nullptr;
+#endif
     for(unsigned offset=0;offset<p.tokens;offset+=p.slice_tokens) {
         unsigned n=p.tokens-offset;if(n>p.slice_tokens)n=p.slice_tokens;
         size_t count=(size_t)n*64*512;
@@ -263,10 +298,16 @@ extern "C" int lie_glm53_qwen_latent_prefill_launch(void *opaque,
             narrowed,static_cast<const __half *>(latent),selected+(size_t)offset*2051,
             scores,stats,p.position+offset,p.score_stride);
         rc=hipGetLastError();if(rc!=hipSuccess)return int(rc);
+#if LIE_GLM53_PV_PRECOMPUTE_PROBS
+        hipLaunchKernelGGL(glm53_qwen_latent::prepare_pv_probabilities,
+            dim3((p.score_stride/2+255)/256,n*64),dim3(256),0,stream,
+            scores,stats,probabilities,p.score_stride);
+        rc=hipGetLastError();if(rc!=hipSuccess)return int(rc);
+#endif
         hipLaunchKernelGGL(glm53_qwen_latent::latent_pv,
             dim3(n,(64/glm53_qwen_latent::kPvHeads)*glm53_qwen_latent::kPvOutputSplits),
             dim3(glm53_qwen_latent::kPvThreads),0,stream,
-            static_cast<const __half *>(latent),selected+(size_t)offset*2051,scores,stats,
+            static_cast<const __half *>(latent),selected+(size_t)offset*2051,scores,stats,probabilities,
             out+(size_t)offset*64*512,p.position+offset,p.score_stride);
         rc=hipGetLastError();if(rc!=hipSuccess)return int(rc);
     }

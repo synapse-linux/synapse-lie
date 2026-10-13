@@ -1,0 +1,88 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "candidate": {
+    "binary_bytes": 3709488,
+    "binary_sha256": "b2e519a2af0150244f11fa062a2729248db205aeda912a35305a60f2c2bc1a36",
+    "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-iq2-pair-bn128-q2-down-bn64-packed-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-fused-decode-mhc-apply-prefill-cfga608b0298736",
+    "device_image_sha256": "aa87d881718614a731cd0aa15665b1bc638755fb5ba1d65d9a5f2456dad590d7",
+    "functions": {
+      "latent_pv": {
+        "body_sha256": "6fde44a41435fb67ae15f7f29dfa91d764016eb3628db5dddb75a90204276650",
+        "bytes": 8012,
+        "resources": {
+          "group_segment_fixed_size": 30720,
+          "private_segment_fixed_size": 0,
+          "sgpr_count": 26,
+          "sgpr_spill_count": 0,
+          "vgpr_count": 91,
+          "vgpr_spill_count": 0
+        }
+      },
+      "latent_qk_stats": {
+        "body_sha256": "564ac3254e52db2fe2af9f3c78b27ffac6117a27899763a32b2cd83cad56fccb",
+        "bytes": 2536,
+        "resources": {
+          "group_segment_fixed_size": 23296,
+          "private_segment_fixed_size": 0,
+          "sgpr_count": 24,
+          "sgpr_spill_count": 0,
+          "vgpr_count": 104,
+          "vgpr_spill_count": 0
+        }
+      },
+      "prepare_pv_probabilities": {
+        "body_sha256": "b0fadeaddd3023311c9ae664b5dc74f352672fdee524136b18f26604522ea8d7",
+        "bytes": 392,
+        "resources": {
+          "group_segment_fixed_size": 0,
+          "private_segment_fixed_size": 0,
+          "sgpr_count": 14,
+          "sgpr_spill_count": 0,
+          "vgpr_count": 6,
+          "vgpr_spill_count": 0
+        }
+      }
+    }
+  },
+  "control": {
+    "binary_bytes": 3704656,
+    "binary_sha256": "792f9415b069b9417e6fe885f805873229b78e4444a2e4b6ad86dee8aaec214e",
+    "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-iq2-pair-bn128-q2-down-bn64-packed-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-fused-decode-mhc-apply-prefill-cfg92600f8b09e7",
+    "device_image_sha256": "640fd216720468f475e58f63c082e2511f967b0e1119ba9b10df158fda429b6e",
+    "functions": {
+      "latent_pv": {
+        "body_sha256": "381d0f1829beff84c621a5de5d44481107076d1c5d041b98bfc824bfe8b81fc1",
+        "bytes": 8236,
+        "resources": {
+          "group_segment_fixed_size": 30720,
+          "private_segment_fixed_size": 0,
+          "sgpr_count": 23,
+          "sgpr_spill_count": 0,
+          "vgpr_count": 93,
+          "vgpr_spill_count": 0
+        }
+      },
+      "latent_qk_stats": {
+        "body_sha256": "564ac3254e52db2fe2af9f3c78b27ffac6117a27899763a32b2cd83cad56fccb",
+        "bytes": 2536,
+        "resources": {
+          "group_segment_fixed_size": 23296,
+          "private_segment_fixed_size": 0,
+          "sgpr_count": 24,
+          "sgpr_spill_count": 0,
+          "vgpr_count": 104,
+          "vgpr_spill_count": 0
+        }
+      }
+    }
+  },
+  "extra_workspace_bytes_at_slice64": 17301504,
+  "gpu_executed": false,
+  "option_delta": {
+    "LIE_GLM53_PV_PRECOMPUTE_PROBS": [
+      "OFF",
+      "ON"
+    ]
+  },
+  "schema": "synapse-lie.glm53-pv-precompute-codegen.v1"
+}

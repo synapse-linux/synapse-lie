@@ -714,6 +714,11 @@ lie_status lie_glm53_gpu_dsa_sparse_batch(lie_glm53_gpu *g,
     CHECK(lie_glm53_latent_prefill_plan_make(p,t,cap,&plan,e)==LIE_OK);
     CHECK(t>16 && p+t>2048 && !g->routes_buffer);
     CHECK(b[GB_EXPERT]->bytes>=plan.workspace_bytes);
+#if LIE_GLM53_PV_PRECOMPUTE_PROBS
+    CHECK(plan.prob_offset>=plan.stats_offset+(size_t)plan.slice_tokens*64*2*4);
+    CHECK(plan.workspace_bytes-plan.prob_offset==
+        (size_t)plan.slice_tokens*64*plan.score_stride*2);
+#endif
     ++sparse_calls;GO("sparse_prefill");
     if(inject_sparse)return LIE_BACKEND_FAILED;
     lie_status status=lie_glm53_gpu_dsa_batch(g,b,latent,pool,tail,tail_history,norm,bias,ape,p,t,cap,e);
