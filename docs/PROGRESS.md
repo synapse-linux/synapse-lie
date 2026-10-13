@@ -12523,3 +12523,24 @@ External verification exited 0 with empty KFD and ports 8000/19880, two
 empty owned-process scans, unchanged model metadata and all five original
 locks reacquired/released. No GLM `.157` job or future grant remains.
 [Matched result](../config/glm53-q8-bk4-recheck-core16k-157-20261013-r1-results.json).
+
+### GLM original-IQ2 activation XOR layout screen — 2026-10-13
+
+The opt-in Kyojin-style XOR swizzle of the paired IQ2 BM128/BN128 activation
+LDS stage compiled on `.155` with only the selected device specialization's
+opcode/resource signature changed. Its unpadded stage uses 41,984 rather
+than 42,240 LDS bytes, 146 rather than 143 VGPR, and no private scratch.
+The `.157` original-Q2 16K C1/chunk2048/TG128/cache-off/no-MTP ABBA window
+completed four model requests and independent review with exit 0. All 47
+artifact hashes verify. Whole-request PP fell **468.093→453.039 tok/s
+(−3.216%)**, with both XOR samples below both controls. Ordinary AR TG was
+**14.479→14.475 tok/s**, consistent with its unchanged one-token dispatch.
+All four 128-token output-ID sequences match; quality is diagnostic. The
+option remains OFF. Strong closure SHA256 is
+`2806fc14c933661abbbb8549404afc0038c39410f8d08afae6556c0cf4730d89`;
+five-FD release SHA256 is
+`170fbf7fb832f08bc11c6718a48bc50f88ba98120a8c457ef96a5e6789121758`.
+The external post-release check exited 0 with two empty owned-process scans,
+empty KFD, free ports 8000/19880, unchanged model stat and all five locks
+free. There is no GLM `.157` job or future grant.
+[Matched result](../config/glm53-iq2-act-xor-core16k-157-20261013-r1-results.json).

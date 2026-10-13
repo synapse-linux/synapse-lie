@@ -6683,3 +6683,18 @@ and groups absent in two scans, KFD empty, 8000/19880 free, unchanged model
 stat and all five original leases reacquired/released. START and FINE reached
 Q2 through `codex queue`; there is no GLM job, FD, lease, waiter, reservation
 or future grant on `.157`. [Result](../config/glm53-q8-bk4-bn64-core16k-157-20261013-r1-results.json).
+
+GLM's later `glm53-iq2-act-xor-core16k-157-20261013-r1` used frozen plan
+SHA256 `ea5be9d54b88ce7efcb3ea42aba1fad984e4f5f8b9eb26f2d52287d74a4e6dc9`.
+The five original FDs were held before stage; two masked preflights, four
+original-model 16K ABBA requests and independent review exited 0. All 47
+collected hashes verify locally. Matched PP was 468.093→453.039 tok/s and
+AR TG was 14.479→14.475 tok/s. Strong closure SHA256 is
+`2806fc14c933661abbbb8549404afc0038c39410f8d08afae6556c0cf4730d89`;
+five-FD release SHA256 is
+`170fbf7fb832f08bc11c6718a48bc50f88ba98120a8c457ef96a5e6789121758`.
+The external checker exited 0: two empty owned-process scans, empty KFD,
+ports 8000/19880 free, unchanged model stat and all five original locks
+reacquired/released. No GLM job, FD, lease, waiter, reservation or future
+grant remains on `.157`. A later window needs fresh admission.
+[Result](../config/glm53-iq2-act-xor-core16k-157-20261013-r1-results.json).

@@ -1,0 +1,52 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-iq2-act-xor-core16k-result.v1",
+  "run_id": "glm53-iq2-act-xor-core16k-157-20261013-r1",
+  "source_commit": "295f2bce",
+  "plan_sha256": "ea5be9d54b88ce7efcb3ea42aba1fad984e4f5f8b9eb26f2d52287d74a4e6dc9",
+  "geometry": "Original antirez GLM Q2, 16384 physical IDs, context16512, C1, chunk2048, AR TG128, cache0, no MTP; ABBA, two requests per arm",
+  "physical_ids_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5",
+  "control_binary_sha256": "e49f49611b90f7b2e8226ec7c601faf5e071a9bab7717071213ca7bf58d59ea8",
+  "candidate_binary_sha256": "ab538a4e5f09dffff5965988592bb86235d16438b4762b4de8d7ed8842be132b",
+  "sample_order": ["control-a", "candidate-a", "candidate-b", "control-b"],
+  "sample_rates": {
+    "control-a": {"prefill_tps": 469.4723793434048, "decode_tps": 14.480473085155706},
+    "candidate-a": {"prefill_tps": 453.4762551937356, "decode_tps": 14.477213128256992},
+    "candidate-b": {"prefill_tps": 452.6026561621913, "decode_tps": 14.47331259022319},
+    "control-b": {"prefill_tps": 466.7222872526453, "decode_tps": 14.478050194406242}
+  },
+  "aggregate": {
+    "control": {"prefill_tps": 468.09329407051314, "decode_tps": 14.479261538422222},
+    "candidate": {"prefill_tps": 453.03903453624037, "decode_tps": 14.475262596478075}
+  },
+  "candidate_delta_percent": {"prefill_percent": -3.2160810088437186, "decode_percent": -0.027618410880525524},
+  "numerical_diagnostic": {
+    "cross_arm_output_ids_equal": true,
+    "output_tokens_per_request": 128,
+    "output_id_sha256_all_samples": "301103249240fa952383221bad161e6289ac8124bc1578b517f36eaa5bf8ddb2",
+    "quality_gate_used": false
+  },
+  "static_isa": {
+    "selected_iq2_bm128_bn128_vgpr_control": 143,
+    "selected_iq2_bm128_bn128_vgpr_candidate": 146,
+    "selected_iq2_bm128_bn128_lds_bytes_control": 42240,
+    "selected_iq2_bm128_bn128_lds_bytes_candidate": 41984,
+    "private_segment_bytes": 0,
+    "source": "config/glm53-iq2-act-xor-codegen-20261013-r1.json"
+  },
+  "collection_inventory_entries": 47,
+  "collection_hashes_verified_locally": true,
+  "collection_sha256": "755b58ee25275405bcebb79d74668d7466b76dbea58072efd6a4be34f9f66587",
+  "archive_sha256": "763ed5596d8026da2a9be7fd68248531d04a46b19605db421c383a3a331fa6d7",
+  "archive_bytes": 26390,
+  "remote_runner_exit_code": 0,
+  "review_exit_code": 0,
+  "independent_review_passed": true,
+  "strong_closure_sha256": "2806fc14c933661abbbb8549404afc0038c39410f8d08afae6556c0cf4730d89",
+  "release_sha256": "170fbf7fb832f08bc11c6718a48bc50f88ba98120a8c457ef96a5e6789121758",
+  "external_release_check_exit_code": 0,
+  "five_original_locks_reacquired_and_released": 5,
+  "future_grant": false,
+  "decision": "Keep LIE_GLM53_IQ2_ACT_XOR OFF in the selected profile. Both XOR requests are below both controls for whole-request prefill; the unchanged one-token decode path is flat. Retain the opt-in source for reproducibility, without promotion.",
+  "limits": "Two original-weight requests per arm at 16K establish a negative isolated screen, not a long-context curve. Matching output IDs are diagnostic and do not establish numerical equivalence at all inputs. Static ISA counts do not measure bank conflicts."
+}
