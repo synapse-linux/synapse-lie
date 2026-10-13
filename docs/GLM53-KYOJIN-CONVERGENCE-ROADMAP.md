@@ -235,6 +235,14 @@ screen; do not re-run a workload just to repair its local evidence path.
    Kyojin's per-shape rocBLAS solution search remains untested, but its
    cited 20–35% gains for EXL3 shapes would save only 0.619–1.083 s if
    they transferred directly to this 3.096 s GEMM; do not assume they do.
+   The diagnostic 1.255 s dense-path deficit would require a **40.5%**
+   improvement in that GEMM for tuning alone to break even with selected
+   W8A8. Even a hypothetical 35% library win plus the measured upper bound
+   of 0.102 s saved by a 2 GiB stable reconstruction cache still leaves
+   about 0.07 s of the deficit. This does not rule out a stronger rocBLAS
+   solution, but it puts a bounded solution probe behind the larger current
+   IQ2 and DSA costs; do not spend a full original-model ABBA window on a
+   solution that misses the operator-level break-even threshold.
    Kyojin's EXL3 representation and
    rates are not a prediction for Q8_0.
    Kyojin also has an opt-in prefill reconstruction cache (`hadP`, default
@@ -263,6 +271,13 @@ screen; do not re-run a workload just to repair its local evidence path.
    split-output difference with a bounded register/LDS cost. Index scores and sparse selected
    keys grow differently from dense matrix work; carry the winning shape only
    across contexts where it remains faster.
+   The opt-in LIE `PV_OSPLIT2` transfer now splits the 512-wide latent PV
+   output between two CTAs while keeping the saved score/statistics pass and
+   selected-key order. The matched gfx1151 static audit reduces sparse-PV
+   VGPR **137→93** and LDS **55,296→30,720 bytes** with no spill; it doubles
+   probability staging. These resource counts do not establish throughput.
+   Qualify its full-request PP and AR TG on physical 16K before promotion,
+   then check whether its behavior changes at 128K.
 6. **Measured Q2 transfer:** the original-Q2 down half-output/ordered-combine
    boundary cuts logical producer/consumer traffic at each full 2K chunk from
    256 to 128 MiB and raised matched 16K PP **459.889→465.825 tok/s

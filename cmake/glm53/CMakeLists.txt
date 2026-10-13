@@ -113,6 +113,7 @@ option(LIE_GLM53_PV_SUM_IN_PV "Experimental sparse attention PV normalization re
 option(LIE_GLM53_PV_PACKED_PROBS "Experimental paired F16 sparse PV probability stores" OFF)
 option(LIE_GLM53_PV_HEAD64 "Experimental shared-value sparse PV for all 64 heads" OFF)
 option(LIE_GLM53_PV_LDS_DOUBLE "Experimental double-buffered sparse PV LDS staging" OFF)
+option(LIE_GLM53_PV_OSPLIT2 "Experimental prefill-only split of the sparse PV output dimension" OFF)
 if(LIE_GLM53_MTP AND (NOT LIE_GLM53_BENCH OR NOT LIE_GLM53_BATCH_PREFILL))
   message(FATAL_ERROR "GLM MTP admission requires the owned benchmark and batched target path")
 endif()
@@ -366,6 +367,11 @@ if(LIE_GLM53_PV_LDS_DOUBLE AND
 endif()
 if(LIE_GLM53_PV_PACKED_PROBS AND LIE_GLM53_PV_SUM_IN_PV)
   message(FATAL_ERROR "Choose one sparse PV probability experiment")
+endif()
+if(LIE_GLM53_PV_OSPLIT2 AND
+   (NOT LIE_GLM53_BATCH_PREFILL OR NOT LIE_GLM53_PV_HEAD64 OR
+    NOT LIE_GLM53_PV_LDS_DOUBLE OR NOT LIE_GLM53_PV_PACKED_PROBS))
+  message(FATAL_ERROR "Sparse PV output split requires batched prefill, head64, double LDS and packed probabilities")
 endif()
 if(LIE_GLM53_BATCH_PREFILL AND
    (NOT LIE_GLM53_QWEN_MMQ OR NOT LIE_GLM53_GPU_SCOPES_PREFILL))
@@ -635,7 +641,8 @@ if(LIE_GLM53_HIP)
       LIE_GLM53_PV_SUM_IN_PV=$<BOOL:${LIE_GLM53_PV_SUM_IN_PV}>
       LIE_GLM53_PV_PACKED_PROBS=$<BOOL:${LIE_GLM53_PV_PACKED_PROBS}>
       LIE_GLM53_PV_HEAD64=$<BOOL:${LIE_GLM53_PV_HEAD64}>
-      LIE_GLM53_PV_LDS_DOUBLE=$<BOOL:${LIE_GLM53_PV_LDS_DOUBLE}>)
+      LIE_GLM53_PV_LDS_DOUBLE=$<BOOL:${LIE_GLM53_PV_LDS_DOUBLE}>
+      LIE_GLM53_PV_OSPLIT2=$<BOOL:${LIE_GLM53_PV_OSPLIT2}>)
     target_link_libraries(lie_glm53_qwen_latent PRIVATE lie_glm53)
     target_link_libraries(lie_glm53_gpu PRIVATE lie_glm53_qwen_latent)
     set(glm_kda_chunk_port "${LIE_ROOT}/.deps/glm53-kda-chunk-kernels-v1")

@@ -1,5 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM sparse-PV output split candidate — 2026-10-13
+
+Kyojin's opt-in output split has been adapted to LIE's native sparse-PV
+prefill without changing QK/statistics or one-token decode. The experimental
+`LIE_GLM53_PV_OSPLIT2` option is OFF in the selected profile. Two GPU-masked
+Release builds differ only in that option; focused batch-graph and
+executor-contract CTests pass. Static gfx1151 codegen for `latent_pv`
+changes from 137 VGPR/55,296 LDS bytes to 93 VGPR/30,720 LDS bytes, with
+zero spills. The candidate duplicates score/probability staging across its
+two output partitions. Original-model PP/TG evidence is pending; static
+resources alone are not a performance result.
+[Codegen receipt](../config/glm53-pv-osplit2-codegen-20261013-r1.json).
+
 ## GLM paired-IQ2 F16 middle screen — 2026-10-13
 
 An opt-in prefill-only variant writes the paired original-IQ2 SwiGLU middle

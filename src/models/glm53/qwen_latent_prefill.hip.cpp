@@ -18,9 +18,11 @@ static constexpr unsigned kPvHeads=32,kPvThreads=256;
 #endif
 static constexpr unsigned kPvWaves=kPvThreads/32;
 static constexpr unsigned kPvHeadBlocks=kPvHeads/16;
-static constexpr unsigned kPvDimTiles=32/kPvWaves;
+static constexpr unsigned kPvOutputSplits=LIE_GLM53_PV_OSPLIT2?2:1;
+static constexpr unsigned kPvOutputWidth=512/kPvOutputSplits;
+static constexpr unsigned kPvDimTiles=kPvOutputWidth/(kPvWaves*16);
 static constexpr unsigned kPvLdsBanks=LIE_GLM53_PV_LDS_DOUBLE?2:1;
-static_assert(kPvHeadBlocks*kPvDimTiles==8);
+static_assert(kPvHeadBlocks*kPvDimTiles==8/kPvOutputSplits);
 
 /* QK reuses each query across all 64-key blocks. Match the original scaled
  * F32-to-F16 rounding once per slice, before the key loop. */
@@ -141,21 +143,22 @@ __global__ void latent_pv(
     const __half *latent,const int32_t *selected,const float *scores,
     const float *stats,float *out,unsigned position,unsigned stride) {
     const unsigned tid=threadIdx.x,lane=tid&31,sub=lane&15,half=lane>>4,wave=tid>>5;
-    const unsigned row=blockIdx.x,h0=blockIdx.y*kPvHeads,visible=position+row+1;
+    const unsigned row=blockIdx.x,h0=(blockIdx.y/kPvOutputSplits)*kPvHeads;
+    const unsigned d0=(blockIdx.y%kPvOutputSplits)*kPvOutputWidth;
+    const unsigned visible=position+row+1;
     const unsigned count=visible<=2048?visible:2051;
     selected+=(size_t)row*2051;
     /* Bank i is not reused until i+2. The barrier before each WMMA also
      * retires every thread's reads of i-1 before i-1 can be written again. */
     __shared__ __half probabilities[kPvLdsBanks][kPvHeads][24];
-    __shared__ __half values[kPvLdsBanks][512][24];
+    __shared__ __half values[kPvLdsBanks][kPvOutputWidth][24];
 #if LIE_GLM53_PV_SUM_IN_PV
     __shared__ float denominators[kPvHeads];
     if(tid<kPvHeads)denominators[tid]=0;
     __syncthreads();
 #endif
-    /* Both head halves use the same gathered value tile. Doubling waves
-     * halves the dimension tiles per lane, so accumulator vectors per lane
-     * remain eight in either launch geometry. */
+    /* Output splits repeat probability staging but own disjoint latent
+     * dimensions. Each CTA holds fewer WMMA accumulators and value rows. */
     v8f acc[kPvHeadBlocks][kPvDimTiles]={};
     for(unsigned start=0;start<count;start+=16) {
         const unsigned bank=(start/16)&(kPvLdsBanks-1);
@@ -198,12 +201,12 @@ __global__ void latent_pv(
 #endif
         /* 16-byte global loads are contiguous within each latent row;
          * the padded LDS transpose feeds the B fragments directly. */
-        for(unsigned i=tid;i<16*64;i+=kPvThreads) {
-            unsigned key=i/64,d=(i%64)*8;
+        for(unsigned i=tid;i<16*(kPvOutputWidth/8);i+=kPvThreads) {
+            unsigned key=i/(kPvOutputWidth/8),d=(i%(kPvOutputWidth/8))*8;
             int32_t id=start+key<count?selected[start+key]:-1;
             uint4 packed=make_uint4(0,0,0,0);
             if(id>=0 && (unsigned)id<visible)
-                packed=*reinterpret_cast<const uint4 *>(latent+(size_t)id*512+d);
+                packed=*reinterpret_cast<const uint4 *>(latent+(size_t)id*512+d0+d);
             const __half *v=reinterpret_cast<const __half *>(&packed);
 #pragma unroll
             for(unsigned j=0;j<8;++j)values[bank][d+j][key]=v[j];
@@ -233,7 +236,8 @@ __global__ void latent_pv(
 #endif
 #pragma unroll
             for(unsigned t=0;t<kPvDimTiles;++t)
-                out[at*512+(wave+t*kPvWaves)*16+sub]=isfinite(maximum) && sum>0?acc[rb][t][i]/sum:0;
+                out[at*512+d0+(wave+t*kPvWaves)*16+sub]=
+                    isfinite(maximum) && sum>0?acc[rb][t][i]/sum:0;
         }
     }
 }
@@ -260,7 +264,7 @@ extern "C" int lie_glm53_qwen_latent_prefill_launch(void *opaque,
             scores,stats,p.position+offset,p.score_stride);
         rc=hipGetLastError();if(rc!=hipSuccess)return int(rc);
         hipLaunchKernelGGL(glm53_qwen_latent::latent_pv,
-            dim3(n,64/glm53_qwen_latent::kPvHeads),
+            dim3(n,(64/glm53_qwen_latent::kPvHeads)*glm53_qwen_latent::kPvOutputSplits),
             dim3(glm53_qwen_latent::kPvThreads),0,stream,
             static_cast<const __half *>(latent),selected+(size_t)offset*2051,scores,stats,
             out+(size_t)offset*64*512,p.position+offset,p.score_stride);
