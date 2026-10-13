@@ -17,7 +17,23 @@ extern "C" {
  * only the physical K blocks; callers retain the logical down width.
  * Row order inside planes follows Geo's 32 lanes: row=j*8+lane/4,
  * fragment=lane%4. This permits contiguous lane/quad loads in SP03/04/06. */
-typedef enum { LIE_EXPERT_PACK_IQ2_PAIR=1, LIE_EXPERT_PACK_Q2_DOWN=2 } lie_expert_pack_kind;
+/* Expanded IQ2 is a distinct transient representation, not Q4 quantization.
+ * Each12416-byte tile retains the exact4224-byte SP02 prefix, then8192 bytes
+ * of decoded signed-magnitude nibbles. For each group32, gate/up matrix and
+ * row,16 bytes encode32 weights: magnitude selector0/1/2 ->8/25/43, sign
+ * in bit2. Bit3 of the first four nibbles repeats the four group-scale bits;
+ * other bit3 positions are zero. Original scale fields remain in the prefix.
+ * This allows table-free DS4-style four-value decode and exact byte inverse.
+ * Existing consumers must not interpret this kind as the4224-byte format. */
+typedef enum {
+    LIE_EXPERT_PACK_IQ2_PAIR=1,
+    LIE_EXPERT_PACK_Q2_DOWN=2,
+    LIE_EXPERT_PACK_IQ2_PAIR_EXPANDED=3
+} lie_expert_pack_kind;
+enum {
+    LIE_EXPERT_IQ2_TILE_BYTES=4224,
+    LIE_EXPERT_IQ2_EXPANDED_TILE_BYTES=12416
+};
 typedef struct {
     uint32_t kind,n,k,logical_k,blocks_k,tiles_n;
     uint64_t source_bytes,packed_bytes,host_staging_bytes;

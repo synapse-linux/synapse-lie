@@ -15,6 +15,29 @@ __device__ __forceinline__ unsigned load32(const uint8_t *p) {
     return (unsigned)s[0]|((unsigned)s[1]<<16u);
 }
 
+// Four-value operand for the distinct LIE_EXPERT_PACK_IQ2_PAIR_EXPANDED
+// representation. Same DS4 value4 output and original scale arithmetic;
+// a register byte-permute replaces data-dependent IQ2 grid/sign table loads.
+// Callers must pass the expanded expert base and an i divisible by4.
+// Kept separate until typed owner/dispatch integration is complete.
+__device__ __forceinline__ float4 expert_value4_expanded(
+    const uint8_t *packed,unsigned row,unsigned i,unsigned physical_k,unsigned matrix) {
+    const unsigned j=i%256u,blocks=physical_k/256u;
+    const uint8_t *tile=packed+((uint64_t)(row/32u)*blocks+i/256u)*12416u;
+    const uint8_t *scale=tile+(matrix*32u+row%32u)*2u;
+    const uint8_t *codes=tile+4224u+((j/32u*2u+matrix)*32u+row%32u)*16u;
+    const unsigned header=*(const uint16_t *)codes;
+    const unsigned group_scale=((header>>3u)&1u)|((header>>6u)&2u)|
+        ((header>>9u)&4u)|((header>>12u)&8u);
+    const float d=__half2float(*(const __half *)scale)*(.5f+group_scale)*.25f;
+    const unsigned nibbles=*(const uint16_t *)(codes+(j%32u)/2u);
+    const unsigned magnitudes=__byte_perm(0x002b1908u,0u,nibbles&0x3333u);
+    const unsigned signs=__byte_perm(0x00000100u,0u,(nibbles>>2u)&0x1111u);
+    const unsigned values=(magnitudes^(signs*255u))+signs;
+    return make_float4(d*(float)(int8_t)values,d*(float)(int8_t)(values>>8u),
+        d*(float)(int8_t)(values>>16u),d*(float)(int8_t)(values>>24u));
+}
+
 // Decode the same four consecutive source weights as upstream. Only their
 // address changes when SP02's lossless pair/down sidecar replaces raw blocks.
 template<bool IQ2,bool PACKED>

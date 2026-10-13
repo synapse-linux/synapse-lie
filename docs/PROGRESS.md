@@ -2,6 +2,49 @@
 
 # Development progress
 
+## SP06 lossless expanded IQ2 operand representation — October 13, 2026
+
+Added the distinct C17 pack kind `LIE_EXPERT_PACK_IQ2_PAIR_EXPANDED`.
+Each12416-byte tile preserves the exact4224-byte SP02 prefix and appends
+8192 bytes of signed-magnitude nibbles. Selectors0/1/2 mean exactly8/25/43,
+with the original sign in bit2. The spare bit3 of the first four nibbles
+repeats the four group-scale bits, allowing the reader to skip the original
+ID/auxiliary plane. Native F16 scale bits and original group-scale fields
+are preserved. No tensor file conversion, requantization, CPU model forward
+or default-format change is involved.
+
+The intended runtime adaptation retains the pinned DS4 `moe_mv/value4`
+four-value traversal and reduction, while moving IQ2 grid/sign expansion
+to the owned packing step. `ds4_spark_moe_decode.cuh::expert_value4_expanded`
+now constructs four signed magnitudes with register byte permutes and applies
+the unchanged source scale arithmetic. It is implemented but not yet built
+or selected. Other consumers must receive the explicit new pack kind; an
+old4224-byte tile must never be inferred to have the expanded representation.
+
+Host ASan/UBSan checks pass exact original-byte inversion and expanded
+coefficient identity, including the Cartesian product of256 grid indices
+and128 seven-bit sign patterns, parity signs, both matrices, all byte-field
+values, row/block boundaries, invalid layouts and extent overflow. A null
+layout is now rejected before the packer accesses its fields. These are
+codec fixtures only, not inference or GPU performance evidence.
+
+For512 experts and48 layers, replacing the old gate/up packed allocation
+adds40,265,318,400 bytes (37.5 GiB). Preliminary accounting against the latest
+full-path plan yields100,445,592,492 known device bytes and102,009,365,392
+known unified/shared bytes, before any additional workspace. This is not
+runtime admission: owner budget/loading/retirement must distinguish original
+source bytes from larger packed-resident bytes. Reusing the original prefix
+for prefill avoids retaining a second full old packed allocation.
+
+Remaining integration in this same SP06 follow-up: explicit layout propagation
+and span checks, owner allocation/accounting, prefill global tile stride
+while retaining its compact shared stage, decode launch selection, and then
+one combined GPU numeric/full fixed2048 comparison. No intermediate full-model
+benchmark is warranted while those pieces are disconnected. Evidence:
+`evidence/qwen38-iq2-expanded-codec-20261013-r1/`. Stable SP01–SP18 numbering
+and the49 tok/s objective are unchanged.
+
+
 ## SP07 native BF16 pair adaptation qualified — October 13, 2026
 
 The `qmm_frag.cuh::pair` exponent/subtract method from the pinned Spark
