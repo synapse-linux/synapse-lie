@@ -26,9 +26,11 @@ def main():
     changed = {name.rsplit("/", 1)[-1] for name in pair["control"]["objects_sha256"]
                if pair["control"]["objects_sha256"][name] !=
                   pair["candidate"]["objects_sha256"][name]}
-    if changed != {"session.c.o", "core-bench-chunk.c.o", "lie-bench-chunk.c.o",
-                   "state-bench.c.o"}:
+    if changed != {"session.c.o", "qwen_mmq.hip.cpp.o", "core-bench-chunk.c.o",
+                   "lie-bench-chunk.c.o", "state-bench.c.o"}:
         raise ValueError("object-code delta differs from KDA dispatch and build identity")
+    if not receipt.get("identical_generated_q4k_mmq_overlay_sha256"):
+        raise ValueError("matched Q4_K numerical source overlay is not pinned")
     for arm in ("control", "candidate"):
         if (pair[arm]["binary_sha256"] != plan["binaries"][arm]["sha256"] or
                 pair[arm]["build_id"] != plan["binaries"][arm]["build_id"]):
