@@ -12,6 +12,9 @@ use the selected BN128 tile. At chunk2048 it halves CTA count and
 logical repeated weight reads for the two reached 34-MiB Q8 matrices. No GPU
 run or throughput claim has been made. The current matched 16K checkpoint
 remains 481.909 prefill and about 15.1 AR decode tok/s.
+The physical-16K ABBA plan and independent receipt reviewer are prepared as
+a non-executable draft pending the current Q2 `.157` strong closure and a new
+five-original-FD admission.
 
 ## GLM sparse-PV four-wave candidate prepared — 2026-10-13
 

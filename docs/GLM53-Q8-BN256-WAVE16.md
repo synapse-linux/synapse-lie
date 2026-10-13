@@ -53,3 +53,7 @@ prefill and AR TG from canonical durations and retain any gain only for the
 phase it improves. BN128 sixteen-wave remains an independent candidate; the
 BN256 screen should determine whether the larger reuse opportunity warrants
 integration before spending a second window on wave ownership alone.
+The [locally validated draft plan](../config/glm53-q8-bn256-wave16-core16k-157-20261013-r1-draft.json)
+pins the binaries, physical token IDs and independent reviewer. It is marked
+non-executable until the live predecessor, registry, model witness and five-FD
+admission have been refreshed and the plan has been frozen.
