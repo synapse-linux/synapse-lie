@@ -945,6 +945,9 @@ if(BUILD_TESTING)
     LIE_GLM53_MTP_PRIME_NORMS=$<BOOL:${LIE_GLM53_MTP_PRIME_NORMS}>
     LIE_GLM53_MTP_VERIFY_BATCH_HEAD=$<BOOL:${LIE_GLM53_MTP_VERIFY_BATCH_HEAD}>)
   add_test(NAME glm53_executor_contract COMMAND test_glm53_executor_contract)
+  add_test(NAME glm53_mtp_burst_trace COMMAND "${Python3_EXECUTABLE}"
+    "${LIE_ROOT}/tests/glm53_mtp_burst_trace_test.py"
+    "$<TARGET_FILE:test_glm53_executor_contract>")
   set_tests_properties(glm53_gguf_parser glm53_binding_state PROPERTIES TIMEOUT 120)
   set_tests_properties(glm53_session_lifetime PROPERTIES TIMEOUT 120)
   add_executable(test_glm53_batch_graph "${LIE_ROOT}/src/models/glm53/session.c"

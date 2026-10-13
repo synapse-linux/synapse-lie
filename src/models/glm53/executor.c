@@ -15,6 +15,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
+#include <time.h>
 #ifndef LIE_GLM53_BATCH_PREFILL
 #define LIE_GLM53_BATCH_PREFILL 0
 #endif
@@ -82,6 +83,11 @@ static int32_t greedy_token(const float *logits,uint32_t vocab) {
     int32_t best=0;
     for(uint32_t i=1;i<vocab;++i)if(logits[i]>logits[best])best=(int32_t)i;
     return best;
+}
+static uint64_t mtp_clock_ns(void) {
+    struct timespec now={0};
+    (void)clock_gettime(CLOCK_MONOTONIC,&now);
+    return (uint64_t)now.tv_sec*1000000000u+(uint64_t)now.tv_nsec;
 }
 static uint64_t mtp_gpu_extra_bytes(uint32_t context) {
     const uint64_t target_checkpoints=34u*(9u*8192u*4u+64u*128u*128u*4u)+
@@ -454,11 +460,20 @@ static lie_status sequence_decode_mtp_burst(lie_sequence *s,uint32_t limit,
 
     const uint32_t draft_limit=limit>1u?
         (limit-1u<s->model->mtp_drafts?limit-1u:s->model->mtp_drafts):0u;
+    const char *trace_env=getenv("LIE_GLM53_MTP_BURST_TRACE");
+    const int trace=trace_env && trace_env[0]=='1' && trace_env[1]=='\0';
+    const uint64_t trace_start=trace?mtp_clock_ns():0;
+    uint64_t draft_begin_end=0,draft_end=0,verify_end=0,match_end=0;
+    uint64_t commit_end=0,correction_end=0,reconcile_end=0;
+    const size_t input_position=s->tokens;
+    const char *trace_stage="draft_begin";
     uint32_t draft_count=0;
     int32_t proposals[LIE_GLM53_MTP_MAX_DRAFT]={0};
     lie_mtp_outcome result={.status=LIE_OK};
     status=lie_glm53_session_mtp_draft_begin(s->session,e);
     if(status!=LIE_OK)goto failed;
+    if(trace)draft_begin_end=mtp_clock_ns();
+    trace_stage="draft";
     for(uint32_t i=0;i<draft_limit;++i) {
         const int32_t input_token=i?proposals[i-1]:s->prefix[s->tokens-1];
         const float *input_hidden=i?s->mtp_step_hidden:NULL;
@@ -471,7 +486,9 @@ static lie_status sequence_decode_mtp_burst(lie_sequence *s,uint32_t limit,
         draft_count=i+1u;
         if(lie_glm53_is_stop(s->model->weights,(uint32_t)proposals[i]))break;
     }
+    if(trace)draft_end=mtp_clock_ns();
 
+    trace_stage="verify";
     if(draft_count) {
         status=lie_glm53_session_prefill_mtp_verify(s->session,proposals,draft_count,
             s->mtp_target_tokens,LIE_GLM53_MTP_MAX_DRAFT,s->mtp_target_hidden,
@@ -479,6 +496,7 @@ static lie_status sequence_decode_mtp_burst(lie_sequence *s,uint32_t limit,
         if(status!=LIE_OK)goto failed;
         result.drafted=draft_count;
     }
+    if(trace)verify_end=mtp_clock_ns();
 
     uint32_t accepted=0;
     int32_t extra_token=-1;
@@ -506,7 +524,9 @@ static lie_status sequence_decode_mtp_burst(lie_sequence *s,uint32_t limit,
         if(lie_glm53_is_stop(s->model->weights,(uint32_t)extra_token))stop=1;
     }
     result.accepted=accepted;
+    if(trace)match_end=mtp_clock_ns();
 
+    trace_stage="commit";
     if(draft_count) {
         status=lie_glm53_session_mtp_commit_prefix(s->session,accepted,e);
         if(status!=LIE_OK) {
@@ -515,7 +535,9 @@ static lie_status sequence_decode_mtp_burst(lie_sequence *s,uint32_t limit,
             goto failed;
         }
     }
+    if(trace)commit_end=mtp_clock_ns();
 
+    trace_stage="correction";
     if(extra_token>=0 && !stop) {
         status=lie_glm53_session_prefill_mtp_capture(s->session,&extra_token,1,
             s->logits,vocab,s->mtp_target_hidden+(size_t)accepted*GLM53_HIDDEN,
@@ -524,10 +546,14 @@ static lie_status sequence_decode_mtp_burst(lie_sequence *s,uint32_t limit,
         if(status!=LIE_OK)goto failed;
         result.tokens[result.emitted++]=extra_token;
     }
+    if(trace)correction_end=mtp_clock_ns();
+    trace_stage="reconcile";
     result.stop=(uint32_t)stop;
     status=lie_glm53_session_mtp_reconcile_verified(s->session,result.tokens,
         result.emitted,s->mtp_target_hidden,(size_t)result.emitted*GLM53_HIDDEN,e);
     if(status!=LIE_OK)goto failed;
+    if(trace)reconcile_end=mtp_clock_ns();
+    trace_stage="publish";
     if(atomic_load_explicit(&s->cancelled,memory_order_acquire)) {
         status=fail(e,LIE_CANCELLED,"GLM MTP result suppressed after cancellation");
         goto failed;
@@ -536,9 +562,29 @@ static lie_status sequence_decode_mtp_burst(lie_sequence *s,uint32_t limit,
     s->tokens+=result.emitted;s->frontier=1;s->decoding=1;s->stopped=stop;
     result.position=(uint32_t)s->tokens;
     *out=result;
+    if(trace) {
+        const uint64_t finish=mtp_clock_ns();
+        fprintf(stderr,
+            "{\"event\":\"glm53_mtp_burst_timing\",\"position\":%zu,\"limit\":%u,\"drafted\":%llu,\"accepted\":%llu,\"emitted\":%u,\"stop\":%u,\"draft_begin_ns\":%llu,\"draft_ns\":%llu,\"verify_ns\":%llu,\"match_ns\":%llu,\"commit_ns\":%llu,\"correction_ns\":%llu,\"reconcile_ns\":%llu,\"publish_ns\":%llu,\"total_ns\":%llu}\n",
+            input_position,limit,(unsigned long long)result.drafted,
+            (unsigned long long)result.accepted,result.emitted,
+            result.stop,(unsigned long long)(draft_begin_end-trace_start),
+            (unsigned long long)(draft_end-draft_begin_end),
+            (unsigned long long)(verify_end-draft_end),
+            (unsigned long long)(match_end-verify_end),
+            (unsigned long long)(commit_end-match_end),
+            (unsigned long long)(correction_end-commit_end),
+            (unsigned long long)(reconcile_end-correction_end),
+            (unsigned long long)(finish-reconcile_end),
+            (unsigned long long)(finish-trace_start));
+    }
     return LIE_OK;
 
 failed:
+    if(trace)fprintf(stderr,
+        "{\"event\":\"glm53_mtp_burst_failure\",\"position\":%zu,\"limit\":%u,\"stage\":\"%s\",\"status\":%d,\"elapsed_ns\":%llu}\n",
+        input_position,limit,trace_stage,(int)status,
+        (unsigned long long)(mtp_clock_ns()-trace_start));
     s->frontier=0;
     if(status!=LIE_CANCELLED)s->model->failed=1;
     *out=(lie_mtp_outcome){.status=status};

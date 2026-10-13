@@ -12778,3 +12778,16 @@ claimed. Before a model comparison, record the actual live-tile histogram;
 after the higher-priority Q8 BN256 screen, compare the IQ2 pair on the
 canonical physical-16K C1 contract. [Codegen receipt](../config/glm53-iq2-live-isolated-codegen-20261013-r1.json),
 [mechanism and limits](GLM53-IQ2-LIVE-TILES.md).
+
+### GLM MTP burst timing for the Kyojin decode gap — 2026-10-13
+
+The saved original-Q2 16K MTP batch-head result is 6.213367 generated
+tok/s, 128 tokens over 71 rounds with 209 drafts and 57 accepts. It is not a
+plain-AR comparison and cannot be projected to Kyojin's EXL3 rate. An
+opt-in C17 `LIE_GLM53_MTP_BURST_TRACE=1` now records additive monotonic
+durations for predictor drafting, target verification, match/commit,
+correction and state reconciliation, plus count and failure stage. It is
+disabled for normal benchmark runs. The GPU-masked Release build and focused
+ASan/UBSan executor and trace-schema tests pass locally; no original-model
+trace or throughput gain is claimed. [Contract and next diagnostic](GLM53-MTP-BURST-TRACE.md),
+[local build receipt](../config/glm53-mtp-burst-trace-local-20261013-r1.json).

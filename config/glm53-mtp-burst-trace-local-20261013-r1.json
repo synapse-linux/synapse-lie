@@ -1,0 +1,54 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "binary": {
+    "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-iq2-pair-bn128-q2-down-bn64-packed-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-fused-decode-mhc-apply-prefill-cfg56450f155fe2",
+    "cmake_settings": {
+      "LIE_GLM53_BENCH": "ON",
+      "LIE_GLM53_HIP": "ON",
+      "LIE_GLM53_MTP": "ON"
+    },
+    "path": "run/glm53-mtp-burst-trace-gpu-masked-20261013/synapse-lie-bench",
+    "sha256": "78dfc783acb493dfd502d95894c002c2836a9a1b6878109bfde03816fa8034f1"
+  },
+  "focused_ctest": {
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1",
+    "argv": [
+      "ctest",
+      "--test-dir",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/run/glm53-mtp-burst-trace-asan-local-20261013",
+      "-R",
+      "^(glm53_executor_contract|glm53_mtp_burst_trace)$",
+      "--output-on-failure"
+    ],
+    "exit_code": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "8c0c55109aef816320be96c14c8c7d5ccc069dcf4e2b2626ff408c82cb4edb5c"
+  },
+  "retained_failed_attempts": [
+    {
+      "action": "configure sanitizer fixture with MTP ON but benchmark OFF",
+      "exit_code": 1,
+      "reason": "CMake MTP admission requires benchmark and batched target path"
+    },
+    {
+      "action": "configure sanitizer fixture with batched prefill but missing MMQ/scopes",
+      "exit_code": 1,
+      "reason": "CMake requires explicit Qwen MMQ and prefill GPU scopes"
+    },
+    {
+      "action": "first C17 trace compile",
+      "exit_code": 2,
+      "reason": "format expected unsigned int for uint64_t MTP drafted/accepted; fixed with casts"
+    },
+    {
+      "action": "sanitizer CTest with ASAN_OPTIONS=detect_leaks=1",
+      "exit_code": 8,
+      "reason": "LeakSanitizer fatal under local ptrace environment; address/undefined checks rerun with leak detection disabled"
+    }
+  ],
+  "schema": "synapse-lie.glm53-mtp-burst-trace-local.v1",
+  "scope": "Local CPU mock with ASan/UBSan and GPU-masked gfx1151 Release compile; no model inference",
+  "source_sha256": "f38c3788cb631381b2eb77369ac087217d7544279f3cffaae67ebc33d3d40bd2",
+  "trace_test_sha256": "6ef4c53f26b8b84aaf9227e72df9954fc9cbe38a5a7cd100e9059eb521b5c1ca"
+}

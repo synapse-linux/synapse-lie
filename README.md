@@ -194,6 +194,9 @@ measured 6.213 versus 6.105 MTP decode tokens/s (+1.780%) with unchanged
 draft acceptance; the explicit Kyojin candidate profile selects it. The earlier
 [predictor-tail history](docs/GLM53-MTP-PREDICTOR-HISTORY.md) and prime-norms
 experiments regressed MTP decode in matched 16K screens and remain OFF.
+An [opt-in MTP burst trace](docs/GLM53-MTP-BURST-TRACE.md) now separates
+draft, verification, commit and correction time for the next admitted
+diagnostic; it is disabled in normal PP/TG measurements.
 
 The isolated GLM `ROUTER_MATRIX` prefill path measured **421.184 versus
 379.744 tokens/s (+10.913%) at 16K** and **389.141 versus 352.582

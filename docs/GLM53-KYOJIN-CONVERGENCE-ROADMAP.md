@@ -132,7 +132,7 @@ from the other phase's timer.
 | PP 128K | BF16/router composition 388.754 vs its own 317.331 tok/s control; not the latest 16K composition | 589 tok/s | Measure the composed winners here after the isolated 16K screens |
 | PP 256K | current matched baseline pending | 567 tok/s | Kyojin supports this point; LIE's HTTP context target is 256K, but benchmark capacity and memory must be verified |
 | AR TG 16K | 12.195 tok/s (Oct 11 baseline); latest matched ordered-IQ2 candidate 15.104 tok/s | no comparable plain-AR figure | The decode-only router gained +6.577% in its isolated pair; ordered IQ2 then gained +4.322% against its own 14.478 control. These are separate pairs, not added percentages |
-| MTP TG | not qualified for GLM | approximately 30–32 tok/s | Separate target: needs a correct draft/verify/accept/reject path and accepted-token accounting |
+| MTP TG 16K | 6.213 tok/s in the saved opt-in batch-head pair; 128 outputs, 71 rounds, 209 drafted, 57 accepted | approximately 30–32 tok/s | Separate speculative series; the embedded draft/verify/accept/reject path exists, but is slower than independently measured AR and has no long-context qualification |
 
 The 600 tok/s PP milestone on the canonical 16K baseline means reducing
 prefill from 38.227 s to 27.307 s: 10.920 s less latency, or 39.99% more
@@ -577,13 +577,16 @@ candidate until the 6.382 s IQ2 path is reduced.
 
 ### 4. MTP as a separate decode milestone
 
-First make predictor state and target verification explicit. A target request
-must commit the accepted draft prefix exactly once, correct the first rejected
-token and leave both recurrent states aligned. Then record draft width,
-acceptance length, verification cost, replay/correction cost and host/device
-synchronization. Measure the same generated-token count as AR. This is the only
-credible path to compare against Kyojin's speculative 30–32 tok/s; do not treat
-it as a plain decode-kernel result.
+The embedded predictor, target verification and accepted-prefix state
+transactions are already connected. The saved original-Q2 16K batch-head
+pair reached only 6.213 tok/s with 1.803 output tokens per round. At its
+observed 290 ms/round, even four tokens per round cannot reach 30 tok/s.
+Use the new opt-in [per-burst trace](GLM53-MTP-BURST-TRACE.md) to rank
+predictor, target verification, commit and correction costs on the original
+model before adding Kyojin's cost gate, confidence-truncated drafting or
+fused catch-up. Measure the same generated-token count as AR and keep the MTP
+series separate from plain decode. The trace is diagnostic and must be OFF
+for the matched PP/TG comparison.
 
 ### 5. Compose and measure the full curve
 
@@ -599,10 +602,11 @@ composition; it does not retroactively erase measured speedups.
 
 ## What counts as progress
 
-The project is not at the target yet: 600 tok/s requires **28.33%** over
-the current **467.560 PP** selected-control reference, or **7.735 s** less
-16K prefill latency. The probability-sharing candidate above did not move
-that selected reference because it remains OFF.
+The project is not at the target yet: the latest independently measured
+four-wave PV prefill candidate reaches **481.909 PP tok/s** at 16K. Reaching
+600 still requires **24.5%** more throughput or about **6.691 s** less
+16K prefill latency. The earlier 467.560 selected-control trace still ranks
+kernel families, but does not profile the later four-wave composition.
 No matched current LIE 8K/32K/64K/256K curve or plain-AR Kyojin reference
 exists. The accumulated AR gain to **14.480 tok/s** remains visible even when an
 individual new candidate is slower. Small gains matter because the PP hot path has several
