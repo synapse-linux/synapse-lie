@@ -1,0 +1,91 @@
+--- a/src/models/glm53/qwen_routed_body.hip.inc
++++ b/src/models/glm53/qwen_routed_body.hip.inc
+@@ -17,6 +17,9 @@
+ #endif
+ #ifndef LIE_GLM53_IQ2_ARITH_SIGNS
+ #define LIE_GLM53_IQ2_ARITH_SIGNS 0
++#endif
++#ifndef LIE_GLM53_IQ2_LIVE_TILES
++#define LIE_GLM53_IQ2_LIVE_TILES 0
+ #endif
+ #define LIE_GLM53_IQ2_PREFETCH_RING \
+   (LIE_GLM53_IQ2_PREFETCH_DEPTH2 || LIE_GLM53_IQ2_PREFETCH_DEPTH2_BN128)
+@@ -194,6 +197,8 @@
+       LIE_GLM53_IQ2_ACT_XOR && kIQ2 && kPair && BM == 128 && BN == 128;
+   constexpr bool kIq2UniformTiles =
+       LIE_GLM53_IQ2_UNIFORM_TILES && kIQ2 && kPair && BM == 128 && BN == 128;
++  constexpr bool kIq2LiveTiles =
++      LIE_GLM53_IQ2_LIVE_TILES && kIQ2 && kPair && BM == 128 && BN == 128;
+   constexpr bool kIQ2PrefetchDepth2 =
+       kIQ2 && kPair &&
+       ((LIE_GLM53_IQ2_PREFETCH_DEPTH2 && BM == 256 &&
+@@ -828,7 +833,8 @@
+ 
+   const __half2 magic = __floats2half2_rn(kSigned ? -1152.0F : -1024.0F,
+                                           kSigned ? -1152.0F : -1024.0F);
+-  const auto compute_stage = [&](int bank, int kb0) {
++  const auto compute_stage = [&](int bank, int kb0, auto live_count) {
++    constexpr int kKnownLive = decltype(live_count)::value;
+     uint4 raw[kWaveRowTiles][BK];
+     if constexpr (!kSigned && !kQ2) {
+ #pragma unroll
+@@ -1010,8 +1016,11 @@
+         // duplicating the WMMA chain or changing any live output row.
+         if constexpr ((kPair || ((kQ5 || kQ8 || kQ2) && BN >= 48)) &&
+                       kTokTiles > 1 && !kIq2UniformTiles) {
+-          if (j >= live_tok_tiles)
+-            continue;
++          if constexpr (kIq2LiveTiles && kKnownLive != 0) {
++            if (j >= kKnownLive) continue;
++          } else {
++            if (j >= live_tok_tiles) continue;
++          }
+         }
+         const uint4* frag =
+             s_act + bank * (kActPlaneBytes / 16) +
+@@ -1062,7 +1071,7 @@
+   if constexpr (kWavePipeline) {
+     commit_activations(0);
+     if (BK < num_kb) fetch_activations(BK);
+-    const auto process_wave_stage = [&](int kb0) {
++    const auto process_wave_stage = [&](int kb0, auto live_count) {
+       // The previous iteration has finished with the other activation bank.
+       // The two lanes loading each weight row and all lanes consuming it
+       // belong to the same wave; only activations need a block barrier.
+@@ -1080,10 +1089,24 @@
+       }
+       if (kb0 + BK < num_kb) commit_activations(bank ^ 1);
+       if (kb0 + 2 * BK < num_kb) fetch_activations(kb0 + 2 * BK);
+-      compute_stage(bank, kb0);
++      compute_stage(bank, kb0, live_count);
+     };
+-    for (int kb0 = 0; kb0 < num_kb; kb0 += BK)
+-      process_wave_stage(kb0);
++    const auto run_wave_stages = [&](auto live_count) __attribute__((always_inline)) {
++      for (int kb0 = 0; kb0 < num_kb; kb0 += BK)
++        process_wave_stage(kb0, live_count);
++    };
++    if constexpr (kIq2LiveTiles) {
++      // Kyojin mpw2x OPT32: branch once per expert tile, outside the K loop.
++      // Only the common 6/7/8 live-tile counts duplicate the numerical chain.
++      switch (live_tok_tiles) {
++        case 6: run_wave_stages(std::integral_constant<int, 6>{}); break;
++        case 7: run_wave_stages(std::integral_constant<int, 7>{}); break;
++        case 8: run_wave_stages(std::integral_constant<int, 8>{}); break;
++        default: run_wave_stages(std::integral_constant<int, 0>{}); break;
++      }
++    } else {
++      run_wave_stages(std::integral_constant<int, 0>{});
++    }
+     // The epilogue reuses both activation banks and the weight stage.
+     __syncthreads();
+   } else {
+@@ -1095,7 +1118,7 @@
+         fetch_weights(kb0 + BK);
+         fetch_activations(kb0 + BK);
+       }
+-      compute_stage(0, kb0);
++      compute_stage(0, kb0, std::integral_constant<int, 0>{});
+       __syncthreads();
+     }
+   }

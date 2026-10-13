@@ -1,5 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM original-IQ2 live-tile Kyojin prototype — 2026-10-13
+
+The [mpw2x live-tile prototype](GLM53-IQ2-LIVE-TILES.md) compiles locally with
+GPU visibility masked. It specializes the 6/7/8 active token-tile counts
+outside the K loop while preserving the original IQ2_XXS block reader.
+The selected kernel grows from 143 to 256 VGPR/thread with zero reported
+spills; four other routed symbols change incidentally. It remains a retained
+patch, not an enabled performance candidate, until isolated and screened
+after the higher-priority BN256 original-model comparison.
+
 ## GLM original-Q8 BN256 tile screened locally — 2026-10-13
 
 The [BN256 sixteen-wave tile](GLM53-Q8-BN256-WAVE16.md) is now an independent,
