@@ -294,6 +294,18 @@ the option stays OFF. Both arms reproduced their own 128 generated IDs; all
 diagnostic, not a performance veto. The physical memory-traffic and occupancy
 question remains; a wider expert-sorted gather cannot be inferred to win from
 this boundary screen. [Matched result](../config/glm53-iq2-half-mid-core16k-157-20261013-r1-results.json).
+The flat PP result after halving that intermediate makes an output-only
+bandwidth fix a weak next bet. The next diagnostic should use the same
+original 16K input and selected F32 parent to collect reached-IQ2 per-kernel
+`SQ_INSTS_VALU`, `SQ_INSTS_LDS`, `SQ_INSTS_VMEM_RD`, `SQ_WAVES` and
+`TCC_EA_RDREQ`/`TCC_EA_RDREQ_32B` counters, first verifying which are
+exposed for gfx1151 by the installed ROCm profiler inside the admitted
+window. Counter collection is for bottleneck attribution; use the
+normal unprofiled core run for PP/TG. If the IQ2 path spends most work in
+decoder instructions, port a codebook/scale schedule before allocating
+expert-sorted rows. If memory transactions dominate, test the sorted gather
+with its complete buffer and launch cost. The same diagnostic should cover
+the reached Q8 BK4 dense shapes and one-token Q8 decode separately.
 Fusing the current expert combiner with the following mHC expansion would remove one 32 MiB F32
 intermediate write and read per full chunk/layer, but it would preserve the
 eight expert reads and the mHC residual traffic; it is a lower-priority
