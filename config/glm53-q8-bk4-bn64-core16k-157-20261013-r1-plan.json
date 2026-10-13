@@ -1,0 +1,269 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "binaries": {
+    "candidate": {
+      "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-iq2-pair-bn128-q2-down-bn64-packed-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-fused-decode-mhc-apply-prefill-cfgf225b55ab6c9",
+      "bytes": 3444864,
+      "path": "run/glm53-q8-bk4-bn64-local-20261013/synapse-lie-bench",
+      "sha256": "2a23b3851cc5b01208ad1835f359ee4c426722f8e18b709b30f9dec2c018e344",
+      "staged_path": "candidate/synapse-lie-bench"
+    },
+    "control": {
+      "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-iq2-pair-bn128-q2-down-bn64-packed-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-fused-decode-mhc-apply-prefill-cfgbe5c82fa77b9",
+      "bytes": 3462040,
+      "path": "run/glm53-iq2-prefetch-bn128-off-local-20261013/synapse-lie-bench",
+      "sha256": "b5e982e6ee2f06de7223dae5ce96f23c141446e2e2f3f9ec24116d75b26b8043",
+      "staged_path": "parent/synapse-lie-bench"
+    }
+  },
+  "binaries_order": "control,candidate,candidate,control",
+  "boot": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "build_pair_config": "config/glm53-q8-bk4-bn64-codegen-20261013-r1.json",
+  "build_profile_sha256": "b89471cdd013bce6e9c81694d49fbd4add4f69060bb09c2e7fbe1907cd97d224",
+  "command_timeout_seconds_each": 900,
+  "commands": [
+    {
+      "argv": [
+        "parent/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "16512",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "300000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/control-a.jsonl"
+      ],
+      "tag": "control-a"
+    },
+    {
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "16512",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "300000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/candidate-a.jsonl"
+      ],
+      "tag": "candidate-a"
+    },
+    {
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "16512",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "300000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/candidate-b.jsonl"
+      ],
+      "tag": "candidate-b"
+    },
+    {
+      "argv": [
+        "parent/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "16512",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "300000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/control-b.jsonl"
+      ],
+      "tag": "control-b"
+    }
+  ],
+  "comparison_limit": "Two original-model requests per arm; evaluate PP and AR TG separately. This is not statistical or long-context qualification. Output token IDs are diagnostic and not an eligibility veto.",
+  "coordination_file": "config/glm53-q8-bk4-bn64-core16k-157-20261013-r1-coordination.json",
+  "cpu_limit_celsius": 98,
+  "epoch": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "future_grant": false,
+  "host": "192.168.5.157",
+  "input_preflights": [
+    {
+      "argv": [
+        "parent/synapse-lie-bench",
+        "--build-info"
+      ],
+      "tag": "preflight-control"
+    },
+    {
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--build-info"
+      ],
+      "tag": "preflight-candidate"
+    }
+  ],
+  "inputs": {
+    "build_pair_receipt": {
+      "bytes": 3150,
+      "path": "config/glm53-q8-bk4-bn64-codegen-20261013-r1.json",
+      "sha256": "df30f8f1cfcd8589601bfff59bf4de068ed865ff57d95e4b9b03ac6e5cccd857",
+      "staged_path": "config/glm53-q8-bk4-bn64-codegen-20261013-r1.json"
+    },
+    "core16k": {
+      "bytes": 78084,
+      "path": "evidence/glm53-existing-bench-input-16384-r1/physical-ids.json",
+      "physical_ids_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5",
+      "sha256": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+      "staged_path": "physical-ids.json",
+      "token_count": 16384
+    }
+  },
+  "lease": {
+    "device": 53,
+    "inode": 5078770
+  },
+  "minimum_available_memory_bytes": 17179869184,
+  "model_path": "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+  "model_stat": [
+    53,
+    786094,
+    96505816384,
+    1787989371366313995,
+    1787989421761133727,
+    1787939182094821252
+  ],
+  "no_quality_gate": true,
+  "predecessor": {
+    "label": "glm53-iq2-prefetch-bn128-core16k-157-20261013-r2",
+    "release_sha256": "f82c7265ee4fd0287b50dffcdee45f331af146a589dd9a92250a839dbf6dd945",
+    "retired_groups": [
+      1033030,
+      1033058,
+      1032979,
+      1033140,
+      1032978,
+      1032977,
+      1033211
+    ],
+    "retired_identities": [
+      {
+        "pid": 1033030,
+        "start_ticks": 41216579
+      },
+      {
+        "pid": 1033058,
+        "start_ticks": 41221386
+      },
+      {
+        "pid": 1032979,
+        "start_ticks": 41210574
+      },
+      {
+        "pid": 1033140,
+        "start_ticks": 41226191
+      },
+      {
+        "pid": 1032978,
+        "start_ticks": 41210473
+      },
+      {
+        "pid": 1032977,
+        "start_ticks": 41210371
+      },
+      {
+        "pid": 1033211,
+        "start_ticks": 41230902
+      }
+    ],
+    "strong_closure_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-iq2-prefetch-bn128-core16k-157-20261013-r2/evidence/strong-closure.json",
+    "strong_closure_sha256": "825da9b55bed89c1d041de3065a3f0579b25162db70795f977796bb3c2ecf1c9"
+  },
+  "previous_registry_sha256": "6765a0f54858edc17f46d7779a39991b30b6766d8ebad52f1679f330225ab997",
+  "review_interpretation": "Canonical per-sample PP/TG and aggregate elapsed for physical 16K C1/chunk2048/TG128/cache0/noMTP. Sole effective option delta is exact-shape original-Q8 BK4 BN64 prefill dispatch; decode is unchanged and its rate is a noise guard. No numerical-output quality veto.",
+  "review_requirements": "Pinned Release -O3 control/candidate binaries, local static codegen receipt, exactly one effective GLM option delta; identical physical IDs and ABBA C1 AR geometry, eight prefill calls, cache0, canonical PP/TG timers and actual command exits. No numerical/output-ID gate.",
+  "reviewer": "tests/review_glm53_q8_bk4_bn64_core16k.py",
+  "reviewer_sha256": "e68f9c952241169220235f6f1bc4b1a0332e5a86d56f0feb564f314801a9fd71",
+  "run_id": "glm53-q8-bk4-bn64-core16k-157-20261013-r1",
+  "runner": "tools/glm53-incremental-core16k-window.py",
+  "runner_sha256": "3606b930a0281213589f3d42dca887aefa0d29c29488e87e7dec0a716f1d679e",
+  "schema": "synapse-lie.glm53-incremental-core16k-plan.v1",
+  "scope": "Four original antirez GLM Q2 16K C1/chunk2048/TG128/cache0/no-MTP ABBA requests comparing selected BK4 BN128 with opt-in BN64 only for exact K4096/M8192 and K8192/M4096 prefill shapes. Original Q8_0 weights/Q8_1 activation pack and all other dispatch stay selected. Five original FDs before stage through collection/review/strong closure, release and external verification. No remote build, install, tuning, conversion, service, server, cleanup or future grant.",
+  "source_commit": "febedad6",
+  "source_pins": {
+    "cmake/glm53/CMakeLists.txt": "326ed72f1d842d0e876b0d09544f683d035788ef5e7908181d57e4354e1f667f",
+    "cmake/glm53/KyojinCandidate.cmake": "b89471cdd013bce6e9c81694d49fbd4add4f69060bb09c2e7fbe1907cd97d224",
+    "config/glm53-q8-bk4-bn64-codegen-20261013-r1.json": "df30f8f1cfcd8589601bfff59bf4de068ed865ff57d95e4b9b03ac6e5cccd857",
+    "evidence/glm53-existing-bench-input-16384-r1/physical-ids.json": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+    "src/models/glm53/qwen_dense.hip.cpp": "2a51891a33c7db06014f7a4069b77a15bd22e45b856982f63a88423f0cece67b",
+    "src/models/glm53/qwen_dense_layout.c": "fd7d3f3f951f52fe04f7aa6315e95845ceec33a604a69c7ccf29b6beae921df2",
+    "tests/review_glm53_q8_bk4_bn64_core16k.py": "e68f9c952241169220235f6f1bc4b1a0332e5a86d56f0feb564f314801a9fd71",
+    "tools/glm53-incremental-core16k-window.py": "3606b930a0281213589f3d42dca887aefa0d29c29488e87e7dec0a716f1d679e"
+  },
+  "source_sha256": "2a51891a33c7db06014f7a4069b77a15bd22e45b856982f63a88423f0cece67b",
+  "stage": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-q8-bk4-bn64-core16k-157-20261013-r1",
+  "user_authorization_basis": "Standing user request to complete the Kyojin roadmap and benchmark GLM on .157 when free. Latest GLM predecessor is strongly closed and released; Q2 owner reported no active .157 work at plan preparation. Use documented user-authorized direct-admission peer-declaration bypass with runtime five-original-FD, KFD, registry and model checks; no future grant or peer read ACK is claimed.",
+  "window_timeout_seconds": 4800
+}
