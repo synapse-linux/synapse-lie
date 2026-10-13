@@ -417,8 +417,17 @@ output tokens, one warmup and three resident trials give median prefill
 (+12.40%). All three paired 256-token sequences match exactly. Both packed
 prefill paths enqueue 192 times per trial; packed IQ2 and Q2 decode each
 record 96 direct and 96 capture enqueues in the candidate and zero in the
-control. Graph capture/replay and fused dispatch counts agree. The
-[integrated analysis](../evidence/qwen38-sp01-sp06-integrated-20261013-r1/analysis.json)
+control. Graph capture/replay and fused dispatch counts agree.
+
+The +0.06% PP value isolates SP06 over SP01–SP05, not the total progress.
+Before SP01, the retained 8K/C1 r3 medians were 653.511 PP / 7.773 TG tok/s
+with native Q8 and 688.616 / 7.687 with FP8 prefill. The current combined
+result is +35.91% PP over the former or +28.98% over the latter. An older
+wider128 checkpoint measured 505.804 PP tok/s (+75.60% to the current run).
+These historical ratios mix KV, fusion/dispatch, I/O and possibly prompt
+settings; they are progress indicators, not isolated causal speedups.
+
+The [integrated analysis](../evidence/qwen38-sp01-sp06-integrated-20261013-r1/analysis.json)
 and [fixed-route trace](../evidence/qwen38-sp06-fixed-route-profile-20261013-r1/remote/fixture.sqlite)
 retain raw inputs and exits. Both windows exit 0; their independent two-scan
 [model-run closure](../evidence/qwen38-sp01-sp06-integrated-20261013-r1/remote/postflight.json)

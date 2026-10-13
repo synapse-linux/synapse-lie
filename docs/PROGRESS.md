@@ -37,6 +37,18 @@ links the [integrated analysis](../evidence/qwen38-sp01-sp06-integrated-20261013
 This is an 8K/C1 result; SP12/16/17 still own quality, long-context and
 automatic production policy.
 
+The +0.06% PP comparison isolates **SP06 on top of the already enabled
+SP01–SP05 path**; it is not the cumulative gain. Historical 8K/C1 medians
+before SP01 were 505.804 PP / 8.865 TG tok/s at the
+[wider128 checkpoint](../evidence/qwen38-antirez-dgxspark/qwen38-wide-prefill-perf8k-20261012-r1/comparison.json),
+then 653.511 / 7.773 with native Q8 or 688.616 / 7.687 with FP8 prefill in
+the [r3 campaign](../evidence/q2-q8-fp8-prefill-perf-20261012-r3/analysis.json).
+The current 888.194 PP / 9.120 TG is respectively +75.60% PP from wider128,
++35.91% from r3 native Q8, or +28.98% from r3 FP8 prefill. These are
+historical progress comparisons, not controlled SP01–SP06 effect estimates:
+KV format, fusion/dispatch policy, I/O settings and potentially prompt IDs
+changed. SP01 itself added diagnostics, not a numerical speed path.
+
 ## SP05 closed: Spark expert launch policy — October 13, 2026
 
 The [fixed roadmap](DGX-SPARK.md#fixed-implementation-roadmap) now marks SP05
