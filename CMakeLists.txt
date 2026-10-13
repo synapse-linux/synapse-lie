@@ -788,6 +788,13 @@ if(BUILD_TESTING)
   target_compile_features(test-qwen4exp-bind PRIVATE c_std_17)
   target_compile_options(test-qwen4exp-bind PRIVATE -UNDEBUG)
   add_test(NAME qwen4exp-original-weight-binding-cpu COMMAND test-qwen4exp-bind)
+  add_executable(test-qwen4exp-resources tests/test_qwen4exp_resources.c
+    src/cuda_qwen4exp_resources.c)
+  target_include_directories(test-qwen4exp-resources PRIVATE include)
+  target_compile_features(test-qwen4exp-resources PRIVATE c_std_17)
+  target_compile_options(test-qwen4exp-resources PRIVATE -UNDEBUG)
+  target_link_libraries(test-qwen4exp-resources PRIVATE Threads::Threads)
+  add_test(NAME qwen4exp-resource-lifecycle-cpu COMMAND test-qwen4exp-resources)
   add_executable(test-qwen4exp-q2-experts-contract
     tests/test_qwen4exp_q2_experts_contract.c src/cuda_qwen4exp_q2_experts_contract.c)
   target_include_directories(test-qwen4exp-q2-experts-contract PRIVATE include src)
@@ -2015,6 +2022,11 @@ if(LIE_CUDA_KERNELS)
   # Declare this after both targets exist so static-link order includes compute
   # after the state binder that calls it.
   target_link_libraries(lie_cuda_qwen4exp_state PUBLIC lie_cuda_qwen4exp_compute)
+  add_library(lie_cuda_qwen4exp_resources STATIC src/cuda_qwen4exp_resources.c)
+  target_compile_features(lie_cuda_qwen4exp_resources PUBLIC c_std_17)
+  target_include_directories(lie_cuda_qwen4exp_resources PUBLIC include)
+  target_link_libraries(lie_cuda_qwen4exp_resources PUBLIC lie_cuda_qwen4exp_weights
+    lie_cuda_direct_reader lie_qwen4exp_ple_table lie_cuda_memory lie_io Threads::Threads)
   add_library(lie_cuda_qwen4exp_runtime STATIC
     src/cuda_qwen4exp_runtime.c src/cuda_qwen4exp_graph_contract.c)
   target_compile_features(lie_cuda_qwen4exp_runtime PUBLIC c_std_17)
@@ -2197,7 +2209,7 @@ if(LIE_CUDA_KERNELS)
     lie_qwen4exp_gguf lie_qwen4exp_memory_admission lie_gguf lie_io lie_cuda_memory lie_cuda_direct_reader
     lie_cuda_memory_live lie_qwen4exp_ple_table lie_cuda_qwen4exp_weights
     lie_cuda_qwen4exp_embedding lie_cuda_qwen4exp_linear lie_cuda_qwen4exp_runtime
-    lie_cuda_reduce lie_cuda_gdn)
+    lie_cuda_reduce lie_cuda_gdn lie_cuda_qwen4exp_resources)
   if(BUILD_TESTING)
     add_executable(test-qwen4exp-hc-fused tests/test_qwen4exp_hc_fused.c)
     target_include_directories(test-qwen4exp-hc-fused PRIVATE src)

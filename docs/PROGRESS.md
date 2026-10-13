@@ -2,6 +2,25 @@
 
 # Development progress
 
+## Shared CUDA resources for the requested .156 service — October 13, 2026
+
+Extracted the actual Q2 benchmark startup/retirement sequence into
+`cuda_qwen4exp_resources.c`: one persistent weight owner, shared allocator,
+direct Reader, SSD PLE table and existing I/O pool. `lie-bench` now calls it.
+The component retains partial owners on load failure, refuses new borrowers
+while closing, and waits for I/O retirement through the existing event FD.
+Runtime consumers must retire before the resource group; model metadata must
+outlive it. No numerical dispatch/default or weight representation changed.
+
+A host ASan/UBSan lifecycle fixture passes all seven startup failure points,
+six retryable retirement failures, worker-pending parent retention, wrong-thread
+refusal and successful checked retirement. This is not CUDA build or serving
+evidence. Logs: `evidence/qwen38-serving-resources-20261013-r1/`.
+
+The .156 service is still not running. Next integration work is the executor
+binding, GGUF vocabulary/tokenization and existing Qwen chat renderer, followed
+by the HTTP/Pi end-to-end check. Existing DS4 providers remain untouched.
+
 ## Expanded IQ2 fixed2048 qualification — October 13, 2026
 
 CUDA build and both expanded decode/prefill numerical fixtures exit0. All256

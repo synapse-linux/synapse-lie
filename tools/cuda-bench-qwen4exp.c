@@ -7,6 +7,7 @@
 #include "lie/cuda_memory_live.h"
 #include "lie/cuda_reduce.h"
 #include "lie/cuda_qwen4exp_runtime.h"
+#include "lie/cuda_qwen4exp_resources.h"
 #include "lie/cuda_qwen4exp_linear.h"
 #include "lie/cuda_qwen4exp_weights.h"
 #include "lie/gguf.h"
@@ -645,7 +646,8 @@ int lie_antirez_q2_bench_main(int argc,char **argv) {
     options o;if(!options_parse(argc,argv,&o)){usage(stderr);return 2;}
     FILE *out=stdout;if(o.output){out=fopen(o.output,"wx");if(!out){perror("cannot create exclusive benchmark output");return 2;}}
     lie_error e={0};lie_gguf_file *file=NULL;lie_qwen4exp_gguf *model=NULL;
-    lie_cuda_memory *memory=NULL;lie_cuda_direct_reader *reader=NULL;
+    lie_cuda_memory *memory=NULL;
+    lie_cuda_qwen4exp_resources *resources=NULL;
     lie_cuda_qwen4exp_weights *weights=NULL;lie_qwen4exp_ple_table *table=NULL;lie_io *io=NULL;
     int result=3;int32_t *prompt=NULL;uint32_t prompt_count=0;
     lie_status s=lie_gguf_open(o.model,&file,&e);if(s==LIE_OK)s=lie_qwen4exp_gguf_q2_open(file,&model,&e);
@@ -895,13 +897,15 @@ int lie_antirez_q2_bench_main(int argc,char **argv) {
         fputs("Known model allocations leave no CUDA workspace headroom\n",stderr);
         result=2;goto done;
     }
-    s=lie_cuda_memory_create_queued(&mo,memory_events,&memory,&e);if(s==LIE_OK)s=lie_cuda_direct_reader_create(memory,reader_budget,&reader,&e);
-    if(s==LIE_OK)s=lie_cuda_qwen4exp_weights_create(model,lie_cuda_direct_reader_reader(reader),memory,&wo,&weights,&e);
-    if(s==LIE_OK)s=lie_cuda_qwen4exp_weights_load(weights,&e);
-    if(s==LIE_OK)s=lie_cuda_direct_reader_synchronize(reader,&e);
-    if(s==LIE_OK)s=lie_qwen4exp_ple_table_create(model,&po,&table,&e);
-    if(s==LIE_OK&&lie_io_create(&io_options,&io)!=LIE_IO_OK)s=LIE_BACKEND_FAILED;
+    const lie_cuda_qwen4exp_resources_options ro={
+        .abi_version=LIE_CUDA_QWEN4EXP_RESOURCES_ABI,.struct_bytes=sizeof(ro),
+        .memory_events=memory_events,.reader_budget_bytes=reader_budget,
+        .memory=mo,.weights=wo,.ple=po,.io=io_options};
+    s=lie_cuda_qwen4exp_resources_create(model,&ro,&resources,&e);
+    lie_cuda_qwen4exp_resources_view view={0};
+    if(s==LIE_OK)s=lie_cuda_qwen4exp_resources_borrow(resources,&view,&e);
     if(s!=LIE_OK){diagnostic("resident model startup",s,&e);goto done;}
+    memory=view.memory;weights=view.weights;table=view.table;io=view.io;
     for(uint32_t trial=0;trial<o.warmups+o.repetitions;++trial) {
         int rc=run_trial(&o,model,weights,table,io,memory,device,sms,&launch,prompt,prompt_count,trial,out,&e);
         if(rc){result=rc;goto done;}
@@ -910,24 +914,22 @@ int lie_antirez_q2_bench_main(int argc,char **argv) {
 done:
     free(prompt);
     if(result==4)goto retained;
-    if(io) {
-        lie_io_status is=lie_io_stop(io);
-        if(is!=LIE_IO_OK){fprintf(stderr,"Cannot stop benchmark I/O queue (%u)\n",(unsigned)is);result=4;goto retained;}
-        uint64_t end=now_ns()+(uint64_t)o.timeout*UINT64_C(1000000000);
-        for(;;) {
-            lie_io_state state={0};is=lie_io_snapshot(io,&state);
-            if(is!=LIE_IO_OK){fprintf(stderr,"Cannot inspect benchmark I/O queue (%u)\n",(unsigned)is);result=4;goto retained;}
-            if(state.worker_done)break;
-            (void)lie_io_drain(io);
-            if(now_ns()>=end){fputs("Benchmark I/O worker did not retire before deadline\n",stderr);result=4;goto retained;}
-            struct timespec pause={0,200000};nanosleep(&pause,NULL);
+    const uint64_t retirement_deadline=now_ns()+(uint64_t)o.timeout*UINT64_C(1000000000);
+    while(resources) {
+        s=lie_cuda_qwen4exp_resources_retire_step(&resources,&e);
+        if(s!=LIE_OK){diagnostic("resident model retirement",s,&e);result=4;goto retained;}
+        if(!resources)break;
+        if(now_ns()>=retirement_deadline) {
+            fputs("Resident model I/O did not retire before deadline\n",stderr);
+            result=4;goto retained;
         }
-        is=lie_io_close(&io);if(is!=LIE_IO_OK){fprintf(stderr,"Benchmark I/O queue close failed (%u)\n",(unsigned)is);result=4;goto retained;}
+        struct pollfd pending={lie_cuda_qwen4exp_resources_fd(resources),POLLIN,0};
+        if(pending.fd<0||poll(&pending,1,100)<0) {
+            if(errno==EINTR)continue;
+            fputs("Cannot wait for resident model retirement\n",stderr);
+            result=4;goto retained;
+        }
     }
-    if(table) {s=lie_qwen4exp_ple_table_close(&table,&e);if(s!=LIE_OK){diagnostic("PLE table retirement",s,&e);result=4;goto retained;}}
-    if(weights) {s=lie_cuda_qwen4exp_weights_close(&weights,&e);if(s!=LIE_OK){diagnostic("weight retirement",s,&e);result=4;goto retained;}}
-    if(reader) {s=lie_cuda_direct_reader_close(&reader,&e);if(s!=LIE_OK){diagnostic("Reader retirement",s,&e);result=4;goto retained;}}
-    if(memory) {s=lie_cuda_memory_empty(memory,&e);if(s==LIE_OK)s=lie_cuda_memory_close(&memory,&e);if(s!=LIE_OK){diagnostic("CUDA allocator retirement",s,&e);result=4;goto retained;}}
     lie_qwen4exp_gguf_close(&model);lie_gguf_close(&file);
 retained:
     if(out!=stdout&&fclose(out))result=result?result:3;
