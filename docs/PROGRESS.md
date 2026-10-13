@@ -5,12 +5,38 @@
 Current Spark performance work is tracked by the fixed
 [SP01–SP18 roadmap](DGX-SPARK.md#fixed-implementation-roadmap), with the
 [source/trace diagnosis](DGX-SPARK.md#performance-gap-analysis-and-roadmap--2026-10-12).
-SP01–SP06 implementation and the combined 8K/C1 GPU gate are recorded below.
+SP01–SP07 implementation and their 8K/C1 GPU gates are recorded below.
 The earlier separate measurements remain diagnostic; long-context and
 automatic default selection remain later roadmap items.
 The October12 offline audit changes priorities and records owner guidelines;
 it does not claim new kernel implementation, GPU results or a conversion
 percentage. Earlier source/qualification records below retain their dates.
+
+## SP07 closed: lossless packed dense Q8 decode — October 13, 2026
+
+The C17 Qwen4Exp weight owner now admits and prepares aligned Q8 code/F16
+scale planes before graph capture, retaining original GGUF bytes for prefill
+and joined-projection fallback. Its GPU pack preserves each native K32 scale;
+the four-stage TensorFold/DGX-derived K32 decoder consumes the planes with
+aligned vector loads and existing split/reduce semantics. Prefill selection
+is unchanged. The complete CUDA fixture passes 21 packed cases, source-byte
+inversion and 130 decode oracles. On `.158`, isolated K32 packed beats both
+K32 raw and the adapted K64 candidate on six model shapes, including the
+exact N248320 vocabulary head (2.865 versus 5.986/5.613 ms).
+
+The same binary ran raw/packed with all compatible features, C1/8K physical
+IDs, chunk2048, capacity256K, KV8 and TG256: one warmup and three trials per
+arm. All 256 generated IDs agree across all trials. Median decode rises
+**9.299→10.259 tok/s (+10.33%)** while prefill is **1021.042→1020.298
+tok/s (−0.07%)**. The selected decode sidecar adds 3.56 GiB and becomes the
+direct benchmark's default; the raw switch remains diagnostic. Fused GDN/QSA
+projections still use raw Q8 and are tracked by SP08. Actual 64K/128K and
+whole-engine acceptance remain later gates. The
+[SP07 result](DGX-SPARK.md#sp07-completed-packed-dense-q8-decode--october-13-2026),
+[integrated review](../evidence/qwen38-sp07-integrated-20261013-r1/analysis.json)
+and three independent postflight receipts preserve the evidence. All GPU
+windows ended with owned groups/containers absent, model metadata unchanged
+and the original `.158` lease released; `.157` was not used.
 
 ## SP01–SP06 corrections verified — October 13, 2026
 

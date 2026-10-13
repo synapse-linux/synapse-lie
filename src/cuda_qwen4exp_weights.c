@@ -2,6 +2,7 @@
 #include "lie/cuda_qwen4exp_weights.h"
 #include "lie/cuda_memory.h"
 #include "lie/cuda_modelopt_prefill8w.h"
+#include "lie/cuda_q8_0_mm.h"
 #include "lie/gguf_source.h"
 #include "lie/weight_decode.h"
 #include <cuda_runtime_api.h>
@@ -68,6 +69,7 @@ struct lie_cuda_qwen4exp_weights {
     lie_cuda_weight_source *source;
     lie_cuda_weight_tensor *pending;
     lie_cuda_span *spans;
+    lie_cuda_span *packed_dense;
     uint32_t *order;
     cscale_entry *cscales;
     bf16_view_entry *bf16_views;
@@ -89,8 +91,10 @@ struct lie_cuda_qwen4exp_weights {
     uint64_t source_bytes,cscale_bytes,bf16_bytes,resident_bytes,loaded_bytes;
     uint64_t resident_budget_bytes,fp8_prefill_budget_bytes,fp8_prefill_bytes;
     uint64_t packed_expert_bytes;
+    uint64_t packed_dense_bytes,packed_dense_reserved_bytes;
     uint64_t packed_reserved_bytes;
     uint32_t packed_resident;
+    uint32_t packed_dense_decode;
     uint64_t ple_file_bytes,metadata_bytes;
 };
 
@@ -123,6 +127,14 @@ static int owner(const lie_cuda_qwen4exp_weights *w) {
 static int add_bytes(uint64_t *total,uint64_t bytes) {
     if(bytes>UINT64_MAX-*total)return 0;
     *total+=bytes;return 1;
+}
+static int dense_pack_eligible(const lie_qwen4exp_gguf *model,
+    uint32_t index,const lie_gguf_tensor_info *info) {
+    const lie_qwen4exp_global *g=lie_qwen4exp_gguf_global(model);
+    return g&&(index!=g->embedding.index||g->output_tied)&&
+        info&&info->type==LIE_GGUF_Q8_0&&
+        info->rank==2u&&info->dimensions[0]<=UINT32_MAX&&
+        info->dimensions[1]>=64u&&info->dimensions[1]<=UINT32_MAX;
 }
 static lie_status collect_projection_bundles(const lie_qwen4exp_gguf *model,
     uint32_t tensor_count,projection_bundle *bundles,uint32_t *count,
@@ -450,7 +462,7 @@ static lie_status plan_internal(const lie_qwen4exp_gguf *model,
     uint32_t enforce_budget,lie_error *e) {
     if(!model || !o || !out || o->abi_version!=LIE_CUDA_QWEN4EXP_WEIGHTS_ABI ||
        o->struct_bytes!=sizeof(*o) || !o->resident_budget_bytes || !o->metadata_budget_bytes||
-       o->packed_resident>3u)
+       o->packed_resident>3u || o->packed_dense_decode>1u)
         return fail(e,LIE_INVALID,"Invalid Qwen4Exp CUDA weight plan request");
     const lie_gguf_file *file=lie_qwen4exp_gguf_file(model);
     lie_status s=lie_gguf_file_check(file,e);if(s!=LIE_OK)return s;
@@ -461,6 +473,20 @@ static lie_status plan_internal(const lie_qwen4exp_gguf *model,
     if(!seen || !order) {free(seen);free(order);return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate Qwen4Exp weight planning scratch");}
     collect_state cs={0};s=collect_all(model,seen,order,&cs,e);
     if(s!=LIE_OK) {free(seen);free(order);return s;}
+    uint64_t packed_dense_bytes=0u;
+    if(o->packed_dense_decode)for(uint32_t i=0;i<cs.count;++i) {
+        const uint32_t index=order[i];
+        const lie_gguf_tensor_info *info=lie_gguf_tensor_at(file,index);
+        if(!dense_pack_eligible(model,index,info))continue;
+        lie_cuda_q8_0_pack_sizes layout;
+        s=lie_cuda_q8_0_pack_plan((uint32_t)info->dimensions[1],
+            (uint32_t)info->dimensions[0],&layout,e);
+        if(s!=LIE_OK||!add_bytes(&packed_dense_bytes,layout.code_bytes)||
+           !add_bytes(&packed_dense_bytes,layout.scale_bytes)) {
+            free(seen);free(order);
+            return s!=LIE_OK?s:fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp packed dense budget overflows");
+        }
+    }
     cscale_plan scales={0};s=collect_cscales(model,&scales,e);
     if(s!=LIE_OK) {free(seen);free(order);return s;}
     bf16_view_plan casts={0};s=collect_bf16_views(model,&casts,e);
@@ -477,6 +503,7 @@ static lie_status plan_internal(const lie_qwen4exp_gguf *model,
        !add_bytes(&metadata,scales.max_source_bytes) ||
        !add_bytes(&metadata,(uint64_t)casts.count*sizeof(bf16_view_entry)) ||
        !add_bytes(&metadata,(uint64_t)n*sizeof(fp8_prefill_entry)) ||
+       (o->packed_dense_decode&&!add_bytes(&metadata,(uint64_t)n*sizeof(lie_cuda_span))) ||
        !add_bytes(&metadata,casts.bytes) ||
        !add_bytes(&metadata,casts.max_source_bytes)) {
         free(seen);free(order);
@@ -504,7 +531,9 @@ static lie_status plan_internal(const lie_qwen4exp_gguf *model,
     uint64_t packed_bytes=0;
     s=packed_resident_plan(model,o->packed_resident,&packed_bytes,e);if(s!=LIE_OK)return s;
     if(packed_bytes>cs.bytes)return fail(e,LIE_INVALID,"Packed residency exceeds original expert extents");
-    if(!add_bytes(&resident_bytes,scales.bytes) || !add_bytes(&resident_bytes,casts.bytes))
+    if(!add_bytes(&resident_bytes,scales.bytes) ||
+       !add_bytes(&resident_bytes,casts.bytes) ||
+       !add_bytes(&resident_bytes,packed_dense_bytes))
         return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp total resident weight plan overflows");
     uint64_t admitted_bytes=resident_bytes;
     if(!add_bytes(&admitted_bytes,o->fp8_prefill_budget_bytes))
@@ -525,7 +554,8 @@ static lie_status plan_internal(const lie_qwen4exp_gguf *model,
         .ple_file_bytes=ple_bytes,
         .metadata_bytes=metadata,.max_tensor_bytes=max_tensor_bytes,
         .fp8_prefill_budget_bytes=o->fp8_prefill_budget_bytes,
-        .packed_resident_bytes=packed_bytes};
+        .packed_resident_bytes=packed_bytes,
+        .packed_dense_decode_bytes=packed_dense_bytes};
     *out=result;return LIE_OK;
 }
 
@@ -544,8 +574,11 @@ lie_status lie_cuda_qwen4exp_weights_create(const lie_qwen4exp_gguf *model,
     w->tensor_count=z.tensor_count;w->resident_count=z.resident_tensor_count;
     w->cscale_count=z.cscale_tensor_count;w->source_bytes=z.source_bytes;
     w->bf16_count=z.bf16_tensor_count;w->bf16_bytes=z.bf16_view_bytes;
-    w->cscale_bytes=z.cscale_bytes;w->resident_bytes=z.resident_bytes-z.packed_resident_bytes;
+    w->cscale_bytes=z.cscale_bytes;
+    w->resident_bytes=z.resident_bytes-z.packed_resident_bytes-z.packed_dense_decode_bytes;
     w->packed_reserved_bytes=z.packed_resident_bytes;w->packed_resident=o->packed_resident;
+    w->packed_dense_reserved_bytes=z.packed_dense_decode_bytes;
+    w->packed_dense_decode=o->packed_dense_decode;
     w->resident_budget_bytes=o->resident_budget_bytes;
     w->fp8_prefill_budget_bytes=o->fp8_prefill_budget_bytes;
     w->ple_file_bytes=z.ple_file_bytes;w->metadata_bytes=z.metadata_bytes;
@@ -553,29 +586,32 @@ lie_status lie_cuda_qwen4exp_weights_create(const lie_qwen4exp_gguf *model,
     w->cscales=calloc(w->cscale_count,sizeof(*w->cscales));
     w->bf16_views=calloc(w->bf16_count,sizeof(*w->bf16_views));
     w->fp8_prefill=calloc(w->tensor_count,sizeof(*w->fp8_prefill));
+    if(w->packed_dense_decode)
+        w->packed_dense=calloc(w->tensor_count,sizeof(*w->packed_dense));
     uint8_t *seen=calloc(w->tensor_count,1);
     if(!w->spans || !w->order || !w->cscales ||
-       (w->bf16_count && !w->bf16_views) || !w->fp8_prefill || !seen) {
-        free(seen);free(w->spans);free(w->order);free(w->cscales);free(w->bf16_views);free(w->fp8_prefill);free(w);
+       (w->bf16_count && !w->bf16_views) || !w->fp8_prefill ||
+       (w->packed_dense_decode&&!w->packed_dense) || !seen) {
+        free(seen);free(w->spans);free(w->order);free(w->cscales);free(w->bf16_views);free(w->fp8_prefill);free(w->packed_dense);free(w);
         return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate Qwen4Exp resident tensor catalogue");
     }
     collect_state cs={0};s=collect_all(model,seen,w->order,&cs,e);free(seen);
-    if(s!=LIE_OK) {free(w->spans);free(w->order);free(w->cscales);free(w->bf16_views);free(w->fp8_prefill);free(w);return s;}
+    if(s!=LIE_OK) {free(w->spans);free(w->order);free(w->cscales);free(w->bf16_views);free(w->fp8_prefill);free(w->packed_dense);free(w);return s;}
     cscale_plan scales={0};s=collect_cscales(model,&scales,e);
-    if(s!=LIE_OK) {free(w->spans);free(w->order);free(w->cscales);free(w->bf16_views);free(w->fp8_prefill);free(w);return s;}
+    if(s!=LIE_OK) {free(w->spans);free(w->order);free(w->cscales);free(w->bf16_views);free(w->fp8_prefill);free(w->packed_dense);free(w);return s;}
     bf16_view_plan casts={0};s=collect_bf16_views(model,&casts,e);
-    if(s!=LIE_OK) {free(w->spans);free(w->order);free(w->cscales);free(w->bf16_views);free(w->fp8_prefill);free(w);return s;}
+    if(s!=LIE_OK) {free(w->spans);free(w->order);free(w->cscales);free(w->bf16_views);free(w->fp8_prefill);free(w->packed_dense);free(w);return s;}
     if(cs.count!=w->resident_count || cs.bytes!=w->source_bytes ||
        scales.count!=w->cscale_count || scales.bytes!=w->cscale_bytes ||
        casts.count!=w->bf16_count || casts.bytes!=w->bf16_bytes) {
-        free(w->spans);free(w->order);free(w->cscales);free(w->bf16_views);free(w->fp8_prefill);free(w);
+        free(w->spans);free(w->order);free(w->cscales);free(w->bf16_views);free(w->fp8_prefill);free(w->packed_dense);free(w);
         return fail(e,LIE_BACKEND_FAILED,"Qwen4Exp resident plan changed while creating its owner");
     }
     memcpy(w->cscales,scales.entries,(size_t)scales.count*sizeof(*w->cscales));
     if(casts.count)memcpy(w->bf16_views,casts.entries,(size_t)casts.count*sizeof(*w->bf16_views));
     s=collect_projection_bundles(model,w->tensor_count,w->projection_bundles,&w->projection_bundle_count,e);
     if(s!=LIE_OK) {
-        free(w->spans);free(w->order);free(w->cscales);free(w->bf16_views);free(w->fp8_prefill);free(w);return s;
+        free(w->spans);free(w->order);free(w->cscales);free(w->bf16_views);free(w->fp8_prefill);free(w->packed_dense);free(w);return s;
     }
     lie_cuda_weight_source_options source_options={.max_loans=2,
         .metadata_budget_bytes=o->metadata_budget_bytes};
@@ -733,6 +769,39 @@ static lie_status prepare_bf16_views(lie_cuda_qwen4exp_weights *w,lie_error *e) 
     return LIE_OK;
 }
 
+static lie_status prepare_packed_dense(lie_cuda_qwen4exp_weights *w,lie_error *e) {
+    if(!w->packed_dense_decode)return LIE_OK;
+    const lie_gguf_file *file=lie_qwen4exp_gguf_file(w->model);
+    void *stream=lie_cuda_weight_source_stream(w->source);
+    for(uint32_t i=0;i<w->resident_count;++i) {
+        const uint32_t index=w->order[i];
+        const lie_gguf_tensor_info *info=lie_gguf_tensor_at(file,index);
+        if(!dense_pack_eligible(w->model,index,info))continue;
+        lie_cuda_q8_0_pack_sizes layout;
+        lie_status s=lie_cuda_q8_0_pack_plan((uint32_t)info->dimensions[1],
+            (uint32_t)info->dimensions[0],&layout,e);
+        if(s!=LIE_OK)return s;
+        const uint64_t bytes=layout.code_bytes+layout.scale_bytes;
+        void *device=NULL;
+        s=lie_cuda_memory_allocate(w->memory,bytes,&device,e);
+        if(s!=LIE_OK)return s;
+        w->packed_dense[index]=(lie_cuda_span){device,bytes};
+        w->packed_dense_bytes+=bytes;
+        w->resident_bytes+=bytes;w->loaded_bytes+=bytes;
+        lie_cuda_span codes={device,layout.code_bytes};
+        lie_cuda_span scales={(uint8_t *)device+(size_t)layout.code_bytes,
+            layout.scale_bytes};
+        s=lie_cuda_q8_0_pack_enqueue(w->spans[index],
+            (uint32_t)info->dimensions[1],(uint32_t)info->dimensions[0],
+            codes,scales,stream,e);
+        if(s!=LIE_OK)return s;
+    }
+    if(w->packed_dense_bytes!=w->packed_dense_reserved_bytes)
+        return fail(e,LIE_BACKEND_FAILED,
+            "Qwen4Exp packed dense storage differs from its admitted plan");
+    return LIE_OK;
+}
+
 lie_status lie_cuda_qwen4exp_weights_load(lie_cuda_qwen4exp_weights *w,lie_error *e) {
     if(!owner(w))return fail(e,w?LIE_WRONG_OWNER:LIE_INVALID,"Qwen4Exp CUDA weights belong to another creator");
     if(w->failed || w->loaded || !w->source)return fail(e,LIE_INVALID,"Qwen4Exp CUDA weights are failed, loaded or unbound");
@@ -773,6 +842,7 @@ lie_status lie_cuda_qwen4exp_weights_load(lie_cuda_qwen4exp_weights *w,lie_error
     if(w->loaded_bytes!=w->resident_bytes) {
         w->failed=1;return fail(e,LIE_BACKEND_FAILED,"Qwen4Exp resident upload does not match its admitted plan");
     }
+    s=prepare_packed_dense(w,e);if(s!=LIE_OK) {w->failed=1;return s;}
     w->loaded=1;
     if(w->packed_resident) {
         const lie_qwen4exp_config *c=lie_qwen4exp_gguf_config(w->model);
@@ -815,6 +885,18 @@ lie_status lie_cuda_qwen4exp_weights_view(const lie_cuda_qwen4exp_weights *w,
         .rank=info->rank,.owner=(lie_cuda_qwen4exp_weights *)w,.source=t,
         .fp8_prefill_budget_bytes=w->fp8_prefill_budget_bytes,
         .profile=&((lie_cuda_qwen4exp_weights *)w)->profile,.packed_only=packed};
+    if(w->packed_dense&&w->packed_dense[t->index].data) {
+        lie_cuda_q8_0_pack_sizes layout;
+        lie_status s=lie_cuda_q8_0_pack_plan((uint32_t)info->dimensions[1],
+            (uint32_t)info->dimensions[0],&layout,e);
+        if(s!=LIE_OK)return s;
+        lie_cuda_span allocation=w->packed_dense[t->index];
+        if(allocation.bytes!=layout.code_bytes+layout.scale_bytes)
+            return fail(e,LIE_BACKEND_FAILED,"Qwen4Exp packed Q8 view differs from admitted extent");
+        value.packed_q8_codes=(lie_cuda_span){allocation.data,layout.code_bytes};
+        value.packed_q8_scales=(lie_cuda_span){
+            (uint8_t *)allocation.data+(size_t)layout.code_bytes,layout.scale_bytes};
+    }
     memcpy(value.dimensions,info->dimensions,sizeof(value.dimensions));
     *out=value;return LIE_OK;
 }
@@ -1296,7 +1378,8 @@ lie_status lie_cuda_qwen4exp_weights_snapshot(const lie_cuda_qwen4exp_weights *w
         .ple_file_bytes=w->ple_file_bytes,
         .fp8_prefill_budget_bytes=w->fp8_prefill_budget_bytes,
         .fp8_prefill_bytes=w->fp8_prefill_bytes,
-        .packed_expert_bytes=w->packed_expert_bytes,.packed_resident=w->packed_resident};
+        .packed_expert_bytes=w->packed_expert_bytes,.packed_resident=w->packed_resident,
+        .packed_dense_decode_bytes=w->packed_dense_bytes};
     return LIE_OK;
 }
 lie_status lie_cuda_qwen4exp_weights_profile_snapshot(const lie_cuda_qwen4exp_weights *w,
@@ -1323,6 +1406,14 @@ lie_status lie_cuda_qwen4exp_weights_close(lie_cuda_qwen4exp_weights **out,lie_e
     if(!owner(w))return fail(e,LIE_WRONG_OWNER,"Qwen4Exp CUDA weights belong to another creator");
     if(w->pending) {
         lie_status s=lie_cuda_weight_tensor_retire(&w->pending,e);if(s!=LIE_OK)return s;
+    }
+    if(w->packed_dense)for(uint32_t i=0;i<w->tensor_count;++i) {
+        lie_cuda_span *span=&w->packed_dense[i];
+        if(!span->data)continue;
+        lie_status s=lie_cuda_memory_retire(w->memory,
+            (lie_cache_buffer){span->data,span->bytes},e);
+        if(s!=LIE_OK)return s;
+        *span=(lie_cuda_span){0};
     }
     for(uint32_t i=0;i<w->resident_count;++i) {
         uint32_t index=w->order[i];lie_cuda_span *span=&w->spans[index];
@@ -1380,5 +1471,5 @@ lie_status lie_cuda_qwen4exp_weights_close(lie_cuda_qwen4exp_weights **out,lie_e
         if(s!=LIE_OK)return s;
     }
     lie_status s=lie_cuda_weight_source_close(&w->source,e);if(s!=LIE_OK)return s;
-    free(w->spans);free(w->order);free(w->cscales);free(w->bf16_views);free(w->fp8_prefill);free(w);*out=NULL;return LIE_OK;
+    free(w->spans);free(w->order);free(w->cscales);free(w->bf16_views);free(w->fp8_prefill);free(w->packed_dense);free(w);*out=NULL;return LIE_OK;
 }

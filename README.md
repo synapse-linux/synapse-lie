@@ -349,6 +349,14 @@ decode oracles and104 cluster/buffer cases. Prefill remains separate;
 split-order changes alter the short model checkpoint's last token.
 Full-model reference parity, quality and performance
 acceptance remain open. Resident weights retain their original encoding. See the [dispatch audit](docs/PROGRESS.md#actual-imported-path-dispatch-verified).
+SP07's ABI7 adds a separately budgeted, lossless Q8 code/F16-scale plane for
+decode while retaining those original bytes for prefill. The adapted K32
+Tensor Core path is the direct benchmark default; `--packed-dense-decode off`
+is a diagnostic raw-path override. On the original model at C1/8K/TG256,
+the same-binary comparison keeps all output IDs identical, changes median
+decode from 9.299 to 10.259 tok/s (+10.33%), and leaves prefill within 0.1%.
+The packed planes add 3.56 GiB. Exact-head and full test evidence is in the
+[SP07 roadmap result](docs/DGX-SPARK.md#sp07-completed-packed-dense-q8-decode--october-13-2026).
 The shared Q8 expert can now join routed gate/up/SwiGLU and down with
 `--shared-experts separate|prefill|decode|both` (default `separate`). Prefill
 and decode are independent candidates; enabling one never enables the other.

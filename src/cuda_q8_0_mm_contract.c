@@ -17,6 +17,18 @@ static int overlaps(lie_cuda_span a,uint64_t an,lie_cuda_span b,uint64_t bn) {
     uintptr_t x=(uintptr_t)a.data,y=(uintptr_t)b.data;
     return an && bn && (x<y?y-x<an:x-y<bn);
 }
+lie_status lie_cuda_q8_0_pack_plan(uint32_t n,uint32_t k,
+    lie_cuda_q8_0_pack_sizes *out,lie_error *e) {
+    if(!out||n<64u||n>INT_MAX||!k||k>2097120u||k%32u)
+        return invalid(e,"Invalid Q8_0 packed decode shape");
+    const uint64_t padded=((uint64_t)n+63u)&~UINT64_C(63);
+    const uint64_t groups=k/32u;
+    if(padded>UINT32_MAX||padded>SIZE_MAX/k||
+       groups>SIZE_MAX/(padded*2u))
+        return invalid(e,"Q8_0 packed decode extent overflows");
+    *out=(lie_cuda_q8_0_pack_sizes){(uint32_t)padded,padded*k,padded*groups*2u};
+    return LIE_OK;
+}
 
 /* TensorFold qmm.py / retained cuda_qmm_contract.c: the decode target counts
  * column tiles, independent of batch rows, with at least eight K32 groups
@@ -86,6 +98,15 @@ lie_status lie_cuda_q8_0_mm_plan(const lie_cuda_q8_0_mm_args *a,
     const uint64_t row_bytes=blocks*34u;
     if(a->n>UINT64_MAX/row_bytes)return invalid(e,"Q8_0 weight extent overflows");
     const uint64_t weight_bytes=(uint64_t)a->n*row_bytes;
+    if(a->packed_codes.data||a->packed_codes.bytes||
+       a->packed_scales.data||a->packed_scales.bytes) {
+        lie_cuda_q8_0_pack_sizes packed;
+        if(a->mode!=LIE_CUDA_QMM_DECODE||
+           lie_cuda_q8_0_pack_plan(a->n,a->k,&packed,e)!=LIE_OK||
+           !span_valid(a->packed_codes,packed.code_bytes,16u)||
+           !span_valid(a->packed_scales,packed.scale_bytes,16u))
+            return invalid(e,"Invalid Q8_0 packed decode planes");
+    }
     const uint64_t last_input=(uint64_t)(a->m-1u)*a->input_stride+a->k;
     const uint64_t elements=(uint64_t)a->m*a->n;
     if(last_input>UINT64_MAX/2u || elements>UINT64_MAX/(a->output_f32?4u:2u))
@@ -106,7 +127,8 @@ lie_status lie_cuda_q8_0_mm_plan(const lie_cuda_q8_0_mm_args *a,
                 &partials_bytes,&split_k,e);
             if(ps!=LIE_OK)return ps;
         }
-    } else if(a->mode==LIE_CUDA_QMM_DECODE&&tensorcore&&a->m<=128u&&a->k%64u==0u) {
+    } else if(a->mode==LIE_CUDA_QMM_DECODE&&tensorcore&&
+              !a->packed_codes.data&&a->m<=128u&&a->k%64u==0u) {
         const uint32_t tiles=(a->n+63u)/64u,blocks=a->k/64u;
         const uint64_t row_tiles=((uint64_t)a->m+15u)/16u;
         while(split_k<4u&&row_tiles*(uint64_t)tiles*split_k<160u&&
@@ -114,12 +136,13 @@ lie_status lie_cuda_q8_0_mm_plan(const lie_cuda_q8_0_mm_args *a,
             split_k*=2u;
     }
     const int wide_prefill=a->mode==LIE_CUDA_QMM_PREFILL&&a->n>=128u&&a->k%64u==0u;
-    const int source_decode=a->mode==LIE_CUDA_QMM_DECODE&&tensorcore&&has_partials;
+    const int source_decode=a->mode==LIE_CUDA_QMM_DECODE&&tensorcore&&
+        (has_partials||a->packed_codes.data);
     const uint32_t rows_per_cta=source_decode?(a->m<=16u?16u:a->m<=32u?32u:64u):
         tensorcore?(wide_prefill||a->m>128u?128u:16u):
         (a->m>=16u?16u:4u);
     const uint32_t columns_per_cta=wide_prefill?128u:
-        tensorcore?(has_partials?64u:64u/split_k):4u;
+        tensorcore?(source_decode?64u:64u/split_k):4u;
     *out=(lie_cuda_q8_0_mm_sizes){
         .input_bytes=input_bytes,.weight_bytes=weight_bytes,.output_bytes=output_bytes,
         .partials_bytes=partials_bytes,.split_k=split_k,
@@ -143,9 +166,20 @@ lie_status lie_cuda_q8_0_mm_validate(const lie_cuda_q8_0_mm_args *a,
     if(overlaps(a->x,s.input_bytes,a->weights,s.weight_bytes) ||
        overlaps(a->output,s.output_bytes,a->x,s.input_bytes) ||
        overlaps(a->output,s.output_bytes,a->weights,s.weight_bytes) ||
+       (a->packed_codes.data&&(
+        overlaps(a->packed_codes,a->packed_codes.bytes,a->weights,s.weight_bytes)||
+        overlaps(a->packed_scales,a->packed_scales.bytes,a->weights,s.weight_bytes)||
+        overlaps(a->packed_codes,a->packed_codes.bytes,a->packed_scales,a->packed_scales.bytes)||
+        overlaps(a->packed_codes,a->packed_codes.bytes,a->x,s.input_bytes)||
+        overlaps(a->packed_scales,a->packed_scales.bytes,a->x,s.input_bytes)||
+        overlaps(a->packed_codes,a->packed_codes.bytes,a->output,s.output_bytes)||
+        overlaps(a->packed_scales,a->packed_scales.bytes,a->output,s.output_bytes))) ||
        (s.partials_bytes&&(overlaps(a->partials,s.partials_bytes,a->x,s.input_bytes)||
         overlaps(a->partials,s.partials_bytes,a->weights,s.weight_bytes)||
-        overlaps(a->partials,s.partials_bytes,a->output,s.output_bytes))))
+        overlaps(a->partials,s.partials_bytes,a->output,s.output_bytes)||
+        (a->packed_codes.data&&(
+         overlaps(a->partials,s.partials_bytes,a->packed_codes,a->packed_codes.bytes)||
+         overlaps(a->partials,s.partials_bytes,a->packed_scales,a->packed_scales.bytes))))))
         return invalid(e,"Q8_0 matmul buffers overlap");
     *out=s;
     return LIE_OK;
@@ -159,7 +193,10 @@ lie_status lie_cuda_q8_0_mm_guard_validate(const lie_cuda_q8_0_mm_args *a,
     if(!span_valid(guard,4,4)||overlaps(guard,4,a->x,s.input_bytes)||
        overlaps(guard,4,a->weights,s.weight_bytes)||
        overlaps(guard,4,a->output,s.output_bytes)||
-       (s.partials_bytes&&overlaps(guard,4,a->partials,s.partials_bytes)))
+       (s.partials_bytes&&overlaps(guard,4,a->partials,s.partials_bytes))||
+       (a->packed_codes.data&&(
+        overlaps(guard,4,a->packed_codes,a->packed_codes.bytes)||
+        overlaps(guard,4,a->packed_scales,a->packed_scales.bytes))))
         return invalid(e,"Invalid Q8_0 upstream status span");
     if(out)*out=s;
     return LIE_OK;

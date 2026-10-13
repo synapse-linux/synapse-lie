@@ -1,5 +1,28 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark SP07 packed dense Q8 — October 13, 2026
+
+The user's SP07 instruction admitted three bounded windows on dedicated
+`.158`, each under a fresh original 66306:35395086 EX|NB lease after
+boot/GPU/model-stat/empty-compute/reference checks. The numeric/build/shape
+plan SHA256 is `f1f1afd095a2acdcb58d88020b19fdea89f0dd7ec6e4c2abc32adab2faad12f0`;
+the same-binary all-feature 8K/TG256 raw-versus-packed plan is
+`5ef0152afa6bcfa9cc8164056d954243a771e6f96483c9089d156f2623a34fa8`;
+the exact N248320 head-only correction is
+`d4fea1e9c8e0fed8d6ab44ba616f5b4603d199fa37eb364a25d449bc3dbb70af`.
+All seven owned build/test/model containers exited 0. The
+[integrated review](../evidence/qwen38-sp07-integrated-20261013-r1/analysis.json)
+verifies identical 256-token sequences, the +10.33% median decode result,
+the selected Q8 packed paths and the admitted 3.56 GiB sidecar. Independent
+two-scan [numeric/shape](../evidence/qwen38-sp07-packed-dense-20261013-r1/postflight.json),
+[integrated](../evidence/qwen38-sp07-integrated-20261013-r1/postflight.json)
+and [exact-head](../evidence/qwen38-sp07-head-exact-20261013-r1/postflight.json)
+receipts find all owned PID/start groups and containers absent, empty GPU
+compute clients, unchanged original model metadata and the original lease
+free/released. No `.157` work, foreign process termination,
+model hash/conversion or future grant occurred. Maximum measured GPU was 58°C
+and fan step 8/12, with no thermal violation.
+
 ## Dedicated Spark SP01–SP06 corrections — October 13, 2026
 
 The owner request “risolvi” admits one coherent correction and comparison on

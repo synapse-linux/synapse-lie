@@ -2642,3 +2642,19 @@ completion. Its own dispatch/helper producers retire before scratch/output
 parents. INVALID close preserves all remaining handles for FD-driven retry.
 Runtime output/capture ownership includes the exact pinned source identity.
 No HTTP dependency, CPU model forward or GPU speed guarantee is introduced.
+
+### Antirez Q2 packed dense Q8 (weight ABI9, Q8 matmul ABI7)
+
+`lie_cuda_qwen4exp_weights_options.packed_dense_decode` explicitly admits an
+additive, decode-only lossless Q8 sidecar. The planner reports its exact
+`packed_dense_decode_bytes` before payload I/O. Original GGUF Q8 spans remain
+resident; `lie_cuda_qwen4exp_tensor_view` adds borrowed `packed_q8_codes` and
+`packed_q8_scales` spans only when its original matrix has been packed.
+`lie_cuda_q8_0_pack_plan/enqueue` lay out signed bytes as
+`[K/32,ceil(N/64),64,32]` and native F16 scales as `[K/32,Npad]`, preserving
+both K32 scales inside every K64 tile. Enqueue is ordered on the borrowed
+weight-owner queue before graph capture. Q8 matmul ABI7 accepts the complete
+pair only in decode, rejects overlapping/undersized loans, and retains the raw
+span for prefill and explicit K64 comparison. Joined projections clear child
+packed spans until a matching combined packed operand is owned. Version-6/8
+descriptors are rejected rather than silently interpreted with new fields.

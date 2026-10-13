@@ -1148,3 +1148,15 @@ changed prompt state/output IDs; they do not isolate a decode kernel effect.
 The observed process peak78,544→45,500 MiB is sampled from NVIDIA's process
 allocation report, while exact avoided raw bytes are36,616,273,920. Neither
 value is total host RSS. Both graph halves retain2 captures/253 replays.
+
+SP07 adds `packed_dense_decode_bytes` to the direct Antirez-Q2 plan and
+execution profile. The `q8_packed_k32` dense path label proves that an actual
+decode enqueue borrows the aligned code/F16-scale planes; `q8_mma_k32`
+continues to identify the original raw path, including joined GDN/QSA
+fallback. These bytes are additive to raw dense residency and distinct from
+`packed_expert_bytes`, which may replace original experts. `direct_enqueues`
+and `capture_enqueues` are host records; graph replays are reported separately
+and do not increment them. The same-binary C1/8K/TG256 review records a
+9.299→10.259 tok/s decode median with identical output IDs and no material
+prefill change. These are end-to-end trial rates, while the exact-head
+CUDA-event comparison is an isolated operator diagnostic.

@@ -3,7 +3,8 @@
 // Numerical source: TensorFold17c73e189f5e6a5304cda7ea37f086f9c49b4788.
 // Retain third_party/tensorfold-v061-path/{LICENSE,NOTICE}, TensorFold-LICENSE.
 // Four K32 stages, swizzled activations, register MMA and direct epilogues.
-// GGUF Q8_0 blocks remain34 bytes in resident memory; scales remain native F16.
+// Raw GGUF Q8_0 remains resident for prefill; optional decode planes retain
+// exact signed codes and separate native F16 K32 scales.
 #pragma once
 #include "qmm_frag.cuh"
 #include "bf16_vector.cuh"
@@ -11,10 +12,10 @@
 
 namespace lie_qwen4exp_q8_decode {
 using B=__nv_bfloat16;
-template<unsigned BM> struct geometry {
+template<unsigned BM,bool PACKED=false> struct geometry {
     static constexpr unsigned K=32u,N=64u,THREADS=128u,STAGES=4u;
     static constexpr unsigned MT=BM/16u,NT=2u,X=BM*K*sizeof(B);
-    static constexpr unsigned RAW_ROW=36u,W=N*RAW_ROW,STAGE=X+W;
+    static constexpr unsigned RAW_ROW=36u,W=PACKED?N*34u:N*RAW_ROW,STAGE=X+W;
     static constexpr unsigned PARTIALS=MT*NT*4u*THREADS*sizeof(float);
     static constexpr unsigned SMEM=STAGES*STAGE>PARTIALS?STAGES*STAGE:PARTIALS;
 };
@@ -30,11 +31,12 @@ __device__ __forceinline__ unsigned short load_half(const uint8_t *p) {
         :"=h"(v):"l"(p):"memory");return v;
 }
 
-template<unsigned BM,bool ASYNC_X>
+template<unsigned BM,bool ASYNC_X,bool PACKED>
 __device__ __forceinline__ void load_stage(unsigned char *p,const B *x,
-    const uint8_t *weights,unsigned m,unsigned n,unsigned k,unsigned stride,
+    const uint8_t *weights,const uint8_t *codes,const uint16_t *scales,
+    unsigned padded_n,unsigned m,unsigned n,unsigned k,unsigned stride,
     unsigned m0,unsigned n0,unsigned group,unsigned tid) {
-    using G=geometry<BM>;
+    using G=geometry<BM,PACKED>;
     if constexpr(ASYNC_X) {
         for(unsigned c=tid;c<BM*4u;c+=G::THREADS) {
             const unsigned row=c/4u,ch=c%4u;
@@ -51,6 +53,17 @@ __device__ __forceinline__ void load_stage(unsigned char *p,const B *x,
         }
     }
     unsigned char *raw=p+G::X;
+    if constexpr(PACKED) {
+        const uint8_t *source=codes+((uint64_t)group*padded_n+n0)*32u;
+        for(unsigned c=tid;c<G::N*2u;c+=G::THREADS)
+            qmm_frag::cp16(raw+c*16u,source+c*16u);
+        const uint8_t *source_scales=reinterpret_cast<const uint8_t *>(
+            scales+(uint64_t)group*padded_n+n0);
+        for(unsigned c=tid;c<G::N/8u;c+=G::THREADS)
+            qmm_frag::cp16(raw+G::N*32u+c*16u,source_scales+c*16u);
+        qmm_frag::commit();
+        return;
+    }
     const uint64_t row_bytes=(uint64_t)(k/32u)*34u;
     for(unsigned c=tid;c<G::N*8u;c+=G::THREADS) {
         const unsigned row=c/8u,word=c%8u;
@@ -95,13 +108,14 @@ __device__ __forceinline__ uint2 origin(unsigned m,unsigned n,unsigned k) {
     return make_uint2((first+(unsigned)(offset%height))*BM,(unsigned)(offset/height)*64u);
 }
 
-template<unsigned BM,bool F32,bool GUARDED,bool ASYNC_X,bool CLUSTER>
+template<unsigned BM,bool F32,bool GUARDED,bool ASYNC_X,bool CLUSTER,bool PACKED=false>
 __global__ void __launch_bounds__(128) kernel(const B *__restrict__ x,
-    const uint8_t *__restrict__ weights,void *__restrict__ out,float *__restrict__ partials,
+    const uint8_t *__restrict__ weights,const uint8_t *__restrict__ codes,
+    const uint16_t *__restrict__ scales,void *__restrict__ out,float *__restrict__ partials,
     unsigned m,unsigned n,unsigned k,unsigned stride,unsigned split_k,
-    const unsigned *__restrict__ guard) {
+    unsigned padded_n,const unsigned *__restrict__ guard) {
     if constexpr(GUARDED)if(*guard)return;
-    using G=geometry<BM>;
+    using G=geometry<BM,PACKED>;
     extern __shared__ __align__(128) unsigned char buffer[];
     const unsigned tid=threadIdx.x,lane=tid&31u,warp=tid>>5u;
     const uint2 at=origin<BM>(m,n,k);
@@ -110,14 +124,15 @@ __global__ void __launch_bounds__(128) kernel(const B *__restrict__ x,
     float acc[G::MT][G::NT][4]={};
     #pragma unroll
     for(unsigned s=0;s<G::STAGES-1u;++s) {
-        if(s<per)load_stage<BM,ASYNC_X>(buffer+s*G::STAGE,x,weights,m,n,k,stride,m0,n0,first+s,tid);
+        if(s<per)load_stage<BM,ASYNC_X,PACKED>(buffer+s*G::STAGE,x,weights,
+            codes,scales,padded_n,m,n,k,stride,m0,n0,first+s,tid);
         else qmm_frag::commit();
     }
     for(unsigned it=0;it<per;++it) {
         qmm_frag::wait<G::STAGES-2u>();__syncthreads();
         const unsigned next=it+G::STAGES-1u;
-        if(next<per)load_stage<BM,ASYNC_X>(buffer+(next%G::STAGES)*G::STAGE,
-            x,weights,m,n,k,stride,m0,n0,first+next,tid);
+        if(next<per)load_stage<BM,ASYNC_X,PACKED>(buffer+(next%G::STAGES)*G::STAGE,
+            x,weights,codes,scales,padded_n,m,n,k,stride,m0,n0,first+next,tid);
         else qmm_frag::commit();
         const unsigned char *p=buffer+(it%G::STAGES)*G::STAGE;
         const unsigned char *raw=p+G::X;
@@ -135,10 +150,13 @@ __global__ void __launch_bounds__(128) kernel(const B *__restrict__ x,
             #pragma unroll
             for(unsigned j=0;j<G::NT;++j) {
                 const unsigned row=warp*16u+j*8u+(lane>>2u);
-                const unsigned offset=n0+row<n?(uintptr_t)(weights+(uint64_t)(n0+row)*row_bytes+
+                const unsigned offset=PACKED?0u:n0+row<n?
+                    (uintptr_t)(weights+(uint64_t)(n0+row)*row_bytes+
                     (uint64_t)(first+it)*34u)&2u:0u;
-                const int8_t *v=reinterpret_cast<const int8_t *>(raw+row*G::RAW_ROW+offset+2u)+
-                    kt*16u+(lane&3u)*2u;
+                const int8_t *v=PACKED?
+                    reinterpret_cast<const int8_t *>(raw+row*32u+kt*16u+(lane&3u)*2u):
+                    reinterpret_cast<const int8_t *>(raw+row*G::RAW_ROW+offset+2u+
+                    kt*16u+(lane&3u)*2u);
                 const uint32_t b0=lie_bf16_vector::pack_pair((float)v[0],(float)v[1]);
                 const uint32_t b1=lie_bf16_vector::pack_pair((float)v[8],(float)v[9]);
                 #pragma unroll
@@ -154,9 +172,14 @@ __global__ void __launch_bounds__(128) kernel(const B *__restrict__ x,
             float scale[2];
             #pragma unroll
             for(unsigned e=0;e<2u;++e) {
-                const unsigned offset=n0+col+e<n?(uintptr_t)(weights+(uint64_t)(n0+col+e)*row_bytes+
-                    (uint64_t)(first+it)*34u)&2u:0u;
-                scale[e]=__half2float(*reinterpret_cast<const __half *>(raw+(col+e)*G::RAW_ROW+offset));
+                if constexpr(PACKED)
+                    scale[e]=__half2float(*reinterpret_cast<const __half *>(
+                        raw+G::N*32u+(col+e)*2u));
+                else {
+                    const unsigned offset=n0+col+e<n?(uintptr_t)(weights+(uint64_t)(n0+col+e)*row_bytes+
+                        (uint64_t)(first+it)*34u)&2u:0u;
+                    scale[e]=__half2float(*reinterpret_cast<const __half *>(raw+(col+e)*G::RAW_ROW+offset));
+                }
             }
             const float scale0=scale[0],scale1=scale[1];
             #pragma unroll

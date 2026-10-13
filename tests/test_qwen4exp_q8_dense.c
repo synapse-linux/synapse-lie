@@ -11,8 +11,8 @@
 extern lie_status lie_test_q8_0_mm_legacy_decode_enqueue(
     const lie_cuda_q8_0_mm_args *,lie_cuda_span,lie_error *);
 static unsigned decode_comparisons,k32_comparisons,prefill_checks,decode_oracle_checks;
-static unsigned k64_profile_checks;
-static uint32_t use_k64_profile;
+static unsigned k64_profile_checks,packed_profile_checks;
+static uint32_t use_k64_profile,use_packed_profile;
 
 enum { OUTPUTS = 67, Q8_BLOCK_BYTES = 34, ALL_K_BANDS = 4, FULL_SIGNED_Q8 = 5 };
 typedef struct { void *data; size_t bytes; } allocation;
@@ -84,6 +84,7 @@ static int run_case_offset(uint32_t rows, uint32_t output_f32, uint16_t scale_bi
     const uint32_t mode=phase_override<=LIE_CUDA_QMM_PREFILL?phase_override:
         rows>128u?LIE_CUDA_QMM_PREFILL:LIE_CUDA_QMM_DECODE;
     allocation x = {0}, weights = {0}, output = {0}, partials = {0}, legacy = {0};
+    allocation packed_codes={0},packed_scales={0};
     uint16_t *host_x = NULL;
     uint8_t *host_weights = NULL;
     void *host_output = NULL;
@@ -136,6 +137,43 @@ static int run_case_offset(uint32_t rows, uint32_t output_f32, uint16_t scale_bi
         .weights = {(uint8_t *)weights.data+weight_offset, weight_bytes},
         .output = {output.data, output.bytes}
     };
+    if(use_packed_profile&&mode==LIE_CUDA_QMM_DECODE) {
+        lie_cuda_q8_0_pack_sizes layout={0};
+        lie_error pack_error={0};
+        if(lie_cuda_q8_0_pack_plan(OUTPUTS,k,&layout,&pack_error)!=LIE_OK||
+           !device_alloc(&packed_codes,(size_t)layout.code_bytes,NULL)||
+           !device_alloc(&packed_scales,(size_t)layout.scale_bytes,NULL)||
+           lie_cuda_q8_0_pack_enqueue(args.weights,OUTPUTS,k,
+               (lie_cuda_span){packed_codes.data,packed_codes.bytes},
+               (lie_cuda_span){packed_scales.data,packed_scales.bytes},
+               stream,&pack_error)!=LIE_OK) {
+            fprintf(stderr,"Q8_0 packed upload M=%u K=%u: %s\n",rows,k,pack_error.message);
+            goto done;
+        }
+        args.packed_codes=(lie_cuda_span){packed_codes.data,packed_codes.bytes};
+        args.packed_scales=(lie_cuda_span){packed_scales.data,packed_scales.bytes};
+        uint8_t *host_codes=malloc(packed_codes.bytes);
+        uint16_t *host_scales=malloc(packed_scales.bytes);
+        int lossless=host_codes&&host_scales&&
+            cuda_ok(cudaStreamSynchronize(stream),"complete packed upload")&&
+            cuda_ok(cudaMemcpy(host_codes,packed_codes.data,packed_codes.bytes,
+                cudaMemcpyDeviceToHost),"packed codes")&&
+            cuda_ok(cudaMemcpy(host_scales,packed_scales.data,packed_scales.bytes,
+                cudaMemcpyDeviceToHost),"packed scales");
+        for(uint32_t group=0;group<blocks&&lossless;++group)
+            for(uint32_t row=0;row<layout.padded_n&&lossless;++row) {
+                const size_t at=(size_t)group*layout.padded_n+row;
+                const uint8_t *source=row<OUTPUTS?
+                    host_weights+(size_t)row*weight_row_bytes+(size_t)group*34u:NULL;
+                const uint8_t *code=host_codes+at*32u;
+                uint16_t scale=0u;if(source)memcpy(&scale,source,2u);
+                if(host_scales[at]!=scale||
+                   (source?memcmp(code,source+2u,32u)!=0:
+                    memcmp(code,(const uint8_t[32]){0},32u)!=0))lossless=0;
+            }
+        free(host_codes);free(host_scales);
+        if(!lossless) {fputs("Packed Q8 planes changed source bytes\n",stderr);goto done;}
+    }
     lie_cuda_q8_0_mm_sizes sizes = {0};
     lie_error error = {0};
     if (partial_loan) {
@@ -167,7 +205,7 @@ static int run_case_offset(uint32_t rows, uint32_t output_f32, uint16_t scale_bi
     }
     if(mode==LIE_CUDA_QMM_PREFILL&&partials.data&&
        !cuda_ok(cudaMemset(partials.data,0xa5,partials.bytes),"poison unused decode partials"))goto done;
-    uint32_t expected_split=sizes.split_k;
+    uint32_t expected_split=use_packed_profile&&!partial_loan?1u:sizes.split_k;
     if(use_k64_profile&&mode==LIE_CUDA_QMM_DECODE&&OUTPUTS>=64u) {
         uint64_t candidate_bytes=0u;uint32_t candidate_split=0u;
         if(lie_cuda_q8_0_mm_k64_decode_partial_bytes(rows,OUTPUTS,k,
@@ -236,11 +274,12 @@ static int run_case_offset(uint32_t rows, uint32_t output_f32, uint16_t scale_bi
             }
         }
     if(mode==LIE_CUDA_QMM_DECODE)++decode_oracle_checks;
+    if(use_packed_profile&&mode==LIE_CUDA_QMM_DECODE)++packed_profile_checks;
     if(use_k64_profile&&mode==LIE_CUDA_QMM_DECODE&&OUTPUTS>=64u)
         ++k64_profile_checks;
     // The K64 baseline cannot represent odd K32 groups per cross-CTA slice.
     // Those cases remain independently checked by the group/slice oracle.
-    if(mode==LIE_CUDA_QMM_DECODE&&!use_k64_profile&&
+    if(mode==LIE_CUDA_QMM_DECODE&&!use_k64_profile&&!use_packed_profile&&
        !(sizes.split_k>1u&&partials.data&&(blocks/sizes.split_k)%2u)) {
         void *host_legacy=malloc(output_bytes);
         if(!host_legacy)goto done;
@@ -262,6 +301,8 @@ done:
     device_free(&output);
     device_free(&partials);
     device_free(&legacy);
+    device_free(&packed_codes);
+    device_free(&packed_scales);
     free(host_x);
     free(host_weights);
     free(host_output);
@@ -365,9 +406,21 @@ int main(void) {
     if(ok)ok=run_case_offset(33u,1u,0u,2304u,2305u,1u,
         FULL_SIGNED_Q8,stream,LIE_CUDA_QMM_DECODE,2u);
     use_k64_profile=0u;
+    use_packed_profile=1u;
+    const uint32_t packed_rows[]={1u,17u,33u,65u,129u};
+    for(unsigned f32=0;f32<2u&&ok;++f32)
+        for(unsigned r=0;r<sizeof(packed_rows)/sizeof(packed_rows[0])&&ok;++r) {
+            ok=run_case_offset(packed_rows[r],f32,0u,2048u,2049u,1u,
+                FULL_SIGNED_Q8,stream,LIE_CUDA_QMM_DECODE,2u);
+            if(ok)ok=run_case(packed_rows[r],f32,0u,2048u,2048u,0u,
+                FULL_SIGNED_Q8,stream,LIE_CUDA_QMM_DECODE);
+        }
+    if(ok)ok=run_case(17u,1u,0u,6144u,6144u,1u,FULL_SIGNED_Q8,
+        stream,LIE_CUDA_QMM_DECODE);
+    use_packed_profile=0u;
     const int sync_ok = cuda_ok(cudaStreamSynchronize(stream), "final synchronize");
     const int destroy_ok = cuda_ok(cudaStreamDestroy(stream), "destroy stream");
     if(ok&&sync_ok&&destroy_ok)
-        printf("{\"decode_oracle_checks\":%u,\"decode_comparisons\":%u,\"k32_decode_comparisons\":%u,\"k64_profile_checks\":%u,\"prefill_checks\":%u,\"k32_stages\":4,\"source_row_tiles\":true,\"odd_k32_groups_per_slice\":true,\"two_byte_weight_base\":true,\"scope\":\"synthetic-original-q8-algorithms\",\"decode_group32_scaled_dot\":true,\"prefill_single_bf16_operand\":true,\"full_signed_q8\":true,\"varying_native_f16_scales\":true,\"ordered_split_k\":true}\n",decode_oracle_checks,decode_comparisons,k32_comparisons,k64_profile_checks,prefill_checks);
+        printf("{\"decode_oracle_checks\":%u,\"decode_comparisons\":%u,\"k32_decode_comparisons\":%u,\"k64_profile_checks\":%u,\"packed_profile_checks\":%u,\"prefill_checks\":%u,\"k32_stages\":4,\"source_row_tiles\":true,\"odd_k32_groups_per_slice\":true,\"two_byte_weight_base\":true,\"scope\":\"synthetic-original-q8-algorithms\",\"decode_group32_scaled_dot\":true,\"prefill_single_bf16_operand\":true,\"full_signed_q8\":true,\"varying_native_f16_scales\":true,\"ordered_split_k\":true}\n",decode_oracle_checks,decode_comparisons,k32_comparisons,k64_profile_checks,packed_profile_checks,prefill_checks);
     return ok && sync_ok && destroy_ok ? 0 : 1;
 }

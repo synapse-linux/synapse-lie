@@ -747,3 +747,10 @@ The runtime rejects incompatible phase policies before creating its state or
 graphs. Weight loans outlive all request graphs and consumers; checked close
 retains unreleased allocations after a retirement failure. No KV/SSD policy
 or reactive submission-owner count changes with this optimization.
+
+SP07 dense Q8 packing is additive to that expert replacement: the original
+dense GGUF span and the exact code/F16-scale decode sidecar coexist. The C17
+owner admits their combined bytes, packs on its ordered CUDA queue before
+runtime graphs borrow either view, and retires each allocation after dependent
+work. A failed retirement retains the allocation for checked retry. This
+changes no request State, KV cache, PLE/SSD ownership or reactive thread count.

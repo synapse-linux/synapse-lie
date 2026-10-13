@@ -5,7 +5,19 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-#define LIE_CUDA_Q8_0_MM_ABI 6u
+#define LIE_CUDA_Q8_0_MM_ABI 7u
+/* Lossless decode-only Q8 view. Codes are [K/32,ceil(N/64),64,32]
+ * signed bytes, followed separately by native F16 scales [K/32,Npad].
+ * Each K64 tile therefore retains two independent original K32 scales.
+ * The raw GGUF loan remains required for prefill and K64 comparison. */
+typedef struct {
+    uint32_t padded_n;
+    uint64_t code_bytes,scale_bytes;
+} lie_cuda_q8_0_pack_sizes;
+lie_status lie_cuda_q8_0_pack_plan(uint32_t n,uint32_t k,
+    lie_cuda_q8_0_pack_sizes *,lie_error *);
+lie_status lie_cuda_q8_0_pack_enqueue(lie_cuda_span raw,uint32_t n,uint32_t k,
+    lie_cuda_span codes,lie_cuda_span scales,void *stream,lie_error *);
 /* Original GGML Q8_0 [N,K] blocks (34 bytes per K32), BF16 X[M,stride],
  * F32/BF16 output[M,N]. mode is explicit DECODE/PREFILL regardless of M.
  * Decode uses exact signed-integer MMA dots and native F16 group-scale FMAs;
@@ -20,12 +32,15 @@ extern "C" {
  * the wide source prefill tile even for one-row windows; other shapes retain
  * register/scalar fallbacks with prefill arithmetic. Row/column tail masks,
  * swizzled activations, raw prefetch/register reuse and L2 bands remain.
- * Original compressed weights are never persistently decoded/repacked.
+ * The optional decode-only packed planes reorder exact Q8 code/F16 scale
+ * bytes without changing their values; the original GGUF view stays resident.
  * Correctness and performance acceptance are independent for each phase. */
 typedef struct {
     uint32_t abi_version,struct_bytes,m,n,k,input_stride,output_f32,mode;
     void *stream;
     lie_cuda_span x,weights,output,partials;
+    /* Optional complete packed pair, consumed only by K32 decode. */
+    lie_cuda_span packed_codes,packed_scales;
 } lie_cuda_q8_0_mm_args;
 typedef struct {
     uint64_t input_bytes,weight_bytes,output_bytes,partials_bytes;

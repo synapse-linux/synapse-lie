@@ -504,12 +504,67 @@ The earlier SP06 Nsight fixture deliberately limits grouped decode to one or
 two CTAs to test grid-stride coverage. Its 51ms/47ms IQ2 values are serialized
 fixture diagnostics and must not be used as representative model-kernel times.
 
+### SP07 completed: packed dense Q8 decode — October 13, 2026
+
+The C17 weight owner now budgets and prepares a decode-only Q8 sidecar on its
+ordered CUDA queue before inference capture. It transposes each eligible
+original GGUF Q8_0 dense matrix into aligned signed-code tiles
+`[K/32,ceil(N/64),64,32]` and a separate native-F16 scale plane
+`[K/32,Npad]`. This is a lossless byte reorder: both K32 scales in a K64 tile
+remain distinct, and the original resident bytes still feed prefill, the
+explicit K64 comparison and joined-projection fallback. The K32 decoder now
+uses aligned `cp.async` loads from those planes, retaining the imported
+TensorFold/DGX four-stage swizzle, register MMA, source split policy and
+ordered cluster/buffer reduction. The runtime's actual dense dispatcher reads
+the owner-provided packed view only in decode; it keeps FP8/native prefill
+independent. The reference is `feature/dgx-spark@89eb38d9`'s
+`affine4.c::lie_affine4_pack`, `cuda_qwen_weights.c::pack_upload` and
+`qmm_decode.cu`; the retained `nvfp4_qmmf.cu`-derived K64 path remains a
+separate candidate. Q8 uses signed bytes and one F16 scale per K32, with no
+affine4 bias, so its decoder adapts the layout without changing quantization.
+
+The CUDA fixture passes 21 additional packed cases, exact code/scale byte
+inversion, 130 independent decode oracles and the prior K64 cases. Matched
+shape measurements on `.158` (median CUDA-event elapsed milliseconds per call,
+five groups of 32 after two warmups, synthetic zeroed operands) are:
+
+| Decode M×N×K | K32 raw | K32 packed | K64 raw |
+| --- | ---: | ---: | ---: |
+| 1×2560×6144 | 0.127 | 0.049 | 0.121 |
+| 16×2560×6144 | 0.148 | 0.049 | 0.138 |
+| 64×2560×6144 | 0.209 | 0.124 | 0.504 |
+| 1×12288×2560 | 0.274 | 0.105 | 0.301 |
+| 16×12288×2560 | 0.274 | 0.104 | 0.309 |
+| **1×248320×2560 vocabulary head** | **5.986** | **2.865** | **5.613** |
+
+The first head-like diagnostic used N248046; the independent exact-head
+window corrected it to the actual N248320 without repeating model trials.
+The [numeric/shape evidence](../evidence/qwen38-sp07-packed-dense-20261013-r1/postflight.json),
+[exact-head receipt](../evidence/qwen38-sp07-head-exact-20261013-r1/postflight.json)
+and [integrated review](../evidence/qwen38-sp07-integrated-20261013-r1/analysis.json)
+retain the actual exits, source/binary hashes and independent lease closure.
+
+One same-binary original-GGUF C1/8K/chunk2048/KV8/TG256 comparison then
+enabled every compatible SP01–SP06 feature in both arms and changed only
+packed dense decode. With one warmup and three trials, all six 256-token
+sequences are identical. Median decode rises **9.299→10.259 tok/s
+(+10.33%)**; median prefill stays **1021.042→1020.298 tok/s (−0.07%)**.
+The sidecar adds 3,822,796,800 resident bytes (3.56 GiB), fits admission,
+and is now the direct benchmark's default decode path; `off` remains a
+diagnostic override. Four real decode shapes, including the vocabulary head,
+select `q8_packed_k32`. Two fused GDN/QSA projection shapes remain on raw Q8
+because their joined view does not yet have a combined packed operand; that
+specific gap belongs to SP08. Both arms kept the same prefill routes; max GPU
+temperature was 58°C, fan step 7/12 raw and 8/12 packed, with no thermal
+violation. No `.157` resource was used. The 64K/128K, quality-reference and
+later whole-engine acceptance gates remain SP12/SP16–SP18.
+
 ### Fixed implementation roadmap
 
 SP01–SP18 are fixed identifiers for this performance objective. Existing
 partial implementations are described in the rows; an unchecked item means
-the stated deliverable is not closed. This analysis itself closes no kernel
-implementation item and establishes no new percentage. Update these rows and
+the stated deliverable is not closed. The original offline analysis itself
+closed no kernel implementation item. Update these rows and
 PROGRESS when they close, with evidence; do not create another checklist.
 SP01–SP05 evidence diagnoses individual changes. The requested **SP01–SP06
 together** 8K/C1 performance and correctness gate is complete under SP06;
@@ -523,7 +578,7 @@ together** 8K/C1 performance and correctness gate is complete under SP06;
 | SP04 [x] Packed Q2 down prefill | Same source prefill body → Q2 down adapter. Preserve per-16 scale/minimum arithmetic and the existing BF16 weight boundary while consuming packed code blocks; handle logical width640 / physical768 without extra useful work or lost padding checks. Depends on SP02. | Closed 2026-10-13: original GGUF slice and synthetic BF16 oracles match bitwise, actual 192 model dispatches, down GPU 1,792.80→1,309.17 ms (−26.98%); unprofiled 8K PP 654.49→671.76 tok/s. [Results](#sp04-completed-packed-q2_k-down-prefill--october-13-2026). The correction also reuses one vector code/scale fragment and passes raw/packed GPU oracles. Default-policy acceptance remains SP16/17. |
 | SP05 [x] Source expert launch policy | `experts.cu::plan_kernel/plan_offsets`, `experts_prefill.cu::Pre` → Q2 grouped contract/launch. Source route items remain intact; packed IQ2/Q2 bytes set activation/weight stage depths, and the fused Q8 branch receives its actual dynamic shared-memory extent. Wide 4/3 was rejected after a matched regression, so wide stays 3/2; explicit short packed tile uses 4/3. | Implementation closed 2026-10-13: 16/64-route packed numerical fixtures pass; diagnostic all-feature C1/8K matched SP04/SP05 medians are 887.49→886.69 PP and 8.055→8.045 TG tok/s, identical output IDs and selected dispatches. SM121 resource dump shows zero local bytes/spills for selected shapes. [Results](#sp05-completed-source-expert-launch-policy--october-13-2026). Combined 8K/C1 qualification is recorded under SP06; the correction prepares capacities from the actual packed specialization. |
 | SP06 [x] Packed expert decode | `experts.cu::Stage/load_stage/compute_stage` → `qwen4exp_expert_decode.cuh`. Source vector/register loads and two-stage schedule now consume IQ2 lookup/sign/scale and Q2 group16 code/scale/minimum from SP02 tiles. Direct/grouped and shared-fused paths remain explicit; gate/up and down decode are selected independently from prefill. | Closed 2026-10-13: CUDA fixed-route parity and paired kernel trace, then all-compatible-feature same-binary SP01–SP06 8K/C1/TG256 test. Identical token sequences; median PP 887.701→888.194 and TG 8.114→9.120 tok/s. [Results](#sp06-completed-packed-iq2q2-expert-decode--october-13-2026); [correction review](#sp01sp06-correction-review--october-13-2026) verifies useful-K decode/fragment reuse and combined PP887.753→1018.771, TG9.107→9.319, with changed FP8 output state. Long-context and default-policy gates remain SP16/17. |
-| SP07 [ ] Packed dense Q8 and decode selection | `affine4.c`, `cuda_qwen_weights.c::pack_upload`, `qmm_decode.cu` and retained `nvfp4_qmmf.cu` → Q8 owner, `q8_0_mm.cu`, `qwen4exp_q8_decode.cuh`. Separate aligned code/scale planes or an equivalent lossless packed layout; adapt vector loading, split/reduce and phase dispatch. Compare the existing K64 candidate with the group32-derived path on the real shapes, including head. | Preserve both native K32 scales in a K64 tile; numerical acceptance plus shape-specific timings select the winner. K64 being OFF is investigated, not changed blindly. |
+| SP07 [x] Packed dense Q8 and decode selection | `affine4.c`, `cuda_qwen_weights.c::pack_upload`, `qmm_decode.cu` and retained `nvfp4_qmmf.cu` → C17 Q8 owner, `q8_0_mm.cu`, `qwen4exp_q8_decode.cuh`. Exact aligned code/F16-scale planes, source K32 stage/split/reduce and decode-only dispatch are selected; native/FP8 prefill is independent. | Closed 2026-10-13: 21 packed numeric cases plus byte inversion, exact-head and five other shape timings favor K32 packed over K32/K64 raw. Same-binary all-feature 8K/C1/TG256 keeps identical IDs, PP1021.042→1020.298 and TG9.299→10.259 (+10.33%), with 3.56 GiB admitted sidecar. [Results](#sp07-completed-packed-dense-q8-decode--october-13-2026). Joined GDN/QSA operands remain SP08; 64K/128K remain SP16–SP18. |
 | SP08 [ ] Joint GDN/QSA projections | `cuda_qwen_collective_forward.c::gdn/attention` → `cuda_qwen4exp_gdn.c`, `cuda_qwen4exp_attention.c` and their runtime bindings. Finish using the existing Q8 qkv/z + F32 rates bundle and five-Q8 QSA bundle; retain each native type and ordered output slices. | Projection/pack call counts fall for the selected phase, real projection outputs agree, and selected PP/TG milliseconds improve independently. |
 | SP09 [ ] Shared expert phase policy | Source packed shared slot in `cuda_qwen_weights.c::moe` and `experts*.cu` → `qwen4exp_shared_q8_prefill.cuh` and decode fusion. Reuse packed Q8 operands and source epilogues; select fused or separate per phase/shape. | Retain PP separate where it wins; qualify the prior promising decode-only result on fixed routes. No rejection of the TG path because PP fusion lost. |
 | SP10 [ ] Narrow native projections | Source projection grouping/vector fragments → `qwen4exp_scalar_mm.cu`, GDN/HC bindings. Remove repeated generic narrow launches where source fusion applies; implement type-correct vector reductions or padded native tiles for F32 rates/HC/injection as appropriate. | Actual tensor inventory identifies each remaining scalar call; compare exact F16/F32 arithmetic and milliseconds. No forced BF16 cast merely to reach MMA. |

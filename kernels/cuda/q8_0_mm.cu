@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT AND Apache-2.0
-// Direct Q8_0 decode/prefill matmul. Q8 block bytes remain in source layout.
+// Direct Q8_0 decode/prefill matmul; optional lossless packed decode sidecar.
 #include "lie/cuda_q8_0_mm.h"
 #include "spark_decode_tile.cuh"
 #include "spark_cluster.cuh"
@@ -14,6 +14,23 @@
 
 namespace {
 namespace wmma=nvcuda::wmma;
+__global__ void pack_q8_decode(const uint8_t *__restrict__ raw,
+    uint8_t *__restrict__ codes,uint16_t *__restrict__ scales,
+    uint32_t n,uint32_t padded_n,uint32_t groups) {
+    const uint32_t index=blockIdx.x*blockDim.x+threadIdx.x;
+    const uint32_t row=index/8u,lane=index%8u,group=blockIdx.y;
+    if(row>=padded_n)return;
+    const uint64_t at=(uint64_t)group*padded_n+row;
+    uint32_t value=0u;
+    if(row<n) {
+        const uint8_t *source=raw+((uint64_t)row*groups+group)*34u;
+        const uint8_t *p=source+2u+lane*4u;
+        value=(uint32_t)p[0]|((uint32_t)p[1]<<8u)|
+            ((uint32_t)p[2]<<16u)|((uint32_t)p[3]<<24u);
+        if(!lane)scales[at]=*reinterpret_cast<const uint16_t *>(source);
+    } else if(!lane)scales[at]=0u;
+    reinterpret_cast<uint32_t *>(codes+at*32u)[lane]=value;
+}
 constexpr int TC_BM=128,TC_BN=64,TC_BK=64,TC_WARPS=4,TC_THREADS=128;
 constexpr int TC_Q8_GROUP_BYTES=36,TC_Q8_K64_ROW_BYTES=2*TC_Q8_GROUP_BYTES;
 /* Match the DGX QMMF lane pipeline depth after adapting each K64 tile to two
@@ -664,28 +681,37 @@ static lie_status launch_wide_prefill(const lie_cuda_q8_0_mm_args *a,lie_cuda_sp
 /* Source K32 staging is independent of prefill. Retain the preceding K64
  * implementation as the numeric baseline and for the legacy local split-K
  * fallback, whose warp arrangement is distinct from source cross-CTA decode. */
-template<unsigned BM,bool OUTPUT_F32,bool GUARDED,bool ASYNC_X>
+template<unsigned BM,bool OUTPUT_F32,bool GUARDED,bool ASYNC_X,bool PACKED=false>
 static lie_status launch_k32_decode(const lie_cuda_q8_0_mm_args *a,lie_cuda_span guard,
     const lie_cuda_q8_0_mm_sizes &sizes,lie_error *e,bool allow_cluster) {
-    using G=lie_qwen4exp_q8_decode::geometry<BM>;
+    using G=lie_qwen4exp_q8_decode::geometry<BM,PACKED>;
     const uint32_t split=sizes.partials_bytes?sizes.split_k:1u;
     const dim3 grid(sizes.grid_n,sizes.grid_m,split);
     if constexpr(BM<=64u)if(allow_cluster&&split>1u&&split<=8u) {
-        auto kernel=lie_qwen4exp_q8_decode::kernel<BM,OUTPUT_F32,GUARDED,ASYNC_X,true>;
+        auto kernel=lie_qwen4exp_q8_decode::kernel<BM,OUTPUT_F32,GUARDED,ASYNC_X,true,PACKED>;
         cudaLaunchConfig_t config;cudaLaunchAttribute attribute;bool eligible=false;
         cudaError_t code=lie_spark_cluster::prepare(kernel,grid,dim3(G::THREADS),G::SMEM,
             static_cast<cudaStream_t>(a->stream),split,config,attribute,eligible);
         if(code!=cudaSuccess)return cuda_result(code,e);
         if(eligible)return cuda_result(cudaLaunchKernelEx(&config,kernel,
             static_cast<const __nv_bfloat16 *>(a->x.data),
-            static_cast<const uint8_t *>(a->weights.data),a->output.data,static_cast<float *>(nullptr),
-            a->m,a->n,a->k,a->input_stride,split,GUARDED?static_cast<const unsigned *>(guard.data):nullptr),e);
+            static_cast<const uint8_t *>(a->weights.data),
+            static_cast<const uint8_t *>(a->packed_codes.data),
+            static_cast<const uint16_t *>(a->packed_scales.data),
+            a->output.data,static_cast<float *>(nullptr),
+            a->m,a->n,a->k,a->input_stride,split,
+            PACKED?((a->n+63u)&~63u):0u,
+            GUARDED?static_cast<const unsigned *>(guard.data):nullptr),e);
     }
-    lie_qwen4exp_q8_decode::kernel<BM,OUTPUT_F32,GUARDED,ASYNC_X,false><<<
+    lie_qwen4exp_q8_decode::kernel<BM,OUTPUT_F32,GUARDED,ASYNC_X,false,PACKED><<<
         grid,G::THREADS,G::SMEM,static_cast<cudaStream_t>(a->stream)>>>(
         static_cast<const __nv_bfloat16 *>(a->x.data),static_cast<const uint8_t *>(a->weights.data),
+        static_cast<const uint8_t *>(a->packed_codes.data),
+        static_cast<const uint16_t *>(a->packed_scales.data),
         a->output.data,split>1u?static_cast<float *>(a->partials.data):nullptr,
-        a->m,a->n,a->k,a->input_stride,split,GUARDED?static_cast<const unsigned *>(guard.data):nullptr);
+        a->m,a->n,a->k,a->input_stride,split,
+        PACKED?((a->n+63u)&~63u):0u,
+        GUARDED?static_cast<const unsigned *>(guard.data):nullptr);
     cudaError_t code=cudaGetLastError();if(code!=cudaSuccess)return cuda_result(code,e);
     if(split>1u) {
         const uint64_t elements=(uint64_t)a->m*a->n,blocks=(elements+255u)/256u;
@@ -696,6 +722,13 @@ static lie_status launch_k32_decode(const lie_cuda_q8_0_mm_args *a,lie_cuda_span
         code=cudaGetLastError();
     }
     return cuda_result(code,e);
+}
+template<unsigned BM,bool OUTPUT_F32,bool GUARDED,bool ASYNC_X>
+static lie_status launch_k32_selected(const lie_cuda_q8_0_mm_args *a,lie_cuda_span guard,
+    const lie_cuda_q8_0_mm_sizes &sizes,lie_error *e,bool allow_cluster) {
+    return a->packed_codes.data?
+        launch_k32_decode<BM,OUTPUT_F32,GUARDED,ASYNC_X,true>(a,guard,sizes,e,allow_cluster):
+        launch_k32_decode<BM,OUTPUT_F32,GUARDED,ASYNC_X,false>(a,guard,sizes,e,allow_cluster);
 }
 
 template<bool OUTPUT_F32,bool GUARDED,bool DECODE>
@@ -734,25 +767,32 @@ static lie_status enqueue(const lie_cuda_q8_0_mm_args *a,lie_cuda_span guard,lie
             sizes.grid_n=(a->n+columns_per_cta-1u)/columns_per_cta;
         }
     }
+    if constexpr(DECODE)if(allow_k32&&a->packed_codes.data&&
+        !a->partials.data&&a->n>=TC_BN) {
+        sizes.split_k=1u;sizes.partials_bytes=0u;
+        sizes.rows_per_cta=a->m<=16u?16u:a->m<=32u?32u:64u;
+        sizes.grid_m=(a->m+sizes.rows_per_cta-1u)/sizes.rows_per_cta;
+        sizes.grid_n=(a->n+63u)/64u;
+    }
     if constexpr(!DECODE)if(a->n>=128u&&a->k%64u==0u) {
         if(allow_prefill)return launch_wide_prefill<OUTPUT_F32,GUARDED>(a,guard,sizes,e);
         sizes.grid_n=(a->n+63u)/64u;
     }
     const dim3 grid(sizes.grid_n,sizes.grid_m);
     if(a->n>=TC_BN) {
-        if constexpr(DECODE)if(allow_k32&&(a->partials.data||split_k_for(a)==1u)) {
+        if constexpr(DECODE)if(allow_k32&&(a->partials.data||a->packed_codes.data||split_k_for(a)==1u)) {
             const bool async_x=a->input_stride%8u==0u&&(uintptr_t)a->x.data%16u==0u;
             if(sizes.rows_per_cta==128u)
-                return async_x?launch_k32_decode<128u,OUTPUT_F32,GUARDED,true>(a,guard,sizes,e,allow_cluster):
-                    launch_k32_decode<128u,OUTPUT_F32,GUARDED,false>(a,guard,sizes,e,allow_cluster);
+                return async_x?launch_k32_selected<128u,OUTPUT_F32,GUARDED,true>(a,guard,sizes,e,allow_cluster):
+                    launch_k32_selected<128u,OUTPUT_F32,GUARDED,false>(a,guard,sizes,e,allow_cluster);
             if(sizes.rows_per_cta==64u)
-                return async_x?launch_k32_decode<64u,OUTPUT_F32,GUARDED,true>(a,guard,sizes,e,allow_cluster):
-                    launch_k32_decode<64u,OUTPUT_F32,GUARDED,false>(a,guard,sizes,e,allow_cluster);
+                return async_x?launch_k32_selected<64u,OUTPUT_F32,GUARDED,true>(a,guard,sizes,e,allow_cluster):
+                    launch_k32_selected<64u,OUTPUT_F32,GUARDED,false>(a,guard,sizes,e,allow_cluster);
             if(sizes.rows_per_cta==32u)
-                return async_x?launch_k32_decode<32u,OUTPUT_F32,GUARDED,true>(a,guard,sizes,e,allow_cluster):
-                    launch_k32_decode<32u,OUTPUT_F32,GUARDED,false>(a,guard,sizes,e,allow_cluster);
-            return async_x?launch_k32_decode<16u,OUTPUT_F32,GUARDED,true>(a,guard,sizes,e,allow_cluster):
-                launch_k32_decode<16u,OUTPUT_F32,GUARDED,false>(a,guard,sizes,e,allow_cluster);
+                return async_x?launch_k32_selected<32u,OUTPUT_F32,GUARDED,true>(a,guard,sizes,e,allow_cluster):
+                    launch_k32_selected<32u,OUTPUT_F32,GUARDED,false>(a,guard,sizes,e,allow_cluster);
+            return async_x?launch_k32_selected<16u,OUTPUT_F32,GUARDED,true>(a,guard,sizes,e,allow_cluster):
+                launch_k32_selected<16u,OUTPUT_F32,GUARDED,false>(a,guard,sizes,e,allow_cluster);
         }
         if constexpr(DECODE)if(!allow_k32&&sizes.partials_bytes&&sizes.split_k>1u) {
             const bool aligned=(a->input_stride%8u)==0u&&
@@ -868,6 +908,31 @@ static lie_status enqueue_mode(const lie_cuda_q8_0_mm_args *a,lie_cuda_span guar
     if(a->mode==LIE_CUDA_QMM_PREFILL)
         return enqueue<OUTPUT_F32,GUARDED,false>(a,guard,e,allow_cluster,allow_prefill);
     return enqueue<OUTPUT_F32,GUARDED,true>(a,guard,e,allow_cluster,allow_prefill);
+}
+extern "C" lie_status lie_cuda_q8_0_pack_enqueue(lie_cuda_span raw,uint32_t n,uint32_t k,
+    lie_cuda_span codes,lie_cuda_span scales,void *stream,lie_error *e) {
+    lie_cuda_q8_0_pack_sizes sizes;
+    lie_status s=lie_cuda_q8_0_pack_plan(n,k,&sizes,e);
+    if(s!=LIE_OK)return s;
+    const uint64_t raw_bytes=(uint64_t)n*(k/32u)*34u;
+    const uintptr_t r=(uintptr_t)raw.data,c=(uintptr_t)codes.data,t=(uintptr_t)scales.data;
+    if(!stream||!r||!c||!t||r%2u||c%16u||t%16u||
+       raw.bytes<raw_bytes||codes.bytes<sizes.code_bytes||
+       scales.bytes<sizes.scale_bytes||
+       raw_bytes>UINTPTR_MAX-r||sizes.code_bytes>UINTPTR_MAX-c||
+       sizes.scale_bytes>UINTPTR_MAX-t||
+       (r<c+sizes.code_bytes&&c<r+raw_bytes)||
+       (r<t+sizes.scale_bytes&&t<r+raw_bytes)||
+       (c<t+sizes.scale_bytes&&t<c+sizes.code_bytes)) {
+        if(e)std::snprintf(e->message,sizeof(e->message),
+            "Invalid Q8_0 packed decode source or destination loans");
+        return LIE_INVALID;
+    }
+    const dim3 grid((uint32_t)(((uint64_t)sizes.padded_n*8u+255u)/256u),k/32u);
+    pack_q8_decode<<<grid,256,0,static_cast<cudaStream_t>(stream)>>>(
+        static_cast<const uint8_t *>(raw.data),static_cast<uint8_t *>(codes.data),
+        static_cast<uint16_t *>(scales.data),n,sizes.padded_n,k/32u);
+    return cuda_result(cudaGetLastError(),e);
 }
 
 extern "C" lie_status lie_cuda_q8_0_mm_enqueue(const lie_cuda_q8_0_mm_args *a,lie_error *e) {

@@ -41,7 +41,7 @@ typedef struct {
     uint64_t sampler_device_budget,sampler_pinned_budget,sampler_metadata_budget;
     uint64_t memory_budget,host_budget,workspace_budget,fp8_prefill_budget;
     uint32_t plan_only,expert_decode_grouped,shared_expert_fusion,gdn_projection_fusion,qsa_projection_fusion,ple_read_ahead;
-    uint32_t packed_gate_up_prefill,packed_down_prefill,packed_expert_decode;
+    uint32_t packed_gate_up_prefill,packed_down_prefill,packed_expert_decode,packed_dense_decode;
 } options;
 
 int lie_antirez_q2_bench_main(int argc,char **argv);
@@ -63,6 +63,7 @@ static void usage(FILE *out) {
           "  --packed-gate-up-prefill on|off  SP03 IQ2 tile candidate (default off)\n"
           "  --packed-down-prefill on|off  SP04 Q2 down tile candidate (default off)\n"
           "  --packed-expert-decode off|gate-up|down|both  SP06 tile decode (default off)\n"
+          "  --packed-dense-decode on|off  Diagnostic Q8 K32 packed override (default on)\n"
           "  --gdn-projection separate|prefill|decode|both  Typed Q8/F32 input projection (default separate)\n"
           "  --qsa-projection separate|prefill|decode|both  Joint Q8 input projection (default separate)\n"
           "  --io-workers N          Fixed SSD PLE read participants, 1..64 (default 4; native 64)\n"
@@ -109,7 +110,8 @@ static int account_bytes(uint64_t *total,uint64_t add) {
 static int options_parse(int argc,char **argv,options *out) {
     options o={.context=MAX_CONTEXT,.chunk=2048,.outputs=256,.sessions=1u,
         .top_p=1.0,.warmups=1,
-        .repetitions=3,.timeout=3600,.io_workers=4u,.ple_read_ahead=1u};
+        .repetitions=3,.timeout=3600,.io_workers=4u,.ple_read_ahead=1u,
+        .packed_dense_decode=1u};
     for(int i=1;i<argc;++i) {
         const char *key=argv[i];if(!strcmp(key,"--backend")) {if(++i>=argc||strcmp(argv[i],"antirez-q2"))return 0;continue;}
         if(!strcmp(key,"--help"))return 0;
@@ -146,6 +148,11 @@ static int options_parse(int argc,char **argv,options *out) {
             else if(!strcmp(v,"gate-up"))o.packed_expert_decode=1u;
             else if(!strcmp(v,"down"))o.packed_expert_decode=2u;
             else if(!strcmp(v,"both"))o.packed_expert_decode=3u;
+            else return 0;
+        }
+        else if(!strcmp(key,"--packed-dense-decode")) {
+            if(!strcmp(v,"on"))o.packed_dense_decode=1u;
+            else if(!strcmp(v,"off"))o.packed_dense_decode=0u;
             else return 0;
         }
         else if(!strcmp(key,"--gdn-projection")) {
@@ -413,7 +420,7 @@ static lie_status execution_profile(FILE *out,lie_cuda_qwen4exp_weights *weights
     if(s==LIE_OK)s=lie_cuda_qwen4exp_runtime_snapshot(runtime,&rs,e);
     if(s!=LIE_OK)return s;
     const char *paths[]={"q8_mma_k32","q8_mma_k64","q8_prefill",
-        "bf16_mm","f16_mm","f32_mm","fp8_prefill","q8_scalar"};
+        "bf16_mm","f16_mm","f32_mm","fp8_prefill","q8_scalar","q8_packed_k32"};
     const char *reasons[]={"selected","non_q8","decode","disabled","guarded",
         "source_or_geometry","scratch","budget","unsupported"};
     fprintf(out,",\"execution_profile\":{\"schema\":\"synapse-lie.qwen4exp-dispatch.v1\","
@@ -421,6 +428,7 @@ static lie_status execution_profile(FILE *out,lie_cuda_qwen4exp_weights *weights
         "\"fp8\":{\"budget_bytes\":%"PRIu64",\"resident_bytes\":%"PRIu64","
         "\"stages\":%"PRIu64",\"cache_hits\":%"PRIu64",\"budget_denials\":%"PRIu64","
         "\"stage_failures\":%"PRIu64"},\"packed_expert_bytes\":%"PRIu64","
+        "\"packed_dense_decode_bytes\":%"PRIu64","
         "\"packed_resident_mask\":%u,\"weight_resident_bytes\":%"PRIu64","
         "\"packed_gate_up_prefill\":{\"direct_enqueues\":%"PRIu64","
         "\"capture_enqueues\":%"PRIu64"},"
@@ -437,6 +445,7 @@ static lie_status execution_profile(FILE *out,lie_cuda_qwen4exp_weights *weights
         lie_cuda_qwen4exp_dense_q8_decode_profile(),p.overflow_calls,
         ws.fp8_prefill_budget_bytes,ws.fp8_prefill_bytes,p.fp8_stages,p.fp8_hits,
         p.fp8_budget_denials,p.fp8_stage_failures,ws.packed_expert_bytes,
+        ws.packed_dense_decode_bytes,
         ws.packed_resident,ws.resident_bytes,
         p.packed_gate_up_prefill.direct,p.packed_gate_up_prefill.captured,
         p.packed_down_prefill.direct,p.packed_down_prefill.captured,
@@ -657,6 +666,7 @@ int lie_antirez_q2_bench_main(int argc,char **argv) {
         .metadata_budget_bytes=host_budget,.fp8_prefill_budget_bytes=o.fp8_prefill_budget};
     wo.packed_resident=(o.packed_gate_up_prefill?(o.packed_expert_decode&1u):0u)|
         (o.packed_down_prefill?(o.packed_expert_decode&2u):0u);
+    wo.packed_dense_decode=o.packed_dense_decode;
     lie_cuda_qwen4exp_weights_sizes wz;s=lie_cuda_qwen4exp_weights_plan(model,&wo,&wz,&e);
     if(s!=LIE_OK){diagnostic("weight plan",s,&e);result=2;goto done;}
     uint64_t per_state_device=budget/o.sessions,per_state_host=host_budget/o.sessions;
@@ -812,6 +822,7 @@ int lie_antirez_q2_bench_main(int argc,char **argv) {
         "\"packed_gate_up_prefill\":%s,\"packed_gate_up_bytes\":%"PRIu64","
         "\"packed_down_prefill\":%s,\"packed_down_bytes\":%"PRIu64","
         "\"packed_expert_decode\":\"%s\","
+        "\"packed_dense_decode\":%s,\"packed_dense_decode_bytes\":%"PRIu64","
         "\"packed_resident_mask\":%u,\"replaced_raw_expert_bytes\":%"PRIu64","
         "\"state_device_bytes_per_session\":%"PRIu64","
         "\"state_device_bytes\":%"PRIu64",\"graph_device_bytes\":%"PRIu64","
@@ -830,6 +841,7 @@ int lie_antirez_q2_bench_main(int argc,char **argv) {
         wz.fp8_prefill_budget_bytes,o.packed_gate_up_prefill?"true":"false",
         packed_gate_up_bytes,o.packed_down_prefill?"true":"false",
         packed_down_bytes,(const char *[]) {"off","gate-up","down","both"}[o.packed_expert_decode],
+        o.packed_dense_decode?"true":"false",wz.packed_dense_decode_bytes,
         wo.packed_resident,wz.packed_resident_bytes,sz.device_bytes,
         sz.device_bytes*o.sessions,gz.storage.device_bytes,device_accounted,
         workspace_headroom,host_accounted,

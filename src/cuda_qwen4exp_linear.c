@@ -98,7 +98,11 @@ static lie_status dense_dispatch_policy(const lie_cuda_qwen4exp_tensor_view *wei
             .abi_version=LIE_CUDA_Q8_0_MM_ABI,.struct_bytes=sizeof(args),
             .m=m,.n=n,.k=k,.input_stride=input_stride,.output_f32=output_f32,.mode=mode,
             .stream=stream,.x=x,.weights=weight->encoded,.output=output,
-            .partials=partials
+            .partials=partials,
+            .packed_codes=mode==LIE_CUDA_QMM_DECODE&&!use_q8_k64?
+                weight->packed_q8_codes:(lie_cuda_span){0},
+            .packed_scales=mode==LIE_CUDA_QMM_DECODE&&!use_q8_k64?
+                weight->packed_q8_scales:(lie_cuda_span){0}
         };
         lie_cuda_q8_0_mm_sizes sizes;
         lie_status s;
@@ -123,7 +127,8 @@ static lie_status dense_dispatch_policy(const lie_cuda_qwen4exp_tensor_view *wei
         }
         const uint32_t path=n<64u?LIE_Q4_PATH_Q8_SCALAR:
             mode==LIE_CUDA_QMM_PREFILL?LIE_Q4_PATH_Q8_PREFILL:
-            (use_q8_k64||(!partials.data&&sizes.split_k>1u))?
+            args.packed_codes.data?LIE_Q4_PATH_Q8_PACKED_K32:
+            (use_q8_k64||(!args.packed_codes.data&&!partials.data&&sizes.split_k>1u))?
                 LIE_Q4_PATH_Q8_K64:LIE_Q4_PATH_Q8_K32;
         return recorded(weight,m,n,k,mode,path,reason,rows,split,output_f32,s);
     }

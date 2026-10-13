@@ -230,6 +230,41 @@ int main(void) {
     assert(lie_cuda_q8_0_mm_plan(&args, &sizes, &error) == LIE_INVALID);
     args.abi_version = LIE_CUDA_Q8_0_MM_ABI;
 
+    lie_cuda_q8_0_pack_sizes packed={0};
+    assert(lie_cuda_q8_0_pack_plan(67u,96u,&packed,&error)==LIE_OK);
+    assert(packed.padded_n==128u&&packed.code_bytes==128u*96u&&
+        packed.scale_bytes==128u*3u*2u);
+    assert(lie_cuda_q8_0_pack_plan(63u,96u,&packed,&error)==LIE_INVALID);
+    lie_cuda_q8_0_mm_args packed_args={
+        .abi_version=LIE_CUDA_Q8_0_MM_ABI,.struct_bytes=sizeof(packed_args),
+        .m=1u,.n=67u,.k=96u,.input_stride=96u,
+        .mode=LIE_CUDA_QMM_DECODE,.stream=(void *)(uintptr_t)1u,
+        .x={(void *)(uintptr_t)0x10000000u,192u},
+        .weights={(void *)(uintptr_t)0x20000000u,67u*3u*34u},
+        .output={(void *)(uintptr_t)0x30000000u,134u},
+        .packed_codes={(void *)(uintptr_t)0x40000000u,packed.code_bytes},
+        .packed_scales={(void *)(uintptr_t)0x50000000u,packed.scale_bytes}};
+    assert(lie_cuda_q8_0_mm_validate(&packed_args,&sizes,&error)==LIE_OK);
+    assert(sizes.rows_per_cta==16u&&sizes.grid_n==2u&&sizes.split_k==1u);
+    /* Packed decode without a partial loan still reports its K32 launch
+     * geometry; the raw K64 planner would split this shape differently. */
+    assert(lie_cuda_q8_0_pack_plan(2560u,6144u,&packed,&error)==LIE_OK);
+    packed_args.m=1u;packed_args.n=2560u;packed_args.k=6144u;
+    packed_args.input_stride=6144u;
+    packed_args.x.bytes=12288u;
+    packed_args.weights.bytes=2560u*192u*34u;
+    packed_args.output.bytes=5120u;
+    packed_args.packed_codes.bytes=packed.code_bytes;
+    packed_args.packed_scales.bytes=packed.scale_bytes;
+    assert(lie_cuda_q8_0_mm_validate(&packed_args,&sizes,&error)==LIE_OK);
+    assert(sizes.rows_per_cta==16u&&sizes.grid_m==1u&&
+        sizes.grid_n==40u&&sizes.split_k==1u&&sizes.partials_bytes==0u);
+    packed_args.packed_scales.bytes-=2u;
+    assert(lie_cuda_q8_0_mm_validate(&packed_args,&sizes,&error)==LIE_INVALID);
+    packed_args.packed_scales.bytes+=2u;
+    packed_args.mode=LIE_CUDA_QMM_PREFILL;
+    assert(lie_cuda_q8_0_mm_plan(&packed_args,&sizes,&error)==LIE_INVALID);
+
     args.m = 0;
     assert(lie_cuda_q8_0_mm_plan(&args, &sizes, &error) == LIE_INVALID);
     return 0;

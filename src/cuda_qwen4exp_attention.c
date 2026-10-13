@@ -48,6 +48,8 @@ static lie_status joint_projection(const lie_cuda_qwen4exp_attention_args *a,
         bytes+=n;
     }
     *out=a->q;out->dimensions[1]=PROJECTED_WIDTH;out->encoded.bytes=bytes;
+    out->packed_q8_codes=(lie_cuda_span){0};
+    out->packed_q8_scales=(lie_cuda_span){0};
     return LIE_OK;
 }
 static lie_status projection_validate(const lie_cuda_qwen4exp_attention_args *a,

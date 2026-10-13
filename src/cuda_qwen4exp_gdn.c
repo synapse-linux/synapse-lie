@@ -67,6 +67,8 @@ static lie_status joint_projection(const lie_cuda_qwen4exp_gdn_args *a,
         v.encoded.bytes=q8_bytes;v.dimensions[1]=CHANNELS+VALUE;
         r=a->beta;r.encoded.bytes=bytes-q8_bytes;r.dimensions[1]=2u*NV;
     }
+    v.packed_q8_codes=(lie_cuda_span){0};v.packed_q8_scales=(lie_cuda_span){0};
+    r.packed_q8_codes=(lie_cuda_span){0};r.packed_q8_scales=(lie_cuda_span){0};
     *out=v;*rates=r;return LIE_OK;
 }
 static lie_cuda_span slice(lie_cuda_span s,uint64_t offset,uint64_t bytes) {
