@@ -1,0 +1,16 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "future_grant": false,
+  "peer_declaration_gate_bypassed_by_user": true,
+  "peer_response_required": false,
+  "plan_sha256": "84461ee21461a1cf5463cccb03655697aa421ff591a2211913cb2821b9b069d3",
+  "run_id": "glm53-iq2-sorted-input-core16k-157-20261013-r1",
+  "runtime_lease_barrier": true,
+  "schema": "synapse-lie.glm53-incremental-core16k-coordination.v1",
+  "user_authorization": {
+    "basis": "Standing user request to adapt Kyojin mechanisms to original antirez GLM Q2, run canonical GLM benchmarks on .157 when free, and treat numerical differences as diagnostics rather than automatic performance vetoes. Explicit peer-declaration bypass was previously authorized. The preceding GLM window is strongly closed/released; fresh read-only preflight verified its registry tail, empty KFD and stable model metadata. Runtime five-original-FD, registry and model checks remain mandatory; no future grant.",
+    "explicit": true,
+    "plan_sha256": "84461ee21461a1cf5463cccb03655697aa421ff591a2211913cb2821b9b069d3",
+    "run_id": "glm53-iq2-sorted-input-core16k-157-20261013-r1"
+  }
+}
