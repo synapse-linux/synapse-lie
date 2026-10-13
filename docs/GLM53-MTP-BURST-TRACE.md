@@ -44,3 +44,12 @@ all raw trace lines and the canonical benchmark events, then rank predictor,
 verification, commit and correction costs before choosing a Kyojin-inspired
 gate or fused catch-up port. The higher-priority plain-AR and Q8 prefill
 screens remain separate.
+
+The offline [burst summarizer](../tools/glm53-summarize-mtp-bursts.py) reads
+the raw stderr, checks each burst's additive phase and token accounting, and
+ranks successful host-observed intervals by total time. It records failure
+stages separately and returns a nonzero status for an incomplete trace. For
+example, run `python3 tools/glm53-summarize-mtp-bursts.py raw.stderr
+--output burst-summary.json`. Its accepted-per-draft and emitted-per-burst
+figures help decide whether Kyojin's cost gate or draft policy is relevant;
+they are not untraced model throughput.

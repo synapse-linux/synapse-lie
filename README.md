@@ -5,6 +5,9 @@ The latest matched GLM original-Q2 16K checkpoint is **481.909 prefill / about
 [BN256 prefill tile](docs/GLM53-Q8-BN256-WAVE16.md) has a GPU-masked,
 hash-pinned bench pair ready for an original-model comparison; it has no
 measured performance result yet.
+An offline [MTP burst-cost summarizer](docs/GLM53-MTP-BURST-TRACE.md)
+is ready to rank the separate draft/verify/correction trace once the
+original-model diagnostic is admitted; traced intervals are not PP/TG rates.
 
 The [original-Q8 rocBLAS shape scan](docs/GLM53-Q8-ROCBLAS-SCAN.md) found
 7.49% GEMM-only improvement on two reached GLM prefill shapes, below the

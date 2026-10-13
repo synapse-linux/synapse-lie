@@ -1,14 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM MTP burst-cost summarizer — 2026-10-13
+
+The opt-in [MTP trace](GLM53-MTP-BURST-TRACE.md) now has a strict offline
+summarizer for additive host intervals, token accounting and failure stages.
+It ranks draft, verify, correction and transaction time without presenting
+diagnostic timing as PP/TG. The original-model trace remains pending after
+the higher-priority Q8 BN256 screen; the Q2 Core-19 window currently owns
+`.157`.
+
 ## GLM original-IQ2 live-tile Kyojin prototype — 2026-10-13
 
 The [mpw2x live-tile prototype](GLM53-IQ2-LIVE-TILES.md) compiles locally with
 GPU visibility masked. It specializes the 6/7/8 active token-tile counts
 outside the K loop while preserving the original IQ2_XXS block reader.
 The selected kernel grows from 143 to 256 VGPR/thread with zero reported
-spills; four other routed symbols change incidentally. It remains a retained
-patch, not an enabled performance candidate, until isolated and screened
-after the higher-priority BN256 original-model comparison.
+spills in the first prototype. The subsequently isolated default-OFF build
+adds one IQ2 device body while all 17 existing routed bodies remain byte
+identical. A separate opt-in occupancy histogram is ready to measure how
+often Kyojin's 6/7/8 cases occur. Neither has an original-model result yet;
+the higher-priority BN256 comparison runs first.
 
 ## GLM original-Q8 BN256 tile screened locally — 2026-10-13
 
