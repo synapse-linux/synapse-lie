@@ -1,5 +1,25 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark direct DS4 routed-expert import — October 13, 2026
+
+Two owner-authorized bounded `.158` windows import and verify the direct
+`moe_mv` path. R1 plan SHA256
+`240996501d44d948a21fe9385c5d57b8e4121176623af54e3517e2ef3a0f84f6`
+builds CUDA but exits1 on an unused static helper in the new C fixture; no
+numeric or model run starts. Its independent closure SHA256 is
+`534932b1fef866c7eca15a2f9f7265d407be9e3cca519d9facc611785dd7def6`.
+R2 corrects the helper, reuses unchanged objects and reacquires fresh original
+66306:35395086 EX|NB admission after boot/GPU/model-stat/empty-compute checks.
+Its frozen plan SHA256 is
+`1d6669b280b46b049f000f6dec22c8ee719a2681de7546c3d65e8594383004c3`;
+build, both numeric fixtures and the all-feature original-Q2 comparison exit0.
+[Collected results](../evidence/qwen38-ds4-moe-decode-20261013-r2/analysis.json)
+verify19 artifacts. Independent closure SHA256
+`66884c9216436fe6887471b85ba89d269e0e717de66fcb9e9527392516d9dfa3`
+verifies all three owned process/container groups absent in two scans, empty
+compute clients, unchanged GGUF stat and the original lease free. No `.157`
+use, model hash/conversion, foreign termination or future grant.
+
 ## Dedicated Spark direct DS4 native decode import — October 13, 2026
 
 The owner-authorized direct MIT-source import used one admitted `.158`

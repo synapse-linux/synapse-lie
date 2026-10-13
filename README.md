@@ -377,6 +377,12 @@ and license retained. Numerical checks pass; the matched synthetic-ID
 8K/C1/TG256 comparison improves median decode 12.570→13.350 tok/s (+6.20%),
 with prefill 1021.094→1020.935 tok/s. Generated IDs differ; natural-language
 quality remains open. Greedy token differences alone do not reject a kernel.
+The subsequent [DS4 routed-expert import](docs/PROGRESS.md#direct-ds4-routed-expert-decode-import--october-13-2026)
+selects `moe_mv` for C1 IQ2/Q2 and shared-Q8 decode, preserving the original
+or losslessly packed weight values. Fixed-route numerical checks pass;
+the matched all-feature 8K/chunk2048/TG256 comparison improves median decode
+13.351→18.693 tok/s (+40.01%), with prefill1019.305→1020.556 tok/s.
+Generated IDs differ; broader model quality remains open.
 SP12's original Q8→FP8 staging now passes a 32,768-byte fragment and
 512-scale GPU check plus 2,176 activation bytes and 17 row scales; operator,
 logit and text quality remain to be tested.

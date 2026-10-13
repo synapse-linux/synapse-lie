@@ -45,7 +45,7 @@ static void oracle_quant(const uint8_t *row,uint32_t k,int iq2,
         *b=-oracle_half(block+82u)*(float)(scale>>4u);
     }
 }
-static float oracle_projection(const uint16_t *x,const uint8_t *row,
+static inline float oracle_projection(const uint16_t *x,const uint8_t *row,
                                uint32_t k,int iq2,int decode) {
     float total=0.f;
     if(decode) {

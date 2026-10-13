@@ -10,6 +10,7 @@
 #include "cuda_spark_prefill_policy.h"
 #include "qwen4exp_iq2xxs_grid.cuh"
 #include "qwen4exp_expert_decode.cuh"
+#include "ds4_spark_moe_decode.cuh"
 #include <cuda_bf16.h>
 #include <cuda_fp16.h>
 #include <cuda_runtime.h>
@@ -739,7 +740,8 @@ static lie_status decode_device(const lie_cuda_qwen4exp_expert_launch &p,lie_err
 }
 
 static lie_status expert_enqueue_impl(
-    const lie_cuda_qwen4exp_expert_args *a, lie_error *e, bool clear_status) {
+    const lie_cuda_qwen4exp_expert_args *a, lie_error *e, bool clear_status,
+    bool source_decode=true) {
     lie_cuda_qwen4exp_expert_sizes sizes;
     lie_status st = lie_cuda_qwen4exp_expert_validate(a, &sizes, e);
     if (st != LIE_OK) return st;
@@ -750,6 +752,30 @@ static lie_status expert_enqueue_impl(
     if (clear_status) {
         st = cuda_result(cudaMemsetAsync(a->status.data, 0, sizeof(uint32_t), stream), e);
         if (st != LIE_OK) return st;
+    }
+    if(source_decode&&a->rows==1u&&!a->grouped_prefill) {
+        auto launch=[&](auto iq2,auto packed_mode,auto shared_mode) {
+            constexpr bool IQ2=decltype(iq2)::value,PACKED=decltype(packed_mode)::value;
+            constexpr bool SHARED=decltype(shared_mode)::value;
+            lie_ds4_spark::moe_mv<IQ2,false,PACKED,SHARED><<<
+                dim3((a->output_rows+3u)/4u,a->top_k,a->rows),128,0,stream>>>(
+                a->output.data,(const __nv_bfloat16 *)a->x.data,
+                (const int32_t *)a->expert_ids.data,(const uint8_t *)a->weights.data,
+                nullptr,(const uint8_t *)a->packed_weights.data,
+                (const uint8_t *)a->shared_weights.data,nullptr,
+                a->experts,a->top_k,a->logical_k,a->output_rows,a->physical_k,
+                a->input_stride,a->shared_expert_id,a->input_per_route,a->output_bf16,
+                0.f,(uint32_t *)a->status.data,
+                a->grouped_decode?(const int32_t *)a->route_plan.counts.data:nullptr);
+        };
+        if(a->weight_type==LIE_CUDA_QWEN4EXP_EXPERT_IQ2_XXS)
+            launch(std::true_type{},std::false_type{},std::false_type{});
+        else if(a->packed_weights.data) {
+            if(a->shared_weights.data)launch(std::false_type{},std::true_type{},std::true_type{});
+            else launch(std::false_type{},std::true_type{},std::false_type{});
+        } else if(a->shared_weights.data)launch(std::false_type{},std::false_type{},std::true_type{});
+        else launch(std::false_type{},std::false_type{},std::false_type{});
+        return cuda_result(cudaGetLastError(),e);
     }
     if (a->grouped_prefill) {
         const uint32_t route_tile = sizes.route_plan.tile;
@@ -907,8 +933,8 @@ extern "C" lie_status lie_cuda_qwen4exp_expert_enqueue_sticky(
     return expert_enqueue_impl(a, e, false);
 }
 
-extern "C" lie_status lie_cuda_qwen4exp_gate_up_enqueue(
-    const lie_cuda_qwen4exp_gate_up_args *a, lie_error *e) {
+static lie_status gate_up_enqueue_impl(
+    const lie_cuda_qwen4exp_gate_up_args *a, lie_error *e,bool source_decode) {
     lie_cuda_qwen4exp_gate_up_sizes sizes;
     lie_status st = lie_cuda_qwen4exp_gate_up_validate(a, &sizes, e);
     if (st != LIE_OK) return st;
@@ -918,6 +944,27 @@ extern "C" lie_status lie_cuda_qwen4exp_gate_up_enqueue(
     cudaStream_t stream = static_cast<cudaStream_t>(a->stream);
     st = cuda_result(cudaMemsetAsync(a->status.data, 0, sizeof(uint32_t), stream), e);
     if (st != LIE_OK) return st;
+    if(source_decode&&a->rows==1u&&!a->grouped_prefill) {
+        auto launch=[&](auto packed_mode,auto shared_mode) {
+            constexpr bool PACKED=decltype(packed_mode)::value,SHARED=decltype(shared_mode)::value;
+            lie_ds4_spark::moe_mv<true,true,PACKED,SHARED><<<
+                dim3((a->output_rows+3u)/4u,a->top_k,a->rows),128,0,stream>>>(
+                a->output.data,(const __nv_bfloat16 *)a->x.data,
+                (const int32_t *)a->expert_ids.data,(const uint8_t *)a->gate_weights.data,
+                (const uint8_t *)a->up_weights.data,(const uint8_t *)a->packed_gate_up.data,
+                (const uint8_t *)a->shared_gate_weights.data,(const uint8_t *)a->shared_up_weights.data,
+                a->experts,a->top_k,a->physical_k,a->output_rows,a->physical_k,
+                a->input_stride,a->shared_expert_id,0u,1u,a->swiglu_limit,
+                (uint32_t *)a->status.data,
+                a->grouped_decode?(const int32_t *)a->route_plan.counts.data:nullptr);
+        };
+        if(a->packed_gate_up.data) {
+            if(a->shared_gate_weights.data)launch(std::true_type{},std::true_type{});
+            else launch(std::true_type{},std::false_type{});
+        } else if(a->shared_gate_weights.data)launch(std::false_type{},std::true_type{});
+        else launch(std::false_type{},std::false_type{});
+        return cuda_result(cudaGetLastError(),e);
+    }
     if (a->grouped_prefill) {
         const uint32_t route_tile = sizes.route_plan.tile;
         const auto policy=lie_spark_expert_prefill_launch(route_tile,a->output_rows,
@@ -1074,3 +1121,18 @@ extern "C" lie_status lie_cuda_qwen4exp_gate_up_enqueue(
     }
     return cuda_result(cudaGetLastError(), e);
 }
+
+extern "C" lie_status lie_cuda_qwen4exp_gate_up_enqueue(
+    const lie_cuda_qwen4exp_gate_up_args *a,lie_error *e) {
+    return gate_up_enqueue_impl(a,e,true);
+}
+#ifdef LIE_CUDA_NUMERIC_TESTS
+extern "C" lie_status lie_test_qwen4exp_spark_expert_enqueue(
+    const lie_cuda_qwen4exp_expert_args *a,lie_error *e) {
+    return expert_enqueue_impl(a,e,true,false);
+}
+extern "C" lie_status lie_test_qwen4exp_spark_gate_up_enqueue(
+    const lie_cuda_qwen4exp_gate_up_args *a,lie_error *e) {
+    return gate_up_enqueue_impl(a,e,false);
+}
+#endif

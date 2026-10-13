@@ -12,6 +12,68 @@ The October12 offline audit changes priorities and records owner guidelines;
 it does not claim new kernel implementation, GPU results or a conversion
 percentage. Earlier source/qualification records below retain their dates.
 
+## Direct DS4 routed-expert decode import — October 13, 2026
+
+The next costly path now imports `ds4_qwen4_cuda.cuh::moe_mv/value4` from
+the same pinned MIT source. `ds4_spark_moe_decode.cuh` preserves its four
+output warps per CTA, four consecutive routed values per lane, shared IQ2
+code/sign tables, K stride128 and XOR reduction. The shared Q8 expert uses
+the source scalar traversal in the same launch. The address adapter reads
+either original GGUF blocks or the existing lossless SP02 tiles. Q2 down
+retains physical K768 but consumes logical K640. BF16 loans and the existing
+SwiGLU/clipping boundaries stay explicit; whole-DS4 F32 state is not claimed.
+
+`expert_enqueue_impl` and `gate_up_enqueue_impl` select the imported kernel
+automatically for single-row decode, including grouped/packed/shared paths.
+The C17 model owner and CUDA graphs reach those callers without an additional
+runtime switch. Prefill and multirow execution retain the Spark kernels.
+This extends SP06 and the shared path of SP09; fixed roadmap IDs are unchanged.
+
+The CUDA build and both numerical fixtures pass on dedicated `.158`.
+Six new source-codec/double-dot cases cover original versus packed outputs,
+all IQ2 codes/signs, Q2 padding, unaligned activations/weights, shared Q8,
+planner-fault write suppression and signed invalid IDs. Raw and packed
+outputs agree exactly. Existing expert prefill/decode and24 shared-Q8 phase
+checks also pass. Four host packing/routing/status contracts pass ASan/UBSan
+with only LeakSanitizer disabled for the environment's ptrace limitation.
+R1 retained its build exit1 for an unused static oracle helper; marking that
+header helper inline fixes R2 without changing the CUDA algorithms.
+
+Fixed activations and selected experts, 64 calls per timing sample:
+
+| Decode operator | Prior Spark ms, two samples | Imported DS4 ms, two samples |
+|---|---:|---:|
+| Q2 down, routed | 5.761728 / 5.762752 | 2.490016 / 2.496288 |
+| Q2 down, shared Q8 included | 5.639968 / 5.637920 | 2.751168 / 2.751136 |
+| IQ2 gate/up, routed | 23.403105 / 23.783297 | 3.932864 / 4.018688 |
+| IQ2 gate/up, shared Q8 included | 22.698784 / 22.950369 | 4.242112 / 4.231872 |
+
+The shared-inclusive operator speedups are **2.05× down** and **5.39× gate/up**.
+These isolate the kernel effect; they are not model token rates. The matched
+original-Q2 8K/C1/TG256 comparison against the retained N4/HC import, with
+chunk2048, KV8, one warmup, three trials and every compatible feature enabled,
+has the following results. MTP is off; context capacity is262144.
+
+| Trial | Control PP tok/s | Imported PP tok/s | Control TG tok/s | Imported TG tok/s |
+|---|---:|---:|---:|---:|
+| 1 | 1019.784 | 1021.441 | 13.256 | 19.418 |
+| 2 | 1019.071 | 1019.400 | 13.466 | 18.693 |
+| 3 | 1019.305 | 1020.556 | 13.351 | 18.563 |
+| Median | **1019.305** | **1020.556** | **13.351** | **18.693** |
+
+Median decode improves **40.01%**, with prefill **+0.12%**. The imported
+single-row decode remains selected automatically. Each arm is internally
+deterministic; across arms the first differing token is index1 and10/256 IDs
+match. All execution-profile counts match. These synthetic physical
+IDs1..8192 establish timing, not natural-language quality; changed subsequent
+MoE routes are included in the end-to-end result. Model quality and the
+remaining shared-expert phase policy are still open.
+
+The [collected review](../evidence/qwen38-ds4-moe-decode-20261013-r2/analysis.json)
+checks canonical timings, hashes and19 artifacts. Build, numeric and model
+commands exit0; independent closure verifies all three owned groups/containers
+absent, empty GPU compute, unchanged model stat and original lease free.
+
 ## Direct DS4 native decode import — October 13, 2026
 
 Imported the MIT source at `matrixfede/ds4@spark-top5-experts@31a4f814` into

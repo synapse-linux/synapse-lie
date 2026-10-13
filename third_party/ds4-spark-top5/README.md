@@ -29,3 +29,29 @@ Runtime callers are `cuda_qwen4exp_linear.c` for N4 and
 `cuda_qwen4exp_hc_readout.c` for HC. See the existing SP10/SP11 entries in
 `docs/DGX-SPARK.md` for validation and measured status. This import does not
 claim parity with DS4's entire F32 state pipeline, MTP, or quantization options.
+
+`kernels/cuda/ds4_spark_moe_decode.cuh` additionally imports the single-token
+`moe_mv` execution structure and the IQ2_XXS/Q2_K branches of `value4`: four
+output warps per CTA, route slots in grid.y, shared IQ2 code/sign tables,
+four consecutive weights per lane, K stride128 and the source XOR reduction.
+The shared Q8 slot uses the same launch and the source scalar K stride32.
+
+Its boundary adaptations are explicit:
+
+- `expert_value4` addresses either original GGUF blocks or SP02's lossless
+  packed pair/down tiles. Quantized values, signs, scales and minima are
+  unchanged; padded Q2 rows keep physical K768 but read logical K640.
+- `activation4` reads LIE's BF16 loan, including unaligned and tail cases.
+  Gate/up keeps the existing TensorFold BF16/clipping/SwiGLU epilogue; this
+  does not claim DS4's complete F32 activation pipeline.
+- LIE's selected shared-expert sentinel, route fault word and sticky status
+  replace DS4's separate shared-slot convention. A failed grouped planner
+  suppresses output writes. No buffer is allocated or synchronized here.
+- `qwen4exp_q2_experts.cu::expert_enqueue_impl` and `gate_up_enqueue_impl`
+  select it for rows1 decode only. Prefill and multirow routes retain the
+  Spark kernels. The C17 model owner, stream and graph lifecycle are shared.
+
+The fixed-route numeric fixture retains the prior Spark kernel as a paired
+timing control and independently checks decoded values against a double-dot
+oracle. Build, numeric and model qualification status is recorded in the
+existing SP06/SP09 entries, not inferred from this source inventory.
