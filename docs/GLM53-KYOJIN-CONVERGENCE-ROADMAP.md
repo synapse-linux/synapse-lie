@@ -145,6 +145,14 @@ screen's unchanged control arm; the candidate is OFF. The fresh kernel-cost
 trace uses that exact control binary. A matched long-context curve remains
 open. [Current matched result](../config/glm53-kda-qkv-f16-core16k-157-20261013-r2-results.json),
 [fresh cost profile](../config/glm53-composed-profile16k-157-20261013-r1-results.json).
+The 16K trace contains 6.382 s routed IQ2, 4.431 s dense Q8, 3.943 s
+sparse PV, 3.707 s routed Q2 and 3.533 s KDA. Even deleting the entire
+IQ2 stage would save less than the 7.735 s target. A plausible route to
+600 therefore needs sizeable measured savings across several stages; small
+static instruction reductions cannot be added as if they were kernel-time
+reductions. The recent arithmetic-sign screen reinforces that limit: four
+fewer static loads in the selected IQ2 kernel changed whole-request PP by
+only −0.184%, within the control spread.
 Kyojin's 8K/32K/64K/128K/256K rates are useful targets, not a controlled
 speedup ratio: its model pack, token IDs, warmup and source/binary provenance
 differ. There is no published Kyojin 16K point.
