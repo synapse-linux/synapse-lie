@@ -1,0 +1,66 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "commands": [
+    {
+      "exit_code": 0,
+      "kind": "candidate_gpu_masked_configure"
+    },
+    {
+      "exit_code": 0,
+      "kind": "candidate_gpu_masked_build_bench"
+    },
+    {
+      "exit_code": 0,
+      "kind": "control_gpu_masked_configure"
+    },
+    {
+      "exit_code": 0,
+      "kind": "control_gpu_masked_build_bench"
+    },
+    {
+      "exit_codes": [
+        0,
+        0
+      ],
+      "kind": "paired_build_info_gpu_masked"
+    },
+    {
+      "exit_code": 0,
+      "kind": "read_only_remote_preflight"
+    },
+    {
+      "exit_code": 0,
+      "kind": "gpu_window_runner_ssh"
+    },
+    {
+      "exit_code": 0,
+      "kind": "external_keeper_release_verification"
+    },
+    {
+      "exit_code": 0,
+      "kind": "remote_evidence_copy"
+    },
+    {
+      "exit_code": 0,
+      "kind": "candidate_focused_ctest_configure"
+    },
+    {
+      "exit_code": 0,
+      "kind": "candidate_focused_ctest_build"
+    },
+    {
+      "exit_code": 0,
+      "kind": "candidate_focused_ctest",
+      "tests": [
+        "glm53_batch_graph",
+        "glm53_executor_contract"
+      ]
+    },
+    {
+      "exit_code": 0,
+      "kind": "named_profile_assert"
+    }
+  ],
+  "run_id": "glm53-q2-half-output-core16k-157-20261013-r1",
+  "schema": "synapse-lie.glm53-q2-half-output-local-command-exits.v1"
+}

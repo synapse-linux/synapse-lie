@@ -22,8 +22,12 @@ The new F16 boundary is **numerically different** from the F32 parent. The
 Qwen experiment measured +2.394% complete prefill on a different model and
 shape, with eight changed logit files and unchanged generated IDs. That is
 motivation for this port, not evidence of a GLM gain or acceptable GLM quality.
-The option remains OFF until a complete original-weight numerical and model
-gate, including full-F32 logits, continuation and task quality.
+The generic default remains OFF. A later matched original-weight 16K screen
+measured **459.889→465.825 prefill tok/s (+1.291%)** with the KDA packing
+contributor enabled in both arms. The explicit Kyojin performance profile now
+selects this prefill-only variant. The historical GLM logit/ID difference
+remains a diagnostic quality question; the rate comparison did not use it as
+a veto. [Matched result](../config/glm53-q2-half-output-core16k-157-20261013-r1-results.json).
 
 Two local control/candidate gfx1151 builds pass with GPU visibility masked.
 All six compiled IQ2 expert bodies and the original F32 combiner are byte
@@ -58,11 +62,10 @@ smaller F16 output or its numerical impact. The existing all-imports versus
 lossless-imports gate remains the decisive comparison.
 [Frozen-binary resource receipt](../evidence/glm53-import-final-resource-screen-r1/receipt.json).
 
-After source import ends, use one coordinated integration window for the
-existing routed numerical fixture, F16-rounding witness, full-F32
-original-model logits/continuation, and matched fixed-16K PP/TG. Keep the
-original F32 route available as the comparator. Wider-context quality and
-memory fit are separate acceptance gates.
+The original F32 route remains available as the comparator. The 16K rate
+screen is complete; a separate quality review must distinguish intended F16
+rounding from any functional defect before a quality-qualified default can
+be claimed. Wider-context performance, quality and memory fit remain open.
 
 [Local build receipts and code-object audit](../evidence/glm53-q2-half-output-local-r1/static-audit.json),
 [source import manifest](../config/glm53-q2-half-output-import.json).

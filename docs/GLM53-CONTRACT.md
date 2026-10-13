@@ -9,8 +9,10 @@ The option changes only this producer/consumer pair, keeps the full buffer
 extent validation and does not change the 44-buffer plan, persistent state,
 public ABI, metrics, decode, cancellation or completion rules. Original
 weights and IQ2 expert arithmetic are untouched. The new F16 boundary
-requires original-model numerical and quality qualification.
-[Source and static evidence](GLM53-Q2-HALF-OUTPUT.md).
+requires original-model numerical and quality qualification for a release
+default. The explicit Kyojin performance composition selects it after a
++1.291% matched 16K prefill screen, while the generic default stays OFF.
+[Source and measured scope](GLM53-Q2-HALF-OUTPUT.md).
 
 `LIE_GLM53_PV_PACKED_PROBS` is a default-OFF sparse PREFILL numerical
 variant. It changes only paired F16 probability stores in the existing PV

@@ -1,0 +1,87 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "aggregate": {
+    "candidate": {
+      "decode_per_request_median_tps": 14.477901496954846,
+      "decode_tps": 14.477901379047156,
+      "prefill_per_request_median_tps": 465.8260815168869,
+      "prefill_tps": 465.82450180494374
+    },
+    "control": {
+      "decode_per_request_median_tps": 14.479186957297276,
+      "decode_tps": 14.47918685707852,
+      "prefill_per_request_median_tps": 459.8896259275528,
+      "prefill_tps": 459.88926713694514
+    }
+  },
+  "candidate_delta_percent": {
+    "decode_percent": -0.008878109275423096,
+    "prefill_percent": 1.2905790789484062
+  },
+  "decode_comparison_valid": true,
+  "interpretation": "Canonical per-sample PP/TG and elapsed aggregate for physical 16K C1/chunk2048/TG128/cache0/noMTP. Sole effective option delta is prefill-only routed original-Q2 F16 output and matching ordered expert combiner. AR decode route unchanged and its rate is a noise guard. Historical GLM F16 full-logit divergence is retained as diagnostic; output token IDs and numeric flags are never an eligibility veto for this performance screen.",
+  "passed": true,
+  "physical_ids_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5",
+  "quality_gate_used": false,
+  "sample_order": [
+    "control-a",
+    "candidate-a",
+    "candidate-b",
+    "control-b"
+  ],
+  "samples": {
+    "candidate-a": {
+      "arm": "candidate",
+      "bench_sha256": "84f748b97cd611d60af94977d2268a80c76894e11b80931119b9c22e14a9711a",
+      "decode_calls": 128,
+      "decode_ns": 8840262509,
+      "decode_tps": 14.479208040449832,
+      "finish": "length",
+      "first_token_ns": 36507174386,
+      "output_tokens": 128,
+      "prefill_ns": 35107274157,
+      "prefill_tps": 466.68391076819654,
+      "total_ns": 45637594228
+    },
+    "candidate-b": {
+      "arm": "candidate",
+      "bench_sha256": "a5afda221c42979fe2c2a3e5fb3106dd405acae388cd908903506457cd6686d1",
+      "decode_calls": 128,
+      "decode_ns": 8841858214,
+      "decode_tps": 14.476594953459859,
+      "finish": "length",
+      "first_token_ns": 36563257329,
+      "output_tokens": 128,
+      "prefill_ns": 35236814385,
+      "prefill_tps": 464.96825226557723,
+      "total_ns": 45696616983
+    },
+    "control-a": {
+      "arm": "control",
+      "bench_sha256": "188a398bb2d50abd637d1a2b9b4ea23661ea41d34c11ed902b327d2c93ef30bc",
+      "decode_calls": 128,
+      "decode_ns": 8839539967,
+      "decode_tps": 14.480391567644123,
+      "finish": "length",
+      "first_token_ns": 37121947371,
+      "output_tokens": 128,
+      "prefill_ns": 35657434682,
+      "prefill_tps": 459.48341898725266,
+      "total_ns": 46243395029
+    },
+    "control-b": {
+      "arm": "control",
+      "bench_sha256": "5cc23e9be55967f41f736fda2f42c49c25b3f9e79f3d5350d587d1a36bf59230",
+      "decode_calls": 128,
+      "decode_ns": 8841010918,
+      "decode_tps": 14.477982346950428,
+      "finish": "length",
+      "first_token_ns": 36980157947,
+      "output_tokens": 128,
+      "prefill_ns": 35594499950,
+      "prefill_tps": 460.29583286785294,
+      "total_ns": 46119625405
+    }
+  },
+  "schema": "synapse-lie.glm53-q2-half-output-core16k-review.v1"
+}

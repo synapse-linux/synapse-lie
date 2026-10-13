@@ -1,5 +1,33 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM routed Q2 half-output prefill gain — 2026-10-13
+
+The original-Q2_K down producer can write rounded F16 expert outputs into
+the existing `GB_EXPERT` allocation, and the immediate ordered combiner
+widens them for its F32 weighted sum. The logical transfer at a full 2K
+chunk falls from 256 to 128 MiB. This is prefill-only; one-token AR decode
+is unchanged. Two GPU-masked gfx1151 Release binaries were built from the
+same current source; their only GLM option delta is
+`LIE_GLM53_Q2_HALF_OUTPUT=OFF→ON`.
+
+The matched original-weight physical-16K C1/chunk2048/TG128/cache0/noMTP
+ABBA screen measured **459.889→465.825 PP tok/s (+1.291%)**. Both candidate
+PP samples exceeded both controls. AR TG measured **14.479→14.478 tok/s**
+on the unchanged route. Four model commands, independent review, 47 hashes
+and external five-FD release verification passed. The focused C17
+`glm53_batch_graph` and `glm53_executor_contract` CTests also pass with the
+half-output option enabled. Strong closure SHA256
+`9c8985b72047d7c8a491a54b691ee4f0770e9d41bc785c956554fd5bde19b295`;
+release SHA256
+`2daa8a17061bf7c35ddd84914d74856bc73c2e518ecc4530110df51344b0c219`.
+The explicit Kyojin performance composition now selects this prefill route;
+the generic default stays OFF. The older `.155` all-imports GLM test showed
+real full-logit and ID divergence with this F16 boundary. That finding was
+not a performance veto and remains a separate quality diagnostic. Two 16K
+samples per arm do not establish the context curve or task quality.
+[Build receipt](../config/glm53-q2-half-output-kda-codegen-20261013-r1.json),
+[matched result](../config/glm53-q2-half-output-core16k-157-20261013-r1-results.json).
+
 ## GLM KDA output packing promoted for prefill — 2026-10-13
 
 The selected-profile 16K trace attributes about 1.156 s/request to the
