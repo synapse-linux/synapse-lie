@@ -1,0 +1,17 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "future_grant": false,
+  "peer_declaration_gate_bypassed_by_user": true,
+  "plan_sha256": "6e5c4732e1e4bf140c243b89bccbeaf476c61fad8006cfc78ace3a94b1c4a604",
+  "previous_glm_release_sha256": "6c43d53c9023d6befc17606ae219e76a3b66788510bc86aeb8941a0502a112a8",
+  "previous_glm_strong_sha256": "cb2ffff161955dea251c4eaff3dff881906f83d54fe9563dccb78aa416a983d4",
+  "run_id": "glm53-route-top8-wave-decode-core16k-157-20261013-r1",
+  "runtime_lease_barrier": true,
+  "schema": "synapse-lie.glm53-incremental-core16k-coordination.v1",
+  "user_authorization": {
+    "basis": "Standing user request to complete the Kyojin roadmap, improve decode independently of prefill, and run GLM benchmarks on .157 when free. The preceding selected-composition profile r2 is strongly closed and released. Fresh peer notice plus runtime five-FD/KFD/registry/model admission remain mandatory.",
+    "explicit": true,
+    "plan_sha256": "6e5c4732e1e4bf140c243b89bccbeaf476c61fad8006cfc78ace3a94b1c4a604",
+    "run_id": "glm53-route-top8-wave-decode-core16k-157-20261013-r1"
+  }
+}
