@@ -83,6 +83,7 @@ option(LIE_GLM53_IQ2_PAIR_BM256 "Experimental two-output-tile paired IQ2 gate/up
 option(LIE_GLM53_IQ2_PAIR_ADAPTIVE "Experimental device-side per-expert IQ2 tile selection" OFF)
 option(LIE_GLM53_IQ2_HALF_MID "Prefill-only F16 paired-IQ2 output before Q2 row scaling" OFF)
 option(LIE_GLM53_IQ2_SPLIT_PROJECTIONS "Prefill-only Kyojin-style separate original-IQ2 gate/up with wave-private weight staging" OFF)
+option(LIE_GLM53_IQ2_PAIR_WAVE_EPILOGUE "Prefill-only original-IQ2 paired gate/up rows and SwiGLU owned by one wave" OFF)
 option(LIE_GLM53_Q2_DOWN_BM256 "Experimental two-output-tile Q2 down GEMM" OFF)
 option(LIE_GLM53_Q2_DOWN_PACKED_PIPELINE "Experimental packed Q2 down weights with wave-private staging" OFF)
 option(LIE_GLM53_Q2_DOWN_BN64_PACKED "Experimental BN64 Q2 down with the selected packed-weight pipeline" OFF)
@@ -277,6 +278,12 @@ if(LIE_GLM53_IQ2_SPLIT_PROJECTIONS AND
    (NOT LIE_GLM53_BATCH_PREFILL OR NOT LIE_GLM53_IQ2_PAIR_BN128 OR
     NOT LIE_GLM53_QWEN_MMQ))
   message(FATAL_ERROR "Split original-IQ2 prefill requires batched Qwen MMQ and BN128 routing")
+endif()
+if(LIE_GLM53_IQ2_PAIR_WAVE_EPILOGUE AND
+   (NOT LIE_GLM53_BATCH_PREFILL OR NOT LIE_GLM53_IQ2_PAIR_BN128 OR
+    NOT LIE_GLM53_QWEN_MMQ OR LIE_GLM53_IQ2_HALF_MID OR
+    LIE_GLM53_IQ2_SPLIT_PROJECTIONS))
+  message(FATAL_ERROR "Wave-local paired IQ2 requires BN128 prefill with F32 middle and no split projections")
 endif()
 if(LIE_GLM53_IQ2_PAIR_ADAPTIVE AND NOT LIE_GLM53_IQ2_PAIR80)
   message(FATAL_ERROR "Adaptive IQ2 tile selection requires BN80 kernel support")
@@ -537,6 +544,7 @@ if(LIE_GLM53_HIP)
       LIE_GLM53_IQ2_PAIR_ADAPTIVE=$<BOOL:${LIE_GLM53_IQ2_PAIR_ADAPTIVE}>
       LIE_GLM53_IQ2_HALF_MID=$<BOOL:${LIE_GLM53_IQ2_HALF_MID}>
       LIE_GLM53_IQ2_SPLIT_PROJECTIONS=$<BOOL:${LIE_GLM53_IQ2_SPLIT_PROJECTIONS}>
+      LIE_GLM53_IQ2_PAIR_WAVE_EPILOGUE=$<BOOL:${LIE_GLM53_IQ2_PAIR_WAVE_EPILOGUE}>
       LIE_GLM53_Q2_DOWN_BM256=$<BOOL:${LIE_GLM53_Q2_DOWN_BM256}>
       LIE_GLM53_Q2_DOWN_PACKED_PIPELINE=$<BOOL:${LIE_GLM53_Q2_DOWN_PACKED_PIPELINE}>
       LIE_GLM53_Q2_DOWN_BN64_PACKED=$<BOOL:${LIE_GLM53_Q2_DOWN_BN64_PACKED}>

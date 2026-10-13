@@ -163,6 +163,9 @@ __launch_bounds__(kWaves * 32) __global__ void RoutedF16GEMMKernel(
   static_assert(!kStoreHalf || kScaled ||
                 (kType == WeightType::kIQ2_XXS && kPair && !kPacked));
   constexpr bool kIQ2 = kType == WeightType::kIQ2_XXS;
+  constexpr bool kPairWaveLocal =
+      LIE_GLM53_IQ2_PAIR_WAVE_EPILOGUE && kIQ2 && kPair && !kStoreHalf &&
+      BM == 128 && BN == 128;
   [[maybe_unused]] constexpr bool kIq2LdsTable =
       LIE_GLM53_IQ2_LDS_TABLE && kIQ2 && kPair && BM == 128 && BN == 128;
   constexpr bool kIQ2PrefetchDepth2 =
@@ -271,11 +274,17 @@ __launch_bounds__(kWaves * 32) __global__ void RoutedF16GEMMKernel(
 #pragma unroll
   for (int u = 0; u < kWaveRowTiles; ++u) {
     const int flat_row = (tid >> 1) + (u * kRowStride);
-    const int r = r_block + (kPair ? flat_row % kRows : flat_row);
+    // The selected BN128 pair normally gives four waves to gate and four to
+    // up. The opt-in layout gives each wave eight matching gate/up rows, so
+    // its SwiGLU epilogue needs no cross-wave handoff.
+    const int pair_row = kPairWaveLocal
+        ? ((flat_row / 16) * 8 + flat_row % 8)
+        : (kPair ? flat_row % kRows : flat_row);
+    const int r = r_block + pair_row;
     f_live[u] = r < m_i;
     const std::uint8_t* weights = w_expert;
     if constexpr (kPair) {
-      if (flat_row >= kRows) {
+      if (kPairWaveLocal ? (flat_row % 16 >= 8) : (flat_row >= kRows)) {
         weights = static_cast<const std::uint8_t*>(w_up) +
                   static_cast<std::size_t>(expert) * m * row_bytes;
       }
@@ -1049,6 +1058,50 @@ __launch_bounds__(kWaves * 32) __global__ void RoutedF16GEMMKernel(
 #pragma unroll
       for (int j = 0; j < kTokTiles; ++j)
         acc[u][j] += acc_residual[u][j] * (1.0F / 4096.0F);
+  }
+
+  if constexpr (kPairWaveLocal) {
+    // One wave has all 16 rows (eight gate, eight up) for its 8 logical
+    // outputs. Transpose only within that wave, then apply the same F32
+    // clamp/SwiGLU expression as the original paired epilogue. The shared
+    // region is wave-private and the previous compute loop has already
+    // finished with the activation/weight stage.
+    constexpr unsigned stride = 18;
+    constexpr unsigned plane = 16 * stride;
+    static_assert(kLdsBytes >= kWaves * plane * sizeof(float));
+    float* scratch = reinterpret_cast<float*>(lds) + wave_id * plane;
+#pragma unroll
+    for (int j = 0; j < kTokTiles; ++j) {
+      if (j >= live_tok_tiles) continue;
+#pragma unroll
+      for (int l = 0; l < 8; ++l)
+        scratch[sub_lane * stride + 2 * l + half_id] = acc[0][j][l];
+      __builtin_amdgcn_wave_barrier();
+#pragma unroll
+      for (int unit = 0; unit < 4; ++unit) {
+        const int flat = unit * 32 + lane_id;
+        const int t = t_local + j * 16 + (flat >> 3);
+        const int r = r_block + wave_id * 8 + (flat & 7);
+        if (t < bucket_rows && r < m_i) {
+          const int dst = rows_out[bucket_begin + t];
+          if (dst >= 0) {
+            const int offset = (flat >> 3) * stride + (flat & 7);
+            const float gate = fminf(scratch[offset], 10.0F);
+            const float up = fmaxf(-10.0F, fminf(scratch[offset + 8], 10.0F));
+#if LIE_GLM53_ROUTED_FAST_SWIGLU
+            const float exponent = __expf(-gate);
+#else
+            const float exponent = expf(-gate);
+#endif
+            float value = (gate / (1.0F + exponent)) * up;
+            asm volatile("" : "+v"(value));
+            out[static_cast<std::size_t>(dst) * m + r] = value;
+          }
+        }
+      }
+      __builtin_amdgcn_wave_barrier();
+    }
+    return;
   }
 
   if constexpr (kPair) {
