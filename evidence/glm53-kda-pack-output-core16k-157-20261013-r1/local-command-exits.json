@@ -25,6 +25,20 @@
     {
       "exit_code": 0,
       "kind": "named_profile_cmake_script_validation"
+    },
+    {
+      "exit_code": 1,
+      "failure": "Local check script used one excess parent path segment; no build or GPU action.",
+      "kind": "named_profile_assert_initial"
+    },
+    {
+      "assertions": [
+        "LIE_GLM53_KDA_PACK_OUTPUT=ON",
+        "LIE_GLM53_Q8_RECON_HGEMM=OFF",
+        "KDA and Qwen MMQ dependencies ON"
+      ],
+      "exit_code": 0,
+      "kind": "named_profile_assert_corrected"
     }
   ],
   "limits": "The first failed command was a read-only shell quoting error corrected before admission; its output remains in the tool transcript.",
