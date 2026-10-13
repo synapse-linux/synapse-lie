@@ -9,6 +9,7 @@
 #include "spark_decode_tile.cuh"
 #include "spark_cluster.cuh"
 #include "spark_prefill.cuh"
+#include "ds4_spark_decode.cuh"
 #include <cuda_bf16.h>
 #include <cuda_fp16.h>
 #include <cuda_runtime.h>
@@ -116,34 +117,6 @@ __global__ void narrow_one_mm(const __nv_bfloat16 *__restrict__ x,
     }
 }
 
-#ifdef LIE_CUDA_NUMERIC_TESTS
-/* Measured DS4 spark-top5-experts@31a4f814 eight-warp adaptation. It is
- * faster but changes original-model token IDs; retain it as a numeric oracle. */
-__global__ void narrow_four_f16_split8(const __nv_bfloat16 *__restrict__ x,
-    const __half *__restrict__ weights,float *__restrict__ output) {
-    const unsigned row=blockIdx.x,warp=threadIdx.x>>5u,lane=threadIdx.x&31u;
-    const __half *weight=weights+(uint64_t)row*10240u;
-    float acc=0.f;
-    for(unsigned k=(warp*32u+lane)*4u;k<10240u;k+=1024u) {
-#pragma unroll
-        for(unsigned j=0;j<4u;++j)
-            acc=__fmaf_rn(__bfloat162float(x[k+j]),
-                           __half2float(weight[k+j]),acc);
-    }
-#pragma unroll
-    for(unsigned delta=16u;delta;delta>>=1u)
-        acc+=__shfl_down_sync(0xffffffffu,acc,delta);
-    __shared__ float partial[8];
-    if(!lane)partial[warp]=acc;
-    __syncthreads();
-    if(!threadIdx.x) {
-        float total=0.f;
-#pragma unroll
-        for(unsigned i=0;i<8u;++i)total+=partial[i];
-        output[row]=total;
-    }
-}
-#endif
 
 /* Adapt DS4's per-output CTA scheduling for the N4/K10240 F16 decode
  * projection. Each lane retains the original scalar K traversal and warp
@@ -587,7 +560,30 @@ extern "C" lie_status lie_cuda_qwen4exp_scalar_mm_n4_rowcta_decode_enqueue(
     return cuda_result(cudaGetLastError(),e);
 }
 
+extern "C" lie_status lie_cuda_qwen4exp_scalar_mm_n4_split8_decode_enqueue(
+    const lie_cuda_qwen4exp_scalar_mm_args *a,lie_error *e) {
+    lie_cuda_qwen4exp_scalar_mm_sizes sizes;
+    if(!a||a->m!=1u||a->n!=4u||a->k!=10240u||
+       a->weight_type!=LIE_GGUF_F16||!a->output_f32)return LIE_INVALID;
+    lie_status st=lie_cuda_qwen4exp_scalar_mm_validate(a,&sizes,e);
+    if(st!=LIE_OK)return st;
+    if (((uintptr_t)a->x.data | (uintptr_t)a->weights.data) & 7u)
+        return lie_cuda_qwen4exp_scalar_mm_n4_rowcta_decode_enqueue(a,e);
+    lie_ds4_spark::matvec_f16_split<1><<<4,256,0,(cudaStream_t)a->stream>>>(
+        (float *)a->output.data,(const char *)a->weights.data,
+        (const __nv_bfloat16 *)a->x.data,1u,10240u,4u,20480u);
+    return cuda_result(cudaGetLastError(),e);
+}
+
 #ifdef LIE_CUDA_NUMERIC_TESTS
+/* Upstream F32-activation instantiation for comparison against the BF16
+ * boundary adapter, on exactly representable expanded BF16 inputs. */
+extern "C" lie_status lie_test_ds4_n4_f32_input_enqueue(
+    const lie_cuda_qwen4exp_scalar_mm_args *a,const float *x,lie_error *e) {
+    lie_ds4_spark::matvec_f16_split<1><<<4,256,0,(cudaStream_t)a->stream>>>(
+        (float *)a->output.data,(const char *)a->weights.data,x,1u,10240u,4u,20480u);
+    return cuda_result(cudaGetLastError(),e);
+}
 extern "C" lie_status lie_test_native_mm_n4_rowcta_enqueue(
     const lie_cuda_qwen4exp_scalar_mm_args *a,lie_error *e) {
     return lie_cuda_qwen4exp_scalar_mm_n4_rowcta_decode_enqueue(a,e);
@@ -595,16 +591,7 @@ extern "C" lie_status lie_test_native_mm_n4_rowcta_enqueue(
 
 extern "C" lie_status lie_test_native_mm_n4_split8_enqueue(
     const lie_cuda_qwen4exp_scalar_mm_args *a,lie_error *e) {
-    lie_cuda_qwen4exp_scalar_mm_sizes sizes;
-    if(!a||a->m!=1u||a->n!=4u||a->k!=10240u||
-       a->weight_type!=LIE_GGUF_F16||!a->output_f32)return LIE_INVALID;
-    lie_status st=lie_cuda_qwen4exp_scalar_mm_validate(a,&sizes,e);
-    if(st!=LIE_OK)return st;
-    narrow_four_f16_split8<<<4,256,0,static_cast<cudaStream_t>(a->stream)>>>(
-        static_cast<const __nv_bfloat16 *>(a->x.data),
-        static_cast<const __half *>(a->weights.data),
-        static_cast<float *>(a->output.data));
-    return cuda_result(cudaGetLastError(),e);
+    return lie_cuda_qwen4exp_scalar_mm_n4_split8_decode_enqueue(a,e);
 }
 
 extern "C" lie_status lie_test_native_mm_padded_n4_enqueue(

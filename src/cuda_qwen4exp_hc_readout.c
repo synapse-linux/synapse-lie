@@ -8,10 +8,9 @@ static lie_status enqueue(const lie_cuda_qwen4exp_hc_readout_args *a,
     lie_cuda_qwen4exp_hc_readout_sizes sizes;
     lie_status st = lie_cuda_qwen4exp_hc_readout_validate(a, &sizes, e);
     if (st != LIE_OK) return st;
-    /* Q8_0 decode and short-row projections use the Spark-derived Tensor Core
-     * matmul path below. The older scalar fusion remains callable by its
-     * isolated numerical fixture, but it must not bypass the accelerated
-     * Q8_0 operator in the model runtime. */
+    /* Down/inject use the common dense owner. The selected DS4 up/mix below
+     * is decode-only; Spark's Tensor Core path retains prefill and other row
+     * counts. The older norm/down scalar fusion is still only a fixture. */
     if(!normalized) {
         st = lie_cuda_qwen4exp_hc_readout_normed_kernel(a, e);
         if (st != LIE_OK) return st;
@@ -27,10 +26,13 @@ static lie_status enqueue(const lie_cuda_qwen4exp_hc_readout_args *a,
     }
     st = lie_cuda_qwen4exp_hc_readout_act_kernel(a, e);
     if (st != LIE_OK) return st;
-    if (lie_cuda_qwen4exp_hc_readout_upmix_eligible(a))
+    if (lie_cuda_qwen4exp_hc_readout_upmix_eligible(a)) {
+        if (a->mode == LIE_CUDA_QMM_DECODE && a->rows == 1u)
+            return lie_cuda_qwen4exp_hc_ds4_upmix_kernel(a,e);
         return a->up.type==LIE_GGUF_F16?
             lie_cuda_qwen4exp_hc_f16_upmix_kernel(a,e):
             lie_cuda_qwen4exp_hc_q8_upmix_kernel(a,e);
+    }
     st = lie_cuda_qwen4exp_dense_mm_enqueue_with_partials_mode(&a->up,a->rows,320u,
         a->activations,a->up_output,0u,a->stream,a->q8_partials,a->mode,e);
     if (st != LIE_OK) return st;

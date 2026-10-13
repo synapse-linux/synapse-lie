@@ -42,11 +42,14 @@ int lie_cuda_qwen4exp_hc_readout_upmix_eligible(
  * the final HC mixer leaves it clear and uses only down/up. Up/mix produces
  * BF16 block input and, when enabled, BF16 per-stream gates. Optional injection
  * weights/logits/output must be fully empty when disabled. Q8_0/F16 up projections
- * fuse Tensor Core arithmetic and stream mixing for every row count, with
- * 32x128 prefill and 16x64 short-row/fallback tiles. Their up_output span may be
+ * use the DS4 Spark eight-lane-per-stream fused up/mix for single-row decode;
+ * prefill and other row counts use Spark Tensor Core arithmetic and mixing,
+ * with 32x128 prefill and 16x64 short-row/fallback tiles. Their up_output span may be
  * empty; a supplied span records the BF16 intermediate for numeric checks.
- * F16 weights retain their original bytes and use two BF16 components and
- * two prefetch stages; exceptional values use the native source recomputation.
+ * F16 weights retain their original bytes. Tensor Core execution uses two
+ * BF16 components and two prefetch stages, with native recomputation for
+ * exceptional values. Decode directly loads F16 vectors and uses upstream's
+ * XOR reductions, preserving the BF16 activation/gate/product boundaries.
  * BF16/F32 up formats require that span and retain separate operators. Down
  * projections use the shared dense dispatcher. All workspaces are caller-owned,
  * disjoint, and remain borrowed through completion on the stream. */

@@ -3,6 +3,7 @@
 #include "lie/cuda_qwen4exp_linear.h"
 #include "cuda_qwen4exp_hc_readout_internal.h"
 #include <cuda_runtime_api.h>
+#include <math.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -28,6 +29,37 @@ static uint16_t bf16(float value) {
     uint32_t bits;memcpy(&bits,&value,sizeof(bits));
     bits+=UINT32_C(0x7fff)+((bits>>16u)&1u);return (uint16_t)(bits>>16u);
 }
+static float from_bf16(uint16_t value) {
+    uint32_t bits=(uint32_t)value<<16u;float f;memcpy(&f,&bits,sizeof(f));return f;
+}
+/* Independent separate-matmul reference, with a BF16 error budget for the
+ * DS4 reduction tree. Keep exact checks for the unchanged Tensor Core path. */
+static int near(allocation a,allocation b,const char *name) {
+    if(a.bytes!=b.bytes)return 0;
+    uint16_t *x=malloc(a.bytes),*y=malloc(b.bytes);
+    if(!x||!y){free(x);free(y);return 0;}
+    int ok=cuda_ok(cudaMemcpy(x,a.data,a.bytes,cudaMemcpyDeviceToHost),"D2H DS4")&&
+        cuda_ok(cudaMemcpy(y,b.data,b.bytes,cudaMemcpyDeviceToHost),"D2H reference");
+    float max_abs=0.f;
+    if(ok)for(size_t i=0;i<a.bytes/2u;++i) {
+        const float actual=from_bf16(x[i]),expected=from_bf16(y[i]);
+        if(isnan(actual)&&isnan(expected))continue;
+        if(actual==expected)continue;
+        const float diff=fabsf(actual-expected);
+        /* Two BF16 ulps plus an absolute allowance near a cancelled result. */
+        const float tolerance=(!strcmp(name,"projection")?0.00002f:0.001f)+
+            fabsf(expected)*0.015625f;
+        if(!isfinite(actual)||!isfinite(expected)||diff>tolerance) {
+            fprintf(stderr,"DS4 HC %s mismatch %zu: %.9g != %.9g (limit %.9g)\n",
+                name,i,(double)actual,(double)expected,(double)tolerance);
+            ok=0;break;
+        }
+        if(diff>max_abs)max_abs=diff;
+    }
+    if(ok)printf("{\"hc_ds4_numeric\":\"%s\",\"elements\":%zu,\"max_abs\":%.9g}\n",
+        name,a.bytes/2u,(double)max_abs);
+    free(x);free(y);return ok;
+}
 static int equal(allocation a,allocation b,const char *name) {
     if(a.bytes!=b.bytes)return 0;
     uint16_t *x=malloc(a.bytes),*y=malloc(b.bytes);
@@ -41,12 +73,14 @@ static int equal(allocation a,allocation b,const char *name) {
     free(x);free(y);return ok;
 }
 static lie_status fused(const lie_cuda_qwen4exp_hc_readout_args *a,lie_error *e) {
+    if(a->mode==LIE_CUDA_QMM_DECODE)
+        return lie_cuda_qwen4exp_hc_ds4_upmix_kernel(a,e);
     return a->up.type==LIE_GGUF_F16?
         lie_cuda_qwen4exp_hc_f16_upmix_kernel(a,e):
         lie_cuda_qwen4exp_hc_q8_upmix_kernel(a,e);
 }
 static int run_case(uint32_t type,uint32_t rows,uint16_t scale,uint32_t unaligned,
-    uint32_t exceptional,cudaStream_t stream) {
+    uint32_t exceptional,uint32_t ds4,cudaStream_t stream) {
     allocation x={0},normed={0},weights={0},up_fast={0},up_ref={0},mixed_fast={0},mixed_ref={0};
     const size_t weight_bytes=type==LIE_GGUF_F16?(size_t)WIDE*LOW*2u:
         (size_t)WIDE*(LOW/32u)*34u;
@@ -84,7 +118,8 @@ static int run_case(uint32_t type,uint32_t rows,uint16_t scale,uint32_t unaligne
        !allocate(&mixed_ref,(size_t)rows*HIDDEN*2u,NULL))goto done;
     lie_cuda_qwen4exp_hc_readout_args a={
         .abi_version=LIE_CUDA_QWEN4EXP_HC_READOUT_ABI,.struct_bytes=sizeof(a),
-        .rows=rows,.stream=stream,.activations=span(x),.normed=span(normed),
+        .rows=rows,.mode=ds4?LIE_CUDA_QMM_DECODE:LIE_CUDA_QMM_PREFILL,
+        .stream=stream,.activations=span(x),.normed=span(normed),
         .up={.encoded={(uint8_t *)weights.data+offset,weight_bytes},
              .type=type,.rank=2,.dimensions={LOW,WIDE}},
         .up_output=span(up_fast),.mixed=span(mixed_fast)};
@@ -97,7 +132,9 @@ static int run_case(uint32_t type,uint32_t rows,uint16_t scale,uint32_t unaligne
     if(s==LIE_OK)s=fused(&a,&e);
     if(s!=LIE_OK){fprintf(stderr,"HC upmix enqueue: %s\n",e.message);goto done;}
     if(!cuda_ok(cudaStreamSynchronize(stream),"HC upmix synchronize"))goto done;
-    if(!equal(up_fast,up_ref,"projection")||!equal(mixed_fast,mixed_ref,"mix"))goto done;
+    if(ds4) {
+        if(!near(up_fast,up_ref,"projection")||!near(mixed_fast,mixed_ref,"mix"))goto done;
+    } else if(!equal(up_fast,up_ref,"projection")||!equal(mixed_fast,mixed_ref,"mix"))goto done;
     /* Normal model execution omits the full intermediate; its output must
      * equal the same source-encoding projection and ordered reduction. */
     a.up_output=(lie_cuda_span){0};
@@ -105,7 +142,26 @@ static int run_case(uint32_t type,uint32_t rows,uint16_t scale,uint32_t unaligne
     s=fused(&a,&e);
     if(s!=LIE_OK){fprintf(stderr,"HC compact upmix enqueue: %s\n",e.message);goto done;}
     if(!cuda_ok(cudaStreamSynchronize(stream),"HC compact upmix synchronize"))goto done;
-    ok=equal(mixed_fast,mixed_ref,"compact mix");
+    ok=ds4?near(mixed_fast,mixed_ref,"compact mix"):equal(mixed_fast,mixed_ref,"compact mix");
+    if(ok&&ds4&&!unaligned&&!exceptional&&scale==0x3c00u) {
+        cudaEvent_t start=NULL,stop=NULL;
+        float elapsed[4]={0.f};
+        ok=cuda_ok(cudaEventCreate(&start),"timer create")&&
+           cuda_ok(cudaEventCreate(&stop),"timer create");
+        for(unsigned pass=0;pass<4u&&ok;++pass) {
+            a.mode=(pass&1u)?LIE_CUDA_QMM_DECODE:LIE_CUDA_QMM_PREFILL;
+            for(unsigned i=0;i<8u&&ok;++i)ok=fused(&a,&e)==LIE_OK;
+            if(ok)ok=cuda_ok(cudaEventRecord(start,stream),"timer start");
+            for(unsigned i=0;i<256u&&ok;++i)ok=fused(&a,&e)==LIE_OK;
+            if(ok)ok=cuda_ok(cudaEventRecord(stop,stream),"timer stop")&&
+                cuda_ok(cudaEventSynchronize(stop),"timer synchronize")&&
+                cuda_ok(cudaEventElapsedTime(&elapsed[pass],start,stop),"timer elapsed");
+        }
+        if(start)cudaEventDestroy(start);
+        if(stop)cudaEventDestroy(stop);
+        if(ok)printf("{\"hc_ds4_timing\":{\"type\":%u,\"calls\":256,\"tensorcore_ms\":[%.6f,%.6f],\"ds4_ms\":[%.6f,%.6f]}}\n",
+            type,elapsed[0],elapsed[2],elapsed[1],elapsed[3]);
+    }
 done:
     if(!ok)fprintf(stderr,"HC upmix case failed: type=%u M=%u scale=%04x unaligned=%u exceptional=%u\n",
         type,rows,(unsigned)scale,unaligned,exceptional);
@@ -121,18 +177,24 @@ int main(void) {
     const uint32_t rows[]={1u,4u,16u,17u,33u,129u};
     int ok=1;
     for(size_t i=0;i<sizeof(rows)/sizeof(rows[0])&&ok;++i) {
-        ok=run_case(LIE_GGUF_Q8_0,rows[i],0x3c00u,0u,0u,stream);
-        if(ok)ok=run_case(LIE_GGUF_F16,rows[i],0x3c00u,0u,0u,stream);
+        ok=run_case(LIE_GGUF_Q8_0,rows[i],0x3c00u,0u,0u,0u,stream);
+        if(ok)ok=run_case(LIE_GGUF_F16,rows[i],0x3c00u,0u,0u,0u,stream);
     }
-    if(ok)ok=run_case(LIE_GGUF_Q8_0,17u,0x3555u,0u,0u,stream);
-    if(ok)ok=run_case(LIE_GGUF_Q8_0,33u,0x3c00u,1u,0u,stream);
-    if(ok)ok=run_case(LIE_GGUF_F16,33u,0x3c00u,1u,0u,stream);
-    if(ok)ok=run_case(LIE_GGUF_F16,17u,0x0000u,0u,0u,stream);
-    if(ok)ok=run_case(LIE_GGUF_F16,33u,0x3c00u,0u,1u,stream);
-    if(ok)ok=run_case(LIE_GGUF_F16,2048u,0x3c00u,0u,0u,stream);
+    if(ok)ok=run_case(LIE_GGUF_Q8_0,17u,0x3555u,0u,0u,0u,stream);
+    if(ok)ok=run_case(LIE_GGUF_Q8_0,33u,0x3c00u,1u,0u,0u,stream);
+    if(ok)ok=run_case(LIE_GGUF_F16,33u,0x3c00u,1u,0u,0u,stream);
+    if(ok)ok=run_case(LIE_GGUF_F16,17u,0x0000u,0u,0u,0u,stream);
+    if(ok)ok=run_case(LIE_GGUF_F16,33u,0x3c00u,0u,1u,0u,stream);
+    if(ok)ok=run_case(LIE_GGUF_F16,2048u,0x3c00u,0u,0u,0u,stream);
+    if(ok)ok=run_case(LIE_GGUF_F16,1u,0x3c00u,0u,0u,1u,stream);
+    if(ok)ok=run_case(LIE_GGUF_Q8_0,1u,0x3c00u,0u,0u,1u,stream);
+    if(ok)ok=run_case(LIE_GGUF_F16,1u,0x3555u,1u,0u,1u,stream);
+    if(ok)ok=run_case(LIE_GGUF_Q8_0,1u,0x3555u,1u,0u,1u,stream);
+    if(ok)ok=run_case(LIE_GGUF_F16,1u,0x0000u,0u,0u,1u,stream);
+    if(ok)ok=run_case(LIE_GGUF_F16,1u,0x3c00u,0u,1u,1u,stream);
     const int synced=cuda_ok(cudaStreamSynchronize(stream),"final synchronize");
     const int destroyed=cuda_ok(cudaStreamDestroy(stream),"destroy stream");
     if(ok&&synced&&destroyed)
-        puts("{\"scope\":\"synthetic-hc-source-upmix\",\"cases\":18,\"q8_f16_projection_mix_exact\":true,\"optional_intermediate_exact\":true}");
+        puts("{\"scope\":\"synthetic-hc-source-upmix\",\"tensorcore_exact_cases\":18,\"ds4_decode_numeric_cases\":6,\"optional_intermediate_checked\":true}");
     return ok&&synced&&destroyed?0:1;
 }

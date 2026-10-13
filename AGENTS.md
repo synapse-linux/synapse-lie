@@ -69,6 +69,14 @@ performance objective. They add no permission or inter-thread approval gate.
   permanent user-facing switches for internal optimization choices. Diagnostic
   comparisons may retain overrides; do not select unqualified paths solely
   because they compile or contain Tensor Core instructions.
+- The additional decode reference is the independently fetched MIT source
+  `matrixfede/ds4@spark-top5-experts@31a4f814eb0c1c653d5ca1a3ca9e68ffa6aac29e`.
+  Copy its applicable kernel execution structure and retain its license;
+  adapt LIE's tensor/loan boundaries explicitly. Q2/Q4 encoding differences
+  do not exclude shared Q8/F16 algorithms or adaptation of routed kernels.
+  A changed floating-point reduction or greedy token sequence is a diagnostic,
+  not by itself a rejection. Retain faster candidates for numerical and model
+  quality assessment; require exact bits only where the contract requires them.
 - Prioritize measured milliseconds in the critical path, especially routed
   experts and dense projections. Reuse retained profiles before running new
   ones. Label old-source profiles as historical; do not attribute them to the

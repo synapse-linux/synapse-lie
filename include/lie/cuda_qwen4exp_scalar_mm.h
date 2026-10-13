@@ -45,6 +45,12 @@ lie_status lie_cuda_qwen4exp_scalar_mm_enqueue(
  * selection; this entry point refuses every other geometry/source type. */
 lie_status lie_cuda_qwen4exp_scalar_mm_n4_rowcta_decode_enqueue(
     const lie_cuda_qwen4exp_scalar_mm_args *, lie_error *);
+/* DS4 Spark vector-load/eight-warp N4 decode. Same original F16 weights and
+ * BF16 input, with upstream's K traversal and ordered eight-part reduction.
+ * Reduction reassociation can change F32 bits; bitwise token identity is not
+ * its quality criterion. Misaligned loans retain the exact scalar route. */
+lie_status lie_cuda_qwen4exp_scalar_mm_n4_split8_decode_enqueue(
+    const lie_cuda_qwen4exp_scalar_mm_args *, lie_error *);
 
 #ifdef __cplusplus
 }

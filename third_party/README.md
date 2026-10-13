@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Provenance and dependency boundaries
 
+October 13 direct DS4 native decode import: the independently fetched MIT
+[`ds4-spark-top5`](ds4-spark-top5/README.md) snapshot pins
+`matrixfede/ds4@spark-top5-experts@31a4f814eb0c1c653d5ca1a3ca9e68ffa6aac29e`
+and retains its full license. `kernels/cuda/ds4_spark_decode.cuh` copies the
+F16 split8 projection and F16/Q8 HC mix execution structure with explicit BF16
+loan adaptations. C17 dispatch selects them for single-row decode; Spark
+prefill remains separate. Earlier dated statements below about no DS4 import
+describe earlier checkpoints, not this import. No sibling-workspace source
+or other agent's DS4 checkout was used or changed.
+
 `kernels/cuda/qwen4exp_q8_decode.cuh` adapts the retained
 `feature/dgx-spark@89eb38d9`/TensorFold17c73e `qmm_decode.cu` four K32 stages,
 swizzled activation loads, integer MMA/scale FMAs,12MiB row bands and direct

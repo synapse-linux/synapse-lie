@@ -18,6 +18,8 @@ extern lie_status lie_test_native_mm_n4_split8_enqueue(
     const lie_cuda_qwen4exp_scalar_mm_args *,lie_error *);
 extern lie_status lie_test_native_mm_n4_rowcta_enqueue(
     const lie_cuda_qwen4exp_scalar_mm_args *,lie_error *);
+extern lie_status lie_test_ds4_n4_f32_input_enqueue(
+    const lie_cuda_qwen4exp_scalar_mm_args *,const float *,lie_error *);
 
 static int cuda_ok(cudaError_t status, const char *where) {
     if (status == cudaSuccess) return 1;
@@ -47,7 +49,7 @@ static float input(uint32_t row, uint32_t col, uint32_t special) {
 static int run_case(uint32_t rows, uint32_t outputs, uint32_t k,
     uint32_t stride, uint32_t type, uint32_t use_partials,
     uint32_t output_f32, uint32_t special, cudaStream_t stream) {
-    void *dx = NULL, *dw = NULL, *dy = NULL, *dp = NULL;
+    void *dx = NULL, *dw = NULL, *dy = NULL, *dp = NULL, *ds4_x = NULL;
     void *hw = NULL, *hy = NULL;
     void *candidate_output = NULL;
     float *reference = NULL;
@@ -243,6 +245,19 @@ static int run_case(uint32_t rows, uint32_t outputs, uint32_t k,
                     goto done;
                 }
             }
+            float expanded[10240],source_output[4];
+            for(unsigned i=0;i<10240u;++i)expanded[i]=from_bf16(hx[i]);
+            if(!cuda_ok(cudaMalloc(&ds4_x,sizeof(expanded)),"DS4 source input allocation")||
+               !cuda_ok(cudaMemcpy(ds4_x,expanded,sizeof(expanded),cudaMemcpyHostToDevice),
+                        "DS4 source input upload")||
+               lie_test_ds4_n4_f32_input_enqueue(&a,ds4_x,&e)!=LIE_OK||
+               !cuda_ok(cudaStreamSynchronize(stream),"DS4 source completion")||
+               !cuda_ok(cudaMemcpy(source_output,dy,sizeof(source_output),cudaMemcpyDeviceToHost),
+                        "DS4 source download"))goto done;
+            if(memcmp(source_output,candidate_output,sizeof(source_output))) {
+                fputs("DS4 N4 BF16 adapter differs from expanded F32 source\n",stderr);goto done;
+            }
+            puts("{\"ds4_n4_expanded_source_exact\":true}");
             cudaEvent_t a_start=NULL,a_stop=NULL;
             float paired[4]={0.f};
             int paired_ok=cuda_ok(cudaEventCreate(&a_start),"split8 timer start")&&
@@ -310,6 +325,7 @@ static int run_case(uint32_t rows, uint32_t outputs, uint32_t k,
     }
     ok = 1;
 done:
+    if (ds4_x) cudaFree(ds4_x);
     if (dx) cudaFree(dx);
     if (dw) cudaFree(dw);
     if (dy) cudaFree(dy);

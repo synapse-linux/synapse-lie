@@ -12,6 +12,69 @@ The October12 offline audit changes priorities and records owner guidelines;
 it does not claim new kernel implementation, GPU results or a conversion
 percentage. Earlier source/qualification records below retain their dates.
 
+## Direct DS4 native decode import — October 13, 2026
+
+Imported the MIT source at `matrixfede/ds4@spark-top5-experts@31a4f814` into
+persistent `third_party/ds4-spark-top5`, including the unchanged header, full
+license and SHA256 inventory. The C17 owner now selects its adapted
+`matvec_f16_split` for M1/N4/K10240 decode and `hc_mix` for M1 F16/Q8 HC
+up/mix. Both use the original weight bytes. Prefill retains the Spark path.
+The adaptations preserve the source vector loads, CTA geometry and reduction
+structure, while reading LIE's BF16 loans. HC also preserves LIE's activation,
+sigmoid, product and output precision boundaries. This is not a claim of
+whole-DS4 F32-state parity. The untested HC N128 tile experiment was withdrawn.
+
+The previous faster N4 split8 result is reopened for acceptance: changed
+greedy IDs alone are not a reason to reject a numerically valid reduction.
+`AGENTS.md` now records that rule and the direct MIT-source preference. The
+fixed SP10/SP11 tasks remain open; no roadmap identifiers or counts changed.
+
+The combined `.158` candidate compiles. Its 15 native numeric cases pass,
+including exact agreement between N4's BF16 adapter and the upstream F32
+activation instantiation on expanded BF16 values. Eighteen unchanged HC
+Tensor Core cases and six DS4 F16/Q8 cases pass, including unaligned loans,
+subnormals, exceptional values and the optional intermediate. The focused
+host dispatch contract passes ASan/UBSan with LeakSanitizer disabled because
+of the editing environment's ptrace limitation.
+
+On fixed synthetic operands, per512-call N4 time is 4.183 ms for the selected
+exact-order route and 1.050 ms for the imported vector/split8 route. Per256-call
+HC up/mix is 13.780→1.580 ms for original F16 and 16.570→1.843 ms for original
+Q8. These are GPU event timings, not full-model token rates.
+
+The matched original-Q2 model comparison has one warmup and three measured
+trials per arm, 8,192 prompt IDs, C1, TG256, KV8, chunk2048, capacity262144,
+64 I/O workers plus PLE read-ahead, grouped/packed expert and dense decode,
+shared/GDN/QSA fusion in both phases, and the existing 4096 MiB FP8 prefill
+budget. MTP is disabled. Results:
+
+| Trial | Control PP tok/s | Imported PP tok/s | Control TG tok/s | Imported TG tok/s |
+|---|---:|---:|---:|---:|
+| 1 | 1020.376 | 1022.106 | 12.479 | 13.350 |
+| 2 | 1021.094 | 1020.935 | 12.570 | 13.312 |
+| 3 | 1022.117 | 1019.535 | 12.574 | 13.425 |
+| Median | **1021.094** | **1020.935** | **12.570** | **13.350** |
+
+Median TG improves **6.20%**, with PP **−0.016%**. Both imported paths remain
+selected in this feature branch; the former exact N4 route remains available
+for its alignment fallback and numerical comparison. Each arm is internally
+deterministic. Across arms, all three trials first diverge at zero-based token
+index2 and share9/256 IDs. That is a recorded diagnostic, not an automatic
+rejection. The fixed-operand timings above isolate the operator gains; this
+free-running model comparison also includes changed MoE routes. Its retained
+input is synthetic physical IDs1..8192, not a natural-language quality corpus.
+Kernel numerical qualification passes; broader model quality remains open.
+
+The [collected review](../evidence/qwen38-ds4-native-decode-20261013-r2/analysis.json)
+verifies canonical PP/TG calculations, model/binary identities and20 collected
+artifacts. Build, numeric and model commands all exit0. A separate two-scan
+closure confirms three owned process/container groups absent, empty GPU
+compute, unchanged GGUF metadata and original lease free. R1 exited125 before
+admission because two baseline comments differed from committed HEAD; R2
+verified the accepted capsule hashes. No `.157` use, model conversion/hash,
+foreign termination or future grant. The temporary upstream clone was removed
+only after verifying the persistent snapshot.
+
 ## DS4 shared-kernel comparison: Q2 decode gap — October 13, 2026
 
 Read-only reference `matrixfede/ds4` branch `spark-top5-experts` at
@@ -64,8 +127,9 @@ of an 87.381 ms interval; shared Q8 and uncompressed work also merit priority.
 The dominant native F16 scalar bin is 96 N4/K10240 calls per token. Adapting
 DS4's per-output CTA scheduling with eight warps per output made the isolated
 512-call test 25.18→2.10 ms, but on the full model changed token IDs from
-position 47 in every trial, despite median decode 11.448→12.745 tok/s. That
-arithmetic-order variant is retained only in the CUDA numeric fixture. An
+position 47 in every trial, despite median decode 11.448→12.745 tok/s. At that
+checkpoint the arithmetic-order variant was retained only in the CUDA numeric
+fixture; the direct import above supersedes that restriction. An
 exact-order four-CTA adaptation preserves each lane's original K traversal
 and reduction. It passes a byte-for-byte scalar output comparison and reduces
 the 512-call time 26.16→5.24 ms. The C17 phase dispatcher selects it only for

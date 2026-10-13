@@ -1,5 +1,24 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark direct DS4 native decode import — October 13, 2026
+
+The owner-authorized direct MIT-source import used one admitted `.158`
+window, `qwen38-ds4-native-decode-20261013-r2`, frozen plan SHA256
+`5509555ae52809ab326592f0bfb0215fa8a5c3b0892248df6ec45f57d7a46e9e`.
+R1 exited125 before lease/build/GPU because two retained capsule comments
+had different hashes from HEAD; their accepted source hashes were inspected
+before freezing R2. Fresh boot/GPU/model-stat/empty-compute checks and the
+original66306:35395086 EX|NB lease preceded the build. CUDA build, paired
+native/HC numerical fixtures and the combined original-Q2 8K/C1/TG256
+comparison all exit0. The [collected review](../evidence/qwen38-ds4-native-decode-20261013-r2/analysis.json)
+verifies actual timings and artifact hashes. Independent two-scan closure
+SHA256 `e4fb2067bef59e5dcaf495c22d403fd5c1bbc187e120b00407d18b5df9e0c6c3`
+confirms all three owned groups/containers absent, empty compute clients,
+unchanged GGUF metadata and the original lease free. No `.157` job, foreign
+termination, model payload hash/conversion, waiter, reservation or future grant.
+The candidate and control binaries remain as bounded comparison checkpoints.
+
+
 ## Dedicated Spark current-Q2 attribution and exact N4 route — October 13, 2026
 
 Five further bounded `.158` windows profiled the accepted all-feature Q2

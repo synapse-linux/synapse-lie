@@ -371,6 +371,12 @@ all 256 generated IDs identical in three paired original-model trials and
 raises median decode 11.482→12.428 tok/s (+8.24%). Prefill retains the prior
 kernel. Other HC/native shapes remain under qualification; see the
 [SP10 comparison](docs/PROGRESS.md#ds4-shared-kernel-comparison-q2-decode-gap--october-13-2026).
+The subsequent [direct DS4 decode import](docs/PROGRESS.md#direct-ds4-native-decode-import--october-13-2026)
+selects vector/split8 N4 and fused HC F16/Q8 up/mix, with their MIT source
+and license retained. Numerical checks pass; the matched synthetic-ID
+8K/C1/TG256 comparison improves median decode 12.570→13.350 tok/s (+6.20%),
+with prefill 1021.094→1020.935 tok/s. Generated IDs differ; natural-language
+quality remains open. Greedy token differences alone do not reject a kernel.
 SP12's original Q8→FP8 staging now passes a 32,768-byte fragment and
 512-scale GPU check plus 2,176 activation bytes and 17 row scales; operator,
 logit and text quality remain to be tested.
