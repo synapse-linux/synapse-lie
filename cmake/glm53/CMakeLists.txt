@@ -847,6 +847,9 @@ if(BUILD_TESTING)
     "${LIE_ROOT}/tests/glm53_runtime_trace_test.py")
   add_test(NAME glm53_index_depth_trace_analysis COMMAND "${Python3_EXECUTABLE}"
     "${LIE_ROOT}/tests/glm53_index_depth_trace_test.py")
+  add_test(NAME glm53_live_histogram_analysis COMMAND "${Python3_EXECUTABLE}"
+    "${LIE_ROOT}/tests/glm53_live_histogram_test.py"
+    "${LIE_ROOT}/tools/glm53-summarize-live-histogram.py")
   find_package(Threads REQUIRED)
   # Host-only C++ shim for the private numerical wrapper; no HIP runtime or
   # model arithmetic. Production executor/core remain C17.

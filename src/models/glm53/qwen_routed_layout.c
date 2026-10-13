@@ -69,3 +69,33 @@ lie_status lie_glm53_routed_plan_make(uint32_t t,uint32_t h,uint32_t f,
     p.scratch_bytes=(cursor+255u)&~(size_t)255u;
     *out=p;return LIE_OK;
 }
+lie_status lie_glm53_routed_live_histogram(const int32_t *bounds,
+    uint32_t experts,uint32_t pair_rows,uint64_t histogram[9],
+    uint64_t *tasks,lie_error *error) {
+    if(!bounds || !experts || experts>288 || !pair_rows ||
+       pair_rows>128 || pair_rows%16 || !histogram || !tasks || bounds[0]!=0) {
+        if(error)snprintf(error->message,sizeof(error->message),
+            "Invalid routed live-tile histogram input");
+        return LIE_INVALID;
+    }
+    uint64_t local[9]={0},total=0;
+    for(uint32_t e=0;e<experts;++e) {
+        if(bounds[e]<0 || bounds[e+1]<bounds[e] ||
+           (bounds[e+1]-bounds[e])%16) {
+            if(error)snprintf(error->message,sizeof(error->message),
+                "Invalid routed padded expert bounds");
+            return LIE_INVALID;
+        }
+        uint32_t remaining=(uint32_t)(bounds[e+1]-bounds[e]);
+        if(!remaining)++local[0];
+        while(remaining) {
+            const uint32_t rows=remaining<pair_rows?remaining:pair_rows;
+            ++local[rows/16];
+            ++total;
+            remaining-=rows;
+        }
+    }
+    for(unsigned i=0;i<9;++i)histogram[i]=local[i];
+    *tasks=total;
+    return LIE_OK;
+}

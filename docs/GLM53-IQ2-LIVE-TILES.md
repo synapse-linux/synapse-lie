@@ -38,7 +38,26 @@ The whole `synapse-lie-bench` binaries link and have distinct build IDs.
 
 This is an isolation and compile result, not a throughput result. A direct
 6/7/8-tile occupancy histogram is still needed to estimate how often this
-specialization can help. Then compare the paired binaries with the original
+specialization can help. At a 2048-token chunk, top-8 routing over 288
+experts yields only 56.9 assignments per expert *on average*, roughly four
+16-row groups. The learned router may be uneven; the mean does not establish
+the 6/7/8 frequency. Copying Kyojin's chosen cases without checking this
+distribution could optimize rare buckets while raising register pressure for
+all of them.
+
+The selected-profile build now offers a separate
+`LIE_GLM53_IQ2_LIVE_HISTOGRAM=1` diagnostic. It copies the already computed
+padded expert boundaries after route preparation, counts actual live
+16-row groups for each BM128/BN128 task in C17, and prints one JSON event per
+routed prefill call. The [summary tool](../tools/glm53-summarize-live-histogram.py)
+aggregates those events and reports the fraction of tasks with six, seven or
+eight live groups. Its [GPU-masked build receipt](../config/glm53-iq2-live-histogram-local-20261013-r1.json)
+records 17 byte-identical routed device functions versus the untraced parent,
+and focused ASan/UBSan CPU histogram and parser tests pass. The opt-in host
+copy synchronizes the GPU stream, so that diagnostic run must not be used as
+a performance sample. No original-model histogram has been collected yet.
+
+After that diagnostic, compare the paired binaries with the original
 physical-16K C1/chunk2048/TG128/cache0/no-MTP contract; report PP and AR TG
 separately. The 256-VGPR body may lower occupancy, so do not promote it from
 static instruction counts. Kyojin also keeps `mpw2x` opt-in; its published

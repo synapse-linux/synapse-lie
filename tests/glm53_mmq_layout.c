@@ -67,6 +67,18 @@ static int refusal(uint32_t type,uint32_t k,uint32_t m,uint32_t t,uint32_t e,
     CHECK(memcmp(&p,&original,sizeof(p))==0);return 0;
 }
 static int compact_layout(void) {
+    const int32_t padded_bounds[]={0,16,80,208,352,352};
+    uint64_t live[9]={0},live_tasks=0;
+    CHECK(lie_glm53_routed_live_histogram(padded_bounds,5,128,
+        live,&live_tasks,NULL)==LIE_OK);
+    CHECK(live_tasks==5 && live[0]==1 && live[1]==2 && live[4]==1 &&
+          live[8]==2 && live[2]==0 && live[3]==0 && live[5]==0 &&
+          live[6]==0 && live[7]==0);
+    const int32_t invalid_bounds[]={0,16,15};
+    CHECK(lie_glm53_routed_live_histogram(invalid_bounds,2,128,
+        live,&live_tasks,NULL)==LIE_INVALID);
+    CHECK(lie_glm53_routed_live_histogram(padded_bounds,5,0,
+        live,&live_tasks,NULL)==LIE_INVALID);
     const unsigned ts[]={1,8,9,32,33,65,1024,2048},es[]={2,8,288};
     unsigned plans=0;
     for(unsigned i=0;i<8;++i)for(unsigned j=0;j<3;++j) {

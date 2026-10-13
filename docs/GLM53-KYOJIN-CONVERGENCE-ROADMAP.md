@@ -308,9 +308,14 @@ screen; do not re-run a workload just to repair its local evidence path.
    opt-in build now resolves that attribution problem: all 17 existing routed
    bodies are byte-identical in the paired builds and one selected IQ2 body
    is added. Its 143→256 VGPR/thread increase remains a serious occupancy
-   risk. Collect a real live-tile histogram, then screen this independent
-   candidate after the higher-priority Q8 BN256 model comparison. Static
-   codegen does not establish a performance sign.
+   risk. A default-OFF histogram diagnostic now builds with unchanged routed
+   device bodies; one admitted original-model run can measure the 6/7/8-task
+   fraction without using its synchronized trace as a speed sample. Its
+   2K/top-8/288-expert mean is only 56.9 assignments per expert, so do not
+   assume Kyojin's cases are common in this routing distribution. Then
+   screen the independent live-tile candidate after the higher-priority Q8
+   BN256 model comparison. Static codegen does not establish a performance
+   sign. [Diagnostic and limits](GLM53-IQ2-LIVE-TILES.md).
 3. **Promoted in the explicit prefill composition:** fuse the prefill KDA `finish` normalization into the
    next original-Q8 projection's Q8_1 activation packing. The source keeps
    Kyojin's selected chunk KDA core and original Q8_0 weights; C17 chooses

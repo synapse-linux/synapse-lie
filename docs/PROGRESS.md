@@ -12798,3 +12798,17 @@ disabled for normal benchmark runs. The GPU-masked Release build and focused
 ASan/UBSan executor and trace-schema tests pass locally; no original-model
 trace or throughput gain is claimed. [Contract and next diagnostic](GLM53-MTP-BURST-TRACE.md),
 [local build receipt](../config/glm53-mtp-burst-trace-local-20261013-r1.json).
+
+### GLM original-IQ2 live-tile occupancy diagnostic — 2026-10-13
+
+The Kyojin `mpw2x` 6/7/8 live-tile candidate has no original-model occupancy
+histogram. A new opt-in diagnostic reads only the device-built padded expert
+boundaries for BM128/BN128 prefill, counts task live groups in C17 and emits
+structured stderr lines. The GPU-masked Release bench builds; all 17 existing
+routed device functions remain byte-identical to the untraced parent. Focused
+ASan/UBSan C17 and Python summarizer tests pass. The diagnostic explicitly
+synchronizes the stream and therefore cannot yield a valid PP rate. Run it
+only after the priority Q8 BN256 comparison, then decide whether to keep or
+retarget the 6/7/8 specialization based on observed task frequency.
+[Build receipt](../config/glm53-iq2-live-histogram-local-20261013-r1.json),
+[scope](GLM53-IQ2-LIVE-TILES.md).

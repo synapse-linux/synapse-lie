@@ -23,6 +23,12 @@ static inline int lie_glm53_routed_short_prep(int enabled,uint32_t tokens) {
 }
 lie_status lie_glm53_routed_plan_make(uint32_t tokens,uint32_t hidden,
     uint32_t ff,uint32_t experts,uint32_t slots,lie_glm53_routed_plan *,lie_error *);
+/* Diagnostic only: count the actual live 16-row groups in the device-built
+ * padded expert buckets after copying their boundaries to host. Bucket zero
+ * is the number of empty experts, buckets 1..8 count executed pair tasks. */
+lie_status lie_glm53_routed_live_histogram(const int32_t *padded_bounds,
+    uint32_t experts,uint32_t pair_rows,uint64_t histogram[9],
+    uint64_t *tasks,lie_error *);
 int lie_glm53_qwen_routed_launch(void *stream,const lie_glm53_routed_plan *,
     const lie_glm53_mmq_routes *,const void *maps,const void *gate,
     const void *up,const void *down,const float *input,void *scratch,

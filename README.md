@@ -270,7 +270,9 @@ separately screened one-token decode checkpoint is **15.104 tok/s**. The
 [Kyojin convergence roadmap](docs/GLM53-KYOJIN-CONVERGENCE-ROADMAP.md) tracks
 the 600 tok/s prefill milestone and the unresolved longer-context curve.
 An [isolated IQ2 live-tile candidate](docs/GLM53-IQ2-LIVE-TILES.md) now builds
-behind a default-OFF prefill switch; it has no model timing yet.
+behind a default-OFF prefill switch; it has no model timing yet. An optional
+expert occupancy diagnostic is ready to determine whether its Kyojin-style
+6/7/8-tile cases actually occur often in GLM routing.
 
 Prefill/decode composition is independently selectable for Qwen projections:
 `LIE_GLM53_QWEN_PROJECTIONS_PREFILL` and

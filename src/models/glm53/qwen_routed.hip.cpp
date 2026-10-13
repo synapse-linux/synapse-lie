@@ -6,7 +6,10 @@
 #include <hip/hip_fp16.h>
 #include <algorithm>
 #include <cmath>
+#include <cstdio>
+#include <cstdlib>
 #include <cstdint>
+#include <cstring>
 #include <type_traits>
 #include "ggml-common.h"
 #ifndef LIE_GLM53_IQ2_PAIR_BM256
@@ -217,6 +220,35 @@ static int prepare(hipStream_t stream,const lie_glm53_routed_plan &p,
     }
     return int(hipSuccess);
 }
+static hipError_t trace_live_tiles(hipStream_t stream,
+    const lie_glm53_routed_plan &p,const int32_t *bounds) {
+    const char *enabled=std::getenv("LIE_GLM53_IQ2_LIVE_HISTOGRAM");
+    if(!enabled || std::strcmp(enabled,"1") || p.pair_tile!=128 ||
+       p.tokens<1024)return hipSuccess;
+    void *host=nullptr;
+    const size_t bytes=(size_t)(p.experts+1)*sizeof(int32_t);
+    hipError_t rc=hipHostMalloc(&host,bytes,hipHostMallocDefault);
+    if(rc!=hipSuccess)return rc;
+    rc=hipMemcpyAsync(host,bounds,bytes,hipMemcpyDeviceToHost,stream);
+    if(rc==hipSuccess)rc=hipStreamSynchronize(stream);
+    uint64_t histogram[9]={0},tasks=0;
+    if(rc==hipSuccess &&
+       lie_glm53_routed_live_histogram(static_cast<const int32_t *>(host),
+           p.experts,p.pair_tile,histogram,&tasks,nullptr)!=LIE_OK)
+        rc=hipErrorInvalidValue;
+    if(rc==hipSuccess && tasks>p.pair_capacity)rc=hipErrorInvalidValue;
+    if(rc==hipSuccess)
+        std::fprintf(stderr,
+            "{\"event\":\"glm53_iq2_live_histogram\",\"tokens\":%u,\"experts\":%u,\"pair_tile\":%u,\"tasks\":%llu,\"live_tiles\":[%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu]}\n",
+            p.tokens,p.experts,p.pair_tile,(unsigned long long)tasks,
+            (unsigned long long)histogram[0],(unsigned long long)histogram[1],
+            (unsigned long long)histogram[2],(unsigned long long)histogram[3],
+            (unsigned long long)histogram[4],(unsigned long long)histogram[5],
+            (unsigned long long)histogram[6],(unsigned long long)histogram[7],
+            (unsigned long long)histogram[8]);
+    const hipError_t released=hipHostFree(host);
+    return rc==hipSuccess?released:rc;
+}
 template<int BN,bool kHalfMid=false,bool kSortedInput=false> static void pair(hipStream_t stream,const lie_glm53_routed_plan &p,
     const void *gate,const void *up,const __half *input,const int32_t *tiles,
     const int32_t *bounds,const int32_t *tokens,const int32_t *slots,float *out) {
@@ -359,6 +391,8 @@ extern "C" int lie_glm53_qwen_routed_launch(void *opaque,const lie_glm53_routed_
         p.pair_tile==128 && p.output_bytes/2>=size_t(p.compact_rows)*p.hidden;
     hipError_t rc=static_cast<hipError_t>(prepare(stream,p,r,maps,input,scratch,
         !sorted_input));
+    if(rc!=hipSuccess)return int(rc);
+    rc=trace_live_tiles(stream,p,bounds);
     if(rc!=hipSuccess)return int(rc);
     if(sorted_input) {
 #if LIE_GLM53_IQ2_SORTED_INPUT
