@@ -225,8 +225,9 @@ screen; do not re-run a workload just to repair its local evidence path.
    rates are not a prediction for Q8_0.
    Kyojin also has an opt-in prefill reconstruction cache (`hadP`, default
    OFF), keyed by weight identity across outer chunks. The selected LIE trace
-   has 272 calls per reached BK4 shape over eight 2K chunks: 34 matrices per
-   shape, 68 original-Q8 matrices in all. Their reconstructed F16 weights
+   has 272 calls per reached BK4 shape over eight 2K chunks. The independent
+   model metadata identifies 34 trunk KDA layers, matching 34 matrices per
+   shape and 68 original-Q8 matrices in all. Their reconstructed F16 weights
    would occupy 4.25 GiB; a 2 GiB budget can retain at most 32. A plain LRU
    would evict entries before the next chunk, so any LIE adaptation needs a
    C17-owned stable admission policy and explicit hit/miss evidence. This is
