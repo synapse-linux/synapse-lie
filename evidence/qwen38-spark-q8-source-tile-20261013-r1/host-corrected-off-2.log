@@ -1,0 +1,9 @@
+Test project /tmp/lie-ds4-decode-host-20261013
+    Start 53: q8-0-mm-prefill-row-tile-contract-cpu
+1/2 Test #53: q8-0-mm-prefill-row-tile-contract-cpu ...   Passed    0.00 sec
+    Start 55: qwen4exp-native-dense-contract-cpu
+2/2 Test #55: qwen4exp-native-dense-contract-cpu ......   Passed    0.00 sec
+
+100% tests passed out of 2
+
+Total Test time (real) =   0.01 sec

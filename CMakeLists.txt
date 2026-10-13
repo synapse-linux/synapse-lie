@@ -44,6 +44,12 @@ endif()
 option(LIE_CUDA_KERNELS "Build the native DGX Spark CUDA Qwen executor and kernels" OFF)
 option(LIE_Q8_K64_DECODE "Route Qwen Q8 dense decode through the adapted DGX K64 Tensor Core path" OFF)
 # Internal complete-path qualification build, not a runtime user switch.
+# Lossless Spark tile-major code ordering; same scales and numerical kernels.
+if(LIE_Q8_SOURCE_TILE_CANDIDATE)
+  set_property(SOURCE kernels/cuda/q8_0_mm.cu src/cuda_q8_0_mm_contract.c
+    tests/test_q8_0_mm_contract.c
+    APPEND PROPERTY COMPILE_DEFINITIONS LIE_Q8_SOURCE_TILE_CANDIDATE=1)
+endif()
 if(LIE_DS4_PACKED_Q8_CANDIDATE)
   set_property(SOURCE kernels/cuda/q8_0_mm.cu src/cuda_q8_0_mm_contract.c
     src/cuda_qwen4exp_linear.c tests/test_qwen4exp_native_dense_contract.c

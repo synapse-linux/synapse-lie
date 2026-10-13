@@ -5,6 +5,7 @@
 #ifndef LIE_DS4_SPARK_Q8_DECODE_CUH
 #define LIE_DS4_SPARK_Q8_DECODE_CUH
 #include "ds4_spark_decode.cuh"
+#include "q8_decode_layout.cuh"
 
 namespace lie_ds4_spark {
 // Preserve the source's eight quants/lane, two iterations in flight, native
@@ -31,7 +32,7 @@ __global__ void matvec_q8(void *out, const char *w, const B *x,
         const float scale = __half2float(PACKED ?
             reinterpret_cast<const __half *>(scales)[at] : *(const __half *)b);
         const uint16_t *q = PACKED ?
-            reinterpret_cast<const uint16_t *>(codes+at*32u+i%32u) :
+            reinterpret_cast<const uint16_t *>(codes+lie_q8_layout::code_block(row,i/32u,K/32u,padded_n)*32u+i%32u) :
             (const uint16_t *)(b+2+i%32);
         const unsigned q01 = q[0], q23 = q[1], q45 = q[2], q67 = q[3];
         #pragma unroll
@@ -81,7 +82,7 @@ __global__ void matvec_q8_split(void *out, const char *w, const B *x,
         const float scale = __half2float(PACKED ?
             reinterpret_cast<const __half *>(scales)[at] : *(const __half *)b);
         const uint16_t *q = PACKED ?
-            reinterpret_cast<const uint16_t *>(codes+at*32u+i%32u) :
+            reinterpret_cast<const uint16_t *>(codes+lie_q8_layout::code_block(row,i/32u,K/32u,padded_n)*32u+i%32u) :
             (const uint16_t *)(b+2+i%32);
         const unsigned q01 = q[0], q23 = q[1], q45 = q[2], q67 = q[3];
         #pragma unroll

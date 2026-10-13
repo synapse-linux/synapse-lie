@@ -1,0 +1,76 @@
+[
+  {
+    "mode": "ON",
+    "argv": [
+      "cmake",
+      "-S",
+      ".",
+      "-B",
+      "/tmp/lie-ds4-decode-host-20261013",
+      "-DLIE_Q8_SOURCE_TILE_CANDIDATE=ON"
+    ],
+    "exit_code": 0
+  },
+  {
+    "mode": "ON",
+    "argv": [
+      "cmake",
+      "--build",
+      "/tmp/lie-ds4-decode-host-20261013",
+      "--target",
+      "test-q8-0-mm-contract",
+      "test-qwen4exp-native-dense-contract",
+      "-j2"
+    ],
+    "exit_code": 0
+  },
+  {
+    "mode": "ON",
+    "argv": [
+      "ctest",
+      "--test-dir",
+      "/tmp/lie-ds4-decode-host-20261013",
+      "--output-on-failure",
+      "-R",
+      "^(q8-0-mm-contract|qwen4exp-native-dense-contract)$"
+    ],
+    "exit_code": 0
+  },
+  {
+    "mode": "OFF",
+    "argv": [
+      "cmake",
+      "-S",
+      ".",
+      "-B",
+      "/tmp/lie-ds4-decode-host-20261013",
+      "-DLIE_Q8_SOURCE_TILE_CANDIDATE=OFF"
+    ],
+    "exit_code": 0
+  },
+  {
+    "mode": "OFF",
+    "argv": [
+      "cmake",
+      "--build",
+      "/tmp/lie-ds4-decode-host-20261013",
+      "--target",
+      "test-q8-0-mm-contract",
+      "test-qwen4exp-native-dense-contract",
+      "-j2"
+    ],
+    "exit_code": 0
+  },
+  {
+    "mode": "OFF",
+    "argv": [
+      "ctest",
+      "--test-dir",
+      "/tmp/lie-ds4-decode-host-20261013",
+      "--output-on-failure",
+      "-R",
+      "^(q8-0-mm-contract|qwen4exp-native-dense-contract)$"
+    ],
+    "exit_code": 0
+  }
+]

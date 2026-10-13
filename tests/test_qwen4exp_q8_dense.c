@@ -168,7 +168,10 @@ static int run_case_offset(uint32_t rows, uint32_t output_f32, uint16_t scale_bi
                 const size_t at=(size_t)group*layout.padded_n+row;
                 const uint8_t *source=row<OUTPUTS?
                     host_weights+(size_t)row*weight_row_bytes+(size_t)group*34u:NULL;
-                const uint8_t *code=host_codes+at*32u;
+                /* Independent inverse of source [Ntile,Kgroup,Nwithin,Kwithin]. */
+                const size_t code_at=lie_cuda_q8_0_pack_layout()==LIE_CUDA_Q8_PACK_SOURCE_TILE?
+                    (size_t)(row/64u)*blocks*64u+(size_t)group*64u+row%64u:at;
+                const uint8_t *code=host_codes+code_at*32u;
                 uint16_t scale=0u;if(source)memcpy(&scale,source,2u);
                 if(host_scales[at]!=scale||
                    (source?memcmp(code,source+2u,32u)!=0:

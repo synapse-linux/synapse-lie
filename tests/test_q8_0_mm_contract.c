@@ -254,6 +254,11 @@ int main(void) {
     assert(lie_cuda_q8_0_mm_plan(&args, &sizes, &error) == LIE_INVALID);
     args.abi_version = LIE_CUDA_Q8_0_MM_ABI;
 
+#ifdef LIE_Q8_SOURCE_TILE_CANDIDATE
+    assert(lie_cuda_q8_0_pack_layout()==LIE_CUDA_Q8_PACK_SOURCE_TILE);
+#else
+    assert(lie_cuda_q8_0_pack_layout()==LIE_CUDA_Q8_PACK_GROUP_MAJOR);
+#endif
     lie_cuda_q8_0_pack_sizes packed={0};
     assert(lie_cuda_q8_0_pack_plan(67u,96u,&packed,&error)==LIE_OK);
     assert(packed.padded_n==128u&&packed.code_bytes==128u*96u&&

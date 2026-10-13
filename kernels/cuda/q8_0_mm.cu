@@ -30,7 +30,7 @@ __global__ void pack_q8_decode(const uint8_t *__restrict__ raw,
             ((uint32_t)p[2]<<16u)|((uint32_t)p[3]<<24u);
         if(!lane)scales[at]=*reinterpret_cast<const uint16_t *>(source);
     } else if(!lane)scales[at]=0u;
-    reinterpret_cast<uint32_t *>(codes+at*32u)[lane]=value;
+    reinterpret_cast<uint32_t *>(codes+lie_q8_layout::code_block(row,group,groups,padded_n)*32u)[lane]=value;
 }
 constexpr int TC_BM=128,TC_BN=64,TC_BK=64,TC_WARPS=4,TC_THREADS=128;
 constexpr int TC_Q8_GROUP_BYTES=36,TC_Q8_K64_ROW_BYTES=2*TC_Q8_GROUP_BYTES;

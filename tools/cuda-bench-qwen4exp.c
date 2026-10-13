@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 /* Physical-token Antirez Qwen4Exp Q2 benchmark over the shared C17 runtime. */
 #define _GNU_SOURCE
+#include "lie/cuda_q8_0_mm.h"
 #include "lie/cuda_direct_reader.h"
 #include "lie/cuda_gdn.h"
 #include "lie/cuda_memory_live.h"
@@ -433,6 +434,9 @@ static lie_status execution_profile(FILE *out,lie_cuda_qwen4exp_weights *weights
     if(s==LIE_OK)s=lie_cuda_qwen4exp_weights_snapshot(weights,&ws,e);
     if(s==LIE_OK)s=lie_cuda_qwen4exp_runtime_snapshot(runtime,&rs,e);
     if(s!=LIE_OK)return s;
+    fprintf(out,",\"q8_packed_code_layout\":\"%s\"",
+        lie_cuda_q8_0_pack_layout()==LIE_CUDA_Q8_PACK_SOURCE_TILE?
+            "source_tile_n64_k32":"group_major_k32_n64");
     const char *paths[]={"q8_mma_k32","q8_mma_k64","q8_prefill",
         "bf16_mm","f16_mm","f32_mm","fp8_prefill","q8_scalar","q8_packed_k32",
         "q8_ds4_raw","q8_ds4_raw_split8","f16_ds4_native","f32_ds4_native","f16_ds4_tf32_prefill","f32_ds4_tf32_prefill","q8_ds4_packed","q8_ds4_packed_split8"};

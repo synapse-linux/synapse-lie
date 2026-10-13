@@ -6,10 +6,17 @@
 extern "C" {
 #endif
 #define LIE_CUDA_Q8_0_MM_ABI 7u
-/* Lossless decode-only Q8 view. Codes are [K/32,ceil(N/64),64,32]
- * signed bytes, followed separately by native F16 scales [K/32,Npad].
- * Each K64 tile therefore retains two independent original K32 scales.
- * The raw GGUF loan remains required for prefill and K64 comparison. */
+/* Lossless decode-only Q8 view. The linked packer and consumers share one
+ * build layout, reported below. GROUP_MAJOR codes: [K/32,Npad,32];
+ * SOURCE_TILE codes: [ceil(N/64),K/32,64,32]. Scales always [K/32,Npad]
+ * native F16. Each K64 tile retains two original independent K32 scales.
+ * These transient planes must be produced by the linked pack_enqueue;
+ * do not persist/exchange them between builds. Raw GGUF stays for prefill. */
+typedef enum {
+    LIE_CUDA_Q8_PACK_GROUP_MAJOR=0,
+    LIE_CUDA_Q8_PACK_SOURCE_TILE=1
+} lie_cuda_q8_pack_layout;
+lie_cuda_q8_pack_layout lie_cuda_q8_0_pack_layout(void);
 typedef struct {
     uint32_t padded_n;
     uint64_t code_bytes,scale_bytes;

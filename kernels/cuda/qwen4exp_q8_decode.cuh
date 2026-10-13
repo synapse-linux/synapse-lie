@@ -7,6 +7,7 @@
 // exact signed codes and separate native F16 K32 scales.
 #pragma once
 #include "qmm_frag.cuh"
+#include "q8_decode_layout.cuh"
 #include "bf16_vector.cuh"
 #include <cooperative_groups.h>
 
@@ -54,7 +55,7 @@ __device__ __forceinline__ void load_stage(unsigned char *p,const B *x,
     }
     unsigned char *raw=p+G::X;
     if constexpr(PACKED) {
-        const uint8_t *source=codes+((uint64_t)group*padded_n+n0)*32u;
+        const uint8_t *source=codes+lie_q8_layout::code_block(n0,group,k/32u,padded_n)*32u;
         for(unsigned c=tid;c<G::N*2u;c+=G::THREADS)
             qmm_frag::cp16(raw+c*16u,source+c*16u);
         const uint8_t *source_scales=reinterpret_cast<const uint8_t *>(

@@ -2,6 +2,36 @@
 
 # Development progress
 
+## SP07 source-tile Q8 code layout implemented — October 13, 2026
+
+Static comparison with `feature/dgx-spark@89eb38d9` /
+`kernels/cuda/qmm_decode.cu::load` found a remaining layout difference:
+Spark indexes code tiles as `Ntile * Kgroups + Kgroup`, whereas the Q8
+adapter used `Kgroup * Npad + N`. The internal qualification build
+`LIE_Q8_SOURCE_TILE_CANDIDATE` now packs exact signed Q8 codes as
+`[ceil(N/64),K/32,64,32]`, with original F16 scales still `[K/32,Npad]`.
+No bytes, persistent memory budget, scale values, MMA order, split/reduce or
+prefill arithmetic change. This is not the previously measured broad DS4
+packed-kernel selector; that selector remains OFF.
+
+The GPU packer, Spark K32 stage reader and both DS4 packed dot readers use
+the same code-plane mapping. The existing dense/joint C17 sidecar owners
+reach this packer and the ordinary packed K32 dispatch reaches the reader;
+no parallel model executor was added. The benchmark reports the linked
+`q8_packed_code_layout`, and the public contract identifies transient planes
+as build-local packer output. The GPU fixture independently inverts the
+layout and checks original bytes, scales and padded columns.
+
+Two focused CTest contracts pass under ASan/UBSan in both candidate ON and
+OFF builds (four executions). The initial test-name filter matched zero
+cases; that output is retained and is not counted as validation. Corrected
+invocations use `--no-tests=error`. Evidence:
+`evidence/qwen38-spark-q8-source-tile-20261013-r1/host-corrected-results.json`.
+CUDA compilation, GPU numerical checks and the complete matched
+2048-prompt/chunk2048 comparison remain pending. No new speed or quality
+claim, default promotion or roadmap completion follows from host checks.
+
+
 ## SP09/SP16 corrected-model shared-Q8 comparison and section profile — October 13, 2026
 
 Both comparison arms now contain the identical GGUF folded-A/tiled-head GDN
