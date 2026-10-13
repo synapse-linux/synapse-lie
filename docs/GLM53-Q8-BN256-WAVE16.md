@@ -46,6 +46,14 @@ eight-wave BN128 control**, BN256 changes 203→196 VGPR/thread and
 36,864→55,296 LDS bytes/CTA; both report zero spills. Compilation and
 static isolation establish neither launch feasibility, output agreement nor
 whole-request performance.
+The [additional reachability audit](../config/glm53-q8-bn256-reachability-20261013-r1.json)
+checks the pinned source against the current checkout and runs the original
+Q8 dense plan fixture under ASan/UBSan. Both reached `(K,M)=(4096,8192)` and
+`(8192,4096)` shapes select BK4 at `N=2048`; the candidate source sends a
+full 2048-token chunk to the BN256 F32 or F16 kernel while the control keeps
+BN128. Both BN256 device stubs are linked. This confirms a source-level path,
+not an observed model launch; the admitted GPU comparison must still verify
+actual dispatch and full-request latency.
 
 Next, use a frozen original-weight physical-16K C1/chunk2048/TG128/cache0/
 no-MTP ABBA comparison on `.157` after the Q2 ownership window closes. Compare

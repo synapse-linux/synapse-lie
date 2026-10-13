@@ -12765,6 +12765,13 @@ OFF in the named performance profile. An original-Q2 ABBA comparison on
 `.157` must wait for the active Q2 window's strong closure and new admission.
 [Mechanism and limits](GLM53-Q8-BK4-WAVE16.md).
 
+The saved original-Q8 BN256 tile has a further CPU/source audit: both reached
+BK4 shapes select that mode for a full 2048-token prefill chunk, and the
+candidate binary links its F32 and F16 BN256 device stubs. The historical
+numerical source still matches its pinned commit. This establishes static
+reachability only; the original-model GPU launch and PP remain pending.
+[Audit receipt](../config/glm53-q8-bn256-reachability-20261013-r1.json).
+
 ### GLM original-IQ2 live-tile specialization isolated — 2026-10-13
 
 The pinned Kyojin `mpw2x` 6/7/8 live-tile K-loop split is now an independent,

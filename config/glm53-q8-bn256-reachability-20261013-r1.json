@@ -1,0 +1,53 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "binary_sha256": {
+    "candidate": "0d109bbee3bf03b05a85875dd22a6dd35115830bc994b3d37b786146ac96f441",
+    "control": "293b0e598eb9270f3f0bb8c4f3e056e74fd2a13b833efcadf4e9f2fc399a914f"
+  },
+  "build_options": {
+    "candidate": {
+      "LIE_GLM53_Q8_BK4_BN256_WAVE16": "ON",
+      "LIE_GLM53_Q8_DENSE_I8_BK4": "ON"
+    },
+    "control": {
+      "LIE_GLM53_Q8_BK4_BN256_WAVE16": "OFF",
+      "LIE_GLM53_Q8_DENSE_I8_BK4": "ON"
+    }
+  },
+  "candidate_launch": "For BK4 mode and n divisible by 256, both F32 and F16 outputs use W8A8BlockedWmmaGEMMKernel<128,256,4,4,4>; 2048/256=8 token CTAs per output-row block. Actual model dispatch must be checked on GPU.",
+  "canonical_chunk": 2048,
+  "dense_layout_test": {
+    "argv": [
+      "test_glm53_mmq_layout",
+      "--dense-only"
+    ],
+    "asan": "detect_leaks=0",
+    "exit_code": 0,
+    "output": "{\"dense_plans\":88,\"checks\":471,\"gpu_access\":false,\"pass\":true}",
+    "ubsan": "halt_on_error=1"
+  },
+  "limitations": "A passing C plan and linked device symbols do not prove the original model reaches or accelerates the candidate GPU kernel.",
+  "pinned_source_commit": "c0e7de16",
+  "reached_original_q8_shapes": [
+    [
+      4096,
+      8192
+    ],
+    [
+      8192,
+      4096
+    ]
+  ],
+  "schema": "synapse-lie.glm53-q8-bn256-reachability.v1",
+  "scope": "Static launch and CPU plan audit, not a GPU launch or performance result",
+  "source": {
+    "src/models/glm53/qwen_dense.hip.cpp": {
+      "matches_pinned_commit": true,
+      "sha256": "dc51738e908c11bfa42c7f9d29d8ca994fde9594b1c8920d784b17255c5b2884"
+    },
+    "src/models/glm53/qwen_dense_layout.c": {
+      "matches_pinned_commit": true,
+      "sha256": "fcfbf08f229b32df47ce790ee039205875d6f1238a65d93162f4947cadc381c6"
+    }
+  }
+}
