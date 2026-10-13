@@ -162,7 +162,9 @@ def validate_coordination(plan, coordination, plan_sha):
         # Direct user authorization plus a strongly closed predecessor is
         # accepted; runtime admission still requires all five nonblocking FDs.
         assert coordination["peer_declaration_gate_bypassed_by_user"] is True
-        closed = coordination["q2_closed_predecessor"]
+        closed = coordination.get("closed_predecessor",
+                                  coordination.get("q2_closed_predecessor"))
+        assert closed is not None
         predecessor = plan["predecessor"]
         assert closed["label"] == predecessor["label"]
         assert closed["strong_closure_sha256"] == predecessor["strong_closure_sha256"]
