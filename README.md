@@ -2,6 +2,12 @@
 
 The [detailed Kyojin convergence roadmap](docs/GLM53-KYOJIN-CONVERGENCE-ROADMAP.md) lays out the PP, plain-AR decode and separate MTP targets, with Q2-specific ports and phase-only promotion rules. The [complete kernel-cost roadmap](docs/GLM53-KYOJIN-PORT-ROADMAP.md#complete-current-cost-roadmap--2026-10-12) maps all 89 saved-profile prefill/decode kernel entries and cross-references historical traces, whole-model comparisons, phase-specific screens and published Kyojin rates. The [full kernel map](docs/figures/glm53-all-kernel-roadmap-20261012.csv) retains both traces and call counts. The [IQ2 depth-two prefetch screen](docs/GLM53-IQ2-PREFETCH-DEPTH2.md) did not improve matched 16K prefill and is not promoted.
 
+The latest original-Q2 16K wave-router pair improves batched prefill
+**441.780→454.048 tok/s (+2.777%)**. The named Kyojin profile selects it for
+prefill only; one-token decode keeps the scalar router. The matched
+[result and limitations](config/glm53-route-top8-wave-core16k-157-20261013-r1-results.json)
+are recorded separately from the historical 428.599 PP / 12.195 TG baseline.
+
 Before the BN128 selection, the GLM candidate composition measured
 **436.074 PP / 13.599 AR TG tok/s** on the original Q2 16K benchmark.
 The retained October 11 reference was

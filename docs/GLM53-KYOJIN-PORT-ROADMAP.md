@@ -24,7 +24,11 @@ recovery of the unchanged frozen reviewer. The newer Q8 K4096 triple-group
 screen adds −0.272% TG and stays OFF. These isolated deltas do not replace the
 historical comparison. [Progress ledger](../config/glm53-progress-since-oct11-20261013.json).
 The kernel costs below remain the saved October 11 attribution, not a freshly
-instrumented breakdown of the 436 tok/s composition.
+instrumented breakdown of the latest composition. A later matched router
+screen reached **454.048 PP tok/s** (control 441.780, +2.777%) while keeping
+the one-token AR dispatch scalar. Its 1.002 s prefill saving nearly exhausts
+the old 1.054 s router cost. This is an isolated 16K pair, not the full curve.
+[Router result](../config/glm53-route-top8-wave-core16k-157-20261013-r1-results.json).
 
 The next routed-IQ2 row/token geometry, BM128/BN128, compiles in Release
 without spills and measured **+0.234% PP** against its own 16K C1 control.
@@ -83,7 +87,7 @@ are documented in [the full result](GLM53-IQ2-PREFETCH-DEPTH2.md).
 | KDA recurrence, preparation and finish | 3.928675 | 0.130311 | P2 prefill; P3 decode | Prefill: target finish, intra solve, fused H/O, preparation and state-transpose traffic in that order of measured cost. Evaluate removal of an intermediate pass without duplicating recurrence work. Keep decode experiments phase-specific. |
 | mHC, residual streams and RMS | 2.937734 | 0.820774 | P2 prefill; P1 decode | Compose the measured decode-only RMS/projection fusion first. For prefill inspect remaining expand/materialization and consumer-RMS boundaries; avoid another copy of the already active one-pass fusion. Retain shape-specific projection alternatives. |
 | Activation packing and narrowing | 1.490464 | 0.077911 | P2 prefill; P3 decode | Share one pack among compatible consumers; merge a pack into its producer only when it avoids full-row reduction per output CTA. Keep each quantization/rounding contract explicit. |
-| Top-8 routing and expert maps | 1.082163 | 0.623731 | P2 | Optimize the dominant top-8 selection via parallel subgroup reduction, retaining tie and weight rules. Small map kernels can fuse with adjacent passes; a compaction-only rewrite has a much smaller ceiling. |
+| Top-8 routing and expert maps | 1.082163 | 0.623731 | P2 | Wave-parallel top-8 for batched prefill is selected after +2.777% PP / 1.002 s in a matched 16K pair. One-token decode stays scalar. The saved 1.082 s is historical and must not be counted again; only the smaller expert-map remainder or a different fused route remains. |
 | SwiGLU and expert combination | 0.633762 | 0.017318 | P2 prefill; P3 decode | Reduce intermediate writes around activation and expert combine. Preserve ordered weighted sums in the first variant; fast activation or half output are separately labelled numerical experiments. |
 | F32 router matrix | 0.625842 | 0.000000 | P2 | Specialize tiles for the reached router dimensions, reuse input/weights, and inspect whether score production can join top-8 without serializing the matrix work. Count with routing if fused. |
 | BF16 matrices and remaining BF16/F32 vectors | 0.343962 | 0.605082 | P2 | Attribute generic vector calls to roles before replacing them. Reuse activation fragments and use shape-specific K-slice parallelism; retain original BF16/F32 weights and account for reduction overhead. |
@@ -1192,10 +1196,13 @@ The opt-in `LIE_GLM53_ROUTE_TOP8_WAVE` adapts the parallel selection idea to
 one gfx1151 wave per token while preserving original GGUF logits and bias,
 sigmoid probabilities, lower-index ties, selected-weight normalization and the
 scalar one-token decode path. The masked local HIP build links. Generated wave
-code uses 48 VGPR, no spills, no LDS and no private segment. This is a static
-screen only: the reached 16K original-model PP/TG effect is unmeasured until a
-matched OFF/ON `synapse-lie-bench` pair runs on `.157`. The 1.054 s trace cost
-is an upper bound on savings, not a forecast of the whole-model result.
+code uses 48 VGPR, no spills, no LDS and no private segment. The matched
+original-Q2 ABBA 16K `synapse-lie-bench` pair on `.157` measured
+**441.780→454.048 PP tok/s (+2.777%)**, saving **1.002 s** per prefill; TG
+was 13.575→13.553 tok/s on the unchanged scalar decode route. All 128 output
+IDs matched across all four requests. The named profile selects the wave route
+for batched prefill only. The historical 1.054 s cost was a useful ceiling,
+not a current profile. [Measured result](../config/glm53-route-top8-wave-core16k-157-20261013-r1-results.json).
 
 ### Long-context and decode details
 

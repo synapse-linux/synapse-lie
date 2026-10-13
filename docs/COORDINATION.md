@@ -1,5 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The GLM original-Q2 wave top-8 16K screen
+`glm53-route-top8-wave-core16k-157-20261013-r1` is strongly closed.
+Frozen plan SHA256 is
+`591040bafe704c70fc41019fea06f3eb17df0e86e6818ea549bb3111891fd497`.
+Four C1 AR ABBA requests, two masked identity preflights and independent
+review exited 0; all 47 collection hashes verify. The selected wave router
+runs in batched prefill only; AR decode remains scalar. Five original FDs were
+held before stage through collection, review and two empty retirement scans.
+Strong closure SHA256 is
+`ce1f71dfa8375b5f7cd2d9cd0aa93781567ee4796bfd4acbecff1c751688d8bc`;
+five-FD release SHA256 is
+`9061221f585851683ae9b8153282e44f47a1456ebc7300768d4003a39ed06f8d`.
+External verification exited 0: owned PID/start/groups absent, KFD empty,
+ports 8000/19880 free, original model metadata unchanged, and all five locks
+reacquired/released. Q2/main read and acknowledged its exact non-use for this
+plan; Q2/main, Qwen3.6 and Point received final notices. No GLM `.157` job,
+FD, lease, waiter, reservation or future grant remains.
+[Result](../config/glm53-route-top8-wave-core16k-157-20261013-r1-results.json).
+
 The GLM paired-IQ2 BN128 original-Q2 screen
 `glm53-iq2-pair-bn128-core16k-157-20261013-r1` is strongly closed.
 Frozen plan SHA256 is

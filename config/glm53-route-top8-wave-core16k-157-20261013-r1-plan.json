@@ -1,0 +1,273 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "binaries": {
+    "candidate": {
+      "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-iq2-pair-bn128-q2-down-bn64-packed-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-fused-decode-mhc-apply-prefill-cfg12884fdc8ba0",
+      "bytes": 3466512,
+      "path": "run/glm53-route-top8-wave-local-20261013/synapse-lie-bench",
+      "sha256": "44152668ac444aabb9ab1dbe57a0923e20da4ea53dfae68a79df13525e83e84e",
+      "staged_path": "candidate/synapse-lie-bench"
+    },
+    "control": {
+      "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-iq2-pair-bn128-q2-down-bn64-packed-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-fused-decode-mhc-apply-prefill-cfg13ccc36a5650",
+      "bytes": 3445648,
+      "path": "run/glm53-route-top8-wave-control-20261013/synapse-lie-bench",
+      "sha256": "b6699103d885d947c90ec989b2d76a32d87f86b9786a6bd8695dacbfabfc6074",
+      "staged_path": "parent/synapse-lie-bench"
+    }
+  },
+  "binaries_order": "control,candidate,candidate,control",
+  "boot": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "build_pair_config": "config/glm53-route-top8-wave-build-pair-20261013.json",
+  "build_profile_sha256": "b4e9de8e4036977c1c358eb6921dd479d80431df0cde307b363f60c89568dc36",
+  "command_timeout_seconds_each": 900,
+  "commands": [
+    {
+      "argv": [
+        "parent/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "16512",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "300000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/control-a.jsonl"
+      ],
+      "tag": "control-a"
+    },
+    {
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "16512",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "300000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/candidate-a.jsonl"
+      ],
+      "tag": "candidate-a"
+    },
+    {
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "16512",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "300000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/candidate-b.jsonl"
+      ],
+      "tag": "candidate-b"
+    },
+    {
+      "argv": [
+        "parent/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "16512",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "300000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/control-b.jsonl"
+      ],
+      "tag": "control-b"
+    }
+  ],
+  "comparison_limit": "Two original-model requests per arm, not full context curve or statistical qualification. Prefill PP is target; unchanged one-token AR router is a TG guard. No numerical/output-ID quality veto. Do not add this isolated delta to older screens.",
+  "coordination_file": "config/glm53-route-top8-wave-core16k-157-20261013-r1-coordination.json",
+  "cpu_limit_celsius": 98,
+  "epoch": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "future_grant": false,
+  "host": "192.168.5.157",
+  "input_preflights": [
+    {
+      "argv": [
+        "parent/synapse-lie-bench",
+        "--build-info"
+      ],
+      "tag": "preflight-control"
+    },
+    {
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--build-info"
+      ],
+      "tag": "preflight-candidate"
+    }
+  ],
+  "inputs": {
+    "build_pair_receipt": {
+      "bytes": 1853,
+      "path": "config/glm53-route-top8-wave-build-pair-20261013.json",
+      "sha256": "d042c6ae0fc125a296ecada786fa57c0dce54a1644186c0c5cd7fce146fd8e2c",
+      "staged_path": "config/glm53-route-top8-wave-build-pair-20261013.json"
+    },
+    "core16k": {
+      "bytes": 78084,
+      "path": "evidence/glm53-existing-bench-input-16384-r1/physical-ids.json",
+      "sha256": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+      "staged_path": "physical-ids.json",
+      "token_count": 16384
+    }
+  },
+  "lease": {
+    "device": 53,
+    "inode": 5078770
+  },
+  "minimum_available_memory_bytes": 17179869184,
+  "model_path": "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+  "model_stat": [
+    53,
+    786094,
+    96505816384,
+    1787989371366313995,
+    1787989421761133727,
+    1787939182094821252
+  ],
+  "no_quality_gate": true,
+  "predecessor": {
+    "label": "glm53-q8-decode-triple-long-core16k-157-20261013-r1",
+    "release_sha256": "8874cc50dfa3393e163d2e4887ee570bd8c68dd53017fe1317861ebd9f80418f",
+    "retired_groups": [
+      1031247,
+      1031251,
+      1031252,
+      1031253,
+      1031279,
+      1031284,
+      1031290,
+      1031296
+    ],
+    "retired_identities": [
+      {
+        "pid": 1031250,
+        "start_ticks": 40804036
+      },
+      {
+        "pid": 1031279,
+        "start_ticks": 40809201
+      },
+      {
+        "pid": 1031284,
+        "start_ticks": 40814106
+      },
+      {
+        "pid": 1031253,
+        "start_ticks": 40804297
+      },
+      {
+        "pid": 1031290,
+        "start_ticks": 40819010
+      },
+      {
+        "pid": 1031252,
+        "start_ticks": 40804196
+      },
+      {
+        "pid": 1031251,
+        "start_ticks": 40804095
+      },
+      {
+        "pid": 1031296,
+        "start_ticks": 40823915
+      }
+    ],
+    "strong_closure_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-q8-decode-triple-long-core16k-157-20261013-r1/evidence/strong-closure.json",
+    "strong_closure_sha256": "07c24822cd2ba07cfd13054df2d69b778940019c4680d12e4d3840b8837013c8"
+  },
+  "previous_registry_sha256": "20f02f4f929f9d2d1e536ce6e43612fa31bd28500782395b8d582d6b696a89ec",
+  "review_interpretation": "Report canonical per-sample PP/TG and elapsed aggregate. Only batched GLM corrected top-8 routing changes from one thread to one wave per token; original GGUF quantization, selected BN128/BN64 matrix paths and AR decode are fixed. Output differences are diagnostics; completed equal work establishes timing comparability, not task quality.",
+  "review_requirements": "Pinned original-Q2 binary hashes and preflight build IDs; staged hash-pinned build-pair receipt with sole ROUTE_TOP8_WAVE option delta; same physical IDs, C1 AR geometry, eight prefill calls, no cache, canonical PP/TG timers and actual command exits. No numerical/output-ID gate.",
+  "reviewer": "tests/review_glm53_route_top8_wave_core16k.py",
+  "reviewer_sha256": "01d05c9275e658098cfb885bc21b650b05b44e5aacf386f14873062bcfadf475",
+  "run_id": "glm53-route-top8-wave-core16k-157-20261013-r1",
+  "runner": "tools/glm53-incremental-core16k-window.py",
+  "runner_sha256": "3606b930a0281213589f3d42dca887aefa0d29c29488e87e7dec0a716f1d679e",
+  "schema": "synapse-lie.glm53-incremental-core16k-plan.v1",
+  "scope": "One isolated original-GLM Q2 wave-parallel top-8 prefill screen: same-source scalar control and opt-in wave candidate, four C1 AR core16K requests ABBA, physical16384/context16512/chunk2048/TG128/cache0/no MTP. Five original FDs before stage; two masked identity preflights; collection/hash/independent CPU review/strong closure under FDs; release and external retirement. No remote build/install/conversion/model hash/tuning/service/container/Terminal Bench/foreign cleanup/future grant.",
+  "source_commit": "915888d2",
+  "source_pins": {
+    "cmake/glm53/CMakeLists.txt": "e5b24a765f5c5bcd9e23609554d8a67609a2dde1b862d5c6449f7d416723eaa2",
+    "cmake/glm53/KyojinCandidate.cmake": "b4e9de8e4036977c1c358eb6921dd479d80431df0cde307b363f60c89568dc36",
+    "config/glm53-route-top8-wave-build-pair-20261013.json": "d042c6ae0fc125a296ecada786fa57c0dce54a1644186c0c5cd7fce146fd8e2c",
+    "evidence/glm53-existing-bench-input-16384-r1/physical-ids.json": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+    "src/models/glm53/batch.hip.inc": "8655e37b03e041ca8bfeafde47bbad8579bb71235bf78120e5aac7a364cbac7e",
+    "src/models/glm53/numeric.hip.inc": "4d6ba905d9220e56e3ee65f32c8fca2b99923b32feae932331bfee53c60cd81b",
+    "tests/review_glm53_route_top8_wave_core16k.py": "01d05c9275e658098cfb885bc21b650b05b44e5aacf386f14873062bcfadf475",
+    "tools/glm53-incremental-core16k-window.py": "3606b930a0281213589f3d42dca887aefa0d29c29488e87e7dec0a716f1d679e"
+  },
+  "source_sha256": "4d6ba905d9220e56e3ee65f32c8fca2b99923b32feae932331bfee53c60cd81b",
+  "stage": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-route-top8-wave-core16k-157-20261013-r1",
+  "user_authorization_basis": "Standing user authorization to follow the Kyojin roadmap and test GLM on .157 when free, and to avoid repetitive peer permission requests. Prior GLM Q8 long-shape r1 is strongly closed and externally released. Notify Q2 of this fresh plan; mandatory live five-original-FD/KFD/registry/model barriers remain. No future grant.",
+  "window_timeout_seconds": 4800
+}

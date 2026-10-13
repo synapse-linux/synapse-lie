@@ -12,10 +12,21 @@ scores follow the scalar selection behavior, including score zero being NaN.
 Separate GPU-masked gfx1151 Release control/candidate `synapse-lie-bench`
 builds succeeded. Their GLM CMake caches differ only in
 `LIE_GLM53_ROUTE_TOP8_WAVE=OFF/ON`. The candidate kernel uses 48 VGPR, 18 SGPR,
-zero spills, zero LDS and zero private segment. These are local static results;
-there is no model throughput claim yet. The option remains OFF in the named
-profile until a coordinated original-Q2 16K PP comparison on `.157`.
-[Build pair](../config/glm53-route-top8-wave-build-pair-20261013.json).
+zero spills, zero LDS and zero private segment. The coordinated original-Q2
+16K C1/chunk2048/TG128/cache0/no-MTP ABBA comparison on `.157` completed four
+requests and independent review with exit 0. Prefill improved
+**441.780→454.048 tok/s (+2.777%)**, saving **1.002 s** per request. One-token
+AR TG measured 13.575→13.553 tok/s (−0.161%) while its scalar dispatch was
+unchanged; this is a timing guard, not a decode benefit. All four 128-token
+outputs had identical token IDs. The named Kyojin profile now selects the wave
+route **only for batched prefill**. Two samples per arm do not establish the
+full context curve. All 47 collection hashes and external retirement checks
+passed; strong closure SHA256
+`ce1f71dfa8375b5f7cd2d9cd0aa93781567ee4796bfd4acbecff1c751688d8bc`,
+release SHA256
+`9061221f585851683ae9b8153282e44f47a1456ebc7300768d4003a39ed06f8d`.
+[Build pair](../config/glm53-route-top8-wave-build-pair-20261013.json),
+[measured result](../config/glm53-route-top8-wave-core16k-157-20261013-r1-results.json).
 
 ## GLM Q8 long-shape decode lookahead candidate — 2026-10-13
 

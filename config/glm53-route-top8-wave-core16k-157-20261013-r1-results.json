@@ -1,0 +1,119 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "aggregate": {
+    "candidate": {
+      "decode_per_request_median_tps": 13.553398021475932,
+      "decode_tps": 13.553374289215535,
+      "prefill_per_request_median_tps": 454.04790930473,
+      "prefill_tps": 454.04784831452156
+    },
+    "control": {
+      "decode_per_request_median_tps": 13.575234909052433,
+      "decode_tps": 13.575234894761827,
+      "prefill_per_request_median_tps": 441.77971960149546,
+      "prefill_tps": 441.7796705767843
+    }
+  },
+  "all_128_output_ids_identical": true,
+  "build_pair_config": "config/glm53-route-top8-wave-build-pair-20261013.json",
+  "collection_artifact_count": 47,
+  "collection_sha256": "698f0cf0b0328896a04f2fec72906d94523d6c96bf20e9f999c3338038d6de97",
+  "command_exits": {
+    "candidate-a": 0,
+    "candidate-b": 0,
+    "control-a": 0,
+    "control-b": 0
+  },
+  "delta_percent": {
+    "decode_percent": -0.16103298186558312,
+    "prefill_percent": 2.7769901049815138
+  },
+  "external_release_passed": true,
+  "external_verification_sha256": "2da92dfb968ac9719ec93a54cbf03dcc880e0d5236002de4c7877177bf1dfbac",
+  "limitations": "Two samples per arm at 16K. Older 428.6-tok/s kernel trace gives a 1.054 s router cost ceiling; this pair measured 1.002 s whole-prefill reduction. 128K and full composed curve remain unmeasured.",
+  "mode": "original GLM-5.3-Flash antirez Q2; C1 AR, physical16384/context16512/chunk2048/TG128/cache0/no MTP",
+  "option_delta": {
+    "ROUTE_TOP8_WAVE": [
+      "OFF",
+      "ON"
+    ]
+  },
+  "selected_profile_check": {
+    "command": "HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1 CUDA_VISIBLE_DEVICES=-1 cmake -C cmake/glm53/KyojinCandidate.cmake -S cmake/glm53 -B run/glm53-route-top8-selected-profile-check-20261013 -DLIE_GLM53_HIP=ON -DLIE_GLM53_BENCH=ON -DCMAKE_HIP_ARCHITECTURES=gfx1151 -DCMAKE_BUILD_TYPE=Release",
+    "exit_code": 0,
+    "glm_cache_option_count": 76,
+    "glm_cache_option_differences_from_measured_candidate": 0
+  },
+  "plan_sha256": "591040bafe704c70fc41019fea06f3eb17df0e86e6818ea549bb3111891fd497",
+  "prefill_seconds_saved": 1.002057515500006,
+  "quality_gate_used": false,
+  "release_sha256": "9061221f585851683ae9b8153282e44f47a1456ebc7300768d4003a39ed06f8d",
+  "remaining_prefill_seconds_to_600_tps": 8.777636035833329,
+  "review_exit": 0,
+  "review_passed": true,
+  "run_id": "glm53-route-top8-wave-core16k-157-20261013-r1",
+  "sample_order": [
+    "control-a",
+    "candidate-a",
+    "candidate-b",
+    "control-b"
+  ],
+  "samples": {
+    "candidate-a": {
+      "arm": "candidate",
+      "bench_sha256": "acd286290441b4a3efb28f0200ae2b0758675771abb322ad6d0b8ee9abd88d4e",
+      "decode_calls": 128,
+      "decode_ns": 9431645573,
+      "decode_tps": 13.571332702156026,
+      "finish": "length",
+      "first_token_ns": 37423749464,
+      "output_tokens": 128,
+      "prefill_ns": 36071077646,
+      "prefill_tps": 454.21431987122395,
+      "total_ns": 47154323507
+    },
+    "candidate-b": {
+      "arm": "candidate",
+      "bench_sha256": "4fb0ee45df3f1b2093f7003235f7d278d58856a58e2a31f5ac10f1b788052b71",
+      "decode_calls": 128,
+      "decode_ns": 9456639701,
+      "decode_tps": 13.535463340795836,
+      "finish": "length",
+      "first_token_ns": 37549156032,
+      "output_tokens": 128,
+      "prefill_ns": 36097527759,
+      "prefill_tps": 453.8814987382361,
+      "total_ns": 47270134325
+    },
+    "control-a": {
+      "arm": "control",
+      "bench_sha256": "3d6880c62e3ec596ed9006e14ae590934c2414dd5083cc14944a87e3d4af8807",
+      "decode_calls": 128,
+      "decode_ns": 9428628528,
+      "decode_tps": 13.575675361467587,
+      "finish": "length",
+      "first_token_ns": 38450765821,
+      "output_tokens": 128,
+      "prefill_ns": 37074005898,
+      "prefill_tps": 441.9268865920921,
+      "total_ns": 48194333812
+    },
+    "control-b": {
+      "arm": "control",
+      "bench_sha256": "d4c5fe762cf91651b177e808971e76acc080260c5135bc9c67874d7eee546764",
+      "decode_calls": 128,
+      "decode_ns": 9429240377,
+      "decode_tps": 13.574794456637278,
+      "finish": "length",
+      "first_token_ns": 38463965744,
+      "output_tokens": 128,
+      "prefill_ns": 37098714538,
+      "prefill_tps": 441.63255261089876,
+      "total_ns": 48189273717
+    }
+  },
+  "schema": "synapse-lie.glm53-route-top8-wave-core16k-result.v1",
+  "selection": "ON for batched prefill in named Kyojin profile; scalar one-token AR unchanged",
+  "source_commit": "915888d2",
+  "strong_closure_sha256": "ce1f71dfa8375b5f7cd2d9cd0aa93781567ee4796bfd4acbecff1c751688d8bc"
+}
