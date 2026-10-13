@@ -1,14 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 
-## Original-IQ2 ordered decode prepared — 2026-10-13
+## Original-IQ2 ordered decode selected — 2026-10-13
 
 The opt-in ordered packed-sign port from the previously measured Qwen Q2
 vector path now compiles for GLM's reached original-IQ2 routed decode.
 Matched GPU-masked Release builds differ in one CMake option. Their gfx1151
 objects show only two IQ2 decode specializations changed, with no spill;
 the reached one-row kernel drops from 3,388 to 1,524 code bytes and 78 to
-39 VGPR. The original antirez model has not yet been run with this candidate.
-[Port and measurement scope](GLM53-IQ2-ORDERED-DECODE.md).
+39 VGPR. The original antirez-Q2 model completed the canonical 16K C1 ABBA:
+AR TG **14.478→15.104 tok/s (+4.322%)**, PP **467.800→465.945 tok/s**
+with unchanged prefill dispatch and a 3.301 tok/s control spread. Four model
+commands, independent review, 47/47 collected hashes, strong closure and
+external five-lock verification passed. The named Kyojin profile selects the
+port for decode only; the global default stays OFF. The full context curve
+and GLM numerical diagnostics remain open.
+[Port and result](GLM53-IQ2-ORDERED-DECODE.md).
 
 ## GLM sparse-PV shared probabilities screened — 2026-10-13
 

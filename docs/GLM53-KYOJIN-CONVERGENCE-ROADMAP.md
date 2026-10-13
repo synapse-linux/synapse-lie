@@ -9,7 +9,7 @@ throughput are not assumed to transfer unchanged. Its scheduling, tiling,
 weight reuse, shape selection and speculative execution are hypotheses to
 adapt to the original Q2/Q8 block formats and measure in LIE.
 
-The fresh selected **467.560 PP / 14.480 AR TG**
+The pre-port selected **467.560 PP / 14.480 AR TG**
 [16K kernel profile](GLM53-CURRENT-PROFILE-20261013.md) puts routed IQ2
 (6.382 s), original-Q8 dense I8 (4.431 s), sparse PV (3.943 s), routed Q2_K
 (3.707 s), and KDA (3.533 s) at the front of prefill work. Decode is led by
@@ -18,6 +18,14 @@ alone at 1.781 s; other Q8 vectors add 0.606 s. A prior matched wave-router
 screen improved AR TG **13.572→14.465 tok/s (+6.577%)** and selected a
 separate decode switch. Prefill in that pair had an unchanged dispatch.
 [Decode result](../config/glm53-route-top8-wave-decode-core16k-157-20261013-r1-results.json).
+
+A subsequent matched original-Q2 16K ABBA port of LIE's ordered IQ2
+packed-sign vector dot to GLM's reached routed decode improved AR TG
+**14.478→15.104 tok/s (+4.322%)**. Its prefill dispatch remains unchanged;
+PP 467.800→465.945 tok/s moved less than the control spread. The named
+profile selects this decode-only port. This is the latest 16K TG checkpoint,
+not a measured 128K curve or a GLM quality qualification.
+[Details](GLM53-IQ2-ORDERED-DECODE.md).
 
 The next isolated KDA transfer is `LIE_GLM53_KDA_QKV_F16`: retain original
 Q4_K Q/K and Q8_0 V weights, using pinned MMQ and Q8_1/BK4 WMMA respectively,
@@ -98,7 +106,7 @@ from the other phase's timer.
 | PP 64K | current matched baseline pending | 613 tok/s | Track index/DSA growth separately from matrix throughput |
 | PP 128K | BF16/router composition 388.754 vs its own 317.331 tok/s control; not the latest 16K composition | 589 tok/s | Measure the composed winners here after the isolated 16K screens |
 | PP 256K | current matched baseline pending | 567 tok/s | Kyojin supports this point; LIE's HTTP context target is 256K, but benchmark capacity and memory must be verified |
-| AR TG 16K | 12.195 tok/s (Oct 11 baseline); latest matched selected-control 14.480 tok/s | no comparable plain-AR figure | The decode-only router gained +6.577% in its isolated pair; the later prefill-only changes do not claim a decode gain |
+| AR TG 16K | 12.195 tok/s (Oct 11 baseline); latest matched ordered-IQ2 candidate 15.104 tok/s | no comparable plain-AR figure | The decode-only router gained +6.577% in its isolated pair; ordered IQ2 then gained +4.322% against its own 14.478 control. These are separate pairs, not added percentages |
 | MTP TG | not qualified for GLM | approximately 30–32 tok/s | Separate target: needs a correct draft/verify/accept/reject path and accepted-token accounting |
 
 The 600 tok/s PP milestone on the canonical 16K baseline means reducing

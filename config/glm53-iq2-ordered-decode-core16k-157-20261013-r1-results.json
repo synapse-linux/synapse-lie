@@ -1,0 +1,113 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "benchmark": {
+    "SPDX-License-Identifier": "MIT",
+    "aggregate": {
+      "candidate": {
+        "decode_per_request_median_tps": 15.104030184981346,
+        "decode_tps": 15.10402871546221,
+        "prefill_per_request_median_tps": 465.94618441713646,
+        "prefill_tps": 465.9451231836341
+      },
+      "control": {
+        "decode_per_request_median_tps": 14.478263626675485,
+        "decode_tps": 14.478263555061801,
+        "prefill_per_request_median_tps": 467.8054971319584,
+        "prefill_tps": 467.79967463483047
+      }
+    },
+    "candidate_delta_percent": {
+      "decode_percent": 4.322100906787485,
+      "prefill_percent": -0.3964413726119109
+    },
+    "decode_comparison_valid": true,
+    "interpretation": "Canonical original-Q2 per-sample PP and AR TG for physical16K C1/chunk2048/TG128/cache0/noMTP. Sole GLM option delta is ordered IQ2 routed decode. TG is promotion metric; PP is unchanged-path guard. Output IDs and numerical diagnostics are not eligibility vetoes.",
+    "passed": true,
+    "physical_ids_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5",
+    "quality_gate_used": false,
+    "sample_order": [
+      "control-a",
+      "candidate-a",
+      "candidate-b",
+      "control-b"
+    ],
+    "samples": {
+      "candidate-a": {
+        "arm": "candidate",
+        "bench_sha256": "6530d42e53ed8978bcf61291cb7013b528472695fd496dc3664f0611f3a54bb9",
+        "decode_calls": 128,
+        "decode_ns": 8477203532,
+        "decode_tps": 15.099318957816902,
+        "finish": "length",
+        "first_token_ns": 36391360245,
+        "output_tokens": 128,
+        "prefill_ns": 35109872337,
+        "prefill_tps": 466.6493755015444,
+        "total_ns": 45175734217
+      },
+      "candidate-b": {
+        "arm": "candidate",
+        "bench_sha256": "0eb9904e37094d76a6d679eb5e7ff6157af91e29142906667d796bebd873731f",
+        "decode_calls": 128,
+        "decode_ns": 8471916787,
+        "decode_tps": 15.10874141214579,
+        "finish": "length",
+        "first_token_ns": 36607655996,
+        "output_tokens": 128,
+        "prefill_ns": 35216005904,
+        "prefill_tps": 465.24299333272853,
+        "total_ns": 45387177968
+      },
+      "control-a": {
+        "arm": "control",
+        "bench_sha256": "8514adb04d32e8f380adfb6eef9574cd2813eaf7fb6d4030d7bb5b00173cbdeb",
+        "decode_calls": 128,
+        "decode_ns": 8840217426,
+        "decode_tps": 14.479281880956758,
+        "finish": "length",
+        "first_token_ns": 36291336043,
+        "output_tokens": 128,
+        "prefill_ns": 34899977514,
+        "prefill_tps": 469.45588986203836,
+        "total_ns": 45414065768
+      },
+      "control-b": {
+        "arm": "control",
+        "bench_sha256": "b708fbbf27c0af3017244318d9dee52b59d761b5c78ef2250a11d0f8eb2ff066",
+        "decode_calls": 128,
+        "decode_ns": 8841460976,
+        "decode_tps": 14.477245372394211,
+        "finish": "length",
+        "first_token_ns": 36454175807,
+        "output_tokens": 128,
+        "prefill_ns": 35147099850,
+        "prefill_tps": 466.15510440187853,
+        "total_ns": 45583611616
+      }
+    },
+    "schema": "synapse-lie.glm53-iq2-ordered-decode-core16k-review.v1"
+  },
+  "candidate_binary_sha256": "3c818219124f1cc246b2e93faf9e866483dbc9f7a15a0ec1f3f6253dcd21b1ee",
+  "codegen_receipt_sha256": "2a9b2bd925e7b5b94a3cb5f4e8cdd97685b6c8e89196f020d710f31573bd081c",
+  "control_binary_sha256": "fffa7304ac7425dea13e3155f4b9fca90023a22b2d5d6e0d0a05ddb7df55e17a",
+  "decision": "Select in explicit Kyojin candidate profile for ordinary IQ2 routed AR decode only; keep global default OFF. Full context curve and GLM numerical diagnostics remain open.",
+  "external_release_check_passed": true,
+  "external_release_check_sha256": "e7b15c5145a7461bdf5a511ddd010c3a64af1f6766058c2d7a626be97e14eed9",
+  "future_grant": false,
+  "no_quality_gate": true,
+  "option_delta": {
+    "LIE_GLM53_IQ2_ORDERED_DECODE": [
+      "OFF",
+      "ON"
+    ]
+  },
+  "output_token_ids_recorded": false,
+  "plan_sha256": "f61576c2f15df3388304b61eaa1c82f018415b878cddb01cb49f4b673fb98059",
+  "release_sha256": "5d8adcaedb45ceb5cea116d71c5d6e6f714ad9736fbf0a94dbd09fa86075a213",
+  "review_sha256": "b026ca543f12bfff78e9a3ee1a941a032ae69ec7761dcf52681c0605890d33bf",
+  "run_id": "glm53-iq2-ordered-decode-core16k-157-20261013-r1",
+  "schema": "synapse-lie.glm53-iq2-ordered-decode-core16k-result.v1",
+  "source_commit": "a7c35501",
+  "strong_closure_sha256": "953e25488b34a42a11ceae5aa2362efb3f4dda7c7fd2565c5b5f28a99d2c5159",
+  "verified_collection_hashes": 47
+}

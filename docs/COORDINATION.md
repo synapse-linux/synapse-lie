@@ -1,5 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The GLM ordered-IQ2 original-Q2 decode screen
+`glm53-iq2-ordered-decode-core16k-157-20261013-r1` is strongly closed.
+Its frozen [plan](../config/glm53-iq2-ordered-decode-core16k-157-20261013-r1-plan.json)
+SHA256 is `f61576c2f15df3388304b61eaa1c82f018415b878cddb01cb49f4b673fb98059`.
+Five original FDs preceded stage; two masked preflights, four physical16K
+C1/chunk2048/TG128/cache0/no-MTP requests and independent review exited 0.
+All 47 collection hashes verified. Strong closure SHA256 is
+`953e25488b34a42a11ceae5aa2362efb3f4dda7c7fd2565c5b5f28a99d2c5159`;
+five-FD release SHA256 is
+`5d8adcaedb45ceb5cea116d71c5d6e6f714ad9736fbf0a94dbd09fa86075a213`.
+The external check exited 0: two empty owned-process/group scans, empty
+KFD, free ports 8000/19880, unchanged model metadata and all five original
+locks reacquired/released. Q2/main supplied and GLM read its plan-bound
+exact non-use declaration; Q2/main, Qwen3.6 and Point received plan, START
+and FINE notices. No GLM `.157` job, FD, lease, waiter, reservation or
+future grant remains. [Result](../config/glm53-iq2-ordered-decode-core16k-157-20261013-r1-results.json).
+
 The GLM original-Q2 sparse-PV probability-sharing screen
 `glm53-pv-precompute-core16k-157-20261013-r1` is strongly closed. Its
 frozen [plan](../config/glm53-pv-precompute-core16k-157-20261013-r1-plan.json)

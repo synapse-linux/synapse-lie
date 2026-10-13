@@ -6,6 +6,7 @@ import argparse
 from collections import Counter
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -35,6 +36,20 @@ def options(build):
             key, value = line.split("=", 1)
             result[key.split(":", 1)[0]] = value
     return result
+
+
+def binary_identity(build):
+    binary = build / "synapse-lie-bench"
+    if not binary.is_file():
+        raise ValueError(f"Missing complete benchmark binary: {binary}")
+    output = subprocess.run([str(binary), "--build-info"], check=True,
+                            capture_output=True, text=True,
+                            env=os.environ | {"HSA_VISIBLE_DEVICES": "-1"}).stdout
+    row = json.loads(output.splitlines()[0])
+    if row.get("event") != "identity" or not row.get("build_id"):
+        raise ValueError(f"Missing benchmark build identity: {binary}")
+    return {"binary_sha256": sha(binary.read_bytes()), "build_id": row["build_id"],
+            "bytes": binary.stat().st_size, "path": str(binary)}
 
 
 def inspect(build, temp):
@@ -120,7 +135,9 @@ def main():
               "shared_device_functions": len(old.keys() & new.keys()),
               "changed_device_functions": {name: {"control": old[name], "candidate": new[name]}
                                            for name in expected},
-              "unchanged_other_device_functions": len(old) - len(expected)}
+              "unchanged_other_device_functions": len(old) - len(expected),
+              "control": binary_identity(args.control_dir),
+              "candidate": binary_identity(args.candidate_dir)}
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
 
