@@ -2,6 +2,26 @@
 
 # Development progress
 
+## Expanded IQ2 fixed2048 qualification — October 13, 2026
+
+CUDA build and both expanded decode/prefill numerical fixtures exit0. All256
+output IDs match the control in each of three trials; dispatch is unchanged
+apart from the expected40,265,318,400 additional packed/resident bytes.
+This establishes equivalence on the timing corpus, not broad text quality.
+
+Median PP1134.873→1113.680 tok/s (−1.87%); TG26.109→24.136 tok/s
+(−7.55%). The candidate is not promoted in either phase. Owner explicitly
+requires retaining the faster original path for the requested .156/Pi trial.
+The expanded code remains a disabled diagnostic; no production default changed.
+Evidence: `evidence/qwen38-ds4-expanded-iq2-gpu2048-20261013-r1/`.
+
+The .156 deployment inspection finds a second GB10, idle GPU, free8000 and
+an existing Qwen3.8-Flash-Next-Q2.gguf. No service was started or Pi provider
+changed. Remaining deployment work: connect the existing CUDA runtime to the
+C17 HTTP executor (current server selects Gufo or unavailable), qualify chat
+and tool protocol, then serve on8000 and add a separate local Pi provider.
+Keep DS4 providers, files and services unchanged. This is not yet available.
+
 ## SP06 expanded IQ2 runtime integration — October 13, 2026
 
 The expanded kind now propagates from the C17 weight owner through runtime

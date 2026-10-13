@@ -1,5 +1,14 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark expanded IQ2 window — October 13, 2026
+
+Plan `1c6783fcc9565a25615df1daac1c7eb84fcdf9c44b45206f3297dddeca8b1027` completed build, numerical fixtures and complete
+fixed2048 comparison with exit0. Collected hashes verify; independent closure
+`6d1ed61abb28fef9fa4d0def65483932738a6f97ecfe4567df001582d9b06cb8` confirms two empty owned-resource/compute scans, unchanged original
+model metadata and released66306:35395086 lease. No .157 use, model payload
+hash/conversion, foreign termination, remaining job/reservation or future
+grant. Candidate loses decode and prefill throughput; qualified default stays.
+
 ## Dedicated Spark native Q8 pair window — October 13, 2026
 
 Plan `36762a2f32ddd7abef88031110849922acf879c0bdb32c603b755eec5731bc24` completed build, exhaustive pair/dense
