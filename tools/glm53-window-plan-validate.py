@@ -33,9 +33,19 @@ def validate_plan(plan):
             tag = command.get("tag", f"{group}[{index}]")
             if not isinstance(argv, list) or not argv or not isinstance(argv[0], str):
                 raise ValueError(f"{tag}: argv must begin with a staged executable")
-            if argv[0] not in staged:
+            executable = argv[0]
+            if (group == "commands" and
+                    plan.get("schema") == "synapse-lie.glm53-counter-calibration-plan.v1" and
+                    executable == "/opt/rocm/bin/rocprofv3"):
+                if argv.count("--") != 1:
+                    raise ValueError(f"{tag}: profiler needs one application separator")
+                separator = argv.index("--")
+                if separator + 1 >= len(argv) or argv[separator + 1] not in staged:
+                    raise ValueError(f"{tag}: profiler target must be a staged executable")
+                executable = argv[separator + 1]
+            if executable not in staged:
                 raise ValueError(
-                    f"{tag}: executable {argv[0]!r} is not any declared staged_path "
+                    f"{tag}: executable {executable!r} is not any declared staged_path "
                     f"({', '.join(sorted(staged))})"
                 )
             seen += 1

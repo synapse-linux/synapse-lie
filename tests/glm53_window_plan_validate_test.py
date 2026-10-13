@@ -48,6 +48,24 @@ class WindowPlanValidateTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unsafe staged_path"):
             MODULE.validate_plan(plan)
 
+    def test_counter_profiler_requires_staged_target(self):
+        plan = {
+            "schema": "synapse-lie.glm53-counter-calibration-plan.v1",
+            "binaries": {"probe": {"staged_path": "candidate/glm53-counter-probe"}},
+            "input_preflights": [{"argv": ["candidate/glm53-counter-probe", "--build-info"]}],
+            "commands": [{"tag": "valu-base", "argv": [
+                "/opt/rocm/bin/rocprofv3", "--pmc", "SQ_INSTS_VALU", "--",
+                "candidate/glm53-counter-probe", "base"]}],
+        }
+        self.assertTrue(MODULE.validate_plan(plan))
+        plan["commands"][0]["argv"][-2] = "other/glm53-counter-probe"
+        with self.assertRaisesRegex(ValueError, "profiler target must be a staged executable"):
+            MODULE.validate_plan(plan)
+        plan["commands"][0]["argv"][-2] = "candidate/glm53-counter-probe"
+        plan["commands"][0]["argv"][0] = "/tmp/rocprofv3"
+        with self.assertRaisesRegex(ValueError, "is not any declared staged_path"):
+            MODULE.validate_plan(plan)
+
     def test_r8_rejects_unstaged_control_before_remote_admission(self):
         plan = {
             "binaries": {
