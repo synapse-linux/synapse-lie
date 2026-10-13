@@ -60,6 +60,8 @@ The owner-requested full-chunk prefill experiment retains the same `moe_mv`
 structure with tokens in grid.z, rounding decoded weights to the existing
 BF16 prefill operand boundary. Its complete IQ2 gate/up, Q2 down and shared
 Q8 path is tested at chunk2048, together with all active model features.
-The frozen candidate source and receipts are preserved under
+Candidate commit `5897c0b1` preserves the full implementation. It is not
+selected for prefill after the complete 2K slowdown; production retains the
+qualified decode path. The frozen candidate source and receipts are preserved under
 `evidence/qwen38-ds4-moe-prefill2048-20261013-r2/`; phase-selection decisions
 and measured results are recorded in `docs/PROGRESS.md`.

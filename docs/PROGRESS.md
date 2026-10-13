@@ -12,6 +12,59 @@ The October12 offline audit changes priorities and records owner guidelines;
 it does not claim new kernel implementation, GPU results or a conversion
 percentage. Earlier source/qualification records below retain their dates.
 
+## Complete DS4 MoE prefill comparison at chunk2048 — October 13, 2026
+
+At the owner's request, the complete imported IQ2 gate/up, Q2 down and
+shared-Q8 path was also tested for prefill, with chunk2048 throughout.
+Candidate commit `5897c0b1` preserves the experiment. Its token-grid execution
+retains DS4 `moe_mv` and rounds decoded weights at the existing BF16 prefill
+boundary. Both arms enable every compatible feature: packed experts/dense,
+shared/GDN/QSA in both phases, KV8, FP8 prefill budget4096 MiB and64 I/O
+workers plus read-ahead. C1, actual prompt8192, output256, capacity262144,
+one warmup and three trials; MTP is off. No smaller-chunk performance arms.
+
+The full-chunk fixture checks all14,417,920 gate/up and57,671,680 down outputs
+against Spark, plus sampled independent double-dot oracles and planner-fault
+write suppression. All pass. Eighteen gate/up outputs require propagation
+of the FP32 dot error bound through the BF16/SiLU boundary: the R1 fixture
+initially rejected one with a fixed relative-output limit, although a
+sub-micro-unit accumulation difference crossed a BF16 midpoint. R2 applies
+`gamma(K)*sumabs` to the dot before the BF16/clipped epilogue; no CUDA
+algorithm changed between R1 and R2. The failure and diagnosis are preserved.
+
+With shared Q8 included, fixed-route GPU time per two full chunks is
+40.936→285.138 ms for gate/up and7.755→256.307 ms for down. The complete
+original-model comparison confirms the slowdown:
+
+| Trial | Spark prefill tok/s | DS4 prefill tok/s | Control decode tok/s | Candidate decode tok/s |
+|---|---:|---:|---:|---:|
+| 1 | 1021.139 | 166.246 | 18.592 | 18.536 |
+| 2 | 1020.772 | 166.052 | 18.928 | 18.748 |
+| 3 | 1020.458 | 165.716 | 18.710 | 18.642 |
+| Median | **1020.772** | **166.052** | **18.710** | **18.642** |
+
+Prefill falls **83.73%**, or takes **6.15×** as long. The source loop applies
+the matrix-vector traversal independently to every token, whereas Spark's
+grouped prefill reuses decoded fragments across tokens assigned to an expert.
+The tiny decode difference is not an isolated decode effect: prefill changes
+the generated sequence and subsequent expert routes. Both arms are internally
+deterministic; cross-arm first difference is token0, with9/256 IDs equal and
+identical execution-profile counts. Input IDs1..8192 remain synthetic timing
+data, not a natural-language quality corpus.
+
+**Selection: keep DS4 for single-row decode and Spark for prefill.** The
+production kernel/dispatch/test files are restored byte-for-byte to qualified
+commit `e129f8fc`, which retains the40% decode gain. The prefill experiment
+remains in Git and frozen local evidence; no new runtime switch is introduced.
+`AGENTS.md` now records the owner's chunk2048/full-feature performance rule.
+SP03/SP04/SP06 retain their existing identifiers and completion state.
+
+The [review and raw results](../evidence/qwen38-ds4-moe-prefill2048-20261013-r2/analysis.json)
+verify19 artifacts, all three command exits0 and independent two-scan closure.
+Maximum observed GPU temperature is78°C and fan step12/12, with monitoring
+active and no recorded thermal-policy violation. Model metadata is unchanged;
+the original lease is free and no job or future GPU grant remains.
+
 ## Direct DS4 routed-expert decode import — October 13, 2026
 
 The next costly path now imports `ds4_qwen4_cuda.cuh::moe_mv/value4` from

@@ -2260,9 +2260,6 @@ if(LIE_CUDA_KERNELS)
       lie_cuda_qwen4exp_q2_experts lie_cuda_experts lie_qwen4exp_expert_pack CUDA::cudart m)
     add_test(NAME qwen4exp-ds4-moe-decode-gpu COMMAND test-qwen4exp-ds4-moe-decode)
     set_tests_properties(qwen4exp-ds4-moe-decode-gpu PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 180)
-    add_test(NAME qwen4exp-ds4-moe-prefill-2048-gpu
-      COMMAND test-qwen4exp-ds4-moe-decode --prefill-2048)
-    set_tests_properties(qwen4exp-ds4-moe-prefill-2048-gpu PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 300)
     target_compile_features(test-qwen4exp-q2-grouped PRIVATE c_std_17)
     target_compile_options(test-qwen4exp-q2-grouped PRIVATE -UNDEBUG)
     target_link_libraries(test-qwen4exp-q2-grouped PRIVATE

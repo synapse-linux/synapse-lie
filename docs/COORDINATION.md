@@ -1,5 +1,27 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark complete DS4 MoE prefill at chunk2048 — October 13, 2026
+
+The owner requested the complete DS4 path also be measured in prefill,
+always at chunk2048 with all compatible features. R1 frozen plan SHA256
+`72f10a86fde7682354d1d7ac811af783363ad7e855442abdc0657269df3c843a`
+builds successfully; its numeric fixture exits1 on BF16 midpoint amplification,
+before any model run. Independent closure SHA256 is
+`1b2a232009ac0b0e5a941a78ecb5f247b1bf2041144b1b812b0f614744a9c553`.
+R2 preserves CUDA arithmetic and propagates the independent dot error bound
+through the BF16 epilogue. Its frozen plan SHA256 is
+`08b16ea6757e1229d581ad9c3718fa1907d14401cb803d06b0003f1bade5b1e0`.
+Both windows reacquire fresh original66306:35395086 EX|NB admission after
+boot/GPU/model-stat/empty-compute checks. R2 build, full-chunk numeric and
+matched original-Q2 model commands all exit0. The
+[review](../evidence/qwen38-ds4-moe-prefill2048-20261013-r2/analysis.json)
+verifies19 collected artifacts. Independent closure SHA256
+`4dc03b47940ce7a45ed86b5f5c61ae73263aae1f9a1c93c4fa05228394d0b909`
+verifies three owned process/container groups absent in two scans, empty
+GPU compute, unchanged model stat and original lease free. GPU peak78°C,
+fan step12/12 with active observation, zero recorded policy violations.
+No `.157` use, model payload hash/conversion, foreign termination or future grant.
+
 ## Dedicated Spark direct DS4 routed-expert import — October 13, 2026
 
 Two owner-authorized bounded `.158` windows import and verify the direct
