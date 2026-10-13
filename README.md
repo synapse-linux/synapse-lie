@@ -366,9 +366,14 @@ this path by default; `--packed-joint-decode off` retains the raw diagnostic.
 An SP10 M1/N1 native F32/F16 candidate passes isolated numerical checks and
 reduces paired F32 operator time 7.34→2.10 ms per 512 calls. In the original
 8K/C1 model comparison it raises decode 11.441→11.685 tok/s (+2.13%) with
-identical generated IDs; N4 F16/HC shapes remain under qualification.
+identical generated IDs. A later exact-order N4/K10240 F16 decode route keeps
+all 256 generated IDs identical in three paired original-model trials and
+raises median decode 11.482→12.428 tok/s (+8.24%). Prefill retains the prior
+kernel. Other HC/native shapes remain under qualification; see the
+[SP10 comparison](docs/PROGRESS.md#ds4-shared-kernel-comparison-q2-decode-gap--october-13-2026).
 SP12's original Q8→FP8 staging now passes a 32,768-byte fragment and
-512-scale GPU check; activation, logit and text quality remain to be tested.
+512-scale GPU check plus 2,176 activation bytes and 17 row scales; operator,
+logit and text quality remain to be tested.
 The shared Q8 expert can now join routed gate/up/SwiGLU and down with
 `--shared-experts separate|prefill|decode|both` (default `separate`). Prefill
 and decode are independent candidates; enabling one never enables the other.

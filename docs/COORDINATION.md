@@ -1,5 +1,29 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark current-Q2 attribution and exact N4 route — October 13, 2026
+
+Five further bounded `.158` windows profiled the accepted all-feature Q2
+binary, compared the DS4-derived N4 split8 route and qualified an exact-order
+N4 decode route. Their frozen plan SHA256 values are
+`17f19c593bf8b4a9372a9d4de9c80f11ad9970803ebdd00b4cfa1349a4a8e683`,
+`ca1aae254057995c2cc5d6b6b1fdeafc8119a0a36c536a03d1bf23b3826463f1`,
+`e1129c0a263649a41a8dd7a9c59fe485764b5e7d32f389ace9d3dc665b8c6f46`,
+`99272a949c18841e531224e118e2d2d4c2bde723b319e5811464f2f9f1bcfd6f`
+and `ae88569807e8b1950a9e4dc02149d545bea16ff38601ab009f0ed27bba05ceda`.
+All build, numeric, profile and model commands exit 0. Each run reacquired the
+original 66306:35395086 EX|NB lease after fresh boot/GPU/model-stat and
+empty-compute checks. Its independent two-scan postflight confirms every
+owned group/container absent, empty compute clients, unchanged GGUF metadata
+and the original lease free. The [profile](../evidence/qwen38-current-q2-decode-profile-20261013-r1/analysis.json),
+[split8 review](../evidence/qwen38-ds4-n4-split8-model-20261013-r1/analysis.json)
+and [exact-route comparison](../evidence/qwen38-ds4-n4-rowcta-model-20261013-r1/analysis.json)
+retain actual exits and hashes. No `.157` use, model payload hash/conversion,
+foreign process termination, remaining job/lease/waiter or future grant.
+After collection, the independently closed rejected candidate build, capsule
+and staging copies were removed from `.158`; the accepted exact-route
+build/capsule and all run evidence remain. Docker-owned subdirectories caused
+the first cleanup command to exit 1; the scoped retry exited 0.
+
 ## Dedicated Spark DS4 shared-kernel review — October 13, 2026
 
 Five bounded `.158` windows tested read-only adaptations from

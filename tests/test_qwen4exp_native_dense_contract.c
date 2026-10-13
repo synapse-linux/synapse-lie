@@ -8,7 +8,7 @@
 #include <assert.h>
 #include <stdint.h>
 
-static uint32_t native_calls, bf16_calls, q8_calls, q8_k64_calls,
+static uint32_t native_calls, n4_rowcta_calls, bf16_calls, q8_calls, q8_k64_calls,
     q8_k64_guarded_calls, expected_split;
 static lie_cuda_span expected_partials;
 static uint32_t fp8_prefill_order;
@@ -58,6 +58,15 @@ lie_status lie_cuda_qwen4exp_scalar_mm_enqueue(
     assert(a->partials.data == expected_partials.data &&
            a->partials.bytes == expected_partials.bytes);
     ++native_calls;
+    return s;
+}
+lie_status lie_cuda_qwen4exp_scalar_mm_n4_rowcta_decode_enqueue(
+    const lie_cuda_qwen4exp_scalar_mm_args *a,lie_error *e) {
+    lie_cuda_qwen4exp_scalar_mm_sizes z;
+    lie_status s=lie_cuda_qwen4exp_scalar_mm_validate(a,&z,e);
+    assert(s==LIE_OK&&a->m==1u&&a->n==4u&&a->k==10240u&&
+           a->weight_type==LIE_GGUF_F16&&a->output_f32&&z.split_k==1u);
+    ++n4_rowcta_calls;
     return s;
 }
 lie_status lie_cuda_qwen_bf16_mm_enqueue(
@@ -162,6 +171,22 @@ int main(void) {
     assert(lie_cuda_qwen4exp_dense_mm_enqueue_with_partials(&w, a.m,
         a.input_stride, a.x, a.output, a.output_f32, a.stream, a.partials, &e) == LIE_OK);
     assert(bf16_calls == 3u);
+
+    /* The four-row HC projection selects exact row-CTA for decode only. */
+    w.type=LIE_GGUF_F16;w.dimensions[0]=10240u;w.dimensions[1]=4u;
+    w.encoded=span(0x50000000u,4u*10240u*2u);
+    a.m=1u;a.n=4u;a.k=10240u;a.input_stride=10240u;
+    a.x=span(0x10000000u,10240u*2u);
+    a.output=span(0x30000000u,4u*4u);
+    a.partials=(lie_cuda_span){0};
+    assert(lie_cuda_qwen4exp_dense_mm_enqueue_with_partials_mode(&w,a.m,
+        a.input_stride,a.x,a.output,1u,a.stream,a.partials,
+        LIE_CUDA_QMM_DECODE,&e)==LIE_OK);
+    assert(n4_rowcta_calls==1u&&native_calls==2u);
+    assert(lie_cuda_qwen4exp_dense_mm_enqueue_with_partials_mode(&w,a.m,
+        a.input_stride,a.x,a.output,1u,a.stream,a.partials,
+        LIE_CUDA_QMM_PREFILL,&e)==LIE_OK);
+    assert(n4_rowcta_calls==1u&&native_calls==3u);
 
     /* Original Q8_0 must reach its CUDA operator, not a host fallback. */
     w.type = LIE_GGUF_Q8_0;

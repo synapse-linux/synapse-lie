@@ -41,6 +41,10 @@ lie_status lie_cuda_qwen4exp_scalar_mm_validate(
     const lie_cuda_qwen4exp_scalar_mm_args *, lie_cuda_qwen4exp_scalar_mm_sizes *, lie_error *);
 lie_status lie_cuda_qwen4exp_scalar_mm_enqueue(
     const lie_cuda_qwen4exp_scalar_mm_args *, lie_error *);
+/* Exact decode-only N4/K10240 F16-weight/F32-output route. The caller owns phase
+ * selection; this entry point refuses every other geometry/source type. */
+lie_status lie_cuda_qwen4exp_scalar_mm_n4_rowcta_decode_enqueue(
+    const lie_cuda_qwen4exp_scalar_mm_args *, lie_error *);
 
 #ifdef __cplusplus
 }

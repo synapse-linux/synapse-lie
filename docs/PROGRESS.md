@@ -18,7 +18,7 @@ Read-only reference `matrixfede/ds4` branch `spark-top5-experts` at
 `31a4f814eb0c1c653d5ca1a3ca9e68ffa6aac29e` confirms that the Q2
 reference already reports **22.6 tok/s** without MTP, using 128
 teacher-forced decode tokens. Its **49 tok/s** result is for healed top-5 Q4
-with MTP, `--hc-q8` and `--head-gptq`. LIE's current **11.685 tok/s** uses
+with MTP, `--hc-q8` and `--head-gptq`. LIE's pre-N4 **11.685 tok/s** uses
 256 free-running Q2 tokens at 8K/C1. These are different workloads, so the
 ratio is a direction and not a matched speedup claim. Dense Q8 and native
 F16/F32 paths are material to both Q2 and Q4; optimizing Q2/Q4 expert
@@ -48,6 +48,37 @@ both phases. Rejected experimental kernels and hooks were removed from the
 source after the evidence was collected. SP09 shared-expert phase policy,
 SP10's remaining native shapes and SP11 HC layout/fusion remain open.
 [Raw comparison and independent closures](../evidence/qwen38-ds4-hc-split8-model-20261013-r1/analysis.json).
+
+An updated all-feature Nsight diagnostic of the accepted 11.685 tok/s binary
+attributes 14 complete 8K/C1 decode intervals, averaging 87.381 ms under
+the profiler. Per interval, routed IQ2 gate/up uses 24.512 GPU ms, routed Q2
+down 6.799 ms, dense Q8 16.257 ms, native F16 scalar 8.547 ms, HC upmix
+5.952 ms and native F16 Tensor Core 3.671 ms. The uncovered
+lookup-to-lookup interval is 12.280 ms and includes launch, CPU/I/O, transfer
+and profiler gaps; it is not a CPU-only measurement. The Q8 portion includes
+GDN joint N16384 at 6.877 ms, QSA joint N13952 at 1.967 ms and the N248320
+vocabulary head at 2.872 ms. Routed low-bit experts account for 31.311 ms
+of an 87.381 ms interval; shared Q8 and uncompressed work also merit priority.
+[Profile and exact kernel groups](../evidence/qwen38-current-q2-decode-profile-20261013-r1/analysis.json).
+
+The dominant native F16 scalar bin is 96 N4/K10240 calls per token. Adapting
+DS4's per-output CTA scheduling with eight warps per output made the isolated
+512-call test 25.18→2.10 ms, but on the full model changed token IDs from
+position 47 in every trial, despite median decode 11.448→12.745 tok/s. That
+arithmetic-order variant is retained only in the CUDA numeric fixture. An
+exact-order four-CTA adaptation preserves each lane's original K traversal
+and reduction. It passes a byte-for-byte scalar output comparison and reduces
+the 512-call time 26.16→5.24 ms. The C17 phase dispatcher selects it only for
+M1/N4/K10240 F16 with F32 output in decode; prefill retains the prior path.
+The focused host contract passes normally and under ASan/UBSan.
+
+In a fresh matched original-Q2 8K/C1/KV8/TG256 comparison with every
+compatible feature active, one warmup and three trials per arm, the exact
+variant changes median prefill **1021.450→1019.546 tok/s (−0.19%)** and
+decode **11.482→12.428 tok/s (+8.24%)**. All three paired 256-token sequences
+and all resolved execution-profile counters match exactly. No prefill kernel
+was changed. This closes the N4 decode shape, not whole-SP10 or long-context
+quality. [Matched values, binary identities and independent closure](../evidence/qwen38-ds4-n4-rowcta-model-20261013-r1/analysis.json).
 
 ## SP12 in progress: original Q8 to FP8 prefill staging — October 13, 2026
 
@@ -81,8 +112,9 @@ capacity256K/KV8/TG256 and one warmup plus three trials. Median PP is
 **11.441→11.685 tok/s (+2.13%)**. All 256 generated IDs agree in all three
 trials, and resolved dispatch and graph counts agree. The additional 13-case
 fixture covers F16/F32 and extreme F32 values. This qualifies the one-row
-path; the remaining N4 F16/HC projections and whole-SP10 selection still
-need their independent phase comparison. [Operator and model review](../evidence/qwen38-sp10-sp12-numeric-20261013-r1/analysis.json).
+path; the N4 F16 decode route is now qualified above. Remaining HC/native
+shapes and whole-SP10 selection still need their independent phase comparison.
+[Operator and model review](../evidence/qwen38-sp10-sp12-numeric-20261013-r1/analysis.json).
 
 ## SP08 closed: packed joint GDN/QSA decode — October 13, 2026
 

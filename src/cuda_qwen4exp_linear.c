@@ -165,7 +165,10 @@ static lie_status dense_dispatch_policy(const lie_cuda_qwen4exp_tensor_view *wei
         lie_cuda_qwen4exp_scalar_mm_sizes sizes;
         lie_status s=lie_cuda_qwen4exp_scalar_mm_validate(&args,&sizes,e);
         if(s!=LIE_OK||!enqueue)return s;
-        s=lie_cuda_qwen4exp_scalar_mm_enqueue(&args,e);
+        s=mode==LIE_CUDA_QMM_DECODE&&m==1u&&n==4u&&k==10240u&&
+            weight->type==LIE_GGUF_F16&&output_f32?
+            lie_cuda_qwen4exp_scalar_mm_n4_rowcta_decode_enqueue(&args,e):
+            lie_cuda_qwen4exp_scalar_mm_enqueue(&args,e);
         return recorded(weight,m,n,k,mode,weight->type==LIE_GGUF_F16?
             LIE_Q4_PATH_F16:LIE_Q4_PATH_F32,LIE_Q4_FP8_NON_Q8,
             sizes.block_m,sizes.split_k,output_f32,s);

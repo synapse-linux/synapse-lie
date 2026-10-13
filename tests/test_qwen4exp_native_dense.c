@@ -14,6 +14,10 @@ extern lie_status lie_test_native_mm_legacy_narrow_enqueue(
     const lie_cuda_qwen4exp_scalar_mm_args *,lie_error *);
 extern lie_status lie_test_native_mm_padded_n4_enqueue(
     const lie_cuda_qwen4exp_scalar_mm_args *,lie_error *);
+extern lie_status lie_test_native_mm_n4_split8_enqueue(
+    const lie_cuda_qwen4exp_scalar_mm_args *,lie_error *);
+extern lie_status lie_test_native_mm_n4_rowcta_enqueue(
+    const lie_cuda_qwen4exp_scalar_mm_args *,lie_error *);
 
 static int cuda_ok(cudaError_t status, const char *where) {
     if (status == cudaSuccess) return 1;
@@ -224,6 +228,85 @@ static int run_case(uint32_t rows, uint32_t outputs, uint32_t k,
         if(!timing_ok)goto done;
         printf("{\"native_f16_n4_k10240\":{\"rows\":%u,\"calls\":%u,\"scalar_ms\":[%.6f,%.6f],\"padded_tensorcore_ms\":[%.6f,%.6f]}}\n",
             rows,iterations,elapsed[0],elapsed[2],elapsed[1],elapsed[3]);
+        if(rows==1u) {
+            if(lie_test_native_mm_n4_split8_enqueue(&a,&e)!=LIE_OK ||
+               !cuda_ok(cudaStreamSynchronize(stream),"N4 split8 completion") ||
+               !cuda_ok(cudaMemcpy(candidate_output,dy,y_bytes,cudaMemcpyDeviceToHost),
+                        "N4 split8 download"))goto done;
+            for(unsigned i=0;i<4u;++i) {
+                const float actual=((float *)candidate_output)[i];
+                const float expected=reference[i];
+                if(!isfinite(actual)||fabsf(actual-expected)>
+                   .0001f+fabsf(expected)*.00002f) {
+                    fprintf(stderr,"N4 split8 oracle mismatch col=%u: %.9g != %.9g\n",
+                        i,(double)actual,(double)expected);
+                    goto done;
+                }
+            }
+            cudaEvent_t a_start=NULL,a_stop=NULL;
+            float paired[4]={0.f};
+            int paired_ok=cuda_ok(cudaEventCreate(&a_start),"split8 timer start")&&
+                          cuda_ok(cudaEventCreate(&a_stop),"split8 timer stop");
+            for(unsigned pass=0;pass<4u&&paired_ok;++pass) {
+                const unsigned split8=pass&1u;
+                for(unsigned i=0;i<8u;++i) {
+                    const lie_status s=split8?lie_test_native_mm_n4_split8_enqueue(&a,&e):
+                        lie_cuda_qwen4exp_scalar_mm_enqueue(&a,&e);
+                    if(s!=LIE_OK){paired_ok=0;break;}
+                }
+                if(paired_ok)paired_ok=cuda_ok(cudaStreamSynchronize(stream),"split8 warmup");
+                if(paired_ok)paired_ok=cuda_ok(cudaEventRecord(a_start,stream),"split8 begin");
+                for(unsigned i=0;i<512u&&paired_ok;++i) {
+                    const lie_status s=split8?lie_test_native_mm_n4_split8_enqueue(&a,&e):
+                        lie_cuda_qwen4exp_scalar_mm_enqueue(&a,&e);
+                    if(s!=LIE_OK)paired_ok=0;
+                }
+                if(paired_ok)paired_ok=cuda_ok(cudaEventRecord(a_stop,stream),"split8 end")&&
+                    cuda_ok(cudaEventSynchronize(a_stop),"split8 timer completion")&&
+                    cuda_ok(cudaEventElapsedTime(&paired[pass],a_start,a_stop),"split8 elapsed");
+            }
+            if(a_start)cudaEventDestroy(a_start);
+            if(a_stop)cudaEventDestroy(a_stop);
+            if(!paired_ok)goto done;
+            printf("{\"native_f16_n4_split8\":{\"calls\":512,\"scalar_ms\":[%.6f,%.6f],\"split8_ms\":[%.6f,%.6f],\"source_fma_oracle\":true}}\n",
+                paired[0],paired[2],paired[1],paired[3]);
+            if(lie_test_native_mm_n4_rowcta_enqueue(&a,&e)!=LIE_OK ||
+               !cuda_ok(cudaStreamSynchronize(stream),"N4 row CTA completion") ||
+               !cuda_ok(cudaMemcpy(candidate_output,dy,y_bytes,cudaMemcpyDeviceToHost),
+                        "N4 row CTA download") ||
+               memcmp(candidate_output,hy,y_bytes)!=0) {
+                fprintf(stderr,"N4 row CTA differs from original scalar bytes\n");
+                goto done;
+            }
+            cudaEvent_t r_start=NULL,r_stop=NULL;
+            float row_time[4]={0.f};
+            int row_ok=cuda_ok(cudaEventCreate(&r_start),"row CTA timer start")&&
+                       cuda_ok(cudaEventCreate(&r_stop),"row CTA timer stop");
+            for(unsigned pass=0;pass<4u&&row_ok;++pass) {
+                const unsigned rowcta=pass&1u;
+                for(unsigned i=0;i<8u;++i) {
+                    const lie_status s=rowcta?lie_test_native_mm_n4_rowcta_enqueue(&a,&e):
+                        lie_cuda_qwen4exp_scalar_mm_enqueue(&a,&e);
+                    if(s!=LIE_OK){row_ok=0;break;}
+                }
+                if(row_ok)row_ok=cuda_ok(cudaStreamSynchronize(stream),"row CTA warmup");
+                if(row_ok)row_ok=cuda_ok(cudaEventRecord(r_start,stream),"row CTA begin");
+                for(unsigned i=0;i<512u&&row_ok;++i) {
+                    const lie_status s=rowcta?lie_test_native_mm_n4_rowcta_enqueue(&a,&e):
+                        lie_cuda_qwen4exp_scalar_mm_enqueue(&a,&e);
+                    if(s!=LIE_OK)row_ok=0;
+                }
+                if(row_ok)row_ok=cuda_ok(cudaEventRecord(r_stop,stream),"row CTA end")&&
+                    cuda_ok(cudaEventSynchronize(r_stop),"row CTA timer completion")&&
+                    cuda_ok(cudaEventElapsedTime(&row_time[pass],r_start,r_stop),
+                            "row CTA elapsed");
+            }
+            if(r_start)cudaEventDestroy(r_start);
+            if(r_stop)cudaEventDestroy(r_stop);
+            if(!row_ok)goto done;
+            printf("{\"native_f16_n4_rowcta\":{\"calls\":512,\"scalar_ms\":[%.6f,%.6f],\"rowcta_ms\":[%.6f,%.6f],\"bitwise_equal\":true}}\n",
+                row_time[0],row_time[2],row_time[1],row_time[3]);
+        }
     }
     ok = 1;
 done:
