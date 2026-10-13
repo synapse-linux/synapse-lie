@@ -1,5 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM sparse-PV four-wave candidate prepared — 2026-10-13
+
+The next Kyojin geometry transfer keeps LIE's original F16 latent, F32
+scores/output and 64-head value reuse, but uses four 128-column output CTAs
+with four waves each. The packed probability stage now covers all 64 heads
+with four 16-head iterations per CTA. A matched pair of GPU-masked Release
+builds on `.155` differs only in `PV_OSPLIT2=ON→OFF` and
+`PV_4WAVE_SPLIT4=OFF→ON`; both link the existing `synapse-lie-bench`.
+The gfx1151 PV body has 30,720→18,432 LDS bytes/CTA and 93→151 VGPR/thread,
+with no spills; QK and query-narrowing function hashes match. These data
+do not prove speed. The current Q2 owner still holds `.157`, so there is no
+original-model PP/TG result or GPU admission for this candidate.
+[Candidate and limits](GLM53-PV-4WAVE.md).
+
 ## Original-IQ2 arithmetic sign masks prepared — 2026-10-13
 
 The next isolated Kyojin arithmetic-decoder adaptation replaces four

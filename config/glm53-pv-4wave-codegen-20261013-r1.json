@@ -1,0 +1,73 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "arms": {
+    "candidate": {
+      "binary_bytes": 3704656,
+      "binary_sha256": "72a05e4f3dfc3c93c86ceb34ecf8dfa3f6d53f0123649f85b190c7879d1d281c",
+      "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-iq2-pair-bn128-q2-down-bn64-packed-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-fused-decode-mhc-apply-prefill-cfg07a656d51b3f",
+      "device_image_sha256": "d6db0f17efd4b824290a6495ffc4e87ef1f9acc74678cf39f5ca7394e3301972",
+      "kernel": {
+        "demangled": "glm53_qwen_latent::latent_pv(__half const*, int const*, float const*, float const*, __half const*, float*, unsigned int, unsigned int)",
+        "function_bytes": 15680,
+        "function_sha256": "468a7f8c044e3fdecfc5a2ee0ac4215a845f3962e64bbdf8cd9999b1c9066eba",
+        "resources": {
+          "group_segment_fixed_size": 18432,
+          "private_segment_fixed_size": 0,
+          "sgpr_count": 26,
+          "sgpr_spill_count": 0,
+          "vgpr_count": 151,
+          "vgpr_spill_count": 0
+        },
+        "static_ds_load": 12,
+        "static_global_load": 46,
+        "static_wmma": 8
+      },
+      "unaffected_function_sha256": {
+        "glm53_qwen_latent::latent_qk_stats": "564ac3254e52db2fe2af9f3c78b27ffac6117a27899763a32b2cd83cad56fccb",
+        "glm53_qwen_latent::narrow_scaled_query": "2ca3d38dd6d980f8634fcb6a2a19a1c7847401db0a812c1cb47a416020d348e2"
+      }
+    },
+    "control": {
+      "binary_bytes": 3696464,
+      "binary_sha256": "456ed80e7b76779d2af53fb28c4b9418624e5337fa79dd67f58e3fb4984194f0",
+      "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-iq2-pair-bn128-q2-down-bn64-packed-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-fused-decode-mhc-apply-prefill-cfg5382b891024d",
+      "device_image_sha256": "5df2b26ac34f5a16075114bfccc2af0e51857c29c4ca195dbcdecfc6026e1544",
+      "kernel": {
+        "demangled": "glm53_qwen_latent::latent_pv(__half const*, int const*, float const*, float const*, __half const*, float*, unsigned int, unsigned int)",
+        "function_bytes": 8236,
+        "function_sha256": "381d0f1829beff84c621a5de5d44481107076d1c5d041b98bfc824bfe8b81fc1",
+        "resources": {
+          "group_segment_fixed_size": 30720,
+          "private_segment_fixed_size": 0,
+          "sgpr_count": 23,
+          "sgpr_spill_count": 0,
+          "vgpr_count": 93,
+          "vgpr_spill_count": 0
+        },
+        "static_ds_load": 10,
+        "static_global_load": 37,
+        "static_wmma": 4
+      },
+      "unaffected_function_sha256": {
+        "glm53_qwen_latent::latent_qk_stats": "564ac3254e52db2fe2af9f3c78b27ffac6117a27899763a32b2cd83cad56fccb",
+        "glm53_qwen_latent::narrow_scaled_query": "2ca3d38dd6d980f8634fcb6a2a19a1c7847401db0a812c1cb47a416020d348e2"
+      }
+    }
+  },
+  "cmake_sha256": "39dd243f0e40fe3715e29f359d3fe2d2712bd3b5ad99fb3f54f8ecb6b611efcc",
+  "kyojin_reference": "Yamz-Labs/kyojin@9b43d671640f, dsa_triton.py default 32-head/4-warp two-pass PV tile; original LIE GGUF and 64-head value reuse retained",
+  "limits": "Compiler register/LDS reports are occupancy clues only. Only a matched original-model PP/TG test can show a gain; no numerical diagnostic is a performance veto.",
+  "schema": "synapse-lie.glm53-pv-4wave-codegen.v1",
+  "scope": "GPU-masked gfx1151 Release object-code audit; no model inference or speed claim.",
+  "sole_glm_option_delta": {
+    "LIE_GLM53_PV_4WAVE_SPLIT4": [
+      "OFF",
+      "ON"
+    ],
+    "LIE_GLM53_PV_OSPLIT2": [
+      "ON",
+      "OFF"
+    ]
+  },
+  "source_sha256": "d0f06454be4a9ccce9a2b39e8ef5f3706345c0afe4e1adffbcdf69c338baaa23"
+}

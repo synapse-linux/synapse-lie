@@ -385,6 +385,11 @@ screen; do not re-run a workload just to repair its local evidence path.
    the 3.89 tok/s control spread. Retain it provisionally in the explicit
    prefill profile, then qualify its contribution in the next composed
    comparison and determine whether its behavior changes at 128K.
+   A further [four-wave PV adaptation](GLM53-PV-4WAVE.md) keeps 64-head
+   value reuse but uses four 128-column output CTAs and four waves each.
+   The GPU-masked original-format build has no spills and reduces LDS
+   30,720→18,432 bytes/CTA while increasing VGPR 93→151. Its matched
+   16K PP/TG result is pending; neither resource change is a speed claim.
 6. **Measured Q2 transfer:** the original-Q2 down half-output/ordered-combine
    boundary cuts logical producer/consumer traffic at each full 2K chunk from
    256 to 128 MiB and raised matched 16K PP **459.889→465.825 tok/s

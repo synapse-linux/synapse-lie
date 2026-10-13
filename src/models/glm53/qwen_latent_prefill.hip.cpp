@@ -12,17 +12,18 @@ namespace glm53_qwen_latent {
 #include "f16-fragments.inc"
 #include "f16-load.inc"
 #if LIE_GLM53_PV_HEAD64
-static constexpr unsigned kPvHeads=64,kPvThreads=512;
+static constexpr unsigned kPvHeads=64,kPvThreads=LIE_GLM53_PV_4WAVE_SPLIT4?128:512;
 #else
 static constexpr unsigned kPvHeads=32,kPvThreads=256;
 #endif
 static constexpr unsigned kPvWaves=kPvThreads/32;
 static constexpr unsigned kPvHeadBlocks=kPvHeads/16;
-static constexpr unsigned kPvOutputSplits=LIE_GLM53_PV_OSPLIT2?2:1;
+static constexpr unsigned kPvOutputSplits=LIE_GLM53_PV_4WAVE_SPLIT4?4:(LIE_GLM53_PV_OSPLIT2?2:1);
 static constexpr unsigned kPvOutputWidth=512/kPvOutputSplits;
 static constexpr unsigned kPvDimTiles=kPvOutputWidth/(kPvWaves*16);
 static constexpr unsigned kPvLdsBanks=LIE_GLM53_PV_LDS_DOUBLE?2:1;
-static_assert(kPvHeadBlocks*kPvDimTiles==8/kPvOutputSplits);
+static_assert(kPvOutputWidth%(kPvWaves*16)==0);
+static_assert(kPvHeadBlocks*kPvDimTiles==(LIE_GLM53_PV_4WAVE_SPLIT4?8:8/kPvOutputSplits));
 
 /* QK reuses each query across all 64-key blocks. Match the original scaled
  * F32-to-F16 rounding once per slice, before the key loop. */
@@ -155,7 +156,11 @@ __launch_bounds__(256,2) __global__ void latent_qk_stats(
  * produced here and removes their duplicate QK evaluation. Its reduction
  * order differs from the default and requires independent GPU qualification. */
 #if LIE_GLM53_PV_HEAD64
+#if LIE_GLM53_PV_4WAVE_SPLIT4
+__launch_bounds__(128,1)
+#else
 __launch_bounds__(512,1)
+#endif
 #else
 __launch_bounds__(256,2)
 #endif
@@ -190,8 +195,13 @@ __global__ void latent_pv(
 #if LIE_GLM53_PV_PACKED_PROBS
         /* Two adjacent keys share a head and one aligned 32-bit LDS store.
          * The QK pass has already filled invalid score slots with -inf. */
+#if LIE_GLM53_PV_4WAVE_SPLIT4
+        for(unsigned head_base=0;head_base<kPvHeads;head_base+=kPvThreads/8) {
+            unsigned head=head_base+tid/8,key=(tid&7)*2;
+#else
         {
             unsigned head=tid/8,key=(tid&7)*2;
+#endif
             size_t at=(size_t)row*64+h0+head;
 #if LIE_GLM53_PV_PRECOMPUTE_PROBS
             *reinterpret_cast<__half2 *>(&probabilities[bank][head][key])=

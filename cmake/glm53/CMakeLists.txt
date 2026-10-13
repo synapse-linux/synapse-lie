@@ -119,6 +119,7 @@ option(LIE_GLM53_PV_PACKED_PROBS "Experimental paired F16 sparse PV probability 
 option(LIE_GLM53_PV_HEAD64 "Experimental shared-value sparse PV for all 64 heads" OFF)
 option(LIE_GLM53_PV_LDS_DOUBLE "Experimental double-buffered sparse PV LDS staging" OFF)
 option(LIE_GLM53_PV_OSPLIT2 "Experimental prefill-only split of the sparse PV output dimension" OFF)
+option(LIE_GLM53_PV_4WAVE_SPLIT4 "Experimental four-wave sparse PV with four output splits and 64-head value reuse" OFF)
 option(LIE_GLM53_PV_PRECOMPUTE_PROBS "Prefill-only shared F16 sparse PV probabilities for output splits" OFF)
 if(LIE_GLM53_MTP AND (NOT LIE_GLM53_BENCH OR NOT LIE_GLM53_BATCH_PREFILL))
   message(FATAL_ERROR "GLM MTP admission requires the owned benchmark and batched target path")
@@ -395,6 +396,12 @@ if(LIE_GLM53_PV_OSPLIT2 AND
    (NOT LIE_GLM53_BATCH_PREFILL OR NOT LIE_GLM53_PV_HEAD64 OR
     NOT LIE_GLM53_PV_LDS_DOUBLE OR NOT LIE_GLM53_PV_PACKED_PROBS))
   message(FATAL_ERROR "Sparse PV output split requires batched prefill, head64, double LDS and packed probabilities")
+endif()
+if(LIE_GLM53_PV_4WAVE_SPLIT4 AND
+   (NOT LIE_GLM53_BATCH_PREFILL OR NOT LIE_GLM53_PV_HEAD64 OR
+    NOT LIE_GLM53_PV_LDS_DOUBLE OR NOT LIE_GLM53_PV_PACKED_PROBS OR
+    LIE_GLM53_PV_OSPLIT2 OR LIE_GLM53_PV_PRECOMPUTE_PROBS))
+  message(FATAL_ERROR "Four-wave sparse PV requires 64-head packed/double prefill and excludes other output splits")
 endif()
 if(LIE_GLM53_PV_PRECOMPUTE_PROBS AND NOT LIE_GLM53_PV_OSPLIT2)
   message(FATAL_ERROR "Shared sparse PV probabilities require output split2")
@@ -702,6 +709,7 @@ if(LIE_GLM53_HIP)
       LIE_GLM53_PV_HEAD64=$<BOOL:${LIE_GLM53_PV_HEAD64}>
       LIE_GLM53_PV_LDS_DOUBLE=$<BOOL:${LIE_GLM53_PV_LDS_DOUBLE}>
       LIE_GLM53_PV_OSPLIT2=$<BOOL:${LIE_GLM53_PV_OSPLIT2}>
+      LIE_GLM53_PV_4WAVE_SPLIT4=$<BOOL:${LIE_GLM53_PV_4WAVE_SPLIT4}>
       LIE_GLM53_PV_PRECOMPUTE_PROBS=$<BOOL:${LIE_GLM53_PV_PRECOMPUTE_PROBS}>)
     target_link_libraries(lie_glm53_qwen_latent PRIVATE lie_glm53)
     target_link_libraries(lie_glm53_gpu PRIVATE lie_glm53_qwen_latent)

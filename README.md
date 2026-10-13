@@ -857,6 +857,11 @@ independent full-model quality acceptance. The separate408-byte ROCr
 LeakSanitizer failure remains preserved and unsuppressed.
 [Original benchmark evidence and graphs](docs/GLM53-LIE-BENCH.md).
 
+The opt-in four-wave GLM sparse-PV prefill trial adapts Kyojin's CTA geometry
+while retaining LIE's original latent format and 64-head value sharing.
+Its GPU-masked gfx1151 build is complete; original-model PP/TG remains unmeasured.
+[Trial and static limits](docs/GLM53-PV-4WAVE.md).
+
 Remaining gates are persistent mixed-phase
 GPU state and cancellation/fault retirement, independent original-model quality,
 fit and unchanged canonical performance after fresh admission. GLM HTTP/tools,
