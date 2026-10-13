@@ -1,0 +1,268 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "binaries": {
+    "candidate": {
+      "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-iq2-pair-bn128-q2-down-bn64-packed-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-fused-decode-mhc-apply-prefill-cfg07a656d51b3f",
+      "bytes": 3704656,
+      "path": "run/glm53-pv-4wave-split4-local-20261013-r1/synapse-lie-bench",
+      "sha256": "72a05e4f3dfc3c93c86ceb34ecf8dfa3f6d53f0123649f85b190c7879d1d281c",
+      "staged_path": "candidate/synapse-lie-bench"
+    },
+    "control": {
+      "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-iq2-pair-bn128-q2-down-bn64-packed-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-fused-decode-mhc-apply-prefill-cfg5382b891024d",
+      "bytes": 3696464,
+      "path": "run/glm53-pv-4wave-control-local-20261013-r1/synapse-lie-bench",
+      "sha256": "456ed80e7b76779d2af53fb28c4b9418624e5337fa79dd67f58e3fb4984194f0",
+      "staged_path": "parent/synapse-lie-bench"
+    }
+  },
+  "binaries_order": "control,candidate,candidate,control",
+  "boot": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "build_pair_config": "config/glm53-pv-4wave-codegen-20261013-r1.json",
+  "build_profile_sha256": "dca404ea557034bbd01432ff2f3eeae4805115e3768e08a60111a138d0abf167",
+  "command_timeout_seconds_each": 900,
+  "commands": [
+    {
+      "argv": [
+        "parent/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "16512",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "300000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/control-a.jsonl"
+      ],
+      "tag": "control-a"
+    },
+    {
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "16512",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "300000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/candidate-a.jsonl"
+      ],
+      "tag": "candidate-a"
+    },
+    {
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "16512",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "300000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/candidate-b.jsonl"
+      ],
+      "tag": "candidate-b"
+    },
+    {
+      "argv": [
+        "parent/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "16512",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "300000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/control-b.jsonl"
+      ],
+      "tag": "control-b"
+    }
+  ],
+  "comparison_limit": "Two original-model requests per arm; evaluate PP and ordinary AR TG separately. Not statistical or long-context qualification; numerical/output-ID checks are diagnostics, not performance vetoes.",
+  "coordination_file": "config/glm53-pv-4wave-core16k-157-20261013-r1-coordination.json",
+  "cpu_limit_celsius": 98,
+  "epoch": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "future_grant": false,
+  "host": "192.168.5.157",
+  "input_preflights": [
+    {
+      "argv": [
+        "parent/synapse-lie-bench",
+        "--build-info"
+      ],
+      "tag": "preflight-control"
+    },
+    {
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--build-info"
+      ],
+      "tag": "preflight-candidate"
+    }
+  ],
+  "inputs": {
+    "build_pair_receipt": {
+      "bytes": 3762,
+      "path": "config/glm53-pv-4wave-codegen-20261013-r1.json",
+      "sha256": "ed732da45d0acc61c66aa371ede70c5dc1aea1443b5eba50ef2be3ceb4ef4d57",
+      "staged_path": "config/glm53-pv-4wave-codegen-20261013-r1.json"
+    },
+    "core16k": {
+      "bytes": 78084,
+      "path": "evidence/glm53-existing-bench-input-16384-r1/physical-ids.json",
+      "physical_ids_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5",
+      "sha256": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+      "staged_path": "physical-ids.json",
+      "token_count": 16384
+    }
+  },
+  "lease": {
+    "device": 53,
+    "inode": 5078770
+  },
+  "minimum_available_memory_bytes": 17179869184,
+  "model_path": "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+  "model_stat": [
+    53,
+    786094,
+    96505816384,
+    1787989371366313995,
+    1787989421761133727,
+    1787939182094821252
+  ],
+  "no_quality_gate": true,
+  "predecessor": {
+    "label": "halo-q2-headless-residual-terminal-20261013-r1",
+    "release_sha256": "75f30ab0d043f9c3e88cd85aec6ec29155afe3d173a079e4400ca1cd026875ae",
+    "retired_groups": [
+      1050920,
+      1050926
+    ],
+    "retired_identities": [
+      {
+        "pid": 1050920,
+        "start_ticks": 44274145
+      },
+      {
+        "pid": 1050926,
+        "start_ticks": 44274172
+      },
+      {
+        "pid": 1050947,
+        "start_ticks": 44274356
+      },
+      {
+        "pid": 1050927,
+        "start_ticks": 44274180
+      },
+      {
+        "pid": 1050941,
+        "start_ticks": 44274256
+      },
+      {
+        "pid": 1051018,
+        "start_ticks": 44275459
+      },
+      {
+        "pid": 1051021,
+        "start_ticks": 44276910
+      },
+      {
+        "pid": 1051087,
+        "start_ticks": 44276986
+      }
+    ],
+    "strong_closure_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-q2-headless-residual-terminal-20261013-r1/strong-closure.json",
+    "strong_closure_sha256": "f84aae654b1742bf29bfd3d283c41a407cd89a8f85d4b9aa2cb8ac2d66d2056d"
+  },
+  "previous_registry_sha256": "322d10786b6c38991ce27ea9a1e4d2d8518150ef23ca4bd7f9b0507c8b06b23b",
+  "review_interpretation": "Canonical original antirez GLM Q2 PP and ordinary AR TG for physical16K C1/chunk2048/TG128/cache0/noMTP. Control uses selected OSPLIT2; candidate uses adapted Kyojin four-wave split4 for sparse PV in prefill only. Decode GPU functions are unchanged. Output-ID and numerical diagnostics are not performance vetoes.",
+  "review_requirements": "Matched Release binaries, GPU-masked build-info, identical physical IDs, four ABBA C1 AR requests, eight2K prefill calls each, cache0, canonical PP/TG timers and actual command exits. No output-ID/numerical performance gate.",
+  "reviewer": "tests/review_glm53_pv_4wave_core16k.py",
+  "reviewer_sha256": "4cf032ae187d579f9a31a846ab7a0f3b312349b3b2acdb6bd9dcfc0deaf04665",
+  "run_id": "glm53-pv-4wave-core16k-157-20261013-r1",
+  "runner": "tools/glm53-incremental-core16k-window.py",
+  "runner_sha256": "9bb41373e4332f2b95d0b9d1c50d8557ed43bca7c621d3f11fe252a967ae3e09",
+  "schema": "synapse-lie.glm53-incremental-core16k-plan.v1",
+  "scope": "Four original antirez GLM Q2 physical16K C1/chunk2048/TG128/cache0/no-MTP ABBA requests comparing selected sparse PV OSPLIT2 against Kyojin-adapted four-wave split4 prefill; original Q2/Q8 weights and one-token decode unchanged. Five original FDs before stage through collection/review/strong closure, release and external verification. No remote build, install, tuning, conversion, service, server, cleanup or future grant.",
+  "source_commit": "f67a7db6",
+  "source_pins": {
+    "cmake/glm53/CMakeLists.txt": "39dd243f0e40fe3715e29f359d3fe2d2712bd3b5ad99fb3f54f8ecb6b611efcc",
+    "cmake/glm53/KyojinCandidate.cmake": "dca404ea557034bbd01432ff2f3eeae4805115e3768e08a60111a138d0abf167",
+    "config/glm53-pv-4wave-codegen-20261013-r1.json": "ed732da45d0acc61c66aa371ede70c5dc1aea1443b5eba50ef2be3ceb4ef4d57",
+    "evidence/glm53-existing-bench-input-16384-r1/physical-ids.json": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+    "src/models/glm53/qwen_latent_prefill.hip.cpp": "d0f06454be4a9ccce9a2b39e8ef5f3706345c0afe4e1adffbcdf69c338baaa23",
+    "tests/review_glm53_pv_4wave_core16k.py": "4cf032ae187d579f9a31a846ab7a0f3b312349b3b2acdb6bd9dcfc0deaf04665",
+    "tools/glm53-audit-pv-4wave-codegen.py": "f3fe529ef0d26ae94ce42c5debe729f9b3a98e27f05a0f240a9984afe25e4c6b",
+    "tools/glm53-incremental-core16k-window.py": "9bb41373e4332f2b95d0b9d1c50d8557ed43bca7c621d3f11fe252a967ae3e09"
+  },
+  "source_sha256": "d0f06454be4a9ccce9a2b39e8ef5f3706345c0afe4e1adffbcdf69c338baaa23",
+  "stage": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-pv-4wave-core16k-157-20261013-r1",
+  "user_authorization_basis": "Standing user request to implement the Kyojin GLM roadmap and benchmark performance on .157 when free. The four-wave sparse PV candidate has matched GPU-masked Release build/codegen evidence; the last Q2 window is strongly closed and released. Fresh five-original-FD/KFD/registry/model admission is mandatory; no future grant.",
+  "window_timeout_seconds": 4800
+}
