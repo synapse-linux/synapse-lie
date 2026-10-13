@@ -182,7 +182,8 @@ __launch_bounds__(kWaves * 32) __global__ void RoutedF16GEMMKernel(
       LIE_GLM53_Q2_DOWN_PACKED_PIPELINE && kQ2 && kScaled &&
       (BN == 48 || (LIE_GLM53_Q2_DOWN_BN64_PACKED && BN == 64));
   constexpr bool kWavePipeline =
-      (kIQ2 && kPair && (BN == 64 || BN == 80 || BN == 128)) ||
+      (kIQ2 && (kPair || (LIE_GLM53_IQ2_SPLIT_PROJECTIONS && BN == 128)) &&
+       (BN == 64 || BN == 80 || BN == 128)) ||
       kPackedQ2Stage;
   constexpr bool kSigned = kQ8 || kIQ2;
   [[maybe_unused]] constexpr bool kKQuant = kType == WeightType::kQ4_K || kQ5K;

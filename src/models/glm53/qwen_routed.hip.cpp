@@ -33,6 +33,9 @@
 #ifndef LIE_GLM53_ROUTED_SMALL_PREP
 #define LIE_GLM53_ROUTED_SMALL_PREP 0
 #endif
+#ifndef LIE_GLM53_IQ2_SPLIT_PROJECTIONS
+#define LIE_GLM53_IQ2_SPLIT_PROJECTIONS 0
+#endif
 
 namespace glm53_qwen_routed {
 enum class WeightType : std::uint32_t {
@@ -127,6 +130,25 @@ __global__ void narrow(const float *input,__half *out,size_t count) {
     const size_t i=size_t(blockIdx.x)*blockDim.x+threadIdx.x;
     if(i<count)out[i]=__float2half_rn(input[i]);
 }
+#if LIE_GLM53_IQ2_SPLIT_PROJECTIONS
+/* Kyojin's projection/activation boundary adapted to original IQ2_XXS.
+ * Gate is written in-place into the existing F32 middle allocation; the
+ * retired expert-output allocation holds up until Q2 down overwrites it. */
+__global__ void split_swiglu(float *gate,const float *up,size_t count) {
+    const size_t i=size_t(blockIdx.x)*blockDim.x+threadIdx.x;
+    if(i>=count)return;
+    const float g=fminf(gate[i],10.0F);
+    const float u=fmaxf(-10.0F,fminf(up[i],10.0F));
+#if LIE_GLM53_ROUTED_FAST_SWIGLU
+    const float exponent=__expf(-g);
+#else
+    const float exponent=expf(-g);
+#endif
+    float value=(g/(1.0F+exponent))*u;
+    asm volatile("" : "+v"(value));
+    gate[i]=value;
+}
+#endif
 static int prepare(hipStream_t stream,const lie_glm53_routed_plan &p,
     const lie_glm53_mmq_routes &r,const void *maps,const float *input,void *scratch) {
     auto at=[&](size_t n){return static_cast<char *>(scratch)+n;};
@@ -289,7 +311,22 @@ extern "C" int lie_glm53_qwen_routed_launch(void *opaque,const lie_glm53_routed_
     auto *inverse=reinterpret_cast<float *>(at(p.inverse_offset));
     hipError_t rc=static_cast<hipError_t>(prepare(stream,p,r,maps,input,scratch));
     if(rc!=hipSuccess)return int(rc);
-    const bool half_mid=LIE_GLM53_IQ2_HALF_MID && p.tokens>16;
+    const bool split_mid=LIE_GLM53_IQ2_SPLIT_PROJECTIONS && p.tokens>16 &&
+        p.pair_tile==128;
+    const bool half_mid=LIE_GLM53_IQ2_HALF_MID && p.tokens>16 && !split_mid;
+#if LIE_GLM53_IQ2_SPLIT_PROJECTIONS
+    if(split_mid) {
+        separate<128>(stream,p,gate,scratch,mid);
+        rc=hipGetLastError();if(rc!=hipSuccess)return int(rc);
+        separate<128>(stream,p,up,scratch,output);
+        rc=hipGetLastError();if(rc!=hipSuccess)return int(rc);
+        const size_t count=size_t(p.assignments)*p.ff;
+        hipLaunchKernelGGL(split_swiglu,dim3((count+255)/256),dim3(256),0,stream,
+            mid,output,count);
+    } else
+#else
+    (void)split_mid;
+#endif
     if(p.pair_tile==16)pair_phase<16>(stream,p,gate,up,half_input,pt,bounds,tokens,slots,mid,half_mid);
     else if(p.pair_tile==48)pair_phase<48>(stream,p,gate,up,half_input,pt,bounds,tokens,slots,mid,half_mid);
 #if LIE_GLM53_IQ2_PAIR_ADAPTIVE
