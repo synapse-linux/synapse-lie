@@ -22,6 +22,10 @@ The saved profile now [attributes Q8 I8 cost by reached shape](config/glm53-q8-s
 An exact-shape original-Q8 BN64 tile measured **455.211→452.356 PP tok/s
 (−0.627%)** at 16K with unchanged AR decode and remains OFF.
 [Matched result](config/glm53-q8-bk4-bn64-core16k-157-20261013-r1-results.json).
+The next isolated original-Q2 down BN64 port assigns two output-row groups
+per wave, adapting Kyojin's activation reuse. It compiles for gfx1151 but
+introduces private scratch traffic and remains OFF until its matched 16K
+prefill result. [Static audit](config/glm53-q2-down-wave4-codegen-20261013-r1.json).
 
 Before the BN128 selection, the GLM candidate composition measured
 **436.074 PP / 13.599 AR TG tok/s** on the original Q2 16K benchmark.

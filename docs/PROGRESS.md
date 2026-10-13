@@ -1,5 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM original-Q2 four-wave ownership screen prepared — 2026-10-13
+
+The selected Q2 down BN64 prefill kernel spends 3.914 s/request in the 16K
+profile. Its eight waves each own one 16-row output group and reuse that
+row's decoded weights over four token tiles. An opt-in, prefill-only four-wave
+variant now assigns two 16-row output groups to each wave, adapting Kyojin's
+activation-fragment reuse while retaining original Q2_K bytes, F32 affine
+coefficients, the packed pipeline and the one-token decode route. GPU-masked
+gfx1151 Release control/candidate builds and bench identities pass. The only
+effective CMake delta is `LIE_GLM53_Q2_DOWN_WAVE4`; all 17 existing device
+symbols keep their resource and opcode sequence. The new body has 161 versus
+97 VGPR, 48 versus 0 private bytes/thread, two scratch loads and four scratch
+stores. This warns of a likely register/lifetime cost. It remains OFF; no
+original-model rate is claimed yet. [Static receipt](../config/glm53-q2-down-wave4-codegen-20261013-r1.json).
+
 ## GLM decode-only wave top-8 selection — 2026-10-13
 
 The current 16K trace identified **0.616 s** in the scalar one-token expert

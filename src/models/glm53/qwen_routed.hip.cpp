@@ -27,6 +27,9 @@
 #ifndef LIE_GLM53_Q2_DOWN_PACKED_PIPELINE
 #define LIE_GLM53_Q2_DOWN_PACKED_PIPELINE 0
 #endif
+#ifndef LIE_GLM53_Q2_DOWN_WAVE4
+#define LIE_GLM53_Q2_DOWN_WAVE4 0
+#endif
 #ifndef LIE_GLM53_ROUTED_SMALL_PREP
 #define LIE_GLM53_ROUTED_SMALL_PREP 0
 #endif
@@ -146,6 +149,15 @@ template<int BN> static void down(hipStream_t stream,const lie_glm53_routed_plan
     const void *w,const __half *input,const float *inverse,const int32_t *tiles,
     const int32_t *bounds,const int32_t *slots,float *out) {
     constexpr int kBM = LIE_GLM53_Q2_DOWN_BM256 ? 256 : 128;
+#if LIE_GLM53_Q2_DOWN_WAVE4
+    if constexpr (BN == 64) {
+        hipLaunchKernelGGL((RoutedF16GEMMKernel<WeightType::kQ2_K,128,64,2,
+                           false,false,true,false,4>),
+            dim3((p.hidden+127)/128,p.down_capacity),dim3(128),0,stream,
+            w,input,tiles,bounds,slots,slots,nullptr,out,nullptr,p.hidden,p.ff,inverse);
+        return;
+    }
+#endif
 #if LIE_GLM53_Q2_HALF_OUTPUT
     /* Reuse the original output allocation, but write only its logical F16
      * prefix. The immediate batch combiner is compiled for that boundary. */

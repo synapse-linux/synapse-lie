@@ -128,8 +128,9 @@ __device__ __forceinline__ void Iq2HalfBytesToHalves(
 #endif
 
 template<WeightType kType, int BM, int BN, int BK, bool kPair = false,
-         bool kPacked = false, bool kScaled = false, bool kStoreHalf = false>
-__launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
+         bool kPacked = false, bool kScaled = false, bool kStoreHalf = false,
+         int kWaves = 8>
+__launch_bounds__(kWaves * 32) __global__ void RoutedF16GEMMKernel(
     const void* __restrict__ w,
     const std::conditional_t<kType == WeightType::kQ2_K && !kScaled, float,
                              __half>* __restrict__ x,
@@ -140,12 +141,18 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
     const float* __restrict__ swiglu_gate, float* __restrict__ out,
     __half* __restrict__ out_half, std::size_t m, std::size_t k,
     const void* __restrict__ w_up) {
-  static_assert(BM == 128 || BM == 256, "eight waves, 16-row tiles");
+  static_assert(BM == 128 || BM == 256, "16-row wave tiles");
+  static_assert(kWaves == 8 ||
+                    (kWaves == 4 && kType == WeightType::kQ2_K &&
+                     BM == 128 && BN == 64 && kScaled),
+                "four-wave ownership is isolated to Q2 down BN64");
   static_assert(!kPair || BM == 128 || BM == 256);
   static_assert(BN % 16 == 0 && BN / 16 <= 8);
   static_assert(BK == 2, "one stage is one 32-byte Q4_K nibble group");
   constexpr int kTokTiles = BN / 16;
-  constexpr int kWaveRowTiles = BM / 128;  // 16-row tiles per wave
+  constexpr int kThreads = kWaves * 32;
+  constexpr int kRowStride = kWaves * 16;
+  constexpr int kWaveRowTiles = BM / kRowStride;
   constexpr bool kQ5 = kType == WeightType::kQ5_1;
   constexpr bool kQ5K = kType == WeightType::kQ5_K;
   constexpr bool kQ8 = kType == WeightType::kQ8_0;
@@ -242,7 +249,7 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
   uint4 f_header[kWaveRowTiles];
 #pragma unroll
   for (int u = 0; u < kWaveRowTiles; ++u) {
-    const int flat_row = (tid >> 1) + (u * 128);
+    const int flat_row = (tid >> 1) + (u * kRowStride);
     const int r = r_block + (kPair ? flat_row % kRows : flat_row);
     f_live[u] = r < m_i;
     const std::uint8_t* weights = w_expert;
@@ -296,21 +303,22 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
   std::uint32_t f_high[kWaveRowTiles];
   std::uint32_t f_dm[kWaveRowTiles];  ///< Q5_1: d | m; Q8_0: d
   int f_sb32[kWaveRowTiles];          ///< Q4_K: the K block in its superblock
-  constexpr int kActFetch = BN <= 64 ? 2 : 4;
+  constexpr int kActFetch = kWaves == 4 ? 4 : (BN <= 64 ? 2 : 4);
   uint4 a_data[kActFetch];
   uint4 a_residual[kActFetch];
 
   // Activation fetch: BN tokens x (BK * 64) bytes per stage in 16-byte
-  // chunks, eight per token; each thread fetches consecutive 256-chunk
-  // strides, up to four for a 128-token tile.
+  // chunks, eight per token; each thread fetches consecutive block-wide
+  // strides, up to four for the selected 128-token or four-wave 64-token tile.
   constexpr int kActChunks = BN * BK * 4;
-  static_assert(kActChunks <= kActFetch * 256);
+  static_assert(kActChunks <= kActFetch * kThreads);
   using Activation = std::conditional_t<kResidual, float, __half>;
-  const Activation* a_src[kActFetch];
-  int a_slot[kActFetch];
+  const Activation* a_src[kWaves == 4 ? 1 : kActFetch];
+  std::int32_t a_index[kWaves == 4 ? kActFetch : 1];
+  int a_slot[kWaves == 4 ? 1 : kActFetch];
 #pragma unroll
   for (int i = 0; i < kActFetch; ++i) {
-    const int chunk = tid + (i * 256);
+    const int chunk = tid + (i * kThreads);
     const int t = chunk / (BK * 4);
     const int sub = chunk % (BK * 4);
     const int c_row = t_local + t;
@@ -318,14 +326,20 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
                               c_row < bucket_rows)
                                  ? rows_in[bucket_begin + c_row]
                                  : -1;
-    a_src[i] = src >= 0 ? x + (static_cast<std::size_t>(src) * k) + (sub * 8)
-                        : nullptr;
+    if constexpr (kWaves == 4)
+      a_index[i] = src;
+    else
+      a_src[i] = src >= 0 ? x + (static_cast<std::size_t>(src) * k) + (sub * 8)
+                          : nullptr;
     // s_act[(kb * 4 + quarter) * kActStride + t]
     // Paired IQ2 and scaled Q2 skip complete 16-row tail tiles in the WMMA
     // loop. Their zero activations are never read, so the optional prefill
     // experiment avoids writing them into LDS on every K stage.
 #if LIE_GLM53_ROUTED_SKIP_PADDED_ACT
-    if constexpr ((kPair || ((kQ5 || kQ8 || kQ2) && BN >= 48)) &&
+    if constexpr (kWaves == 4) {
+      // The slot follows from the lane and the uniform tile bound. Recreate
+      // it at commit instead of carrying four live per-thread slots.
+    } else if constexpr ((kPair || ((kQ5 || kQ8 || kQ2) && BN >= 48)) &&
                   kTokTiles > 1) {
       a_slot[i] = (chunk < kActChunks && c_row < bucket_rows)
                       ? (sub * kActStride) + t
@@ -335,7 +349,8 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
       a_slot[i] = chunk < kActChunks ? (sub * kActStride) + t : -1;
     }
 #else
-    a_slot[i] = chunk < kActChunks ? (sub * kActStride) + t : -1;
+    if constexpr (kWaves != 4)
+      a_slot[i] = chunk < kActChunks ? (sub * kActStride) + t : -1;
 #endif
   }
 
@@ -531,12 +546,21 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
   const auto fetch_activations = [&](int kb0) {
 #pragma unroll
     for (int i = 0; i < kActFetch; ++i) {
+      const Activation* source;
+      if constexpr (kWaves == 4) {
+        const int sub = (tid + i * kThreads) % (BK * 4);
+        source = a_index[i] >= 0
+                     ? x + static_cast<std::size_t>(a_index[i]) * k + sub * 8
+                     : nullptr;
+      } else {
+        source = a_src[i];
+      }
       if constexpr (kResidual && kPacked) {
         // Eight existing 32-bit slots hold (half high, scaled half residual).
         // Read each slot once; extracting halves replaces repeated conversion
         // of the same F32 activation in every output-row block.
         const auto* packed = reinterpret_cast<const uint4*>(
-            a_src[i] != nullptr ? a_src[i] + kb0 * 32 : nullptr);
+            source != nullptr ? source + kb0 * 32 : nullptr);
         const uint4 a = packed ? packed[0] : make_uint4(0u, 0u, 0u, 0u);
         const uint4 b = packed ? packed[1] : make_uint4(0u, 0u, 0u, 0u);
         const auto high = [](uint4 v) {
@@ -555,7 +579,7 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
 #pragma unroll
         for (int v = 0; v < 8; ++v) {
           const float value =
-              a_src[i] != nullptr ? a_src[i][kb0 * 32 + v] : 0.0F;
+              source != nullptr ? source[kb0 * 32 + v] : 0.0F;
           hi[v] = __float2half_rn(value);
           // Scale the residual to retain small/subnormal activations.
           lo[v] = __float2half_rn((value - __half2float(hi[v])) * 4096.0F);
@@ -563,8 +587,8 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
         __builtin_memcpy(&a_data[i], hi, 16);
         __builtin_memcpy(&a_residual[i], lo, 16);
       } else {
-        a_data[i] = a_src[i] != nullptr
-                        ? *reinterpret_cast<const uint4*>(a_src[i] + (kb0 * 32))
+        a_data[i] = source != nullptr
+                        ? *reinterpret_cast<const uint4*>(source + (kb0 * 32))
                         : make_uint4(0u, 0u, 0u, 0u);
       }
     }
@@ -575,7 +599,7 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
         kIQ2PrefetchDepth2 ? ((kb0 / BK) & (kIQ2PrefetchSlots - 1)) : 0;
 #pragma unroll
     for (int u = 0; u < kWaveRowTiles; ++u) {
-      const int row = (tid >> 1) + (u * 128);
+      const int row = (tid >> 1) + (u * kRowStride);
       std::uint32_t scale_bias = 0;
 #if LIE_GLM53_IQ2_COMPACT_PREFETCH
       if constexpr (kIQ2) {
@@ -693,10 +717,20 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
     auto *target = s_act + bank * (kActPlaneBytes / 16);
 #pragma unroll
     for (int i = 0; i < kActFetch; ++i) {
-      if (a_slot[i] >= 0) {
-        target[a_slot[i]] = a_data[i];
+      int slot;
+      if constexpr (kWaves == 4) {
+        const int chunk = tid + i * kThreads;
+        const int t = chunk / (BK * 4);
+        const int sub = chunk % (BK * 4);
+        slot = chunk < kActChunks && t_local + t < bucket_rows
+                   ? sub * kActStride + t : -1;
+      } else {
+        slot = a_slot[i];
+      }
+      if (slot >= 0) {
+        target[slot] = a_data[i];
         if constexpr (kResidual)
-          target[kActPlaneBytes / 16 + a_slot[i]] = a_residual[i];
+          target[kActPlaneBytes / 16 + slot] = a_residual[i];
       }
     }
   };
@@ -720,7 +754,7 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
     if constexpr (!kSigned && !kQ2) {
 #pragma unroll
       for (int u = 0; u < kWaveRowTiles; ++u) {
-        const int row = (wave_id * 16) + (u * 128) + sub_lane;
+        const int row = (wave_id * 16) + (u * kRowStride) + sub_lane;
 #pragma unroll
         for (int c = 0; c < BK; ++c) {
           raw[u][c] = s_codes[swizzle(row, c)];
@@ -733,7 +767,7 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
       v16h a_hi[kWaveRowTiles];
 #pragma unroll
       for (int u = 0; u < kWaveRowTiles; ++u) {
-        const int row = (wave_id * 16) + (u * 128) + sub_lane;
+        const int row = (wave_id * 16) + (u * kRowStride) + sub_lane;
         const __half2 sb =
             kQ2 ? __float2half2_rn(0.0F)
                 : __builtin_bit_cast(__half2, s_scale[(kb * BM) + row]);
@@ -1002,7 +1036,7 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
       if (j >= live_tok_tiles) continue;
 #pragma unroll
       for (int u = 0; u < kWaveRowTiles; ++u) {
-        float* scratch = base + (u * projection_row_tiles + wave_id) * plane;
+        float* scratch = base + (u * kWaves + wave_id) * plane;
 #pragma unroll
         for (int l = 0; l < 8; ++l) {
           scratch[sub_lane * stride + 2 * l + half_id] = acc[u][j][l];
@@ -1010,8 +1044,8 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
       }
       __syncthreads();
 #pragma unroll
-      for (int unit = 0; unit < kRows / 32; ++unit) {
-        const int flat = (unit * 256 + tid) * 2;
+      for (int unit = 0; unit < 16 * kRows / (kThreads * 2); ++unit) {
+        const int flat = (unit * kThreads + tid) * 2;
         const int t = t_local + j * 16 + flat / kRows;
         const int r = flat % kRows;
         if (t < bucket_rows && r_block + r < m_i) {
@@ -1097,13 +1131,13 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
         for (int u = 0; u < kWaveRowTiles; ++u) {
 #pragma unroll
           for (int l = 0; l < 8; ++l)
-            scratch[sub_lane * stride + wave_id * 16 + u * 128 + 2 * l +
+            scratch[sub_lane * stride + wave_id * 16 + u * kRowStride + 2 * l +
                     half_id] = acc[u][j][l];
         }
         __syncthreads();
 #pragma unroll
-        for (int round = 0; round < 16 * BM / (256 * 2); ++round) {
-          const unsigned flat = (round * 256 + tid) * 2;
+        for (int round = 0; round < 16 * BM / (kThreads * 2); ++round) {
+          const unsigned flat = (round * kThreads + tid) * 2;
           const unsigned tr = flat / BM, row = flat % BM;
           const unsigned t = t_local + j * 16 + tr, r = r_block + row;
           if (t < unsigned(bucket_rows) && r < m) {
@@ -1143,7 +1177,7 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
   float* tile_scratch = reinterpret_cast<float*>(lds) + (wave_id * 256);
 #pragma unroll
   for (int u = 0; u < kWaveRowTiles; ++u) {
-    const int r0 = r_block + (wave_id * 16) + (u * 128);
+    const int r0 = r_block + (wave_id * 16) + (u * kRowStride);
 #pragma unroll
     for (int j = 0; j < kTokTiles; ++j) {
 #pragma unroll

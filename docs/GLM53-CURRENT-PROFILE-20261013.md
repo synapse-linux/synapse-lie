@@ -13,10 +13,10 @@ verified against the archive and pinned local inputs.
 
 | Prefill kernel family | Mean seconds/request | Share of 35.843 s kernel sum | Next Kyojin transfer to test on original blocks |
 | --- | ---: | ---: | --- |
-| Routed IQ2_XXS gate/up | 6.394 | 17.8% | Reuse original-format weight and activation fragments across expert output rows; inspect register/load scheduling at the reached BN128 tile. |
+| Routed IQ2_XXS gate/up | 6.394 | 17.8% | The selected BN128 tile already reuses each decoded row's weights across eight token tiles. Inspect decoder work and register/load scheduling before changing its ownership. |
 | Dense Q8_0 I8 WMMA | 4.431 | 12.4% | Tune actual M/N/K shapes and block-scale reuse, including packing cost. |
 | DSA sparse PV | 4.044 | 11.3% | Reuse value fragments across heads/queries and reduce LDS/probability traffic beyond the already selected double buffer. |
-| Routed Q2_K down | 3.914 | 10.9% | Adapt Kyojin's output-tile ownership and activation reuse to the selected packed BN64 original-Q2_K reader. |
+| Routed Q2_K down | 3.914 | 10.9% | Adapt Kyojin's two-output-row-group wave ownership to the selected packed BN64 original-Q2_K reader; check scratch traffic as well as the full request. |
 | Flash chunk KDA | 3.891 | 10.9% | Target `finish` (about 1.156 s) and the intra/off inverse (about 1.022 s) with fewer intermediate passes. |
 | mHC and normalization | 2.958 | 8.3% | Remove remaining prefill materialization after the selected apply→mix route. |
 | Q4_K projections | 2.789 | 7.8% | Adapt load/unpack scheduling to the original Q4_K role; retain its weight format. |
@@ -70,6 +70,18 @@ traffic; that mechanism follows the launch geometry and has not been
 separately measured with memory counters. WM2/WN4 has only static evidence
 and remains OFF as well. The next Q8 candidate must reduce weight/activation
 traffic or useful WMMA work rather than only lower per-CTA registers.
+
+The routed IQ2 and Q2 paths already decode each output row once per K stage
+and reuse the resulting register fragment over the token tiles: eight for the
+selected IQ2 BN128, four for Q2 BN64. Distinct output rows have distinct
+weights, so the remaining Kyojin transfer is **activation-fragment reuse
+across two output-row groups per wave**, plus a different global/LDS schedule.
+An opt-in four-wave Q2 down BN64 port now implements that ownership without
+changing original Q2_K bytes or the AR decode path. Its local gfx1151 build
+has 161 versus 97 VGPR and 48 versus 0 private bytes per thread; ISA contains
+two scratch loads and four scratch stores. This is a static warning, not a
+speed measurement. It remains OFF pending a matched original-model test.
+[Codegen audit](../config/glm53-q2-down-wave4-codegen-20261013-r1.json).
 
 The wave top-8 router now costs **0.00857 s for 336 calls** in these traces.
 The older 428.6 tok/s binary spent 1.054 s in its scalar prefill router.

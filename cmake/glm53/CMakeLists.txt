@@ -80,6 +80,7 @@ option(LIE_GLM53_IQ2_PAIR_ADAPTIVE "Experimental device-side per-expert IQ2 tile
 option(LIE_GLM53_Q2_DOWN_BM256 "Experimental two-output-tile Q2 down GEMM" OFF)
 option(LIE_GLM53_Q2_DOWN_PACKED_PIPELINE "Experimental packed Q2 down weights with wave-private staging" OFF)
 option(LIE_GLM53_Q2_DOWN_BN64_PACKED "Experimental BN64 Q2 down with the selected packed-weight pipeline" OFF)
+option(LIE_GLM53_Q2_DOWN_WAVE4 "Experimental four-wave Q2 down BN64 with two output-row groups per wave" OFF)
 option(LIE_GLM53_Q2_HALF_OUTPUT "Experimental F16 routed Q2 output and ordered combine" OFF)
 option(LIE_GLM53_ROUTED_SKIP_PADDED_ACT "Experimental omission of unused routed activation LDS stores" OFF)
 option(LIE_GLM53_ROUTED_SMALL_PREP "Compact one- to three-token routed rows in the bounds CTA" OFF)
@@ -271,6 +272,10 @@ endif()
 if(LIE_GLM53_Q2_DOWN_BN64_PACKED AND
    (NOT LIE_GLM53_Q2_DOWN_PACKED_PIPELINE OR LIE_GLM53_Q2_DOWN_BM256))
   message(FATAL_ERROR "BN64 Q2 down requires the packed pipeline and BM128 rows")
+endif()
+if(LIE_GLM53_Q2_DOWN_WAVE4 AND
+   (NOT LIE_GLM53_Q2_DOWN_BN64_PACKED OR LIE_GLM53_Q2_HALF_OUTPUT))
+  message(FATAL_ERROR "Four-wave Q2 down requires packed BN64 and F32 output")
 endif()
 if(LIE_GLM53_Q2_HALF_OUTPUT AND NOT LIE_GLM53_BATCH_PREFILL)
   message(FATAL_ERROR "Routed Q2 F16 output requires explicit batched prefill")
@@ -499,6 +504,7 @@ if(LIE_GLM53_HIP)
       LIE_GLM53_Q2_DOWN_BM256=$<BOOL:${LIE_GLM53_Q2_DOWN_BM256}>
       LIE_GLM53_Q2_DOWN_PACKED_PIPELINE=$<BOOL:${LIE_GLM53_Q2_DOWN_PACKED_PIPELINE}>
       LIE_GLM53_Q2_DOWN_BN64_PACKED=$<BOOL:${LIE_GLM53_Q2_DOWN_BN64_PACKED}>
+      LIE_GLM53_Q2_DOWN_WAVE4=$<BOOL:${LIE_GLM53_Q2_DOWN_WAVE4}>
       LIE_GLM53_Q2_HALF_OUTPUT=$<BOOL:${LIE_GLM53_Q2_HALF_OUTPUT}>
       LIE_GLM53_ROUTED_SKIP_PADDED_ACT=$<BOOL:${LIE_GLM53_ROUTED_SKIP_PADDED_ACT}>
       LIE_GLM53_ROUTED_SMALL_PREP=$<BOOL:${LIE_GLM53_ROUTED_SMALL_PREP}>
