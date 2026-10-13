@@ -14,6 +14,25 @@
       "sha256": "e6948ec9f22be0163f6a1a3d58209a856c0c188824c3b3138b157fa3e22c3230"
     }
   },
+  "function_isolation": {
+    "added_exact_bk4_sixteen_wave_variants": 2,
+    "candidate_functions": 12,
+    "changed_common_function_bodies": 0,
+    "common_function_bodies_identical": 10,
+    "control_functions": 12,
+    "max_flat_workgroup_size": {
+      "candidate": {
+        "f32_output": 512,
+        "half_output": 512
+      },
+      "control": {
+        "f32_output": 256,
+        "half_output": 256
+      }
+    },
+    "method": "Extract gfx1151 HIP bundle with llvm-objdump --offloading; hash .symtab STT_FUNC bodies from ELF sections by mangled symbol name.",
+    "removed_exact_bk4_eight_wave_variants": 2
+  },
   "kernels": {
     "f32_output": {
       "candidate": {

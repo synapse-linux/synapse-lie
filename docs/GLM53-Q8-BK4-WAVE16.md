@@ -29,6 +29,9 @@ instructions per wave fall 64→32; there are twice as many waves, so this is
 reduce residency or increase scheduling cost. Compilation and these static
 figures establish neither GPU launch feasibility nor performance or numerical
 equivalence.
+The extracted gfx1151 images have ten byte-identical common device functions;
+only the two BK4 F32/F16 variants are replaced. Their declared maximum CTA
+size changes from 256 to 512 threads.
 
 Next: after the current Q2 `.157` window strongly closes, run a frozen original-Q2
 16K C1/chunk2048/TG128/cache0/no-MTP ABBA pair with identical physical token

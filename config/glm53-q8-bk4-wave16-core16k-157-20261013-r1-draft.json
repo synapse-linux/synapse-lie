@@ -168,9 +168,9 @@
   ],
   "inputs": {
     "build_pair_receipt": {
-      "bytes": 5918,
+      "bytes": 6541,
       "path": "config/glm53-q8-bk4-wave16-codegen-20261013-r1.json",
-      "sha256": "0fe3229d1e70b2179b75595bf7c3a10b28a2f04a094295bda8dbf549d371ceba",
+      "sha256": "5ad6744929cb82b1d2c13fb02ce155e98a0880a76f8f1316eae60a4b64639b48",
       "staged_path": "config/glm53-q8-bk4-wave16-codegen-20261013-r1.json"
     },
     "core16k": {
@@ -204,7 +204,7 @@
   "review_interpretation": "Canonical original antirez GLM Q2 PP and ordinary AR TG for physical16K C1/chunk2048/TG128/cache0/noMTP. Only exact BK4 original-Q8 dense prefill wave ownership changes; unchanged-path AR TG is a guard, not a claimed gain. Output-ID and numerical diagnostics are not performance vetoes.",
   "review_requirements": "Matched Release binaries, GPU-masked build-info, identical physical IDs, four ABBA C1 AR requests, eight 2K prefill calls each, cache0, canonical PP/TG timers and actual command exits. Verify original-Q8 F32 and F16 codegen resource receipts; no output-ID/numerical performance gate.",
   "reviewer": "tests/review_glm53_q8_bk4_wave16_core16k.py",
-  "reviewer_sha256": "cb6dd71088f5d68acbc7eb15847ee3994c6c61f53e8b88403fda065fe5ae937f",
+  "reviewer_sha256": "8d9acee6e625f3b92b53c3d29ff3da2b290d1188410d244fa7dbe2d932d53d1f",
   "run_id": "glm53-q8-bk4-wave16-core16k-157-20261013-r1",
   "runner": "tools/glm53-incremental-core16k-window.py",
   "runner_sha256": "9bb41373e4332f2b95d0b9d1c50d8557ed43bca7c621d3f11fe252a967ae3e09",
@@ -214,11 +214,11 @@
   "source_pins": {
     "cmake/glm53/CMakeLists.txt": "553648cb1008dbab4fa9d7b33a442be6c343361c8d7b28850fa87a07d3ea1291",
     "cmake/glm53/KyojinCandidate.cmake": "ca6697ed06a25a525f83d942fc66945fc7abe9f6e3d0550f34d6af9e7c9a90bf",
-    "config/glm53-q8-bk4-wave16-codegen-20261013-r1.json": "0fe3229d1e70b2179b75595bf7c3a10b28a2f04a094295bda8dbf549d371ceba",
+    "config/glm53-q8-bk4-wave16-codegen-20261013-r1.json": "5ad6744929cb82b1d2c13fb02ce155e98a0880a76f8f1316eae60a4b64639b48",
     "evidence/glm53-existing-bench-input-16384-r1/physical-ids.json": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
     "src/models/glm53/qwen_dense.hip.cpp": "0d5a2cf15aa5b44e531b119b4290608b369e4c4e83e956c1a486c4b22c75cd7c",
     "src/models/glm53/w8a8_port.hip.inc": "1782f759f58077eb4ef2cd4ca7e21da122feedb6ef0b5d03d05d2d8b8ab8bca6",
-    "tests/review_glm53_q8_bk4_wave16_core16k.py": "cb6dd71088f5d68acbc7eb15847ee3994c6c61f53e8b88403fda065fe5ae937f",
+    "tests/review_glm53_q8_bk4_wave16_core16k.py": "8d9acee6e625f3b92b53c3d29ff3da2b290d1188410d244fa7dbe2d932d53d1f",
     "tools/glm53-incremental-core16k-window.py": "9bb41373e4332f2b95d0b9d1c50d8557ed43bca7c621d3f11fe252a967ae3e09"
   },
   "source_sha256": "1782f759f58077eb4ef2cd4ca7e21da122feedb6ef0b5d03d05d2d8b8ab8bca6",

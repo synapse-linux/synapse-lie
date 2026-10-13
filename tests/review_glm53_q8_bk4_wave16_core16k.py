@@ -20,6 +20,15 @@ def main():
     receipt = read_json(plan["build_pair_config"])
     if receipt["option_delta"] != {"LIE_GLM53_Q8_BK4_WAVE16": ["OFF", "ON"]}:
         raise ValueError("build receipt does not isolate the planned Q8 tile switch")
+    isolation = receipt["function_isolation"]
+    if (isolation["common_function_bodies_identical"] != 10 or
+            isolation["changed_common_function_bodies"] != 0 or
+            isolation["removed_exact_bk4_eight_wave_variants"] != 2 or
+            isolation["added_exact_bk4_sixteen_wave_variants"] != 2 or
+            isolation["max_flat_workgroup_size"] != {
+                "control": {"f32_output": 256, "half_output": 256},
+                "candidate": {"f32_output": 512, "half_output": 512}}):
+        raise ValueError("saved Q8 device functions are not isolated to BK4")
     for output in ("f32_output", "half_output"):
         pair = receipt["kernels"][output]
         if pair["control"]["kernel"]["function_sha256"] == pair["candidate"]["kernel"]["function_sha256"]:
