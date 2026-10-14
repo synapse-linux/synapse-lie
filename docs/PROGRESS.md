@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## One C17 startup options gate — October 14, 2026
+
+`src/core_config.c` now owns the default core/prefill options and the shared
+startup check for context, chunk/capacity, active rows, model dependency,
+SSD bounds, MTP, vision and compiled cache policy. The server, native core
+bench and core constructor call this gate. A management-only server may omit
+the model; a model-dependent feature cannot. Bench `--build-info` and profile
+`--config-check` remain read-only diagnostics before model admission.
+
+Focused default and ASan/UBSan startup, core prefill, frontend profile and
+synthetic bench tests pass. This removes duplicated host admission rules; it
+does not replace model-specific capability checks after provider load or prove
+original-weight performance.
+
 ## Core benchmark and server policy parity — October 14, 2026
 
 The native core benchmark now applies the same model-wide loop and generation

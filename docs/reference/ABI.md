@@ -1293,6 +1293,12 @@ Gufo types, private-field access and HIP copy operations stay inside the adapter
 
 `lie_core_options_init` defaults RAM retention to 4 GiB. The appended
 `prefix_cache_bytes` option is an explicit byte budget; zero disables retention.
+`lie_core_options_check` is the shared, side-effect-free startup gate for the
+server, native bench and core constructor. It validates generic geometry,
+prefill ABI, storage bounds and compiled MTP/vision/cache availability, and
+returns a typed problem code. `model_optional` is only for a management-only
+server; MTP, vision and SSD still require a model. Model-specific capabilities
+remain a separate check after provider admission.
 All consumers of this experimental static core API must be rebuilt together.
 Backend state capability is explicit; missing support with RAM enabled refuses
 readiness. Model-open domains prohibit cross-instance/restart restores. SSD

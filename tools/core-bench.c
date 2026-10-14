@@ -799,7 +799,6 @@ int lie_core_bench_main(int argc,char **argv) {
         seen|=bit;
     }
     if(prefill.capacity_tokens&&chunk>prefill.capacity_tokens)goto usage;
-    if(mtp_drafts&&!mtp)goto usage;
     if(steering_supplied&&!steering.file)goto usage;
     if(plan_path&&(!steering.file||probe||!read_schedule(plan_path,steps,&plan)))goto usage;
     if(request.generation.temperature>0&&request.generation.seed<0)goto usage;
@@ -813,10 +812,7 @@ int lie_core_bench_main(int argc,char **argv) {
            users!=(live?2u:1u)||(live&&(cache_mib||ssd.directory))||
            (!live&&(disk?(cache_mib||!ssd.directory):(!cache_mib||ssd.directory))))goto usage;
     }
-    if(mtp&&(!LIE_MTP||!*mtp))goto usage;
-    if((ssd.directory&&(*ssd.directory!='/'||!ssd.quota_bytes||!ssd.staging_bytes))||
-       (!ssd.directory&&(ssd.quota_bytes||ssd.staging_bytes)))goto usage;
-    if((encoder||image_path)&&(!LIE_VISION||!encoder||!*encoder||!image_path||!*image_path||!prompt_path))goto usage;
+    if((encoder||image_path)&&(!encoder||!image_path||!*image_path||!prompt_path))goto usage;
     lie_core_options options;lie_core_options_init(&options);
     options.model_path=model;options.context=context;options.vision_model_path=encoder;
     options.mtp_model_path=mtp;options.mtp_draft_tokens=mtp_drafts;
@@ -879,6 +875,7 @@ int lie_core_bench_main(int argc,char **argv) {
     number(identity,"progress_interval_ms",progress_ms);
     json_object_object_add(identity,"diagnostics_enabled",json_object_new_boolean(diagnostics));
     if(build_info)return emit(stdout,identity)?0:1;
+    if(lie_core_options_check(&options,&prefill,false)!=LIE_CORE_OPTIONS_OK){json_object_put(identity);goto usage;}
     if(!model||!*model||!output||!*output||!!prompt_path==!!tokens_path||tg>=context){json_object_put(identity);goto usage;}
     request.max_tokens=tg;
     size_t bytes=0;char *data=read_input(prompt_path?prompt_path:tokens_path,&bytes);int32_t *ids=NULL;

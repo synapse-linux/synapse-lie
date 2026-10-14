@@ -1866,10 +1866,6 @@ static void *work(void *arg) {
     pthread_mutex_lock(&w->gate); w->info.cache=w->cache.info;w->info.state=LIE_STOPPED; pthread_mutex_unlock(&w->gate);
     signal_fd(w->notice); return NULL;
 }
-void lie_core_options_init(lie_core_options *o){
-    if(o){*o=(lie_core_options){.context=4096,.chunk=LIE_PREFILL_DEFAULT_CHUNK,.max_active=1,.mtp_draft_tokens=0,.prefix_cache_bytes=LIE_PREFIX_CACHE_DEFAULT_BYTES};
-        lie_cache_policy_init(&o->cache_policy);o->cache_policy.enabled=LIE_DS4_CACHE_POLICY!=0;}
-}
 void lie_generation_policy_init(lie_generation_policy *p) {
   if (p)
     *p = (lie_generation_policy){
@@ -1964,9 +1960,6 @@ lie_status lie_core_generation_policy_snapshot(lie_core *w,
   *p = w->generation_policy;
   pthread_mutex_unlock(&w->gate);
   return LIE_OK;
-}
-void lie_prefill_options_init(lie_prefill_options *o){
-    if(o)*o=(lie_prefill_options){.abi_version=LIE_PREFILL_ABI,.struct_bytes=sizeof(*o)};
 }
 void lie_prefill_info_init(lie_prefill_info *o){
     if(o)*o=(lie_prefill_info){.abi_version=LIE_PREFILL_ABI,.struct_bytes=sizeof(*o)};
@@ -2068,19 +2061,10 @@ lie_status lie_job_prefill_snapshot(lie_job *j,lie_prefill_info *out,lie_error *
 }
 lie_core *lie_core_create_prefill(const lie_core_options *o,const lie_prefill_options *prefill,
                                   const lie_steering_model_options *steering) {
-    if(prefill&&(prefill->abi_version!=LIE_PREFILL_ABI||prefill->struct_bytes!=sizeof(*prefill)))return NULL;
-    const uint32_t capacity=prefill&&prefill->capacity_tokens?prefill->capacity_tokens:o?o->chunk:0;
-    if(!capacity||capacity>LIE_PREFILL_MAX_CHUNK)return NULL;
-    if (!o || !o->model_path || !*o->model_path || o->context<128 || o->context>LIE_CORE_MAX_CONTEXT ||
-        !o->chunk || o->chunk>capacity || !o->max_active || o->max_active>LIE_DECODE_MAX_ROWS ||
-        !lie_rope_profile_name(o->rope_profile)) return NULL;
-    if(!LIE_DS4_CACHE_POLICY&&o->cache_policy.enabled)return NULL;
+    if(lie_core_options_check(o,prefill,false)!=LIE_CORE_OPTIONS_OK)return NULL;
+    const uint32_t capacity=prefill&&prefill->capacity_tokens?prefill->capacity_tokens:o->chunk;
     /* Prefix support is model-specific and checked after capability admission.
      * A provider without predictor state may run only with caches disabled. */
-    if(o->mtp_draft_tokens&&!o->mtp_model_path)return NULL;
-    if(o->mtp_model_path&&(!LIE_MTP||!*o->mtp_model_path||
-       o->mtp_draft_tokens>LIE_MTP_MAX_DRAFT))return NULL;
-    if(o->vision_model_path&&(!LIE_VISION||!*o->vision_model_path))return NULL;
     if(steering&&(!LIE_DIRECTIONAL_STEERING||steering->abi_version!=LIE_STEERING_MODEL_ABI||
        steering->struct_bytes!=sizeof(*steering)||!steering->file||!*steering->file||!steering->vector_budget_bytes||
        steering->defaults.abi_version!=LIE_STEERING_POLICY_ABI||steering->defaults.struct_bytes!=sizeof(steering->defaults)||
@@ -2109,9 +2093,8 @@ lie_core *lie_core_create_prefill(const lie_core_options *o,const lie_prefill_op
         w->steering_options=*steering;w->steering_options.file=w->steering_path;}
     if(o->ssd.directory){
         w->ssd_path=strdup(o->ssd.directory);w->options.ssd.directory=w->ssd_path;
-        if(!w->ssd_path||*w->ssd_path!='/'||o->ssd.quota_bytes<4096||o->ssd.staging_bytes<32768||
-           o->ssd.quota_bytes>INT64_MAX||o->ssd.staging_bytes>SIZE_MAX)goto fail;
-    }else if(o->ssd.quota_bytes||o->ssd.staging_bytes)goto fail;
+        if(!w->ssd_path)goto fail;
+    }
     lie_prefix_cache_init(&w->cache,o->prefix_cache_bytes);w->info.cache=w->cache.info;w->info.cache_policy=o->cache_policy;
     atomic_init(&w->stop,false);
     if (!w->path) goto fail;

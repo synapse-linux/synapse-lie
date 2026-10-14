@@ -50,6 +50,8 @@ parser and both apply loop and generation policies to `lie_core`. Benchmark
 identity and comparison include loop and reasoning policies. Matching raw-ID and HTTP
 message inputs, reasoning, multi-choice, state and feature capability gates
 still need their separate parity witnesses; this is not completion of phase 3.
+`src/core_config.c` now holds their shared startup options gate and defaults;
+provider-specific capability admission still belongs to the owner after load.
 
 ## How each change is accepted
 

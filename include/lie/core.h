@@ -111,6 +111,21 @@ typedef struct {
 } lie_core_options;
 /* RAM enabled by default; independent SSD persistence is opt-in. */
 void lie_core_options_init(lie_core_options *);
+typedef enum {
+    LIE_CORE_OPTIONS_OK,
+    LIE_CORE_OPTIONS_LIMITS,
+    LIE_CORE_OPTIONS_MODEL,
+    LIE_CORE_OPTIONS_STORAGE,
+    LIE_CORE_OPTIONS_MTP,
+    LIE_CORE_OPTIONS_VISION,
+    LIE_CORE_OPTIONS_CACHE_POLICY
+} lie_core_options_problem;
+/* Shared startup gate for the server, native bench and core constructor.
+ * Management-only servers may omit a model; dependent features still require
+ * one. This does not inspect files or admit model-specific capabilities. */
+lie_core_options_problem lie_core_options_check(const lie_core_options *,
+                                                const lie_prefill_options *,
+                                                bool model_optional);
 #define LIE_GENERATION_POLICY_ABI 2u
 typedef struct {
   uint32_t abi_version, struct_bytes, max_output_tokens;

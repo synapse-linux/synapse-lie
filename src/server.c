@@ -828,14 +828,23 @@ int main(int argc, char **argv) {
   if(steering_seen&&(!steering.file||!options.model_path)){
     fputs("Directional steering requires --model and --dir-steering-file\n",stderr);return 2;
   }
-  if ((options.ssd.directory &&
-       (!options.model_path || *options.ssd.directory != '/' ||
-        !options.ssd.quota_bytes || !options.ssd.staging_bytes)) ||
-      (!options.ssd.directory &&
-       (options.ssd.quota_bytes || options.ssd.staging_bytes))) {
+  lie_core_options_problem core_problem =
+      lie_core_options_check(&options, &prefill, true);
+  if (core_problem == LIE_CORE_OPTIONS_STORAGE) {
     fputs("KV disk persistence requires --model, an absolute --kv-disk-dir, "
           "--kv-disk-space-mb and --kv-disk-staging-mb\n",
           stderr);
+    return 2;
+  }
+  if (core_problem == LIE_CORE_OPTIONS_VISION) {
+    fputs("Vision admission is unavailable or empty\n", stderr);
+    return 2;
+  }
+  if (core_problem == LIE_CORE_OPTIONS_MTP) {
+    fputs(options.mtp_draft_tokens && !options.mtp_model_path
+              ? "--mtp-draft-tokens requires --model-mtp\n"
+              : "MTP requires LIE_MTP=ON and a nonempty predictor path; KV cache "
+                "requires complete admitted predictor state\n", stderr);
     return 2;
   }
   if (port < 0 || management_port < 0 ||
@@ -843,29 +852,11 @@ int main(int argc, char **argv) {
     fputs("Invalid listener configuration\n", stderr);
     return 2;
   }
-  if (!lie_loop_options_valid(&loop_options)||options.context < 128 || options.context > LIE_WORKER_MAX_CONTEXT ||
-      options.chunk < 1 || options.chunk > LIE_PREFILL_MAX_CHUNK ||
-      (prefill.capacity_tokens && options.chunk > prefill.capacity_tokens) || options.max_active < 1 ||
-      options.max_active > LIE_DECODE_MAX_ROWS || timeout_ms < 100 ||
+  if (core_problem != LIE_CORE_OPTIONS_OK ||
+      !lie_loop_options_valid(&loop_options) || timeout_ms < 100 ||
       !*model_id || strlen(model_id) > 128 ||
-      !lie_utf8_valid(model_id, strlen(model_id), false) ||
-      (options.model_path && !*options.model_path)) {
+      !lie_utf8_valid(model_id, strlen(model_id), false)) {
     fputs("Invalid model configuration\n", stderr);
-    return 2;
-  }
-  if (options.vision_model_path &&
-      (!LIE_VISION || !*options.vision_model_path)) {
-    fputs("Vision admission is unavailable or empty\n", stderr);
-    return 2;
-  }
-  if (options.mtp_draft_tokens && !options.mtp_model_path) {
-    fputs("--mtp-draft-tokens requires --model-mtp\n", stderr);
-    return 2;
-  }
-  if (options.mtp_model_path && (!LIE_MTP || !*options.mtp_model_path)) {
-    fputs("MTP requires LIE_MTP=ON and a nonempty predictor path; KV cache "
-          "requires complete admitted predictor state\n",
-          stderr);
     return 2;
   }
   if (config_check) {
