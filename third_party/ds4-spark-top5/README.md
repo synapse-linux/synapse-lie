@@ -171,3 +171,14 @@ non-GGUF conventions keep their existing paths. Both phase candidates still
 need GPU compilation, numeric qualification and complete fixed2048 comparison.
 Host admission/guard/alias/order fixtures pass with and without the decode
 candidate, including ASan/UBSan; they are not GPU arithmetic evidence.
+
+## Decode default selection after R36/R38
+
+The later R36 fixed2048 comparison measures +6.33% TG with unchanged PP when
+GDN decode and HC writeback rows1..8 are enabled together. R38 reuses four
+original2048-token inputs through the shared C17 executor: all512 output IDs
+match the baseline in each pair, with shared task limitations retained.
+Fresh-build defaults now select that decode combination. GDN scan prefill and
+cuBLAS prefill stay diagnostic OFF; all-row HC remains available. These results
+supersede the earlier pending/default-OFF status above, without implying full
+F32 DS4 pipeline parity or broad quality closure. See docs/DGX-SPARK.md SP16/17.

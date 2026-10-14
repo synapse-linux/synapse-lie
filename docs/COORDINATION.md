@@ -1,5 +1,14 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark exact-input quality r38 retired — October 14, 2026
+
+Planb4c8d662f05449f871aa8f4bfa776281ab765c39ad3b870cdc67a5c10745cd2f
+builds sourcee39a908f and completes eight original-model quality executions
+with unchanged R36 numerical policies and exact input IDs. Runner0/postflight0;
+local input/output review passes. Two scans confirm no owned processes or
+containers, empty compute clients, original lease released and model unchanged.
+No .156/.157 access, deployment, tuning or future reservation. R38 retained.
+
 ## Dedicated Spark quality r37 retired — October 14, 2026
 
 Plancf0aed11356e51e7eb0119eea47ae4ef6c2d6cd1ec59d90c8023d73d5baa5e62

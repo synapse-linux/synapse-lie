@@ -698,6 +698,14 @@ Evidence: `evidence/qwen38-ds4-c1-combined-20261014-r35/analysis.json` and nativ
 CSV/SVG/PNG report. The native report now accepts sample-bound execution-profile
 events; these diagnostics do not substitute for numerical validation.
 
+R38 closes the bounded quality comparison for the R36 decode pair: all
+physical prompt IDs match the retained originals and all512 output IDs match
+candidate/control for each of four cases. Task limitations remain shared
+(two truncations, partial librarian answer, memo rewrite omitted). Combined
+with R36, fresh builds now select GDN GGUF decode and HC rows1..8 automatically;
+previous prefill is retained. Explicit CMake cache overrides remain diagnostic.
+SP16/17 stay open for their broader scope; no performance target is lowered.
+
 Current corrected-GDN profile (same fixed2K geometry): decode38.938 ms/token
 wall,37.802 ms GPU-event union,1.136 ms outside. Largest sections: Q8 GDN
 input6.778, routed/shared MoE7.752, HC projections5.939 ms/token; prefill expert

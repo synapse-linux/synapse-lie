@@ -31,7 +31,10 @@ option(LIE_GUFO_RUNTIME "Link explicitly selected embedded Gufo HIP runtime" OFF
 option(LIE_GUFO_REFERENCE_BENCH "Build the coherent Gufo OFF benchmark control" ON)
 option(LIE_GUFO_STATE_ACCESS "Use verified state-view access variant, required for RAM prefix caching" OFF)
 option(LIE_CORE_ONLY "Build the C engine and headless fixtures without protocol dependencies" OFF)
-option(LIE_DS4_GDN_DECODE_CANDIDATE "Qualify the pinned DS4 GDN scan on GGUF decode" OFF)
+# R36 fixed2K + R38 exact-input quality: retain DS4 decode independently of
+# the slower combined prefill. Explicit cache values remain diagnostic overrides.
+option(LIE_DS4_GDN_DECODE_CANDIDATE "Select the qualified DS4 GDN scan on GGUF decode" ON)
+set(LIE_DS4_HC_WRITEBACK_CANDIDATE "1" CACHE STRING "DS4 HC writeback: 0 baseline, 1 rows1..8, 2 all rows")
 option(LIE_DS4_GDN_SCAN_CANDIDATE "Qualify the pinned DS4 GDN scan on GGUF prefill" OFF)
 option(LIE_DS4_CUBLAS_PREFILL_CANDIDATE "Qualify the pinned DS4 F16/Q8/F32 cuBLAS prefill path" OFF)
 include(cmake/hip-target.cmake)

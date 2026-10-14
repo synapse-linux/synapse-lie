@@ -150,6 +150,10 @@ and the frozen `.156` deployment are not changed by these numerical checks.
   Text-prefix reuse preserves saved token boundaries in both RAM and SSD.
   [SSD text-restart checks](docs/benchmarks/models/qwen3.8-flash-next/strix-point/README.md#ssd-text-reconstruction-across-processes)
   cover original-weight AR/MTP histories longer than fresh tokenization.
+- Fresh Spark builds select the qualified DS4 GDN decode and small-row HC
+  writeback paths; prefill retains its separately selected implementation.
+  Explicit CMake diagnostic overrides are preserved. See SP16/SP17 in
+  [the Spark roadmap](docs/DGX-SPARK.md) for performance and quality scope.
 - For exact-token diagnostics, `synapse-lie-bench --prompt-ids FILE` accepts
   whitespace-separated nonnegative vocabulary IDs instead of `--prompt-file`.
   It bypasses tokenization, preserves chat special IDs and labels evidence

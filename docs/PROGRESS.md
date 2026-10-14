@@ -2,6 +2,31 @@
 
 # Development progress
 
+## SP16/SP17 DS4 decode selected after exact-input quality — October 14, 2026
+
+R38 builds sourcee39a908f with the R36 numerical policies, then compares four
+original2048-token prompts using `--prompt-ids`, chunk2048 and TG512. Every
+physical ID matches the historical input. All512 generated IDs match within
+each candidate/control pair, as do prefill hashes. Two responses truncate;
+the weather answer completes at444 tokens; the memo copies the sentence then
+stops at10 tokens without the rewrite. The librarian response partly misses
+the requested single-cart merge. These limitations are identical in control;
+there is no observed regression in this bounded comparison, not a complete
+quality certificate. Runner/postflight exit0; all owned .158 resources released.
+
+Together with R36's +6.33% decode / unchanged prefill and retained operator
+qualification, this promotes GDN GGUF decode and HC writeback rows1..8 into
+fresh-build defaults. cuBLAS/GDN prefill remain OFF; prior selected native/FP8
+prefill stays active. Internal candidate overrides remain available, including
+HC all-rows for later analysis. Existing explicit CMake cache values are not
+silently overwritten; no live deployment or new GPU performance run occurred.
+Three focused policy/GDN host tests pass normally and under ASan/UBSan (LSan
+disabled under sandbox ptrace). HC small-row numerical qualification covers
+short rows; no short-tail throughput claim is made. SP16 broad quality and
+SP17 full production acceptance remain open. Next performance work targets
+the retained dominant numerical sections;49 tok/s C1 is not yet achieved.
+Evidence: `evidence/qwen38-ds4-exact-quality-20261014-r38/analysis.json`.
+
 ## SP16 exact quality-input correction — October 14, 2026
 
 R37 reuses the two hashed R36 binaries for four retained paired text cases,
