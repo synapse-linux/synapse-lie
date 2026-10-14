@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Multiple-choice OpenAI delivery has one source owner — October 14, 2026
+
+`src/http/openai_choices.c` now owns the choice poll callback, round-robin
+event pump, tool/reasoning/text assembly and final choice aggregation. The
+transport in `server.c` still owns connection handles, writes, close and
+credit release; the module calls those existing operations through the
+private HTTP contract. `server.c` is 285 lines shorter. This is a functional
+source split, not retirement of `server_internal.h` or a measured speedup.
+
+Focused synthetic OpenAI/semantic HTTP and tool-stream fixtures pass on host
+and under ASan/UBSan. No original-model, GPU or Terminal Bench run was made.
+
 ## Stored Responses replay has an explicit stream state — October 14, 2026
 
 `src/http/openai_replay.c` now projects retained journal events into Responses

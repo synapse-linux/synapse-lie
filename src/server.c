@@ -11,6 +11,7 @@
 #include "http/server_internal.h"
 #include "http/event_delivery.h"
 #include "http/openai_admission.h"
+#include "http/openai_choices.h"
 #include "http/openai_route_api.h"
 #include "http/stored_lifecycle.h"
 #include "http/output_policy.h"
@@ -38,7 +39,7 @@
 #define MAX_TEXT                                                               \
   MAX_RESPONSE /* Independent byte bound; storage grows on demand. */
 
-static bool output_append(char **p, size_t *capacity, size_t *used,
+bool lie_http_output_append(char **p, size_t *capacity, size_t *used,
                           const char *text, size_t bytes) {
   if (bytes > MAX_TEXT - *used)
     return false;
@@ -61,11 +62,6 @@ static bool output_append(char **p, size_t *capacity, size_t *used,
   (*p)[*used] = 0;
   return true;
 }
-static void close_connection(connection *c);
-void lie_http_pump_job(connection *c);
-static void pump_choices(connection *c);
-void lie_http_pump_replay(connection *c);
-static void job_error(connection *, const lie_job_info *);
 static void closed(uv_handle_t *h);
 lie_actuator_view lie_http_actuator_view(connection *c) {
   return (lie_actuator_view){.owner = c->owner, .url = c->url,
@@ -114,23 +110,23 @@ static const char *reason(int code) {
 static void wrote(uv_write_t *w, int status) {
     connection *c=w->data;
     free(c->response); c->response=NULL; c->writing=false;
-    if (status<0) close_connection(c);
+    if (status<0) lie_http_close_connection(c);
     lie_http_event_release(c);
-    if (c->write_kind!=WRITE_STREAM) close_connection(c);
+    if (c->write_kind!=WRITE_STREAM) lie_http_close_connection(c);
     else if (!c->closing) lie_http_pump_job(c);
 }
-static void record_response(connection *c, int code) {
+void lie_http_record_response(connection *c, int code) {
     size_t method=c->parser.method==HTTP_GET?0:c->parser.method==HTTP_POST?1:2;
     lie_http_telemetry_response(c->owner, method, code, c->started);
 }
-static void queue_write(connection *c, char *owned, size_t bytes, int kind) {
+void lie_http_queue_write(connection *c, char *owned, size_t bytes, int kind) {
   if (owned && kind != WRITE_FINAL && strncmp(owned, "HTTP/", 5)) {
     owned = lie_http_decorate_wire(c, owned, true);
     bytes = owned ? strlen(owned) : 0;
   }
   if (!owned || c->closing || c->writing || bytes > MAX_RESPONSE) {
     free(owned);
-    close_connection(c);
+    lie_http_close_connection(c);
     lie_http_event_release(c);
     return;
   }
@@ -143,7 +139,7 @@ static void queue_write(connection *c, char *owned, size_t bytes, int kind) {
     free(c->response);
     c->response = NULL;
     c->writing = false;
-    close_connection(c);
+    lie_http_close_connection(c);
     lie_http_event_release(c);
   }
 }
@@ -168,7 +164,7 @@ void lie_http_respond(connection *c, int code, const char *type,
   char *response = malloc(cap);
   if (!response) {
     free(decorated);
-    close_connection(c);
+    lie_http_close_connection(c);
     return;
   }
   int h = snprintf(
@@ -182,13 +178,13 @@ void lie_http_respond(connection *c, int code, const char *type,
   if (h < 0 || (size_t)h >= cap || length >= cap - (size_t)h) {
     free(decorated);
     free(response);
-    close_connection(c);
+    lie_http_close_connection(c);
     return;
   }
   memcpy(response + h, body, length);
   free(decorated);
-  record_response(c, code);
-  queue_write(c, response, (size_t)h + length, WRITE_FINAL);
+  lie_http_record_response(c, code);
+  lie_http_queue_write(c, response, (size_t)h + length, WRITE_FINAL);
 }
 void lie_http_error_parameter(connection *c, int code, const char *key,
                               const char *message, const char *parameter) {
@@ -205,7 +201,7 @@ void lie_http_error_detail(connection *c, int code, const char *key, const char 
     lie_http_error_parameter(c,code,key,message,NULL);
 }
 void lie_http_error_response(connection *c, int code, const char *key) { lie_http_error_detail(c,code,key,reason(code)); }
-static char *wire_join(char *a, char *b) {
+char *lie_http_wire_join(char *a, char *b) {
   if (!a || !b) {
     free(a);
     free(b);
@@ -221,292 +217,7 @@ static char *wire_join(char *a, char *b) {
   free(b);
   return out;
 }
-static void choice_event(uv_poll_t *poll, int status, int events) {
-  choice_output *row = poll->data;
-  if (status < 0 || !(events & UV_READABLE)) {
-    close_connection(row->parent);
-    return;
-  }
-  connection *c = row->parent;
-  unsigned index = (unsigned)(row - c->choice);
-  lie_job_event_drain(lie_choices_job(c->choices, index));
-  pump_choices(c);
-}
-static json_object *choices_completion(connection *c) {
-  json_object *out = NULL, *choices = json_object_new_array();
-  uint64_t tokens = 0, reasoning_tokens = 0;
-  unsigned prompt = 0;
-  for (unsigned i = 0; i < c->choice_count; ++i) {
-    json_object *child = c->choice[i].completion, *list = NULL;
-    if (!child || !json_object_object_get_ex(child, "choices", &list)) {
-      json_object_put(choices);
-      json_object_put(out);
-      return NULL;
-    }
-    if (!out && json_object_deep_copy(child, &out, NULL)) {
-      json_object_put(choices);
-      return NULL;
-    }
-    json_object_array_add(choices,
-                          json_object_get(json_object_array_get_idx(list, 0)));
-    tokens += c->choice[i].info.output_tokens;
-    reasoning_tokens += c->choice[i].info.reasoning_tokens;
-    prompt = c->choice[i].info.prompt_tokens;
-  }
-  json_object_object_add(out, "choices", choices);
-  json_object *usage = json_object_new_object();
-  json_object_object_add(usage, "prompt_tokens", json_object_new_int64(prompt));
-  json_object_object_add(usage, "completion_tokens",
-                         json_object_new_uint64(tokens));
-  json_object_object_add(usage, "total_tokens",
-                         json_object_new_uint64(prompt + tokens));
-  json_object *details = json_object_new_object();
-  json_object_object_add(details, "reasoning_tokens",
-                         json_object_new_uint64(reasoning_tokens));
-  json_object_object_add(usage, "completion_tokens_details", details);
-  json_object_object_add(out, "usage", usage);
-  json_object_object_del(out, "lie_timings");
-  return out;
-}
-static void pump_choices(connection *c) {
-  if (c->closing || c->writing)
-    return;
-  if (c->streaming && !c->responded) {
-    bool prepared = false;
-    for (unsigned i = 0; i < c->choice_count; ++i) {
-      lie_job_info info;
-      lie_job_snapshot(lie_choices_job(c->choices, i), &info);
-      if (info.retired && (info.finish == LIE_FINISH_INVALID ||
-                           info.finish == LIE_FINISH_BACKEND)) {
-        job_error(c, &info);
-        return;
-      }
-      prepared |= info.prepared;
-    }
-    if (!prepared)
-      return;
-    char *intro = strdup("HTTP/1.1 200 OK\r\nContent-Type: text/event-stream; "
-                         "charset=utf-8\r\nConnection: close\r\nCache-Control: "
-                         "no-store\r\nX-Accel-Buffering: no\r\n\r\n");
-    for (unsigned i = 0; i < c->choice_count && intro; ++i)
-      intro = wire_join(
-          intro,
-          lie_wire_reindex(lie_wire_chunk(c->request_id, c->owner->model_id,
-                                          c->created, "", 0, true),
-                           i, false));
-    c->responded = true;
-    record_response(c, 200);
-    queue_write(c, intro, intro ? strlen(intro) : 0, WRITE_STREAM);
-    return;
-  }
-  for (unsigned scan = 0; scan < c->choice_count; ++scan) {
-    unsigned i = (c->choice_cursor + scan) % c->choice_count;
-    choice_output *row = &c->choice[i];
-    if (row->done)
-      continue;
-    c->job = lie_choices_job(c->choices, i);
-    for (;;) {
-      lie_flow_status rc = lie_http_event_next(c, c->record && i == 0);
-      if (rc == LIE_FLOW_WOULD_BLOCK || rc == LIE_FLOW_CLOSED)
-        break;
-      if (rc != LIE_FLOW_OK) {
-        close_connection(c);
-        return;
-      }
-      bool terminal = c->event.kind == LIE_EVENT_TURN_END;
-      if (c->event.kind == LIE_EVENT_PROGRESS) {
-        lie_http_event_release(c);
-        continue;
-      }
-      if(c->event.kind==LIE_EVENT_TOOL_START || c->event.kind==LIE_EVENT_TOOL_ARGUMENT_DELTA) {
-        if(c->streaming) {
-          char *chunk=lie_wire_reindex(lie_wire_tool_event(c->request_id,c->owner->model_id,
-              c->created,c->event.call,c->event.kind==LIE_EVENT_TOOL_START),i,false);
-          row->semantic_streamed=true;c->choice_cursor=(i+1)%c->choice_count;
-          queue_write(c,chunk,chunk?strlen(chunk):0,WRITE_STREAM);return;
-        }
-        lie_http_event_release(c);continue;
-      }
-      if (c->event.kind == LIE_EVENT_TOOL_CALL) {
-        if (!row->calls)
-          row->calls = json_object_new_array();
-        json_object *call = lie_output_call_json(c->event.call);
-        if (!call || !row->calls) {
-          json_object_put(call);
-          close_connection(c);
-          lie_http_event_release(c);
-          return;
-        }
-        json_object_array_add(row->calls, call);
-        lie_http_event_release(c);
-        continue;
-      }
-      if (c->event.kind == LIE_EVENT_REASONING) {
-        if (!output_append(&row->reasoning, &row->reasoning_capacity,
-                           &row->reasoning_bytes, c->event.text,
-                           c->event.bytes)) {
-          close_connection(c);
-          lie_http_event_release(c);
-          return;
-        }
-        if (c->streaming && c->event.bytes) {
-          char *chunk =
-              lie_wire_reindex(lie_wire_reasoning_chunk(
-                                   c->request_id, c->owner->model_id,
-                                   c->created, c->event.text, c->event.bytes),
-                               i, false);
-          row->semantic_streamed = true;
-          c->choice_cursor = (i + 1) % c->choice_count;
-          queue_write(c, chunk, chunk ? strlen(chunk) : 0, WRITE_STREAM);
-          return;
-        }
-        lie_http_event_release(c);
-        continue;
-      }
-      if (!output_append(&row->text, &row->capacity, &row->bytes, c->event.text,
-                         c->event.bytes)) {
-        close_connection(c);
-        lie_http_event_release(c);
-        return;
-      }
-      if (!terminal) {
-        if (c->streaming && c->event.bytes) {
-          row->semantic_streamed=true;
-          c->choice_cursor = (i + 1) % c->choice_count;
-          c->logprob_cursor = row->logprob_cursor;
-          char *chunk = lie_wire_reindex(
-              lie_wire_chunk(c->request_id, c->owner->model_id, c->created,
-                             c->event.text, c->event.bytes, false),
-              i, false);
-          queue_write(c, chunk, chunk ? strlen(chunk) : 0, WRITE_STREAM);
-          row->logprob_cursor = c->logprob_cursor;
-          return;
-        }
-        lie_http_event_release(c);
-        continue;
-      }
-      row->info = c->event.info;
-      row->done = true;
-      ++c->choice_done;
-      if (row->info.finish != LIE_FINISH_STOP &&
-          row->info.finish != LIE_FINISH_LENGTH) {
-        lie_choices_cancel(c->choices);
-        if (!c->streaming)
-          job_error(c, &row->info);
-        else {
-          char *end = lie_wire_end(c->request_id, c->owner->model_id,
-                                   c->created, &row->info, false);
-          queue_write(c, end, end ? strlen(end) : 0, WRITE_STREAM_END);
-        }
-        return;
-      }
-      json_object *message = json_object_new_object();
-      json_object_object_add(message, "role",
-                             json_object_new_string("assistant"));
-      json_object_object_add(
-          message, "content",
-          row->bytes || !row->calls
-              ? json_object_new_string_len(row->text, (int)row->bytes)
-              : NULL);
-      if (row->reasoning_bytes)
-        json_object_object_add(message, "reasoning_content",
-                               json_object_new_string_len(
-                                   row->reasoning, (int)row->reasoning_bytes));
-      if (row->calls)
-        json_object_object_add(message, "tool_calls",
-                               json_object_get(row->calls));
-      char *plain = lie_wire_reindex(
-          lie_wire_message(c->request_id, c->owner->model_id, c->created,
-                           message, &row->info, false, false),
-          i, false);
-      plain = lie_http_decorate_wire(c, plain, false);
-      row->completion = plain ? json_tokener_parse(plain) : NULL;
-      free(plain);
-      if (!row->completion) {
-        json_object_put(message);
-        close_connection(c);
-        return;
-      }
-      bool last = c->choice_done == c->choice_count;
-      char *chunk = NULL;
-      if (c->streaming) {
-        c->logprob_cursor = 0;
-        chunk =
-            c->buffer_tool_turn && !row->semantic_streamed
-                ? lie_wire_message(c->request_id, c->owner->model_id,
-                                   c->created, message, &row->info, true, false)
-                : lie_wire_end(c->request_id, c->owner->model_id, c->created,
-                               &row->info, false);
-        chunk = lie_wire_reindex(chunk, i, false);
-      }
-      json_object_put(message);
-      if (last) {
-        json_object *complete = choices_completion(c);
-        if (!complete) {
-          free(chunk);
-          close_connection(c);
-          return;
-        }
-        if (c->stored) {
-          size_t charge = strlen(json_object_to_json_string_ext(
-                              complete, JSON_C_TO_STRING_PLAIN)) *
-                              8 +
-                          8192;
-          if (!lie_record_charge(c->stored->record, charge)) {
-            lie_record_view v;
-            lie_record_snapshot(c->stored->record, &v);
-            lie_records_delete(c->owner->records, v.id);
-            json_object_put(complete);
-            free(chunk);
-            if (c->streaming) {
-              char *failure =
-                  strdup("data: "
-                         "{\"error\":{\"message\":\"response_store_full\","
-                         "\"type\":\"server_error\",\"code\":\"response_store_"
-                         "full\"}}\n\ndata: [DONE]\n\n");
-              queue_write(c, failure, failure ? strlen(failure) : 0,
-                          WRITE_STREAM_END);
-            } else
-              lie_http_error_response(c, 429, "response_store_full");
-            return;
-          }
-          c->stored->completion = json_object_get(complete);
-        }
-        if (!c->streaming) {
-          c->logprobs = false;
-          char *body = lie_http_json_text(complete);
-          lie_http_respond(c, 200, "application/json", body);
-          free(body);
-          return;
-        }
-        if (c->include_usage) {
-          json_object *usage = NULL;
-          json_object_object_get_ex(complete, "usage", &usage);
-          json_object_object_add(complete, "choices", json_object_new_array());
-          json_object_object_add(complete, "usage", json_object_get(usage));
-          const char *json =
-              json_object_to_json_string_ext(complete, JSON_C_TO_STRING_PLAIN);
-          size_t n = strlen(json) + 9;
-          char *u = malloc(n);
-          if (u)
-            snprintf(u, n, "data: %s\n\n", json);
-          chunk = wire_join(chunk, u);
-        }
-        json_object_put(complete);
-        chunk = wire_join(chunk, strdup("data: [DONE]\n\n"));
-        queue_write(c, chunk, chunk ? strlen(chunk) : 0, WRITE_STREAM_END);
-        return;
-      }
-      if (c->streaming) {
-        c->choice_cursor = (i + 1) % c->choice_count;
-        queue_write(c, chunk, chunk ? strlen(chunk) : 0, WRITE_STREAM);
-        return;
-      }
-      break;
-    }
-  }
-}
-static void job_error(connection *c, const lie_job_info *info) {
+void lie_http_job_error(connection *c, const lie_job_info *info) {
     bool invalid=info->finish==LIE_FINISH_INVALID;
     lie_http_error_detail(c,invalid?400:503,invalid?"invalid_request":"inference_failed",
                  info->error[0]?info->error:"inference_failed");
@@ -521,7 +232,7 @@ bool lie_http_backend_ready(server *s) {
 }
 static void output_event(uv_poll_t *poll, int status, int events) {
     connection *c=poll->data;
-    if (status<0 || !(events&UV_READABLE)) { close_connection(c); return; }
+    if (status<0 || !(events&UV_READABLE)) { lie_http_close_connection(c); return; }
     (void)lie_job_event_drain(c->job);
     lie_http_pump_job(c);
 }
@@ -537,7 +248,7 @@ void lie_http_pump_replay(connection *c) {
     if (next.status == LIE_HTTP_REPLAY_WAIT)
       return;
     if (next.status == LIE_HTTP_REPLAY_ERROR) {
-      close_connection(c);
+      lie_http_close_connection(c);
       return;
     }
     char *part = next.owned;
@@ -549,7 +260,7 @@ void lie_http_pump_replay(connection *c) {
     c->logprobs = false;
     part = lie_response_since(part, c->replay_after);
     if (!part) {
-      close_connection(c);
+      lie_http_close_connection(c);
       return;
     }
     if (!c->responded) {
@@ -557,19 +268,19 @@ void lie_http_pump_replay(connection *c) {
           "HTTP/1.1 200 OK\r\nContent-Type: text/event-stream; "
           "charset=utf-8\r\nConnection: close\r\nCache-Control: "
           "no-store\r\nX-Accel-Buffering: no\r\n\r\n";
-      part = wire_join(strdup(header), part);
+      part = lie_http_wire_join(strdup(header), part);
       c->responded = true;
-      record_response(c, 200);
+      lie_http_record_response(c, 200);
     }
     if (!*part) {
       free(part);
       if (terminal) {
-        close_connection(c);
+        lie_http_close_connection(c);
         return;
       }
       continue;
     }
-    queue_write(c, part, strlen(part),
+    lie_http_queue_write(c, part, strlen(part),
                 terminal ? WRITE_STREAM_END : WRITE_STREAM);
     return;
   }
@@ -580,7 +291,7 @@ void lie_http_pump_job(connection *c) {
     return;
   }
   if (c->choices) {
-    pump_choices(c);
+    lie_http_pump_choices(c);
     return;
   }
   if (c->await_cancel && !c->closing && !c->writing) {
@@ -601,7 +312,7 @@ void lie_http_pump_job(connection *c) {
   if (!c->responded && info.retired &&
       (info.finish == LIE_FINISH_BACKEND ||
        info.finish == LIE_FINISH_INVALID)) {
-    job_error(c, &info);
+    lie_http_job_error(c, &info);
     return;
   }
   if (c->streaming && !c->responded && info.prepared) {
@@ -618,7 +329,7 @@ void lie_http_pump_job(connection *c) {
     c->response_text_started = false;
     intro = lie_http_decorate_wire(c, intro, true);
     if (!intro) {
-      close_connection(c);
+      lie_http_close_connection(c);
       return;
     }
     size_t n = strlen(header) + strlen(intro);
@@ -627,8 +338,8 @@ void lie_http_pump_job(connection *c) {
       snprintf(body, n + 1, "%s%s", header, intro);
     free(intro);
     c->responded = true;
-    record_response(c, 200);
-    queue_write(c, body, n, WRITE_STREAM);
+    lie_http_record_response(c, 200);
+    lie_http_queue_write(c, body, n, WRITE_STREAM);
     return;
   }
   if (c->streaming && !c->responded)
@@ -638,7 +349,7 @@ void lie_http_pump_job(connection *c) {
     if (status == LIE_FLOW_WOULD_BLOCK || status == LIE_FLOW_CLOSED)
       return;
     if (status != LIE_FLOW_OK) {
-      close_connection(c);
+      lie_http_close_connection(c);
       return;
     }
     bool terminal = c->event.kind == LIE_EVENT_TURN_END;
@@ -647,9 +358,9 @@ void lie_http_pump_job(connection *c) {
       continue;
     }
     if (c->event.kind == LIE_EVENT_REASONING) {
-      if (!output_append(&c->reasoning, &c->reasoning_capacity,
+      if (!lie_http_output_append(&c->reasoning, &c->reasoning_capacity,
                          &c->reasoning_bytes, c->event.text, c->event.bytes)) {
-        close_connection(c);
+        lie_http_close_connection(c);
         lie_http_event_release(c);
         return;
       }
@@ -662,7 +373,7 @@ void lie_http_pump_job(connection *c) {
                 : lie_wire_reasoning_chunk(c->request_id, c->owner->model_id,
                                            c->created, c->event.text,
                                            c->event.bytes);
-        queue_write(c, chunk, chunk ? strlen(chunk) : 0, WRITE_STREAM);
+        lie_http_queue_write(c, chunk, chunk ? strlen(chunk) : 0, WRITE_STREAM);
         return;
       }
       lie_http_event_release(c);
@@ -683,7 +394,7 @@ void lie_http_pump_job(connection *c) {
                                       c->created, c->event.call, start);
         c->semantic_streamed=true;
         if(start) c->tool_start_count=c->event.call->index+1;
-        queue_write(c,chunk,chunk?strlen(chunk):0,WRITE_STREAM);return;
+        lie_http_queue_write(c,chunk,chunk?strlen(chunk):0,WRITE_STREAM);return;
       }
       lie_http_event_release(c);continue;
     }
@@ -693,7 +404,7 @@ void lie_http_pump_job(connection *c) {
         c->calls = json_object_new_array();
       if (!call || !c->calls) {
         json_object_put(call);
-        close_connection(c);
+        lie_http_close_connection(c);
         lie_http_event_release(c);
         return;
       }
@@ -706,9 +417,9 @@ void lie_http_pump_job(connection *c) {
     if (terminal)
       info = c->event.info;
     if (!c->streaming || c->buffer_tool_turn || c->responses) {
-      if (!output_append(&c->text, &c->text_capacity, &c->text_bytes, text,
+      if (!lie_http_output_append(&c->text, &c->text_capacity, &c->text_bytes, text,
                          bytes)) {
-        close_connection(c);
+        lie_http_close_connection(c);
         lie_http_event_release(c);
         return;
       }
@@ -723,7 +434,7 @@ void lie_http_pump_job(connection *c) {
                   : lie_wire_chunk(c->request_id, c->owner->model_id,
                                    c->created, text, bytes, false);
           c->semantic_streamed=true;
-          queue_write(c, chunk, chunk ? strlen(chunk) : 0, WRITE_STREAM);
+          lie_http_queue_write(c, chunk, chunk ? strlen(chunk) : 0, WRITE_STREAM);
           return;
         }
         lie_http_event_release(c);
@@ -738,7 +449,7 @@ void lie_http_pump_job(connection *c) {
           if (info.output_invalid)
             lie_http_error_detail(c, 502, "invalid_tool_output", info.error);
           else
-            job_error(c, &info);
+            lie_http_job_error(c, &info);
         } else {
           char *end = c->responses
                           ? lie_response_end(c->request_id, c->owner->model_id,
@@ -746,14 +457,14 @@ void lie_http_pump_job(connection *c) {
                                              &c->response_sequence, false)
                           : lie_wire_end(c->request_id, c->owner->model_id,
                                          c->created, &info, false);
-          queue_write(c, end, end ? strlen(end) : 0, WRITE_STREAM_END);
+          lie_http_queue_write(c, end, end ? strlen(end) : 0, WRITE_STREAM_END);
         }
         return;
       }
       if (c->buffer_tool_turn) {
         json_object *message = json_object_new_object();
         if (!message) {
-          close_connection(c);
+          lie_http_close_connection(c);
           return;
         }
         json_object_object_add(message, "role",
@@ -791,7 +502,7 @@ void lie_http_pump_job(connection *c) {
                                    c->include_usage);
         json_object_put(message);
         if (c->streaming)
-          queue_write(c, response, response ? strlen(response) : 0,
+          lie_http_queue_write(c, response, response ? strlen(response) : 0,
                       WRITE_STREAM_END);
         else {
           lie_http_respond(c, 200, "application/json", response);
@@ -805,7 +516,7 @@ void lie_http_pump_job(connection *c) {
             c->text_bytes, NULL, &info, &c->response_sequence,
             c->response_text_started, 0, c->reasoning ? c->reasoning : "",
             c->reasoning_bytes, c->response_reasoning_started);
-        queue_write(c, end, end ? strlen(end) : 0, WRITE_STREAM_END);
+        lie_http_queue_write(c, end, end ? strlen(end) : 0, WRITE_STREAM_END);
         return;
       }
       char *response =
@@ -826,12 +537,12 @@ void lie_http_pump_job(connection *c) {
       }
       char *chunk = lie_wire_chunk(c->request_id, c->owner->model_id,
                                    c->created, text, bytes, false);
-      queue_write(c, chunk, chunk ? strlen(chunk) : 0, WRITE_STREAM);
+      lie_http_queue_write(c, chunk, chunk ? strlen(chunk) : 0, WRITE_STREAM);
       return;
     }
     char *end = lie_wire_end(c->request_id, c->owner->model_id, c->created,
                              &info, c->include_usage);
-    queue_write(c, end, end ? strlen(end) : 0, WRITE_STREAM_END);
+    lie_http_queue_write(c, end, end ? strlen(end) : 0, WRITE_STREAM_END);
     return;
   }
 }
@@ -854,18 +565,18 @@ void lie_http_submit_chat(connection *c) {
       if (!row->text ||
           uv_poll_init(&s->loop, &row->poll,
                        lie_job_event_fd(lie_choices_job(c->choices, i)))) {
-        close_connection(c);
+        lie_http_close_connection(c);
         return;
       }
       row->initialized = true;
       row->poll.data = row;
       ++c->handles;
-      if (uv_poll_start(&row->poll, UV_READABLE, choice_event)) {
-        close_connection(c);
+      if (uv_poll_start(&row->poll, UV_READABLE, lie_http_choice_event)) {
+        lie_http_close_connection(c);
         return;
       }
     }
-    pump_choices(c);
+    lie_http_pump_choices(c);
     return;
   }
   if (stored && stored->background && !c->streaming) {
@@ -881,14 +592,14 @@ void lie_http_submit_chat(connection *c) {
     return;
   }
   if (uv_poll_init(&s->loop, &c->output_poll, lie_job_event_fd(c->job))) {
-    close_connection(c);
+    lie_http_close_connection(c);
     return;
   }
   c->output_poll.data = c;
   c->poll_initialized = true;
   ++c->handles;
   if (uv_poll_start(&c->output_poll, UV_READABLE, output_event)) {
-    close_connection(c);
+    lie_http_close_connection(c);
     return;
   }
   lie_http_pump_job(c);
@@ -937,7 +648,7 @@ static void alloc_buffer(uv_handle_t *h, size_t suggested, uv_buf_t *b) {
 static void read_data(uv_stream_t *stream, ssize_t n, const uv_buf_t *b) {
     connection *c = stream->data;
     if (n > 0) {
-        if (c->input_done) { free(b->base); close_connection(c); return; }
+        if (c->input_done) { free(b->base); lie_http_close_connection(c); return; }
         c->wire_size += (size_t)n;
         if (c->wire_size > MAX_BODY + MAX_HEADERS + 2048) lie_http_error_response(c, 413, "request_too_large");
         else {
@@ -949,7 +660,7 @@ static void read_data(uv_stream_t *stream, ssize_t n, const uv_buf_t *b) {
                 else route(c);
             }
         }
-    } else if (n < 0) close_connection(c);
+    } else if (n < 0) lie_http_close_connection(c);
     free(b->base);
 }
 static void closed(uv_handle_t *h) {
@@ -995,7 +706,7 @@ static void closed(uv_handle_t *h) {
   free(c->reasoning);
   free(c);
 }
-static void close_connection(connection *c) {
+void lie_http_close_connection(connection *c) {
   if (c->closing)
     return;
   c->closing = true;
@@ -1020,12 +731,12 @@ static void accepted(uv_stream_t *stream, int status) {
     if (uv_tcp_init(&s->loop, &c->tcp)) { free(c); return; }
     c->owner = s; c->management = l->management; c->started = lie_monotonic_ns(); c->tcp.data = c; c->handles=1;
     c->next = s->connections; s->connections = c; ++s->active;
-    if (uv_accept(stream, (uv_stream_t *)&c->tcp) || s->active > MAX_CONNECTIONS) { close_connection(c); return; }
+    if (uv_accept(stream, (uv_stream_t *)&c->tcp) || s->active > MAX_CONNECTIONS) { lie_http_close_connection(c); return; }
     lie_http_telemetry_connections(s, s->active);
     int send_bytes=16384; (void)uv_send_buffer_size((uv_handle_t *)&c->tcp,&send_bytes);
     (void)uv_tcp_nodelay(&c->tcp,1);
     llhttp_init(&c->parser, HTTP_REQUEST, &s->settings); c->parser.data = c;
-    if (uv_read_start((uv_stream_t *)&c->tcp, alloc_buffer, read_data)) close_connection(c);
+    if (uv_read_start((uv_stream_t *)&c->tcp, alloc_buffer, read_data)) lie_http_close_connection(c);
 }
 static void tick(uv_timer_t *timer) {
   server *s = timer->data;
@@ -1035,7 +746,7 @@ static void tick(uv_timer_t *timer) {
     if (now_ns - c->started >= ((c->job || c->await_cancel || c->replay)
                                     ? s->inference_timeout_ns
                                     : TIMEOUT_NS))
-      close_connection(c);
+      lie_http_close_connection(c);
   for (connection *c = s->connections; c; c = c->next)
     if (c->replay)
       lie_http_pump_replay(c);
@@ -1097,7 +808,7 @@ static void shutdown_server(uv_signal_t *signal, int number) {
   if (s->worker)
     lie_worker_stop(s->worker);
   for (connection *c = s->connections; c; c = c->next)
-    close_connection(c);
+    lie_http_close_connection(c);
   stored_request *r = s->stored;
   while (r) {
     stored_request *next = r->next;

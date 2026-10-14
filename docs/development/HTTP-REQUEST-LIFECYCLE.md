@@ -6,6 +6,9 @@ The C17 core owns jobs, event tickets and output credit. `lie_records` owns
 retained history; a live foreground connection is its sole event consumer when
 attached. `src/http/event_delivery.c` is the HTTP consumer boundary for both
 Chat and Responses, with the same operations for one or several choices.
+`src/http/openai_choices.c` owns multiple-choice event assembly and scheduling
+on the same libuv thread; it calls the shared event-loan operations and asks
+the transport to write or close. No second listener or core job owner exists.
 `src/http/openai_admission.c` owns parsing, policy validation, optional
 record creation and job attachment. `server.c` owns connection libuv handles,
 response buffers and the timing of

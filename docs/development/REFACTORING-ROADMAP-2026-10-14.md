@@ -163,6 +163,9 @@ The stored Responses replay projector now uses a connection-owned state and
 does not include the private HTTP layout. Stored-route cancellation and
 admission still need a narrow request-lifecycle interface before the broad
 private header can be retired.
+The multiple-choice OpenAI pump is now source-owned by `openai_choices.c`;
+its connection and write dependencies remain explicit in the private HTTP
+contract. This reduces `server.c` without adding another reactor or job owner.
 The optional steering plan parser now has a separate OpenAI source file and a
 single scale validator shared with the retained-choice control endpoint. The
 core worker still owns steering state. The endpoint remains transport-bound;
