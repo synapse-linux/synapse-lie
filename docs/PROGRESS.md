@@ -1,6 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Protocol connection views have separate bridges — October 14, 2026
+
+OpenAI, Actuator and telemetry now construct their borrowed connection views
+in separate C17 bridge modules. `server.c` no longer contains their model
+catalog projection, Actuator route view, telemetry view or OpenAI wire
+decoration mapping. The transport still owns listener, connection and write
+handles. The OpenAI decorator is the same function call and receives the same
+fields, so the extraction adds no dispatch to its per-event path.
+
+Four focused HTTP contracts pass in Release and ASan/UBSan, and the extended
+Responses test passes in both builds. Commands and exits are retained in
+local `evidence/protocol-view-bridges-20261014/validation.json`. This is the
+second source slice since the latest `corpus-walk-v2` checkpoint; a matched
+performance check is due before another source change.
+
 ## Request lifecycle has a C17 source owner — October 14, 2026
 
 The server transport no longer owns Chat admission handoff, terminal failure

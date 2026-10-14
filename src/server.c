@@ -34,55 +34,6 @@
 #define TIMEOUT_NS UINT64_C(5000000000)
 
 static void closed(uv_handle_t *h);
-lie_http_telemetry_view lie_http_server_telemetry_view(server *s) {
-  return (lie_http_telemetry_view){.metrics=s->metrics, .telemetry=&s->telemetry,
-                                   .worker=s->worker, .model_id=s->model_id,
-                                   .started=s->started, .max_active=s->max_active,
-                                   .stopping=s->stopping};
-}
-lie_actuator_view lie_http_actuator_view(connection *c) {
-  return (lie_actuator_view){.owner = c->owner, .url = c->url,
-                             .method = c->parser.method, .body = c->body,
-                             .body_size = c->body_size,
-                             .worker = c->owner->worker,
-                             .metrics = c->owner->metrics,
-                             .instance = c->owner->instance};
-}
-lie_openai_route_view lie_http_openai_route_view(connection *c) {
-  return (lie_openai_route_view){c->url, c->parser.method, c->owner->model_id};
-}
-
-bool lie_http_openai_model_view(connection *c, lie_openai_model_view *out) {
-  server *s = c->owner;
-  if (!out || !lie_http_backend_ready(s))
-    return false;
-  lie_core_info info;
-  lie_core_snapshot(s->worker, &info);
-  *out = (lie_openai_model_view){s->model_id, lie_backend_name(),
-                                 info.model.context_tokens,
-                                 lie_http_output_policy_limit(s)};
-  return true;
-}
-
-char *lie_http_decorate_wire(connection *c, char *owned, bool stream) {
-  lie_live_wire_view view = {
-      .request_id = c->request_id,
-      .reasoning = c->reasoning,
-      .reasoning_bytes = c->reasoning_bytes,
-      .event_token_end = c->delivery.event.token_offset + c->delivery.event.tokens,
-      .options = c->stored ? c->stored_options : c->wire_options,
-      .job = c->job,
-      .logprob_cursor = &c->logprob_cursor,
-      .responses = c->responses,
-      .replay = c->replay,
-      .logprobs = c->logprobs,
-      .stored = c->stored != NULL,
-      .store = c->stored && c->stored_store,
-      .background = c->stored && c->stored_background,
-      .multiple_choices = c->choices != NULL,
-  };
-  return lie_http_decorate_wire_view(&view, owned, stream);
-}
 static void wrote(uv_write_t *w, int status) {
     connection *c=w->data;
     free(c->response); c->response=NULL; c->writing=false;

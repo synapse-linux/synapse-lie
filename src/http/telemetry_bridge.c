@@ -1,5 +1,13 @@
 /* SPDX-License-Identifier: MIT */
 #include "telemetry.h"
+#include "server_internal.h"
+
+lie_http_telemetry_view lie_http_server_telemetry_view(server *s) {
+  return (lie_http_telemetry_view){.metrics=s->metrics, .telemetry=&s->telemetry,
+                                   .worker=s->worker, .model_id=s->model_id,
+                                   .started=s->started, .max_active=s->max_active,
+                                   .stopping=s->stopping};
+}
 
 bool lie_http_init_metrics(server *s) {
   lie_http_telemetry_view v=lie_http_server_telemetry_view(s);
