@@ -36,6 +36,11 @@ uint32_t lie_cuda_q8_0_mm_ds4_decode_selected(const lie_cuda_q8_0_mm_args *a) {
     if(a&&a->packed_codes.data&&a->packed_scales.data)
         return lie_cuda_q8_0_mm_ds4_decode_warps(a);
 #endif
+    /* DS4 dense_mm: narrow HC inject also uses eight-warp Q8 reduction.
+     * The original F16 checkpoint never reached this Q8 shape; HC retyping
+     * must not fall back to the serial-K scalar kernel. Prefill stays separate. */
+    if(a&&a->n==4u&&a->k==10240u)
+        return lie_cuda_q8_0_mm_ds4_decode_warps(a);
     if(!a||a->m!=1u||!((a->n==2560u&&a->k==6144u)||
         (a->n==320u&&a->k==10240u)))return 0u;
     return lie_cuda_q8_0_mm_ds4_decode_warps(a);

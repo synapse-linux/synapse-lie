@@ -198,3 +198,10 @@ derived views for the explicitly selected phase. Original views remain intact.
 Owner budgeting, retryable retirement, scratch reservation and bench/cache
 metadata are wired and host checked. CUDA build/numerical and model
 quality/performance remain pending; diagnostic default is OFF.
+
+R41 qualifies the CUDA conversion byte-for-byte against the pinned Python
+function and compiles the complete consumer path. R42/R43 find a missed
+`dense_mm` case: Q8 HC inject N4/K10240 took LIE's scalar fallback instead of
+upstream `matvec_q8_split`. `lie_cuda_q8_0_mm_ds4_decode_selected` now includes
+that case for1..8 decode rows; host checks pass, corrected GPU acceptance is
+pending. Conversion remains diagnostic OFF. See SP11 in docs/DGX-SPARK.md.

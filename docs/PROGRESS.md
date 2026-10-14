@@ -2,6 +2,42 @@
 
 # Development progress
 
+## SP11 HC Q8 CUDA acceptance and missing inject dispatch — October 14, 2026
+
+R41 compiles the shared public CUDA client and passes the exact pinned DS4
+quantizer oracle:131168 F16 values,139366 Q8 bytes identical, covering every
+finite half pattern, shuffled scales, ties, signed zeros and subnormals. NaN
+and infinity set the sticky device fault. The revised explicit-phase HC branch
+fixture passes40 cases and grouped fixture42 cases. This is numerical operator
+acceptance, not model-quality acceptance.
+
+R42 then runs the complete public-core model at physical2048/chunk2048/KV8,
+TG256, one warmup and three trials per arm. Medians PP/TG tok/s:
+control1121.321/27.773; HC-Q8 decode-only1124.610/18.592; HC-Q8 prefill-only
+947.191/27.791. All256 IDs match across arms and repeats; decode-only keeps
+the prefill hash, prefill-only changes it. Derivative allocation679608324 bytes.
+HC-Q8 loses33.06% TG in decode and15.53% PP in prefill. No default promotion.
+Native report exports CSV/SVG/PNG; `evidence/qwen38-ds4-hc-q8-phase-20261014-r42`
+retains inputs, source/binary identities, analysis and raw results.
+
+R43 profiles the exact R42 decode binary without rebuilding. Over253 complete
+steady intervals, wall54.797 ms/token, GPU-event union53.647, outside1.150.
+The narrow Q8 scalar kernel alone costs20.229 ms/token. HC down costs1.813 and
+mix2.370, versus historical R39 original-F16 down2.945/mix3.015; the latter
+comparison is section diagnosis across traces, not a new controlled speed test.
+Source inspection finds the omitted DS4 dispatch: `dense_mm` selects
+`matvec_q8_split` also for HC inject N4/K10240, while LIE selected only the
+previously exercised N320/K10240 and N2560/K6144 original-Q8 shapes.
+
+The selector now carries that upstream N4/K10240 decode path for rows1..8;
+prefill stays separate. Host Q8 contracts pass normally/ASan/UBSan (LSan off).
+The CUDA fixed-operand suite adds all four1/2/4/8-row shapes with both output
+types. This correction still needs CUDA and integrated performance validation;
+R42's negative result must not be attributed to its corrected binary. The
+all-phase conversion and intermediate source paths remain retained. Evidence:
+`evidence/qwen38-ds4-hc-q8-profile-20261014-r43/analysis.json`.
+
+
 ## SP11/SP17 HC Q8 owner and phase consumers wired — October 14, 2026
 
 The imported DS4 retype primitive now has an inference caller. Weight ABI12

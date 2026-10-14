@@ -1,5 +1,21 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark HC Q8 r41–r43 retired — October 14, 2026
+
+R41 plan0f3376a3a19373a958e848134dff2718e1579b500d42c4a2d548547d368fdacc:
+shared-client CUDA build, source quantizer byte oracle and HC fixtures pass.
+R42 pland15f2824926a0b21c4e125df34f1ae2008cfc79af65937233a1829acaf6e9b62:
+three complete fixed2048/TG256 phase comparisons finish.
+R43 plan2f41c377e6eddbe37dd48bb1c52d9a450853d9395f5c756e30862d79bc0ec082:
+exact R42 decode binary profiled once, no rebuild. All runner/postflight exits0;
+each two-scan receipt confirms owned processes/containers absent, no compute
+clients, original lease released and model stat unchanged. Source capsules,
+raw evidence, hashes and local analysis retained. No .156/.157 access, model
+file conversion/hash, deployment, tuning or future reservation. R42 converts
+only admitted in-memory HC derivatives during owned startup. A read-only
+progress query failed on root-owned files and a later SSH query timed out;
+neither caused a job restart. Collection subsequently completed successfully.
+
 ## Dedicated Spark paired-Q8 r40 retired — October 14, 2026
 
 Plan9d403a5a4a8f8d8799aee7c55d0fe2d505768eb03c09da86cd9e936695ce2741
