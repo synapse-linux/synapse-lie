@@ -45,6 +45,12 @@ independent engines or a general-purpose callback framework.
 | 6. Retire Gufo responsibility by responsibility | Complete the owned C17 model binder and session executor, then replace remaining Gufo reader/model, forward, sampler/template, state and vision calls. HIP/CUDA modules keep kernels, streams and launches behind a narrow C ABI. Remove an upstream call and its link dependency only after that selected end-to-end path passes its acceptance gate. | The product path performs original-weight prefill/decode, state, vision/MTP as supported and cancellation without Gufo `Model`, `Session` or whole-engine libraries. Preserve MIT SPDX/provenance for independently ported kernels. No CPU model-forward fallback. |
 | 7. Build and public contracts | Remove obsolete options/headers after callers migrate. Keep generic core headers free of Qwen/Gufo types. Simplify CMake target groups, update README, `docs/PROGRESS.md`, ABI/state/metrics contracts and build provenance. | Build graph has one source owner per feature, no stale product Gufo link, and docs describe observed behavior rather than intended behavior. |
 
+Phase 4 progress: the owner now collects decode-ready rows and resolves each
+row's steering, MTP and reasoning-close budget in named C17 operations before
+batch admission. Slot traversal and publication order are unchanged. This is
+an ownership boundary within the decode path; dispatch, validation and
+publication still share `lie_core_decode_ready()`, and phase 4 is open.
+
 Phase 3 progress: the server and native core bench now use one C17 loop-option
 parser and both apply loop and generation policies to `lie_core`. Benchmark
 identity and comparison include loop and reasoning policies. Matching raw-ID and HTTP

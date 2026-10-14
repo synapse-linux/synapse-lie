@@ -696,6 +696,19 @@ Commands and actual exits are retained in local
 `evidence/stored-lifecycle-owner-20261014/validation.json`. This is the first
 completed roadmap task since the matched Q2 corpus checkpoint.
 
+## Decode owner row collection — October 14, 2026
+
+The phase-4 refactoring branch separates decode-ready row collection and the
+per-row steering/MTP/reasoning-close budget from batch dispatch in
+`src/core_decode.c`. It preserves the existing slot order and the single
+owner. Both normal and ASan/UBSan builds pass; 12 focused decode/core tests
+pass in each build with leak detection disabled for the sanitizer run because
+LeakSanitizer cannot run under this environment's ptrace. A broader 13-test
+selection retains the independent JSON parser assertion in
+`core-semantic-events` before any core job runs. The local
+`evidence/core-decode-row-owner-20261014/result.json` records command exits.
+No original-model PP/TG measurement or phase-4 completion is claimed.
+
 ## Q2 refactoring performance investigation — October 14, 2026
 
 The original-weight checkpoint now uses the historical `corpus-walk-v2`

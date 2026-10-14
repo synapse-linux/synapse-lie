@@ -28,51 +28,69 @@ static void trace_batch_locked(lie_core *w,const lie_inference_row *rows,
     }
     lie_scheduler_record(&w->scheduler,&event);
 }
-bool lie_core_decode_ready(lie_core *w) {
-  lie_inference_row rows[LIE_CORE_JOBS] = {0};
-  bool forced_rows[LIE_CORE_JOBS] = {0};
-  size_t indices[LIE_CORE_JOBS], n = 0;
-  lie_core_info wi;
-  lie_core_snapshot(w, &wi);
-  if (wi.state != LIE_READY)
-    return false;
+/* Resolve the output budget before batch admission. The owner alone changes
+ * forcing_reasoning; the inference layer receives only the bounded row. */
+static uint32_t decode_step_budget(lie_job *j, const lie_core_info *wi) {
+  uint32_t steps =
+      wi->model.speculative_supported && !j->request.stop_count &&
+              !j->request.generation.logprobs &&
+              !j->request.generation.logit_bias_count
+          ? (j->output_limit - j->info.output_tokens < wi->mtp.max_output_tokens
+                 ? j->output_limit - j->info.output_tokens
+                 : wi->mtp.max_output_tokens)
+          : 1;
+  uint64_t boundary = lie_worker_steering_boundary(j);
+  if (boundary - j->position < steps)
+    steps = (uint32_t)(boundary - j->position);
+  if (j->reasoning_close_count && j->reasoning.active) {
+    unsigned close_at = j->request.chat.reasoning.budget_tokens -
+                        (unsigned)j->reasoning_close_count;
+    if (j->info.reasoning_tokens >= close_at) {
+      j->forcing_reasoning = true;
+      steps = 1;
+    } else if (steps > close_at - j->info.reasoning_tokens) {
+      steps = close_at - j->info.reasoning_tokens;
+    }
+  }
+  return steps;
+}
+
+/* Preserve slot traversal order: it is also the row order for admission,
+ * output-credit reservation and completion publication. */
+static size_t collect_decode_rows(lie_core *w, const lie_core_info *wi,
+                                  lie_inference_row *rows, size_t *indices) {
+  size_t n = 0;
   for (size_t i = 0; i < LIE_CORE_JOBS; ++i) {
     pthread_mutex_lock(&w->gate);
     lie_job *j = w->jobs[i];
     pthread_mutex_unlock(&w->gate);
     if (j && j->sequence && j->fed == j->tokens && !j->capture_pending &&
-        !j->finish_pending && lie_worker_steering_boundary(j)>j->position && !atomic_load(&j->cancel) &&
-        !atomic_load(&w->stop)) {
+        !j->finish_pending && lie_worker_steering_boundary(j) > j->position &&
+        !atomic_load(&j->cancel) && !atomic_load(&w->stop)) {
       indices[n] = i;
       rows[n] = (lie_inference_row){
           .sequence = j->sequence,
           .flow = j->flow,
           .position = j->position,
           .context = w->options.context,
-          .vocab = wi.model.vocab_tokens,
-          .step_tokens =
-              wi.model.speculative_supported && !j->request.stop_count &&
-                      !j->request.generation.logprobs &&
-                      !j->request.generation.logit_bias_count
-                  ? (j->output_limit - j->info.output_tokens <
-                             wi.mtp.max_output_tokens
-                         ? j->output_limit - j->info.output_tokens
-                         : wi.mtp.max_output_tokens)
-                  : 1};
-      uint64_t boundary=lie_worker_steering_boundary(j);
-      if(boundary-j->position<rows[n].step_tokens)rows[n].step_tokens=(uint32_t)(boundary-j->position);
-      if (j->reasoning_close_count && j->reasoning.active) {
-        unsigned close_at = j->request.chat.reasoning.budget_tokens -
-                            (unsigned)j->reasoning_close_count;
-        if (j->info.reasoning_tokens >= close_at) {
-          j->forcing_reasoning = true;
-          rows[n].step_tokens = 1;
-        } else if (rows[n].step_tokens > close_at - j->info.reasoning_tokens)
-          rows[n].step_tokens = close_at - j->info.reasoning_tokens;
-      }
+          .vocab = wi->model.vocab_tokens,
+          .step_tokens = decode_step_budget(j, wi),
+      };
       ++n;
     }
   }
+  return n;
+}
+
+bool lie_core_decode_ready(lie_core *w) {
+  lie_inference_row rows[LIE_CORE_JOBS] = {0};
+  bool forced_rows[LIE_CORE_JOBS] = {0};
+  size_t indices[LIE_CORE_JOBS];
+  lie_core_info wi;
+  lie_core_snapshot(w, &wi);
+  if (wi.state != LIE_READY)
+    return false;
+  size_t n = collect_decode_rows(w, &wi, rows, indices);
   if (!n)
     return false;
   lie_inference_batch batch = {0};
