@@ -248,8 +248,15 @@ packages remain the next refactoring sequence.
 | E | Integrate one model-family provider at a time into that core. GLM's frozen benchmark-core product path is replaced by the canonical bench/server build in `5e4e82bf`. | Recheck GLM with original weights and a bounded HTTP request against the integrated ABI. CUDA's owner is completing corrections before a separate merge and qualification. |
 | F | Add optional model switching, compaction and NPU execution after their outstanding gates. | Switching drains borrowed worker state; compact preserves necessary history and fits the real tokenizer; NPU reaches the server path and has explicit numeric/quality acceptance. Optional features remain independently selectable. |
 
-As of October 14, packages **A, B and C are closed; D, E and F remain open**.
-D contains the current HTTP/request-lifecycle and typed numerical-plan work.
+As of October 14, packages **A, B, C and D are closed; E and F remain open**.
+D's bounded boundary is the common C17 request state and event-loan policy,
+protocol-specific borrowed HTTP views, a single bench/server profile resolver,
+and the GLM matrix catalog resolved once for both execution and the typed core
+snapshot. Only the transport owner (`server.c`, `server_views.c` and
+`request_transport.c`) includes `server_internal.h`. The normal and ASan/UBSan
+phase-D route, cancellation, stored-request, metric, profile, matrix-plan and
+index-plan regression matrix passes (20/20 in each build). The phase-completion
+performance receipt is recorded separately in `docs/PROGRESS.md`.
 E has the GLM common-core source merge, but still needs its original-weight
 end-to-end qualification and the separately owned CUDA review. F has not
 passed its feature gates. These six packages overlap the eleven ordered phases
@@ -257,7 +264,9 @@ above; adding package and phase counts would double-count work. The two latest
 stored-route source slices (`b0ec8291`, `2fe0b339`) and their matched
 `corpus-walk-v2` checkpoint are completed work within D, not a seventh package.
 The GLM host-dispatch witness and HTTP server-view consolidation are also
-intermediate D slices. Neither closes phase 0b, 1 or 2. The Q2 corpus walk
+intermediate D slices. D's closure does not claim completion of phases 0b, 1
+or 2 across all future model providers: dynamic nonmatrix selection, device
+launch witnesses and further transport opacity remain open. The Q2 corpus walk
 already launched after the host-dispatch slice is preserved as an out-of-order
 historical diagnostic; it is not a phase-completion gate and is not causal
 evidence for that GLM source edit.

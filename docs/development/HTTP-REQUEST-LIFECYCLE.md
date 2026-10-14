@@ -37,7 +37,7 @@ Responses SSE terminal formatting after headers have been sent.
 validation from a borrowed, stack-only body/model/history/worker view.
 `src/http/openai_admission_bridge.c` owns history lookup, HTTP error mapping
 and the stored-record transaction around submission. The transport builds a
-stack-only `lie_http_admission_view` in `openai_connection.c`; the bridge reads
+stack-only `lie_http_admission_view` in `server_views.c`; the bridge reads
 body, model, worker, counter and request state from that borrowed view. It
 uses opaque server and connection handles for retained-record and HTTP error
 operations and does not include the private connection layout.
@@ -68,7 +68,7 @@ It also owns the first SSE write and its HTTP 200 publication for one-choice
 Chat/Responses, multiple-choice Chat and retained replay. Their event payloads
 remain with the respective OpenAI projectors. The existing `nosniff` header
 on one-choice output, absent on the other two paths, remains unchanged.
-`src/http/openai_connection.c` constructs borrowed OpenAI route/model views
+`src/http/server_views.c` constructs borrowed OpenAI route/model views
 from the connection, while `src/http/openai.c` retains route selection.
 `request_transport.c` submits the selected Chat or Responses request and
 registers the libuv poll callbacks. `request_lifecycle.c` owns the
@@ -77,7 +77,7 @@ or cancellation. It acquires that reference before requesting cancellation
 and releases it when a foreground record refuses cancellation; the transport
 then starts the wait pump. The stored route selects the endpoint and maps HTTP
 errors.
-For live JSON/SSE output, `openai_connection.c` borrows the connection, job
+For live JSON/SSE output, `server_views.c` borrows the connection, job
 and retained record fields into a stack-only wire view. `src/http/openai_wire.c` formats
 that view without owning transport state or including the connection layout.
 `src/http/stored_lifecycle.c` owns the retained record's event poll,
@@ -110,7 +110,7 @@ them or creates a second job owner.
 returns an owned JSON metadata reference. The route applies it through the
 stored lifecycle owner and retains only HTTP status and response projection.
 The stored OpenAI router borrows URL, method, body and server policy through
-one stack view constructed by `openai_connection.c`. It does not include the
+one stack view constructed by `server_views.c`. It does not include the
 private server/connection layout. Record deletion is delegated to the stored
 lifecycle owner; the transport still owns response writes and replay handles.
 `src/http/openai_replay.c` owns the replay event cursor and Responses SSE
@@ -137,12 +137,14 @@ original job's event ticket or returns its output credit.
 | Stored replay or cancel wait | Request lifecycle, OpenAI replay projector and HTTP transport | The lifecycle acquires the observer connection's record reference before enabling replay or cancellation polling. A refused cancellation releases this reference and leaves the foreground record readable. The projector advances only its journal cursor and sequence. The transport writes each chunk or closes the observer; the original consumer retains output credit. |
 | Final retirement | HTTP request lifecycle and transport | After all libuv handles close and no write or ticket loan remains, `request_lifecycle.c` detaches the foreground stored request and releases its record/job/choices references, wire options and request/choice output. `server.c` then removes and frees the connection and its HTTP body. |
 
-This slice centralizes the event loan and cancellation transition without a
-new job scheduler, per-token callback layer or per-request heap object. The
-live pumps, stored admission and retained-record lifecycle use borrowed views;
-replay request pumping and `request_transport.c` still use the private server layout, so the full
-phase 1/2 request boundary remains open. CPU fixture tests establish
-protocol and lifetime behavior, not model quality or GPU performance.
+The HTTP protocol modules use borrowed views without a new job scheduler,
+per-token callback layer or per-request heap object. Only `server.c`,
+`server_views.c` and `request_transport.c` include the private server layout;
+they own transport writes, view construction and libuv polling. The shared
+request state owns admission, event credit, cancellation and final retirement.
+This closes delivery D's HTTP ownership boundary. Further reduction of the
+transport layout is phase 1/2 work, and CPU fixtures establish protocol and
+lifetime behavior rather than model quality or GPU performance.
 
 The connection embeds a `lie_http_request_state` that holds the job, record,
 event loan, replay cursor, wire options and single/multiple-choice output.
@@ -151,7 +153,7 @@ choice polls. `lie_http_retire_request()` accepts only the request state and
 runs exactly once after the last handle closes. This adds no allocation or
 dynamic dispatch to the token path. Request preparation and core submission
 operate on that state directly. The admission bridge borrows a narrow view
-from `openai_connection.c`; both live output pumps borrow their view from the
+from `server_views.c`; both live output pumps borrow their view from the
 transport. History resolution, stored-record linkage and HTTP error projection
 still use opaque server/connection operations. Replay, retained-record
 lifecycle and transport remain the broader phase 1/2 work.
