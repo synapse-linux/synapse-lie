@@ -120,9 +120,9 @@ source-ownership slice within D; the broader lifecycle contract remains open.
 For phase 0b, the GLM serving model now owns the resolved matrix catalog used
 by both its core-facing plan snapshot and session numerical dispatch. The
 standalone session API still resolves a catalog when no admitted model owns
-one. Host contracts cover the boundary, while original-weight GLM launch
-qualification is still open; the local HIP configure currently lacks its
-pinned numerical dependency. This closes one selection-ownership gap within
+one. Host contracts and a GPU-masked integrated HIP build cover the boundary;
+original-weight GLM launch qualification is still open. This closes one
+selection-ownership gap within
 D, not the whole phase or the nonmatrix kernel families.
 One server-owned terminal-failure decision now serves the one-choice and
 multiple-choice pumps. It fixes the multi-choice malformed-tool response and

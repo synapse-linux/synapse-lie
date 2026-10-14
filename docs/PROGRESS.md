@@ -13,10 +13,15 @@ admitted catalog reaches both AR and MTP session opens and is not resolved
 again there. Matrix selection, executor and session lifetime contracts pass
 in Release, in the batched Qwen/MTP host profile, and with ASan/UBSan
 (`ASAN_OPTIONS=detect_leaks=0`; LeakSanitizer cannot operate under this
-environment's ptrace). An integrated HIP configure cannot complete locally:
-the pinned numerical dependency's `LICENSE` is absent from this worktree's
-`.deps`. Original-GLM numerical launch and throughput remain unverified for
-this source change; no missing dependency was installed or fetched.
+environment's ptrace). The integrated gfx1151 provider and
+`synapse-lie-bench` also compile and link with GPU visibility masked. That
+local build reads already-present, manifest-hash-checked numerical sources
+from another worktree of this repository because this worktree's `.deps` is
+incomplete. Its default opt-out profile has three existing unused-parameter
+warnings promoted to errors, so this verification build uses
+`-Wno-error=unused-parameter`; it changes no source or selected runtime
+option. Original-GLM numerical launch and throughput remain unverified for
+this source change; no dependency was installed or fetched.
 
 The end-of-delivery Q2 `corpus-walk-v2` used the same saved historical and
 selected binaries and physical 2K/4K/6K/8K prefixes as prior checkpoints,
