@@ -14,6 +14,7 @@
 #include "event_delivery.h"
 #include "openai_wire.h"
 #include "openai_replay.h"
+#include "request_lifecycle.h"
 #include "telemetry_state.h"
 #include "telemetry.h"
 #include <json-c/json.h>
@@ -136,13 +137,6 @@ void lie_http_close_connection(connection *c);
 void lie_http_record_response(connection *c, int code);
 void lie_http_queue_write(connection *c, char *owned, size_t bytes, int kind);
 char *lie_http_wire_join(char *a, char *b);
-/* Shared terminal policy; wire-specific SSE endings remain with each pump. */
-bool lie_http_terminal_failure(connection *c, const lie_job_info *info);
 void lie_http_error_detail(connection *c, int code, const char *key, const char *message);
 void lie_http_error_response(connection *c, int code, const char *key);
-uint32_t lie_http_output_policy_limit(server *s);
-bool lie_http_backend_ready(server *s);
-void lie_http_pump_replay(connection *c);
-void lie_http_pump_job(connection *c);
-void lie_http_submit_chat(connection *c);
 #endif

@@ -1,6 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Request lifecycle has a C17 source owner — October 14, 2026
+
+The server transport no longer owns Chat admission handoff, terminal failure
+policy, replay pumping, job/choice pump selection or job poll setup. These
+existing operations now live in `src/http/request_lifecycle.c`, while
+`server.c` retains listeners, connection handles, writes and the libuv loop.
+The extraction preserves the same callbacks, state transitions and wire
+format; it does not add a scheduler, allocation or per-token dispatch layer.
+The connection layout is still shared and phase 2 remains incomplete.
+
+Four focused HTTP contracts pass in Release and ASan/UBSan. The extended
+Responses test also passes in both builds, including stored replay and
+background operation. Commands and exits are retained in local
+`evidence/request-lifecycle-module-20261014/validation.json`. This is the
+first completed source slice since the latest matched `corpus-walk-v2`
+checkpoint.
+
 ## Matched checkpoint after stored-route and transport slices — October 14, 2026
 
 The second two-slice checkpoint again uses the authoritative
