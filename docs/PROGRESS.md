@@ -16,8 +16,8 @@ peer completes prefill, so that assertion did not express the steering
 contract. The tests now require decode work for both peers, whether batched or
 individual. A separate synchronized core test retains the batch-path check.
 All eight focused parser, steering, lifecycle and worker CTests now pass 8/8
-in both normal and ASan/UBSan builds. These are host fixtures, not model or
-performance evidence.
+in both normal and ASan/UBSan builds. The broader normal core/worker selection
+passes 21/21. These are host fixtures, not model or performance evidence.
 
 ## Core steering and cancellation ownership — October 14, 2026
 
