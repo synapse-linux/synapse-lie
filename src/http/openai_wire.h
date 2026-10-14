@@ -1,8 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 #ifndef LIE_HTTP_OPENAI_WIRE_H
 #define LIE_HTTP_OPENAI_WIRE_H
-#include "lie/chat.h"
-#include "lie/records.h"
+#include "openai_stored_wire.h"
 #include <json-c/json.h>
 #include <stdbool.h>
 
@@ -15,7 +14,6 @@ typedef struct stored_request stored_request;
  * record and libuv ownership. Returned JSON/options belong to the caller. */
 json_object *lie_http_record_calls(lie_record_view *view);
 json_object *lie_http_stored_object(stored_request *request);
-json_object *lie_http_stored_options(lie_chat_request *request, bool responses);
 /* Consumes owned and returns a new owned wire string or NULL. */
 char *lie_http_decorate_wire(connection *connection, char *owned, bool stream);
 #endif

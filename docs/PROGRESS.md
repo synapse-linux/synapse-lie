@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Stored OpenAI wire projection borrows a narrow view — October 14, 2026
+
+`src/http/openai_stored_wire.c` now formats retained Chat/Responses objects
+and option echoes from a borrowed record/JSON/model view. It does not include
+the private server or libuv layout. `stored_lifecycle.c` constructs that view
+on its existing synchronous call path and keeps ownership of the record and
+JSON values. `openai_wire.c` now contains the live JSON/SSE decoration only;
+its transport dependency remains open for a later boundary change.
+
+Host OpenAI/semantic CTest and the stored Responses fixture pass. Responses
+store/retrieve/replay and tool HTTP fixtures also pass under ASan/UBSan. These
+are synthetic CPU checks, not original-model quality or throughput evidence.
+
 ## OpenAI route borrows a narrow transport view — October 14, 2026
 
 `src/http/openai.c` no longer includes the private libuv/server layout. A

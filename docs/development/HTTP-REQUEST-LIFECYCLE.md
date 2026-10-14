@@ -10,7 +10,8 @@ Chat and Responses, with the same operations for one or several choices.
 record creation and job attachment. `server.c` owns connection libuv handles,
 response buffers and the timing of
 writes. `src/http/stored_lifecycle.c` owns the retained record's event poll,
-lookup and retirement on the same libuv loop.
+lookup and retirement on the same libuv loop. It lends a stack-only
+record/JSON/model view to the stored OpenAI wire projector for each response.
 
 | Transition | Owner | Rule |
 | --- | --- | --- |

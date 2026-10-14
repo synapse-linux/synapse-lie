@@ -219,6 +219,10 @@ The top-level OpenAI route now consumes a borrowed URL/method/model view and a
 model snapshot only for model-catalog endpoints. Its source and the standalone
 URL decoder no longer include `server_internal.h`. Remaining modules still
 need the same narrow transport boundary.
+Stored-object wire projection now consumes a borrowed record/JSON/model view
+and has a separate source file without `server_internal.h`. The lifecycle
+module constructs that view; live JSON/SSE decoration still reads the private
+connection layout and remains phase 1 work.
 
 Actuator's telemetry projections, publication and metric registration now
 reside in `src/http/telemetry.c`, rather than the libuv transport file. The

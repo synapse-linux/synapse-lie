@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "stored_lifecycle.h"
+#include "openai_stored_wire.h"
 #include "server_internal.h"
 #include <stdlib.h>
 #include <string.h>
@@ -19,6 +20,15 @@ stored_request *lie_http_stored_find(server *s, const char *id,
   }
   return NULL;
 }
+json_object *lie_http_stored_object(stored_request *r) {
+  if (!r)
+    return NULL;
+  const lie_stored_wire_view view = {
+      r->record, r->options, r->completion, r->owner->model_id,
+      r->responses, r->store, r->background};
+  return lie_http_project_stored(&view);
+}
+
 static void stored_release_choices(stored_request *r) {
   for (unsigned i = 1; i < r->choices; ++i) {
     if (r->steering_choices[i])
