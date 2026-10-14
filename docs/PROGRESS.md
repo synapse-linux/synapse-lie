@@ -14371,3 +14371,28 @@ unchanged. `.156` and `.157` untouched. Evidence:
 `evidence/qwen38-ds4-hc-score-20261014-r46/analysis.json`, with raw score JSONL,
 input manifest, source manifest, build settings and hashes. Scoring is now
 CUDA/original-model exercised in addition to its R45 synthetic metric checks.
+
+### DS4 recipe versus stock-Q2 source audit R47 — October 14, 2026
+
+The upstream49/62 result uses MTP, a healed top5 checkpoint, HC Q8 and a
+GPTQ-derived Q4_0 head. Three implementation gaps remain beyond HC retyping:
+
+| Reference feature | Current actual LIE boundary | Consequence |
+| --- | --- | --- |
+| Five routed experts, trained shared width1280 | `src/models/qwen4exp_config.c` rejects anything other than ten/640; `cuda_qwen4exp_moe.c` binds11 slots and shared640 | The healed checkpoint cannot currently be admitted. Changing router count alone would not import this model. |
+| Q4_0 head, `matvec_q4` | Source kernel is retained in `ds4_qwen4_cuda.cuh`; `dense_type_supported` accepts F32/F16/BF16/Q8_0 only | Head Q4 needs loader/owner/dispatch support and the actual GPTQ head weights. Requantizing the current head is not the same conversion. |
+| CUDA MTP depth3 / draft rows65536 | Linked `cuda_qwen4exp_executor_optional.c` returns unsupported for MTP open/decode/info | Shared-core MTP interfaces do not establish this CUDA binding. Preserve the other fork's ownership. |
+
+These are verified source gaps, not inferred from throughput. They do not
+invalidate the selected stock-Q2 imports, nor imply that49 native AR tok/s is
+impossible. They prevent claiming that the current runtime reproduces the49
+recipe. Adding a different checkpoint and MTP is a scope decision; no original
+model was modified, downloaded or converted by this audit. The original SP
+identifiers and the stock-Q2 performance target remain unchanged.
+
+R46 subsequently exercises HC retyping through the public CUDA scorer: paired
+independent continuations yield aggregate conditional PPL+0.0298% over1536 tokens
+per arm. That small average does not repair R44's specific SPSC fullness error:
+with N8/read0/write8, the written `write+1 == read` is false despite occupancy8,
+and the next modulo store overwrites slot0. The candidate remains retained,
+without claiming exact quality equivalence or promoting a default.

@@ -568,6 +568,13 @@ later whole-engine acceptance gates remain SP12/SP16–SP18.
 
 ### Fixed implementation roadmap
 
+The R47 source audit distinguishes the stock-Q2 kernel roadmap from the
+upstream49 t/s recipe: the current parser rejects healed5/1280 geometry, the
+dense loader rejects Q4_0 heads, and the linked CUDA executor has unsupported
+MTP bindings. These are real implementation/checkpoint differences, not a
+throughput-derived parity estimate. See `third_party/ds4-spark-top5/README.md`
+for exact boundaries. No additional scope or SP identifiers are introduced.
+
 SP01–SP18 are fixed identifiers for this performance objective. Existing
 partial implementations are described in the rows; an unchecked item means
 the stated deliverable is not closed. The original offline analysis itself

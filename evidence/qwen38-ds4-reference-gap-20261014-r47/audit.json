@@ -1,0 +1,45 @@
+{
+  "scope": "Read-only source/configuration audit, not a GPU run or algorithmic parity percentage",
+  "source_commit": "3de370c8",
+  "source_sha256": {
+    "src/models/qwen4exp_config.c": "0d8a8d5678148b6e3f522650b78df3b73d152e4dfcd8ab4b399b42fb6bfe3076",
+    "src/models/qwen4exp_gguf.c": "4f6b6e390311924cde9948198b95be490ea7d1cfb182d7dcefe0387020956ea5",
+    "src/cuda_qwen4exp_moe.c": "5c710b370fafea4af7ce109011ce08304a9495c6008c41f95ffbf1f1d37c1557",
+    "src/cuda_qwen4exp_executor_optional.c": "a5a9a76a71f13eecffd4398af9264813eb5050afb974ab0952a5ee1748fe6139",
+    "third_party/ds4-spark-top5/ds4_qwen4_cuda.cuh": "d85a7e05877e650d017779f6f5592ddcc06b67e1944f889afd1503f99e17f2bc",
+    "third_party/ds4-spark-top5/reference/QWEN38_FLASH_NEXT.md": "e2694391209c3eff4617683a7cdffb97be5494ac30dd093ac228ae3e3d2cfa69"
+  },
+  "gaps": [
+    {
+      "feature": "healed top5",
+      "evidence": "config parser requires experts_used=10 and shared_expert_width=640; MoE binds11 slots and shared width640",
+      "upstream": "routes5, learned shared width1280",
+      "classification": "checkpoint and runtime geometry gap; do not reduce stock routing without healing"
+    },
+    {
+      "feature": "GPTQ Q4_0 output head",
+      "evidence": "dense_type_supported accepts only F32/F16/BF16/Q8_0; upstream matvec_q4 is present in reference but not selected by LIE",
+      "classification": "real missing type/owner/dispatch support, not just an unselected optimization for current Q8 head"
+    },
+    {
+      "feature": "MTP",
+      "evidence": "linked cuda_qwen4exp_executor_optional.c returns LIE_UNSUPPORTED from open_mtp/decode_mtp/info",
+      "classification": "core frontend support and a different branch do not establish CUDA model binding; other fork ownership preserved"
+    }
+  ],
+  "spsc": {
+    "evidence": "R44 retained candidate response",
+    "counterexample": {
+      "N": 8,
+      "read_index": 0,
+      "write_index": 8,
+      "next_write": 9,
+      "candidate_full_check": false,
+      "occupancy": 8,
+      "next_store_slot": 0
+    },
+    "conclusion": "With the response's written unbounded index increment and modulo only on storage, the full condition fails and permits overwrite. No general quality regression is inferred; R46 aggregate PPL does not prove this response correct."
+  },
+  "gpu_run": false,
+  "default_changed": false
+}
