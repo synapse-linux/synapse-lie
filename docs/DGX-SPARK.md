@@ -635,7 +635,10 @@ no C2/C4/C8 or throughput acceptance follows from r22.
 R23 identifies an absent loan in generic pre-binding validation. The common
 dense bridge now distinguishes operand validation from workspace-bound cuBLAS
 validation/enqueue; the host regression fails before and passes after the fix,
-also under ASan/UBSan. The model-level retry remains pending.
+also under ASan/UBSan. R24 confirms C1 original-model2048+32 with actual cuBLAS
+dispatch and stable graphs. C2 now fails `invalid_decode_frontier`; C4/C8 and
+combined quality/performance remain open. Its cold PP657.124/TG28.045 sample
+is functional evidence, not an accepted speed comparison.
 
 Current corrected-GDN profile (same fixed2K geometry): decode38.938 ms/token
 wall,37.802 ms GPU-event union,1.136 ms outside. Largest sections: Q8 GDN

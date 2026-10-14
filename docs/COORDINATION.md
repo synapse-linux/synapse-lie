@@ -1,5 +1,16 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark corrected model r24 — October 14, 2026
+
+Plan `91fd40fdcc5ddef850acf55d042e9e11143c5b64413b870767fb331f28869a20`
+used sourced40cbfe3 under the existing `.158` lease/runner/fan supervisor,
+110000 MiB headroom and1800-second bound. Preflight verified the source,
+original lease/model metadata and empty compute list. C1 completed2048+32;
+C2 failed decode frontier validation, so C4/C8 were not reached. Runner exit1,
+postflight exit0; two scans confirm own processes/container absent, no compute
+clients and original lease released. Logs and binary hashes are collected.
+No deployment, `.156` change, remaining job, reservation or future grant.
+
 ## Dedicated Spark dense diagnostic r23 — October 14, 2026
 
 Plan `236df130c407570107bd11d33dfb748e5c3e50fc9c85614544b512d488fa93bb`

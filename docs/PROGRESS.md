@@ -2,6 +2,31 @@
 
 # Development progress
 
+## SP11 C1 model integration passes; SP18 C2 frontier open — October 14, 2026
+
+R24 uses sourced40cbfe3 and all r23 candidate flags. Only the changed linear
+object and linked binaries rebuilt (five build steps). The retained build label
+is not source identity: the new manifest and `binaries.sha256` identify r24.
+C1 completes physical2048/chunk2048 plus32 output tokens through the public
+core. Its dispatch report proves DS4 cuBLAS F16/Q8/F32 prefill is selected;
+FP8 stage/resident counts are zero because the candidate takes precedence.
+Both DS4 GDN phase flags and HC2 are linked. Prefix and suffix each report
+2 captures,29 replays, no PLE-pointer/window invalidations.
+
+The one cold functional sample records PP657.124 and TG28.045 tok/s. It is
+not a warm/trial comparison, cannot promote defaults or establish a gain over
+the retained1209.762/26.046 medians, and does not demonstrate49 TG. C2 reaches
+decode but fails `invalid_decode_frontier`; C4/C8 are not run. Bench error
+reporting now preserves the malformed raw row's before/after position, emitted
+count, stop, token and budget to distinguish an executor state error from a
+numeric failure without re-running a rejected step. CUDA-enabled bench C17
+syntax checking passes; the new diagnostic has not run on the GPU yet.
+
+Runner exit1, two-scan postflight exit0, original lease and owned resources
+released. Evidence: `evidence/qwen38-ds4-model-fixed-20261014-r24/analysis.json`.
+The no-loan validation correction is confirmed for C1; cohort closure and
+combined quality/performance remain open under SP16–SP18.
+
 ## SP11 dense bridge validation correction — October 14, 2026
 
 R23 plan `236df130c407570107bd11d33dfb748e5c3e50fc9c85614544b512d488fa93bb`
