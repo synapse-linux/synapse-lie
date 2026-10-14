@@ -725,6 +725,7 @@ set(LIE_SERVER_HTTP_SOURCES
   src/http/event_delivery.c
   src/http/request_admission.c
   src/http/request_lifecycle.c
+  src/http/request_transport.c
   src/http/stored_lifecycle.c
   src/http/stored_admission.c
   src/http/stored_record_prepare.c

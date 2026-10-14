@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "openai_pump.h"
-#include "request_lifecycle.h"
+#include "request_transport.h"
 #include "openai_wire.h"
 #include "json_text.h"
 #include "lie/responses.h"

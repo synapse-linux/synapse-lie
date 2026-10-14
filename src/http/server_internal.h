@@ -16,7 +16,7 @@
 #include "openai_wire.h"
 #include "openai_replay.h"
 #include "request_event.h"
-#include "request_lifecycle.h"
+#include "request_transport.h"
 #include "response.h"
 #include "telemetry_state.h"
 #include "telemetry.h"

@@ -4,7 +4,7 @@
 #include "openai_steering.h"
 #include "openai_route_api.h"
 #include "openai_wire.h"
-#include "request_lifecycle.h"
+#include "request_transport.h"
 #include "stored_lifecycle.h"
 #include "url.h"
 #include "lie/responses.h"
