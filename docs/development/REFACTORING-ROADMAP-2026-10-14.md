@@ -248,6 +248,14 @@ packages remain the next refactoring sequence.
 | E | Integrate one model-family provider at a time into that core. GLM's frozen benchmark-core product path is replaced by the canonical bench/server build in `5e4e82bf`. | Recheck GLM with original weights and a bounded HTTP request against the integrated ABI. CUDA's owner is completing corrections before a separate merge and qualification. |
 | F | Add optional model switching, compaction and NPU execution after their outstanding gates. | Switching drains borrowed worker state; compact preserves necessary history and fits the real tokenizer; NPU reaches the server path and has explicit numeric/quality acceptance. Optional features remain independently selectable. |
 
+The GLM slice of E passed its bounded original-weight C1 and Chat HTTP
+functional witness on `.157` under the shared C17 core. The
+[receipt](validation/glm53-phase-e-integrated-2026-10-14.json) records the
+independent review and five-FD closure. Its raw-ID and Chat inputs differ, so
+it does not prove bench/server output-ID parity or task quality. The CUDA
+owner's corrections and separate integration remain open; E is not closed as
+a whole. The phase-end Q2 corpus-walk performance check has not started.
+
 As of October 14, packages **A, B, C and D are closed; E and F remain open**.
 D's bounded boundary is the common C17 request state and event-loan policy,
 protocol-specific borrowed HTTP views, a single bench/server profile resolver,

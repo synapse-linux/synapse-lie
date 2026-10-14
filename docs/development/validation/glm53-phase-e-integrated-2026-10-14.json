@@ -1,0 +1,70 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-phase-e-functional-qualification.v1",
+  "recorded_at_utc": "2026-10-14T19:05:05Z",
+  "branch": "feature/glm53-end-to-end-qualification",
+  "develop_phase_d_merge": "7dc3e65d",
+  "run_id": "glm53-phase-e-integrated-c1-http-157-20261014-r1",
+  "plan_sha256": "23d6b6567388e5e3c26c99b29ba9316a0215e676b5fc7def00cc15f70fb86e4b",
+  "coordination_sha256": "18cafac8eb957f0ee1b85902f48a725ca5278d49304c1d50d6b39802d0ade8c8",
+  "host": "192.168.5.157",
+  "scope": "One original GLM Q2 C1 16K raw-ID request and one bounded loopback OpenAI Chat request through the selected shared-core bench/server build; no performance or task-quality gate.",
+  "admitted_at_utc": "2026-10-14T19:00:46.454633Z",
+  "source_commit_for_binaries": "62a86d14",
+  "build_id": "glm53-shared-core-cfg6cf90bec4ae8",
+  "binary_sha256": {
+    "bench": "1ce946f767b2d3ca860fbbac945a3358fadf928939155045239656e5f0c53f6b",
+    "server": "3c33dc4c18f25168cb37d248010ab64bb1272bbabe9ac29b812e5aeca8a157cb"
+  },
+  "core_input": {
+    "physical_tokens": 16384,
+    "physical_ids_file_sha256": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+    "physical_ids_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5",
+    "context": 16512,
+    "prefill_chunk": 2048,
+    "tg_limit": 16,
+    "cache_bytes": 0,
+    "mtp": false
+  },
+  "command_exit_codes": {
+    "preflight_bench": 0,
+    "preflight_server": 0,
+    "core_c1": 0,
+    "http_c1": 0,
+    "independent_review": 0,
+    "runner": 0,
+    "ssh": 0
+  },
+  "observed": {
+    "core_output_tokens": 16,
+    "core_finish": "length",
+    "http_status": 200,
+    "http_assistant_content": "READY",
+    "http_finish": "stop",
+    "common_build_id": true,
+    "all_collected_artifact_hashes_verified": 39,
+    "original_weight_inference": true,
+    "output_id_parity_assessed": false,
+    "task_quality_assessed": false,
+    "performance_assessed": false
+  },
+  "closure": {
+    "strong_sha256": "c52becb3c1b3982fc801873a8dfb336a8136d4e4d0612a62e97744cc9e5c7e46",
+    "release_sha256": "0c200832d16d6ccd3b6b703c19454c661b3037a3241e975eba8d46ce992271fc",
+    "collection_sha256": "27776449c7086e0483bf2a201565ae4d1d4ece239995a0d34066797f4359a7f8",
+    "external_verification_sha256": "a50259e75acf72afdbf46cee5e83edf0bd54040e78fcc23359e7ca94d47e7fa6",
+    "registry_sha256_after_release": "58ca3d77d603639830a43f5cec61cf08ecaadcaddf87acaeb68b692018128fd5",
+    "external_scans": 2,
+    "owned_processes_or_groups": 0,
+    "kfd_clients": 0,
+    "five_original_locks_reacquired_and_released": 5,
+    "model_metadata_unchanged": true,
+    "future_grant": false
+  },
+  "raw_evidence": "evidence/glm53-phase-e-integrated-c1-http-157-20261014-r1",
+  "limitations": [
+    "Core raw IDs and HTTP Chat prompts differ, so output-ID parity between clients was not measured.",
+    "One bounded HTTP answer does not qualify tool calls, state/cache, MTP, vision or task quality.",
+    "The CUDA owner's separate integration remains open, so phase E is not closed as a whole and the phase-end Q2 performance checkpoint has not run."
+  ]
+}

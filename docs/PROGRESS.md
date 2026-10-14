@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
-## Phase E integrated GLM preflight — October 14, 2026
+## Phase E integrated GLM functional qualification — October 14, 2026
 
 Work resumed from the phase-D merge on
 `feature/glm53-end-to-end-qualification`. Ten GLM host contracts pass in the
@@ -38,25 +38,42 @@ visibility masked. Both selected bench and server report
 `glm53-shared-core-cfg6cf90bec4ae8`; their executable SHA256 values are
 `1ce946f767b2d3ca860fbbac945a3358fadf928939155045239656e5f0c53f6b`
 and `3c33dc4c18f25168cb37d248010ab64bb1272bbabe9ac29b812e5aeca8a157cb`.
-All six numerical-source preparation checks pass. These are source/build and
-shared-provider checks only. An original-weight model run and a bounded HTTP
-request remain before phase E can close; no phase-E GPU/model job or remote
-build has started. The local build receipt is
+All six numerical-source preparation checks pass. The local build receipt is
 `evidence/glm53-phase-e-source-recovery-20261014/result.json`. The default
 build has `LIE_GLM53_QWEN_MMQ=OFF`; its success is not a substitute for the
 selected original-weight path.
 
-The next functional window is prepared, not admitted, as
+The functional window
 `glm53-phase-e-integrated-c1-http-157-20261014-r1` (plan SHA256
-`23d6b6567388e5e3c26c99b29ba9316a0215e676b5fc7def00cc15f70fb86e4b`).
-It fixes the original 16K physical-ID input, one C1 core request and one
-loopback Chat request through the selected server, with five original FDs
-before stage and a CPU-only independent review. The plan validator passes
-7/7 focused cases; the HTTP probe passes a private fake-server test. The
-first fake-server attempt failed because the sandbox denied a loopback
-socket; the permitted rerun exited 0. Peer coordination and live admission
-are still pending. No phase-E inference or intermediate performance
-benchmark has run.
+`23d6b6567388e5e3c26c99b29ba9316a0215e676b5fc7def00cc15f70fb86e4b`)
+was admitted on `.157` at 19:00:46 UTC after five original FDs and fresh
+registry/KFD/model checks. The owner confirmed Point uses `.161`, Qwen DGX
+Spark uses `.158`, and the GLM peer agent is off under the standing exception.
+This plan-specific basis is recorded in its coordination file; no future
+window follows from it. The plan validator passes 7/7 focused cases. The
+private fake-server probe passed on permitted loopback after a sandbox-denied
+first attempt.
+
+Both GPU-masked build-info checks, one original-weight C1 run with the exact
+16,384 physical IDs and one loopback Chat request exited 0. Bench and server
+reported `glm53-shared-core-cfg6cf90bec4ae8`. The core produced 16 output
+IDs; the HTTP response was 200, assistant `READY`, finish `stop`. The
+independent CPU review exited 0 and all 39 collected artifacts rehashed
+locally. Strong closure SHA256 is
+`c52becb3c1b3982fc801873a8dfb336a8136d4e4d0612a62e97744cc9e5c7e46`;
+five-FD release SHA256 is
+`0c200832d16d6ccd3b6b703c19454c661b3037a3241e975eba8d46ce992271fc`.
+Two external scans found no owned PID/group or KFD client, ports free and
+model metadata unchanged; all five original locks were reacquired and
+released. The [portable receipt](development/validation/glm53-phase-e-integrated-2026-10-14.json)
+records the exact source, plan, exits and limits; raw evidence is local under
+`evidence/glm53-phase-e-integrated-c1-http-157-20261014-r1/`.
+
+This closes the GLM functional acceptance slice of phase E. Core and HTTP
+used different input forms, so output-ID parity was not assessed. Task
+quality, broader Chat/tool/cache behavior, CUDA integration and performance
+qualification remain open. No intermediate performance benchmark was run;
+the agreed Q2 corpus-walk reference is due only after the whole phase closes.
 
 ## Delivery D accepted — October 14, 2026
 

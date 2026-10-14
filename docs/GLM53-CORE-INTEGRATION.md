@@ -47,8 +47,8 @@ The October 14 source recovery also built the explicit
 visibility masked. The bench and server both report
 `glm53-shared-core-cfg6cf90bec4ae8`. The selected Qwen quant, MMQ, routed,
 dense and MHA packages and the Kyojin KDA package each pass their pinned
-source checks. This establishes local source and link reproducibility only;
-the original-weight C1 and HTTP checks below remain open.
+source checks. This establishes local source and link reproducibility. The
+separate original-weight C1 and HTTP checks are recorded below.
 
 Local, GPU-masked compilation of the saved experimental composition:
 
@@ -105,9 +105,9 @@ The raw-token core bench does not render a chat template.
 
 ## Verification and limits
 
-All work in this integration is local and GPU-masked. No original model is
-opened. The HIP build and build-info checks are not inference or performance
-evidence. Source comparison covers 74 GLM graph/numerical/profile files: only
+The original source integration used local GPU-masked checks only. The later
+phase-E window below opened the original GLM Q2 model under the coordinated
+five-FD barrier. Source comparison covers 74 GLM graph/numerical/profile files: only
 the executor ABI bridge and capability stubs differ from the GLM source head.
 The root and compatibility build entries produce the same profile digest and
 neither references the frozen benchmark core.
@@ -126,13 +126,17 @@ two steering peer-batch expectations and the prefill HTTP Prometheus parser.
 They remain open and are not represented as a green full suite. Two Qwen
 source-package checks skip because their prepared package is absent here.
 
-Before resuming numerical optimization, freeze a new coordinated model window:
-the same original physical IDs, context/chunk/output/EOS policy, MTP off,
-cache off and matched saved control versus this integrated binary. Compare
-PP, TG, output IDs and termination separately. Then exercise a bounded GLM
-HTTP request with the same supported settings. Prior frozen-core measurements
-do not qualify this integration. Model-quality gates remain separate from
-throughput screens.
+The [phase-E functional receipt](development/validation/glm53-phase-e-integrated-2026-10-14.json)
+records the selected common bench/server build on original GLM Q2 weights:
+one C1 raw-ID 16K request, one bounded OpenAI Chat HTTP request, independent
+review exit 0 and strong five-FD closure. Both products have the same build
+identity; the HTTP request returned assistant `READY` and stop. The raw-ID
+and Chat inputs differ, so their output IDs are not compared. This is a
+functional provider witness, not a matched performance result, a broad
+quality gate or qualification of unsupported capabilities. The selected
+profile remains explicit and opt-in. The phase-wide performance checkpoint
+waits for the remaining phase-E work, including the CUDA owner's separate
+integration. Prior frozen-core measurements do not qualify this build.
 
 ## Follow-up source work
 
