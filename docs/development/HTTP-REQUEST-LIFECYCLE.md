@@ -111,7 +111,7 @@ original job's event ticket or returns its output credit.
 | Background timeout and expiry | Stored lifecycle | On the server timer, cancel an unowned unfinished job after the configured inference timeout. Dispose a completed record only after the record store no longer returns it. Shutdown retires records with no foreground connection. |
 | Foreground detach | Stored lifecycle | Clear the retained record's foreground pointer after the connection handles close. Continue an unfinished record via its event poll; cancel if polling cannot start. During shutdown, dispose it instead. |
 | Stored replay or cancel wait | Request lifecycle, OpenAI replay projector and HTTP transport | The lifecycle acquires the observer connection's record reference before enabling replay or cancellation polling. A refused cancellation releases this reference and leaves the foreground record readable. The projector advances only its journal cursor and sequence. The transport writes each chunk or closes the observer; the original consumer retains output credit. |
-| Final retirement | HTTP request lifecycle and transport | After all libuv handles close and no write or ticket loan remains, `request_lifecycle.c` detaches the foreground stored request and releases its record/job/choices references, wire options and accumulated output. `server.c` then removes and frees the connection and its HTTP body. |
+| Final retirement | HTTP request lifecycle and transport | After all libuv handles close and no write or ticket loan remains, `request_lifecycle.c` detaches the foreground stored request and releases its record/job/choices references, wire options and request/choice output. `server.c` then removes and frees the connection and its HTTP body. |
 
 This slice centralizes the event loan and cancellation transition without a
 new job scheduler, per-token callback layer or per-request heap object. The
@@ -119,9 +119,11 @@ OpenAI admission bridge and event pumps still use the broad private server layou
 the full phase 1/2 request boundary remains open. CPU fixture tests establish
 protocol and lifetime behavior, not model quality or GPU performance.
 
-The connection close callback now delegates request-owned retirement to
-`lie_http_retire_request()` exactly once, after the last handle closes. This
-does not change event credit or add work to the token path. The private
-connection layout remains broad; admission and the live output pumps still
-access it directly, so this is one ownership step rather than an opaque
-request interface.
+The connection embeds a `lie_http_request_state` that holds the job, record,
+event loan, replay cursor, wire options and single/multiple-choice output.
+The separate transport fields hold the parser, TCP/write handles, body and
+choice polls. `lie_http_retire_request()` accepts only the request state and
+runs exactly once after the last handle closes. This adds no allocation or
+dynamic dispatch to the token path. Admission and the live output pumps still
+access the private connection layout, so opaque request accessors and the
+broader phase 1/2 boundary remain open.

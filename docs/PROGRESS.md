@@ -9955,3 +9955,35 @@ the checkpoint monitors the existing Q2 gap and cannot attribute it to this
 refactor. Independent hash/output-ID review passed, followed by strong
 closure, release of all five original FDs and two clean external scans. Raw
 evidence is in `evidence/http-request-retirement-20261014/`.
+
+## 2026-10-14: separate HTTP request state from transport handles
+
+The connection now embeds one `lie_http_request_state` for job/record/choice
+references, event credit, replay and output, including per-choice accumulated
+results. TCP, parser, body, writes and libuv polls remain in the connection.
+Final request retirement takes only that state; no extra allocation or
+per-token callback was added. OpenAI admission and pumps still see the private
+connection layout, so this is an ownership boundary, not completion of the
+opaque phase-1/2 interface.
+
+Release and ASan/UBSan server builds pass five focused HTTP CTests. Serving,
+Responses and tool-call integration pass in both builds; context and prefix
+cache checks pass in Release. A parent/current loopback witness matches status,
+headers and SSE frame counts for Chat single/multiple-choice, Responses and
+stored replay. Synthetic HTTP ABBA latency changes are +0.07%, +0.02% and
+−0.03% for single-choice, multiple-choice and Responses respectively; this
+CPU fixture does not establish model performance.
+
+The required end-of-delivery `corpus-walk-v2` used the same saved Q2 binaries,
+physical 2K/4K/6K/8K IDs, C1 AR, chunk2048/TG128 and ABBA order. Selected PP
+medians were 1489.063, 1356.035, 1354.844 and 1348.757 tok/s; historical
+medians were 1554.987, 1412.672, 1423.478 and 1417.292. Selected gaps were
+−4.24%, −4.01%, −4.82% and −4.84%; TG remained near 27.8 tok/s. Same-arm PP
+drift was at most 1.82%. These saved binaries predate the HTTP source change:
+the checkpoint monitors the known Q2 gap and cannot assign it to this edit.
+Independent output-ID/hash review passed. Strong closure SHA256 is
+`24699a970a71f1e0de5bba5a16317e9631623b6886abfa755b7dda1f6575b890`;
+five-FD release SHA256 is
+`822d21069d63c6d1108f2a045c337c583893e6ae86f6a0608c0f2ebab42d8b11`.
+Two external scans found no owned processes or KFD clients, and all five locks
+were free. Evidence is in `evidence/http-request-state-20261014/`.

@@ -457,3 +457,12 @@ still reproduces on clean `develop`; owner-path profiling remains open.
 The job-facing semantic event adapter now lives in `src/core_event_client.c`,
 separate from the event stream transformer in `src/core_events.c`. Its bodies
 also moved without modification; cancellation remains in the worker.
+
+The HTTP connection now embeds one C17 request state for job/record references,
+event credit, replay and output, including each choice's accumulated result.
+The connection retains socket/parser/libuv poll ownership; final request
+retirement accepts the request state alone. This creates a concrete ownership
+boundary without another allocation or token callback. OpenAI admission and
+output pumps still include the private connection layout, so phases 1 and 2
+remain open until those interfaces are narrowed and the shared lifecycle is
+verified across the full route matrix.
