@@ -133,8 +133,8 @@ bridges and private request header need the same ownership review.
    incremental build time, host control time/lock waits, HTTP latency, model
    prefill and decode. A source split improves navigability even when t/s does
    not move; a runtime optimization needs matched performance evidence.
-   Run a matched benchmark after every two or three completed refactoring
-   slices. Record baseline and candidate revisions, input, run order, raw
+   Run a matched benchmark at the end of every reviewable delivery. Record
+   baseline and candidate revisions, input, run order, raw
    results and noise; use the GPU coordination gate for original-model PP/TG.
 4. Use the GPU/model coordination protocol in `docs/COORDINATION.md` for any
    original-weight or device measurement. CPU fixtures never establish model

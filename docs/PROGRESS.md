@@ -12,8 +12,25 @@ CPU-fixture ABBA with 50 stored records and 100 retrievals per arm measures
 75.456 -> 66.089 microseconds median, then 66.096 -> 65.072 in the replica.
 The baseline's first arm drifted substantially, so this establishes no
 precise percentage gain. Source, test and raw timing evidence are retained in
-local `evidence/stored-lookup-20261014/`. The requested matched original-Q2
-checkpoint follows this delivery; these HTTP numbers are not model t/s.
+local `evidence/stored-lookup-20261014/`; these HTTP numbers are not model t/s.
+
+The end-of-delivery original-Q2 checkpoint used the unchanged authoritative
+`corpus-walk-v2` binaries and physical 2K/4K/6K/8K prefixes, C1 AR/no MTP,
+context 133,760, chunk 2,048 and TG128. Fresh ABBA median prefill token/s
+(historical -> selected) is **1,558.559 -> 1,490.616** at 2K (-4.36%),
+**1,424.540 -> 1,357.085** at 4K (-4.74%), **1,393.325 -> 1,361.473** at
+6K (-2.29%) and **1,415.643 -> 1,350.772** at 8K (-4.58%). The 6K historical
+arms differ by 60.298 token/s, so their median does not give a reliable change
+in the provider gap. Decode remains near 27.8 token/s. Input hashes and output
+IDs passed independent review against the preceding same-binary walk. These
+saved Q2 binaries predate the HTTP lookup edit, so this checkpoint cannot
+attribute provider throughput to that edit. Strong closure SHA256 is
+`66f11d8cc8281fe6616b348dadd5b595d286f5aa35bc5aa4eecf5a45cfa9a9b1`;
+five-FD release SHA256 is
+`9f93e3b14547821a8d7febca1234d875a129a3b2b1586b6d682dc5638d623679`.
+External scans found no owned process or GPU client, and all five original
+locks are free. Frozen plan and raw/review evidence are retained locally in
+`evidence/stored-lookup-20261014/`. No future GPU window follows from it.
 
 ## Matched checkpoint after stored visibility and route-view work — October 14, 2026
 
