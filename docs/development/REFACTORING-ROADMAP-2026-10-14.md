@@ -56,7 +56,8 @@ sequence preparation and steering now have explicit continue/wait/progress
 transitions inside the one owner. Prefill now separates frontier selection,
 numerical dispatch/timing and completion/cache capture while retaining one
 owner and the original order. This does not add a scheduler or per-token
-callback.
+callback. The worker's sweep and reactive slot selections are separate
+operations; their decode ordering and FIFO/cursor rules remain unchanged.
 
 Phase 3 progress: the server and native core bench now use one C17 loop-option
 parser and both apply loop and generation policies to `lie_core`. Benchmark

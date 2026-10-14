@@ -119,6 +119,69 @@ uint64_t lie_worker_steering_boundary(const lie_job *j){
     return j->schedule&&j->schedule->completed<j->schedule->count?
            j->schedule->steps[j->schedule->completed].position:UINT64_MAX;
 }
+static void sweep_owner_slots(lie_core *w, lie_host_cpu_probe *host,
+                              bool *progress, size_t *present) {
+    /* Preserve the original live slot sweep for a matched control. */
+    for (size_t i=0;i<LIE_CORE_JOBS;++i) {
+        uint64_t cpu_started=lie_host_cpu_mark(host);
+        pthread_mutex_lock(&w->gate);
+        bool has=w->jobs[i]!=NULL;
+        pthread_mutex_unlock(&w->gate);
+        lie_host_cpu_add(host,cpu_started,&host->slot_scan_ns);
+        if (!has) continue;
+        ++*present;
+        if (!lie_core_owner_step(w,i,host)) continue;
+        *progress=true;
+        pthread_mutex_lock(&w->gate);
+        lie_scheduler_count(&w->scheduler,&w->scheduler.info.owner_actions);
+        pthread_mutex_unlock(&w->gate);
+    }
+    *progress=lie_core_decode_ready(w)||*progress;
+}
+
+static void reactive_owner_slots(lie_core *w, lie_host_cpu_probe *host,
+                                 bool *progress, size_t *present) {
+    *progress=lie_core_decode_ready(w)||*progress;
+    uint32_t candidates=0,queued=0;
+    unsigned oldest=LIE_CORE_JOBS;
+    uint64_t oldest_id=UINT64_MAX;
+    uint64_t cpu_started=lie_host_cpu_mark(host);
+    pthread_mutex_lock(&w->gate);
+    for (size_t i=0;i<LIE_CORE_JOBS;++i) if (w->jobs[i]) {
+        ++*present;
+        if (w->jobs[i]->sequence) candidates|=UINT32_C(1)<<i;
+        else {
+            queued|=UINT32_C(1)<<i;
+            if (w->jobs[i]->trace_id<oldest_id) {
+                oldest_id=w->jobs[i]->trace_id;
+                oldest=(unsigned)i;
+            }
+        }
+    }
+    bool retire=atomic_load(&w->stop)||w->info.state==LIE_FAILED;
+    bool admit=w->info.active<w->options.max_active;
+    pthread_mutex_unlock(&w->gate);
+    lie_host_cpu_add(host,cpu_started,&host->slot_scan_ns);
+    if (retire) { candidates|=queued; oldest=LIE_CORE_JOBS; }
+    else if (admit&&oldest<LIE_CORE_JOBS) candidates|=UINT32_C(1)<<oldest;
+    else oldest=LIE_CORE_JOBS;
+    while (candidates) {
+        /* Admission stays FIFO; rotate already active work. This prevents
+         * slot reuse/cursor state from reversing C1 queues. */
+        unsigned index=oldest<LIE_CORE_JOBS
+            ? oldest : lie_scheduler_pick(candidates,w->scheduler.cursor);
+        oldest=LIE_CORE_JOBS;
+        candidates&=~(UINT32_C(1)<<index);
+        if (!lie_core_owner_step(w,index,host)) continue;
+        *progress=true;
+        pthread_mutex_lock(&w->gate);
+        lie_scheduler_count(&w->scheduler,&w->scheduler.info.owner_actions);
+        w->scheduler.cursor=(index+1)%LIE_CORE_JOBS;
+        pthread_mutex_unlock(&w->gate);
+        break;
+    }
+}
+
 static void *work(void *arg) {
     lie_core *w=arg; lie_error error={0};
     lie_core_model_admit(w,&error);
@@ -137,57 +200,10 @@ static void *work(void *arg) {
         uint64_t cpu_started=lie_host_cpu_mark(&host);
         bool progress=lie_core_ssd_collect(w); size_t present=0;
         lie_host_cpu_add(&host,cpu_started,&host.store_ns);
-        if(mode==LIE_SCHEDULE_SWEEP){
-            /* Preserve the original live slot sweep for a matched control. */
-            for(size_t i=0;i<LIE_CORE_JOBS;++i){
-                cpu_started=lie_host_cpu_mark(&host);
-                pthread_mutex_lock(&w->gate);bool has=w->jobs[i]!=NULL;pthread_mutex_unlock(&w->gate);
-                lie_host_cpu_add(&host,cpu_started,&host.slot_scan_ns);
-                if(!has)continue;
-                ++present;
-                if(!lie_core_owner_step(w,i,&host))continue;
-                progress=true;
-                pthread_mutex_lock(&w->gate);
-                lie_scheduler_count(&w->scheduler,&w->scheduler.info.owner_actions);
-                pthread_mutex_unlock(&w->gate);
-            }
-            progress=lie_core_decode_ready(w)||progress;
-        }else{
-            progress=lie_core_decode_ready(w)||progress;
-            uint32_t candidates=0,queued=0;unsigned oldest=LIE_CORE_JOBS;
-            uint64_t oldest_id=UINT64_MAX;
-            cpu_started=lie_host_cpu_mark(&host);
-            pthread_mutex_lock(&w->gate);
-            for(size_t i=0;i<LIE_CORE_JOBS;++i)if(w->jobs[i]){
-                ++present;
-                if(w->jobs[i]->sequence)candidates|=UINT32_C(1)<<i;
-                else {
-                    queued|=UINT32_C(1)<<i;
-                    if(w->jobs[i]->trace_id<oldest_id){oldest_id=w->jobs[i]->trace_id;oldest=(unsigned)i;}
-                }
-            }
-            bool retire=atomic_load(&w->stop)||w->info.state==LIE_FAILED;
-            bool admit=w->info.active<w->options.max_active;
-            pthread_mutex_unlock(&w->gate);
-            lie_host_cpu_add(&host,cpu_started,&host.slot_scan_ns);
-            if(retire){candidates|=queued;oldest=LIE_CORE_JOBS;}
-            else if(admit&&oldest<LIE_CORE_JOBS)candidates|=UINT32_C(1)<<oldest;
-            else oldest=LIE_CORE_JOBS;
-            while(candidates){
-                /* Admission stays FIFO; rotate already active work. This
-                 * prevents slot reuse/cursor state from reversing C1 queues. */
-                unsigned index=oldest<LIE_CORE_JOBS?oldest:lie_scheduler_pick(candidates,w->scheduler.cursor);
-                oldest=LIE_CORE_JOBS;
-                candidates&=~(UINT32_C(1)<<index);
-                if(!lie_core_owner_step(w,index,&host))continue;
-                progress=true;
-                pthread_mutex_lock(&w->gate);
-                lie_scheduler_count(&w->scheduler,&w->scheduler.info.owner_actions);
-                w->scheduler.cursor=(index+1)%LIE_CORE_JOBS;
-                pthread_mutex_unlock(&w->gate);
-                break;
-            }
-        }
+        if (mode==LIE_SCHEDULE_SWEEP)
+            sweep_owner_slots(w,&host,&progress,&present);
+        else
+            reactive_owner_slots(w,&host,&progress,&present);
         lie_store_info store;
         cpu_started=lie_host_cpu_mark(&host);
         lie_store_snapshot(w->store,&store);

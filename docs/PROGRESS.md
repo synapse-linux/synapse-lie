@@ -755,6 +755,15 @@ Three HTTP state/stop/stored-request contracts also pass in both builds.
 Local exits are in `evidence/core-prefill-boundaries-20261014/result.json`.
 The original-Q2 phase gate remains outstanding.
 
+The worker loop now calls distinct sweep and reactive slot-selection
+operations. Sweep still decodes after its full slot scan; reactive still
+decodes first and admits the oldest queued job before rotating active slots.
+No ticket, cursor, timer or lock order changes. Both builds pass 20 focused
+core contracts, including both scheduler modes, and three HTTP lifecycle
+contracts in normal and ASan/UBSan runs. Local exits are in
+`evidence/core-worker-slot-boundaries-20261014/result.json`. This is a source
+boundary only; the original-Q2 phase benchmark remains due.
+
 ## Q2 refactoring performance investigation — October 14, 2026
 
 The original-weight checkpoint now uses the historical `corpus-walk-v2`
