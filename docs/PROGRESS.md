@@ -14396,3 +14396,20 @@ per arm. That small average does not repair R44's specific SPSC fullness error:
 with N8/read0/write8, the written `write+1 == read` is false despite occupancy8,
 and the next modulo store overwrites slot0. The candidate remains retained,
 without claiming exact quality equivalence or promoting a default.
+
+### SP18 cohort I/O completion binding — October 14, 2026
+
+`cuda_qwen4exp_executor.c::drive` now recognizes COHORT_PLE_ADMISSION and
+COHORT_PLE_IO as I/O waits, using the runtime's existing direct-queue completion
+FD alongside the optional read-ahead wake FD. Previously those phases fell
+through to the200-us GPU-progression sleep, despite having an I/O notification.
+No stream, thread or queue is added; the completed-call core ABI remains
+synchronous, so this is not a claim of an end-to-end asynchronous core.
+
+The executor fixture exercises all four serial/cohort I/O phases and a GPU
+phase with intercepted wait calls. It also now links both recent HC-Q8 and
+paired-stage policy queries and checks their cache-identity separation; the
+old fixture lacked these symbols. Normal and ASan/UBSan focused lifecycle
+CTest pass (LSan disabled). Initial fixture compile/link failures are recorded
+in `evidence/qwen38-cohort-io-wait-20261014-r48/verification.json`. No CUDA run,
+performance claim, default kernel change or SP18 closure.

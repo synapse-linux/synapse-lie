@@ -84,7 +84,12 @@ static lie_status drive(lie_sequence *q,lie_error *e) {
         lie_cuda_qwen4exp_runtime_status state;
         s=lie_cuda_qwen4exp_runtime_snapshot(q->runtime,&state,e);
         if(s!=LIE_OK)return checked(q->model,s);
-        if(state.phase==LIE_QWEN4EXP_RUNTIME_PLE_ADMISSION||state.phase==LIE_QWEN4EXP_RUNTIME_PLE_IO) {
+        /* Cohort gathers use the same direct I/O queue exposed by io_fd.
+         * Wait on its completion notice as for serial PLE; GPU progression
+         * retains the separate bounded polling path. */
+        if(state.phase==LIE_QWEN4EXP_RUNTIME_PLE_ADMISSION||state.phase==LIE_QWEN4EXP_RUNTIME_PLE_IO||
+           state.phase==LIE_QWEN4EXP_RUNTIME_COHORT_PLE_ADMISSION||
+           state.phase==LIE_QWEN4EXP_RUNTIME_COHORT_PLE_IO) {
             struct pollfd fds[2]={{lie_cuda_qwen4exp_runtime_io_fd(q->runtime,0),POLLIN,0},
                 {lie_cuda_qwen4exp_runtime_io_fd(q->runtime,1),POLLIN,0}};
             if(poll(fds,2,50)<0&&errno!=EINTR)return checked(q->model,fail(e,LIE_BACKEND_FAILED,"CUDA inference I/O wait failed"));

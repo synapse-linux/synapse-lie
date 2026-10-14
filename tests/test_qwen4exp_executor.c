@@ -3,15 +3,36 @@
 #define main tokenizer_fixture_main
 #include "test_qwen_gguf_tokenizer.c"
 #undef main
+#include <poll.h>
+#include <time.h>
+int executor_test_poll(struct pollfd *,nfds_t,int);
+int executor_test_nanosleep(const struct timespec *,struct timespec *);
+#define poll executor_test_poll
+#define nanosleep executor_test_nanosleep
 #include "../src/cuda_qwen4exp_executor.c"
+#undef poll
+#undef nanosleep
+static unsigned wait_pending,wait_polls,wait_sleeps;
+static lie_cuda_qwen4exp_runtime_phase wait_phase;
+int executor_test_poll(struct pollfd *fds,nfds_t n,int timeout) {
+    assert(fds&&n==2&&timeout==50);
+    assert(fds[0].events==POLLIN&&fds[1].events==POLLIN);
+    ++wait_polls;return 1;
+}
+int executor_test_nanosleep(const struct timespec *delay,struct timespec *remaining) {
+    (void)remaining;assert(delay&&delay->tv_sec==0&&delay->tv_nsec==200000);
+    ++wait_sleeps;return 0;
+}
 static int calls,closed,discarded,fail_forward,cancel_forward,fail_profile;
-static uint32_t variants[5];
+static uint32_t variants[7];
 static char identity_policy[512];
 uint32_t lie_cuda_qwen4exp_ds4_dense_prefill_enabled(void){return variants[0];}
 uint32_t lie_cuda_gdn_ds4_prefill_enabled(void){return variants[1];}
 uint32_t lie_cuda_gdn_ds4_decode_enabled(void){return variants[2];}
 uint32_t lie_cuda_qwen4exp_hc_writeback_variant(void){return variants[3];}
 uint32_t lie_cuda_qwen4exp_shared_q8_vector_enabled(void){return variants[4];}
+uint32_t lie_cuda_qwen4exp_hc_q8_variant(void){return variants[5];}
+uint32_t lie_cuda_q8_0_paired_stage_enabled(void){return variants[6];}
 cudaError_t cudaGetDevice(int *d){*d=0;return cudaSuccess;}
 cudaError_t cudaGetDeviceProperties(struct cudaDeviceProp *p,int d){assert(d==0);memset(p,0,sizeof(*p));p->major=12;p->minor=1;return cudaSuccess;}
 cudaError_t cudaRuntimeGetVersion(int *v){*v=13030;return cudaSuccess;}
@@ -26,8 +47,8 @@ static void check_variant_identity(lie_model *m) {
     lie_state_identity id;uint64_t domain;lie_error e={0};
     assert(lie_model_state_identity(m,&id,&domain,&e)==LIE_OK);
     char baseline[512];strcpy(baseline,identity_policy);
-    const char *changed[]={"ds4-blas=1/","gdn-pp=1/","gdn-tg=1/","hc-write=1/","shared-vector=1"};
-    for(unsigned i=0;i<5;++i) {
+    const char *changed[]={"ds4-blas=1/","gdn-pp=1/","gdn-tg=1/","hc-write=1/","shared-vector=1","hc-q8=1","q8-paired-stage=1"};
+    for(unsigned i=0;i<7;++i) {
         variants[i]=1;
         assert(lie_model_state_identity(m,&id,&domain,&e)==LIE_OK);
         assert(strcmp(baseline,identity_policy)&&strstr(identity_policy,changed[i]));
@@ -55,12 +76,13 @@ lie_status lie_cuda_qwen4exp_runtime_begin_slot_window(lie_cuda_qwen4exp_runtime
 }
 lie_status lie_cuda_qwen4exp_runtime_advance(lie_cuda_qwen4exp_runtime *r,uint32_t *ready,lie_error *e) {
     (void)e;assert(r);if(cancel_forward)lie_sequence_cancel(running);
+    if(wait_pending){--wait_pending;*ready=0;return LIE_OK;}
     *ready=1;return fail_forward?LIE_BACKEND_FAILED:LIE_OK;
 }
 lie_status lie_cuda_qwen4exp_runtime_io_drain(lie_cuda_qwen4exp_runtime *r,lie_error *e){(void)e;assert(r);return LIE_OK;}
 int lie_cuda_qwen4exp_runtime_io_fd(const lie_cuda_qwen4exp_runtime *r,unsigned k){(void)r;(void)k;return -1;}
 lie_status lie_cuda_qwen4exp_runtime_snapshot(lie_cuda_qwen4exp_runtime *r,lie_cuda_qwen4exp_runtime_status *s,lie_error *e) {
-    (void)e;assert(r);*s=(lie_cuda_qwen4exp_runtime_status){.phase=LIE_QWEN4EXP_RUNTIME_READY,.graphs={.captures={2,2},.replays={13,13}}};return LIE_OK;
+    (void)e;assert(r);*s=(lie_cuda_qwen4exp_runtime_status){.phase=wait_phase?wait_phase:LIE_QWEN4EXP_RUNTIME_READY,.graphs={.captures={2,2},.replays={13,13}}};return LIE_OK;
 }
 lie_status lie_cuda_qwen4exp_runtime_logits_discard(lie_cuda_qwen4exp_runtime *r,lie_error *e){(void)e;assert(r);++discarded;return LIE_OK;}
 lie_status lie_cuda_qwen4exp_runtime_argmax(lie_cuda_qwen4exp_runtime *r,int32_t *t,lie_error *e){(void)e;assert(r);*t=pick+(int32_t)active_slot;return LIE_OK;}
@@ -125,6 +147,18 @@ static void *wrong_thread(void *q) {
 int main(void) {
     char path[]="/tmp/lie-executor-fixture-XXXXXX";int fd=mkstemp(path);assert(fd>=0);close(fd);fixture(path);
     lie_model m={.owner=pthread_self(),.model=(void *)&config,.width=1};lie_error e={0};
+    lie_sequence waiting={.model=&m,.runtime=(void *)&calls};
+    const lie_cuda_qwen4exp_runtime_phase io_phases[]={
+        LIE_QWEN4EXP_RUNTIME_PLE_ADMISSION,LIE_QWEN4EXP_RUNTIME_PLE_IO,
+        LIE_QWEN4EXP_RUNTIME_COHORT_PLE_ADMISSION,LIE_QWEN4EXP_RUNTIME_COHORT_PLE_IO};
+    for(unsigned i=0;i<4;++i){
+        wait_phase=io_phases[i];wait_pending=1;waiting.ready=0;
+        assert(drive(&waiting,&e)==LIE_OK&&waiting.ready);
+        assert(wait_polls==i+1&&wait_sleeps==0);
+    }
+    wait_phase=LIE_QWEN4EXP_RUNTIME_COHORT_FORWARD;wait_pending=1;
+    assert(drive(&waiting,&e)==LIE_OK&&wait_polls==4&&wait_sleeps==1);
+    wait_phase=0;
     m.view.weights=(void *)&calls;profile_check(&m,0);
     m.plan.resolved.context=32;m.plan.resolved.chunk=4;
     assert(lie_gguf_open(path,&m.file,&e)==LIE_OK);
