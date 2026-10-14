@@ -46,6 +46,18 @@ build has started. The local build receipt is
 build has `LIE_GLM53_QWEN_MMQ=OFF`; its success is not a substitute for the
 selected original-weight path.
 
+The next functional window is prepared, not admitted, as
+`glm53-phase-e-integrated-c1-http-157-20261014-r1` (plan SHA256
+`23d6b6567388e5e3c26c99b29ba9316a0215e676b5fc7def00cc15f70fb86e4b`).
+It fixes the original 16K physical-ID input, one C1 core request and one
+loopback Chat request through the selected server, with five original FDs
+before stage and a CPU-only independent review. The plan validator passes
+7/7 focused cases; the HTTP probe passes a private fake-server test. The
+first fake-server attempt failed because the sandbox denied a loopback
+socket; the permitted rerun exited 0. Peer coordination and live admission
+are still pending. No phase-E inference or intermediate performance
+benchmark has run.
+
 ## Delivery D accepted — October 14, 2026
 
 The bounded HTTP/reactive/typed-plan delivery is complete. OpenAI and
