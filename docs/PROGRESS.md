@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Core owner and queue timing share one clock — October 14, 2026
+
+The worker's completed-call, trace and host-control timing now use the same
+checked C17 monotonic conversion as queue timing. The queue entry remains a
+separate fault-injection seam, so an invalid queue clock does not invalidate
+unrelated worker durations. The focused worker timing fixture passes in the
+normal and ASan/UBSan builds. This source consolidation is not a host-cost or
+model-throughput improvement claim.
+
 ## Bench Chat vision uses the shared request mapping — October 14, 2026
 
 The native core bench previously refused images in `--chat-file` although HTTP

@@ -23,18 +23,13 @@ _Static_assert(LIE_CORE_JOBS==LIE_SCHEDULER_ROWS,"scheduler row capacity must ma
 #include <stdlib.h>
 #include <string.h>
 #include <sys/eventfd.h>
-#include <time.h>
 #include <unistd.h>
 
 bool lie_worker_clock_ns(uint64_t *);
 void lie_worker_trace_job_locked(lie_core *,lie_job *,lie_trace_kind,lie_status,
                               uint32_t,uint32_t,uint64_t,bool);
 bool lie_worker_clock_ns(uint64_t *out) {
-    struct timespec t;
-    if (clock_gettime(CLOCK_MONOTONIC,&t) || t.tv_sec<0 || t.tv_nsec<0 ||
-        t.tv_nsec>=1000000000 || (uint64_t)t.tv_sec>(UINT64_MAX-(uint64_t)t.tv_nsec)/1000000000)
-        return false;
-    *out=(uint64_t)t.tv_sec*1000000000+(uint64_t)t.tv_nsec; return true;
+    return lie_core_monotonic_ns(out);
 }
 void lie_worker_trace_job_locked(lie_core *w,lie_job *j,lie_trace_kind kind,
                               lie_status status,uint32_t position,uint32_t tokens,

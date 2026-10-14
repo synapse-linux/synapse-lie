@@ -4,7 +4,9 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-/* Internal monotonic clock seam for core queue-wait measurement. */
+/* One checked monotonic clock for owner and queue timing. */
+bool lie_core_monotonic_ns(uint64_t *out);
+/* Separate seam for queue-wait fault injection. */
 bool lie_core_queue_clock_ns(uint64_t *out);
 
 #endif
