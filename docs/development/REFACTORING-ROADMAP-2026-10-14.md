@@ -134,6 +134,10 @@ silently publishing a successful terminal. A zero-token stop releases its
 reservation without closing the flow early. Synthetic core, flow, cache, MTP
 and HTTP checks pass; phase-4 host cost and matched original-model PP/TG remain
 open.
+Worker shutdown now also retains `lie_model_close` errors in the core snapshot
+instead of silently reporting an error-free STOPPED state. The provider still
+owns cleanup of its opaque model on failure; this core change does not claim
+resource release for a provider that retains the handle.
 
 Phase 4 acceptance needs a new causal comparison after Q2 integration. The
 Q2 recovery worktree still uses a monolithic `lie_owner_step()` in

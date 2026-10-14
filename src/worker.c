@@ -196,8 +196,17 @@ static void *work(void *arg) {
     /* Drain the bounded independent writer before reporting STOPPED. */
     lie_store_close(&w->store);
     lie_prefix_cache_clear(&w->cache);
-    if (w->model) (void)lie_model_close(&w->model,&error);
-    pthread_mutex_lock(&w->gate); w->info.cache=w->cache.info;w->info.state=LIE_STOPPED; pthread_mutex_unlock(&w->gate);
+    lie_status closed=w->model?lie_model_close(&w->model,&error):LIE_OK;
+    pthread_mutex_lock(&w->gate);
+    w->info.cache=w->cache.info;
+    if(closed!=LIE_OK){
+        const char *message=error.message[0]?error.message:"model_close_failed";
+        size_t used=strlen(w->info.error);
+        snprintf(w->info.error+used,sizeof(w->info.error)-used,
+                 used?"; model close: %s":"%s",message);
+    }
+    w->info.state=LIE_STOPPED;
+    pthread_mutex_unlock(&w->gate);
     lie_worker_signal_fd(w->notice); return NULL;
 }
 lie_core *lie_core_create_prefill(const lie_core_options *o,const lie_prefill_options *prefill,

@@ -46,6 +46,8 @@ static atomic_uint state_padding;
 static atomic_uint steering_fault;
 static atomic_bool close_fault;
 void fake_close_fault(bool enabled){atomic_store(&close_fault,enabled);}
+static atomic_bool model_close_fault;
+void fake_model_close_fault(bool enabled){atomic_store(&model_close_fault,enabled);}
 void fake_steering_fault(unsigned value){atomic_store(&steering_fault,value);}
 static atomic_bool merge_tokenizer;
 void fake_tokenizer_merge(bool enabled){atomic_store(&merge_tokenizer,enabled);}
@@ -156,7 +158,7 @@ lie_status lie_model_kernel_plan_snapshot(lie_model *m,
         return error(e,LIE_INVALID,"invalid fixture kernel plan snapshot");
     owner(m);lie_kernel_plan_info_init(out);return LIE_OK;
 }
-lie_status lie_model_close(lie_model **m, lie_error *e) { (void)e; owner(*m); assert(!(*m)->sequences); lie_steering_bank_release(&(*m)->steering_bank); free(*m); *m=NULL; return LIE_OK; }
+lie_status lie_model_close(lie_model **m, lie_error *e) { owner(*m); assert(!(*m)->sequences); bool fault=atomic_exchange(&model_close_fault,false); lie_steering_bank_release(&(*m)->steering_bank); free(*m); *m=NULL; return fault?error(e,LIE_BACKEND_FAILED,"synthetic_model_close_failure"):LIE_OK; }
 lie_status lie_model_chat_tokens(lie_model *m, const lie_chat_message *messages, size_t count, int32_t *out, size_t capacity, size_t *required, lie_error *e) {
     owner(m); assert(count && !m->failed);
     const char *text=messages[count-1].content;

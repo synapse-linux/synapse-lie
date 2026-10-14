@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Model shutdown reports provider close failures — October 14, 2026
+
+The shared worker previously discarded the result of `lie_model_close` and
+reported STOPPED without its error. STOPPED still means the owner thread has
+ended; a close failure is now retained in the core error field after any
+earlier failure, preserving both causes. A synthetic
+provider closes its fixture model and then returns a failure to verify that
+both bench and server can observe the shutdown error through their common
+core. The focused lifecycle test passes in normal and ASan/UBSan builds. This
+does not assert that a provider which retains its opaque handle on failure
+has released that handle; the provider must meet its own close contract.
+
 ## Decode terminal follows sequence retirement — October 14, 2026
 
 The shared core previously allowed the raw output flow to report COMPLETE

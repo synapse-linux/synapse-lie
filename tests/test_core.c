@@ -178,13 +178,30 @@ static void sequence_close_failure(void) {
     lie_core_info core_info=wait_state(core,LIE_FAILED);
     assert(!strcmp(core_info.error,"synthetic_sequence_close_failure"));
     lie_job_release(job);
-    stopped(core);
+    fake_model_close_fault(true);
+    lie_core_stop(core);
+    core_info=wait_state(core,LIE_STOPPED);
+    assert(strstr(core_info.error,"synthetic_sequence_close_failure")&&
+           strstr(core_info.error,"synthetic_model_close_failure"));
+    lie_core_destroy(core);
+}
+static void model_close_failure(void) {
+    lie_core_options options={.model_path=":fixture:",.context=128,
+                              .chunk=4,.max_active=1};
+    lie_core *core=lie_core_create(&options);assert(core);
+    wait_state(core,LIE_READY);
+    fake_model_close_fault(true);
+    lie_core_stop(core);
+    lie_core_info info=wait_state(core,LIE_STOPPED);
+    assert(!strcmp(info.error,"synthetic_model_close_failure"));
+    lie_core_destroy(core);
 }
 int main(void) {
     eos_sequence_contract();
     automatic_output_budget();
     invalid_model_capabilities();
     sequence_close_failure();
+    model_close_failure();
     lie_core_options options={.model_path=":fixture:",.context=1024,.chunk=2,.max_active=2};
     lie_core *c=lie_core_create(&options);assert(c);wait_state(c,LIE_READY);
     lie_core_request r;lie_core_request_init(&r);r.kind=LIE_INPUT_TOKENS;

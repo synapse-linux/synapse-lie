@@ -71,6 +71,8 @@ void lie_core_request_init(lie_core_request *);
 typedef struct lie_core lie_core;
 typedef struct lie_job lie_job;
 typedef enum { LIE_LOADING, LIE_READY, LIE_FAILED, LIE_STOPPING, LIE_STOPPED } lie_core_state;
+/* STOPPED means the owner thread has ended. A provider close failure remains
+ * visible in lie_core_info.error after shutdown. */
 typedef enum { LIE_EXECUTOR_IDLE, LIE_EXECUTOR_PREFILL, LIE_EXECUTOR_DECODE,
                LIE_EXECUTOR_CAPTURE, LIE_EXECUTOR_RESTORE } lie_executor_phase;
 typedef enum { LIE_FINISH_NONE, LIE_FINISH_STOP, LIE_FINISH_LENGTH, LIE_FINISH_CANCEL,
