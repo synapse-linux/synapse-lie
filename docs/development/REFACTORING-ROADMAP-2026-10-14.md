@@ -161,6 +161,13 @@ decoration now share `src/http/openai_wire.c`; neither module owns transport
 state. OpenAI replay, cancellation and admission still need a narrow
 request-lifecycle interface before the broad private header can be retired.
 
+The HTTP consumer now has one [event ownership boundary](HTTP-REQUEST-LIFECYCLE.md)
+for event acquisition, loan release, credit return and foreground cancellation
+across single- and multiple-choice streams. The core still owns credit and
+records; libuv still owns writes and handles. This is a phase 2 slice, not
+completion of the request contract: admission, replay and the broad private
+header remain to be narrowed.
+
 Actuator's telemetry projections, publication and metric registration now
 reside in `src/http/telemetry.c`, rather than the libuv transport file. The
 module now owns a single mutable telemetry state and receives typed response,

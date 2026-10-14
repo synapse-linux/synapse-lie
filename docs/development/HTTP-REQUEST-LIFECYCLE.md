@@ -1,0 +1,25 @@
+<!-- SPDX-License-Identifier: MIT -->
+
+# HTTP request event ownership
+
+The C17 core owns jobs, event tickets and output credit. `lie_records` owns
+retained history; a live foreground connection is its sole event consumer when
+attached. `src/http/event_delivery.c` is the HTTP consumer boundary for both
+Chat and Responses, with the same operations for one or several choices.
+`server.c` owns libuv handles, response buffers and the timing of writes.
+
+| Transition | Owner | Rule |
+| --- | --- | --- |
+| Request admission | Core job and optional record | Admission returns a job or an error. The record retains a job only after a successful attach. |
+| Event acquisition | HTTP event delivery | `next` borrows at most one nonterminal ticket. A retained first choice goes through `lie_record_next`; other choices use the job stream. |
+| Buffered or written output | HTTP transport | A streamed event keeps its ticket until the libuv write completes. A buffered event releases its ticket after the bytes are copied. |
+| Credit return | HTTP event delivery | Release returns the ticket once and requests the consumed token count. A closing foreground requests no more credit; an attached background record may continue. |
+| Terminal event | Core job and record | `TURN_END` carries final job information but no borrowed ticket. The transport formats the terminal JSON or SSE response. |
+| Disconnect | HTTP transport and event delivery | The transport marks closing. Event delivery cancels foreground work and releases an unwritten ticket; a pending write releases its ticket in its completion callback. |
+| Final retirement | HTTP transport | The connection is freed only after all libuv handles close and no write or ticket loan remains. |
+
+This slice centralizes the event loan and cancellation transition without a
+new job scheduler, per-token callback layer or per-request heap object. The
+OpenAI admission and replay paths still use the broad private server layout;
+the full phase 1/2 request boundary remains open. CPU fixture tests establish
+protocol and lifetime behavior, not model quality or GPU performance.

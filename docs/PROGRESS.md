@@ -1,6 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Shared HTTP event delivery — October 14, 2026
+
+`src/http/event_delivery.c` now owns the foreground event loan, ticket release,
+output-credit return and disconnect cancellation used by both single- and
+multiple-choice Chat/Responses streams. The C17 core still owns jobs, records
+and credits; `server.c` still owns libuv writes and handle retirement. The
+[ownership table](development/HTTP-REQUEST-LIFECYCLE.md) records each
+transition. Admission and replay still depend on the broad private HTTP header.
+
+Focused host and ASan/UBSan route, OpenAI state, loop-stop, semantic event,
+synthetic serving and tool HTTP checks pass, including slow clients and
+disconnects. The initial unprivileged CTest attempt exited 8 because socket
+creation was denied by the sandbox; the same tests passed with private loopback
+access. These are CPU fixtures, not original-model or GPU measurements.
+
 ## OpenAI wire projection separated from libuv transport — October 14, 2026
 
 Stored Chat/Responses objects, request option echoes, tool-call JSON and live
