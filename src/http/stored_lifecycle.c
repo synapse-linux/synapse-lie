@@ -1,7 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "stored_lifecycle.h"
 #include "openai_stored_wire.h"
-#include "server_internal.h"
 #include "stored_request_internal.h"
 #include <stdlib.h>
 #include <string.h>
@@ -9,11 +8,12 @@
 
 stored_request *lie_http_stored_find(server *s, const char *id,
                                      bool responses) {
-  lie_record *record = lie_records_get(s->records, id, (int64_t)time(NULL));
+  const lie_http_stored_owner_view owner = lie_http_stored_owner_borrow(s);
+  lie_record *record = lie_records_get(owner.records, id, (int64_t)time(NULL));
   if (!record)
     return NULL;
   stored_request *found = NULL;
-  for (stored_request *r = s->stored; r; r = r->next) {
+  for (stored_request *r = *owner.head; r; r = r->next) {
     if (r->record == record && r->responses == responses) {
       found = r;
       break;
@@ -40,14 +40,16 @@ void lie_http_stored_set_metadata(stored_request *r,
   json_object_object_add(r->options, "metadata", json_object_get(metadata));
 }
 void lie_http_stored_delete(server *s, const char *id) {
-  lie_records_delete(s->records, id);
+  const lie_http_stored_owner_view owner = lie_http_stored_owner_borrow(s);
+  lie_records_delete(owner.records, id);
 }
 json_object *lie_http_stored_chat_list(server *s) {
+  const lie_http_stored_owner_view owner = lie_http_stored_owner_borrow(s);
   json_object *items = json_object_new_array();
   if (!items)
     return NULL;
-  lie_records_expire(s->records, (int64_t)time(NULL));
-  for (stored_request *r = s->stored; r; r = r->next) {
+  lie_records_expire(owner.records, (int64_t)time(NULL));
+  for (stored_request *r = *owner.head; r; r = r->next) {
     if (r->responses || !lie_record_visible(r->record))
       continue;
     json_object *item = lie_http_stored_object(r);
@@ -72,6 +74,7 @@ bool lie_http_stored_history(stored_request *r, lie_core_request *out,
 }
 bool lie_http_stored_complete_choices(stored_request *r,
                                        json_object *complete) {
+  const lie_http_stored_owner_view owner = lie_http_stored_owner_borrow(r->owner);
   size_t charge = strlen(json_object_to_json_string_ext(
                       complete, JSON_C_TO_STRING_PLAIN)) *
                       8 +
@@ -79,7 +82,7 @@ bool lie_http_stored_complete_choices(stored_request *r,
   if (!lie_record_charge(r->record, charge)) {
     lie_record_view view;
     lie_record_snapshot(r->record, &view);
-    lie_records_delete(r->owner->records, view.id);
+    lie_records_delete(owner.records, view.id);
     return false;
   }
   r->completion = json_object_get(complete);
@@ -88,8 +91,9 @@ bool lie_http_stored_complete_choices(stored_request *r,
 json_object *lie_http_stored_object(stored_request *r) {
   if (!r)
     return NULL;
+  const lie_http_stored_owner_view owner = lie_http_stored_owner_borrow(r->owner);
   const lie_stored_wire_view view = {
-      r->record, r->options, r->completion, r->owner->model_id,
+      r->record, r->options, r->completion, owner.model_id,
       r->responses, r->store, r->background};
   return lie_http_project_stored(&view);
 }
@@ -113,7 +117,8 @@ void lie_http_stored_dispose(stored_request *r) {
   if (r->closing)
     return;
   r->closing = true;
-  stored_request **p = &r->owner->stored;
+  const lie_http_stored_owner_view owner = lie_http_stored_owner_borrow(r->owner);
+  stored_request **p = owner.head;
   while (*p && *p != r)
     p = &(*p)->next;
   if (*p)
@@ -139,16 +144,17 @@ void lie_http_stored_detach(stored_request *r, bool stopping) {
     lie_job_cancel(lie_record_job(r->record));
 }
 void lie_http_stored_tick(server *s, uint64_t now_ns) {
-  stored_request *r = s->stored;
+  const lie_http_stored_owner_view owner = lie_http_stored_owner_borrow(s);
+  stored_request *r = *owner.head;
   while (r) {
     stored_request *next = r->next;
     lie_record_view v;
     lie_record_snapshot(r->record, &v);
     if (!r->foreground && !v.done &&
-        now_ns - r->started > s->inference_timeout_ns)
+        now_ns - r->started > owner.inference_timeout_ns)
       lie_job_cancel(lie_record_job(r->record));
     if (!r->foreground && v.done) {
-      lie_record *live = lie_records_get(s->records, v.id, (int64_t)time(NULL));
+      lie_record *live = lie_records_get(owner.records, v.id, (int64_t)time(NULL));
       if (live)
         lie_record_release(live);
       else
@@ -158,7 +164,8 @@ void lie_http_stored_tick(server *s, uint64_t now_ns) {
   }
 }
 void lie_http_stored_shutdown(server *s) {
-  stored_request *r = s->stored;
+  const lie_http_stored_owner_view owner = lie_http_stored_owner_borrow(s);
+  stored_request *r = *owner.head;
   while (r) {
     stored_request *next = r->next;
     if (!r->foreground)
@@ -181,9 +188,7 @@ static void stored_event(uv_poll_t *poll, int status, int events) {
   lie_record_snapshot(r->record, &v);
   if (v.done)
     uv_poll_stop(poll);
-  for (connection *c = r->owner->connections; c; c = c->next)
-    if (c->request.replay && c->request.record == r->record)
-      lie_http_pump_replay(c);
+  lie_http_stored_notify_replays(r->owner, r->record);
 }
 bool lie_http_stored_start(stored_request *r) {
   if (r->polling)
@@ -191,7 +196,8 @@ bool lie_http_stored_start(stored_request *r) {
   lie_job *job = lie_record_job(r->record);
   if (!job)
     return false;
-  if (uv_poll_init(&r->owner->loop, &r->poll, lie_job_event_fd(job)))
+  const lie_http_stored_owner_view owner = lie_http_stored_owner_borrow(r->owner);
+  if (uv_poll_init(owner.loop, &r->poll, lie_job_event_fd(job)))
     return false;
   r->poll.data = r;
   r->polling = true;
@@ -204,7 +210,8 @@ bool lie_http_stored_begin_background(stored_request *r) {
   return lie_http_stored_start(r);
 }
 bool lie_http_stored_owns_handle(server *s, const uv_handle_t *handle) {
-  for (stored_request *r = s->stored; r; r = r->next)
+  const lie_http_stored_owner_view owner = lie_http_stored_owner_borrow(s);
+  for (stored_request *r = *owner.head; r; r = r->next)
     if (r->polling && handle == (const uv_handle_t *)&r->poll)
       return true;
   return false;

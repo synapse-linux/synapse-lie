@@ -4,6 +4,7 @@
 #include "openai_stored.h"
 #include "openai_admission.h"
 #include "stored_admission.h"
+#include "stored_lifecycle.h"
 #include "lie/model_config.h"
 
 lie_http_admission_view lie_http_openai_admission_borrow(connection *c) {
@@ -31,6 +32,22 @@ lie_http_stored_admission_view lie_http_stored_admission_borrow(connection *c) {
       .worker = s->worker,
       .steering_enabled = s->steering_enabled,
   };
+}
+
+lie_http_stored_owner_view lie_http_stored_owner_borrow(server *s) {
+  return (lie_http_stored_owner_view){
+      .head = &s->stored,
+      .records = s->records,
+      .loop = &s->loop,
+      .model_id = s->model_id,
+      .inference_timeout_ns = s->inference_timeout_ns,
+  };
+}
+
+void lie_http_stored_notify_replays(server *s, lie_record *record) {
+  for (connection *c = s->connections; c; c = c->next)
+    if (c->request.replay && c->request.record == record)
+      lie_http_pump_replay(c);
 }
 
 lie_openai_route_view lie_http_openai_route_view(connection *c) {

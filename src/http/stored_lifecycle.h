@@ -8,8 +8,21 @@
 #include <stdbool.h>
 #include <stdint.h>
 #include <uv.h>
-struct server;
-struct stored_request;
+typedef struct server server;
+typedef struct stored_request stored_request;
+/* Transport lends these fields during one stored-lifecycle operation. It
+ * retains ownership of the loop, record store, list and model identity. */
+typedef struct {
+  struct stored_request **head;
+  lie_records *records;
+  uv_loop_t *loop;
+  const char *model_id;
+  uint64_t inference_timeout_ns;
+} lie_http_stored_owner_view;
+lie_http_stored_owner_view lie_http_stored_owner_borrow(struct server *s);
+/* Connection iteration belongs to transport; the stored owner only names the
+ * record whose replay observers need another pump. */
+void lie_http_stored_notify_replays(struct server *s, lie_record *record);
 /* Borrowed only during one stored-route call on the server's libuv thread.
  * The lifecycle retains the record, options and steering jobs. */
 typedef struct lie_http_stored_route_view {
@@ -28,6 +41,8 @@ void lie_http_stored_route_snapshot(struct stored_request *r,
                                     lie_http_stored_route_view *out);
 void lie_http_stored_set_metadata(struct stored_request *r,
                                   json_object *metadata);
+/* Project one retained object using the stored owner's borrowed model ID. */
+json_object *lie_http_stored_object(struct stored_request *r);
 void lie_http_stored_delete(struct server *s, const char *id);
 /* Return an owned, oldest-first array of visible stored Chat completions. */
 json_object *lie_http_stored_chat_list(struct server *s);

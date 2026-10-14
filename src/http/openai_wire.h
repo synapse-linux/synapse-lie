@@ -28,7 +28,6 @@ typedef struct {
 /* OpenAI projections borrow request state; the caller retains connection,
  * record and libuv ownership. Returned JSON/options belong to the caller. */
 json_object *lie_http_record_calls(lie_record_view *view);
-json_object *lie_http_stored_object(stored_request *request);
 /* One terminal Chat message for both single- and multiple-choice routes.
  * Borrows strings and calls; the caller owns the returned JSON object. */
 json_object *lie_http_assistant_message(const char *text, size_t text_bytes,
