@@ -130,11 +130,26 @@ void lie_http_error_detail(connection *c, int code, const char *key,
 void lie_http_error_response(connection *c, int code, const char *key) {
   lie_http_error_detail(c, code, key, lie_http_status_reason(code));
 }
-void lie_http_job_error(connection *c, const lie_job_info *info) {
+static void lie_http_job_error(connection *c, const lie_job_info *info) {
   bool invalid = info->finish == LIE_FINISH_INVALID;
   lie_http_error_detail(c, invalid ? 400 : 503,
                         invalid ? "invalid_request" : "inference_failed",
                         info->error[0] ? info->error : "inference_failed");
+}
+bool lie_http_terminal_failure(connection *c, const lie_job_info *info) {
+  if (info->finish == LIE_FINISH_STOP || info->finish == LIE_FINISH_LENGTH)
+    return false;
+  if (c->choices)
+    lie_choices_cancel(c->choices);
+  if (info->output_invalid)
+    lie_http_telemetry_tool_error(c->owner);
+  if (!c->streaming || !c->responded) {
+    if (info->output_invalid)
+      lie_http_error_detail(c, 502, "invalid_tool_output", info->error);
+    else
+      lie_http_job_error(c, info);
+  }
+  return true;
 }
 uint32_t lie_http_output_policy_limit(server *s) {
   return lie_http_worker_output_policy_limit(s->worker);

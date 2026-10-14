@@ -83,6 +83,10 @@ same module now owns the foreground detach decision after the connection's
 libuv handles close, including background continuation and failure cancel. The
 same server and connection layouts are still shared with OpenAI admission
 and event pumps, so the phase 1/2 ownership boundary remains incomplete.
+One server-owned terminal-failure decision now serves the one-choice and
+multiple-choice pumps. It fixes the multi-choice malformed-tool response and
+counter while leaving Chat/Responses SSE projection with their wire owners.
+Admission and the broad request layout still prevent completion of phase 2.
 Telemetry still uses one synchronous stack view per call; the remaining HTTP
 bridges and private request header need the same ownership review.
 

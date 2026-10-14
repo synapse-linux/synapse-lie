@@ -14,7 +14,10 @@ on the same libuv thread; it calls the shared event-loan operations and asks
 the transport to write or close. No second listener or core job owner exists.
 `src/http/openai_single.c` owns the one-choice event pump and final Chat/Responses
 assembly. Both pumps use the same event-loan operations; `server.c` selects
-the pump and keeps connection writes and closure.
+the pump and keeps connection writes and closure. Their terminal failures now
+use one server-owned decision for foreground cancellation, tool-validation
+accounting and the pre-header HTTP error. Each pump retains its own Chat or
+Responses SSE terminal formatting after headers have been sent.
 `src/http/openai_admission.c` owns Chat/Responses parsing and steering
 validation from a borrowed, stack-only body/model/history/worker view.
 `src/http/openai_admission_bridge.c` owns history lookup, HTTP error mapping,
@@ -64,6 +67,7 @@ original job's event ticket or returns its output credit.
 | Buffered or written output | HTTP transport | A streamed event keeps its ticket until the libuv write completes. A buffered event releases its ticket after the bytes are copied. |
 | Credit return | HTTP event delivery | Release returns the ticket once and requests the consumed token count. A closing foreground requests no more credit; an attached background record may continue. |
 | Terminal event | Core job and record | `TURN_END` carries final job information but no borrowed ticket. The transport formats the terminal JSON or SSE response. |
+| Terminal failure | HTTP transport | One decision cancels outstanding choices, counts an observed invalid tool output once, and sends the same 502 error before headers for one or several choices. After SSE headers, the selected wire projector emits the terminal error. |
 | Disconnect | HTTP transport and event delivery | The transport marks closing. Event delivery cancels foreground work and releases an unwritten ticket; a pending write releases its ticket in its completion callback. |
 | Stored record retirement | Stored lifecycle | Remove it from the server list, close its event poll when present, then release retained choices, record and JSON after the close callback. |
 | Background timeout and expiry | Stored lifecycle | On the server timer, cancel an unowned unfinished job after the configured inference timeout. Dispose a completed record only after the record store no longer returns it. Shutdown retires records with no foreground connection. |

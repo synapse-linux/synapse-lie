@@ -419,6 +419,35 @@ int main(int argc, char **argv) {
                     "output_validation_errors") == 32,
           "core output error accounting");
   json_object_put(snapshot);
+  /* A failed choice must use the same tool-error projection as n=1. */
+  json_object *multi = request(false, false, "TOOL-UNKNOWN", 512, "auto", true);
+  json_object_object_add(multi, "n", json_object_new_int(2));
+  long multi_status = 0;
+  char *multi_body = post(api, false, multi, &multi_status);
+  require(multi_status == 502 &&
+              strstr(multi_body, "invalid_tool_output") != NULL,
+          "multi-choice invalid tool output projection");
+  free(multi_body);
+  json_object_put(multi);
+  multi = request(false, true, "TOOL-UNKNOWN", 512, "auto", true);
+  json_object_object_add(multi, "n", json_object_new_int(2));
+  multi_body = post(api, false, multi, &multi_status);
+  require(multi_status == 200 &&
+              strstr(multi_body, "invalid_tool_output") != NULL &&
+              strstr(multi_body, "\"finish_reason\":\"tool_calls\"") == NULL,
+          "multi-choice streamed tool failure is terminal");
+  free(multi_body);
+  json_object_put(multi);
+  char tool_metric[160];
+  snprintf(tool_metric, sizeof(tool_metric),
+           "http://127.0.0.1:%u/actuator/metrics/llm.responses.tool_errors", mp);
+  json_object *tool_errors = nb_http_get(tool_metric, 1, &err);
+  require(tool_errors != NULL &&
+              nb_number(json_object_array_get_idx(
+                            nb_get(tool_errors, "measurements"), 0),
+                        "value") == 34,
+          "each multi-choice tool error counted once");
+  json_object_put(tool_errors);
   pid_t pid = owned;
   require(!kill(pid, SIGTERM), "stop");
   int status = 0;

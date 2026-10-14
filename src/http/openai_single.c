@@ -14,7 +14,7 @@ void lie_http_pump_single(connection *c) {
   if (!c->responded && info.retired &&
       (info.finish == LIE_FINISH_BACKEND ||
        info.finish == LIE_FINISH_INVALID)) {
-    lie_http_job_error(c, &info);
+    (void)lie_http_terminal_failure(c, &info);
     return;
   }
   if (c->streaming && !c->responded && info.prepared) {
@@ -142,17 +142,8 @@ void lie_http_pump_single(connection *c) {
         lie_http_event_release(c);
         continue;
       }
-      bool finished =
-          info.finish == LIE_FINISH_STOP || info.finish == LIE_FINISH_LENGTH;
-      if (!finished) {
-        if (info.output_invalid)
-          lie_http_telemetry_tool_error(c->owner);
-        if (!c->streaming) {
-          if (info.output_invalid)
-            lie_http_error_detail(c, 502, "invalid_tool_output", info.error);
-          else
-            lie_http_job_error(c, &info);
-        } else {
+      if (lie_http_terminal_failure(c, &info)) {
+        if (c->streaming && c->responded) {
           char *end = c->responses
                           ? lie_response_end(c->request_id, c->owner->model_id,
                                              c->created, "", 0, NULL, &info,

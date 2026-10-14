@@ -147,7 +147,8 @@ void lie_http_close_connection(connection *c);
 void lie_http_record_response(connection *c, int code);
 void lie_http_queue_write(connection *c, char *owned, size_t bytes, int kind);
 char *lie_http_wire_join(char *a, char *b);
-void lie_http_job_error(connection *c, const lie_job_info *info);
+/* Shared terminal policy; wire-specific SSE endings remain with each pump. */
+bool lie_http_terminal_failure(connection *c, const lie_job_info *info);
 void lie_http_error_detail(connection *c, int code, const char *key, const char *message);
 void lie_http_error_response(connection *c, int code, const char *key);
 uint32_t lie_http_output_policy_limit(server *s);

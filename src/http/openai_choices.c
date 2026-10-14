@@ -63,7 +63,7 @@ void lie_http_pump_choices(connection *c) {
       lie_job_snapshot(lie_choices_job(c->choices, i), &info);
       if (info.retired && (info.finish == LIE_FINISH_INVALID ||
                            info.finish == LIE_FINISH_BACKEND)) {
-        lie_http_job_error(c, &info);
+        (void)lie_http_terminal_failure(c, &info);
         return;
       }
       prepared |= info.prepared;
@@ -173,12 +173,8 @@ void lie_http_pump_choices(connection *c) {
       row->info = c->delivery.event.info;
       row->done = true;
       ++c->choice_done;
-      if (row->info.finish != LIE_FINISH_STOP &&
-          row->info.finish != LIE_FINISH_LENGTH) {
-        lie_choices_cancel(c->choices);
-        if (!c->streaming)
-          lie_http_job_error(c, &row->info);
-        else {
+      if (lie_http_terminal_failure(c, &row->info)) {
+        if (c->streaming && c->responded) {
           char *end = lie_wire_end(c->request_id, c->owner->model_id,
                                    c->created, &row->info, false);
           lie_http_queue_write(c, end, end ? strlen(end) : 0, WRITE_STREAM_END);

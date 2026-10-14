@@ -9104,3 +9104,14 @@ applies the existing background-poll, failed-start cancellation and shutdown
 disposal rules beside its other retained-record transitions. Six HTTP
 contracts, including background streaming and retained admission, pass in
 normal and ASan/UBSan builds. No model run or throughput claim follows.
+
+## 2026-10-14: shared HTTP terminal failure for Chat choices
+
+The one-choice and multiple-choice pumps now use the same failure decision for
+choice cancellation, malformed-tool accounting and errors before SSE headers.
+A synthetic `n=2` malformed-tool request reproduced a generic error before
+the change; it now returns HTTP 502 `invalid_tool_output` and increments
+`llm.responses.tool_errors` once. Chat and Responses still own their distinct
+SSE terminal formats. Four focused HTTP contracts pass in normal and
+ASan/UBSan builds. This repairs a protocol gap, not model quality or speed;
+the full phase-2 lifecycle remains unfinished.

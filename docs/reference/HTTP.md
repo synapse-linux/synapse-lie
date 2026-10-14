@@ -194,7 +194,9 @@ are enforced, but the client must validate its full tool schema. Valid calls
 finish with `tool_calls`; partial/malformed, unlisted or disabled calls and
 budget-truncated call turns fail with JSON 502 `invalid_tool_output`, or an SSE
 error/DONE after headers, never success/usage/tool deltas. No parser repair or
-retry. Ordinary text with no recognized call can still finish `length`.
+retry. The same JSON error applies when one of several Chat choices fails;
+remaining choices are cancelled. Ordinary text with no recognized call can
+still finish `length`.
 
 Tool-enabled turns acknowledge core progress events while the bounded core turn
 buffer fills, rather than waiting for individual network tokens to drain. This

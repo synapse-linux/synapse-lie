@@ -573,7 +573,7 @@ monitor path have [focused host/sanitizer coverage](../development/validation/pr
 | http.server.requests | Timer/seconds | method=GET,POST,OTHER; status=2xx,4xx,5xx | from TCP accept until response enqueue (NOT network write completion); bounds .001,.01,.1,1,5,+Inf |
 | llm.requests.rejected | Counter/requests | reason=backend_unavailable,queue_full,invalid_request | framed request refused at HTTP admission |
 | llm.tokens.generated | Counter/tokens | none | worker's successful bounded decode/text results, sampled into registry on the 250ms loop tick; zero without model |
-| llm.responses.tool_errors | Counter/responses | none | completed generation rejected by C17 tool-output validation; no request/tool-name labels |
+| llm.responses.tool_errors | Counter/responses | none | completed generation rejected by C17 tool-output validation; one observed failure per HTTP response, including multiple-choice Chat; no request/tool-name labels |
 | llm.prefill.tokens / llm.decode.tokens | Counter/tokens | none | confirmed executor tokens from the shared core ledger |
 | llm.prefill.duration / llm.decode.duration | Counter/seconds | none | completed executor time from that same ledger, counting shared batch time once |
 | llm.prefill.throughput / llm.decode.throughput | Gauge/tokens_per_second | none | shared-core weighted lifetime mean; null before valid measurement |
