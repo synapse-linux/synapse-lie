@@ -1,6 +1,37 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Matched checkpoint after stored replay and cancellation refactor — October 14, 2026
+
+The checkpoint again uses the authoritative historical `corpus-walk-v2`:
+unchanged saved historical and selected Q2 binaries, physical 2K/4K/6K/8K
+input prefixes, C1 AR/no MTP, context 133,760, chunk 2,048 and TG128. Fresh
+ABBA median prefill token/s (historical -> selected) is **1,555.529 ->
+1,489.776** at 2K (-4.23%), **1,421.995 -> 1,356.272** at 4K (-4.62%),
+**1,398.322 -> 1,331.153** at 6K (-4.80%) and **1,418.804 -> 1,349.120**
+at 8K (-4.91%). Decode medians remain between 27.75 and 27.83 token/s.
+The 6K prefill samples vary in both arms; the selected build remains below
+the historical build in every ABBA arm and prefix. Input hashes and output
+IDs match the preceding same-binary walks. Both binaries predate the HTTP
+changes, so this measurement confirms the continuing Q2 provider gap and
+machine state, not a cost caused by this source refactor.
+
+A direct Release CPU-fixture ABBA compares stored replay and idempotent cancel
+against source baseline `d5f10a1e`, 100 requests per arm, with a full replica.
+Replay medians are 117.209 vs 104.531 microseconds in the first run and
+104.301 vs 105.173 in the replica (baseline vs candidate). Cancel medians
+are 55.261 vs 55.214 and 55.725 vs 56.414 microseconds. The replay baseline
+drift in the first run is larger than the replica's effect, so these samples
+do not establish a stable latency change. Endpoint behavior and the focused
+Release and ASan/UBSan HTTP suites pass. Frozen plan, raw ABBA results,
+independent review and closure evidence are retained locally in
+`evidence/stored-request-boundary-20261014/`; strong closure SHA256 is
+`eb9b7fd6b04d712880a15b8af835d4042030cdecfbbd769742da5d4755f6d13d`
+and five-FD release SHA256 is
+`82890ba7c85df4e3d33cb81f03ef66e68daa3ad97cdd897dbec8ea272b2f5fc0`.
+The external check found empty KFD, two empty owned scans and all five original
+locks available. This checkpoint grants no later GPU window.
+
 ## Stored cancellation has one reference transaction — October 14, 2026
 
 The request lifecycle now acquires the observing connection's record
@@ -13,9 +44,9 @@ calls the record cancellation primitive itself.
 The focused HTTP suite passes 4/4 in both Release and ASan/UBSan. Its
 foreground refusal/readback case and the existing background idempotent
 cancellation case pass. Commands and exits are retained in local
-`evidence/stored-cancel-transaction-20261014/validation.json`. This is the
+`evidence/stored-cancel-transaction-20261014/validation.json`. This was the
 second source slice since the preceding matched `corpus-walk-v2` checkpoint;
-the next change must wait for the matched performance check.
+its performance check is recorded above.
 
 ## Stored replay and cancellation references belong to request lifecycle — October 14, 2026
 
