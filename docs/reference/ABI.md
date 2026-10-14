@@ -25,6 +25,9 @@ for other producers. No executor or request structure changes.
 close failed; an earlier core failure remains before the close error. The
 status does not claim that a provider which retained its
 opaque handle on failure released that handle.
+The native core bench and server read this stopped snapshot before core
+destruction. A nonempty error makes their process exit nonzero; the bench
+records a failed terminal event and preserves an earlier run error.
 
 For a provider whose admitted `lie_kernel_plan_info.supported` is true, the
 owner validates each retirement snapshot against the admitted static

@@ -441,8 +441,15 @@ int main(int argc, char **argv) {
   uv_run(&s.loop, UV_RUN_DEFAULT);
   rc = uv_loop_close(&s.loop);
   lie_records_destroy(s.records);
-  if (s.worker)
+  if (s.worker) {
+    lie_worker_info info;
+    lie_worker_snapshot(s.worker, &info);
+    if (info.error[0]) {
+      fprintf(stderr, "Worker failed: %s\n", info.error);
+      rc = -1;
+    }
     lie_worker_destroy(s.worker);
+  }
   lie_metrics_destroy(s.metrics);
   return rc ? 1 : 0;
 }

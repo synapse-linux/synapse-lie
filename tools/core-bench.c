@@ -1035,7 +1035,12 @@ int lie_core_bench_main(int argc,char **argv) {
     code=0;
 done:
     if(core){lie_core_stop(core);if(!wait_core(core,LIE_STOPPED,0))code=1;else {
-        if(ssd.directory){lie_core_info info;lie_core_snapshot(core,&info);json_object *store=event("ssd_drained");
+        lie_core_info info;lie_core_snapshot(core,&info);
+        if(info.error[0]){
+            if(!code)snprintf(error,sizeof(error),"core shutdown failed: %.230s",info.error);
+            code=1;
+        }
+        if(ssd.directory){json_object *store=event("ssd_drained");
             number(store,"writes",info.ssd.writes);number(store,"errors",info.ssd.errors);number(store,"disk_bytes",info.ssd.disk_bytes);
             number(store,"evictions",info.ssd.evictions);number(store,"skipped",info.ssd.skipped);
             number(store,"allocated_bytes",info.ssd.allocated_bytes);number(store,"entries",info.ssd.entries);

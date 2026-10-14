@@ -23,6 +23,8 @@ includes it in `core_ready`; the management listener exposes it at
 The server and canonical core bench now share an explicit
 [model-profile loader](docs/guides/MODEL-CONFIG.md); no profile is loaded by
 default.
+Both clients also treat a provider model-close error reported by the stopped
+core as a failed process exit; the native core bench records a failed terminal.
 The direct core bench accepts `--chat-file` for text-only OpenAI Chat requests.
 It uses the server's C parser, Chat-to-core conversion and multi-choice
 admission for `n=2..8`, with a reproducible seed required for sampling.

@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Bench and server propagate model-close failures — October 14, 2026
+
+The core already retained a provider `lie_model_close` failure after STOPPED,
+but both product clients discarded that final snapshot: the native core bench
+could write `complete` with exit code 0, and the server could exit 0. Both now
+read the stopped core before destroying it. The bench writes a failed terminal
+and exits 1, preserving an earlier run error if one exists; the server reports
+the shutdown error on stderr and exits 1. Synthetic fixtures exercise both
+clients after successful startup, so the failure cannot be mistaken for a
+model-load refusal. Normal and ASan/UBSan bench and HTTP route checks pass.
+The first sandboxed HTTP test exited before startup because local socket
+creation was denied; the same test passed with loopback permission. No model
+inference or performance benchmark was run.
+
 ## Kernel selection witness is checked at retirement — October 14, 2026
 
 The shared core previously ignored a failed or changed provider kernel-plan

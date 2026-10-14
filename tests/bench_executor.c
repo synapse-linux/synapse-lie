@@ -13,7 +13,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
-struct lie_model { unsigned context,runs,width,chunk; uint64_t domain; uint32_t drafts; int mode; bool mtp; unsigned vision; };
+struct lie_model { unsigned context,runs,width,chunk; uint64_t domain; uint32_t drafts; int mode; bool mtp; unsigned vision, close_fault; };
 struct lie_sequence { lie_model *m; unsigned position,step,prefill_chunk,serial; int64_t configured_seed; int32_t *prompt; unsigned char scope[32]; atomic_bool cancelled; lie_eos_policy eos_policy; };
 static atomic_uint_fast64_t domain_counter=1;
 #ifdef LIE_BENCH_REFERENCE
@@ -61,11 +61,20 @@ lie_status lie_backend_open(const char *p,const lie_model_options *o,lie_model *
     if(!strcmp(p,":load-failure:")){snprintf(e->message,sizeof(e->message),"synthetic model allocation failure");return LIE_BACKEND_FAILED;}
     (void)e; *m=calloc(1,sizeof(**m)); if (!*m) return LIE_BACKEND_FAILED;
     (*m)->context=o->context_tokens;(*m)->width=1;(*m)->chunk=o->prefill_chunk_tokens;(*m)->domain=atomic_fetch_add(&domain_counter,1);
+    if (!strcmp(p, ":model-close-failure:")) {
+        (*m)->close_fault=1;
+        return LIE_OK;
+    }
     const char *names[]={":fixture:",":eos:",":nan:",":drift:",":failure:",":frontier:",":render-bound:",":sampling:",":progress-fixture:",":progress-failure:",":progress-timeout:",":eos-policy-fault:",":snapshot-limit:",":capture-failure:",":restore-failure:",":output-drift:",":output-short:",":output-long:",":sampled-choices:"};
     for (unsigned i=0;i<sizeof(names)/sizeof(*names);++i) if (!strcmp(p,names[i])) { (*m)->mode=(int)i; return LIE_OK; }
     free(*m); *m=NULL; return LIE_INVALID;
 }
-lie_status lie_model_close(lie_model **m,lie_error *e) { (void)e; free(*m); *m=NULL; return LIE_OK; }
+lie_status lie_model_close(lie_model **m,lie_error *e) {
+    bool fault=(*m)->close_fault;
+    free(*m); *m=NULL;
+    if(fault){if(e)snprintf(e->message,sizeof(e->message),"synthetic_model_close_failure");return LIE_BACKEND_FAILED;}
+    return LIE_OK;
+}
 lie_status lie_model_get_info(lie_model *m,lie_model_info *i,lie_error *e) {
     (void)e; *i=(lie_model_info){.abi_version=LIE_EXECUTOR_ABI,.context_tokens=m->context,.vocab_tokens=256,.prefill_capacity=m->chunk,.native_batch_capacity=m->width,.speculative_supported=m->mtp}; return LIE_OK;
 }

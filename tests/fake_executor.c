@@ -16,7 +16,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
-struct lie_model { pthread_t owner; unsigned context, chunk, sequences, width; bool failed, mtp; uint64_t domain; uint32_t drafts, predictor; bool mtp_state; unsigned vision; bool vision_state; unsigned info_fault, kernel_plan_fault, kernel_plan_reads;
+struct lie_model { pthread_t owner; unsigned context, chunk, sequences, width; bool failed, mtp, close_fault; uint64_t domain; uint32_t drafts, predictor; bool mtp_state; unsigned vision; bool vision_state; unsigned info_fault, kernel_plan_fault, kernel_plan_reads;
   lie_steering_bank *steering_bank;
   lie_steering_settings steering_defaults;
 };
@@ -131,9 +131,10 @@ lie_status lie_gufo_open(const char *path, const lie_model_options *o, lie_model
     else if(!strcmp(path,":fixture-bad-info-vocab:"))info_fault=3;
     else if(!strcmp(path,":fixture-bad-info-width:"))info_fault=4;
     else if(!strcmp(path,":fixture-bad-info-speculation:"))info_fault=5;
-    if ((!info_fault&&strcmp(path,":fixture:")&&strcmp(path,":fixture-prefill-limit:")) || o->abi_version!=LIE_EXECUTOR_ABI) return error(e,LIE_INVALID,"fixture_path_required");
+    if ((!info_fault&&strcmp(path,":fixture:")&&strcmp(path,":fixture-prefill-limit:")&&strcmp(path,":fixture-model-close-failure:")) || o->abi_version!=LIE_EXECUTOR_ABI) return error(e,LIE_INVALID,"fixture_path_required");
     lie_model *m=calloc(1,sizeof(*m)); assert(m);
     m->domain=atomic_fetch_add(&domain_counter,1);m->owner=pthread_self(); m->width=1; m->context=o->context_tokens; m->chunk=o->prefill_chunk_tokens;m->info_fault=info_fault;m->kernel_plan_fault=atomic_load(&kernel_plan_fault);
+    m->close_fault=!strcmp(path,":fixture-model-close-failure:");
     if(!strcmp(path,":fixture-prefill-limit:")&&m->chunk>8)m->chunk=8;
     *out=m; return LIE_OK;
 }
@@ -178,7 +179,7 @@ lie_status lie_model_kernel_plan_snapshot(lie_model *m,
     }
     return LIE_OK;
 }
-lie_status lie_model_close(lie_model **m, lie_error *e) { owner(*m); assert(!(*m)->sequences); bool fault=atomic_exchange(&model_close_fault,false); lie_steering_bank_release(&(*m)->steering_bank); free(*m); *m=NULL; return fault?error(e,LIE_BACKEND_FAILED,"synthetic_model_close_failure"):LIE_OK; }
+lie_status lie_model_close(lie_model **m, lie_error *e) { owner(*m); assert(!(*m)->sequences); bool fault=(*m)->close_fault||atomic_exchange(&model_close_fault,false); lie_steering_bank_release(&(*m)->steering_bank); free(*m); *m=NULL; return fault?error(e,LIE_BACKEND_FAILED,"synthetic_model_close_failure"):LIE_OK; }
 lie_status lie_model_chat_tokens(lie_model *m, const lie_chat_message *messages, size_t count, int32_t *out, size_t capacity, size_t *required, lie_error *e) {
     owner(m); assert(count && !m->failed);
     const char *text=messages[count-1].content;

@@ -138,6 +138,10 @@ Worker shutdown now also retains `lie_model_close` errors in the core snapshot
 instead of silently reporting an error-free STOPPED state. The provider still
 owns cleanup of its opaque model on failure; this core change does not claim
 resource release for a provider that retains the handle.
+Both product clients now consume that stopped snapshot before destruction:
+bench writes a failed terminal and server exits nonzero on a model-close
+failure. Synthetic client checks cover successful startup followed by failed
+close; original-model parity and the phase-level performance gate remain open.
 The typed kernel-plan witness now fails closed if the supported provider's
 retirement snapshot cannot be read or its static selection differs from the
 admitted plan. Only verified monotonic launcher observations update the core
