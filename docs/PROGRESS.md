@@ -1,6 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Core model admission has one source owner — October 14, 2026
+
+`src/core_model_admission.c` now opens the selected provider, validates its
+static kernel plan, prefill capacity, steering/MTP/vision and prefix-state
+capabilities, opens the optional store, then publishes READY or FAILED once.
+The sole worker thread calls it before entering its unchanged scheduling loop.
+The moved admission body is byte-identical to its previous `worker.c` body; the
+same error object is returned for eventual model close. `worker.c` shrank from
+682 to 590 lines. This is a source ownership change, not a second scheduler.
+
+The full host build passes. Admission, worker, cache, MTP, vision, HTTP,
+reactive and kernel-plan tests pass 63/63 in normal and ASan/UBSan builds.
+The three failures previously reproduced on clean `develop` remain excluded.
+No original-weight inference, GPU run or runtime performance measurement was
+made. Host-control profiling remains open.
+
 ## Stored-job attachment has an explicit C17 transaction — October 14, 2026
 
 `src/http/stored_job_attach.c` now charges retention for extra choices,

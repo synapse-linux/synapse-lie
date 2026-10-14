@@ -316,6 +316,9 @@ The first physical split now places public policy controls and snapshots in
 single worker; no public layout or second scheduler was introduced. The owner
 loop remains in `worker.c`; admission, prefill and decode dispatch are now in
 `src/core_admission.c`, `src/core_prefill.c` and `src/core_decode.c`.
+One-time provider open, capability validation, store admission and READY/FAILED
+publication now live in `src/core_model_admission.c`, called by that same owner
+before the loop. It retains the previous error and refusal behavior.
 Control-path profiling is still open.
 
 Client-side request copying, job allocation and slot publication now have one

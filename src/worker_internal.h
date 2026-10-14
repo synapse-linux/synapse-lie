@@ -112,6 +112,8 @@ typedef enum {
 } lie_prepare_result;
 
 void lie_worker_signal_fd(int fd);
+/* The sole owner thread opens, validates and publishes model readiness once. */
+void lie_core_model_admit(lie_core *w, lie_error *error_out);
 
 /* One owner-side retirement path; FINISH may release the worker's last ref. */
 void lie_core_set_output_blocked(lie_core *w, lie_job *j, bool value);
