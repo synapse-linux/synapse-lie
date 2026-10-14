@@ -731,6 +731,12 @@ if(BUILD_TESTING)
   target_compile_options(test-qwen4exp-embedding-contract PRIVATE -UNDEBUG)
   add_test(NAME qwen4exp-embedding-contract-cpu
     COMMAND test-qwen4exp-embedding-contract)
+  add_executable(test-ds4-retype-q8-contract
+    tests/test_ds4_retype_q8_contract.c src/cuda_ds4_retype_q8_contract.c)
+  target_include_directories(test-ds4-retype-q8-contract PRIVATE include)
+  target_compile_features(test-ds4-retype-q8-contract PRIVATE c_std_17)
+  target_compile_options(test-ds4-retype-q8-contract PRIVATE -UNDEBUG)
+  add_test(NAME ds4-retype-q8-contract-cpu COMMAND test-ds4-retype-q8-contract)
   add_executable(test-qwen4exp-hc-readout-contract
     tests/test_qwen4exp_hc_readout_contract.c src/cuda_qwen4exp_hc_readout_contract.c)
   target_include_directories(test-qwen4exp-hc-readout-contract PRIVATE include)
@@ -1816,6 +1822,15 @@ if(LIE_CUDA_KERNELS)
   target_compile_options(lie_cuda_nvfp4_qmmf PRIVATE $<$<COMPILE_LANGUAGE:CUDA>:-O3>)
   target_include_directories(lie_cuda_nvfp4_qmmf PUBLIC include PRIVATE kernels/cuda)
   target_link_libraries(lie_cuda_nvfp4_qmmf PUBLIC lie_cuda_nvfp4_qmmf_contract CUDA::cudart)
+  # Imported DS4 lossy staging primitive; no automatic model selection.
+  add_library(lie_cuda_ds4_retype_q8 STATIC
+    src/cuda_ds4_retype_q8_contract.c kernels/cuda/ds4_retype_q8.cu)
+  target_include_directories(lie_cuda_ds4_retype_q8 PUBLIC include)
+  set_target_properties(lie_cuda_ds4_retype_q8 PROPERTIES
+    CUDA_STANDARD 17 CUDA_STANDARD_REQUIRED YES CUDA_ARCHITECTURES 121)
+  target_compile_options(lie_cuda_ds4_retype_q8 PRIVATE
+    $<$<COMPILE_LANGUAGE:CUDA>:-O3;--fmad=false;--ftz=false>)
+  target_link_libraries(lie_cuda_ds4_retype_q8 PUBLIC CUDA::cudart)
   add_library(lie_cuda_modelopt_prefill8w STATIC kernels/cuda/modelopt_prefill8w.cu)
   set_target_properties(lie_cuda_modelopt_prefill8w PROPERTIES CUDA_STANDARD 17 CUDA_STANDARD_REQUIRED YES CUDA_ARCHITECTURES 121)
   target_compile_options(lie_cuda_modelopt_prefill8w PRIVATE $<$<COMPILE_LANGUAGE:CUDA>:-O3>)

@@ -182,3 +182,16 @@ Fresh-build defaults now select that decode combination. GDN scan prefill and
 cuBLAS prefill stay diagnostic OFF; all-row HC remains available. These results
 supersede the earlier pending/default-OFF status above, without implying full
 F32 DS4 pipeline parity or broad quality closure. See docs/DGX-SPARK.md SP16/17.
+
+## HC retyping source import
+
+`reference/qwen4_retype_dense.py`, `reference/qwen4_graft_shared.py` and
+`reference/QWEN38_FLASH_NEXT.md` preserve the same pinned upstream source;
+`reference/SOURCES.json` records paths and SHA256. The first script selects
+F16 HC tensors; the second supplies `quantize_q8_0`.
+`kernels/cuda/ds4_retype_q8.cu` adapts that conversion to a GPU warp per
+32-weight block with explicit F32 rounding and a device non-finite fault.
+It retains MIT provenance. The source operation is lossy F16-to-Q8_0; it is
+not a lossless repack. C17 validates loans, with no allocation/wait in enqueue.
+The target is present but has no model runtime consumer yet; owner budgeting,
+phase dispatch, CUDA/numerical and model quality/performance remain pending.

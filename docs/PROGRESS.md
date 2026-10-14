@@ -2,6 +2,33 @@
 
 # Development progress
 
+## SP11 DS4 HC Q8 staging import — October 14, 2026
+
+Imported the pinned `qwen4_graft_shared.py::quantize_q8_0` algorithm used by
+`qwen4_retype_dense.py --hc-q8` into `kernels/cuda/ds4_retype_q8.cu`.
+The CUDA primitive processes original F16 in 32-value blocks, preserves F32
+scale/reciprocal/product operations, implements floor(abs(v)+0.5) with sign,
+and rounds only the stored scale to F16. Zero blocks and subnormal F16 input
+retain the source arithmetic. Non-finite input sets a sticky device fault;
+output must not be published before completion and fault validation. The C17
+contract rejects overflow, undersized/misaligned/overlapping loans and invalid
+ABI. Original GGUF files and resident source views are unchanged.
+
+This is a lossy derived representation, not lossless packing or completed
+model integration. No runtime caller selects it yet. The dedicated CUDA build
+target is registered; CUDA build/numerical checks, owner-budget/lifetime wiring,
+explicit phase-local HC view selection and quality/performance acceptance remain
+open within SP11/SP16/SP17. Focused host CTest passes normally and ASan/UBSan
+(LSan disabled); it proves only the loan/shape contract. No remote operation or
+model benchmark occurred. Evidence: `evidence/qwen38-ds4-hc-retype-20261014`.
+
+Pinned upstream scripts and performance documentation are now retained under
+`third_party/ds4-spark-top5/reference/`, with hashes in `SOURCES.json`.
+The documented49 TG configuration additionally uses healed top5, GPTQ head and
+MTP; this staging import alone does not reproduce that configuration or claim
+its speed. MTP remains assigned to the other fork.
+
+
 ## SP11/SP17 explicit HC phase dispatch — October 14, 2026
 
 Source review found that writeback variant1 selected rows1..8 in either phase.
