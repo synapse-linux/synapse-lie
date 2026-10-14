@@ -97,6 +97,30 @@ static void mutation(const char *reporter,json_object *original,unsigned which){
   char file[2600],name[80];snprintf(name,sizeof(name),"mutation-%u.jsonl",which);path(file,name);write_rows(file,rows);
   snprintf(name,sizeof(name),"mutation-%u-report",which);report(reporter,file,name,1,NULL);json_object_put(rows);
 }
+static void profile_report(const char *reporter,json_object *original){
+  for(unsigned variant=0;variant<4;++variant){
+    json_object *rows=json_object_new_array();bool inserted=false;
+    for(size_t i=0;i<json_object_array_length(original);++i){
+      json_object *row=json_object_array_get_idx(original,i);
+      json_object_array_add(rows,nb_copy(row));
+      if(!inserted&&!strcmp(nb_string(row,"event"),"sample")){
+        json_object *p=json_object_new_object(),*payload=json_object_new_object();
+        nb_str(p,"event","execution_profile");
+        nb_num(p,"point",nb_number(row,"point"));nb_num(p,"rep",nb_number(row,"rep")+(variant==1));
+        nb_num(p,"warmup",nb_number(row,"warmup"));nb_num(p,"live_runtime",1);
+        nb_str(p,"dispatch_scope","model-lifetime-through-decode-end");
+        nb_str(p,"graph_scope","live-runtime-through-decode-end");
+        nb_str(payload,"schema",variant==2?"invalid":"synapse-lie.qwen4exp-dispatch.v1");
+        json_object_object_add(p,"execution_profile",payload);json_object_array_add(rows,p);
+        if(variant==3)json_object_array_add(rows,nb_copy(p));
+        inserted=true;
+      }
+    }
+    char file[2600],name[80];snprintf(name,sizeof(name),"profile-%u.jsonl",variant);
+    path(file,name);write_rows(file,rows);snprintf(name,sizeof(name),"profile-%u-report",variant);
+    report(reporter,file,name,variant?1:0,NULL);json_object_put(rows);
+  }
+}
 static void clean(const char *p){
   DIR *d=opendir(p);require(d!=NULL,"cleanup directory");struct dirent *ent;
   while((ent=readdir(d))){
@@ -288,6 +312,7 @@ int main(int argc,char **argv){
   require(contains("auto-report/summary.csv","measurement_contract,new_prefill_tokens,checkpoint_median_s,restore_median_s")&&
           contains("auto-report/summary.csv","\"ds4-walk-v1\",128,"),"complete CSV phase accounting");
   require(contains("auto-report/benchmark.svg","Physical frontier (incremental prefill)"),"explicit advancing graph axis");
+  profile_report(argv[2],a);
   for(unsigned i=0;i<15;++i)mutation(argv[2],a,i);
   json_object *scaled=nb_copy(a);nb_str(json_object_array_get_idx(scaled,0),"rope_scaling","yarn4");
   char scaled_file[2600];path(scaled_file,"scaled.jsonl");write_rows(scaled_file,scaled);json_object_put(scaled);

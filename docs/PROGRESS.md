@@ -2,6 +2,33 @@
 
 # Development progress
 
+## SP16/SP17 combined public-core C1 comparison — October 14, 2026
+
+R35 runs source41c33720 with fixed physical2048/chunk2048, KV8, TG256,
+one warmup and three repetitions per arm. Median selected control PP1123.564 /
+TG26.070; all-candidate PP727.339 / TG27.689 tok/s (−35.27% / +6.21%).
+All256 IDs match across arms and repeats; prefill/final logits hashes differ.
+Candidate enables DS4 GDN prefill/decode, cuBLAS prefill and HC writeback.
+Control retains previous selected imports. Both use the common C17 policy.
+This is combined end-to-end evidence; changed activations may change routes,
+and no individual-kernel attribution or broad quality acceptance follows.
+
+Runtime counters verify cuBLAS precedence (candidate FP8 stages/residency0),
+control228 FP8 staged projections and2 captures/253 replays per graph half
+in both arms. Preserve promising decode candidates and the faster selected
+prefill; their phase-separated combination still requires qualification.
+No numerical policy default changed and no SP item was newly checked.
+R34 functional C2/C4/C8 status is now synchronized into the SP18 table.
+
+The legacy Python report cannot parse corpus-prefix inputs. The native report
+also rejected the newly emitted execution_profile event. Its parser now accepts
+one optional correctly bound profile immediately after each completed sample, rejects duplicate,
+wrong-repetition and wrong-schema profiles, and keeps timing/input validation.
+Focused native corpus contract passes normally and under ASan/UBSan with
+LSan disabled for sandbox ptrace. Native CSV/SVG/PNG reports are generated from
+the untouched raw R35 JSONL. No GPU rerun or .156 change occurred.
+Evidence: `evidence/qwen38-ds4-c1-combined-20261014-r35/analysis.json`.
+
 ## SP18 C2/C4/C8 original-model functional pass — October 14, 2026
 
 R34 buildsfc57bb82 and completes public shared-core C2/C4/C8, each with2048

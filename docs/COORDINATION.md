@@ -1,5 +1,15 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark C1 combined r35 completed — October 14, 2026
+
+Plan59c6868ab8c618be7755494a686f3dbe9d1824c3f38359078ae6ab0aa5edff9e
+ran source41c33720 under the original .158 lease, pinned image and existing fan
+supervisor. Both arms complete one warmup and three2048+256 samples. Runner
+exit0, postflight exit0; two scans show owned processes/containers absent,
+compute clients empty, model stat unchanged and original lease released.
+Results collected locally. No .156/.157 access or future reservation.
+Evidence: `evidence/qwen38-ds4-c1-combined-20261014-r35/window/postflight.json`.
+
 ## Dedicated Spark cohort sampling r34 completed — October 14, 2026
 
 Plan `b42e466467bed10db0bc16c2e61c045c974fa979e35d454b05660b881f48da42`
