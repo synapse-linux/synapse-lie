@@ -95,6 +95,29 @@ def main(bench, server):
         assert initial_bench["context"] == 4096
         assert initial_bench["prefill_capacity_tokens"] == 2048
 
+        # Zero means the provider's MTP draft default in both core clients.
+        predictor = str(root / "model.gguf")
+        for spelling, expected in (("0", 0), ("00", 0), ("+0", 0), ("3", 3)):
+            common_mtp = [*common, "--model-mtp", predictor,
+                          "--mtp-draft-tokens", spelling]
+            from_bench = resolved(bench, ["--suite", "core", *common_mtp])
+            from_server = resolved(server, common_mtp)
+            assert from_bench == from_server
+            assert from_server["mtp_draft_tokens"] == expected
+            assert from_server["mtp_path"] == predictor
+        for spelling in ("-0", "999999"):
+            common_bad = [*common, "--model-mtp", predictor,
+                          "--mtp-draft-tokens", spelling]
+            assert run(bench, "--suite", "core", *common_bad).returncode == 2
+            assert run(server, *common_bad).returncode == 2
+
+        for spelling in ("0", "00", "+0"):
+            disabled = [*common, "--kv-cache-ram-mb", spelling]
+            from_bench = resolved(bench, ["--suite", "core", *disabled])
+            from_server = resolved(server, disabled)
+            assert from_bench == from_server
+            assert from_server["prefix_cache_bytes"] == 0
+
         override = str(root / "override.gguf")
         next_bench = resolved(bench, ["--suite", "core", *common,
                                       "--model", override, "--context", "8192",

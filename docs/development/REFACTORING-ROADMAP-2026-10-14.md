@@ -65,6 +65,11 @@ The configured Chat output ceiling is also checked before admission in both
 clients; a Chat JSON request no longer raises the bench's model-wide limit.
 `src/core_config.c` now holds their shared startup options gate and defaults;
 provider-specific capability admission still belongs to the owner after load.
+Bench and server now also share the startup-only integer spelling/range
+validator. The server accepts the core's documented MTP draft value zero and
+the same zero cache-budget forms as bench. The model-profile parity test
+checks these without inference; other frontend capability gaps still require
+their own witnesses.
 
 Phase 1 progress: the retained steering handler now receives a borrowed,
 typed route view rather than including `server_internal.h`. The stored route

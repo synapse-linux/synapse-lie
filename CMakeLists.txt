@@ -682,7 +682,8 @@ add_library(lie_model_config STATIC
   src/config/path.c
   src/config/profile.c
   src/config/options.c
-  src/config/cli.c)
+  src/config/cli.c
+  src/config/cli_options.c)
 target_include_directories(lie_model_config PUBLIC include)
 target_link_libraries(lie_model_config PUBLIC PkgConfig::YAML PkgConfig::JSON lie_retention lie_rope)
 if(BUILD_TESTING)

@@ -1,6 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Bench and server share CLI integer validation — October 14, 2026
+
+`lie_cli_uint` is now the C17 startup-only integer parser used by the native
+core bench and HTTP server. This removes duplicate lexical/range logic and
+fixes two client differences: server now accepts explicit
+`--mtp-draft-tokens 0` as the provider default, and both clients accept the
+same zero spellings for `--kv-cache-ram-mb`. The core's model admission and
+request behavior are unchanged. The shared profile parity test covers MTP
+zero/positive/invalid values and zero-cache spellings, without opening a model.
+
+Three focused startup/profile tests and two HTTP tests pass in both normal
+and ASan/UBSan builds. The first parity run failed because the new test
+incorrectly treated MTP value 8 as outside the core-wide range; the test now
+uses an actually out-of-range value. This is the first completed slice since
+the last host benchmark. No GPU or original-model timing was measured.
+
 ## HTTP startup options have a C17 source owner — October 14, 2026
 
 `src/http/server_options.c` now owns the server CLI parser, help/build-info,

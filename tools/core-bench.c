@@ -3,6 +3,7 @@
 #include "lie/core.h"
 #include "lie/chat.h"
 #include "lie/choices.h"
+#include "lie/cli_options.h"
 #include "lie/events.h"
 #include "lie/model_config.h"
 #include "lie/worker.h"
@@ -59,11 +60,6 @@ static json_object *dispatch_view(const lie_attention_dispatch_info *v,bool exac
 static bool emit(FILE *f,json_object *o) {
     bool ok=fputs(json_object_to_json_string_ext(o,JSON_C_TO_STRING_PLAIN),f)>=0 && fputc('\n',f)!=EOF && !fflush(f);
     json_object_put(o);return ok;
-}
-static bool integer(const char *s,unsigned lo,unsigned hi,unsigned *out) {
-    char *end;errno=0;unsigned long value=strtoul(s,&end,10);
-    if(errno||!*s||*s=='-'||*end||value<lo||value>hi)return false;
-    *out=(unsigned)value;return true;
 }
 static bool real(const char *s,double lo,double hi,double *out) {
     if(!*s||strspn(s,"-+0123456789.eE")!=strlen(s))return false;
@@ -768,7 +764,7 @@ int lie_core_bench_main(int argc,char **argv) {
         const char *key=lie_cache_option_name(argv[i]),*value=argv[++i];uint64_t bit=0;
         if(!strcmp(key,"--suite")){bit=1u;if(strcmp(value,"core"))goto usage;}
         else if(!strcmp(key,"--model-mtp")){bit=131072u;mtp=value;}
-        else if(!strcmp(key,"--mtp-draft-tokens")){bit=262144u;if(!integer(value,0,LIE_MTP_MAX_DRAFT,&mtp_drafts))goto usage;}
+        else if(!strcmp(key,"--mtp-draft-tokens")){bit=262144u;if(!lie_cli_uint(value,0,LIE_MTP_MAX_DRAFT,&mtp_drafts))goto usage;}
         else if(!strcmp(key,"--model")){bit=2u;model=value;}
         else if(!strcmp(key,"--model-vision")){bit=524288u;encoder=value;}
         else if(!strcmp(key,"--image-file")){bit=1048576u;image_path=value;}
@@ -784,13 +780,13 @@ int lie_core_bench_main(int argc,char **argv) {
         else if(!strcmp(key,"--tokens-file")){bit=16u;tokens_path=value;}
         else if(!strcmp(key,"--chat-file")){bit=UINT64_C(1)<<46;chat_path=value;}
         else if(!strcmp(key,"--model-id")){bit=UINT64_C(1)<<47;model_id=value;}
-        else if(!strcmp(key,"--context")){bit=32u;if(!integer(value,128,LIE_CORE_MAX_CONTEXT,&context))goto usage;}
+        else if(!strcmp(key,"--context")){bit=32u;if(!lie_cli_uint(value,128,LIE_CORE_MAX_CONTEXT,&context))goto usage;}
         else if(!strcmp(key,"--rope-scaling")){bit=67108864u;if(!lie_rope_profile_parse(value,&rope_profile))goto usage;}
-        else if(!strcmp(key,"--chunk")||!strcmp(key,"--prefill-chunk")){bit=64u;if(!integer(value,1,LIE_PREFILL_MAX_CHUNK,&chunk))goto usage;}
-        else if(!strcmp(key,"--prefill-capacity")){bit=UINT64_C(1)<<40;if(!integer(value,1,LIE_PREFILL_MAX_CHUNK,&prefill.capacity_tokens))goto usage;}
+        else if(!strcmp(key,"--chunk")||!strcmp(key,"--prefill-chunk")){bit=64u;if(!lie_cli_uint(value,1,LIE_PREFILL_MAX_CHUNK,&chunk))goto usage;}
+        else if(!strcmp(key,"--prefill-capacity")){bit=UINT64_C(1)<<40;if(!lie_cli_uint(value,1,LIE_PREFILL_MAX_CHUNK,&prefill.capacity_tokens))goto usage;}
         else if(!strcmp(key,"--prefill-probe")){bit=UINT64_C(1)<<41;if(strcmp(value,"live")&&strcmp(value,"ram")&&strcmp(value,"ssd"))goto usage;prefill_probe=value;}
-        else if(!strcmp(key,"--users")){bit=128u;if(!integer(value,1,LIE_CORE_JOBS,&users))goto usage;}
-        else if(!strcmp(key,"--tg")){bit=256u;if(!integer(value,1,LIE_CORE_MAX_OUTPUT,&tg))goto usage;}
+        else if(!strcmp(key,"--users")){bit=128u;if(!lie_cli_uint(value,1,LIE_CORE_JOBS,&users))goto usage;}
+        else if(!strcmp(key,"--tg")){bit=256u;if(!lie_cli_uint(value,1,LIE_CORE_MAX_OUTPUT,&tg))goto usage;}
         else if(!strncmp(key,"--loop-",7)){
             bit=!strcmp(key,"--loop-detection")?UINT64_C(1)<<42:
                 !strcmp(key,"--loop-max-period")?UINT64_C(1)<<43:
@@ -798,22 +794,22 @@ int lie_core_bench_main(int argc,char **argv) {
                 !strcmp(key,"--loop-min-tokens")?UINT64_C(1)<<45:0;
             if(!bit||lie_loop_option_set(&loop_options,key,value)!=1)goto usage;
         }
-        else if(!strcmp(key,"--repetitions")){bit=512u;if(!integer(value,1,100,&repetitions))goto usage;}
-        else if(!strcmp(key,"--warmups")){bit=1024u;if(!integer(value,0,10,&warmups))goto usage;}
+        else if(!strcmp(key,"--repetitions")){bit=512u;if(!lie_cli_uint(value,1,100,&repetitions))goto usage;}
+        else if(!strcmp(key,"--warmups")){bit=1024u;if(!lie_cli_uint(value,0,10,&warmups))goto usage;}
         else if(!strcmp(key,"--temperature")){bit=2097152u;if(!real(value,0,2,&request.generation.temperature))goto usage;}
         else if(!strcmp(key,"--top-p")){bit=4194304u;if(!real(value,0,1,&request.generation.top_p)||request.generation.top_p==0)goto usage;}
-        else if(!strcmp(key,"--top-k")){unsigned k;bit=268435456u;if(!integer(value,0,INT32_MAX,&k))goto usage;request.generation.top_k=(int32_t)k;}
+        else if(!strcmp(key,"--top-k")){unsigned k;bit=268435456u;if(!lie_cli_uint(value,0,INT32_MAX,&k))goto usage;request.generation.top_k=(int32_t)k;}
         else if(!strcmp(key,"--min-p")){bit=536870912u;if(!real(value,0,1,&request.generation.min_p))goto usage;}
         else if(!strcmp(key,"--frequency-penalty")){bit=8388608u;if(!real(value,-2,2,&request.generation.frequency_penalty))goto usage;}
         else if(!strcmp(key,"--presence-penalty")){bit=16777216u;if(!real(value,-2,2,&request.generation.presence_penalty))goto usage;}
         else if(!strcmp(key,"--seed")){bit=33554432u;if(!seed_value(value,&request.generation.seed))goto usage;}
-        else if(!strcmp(key,"--timeout-ms")){bit=2048u;if(!integer(value,1,86400000,&timeout))goto usage;}
-        else if(!strcmp(key,"--progress-ms")){bit=134217728u;if(!integer(value,0,60000,&progress_ms)||(progress_ms&&progress_ms<100))goto usage;}
+        else if(!strcmp(key,"--timeout-ms")){bit=2048u;if(!lie_cli_uint(value,1,86400000,&timeout))goto usage;}
+        else if(!strcmp(key,"--progress-ms")){bit=134217728u;if(!lie_cli_uint(value,0,60000,&progress_ms)||(progress_ms&&progress_ms<100))goto usage;}
         else if(!strcmp(key,"--graphs")){bit=4096u;graphs=value;}
-        else if(!strcmp(key,"--kv-cache-ram-mb")){bit=8192u;if(!integer(value,0,1048576,&cache_mib))goto usage;}
+        else if(!strcmp(key,"--kv-cache-ram-mb")){bit=8192u;if(!lie_cli_uint(value,0,1048576,&cache_mib))goto usage;}
         else if(!strcmp(key,"--kv-disk-dir")){bit=16384u;ssd.directory=value;}
-        else if(!strcmp(key,"--kv-disk-space-mb")){unsigned mib;bit=32768u;if(!integer(value,1,1048576,&mib))goto usage;ssd.quota_bytes=(uint64_t)mib*1024u*1024u;}
-        else if(!strcmp(key,"--kv-disk-staging-mb")){unsigned mib;bit=65536u;if(!integer(value,1,1048576,&mib))goto usage;ssd.staging_bytes=(uint64_t)mib*1024u*1024u;}
+        else if(!strcmp(key,"--kv-disk-space-mb")){unsigned mib;bit=32768u;if(!lie_cli_uint(value,1,1048576,&mib))goto usage;ssd.quota_bytes=(uint64_t)mib*1024u*1024u;}
+        else if(!strcmp(key,"--kv-disk-staging-mb")){unsigned mib;bit=65536u;if(!lie_cli_uint(value,1,1048576,&mib))goto usage;ssd.staging_bytes=(uint64_t)mib*1024u*1024u;}
         else if(lie_cache_policy_option(&policy,key,value)!=1)goto usage;
         if(seen&bit)goto usage;
         seen|=bit;

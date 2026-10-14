@@ -1,8 +1,8 @@
 /* SPDX-License-Identifier: MIT */
 #include "server_options.h"
+#include "lie/cli_options.h"
 #include "lie/state.h"
 #include "lie/wire.h"
-#include <errno.h>
 #include <locale.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -11,8 +11,8 @@
 #define INFERENCE_TIMEOUT_NS UINT64_C(600000000000)
 
 static int number(const char *s, int maximum) {
-    char *end; errno = 0; long value = strtol(s, &end, 10);
-    return errno || !*s || *end || value < 1 || value > maximum ? -1 : (int)value;
+    unsigned value;
+    return lie_cli_uint(s, 1, (unsigned)maximum, &value) ? (int)value : -1;
 }
 static int port_number(const char *s) { return number(s,65535); }
 int lie_http_server_options_parse(int argc, char **argv,
@@ -169,8 +169,12 @@ int lie_http_server_options_parse(int argc, char **argv,
       options.vision_model_path = argv[++i];
     else if (!strcmp(key, "--model-mtp"))
       options.mtp_model_path = argv[++i];
-    else if (!strcmp(key, "--mtp-draft-tokens"))
-      options.mtp_draft_tokens = (uint32_t)number(argv[++i], LIE_MTP_MAX_DRAFT);
+    else if (!strcmp(key, "--mtp-draft-tokens")) {
+      unsigned drafts;
+      if (!lie_cli_uint(argv[++i], 0, LIE_MTP_MAX_DRAFT, &drafts))
+        return 2;
+      options.mtp_draft_tokens = drafts;
+    }
     else if (!strcmp(key, "--model-id"))
       model_id = argv[++i];
     else if (!strcmp(key, "--context"))
@@ -204,8 +208,8 @@ int lie_http_server_options_parse(int argc, char **argv,
       options.max_active = (uint32_t)port_number(argv[++i]);
     else if (!strcmp(key, "--kv-cache-ram-mb")) {
       const char *v = argv[++i];
-      int mib = !strcmp(v, "0") ? 0 : number(v, 1048576);
-      if (mib < 0) {
+      unsigned mib;
+      if (!lie_cli_uint(v, 0, 1048576, &mib)) {
         fputs("Invalid KV RAM cache budget\n", stderr);
         return 2;
       }
