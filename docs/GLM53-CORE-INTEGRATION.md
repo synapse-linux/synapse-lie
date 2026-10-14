@@ -33,6 +33,15 @@ pinned package against `config/glm53-*-port.json`. Use only independently
 fetched upstream sources or this repository's recorded prepared packages.
 The [historical port recipes](GLM53-LIE-BENCH.md) record their provenance.
 
+The Qwen quant package can be reproduced from the independently fetched Gufo
+pin with `python3 -B tools/prepare-glm53-qwen-kernels.py SOURCE_DIR` and checked
+with `--verify`. The recipe applies two exact, first-party Q2 patches to the
+upstream vector source before checking all 15 final file hashes. It does not
+copy the retired worktree or require GPU access. The default HIP build, with
+`LIE_GLM53_QWEN_MMQ=OFF`, builds the common bench and server; this is a build
+and ABI check, not original-weight inference or qualification of the selected
+Kyojin composition.
+
 Local, GPU-masked compilation of the saved experimental composition:
 
 ```sh

@@ -3,13 +3,29 @@
   "upstream": "https://github.com/gufo-org/gufo",
   "revision": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
   "llama_cpp_revision": "5c0e9468378eba6bf3cc1989ff5d62fbbe4d9e3a",
-  "owned_lie_source": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/antirez-compat-audit/.deps/gufo-q2-curve-q2",
-  "qualification_manifest": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/antirez-compat-audit/config/q2-curve-source.json",
+  "owned_lie_source": ".deps/glm53-qwen-quant-kernels-v2",
+  "qualification_manifest": "config/q2-curve-source.json",
   "qualification_manifest_sha256": "53a35366f2ee3699c7fd9adf371e55c5b71c883c3abdbbb7df104cbd28453540",
   "scope": "Selected numerical kernels only; no executor, loader, scheduler, scratch pool or upstream model types at C ABI",
   "default_glm_dispatch_changed": false,
   "gpu_qualified": false,
   "performance_qualified": false,
+  "owned_overlays": {
+    "vecdotq.hpp": {
+      "source_name": "vecdotq.hpp",
+      "upstream_sha256": "ee6c011bff45a4b382628454aee6b2428d63bb8d4a4fd56a3f0f3b79ffaedad0",
+      "patch": "experiments/glm53-qwen-vecdotq.hpp.patch",
+      "patch_sha256": "0742b3322fb7fc25fb53062cdbccce2b3740c1964aba350014f946629f18d97f",
+      "owned_sha256": "3e8290b2f63e710e5645a7a4330f294a8f2030e769f4a4b59e3a53b170922dfe"
+    },
+    "vector.inc": {
+      "source_name": "mmvq.hip.cpp",
+      "upstream_sha256": "762fc42f7a11ff4d1eb7dd5adf0cbe7e2ab619130c9a89556b93cfff3af955ea",
+      "patch": "experiments/glm53-qwen-mmvq.hip.cpp.patch",
+      "patch_sha256": "74d053263226abe6a9a36b72ae972b6b84b4ca000d958c5a6f8169d4bbad90ea",
+      "owned_sha256": "f868ab8ae8fb55a520aed7eaf695fa8197db1ce322f9906559ed45fa9bff166a"
+    }
+  },
   "files": {
     "qfn_mmq_prelude.h": "8d94863a4b812eca0df782181433280db4b578c2071ca9ccdcff0ec64335ba63",
     "common.hpp": "7941dddf305366d426a43faa874b98baa53e2f934f9de6e01de3af5d8dd4c0b7",

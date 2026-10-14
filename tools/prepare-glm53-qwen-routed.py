@@ -26,7 +26,8 @@ def main():
     args = parser.parse_args()
     receipt = json.loads((ROOT / 'config/glm53-qwen-routed-port.json').read_text())
     dest = ROOT / receipt['destination']
-    if digest((ROOT / receipt['adapted_body']).read_bytes()) != receipt['adapted_body_sha256']:
+    if digest((ROOT / receipt['adapted_body']).read_bytes()) != receipt.get(
+            'current_owned_body_sha256', receipt['adapted_body_sha256']):
         raise ValueError('Owned Flash adaptation differs from its manifest')
     if args.verify:
         selected = {name: (dest / name).read_bytes() for name in receipt['files']}

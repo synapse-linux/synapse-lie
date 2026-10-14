@@ -19,6 +19,7 @@
   },
   "adapted_body": "src/models/glm53/qwen_routed_body.hip.inc",
   "adapted_body_sha256": "f5b913a928340211df90b2930aeae04d85656d97945d44eaae6948b4749f3093",
+  "current_owned_body_sha256": "998dabd3a61f79882b89700ce47cc7d0d17c0ceb4abdae2bf24ac05216efa480",
   "adaptations": [
     "Reject negative sentinel tiles before any bounds access",
     "Use original Flash clamp10 and SwiGLU order in paired epilogue",

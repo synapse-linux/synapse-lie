@@ -6,7 +6,7 @@ static lie_status kda_chunk_checked(lie_glm53_gpu *g,
     bool half_qkv,lie_error *e) {
     lie_status s=owned(g,e);if(s!=LIE_OK)return s;
 #if !LIE_GLM53_QWEN_MMQ
-    (void)b;(void)scratch;(void)packed;(void)heads;(void)tokens;
+    (void)b;(void)scratch;(void)packed;(void)heads;(void)tokens;(void)half_qkv;
     return fail(e,LIE_UNSUPPORTED,"Flash chunk KDA is not compiled");
 #else
     lie_glm53_kda_chunk_plan plan;

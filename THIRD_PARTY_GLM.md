@@ -107,6 +107,17 @@ prefill suffixes of at least512 tokens only. Hashes and reproducible
 selection are in [the manifest](config/glm53-kda-chunk-port.json) and
 [the offline preparation tool](tools/prepare-glm53-kyojin-kda.py).
 
+For the integrated October 14 build, the Kyojin files above were prepared
+from an independent shallow fetch of that exact commit. The original
+LIE/Qwen `kernels.hip.cpp` (SHA256
+`c814538cb15699f3c0ace8d4abc4773efc6d9bbf78c0e2a663fc4554f0d0b331`),
+`q2_scaled_input.inc` and MIT license were recovered by a read-only transfer
+from a retained first-party LIE source archive on `.157`, then hash-checked
+locally. The routed, dense and MHA selection recipes use that owned snapshot;
+the Qwen quant recipe uses independently fetched Gufo plus two hash-bound
+first-party Q2 patches. The build does not depend on the archive or on a
+sibling project's source tree.
+
 The sparse Flash PREFILL path adds a first-party HIP composition around the
 already-selected Qwen WMMA fragment and load helpers. Its QK/statistics and
 separate PV structure follows the owner-requested Kyojin two-pass review, with
@@ -304,10 +315,14 @@ Flash-specific KDA prefill numerical kernels are now separately selected below.
 See `config/glm53-reference-policy.json` for pinned hashes and
 Flash variant/call-site checks. Ordinary/full GLM is outside the target scope.
 
-The explicit, not-yet-qualified Qwen projection candidate retains selected
-quantizer and MMVQ kernel bodies byte-for-byte from the independently fetched
-Gufo revision `f783fedb9bea2ec7de941f6da4e02f4a4596b29e`, verified against the
-owned LIE-Q2 `q2-curve-source.json` receipt. Gufo's vendored numerical tier derives
+The explicit, not-yet-qualified Qwen projection candidate selects quantizer and
+MMVQ bodies from the independently fetched Gufo revision
+`f783fedb9bea2ec7de941f6da4e02f4a4596b29e`. Two scoped LIE-Q2 changes
+are replayed as hash-bound patches: fractional IQ2 vector arithmetic in
+`vecdotq.hpp`, and IQ2/Q2 vector dispatch in `mmvq.hip.cpp`. Their exact output
+hashes match the retained `q2-curve-source.json` receipt and the first-party
+October 9 integration evidence. The other selected bytes remain upstream or
+first-party as declared in the manifest. Gufo's vendored numerical tier derives
 from llama.cpp `5c0e9468378eba6bf3cc1989ff5d62fbbe4d9e3a` (MIT). The generic
 four-row body is the retained first-party LIE Q2 implementation; its fixed Qwen
 dimension launcher is not copied. Exact source/extraction hashes, line ranges

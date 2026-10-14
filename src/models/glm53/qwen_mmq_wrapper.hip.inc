@@ -68,7 +68,7 @@ static lie_status qwen_mmq_group_checked(lie_glm53_gpu *g,
     const lie_glm53_gpu_routes_ticket *ticket,bool half_output,lie_error *e) {
     lie_status s=owned(g,e);if(s!=LIE_OK)return s;
 #if !LIE_GLM53_QWEN_MMQ
-    (void)scratch;(void)input;(void)projection;(void)count;(void)ticket;
+    (void)scratch;(void)input;(void)projection;(void)count;(void)ticket;(void)half_output;
     return fail(e,LIE_UNSUPPORTED,"GLM Qwen matrix candidate is not compiled");
 #else
     if(!projection || !count || count>LIE_GLM53_MMQ_MAX_PROJECTIONS)

@@ -66,7 +66,7 @@ def main():
     manifest = {
         'schema': 'synapse-lie.glm53-qwen-mha-port.v1',
         'source_snapshot_kind': 'Owned retained LIE-Q2, not pristine upstream',
-        'owned_source': str(args.source.resolve()),
+        'owned_source': 'LIE-Q2 kernels.hip.cpp c814538cb15699f3c0ace8d4abc4773efc6d9bbf78c0e2a663fc4554f0d0b331',
         'upstream': 'https://github.com/gufo-org/gufo',
         'upstream_pin': 'f783fedb9bea2ec7de941f6da4e02f4a4596b29e',
         'kernel_source': dense.ORIGIN, 'kernel_source_sha256': dense.PIN_SHA,

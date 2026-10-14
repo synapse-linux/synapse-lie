@@ -9,18 +9,42 @@ normal build and with ASan/UBSan. The first sanitizer run exited nonzero for
 all ten because LeakSanitizer cannot run under this environment's ptrace;
 the documented `ASAN_OPTIONS=detect_leaks=0` rerun passed 10/10.
 
-The integrated HIP provider cannot yet be rebuilt from the retained numerical
-manifest. `config/glm53-qwen-quant-port.json` requires `vecdotq.hpp` SHA256
-`3e8290b2f63e710e5645c7a4330f294a8f2030e769f4a4b59e3a53b170922dfe`.
-An independent fetch of official Gufo commit `f783fedb9bea2ec7de941f6da4e02f4a4596b29e`
-has that file at SHA256
-`ee6c011bff45a4b382628454aee6b2428d63bb8d4a4fd56a3f0f3b79ffaedad0`.
-The hash-bound preparer stopped before creating the quant package; a search
-of retained local and remote LIE source copies found no exact required file.
-The latter is an adapted Q2 source identity, not the direct official upstream
-file. Do not relabel the upstream file or claim an integrated original-weight
-model/HTTP qualification until the adapted source and provenance are restored
-and checked. No GPU/model job or remote build was started for phase E.
+The Qwen quant source was recovered without changing its numerical contract.
+Official Gufo `f783fedb9bea2ec7de941f6da4e02f4a4596b29e` differs from the
+retained LIE-Q2 source in two places: fractional IQ2 vector arithmetic and
+IQ2/Q2 vector dispatch. Both exact variants were found in the October 9
+first-party integration evidence, compared against official Gufo, and saved as
+small hash-bound patches. The preparer now reproduces and verifies all 15
+files from independently fetched Gufo plus those patches. Its `--verify`
+check passes; `vecdotq.hpp` retains the required SHA256
+`3e8290b2f63e710e5645a7a4330f294a8f2030e769f4a4b59e3a53b170922dfe`.
+
+The default integrated HIP build produces `synapse-lie-bench` and
+`synapse-lie-server` with GPU visibility masked. Their build-info reports the
+same `glm53-shared-core-cfgb565df49cfa3` identity. The first build failed on
+three unused parameters in the MMQ-disabled wrappers; those scoped compiler
+errors were fixed and the subsequent build exited 0. A search of 5,202 local
+source archives did not find the pinned owned Qwen `kernels.hip.cpp` SHA256
+`c814538cb15699f3c0ace8d4abc4773efc6d9bbf78c0e2a663fc4554f0d0b331`.
+An exact first-party copy and its companion source and MIT license were then
+recovered read-only from an earlier LIE source archive on `.157`, copied to
+ignored local `.deps`, and independently hashed. No sibling workspace source
+was imported. The routed, dense and MHA preparers now verify their selected
+packages. The KDA package verifies against independently fetched upstream
+Kyojin `9b43d671640f227277dad68002679f9857aba336`.
+
+The saved `KyojinCandidate` composition also compiles locally with GPU
+visibility masked. Both selected bench and server report
+`glm53-shared-core-cfg6cf90bec4ae8`; their executable SHA256 values are
+`1ce946f767b2d3ca860fbbac945a3358fadf928939155045239656e5f0c53f6b`
+and `3c33dc4c18f25168cb37d248010ab64bb1272bbabe9ac29b812e5aeca8a157cb`.
+All six numerical-source preparation checks pass. These are source/build and
+shared-provider checks only. An original-weight model run and a bounded HTTP
+request remain before phase E can close; no phase-E GPU/model job or remote
+build has started. The local build receipt is
+`evidence/glm53-phase-e-source-recovery-20261014/result.json`. The default
+build has `LIE_GLM53_QWEN_MMQ=OFF`; its success is not a substitute for the
+selected original-weight path.
 
 ## Delivery D accepted — October 14, 2026
 
