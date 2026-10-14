@@ -1037,8 +1037,9 @@ The full host build passes. Four focused core tests and three semantic/OpenAI
 HTTP tests pass in the normal build. The two semantic HTTP tests also pass under
 ASan/UBSan; the worker and executor tests pass there. HTTP tests needed private
 loopback access because the default sandbox blocks socket creation. The
-pre-existing `core-semantic-events` parser failure remains open. No model/GPU
-inference or timing measurement was performed.
+`core-semantic-events` parser failure remained open at this point; the
+[later parser and steering resolution](#resolved-core-parser-and-steering-test-failures--october-14-2026)
+closed it. No model/GPU inference or timing measurement was performed.
 
 ## Core observation APIs have one source owner — October 14, 2026
 
@@ -10666,7 +10667,8 @@ no model performance comparison or phase completion is claimed.
 
 Normal and ASan/UBSan builds passed `core-token-loop-lifecycle` and
 `worker-synthetic`; LeakSanitizer was disabled under ptrace. Both steering-core
-admission variants fail their pre-existing `decode_batch_rows >= 2` assertion
-on this branch. The same failure was reproduced from the unchanged branch
-source before the new module was linked, so those two tests cannot validate
-this slice until their scheduling expectation is addressed.
+admission variants failed their `decode_batch_rows >= 2` assertion at this
+point. The same failure was reproduced from the unchanged branch source before
+the new module was linked. The
+[later parser and steering resolution](#resolved-core-parser-and-steering-test-failures--october-14-2026)
+corrected the fixture expectation; both tests now pass.
