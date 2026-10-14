@@ -10236,3 +10236,36 @@ five-FD release SHA256 is
 The external check passed two empty owned-process/KFD scans, unchanged model
 metadata, free ports and reacquisition/release of all five original locks.
 Evidence is in `evidence/http-request-transport-split-20261014/`.
+
+## 2026-10-14: HTTP telemetry view constructed by the server owner
+
+Source commit `61bcd032` moves the synchronous `lie_http_telemetry_view`
+constructor from `telemetry_bridge.c` to `server.c`, the owner of the full
+server layout. The bridge now uses only the typed view contract. Three HTTP
+modules still include the broad private layout; this narrows one dependency
+without changing the telemetry state, event loop, metric schema or HTTP wire.
+
+Release and ASan/UBSan builds passed the focused `metrics` and
+`http-protocol-routes` CTests. The direct HTTP management/monitor suite passed
+in both builds, including Actuator metric types, Prometheus validation,
+concurrent requests and shutdown with active parsers. The initial sandboxed
+CTest attempt could not create a loopback socket and ASan could not initialize
+LeakSanitizer there; rerunning with private loopback access passed. These are
+CPU/no-model checks, not model-serving qualification.
+
+The end-of-delivery Q2 `corpus-walk-v2` reused the same saved binaries and
+physical 2K/4K/6K/8K inputs, C1 AR, chunk2048/TG128, zero cache and ABBA
+order. Independent artifact/hash and output-ID review passed. Historic PP
+medians were 1560.721, 1409.654, 1406.868 and 1415.263 tok/s; selected
+medians were 1487.452, 1356.771, 1353.196 and 1348.855 tok/s. The selected
+gaps were −4.69%, −3.75%, −3.82% and −4.69%; TG remained near 27.8 tok/s.
+Both saved binaries predate this telemetry edit, so the checkpoint documents
+the existing model gap and cannot attribute it to the refactor.
+
+Strong closure SHA256 is
+`faadd16b0d45ba2e059c7536687c2f4de8993faa4012df251c5b44f644da4698`;
+five-FD release SHA256 is
+`d02b7798d7554d831de1b31ebe847d86e427a214083eec0c40f53937c9c03068`.
+The external checker passed two empty owned-process/KFD scans, unchanged
+model metadata, free ports and reacquisition/release of all five original
+locks. Evidence is in `evidence/http-telemetry-owner-20261014/`.

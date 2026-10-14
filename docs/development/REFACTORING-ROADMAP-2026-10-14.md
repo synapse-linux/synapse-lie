@@ -77,9 +77,9 @@ constructs this view on the stack and keeps connection/record ownership.
 The three OpenAI route transport adapters now live in `server.c`, which owns
 the `connection` and `server` layouts; `openai.c` retains route decisions and
 the narrow borrowed view. The live wire-view constructor is now also owned by
-`server.c` while `openai_wire.c` retains JSON/SSE formatting. Four HTTP modules
+`server.c` while `openai_wire.c` retains JSON/SSE formatting. Three HTTP modules
 still include the broad private header: the OpenAI and Actuator transport
-bridges, telemetry bridge and request transport. These are source-owner splits, not
+bridges and request transport. These are source-owner splits, not
 phase 1 completion.
 The server CLI parser and startup validation now live in
 `src/http/server_options.c`; `server.c` receives one parsed value and keeps
@@ -392,9 +392,10 @@ reside in `src/http/telemetry.c`, rather than the libuv transport file. The
 module now owns a single mutable telemetry state and receives typed response,
 rejection, connection, timer and worker events from the libuv transport. It
 now receives a narrow synchronous borrowed view through
-`src/http/telemetry_bridge.c`; the telemetry implementation no longer includes
-the private `server` layout. The remaining OpenAI and request-lifecycle modules
-still use `server_internal.h`, so shrinking that header remains open.
+`src/http/telemetry_bridge.c`; the telemetry implementation and bridge no
+longer include the private `server` layout. The owner in `server.c` constructs
+the borrowed view. The remaining OpenAI, Actuator and request-transport
+modules still use `server_internal.h`, so shrinking that header remains open.
 
 Shared response and error projection now lives in `src/http/response.c` for
 OpenAI and Actuator. `server.c` retains libuv writes and connection retirement.
