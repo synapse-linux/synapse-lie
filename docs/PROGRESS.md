@@ -1,6 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Live wire projection borrows transport state at its owner — October 14, 2026
+
+The live OpenAI wire-view constructor now lives in `src/server.c`, which owns
+the connection and retained-record layouts. The OpenAI JSON/SSE formatter
+still lives in `src/http/openai_wire.c` and receives its existing borrowed
+view. The moved constructor body is byte-identical; one source file and one
+direct `server_internal.h` consumer were removed, leaving six HTTP modules
+with that broad header.
+
+The full host build passes. Five focused normal HTTP CTests pass. Under
+ASan/UBSan, four passed initially; the stored-admission test exposed an
+asynchronous cancellation-counter assertion. The test now waits up to five
+seconds for owner publication after the 429 rollback; the final five-test
+sanitizer run passes 5/5. Direct Responses and tool-call fixture tests pass in
+both builds. This source and test change did not run an original model or
+measure PP/TG. The next matched benchmark is due after the next refactoring
+slice, per the two-to-three-task cadence.
+
 ## HTTP route transport belongs to the server — October 14, 2026
 
 The three OpenAI route adapters that read or change `connection` and `server`

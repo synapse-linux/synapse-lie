@@ -71,8 +71,10 @@ typed route view rather than including `server_internal.h`. The stored route
 constructs this view on the stack and keeps connection/record ownership.
 The three OpenAI route transport adapters now live in `server.c`, which owns
 the `connection` and `server` layouts; `openai.c` retains route decisions and
-the narrow borrowed view. Seven HTTP modules still include the broad private
-header. This is a source-owner split, not phase 1 completion.
+the narrow borrowed view. The live wire-view constructor is now also owned by
+`server.c` while `openai_wire.c` retains JSON/SSE formatting. Six HTTP modules
+still include the broad private header. These are source-owner splits, not
+phase 1 completion.
 The OpenAI Chat/Responses parser and steering validation now also take a
 borrowed, stack-only request view; the HTTP bridge retains the connection,
 history and job/record transaction. This removes two layout dependencies;

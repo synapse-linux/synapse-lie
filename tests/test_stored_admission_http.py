@@ -50,9 +50,16 @@ def main():
                 status, body = exchange(
                     api, '/v1/responses', dict(request, max_output_tokens=240))
                 assert status == 429 and 'response_store_full' in body, body
-                after = json.loads(exchange(management, '/actuator/llm')[1])
-                assert after['scheduler']['cancelled'] == \
-                    before['scheduler']['cancelled'] + 1, after
+                # The owner observes a cancelled queued job asynchronously.
+                # The 429 response confirms rollback, not metric publication.
+                deadline = time.monotonic() + 5
+                while True:
+                    after = json.loads(exchange(management, '/actuator/llm')[1])
+                    if after['scheduler']['cancelled'] == \
+                            before['scheduler']['cancelled'] + 1:
+                        break
+                    assert time.monotonic() < deadline, after['scheduler']
+                    time.sleep(.01)
                 status, body = exchange(api, '/v1/responses', request)
                 assert status == 200, body
                 first = json.loads(body)

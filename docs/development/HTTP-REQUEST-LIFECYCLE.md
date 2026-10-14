@@ -40,6 +40,9 @@ transport handoff, optional live-wire decoration and write.
 `server.c` also constructs the borrowed OpenAI route/model views and submits
 the selected Chat or Responses request because these adapters touch its
 connection and server layouts. `src/http/openai.c` retains route selection.
+For live JSON/SSE output, `server.c` borrows the connection, job and retained
+record fields into a stack-only wire view. `src/http/openai_wire.c` formats
+that view without owning transport state or including the connection layout.
 `src/http/stored_lifecycle.c` owns the retained record's event poll,
 lookup, background timeout, expiry and shutdown retirement on the same libuv
 loop. `server.c` supplies the timer's monotonic timestamp and initiates
