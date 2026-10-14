@@ -1,6 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## HTTP protocol routing split — October 14, 2026
+
+The local `feature/refactor-http-protocols` branch moves OpenAI routing,
+Actuator routing and URL decoding from `server.c` into `src/http/`. The C17
+server continues to own libuv connections, jobs and output flow. Actuator
+discovery now gives `llm-prefill` and `monitor` distinct, correct links.
+The host and ASan/UBSan builds pass a focused port and route test. Synthetic
+serving and Responses transport tests also pass in both builds. This changes
+source ownership; no model or GPU performance claim is made.
+
+The larger phase remains open: `server_internal.h` still exposes broad server
+state, and OpenAI admission/response projection and Actuator metrics need
+smaller interfaces. The historical monitor integration test fails at an
+unavailable snapshot on both this branch and the untouched `develop` base;
+the test's old metric-count and NaN assumptions were also stale.
+
 ## Refactoring roadmap and GLM merge status — October 14, 2026
 
 The [roadmap](development/REFACTORING-ROADMAP-2026-10-14.md) and
@@ -9,9 +25,9 @@ versioned on the local integration branch. They map C17 owner, HTTP protocol,
 bench/server parity, shared KV/cache/MTP/vision, model-family dispatch and
 Gufo retirement to separate source owners and acceptance gates. The source
 review covers 19 worktrees; GLM's corrected merge `5e4e82bf` is complete on
-local `develop`. The audit's Q2 route split is still uncommitted there and
-CUDA corrections remain with their owner. These remaining refactoring phases
-are planned work, not completed source changes. [Review provenance](development/validation/refactoring-review-2026-10-14/provenance.json).
+local `develop`. The Q2 route split has been adapted as the first source slice
+on the refactoring branch; CUDA corrections remain with their owner. Other
+refactoring phases remain open. [Review provenance](development/validation/refactoring-review-2026-10-14/provenance.json).
 
 ## GLM53 source integration with the canonical core — October 14, 2026
 

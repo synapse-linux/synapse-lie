@@ -8,6 +8,7 @@
 #include "lie/wire.h"
 #include "lie/worker.h"
 #include "output_json.h"
+#include "http/server_internal.h"
 #include <errno.h>
 #include <json-c/json.h>
 #include <llhttp.h>
@@ -22,8 +23,6 @@
 #include <unistd.h>
 #include <uv.h>
 
-#define JSON_TYPE "application/vnd.spring-boot.actuator.v3+json"
-#define PROM_TYPE "text/plain; version=0.0.4; charset=utf-8"
 #define MAX_RESPONSE                                                           \
   (32u * 1024u * 1024u) /* Bounded Responses done events + final projection.   \
                          */
@@ -41,121 +40,6 @@ static bool is_output_text(json_object *part) {
          lie_json_literal(type, "output_text");
 }
 
-typedef struct server server;
-typedef struct connection connection;
-typedef struct stored_request stored_request;
-typedef struct {
-  uv_poll_t poll;
-  connection *parent;
-  bool initialized, done, semantic_streamed;
-  char *text, *reasoning;
-  size_t bytes, capacity, reasoning_bytes, reasoning_capacity;
-  uint64_t logprob_cursor;
-  json_object *calls, *completion;
-  lie_job_info info;
-} choice_output;
-typedef struct {
-  uv_tcp_t tcp;
-  server *owner;
-  bool management;
-} listener;
-struct connection {
-  uv_tcp_t tcp;
-  uv_write_t write;
-  llhttp_t parser;
-  server *owner;
-  connection *next;
-  char url[2048];
-  size_t url_size, headers_size, body_size, wire_size;
-  uint64_t started;
-  char *response, *body, *text, *reasoning;
-  size_t body_capacity, text_bytes, text_capacity, reasoning_bytes,
-      reasoning_capacity;
-  bool response_reasoning_started;
-  bool management, responded, input_done, closing, writing, streaming,
-      include_usage;
-  unsigned handles;
-  enum { WRITE_FINAL, WRITE_STREAM, WRITE_STREAM_END } write_kind;
-  uv_poll_t output_poll;
-  bool poll_initialized, loan;
-  lie_event event;
-  lie_job *job;
-  lie_record *record;
-  stored_request *stored;
-  lie_choices *choices;
-  choice_output choice[LIE_CORE_JOBS];
-  unsigned choice_count, choice_done, choice_cursor;
-  bool logprobs;
-  uint64_t logprob_cursor;
-  json_object *wire_options;
-  bool buffer_tool_turn, responses;
-  bool semantic_streamed, response_text_started;
-  size_t tool_start_count;
-  bool await_cancel;
-  bool replay, replay_started;
-  size_t replay_index;
-  int64_t replay_after;
-  uint64_t response_sequence;
-  json_object *calls;
-  char request_id[96];
-  int64_t created;
-};
-struct server {
-  uv_loop_t loop;
-  listener api, management;
-  uv_timer_t timer;
-  uv_signal_t interrupt, terminate;
-  llhttp_settings_t settings;
-  connection *connections;
-  size_t active;
-  bool stopping;
-  lie_metrics *metrics;
-  lie_meter uptime, ready, connections_meter, rejected, tokens, http[3][3];
-  uint64_t started;
-  char instance[64];
-  const char *model_id;
-  lie_worker *worker;
-  lie_records *records;
-  stored_request *stored;
-  uv_poll_t worker_poll;
-  bool worker_poll_initialized;
-  uint64_t request_counter, generated_seen, reasoning_seen,
-      inference_timeout_ns;
-  unsigned max_active;
-  bool steering_enabled;
-  lie_meter rejected_capacity, rejected_invalid, tool_errors, reasoning_tokens;
-  lie_meter reasoning_diagnostics[4];
-  uint64_t reasoning_diagnostics_seen[4];
-  lie_meter phase_tokens[2], phase_duration[2], phase_mean[2], phase_chunk[2];
-  lie_throughput_info throughput_seen;
-  uint64_t debug_calls[2], debug_last_ns, settled_seen;
-  bool debug_timings;
-  bool debug_pipeline;
-  bool diagnostics_enabled;
-  uint64_t pipeline_last_ns, pipeline_calls;
-  lie_meter diagnostic_time[8], diagnostic_bucket[4][3];
-  lie_meter diagnostic_enabled, diagnostic_valid;
-  lie_diagnostics_info diagnostics_seen;
-  bool debug_loops;
-  lie_loop_info loops_seen;
-  lie_meter loop_counters[6],loop_last[3];
-  bool debug_completions;
-  lie_completion_info completions_seen;
-  lie_meter completion_counters[5],diagnostic_shape[2][3];
-};
-struct stored_request {
-  server *owner;
-  stored_request *next;
-  lie_record *record;
-  uv_poll_t poll;
-  bool polling, closing, background, responses, store;
-  json_object *options;
-  json_object *completion;
-  uint64_t started;
-  connection *foreground;
-  unsigned choices;
-  lie_job *steering_choices[LIE_CORE_JOBS]; /* Retained extra choices; record owns 0. */
-};
 static bool output_append(char **p, size_t *capacity, size_t *used,
                           const char *text, size_t bytes) {
   if (bytes > MAX_TEXT - *used)
@@ -180,17 +64,17 @@ static bool output_append(char **p, size_t *capacity, size_t *used,
   return true;
 }
 static void close_connection(connection *c);
-static void pump_job(connection *c);
+void lie_http_pump_job(connection *c);
 static void pump_choices(connection *c);
-static void pump_replay(connection *c);
+void lie_http_pump_replay(connection *c);
 static void job_error(connection *, const lie_job_info *);
 static char *decorate_wire(connection *, char *, bool);
 static void closed(uv_handle_t *h);
-static void update_throughput(server *, bool);
+void lie_http_update_throughput(server *, bool);
 static void publish_diagnostics(server *, const lie_diagnostics_info *, bool);
 static void publish_loops(server *,const lie_loop_info *);
 static void publish_completions(server *,const lie_completion_info *);
-static char *json_text(json_object *j) {
+char *lie_http_json_text(json_object *j) {
     char *s = strdup(json_object_to_json_string_ext(j, JSON_C_TO_STRING_PLAIN));
     json_object_put(j); return s;
 }
@@ -239,7 +123,7 @@ static void wrote(uv_write_t *w, int status) {
     if (status<0) close_connection(c);
     release_loan(c);
     if (c->write_kind!=WRITE_STREAM) close_connection(c);
-    else if (!c->closing) pump_job(c);
+    else if (!c->closing) lie_http_pump_job(c);
 }
 static void record_response(connection *c, int code) {
     size_t method=c->parser.method==HTTP_GET?0:c->parser.method==HTTP_POST?1:2;
@@ -271,7 +155,7 @@ static void queue_write(connection *c, char *owned, size_t bytes, int kind) {
     release_loan(c);
   }
 }
-static void respond(connection *c, int code, const char *type,
+void lie_http_respond(connection *c, int code, const char *type,
                     const char *body) {
   if (c->responded || uv_is_closing((uv_handle_t *)&c->tcp))
     return;
@@ -322,12 +206,12 @@ static void error_parameter(connection *c, int code, const char *key,
     json_object_object_add(e,"code",json_object_new_string(key));
     json_object_object_add(e,"message",json_object_new_string(message));
     json_object_object_add(j,"error",e);
-    char *body=json_text(j); respond(c,code,"application/json",body); free(body);
+    char *body=lie_http_json_text(j); lie_http_respond(c,code,"application/json",body); free(body);
 }
-static void error_detail(connection *c, int code, const char *key, const char *message) {
+void lie_http_error_detail(connection *c, int code, const char *key, const char *message) {
     error_parameter(c,code,key,message,NULL);
 }
-static void error_response(connection *c, int code, const char *key) { error_detail(c,code,key,reason(code)); }
+void lie_http_error_response(connection *c, int code, const char *key) { lie_http_error_detail(c,code,key,reason(code)); }
 static json_object *record_calls(lie_record_view *v) {
   if (!v->call_count)
     return NULL;
@@ -342,7 +226,7 @@ static json_object *record_calls(lie_record_view *v) {
   }
   return calls;
 }
-static json_object *stored_object(stored_request *r) {
+json_object *lie_http_stored_object(stored_request *r) {
   if (r->completion) {
     json_object *metadata = NULL;
     if (json_object_object_get_ex(r->options, "metadata", &metadata))
@@ -422,7 +306,7 @@ static json_object *stored_object(stored_request *r) {
                            json_object_new_boolean(r->background));
   return object;
 }
-static stored_request *stored_find(server *s, const char *id, bool responses) {
+stored_request *lie_http_stored_find(server *s, const char *id, bool responses) {
   lie_record *record = lie_records_get(s->records, id, (int64_t)time(NULL));
   if (!record)
     return NULL;
@@ -466,13 +350,13 @@ static bool steering_plan_parse(connection *c,json_object *root,
 }
 /* Optional LIE extension for a retained generation/choice. Admission
  * and snapshots only: this libuv thread never runs or waits for inference. */
-static void stored_steering(connection *c,stored_request *r,const char *id,
+void lie_http_stored_steering(connection *c,stored_request *r,const char *id,
                             unsigned choice,bool explicit_choice){
-  if(r->choices>1&&!explicit_choice){error_response(c,409,"steering_choice_required");return;}
-  if(choice>=r->choices){error_response(c,400,"invalid_steering_choice");return;}
-  if(choice&&!c->owner->steering_enabled){error_response(c,501,"steering_unavailable");return;}
+  if(r->choices>1&&!explicit_choice){lie_http_error_response(c,409,"steering_choice_required");return;}
+  if(choice>=r->choices){lie_http_error_response(c,400,"invalid_steering_choice");return;}
+  if(choice&&!c->owner->steering_enabled){lie_http_error_response(c,501,"steering_unavailable");return;}
   lie_job *job=choice?r->steering_choices[choice]:lie_record_job(r->record);
-  if(!job){error_response(c,409,"steering_job_unavailable");return;}
+  if(!job){lie_http_error_response(c,409,"steering_job_unavailable");return;}
   uint64_t ticket=0;
   if(c->parser.method==HTTP_POST){
     bool valid=false;oj_node *unique=c->body_size<=2048?oj_parse(c->body,c->body_size):NULL;
@@ -485,15 +369,15 @@ static void stored_steering(connection *c,stored_request *r,const char *id,
       if(valid)*values[i]=(float)(x==0?0:x);
     }
     json_object_put(root);
-    if(!valid){error_response(c,400,"invalid_steering_scales");return;}
+    if(!valid){lie_http_error_response(c,400,"invalid_steering_scales");return;}
     lie_error error={0};lie_status status=lie_job_change_steering(job,&settings,&ticket,&error);
     if(status!=LIE_OK){
       int code=status==LIE_UNSUPPORTED?501:status==LIE_INVALID?400:status==LIE_BACKEND_FAILED?500:409;
-      error_detail(c,code,status==LIE_UNSUPPORTED?"steering_unavailable":status==LIE_RESOURCE_LIMIT?"steering_change_pending":"steering_change_refused",error.message);return;
+      lie_http_error_detail(c,code,status==LIE_UNSUPPORTED?"steering_unavailable":status==LIE_RESOURCE_LIMIT?"steering_change_pending":"steering_change_refused",error.message);return;
     }
   }
   lie_job_steering_info info={.abi_version=LIE_JOB_STEERING_ABI,.struct_bytes=sizeof(info)};
-  if(lie_job_steering_snapshot(job,&info,NULL)!=LIE_OK){error_response(c,500,"steering_snapshot_unavailable");return;}
+  if(lie_job_steering_snapshot(job,&info,NULL)!=LIE_OK){lie_http_error_response(c,500,"steering_snapshot_unavailable");return;}
   json_object *out=json_object_new_object(),*policy=NULL,*last=NULL;
   json_object_object_add(out,"object",json_object_new_string("synapse-lie.steering"));
   json_object_object_add(out,"id",json_object_new_string(id));
@@ -526,7 +410,7 @@ static void stored_steering(connection *c,stored_request *r,const char *id,
   }
   json_object_object_add(out,"policy",policy);
   lie_steering_schedule_info planned={.abi_version=LIE_STEERING_SCHEDULE_ABI,.struct_bytes=sizeof(planned)};
-  if(lie_job_steering_schedule_snapshot(job,&planned,NULL)!=LIE_OK){json_object_put(out);error_response(c,500,"steering_snapshot_unavailable");return;}
+  if(lie_job_steering_schedule_snapshot(job,&planned,NULL)!=LIE_OK){json_object_put(out);lie_http_error_response(c,500,"steering_snapshot_unavailable");return;}
   json_object *schedule=NULL;
   if(planned.count){schedule=json_object_new_object();json_object *steps=json_object_new_array();
     json_object_object_add(schedule,"count",json_object_new_uint64(planned.count));
@@ -546,7 +430,7 @@ static void stored_steering(connection *c,stored_request *r,const char *id,
     json_object_object_add(schedule,"steps",steps);
   }
   json_object_object_add(out,"schedule",schedule);
-  char *body=json_text(out);respond(c,ticket?202:200,"application/json",body);free(body);
+  char *body=lie_http_json_text(out);lie_http_respond(c,ticket?202:200,"application/json",body);free(body);
 }
 static void stored_release_choices(stored_request *r){
   for(unsigned i=1;i<r->choices;++i){if(r->steering_choices[i])lie_job_release(r->steering_choices[i]);r->steering_choices[i]=NULL;}
@@ -596,7 +480,7 @@ static void stored_event(uv_poll_t *poll, int status, int events) {
     uv_poll_stop(poll);
   for (connection *c = r->owner->connections; c; c = c->next)
     if (c->replay && c->record == r->record)
-      pump_replay(c);
+      lie_http_pump_replay(c);
 }
 static bool stored_start(stored_request *r) {
   if (r->polling)
@@ -1092,15 +976,15 @@ static void pump_choices(connection *c) {
               queue_write(c, failure, failure ? strlen(failure) : 0,
                           WRITE_STREAM_END);
             } else
-              error_response(c, 429, "response_store_full");
+              lie_http_error_response(c, 429, "response_store_full");
             return;
           }
           c->stored->completion = json_object_get(complete);
         }
         if (!c->streaming) {
           c->logprobs = false;
-          char *body = json_text(complete);
-          respond(c, 200, "application/json", body);
+          char *body = lie_http_json_text(complete);
+          lie_http_respond(c, 200, "application/json", body);
           free(body);
           return;
         }
@@ -1133,17 +1017,17 @@ static void pump_choices(connection *c) {
 }
 static void job_error(connection *c, const lie_job_info *info) {
     bool invalid=info->finish==LIE_FINISH_INVALID;
-    error_detail(c,invalid?400:503,invalid?"invalid_request":"inference_failed",
+    lie_http_error_detail(c,invalid?400:503,invalid?"invalid_request":"inference_failed",
                  info->error[0]?info->error:"inference_failed");
 }
-static uint32_t output_policy_limit(server *s) {
+uint32_t lie_http_output_policy_limit(server *s) {
   lie_generation_policy p;
   lie_generation_policy_init(&p);
   if (s->worker)
     (void)lie_core_generation_policy_snapshot(s->worker, &p, NULL);
   return p.max_output_tokens;
 }
-static bool backend_ready(server *s) {
+bool lie_http_backend_ready(server *s) {
     if (!s->worker || s->stopping) return false;
     lie_worker_info info; lie_worker_snapshot(s->worker,&info);
     return info.state==LIE_READY;
@@ -1152,11 +1036,11 @@ static void output_event(uv_poll_t *poll, int status, int events) {
     connection *c=poll->data;
     if (status<0 || !(events&UV_READABLE)) { close_connection(c); return; }
     (void)lie_job_event_drain(c->job);
-    pump_job(c);
+    lie_http_pump_job(c);
 }
 /* Observers replay the C journal. Only the original foreground/background
  * consumer drains the job fd and returns inference credits. */
-static void pump_replay(connection *c) {
+void lie_http_pump_replay(connection *c) {
   if (c->closing || c->writing || !c->record)
     return;
   lie_record_view v;
@@ -1239,9 +1123,9 @@ static void pump_replay(connection *c) {
     return;
   }
 }
-static void pump_job(connection *c) {
+void lie_http_pump_job(connection *c) {
   if (c->replay) {
-    pump_replay(c);
+    lie_http_pump_replay(c);
     return;
   }
   if (c->choices) {
@@ -1252,9 +1136,9 @@ static void pump_job(connection *c) {
     lie_record_view v;
     lie_record_snapshot(c->record, &v);
     if (v.done) {
-      stored_request *r = stored_find(c->owner, v.id, true);
-      char *body = r ? json_text(stored_object(r)) : NULL;
-      respond(c, body ? 200 : 404, "application/json", body);
+      stored_request *r = lie_http_stored_find(c->owner, v.id, true);
+      char *body = r ? lie_http_json_text(lie_http_stored_object(r)) : NULL;
+      lie_http_respond(c, body ? 200 : 404, "application/json", body);
       free(body);
     }
     return;
@@ -1404,7 +1288,7 @@ static void pump_job(connection *c) {
           (void)lie_counter_add(c->owner->metrics, c->owner->tool_errors, 1);
         if (!c->streaming) {
           if (info.output_invalid)
-            error_detail(c, 502, "invalid_tool_output", info.error);
+            lie_http_error_detail(c, 502, "invalid_tool_output", info.error);
           else
             job_error(c, &info);
         } else {
@@ -1448,7 +1332,7 @@ static void pump_job(connection *c) {
                              c->tool_start_count,
                              c->reasoning ? c->reasoning : "",
                              c->reasoning_bytes, c->response_reasoning_started)
-                       : json_text(lie_response_object(
+                       : lie_http_json_text(lie_response_object(
                              c->request_id, c->owner->model_id, c->created,
                              c->text, c->text_bytes, c->calls, &info)))
             : c->streaming && c->semantic_streamed
@@ -1462,7 +1346,7 @@ static void pump_job(connection *c) {
           queue_write(c, response, response ? strlen(response) : 0,
                       WRITE_STREAM_END);
         else {
-          respond(c, 200, "application/json", response);
+          lie_http_respond(c, 200, "application/json", response);
           free(response);
         }
         return;
@@ -1478,12 +1362,12 @@ static void pump_job(connection *c) {
       }
       char *response =
           c->responses
-              ? json_text(lie_response_object(c->request_id, c->owner->model_id,
+              ? lie_http_json_text(lie_response_object(c->request_id, c->owner->model_id,
                                               c->created, c->text,
                                               c->text_bytes, NULL, &info))
               : lie_wire_completion(c->request_id, c->owner->model_id,
                                     c->created, c->text, c->text_bytes, &info);
-      respond(c, 200, "application/json", response);
+      lie_http_respond(c, 200, "application/json", response);
       free(response);
       return;
     }
@@ -1503,11 +1387,11 @@ static void pump_job(connection *c) {
     return;
   }
 }
-static void submit_chat(connection *c) {
+void lie_http_submit_chat(connection *c) {
   server *s = c->owner;
-  if (!backend_ready(s)) {
+  if (!lie_http_backend_ready(s)) {
     lie_counter_add(s->metrics, s->rejected, 1);
-    error_response(c, 503, "backend_unavailable");
+    lie_http_error_response(c, 503, "backend_unavailable");
     return;
   }
   lie_core_request history = {0};
@@ -1521,15 +1405,15 @@ static void submit_chat(connection *c) {
         previous) {
       if (!lie_json_text(previous)) {
         json_object_put(root);
-        error_response(c, 400, "invalid_previous_response_id");
+        lie_http_error_response(c, 400, "invalid_previous_response_id");
         return;
       }
       stored_request *prior =
-          stored_find(s, json_object_get_string(previous), true);
+          lie_http_stored_find(s, json_object_get_string(previous), true);
       if (!prior ||
           !lie_record_history(prior->record, &history, &history_storage)) {
         json_object_put(root);
-        error_response(c, 400, "previous_response_unavailable");
+        lie_http_error_response(c, 400, "previous_response_unavailable");
         return;
       }
     }
@@ -1559,7 +1443,7 @@ static void submit_chat(connection *c) {
   lie_steering_schedule steering_plan={0};
   if(!steering_plan_parse(c,request.json_owner,steering_steps,&steering_plan)){
     lie_chat_free(&request);lie_counter_add(s->metrics,s->rejected_invalid,1);
-    error_response(c,400,"invalid_steering_plan");return;
+    lie_http_error_response(c,400,"invalid_steering_plan");return;
   }
   c->streaming = request.stream;
   c->include_usage = request.include_usage;
@@ -1578,7 +1462,7 @@ static void submit_chat(connection *c) {
     c->text_capacity = 1;
     if (!c->text) {
       lie_chat_free(&request);
-      error_response(c, 500, "allocation_failed");
+      lie_http_error_response(c, 500, "allocation_failed");
       return;
     }
   }
@@ -1594,12 +1478,12 @@ static void submit_chat(connection *c) {
   if (lie_core_generation_policy_snapshot(s->worker, &generation_policy,
                                           NULL) != LIE_OK) {
     lie_chat_free(&request);
-    error_response(c, 503, "backend_unavailable");
+    lie_http_error_response(c, 503, "backend_unavailable");
     return;
   }
   if (request.max_tokens > generation_policy.max_output_tokens) {
     lie_chat_free(&request);
-    error_response(c, 400, "max_output_tokens_exceeds_policy");
+    lie_http_error_response(c, 400, "max_output_tokens_exceeds_policy");
     return;
   }
   if (request.store || request.background) {
@@ -1627,7 +1511,7 @@ static void submit_chat(connection *c) {
     if (!record) {
       free(stored);
       lie_chat_free(&request);
-      error_response(c, 429, "response_store_full");
+      lie_http_error_response(c, 429, "response_store_full");
       return;
     }
     stored->started = lie_monotonic_ns();
@@ -1650,7 +1534,7 @@ static void submit_chat(connection *c) {
       json_object_put(stored->options);
       free(stored);
       lie_chat_free(&request);
-      error_response(c, 429, "response_store_full");
+      lie_http_error_response(c, 429, "response_store_full");
       return;
     }
     stored->foreground = c;
@@ -1678,7 +1562,7 @@ static void submit_chat(connection *c) {
     }
     lie_counter_add(s->metrics,
                     result == 2 ? s->rejected_capacity : s->rejected, 1);
-    error_response(c,
+    lie_http_error_response(c,
                    result == 2   ? 429
                    : result == 3 ? 400
                                  : 503,
@@ -1712,7 +1596,7 @@ static void submit_chat(connection *c) {
       c->stored = NULL;
       lie_record_release(c->record);
       c->record = NULL;
-      error_response(c, 429, "response_store_full");
+      lie_http_error_response(c, 429, "response_store_full");
       return;
     }
     for(unsigned i=1;s->steering_enabled&&c->choices&&i<c->choice_count;++i){
@@ -1751,12 +1635,12 @@ static void submit_chat(connection *c) {
   if (stored && stored->background && !c->streaming) {
     stored->foreground = NULL;
     if (!stored_start(stored)) {
-      error_response(c, 500, "background_unavailable");
+      lie_http_error_response(c, 500, "background_unavailable");
       return;
     }
     c->job = NULL;
-    char *body = json_text(stored_object(stored));
-    respond(c, 200, "application/json", body);
+    char *body = lie_http_json_text(lie_http_stored_object(stored));
+    lie_http_respond(c, 200, "application/json", body);
     free(body);
     return;
   }
@@ -1771,73 +1655,8 @@ static void submit_chat(connection *c) {
     close_connection(c);
     return;
   }
-  pump_job(c);
+  lie_http_pump_job(c);
 }
-static int hex(char c) {
-    if (c >= '0' && c <= '9') return c - '0';
-    if (c >= 'A' && c <= 'F') return c - 'A' + 10;
-    if (c >= 'a' && c <= 'f') return c - 'a' + 10;
-    return -1;
-}
-static bool decode_component(char *s) {
-    char *to = s;
-    for (char *p = s; *p; ++p) {
-        if (*p == '%') {
-            if (!p[1] || !p[2] || hex(p[1]) < 0 || hex(p[2]) < 0) return false;
-            char ch = (char)((hex(p[1]) << 4) | hex(p[2]));
-            if (!ch || (unsigned char)ch < 32 || ch == 127) return false;
-            *to++ = ch; p += 2;
-        } else { if ((unsigned char)*p < 32) return false; *to++ = *p == '+' ? ' ' : *p; }
-    }
-    *to = 0; return true;
-}
-static bool query_tags(char *query, lie_tag *filters, size_t *count) {
-    *count = 0;
-    if (!query) return true;
-    if (!*query) return false;
-    char *p = query;
-    while (p) {
-        char *end = strchr(p, '&'); if (end) *end++ = 0;
-        if (strncmp(p, "tag=", 4) || *count == LIE_MAX_TAGS || !decode_component(p + 4)) return false;
-        char *colon = strchr(p + 4, ':'); if (!colon || colon == p + 4) return false;
-        *colon = 0; filters[*count] = (lie_tag){p + 4, colon + 1}; ++*count;
-        p = end;
-    }
-    return true;
-}
-static char *discovery(void) {
-    const char *names[] = {"self", "health", "liveness", "readiness", "info", "metrics", "metrics-requiredMetricName", "prometheus", "llm", "monitor"};
-    const char *paths[] = {"/actuator", "/actuator/health", "/actuator/health/liveness", "/actuator/health/readiness", "/actuator/info", "/actuator/metrics", "/actuator/metrics/{requiredMetricName}", "/actuator/prometheus", "/actuator/llm", "/actuator/llm/prefill", "/monitor"};
-    json_object *j = json_object_new_object(), *links = json_object_new_object();
-    for (size_t i = 0; i < sizeof(names) / sizeof(*names); ++i) {
-        json_object *link = json_object_new_object();
-        json_object_object_add(link, "href", json_object_new_string(paths[i]));
-        json_object_object_add(link, "templated", json_object_new_boolean(i == 6));
-        json_object_object_add(links, names[i], link);
-    }
-    json_object_object_add(j, "_links", links); return json_text(j);
-}
-static const char PAGE[] =
-    "<!doctype html><html lang=en-US><meta charset=utf-8><title>Synapse "
-    "LIE</title>"
-    "<style>body{font:16px "
-    "monospace;background:#171b24;color:#d8e6ef;margin:2em}pre{white-space:pre-"
-    "wrap}</style>"
-    "<h1>Synapse LIE: development diagnostics</h1><p id=status>No inference "
-    "backend connected. Unknown is not zero.</p>"
-    "<pre id=view>Connecting...</pre><script>const history=[];async function "
-    "poll(){try{"
-    "const r=await fetch('/actuator/llm');if(!r.ok)throw Error('HTTP "
-    "'+r.status);const s=await r.json();"
-    "document.getElementById('status').textContent=s.ready?'Model loaded. See "
-    "engine ownership and capability limits below.':'No inference backend "
-    "connected. Unknown is not zero.';"
-    "history.push({at:new "
-    "Date().toISOString(),state:s});if(history.length>30)history.shift();"
-    "document.getElementById('view').textContent=JSON.stringify(history["
-    "history.length-1],null,2);"
-    "}catch(e){document.getElementById('view').textContent='Unavailable: "
-    "'+e.message;}setTimeout(poll,2000);}poll();</script></html>";
 static const char *worker_state(lie_worker_state state) {
     switch (state) {
         case LIE_LOADING:return "LOADING"; case LIE_READY:return "READY";
@@ -1846,7 +1665,7 @@ static const char *worker_state(lie_worker_state state) {
     }
     return "UNKNOWN";
 }
-static json_object *backend_json(server *s) {
+json_object *lie_http_backend_json(server *s) {
     if (!s->worker) return NULL;
     lie_worker_info info; lie_worker_snapshot(s->worker,&info);
     json_object *b=json_object_new_object();
@@ -1866,7 +1685,7 @@ static json_object *backend_json(server *s) {
     json_object_object_add(b,"context_tokens",json_object_new_int64(info.model.context_tokens));
     json_object_object_add(b,"rope_scaling",json_object_new_string(lie_rope_profile_name(info.rope_profile)));
     json_object_object_add(b, "max_output_tokens",
-                           json_object_new_int64(output_policy_limit(s)));
+                           json_object_new_int64(lie_http_output_policy_limit(s)));
     json_object_object_add(b,"max_request_bytes",json_object_new_int64(LIE_CHAT_BODY_BYTES));
     json_object_object_add(b,"max_messages",json_object_new_int64(LIE_CHAT_MAX_MESSAGES));
     json_object_object_add(b,"vision",json_object_new_boolean(info.vision.max_images!=0));
@@ -1997,7 +1816,7 @@ static bool read_throughput(server *s,lie_throughput_info *info){
     lie_throughput_info_init(info);
     return s->worker&&lie_core_throughput_snapshot(s->worker,info,NULL)==LIE_OK;
 }
-static void update_throughput(server *s,bool force){
+void lie_http_update_throughput(server *s,bool force){
     lie_throughput_info info;
     if(read_throughput(s,&info))publish_throughput(s,&info,force);
     lie_loop_info loops;lie_loop_info_init(&loops);
@@ -2199,11 +2018,11 @@ static json_object *diagnostics_json(const lie_diagnostics_info *d){
     for(unsigned i=0;i<2;++i)json_object_object_add(shapes,diagnostic_shapes[i],phase_throughput_json(&d->prefill_shapes[i]));
     json_object_object_add(j,"prefill_shapes",shapes);return j;
 }
-static char *llm_json(server *s) {
+char *lie_http_llm_json(server *s) {
     json_object *j=json_object_new_object();
     json_object_object_add(j,"schema",json_object_new_string("synapse-lie.llm.v1"));
-    json_object_object_add(j,"ready",json_object_new_boolean(backend_ready(s)));
-    json_object_object_add(j,"backend",backend_json(s));
+    json_object_object_add(j,"ready",json_object_new_boolean(lie_http_backend_ready(s)));
+    json_object_object_add(j,"backend",lie_http_backend_json(s));
     json_object *scheduler=NULL;
     if (s->worker) {
         lie_worker_info info; lie_worker_snapshot(s->worker,&info);
@@ -2251,424 +2070,39 @@ static char *llm_json(server *s) {
     }else json_object_object_add(j,"completions",NULL);
     const char *unknown[]={"memory","speculation","latency"};
     for (size_t i=0;i<sizeof(unknown)/sizeof(*unknown);++i) json_object_object_add(j,unknown[i],NULL);
-    return json_text(j);
-}
-static void prefill_control(connection *c) {
-  if(c->parser.method!=HTTP_GET&&c->parser.method!=HTTP_POST){
-    error_response(c,405,"method_not_allowed");return;
-  }
-  if(!c->owner->worker){error_response(c,503,"core_unavailable");return;}
-  if(c->parser.method==HTTP_POST){
-    bool valid=false;
-    oj_node *unique=c->body_size<=1024?oj_parse(c->body,c->body_size):NULL;
-    json_object *root=unique?lie_json_parse(c->body,c->body_size,&valid):NULL;
-    oj_free(unique);json_object *value=NULL;
-    valid=valid&&json_object_is_type(root,json_type_object)&&
-      json_object_object_length(root)==1&&json_object_object_get_ex(root,"prefill_chunk",&value)&&
-      json_object_is_type(value,json_type_int);
-    uint64_t tokens=valid?json_object_get_uint64(value):0;
-    valid=valid&&tokens>0&&tokens<=LIE_PREFILL_MAX_CHUNK;
-    json_object_put(root);
-    if(!valid){error_response(c,400,"invalid_prefill_chunk");return;}
-    lie_error error={0};
-    lie_status rc=lie_core_set_prefill_chunk(c->owner->worker,(uint32_t)tokens,&error);
-    if(rc!=LIE_OK){
-      error_detail(c,rc==LIE_RESOURCE_LIMIT?409:rc==LIE_INVALID?400:503,
-        rc==LIE_RESOURCE_LIMIT?"prefill_capacity_exceeded":"prefill_change_refused",error.message);
-      return;
-    }
-  }
-  lie_prefill_info info;lie_prefill_info_init(&info);
-  if(lie_core_prefill_snapshot(c->owner->worker,&info,NULL)!=LIE_OK){
-    error_response(c,503,"prefill_unavailable");return;
-  }
-  json_object *body=json_object_new_object();
-  json_object_object_add(body,"prefill_chunk",json_object_new_uint64(info.chunk_tokens));
-  json_object_object_add(body,"prefill_capacity",json_object_new_uint64(info.capacity_tokens));
-  json_object_object_add(body,"revision",json_object_new_uint64(info.revision));
-  json_object_object_add(body,"applies_to",json_object_new_string("new_requests"));
-  char *text=json_text(body);respond(c,200,JSON_TYPE,text);free(text);
+    return lie_http_json_text(j);
 }
 static void route(connection *c) {
-  server *s = c->owner;
   char *query = strchr(c->url, '?');
-  if (query)
-    *query++ = 0;
-  if (!c->management) {
-    if (!strcmp(c->url, "/v1/models") && c->parser.method == HTTP_GET &&
-        !query) {
-      json_object *j = json_object_new_object(),
-                  *data = json_object_new_array();
-      json_object_object_add(j, "object", json_object_new_string("list"));
-      if (backend_ready(s)) {
-        json_object *m = json_object_new_object();
-        json_object_object_add(m, "id", json_object_new_string(s->model_id));
-        json_object_object_add(m, "object", json_object_new_string("model"));
-        json_object_object_add(m, "owned_by",
-                               json_object_new_string(lie_backend_name()));
-        lie_core_info info;
-        lie_core_snapshot(s->worker, &info);
-        json_object_object_add(m, "context_length",
-                               json_object_new_uint64(info.model.context_tokens));
-        json_object_object_add(
-            m, "max_output_tokens",
-            json_object_new_uint64(output_policy_limit(c->owner)));
-        json_object_array_add(data, m);
-      }
-      json_object_object_add(j, "data", data);
-      char *body = json_text(j);
-      respond(c, 200, "application/json", body);
-      free(body);
-      return;
-    }
-    if (!strcmp(c->url, "/v1/chat/completions") &&
-        c->parser.method == HTTP_POST && !query) {
-      submit_chat(c);
-      return;
-    }
-    if (!strcmp(c->url, "/v1/responses") && c->parser.method == HTTP_POST &&
-        !query) {
-      c->responses = true;
-      submit_chat(c);
-      return;
-    }
-    const char *prefix = NULL;
-    bool responses = false;
-    if (!strncmp(c->url, "/v1/responses/", 14)) {
-      prefix = c->url + 14;
-      responses = true;
-    } else if (!strncmp(c->url, "/v1/chat/completions/", 21))
-      prefix = c->url + 21;
-    if (prefix) {
-      char id[129];
-      size_t n = strcspn(prefix, "/");
-      if (!n || n >= sizeof(id)) {
-        error_response(c, 404, "not_found");
-        return;
-      }
-      memcpy(id, prefix, n);
-      id[n] = 0;
-      if (!decode_component(id)) {
-        error_response(c, 400, "invalid_id");
-        return;
-      }
-      stored_request *r = stored_find(s, id, responses);
-      if (!r) {
-        error_response(c, 404, "response_not_found");
-        return;
-      }
-      const char *tail = prefix + n;
-      if((!strcmp(tail,"/steering")||!strncmp(tail,"/steering/",10))&&!query&&(c->parser.method==HTTP_GET||c->parser.method==HTTP_POST)){
-        unsigned choice=0;bool explicit_choice=tail[9]=='/';
-        if(explicit_choice){const char *p=tail+10;
-          if(!*p||(p[0]=='0'&&p[1])){error_response(c,400,"invalid_steering_choice");return;}
-          for(;*p;++p){if(*p<'0'||*p>'9'||choice>LIE_CORE_JOBS/10){error_response(c,400,"invalid_steering_choice");return;}
-            choice=choice*10+(unsigned)(*p-'0');if(choice>=LIE_CORE_JOBS){error_response(c,400,"invalid_steering_choice");return;}}
-        }
-        stored_steering(c,r,id,choice,explicit_choice);return;
-      }
-      if (!*tail && c->parser.method == HTTP_GET && (responses || !query)) {
-        bool stream = false;
-        int64_t after = -1;
-        if (responses && !lie_response_retrieve_query(query, &stream, &after)) {
-          error_response(c, 400, "invalid_retrieve_query");
-          return;
-        }
-        if (stream) {
-          c->record = lie_records_get(s->records, id, (int64_t)time(NULL));
-          c->replay = true;
-          c->responses = true;
-          c->streaming = true;
-          c->replay_after = after;
-          lie_record_view v;
-          lie_record_snapshot(c->record, &v);
-          if (n >= sizeof(c->request_id)) {
-            error_response(c, 400, "invalid_id");
-            return;
-          }
-          memcpy(c->request_id, id, strlen(id) + 1);
-          c->created = v.created;
-          const lie_core_request *input = lie_record_input(c->record);
-          c->buffer_tool_turn =
-              input->chat.tool_count || input->tool_choice != LIE_TOOLS_AUTO ||
-              (input->stop_count && input->generation.logprobs);
-          c->wire_options = json_object_get(r->options);
-          json_object_object_add(c->wire_options, "store",
-                                 json_object_new_boolean(r->store));
-          json_object_object_add(c->wire_options, "background",
-                                 json_object_new_boolean(r->background));
-          pump_replay(c);
-          return;
-        }
-        char *body = json_text(stored_object(r));
-        respond(c, body ? 200 : 409, "application/json", body);
-        free(body);
-        return;
-      }
-      if (!*tail && c->parser.method == HTTP_DELETE && !query) {
-        lie_records_delete(s->records, id);
-        json_object *j = json_object_new_object();
-        json_object_object_add(j, "id", json_object_new_string(id));
-        json_object_object_add(
-            j, "object",
-            json_object_new_string(responses ? "response.deleted"
-                                             : "chat.completion.deleted"));
-        json_object_object_add(j, "deleted", json_object_new_boolean(true));
-        char *body = json_text(j);
-        respond(c, 200, "application/json", body);
-        free(body);
-        return;
-      }
-      if (responses && !strcmp(tail, "/cancel") &&
-          c->parser.method == HTTP_POST && !query) {
-        if (!lie_record_cancel(r->record)) {
-          error_response(c, 400, "response_not_background");
-          return;
-        }
-        c->record = lie_records_get(s->records, id, (int64_t)time(NULL));
-        c->await_cancel = true;
-        lie_record_pump(r->record);
-        pump_job(c);
-        return;
-      }
-      if (((responses && !strcmp(tail, "/input_items")) ||
-           (!responses && !strcmp(tail, "/messages"))) &&
-          c->parser.method == HTTP_GET) {
-        json_object *instructions = NULL;
-        json_object_object_get_ex(r->options, "instructions", &instructions);
-        json_object *items =
-            responses ? lie_response_input_items(lie_record_input(r->record),
-                                                 instructions ? 1 : 0)
-                      : lie_chat_history_json(lie_record_input(r->record));
-        if (!items) {
-          error_response(c, 500, "history_unavailable");
-          return;
-        }
-        if (!responses) {
-          json_object *response = stored_object(r), *choices = NULL,
-                      *choice = NULL, *message = NULL;
-          if (json_object_object_get_ex(response, "choices", &choices) &&
-              (choice = json_object_array_get_idx(choices, 0)) &&
-              json_object_object_get_ex(choice, "message", &message))
-            json_object_array_add(items, json_object_get(message));
-          json_object_put(response);
-        }
-        for (size_t i = 0; i < json_object_array_length(items); ++i) {
-          json_object *item = json_object_array_get_idx(items, i);
-          char item_id[180];
-          snprintf(item_id, sizeof(item_id), "msg_%s_%zu", id, i);
-          json_object_object_add(item, "id", json_object_new_string(item_id));
-        }
-        char page_error[256];
-        json_object *j = lie_wire_page(items, query, !responses, page_error);
-        json_object_put(items);
-        if (!j) {
-          error_response(c, 400, page_error);
-          return;
-        }
-        char *body = json_text(j);
-        respond(c, 200, "application/json", body);
-        free(body);
-        return;
-      }
-      if (!responses && !*tail && c->parser.method == HTTP_POST && !query) {
-        bool valid = false;
-        json_object *j = lie_json_parse(c->body, c->body_size, &valid),
-                    *metadata = NULL;
-        if (!valid || !json_object_is_type(j, json_type_object) ||
-            json_object_object_length(j) != 1 ||
-            !json_object_object_get_ex(j, "metadata", &metadata) ||
-            !json_object_is_type(metadata, json_type_object) ||
-            json_object_object_length(metadata) > 16) {
-          json_object_put(j);
-          error_response(c, 400, "invalid_metadata");
-          return;
-        }
-        bool ok = true;
-        json_object_object_foreach(metadata, k, v) {
-          if (strlen(k) > 64 || !lie_json_text(v) ||
-              json_object_get_string_len(v) > 512)
-            ok = false;
-        }
-        if (!ok) {
-          json_object_put(j);
-          error_response(c, 400, "invalid_metadata");
-          return;
-        }
-        json_object_object_add(r->options, "metadata",
-                               json_object_get(metadata));
-        json_object_put(j);
-        char *body = json_text(stored_object(r));
-        respond(c, 200, "application/json", body);
-        free(body);
-        return;
-      }
-      error_response(c, 405, "method_not_allowed");
-      return;
-    }
-    if (!strcmp(c->url, "/v1/chat/completions") &&
-        c->parser.method == HTTP_GET) {
-      json_object *items = json_object_new_array();
-      for (stored_request *r = s->stored; r; r = r->next)
-        if (!r->responses) {
-          lie_record_view v;
-          lie_record_snapshot(r->record, &v);
-          if (stored_find(s, v.id, false)) {
-            json_object *o = stored_object(r);
-            if (o)
-              json_object_array_add(items, o);
-          }
-        }
-      json_object *ordered = json_object_new_array();
-      size_t count = json_object_array_length(items);
-      for (size_t i = 0; i < count; ++i)
-        json_object_array_add(
-            ordered,
-            json_object_get(json_object_array_get_idx(items, count - i - 1)));
-      json_object_put(items);
-      char page_error[256];
-      json_object *j = lie_wire_page(ordered, query, true, page_error);
-      json_object_put(ordered);
-      if (!j) {
-        error_response(c, 400, page_error);
-        return;
-      }
-      char *body = json_text(j);
-      respond(c, 200, "application/json", body);
-      free(body);
-      return;
-    }
-    if (!strncmp(c->url, "/v1/models/", 11) && c->parser.method == HTTP_GET &&
-        !query) {
-      if (!decode_component(c->url + 11) || strcmp(c->url + 11, s->model_id) ||
-          !backend_ready(s)) {
-        error_response(c, 404, "model_not_found");
-        return;
-      }
-      json_object *m = json_object_new_object();
-      json_object_object_add(m, "id", json_object_new_string(s->model_id));
-      json_object_object_add(m, "object", json_object_new_string("model"));
-      json_object_object_add(m, "created", json_object_new_int64(0));
-      json_object_object_add(m, "owned_by",
-                             json_object_new_string(lie_backend_name()));
-      lie_core_info info;
-      lie_core_snapshot(s->worker, &info);
-      json_object_object_add(m, "context_length",
-                             json_object_new_uint64(info.model.context_tokens));
-      json_object_object_add(
-          m, "max_output_tokens",
-          json_object_new_uint64(output_policy_limit(c->owner)));
-      char *body = json_text(m);
-      respond(c, 200, "application/json", body);
-      free(body);
-      return;
-    }
-    error_response(c, 404, "not_found");
-    return;
-  }
-  if (!strcmp(c->url,"/actuator/llm/prefill")) {
-    if(query){error_response(c,400,"unexpected_query");return;}
-    prefill_control(c);return;
-  }
-  if (c->parser.method != HTTP_GET) {
-    error_response(c, 405, "method_not_allowed");
-    return;
-  }
-  char *body = NULL;
-  if (!strncmp(c->url, "/actuator/metrics/", 18)) {
-    update_throughput(s,false);
-    lie_tag filters[LIE_MAX_TAGS];
-    size_t count;
-    if (!decode_component(c->url + 18) || !query_tags(query, filters, &count)) {
-      error_response(c, 400, "invalid_filter");
-      return;
-    }
-    lie_metric_status st =
-        lie_metrics_detail(s->metrics, c->url + 18, filters, count, &body);
-    if (st != LIE_METRIC_OK) {
-      error_response(c,
-                     st == LIE_METRIC_NOT_FOUND ? 404
-                     : st == LIE_METRIC_INVALID ? 400
-                                                : 500,
-                     "metric_unavailable");
-      return;
-    }
-  } else {
-    if (query) {
-      error_response(c, 400, "unexpected_query");
-      return;
-    }
-    if (!strcmp(c->url, "/actuator"))
-      body = discovery();
-    else if (!strcmp(c->url, "/actuator/metrics"))
-      body = lie_metrics_names(s->metrics);
-    else if (!strcmp(c->url, "/actuator/prometheus")) {
-      update_throughput(s,false);
-      body = lie_metrics_prometheus(s->metrics);
-      respond(c, 200, PROM_TYPE, body);
-      free(body);
-      return;
-    } else if (!strcmp(c->url, "/monitor")) {
-      respond(c, 200, "text/html; charset=utf-8", PAGE);
-      return;
-    } else if (!strcmp(c->url, "/actuator/health/liveness")) {
-      respond(c, 200, JSON_TYPE, "{\"status\":\"UP\"}");
-      return;
-    } else if (!strcmp(c->url, "/actuator/health") ||
-               !strcmp(c->url, "/actuator/health/readiness")) {
-      bool ready = backend_ready(s);
-      respond(c, ready ? 200 : 503, JSON_TYPE,
-              ready ? "{\"status\":\"UP\"}"
-                    : "{\"status\":\"OUT_OF_SERVICE\"}");
-      return;
-    } else if (!strcmp(c->url, "/actuator/info")) {
-      json_object *j = json_object_new_object();
-      json_object_object_add(j, "application",
-                             json_object_new_string("synapse-lie"));
-      json_object_object_add(j, "version", json_object_new_string("0.1.0-dev"));
-      json_object_object_add(j, "build_id",
-                             json_object_new_string(LIE_BUILD_ID));
-      json_object_object_add(j, "instance",
-                             json_object_new_string(s->instance));
-      json_object_object_add(j, "backend", backend_json(s));
-      json_object_object_add(j, "inference_verified",
-                             json_object_new_boolean(false));
-      body = json_text(j);
-    } else if (!strcmp(c->url, "/actuator/llm")) {
-      body = llm_json(s);
-    } else {
-      error_response(c, 404, "not_found");
-      return;
-    }
-  }
-  respond(c, 200, JSON_TYPE, body);
-  free(body);
+  if (query) *query++ = 0;
+  if (c->management) lie_http_route_actuator(c, query);
+  else lie_http_route_openai(c, query);
 }
 static int on_url(llhttp_t *p, const char *data, size_t n) {
     connection *c = p->data;
-    if (n >= sizeof(c->url) - c->url_size) { error_response(c, 400, "target_too_long"); return HPE_USER; }
+    if (n >= sizeof(c->url) - c->url_size) { lie_http_error_response(c, 400, "target_too_long"); return HPE_USER; }
     memcpy(c->url + c->url_size, data, n); c->url_size += n; c->url[c->url_size] = 0; return 0;
 }
 static int on_header(llhttp_t *p, const char *data, size_t n) {
     (void)data; connection *c = p->data; c->headers_size += n;
-    if (c->headers_size > MAX_HEADERS) { error_response(c, 431, "headers_too_large"); return HPE_USER; } return 0;
+    if (c->headers_size > MAX_HEADERS) { lie_http_error_response(c, 431, "headers_too_large"); return HPE_USER; } return 0;
 }
 static int on_headers(llhttp_t *p) {
     connection *c = p->data;
-    if (p->upgrade) { error_response(c, 400, "upgrade_unsupported"); return HPE_USER; }
-    if (p->content_length > MAX_BODY) { error_response(c, 413, "body_too_large"); return HPE_USER; }
+    if (p->upgrade) { lie_http_error_response(c, 400, "upgrade_unsupported"); return HPE_USER; }
+    if (p->content_length > MAX_BODY) { lie_http_error_response(c, 413, "body_too_large"); return HPE_USER; }
     return 0;
 }
 static int on_body(llhttp_t *p, const char *data, size_t n) {
     connection *c=p->data;
-    if (n>MAX_BODY-c->body_size) { error_response(c,413,"body_too_large"); return HPE_USER; }
+    if (n>MAX_BODY-c->body_size) { lie_http_error_response(c,413,"body_too_large"); return HPE_USER; }
     size_t needed=c->body_size+n+1;
     if (needed>c->body_capacity) {
         size_t cap=c->body_capacity?c->body_capacity:4096;
         while (cap<needed) cap*=2;
         if (cap>MAX_BODY+1) cap=MAX_BODY+1;
         char *body=realloc(c->body,cap);
-        if (!body) { error_response(c,500,"allocation_failed"); return HPE_USER; }
+        if (!body) { lie_http_error_response(c,500,"allocation_failed"); return HPE_USER; }
         c->body=body; c->body_capacity=cap;
     }
     memcpy(c->body+c->body_size,data,n); c->body_size+=n; c->body[c->body_size]=0; return 0;
@@ -2684,13 +2118,13 @@ static void read_data(uv_stream_t *stream, ssize_t n, const uv_buf_t *b) {
     if (n > 0) {
         if (c->input_done) { free(b->base); close_connection(c); return; }
         c->wire_size += (size_t)n;
-        if (c->wire_size > MAX_BODY + MAX_HEADERS + 2048) error_response(c, 413, "request_too_large");
+        if (c->wire_size > MAX_BODY + MAX_HEADERS + 2048) lie_http_error_response(c, 413, "request_too_large");
         else {
             llhttp_errno_t e = llhttp_execute(&c->parser, b->base, (size_t)n);
-            if (e != HPE_OK && e != HPE_PAUSED && !c->responded) error_response(c, 400, "invalid_http");
+            if (e != HPE_OK && e != HPE_PAUSED && !c->responded) lie_http_error_response(c, 400, "invalid_http");
             else if (e==HPE_PAUSED && c->input_done && !c->responded) {
                 const char *end=llhttp_get_error_pos(&c->parser);
-                if (end && end<b->base+n) error_response(c,400,"pipelining_unsupported");
+                if (end && end<b->base+n) lie_http_error_response(c,400,"pipelining_unsupported");
                 else route(c);
             }
         }
@@ -2782,11 +2216,11 @@ static void tick(uv_timer_t *timer) {
   uint64_t now_ns = lie_monotonic_ns();
   (void)lie_gauge_set(s->metrics, s->uptime,
                       (double)(now_ns - s->started) / 1e9);
-  (void)lie_gauge_set(s->metrics, s->ready, backend_ready(s) ? 1 : 0);
+  (void)lie_gauge_set(s->metrics, s->ready, lie_http_backend_ready(s) ? 1 : 0);
   if (s->worker) {
     lie_worker_info info;
     lie_worker_snapshot(s->worker, &info);
-    update_throughput(s,false);
+    lie_http_update_throughput(s,false);
     if (info.generated_tokens > s->generated_seen) {
       (void)lie_counter_add(
           s->metrics, s->tokens,
@@ -2821,7 +2255,7 @@ static void tick(uv_timer_t *timer) {
       close_connection(c);
   for (connection *c = s->connections; c; c = c->next)
     if (c->replay)
-      pump_replay(c);
+      lie_http_pump_replay(c);
   stored_request *r = s->stored;
   while (r) {
     stored_request *next = r->next;
@@ -2849,13 +2283,13 @@ static void worker_event(uv_poll_t *poll, int status, int events) {
   lie_worker_drain(s->worker);
   for (connection *c = s->connections; c; c = c->next)
     if (c->job || c->await_cancel || c->replay)
-      pump_job(c);
+      lie_http_pump_job(c);
   lie_worker_info info;
   lie_worker_snapshot(s->worker, &info);
   uint64_t settled=info.completed_requests+info.cancelled_requests+info.failed_requests;
-  update_throughput(s,settled!=s->settled_seen||info.state==LIE_STOPPED);
+  lie_http_update_throughput(s,settled!=s->settled_seen||info.state==LIE_STOPPED);
   s->settled_seen=settled;
-  (void)lie_gauge_set(s->metrics, s->ready, backend_ready(s) ? 1 : 0);
+  (void)lie_gauge_set(s->metrics, s->ready, lie_http_backend_ready(s) ? 1 : 0);
   if (s->stopping && info.state == LIE_STOPPED &&
       !uv_is_closing((uv_handle_t *)poll)) {
     uv_poll_stop(poll);

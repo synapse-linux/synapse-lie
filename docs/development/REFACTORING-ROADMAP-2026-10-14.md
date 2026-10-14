@@ -125,11 +125,17 @@ packages remain the next refactoring sequence.
 | E | Integrate one model-family provider at a time into that core. GLM's frozen benchmark-core product path is replaced by the canonical bench/server build in `5e4e82bf`. | Recheck GLM with original weights and a bounded HTTP request against the integrated ABI. CUDA's owner is completing corrections before a separate merge and qualification. |
 | F | Add optional model switching, compaction and NPU execution after their outstanding gates. | Switching drains borrowed worker state; compact preserves necessary history and fits the real tokenizer; NPU reaches the server path and has explicit numeric/quality acceptance. Optional features remain independently selectable. |
 
+The initial phase 1 source slice now separates OpenAI, Actuator and URL routing
+in `feature/refactor-http-protocols`. The discovery mapping is corrected and
+focused host and ASan/UBSan route/serving checks pass. The broad private
+header, metric metadata and common admission/response lifecycle remain the
+next phase 1/2 work; this route move alone does not complete the phase.
+
 Documentation and offline conversion recipes can be reconciled separately;
 they do not establish support for a new model family. The GLM merge was
 separately requested and completed; the source review alone grants no GPU
-window or deployment. The roadmap remains open: HTTP route splitting exists
-in the Q2 worktree only. Shared request lifecycle, unified numerical selection
-and Gufo model/session retirement still require implementation. Phase 2
+window or deployment. The roadmap remains open: shared request lifecycle,
+unified numerical selection and Gufo model/session retirement still require
+implementation. Phase 2
 supplies the requested reactive framework structure using existing C17 core
 primitives and bounded, explicit ownership.

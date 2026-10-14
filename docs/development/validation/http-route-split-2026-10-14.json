@@ -1,0 +1,26 @@
+{
+  "schema": "synapse-lie.refactoring-validation.v1",
+  "scope": "C17 HTTP route split and Actuator discovery correction",
+  "source_base": "bf37a674baa0c030f150c44b45b96e220fc787c9",
+  "result": "focused_checks_pass; historical_monitor_and_tool_oracles_fail_on_base",
+  "checks": {
+    "host_build_server_and_fixtures": 0,
+    "asan_ubsan_build_server_and_fixtures": 0,
+    "host_http_protocol_routes_ctest": 0,
+    "asan_ubsan_http_protocol_routes_ctest": 0,
+    "host_synthetic_serving": 0,
+    "host_synthetic_responses": 0,
+    "asan_ubsan_synthetic_serving": 0,
+    "asan_ubsan_synthetic_responses": 0,
+    "historical_http_monitor_on_changed_branch": 1,
+    "historical_http_monitor_on_untouched_base_after_skipping_new_discovery_assertions": 1,
+    "historical_tools_http_on_changed_branch": 1,
+    "historical_tools_http_on_untouched_base": 1
+  },
+  "limitations": [
+    "The HTTP and Responses checks use a synthetic CPU fixture, not original model inference.",
+    "The historical monitor oracle stops at Contract failure: unavailable snapshot on both source versions.",
+    "The historical tool oracle fails its single function-call assertion on both source versions.",
+    "No GPU, model, remote build or performance measurement was performed."
+  ]
+}

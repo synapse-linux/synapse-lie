@@ -49,7 +49,7 @@ def independent_prometheus(text):
         if line.startswith('#'):
             assert re.match(r'^# (HELP|TYPE) [a-zA-Z_:][a-zA-Z0-9_:]* .+$', line)
             continue
-        m = re.fullmatch(r'([a-zA-Z_:][a-zA-Z0-9_:]*)(\{.*\})? ([-+0-9.eE]+)', line)
+        m = re.fullmatch(r'([a-zA-Z_:][a-zA-Z0-9_:]*)(\{.*\})? ([-+0-9.eE]+|NaN|[+-]?Inf)', line)
         assert m, line
         name, labels, value = m.groups(); value = float(value)
         pairs = re.findall(r'(\w+)="((?:[^"\\]|\\[\\n"])*)"', labels or '')
@@ -97,7 +97,16 @@ def main():
                 time.sleep(.02)
             status, headers, text = request(management, '/actuator/metrics')
             assert status == 200 and headers['Content-Type'] == 'application/vnd.spring-boot.actuator.v3+json'
-            names = json.loads(text)['names']; assert len(names) == 7 and 'llm.responses.tool_errors' in names
+            names = json.loads(text)['names']
+            assert 'llm.responses.tool_errors' in names and len(names) == len(set(names))
+            discovery_status, _, discovery_body = request(management, '/actuator')
+            assert discovery_status == 200
+            links = json.loads(discovery_body)['_links']
+            assert links['llm-prefill']['href'] == '/actuator/llm/prefill'
+            assert links['monitor']['href'] == '/monitor'
+            assert links['metrics-requiredMetricName'] == {
+                'href': '/actuator/metrics/{requiredMetricName}', 'templated': True}
+            assert len({link['href'] for link in links.values()}) == len(links)
             assert request(api, '/actuator')[0] == 404
             assert request(management, '/v1/models')[0] == 404
             assert json.loads(request(api, '/v1/models')[2])['data'] == []
