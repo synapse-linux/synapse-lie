@@ -31,8 +31,11 @@ Responses SSE terminal formatting after headers have been sent.
 `src/http/openai_admission.c` owns Chat/Responses parsing and steering
 validation from a borrowed, stack-only body/model/history/worker view.
 `src/http/openai_admission_bridge.c` owns history lookup, HTTP error mapping
-and the stored-record transaction around submission. It still borrows the
-private connection layout for these route decisions.
+and the stored-record transaction around submission. The transport builds a
+stack-only `lie_http_admission_view` in `openai_connection.c`; the bridge reads
+body, model, worker, counter and request state from that borrowed view. It
+uses opaque server and connection handles for retained-record and HTTP error
+operations and does not include the private connection layout.
 `src/http/request_admission.c` prepares the request-owned state and core input,
 checks the generation policy, and submits one job or several choices through
 the shared core. It needs only the request state and core worker, not a socket
@@ -120,8 +123,8 @@ original job's event ticket or returns its output credit.
 
 This slice centralizes the event loan and cancellation transition without a
 new job scheduler, per-token callback layer or per-request heap object. The
-OpenAI admission bridge and event pumps still use the broad private server layout;
-the full phase 1/2 request boundary remains open. CPU fixture tests establish
+Live event pumps still use the broad private server layout; the full phase 1/2
+request boundary remains open. CPU fixture tests establish
 protocol and lifetime behavior, not model quality or GPU performance.
 
 The connection embeds a `lie_http_request_state` that holds the job, record,
@@ -132,5 +135,6 @@ runs exactly once after the last handle closes. This adds no allocation or
 dynamic dispatch to the token path. Admission and the live output pumps still
 access the private connection layout, so opaque request accessors and the
 broader phase 1/2 boundary remain open. Request preparation and core submission
-now operate on that state directly, but history resolution, stored-record
-linkage and HTTP error projection still use the connection bridge.
+operate on that state directly. The admission bridge now borrows a narrow view
+from `openai_connection.c`, while history resolution, stored-record linkage
+and HTTP error projection still use opaque server/connection operations.

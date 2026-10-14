@@ -10022,3 +10022,40 @@ five-FD release SHA256 is
 `3add4128d76e1723718d1a6a0c1f63356cd45ddd4a8b06523cd67a717c85fa7e`.
 Two external scans found no owned processes or KFD clients, and all five locks
 were free. Evidence is in `evidence/http-request-admission-20261014/`.
+
+## 2026-10-14: OpenAI admission borrows a narrow connection view
+
+`openai_connection.c` now constructs a stack-only `lie_http_admission_view`
+with the body, model, worker, request state and counter borrowed for one
+admission. `openai_admission_bridge.c` no longer includes the private server
+layout; it uses opaque server/connection operations for history, stored-record
+linkage and HTTP errors. The transport still owns all libuv handles and
+request memory. This removes another broad-header dependency without a new
+allocation or per-token dispatch. Live event pumps still need the private
+layout, so the phase-1/2 request boundary remains open.
+
+Release and ASan/UBSan server/fixture builds pass five focused HTTP CTests.
+Chat, Responses and tool-call integration pass in both builds, and context
+and cache integration pass in Release. A matched parent/current witness has
+identical status, headers and SSE frame counts on Chat single/multiple-choice,
+Responses and stored replay. The synthetic CPU ABBA latency changes are
++0.26%, −0.06% and −0.14% for the first three paths; this short fixture
+does not establish a server throughput change. The first compile attempt
+failed on a missing declaration header and was fixed; the first CTest attempt
+was denied loopback sockets by the sandbox, then the same tests passed with
+loopback permission. Both failed exit codes are retained in local evidence.
+
+The required saved-binary `corpus-walk-v2` used physical 2K/4K/6K/8K Q2
+IDs, C1 AR, chunk2048/TG128 and ABBA order. Historic PP medians were
+1558.859, 1424.552, 1419.673 and 1415.962 tok/s; selected medians were
+1490.625, 1356.453, 1354.948 and 1338.488 tok/s. Selected gaps were
+−4.38%, −4.78%, −4.56% and −5.47%; TG stayed near 27.8 tok/s. At 8K the
+selected pair spans 1327.282–1349.694 tok/s (1.69% same-arm drift). Saved
+binaries predate this HTTP source edit, so the checkpoint documents the
+existing Q2 gap without assigning its cause to the refactor. Independent
+output-ID/hash review passed. Strong closure SHA256 is
+`5b17b155ea35999b6084eecdf6d582986bbbb73c0c2df705e85f87e3f1387ad3`;
+five-FD release SHA256 is
+`0b7088d886f0844800e585226b27f2fa18475d5dc17ee50ad3939a9599e1c16f`.
+Two external scans found no owned processes or KFD clients; all five locks
+were free. Evidence is in `evidence/http-admission-view-20261014/`.
