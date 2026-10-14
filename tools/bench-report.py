@@ -232,8 +232,21 @@ def read_core_result(path,rows):
         raise ValueError('synthetic state format in a model benchmark')
     users=identity['users'];reps=identity['warmups']+identity['repetitions']
     cohort_kind=identity.get('cohort_kind','independent-users')
-    if cohort_kind not in ('independent-users','chat-choices') or (cohort_kind=='chat-choices' and (identity.get('input_kind')!='chat-messages' or users<2)):
+    if cohort_kind not in ('independent-users','chat-choices') or (cohort_kind=='chat-choices' and (identity.get('input_kind') not in ('chat-messages','chat-messages-with-image') or users<2)):
         raise ValueError('invalid core cohort kind')
+    image_inputs=identity.get('image_inputs',[])
+    if identity.get('input_kind')=='chat-messages-with-image':
+        if not isinstance(image_inputs,list) or not image_inputs or any(
+            not isinstance(image,dict) or
+            not isinstance(image.get('sha256'),str) or len(image['sha256'])!=64 or
+            not all(c in '0123456789abcdef' for c in image['sha256']) or
+            type(image.get('bytes')) is not int or image['bytes']<=0 or
+            type(image.get('format')) is not int or image['format'] not in (1,2) or
+            type(image.get('message_index')) is not int or image['message_index']<0 or
+            type(image.get('text_offset')) is not int or image['text_offset']<0
+            for image in image_inputs):raise ValueError('invalid Chat image identity')
+    elif image_inputs:
+        raise ValueError('unexpected Chat image identity')
     loop_policy={
         'loop_detection':identity.get('loop_detection','report'),
         'loop_max_period':identity.get('loop_max_period',256),
@@ -335,6 +348,8 @@ def read_core_result(path,rows):
     measured=[r for r in jobs if not r['warmup']]
     point={k:identity[k] for k in ['users','context_capacity','prefill_chunk','input_kind','output_limit','repetitions']}
     point.update(cohort_kind=cohort_kind,loop_policy=loop_policy,reasoning_policy=reasoning_policy,cache_policy=cache_policy,prefix_cache_bytes=cache_budget,
+        vision_model=identity.get('vision_model',''),image_inputs=image_inputs,
+        image_sha256=identity.get('image_sha256'),image_bytes=identity.get('image_bytes'),
         checkpoint_policy=identity.get('checkpoint_policy','legacy'),checkpoint_parameters={key:identity.get(key,0) for key in policy_keys},
         checkpoint_flags={key:identity.get(key,False) for key in policy_flags},
         cache_retention_policy=identity.get('cache_retention_policy','lru'),checkpoint_compression=identity.get('checkpoint_compression',False),
@@ -362,7 +377,7 @@ def compare_core(a,b,compare_cache_build=False):
     if a['identity']['suite']!='core' or b['identity']['suite']!='core' or a['identity']['synthetic']!=b['identity']['synthetic']:
         raise ValueError('core scope/provider-kind mismatch')
     p=a['configurations'][0];q=b['configurations'][0]
-    for k in ['users','cohort_kind','context_capacity','prefill_chunk','input_kind','output_limit','physical_ids_sha256','cache_policy','prefix_cache_bytes','ssd_quota_bytes','ssd_staging_bytes']:
+    for k in ['users','cohort_kind','context_capacity','prefill_chunk','input_kind','output_limit','physical_ids_sha256','vision_model','image_inputs','image_sha256','image_bytes','cache_policy','prefix_cache_bytes','ssd_quota_bytes','ssd_staging_bytes']:
         if p[k]!=q[k]:raise ValueError('core comparison input/settings mismatch')
     if p['loop_policy']!=q['loop_policy']:raise ValueError('core loop policy mismatch')
     if p['reasoning_policy']!=q['reasoning_policy']:raise ValueError('core reasoning policy mismatch')

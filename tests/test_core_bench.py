@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: MIT
 """Shared-core consumer/accounting fixtures; never model inference."""
 import copy
+import base64
 import importlib.util
 import hashlib
 import os
@@ -15,6 +16,10 @@ import tempfile
 import unittest
 
 BINARY=str(Path(sys.argv.pop(1)).resolve())
+NATIVE_REPORT=None
+if len(sys.argv)>2 and sys.argv[1]=='--native-report':
+    sys.argv.pop(1)
+    NATIVE_REPORT=str(Path(sys.argv.pop(1)).resolve())
 REPORT=runpy.run_path(str(Path(__file__).resolve().parents[1]/'tools/bench-report.py'))
 RUNNER=runpy.run_path(str(Path(__file__).resolve().parents[1]/'tools/run-bench.py'))
 
@@ -319,6 +324,72 @@ class CoreBench(unittest.TestCase):
                 run=subprocess.run(base+extra,capture_output=True,text=True,timeout=15)
                 self.assertEqual(run.returncode,2,run.stderr)
                 self.assertFalse(output.exists())
+
+    def test_chat_vision_uses_server_image_mapping(self):
+        with tempfile.TemporaryDirectory(prefix='lie-core-chat-vision-') as tmp:
+            root=Path(tmp);source=root/'chat.json';output=root/'vision.jsonl'
+            encoded='iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGMQUDAAAACkAGE0Zn1yAAAAAElFTkSuQmCC'
+            request={'model':'cpu-test-fixture',
+                     'messages':[{'role':'user','content':[
+                         {'type':'text','text':'look'},
+                         {'type':'image_url','image_url':{'url':'data:image/png;base64,'+encoded}}]}],
+                     'max_tokens':16}
+            source.write_text(json.dumps(request))
+            base=[BINARY,'--suite','core','--model',':fixture:',
+                  '--chat-file',str(source),'--output',str(output),
+                  '--context','128','--chunk','4','--kv-cache-ram-mb','0',
+                  '--repetitions','1']
+            no_encoder=subprocess.run(base,capture_output=True,text=True,timeout=15)
+            self.assertEqual(no_encoder.returncode,2,no_encoder.stderr)
+            self.assertFalse(output.exists())
+            run=subprocess.run(base+['--model-vision',':vision-a:'],
+                               capture_output=True,text=True,timeout=15)
+            self.assertEqual(run.returncode,0,run.stderr)
+            result=REPORT['read_result'](output)
+            identity=result['identity']
+            self.assertEqual(identity['input_kind'],'chat-messages-with-image')
+            self.assertEqual(identity['vision_model'],':vision-a:')
+            self.assertEqual(identity['image_inputs'],[{
+                'sha256':hashlib.sha256(base64.b64decode(encoded)).hexdigest(),
+                'bytes':len(base64.b64decode(encoded)),
+                'format':1,'message_index':0,'text_offset':4}])
+            self.assertEqual(len(result['jobs']),1)
+            self.assertGreater(result['jobs'][0]['prompt_tokens'],4)
+            self.assertEqual(result['jobs'][0]['finish'],'length')
+            altered=copy.deepcopy(result)
+            altered['configurations'][0]['image_inputs'][0]['sha256']='0'*64
+            with self.assertRaises(ValueError):
+                REPORT['compare'](result,altered)
+            if NATIVE_REPORT:
+                native=subprocess.run([NATIVE_REPORT,'--suite','report',str(output),
+                                       '--output',str(root/'native-report')],
+                                      capture_output=True,text=True,timeout=15)
+                self.assertEqual(native.returncode,0,native.stderr)
+                altered_rows=[json.loads(line) for line in output.read_text().splitlines()]
+                altered_rows[0]['image_inputs'][0]['sha256']='0'*64
+                altered_file=root/'altered.jsonl'
+                altered_file.write_text(''.join(json.dumps(row)+'\n' for row in altered_rows))
+                mismatch=subprocess.run([NATIVE_REPORT,'--suite','report',str(output),
+                                         '--output',str(root/'native-compare'),
+                                         '--compare',str(altered_file)],
+                                        capture_output=True,text=True,timeout=15)
+                self.assertNotEqual(mismatch.returncode,0)
+                self.assertIn('comparison input/settings mismatch',mismatch.stderr)
+            rows=[json.loads(line) for line in output.read_text().splitlines()]
+            rows[0]['image_inputs'][0]['format']=99
+            corrupt=root/'corrupt.jsonl'
+            corrupt.write_text(''.join(json.dumps(row)+'\n' for row in rows))
+            with self.assertRaises(ValueError):
+                REPORT['read_result'](corrupt)
+            output.unlink()
+            request['n']=2
+            source.write_text(json.dumps(request))
+            choices=subprocess.run(base+['--model-vision',':vision-a:'],
+                                   capture_output=True,text=True,timeout=15)
+            self.assertEqual(choices.returncode,0,choices.stderr)
+            multi=REPORT['read_result'](output)
+            self.assertEqual(multi['identity']['cohort_kind'],'chat-choices')
+            self.assertEqual(len(multi['jobs']),2)
 
     def test_chat_choices_are_one_core_request_not_independent_users(self):
         with tempfile.TemporaryDirectory(prefix='lie-core-chat-choices-') as tmp:

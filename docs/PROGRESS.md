@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Bench Chat vision uses the shared request mapping — October 14, 2026
+
+The native core bench previously refused images in `--chat-file` although HTTP
+Chat already decoded them through the shared parser and mapped them to the
+core. Bench now accepts those decoded PNG/JPEG data-URL images with an admitted
+vision model, submits the same `lie_chat_core_request`, and records each image
+hash, format, message index and text offset in run identity. Raw prompt plus
+`--image-file` retains its separate input kind. The report reader rejects
+malformed image identity and comparisons between different image inputs.
+Synthetic fixtures verify
+admission and image identity; original-model visual parity and performance are
+not claimed.
+
 ## Vision prompt close errors reach the shared core — October 14, 2026
 
 Prompt refusal and sequence admission previously discarded failures from

@@ -155,6 +155,8 @@ and the core report's prefill-dispatch fields.
   with explicit model configuration and semantic RAM/SSD cache binding.
   F16/Q8_0 projector weights are decoded once in C for the BF16 GPU encoder.
   MTP and vision can run together through the same core and cache.
+  Native core bench accepts Chat image data URLs through the shared HTTP Chat
+  parser and records decoded image identity and placement.
   Original-weight image/cache and combined checkpoint checks pass; quality and
   performance qualification remain open. Strix Point direct-core AR and MTP
   vision gates also pass with the copied Q8 projector and exact output IDs.

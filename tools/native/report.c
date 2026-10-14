@@ -17,6 +17,30 @@ static bool eqs(json_object *o, const char *k, const char *v) {
 static bool nonnegative(json_object *o, const char *k) {
   return nb_count(o, k, 0, INT64_MAX, NULL);
 }
+static bool core_chat_images_valid(json_object *identity) {
+  json_object *images = nb_get(identity, "image_inputs");
+  if (!eqs(identity, "input_kind", "chat-messages-with-image"))
+    return images == NULL;
+  if (!images || !json_object_is_type(images, json_type_array) ||
+      !json_object_array_length(images))
+    return false;
+  for (size_t i = 0; i < json_object_array_length(images); ++i) {
+    json_object *image = json_object_array_get_idx(images, i);
+    const char *hash = nb_string(image, "sha256");
+    if (!image || !json_object_is_type(image, json_type_object) ||
+        strlen(hash) != 64 ||
+        !nb_count(image, "bytes", 1, INT64_MAX, NULL) ||
+        !nb_count(image, "format", 1, 2, NULL) ||
+        !nonnegative(image, "message_index") ||
+        !nonnegative(image, "text_offset"))
+      return false;
+    for (size_t j = 0; j < 64; ++j)
+      if (!((hash[j] >= '0' && hash[j] <= '9') ||
+            (hash[j] >= 'a' && hash[j] <= 'f')))
+        return false;
+  }
+  return true;
+}
 static void fields(json_object *dst, json_object *src, const char *keys) {
   char *copy = strdup(keys);
   if (!copy)
@@ -435,9 +459,12 @@ static json_object *core(json_object *rows, nb_error *e) {
             eqs(id, "execution", "shared-reactive-core") &&
             nb_count(id, "users", 1, 8, NULL) &&
             (!nb_get(id,"cohort_kind") || eqs(id,"cohort_kind","independent-users") ||
-             (eqs(id,"cohort_kind","chat-choices") && eqs(id,"input_kind","chat-messages") &&
+             (eqs(id,"cohort_kind","chat-choices") &&
+              (eqs(id,"input_kind","chat-messages") ||
+               eqs(id,"input_kind","chat-messages-with-image")) &&
               nb_number(id,"users")>=2)) &&
-            prefill_config(id,false,&chunk,&capacity),
+            prefill_config(id,false,&chunk,&capacity) &&
+            core_chat_images_valid(id),
         "Invalid core identity");
   generation = core_generation(id);
   CHECK(generation, "Invalid core sampling controls or missing reproducible seed");
@@ -654,7 +681,7 @@ static json_object *core(json_object *rows, nb_error *e) {
   nb_str(point, "eos_policy", ignore_eos ? "ignore" : "stop");
   nb_num(point,"prefill_capacity",capacity);
   fields(point, id,
-         "mode mtp_model mtp_draft_tokens_requested vision_model image_sha256 image_bytes users context_capacity prefill_chunk input_kind output_limit rope_scaling "
+         "mode mtp_model mtp_draft_tokens_requested vision_model image_sha256 image_bytes image_inputs users context_capacity prefill_chunk input_kind output_limit rope_scaling "
          "repetitions cache_policy prefix_cache_bytes cache_retention_policy "
          "checkpoint_compression checkpoint_codec checkpoint_policy "
          "state_format ssd_quota_bytes ssd_staging_bytes");
@@ -1041,7 +1068,7 @@ static json_object *comparison(json_object *a, json_object *b, bool cache_build,
                               "prefill_chunk",   "prefill_capacity", "input_kind",
                               "output_limit",    "physical_ids_sha256",
                               "cache_policy",    "prefix_cache_bytes",
-                              "ssd_quota_bytes", "ssd_staging_bytes", "image_sha256", "vision_model", "generation", "steering", "rope_scaling", "progress_interval_ms", "eos_policy", "diagnostics_enabled"};
+                              "ssd_quota_bytes", "ssd_staging_bytes", "image_sha256", "image_inputs", "vision_model", "generation", "steering", "rope_scaling", "progress_interval_ms", "eos_policy", "diagnostics_enabled"};
     if (iscore) {
       for (size_t k = 0; k < sizeof(samecore) / sizeof(*samecore); k++)
         CHECK(nb_same(p, q, samecore[k]),

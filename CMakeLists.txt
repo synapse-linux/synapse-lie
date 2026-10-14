@@ -1146,7 +1146,8 @@ if(BUILD_TESTING)
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/gufo-curve-trace.json
     ${CMAKE_CURRENT_BINARY_DIR}/curve-CPU-XXXXXX)
   set_tests_properties(native-http-curve-contract PROPERTIES TIMEOUT 90)
-  lie_python_test(core-bench-contract ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_core_bench.py $<TARGET_FILE:test-synthetic-lie-bench>)
+  lie_python_test(core-bench-contract ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_core_bench.py
+    $<TARGET_FILE:test-synthetic-lie-bench> --native-report $<TARGET_FILE:synapse-lie-bench-report>)
   lie_python_test(simplified-bench-contract ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_lie_bench.py $<TARGET_FILE:test-synthetic-lie-bench>)
   lie_python_test(http-bench-contract ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_bench_http.py $<TARGET_FILE:test-synthetic-lie-bench>)
 endif()

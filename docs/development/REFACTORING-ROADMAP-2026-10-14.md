@@ -202,6 +202,10 @@ admission as HTTP and marks these as `chat-choices` rather than independent
 users. A matched synthetic HTTP/bench `n=2` check covers both completion
 counts and finish reasons. Seeded sampling has per-choice output witnesses,
 but original-weight parity remains open.
+The bench Chat path now also retains data-URL images decoded by the same
+parser and mapped by `lie_chat_core_request`, with image hashes and placement
+in run identity. The synthetic fixture proves the path and model-vision gate;
+matched original-weight visual behavior still needs its own qualification.
 The configured Chat output ceiling is also checked before admission in both
 clients; a Chat JSON request no longer raises the bench's model-wide limit.
 `src/core_config.c` now holds their shared startup options gate and defaults;
