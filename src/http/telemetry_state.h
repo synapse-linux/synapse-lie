@@ -26,4 +26,11 @@ typedef struct lie_http_telemetry_state {
   lie_loop_info loops_seen;
   lie_completion_info completions_seen;
 } lie_http_telemetry_state;
+
+/* Registration and runtime projection share one metric-label vocabulary. */
+extern const char *const lie_http_pipeline_phase_names[8];
+extern const char *const lie_http_host_cpu_phase_names[6];
+extern const char *const lie_http_diagnostic_buckets[4];
+extern const char *const lie_http_diagnostic_shapes[2];
+extern const char *const lie_http_completion_kinds[5];
 #endif

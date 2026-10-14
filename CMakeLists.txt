@@ -749,6 +749,7 @@ set(LIE_SERVER_HTTP_SOURCES
   src/http/actuator.c
   src/http/actuator_bridge.c
   src/http/telemetry.c
+  src/http/telemetry_registration.c
   src/http/telemetry_bridge.c
   src/http/url.c)
 add_executable(synapse-lie-server ${LIE_SERVER_HTTP_SOURCES})
