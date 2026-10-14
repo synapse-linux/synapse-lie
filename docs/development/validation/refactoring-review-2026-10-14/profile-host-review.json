@@ -1,0 +1,191 @@
+{
+  "schema": "synapse-lie.profile-host-review.v1",
+  "captured_utc": "2026-10-14T01:22:01.271736+00:00",
+  "source_commit": "e68633611e4675525f538c43a035bff22c8cfee0",
+  "records": [
+    {
+      "label": "profile-libyaml",
+      "argv": [
+        "pkg-config",
+        "--cflags",
+        "--libs",
+        "yaml-0.1"
+      ],
+      "exit_code": 0,
+      "log": "profile-libyaml.log"
+    },
+    {
+      "label": "profile-debug-compile",
+      "argv": [
+        "cc",
+        "-std=c17",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-O0",
+        "-g",
+        "-I/tmp/lie-profile-review-9oq4ysvk/include",
+        "/tmp/lie-profile-review-9oq4ysvk/src/model_config.c",
+        "/tmp/lie-profile-review-9oq4ysvk/tests/test_model_config.c",
+        "-lyaml",
+        "-o",
+        "/tmp/lie-profile-review-9oq4ysvk/debug"
+      ],
+      "exit_code": 1,
+      "log": "profile-debug-compile.log"
+    },
+    {
+      "label": "profile-sanitized-compile",
+      "argv": [
+        "cc",
+        "-std=c17",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-O0",
+        "-g",
+        "-I/tmp/lie-profile-review-9oq4ysvk/include",
+        "/tmp/lie-profile-review-9oq4ysvk/src/model_config.c",
+        "/tmp/lie-profile-review-9oq4ysvk/tests/test_model_config.c",
+        "-lyaml",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-o",
+        "/tmp/lie-profile-review-9oq4ysvk/sanitized"
+      ],
+      "exit_code": 1,
+      "log": "profile-sanitized-compile.log"
+    },
+    {
+      "label": "profile-q2-headers-compile",
+      "argv": [
+        "cc",
+        "-std=c17",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-O0",
+        "-g",
+        "-I/tmp/lie-profile-review-9oq4ysvk/include",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/q2-prefill-recovery/include",
+        "/tmp/lie-profile-review-9oq4ysvk/src/model_config.c",
+        "/tmp/lie-profile-review-9oq4ysvk/tests/test_model_config.c",
+        "-lyaml",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-o",
+        "/tmp/lie-profile-review-9oq4ysvk/q2-header-probe"
+      ],
+      "exit_code": 1,
+      "log": "profile-q2-headers-compile.log"
+    },
+    {
+      "label": "profile-v2-debug-compile",
+      "argv": [
+        "cc",
+        "-std=c17",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-O0",
+        "-g",
+        "-I/tmp/lie-profile-review-useb8p8a/include",
+        "/tmp/lie-profile-review-useb8p8a/src/model_config.c",
+        "/tmp/lie-profile-review-useb8p8a/src/cache_policy.c",
+        "/tmp/lie-profile-review-useb8p8a/src/rope.c",
+        "/tmp/lie-profile-review-useb8p8a/tests/test_model_config.c",
+        "-lyaml",
+        "-lm",
+        "-o",
+        "/tmp/lie-profile-review-useb8p8a/debug"
+      ],
+      "exit_code": 0,
+      "log": "profile-v2-debug-compile.log"
+    },
+    {
+      "label": "profile-v2-debug-run",
+      "argv": [
+        "/tmp/lie-profile-review-useb8p8a/debug"
+      ],
+      "exit_code": 0,
+      "log": "profile-v2-debug-run.log"
+    },
+    {
+      "label": "profile-v2-sanitized-compile",
+      "argv": [
+        "cc",
+        "-std=c17",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-O0",
+        "-g",
+        "-I/tmp/lie-profile-review-useb8p8a/include",
+        "/tmp/lie-profile-review-useb8p8a/src/model_config.c",
+        "/tmp/lie-profile-review-useb8p8a/src/cache_policy.c",
+        "/tmp/lie-profile-review-useb8p8a/src/rope.c",
+        "/tmp/lie-profile-review-useb8p8a/tests/test_model_config.c",
+        "-lyaml",
+        "-lm",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-o",
+        "/tmp/lie-profile-review-useb8p8a/sanitized"
+      ],
+      "exit_code": 0,
+      "log": "profile-v2-sanitized-compile.log"
+    },
+    {
+      "label": "profile-v2-sanitized-run",
+      "argv": [
+        "/tmp/lie-profile-review-useb8p8a/sanitized"
+      ],
+      "exit_code": 0,
+      "log": "profile-v2-sanitized-run.log"
+    },
+    {
+      "label": "profile-v2-q2-headers-compile",
+      "argv": [
+        "cc",
+        "-std=c17",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-O0",
+        "-g",
+        "-I/tmp/lie-profile-review-useb8p8a/include",
+        "/tmp/lie-profile-review-useb8p8a/src/model_config.c",
+        "/tmp/lie-profile-review-useb8p8a/src/cache_policy.c",
+        "/tmp/lie-profile-review-useb8p8a/src/rope.c",
+        "/tmp/lie-profile-review-useb8p8a/tests/test_model_config.c",
+        "-lyaml",
+        "-lm",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/q2-prefill-recovery/include",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-o",
+        "/tmp/lie-profile-review-useb8p8a/q2-header-probe"
+      ],
+      "exit_code": 0,
+      "log": "profile-v2-q2-headers-compile.log"
+    },
+    {
+      "label": "profile-v2-q2-headers-run",
+      "argv": [
+        "/tmp/lie-profile-review-useb8p8a/q2-header-probe"
+      ],
+      "exit_code": 0,
+      "log": "profile-v2-q2-headers-run.log"
+    }
+  ],
+  "scope": "Exact committed startup YAML parser and its existing fixture; second probe uses current Q2 headers. No HTTP/GPU/runtime switching or whole-merge qualification. LSan disabled under ptrace.",
+  "updated_utc": "2026-10-14T01:22:42.182892+00:00",
+  "initial_failure": "Manual probe omitted lie_retention/cache_policy and lie_rope dependencies. Original CMake linkage declares both. Corrected v2 probe retains actual original sources and math library.",
+  "final_passed": true
+}

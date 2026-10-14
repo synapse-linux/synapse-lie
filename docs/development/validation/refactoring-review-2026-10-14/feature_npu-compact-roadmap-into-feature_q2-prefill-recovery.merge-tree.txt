@@ -1,0 +1,158 @@
+0885d0aa629770c4cfa3739481c1decbde5f8df9
+CMakeLists.txt
+Makefile
+cmake/BuildTarget.cmake
+docs/PROGRESS.md
+docs/reference/STATE.md
+include/lie/chat_history.h
+src/server.c
+src/worker.c
+tests/test_chat_history.c
+third_party/README.md
+
+1
+CMakeLists.txt
+Auto-merging
+Auto-merging CMakeLists.txt
+
+1
+CMakeLists.txt
+CONFLICT (contents)
+CONFLICT (content): Merge conflict in CMakeLists.txt
+
+1
+Makefile
+Auto-merging
+Auto-merging Makefile
+
+1
+Makefile
+CONFLICT (contents)
+CONFLICT (content): Merge conflict in Makefile
+
+1
+README.md
+Auto-merging
+Auto-merging README.md
+
+1
+cmake/BuildTarget.cmake
+Auto-merging
+Auto-merging cmake/BuildTarget.cmake
+
+1
+cmake/BuildTarget.cmake
+CONFLICT (contents)
+CONFLICT (content): Merge conflict in cmake/BuildTarget.cmake
+
+1
+docs/PROGRESS.md
+Auto-merging
+Auto-merging docs/PROGRESS.md
+
+1
+docs/PROGRESS.md
+CONFLICT (contents)
+CONFLICT (content): Merge conflict in docs/PROGRESS.md
+
+1
+docs/guides/BUILD.md
+Auto-merging
+Auto-merging docs/guides/BUILD.md
+
+1
+docs/guides/USAGE.md
+Auto-merging
+Auto-merging docs/guides/USAGE.md
+
+1
+docs/reference/ABI.md
+Auto-merging
+Auto-merging docs/reference/ABI.md
+
+1
+docs/reference/METRICS.md
+Auto-merging
+Auto-merging docs/reference/METRICS.md
+
+1
+docs/reference/STATE.md
+Auto-merging
+Auto-merging docs/reference/STATE.md
+
+1
+docs/reference/STATE.md
+CONFLICT (contents)
+CONFLICT (content): Merge conflict in docs/reference/STATE.md
+
+1
+include/lie/chat_history.h
+Auto-merging
+Auto-merging include/lie/chat_history.h
+
+1
+include/lie/chat_history.h
+CONFLICT (contents)
+CONFLICT (content): Merge conflict in include/lie/chat_history.h
+
+1
+include/lie/core.h
+Auto-merging
+Auto-merging include/lie/core.h
+
+1
+src/chat_history.c
+Auto-merging
+Auto-merging src/chat_history.c
+
+1
+src/server.c
+Auto-merging
+Auto-merging src/server.c
+
+1
+src/server.c
+CONFLICT (contents)
+CONFLICT (content): Merge conflict in src/server.c
+
+1
+src/worker.c
+Auto-merging
+Auto-merging src/worker.c
+
+1
+src/worker.c
+CONFLICT (contents)
+CONFLICT (content): Merge conflict in src/worker.c
+
+1
+tests/fake_executor.c
+Auto-merging
+Auto-merging tests/fake_executor.c
+
+1
+tests/fake_executor.h
+Auto-merging
+Auto-merging tests/fake_executor.h
+
+1
+tests/test_chat_history.c
+Auto-merging
+Auto-merging tests/test_chat_history.c
+
+1
+tests/test_chat_history.c
+CONFLICT (contents)
+CONFLICT (content): Merge conflict in tests/test_chat_history.c
+
+1
+third_party/README.md
+Auto-merging
+Auto-merging third_party/README.md
+
+1
+third_party/README.md
+CONFLICT (contents)
+CONFLICT (content): Merge conflict in third_party/README.md
+
+

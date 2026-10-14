@@ -1,0 +1,30 @@
+946d5acf5374d8cbee60d150c34da0671813ed3b
+docs/PROGRESS.md
+docs/reference/HTTP.md
+
+1
+docs/PROGRESS.md
+Auto-merging
+Auto-merging docs/PROGRESS.md
+
+1
+docs/PROGRESS.md
+CONFLICT (contents)
+CONFLICT (content): Merge conflict in docs/PROGRESS.md
+
+1
+docs/reference/HTTP.md
+Auto-merging
+Auto-merging docs/reference/HTTP.md
+
+1
+docs/reference/HTTP.md
+CONFLICT (contents)
+CONFLICT (content): Merge conflict in docs/reference/HTTP.md
+
+1
+src/server.c
+Auto-merging
+Auto-merging src/server.c
+
+

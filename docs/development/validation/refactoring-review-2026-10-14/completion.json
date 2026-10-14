@@ -1,0 +1,51 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.refactoring-roadmap-completion.v1",
+  "date": "2026-10-14",
+  "integration_base": "5e4e82bf47cc11886f1d5d8a157ed94d0d3d5956",
+  "roadmap_delivery": "docs/development/REFACTORING-ROADMAP-2026-10-14.md",
+  "roadmap_sha256": "7f2f19d64c6c5a96f5890e74fa83f583a36c3bb150932ffa9f1fa19806181db8",
+  "audit_delivery": "docs/development/REFACTORING-AUDIT-2026-10-14.md",
+  "audit_sha256": "3967ff67bc5a0ce7c2e76bbafb4e4d1f028baf2e3c782699595be35e41dfd9b1",
+  "source_review_worktrees": 19,
+  "source_review_merge_previews": 38,
+  "glm_merge_complete": true,
+  "glm_merge_commit": "5e4e82bf47cc11886f1d5d8a157ed94d0d3d5956",
+  "glm_qualification_status": "GPU-masked host and product builds pass; fresh original-model and HTTP comparison pending",
+  "other_owners_modified": false,
+  "doc_relative_links_checked": 529,
+  "broken_doc_links": [],
+  "trailing_whitespace": [],
+  "historical_original_evidence_hashes_checked": 57,
+  "copied_merge_previews_checked": 38,
+  "remaining_implementation": [
+    "C17 typed kernel resolver",
+    "HTTP OpenAI/Actuator boundary on develop",
+    "shared reactive request lifecycle",
+    "bench/server feature and profile parity",
+    "reactive owner simplification",
+    "model-neutral KV/cache/MTP/vision",
+    "Gufo model/session retirement",
+    "CUDA owner merge and qualification"
+  ],
+  "preexisting_unrelated_anchors": [
+    [
+      "docs/PROGRESS.md",
+      "guides/BENCHMARKS.md#incremental-raw-corpus-walk"
+    ],
+    [
+      "docs/PROGRESS.md",
+      "guides/BENCHMARKS.md#canonical-gufo-conversation-curve"
+    ],
+    [
+      "docs/PROGRESS.md",
+      "guides/BENCHMARKS.md#prepared-http-multi-user-cohorts"
+    ]
+  ],
+  "markdown_tables_malformed": [],
+  "staged_whitespace_check": {
+    "git_diff_cached_check_exit": 2,
+    "reason": "Frozen merge-tree reports preserve their exact source hashes, including blank lines at EOF. New authored Markdown and JSON have no trailing whitespace.",
+    "git_diff_cached_check_ignoring_blank_at_eof_exit": 0
+  }
+}

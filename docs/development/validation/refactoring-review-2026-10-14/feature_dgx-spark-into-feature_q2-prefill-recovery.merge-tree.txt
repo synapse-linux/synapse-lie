@@ -1,0 +1,261 @@
+0cbf2a857dc1a6bcdbb5d9cfe9fe0a3ea4b5303c
+CMakeLists.txt
+README.md
+docs/ABI.md
+docs/COORDINATION.md
+docs/INFERENCE-REACTIVE.md
+docs/METRICS.md
+docs/PROGRESS.md
+docs/STATE.md
+docs/archive/BENCHMARKING.md
+include/lie/cache_policy.h
+include/lie/grammar.h
+include/lie/qwen_ngram.h
+include/lie/sampling.h
+src/cache_policy.c
+src/generation.c
+src/grammar.c
+src/models/qwen_ngram.c
+src/sampling.c
+src/worker.c
+tests/test_cache_policy.c
+tests/test_sampling.c
+third_party/README.md
+tools/bench-report.py
+
+1
+.gitignore
+Auto-merging
+Auto-merging .gitignore
+
+1
+CMakeLists.txt
+Auto-merging
+Auto-merging CMakeLists.txt
+
+1
+CMakeLists.txt
+CONFLICT (contents)
+CONFLICT (content): Merge conflict in CMakeLists.txt
+
+1
+README.md
+Auto-merging
+Auto-merging README.md
+
+1
+README.md
+CONFLICT (contents)
+CONFLICT (content): Merge conflict in README.md
+
+1
+docs/ABI.md
+CONFLICT (modify/delete)
+CONFLICT (modify/delete): docs/ABI.md deleted in feature/q2-prefill-recovery and modified in 89eb38d9f552a1b7e8eb0379c7a152baf8e702d4.  Version 89eb38d9f552a1b7e8eb0379c7a152baf8e702d4 of docs/ABI.md left in tree.
+
+1
+docs/BACKEND.md
+Auto-merging
+Auto-merging docs/BACKEND.md
+
+1
+docs/COORDINATION.md
+Auto-merging
+Auto-merging docs/COORDINATION.md
+
+1
+docs/COORDINATION.md
+CONFLICT (contents)
+CONFLICT (content): Merge conflict in docs/COORDINATION.md
+
+1
+docs/INFERENCE-REACTIVE.md
+Auto-merging
+Auto-merging docs/INFERENCE-REACTIVE.md
+
+1
+docs/INFERENCE-REACTIVE.md
+CONFLICT (contents)
+CONFLICT (content): Merge conflict in docs/INFERENCE-REACTIVE.md
+
+1
+docs/METRICS.md
+CONFLICT (modify/delete)
+CONFLICT (modify/delete): docs/METRICS.md deleted in feature/q2-prefill-recovery and modified in 89eb38d9f552a1b7e8eb0379c7a152baf8e702d4.  Version 89eb38d9f552a1b7e8eb0379c7a152baf8e702d4 of docs/METRICS.md left in tree.
+
+1
+docs/PROGRESS.md
+Auto-merging
+Auto-merging docs/PROGRESS.md
+
+1
+docs/PROGRESS.md
+CONFLICT (contents)
+CONFLICT (content): Merge conflict in docs/PROGRESS.md
+
+1
+docs/STATE.md
+CONFLICT (modify/delete)
+CONFLICT (modify/delete): docs/STATE.md deleted in feature/q2-prefill-recovery and modified in 89eb38d9f552a1b7e8eb0379c7a152baf8e702d4.  Version 89eb38d9f552a1b7e8eb0379c7a152baf8e702d4 of docs/STATE.md left in tree.
+
+1
+docs/archive/BENCHMARKING.md
+Auto-merging
+Auto-merging docs/archive/BENCHMARKING.md
+
+1
+docs/archive/BENCHMARKING.md
+CONFLICT (contents)
+CONFLICT (content): Merge conflict in docs/archive/BENCHMARKING.md
+
+1
+include/lie/cache_policy.h
+Auto-merging
+Auto-merging include/lie/cache_policy.h
+
+1
+include/lie/cache_policy.h
+CONFLICT (contents)
+CONFLICT (add/add): Merge conflict in include/lie/cache_policy.h
+
+1
+include/lie/flow.h
+Auto-merging
+Auto-merging include/lie/flow.h
+
+1
+include/lie/grammar.h
+Auto-merging
+Auto-merging include/lie/grammar.h
+
+1
+include/lie/grammar.h
+CONFLICT (contents)
+CONFLICT (add/add): Merge conflict in include/lie/grammar.h
+
+1
+include/lie/qwen_ngram.h
+Auto-merging
+Auto-merging include/lie/qwen_ngram.h
+
+1
+include/lie/qwen_ngram.h
+CONFLICT (contents)
+CONFLICT (add/add): Merge conflict in include/lie/qwen_ngram.h
+
+1
+include/lie/sampling.h
+Auto-merging
+Auto-merging include/lie/sampling.h
+
+1
+include/lie/sampling.h
+CONFLICT (contents)
+CONFLICT (add/add): Merge conflict in include/lie/sampling.h
+
+1
+src/cache_policy.c
+Auto-merging
+Auto-merging src/cache_policy.c
+
+1
+src/cache_policy.c
+CONFLICT (contents)
+CONFLICT (add/add): Merge conflict in src/cache_policy.c
+
+1
+src/flow.c
+Auto-merging
+Auto-merging src/flow.c
+
+1
+src/generation.c
+Auto-merging
+Auto-merging src/generation.c
+
+1
+src/generation.c
+CONFLICT (contents)
+CONFLICT (add/add): Merge conflict in src/generation.c
+
+1
+src/grammar.c
+Auto-merging
+Auto-merging src/grammar.c
+
+1
+src/grammar.c
+CONFLICT (contents)
+CONFLICT (add/add): Merge conflict in src/grammar.c
+
+1
+src/models/qwen_ngram.c
+Auto-merging
+Auto-merging src/models/qwen_ngram.c
+
+1
+src/models/qwen_ngram.c
+CONFLICT (contents)
+CONFLICT (add/add): Merge conflict in src/models/qwen_ngram.c
+
+1
+src/sampling.c
+Auto-merging
+Auto-merging src/sampling.c
+
+1
+src/sampling.c
+CONFLICT (contents)
+CONFLICT (add/add): Merge conflict in src/sampling.c
+
+1
+src/worker.c
+Auto-merging
+Auto-merging src/worker.c
+
+1
+src/worker.c
+CONFLICT (contents)
+CONFLICT (content): Merge conflict in src/worker.c
+
+1
+tests/test_cache_policy.c
+Auto-merging
+Auto-merging tests/test_cache_policy.c
+
+1
+tests/test_cache_policy.c
+CONFLICT (contents)
+CONFLICT (add/add): Merge conflict in tests/test_cache_policy.c
+
+1
+tests/test_sampling.c
+Auto-merging
+Auto-merging tests/test_sampling.c
+
+1
+tests/test_sampling.c
+CONFLICT (contents)
+CONFLICT (add/add): Merge conflict in tests/test_sampling.c
+
+1
+third_party/README.md
+Auto-merging
+Auto-merging third_party/README.md
+
+1
+third_party/README.md
+CONFLICT (contents)
+CONFLICT (content): Merge conflict in third_party/README.md
+
+1
+tools/bench-report.py
+Auto-merging
+Auto-merging tools/bench-report.py
+
+1
+tools/bench-report.py
+CONFLICT (contents)
+CONFLICT (content): Merge conflict in tools/bench-report.py
+
+

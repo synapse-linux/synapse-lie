@@ -1,0 +1,7 @@
+/usr/bin/ld: /tmp/ccwBCbTM.o: in function `parse_cache_policy':
+/tmp/lie-profile-review-9oq4ysvk/src/model_config.c:575:(.text+0x8a32): undefined reference to `lie_cache_policy_init'
+/usr/bin/ld: /tmp/ccwBCbTM.o: in function `parse_profile':
+/tmp/lie-profile-review-9oq4ysvk/src/model_config.c:666:(.text+0xa5b1): undefined reference to `lie_rope_profile_parse'
+/usr/bin/ld: /tmp/ccwBCbTM.o: in function `lie_model_config_apply':
+/tmp/lie-profile-review-9oq4ysvk/src/model_config.c:1066:(.text+0x12192): undefined reference to `lie_rope_profile_parse'
+collect2: error: ld returned 1 exit status

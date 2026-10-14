@@ -1,0 +1,156 @@
+{
+  "source_commit": "5d6eb848461f09f2b74e40c24066cad2ce00bb0c",
+  "compared": [
+    {
+      "path": "CMakeLists.txt",
+      "sampling_sha256": "a817de460ec5349c3cb07fa6f373956a8d2f0a8c1179fe91302e80a63b23938c",
+      "current_q2_sha256": "9aa628a58990250f0a33655e3a304e54446d86f915fe28ade8b13b816915dfde",
+      "identical": false
+    },
+    {
+      "path": "adapters/gufo_chat.hpp",
+      "sampling_sha256": "dba9ed6cf5f6f847cd7f1df7a0d8ae8a3dc50af5d5f8d24f53a0a5ef5dd80fd6",
+      "current_q2_sha256": "dba9ed6cf5f6f847cd7f1df7a0d8ae8a3dc50af5d5f8d24f53a0a5ef5dd80fd6",
+      "identical": true
+    },
+    {
+      "path": "include/lie/chat.h",
+      "sampling_sha256": "907739e9ac12535cf2a9ff476da03ab82570625924748296ef12d344c744d301",
+      "current_q2_sha256": "907739e9ac12535cf2a9ff476da03ab82570625924748296ef12d344c744d301",
+      "identical": true
+    },
+    {
+      "path": "include/lie/core.h",
+      "sampling_sha256": "6faeada0c49256c9dbe9cefc6594fea0b82591cc010bbae1be3ae08961db1a00",
+      "current_q2_sha256": "6faeada0c49256c9dbe9cefc6594fea0b82591cc010bbae1be3ae08961db1a00",
+      "identical": true
+    },
+    {
+      "path": "include/lie/executor.h",
+      "sampling_sha256": "9be20895c130946cd862c2beae7bda19b4efa2e035570eb41c1f11e32e162728",
+      "current_q2_sha256": "9be20895c130946cd862c2beae7bda19b4efa2e035570eb41c1f11e32e162728",
+      "identical": true
+    },
+    {
+      "path": "include/lie/qwen_chat.h",
+      "sampling_sha256": "7a0914ad68fa36b1fd6eb2aae58fb04e195dfd1591ed4672507c66412e61df1e",
+      "current_q2_sha256": "7a0914ad68fa36b1fd6eb2aae58fb04e195dfd1591ed4672507c66412e61df1e",
+      "identical": true
+    },
+    {
+      "path": "include/lie/records.h",
+      "sampling_sha256": "5e0acfe81f0d57297a9a84f1775c9b14cd81a807cc11355c81f41bac6120fe62",
+      "current_q2_sha256": "5e0acfe81f0d57297a9a84f1775c9b14cd81a807cc11355c81f41bac6120fe62",
+      "identical": true
+    },
+    {
+      "path": "include/lie/tool_arguments.h",
+      "sampling_sha256": "cd7cfa352bac5ec1e9041d2bd08577a9516e8d0ace8ae83c1496529d24f70b2f",
+      "current_q2_sha256": "cd7cfa352bac5ec1e9041d2bd08577a9516e8d0ace8ae83c1496529d24f70b2f",
+      "identical": true
+    },
+    {
+      "path": "include/lie/tools.h",
+      "sampling_sha256": "5f5238db16ff8d8b63fdb936427d137458452071645a84d8d1ac2c4463b66439",
+      "current_q2_sha256": "5f5238db16ff8d8b63fdb936427d137458452071645a84d8d1ac2c4463b66439",
+      "identical": true
+    },
+    {
+      "path": "src/chat.c",
+      "sampling_sha256": "71b6db145461fbbf45c27fc5238f9b164c0c11b676014b312624cad46ca9236a",
+      "current_q2_sha256": "71b6db145461fbbf45c27fc5238f9b164c0c11b676014b312624cad46ca9236a",
+      "identical": true
+    },
+    {
+      "path": "src/chat_tools.c",
+      "sampling_sha256": "2a7d61f3305a23a6ba31f2dbca84b6ba726041931df1c4610f19fc0d9aa70644",
+      "current_q2_sha256": "2a7d61f3305a23a6ba31f2dbca84b6ba726041931df1c4610f19fc0d9aa70644",
+      "identical": true
+    },
+    {
+      "path": "src/core_input.c",
+      "sampling_sha256": "3e86b0c99c805071d1af997a66c7732db3ecf7401da5fcede96cb7d0e181e17d",
+      "current_q2_sha256": "3c3cbf8e6ed4fd6d94682d464d5c5da7aafa62adf2c0e92337296dc901f162e7",
+      "identical": false
+    },
+    {
+      "path": "src/models/qwen_chat.c",
+      "sampling_sha256": "34824da704dc362f8b9da8f09e222331e71768e4f289c7c9b58bf7c0948a671d",
+      "current_q2_sha256": "34824da704dc362f8b9da8f09e222331e71768e4f289c7c9b58bf7c0948a671d",
+      "identical": true
+    },
+    {
+      "path": "src/records.c",
+      "sampling_sha256": "ae4be97d0263382dc0f2b2aace018765408da153fe8dcee8c3bdb48fba75674e",
+      "current_q2_sha256": "ae4be97d0263382dc0f2b2aace018765408da153fe8dcee8c3bdb48fba75674e",
+      "identical": true
+    },
+    {
+      "path": "src/responses.c",
+      "sampling_sha256": "4cc44991b06f0fd169ac2e5f786117d79bf126682fc605b0f9763f3dd1510c7a",
+      "current_q2_sha256": "4cc44991b06f0fd169ac2e5f786117d79bf126682fc605b0f9763f3dd1510c7a",
+      "identical": true
+    },
+    {
+      "path": "src/tool_arguments.c",
+      "sampling_sha256": "3a3a1a94464982328571e2a829085fda860836b567594ab8708ebc5d75bbecf1",
+      "current_q2_sha256": "3a3a1a94464982328571e2a829085fda860836b567594ab8708ebc5d75bbecf1",
+      "identical": true
+    },
+    {
+      "path": "tests/test_core.c",
+      "sampling_sha256": "d95d20ee1c3ed6df1a8aa115c6ad4234e96e41c2ab9a41cd2cc5d55635ce31ea",
+      "current_q2_sha256": "d95d20ee1c3ed6df1a8aa115c6ad4234e96e41c2ab9a41cd2cc5d55635ce31ea",
+      "identical": true
+    },
+    {
+      "path": "tests/test_executor_abi.c",
+      "sampling_sha256": "acbb9e44ee7bf00534197b4b1fc2960fea8e11661b190dc714df80f0554f2fdc",
+      "current_q2_sha256": "acbb9e44ee7bf00534197b4b1fc2960fea8e11661b190dc714df80f0554f2fdc",
+      "identical": true
+    },
+    {
+      "path": "tests/test_gufo_chat.cpp",
+      "sampling_sha256": "81241b0bd63dacb8bce3c559fd316f909a12cca37a09fdd901c6823883b64bd9",
+      "current_q2_sha256": "81241b0bd63dacb8bce3c559fd316f909a12cca37a09fdd901c6823883b64bd9",
+      "identical": true
+    },
+    {
+      "path": "tests/test_openai_core.c",
+      "sampling_sha256": "f719617560a329ce9af87c3a803d69aade2a498594699fe7da89a803dc914a21",
+      "current_q2_sha256": "f719617560a329ce9af87c3a803d69aade2a498594699fe7da89a803dc914a21",
+      "identical": true
+    },
+    {
+      "path": "tests/test_prompt_tokenizer.cpp",
+      "sampling_sha256": "98066101708ebde512c03caac8acd3bcdab8e795d547e53e421529118c9d82f0",
+      "current_q2_sha256": "98066101708ebde512c03caac8acd3bcdab8e795d547e53e421529118c9d82f0",
+      "identical": true
+    },
+    {
+      "path": "tests/test_qwen_chat.c",
+      "sampling_sha256": "e8045edddef0b12ec9408771537b60feba5a93fadac0246efccf95da1aa535c2",
+      "current_q2_sha256": "e8045edddef0b12ec9408771537b60feba5a93fadac0246efccf95da1aa535c2",
+      "identical": true
+    },
+    {
+      "path": "tests/test_qwen_chat_oracle.cpp",
+      "sampling_sha256": "b5f9096a0decf3bd42ea16085d8c168165c2cc5158d391c57d095fcf8c98a7a5",
+      "current_q2_sha256": "b5f9096a0decf3bd42ea16085d8c168165c2cc5158d391c57d095fcf8c98a7a5",
+      "identical": true
+    },
+    {
+      "path": "tests/test_tool_arguments.c",
+      "sampling_sha256": "dcb253f0d0cd3a5070ebc643139e600b2036cd50a0e6b143713a9c5c8afc9195",
+      "current_q2_sha256": "dcb253f0d0cd3a5070ebc643139e600b2036cd50a0e6b143713a9c5c8afc9195",
+      "identical": true
+    },
+    {
+      "path": "tests/test_tools.c",
+      "sampling_sha256": "943e61b0c804790adb13745a90352bab8c72db6323426b24b1e8ef0c25fe995a",
+      "current_q2_sha256": "943e61b0c804790adb13745a90352bab8c72db6323426b24b1e8ef0c25fe995a",
+      "identical": true
+    }
+  ],
+  "identical_count": 23
+}

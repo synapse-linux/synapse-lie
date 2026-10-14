@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Refactoring roadmap and GLM merge status — October 14, 2026
+
+The [roadmap](development/REFACTORING-ROADMAP-2026-10-14.md) and
+[dated Q2 source audit](development/REFACTORING-AUDIT-2026-10-14.md) are now
+versioned on the local integration branch. They map C17 owner, HTTP protocol,
+bench/server parity, shared KV/cache/MTP/vision, model-family dispatch and
+Gufo retirement to separate source owners and acceptance gates. The source
+review covers 19 worktrees; GLM's corrected merge `5e4e82bf` is complete on
+local `develop`. The audit's Q2 route split is still uncommitted there and
+CUDA corrections remain with their owner. These remaining refactoring phases
+are planned work, not completed source changes. [Review provenance](development/validation/refactoring-review-2026-10-14/provenance.json).
+
 ## GLM53 source integration with the canonical core — October 14, 2026
 
 The owner requested GLM integration with corrections so numerical optimization

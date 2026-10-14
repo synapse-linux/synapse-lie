@@ -1,0 +1,200 @@
+015c9ab46a3183f40d46ad34cd5c16ff617f9268
+CMakeLists.txt
+Makefile
+cmake/BuildTarget.cmake
+docs/COORDINATION.md
+docs/PROGRESS.md
+docs/guides/BUILD.md
+include/lie/gguf.h
+include/lie/qwen4exp_config.h
+src/gguf.c
+src/worker.c
+tests/test_qwen4exp_config.c
+tools/walk-bench.inc
+
+1
+AGENTS.md
+Auto-merging
+Auto-merging AGENTS.md
+
+1
+CMakeLists.txt
+Auto-merging
+Auto-merging CMakeLists.txt
+
+1
+CMakeLists.txt
+CONFLICT (contents)
+CONFLICT (content): Merge conflict in CMakeLists.txt
+
+1
+Makefile
+Auto-merging
+Auto-merging Makefile
+
+1
+Makefile
+CONFLICT (contents)
+CONFLICT (content): Merge conflict in Makefile
+
+1
+README.md
+Auto-merging
+Auto-merging README.md
+
+1
+cmake/BuildTarget.cmake
+Auto-merging
+Auto-merging cmake/BuildTarget.cmake
+
+1
+cmake/BuildTarget.cmake
+CONFLICT (contents)
+CONFLICT (content): Merge conflict in cmake/BuildTarget.cmake
+
+1
+docs/BACKEND.md
+Auto-merging
+Auto-merging docs/BACKEND.md
+
+1
+docs/COORDINATION.md
+Auto-merging
+Auto-merging docs/COORDINATION.md
+
+1
+docs/COORDINATION.md
+CONFLICT (contents)
+CONFLICT (content): Merge conflict in docs/COORDINATION.md
+
+1
+docs/PROGRESS.md
+Auto-merging
+Auto-merging docs/PROGRESS.md
+
+1
+docs/PROGRESS.md
+CONFLICT (contents)
+CONFLICT (content): Merge conflict in docs/PROGRESS.md
+
+1
+docs/guides/BUILD.md
+Auto-merging
+Auto-merging docs/guides/BUILD.md
+
+1
+docs/guides/BUILD.md
+CONFLICT (contents)
+CONFLICT (content): Merge conflict in docs/guides/BUILD.md
+
+1
+docs/guides/USAGE.md
+Auto-merging
+Auto-merging docs/guides/USAGE.md
+
+1
+docs/reference/ABI.md
+Auto-merging
+Auto-merging docs/reference/ABI.md
+
+1
+docs/reference/METRICS.md
+Auto-merging
+Auto-merging docs/reference/METRICS.md
+
+1
+include/lie/flow.h
+Auto-merging
+Auto-merging include/lie/flow.h
+
+1
+include/lie/gguf.h
+Auto-merging
+Auto-merging include/lie/gguf.h
+
+1
+include/lie/gguf.h
+CONFLICT (contents)
+CONFLICT (add/add): Merge conflict in include/lie/gguf.h
+
+1
+include/lie/qwen4exp_config.h
+Auto-merging
+Auto-merging include/lie/qwen4exp_config.h
+
+1
+include/lie/qwen4exp_config.h
+CONFLICT (contents)
+CONFLICT (add/add): Merge conflict in include/lie/qwen4exp_config.h
+
+1
+src/flow.c
+Auto-merging
+Auto-merging src/flow.c
+
+1
+src/gguf.c
+Auto-merging
+Auto-merging src/gguf.c
+
+1
+src/gguf.c
+CONFLICT (contents)
+CONFLICT (add/add): Merge conflict in src/gguf.c
+
+1
+src/row_reader.c
+Auto-merging
+Auto-merging src/row_reader.c
+
+1
+src/store.c
+Auto-merging
+Auto-merging src/store.c
+
+1
+src/worker.c
+Auto-merging
+Auto-merging src/worker.c
+
+1
+src/worker.c
+CONFLICT (contents)
+CONFLICT (content): Merge conflict in src/worker.c
+
+1
+tests/test_qwen4exp_config.c
+Auto-merging
+Auto-merging tests/test_qwen4exp_config.c
+
+1
+tests/test_qwen4exp_config.c
+CONFLICT (contents)
+CONFLICT (add/add): Merge conflict in tests/test_qwen4exp_config.c
+
+1
+tests/test_row_oracle.cpp
+Auto-merging
+Auto-merging tests/test_row_oracle.cpp
+
+1
+third_party/README.md
+Auto-merging
+Auto-merging third_party/README.md
+
+1
+tools/lie-bench.c
+Auto-merging
+Auto-merging tools/lie-bench.c
+
+1
+tools/walk-bench.inc
+Auto-merging
+Auto-merging tools/walk-bench.inc
+
+1
+tools/walk-bench.inc
+CONFLICT (contents)
+CONFLICT (content): Merge conflict in tools/walk-bench.inc
+
+

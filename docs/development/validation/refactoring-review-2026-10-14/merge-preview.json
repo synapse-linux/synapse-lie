@@ -1,0 +1,595 @@
+{
+  "schema": "synapse-lie.merge-preview.v1",
+  "captured_utc": "2026-10-14T01:18:17.658530+00:00",
+  "method": "git merge-tree with temporary object directory; no ref, index or worktree mutation; clean means textual only",
+  "reports": [
+    {
+      "source_branch": "feature/initial-runtime",
+      "source_head": "7f947d39412b7dd1da8bf1339e444fe289b87f6d",
+      "target": "develop",
+      "target_head": "60686141bbc9af2287b46dc83a7f72703efae45f",
+      "exit_code": 1,
+      "textual_merge_clean": false,
+      "conflict_paths": [
+        "README.md",
+        "docs/COORDINATION.md"
+      ],
+      "raw_report": "feature_initial-runtime-into-develop.merge-tree.txt",
+      "excludes_uncommitted_work": true
+    },
+    {
+      "source_branch": "feature/initial-runtime",
+      "source_head": "7f947d39412b7dd1da8bf1339e444fe289b87f6d",
+      "target": "feature/q2-prefill-recovery",
+      "target_head": "05f7374fbb3b55471376db86bac1f88222f227f9",
+      "exit_code": 1,
+      "textual_merge_clean": false,
+      "conflict_paths": [
+        "README.md",
+        "docs/COORDINATION.md"
+      ],
+      "raw_report": "feature_initial-runtime-into-feature_q2-prefill-recovery.merge-tree.txt",
+      "excludes_uncommitted_work": true
+    },
+    {
+      "source_branch": "feature/strix-point-ud",
+      "source_head": "ebe279cda43ed8a37c48fd2d5afe9851f6db3557",
+      "target": "develop",
+      "target_head": "60686141bbc9af2287b46dc83a7f72703efae45f",
+      "exit_code": 1,
+      "textual_merge_clean": false,
+      "conflict_paths": [
+        "CMakeLists.txt",
+        "README.md",
+        "docs/PROGRESS.md",
+        "docs/reference/METRICS.md",
+        "src/worker.c",
+        "tests/test_native_bench.c"
+      ],
+      "raw_report": "feature_strix-point-ud-into-develop.merge-tree.txt",
+      "excludes_uncommitted_work": true
+    },
+    {
+      "source_branch": "feature/strix-point-ud",
+      "source_head": "ebe279cda43ed8a37c48fd2d5afe9851f6db3557",
+      "target": "feature/q2-prefill-recovery",
+      "target_head": "05f7374fbb3b55471376db86bac1f88222f227f9",
+      "exit_code": 1,
+      "textual_merge_clean": false,
+      "conflict_paths": [
+        "CMakeLists.txt",
+        "README.md",
+        "docs/PROGRESS.md",
+        "docs/reference/METRICS.md",
+        "src/worker.c",
+        "tests/test_native_bench.c",
+        "tools/core-bench.c"
+      ],
+      "raw_report": "feature_strix-point-ud-into-feature_q2-prefill-recovery.merge-tree.txt",
+      "excludes_uncommitted_work": true
+    },
+    {
+      "source_branch": "feature/cache-token-identity",
+      "source_head": "3b1eebd04e8bc9db8699fbed4a9d70098a2274eb",
+      "target": "develop",
+      "target_head": "60686141bbc9af2287b46dc83a7f72703efae45f",
+      "exit_code": 0,
+      "textual_merge_clean": true,
+      "conflict_paths": [],
+      "raw_report": "feature_cache-token-identity-into-develop.merge-tree.txt",
+      "excludes_uncommitted_work": true
+    },
+    {
+      "source_branch": "feature/dgx-spark",
+      "source_head": "89eb38d9f552a1b7e8eb0379c7a152baf8e702d4",
+      "target": "develop",
+      "target_head": "60686141bbc9af2287b46dc83a7f72703efae45f",
+      "exit_code": 1,
+      "textual_merge_clean": false,
+      "conflict_paths": [
+        "CMakeLists.txt",
+        "README.md",
+        "docs/ABI.md",
+        "docs/COORDINATION.md",
+        "docs/INFERENCE-REACTIVE.md",
+        "docs/METRICS.md",
+        "docs/PROGRESS.md",
+        "docs/STATE.md",
+        "docs/archive/BENCHMARKING.md",
+        "include/lie/cache_policy.h",
+        "include/lie/grammar.h",
+        "include/lie/sampling.h",
+        "src/cache_policy.c",
+        "src/generation.c",
+        "src/grammar.c",
+        "src/sampling.c",
+        "src/worker.c",
+        "tests/test_cache_policy.c",
+        "tests/test_sampling.c",
+        "third_party/README.md",
+        "tools/bench-report.py"
+      ],
+      "raw_report": "feature_dgx-spark-into-develop.merge-tree.txt",
+      "excludes_uncommitted_work": true
+    },
+    {
+      "source_branch": "feature/dgx-spark",
+      "source_head": "89eb38d9f552a1b7e8eb0379c7a152baf8e702d4",
+      "target": "feature/q2-prefill-recovery",
+      "target_head": "05f7374fbb3b55471376db86bac1f88222f227f9",
+      "exit_code": 1,
+      "textual_merge_clean": false,
+      "conflict_paths": [
+        "CMakeLists.txt",
+        "README.md",
+        "docs/ABI.md",
+        "docs/COORDINATION.md",
+        "docs/INFERENCE-REACTIVE.md",
+        "docs/METRICS.md",
+        "docs/PROGRESS.md",
+        "docs/STATE.md",
+        "docs/archive/BENCHMARKING.md",
+        "include/lie/cache_policy.h",
+        "include/lie/grammar.h",
+        "include/lie/qwen_ngram.h",
+        "include/lie/sampling.h",
+        "src/cache_policy.c",
+        "src/generation.c",
+        "src/grammar.c",
+        "src/models/qwen_ngram.c",
+        "src/sampling.c",
+        "src/worker.c",
+        "tests/test_cache_policy.c",
+        "tests/test_sampling.c",
+        "third_party/README.md",
+        "tools/bench-report.py"
+      ],
+      "raw_report": "feature_dgx-spark-into-feature_q2-prefill-recovery.merge-tree.txt",
+      "excludes_uncommitted_work": true
+    },
+    {
+      "source_branch": "feature/gemma4-26b-antirez-quant",
+      "source_head": "fc7dad7978562f320aac550305b2b5d745796af0",
+      "target": "develop",
+      "target_head": "60686141bbc9af2287b46dc83a7f72703efae45f",
+      "exit_code": 0,
+      "textual_merge_clean": true,
+      "conflict_paths": [],
+      "raw_report": "feature_gemma4-26b-antirez-quant-into-develop.merge-tree.txt",
+      "excludes_uncommitted_work": true
+    },
+    {
+      "source_branch": "feature/gemma4-26b-antirez-quant",
+      "source_head": "fc7dad7978562f320aac550305b2b5d745796af0",
+      "target": "feature/q2-prefill-recovery",
+      "target_head": "05f7374fbb3b55471376db86bac1f88222f227f9",
+      "exit_code": 1,
+      "textual_merge_clean": false,
+      "conflict_paths": [
+        "docs/PROGRESS.md"
+      ],
+      "raw_report": "feature_gemma4-26b-antirez-quant-into-feature_q2-prefill-recovery.merge-tree.txt",
+      "excludes_uncommitted_work": true
+    },
+    {
+      "source_branch": "feature/glm53-dsa-decode-split",
+      "source_head": "153f6bafef0e39b92c91b783b20a23af2a022d2e",
+      "target": "develop",
+      "target_head": "60686141bbc9af2287b46dc83a7f72703efae45f",
+      "exit_code": 1,
+      "textual_merge_clean": false,
+      "conflict_paths": [
+        ".gitignore",
+        "README.md",
+        "config/glm53-flash-integration-fork-plan.json",
+        "docs/COORDINATION.md",
+        "docs/PROGRESS.md",
+        "include/lie/executor.h",
+        "include/lie/mtp.h",
+        "include/lie/state.h",
+        "src/state_internal.h",
+        "src/state_layout.c",
+        "third_party/README.md"
+      ],
+      "raw_report": "feature_glm53-dsa-decode-split-into-develop.merge-tree.txt",
+      "excludes_uncommitted_work": true
+    },
+    {
+      "source_branch": "feature/glm53-dsa-decode-split",
+      "source_head": "153f6bafef0e39b92c91b783b20a23af2a022d2e",
+      "target": "feature/q2-prefill-recovery",
+      "target_head": "05f7374fbb3b55471376db86bac1f88222f227f9",
+      "exit_code": 1,
+      "textual_merge_clean": false,
+      "conflict_paths": [
+        ".gitignore",
+        "README.md",
+        "config/glm53-flash-integration-fork-plan.json",
+        "docs/COORDINATION.md",
+        "docs/PROGRESS.md",
+        "include/lie/execution.h",
+        "include/lie/executor.h",
+        "include/lie/gguf.h",
+        "include/lie/mtp.h",
+        "include/lie/state.h",
+        "src/gguf.c",
+        "src/state_internal.h",
+        "src/state_layout.c",
+        "third_party/README.md"
+      ],
+      "raw_report": "feature_glm53-dsa-decode-split-into-feature_q2-prefill-recovery.merge-tree.txt",
+      "excludes_uncommitted_work": true
+    },
+    {
+      "source_branch": "feature/gufo-npu-prefill",
+      "source_head": "7feae956bb18e774c75c24177496cc01a09860f0",
+      "target": "develop",
+      "target_head": "60686141bbc9af2287b46dc83a7f72703efae45f",
+      "exit_code": 0,
+      "textual_merge_clean": true,
+      "conflict_paths": [],
+      "raw_report": "feature_gufo-npu-prefill-into-develop.merge-tree.txt",
+      "excludes_uncommitted_work": true
+    },
+    {
+      "source_branch": "feature/gufo-npu-prefill",
+      "source_head": "7feae956bb18e774c75c24177496cc01a09860f0",
+      "target": "feature/q2-prefill-recovery",
+      "target_head": "05f7374fbb3b55471376db86bac1f88222f227f9",
+      "exit_code": 0,
+      "textual_merge_clean": true,
+      "conflict_paths": [],
+      "raw_report": "feature_gufo-npu-prefill-into-feature_q2-prefill-recovery.merge-tree.txt",
+      "excludes_uncommitted_work": true
+    },
+    {
+      "source_branch": "feature/model-config-profiles",
+      "source_head": "e68633611e4675525f538c43a035bff22c8cfee0",
+      "target": "develop",
+      "target_head": "60686141bbc9af2287b46dc83a7f72703efae45f",
+      "exit_code": 0,
+      "textual_merge_clean": true,
+      "conflict_paths": [],
+      "raw_report": "feature_model-config-profiles-into-develop.merge-tree.txt",
+      "excludes_uncommitted_work": true
+    },
+    {
+      "source_branch": "feature/model-config-profiles",
+      "source_head": "e68633611e4675525f538c43a035bff22c8cfee0",
+      "target": "feature/q2-prefill-recovery",
+      "target_head": "05f7374fbb3b55471376db86bac1f88222f227f9",
+      "exit_code": 1,
+      "textual_merge_clean": false,
+      "conflict_paths": [
+        "Makefile",
+        "cmake/BuildTarget.cmake",
+        "docs/PROGRESS.md",
+        "src/server.c"
+      ],
+      "raw_report": "feature_model-config-profiles-into-feature_q2-prefill-recovery.merge-tree.txt",
+      "excludes_uncommitted_work": true
+    },
+    {
+      "source_branch": "feature/npu-compact-roadmap",
+      "source_head": "36b38af72bf35865002e319ae8f7aa84e278c88d",
+      "target": "develop",
+      "target_head": "60686141bbc9af2287b46dc83a7f72703efae45f",
+      "exit_code": 0,
+      "textual_merge_clean": true,
+      "conflict_paths": [],
+      "raw_report": "feature_npu-compact-roadmap-into-develop.merge-tree.txt",
+      "excludes_uncommitted_work": true
+    },
+    {
+      "source_branch": "feature/npu-compact-roadmap",
+      "source_head": "36b38af72bf35865002e319ae8f7aa84e278c88d",
+      "target": "feature/q2-prefill-recovery",
+      "target_head": "05f7374fbb3b55471376db86bac1f88222f227f9",
+      "exit_code": 1,
+      "textual_merge_clean": false,
+      "conflict_paths": [
+        "CMakeLists.txt",
+        "Makefile",
+        "cmake/BuildTarget.cmake",
+        "docs/PROGRESS.md",
+        "docs/reference/STATE.md",
+        "include/lie/chat_history.h",
+        "src/server.c",
+        "src/worker.c",
+        "tests/test_chat_history.c",
+        "third_party/README.md"
+      ],
+      "raw_report": "feature_npu-compact-roadmap-into-feature_q2-prefill-recovery.merge-tree.txt",
+      "excludes_uncommitted_work": true
+    },
+    {
+      "source_branch": "feature/parametric-memory-roadmap",
+      "source_head": "b88cf73d2823a999d9acc10fd92b29ab44ec8ea8",
+      "target": "develop",
+      "target_head": "60686141bbc9af2287b46dc83a7f72703efae45f",
+      "exit_code": 0,
+      "textual_merge_clean": true,
+      "conflict_paths": [],
+      "raw_report": "feature_parametric-memory-roadmap-into-develop.merge-tree.txt",
+      "excludes_uncommitted_work": true
+    },
+    {
+      "source_branch": "feature/parametric-memory-roadmap",
+      "source_head": "b88cf73d2823a999d9acc10fd92b29ab44ec8ea8",
+      "target": "feature/q2-prefill-recovery",
+      "target_head": "05f7374fbb3b55471376db86bac1f88222f227f9",
+      "exit_code": 1,
+      "textual_merge_clean": false,
+      "conflict_paths": [
+        "docs/PROGRESS.md"
+      ],
+      "raw_report": "feature_parametric-memory-roadmap-into-feature_q2-prefill-recovery.merge-tree.txt",
+      "excludes_uncommitted_work": true
+    },
+    {
+      "source_branch": "feature/perf-diagnosis",
+      "source_head": "b7344f790214393bfb784eb9b44f6c92a9398a64",
+      "target": "develop",
+      "target_head": "60686141bbc9af2287b46dc83a7f72703efae45f",
+      "exit_code": 0,
+      "textual_merge_clean": true,
+      "conflict_paths": [],
+      "raw_report": "feature_perf-diagnosis-into-develop.merge-tree.txt",
+      "excludes_uncommitted_work": true
+    },
+    {
+      "source_branch": "feature/qwen36-antirez-quant",
+      "source_head": "b0dce521ae098abf3398c528d341e641128573e4",
+      "target": "develop",
+      "target_head": "60686141bbc9af2287b46dc83a7f72703efae45f",
+      "exit_code": 1,
+      "textual_merge_clean": false,
+      "conflict_paths": [
+        "docs/PROGRESS.md"
+      ],
+      "raw_report": "feature_qwen36-antirez-quant-into-develop.merge-tree.txt",
+      "excludes_uncommitted_work": true
+    },
+    {
+      "source_branch": "feature/qwen36-antirez-quant",
+      "source_head": "b0dce521ae098abf3398c528d341e641128573e4",
+      "target": "feature/q2-prefill-recovery",
+      "target_head": "05f7374fbb3b55471376db86bac1f88222f227f9",
+      "exit_code": 1,
+      "textual_merge_clean": false,
+      "conflict_paths": [
+        "docs/PROGRESS.md"
+      ],
+      "raw_report": "feature_qwen36-antirez-quant-into-feature_q2-prefill-recovery.merge-tree.txt",
+      "excludes_uncommitted_work": true
+    },
+    {
+      "source_branch": "feature/qwen38-antirez-dgxspark",
+      "source_head": "9ae87c22a353a58d74dce9046552ce4667b61a9c",
+      "target": "develop",
+      "target_head": "60686141bbc9af2287b46dc83a7f72703efae45f",
+      "exit_code": 0,
+      "textual_merge_clean": true,
+      "conflict_paths": [],
+      "raw_report": "feature_qwen38-antirez-dgxspark-into-develop.merge-tree.txt",
+      "excludes_uncommitted_work": true
+    },
+    {
+      "source_branch": "feature/qwen38-antirez-dgxspark",
+      "source_head": "9ae87c22a353a58d74dce9046552ce4667b61a9c",
+      "target": "feature/q2-prefill-recovery",
+      "target_head": "05f7374fbb3b55471376db86bac1f88222f227f9",
+      "exit_code": 1,
+      "textual_merge_clean": false,
+      "conflict_paths": [
+        "CMakeLists.txt",
+        "Makefile",
+        "cmake/BuildTarget.cmake",
+        "docs/COORDINATION.md",
+        "docs/PROGRESS.md",
+        "docs/guides/BUILD.md",
+        "include/lie/gguf.h",
+        "include/lie/qwen4exp_config.h",
+        "src/gguf.c",
+        "src/worker.c",
+        "tests/test_qwen4exp_config.c",
+        "tools/walk-bench.inc"
+      ],
+      "raw_report": "feature_qwen38-antirez-dgxspark-into-feature_q2-prefill-recovery.merge-tree.txt",
+      "excludes_uncommitted_work": true
+    },
+    {
+      "source_branch": "feature/sampling-penalties",
+      "source_head": "5d6eb848461f09f2b74e40c24066cad2ce00bb0c",
+      "target": "develop",
+      "target_head": "60686141bbc9af2287b46dc83a7f72703efae45f",
+      "exit_code": 0,
+      "textual_merge_clean": true,
+      "conflict_paths": [],
+      "raw_report": "feature_sampling-penalties-into-develop.merge-tree.txt",
+      "excludes_uncommitted_work": true
+    },
+    {
+      "source_branch": "feature/sampling-penalties",
+      "source_head": "5d6eb848461f09f2b74e40c24066cad2ce00bb0c",
+      "target": "feature/q2-prefill-recovery",
+      "target_head": "05f7374fbb3b55471376db86bac1f88222f227f9",
+      "exit_code": 1,
+      "textual_merge_clean": false,
+      "conflict_paths": [
+        "CHANGELOG.md",
+        "README.md",
+        "docs/PROGRESS.md",
+        "docs/reference/ABI.md"
+      ],
+      "raw_report": "feature_sampling-penalties-into-feature_q2-prefill-recovery.merge-tree.txt",
+      "excludes_uncommitted_work": true
+    },
+    {
+      "source_branch": "feature/actuator-discovery-docs",
+      "source_head": "2e2ee4a91be8fffa086792133b43484314c00662",
+      "target": "develop",
+      "target_head": "60686141bbc9af2287b46dc83a7f72703efae45f",
+      "exit_code": 1,
+      "textual_merge_clean": false,
+      "conflict_paths": [
+        "docs/PROGRESS.md",
+        "docs/reference/HTTP.md"
+      ],
+      "raw_report": "feature_actuator-discovery-docs-into-develop.merge-tree.txt",
+      "excludes_uncommitted_work": true
+    },
+    {
+      "source_branch": "feature/actuator-discovery-docs",
+      "source_head": "2e2ee4a91be8fffa086792133b43484314c00662",
+      "target": "feature/q2-prefill-recovery",
+      "target_head": "05f7374fbb3b55471376db86bac1f88222f227f9",
+      "exit_code": 1,
+      "textual_merge_clean": false,
+      "conflict_paths": [
+        "docs/PROGRESS.md",
+        "docs/reference/HTTP.md"
+      ],
+      "raw_report": "feature_actuator-discovery-docs-into-feature_q2-prefill-recovery.merge-tree.txt",
+      "excludes_uncommitted_work": true
+    },
+    {
+      "source_branch": "feature/eval-yaml",
+      "source_head": "b619831549833336716a017547551cf01fb60951",
+      "target": "develop",
+      "target_head": "60686141bbc9af2287b46dc83a7f72703efae45f",
+      "exit_code": 0,
+      "textual_merge_clean": true,
+      "conflict_paths": [],
+      "raw_report": "feature_eval-yaml-into-develop.merge-tree.txt",
+      "excludes_uncommitted_work": true
+    },
+    {
+      "source_branch": "feature/eval-yaml",
+      "source_head": "b619831549833336716a017547551cf01fb60951",
+      "target": "feature/q2-prefill-recovery",
+      "target_head": "05f7374fbb3b55471376db86bac1f88222f227f9",
+      "exit_code": 0,
+      "textual_merge_clean": true,
+      "conflict_paths": [],
+      "raw_report": "feature_eval-yaml-into-feature_q2-prefill-recovery.merge-tree.txt",
+      "excludes_uncommitted_work": true
+    },
+    {
+      "source_branch": "feature/pi-dynamic-discovery",
+      "source_head": "cec2f872abca1130f5a90030b567520e15d4e7fa",
+      "target": "develop",
+      "target_head": "60686141bbc9af2287b46dc83a7f72703efae45f",
+      "exit_code": 0,
+      "textual_merge_clean": true,
+      "conflict_paths": [],
+      "raw_report": "feature_pi-dynamic-discovery-into-develop.merge-tree.txt",
+      "excludes_uncommitted_work": true
+    },
+    {
+      "source_branch": "feature/pi-dynamic-discovery",
+      "source_head": "cec2f872abca1130f5a90030b567520e15d4e7fa",
+      "target": "feature/q2-prefill-recovery",
+      "target_head": "05f7374fbb3b55471376db86bac1f88222f227f9",
+      "exit_code": 0,
+      "textual_merge_clean": true,
+      "conflict_paths": [],
+      "raw_report": "feature_pi-dynamic-discovery-into-feature_q2-prefill-recovery.merge-tree.txt",
+      "excludes_uncommitted_work": true
+    },
+    {
+      "source_branch": "feature/reactive-completion-plan",
+      "source_head": "0c50a94da80bb235035e5d46edd140fb3adfe79c",
+      "target": "develop",
+      "target_head": "60686141bbc9af2287b46dc83a7f72703efae45f",
+      "exit_code": 1,
+      "textual_merge_clean": false,
+      "conflict_paths": [
+        "docs/BACKEND.md",
+        "docs/INFERENCE-REACTIVE.md",
+        "docs/PROGRESS.md"
+      ],
+      "raw_report": "feature_reactive-completion-plan-into-develop.merge-tree.txt",
+      "excludes_uncommitted_work": true
+    },
+    {
+      "source_branch": "feature/reactive-completion-plan",
+      "source_head": "0c50a94da80bb235035e5d46edd140fb3adfe79c",
+      "target": "feature/q2-prefill-recovery",
+      "target_head": "05f7374fbb3b55471376db86bac1f88222f227f9",
+      "exit_code": 1,
+      "textual_merge_clean": false,
+      "conflict_paths": [
+        "docs/INFERENCE-REACTIVE.md",
+        "docs/PROGRESS.md"
+      ],
+      "raw_report": "feature_reactive-completion-plan-into-feature_q2-prefill-recovery.merge-tree.txt",
+      "excludes_uncommitted_work": true
+    },
+    {
+      "source_branch": "feature/reactive-sequence-policy",
+      "source_head": "290dffa2528a2f29981740e73417200eee05adb9",
+      "target": "develop",
+      "target_head": "60686141bbc9af2287b46dc83a7f72703efae45f",
+      "exit_code": 0,
+      "textual_merge_clean": true,
+      "conflict_paths": [],
+      "raw_report": "feature_reactive-sequence-policy-into-develop.merge-tree.txt",
+      "excludes_uncommitted_work": true
+    },
+    {
+      "source_branch": "feature/reactive-sequence-policy",
+      "source_head": "290dffa2528a2f29981740e73417200eee05adb9",
+      "target": "feature/q2-prefill-recovery",
+      "target_head": "05f7374fbb3b55471376db86bac1f88222f227f9",
+      "exit_code": 1,
+      "textual_merge_clean": false,
+      "conflict_paths": [
+        "CHANGELOG.md",
+        "README.md",
+        "docs/COORDINATION.md",
+        "docs/PROGRESS.md",
+        "docs/development/CORE19-FAILURES.md",
+        "docs/guides/USAGE.md",
+        "src/worker.c",
+        "tests/fake_executor.c",
+        "tests/test_reasoning.c",
+        "tests/test_state_bench_native.c",
+        "tools/state-bench.c"
+      ],
+      "raw_report": "feature_reactive-sequence-policy-into-feature_q2-prefill-recovery.merge-tree.txt",
+      "excludes_uncommitted_work": true
+    },
+    {
+      "source_branch": "feature/terminal-bench-lite",
+      "source_head": "d0f75216a57fbccf85ab9a6bcc8aa61811ae6ebe",
+      "target": "develop",
+      "target_head": "60686141bbc9af2287b46dc83a7f72703efae45f",
+      "exit_code": 1,
+      "textual_merge_clean": false,
+      "conflict_paths": [
+        "docs/BACKEND.md",
+        "docs/COORDINATION.md",
+        "docs/PROGRESS.md",
+        "docs/development/CORE19-FAILURES.md"
+      ],
+      "raw_report": "feature_terminal-bench-lite-into-develop.merge-tree.txt",
+      "excludes_uncommitted_work": true
+    },
+    {
+      "source_branch": "feature/terminal-bench-lite",
+      "source_head": "d0f75216a57fbccf85ab9a6bcc8aa61811ae6ebe",
+      "target": "feature/q2-prefill-recovery",
+      "target_head": "05f7374fbb3b55471376db86bac1f88222f227f9",
+      "exit_code": 1,
+      "textual_merge_clean": false,
+      "conflict_paths": [
+        "docs/COORDINATION.md",
+        "docs/PROGRESS.md",
+        "docs/development/CORE19-FAILURES.md"
+      ],
+      "raw_report": "feature_terminal-bench-lite-into-feature_q2-prefill-recovery.merge-tree.txt",
+      "excludes_uncommitted_work": true
+    }
+  ]
+}

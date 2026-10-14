@@ -1,0 +1,40 @@
+246c8561e17c7cf6709061ecfc01421323ec95d4
+README.md
+docs/COORDINATION.md
+
+1
+README.md
+Auto-merging
+Auto-merging README.md
+
+1
+README.md
+CONFLICT (contents)
+CONFLICT (content): Merge conflict in README.md
+
+1
+docs/BACKEND.md
+Auto-merging
+Auto-merging docs/BACKEND.md
+
+1
+docs/COORDINATION.md
+Auto-merging
+Auto-merging docs/COORDINATION.md
+
+1
+docs/COORDINATION.md
+CONFLICT (contents)
+CONFLICT (content): Merge conflict in docs/COORDINATION.md
+
+1
+docs/PROGRESS.md
+Auto-merging
+Auto-merging docs/PROGRESS.md
+
+1
+docs/archive/REPLAN.md
+Auto-merging
+Auto-merging docs/archive/REPLAN.md
+
+

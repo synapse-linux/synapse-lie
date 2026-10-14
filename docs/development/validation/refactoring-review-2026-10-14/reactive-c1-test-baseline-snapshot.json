@@ -1,0 +1,30 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.reactive-c1-test-baseline.v1",
+  "selection": "reactive-c1-lookahead-on",
+  "scope": "next original-Q2 C1 qualification tests",
+  "lookahead": "ON",
+  "bench": {
+    "path": "evidence/reactive-c1-lookahead-on-product-20261014/synapse-lie-bench",
+    "sha256": "85bbe3798ab881b069298582fcc9e766d10421ec21969e59bdf545bf5eb6e0f1"
+  },
+  "server": {
+    "path": "evidence/reactive-c1-lookahead-on-server-20261014/synapse-lie-server",
+    "sha256": "26fce6b535e0a76df3dfc5c8626f2388230a4ea1ad821928c63d85d264e4bb06"
+  },
+  "pair_receipt": {
+    "path": "evidence/reactive-c1-lookahead-pair-20261014/receipt.json",
+    "sha256": "d261bb144c2846fcd293f4f370ca09bd6b02815bb54c26baf26d34cb7c447f69"
+  },
+  "server_receipt": {
+    "path": "evidence/reactive-c1-lookahead-on-server-20261014/receipt.json",
+    "sha256": "a09f90fce33b3ed196b4d66fea35d436f211f38291b6e051be3007bfa64941ad"
+  },
+  "qualification_receipt": {
+    "path": "evidence/halo-q2-reactive-c1-first-model8k-20261014-r11-resource/offline-audit.json",
+    "sha256": "a3e5e2aead2b42fc1d617c082f63bab7d15da6f95012aeb2bb66f2110c9a2ba8"
+  },
+  "production_default_changed": false,
+  "gpu_admission": false,
+  "future_grant": false
+}

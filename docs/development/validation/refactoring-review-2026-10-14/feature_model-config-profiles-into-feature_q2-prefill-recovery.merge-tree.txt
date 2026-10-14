@@ -1,0 +1,67 @@
+48a31cc4d0ad24596c0fec5ef1e1a9491faaa1bd
+Makefile
+cmake/BuildTarget.cmake
+docs/PROGRESS.md
+src/server.c
+
+1
+CMakeLists.txt
+Auto-merging
+Auto-merging CMakeLists.txt
+
+1
+Makefile
+Auto-merging
+Auto-merging Makefile
+
+1
+Makefile
+CONFLICT (contents)
+CONFLICT (content): Merge conflict in Makefile
+
+1
+README.md
+Auto-merging
+Auto-merging README.md
+
+1
+cmake/BuildTarget.cmake
+Auto-merging
+Auto-merging cmake/BuildTarget.cmake
+
+1
+cmake/BuildTarget.cmake
+CONFLICT (contents)
+CONFLICT (content): Merge conflict in cmake/BuildTarget.cmake
+
+1
+docs/PROGRESS.md
+Auto-merging
+Auto-merging docs/PROGRESS.md
+
+1
+docs/PROGRESS.md
+CONFLICT (contents)
+CONFLICT (content): Merge conflict in docs/PROGRESS.md
+
+1
+docs/guides/BUILD.md
+Auto-merging
+Auto-merging docs/guides/BUILD.md
+
+1
+docs/guides/USAGE.md
+Auto-merging
+Auto-merging docs/guides/USAGE.md
+
+1
+src/server.c
+Auto-merging
+Auto-merging src/server.c
+
+1
+src/server.c
+CONFLICT (contents)
+CONFLICT (content): Merge conflict in src/server.c
+
+

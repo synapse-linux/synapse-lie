@@ -16,6 +16,8 @@ Implementation planning and validation, separate from user benchmarks.
 - [C17 dense sampler — ownership, build controls and qualification](C17-SAMPLING.md).
 - [DS4 directional steering — bank, policy, provider operators and pending GPU gates](STEERING.md).
 - [Shared core semantic event contract](../reference/EVENTS.md).
+- [C17 engine and HTTP refactoring roadmap](REFACTORING-ROADMAP-2026-10-14.md)
+  and [dated source and branch audit](REFACTORING-AUDIT-2026-10-14.md).
 - [Read-only DS4 coverage comparison](DS4-COVERAGE.md).
 - [Long-context prefill: measurements and optimization boundaries](PREFILL-ANALYSIS.md).
 - [Benchmark closure and the 1M context gate](TEST-COVERAGE-LONG-CONTEXT.md).

@@ -1,0 +1,116 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.unmounted-branches-compact.v1",
+  "full_inventory_sha256": "80e76725b69b8565e7c3fdaff5f228894018bc07bea1ec5cd4eb61717f4bd475",
+  "full_inventory_local_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/q2-prefill-recovery/evidence/refactoring-integration-audit-20261014/unmounted-branches.json",
+  "branches": [
+    {
+      "branch": "feature/actuator-discovery-docs",
+      "head": "2e2ee4a91be8fffa086792133b43484314c00662",
+      "contained_by": [],
+      "base_with_develop": "9e793a64d725394ee5763b03dd1f143a4a2d8a6c"
+    },
+    {
+      "branch": "feature/eval-yaml",
+      "head": "b619831549833336716a017547551cf01fb60951",
+      "contained_by": [],
+      "base_with_develop": "ee11c97c3ab10c6a3a976cea5c54aab373aefdc7"
+    },
+    {
+      "branch": "feature/glm53-dsa-direct-topk-checkpoint-20261010",
+      "head": "7ed71814d4eaa2a1836942961af2cb7bc455a54d",
+      "contained_by": [
+        "feature/glm53-dsa-decode-split"
+      ],
+      "base_with_develop": "da66cdfe6d285297718ea73973f550cb61540e3d"
+    },
+    {
+      "branch": "feature/glm53-dsa-tile64x128-checkpoint-20261010",
+      "head": "d46fb5ddd65e1643bc4b2bcabc056e2cdfcae45c",
+      "contained_by": [
+        "feature/glm53-dsa-decode-split"
+      ],
+      "base_with_develop": "da66cdfe6d285297718ea73973f550cb61540e3d"
+    },
+    {
+      "branch": "feature/glm53-flash-antirez",
+      "head": "dbe54cfe695a47ffe633eec3b291561bc5598520",
+      "contained_by": [
+        "feature/glm53-dsa-decode-split"
+      ],
+      "base_with_develop": "da66cdfe6d285297718ea73973f550cb61540e3d"
+    },
+    {
+      "branch": "feature/glm53-kda-block16-checkpoint-20261010",
+      "head": "bec493a43456af3646ff709295ab830e5857731c",
+      "contained_by": [
+        "feature/glm53-dsa-decode-split"
+      ],
+      "base_with_develop": "da66cdfe6d285297718ea73973f550cb61540e3d"
+    },
+    {
+      "branch": "feature/glm53-kyojin-roadmap-checkpoint-20261010",
+      "head": "052e66f16d3d8f3e9fb99b32da2c44c1182f0d84",
+      "contained_by": [
+        "feature/glm53-dsa-decode-split"
+      ],
+      "base_with_develop": "da66cdfe6d285297718ea73973f550cb61540e3d"
+    },
+    {
+      "branch": "feature/glm53-matrix-iq2-157-checkpoint-20261010",
+      "head": "83162ed75f8115a3bcec5a1f0d8d02817ba37ca3",
+      "contained_by": [
+        "feature/glm53-dsa-decode-split"
+      ],
+      "base_with_develop": "da66cdfe6d285297718ea73973f550cb61540e3d"
+    },
+    {
+      "branch": "feature/glm53-matrix-iq2-checkpoint-20261010",
+      "head": "b8ecb1b9ba0268a00499e306ea9541b3af840617",
+      "contained_by": [
+        "feature/glm53-dsa-decode-split"
+      ],
+      "base_with_develop": "da66cdfe6d285297718ea73973f550cb61540e3d"
+    },
+    {
+      "branch": "feature/glm53-native-moe-bm256-checkpoint-20261010",
+      "head": "e7bc3b985bf64bb7c9b946c3a65983e9c6f49392",
+      "contained_by": [
+        "feature/glm53-dsa-decode-split"
+      ],
+      "base_with_develop": "da66cdfe6d285297718ea73973f550cb61540e3d"
+    },
+    {
+      "branch": "feature/glm53-native-moe-q2down-bm256-checkpoint-20261010",
+      "head": "a6e3ea9644084b9228f760f8672087aa2ad5b3c8",
+      "contained_by": [
+        "feature/glm53-dsa-decode-split"
+      ],
+      "base_with_develop": "da66cdfe6d285297718ea73973f550cb61540e3d"
+    },
+    {
+      "branch": "feature/pi-dynamic-discovery",
+      "head": "cec2f872abca1130f5a90030b567520e15d4e7fa",
+      "contained_by": [],
+      "base_with_develop": "9e793a64d725394ee5763b03dd1f143a4a2d8a6c"
+    },
+    {
+      "branch": "feature/reactive-completion-plan",
+      "head": "0c50a94da80bb235035e5d46edd140fb3adfe79c",
+      "contained_by": [],
+      "base_with_develop": "9e793a64d725394ee5763b03dd1f143a4a2d8a6c"
+    },
+    {
+      "branch": "feature/reactive-sequence-policy",
+      "head": "290dffa2528a2f29981740e73417200eee05adb9",
+      "contained_by": [],
+      "base_with_develop": "60686141bbc9af2287b46dc83a7f72703efae45f"
+    },
+    {
+      "branch": "feature/terminal-bench-lite",
+      "head": "d0f75216a57fbccf85ab9a6bcc8aa61811ae6ebe",
+      "contained_by": [],
+      "base_with_develop": "9e793a64d725394ee5763b03dd1f143a4a2d8a6c"
+    }
+  ]
+}

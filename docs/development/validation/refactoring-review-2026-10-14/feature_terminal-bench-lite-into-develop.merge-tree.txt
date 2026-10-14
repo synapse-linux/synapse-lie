@@ -1,0 +1,52 @@
+53aa07084a7a5276895a25a7a364ed4bd27b5c04
+docs/BACKEND.md
+docs/COORDINATION.md
+docs/PROGRESS.md
+docs/development/CORE19-FAILURES.md
+
+1
+docs/BACKEND.md
+Auto-merging
+Auto-merging docs/BACKEND.md
+
+1
+docs/BACKEND.md
+CONFLICT (contents)
+CONFLICT (content): Merge conflict in docs/BACKEND.md
+
+1
+docs/COORDINATION.md
+Auto-merging
+Auto-merging docs/COORDINATION.md
+
+1
+docs/COORDINATION.md
+CONFLICT (contents)
+CONFLICT (content): Merge conflict in docs/COORDINATION.md
+
+1
+docs/PROGRESS.md
+Auto-merging
+Auto-merging docs/PROGRESS.md
+
+1
+docs/PROGRESS.md
+CONFLICT (contents)
+CONFLICT (content): Merge conflict in docs/PROGRESS.md
+
+1
+docs/development/CORE19-FAILURES.md
+Auto-merging
+Auto-merging docs/development/CORE19-FAILURES.md
+
+1
+docs/development/CORE19-FAILURES.md
+CONFLICT (contents)
+CONFLICT (add/add): Merge conflict in docs/development/CORE19-FAILURES.md
+
+1
+docs/guides/BENCHMARKS.md
+Auto-merging
+Auto-merging docs/guides/BENCHMARKS.md
+
+

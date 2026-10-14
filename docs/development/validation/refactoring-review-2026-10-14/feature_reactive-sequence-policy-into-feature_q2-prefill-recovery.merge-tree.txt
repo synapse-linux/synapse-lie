@@ -1,0 +1,169 @@
+770976215dbfd256ca8c11e1587d52085b4e5838
+CHANGELOG.md
+README.md
+docs/COORDINATION.md
+docs/PROGRESS.md
+docs/development/CORE19-FAILURES.md
+docs/guides/USAGE.md
+src/worker.c
+tests/fake_executor.c
+tests/test_reasoning.c
+tests/test_state_bench_native.c
+tools/state-bench.c
+
+1
+CHANGELOG.md
+Auto-merging
+Auto-merging CHANGELOG.md
+
+1
+CHANGELOG.md
+CONFLICT (contents)
+CONFLICT (content): Merge conflict in CHANGELOG.md
+
+1
+CMakeLists.txt
+Auto-merging
+Auto-merging CMakeLists.txt
+
+1
+README.md
+Auto-merging
+Auto-merging README.md
+
+1
+README.md
+CONFLICT (contents)
+CONFLICT (content): Merge conflict in README.md
+
+1
+docs/BACKEND.md
+Auto-merging
+Auto-merging docs/BACKEND.md
+
+1
+docs/COORDINATION.md
+Auto-merging
+Auto-merging docs/COORDINATION.md
+
+1
+docs/COORDINATION.md
+CONFLICT (contents)
+CONFLICT (content): Merge conflict in docs/COORDINATION.md
+
+1
+docs/PROGRESS.md
+Auto-merging
+Auto-merging docs/PROGRESS.md
+
+1
+docs/PROGRESS.md
+CONFLICT (contents)
+CONFLICT (content): Merge conflict in docs/PROGRESS.md
+
+1
+docs/development/CORE19-FAILURES.md
+Auto-merging
+Auto-merging docs/development/CORE19-FAILURES.md
+
+1
+docs/development/CORE19-FAILURES.md
+CONFLICT (contents)
+CONFLICT (content): Merge conflict in docs/development/CORE19-FAILURES.md
+
+1
+docs/guides/USAGE.md
+Auto-merging
+Auto-merging docs/guides/USAGE.md
+
+1
+docs/guides/USAGE.md
+CONFLICT (contents)
+CONFLICT (content): Merge conflict in docs/guides/USAGE.md
+
+1
+docs/reference/ABI.md
+Auto-merging
+Auto-merging docs/reference/ABI.md
+
+1
+docs/reference/METRICS.md
+Auto-merging
+Auto-merging docs/reference/METRICS.md
+
+1
+docs/reference/STATE.md
+Auto-merging
+Auto-merging docs/reference/STATE.md
+
+1
+include/lie/core.h
+Auto-merging
+Auto-merging include/lie/core.h
+
+1
+src/server.c
+Auto-merging
+Auto-merging src/server.c
+
+1
+src/worker.c
+Auto-merging
+Auto-merging src/worker.c
+
+1
+src/worker.c
+CONFLICT (contents)
+CONFLICT (content): Merge conflict in src/worker.c
+
+1
+tests/bench_executor.c
+Auto-merging
+Auto-merging tests/bench_executor.c
+
+1
+tests/fake_executor.c
+Auto-merging
+Auto-merging tests/fake_executor.c
+
+1
+tests/fake_executor.c
+CONFLICT (contents)
+CONFLICT (content): Merge conflict in tests/fake_executor.c
+
+1
+tests/test_openai_http.c
+Auto-merging
+Auto-merging tests/test_openai_http.c
+
+1
+tests/test_reasoning.c
+Auto-merging
+Auto-merging tests/test_reasoning.c
+
+1
+tests/test_reasoning.c
+CONFLICT (contents)
+CONFLICT (content): Merge conflict in tests/test_reasoning.c
+
+1
+tests/test_state_bench_native.c
+Auto-merging
+Auto-merging tests/test_state_bench_native.c
+
+1
+tests/test_state_bench_native.c
+CONFLICT (contents)
+CONFLICT (add/add): Merge conflict in tests/test_state_bench_native.c
+
+1
+tools/state-bench.c
+Auto-merging
+Auto-merging tools/state-bench.c
+
+1
+tools/state-bench.c
+CONFLICT (contents)
+CONFLICT (content): Merge conflict in tools/state-bench.c
+
+

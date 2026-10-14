@@ -1,0 +1,135 @@
+<!-- SPDX-License-Identifier: MIT -->
+
+# C17 engine and HTTP refactoring roadmap
+
+This roadmap covers source complexity, ownership and the one-engine rule for
+bench and server. It starts from the [source audit](REFACTORING-AUDIT-2026-10-14.md),
+which is a dated inspection of the Q2 worktree. The current local integration
+base is `develop` at `5e4e82bf`, including the [corrected GLM provider](../GLM53-CORE-INTEGRATION.md).
+The current reactive lookahead selection is a **test baseline**, not a change
+to the production default. Numerical and task qualification retain their own
+gates. Each phase below is a reviewable source change, not a request to launch
+a GPU job or publish a release.
+
+## Architecture to preserve
+
+```text
+OpenAI HTTP ─┐
+             ├─ request normalization ─ lie_core ─ model-family executor ─ HIP/CUDA
+direct bench ┘                         │
+Actuator ───── core snapshots/metrics ┘
+```
+
+The C17 core owns admission, reactive scheduling, cancellation, output credit,
+KV/cache policy, MTP/vision lifecycle and observations. OpenAI HTTP owns wire
+syntax, request/response compatibility and streaming. Actuator reads core
+snapshots and controls explicitly admitted runtime settings. Bench chooses
+inputs and records results. The model-family executor owns topology and tensor
+binding; device modules own numerical execution. These are boundaries, not
+independent engines or a general-purpose callback framework.
+
+## Ordered work
+
+| Phase | Source change | Required result before the next phase |
+| --- | --- | --- |
+| 0. Inventory and invariants | Record the current `lie_core_request` path, connection/job/record ownership, preparation tickets, output publication and Gufo call map. Capture the present bench/server feature matrix and baseline build/test times. | Each mutable state has one named owner and a documented acquire/retire transition. The audit names intentionally different raw-ID and chat-template inputs. No speculative “duplicate” removal. |
+| 0a. Consolidate completed work | Use the [cross-branch review](REFACTORING-AUDIT-2026-10-14.md#cross-branch-integration-review) to select functional slices. Separate committed changes from working-tree changes and distinguish existing source from missing Git ancestry. Preserve failed experiments and frozen baselines outside the selected product. | One identified integration base, a source hash for each selected slice, explicit dependency order and a resolved conflict review. A clean textual merge is not acceptance. GLM is integrated with its selected profile; negative experiments stay opt-in. CUDA, Q2 and NPU require separate review. |
+| 0b. Define engine-to-kernel selection | Establish the [typed selection contract](#engine-to-kernel-contract) before importing further numerical variants. Give model binding, policy resolution and numerical launch distinct owners. Centralize applicability rules and expose the resolved plan through the shared core. | The tensor catalog, requested policy, compiled support, selected implementation and actual launch can be reconciled. Benchmark and server use the same resolver. Existing fallback bounds remain effective until a replacement is qualified. |
+| 1. Separate HTTP protocols | Keep libuv listener/connection ownership in `server.c`. Bring the reviewed Q2 OpenAI, Actuator and URL modules into this integration base, then narrow their C interfaces. Next move OpenAI admission and response projection into their own C modules; then move Actuator metric publication and control parsing. Shrink `server_internal.h` to opaque handles and narrow accessors instead of exporting all `connection` and `server` fields. Make metric type/unit metadata authoritative in `lie_metrics`, so `monitor.c` does not maintain a second name-to-type list; the current duplicate missed three preparation counters. | Identical status, headers, JSON/SSE bytes, query decoding, management/API port separation and connection shutdown under focused HTTP tests. Monitor accepts all exported metric types without a manual name update. No per-request heap object or virtual dispatch added just for routing. Current `develop` still has monolithic `server.c`. The route split and focused host tests exist only in the uncommitted Q2 worktree; the private header and metric-type list remain broad or duplicated. |
+| 2. One reactive request contract | Define a small C17 lifecycle used by HTTP clients: validated request -> core job/record -> event/credit -> confirmed output -> cancellation or completion -> release. Reuse `lie_core`, `lie_flow`, `lie_records` and existing worker events. Make a single implementation of backpressure, timeout/cancellation and terminal publication; Chat and Responses adapt only their wire representation. Keep Actuator outside this request stream. | One state/ownership table; no duplicated event loop for Chat and Responses; cancellation and slow-client tests establish exactly-once release. The interface is coarse per request/event, never a Spring-like dynamic object graph or per-token callback chain. |
+| 3. Bench/server engine parity | Resolve defaults, capability gates and resource bounds in one C17 core configuration profile. Both frontends submit the same normalized `lie_core_request` and use the same job-event interface for matching input semantics. Add a feature matrix covering KV/cache, MTP, concurrency, vision, loop/reasoning and state restore. Label direct provider suites as numerical diagnostics. GLM now links the same core into both products, while model behavior still needs qualification. | For matched physical IDs and settings, bench and server report the same core options, confirmed IDs, finish reason, state and retirement. Explicit differences (chat template, HTTP streaming, raw-ID benchmarks) are visible in run identity. No feature is accepted on only one client. |
+| 4. Simplify the reactive owner | Break `lie_owner_step()` into owner-only admission, preparation, numerical dispatch and completion operations with explicit ticket/frontier transitions. Keep one `lie_job` and one owner thread. Profile the repeated preparation progress/snapshot, core/store snapshots, slot gate locks and steering-boundary checks. Retain progress required for I/O retirement; publish accounting only when it changes if measurement justifies it. | Cancellation before/after numerical admission, late completion, cache restore and output credit preserve existing behavior under focused ASan/UBSan tests. Host control time and PP/TG are measured separately; no performance claim from removed lines alone. |
+| 5. Shared state and features | Keep model-neutral KV/cache layout, persistence and concurrency in `src/state`/`src/engine`; put model-specific codecs/topology in `src/models/<family>`. Keep MTP and vision admission/lifecycle shared, while predictor/encoder math and tensor maps remain family-specific. Introduce a capability table selected once at model load, with coarse forward/state operations. GLM is now a second family in the common core; its unsupported cache/tool/vision modes refuse explicitly. | A second family can reuse admission, KV policy, MTP/vision lifecycle and HTTP without copying those modules. Existing Qwen state and cache semantics remain byte/ID compatible; no dispatch per scalar or tensor element. |
+| 5a. Migrate numerical dispatch to owned modules | Apply phase 0b to one operator family at a time: projection, attention, indexer, recurrent layer and routed experts. Move retained launchers and kernels out of source-text replacement recipes into owned HIP/CUDA targets. Keep architecture-specific tuning separate from model topology. | One source owner and one selection rule for each operator variant. A path witness or GPU trace proves the intended kernel launches. Inapplicable shapes reject or fall back explicitly. A compiled kernel or standalone fixture alone does not qualify the model path. |
+| 6. Retire Gufo responsibility by responsibility | Complete the owned C17 model binder and session executor, then replace remaining Gufo reader/model, forward, sampler/template, state and vision calls. HIP/CUDA modules keep kernels, streams and launches behind a narrow C ABI. Remove an upstream call and its link dependency only after that selected end-to-end path passes its acceptance gate. | The product path performs original-weight prefill/decode, state, vision/MTP as supported and cancellation without Gufo `Model`, `Session` or whole-engine libraries. Preserve MIT SPDX/provenance for independently ported kernels. No CPU model-forward fallback. |
+| 7. Build and public contracts | Remove obsolete options/headers after callers migrate. Keep generic core headers free of Qwen/Gufo types. Simplify CMake target groups, update README, `docs/PROGRESS.md`, ABI/state/metrics contracts and build provenance. | Build graph has one source owner per feature, no stale product Gufo link, and docs describe observed behavior rather than intended behavior. |
+
+## How each change is accepted
+
+1. State one invariant and one source owner before editing. Keep each patch to
+   one boundary: routing, request lifecycle, core owner, state codec or numerical
+   provider. Avoid a large directory move mixed with behavioral changes.
+2. Check the existing tests that exercise that boundary. For parser, lifetime
+   or metric changes, run focused CTest and ASan/UBSan. Compare OpenAI/Actuator
+   status and payloads, SSE order, cancellation, process/FD retirement and
+   confirmed output. Preserve failing command exits in local evidence.
+3. Measure developer and runtime effects independently: touched lines/files,
+   incremental build time, host control time/lock waits, HTTP latency, model
+   prefill and decode. A source split improves navigability even when t/s does
+   not move; a runtime optimization needs matched performance evidence.
+4. Use the GPU/model coordination protocol in `docs/COORDINATION.md` for any
+   original-weight or device measurement. CPU fixtures never establish model
+   quality, numerical parity or GPU performance. A failed gate stops that
+   slice and keeps the last qualified path selected.
+
+## Engine-to-kernel contract
+
+The source review found real selection drift in the CUDA branch and an
+original-type binding failure in the GLM history. This work is therefore an
+early architectural requirement, not just another test at the end.
+
+1. **Describe the operation with actual types.** The model binder supplies
+   tensor role, GGUF storage type, dimensions, strides and layout. The numerical
+   plan separately declares activation, output and accumulation types. A model
+   filename containing Q2 is never a dispatch type. Include phase, batch/chunk,
+   mask, tail, split geometry, device architecture and workspace bounds.
+2. **Resolve policy once in C17.** One resolver combines the model's supported
+   operations, the built backend and the selected profile. Frontends supply
+   request settings; they do not set independent kernel defaults. Resolve
+   static bindings at load and dynamic shapes when a chunk/cohort plan changes.
+   Keep generation, current bounds and completion checks at execution boundaries.
+3. **Declare numerical variants in one place.** Use a bounded, typed table of
+   stable operation/variant IDs, applicability rules, required scratch and
+   launch functions. Generate or validate build metadata from that declaration.
+   HIP/CUDA modules expose a narrow C ABI. Function pointers are suitable for
+   coarse operation selection; resolve them before the inner numerical loop.
+4. **Explain the selected path.** Retain requested policy, compiled support,
+   selected variant and fallback/refusal reason as separate fields. Include a
+   plan identity in bench results and Actuator snapshots. Aggregate launch
+   observations per operator/phase; keep detailed tracing opt-in. Do not add a
+   host synchronization, allocation or JSON log to every token/kernel launch.
+5. **Bind state to numerical policy.** Preserve state/cache identity when
+   precision, layout or state semantics require separation. A profile change
+   must not silently reuse an incompatible checkpoint. Reuse existing state
+   identity machinery instead of inventing a second cache manager.
+6. **Qualify the reached path.** Cover valid and invalid type/shape combinations,
+   partial chunks, sparse masks, empty splits and backend limitations. Then use
+   a bounded original-model witness to check the actual launch from both core
+   clients. Measure numeric error, task behavior and cost separately. A return
+   code, symbol in an object, or build-info option is insufficient by itself.
+
+For example, the current Q2 residual-WMMA recipe has an explicit 16K geometry
+bound and retains scalar F32 fallback. Its enabled build option must not be
+reported as proof that every context uses WMMA. The correct result for a
+nonmatching context is the selected fallback with its reason, until a different
+bound has its own source and qualification. Historical 32K fixture evidence
+does not silently extend this recipe.
+
+## Integration order after the review
+
+GLM source integration is committed locally on `develop` as `5e4e82bf`; bench
+and server compile against the same core. The [receipt](validation/glm53-core-integration-2026-10-14.json)
+records host, sanitizer and HIP build checks. It does not qualify an original
+GLM model request, complete HTTP/tool/cache behavior or a throughput change.
+The older `feature/glm53-dsa-decode-split` worktree remains clean at its source
+head; future GLM work starts from updated `develop` to retain these ABI fixes.
+The directly requested GLM merge was completed ahead of packages A–D; those
+packages remain the next refactoring sequence.
+
+| Order | Reviewable delivery | Acceptance boundary |
+| --- | --- | --- |
+| A | Port the existing Actuator discovery correction `2e2ee4a9` into `src/http/actuator.c`. | Distinct `llm-prefill` and `monitor` links; preserve API/management port separation. The source split retained the old mapping defect. |
+| B | Import the committed startup YAML loader from `56059b06`/`e6863361` as the basis of common core profile resolution. | The parser's local Debug and ASan/UBSan probes pass, including current Q2 headers. Wire the same normalized profile into bench and server; keep uncommitted model switching outside this slice. |
+| C | Reconcile the tool-history fix `5d6eb848` with its already-present Q2 source. Adapt Point queue timing `ebe279cd` to the extracted owner. | Preserve exact argument bytes and ABI. Queue time remains distinct from executor PP/TG. Do not reapply equivalent source or copy the older monolithic worker. |
+| D | Finish HTTP separation and shared reactive request lifecycle; introduce phase 0b's typed numerical plan alongside it. | Narrow private HTTP interfaces, one cancellation/credit/terminal lifecycle, one profile and kernel resolver. Keep current source and device ownership boundaries. |
+| E | Integrate one model-family provider at a time into that core. GLM's frozen benchmark-core product path is replaced by the canonical bench/server build in `5e4e82bf`. | Recheck GLM with original weights and a bounded HTTP request against the integrated ABI. CUDA's owner is completing corrections before a separate merge and qualification. |
+| F | Add optional model switching, compaction and NPU execution after their outstanding gates. | Switching drains borrowed worker state; compact preserves necessary history and fits the real tokenizer; NPU reaches the server path and has explicit numeric/quality acceptance. Optional features remain independently selectable. |
+
+Documentation and offline conversion recipes can be reconciled separately;
+they do not establish support for a new model family. The GLM merge was
+separately requested and completed; the source review alone grants no GPU
+window or deployment. The roadmap remains open: HTTP route splitting exists
+in the Q2 worktree only. Shared request lifecycle, unified numerical selection
+and Gufo model/session retirement still require implementation. Phase 2
+supplies the requested reactive framework structure using existing C17 core
+primitives and bounded, explicit ownership.

@@ -1,0 +1,51 @@
+{
+  "schema": "synapse-lie.refactoring-integration-review.v1",
+  "reviewed_utc": "2026-10-14T01:31:15.156307+00:00",
+  "worktrees": 19,
+  "committed_tree_previews": 38,
+  "clean_textual_previews": 15,
+  "conflicting_textual_previews": 23,
+  "profile_fixture_final_passed": true,
+  "fresh_model_or_gpu_tests": false,
+  "actual_merge_performed": false,
+  "other_owner_files_modified": false,
+  "source_hash_changes_since_review_snapshot": [],
+  "head_changes_since_review_snapshot": [],
+  "missing_local_doc_links": [],
+  "doc_trailing_whitespace": [],
+  "diff_check_exit": 0,
+  "scope_limit": "Architectural/source and integration-readiness audit; not exhaustive numerical code review or qualification of merged runtime. Previews exclude dirty work.",
+  "prioritized_slices": [
+    {
+      "commit": "2e2ee4a9",
+      "decision": "adapt_existing_actuator_fix_to_extracted_module"
+    },
+    {
+      "commits": [
+        "56059b06",
+        "e6863361"
+      ],
+      "decision": "startup_yaml_loader_ready_for_shared_profile_integration_not_model_switching"
+    },
+    {
+      "commit": "5d6eb848",
+      "decision": "reconcile_already_present_source_and_ancestry"
+    },
+    {
+      "commit": "ebe279cd",
+      "decision": "adapt_queue_clock_to_current_owner_before_acceptance"
+    }
+  ],
+  "hold_whole_runtime_merges": [
+    "feature/glm53-dsa-decode-split",
+    "feature/qwen38-antirez-dgxspark",
+    "feature/npu-compact-roadmap",
+    "feature/gufo-npu-prefill",
+    "feature/model-config-profiles dirty switching",
+    "feature/q2-prefill-recovery dirty full product"
+  ],
+  "documents": {
+    "docs/development/REFACTORING-AUDIT-2026-10-14.md": "7283927eef876cde4dc5c6977c7dad54b1baf73dee9a425e6fef509be46552ac",
+    "docs/development/REFACTORING-ROADMAP-2026-10-14.md": "df872be0d98e7fe22a1fbd8a0b507faa620550c1180e4fdc4b90786c981f2531"
+  }
+}

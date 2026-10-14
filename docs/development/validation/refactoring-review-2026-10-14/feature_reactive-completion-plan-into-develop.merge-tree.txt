@@ -1,0 +1,36 @@
+5de16d903537ca20e787b0b38d6a269a7d8d8c07
+docs/BACKEND.md
+docs/INFERENCE-REACTIVE.md
+docs/PROGRESS.md
+
+1
+docs/BACKEND.md
+Auto-merging
+Auto-merging docs/BACKEND.md
+
+1
+docs/BACKEND.md
+CONFLICT (contents)
+CONFLICT (content): Merge conflict in docs/BACKEND.md
+
+1
+docs/INFERENCE-REACTIVE.md
+Auto-merging
+Auto-merging docs/INFERENCE-REACTIVE.md
+
+1
+docs/INFERENCE-REACTIVE.md
+CONFLICT (contents)
+CONFLICT (content): Merge conflict in docs/INFERENCE-REACTIVE.md
+
+1
+docs/PROGRESS.md
+Auto-merging
+Auto-merging docs/PROGRESS.md
+
+1
+docs/PROGRESS.md
+CONFLICT (contents)
+CONFLICT (content): Merge conflict in docs/PROGRESS.md
+
+

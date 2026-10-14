@@ -1,0 +1,124 @@
+4b83c984f4593b0f36e53d11583a9d9633a290fc
+.gitignore
+README.md
+config/glm53-flash-integration-fork-plan.json
+docs/COORDINATION.md
+docs/PROGRESS.md
+include/lie/executor.h
+include/lie/mtp.h
+include/lie/state.h
+src/state_internal.h
+src/state_layout.c
+third_party/README.md
+
+1
+.gitignore
+Auto-merging
+Auto-merging .gitignore
+
+1
+.gitignore
+CONFLICT (contents)
+CONFLICT (content): Merge conflict in .gitignore
+
+1
+README.md
+Auto-merging
+Auto-merging README.md
+
+1
+README.md
+CONFLICT (contents)
+CONFLICT (content): Merge conflict in README.md
+
+1
+config/glm53-flash-integration-fork-plan.json
+Auto-merging
+Auto-merging config/glm53-flash-integration-fork-plan.json
+
+1
+config/glm53-flash-integration-fork-plan.json
+CONFLICT (contents)
+CONFLICT (content): Merge conflict in config/glm53-flash-integration-fork-plan.json
+
+1
+docs/COORDINATION.md
+Auto-merging
+Auto-merging docs/COORDINATION.md
+
+1
+docs/COORDINATION.md
+CONFLICT (contents)
+CONFLICT (content): Merge conflict in docs/COORDINATION.md
+
+1
+docs/PROGRESS.md
+Auto-merging
+Auto-merging docs/PROGRESS.md
+
+1
+docs/PROGRESS.md
+CONFLICT (contents)
+CONFLICT (content): Merge conflict in docs/PROGRESS.md
+
+1
+include/lie/executor.h
+Auto-merging
+Auto-merging include/lie/executor.h
+
+1
+include/lie/executor.h
+CONFLICT (contents)
+CONFLICT (add/add): Merge conflict in include/lie/executor.h
+
+1
+include/lie/mtp.h
+Auto-merging
+Auto-merging include/lie/mtp.h
+
+1
+include/lie/mtp.h
+CONFLICT (contents)
+CONFLICT (add/add): Merge conflict in include/lie/mtp.h
+
+1
+include/lie/state.h
+Auto-merging
+Auto-merging include/lie/state.h
+
+1
+include/lie/state.h
+CONFLICT (contents)
+CONFLICT (add/add): Merge conflict in include/lie/state.h
+
+1
+src/state_internal.h
+Auto-merging
+Auto-merging src/state_internal.h
+
+1
+src/state_internal.h
+CONFLICT (contents)
+CONFLICT (add/add): Merge conflict in src/state_internal.h
+
+1
+src/state_layout.c
+Auto-merging
+Auto-merging src/state_layout.c
+
+1
+src/state_layout.c
+CONFLICT (contents)
+CONFLICT (add/add): Merge conflict in src/state_layout.c
+
+1
+third_party/README.md
+Auto-merging
+Auto-merging third_party/README.md
+
+1
+third_party/README.md
+CONFLICT (contents)
+CONFLICT (content): Merge conflict in third_party/README.md
+
+

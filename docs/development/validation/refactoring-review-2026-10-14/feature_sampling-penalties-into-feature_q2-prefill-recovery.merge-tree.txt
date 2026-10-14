@@ -1,0 +1,52 @@
+d022d0b3b312fd3546d97ee118efb247da60cd39
+CHANGELOG.md
+README.md
+docs/PROGRESS.md
+docs/reference/ABI.md
+
+1
+CHANGELOG.md
+Auto-merging
+Auto-merging CHANGELOG.md
+
+1
+CHANGELOG.md
+CONFLICT (contents)
+CONFLICT (content): Merge conflict in CHANGELOG.md
+
+1
+CMakeLists.txt
+Auto-merging
+Auto-merging CMakeLists.txt
+
+1
+README.md
+Auto-merging
+Auto-merging README.md
+
+1
+README.md
+CONFLICT (contents)
+CONFLICT (content): Merge conflict in README.md
+
+1
+docs/PROGRESS.md
+Auto-merging
+Auto-merging docs/PROGRESS.md
+
+1
+docs/PROGRESS.md
+CONFLICT (contents)
+CONFLICT (content): Merge conflict in docs/PROGRESS.md
+
+1
+docs/reference/ABI.md
+Auto-merging
+Auto-merging docs/reference/ABI.md
+
+1
+docs/reference/ABI.md
+CONFLICT (contents)
+CONFLICT (content): Merge conflict in docs/reference/ABI.md
+
+

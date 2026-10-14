@@ -1,0 +1,23 @@
+{
+  "scope": "Source inspection only; no HTTP or GPU execution",
+  "source": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/q2-prefill-recovery/src/http/actuator.c",
+  "sha256": "2ddbdd3531b1235cd838992cbf24e9a86e3ead4b14abee19cae527cb21195665",
+  "name_count": 10,
+  "path_count": 11,
+  "effective_links": {
+    "self": "/actuator",
+    "health": "/actuator/health",
+    "liveness": "/actuator/health/liveness",
+    "readiness": "/actuator/health/readiness",
+    "info": "/actuator/info",
+    "metrics": "/actuator/metrics",
+    "metrics-requiredMetricName": "/actuator/metrics/{requiredMetricName}",
+    "prometheus": "/actuator/prometheus",
+    "llm": "/actuator/llm",
+    "monitor": "/actuator/llm/prefill"
+  },
+  "unreferenced_paths": [
+    "/monitor"
+  ],
+  "existing_fix_commit": "2e2ee4a91be8fffa086792133b43484314c00662"
+}
