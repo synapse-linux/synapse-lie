@@ -1,14 +1,29 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## HTTP response projection is independent of transport state — October 14, 2026
+
+`src/http/response.c` now accepts only status, content type, body and error
+fields. It formats headers and JSON without `server_internal.h`, libuv handles
+or connection fields. `server.c` performs the one final-response handoff:
+transport state checks, optional live-wire decoration, response telemetry,
+write and close. The status and security-header template is byte-identical to
+the previous source.
+
+The full host build passes. Focused HTTP, OpenAI, metrics, semantic, stored and
+reactive tests pass 26/26 in normal and ASan/UBSan builds. The clean-`develop`
+`core-semantic-events` failure remains excluded. No GPU run or HTTP latency
+measurement was made; the wider OpenAI lifecycle still borrows the private
+connection layout.
+
 ## HTTP response projection has one shared source module — October 14, 2026
 
 `src/http/response.c` now owns the shared HTTP status reason, JSON error body,
 header formatting, bounded text append and final response assembly used by
 OpenAI and Actuator. `server.c` still owns libuv writes, connection closure and
 response timing. The moved bodies match their previous source; protocol and
-ownership behavior are unchanged. The new module still borrows the private
-connection layout, so the opaque transport boundary remains open.
+ownership behavior were unchanged in the initial source split. A subsequent
+boundary change removes that private-layout dependency from this module.
 
 The full host build passes. Focused HTTP, OpenAI, metrics, semantic, stored and
 reactive tests pass 26/26 in normal and ASan/UBSan builds. The older

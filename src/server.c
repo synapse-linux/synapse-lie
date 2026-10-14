@@ -14,6 +14,7 @@
 #include "http/openai_choices.h"
 #include "http/openai_single.h"
 #include "http/openai_route_api.h"
+#include "http/response.h"
 #include "http/stored_lifecycle.h"
 #include "http/output_policy.h"
 #include "http/actuator_api.h"
@@ -82,6 +83,52 @@ void lie_http_queue_write(connection *c, char *owned, size_t bytes, int kind) {
     lie_http_close_connection(c);
     lie_http_event_release(c);
   }
+}
+void lie_http_respond(connection *c, int code, const char *type,
+                      const char *body) {
+  if (c->responded || uv_is_closing((uv_handle_t *)&c->tcp))
+    return;
+  c->responded = true;
+  uv_read_stop((uv_stream_t *)&c->tcp);
+  if (!body || strlen(body) > MAX_RESPONSE) {
+    code = 500;
+    type = "application/json";
+    body = "{\"error\":\"response_unavailable\"}";
+  }
+  char *decorated = NULL;
+  if (code == 200 && c->request_id[0] && !strcmp(type, "application/json")) {
+    decorated = lie_http_decorate_wire(c, strdup(body), false);
+    if (decorated)
+      body = decorated;
+  }
+  size_t bytes = 0;
+  char *response = lie_http_response_format(code, type, body, &bytes);
+  free(decorated);
+  if (!response) {
+    lie_http_close_connection(c);
+    return;
+  }
+  lie_http_record_response(c, code);
+  lie_http_queue_write(c, response, bytes, WRITE_FINAL);
+}
+void lie_http_error_parameter(connection *c, int code, const char *key,
+                              const char *message, const char *parameter) {
+  char *body = lie_http_error_body(code, key, message, parameter);
+  lie_http_respond(c, code, "application/json", body);
+  free(body);
+}
+void lie_http_error_detail(connection *c, int code, const char *key,
+                           const char *message) {
+  lie_http_error_parameter(c, code, key, message, NULL);
+}
+void lie_http_error_response(connection *c, int code, const char *key) {
+  lie_http_error_detail(c, code, key, lie_http_status_reason(code));
+}
+void lie_http_job_error(connection *c, const lie_job_info *info) {
+  bool invalid = info->finish == LIE_FINISH_INVALID;
+  lie_http_error_detail(c, invalid ? 400 : 503,
+                        invalid ? "invalid_request" : "inference_failed",
+                        info->error[0] ? info->error : "inference_failed");
 }
 uint32_t lie_http_output_policy_limit(server *s) {
   return lie_http_worker_output_policy_limit(s->worker);
