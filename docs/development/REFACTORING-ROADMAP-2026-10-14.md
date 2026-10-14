@@ -362,6 +362,16 @@ this slice alone does not complete phase 0b.
 The native core bench reporter also refuses comparisons with different
 admitted plan views. Historical pairs without the new field remain readable.
 
+The next phase 0b slice records successful GLM host launcher returns by
+role and phase for the admitted matrix, paired, grouped and batched projection
+paths. The model owner publishes these counters to the shared core only when
+a sequence retires; direct bench emits a final `kernel_dispatch` event and
+Actuator reads the same core copy. The static selection fingerprint is unchanged
+by observations. This makes missed host bindings visible, but a returned
+launcher is not proof that the intended HIP kernel ran. An original-model
+device trace, output parity and performance comparison remain open, so this
+slice does not complete phase 0b or phase 5a.
+
 The next phase 1 slice moves stored Chat/Responses routes, including replay,
 history, metadata and cancellation, into `src/http/openai_stored.c`.
 `openai.c` is now a short top-level dispatcher. Both modules still borrow the

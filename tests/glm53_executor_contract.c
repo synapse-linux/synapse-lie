@@ -38,6 +38,7 @@ static unsigned checks,steps,opens,closes,live_sessions,tokenizer_calls;
 static uint32_t session_open_chunk,mtp_session_open_chunk;
 static unsigned catalog_resolutions,model_admissions,resolved_session_opens;
 static lie_glm53_matrix_catalog admitted_catalog;
+static lie_glm53_dispatch_observer *mock_observer;
 static unsigned prefill_steps,decode_steps;
 static unsigned greedy_steps,lazy_logit_reads;
 static unsigned prefill_calls;
@@ -127,9 +128,12 @@ lie_status lie_glm53_session_open_mtp_with_prefill_chunk(const lie_glm53_model *
     return lie_glm53_session_open_mtp(m,context,out,e);
 }
 lie_status lie_glm53_session_open_resolved(const lie_glm53_model *m,
-    const lie_glm53_matrix_catalog *resolved,uint32_t context,uint32_t chunk,
+    const lie_glm53_matrix_catalog *resolved,
+    lie_glm53_dispatch_observer *observer,uint32_t context,uint32_t chunk,
     bool mtp,lie_glm53_session **out,lie_error *e) {
     CHECK(resolved && !memcmp(resolved,&admitted_catalog,sizeof(*resolved)));
+    CHECK(observer && observer->plan && observer->plan->supported);
+    mock_observer=observer;
     CHECK(catalog_resolutions==model_admissions);
     ++resolved_session_opens;
     return mtp?lie_glm53_session_open_mtp_with_prefill_chunk(m,context,chunk,out,e):
@@ -144,6 +148,9 @@ lie_status lie_glm53_session_step_phase(lie_glm53_session *s,lie_glm53_phase pha
     if(phase==LIE_GLM53_PREFILL)++prefill_steps;else ++decode_steps;
     if(failure==2 && (!fail_on_step || steps==fail_on_step))return LIE_BACKEND_FAILED;
     if(s->cancelled)return LIE_CANCELLED;
+    /* Synthetic host-launch witness; no GPU kernel is executed here. */
+    lie_glm53_dispatch_observe(mock_observer,phase==LIE_GLM53_DECODE,
+        LIE_GLM53_KDA_Q,GLM53_MATRIX_GENERIC);
     static const float fixture[]={0,0,2,0,0,0,0,0};memcpy(out,fixture,sizeof(fixture));
     if(stop_next){out[7]=3;stop_next=0;}++s->position;
     if(s->mtp){s->pending_valid=1;s->pending_token=token;s->predictor_position=s->position-1;}
@@ -398,6 +405,10 @@ static void canonical_policy_contract(void) {
     CHECK(kernel.entries[5].role==LIE_GLM53_KDA_V && kernel.entries[5].phase==1);
     CHECK(kernel.entries[6].role==UINT32_MAX && kernel.entries[6].phase==1);
     CHECK(!strcmp(kernel.entries[6].name,"kda.qkv.group"));
+    CHECK(kernel.entries[1].dispatch_count>0 ||
+          kernel.entries[4].dispatch_count>0);
+    CHECK((kernel.entries[1].observed_route_mask |
+           kernel.entries[4].observed_route_mask) & UINT64_C(1));
 #if LIE_GLM53_KDA_QKV_DECODE_GROUP && LIE_GLM53_QWEN_PROJECTIONS_DECODE
     CHECK(kernel.entries[6].selected_variant==GLM53_MATRIX_KDA_QKV_GROUP);
 #else

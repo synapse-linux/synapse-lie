@@ -22,8 +22,9 @@ static lie_status batch_matrix(lie_glm53_session *s,unsigned layer,
         if(status!=LIE_OK)return status;
         if(recon.workspace_bytes>s->batch_plan.bytes[GB_EXPERT])
             return fail(e,LIE_RESOURCE_LIMIT,"Flash Q8 reconstruction scratch exceeds plan");
-        return lie_glm53_gpu_q8_reconstruct(s->gpu,&recon,out,w,x,
-            s->batch[GB_EXPERT],e);
+        return observed_matrix(s,role,GLM53_LAUNCH_BATCH_Q8_RECON,
+            lie_glm53_gpu_q8_reconstruct(s->gpu,&recon,out,w,x,
+                s->batch[GB_EXPERT],e));
     }
 #endif
     if(route==GLM53_BATCH_Q8_DENSE) {
@@ -34,7 +35,8 @@ static lie_status batch_matrix(lie_glm53_session *s,unsigned layer,
         if(p.scratch_bytes>s->batch_plan.bytes[GB_SCRATCH])
             return fail(e,LIE_RESOURCE_LIMIT,"Flash Q8 dense scratch exceeds plan");
         const lie_glm53_dense_projection group={out,w};
-        return lie_glm53_gpu_qwen_dense(s->gpu,&p,s->batch[GB_SCRATCH],x,&group,1,e);
+        return observed_matrix(s,role,GLM53_LAUNCH_BATCH_Q8_DENSE,
+            lie_glm53_gpu_qwen_dense(s->gpu,&p,s->batch[GB_SCRATCH],x,&group,1,e));
     }
     if(route==GLM53_BATCH_QWEN_MMQ) {
         lie_glm53_mmq_plan p;
@@ -46,10 +48,12 @@ static lie_status batch_matrix(lie_glm53_session *s,unsigned layer,
             return fail(e,LIE_RESOURCE_LIMIT,"Flash batched matrix scratch exceeds plan");
         if(routed) {
             const lie_glm53_mmq_projection d={p,out,w};
-            return lie_glm53_gpu_qwen_mmq_group(s->gpu,s->batch[GB_SCRATCH],x,&d,1,ticket,e);
+            return observed_matrix(s,role,GLM53_LAUNCH_BATCH_QWEN_MMQ,
+                lie_glm53_gpu_qwen_mmq_group(s->gpu,s->batch[GB_SCRATCH],x,&d,1,ticket,e));
         }
-        return lie_glm53_gpu_qwen_mmq(s->gpu,&p,out,s->batch[GB_SCRATCH],w,x,
-            NULL,e);
+        return observed_matrix(s,role,GLM53_LAUNCH_BATCH_QWEN_MMQ,
+            lie_glm53_gpu_qwen_mmq(s->gpu,&p,out,s->batch[GB_SCRATCH],w,x,
+                NULL,e));
     }
     if(route==GLM53_BATCH_INVALID_BANK)
         return fail(e,LIE_BACKEND_FAILED,"Unexpected Flash batched matrix banks");
@@ -58,22 +62,26 @@ static lie_status batch_matrix(lie_glm53_session *s,unsigned layer,
     if(route==GLM53_BATCH_BF16_MATRIX || route==GLM53_BATCH_BF16_DIRECT) {
 #if LIE_GLM53_BF16_MATRIX
         if(route==GLM53_BATCH_BF16_MATRIX)
-            return lie_glm53_gpu_bf16_matrix(s->gpu,out,w,(uint32_t)t->ne[0],
-                (uint32_t)t->ne[1],x,tokens,e);
+            return observed_matrix(s,role,GLM53_LAUNCH_BATCH_BF16_MATRIX,
+                lie_glm53_gpu_bf16_matrix(s->gpu,out,w,(uint32_t)t->ne[0],
+                    (uint32_t)t->ne[1],x,tokens,e));
 #endif
-        return lie_glm53_gpu_bf16_batch(s->gpu,out,w,(uint32_t)t->ne[0],
-            (uint32_t)t->ne[1],x,tokens,e);
+        return observed_matrix(s,role,GLM53_LAUNCH_BATCH_BF16_DIRECT,
+            lie_glm53_gpu_bf16_batch(s->gpu,out,w,(uint32_t)t->ne[0],
+                (uint32_t)t->ne[1],x,tokens,e));
     }
     /* Keep the F32 router's original tree and activation precision. */
     if(route==GLM53_BATCH_ROUTER_MATRIX ||
        route==GLM53_BATCH_ROUTER_DIRECT) {
 #if LIE_GLM53_ROUTER_MATRIX
         if(route==GLM53_BATCH_ROUTER_MATRIX)
-            return lie_glm53_gpu_router_matrix(s->gpu,out,w,(uint32_t)t->ne[0],
-                (uint32_t)t->ne[1],x,tokens,e);
+            return observed_matrix(s,role,GLM53_LAUNCH_BATCH_ROUTER_MATRIX,
+                lie_glm53_gpu_router_matrix(s->gpu,out,w,(uint32_t)t->ne[0],
+                    (uint32_t)t->ne[1],x,tokens,e));
 #endif
-        return lie_glm53_gpu_direct_batch(s->gpu,out,w,t->type,
-            (uint32_t)t->ne[0],(uint32_t)t->ne[1],x,tokens,e);
+        return observed_matrix(s,role,GLM53_LAUNCH_BATCH_ROUTER_DIRECT,
+            lie_glm53_gpu_direct_batch(s->gpu,out,w,t->type,
+                (uint32_t)t->ne[0],(uint32_t)t->ne[1],x,tokens,e));
     }
     return fail(e,LIE_UNSUPPORTED,"Unsupported Flash direct batch projection role");
 }
@@ -93,7 +101,13 @@ static lie_status batch_matrix_pair(lie_glm53_session *s,unsigned layer,
             return fail(e,LIE_RESOURCE_LIMIT,"Flash paired Q8 scratch exceeds plan");
         const lie_glm53_dense_projection group[2]={{out_a,s->weights[layer][a]},
             {out_b,s->weights[layer][b]}};
-        return lie_glm53_gpu_qwen_dense(s->gpu,&p,s->batch[GB_SCRATCH],x,group,2,e);
+        lie_status launched=lie_glm53_gpu_qwen_dense(s->gpu,&p,
+            s->batch[GB_SCRATCH],x,group,2,e);
+        if(launched==LIE_OK) {
+            observed_matrix(s,a,GLM53_LAUNCH_BATCH_Q8_PAIR,launched);
+            observed_matrix(s,b,GLM53_LAUNCH_BATCH_Q8_PAIR,launched);
+        }
+        return launched;
     }
     lie_glm53_mmq_projection d[2];
     for(unsigned i=0;i<2;++i) {
@@ -104,7 +118,13 @@ static lie_status batch_matrix_pair(lie_glm53_session *s,unsigned layer,
         if(status!=LIE_OK)return status;
         d[i].out=out[i];d[i].weights=s->weights[layer][role[i]];
     }
-    return lie_glm53_gpu_qwen_mmq_group(s->gpu,s->batch[GB_SCRATCH],x,d,2,ticket,e);
+    lie_status launched=lie_glm53_gpu_qwen_mmq_group(s->gpu,
+        s->batch[GB_SCRATCH],x,d,2,ticket,e);
+    if(launched==LIE_OK) {
+        observed_matrix(s,a,GLM53_LAUNCH_BATCH_MMQ_PAIR,launched);
+        observed_matrix(s,b,GLM53_LAUNCH_BATCH_MMQ_PAIR,launched);
+    }
+    return launched;
 }
 static lie_status batch_heads(lie_glm53_session *s,unsigned layer,lie_glm53_role role,
     buffer *out,const buffer *x,uint32_t n,lie_error *e) {
@@ -119,8 +139,9 @@ static lie_status batch_heads(lie_glm53_session *s,unsigned layer,lie_glm53_role
     if(status!=LIE_OK)return status;
     if(p.scratch_bytes>s->batch_plan.bytes[GB_SCRATCH])
         return fail(e,LIE_RESOURCE_LIMIT,"Flash per-head matrix scratch exceeds plan");
-    return lie_glm53_gpu_qwen_heads(s->gpu,&p,out,s->batch[GB_SCRATCH],
-        s->weights[layer][role],x,e);
+    return observed_matrix(s,role,GLM53_LAUNCH_BATCH_HEADS,
+        lie_glm53_gpu_qwen_heads(s->gpu,&p,out,s->batch[GB_SCRATCH],
+            s->weights[layer][role],x,e));
 }
 #define BD(call) do {lie_status bs=(call);if(bs!=LIE_OK)return bs;} while(0)
 #define BM(role,out,x) batch_matrix(s,layer,(role),b[(out)],b[(x)],n,0,0,NULL,e)
@@ -166,11 +187,13 @@ static lie_status batch_hc_pre(lie_glm53_session *s,unsigned layer,
     buffer *residual,int ffn,uint32_t n,lie_error *e) {
     buffer **b=s->batch;
 #if LIE_GLM53_HC_FUSED_PREFILL
-    return lie_glm53_gpu_hc_fused_prefill(s->gpu,b[GB_NORM],b[GB_SPLIT],b[GB_SCRATCH],
+    lie_status launched=lie_glm53_gpu_hc_fused_prefill(s->gpu,b[GB_NORM],b[GB_SPLIT],b[GB_SCRATCH],
         residual,s->weights[layer][ffn?LIE_GLM53_HC_FFN_FN:LIE_GLM53_HC_ATTN_FN],
         s->weights[layer][ffn?LIE_GLM53_HC_FFN_SCALE:LIE_GLM53_HC_ATTN_SCALE],
         s->weights[layer][ffn?LIE_GLM53_HC_FFN_BASE:LIE_GLM53_HC_ATTN_BASE],
         s->weights[layer][ffn?LIE_GLM53_FFN_NORM:LIE_GLM53_ATTN_NORM],n,e);
+    return observed_matrix(s,ffn?LIE_GLM53_HC_FFN_FN:LIE_GLM53_HC_ATTN_FN,
+        GLM53_LAUNCH_HC_FUSED_PREFILL,launched);
 #else
     BD(lie_glm53_gpu_rms_batch(s->gpu,b[GB_FLAT],residual,NULL,16384,n,e));
     BD(BM(ffn?LIE_GLM53_HC_FFN_FN:LIE_GLM53_HC_ATTN_FN,GB_MIX,GB_FLAT));
@@ -205,6 +228,8 @@ static lie_status batch_kda_qkv_half(lie_glm53_session *s,unsigned layer,
     lie_status status=lie_glm53_gpu_qwen_mmq_kda_half(s->gpu,
         s->batch[GB_SCRATCH],s->batch[GB_NORM],qk,2,e);
     if(status!=LIE_OK)return status;
+    observed_matrix(s,LIE_GLM53_KDA_Q,GLM53_LAUNCH_KDA_QK_HALF,status);
+    observed_matrix(s,LIE_GLM53_KDA_K,GLM53_LAUNCH_KDA_QK_HALF,status);
     lie_glm53_dense_plan dense;
     status=lie_glm53_dense_plan_make(4096,8192,n,&dense,e);
     if(status!=LIE_OK)return status;
@@ -213,8 +238,9 @@ static lie_status batch_kda_qkv_half(lie_glm53_session *s,unsigned layer,
         return fail(e,LIE_RESOURCE_LIMIT,"Flash half Q8 V scratch exceeds plan");
     const lie_glm53_dense_projection v={s->batch[GB_V],
         s->weights[layer][roles[2]]};
-    return lie_glm53_gpu_qwen_dense_kda_half(s->gpu,&dense,
-        s->batch[GB_SCRATCH],s->batch[GB_NORM],&v,1,e);
+    return observed_matrix(s,LIE_GLM53_KDA_V,GLM53_LAUNCH_KDA_V_HALF,
+        lie_glm53_gpu_qwen_dense_kda_half(s->gpu,&dense,
+            s->batch[GB_SCRATCH],s->batch[GB_NORM],&v,1,e));
 }
 #endif
 static lie_status batch_kda(lie_glm53_session *s,unsigned layer,uint32_t n,

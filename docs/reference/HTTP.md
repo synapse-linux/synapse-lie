@@ -54,10 +54,15 @@ The kernel-plan view and the direct core bench `core_ready.kernel_plan` field us
 one JSON projection. `fingerprint` is a 16-character hexadecimal string so
 JavaScript clients retain all 64 bits; it is null when unsupported. Entries
 include provider-scoped role/variant/reason IDs and actual admitted GGUF storage
-types. A composite route has a null role and storage type. `launch_verified` is
-always false in this static view; an original-model launch trace needs its own
-qualification. Neither client requests a provider snapshot per HTTP call or
-token: both read the copy acquired by the core at model load.
+types. A composite route has a null role and storage type. The ABI 2 fields
+`dispatch_count` and `observed_route_mask` report successful host launcher
+returns published when a job retires. `host_dispatch_observed` and `scope`
+distinguish admission-only selection from a completed host dispatch witness.
+`launch_verified` remains false: a device trace is required to prove GPU
+execution. Neither client requests a provider snapshot per HTTP call or token;
+both read the core's copy. The direct core bench emits `kernel_dispatch` after
+its samples using the same projection. `core_ready.kernel_plan` still records
+the admission selection before inference.
 The native core bench reporter compares the complete admitted plan when both
 runs provide it and rejects a comparison if only one does. Pairs of older
 receipts without this field retain their historical comparison behavior.

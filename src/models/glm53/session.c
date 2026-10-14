@@ -81,6 +81,7 @@ typedef lie_glm53_gpu_buffer buffer;
 struct lie_glm53_session {
     const lie_glm53_model *model;
     lie_glm53_matrix_catalog matrix_catalog;
+    lie_glm53_dispatch_observer *dispatch_observer;
 #if LIE_GLM53_KYOJIN_KDA_DECODE_GROUP
     bool kda_lowrank_grouped[LIE_GLM53_LAYERS];
 #endif
@@ -195,6 +196,7 @@ lie_status lie_glm53_session_close(lie_glm53_session **ptr,lie_error *e) {
 }
 static lie_status session_open_mode(const lie_glm53_model *model,uint32_t context,
     uint32_t prefill_chunk,int mtp,const lie_glm53_matrix_catalog *resolved,
+    lie_glm53_dispatch_observer *observer,
     lie_glm53_session **out,lie_error *e) {
     if(!out)return fail(e,LIE_INVALID,"Missing GLM session output");
     *out=NULL;
@@ -210,6 +212,7 @@ static lie_status session_open_mode(const lie_glm53_model *model,uint32_t contex
     lie_glm53_session *s=calloc(1,sizeof(*s));
     if(!s)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate GLM session");
     s->owner=pthread_self();s->model=model;s->context=context;
+    s->dispatch_observer=observer;
     s->mtp_enabled=mtp;
     atomic_init(&s->cancelled,0);
     status=lie_gguf_payload_open(lie_glm53_model_catalog(model),&s->payload,e);
@@ -398,28 +401,29 @@ static lie_status session_open_mode(const lie_glm53_model *model,uint32_t contex
 lie_status lie_glm53_session_open(const lie_glm53_model *model,uint32_t context,
     lie_glm53_session **out,lie_error *e) {
     const uint32_t chunk=LIE_GLM53_PREFILL_CHUNK4096?4096u:2048u;
-    return session_open_mode(model,context,context<chunk?context:chunk,0,NULL,out,e);
+    return session_open_mode(model,context,context<chunk?context:chunk,0,NULL,NULL,out,e);
 }
 lie_status lie_glm53_session_open_with_prefill_chunk(
     const lie_glm53_model *model,uint32_t context,uint32_t prefill_chunk,
     lie_glm53_session **out,lie_error *e) {
-    return session_open_mode(model,context,prefill_chunk,0,NULL,out,e);
+    return session_open_mode(model,context,prefill_chunk,0,NULL,NULL,out,e);
 }
 lie_status lie_glm53_session_open_mtp(const lie_glm53_model *model,uint32_t context,
     lie_glm53_session **out,lie_error *e) {
     const uint32_t chunk=LIE_GLM53_PREFILL_CHUNK4096?4096u:2048u;
-    return session_open_mode(model,context,context<chunk?context:chunk,1,NULL,out,e);
+    return session_open_mode(model,context,context<chunk?context:chunk,1,NULL,NULL,out,e);
 }
 lie_status lie_glm53_session_open_mtp_with_prefill_chunk(
     const lie_glm53_model *model,uint32_t context,uint32_t prefill_chunk,
     lie_glm53_session **out,lie_error *e) {
-    return session_open_mode(model,context,prefill_chunk,1,NULL,out,e);
+    return session_open_mode(model,context,prefill_chunk,1,NULL,NULL,out,e);
 }
 lie_status lie_glm53_session_open_resolved(const lie_glm53_model *model,
-    const lie_glm53_matrix_catalog *catalog,uint32_t context,
+    const lie_glm53_matrix_catalog *catalog,lie_glm53_dispatch_observer *observer,
+    uint32_t context,
     uint32_t prefill_chunk,bool mtp,lie_glm53_session **out,lie_error *e) {
     if(!catalog)return fail(e,LIE_INVALID,"Missing admitted GLM matrix catalog");
-    return session_open_mode(model,context,prefill_chunk,mtp,catalog,out,e);
+    return session_open_mode(model,context,prefill_chunk,mtp,catalog,observer,out,e);
 }
 #if LIE_GLM53_BATCH_PREFILL
 static lie_status mtp_checkpoint_copy(lie_glm53_session *s,int restore,lie_error *e) {
@@ -523,6 +527,13 @@ static lie_status mtp_predictor_checkpoint_restore(lie_glm53_session *s,
     s->mtp_pending_token=s->mtp_predictor_checkpoint_pending_token;
     return LIE_OK;
 }
+static inline lie_status observed_matrix(lie_glm53_session *s,
+    lie_glm53_role role,unsigned route,lie_status status) {
+    if(status==LIE_OK)
+        lie_glm53_dispatch_observe(s->dispatch_observer,
+            s->phase==LIE_GLM53_DECODE,role,route);
+    return status;
+}
 static lie_status matrix(lie_glm53_session *s,unsigned layer,lie_glm53_role role,buffer *out,const buffer *x,unsigned bank,lie_error *e) {
     const lie_gguf_tensor *t=lie_glm53_weight(s->model,layer,role);
     if(!t || t->rank<2 || t->rank>3)return fail(e,LIE_BACKEND_FAILED,"Missing GLM matrix binding");
@@ -535,14 +546,16 @@ static lie_status matrix(lie_glm53_session *s,unsigned layer,lie_glm53_role role
     if(plan.variant==GLM53_MATRIX_HC_DECODE) {
         if(bank)
             return fail(e,LIE_BACKEND_FAILED,"Unexpected Flash decode mHC binding");
-        return lie_glm53_gpu_hc_decode(s->gpu,out,w,x,e);
+        return observed_matrix(s,role,GLM53_MATRIX_HC_DECODE,
+            lie_glm53_gpu_hc_decode(s->gpu,out,w,x,e));
     }
 #if LIE_GLM53_QWEN_PROJECTIONS_DECODE
     if(plan.variant==GLM53_MATRIX_LOWRANK_DECODE) {
         if(bank)
             return fail(e,LIE_BACKEND_FAILED,"Unexpected Flash decode low-rank binding");
-        return lie_glm53_gpu_qwen_matvec(s->gpu,out,s->qwen_scratch,w,
-            plan.gguf_type,plan.k,plan.m,plan.experts,bank,x,1,e);
+        return observed_matrix(s,role,GLM53_MATRIX_LOWRANK_DECODE,
+            lie_glm53_gpu_qwen_matvec(s->gpu,out,s->qwen_scratch,w,
+                plan.gguf_type,plan.k,plan.m,plan.experts,bank,x,1,e));
     }
 #endif
 #endif
@@ -550,16 +563,19 @@ static lie_status matrix(lie_glm53_session *s,unsigned layer,lie_glm53_role role
     if(plan.variant==GLM53_MATRIX_QWEN_DECODE_BATCH1) {
         const lie_glm53_qwen_projection p={out,w,plan.gguf_type,plan.m,
             plan.experts,plan.bank,1};
-        return lie_glm53_gpu_qwen_matvecs_decode(s->gpu,s->qwen_scratch,x,
-            plan.k,&p,1,e);
+        return observed_matrix(s,role,GLM53_MATRIX_QWEN_DECODE_BATCH1,
+            lie_glm53_gpu_qwen_matvecs_decode(s->gpu,s->qwen_scratch,x,
+                plan.k,&p,1,e));
     }
     if(plan.variant==GLM53_MATRIX_QWEN_SINGLE)
-        return lie_glm53_gpu_qwen_matvec(s->gpu,out,s->qwen_scratch,w,
-            plan.gguf_type,plan.k,plan.m,plan.experts,plan.bank,x,
-            plan.decode_split,e);
+        return observed_matrix(s,role,GLM53_MATRIX_QWEN_SINGLE,
+            lie_glm53_gpu_qwen_matvec(s->gpu,out,s->qwen_scratch,w,
+                plan.gguf_type,plan.k,plan.m,plan.experts,plan.bank,x,
+                plan.decode_split,e));
 #endif
-    return lie_glm53_gpu_matvec(s->gpu,out,w,plan.gguf_type,plan.k,plan.m,
-        plan.experts,plan.bank,x,0,e);
+    return observed_matrix(s,role,GLM53_MATRIX_GENERIC,
+        lie_glm53_gpu_matvec(s->gpu,out,w,plan.gguf_type,plan.k,plan.m,
+            plan.experts,plan.bank,x,0,e));
 }
 static lie_status matrix_pair(lie_glm53_session *s,unsigned layer,
     lie_glm53_role a,lie_glm53_role b,buffer *out_a,buffer *out_b,
@@ -583,9 +599,14 @@ static lie_status matrix_pair(lie_glm53_session *s,unsigned layer,
                 plan.first.experts,bank,1},
             {out_b,s->weights[layer][b],plan.second.gguf_type,plan.second.m,
                 plan.second.experts,bank,1}};
-        return plan.variant==GLM53_MATRIX_QWEN_PAIR_DECODE?
+        lie_status status=plan.variant==GLM53_MATRIX_QWEN_PAIR_DECODE?
             lie_glm53_gpu_qwen_matvecs_decode(s->gpu,s->qwen_scratch,x,plan.first.k,p,2,e):
             lie_glm53_gpu_qwen_matvecs(s->gpu,s->qwen_scratch,x,plan.first.k,p,2,e);
+        if(status==LIE_OK) {
+            observed_matrix(s,a,plan.variant,status);
+            observed_matrix(s,b,plan.variant,status);
+        }
+        return status;
     }
 #endif
     lie_status status=matrix(s,layer,a,out_a,x,bank,e);
@@ -602,11 +623,12 @@ static lie_status hc_pre(lie_glm53_session *s,unsigned layer,buffer *residual,in
         if(!s->matrix_catalog.valid[fn_role] ||
            s->matrix_catalog.plans[1][fn_role].variant!=GLM53_MATRIX_HC_DECODE)
             return fail(e,LIE_BACKEND_FAILED,"Unexpected Flash fused mHC decode binding");
-        DO(lie_glm53_gpu_hc_fused_decode(s->gpu,s->collapsed,s->split,
+        lie_status launched=lie_glm53_gpu_hc_fused_decode(s->gpu,s->collapsed,s->split,
             s->qwen_scratch,residual,
             s->weights[layer][fn_role],
             s->weights[layer][ffn?LIE_GLM53_HC_FFN_SCALE:LIE_GLM53_HC_ATTN_SCALE],
-            s->weights[layer][ffn?LIE_GLM53_HC_FFN_BASE:LIE_GLM53_HC_ATTN_BASE],e));
+            s->weights[layer][ffn?LIE_GLM53_HC_FFN_BASE:LIE_GLM53_HC_ATTN_BASE],e);
+        DO(observed_matrix(s,fn_role,GLM53_MATRIX_HC_DECODE,launched));
         return lie_glm53_gpu_rms(s->gpu,s->norm,s->collapsed,
             s->weights[layer][ffn?LIE_GLM53_FFN_NORM:LIE_GLM53_ATTN_NORM],4096,1e-5f,e);
     }
@@ -639,8 +661,16 @@ static lie_status kda(lie_glm53_session *s,unsigned layer,lie_error *e) {
             p[i]=(lie_glm53_qwen_projection){outputs[i],
                 s->weights[layer][roles[i]],plan->gguf_type,plan->m,1,0,1};
         }
-        if(qkv_grouped)DO(lie_glm53_gpu_qwen_matvecs_decode(s->gpu,
-            s->qwen_scratch,s->norm,4096,p,3,e));
+        if(qkv_grouped) {
+            lie_status launched=lie_glm53_gpu_qwen_matvecs_decode(s->gpu,
+                s->qwen_scratch,s->norm,4096,p,3,e);
+            if(launched==LIE_OK) {
+                lie_glm53_dispatch_observe_kda_group(s->dispatch_observer);
+                for(unsigned i=0;i<3;++i)
+                    observed_matrix(s,roles[i],GLM53_MATRIX_KDA_QKV_GROUP,launched);
+            }
+            DO(launched);
+        }
     }
     if(!qkv_grouped) {
         DO(matrix_pair(s,layer,LIE_GLM53_KDA_Q,LIE_GLM53_KDA_K,s->q,s->k,s->norm,0,e));
@@ -658,8 +688,17 @@ static lie_status kda(lie_glm53_session *s,unsigned layer,lie_error *e) {
             {s->lowrank,s->weights[layer][LIE_GLM53_KDA_F_A],GLM53_GGUF_Q8_0,128,1,0,1},
             {s->beta,s->weights[layer][LIE_GLM53_KDA_BETA],GLM53_GGUF_Q8_0,64,1,0,1},
             {s->lowrank_gate,s->weights[layer][LIE_GLM53_KDA_G_A],GLM53_GGUF_Q8_0,128,1,0,1}};
-        DO(lie_glm53_gpu_qwen_matvecs_decode(s->gpu,s->qwen_scratch,
-            s->norm,4096,p,3,e));
+        lie_status launched=lie_glm53_gpu_qwen_matvecs_decode(s->gpu,s->qwen_scratch,
+            s->norm,4096,p,3,e);
+        if(launched==LIE_OK) {
+            observed_matrix(s,LIE_GLM53_KDA_F_A,
+                GLM53_LAUNCH_KDA_LOWRANK_GROUP,launched);
+            observed_matrix(s,LIE_GLM53_KDA_BETA,
+                GLM53_LAUNCH_KDA_LOWRANK_GROUP,launched);
+            observed_matrix(s,LIE_GLM53_KDA_G_A,
+                GLM53_LAUNCH_KDA_LOWRANK_GROUP,launched);
+        }
+        DO(launched);
     }
     if(grouped) {
         DO(matrix(s,layer,LIE_GLM53_KDA_F_B,s->gate,s->lowrank,0,e));

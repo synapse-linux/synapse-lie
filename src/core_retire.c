@@ -3,6 +3,28 @@
 #include "lie/inference.h"
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
+
+/* The model owner is the sole writer. Publish once at retirement, never from
+ * HTTP or the token hot path. The admission selection remains authoritative. */
+static void publish_kernel_dispatch(lie_core *w) {
+  if (!w->kernel_plan.supported || !w->model) return;
+  lie_kernel_plan_info observed;lie_kernel_plan_info_init(&observed);
+  if (lie_model_kernel_plan_snapshot(w->model,&observed,NULL)!=LIE_OK ||
+      observed.abi_version!=LIE_KERNEL_PLAN_ABI ||
+      observed.struct_bytes!=sizeof(observed) || !observed.supported ||
+      observed.count!=w->kernel_plan.count ||
+      observed.fingerprint!=w->kernel_plan.fingerprint ||
+      memcmp(observed.provider,w->kernel_plan.provider,
+             sizeof(observed.provider))) return;
+  pthread_mutex_lock(&w->gate);
+  for (uint32_t i=0;i<observed.count;++i) {
+    w->kernel_plan.entries[i].dispatch_count=observed.entries[i].dispatch_count;
+    w->kernel_plan.entries[i].observed_route_mask=
+        observed.entries[i].observed_route_mask;
+  }
+  pthread_mutex_unlock(&w->gate);
+}
 
 void lie_core_set_output_blocked(lie_core *w, lie_job *j, bool value) {
     if (j->output_blocked==value) return;
@@ -87,6 +109,7 @@ void lie_core_finish_job(lie_core *w, size_t index, lie_job_finish finish,
     if (finish == LIE_FINISH_CANCEL)
       lie_sequence_cancel(sequence);
     (void)lie_sequence_close(&sequence, &error);
+    publish_kernel_dispatch(w);
     pthread_mutex_lock(&w->gate);
     --w->info.active;
     pthread_mutex_unlock(&w->gate);

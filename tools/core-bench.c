@@ -1017,6 +1017,21 @@ int lie_core_bench_main(int argc,char **argv) {
         if(!emit(f,proof))goto done;
     }else if(probe){if(!reactive_probe(core,&request,tg,timeout,mtp!=NULL,NULL,f,error))goto done;}
     else for(unsigned rep=0;rep<warmups+repetitions;++rep)if(!sample(core,&request,users,chat_owned&&chat.choices>1,rep,rep<warmups,timeout,progress_ms,plan_path?&plan:NULL,w,NULL,f,error))goto done;
+    if(kernel_plan.supported) {
+        lie_kernel_plan_info final_plan;lie_kernel_plan_info_init(&final_plan);
+        if(lie_core_kernel_plan_snapshot(core,&final_plan,NULL)!=LIE_OK) {
+            snprintf(error,256,"final kernel dispatch snapshot unavailable");goto done;
+        }
+        json_object *dispatch=event("kernel_dispatch");
+        json_object *view=lie_kernel_plan_json(&final_plan);
+        if(!dispatch || !view) {
+            if(dispatch)json_object_put(dispatch);
+            if(view)json_object_put(view);
+            snprintf(error,256,"final kernel dispatch projection unavailable");goto done;
+        }
+        json_object_object_add(dispatch,"kernel_plan",view);
+        if(!emit(f,dispatch)){snprintf(error,256,"final kernel dispatch write failed");goto done;}
+    }
     code=0;
 done:
     if(core){lie_core_stop(core);if(!wait_core(core,LIE_STOPPED,0))code=1;else {

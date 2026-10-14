@@ -27,6 +27,11 @@ option(LIE_GUFO_HEADER_CHECK "Compile opt-in transitional Gufo adapter (object o
 option(LIE_GUFO_RUNTIME "Link explicitly selected embedded Gufo HIP runtime" OFF)
 option(LIE_GLM53_RUNTIME "Link the owned GLM53 HIP provider into both core clients" OFF)
 option(LIE_GLM53_HOST_TESTS "Build GLM53 host contracts with the canonical core headers" OFF)
+if(LIE_GLM53_HOST_TESTS OR LIE_GLM53_RUNTIME)
+  # CMake 4 requires CXX rules at the top level before the nested GLM project
+  # enables its C++ host fixture or numerical wrapper.
+  enable_language(CXX)
+endif()
 if(LIE_GLM53_RUNTIME AND (LIE_GUFO_RUNTIME OR LIE_GUFO_HEADER_CHECK))
   message(FATAL_ERROR "Select one product provider: GLM53 or the transitional Gufo adapter")
 endif()

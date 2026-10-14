@@ -17,7 +17,13 @@ json_object *lie_kernel_plan_json(const lie_kernel_plan_info *plan) {
     integer(o,"abi",plan->abi_version);
     boolean(o,"supported",plan->supported);
     boolean(o,"launch_verified",false);
-    json_object_object_add(o,"scope",json_object_new_string("admitted-static-selection"));
+    bool observed=false;
+    for(uint32_t i=0;i<plan->count;++i)
+        if(plan->entries[i].dispatch_count)observed=true;
+    boolean(o,"host_dispatch_observed",observed);
+    json_object_object_add(o,"scope",json_object_new_string(
+        observed?"admitted-selection-and-host-dispatch":
+                 "admitted-static-selection"));
     json_object_object_add(o,"provider",plan->supported?
         json_object_new_string(plan->provider):NULL);
     char fingerprint[17];
@@ -44,6 +50,12 @@ json_object *lie_kernel_plan_json(const lie_kernel_plan_info *plan) {
         boolean(row,"compiled",entry->compiled);
         integer(row,"selected_variant",entry->selected_variant);
         integer(row,"fallback_reason",entry->fallback_reason);
+        integer(row,"dispatch_count",entry->dispatch_count);
+        char observed[17];
+        snprintf(observed,sizeof(observed),"%016llx",
+            (unsigned long long)entry->observed_route_mask);
+        json_object_object_add(row,"observed_route_mask",
+            json_object_new_string(observed));
         json_object_array_add(entries,row);
     }
     json_object_object_add(o,"entries",entries);

@@ -63,6 +63,7 @@ struct lie_model {
     lie_glm53_model *weights;
     lie_glm53_matrix_catalog matrix_catalog;
     lie_kernel_plan_info kernel_plan;
+    lie_glm53_dispatch_observer dispatch_observer;
     lie_glm53_tokenizer *tokenizer;
     lie_model_options options;
     pthread_t owner;
@@ -159,12 +160,18 @@ static lie_status bind_kernel_plan(lie_model *m,lie_error *e) {
     if(status!=LIE_OK)return status;
     const lie_glm53_matrix_catalog *catalog=&m->matrix_catalog;
     lie_kernel_plan_info_init(&m->kernel_plan);
+    m->dispatch_observer.plan=&m->kernel_plan;
+    m->dispatch_observer.kda_qkv_group=UINT16_MAX;
+    for(unsigned phase=0;phase<2;++phase)
+    for(unsigned role=0;role<LIE_GLM53_ROLE_COUNT;++role)
+        m->dispatch_observer.entry[phase][role]=UINT16_MAX;
     snprintf(m->kernel_plan.provider,sizeof(m->kernel_plan.provider),"glm53");
     uint64_t hash=UINT64_C(14695981039346656037);
     for(unsigned phase=0;phase<2;++phase)
     for(unsigned role=0;role<LIE_GLM53_ROLE_COUNT;++role) {
         if(!catalog->valid[role])continue;
         const lie_glm53_matrix_plan *plan=&catalog->plans[phase][role];
+        m->dispatch_observer.entry[phase][role]=(uint16_t)m->kernel_plan.count;
         lie_kernel_plan_entry *entry=&m->kernel_plan.entries[m->kernel_plan.count++];
         entry->role=role;entry->phase=phase;
         entry->storage_type=plan->gguf_type;
@@ -188,6 +195,7 @@ static lie_status bind_kernel_plan(lie_model *m,lie_error *e) {
     if(catalog->valid[LIE_GLM53_KDA_Q] && catalog->valid[LIE_GLM53_KDA_K] &&
        catalog->valid[LIE_GLM53_KDA_V]) {
         const lie_glm53_matrix_plan *q=&catalog->plans[1][LIE_GLM53_KDA_Q];
+        m->dispatch_observer.kda_qkv_group=(uint16_t)m->kernel_plan.count;
         lie_kernel_plan_entry *entry=&m->kernel_plan.entries[m->kernel_plan.count++];
         entry->role=UINT32_MAX;entry->phase=1;entry->k=q->k;entry->m=q->m;
         entry->experts=1;
@@ -464,6 +472,7 @@ lie_status lie_sequence_create(lie_model *m, lie_sequence **out, lie_error *e) {
     if(lie_glm53_stack_save(&s->caller_stack)!=0)
         status=fail(e,LIE_BACKEND_FAILED,"Cannot capture GLM caller signal stack");
     else status=lie_glm53_session_open_resolved(m->weights,&m->matrix_catalog,
+        &m->dispatch_observer,
         m->options.context_tokens,m->options.prefill_chunk_tokens,m->mtp,
         &s->session,e);
     if(status!=LIE_OK){

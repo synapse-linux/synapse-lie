@@ -405,22 +405,29 @@ these qualification results.
 See [configuration](../guides/USAGE.md#context-and-concurrency) and
 [cache identity](STATE.md).
 
-Kernel-plan ABI 1 is an additive tagged C17 contract in `lie/kernel_plan.h`.
+Kernel-plan ABI 2 is an additive tagged C17 contract in `lie/kernel_plan.h`.
 The provider resolves it on its owner thread during model admission and
-`lie_model_kernel_plan_snapshot` copies that immutable result. The shared
+`lie_model_kernel_plan_snapshot` copies the selected plan and owner-thread
+host launcher counters. The shared
 core validates its bounds, provider and entry names before publication;
 `lie_core_kernel_plan_snapshot` copies it under the metadata lock for bench,
-server or management clients. Clients initialize their output first. Invalid
+server or management clients. The core refreshes the counters only after a
+sequence retires; HTTP and token callbacks do not call the provider. Clients
+initialize their output first. Invalid
 tags leave output unchanged. Unsupported providers return `supported=false`
 with no entries. Each GLM entry identifies a matrix role, prefill/decode
 phase, admitted GGUF storage type and dimensions, requested specialized route,
 selected variant and fallback reason. The synthetic `kda.qkv.group` entry has
 role `UINT32_MAX` and no single storage type; its three constituent entries
 carry the actual Q/K/V types. Numeric role, variant and reason IDs are scoped
-to `provider`. The fingerprint hashes these selections, not model bytes.
+to `provider`. The fingerprint hashes these selections, not model bytes or counters.
 `compiled` means the selected implementation is present; the generic fallback
-is present even when the specialized route was not requested. This snapshot
-does not observe a GPU launch or prove model parity. It changes no existing
+is present even when the specialized route was not requested. `dispatch_count`
+counts successful host launcher returns for a role and phase, and
+`observed_route_mask` identifies provider-scoped host paths. Paired/grouped
+calls count once per participating role; the synthetic KDA group also counts
+the grouped call. Zero means no completed request observed that path. This
+snapshot does not prove GPU execution or model parity. It changes no existing
 executor, request, core-info, state or cache structure layout.
 The bench and Actuator use one JSON projection; its fingerprint is a fixed-width
 hexadecimal string to preserve the full 64-bit identity in web clients.
