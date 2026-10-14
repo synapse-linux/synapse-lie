@@ -733,6 +733,63 @@ static size_t abandon_collect(char *p, size_t s, size_t n, void *arg) {
   return bytes && strstr(b->data, "event: response.output_text.delta") ? 0
                                                                        : bytes;
 }
+static size_t slow_foreground_collect(char *p, size_t s, size_t n, void *arg) {
+  size_t bytes = collect(p, s, n, arg);
+  if (!bytes)
+    return 0;
+  struct timespec delay = {0, 100000000};
+  nanosleep(&delay, NULL);
+  buffer *body = arg;
+  return strstr(body->data, "event: response.output_text.delta") ? 0 : bytes;
+}
+static void slow_foreground_disconnect(const char *api,
+                                       const char *management) {
+  json_object *before = json_transfer(management, "/actuator/llm", "GET",
+                                      NULL, 200);
+  uint64_t cancelled = json_object_get_uint64(
+      field(field(before, "scheduler"), "cancelled"));
+  json_object_put(before);
+  char url[512];
+  snprintf(url, sizeof(url), "%s/responses", api);
+  CURL *curl = curl_easy_init();
+  require(curl != NULL, "slow foreground curl");
+  struct curl_slist *headers =
+      curl_slist_append(NULL, "Content-Type: application/json");
+  buffer body = {0};
+  curl_easy_setopt(curl, CURLOPT_URL, url);
+  curl_easy_setopt(curl, CURLOPT_HTTPHEADER, headers);
+  curl_easy_setopt(curl, CURLOPT_POSTFIELDS,
+                   "{\"model\":\"cpu-test-fixture\",\"input\":\"SLOW-DECODE\","
+                   "\"max_output_tokens\":128,\"stream\":true}");
+  curl_easy_setopt(curl, CURLOPT_TIMEOUT_MS, 10000L);
+  curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, slow_foreground_collect);
+  curl_easy_setopt(curl, CURLOPT_WRITEDATA, &body);
+  require(curl_easy_perform(curl) == CURLE_WRITE_ERROR && body.data &&
+              strstr(body.data, "event: response.output_text.delta"),
+          "slow foreground stream interrupted after output");
+  curl_slist_free_all(headers);
+  curl_easy_cleanup(curl);
+  free(body.data);
+  bool retired = false;
+  for (unsigned i = 0; i < 500; ++i) {
+    json_object *state = json_transfer(management, "/actuator/llm", "GET",
+                                       NULL, 200);
+    json_object *scheduler = field(state, "scheduler");
+    retired = json_object_get_uint64(field(scheduler, "cancelled")) ==
+                  cancelled + 1 &&
+              !json_object_get_int(field(scheduler, "active"));
+    json_object_put(state);
+    if (retired)
+      break;
+    pause_ms();
+  }
+  require(retired, "slow foreground request cancelled and retired");
+  json_object *fresh = json_transfer(
+      api, "/responses", "POST",
+      "{\"model\":\"cpu-test-fixture\",\"input\":\"normal\","
+      "\"max_output_tokens\":2}", 200);
+  json_object_put(fresh);
+}
 static char *abandon_background_stream(const char *base) {
   char url[512];
   snprintf(url, sizeof(url), "%s/responses", base);
@@ -970,6 +1027,7 @@ int main(int argc, char **argv) {
           "background owns credits after creating disconnect");
   json_object_put(j);
   free(abandoned_id);
+  slow_foreground_disconnect(api, management);
   json_object *r = chat(",\"stop\":\"🙂\"");
   j = json_transfer(api, "/chat/completions", "POST", nb_encoded(r), 200);
   json_object *message =

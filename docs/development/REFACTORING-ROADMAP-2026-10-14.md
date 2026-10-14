@@ -83,6 +83,10 @@ terminal-publication and slow-client acceptance gates.
 An HTTP rejection during a pending libuv write now leaves the event loan with
 the write-completion callback. Synthetic HTTP checks pass in normal and
 ASan/UBSan builds; an observed slow-client run is still required for phase 2.
+A throttled foreground Responses reader now disconnects after a text delta;
+the synthetic route confirms exactly one cancellation, job retirement and a
+fresh request. A pending TCP write is not forced by that test, so phase 2's
+full slow-client and route-matrix gate remains open.
 
 Phase 5 source ownership: GLM session creation, weight binding, buffer
 allocation and close now live in `session_open.c`; token execution remains in

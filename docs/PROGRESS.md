@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Foreground stream disconnect retires once — October 15, 2026
+
+The synthetic OpenAI HTTP contract now throttles a foreground Responses stream
+reader, disconnects after its first text delta, then checks exactly one core
+cancellation, zero active jobs and a successful fresh request. The focused
+private-loopback test passes in normal and ASan/UBSan builds. This covers the
+foreground request/credit retirement path; it does not force a kernel stall,
+prove a pending TCP write, or qualify an original-model slow client.
+
 ## Decode setup failures do not count as executor calls — October 15, 2026
 
 A logits-read failure before `lie_inference_run` previously incremented the
