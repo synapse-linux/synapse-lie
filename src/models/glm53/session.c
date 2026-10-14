@@ -2,6 +2,7 @@
 #define _XOPEN_SOURCE 700
 #include "lie/glm53_session.h"
 #include "gpu_internal.h"
+#include "matrix_plan.h"
 #include "phase_policy.h"
 #include <math.h>
 #include <pthread.h>
@@ -69,6 +70,11 @@
 typedef lie_glm53_gpu_buffer buffer;
 struct lie_glm53_session {
     const lie_glm53_model *model;
+    lie_glm53_matrix_plan matrix_plans[2][LIE_GLM53_ROLE_COUNT];
+    uint8_t matrix_plan_valid[LIE_GLM53_ROLE_COUNT];
+#if LIE_GLM53_KDA_QKV_DECODE_GROUP && LIE_GLM53_QWEN_PROJECTIONS_DECODE
+    bool kda_qkv_grouped;
+#endif
     lie_gguf_payload *payload;
     lie_glm53_gpu *gpu;
     buffer *mapping,*weights[LIE_GLM53_LAYERS][LIE_GLM53_ROLE_COUNT],*global[LIE_GLM53_ROLE_COUNT];
@@ -143,6 +149,33 @@ static uint64_t phase_clock_ns(void) {
 static uint64_t phase_elapsed_ns(uint64_t start,uint64_t end) {
     return start && end>=start ? end-start : 0;
 }
+static lie_status bind_matrix_plans(lie_glm53_session *s,lie_error *e) {
+    for(unsigned role=0;role<LIE_GLM53_ROLE_COUNT;++role) {
+        const lie_gguf_tensor *t=lie_glm53_weight(s->model,
+            LIE_GLM53_GLOBAL_LAYER,(lie_glm53_role)role);
+        for(unsigned layer=0;!t && layer<LIE_GLM53_LAYERS;++layer)
+            t=lie_glm53_weight(s->model,layer,(lie_glm53_role)role);
+        if(!t || (t->rank!=2 && t->rank!=3))continue;
+        for(unsigned phase=0;phase<2;++phase) {
+            const lie_glm53_matrix_request request={t,(lie_glm53_role)role,
+                0,phase==LIE_GLM53_DECODE,LIE_GLM53_QWEN_PROJECTIONS_PREFILL,
+                LIE_GLM53_QWEN_PROJECTIONS_DECODE};
+            lie_status status=lie_glm53_matrix_plan_make(&request,
+                &s->matrix_plans[phase][role],e);
+            if(status!=LIE_OK)return status;
+        }
+        s->matrix_plan_valid[role]=1;
+    }
+#if LIE_GLM53_KDA_QKV_DECODE_GROUP && LIE_GLM53_QWEN_PROJECTIONS_DECODE
+    return lie_glm53_kda_qkv_group_plan_make(
+        lie_glm53_weight(s->model,0,LIE_GLM53_KDA_Q),
+        lie_glm53_weight(s->model,0,LIE_GLM53_KDA_K),
+        lie_glm53_weight(s->model,0,LIE_GLM53_KDA_V),
+        true,true,&s->kda_qkv_grouped,e);
+#else
+    return LIE_OK;
+#endif
+}
 lie_status lie_glm53_session_close(lie_glm53_session **ptr,lie_error *e) {
     if(!ptr || !*ptr)return LIE_OK;
     lie_glm53_session *s=*ptr;
@@ -176,6 +209,7 @@ static lie_status session_open_mode(const lie_glm53_model *model,uint32_t contex
     s->mtp_enabled=mtp;
     atomic_init(&s->cancelled,0);
     status=lie_gguf_payload_open(lie_glm53_model_catalog(model),&s->payload,e);
+    if(status==LIE_OK)status=bind_matrix_plans(s,e);
     const uint64_t payload_end=trace?phase_clock_ns():0;
     if(status==LIE_OK)status=lie_glm53_gpu_open(&s->gpu,e);
     const uint64_t gpu_open_end=trace?phase_clock_ns():0;
@@ -498,41 +532,50 @@ static lie_status matrix(lie_glm53_session *s,unsigned layer,lie_glm53_role role
     }
 #endif
 #endif
+    if(!s->matrix_plan_valid[role])
+        return fail(e,LIE_BACKEND_FAILED,"Missing GLM matrix selection plan");
+    lie_glm53_matrix_plan plan=s->matrix_plans[s->phase==LIE_GLM53_DECODE][role];
+    plan.bank=bank;
 #if LIE_GLM53_QWEN_PROJECTIONS_PREFILL || LIE_GLM53_QWEN_PROJECTIONS_DECODE
-    const int qwen_phase=lie_glm53_feature_for_phase(
-        s->phase==LIE_GLM53_DECODE,LIE_GLM53_QWEN_PROJECTIONS_PREFILL,
-        LIE_GLM53_QWEN_PROJECTIONS_DECODE);
-    if(qwen_phase && s->phase==LIE_GLM53_DECODE && t->type==8 && !(t->ne[0]%256)) {
-        const lie_glm53_qwen_projection p={out,w,t->type,(uint32_t)t->ne[1],
-            t->rank==3?(uint32_t)t->ne[2]:1,bank,1};
+    if(plan.variant==GLM53_MATRIX_QWEN_DECODE_BATCH1) {
+        const lie_glm53_qwen_projection p={out,w,plan.gguf_type,plan.m,
+            plan.experts,plan.bank,1};
         return lie_glm53_gpu_qwen_matvecs_decode(s->gpu,s->qwen_scratch,x,
-            (uint32_t)t->ne[0],&p,1,e);
+            plan.k,&p,1,e);
     }
-    if(qwen_phase && (t->type==8 || t->type==10 || t->type==12 || t->type==16) && !(t->ne[0]%256))
-        return lie_glm53_gpu_qwen_matvec(s->gpu,out,s->qwen_scratch,w,t->type,
-            (uint32_t)t->ne[0],(uint32_t)t->ne[1],t->rank==3?(uint32_t)t->ne[2]:1,
-            bank,x,role==LIE_GLM53_FFN_DOWN_EXPS && s->phase==LIE_GLM53_DECODE?4:1,e);
+    if(plan.variant==GLM53_MATRIX_QWEN_SINGLE)
+        return lie_glm53_gpu_qwen_matvec(s->gpu,out,s->qwen_scratch,w,
+            plan.gguf_type,plan.k,plan.m,plan.experts,plan.bank,x,
+            plan.decode_split,e);
 #endif
-    return lie_glm53_gpu_matvec(s->gpu,out,w,t->type,(uint32_t)t->ne[0],(uint32_t)t->ne[1],t->rank==3?(uint32_t)t->ne[2]:1,bank,x,0,e);
+    return lie_glm53_gpu_matvec(s->gpu,out,w,plan.gguf_type,plan.k,plan.m,
+        plan.experts,plan.bank,x,0,e);
 }
 static lie_status matrix_pair(lie_glm53_session *s,unsigned layer,
     lie_glm53_role a,lie_glm53_role b,buffer *out_a,buffer *out_b,
     const buffer *x,unsigned bank,lie_error *e) {
 #if LIE_GLM53_QWEN_PROJECTIONS_PREFILL || LIE_GLM53_QWEN_PROJECTIONS_DECODE
-    const int qwen_phase=lie_glm53_feature_for_phase(
-        s->phase==LIE_GLM53_DECODE,LIE_GLM53_QWEN_PROJECTIONS_PREFILL,
-        LIE_GLM53_QWEN_PROJECTIONS_DECODE);
-    const lie_gguf_tensor *ta=lie_glm53_weight(s->model,layer,a),*tb=lie_glm53_weight(s->model,layer,b);
-    if(!ta || !tb || ta->rank<2 || ta->rank>3 || tb->rank<2 || tb->rank>3)
+    const lie_gguf_tensor *ta=lie_glm53_weight(s->model,layer,a);
+    const lie_gguf_tensor *tb=lie_glm53_weight(s->model,layer,b);
+    if(!ta || !tb || !s->matrix_plan_valid[a] || !s->matrix_plan_valid[b])
         return fail(e,LIE_BACKEND_FAILED,"Missing GLM paired matrix binding");
-    if(qwen_phase && (ta->type==8 || ta->type==10 || ta->type==12 || ta->type==16) &&
-       (tb->type==8 || tb->type==10 || tb->type==12 || tb->type==16) && ta->ne[0]==tb->ne[0] && !(ta->ne[0]%256)) {
+    lie_glm53_matrix_plan first=s->matrix_plans[s->phase==LIE_GLM53_DECODE][a];
+    lie_glm53_matrix_plan second=s->matrix_plans[s->phase==LIE_GLM53_DECODE][b];
+    first.bank=bank;second.bank=bank;
+    lie_glm53_matrix_pair_plan plan;
+    lie_status planned_status=lie_glm53_matrix_pair_plan_from_resolved(
+        &first,&second,s->phase==LIE_GLM53_DECODE,&plan,e);
+    if(planned_status!=LIE_OK)return planned_status;
+    if(plan.variant==GLM53_MATRIX_QWEN_PAIR_DECODE ||
+       plan.variant==GLM53_MATRIX_QWEN_PAIR_PREFILL) {
         const lie_glm53_qwen_projection p[2]={
-            {out_a,s->weights[layer][a],ta->type,(uint32_t)ta->ne[1],ta->rank==3?(uint32_t)ta->ne[2]:1,bank,1},
-            {out_b,s->weights[layer][b],tb->type,(uint32_t)tb->ne[1],tb->rank==3?(uint32_t)tb->ne[2]:1,bank,1}};
-        return s->phase==LIE_GLM53_DECODE?
-            lie_glm53_gpu_qwen_matvecs_decode(s->gpu,s->qwen_scratch,x,(uint32_t)ta->ne[0],p,2,e):
-            lie_glm53_gpu_qwen_matvecs(s->gpu,s->qwen_scratch,x,(uint32_t)ta->ne[0],p,2,e);
+            {out_a,s->weights[layer][a],plan.first.gguf_type,plan.first.m,
+                plan.first.experts,bank,1},
+            {out_b,s->weights[layer][b],plan.second.gguf_type,plan.second.m,
+                plan.second.experts,bank,1}};
+        return plan.variant==GLM53_MATRIX_QWEN_PAIR_DECODE?
+            lie_glm53_gpu_qwen_matvecs_decode(s->gpu,s->qwen_scratch,x,plan.first.k,p,2,e):
+            lie_glm53_gpu_qwen_matvecs(s->gpu,s->qwen_scratch,x,plan.first.k,p,2,e);
     }
 #endif
     lie_status status=matrix(s,layer,a,out_a,x,bank,e);
@@ -581,13 +624,11 @@ static lie_status kda(lie_glm53_session *s,unsigned layer,lie_error *e) {
         const lie_glm53_role roles[]={LIE_GLM53_KDA_Q,LIE_GLM53_KDA_K,LIE_GLM53_KDA_V};
         buffer *outputs[]={s->q,s->k,s->v};
         lie_glm53_qwen_projection p[3];
-        qkv_grouped=1;
-        for(unsigned i=0;i<3;++i) {
-            const lie_gguf_tensor *t=lie_glm53_weight(s->model,layer,roles[i]);
-            if(!t || t->rank!=2 || t->type!=(i==2?8u:12u) ||
-               t->ne[0]!=4096 || t->ne[1]!=8192) {qkv_grouped=0;break;}
+        qkv_grouped=s->kda_qkv_grouped;
+        for(unsigned i=0;qkv_grouped && i<3;++i) {
+            const lie_glm53_matrix_plan *plan=&s->matrix_plans[1][roles[i]];
             p[i]=(lie_glm53_qwen_projection){outputs[i],
-                s->weights[layer][roles[i]],t->type,8192,1,0,1};
+                s->weights[layer][roles[i]],plan->gguf_type,plan->m,1,0,1};
         }
         if(qkv_grouped)DO(lie_glm53_gpu_qwen_matvecs_decode(s->gpu,
             s->qwen_scratch,s->norm,4096,p,3,e));

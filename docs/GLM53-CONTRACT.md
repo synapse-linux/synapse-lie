@@ -242,6 +242,16 @@ Preview rejects the destructive scalar path above 2048 visible tokens; the
 short scalar identity branch remains valid. The tiled WMMA scorer may retain
 the full-batch radix strategy across its smaller tiles. This is one operator's
 dispatch contract, not a GGUF tensor-type binder or a GPU launch witness.
+The admitted catalog already validates each GLM weight role's exact GGUF type
+and dimensions. At session open, the C17 matrix planner now resolves the
+ordinary projection route for each present matrix role and for both phases.
+It records actual GGUF storage type, dimensions, selected Qwen or generic
+variant and the fallback reason. Expert bank is supplied at launch; it is not
+baked into the cached template. Paired projections combine those plans only
+when both types are supported and their input widths match. The grouped KDA
+Q/K/V decode plan uses the original Q4_K/Q4_K/Q8_0 types and exact 4096x8192
+shapes. Specialized mHC, low-rank and other numerical routes still need this
+same resolver boundary. Host fixtures do not qualify model output or speed.
 All15 batched DSA buffers now require natural F16/BF16/F32/int32 alignment
 before any latent/pool/tail mutation. Completed pool groups consume the original
 prefix tail before its final publication; row3 remains untouched. Each query

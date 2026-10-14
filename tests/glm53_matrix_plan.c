@@ -1,0 +1,129 @@
+/* SPDX-License-Identifier: MIT */
+/* Dispatch contract fixture; no model payload, GPU launch or CPU forward. */
+#include "../src/models/glm53/matrix_plan.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+static unsigned checks;
+#define CHECK(x) do {++checks;if(!(x)) { \
+    fprintf(stderr,"GLM matrix plan check failed at line %d\n",__LINE__);exit(1); \
+}} while(0)
+
+static lie_gguf_tensor tensor(uint32_t type,uint32_t rank,
+    uint64_t k,uint64_t m,uint64_t experts) {
+    lie_gguf_tensor t={0};
+    t.type=type;t.rank=rank;t.ne[0]=k;t.ne[1]=m;t.ne[2]=experts;
+    return t;
+}
+static void single_paths(void) {
+    const uint32_t types[]={GLM53_GGUF_Q8_0,GLM53_GGUF_Q2_K,
+        GLM53_GGUF_Q4_K,GLM53_GGUF_IQ2_XXS};
+    for(unsigned phase=0;phase<2;++phase)
+    for(unsigned i=0;i<sizeof(types)/sizeof(types[0]);++i) {
+        lie_gguf_tensor t=tensor(types[i],2,4096,8192,0);
+        lie_glm53_matrix_request request={&t,LIE_GLM53_KDA_Q,0,phase,1,1};
+        lie_glm53_matrix_plan plan;
+        CHECK(lie_glm53_matrix_plan_make(&request,&plan,NULL)==LIE_OK);
+        CHECK(plan.gguf_type==types[i] && plan.k==4096 && plan.m==8192);
+        CHECK(plan.experts==1 && plan.bank==0 && plan.decode_split==1);
+        CHECK(plan.reason==GLM53_MATRIX_SELECTED);
+        CHECK(plan.decode==!!phase);
+        CHECK(plan.variant==(phase && types[i]==GLM53_GGUF_Q8_0?
+            GLM53_MATRIX_QWEN_DECODE_BATCH1:GLM53_MATRIX_QWEN_SINGLE));
+        request.qwen_prefill_enabled=0;request.qwen_decode_enabled=0;
+        CHECK(lie_glm53_matrix_plan_make(&request,&plan,NULL)==LIE_OK);
+        CHECK(plan.variant==GLM53_MATRIX_GENERIC);
+        CHECK(plan.reason==GLM53_MATRIX_PROFILE_DISABLED);
+        request.qwen_prefill_enabled=1;
+        CHECK(lie_glm53_matrix_plan_make(&request,&plan,NULL)==LIE_OK);
+        CHECK(plan.variant==(phase?GLM53_MATRIX_GENERIC:GLM53_MATRIX_QWEN_SINGLE));
+    }
+    lie_gguf_tensor t=tensor(GLM53_GGUF_Q2_K,3,2048,4096,288);
+    lie_glm53_matrix_request request={&t,LIE_GLM53_FFN_DOWN_EXPS,7,true,true,true};
+    lie_glm53_matrix_plan plan;
+    CHECK(lie_glm53_matrix_plan_make(&request,&plan,NULL)==LIE_OK);
+    CHECK(plan.variant==GLM53_MATRIX_QWEN_SINGLE);
+    CHECK(plan.decode_split==4 && plan.experts==288 && plan.bank==7);
+    request.decode=false;
+    CHECK(lie_glm53_matrix_plan_make(&request,&plan,NULL)==LIE_OK);
+    CHECK(plan.decode_split==1);
+    t.type=30;
+    CHECK(lie_glm53_matrix_plan_make(&request,&plan,NULL)==LIE_OK);
+    CHECK(plan.variant==GLM53_MATRIX_GENERIC);
+    CHECK(plan.reason==GLM53_MATRIX_STORAGE_UNSUPPORTED);
+    t.type=GLM53_GGUF_Q8_0;t.ne[0]=128;
+    CHECK(lie_glm53_matrix_plan_make(&request,&plan,NULL)==LIE_OK);
+    CHECK(plan.variant==GLM53_MATRIX_GENERIC);
+    CHECK(plan.reason==GLM53_MATRIX_K_UNALIGNED);
+    t.ne[0]=UINT64_C(1)<<32;
+    memset(&plan,0x5a,sizeof(plan));lie_glm53_matrix_plan old=plan;
+    CHECK(lie_glm53_matrix_plan_make(&request,&plan,NULL)==LIE_BACKEND_FAILED);
+    CHECK(!memcmp(&plan,&old,sizeof(plan)));
+}
+static void paired_paths(void) {
+    lie_gguf_tensor a=tensor(GLM53_GGUF_Q4_K,3,4096,2048,288);
+    lie_gguf_tensor b=tensor(GLM53_GGUF_IQ2_XXS,3,4096,2048,288);
+    lie_glm53_matrix_request left={&a,LIE_GLM53_FFN_GATE_EXPS,3,false,true,true};
+    lie_glm53_matrix_request right={&b,LIE_GLM53_FFN_UP_EXPS,3,false,true,true};
+    lie_glm53_matrix_pair_plan plan;
+    CHECK(lie_glm53_matrix_pair_plan_make(&left,&right,&plan,NULL)==LIE_OK);
+    CHECK(plan.variant==GLM53_MATRIX_QWEN_PAIR_PREFILL);
+    CHECK(plan.reason==GLM53_MATRIX_SELECTED);
+    CHECK(plan.first.gguf_type==GLM53_GGUF_Q4_K);
+    CHECK(plan.second.gguf_type==GLM53_GGUF_IQ2_XXS);
+    left.decode=true;right.decode=true;
+    CHECK(lie_glm53_matrix_pair_plan_make(&left,&right,&plan,NULL)==LIE_OK);
+    CHECK(plan.variant==GLM53_MATRIX_QWEN_PAIR_DECODE);
+    lie_glm53_matrix_pair_plan cached;
+    CHECK(lie_glm53_matrix_pair_plan_from_resolved(&plan.first,&plan.second,
+        true,&cached,NULL)==LIE_OK);
+    CHECK(cached.variant==plan.variant && cached.first.k==plan.first.k);
+    lie_glm53_matrix_pair_plan mismatched=plan;
+    CHECK(lie_glm53_matrix_pair_plan_from_resolved(&plan.first,&plan.second,
+        false,&mismatched,NULL)==LIE_BACKEND_FAILED);
+    CHECK(mismatched.variant==plan.variant);
+    b.ne[0]=8192;
+    CHECK(lie_glm53_matrix_pair_plan_make(&left,&right,&plan,NULL)==LIE_OK);
+    CHECK(plan.variant==GLM53_MATRIX_GENERIC);
+    CHECK(plan.reason==GLM53_MATRIX_PAIR_K_MISMATCH);
+    b.ne[0]=4096;b.type=30;
+    CHECK(lie_glm53_matrix_pair_plan_make(&left,&right,&plan,NULL)==LIE_OK);
+    CHECK(plan.variant==GLM53_MATRIX_GENERIC);
+    CHECK(plan.reason==GLM53_MATRIX_PAIR_MEMBER_FALLBACK);
+    right.bank=4;
+    memset(&plan,0x5a,sizeof(plan));lie_glm53_matrix_pair_plan old=plan;
+    CHECK(lie_glm53_matrix_pair_plan_make(&left,&right,&plan,NULL)==LIE_BACKEND_FAILED);
+    CHECK(!memcmp(&plan,&old,sizeof(plan)));
+}
+static void kda_actual_types(void) {
+    lie_gguf_tensor q=tensor(GLM53_GGUF_Q4_K,2,4096,8192,0);
+    lie_gguf_tensor k=q;
+    lie_gguf_tensor v=tensor(GLM53_GGUF_Q8_0,2,4096,8192,0);
+    bool grouped=false;
+    CHECK(lie_glm53_kda_qkv_group_plan_make(&q,&k,&v,true,true,
+        &grouped,NULL)==LIE_OK && grouped);
+    q.type=GLM53_GGUF_Q8_0;
+    CHECK(lie_glm53_kda_qkv_group_plan_make(&q,&k,&v,true,true,
+        &grouped,NULL)==LIE_OK && !grouped);
+    q.type=GLM53_GGUF_Q4_K;
+    v.type=GLM53_GGUF_Q4_K;
+    CHECK(lie_glm53_kda_qkv_group_plan_make(&q,&k,&v,true,true,
+        &grouped,NULL)==LIE_OK && !grouped);
+    v.type=GLM53_GGUF_Q8_0;
+    k.ne[1]=4096;
+    CHECK(lie_glm53_kda_qkv_group_plan_make(&q,&k,&v,true,true,
+        &grouped,NULL)==LIE_OK && !grouped);
+    k.ne[1]=8192;
+    CHECK(lie_glm53_kda_qkv_group_plan_make(&q,&k,&v,false,true,
+        &grouped,NULL)==LIE_OK && !grouped);
+    CHECK(lie_glm53_kda_qkv_group_plan_make(&q,&k,&v,true,false,
+        &grouped,NULL)==LIE_OK && !grouped);
+    CHECK(lie_glm53_kda_qkv_group_plan_make(&q,&k,&v,true,true,
+        NULL,NULL)==LIE_BACKEND_FAILED);
+}
+int main(void) {
+    single_paths();paired_paths();kda_actual_types();
+    printf("GLM matrix selection fixture: %u checks pass; no GPU or model forward\n",checks);
+    return 0;
+}

@@ -8489,9 +8489,29 @@ identity preview and tiled full-batch strategy reuse remain supported.
 
 The focused host and ASan/UBSan CTests pass. A local gfx1151 HIP library build
 with batched WMMA selection enabled also passes after disabling unrelated
-unused-parameter and unused-function warnings in the build command. The ordinary HIP target build
-fails on those existing warnings with `-Werror`; its exit is preserved in
+unused-parameter and unused-function warnings in the build command. The
+ordinary HIP target build fails on those existing warnings with `-Werror`;
+its exit is preserved in
 `evidence/glm53-index-selection-20261014/validation.json`. No GPU request,
 original-weight execution or performance measurement was made. This is one
 indexer slice of phase 0b; model tensor binding, common-core plan publication,
 other numerical variants and a launch witness remain open.
+
+## 2026-10-14: GLM matrix routes bound once from admitted tensor types
+
+The GLM session now resolves ordinary matrix routes once at open from the
+admitted model's GGUF tensor types and dimensions, for both prefill and decode.
+Its numerical call sites reuse cached plans for generic, Qwen single, Qwen
+decode-singleton and compatible paired projections. The same C17 module
+checks the original KDA Q/K Q4_K and V Q8_0 grouped decode geometry. This
+removes repeated ordinary type/alignment predicates from `session.c`; expert
+bank remains a dynamic launch argument. The exact catalog admission contract
+still owns tensor validation.
+
+Focused host and ASan/UBSan binder, session-lifetime and planner tests pass
+under both default and Qwen-enabled host profiles. The local gfx1151 HIP
+executor library compiles with the selected Qwen projection and KDA grouping
+profile after suppressing unrelated unused-symbol warnings; canonical bench
+and server build checks are recorded separately. No model inference, GPU run
+or speedup claim follows. Specialized projection routes, shared-core plan
+publication and an original-model launch witness remain open.

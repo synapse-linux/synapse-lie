@@ -1,0 +1,92 @@
+/* SPDX-License-Identifier: MIT */
+#include "matrix_plan.h"
+#include <stdio.h>
+
+static lie_status invalid(lie_error *e) {
+    if(e)snprintf(e->message,sizeof(e->message),"Invalid GLM matrix binding geometry");
+    return LIE_BACKEND_FAILED;
+}
+static bool qwen_type(uint32_t type) {
+    return type==GLM53_GGUF_Q8_0 || type==GLM53_GGUF_Q2_K ||
+        type==GLM53_GGUF_Q4_K || type==GLM53_GGUF_IQ2_XXS;
+}
+lie_status lie_glm53_matrix_plan_make(const lie_glm53_matrix_request *request,
+    lie_glm53_matrix_plan *out,lie_error *e) {
+    if(!request || !out || !request->tensor ||
+       (unsigned)request->role>=LIE_GLM53_ROLE_COUNT)return invalid(e);
+    const lie_gguf_tensor *t=request->tensor;
+    if((t->rank!=2 && t->rank!=3) || !t->ne[0] || !t->ne[1] ||
+       t->ne[0]>UINT32_MAX || t->ne[1]>UINT32_MAX ||
+       (t->rank==3 && (!t->ne[2] || t->ne[2]>UINT32_MAX)))return invalid(e);
+    lie_glm53_matrix_plan plan={0};
+    plan.gguf_type=t->type;
+    plan.k=(uint32_t)t->ne[0];
+    plan.m=(uint32_t)t->ne[1];
+    plan.experts=t->rank==3?(uint32_t)t->ne[2]:1;
+    plan.bank=request->bank;
+    plan.decode=request->decode;
+    plan.decode_split=request->decode &&
+        request->role==LIE_GLM53_FFN_DOWN_EXPS?4:1;
+    const bool enabled=request->decode?request->qwen_decode_enabled:
+        request->qwen_prefill_enabled;
+    if(!enabled)plan.reason=GLM53_MATRIX_PROFILE_DISABLED;
+    else if(!qwen_type(t->type))plan.reason=GLM53_MATRIX_STORAGE_UNSUPPORTED;
+    else if(plan.k%256)plan.reason=GLM53_MATRIX_K_UNALIGNED;
+    else {
+        plan.reason=GLM53_MATRIX_SELECTED;
+        plan.variant=request->decode && t->type==GLM53_GGUF_Q8_0?
+            GLM53_MATRIX_QWEN_DECODE_BATCH1:GLM53_MATRIX_QWEN_SINGLE;
+    }
+    *out=plan;
+    return LIE_OK;
+}
+lie_status lie_glm53_matrix_pair_plan_make(const lie_glm53_matrix_request *a,
+    const lie_glm53_matrix_request *b,lie_glm53_matrix_pair_plan *out,
+    lie_error *e) {
+    if(!out || !a || !b || a->decode!=b->decode || a->bank!=b->bank ||
+       a->qwen_prefill_enabled!=b->qwen_prefill_enabled ||
+       a->qwen_decode_enabled!=b->qwen_decode_enabled)return invalid(e);
+    lie_glm53_matrix_pair_plan plan={0};
+    lie_status status=lie_glm53_matrix_plan_make(a,&plan.first,e);
+    if(status!=LIE_OK)return status;
+    status=lie_glm53_matrix_plan_make(b,&plan.second,e);
+    if(status!=LIE_OK)return status;
+    lie_glm53_matrix_pair_plan combined;
+    status=lie_glm53_matrix_pair_plan_from_resolved(&plan.first,&plan.second,
+        a->decode,&combined,e);
+    if(status!=LIE_OK)return status;
+    *out=combined;
+    return LIE_OK;
+}
+lie_status lie_glm53_matrix_pair_plan_from_resolved(
+    const lie_glm53_matrix_plan *a,const lie_glm53_matrix_plan *b,
+    bool decode,lie_glm53_matrix_pair_plan *out,lie_error *e) {
+    if(!a || !b || !out || a->bank!=b->bank ||
+       a->decode!=decode || b->decode!=decode)return invalid(e);
+    lie_glm53_matrix_pair_plan plan={0};
+    plan.first=*a;plan.second=*b;
+    if(plan.first.variant==GLM53_MATRIX_GENERIC ||
+       plan.second.variant==GLM53_MATRIX_GENERIC)
+        plan.reason=GLM53_MATRIX_PAIR_MEMBER_FALLBACK;
+    else if(plan.first.k!=plan.second.k)
+        plan.reason=GLM53_MATRIX_PAIR_K_MISMATCH;
+    else {
+        plan.reason=GLM53_MATRIX_SELECTED;
+        plan.variant=decode?GLM53_MATRIX_QWEN_PAIR_DECODE:
+            GLM53_MATRIX_QWEN_PAIR_PREFILL;
+    }
+    *out=plan;
+    return LIE_OK;
+}
+lie_status lie_glm53_kda_qkv_group_plan_make(const lie_gguf_tensor *q,
+    const lie_gguf_tensor *k,const lie_gguf_tensor *v,bool decode,
+    bool enabled,bool *grouped,lie_error *e) {
+    if(!grouped)return invalid(e);
+    *grouped=decode && enabled && q && k && v &&
+        q->rank==2 && k->rank==2 && v->rank==2 &&
+        q->type==GLM53_GGUF_Q4_K && k->type==GLM53_GGUF_Q4_K &&
+        v->type==GLM53_GGUF_Q8_0 &&
+        q->ne[0]==4096 && k->ne[0]==4096 && v->ne[0]==4096 &&
+        q->ne[1]==8192 && k->ne[1]==8192 && v->ne[1]==8192;
+    return LIE_OK;
+}

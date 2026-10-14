@@ -1,0 +1,69 @@
+/* SPDX-License-Identifier: MIT */
+#ifndef LIE_GLM53_MATRIX_PLAN_H
+#define LIE_GLM53_MATRIX_PLAN_H
+#include "lie/glm53.h"
+#include <stdbool.h>
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+/* These are actual admitted GGUF storage types, not a model-file label. */
+enum {
+    GLM53_GGUF_Q8_0 = 8,
+    GLM53_GGUF_Q2_K = 10,
+    GLM53_GGUF_Q4_K = 12,
+    GLM53_GGUF_IQ2_XXS = 16
+};
+typedef enum {
+    GLM53_MATRIX_GENERIC = 0,
+    GLM53_MATRIX_QWEN_SINGLE = 1,
+    GLM53_MATRIX_QWEN_DECODE_BATCH1 = 2,
+    GLM53_MATRIX_QWEN_PAIR_PREFILL = 3,
+    GLM53_MATRIX_QWEN_PAIR_DECODE = 4
+} lie_glm53_matrix_variant;
+typedef enum {
+    GLM53_MATRIX_SELECTED = 0,
+    GLM53_MATRIX_PROFILE_DISABLED = 1,
+    GLM53_MATRIX_STORAGE_UNSUPPORTED = 2,
+    GLM53_MATRIX_K_UNALIGNED = 3,
+    GLM53_MATRIX_PAIR_K_MISMATCH = 4,
+    GLM53_MATRIX_PAIR_MEMBER_FALLBACK = 5
+} lie_glm53_matrix_reason;
+typedef struct {
+    const lie_gguf_tensor *tensor;
+    lie_glm53_role role;
+    uint32_t bank;
+    bool decode, qwen_prefill_enabled, qwen_decode_enabled;
+} lie_glm53_matrix_request;
+typedef struct {
+    lie_glm53_matrix_variant variant;
+    lie_glm53_matrix_reason reason;
+    uint32_t gguf_type, k, m, experts, bank, decode_split;
+    bool decode;
+} lie_glm53_matrix_plan;
+typedef struct {
+    lie_glm53_matrix_variant variant;
+    lie_glm53_matrix_reason reason;
+    lie_glm53_matrix_plan first, second;
+} lie_glm53_matrix_pair_plan;
+
+/* Pure C17 planning: no allocation, payload read, GPU access or launch.
+ * A valid but unsupported fast path resolves to the existing generic kernel.
+ * Invalid binding geometry is an error and leaves the output unchanged. */
+lie_status lie_glm53_matrix_plan_make(const lie_glm53_matrix_request *,
+    lie_glm53_matrix_plan *,lie_error *);
+lie_status lie_glm53_matrix_pair_plan_make(const lie_glm53_matrix_request *,
+    const lie_glm53_matrix_request *,lie_glm53_matrix_pair_plan *,lie_error *);
+/* Reuse plans resolved once from the admitted catalog at session open. */
+lie_status lie_glm53_matrix_pair_plan_from_resolved(
+    const lie_glm53_matrix_plan *,const lie_glm53_matrix_plan *,bool decode,
+    lie_glm53_matrix_pair_plan *,lie_error *);
+/* The grouped KDA decode route requires Q/K Q4_K and V Q8_0 at exact
+ * original dimensions. A mismatch selects the existing separate projections. */
+lie_status lie_glm53_kda_qkv_group_plan_make(const lie_gguf_tensor *q,
+    const lie_gguf_tensor *k,const lie_gguf_tensor *v,bool decode,
+    bool enabled,bool *grouped,lie_error *);
+#ifdef __cplusplus
+}
+#endif
+#endif
