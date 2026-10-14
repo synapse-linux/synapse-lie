@@ -99,11 +99,10 @@ void lie_http_pump_replay(connection *c) {
     }
     char *part = next.owned;
     bool terminal = next.terminal;
-    c->request.job = lie_record_job(c->request.record);
-    c->request.logprobs = input->generation.logprobs;
-    part = lie_http_decorate_wire(c, part, true);
-    c->request.job = NULL;
-    c->request.logprobs = false;
+    lie_live_wire_view wire = lie_http_borrow_wire_view(c);
+    wire.job = lie_record_job(c->request.record);
+    wire.logprobs = input->generation.logprobs;
+    part = lie_http_decorate_wire_view(&wire, part, true);
     part = lie_response_since(part, c->request.replay_after);
     if (!part) {
       lie_http_close_connection(c);

@@ -35,6 +35,7 @@ json_object *lie_http_assistant_message(const char *text, size_t text_bytes,
                                         size_t reasoning_bytes,
                                         json_object *calls);
 /* Consumes owned and returns a new owned wire string or NULL. */
+lie_live_wire_view lie_http_borrow_wire_view(connection *connection);
 char *lie_http_decorate_wire(connection *connection, char *owned, bool stream);
 char *lie_http_decorate_wire_view(lie_live_wire_view *view, char *owned,
                                   bool stream);

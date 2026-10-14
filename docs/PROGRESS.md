@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Stored replay borrows wire context without mutating live request — October 15, 2026
+
+The stored Responses replay path used to assign the record's job and logprob
+flag temporarily into the connection's live request before formatting each
+event. It now borrows one stack wire view and overrides those two fields there.
+Request/job ownership and replay cursor remain unchanged. The synthetic
+OpenAI HTTP contract, including stored replay and live streaming, passes in
+normal and ASan/UBSan builds. This removes a cross-lifecycle mutation; it is
+not an original-model parity or throughput result.
+
 ## Foreground stream disconnect retires once — October 15, 2026
 
 The synthetic OpenAI HTTP contract now throttles a foreground Responses stream

@@ -90,8 +90,8 @@ bool lie_http_openai_model_view(connection *c, lie_openai_model_view *out) {
   return true;
 }
 
-char *lie_http_decorate_wire(connection *c, char *owned, bool stream) {
-  lie_live_wire_view view = {
+lie_live_wire_view lie_http_borrow_wire_view(connection *c) {
+  return (lie_live_wire_view){
       .request_id = c->request.request_id,
       .reasoning = c->request.output.reasoning,
       .reasoning_bytes = c->request.output.reasoning_bytes,
@@ -107,5 +107,9 @@ char *lie_http_decorate_wire(connection *c, char *owned, bool stream) {
       .background = c->request.stored && c->request.stored_background,
       .multiple_choices = c->request.choices != NULL,
   };
+}
+
+char *lie_http_decorate_wire(connection *c, char *owned, bool stream) {
+  lie_live_wire_view view = lie_http_borrow_wire_view(c);
   return lie_http_decorate_wire_view(&view, owned, stream);
 }

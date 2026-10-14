@@ -87,6 +87,10 @@ A throttled foreground Responses reader now disconnects after a text delta;
 the synthetic route confirms exactly one cancellation, job retirement and a
 fresh request. A pending TCP write is not forced by that test, so phase 2's
 full slow-client and route-matrix gate remains open.
+Stored replay now supplies its record job and logprob setting through a local
+wire view instead of assigning them temporarily to the live request. The
+existing replay/stream contract passes in normal and sanitizer builds; this
+narrows phase 2 ownership without changing its unresolved terminal gates.
 
 Phase 5 source ownership: GLM session creation, weight binding, buffer
 allocation and close now live in `session_open.c`; token execution remains in
