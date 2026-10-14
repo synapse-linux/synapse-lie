@@ -632,6 +632,10 @@ original-model qualification remains open: r22 still fails the initial C1
 prefill with a dense-loan validation error. The validator now identifies the
 operand, geometry and extent so the remaining binding defect can be localized;
 no C2/C4/C8 or throughput acceptance follows from r22.
+R23 identifies an absent loan in generic pre-binding validation. The common
+dense bridge now distinguishes operand validation from workspace-bound cuBLAS
+validation/enqueue; the host regression fails before and passes after the fix,
+also under ASan/UBSan. The model-level retry remains pending.
 
 Current corrected-GDN profile (same fixed2K geometry): decode38.938 ms/token
 wall,37.802 ms GPU-event union,1.136 ms outside. Largest sections: Q8 GDN

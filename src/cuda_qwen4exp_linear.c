@@ -72,7 +72,10 @@ static lie_status dense_dispatch_policy(const lie_cuda_qwen4exp_tensor_view *wei
     /* Source dense_mm dispatch: T>=32 uses bounded cuBLAS projections. This
      * is a prefill alternative to W8A8, never a change to the decode policy.
      * Guarded Q8 computes in private scratch and publishes only if valid. */
-    if(mode==LIE_CUDA_QMM_PREFILL&&m>=32u&&weight->owner&&
+    /* Generic no-loan validation checks operand geometry before workspace
+     * binding. Select cuBLAS only for a bound validation or an actual enqueue;
+     * enqueue without admitted scratch must still fail, never fall back. */
+    if((enqueue||partials.data)&&mode==LIE_CUDA_QMM_PREFILL&&m>=32u&&weight->owner&&
        (!guard||weight->type==LIE_GGUF_Q8_0)&&
        (weight->type==LIE_GGUF_F16||weight->type==LIE_GGUF_Q8_0||
         weight->type==LIE_GGUF_F32||weight->type==LIE_GGUF_BF16)) {

@@ -851,6 +851,15 @@ if(BUILD_TESTING)
   target_compile_options(test-qwen4exp-native-dense-contract PRIVATE -UNDEBUG)
   add_test(NAME qwen4exp-native-dense-contract-cpu
     COMMAND test-qwen4exp-native-dense-contract)
+  add_executable(test-ds4-dense-bridge tests/test_ds4_dense_bridge.c
+    src/cuda_qwen4exp_linear.c src/cuda_qwen4exp_scalar_mm_contract.c
+    src/cuda_qwen_bf16_mm_contract.c src/cuda_q8_0_mm_contract.c
+    src/cuda_modelopt_prefill8w_contract.c)
+  target_include_directories(test-ds4-dense-bridge PRIVATE include)
+  target_compile_definitions(test-ds4-dense-bridge PRIVATE LIE_DS4_CUBLAS_PREFILL_CANDIDATE=1)
+  target_compile_options(test-ds4-dense-bridge PRIVATE -UNDEBUG)
+  target_link_libraries(test-ds4-dense-bridge PRIVATE lie_cuda_ds4_dense_contract)
+  add_test(NAME ds4-dense-bridge-cpu COMMAND test-ds4-dense-bridge)
   add_executable(test-ds4-dense-prefill-contract tests/test_ds4_dense_prefill_contract.c)
   target_link_libraries(test-ds4-dense-prefill-contract PRIVATE lie_cuda_ds4_dense_contract)
   target_compile_options(test-ds4-dense-prefill-contract PRIVATE -UNDEBUG)

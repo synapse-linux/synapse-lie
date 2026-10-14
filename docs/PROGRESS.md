@@ -2,6 +2,24 @@
 
 # Development progress
 
+## SP11 dense bridge validation correction — October 14, 2026
+
+R23 plan `236df130c407570107bd11d33dfb748e5c3e50fc9c85614544b512d488fa93bb`
+built source6ed10d6c and reproduced C1's failure with the precise diagnostic:
+`m=2048 n=10240 k=2560 type=8 have=0 need=171856640`, scratch absent.
+The generic no-loan validation API was selecting cuBLAS before workspace
+binding. This differs from an undersized bound arena. Model run exit1 and
+postflight exit0; original lease/resources released, no throughput accepted.
+
+`cuda_qwen4exp_linear.c` now selects cuBLAS for bound validation or actual
+enqueue. Generic no-loan validation retains operand checking. Enqueue without
+scratch still fails rather than falling back. A focused host bridge regression
+reproduced the original failure, then passed after this correction, including
+absent/short scratch refusal and successful cuBLAS dispatch with a valid loan.
+It also passes ASan/UBSan. The first fixture build's indentation warning is
+retained with the corrected build; no GPU/model rerun has used this fix yet.
+Evidence: `evidence/qwen38-ds4-loan-diagnostic-20261014-r23/`.
+
 ## SP11/SP18 combined model admission still fails — October 14, 2026
 
 R22 ran the verified r21 public binary with all compiled candidates. Model

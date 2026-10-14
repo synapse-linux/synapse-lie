@@ -1,5 +1,16 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark dense diagnostic r23 — October 14, 2026
+
+Plan `236df130c407570107bd11d33dfb748e5c3e50fc9c85614544b512d488fa93bb`
+ran source6ed10d6c with the same all-candidate CUDA flags on dedicated `.158`.
+Source, binary build inputs, original lease and model metadata passed preflight;
+the existing bounded runner owned the original lease and thermal supervisor.
+Build succeeded; original-model C1 prefill failed on an absent scratch loan.
+Runner exit1, postflight exit0, two scans confirmed no owned process/container
+or compute client and original lease release. Evidence is collected locally.
+No deployment, `.156` use, model modification or future grant.
+
 ## Dedicated Spark combined model integration r22 — October 14, 2026
 
 Plan `a2df5ad5138892db0e65085452408824226fb21fa7fcc4f6d185af889bb01a4c`
