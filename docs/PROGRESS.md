@@ -1,6 +1,26 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Exact tool-history spans — October 14, 2026
+
+The protocol parser and core now preserve decoded argument key/string lengths
+and raw non-string JSON spelling across admission, stored-history replay and
+Qwen prompt rendering. A shared C17 validator/encoder handles duplicate keys,
+escaping, finite JSON and bounded output. The transitional executor ABI moves
+to 6, core request ABI to 11 and Qwen rendering ABI to 2; providers and callers
+must rebuild together. The focused MIT source was adapted from this repository's
+`feature/sampling-penalties` commit `5d6eb848`, without its unrelated sampling
+and prompt changes.
+
+The full host build and targeted parser, tool, output-schema, reasoning and
+headless-lifecycle tests pass; the OpenAI HTTP state fixture also passes with
+private loopback access. ASan/UBSan targeted tests pass with leak detection
+disabled because LeakSanitizer cannot run under this sandbox's ptrace. No model,
+GPU, deployment or throughput measurement was involved. The GLM source has not
+been requalified against the new ABI. The opt-in Gufo C++ adapter compiles in
+header-only mode, and the C17 Qwen prompt renderer passes its pinned pristine
+upstream CPU oracle for the unchanged ordinary-call path.
+
 ## HTTP telemetry separated from transport — October 14, 2026
 
 Actuator's backend, scheduler, cache, completion and diagnostic projections,

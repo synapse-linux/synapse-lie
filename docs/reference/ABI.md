@@ -1,10 +1,28 @@
-# Experimental transitional execution ABI 5
+# Experimental transitional execution ABI 6
+
+The current source uses executor ABI 6, core request ABI 11 and Qwen chat
+rendering ABI 2. `lie_tool_argument` adds `name_bytes` and `value_bytes`:
+nonzero lengths describe exact borrowed spans, including decoded NUL in names
+and string values; zero requests bounded legacy C-string input. Non-string
+values are complete encoded JSON spans. The protocol owner releases parsed
+argument trees after the core copies the spans. History serialization validates
+and escapes the same spans without JSON-c key truncation or numeric
+normalization. All binary providers and callers must rebuild together.
+The legacy Gufo-backed vision renderer accepts only arguments safe in its
+native XML-like tool frame; it refuses embedded NUL and frame delimiters until
+that media path uses the common C17 renderer. Ordinary text rendering uses the
+common renderer and its JSON fallback for those spans.
+This is a host contract change; it has no original-weight GPU qualification or
+performance claim. The focused source originated in this repository's MIT
+`feature/sampling-penalties` commit `5d6eb848`; unrelated sampling and prompt
+changes were not imported.
 
 The unversioned `lie_job_info` snapshot structure includes
 `queue_timing_valid` and `queue_ns` for admission-to-first-worker-step
 timing. All consumers of this experimental static core API must rebuild
-together; executor and core request ABI versions are unchanged. Queue clock
-validity is independent of completed executor-call timing validity.
+together. That earlier metric change did not alter the ABI; the tool-span
+change above does. Queue clock validity is independent of completed
+executor-call timing validity.
 
 ## Model profile ownership
 
@@ -19,7 +37,9 @@ suites retain their separate argument formats.
 
 ## GLM53 provider on the current executor contract
 
-The GLM53 provider is rebuilt against executor ABI 5 and generation ABI 3.
+The earlier GLM53 integration was checked against executor ABI 5 and generation
+ABI 3. The present source advances only the executor ABI to 6; its source must
+be rebuilt and qualified again before original-model use.
 It supports C1 and native RoPE only; unsupported controls fail explicitly.
 AR EOS-ignore advances through a selected stop token; EOS-stop retains its
 actual terminal ID without emitting it. Per-sequence chunk limits may shrink

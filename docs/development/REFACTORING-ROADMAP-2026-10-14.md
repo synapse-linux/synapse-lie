@@ -149,8 +149,10 @@ its admission and response projection require a separate ownership refactor.
 Package C queue timing is now adapted to the current shared core without
 copying Point's older worker. It measures admission to first worker step and
 publishes a separate validity bit in both core clients. The current integration
-base still has a monolithic `worker.c`; extracting its owner lifecycle and
-reconciling the tool-history fix remain open. The queue metric does not measure
+base still has a monolithic `worker.c`; extracting its owner lifecycle remains
+open. The tool-history fix is reconciled as exact C17 argument spans through
+parser, core, replay and renderer, with executor ABI 6 and focused host and
+sanitizer tests. The queue metric does not measure
 the entire capacity wait.
 
 The OpenAI model catalog now has one protocol projection shared by list and

@@ -52,6 +52,9 @@ explicit reasoning budget and shared completion diagnostics, with executor/
 request/policy ABIs 5/10/2. Focused CPU and sanitizer checks pass; original-weight
 forced-closure quality remains unqualified. No forward or reactive speedup is
 claimed.
+The current local tool-history span refactor advances executor/request ABIs to
+6/11 and the Qwen renderer ABI to 2. It does not change numerical ownership;
+providers need a rebuild and fresh original-weight qualification before use.
 
 ### Collateral fixes queued — October 9, 2026
 

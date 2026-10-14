@@ -5,7 +5,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-#define LIE_QWEN_CHAT_ABI 1u
+#define LIE_QWEN_CHAT_ABI 2u
 typedef struct {
     uint32_t abi_version, struct_bytes, context_tokens;
 } lie_qwen_chat_options;

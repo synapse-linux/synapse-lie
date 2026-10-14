@@ -14,6 +14,8 @@ typedef enum {
 typedef struct oj_node {
   oj_type type;
   char *string;
+  /* Decoded UTF-8, including embedded NUL; trailing NUL is convenience only. */
+  size_t string_bytes;
   double number;
   bool boolean;
   struct oj_node *child, *next;
@@ -23,6 +25,8 @@ typedef struct oj_node {
 oj_node *oj_parse(const char *, size_t);
 void oj_free(oj_node *);
 const oj_node *oj_field(const oj_node *, const char *);
+const oj_node *oj_field_span(const oj_node *, const char *, size_t);
+bool oj_string_equal(const oj_node *, const char *, size_t);
 bool oj_type_is(const oj_node *, const char *);
 char *oj_quote(const char *, size_t);
 bool oj_schema_accepts(const oj_node *schema, const oj_node *value);

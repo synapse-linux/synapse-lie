@@ -1,9 +1,25 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/tools.h"
+#include "lie/tool_arguments.h"
+#include "output_json.h"
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+
+struct lie_chat_argument_owner {
+    struct lie_chat_argument_owner *next;
+    oj_node *root;
+};
+void lie_chat_arguments_free(lie_chat_request *r) {
+    if (!r) return;
+    while (r->argument_owner) {
+        struct lie_chat_argument_owner *owner = r->argument_owner;
+        r->argument_owner = owner->next;
+        oj_free(owner->root);
+        free(owner);
+    }
+}
 
 bool lie_json_text(json_object *j) {
     if (!json_object_is_type(j,json_type_string)) return false;
@@ -175,7 +191,7 @@ static bool copy_content(json_object *v,bool nullable,lie_chat_message *m,lie_ch
     content[at]=0;m->content=content;m->bytes=at;return true;
 }
 
-static bool parse_calls(json_object *list, lie_chat_details *d) {
+static bool parse_calls(json_object *list, lie_chat_details *d, lie_chat_request *r) {
     if (!json_object_is_type(list,json_type_array) || !json_object_array_length(list) || json_object_array_length(list)>LIE_CHAT_MAX_CALLS) return false;
     d->call_count=json_object_array_length(list);
     lie_tool_call *calls=calloc(d->call_count,sizeof(*calls)); if (!calls) { d->call_count=0; return false; }
@@ -185,22 +201,27 @@ static bool parse_calls(json_object *list, lie_chat_details *d) {
         const char *const outer[]={"id","type","function",NULL}, *const inner[]={"name","arguments",NULL};
         if (!keys(c,outer) || !id(field(c,"id")) || !lie_json_literal(field(c,"type"),"function") || !keys(fn,inner) || !named(field(fn,"name")) || !lie_json_text(args)) return false;
         calls[i].id=json_object_get_string(field(c,"id")); calls[i].name=json_object_get_string(field(fn,"name"));
-        bool valid=false; json_object *obj=lie_json_parse(json_object_get_string(args),(size_t)json_object_get_string_len(args),&valid);
-        if (!valid || !json_object_is_type(obj,json_type_object) || (size_t)json_object_object_length(obj)>LIE_CHAT_MAX_ARGUMENTS) { json_object_put(obj); return false; }
-        /* Normalize only our private owned tree, retaining all argument storage. */
-        json_object_object_add(fn,"arguments",obj);
-        size_t count=json_object_object_length(obj);
-        lie_tool_argument *a=calloc(count?count:1,sizeof(*a)); if (!a) return false;
-        calls[i].arguments=a; calls[i].argument_count=count;
-        size_t k=0;
-        json_object_object_foreach(obj,key,value) {
-            if (!lie_tool_name(key)) return false;
-            bool string=json_object_is_type(value,json_type_string);
-            if (string && !lie_json_text(value)) return false;
-            const char *raw=string?json_object_get_string(value):json_object_to_json_string_ext(value,JSON_C_TO_STRING_PLAIN);
-            if (strstr(raw,"</parameter>") || strstr(raw,"<tool_call>") || strstr(raw,"</function>")) return false;
-            a[k++]=(lie_tool_argument){key,raw,string?1u:0u};
+        const char *encoded = json_object_get_string(args);
+        size_t encoded_bytes = (size_t)json_object_get_string_len(args);
+        oj_node *tree = oj_parse(encoded, encoded_bytes);
+        if (!tree || tree->type != OJ_OBJECT) { oj_free(tree); return false; }
+        size_t members = 0;
+        for (const oj_node *key = tree->child; key; key = key->next->next) ++members;
+        if (members > LIE_CHAT_MAX_ARGUMENTS) { oj_free(tree); return false; }
+        struct lie_chat_argument_owner *owner = malloc(sizeof(*owner));
+        if (!owner) { oj_free(tree); return false; }
+        *owner = (struct lie_chat_argument_owner){r->argument_owner, tree};
+        r->argument_owner = owner;
+        lie_tool_argument *a = calloc(members ? members : 1, sizeof(*a));
+        if (!a) return false;
+        calls[i].arguments = a; calls[i].argument_count = members;
+        size_t at = 0;
+        for (const oj_node *key = tree->child; key; key = key->next->next) {
+            const oj_node *v = key->next;
+            a[at++] = (lie_tool_argument){key->string, v->type == OJ_STRING ? v->string : v->start,
+                v->type == OJ_STRING, key->string_bytes, v->type == OJ_STRING ? v->string_bytes : v->bytes};
         }
+        if (!lie_tool_arguments_valid(calls + i)) return false;
     }
     return true;
 }
@@ -233,7 +254,7 @@ bool lie_chat_messages_parse(json_object *root, lie_chat_request *r, const char 
             return false;
           d->reasoning_content = json_object_get_string(reasoning);
         }
-        if (calls && (m->role!=LIE_CHAT_ASSISTANT || !parse_calls(calls,d))) return false;
+        if (calls && (m->role!=LIE_CHAT_ASSISTANT || !parse_calls(calls,d,r))) return false;
         if (!copy_content(field(msg,"content"),d->call_count>0,m,r,i)) return false;
         json_object *name=field(msg,"name"), *call_id=field(msg,"tool_call_id");
         if (name && !named(name)) return false;

@@ -459,8 +459,9 @@ bool lie_record_history(lie_record *r, lie_core_request *out, void **storage) {
       const oj_node *v = k->next;
       args[i][at++] = (lie_tool_argument){
           k->string,
-          v->type == OJ_STRING ? v->string : strndup(v->start, v->bytes),
-          v->type == OJ_STRING};
+          v->type == OJ_STRING ? v->string : v->start,
+          v->type == OJ_STRING, k->string_bytes,
+          v->type == OJ_STRING ? v->string_bytes : v->bytes};
       calls[i].argument_count = at;
       if (!args[i][at - 1].value) {
         ok = false;
@@ -495,9 +496,6 @@ bool lie_record_history(lie_record *r, lie_core_request *out, void **storage) {
   if (ok)
     ok = lie_core_input_copy(&request, out, storage);
   for (size_t i = 0; i < LIE_CHAT_MAX_CALLS; ++i) {
-    for (size_t k = 0; k < calls[i].argument_count; ++k)
-      if (!args[i][k].is_string)
-        free((void *)args[i][k].value);
     free(args[i]);
     oj_free(parsed[i]);
   }

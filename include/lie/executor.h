@@ -11,7 +11,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-#define LIE_EXECUTOR_ABI 5u
+#define LIE_EXECUTOR_ABI 6u
 typedef struct lie_model lie_model;
 typedef struct lie_sequence lie_sequence;
 typedef enum {
@@ -49,10 +49,14 @@ typedef struct { lie_chat_role role; const char *content; size_t bytes; } lie_ch
 #define LIE_CHAT_MAX_TOOLS 128u
 #define LIE_CHAT_MAX_CALLS 16u
 #define LIE_CHAT_MAX_ARGUMENTS 128u
-/* Additive text-template entry point; existing ABI-2 structs/layouts unchanged.
- * Strings are NUL-terminated, pointers borrowed until the completed call returns.
- * No upstream types or executable tool callbacks cross this interface. */
-typedef struct { const char *name, *value; uint32_t is_string; } lie_tool_argument;
+/* ABI 6: nonzero lengths are exact borrowed spans, including decoded NUL;
+ * zero retains bounded C-string input for existing callers. Non-string values
+ * contain complete encoded JSON. Rebuild all providers and callers together. */
+typedef struct {
+    const char *name, *value;
+    uint32_t is_string;
+    size_t name_bytes, value_bytes;
+} lie_tool_argument;
 typedef struct {
     const char *id, *name;
     const lie_tool_argument *arguments;

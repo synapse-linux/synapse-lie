@@ -3,15 +3,32 @@
 #define LIE_GUFO_CHAT_HPP
 #include "lie/executor.h"
 #include "lie/chat_history.h"
+#include "lie/tool_arguments.h"
 #include "src/core/json.hpp"
 #include "src/models/qwen/chat_template.hpp"
 #include <cstring>
 #include <array>
 #include <optional>
 #include <string>
+#include <string_view>
 #include <type_traits>
 #include <vector>
 namespace lie_gufo {
+inline bool native_identifier(std::string_view text) {
+    if (text.empty() || text.size() > 128) return false;
+    for (unsigned char c : text)
+        if (!((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') ||
+              (c >= '0' && c <= '9') || c == '_' || c == '-')) return false;
+    return true;
+}
+inline bool native_argument_safe(const lie_tool_argument_view &a) {
+    const std::string_view name(a.name, a.name_bytes), value(a.value, a.value_bytes);
+    return native_identifier(name) && value.find('\0') == std::string_view::npos &&
+           value.find("</parameter>") == std::string_view::npos &&
+           value.find("<tool_call>") == std::string_view::npos &&
+           value.find("</tool_call>") == std::string_view::npos &&
+           value.find("</function>") == std::string_view::npos;
+}
 struct Chat {
     std::vector<gufo::tokenization::ChatMessage> messages;
     std::vector<gufo::tokenization::ChatTool> tools;
@@ -121,13 +138,20 @@ inline std::optional<Chat> translate_chat(const lie_chat_template &input) {
             if (d.tool_call_id) { if (!string_ok(d.tool_call_id)) return std::nullopt; m.tool_call_id=d.tool_call_id; }
             for (size_t k=0;k<d.call_count;++k) {
                 const auto &call=d.calls[k];
-                if (!string_ok(call.id) || !string_ok(call.name) || call.argument_count>LIE_CHAT_MAX_ARGUMENTS ||
-                    (call.argument_count && !call.arguments)) return std::nullopt;
+                if (!string_ok(call.id) || !string_ok(call.name) ||
+                    !native_identifier(call.name) ||
+                    !lie_tool_arguments_valid(&call)) return std::nullopt;
                 ChatMessage::ToolCall c; c.id=call.id; c.name=call.name;
                 for (size_t j=0;j<call.argument_count;++j) {
-                    const auto &a=call.arguments[j];
-                    if (!string_ok(a.name) || !string_ok(a.value) || a.is_string>1) return std::nullopt;
-                    c.arguments.push_back({a.name,a.value,a.is_string!=0});
+                    lie_tool_argument_view a;
+                    if (!lie_tool_argument_view_init(call.arguments+j,&a) ||
+                        !native_argument_safe(a) || a.name_bytes>bound-total)
+                        return std::nullopt;
+                    total+=a.name_bytes;
+                    if (a.value_bytes>bound-total) return std::nullopt;
+                    total+=a.value_bytes;
+                    c.arguments.push_back({std::string(a.name,a.name_bytes),
+                                           std::string(a.value,a.value_bytes),a.is_string});
                 }
                 m.tool_calls.push_back(std::move(c));
             }

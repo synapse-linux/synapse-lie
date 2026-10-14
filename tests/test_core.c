@@ -174,7 +174,7 @@ int main(void) {
     /* Deep copy nested tool strings/arrays and message content before return. */
     char content[]="normal",path[]="  caffè 🙂.txt  ",id[]="call1",name[]="read";
     char description[]="Read",params[]="{}",definition[]="{}";
-    lie_tool_argument arg={"path",path,1};lie_tool_call call={id,name,&arg,1};
+    lie_tool_argument arg={"path",path,1,0,0};lie_tool_call call={id,name,&arg,1};
     lie_chat_message messages[]={{LIE_CHAT_USER,content,strlen(content)},
         {LIE_CHAT_ASSISTANT,"",0},{LIE_CHAT_TOOL,"result",6}};
     lie_chat_details details[3]={{0},{.calls=&call,.call_count=1},{.tool_call_id=id,.name=name}};

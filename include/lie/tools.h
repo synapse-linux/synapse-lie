@@ -11,6 +11,7 @@ bool lie_json_literal(json_object *, const char *);
 json_object *lie_json_parse(const char *, size_t, bool *valid);
 bool lie_chat_tools_parse(json_object *, lie_chat_request *, const char **error);
 bool lie_chat_messages_parse(json_object *, lie_chat_request *, const char **error);
+void lie_chat_arguments_free(lie_chat_request *);
 /* Independent UI-owned schema copy, because json-c reference counts are not a
  * cross-thread lifetime protocol. Destroy on the UI thread after transport use. */
 typedef struct {

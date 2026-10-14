@@ -8,6 +8,7 @@
 #define LIE_CHAT_MAX_OUTPUT LIE_CORE_MAX_OUTPUT
 #define LIE_CHAT_TOKEN_BYTES LIE_CORE_TOKEN_BYTES
 struct json_object;
+struct lie_chat_argument_owner;
 /* Protocol-owned parsing storage. Structured strings borrow this JSON tree.
  * Admission copies normalized C data into the core before freeing this tree. */
 typedef struct {
@@ -34,6 +35,7 @@ typedef struct {
     lie_tool_choice tool_choice;
     const char *named_tool;
     struct json_object *json_owner;
+    struct lie_chat_argument_owner *argument_owner;
 } lie_chat_request;
 bool lie_chat_parse(const char *body, size_t bytes, const char *model_id,
                     lie_chat_request *, char error[256]);

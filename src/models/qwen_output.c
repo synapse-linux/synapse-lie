@@ -42,6 +42,10 @@ static bool name_valid(const char *s) {
   }
   return true;
 }
+static bool json_name_valid(const oj_node *name) {
+  return name && name->type == OJ_STRING &&
+         !memchr(name->string, 0, name->string_bytes) && name_valid(name->string);
+}
 static bool tag(const char **s, const char *prefix, char out[129]) {
   if (!take(s, prefix))
     return false;
@@ -133,11 +137,12 @@ static bool args_valid(const oj_node *schema, const oj_node *args) {
     if (req->type != OJ_ARRAY)
       return false;
     for (const oj_node *k = req->child; k; k = k->next)
-      if (k->type != OJ_STRING || !oj_field(args, k->string))
+      if (k->type != OJ_STRING || !oj_field_span(args, k->string, k->string_bytes))
         return false;
   }
   for (const oj_node *k = args->child; k; k = k->next->next) {
-    const oj_node *v = k->next, *s = oj_field(props, k->string),
+    const oj_node *v = k->next,
+                  *s = oj_field_span(props, k->string, k->string_bytes),
                   *extra = oj_field(schema, "additionalProperties");
     if (!s) {
       if (extra && extra->type == OJ_BOOL && !extra->boolean)
@@ -244,12 +249,12 @@ bool lie_output_parse(const lie_output_policy *policy, const char *text,
         parsed = oj_parse(cursor, (size_t)(end - cursor));
         const oj_node *fn_name = oj_field(parsed, "name"),
                       *arguments = oj_field(parsed, "arguments");
-        if (!parsed || parsed->type != OJ_OBJECT || !fn_name ||
-            fn_name->type != OJ_STRING || !name_valid(fn_name->string) ||
+        if (!parsed || parsed->type != OJ_OBJECT || !json_name_valid(fn_name) ||
             !arguments || arguments->type != OJ_OBJECT)
           goto fail;
         for (const oj_node *k = parsed->child; k; k = k->next->next)
-          if (strcmp(k->string, "name") && strcmp(k->string, "arguments"))
+          if (!oj_string_equal(k, "name", 4) &&
+              !oj_string_equal(k, "arguments", 9))
             goto fail;
         const lie_chat_tool *fn = definition(policy, fn_name->string);
         if (!fn) {
@@ -478,8 +483,8 @@ static bool json_prefix(const char *s, char name[129], const char **arguments,
     if (!end || end - s > 1024)
       break;
     oj_node *key = oj_parse(s, (size_t)(end - s));
-    bool is_name = key && !strcmp(key->string, "name"),
-         is_args = key && !strcmp(key->string, "arguments");
+      bool is_name = oj_string_equal(key, "name", 4),
+           is_args = oj_string_equal(key, "arguments", 9);
     oj_free(key);
     s = end;
     spaces(&s);
@@ -493,7 +498,7 @@ static bool json_prefix(const char *s, char name[129], const char **arguments,
       if (!end || end - s > 1024)
         break;
       oj_node *v = oj_parse(s, (size_t)(end - s));
-      bool ok = v && v->type == OJ_STRING && name_valid(v->string);
+      bool ok = json_name_valid(v);
       if (ok)
         strcpy(name, v->string);
       oj_free(v);

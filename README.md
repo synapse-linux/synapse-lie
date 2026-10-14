@@ -106,7 +106,8 @@ and the core report's prefill-dispatch fields.
   history and resource limits live in the shared C core.
 - Function calls, incremental arguments and tool results through the standard
   OpenAI protocol; [agent clients](docs/guides/AGENT-CLIENTS.md) can connect
-  directly over HTTP.
+  directly over HTTP. The C17 tool-history path preserves decoded argument
+  lengths and raw non-string JSON spelling across parser, core and replay.
 - Shared C17 [output events](docs/reference/EVENTS.md) for HTTP and direct clients:
   text, incremental function arguments, validated tool calls and typed turn
   completion, with output credits and cancellation.

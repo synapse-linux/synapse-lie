@@ -66,7 +66,7 @@ static void compare(const lie_chat_template &source, uint32_t context = 4096) {
          {LIE_REASONING_LOW, LIE_REASONING_MEDIUM, LIE_REASONING_XHIGH})
       for (unsigned discard : {0u, 1u}) {
         auto input = source;
-        input.reasoning = {mode, effort, discard};
+        input.reasoning = {mode, effort, discard, 0, 0};
         compare_one(input, context);
       }
 }
@@ -104,7 +104,7 @@ static void tools(){
         lie_chat_message messages[]={{LIE_CHAT_SYSTEM,s,std::strlen(s)},{LIE_CHAT_SYSTEM," second ",8},
             {LIE_CHAT_USER,"query",5},{LIE_CHAT_ASSISTANT," answer ",8},{LIE_CHAT_TOOL," 941 ",5},
             {LIE_CHAT_TOOL," 137 ",5},{LIE_CHAT_USER,"continue",8}};
-        lie_tool_argument a[]={{"key","alpha",1},{"key","beta",1},{"nested","{\"x\":1,\"s\":\"a:b,c\"}",0}};
+        lie_tool_argument a[]={{"key","alpha",1,0,0},{"key","beta",1,0,0},{"nested","{\"x\":1,\"s\":\"a:b,c\"}",0,0,0}};
         lie_tool_call calls[]={{"id-a","read",a,1},{"id-b","read",a+1,2}};
         lie_chat_details details[7]{};
         details[3].reasoning_content = "  Check café 🙂 carefully.\n  ";

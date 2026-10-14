@@ -26,7 +26,7 @@ static bool equal(const oj_node *a, const oj_node *b) {
   if (!a || !b || a->type != b->type)
     return false;
   if (a->type == OJ_STRING)
-    return !strcmp(a->string, b->string);
+    return oj_string_equal(a, b->string, b->string_bytes);
   if (a->type == OJ_NUMBER) {
     char text[LIE_BINARY64_TEXT_CAPACITY];
     lie_number_text schema;
@@ -41,7 +41,7 @@ static bool equal(const oj_node *a, const oj_node *b) {
     size_t count = 0, other = 0;
     for (const oj_node *k = a->child; k; k = k->next->next) {
       ++count;
-      if (!equal(k->next, oj_field(b, k->string)))
+      if (!equal(k->next, oj_field_span(b, k->string, k->string_bytes)))
         return false;
     }
     for (const oj_node *k = b->child; k; k = k->next->next)
@@ -67,13 +67,16 @@ static bool accepts(const oj_node *root, const oj_node *s, const oj_node *v,
     return false;
   const oj_node *ref = oj_field(s, "$ref");
   if (ref) {
+    bool root_ref = oj_string_equal(ref, "#", 1);
     if (ref->type != OJ_STRING ||
-        (strcmp(ref->string, "#") && strncmp(ref->string, "#/$defs/", 8)))
+        (!root_ref && (ref->string_bytes < 8 ||
+                       memcmp(ref->string, "#/$defs/", 8))))
       return false;
     const oj_node *target =
-        !strcmp(ref->string, "#")
+        root_ref
             ? root
-            : oj_field(oj_field(root, "$defs"), ref->string + 8);
+            : oj_field_span(oj_field(root, "$defs"), ref->string + 8,
+                            ref->string_bytes - 8);
     return target && accepts(root, target, v, depth + 1);
   }
   const char *const types[] = {"null",   "boolean", "number",
@@ -120,11 +123,11 @@ static bool accepts(const oj_node *root, const oj_node *s, const oj_node *v,
       if (req->type != OJ_ARRAY)
         return false;
       for (const oj_node *x = req->child; x; x = x->next)
-        if (x->type != OJ_STRING || !oj_field(v, x->string))
+        if (x->type != OJ_STRING || !oj_field_span(v, x->string, x->string_bytes))
           return false;
     }
     for (const oj_node *k = v->child; k; k = k->next->next) {
-      const oj_node *p = oj_field(props, k->string);
+      const oj_node *p = oj_field_span(props, k->string, k->string_bytes);
       if (p) {
         if (!accepts(root, p, k->next, depth + 1))
           return false;

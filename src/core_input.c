@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 #include "core_input.h"
 #include "lie/text.h"
+#include "lie/tool_arguments.h"
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
@@ -26,11 +27,14 @@ static void *reserve(arena *a, size_t n) {
     a->used+=n;
     return p;
 }
-static const char *span(arena *a, const char *s, size_t n) {
-    if (!s || n>=LIE_CORE_INPUT_BYTES || !lie_utf8_valid(s,n,false)) { a->valid=false; return NULL; }
+static const char *data_span(arena *a, const char *s, size_t n, bool allow_nul) {
+    if (!s || n>=LIE_CORE_INPUT_BYTES || !lie_utf8_valid(s,n,allow_nul)) { a->valid=false; return NULL; }
     char *p=reserve(a,n+1);
     if (p) { memcpy(p,s,n);p[n]=0; }
     return p;
+}
+static const char *span(arena *a, const char *s, size_t n) {
+    return data_span(a, s, n, false);
 }
 static const char *string(arena *a, const char *s, bool required) {
     if (!s) { if (required) a->valid=false; return NULL; }
@@ -161,20 +165,20 @@ static bool layout(const lie_core_request *r, lie_core_request *out, arena *a) {
     const lie_tool_call *src = t->details ? t->details[i].calls : NULL;
     for (size_t k = 0; k < d.call_count && a->valid; ++k) {
       lie_tool_call c = src[k];
-      if (c.argument_count > LIE_CHAT_MAX_ARGUMENTS ||
-          (c.argument_count && !c.arguments))
+      if (!lie_tool_arguments_valid(&c))
         return false;
       c.id = string(a, c.id, true);
       c.name = string(a, c.name, true);
       lie_tool_argument *args = reserve(a, c.argument_count * sizeof(*args));
       for (size_t n = 0; n < c.argument_count && a->valid; ++n) {
         lie_tool_argument arg = c.arguments[n];
-        if (arg.is_string > 1)
+        lie_tool_argument_view view;
+        if (!lie_tool_argument_view_init(&arg, &view))
           return false;
-        arg.name = string(a, arg.name, true);
-        arg.value = string(a, arg.value, false);
-        if (!c.arguments[n].value)
-          return false;
+        arg.name = data_span(a, view.name, view.name_bytes, true);
+        arg.value = data_span(a, view.value, view.value_bytes, view.is_string);
+        arg.name_bytes = view.name_bytes;
+        arg.value_bytes = view.value_bytes;
         if (args)
           args[n] = arg;
       }

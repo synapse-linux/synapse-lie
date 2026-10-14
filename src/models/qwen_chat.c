@@ -6,9 +6,11 @@
 #include "lie/qwen_chat.h"
 #include "lie/chat_history.h"
 #include "lie/json_value.h"
+#include "lie/tool_arguments.h"
 #include <limits.h>
 #include <stdbool.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 static const char guide[]=
@@ -100,6 +102,33 @@ static void json_string(sink *s,const char *p){
     }
     text(s,"\"");
 }
+static bool native_identifier(const char *p,size_t n){
+    if(!n||n>128)return false;
+    for(size_t i=0;i<n;++i){unsigned char c=(unsigned char)p[i];
+        if(!((c>='a'&&c<='z')||(c>='A'&&c<='Z')||
+             (c>='0'&&c<='9')||c=='_'||c=='-'))return false;
+    }
+    return true;
+}
+static bool contains_marker(const char *p,size_t n,const char *marker){
+    size_t len=strlen(marker);
+    for(size_t i=0;len<=n&&i<=n-len;++i)
+        if(!memcmp(p+i,marker,len))return true;
+    return false;
+}
+static bool native_call(const lie_tool_call *c){
+    if(!native_identifier(c->name,strlen(c->name)))return false;
+    for(size_t i=0;i<c->argument_count;++i){lie_tool_argument_view a;
+        if(!lie_tool_argument_view_init(c->arguments+i,&a)||
+           !native_identifier(a.name,a.name_bytes)||
+           memchr(a.value,0,a.value_bytes)||
+           contains_marker(a.value,a.value_bytes,"</parameter>")||
+           contains_marker(a.value,a.value_bytes,"<tool_call>")||
+           contains_marker(a.value,a.value_bytes,"</tool_call>")||
+           contains_marker(a.value,a.value_bytes,"</function>"))return false;
+    }
+    return true;
+}
 static bool string_bound(const char *p,size_t *total){
     const size_t bound=4u*LIE_CHAT_BODY_BYTES;
     if(!p)return false;
@@ -145,16 +174,20 @@ static lie_status validate(const lie_chat_template *in,size_t order[LIE_CHAT_MAX
       for (size_t k = 0; k < d->call_count; ++k) {
         const lie_tool_call *c = &d->calls[k];
         if (!string_bound(c->id, &total) || !string_bound(c->name, &total) ||
-            c->argument_count > LIE_CHAT_MAX_ARGUMENTS ||
-            (c->argument_count && !c->arguments))
+            !lie_tool_arguments_valid(c))
           return refuse(e, LIE_INVALID, "invalid/bounded tool call");
         *estimate += strlen(c->name) + 64;
         for (size_t a = 0; a < c->argument_count; ++a) {
           const lie_tool_argument *arg = &c->arguments[a];
-          if (!string_bound(arg->name, &total) ||
-              !string_bound(arg->value, &total) || arg->is_string > 1)
+          lie_tool_argument_view view;
+          if (!lie_tool_argument_view_init(arg, &view) ||
+              view.name_bytes > 4u*LIE_CHAT_BODY_BYTES-total)
             return refuse(e, LIE_INVALID, "invalid/bounded tool argument");
-          *estimate += strlen(arg->name) + strlen(arg->value) + 40;
+          total += view.name_bytes;
+          if (view.value_bytes > 4u*LIE_CHAT_BODY_BYTES-total)
+            return refuse(e, LIE_INVALID, "invalid/bounded tool argument");
+          total += view.value_bytes;
+          *estimate += view.name_bytes + view.value_bytes + 40;
         }
       }
     }
@@ -202,9 +235,18 @@ static void calls(sink *s,const lie_chat_details *d){
     if(!d)return;
     for(size_t i=0;i<d->call_count;++i){const lie_tool_call *c=&d->calls[i];
         if(i)text(s,"\n");
+        if(!native_call(c)){
+            char *encoded=NULL;size_t bytes=0;
+            if(!lie_tool_arguments_json(c,&encoded,&bytes)){s->valid=false;return;}
+            text(s,"<tool_call>{\"name\":");json_string(s,c->name);
+            text(s,",\"arguments\":");put(s,encoded,bytes);
+            text(s,"}</tool_call>");free(encoded);continue;
+        }
         text(s,"<tool_call>\n<function=");text(s,c->name);text(s,">\n");
-        for(size_t k=0;k<c->argument_count;++k){const lie_tool_argument *a=&c->arguments[k];
-            text(s,"<parameter=");text(s,a->name);text(s,">\n");text(s,a->value);text(s,"\n</parameter>\n");}
+        for(size_t k=0;k<c->argument_count;++k){lie_tool_argument_view a;
+            if(!lie_tool_argument_view_init(c->arguments+k,&a)){s->valid=false;return;}
+            text(s,"<parameter=");put(s,a.name,a.name_bytes);text(s,">\n");
+            put(s,a.value,a.value_bytes);text(s,"\n</parameter>\n");}
         text(s,"</function>\n</tool_call>");
     }
 }

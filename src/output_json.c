@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 /* Private bounded JSON values for model output/schema checks. No transport or
- * JSON library dependency. Syntax, decoded UTF-8/NUL, finite numbers and depth
+ * JSON library dependency. Syntax, decoded UTF-8, finite numbers and depth
  * are checked before exposing a value. Not a general JSON-Schema engine. */
 #include "output_json.h"
 #include "lie/text.h"
@@ -48,7 +48,7 @@ static bool unit(reader *r, uint32_t *v) {
   }
   return true;
 }
-static char *string(reader *r) {
+static char *string(reader *r, size_t *bytes) {
   if (r->p == r->end || *r->p++ != '"')
     return NULL;
   const char *start = r->p, *scan = start;
@@ -98,7 +98,7 @@ static char *string(reader *r) {
       out[n++] = '\t';
     else if (e == 'u') {
       uint32_t u;
-      if (!unit(r, &u) || !u)
+      if (!unit(r, &u))
         goto fail;
       if (u >= 0xd800 && u <= 0xdbff) {
         uint32_t lo;
@@ -128,9 +128,10 @@ static char *string(reader *r) {
     } else
       goto fail;
   }
-  if (!closed || !lie_utf8_valid(out, n, false))
+  if (!closed || !lie_utf8_valid(out, n, true))
     goto fail;
   out[n] = 0;
+  *bytes = n;
   return out;
 fail:
   free(out);
@@ -221,7 +222,7 @@ static oj_node *value(reader *r, unsigned depth) {
   char c = *r->p;
   if (c == '"') {
     v->type = OJ_STRING;
-    v->string = string(r);
+    v->string = string(r, &v->string_bytes);
     if (!v->string)
       goto fail;
   } else if (c == '{' || c == '[') {
@@ -240,14 +241,14 @@ static oj_node *value(reader *r, unsigned depth) {
             goto fail;
           key->type = OJ_STRING;
           key->start = r->p;
-          key->string = string(r);
+          key->string = string(r, &key->string_bytes);
           if (!key->string) {
             free(key);
             goto fail;
           }
           key->bytes = (size_t)(r->p - key->start);
           for (oj_node *p = v->child; p; p = p->next->next)
-            if (!strcmp(p->string, key->string)) {
+            if (oj_string_equal(p, key->string, key->string_bytes)) {
               oj_free(key);
               goto fail;
             }
@@ -307,21 +308,31 @@ oj_node *oj_parse(const char *s, size_t n) {
   }
   return v;
 }
-const oj_node *oj_field(const oj_node *v, const char *name) {
+bool oj_string_equal(const oj_node *v, const char *text, size_t bytes) {
+  return v && v->type == OJ_STRING && v->string_bytes == bytes &&
+         (!bytes || (text && !memcmp(v->string, text, bytes)));
+}
+const oj_node *oj_field_span(const oj_node *v, const char *name, size_t bytes) {
   if (!v || v->type != OJ_OBJECT)
     return NULL;
   for (const oj_node *k = v->child; k && k->next; k = k->next->next)
-    if (!strcmp(k->string, name))
+    if (oj_string_equal(k, name, bytes))
       return k->next;
   return NULL;
 }
+const oj_node *oj_field(const oj_node *v, const char *name) {
+  return name ? oj_field_span(v, name, strlen(name)) : NULL;
+}
 bool oj_type_is(const oj_node *v, const char *name) {
+  if (!name)
+    return false;
+  size_t bytes = strlen(name);
   const oj_node *t = oj_field(v, "type");
-  if (t && t->type == OJ_STRING && !strcmp(t->string, name))
+  if (oj_string_equal(t, name, bytes))
     return true;
   if (t && t->type == OJ_ARRAY)
     for (const oj_node *p = t->child; p; p = p->next)
-      if (p->type == OJ_STRING && !strcmp(p->string, name))
+      if (oj_string_equal(p, name, bytes))
         return true;
   const char *keys[] = {"anyOf", "oneOf"};
   for (unsigned i = 0; i < 2; ++i) {

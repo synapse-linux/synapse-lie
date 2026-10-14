@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/responses.h"
 #include "lie/tools.h"
+#include "lie/tool_arguments.h"
 #include <openssl/evp.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -112,36 +113,24 @@ json_object *lie_chat_history_json(const lie_core_request *r) {
       json_object *calls = json_object_new_array();
       for (size_t k = 0; k < d->call_count; ++k) {
         const lie_tool_call *c = &d->calls[k];
-        json_object *call = json_object_new_object(),
-                    *fn = json_object_new_object(),
-                    *args = json_object_new_object();
-        for (size_t a = 0; a < c->argument_count; ++a) {
-          const lie_tool_argument *arg = &c->arguments[a];
-          bool valid = true;
-          json_object *v =
-              arg->is_string
-                  ? json_object_new_string(arg->value)
-                  : lie_json_parse(arg->value, strlen(arg->value), &valid);
-          if (!valid) {
-            json_object_put(args);
-            json_object_put(fn);
-            json_object_put(call);
-            json_object_put(calls);
-            json_object_put(m);
-            json_object_put(messages);
-            return NULL;
-          }
-          json_object_object_add(args, arg->name, v);
+        char *encoded = NULL;
+        size_t encoded_bytes = 0;
+        if (!lie_tool_arguments_json(c, &encoded, &encoded_bytes)) {
+          json_object_put(calls);
+          json_object_put(m);
+          json_object_put(messages);
+          return NULL;
         }
+        json_object *call = json_object_new_object(),
+                    *fn = json_object_new_object();
         json_object_object_add(call, "id", json_object_new_string(c->id));
         json_object_object_add(call, "type",
                                json_object_new_string("function"));
         json_object_object_add(fn, "name", json_object_new_string(c->name));
         json_object_object_add(
             fn, "arguments",
-            json_object_new_string(
-                json_object_to_json_string_ext(args, JSON_C_TO_STRING_PLAIN)));
-        json_object_put(args);
+            json_object_new_string_len(encoded, (int)encoded_bytes));
+        free(encoded);
         json_object_object_add(call, "function", fn);
         json_object_array_add(calls, call);
       }

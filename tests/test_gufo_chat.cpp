@@ -91,7 +91,7 @@ int main() {
     lie_chat_message history[]={{LIE_CHAT_USER,"Query.",6},{LIE_CHAT_ASSISTANT,"",0},
         {LIE_CHAT_TOOL,"{\"value\":941}",13},{LIE_CHAT_TOOL,"{\"value\":137}",13},
         {LIE_CHAT_USER,"Continue.",9}};
-    lie_tool_argument args[]={{"key","alpha",1},{"key","beta",1}};
+    lie_tool_argument args[]={{"key","alpha",1,0,0},{"key","beta",1,0,0}};
     lie_tool_call calls[]={{"id-alpha","get_value",&args[0],1},{"id-beta","get_value",&args[1],1}};
     lie_chat_details details[5]{};
     details[1].calls=calls;details[1].call_count=2;

@@ -30,7 +30,7 @@ static void tools(void){
     lie_qwen_chat_options o;lie_qwen_chat_options_init(&o);
     lie_chat_message messages[]={{LIE_CHAT_SYSTEM,"  policy \t ",11},{LIE_CHAT_USER,"Query.",6},
         {LIE_CHAT_ASSISTANT,"",0},{LIE_CHAT_TOOL,"941",3},{LIE_CHAT_TOOL,"137",3}};
-    lie_tool_argument args[]={{"key","alpha",1},{"key","beta",1}};
+    lie_tool_argument args[]={{"key","alpha",1,0,0},{"key","beta",1,0,0}};
     lie_tool_call calls[]={{"id-a","read",&args[0],1},{"id-b","read",&args[1],1}};
     lie_chat_details details[5]={0};details[2].calls=calls;details[2].call_count=2;
     details[3].tool_call_id="id-b";details[4].tool_call_id="id-a";
