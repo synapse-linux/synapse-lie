@@ -75,6 +75,12 @@ the narrow borrowed view. The live wire-view constructor is now also owned by
 `server.c` while `openai_wire.c` retains JSON/SSE formatting. Six HTTP modules
 still include the broad private header. These are source-owner splits, not
 phase 1 completion.
+The server CLI parser and startup validation now live in
+`src/http/server_options.c`; `server.c` receives one parsed value and keeps
+the listener and request lifecycle. This removes 261 net lines from
+`server.c` without adding a per-request object. Bench and server still use
+the same core options validator and profile resolver; original-model parity
+and the remaining broad HTTP layout consumers are open.
 The OpenAI Chat/Responses parser and steering validation now also take a
 borrowed, stack-only request view; the HTTP bridge retains the connection,
 history and job/record transaction. This removes two layout dependencies;

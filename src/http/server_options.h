@@ -1,0 +1,29 @@
+/* SPDX-License-Identifier: MIT */
+#ifndef LIE_HTTP_SERVER_OPTIONS_H
+#define LIE_HTTP_SERVER_OPTIONS_H
+
+#include "lie/model_config.h"
+#include "lie/records.h"
+#include "lie/worker.h"
+#include <stdbool.h>
+
+typedef struct {
+  int port, management_port, timeout_ms;
+  const char *host, *management_host, *model_id;
+  bool debug_timings, diagnostics, debug_pipeline, debug_loops;
+  bool debug_completions;
+  lie_loop_options loop_options;
+  lie_worker_options options;
+  lie_generation_policy generation_policy;
+  lie_prefill_options prefill;
+  lie_model_config *model_config;
+  lie_steering_model_options steering;
+  lie_records_options record_options;
+} lie_http_server_options;
+
+/* Returns -1 to start serving, otherwise the CLI exit code. All pointers in
+ * the result remain borrowed from argv or retained model_config storage. */
+int lie_http_server_options_parse(int argc, char **argv,
+                                  lie_http_server_options *result);
+
+#endif

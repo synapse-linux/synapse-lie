@@ -1,0 +1,314 @@
+/* SPDX-License-Identifier: MIT */
+#include "server_options.h"
+#include "lie/state.h"
+#include "lie/wire.h"
+#include <errno.h>
+#include <locale.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#define INFERENCE_TIMEOUT_NS UINT64_C(600000000000)
+
+static int number(const char *s, int maximum) {
+    char *end; errno = 0; long value = strtol(s, &end, 10);
+    return errno || !*s || *end || value < 1 || value > maximum ? -1 : (int)value;
+}
+static int port_number(const char *s) { return number(s,65535); }
+int lie_http_server_options_parse(int argc, char **argv,
+                                  lie_http_server_options *result) {
+  setlocale(LC_ALL, "C");
+  int port = 19879, management_port = 19880;
+  const char *host = "127.0.0.1", *management_host = "127.0.0.1";
+  bool debug_timings=false;
+  bool diagnostics=false,debug_pipeline=false,debug_loops=false,debug_completions=false;
+  bool config_check=false;
+  lie_loop_options loop_options;lie_loop_options_init(&loop_options);
+  const char *model_id =
+      lie_backend_is_synthetic() ? "cpu-test-fixture" : "qwen3.8-flash-next";
+  lie_worker_options options;
+  lie_core_options_init(&options);
+  lie_generation_policy generation_policy;
+  lie_generation_policy_init(&generation_policy);
+  lie_prefill_options prefill;
+  lie_prefill_options_init(&prefill);
+  lie_model_config *model_config = NULL;
+  char config_error[256];
+  if (lie_model_config_cli_open(argc, argv, &model_config, config_error,
+                                sizeof(config_error)) < 0) {
+    fprintf(stderr, "Model configuration: %s\n", config_error);
+    return 2;
+  }
+  if (model_config)
+    lie_model_config_apply(model_config, &options, &prefill,
+                            &generation_policy, &model_id);
+  lie_steering_model_options steering;
+  lie_steering_model_options_init(&steering);
+  unsigned steering_seen=0;
+  lie_records_options record_options = {128, 256u * 1024u * 1024u, 3600};
+  int timeout_ms = (int)(INFERENCE_TIMEOUT_NS / 1000000);
+  for (int i = 1; i < argc; ++i) {
+    const char *key = lie_cache_option_name(argv[i]);
+    if (!strcmp(key, "--build-info")) {
+      printf(
+          "{\"build_id\":\"%s\",\"engine\":\"%s\",\"source_pin\":\"%s\","
+          "\"ownership\":\"%s\",\"dense_sampling\":\"%s\",\"hardware_qualified\":false,\"cache_retention_"
+          "policy\":\"%s\",\"checkpoint_compression\":%s,\"checkpoint_codec\":"
+          "\"%s\",\"ds4_cache_policy\":%s,\"state_format\":\"%s\"}\n",
+          LIE_BUILD_ID, lie_backend_name(), lie_backend_source_pin(),
+          lie_backend_ownership(), lie_backend_dense_sampling(),
+          LIE_CACHE_UTILITY ? "ds4-time-token-byte-utility-v1" : "lru",
+          lie_state_compression_enabled() ? "true" : "false",
+          lie_state_compression_codec(),
+          LIE_DS4_CACHE_POLICY ? "true" : "false", lie_backend_state_format());
+      return 0;
+    }
+    if (!strcmp(key, "--help")) {
+      puts(
+          "Usage: synapse-lie-server [--host IPv4] [--port N] "
+          "[--management-host IPv4] [--management-port N]\n  [--model "
+          "FIRST-SHARD.gguf] [--model-mtp PREDICTOR.gguf --mtp-draft-tokens "
+          "N] [--model-vision PROJECTOR.gguf] [--model-id ID] [--context "
+          "128..1048576] [--config-dir DIR --profile NAME] [--config-check] [--rope-scaling native|yarn2|yarn4] [--prefill-chunk "
+          "1..32768] [--prefill-capacity 1..32768] [--max-active 1..8] "
+          "[--max-output-tokens N] [--thinking on|off] [--reasoning-budget N] [--request-timeout-ms "
+          "N] [--debug-timings] [--diagnostics] [--debug-pipeline] [--debug-loops] [--debug-completions] "
+          "[--loop-detection off|report|stop] [--loop-max-period 256] "
+          "[--loop-min-repeats 4] [--loop-min-tokens 128] [--response-store-ram-mb 256] "
+          "[--response-store-records 128] [--response-store-ttl-seconds 3600] "
+          "[--kv-cache-ram-mb 4096] "
+          "[--kv-cache-policy ds4|legacy]\n  [--kv-cache-min-tokens 512] "
+          "[--kv-cache-cold-max-tokens 30000] "
+          "[--kv-cache-continued-interval-tokens 10000]\n  "
+          "[--kv-cache-boundary-trim-tokens 32] "
+          "[--kv-cache-boundary-align-tokens 2048] [--kv-cache-text-prefix "
+          "on|off] [--kv-cache-capture-finish on|off]\n  [--kv-disk-dir "
+          "ABSOLUTE-DIRECTORY --kv-disk-space-mb N --kv-disk-staging-mb "
+          "N]\n  [--dir-steering-file LAYER-MAJOR.f32 "
+          "--dir-steering-ffn -100..100 --dir-steering-attn -100..100]\n"
+          "Steering uses fixed initial model-wide scales (defaults FFN 1, "
+          "attention 0), "
+          "a bounded 16 MiB vector bank and shared RAM/SSD semantic identity. "
+          "Live scale changes and numerical GPU qualification remain pending.\n"
+          "Without --model: management only. Embedded Gufo requires an "
+          "opt-in HIP build.\nAR, explicit MTP and vision (also combined) "
+          "with per-sequence sampling and configurable reasoning. OpenAI "
+          "function "
+          "tools (execution by client). Credit-driven native decode batching. "
+          "RAM prefix cache is on by default; zero disables it. KV disk "
+          "persistence is opt-in. MTP requires an explicit predictor; KV "
+          "reuse requires complete admitted predictor state. Prefix restore "
+          "uses fresh request sampling; no exact-session resume.\nCache "
+          "budget MB units are binary MiB (1048576 bytes). Legacy --prefix-* "
+          "and --cache-* aliases remain accepted.\nModel execution on shared "
+          "hardware requires the coordination lease.\n--build-info reports "
+          "the compiled provider without opening a model.\n"
+          "--debug-timings prints human-readable prefill/decode rates to "
+          "stdout "
+          "from the same core snapshot and rate function as the management "
+          "API. "
+          "Chunk and lifetime mean use completed executor time, excluding "
+          "waits.\n--diagnostics enables optional shared-core pipeline counters "
+          "in API/Prometheus. --debug-pipeline also prints readable summaries, "
+          "including prefill input sizes, executor gaps, output-credit waits "
+          "and cache work. Both are off by default; compare enabled/disabled "
+          "runs to measure observation cost. Gaps and blocking can overlap.\n"
+          "Token-loop detection defaults to report: exact consecutive output "
+          "IDs, periods 1..256 (maximum 512), at least 4 copies and 128 tokens. "
+          "--debug-loops or --debug-pipeline prints the shared core observations. "
+          "Explicit stop cancels the affected job after a completed decode burst; "
+          "it never fabricates an answer or EOS. Repetitions can be legitimate.");
+      return 0;
+    }
+    if (!strcmp(key, "--config-dir") || !strcmp(key, "--profile")) {
+      if (++i == argc) return 2;
+      continue;
+    }
+    if (!strcmp(key, "--config-check")) {config_check=true;continue;}
+    if(!strcmp(key,"--debug-timings")){debug_timings=true;continue;}
+    if(!strcmp(key,"--debug-completions")){debug_completions=true;continue;}
+    if(!strcmp(key,"--debug-loops")){debug_loops=true;continue;}
+    if(!strcmp(key,"--diagnostics")){diagnostics=true;continue;}
+    if(!strcmp(key,"--debug-pipeline")){diagnostics=true;debug_pipeline=true;debug_timings=true;continue;}
+    if (i + 1 == argc) {
+      fputs("Missing option value\n", stderr);
+      return 2;
+    }
+    if(!strncmp(key,"--loop-",7)){
+      if(lie_loop_option_set(&loop_options,key,argv[++i])!=1)return 2;
+    }else if (!strcmp(key, "--port"))
+      port = port_number(argv[++i]);
+    else if (!strcmp(key, "--management-port"))
+      management_port = port_number(argv[++i]);
+    else if (!strcmp(key, "--host"))
+      host = argv[++i];
+    else if (!strcmp(key, "--management-host"))
+      management_host = argv[++i];
+    else if (!strcmp(key, "--max-output-tokens")) {
+      int value = number(argv[++i], LIE_CORE_MAX_OUTPUT);
+      if (value < 1)
+        return 2;
+      generation_policy.max_output_tokens = (uint32_t)value;
+    } else if (!strcmp(key, "--reasoning-budget")) {
+      const char *value = argv[++i];
+      int budget = !strcmp(value, "0") ? 0 : number(value, LIE_CORE_MAX_OUTPUT);
+      if (budget < 0) return 2;
+      generation_policy.reasoning.budget_tokens = (uint32_t)budget;
+      generation_policy.reasoning.budget_set = 1;
+    } else if (!strcmp(key, "--thinking")) {
+      const char *value = argv[++i];
+      if (!strcmp(value, "on"))
+        generation_policy.reasoning.mode = LIE_THINKING_ON;
+      else if (!strcmp(value, "off"))
+        generation_policy.reasoning.mode = LIE_THINKING_OFF;
+      else
+        return 2;
+    } else if (!strcmp(key, "--model"))
+      options.model_path = argv[++i];
+    else if (!strcmp(key, "--model-vision"))
+      options.vision_model_path = argv[++i];
+    else if (!strcmp(key, "--model-mtp"))
+      options.mtp_model_path = argv[++i];
+    else if (!strcmp(key, "--mtp-draft-tokens"))
+      options.mtp_draft_tokens = (uint32_t)number(argv[++i], LIE_MTP_MAX_DRAFT);
+    else if (!strcmp(key, "--model-id"))
+      model_id = argv[++i];
+    else if (!strcmp(key, "--context"))
+      options.context = (uint32_t)number(argv[++i], LIE_WORKER_MAX_CONTEXT);
+    else if (!strcmp(key, "--rope-scaling")) {
+      if(!lie_rope_profile_parse(argv[++i], &options.rope_profile)) return 2;
+    }
+    else if (!strcmp(key, "--prefill-chunk"))
+      options.chunk = (uint32_t)number(argv[++i], LIE_PREFILL_MAX_CHUNK);
+    else if (!strcmp(key, "--prefill-capacity")) {
+      int value=number(argv[++i], LIE_PREFILL_MAX_CHUNK);
+      if(value<1)return 2;
+      prefill.capacity_tokens=(uint32_t)value;
+    }
+    else if (!strcmp(key, "--response-store-ram-mb")) {
+      int value = number(argv[++i], 4096);
+      if (value < 1)
+        return 2;
+      record_options.max_bytes = (size_t)value * 1048576u;
+    } else if (!strcmp(key, "--response-store-records")) {
+      int value = number(argv[++i], 4096);
+      if (value < 1)
+        return 2;
+      record_options.max_records = (size_t)value;
+    } else if (!strcmp(key, "--response-store-ttl-seconds")) {
+      int value = number(argv[++i], 2592000);
+      if (value < 1)
+        return 2;
+      record_options.ttl_seconds = (uint64_t)value;
+    } else if (!strcmp(key, "--max-active"))
+      options.max_active = (uint32_t)port_number(argv[++i]);
+    else if (!strcmp(key, "--kv-cache-ram-mb")) {
+      const char *v = argv[++i];
+      int mib = !strcmp(v, "0") ? 0 : number(v, 1048576);
+      if (mib < 0) {
+        fputs("Invalid KV RAM cache budget\n", stderr);
+        return 2;
+      }
+      options.prefix_cache_bytes = (uint64_t)mib * 1024u * 1024u;
+    } else if (!strcmp(key, "--kv-disk-dir"))
+      options.ssd.directory = argv[++i];
+    else if (!strcmp(key, "--kv-disk-space-mb") ||
+             !strcmp(key, "--kv-disk-staging-mb")) {
+      bool quota = !strcmp(key, "--kv-disk-space-mb");
+      int mib = number(argv[++i], 1048576);
+      if (mib < 0) {
+        fputs("Invalid KV disk budget\n", stderr);
+        return 2;
+      }
+      if (quota)
+        options.ssd.quota_bytes = (uint64_t)mib * 1024u * 1024u;
+      else
+        options.ssd.staging_bytes = (uint64_t)mib * 1024u * 1024u;
+    } else if (!strcmp(key, "--request-timeout-ms"))
+      timeout_ms = number(argv[++i], 86400000);
+    else if (!strncmp(key,"--dir-steering-",15)) {
+      unsigned bit=!strcmp(key,"--dir-steering-file")?1u:!strcmp(key,"--dir-steering-ffn")?2u:4u;
+      if((steering_seen&bit)||lie_steering_model_option(&steering,key,argv[++i])!=1){
+        fputs("Invalid, duplicate or unavailable directional steering option\n",stderr);return 2;}
+      steering_seen|=bit;
+    }
+    else {
+      int rc = lie_cache_policy_option(&options.cache_policy, key, argv[i + 1]);
+      if (rc != 1) {
+        fputs(rc ? "Invalid KV cache policy value\n" : "Unknown option\n",
+              stderr);
+        return 2;
+      }
+      ++i;
+    }
+  }
+  if (model_config && lie_model_config_resolve(model_config,
+                                               &options, config_error,
+                                               sizeof(config_error))) {
+    fprintf(stderr, "Model configuration: %s\n", config_error);
+    return 2;
+  }
+  if(steering_seen&&(!steering.file||!options.model_path)){
+    fputs("Directional steering requires --model and --dir-steering-file\n",stderr);return 2;
+  }
+  lie_core_options_problem core_problem =
+      lie_core_options_check(&options, &prefill, true);
+  if (core_problem == LIE_CORE_OPTIONS_STORAGE) {
+    fputs("KV disk persistence requires --model, an absolute --kv-disk-dir, "
+          "--kv-disk-space-mb and --kv-disk-staging-mb\n",
+          stderr);
+    return 2;
+  }
+  if (core_problem == LIE_CORE_OPTIONS_VISION) {
+    fputs("Vision admission is unavailable or empty\n", stderr);
+    return 2;
+  }
+  if (core_problem == LIE_CORE_OPTIONS_MTP) {
+    fputs(options.mtp_draft_tokens && !options.mtp_model_path
+              ? "--mtp-draft-tokens requires --model-mtp\n"
+              : "MTP requires LIE_MTP=ON and a nonempty predictor path; KV cache "
+                "requires complete admitted predictor state\n", stderr);
+    return 2;
+  }
+  if (port < 0 || management_port < 0 ||
+      (port == management_port && !strcmp(host, management_host))) {
+    fputs("Invalid listener configuration\n", stderr);
+    return 2;
+  }
+  if (core_problem != LIE_CORE_OPTIONS_OK ||
+      !lie_loop_options_valid(&loop_options) || timeout_ms < 100 ||
+      !*model_id || strlen(model_id) > 128 ||
+      !lie_utf8_valid(model_id, strlen(model_id), false)) {
+    fputs("Invalid model configuration\n", stderr);
+    return 2;
+  }
+  if (config_check) {
+    if (!model_config) {
+      fputs("--config-check requires --config-dir\n", stderr);
+      return 2;
+    }
+    return lie_model_config_print_resolved(stdout, model_config, &options,
+                                            &prefill, &generation_policy) ? 1 : 0;
+  }
+  *result = (lie_http_server_options){
+      .port = port,
+      .management_port = management_port,
+      .timeout_ms = timeout_ms,
+      .host = host,
+      .management_host = management_host,
+      .model_id = model_id,
+      .debug_timings = debug_timings,
+      .diagnostics = diagnostics,
+      .debug_pipeline = debug_pipeline,
+      .debug_loops = debug_loops,
+      .debug_completions = debug_completions,
+      .loop_options = loop_options,
+      .options = options,
+      .generation_policy = generation_policy,
+      .prefill = prefill,
+      .model_config = model_config,
+      .steering = steering,
+      .record_options = record_options,
+  };
+  return -1;
+}

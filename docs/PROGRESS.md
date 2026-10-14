@@ -1,6 +1,27 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## HTTP startup options have a C17 source owner — October 14, 2026
+
+`src/http/server_options.c` now owns the server CLI parser, help/build-info,
+profile application and startup validation. The moved 279-line parser body is
+byte-identical apart from its function signature. It returns one startup
+options value to `server.c`, which still owns listeners, connections, libuv
+writes and shutdown. `server.c` is now 644 lines, down from 905 before this
+split. The shared core option validator and the bench/server profile parity
+remain in use; this move does not create a second core policy.
+
+Eight representative CLI commands have identical exit codes and stdout/stderr
+bytes before and after. Startup, profile parity and HTTP tests pass 6/6 in
+both normal and ASan/UBSan builds. After the wire-view and startup splits,
+matched Release ABBA HTTP measurements show the same status and body hashes;
+`/v1/models` medians are 48.787/48.842 us before and 47.559/48.341 us after.
+The synthetic core bench binary is byte-identical before and after. Its
+observed twofold timing swing also occurs when every arm uses that same
+binary, so it is environmental noise, not a refactor speedup or regression.
+This host-only check says nothing about original-model PP/TG or GPU cost.
+Raw evidence is retained locally in `evidence/refactor-http-startup-20261014/`.
+
 ## Live wire projection borrows transport state at its owner — October 14, 2026
 
 The live OpenAI wire-view constructor now lives in `src/server.c`, which owns
