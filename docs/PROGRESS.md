@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## OpenAI multiple-choice terminal ownership — October 14, 2026
+
+The multiple-choice event pump now delegates completed-choice JSON/SSE
+projection, retained-record completion and final aggregate publication to a
+once-per-choice helper. The pump still owns event loans, credit timing and
+choice order. No per-token callback or allocation was introduced by this
+source split. Normal and ASan/UBSan server builds pass with `-Werror`; five
+focused tool, generation, semantic, stored and multi-choice CTests pass 5/5
+in each build. These are synthetic/no-model checks. Phase 2 and the
+phase-completion model benchmark remain open.
+
 ## OpenAI one-choice terminal ownership — October 14, 2026
 
 The one-choice pump now delegates completion-only Chat/Responses JSON and SSE

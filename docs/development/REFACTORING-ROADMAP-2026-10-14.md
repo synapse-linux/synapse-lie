@@ -166,6 +166,9 @@ once-per-completion helper and sends completed payloads through one transport
 publication path. Its event loop still owns event loans and credit timing;
 Chat and Responses wire formats are unchanged. This is an intermediate phase 2
 source boundary, not completion of the shared request lifecycle.
+The multiple-choice pump now applies the same boundary to its completed-choice
+projection and final aggregate. Admission, event delivery and retained replay
+still have distinct owners; the full phase 2 request contract remains open.
 
 ## How each change is accepted
 
