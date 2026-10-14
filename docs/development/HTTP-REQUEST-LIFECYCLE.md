@@ -23,7 +23,10 @@ policy validation, core submission and mutable connection state.
 used by live admission and stored records; stored output projection stays in
 `openai_stored_wire.c`.
 `src/http/stored_admission.c` owns record linkage to the server and connection,
-job attachment and rollback.
+invokes job attachment and rolls back the record.
+`src/http/stored_job_attach.c` owns the job/choices attach transaction from a
+borrowed record and owner slots. Failed attachment cancels and releases the
+admitted work before stored admission rolls back the record.
 `src/http/stored_record_prepare.c` owns record insertion, options construction
 and memory charging from borrowed request data. It returns the record and
 options to stored admission or releases them before reporting failure.

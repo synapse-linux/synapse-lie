@@ -71,6 +71,10 @@ projection and memory charging now use an explicit data-only argument boundary;
 stored admission still owns the record linkage and job rollback.
 Live and stored OpenAI admission now call one request-options projector; the
 stored output projector no longer owns that input-side function.
+Stored job attachment and its cancellation/refcount rollback now have one
+C17 transaction with explicit borrowed references. The HTTP bridge still owns
+the connection and record linkage; this does not complete the phase 1/2
+request-lifecycle contract.
 
 ## How each change is accepted
 

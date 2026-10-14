@@ -2,6 +2,7 @@
 #include "stored_admission.h"
 #include "server_internal.h"
 #include "stored_lifecycle.h"
+#include "stored_job_attach.h"
 #include "stored_record_prepare.h"
 #include <stdlib.h>
 
@@ -56,37 +57,16 @@ bool lie_http_stored_attach(connection *c) {
   if (!stored)
     return true;
   server *s = c->owner;
-  if (c->choices)
-    lie_job_retain(c->job);
-  size_t extra_charge = 0;
-  for (unsigned i = 1;
-       s->steering_enabled && c->choices && i < c->choice_count; ++i) {
-    size_t bytes = lie_job_retention_bytes(lie_choices_job(c->choices, i));
-    if (bytes > SIZE_MAX - extra_charge) {
-      extra_charge = SIZE_MAX;
-      break;
-    }
-    extra_charge += bytes;
-  }
-  if (!lie_record_charge(stored->record, extra_charge) ||
-      !lie_record_attach(stored->record, c->job)) {
-    if (c->choices)
-      lie_job_release(c->job);
-    lie_job_cancel(c->job);
-    if (c->choices) {
-      lie_choices_cancel(c->choices);
-      lie_choices_release(c->choices);
-      c->choices = NULL;
-    } else
-      lie_job_release(c->job);
-    c->job = NULL;
+  const lie_http_stored_job_view view = {
+      .record = stored->record,
+      .job = &c->job,
+      .choices = &c->choices,
+      .choice_count = c->choice_count,
+      .steering_enabled = s->steering_enabled,
+      .steering_choices = stored->steering_choices};
+  if (!lie_http_stored_attach_job(&view)) {
     lie_http_stored_abort(c);
     return false;
-  }
-  for (unsigned i = 1;
-       s->steering_enabled && c->choices && i < c->choice_count; ++i) {
-    stored->steering_choices[i] = lie_choices_job(c->choices, i);
-    lie_job_retain(stored->steering_choices[i]);
   }
   return true;
 }

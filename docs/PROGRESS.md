@@ -1,6 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Stored-job attachment has an explicit C17 transaction — October 14, 2026
+
+`src/http/stored_job_attach.c` now charges retention for extra choices,
+attaches choice zero to the record and retains any steering choices. On
+failure it cancels/releases the admitted job and choices, clears the caller's
+owner slots, and leaves record rollback to `stored_admission.c`. The HTTP bridge
+still owns its connection and stored-record linkage. The borrowed view adds no
+heap object or per-token dispatch.
+
+The full host build passes. Focused HTTP, OpenAI, lifetime, stored, reactive,
+metrics and steering tests pass 32/32 in normal and ASan/UBSan builds. The
+stored-admission test additionally covers a retained two-choice Chat request,
+retrieval and deletion; it passes in both builds. The known clean-`develop`
+`core-semantic-events` failure remains excluded. This is host-only lifetime
+evidence, with no original-weight inference or latency claim.
+
 ## OpenAI request options have one source owner — October 14, 2026
 
 `src/http/openai_request_options.c` now copies the retained Chat/Responses

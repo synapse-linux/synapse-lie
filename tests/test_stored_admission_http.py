@@ -71,6 +71,28 @@ def main():
                     assert status == 429 and time.monotonic() < deadline, body
                     time.sleep(.02)
                 assert json.loads(body)['id'] != first['id'], body
+                last = json.loads(body)
+                status, body = delete(api, '/v1/responses/' + last['id'])
+                assert status == 200 and json.loads(body)['deleted'], body
+
+                # The retained first choice and the choices collection have
+                # separate references. Exercise attach, retrieve and release.
+                multi = {'model': 'cpu-test-fixture',
+                         'messages': [{'role': 'user', 'content': 'hello'}],
+                         'max_tokens': 16, 'n': 2, 'store': True}
+                deadline = time.monotonic() + 5
+                while True:
+                    status, body = exchange(api, '/v1/chat/completions', multi)
+                    if status == 200:
+                        break
+                    assert status == 429 and time.monotonic() < deadline, body
+                    time.sleep(.02)
+                result = json.loads(body)
+                assert len(result['choices']) == 2, body
+                status, body = exchange(api, '/v1/chat/completions/' + result['id'])
+                assert status == 200 and len(json.loads(body)['choices']) == 2, body
+                status, body = delete(api, '/v1/chat/completions/' + result['id'])
+                assert status == 200 and json.loads(body)['deleted'], body
             finally:
                 process.terminate()
                 try:
