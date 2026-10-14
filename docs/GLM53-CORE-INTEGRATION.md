@@ -42,6 +42,14 @@ copy the retired worktree or require GPU access. The default HIP build, with
 and ABI check, not original-weight inference or qualification of the selected
 Kyojin composition.
 
+The October 14 source recovery also built the explicit
+`KyojinCandidate.cmake` composition in `build/glm53-e-selected`, with GPU
+visibility masked. The bench and server both report
+`glm53-shared-core-cfg6cf90bec4ae8`. The selected Qwen quant, MMQ, routed,
+dense and MHA packages and the Kyojin KDA package each pass their pinned
+source checks. This establishes local source and link reproducibility only;
+the original-weight C1 and HTTP checks below remain open.
+
 Local, GPU-masked compilation of the saved experimental composition:
 
 ```sh
