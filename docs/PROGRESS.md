@@ -1,6 +1,27 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## HTTP route transport belongs to the server — October 14, 2026
+
+The three OpenAI route adapters that read or change `connection` and `server`
+fields now live in `src/server.c`, beside the Actuator transport adapter.
+`src/http/openai.c` still owns OpenAI route decisions and borrows a narrow
+view. The moved function bodies are unchanged; one source file and one direct
+`server_internal.h` consumer were removed. Seven HTTP modules still include
+that broad private header, so the HTTP ownership refactor remains open.
+
+The host build, four focused HTTP CTests and two ASan/UBSan HTTP CTests pass.
+After this third refactoring slice, matched Release synthetic core and private
+loopback HTTP benchmarks compared the pre-split `8c917ab7` source with the
+current source in ABBA order. The later HTTP `/v1/models` median was 47.299 us
+before and 47.374 us after; the later synthetic core median was 165.948 us
+before and 165.341 us after. The first pair was slower in both builds, so
+these measurements show no stable host regression but do not establish a
+speedup. HTTP status and body hashes, and synthetic output IDs, matched.
+These fixtures do not measure original-model PP/TG or GPU behavior. Raw
+results and failed probe exits are retained in local
+`evidence/refactor-http-route-20261014/`.
+
 ## Semantic job events have a client adapter — October 14, 2026
 
 `src/core_event_client.c` now owns the job-facing raw-flow and semantic-event

@@ -69,6 +69,10 @@ provider-specific capability admission still belongs to the owner after load.
 Phase 1 progress: the retained steering handler now receives a borrowed,
 typed route view rather than including `server_internal.h`. The stored route
 constructs this view on the stack and keeps connection/record ownership.
+The three OpenAI route transport adapters now live in `server.c`, which owns
+the `connection` and `server` layouts; `openai.c` retains route decisions and
+the narrow borrowed view. Seven HTTP modules still include the broad private
+header. This is a source-owner split, not phase 1 completion.
 The OpenAI Chat/Responses parser and steering validation now also take a
 borrowed, stack-only request view; the HTTP bridge retains the connection,
 history and job/record transaction. This removes two layout dependencies;
@@ -110,6 +114,9 @@ bridges and private request header need the same ownership review.
    incremental build time, host control time/lock waits, HTTP latency, model
    prefill and decode. A source split improves navigability even when t/s does
    not move; a runtime optimization needs matched performance evidence.
+   Run a matched benchmark after every two or three completed refactoring
+   slices. Record baseline and candidate revisions, input, run order, raw
+   results and noise; use the GPU coordination gate for original-model PP/TG.
 4. Use the GPU/model coordination protocol in `docs/COORDINATION.md` for any
    original-weight or device measurement. CPU fixtures never establish model
    quality, numerical parity or GPU performance. A failed gate stops that

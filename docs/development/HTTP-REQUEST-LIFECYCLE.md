@@ -37,6 +37,9 @@ options to stored admission or releases them before reporting failure.
 writes. `src/http/response.c` owns shared status/header/error projection and
 final response assembly from data-only arguments. `server.c` performs the
 transport handoff, optional live-wire decoration and write.
+`server.c` also constructs the borrowed OpenAI route/model views and submits
+the selected Chat or Responses request because these adapters touch its
+connection and server layouts. `src/http/openai.c` retains route selection.
 `src/http/stored_lifecycle.c` owns the retained record's event poll,
 lookup, background timeout, expiry and shutdown retirement on the same libuv
 loop. `server.c` supplies the timer's monotonic timestamp and initiates
