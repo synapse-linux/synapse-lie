@@ -800,7 +800,8 @@ if(LIE_GLM53_HIP)
   add_executable(test_glm53_dsa_gpu "${LIE_ROOT}/tests/glm53_dsa_gpu.c")
   target_include_directories(test_glm53_dsa_gpu PRIVATE "${LIE_ROOT}/include" "${LIE_ROOT}/src/models/glm53")
   target_link_libraries(test_glm53_dsa_gpu PRIVATE lie_glm53_gpu m)
-  add_library(lie_glm53_executor STATIC "${LIE_ROOT}/src/models/glm53/session.c")
+  add_library(lie_glm53_executor STATIC "${LIE_ROOT}/src/models/glm53/session.c"
+    "${LIE_ROOT}/src/models/glm53/session_open.c")
   target_compile_definitions(lie_glm53_executor PUBLIC
     LIE_GLM53_MTP=$<BOOL:${LIE_GLM53_MTP}>
     LIE_GLM53_ROUTER_MATRIX=$<BOOL:${LIE_GLM53_ROUTER_MATRIX}>
@@ -912,6 +913,7 @@ if(BUILD_TESTING)
     "${LIE_ROOT}/tests/glm53_fixture_test.py" "$<TARGET_FILE:test_glm53_fixture>"
     "${CMAKE_CURRENT_BINARY_DIR}/fixtures")
   add_executable(test_glm53_session_lifetime "${LIE_ROOT}/src/models/glm53/session.c"
+    "${LIE_ROOT}/src/models/glm53/session_open.c"
     "${LIE_ROOT}/tests/glm53_session_lifetime.c")
   set_source_files_properties("${LIE_ROOT}/tests/glm53_session_lifetime.c"
     PROPERTIES COMPILE_OPTIONS "-Wno-unused-parameter")
@@ -991,6 +993,7 @@ if(BUILD_TESTING)
   set_tests_properties(glm53_gguf_parser glm53_binding_state PROPERTIES TIMEOUT 120)
   set_tests_properties(glm53_session_lifetime PROPERTIES TIMEOUT 120)
   add_executable(test_glm53_batch_graph "${LIE_ROOT}/src/models/glm53/session.c"
+    "${LIE_ROOT}/src/models/glm53/session_open.c"
     "${LIE_ROOT}/tests/glm53_batch_graph.c")
   target_compile_options(test_glm53_batch_graph PRIVATE -Wno-unused-parameter)
   target_compile_definitions(test_glm53_batch_graph PRIVATE

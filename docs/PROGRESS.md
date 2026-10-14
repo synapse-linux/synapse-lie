@@ -10593,3 +10593,14 @@ five-FD release SHA256 is
 The external checker passed two empty owned-process/KFD scans, unchanged
 model metadata, free ports and reacquisition/release of all five original
 locks. Evidence is in `evidence/http-telemetry-registration-20261014/`.
+
+## GLM session source ownership — October 14, 2026
+
+The GLM session's opening, matrix-catalog binding, weight views, buffer
+allocation and close are now owned by `src/models/glm53/session_open.c`.
+`session.c` retains token execution and MTP transitions. The private
+`session_state.h` gives both files the same conditional layout; public ABI and
+numerical launch decisions are unchanged. The selected GLM executor archive
+builds. Focused `glm53_session_lifetime` and `glm53_batch_graph` pass in normal
+and ASan/UBSan builds (`LSAN_OPTIONS=detect_leaks=0` under ptrace). No model
+benchmark or phase-5 completion is claimed from this source split.

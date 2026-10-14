@@ -45,6 +45,14 @@ independent engines or a general-purpose callback framework.
 | 6. Retire Gufo responsibility by responsibility | Complete the owned C17 model binder and session executor, then replace remaining Gufo reader/model, forward, sampler/template, state and vision calls. HIP/CUDA modules keep kernels, streams and launches behind a narrow C ABI. Remove an upstream call and its link dependency only after that selected end-to-end path passes its acceptance gate. | The product path performs original-weight prefill/decode, state, vision/MTP as supported and cancellation without Gufo `Model`, `Session` or whole-engine libraries. Preserve MIT SPDX/provenance for independently ported kernels. No CPU model-forward fallback. |
 | 7. Build and public contracts | Remove obsolete options/headers after callers migrate. Keep generic core headers free of Qwen/Gufo types. Simplify CMake target groups, update README, `docs/PROGRESS.md`, ABI/state/metrics contracts and build provenance. | Build graph has one source owner per feature, no stale product Gufo link, and docs describe observed behavior rather than intended behavior. |
 
+Phase 5 source ownership: GLM session creation, weight binding, buffer
+allocation and close now live in `session_open.c`; token execution remains in
+`session.c`. Their shared layout is private to `session_state.h`. This removes
+the setup path from the execution file without changing the executor ABI or
+device dispatch. Lifetime and batch-graph CPU tests pass in normal and
+ASan/UBSan builds; original-model behavior and phase-5 feature acceptance
+remain open.
+
 Phase 4 progress: the owner now collects decode-ready rows and resolves each
 row's steering, MTP and reasoning-close budget before batch admission.
 Numerical dispatch, batch-wide validation and output publication have separate
