@@ -30,6 +30,8 @@ void lie_http_openai_submit(struct connection *c, bool responses);
 void lie_http_respond(struct connection *c, int code, const char *type,
                       const char *body);
 void lie_http_error_response(struct connection *c, int code, const char *key);
+void lie_http_error_detail(struct connection *c, int code, const char *key,
+                           const char *message);
 void lie_http_route_openai(struct connection *c, char *query);
 
 #endif

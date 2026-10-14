@@ -25,6 +25,11 @@ record/JSON/model view to the stored OpenAI wire projector for each response.
 The live wire bridge likewise lends a stack-only view to the live JSON/SSE
 projector. The transport retains ownership of the job, options, reasoning and
 mutable logprob cursor during that call.
+The stored steering route lends a stack-only view of its request body, method,
+steering capability and retained job references to `openai_steering.c`.
+That module no longer includes the private connection/server layout. The
+route and record store still own those references; the view never retains
+them or creates a second job owner.
 `src/http/openai_replay.c` owns the replay event cursor and Responses SSE
 projection. Its state is embedded in the observing connection; the transport
 still owns writes and closure. Replay reads the journal and never acquires the

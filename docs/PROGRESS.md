@@ -1,6 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Retained steering route uses a borrowed view — October 14, 2026
+
+`openai_steering.c` now receives only the HTTP method/body, steering capability,
+choice count and borrowed record/job references. The stored route constructs
+that view on its own stack; the transport and record store keep ownership.
+This removes the steering handler's dependency on `server_internal.h` without
+adding a per-request allocation or another event path. The earlier Chat bench
+change also required linking `test-steered-lie-bench` to `lie_runtime`; a full
+consumer build found and corrected that missing link. The existing steered
+bench target now serves the matched synthetic HTTP/bench fixture, avoiding a
+duplicate executable.
+
+Stored HTTP, model-profile frontend parity and native benchmark/steering
+contracts pass in normal and ASan/UBSan builds. This is a source-boundary
+change with no original-weight or performance claim.
+
 ## Chat input in the canonical core bench — October 14, 2026
 
 The native core bench now accepts `--chat-file` for one non-streaming, text-only

@@ -925,8 +925,6 @@ if(BUILD_TESTING)
   # The fixture is a different binary. It cannot be selected in the server.
   add_executable(test-synthetic-server ${LIE_SERVER_HTTP_SOURCES} tests/fake_executor.c)
   target_link_libraries(test-synthetic-server PRIVATE lie_metrics lie_runtime lie_uv lie_model_config lie_kernel_plan_json PkgConfig::HTTP)
-  add_executable(test-synthetic-parity-bench tools/lie-bench.c tools/core-bench.c tools/state-bench.c tests/fake_executor.c)
-  target_link_libraries(test-synthetic-parity-bench PRIVATE lie_core lie_runtime lie_bench_native lie_model_config lie_kernel_plan_json PkgConfig::JSON OpenSSL::Crypto m)
   find_package(Python3 QUIET COMPONENTS Interpreter)
   if(Python3_Interpreter_FOUND)
     add_test(NAME http-protocol-routes COMMAND ${Python3_EXECUTABLE} -B
@@ -934,7 +932,7 @@ if(BUILD_TESTING)
     set_tests_properties(http-protocol-routes PROPERTIES TIMEOUT 15)
     add_test(NAME model-config-frontend-parity COMMAND ${Python3_EXECUTABLE} -B
       ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_model_config_frontends.py
-      $<TARGET_FILE:test-synthetic-parity-bench> $<TARGET_FILE:test-synthetic-server>)
+      $<TARGET_FILE:test-steered-lie-bench> $<TARGET_FILE:test-synthetic-server>)
     set_tests_properties(model-config-frontend-parity PROPERTIES TIMEOUT 15)
   endif()
   add_executable(test-ssd-http-server ${LIE_SERVER_HTTP_SOURCES} tests/fake_executor.c tests/ssd_read_gate.c)
@@ -1021,7 +1019,7 @@ if(BUILD_TESTING)
   target_link_libraries(test-synthetic-gufo-bench-reference PRIVATE lie_core lie_bench_native PkgConfig::JSON OpenSSL::Crypto m)
   add_executable(test-steered-lie-bench tools/lie-bench.c tools/core-bench.c tools/state-bench.c tests/fake_executor.c)
   target_compile_definitions(test-steered-lie-bench PRIVATE LIE_TEST_KVC_STATE=1)
-  target_link_libraries(test-steered-lie-bench PRIVATE lie_core lie_bench_native lie_model_config lie_kernel_plan_json PkgConfig::JSON OpenSSL::Crypto m)
+  target_link_libraries(test-steered-lie-bench PRIVATE lie_core lie_runtime lie_bench_native lie_model_config lie_kernel_plan_json PkgConfig::JSON OpenSSL::Crypto m)
   add_executable(test-walk-bench tests/test_walk_bench.c)
   target_link_libraries(test-walk-bench PRIVATE lie_bench_native)
   add_test(NAME corpus-walk-native-contract COMMAND test-walk-bench

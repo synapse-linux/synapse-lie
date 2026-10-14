@@ -1,13 +1,17 @@
 /* SPDX-License-Identifier: MIT */
 #include "openai_steering.h"
+#include "openai_route_api.h"
 #include "openai_steering_wire.h"
 #include "../output_json.h"
-#include "server_internal.h"
+#include "lie/tools.h"
+#include <llhttp.h>
 #include <stdlib.h>
 
 /* Optional LIE extension for a retained generation/choice. Admission
  * and snapshots only: this libuv thread never runs or waits for inference. */
-void lie_http_stored_steering(connection *c, stored_request *r, const char *id,
+void lie_http_stored_steering(connection *c,
+                              const lie_http_stored_steering_view *r,
+                              const char *id,
                               unsigned choice, bool explicit_choice) {
   if (r->choices > 1 && !explicit_choice) {
     lie_http_error_response(c, 409, "steering_choice_required");
@@ -17,7 +21,7 @@ void lie_http_stored_steering(connection *c, stored_request *r, const char *id,
     lie_http_error_response(c, 400, "invalid_steering_choice");
     return;
   }
-  if (choice && !c->owner->steering_enabled) {
+  if (choice && !r->steering_enabled) {
     lie_http_error_response(c, 501, "steering_unavailable");
     return;
   }
@@ -28,12 +32,12 @@ void lie_http_stored_steering(connection *c, stored_request *r, const char *id,
     return;
   }
   uint64_t ticket = 0;
-  if (c->parser.method == HTTP_POST) {
+  if (r->method == HTTP_POST) {
     bool valid = false;
     oj_node *unique =
-        c->body_size <= 2048 ? oj_parse(c->body, c->body_size) : NULL;
+        r->body_size <= 2048 ? oj_parse(r->body, r->body_size) : NULL;
     json_object *root =
-        unique ? lie_json_parse(c->body, c->body_size, &valid) : NULL;
+        unique ? lie_json_parse(r->body, r->body_size, &valid) : NULL;
     oj_free(unique);
     valid = valid && json_object_is_type(root, json_type_object) &&
             json_object_object_length(root) == 2;

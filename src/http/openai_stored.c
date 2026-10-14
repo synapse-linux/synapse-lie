@@ -60,7 +60,16 @@ bool lie_http_route_openai_stored(connection *c, char *query) {
           }
         }
       }
-      lie_http_stored_steering(c, r, id, choice, explicit_choice);
+      lie_http_stored_steering_view steering = {
+          .method = c->parser.method,
+          .body = c->body,
+          .body_size = c->body_size,
+          .steering_enabled = s->steering_enabled,
+          .choices = r->choices,
+          .record = r->record,
+          .steering_choices = r->steering_choices,
+      };
+      lie_http_stored_steering(c, &steering, id, choice, explicit_choice);
       return true;
     }
     if (!*tail && c->parser.method == HTTP_GET && (responses || !query)) {

@@ -33,6 +33,8 @@ module, including plan validation and the retained-choice control endpoint.
 The [HTTP event ownership contract](docs/development/HTTP-REQUEST-LIFECYCLE.md)
 keeps one event-loan and cancellation transition for Chat and Responses while
 the core retains output-credit policy.
+The retained steering route lends a typed, stack-only request view to its
+handler; libuv connection and record ownership remain with the HTTP transport.
 Actuator telemetry registration and projection are isolated from the HTTP
 transport in a C17 module. That module also owns HTTP metric handles and
 worker observation counters; the transport reports request and lifecycle

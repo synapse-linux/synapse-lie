@@ -59,6 +59,12 @@ claiming end-to-end frontend parity.
 `src/core_config.c` now holds their shared startup options gate and defaults;
 provider-specific capability admission still belongs to the owner after load.
 
+Phase 1 progress: the retained steering handler now receives a borrowed,
+typed route view rather than including `server_internal.h`. The stored route
+constructs this view on the stack and keeps connection/record ownership.
+This removes one layout dependency; admission, stored lifecycle and event
+pumps still require narrower interfaces before phase 1 is complete.
+
 ## How each change is accepted
 
 1. State one invariant and one source owner before editing. Keep each patch to
