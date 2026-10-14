@@ -14,7 +14,7 @@ static lie_status qwen4exp_profile_write(FILE *out,
     const char *paths[]={"q8_mma_k32","q8_mma_k64","q8_prefill",
         "bf16_mm","f16_mm","f32_mm","fp8_prefill","q8_scalar","q8_packed_k32",
         "q8_ds4_raw","q8_ds4_raw_split8","f16_ds4_native","f32_ds4_native","f16_ds4_tf32_prefill","f32_ds4_tf32_prefill","q8_ds4_packed","q8_ds4_packed_split8",
-        "f16_ds4_blas_prefill","q8_ds4_blas_prefill","f32_ds4_blas_prefill"};
+        "f16_ds4_blas_prefill","q8_ds4_blas_prefill","f32_ds4_blas_prefill","q4_ds4_raw","q4_ds4_blas_prefill"};
     const char *reasons[]={"selected","non_q8","decode","disabled","guarded",
         "source_or_geometry","scratch","budget","unsupported"};
     fprintf(out,",\"execution_profile\":{\"schema\":\"synapse-lie.qwen4exp-dispatch.v1\","

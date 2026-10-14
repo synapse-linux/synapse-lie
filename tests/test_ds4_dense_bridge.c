@@ -39,5 +39,20 @@ int main(void) {
     assert(blas_calls==0);
     assert(lie_cuda_qwen4exp_dense_mm_enqueue_with_partials_mode(&w,m,k,x,y,0,
         stream,loan,LIE_CUDA_QMM_PREFILL,&e)==LIE_OK);
-    assert(blas_calls==1);return 0;
+    assert(blas_calls==1);
+    w.type=LIE_GGUF_Q4_0;w.encoded.bytes=(uint64_t)n*(k/32u)*18u;
+    assert(lie_cuda_qwen4exp_dense_mm_enqueue_with_partials_mode(&w,1,k,x,y,0,
+        stream,(lie_cuda_span){0},LIE_CUDA_QMM_DECODE,&e)==LIE_OK&&q4_calls==1);
+    assert(lie_cuda_qwen4exp_dense_mm_enqueue_with_partials_mode(&w,1,k,x,y,0,
+        stream,(lie_cuda_span){0},LIE_CUDA_QMM_PREFILL,&e)==LIE_OK&&q4_calls==2);
+    assert(lie_cuda_ds4_dense_plan(m,n,k,LIE_GGUF_Q4_0,0,&z,&e)==LIE_OK);
+    loan.bytes=z.scratch_bytes;
+    assert(lie_cuda_qwen4exp_dense_mm_validate_with_partials_mode(&w,m,k,x,y,0,
+        stream,(lie_cuda_span){0},LIE_CUDA_QMM_PREFILL,&e)==LIE_OK);
+    lie_cuda_span bad=x;bad.bytes=1;
+    assert(lie_cuda_qwen4exp_dense_mm_validate_with_partials_mode(&w,m,k,bad,y,0,
+        stream,(lie_cuda_span){0},LIE_CUDA_QMM_PREFILL,&e)==LIE_INVALID);
+    assert(lie_cuda_qwen4exp_dense_mm_enqueue_with_partials_mode(&w,m,k,x,y,0,
+        stream,loan,LIE_CUDA_QMM_PREFILL,&e)==LIE_OK&&blas_calls==2);
+    return 0;
 }

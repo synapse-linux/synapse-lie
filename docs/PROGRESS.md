@@ -14453,3 +14453,32 @@ guards and input immutability. Those CUDA cases are prepared, not executed.
 Evidence `evidence/qwen38-ds4-q4-prefill-import-20261014-r50/verification.json`.
 Model owner/loader/common-dispatch integration and CUDA qualification remain
 open; the Q4 model-admission refusal and stock-Q2 defaults remain unchanged.
+
+### Merge handoff — October 14, 2026
+
+Owner requested a development freeze until this branch is merged into develop.
+The pending Q4 patch connects original Q4 decode (rows 1–8) and bounded dense
+prefill (rows >=32) to the common linear dispatcher, reserves scratch and owns
+the cuBLAS handle with retryable retirement. Operand admission is separate from
+bound-resource admission; profile labels distinguish both Q4 paths. Model loader
+Q4 refusal remains: this checkpoint does not enable Q4 models. CUDA compilation
+and numerical qualification of these new paths remain outstanding.
+
+Eight focused CPU contract/lifecycle fixtures pass normally and with ASan/UBSan
+(LSan disabled). The historical packing fixture needed explicit packing-kind
+initialization; the handle retirement fixture needed a synthetic source owner.
+The initial failed test and final passing logs are retained under
+`evidence/qwen38-merge-preparation-20261014/`. These are not GPU evidence.
+
+The accepted historical stock default remains PP 1124.2585 / TG 27.7786 tok/s;
+retained HC-Q8 decode candidate PP 1124.9277 / TG 29.2011 remains default-off.
+The paired 1536-token continuation result (+0.0298077% conditional PPL) does not
+close the observed free-generation SPSC correctness issue. The donor 49 tok/s
+recipe uses different healed top5 weights and MTP; no performance parity claimed.
+SP12/SP16/SP17/SP18 remain open in the existing roadmap. No deployment or model
+benchmark was performed for this handoff; .156 remains frozen.
+
+A merge-tree probe against develop at
+`606d78996e6638e5f45b489cab25cddef5aeddcc` finds 17 conflicted files.
+The branch must undergo conflict resolution and integration validation before
+merge acceptance. No branch was merged, rebased, pushed or published.

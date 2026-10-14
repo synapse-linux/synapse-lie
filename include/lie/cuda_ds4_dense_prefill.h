@@ -37,6 +37,10 @@ lie_status lie_cuda_ds4_dense_plan(uint32_t m,uint32_t n,uint32_t k,
     uint32_t type,uint32_t precision,lie_cuda_ds4_dense_sizes *,lie_error *);
 lie_status lie_cuda_ds4_dense_validate(const lie_cuda_ds4_dense_args *,
     lie_cuda_ds4_dense_sizes *,lie_error *);
+/* Pre-binding operand check: handle/scratch are not yet borrowed. Never
+ * authorizes enqueue; full validation remains mandatory after binding. */
+lie_status lie_cuda_ds4_dense_validate_operands(const lie_cuda_ds4_dense_args *,
+    lie_cuda_ds4_dense_sizes *,lie_error *);
 lie_status lie_cuda_ds4_dense_handle_create(void **,lie_error *);
 lie_status lie_cuda_ds4_dense_handle_close(void **,lie_error *);
 lie_status lie_cuda_ds4_dense_enqueue(const lie_cuda_ds4_dense_args *,lie_error *);

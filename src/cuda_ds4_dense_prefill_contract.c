@@ -59,10 +59,10 @@ static int overlap(lie_cuda_span a,uint64_t an,lie_cuda_span b,uint64_t bn) {
     const uintptr_t x=(uintptr_t)a.data,y=(uintptr_t)b.data;
     return an&&bn&&(x<y?y-x<an:x-y<bn);
 }
-lie_status lie_cuda_ds4_dense_validate(const lie_cuda_ds4_dense_args *a,
-    lie_cuda_ds4_dense_sizes *out,lie_error *e) {
+static lie_status validate(const lie_cuda_ds4_dense_args *a,
+    lie_cuda_ds4_dense_sizes *out,lie_error *e,unsigned bound) {
     if(!a||!out||a->abi_version!=LIE_CUDA_DS4_DENSE_ABI||a->struct_bytes!=sizeof(*a)||
-       !a->stream||!a->handle||a->input_stride<a->k||a->output_f32>1u||
+       !a->stream||(bound&&!a->handle)||a->input_stride<a->k||a->output_f32>1u||
        ((a->guard.data==NULL)!=(a->guard.bytes==0u)))
         return fail(e,LIE_INVALID,"Invalid DS4 dense prefill descriptor");
     lie_cuda_ds4_dense_sizes z;
@@ -76,6 +76,7 @@ lie_status lie_cuda_ds4_dense_validate(const lie_cuda_ds4_dense_args *a,
         a->output_f32?4u:2u,256u,4u};
     const char *names[]={"input","weight","output","scratch","guard"};
     for(unsigned i=0;i<(a->guard.data?5u:4u);++i) {
+        if(i==3u&&!bound)continue;
         if(span(loans[i],required[i],alignment[i]))continue;
         if(e)snprintf(e->message,sizeof(e->message),
             "DS4 dense %s loan invalid: m=%u n=%u k=%u type=%u have=%llu need=%llu align=%u remainder=%u present=%u",
@@ -86,11 +87,16 @@ lie_status lie_cuda_ds4_dense_validate(const lie_cuda_ds4_dense_args *a,
     }
     if(overlap(a->output,z.output_bytes,a->x,z.x_bytes)||
        overlap(a->output,z.output_bytes,a->weights,z.weight_bytes)||
-       overlap(a->scratch,z.scratch_bytes,a->x,z.x_bytes)||
+       (bound&&(overlap(a->scratch,z.scratch_bytes,a->x,z.x_bytes)||
        overlap(a->scratch,z.scratch_bytes,a->weights,z.weight_bytes)||
-       overlap(a->scratch,z.scratch_bytes,a->output,z.output_bytes)||
-       (a->guard.data&&(overlap(a->scratch,z.scratch_bytes,a->guard,4u)||
+       overlap(a->scratch,z.scratch_bytes,a->output,z.output_bytes)))||
+       (a->guard.data&&((bound&&overlap(a->scratch,z.scratch_bytes,a->guard,4u))||
         overlap(a->output,z.output_bytes,a->guard,4u))))
         return fail(e,LIE_INVALID,"DS4 dense prefill scratch/output aliases an immutable loan");
     *out=z;return LIE_OK;
 }
+
+lie_status lie_cuda_ds4_dense_validate(const lie_cuda_ds4_dense_args *a,
+    lie_cuda_ds4_dense_sizes *out,lie_error *e) {return validate(a,out,e,1u);}
+lie_status lie_cuda_ds4_dense_validate_operands(const lie_cuda_ds4_dense_args *a,
+    lie_cuda_ds4_dense_sizes *out,lie_error *e) {return validate(a,out,e,0u);}

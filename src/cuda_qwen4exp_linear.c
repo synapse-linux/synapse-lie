@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/cuda_qwen4exp_linear.h"
 #include "lie/cuda_q8_0_mm.h"
+#include "lie/cuda_ds4_q4_decode.h"
 #include "lie/cuda_qwen_bf16_mm.h"
 #include "lie/cuda_qwen4exp_scalar_mm.h"
 #include "lie/cuda_modelopt_prefill8w.h"
@@ -99,6 +100,39 @@ static lie_status dense_dispatch_policy(const lie_cuda_qwen4exp_tensor_view *wei
             0u,1u,output_f32,s);
     }
 #endif
+    if(weight->type==LIE_GGUF_Q4_0) {
+        if(m<=8u) {
+            const lie_cuda_ds4_q4_decode_args a={
+                .abi_version=LIE_CUDA_DS4_Q4_DECODE_ABI,.struct_bytes=sizeof(a),
+                .m=m,.n=n,.k=k,.input_stride=input_stride,.output_f32=output_f32,
+                .stream=stream,.x=x,.weights=weight->encoded,.output=output,
+                .guard=guard?*guard:(lie_cuda_span){0}};
+            lie_cuda_ds4_q4_decode_sizes z;
+            lie_status s=lie_cuda_ds4_q4_decode_validate(&a,&z,e);
+            if(s!=LIE_OK||!enqueue)return s;
+            s=lie_cuda_ds4_q4_decode_enqueue(&a,e);
+            return recorded(weight,m,n,k,mode,LIE_Q4_PATH_Q4_DS4,
+                LIE_Q4_FP8_NON_Q8,m,1u,output_f32,s);
+        }
+        if(m<32u||mode!=LIE_CUDA_QMM_PREFILL)
+            return fail(e,LIE_UNSUPPORTED,"Q4_0 projection requires up to eight rows or prefill rows >=32");
+        lie_cuda_ds4_dense_args a={.abi_version=LIE_CUDA_DS4_DENSE_ABI,
+            .struct_bytes=sizeof(a),.m=m,.n=n,.k=k,.input_stride=input_stride,
+            .weight_type=LIE_GGUF_Q4_0,.output_f32=output_f32,.stream=stream,
+            .x=x,.weights=weight->encoded,.output=output,
+            .scratch=partials,.guard=guard?*guard:(lie_cuda_span){0}};
+        lie_cuda_ds4_dense_sizes z;
+        lie_status s=lie_cuda_ds4_dense_validate_operands(&a,&z,e);
+        if(s!=LIE_OK||(!enqueue&&!partials.data))return s;
+        s=lie_cuda_qwen4exp_weights_dense_prefill_handle(weight->owner,&a.handle,e);
+        if(s!=LIE_OK)return s;
+        if(!a.handle)return fail(e,LIE_BACKEND_FAILED,"Q4_0 prefill handle was not admitted");
+        s=lie_cuda_ds4_dense_validate(&a,&z,e);
+        if(s!=LIE_OK||!enqueue)return s;
+        s=lie_cuda_ds4_dense_enqueue(&a,e);
+        return recorded(weight,m,n,k,mode,LIE_Q4_PATH_Q4_DS4_BLAS,
+            LIE_Q4_FP8_NON_Q8,0u,1u,output_f32,s);
+    }
     if(weight->type==LIE_GGUF_Q8_0) {
         uint32_t reason=mode==LIE_CUDA_QMM_DECODE?LIE_Q4_FP8_DECODE:
             !weight->fp8_prefill_budget_bytes?LIE_Q4_FP8_DISABLED:

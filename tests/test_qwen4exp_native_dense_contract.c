@@ -5,9 +5,12 @@
 #include "lie/cuda_qwen_bf16_mm.h"
 #include "lie/cuda_q8_0_mm.h"
 #include "lie/cuda_modelopt_prefill8w.h"
+#include "lie/cuda_ds4_q4_decode.h"
+#include "lie/cuda_ds4_dense_prefill.h"
 #include <assert.h>
 #include <stdint.h>
 
+static uint32_t q4_calls;
 static uint32_t native_calls, n4_split8_calls, bf16_calls, q8_calls, q8_k64_calls,
     q8_k64_guarded_calls, expected_split;
 static lie_cuda_span expected_partials;
@@ -342,3 +345,15 @@ int main(void) {
         &bytes, &split, &e) == LIE_INVALID);
     return 0;
 }
+
+lie_status lie_cuda_ds4_q4_decode_enqueue(const lie_cuda_ds4_q4_decode_args *a,lie_error *e) {
+    lie_cuda_ds4_q4_decode_sizes z;lie_status s=lie_cuda_ds4_q4_decode_validate(a,&z,e);if(s==LIE_OK)++q4_calls;return s;
+}
+#ifndef LIE_DS4_CUBLAS_PREFILL_CANDIDATE
+lie_status lie_cuda_qwen4exp_weights_dense_prefill_handle(lie_cuda_qwen4exp_weights *w,void **out,lie_error *e) {
+    (void)e;assert(w);*out=(void *)(uintptr_t)1;return LIE_OK;
+}
+lie_status lie_cuda_ds4_dense_enqueue(const lie_cuda_ds4_dense_args *a,lie_error *e) {
+    lie_cuda_ds4_dense_sizes z;return lie_cuda_ds4_dense_validate(a,&z,e);
+}
+#endif

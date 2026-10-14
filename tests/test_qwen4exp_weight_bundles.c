@@ -1,7 +1,10 @@
 /* SPDX-License-Identifier: MIT */
 /* Real bundle planning/retirement, synthetic HOST allocation; no model forward. */
+#include <cuda_runtime_api.h>
+cudaError_t cudaMemsetAsync(void *,int,size_t,cudaStream_t);
 #include "../src/cuda_qwen4exp_weights.c"
 #include <assert.h>
+static unsigned dense_close_fail,dense_close_calls;
 static lie_qwen4exp_config config;
 static lie_qwen4exp_layer layer;
 static const lie_qwen4exp_global global={.ple_table={.index=9u}};
@@ -93,6 +96,15 @@ static lie_cuda_qwen4exp_weights *make_owner(void) {
     assert(w->projection_bundle_count==1);return w;
 }
 int main(void) {
+    lie_cuda_qwen4exp_weights *handle_owner=calloc(1,sizeof(*handle_owner));assert(handle_owner);
+    handle_owner->source=(lie_cuda_weight_source *)(uintptr_t)0x4000;
+    handle_owner->owner=pthread_self();handle_owner->dense_prefill_handle=(void *)(uintptr_t)1;
+    dense_close_fail=1;
+    assert(lie_cuda_qwen4exp_weights_close(&handle_owner,NULL)==LIE_BACKEND_FAILED);
+    assert(handle_owner&&handle_owner->dense_prefill_handle&&dense_close_calls==1);
+    dense_close_fail=0;
+    assert(lie_cuda_qwen4exp_weights_close(&handle_owner,NULL)==LIE_OK&&!handle_owner&&dense_close_calls==2);
+
     catalogue();lie_cuda_qwen4exp_weights *w=make_owner();projection_bundle *b=w->projection_bundles;
     assert(b->bytes==UINT64_C(16480)*80*34&&b->offsets[0]==0);
     for(unsigned i=0;i<4;++i) {
@@ -284,7 +296,7 @@ int main(void) {
     w->model=(const lie_qwen4exp_gguf *)(uintptr_t)0x2000;
     w->memory=(lie_cuda_memory *)(uintptr_t)0x3000;
     w->source=(lie_cuda_weight_source *)(uintptr_t)0x4000;
-    w->loaded=1u;w->tensor_count=10u;
+    w->loaded=1u;w->tensor_count=10u;w->packed_gate_up_kind=LIE_EXPERT_PACK_IQ2_PAIR;
     w->spans=calloc(10,sizeof(*w->spans));w->fp8_prefill=calloc(10,sizeof(*w->fp8_prefill));
     assert(w->spans&&w->fp8_prefill);
     w->resident_bytes=iq.source_bytes*2u+q2.source_bytes;
@@ -346,10 +358,10 @@ int main(void) {
     assert(!w->packed_expert_bytes&&!live);
     /* With both consumers packed, no raw GPU allocation is admitted. Verify
      * catalogue identity, metadata-only views, accounting and checked close. */
-    uint64_t replacement=0u;
-    assert(packed_resident_plan(w->model,3u,&replacement,NULL)==LIE_OK);
+    uint64_t replacement=0u,packed_storage=0u;
+    assert(packed_resident_plan(w->model,3u,LIE_EXPERT_PACK_IQ2_PAIR,&replacement,&packed_storage,NULL)==LIE_OK);
     assert(replacement==iq.source_bytes*2u+q2.source_bytes);
-    assert(packed_resident_plan(w->model,4u,&replacement,NULL)==LIE_INVALID);
+    assert(packed_resident_plan(w->model,4u,LIE_EXPERT_PACK_IQ2_PAIR,&replacement,&packed_storage,NULL)==LIE_INVALID);
     w->packed_resident=3u;w->resident_bytes=0u;
     packed_allocation_bytes=iq.packed_bytes+q2.packed_bytes;
     w->resident_budget_bytes=packed_allocation_bytes+w->fp8_prefill_budget_bytes;
@@ -369,4 +381,8 @@ int main(void) {
     assert(lie_cuda_qwen4exp_weights_close(&w,NULL)==LIE_OK&&!w);
     puts("Qwen4Exp Q8_0 W8 sidecar: one-time staging, stream identity, budget accounting and retryable owner retirement PASS (HOST ONLY)");
     return 0;
+}
+
+lie_status lie_cuda_ds4_dense_handle_close(void **handle,lie_error *e) {
+    (void)e;assert(handle);++dense_close_calls;if(dense_close_fail)return LIE_BACKEND_FAILED;*handle=NULL;return LIE_OK;
 }

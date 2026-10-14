@@ -749,10 +749,16 @@ lie_status lie_cuda_qwen4exp_weights_create(const lie_qwen4exp_gguf *model,
     *out=w;
     s=lie_cuda_weight_source_create_gguf(model,reader,memory,&source_options,&w->source,e);
     if(s!=LIE_OK) {w->failed=1;return s;}
+    const lie_qwen4exp_global *globals=lie_qwen4exp_gguf_global(model);
+    uint32_t needs_dense=globals&&globals->output.info&&
+        globals->output.info->type==LIE_GGUF_Q4_0;
 #ifdef LIE_DS4_CUBLAS_PREFILL_CANDIDATE
-    s=lie_cuda_ds4_dense_handle_create(&w->dense_prefill_handle,e);
-    if(s!=LIE_OK){w->failed=1;return s;}
+    needs_dense=1u;
 #endif
+    if(needs_dense) {
+        s=lie_cuda_ds4_dense_handle_create(&w->dense_prefill_handle,e);
+        if(s!=LIE_OK){w->failed=1;return s;}
+    }
     return LIE_OK;
 }
 
@@ -1633,11 +1639,11 @@ lie_status lie_cuda_qwen4exp_weights_close(lie_cuda_qwen4exp_weights **out,lie_e
     if(!out)return fail(e,LIE_INVALID,"Missing Qwen4Exp CUDA weight close handle");
     lie_cuda_qwen4exp_weights *w=*out;if(!w)return LIE_OK;
     if(!owner(w))return fail(e,LIE_WRONG_OWNER,"Qwen4Exp CUDA weights belong to another creator");
-#ifdef LIE_DS4_CUBLAS_PREFILL_CANDIDATE
     /* Runtime/stream consumers must already be drained by the resource owner. */
-    lie_status closed=lie_cuda_ds4_dense_handle_close(&w->dense_prefill_handle,e);
-    if(closed!=LIE_OK)return closed;
-#endif
+    if(w->dense_prefill_handle) {
+        lie_status closed=lie_cuda_ds4_dense_handle_close(&w->dense_prefill_handle,e);
+        if(closed!=LIE_OK)return closed;
+    }
     if(w->pending) {
         lie_status s=lie_cuda_weight_tensor_retire(&w->pending,e);if(s!=LIE_OK)return s;
     }

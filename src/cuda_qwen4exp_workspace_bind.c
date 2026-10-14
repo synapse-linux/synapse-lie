@@ -195,6 +195,15 @@ static lie_status q8_projection_bytes(const lie_cuda_qwen4exp_tensor_view *weigh
         uint64_t extra=0;s=native_projection_bytes(&derived,rows,&extra,e);
         if(s==LIE_OK&&extra>*out)*out=extra;
     }
+    if(s==LIE_OK&&weight&&weight->type==LIE_GGUF_Q4_0&&rows>=32u) {
+        if(weight->rank!=2u||!weight->dimensions[0]||!weight->dimensions[1]||
+           weight->dimensions[0]>UINT32_MAX||weight->dimensions[1]>UINT32_MAX)
+            return fail(e,LIE_INVALID,"Invalid Q4_0 prefill scratch geometry");
+        lie_cuda_ds4_dense_sizes z;
+        s=lie_cuda_ds4_dense_plan(rows,(uint32_t)weight->dimensions[1],
+            (uint32_t)weight->dimensions[0],LIE_GGUF_Q4_0,LIE_DS4_DENSE_SOURCE,&z,e);
+        if(s==LIE_OK&&z.scratch_bytes>*out)*out=z.scratch_bytes;
+    }
 #ifdef LIE_DS4_CUBLAS_PREFILL_CANDIDATE
     if(s==LIE_OK&&weight&&rows>=32u&&weight->rank&&
        (weight->type==LIE_GGUF_F16||weight->type==LIE_GGUF_Q8_0||

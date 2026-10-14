@@ -62,3 +62,7 @@ int main(void){
     assert(lie_cuda_qwen4exp_weights_close(&w,0)==LIE_OK&&!w&&retires==1);
     return 0;
 }
+
+lie_status lie_cuda_ds4_dense_handle_close(void **handle,lie_error *e) {
+    (void)e;assert(handle);*handle=NULL;return LIE_OK;
+}
