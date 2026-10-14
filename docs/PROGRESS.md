@@ -2,6 +2,27 @@
 
 # Development progress
 
+## SP11/SP17 explicit HC phase dispatch — October 14, 2026
+
+Source review found that writeback variant1 selected rows1..8 in either phase.
+It now selects DECODE rows1..8 only; short PREFILL tails retain the original
+prefill kernel. Variant2 preserves the all-phase diagnostic and variant0 the
+baseline. The shared C/CUDA selector receives the explicit phase rather than
+inferring it from row count or expert-output precision. Branch ABI2 and grouped
+ABI4 carry that phase through graph initialization, serial/cohort State binding,
+workspace rebinding and both plain/fused CUDA entries. Existing arithmetic and
+intermediate candidates are retained. Executor prefix identity is bumped to v3,
+because short-tail prefill behavior differs from the previous selection.
+
+Seven focused host executables pass normally and under ASan/UBSan, including
+State/workspace binding and invalid phase rejection; five are also run through
+focused CTest. LSan is disabled under sandbox ptrace. GPU fixtures now specify
+phase and include a one-row prefill branch case, but have not been built/run for
+this revision. No model benchmark or remote machine operation was performed.
+No new speed claim or SP closure follows. Evidence:
+`evidence/qwen38-hc-phase-dispatch-20261014/results.json`.
+
+
 ## SP07 paired K32 staging qualified but not promoted — October 14, 2026
 
 R39's dominant selected Q8 projections motivated a paired-group staging

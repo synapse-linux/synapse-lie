@@ -122,6 +122,7 @@ static void init_ffn(lie_cuda_qwen4exp_ffn_args *a,uint32_t rows,float epsilon,
     a->grouped_writeback.struct_bytes=sizeof(a->grouped_writeback);
     a->grouped_writeback.rows=rows;a->grouped_writeback.stream=stream;
     a->grouped_writeback.expert_output_f32=rows==1u;
+    a->grouped_writeback.mode=a->moe.mode;
     a->grouped_writeback.h=h;a->grouped_writeback.hout=h;
     a->grouped_writeback.pss=pss;
 }
@@ -143,6 +144,7 @@ static void init_recurrent(lie_cuda_qwen4exp_recurrent_layer_args *a,
     a->attention_writeback=(lie_cuda_qwen4exp_hc_branch_args){
         .abi_version=LIE_CUDA_QWEN4EXP_HC_BRANCH_ABI,
         .struct_bytes=sizeof(a->attention_writeback),.rows=rows,.stream=stream,
+        .mode=a->attention_readout.mode,
         .h=h,.hout=h,.pss=pss};
     init_ffn(&a->ffn,rows,epsilon,stream,h,pss,moe_status);
 }
@@ -181,6 +183,7 @@ static void init_attention(lie_cuda_qwen4exp_attention_layer_args *a,
     a->attention_writeback=(lie_cuda_qwen4exp_hc_branch_args){
         .abi_version=LIE_CUDA_QWEN4EXP_HC_BRANCH_ABI,
         .struct_bytes=sizeof(a->attention_writeback),.rows=rows,.stream=stream,
+        .mode=a->attention_readout.mode,
         .h=h,.hout=h,.pss=pss};
     init_ffn(&a->ffn,rows,epsilon,stream,h,pss,moe_status);
 }

@@ -546,7 +546,7 @@ lie_status lie_model_state_identity(lie_model *m,lie_state_identity *id,
     /* The prefill arithmetic is part of a persistent prefix's identity.
      * Keep checkpoints from different shared/packed/FP8 policies separate. */
     int n=snprintf(policy,sizeof(policy),
-        "lie-qwen4exp-cuda-aligned-v2/prefill-only/kv8/ctx=%u/chunk=%u/"
+        "lie-qwen4exp-cuda-aligned-v3/prefill-only/kv8/ctx=%u/chunk=%u/"
         "gpu=%s/cc=%d.%d/runtime=%d/driver=%d/"
         "gdn=%u/qsa=%u/packed-expert=%u/dense=%u/"
         "shared=%u/packed-gu=%u/packed-down=%u/fp8-budget=%llu/"

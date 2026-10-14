@@ -20,7 +20,8 @@ lie_status lie_cuda_qwen4exp_hc_branch_plan(
     const lie_cuda_qwen4exp_hc_branch_args *a,
     lie_cuda_qwen4exp_hc_branch_sizes *out,lie_error *e) {
     if(!a||!out||a->abi_version!=LIE_CUDA_QWEN4EXP_HC_BRANCH_ABI||
-       a->struct_bytes!=sizeof(*a)||!a->rows||a->rows>262140u||!a->stream)
+       a->struct_bytes!=sizeof(*a)||
+       (a->mode!=LIE_CUDA_QMM_DECODE&&a->mode!=LIE_CUDA_QMM_PREFILL)||!a->rows||a->rows>262140u||!a->stream)
         return invalid(e,"Invalid Qwen4Exp single-branch HC ABI or row count");
     const uint64_t r=a->rows,h=r*4u*2560u*2u,p=r*10u*4u*4u;
     *out=(lie_cuda_qwen4exp_hc_branch_sizes){.h=h,.hout=h,.pss=p,

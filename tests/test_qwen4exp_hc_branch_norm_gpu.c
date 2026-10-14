@@ -39,7 +39,7 @@ static int poisoned(allocation a) {
     }
     free(x);return ok;
 }
-static int run(uint32_t rows,uint32_t type,uint32_t inplace,cudaStream_t stream) {
+static int run(uint32_t rows,uint32_t type,uint32_t inplace,lie_cuda_qmm_mode mode,cudaStream_t stream) {
     allocation a[11]={{0}};int ok=0;
     /* H0,H1,O0,O1,P0,P1,N0,N1,branch,inject,norm plus separate fault. */
     allocation fault={0};
@@ -67,7 +67,7 @@ static int run(uint32_t rows,uint32_t type,uint32_t inplace,cudaStream_t stream)
        !alloc(&a[8],(size_t)rows*H*2u,branch)||!alloc(&a[9],(size_t)rows*S*2u,inject)||
        !alloc(&a[10],nbytes,norm)||!alloc(&fault,4u,&zero))goto done;
     lie_cuda_qwen4exp_hc_branch_args x={.abi_version=LIE_CUDA_QWEN4EXP_HC_BRANCH_ABI,
-        .struct_bytes=sizeof(x),.rows=rows,.stream=stream,.h=span(a[0]),
+        .struct_bytes=sizeof(x),.mode=mode,.rows=rows,.stream=stream,.h=span(a[0]),
         .hout=span(a[inplace?0:2]),.pss=span(a[4]),.branch=span(a[8]),
         .inject=span(a[9]),.fault=span(fault)};
     lie_cuda_qwen4exp_hc_branch_args y=x;y.h=span(a[1]);y.hout=span(a[inplace?1:3]);y.pss=span(a[5]);
@@ -104,8 +104,10 @@ int main(void) {
     const uint32_t types[]={LIE_GGUF_F32,LIE_GGUF_F16,LIE_GGUF_BF16,LIE_GGUF_Q8_0};
     const uint32_t rows[]={1u,17u,129u,2048u};int ok=1;
     for(size_t t=0;t<4u&&ok;++t)for(size_t r=0;r<4u&&ok;++r)
-        for(uint32_t inplace=0;inplace<2u&&ok;++inplace)ok=run(rows[r],types[t],inplace,stream);
+        for(uint32_t inplace=0;inplace<2u&&ok;++inplace)ok=run(rows[r],types[t],inplace,rows[r]==1u?LIE_CUDA_QMM_DECODE:LIE_CUDA_QMM_PREFILL,stream);
+    for(size_t t=0;t<4u&&ok;++t)for(uint32_t inplace=0;inplace<2u&&ok;++inplace)
+        ok=run(1u,types[t],inplace,LIE_CUDA_QMM_PREFILL,stream);
     const int sync=check(cudaStreamSynchronize(stream)),destroy=check(cudaStreamDestroy(stream));
-    if(ok&&sync&&destroy)puts("{\"scope\":\"synthetic-hc-branch-norm\",\"cases\":32,\"residual_pss_norm_exact\":true,\"sticky_fault\":true}");
+    if(ok&&sync&&destroy)puts("{\"scope\":\"synthetic-hc-branch-norm\",\"cases\":40,\"residual_pss_norm_exact\":true,\"sticky_fault\":true}");
     return ok&&sync&&destroy?0:1;
 }

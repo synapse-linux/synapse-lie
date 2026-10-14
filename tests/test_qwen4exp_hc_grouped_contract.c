@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/cuda_qwen4exp_hc.h"
 #include <assert.h>
+#include "lie/cuda_qwen4exp_hc_policy.h"
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
@@ -17,6 +18,15 @@ static _Alignas(256) uint8_t logits[LOGIT_BYTES];
 static _Alignas(256) uint8_t fault[4];
 
 int main(void) {
+    /* Same short geometry, distinct phase: never dispatch decode for a tail. */
+    for(unsigned rows=1;rows<=9;++rows) {
+        assert(!lie_cuda_qwen4exp_hc_policy_selected(1,rows,LIE_CUDA_QMM_PREFILL));
+        assert(lie_cuda_qwen4exp_hc_policy_selected(1,rows,LIE_CUDA_QMM_DECODE)==(rows<=8));
+        assert(lie_cuda_qwen4exp_hc_policy_selected(2,rows,LIE_CUDA_QMM_PREFILL));
+        assert(!lie_cuda_qwen4exp_hc_policy_selected(0,rows,LIE_CUDA_QMM_DECODE));
+    }
+    assert(!lie_cuda_qwen4exp_hc_policy_selected(2,0,LIE_CUDA_QMM_DECODE));
+    assert(!lie_cuda_qwen4exp_hc_policy_selected(2,1,(lie_cuda_qmm_mode)9));
     const int stream_token = 0;
     lie_cuda_qwen4exp_hc_grouped_args args = {
         .abi_version=LIE_CUDA_QWEN4EXP_HC_GROUPED_ABI,
@@ -37,6 +47,11 @@ int main(void) {
     assert(lie_cuda_qwen4exp_hc_grouped_validate(&args,&sizes,&error)==LIE_INVALID);
     args.abi_version=LIE_CUDA_QWEN4EXP_HC_GROUPED_ABI;
 
+    args.mode=(lie_cuda_qmm_mode)9;
+    assert(lie_cuda_qwen4exp_hc_grouped_validate(&args,&sizes,&error)==LIE_INVALID);
+    args.mode=LIE_CUDA_QMM_PREFILL;
+    assert(lie_cuda_qwen4exp_hc_grouped_validate(&args,&sizes,&error)==LIE_OK);
+    args.mode=LIE_CUDA_QMM_DECODE;
     args.expert_output_f32=1u;
     assert(lie_cuda_qwen4exp_hc_grouped_validate(&args,&sizes,&error)==LIE_INVALID);
     args.expert_outputs.bytes=sizeof(expert_outputs);

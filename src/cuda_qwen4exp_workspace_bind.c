@@ -546,6 +546,7 @@ static lie_status bind_moe(const lie_cuda_qwen4exp_workspace *w,uint32_t family,
     if(s!=LIE_OK)return s;
     a->moe.x=a->readout.mixed;
     a->grouped_writeback.rows=a->readout.rows;
+    a->grouped_writeback.mode=a->readout.mode;
     a->grouped_writeback.expert_output_f32=a->moe.mode==LIE_CUDA_QMM_DECODE;
     a->grouped_writeback.stream=a->readout.stream;
     a->grouped_writeback.h=a->readout.h;
@@ -619,6 +620,7 @@ static lie_status bind_attention(const lie_cuda_qwen4exp_workspace *w,
     a->attention.x=a->attention_readout.mixed;
     a->attention_writeback.branch=a->attention.branch_output;
     a->attention_writeback.inject=a->attention_readout.injection;
+    a->attention_writeback.mode=a->attention_readout.mode;
     a->attention_writeback.fault=a->attention.gate.status;
     return LIE_OK;
 }
@@ -645,6 +647,7 @@ static lie_status bind_recurrent(const lie_cuda_qwen4exp_workspace *w,
     a->recurrent.x=a->attention_readout.mixed;
     a->attention_writeback.branch=a->recurrent.branch_output;
     a->attention_writeback.inject=a->attention_readout.injection;
+    a->attention_writeback.mode=a->attention_readout.mode;
     a->attention_writeback.fault=a->recurrent.status;
     return LIE_OK;
 }

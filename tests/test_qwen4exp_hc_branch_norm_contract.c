@@ -40,6 +40,12 @@ int main(void) {
     const lie_cuda_qwen4exp_hc_branch_args original=a;
     const lie_cuda_qwen4exp_hc_readout_args next=r;
     lie_error e={0};
+    lie_cuda_qwen4exp_hc_branch_sizes shape;
+    a.mode=(lie_cuda_qmm_mode)9;
+    assert(lie_cuda_qwen4exp_hc_branch_plan(&a,&shape,&e)==LIE_INVALID);
+    a.mode=LIE_CUDA_QMM_PREFILL;
+    assert(lie_cuda_qwen4exp_hc_branch_plan(&a,&shape,&e)==LIE_OK);
+    a=original;
     assert(lie_cuda_qwen4exp_hc_branch_norm_enqueue(&a,&r,&e)==LIE_OK&&calls==1u);
     a.hout=a.h;r.h=a.h;
     assert(lie_cuda_qwen4exp_hc_branch_norm_enqueue(&a,&r,&e)==LIE_OK&&calls==2u);

@@ -149,7 +149,7 @@ lie_status backend_error(cudaError_t status, lie_error *e) {
 
 extern "C" lie_status lie_cuda_qwen4exp_hc_grouped_kernel(
     const lie_cuda_qwen4exp_hc_grouped_args *a, lie_error *e) {
-    if(lie_ds4_hc_writeback::selected(a->rows)) {
+    if(lie_ds4_hc_writeback::selected(a->rows,a->mode)) {
         if(a->expert_output_f32)
             lie_ds4_hc_writeback::combine<true,true><<<dim3(10,4,a->rows),64,0,(cudaStream_t)a->stream>>>(*a);
         else lie_ds4_hc_writeback::combine<true,false><<<dim3(10,4,a->rows),64,0,(cudaStream_t)a->stream>>>(*a);
@@ -167,7 +167,7 @@ extern "C" lie_status lie_cuda_qwen4exp_hc_grouped_kernel(
 extern "C" lie_status lie_cuda_qwen4exp_hc_grouped_norm_kernel(
     const lie_cuda_qwen4exp_hc_grouped_args *a,
     const lie_cuda_qwen4exp_hc_readout_args *r,lie_error *e) {
-    if(lie_ds4_hc_writeback::selected(a->rows)) {
+    if(lie_ds4_hc_writeback::selected(a->rows,a->mode)) {
         lie_status s=lie_cuda_qwen4exp_hc_grouped_kernel(a,e);if(s!=LIE_OK)return s;
         lie_ds4_hc_writeback::norm<<<dim3(10,4,a->rows),64,0,(cudaStream_t)a->stream>>>(*r,(const unsigned *)a->fault.data);
         return backend_error(cudaGetLastError(),e);

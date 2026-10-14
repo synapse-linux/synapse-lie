@@ -855,6 +855,7 @@ lie_status lie_cuda_qwen4exp_decoder_bind_state_mode(
             r->attention_writeback.rows=status.rows;r->ffn.readout.rows=status.rows;
             r->ffn.moe.rows=status.rows;r->ffn.grouped_writeback.rows=status.rows;
             r->ffn.grouped_writeback.expert_output_f32=mode==LIE_CUDA_QMM_DECODE;
+            r->attention_writeback.mode=r->ffn.grouped_writeback.mode=mode;
             lie_cuda_gdn_args *g=&r->recurrent.gdn;
             g->buffers[LIE_GDN_STATE_IN]=state_layer->recurrent[status.current];
             g->buffers[LIE_GDN_STATE_OUT]=state_layer->recurrent[1u-status.current];
@@ -884,6 +885,7 @@ lie_status lie_cuda_qwen4exp_decoder_bind_state_mode(
             q->attention_writeback.rows=status.rows;q->ffn.readout.rows=status.rows;
             q->ffn.moe.rows=status.rows;q->ffn.grouped_writeback.rows=status.rows;
             q->ffn.grouped_writeback.expert_output_f32=mode==LIE_CUDA_QMM_DECODE;
+            q->attention_writeback.mode=q->ffn.grouped_writeback.mode=mode;
             lie_cuda_qwen4exp_attention_args *a=&q->attention;
             a->prep.rows=status.rows;a->prep.capacity=cache_capacity;
             a->prep.context=context;a->prep.position=view.position;
@@ -1236,6 +1238,7 @@ lie_status lie_cuda_qwen4exp_qsa_cohort_bind_states(
             op->ffn.readout.rows=op->ffn.moe.rows=op->ffn.grouped_writeback.rows=total_rows;
             op->attention_readout.mode=op->ffn.readout.mode=op->ffn.moe.mode=LIE_CUDA_QMM_DECODE;
             op->ffn.grouped_writeback.expert_output_f32=1u;
+            op->attention_writeback.mode=op->ffn.grouped_writeback.mode=LIE_CUDA_QMM_DECODE;
         } else {
             lie_cuda_qwen4exp_attention_layer_args *op=layers[index].operation.attention;
             op->attention.rows=op->attention.prep.rows=op->attention.index.rows=
@@ -1264,6 +1267,7 @@ lie_status lie_cuda_qwen4exp_qsa_cohort_bind_states(
             op->ffn.readout.rows=op->ffn.moe.rows=op->ffn.grouped_writeback.rows=total_rows;
             op->attention_readout.mode=op->ffn.readout.mode=op->ffn.moe.mode=LIE_CUDA_QMM_DECODE;
             op->ffn.grouped_writeback.expert_output_f32=1u;
+            op->attention_writeback.mode=op->ffn.grouped_writeback.mode=LIE_CUDA_QMM_DECODE;
         }
     }
     return LIE_OK;

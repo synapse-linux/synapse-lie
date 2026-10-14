@@ -635,3 +635,9 @@ sampling, EOS and cancellation. Prefix snapshots, constrained grammar,
 penalties/logprobs, MTP and vision are not yet bound. The original benchmark
 path remains available as `synapse-lie-kernel-bench` in the full composition.
 See `docs/PROGRESS.md` for build/test status and remaining serving work.
+
+<!-- HC phase dispatch development status -->
+The Spark Qwen4Exp HC writeback selector now carries the explicit inference
+phase: the selected small-row optimization applies to decode, while short
+prefill tails retain their prefill path. This revision is host-contract checked;
+CUDA qualification remains pending. See [development progress](docs/PROGRESS.md).

@@ -98,7 +98,8 @@ static int run(uint32_t rows,uint32_t type,uint32_t inplace,uint32_t expert_f32,
        !alloc(&a[10],nbytes,norm)||!alloc(&a[11],(size_t)rows*11u*4u,weights)||
        !alloc(&a[12],(size_t)rows*513u*4u,logits)||!alloc(&fault,4u,&zero))goto done;
     lie_cuda_qwen4exp_hc_grouped_args x={.abi_version=LIE_CUDA_QWEN4EXP_HC_GROUPED_ABI,
-        .struct_bytes=sizeof(x),.rows=rows,.expert_output_f32=expert_f32,.stream=stream,.h=span(a[0]),
+        .struct_bytes=sizeof(x),.mode=expert_f32?LIE_CUDA_QMM_DECODE:LIE_CUDA_QMM_PREFILL,
+        .rows=rows,.expert_output_f32=expert_f32,.stream=stream,.h=span(a[0]),
         .hout=span(a[inplace?0:2]),.pss=span(a[4]),.expert_outputs=span(a[8]),
         .inject=span(a[9]),.fault=span(fault),.route_weights=span(a[11]),.logits=span(a[12])};
     lie_cuda_qwen4exp_hc_grouped_args y=x;y.h=span(a[1]);y.hout=span(a[inplace?1:3]);y.pss=span(a[5]);

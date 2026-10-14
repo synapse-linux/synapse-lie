@@ -6,11 +6,12 @@
 extern "C" {
 #endif
 
-#define LIE_CUDA_QWEN4EXP_HC_GROUPED_ABI 3u
-/* Linked writeback selector: 0 retained path, 1 small rows, 2 all rows. */
+#define LIE_CUDA_QWEN4EXP_HC_GROUPED_ABI 4u
+/* Linked writeback selector: 0 retained path, 1 decode rows1..8, 2 all phases/rows. */
 uint32_t lie_cuda_qwen4exp_hc_writeback_variant(void);
 typedef struct {
     uint32_t abi_version, struct_bytes, rows,expert_output_f32;
+    lie_cuda_qmm_mode mode;
     void *stream;
     lie_cuda_span h, hout, pss, inject;
     lie_cuda_span expert_outputs, route_weights, logits, fault;

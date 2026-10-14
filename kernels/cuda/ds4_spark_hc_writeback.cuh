@@ -7,6 +7,7 @@
 // retain third_party/tensorfold-v061-path/LICENSE and NOTICE.
 #pragma once
 #include "lie/cuda_qwen4exp_hc.h"
+#include "lie/cuda_qwen4exp_hc_policy.h"
 #include "lie/cuda_qwen4exp_hc_branch.h"
 #include "lie/cuda_qwen4exp_hc_readout.h"
 #include "hc_reduce.cuh"
@@ -14,17 +15,14 @@
 #include <cuda_bf16.h>
 #include <cuda_fp16.h>
 
+#ifndef LIE_DS4_HC_WRITEBACK_CANDIDATE
+#define LIE_DS4_HC_WRITEBACK_CANDIDATE 0
+#endif
 namespace lie_ds4_hc_writeback {
 using B=__nv_bfloat16;
 constexpr unsigned E=2560,S=4,C=E/256;
-inline bool selected(unsigned rows) {
-#if LIE_DS4_HC_WRITEBACK_CANDIDATE == 2
-    return rows>0;
-#elif LIE_DS4_HC_WRITEBACK_CANDIDATE == 1
-    return rows>0&&rows<=8;
-#else
-    (void)rows;return false;
-#endif
+inline bool selected(unsigned rows,lie_cuda_qmm_mode mode) {
+    return lie_cuda_qwen4exp_hc_policy_selected(LIE_DS4_HC_WRITEBACK_CANDIDATE,rows,mode);
 }
 
 // One CTA owns one 256-column chunk and one residual stream. Four adjacent

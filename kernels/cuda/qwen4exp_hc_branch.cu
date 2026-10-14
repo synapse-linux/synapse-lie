@@ -9,8 +9,8 @@
 #include "ds4_spark_hc_writeback.cuh"
 
 extern "C" uint32_t lie_cuda_qwen4exp_hc_writeback_variant(void) {
-    return lie_ds4_hc_writeback::selected(2048u)?2u:
-        lie_ds4_hc_writeback::selected(1u)?1u:0u;
+    return lie_ds4_hc_writeback::selected(2048u,LIE_CUDA_QMM_PREFILL)?2u:
+        lie_ds4_hc_writeback::selected(1u,LIE_CUDA_QMM_DECODE)?1u:0u;
 }
 #include <cuda_bf16.h>
 #include <cuda_fp16.h>
@@ -111,7 +111,7 @@ static lie_status backend(cudaError_t s,lie_error *e) {
 
 extern "C" lie_status lie_cuda_qwen4exp_hc_branch_kernel(
     const lie_cuda_qwen4exp_hc_branch_args *a,lie_error *e) {
-    if(lie_ds4_hc_writeback::selected(a->rows)) {
+    if(lie_ds4_hc_writeback::selected(a->rows,a->mode)) {
         lie_ds4_hc_writeback::combine<false,false><<<dim3(10,4,a->rows),64,0,(cudaStream_t)a->stream>>>(*a);
         return backend(cudaGetLastError(),e);
     }
@@ -122,7 +122,7 @@ extern "C" lie_status lie_cuda_qwen4exp_hc_branch_kernel(
 extern "C" lie_status lie_cuda_qwen4exp_hc_branch_norm_kernel(
     const lie_cuda_qwen4exp_hc_branch_args *a,
     const lie_cuda_qwen4exp_hc_readout_args *r,lie_error *e) {
-    if(lie_ds4_hc_writeback::selected(a->rows)) {
+    if(lie_ds4_hc_writeback::selected(a->rows,a->mode)) {
         lie_status s=lie_cuda_qwen4exp_hc_branch_kernel(a,e);if(s!=LIE_OK)return s;
         lie_ds4_hc_writeback::norm<<<dim3(10,4,a->rows),64,0,(cudaStream_t)a->stream>>>(*r,(const unsigned *)a->fault.data);
         return backend(cudaGetLastError(),e);

@@ -30,7 +30,8 @@ lie_status lie_cuda_qwen4exp_hc_grouped_layout(
     lie_cuda_qwen4exp_hc_grouped_sizes *out, lie_error *e) {
     if (!a || !out || a->abi_version != LIE_CUDA_QWEN4EXP_HC_GROUPED_ABI ||
         a->struct_bytes != sizeof(*a) || !a->rows || a->rows > 65535u / ROUTES ||
-        !a->stream || a->expert_output_f32>1u)
+        !a->stream || a->expert_output_f32>1u ||
+        (a->mode!=LIE_CUDA_QMM_DECODE&&a->mode!=LIE_CUDA_QMM_PREFILL))
         return invalid(e, "Invalid Qwen4Exp grouped HC ABI, row count or stream");
 
     uint64_t rows = a->rows, h_elements, route_elements, pss_elements;

@@ -5,9 +5,10 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-#define LIE_CUDA_QWEN4EXP_HC_BRANCH_ABI 1u
+#define LIE_CUDA_QWEN4EXP_HC_BRANCH_ABI 2u
 typedef struct {
     uint32_t abi_version,struct_bytes,rows;
+    lie_cuda_qmm_mode mode;
     void *stream;
     lie_cuda_span h,hout,pss,inject,branch,fault;
 } lie_cuda_qwen4exp_hc_branch_args;
