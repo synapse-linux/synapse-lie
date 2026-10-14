@@ -1,6 +1,27 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Phase E integrated GLM preflight — October 14, 2026
+
+Work resumed from the phase-D merge on
+`feature/glm53-end-to-end-qualification`. Ten GLM host contracts pass in the
+normal build and with ASan/UBSan. The first sanitizer run exited nonzero for
+all ten because LeakSanitizer cannot run under this environment's ptrace;
+the documented `ASAN_OPTIONS=detect_leaks=0` rerun passed 10/10.
+
+The integrated HIP provider cannot yet be rebuilt from the retained numerical
+manifest. `config/glm53-qwen-quant-port.json` requires `vecdotq.hpp` SHA256
+`3e8290b2f63e710e5645c7a4330f294a8f2030e769f4a4b59e3a53b170922dfe`.
+An independent fetch of official Gufo commit `f783fedb9bea2ec7de941f6da4e02f4a4596b29e`
+has that file at SHA256
+`ee6c011bff45a4b382628454aee6b2428d63bb8d4a4fd56a3f0f3b79ffaedad0`.
+The hash-bound preparer stopped before creating the quant package; a search
+of retained local and remote LIE source copies found no exact required file.
+The latter is an adapted Q2 source identity, not the direct official upstream
+file. Do not relabel the upstream file or claim an integrated original-weight
+model/HTTP qualification until the adapted source and provenance are restored
+and checked. No GPU/model job or remote build was started for phase E.
+
 ## Delivery D accepted — October 14, 2026
 
 The bounded HTTP/reactive/typed-plan delivery is complete. OpenAI and
