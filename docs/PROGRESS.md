@@ -1,6 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Core admission and steering preparation have one source module — October 14, 2026
+
+`src/core_admission.c` now owns prompt preparation, sequence creation,
+chat truncation and the worker's scheduled steering changes. It returns the
+existing wait/ready/finished result, so the worker never reads a retired job
+after a failed preparation. The worker still owns job slots and decides when
+to prepare or execute a job; the moved bodies match their original source
+apart from private symbol names.
+
+The full host build passes. Focused core, cache, MTP, HTTP and benchmark tests
+pass 42/42 in normal and ASan/UBSan builds. Ten additional steering, chat,
+vision and HTTP cases pass in both builds. Three older failures reproduced on
+clean `develop` remain excluded. The extraction has no original-weight or
+host/GPU timing evidence and makes no performance claim.
+
 ## Core prefill dispatch has one source module — October 14, 2026
 
 `src/core_prefill.c` now owns input-chunk selection, the prefill executor call,

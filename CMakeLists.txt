@@ -261,7 +261,7 @@ if(BUILD_TESTING)
     set_tests_properties(c17-qwen-chat-pristine-oracle PROPERTIES TIMEOUT 30)
   endif()
 endif()
-add_library(lie_core STATIC src/worker.c src/core_control.c src/core_cache.c src/core_retire.c src/core_decode.c src/core_prefill.c src/core_config.c src/core_clock.c src/token_loop.c src/throughput.c src/diagnostics.c src/core_input.c src/core_events.c src/models/qwen_reasoning.c src/generation.c src/records.c src/choices.c
+add_library(lie_core STATIC src/worker.c src/core_control.c src/core_cache.c src/core_retire.c src/core_decode.c src/core_prefill.c src/core_admission.c src/core_config.c src/core_clock.c src/token_loop.c src/throughput.c src/diagnostics.c src/core_input.c src/core_events.c src/models/qwen_reasoning.c src/generation.c src/records.c src/choices.c
   src/output_json.c src/output_schema.c src/models/qwen_output.c src/prefix_cache.c)
 target_include_directories(lie_core PUBLIC include)
 target_compile_definitions(lie_core PUBLIC LIE_DS4_CACHE_POLICY=$<BOOL:${LIE_DS4_CACHE_POLICY}>)

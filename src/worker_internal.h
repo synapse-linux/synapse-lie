@@ -105,6 +105,12 @@ struct lie_core {
   lie_diagnostics_info diagnostics; /* Optional, core gate; no extra owner. */
   uint64_t diagnostics_revision;
 };
+typedef enum {
+  LIE_PREP_WAIT,
+  LIE_PREP_READY,
+  LIE_PREP_FINISHED
+} lie_prepare_result;
+
 void lie_worker_signal_fd(int fd);
 
 /* One owner-side retirement path; FINISH may release the worker's last ref. */
@@ -114,6 +120,7 @@ void lie_core_publish_outcome(lie_job *j, lie_job_finish finish,
                               const char *message);
 void lie_core_finish_job(lie_core *w, size_t index, lie_job_finish finish,
                          const char *message);
+
 /* Direct owner hooks used by the cache module; no second scheduler. */
 bool lie_worker_clock_ns(uint64_t *out);
 void lie_worker_trace_job_locked(lie_core *w, lie_job *j,
@@ -124,6 +131,10 @@ void lie_worker_poison(lie_core *w, const lie_error *error);
 void lie_worker_publish_attention_dispatch(lie_core *w);
 lie_status lie_worker_steering_refresh(lie_job *j, lie_error *error);
 uint64_t lie_worker_steering_boundary(const lie_job *j);
+lie_status lie_core_steering_apply(lie_job *j, lie_error *error);
+lie_status lie_core_steering_schedule_apply(lie_job *j, lie_error *error);
+lie_prepare_result lie_core_prepare_job(lie_core *w, size_t index,
+                                        const lie_core_info *info);
 bool lie_core_decode_ready(lie_core *w);
 bool lie_core_prefill_step(lie_core *w, lie_job *j, size_t index,
                            lie_error *error);
