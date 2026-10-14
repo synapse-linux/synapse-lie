@@ -34,6 +34,12 @@
 #define TIMEOUT_NS UINT64_C(5000000000)
 
 static void closed(uv_handle_t *h);
+lie_http_telemetry_view lie_http_server_telemetry_view(server *s) {
+  return (lie_http_telemetry_view){.metrics=s->metrics, .telemetry=&s->telemetry,
+                                   .worker=s->worker, .model_id=s->model_id,
+                                   .started=s->started, .max_active=s->max_active,
+                                   .stopping=s->stopping};
+}
 static void wrote(uv_write_t *w, int status) {
     connection *c=w->data;
     free(c->response); c->response=NULL; c->writing=false;
