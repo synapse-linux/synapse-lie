@@ -161,6 +161,11 @@ once-per-request ownership transition, with no added token-path dispatch;
 the broad private layout and admission interface remain open.
 Telemetry still uses one synchronous stack view per call; the remaining HTTP
 bridges and private request header need the same ownership review.
+The one-choice OpenAI pump now keeps terminal JSON/SSE projection in a
+once-per-completion helper and sends completed payloads through one transport
+publication path. Its event loop still owns event loans and credit timing;
+Chat and Responses wire formats are unchanged. This is an intermediate phase 2
+source boundary, not completion of the shared request lifecycle.
 
 ## How each change is accepted
 

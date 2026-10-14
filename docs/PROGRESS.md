@@ -1,6 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## OpenAI one-choice terminal ownership — October 14, 2026
+
+The one-choice pump now delegates completion-only Chat/Responses JSON and SSE
+projection to a local terminal helper. One publication helper owns the final
+stream write or JSON response and frees the latter's buffer. Event acquisition,
+credit release and the libuv connection remain in their existing owners. No
+new allocation or dispatch was added to the token event path.
+
+The server builds with `-Werror` in normal and ASan/UBSan configurations.
+Eight focused HTTP, multi-choice, tool and loop-stop CTests pass 8/8 in each
+configuration. The first normal CTest invocation exited 8 because the sandbox
+denied loopback socket creation; the permitted-loopback runs exited 0. These
+are synthetic/no-model checks. The wider HTTP lifecycle and original-weight
+performance qualification remain open; the matched benchmark is due at the
+end of the applicable roadmap phase.
+
 ## HTTP private-header dependency cleanup — October 14, 2026
 
 `server_internal.h` now includes only the request event state, telemetry state

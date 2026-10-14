@@ -10,6 +10,89 @@
 #include <stdlib.h>
 #include <string.h>
 
+/* Terminal projection runs once per choice. Keep it outside the event loop so
+ * event acquisition and credit release remain visible in the pump. */
+static void publish_terminal(connection *c, bool streaming, char *owned) {
+  if (streaming) {
+    lie_http_queue_write(c, owned, owned ? strlen(owned) : 0,
+                         WRITE_STREAM_END);
+  } else {
+    lie_http_respond(c, 200, "application/json", owned);
+    free(owned);
+  }
+}
+
+static void finish_single(connection *c, lie_http_pump_view view,
+                          const lie_job_info *info) {
+  lie_http_request_state *r = view.request;
+  if (lie_http_terminal_failure(c, info)) {
+    if (r->streaming && *view.responded) {
+      char *end = r->responses
+                      ? lie_response_end(r->request_id, view.model_id,
+                                         r->created, "", 0, NULL, info,
+                                         &r->response_sequence, false)
+                      : lie_wire_end(r->request_id, view.model_id,
+                                     r->created, info, false);
+      publish_terminal(c, true, end);
+    }
+    return;
+  }
+  if (r->buffer_tool_turn) {
+    json_object *message = lie_http_assistant_message(
+        r->output.text, r->output.text_bytes, r->output.reasoning,
+        r->output.reasoning_bytes, r->output.calls);
+    if (!message) {
+      lie_http_close_connection(c);
+      return;
+    }
+    char *response =
+        r->responses
+            ? (r->streaming
+                   ? lie_response_end_reasoning(
+                         r->request_id, view.model_id, r->created,
+                         r->output.text, r->output.text_bytes,
+                         r->output.calls, info,
+                         &r->response_sequence, r->response_text_started,
+                         r->tool_start_count,
+                         r->output.reasoning ? r->output.reasoning : "",
+                         r->output.reasoning_bytes,
+                         r->response_reasoning_started)
+                   : lie_http_json_text(lie_response_object(
+                         r->request_id, view.model_id, r->created,
+                         r->output.text, r->output.text_bytes,
+                         r->output.calls, info)))
+            : r->streaming && r->output.semantic_streamed
+                ? lie_wire_end(r->request_id, view.model_id, r->created,
+                               info, r->include_usage)
+                : lie_wire_message(r->request_id, view.model_id,
+                                   r->created, message, info, r->streaming,
+                                   r->include_usage);
+    json_object_put(message);
+    publish_terminal(c, r->streaming, response);
+    return;
+  }
+  if (r->responses && r->streaming) {
+    char *end = lie_response_end_reasoning(
+        r->request_id, view.model_id, r->created, r->output.text,
+        r->output.text_bytes, NULL, info, &r->response_sequence,
+        r->response_text_started, 0,
+        r->output.reasoning ? r->output.reasoning : "",
+        r->output.reasoning_bytes, r->response_reasoning_started);
+    publish_terminal(c, true, end);
+    return;
+  }
+  char *response =
+      r->responses
+          ? lie_http_json_text(lie_response_object(r->request_id,
+                                                  view.model_id, r->created,
+                                                  r->output.text,
+                                                  r->output.text_bytes, NULL,
+                                                  info))
+          : lie_wire_completion(r->request_id, view.model_id, r->created,
+                                r->output.text, r->output.text_bytes, info);
+  publish_terminal(c, false, response);
+}
+
 void lie_http_pump_single(connection *c, lie_http_pump_view view) {
   lie_http_request_state *r = view.request;
   if (*view.closing || *view.writing || !r->job)
@@ -113,77 +196,7 @@ void lie_http_pump_single(connection *c, lie_http_pump_view view) {
         lie_http_request_event_release(r, *view.closing);
         continue;
       }
-      if (lie_http_terminal_failure(c, &info)) {
-        if (r->streaming && *view.responded) {
-          char *end = r->responses
-                          ? lie_response_end(r->request_id, view.model_id,
-                                             r->created, "", 0, NULL, &info,
-                                             &r->response_sequence, false)
-                          : lie_wire_end(r->request_id, view.model_id,
-                                         r->created, &info, false);
-          lie_http_queue_write(c, end, end ? strlen(end) : 0, WRITE_STREAM_END);
-        }
-        return;
-      }
-      if (r->buffer_tool_turn) {
-        json_object *message = lie_http_assistant_message(
-            r->output.text, r->output.text_bytes, r->output.reasoning,
-            r->output.reasoning_bytes, r->output.calls);
-        if (!message) {
-          lie_http_close_connection(c);
-          return;
-        }
-        char *response =
-            r->responses
-                ? (r->streaming
-                       ? lie_response_end_reasoning(
-                             r->request_id, view.model_id, r->created,
-                             r->output.text, r->output.text_bytes,
-                             r->output.calls, &info,
-                             &r->response_sequence, r->response_text_started,
-                             r->tool_start_count,
-                             r->output.reasoning ? r->output.reasoning : "",
-                             r->output.reasoning_bytes, r->response_reasoning_started)
-                       : lie_http_json_text(lie_response_object(
-                             r->request_id, view.model_id, r->created,
-                             r->output.text, r->output.text_bytes,
-                             r->output.calls, &info)))
-            : r->streaming && r->output.semantic_streamed
-                ? lie_wire_end(r->request_id, view.model_id, r->created,
-                               &info, r->include_usage)
-                : lie_wire_message(r->request_id, view.model_id,
-                                   r->created, message, &info, r->streaming,
-                                   r->include_usage);
-        json_object_put(message);
-        if (r->streaming)
-          lie_http_queue_write(c, response, response ? strlen(response) : 0,
-                      WRITE_STREAM_END);
-        else {
-          lie_http_respond(c, 200, "application/json", response);
-          free(response);
-        }
-        return;
-      }
-      if (r->responses && r->streaming) {
-        char *end = lie_response_end_reasoning(
-            r->request_id, view.model_id, r->created, r->output.text,
-            r->output.text_bytes, NULL, &info, &r->response_sequence,
-            r->response_text_started, 0,
-            r->output.reasoning ? r->output.reasoning : "",
-            r->output.reasoning_bytes, r->response_reasoning_started);
-        lie_http_queue_write(c, end, end ? strlen(end) : 0, WRITE_STREAM_END);
-        return;
-      }
-      char *response =
-          r->responses
-              ? lie_http_json_text(lie_response_object(r->request_id, view.model_id,
-                                              r->created, r->output.text,
-                                              r->output.text_bytes, NULL,
-                                              &info))
-              : lie_wire_completion(r->request_id, view.model_id,
-                                    r->created, r->output.text, r->output.text_bytes, &info);
-      lie_http_respond(c, 200, "application/json", response);
-      free(response);
+      finish_single(c, view, &info);
       return;
     }
     if (!terminal) {
