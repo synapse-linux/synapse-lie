@@ -2,6 +2,7 @@
 #include "openai_admission.h"
 #include "openai_request_parse.h"
 #include "request_admission.h"
+#include "http_transport.h"
 #include "stored_admission.h"
 #include "stored_lifecycle.h"
 #include "request_lifecycle.h"

@@ -12,8 +12,10 @@
 #include "lie/worker.h"
 #include "json_text.h"
 #include "event_delivery.h"
+#include "http_transport.h"
 #include "openai_wire.h"
 #include "openai_replay.h"
+#include "request_event.h"
 #include "request_lifecycle.h"
 #include "response.h"
 #include "telemetry_state.h"
@@ -49,7 +51,7 @@ struct connection {
   size_t body_capacity;
   bool management, responded, input_done, closing, writing;
   unsigned handles;
-  enum { WRITE_FINAL, WRITE_STREAM, WRITE_STREAM_END } write_kind;
+  int write_kind;
   uv_poll_t output_poll;
   bool poll_initialized;
   lie_http_request_state request;
@@ -80,37 +82,13 @@ struct server {
 };
 /* The request holds job/record/choice references; delivery owns only the
  * borrowed event ticket. These inline adapters add no per-token dispatch. */
-static inline lie_flow_status lie_http_event_next(connection *c,
-                                                   bool recorded) {
-  return lie_http_loan_next(&c->request.delivery, c->request.job,
-                            c->request.record, recorded);
-}
 static inline void lie_http_event_release(connection *c) {
-  /* A background record continues after its foreground disconnects. */
-  bool background = c->request.stored && c->request.stored_background;
-  lie_http_loan_release(&c->request.delivery, c->request.job,
-                        !c->closing || background);
+  lie_http_request_event_release(&c->request, c->closing);
 }
 static inline void lie_http_event_cancel(connection *c) {
-  bool background = c->request.stored && c->request.stored_background;
-  lie_http_loan_cancel(&c->request.delivery, c->request.job, c->request.choices,
-                       background, c->writing,
-                       !c->closing || background);
+  lie_http_request_event_cancel(&c->request, c->closing, c->writing);
 }
 static inline bool lie_http_event_has_loan(const connection *c) {
-  return c->request.delivery.borrowed;
+  return lie_http_request_event_has_loan(&c->request);
 }
-
-void lie_http_respond(connection *c, int code, const char *type, const char *body);
-/* Shared transport operations for source-owned HTTP output modules. The
- * connection and any pending libuv write remain owned by server.c. */
-void lie_http_close_connection(connection *c);
-void lie_http_record_response(connection *c, int code);
-void lie_http_queue_write(connection *c, char *owned, size_t bytes, int kind);
-/* Consumes the first owned SSE payload and publishes the 200 header once.
- * Keep the single-choice nosniff header distinct from the other live routes. */
-void lie_http_begin_stream(connection *c, char *first, int kind, bool nosniff);
-char *lie_http_wire_join(char *a, char *b);
-void lie_http_error_detail(connection *c, int code, const char *key, const char *message);
-void lie_http_error_response(connection *c, int code, const char *key);
 #endif

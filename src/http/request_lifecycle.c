@@ -13,6 +13,16 @@
 #include <string.h>
 #include <time.h>
 
+static inline lie_http_pump_view lie_http_pump_borrow(connection *c) {
+  return (lie_http_pump_view){
+      .request = &c->request,
+      .model_id = c->owner->model_id,
+      .closing = &c->closing,
+      .writing = &c->writing,
+      .responded = &c->responded,
+  };
+}
+
 void lie_http_openai_submit(connection *c, bool responses) {
   c->request.responses = responses;
   lie_http_submit_chat(c);
@@ -152,7 +162,7 @@ void lie_http_pump_job(connection *c) {
     return;
   }
   if (c->request.choices) {
-    lie_http_pump_choices(c);
+    lie_http_pump_choices(c, lie_http_pump_borrow(c));
     return;
   }
   if (c->request.await_cancel && !c->closing && !c->writing) {
@@ -166,7 +176,18 @@ void lie_http_pump_job(connection *c) {
     }
     return;
   }
-  lie_http_pump_single(c);
+  lie_http_pump_single(c, lie_http_pump_borrow(c));
+}
+void lie_http_choice_event(uv_poll_t *poll, int status, int events) {
+  choice_poll *row = poll->data;
+  if (status < 0 || !(events & UV_READABLE)) {
+    lie_http_close_connection(row->parent);
+    return;
+  }
+  connection *c = row->parent;
+  unsigned index = (unsigned)(row - c->choice_poll);
+  lie_job_event_drain(lie_choices_job(c->request.choices, index));
+  lie_http_pump_choices(c, lie_http_pump_borrow(c));
 }
 void lie_http_submit_chat(connection *c) {
   if (!lie_http_admit_chat(c))
@@ -193,7 +214,7 @@ void lie_http_submit_chat(connection *c) {
         return;
       }
     }
-    lie_http_pump_choices(c);
+    lie_http_pump_choices(c, lie_http_pump_borrow(c));
     return;
   }
   if (stored && c->request.stored_background && !c->request.streaming) {

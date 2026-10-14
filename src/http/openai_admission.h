@@ -29,5 +29,4 @@ bool lie_http_admit_chat(struct connection *c);
  * NULL. */
 void lie_http_error_parameter(struct connection *c, int code, const char *key,
                               const char *message, const char *parameter);
-void lie_http_error_response(struct connection *c, int code, const char *key);
 #endif
