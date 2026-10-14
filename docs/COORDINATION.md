@@ -1,5 +1,23 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark GDN qualification r21 — October 14, 2026
+
+Plan `3da5566939390c88b31c75e7c0c6402172247ce19c4e1e616d7ff815cefba989`
+freezes source `1369b157` in `qwen38-ds4-gdn-integration-20261014-r21`.
+It builds the server and both benchmark clients with the GDN prefill/decode,
+cuBLAS and HC candidates, then runs the existing synthetic GDN numerical
+fixture with GGUF convention. No original-model payload is mounted, no
+throughput comparison or deployment is performed. Source/component hashes,
+original lease66306:35395086, empty compute list and original model metadata
+were checked before the runner started. It uses the pinned dependency image,
+16384 MiB admission headroom,1800-second bound and existing fan-controller
+supervisor. The initial sandbox SSH failed before connection; escalation
+started the same plan after successful preflight. R21 completed with runner exit0 and postflight exit0:28 GDN numerical cases
+pass, the public/kernel binaries link, two scans show no owned process or
+container and no compute client, and the original lease is released. Collected
+hashes and results are retained under the exact r21 evidence directory. No job,
+reservation or future grant remains from this window.
+
 ## Dedicated Spark combined import qualification — October 14, 2026
 
 Plan `8cbdefcef4107d84fd9bd7e05fc4bfcf3378e00749820fa72fb164e14278a14d`

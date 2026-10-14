@@ -2,6 +2,26 @@
 
 # Development progress
 
+## SP16 GDN CUDA qualification — October 14, 2026
+
+Dedicated `.158` window `qwen38-ds4-gdn-integration-20261014-r21` compiled
+source `1369b157` with both DS4 GDN candidates, cuBLAS prefill and HC writeback
+variant2 enabled. The server, public benchmark, kernel diagnostic and GDN
+fixture linked successfully. All28 synthetic GPU cases pass:24/48 value heads,
+1/2/7/8/9/33/65 rows, each in prefill and decode, GGUF convention. The fixture
+compares with its independent numerical reference and checks exact chunk and
+graph replay, immutable inputs, fault preservation and decode state replay.
+Maximum normalized error/bound ratio is0.001598 for state and0.255624 for
+output (acceptance <=1); these are not relative-error percentages.
+
+Runner and two-scan postflight both exit0. Owned process/container resources
+are absent and the original lease is released. No original model payload was
+mounted. Collected logs, binary hashes and analysis are retained in
+`evidence/qwen38-ds4-gdn-integration-20261014-r21/analysis.json`.
+This supersedes the pending CUDA-build/operator status below, not the pending
+original-model integration, quality or fixed2048 PP/TG comparison. No measured
+speedup or49 t/s claim follows and no SP acceptance checkbox is closed.
+
 ## SP16 residual GDN scan import — October 14, 2026
 
 Imported the pinned DS4 `gdn_scan` warp/state mapping into
