@@ -16,8 +16,6 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <uv.h>
-#define JSON_TYPE "application/vnd.spring-boot.actuator.v3+json"
-#define PROM_TYPE "text/plain; version=0.0.4; charset=utf-8"
 typedef struct server server;
 typedef struct connection connection;
 typedef struct stored_request stored_request;
@@ -147,10 +145,6 @@ bool lie_http_backend_ready(server *s);
 void lie_http_pump_replay(connection *c);
 void lie_http_pump_job(connection *c);
 void lie_http_submit_chat(connection *c);
-json_object *lie_http_backend_json(server *s);
-void lie_http_update_throughput(server *s, bool force);
-char *lie_http_llm_json(server *s);
 bool lie_http_decode_component(char *value);
 void lie_http_route_openai(connection *c, char *query);
-void lie_http_route_actuator(connection *c, char *query);
 #endif

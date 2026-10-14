@@ -140,6 +140,11 @@ smoke passes through both products. Package B's configuration slice is complete
 for those two clients. The default corpus-walk and other legacy suites still
 need phase 3 review, and no original-weight result is implied.
 
+The next phase 1 slice removes `actuator.c`'s dependency on the transport
+structs: a borrowed route view replaces direct
+`server`/`connection` field access. OpenAI still uses the broad private header;
+its admission and response projection require a separate ownership refactor.
+
 Documentation and offline conversion recipes can be reconciled separately;
 they do not establish support for a new model family. The GLM merge was
 separately requested and completed; the source review alone grants no GPU

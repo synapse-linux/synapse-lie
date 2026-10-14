@@ -10,6 +10,7 @@
 #include "lie/worker.h"
 #include "output_json.h"
 #include "http/server_internal.h"
+#include "http/actuator_api.h"
 #include <errno.h>
 #include <json-c/json.h>
 #include <llhttp.h>
@@ -75,6 +76,14 @@ void lie_http_update_throughput(server *, bool);
 static void publish_diagnostics(server *, const lie_diagnostics_info *, bool);
 static void publish_loops(server *,const lie_loop_info *);
 static void publish_completions(server *,const lie_completion_info *);
+lie_actuator_view lie_http_actuator_view(connection *c) {
+  return (lie_actuator_view){.owner = c->owner, .url = c->url,
+                             .method = c->parser.method, .body = c->body,
+                             .body_size = c->body_size,
+                             .worker = c->owner->worker,
+                             .metrics = c->owner->metrics,
+                             .instance = c->owner->instance};
+}
 char *lie_http_json_text(json_object *j) {
     char *s = strdup(json_object_to_json_string_ext(j, JSON_C_TO_STRING_PLAIN));
     json_object_put(j); return s;

@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Narrow Actuator to transport boundary — October 14, 2026
+
+Actuator routing now receives one borrowed request view containing its worker,
+metrics and instance identity. It no longer includes the transport's
+full `server`/`connection` layout; libuv handles and connection lifetimes stay
+in `server.c`. The no-model HTTP/monitor suite and focused route CTest pass in
+host and ASan/UBSan builds. OpenAI routing still uses the broad private header,
+so this is one completed boundary reduction within the larger HTTP refactor.
+
+
 ## Model profile parser foundation — October 14, 2026
 
 The historical MIT YAML profile parser from `56059b06` is ported into a

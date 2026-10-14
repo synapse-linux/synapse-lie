@@ -1,0 +1,12 @@
+{
+  "scope": "opaque Actuator route view and narrow server accessors",
+  "host_build_exit": 0,
+  "host_http_monitor_exit": 0,
+  "asan_ubsan_build_exit": 0,
+  "asan_ubsan_http_monitor_exit": 0,
+  "asan_ubsan_route_ctest_exit": 0,
+  "initial_build_exit": 2,
+  "initial_build_cause": "missing lie/tools.h include for lie_json_parse after dropping broad header",
+  "model_or_gpu_work": false,
+  "outstanding": "OpenAI still depends on broad private transport state"
+}

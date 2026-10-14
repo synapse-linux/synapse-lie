@@ -1,5 +1,7 @@
 /* SPDX-License-Identifier: MIT */
-#include "server_internal.h"
+#include "actuator_api.h"
+#include <llhttp.h>
+#include "lie/tools.h"
 #include "../output_json.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -64,14 +66,15 @@ static const char PAGE[] =
     "}catch(e){document.getElementById('view').textContent='Unavailable: "
     "'+e.message;}setTimeout(poll,2000);}poll();</script></html>";
 static void prefill_control(connection *c) {
-  if(c->parser.method!=HTTP_GET&&c->parser.method!=HTTP_POST){
+  lie_actuator_view view = lie_http_actuator_view(c);
+  if(view.method!=HTTP_GET&&view.method!=HTTP_POST){
     lie_http_error_response(c,405,"method_not_allowed");return;
   }
-  if(!c->owner->worker){lie_http_error_response(c,503,"core_unavailable");return;}
-  if(c->parser.method==HTTP_POST){
+  if(!view.worker){lie_http_error_response(c,503,"core_unavailable");return;}
+  if(view.method==HTTP_POST){
     bool valid=false;
-    oj_node *unique=c->body_size<=1024?oj_parse(c->body,c->body_size):NULL;
-    json_object *root=unique?lie_json_parse(c->body,c->body_size,&valid):NULL;
+    oj_node *unique=view.body_size<=1024?oj_parse(view.body,view.body_size):NULL;
+    json_object *root=unique?lie_json_parse(view.body,view.body_size,&valid):NULL;
     oj_free(unique);json_object *value=NULL;
     valid=valid&&json_object_is_type(root,json_type_object)&&
       json_object_object_length(root)==1&&json_object_object_get_ex(root,"prefill_chunk",&value)&&
@@ -81,7 +84,7 @@ static void prefill_control(connection *c) {
     json_object_put(root);
     if(!valid){lie_http_error_response(c,400,"invalid_prefill_chunk");return;}
     lie_error error={0};
-    lie_status rc=lie_core_set_prefill_chunk(c->owner->worker,(uint32_t)tokens,&error);
+    lie_status rc=lie_core_set_prefill_chunk(view.worker,(uint32_t)tokens,&error);
     if(rc!=LIE_OK){
       lie_http_error_detail(c,rc==LIE_RESOURCE_LIMIT?409:rc==LIE_INVALID?400:503,
         rc==LIE_RESOURCE_LIMIT?"prefill_capacity_exceeded":"prefill_change_refused",error.message);
@@ -89,7 +92,7 @@ static void prefill_control(connection *c) {
     }
   }
   lie_prefill_info info;lie_prefill_info_init(&info);
-  if(lie_core_prefill_snapshot(c->owner->worker,&info,NULL)!=LIE_OK){
+  if(lie_core_prefill_snapshot(view.worker,&info,NULL)!=LIE_OK){
     lie_http_error_response(c,503,"prefill_unavailable");return;
   }
   json_object *body=json_object_new_object();
@@ -100,26 +103,27 @@ static void prefill_control(connection *c) {
   char *text=lie_http_json_text(body);lie_http_respond(c,200,JSON_TYPE,text);free(text);
 }
 void lie_http_route_actuator(connection *c, char *query) {
-  server *s = c->owner;
-  if (!strcmp(c->url,"/actuator/llm/prefill")) {
+  lie_actuator_view view = lie_http_actuator_view(c);
+  server *s = view.owner;
+  if (!strcmp(view.url,"/actuator/llm/prefill")) {
     if(query){lie_http_error_response(c,400,"unexpected_query");return;}
     prefill_control(c);return;
   }
-  if (c->parser.method != HTTP_GET) {
+  if (view.method != HTTP_GET) {
     lie_http_error_response(c, 405, "method_not_allowed");
     return;
   }
   char *body = NULL;
-  if (!strncmp(c->url, "/actuator/metrics/", 18)) {
+  if (!strncmp(view.url, "/actuator/metrics/", 18)) {
     lie_http_update_throughput(s,false);
     lie_tag filters[LIE_MAX_TAGS];
     size_t count;
-    if (!lie_http_decode_component(c->url + 18) || !query_tags(query, filters, &count)) {
+    if (!lie_http_decode_component(view.url + 18) || !query_tags(query, filters, &count)) {
       lie_http_error_response(c, 400, "invalid_filter");
       return;
     }
     lie_metric_status st =
-        lie_metrics_detail(s->metrics, c->url + 18, filters, count, &body);
+        lie_metrics_detail(view.metrics, view.url + 18, filters, count, &body);
     if (st != LIE_METRIC_OK) {
       lie_http_error_response(c,
                      st == LIE_METRIC_NOT_FOUND ? 404
@@ -133,30 +137,30 @@ void lie_http_route_actuator(connection *c, char *query) {
       lie_http_error_response(c, 400, "unexpected_query");
       return;
     }
-    if (!strcmp(c->url, "/actuator"))
+    if (!strcmp(view.url, "/actuator"))
       body = discovery();
-    else if (!strcmp(c->url, "/actuator/metrics"))
-      body = lie_metrics_names(s->metrics);
-    else if (!strcmp(c->url, "/actuator/prometheus")) {
+    else if (!strcmp(view.url, "/actuator/metrics"))
+      body = lie_metrics_names(view.metrics);
+    else if (!strcmp(view.url, "/actuator/prometheus")) {
       lie_http_update_throughput(s,false);
-      body = lie_metrics_prometheus(s->metrics);
+      body = lie_metrics_prometheus(view.metrics);
       lie_http_respond(c, 200, PROM_TYPE, body);
       free(body);
       return;
-    } else if (!strcmp(c->url, "/monitor")) {
+    } else if (!strcmp(view.url, "/monitor")) {
       lie_http_respond(c, 200, "text/html; charset=utf-8", PAGE);
       return;
-    } else if (!strcmp(c->url, "/actuator/health/liveness")) {
+    } else if (!strcmp(view.url, "/actuator/health/liveness")) {
       lie_http_respond(c, 200, JSON_TYPE, "{\"status\":\"UP\"}");
       return;
-    } else if (!strcmp(c->url, "/actuator/health") ||
-               !strcmp(c->url, "/actuator/health/readiness")) {
+    } else if (!strcmp(view.url, "/actuator/health") ||
+               !strcmp(view.url, "/actuator/health/readiness")) {
       bool ready = lie_http_backend_ready(s);
       lie_http_respond(c, ready ? 200 : 503, JSON_TYPE,
               ready ? "{\"status\":\"UP\"}"
                     : "{\"status\":\"OUT_OF_SERVICE\"}");
       return;
-    } else if (!strcmp(c->url, "/actuator/info")) {
+    } else if (!strcmp(view.url, "/actuator/info")) {
       json_object *j = json_object_new_object();
       json_object_object_add(j, "application",
                              json_object_new_string("synapse-lie"));
@@ -164,12 +168,12 @@ void lie_http_route_actuator(connection *c, char *query) {
       json_object_object_add(j, "build_id",
                              json_object_new_string(LIE_BUILD_ID));
       json_object_object_add(j, "instance",
-                             json_object_new_string(s->instance));
+                             json_object_new_string(view.instance));
       json_object_object_add(j, "backend", lie_http_backend_json(s));
       json_object_object_add(j, "inference_verified",
                              json_object_new_boolean(false));
       body = lie_http_json_text(j);
-    } else if (!strcmp(c->url, "/actuator/llm")) {
+    } else if (!strcmp(view.url, "/actuator/llm")) {
       body = lie_http_llm_json(s);
     } else {
       lie_http_error_response(c, 404, "not_found");
