@@ -3,13 +3,16 @@
 #include "openai_request_parse.h"
 #include "request_admission.h"
 #include "stored_admission.h"
-#include "server_internal.h"
 #include "stored_lifecycle.h"
+#include "request_lifecycle.h"
+#include "telemetry.h"
+#include "lie/tools.h"
 #include <stdlib.h>
 #include <string.h>
 
-bool lie_http_admit_chat(connection *c) {
-  server *s = c->owner;
+bool lie_http_admit_chat(struct connection *c) {
+  lie_http_admission_view borrowed = lie_http_openai_admission_borrow(c);
+  struct server *s = borrowed.owner;
   if (!lie_http_backend_ready(s)) {
     lie_http_telemetry_reject(s, LIE_HTTP_REJECT_BACKEND);
     lie_http_error_response(c, 503, "backend_unavailable");
@@ -17,9 +20,9 @@ bool lie_http_admit_chat(connection *c) {
   }
   lie_core_request history = {0};
   void *history_storage = NULL;
-  if (c->request.responses) {
+  if (borrowed.request->responses) {
     bool valid = false;
-    json_object *root = lie_json_parse(c->body, c->body_size, &valid),
+    json_object *root = lie_json_parse(borrowed.body, borrowed.body_size, &valid),
                 *previous = NULL;
     if (valid &&
         json_object_object_get_ex(root, "previous_response_id", &previous) &&
@@ -46,12 +49,12 @@ bool lie_http_admit_chat(connection *c) {
   lie_steering_step steering_steps[LIE_STEERING_SCHEDULE_MAX] = {0};
   lie_steering_schedule steering_plan = {0};
   const lie_http_openai_parse_view view = {
-      .body = c->body,
-      .body_size = c->body_size,
-      .model_id = s->model_id,
+      .body = borrowed.body,
+      .body_size = borrowed.body_size,
+      .model_id = borrowed.model_id,
       .history = history_storage ? &history : NULL,
-      .worker = s->worker,
-      .responses = c->request.responses};
+      .worker = borrowed.worker,
+      .responses = borrowed.request->responses};
   lie_http_openai_parse_status parsed = lie_http_openai_request_parse(
       &view, &request, steering_steps, &steering_plan, error, &parameter);
   free(history_storage);
@@ -73,7 +76,8 @@ bool lie_http_admit_chat(connection *c) {
   lie_core_request input;
   lie_generation_policy generation_policy;
   lie_http_request_prepare_status prepared = lie_http_request_prepare(
-      &c->request, &request, s->worker, s->instance, &s->request_counter,
+      borrowed.request, &request, borrowed.worker, borrowed.instance,
+      borrowed.request_counter,
       &input, &generation_policy);
   if (prepared != LIE_HTTP_REQUEST_PREPARED) {
     lie_chat_free(&request);
@@ -91,7 +95,7 @@ bool lie_http_admit_chat(connection *c) {
     lie_http_error_response(c, 429, "response_store_full");
     return false;
   }
-  int result = lie_http_request_submit(&c->request, s->worker, &input,
+  int result = lie_http_request_submit(borrowed.request, borrowed.worker, &input,
                                        &steering_plan);
   lie_chat_free(&request);
   if (result) {

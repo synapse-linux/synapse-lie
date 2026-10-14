@@ -2,7 +2,22 @@
 #include "server_internal.h"
 #include "openai_route_api.h"
 #include "openai_stored.h"
+#include "openai_admission.h"
 #include "lie/model_config.h"
+
+lie_http_admission_view lie_http_openai_admission_borrow(connection *c) {
+  server *s = c->owner;
+  return (lie_http_admission_view){
+      .owner = s,
+      .request = &c->request,
+      .body = c->body,
+      .body_size = c->body_size,
+      .model_id = s->model_id,
+      .instance = s->instance,
+      .worker = s->worker,
+      .request_counter = &s->request_counter,
+  };
+}
 
 lie_openai_route_view lie_http_openai_route_view(connection *c) {
   return (lie_openai_route_view){c->url, c->parser.method, c->owner->model_id};
