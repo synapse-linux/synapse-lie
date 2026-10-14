@@ -8515,3 +8515,19 @@ profile after suppressing unrelated unused-symbol warnings; canonical bench
 and server build checks are recorded separately. No model inference, GPU run
 or speedup claim follows. Specialized projection routes, shared-core plan
 publication and an original-model launch witness remain open.
+
+## 2026-10-14: specialized GLM decode projections use the typed planner
+
+The existing mHC BF16 16384x24 and KDA Q8_0 128x8192 low-rank decode
+projections now use the same session-bound C17 matrix planner as ordinary
+projections. Their exact role, type and geometry are checked before GPU open;
+the dynamic expert bank still has its launch-time guard. The fused mHC path
+consumes the same planned mHC route. No numerical kernel or output format was
+changed.
+
+Focused default and Qwen-enabled host/ASan/UBSan planner, binder and lifetime
+tests pass. The canonical GLM-enabled bench and server compile locally.
+The initial test build failed on missing request-field initializers after the
+planner request grew; the corrected build and tests passed, with both exits
+recorded in `evidence/glm53-special-matrix-selection-20261014/validation.json`.
+No GPU execution, original-model parity or speed claim is made.

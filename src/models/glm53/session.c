@@ -159,7 +159,7 @@ static lie_status bind_matrix_plans(lie_glm53_session *s,lie_error *e) {
         for(unsigned phase=0;phase<2;++phase) {
             const lie_glm53_matrix_request request={t,(lie_glm53_role)role,
                 0,phase==LIE_GLM53_DECODE,LIE_GLM53_QWEN_PROJECTIONS_PREFILL,
-                LIE_GLM53_QWEN_PROJECTIONS_DECODE};
+                LIE_GLM53_QWEN_PROJECTIONS_DECODE,LIE_GLM53_BATCH_PREFILL};
             lie_status status=lie_glm53_matrix_plan_make(&request,
                 &s->matrix_plans[phase][role],e);
             if(status!=LIE_OK)return status;
@@ -517,25 +517,25 @@ static lie_status matrix(lie_glm53_session *s,unsigned layer,lie_glm53_role role
     const lie_gguf_tensor *t=lie_glm53_weight(s->model,layer,role);
     if(!t || t->rank<2 || t->rank>3)return fail(e,LIE_BACKEND_FAILED,"Missing GLM matrix binding");
     const buffer *w=layer==LIE_GLM53_GLOBAL_LAYER?s->global[role]:s->weights[layer][role];
-#if LIE_GLM53_BATCH_PREFILL
-    if(s->phase==LIE_GLM53_DECODE &&
-       (role==LIE_GLM53_HC_ATTN_FN || role==LIE_GLM53_HC_FFN_FN)) {
-        if(t->rank!=2 || t->type!=30 || t->ne[0]!=16384 || t->ne[1]!=24 || bank)
-            return fail(e,LIE_BACKEND_FAILED,"Unexpected Flash decode mHC binding");
-        return lie_glm53_gpu_hc_decode(s->gpu,out,w,x,e);
-    }
-#if LIE_GLM53_QWEN_PROJECTIONS_DECODE
-    if(s->phase==LIE_GLM53_DECODE && (role==LIE_GLM53_KDA_F_B || role==LIE_GLM53_KDA_G_B)) {
-        if(t->rank!=2 || t->type!=8 || t->ne[0]!=128 || t->ne[1]!=8192 || bank)
-            return fail(e,LIE_BACKEND_FAILED,"Unexpected Flash decode low-rank binding");
-        return lie_glm53_gpu_qwen_matvec(s->gpu,out,s->qwen_scratch,w,8,128,8192,1,0,x,1,e);
-    }
-#endif
-#endif
     if(!s->matrix_plan_valid[role])
         return fail(e,LIE_BACKEND_FAILED,"Missing GLM matrix selection plan");
     lie_glm53_matrix_plan plan=s->matrix_plans[s->phase==LIE_GLM53_DECODE][role];
     plan.bank=bank;
+#if LIE_GLM53_BATCH_PREFILL
+    if(plan.variant==GLM53_MATRIX_HC_DECODE) {
+        if(bank)
+            return fail(e,LIE_BACKEND_FAILED,"Unexpected Flash decode mHC binding");
+        return lie_glm53_gpu_hc_decode(s->gpu,out,w,x,e);
+    }
+#if LIE_GLM53_QWEN_PROJECTIONS_DECODE
+    if(plan.variant==GLM53_MATRIX_LOWRANK_DECODE) {
+        if(bank)
+            return fail(e,LIE_BACKEND_FAILED,"Unexpected Flash decode low-rank binding");
+        return lie_glm53_gpu_qwen_matvec(s->gpu,out,s->qwen_scratch,w,
+            plan.gguf_type,plan.k,plan.m,plan.experts,bank,x,1,e);
+    }
+#endif
+#endif
 #if LIE_GLM53_QWEN_PROJECTIONS_PREFILL || LIE_GLM53_QWEN_PROJECTIONS_DECODE
     if(plan.variant==GLM53_MATRIX_QWEN_DECODE_BATCH1) {
         const lie_glm53_qwen_projection p={out,w,plan.gguf_type,plan.m,
@@ -589,9 +589,8 @@ static lie_status hc_pre(lie_glm53_session *s,unsigned layer,buffer *residual,in
 #if LIE_GLM53_HC_FUSED_DECODE
     if(s->phase==LIE_GLM53_DECODE) {
         const lie_glm53_role fn_role=ffn?LIE_GLM53_HC_FFN_FN:LIE_GLM53_HC_ATTN_FN;
-        const lie_gguf_tensor *fn=lie_glm53_weight(s->model,layer,fn_role);
-        if(!fn || fn->rank!=2 || fn->type!=30 || fn->ne[0]!=16384 ||
-           fn->ne[1]!=24)
+        if(!s->matrix_plan_valid[fn_role] ||
+           s->matrix_plans[1][fn_role].variant!=GLM53_MATRIX_HC_DECODE)
             return fail(e,LIE_BACKEND_FAILED,"Unexpected Flash fused mHC decode binding");
         DO(lie_glm53_gpu_hc_fused_decode(s->gpu,s->collapsed,s->split,
             s->qwen_scratch,residual,

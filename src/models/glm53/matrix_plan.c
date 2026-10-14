@@ -27,6 +27,27 @@ lie_status lie_glm53_matrix_plan_make(const lie_glm53_matrix_request *request,
     plan.decode=request->decode;
     plan.decode_split=request->decode &&
         request->role==LIE_GLM53_FFN_DOWN_EXPS?4:1;
+    const bool hc_role=request->role==LIE_GLM53_HC_ATTN_FN ||
+        request->role==LIE_GLM53_HC_FFN_FN;
+    const bool lowrank_role=request->role==LIE_GLM53_KDA_F_B ||
+        request->role==LIE_GLM53_KDA_G_B;
+    if(request->decode && request->batch_prefill_enabled && hc_role) {
+        if(t->rank!=2 || t->type!=GLM53_GGUF_BF16 ||
+           plan.k!=16384 || plan.m!=24)return invalid(e);
+        plan.reason=GLM53_MATRIX_SELECTED;
+        plan.variant=GLM53_MATRIX_HC_DECODE;
+        *out=plan;
+        return LIE_OK;
+    }
+    if(request->decode && request->batch_prefill_enabled &&
+       request->qwen_decode_enabled && lowrank_role) {
+        if(t->rank!=2 || t->type!=GLM53_GGUF_Q8_0 ||
+           plan.k!=128 || plan.m!=8192)return invalid(e);
+        plan.reason=GLM53_MATRIX_SELECTED;
+        plan.variant=GLM53_MATRIX_LOWRANK_DECODE;
+        *out=plan;
+        return LIE_OK;
+    }
     const bool enabled=request->decode?request->qwen_decode_enabled:
         request->qwen_prefill_enabled;
     if(!enabled)plan.reason=GLM53_MATRIX_PROFILE_DISABLED;
@@ -45,7 +66,8 @@ lie_status lie_glm53_matrix_pair_plan_make(const lie_glm53_matrix_request *a,
     lie_error *e) {
     if(!out || !a || !b || a->decode!=b->decode || a->bank!=b->bank ||
        a->qwen_prefill_enabled!=b->qwen_prefill_enabled ||
-       a->qwen_decode_enabled!=b->qwen_decode_enabled)return invalid(e);
+       a->qwen_decode_enabled!=b->qwen_decode_enabled ||
+       a->batch_prefill_enabled!=b->batch_prefill_enabled)return invalid(e);
     lie_glm53_matrix_pair_plan plan={0};
     lie_status status=lie_glm53_matrix_plan_make(a,&plan.first,e);
     if(status!=LIE_OK)return status;
@@ -66,7 +88,11 @@ lie_status lie_glm53_matrix_pair_plan_from_resolved(
     lie_glm53_matrix_pair_plan plan={0};
     plan.first=*a;plan.second=*b;
     if(plan.first.variant==GLM53_MATRIX_GENERIC ||
-       plan.second.variant==GLM53_MATRIX_GENERIC)
+       plan.second.variant==GLM53_MATRIX_GENERIC ||
+       plan.first.variant==GLM53_MATRIX_HC_DECODE ||
+       plan.second.variant==GLM53_MATRIX_HC_DECODE ||
+       plan.first.variant==GLM53_MATRIX_LOWRANK_DECODE ||
+       plan.second.variant==GLM53_MATRIX_LOWRANK_DECODE)
         plan.reason=GLM53_MATRIX_PAIR_MEMBER_FALLBACK;
     else if(plan.first.k!=plan.second.k)
         plan.reason=GLM53_MATRIX_PAIR_K_MISMATCH;

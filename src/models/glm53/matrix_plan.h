@@ -12,14 +12,17 @@ enum {
     GLM53_GGUF_Q8_0 = 8,
     GLM53_GGUF_Q2_K = 10,
     GLM53_GGUF_Q4_K = 12,
-    GLM53_GGUF_IQ2_XXS = 16
+    GLM53_GGUF_IQ2_XXS = 16,
+    GLM53_GGUF_BF16 = 30
 };
 typedef enum {
     GLM53_MATRIX_GENERIC = 0,
     GLM53_MATRIX_QWEN_SINGLE = 1,
     GLM53_MATRIX_QWEN_DECODE_BATCH1 = 2,
     GLM53_MATRIX_QWEN_PAIR_PREFILL = 3,
-    GLM53_MATRIX_QWEN_PAIR_DECODE = 4
+    GLM53_MATRIX_QWEN_PAIR_DECODE = 4,
+    GLM53_MATRIX_HC_DECODE = 5,
+    GLM53_MATRIX_LOWRANK_DECODE = 6
 } lie_glm53_matrix_variant;
 typedef enum {
     GLM53_MATRIX_SELECTED = 0,
@@ -34,6 +37,7 @@ typedef struct {
     lie_glm53_role role;
     uint32_t bank;
     bool decode, qwen_prefill_enabled, qwen_decode_enabled;
+    bool batch_prefill_enabled;
 } lie_glm53_matrix_request;
 typedef struct {
     lie_glm53_matrix_variant variant;

@@ -9,7 +9,8 @@ tracks the remaining common engine, HTTP, state and numerical-selection work.
 The GLM index selector has a C17 strategy resolver consumed by its HIP
 launcher. Ordinary GLM matrix routes are also resolved once from admitted
 GGUF tensor types at session open; broader kernel selection and model-path
-qualification remain in that roadmap.
+qualification remain in that roadmap. The same planner selects the existing
+specialized mHC and KDA low-rank decode projections.
 The server and canonical core bench now share an explicit
 [model-profile loader](docs/guides/MODEL-CONFIG.md); no profile is loaded by
 default.

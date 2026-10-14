@@ -250,8 +250,10 @@ variant and the fallback reason. Expert bank is supplied at launch; it is not
 baked into the cached template. Paired projections combine those plans only
 when both types are supported and their input widths match. The grouped KDA
 Q/K/V decode plan uses the original Q4_K/Q4_K/Q8_0 types and exact 4096x8192
-shapes. Specialized mHC, low-rank and other numerical routes still need this
-same resolver boundary. Host fixtures do not qualify model output or speed.
+shapes. The same planner now selects existing mHC and KDA low-rank decode
+projections when their exact admitted types and shapes match; expert bank
+validation remains at launch. Other numerical routes still need this resolver
+boundary. Host fixtures do not qualify model output or speed.
 All15 batched DSA buffers now require natural F16/BF16/F32/int32 alignment
 before any latent/pool/tail mutation. Completed pool groups consume the original
 prefix tail before its final publication; row3 remains untouched. Each query

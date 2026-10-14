@@ -182,9 +182,11 @@ The next phase 0b slice resolves ordinary GLM matrix projection routes once at
 session open from the admitted GGUF tensors. It caches separate prefill/decode
 plans, records the selected variant and fallback reason, and combines paired
 projections only for compatible widths. The original KDA Q/K Q4_K and V Q8_0
-grouping rule is explicit in the same C17 planner. Specialized mHC/low-rank
-routes, compiled-support metadata, shared-core plan publication and
-original-model launch witnesses remain open, so phase 0b is not complete.
+grouping rule is explicit in the same C17 planner. Its next slice also selects
+the existing mHC and KDA low-rank decode projection paths from exact admitted
+types and shapes. Other specialized routes, compiled-support metadata,
+shared-core plan publication and original-model launch witnesses remain open,
+so phase 0b is not complete.
 
 Actuator's telemetry projections, publication and metric registration now
 reside in `src/http/telemetry.c`, rather than the libuv transport file. The
