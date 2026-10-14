@@ -255,6 +255,10 @@ independent review and five-FD closure. Its raw-ID and Chat inputs differ, so
 it does not prove bench/server output-ID parity or task quality. The CUDA
 owner's corrections and separate integration remain open; E is not closed as
 a whole. The phase-end Q2 corpus-walk performance check has not started.
+For future `.157` coordination, the owner places Strix Point on `.161` and
+Qwen DGX Spark on `.158`; this does not identify the historical Qwen
+compatibility process. The GLM declaration exception remains in force only
+while its agent is off, as documented in [coordination](../COORDINATION.md).
 
 As of October 14, packages **A, B, C and D are closed; E and F remain open**.
 D's bounded boundary is the common C17 request state and event-loan policy,

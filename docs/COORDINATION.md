@@ -1,5 +1,18 @@
 # DS4 / synapse-lie coordination
 
+## Current owner hosts for phase E — October 14, 2026
+
+The owner confirms that Strix Point uses `.161` and the Qwen DGX Spark owner
+uses `.158`. Neither of those processes is a `.157` GPU peer for the GLM
+phase-E functional window. The earlier references to a separate "Qwen
+compatibility" owner are historical; this host clarification does not establish
+its current state or grant any future `.157` window. The GLM agent is currently
+off, and the owner's exception to its separate EXACT NON USE declaration lasts
+until further notice. Every new `.157` job still needs its own frozen scope,
+all five original FDs before stage, and fresh registry, KFD, model and
+ownership checks. The completed phase-E witness and its release are recorded
+in [the validation receipt](development/validation/glm53-phase-e-integrated-2026-10-14.json).
+
 ## Root windows closed after owner stop and prefill recheck — October 9, 2026
 
 The owner requests Terminal Bench termination, an unchanged Q2 prefill check,
