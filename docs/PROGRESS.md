@@ -1,6 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Stored Chat visibility is checked once per list walk — October 14, 2026
+
+The retained-record store now expires completed entries once before the Chat
+list walk and exposes the visibility of each pinned record. The stored
+lifecycle no longer repeats ID and HTTP-list searches for every item. The
+existing oldest-first default, explicit descending order, pagination and
+deleted-record hiding remain intact. Four focused HTTP contracts pass in
+Release and ASan/UBSan, including a two-record descending-order and deletion
+case. Actual build/test exits, including the initial test correction, are in
+local `evidence/stored-visible-list-20261014/validation.json`.
+
+A direct private-loopback Release ABBA with 50 stored fixture records and 100
+list requests per arm measures baseline `e452f421` versus this change at
+839.612 -> 793.768 microseconds median, then 884.355 -> 827.038 in the
+replica. This is a CPU fixture and shows a repeatable list-endpoint cost
+reduction, not a Q2 inference-throughput gain. This is the first source slice
+since the matched `corpus-walk-v2` checkpoint below.
+
 ## Matched checkpoint after stored metadata and Chat-list ownership — October 14, 2026
 
 The two-slice checkpoint keeps the authoritative historical `corpus-walk-v2`:
@@ -38,7 +56,7 @@ No later GPU window is granted by this checkpoint.
 
 ## Stored Chat list follows the record owner — October 14, 2026
 
-The stored lifecycle now constructs the newest-first list of visible Chat
+The stored lifecycle now constructs the oldest-first list of visible Chat
 completions from its owned record chain. The OpenAI route applies the existing
 pagination and sends the response without walking another module's mutable
 record list. The list function returns an owned JSON array and reports

@@ -42,16 +42,13 @@ json_object *lie_http_stored_chat_list(server *s) {
   json_object *items = json_object_new_array();
   if (!items)
     return NULL;
+  lie_records_expire(s->records, (int64_t)time(NULL));
   for (stored_request *r = s->stored; r; r = r->next) {
-    if (r->responses)
+    if (r->responses || !lie_record_visible(r->record))
       continue;
-    lie_record_view view;
-    lie_record_snapshot(r->record, &view);
-    if (lie_http_stored_find(s, view.id, false)) {
-      json_object *item = lie_http_stored_object(r);
-      if (item)
-        json_object_array_add(items, item);
-    }
+    json_object *item = lie_http_stored_object(r);
+    if (item)
+      json_object_array_add(items, item);
   }
   json_object *ordered = json_object_new_array();
   if (!ordered) {

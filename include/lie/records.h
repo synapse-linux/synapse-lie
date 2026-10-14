@@ -28,6 +28,10 @@ lie_record *lie_records_insert(lie_records *, const char *id, int64_t created,
                                const lie_core_request *, size_t instructions,
                                bool background);
 lie_record *lie_records_get(lie_records *, const char *id, int64_t now);
+/* On the owning reactor, expire completed records once before a list walk;
+ * visibility can then be read in O(1) from a pinned record. */
+void lie_records_expire(lie_records *, int64_t now);
+bool lie_record_visible(const lie_record *);
 bool lie_records_delete(lie_records *, const char *id);
 void lie_record_release(lie_record *);
 bool lie_record_charge(lie_record *,size_t bytes); /* Additional retained client projection. */

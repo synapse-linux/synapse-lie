@@ -51,8 +51,10 @@ that view without owning transport state or including the connection layout.
 lookup, background timeout, expiry and shutdown retirement on the same libuv
 loop. `server.c` supplies the timer's monotonic timestamp and initiates
 shutdown; it does not decide when to cancel or dispose a retained record.
-It also builds the newest-first visible Chat completion list from its owned
-record chain; the OpenAI route only applies wire pagination and writes it.
+It also builds the oldest-first visible Chat completion list from its owned
+record chain. The record store expires completed entries once before this walk;
+each pinned record then supplies its visibility directly. The OpenAI route
+only applies wire pagination and writes it.
 After the connection handles close, the same module detaches the foreground
 and either starts background polling, cancels a job that cannot start, or
 disposes it during server shutdown.

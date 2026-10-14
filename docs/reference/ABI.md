@@ -1,5 +1,11 @@
 # Experimental transitional execution ABI 6
 
+The C17 retained-record API now provides additive owner-reactor calls
+`lie_records_expire` and `lie_record_visible` for a single visibility pass
+before a stored-list walk. Record layouts and existing executor/request ABI
+versions are unchanged; callers must keep a record reference while reading
+visibility and must not use these calls from another thread.
+
 The current source uses executor ABI 6, core request ABI 11 and Qwen chat
 rendering ABI 2. `lie_tool_argument` adds `name_bytes` and `value_bytes`:
 nonzero lengths describe exact borrowed spans, including decoded NUL in names

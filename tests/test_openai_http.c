@@ -1043,6 +1043,38 @@ int main(int argc, char **argv) {
                   chat_id),
       "filtered completion list");
   json_object_put(j);
+  r = chat(",\"store\":true,\"metadata\":{\"task\":\"second\"}");
+  j = json_transfer(api, "/chat/completions", "POST", nb_encoded(r), 200);
+  char *second_id = strdup(json_object_get_string(field(j, "id")));
+  require(second_id != NULL, "second stored id");
+  json_object_put(j);
+  json_object_put(r);
+  j = json_transfer(api, "/chat/completions?model=cpu-test-fixture&order=desc&limit=2",
+                    "GET", NULL, 200);
+  json_object *chat_list = field(j, "data");
+  require(json_object_array_length(chat_list) == 2 &&
+              !strcmp(json_object_get_string(field(
+                          json_object_array_get_idx(chat_list, 0), "id")),
+                      second_id) &&
+              !strcmp(json_object_get_string(field(
+                          json_object_array_get_idx(chat_list, 1), "id")),
+                      chat_id),
+          "stored list descending order");
+  json_object_put(j);
+  char second_path[256];
+  snprintf(second_path, sizeof(second_path), "/chat/completions/%s", second_id);
+  j = json_transfer(api, second_path, "DELETE", NULL, 200);
+  json_object_put(j);
+  free(second_id);
+  j = json_transfer(api, "/chat/completions?model=cpu-test-fixture&order=desc&limit=2",
+                    "GET", NULL, 200);
+  chat_list = field(j, "data");
+  require(json_object_array_length(chat_list) >= 1 &&
+              !strcmp(json_object_get_string(field(
+                          json_object_array_get_idx(chat_list, 0), "id")),
+                      chat_id),
+          "deleted record hidden from stored list");
+  json_object_put(j);
   j = json_transfer(api, "/chat/completions?model=missing", "GET", NULL, 200);
   require(!json_object_array_length(field(j, "data")), "empty model filter");
   json_object_put(j);

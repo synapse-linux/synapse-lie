@@ -89,7 +89,9 @@ void lie_records_destroy(lie_records *s) {
   }
   free(s);
 }
-static void expire(lie_records *s, int64_t now) {
+void lie_records_expire(lie_records *s, int64_t now) {
+  if (!s)
+    return;
   lie_record *r = s->first;
   while (r) {
     lie_record *next = r->next;
@@ -101,10 +103,13 @@ static void expire(lie_records *s, int64_t now) {
     r = next;
   }
 }
+bool lie_record_visible(const lie_record *r) {
+  return r && r->visible;
+}
 lie_record *lie_records_get(lie_records *s, const char *id, int64_t now) {
   if (!s || !id)
     return NULL;
-  expire(s, now);
+  lie_records_expire(s, now);
   for (lie_record *r = s->first; r; r = r->next)
     if (r->visible && !strcmp(r->id, id)) {
       ++r->refs;
@@ -131,7 +136,7 @@ lie_record *lie_records_insert(lie_records *s, const char *id, int64_t created,
   if (!s || !id || !*id || strlen(id) > 128 || !input ||
       input->kind != LIE_INPUT_MESSAGES || instructions > input->chat.count)
     return NULL;
-  expire(s, created);
+  lie_records_expire(s, created);
   if (s->count >= s->options.max_records)
     return NULL;
   for (lie_record *r = s->first; r; r = r->next)
