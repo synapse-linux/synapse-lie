@@ -10269,3 +10269,36 @@ five-FD release SHA256 is
 The external checker passed two empty owned-process/KFD scans, unchanged
 model metadata, free ports and reacquisition/release of all five original
 locks. Evidence is in `evidence/http-telemetry-owner-20261014/`.
+
+## 2026-10-14: metric schema registration separated from publication
+
+Source commit `e6bbf598` moves the C17 metric definitions and registration
+from `telemetry.c` into `telemetry_registration.c`. Runtime snapshots,
+throughput publication and Actuator projection remain in `telemetry.c`; the
+labels used by registration and projection have one private declaration.
+The registration body is byte-identical to its parent after the label renames.
+The metric registry, telemetry state and libuv lifetime are unchanged.
+
+Release and ASan/UBSan builds passed the focused `metrics` and
+`http-protocol-routes` CTests. The direct HTTP management/monitor suite also
+passed in both builds, including Actuator metrics, Prometheus subset validation,
+concurrent requests and shutdown with active parsers. These are CPU/no-model
+checks, not original-weight inference evidence.
+
+The end-of-delivery Q2 `corpus-walk-v2` again used the same saved historic and
+selected binaries, exact physical 2K/4K/6K/8K inputs, C1 AR,
+chunk2048/TG128, zero cache and ABBA order. Independent artifact/hash and
+output-ID review passed. Historic PP medians were 1555.382, 1427.883,
+1408.938 and 1415.838 tok/s; selected medians were 1489.676, 1356.886,
+1359.627 and 1354.149 tok/s. Selected gaps were −4.22%, −4.97%, −3.50%
+and −4.36%; TG remained near 27.8 tok/s. Both saved binaries predate this
+telemetry edit, so the checkpoint documents the existing model gap and does
+not measure a causal performance effect of the source split.
+
+Strong closure SHA256 is
+`f80dfecd3d04fbe03f0a0ce87cb62f17d9657f8e939f6980bee9bcfb8d43cdbd`;
+five-FD release SHA256 is
+`49b1c2be5770b22d3c2910f768fe82f69358735ab913b035cc161d15efa1207c`.
+The external checker passed two empty owned-process/KFD scans, unchanged
+model metadata, free ports and reacquisition/release of all five original
+locks. Evidence is in `evidence/http-telemetry-registration-20261014/`.

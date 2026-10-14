@@ -394,7 +394,10 @@ rejection, connection, timer and worker events from the libuv transport. It
 now receives a narrow synchronous borrowed view through
 `src/http/telemetry_bridge.c`; the telemetry implementation and bridge no
 longer include the private `server` layout. The owner in `server.c` constructs
-the borrowed view. The remaining OpenAI, Actuator and request-transport
+the borrowed view. Metric schema registration and its label vocabulary now
+live in `telemetry_registration.c`, separate from runtime snapshots and
+publication in `telemetry.c`; the registry and state lifetime are unchanged.
+The remaining OpenAI, Actuator and request-transport
 modules still use `server_internal.h`, so shrinking that header remains open.
 
 Shared response and error projection now lives in `src/http/response.c` for
