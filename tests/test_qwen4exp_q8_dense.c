@@ -444,6 +444,12 @@ int main(void) {
         }
     if(ok)ok=run_case(17u,1u,0u,6144u,6144u,1u,FULL_SIGNED_Q8,
         stream,LIE_CUDA_QMM_DECODE);
+    /* Paired stages must retain short-pipeline and odd-group fallback cases,
+     * including strided activation loads and both output boundaries. */
+    for(unsigned f32=0;f32<2u&&ok;++f32)
+        for(unsigned width=32u;width<=96u&&ok;width+=32u)
+            ok=run_case(1u,f32,0u,width,width+1u,0u,FULL_SIGNED_Q8,
+                stream,LIE_CUDA_QMM_DECODE);
     use_packed_profile=0u;
     const int sync_ok = cuda_ok(cudaStreamSynchronize(stream), "final synchronize");
     const int destroy_ok = cuda_ok(cudaStreamDestroy(stream), "destroy stream");

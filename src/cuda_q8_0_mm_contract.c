@@ -4,6 +4,14 @@
 #include <limits.h>
 #include <stdio.h>
 
+uint32_t lie_cuda_q8_0_paired_stage_enabled(void) {
+#ifdef LIE_Q8_PAIRED_STAGE_CANDIDATE
+    return 1u;
+#else
+    return 0u;
+#endif
+}
+
 static lie_status invalid(lie_error *e,const char *message) {
     if(e)snprintf(e->message,sizeof(e->message),"%s",message);
     return LIE_INVALID;

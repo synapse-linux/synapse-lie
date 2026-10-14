@@ -17,6 +17,8 @@ typedef enum {
     LIE_CUDA_Q8_PACK_SOURCE_TILE=1
 } lie_cuda_q8_pack_layout;
 lie_cuda_q8_pack_layout lie_cuda_q8_0_pack_layout(void);
+/* Linked diagnostic: two K32 groups/stage on supported packed decode. */
+uint32_t lie_cuda_q8_0_paired_stage_enabled(void);
 typedef struct {
     uint32_t padded_n;
     uint64_t code_bytes,scale_bytes;

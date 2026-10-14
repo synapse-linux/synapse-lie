@@ -1,5 +1,14 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark paired-Q8 r40 retired — October 14, 2026
+
+Plan9d403a5a4a8f8d8799aee7c55d0fe2d505768eb03c09da86cd9e936695ce2741
+freezes the4c6d5b4b working-tree kernel patch by full source manifest. Both
+CUDA builds, numerical suites and fixed2048/TG256 warmup1/trials3 model arms
+complete; runner0/postflight0. Original .158 lease released, owned processes/
+containers absent, compute clients empty, model stat unchanged in two scans.
+No .156/.157 access, deployment or future reservation. Raw evidence retained.
+
 ## Dedicated Spark selected-path profile r39 retired — October 14, 2026
 
 Plan7c92bf9e18d9e00a1643cea36ae4afc53d4251f05315bc34ea0fae5b3f410794

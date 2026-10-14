@@ -682,14 +682,14 @@ static lie_status launch_wide_prefill(const lie_cuda_q8_0_mm_args *a,lie_cuda_sp
 /* Source K32 staging is independent of prefill. Retain the preceding K64
  * implementation as the numeric baseline and for the legacy local split-K
  * fallback, whose warp arrangement is distinct from source cross-CTA decode. */
-template<unsigned BM,bool OUTPUT_F32,bool GUARDED,bool ASYNC_X,bool PACKED=false>
+template<unsigned BM,bool OUTPUT_F32,bool GUARDED,bool ASYNC_X,bool PACKED=false,unsigned GROUPS=1u>
 static lie_status launch_k32_decode(const lie_cuda_q8_0_mm_args *a,lie_cuda_span guard,
     const lie_cuda_q8_0_mm_sizes &sizes,lie_error *e,bool allow_cluster) {
-    using G=lie_qwen4exp_q8_decode::geometry<BM,PACKED>;
+    using G=lie_qwen4exp_q8_decode::geometry<BM,PACKED,GROUPS>;
     const uint32_t split=sizes.partials_bytes?sizes.split_k:1u;
     const dim3 grid(sizes.grid_n,sizes.grid_m,split);
     if constexpr(BM<=64u)if(allow_cluster&&split>1u&&split<=8u) {
-        auto kernel=lie_qwen4exp_q8_decode::kernel<BM,OUTPUT_F32,GUARDED,ASYNC_X,true,PACKED>;
+        auto kernel=lie_qwen4exp_q8_decode::kernel<BM,OUTPUT_F32,GUARDED,ASYNC_X,true,PACKED,GROUPS>;
         cudaLaunchConfig_t config;cudaLaunchAttribute attribute;bool eligible=false;
         cudaError_t code=lie_spark_cluster::prepare(kernel,grid,dim3(G::THREADS),G::SMEM,
             static_cast<cudaStream_t>(a->stream),split,config,attribute,eligible);
@@ -704,7 +704,7 @@ static lie_status launch_k32_decode(const lie_cuda_q8_0_mm_args *a,lie_cuda_span
             PACKED?((a->n+63u)&~63u):0u,
             GUARDED?static_cast<const unsigned *>(guard.data):nullptr),e);
     }
-    lie_qwen4exp_q8_decode::kernel<BM,OUTPUT_F32,GUARDED,ASYNC_X,false,PACKED><<<
+    lie_qwen4exp_q8_decode::kernel<BM,OUTPUT_F32,GUARDED,ASYNC_X,false,PACKED,GROUPS><<<
         grid,G::THREADS,G::SMEM,static_cast<cudaStream_t>(a->stream)>>>(
         static_cast<const __nv_bfloat16 *>(a->x.data),static_cast<const uint8_t *>(a->weights.data),
         static_cast<const uint8_t *>(a->packed_codes.data),
@@ -727,6 +727,15 @@ static lie_status launch_k32_decode(const lie_cuda_q8_0_mm_args *a,lie_cuda_span
 template<unsigned BM,bool OUTPUT_F32,bool GUARDED,bool ASYNC_X>
 static lie_status launch_k32_selected(const lie_cuda_q8_0_mm_args *a,lie_cuda_span guard,
     const lie_cuda_q8_0_mm_sizes &sizes,lie_error *e,bool allow_cluster) {
+#ifdef LIE_Q8_PAIRED_STAGE_CANDIDATE
+    if constexpr(BM==16u) {
+        const unsigned split=sizes.partials_bytes?sizes.split_k:1u;
+        if(a->mode==LIE_CUDA_QMM_DECODE&&a->packed_codes.data&&
+           ((a->k/32u)/split)%2u==0u)
+            return launch_k32_decode<BM,OUTPUT_F32,GUARDED,ASYNC_X,true,2u>(
+                a,guard,sizes,e,allow_cluster);
+    }
+#endif
     return a->packed_codes.data?
         launch_k32_decode<BM,OUTPUT_F32,GUARDED,ASYNC_X,true>(a,guard,sizes,e,allow_cluster):
         launch_k32_decode<BM,OUTPUT_F32,GUARDED,ASYNC_X,false>(a,guard,sizes,e,allow_cluster);

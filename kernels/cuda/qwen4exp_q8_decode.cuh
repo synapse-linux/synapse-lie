@@ -14,10 +14,10 @@
 
 namespace lie_qwen4exp_q8_decode {
 using B=__nv_bfloat16;
-template<unsigned BM,bool PACKED=false> struct geometry {
+template<unsigned BM,bool PACKED=false,unsigned GROUPS=1u> struct geometry {
     static constexpr unsigned K=32u,N=64u,THREADS=128u,STAGES=4u;
     static constexpr unsigned MT=BM/16u,NT=2u,X=BM*K*sizeof(B);
-    static constexpr unsigned RAW_ROW=36u,W=PACKED?N*34u:N*RAW_ROW,STAGE=X+W;
+    static constexpr unsigned RAW_ROW=36u,W=PACKED?N*34u:N*RAW_ROW,GROUP_BYTES=X+W,STAGE=GROUPS*GROUP_BYTES;
     static constexpr unsigned PARTIALS=MT*NT*4u*THREADS*sizeof(float);
     static constexpr unsigned SMEM=STAGES*STAGE>PARTIALS?STAGES*STAGE:PARTIALS;
 };
@@ -110,33 +110,48 @@ __device__ __forceinline__ uint2 origin(unsigned m,unsigned n,unsigned k) {
     return make_uint2((first+(unsigned)(offset%height))*BM,(unsigned)(offset/height)*64u);
 }
 
-template<unsigned BM,bool F32,bool GUARDED,bool ASYNC_X,bool CLUSTER,bool PACKED=false>
+template<unsigned BM,bool F32,bool GUARDED,bool ASYNC_X,bool CLUSTER,bool PACKED=false,unsigned GROUPS=1u>
 __global__ void __launch_bounds__(128) kernel(const B *__restrict__ x,
     const uint8_t *__restrict__ weights,const uint8_t *__restrict__ codes,
     const uint16_t *__restrict__ scales,void *__restrict__ out,float *__restrict__ partials,
     unsigned m,unsigned n,unsigned k,unsigned stride,unsigned split_k,
     unsigned padded_n,const unsigned *__restrict__ guard) {
     if constexpr(GUARDED)if(*guard)return;
-    using G=geometry<BM,PACKED>;
+    using G=geometry<BM,PACKED,GROUPS>;
     extern __shared__ __align__(128) unsigned char buffer[];
     const unsigned tid=threadIdx.x,lane=tid&31u,warp=tid>>5u;
     const uint2 at=origin<BM>(m,n,k);
     const unsigned m0=at.x,n0=at.y,slice=blockIdx.z;
     const unsigned per=(k/32u)/split_k,first=slice*per;
+    const unsigned iterations=per/GROUPS;
     float acc[G::MT][G::NT][4]={};
+    // Pair independent K32 groups in one stage. Each group keeps its own
+    // scale and original MMA/FMA order. Two commits per paired stage stay
+    // within the hardware's eight outstanding cp.async groups.
     #pragma unroll
     for(unsigned s=0;s<G::STAGES-1u;++s) {
-        if(s<per)load_stage<BM,ASYNC_X,PACKED>(buffer+s*G::STAGE,x,weights,
-            codes,scales,padded_n,m,n,k,stride,m0,n0,first+s,tid);
-        else qmm_frag::commit();
+        #pragma unroll
+        for(unsigned g=0;g<GROUPS;++g) {
+            if(s<iterations)load_stage<BM,ASYNC_X,PACKED>(
+                buffer+s*G::STAGE+g*G::GROUP_BYTES,x,weights,codes,scales,
+                padded_n,m,n,k,stride,m0,n0,first+s*GROUPS+g,tid);
+            else qmm_frag::commit();
+        }
     }
-    for(unsigned it=0;it<per;++it) {
-        qmm_frag::wait<G::STAGES-2u>();__syncthreads();
+    for(unsigned it=0;it<iterations;++it) {
+        qmm_frag::wait<(G::STAGES-2u)*GROUPS>();__syncthreads();
         const unsigned next=it+G::STAGES-1u;
-        if(next<per)load_stage<BM,ASYNC_X,PACKED>(buffer+(next%G::STAGES)*G::STAGE,
-            x,weights,codes,scales,padded_n,m,n,k,stride,m0,n0,first+next,tid);
-        else qmm_frag::commit();
-        const unsigned char *p=buffer+(it%G::STAGES)*G::STAGE;
+        #pragma unroll
+        for(unsigned g=0;g<GROUPS;++g) {
+            if(next<iterations)load_stage<BM,ASYNC_X,PACKED>(
+                buffer+(next%G::STAGES)*G::STAGE+g*G::GROUP_BYTES,x,weights,
+                codes,scales,padded_n,m,n,k,stride,m0,n0,first+next*GROUPS+g,tid);
+            else qmm_frag::commit();
+        }
+        #pragma unroll
+        for(unsigned g=0;g<GROUPS;++g) {
+        const unsigned group=first+it*GROUPS+g;
+        const unsigned char *p=buffer+(it%G::STAGES)*G::STAGE+g*G::GROUP_BYTES;
         const unsigned char *raw=p+G::X;
         const uint64_t row_bytes=(uint64_t)(k/32u)*34u;
         float dot[G::MT][G::NT][4];
@@ -154,7 +169,7 @@ __global__ void __launch_bounds__(128) kernel(const B *__restrict__ x,
                 const unsigned row=warp*16u+j*8u+(lane>>2u);
                 const unsigned offset=PACKED?0u:n0+row<n?
                     (uintptr_t)(weights+(uint64_t)(n0+row)*row_bytes+
-                    (uint64_t)(first+it)*34u)&2u:0u;
+                    (uint64_t)group*34u)&2u:0u;
                 const int8_t *v=PACKED?
                     reinterpret_cast<const int8_t *>(raw+row*32u+kt*16u+(lane&3u)*2u):
                     reinterpret_cast<const int8_t *>(raw+row*G::RAW_ROW+offset+2u+
@@ -186,7 +201,7 @@ __global__ void __launch_bounds__(128) kernel(const B *__restrict__ x,
                         raw+G::N*32u+(col+e)*2u));
                 else {
                     const unsigned offset=n0+col+e<n?(uintptr_t)(weights+(uint64_t)(n0+col+e)*row_bytes+
-                        (uint64_t)(first+it)*34u)&2u:0u;
+                        (uint64_t)group*34u)&2u:0u;
                     scale[e]=__half2float(*reinterpret_cast<const __half *>(raw+(col+e)*G::RAW_ROW+offset));
                 }
             }
@@ -196,6 +211,7 @@ __global__ void __launch_bounds__(128) kernel(const B *__restrict__ x,
                 #pragma unroll
                 for(unsigned e=0;e<4u;++e)
                     acc[i][j][e]=__fmaf_rn(dot[i][j][e],e&1u?scale1:scale0,acc[i][j][e]);
+        }
         }
     }
     qmm_frag::wait<0>();__syncthreads();

@@ -54,6 +54,12 @@ if(LIE_DS4_IQ2_EXPANDED_CANDIDATE)
   set_property(SOURCE tools/cuda-bench-qwen4exp.c
     APPEND PROPERTY COMPILE_DEFINITIONS LIE_DS4_IQ2_EXPANDED_CANDIDATE=1)
 endif()
+# Paired independent K32 staging, decode-only diagnostic; original path retained.
+option(LIE_Q8_PAIRED_STAGE_CANDIDATE "Qualify paired K32 Q8 decode staging" OFF)
+if(LIE_Q8_PAIRED_STAGE_CANDIDATE)
+  set_property(SOURCE kernels/cuda/q8_0_mm.cu src/cuda_q8_0_mm_contract.c
+    APPEND PROPERTY COMPILE_DEFINITIONS LIE_Q8_PAIRED_STAGE_CANDIDATE=1)
+endif()
 # Spark exponent/subtract pair transport adapted to signed Q8; qualification only.
 if(LIE_Q8_NATIVE_PAIR_CANDIDATE)
   set_property(SOURCE kernels/cuda/q8_0_mm.cu tools/cuda-bench-qwen4exp.c

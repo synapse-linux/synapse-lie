@@ -714,6 +714,14 @@ staging and dominant weight feeding; broad matvec/source-tile regressions remain
 retained and must not be retested unchanged. Prefill still spends998.435 ms
 in IQ2 gate/up and185.853 in Q2 down for2048 tokens. See R39 analysis.
 
+R40 implements and qualifies paired independent K32 staging inside the selected
+Q8 kernel: original scales and FMA order, two groups per stage, odd-group/raw/
+prefill fallbacks retained. Both CUDA oracle suites pass; fixed2048 full-model
+comparison preserves all IDs and both frontier hashes but TG27.820→27.731
+(−0.32%) shows no benefit. PP1120.160→1125.082 is an unchanged-path variation.
+The candidate remains diagnostic OFF; earlier GDN/HC defaults remain selected.
+No SP checkbox or target changes. See R40 analysis and SP07 progress record.
+
 Historical corrected-GDN profile (same fixed2K geometry, prior selected paths): decode38.938 ms/token
 wall,37.802 ms GPU-event union,1.136 ms outside. Largest sections: Q8 GDN
 input6.778, routed/shared MoE7.752, HC projections5.939 ms/token; prefill expert

@@ -4,6 +4,7 @@
 #ifdef LIE_BENCH_QWEN4EXP_CUDA
 #include "lie/cuda_qwen4exp_executor.h"
 #include "lie/cuda_qwen4exp_linear.h"
+#include "lie/cuda_q8_0_mm.h"
 #include "qwen4exp-profile.inc"
 #endif
 #include "lie/prefill.h"
@@ -135,6 +136,7 @@ static bool open_model(const struct config *c,unsigned context,unsigned users,li
     num(p,"ds4_cublas_prefill",lie_cuda_qwen4exp_ds4_dense_prefill_enabled());
     num(p,"ds4_gdn_prefill",lie_cuda_gdn_ds4_prefill_enabled());
     num(p,"ds4_gdn_decode",lie_cuda_gdn_ds4_decode_enabled());
+    num(p,"q8_paired_stage",lie_cuda_q8_0_paired_stage_enabled());
     num(p,"packed_joint_decode_bytes",(int64_t)weight_sizes.packed_joint_decode_bytes);
     num(p,"fp8_prefill_budget_bytes",(int64_t)policy.fp8_prefill_budget);
     num(p,"ple_read_ahead",policy.ple_read_ahead);num(p,"io_workers",policy.io_workers);

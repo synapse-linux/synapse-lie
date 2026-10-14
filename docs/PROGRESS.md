@@ -2,6 +2,31 @@
 
 # Development progress
 
+## SP07 paired K32 staging qualified but not promoted — October 14, 2026
+
+R39's dominant selected Q8 projections motivated a paired-group staging
+adaptation in `qwen4exp_q8_decode.cuh`. It retains the Spark/TensorFold K32
+fragment arithmetic and source Q8 code/scale bytes, but loads two independent
+groups per ring-buffer stage. Scale application/FMA order stays per original
+K32 group; only wait/barrier frequency changes. Four paired stages use up to
+eight committed async-copy groups. Decode BM16 with packed planes and an even
+number of groups per split is eligible; odd/short unsupported splits, raw
+weights and prefill retain the original single-group path. No model conversion.
+The internal OFF-by-default build diagnostic is reported by both clients and
+included in the executor cache identity.
+
+R40 passes CUDA builds and both ON/OFF numeric suites:136 decode oracles,
+27 packed cases,11 prefill cases and65536 signed-pair patterns, including newly
+added packed K32/K64/K96 short/odd pipeline cases with strided activations and
+both output types. Host Q8 contract passes normally and under ASan/UBSan (LSan
+disabled). Full original-model physical2048/chunk2048/KV8/TG256 comparison,
+one warmup/three trials per arm, keeps all output IDs plus both frontier hashes
+identical. Candidate PP1125.082/TG27.731 versus control1120.160/27.820 tok/s:
+PP+0.44% on the unchanged prefill, TG−0.32%; no appreciable benefit. Retain the
+candidate OFF and the accepted GDN/HC decode defaults ON. No further unchanged
+paired-stage benchmark is justified. Source and both variants are preserved.
+Evidence: `evidence/qwen38-q8-paired-stage-20261014-r40/analysis.json`.
+
 ## SP07/SP11/SP16 selected-path section profile — October 14, 2026
 
 R39 profiles the unchanged hash-verified R38 candidate once through the public
