@@ -53,7 +53,9 @@ credit order are unchanged. Measured host-control cost and the original-model
 performance gate still keep phase 4 open. Queue timing,
 pending cache capture, shutdown/cancel/failure gating, RAM/SSD restore,
 sequence preparation and steering now have explicit continue/wait/progress
-transitions inside the one owner. This does not add a scheduler or per-token
+transitions inside the one owner. Prefill now separates frontier selection,
+numerical dispatch/timing and completion/cache capture while retaining one
+owner and the original order. This does not add a scheduler or per-token
 callback.
 
 Phase 3 progress: the server and native core bench now use one C17 loop-option

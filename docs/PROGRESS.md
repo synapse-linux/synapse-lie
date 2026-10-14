@@ -745,6 +745,16 @@ This branch and the Q2 recovery worktree have different numerical sources, so
 the phase-4 measurement gate needs the integrated Q2 source, a GPU-capable
 local binary and a coordinated original-Q2 window.
 
+Prefill frontier selection now calls distinct numerical dispatch/timing and
+completion/cache-capture operations. Dispatch still records the executor call
+before publishing attention diagnostics; completion still refreshes steering
+before checking cold, continued and prompt capture frontiers. Both builds pass.
+Twenty focused core contracts pass in normal and ASan/UBSan builds; after a
+format-only cleanup, five direct prefill/cache contracts pass again in each.
+Three HTTP state/stop/stored-request contracts also pass in both builds.
+Local exits are in `evidence/core-prefill-boundaries-20261014/result.json`.
+The original-Q2 phase gate remains outstanding.
+
 ## Q2 refactoring performance investigation — October 14, 2026
 
 The original-weight checkpoint now uses the historical `corpus-walk-v2`
