@@ -9,6 +9,7 @@
 #include "lie/prefill.h"
 #include "../src/models/glm53/batch_internal.h"
 #include "../src/models/glm53/matrix_plan.h"
+#include "../src/models/glm53/session_internal.h"
 #include <pthread.h>
 #include <signal.h>
 #include <stdio.h>
@@ -35,6 +36,8 @@ static struct lie_gguf_catalog catalog;
 static const lie_glm53_info info={.vocab=8,.all_weights_bytes=123456,.ar_ready=1,.mtp_ready=1};
 static unsigned checks,steps,opens,closes,live_sessions,tokenizer_calls;
 static uint32_t session_open_chunk,mtp_session_open_chunk;
+static unsigned catalog_resolutions,model_admissions,resolved_session_opens;
+static lie_glm53_matrix_catalog admitted_catalog;
 static unsigned prefill_steps,decode_steps;
 static unsigned greedy_steps,lazy_logit_reads;
 static unsigned prefill_calls;
@@ -56,7 +59,8 @@ lie_status lie_glm53_tokenizer_open(const lie_gguf_catalog *c,lie_glm53_tokenize
 }
 void lie_glm53_tokenizer_close(lie_glm53_tokenizer **p){if(p)*p=NULL;}
 lie_status lie_glm53_model_admit(lie_gguf_catalog **c,lie_glm53_model **out,lie_error *e){
-    (void)e;CHECK(c && *c==&catalog);*c=NULL;*out=&weights;return LIE_OK;
+    (void)e;CHECK(c && *c==&catalog);*c=NULL;*out=&weights;
+    ++model_admissions;return LIE_OK;
 }
 void lie_glm53_model_close(lie_glm53_model **p){if(p)*p=NULL;}
 const lie_glm53_info *lie_glm53_model_info(const lie_glm53_model *m){CHECK(m==&weights);return &info;}
@@ -77,6 +81,8 @@ lie_status lie_glm53_matrix_catalog_from_model(const lie_glm53_model *m,
     }
     out->kda_qkv_grouped=profile->kda_qkv_group_enabled &&
         profile->qwen_decode_enabled;
+    admitted_catalog=*out;
+    ++catalog_resolutions;
     return LIE_OK;
 }
 lie_status lie_glm53_state_plan(const lie_glm53_model *m,uint32_t context,lie_glm53_state_capacity *p,lie_error *e){
@@ -119,6 +125,15 @@ lie_status lie_glm53_session_open_mtp_with_prefill_chunk(const lie_glm53_model *
     uint32_t context,uint32_t chunk,lie_glm53_session **out,lie_error *e){
     mtp_session_open_chunk=chunk;
     return lie_glm53_session_open_mtp(m,context,out,e);
+}
+lie_status lie_glm53_session_open_resolved(const lie_glm53_model *m,
+    const lie_glm53_matrix_catalog *resolved,uint32_t context,uint32_t chunk,
+    bool mtp,lie_glm53_session **out,lie_error *e) {
+    CHECK(resolved && !memcmp(resolved,&admitted_catalog,sizeof(*resolved)));
+    CHECK(catalog_resolutions==model_admissions);
+    ++resolved_session_opens;
+    return mtp?lie_glm53_session_open_mtp_with_prefill_chunk(m,context,chunk,out,e):
+        lie_glm53_session_open_with_prefill_chunk(m,context,chunk,out,e);
 }
 lie_status lie_glm53_session_close(lie_glm53_session **s,lie_error *e){
     (void)e;if(!s || !*s)return LIE_OK;free(*s);*s=NULL;++closes;--live_sessions;return LIE_OK;
@@ -524,6 +539,7 @@ int main(void){
     CHECK(!library_stack && !live_sessions && opens==closes+3);
     mtp_contract_tests(&e);
     canonical_policy_contract();
+    CHECK(catalog_resolutions==model_admissions && resolved_session_opens>0);
     CHECK(!live_sessions);
     printf("CPU GLM executor ABI fixture: %u checks pass; literal mock logits, no model forward or GPU access\n",checks);
     return 0;

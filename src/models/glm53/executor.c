@@ -10,6 +10,7 @@
 #include "thread_stack.h"
 #include "batch_internal.h"
 #include "matrix_plan.h"
+#include "session_internal.h"
 #include <math.h>
 #include <pthread.h>
 #include <stdatomic.h>
@@ -60,6 +61,7 @@ static const char *const matrix_role_names[LIE_GLM53_ROLE_COUNT]={
 
 struct lie_model {
     lie_glm53_model *weights;
+    lie_glm53_matrix_catalog matrix_catalog;
     lie_kernel_plan_info kernel_plan;
     lie_glm53_tokenizer *tokenizer;
     lie_model_options options;
@@ -152,17 +154,17 @@ static lie_status bind_kernel_plan(lie_model *m,lie_error *e) {
         LIE_GLM53_QWEN_PROJECTIONS_DECODE,
         LIE_GLM53_BATCH_PREFILL,
         LIE_GLM53_KDA_QKV_DECODE_GROUP};
-    lie_glm53_matrix_catalog catalog;
     lie_status status=lie_glm53_matrix_catalog_from_model(m->weights,
-        &profile,&catalog,e);
+        &profile,&m->matrix_catalog,e);
     if(status!=LIE_OK)return status;
+    const lie_glm53_matrix_catalog *catalog=&m->matrix_catalog;
     lie_kernel_plan_info_init(&m->kernel_plan);
     snprintf(m->kernel_plan.provider,sizeof(m->kernel_plan.provider),"glm53");
     uint64_t hash=UINT64_C(14695981039346656037);
     for(unsigned phase=0;phase<2;++phase)
     for(unsigned role=0;role<LIE_GLM53_ROLE_COUNT;++role) {
-        if(!catalog.valid[role])continue;
-        const lie_glm53_matrix_plan *plan=&catalog.plans[phase][role];
+        if(!catalog->valid[role])continue;
+        const lie_glm53_matrix_plan *plan=&catalog->plans[phase][role];
         lie_kernel_plan_entry *entry=&m->kernel_plan.entries[m->kernel_plan.count++];
         entry->role=role;entry->phase=phase;
         entry->storage_type=plan->gguf_type;
@@ -183,17 +185,17 @@ static lie_status bind_kernel_plan(lie_model *m,lie_error *e) {
         for(unsigned i=0;i<sizeof(facts)/sizeof(facts[0]);++i)
             hash=plan_fingerprint_u32(hash,facts[i]);
     }
-    if(catalog.valid[LIE_GLM53_KDA_Q] && catalog.valid[LIE_GLM53_KDA_K] &&
-       catalog.valid[LIE_GLM53_KDA_V]) {
-        const lie_glm53_matrix_plan *q=&catalog.plans[1][LIE_GLM53_KDA_Q];
+    if(catalog->valid[LIE_GLM53_KDA_Q] && catalog->valid[LIE_GLM53_KDA_K] &&
+       catalog->valid[LIE_GLM53_KDA_V]) {
+        const lie_glm53_matrix_plan *q=&catalog->plans[1][LIE_GLM53_KDA_Q];
         lie_kernel_plan_entry *entry=&m->kernel_plan.entries[m->kernel_plan.count++];
         entry->role=UINT32_MAX;entry->phase=1;entry->k=q->k;entry->m=q->m;
         entry->experts=1;
-        entry->selected_variant=catalog.kda_qkv_grouped?
+        entry->selected_variant=catalog->kda_qkv_grouped?
             GLM53_MATRIX_KDA_QKV_GROUP:GLM53_MATRIX_GENERIC;
         entry->requested=profile.kda_qkv_group_enabled && profile.qwen_decode_enabled;
         entry->compiled=true;
-        entry->fallback_reason=catalog.kda_qkv_grouped?GLM53_MATRIX_SELECTED:
+        entry->fallback_reason=catalog->kda_qkv_grouped?GLM53_MATRIX_SELECTED:
             entry->requested?GLM53_MATRIX_GROUP_INELIGIBLE:
             GLM53_MATRIX_PROFILE_DISABLED;
         snprintf(entry->name,sizeof(entry->name),"kda.qkv.group");
@@ -461,11 +463,9 @@ lie_status lie_sequence_create(lie_model *m, lie_sequence **out, lie_error *e) {
     }
     if(lie_glm53_stack_save(&s->caller_stack)!=0)
         status=fail(e,LIE_BACKEND_FAILED,"Cannot capture GLM caller signal stack");
-    else status=m->mtp?
-        lie_glm53_session_open_mtp_with_prefill_chunk(m->weights,
-            m->options.context_tokens,m->options.prefill_chunk_tokens,&s->session,e):
-        lie_glm53_session_open_with_prefill_chunk(m->weights,
-            m->options.context_tokens,m->options.prefill_chunk_tokens,&s->session,e);
+    else status=lie_glm53_session_open_resolved(m->weights,&m->matrix_catalog,
+        m->options.context_tokens,m->options.prefill_chunk_tokens,m->mtp,
+        &s->session,e);
     if(status!=LIE_OK){
         if(lie_glm53_stack_restore(&s->caller_stack)!=0)
             status=fail(e,LIE_BACKEND_FAILED,"Cannot restore GLM caller signal stack");

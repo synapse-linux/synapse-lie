@@ -3,6 +3,7 @@
 #include "lie/glm53_session.h"
 #include "gpu_internal.h"
 #include "matrix_plan.h"
+#include "session_internal.h"
 #include "phase_policy.h"
 #include <math.h>
 #include <pthread.h>
@@ -157,13 +158,16 @@ static uint64_t phase_clock_ns(void) {
 static uint64_t phase_elapsed_ns(uint64_t start,uint64_t end) {
     return start && end>=start ? end-start : 0;
 }
-static lie_status bind_matrix_plans(lie_glm53_session *s,lie_error *e) {
+static lie_status bind_matrix_plans(lie_glm53_session *s,
+    const lie_glm53_matrix_catalog *resolved,lie_error *e) {
     const lie_glm53_matrix_profile profile={
         LIE_GLM53_QWEN_PROJECTIONS_PREFILL,
         LIE_GLM53_QWEN_PROJECTIONS_DECODE,
         LIE_GLM53_BATCH_PREFILL,
         LIE_GLM53_KDA_QKV_DECODE_GROUP};
-    lie_status status=lie_glm53_matrix_catalog_from_model(s->model,&profile,
+    lie_status status=LIE_OK;
+    if(resolved)s->matrix_catalog=*resolved;
+    else status=lie_glm53_matrix_catalog_from_model(s->model,&profile,
         &s->matrix_catalog,e);
 #if LIE_GLM53_KYOJIN_KDA_DECODE_GROUP
     for(unsigned layer=0;status==LIE_OK && layer<LIE_GLM53_LAYERS;++layer)
@@ -190,7 +194,8 @@ lie_status lie_glm53_session_close(lie_glm53_session **ptr,lie_error *e) {
     free(s);*ptr=NULL;return status;
 }
 static lie_status session_open_mode(const lie_glm53_model *model,uint32_t context,
-    uint32_t prefill_chunk,int mtp,lie_glm53_session **out,lie_error *e) {
+    uint32_t prefill_chunk,int mtp,const lie_glm53_matrix_catalog *resolved,
+    lie_glm53_session **out,lie_error *e) {
     if(!out)return fail(e,LIE_INVALID,"Missing GLM session output");
     *out=NULL;
     if(!context || !prefill_chunk || prefill_chunk>context ||
@@ -208,7 +213,7 @@ static lie_status session_open_mode(const lie_glm53_model *model,uint32_t contex
     s->mtp_enabled=mtp;
     atomic_init(&s->cancelled,0);
     status=lie_gguf_payload_open(lie_glm53_model_catalog(model),&s->payload,e);
-    if(status==LIE_OK)status=bind_matrix_plans(s,e);
+    if(status==LIE_OK)status=bind_matrix_plans(s,resolved,e);
     const uint64_t payload_end=trace?phase_clock_ns():0;
     if(status==LIE_OK)status=lie_glm53_gpu_open(&s->gpu,e);
     const uint64_t gpu_open_end=trace?phase_clock_ns():0;
@@ -393,22 +398,28 @@ static lie_status session_open_mode(const lie_glm53_model *model,uint32_t contex
 lie_status lie_glm53_session_open(const lie_glm53_model *model,uint32_t context,
     lie_glm53_session **out,lie_error *e) {
     const uint32_t chunk=LIE_GLM53_PREFILL_CHUNK4096?4096u:2048u;
-    return session_open_mode(model,context,context<chunk?context:chunk,0,out,e);
+    return session_open_mode(model,context,context<chunk?context:chunk,0,NULL,out,e);
 }
 lie_status lie_glm53_session_open_with_prefill_chunk(
     const lie_glm53_model *model,uint32_t context,uint32_t prefill_chunk,
     lie_glm53_session **out,lie_error *e) {
-    return session_open_mode(model,context,prefill_chunk,0,out,e);
+    return session_open_mode(model,context,prefill_chunk,0,NULL,out,e);
 }
 lie_status lie_glm53_session_open_mtp(const lie_glm53_model *model,uint32_t context,
     lie_glm53_session **out,lie_error *e) {
     const uint32_t chunk=LIE_GLM53_PREFILL_CHUNK4096?4096u:2048u;
-    return session_open_mode(model,context,context<chunk?context:chunk,1,out,e);
+    return session_open_mode(model,context,context<chunk?context:chunk,1,NULL,out,e);
 }
 lie_status lie_glm53_session_open_mtp_with_prefill_chunk(
     const lie_glm53_model *model,uint32_t context,uint32_t prefill_chunk,
     lie_glm53_session **out,lie_error *e) {
-    return session_open_mode(model,context,prefill_chunk,1,out,e);
+    return session_open_mode(model,context,prefill_chunk,1,NULL,out,e);
+}
+lie_status lie_glm53_session_open_resolved(const lie_glm53_model *model,
+    const lie_glm53_matrix_catalog *catalog,uint32_t context,
+    uint32_t prefill_chunk,bool mtp,lie_glm53_session **out,lie_error *e) {
+    if(!catalog)return fail(e,LIE_INVALID,"Missing admitted GLM matrix catalog");
+    return session_open_mode(model,context,prefill_chunk,mtp,catalog,out,e);
 }
 #if LIE_GLM53_BATCH_PREFILL
 static lie_status mtp_checkpoint_copy(lie_glm53_session *s,int restore,lie_error *e) {
