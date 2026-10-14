@@ -170,6 +170,8 @@ lie_status lie_model_kernel_plan_snapshot(lie_model *m,
     entry->k=4;entry->m=8;entry->experts=1;entry->selected_variant=3;
     entry->requested=true;entry->compiled=true;
     snprintf(entry->name,sizeof(entry->name),"fixture.projection");
+    if(m->kernel_plan_fault==5)out->provider[0]=0;
+    if(m->kernel_plan_fault==6)entry->name[0]=0;
     if(++m->kernel_plan_reads>1){
         if(m->kernel_plan_fault==1)++out->fingerprint;
         if(m->kernel_plan_fault==2)

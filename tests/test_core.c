@@ -229,6 +229,20 @@ static void kernel_plan_retirement(void) {
     }
     fake_kernel_plan_fault(0);
 }
+static void kernel_plan_requires_identity(void) {
+    lie_core_options options={.model_path=":fixture:",.context=128,
+                              .chunk=4,.max_active=1};
+    for(unsigned mode=5;mode<=6;++mode){
+        fake_kernel_plan_fault(mode);
+        fake_calls before=fake_calls_snapshot();
+        lie_core *core=lie_core_create(&options);assert(core);
+        lie_core_info info=wait_state(core,LIE_FAILED);
+        assert(!strncmp(info.error,"invalid admitted kernel selection",33));
+        assert(fake_calls_snapshot().create==before.create);
+        stopped(core);
+    }
+    fake_kernel_plan_fault(0);
+}
 int main(void) {
     eos_sequence_contract();
     automatic_output_budget();
@@ -236,6 +250,7 @@ int main(void) {
     sequence_close_failure();
     model_close_failure();
     kernel_plan_retirement();
+    kernel_plan_requires_identity();
     lie_core_options options={.model_path=":fixture:",.context=1024,.chunk=2,.max_active=2};
     lie_core *c=lie_core_create(&options);assert(c);wait_state(c,LIE_READY);
     lie_core_request r;lie_core_request_init(&r);r.kind=LIE_INPUT_TOKENS;

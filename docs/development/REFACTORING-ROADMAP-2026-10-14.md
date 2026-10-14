@@ -147,6 +147,11 @@ retirement snapshot cannot be read or its static selection differs from the
 admitted plan. Only verified monotonic launcher observations update the core
 snapshot. This is a host-launch consistency check, not a GPU trace or phase-0b
 qualification of every selected operator.
+Supported plans now also require nonempty provider and entry names at model
+admission and retirement. A headless lifecycle fixture proves blank identities
+fail before READY; the remaining work is an original-model launch witness for
+each selected operator and a typed plan for providers that still report
+`supported=false`.
 
 Vision lifecycle correction: prompt rejection and sequence admission now check
 `lie_vision_prompt_close`, which had been discarded since the first vision

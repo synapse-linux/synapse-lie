@@ -34,7 +34,7 @@ static lie_status validate_kernel_plan(const lie_kernel_plan_info *plan,
       plan->struct_bytes != sizeof(*plan) ||
       plan->count > LIE_KERNEL_PLAN_MAX_ENTRIES ||
       (plan->supported &&
-       (!plan->count || !plan->fingerprint ||
+       (!plan->count || !plan->fingerprint || !plan->provider[0] ||
         !memchr(plan->provider, 0, sizeof(plan->provider)))) ||
       (!plan->supported && (plan->count || plan->fingerprint))) {
     snprintf(error->message, sizeof(error->message),
@@ -43,7 +43,8 @@ static lie_status validate_kernel_plan(const lie_kernel_plan_info *plan,
   }
   if (plan->supported)
     for (uint32_t i = 0; i < plan->count; ++i)
-      if (!memchr(plan->entries[i].name, 0,
+      if (!plan->entries[i].name[0] ||
+          !memchr(plan->entries[i].name, 0,
                   sizeof(plan->entries[i].name))) {
         snprintf(error->message, sizeof(error->message),
                  "invalid admitted kernel selection name");

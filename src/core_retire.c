@@ -32,11 +32,13 @@ static lie_status publish_kernel_dispatch(lie_core *w, lie_error *error) {
       observed.struct_bytes!=sizeof(observed) || !observed.supported ||
       observed.count!=w->kernel_plan.count ||
       observed.fingerprint!=w->kernel_plan.fingerprint ||
+      !observed.provider[0] ||
       !memchr(observed.provider,0,sizeof(observed.provider)) ||
       strcmp(observed.provider,w->kernel_plan.provider);
   if (!invalid) {
     for (uint32_t i=0;i<observed.count;++i) {
-      if (!memchr(observed.entries[i].name,0,sizeof(observed.entries[i].name)) ||
+      if (!observed.entries[i].name[0] ||
+          !memchr(observed.entries[i].name,0,sizeof(observed.entries[i].name)) ||
           !same_kernel_selection(&w->kernel_plan.entries[i],
                                  &observed.entries[i])) {
         invalid=true;

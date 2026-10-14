@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Kernel selection requires a named provider and entry — October 14, 2026
+
+The shared C17 admission rejects a supported kernel plan whose provider or
+entry name is empty, before READY or sequence creation. Retirement applies
+the same identity rule when reconciling launcher observations. The headless
+core lifecycle fixture passes in normal and ASan/UBSan builds. This makes a
+plan identifiable; device launch and original-model parity still require
+their separate witnesses.
+
 ## Core owner and queue timing share one clock — October 14, 2026
 
 The worker's completed-call, trace and host-control timing now use the same
