@@ -159,8 +159,10 @@ The OpenAI model catalog now has one protocol projection shared by list and
 detail routes. Stored objects, tool-call JSON, option echoes and JSON/SSE
 decoration now have separate stored and live formatters. Both borrow narrow
 views; neither owns transport state or includes the libuv connection layout.
-OpenAI replay, cancellation and admission still need a narrow
-request-lifecycle interface before the broad private header can be retired.
+The stored Responses replay projector now uses a connection-owned state and
+does not include the private HTTP layout. Stored-route cancellation and
+admission still need a narrow request-lifecycle interface before the broad
+private header can be retired.
 The optional steering plan parser now has a separate OpenAI source file and a
 single scale validator shared with the retained-choice control endpoint. The
 core worker still owns steering state. The endpoint remains transport-bound;

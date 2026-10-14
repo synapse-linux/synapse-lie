@@ -15,6 +15,10 @@ record/JSON/model view to the stored OpenAI wire projector for each response.
 The live wire bridge likewise lends a stack-only view to the live JSON/SSE
 projector. The transport retains ownership of the job, options, reasoning and
 mutable logprob cursor during that call.
+`src/http/openai_replay.c` owns the replay event cursor and Responses SSE
+projection. Its state is embedded in the observing connection; the transport
+still owns writes and closure. Replay reads the journal and never acquires the
+original job's event ticket or returns its output credit.
 
 | Transition | Owner | Rule |
 | --- | --- | --- |
@@ -25,10 +29,11 @@ mutable logprob cursor during that call.
 | Terminal event | Core job and record | `TURN_END` carries final job information but no borrowed ticket. The transport formats the terminal JSON or SSE response. |
 | Disconnect | HTTP transport and event delivery | The transport marks closing. Event delivery cancels foreground work and releases an unwritten ticket; a pending write releases its ticket in its completion callback. |
 | Stored record retirement | Stored lifecycle | Remove it from the server list, close its event poll when present, then release retained choices, record and JSON after the close callback. |
+| Stored replay | OpenAI replay projector and HTTP transport | The projector advances only the observer's journal cursor and sequence. The transport writes each chunk or closes the observer; the original consumer retains output credit. |
 | Final retirement | HTTP transport | The connection is freed only after all libuv handles close and no write or ticket loan remains. |
 
 This slice centralizes the event loan and cancellation transition without a
 new job scheduler, per-token callback layer or per-request heap object. The
-OpenAI admission and replay paths still use the broad private server layout;
+OpenAI admission and stored-route cancellation still use the broad private server layout;
 the full phase 1/2 request boundary remains open. CPU fixture tests establish
 protocol and lifetime behavior, not model quality or GPU performance.

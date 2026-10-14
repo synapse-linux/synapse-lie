@@ -1,6 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Stored Responses replay has an explicit stream state — October 14, 2026
+
+`src/http/openai_replay.c` now projects retained journal events into Responses
+SSE using a connection-owned replay state. It reads the record without taking
+the live job's event ticket or output credit, and does not include the private
+connection/libuv layout. `server.c` still owns HTTP writes, disconnects and
+the cancellation response; the wire bridge reads the replay event's confirmed
+token boundary when adding logprobs. The replay state keeps its sequence,
+event index, text/reasoning flags and tool-call count separate from live
+generation. No per-request heap object or numerical-path callback was added.
+
+Synthetic OpenAI/semantic CTest and Responses replay fixtures pass on host and
+under ASan/UBSan. These checks establish protocol/lifetime behavior only;
+they do not measure original-model correctness or speed. Cancellation and
+stored-route ownership still use the private HTTP layout.
+
 ## OpenAI steering input parsed outside transport — October 14, 2026
 
 `src/http/openai_steering_parse.c` now owns the optional steering schedule

@@ -525,59 +525,23 @@ static void output_event(uv_poll_t *poll, int status, int events) {
     (void)lie_job_event_drain(c->job);
     lie_http_pump_job(c);
 }
-/* Observers replay the C journal. Only the original foreground/background
- * consumer drains the job fd and returns inference credits. */
+/* The transport only schedules writes; replay content comes from the retained
+ * journal projector and never consumes the original job's output credit. */
 void lie_http_pump_replay(connection *c) {
   if (c->closing || c->writing || !c->record)
     return;
-  lie_record_view v;
-  lie_record_snapshot(c->record, &v);
   const lie_core_request *input = lie_record_input(c->record);
   for (;;) {
-    char *part = NULL;
-    bool terminal = false;
-    if (!c->replay_started) {
-      c->replay_started = true;
-      part = lie_response_begin(v.id, c->owner->model_id, v.created,
-                                &c->response_sequence, false);
-      c->response_text_started = false;
-    } else if (c->replay_index < lie_record_event_count(c->record)) {
-      if (!lie_record_replay(c->record, c->replay_index++, &c->event)) {
-        close_connection(c);
-        return;
-      }
-      if (c->event.kind == LIE_EVENT_REASONING && c->event.bytes) {
-        part = lie_response_reasoning_event(v.id, c->event.text, c->event.bytes,
-                                            &c->response_sequence,
-                                            &c->response_reasoning_started);
-      } else if (c->event.kind == LIE_EVENT_TOOL_START ||
-                 c->event.kind == LIE_EVENT_TOOL_ARGUMENT_DELTA) {
-        bool start=c->event.kind==LIE_EVENT_TOOL_START;
-        part = lie_response_tool_event(
-            v.id, c->event.call, start,
-            c->event.call->index + (c->response_text_started ? 1 : 0) +
-                (c->response_reasoning_started ? 1 : 0),
-            &c->response_sequence);
-        if(start)c->tool_start_count=c->event.call->index+1;
-      } else if (c->event.kind == LIE_EVENT_TEXT && c->event.bytes)
-        part = lie_response_text_event_at(
-            v.id, c->event.text, c->event.bytes, &c->response_sequence,
-            &c->response_text_started, c->response_reasoning_started ? 1 : 0);
-      else continue;
-    } else if (v.done) {
-      json_object *calls = lie_http_record_calls(&v);
-      bool valid = v.info.finish == LIE_FINISH_STOP ||
-                   v.info.finish == LIE_FINISH_LENGTH;
-      part = lie_response_end_reasoning(
-          v.id, c->owner->model_id, v.created, valid ? v.text : "",
-          valid ? v.bytes : 0, valid ? calls : NULL, &v.info,
-          &c->response_sequence, c->response_text_started, c->tool_start_count,
-          v.reasoning_content, v.reasoning_bytes,
-          c->response_reasoning_started);
-      json_object_put(calls);
-      terminal = true;
-    } else
+    lie_http_replay_result next = lie_http_replay_next(
+        &c->replay_state, c->record, c->owner->model_id);
+    if (next.status == LIE_HTTP_REPLAY_WAIT)
       return;
+    if (next.status == LIE_HTTP_REPLAY_ERROR) {
+      close_connection(c);
+      return;
+    }
+    char *part = next.owned;
+    bool terminal = next.terminal;
     c->job = lie_record_job(c->record);
     c->logprobs = input->generation.logprobs;
     part = lie_http_decorate_wire(c, part, true);

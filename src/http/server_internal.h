@@ -12,6 +12,7 @@
 #include "lie/worker.h"
 #include "json_text.h"
 #include "openai_wire.h"
+#include "openai_replay.h"
 #include "telemetry_state.h"
 #include "telemetry.h"
 #include <json-c/json.h>
@@ -71,8 +72,8 @@ struct connection {
   bool semantic_streamed, response_text_started;
   size_t tool_start_count;
   bool await_cancel;
-  bool replay, replay_started;
-  size_t replay_index;
+  bool replay;
+  lie_http_replay_state replay_state;
   int64_t replay_after;
   uint64_t response_sequence;
   json_object *calls;
