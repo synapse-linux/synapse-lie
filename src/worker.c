@@ -29,29 +29,6 @@ _Static_assert(LIE_CORE_JOBS==LIE_SCHEDULER_ROWS,"scheduler row capacity must ma
 bool lie_worker_clock_ns(uint64_t *);
 void lie_worker_trace_job_locked(lie_core *,lie_job *,lie_trace_kind,lie_status,
                               uint32_t,uint32_t,uint64_t,bool);
-static void set_output_blocked(lie_core *w, lie_job *j, bool value) {
-    if (j->output_blocked==value) return;
-    j->output_blocked=value;
-    pthread_mutex_lock(&w->gate);
-    if (value) ++w->info.output_blocked;
-    else --w->info.output_blocked;
-    if (w->diagnostics.enabled) {
-        uint64_t now=0; bool valid=lie_worker_clock_ns(&now);
-        if (!valid) w->diagnostics.valid=false;
-        if (value) j->diagnostic_blocked=valid?now:0;
-        else if (j->diagnostic_blocked) {
-            if (!valid || now<j->diagnostic_blocked) w->diagnostics.valid=false;
-            else {
-                lie_diagnostics_add(&w->diagnostics,&w->diagnostics.blocked_intervals,1);
-                lie_diagnostics_add(&w->diagnostics,&w->diagnostics.blocked_ns,now-j->diagnostic_blocked);
-            }
-            j->diagnostic_blocked=0;
-        }
-    }
-    lie_worker_trace_job_locked(w,j,value?LIE_TRACE_OUTPUT_BLOCKED:LIE_TRACE_OUTPUT_RESUMED,
-                       LIE_OK,j->position,0,0,true);
-    pthread_mutex_unlock(&w->gate);
-}
 static void begin_call(lie_core *w, lie_job *j, bool prefill) {
     pthread_mutex_lock(&w->gate);
     if (w->dispatch) abort();
@@ -153,26 +130,6 @@ static void drain_fd(int fd) {
     uint64_t value; ssize_t n;
     do { n=read(fd,&value,sizeof(value)); } while (n<0 && errno==EINTR);
     if (n!=(ssize_t)sizeof(value) && !(n<0 && errno==EAGAIN)) abort();
-}
-static void job_drop(lie_job *j) {
-  if (atomic_fetch_sub(&j->refs, 1) != 1)
-    return;
-  lie_event_stream_destroy(j->events);
-  lie_loop_detector_destroy(j->loop_detector);
-  if (lie_flow_destroy(&j->flow) != LIE_FLOW_OK)
-    abort();
-  free(j->request_storage);
-  free(j->output_ids);
-  free(j->scores);
-  free(j->score_offsets);
-  free(j->reporting_logits);
-  free(j->schedule);
-  free(j->prompt);
-  free(j->rendered);
-  free(j->text_offsets);
-  lie_cache_metadata_clear(&j->restored_metadata);
-  pthread_mutex_destroy(&j->gate);
-  free(j);
 }
 void lie_job_snapshot(lie_job *j, lie_job_info *out) {
     pthread_mutex_lock(&j->gate); *out=j->info; pthread_mutex_unlock(&j->gate);
@@ -345,122 +302,6 @@ static void publish_attention_dispatch(lie_core *w) {
         lie_attention_dispatch_info_init(&info); /* Explicitly unavailable, never inferred zero work. */
     pthread_mutex_lock(&w->gate);w->attention_dispatch=info;pthread_mutex_unlock(&w->gate);
 }
-static void publish_outcome(lie_job *j, lie_job_finish finish, const char *message) {
-    pthread_mutex_lock(&j->gate);
-    j->info.finish=finish;
-    if (message) snprintf(j->info.error,sizeof(j->info.error),"%s",message);
-    pthread_mutex_unlock(&j->gate);
-}
-static void finish_job(lie_core *w, size_t index, lie_job_finish finish,
-                       const char *message) {
-  lie_job *j = w->jobs[index];
-  lie_error error = {0};
-  if (j->ssd_ticket)
-    lie_store_cancel(w->store, j->ssd_ticket);
-  set_output_blocked(w, j, false);
-  /* Detach under the cancellation gate. An external latch call cannot race
-   * sequence destruction; no backend work runs while holding this gate. */
-  pthread_mutex_lock(&j->gate);
-  if(w->steering_path)j->info.finish=finish; /* Refuse controls once retirement begins. */
-  if(j->steering.pending){
-    j->steering.pending=false;j->steering.completed=j->steering.submitted;
-    j->steering.status=finish==LIE_FINISH_BACKEND?LIE_BACKEND_FAILED:LIE_CANCELLED;
-    snprintf(j->steering.error,sizeof(j->steering.error),"job retired before steering change applied");
-  }
-  if(j->schedule){
-    j->schedule->terminal=true;
-    for(size_t i=j->schedule->completed;i<j->schedule->count;++i)
-      j->schedule->results[i].status=finish==LIE_FINISH_BACKEND?LIE_BACKEND_FAILED:LIE_CANCELLED;
-  }
-  lie_sequence *sequence = j->sequence;
-  j->sequence = NULL;
-  pthread_mutex_unlock(&j->gate);
-  int32_t terminal_token=-1;
-  if (sequence) {
-    if(finish==LIE_FINISH_STOP&&!j->stop.matched) {
-      int32_t observed=-1;
-      if(lie_sequence_terminal_token(sequence,&observed,NULL)==LIE_OK&&observed>=0)
-        terminal_token=observed;
-    }
-    if (finish == LIE_FINISH_CANCEL)
-      lie_sequence_cancel(sequence);
-    (void)lie_sequence_close(&sequence, &error);
-    pthread_mutex_lock(&w->gate);
-    --w->info.active;
-    pthread_mutex_unlock(&w->gate);
-  } else {
-    pthread_mutex_lock(&w->gate);
-    --w->info.queued;
-    pthread_mutex_unlock(&w->gate);
-  }
-  /* Keep immutable physical input/output witnesses until the last consumer
-   * reference; protocol/parser storage never belonged to this job. */
-  /* Input policy remains immutable until the last consumer releases the job:
-   * semantic events can be validated after the device owner retires. */
-  free(j->rendered);
-  j->rendered = NULL;
-  j->rendered_bytes = j->rendered_capacity = 0;
-  free(j->text_offsets);
-  j->text_offsets = NULL;
-  free(j->reporting_logits);
-  j->reporting_logits = NULL;
-  pthread_mutex_lock(&j->gate);
-  j->info.finish = finish;
-  j->info.retired = true;
-  j->completion=(lie_job_completion_info){
-    .abi_version=LIE_COMPLETION_ABI,.struct_bytes=sizeof(j->completion),
-    .job_id=j->trace_id,.finish=finish,.output_tokens=j->info.output_tokens,
-    .reasoning_tokens=j->info.reasoning_tokens,
-    .pending_close_bytes=(uint32_t)j->reasoning.pending_bytes,
-    .retired=true,.thinking=j->thinking_started,
-    .reasoning_open=j->reasoning.active,
-    .close_seen=j->thinking_started&&!j->reasoning.active,
-    .has_answer=j->has_answer,.stop_string=j->stop.matched,.terminal_token=terminal_token};
-  if (message)
-    snprintf(j->info.error, sizeof(j->info.error), "%s", message);
-  pthread_mutex_unlock(&j->gate);
-  if (finish == LIE_FINISH_CANCEL)
-    (void)lie_flow_cancel(j->flow);
-  else if (finish == LIE_FINISH_INVALID || finish == LIE_FINISH_BACKEND)
-    (void)lie_flow_fail(j->flow, (int)finish);
-  else
-    (void)lie_flow_finish(j->flow);
-  /* Cancellation can expose a raw terminal during prefill. Semantic clients
-   * wait for retired metadata and must be woken after numerical retirement. */
-  lie_worker_signal_fd(lie_flow_fd(j->flow, LIE_FLOW_OUTPUT_READY));
-  pthread_mutex_lock(&w->gate);
-  lie_worker_trace_job_locked(w,j,LIE_TRACE_RETIRED,
-      finish==LIE_FINISH_CANCEL?LIE_CANCELLED:
-      finish==LIE_FINISH_BACKEND?LIE_BACKEND_FAILED:
-      finish==LIE_FINISH_INVALID?LIE_INVALID:LIE_OK,j->position,0,0,true);
-  w->jobs[index] = NULL;
-  ++w->completions.retired_jobs;
-  w->completions.last=j->completion;
-  if(finish==LIE_FINISH_STOP&&!j->stop.matched){
-    if(terminal_token>=0)++w->completions.stop_token_known;
-    else ++w->completions.stop_token_unknown;
-    if(!j->has_answer){
-      if(j->reasoning.active)++w->completions.empty_open;
-      else if(j->thinking_started)++w->completions.empty_closed;
-      else ++w->completions.empty_no_reasoning;
-    }
-  }
-  if (finish == LIE_FINISH_STOP || finish == LIE_FINISH_LENGTH)
-    ++w->info.completed_requests;
-  else if (finish == LIE_FINISH_CANCEL)
-    ++w->info.cancelled_requests;
-  else
-    ++w->info.failed_requests;
-  if (finish == LIE_FINISH_STOP && j->info.reasoning_tokens && !j->has_answer)
-    ++w->info.reasoning_only_stops;
-  if (finish == LIE_FINISH_LENGTH) {
-    if (j->reasoning.active) ++w->info.length_in_reasoning;
-    else ++w->info.length_in_answer;
-  }
-  pthread_mutex_unlock(&w->gate);
-  lie_worker_signal_fd(w->notice);
-  job_drop(j); /* No access to j after retiring the worker reference. */
-}
 void lie_worker_poison(lie_core *w, const lie_error *error) {
     pthread_mutex_lock(&w->gate);
     w->info.state=LIE_FAILED;
@@ -569,7 +410,7 @@ static lie_prepare_result prepare_job(lie_core *w, size_t index,
     return LIE_PREP_WAIT;
   j->prompt = malloc((size_t)w->options.context * sizeof(*j->prompt));
   if (!j->prompt) {
-    finish_job(w, index, LIE_FINISH_BACKEND, "allocation_failed");
+    lie_core_finish_job(w, index, LIE_FINISH_BACKEND, "allocation_failed");
     return LIE_PREP_FINISHED;
   }
   lie_core_request *r = &j->request;
@@ -579,7 +420,7 @@ static lie_prepare_result prepare_job(lie_core *w, size_t index,
       lie_image_dimensions d;
       if (lie_image_inspect(&r->images[k], &d, &error) != LIE_OK ||
           !(wi->vision.format_mask & (1u << r->images[k].format))) {
-        finish_job(w, index, LIE_FINISH_INVALID,
+        lie_core_finish_job(w, index, LIE_FINISH_INVALID,
                    "unsupported image encoding");
         return LIE_PREP_FINISHED;
       }
@@ -588,7 +429,7 @@ static lie_prepare_result prepare_job(lie_core *w, size_t index,
     }
     if (pixels > wi->vision.max_pixels ||
         bytes > wi->vision.max_encoded_bytes) {
-      finish_job(w, index, LIE_FINISH_INVALID, "model image budget exceeded");
+      lie_core_finish_job(w, index, LIE_FINISH_INVALID, "model image budget exceeded");
       return LIE_PREP_FINISHED;
     }
   }
@@ -601,7 +442,7 @@ static lie_prepare_result prepare_job(lie_core *w, size_t index,
            strcmp(r->chat.tools[k].name, r->named_tool))
       ++k;
     if (k == r->chat.tool_count) {
-      finish_job(w, index, LIE_FINISH_INVALID, "invalid_tool_choice");
+      lie_core_finish_job(w, index, LIE_FINISH_INVALID, "invalid_tool_choice");
       return LIE_PREP_FINISHED;
     }
     tools = &r->chat.tools[k];
@@ -657,7 +498,7 @@ static lie_prepare_result prepare_job(lie_core *w, size_t index,
       (void)lie_vision_prompt_close(&vision, NULL);
     if (rc == LIE_BACKEND_FAILED)
       lie_worker_poison(w, &error);
-    finish_job(
+    lie_core_finish_job(
         w, index,
         rc == LIE_BACKEND_FAILED ? LIE_FINISH_BACKEND : LIE_FINISH_INVALID,
         rc == LIE_OK || rc == LIE_BUFFER_SMALL ? "context_budget_exceeded"
@@ -676,7 +517,7 @@ static lie_prepare_result prepare_job(lie_core *w, size_t index,
         budget < j->reasoning_close_count || budget >= j->output_limit) {
       if (vision) (void)lie_vision_prompt_close(&vision, NULL);
       if (rc == LIE_BACKEND_FAILED) lie_worker_poison(w, &error);
-      finish_job(w, index, rc == LIE_BACKEND_FAILED ? LIE_FINISH_BACKEND
+      lie_core_finish_job(w, index, rc == LIE_BACKEND_FAILED ? LIE_FINISH_BACKEND
                                                    : LIE_FINISH_INVALID,
                  rc == LIE_OK ? "reasoning_budget_requires_close_and_answer_room"
                               : error.message);
@@ -688,13 +529,13 @@ static lie_prepare_result prepare_job(lie_core *w, size_t index,
   }
   if(j->schedule&&j->schedule->steps[j->schedule->count-1].position>=j->tokens+j->output_limit){
     if(vision)(void)lie_vision_prompt_close(&vision,NULL);
-    finish_job(w,index,LIE_FINISH_INVALID,"steering_schedule_outside_generation");return LIE_PREP_FINISHED;
+    lie_core_finish_job(w,index,LIE_FINISH_INVALID,"steering_schedule_outside_generation");return LIE_PREP_FINISHED;
   }
   for (size_t k = 0; k < j->tokens; ++k)
     if (j->prompt[k] < 0 || (uint32_t)j->prompt[k] >= wi->model.vocab_tokens) {
       if (vision)
         (void)lie_vision_prompt_close(&vision, NULL);
-      finish_job(w, index, LIE_FINISH_INVALID, "invalid_prompt_token");
+      lie_core_finish_job(w, index, LIE_FINISH_INVALID, "invalid_prompt_token");
       return LIE_PREP_FINISHED;
     }
   lie_sequence *sequence = NULL;
@@ -704,7 +545,7 @@ static lie_prepare_result prepare_job(lie_core *w, size_t index,
       (void)lie_vision_prompt_close(&vision, NULL);
     if (rc == LIE_BACKEND_FAILED)
       lie_worker_poison(w, &error);
-    finish_job(w, index, LIE_FINISH_BACKEND, error.message);
+    lie_core_finish_job(w, index, LIE_FINISH_BACKEND, error.message);
     return LIE_PREP_FINISHED;
   }
   rc = vision ? lie_vision_prompt_cache_scope(vision, j->semantic_scope, &error)
@@ -779,7 +620,7 @@ static lie_prepare_result prepare_job(lie_core *w, size_t index,
     lie_status closed = lie_sequence_close(&sequence, &close_error);
     if (closed != LIE_OK || rc == LIE_BACKEND_FAILED)
       lie_worker_poison(w, closed != LIE_OK ? &close_error : &error);
-    finish_job(w, index,
+    lie_core_finish_job(w, index,
                rc == LIE_BACKEND_FAILED || closed != LIE_OK
                    ? LIE_FINISH_BACKEND
                    : LIE_FINISH_INVALID,
@@ -801,7 +642,7 @@ static lie_prepare_result prepare_job(lie_core *w, size_t index,
   pthread_mutex_unlock(&j->gate);
   rc=steering_schedule_apply(j,&error);
   if(rc==LIE_OK)rc=lie_worker_steering_refresh(j,&error);
-  if(rc!=LIE_OK){if(rc==LIE_BACKEND_FAILED)lie_worker_poison(w,&error);finish_job(w,index,rc==LIE_BACKEND_FAILED?LIE_FINISH_BACKEND:rc==LIE_CANCELLED?LIE_FINISH_CANCEL:LIE_FINISH_INVALID,error.message);return LIE_PREP_FINISHED;}
+  if(rc!=LIE_OK){if(rc==LIE_BACKEND_FAILED)lie_worker_poison(w,&error);lie_core_finish_job(w,index,rc==LIE_BACKEND_FAILED?LIE_FINISH_BACKEND:rc==LIE_CANCELLED?LIE_FINISH_CANCEL:LIE_FINISH_INVALID,error.message);return LIE_PREP_FINISHED;}
   if (w->store || ((w->options.prefix_cache_bytes || w->store) &&
                    w->options.cache_policy.enabled &&
                    w->options.cache_policy.text_prefix &&
@@ -850,11 +691,11 @@ static bool step(lie_core *w, size_t index) {
     lie_status rc = lie_core_cache_step(w, j, false, reason, &error);
     if (rc != LIE_OK && rc != LIE_CANCELLED) {
       lie_worker_poison(w, &error);
-      finish_job(w, index, LIE_FINISH_BACKEND, error.message);
+      lie_core_finish_job(w, index, LIE_FINISH_BACKEND, error.message);
       return true;
     }
     if (j->finish_pending) {
-      finish_job(w, index, j->info.finish, NULL);
+      lie_core_finish_job(w, index, j->info.finish, NULL);
       return true;
     }
     return true;
@@ -869,11 +710,11 @@ static bool step(lie_core *w, size_t index) {
     return true;
   }
   if (atomic_load(&j->cancel) || atomic_load(&w->stop)) {
-    finish_job(w, index, LIE_FINISH_CANCEL, "cancelled");
+    lie_core_finish_job(w, index, LIE_FINISH_CANCEL, "cancelled");
     return true;
   }
   if (wi.state == LIE_FAILED) {
-    finish_job(w, index, LIE_FINISH_BACKEND, "backend_failed");
+    lie_core_finish_job(w, index, LIE_FINISH_BACKEND, "backend_failed");
     return true;
   }
   if (!j->sequence) {
@@ -885,7 +726,7 @@ static bool step(lie_core *w, size_t index) {
     changed = true;
   }
   if (atomic_load(&j->cancel)) {
-    finish_job(w, index, LIE_FINISH_CANCEL, "cancelled");
+    lie_core_finish_job(w, index, LIE_FINISH_CANCEL, "cancelled");
     return true;
   }
   if (w->options.prefix_cache_bytes && !j->cache_checked) {
@@ -895,7 +736,7 @@ static bool step(lie_core *w, size_t index) {
     if (rc != LIE_OK) {
       if (rc != LIE_CANCELLED)
         lie_worker_poison(w, &error);
-      finish_job(w, index,
+      lie_core_finish_job(w, index,
                  rc == LIE_CANCELLED ? LIE_FINISH_CANCEL : LIE_FINISH_BACKEND,
                  error.message);
       return true;
@@ -903,7 +744,7 @@ static bool step(lie_core *w, size_t index) {
     if (j->fed >= j->checkpoint)
       j->capture_checked = true;
     if (atomic_load(&j->cancel)) {
-      finish_job(w, index, LIE_FINISH_CANCEL, "cancelled");
+      lie_core_finish_job(w, index, LIE_FINISH_CANCEL, "cancelled");
       return true;
     }
   }
@@ -928,12 +769,12 @@ static bool step(lie_core *w, size_t index) {
     j->ssd_checked = true; /* Allocation/budget refusal before any mutation. */
   }
   if(steering_apply(j,&error)!=LIE_OK){
-    lie_worker_poison(w,&error);finish_job(w,index,LIE_FINISH_BACKEND,error.message);return true;
+    lie_worker_poison(w,&error);lie_core_finish_job(w,index,LIE_FINISH_BACKEND,error.message);return true;
   }
   lie_status planned=steering_schedule_apply(j,&error);
   if(planned!=LIE_OK){
     if(planned==LIE_BACKEND_FAILED)lie_worker_poison(w,&error);
-    finish_job(w,index,planned==LIE_BACKEND_FAILED?LIE_FINISH_BACKEND:planned==LIE_CANCELLED?LIE_FINISH_CANCEL:LIE_FINISH_INVALID,error.message);return true;
+    lie_core_finish_job(w,index,planned==LIE_BACKEND_FAILED?LIE_FINISH_BACKEND:planned==LIE_CANCELLED?LIE_FINISH_CANCEL:LIE_FINISH_INVALID,error.message);return true;
   }
   if (j->fed < j->tokens) {
     size_t add = j->tokens - j->fed;
@@ -965,14 +806,14 @@ static bool step(lie_core *w, size_t index) {
                    "executor_prefill_failed");
         lie_worker_poison(w, &error);
       }
-      finish_job(w, index,
+      lie_core_finish_job(w, index,
                  rc == LIE_CANCELLED ? LIE_FINISH_CANCEL : LIE_FINISH_BACKEND,
                  error.message);
     } else {
       j->fed += add;
       j->position = (uint32_t)j->fed;
       rc=lie_worker_steering_refresh(j,&error);
-      if(rc!=LIE_OK){lie_worker_poison(w,&error);finish_job(w,index,LIE_FINISH_BACKEND,error.message);return true;}
+      if(rc!=LIE_OK){lie_worker_poison(w,&error);lie_core_finish_job(w,index,LIE_FINISH_BACKEND,error.message);return true;}
       bool cold =
           !j->capture_checked && j->checkpoint && j->fed == j->checkpoint;
       bool continued = j->next_continued && j->fed == j->next_continued;
@@ -997,7 +838,7 @@ static bool step(lie_core *w, size_t index) {
         if (rc != LIE_OK) {
           if (rc != LIE_CANCELLED)
             lie_worker_poison(w, &error);
-          finish_job(w, index,
+          lie_core_finish_job(w, index,
                      rc == LIE_CANCELLED ? LIE_FINISH_CANCEL
                                          : LIE_FINISH_BACKEND,
                      error.message);
@@ -1061,8 +902,11 @@ static bool decode_ready(lie_core *w) {
   lie_error error = {0};
   lie_status rc = lie_inference_prepare(rows, n, wi.model.native_batch_capacity,
                                         &batch, &error);
-  for (size_t i = 0; i < n; ++i)
-    set_output_blocked(w, w->jobs[indices[i]], rows[i].blocked);
+  for (size_t i = 0; i < n; ++i) {
+    lie_job *j = w->jobs[indices[i]];
+    if (j->output_blocked != rows[i].blocked)
+      lie_core_set_output_blocked(w, j, rows[i].blocked);
+  }
   if (rc == LIE_OK && batch.selected) {
     for (size_t i = 0; i < n && rc == LIE_OK; ++i) {
       if (rows[i].selected) {
@@ -1278,20 +1122,20 @@ static bool decode_ready(lie_core *w) {
     lie_inference_row *r = &rows[i];
     lie_job *j = w->jobs[indices[i]];
     if (rc != LIE_OK) {
-      publish_outcome(j, LIE_FINISH_BACKEND, error.message);
+      lie_core_publish_outcome(j, LIE_FINISH_BACKEND, error.message);
       if (r->reserved)
         (void)lie_flow_abort(j->flow, r->reservation.ticket,
                              LIE_FINISH_BACKEND);
-      finish_job(w, indices[i], LIE_FINISH_BACKEND, error.message);
+      lie_core_finish_job(w, indices[i], LIE_FINISH_BACKEND, error.message);
       progress = true;
       continue;
     }
     if (r->outcome.status == LIE_CANCELLED || atomic_load(&j->cancel)) {
-      publish_outcome(j, LIE_FINISH_CANCEL, "cancelled");
+      lie_core_publish_outcome(j, LIE_FINISH_CANCEL, "cancelled");
       (void)lie_flow_cancel(j->flow);
       if (r->reserved)
         (void)lie_flow_abort(j->flow, r->reservation.ticket, LIE_FINISH_CANCEL);
-      finish_job(w, indices[i], LIE_FINISH_CANCEL, "cancelled");
+      lie_core_finish_job(w, indices[i], LIE_FINISH_CANCEL, "cancelled");
       progress = true;
       continue;
     }
@@ -1375,26 +1219,26 @@ static bool decode_ready(lie_core *w) {
           interval ? ((j->position / interval) + 1) * (size_t)interval : 0;
       if (saved != LIE_OK && saved != LIE_CANCELLED) {
         lie_worker_poison(w, &error);
-        publish_outcome(j, LIE_FINISH_BACKEND, error.message);
+        lie_core_publish_outcome(j, LIE_FINISH_BACKEND, error.message);
         (void)lie_flow_abort(j->flow, r->reservation.ticket,
                              LIE_FINISH_BACKEND);
-        finish_job(w, indices[i], LIE_FINISH_BACKEND, error.message);
+        lie_core_finish_job(w, indices[i], LIE_FINISH_BACKEND, error.message);
         continue;
       }
     }
     /* The legacy raw flow can close at EOS. Semantic TURN_END additionally
-     * waits for finish_job to retire the sequence and cache work. */
+     * waits for lie_core_finish_job to retire the sequence and cache work. */
     lie_flow_status f = lie_flow_commit(j->flow, r->reservation.ticket,
                                         bytes[i], d.emitted, end);
     if (f != LIE_FLOW_OK && f != LIE_FLOW_CLOSED)
       abort();
     if(loop_cancel){
       atomic_store(&j->cancel,true);
-      finish_job(w,indices[i],LIE_FINISH_CANCEL,"generation_loop_detected");
+      lie_core_finish_job(w,indices[i],LIE_FINISH_CANCEL,"generation_loop_detected");
     } else if (f == LIE_FLOW_CLOSED || atomic_load(&j->cancel))
-      finish_job(w, indices[i], LIE_FINISH_CANCEL, "cancelled");
+      lie_core_finish_job(w, indices[i], LIE_FINISH_CANCEL, "cancelled");
     else if (end && !j->finish_pending)
-      finish_job(w, indices[i], d.stop ? LIE_FINISH_STOP : LIE_FINISH_LENGTH,
+      lie_core_finish_job(w, indices[i], d.stop ? LIE_FINISH_STOP : LIE_FINISH_LENGTH,
                  NULL);
   }
   return progress;
@@ -1804,7 +1648,7 @@ int lie_core_submit_steering(lie_core *w, const lie_core_request *request,
   if (result) {
     (void)lie_flow_cancel(j->flow);
     atomic_store(&j->refs, 1);
-    job_drop(j);
+    lie_core_job_drop(j);
     return result;
   }
   lie_worker_signal_fd(w->wake);
@@ -1883,4 +1727,3 @@ void lie_job_cancel(lie_job *j) {
     }
     (void)lie_flow_cancel(j->flow); lie_worker_signal_fd(w->wake);
 }
-void lie_job_release(lie_job *j) { lie_job_cancel(j); job_drop(j); }

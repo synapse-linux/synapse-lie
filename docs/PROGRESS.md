@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Core retirement has one source module — October 14, 2026
+
+`src/core_retire.c` now owns job completion publication, sequence/flow
+retirement, reference release and output-blocked accounting. The worker still
+owns the only inference thread and invokes this direct C17 path; there is no
+second job owner or public ABI change. An unchanged batch row skips the
+cross-module output-blocked call. The moved retirement code matches its former
+source after internal namespacing.
+
+The full host build passes. Focused lifetime, cancellation, cache, MTP, HTTP
+and benchmark tests pass 42/42 in normal and ASan/UBSan builds. The three
+earlier test failures reproduced on clean `develop` remain open separately.
+No original-weight or host/GPU latency measurement was made for this split.
+
 ## Core cache path has one source module — October 14, 2026
 
 `src/core_cache.c` now owns text lookup/rendering, live checkpoint targets,

@@ -107,6 +107,15 @@ struct lie_core {
 };
 void lie_worker_signal_fd(int fd);
 
+/* One owner-side retirement path; FINISH may release the worker's last ref. */
+void lie_core_set_output_blocked(lie_core *w, lie_job *j, bool value);
+void lie_core_job_drop(lie_job *j);
+void lie_core_publish_outcome(lie_job *j, lie_job_finish finish,
+                              const char *message);
+void lie_core_finish_job(lie_core *w, size_t index, lie_job_finish finish,
+                         const char *message);
+
+
 /* Direct owner hooks used by the cache module; no second scheduler. */
 bool lie_worker_clock_ns(uint64_t *out);
 void lie_worker_trace_job_locked(lie_core *w, lie_job *j,
