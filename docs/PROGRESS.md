@@ -773,6 +773,13 @@ justify removing a check. The actual model-context host profile and matched
 `corpus-walk-v2` PP/TG gate remain due after integration. Local command and
 values are in `evidence/core-phase4-synthetic-host-20261014/result.json`.
 
+The phase-4 final performance contract now calls for two fresh binaries from
+one integrated Q2 numerical source, differing only in the four C17 owner
+files changed since pre-phase-4 commit `a82d61c8`. Earlier saved-bin corpus
+checkpoints remain noncausal references. The paired original-Q2
+`corpus-walk-v2` and a separate host-CPU diagnostic can run only after the
+user-owned integration resolves; no candidate PP/TG result is claimed here.
+
 ## Q2 refactoring performance investigation — October 14, 2026
 
 The original-weight checkpoint now uses the historical `corpus-walk-v2`

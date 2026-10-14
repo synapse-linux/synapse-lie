@@ -59,6 +59,21 @@ owner and the original order. This does not add a scheduler or per-token
 callback. The worker's sweep and reactive slot selections are separate
 operations; their decode ordering and FIFO/cursor rules remain unchanged.
 
+Phase 4 acceptance needs a new causal comparison after Q2 integration. Build
+control and candidate from the same integrated numerical source, compiler
+settings and model profile. The control uses the four C17 files
+`core_decode.c`, `core_owner_step.c`, `core_prefill.c` and `worker.c` from the
+pre-phase-4 source `a82d61c8`; the candidate uses the reviewed phase-4
+versions. Resolve any integration conflict explicitly before treating this as
+a four-file-only change. Run the same original Q2 `corpus-walk-v2` physical
+2K/4K/6K/8K prefixes, C1, context 133760, chunk 2048, TG128 and cache off
+in control/candidate/candidate/control order, and compare PP, TG and output
+IDs. Measure host CPU buckets in a separate diagnostic run so instrumentation
+does not bias PP/TG. The old saved historic/selected binary pair remains an
+environment reference, not
+evidence that this source refactor changed model speed. The original five-FD
+GPU admission and closure protocol still applies.
+
 Phase 3 progress: the server and native core bench now use one C17 loop-option
 parser and both apply loop and generation policies to `lie_core`. Benchmark
 identity and comparison include loop and reasoning policies. Matching raw-ID and HTTP
