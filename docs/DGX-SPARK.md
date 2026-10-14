@@ -645,7 +645,12 @@ and fails all selected rows without publication; the host regression and
 sanitizers pass. R27 localizes the backend failure to serial tiled-QSA descriptors restored for
 a cohort. A dedicated immutable2/4/8-slot decode snapshot now preserves packed
 policies with untiled cohort geometry; host restore checks and sanitizers pass,
-while corrected original-model C2/C4/C8 remain pending.
+while corrected original-model C2/C4/C8 remain pending. R28 passes
+that QSA admission but fails PLE device-span validation: workspace binding was
+updating the serial copy instead of the consumed cohort descriptor. Runtime
+now binds the cohort copy throughout admission and stage rebinding; both host
+workspace fixtures pass normally and with ASan/UBSan (LSan unavailable under
+sandbox ptrace). Corrected GPU confirmation remains pending; SP18 stays open.
 
 Current corrected-GDN profile (same fixed2K geometry): decode38.938 ms/token
 wall,37.802 ms GPU-event union,1.136 ms outside. Largest sections: Q8 GDN

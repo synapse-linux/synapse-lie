@@ -348,8 +348,17 @@ int main(void) {
     assert(lie_qwen4exp_workspace_decoder_bind_staged(&decoder,&head_mixer,
         &ple,owner,&layout,staging,LAYERS-1u,&error)==LIE_INVALID);
     assert(!head_mixer.up_output.data);
+    /* Cohort workspace loans must be published into the consumed copy. */
+    lie_cuda_qwen4exp_ple_args cohort_ple=ple;
+    const lie_cuda_qwen4exp_ple_args serial_before=ple;
+    decoder.ple=&cohort_ple;
+    assert(lie_qwen4exp_workspace_decoder_bind_staged(&decoder,&head_mixer,
+        &ple,owner,&layout,staging,LAYERS,&error)==LIE_INVALID);
     lie_status bind_status=lie_qwen4exp_workspace_decoder_bind_staged(&decoder,
-        &head_mixer,&ple,owner,&layout,staging,LAYERS,&error);
+        &head_mixer,&cohort_ple,owner,&layout,staging,LAYERS,&error);
+    assert(!memcmp(&ple,&serial_before,sizeof(ple)));
+    assert(cohort_ple.q8_partials.data);
+    ple=cohort_ple;decoder.ple=&ple;
     if(bind_status!=LIE_OK)fprintf(stderr,"workspace bind: status=%d %s\n",bind_status,error.message);
     assert(bind_status==LIE_OK);
     assert(head_mixer.up_output.data&&

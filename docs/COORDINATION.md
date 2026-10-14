@@ -1,5 +1,15 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark cohort descriptor check r28 — October 14, 2026
+
+Frozen plan `17f3893ade68fe9b667d83b7215c52d7ee3d787d80fa9007521ee64764e3882b`
+ran source b54051c1 under the original dedicated .158 lease, pinned image and
+existing fan supervisor. Five incremental build steps pass; C2 fails PLE span
+validation before C4/C8. Runner exit1, two-scan postflight exit0; owned
+resources absent, original lease released and model stat unchanged. No .156
+or .157 access, deployment, tuning or model conversion. No future grant.
+Evidence: `evidence/qwen38-ds4-cohort-fixed-20261014-r28/analysis.json`.
+
 ## Dedicated Spark backend diagnostic r27 — October 14, 2026
 
 Plan `0d65ad37ae65290c97ef6d895d70f6c646ee7f15b424058542acd2293ba92040`

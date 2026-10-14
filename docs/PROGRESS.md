@@ -2,6 +2,22 @@
 
 # Development progress
 
+## SP18 cohort PLE workspace ownership correction — October 14, 2026
+
+R28 built source b54051c1 and passed the previous tiled-QSA admission, then
+C2 failed `Invalid Qwen4Exp PLE device span`. C4/C8 did not run. The runtime
+copied PLE before workspace binding, then populated the serial descriptor
+instead of the cohort copy consumed by State validation. The initial decoder
+now points to cohort PLE and every cohort workspace bind updates that same
+object, including later stage rebindings. Serial binding is unchanged.
+
+Both workspace fixtures pass normally and with ASan/UBSan. LSan failed because
+of sandbox ptrace; its log is preserved and the sanitizer rerun disables only
+leak detection. GPU compilation/model confirmation of this fix is pending.
+R28 runner exit1, postflight exit0; original lease/resources released. Evidence:
+`evidence/qwen38-ds4-cohort-fixed-20261014-r28/analysis.json`. No SP closure or
+performance acceptance follows from this functional run.
+
 ## SP18 dedicated cohort descriptor snapshot — October 14, 2026
 
 R27 exposes the preserved backend error: `Qwen4Exp QSA layer lacks cohort

@@ -537,7 +537,7 @@ static lie_status cohort_workspace_bind(lie_cuda_qwen4exp_runtime *r,
         r->workspace_bytes=layout.total_bytes;
     }
     return lie_qwen4exp_workspace_decoder_bind_staged(&r->compute.decoder,
-        &r->compute.head.mixer,&r->ple,r->workspace,&layout,r->binding_stage,
+        &r->compute.head.mixer,&r->cohort_ple.layer,r->workspace,&layout,r->binding_stage,
         LIE_QWEN4EXP_Q2_LAYERS,e);
 }
 
@@ -1222,6 +1222,8 @@ lie_status lie_cuda_qwen4exp_runtime_begin_decode_cohort(
         &r->ple,&r->compute,saved->layers,saved->recurrent,saved->attention,
         &saved->ple,&saved->compute);
     r->cohort_ple.layer=r->ple;
+    /* Workspace and State binding must update the same cohort PLE descriptor. */
+    r->compute.decoder.ple=&r->cohort_ple.layer;
     for(uint32_t i=0;i<count;++i) {
         const uint32_t slot=items[i].slot;
         r->cohort_slots[i]=slot;r->cohort_states[i]=r->states[slot];
