@@ -1,6 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Core owner preparation has an explicit outcome — October 14, 2026
+
+The C17 worker now keeps admission, prompt preparation, sequence setup and
+prepared-state publication in `prepare_job()`. Its result distinguishes a full
+active-slot wait, a ready sequence and a completed/retired job. `step()` keeps
+the same cancellation, cache, steering and prefill order; a finished result
+prevents it from reading the retired job. This is the first phase-4 owner
+boundary, still within `worker.c` pending narrower private state interfaces.
+
+Focused core/cache/vision/worker tests pass 26/26 in normal and ASan/UBSan
+builds. Three further tests fail identically on clean `develop`: the two
+steering peer-batch assertions and the JSON parser rejection assertion in
+`core-semantic-events`. No GPU run or throughput measurement was performed;
+there is no performance claim from this extraction.
+
 ## Retained steering route uses a borrowed view — October 14, 2026
 
 `openai_steering.c` now receives only the HTTP method/body, steering capability,

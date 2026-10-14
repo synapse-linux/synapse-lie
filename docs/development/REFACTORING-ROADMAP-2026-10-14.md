@@ -284,3 +284,11 @@ unified numerical selection and Gufo model/session retirement still require
 implementation. Phase 2
 supplies the requested reactive framework structure using existing C17 core
 primitives and bounded, explicit ownership.
+
+Phase 4 has begun with an in-file C17 `prepare_job()` boundary in `worker.c`.
+Its wait/ready/finished result makes job retirement explicit to `step()` while
+preserving the numerical and cache order. Further source-file separation
+requires a narrower private owner-state interface; decode and completion are
+still in the monolithic worker. The focused host/sanitizer tests passed; three
+unrelated failures were reproduced on clean `develop`, so they remain open
+baseline defects rather than qualification evidence for this refactor.

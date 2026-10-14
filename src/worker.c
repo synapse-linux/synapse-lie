@@ -847,6 +847,269 @@ static bool truncate_turn(lie_core_request *r) {
     r->images = NULL;
   return true;
 }
+typedef enum {
+  LIE_PREP_WAIT,
+  LIE_PREP_READY,
+  LIE_PREP_FINISHED
+} lie_prepare_result;
+
+/* FINISHED retires the slot; callers must not access the borrowed job again. */
+static lie_prepare_result prepare_job(lie_core *w, size_t index,
+                                      const lie_core_info *wi) {
+  lie_job *j = w->jobs[index];
+  lie_error error = {0};
+  if (wi->active >= w->options.max_active)
+    return LIE_PREP_WAIT;
+  j->prompt = malloc((size_t)w->options.context * sizeof(*j->prompt));
+  if (!j->prompt) {
+    finish_job(w, index, LIE_FINISH_BACKEND, "allocation_failed");
+    return LIE_PREP_FINISHED;
+  }
+  lie_core_request *r = &j->request;
+  if (r->image_count) {
+    uint64_t pixels = 0, bytes = 0;
+    for (size_t k = 0; k < r->image_count; ++k) {
+      lie_image_dimensions d;
+      if (lie_image_inspect(&r->images[k], &d, &error) != LIE_OK ||
+          !(wi->vision.format_mask & (1u << r->images[k].format))) {
+        finish_job(w, index, LIE_FINISH_INVALID,
+                   "unsupported image encoding");
+        return LIE_PREP_FINISHED;
+      }
+      pixels += (uint64_t)d.width * d.height;
+      bytes += r->images[k].bytes;
+    }
+    if (pixels > wi->vision.max_pixels ||
+        bytes > wi->vision.max_encoded_bytes) {
+      finish_job(w, index, LIE_FINISH_INVALID, "model image budget exceeded");
+      return LIE_PREP_FINISHED;
+    }
+  }
+  const lie_chat_tool *tools = r->chat.tools;
+  size_t tool_count =
+      r->tool_choice == LIE_TOOLS_NONE ? 0 : r->chat.tool_count;
+  if (r->tool_choice == LIE_TOOLS_NAMED) {
+    size_t k = 0;
+    while (k < r->chat.tool_count &&
+           strcmp(r->chat.tools[k].name, r->named_tool))
+      ++k;
+    if (k == r->chat.tool_count) {
+      finish_job(w, index, LIE_FINISH_INVALID, "invalid_tool_choice");
+      return LIE_PREP_FINISHED;
+    }
+    tools = &r->chat.tools[k];
+    tool_count = 1;
+  }
+  lie_status rc = LIE_OK;
+  lie_vision_prompt *vision = NULL;
+  if (r->kind == LIE_INPUT_TOKENS) {
+    j->tokens = r->token_count;
+    if (j->tokens > w->options.context)
+      rc = LIE_BUFFER_SMALL;
+    else
+      memcpy(j->prompt, r->tokens, j->tokens * sizeof(*j->prompt));
+  } else if (r->kind == LIE_INPUT_TEXT) {
+    rc = lie_model_tokenize(w->model, r->text, r->text_bytes, j->prompt,
+                            w->options.context, &j->tokens, &error);
+  } else {
+    do {
+      const lie_chat_template input = {r->chat.messages,
+                                       r->chat.details,
+                                       r->chat.count,
+                                       tools,
+                                       tool_count,
+                                       r->tool_choice >= LIE_TOOLS_REQUIRED ||
+                                           r->chat.require_tool_call,
+                                       r->chat.reasoning};
+      rc = r->image_count
+               ? lie_model_prepare_vision(
+                     w->model, &input, r->images, r->image_count, j->prompt,
+                     w->options.context, &j->tokens, &vision, &error)
+               : lie_model_chat_tokens_ex(w->model, &input, j->prompt,
+                                          w->options.context, &j->tokens,
+                                          &error);
+      bool overflow =
+          rc == LIE_BUFFER_SMALL ||
+          (rc == LIE_OK &&
+           (j->tokens >= w->options.context ||
+            (!j->automatic_output &&
+             r->max_tokens > w->options.context - j->tokens)));
+      if (!overflow || !r->truncate_oldest)
+        break;
+      if (vision)
+        (void)lie_vision_prompt_close(&vision, NULL);
+      if (!truncate_turn(r))
+        break;
+      error = (lie_error){0};
+    } while (true);
+  }
+  if (rc != LIE_OK || !j->tokens || j->tokens >= w->options.context ||
+      (!j->automatic_output &&
+       j->request.max_tokens > w->options.context - j->tokens)) {
+    if (vision)
+      (void)lie_vision_prompt_close(&vision, NULL);
+    if (rc == LIE_BACKEND_FAILED)
+      poison(w, &error);
+    finish_job(
+        w, index,
+        rc == LIE_BACKEND_FAILED ? LIE_FINISH_BACKEND : LIE_FINISH_INVALID,
+        rc == LIE_OK || rc == LIE_BUFFER_SMALL ? "context_budget_exceeded"
+                                               : error.message);
+    return LIE_PREP_FINISHED;
+  }
+  if (j->automatic_output && j->output_limit > w->options.context - j->tokens)
+    j->output_limit = (unsigned)(w->options.context - j->tokens);
+  if (r->chat.reasoning.budget_tokens &&
+      r->chat.reasoning.mode == LIE_THINKING_ON) {
+    unsigned budget = r->chat.reasoning.budget_tokens;
+    rc = lie_model_reasoning_close_tokens(w->model, j->reasoning_close,
+        LIE_REASONING_CLOSE_MAX, &j->reasoning_close_count, &error);
+    if (rc != LIE_OK || !j->reasoning_close_count ||
+        j->reasoning_close_count > LIE_REASONING_CLOSE_MAX ||
+        budget < j->reasoning_close_count || budget >= j->output_limit) {
+      if (vision) (void)lie_vision_prompt_close(&vision, NULL);
+      if (rc == LIE_BACKEND_FAILED) poison(w, &error);
+      finish_job(w, index, rc == LIE_BACKEND_FAILED ? LIE_FINISH_BACKEND
+                                                   : LIE_FINISH_INVALID,
+                 rc == LIE_OK ? "reasoning_budget_requires_close_and_answer_room"
+                              : error.message);
+      return LIE_PREP_FINISHED;
+    }
+    pthread_mutex_lock(&j->gate);
+    j->info.reasoning_token_limit = budget;
+    pthread_mutex_unlock(&j->gate);
+  }
+  if(j->schedule&&j->schedule->steps[j->schedule->count-1].position>=j->tokens+j->output_limit){
+    if(vision)(void)lie_vision_prompt_close(&vision,NULL);
+    finish_job(w,index,LIE_FINISH_INVALID,"steering_schedule_outside_generation");return LIE_PREP_FINISHED;
+  }
+  for (size_t k = 0; k < j->tokens; ++k)
+    if (j->prompt[k] < 0 || (uint32_t)j->prompt[k] >= wi->model.vocab_tokens) {
+      if (vision)
+        (void)lie_vision_prompt_close(&vision, NULL);
+      finish_job(w, index, LIE_FINISH_INVALID, "invalid_prompt_token");
+      return LIE_PREP_FINISHED;
+    }
+  lie_sequence *sequence = NULL;
+  rc = lie_sequence_create(w->model, &sequence, &error);
+  if (rc != LIE_OK) {
+    if (vision)
+      (void)lie_vision_prompt_close(&vision, NULL);
+    if (rc == LIE_BACKEND_FAILED)
+      poison(w, &error);
+    finish_job(w, index, LIE_FINISH_BACKEND, error.message);
+    return LIE_PREP_FINISHED;
+  }
+  rc = vision ? lie_vision_prompt_cache_scope(vision, j->semantic_scope, &error)
+              : LIE_OK;
+  if (rc == LIE_OK && j->prefill.chunk_tokens != j->prefill.capacity_tokens) {
+    /* Chunk boundaries may change provider rounding. Keep the existing scope
+     * byte-identical for the old capacity==chunk path; otherwise bind the
+     * immutable job choice before composing vision/steering cache identity. */
+    unsigned char input[52] = {'L','I','E','-','P','R','E','F','I','L','L',1};
+    unsigned char scope[32]; unsigned bytes = 0;
+    memcpy(input + 16, j->semantic_scope, 32);
+    for (unsigned k=0;k<4;++k)
+      input[48+k]=(unsigned char)(j->prefill.chunk_tokens>>(8*k));
+    if (!EVP_Digest(input,sizeof(input),scope,&bytes,EVP_sha256(),NULL) || bytes!=32) {
+      rc=LIE_RESOURCE_LIMIT;
+      snprintf(error.message,sizeof(error.message),"prefill cache identity unavailable");
+    } else memcpy(j->semantic_scope,scope,32);
+  }
+  memcpy(j->cache_scope,j->semantic_scope,32);
+  if (rc == LIE_OK && vision)
+    rc = lie_sequence_attach_vision(sequence, vision, &error);
+  if (vision)
+    (void)lie_vision_prompt_close(&vision, NULL);
+  if (rc == LIE_OK && j->prefill.chunk_tokens != j->prefill.capacity_tokens)
+    rc = lie_sequence_configure_prefill(sequence, j->prefill.chunk_tokens,
+                                        j->semantic_scope, &error);
+  if (rc == LIE_OK && w->steering_path) {
+    unsigned char combined[32];
+    rc = lie_sequence_steering_cache_scope(sequence, j->semantic_scope, combined, &error);
+    if (rc == LIE_OK) memcpy(j->cache_scope, combined, sizeof(combined));
+  }
+  if (rc == LIE_OK)
+    rc = lie_sequence_configure(sequence, &j->request.generation, &error);
+  if (rc == LIE_OK && r->eos_policy != LIE_EOS_STOP)
+    rc = lie_sequence_set_eos_policy(sequence, r->eos_policy, &error);
+  if (rc == LIE_OK) {
+    lie_generation_constraints constraints = {
+        .format = r->format,
+        .schema_json = r->schema_json,
+        .strict = r->strict,
+        .required =
+            r->tool_choice >= LIE_TOOLS_REQUIRED || r->chat.require_tool_call,
+        .parallel = r->parallel_tool_calls,
+        .thinking = r->kind == LIE_INPUT_MESSAGES &&
+                    r->chat.reasoning.mode == LIE_THINKING_ON};
+    bool constrained = false;
+    for (size_t t = 0; t < tool_count; ++t) {
+      oj_node *def = oj_parse(tools[t].definition_json,
+                              strlen(tools[t].definition_json));
+      const oj_node *strict = oj_field(oj_field(def, "function"), "strict");
+      constrained |= strict && strict->type == OJ_BOOL && strict->boolean;
+      oj_free(def);
+    }
+    if (constrained) {
+      constraints.tools = tools;
+      constraints.tool_count = tool_count;
+    }
+    if (r->format != LIE_FORMAT_TEXT || constrained)
+      rc = lie_sequence_constrain(sequence, &constraints, &error);
+  }
+  if (rc == LIE_OK && r->generation.logprobs) {
+    j->reporting_logits =
+        calloc(wi->model.vocab_tokens, sizeof(*j->reporting_logits));
+    if (!j->reporting_logits) {
+      rc = LIE_RESOURCE_LIMIT;
+      snprintf(error.message, sizeof(error.message),
+               "logprob_allocation_failed");
+    }
+  }
+  if (rc != LIE_OK) {
+    lie_error close_error = {0};
+    lie_status closed = lie_sequence_close(&sequence, &close_error);
+    if (closed != LIE_OK || rc == LIE_BACKEND_FAILED)
+      poison(w, closed != LIE_OK ? &close_error : &error);
+    finish_job(w, index,
+               rc == LIE_BACKEND_FAILED || closed != LIE_OK
+                   ? LIE_FINISH_BACKEND
+                   : LIE_FINISH_INVALID,
+               error.message);
+    return LIE_PREP_FINISHED;
+  }
+  pthread_mutex_lock(&w->gate);
+  --w->info.queued;
+  ++w->info.active;
+  pthread_mutex_unlock(&w->gate);
+  pthread_mutex_lock(&j->gate);
+  j->sequence = sequence;
+  if (atomic_load(&j->cancel))
+    lie_sequence_cancel(sequence);
+  j->info.prompt_tokens = (unsigned)j->tokens;
+  j->info.output_token_limit = j->output_limit;
+  j->info.prepared = true;
+  checkpoint_targets(w, j);
+  pthread_mutex_unlock(&j->gate);
+  rc=steering_schedule_apply(j,&error);
+  if(rc==LIE_OK)rc=steering_refresh(j,&error);
+  if(rc!=LIE_OK){if(rc==LIE_BACKEND_FAILED)poison(w,&error);finish_job(w,index,rc==LIE_BACKEND_FAILED?LIE_FINISH_BACKEND:rc==LIE_CANCELLED?LIE_FINISH_CANCEL:LIE_FINISH_INVALID,error.message);return LIE_PREP_FINISHED;}
+  if (w->store || ((w->options.prefix_cache_bytes || w->store) &&
+                   w->options.cache_policy.enabled &&
+                   w->options.cache_policy.text_prefix &&
+                   j->request.kind != LIE_INPUT_TOKENS)) {
+    j->text_complete = render_prompt(w, j);
+    j->text_lookup = !j->schedule && !j->request.image_count &&
+                     j->request.kind != LIE_INPUT_TOKENS &&
+                     w->options.cache_policy.enabled &&
+                     w->options.cache_policy.text_prefix &&
+                     (j->text_complete || j->request.cache.text_bytes);
+  }
+  signal_fd(w->notice);
+  return LIE_PREP_READY;
+}
+
 static bool step(lie_core *w, size_t index) {
   lie_job *j = w->jobs[index];
   if (!j)
@@ -907,256 +1170,12 @@ static bool step(lie_core *w, size_t index) {
     return true;
   }
   if (!j->sequence) {
-    if (wi.active >= w->options.max_active)
+    lie_prepare_result prepared = prepare_job(w, index, &wi);
+    if (prepared == LIE_PREP_WAIT)
       return false;
-    j->prompt = malloc((size_t)w->options.context * sizeof(*j->prompt));
-    if (!j->prompt) {
-      finish_job(w, index, LIE_FINISH_BACKEND, "allocation_failed");
+    if (prepared == LIE_PREP_FINISHED)
       return true;
-    }
-    lie_core_request *r = &j->request;
-    if (r->image_count) {
-      uint64_t pixels = 0, bytes = 0;
-      for (size_t k = 0; k < r->image_count; ++k) {
-        lie_image_dimensions d;
-        if (lie_image_inspect(&r->images[k], &d, &error) != LIE_OK ||
-            !(wi.vision.format_mask & (1u << r->images[k].format))) {
-          finish_job(w, index, LIE_FINISH_INVALID,
-                     "unsupported image encoding");
-          return true;
-        }
-        pixels += (uint64_t)d.width * d.height;
-        bytes += r->images[k].bytes;
-      }
-      if (pixels > wi.vision.max_pixels ||
-          bytes > wi.vision.max_encoded_bytes) {
-        finish_job(w, index, LIE_FINISH_INVALID, "model image budget exceeded");
-        return true;
-      }
-    }
-    const lie_chat_tool *tools = r->chat.tools;
-    size_t tool_count =
-        r->tool_choice == LIE_TOOLS_NONE ? 0 : r->chat.tool_count;
-    if (r->tool_choice == LIE_TOOLS_NAMED) {
-      size_t k = 0;
-      while (k < r->chat.tool_count &&
-             strcmp(r->chat.tools[k].name, r->named_tool))
-        ++k;
-      if (k == r->chat.tool_count) {
-        finish_job(w, index, LIE_FINISH_INVALID, "invalid_tool_choice");
-        return true;
-      }
-      tools = &r->chat.tools[k];
-      tool_count = 1;
-    }
-    lie_status rc = LIE_OK;
-    lie_vision_prompt *vision = NULL;
-    if (r->kind == LIE_INPUT_TOKENS) {
-      j->tokens = r->token_count;
-      if (j->tokens > w->options.context)
-        rc = LIE_BUFFER_SMALL;
-      else
-        memcpy(j->prompt, r->tokens, j->tokens * sizeof(*j->prompt));
-    } else if (r->kind == LIE_INPUT_TEXT) {
-      rc = lie_model_tokenize(w->model, r->text, r->text_bytes, j->prompt,
-                              w->options.context, &j->tokens, &error);
-    } else {
-      do {
-        const lie_chat_template input = {r->chat.messages,
-                                         r->chat.details,
-                                         r->chat.count,
-                                         tools,
-                                         tool_count,
-                                         r->tool_choice >= LIE_TOOLS_REQUIRED ||
-                                             r->chat.require_tool_call,
-                                         r->chat.reasoning};
-        rc = r->image_count
-                 ? lie_model_prepare_vision(
-                       w->model, &input, r->images, r->image_count, j->prompt,
-                       w->options.context, &j->tokens, &vision, &error)
-                 : lie_model_chat_tokens_ex(w->model, &input, j->prompt,
-                                            w->options.context, &j->tokens,
-                                            &error);
-        bool overflow =
-            rc == LIE_BUFFER_SMALL ||
-            (rc == LIE_OK &&
-             (j->tokens >= w->options.context ||
-              (!j->automatic_output &&
-               r->max_tokens > w->options.context - j->tokens)));
-        if (!overflow || !r->truncate_oldest)
-          break;
-        if (vision)
-          (void)lie_vision_prompt_close(&vision, NULL);
-        if (!truncate_turn(r))
-          break;
-        error = (lie_error){0};
-      } while (true);
-    }
-    if (rc != LIE_OK || !j->tokens || j->tokens >= w->options.context ||
-        (!j->automatic_output &&
-         j->request.max_tokens > w->options.context - j->tokens)) {
-      if (vision)
-        (void)lie_vision_prompt_close(&vision, NULL);
-      if (rc == LIE_BACKEND_FAILED)
-        poison(w, &error);
-      finish_job(
-          w, index,
-          rc == LIE_BACKEND_FAILED ? LIE_FINISH_BACKEND : LIE_FINISH_INVALID,
-          rc == LIE_OK || rc == LIE_BUFFER_SMALL ? "context_budget_exceeded"
-                                                 : error.message);
-      return true;
-    }
-    if (j->automatic_output && j->output_limit > w->options.context - j->tokens)
-      j->output_limit = (unsigned)(w->options.context - j->tokens);
-    if (r->chat.reasoning.budget_tokens &&
-        r->chat.reasoning.mode == LIE_THINKING_ON) {
-      unsigned budget = r->chat.reasoning.budget_tokens;
-      rc = lie_model_reasoning_close_tokens(w->model, j->reasoning_close,
-          LIE_REASONING_CLOSE_MAX, &j->reasoning_close_count, &error);
-      if (rc != LIE_OK || !j->reasoning_close_count ||
-          j->reasoning_close_count > LIE_REASONING_CLOSE_MAX ||
-          budget < j->reasoning_close_count || budget >= j->output_limit) {
-        if (vision) (void)lie_vision_prompt_close(&vision, NULL);
-        if (rc == LIE_BACKEND_FAILED) poison(w, &error);
-        finish_job(w, index, rc == LIE_BACKEND_FAILED ? LIE_FINISH_BACKEND
-                                                     : LIE_FINISH_INVALID,
-                   rc == LIE_OK ? "reasoning_budget_requires_close_and_answer_room"
-                                : error.message);
-        return true;
-      }
-      pthread_mutex_lock(&j->gate);
-      j->info.reasoning_token_limit = budget;
-      pthread_mutex_unlock(&j->gate);
-    }
-    if(j->schedule&&j->schedule->steps[j->schedule->count-1].position>=j->tokens+j->output_limit){
-      if(vision)(void)lie_vision_prompt_close(&vision,NULL);
-      finish_job(w,index,LIE_FINISH_INVALID,"steering_schedule_outside_generation");return true;
-    }
-    for (size_t k = 0; k < j->tokens; ++k)
-      if (j->prompt[k] < 0 || (uint32_t)j->prompt[k] >= wi.model.vocab_tokens) {
-        if (vision)
-          (void)lie_vision_prompt_close(&vision, NULL);
-        finish_job(w, index, LIE_FINISH_INVALID, "invalid_prompt_token");
-        return true;
-      }
-    lie_sequence *sequence = NULL;
-    rc = lie_sequence_create(w->model, &sequence, &error);
-    if (rc != LIE_OK) {
-      if (vision)
-        (void)lie_vision_prompt_close(&vision, NULL);
-      if (rc == LIE_BACKEND_FAILED)
-        poison(w, &error);
-      finish_job(w, index, LIE_FINISH_BACKEND, error.message);
-      return true;
-    }
-    rc = vision ? lie_vision_prompt_cache_scope(vision, j->semantic_scope, &error)
-                : LIE_OK;
-    if (rc == LIE_OK && j->prefill.chunk_tokens != j->prefill.capacity_tokens) {
-      /* Chunk boundaries may change provider rounding. Keep the existing scope
-       * byte-identical for the old capacity==chunk path; otherwise bind the
-       * immutable job choice before composing vision/steering cache identity. */
-      unsigned char input[52] = {'L','I','E','-','P','R','E','F','I','L','L',1};
-      unsigned char scope[32]; unsigned bytes = 0;
-      memcpy(input + 16, j->semantic_scope, 32);
-      for (unsigned k=0;k<4;++k)
-        input[48+k]=(unsigned char)(j->prefill.chunk_tokens>>(8*k));
-      if (!EVP_Digest(input,sizeof(input),scope,&bytes,EVP_sha256(),NULL) || bytes!=32) {
-        rc=LIE_RESOURCE_LIMIT;
-        snprintf(error.message,sizeof(error.message),"prefill cache identity unavailable");
-      } else memcpy(j->semantic_scope,scope,32);
-    }
-    memcpy(j->cache_scope,j->semantic_scope,32);
-    if (rc == LIE_OK && vision)
-      rc = lie_sequence_attach_vision(sequence, vision, &error);
-    if (vision)
-      (void)lie_vision_prompt_close(&vision, NULL);
-    if (rc == LIE_OK && j->prefill.chunk_tokens != j->prefill.capacity_tokens)
-      rc = lie_sequence_configure_prefill(sequence, j->prefill.chunk_tokens,
-                                          j->semantic_scope, &error);
-    if (rc == LIE_OK && w->steering_path) {
-      unsigned char combined[32];
-      rc = lie_sequence_steering_cache_scope(sequence, j->semantic_scope, combined, &error);
-      if (rc == LIE_OK) memcpy(j->cache_scope, combined, sizeof(combined));
-    }
-    if (rc == LIE_OK)
-      rc = lie_sequence_configure(sequence, &j->request.generation, &error);
-    if (rc == LIE_OK && r->eos_policy != LIE_EOS_STOP)
-      rc = lie_sequence_set_eos_policy(sequence, r->eos_policy, &error);
-    if (rc == LIE_OK) {
-      lie_generation_constraints constraints = {
-          .format = r->format,
-          .schema_json = r->schema_json,
-          .strict = r->strict,
-          .required =
-              r->tool_choice >= LIE_TOOLS_REQUIRED || r->chat.require_tool_call,
-          .parallel = r->parallel_tool_calls,
-          .thinking = r->kind == LIE_INPUT_MESSAGES &&
-                      r->chat.reasoning.mode == LIE_THINKING_ON};
-      bool constrained = false;
-      for (size_t t = 0; t < tool_count; ++t) {
-        oj_node *def = oj_parse(tools[t].definition_json,
-                                strlen(tools[t].definition_json));
-        const oj_node *strict = oj_field(oj_field(def, "function"), "strict");
-        constrained |= strict && strict->type == OJ_BOOL && strict->boolean;
-        oj_free(def);
-      }
-      if (constrained) {
-        constraints.tools = tools;
-        constraints.tool_count = tool_count;
-      }
-      if (r->format != LIE_FORMAT_TEXT || constrained)
-        rc = lie_sequence_constrain(sequence, &constraints, &error);
-    }
-    if (rc == LIE_OK && r->generation.logprobs) {
-      j->reporting_logits =
-          calloc(wi.model.vocab_tokens, sizeof(*j->reporting_logits));
-      if (!j->reporting_logits) {
-        rc = LIE_RESOURCE_LIMIT;
-        snprintf(error.message, sizeof(error.message),
-                 "logprob_allocation_failed");
-      }
-    }
-    if (rc != LIE_OK) {
-      lie_error close_error = {0};
-      lie_status closed = lie_sequence_close(&sequence, &close_error);
-      if (closed != LIE_OK || rc == LIE_BACKEND_FAILED)
-        poison(w, closed != LIE_OK ? &close_error : &error);
-      finish_job(w, index,
-                 rc == LIE_BACKEND_FAILED || closed != LIE_OK
-                     ? LIE_FINISH_BACKEND
-                     : LIE_FINISH_INVALID,
-                 error.message);
-      return true;
-    }
-    pthread_mutex_lock(&w->gate);
-    --w->info.queued;
-    ++w->info.active;
-    pthread_mutex_unlock(&w->gate);
-    pthread_mutex_lock(&j->gate);
-    j->sequence = sequence;
-    if (atomic_load(&j->cancel))
-      lie_sequence_cancel(sequence);
-    j->info.prompt_tokens = (unsigned)j->tokens;
-    j->info.output_token_limit = j->output_limit;
-    j->info.prepared = true;
-    changed=true;
-    checkpoint_targets(w, j);
-    pthread_mutex_unlock(&j->gate);
-    rc=steering_schedule_apply(j,&error);
-    if(rc==LIE_OK)rc=steering_refresh(j,&error);
-    if(rc!=LIE_OK){if(rc==LIE_BACKEND_FAILED)poison(w,&error);finish_job(w,index,rc==LIE_BACKEND_FAILED?LIE_FINISH_BACKEND:rc==LIE_CANCELLED?LIE_FINISH_CANCEL:LIE_FINISH_INVALID,error.message);return true;}
-    if (w->store || ((w->options.prefix_cache_bytes || w->store) &&
-                     w->options.cache_policy.enabled &&
-                     w->options.cache_policy.text_prefix &&
-                     j->request.kind != LIE_INPUT_TOKENS)) {
-      j->text_complete = render_prompt(w, j);
-      j->text_lookup = !j->schedule && !j->request.image_count &&
-                       j->request.kind != LIE_INPUT_TOKENS &&
-                       w->options.cache_policy.enabled &&
-                       w->options.cache_policy.text_prefix &&
-                       (j->text_complete || j->request.cache.text_bytes);
-    }
-    signal_fd(w->notice);
+    changed = true;
   }
   if (atomic_load(&j->cancel)) {
     finish_job(w, index, LIE_FINISH_CANCEL, "cancelled");
