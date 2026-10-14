@@ -2,10 +2,50 @@
 
 # Development progress
 
-## SP17 closed: automatic defaults and public core benchmark — October 14, 2026
+## SP18 C1 long-context progression (exploratory) — October 14, 2026
+
+The public shared-core CUDA benchmark completed one raw-corpus walk with
+actual physical frontiers at 8192, 16384, 32768, 65536, 131072 and 262015
+tokens, fixed chunk2048, context capacity262144, 128 generated tokens per
+frontier and no warmup. The last prompt leaves 129 positions for output plus
+the post-decode frontier: it is 129 tokens short of the exact native 262144
+limit, so the result is a near-256K prompt rather than an exact 256K prompt.
+The first prefill measurement starts from empty State; each later numerator
+counts only new physical input tokens. Prefix reconstruction is excluded from
+the reported prefill interval and recorded separately. Snapshot restore is
+used through32K; 64K and128K restored prefixes exceed the 1-GiB snapshot
+budget and use explicit replay. This is one progressive run, not repeated
+steady-state measurements or a cached-token throughput claim.
+
+| Physical frontier | New tokens | PP tok/s | TG tok/s | Restore before point |
+| ---: | ---: | ---: | ---: | --- |
+| 8192 | 8192 | 1127.084 | 19.960 | none |
+| 16384 | 8192 | 1133.462 | 20.454 | snapshot |
+| 32768 | 16384 | 1107.520 | 20.275 | snapshot |
+| 65536 | 32768 | 1067.135 | 19.836 | snapshot |
+| 131072 | 65536 | 992.776 | 19.742 | replay |
+| 262015 | 130943 | 860.346 | 19.128 | replay |
+
+The [raw run](../evidence/qwen38-sp18-c1-longwalk-20261014-r14/window/long-walk.jsonl),
+[CSV](../evidence/qwen38-sp18-c1-longwalk-20261014-r14/window/long.csv),
+[SVG graph](../evidence/qwen38-sp18-c1-longwalk-20261014-r14/window/long-plots/benchmark.svg)
+and [PNG graph](../evidence/qwen38-sp18-c1-longwalk-20261014-r14/window/long-plots/benchmark.png)
+are retained with hashes. Run and graph export exit0; two-scan postflight
+found no owned process, container or compute client, unchanged model metadata
+and the original `.158` lease free. This run preceded the fixed2048 peak goal
+required by `AGENTS.md`, so it is retained as exploratory evidence and does
+not advance SP18 acceptance. A separate uncommitted C2 candidate compiled and
+loaded the model, then exited 1 at its first prefill with `Qwen4Exp final head
+row selection is invalid`: the shared head descriptor had two rows while the
+serial prefill selected 2048. The [raw C2 failure](../evidence/qwen38-sp18-c2-cohort-20261014-r15/window/c2-walk.jsonl)
+and [two-scan postflight](../evidence/qwen38-sp18-c2-cohort-20261014-r15/window/postflight.json)
+are retained. No C2 forward or throughput was qualified; C4/C8 were not run.
+`.156` was not modified.
+
+## SP17 partial: automatic defaults and public core benchmark — October 14, 2026
 
 The Spark direct diagnostic defaults and the shared C17 CUDA executor now use
-the accepted phase-specific kernel policy without optimization switches: KV8,
+the currently selected phase-specific kernel settings without optimization switches: KV8,
 chunk2048, grouped expert decode, separate shared prefill plus fused shared
 decode, GDN/QSA fusion, packed expert and dense routes, and a bounded 4096-MiB
 FP8 prefill sidecar. SSD prefix persistence remains an independent option. The
@@ -34,8 +74,18 @@ The [r13 JSONL](../evidence/qwen38-sp17-core-bench-20261014-r13/window/core-walk
 and [source/binary hashes](../evidence/qwen38-sp17-core-bench-20261014-r13/window/sha256sums.txt)
 are retained. Two independent postflight scans found no owned process,
 container or GPU compute client, unchanged original model metadata and the
-original lease free. `.156` was not touched. SP18 still owns actual
-128K/256K prompts and memory-admitted C2/C4/C8 qualification.
+original lease free. `.156` was not touched. SP18 still owns cohort
+qualification and, after the fixed2K peak goal, long-context performance.
+
+The October 14 roadmap audit reopened SP17: the direct diagnostic and CUDA
+executor contain separate hard-coded policy defaults, while the promised
+shared C17 selector and common resolved-choice metadata are absent. The direct
+diagnostic derives `packed_joint_decode=1` when GDN/QSA decode is fused; the
+executor leaves this admission field at zero. They therefore select different
+decode paths despite the stated common defaults. This single cold functional
+sample does not qualify the automatic production policy, and `.156` remains on
+its earlier admitted binary. SP12's model-level
+FP8 quality/coverage acceptance is also still open.
 
 ## SP09 shared-expert phase policy — October 14, 2026
 
@@ -1598,7 +1648,7 @@ cold-stage/cache coverage and fallback acceptance remain open. The
 [bounded review](../evidence/qwen38-sp10-sp12-numeric-20261013-r1/analysis.json)
 records the actual fixture and model exits plus independent closure.
 
-## SP12 closed: original Q8 to FP8 prefill acceptance — October 14, 2026
+## SP12 partial: original Q8 to FP8 prefill acceptance — October 14, 2026
 
 The strict operator fixture on `.158` checks 2,210 F32 and BF16 output cells
 against an independent original-Q8→E4M3/activation-rounding oracle. Maximum
@@ -1623,6 +1673,10 @@ their existing status/loan contracts. A prior warm same-model trial reports
 228 cache hits and no new stages. Decode uses Q8 independently. The exact
 responses, dispatch records, source/binary hashes and two-scan released-lease
 check are under `evidence/qwen38-sp12-quality-20261014-r7/`.
+The October 14 audit leaves SP12 open: these operator and bounded-text checks
+do not isolate the cause of later generated-token divergence or establish
+broad task quality. The guarded-call and scratch-limited fallback policy still
+needs explicit acceptance before promoting FP8 as a production default.
 
 ## SP13 closed: decode graph PLE reuse and KV growth — October 14, 2026
 

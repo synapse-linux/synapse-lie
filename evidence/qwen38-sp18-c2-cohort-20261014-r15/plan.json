@@ -1,0 +1,26 @@
+{
+  "run_id": "qwen38-sp18-c2-cohort-20261014-r15",
+  "host": "192.168.5.158",
+  "purpose": "SP18 first C2 shared-runtime cohort integration; one actual 2048+32 corpus frontier, functional only",
+  "model_stat_dev_ino_size": [
+    66306,
+    34742053,
+    147207127040
+  ],
+  "source_capsule_base": "qwen38-sp17-core-bench-20261014-r13",
+  "source_overrides": {
+    "src/cuda_qwen4exp_executor.c": "95518f9175da74b98a23c8db4403a63586b6bc3c3710d262bff16d3aff405a29",
+    "src/cuda_qwen4exp_runtime.c": "87ac327015f1d4e62ad4c8be5875f038d076ddbcfafa0d4f43c6fc278c63b11d",
+    "include/lie/cuda_qwen4exp_runtime.h": "75d4acb8c878b40fcc4c8898e37909fc1e06d30105304ec3177ad7e771a7e03d"
+  },
+  "check_sh_sha256": "14949eb1aff640cff366d8dcf9df43e16dd512d468bf1528216f47a0057ce1ea",
+  "window_py_sha256": "7b08e5be25cd1a89a813ea1edc7a0e71c8066a0aa5f09dd6a7b815d3b158b3e1",
+  "corpus_sha256": "3292a5818532efed84eb7d13801f1f5d2d93cfe9b95886f4dcef11d656ef29a6",
+  "physical_prompt_target": 2048,
+  "output_tokens": 32,
+  "sessions": 2,
+  "context_capacity": 8192,
+  "thermal_profile": "fan-controller-firmware-margin-v1",
+  "lease": "fresh original exclusive .158 coordination/gpu.lock held by spark-container.py",
+  "no_157_or_156_use": true
+}

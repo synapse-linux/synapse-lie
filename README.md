@@ -5,9 +5,10 @@ The Spark Qwen worktree provides the shared C17/CUDA executor. Its admitted
 service is running at `http://192.168.5.156:8000/v1` with model
 `qwen3.8-flash-next-lie`. Local Pi defaults to this provider and model, so
 start it with `pi`.
-The newer SP17 CUDA policy is qualified in the public `synapse-lie-bench`
-through the same C17 core on the dedicated `.158`; it has not been deployed
-to `.156`. Long-context and multi-session qualification is SP18.
+The newer SP17 CUDA defaults passed one functional public `synapse-lie-bench`
+run through the same C17 core on `.158`; the shared production policy is still
+open and has not been deployed to `.156`. Long-context and multi-session
+qualification is SP18, deferred until the fixed2K performance goal is reached.
 Chat, SSE, reasoning and a Pi read-tool round trip are functionally verified.
 This deployment permits one active sequence, a262144-token configured context
 and4096 output tokens; long-context serving is not qualified by these smoke
@@ -214,7 +215,8 @@ eligible prefill calls; guarded and scratch-limited calls retain Q8, and
 decode remains Q8. The four-prompt bounded text check found no new observed
 task failure, but broad quality remains open. The public SP17 core benchmark
 has completed one actual 2048-token corpus prefill and 32 reactive decode
-steps. See the [SP17 record](docs/PROGRESS.md#sp17-closed-automatic-defaults-and-public-core-benchmark--october-14-2026).
+steps. This is a functional check; SP17 production-policy acceptance remains
+open. See the [SP17 record](docs/PROGRESS.md#sp17-partial-automatic-defaults-and-public-core-benchmark--october-14-2026).
 The [Spark performance roadmap](docs/DGX-SPARK.md#performance-gap-analysis-and-roadmap--2026-10-12)
 records the selected-path comparison, dominant expert/layout costs and fixed
 implementation steps. FP8's changed generated state can also change measured
