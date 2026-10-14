@@ -1248,7 +1248,12 @@ and seed bind a per-sequence sampler. Its penalty history is initialized from
 the entire completed prompt immediately before first decode, not the first
 prefill chunk. Ordinary benchmark callers may retain the default greedy sampler
 without calling the additive entry point. Invalid configuration closes only the
-new sequence; backend/close failure still poisons the runtime.
+new sequence; backend/close failure still poisons the runtime. Prepared vision
+prompts are closed by the shared core on prompt refusal and after sequence
+attachment. A failed close changes that request to a backend failure and stops
+further admission; an earlier refusal reason remains in the error text. A
+provider that returns a close failure remains responsible for its opaque
+resource.
 
 Both HTTP parsers normalize `seed` and frequency/presence penalties into this
 existing configuration. A supplied seed must be an integer in 0..INT64_MAX;

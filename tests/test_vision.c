@@ -188,10 +188,60 @@ static void family(const char *encoder, unsigned max_images,
   ready(c, LIE_STOPPED);
   lie_core_destroy(c);
 }
+static void failed_vision_close(void) {
+  for (unsigned admission = 0; admission < 2; ++admission) {
+    lie_core_options options;
+    lie_core_options_init(&options);
+    options.model_path = ":fixture:";
+    options.vision_model_path = ":vision-a:";
+    options.context = 128;
+    options.chunk = 4;
+    options.prefix_cache_bytes = 0;
+    lie_core *core = lie_core_create(&options);
+    assert(core);
+    ready(core, LIE_READY);
+    size_t bytes = 0;
+    unsigned char *data = pixels(&bytes);
+    lie_image_input image = {data, bytes, LIE_IMAGE_PNG, 0, 0};
+    lie_chat_message message = {LIE_CHAT_USER, "image", 5};
+    lie_core_request request;
+    lie_core_request_init(&request);
+    request.chat.messages = &message;
+    request.chat.count = 1;
+    request.images = &image;
+    request.image_count = 1;
+    request.max_tokens = admission ? 4 : 127;
+    fake_vision_close_fault(true);
+    lie_job *job = NULL;
+    assert(lie_core_submit(core, &request, &job) == 0);
+    lie_core_info state = ready(core, LIE_FAILED);
+    const char *expected = admission ? "synthetic_vision_close_failure"
+        : "context_budget_exceeded; close: synthetic_vision_close_failure";
+    assert(!strcmp(state.error, expected));
+    lie_job_info info = {0};
+    for (unsigned attempt = 0; attempt < 5000; ++attempt) {
+      lie_job_snapshot(job, &info);
+      if (info.retired) break;
+      pause_short();
+    }
+    assert(info.retired && info.finish == LIE_FINISH_BACKEND &&
+           !strcmp(info.error, expected));
+    lie_flow_event terminal = {0};
+    assert(lie_flow_next(lie_job_flow(job), &terminal) == LIE_FLOW_OK &&
+           terminal.end == LIE_FLOW_ERROR);
+    lie_job_release(job);
+    free(data);
+    lie_core_stop(core);
+    ready(core, LIE_STOPPED);
+    lie_core_destroy(core);
+  }
+}
+
 int main(void) {
   parsers();
   family(":vision-a:", 16, 7);
   family(":vision-b:", 2, 17);
+  failed_vision_close();
   puts("Model-neutral vision ownership, physical context, PNG/base64 and "
        "Chat/Responses: PASS (NOT-INFERENCE)");
 }

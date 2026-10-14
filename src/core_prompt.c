@@ -1,7 +1,47 @@
 /* SPDX-License-Identifier: MIT */
 #include "worker_internal.h"
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+
+/* Prompt preparation owns the close policy, including admission's hand-off.
+ * Preserve a prior refusal while making a failed close observable. */
+lie_status lie_core_close_vision_prompt(lie_vision_prompt **vision,
+                                        lie_error *error) {
+  if (!*vision)
+    return LIE_OK;
+  lie_error closed = {0};
+  if (lie_vision_prompt_close(vision, &closed) == LIE_OK)
+    return LIE_OK;
+  const char *message = closed.message[0] ? closed.message
+                                          : "vision_prompt_close_failed";
+  char earlier[sizeof(error->message)];
+  snprintf(earlier, sizeof(earlier), "%s", error->message);
+  if (earlier[0])
+    snprintf(error->message, sizeof(error->message), "%.110s; close: %.110s",
+             earlier, message);
+  else
+    snprintf(error->message, sizeof(error->message), "%s", message);
+  return LIE_BACKEND_FAILED;
+}
+
+static lie_prepare_result reject_prompt(lie_core *w, size_t index,
+                                        lie_vision_prompt **vision,
+                                        lie_job_finish finish,
+                                        const char *message,
+                                        bool poison) {
+  lie_error failure = {0};
+  if (message)
+    snprintf(failure.message, sizeof(failure.message), "%s", message);
+  if (lie_core_close_vision_prompt(vision, &failure) != LIE_OK) {
+    finish = LIE_FINISH_BACKEND;
+    poison = true;
+  }
+  if (poison)
+    lie_worker_poison(w, &failure);
+  lie_core_finish_job(w, index, finish, failure.message);
+  return LIE_PREP_FINISHED;
+}
 
 static bool truncate_turn(lie_core_request *r) {
   size_t latest = SIZE_MAX, first = SIZE_MAX;
@@ -127,8 +167,15 @@ lie_prepare_result lie_core_prepare_prompt(lie_core *w, size_t index,
              r->max_tokens > w->options.context - j->tokens)));
       if (!overflow || !r->truncate_oldest)
         break;
-      if (vision)
-        (void)lie_vision_prompt_close(&vision, NULL);
+      if (vision) {
+        lie_error close_error = {0};
+        if (lie_core_close_vision_prompt(&vision, &close_error) != LIE_OK) {
+          lie_worker_poison(w, &close_error);
+          lie_core_finish_job(w, index, LIE_FINISH_BACKEND,
+                              close_error.message);
+          return LIE_PREP_FINISHED;
+        }
+      }
       if (!truncate_turn(r))
         break;
       error = (lie_error){0};
@@ -137,16 +184,12 @@ lie_prepare_result lie_core_prepare_prompt(lie_core *w, size_t index,
   if (rc != LIE_OK || !j->tokens || j->tokens >= w->options.context ||
       (!j->automatic_output &&
        j->request.max_tokens > w->options.context - j->tokens)) {
-    if (vision)
-      (void)lie_vision_prompt_close(&vision, NULL);
-    if (rc == LIE_BACKEND_FAILED)
-      lie_worker_poison(w, &error);
-    lie_core_finish_job(
-        w, index,
-        rc == LIE_BACKEND_FAILED ? LIE_FINISH_BACKEND : LIE_FINISH_INVALID,
-        rc == LIE_OK || rc == LIE_BUFFER_SMALL ? "context_budget_exceeded"
-                                               : error.message);
-    return LIE_PREP_FINISHED;
+    return reject_prompt(w, index, &vision,
+                         rc == LIE_BACKEND_FAILED ? LIE_FINISH_BACKEND
+                                                  : LIE_FINISH_INVALID,
+                         rc == LIE_OK || rc == LIE_BUFFER_SMALL
+                             ? "context_budget_exceeded" : error.message,
+                         rc == LIE_BACKEND_FAILED);
   }
   if (j->automatic_output && j->output_limit > w->options.context - j->tokens)
     j->output_limit = (unsigned)(w->options.context - j->tokens);
@@ -158,15 +201,13 @@ lie_prepare_result lie_core_prepare_prompt(lie_core *w, size_t index,
     if (rc != LIE_OK || !j->reasoning_close_count ||
         j->reasoning_close_count > LIE_REASONING_CLOSE_MAX ||
         budget < j->reasoning_close_count || budget >= j->output_limit) {
-      if (vision)
-        (void)lie_vision_prompt_close(&vision, NULL);
-      if (rc == LIE_BACKEND_FAILED)
-        lie_worker_poison(w, &error);
-      lie_core_finish_job(w, index, rc == LIE_BACKEND_FAILED ? LIE_FINISH_BACKEND
-                                                   : LIE_FINISH_INVALID,
-                 rc == LIE_OK ? "reasoning_budget_requires_close_and_answer_room"
-                              : error.message);
-      return LIE_PREP_FINISHED;
+      return reject_prompt(w, index, &vision,
+                           rc == LIE_BACKEND_FAILED ? LIE_FINISH_BACKEND
+                                                    : LIE_FINISH_INVALID,
+                           rc == LIE_OK
+                               ? "reasoning_budget_requires_close_and_answer_room"
+                               : error.message,
+                           rc == LIE_BACKEND_FAILED);
     }
     pthread_mutex_lock(&j->gate);
     j->info.reasoning_token_limit = budget;
@@ -175,18 +216,13 @@ lie_prepare_result lie_core_prepare_prompt(lie_core *w, size_t index,
   if (j->schedule &&
       j->schedule->steps[j->schedule->count - 1].position >=
           j->tokens + j->output_limit) {
-    if (vision)
-      (void)lie_vision_prompt_close(&vision, NULL);
-    lie_core_finish_job(w, index, LIE_FINISH_INVALID,
-                        "steering_schedule_outside_generation");
-    return LIE_PREP_FINISHED;
+    return reject_prompt(w, index, &vision, LIE_FINISH_INVALID,
+                         "steering_schedule_outside_generation", false);
   }
   for (size_t k = 0; k < j->tokens; ++k)
     if (j->prompt[k] < 0 || (uint32_t)j->prompt[k] >= wi->model.vocab_tokens) {
-      if (vision)
-        (void)lie_vision_prompt_close(&vision, NULL);
-      lie_core_finish_job(w, index, LIE_FINISH_INVALID, "invalid_prompt_token");
-      return LIE_PREP_FINISHED;
+      return reject_prompt(w, index, &vision, LIE_FINISH_INVALID,
+                           "invalid_prompt_token", false);
     }
   out->vision = vision;
   out->tools = tools;

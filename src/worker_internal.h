@@ -146,6 +146,8 @@ lie_prepare_result lie_core_prepare_job(lie_core *w, size_t index,
 lie_prepare_result lie_core_prepare_prompt(lie_core *w, size_t index,
                                            const lie_core_info *info,
                                            lie_core_prompt_preparation *out);
+lie_status lie_core_close_vision_prompt(lie_vision_prompt **vision,
+                                        lie_error *error);
 bool lie_core_decode_ready(lie_core *w);
 bool lie_core_owner_step(lie_core *w, size_t index, lie_host_cpu_probe *host);
 bool lie_core_prefill_step(lie_core *w, lie_job *j, size_t index,

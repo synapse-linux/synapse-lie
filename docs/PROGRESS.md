@@ -1,6 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Vision prompt close errors reach the shared core — October 14, 2026
+
+Prompt refusal and sequence admission previously discarded failures from
+`lie_vision_prompt_close`. The shared C17 core now reports a failed close as a
+backend failure, preserves the earlier refusal cause in the diagnostic and
+stops admission. Partial sequence configuration also reports a failed sequence
+close in the job and core error. The Gufo adapter may refuse prompt close
+before deleting its opaque handle; this change reports that failure but does
+not claim the resource was freed. The discarded result dates to the initial
+vision implementation; the available history does not identify it as a loop
+or malformed-output fix.
+
+Six focused vision, worker and GLM core tests pass in normal and ASan/UBSan
+builds, including a synthetic vision-close fault. An initial sandboxed ASan
+run stopped in LeakSanitizer initialization; the same tests passed with the
+required runtime access. No original-model vision or performance test ran.
+
 ## Bench and server propagate model-close failures — October 14, 2026
 
 The core already retained a provider `lie_model_close` failure after STOPPED,

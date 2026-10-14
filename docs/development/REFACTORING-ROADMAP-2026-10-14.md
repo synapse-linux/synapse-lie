@@ -148,6 +148,17 @@ admitted plan. Only verified monotonic launcher observations update the core
 snapshot. This is a host-launch consistency check, not a GPU trace or phase-0b
 qualification of every selected operator.
 
+Vision lifecycle correction: prompt rejection and sequence admission now check
+`lie_vision_prompt_close`, which had been discarded since the first vision
+input implementation (`2cb1130f`). A failed close becomes a backend failure,
+keeps the earlier refusal reason in the diagnostic and stops admission; a
+successful close leaves refusal behavior unchanged. The Gufo adapter can
+return an owner error before deleting the opaque prompt, so a failed close
+does not prove resource release. Synthetic job/core/flow and ASan/UBSan tests
+cover propagation; original-model vision qualification remains a separate
+gate. The available history does not show this discarded result as a fix for
+loop or malformed output.
+
 Phase 4 acceptance needs a new causal comparison after Q2 integration. The
 Q2 recovery worktree still uses a monolithic `lie_owner_step()` in
 `core_prefill.c` with asynchronous preparation, execution frames and the

@@ -48,6 +48,8 @@ static atomic_bool close_fault;
 void fake_close_fault(bool enabled){atomic_store(&close_fault,enabled);}
 static atomic_bool model_close_fault;
 void fake_model_close_fault(bool enabled){atomic_store(&model_close_fault,enabled);}
+static atomic_bool vision_close_fault;
+void fake_vision_close_fault(bool enabled){atomic_store(&vision_close_fault,enabled);}
 static atomic_uint kernel_plan_fault;
 void fake_kernel_plan_fault(unsigned value){atomic_store(&kernel_plan_fault,value);}
 void fake_steering_fault(unsigned value){atomic_store(&steering_fault,value);}
@@ -684,7 +686,7 @@ lie_status lie_model_prepare_vision(lie_model *m,const lie_chat_template *t,cons
 lie_status lie_sequence_attach_vision(lie_sequence *s,const lie_vision_prompt *p,lie_error *e){
     (void)e;if(!s||!p||s->model!=p->model||s->position)return LIE_INVALID;memcpy(s->scope,p->scope,32);return LIE_OK;
 }
-lie_status lie_vision_prompt_close(lie_vision_prompt **p,lie_error *e){(void)e;if(!p||!*p)return LIE_INVALID;free(*p);*p=NULL;return LIE_OK;}
+lie_status lie_vision_prompt_close(lie_vision_prompt **p,lie_error *e){if(!p||!*p)return LIE_INVALID;bool fault=atomic_exchange(&vision_close_fault,false);free(*p);*p=NULL;return fault?error(e,LIE_BACKEND_FAILED,"synthetic_vision_close_failure"):LIE_OK;}
 
 lie_status lie_vision_prompt_cache_scope(const lie_vision_prompt *p,unsigned char out[32],lie_error *e){(void)e;if(!p||!out)return LIE_INVALID;memcpy(out,p->scope,32);return LIE_OK;}
 

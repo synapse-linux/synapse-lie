@@ -6,6 +6,19 @@
 #include <stdlib.h>
 #include <string.h>
 
+static void append_close_error(lie_error *error, const lie_error *closed,
+                               const char *fallback) {
+  const char *message = closed->message[0] ? closed->message : fallback;
+  if (!error->message[0]) {
+    snprintf(error->message, sizeof(error->message), "%s", message);
+    return;
+  }
+  char earlier[sizeof(error->message)];
+  snprintf(earlier, sizeof(earlier), "%s", error->message);
+  snprintf(error->message, sizeof(error->message), "%.110s; close: %.110s",
+           earlier, message);
+}
+
 /* Admission configures one provider sequence before publishing it to the
  * owner slot. The vision prompt is retired here after attachment is attempted. */
 static lie_status configure_sequence(lie_core *w, lie_job *j,
@@ -35,8 +48,8 @@ static lie_status configure_sequence(lie_core *w, lie_job *j,
   memcpy(j->cache_scope,j->semantic_scope,32);
   if (rc == LIE_OK && vision)
     rc = lie_sequence_attach_vision(sequence, vision, error);
-  if (vision)
-    (void)lie_vision_prompt_close(&vision, NULL);
+  if (lie_core_close_vision_prompt(&vision, error) != LIE_OK)
+    rc = LIE_BACKEND_FAILED;
   if (rc == LIE_OK && j->prefill.chunk_tokens != j->prefill.capacity_tokens)
     rc = lie_sequence_configure_prefill(sequence, j->prefill.chunk_tokens,
                                         j->semantic_scope, error);
@@ -101,9 +114,8 @@ lie_prepare_result lie_core_prepare_job(lie_core *w, size_t index,
   lie_sequence *sequence = NULL;
   lie_status rc = lie_sequence_create(w->model, &sequence, &error);
   if (rc != LIE_OK) {
-    if (vision)
-      (void)lie_vision_prompt_close(&vision, NULL);
-    if (rc == LIE_BACKEND_FAILED)
+    lie_status closed = lie_core_close_vision_prompt(&vision, &error);
+    if (rc == LIE_BACKEND_FAILED || closed != LIE_OK)
       lie_worker_poison(w, &error);
     lie_core_finish_job(w, index, LIE_FINISH_BACKEND, error.message);
     return LIE_PREP_FINISHED;
@@ -114,8 +126,10 @@ lie_prepare_result lie_core_prepare_job(lie_core *w, size_t index,
   if (rc != LIE_OK) {
     lie_error close_error = {0};
     lie_status closed = lie_sequence_close(&sequence, &close_error);
+    if (closed != LIE_OK)
+      append_close_error(&error, &close_error, "sequence_close_failed");
     if (closed != LIE_OK || rc == LIE_BACKEND_FAILED)
-      lie_worker_poison(w, closed != LIE_OK ? &close_error : &error);
+      lie_worker_poison(w, &error);
     lie_core_finish_job(w, index,
                rc == LIE_BACKEND_FAILED || closed != LIE_OK
                    ? LIE_FINISH_BACKEND
