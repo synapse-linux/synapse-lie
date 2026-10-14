@@ -1,6 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Core prompt preparation has one owner — October 14, 2026
+
+`src/core_prompt.c` now owns the model-neutral admission work before sequence
+creation: prompt allocation, image budgets, named-tool selection, tokenization,
+oldest-turn truncation, context and reasoning budgets, and token validation.
+It transfers the optional vision prompt and selected tool view to
+`src/core_admission.c`, which configures and publishes the one provider
+sequence. The two files remain in the shared C17 `lie_core` linked by bench and
+server; no numerical path or request order changed.
+
+The normal bench/server build and 21/21 core/worker CTests pass. The ASan/UBSan
+bench/server build and 10/10 focused admission, steering, prefill and worker
+CTests pass with LeakSanitizer disabled under ptrace. This is a source-ownership
+slice of the open core phase, not an original-model benchmark or a phase gate.
+
 ## Resolved core parser and steering test failures — October 14, 2026
 
 The earlier `core-semantic-events` failure was a real parser defect:

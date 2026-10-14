@@ -104,6 +104,11 @@ Sequence configuration is being separated from admission publication within
 `core_admission.c`; the extracted operation preserves the existing cache-scope,
 vision, generation, constraint and logprob order. This remains a core source
 boundary, not a completed phase or an original-model performance result.
+Prompt preparation now has its own C17 owner, `core_prompt.c`, for input
+selection, image and token budgets, truncation and token validation.
+`core_admission.c` receives the prepared vision/tool view and still owns
+sequence creation, configuration and publication. Bench and server link the
+same module; this source split does not close the core phase.
 The public job steering request, retained-policy refresh and schedule-boundary
 lookup now live with steering application in `core_steering.c`. Job retain and
 cancellation now live with retirement in `core_retire.c`. `worker.c` retains the
