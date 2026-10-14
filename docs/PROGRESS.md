@@ -10604,3 +10604,19 @@ numerical launch decisions are unchanged. The selected GLM executor archive
 builds. Focused `glm53_session_lifetime` and `glm53_batch_graph` pass in normal
 and ASan/UBSan builds (`LSAN_OPTIONS=detect_leaks=0` under ptrace). No model
 benchmark or phase-5 completion is claimed from this source split.
+
+## Core-first steering ownership — October 14, 2026
+
+The shared C17 core now owns live and scheduled steering transitions in
+`src/core_steering.c`. Both transitions use one change, refresh and applied-scale
+confirmation rule. `src/core_admission.c` retains request preparation. Bench
+and server link the same `lie_core` archive; this change adds no per-token
+dispatch or provider-specific steering path. The core phase remains open, so
+no model performance comparison or phase completion is claimed.
+
+Normal and ASan/UBSan builds passed `core-token-loop-lifecycle` and
+`worker-synthetic`; LeakSanitizer was disabled under ptrace. Both steering-core
+admission variants fail their pre-existing `decode_batch_rows >= 2` assertion
+on this branch. The same failure was reproduced from the unchanged branch
+source before the new module was linked, so those two tests cannot validate
+this slice until their scheduling expectation is addressed.

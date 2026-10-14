@@ -29,6 +29,12 @@ inputs and records results. The model-family executor owns topology and tensor
 binding; device modules own numerical execution. These are boundaries, not
 independent engines or a general-purpose callback framework.
 
+The implementation order is core first: settle job admission, owner
+transitions, event publication and shared feature state before changing either
+model executor. Qwen on Strix Halo and GLM must then consume the same core
+contracts; provider-only cleanup does not complete a core phase. Work on this
+feature branch does not include integration into another branch.
+
 ## Ordered work
 
 | Phase | Source change | Required result before the next phase |
@@ -66,6 +72,10 @@ numerical dispatch/timing and completion/cache capture while retaining one
 owner and the original order. This does not add a scheduler or per-token
 callback. The worker's sweep and reactive slot selections are separate
 operations; their decode ordering and FIFO/cursor rules remain unchanged.
+Owner-side steering changes and scheduled boundary application now have one
+core source owner, `core_steering.c`. Live and scheduled changes share the
+provider-change/refresh/scale-confirmation rule; `core_admission.c` keeps job
+preparation. This is a core ownership slice, not phase-4 completion.
 
 Phase 4 acceptance needs a new causal comparison after Q2 integration. The
 Q2 recovery worktree still uses a monolithic `lie_owner_step()` in
