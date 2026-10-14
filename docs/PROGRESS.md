@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Stored-record lookup reuses the record-store identity — October 14, 2026
+
+The retained route now looks up and pins a visible record once, then matches
+its pointer to the stored request instead of snapshotting and comparing every
+stored request ID. The response-kind check remains in the same owner. The
+focused Release and ASan/UBSan HTTP suites pass 4/4; the stored-admission
+contract also checks cross-kind retrieval and 404 after deletion. A matched
+CPU-fixture ABBA with 50 stored records and 100 retrievals per arm measures
+75.456 -> 66.089 microseconds median, then 66.096 -> 65.072 in the replica.
+The baseline's first arm drifted substantially, so this establishes no
+precise percentage gain. Source, test and raw timing evidence are retained in
+local `evidence/stored-lookup-20261014/`. The requested matched original-Q2
+checkpoint follows this delivery; these HTTP numbers are not model t/s.
+
 ## Matched checkpoint after stored visibility and route-view work — October 14, 2026
 
 Two source slices (`b0ec8291`, `2fe0b339`) are closed. The authoritative

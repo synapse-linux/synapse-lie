@@ -109,6 +109,8 @@ The retained-record module now owns its background timeout, expiry and
 shutdown retirement; `server.c` only invokes it on timer and shutdown. The
 same module now owns the foreground detach decision after the connection's
 libuv handles close, including background continuation and failure cancel. The
+stored lookup now pins a visible record once and matches that record's identity
+to the retained request without per-request ID snapshots. The
 same server and connection layouts are still shared with OpenAI admission
 and event pumps, so the phase 1/2 ownership boundary remains incomplete.
 One server-owned terminal-failure decision now serves the one-choice and

@@ -12,14 +12,15 @@ stored_request *lie_http_stored_find(server *s, const char *id,
   lie_record *record = lie_records_get(s->records, id, (int64_t)time(NULL));
   if (!record)
     return NULL;
-  lie_record_release(record);
+  stored_request *found = NULL;
   for (stored_request *r = s->stored; r; r = r->next) {
-    lie_record_view v;
-    lie_record_snapshot(r->record, &v);
-    if (r->responses == responses && !strcmp(v.id, id))
-      return r;
+    if (r->record == record && r->responses == responses) {
+      found = r;
+      break;
+    }
   }
-  return NULL;
+  lie_record_release(record);
+  return found;
 }
 void lie_http_stored_route_snapshot(stored_request *r,
                                     lie_http_stored_route_view *out) {

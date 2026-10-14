@@ -68,8 +68,12 @@ def main():
                 path = '/v1/responses/' + first['id']
                 status, body = exchange(api, path)
                 assert status == 200 and json.loads(body)['id'] == first['id'], body
+                status, body = exchange(api, '/v1/chat/completions/' + first['id'])
+                assert status == 404 and 'response_not_found' in body, body
                 status, body = delete(api, path)
                 assert status == 200 and json.loads(body)['deleted'], body
+                status, body = exchange(api, path)
+                assert status == 404 and 'response_not_found' in body, body
                 deadline = time.monotonic() + 5
                 while True:
                     status, body = exchange(api, '/v1/responses', request)
@@ -100,6 +104,8 @@ def main():
                 assert status == 200 and len(json.loads(body)['choices']) == 2, body
                 status, body = delete(api, '/v1/chat/completions/' + result['id'])
                 assert status == 200 and json.loads(body)['deleted'], body
+                status, body = exchange(api, '/v1/chat/completions/' + result['id'])
+                assert status == 404 and 'response_not_found' in body, body
             finally:
                 process.terminate()
                 try:
