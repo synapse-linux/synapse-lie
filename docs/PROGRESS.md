@@ -1,6 +1,26 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Host benchmark after two roadmap tasks — October 14, 2026
+
+After shared CLI validation and the GLM KDA binding rule, matched Release
+builds of the pre-task `1615f8cb` source and current `4e0bceff` source were
+run in ABBA and BAAB order. Both builds had the GLM runtime disabled, so this
+checkpoint measures the shared synthetic core and no-model HTTP paths, not the
+new GLM decode group or original-model PP/TG. The eight core arms used 2,048
+physical IDs, C1, chunk 512, TG128, ten warmups and 100 repetitions each.
+Every arm produced the same 128 output IDs. Median total wall time moved
+between 168 and 325 us across arms, including 182 and 316 us for the same
+baseline binary; the change tracks host load rather than source revision.
+
+The HTTP arms used 50 warmups and 500 private-loopback requests per route.
+All `/v1/models` and `/actuator/health/liveness` responses kept status 200
+and identical body hashes. Route medians ranged from 48 to 62 us for both
+revisions, with no stable ordering. The raw ABBA/BAAB results and the failed
+parsing/output-exists probes are retained in local
+`evidence/refactor-cli-kda-20261014/`. No original-model speed claim follows;
+the next GPU performance witness needs the coordinated lease protocol.
+
 ## GLM KDA grouped decode uses a typed C17 eligibility rule — October 14, 2026
 
 The optional Kyojin KDA decode group now selects its F_A, beta and G_A
