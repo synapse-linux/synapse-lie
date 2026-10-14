@@ -660,8 +660,11 @@ cycle lifecycle/loan integration remains open. Host reproduction identifies
 whole-decoder preflight incorrectly using next-only layer loans. A separate
 read-only layer-inspection API now handles future/submitted layers while
 execution retains strict next-layer order. Four normal and sanitizer cycle
-fixtures pass; original-model confirmation is pending. C2/C4/C8 are unqualified
-and SP18 stays open.
+fixtures pass. R31 confirms passage of GDN preflight, then fails canonical
+QSA storage validation. The cohort State binder now copies stream-zero K/V,
+scales, index keys and pooled loans into all primitive descriptors; the host
+regression fails before and passes after, including ASan/UBSan. GPU confirmation
+of that binding remains pending. C2/C4/C8 are unqualified and SP18 stays open.
 
 Current corrected-GDN profile (same fixed2K geometry): decode38.938 ms/token
 wall,37.802 ms GPU-event union,1.136 ms outside. Largest sections: Q8 GDN

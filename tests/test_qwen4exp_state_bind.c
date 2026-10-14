@@ -679,6 +679,14 @@ int main(void) {
         for(uint32_t layer=RECURRENT;layer<LAYERS;++layer) {
             attention[layer].attention.rows=64u;
             attention[layer].attention.tile_rows=0u;
+            /* Immutable cohort bootstrap has no per-State cache loans. */
+            attention[layer].attention.prep.k=(lie_cuda_span){0};
+            attention[layer].attention.prep.v=(lie_cuda_span){0};
+            attention[layer].attention.prep.index_keys=(lie_cuda_span){0};
+            attention[layer].attention.index.keys=(lie_cuda_span){0};
+            attention[layer].attention.index.pooled=(lie_cuda_span){0};
+            attention[layer].attention.attention.k=(lie_cuda_span){0};
+            attention[layer].attention.attention.v=(lie_cuda_span){0};
             attention[layer].attention.tile_control=(lie_cuda_span){0};
             attention[layer].attention.prep.rows=64u;
             attention[layer].attention.index.rows=64u;
@@ -701,6 +709,16 @@ int main(void) {
             attention[RECURRENT].attention.attention.capacity==CAPACITY&&
             recurrent[0].recurrent.rows==2u&&
             recurrent[0].ffn.grouped_writeback.expert_output_f32==1u);
+        for(uint32_t layer=RECURRENT;layer<LAYERS;++layer) {
+            const lie_cuda_qwen4exp_attention_args *q=&attention[layer].attention;
+            assert(q->prep.k.data==state_layers[layer].k.data&&
+                q->prep.k.bytes==state_layers[layer].k.bytes&&
+                q->attention.k.data==q->prep.k.data&&q->attention.k.bytes==q->prep.k.bytes);
+            assert(q->prep.v.data==state_layers[layer].v.data&&q->attention.v.data==q->prep.v.data);
+            assert(q->prep.index_keys.data==state_layers[layer].index_keys.data&&
+                q->index.keys.data==q->prep.index_keys.data&&
+                q->index.pooled.data==state_layers[layer].pooled.data);
+        }
         lie_cuda_span prior_position=attention[RECURRENT].attention.prep.position;
         tickets[1].generation++;
         assert(lie_cuda_qwen4exp_qsa_cohort_bind_states(&model,members,

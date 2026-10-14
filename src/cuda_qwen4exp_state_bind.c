@@ -1245,6 +1245,17 @@ lie_status lie_cuda_qwen4exp_qsa_cohort_bind_states(
                 op->attention.selection.capacity=op->attention.attention.capacity=max_capacity;
             op->attention.prep.context=op->attention.index.context=
                 op->attention.selection.context=op->attention.attention.context=max_capacity;
+            /* Canonical primitive descriptors name stream zero's actual
+             * cache loans; per-stream kernels obtain peers from the tables. */
+            const lie_cuda_qwen_layer_state *first=&views[0].layers[index];
+            op->attention.prep.k=op->attention.attention.k=first->k;
+            op->attention.prep.v=op->attention.attention.v=first->v;
+            op->attention.prep.index_keys=op->attention.index.keys=first->index_keys;
+            op->attention.index.pooled=first->pooled;
+            op->attention.prep.k_scales=op->attention.attention.k_scales=
+                kv_bits[0]?first->k_scales:(lie_cuda_span){0};
+            op->attention.prep.v_scales=op->attention.attention.v_scales=
+                kv_bits[0]?first->v_scales:(lie_cuda_span){0};
             op->attention.prep.position=views[0].position;
             op->attention.index.position=views[0].position;
             op->attention.selection.position=views[0].position;

@@ -1,5 +1,14 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark cohort cycle check r31 — October 14, 2026
+
+Plan `a568744b772889f76429c2d92f98d53b789911a65df6caa2c81c6a0527f819b6`
+ran b5816df4 under the original .158 lease, pinned image, unchanged model stat
+and fan supervisor. CUDA build passes; C2 passes GDN preflight and fails QSA
+storage validation. Runner exit1, two-scan postflight exit0, original lease
+released and owned resources absent. No .156/.157 use or future grant.
+Evidence: `evidence/qwen38-ds4-cohort-cycle-20261014-r31/analysis.json`.
+
 ## Dedicated Spark cohort alias check r30 — October 14, 2026
 
 Plan `db2ea5d160ee3b2e80ad0ecc790c7c331282aa118e8cd0e4ca68ad873af3b26d`

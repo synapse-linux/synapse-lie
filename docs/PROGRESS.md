@@ -2,6 +2,23 @@
 
 # Development progress
 
+## SP18 canonical QSA cohort cache loans — October 14, 2026
+
+R31 builds b5816df4 and passes the previous GDN layer-loan preflight. C2 then
+fails `Invalid duplicate multi storage span`; C4/C8 do not run. Source review
+finds the QSA cohort State binder checks every pointer table but never fills
+canonical primitive cache loans from stream zero. Immutable bootstrap leaves
+these empty. It now binds original K/V, scales, index keys and pooled cache
+into every corresponding primitive descriptor after the transactional preflight.
+Peer states still use their independent pointer-table entries and capacities.
+
+The fixture now starts with empty canonical cache descriptors and fails before
+the correction, then passes with address/extent assertions after it. Normal
+and ASan/UBSan State-binding tests pass (LSan disabled as previously documented).
+The source fix still needs GPU confirmation. R31 runner exit1/postflight exit0;
+owned resources absent, lease released. No throughput or SP18 acceptance.
+Evidence: `evidence/qwen38-ds4-cohort-cycle-20261014-r31/analysis.json`.
+
 ## SP18 separate GDN inspection from submission loan — October 14, 2026
 
 R30's cycle-layer error is reproduced locally: whole-decoder validation asks
