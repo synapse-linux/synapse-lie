@@ -1,6 +1,41 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Delivery D accepted — October 14, 2026
+
+The bounded HTTP/reactive/typed-plan delivery is complete. OpenAI and
+Actuator protocol modules borrow narrow stack views; only the libuv transport
+owner and its view constructor include `server_internal.h`. Chat and Responses
+share request preparation, event borrowing/credit, output-copy ordering,
+foreground cancellation and final request-state retirement. Bench and server
+resolve the same C17 profile; the GLM serving model resolves its typed matrix
+catalog once for both sessions and the core-facing plan snapshot. Dynamic
+nonmatrix selection, a device-launch witness and further transport-layout
+opacity remain later phase-0b/1/2 work, not claims of this delivery.
+
+The phase-D normal and ASan/UBSan builds complete. The same 20 focused HTTP,
+profile, metrics and kernel-plan CTests pass in each build (20/20 each),
+including stored admission, multi-choice output and retained cancellation.
+The agreed end-of-phase `corpus-walk-v2` used unchanged saved Q2 historical
+and selected binaries, physical 2K/4K/6K/8K prefixes, C1 AR/no MTP,
+context 133760, chunk 2048, TG128 and ABBA order. Independent review passed
+the physical-ID and output-ID checks. Median prefill t/s, historical to
+selected: **1556.523 -> 1488.951** (2K), **1422.490 -> 1357.514** (4K),
+**1393.752 -> 1342.442** (6K), **1415.197 -> 1349.853** (8K). Decode stays
+near 27.8 t/s. The selected 8K result is 4.62% below the historical saved
+binary and matches the previously observed gap. Both binaries predate this
+refactor, so this benchmark is a reference checkpoint, not a causal measure
+of the new HTTP or GLM source. Full raw results and review are in local
+`evidence/phase-d-completion-20261014/` (plan SHA256
+`2a7ed081304c9dcb7235453c766ba8cf6659db1afab92d7c33557e03741774d3`).
+Strong closure SHA256 is
+`45fd3630f37d3567bcd6bd99e254106d8f692aae4f9ab16ab11187b4eb80e7cf`;
+five-FD release SHA256 is
+`8a6e0b80a2d07c1220c4b39177bba1d8567d135aa317801cd7928bac83ffa28b`.
+The external checker passed two empty owned-process/KFD scans, unchanged
+model metadata, free ports and all five original locks reacquired/released.
+No future GPU window is granted by this receipt.
+
 ## Shared HTTP event-to-output transition — October 14, 2026
 
 The single-choice and multi-choice OpenAI pumps now use one inline C17

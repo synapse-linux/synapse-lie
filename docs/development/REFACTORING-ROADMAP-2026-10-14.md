@@ -256,7 +256,10 @@ snapshot. Only the transport owner (`server.c`, `server_views.c` and
 `request_transport.c`) includes `server_internal.h`. The normal and ASan/UBSan
 phase-D route, cancellation, stored-request, metric, profile, matrix-plan and
 index-plan regression matrix passes (20/20 in each build). The phase-completion
-performance receipt is recorded separately in `docs/PROGRESS.md`.
+Q2 reference walk passed independent review and external five-FD closure;
+its 8K saved-binary prefill medians were 1415.197 versus 1349.853 t/s.
+These binaries predate D and do not causally measure its source changes.
+The complete receipt is recorded in `docs/PROGRESS.md`.
 E has the GLM common-core source merge, but still needs its original-weight
 end-to-end qualification and the separately owned CUDA review. F has not
 passed its feature gates. These six packages overlap the eleven ordered phases
