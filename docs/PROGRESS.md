@@ -764,6 +764,15 @@ contracts in normal and ASan/UBSan runs. Local exits are in
 `evidence/core-worker-slot-boundaries-20261014/result.json`. This is a source
 boundary only; the original-Q2 phase benchmark remains due.
 
+A read-only debugger snapshot of the already passing synthetic scheduler test
+confirms the phase-4 host CPU buckets are populated: 12 owner turns, 65,562 ns
+total owner-thread CPU, including 3,616 ns snapshot, 2,885 ns preparation,
+3,736 ns steering, 1,805 ns slot scan and 1,263 ns store. This is one
+NOT-INFERENCE sample with a fake executor; it cannot establish Q2 overhead or
+justify removing a check. The actual model-context host profile and matched
+`corpus-walk-v2` PP/TG gate remain due after integration. Local command and
+values are in `evidence/core-phase4-synthetic-host-20261014/result.json`.
+
 ## Q2 refactoring performance investigation — October 14, 2026
 
 The original-weight checkpoint now uses the historical `corpus-walk-v2`
