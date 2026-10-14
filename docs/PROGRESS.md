@@ -10113,3 +10113,44 @@ model metadata, free ports and reacquisition/release of all five locks.
 Evidence, including the r1 failure, is in
 `evidence/http-live-pump-view-20261014/`; the 18-checkpoint 8K inventory is
 `q2-8k-variance.json` there.
+
+## 2026-10-14: stored HTTP admission borrows transport state
+
+`stored_admission.c` now receives a stack-only `lie_http_stored_admission_view`
+from `openai_connection.c`. The view lends the server, foreground connection,
+retained-record list, prepared request state and worker for the record
+transaction. Stored admission no longer includes the private server layout;
+transport still owns the list and all borrowed references. There is no added
+per-token allocation or dispatch. The first Release compile failed with exit
+2 because removing the broad header exposed a missing declaration of
+`lie_monotonic_ns`; a direct `lie/metrics.h` include fixed it. The failed
+command and exit code are retained in local evidence.
+
+Release and ASan/UBSan server and synthetic-fixture builds passed five focused
+HTTP CTests. Chat, Responses and tool-call integration passed in both builds.
+The exact-parent/current loopback witness matched status, header order and
+SSE frame counts for stored Chat, stored Responses and retained replay.
+Synthetic CPU ABBA medians changed from 8659.553 to 8636.432 microseconds
+(−0.267%) for stored Chat and from 8568.372 to 8588.429 microseconds
+(+0.234%) for stored Responses. Those short fixture measurements do not
+establish a serving throughput change.
+
+The end-of-delivery Q2 `corpus-walk-v2` used the same saved historic and
+selected binaries, exact physical 2K/4K/6K/8K IDs, C1 AR, chunk2048/TG128,
+cache zero and ABBA order as the preceding checkpoints. Independent
+output-ID/hash review passed. Historic PP medians were 1559.322, 1425.406,
+1421.928 and 1414.345 tok/s; selected medians were 1489.958, 1354.282,
+1354.661 and 1326.466 tok/s. The selected PP gaps were −4.45%, −4.99%,
+−4.73% and −6.21%; TG stayed near 27.8 tok/s. The 8K selected samples were
+1350.308 and 1302.623 tok/s (3.66% same-arm drift), while the historic
+samples were 1417.729 and 1410.962. The repeated low 8K selected result
+remains unresolved. Both saved binaries predate this HTTP edit, so this is a
+reference checkpoint and does not establish that this edit caused the gap.
+
+Strong closure SHA256 is
+`ad27f4c5eb3c301272c345b23ad0fbb51e9772c355a9c1ae3cf9b80010db96fa`;
+five-FD release SHA256 is
+`390130b3c72b03df2d01d35f0128fda1400dd24e3f448f57cb5556ab9d2131fd`.
+Two external scans found no owned processes or KFD clients, model metadata
+was unchanged, ports were free and all five original locks were reacquired and
+released. Evidence is in `evidence/http-stored-admission-view-20261014/`.

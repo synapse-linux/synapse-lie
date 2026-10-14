@@ -49,7 +49,11 @@ or libuv handle.
 used by live admission and stored records; stored output projection stays in
 `openai_stored_wire.c`.
 `src/http/stored_admission.c` owns record linkage to the server and connection,
-invokes job attachment and rolls back the record.
+invokes job attachment and rolls back the record. The transport constructs one
+stack-only `lie_http_stored_admission_view` after request preparation and lends
+the server, foreground connection, retained-record list, request state and
+worker to this transaction. Stored admission no longer includes the private
+server layout; the transport still owns all borrowed objects and the list.
 `src/http/stored_job_attach.c` owns the job/choices attach transaction from a
 borrowed record and owner slots. Failed attachment cancels and releases the
 admitted work before stored admission rolls back the record.
@@ -128,9 +132,9 @@ original job's event ticket or returns its output credit.
 
 This slice centralizes the event loan and cancellation transition without a
 new job scheduler, per-token callback layer or per-request heap object. The
-live pumps use borrowed views; replay, retained-record linkage and lifecycle
-still use the private server layout, so the full phase 1/2 request boundary
-remains open. CPU fixture tests establish
+live pumps and stored admission use borrowed views; replay, retained-record
+lifecycle and transport still use the private server layout, so the full
+phase 1/2 request boundary remains open. CPU fixture tests establish
 protocol and lifetime behavior, not model quality or GPU performance.
 
 The connection embeds a `lie_http_request_state` that holds the job, record,
