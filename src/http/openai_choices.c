@@ -100,6 +100,11 @@ void lie_http_pump_choices(connection *c) {
         lie_http_event_release(c);
         continue;
       }
+      if (!lie_http_output_apply(&row->output, &c->delivery.event, true)) {
+        lie_http_close_connection(c);
+        lie_http_event_release(c);
+        return;
+      }
       if(c->delivery.event.kind==LIE_EVENT_TOOL_START || c->delivery.event.kind==LIE_EVENT_TOOL_ARGUMENT_DELTA) {
         if(c->streaming) {
           char *chunk=lie_wire_reindex(lie_wire_tool_event(c->request_id,c->owner->model_id,
@@ -111,21 +116,10 @@ void lie_http_pump_choices(connection *c) {
         lie_http_event_release(c);continue;
       }
       if (c->delivery.event.kind == LIE_EVENT_TOOL_CALL) {
-        if (!lie_http_output_call(&row->output, c->delivery.event.call)) {
-          lie_http_close_connection(c);
-          lie_http_event_release(c);
-          return;
-        }
         lie_http_event_release(c);
         continue;
       }
       if (c->delivery.event.kind == LIE_EVENT_REASONING) {
-        if (!lie_http_output_reasoning(&row->output, c->delivery.event.text,
-                                       c->delivery.event.bytes)) {
-          lie_http_close_connection(c);
-          lie_http_event_release(c);
-          return;
-        }
         if (c->streaming && c->delivery.event.bytes) {
           char *chunk =
               lie_wire_reindex(lie_wire_reasoning_chunk(
@@ -139,12 +133,6 @@ void lie_http_pump_choices(connection *c) {
         }
         lie_http_event_release(c);
         continue;
-      }
-      if (!lie_http_output_text(&row->output, c->delivery.event.text,
-                                c->delivery.event.bytes)) {
-        lie_http_close_connection(c);
-        lie_http_event_release(c);
-        return;
       }
       if (!terminal) {
         if (c->streaming && c->delivery.event.bytes) {

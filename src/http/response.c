@@ -70,6 +70,26 @@ bool lie_http_output_call(lie_http_output_state *state,
   }
   return true;
 }
+bool lie_http_output_apply(lie_http_output_state *state, const lie_event *event,
+                           bool retain_text) {
+  switch (event->kind) {
+  case LIE_EVENT_PROGRESS:
+  case LIE_EVENT_TOOL_START:
+  case LIE_EVENT_TOOL_ARGUMENT_DELTA:
+    return true;
+  case LIE_EVENT_REASONING:
+    return lie_http_output_reasoning(state, event->text, event->bytes);
+  case LIE_EVENT_TOOL_CALL:
+    return lie_http_output_call(state, event->call);
+  case LIE_EVENT_TEXT:
+  case LIE_EVENT_TURN_END:
+    return !retain_text || lie_http_output_text(state, event->text, event->bytes);
+  default:
+    /* The previous pumps treated an unfamiliar kind as text. Keep that
+     * behavior until the event ABI defines a different transition. */
+    return !retain_text || lie_http_output_text(state, event->text, event->bytes);
+  }
+}
 char *lie_http_json_text(json_object *j) {
     char *s = strdup(json_object_to_json_string_ext(j, JSON_C_TO_STRING_PLAIN));
     json_object_put(j); return s;

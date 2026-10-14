@@ -25,6 +25,12 @@ bool lie_http_output_reasoning(lie_http_output_state *state, const char *text,
                                size_t bytes);
 bool lie_http_output_call(lie_http_output_state *state,
                           const lie_output_call *call);
+/* Apply one borrowed core event to the owned output. Live Chat streaming may
+ * omit text copies when it emits each text delta immediately; Responses and
+ * buffered output retain them for terminal projection. Wire formatting and
+ * event-credit release remain with the caller. */
+bool lie_http_output_apply(lie_http_output_state *state, const lie_event *event,
+                           bool retain_text);
 
 /* Pure response projection. The transport owns writes and connection state. */
 const char *lie_http_status_reason(int code);

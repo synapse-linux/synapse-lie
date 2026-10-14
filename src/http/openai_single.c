@@ -43,13 +43,13 @@ void lie_http_pump_single(connection *c) {
       lie_http_event_release(c);
       continue;
     }
+    bool retain_text = !c->streaming || c->buffer_tool_turn || c->responses;
+    if (!lie_http_output_apply(&c->output, &c->delivery.event, retain_text)) {
+      lie_http_close_connection(c);
+      lie_http_event_release(c);
+      return;
+    }
     if (c->delivery.event.kind == LIE_EVENT_REASONING) {
-      if (!lie_http_output_reasoning(&c->output, c->delivery.event.text,
-                                     c->delivery.event.bytes)) {
-        lie_http_close_connection(c);
-        lie_http_event_release(c);
-        return;
-      }
       if (c->streaming && c->delivery.event.bytes) {
         char *chunk =
             c->responses
@@ -85,11 +85,6 @@ void lie_http_pump_single(connection *c) {
       lie_http_event_release(c);continue;
     }
     if (c->delivery.event.kind == LIE_EVENT_TOOL_CALL) {
-      if (!lie_http_output_call(&c->output, c->delivery.event.call)) {
-        lie_http_close_connection(c);
-        lie_http_event_release(c);
-        return;
-      }
       lie_http_event_release(c);
       continue;
     }
@@ -97,12 +92,7 @@ void lie_http_pump_single(connection *c) {
     size_t bytes = c->delivery.event.bytes;
     if (terminal)
       info = c->delivery.event.info;
-    if (!c->streaming || c->buffer_tool_turn || c->responses) {
-      if (!lie_http_output_text(&c->output, text, bytes)) {
-        lie_http_close_connection(c);
-        lie_http_event_release(c);
-        return;
-      }
+    if (retain_text) {
       if (!terminal) {
         if (c->streaming && bytes) {
           char *chunk =
