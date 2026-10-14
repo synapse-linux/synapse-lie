@@ -14,6 +14,13 @@ builds. This reduces a duplicated phase-2 lifecycle rule but does not complete
 phase 2: admission, terminal wire projection and broad transport layout access
 still need their ownership work. No performance benchmark was run.
 
+Multi-choice admission now skips the request-level output buffer that the
+transport previously allocated and immediately disposed before creating one
+buffer per choice. Only the choice states own their output. Normal and
+ASan/UBSan OpenAI generation, semantic event and stored-admission contracts
+pass, including multi-choice streaming, tool failure and cancellation paths.
+No performance benchmark was run for this lifetime simplification.
+
 ## Phase D remains open; performance gate moved to phase completion — October 14, 2026
 
 The GLM host matrix dispatch witness is a committed phase-0b slice, not a

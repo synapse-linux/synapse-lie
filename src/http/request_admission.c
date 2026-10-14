@@ -20,7 +20,8 @@ lie_http_request_prepare_status lie_http_request_prepare(
                             parsed->tool_choice != LIE_TOOLS_AUTO ||
                             (state->logprobs && parsed->stop_count);
   state->choice_count = parsed->choices;
-  if (!state->streaming || state->buffer_tool_turn || state->responses) {
+  if (state->choice_count <= 1 &&
+      (!state->streaming || state->buffer_tool_turn || state->responses)) {
     if (!lie_http_output_state_init(&state->output))
       return LIE_HTTP_REQUEST_ALLOCATION_FAILED;
   }

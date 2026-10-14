@@ -164,7 +164,6 @@ void lie_http_submit_chat(connection *c) {
   server *s = c->owner;
   stored_request *stored = c->request.stored;
   if (c->request.choices) {
-    lie_http_output_state_dispose(&c->request.output);
     for (unsigned i = 0; i < c->request.choice_count; ++i) {
       lie_http_choice_state *state = &c->request.choice[i];
       choice_poll *row = &c->choice_poll[i];
