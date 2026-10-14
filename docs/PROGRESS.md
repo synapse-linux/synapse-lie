@@ -1,6 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Semantic job events have a client adapter — October 14, 2026
+
+`src/core_event_client.c` now owns the job-facing raw-flow and semantic-event
+accessors, semantic stream activation and the one-time result observation.
+The byte-identical bodies moved from `worker.c`, which still owns cancellation,
+the only inference thread and numerical dispatch. `src/core_events.c` remains
+the event stream transformer. `worker.c` is now 322 lines.
+
+The full host build passes. Four focused core tests and three semantic/OpenAI
+HTTP tests pass in the normal build. The two semantic HTTP tests also pass under
+ASan/UBSan; the worker and executor tests pass there. HTTP tests needed private
+loopback access because the default sandbox blocks socket creation. The
+pre-existing `core-semantic-events` parser failure remains open. No model/GPU
+inference or timing measurement was performed.
+
 ## Core observation APIs have one source owner — October 14, 2026
 
 `src/core_observation.c` now owns job/core snapshots, retained token and

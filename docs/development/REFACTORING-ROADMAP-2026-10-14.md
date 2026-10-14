@@ -371,3 +371,6 @@ Read-only job/core observations now have a separate C17 source owner in
 estimation moved without changing their bodies. The worker remains the sole
 mutable inference owner. The known `core-semantic-events` parser assertion
 still reproduces on clean `develop`; owner-path profiling remains open.
+The job-facing semantic event adapter now lives in `src/core_event_client.c`,
+separate from the event stream transformer in `src/core_events.c`. Its bodies
+also moved without modification; cancellation remains in the worker.
