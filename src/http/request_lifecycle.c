@@ -77,17 +77,23 @@ bool lie_http_begin_stored_replay(connection *c, const char *id,
   lie_http_pump_replay(c);
   return true;
 }
-bool lie_http_begin_stored_cancel_wait(connection *c, const char *id,
-                                       lie_record *record) {
+lie_http_cancel_status lie_http_cancel_stored(connection *c, const char *id,
+                                              lie_record *record) {
   if (!c || !id || !record)
-    return false;
-  c->record = lie_records_get(c->owner->records, id, (int64_t)time(NULL));
-  if (!c->record)
-    return false;
+    return LIE_HTTP_CANCEL_MISSING;
+  lie_record *observer = lie_records_get(c->owner->records, id,
+                                          (int64_t)time(NULL));
+  if (!observer)
+    return LIE_HTTP_CANCEL_MISSING;
+  if (!lie_record_cancel(record)) {
+    lie_record_release(observer);
+    return LIE_HTTP_CANCEL_REFUSED;
+  }
+  c->record = observer;
   c->await_cancel = true;
   lie_record_pump(record);
   lie_http_pump_job(c);
-  return true;
+  return LIE_HTTP_CANCEL_STARTED;
 }
 static void output_event(uv_poll_t *poll, int status, int events) {
     connection *c=poll->data;

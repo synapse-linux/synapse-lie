@@ -1,6 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Stored cancellation has one reference transaction — October 14, 2026
+
+The request lifecycle now acquires the observing connection's record
+reference before requesting background cancellation. If the record is a
+foreground response, it releases that reference and returns the existing
+`response_not_background` HTTP error; the record remains readable. Successful
+cancellation continues through the existing pump. The OpenAI route no longer
+calls the record cancellation primitive itself.
+
+The focused HTTP suite passes 4/4 in both Release and ASan/UBSan. Its
+foreground refusal/readback case and the existing background idempotent
+cancellation case pass. Commands and exits are retained in local
+`evidence/stored-cancel-transaction-20261014/validation.json`. This is the
+second source slice since the preceding matched `corpus-walk-v2` checkpoint;
+the next change must wait for the matched performance check.
+
 ## Stored replay and cancellation references belong to request lifecycle — October 14, 2026
 
 The OpenAI stored route now selects the retrieval or cancellation endpoint
@@ -13,9 +29,8 @@ not consume the producer's event ticket.
 
 Four focused HTTP contracts and the extended Responses replay fixture pass
 in both Release and ASan/UBSan. Actual command exits are retained in local
-`evidence/stored-replay-lifecycle-20261014/validation.json`. This is the first
-source slice since the `corpus-walk-v2` checkpoint above; the next matched
-performance check is due after one or two more slices.
+`evidence/stored-replay-lifecycle-20261014/validation.json`. This was the first
+source slice since the `corpus-walk-v2` checkpoint below.
 
 ## Matched checkpoint after request lifecycle and protocol bridges — October 14, 2026
 

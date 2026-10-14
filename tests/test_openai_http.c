@@ -1201,6 +1201,15 @@ int main(int argc, char **argv) {
   require(json_object_array_length(field(j, "data")) >= 3, "effective history");
   json_object_put(j);
   free(next_id);
+  snprintf(path, sizeof(path), "/responses/%s/cancel", id);
+  j = json_transfer(api, path, "POST", "{}", 400);
+  require(lie_json_literal(field(field(j, "error"), "code"),
+                           "response_not_background"),
+          "foreground response cannot be cancelled");
+  json_object_put(j);
+  snprintf(path, sizeof(path), "/responses/%s", id);
+  j = json_transfer(api, path, "GET", NULL, 200);
+  json_object_put(j);
   j = json_transfer(api, "/responses", "POST",
                     "{\"model\":\"cpu-test-fixture\",\"input\":\"SLOW-DECODE\","
                     "\"max_output_tokens\":100,\"background\":true}",

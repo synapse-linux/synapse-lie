@@ -41,7 +41,9 @@ transport handoff, optional live-wire decoration and write.
 from the connection, while `src/http/openai.c` retains route selection.
 `request_lifecycle.c` submits the selected Chat or Responses request and owns
 the connection-held reference acquired for stored replay or cancellation
-polling. The stored route only selects the endpoint and maps HTTP errors.
+polling. It acquires that reference before requesting cancellation, releases
+it when a foreground record refuses cancellation, and only then starts the
+wait pump. The stored route only selects the endpoint and maps HTTP errors.
 For live JSON/SSE output, `openai_connection.c` borrows the connection, job
 and retained record fields into a stack-only wire view. `src/http/openai_wire.c` formats
 that view without owning transport state or including the connection layout.
@@ -80,7 +82,7 @@ original job's event ticket or returns its output credit.
 | Stored record retirement | Stored lifecycle | Remove it from the server list, close its event poll when present, then release retained choices, record and JSON after the close callback. |
 | Background timeout and expiry | Stored lifecycle | On the server timer, cancel an unowned unfinished job after the configured inference timeout. Dispose a completed record only after the record store no longer returns it. Shutdown retires records with no foreground connection. |
 | Foreground detach | Stored lifecycle | Clear the retained record's foreground pointer after the connection handles close. Continue an unfinished record via its event poll; cancel if polling cannot start. During shutdown, dispose it instead. |
-| Stored replay or cancel wait | Request lifecycle, OpenAI replay projector and HTTP transport | The lifecycle acquires the observer connection's record reference before enabling replay or cancellation polling. The projector advances only its journal cursor and sequence. The transport writes each chunk or closes the observer; the original consumer retains output credit. |
+| Stored replay or cancel wait | Request lifecycle, OpenAI replay projector and HTTP transport | The lifecycle acquires the observer connection's record reference before enabling replay or cancellation polling. A refused cancellation releases this reference and leaves the foreground record readable. The projector advances only its journal cursor and sequence. The transport writes each chunk or closes the observer; the original consumer retains output credit. |
 | Final retirement | HTTP transport | The connection is freed only after all libuv handles close and no write or ticket loan remains. |
 
 This slice centralizes the event loan and cancellation transition without a

@@ -110,11 +110,10 @@ bool lie_http_route_openai_stored(connection *c, char *query) {
     }
     if (responses && !strcmp(tail, "/cancel") &&
         c->parser.method == HTTP_POST && !query) {
-      if (!lie_record_cancel(stored.record)) {
+      lie_http_cancel_status status = lie_http_cancel_stored(c, id, stored.record);
+      if (status == LIE_HTTP_CANCEL_REFUSED)
         lie_http_error_response(c, 400, "response_not_background");
-        return true;
-      }
-      if (!lie_http_begin_stored_cancel_wait(c, id, stored.record))
+      else if (status == LIE_HTTP_CANCEL_MISSING)
         lie_http_error_response(c, 404, "response_not_found");
       return true;
     }
