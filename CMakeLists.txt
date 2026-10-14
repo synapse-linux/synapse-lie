@@ -891,6 +891,20 @@ if(BUILD_TESTING)
   add_test(NAME qwen4exp-decoder-workspace-binding-cpu
     COMMAND test-qwen4exp-workspace-bind)
   set_tests_properties(qwen4exp-decoder-workspace-binding-cpu PROPERTIES TIMEOUT 30)
+  add_executable(test-qwen4exp-workspace-bind-ds4
+    tests/test_qwen4exp_workspace_bind.c src/cuda_qwen4exp_workspace.c
+    src/cuda_qwen4exp_workspace_bind.c src/cuda_gdn_contract.c
+    src/cuda_q8_0_mm_contract.c src/cuda_qwen_bf16_mm_contract.c
+    src/cuda_qwen4exp_scalar_mm_contract.c)
+  target_include_directories(test-qwen4exp-workspace-bind-ds4 PRIVATE include)
+  target_compile_features(test-qwen4exp-workspace-bind-ds4 PRIVATE c_std_17)
+  target_compile_options(test-qwen4exp-workspace-bind-ds4 PRIVATE -UNDEBUG)
+  target_compile_definitions(test-qwen4exp-workspace-bind-ds4 PRIVATE LIE_DS4_CUBLAS_PREFILL_CANDIDATE=1)
+  if(LIE_Q8_K64_DECODE)
+    target_compile_definitions(test-qwen4exp-workspace-bind-ds4 PRIVATE LIE_Q8_K64_DECODE=1)
+  endif()
+  target_link_libraries(test-qwen4exp-workspace-bind-ds4 PRIVATE lie_cuda_ds4_dense_contract)
+  add_test(NAME qwen4exp-ds4-joined-workspace-cpu COMMAND test-qwen4exp-workspace-bind-ds4)
   add_executable(test-qwen4exp-state-bind
     tests/test_qwen4exp_state_bind.c src/cuda_qwen4exp_state_bind.c
     src/cuda_qwen4exp_ple_rows.c src/cuda_qwen4exp_qsa_prepare.c

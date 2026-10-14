@@ -2,6 +2,7 @@
 #include "lie/cuda_qwen4exp_workspace.h"
 #include "../src/qwen4exp_workspace_bind_internal.h"
 #include "lie/cuda_q8_0_mm.h"
+#include "lie/cuda_ds4_dense_prefill.h"
 #include <assert.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -207,6 +208,45 @@ int main(void) {
         .struct_bytes=sizeof(decoder),.rows=ROWS,.layer_count=LAYERS,
         .model=(const lie_qwen4exp_gguf *)&model,.layers=layers,.ple=&ple};
     lie_cuda_qwen4exp_workspace_layout layout;lie_error error={0};
+#ifdef LIE_DS4_CUBLAS_PREFILL_CANDIDATE
+    /* Real joined GDN widths exceed either separate projection. Planning must
+     * reserve the fused shape even when bootstrap starts with fusion off. */
+    lie_cuda_qwen4exp_gdn_args saved_gdn=recurrent[0].recurrent;
+    for(unsigned q8_rates=0;q8_rates<2;++q8_rates) {
+        lie_cuda_qwen4exp_gdn_args *g=&recurrent[0].recurrent;
+        g->rows=2048;g->projection_fused=0;
+        g->qkv=q8_view(0x20000000u,2560u,10240u);
+        g->gate=q8_view(0x24000000u,2560u,6144u);
+        g->beta=q8_view(0x26000000u,2560u,48u);g->alpha=g->beta;
+        if(!q8_rates){g->beta.type=LIE_GGUF_F32;g->alpha.type=LIE_GGUF_F32;}
+        lie_cuda_ds4_dense_sizes joined;
+        assert(lie_cuda_ds4_dense_plan(2048,16384+q8_rates*96u,2560,
+            LIE_GGUF_Q8_0,LIE_DS4_DENSE_SOURCE,&joined,&error)==LIE_OK);
+        assert(lie_cuda_qwen4exp_workspace_decoder_plan(&decoder,&layout,&error)==LIE_OK);
+        const lie_cuda_qwen4exp_workspace_entry *scratch=NULL;
+        for(uint32_t i=0;i<layout.entry_count;++i)
+            if(layout.entries[i].request.id==12u*32u)scratch=&layout.entries[i];
+        assert(scratch&&scratch->request.alignment>=256u);
+        assert(scratch->request.bytes>=joined.scratch_bytes);
+    }
+    recurrent[0].recurrent=saved_gdn;
+    /* The QSA joint is smaller than GDN, so isolate it: an over-sized GDN
+     * arena must not mask an omitted QSA projection in this regression. */
+    lie_cuda_qwen4exp_attention_args saved_qsa=attention[LAYERS-1].attention;
+    attention[LAYERS-1].attention.rows=2048u;
+    attention[LAYERS-1].attention.q=q8_view(0x30000000u,2560u,12288u);
+    lie_cuda_ds4_dense_sizes qsa_joined;
+    assert(lie_cuda_ds4_dense_plan(2048u,13952u,2560u,
+        LIE_GGUF_Q8_0,LIE_DS4_DENSE_SOURCE,&qsa_joined,&error)==LIE_OK);
+    assert(lie_cuda_qwen4exp_workspace_decoder_plan(&decoder,&layout,&error)==LIE_OK);
+    const lie_cuda_qwen4exp_workspace_entry *qsa_scratch=NULL;
+    for(uint32_t i=0;i<layout.entry_count;++i)
+        if(layout.entries[i].request.id==12u*32u)qsa_scratch=&layout.entries[i];
+    assert(qsa_scratch&&qsa_scratch->request.alignment>=256u);
+    assert(qsa_scratch->request.bytes>=qsa_joined.scratch_bytes);
+    attention[LAYERS-1].attention=saved_qsa;
+#endif
+
     assert(lie_cuda_qwen4exp_workspace_decoder_plan(&decoder,&layout,&error)==LIE_OK);
     assert(layout.entry_count>40&&layout.entry_count<128);
     const uint64_t recurrent_bytes[]={32,32,16,16,2304,24576,24576,36864,576,576,36864};

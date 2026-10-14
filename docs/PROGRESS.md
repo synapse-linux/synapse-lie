@@ -2,6 +2,35 @@
 
 # Development progress
 
+## SP11/SP18 joined projection integration correction — October 14, 2026
+
+The r19 original-model functional window stopped on its first C1 prefill with
+`DS4 dense prefill loan is misaligned or too small` (exit1). C2/C4/C8 did not
+run. This is not accepted throughput evidence. The retained analysis is
+`evidence/qwen38-sp18-model-cohorts-20261014-r19/analysis.json`.
+
+The shared arena planner and binder now use the same GDN sizing helper. It
+reserves the joint QKV/gate projection (16384 columns), the homogeneous Q8
+rates variant (16480 columns), individual projections and the F32 rates pair,
+independent of the initial fusion selector. This fixes the missing extent
+rather than changing arithmetic or falling back to a different kernel.
+
+A regression failed before the correction and passes afterward. A separate
+QSA case verifies the 13952-column joint allocation without a larger GDN
+allocation masking it. Two focused CTests pass normally and with ASan/UBSan;
+logs remain in `evidence/qwen38-ds4-joined-workspace-20261014-r1/`.
+These are host planner/binding checks, not a new model or performance result.
+The prepared r20 capsule predates this follow-up fixture and must be refreshed
+and rehashed before use; it has not qualified this source.
+
+SP11's checked status applies to the previously selected HC implementation;
+its later cuBLAS/writeback candidates still require full-model integration
+acceptance. SP12, SP16, SP17 and SP18 remain open. The graph cache is currently
+C1-only; cohort sampling is greedy-only and persistent per-slot checkpoints
+remain unsupported. The shared runtime progresses asynchronously internally,
+but the executor's completed-call ABI still waits on its worker. These limits
+must not be represented as complete cohort or end-to-end reactive closure.
+
 ## SP17 public dispatch counters — October 14, 2026
 
 The shared C17 executor now exposes an owner-thread snapshot of actual dense,

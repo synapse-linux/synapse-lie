@@ -201,6 +201,42 @@ static lie_status q8_projection_bytes(const lie_cuda_qwen4exp_tensor_view *weigh
 #endif
     return s;
 }
+/* Reserve every reachable projection, including the joined Q8 prefix. The
+ * workspace can be bootstrapped with separate projections and later reused
+ * with fusion, so sizing must not depend on the current phase selector. */
+static lie_status gdn_projection_bytes(const lie_cuda_qwen4exp_gdn_args *a,
+    uint64_t *out,lie_error *e) {
+    const lie_cuda_qwen4exp_tensor_view *weights[]={&a->qkv,&a->gate,
+        &a->beta,&a->alpha,&a->output};
+    uint64_t bytes=0;
+    for(unsigned i=0;i<5u;++i) {
+        uint64_t need=0;
+        lie_status s=q8_projection_bytes(weights[i],a->rows,&need,e);
+        if(s!=LIE_OK)return s;
+        if(need>bytes)bytes=need;
+    }
+    if(a->qkv.type==LIE_GGUF_Q8_0&&a->gate.type==LIE_GGUF_Q8_0) {
+        lie_cuda_qwen4exp_tensor_view joint=a->qkv;
+        uint64_t columns=joint.dimensions[1]+a->gate.dimensions[1];
+        if(a->beta.type==LIE_GGUF_Q8_0&&a->alpha.type==LIE_GGUF_Q8_0)
+            columns+=a->beta.dimensions[1]+a->alpha.dimensions[1];
+        if(columns>UINT32_MAX)return fail(e,LIE_RESOURCE_LIMIT,"Joined GDN workspace width overflows");
+        joint.dimensions[1]=columns;
+        uint64_t need=0;
+        lie_status s=q8_projection_bytes(&joint,a->rows,&need,e);
+        if(s!=LIE_OK)return s;
+        if(need>bytes)bytes=need;
+    }
+    if(a->beta.type==LIE_GGUF_F32&&a->alpha.type==LIE_GGUF_F32) {
+        lie_cuda_qwen4exp_tensor_view rates=a->beta;
+        rates.dimensions[1]*=2u;
+        uint64_t need=0;
+        lie_status s=q8_projection_bytes(&rates,a->rows,&need,e);
+        if(s!=LIE_OK)return s;
+        if(need>bytes)bytes=need;
+    }
+    *out=bytes;return LIE_OK;
+}
 static lie_status add_q8_projection(lie_cuda_qwen4exp_workspace_request *r,
     uint32_t *n,const lie_cuda_qwen4exp_tensor_view *weight,uint32_t rows,
     lie_error *e) {
@@ -263,20 +299,9 @@ static lie_status plan_recurrent(const lie_cuda_qwen4exp_recurrent_layer_args *a
     s=add_readout(r,n,FAMILY_REC_ATTN,&readout,e);if(s!=LIE_OK)return s;
     s=add_readout_q8(r,n,&a->attention_readout,e);if(s!=LIE_OK)return s;
     s=lie_cuda_qwen4exp_gdn_plan(&a->recurrent,&gdn,e);if(s!=LIE_OK)return s;
-    const lie_cuda_qwen4exp_tensor_view *gdn_weights[]={&a->recurrent.qkv,
-        &a->recurrent.gate,&a->recurrent.beta,&a->recurrent.alpha,
-        &a->recurrent.output};
-    for(uint32_t i=0;i<5u;++i) {
-        s=add_q8_projection(r,n,gdn_weights[i],a->recurrent.rows,e);
-        if(s!=LIE_OK)return s;
-    }
-    /* Reserve the typed F32 pair even when this bootstrap is separate:
-     * later windows can select fusion in the other phase of this runtime. */
-    if(a->recurrent.beta.type==LIE_GGUF_F32 && a->recurrent.alpha.type==LIE_GGUF_F32) {
-        lie_cuda_qwen4exp_tensor_view rates=a->recurrent.beta;
-        rates.dimensions[1]*=2u;
-        s=add_q8_projection(r,n,&rates,a->recurrent.rows,e);if(s!=LIE_OK)return s;
-    }
+    uint64_t projection_bytes=0;
+    s=gdn_projection_bytes(&a->recurrent,&projection_bytes,e);if(s!=LIE_OK)return s;
+    s=add_max(r,n,FAMILY_Q8_PARTIALS,0,projection_bytes,e);if(s!=LIE_OK)return s;
     s=lie_cuda_gdn_layout(&a->recurrent.gdn,&core,e);if(s!=LIE_OK)return s;
     const uint64_t gdn_bytes[GDN_SLOT_COUNT]={gdn.projected_bytes,
         gdn.packed_projection_bytes,gdn.value_output_bytes,gdn.branch_output_bytes,
@@ -609,22 +634,8 @@ static lie_status bind_recurrent(const lie_cuda_qwen4exp_workspace *w,
             &a->recurrent.gdn.buffers[gdn_core_fields[i-4u]];
         s=span_for(w,FAMILY_REC_GDN,i,n,target,e);if(s!=LIE_OK)return s;
     }
-    const lie_cuda_qwen4exp_tensor_view *q8_weights[]={&a->recurrent.qkv,
-        &a->recurrent.gate,&a->recurrent.beta,&a->recurrent.alpha,
-        &a->recurrent.output};
     uint64_t q8_bytes=0;
-    for(uint32_t i=0;i<5u;++i) {
-        uint64_t need=0;s=q8_projection_bytes(q8_weights[i],a->recurrent.rows,&need,e);
-        if(s!=LIE_OK)return s;
-        if(need>q8_bytes)q8_bytes=need;
-    }
-    if(a->recurrent.beta.type==LIE_GGUF_F32 && a->recurrent.alpha.type==LIE_GGUF_F32) {
-        lie_cuda_qwen4exp_tensor_view rates=a->recurrent.beta;
-        rates.dimensions[1]*=2u;
-        uint64_t need=0;s=q8_projection_bytes(&rates,a->recurrent.rows,&need,e);
-        if(s!=LIE_OK)return s;
-        if(need>q8_bytes)q8_bytes=need;
-    }
+    s=gdn_projection_bytes(&a->recurrent,&q8_bytes,e);if(s!=LIE_OK)return s;
     s=span_for(w,FAMILY_Q8_PARTIALS,0,q8_bytes,&a->recurrent.q8_partials,e);
     if(s!=LIE_OK)return s;
     a->recurrent.x=a->attention_readout.mixed;

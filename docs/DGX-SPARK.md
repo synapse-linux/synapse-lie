@@ -585,7 +585,13 @@ SP18's public executor was C1-only. Current work centralizes the C17 policy,
 reports linked kernel selections, aligns the build products and restores the
 cohort adapter with corrected head selection, decode bindings and request-slot
 graph identity. Five focused host contracts pass normally and under ASan/UBSan;
-The combined CUDA build and113 synthetic numeric cases pass in r18; original-model qualification of this combined source remains pending.
+The combined CUDA build and113 synthetic numeric cases pass in r18. The r19
+original-model attempt then failed at C1 prefill because the arena omitted
+joined GDN scratch. The planner/binder correction and isolated GDN/QSA host
+regressions now pass normally and under ASan/UBSan; corrected original-model
+qualification remains pending. SP11's checked status covers its previously
+selected HC path, not acceptance of the later cuBLAS/writeback candidates.
+See [integration correction](PROGRESS.md#sp11sp18-joined-projection-integration-correction--october-14-2026).
 The later owner direction is to complete the implementation through SP18 before
 the overall comparison, preserving intermediate work. It supersedes the old
 peak-speed prerequisite for SP18 implementation. Fixed2K remains the gain
