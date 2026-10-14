@@ -23,7 +23,8 @@ The server and canonical core bench now share an explicit
 default.
 The direct core bench accepts `--chat-file` for text-only OpenAI Chat requests.
 It uses the server's C parser, Chat-to-core conversion and multi-choice
-admission for greedy `n=2..8`. Reports identify this single-request cohort
+admission for `n=2..8`, with a reproducible seed required for sampling.
+Reports identify this single-request cohort
 separately from independent `--users` and from raw text or physical tokens.
 OpenAI model list and detail responses share one protocol projection.
 Stored-response objects, tool-call JSON, request options and live JSON/SSE

@@ -460,6 +460,7 @@ static json_object *core(json_object *rows, nb_error *e) {
   size_t users = (size_t)nb_number(id, "users"),
          reps =
              (size_t)(nb_number(id, "warmups") + nb_number(id, "repetitions"));
+  bool chat_choices=eqs(id,"cohort_kind","chat-choices");
   CHECK(json_object_array_length(input) == 1 &&
             json_object_array_length(samples) == reps &&
             json_object_array_length(jobs) == reps * users,
@@ -591,9 +592,10 @@ static json_object *core(json_object *rows, nb_error *e) {
                 (!tg || tg_calls > 0) && total > 0 && pp_ns <= total &&
                 tg_ns <= total - pp_ns,
             "Invalid core phase timing or dispatch count");
+      json_object *reference=chat_choices?json_object_array_get_idx(jobs,u):first;
       CHECK(total > 0 && tg <= nb_number(id, "output_limit") &&
                 output_ids(nb_get(r, "output_ids"), tg) &&
-                nb_same(r, first, "output_ids"),
+                nb_same(r, reference, "output_ids"),
             "Core output count or reproducible drift");
       CHECK(eqs(r, "finish", "stop") || (eqs(r, "finish", "length") &&
                                          tg == nb_number(id, "output_limit")),
@@ -680,6 +682,9 @@ static json_object *core(json_object *rows, nb_error *e) {
       json_object_new_boolean(flag(id, "checkpoint_compression")));
   fields(point, in, "prompt_tokens physical_ids_sha256");
   nb_add(point, "output_ids", nb_get(first, "output_ids"));
+  if(chat_choices){json_object *outputs=json_object_new_array();
+    for(size_t u=0;u<users;++u)json_object_array_add(outputs,nb_copy(nb_get(json_object_array_get_idx(jobs,u),"output_ids")));
+    json_object_object_add(point,"choice_output_ids",outputs);}
   json_object_object_add(point, "full_output_budget",
                          json_object_new_boolean(full));
   json_object *params = json_object_new_object(),
@@ -1051,7 +1056,8 @@ static json_object *comparison(json_object *a, json_object *b, bool cache_build,
             "Comparison capacity or physical input mismatch");
     json_object *r = json_object_new_object();
     json_object_array_add(out, r);
-    bool equal = nb_same(p, q, http ? "output_hashes" : "output_ids"),
+    bool equal = nb_same(p, q, http ? "output_hashes" :
+                         iscore&&eqs(p,"cohort_kind","chat-choices") ? "choice_output_ids" : "output_ids"),
          full = flag(p, "full_output_budget") && flag(q, "full_output_budget"),
          eligible = equal && full;
     json_object_object_add(r, http ? "output_equal" : "tokens_equal",

@@ -9,8 +9,8 @@ point used by HTTP. A separate `cohort_kind` report field distinguishes one
 Chat request with several choices from several independent `--users` jobs.
 The Python and native report comparisons reject mixing these cohorts.
 Bench output still records each choice's physical prompt, confirmed output
-and retirement. Non-greedy multi-choice is held for a per-choice witness and
-report contract; it is not silently treated as repeated greedy output.
+and retirement. Seeded choices use separate output witnesses, and both
+reporters compare all choice streams across repetitions.
 
 The synthetic bench suite passes 23/23, the matched HTTP/bench profile test
 passes for `n=1` and `n=2`, and the native reporter accepts a completed `n=2`

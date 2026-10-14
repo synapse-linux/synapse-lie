@@ -314,7 +314,8 @@ def read_core_result(path,rows):
             first=r['first_token_ns']
             if (r['output_tokens']==0 and first is not None) or (r['output_tokens']>0 and (type(first) is not int or not 0<=first<=r['total_ns'])):
                 raise ValueError('core first-token timing')
-            if r['output_ids']!=jobs[0]['output_ids']:raise ValueError('core greedy output drift')
+            reference=jobs[r['user']] if cohort_kind=='chat-choices' else jobs[0]
+            if r['output_ids']!=reference['output_ids']:raise ValueError('core output drift')
         if ram:
             hits=sum(r.get('cached_tokens',0)>0 and not r.get('ssd_cached_tokens',0) for r in group)
             if sample.get('cache_hits')!=hits or sample.get('cache_misses')!=users-hits or sample.get('cache_budget_bytes')!=cache_budget or not 0<=sample.get('cache_retained_bytes',-1)<=cache_budget:raise ValueError('core cache cohort accounting')
@@ -352,6 +353,7 @@ def read_core_result(path,rows):
         total_ns=distribution([r['total_ns'] for r in measured]),
         job_prefill_tps=distribution([r['prefill_tokens']*1e9/r['prefill_ns'] for r in measured if r['prefill_ns']]),
         output_per_total_wall_tps=distribution([r['output_per_total_wall_tps'] for r in samples if not r['warmup']]))
+    if cohort_kind=='chat-choices':point['choice_output_ids']=[r['output_ids'] for r in jobs[:users]]
     return {'identity':identity,'source':str(Path(path).resolve()),'source_sha256':hashlib.sha256(Path(path).read_bytes()).hexdigest(),
         'configurations':[point],'jobs':jobs,'samples':samples,'loading':[r for r in rows if r['event']=='core_ready']}
 
@@ -366,7 +368,9 @@ def compare_core(a,b,compare_cache_build=False):
     if p['reasoning_policy']!=q['reasoning_policy']:raise ValueError('core reasoning policy mismatch')
     differences={k:{'primary':p[k],'reference':q[k]} for k in ('cache_retention_policy','checkpoint_compression','checkpoint_codec','checkpoint_policy','checkpoint_parameters','checkpoint_flags','state_format') if p[k]!=q[k]}
     if differences and not compare_cache_build:raise ValueError('core cache build mismatch; use explicit cache-build comparison')
-    equal=p['output_ids']==q['output_ids'];eligible=equal and p['full_output_budget'] and q['full_output_budget']
+    equal=(p['choice_output_ids']==q['choice_output_ids'] if p['cohort_kind']=='chat-choices'
+           else p['output_ids']==q['output_ids'])
+    eligible=equal and p['full_output_budget'] and q['full_output_budget']
     denominator=q['output_per_total_wall_tps']['median']
     return [{'tokens_equal':equal,'eligible':eligible,'cache_build_comparison':compare_cache_build,'build_setting_differences':differences,
         'output_per_total_wall_ratio':p['output_per_total_wall_tps']['median']/denominator if eligible and denominator else None}]

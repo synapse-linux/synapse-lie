@@ -332,11 +332,26 @@ class CoreBench(unittest.TestCase):
             refused=subprocess.run(base+['--users','3'],capture_output=True,text=True,timeout=15)
             self.assertEqual(refused.returncode,2,refused.stderr)
             self.assertFalse(output.exists())
-            request.update(temperature=0.5,seed=7)
+            request.update(temperature=1.7,seed=7)
             source.write_text(json.dumps(request))
-            refused=subprocess.run(base,capture_output=True,text=True,timeout=15)
-            self.assertEqual(refused.returncode,2,refused.stderr)
-            self.assertFalse(output.exists())
+            sampled_base=base.copy();sampled_base[sampled_base.index(':fixture:')]=':sampled-choices:'
+            sampled=subprocess.run(sampled_base,capture_output=True,text=True,timeout=15)
+            self.assertEqual(sampled.returncode,0,sampled.stderr)
+            sampled_result=REPORT['read_result'](output)
+            jobs=sampled_result['jobs']
+            self.assertNotEqual(jobs[0]['output_ids'],jobs[1]['output_ids'])
+            self.assertEqual(jobs[0]['output_ids'],jobs[2]['output_ids'])
+            self.assertEqual(jobs[1]['output_ids'],jobs[3]['output_ids'])
+            self.assertEqual(sampled_result['configurations'][0]['choice_output_ids'],
+                             [jobs[0]['output_ids'],jobs[1]['output_ids']])
+            altered=copy.deepcopy(sampled_result)
+            altered['configurations'][0]['choice_output_ids'][1][0]+=1
+            self.assertFalse(REPORT['compare'](sampled_result,altered)[0]['tokens_equal'])
+            rows=[json.loads(line) for line in output.read_text().splitlines()]
+            choice_one=next(row for row in rows if row['event']=='job' and row['rep']==1 and row['user']==1)
+            choice_one['output_ids'][0]+=1
+            corrupt=root/'corrupt.jsonl';corrupt.write_text('\n'.join(json.dumps(row) for row in rows)+'\n')
+            with self.assertRaises(ValueError):REPORT['read_result'](corrupt)
 
     def test_failure_preserved_and_no_average(self):
         with tempfile.TemporaryDirectory(prefix='lie-core-failure-') as tmp:
