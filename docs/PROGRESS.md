@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## HTTP private-header dependency cleanup — October 14, 2026
+
+`server_internal.h` now includes only the request event state, telemetry state
+and transport layout types it defines. The two adapter modules and `server.c`
+include their wire, replay and lifecycle contracts directly. No request-state
+field, allocation, callback or numerical dispatch changed. The server and
+synthetic server build with `-Werror`; four focused HTTP CTests pass 4/4 in
+the normal build and 4/4 under ASan/UBSan. The initial sandboxed CTest calls
+exited 8 because private loopback sockets were denied; the permitted loopback
+runs exited 0. The full transport layout remains shared by three transport
+files, so phase 1/2 opacity and lifecycle qualification are still open.
+
 ## Phase E integrated GLM functional qualification — October 14, 2026
 
 Work resumed from the phase-D merge on

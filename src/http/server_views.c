@@ -2,6 +2,8 @@
 #include "server_internal.h"
 #include "actuator_api.h"
 #include "openai_route_api.h"
+#include "openai_wire.h"
+#include "request_transport.h"
 #include "openai_stored.h"
 #include "openai_admission.h"
 #include "stored_admission.h"

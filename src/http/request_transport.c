@@ -1,11 +1,13 @@
 /* SPDX-License-Identifier: MIT */
 #include "server_internal.h"
 #include "request_transport.h"
+#include "openai_wire.h"
 #include "openai_admission.h"
 #include "openai_choices.h"
 #include "openai_route_api.h"
 #include "openai_single.h"
 #include "response.h"
+#include "lie/responses.h"
 #include "stored_lifecycle.h"
 #include "output_policy.h"
 #include "telemetry.h"

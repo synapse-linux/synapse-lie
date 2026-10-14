@@ -2,25 +2,8 @@
 #ifndef LIE_SERVER_HTTP_INTERNAL_H
 #define LIE_SERVER_HTTP_INTERNAL_H
 /* Private server contract. The transport owns every connection and libuv handle. */
-#include "lie/choices.h"
-#include "lie/metrics.h"
-#include "lie/records.h"
-#include "lie/responses.h"
-#include "lie/state.h"
-#include "lie/tools.h"
-#include "lie/wire.h"
-#include "lie/worker.h"
-#include "json_text.h"
-#include "event_delivery.h"
-#include "http_transport.h"
-#include "openai_wire.h"
-#include "openai_replay.h"
 #include "request_event.h"
-#include "request_transport.h"
-#include "response.h"
 #include "telemetry_state.h"
-#include "telemetry.h"
-#include <json-c/json.h>
 #include <llhttp.h>
 #include <stdbool.h>
 #include <stddef.h>

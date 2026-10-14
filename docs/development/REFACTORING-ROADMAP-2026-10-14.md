@@ -446,8 +446,14 @@ longer include the private `server` layout. The owner in `server.c` constructs
 the borrowed view. Metric schema registration and its label vocabulary now
 live in `telemetry_registration.c`, separate from runtime snapshots and
 publication in `telemetry.c`; the registry and state lifetime are unchanged.
-The remaining OpenAI, Actuator and request-transport
-modules still use `server_internal.h`, so shrinking that header remains open.
+Only `server.c` and its two transport-owned adapter modules include
+`server_internal.h`. The private header now includes only its own layout and
+event/telemetry dependencies; the adapters include their wire and lifecycle
+contracts directly. This reduces transitive coupling without changing the
+request path. The three files still share the full transport layout, so an
+opaque transport handle and the complete phase-2 lifecycle contract remain
+open. Four focused HTTP tests pass in both normal and ASan/UBSan builds; no
+throughput claim follows from this include cleanup.
 
 Shared response and error projection now lives in `src/http/response.c` for
 OpenAI and Actuator. `server.c` retains libuv writes and connection retirement.
