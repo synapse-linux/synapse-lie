@@ -2,6 +2,41 @@
 
 # Development progress
 
+## SP11 corrected HC Q8 decode improves C1; quality remains open — October 14, 2026
+
+R44 builds b6eb36de with decode-only HC Q8 and exercises the actual selected
+Q8 API. Twelve GPU cases pass, including N4/K10240 for1/2/4/8 rows and both
+BF16/F32 outputs, independent FP64 oracle and graph/sticky-fault checks.
+The public model counters confirm decode N4/K10240 uses `q8_ds4_raw_split8`
+while prefill inject remains F16; stable graph reuse is retained.
+
+Complete same-window physical2048/chunk2048/KV8/TG256, warmup1/trials3:
+retained original-HC control PP1124.258509/TG27.778615; corrected HC-Q8 decode
+PP1124.927741/TG29.201113. PP+0.06% (unchanged), TG+5.12%. Every candidate
+TG trial exceeds every control trial. All256 output IDs and prefill hashes
+match across performance arms; both repeat deterministically. Allocated HC
+Q8 arena679608324 bytes. The original GGUF remains unchanged. Native reporting
+exports CSV/SVG/PNG from the raw JSONL.
+
+Four exact2048-token/512-output candidate quality cases are compared with the
+retained R38 selected baseline (historical quality evidence, no timing claim).
+Prefill hashes match all four. First ID differences40/106/39/16; case3 differs
+only after EOS10. Weather completes at422 versus444 tokens. SPSC and librarian
+responses both truncate at512; memo rewrite is omitted by both. The candidate
+librarian answer more directly describes cart/shelf merging. However, its SPSC
+answer gives an incomplete/ambiguous fullness check (`next_write==read_index`
+without the required wrap/occupancy convention) where the reference explicitly
+uses occupancy. This does not establish general nonregression. Preserve the
+measured winner; HC Q8 remains diagnostic OFF until quality acceptance resolves
+that concern. Do not discard the speed gain because the prefill variant lost,
+or repeat unchanged performance measurements to answer a semantic question.
+
+Evidence: `evidence/qwen38-ds4-hc-inject-20261014-r44/analysis.json`,
+`quality-analysis.json`, `quality-responses.txt`, `manual-quality-review.json`.
+All executions and two-scan retirement pass; no .156/.157 modification.
+SP16/SP17 remain open, no new checkbox,49 TG target not reached.
+
+
 ## SP11 HC Q8 CUDA acceptance and missing inject dispatch — October 14, 2026
 
 R41 compiles the shared public CUDA client and passes the exact pinned DS4

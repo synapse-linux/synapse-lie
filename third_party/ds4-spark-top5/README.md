@@ -205,3 +205,9 @@ function and compiles the complete consumer path. R42/R43 find a missed
 upstream `matvec_q8_split`. `lie_cuda_q8_0_mm_ds4_decode_selected` now includes
 that case for1..8 decode rows; host checks pass, corrected GPU acceptance is
 pending. Conversion remains diagnostic OFF. See SP11 in docs/DGX-SPARK.md.
+
+R44 validates the corrected selected N4 dispatch with twelve CUDA cases and
+public-model counters. Decode-only HC Q8 improves fixed2048 TG27.779→29.201
+(+5.12%) with unchanged PP. Quality texts differ; the SPSC response's fullness
+check needs assessment, so the lossy derivative stays diagnostic OFF. The
+implementation and speed evidence are retained independently of that gate.

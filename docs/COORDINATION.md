@@ -1,5 +1,16 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark HC inject r44 retired — October 14, 2026
+
+Pland5be4b54a67f161ec33ea0c42ffcd9d52073d986cc3ad0d84c4738a5f36265ba
+builds b6eb36de, passes the selected Q8 numerical suite, runs two complete
+fixed2048/TG256 performance arms and four exact2048/TG512 quality cases.
+The original-HC performance control is the SHA-verified retained R42 binary;
+quality reference is retained R38 output. Runner0/postflight0; two scans verify
+owned processes/containers absent, no compute clients, original lease released,
+model stat unchanged. All evidence collected and reviewed locally. No .156/.157
+access, file conversion/hash, deployment, tuning or future reservation.
+
 ## Dedicated Spark HC Q8 r41–r43 retired — October 14, 2026
 
 R41 plan0f3376a3a19373a958e848134dff2718e1579b500d42c4a2d548547d368fdacc:
