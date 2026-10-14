@@ -30,8 +30,13 @@ accounting and the pre-header HTTP error. Each pump retains its own Chat or
 Responses SSE terminal formatting after headers have been sent.
 `src/http/openai_admission.c` owns Chat/Responses parsing and steering
 validation from a borrowed, stack-only body/model/history/worker view.
-`src/http/openai_admission_bridge.c` owns history lookup, HTTP error mapping,
-policy validation, core submission and mutable connection state.
+`src/http/openai_admission_bridge.c` owns history lookup, HTTP error mapping
+and the stored-record transaction around submission. It still borrows the
+private connection layout for these route decisions.
+`src/http/request_admission.c` prepares the request-owned state and core input,
+checks the generation policy, and submits one job or several choices through
+the shared core. It needs only the request state and core worker, not a socket
+or libuv handle.
 `src/http/openai_request_options.c` owns the common copied request options
 used by live admission and stored records; stored output projection stays in
 `openai_stored_wire.c`.
@@ -96,7 +101,7 @@ original job's event ticket or returns its output credit.
 
 | Transition | Owner | Rule |
 | --- | --- | --- |
-| Request admission | OpenAI admission and core | Parse and validate once, then submit to the shared core. Errors are sent before transport polls start. |
+| Request admission | OpenAI admission, request admission and core | Parse and validate once, prepare request state and policy, then submit to the shared core. The route maps errors before transport polls start. |
 | Retained record transaction | Stored admission | Prepare and charge the optional record before core submission; attach the admitted job after submission. On refusal, remove the record from the store and release the connection reference. If attachment fails, cancel and release the admitted job before rollback. |
 | Event acquisition | HTTP event delivery | `next` borrows at most one nonterminal ticket. A retained first choice goes through `lie_record_next`; other choices use the job stream. The loan does not retain a job or record reference. |
 | Buffered or written output | HTTP transport | A streamed event keeps its ticket until the libuv write completes. A buffered event releases its ticket after the bytes are copied. |
@@ -126,4 +131,6 @@ choice polls. `lie_http_retire_request()` accepts only the request state and
 runs exactly once after the last handle closes. This adds no allocation or
 dynamic dispatch to the token path. Admission and the live output pumps still
 access the private connection layout, so opaque request accessors and the
-broader phase 1/2 boundary remain open.
+broader phase 1/2 boundary remain open. Request preparation and core submission
+now operate on that state directly, but history resolution, stored-record
+linkage and HTTP error projection still use the connection bridge.

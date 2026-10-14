@@ -9987,3 +9987,38 @@ five-FD release SHA256 is
 `822d21069d63c6d1108f2a045c337c583893e6ae86f6a0608c0f2ebab42d8b11`.
 Two external scans found no owned processes or KFD clients, and all five locks
 were free. Evidence is in `evidence/http-request-state-20261014/`.
+
+## 2026-10-14: prepare HTTP requests and submit core jobs through request state
+
+`src/http/request_admission.c` now initializes the request-owned output and
+wire options, creates the request ID, checks the core generation policy and
+submits one job or multiple choices. `openai_admission_bridge.c` still resolves
+history, coordinates the optional stored-record transaction and maps failures
+to HTTP responses. The new functions use `lie_http_request_state` and the C17
+core worker rather than a socket or libuv handle. Request counter order and
+the error mapping remain the same; no per-token callback or extra per-request
+allocation was introduced. The bridge still borrows the private connection
+layout, so this is one more phase-1/2 boundary, not the completed interface.
+
+Release and ASan/UBSan synthetic server builds pass five focused HTTP CTests.
+Serving, Responses and tool-call integration pass in both builds; Release
+context and prefix-cache checks also pass. A parent/current loopback witness
+matches status, header order and SSE frame counts for Chat single-choice,
+multi-choice, Responses and stored replay. Synthetic host ABBA latency changes
+are +0.38%, −0.99% and +0.30% for the first three routes. This short CPU
+fixture does not establish a server speed change.
+
+The required end-of-delivery `corpus-walk-v2` reused the saved historic and
+selected Q2 binaries, exact physical 2K/4K/6K/8K IDs, C1 AR, chunk2048/TG128
+and ABBA order. Historic PP medians were 1559.317, 1423.553, 1389.427 and
+1416.155 tok/s; selected medians were 1494.366, 1355.990, 1327.770 and
+1349.384 tok/s. Selected gaps were −4.17%, −4.75%, −4.44% and −4.71%; TG
+stayed near 27.8 tok/s. Same-arm PP drift stayed below 0.49%. These saved
+binaries predate the HTTP edit: this is a reference checkpoint, not a causal
+measurement of the refactor. Independent output-ID/hash review passed. Strong
+closure SHA256 is
+`ae6e33d5376123e9646cef5424d304333da82fd1b846bed9a19b7f45d82e1b54`;
+five-FD release SHA256 is
+`3add4128d76e1723718d1a6a0c1f63356cd45ddd4a8b06523cd67a717c85fa7e`.
+Two external scans found no owned processes or KFD clients, and all five locks
+were free. Evidence is in `evidence/http-request-admission-20261014/`.
