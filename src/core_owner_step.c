@@ -155,6 +155,28 @@ static owner_transition owner_apply_steering(lie_core *w, lie_job *j,
   return OWNER_CONTINUE;
 }
 
+static owner_transition owner_gate_job(lie_core *w, lie_job *j,
+                                       size_t index, const lie_core_info *wi) {
+  if (atomic_load(&w->stop) && !atomic_load(&j->cancel) && j->sequence &&
+      !wi->error[0] && w->options.cache_policy.enabled &&
+      w->options.cache_policy.capture_finish && !j->shutdown_saved &&
+      (w->options.prefix_cache_bytes || w->store) && j->position &&
+      j->position >= w->options.cache_policy.min_tokens) {
+    j->shutdown_saved = true;
+    j->capture_pending = LIE_CACHE_SHUTDOWN;
+    return OWNER_PROGRESS;
+  }
+  if (atomic_load(&j->cancel) || atomic_load(&w->stop)) {
+    lie_core_finish_job(w, index, LIE_FINISH_CANCEL, "cancelled");
+    return OWNER_PROGRESS;
+  }
+  if (wi->state == LIE_FAILED) {
+    lie_core_finish_job(w, index, LIE_FINISH_BACKEND, "backend_failed");
+    return OWNER_PROGRESS;
+  }
+  return OWNER_CONTINUE;
+}
+
 /* One owner turn for one admitted slot; the worker retains slot ownership. */
 bool lie_core_owner_step(lie_core *w, size_t index, lie_host_cpu_probe *host) {
   lie_job *j = w->jobs[index];
@@ -171,23 +193,9 @@ bool lie_core_owner_step(lie_core *w, size_t index, lie_host_cpu_probe *host) {
       owner_finish_capture(w, j, index, &wi, host, &error);
   if (transition != OWNER_CONTINUE)
     return transition == OWNER_PROGRESS;
-  if (atomic_load(&w->stop) && !atomic_load(&j->cancel) && j->sequence &&
-      !wi.error[0] && w->options.cache_policy.enabled &&
-      w->options.cache_policy.capture_finish && !j->shutdown_saved &&
-      (w->options.prefix_cache_bytes || w->store) && j->position &&
-      j->position >= w->options.cache_policy.min_tokens) {
-    j->shutdown_saved = true;
-    j->capture_pending = LIE_CACHE_SHUTDOWN;
-    return true;
-  }
-  if (atomic_load(&j->cancel) || atomic_load(&w->stop)) {
-    lie_core_finish_job(w, index, LIE_FINISH_CANCEL, "cancelled");
-    return true;
-  }
-  if (wi.state == LIE_FAILED) {
-    lie_core_finish_job(w, index, LIE_FINISH_BACKEND, "backend_failed");
-    return true;
-  }
+  transition = owner_gate_job(w, j, index, &wi);
+  if (transition != OWNER_CONTINUE)
+    return transition == OWNER_PROGRESS;
   transition = owner_prepare_sequence(w, j, index, &wi, host, &changed);
   if (transition != OWNER_CONTINUE)
     return transition == OWNER_PROGRESS;

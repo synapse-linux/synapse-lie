@@ -735,6 +735,14 @@ and ASan/UBSan run. Local exits are in
 source boundary for this owner step; phase 4 still needs its host-control and
 original-model performance measurements.
 
+The final owner-step gate now groups shutdown capture, cancellation and backend
+failure before sequence preparation, preserving their original precedence.
+Both builds and the same 20 focused core contracts pass again. A direct host
+diagnostic attempt with the host-only bench build exited 1 because that binary
+lacks the Gufo HIP adapter; it is retained as a failed diagnostic, not a timing
+result. The phase-4 measurement gate still needs a GPU-capable local binary and
+the coordinated original-Q2 window.
+
 ## Q2 refactoring performance investigation — October 14, 2026
 
 The original-weight checkpoint now uses the historical `corpus-walk-v2`
