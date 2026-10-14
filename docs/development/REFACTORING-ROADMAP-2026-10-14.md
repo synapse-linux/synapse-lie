@@ -79,6 +79,8 @@ The Actuator telemetry bridge now borrows its view from `server.c`, the sole
 owner of the full server layout, without including `server_internal.h`.
 The retained-record module now owns its background timeout, expiry and
 shutdown retirement; `server.c` only invokes it on timer and shutdown. The
+same module now owns the foreground detach decision after the connection's
+libuv handles close, including background continuation and failure cancel. The
 same server and connection layouts are still shared with OpenAI admission
 and event pumps, so the phase 1/2 ownership boundary remains incomplete.
 Telemetry still uses one synchronous stack view per call; the remaining HTTP

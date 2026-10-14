@@ -64,6 +64,15 @@ void lie_http_stored_dispose(stored_request *r) {
     free(r);
   }
 }
+void lie_http_stored_detach(stored_request *r, bool stopping) {
+  r->foreground = NULL;
+  lie_record_view v;
+  lie_record_snapshot(r->record, &v);
+  if (stopping)
+    lie_http_stored_dispose(r);
+  else if (!v.done && !lie_http_stored_start(r))
+    lie_job_cancel(lie_record_job(r->record));
+}
 void lie_http_stored_tick(server *s, uint64_t now_ns) {
   stored_request *r = s->stored;
   while (r) {

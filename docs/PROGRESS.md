@@ -9095,3 +9095,12 @@ ASan/UBSan when the stored-admission contract is rerun serially: its first
 parallel sanitizer run read the asynchronous cancellation counter before the
 worker retired the cancelled job. No GPU or model inference was run, and no
 throughput change is claimed. The broader request lifecycle still needs work.
+
+## 2026-10-14: stored foreground detach uses the retained lifecycle owner
+
+The server still owns connection and libuv-handle closure. Once those handles
+close, it now asks `stored_lifecycle.c` to detach the foreground. That module
+applies the existing background-poll, failed-start cancellation and shutdown
+disposal rules beside its other retained-record transitions. Six HTTP
+contracts, including background streaming and retained admission, pass in
+normal and ASan/UBSan builds. No model run or throughput claim follows.

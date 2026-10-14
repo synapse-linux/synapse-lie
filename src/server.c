@@ -345,16 +345,8 @@ static void closed(uv_handle_t *h) {
     return;
   if (c->writing || lie_http_event_has_loan(c))
     abort();
-  if (c->stored) {
-    stored_request *r = c->stored;
-    r->foreground = NULL;
-    lie_record_view v;
-    lie_record_snapshot(r->record, &v);
-    if (s->stopping)
-      lie_http_stored_dispose(r);
-    else if (!v.done && !lie_http_stored_start(r))
-      lie_job_cancel(lie_record_job(r->record));
-  }
+  if (c->stored)
+    lie_http_stored_detach(c->stored, s->stopping);
   if (c->record)
     lie_record_release(c->record);
   if (c->choices)

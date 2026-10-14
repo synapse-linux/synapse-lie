@@ -11,6 +11,8 @@ struct stored_request *lie_http_stored_find(struct server *s, const char *id,
                                             bool responses);
 bool lie_http_stored_start(struct stored_request *r);
 void lie_http_stored_dispose(struct stored_request *r);
+/* Drop the foreground reference after its connection handles have closed. */
+void lie_http_stored_detach(struct stored_request *r, bool stopping);
 /* Run retained-record timeout and expiry on the server's libuv thread. */
 void lie_http_stored_tick(struct server *s, uint64_t now_ns);
 /* Retire records without a foreground connection during server shutdown. */
