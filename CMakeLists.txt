@@ -723,6 +723,7 @@ set(LIE_SERVER_HTTP_SOURCES
   src/http/server_options.c
   src/http/response.c
   src/http/event_delivery.c
+  src/http/request_admission.c
   src/http/request_lifecycle.c
   src/http/stored_lifecycle.c
   src/http/stored_admission.c

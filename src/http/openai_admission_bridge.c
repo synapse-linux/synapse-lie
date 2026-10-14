@@ -1,14 +1,12 @@
 /* SPDX-License-Identifier: MIT */
 #include "openai_admission.h"
 #include "openai_request_parse.h"
-#include "openai_request_options.h"
+#include "request_admission.h"
 #include "stored_admission.h"
 #include "server_internal.h"
 #include "stored_lifecycle.h"
-#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <time.h>
 
 bool lie_http_admit_chat(connection *c) {
   server *s = c->owner;
@@ -72,42 +70,19 @@ bool lie_http_admit_chat(connection *c) {
     lie_http_error_response(c, 400, "invalid_steering_plan");
     return false;
   }
-  c->request.streaming = request.stream;
-  c->request.include_usage = request.include_usage;
-  c->request.logprobs = request.generation.logprobs != 0;
-  c->request.wire_options = lie_http_stored_options(&request, c->request.responses);
-  if (c->request.wire_options && !json_object_object_length(c->request.wire_options)) {
-    json_object_put(c->request.wire_options);
-    c->request.wire_options = NULL;
-  }
-  c->request.buffer_tool_turn = request.tool_count != 0 ||
-                        request.tool_choice != LIE_TOOLS_AUTO ||
-                        (c->request.logprobs && request.stop_count);
-  c->request.choice_count = request.choices;
-  if (!c->request.streaming || c->request.buffer_tool_turn || c->request.responses) {
-    if (!lie_http_output_state_init(&c->request.output)) {
-      lie_chat_free(&request);
-      lie_http_error_response(c, 500, "allocation_failed");
-      return false;
-    }
-  }
-  snprintf(c->request.request_id, sizeof(c->request.request_id), "%s%s-%llu",
-           c->request.responses ? "resp_" : "chatcmpl-", s->instance,
-           (unsigned long long)++s->request_counter);
-  c->request.created = (int64_t)time(NULL);
   lie_core_request input;
-  lie_chat_core_request(&request, &input);
   lie_generation_policy generation_policy;
-  lie_generation_policy_init(&generation_policy);
-  if (lie_core_generation_policy_snapshot(s->worker, &generation_policy,
-                                          NULL) != LIE_OK) {
+  lie_http_request_prepare_status prepared = lie_http_request_prepare(
+      &c->request, &request, s->worker, s->instance, &s->request_counter,
+      &input, &generation_policy);
+  if (prepared != LIE_HTTP_REQUEST_PREPARED) {
     lie_chat_free(&request);
-    lie_http_error_response(c, 503, "backend_unavailable");
-    return false;
-  }
-  if (request.max_tokens > generation_policy.max_output_tokens) {
-    lie_chat_free(&request);
-    lie_http_error_response(c, 400, "max_output_tokens_exceeds_policy");
+    if (prepared == LIE_HTTP_REQUEST_ALLOCATION_FAILED)
+      lie_http_error_response(c, 500, "allocation_failed");
+    else if (prepared == LIE_HTTP_REQUEST_OUTPUT_LIMIT)
+      lie_http_error_response(c, 400, "max_output_tokens_exceeds_policy");
+    else
+      lie_http_error_response(c, 503, "backend_unavailable");
     return false;
   }
   if ((request.store || request.background) &&
@@ -116,17 +91,9 @@ bool lie_http_admit_chat(connection *c) {
     lie_http_error_response(c, 429, "response_store_full");
     return false;
   }
-  int result =
-      c->request.choice_count > 1
-          ? lie_core_submit_choices_steering(
-                s->worker, &input, c->request.choice_count,
-                steering_plan.count ? &steering_plan : NULL, &c->request.choices)
-          : lie_core_submit_steering(
-                s->worker, &input, steering_plan.count ? &steering_plan : NULL,
-                &c->request.job);
+  int result = lie_http_request_submit(&c->request, s->worker, &input,
+                                       &steering_plan);
   lie_chat_free(&request);
-  if (!result && c->request.choices)
-    c->request.job = lie_choices_job(c->request.choices, 0);
   if (result) {
     lie_http_stored_abort(c);
     lie_http_telemetry_reject(s, result == 2 ? LIE_HTTP_REJECT_CAPACITY

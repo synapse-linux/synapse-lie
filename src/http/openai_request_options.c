@@ -2,7 +2,7 @@
 #include "openai_request_options.h"
 #include <string.h>
 
-json_object *lie_http_stored_options(lie_chat_request *request,
+json_object *lie_http_stored_options(const lie_chat_request *request,
                                      bool responses) {
   json_object *root = request->json_owner, *options = json_object_new_object(),
               *source = NULL;

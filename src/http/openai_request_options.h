@@ -6,6 +6,7 @@
 #include <stdbool.h>
 
 /* Owns the returned JSON object. The parsed request remains caller-owned. */
-json_object *lie_http_stored_options(lie_chat_request *request, bool responses);
+json_object *lie_http_stored_options(const lie_chat_request *request,
+                                     bool responses);
 
 #endif
