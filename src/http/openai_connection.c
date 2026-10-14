@@ -1,10 +1,23 @@
 /* SPDX-License-Identifier: MIT */
 #include "server_internal.h"
 #include "openai_route_api.h"
+#include "openai_stored.h"
 #include "lie/model_config.h"
 
 lie_openai_route_view lie_http_openai_route_view(connection *c) {
   return (lie_openai_route_view){c->url, c->parser.method, c->owner->model_id};
+}
+
+lie_http_stored_connection_view lie_http_stored_connection_borrow(connection *c) {
+  return (lie_http_stored_connection_view){
+      .owner = c->owner,
+      .url = c->url,
+      .body = c->body,
+      .body_size = c->body_size,
+      .request_id_capacity = sizeof(c->request_id),
+      .method = c->parser.method,
+      .steering_enabled = c->owner->steering_enabled,
+  };
 }
 
 bool lie_http_openai_model_view(connection *c, lie_openai_model_view *out) {

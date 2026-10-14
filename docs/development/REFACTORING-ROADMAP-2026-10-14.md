@@ -254,6 +254,11 @@ The retained steering endpoint now hands core snapshots to a separate JSON
 projector without the private connection layout. Its route still owns request
 validation and HTTP errors. The broad layout remains in admission and
 connection-owned delivery, so phase 1 is not complete.
+The stored Chat/Responses router now also borrows a stack-only connection view
+from the transport bridge. It handles protocol routing without including the
+private layout; replay/cancel lifecycle operations and libuv writes remain
+with their existing owners. Admission and event pumps still require narrower
+boundaries.
 
 The HTTP consumer now has one [event ownership boundary](HTTP-REQUEST-LIFECYCLE.md)
 for event acquisition, loan release, credit return and foreground cancellation

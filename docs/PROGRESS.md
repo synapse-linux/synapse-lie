@@ -1,6 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Stored OpenAI routes borrow transport fields — October 14, 2026
+
+`openai_stored.c` no longer includes the full `server_internal.h` layout. The
+transport bridge lends a stack-only URL/method/body/policy view for one route
+call; replay and cancellation still use the shared request lifecycle, while
+stored deletion uses the record owner. No per-token callback or allocation was
+added. Four focused HTTP contracts pass in Release and ASan/UBSan. A direct
+Release CPU-fixture ABBA against parent `b0ec8291`, 100 metadata and 100 list
+requests per arm with a replica, shows no stable per-request cost change: the
+list median difference changes sign across runs, and the second run has
+substantial host drift. Raw samples and exact command exits are retained in
+local `evidence/stored-route-view-20261014/`. This is the second source slice
+since the matched Q2 checkpoint below; the next source edit waits for a new
+matched `corpus-walk-v2` checkpoint.
+
 ## Stored Chat visibility is checked once per list walk — October 14, 2026
 
 The retained-record store now expires completed entries once before the Chat

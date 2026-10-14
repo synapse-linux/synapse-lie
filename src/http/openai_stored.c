@@ -2,22 +2,28 @@
 #include "openai_stored.h"
 #include "openai_stored_metadata.h"
 #include "openai_steering.h"
-#include "server_internal.h"
+#include "openai_route_api.h"
+#include "openai_wire.h"
+#include "request_lifecycle.h"
 #include "stored_lifecycle.h"
 #include "url.h"
+#include "lie/responses.h"
+#include "lie/wire.h"
+#include <llhttp.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
 bool lie_http_route_openai_stored(connection *c, char *query) {
-  server *s = c->owner;
+  lie_http_stored_connection_view route = lie_http_stored_connection_borrow(c);
+  server *s = route.owner;
   const char *prefix = NULL;
   bool responses = false;
-  if (!strncmp(c->url, "/v1/responses/", 14)) {
-    prefix = c->url + 14;
+  if (!strncmp(route.url, "/v1/responses/", 14)) {
+    prefix = route.url + 14;
     responses = true;
-  } else if (!strncmp(c->url, "/v1/chat/completions/", 21))
-    prefix = c->url + 21;
+  } else if (!strncmp(route.url, "/v1/chat/completions/", 21))
+    prefix = route.url + 21;
   if (prefix) {
     char id[129];
     size_t n = strcspn(prefix, "/");
@@ -41,7 +47,7 @@ bool lie_http_route_openai_stored(connection *c, char *query) {
     const char *tail = prefix + n;
     if ((!strcmp(tail, "/steering") || !strncmp(tail, "/steering/", 10)) &&
         !query &&
-        (c->parser.method == HTTP_GET || c->parser.method == HTTP_POST)) {
+        (route.method == HTTP_GET || route.method == HTTP_POST)) {
       unsigned choice = 0;
       bool explicit_choice = tail[9] == '/';
       if (explicit_choice) {
@@ -63,10 +69,10 @@ bool lie_http_route_openai_stored(connection *c, char *query) {
         }
       }
       lie_http_stored_steering_view steering = {
-          .method = c->parser.method,
-          .body = c->body,
-          .body_size = c->body_size,
-          .steering_enabled = s->steering_enabled,
+          .method = route.method,
+          .body = route.body,
+          .body_size = route.body_size,
+          .steering_enabled = route.steering_enabled,
           .choices = stored.choices,
           .record = stored.record,
           .steering_choices = stored.steering_choices,
@@ -74,7 +80,7 @@ bool lie_http_route_openai_stored(connection *c, char *query) {
       lie_http_stored_steering(c, &steering, id, choice, explicit_choice);
       return true;
     }
-    if (!*tail && c->parser.method == HTTP_GET && (responses || !query)) {
+    if (!*tail && route.method == HTTP_GET && (responses || !query)) {
       bool stream = false;
       int64_t after = -1;
       if (responses && !lie_response_retrieve_query(query, &stream, &after)) {
@@ -82,7 +88,7 @@ bool lie_http_route_openai_stored(connection *c, char *query) {
         return true;
       }
       if (stream) {
-        if (n >= sizeof(c->request_id)) {
+        if (n >= route.request_id_capacity) {
           lie_http_error_response(c, 400, "invalid_id");
           return true;
         }
@@ -95,8 +101,8 @@ bool lie_http_route_openai_stored(connection *c, char *query) {
       free(body);
       return true;
     }
-    if (!*tail && c->parser.method == HTTP_DELETE && !query) {
-      lie_records_delete(s->records, id);
+    if (!*tail && route.method == HTTP_DELETE && !query) {
+      lie_http_stored_delete(s, id);
       json_object *j = json_object_new_object();
       json_object_object_add(j, "id", json_object_new_string(id));
       json_object_object_add(
@@ -110,7 +116,7 @@ bool lie_http_route_openai_stored(connection *c, char *query) {
       return true;
     }
     if (responses && !strcmp(tail, "/cancel") &&
-        c->parser.method == HTTP_POST && !query) {
+        route.method == HTTP_POST && !query) {
       lie_http_cancel_status status = lie_http_cancel_stored(c, id, stored.record);
       if (status == LIE_HTTP_CANCEL_REFUSED)
         lie_http_error_response(c, 400, "response_not_background");
@@ -120,7 +126,7 @@ bool lie_http_route_openai_stored(connection *c, char *query) {
     }
     if (((responses && !strcmp(tail, "/input_items")) ||
          (!responses && !strcmp(tail, "/messages"))) &&
-        c->parser.method == HTTP_GET) {
+        route.method == HTTP_GET) {
       json_object *instructions = NULL;
       json_object_object_get_ex(stored.options, "instructions", &instructions);
       json_object *items =
@@ -158,9 +164,9 @@ bool lie_http_route_openai_stored(connection *c, char *query) {
       free(body);
       return true;
     }
-    if (!responses && !*tail && c->parser.method == HTTP_POST && !query) {
+    if (!responses && !*tail && route.method == HTTP_POST && !query) {
       json_object *metadata =
-          lie_http_stored_metadata_parse(c->body, c->body_size);
+          lie_http_stored_metadata_parse(route.body, route.body_size);
       if (!metadata) {
         lie_http_error_response(c, 400, "invalid_metadata");
         return true;
@@ -175,7 +181,7 @@ bool lie_http_route_openai_stored(connection *c, char *query) {
     lie_http_error_response(c, 405, "method_not_allowed");
     return true;
   }
-  if (!strcmp(c->url, "/v1/chat/completions") && c->parser.method == HTTP_GET) {
+  if (!strcmp(route.url, "/v1/chat/completions") && route.method == HTTP_GET) {
     json_object *ordered = lie_http_stored_chat_list(s);
     if (!ordered) {
       lie_http_error_response(c, 500, "allocation_failed");

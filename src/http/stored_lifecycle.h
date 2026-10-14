@@ -28,6 +28,7 @@ void lie_http_stored_route_snapshot(struct stored_request *r,
                                     lie_http_stored_route_view *out);
 void lie_http_stored_set_metadata(struct stored_request *r,
                                   json_object *metadata);
+void lie_http_stored_delete(struct server *s, const char *id);
 /* Return an owned, oldest-first array of visible stored Chat completions. */
 json_object *lie_http_stored_chat_list(struct server *s);
 /* Borrow completed record history; the caller frees *storage. */

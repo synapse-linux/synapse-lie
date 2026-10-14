@@ -38,6 +38,9 @@ void lie_http_stored_set_metadata(stored_request *r,
                                   json_object *metadata) {
   json_object_object_add(r->options, "metadata", json_object_get(metadata));
 }
+void lie_http_stored_delete(server *s, const char *id) {
+  lie_records_delete(s->records, id);
+}
 json_object *lie_http_stored_chat_list(server *s) {
   json_object *items = json_object_new_array();
   if (!items)

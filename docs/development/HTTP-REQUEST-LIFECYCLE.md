@@ -71,6 +71,10 @@ them or creates a second job owner.
 `openai_stored_metadata.c` validates the stored Chat metadata update body and
 returns an owned JSON metadata reference. The route applies it through the
 stored lifecycle owner and retains only HTTP status and response projection.
+The stored OpenAI router borrows URL, method, body and server policy through
+one stack view constructed by `openai_connection.c`. It does not include the
+private server/connection layout. Record deletion is delegated to the stored
+lifecycle owner; the transport still owns response writes and replay handles.
 `src/http/openai_replay.c` owns the replay event cursor and Responses SSE
 projection. Its state is embedded in the observing connection; the transport
 still owns writes and closure. Replay reads the journal and never acquires the
@@ -94,6 +98,6 @@ original job's event ticket or returns its output credit.
 
 This slice centralizes the event loan and cancellation transition without a
 new job scheduler, per-token callback layer or per-request heap object. The
-OpenAI admission bridge and stored-route parsing still use the broad private server layout;
+OpenAI admission bridge and event pumps still use the broad private server layout;
 the full phase 1/2 request boundary remains open. CPU fixture tests establish
 protocol and lifetime behavior, not model quality or GPU performance.
