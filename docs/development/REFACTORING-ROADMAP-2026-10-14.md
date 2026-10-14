@@ -202,6 +202,15 @@ packages remain the next refactoring sequence.
 | E | Integrate one model-family provider at a time into that core. GLM's frozen benchmark-core product path is replaced by the canonical bench/server build in `5e4e82bf`. | Recheck GLM with original weights and a bounded HTTP request against the integrated ABI. CUDA's owner is completing corrections before a separate merge and qualification. |
 | F | Add optional model switching, compaction and NPU execution after their outstanding gates. | Switching drains borrowed worker state; compact preserves necessary history and fits the real tokenizer; NPU reaches the server path and has explicit numeric/quality acceptance. Optional features remain independently selectable. |
 
+As of October 14, packages **A, B and C are closed; D, E and F remain open**.
+D contains the current HTTP/request-lifecycle and typed numerical-plan work.
+E has the GLM common-core source merge, but still needs its original-weight
+end-to-end qualification and the separately owned CUDA review. F has not
+passed its feature gates. These six packages overlap the eleven ordered phases
+above; adding package and phase counts would double-count work. The two latest
+stored-route source slices (`b0ec8291`, `2fe0b339`) and their matched
+`corpus-walk-v2` checkpoint are completed work within D, not a seventh package.
+
 The initial phase 1 source slice now separates OpenAI, Actuator and URL routing
 in `feature/refactor-http-protocols`. The discovery mapping is corrected and
 focused host and ASan/UBSan route/serving checks pass. The metric registry
