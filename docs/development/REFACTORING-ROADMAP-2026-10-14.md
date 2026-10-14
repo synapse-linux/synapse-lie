@@ -50,7 +50,10 @@ row's steering, MTP and reasoning-close budget before batch admission.
 Numerical dispatch, batch-wide validation and output publication have separate
 C17 operations in the same owner module. Slot traversal, cancellation and
 credit order are unchanged. The broader owner-step admission/preparation
-boundary and measured host-control cost still keep phase 4 open.
+boundary and measured host-control cost still keep phase 4 open. Queue timing,
+pending cache capture and RAM/SSD restore now have explicit continue/wait/
+progress transitions inside the one owner; this does not add a scheduler or
+per-token callback.
 
 Phase 3 progress: the server and native core bench now use one C17 loop-option
 parser and both apply loop and generation policies to `lie_core`. Benchmark

@@ -718,6 +718,15 @@ contracts in both normal and ASan/UBSan builds. Local command exits are in
 source-ownership change; the phase-4 host-control and original-model
 performance gates have not run.
 
+The same phase-4 owner now names queue-start, pending-capture and RAM/SSD
+restore transitions before steering and prefill. Both builds pass. Fourteen of
+sixteen focused cache/worker/steering tests pass in each build. The two
+`steering-core-*` tests fail on their required two-row decode-batch assertion;
+three runs with the prior owner source and one with the earlier decode source
+reproduce the same failures. The local
+`evidence/core-owner-cache-transitions-20261014/result.json` preserves exits.
+Those failures remain separate work; no model or performance result is inferred.
+
 ## Q2 refactoring performance investigation — October 14, 2026
 
 The original-weight checkpoint now uses the historical `corpus-walk-v2`
