@@ -211,14 +211,7 @@ static void closed(uv_handle_t *h) {
     return;
   if (c->writing || lie_http_event_has_loan(c))
     abort();
-  if (c->stored)
-    lie_http_stored_detach(c->stored, s->stopping);
-  if (c->record)
-    lie_record_release(c->record);
-  if (c->choices)
-    lie_choices_release(c->choices);
-  else if (!c->record && c->job)
-    lie_job_release(c->job);
+  lie_http_retire_request(c, s->stopping);
   connection **p = &s->connections;
   while (*p && *p != c)
     p = &(*p)->next;
@@ -226,13 +219,7 @@ static void closed(uv_handle_t *h) {
     *p = c->next;
   --s->active;
   lie_http_telemetry_connections(s, s->active);
-  json_object_put(c->wire_options);
-  for (unsigned i = 0; i < c->choice_count; ++i) {
-    lie_http_output_state_dispose(&c->choice[i].output);
-    json_object_put(c->choice[i].completion);
-  }
   free(c->body);
-  lie_http_output_state_dispose(&c->output);
   free(c);
 }
 void lie_http_close_connection(connection *c) {

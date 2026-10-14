@@ -219,3 +219,20 @@ void lie_http_submit_chat(connection *c) {
   }
   lie_http_pump_job(c);
 }
+
+void lie_http_retire_request(connection *c, bool server_stopping) {
+  if (c->stored)
+    lie_http_stored_detach(c->stored, server_stopping);
+  if (c->record)
+    lie_record_release(c->record);
+  if (c->choices)
+    lie_choices_release(c->choices);
+  else if (!c->record && c->job)
+    lie_job_release(c->job);
+  json_object_put(c->wire_options);
+  for (unsigned i = 0; i < c->choice_count; ++i) {
+    lie_http_output_state_dispose(&c->choice[i].output);
+    json_object_put(c->choice[i].completion);
+  }
+  lie_http_output_state_dispose(&c->output);
+}

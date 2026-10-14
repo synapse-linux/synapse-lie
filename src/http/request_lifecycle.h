@@ -31,5 +31,9 @@ lie_http_cancel_status lie_http_cancel_stored(connection *c, const char *id,
 void lie_http_pump_replay(connection *c);
 void lie_http_pump_job(connection *c);
 void lie_http_submit_chat(connection *c);
+/* Called once after the last transport handle closes and no event is borrowed.
+ * Releases request-owned references and output state; the transport retains
+ * ownership of its parser, body buffer, libuv handles and connection memory. */
+void lie_http_retire_request(connection *c, bool server_stopping);
 
 #endif
