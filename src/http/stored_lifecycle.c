@@ -38,6 +38,33 @@ void lie_http_stored_set_metadata(stored_request *r,
                                   json_object *metadata) {
   json_object_object_add(r->options, "metadata", json_object_get(metadata));
 }
+json_object *lie_http_stored_chat_list(server *s) {
+  json_object *items = json_object_new_array();
+  if (!items)
+    return NULL;
+  for (stored_request *r = s->stored; r; r = r->next) {
+    if (r->responses)
+      continue;
+    lie_record_view view;
+    lie_record_snapshot(r->record, &view);
+    if (lie_http_stored_find(s, view.id, false)) {
+      json_object *item = lie_http_stored_object(r);
+      if (item)
+        json_object_array_add(items, item);
+    }
+  }
+  json_object *ordered = json_object_new_array();
+  if (!ordered) {
+    json_object_put(items);
+    return NULL;
+  }
+  size_t count = json_object_array_length(items);
+  for (size_t i = 0; i < count; ++i)
+    json_object_array_add(ordered, json_object_get(json_object_array_get_idx(
+                                       items, count - i - 1)));
+  json_object_put(items);
+  return ordered;
+}
 bool lie_http_stored_history(stored_request *r, lie_core_request *out,
                              void **storage) {
   return r && lie_record_history(r->record, out, storage);

@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Stored Chat list follows the record owner — October 14, 2026
+
+The stored lifecycle now constructs the newest-first list of visible Chat
+completions from its owned record chain. The OpenAI route applies the existing
+pagination and sends the response without walking another module's mutable
+record list. The list function returns an owned JSON array and reports
+allocation failure as HTTP 500. Existing stored-list and other focused HTTP
+contracts pass 4/4 in Release and ASan/UBSan. Actual checks are retained in
+local `evidence/stored-chat-list-owner-20261014/validation.json`. This is the
+second source slice since the matched Q2 checkpoint; the next source change
+waits for a matched `corpus-walk-v2` performance check.
+
 ## Stored metadata parsing has a separate owner — October 14, 2026
 
 The stored Chat metadata update route delegates its JSON shape and field

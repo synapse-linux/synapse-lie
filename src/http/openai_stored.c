@@ -176,27 +176,11 @@ bool lie_http_route_openai_stored(connection *c, char *query) {
     return true;
   }
   if (!strcmp(c->url, "/v1/chat/completions") && c->parser.method == HTTP_GET) {
-    json_object *items = json_object_new_array();
-    for (stored_request *r = s->stored; r;) {
-      lie_http_stored_route_view stored;
-      lie_http_stored_route_snapshot(r, &stored);
-      if (!stored.responses) {
-        lie_record_view v;
-        lie_record_snapshot(stored.record, &v);
-        if (lie_http_stored_find(s, v.id, false)) {
-          json_object *o = lie_http_stored_object(r);
-          if (o)
-            json_object_array_add(items, o);
-        }
-      }
-      r = stored.next;
+    json_object *ordered = lie_http_stored_chat_list(s);
+    if (!ordered) {
+      lie_http_error_response(c, 500, "allocation_failed");
+      return true;
     }
-    json_object *ordered = json_object_new_array();
-    size_t count = json_object_array_length(items);
-    for (size_t i = 0; i < count; ++i)
-      json_object_array_add(ordered, json_object_get(json_object_array_get_idx(
-                                         items, count - i - 1)));
-    json_object_put(items);
     char page_error[256];
     json_object *j = lie_wire_page(ordered, query, true, page_error);
     json_object_put(ordered);
