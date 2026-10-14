@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Model profile parser foundation — October 14, 2026
+
+The historical MIT YAML profile parser from `56059b06` is ported into a
+separate C17 library and split by responsibility: YAML validation, profile
+fields, path discovery, load and option application. It is opt-in and not yet
+called by the production bench or server, so no-model startup is unchanged.
+The existing fixture verifies profile fields, root search, explicit CLI path
+precedence and malformed YAML. Focused host and ASan/UBSan CTest pass. The next
+slice must connect both frontends to the same library and verify the resolved
+options without loading model weights.
+
+
 ## HTTP protocol routing split — October 14, 2026
 
 The local `feature/refactor-http-protocols` branch moves OpenAI routing,

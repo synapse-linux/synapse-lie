@@ -132,6 +132,11 @@ now publishes authoritative family types and the monitor consumes them.
 The broad private header and common admission/response lifecycle remain the
 next phase 1/2 work; these slices do not complete the phase.
 
+Package B parser foundation is split into five C17 modules in
+`src/config/`, with an explicit opt-in public API. Host and sanitizer fixture
+tests pass. Bench/server CLI wiring and normalized profile equivalence remain
+open, so package B is not complete.
+
 Documentation and offline conversion recipes can be reconciled separately;
 they do not establish support for a new model family. The GLM merge was
 separately requested and completed; the source review alone grants no GPU

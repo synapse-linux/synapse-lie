@@ -668,6 +668,22 @@ endif()
 pkg_check_modules(JSON REQUIRED IMPORTED_TARGET json-c)
 pkg_check_modules(HTTP REQUIRED IMPORTED_TARGET libllhttp)
 pkg_check_modules(CURL REQUIRED IMPORTED_TARGET libcurl)
+pkg_check_modules(YAML REQUIRED IMPORTED_TARGET yaml-0.1)
+add_library(lie_model_config STATIC
+  src/config/yaml.c
+  src/config/load.c
+  src/config/path.c
+  src/config/profile.c
+  src/config/options.c)
+target_include_directories(lie_model_config PUBLIC include)
+target_link_libraries(lie_model_config PUBLIC PkgConfig::YAML lie_retention lie_rope)
+if(BUILD_TESTING)
+  add_executable(test-model-config tests/test_model_config.c)
+  target_compile_options(test-model-config PRIVATE -UNDEBUG)
+  target_link_libraries(test-model-config PRIVATE lie_model_config)
+  add_test(NAME yaml-model-profile-resolution COMMAND test-model-config)
+  set_tests_properties(yaml-model-profile-resolution PROPERTIES TIMEOUT 20)
+endif()
 add_library(lie_metrics STATIC src/metrics.c)
 target_include_directories(lie_metrics PUBLIC include)
 target_link_libraries(lie_metrics PUBLIC PkgConfig::JSON Threads::Threads m)

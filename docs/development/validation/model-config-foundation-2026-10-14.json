@@ -1,0 +1,9 @@
+{
+  "source": "same-repository MIT commit 56059b06",
+  "scope": "opt-in YAML profile parser library; no production frontend wiring",
+  "modules": ["yaml", "profile", "path", "load", "options"],
+  "host_ctest": {"test": "yaml-model-profile-resolution", "exit_code": 0},
+  "asan_ubsan_ctest": {"test": "yaml-model-profile-resolution", "exit_code": 0},
+  "gpu_or_model_work": false,
+  "outstanding": "wire common resolved options to both bench and server"
+}
