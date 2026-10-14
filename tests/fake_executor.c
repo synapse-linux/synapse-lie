@@ -134,6 +134,12 @@ lie_status lie_model_attention_dispatch_snapshot(lie_model *m,
         return error(e,LIE_INVALID,"invalid fixture attention dispatch snapshot");
     owner(m);lie_attention_dispatch_info_init(out);return LIE_OK;
 }
+lie_status lie_model_kernel_plan_snapshot(lie_model *m,
+    lie_kernel_plan_info *out,lie_error *e) {
+    if(!m||!out||out->abi_version!=LIE_KERNEL_PLAN_ABI||out->struct_bytes!=sizeof(*out))
+        return error(e,LIE_INVALID,"invalid fixture kernel plan snapshot");
+    owner(m);lie_kernel_plan_info_init(out);return LIE_OK;
+}
 lie_status lie_model_close(lie_model **m, lie_error *e) { (void)e; owner(*m); assert(!(*m)->sequences); lie_steering_bank_release(&(*m)->steering_bank); free(*m); *m=NULL; return LIE_OK; }
 lie_status lie_model_chat_tokens(lie_model *m, const lie_chat_message *messages, size_t count, int32_t *out, size_t capacity, size_t *required, lie_error *e) {
     owner(m); assert(count && !m->failed);

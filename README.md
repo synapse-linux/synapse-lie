@@ -12,6 +12,10 @@ GGUF tensor types at session open; broader kernel selection and model-path
 qualification remain in that roadmap. The same planner selects the existing
 specialized mHC and KDA low-rank decode projections. One C17 catalog builder
 now supplies the session's immutable role/phase selections.
+The GLM provider also publishes that admitted matrix plan through a tagged
+snapshot copied by the shared core; bench and server can inspect the same
+selection without calling the provider from client threads. The snapshot is
+static selection evidence, not a GPU launch trace.
 The server and canonical core bench now share an explicit
 [model-profile loader](docs/guides/MODEL-CONFIG.md); no profile is loaded by
 default.

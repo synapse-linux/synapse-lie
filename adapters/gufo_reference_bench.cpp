@@ -76,6 +76,14 @@ extern "C" lie_status lie_model_attention_dispatch_snapshot(lie_model *m,
     }
     lie_attention_dispatch_info_init(out);return LIE_OK;
 }
+extern "C" lie_status lie_model_kernel_plan_snapshot(lie_model *m,
+    lie_kernel_plan_info *out,lie_error *e) {
+    if(!m||!out||out->abi_version!=LIE_KERNEL_PLAN_ABI||out->struct_bytes!=sizeof(*out)){
+        if(e)std::snprintf(e->message,sizeof(e->message),"invalid reference kernel plan snapshot");
+        return LIE_INVALID;
+    }
+    lie_kernel_plan_info_init(out);return LIE_OK;
+}
 extern "C" lie_status lie_model_chat_tokens(lie_model *m,const lie_chat_message *input,size_t count,int32_t *out,size_t cap,size_t *needed,lie_error *e) {
     return protect(e,[&] { if(count!=1||input[0].role!=LIE_CHAT_USER)return fail(e,"reference expects one user message");
         gufo::tokenization::ChatMessage msg(gufo::tokenization::ChatRole::kUser,std::string(input[0].content,input[0].bytes));

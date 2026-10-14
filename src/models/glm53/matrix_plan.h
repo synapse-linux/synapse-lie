@@ -22,7 +22,8 @@ typedef enum {
     GLM53_MATRIX_QWEN_PAIR_PREFILL = 3,
     GLM53_MATRIX_QWEN_PAIR_DECODE = 4,
     GLM53_MATRIX_HC_DECODE = 5,
-    GLM53_MATRIX_LOWRANK_DECODE = 6
+    GLM53_MATRIX_LOWRANK_DECODE = 6,
+    GLM53_MATRIX_KDA_QKV_GROUP = 7
 } lie_glm53_matrix_variant;
 typedef enum {
     GLM53_MATRIX_SELECTED = 0,
@@ -30,7 +31,8 @@ typedef enum {
     GLM53_MATRIX_STORAGE_UNSUPPORTED = 2,
     GLM53_MATRIX_K_UNALIGNED = 3,
     GLM53_MATRIX_PAIR_K_MISMATCH = 4,
-    GLM53_MATRIX_PAIR_MEMBER_FALLBACK = 5
+    GLM53_MATRIX_PAIR_MEMBER_FALLBACK = 5,
+    GLM53_MATRIX_GROUP_INELIGIBLE = 6
 } lie_glm53_matrix_reason;
 typedef struct {
     const lie_gguf_tensor *tensor;

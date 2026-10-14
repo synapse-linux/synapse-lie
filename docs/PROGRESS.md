@@ -8546,3 +8546,18 @@ tests pass; a synthetic role catalog checks both phases, grouping and refusal.
 Canonical GLM-enabled bench and server compile locally. No GPU execution or
 original-model parity/performance claim follows. The shared-core snapshot and
 launch witness remain open.
+
+## 2026-10-14: admitted GLM matrix plan copied into the shared core
+
+The GLM provider now builds an immutable, bounded role/phase kernel-plan
+snapshot from the same admitted tensor catalog used by the session. It includes
+actual GGUF storage types, selected variants, fallback reasons and a separate
+KDA Q/K/V grouping entry. The owner thread supplies it once at model load;
+the C17 core validates and copies it for clients. Other providers explicitly
+report that this snapshot is unavailable. No client invokes the provider and
+there is no new work in the per-token path.
+
+Focused host and ASan/UBSan core/provider contract tests pass. Canonical GLM
+bench and server compile locally. This reports a static selection, not a
+verified launch. Actuator/bench presentation, dynamic/nonmatrix plans and an
+original-model launch witness remain open. No GPU/model work or speedup claim.

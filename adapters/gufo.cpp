@@ -919,6 +919,13 @@ extern "C" lie_status lie_model_attention_dispatch_snapshot(lie_model *m,
     return lie_attention_dispatch_snapshot(&m->runtime->attention_dispatch,out)==LIE_DISPATCH_OK?
         LIE_OK:error(e,LIE_INVALID,"invalid attention dispatch observer");
 }
+extern "C" lie_status lie_model_kernel_plan_snapshot(lie_model *m,
+    lie_kernel_plan_info *out,lie_error *e) {
+    if(!m||!out||out->abi_version!=LIE_KERNEL_PLAN_ABI||out->struct_bytes!=sizeof(*out))
+        return error(e,LIE_INVALID,"invalid kernel plan snapshot");
+    auto rc=owner(m->runtime,e,true);if(rc!=LIE_OK)return rc;
+    lie_kernel_plan_info_init(out);return LIE_OK;
+}
 extern "C" lie_status lie_sequence_terminal_token(lie_sequence *s,int32_t *out,lie_error *e) {
     if(!s||!out)return error(e,LIE_INVALID,"invalid terminal token destination");
     auto rc=owner(s->runtime,e);if(rc!=LIE_OK)return rc;

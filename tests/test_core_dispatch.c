@@ -62,6 +62,14 @@ int main(void) {
   lie_core *c = lie_core_create(&o);
   assert(c);
   ready(c, LIE_READY);
+  lie_kernel_plan_info kernel;
+  lie_kernel_plan_info_init(&kernel);
+  assert(lie_core_kernel_plan_snapshot(c,&kernel,NULL)==LIE_OK);
+  assert(!kernel.supported && !kernel.count);
+  kernel.struct_bytes++;
+  lie_kernel_plan_info saved_kernel=kernel;
+  assert(lie_core_kernel_plan_snapshot(c,&kernel,NULL)==LIE_INVALID);
+  assert(!memcmp(&kernel,&saved_kernel,sizeof(kernel)));
   lie_attention_dispatch_info initial = snapshot(c);
   assert(initial.supported && initial.domain && !initial.pending &&
          !initial.confirmed_batches);

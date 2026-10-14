@@ -240,6 +240,9 @@ lie_status lie_core_steering_snapshot(lie_core *, lie_steering_model_info *, lie
  * Tagged output required; unavailable observations never imply zero GPU work. */
 lie_status lie_core_attention_dispatch_snapshot(lie_core *,
   lie_attention_dispatch_info *, lie_error *);
+/* Copy of the provider's model-load selection, never a client-thread provider
+ * call. Unsupported providers return a tagged supported=false snapshot. */
+lie_status lie_core_kernel_plan_snapshot(lie_core *,lie_kernel_plan_info *,lie_error *);
 #define LIE_JOB_STEERING_ABI 1u
 typedef struct {
     uint32_t abi_version, struct_bytes;

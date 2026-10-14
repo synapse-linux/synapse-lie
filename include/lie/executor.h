@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include "lie/rope.h"
 #include "lie/dispatch.h"
+#include "lie/kernel_plan.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -191,6 +192,9 @@ lie_status lie_model_get_info(lie_model *, lie_model_info *, lie_error *);
  * Observations count only actual prefill attention selections. */
 lie_status lie_model_attention_dispatch_snapshot(lie_model *,
   lie_attention_dispatch_info *, lie_error *);
+/* Owner-only, static admission selection. No device call or synchronization;
+ * providers without a typed plan return supported=false. */
+lie_status lie_model_kernel_plan_snapshot(lie_model *,lie_kernel_plan_info *,lie_error *);
 lie_status lie_model_close(lie_model **, lie_error *);
 lie_status lie_model_tokenize(lie_model *, const char *utf8, size_t bytes,
                               int32_t *out, size_t capacity, size_t *required, lie_error *);

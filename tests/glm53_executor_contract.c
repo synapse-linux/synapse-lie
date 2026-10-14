@@ -8,6 +8,7 @@
 #include "lie/mtp.h"
 #include "lie/prefill.h"
 #include "../src/models/glm53/batch_internal.h"
+#include "../src/models/glm53/matrix_plan.h"
 #include <pthread.h>
 #include <signal.h>
 #include <stdio.h>
@@ -59,6 +60,25 @@ lie_status lie_glm53_model_admit(lie_gguf_catalog **c,lie_glm53_model **out,lie_
 }
 void lie_glm53_model_close(lie_glm53_model **p){if(p)*p=NULL;}
 const lie_glm53_info *lie_glm53_model_info(const lie_glm53_model *m){CHECK(m==&weights);return &info;}
+lie_status lie_glm53_matrix_catalog_from_model(const lie_glm53_model *m,
+    const lie_glm53_matrix_profile *profile,lie_glm53_matrix_catalog *out,
+    lie_error *e) {
+    (void)e;CHECK(m==&weights && profile && out);
+    memset(out,0,sizeof(*out));
+    const lie_glm53_role roles[]={LIE_GLM53_KDA_Q,LIE_GLM53_KDA_K,LIE_GLM53_KDA_V};
+    for(unsigned i=0;i<3;++i){
+        const lie_glm53_role role=roles[i];out->valid[role]=1;
+        for(unsigned phase=0;phase<2;++phase)
+            out->plans[phase][role]=(lie_glm53_matrix_plan){
+                .variant=GLM53_MATRIX_GENERIC,
+                .reason=GLM53_MATRIX_PROFILE_DISABLED,
+                .gguf_type=i==2?GLM53_GGUF_Q8_0:GLM53_GGUF_Q4_K,
+                .k=4096,.m=8192,.experts=1,.decode=phase==1};
+    }
+    out->kda_qkv_grouped=profile->kda_qkv_group_enabled &&
+        profile->qwen_decode_enabled;
+    return LIE_OK;
+}
 lie_status lie_glm53_state_plan(const lie_glm53_model *m,uint32_t context,lie_glm53_state_capacity *p,lie_error *e){
     (void)e;CHECK(m==&weights && context>0);*p=(lie_glm53_state_capacity){.total_bytes=99};return LIE_OK;
 }
@@ -351,6 +371,27 @@ static void canonical_policy_contract(void) {
     lie_attention_dispatch_info dispatch;
     lie_attention_dispatch_info_init(&dispatch);
     CHECK(lie_model_attention_dispatch_snapshot(m,&dispatch,&e)==LIE_OK && !dispatch.supported);
+    lie_kernel_plan_info kernel;lie_kernel_plan_info_init(&kernel);
+    CHECK(lie_model_kernel_plan_snapshot(m,&kernel,&e)==LIE_OK);
+    CHECK(kernel.supported && kernel.count==7 && kernel.fingerprint);
+    CHECK(!strcmp(kernel.provider,"glm53"));
+    CHECK(kernel.entries[0].role==LIE_GLM53_KDA_K && kernel.entries[0].phase==0);
+    CHECK(kernel.entries[1].role==LIE_GLM53_KDA_Q && kernel.entries[1].phase==0);
+    CHECK(kernel.entries[2].role==LIE_GLM53_KDA_V && kernel.entries[2].phase==0);
+    CHECK(kernel.entries[3].role==LIE_GLM53_KDA_K && kernel.entries[3].phase==1);
+    CHECK(kernel.entries[4].role==LIE_GLM53_KDA_Q && kernel.entries[4].phase==1);
+    CHECK(kernel.entries[5].role==LIE_GLM53_KDA_V && kernel.entries[5].phase==1);
+    CHECK(kernel.entries[6].role==UINT32_MAX && kernel.entries[6].phase==1);
+    CHECK(!strcmp(kernel.entries[6].name,"kda.qkv.group"));
+#if LIE_GLM53_KDA_QKV_DECODE_GROUP && LIE_GLM53_QWEN_PROJECTIONS_DECODE
+    CHECK(kernel.entries[6].selected_variant==GLM53_MATRIX_KDA_QKV_GROUP);
+#else
+    CHECK(kernel.entries[6].selected_variant==GLM53_MATRIX_GENERIC);
+#endif
+    lie_kernel_plan_info invalid=kernel,prior;
+    invalid.struct_bytes++;prior=invalid;
+    CHECK(lie_model_kernel_plan_snapshot(m,&invalid,&e)==LIE_INVALID);
+    CHECK(!memcmp(&invalid,&prior,sizeof(invalid)));
     CHECK(lie_model_close(&m,&e)==LIE_OK);
 }
 int main(void){

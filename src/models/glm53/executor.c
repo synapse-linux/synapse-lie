@@ -9,6 +9,7 @@
 #include "lie/prefill.h"
 #include "thread_stack.h"
 #include "batch_internal.h"
+#include "matrix_plan.h"
 #include <math.h>
 #include <pthread.h>
 #include <stdatomic.h>
@@ -46,9 +47,20 @@
 #ifndef LIE_GLM53_PREFILL_CHUNK4096
 #define LIE_GLM53_PREFILL_CHUNK4096 0
 #endif
+#ifndef LIE_GLM53_KDA_QKV_DECODE_GROUP
+#define LIE_GLM53_KDA_QKV_DECODE_GROUP 0
+#endif
+_Static_assert(2u*LIE_GLM53_ROLE_COUNT+1u<=LIE_KERNEL_PLAN_MAX_ENTRIES,
+    "GLM matrix plans exceed the shared snapshot bound");
+static const char *const matrix_role_names[LIE_GLM53_ROLE_COUNT]={
+#define GLM_ROLE(id, name, group, type, rank, a, b, c) name,
+#include "lie/glm53_roles.def"
+#undef GLM_ROLE
+};
 
 struct lie_model {
     lie_glm53_model *weights;
+    lie_kernel_plan_info kernel_plan;
     lie_glm53_tokenizer *tokenizer;
     lie_model_options options;
     pthread_t owner;
@@ -127,6 +139,74 @@ static lie_status active(lie_sequence *s, lie_error *e) {
         status = fail(e, LIE_CANCELLED, "GLM sequence cancelled");
     return status;
 }
+static uint64_t plan_fingerprint_u32(uint64_t hash,uint32_t value) {
+    for(unsigned i=0;i<4;++i) {
+        hash^=(uint8_t)(value>>(8u*i));
+        hash*=UINT64_C(1099511628211);
+    }
+    return hash;
+}
+static lie_status bind_kernel_plan(lie_model *m,lie_error *e) {
+    const lie_glm53_matrix_profile profile={
+        LIE_GLM53_QWEN_PROJECTIONS_PREFILL,
+        LIE_GLM53_QWEN_PROJECTIONS_DECODE,
+        LIE_GLM53_BATCH_PREFILL,
+        LIE_GLM53_KDA_QKV_DECODE_GROUP};
+    lie_glm53_matrix_catalog catalog;
+    lie_status status=lie_glm53_matrix_catalog_from_model(m->weights,
+        &profile,&catalog,e);
+    if(status!=LIE_OK)return status;
+    lie_kernel_plan_info_init(&m->kernel_plan);
+    snprintf(m->kernel_plan.provider,sizeof(m->kernel_plan.provider),"glm53");
+    uint64_t hash=UINT64_C(14695981039346656037);
+    for(unsigned phase=0;phase<2;++phase)
+    for(unsigned role=0;role<LIE_GLM53_ROLE_COUNT;++role) {
+        if(!catalog.valid[role])continue;
+        const lie_glm53_matrix_plan *plan=&catalog.plans[phase][role];
+        lie_kernel_plan_entry *entry=&m->kernel_plan.entries[m->kernel_plan.count++];
+        entry->role=role;entry->phase=phase;
+        entry->storage_type=plan->gguf_type;
+        entry->k=plan->k;entry->m=plan->m;entry->experts=plan->experts;
+        entry->selected_variant=plan->variant;
+        entry->fallback_reason=plan->reason;
+        const bool hc=role==LIE_GLM53_HC_ATTN_FN || role==LIE_GLM53_HC_FFN_FN;
+        const bool lowrank=role==LIE_GLM53_KDA_F_B || role==LIE_GLM53_KDA_G_B;
+        entry->requested=phase?profile.qwen_decode_enabled:
+            profile.qwen_prefill_enabled;
+        if(phase && profile.batch_prefill_enabled &&
+           (hc || (lowrank && profile.qwen_decode_enabled)))entry->requested=true;
+        entry->compiled=true;
+        snprintf(entry->name,sizeof(entry->name),"%s",matrix_role_names[role]);
+        const uint32_t facts[]={entry->role,entry->phase,entry->storage_type,
+            entry->k,entry->m,entry->experts,entry->selected_variant,
+            entry->fallback_reason,entry->requested,entry->compiled};
+        for(unsigned i=0;i<sizeof(facts)/sizeof(facts[0]);++i)
+            hash=plan_fingerprint_u32(hash,facts[i]);
+    }
+    if(catalog.valid[LIE_GLM53_KDA_Q] && catalog.valid[LIE_GLM53_KDA_K] &&
+       catalog.valid[LIE_GLM53_KDA_V]) {
+        const lie_glm53_matrix_plan *q=&catalog.plans[1][LIE_GLM53_KDA_Q];
+        lie_kernel_plan_entry *entry=&m->kernel_plan.entries[m->kernel_plan.count++];
+        entry->role=UINT32_MAX;entry->phase=1;entry->k=q->k;entry->m=q->m;
+        entry->experts=1;
+        entry->selected_variant=catalog.kda_qkv_grouped?
+            GLM53_MATRIX_KDA_QKV_GROUP:GLM53_MATRIX_GENERIC;
+        entry->requested=profile.kda_qkv_group_enabled && profile.qwen_decode_enabled;
+        entry->compiled=true;
+        entry->fallback_reason=catalog.kda_qkv_grouped?GLM53_MATRIX_SELECTED:
+            entry->requested?GLM53_MATRIX_GROUP_INELIGIBLE:
+            GLM53_MATRIX_PROFILE_DISABLED;
+        snprintf(entry->name,sizeof(entry->name),"kda.qkv.group");
+        const uint32_t facts[]={entry->role,entry->phase,entry->k,entry->m,
+            entry->selected_variant,entry->fallback_reason,entry->requested,
+            entry->compiled};
+        for(unsigned i=0;i<sizeof(facts)/sizeof(facts[0]);++i)
+            hash=plan_fingerprint_u32(hash,facts[i]);
+    }
+    m->kernel_plan.supported=true;
+    m->kernel_plan.fingerprint=hash;
+    return LIE_OK;
+}
 const char *lie_backend_name(void) {
 #if LIE_GLM53_ROUTER_MATRIX
     return "LIE-owned-GLM53-HIP-F32router-prefill-candidate";
@@ -180,6 +260,7 @@ lie_status lie_backend_open(const char *path, const lie_model_options *o,
     lie_status status = lie_gguf_catalog_open(path, &catalog, e);
     if (status == LIE_OK) status = lie_glm53_tokenizer_open(catalog, &m->tokenizer, e);
     if (status == LIE_OK) status = lie_glm53_model_admit(&catalog, &m->weights, e);
+    if (status == LIE_OK) status = bind_kernel_plan(m,e);
     lie_glm53_state_capacity plan;
     if (status == LIE_OK) status = lie_glm53_state_plan(m->weights, o->context_tokens, &plan, e);
 #if LIE_GLM53_BATCH_PREFILL
@@ -724,5 +805,14 @@ lie_status lie_model_attention_dispatch_snapshot(lie_model *m,
     if(!out || out->abi_version!=LIE_ATTENTION_DISPATCH_ABI || out->struct_bytes!=sizeof(*out))
         return fail(e,LIE_INVALID,"Invalid GLM attention snapshot");
     lie_attention_dispatch_info_init(out);
+    return LIE_OK;
+}
+lie_status lie_model_kernel_plan_snapshot(lie_model *m,
+    lie_kernel_plan_info *out,lie_error *e) {
+    lie_status status=owner(m,e);if(status!=LIE_OK)return status;
+    if(!out || out->abi_version!=LIE_KERNEL_PLAN_ABI ||
+       out->struct_bytes!=sizeof(*out))
+        return fail(e,LIE_INVALID,"Invalid GLM kernel plan snapshot");
+    *out=m->kernel_plan;
     return LIE_OK;
 }

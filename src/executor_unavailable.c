@@ -72,6 +72,14 @@ lie_status lie_model_attention_dispatch_snapshot(lie_model *m UNUSED,
   lie_attention_dispatch_info_init(out);
   return LIE_OK;
 }
+lie_status lie_model_kernel_plan_snapshot(lie_model *m UNUSED,
+    lie_kernel_plan_info *out,lie_error *e) {
+  if(!out||out->abi_version!=LIE_KERNEL_PLAN_ABI||out->struct_bytes!=sizeof(*out)) {
+    if(e)snprintf(e->message,sizeof(e->message),"invalid kernel plan snapshot");
+    return LIE_INVALID;
+  }
+  lie_kernel_plan_info_init(out);return LIE_OK;
+}
 lie_status lie_model_state_identity(lie_model *m UNUSED,lie_state_identity *id UNUSED,uint64_t *d UNUSED,lie_error *e){return unavailable(e);}
 lie_status lie_sequence_state_describe(lie_sequence *s UNUSED,const lie_state_layout *from UNUSED,lie_state_layout *out UNUSED,lie_error *e) { return unavailable(e); }
 lie_status lie_sequence_state_read(lie_sequence *s UNUSED,const lie_state_layout *l UNUSED,void *p UNUSED,size_t n UNUSED,lie_error *e) { return unavailable(e); }

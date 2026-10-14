@@ -189,10 +189,12 @@ shared-core plan publication and original-model launch witnesses remain open,
 so phase 0b is not complete.
 
 The role/phase planner is now a pure C17 catalog builder consumed by the GLM
-session. It accepts admitted role tensors and one compiled profile, so the
-provider can publish the exact same selection through a future core snapshot
-without a second set of type or shape rules. The provider snapshot and client
-publication are still pending.
+session and provider. It accepts admitted role tensors and one compiled profile.
+The provider publishes its admitted static selection through a tagged ABI;
+the shared core validates and copies it for both clients. The KDA Q/K/V group
+has a separate composite entry. Actuator/bench presentation, nonmatrix
+operators, dynamic shape selection and the actual launch witness remain open;
+this slice alone does not complete phase 0b.
 
 Actuator's telemetry projections, publication and metric registration now
 reside in `src/http/telemetry.c`, rather than the libuv transport file. The

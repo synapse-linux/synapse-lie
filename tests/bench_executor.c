@@ -77,6 +77,14 @@ lie_status lie_model_attention_dispatch_snapshot(lie_model *m,
     }
     lie_attention_dispatch_info_init(out);return LIE_OK;
 }
+lie_status lie_model_kernel_plan_snapshot(lie_model *m,
+    lie_kernel_plan_info *out,lie_error *e) {
+    if(!m||!out||out->abi_version!=LIE_KERNEL_PLAN_ABI||out->struct_bytes!=sizeof(*out)){
+        if(e)snprintf(e->message,sizeof(e->message),"invalid fixture kernel plan snapshot");
+        return LIE_INVALID;
+    }
+    lie_kernel_plan_info_init(out);return LIE_OK;
+}
 lie_status lie_model_chat_tokens(lie_model *m,const lie_chat_message *msg,size_t count,int32_t *p,size_t cap,size_t *n,lie_error *e) {
     (void)count;
     if (m->mode==6 && m->context<=8192 && msg[0].bytes>1024u*1024u-512u) {

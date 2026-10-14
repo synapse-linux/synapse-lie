@@ -399,6 +399,24 @@ these qualification results.
 See [configuration](../guides/USAGE.md#context-and-concurrency) and
 [cache identity](STATE.md).
 
+Kernel-plan ABI 1 is an additive tagged C17 contract in `lie/kernel_plan.h`.
+The provider resolves it on its owner thread during model admission and
+`lie_model_kernel_plan_snapshot` copies that immutable result. The shared
+core validates its bounds, provider and entry names before publication;
+`lie_core_kernel_plan_snapshot` copies it under the metadata lock for bench,
+server or management clients. Clients initialize their output first. Invalid
+tags leave output unchanged. Unsupported providers return `supported=false`
+with no entries. Each GLM entry identifies a matrix role, prefill/decode
+phase, admitted GGUF storage type and dimensions, requested specialized route,
+selected variant and fallback reason. The synthetic `kda.qkv.group` entry has
+role `UINT32_MAX` and no single storage type; its three constituent entries
+carry the actual Q/K/V types. Numeric role, variant and reason IDs are scoped
+to `provider`. The fingerprint hashes these selections, not model bytes.
+`compiled` means the selected implementation is present; the generic fallback
+is present even when the specialized route was not requested. This snapshot
+does not observe a GPU launch or prove model parity. It changes no existing
+executor, request, core-info, state or cache structure layout.
+
 Attention-dispatch ABI 1 is a separate tagged C17 contract in `lie/dispatch.h`.
 `lie_model_attention_dispatch_snapshot` runs on the model owner and performs no
 device call or wait, including after a provider fault.

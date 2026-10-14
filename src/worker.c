@@ -90,6 +90,7 @@ struct lie_core {
   atomic_bool stop;
   lie_core_info info;
   lie_attention_dispatch_info attention_dispatch;
+  lie_kernel_plan_info kernel_plan;
   lie_core_options options;
   lie_generation_policy generation_policy;
   lie_loop_info loops; /* Core gate; shared authoritative observations. */
@@ -483,6 +484,16 @@ lie_status lie_core_attention_dispatch_snapshot(lie_core *w,
         return LIE_INVALID;
     }
     pthread_mutex_lock(&w->gate);*out=w->attention_dispatch;pthread_mutex_unlock(&w->gate);
+    return LIE_OK;
+}
+lie_status lie_core_kernel_plan_snapshot(lie_core *w,
+    lie_kernel_plan_info *out,lie_error *e) {
+    if(!w||!out||out->abi_version!=LIE_KERNEL_PLAN_ABI||
+       out->struct_bytes!=sizeof(*out)){
+        if(e)snprintf(e->message,sizeof(e->message),"invalid kernel plan snapshot");
+        return LIE_INVALID;
+    }
+    pthread_mutex_lock(&w->gate);*out=w->kernel_plan;pthread_mutex_unlock(&w->gate);
     return LIE_OK;
 }
 static void publish_attention_dispatch(lie_core *w) {
@@ -1666,6 +1677,7 @@ static void *work(void *arg) {
     lie_core *w=arg; lie_error error={0};
     lie_model_options options={LIE_EXECUTOR_ABI,sizeof(options),w->options.context,w->prefill.capacity_tokens,w->options.rope_profile};
     lie_model_info model={0};lie_mtp_info mtp={.abi_version=LIE_MTP_ABI,.struct_bytes=sizeof(mtp)};
+    lie_kernel_plan_info kernel_plan;lie_kernel_plan_info_init(&kernel_plan);
     lie_vision_info vision={.abi_version=LIE_VISION_ABI,.struct_bytes=sizeof(vision)};
     lie_steering_model_info steering={.abi_version=LIE_STEERING_MODEL_ABI,.struct_bytes=sizeof(steering)};
     steering.bank.abi_version=LIE_STEERING_ABI;steering.bank.struct_bytes=sizeof(steering.bank);
@@ -1679,6 +1691,25 @@ static void *work(void *arg) {
         w->mtp_path?lie_backend_open_mtp(w->path,&options,w->options.max_active,w->mtp_path,w->options.mtp_draft_tokens,&w->model,&error):
         lie_backend_open_batch(w->path,&options,w->options.max_active,&w->model,&error);
     if (rc==LIE_OK) rc=lie_model_get_info(w->model,&model,&error);
+    if (rc==LIE_OK) rc=lie_model_kernel_plan_snapshot(w->model,&kernel_plan,&error);
+    if(rc==LIE_OK && (kernel_plan.abi_version!=LIE_KERNEL_PLAN_ABI ||
+       kernel_plan.struct_bytes!=sizeof(kernel_plan) ||
+       kernel_plan.count>LIE_KERNEL_PLAN_MAX_ENTRIES ||
+       (kernel_plan.supported && (!kernel_plan.count || !kernel_plan.fingerprint ||
+        !memchr(kernel_plan.provider,0,sizeof(kernel_plan.provider)))) ||
+       (!kernel_plan.supported && (kernel_plan.count || kernel_plan.fingerprint)))){
+        rc=LIE_BACKEND_FAILED;
+        snprintf(error.message,sizeof(error.message),"invalid admitted kernel selection plan");
+    }
+    if(rc==LIE_OK && kernel_plan.supported)
+        for(uint32_t i=0;i<kernel_plan.count;++i)
+            if(!memchr(kernel_plan.entries[i].name,0,
+                       sizeof(kernel_plan.entries[i].name))){
+                rc=LIE_BACKEND_FAILED;
+                snprintf(error.message,sizeof(error.message),
+                    "invalid admitted kernel selection name");
+                break;
+            }
     if (rc==LIE_OK && model.prefill_capacity <
         (w->prefill.capacity_tokens < model.context_tokens ?
          w->prefill.capacity_tokens : model.context_tokens)) {
@@ -1731,6 +1762,7 @@ static void *work(void *arg) {
     lie_store_info initial_store;lie_store_snapshot(w->store,&initial_store);
     pthread_mutex_lock(&w->gate);
     w->info.model=model;w->info.mtp=mtp;w->info.vision=vision;
+    if(rc==LIE_OK)w->kernel_plan=kernel_plan;
     w->steering_info=steering;
     w->info.ssd=initial_store;
     w->info.state=atomic_load(&w->stop)?LIE_STOPPING:rc==LIE_OK?LIE_READY:LIE_FAILED;
@@ -2062,6 +2094,7 @@ lie_core *lie_core_create_prefill(const lie_core_options *o,const lie_prefill_op
     lie_loop_info_init(&w->loops);
     lie_completion_info_init(&w->completions);
     lie_attention_dispatch_info_init(&w->attention_dispatch);
+    lie_kernel_plan_info_init(&w->kernel_plan);
     w->info.rope_profile=o->rope_profile;
     w->wake=w->notice=-1; w->options=*o; w->path=strdup(o->model_path);
     lie_prefill_info_init(&w->prefill);w->prefill.capacity_tokens=capacity;
