@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Core cache path has one source module — October 14, 2026
+
+`src/core_cache.c` now owns text lookup/rendering, live checkpoint targets,
+RAM prefix restore/capture and completion of SSD reads. The worker still owns
+the only inference thread, job slots, numerical dispatch and retirement. The
+cache module uses direct private C17 owner hooks for timing, tracing, failure
+and steering checks; it does not add a scheduler, event loop or callback graph.
+The moved cache functions match their previous source after internal naming.
+
+The full host build passes. Focused cache/core/state tests pass 30/30 in normal
+and ASan/UBSan builds; HTTP/benchmark tests pass 5/5 in both. Three separately
+reproduced failures on clean `develop` remain open outside this test selection.
+This split has no original-weight or PP/TG performance evidence.
+
 ## Core controls are separate from the inference owner — October 14, 2026
 
 `src/core_control.c` now owns generation/loop policies, scheduling and prefill

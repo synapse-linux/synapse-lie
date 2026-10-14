@@ -26,8 +26,8 @@ _Static_assert(LIE_CORE_JOBS==LIE_SCHEDULER_ROWS,"scheduler row capacity must ma
 #include <time.h>
 #include <unistd.h>
 
-static bool clock_ns(uint64_t *);
-static void trace_job_locked(lie_core *,lie_job *,lie_trace_kind,lie_status,
+bool lie_worker_clock_ns(uint64_t *);
+void lie_worker_trace_job_locked(lie_core *,lie_job *,lie_trace_kind,lie_status,
                               uint32_t,uint32_t,uint64_t,bool);
 static void set_output_blocked(lie_core *w, lie_job *j, bool value) {
     if (j->output_blocked==value) return;
@@ -36,7 +36,7 @@ static void set_output_blocked(lie_core *w, lie_job *j, bool value) {
     if (value) ++w->info.output_blocked;
     else --w->info.output_blocked;
     if (w->diagnostics.enabled) {
-        uint64_t now=0; bool valid=clock_ns(&now);
+        uint64_t now=0; bool valid=lie_worker_clock_ns(&now);
         if (!valid) w->diagnostics.valid=false;
         if (value) j->diagnostic_blocked=valid?now:0;
         else if (j->diagnostic_blocked) {
@@ -48,7 +48,7 @@ static void set_output_blocked(lie_core *w, lie_job *j, bool value) {
             j->diagnostic_blocked=0;
         }
     }
-    trace_job_locked(w,j,value?LIE_TRACE_OUTPUT_BLOCKED:LIE_TRACE_OUTPUT_RESUMED,
+    lie_worker_trace_job_locked(w,j,value?LIE_TRACE_OUTPUT_BLOCKED:LIE_TRACE_OUTPUT_RESUMED,
                        LIE_OK,j->position,0,0,true);
     pthread_mutex_unlock(&w->gate);
 }
@@ -61,20 +61,20 @@ static void begin_call(lie_core *w, lie_job *j, bool prefill) {
     else ++w->info.decode_started;
     pthread_mutex_unlock(&w->gate);
 }
-static bool clock_ns(uint64_t *out) {
+bool lie_worker_clock_ns(uint64_t *out) {
     struct timespec t;
     if (clock_gettime(CLOCK_MONOTONIC,&t) || t.tv_sec<0 || t.tv_nsec<0 ||
         t.tv_nsec>=1000000000 || (uint64_t)t.tv_sec>(UINT64_MAX-(uint64_t)t.tv_nsec)/1000000000)
         return false;
     *out=(uint64_t)t.tv_sec*1000000000+(uint64_t)t.tv_nsec; return true;
 }
-static void trace_job_locked(lie_core *w,lie_job *j,lie_trace_kind kind,
+void lie_worker_trace_job_locked(lie_core *w,lie_job *j,lie_trace_kind kind,
                               lie_status status,uint32_t position,uint32_t tokens,
                               uint64_t duration,bool valid) {
     if(!w->scheduler.info.trace_enabled)return;
     lie_schedule_event event;lie_schedule_event_init(&event);
     event.kind=kind;event.status=status;event.rows=1;
-    event.clock_valid=clock_ns(&event.timestamp_ns)&&valid;
+    event.clock_valid=lie_worker_clock_ns(&event.timestamp_ns)&&valid;
     event.duration_ns=duration;event.jobs[0]=j->trace_id;
     event.positions[0]=position;event.tokens[0]=tokens;event.outcomes[0]=status;
     lie_scheduler_record(&w->scheduler,&event);
@@ -85,7 +85,7 @@ static void trace_batch_locked(lie_core *w,const lie_inference_row *rows,
     if(!w->scheduler.info.trace_enabled)return;
     lie_schedule_event event;lie_schedule_event_init(&event);
     event.kind=kind;event.status=status;event.duration_ns=duration;
-    event.clock_valid=clock_ns(&event.timestamp_ns)&&valid;
+    event.clock_valid=lie_worker_clock_ns(&event.timestamp_ns)&&valid;
     for(size_t i=0;i<n;++i)if(rows[i].selected){
         unsigned k=event.rows++;event.jobs[k]=w->jobs[indices[i]]->trace_id;
         bool completed=kind==LIE_TRACE_DECODE_END;
@@ -102,7 +102,7 @@ static void record_call(lie_job *j, bool prefill, bool started_ok, uint64_t star
                         unsigned requested_input,unsigned completed_input,lie_status status) {
     /* Read before taking the metadata gate: gate, token rendering, flow credit
      * stalls and other sessions are not part of these executor-call durations. */
-    uint64_t ended=0; bool ended_ok=clock_ns(&ended);
+    uint64_t ended=0; bool ended_ok=lie_worker_clock_ns(&ended);
     pthread_mutex_lock(&j->gate);
     uint64_t *total=prefill?&j->info.prefill_ns:&j->info.decode_ns;
     if (!started_ok || !ended_ok || ended<started || ended-started>UINT64_MAX-*total)
@@ -137,7 +137,7 @@ static void record_call(lie_job *j, bool prefill, bool started_ok, uint64_t star
         d->last_prefill_cached=j->info.cached_tokens;d->last_prefill_chunk=j->prefill.chunk_tokens;
         if(!valid)d->valid=false;
     }
-    trace_job_locked(w,j,prefill?LIE_TRACE_PREFILL_END:LIE_TRACE_DECODE_END,status,
+    lie_worker_trace_job_locked(w,j,prefill?LIE_TRACE_PREFILL_END:LIE_TRACE_DECODE_END,status,
                       j->position+completed_input,completed_input,
                       started_ok&&ended_ok&&ended>=started?ended-started:0,
                       started_ok&&ended_ok&&ended>=started);
@@ -223,7 +223,7 @@ lie_status lie_job_change_steering(lie_job *j,const lie_steering_settings *setti
 /* Existing inference owner only. Never compose a new policy with an already
  * composed scope. Refresh after every retained call, even when the boundary
  * settings repeat: the first call under a changed scale adds a history epoch. */
-static lie_status steering_refresh(lie_job *j,lie_error *e){
+lie_status lie_worker_steering_refresh(lie_job *j,lie_error *e){
     if(!j->owner->steering_path)return LIE_OK;
     lie_steering_policy_info policy={.abi_version=LIE_STEERING_POLICY_ABI,.struct_bytes=sizeof(policy)};
     unsigned char combined[32];lie_status rc=lie_sequence_steering_info(j->sequence,&policy,e);
@@ -300,74 +300,6 @@ lie_status lie_job_logprobs(lie_job *j, size_t offset, lie_token_logprobs *out,
       score_copy(j, offset + i, out + i);
   pthread_mutex_unlock(&j->gate);
   return rc;
-}
-bool lie_job_cache_metadata(lie_job *j,lie_cache_metadata *out){
-    if(!j||!out)return false;
-    pthread_mutex_lock(&j->gate);bool ok=lie_cache_metadata_copy(out,&j->restored_metadata);pthread_mutex_unlock(&j->gate);return ok;
-}
-static bool append_text(lie_job *j,const char *text,size_t n){
-    if(n>LIE_CACHE_TEXT_MAX-j->rendered_bytes)return false;
-    size_t want=j->rendered_bytes+n+1;
-    if(want>j->rendered_capacity){size_t cap=j->rendered_capacity?j->rendered_capacity:4096;
-        while(cap<want)cap*=2;
-        if(cap>LIE_CACHE_TEXT_MAX+1)cap=LIE_CACHE_TEXT_MAX+1;
-        char *p=realloc(j->rendered,cap);if(!p)return false;j->rendered=p;j->rendered_capacity=cap;}
-    if(n)memcpy(j->rendered+j->rendered_bytes,text,n);
-    j->rendered_bytes+=n;j->rendered[j->rendered_bytes]=0;return true;
-}
-static bool render_prompt(lie_core *w,lie_job *j){
-    j->text_offsets=calloc((size_t)w->options.context+1,sizeof(*j->text_offsets));
-    if(!j->text_offsets)return false;
-    for(size_t k=0;k<j->tokens;++k){char piece[LIE_CORE_TOKEN_BYTES];size_t n=0;lie_error e={0};
-        lie_status rc=lie_model_token_text(w->model,j->prompt[k],piece,sizeof(piece),&n,&e);
-        if(rc!=LIE_OK||n>sizeof(piece)||!append_text(j,piece,n)){
-            free(j->text_offsets);j->text_offsets=NULL;
-            free(j->rendered);j->rendered=NULL;j->rendered_bytes=j->rendered_capacity=0;return false;}
-        j->text_offsets[k+1]=j->rendered_bytes;
-    }
-    return true;
-}
-/* Core policies choose a live capture frontier, never rewind recurrent state.
- */
-static void checkpoint_targets(lie_core *w,lie_job *j){
-    const lie_cache_policy *p=&w->options.cache_policy;
-    if(!w->options.prefix_cache_bytes&&!w->store){j->checkpoint=j->next_continued=0;return;}
-    if(!p->enabled){j->checkpoint=j->tokens>=j->prefill.chunk_tokens?j->tokens-j->tokens%j->prefill.chunk_tokens:j->tokens;return;}
-    uint32_t n=(uint32_t)j->tokens;
-    if(p->cold_max_tokens&&n>p->cold_max_tokens)n=p->cold_max_tokens;
-    if(j->request.kind==LIE_INPUT_MESSAGES){size_t anchor=0;lie_error error={0};
-        if(lie_model_chat_anchor(w->model,j->prompt,j->tokens,&anchor,&error)==LIE_OK&&anchor>=p->min_tokens&&anchor<n)n=(uint32_t)anchor;
-    }
-    n=lie_cache_store_len(p,n);
-    j->checkpoint=n>=p->min_tokens?n:0;
-    uint32_t interval=lie_cache_continued_step(p);
-    j->next_continued=interval?((j->position/interval)+1)*(size_t)interval:0;
-}
-static const char *lookup_text(lie_job *j,size_t *bytes){
-    *bytes=j->request.cache.text_bytes?j->request.cache.text_bytes:j->rendered_bytes;
-    return j->request.cache.text_bytes?j->request.cache.text:j->rendered;
-}
-static bool rebuild_prompt(lie_core *w,lie_job *j,const lie_state *state,const lie_cache_metadata *m){
-    const lie_state_layout *l=lie_state_description(state);
-    size_t key_bytes;const char *key=lookup_text(j,&key_bytes);
-    if(!j->text_lookup||!m->text_bytes||m->text_bytes>key_bytes||
-       (m->flags&6u)!=(j->request.cache.flags&6u)||memcmp(m->text,key,m->text_bytes)||l->token_count>w->options.context)return false;
-    int32_t *tokens=malloc((size_t)w->options.context*sizeof(*tokens));if(!tokens)return false;
-    memcpy(tokens,lie_state_tokens(state),l->token_count*sizeof(*tokens));
-    size_t suffix=0;lie_error error={0};
-    lie_status rc=m->text_bytes==key_bytes?LIE_OK:
-        lie_model_tokenize(w->model,key+m->text_bytes,key_bytes-m->text_bytes,
-                           tokens+l->token_count,w->options.context-l->token_count,&suffix,&error);
-    size_t count=l->token_count+suffix;
-    bool ok=rc==LIE_OK&&count<=w->options.context&&j->output_limit<=w->options.context-count;
-    for(size_t i=0;ok&&i<count;++i)if(tokens[i]<0||(uint32_t)tokens[i]>=w->info.model.vocab_tokens)ok=false;
-    if(ok){pthread_mutex_lock(&j->gate);memcpy(j->prompt,tokens,count*sizeof(*tokens));j->tokens=count;j->info.prompt_tokens=(unsigned)count;
-        pthread_mutex_unlock(&j->gate);
-        /* Rebuild byte offsets against the exact saved history and new suffix. */
-        free(j->rendered);j->rendered=NULL;j->rendered_bytes=j->rendered_capacity=0;free(j->text_offsets);j->text_offsets=NULL;
-        j->text_complete=render_prompt(w,j);j->text_lookup=j->text_complete||j->request.cache.text_bytes;checkpoint_targets(w,j);
-    }
-    free(tokens);return ok;
 }
 static lie_status copy_ids(lie_job *j, bool prompt, int32_t *out, size_t cap, size_t *needed) {
     if (!j || !needed || (!out && cap)) return LIE_INVALID;
@@ -497,7 +429,7 @@ static void finish_job(lie_core *w, size_t index, lie_job_finish finish,
    * wait for retired metadata and must be woken after numerical retirement. */
   lie_worker_signal_fd(lie_flow_fd(j->flow, LIE_FLOW_OUTPUT_READY));
   pthread_mutex_lock(&w->gate);
-  trace_job_locked(w,j,LIE_TRACE_RETIRED,
+  lie_worker_trace_job_locked(w,j,LIE_TRACE_RETIRED,
       finish==LIE_FINISH_CANCEL?LIE_CANCELLED:
       finish==LIE_FINISH_BACKEND?LIE_BACKEND_FAILED:
       finish==LIE_FINISH_INVALID?LIE_INVALID:LIE_OK,j->position,0,0,true);
@@ -529,7 +461,7 @@ static void finish_job(lie_core *w, size_t index, lie_job_finish finish,
   lie_worker_signal_fd(w->notice);
   job_drop(j); /* No access to j after retiring the worker reference. */
 }
-static void poison(lie_core *w, const lie_error *error) {
+void lie_worker_poison(lie_core *w, const lie_error *error) {
     pthread_mutex_lock(&w->gate);
     w->info.state=LIE_FAILED;
     snprintf(w->info.error,sizeof(w->info.error),"%s",error->message);
@@ -541,7 +473,7 @@ static lie_status steering_apply(lie_job *j,lie_error *e){
     lie_steering_settings settings=j->steering.requested;uint64_t ticket=j->steering.submitted;
     pthread_mutex_unlock(&j->gate);if(!pending)return LIE_OK;
     lie_status rc=lie_sequence_change_steering(j->sequence,&settings,e);
-    if(rc==LIE_OK&&steering_refresh(j,e)!=LIE_OK)rc=LIE_BACKEND_FAILED;
+    if(rc==LIE_OK&&lie_worker_steering_refresh(j,e)!=LIE_OK)rc=LIE_BACKEND_FAILED;
     if(rc==LIE_OK&&(j->steering.policy.settings.ffn!=settings.ffn||j->steering.policy.settings.attention!=settings.attention)){
       rc=LIE_BACKEND_FAILED;if(e)snprintf(e->message,sizeof(e->message),"steering change did not confirm requested scales");
     }
@@ -555,14 +487,14 @@ static lie_status steering_apply(lie_job *j,lie_error *e){
      * fatal to the shared model and is propagated to the owner below. */
     return rc==LIE_BACKEND_FAILED?rc:LIE_OK;
 }
-static uint64_t steering_boundary(const lie_job *j){
+uint64_t lie_worker_steering_boundary(const lie_job *j){
     return j->schedule&&j->schedule->completed<j->schedule->count?
            j->schedule->steps[j->schedule->completed].position:UINT64_MAX;
 }
 /* Existing owner only. A plan is fixed before publication; no client polling
  * decides where a change occurs, and no speculative burst may cross it. */
 static lie_status steering_schedule_apply(lie_job *j,lie_error *e){
-    uint64_t boundary=steering_boundary(j);
+    uint64_t boundary=lie_worker_steering_boundary(j);
     if(boundary>j->position)return LIE_OK;
     if(boundary<j->position){
       if(e)snprintf(e->message,sizeof(e->message),"steering schedule boundary %llu crossed at %u",(unsigned long long)boundary,j->position);
@@ -570,7 +502,7 @@ static lie_status steering_schedule_apply(lie_job *j,lie_error *e){
     }
     size_t index=j->schedule->completed;
     lie_status rc=lie_sequence_change_steering(j->sequence,&j->schedule->steps[index].settings,e);
-    if(rc==LIE_OK&&steering_refresh(j,e)!=LIE_OK)rc=LIE_BACKEND_FAILED;
+    if(rc==LIE_OK&&lie_worker_steering_refresh(j,e)!=LIE_OK)rc=LIE_BACKEND_FAILED;
     if(rc==LIE_OK&&(j->steering.policy.settings.ffn!=j->schedule->steps[index].settings.ffn||
        j->steering.policy.settings.attention!=j->schedule->steps[index].settings.attention)){
       rc=LIE_BACKEND_FAILED;if(e)snprintf(e->message,sizeof(e->message),"steering schedule did not confirm requested scales");
@@ -582,141 +514,6 @@ static lie_status steering_schedule_apply(lie_job *j,lie_error *e){
     lie_worker_signal_fd(j->owner->notice);
     return rc;
 }
-static size_t steering_restore_limit(const lie_job *j){
-    uint64_t boundary=steering_boundary(j);
-    return boundary<j->tokens?(size_t)boundary:j->tokens;
-}
-static lie_status cache_step(lie_core *w,lie_job *j,bool restore,lie_cache_reason reason,lie_error *error) {
-    if(!restore){lie_status checked=steering_refresh(j,error);if(checked!=LIE_OK)return checked;}
-    size_t frontier=restore?j->tokens:j->position;
-    int32_t *owned=NULL;const int32_t *tokens=j->prompt;
-    if(!restore&&frontier>j->tokens){
-        if(frontier-j->tokens>j->info.output_tokens)return LIE_INVALID;
-        owned=malloc(frontier*sizeof(*owned));if(!owned)return LIE_OK;
-        memcpy(owned,j->prompt,j->tokens*sizeof(*owned));memcpy(owned+j->tokens,j->output_ids,(frontier-j->tokens)*sizeof(*owned));tokens=owned;
-    }
-    lie_cache_metadata metadata={.reason=reason,.flags=j->request.cache.flags&~6u,.trailer=j->request.cache.trailer,.trailer_bytes=j->request.cache.trailer_bytes};
-    if(j->text_complete&&j->text_offsets&&frontier<=w->options.context){metadata.text=j->rendered;metadata.text_bytes=j->text_offsets[frontier];}
-    if(frontier==j->tokens&&j->request.cache.text_bytes){metadata.text=j->request.cache.text;metadata.text_bytes=j->request.cache.text_bytes;metadata.flags=j->request.cache.flags;}
-    if(restore&&j->text_lookup){const lie_cache_metadata *m=NULL;
-        size_t key_bytes;const char *key=lookup_text(j,&key_bytes);
-        lie_state *candidate=lie_prefix_cache_match_text_scope(&w->cache,key,key_bytes,j->request.cache.flags,j->cache_scope,&m);
-        if(candidate)(void)rebuild_prompt(w,j,candidate,m);
-        tokens=j->prompt;
-    }
-    pthread_mutex_lock(&w->gate);
-    w->dispatch=j;j->executing=true;
-    w->info.executor_phase=restore?LIE_EXECUTOR_RESTORE:LIE_EXECUTOR_CAPTURE;
-    trace_job_locked(w,j,restore?LIE_TRACE_RESTORE_BEGIN:LIE_TRACE_CAPTURE_BEGIN,
-                       LIE_OK,j->position,0,0,true);
-    pthread_mutex_unlock(&w->gate);
-    uint64_t start=0,end=0;bool a=clock_ns(&start);unsigned reused=0;
-    lie_status rc=restore?lie_prefix_cache_restore_scope(&w->cache,j->sequence,j->prompt,steering_restore_limit(j),w->options.cache_policy.enabled?1:j->prefill.chunk_tokens,j->request.cache.flags,j->cache_scope,&reused,error):
-        lie_prefix_cache_capture_scope(&w->cache,j->sequence,tokens,frontier,w->options.cache_policy.enabled?&metadata:NULL,
-                                        w->options.cache_policy.enabled&&frontier>j->tokens?j->tokens:0,j->request.cache.flags,j->cache_scope,error);
-    if(!restore&&rc==LIE_OK&&w->store){
-        lie_state *state=lie_prefix_cache_find_scope(&w->cache,tokens,frontier,j->cache_scope),*temporary=NULL;
-        if(!state){lie_state_layout layout;uint64_t bytes=0;
-            rc=lie_state_plan(j->sequence,&layout,&bytes,error);
-            if(rc==LIE_OK&&layout.token_count!=frontier){rc=LIE_BACKEND_FAILED;snprintf(error->message,sizeof(error->message),"SSD capture token frontier mismatch");}
-            if(rc==LIE_OK&&lie_store_can_write(w->store,bytes)){
-                rc=lie_state_capture(j->sequence,&layout,w->options.ssd.staging_bytes,&temporary,error);
-                if(rc==LIE_RESOURCE_LIMIT)rc=LIE_OK;
-                if(temporary&&(!lie_state_scope_equal(temporary,j->cache_scope)||memcmp(lie_state_tokens(temporary),tokens,frontier*sizeof(*tokens)))){
-                    lie_state_destroy(&temporary);rc=LIE_BACKEND_FAILED;snprintf(error->message,sizeof(error->message),"SSD capture token contents mismatch");}
-                if(temporary)(void)lie_state_compress(&temporary,w->options.ssd.staging_bytes);
-                state=temporary;
-            }
-        }
-        if(state)(void)lie_store_write_prompt(w->store,state,&metadata,
-                                             w->options.cache_policy.enabled&&frontier>j->tokens?j->tokens:0,j->request.cache.flags);
-        lie_state_destroy(&temporary);
-    }
-    bool b=clock_ns(&end);
-    pthread_mutex_lock(&j->gate);
-    if(!a||!b||end<start)j->info.timing_valid=false;
-    else if(restore)j->info.cache_restore_ns=end-start;
-    else j->info.cache_capture_ns+=end-start;
-    if(restore&&rc==LIE_OK){j->fed=reused;j->position=reused;j->info.cached_tokens=reused;
-        uint32_t interval=lie_cache_continued_step(&w->options.cache_policy);
-        j->next_continued=interval?((reused/interval)+1)*(size_t)interval:0;
-        lie_state *state=lie_prefix_cache_find_scope(&w->cache,j->prompt,reused,j->cache_scope);
-        const lie_cache_metadata *m=lie_prefix_cache_record(&w->cache,state);
-        if(m){lie_cache_metadata_clear(&j->restored_metadata);(void)lie_cache_metadata_copy(&j->restored_metadata,m);}
-    }
-    pthread_mutex_unlock(&j->gate);
-    bool restored=restore&&rc==LIE_OK;
-    if(restored)rc=steering_refresh(j,error);
-    pthread_mutex_lock(&w->gate);
-    w->info.cache=w->cache.info;w->info.executor_phase=LIE_EXECUTOR_IDLE;
-    if(restored)lie_throughput_cache(&w->throughput,reused);
-    if(w->diagnostics.enabled){
-        bool valid=a&&b&&end>=start;
-        lie_throughput_record(restore?&w->diagnostics.restore:&w->diagnostics.capture,
-            restore&&rc==LIE_OK?reused:0,valid?end-start:0,valid,rc!=LIE_OK);
-        if(!valid)w->diagnostics.valid=false;
-    }
-    trace_job_locked(w,j,restore?LIE_TRACE_RESTORE_END:LIE_TRACE_CAPTURE_END,
-                      rc,j->position,restore?reused:0,a&&b&&end>=start?end-start:0,
-                      a&&b&&end>=start);
-    j->executing=false;w->dispatch=NULL;
-    pthread_mutex_unlock(&w->gate);
-    if(!restore&&rc==LIE_OK)j->last_capture=frontier;
-    free(owned);return rc;
-}
-static bool ssd_collect(lie_core *w){
-    lie_store_result result={0};if(!lie_store_take(w->store,&result))return false;
-    lie_job *j=NULL;
-    if(result.read){pthread_mutex_lock(&w->gate);
-        for(unsigned i=0;i<LIE_CORE_JOBS;++i)if(w->jobs[i]&&w->jobs[i]->ssd_ticket==result.ticket){j=w->jobs[i];break;}
-        pthread_mutex_unlock(&w->gate);
-    }
-    if(j){j->ssd_ticket=0;j->ssd_checked=true;
-        pthread_mutex_lock(&j->gate);j->info.ssd_read_ns=result.read_ns;pthread_mutex_unlock(&j->gate);
-    }
-    if(j&&result.state&&!atomic_load(&j->cancel)&&!atomic_load(&w->stop)){
-        lie_core_info info;lie_core_snapshot(w,&info);lie_error error={0};lie_state_layout expected;
-        const lie_state_layout *layout=lie_state_description(result.state);
-        /* Complete file validation precedes this model geometry check. Both
-         * are nonmutating; only a compatible admitted upload is fatal on error. */
-        /* Text keys can reuse a saved tokenization longer than a fresh BPE
-         * pass. Rebuild first, then bound by that exact physical history;
-         * schedules keep text reconstruction disabled and their physical
-         * steering boundaries remain exact. */
-        bool text_ok=lie_state_scope_equal(result.state,j->cache_scope)&&
-            (!j->text_lookup||rebuild_prompt(w,j,result.state,&result.metadata))&&layout->token_count<=steering_restore_limit(j);
-        lie_status rc=info.state==LIE_READY&&text_ok?lie_sequence_state_describe(j->sequence,layout,&expected,&error):LIE_INVALID;
-        if(rc==LIE_OK&&lie_state_layout_equal(layout,&expected)){
-            pthread_mutex_lock(&w->gate);w->dispatch=j;j->executing=true;w->info.executor_phase=LIE_EXECUTOR_RESTORE;pthread_mutex_unlock(&w->gate);
-            uint64_t start=0,end=0;bool a=clock_ns(&start);rc=lie_state_restore(j->sequence,result.state,&error);bool b=clock_ns(&end);
-            pthread_mutex_lock(&j->gate);
-            if(!a||!b||end<start||end-start>UINT64_MAX-j->info.cache_restore_ns)j->info.timing_valid=false;
-            else j->info.cache_restore_ns+=end-start;
-            if(rc==LIE_OK){j->fed=j->position=layout->token_count;j->info.cached_tokens=layout->token_count;
-                j->info.ssd_cached_tokens=layout->token_count;
-                uint32_t interval=lie_cache_continued_step(&w->options.cache_policy);
-                j->next_continued=interval?((j->position/interval)+1)*(size_t)interval:0;
-                lie_cache_metadata_clear(&j->restored_metadata);(void)lie_cache_metadata_copy(&j->restored_metadata,&result.metadata);
-                if(j->fed>=j->checkpoint)j->capture_checked=true;}
-            pthread_mutex_unlock(&j->gate);
-            bool restored=rc==LIE_OK;
-            if(restored)rc=steering_refresh(j,&error);
-            pthread_mutex_lock(&w->gate);
-            if(restored)lie_throughput_cache(&w->throughput,layout->token_count);
-            if(w->diagnostics.enabled){bool valid=a&&b&&end>=start;
-                lie_throughput_record(&w->diagnostics.restore,restored?layout->token_count:0,
-                    valid?end-start:0,valid,rc!=LIE_OK);
-                if(!valid)w->diagnostics.valid=false;}
-            w->dispatch=NULL;j->executing=false;w->info.executor_phase=LIE_EXECUTOR_IDLE;pthread_mutex_unlock(&w->gate);
-            if(rc==LIE_OK){lie_prefix_cache_insert(&w->cache,result.state);
-                (void)lie_prefix_cache_metadata(&w->cache,result.state,&result.metadata);}
-            else if(rc!=LIE_CANCELLED)poison(w,&error);
-        }else if(rc!=LIE_OK&&rc!=LIE_INVALID&&rc!=LIE_UNSUPPORTED&&rc!=LIE_CANCELLED)poison(w,&error);
-    }
-    lie_store_result_release(w->store,&result);return true;
-}
-/* Mutate only the independently owned admission arena. Remove an entire old
- * turn so function results cannot outlive the corresponding assistant calls. */
 static bool truncate_turn(lie_core_request *r) {
   size_t latest = SIZE_MAX, first = SIZE_MAX;
   for (size_t i = 0; i < r->chat.count; ++i) {
@@ -859,7 +656,7 @@ static lie_prepare_result prepare_job(lie_core *w, size_t index,
     if (vision)
       (void)lie_vision_prompt_close(&vision, NULL);
     if (rc == LIE_BACKEND_FAILED)
-      poison(w, &error);
+      lie_worker_poison(w, &error);
     finish_job(
         w, index,
         rc == LIE_BACKEND_FAILED ? LIE_FINISH_BACKEND : LIE_FINISH_INVALID,
@@ -878,7 +675,7 @@ static lie_prepare_result prepare_job(lie_core *w, size_t index,
         j->reasoning_close_count > LIE_REASONING_CLOSE_MAX ||
         budget < j->reasoning_close_count || budget >= j->output_limit) {
       if (vision) (void)lie_vision_prompt_close(&vision, NULL);
-      if (rc == LIE_BACKEND_FAILED) poison(w, &error);
+      if (rc == LIE_BACKEND_FAILED) lie_worker_poison(w, &error);
       finish_job(w, index, rc == LIE_BACKEND_FAILED ? LIE_FINISH_BACKEND
                                                    : LIE_FINISH_INVALID,
                  rc == LIE_OK ? "reasoning_budget_requires_close_and_answer_room"
@@ -906,7 +703,7 @@ static lie_prepare_result prepare_job(lie_core *w, size_t index,
     if (vision)
       (void)lie_vision_prompt_close(&vision, NULL);
     if (rc == LIE_BACKEND_FAILED)
-      poison(w, &error);
+      lie_worker_poison(w, &error);
     finish_job(w, index, LIE_FINISH_BACKEND, error.message);
     return LIE_PREP_FINISHED;
   }
@@ -981,7 +778,7 @@ static lie_prepare_result prepare_job(lie_core *w, size_t index,
     lie_error close_error = {0};
     lie_status closed = lie_sequence_close(&sequence, &close_error);
     if (closed != LIE_OK || rc == LIE_BACKEND_FAILED)
-      poison(w, closed != LIE_OK ? &close_error : &error);
+      lie_worker_poison(w, closed != LIE_OK ? &close_error : &error);
     finish_job(w, index,
                rc == LIE_BACKEND_FAILED || closed != LIE_OK
                    ? LIE_FINISH_BACKEND
@@ -1000,16 +797,16 @@ static lie_prepare_result prepare_job(lie_core *w, size_t index,
   j->info.prompt_tokens = (unsigned)j->tokens;
   j->info.output_token_limit = j->output_limit;
   j->info.prepared = true;
-  checkpoint_targets(w, j);
+  lie_core_cache_checkpoint_targets(w, j);
   pthread_mutex_unlock(&j->gate);
   rc=steering_schedule_apply(j,&error);
-  if(rc==LIE_OK)rc=steering_refresh(j,&error);
-  if(rc!=LIE_OK){if(rc==LIE_BACKEND_FAILED)poison(w,&error);finish_job(w,index,rc==LIE_BACKEND_FAILED?LIE_FINISH_BACKEND:rc==LIE_CANCELLED?LIE_FINISH_CANCEL:LIE_FINISH_INVALID,error.message);return LIE_PREP_FINISHED;}
+  if(rc==LIE_OK)rc=lie_worker_steering_refresh(j,&error);
+  if(rc!=LIE_OK){if(rc==LIE_BACKEND_FAILED)lie_worker_poison(w,&error);finish_job(w,index,rc==LIE_BACKEND_FAILED?LIE_FINISH_BACKEND:rc==LIE_CANCELLED?LIE_FINISH_CANCEL:LIE_FINISH_INVALID,error.message);return LIE_PREP_FINISHED;}
   if (w->store || ((w->options.prefix_cache_bytes || w->store) &&
                    w->options.cache_policy.enabled &&
                    w->options.cache_policy.text_prefix &&
                    j->request.kind != LIE_INPUT_TOKENS)) {
-    j->text_complete = render_prompt(w, j);
+    j->text_complete = lie_core_cache_render_prompt(w, j);
     j->text_lookup = !j->schedule && !j->request.image_count &&
                      j->request.kind != LIE_INPUT_TOKENS &&
                      w->options.cache_policy.enabled &&
@@ -1050,9 +847,9 @@ static bool step(lie_core *w, size_t index) {
       return false;
     lie_cache_reason reason = j->capture_pending;
     j->capture_pending = LIE_CACHE_UNKNOWN;
-    lie_status rc = cache_step(w, j, false, reason, &error);
+    lie_status rc = lie_core_cache_step(w, j, false, reason, &error);
     if (rc != LIE_OK && rc != LIE_CANCELLED) {
-      poison(w, &error);
+      lie_worker_poison(w, &error);
       finish_job(w, index, LIE_FINISH_BACKEND, error.message);
       return true;
     }
@@ -1094,10 +891,10 @@ static bool step(lie_core *w, size_t index) {
   if (w->options.prefix_cache_bytes && !j->cache_checked) {
     j->cache_checked = true;
     changed=true;
-    lie_status rc = cache_step(w, j, true, LIE_CACHE_UNKNOWN, &error);
+    lie_status rc = lie_core_cache_step(w, j, true, LIE_CACHE_UNKNOWN, &error);
     if (rc != LIE_OK) {
       if (rc != LIE_CANCELLED)
-        poison(w, &error);
+        lie_worker_poison(w, &error);
       finish_job(w, index,
                  rc == LIE_CANCELLED ? LIE_FINISH_CANCEL : LIE_FINISH_BACKEND,
                  error.message);
@@ -1114,12 +911,12 @@ static bool step(lie_core *w, size_t index) {
     if (j->ssd_ticket)
       return false;
     size_t key_bytes;
-    const char *key = lookup_text(j, &key_bytes);
+    const char *key = lie_core_cache_lookup_text(j, &key_bytes);
     j->ssd_ticket =
         j->text_lookup
             ? lie_store_read_text_scoped_key(w->store, key, key_bytes,
                                       j->prefill.chunk_tokens, j->request.cache.flags,j->cache_scope)
-            : lie_store_read_scoped_key(w->store, j->prompt, steering_restore_limit(j),
+            : lie_store_read_scoped_key(w->store, j->prompt, lie_core_cache_steering_restore_limit(j),
                                         j->prefill.chunk_tokens,
                                         j->request.cache.flags, j->cache_scope);
     if (j->ssd_ticket)
@@ -1131,18 +928,18 @@ static bool step(lie_core *w, size_t index) {
     j->ssd_checked = true; /* Allocation/budget refusal before any mutation. */
   }
   if(steering_apply(j,&error)!=LIE_OK){
-    poison(w,&error);finish_job(w,index,LIE_FINISH_BACKEND,error.message);return true;
+    lie_worker_poison(w,&error);finish_job(w,index,LIE_FINISH_BACKEND,error.message);return true;
   }
   lie_status planned=steering_schedule_apply(j,&error);
   if(planned!=LIE_OK){
-    if(planned==LIE_BACKEND_FAILED)poison(w,&error);
+    if(planned==LIE_BACKEND_FAILED)lie_worker_poison(w,&error);
     finish_job(w,index,planned==LIE_BACKEND_FAILED?LIE_FINISH_BACKEND:planned==LIE_CANCELLED?LIE_FINISH_CANCEL:LIE_FINISH_INVALID,error.message);return true;
   }
   if (j->fed < j->tokens) {
     size_t add = j->tokens - j->fed;
     if (add > j->prefill.chunk_tokens)
       add = j->prefill.chunk_tokens;
-    uint64_t boundary=steering_boundary(j);
+    uint64_t boundary=lie_worker_steering_boundary(j);
     if(boundary-j->fed<add)add=(size_t)(boundary-j->fed);
     if (w->options.cache_policy.enabled) {
       if (j->checkpoint > j->fed && j->checkpoint - j->fed < add)
@@ -1152,11 +949,11 @@ static bool step(lie_core *w, size_t index) {
     }
     begin_call(w, j, true);
     pthread_mutex_lock(&w->gate);
-    trace_job_locked(w,j,LIE_TRACE_PREFILL_BEGIN,LIE_OK,j->position,
+    lie_worker_trace_job_locked(w,j,LIE_TRACE_PREFILL_BEGIN,LIE_OK,j->position,
                        (uint32_t)add,0,true);
     pthread_mutex_unlock(&w->gate);
     uint64_t started = 0;
-    bool started_ok = clock_ns(&started);
+    bool started_ok = lie_worker_clock_ns(&started);
     lie_status rc =
         lie_sequence_prefill(j->sequence, j->prompt, j->fed + add, &error);
     record_call(j, true, started_ok, started, (unsigned)add,rc == LIE_OK ? (unsigned)add : 0,rc);
@@ -1166,7 +963,7 @@ static bool step(lie_core *w, size_t index) {
         if (!error.message[0])
           snprintf(error.message, sizeof(error.message),
                    "executor_prefill_failed");
-        poison(w, &error);
+        lie_worker_poison(w, &error);
       }
       finish_job(w, index,
                  rc == LIE_CANCELLED ? LIE_FINISH_CANCEL : LIE_FINISH_BACKEND,
@@ -1174,8 +971,8 @@ static bool step(lie_core *w, size_t index) {
     } else {
       j->fed += add;
       j->position = (uint32_t)j->fed;
-      rc=steering_refresh(j,&error);
-      if(rc!=LIE_OK){poison(w,&error);finish_job(w,index,LIE_FINISH_BACKEND,error.message);return true;}
+      rc=lie_worker_steering_refresh(j,&error);
+      if(rc!=LIE_OK){lie_worker_poison(w,&error);finish_job(w,index,LIE_FINISH_BACKEND,error.message);return true;}
       bool cold =
           !j->capture_checked && j->checkpoint && j->fed == j->checkpoint;
       bool continued = j->next_continued && j->fed == j->next_continued;
@@ -1195,11 +992,11 @@ static bool step(lie_core *w, size_t index) {
         if (store.pending)
           j->capture_pending = cold ? LIE_CACHE_COLD : LIE_CACHE_CONTINUED;
         else
-          rc = cache_step(w, j, false,
+          rc = lie_core_cache_step(w, j, false,
                           cold ? LIE_CACHE_COLD : LIE_CACHE_CONTINUED, &error);
         if (rc != LIE_OK) {
           if (rc != LIE_CANCELLED)
-            poison(w, &error);
+            lie_worker_poison(w, &error);
           finish_job(w, index,
                      rc == LIE_CANCELLED ? LIE_FINISH_CANCEL
                                          : LIE_FINISH_BACKEND,
@@ -1226,7 +1023,7 @@ static bool decode_ready(lie_core *w) {
     lie_job *j = w->jobs[i];
     pthread_mutex_unlock(&w->gate);
     if (j && j->sequence && j->fed == j->tokens && !j->capture_pending &&
-        !j->finish_pending && steering_boundary(j)>j->position && !atomic_load(&j->cancel) &&
+        !j->finish_pending && lie_worker_steering_boundary(j)>j->position && !atomic_load(&j->cancel) &&
         !atomic_load(&w->stop)) {
       indices[n] = i;
       rows[n] = (lie_inference_row){
@@ -1244,7 +1041,7 @@ static bool decode_ready(lie_core *w) {
                          ? j->output_limit - j->info.output_tokens
                          : wi.mtp.max_output_tokens)
                   : 1};
-      uint64_t boundary=steering_boundary(j);
+      uint64_t boundary=lie_worker_steering_boundary(j);
       if(boundary-j->position<rows[n].step_tokens)rows[n].step_tokens=(uint32_t)(boundary-j->position);
       if (j->reasoning_close_count && j->reasoning.active) {
         unsigned close_at = j->request.chat.reasoning.budget_tokens -
@@ -1315,10 +1112,10 @@ static bool decode_ready(lie_core *w) {
     }
     pthread_mutex_unlock(&w->gate);
     uint64_t started = 0, ended = 0;
-    bool a = clock_ns(&started);
+    bool a = lie_worker_clock_ns(&started);
     if (rc == LIE_OK)
       rc = lie_inference_run(&batch, &error);
-    bool b = clock_ns(&ended);
+    bool b = lie_worker_clock_ns(&ended);
     /* A shared call's duration is attributed to every participating row.
      * These per-request durations overlap; never sum them as GPU elapsed. */
     for (size_t i = 0; i < n; ++i)
@@ -1383,7 +1180,7 @@ static bool decode_ready(lie_core *w) {
   char original[LIE_CORE_JOBS][LIE_CORE_TOKEN_BYTES];
   for(size_t i=0;w->steering_path&&i<n&&rc==LIE_OK;++i)if(rows[i].selected&&rows[i].outcome.status==LIE_OK){
     lie_job *j=w->jobs[indices[i]];j->position=rows[i].outcome.result.position;
-    rc=steering_refresh(j,&error);
+    rc=lie_worker_steering_refresh(j,&error);
   }
   /* Validate all rows before exposing any output from a shared call. */
   for (size_t i = 0; i < n && rc == LIE_OK; ++i)
@@ -1474,7 +1271,7 @@ static bool decode_ready(lie_core *w) {
     if (!error.message[0])
       snprintf(error.message, sizeof(error.message),
                "executor_dispatch_failed");
-    poison(w, &error);
+    lie_worker_poison(w, &error);
   }
   bool progress = batch.selected > 0;
   for (size_t i = 0; i < n; ++i) {
@@ -1548,7 +1345,7 @@ static bool decode_ready(lie_core *w) {
     if(loop_report.episodes&&w->loops.last_job_id==j->trace_id)w->loops.last=loop_report;
     pthread_mutex_unlock(&w->gate);
     if (j->text_complete && j->text_offsets && d.emitted) {
-      if (!append_text(j,
+      if (!lie_core_cache_append_text(j,
                        j->request.stop_count
                            ? original[i]
                            : (const char *)r->reservation.data,
@@ -1571,13 +1368,13 @@ static bool decode_ready(lie_core *w) {
         j->capture_pending = end ? LIE_CACHE_EVICT : LIE_CACHE_CONTINUED;
         j->finish_pending = end;
       } else
-        saved = cache_step(w, j, false,
+        saved = lie_core_cache_step(w, j, false,
                            end ? LIE_CACHE_EVICT : LIE_CACHE_CONTINUED, &error);
       uint32_t interval = lie_cache_continued_step(&w->options.cache_policy);
       j->next_continued =
           interval ? ((j->position / interval) + 1) * (size_t)interval : 0;
       if (saved != LIE_OK && saved != LIE_CANCELLED) {
-        poison(w, &error);
+        lie_worker_poison(w, &error);
         publish_outcome(j, LIE_FINISH_BACKEND, error.message);
         (void)lie_flow_abort(j->flow, r->reservation.ticket,
                              LIE_FINISH_BACKEND);
@@ -1702,12 +1499,12 @@ static void *work(void *arg) {
         bool profile=w->diagnostics.enabled;
         uint64_t profile_revision=w->diagnostics_revision;
         uint64_t turn_start=0,service_before=0;
-        bool turn_clock=profile&&clock_ns(&turn_start);
+        bool turn_clock=profile&&lie_worker_clock_ns(&turn_start);
         if(profile)service_before=lie_diagnostics_service(&w->diagnostics);
         lie_schedule_mode mode=w->scheduler.info.mode;
         lie_scheduler_count(&w->scheduler,&w->scheduler.info.turns);
         pthread_mutex_unlock(&w->gate);
-        bool progress=ssd_collect(w); size_t present=0;
+        bool progress=lie_core_ssd_collect(w); size_t present=0;
         if(mode==LIE_SCHEDULE_SWEEP){
             /* Preserve the original live slot sweep for a matched control. */
             for(size_t i=0;i<LIE_CORE_JOBS;++i){
@@ -1758,7 +1555,7 @@ static void *work(void *arg) {
         lie_store_info store;lie_store_snapshot(w->store,&store);
         pthread_mutex_lock(&w->gate);w->info.ssd=store;w->info.cache=w->cache.info;pthread_mutex_unlock(&w->gate);
         if(profile){
-            uint64_t end=0;bool valid=clock_ns(&end)&&turn_clock&&end>=turn_start;
+            uint64_t end=0;bool valid=lie_worker_clock_ns(&end)&&turn_clock&&end>=turn_start;
             pthread_mutex_lock(&w->gate);
             if(w->diagnostics.enabled&&profile_revision==w->diagnostics_revision)
                 lie_diagnostics_turn(&w->diagnostics,valid?end-turn_start:0,service_before,valid);
@@ -1775,9 +1572,9 @@ static void *work(void *arg) {
             fds[count++]=(struct pollfd){lie_flow_fd(w->jobs[i]->flow,LIE_FLOW_WORK_READY),POLLIN,0};
         }
         pthread_mutex_unlock(&w->gate);
-        uint64_t poll_start=0,poll_end=0;bool poll_clock=profile&&clock_ns(&poll_start);
+        uint64_t poll_start=0,poll_end=0;bool poll_clock=profile&&lie_worker_clock_ns(&poll_start);
         int result; do { result=poll(fds,count,-1); } while (result<0 && errno==EINTR);
-        if(profile){bool valid=clock_ns(&poll_end)&&poll_clock&&poll_end>=poll_start;
+        if(profile){bool valid=lie_worker_clock_ns(&poll_end)&&poll_clock&&poll_end>=poll_start;
             pthread_mutex_lock(&w->gate);
             if(w->diagnostics.enabled&&profile_revision==w->diagnostics_revision){
                 if(valid)lie_diagnostics_add(&w->diagnostics,poll_active?&w->diagnostics.poll_active_ns:&w->diagnostics.poll_idle_ns,poll_end-poll_start);
@@ -2001,7 +1798,7 @@ int lie_core_submit_steering(lie_core *w, const lie_core_request *request,
     w->jobs[index] = j;
     ++w->info.queued;
     *out = j;
-    trace_job_locked(w,j,LIE_TRACE_ADMITTED,LIE_OK,0,0,0,true);
+    lie_worker_trace_job_locked(w,j,LIE_TRACE_ADMITTED,LIE_OK,0,0,0,true);
   }
   pthread_mutex_unlock(&w->gate);
   if (result) {

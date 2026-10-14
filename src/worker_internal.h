@@ -107,4 +107,23 @@ struct lie_core {
 };
 void lie_worker_signal_fd(int fd);
 
+/* Direct owner hooks used by the cache module; no second scheduler. */
+bool lie_worker_clock_ns(uint64_t *out);
+void lie_worker_trace_job_locked(lie_core *w, lie_job *j,
+                                 lie_trace_kind kind, lie_status status,
+                                 uint32_t position, uint32_t tokens,
+                                 uint64_t duration, bool valid);
+void lie_worker_poison(lie_core *w, const lie_error *error);
+lie_status lie_worker_steering_refresh(lie_job *j, lie_error *error);
+uint64_t lie_worker_steering_boundary(const lie_job *j);
+
+bool lie_core_cache_append_text(lie_job *j, const char *text, size_t bytes);
+bool lie_core_cache_render_prompt(lie_core *w, lie_job *j);
+void lie_core_cache_checkpoint_targets(lie_core *w, lie_job *j);
+const char *lie_core_cache_lookup_text(lie_job *j, size_t *bytes);
+size_t lie_core_cache_steering_restore_limit(const lie_job *j);
+lie_status lie_core_cache_step(lie_core *w, lie_job *j, bool restore,
+                               lie_cache_reason reason, lie_error *error);
+bool lie_core_ssd_collect(lie_core *w);
+
 #endif

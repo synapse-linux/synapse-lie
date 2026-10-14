@@ -296,5 +296,11 @@ baseline defects rather than qualification evidence for this refactor.
 The first physical split now places public policy controls and snapshots in
 `src/core_control.c`. A private owner-state header connects that module to the
 single worker; no public layout or second scheduler was introduced. The owner
-loop, admission, cache, numerical dispatch and completion remain together in
+loop, admission, numerical dispatch and completion remain together in
 `worker.c`, so the phase-4 split and control-path profiling are still open.
+
+`src/core_cache.c` now owns the cache lookup, checkpoint, RAM capture/restore
+and SSD completion path. The single worker still decides when those operations
+run and retains job retirement. Numerical prefill/decode and completion remain
+in `worker.c`; host-control profiling and any performance change require
+separate measurement before phase 4 can close.
