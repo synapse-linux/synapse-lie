@@ -736,7 +736,7 @@ set(LIE_SERVER_HTTP_SOURCES
   src/http/stored_record_prepare.c
   src/http/stored_job_attach.c
   src/http/openai.c
-  src/http/openai_connection.c
+  src/http/server_views.c
   src/http/openai_admission.c
   src/http/openai_admission_bridge.c
   src/http/openai_request_options.c
@@ -752,7 +752,6 @@ set(LIE_SERVER_HTTP_SOURCES
   src/http/openai_choices.c
   src/http/openai_single.c
   src/http/actuator.c
-  src/http/actuator_bridge.c
   src/http/telemetry.c
   src/http/telemetry_registration.c
   src/http/telemetry_bridge.c

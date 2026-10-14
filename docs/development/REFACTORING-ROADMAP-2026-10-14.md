@@ -170,9 +170,11 @@ bridges and private request header need the same ownership review.
    incremental build time, host control time/lock waits, HTTP latency, model
    prefill and decode. A source split improves navigability even when t/s does
    not move; a runtime optimization needs matched performance evidence.
-   Run a matched benchmark at the end of every reviewable delivery. Record
-   baseline and candidate revisions, input, run order, raw
-   results and noise; use the GPU coordination gate for original-model PP/TG.
+   Run the matched performance benchmark after a whole roadmap phase meets its
+   acceptance boundary, not after each intermediate source slice. Record
+   baseline and candidate revisions, input, run order, raw results and noise;
+   use the GPU coordination gate for original-model PP/TG. Intermediate slices
+   receive focused functional and sanitizer checks where applicable.
 4. Use the GPU/model coordination protocol in `docs/COORDINATION.md` for any
    original-weight or device measurement. CPU fixtures never establish model
    quality, numerical parity or GPU performance. A failed gate stops that
@@ -249,6 +251,11 @@ passed its feature gates. These six packages overlap the eleven ordered phases
 above; adding package and phase counts would double-count work. The two latest
 stored-route source slices (`b0ec8291`, `2fe0b339`) and their matched
 `corpus-walk-v2` checkpoint are completed work within D, not a seventh package.
+The GLM host-dispatch witness and HTTP server-view consolidation are also
+intermediate D slices. Neither closes phase 0b, 1 or 2. The Q2 corpus walk
+already launched after the host-dispatch slice is preserved as an out-of-order
+historical diagnostic; it is not a phase-completion gate and is not causal
+evidence for that GLM source edit.
 
 The initial phase 1 source slice now separates OpenAI, Actuator and URL routing
 in `feature/refactor-http-protocols`. The discovery mapping is corrected and

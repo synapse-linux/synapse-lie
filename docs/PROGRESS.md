@@ -1,6 +1,27 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Phase D remains open; performance gate moved to phase completion — October 14, 2026
+
+The GLM host matrix dispatch witness is a committed phase-0b slice, not a
+finished selection contract: original-weight GPU launch qualification and the
+remaining operator families are still open. A Q2 saved-binary corpus walk was
+started after that slice, before its roadmap phase closed. Its four ABBA arms,
+review and external five-FD closure completed; the results are retained in
+`evidence/glm53-host-dispatch-20261014/` only as an out-of-order historical
+diagnostic. The saved binaries predate the GLM source edit, so those numbers
+cannot attribute a performance change to it. No further performance benchmark
+is due until a complete roadmap phase meets its acceptance boundary.
+
+The HTTP phase-D source work now places OpenAI and Actuator borrowed server
+views in `src/http/server_views.c`. This removes the separate Actuator layout
+consumer and gives these cross-protocol view constructors one owner. It does
+not change the request lifecycle or finish phase 1/2; request transport still
+uses the broad private connection layout. The focused route, OpenAI generation,
+semantic event and stored-admission HTTP tests pass. Their first sandbox run
+could not open loopback sockets and exited nonzero; the same four tests passed
+when run with loopback access. No performance test was run for this slice.
+
 ## One admitted GLM matrix catalog for plan and session — October 14, 2026
 
 The GLM model binder now resolves the role/phase matrix catalog once and owns

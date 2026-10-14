@@ -1,11 +1,21 @@
 /* SPDX-License-Identifier: MIT */
 #include "server_internal.h"
+#include "actuator_api.h"
 #include "openai_route_api.h"
 #include "openai_stored.h"
 #include "openai_admission.h"
 #include "stored_admission.h"
 #include "stored_lifecycle.h"
 #include "lie/model_config.h"
+
+lie_actuator_view lie_http_actuator_view(connection *c) {
+  return (lie_actuator_view){.owner = c->owner, .url = c->url,
+                             .method = c->parser.method, .body = c->body,
+                             .body_size = c->body_size,
+                             .worker = c->owner->worker,
+                             .metrics = c->owner->metrics,
+                             .instance = c->owner->instance};
+}
 
 lie_http_admission_view lie_http_openai_admission_borrow(connection *c) {
   server *s = c->owner;
