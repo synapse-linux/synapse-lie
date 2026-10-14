@@ -425,24 +425,7 @@ static void tick(uv_timer_t *timer) {
   for (connection *c = s->connections; c; c = c->next)
     if (c->replay)
       lie_http_pump_replay(c);
-  stored_request *r = s->stored;
-  while (r) {
-    stored_request *next = r->next;
-    lie_record_view v;
-    lie_record_snapshot(r->record, &v);
-    if (!r->foreground && !v.done) {
-      if (now_ns - r->started > s->inference_timeout_ns)
-        lie_job_cancel(lie_record_job(r->record));
-    }
-    if (!r->foreground && v.done) {
-      lie_record *live = lie_records_get(s->records, v.id, (int64_t)time(NULL));
-      if (live)
-        lie_record_release(live);
-      else
-        lie_http_stored_dispose(r);
-    }
-    r = next;
-  }
+  lie_http_stored_tick(s, now_ns);
 }
 static void worker_event(uv_poll_t *poll, int status, int events) {
   (void)events;
@@ -484,13 +467,7 @@ static void shutdown_server(uv_signal_t *signal, int number) {
     lie_worker_stop(s->worker);
   for (connection *c = s->connections; c; c = c->next)
     lie_http_close_connection(c);
-  stored_request *r = s->stored;
-  while (r) {
-    stored_request *next = r->next;
-    if (!r->foreground)
-      lie_http_stored_dispose(r);
-    r = next;
-  }
+  lie_http_stored_shutdown(s);
   uv_walk(&s->loop, close_handle, s);
 }
 static int start_listener(server *s, listener *l, const char *host, int port, bool management) {

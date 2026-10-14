@@ -9082,3 +9082,16 @@ response paths and metrics are unchanged. No per-token callback or allocation
 was added. Seven focused HTTP/metric contracts pass in normal and ASan/UBSan
 builds. This narrows one phase-1 dependency; the broader private HTTP header
 and shared Chat/Responses lifecycle remain open.
+
+## 2026-10-14: retained HTTP records own their timeout and retirement
+
+`src/http/stored_lifecycle.c` now handles the existing background timeout,
+expired-record disposal and shutdown retirement. The libuv timer and shutdown
+entry points remain in `server.c`; the timeout threshold, record-store check
+and release order are unchanged. This puts retained-record transitions beside
+their polling and disposal code, without adding work to the per-token path.
+Six focused HTTP contracts pass in the normal build. The same six pass with
+ASan/UBSan when the stored-admission contract is rerun serially: its first
+parallel sanitizer run read the asynchronous cancellation counter before the
+worker retired the cancelled job. No GPU or model inference was run, and no
+throughput change is claimed. The broader request lifecycle still needs work.

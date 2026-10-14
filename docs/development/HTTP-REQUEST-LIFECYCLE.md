@@ -35,7 +35,10 @@ writes. `src/http/response.c` owns shared status/header/error projection and
 final response assembly from data-only arguments. `server.c` performs the
 transport handoff, optional live-wire decoration and write.
 `src/http/stored_lifecycle.c` owns the retained record's event poll,
-lookup and retirement on the same libuv loop. It lends a stack-only
+lookup, background timeout, expiry and shutdown retirement on the same libuv
+loop. `server.c` supplies the timer's monotonic timestamp and initiates
+shutdown; it does not decide when to cancel or dispose a retained record.
+Stored lifecycle lends a stack-only
 record/JSON/model view to the stored OpenAI wire projector for each response.
 The live wire bridge likewise lends a stack-only view to the live JSON/SSE
 projector. The transport retains ownership of the job, options, reasoning and
@@ -60,6 +63,7 @@ original job's event ticket or returns its output credit.
 | Terminal event | Core job and record | `TURN_END` carries final job information but no borrowed ticket. The transport formats the terminal JSON or SSE response. |
 | Disconnect | HTTP transport and event delivery | The transport marks closing. Event delivery cancels foreground work and releases an unwritten ticket; a pending write releases its ticket in its completion callback. |
 | Stored record retirement | Stored lifecycle | Remove it from the server list, close its event poll when present, then release retained choices, record and JSON after the close callback. |
+| Background timeout and expiry | Stored lifecycle | On the server timer, cancel an unowned unfinished job after the configured inference timeout. Dispose a completed record only after the record store no longer returns it. Shutdown retires records with no foreground connection. |
 | Stored replay | OpenAI replay projector and HTTP transport | The projector advances only the observer's journal cursor and sequence. The transport writes each chunk or closes the observer; the original consumer retains output credit. |
 | Final retirement | HTTP transport | The connection is freed only after all libuv handles close and no write or ticket loan remains. |
 

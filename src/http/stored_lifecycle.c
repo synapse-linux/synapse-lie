@@ -64,6 +64,34 @@ void lie_http_stored_dispose(stored_request *r) {
     free(r);
   }
 }
+void lie_http_stored_tick(server *s, uint64_t now_ns) {
+  stored_request *r = s->stored;
+  while (r) {
+    stored_request *next = r->next;
+    lie_record_view v;
+    lie_record_snapshot(r->record, &v);
+    if (!r->foreground && !v.done &&
+        now_ns - r->started > s->inference_timeout_ns)
+      lie_job_cancel(lie_record_job(r->record));
+    if (!r->foreground && v.done) {
+      lie_record *live = lie_records_get(s->records, v.id, (int64_t)time(NULL));
+      if (live)
+        lie_record_release(live);
+      else
+        lie_http_stored_dispose(r);
+    }
+    r = next;
+  }
+}
+void lie_http_stored_shutdown(server *s) {
+  stored_request *r = s->stored;
+  while (r) {
+    stored_request *next = r->next;
+    if (!r->foreground)
+      lie_http_stored_dispose(r);
+    r = next;
+  }
+}
 static void stored_event(uv_poll_t *poll, int status, int events) {
   stored_request *r = poll->data;
   if (status < 0 || !(events & UV_READABLE)) {
