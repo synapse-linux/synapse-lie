@@ -2,6 +2,27 @@
 
 # Development progress
 
+## SP18 preserve the actual cohort backend error — October 14, 2026
+
+R25's bench-level annotation could not recover the raw rejected row: the core
+had already cleared it. R26 moved the diagnostic before clearing and exposed
+row1 before2049/after0/emitted0/stop0/token0. Source inspection and a red host
+regression establish that a failed backend batch call was followed by frontier
+validation of untouched zero-filled output, masking the original error.
+
+`lie_inference_run` now checks the executor return before validating rows.
+A failed call retains the backend message, marks every selected result failed
+and publishes no tokens. Successful calls still validate every frontier; their
+error includes position/count context. The redundant late bench annotation
+is removed. A transactional backend-failure fixture fails before the fix and
+passes afterward, also under ASan/UBSan. The original C2 backend cause remains
+to be observed after this correction; no numerical corruption claim is made.
+
+R25/R26 both exit1 and their two-scan postflights exit0, with owned resources
+absent and original lease released. Evidence remains in their exact directories
+under `evidence/qwen38-ds4-{cohort,frontier}-diagnostic-20261014-r{25,26}/`.
+No performance comparison or candidate promotion. SP18 remains open.
+
 ## SP11 C1 model integration passes; SP18 C2 frontier open — October 14, 2026
 
 R24 uses sourced40cbfe3 and all r23 candidate flags. Only the changed linear

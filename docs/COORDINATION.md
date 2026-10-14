@@ -1,5 +1,16 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark C2 diagnostics r25/r26 — October 14, 2026
+
+R25 plan `610563898750d70a170dce56f85b3eb6ce1c5544768354bd82b0155c1c00d6f5`
+and r26 plan `e21b2c4a6f2107739282c08a407ad828b72a52746de9b85f266f572423d70950`
+ran sequentially after their own preflights under the original `.158` lease,
+existing bounded runner and fan supervisor. Both target only C2 fixed2048,
+chunk2048/TG32 with model read-only. Both run exit1, postflight exit0; two scans
+confirm no owned processes/containers, no compute client and lease release.
+Sources/logs/closure hashes are collected. No `.156` use or deployment, no
+remaining job, reservation or future grant from either diagnostic window.
+
 ## Dedicated Spark corrected model r24 — October 14, 2026
 
 Plan `91fd40fdcc5ddef850acf55d042e9e11143c5b64413b870767fb331f28869a20`

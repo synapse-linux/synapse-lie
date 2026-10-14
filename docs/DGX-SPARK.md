@@ -639,6 +639,10 @@ also under ASan/UBSan. R24 confirms C1 original-model2048+32 with actual cuBLAS
 dispatch and stable graphs. C2 now fails `invalid_decode_frontier`; C4/C8 and
 combined quality/performance remain open. Its cold PP657.124/TG28.045 sample
 is functional evidence, not an accepted speed comparison.
+R25/R26 identify that shared-core error handling masked the backend batch
+failure by validating untouched outputs. The core now preserves that error
+and fails all selected rows without publication; the host regression and
+sanitizers pass. The underlying C2 backend failure remains to be localized.
 
 Current corrected-GDN profile (same fixed2K geometry): decode38.938 ms/token
 wall,37.802 ms GPU-event union,1.136 ms outside. Largest sections: Q8 GDN

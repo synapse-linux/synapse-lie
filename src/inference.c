@@ -54,6 +54,16 @@ lie_status lie_inference_run(lie_inference_batch *batch,lie_error *e) {
         for(size_t i=0;i<n;++i){lie_decode_result d=out[i].result;
             bursts[i]=(lie_mtp_outcome){.status=out[i].status,.tokens={d.token},.emitted=d.emitted,.stop=d.stop,.position=d.position};}
     }
+    /* A failed executor call need not initialize any row. Do not validate
+     * zero-filled outputs and overwrite the original backend error. */
+    if(rc!=LIE_OK) {
+        if(e&&!e->message[0])failure(e,"executor_batch_failed");
+        for(size_t i=0;i<batch->count;++i)if(batch->rows[i].selected) {
+            batch->rows[i].outcome=(lie_decode_outcome){.status=LIE_BACKEND_FAILED};
+            batch->rows[i].burst=(lie_mtp_outcome){.status=LIE_BACKEND_FAILED};
+        }
+        return LIE_BACKEND_FAILED;
+    }
     size_t k=0;
     for(size_t i=0;i<batch->count;++i)if(batch->rows[i].selected){
         lie_inference_row *r=&batch->rows[i];r->burst=bursts[k++];
@@ -63,8 +73,14 @@ lie_status lie_inference_run(lie_inference_batch *batch,lie_error *e) {
                 .context=r->context,.vocab=r->vocab};
             if(d->emitted>LIE_MTP_MAX_OUTPUT || d->accepted>d->drafted ||
                lie_sequence_check_decode(&frontier,(uint32_t)r->reservation.tokens,
-                 d->tokens,d->emitted,d->stop,d->position,e)!=LIE_OK)
-                rc=failure(e,"invalid_decode_frontier");
+                 d->tokens,d->emitted,d->stop,d->position,e)!=LIE_OK) {
+                rc=LIE_BACKEND_FAILED;
+                if(e)snprintf(e->message,sizeof(e->message),
+                    "invalid_decode_frontier row=%zu before=%u after=%u emitted=%u stop=%u token=%d vocab=%u context=%u limit=%llu accepted=%llu drafted=%llu",
+                    i,r->position,d->position,d->emitted,d->stop,d->tokens[0],
+                    r->vocab,r->context,(unsigned long long)r->reservation.tokens,
+                    (unsigned long long)d->accepted,(unsigned long long)d->drafted);
+            }
         }else if(d->status!=LIE_CANCELLED)rc=LIE_BACKEND_FAILED;
         r->outcome=(lie_decode_outcome){d->status,{d->emitted?d->tokens[0]:-1,d->emitted,d->stop,d->position}};
     }

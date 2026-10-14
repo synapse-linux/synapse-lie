@@ -6,6 +6,14 @@
 #include <pthread.h>
 #include <stdio.h>
 #include <string.h>
+static int reject_batch;
+lie_status __real_lie_sequences_decode(lie_sequence *const *,size_t,lie_decode_outcome *,lie_error *);
+lie_status __wrap_lie_sequences_decode(lie_sequence *const *s,size_t n,lie_decode_outcome *out,lie_error *e) {
+    if(!reject_batch)return __real_lie_sequences_decode(s,n,out,e);
+    /* Transactional backend failure leaves the caller's outputs untouched. */
+    snprintf(e->message,sizeof(e->message),"fixture cohort admission failure");
+    return LIE_BACKEND_FAILED;
+}
 typedef struct {lie_sequence *seq;lie_flow *flow;} peer;
 static void *cancel_peer(void *arg) {
     peer *p=arg;fake_barrier_wait();lie_sequence_cancel(p->seq);
@@ -57,7 +65,13 @@ int main(void) {
     assert(lie_inference_prepare(duplicate,2,2,&b,&e)==LIE_INVALID);
     lie_flow_state state;assert(lie_flow_snapshot(f[0],&state)==LIE_FLOW_OK&&state.demand==1&&!state.in_flight);
     assert(lie_inference_prepare(rows,2,2,&b,&e)==LIE_OK&&b.selected==2);
-    assert(lie_inference_run(&b,&e)==LIE_BACKEND_FAILED&&!strcmp(e.message,"invalid_decode_frontier"));
+    assert(lie_inference_run(&b,&e)==LIE_BACKEND_FAILED&&!strncmp(e.message,"invalid_decode_frontier row=",27));
+    for(unsigned i=0;i<2;++i){assert(rows[i].outcome.status==LIE_BACKEND_FAILED&&!rows[i].outcome.result.emitted);retire(&rows[i],false);assert(lie_sequence_close(&seq[i],&e)==LIE_OK);assert(lie_flow_destroy(&f[i])==LIE_FLOW_OK);}
+    for(unsigned i=0;i<2;++i){ids[0]=1;assert(lie_sequence_create(m,&seq[i],&e)==LIE_OK);assert(lie_sequence_prefill(seq[i],ids,4,&e)==LIE_OK);assert(lie_flow_create(&fo,&f[i])==LIE_FLOW_OK);assert(lie_flow_request(f[i],1)==LIE_FLOW_OK);rows[i]=row(seq[i],f[i],4);}
+    reject_batch=1;
+    assert(lie_inference_prepare(rows,2,2,&b,&e)==LIE_OK&&b.selected==2);
+    assert(lie_inference_run(&b,&e)==LIE_BACKEND_FAILED);
+    assert(!strcmp(e.message,"fixture cohort admission failure"));
     for(unsigned i=0;i<2;++i){assert(rows[i].outcome.status==LIE_BACKEND_FAILED&&!rows[i].outcome.result.emitted);retire(&rows[i],false);assert(lie_sequence_close(&seq[i],&e)==LIE_OK);assert(lie_flow_destroy(&f[i])==LIE_FLOW_OK);}
     assert(lie_model_close(&m,&e)==LIE_OK);
     puts("Reactive inference credits, single/batch dispatch, cancellation, heterogeneous positions and fail-closed outputs: PASS (NOT-INFERENCE)");

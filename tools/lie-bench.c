@@ -182,22 +182,6 @@ static bool reactive_step(lie_sequence **seq,lie_flow **flows,unsigned users,uns
     lie_inference_batch batch={0};lie_status rc=lie_inference_prepare(rows,n,users,&batch,e);
     if(rc==LIE_OK){if(batch.selected!=n)rc=LIE_INVALID;
         else {rc=lie_inference_run(&batch,e);if(n>1){++stats->batches;stats->rows+=n;}else ++stats->single;}}
-    if(rc!=LIE_OK&&!strcmp(e->message,"invalid_decode_frontier")) {
-        /* The core retains the raw burst even when it rejects publication.
-         * Report only the malformed row, without re-running inference. */
-        for(unsigned k=0;k<n;++k) {
-            const lie_inference_row *r=&rows[k];const lie_mtp_outcome *b=&r->burst;
-            if(!r->selected||b->status!=LIE_OK)continue;
-            if(b->emitted==1u&&!b->stop&&b->position==r->position+1u&&
-               b->tokens[0]>=0&&(uint32_t)b->tokens[0]<r->vocab)continue;
-            if(!b->emitted&&b->stop==1u&&b->position==r->position)continue;
-            snprintf(e->message,sizeof(e->message),
-                "invalid_decode_frontier row=%u before=%u after=%u emitted=%u stop=%u token=%d vocab=%u limit=%llu",
-                map[k],r->position,b->position,b->emitted,b->stop,b->tokens[0],
-                r->vocab,(unsigned long long)r->reservation.tokens);
-            break;
-        }
-    }
     for(unsigned k=0;k<n;++k){lie_inference_row *row=&rows[k];unsigned i=map[k];
         if(!row->reserved)continue;
         if(rc!=LIE_OK||row->outcome.status!=LIE_OK){(void)lie_flow_abort(flows[i],row->reservation.ticket,1);rc=LIE_BACKEND_FAILED;continue;}
