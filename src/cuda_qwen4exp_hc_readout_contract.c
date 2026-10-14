@@ -102,6 +102,9 @@ static int overlaps(lie_cuda_span a, uint64_t an, lie_cuda_span b, uint64_t bn) 
 lie_status lie_cuda_qwen4exp_hc_readout_plan(
     const lie_cuda_qwen4exp_hc_readout_args *a,
     lie_cuda_qwen4exp_hc_readout_sizes *out, lie_error *e) {
+    lie_cuda_qwen4exp_hc_readout_args selected;
+    if(a){selected=lie_cuda_qwen4exp_hc_readout_resolve(*a);a=&selected;}
+
     if (!a || !out || a->abi_version != LIE_CUDA_QWEN4EXP_HC_READOUT_ABI ||
         a->struct_bytes != sizeof(*a) || a->mode>LIE_CUDA_QMM_PREFILL || !a->rows || a->rows > 65535u / 11u ||
         a->has_inject>1u ||
@@ -115,10 +118,10 @@ lie_status lie_cuda_qwen4exp_hc_readout_plan(
            a->norm.dimensions[1] == norm_dims[1])) ||
         (!a->has_inject&&!empty_view(&a->inject_weight)))
         return invalid(e, "Qwen4Exp HC norm or optional inject tensor view differs from the profile");
-    if(a->has_inject && (a->inject_weight.type!=LIE_GGUF_F16 ||
+    if(a->has_inject && ((a->inject_weight.type!=LIE_GGUF_F16&&a->inject_weight.type!=LIE_GGUF_Q8_0) ||
        a->inject_weight.rank!=2 || a->inject_weight.dimensions[0]!=WIDE ||
        a->inject_weight.dimensions[1]!=STREAMS))
-        return invalid(e,"Qwen4Exp layer inject tensor view differs from Antirez F16 profile");
+        return invalid(e,"Qwen4Exp layer inject tensor view differs from supported F16/Q8 HC profile");
     uint64_t norm_bytes, down_bytes, up_bytes, inject_bytes;
     unsigned norm_alignment, down_alignment, up_alignment, inject_alignment;
     if (!norm_view_bytes(&a->norm, &norm_bytes, &norm_alignment) ||
@@ -157,6 +160,9 @@ lie_status lie_cuda_qwen4exp_hc_readout_plan(
 lie_status lie_cuda_qwen4exp_hc_readout_validate(
     const lie_cuda_qwen4exp_hc_readout_args *a,
     lie_cuda_qwen4exp_hc_readout_sizes *out, lie_error *e) {
+    lie_cuda_qwen4exp_hc_readout_args selected;
+    if(a){selected=lie_cuda_qwen4exp_hc_readout_resolve(*a);a=&selected;}
+
     lie_cuda_qwen4exp_hc_readout_sizes s;
     lie_status st = lie_cuda_qwen4exp_hc_readout_plan(a, &s, e);
     if (st != LIE_OK) return st;

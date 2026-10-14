@@ -2,6 +2,42 @@
 
 # Development progress
 
+## SP11/SP17 HC Q8 owner and phase consumers wired — October 14, 2026
+
+The imported DS4 retype primitive now has an inference caller. Weight ABI12
+plans a bounded arena for original F16 trunk HC down/up/inject and final HC
+head down/up, including a sticky fault word. Planning admits these bytes before
+payload load. Startup converts on the owned upload stream, drains partial
+submissions, checks the device finite flag, and only then exposes typed views.
+Original resident bytes and the GGUF stay unchanged. Retryable owner close
+retires the arena; source and derived residency are both accounted.
+
+`LIE_DS4_HC_Q8_PHASE_MASK` is an internal diagnostic (0 off/default,1 decode,
+2 prefill,3 both). `weights_view` retains original type/bytes and an explicitly
+labelled derivative. HC readout ABI7 resolves down/up/inject for the actual
+phase before validation and enqueue, including the final mixer. Derivatives
+cannot masquerade as original Q8 FP8 staging sources. Workspace planning
+reserves the maximum original/derived projection scratch. The public and
+kernel benches report phase mask/bytes; executor cache identity includes the
+mask. No original-weight view is globally changed and no MTP weights are loaded.
+
+Eight focused host executables pass normally and under ASan/UBSan (six via
+CTest, graph-init and alternate workspace binding directly), plus strict C17
+readout syntax. A fixture compiles the actual owner with private CUDA stubs and
+checks success, allocation failure, partial staging failure, copy failure,
+non-finite flag rejection and retryable retirement. Initial fixture failure
+was a missing baseline FP8 catalogue in the synthetic owner; its logs are
+retained alongside corrected results. These checks do not execute GPU math.
+LSan is disabled under sandbox ptrace. Evidence:
+`evidence/qwen38-ds4-hc-q8-owner-20261014/results.json`.
+
+Source integration is present; CUDA build, byte comparison against the pinned
+upstream quantizer, original-model quality and phase-separated fixed2048
+performance remain unverified. No remote operation, model benchmark or default
+promotion occurred. SP11's historical closure does not qualify this derivative;
+SP16/SP17 remain open and the49 TG objective is unchanged.
+
+
 ## SP11 DS4 HC Q8 staging import — October 14, 2026
 
 Imported the pinned `qwen4_graft_shared.py::quantize_q8_0` algorithm used by

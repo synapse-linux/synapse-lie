@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-#define LIE_CUDA_QWEN4EXP_HC_READOUT_ABI 6u
+#define LIE_CUDA_QWEN4EXP_HC_READOUT_ABI 7u
 typedef struct {
     uint32_t abi_version, struct_bytes, rows, has_inject,mode;
     float epsilon;
@@ -16,6 +16,13 @@ typedef struct {
     lie_cuda_span activations, up_output, mixed, injection;
     lie_cuda_span q8_partials;
 } lie_cuda_qwen4exp_hc_readout_args;
+static inline lie_cuda_qwen4exp_hc_readout_args lie_cuda_qwen4exp_hc_readout_resolve(
+    lie_cuda_qwen4exp_hc_readout_args a) {
+    a.down=lie_cuda_qwen4exp_hc_weight_phase(a.down,a.mode);
+    a.up=lie_cuda_qwen4exp_hc_weight_phase(a.up,a.mode);
+    if(a.has_inject)a.inject_weight=lie_cuda_qwen4exp_hc_weight_phase(a.inject_weight,a.mode);
+    return a;
+}
 typedef struct {
     uint64_t norm_weight_bytes, down_weight_bytes, up_weight_bytes, inject_weight_bytes;
     uint64_t h_bytes, pss_bytes, normed_bytes, down_logits_bytes, inject_logits_bytes;

@@ -5,6 +5,8 @@
 
 static lie_status enqueue(const lie_cuda_qwen4exp_hc_readout_args *a,
     uint32_t normalized,lie_error *e) {
+    lie_cuda_qwen4exp_hc_readout_args selected;
+    if(a){selected=lie_cuda_qwen4exp_hc_readout_resolve(*a);a=&selected;}
     lie_cuda_qwen4exp_hc_readout_sizes sizes;
     lie_status st = lie_cuda_qwen4exp_hc_readout_validate(a, &sizes, e);
     if (st != LIE_OK) return st;

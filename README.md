@@ -641,3 +641,7 @@ The Spark Qwen4Exp HC writeback selector now carries the explicit inference
 phase: the selected small-row optimization applies to decode, while short
 prefill tails retain their prefill path. This revision is host-contract checked;
 CUDA qualification remains pending. See [development progress](docs/PROGRESS.md).
+
+The DS4 HC F16-to-Q8 derived-weight path is now connected to startup ownership
+and phase-specific HC consumers as an internal, disabled diagnostic. CUDA
+numerical and model acceptance remain pending; it does not modify the GGUF.

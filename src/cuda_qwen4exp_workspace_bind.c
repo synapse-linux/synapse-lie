@@ -189,6 +189,12 @@ static lie_status native_projection_bytes(const lie_cuda_qwen4exp_tensor_view *w
 static lie_status q8_projection_bytes(const lie_cuda_qwen4exp_tensor_view *weight,
     uint32_t rows,uint64_t *out,lie_error *e) {
     lie_status s=native_projection_bytes(weight,rows,out,e);
+    if(s==LIE_OK&&weight&&weight->hc_q8_phase_mask) {
+        lie_cuda_qwen4exp_tensor_view derived=lie_cuda_qwen4exp_hc_weight_phase(*weight,
+            weight->hc_q8_phase_mask&1u?LIE_CUDA_QMM_DECODE:LIE_CUDA_QMM_PREFILL);
+        uint64_t extra=0;s=native_projection_bytes(&derived,rows,&extra,e);
+        if(s==LIE_OK&&extra>*out)*out=extra;
+    }
 #ifdef LIE_DS4_CUBLAS_PREFILL_CANDIDATE
     if(s==LIE_OK&&weight&&rows>=32u&&weight->rank&&
        (weight->type==LIE_GGUF_F16||weight->type==LIE_GGUF_Q8_0||

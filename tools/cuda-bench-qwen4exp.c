@@ -412,6 +412,8 @@ static lie_status execution_profile(FILE *out,lie_cuda_qwen4exp_weights *weights
         lie_cuda_qwen4exp_ds4_dense_prefill_enabled(),
         lie_cuda_qwen4exp_shared_q8_vector_enabled(),lie_cuda_qwen4exp_hc_writeback_variant(),
         lie_cuda_qwen4exp_weights_gate_up_kind(weights));
+    fprintf(out,",\"hc_q8_phase_mask\":%u,\"hc_q8_bytes\":%llu",
+        ws.hc_q8_phase_mask,(unsigned long long)ws.hc_q8_bytes);
     return qwen4exp_profile_write(out,&p,&ws,&rs.graphs);
 }
 

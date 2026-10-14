@@ -26,8 +26,26 @@ static lie_cuda_qwen4exp_hc_readout_args base(void) {
     return a;
 }
 int main(void) {
+    /* A decode-only derivative cannot replace a one-row prefill tail. */
+    lie_cuda_qwen4exp_tensor_view native=view(LIE_GGUF_F16,10240,320,0x10000000,6553600);
+    native.hc_q8=s(0x20000000,3481600);native.hc_q8_phase_mask=1u;
+    lie_cuda_qwen4exp_tensor_view selected=lie_cuda_qwen4exp_hc_weight_phase(native,LIE_CUDA_QMM_PREFILL);
+    assert(selected.type==LIE_GGUF_F16&&selected.encoded.data==native.encoded.data);
+    selected=lie_cuda_qwen4exp_hc_weight_phase(native,LIE_CUDA_QMM_DECODE);
+    assert(selected.type==LIE_GGUF_Q8_0&&selected.encoded.data==native.hc_q8.data);
+    assert(!selected.owner&&!selected.source&&!selected.fp8_prefill_budget_bytes);
+    assert(native.type==LIE_GGUF_F16&&native.encoded.data!=(void *)native.hc_q8.data);
     lie_error error={0};lie_cuda_qwen4exp_hc_readout_sizes sizes;
     lie_cuda_qwen4exp_hc_readout_args a=base();
+    a.down=native;
+    assert(lie_cuda_qwen4exp_hc_readout_validate(&a,&sizes,&error)==LIE_OK);
+    assert(sizes.down_weight_bytes==3481600);
+    a.mode=LIE_CUDA_QMM_PREFILL;
+    assert(lie_cuda_qwen4exp_hc_readout_validate(&a,&sizes,&error)==LIE_OK);
+    assert(sizes.down_weight_bytes==6553600);
+    a.mode=LIE_CUDA_QMM_DECODE;a.down.hc_q8.bytes=1;
+    assert(lie_cuda_qwen4exp_hc_readout_validate(&a,&sizes,&error)==LIE_INVALID);
+    a=base();
     assert(lie_cuda_qwen4exp_hc_readout_fused_eligible(&a));
     assert(lie_cuda_qwen4exp_hc_readout_validate(&a,&sizes,&error)==LIE_OK);
     assert(!sizes.inject_weight_bytes&&!sizes.inject_logits_bytes&&!sizes.injection_bytes&&

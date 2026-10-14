@@ -2,13 +2,14 @@
 #ifndef LIE_CUDA_QWEN4EXP_WEIGHTS_H
 #define LIE_CUDA_QWEN4EXP_WEIGHTS_H
 #include "lie/cuda_weight_source.h"
+#include "lie/cuda_qmm.h"
 #include "lie/qwen4exp_norm_scale.h"
 #include "lie/cuda_qwen4exp_profile.h"
 #include "lie/qwen4exp_expert_pack.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
-#define LIE_CUDA_QWEN4EXP_WEIGHTS_ABI 11u
+#define LIE_CUDA_QWEN4EXP_WEIGHTS_ABI 12u
 typedef struct lie_cuda_qwen4exp_weights lie_cuda_qwen4exp_weights;
 /* Encoded device bytes plus their validated GGUF interpretation. CUDA kernels
  * dispatch on type/rank/dimensions; callers never infer format from byte size. */
@@ -36,7 +37,25 @@ typedef struct {
      * the complete Q8 prefix for a decode-only joint projection. */
     lie_cuda_span packed_joint_q8_codes,packed_joint_q8_scales;
     uint32_t packed_joint_q8_columns;
+    /* Optional lossy HC derivative; bit0 decode, bit1 prefill. Original
+     * encoded/type remain authoritative outside explicitly selected phases. */
+    lie_cuda_span hc_q8;
+    uint32_t hc_q8_phase_mask;
 } lie_cuda_qwen4exp_tensor_view;
+uint32_t lie_cuda_qwen4exp_hc_q8_variant(void);
+static inline lie_cuda_qwen4exp_tensor_view lie_cuda_qwen4exp_hc_weight_phase(
+    lie_cuda_qwen4exp_tensor_view v,uint32_t mode) {
+    const uint32_t bit=mode==LIE_CUDA_QMM_DECODE?1u:mode==LIE_CUDA_QMM_PREFILL?2u:0u;
+    if(v.hc_q8_phase_mask&bit) {
+        v.encoded=v.hc_q8;v.type=LIE_GGUF_Q8_0;
+        /* Derived weights cannot masquerade as an original Q8 FP8 source. */
+        v.owner=NULL;v.source=NULL;v.fp8_prefill_budget_bytes=0;
+        v.packed_q8_codes=(lie_cuda_span){0};v.packed_q8_scales=(lie_cuda_span){0};
+        v.packed_joint_q8_codes=(lie_cuda_span){0};v.packed_joint_q8_scales=(lie_cuda_span){0};
+        v.packed_joint_q8_columns=0;v.hc_q8_phase_mask=0;v.hc_q8=(lie_cuda_span){0};
+    }
+    return v;
+}
 typedef struct {
     uint32_t abi_version,struct_bytes;
     uint64_t resident_budget_bytes,metadata_budget_bytes,fp8_prefill_budget_bytes;
@@ -70,6 +89,8 @@ typedef struct {
     uint64_t packed_joint_decode_bytes;
     /* Actual replacement allocation, distinct from original replaced bytes. */
     uint64_t packed_resident_storage_bytes;
+    uint64_t hc_q8_bytes;
+    uint32_t hc_q8_phase_mask;
 } lie_cuda_qwen4exp_weights_sizes;
 typedef struct {
     uint32_t loaded,failed,loaded_tensors,resident_tensors;
@@ -83,6 +104,8 @@ typedef struct {
     uint32_t packed_resident;
     uint64_t packed_dense_decode_bytes;
     uint64_t packed_joint_decode_bytes;
+    uint64_t hc_q8_bytes;
+    uint32_t hc_q8_phase_mask;
 } lie_cuda_qwen4exp_weights_state;
 /* Metadata-only plan for the 48-layer AR working set. The original BF16 PLE
  * remains file-backed; the separate MTP block is not loaded by this AR owner.

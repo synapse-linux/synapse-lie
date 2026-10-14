@@ -1,6 +1,14 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/cuda_qwen4exp_weights.h"
 #include "lie/cuda_memory.h"
+#include "lie/cuda_ds4_retype_q8.h"
+#ifndef LIE_DS4_HC_Q8_PHASE_MASK
+#define LIE_DS4_HC_Q8_PHASE_MASK 0
+#endif
+#define HC_Q8_LIMIT (6u*LIE_QWEN4EXP_Q2_LAYERS+2u)
+typedef struct { uint32_t index; uint64_t offset,bytes; } hc_q8_entry;
+typedef struct { hc_q8_entry entries[HC_Q8_LIMIT]; uint32_t count; uint64_t bytes; } hc_q8_plan;
+uint32_t lie_cuda_qwen4exp_hc_q8_variant(void) {return LIE_DS4_HC_Q8_PHASE_MASK;}
 #include "lie/cuda_modelopt_prefill8w.h"
 #include "lie/cuda_q8_0_mm.h"
 #include "lie/cuda_ds4_dense_prefill.h"
@@ -79,6 +87,9 @@ struct lie_cuda_qwen4exp_weights {
     bf16_view_entry *bf16_views;
     fp8_prefill_entry *fp8_prefill;
     lie_cuda_span cscale_arena;
+    hc_q8_plan hc_q8;
+    lie_cuda_span hc_q8_arena;
+    uint32_t hc_q8_ready;
     lie_cuda_span bf16_arena;
     /* One raw allocation per eligible GDN qkv/z/b/a or QSA q/k/v/iq/ik group.
      * Original Q8/F32 encodings and spans[] remain
@@ -134,6 +145,44 @@ static int owner(const lie_cuda_qwen4exp_weights *w) {
 static int add_bytes(uint64_t *total,uint64_t bytes) {
     if(bytes>UINT64_MAX-*total)return 0;
     *total+=bytes;return 1;
+}
+static lie_status hc_q8_add(hc_q8_plan *p,const lie_qwen4exp_tensor *t,lie_error *e) {
+    if(!t||!t->info||t->info->type!=LIE_GGUF_F16)return LIE_OK;
+    const lie_gguf_tensor_info *v=t->info;
+    if(v->rank!=2u||v->dimensions[0]>UINT32_MAX||v->dimensions[1]>UINT32_MAX||
+       t->index>UINT32_MAX||p->count>=HC_Q8_LIMIT)
+        return fail(e,LIE_INVALID,"Invalid HC Q8 source tensor");
+    for(uint32_t i=0;i<p->count;++i)if(p->entries[i].index==t->index)return LIE_OK;
+    lie_cuda_ds4_retype_q8_args a={.abi_version=LIE_CUDA_DS4_RETYPE_Q8_ABI,
+        .struct_bytes=sizeof(a),.rows=(uint32_t)v->dimensions[1],.columns=(uint32_t)v->dimensions[0]};
+    lie_cuda_ds4_retype_q8_sizes z;
+    lie_status s=lie_cuda_ds4_retype_q8_plan(&a,&z,e);if(s!=LIE_OK)return s;
+    if(z.source_bytes!=v->data_bytes)return fail(e,LIE_INVALID,"HC Q8 source extent mismatch");
+    hc_q8_entry entry={(uint32_t)t->index,p->bytes,z.output_bytes};
+    if(!add_bytes(&p->bytes,z.output_bytes))return fail(e,LIE_RESOURCE_LIMIT,"HC Q8 storage overflows");
+    p->entries[p->count++]=entry;return LIE_OK;
+}
+static lie_status collect_hc_q8(const lie_qwen4exp_gguf *model,hc_q8_plan *out,lie_error *e) {
+    memset(out,0,sizeof(*out));
+    if(!LIE_DS4_HC_Q8_PHASE_MASK)return LIE_OK;
+    const lie_qwen4exp_config *c=lie_qwen4exp_gguf_config(model);
+    const lie_qwen4exp_global *g=lie_qwen4exp_gguf_global(model);
+    if(!c||!g||c->trunk_layers>LIE_QWEN4EXP_Q2_LAYERS)return fail(e,LIE_INVALID,"Missing HC Q8 catalogue");
+    lie_status s=LIE_OK;
+    for(uint32_t i=0;i<c->trunk_layers;++i) {
+        const lie_qwen4exp_layer *l=lie_qwen4exp_gguf_layer(model,i);
+        if(!l)return fail(e,LIE_INVALID,"Missing HC Q8 layer");
+        const lie_qwen4exp_tensor *t[]={&l->attn_down,&l->attn_up,&l->attn_inject,&l->ffn_down,&l->ffn_up,&l->ffn_inject};
+        for(uint32_t j=0;j<6u;++j)if((s=hc_q8_add(out,t[j],e))!=LIE_OK)return s;
+    }
+    s=hc_q8_add(out,&g->hc_head_down,e);if(s!=LIE_OK)return s;
+    s=hc_q8_add(out,&g->hc_head_up,e);if(s!=LIE_OK)return s;
+    /* Four-byte sticky fault, aligned after all two-byte Q8 blocks. */
+    if(out->count) {
+        if(!add_bytes(&out->bytes,(4u-out->bytes%4u)%4u)||!add_bytes(&out->bytes,4u))
+            return fail(e,LIE_RESOURCE_LIMIT,"HC Q8 fault storage overflows");
+    }
+    return LIE_OK;
 }
 static int dense_pack_eligible(const lie_qwen4exp_gguf *model,
     uint32_t index,const lie_gguf_tensor_info *info) {
@@ -584,6 +633,7 @@ static lie_status plan_internal(const lie_qwen4exp_gguf *model,
         free(seen);free(order);return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp CUDA weight metadata plan overflows");
     }
     free(seen);free(order);
+    hc_q8_plan hc={0};s=collect_hc_q8(model,&hc,e);if(s!=LIE_OK)return s;
     uint64_t resident_bytes=cs.bytes;
     uint64_t packed_bytes=0,packed_storage=0;
     s=packed_resident_plan(model,o->packed_resident,
@@ -596,7 +646,8 @@ static lie_status plan_internal(const lie_qwen4exp_gguf *model,
     if(!add_bytes(&resident_bytes,scales.bytes) ||
        !add_bytes(&resident_bytes,casts.bytes) ||
        !add_bytes(&resident_bytes,packed_dense_bytes) ||
-       !add_bytes(&resident_bytes,packed_joint_bytes))
+       !add_bytes(&resident_bytes,packed_joint_bytes) ||
+       !add_bytes(&resident_bytes,hc.bytes))
         return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp total resident weight plan overflows");
     uint64_t admitted_bytes=resident_bytes;
     if(!add_bytes(&admitted_bytes,o->fp8_prefill_budget_bytes))
@@ -619,7 +670,8 @@ static lie_status plan_internal(const lie_qwen4exp_gguf *model,
         .fp8_prefill_budget_bytes=o->fp8_prefill_budget_bytes,
         .packed_resident_bytes=packed_bytes,.packed_resident_storage_bytes=packed_storage,
         .packed_dense_decode_bytes=packed_dense_bytes,
-        .packed_joint_decode_bytes=packed_joint_bytes};
+        .packed_joint_decode_bytes=packed_joint_bytes,
+        .hc_q8_bytes=hc.bytes,.hc_q8_phase_mask=LIE_DS4_HC_Q8_PHASE_MASK};
     *out=result;return LIE_OK;
 }
 
@@ -643,13 +695,14 @@ lie_status lie_cuda_qwen4exp_weights_create(const lie_qwen4exp_gguf *model,
     lie_cuda_qwen4exp_weights_sizes z;lie_status s=plan_internal(model,o,&z,1,e);if(s!=LIE_OK)return s;
     lie_cuda_qwen4exp_weights *w=calloc(1,sizeof(*w));
     if(!w)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate Qwen4Exp CUDA weight owner");
+    s=collect_hc_q8(model,&w->hc_q8,e);if(s!=LIE_OK){free(w);return s;}
     w->owner=pthread_self();w->model=model;w->reader=reader;w->memory=memory;
     w->tensor_count=z.tensor_count;w->resident_count=z.resident_tensor_count;
     w->cscale_count=z.cscale_tensor_count;w->source_bytes=z.source_bytes;
     w->bf16_count=z.bf16_tensor_count;w->bf16_bytes=z.bf16_view_bytes;
     w->cscale_bytes=z.cscale_bytes;
     w->resident_bytes=z.resident_bytes-z.packed_resident_storage_bytes-
-        z.packed_dense_decode_bytes-z.packed_joint_decode_bytes;
+        z.packed_dense_decode_bytes-z.packed_joint_decode_bytes-z.hc_q8_bytes;
     w->packed_reserved_bytes=z.packed_resident_storage_bytes;
     w->packed_source_bytes=z.packed_resident_bytes;w->packed_resident=o->packed_resident;
     w->packed_gate_up_kind=o->packed_gate_up_kind?o->packed_gate_up_kind:LIE_EXPERT_PACK_IQ2_PAIR;
@@ -851,6 +904,39 @@ static lie_status prepare_bf16_views(lie_cuda_qwen4exp_weights *w,lie_error *e) 
     return LIE_OK;
 }
 
+static lie_status prepare_hc_q8(lie_cuda_qwen4exp_weights *w,lie_error *e) {
+    if(!w->hc_q8.count)return LIE_OK;
+    lie_status s=lie_cuda_memory_allocate(w->memory,w->hc_q8.bytes,&w->hc_q8_arena.data,e);
+    if(s!=LIE_OK)return s;
+    w->hc_q8_arena.bytes=w->hc_q8.bytes;
+    w->resident_bytes+=w->hc_q8.bytes;w->loaded_bytes+=w->hc_q8.bytes;
+    void *stream=lie_cuda_weight_source_stream(w->source);
+    lie_cuda_span fault={(unsigned char *)w->hc_q8_arena.data+w->hc_q8.bytes-4u,4u};
+    cudaError_t code=cudaMemsetAsync(fault.data,0,4u,(cudaStream_t)stream);
+    if(code!=cudaSuccess)return fail(e,LIE_BACKEND_FAILED,cudaGetErrorString(code));
+    const lie_gguf_file *file=lie_qwen4exp_gguf_file(w->model);
+    for(uint32_t i=0;i<w->hc_q8.count&&s==LIE_OK;++i) {
+        const hc_q8_entry *v=&w->hc_q8.entries[i];
+        const lie_gguf_tensor_info *t=lie_gguf_tensor_at(file,v->index);
+        lie_cuda_ds4_retype_q8_args a={.abi_version=LIE_CUDA_DS4_RETYPE_Q8_ABI,
+            .struct_bytes=sizeof(a),.rows=(uint32_t)t->dimensions[1],.columns=(uint32_t)t->dimensions[0],
+            .stream=stream,.f16=w->spans[v->index],.fault=fault,
+            .q8={(unsigned char *)w->hc_q8_arena.data+v->offset,v->bytes}};
+        s=lie_cuda_ds4_retype_q8_enqueue(&a,e);
+    }
+    uint32_t host_fault=0;
+    if(s==LIE_OK) {
+        code=cudaMemcpyAsync(&host_fault,fault.data,4u,cudaMemcpyDeviceToHost,(cudaStream_t)stream);
+        if(code!=cudaSuccess)s=fail(e,LIE_BACKEND_FAILED,cudaGetErrorString(code));
+    }
+    /* Startup only: drain even on partial submission before the stack fault
+     * or any owner allocation can be released. Nothing waits in inference. */
+    code=cudaStreamSynchronize((cudaStream_t)stream);
+    if(code!=cudaSuccess)return fail(e,LIE_BACKEND_FAILED,cudaGetErrorString(code));
+    if(s!=LIE_OK)return s;
+    if(host_fault)return fail(e,LIE_BACKEND_FAILED,"HC Q8 source contains non-finite weights");
+    w->hc_q8_ready=1u;return LIE_OK;
+}
 static lie_status prepare_packed_dense(lie_cuda_qwen4exp_weights *w,lie_error *e) {
     if(!w->packed_dense_decode)return LIE_OK;
     const lie_gguf_file *file=lie_qwen4exp_gguf_file(w->model);
@@ -959,6 +1045,7 @@ lie_status lie_cuda_qwen4exp_weights_load(lie_cuda_qwen4exp_weights *w,lie_error
     if(w->loaded_bytes!=w->resident_bytes) {
         w->failed=1;return fail(e,LIE_BACKEND_FAILED,"Qwen4Exp resident upload does not match its admitted plan");
     }
+    s=prepare_hc_q8(w,e);if(s!=LIE_OK) {w->failed=1;return s;}
     s=prepare_packed_dense(w,e);if(s!=LIE_OK) {w->failed=1;return s;}
     s=prepare_packed_joint(w,e);if(s!=LIE_OK) {w->failed=1;return s;}
     w->loaded=1;
@@ -1030,6 +1117,12 @@ lie_status lie_cuda_qwen4exp_weights_view(const lie_cuda_qwen4exp_weights *w,
             layout.scale_bytes};
         value.packed_joint_q8_columns=b->packed_joint_columns;
         break;
+    }
+    if(w->hc_q8_ready)for(uint32_t i=0;i<w->hc_q8.count;++i) {
+        const hc_q8_entry *v=&w->hc_q8.entries[i];
+        if(v->index!=t->index)continue;
+        value.hc_q8=(lie_cuda_span){(unsigned char *)w->hc_q8_arena.data+v->offset,v->bytes};
+        value.hc_q8_phase_mask=LIE_DS4_HC_Q8_PHASE_MASK;break;
     }
     memcpy(value.dimensions,info->dimensions,sizeof(value.dimensions));
     *out=value;return LIE_OK;
@@ -1514,7 +1607,8 @@ lie_status lie_cuda_qwen4exp_weights_snapshot(const lie_cuda_qwen4exp_weights *w
         .fp8_prefill_bytes=w->fp8_prefill_bytes,
         .packed_expert_bytes=w->packed_expert_bytes,.packed_resident=w->packed_resident,
         .packed_dense_decode_bytes=w->packed_dense_bytes,
-        .packed_joint_decode_bytes=w->packed_joint_bytes};
+        .packed_joint_decode_bytes=w->packed_joint_bytes,
+        .hc_q8_bytes=w->hc_q8_arena.bytes,.hc_q8_phase_mask=LIE_DS4_HC_Q8_PHASE_MASK};
     return LIE_OK;
 }
 lie_status lie_cuda_qwen4exp_weights_profile_snapshot(const lie_cuda_qwen4exp_weights *w,
@@ -1546,6 +1640,12 @@ lie_status lie_cuda_qwen4exp_weights_close(lie_cuda_qwen4exp_weights **out,lie_e
 #endif
     if(w->pending) {
         lie_status s=lie_cuda_weight_tensor_retire(&w->pending,e);if(s!=LIE_OK)return s;
+    }
+    if(w->hc_q8_arena.data) {
+        lie_status s=lie_cuda_memory_retire(w->memory,
+            (lie_cache_buffer){w->hc_q8_arena.data,w->hc_q8_arena.bytes},e);
+        if(s!=LIE_OK)return s;
+        w->hc_q8_arena=(lie_cuda_span){0};w->hc_q8_ready=0;
     }
     if(w->packed_dense)for(uint32_t i=0;i<w->tensor_count;++i) {
         lie_cuda_span *span=&w->packed_dense[i];

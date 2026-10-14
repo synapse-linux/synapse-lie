@@ -193,5 +193,8 @@ F16 HC tensors; the second supplies `quantize_q8_0`.
 32-weight block with explicit F32 rounding and a device non-finite fault.
 It retains MIT provenance. The source operation is lossy F16-to-Q8_0; it is
 not a lossless repack. C17 validates loans, with no allocation/wait in enqueue.
-The target is present but has no model runtime consumer yet; owner budgeting,
-phase dispatch, CUDA/numerical and model quality/performance remain pending.
+The target is now called during admitted weight startup; HC readout resolves
+derived views for the explicitly selected phase. Original views remain intact.
+Owner budgeting, retryable retirement, scratch reservation and bench/cache
+metadata are wired and host checked. CUDA build/numerical and model
+quality/performance remain pending; diagnostic default is OFF.
