@@ -6,6 +6,7 @@
 #include "bench_native.h"
 #include "lie/text.h"
 #include "../src/output_json.h"
+#include "../src/kernel_plan_json.h"
 #include <errno.h>
 #include <fcntl.h>
 #include <json-c/json.h>
@@ -920,6 +921,12 @@ int lie_core_bench_main(int argc,char **argv) {
         goto done;
     }
     json_object *ready=event("core_ready");number(ready,"load_to_ready_ns",now()-started);
+    lie_kernel_plan_info kernel_plan;lie_kernel_plan_info_init(&kernel_plan);
+    json_object *kernel_view=NULL;
+    if(lie_core_kernel_plan_snapshot(core,&kernel_plan,NULL)==LIE_OK)
+        kernel_view=lie_kernel_plan_json(&kernel_plan);
+    if(!kernel_view){json_object_put(ready);snprintf(error,256,"kernel plan snapshot unavailable");goto done;}
+    json_object_object_add(ready,"kernel_plan",kernel_view);
     lie_steering_model_info admitted={.abi_version=LIE_STEERING_MODEL_ABI,.struct_bytes=sizeof(admitted)};
     if(lie_core_steering_snapshot(core,&admitted,NULL)!=LIE_OK){json_object_put(ready);snprintf(error,256,"steering admission snapshot failed");goto done;}
     json_object *bank=json_object_new_object();char file_hash[65]={0},scope_hash[65]={0};

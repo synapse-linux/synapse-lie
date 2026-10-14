@@ -192,8 +192,9 @@ The role/phase planner is now a pure C17 catalog builder consumed by the GLM
 session and provider. It accepts admitted role tensors and one compiled profile.
 The provider publishes its admitted static selection through a tagged ABI;
 the shared core validates and copies it for both clients. The KDA Q/K/V group
-has a separate composite entry. Actuator/bench presentation, nonmatrix
-operators, dynamic shape selection and the actual launch witness remain open;
+has a separate composite entry. One JSON projection now serves direct bench
+`core_ready` and the management Actuator endpoint. Nonmatrix operators,
+dynamic shape selection and the actual launch witness remain open;
 this slice alone does not complete phase 0b.
 
 Actuator's telemetry projections, publication and metric registration now

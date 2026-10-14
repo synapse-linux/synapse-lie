@@ -2,6 +2,7 @@
 #include "actuator_api.h"
 #include <llhttp.h>
 #include "lie/tools.h"
+#include "../kernel_plan_json.h"
 #include "../output_json.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -33,6 +34,7 @@ static char *discovery(void) {
         {"prometheus", "/actuator/prometheus", false},
         {"llm", "/actuator/llm", false},
         {"llm-prefill", "/actuator/llm/prefill", false},
+        {"llm-kernel-plan", "/actuator/llm/kernel-plan", false},
         {"monitor", "/monitor", false},
     };
     json_object *j = json_object_new_object(), *links = json_object_new_object();
@@ -175,6 +177,15 @@ void lie_http_route_actuator(connection *c, char *query) {
       body = lie_http_json_text(j);
     } else if (!strcmp(view.url, "/actuator/llm")) {
       body = lie_http_llm_json(s);
+    } else if (!strcmp(view.url, "/actuator/llm/kernel-plan")) {
+      if(!view.worker){lie_http_error_response(c,503,"core_unavailable");return;}
+      lie_kernel_plan_info plan;lie_kernel_plan_info_init(&plan);
+      if(lie_core_kernel_plan_snapshot(view.worker,&plan,NULL)!=LIE_OK){
+        lie_http_error_response(c,503,"kernel_plan_unavailable");return;
+      }
+      json_object *projected=lie_kernel_plan_json(&plan);
+      if(!projected){lie_http_error_response(c,500,"kernel_plan_invalid");return;}
+      body=lie_http_json_text(projected);
     } else {
       lie_http_error_response(c, 404, "not_found");
       return;

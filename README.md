@@ -15,7 +15,9 @@ now supplies the session's immutable role/phase selections.
 The GLM provider also publishes that admitted matrix plan through a tagged
 snapshot copied by the shared core; bench and server can inspect the same
 selection without calling the provider from client threads. The snapshot is
-static selection evidence, not a GPU launch trace.
+static selection evidence, not a GPU launch trace. The direct core bench
+includes it in `core_ready`; the management listener exposes it at
+`/actuator/llm/kernel-plan` through one shared JSON projection.
 The server and canonical core bench now share an explicit
 [model-profile loader](docs/guides/MODEL-CONFIG.md); no profile is loaded by
 default.

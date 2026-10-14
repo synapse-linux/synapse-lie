@@ -54,6 +54,7 @@ def main(server):
         assert headers["Content-Type"] == "application/vnd.spring-boot.actuator.v3+json"
         links = json.loads(body)["_links"]
         assert links["llm-prefill"] == {"href": "/actuator/llm/prefill", "templated": False}
+        assert links["llm-kernel-plan"] == {"href": "/actuator/llm/kernel-plan", "templated": False}
         assert links["monitor"] == {"href": "/monitor", "templated": False}
         assert links["metrics-requiredMetricName"] == {
             "href": "/actuator/metrics/{requiredMetricName}", "templated": True
@@ -61,6 +62,9 @@ def main(server):
         assert len({entry["href"] for entry in links.values()}) == len(links)
         assert get(management, "/actuator/metrics/runtime.ready")[0] == 200
         assert get(management, "/monitor")[0] == 200
+        assert get(management, "/actuator/llm/kernel-plan")[0] == 503
+        assert get(management, "/actuator/llm/kernel-plan?x=1")[0] == 400
+        assert get(api, "/actuator/llm/kernel-plan")[0] == 404
         assert get(api, "/actuator")[0] == 404
         assert get(management, "/v1/models")[0] == 404
         assert get(api, "/v1/models")[0] == 200

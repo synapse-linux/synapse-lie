@@ -274,6 +274,14 @@ int main(int argc,char **argv) {
     unsigned ap,mp;double rate[2][2]={{0}};start(argv[1],true,true,&ap,&mp);unavailable(mp,true);
     prometheus(mp,false,rate,0);monitor(argv[2],mp);
     config(mp,4,16,1);inference(ap,1);
+    json_object *kernel=exchange(mp,"/actuator/llm/kernel-plan","GET",NULL,200);
+    require(!json_object_get_boolean(nb_get(kernel,"supported"))&&
+            !json_object_get_boolean(nb_get(kernel,"launch_verified"))&&
+            json_object_array_length(nb_get(kernel,"entries"))==0,
+            "synthetic provider reports unavailable kernel plan");
+    json_object_put(kernel);
+    discard(mp,"/actuator/llm/kernel-plan?x=1","GET",NULL,400);
+    discard(ap,"/actuator/llm/kernel-plan","GET",NULL,404);
     autonomous_diagnostics(mp);
     discard(mp,"/actuator/llm/prefill","POST","{\"prefill_chunk\":2}",200);
     config(mp,2,16,2);inference(ap,2);
@@ -298,6 +306,7 @@ int main(int argc,char **argv) {
     start(argv[1],true,false,&ap,&mp);inference(ap,1);rates(mp,1,1,rate);diagnostics(mp,false);stop();stdout_rates(false,rate);
     start(argv[1],false,false,&ap,&mp);unavailable(mp,false);prometheus(mp,false,rate,0);monitor(argv[2],mp);
     discard(mp,"/actuator/llm/prefill","GET",NULL,503);
+    discard(mp,"/actuator/llm/kernel-plan","GET",NULL,503);
     discard(mp,"/actuator/llm/prefill","POST","{\"prefill_chunk\":4}",503);stop();stdout_rates(false,rate);
     curl_global_cleanup();
     puts("Live prefill management, refusal and shared core/API/human stdout timing: PASS (NOT-INFERENCE)");

@@ -416,6 +416,8 @@ to `provider`. The fingerprint hashes these selections, not model bytes.
 is present even when the specialized route was not requested. This snapshot
 does not observe a GPU launch or prove model parity. It changes no existing
 executor, request, core-info, state or cache structure layout.
+The bench and Actuator use one JSON projection; its fingerprint is a fixed-width
+hexadecimal string to preserve the full 64-bit identity in web clients.
 
 Attention-dispatch ABI 1 is a separate tagged C17 contract in `lie/dispatch.h`.
 `lie_model_attention_dispatch_snapshot` runs on the model owner and performs no

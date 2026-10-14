@@ -34,6 +34,11 @@ class CoreBench(unittest.TestCase):
             rows=[json.loads(line) for line in output.read_text().splitlines()]
             self.assertTrue(rows[0]['synthetic'])
             self.assertTrue(rows[0]['reactive_probe'])
+            ready=next(row for row in rows if row['event']=='core_ready')
+            self.assertEqual(ready['kernel_plan']['scope'],'admitted-static-selection')
+            self.assertFalse(ready['kernel_plan']['supported'])
+            self.assertFalse(ready['kernel_plan']['launch_verified'])
+            self.assertEqual(ready['kernel_plan']['entries'],[])
             probe=next(row for row in rows if row['event']=='reactive')
             self.assertEqual(probe['scope'],'direct-c-core-held-loan-peer-cancel')
             self.assertEqual(probe['peer_output_tokens'],32)

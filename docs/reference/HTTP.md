@@ -37,6 +37,7 @@ capabilities and advertises prefix state only when all admitted features support
 | GET /actuator/metrics/{name} | Detail with repeatable `tag` AND filters |
 | GET /actuator/prometheus | Prometheus text 0.0.4 |
 | GET /actuator/llm | Ready/backend/scheduler/cache and shared-core throughput snapshots; unsupported measurements remain null |
+| GET /actuator/llm/kernel-plan | Admitted static kernel selection from the shared core; 503 without a core, 200 with an explicit unsupported view when the provider has none |
 | GET /monitor | Embedded en_US development page, no CDN |
 
 Backend metadata identifies engine, source pin, build label and ownership
@@ -48,6 +49,15 @@ and `inference_verified:false` are not changed merely because a request succeede
 Readiness is operational model/executor open, not a quality certificate. No probe
 inference, device synchronization or filesystem scan occurs in a health/scrape.
 The model loads on the worker; loading/failed/unconfigured instances stay unready.
+
+The kernel-plan view and the direct core bench `core_ready.kernel_plan` field use
+one JSON projection. `fingerprint` is a 16-character hexadecimal string so
+JavaScript clients retain all 64 bits; it is null when unsupported. Entries
+include provider-scoped role/variant/reason IDs and actual admitted GGUF storage
+types. A composite route has a null role and storage type. `launch_verified` is
+always false in this static view; an original-model launch trace needs its own
+qualification. Neither client requests a provider snapshot per HTTP call or
+token: both read the copy acquired by the core at model load.
 
 `scheduler.executor` has scope `owner_dispatch_intervals`: `phase` is `none`,
 `prefill` or `decode`, with cumulative `prefill_started/returned` and

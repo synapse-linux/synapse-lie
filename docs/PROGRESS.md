@@ -8561,3 +8561,17 @@ Focused host and ASan/UBSan core/provider contract tests pass. Canonical GLM
 bench and server compile locally. This reports a static selection, not a
 verified launch. Actuator/bench presentation, dynamic/nonmatrix plans and an
 original-model launch witness remain open. No GPU/model work or speedup claim.
+
+## 2026-10-14: one client view of the admitted kernel plan
+
+The direct core bench now includes `kernel_plan` in its `core_ready` event;
+the management listener exposes `GET /actuator/llm/kernel-plan`. Both use the
+same C JSON projection of the core's copied snapshot. A missing core returns
+503; an admitted provider without plan support reports `supported=false`.
+The 64-bit fingerprint is a fixed-width hexadecimal string, so web clients
+do not lose identity bits. The view labels static selection separately from
+observed launch. It does not change the numerical path or add per-token work.
+
+Focused synthetic bench, HTTP route and live-management tests pass. The
+projection fixture checks 64-bit identity and composite route null fields.
+No original-model inference, GPU run or performance claim follows.
