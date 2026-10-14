@@ -188,6 +188,12 @@ types and shapes. Other specialized routes, compiled-support metadata,
 shared-core plan publication and original-model launch witnesses remain open,
 so phase 0b is not complete.
 
+The role/phase planner is now a pure C17 catalog builder consumed by the GLM
+session. It accepts admitted role tensors and one compiled profile, so the
+provider can publish the exact same selection through a future core snapshot
+without a second set of type or shape rules. The provider snapshot and client
+publication are still pending.
+
 Actuator's telemetry projections, publication and metric registration now
 reside in `src/http/telemetry.c`, rather than the libuv transport file. The
 module now owns a single mutable telemetry state and receives typed response,

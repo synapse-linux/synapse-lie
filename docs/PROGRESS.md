@@ -8531,3 +8531,18 @@ The initial test build failed on missing request-field initializers after the
 planner request grew; the corrected build and tests passed, with both exits
 recorded in `evidence/glm53-special-matrix-selection-20261014/validation.json`.
 No GPU execution, original-model parity or speed claim is made.
+
+## 2026-10-14: one immutable GLM matrix catalog builder
+
+The session's role scan and phase-plan construction now call one C17 catalog
+builder. It accepts actual admitted GGUF role tensors and the compiled profile,
+returns prefill and decode plans together, and leaves output unchanged on an
+invalid binding. The session continues to launch the selected paths. This
+removes the last copy of the catalog-building logic from `session.c` and gives
+the model provider a common entry point for future core plan publication.
+
+Focused default and Qwen-enabled host/ASan/UBSan planner, binder and lifetime
+tests pass; a synthetic role catalog checks both phases, grouping and refusal.
+Canonical GLM-enabled bench and server compile locally. No GPU execution or
+original-model parity/performance claim follows. The shared-core snapshot and
+launch witness remain open.

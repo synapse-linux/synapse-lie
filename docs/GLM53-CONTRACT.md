@@ -254,6 +254,11 @@ shapes. The same planner now selects existing mHC and KDA low-rank decode
 projections when their exact admitted types and shapes match; expert bank
 validation remains at launch. Other numerical routes still need this resolver
 boundary. Host fixtures do not qualify model output or speed.
+The matrix catalog builder consumes admitted role tensors and a compiled
+profile once, then returns separate immutable prefill/decode plans. The session
+uses that catalog; a future provider/core snapshot can call the same builder
+without copying its applicability rules. This does not itself publish a plan
+identity to clients or prove an actual GPU launch.
 All15 batched DSA buffers now require natural F16/BF16/F32/int32 alignment
 before any latent/pool/tail mutation. Completed pool groups consume the original
 prefix tail before its final publication; row3 remains untouched. Each query

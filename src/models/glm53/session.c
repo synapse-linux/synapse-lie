@@ -70,11 +70,7 @@
 typedef lie_glm53_gpu_buffer buffer;
 struct lie_glm53_session {
     const lie_glm53_model *model;
-    lie_glm53_matrix_plan matrix_plans[2][LIE_GLM53_ROLE_COUNT];
-    uint8_t matrix_plan_valid[LIE_GLM53_ROLE_COUNT];
-#if LIE_GLM53_KDA_QKV_DECODE_GROUP && LIE_GLM53_QWEN_PROJECTIONS_DECODE
-    bool kda_qkv_grouped;
-#endif
+    lie_glm53_matrix_catalog matrix_catalog;
     lie_gguf_payload *payload;
     lie_glm53_gpu *gpu;
     buffer *mapping,*weights[LIE_GLM53_LAYERS][LIE_GLM53_ROLE_COUNT],*global[LIE_GLM53_ROLE_COUNT];
@@ -150,31 +146,13 @@ static uint64_t phase_elapsed_ns(uint64_t start,uint64_t end) {
     return start && end>=start ? end-start : 0;
 }
 static lie_status bind_matrix_plans(lie_glm53_session *s,lie_error *e) {
-    for(unsigned role=0;role<LIE_GLM53_ROLE_COUNT;++role) {
-        const lie_gguf_tensor *t=lie_glm53_weight(s->model,
-            LIE_GLM53_GLOBAL_LAYER,(lie_glm53_role)role);
-        for(unsigned layer=0;!t && layer<LIE_GLM53_LAYERS;++layer)
-            t=lie_glm53_weight(s->model,layer,(lie_glm53_role)role);
-        if(!t || (t->rank!=2 && t->rank!=3))continue;
-        for(unsigned phase=0;phase<2;++phase) {
-            const lie_glm53_matrix_request request={t,(lie_glm53_role)role,
-                0,phase==LIE_GLM53_DECODE,LIE_GLM53_QWEN_PROJECTIONS_PREFILL,
-                LIE_GLM53_QWEN_PROJECTIONS_DECODE,LIE_GLM53_BATCH_PREFILL};
-            lie_status status=lie_glm53_matrix_plan_make(&request,
-                &s->matrix_plans[phase][role],e);
-            if(status!=LIE_OK)return status;
-        }
-        s->matrix_plan_valid[role]=1;
-    }
-#if LIE_GLM53_KDA_QKV_DECODE_GROUP && LIE_GLM53_QWEN_PROJECTIONS_DECODE
-    return lie_glm53_kda_qkv_group_plan_make(
-        lie_glm53_weight(s->model,0,LIE_GLM53_KDA_Q),
-        lie_glm53_weight(s->model,0,LIE_GLM53_KDA_K),
-        lie_glm53_weight(s->model,0,LIE_GLM53_KDA_V),
-        true,true,&s->kda_qkv_grouped,e);
-#else
-    return LIE_OK;
-#endif
+    const lie_glm53_matrix_profile profile={
+        LIE_GLM53_QWEN_PROJECTIONS_PREFILL,
+        LIE_GLM53_QWEN_PROJECTIONS_DECODE,
+        LIE_GLM53_BATCH_PREFILL,
+        LIE_GLM53_KDA_QKV_DECODE_GROUP};
+    return lie_glm53_matrix_catalog_from_model(s->model,&profile,
+        &s->matrix_catalog,e);
 }
 lie_status lie_glm53_session_close(lie_glm53_session **ptr,lie_error *e) {
     if(!ptr || !*ptr)return LIE_OK;
@@ -517,9 +495,9 @@ static lie_status matrix(lie_glm53_session *s,unsigned layer,lie_glm53_role role
     const lie_gguf_tensor *t=lie_glm53_weight(s->model,layer,role);
     if(!t || t->rank<2 || t->rank>3)return fail(e,LIE_BACKEND_FAILED,"Missing GLM matrix binding");
     const buffer *w=layer==LIE_GLM53_GLOBAL_LAYER?s->global[role]:s->weights[layer][role];
-    if(!s->matrix_plan_valid[role])
+    if(!s->matrix_catalog.valid[role])
         return fail(e,LIE_BACKEND_FAILED,"Missing GLM matrix selection plan");
-    lie_glm53_matrix_plan plan=s->matrix_plans[s->phase==LIE_GLM53_DECODE][role];
+    lie_glm53_matrix_plan plan=s->matrix_catalog.plans[s->phase==LIE_GLM53_DECODE][role];
     plan.bank=bank;
 #if LIE_GLM53_BATCH_PREFILL
     if(plan.variant==GLM53_MATRIX_HC_DECODE) {
@@ -557,10 +535,10 @@ static lie_status matrix_pair(lie_glm53_session *s,unsigned layer,
 #if LIE_GLM53_QWEN_PROJECTIONS_PREFILL || LIE_GLM53_QWEN_PROJECTIONS_DECODE
     const lie_gguf_tensor *ta=lie_glm53_weight(s->model,layer,a);
     const lie_gguf_tensor *tb=lie_glm53_weight(s->model,layer,b);
-    if(!ta || !tb || !s->matrix_plan_valid[a] || !s->matrix_plan_valid[b])
+    if(!ta || !tb || !s->matrix_catalog.valid[a] || !s->matrix_catalog.valid[b])
         return fail(e,LIE_BACKEND_FAILED,"Missing GLM paired matrix binding");
-    lie_glm53_matrix_plan first=s->matrix_plans[s->phase==LIE_GLM53_DECODE][a];
-    lie_glm53_matrix_plan second=s->matrix_plans[s->phase==LIE_GLM53_DECODE][b];
+    lie_glm53_matrix_plan first=s->matrix_catalog.plans[s->phase==LIE_GLM53_DECODE][a];
+    lie_glm53_matrix_plan second=s->matrix_catalog.plans[s->phase==LIE_GLM53_DECODE][b];
     first.bank=bank;second.bank=bank;
     lie_glm53_matrix_pair_plan plan;
     lie_status planned_status=lie_glm53_matrix_pair_plan_from_resolved(
@@ -589,8 +567,8 @@ static lie_status hc_pre(lie_glm53_session *s,unsigned layer,buffer *residual,in
 #if LIE_GLM53_HC_FUSED_DECODE
     if(s->phase==LIE_GLM53_DECODE) {
         const lie_glm53_role fn_role=ffn?LIE_GLM53_HC_FFN_FN:LIE_GLM53_HC_ATTN_FN;
-        if(!s->matrix_plan_valid[fn_role] ||
-           s->matrix_plans[1][fn_role].variant!=GLM53_MATRIX_HC_DECODE)
+        if(!s->matrix_catalog.valid[fn_role] ||
+           s->matrix_catalog.plans[1][fn_role].variant!=GLM53_MATRIX_HC_DECODE)
             return fail(e,LIE_BACKEND_FAILED,"Unexpected Flash fused mHC decode binding");
         DO(lie_glm53_gpu_hc_fused_decode(s->gpu,s->collapsed,s->split,
             s->qwen_scratch,residual,
@@ -623,9 +601,9 @@ static lie_status kda(lie_glm53_session *s,unsigned layer,lie_error *e) {
         const lie_glm53_role roles[]={LIE_GLM53_KDA_Q,LIE_GLM53_KDA_K,LIE_GLM53_KDA_V};
         buffer *outputs[]={s->q,s->k,s->v};
         lie_glm53_qwen_projection p[3];
-        qkv_grouped=s->kda_qkv_grouped;
+        qkv_grouped=s->matrix_catalog.kda_qkv_grouped;
         for(unsigned i=0;qkv_grouped && i<3;++i) {
-            const lie_glm53_matrix_plan *plan=&s->matrix_plans[1][roles[i]];
+            const lie_glm53_matrix_plan *plan=&s->matrix_catalog.plans[1][roles[i]];
             p[i]=(lie_glm53_qwen_projection){outputs[i],
                 s->weights[layer][roles[i]],plan->gguf_type,plan->m,1,0,1};
         }

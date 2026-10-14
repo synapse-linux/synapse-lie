@@ -116,3 +116,44 @@ lie_status lie_glm53_kda_qkv_group_plan_make(const lie_gguf_tensor *q,
         q->ne[1]==8192 && k->ne[1]==8192 && v->ne[1]==8192;
     return LIE_OK;
 }
+lie_status lie_glm53_matrix_catalog_make(
+    const lie_gguf_tensor *const roles[LIE_GLM53_ROLE_COUNT],
+    const lie_glm53_matrix_profile *profile,lie_glm53_matrix_catalog *out,
+    lie_error *e) {
+    if(!roles || !profile || !out)return invalid(e);
+    lie_glm53_matrix_catalog catalog={0};
+    for(unsigned role=0;role<LIE_GLM53_ROLE_COUNT;++role) {
+        const lie_gguf_tensor *t=roles[role];
+        if(!t || (t->rank!=2 && t->rank!=3))continue;
+        for(unsigned phase=0;phase<2;++phase) {
+            const lie_glm53_matrix_request request={t,(lie_glm53_role)role,
+                0,phase==1,profile->qwen_prefill_enabled,
+                profile->qwen_decode_enabled,profile->batch_prefill_enabled};
+            lie_status status=lie_glm53_matrix_plan_make(&request,
+                &catalog.plans[phase][role],e);
+            if(status!=LIE_OK)return status;
+        }
+        catalog.valid[role]=1;
+    }
+    lie_status status=lie_glm53_kda_qkv_group_plan_make(
+        roles[LIE_GLM53_KDA_Q],roles[LIE_GLM53_KDA_K],
+        roles[LIE_GLM53_KDA_V],true,
+        profile->kda_qkv_group_enabled && profile->qwen_decode_enabled,
+        &catalog.kda_qkv_grouped,e);
+    if(status!=LIE_OK)return status;
+    *out=catalog;
+    return LIE_OK;
+}
+lie_status lie_glm53_matrix_catalog_from_model(const lie_glm53_model *model,
+    const lie_glm53_matrix_profile *profile,lie_glm53_matrix_catalog *out,
+    lie_error *e) {
+    if(!model || !profile || !out)return invalid(e);
+    const lie_gguf_tensor *roles[LIE_GLM53_ROLE_COUNT]={0};
+    for(unsigned role=0;role<LIE_GLM53_ROLE_COUNT;++role) {
+        const lie_glm53_role id=(lie_glm53_role)role;
+        roles[role]=lie_glm53_weight(model,LIE_GLM53_GLOBAL_LAYER,id);
+        for(unsigned layer=0;!roles[role] && layer<LIE_GLM53_LAYERS;++layer)
+            roles[role]=lie_glm53_weight(model,layer,id);
+    }
+    return lie_glm53_matrix_catalog_make(roles,profile,out,e);
+}

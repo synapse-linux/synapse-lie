@@ -50,6 +50,15 @@ typedef struct {
     lie_glm53_matrix_reason reason;
     lie_glm53_matrix_plan first, second;
 } lie_glm53_matrix_pair_plan;
+typedef struct {
+    bool qwen_prefill_enabled, qwen_decode_enabled;
+    bool batch_prefill_enabled, kda_qkv_group_enabled;
+} lie_glm53_matrix_profile;
+typedef struct {
+    lie_glm53_matrix_plan plans[2][LIE_GLM53_ROLE_COUNT];
+    uint8_t valid[LIE_GLM53_ROLE_COUNT];
+    bool kda_qkv_grouped;
+} lie_glm53_matrix_catalog;
 
 /* Pure C17 planning: no allocation, payload read, GPU access or launch.
  * A valid but unsupported fast path resolves to the existing generic kernel.
@@ -67,6 +76,13 @@ lie_status lie_glm53_matrix_pair_plan_from_resolved(
 lie_status lie_glm53_kda_qkv_group_plan_make(const lie_gguf_tensor *q,
     const lie_gguf_tensor *k,const lie_gguf_tensor *v,bool decode,
     bool enabled,bool *grouped,lie_error *);
+/* Immutable role/phase catalog. Unbound or nonmatrix roles remain invalid;
+ * all other plans derive from actual admitted GGUF tensors. No GPU work. */
+lie_status lie_glm53_matrix_catalog_make(
+    const lie_gguf_tensor *const roles[LIE_GLM53_ROLE_COUNT],
+    const lie_glm53_matrix_profile *,lie_glm53_matrix_catalog *,lie_error *);
+lie_status lie_glm53_matrix_catalog_from_model(const lie_glm53_model *,
+    const lie_glm53_matrix_profile *,lie_glm53_matrix_catalog *,lie_error *);
 #ifdef __cplusplus
 }
 #endif

@@ -151,8 +151,40 @@ static void specialized_decode(void) {
     low.type=GLM53_GGUF_Q8_0;low.ne[0]=256;
     CHECK(lie_glm53_matrix_plan_make(&request,&plan,NULL)==LIE_BACKEND_FAILED);
 }
+static void catalog_roles_and_phases(void) {
+    lie_gguf_tensor q=tensor(GLM53_GGUF_Q4_K,2,4096,8192,0);
+    lie_gguf_tensor k=q;
+    lie_gguf_tensor v=tensor(GLM53_GGUF_Q8_0,2,4096,8192,0);
+    lie_gguf_tensor hc=tensor(GLM53_GGUF_BF16,2,16384,24,0);
+    lie_gguf_tensor low=tensor(GLM53_GGUF_Q8_0,2,128,8192,0);
+    const lie_gguf_tensor *roles[LIE_GLM53_ROLE_COUNT]={0};
+    roles[LIE_GLM53_KDA_Q]=&q;
+    roles[LIE_GLM53_KDA_K]=&k;
+    roles[LIE_GLM53_KDA_V]=&v;
+    roles[LIE_GLM53_HC_ATTN_FN]=&hc;
+    roles[LIE_GLM53_KDA_F_B]=&low;
+    const lie_glm53_matrix_profile profile={true,true,true,true};
+    lie_glm53_matrix_catalog catalog;
+    CHECK(lie_glm53_matrix_catalog_make(roles,&profile,&catalog,NULL)==LIE_OK);
+    CHECK(catalog.kda_qkv_grouped);
+    CHECK(catalog.valid[LIE_GLM53_KDA_Q] &&
+          !catalog.valid[LIE_GLM53_FFN_DOWN_EXPS]);
+    CHECK(catalog.plans[0][LIE_GLM53_KDA_Q].variant==GLM53_MATRIX_QWEN_SINGLE);
+    CHECK(catalog.plans[1][LIE_GLM53_HC_ATTN_FN].variant==GLM53_MATRIX_HC_DECODE);
+    CHECK(catalog.plans[1][LIE_GLM53_KDA_F_B].variant==GLM53_MATRIX_LOWRANK_DECODE);
+    lie_glm53_matrix_catalog old=catalog;
+    hc.ne[1]=0;
+    CHECK(lie_glm53_matrix_catalog_make(roles,&profile,&catalog,NULL)==LIE_BACKEND_FAILED);
+    CHECK(!memcmp(&catalog,&old,sizeof(catalog)));
+    hc.ne[1]=24;
+    lie_glm53_matrix_profile disabled={0};
+    CHECK(lie_glm53_matrix_catalog_make(roles,&disabled,&catalog,NULL)==LIE_OK);
+    CHECK(!catalog.kda_qkv_grouped);
+    CHECK(catalog.plans[1][LIE_GLM53_HC_ATTN_FN].variant==GLM53_MATRIX_GENERIC);
+}
 int main(void) {
     single_paths();paired_paths();kda_actual_types();specialized_decode();
+    catalog_roles_and_phases();
     printf("GLM matrix selection fixture: %u checks pass; no GPU or model forward\n",checks);
     return 0;
 }
