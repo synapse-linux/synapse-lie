@@ -187,3 +187,30 @@ void lie_core_finish_job(lie_core *w, size_t index, lie_job_finish finish,
   lie_core_job_drop(j); /* No access to j after retiring the worker reference. */
 }
 void lie_job_release(lie_job *j) { lie_job_cancel(j); lie_core_job_drop(j); }
+
+void lie_job_retain(lie_job *j) {
+  if (j)
+    atomic_fetch_add(&j->refs, 1);
+}
+
+void lie_job_cancel(lie_job *j) {
+    lie_flow_state state; (void)lie_flow_snapshot(j->flow,&state);
+    if (state.terminal_observed && (!atomic_load(&j->semantic_active)||atomic_load(&j->semantic_done))) return;
+    bool first=!atomic_exchange(&j->cancel,true);
+    pthread_mutex_lock(&j->gate);
+    if (j->sequence) lie_sequence_cancel(j->sequence); /* ABI latch only, no wait. */
+    pthread_mutex_unlock(&j->gate);
+    /* Never nest metadata gates or wait for provider completion. This records
+     * first cancellation observed within the owner dispatch interval, not HIP
+     * submission, kernel preemption or every possible cancellation race. */
+    lie_core *w=j->owner;
+    if (first) {
+        pthread_mutex_lock(&w->gate);
+        if (j->executing) {
+            if (w->info.executor_phase==LIE_EXECUTOR_PREFILL) ++w->info.cancel_during_prefill;
+            else if (w->info.executor_phase==LIE_EXECUTOR_DECODE) ++w->info.cancel_during_decode;
+        }
+        pthread_mutex_unlock(&w->gate);
+    }
+    (void)lie_flow_cancel(j->flow); lie_worker_signal_fd(w->wake);
+}

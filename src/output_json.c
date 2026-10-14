@@ -110,6 +110,10 @@ static char *string(reader *r, size_t *bytes) {
         u = 0x10000 + (u - 0xd800) * 1024 + lo - 0xdc00;
       } else if (u >= 0xdc00 && u <= 0xdfff)
         goto fail;
+      /* Parsed strings are exposed through C strings as well as byte counts.
+       * A decoded NUL would truncate object keys and tool arguments. */
+      if (u == 0)
+        goto fail;
       if (u < 128)
         out[n++] = (char)u;
       else if (u < 2048) {

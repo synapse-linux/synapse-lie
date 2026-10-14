@@ -1,6 +1,39 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Resolved core parser and steering test failures — October 14, 2026
+
+The earlier `core-semantic-events` failure was a real parser defect:
+`output_json.c` accepted a decoded `\\u0000` inside a JSON string, while
+its object keys and tool fields are also consumed as NUL-terminated C strings.
+The parser now refuses that value, for keys and values; the existing negative
+cases and semantic-event lifecycle pass. Literal escaped backslash text is
+still accepted.
+
+The two steering-core tests assumed that two submitted peers must share one
+decode batch. Their MTP fixture can finish the first burst before the second
+peer completes prefill, so that assertion did not express the steering
+contract. The tests now require decode work for both peers, whether batched or
+individual. A separate synchronized core test retains the batch-path check.
+All eight focused parser, steering, lifecycle and worker CTests now pass 8/8
+in both normal and ASan/UBSan builds. These are host fixtures, not model or
+performance evidence.
+
+## Core steering and cancellation ownership — October 14, 2026
+
+The shared C17 `lie_core` now keeps steering requests, policy refresh and
+schedule boundaries in `core_steering.c`. Job retain and cancellation moved
+from `worker.c` to `core_retire.c`, alongside release and terminal retirement.
+The internal steering hooks use `lie_core_steering_*` names. Their bodies and
+the once-only cancellation/accounting order are unchanged; bench and server
+link the same core library. No provider or kernel source changed.
+
+Normal and ASan/UBSan bench/server and focused test builds exit 0. Five
+lifecycle/worker CTests pass 5/5 in each build. The two steering-core CTests
+failed on the earlier unconditional batching assertion; the resolution is
+recorded above. The core phase and matched original-model performance gate
+remain open.
+
 ## Core-first refactoring checkpoint — October 14, 2026
 
 The active worktree is `feature/http-private-transport-header`. Further GLM
@@ -12,11 +45,10 @@ existing cache-scope, vision, generation, constraint and logprob order. Both
 bench and server link the same `lie_core`; no model dispatch was changed.
 
 Normal and ASan/UBSan builds pass. Five focused core, prefill, output-schema
-and vision CTests pass 5/5 in each build. `core-semantic-events` still exits 8
-at the parser assertion in `tests/test_core_events.c:176`; the same failure was
-reproduced with the unchanged admission source before this extraction. It is
-not counted as passing or as a newly introduced regression. No original-model
-benchmark was run because the core phase remains open. The roadmap now states
+and vision CTests pass 5/5 in each build. The independent
+`core-semantic-events` parser failure observed at this checkpoint has since
+been fixed, as recorded above. No original-model benchmark was run because
+the core phase remains open. The roadmap now states
 the active core-first order separately from historical package A–F status.
 
 ## Bench/server feature reachability audit — October 14, 2026

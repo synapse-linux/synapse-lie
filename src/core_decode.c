@@ -39,7 +39,7 @@ static uint32_t decode_step_budget(lie_job *j, const lie_core_info *wi) {
                  ? j->output_limit - j->info.output_tokens
                  : wi->mtp.max_output_tokens)
           : 1;
-  uint64_t boundary = lie_worker_steering_boundary(j);
+  uint64_t boundary = lie_core_steering_boundary(j);
   if (boundary - j->position < steps)
     steps = (uint32_t)(boundary - j->position);
   if (j->reasoning_close_count && j->reasoning.active) {
@@ -65,7 +65,7 @@ static size_t collect_decode_rows(lie_core *w, const lie_core_info *wi,
     lie_job *j = w->jobs[i];
     pthread_mutex_unlock(&w->gate);
     if (j && j->sequence && j->fed == j->tokens && !j->capture_pending &&
-        !j->finish_pending && lie_worker_steering_boundary(j) > j->position &&
+        !j->finish_pending && lie_core_steering_boundary(j) > j->position &&
         !atomic_load(&j->cancel) && !atomic_load(&w->stop)) {
       indices[n] = i;
       rows[n] = (lie_inference_row){
@@ -219,7 +219,7 @@ static lie_status validate_decode_batch(lie_core *w, lie_inference_row *rows,
                                         lie_status rc, lie_error *error) {
   for(size_t i=0;w->steering_path&&i<n&&rc==LIE_OK;++i)if(rows[i].selected&&rows[i].outcome.status==LIE_OK){
     lie_job *j=w->jobs[indices[i]];j->position=rows[i].outcome.result.position;
-    rc=lie_worker_steering_refresh(j,error);
+    rc=lie_core_steering_refresh(j,error);
   }
   /* Validate all rows before exposing any output from a shared call. */
   for (size_t i = 0; i < n && rc == LIE_OK; ++i)

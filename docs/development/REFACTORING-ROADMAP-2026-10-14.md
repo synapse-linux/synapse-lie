@@ -104,6 +104,11 @@ Sequence configuration is being separated from admission publication within
 `core_admission.c`; the extracted operation preserves the existing cache-scope,
 vision, generation, constraint and logprob order. This remains a core source
 boundary, not a completed phase or an original-model performance result.
+The public job steering request, retained-policy refresh and schedule-boundary
+lookup now live with steering application in `core_steering.c`. Job retain and
+cancellation now live with retirement in `core_retire.c`. `worker.c` retains the
+one owner loop, wakeups and core lifetime; this source move does not change
+the cancellation latch, owner scheduling or numerical dispatch.
 
 Phase 4 acceptance needs a new causal comparison after Q2 integration. The
 Q2 recovery worktree still uses a monolithic `lie_owner_step()` in
@@ -615,11 +620,12 @@ This file split changes no dispatch, cache, steering or retirement order.
 Read-only job/core observations now have a separate C17 source owner in
 `src/core_observation.c`: snapshots, token/logprob reads and retention
 estimation moved without changing their bodies. The worker remains the sole
-mutable inference owner. The known `core-semantic-events` parser assertion
-still reproduces on clean `develop`; owner-path profiling remains open.
+mutable inference owner. The former `core-semantic-events` parser assertion
+was traced to decoded NUL acceptance and fixed on this feature branch;
+owner-path profiling remains open.
 The job-facing semantic event adapter now lives in `src/core_event_client.c`,
 separate from the event stream transformer in `src/core_events.c`. Its bodies
-also moved without modification; cancellation remains in the worker.
+also moved without modification; cancellation now lives in `core_retire.c`.
 
 The HTTP connection now embeds one C17 request state for job/record references,
 event credit, replay and output, including each choice's accumulated result.

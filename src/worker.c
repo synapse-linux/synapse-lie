@@ -57,51 +57,6 @@ static void drain_fd(int fd) {
     do { n=read(fd,&value,sizeof(value)); } while (n<0 && errno==EINTR);
     if (n!=(ssize_t)sizeof(value) && !(n<0 && errno==EAGAIN)) abort();
 }
-lie_status lie_job_change_steering(lie_job *j,const lie_steering_settings *settings,uint64_t *ticket,lie_error *e){
-    if(!j||!ticket||!lie_core_steering_settings_valid(settings)){
-        if(e)snprintf(e->message,sizeof(e->message),"invalid job steering scales");
-        return LIE_INVALID;
-    }
-    lie_core *w=j->owner;lie_status rc=LIE_OK;
-    pthread_mutex_lock(&j->gate);
-    if(!w->steering_path)rc=LIE_UNSUPPORTED;
-    else if(j->info.retired||j->info.finish!=LIE_FINISH_NONE||atomic_load(&j->cancel)||atomic_load(&w->stop))rc=LIE_CANCELLED;
-    else if(j->schedule)rc=LIE_INVALID;
-    else if(j->steering.pending||j->steering.submitted==UINT64_MAX)rc=LIE_RESOURCE_LIMIT;
-    if(rc==LIE_OK){
-        j->steering.requested=*settings;
-        if(j->steering.requested.ffn==0)j->steering.requested.ffn=0;
-        if(j->steering.requested.attention==0)j->steering.requested.attention=0;
-        j->steering.pending=true;*ticket=++j->steering.submitted;
-    }
-    pthread_mutex_unlock(&j->gate);
-    if(rc==LIE_OK)lie_worker_signal_fd(w->wake);
-    else if(e)snprintf(e->message,sizeof(e->message),"job steering change refused (%d)",rc);
-    return rc;
-}
-/* Existing inference owner only. Never compose a new policy with an already
- * composed scope. Refresh after every retained call, even when the boundary
- * settings repeat: the first call under a changed scale adds a history epoch. */
-lie_status lie_worker_steering_refresh(lie_job *j,lie_error *e){
-    if(!j->owner->steering_path)return LIE_OK;
-    lie_steering_policy_info policy={.abi_version=LIE_STEERING_POLICY_ABI,.struct_bytes=sizeof(policy)};
-    unsigned char combined[32];lie_status rc=lie_sequence_steering_info(j->sequence,&policy,e);
-    if(rc==LIE_OK&&policy.completed_positions!=j->position){
-        rc=LIE_BACKEND_FAILED;if(e)snprintf(e->message,sizeof(e->message),"job and steering retained frontiers diverged");
-    }
-    if(rc==LIE_OK)rc=lie_sequence_steering_cache_scope(j->sequence,j->semantic_scope,combined,e);
-    if(rc==LIE_OK){
-        memcpy(j->cache_scope,combined,32);
-        pthread_mutex_lock(&j->gate);j->steering.policy_ready=true;j->steering.policy=policy;
-        memcpy(j->steering.semantic_scope,j->semantic_scope,32);memcpy(j->steering.combined_scope,combined,32);
-        pthread_mutex_unlock(&j->gate);
-    }
-    return rc;
-}
-void lie_job_retain(lie_job *j) {
-  if (j)
-    atomic_fetch_add(&j->refs, 1);
-}
 void lie_worker_publish_attention_dispatch(lie_core *w) {
     lie_attention_dispatch_info info;lie_attention_dispatch_info_init(&info);
     lie_error error={0};
@@ -114,10 +69,6 @@ void lie_worker_poison(lie_core *w, const lie_error *error) {
     w->info.state=LIE_FAILED;
     snprintf(w->info.error,sizeof(w->info.error),"%s",error->message);
     pthread_mutex_unlock(&w->gate); lie_worker_signal_fd(w->notice);
-}
-uint64_t lie_worker_steering_boundary(const lie_job *j){
-    return j->schedule&&j->schedule->completed<j->schedule->count?
-           j->schedule->steps[j->schedule->completed].position:UINT64_MAX;
 }
 static void sweep_owner_slots(lie_core *w, lie_host_cpu_probe *host,
                               bool *progress, size_t *present) {
@@ -315,24 +266,3 @@ void lie_core_destroy(lie_core *w) {
 }
 int lie_core_fd(lie_core *w) { return w->notice; }
 void lie_core_drain(lie_core *w) { drain_fd(w->notice); }
-void lie_job_cancel(lie_job *j) {
-    lie_flow_state state; (void)lie_flow_snapshot(j->flow,&state);
-    if (state.terminal_observed && (!atomic_load(&j->semantic_active)||atomic_load(&j->semantic_done))) return;
-    bool first=!atomic_exchange(&j->cancel,true);
-    pthread_mutex_lock(&j->gate);
-    if (j->sequence) lie_sequence_cancel(j->sequence); /* ABI latch only, no wait. */
-    pthread_mutex_unlock(&j->gate);
-    /* Never nest metadata gates or wait for provider completion. This records
-     * first cancellation observed within the owner dispatch interval, not HIP
-     * submission, kernel preemption or every possible cancellation race. */
-    lie_core *w=j->owner;
-    if (first) {
-        pthread_mutex_lock(&w->gate);
-        if (j->executing) {
-            if (w->info.executor_phase==LIE_EXECUTOR_PREFILL) ++w->info.cancel_during_prefill;
-            else if (w->info.executor_phase==LIE_EXECUTOR_DECODE) ++w->info.cancel_during_decode;
-        }
-        pthread_mutex_unlock(&w->gate);
-    }
-    (void)lie_flow_cancel(j->flow); lie_worker_signal_fd(w->wake);
-}

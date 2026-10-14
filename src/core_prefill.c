@@ -96,7 +96,7 @@ static void complete_prefill_call(lie_core *w, lie_job *j, size_t index,
 
   j->fed += add;
   j->position = (uint32_t)j->fed;
-  rc = lie_worker_steering_refresh(j, error);
+  rc = lie_core_steering_refresh(j, error);
   if (rc != LIE_OK) {
     lie_worker_poison(w, error);
     lie_core_finish_job(w, index, LIE_FINISH_BACKEND, error->message);
@@ -141,7 +141,7 @@ bool lie_core_prefill_step(lie_core *w, lie_job *j, size_t index,
   size_t add = j->tokens - j->fed;
   if (add > j->prefill.chunk_tokens)
     add = j->prefill.chunk_tokens;
-  uint64_t boundary = lie_worker_steering_boundary(j);
+  uint64_t boundary = lie_core_steering_boundary(j);
   if (boundary - j->fed < add)
     add = (size_t)(boundary - j->fed);
   if (w->options.cache_policy.enabled) {

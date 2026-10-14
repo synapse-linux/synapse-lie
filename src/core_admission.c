@@ -301,7 +301,7 @@ lie_prepare_result lie_core_prepare_job(lie_core *w, size_t index,
   lie_core_cache_checkpoint_targets(w, j);
   pthread_mutex_unlock(&j->gate);
   rc=lie_core_steering_schedule_apply(j,&error);
-  if(rc==LIE_OK)rc=lie_worker_steering_refresh(j,&error);
+  if(rc==LIE_OK)rc=lie_core_steering_refresh(j,&error);
   if(rc!=LIE_OK){if(rc==LIE_BACKEND_FAILED)lie_worker_poison(w,&error);lie_core_finish_job(w,index,rc==LIE_BACKEND_FAILED?LIE_FINISH_BACKEND:rc==LIE_CANCELLED?LIE_FINISH_CANCEL:LIE_FINISH_INVALID,error.message);return LIE_PREP_FINISHED;}
   if (w->store || ((w->options.prefix_cache_bytes || w->store) &&
                    w->options.cache_policy.enabled &&
