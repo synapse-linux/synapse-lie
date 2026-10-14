@@ -1,6 +1,33 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Matched checkpoint after two stored-HTTP slices — October 14, 2026
+
+The Q2 checkpoint uses the authoritative historical `corpus-walk-v2`, not the
+full-prefix `--suite core` diagnostic. A fresh same-machine ABBA compares the
+saved October 12 Q2 binary with the selected October 14 reactive C1 binary on
+the same physical token IDs, 2K/4K/6K/8K frontier, context 133,760,
+chunk 2,048, TG128 and no MTP. Median prefill token/s (historic -> selected)
+is **1,556.192 -> 1,491.581** at 2K (-4.15%), **1,424.536 -> 1,355.457**
+at 4K (-4.85%), **1,391.523 -> 1,341.522** at 6K (-3.59%), and
+**1,414.716 -> 1,355.520** at 8K (-4.18%). Decode stays about
+27.77–27.83 token/s in both arms. Output IDs repeat within each arm and match
+that arm's previous corpus checkpoint. This reproduces the older numerical
+provider gap; the stored-HTTP changes are absent from both saved Q2 binaries,
+so this GPU walk is a readiness witness, not evidence that HTTP caused the gap.
+
+A separate Release HTTP CPU-fixture ABBA compares `c31af64f` with `7e64cb6a`
+on 100 measured requests per arm: median latency changes +0.25% for one
+choice and +0.49% for three choices, with identical terminal choices and usage.
+The difference is smaller than run-to-run variation; no stable HTTP slowdown
+is established. Raw runs and the checked summary are in local
+`evidence/stored-layout-boundary-20261014/`. The Q2 window's frozen plan SHA
+is `906c9bba14fc579ceea4eb1a6b7a2941fb4cc3397a6dc8796b4353610d865a32`;
+strong closure `7246ad6f4b434a837daea25354a7bb47545e8c187858f65eb30db3b9d402beff`,
+five-FD release `9165f224c7225da9bfa588873ddd3bc6138c6803efff683cbc98231fe9c1690e`.
+External verification passed with empty KFD, two empty owned scans and all
+five original locks free. No future window is granted.
+
 ## Stored-request layout is private to its owners — October 14, 2026
 
 `server_internal.h` now keeps only an opaque stored-request pointer. Its
