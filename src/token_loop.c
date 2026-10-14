@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/token_loop.h"
+#include <errno.h>
 #include <stddef.h>
 #include <stdlib.h>
 #include <string.h>
@@ -35,6 +36,35 @@ bool lie_loop_options_valid(const lie_loop_options *o) {
          o->max_period <= LIE_TOKEN_LOOP_MAX_PERIOD &&
          o->min_repetitions >= 2 && o->min_repetitions <= 65536 &&
          o->min_tokens >= 2 && o->min_tokens <= 1048576;
+}
+int lie_loop_option_set(lie_loop_options *o, const char *name, const char *value) {
+  if (!name) return 0;
+  if (!strcmp(name, "--loop-detection")) {
+    if (!o || !value) return -1;
+    if (!strcmp(value, "off")) o->mode = LIE_LOOP_OFF;
+    else if (!strcmp(value, "report")) o->mode = LIE_LOOP_REPORT;
+    else if (!strcmp(value, "stop")) o->mode = LIE_LOOP_STOP;
+    else return -1;
+    return 1;
+  }
+  uint32_t *field = NULL;
+  unsigned long minimum = 2, maximum = 1048576;
+  if (!strcmp(name, "--loop-max-period")) {
+    if (o) field = &o->max_period;
+    minimum = 1; maximum = LIE_TOKEN_LOOP_MAX_PERIOD;
+  } else if (!strcmp(name, "--loop-min-repeats")) {
+    if (o) field = &o->min_repetitions;
+    maximum = 65536;
+  } else if (!strcmp(name, "--loop-min-tokens")) {
+    if (o) field = &o->min_tokens;
+  } else return 0;
+  if (!field || !value || !*value) return -1;
+  char *end = NULL;
+  errno = 0;
+  unsigned long parsed = strtoul(value, &end, 10);
+  if (errno || *end || parsed < minimum || parsed > maximum) return -1;
+  *field = (uint32_t)parsed;
+  return 1;
 }
 lie_loop_detector *lie_loop_detector_create(const lie_loop_options *o) {
   if (!lie_loop_options_valid(o))

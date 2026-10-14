@@ -1,6 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Core benchmark and server policy parity — October 14, 2026
+
+The native core benchmark now applies the same model-wide loop and generation
+policy setters as the server. Both frontends parse loop options through one C17
+function, and the benchmark records the effective loop settings in its run
+identity. It also records the resolved reasoning settings. The reporter rejects
+a comparison when either policy differs. This
+closes a concrete client exposure gap without changing the core owner, model
+executor or default loop policy. The benchmark's raw physical IDs still do not
+exercise the HTTP chat template or reasoning; those require matched message
+inputs and a separate frontend witness.
+
+Focused token-loop, model-profile frontend and synthetic core-benchmark tests
+pass in default and ASan/UBSan builds. No GPU, original-model or throughput
+claim follows.
+
 ## Retained HTTP admission has one transaction owner — October 14, 2026
 
 `src/http/stored_admission.c` now owns record preparation, quota charge, job

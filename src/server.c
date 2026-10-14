@@ -711,18 +711,8 @@ int main(int argc, char **argv) {
       fputs("Missing option value\n", stderr);
       return 2;
     }
-    if(!strcmp(key,"--loop-detection")){
-      const char *mode=argv[++i];
-      if(!strcmp(mode,"off"))loop_options.mode=LIE_LOOP_OFF;
-      else if(!strcmp(mode,"report"))loop_options.mode=LIE_LOOP_REPORT;
-      else if(!strcmp(mode,"stop"))loop_options.mode=LIE_LOOP_STOP;
-      else return 2;
-    }else if(!strcmp(key,"--loop-max-period")||!strcmp(key,"--loop-min-repeats")||!strcmp(key,"--loop-min-tokens")){
-      int limit=!strcmp(key,"--loop-max-period")?LIE_TOKEN_LOOP_MAX_PERIOD:!strcmp(key,"--loop-min-repeats")?65536:1048576;
-      int value=number(argv[++i],limit);if(value<1)return 2;
-      if(!strcmp(key,"--loop-max-period"))loop_options.max_period=(uint32_t)value;
-      else if(!strcmp(key,"--loop-min-repeats"))loop_options.min_repetitions=(uint32_t)value;
-      else loop_options.min_tokens=(uint32_t)value;
+    if(!strncmp(key,"--loop-",7)){
+      if(lie_loop_option_set(&loop_options,key,argv[++i])!=1)return 2;
     }else if (!strcmp(key, "--port"))
       port = port_number(argv[++i]);
     else if (!strcmp(key, "--management-port"))

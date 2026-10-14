@@ -145,6 +145,10 @@ configured bound. GPU observation cost and behavior remain unqualified.
 Direct core clients use `lie_core_set_loop_policy`, `lie_core_loop_snapshot`
 and `lie_job_loop_snapshot`; admitted jobs retain their copied policy. No HTTP
 dependency, background thread or per-token allocation is required.
+The native `--suite core` benchmark accepts the same four `--loop-*` options
+as the server and records their values in its JSONL identity. It also records
+the model-wide reasoning policy. Its report tool rejects comparisons with
+different loop or reasoning policies.
 
 ## Chat template
 

@@ -208,7 +208,37 @@ class CoreBench(unittest.TestCase):
                 bad=copy.deepcopy(rows);next(row for row in bad if row['event']=='sample')[key]=-1
                 broken=Path(tmp)/'bad-admission.jsonl'
                 broken.write_text('\n'.join(json.dumps(row) for row in bad)+'\n')
-                with self.assertRaises(ValueError):REPORT['read_result'](broken)
+            with self.assertRaises(ValueError):REPORT['read_result'](broken)
+
+    def test_core_loop_policy_matches_server_parser_and_report_identity(self):
+        with tempfile.TemporaryDirectory(prefix='lie-core-loop-policy-') as tmp:
+            root=Path(tmp)
+            baseline=root/'baseline';baseline.mkdir()
+            changed=root/'changed';changed.mkdir()
+            p,path=self.run_case(baseline)
+            self.assertEqual(p.returncode,0,p.stderr)
+            standard=REPORT['read_result'](path)
+            p,path=self.run_case(changed,'--loop-detection','stop','--loop-max-period','32',
+                                 '--loop-min-repeats','3','--loop-min-tokens','16')
+            self.assertEqual(p.returncode,0,p.stderr)
+            custom=REPORT['read_result'](path)
+            self.assertEqual(custom['configurations'][0]['loop_policy'],{
+                'loop_detection':'stop','loop_max_period':32,
+                'loop_min_repeats':3,'loop_min_tokens':16})
+            with self.assertRaisesRegex(ValueError,'loop policy mismatch'):
+                REPORT['compare'](standard,custom)
+            changed_reasoning=copy.deepcopy(custom)
+            changed_reasoning['configurations'][0]['reasoning_policy']['mode']='on'
+            with self.assertRaisesRegex(ValueError,'reasoning policy mismatch'):
+                REPORT['compare'](custom,changed_reasoning)
+            rows=[json.loads(line) for line in path.read_text().splitlines()]
+            rows[0]['loop_max_period']=513
+            bad=root/'invalid.jsonl';bad.write_text('\n'.join(json.dumps(row) for row in rows)+'\n')
+            with self.assertRaisesRegex(ValueError,'invalid core loop policy'):
+                REPORT['read_result'](bad)
+            refused=root/'refused';refused.mkdir()
+            p,_=self.run_case(refused,'--loop-min-repeats','1')
+            self.assertEqual(p.returncode,2)
 
     def test_ram_default_and_accounted_full_hit(self):
         with tempfile.TemporaryDirectory(prefix='lie-core-cache-') as tmp:

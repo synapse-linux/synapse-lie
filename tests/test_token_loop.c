@@ -45,6 +45,17 @@ int main(void) {
   lie_loop_options o;
   lie_loop_options_init(&o);
   assert(lie_loop_options_valid(&o));
+  assert(lie_loop_option_set(&o, "--unrelated", "1") == 0);
+  assert(lie_loop_option_set(&o, "--loop-detection", "stop") == 1 && o.mode == LIE_LOOP_STOP);
+  assert(lie_loop_option_set(&o, "--loop-max-period", "512") == 1 && o.max_period == 512);
+  assert(lie_loop_option_set(&o, "--loop-min-repeats", "2") == 1 && o.min_repetitions == 2);
+  assert(lie_loop_option_set(&o, "--loop-min-tokens", "2") == 1 && o.min_tokens == 2);
+  assert(lie_loop_option_set(&o, "--loop-detection", "invalid") == -1);
+  assert(lie_loop_option_set(&o, "--loop-max-period", "513") == -1);
+  assert(lie_loop_option_set(&o, "--loop-min-repeats", "1") == -1);
+  assert(lie_loop_option_set(&o, "--loop-min-tokens", "-1") == -1);
+  assert(lie_loop_options_valid(&o));
+  lie_loop_options_init(&o);
   lie_loop_options bad = o;
   bad.max_period = 0;
   assert(!lie_loop_detector_create(&bad));

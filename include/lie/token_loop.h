@@ -40,6 +40,9 @@ void lie_loop_options_init(lie_loop_options *);
 void lie_loop_report_init(lie_loop_report *);
 void lie_loop_info_init(lie_loop_info *);
 bool lie_loop_options_valid(const lie_loop_options *);
+/* Parse a shared server/bench loop CLI option. Returns 1 when applied, 0 for
+ * an unrelated name, and -1 for a recognized option with an invalid value. */
+int lie_loop_option_set(lie_loop_options *, const char *name, const char *value);
 /* One bounded allocation at admission; no allocation, hashing, callbacks or
  * synchronization in feed. At most max_period exact ID comparisons per token.
  * A maximal detected run emits one hit; after it breaks, a new run must meet

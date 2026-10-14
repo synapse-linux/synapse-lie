@@ -231,6 +231,27 @@ def read_core_result(path,rows):
     if state_format.startswith('synthetic-') and not identity.get('synthetic'):
         raise ValueError('synthetic state format in a model benchmark')
     users=identity['users'];reps=identity['warmups']+identity['repetitions']
+    loop_policy={
+        'loop_detection':identity.get('loop_detection','report'),
+        'loop_max_period':identity.get('loop_max_period',256),
+        'loop_min_repeats':identity.get('loop_min_repeats',4),
+        'loop_min_tokens':identity.get('loop_min_tokens',128),
+    }
+    if loop_policy['loop_detection'] not in ('off','report','stop') or any(
+        type(loop_policy[key]) is not int or not lower<=loop_policy[key]<=upper
+        for key,lower,upper in (('loop_max_period',1,512),('loop_min_repeats',2,65536),('loop_min_tokens',2,1048576))
+    ):raise ValueError('invalid core loop policy')
+    reasoning_policy={
+        'mode':identity.get('reasoning_mode','off' if identity.get('synthetic') else 'on'),
+        'effort':identity.get('reasoning_effort',5),
+        'budget_tokens':identity.get('reasoning_budget_tokens',0),
+        'discard_history':identity.get('reasoning_discard_history',False),
+    }
+    if reasoning_policy['mode'] not in ('off','on') or any(
+        type(reasoning_policy[key]) is not int or not 0<=reasoning_policy[key]<=limit
+        for key,limit in (('effort',5),('budget_tokens',identity['output_limit']-1))
+    ) or type(reasoning_policy['discard_history']) is not bool:
+        raise ValueError('invalid core reasoning policy')
     cache_policy=identity.get('cache_policy','off');cache_budget=identity.get('prefix_cache_bytes',0)
     if identity.get('cache_retention_policy','lru') not in ('lru','decaying-token-byte-utility-v1','ds4-time-token-byte-utility-v1') or type(identity.get('checkpoint_compression',False)) is not bool:
         raise ValueError('core cache build configuration')
@@ -309,7 +330,7 @@ def read_core_result(path,rows):
             raise ValueError('core batch width accounting')
     measured=[r for r in jobs if not r['warmup']]
     point={k:identity[k] for k in ['users','context_capacity','prefill_chunk','input_kind','output_limit','repetitions']}
-    point.update(cache_policy=cache_policy,prefix_cache_bytes=cache_budget,
+    point.update(loop_policy=loop_policy,reasoning_policy=reasoning_policy,cache_policy=cache_policy,prefix_cache_bytes=cache_budget,
         checkpoint_policy=identity.get('checkpoint_policy','legacy'),checkpoint_parameters={key:identity.get(key,0) for key in policy_keys},
         checkpoint_flags={key:identity.get(key,False) for key in policy_flags},
         cache_retention_policy=identity.get('cache_retention_policy','lru'),checkpoint_compression=identity.get('checkpoint_compression',False),
@@ -338,6 +359,8 @@ def compare_core(a,b,compare_cache_build=False):
     p=a['configurations'][0];q=b['configurations'][0]
     for k in ['users','context_capacity','prefill_chunk','input_kind','output_limit','physical_ids_sha256','cache_policy','prefix_cache_bytes','ssd_quota_bytes','ssd_staging_bytes']:
         if p[k]!=q[k]:raise ValueError('core comparison input/settings mismatch')
+    if p['loop_policy']!=q['loop_policy']:raise ValueError('core loop policy mismatch')
+    if p['reasoning_policy']!=q['reasoning_policy']:raise ValueError('core reasoning policy mismatch')
     differences={k:{'primary':p[k],'reference':q[k]} for k in ('cache_retention_policy','checkpoint_compression','checkpoint_codec','checkpoint_policy','checkpoint_parameters','checkpoint_flags','state_format') if p[k]!=q[k]}
     if differences and not compare_cache_build:raise ValueError('core cache build mismatch; use explicit cache-build comparison')
     equal=p['output_ids']==q['output_ids'];eligible=equal and p['full_output_budget'] and q['full_output_budget']
