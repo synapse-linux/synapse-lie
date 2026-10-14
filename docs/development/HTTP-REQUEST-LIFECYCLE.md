@@ -82,6 +82,11 @@ that view without owning transport state or including the connection layout.
 lookup, background timeout, expiry and shutdown retirement on the same libuv
 loop. `server.c` supplies the timer's monotonic timestamp and initiates
 shutdown; it does not decide when to cancel or dispose a retained record.
+The lifecycle borrows the record store, retained-list head, loop, model ID and
+timeout from the transport for one operation. It no longer includes the
+private server/connection layout. The transport scans its connection list and
+pumps replay observers when the lifecycle reports a record event; this creates
+no additional record or job reference.
 It also builds the oldest-first visible Chat completion list from its owned
 record chain. The record store expires completed entries once before this walk;
 each pinned record then supplies its visibility directly. The OpenAI route
@@ -132,8 +137,8 @@ original job's event ticket or returns its output credit.
 
 This slice centralizes the event loan and cancellation transition without a
 new job scheduler, per-token callback layer or per-request heap object. The
-live pumps and stored admission use borrowed views; replay, retained-record
-lifecycle and transport still use the private server layout, so the full
+live pumps, stored admission and retained-record lifecycle use borrowed views;
+replay request pumping and transport still use the private server layout, so the full
 phase 1/2 request boundary remains open. CPU fixture tests establish
 protocol and lifetime behavior, not model quality or GPU performance.
 

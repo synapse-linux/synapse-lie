@@ -10154,3 +10154,48 @@ five-FD release SHA256 is
 Two external scans found no owned processes or KFD clients, model metadata
 was unchanged, ports were free and all five original locks were reacquired and
 released. Evidence is in `evidence/http-stored-admission-view-20261014/`.
+
+## 2026-10-14: retained-record lifecycle borrows the transport owner
+
+`stored_lifecycle.c` now takes a stack-only view of the server's record store,
+retained-list head, libuv loop, model ID and inference timeout. It no longer
+includes the private connection/server layout. `openai_connection.c`, which
+owns that layout, scans its connections when a retained record event needs to
+pump replay observers. The lifecycle still owns record references, expiry,
+background polling and retirement; the notification adds no per-token
+allocation or second record/job reference. Four HTTP modules still include
+`server_internal.h`; phase 1/2 remains open.
+
+Release and ASan/UBSan server/fixture builds and five focused HTTP CTests
+passed. Chat, Responses and tool-call integration passed directly in both
+builds. The first Release build failed with exit 2 because a stored-object
+declaration had previously arrived through the broad header; moving the
+declaration to its owning header resolved it. The exact-parent/current
+loopback witness matched status, header order and SSE frame counts for stored
+Chat, stored Responses and replay. Synthetic CPU ABBA medians were
+8662.523/8694.317 microseconds (+0.367%) for stored Chat and
+8543.151/8574.761 (+0.370%) for stored Responses. These small short-run
+differences do not establish a throughput regression. An initial CPU screen
+mistakenly archived the current commit as its own parent; it is retained and
+excluded. The corrected screen uses the actual parent `27e8a527` and source
+commit `81e15ae6`, with matching CMake feature flags.
+
+The required end-of-delivery Q2 `corpus-walk-v2` reused the exact saved
+historic/selected binaries and physical 2K/4K/6K/8K inputs, C1 AR,
+chunk2048/TG128, cache zero and ABBA order. Independent output-ID/hash review
+passed. Historic PP medians were 1558.844, 1425.035, 1419.276 and
+1416.504 tok/s; selected PP medians were 1491.319, 1354.923, 1353.000 and
+1353.285 tok/s. The selected gaps were −4.33%, −4.92%, −4.67% and −4.46%; TG
+stayed near 27.8 tok/s. Selected 8K samples were 1349.565 and 1357.006,
+back near the prior checkpoint range after its isolated 1302.623 sample. The
+source of that recurring 8K variance remains unresolved. Both saved binaries
+predate this HTTP edit, so the Q2 checkpoint documents the existing gap and
+does not attribute it to the refactor.
+
+Strong closure SHA256 is
+`23d7ce715614c103e21f93e3df78eac7bed38c2f52726c13dbf7588e9eaf54fe`;
+five-FD release SHA256 is
+`f7daeb2c133c7fa7088a338f708583a3f76288566bde686f31ea9d2176f1568e`.
+The external check passed two empty owned-process/KFD scans, unchanged model
+metadata, free ports and reacquisition/release of all five original locks.
+Evidence is in `evidence/http-stored-lifecycle-view-20261014/`.
