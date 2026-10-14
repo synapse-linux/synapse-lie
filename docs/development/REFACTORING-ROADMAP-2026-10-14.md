@@ -117,6 +117,11 @@ The OpenAI event pumps now use one owned output-state type for each request or
 choice, with one init/dispose path for accumulated text, reasoning and tool
 calls. Wire cursors and libuv handles remain with the transport. This is a
 source-ownership slice within D; the broader lifecycle contract remains open.
+The same response-state module now also owns the bounded text/reasoning append
+and completed tool-call JSON copy for both live pumps. Their Chat/Responses
+wire formatting and choice scheduling stay separate. This removes duplicated
+payload ownership rules without adding another event dispatch layer; admission
+and the broad private connection header still need their own boundary work.
 For phase 0b, the GLM serving model now owns the resolved matrix catalog used
 by both its core-facing plan snapshot and session numerical dispatch. The
 standalone session API still resolves a catalog when no admitted model owns

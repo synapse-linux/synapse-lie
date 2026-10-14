@@ -9854,3 +9854,26 @@ the change; it now returns HTTP 502 `invalid_tool_output` and increments
 SSE terminal formats. Four focused HTTP contracts pass in normal and
 ASan/UBSan builds. This repairs a protocol gap, not model quality or speed;
 the full phase-2 lifecycle remains unfinished.
+
+## 2026-10-14: one owner for live HTTP output accumulation
+
+The single- and multiple-choice OpenAI pumps now copy text, reasoning and
+completed tool calls through `src/http/response.c`. That module owns bounded
+growth and JSON references; the pumps retain SSE projection and event
+scheduling. No new per-request heap object or event dispatch layer was added.
+Focused Chat, Responses, tool-call, stored-admission and native multi-choice
+checks pass in both normal and ASan/UBSan builds. Two matched synthetic HTTP
+ABBA runs against the actual source parent, plus two same-source noise
+calibrations, show isolated latency outliers without a stable direction.
+These CPU fixtures do not measure original-weight Q2 PP/TG.
+
+The required end-of-delivery `corpus-walk-v2` used the unchanged saved Q2
+binary pair and physical 2K/4K/6K/8K corpus. Selected PP medians are
+1490.139, 1342.147, 1353.401 and 1349.752 tok/s respectively. The 8K
+selected arms agree within 0.1 tok/s. The first historical arm suffered
+70–227% cross-arm PP drift against its matching final arm, so the
+historical-versus-selected deltas are deliberately invalidated. This run
+monitors the Q2 reference but cannot attribute a throughput change to this
+HTTP-only source edit. Independent artifact review, strong closure, five-FD
+release and external empty-KFD/two-scan verification passed; the raw evidence
+is under `evidence/http-output-reducer-20261014/`.
