@@ -154,3 +154,15 @@ lowest-rank/leftmost BPE merge loop to the LIE GGUF metadata API. Adjacent symbo
 ranges replace per-merge allocations; no ranks, IDs or normalized bytes change.
 Allocation/invalid metadata errors return statuses instead of exiting the host.
 The tokenizer is a shared C17 library; HTTP executor binding is pending.
+
+`kernels/cuda/ds4_spark_gdn_scan.cuh` adapts `gdn_scan` and its row policy:
+128 threads per CTA, one state row per warp for T<=8 and four for T>8,
+four contiguous key columns per lane and XOR reductions. The shared core
+`lie_cuda_gdn_prefill` selects it for GGUF-tiled convention when the internal
+`LIE_DS4_GDN_SCAN_CANDIDATE` build candidate is enabled. Default remains OFF.
+LIE lends separate prepared F32 Q/K and gates, BF16 V/Y, and out-of-place
+F32 state. Its existing front/back kernels, BF16 boundaries, guard and
+`--fmad=false` contract remain; this is not full F32 DS4 pipeline parity.
+No temporary allocation or host synchronization is introduced. Decode keeps
+its fused implementation. GPU compilation, numeric qualification and complete
+fixed2048 performance comparison of this candidate remain pending.

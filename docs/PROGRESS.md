@@ -2,6 +2,26 @@
 
 # Development progress
 
+## SP16 residual GDN scan import — October 14, 2026
+
+Imported the pinned DS4 `gdn_scan` warp/state mapping into
+`kernels/cuda/ds4_spark_gdn_scan.cuh`, connected to the common core's
+`lie_cuda_gdn_prefill` behind the OFF-by-default internal
+`LIE_DS4_GDN_SCAN_CANDIDATE`. It uses existing admitted Q/K/V/gate/Y/state
+loans, preserves out-of-place state and the guard, and allocates nothing.
+The DS4 one/four-row-per-warp policy crosses at T=8; the existing GPU fixture
+now includes both8 and9 rows. No GPU check has run for this import yet.
+
+This preserves LIE's BF16 V/output boundaries and existing front/back stages;
+it does not claim DS4 F32 pipeline parity. FMA contraction remains disabled.
+The existing TensorFold source-fidelity regression passes, including its eight
+mutation counterexamples, after keeping the new include outside the preserved
+body. The initial source-check failure and corrected receipt are retained in
+`evidence/qwen38-ds4-gdn-scan-20261014-r1/`. This is source validation only;
+CUDA build/numerical/model/performance acceptance remain pending. Decode's
+fused chain is unchanged and still requires a separate source adaptation.
+No SP item closes, and no performance result is claimed for this candidate.
+
 ## SP11/SP18 joined projection integration correction — October 14, 2026
 
 The r19 original-model functional window stopped on its first C1 prefill with

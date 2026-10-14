@@ -149,7 +149,7 @@ int main(int argc,char **argv) {
     else if(argc!=1) {fprintf(stderr,"Usage: %s [--gguf-tiled]\n",argv[0]);return 2;}
     printf("GDN weight convention: %s\n",convention?"gguf-tiled-folded-a":"tensorfold-grouped-a-log");
     cudaStream_t stream;CUDA(cudaStreamCreateWithFlags(&stream,cudaStreamNonBlocking));lie_cuda_gdn_launch launch;lie_error e={0};ok(lie_cuda_gdn_prepare(&launch,&e),&e);
-    const unsigned rows[]={1,2,7,33,65};
+    const unsigned rows[]={1,2,7,8,9,33,65};
     for (unsigned nv=24;nv<=48;nv+=24) for (unsigned mode=0;mode<2;++mode) for (unsigned i=0;i<sizeof(rows)/sizeof(*rows);++i) run(nv,rows[i],mode,launch,stream);
     CUDA(cudaStreamDestroy(stream));puts("DeltaNet synthetic GPU checks: PASS");return 0;
 }

@@ -149,12 +149,18 @@ __global__ void __launch_bounds__(2 * ROWS) chain_kernel(
 }
 
 } // namespace
+#ifdef LIE_DS4_GDN_SCAN_CANDIDATE
+#include "ds4_spark_gdn_scan.cuh"
+#endif
 template <int ROWS,bool GUARDED> static void launch(const lie_cuda_gdn_args *a,lie_cuda_span guard) {
     chain_kernel<float,ROWS,32,GUARDED><<<dim3(a->nv,128/ROWS),2*ROWS,0,gs(a)>>>(gp<float>(a,LIE_GDN_Q),gp<float>(a,LIE_GDN_K),
         gp<__nv_bfloat16>(a,LIE_GDN_V),gp<float>(a,LIE_GDN_G),gp<float>(a,LIE_GDN_BETA),gp<float>(a,LIE_GDN_STATE_IN),
         gp<float>(a,LIE_GDN_STATE_OUT),gp<__nv_bfloat16>(a,LIE_GDN_Y),a->rows,a->nk,a->nv,(const unsigned*)guard.data,a->convention);
 }
 extern "C" lie_status lie_cuda_gdn_prefill(const lie_cuda_gdn_args *a,lie_cuda_span guard,lie_error *e) {
+#ifdef LIE_DS4_GDN_SCAN_CANDIDATE
+    if(a->convention==LIE_GDN_GGUF_TILED)return lie_ds4_gdn::enqueue(a,guard,e);
+#endif
     if(guard.data) { if(a->nv>=a->launch.sms)launch<128,true>(a,guard);else launch<64,true>(a,guard); }
     else { if(a->nv>=a->launch.sms)launch<128,false>(a,guard);else launch<64,false>(a,guard); }
     return gr(cudaGetLastError(),e);
