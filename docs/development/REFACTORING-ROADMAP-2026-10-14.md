@@ -199,6 +199,13 @@ this slice alone does not complete phase 0b.
 The native core bench reporter also refuses comparisons with different
 admitted plan views. Historical pairs without the new field remain readable.
 
+The next phase 1 slice moves stored Chat/Responses routes, including replay,
+history, metadata and cancellation, into `src/http/openai_stored.c`.
+`openai.c` is now a short top-level dispatcher. Both modules still borrow the
+broad private HTTP layout; admission and replay ownership must be narrowed
+before phase 1/2 is complete. Synthetic host and sanitizer HTTP fixtures
+pass; no model throughput is inferred from the source split.
+
 Actuator's telemetry projections, publication and metric registration now
 reside in `src/http/telemetry.c`, rather than the libuv transport file. The
 module now owns a single mutable telemetry state and receives typed response,

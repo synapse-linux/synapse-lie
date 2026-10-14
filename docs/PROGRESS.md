@@ -1,6 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Stored OpenAI routes separated — October 14, 2026
+
+`src/http/openai_stored.c` now owns Chat/Responses retrieval, replay,
+cancellation, history, metadata, deletion and listing routes. `openai.c`
+selects top-level model and submission routes, then delegates stored-object
+URLs to that module. The transport still owns the connection and libuv
+handles; this split adds no per-request allocation or dispatch in the token
+loop. The stored-route module still borrows the broad private HTTP layout,
+so narrowing that interface and unifying admission/replay lifecycle remain
+open roadmap work.
+
+Synthetic Responses, tool and serving HTTP fixtures pass on the host; the
+Responses fixture also passes under ASan/UBSan. No model or GPU benchmark was
+run, and this source split makes no throughput claim.
+
 ## OpenAI steering separated from HTTP transport — October 14, 2026
 
 The optional `dir_steering_plan` parser and retained-choice steering endpoint
