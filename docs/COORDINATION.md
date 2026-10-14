@@ -1,5 +1,15 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark HC quality r46 retired — October 14, 2026
+
+Plan36cd90edbe5414d4192bae7ee985895257d911f14c897960c0f170a543bfb059
+builds source6080d770 with HC phase masks0/1 and completes six fixed-continuation
+score runs (prefix2048/chunk2048/continuation512), without throughput tests.
+Runner0/postflight0/local analysis0. Evidence collected and hash-recorded;
+two scans show owned processes/containers absent, no compute clients, original
+lease released and model stat unchanged. No .156/.157 access, model file
+conversion/hash, deployment, tuning or future reservation.
+
 ## Dedicated Spark HC inject r44 retired — October 14, 2026
 
 Pland5be4b54a67f161ec33ea0c42ffcd9d52073d986cc3ad0d84c4738a5f36265ba

@@ -1,0 +1,27 @@
+{
+  "scans": [
+    {
+      "owned_live": [],
+      "owned_containers": [],
+      "compute_clients": [],
+      "model_stat_dev_ino_size": [
+        66306,
+        34742053,
+        147207127040
+      ],
+      "lease_available": true
+    },
+    {
+      "owned_live": [],
+      "owned_containers": [],
+      "compute_clients": [],
+      "model_stat_dev_ino_size": [
+        66306,
+        34742053,
+        147207127040
+      ],
+      "lease_available": true
+    }
+  ],
+  "released": true
+}

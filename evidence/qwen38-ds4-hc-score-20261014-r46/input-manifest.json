@@ -1,0 +1,35 @@
+[
+  {
+    "case": 0,
+    "source": "third_party/ds4-spark-top5/reference/QWEN38_FLASH_NEXT.md",
+    "source_sha256": "e2694391209c3eff4617683a7cdffb97be5494ac30dd093ac228ae3e3d2cfa69",
+    "tokenizer_sha256": "0997f410c57a1f4e53b09e4be8f4a172d90edd9564368fb0847030937229b9f3",
+    "start_token": 0,
+    "prefix": 2048,
+    "continuation": 512,
+    "ids_sha256": "267eb23a12ec84ff2390cf407d3c86f02a660e83ca3397bda29d5e587c25e842",
+    "origin": "independent pinned upstream text; not model-generated"
+  },
+  {
+    "case": 1,
+    "source": "third_party/ds4-spark-top5/reference/ds4_engram.c",
+    "source_sha256": "d812c2b81645a5e47001452dcbf613c64c254a8bbb43f694125d3a94f3531b6c",
+    "tokenizer_sha256": "0997f410c57a1f4e53b09e4be8f4a172d90edd9564368fb0847030937229b9f3",
+    "start_token": 0,
+    "prefix": 2048,
+    "continuation": 512,
+    "ids_sha256": "7b988d3e5c75b3a40013e9e57a8712c6c350ff365d0e80104a05452dd2beb791",
+    "origin": "independent pinned upstream text; not model-generated"
+  },
+  {
+    "case": 2,
+    "source": "third_party/ds4-spark-top5/reference/qwen4_retype_dense.py",
+    "source_sha256": "ef2ac0d283a4bfd3b48fd9028380f1ada9cee2ae6c798a6f065390e6f7a4fdf8",
+    "tokenizer_sha256": "0997f410c57a1f4e53b09e4be8f4a172d90edd9564368fb0847030937229b9f3",
+    "start_token": 0,
+    "prefix": 2048,
+    "continuation": 512,
+    "ids_sha256": "bf8305e1cd14fe2d445fb800c9ca1cd8841687032acd3035badebc5bef0b7679",
+    "origin": "independent pinned upstream text; not model-generated"
+  }
+]
