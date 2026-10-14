@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: MIT */
-#include "server_internal.h"
+#include "url.h"
 
 static int hex(char c) {
     if (c >= '0' && c <= '9') return c - '0';

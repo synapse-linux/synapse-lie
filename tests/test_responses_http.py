@@ -38,6 +38,8 @@ def main():
                     except OSError: pass
                     assert time.monotonic()<deadline
                     time.sleep(.01)
+                code,body=exchange(a,'/v1/models/cpu-test-fixture')
+                assert code==200 and json.loads(body)['id']=='cpu-test-fixture',body
                 base={'model':'cpu-test-fixture','input':'hello','max_output_tokens':32,'store':False}
                 code,body=exchange(a,'/v1/responses',base)
                 assert code==200,body

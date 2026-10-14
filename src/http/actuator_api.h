@@ -6,6 +6,7 @@
 #include "lie/metrics.h"
 #include "lie/worker.h"
 #include "telemetry.h"
+#include "url.h"
 #include <json-c/json.h>
 #include <stddef.h>
 #include <stdbool.h>
@@ -31,7 +32,6 @@ char *lie_http_json_text(json_object *j);
 void lie_http_respond(connection *c, int code, const char *type, const char *body);
 void lie_http_error_detail(connection *c, int code, const char *key, const char *message);
 void lie_http_error_response(connection *c, int code, const char *key);
-bool lie_http_decode_component(char *value);
 bool lie_http_backend_ready(server *s);
 void lie_http_route_actuator(connection *c, char *query);
 

@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## OpenAI route borrows a narrow transport view — October 14, 2026
+
+`src/http/openai.c` no longer includes the private libuv/server layout. A
+stack-only borrowed route view supplies URL, method and model ID; model
+readiness and the core model snapshot are queried only on `/v1/models` routes.
+`src/http/url.c` now has an independent C17 header. Connection ownership and
+submission remain in the transport bridge, with no new per-request allocation
+or per-token callback. Stored routes, admission, wire projection and event
+delivery still use the broad private header, so its removal is unfinished.
+
+Focused no-model and original-protocol synthetic HTTP fixtures pass on the
+host. The Responses fixture, including positive model detail and stored replay,
+passes under ASan/UBSan. No original-weight or GPU benchmark was run.
+
 ## OpenAI admission separated from libuv transport — October 14, 2026
 
 `src/http/openai_admission.c` now parses Chat/Responses input, resolves

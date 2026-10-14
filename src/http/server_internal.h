@@ -124,6 +124,4 @@ bool lie_http_backend_ready(server *s);
 void lie_http_pump_replay(connection *c);
 void lie_http_pump_job(connection *c);
 void lie_http_submit_chat(connection *c);
-bool lie_http_decode_component(char *value);
-void lie_http_route_openai(connection *c, char *query);
 #endif

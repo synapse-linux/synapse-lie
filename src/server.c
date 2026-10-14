@@ -11,6 +11,7 @@
 #include "http/server_internal.h"
 #include "http/event_delivery.h"
 #include "http/openai_admission.h"
+#include "http/openai_route_api.h"
 #include "http/stored_lifecycle.h"
 #include "http/output_policy.h"
 #include "http/actuator_api.h"

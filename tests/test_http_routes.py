@@ -68,6 +68,7 @@ def main(server):
         assert get(api, "/actuator")[0] == 404
         assert get(management, "/v1/models")[0] == 404
         assert get(api, "/v1/models")[0] == 200
+        assert get(api, "/v1/models/cpu-test-fixture")[0] == 404
     finally:
         if process.poll() is None:
             process.terminate()
