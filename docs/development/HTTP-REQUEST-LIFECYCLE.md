@@ -19,7 +19,9 @@ the pump and keeps connection writes and closure.
 submission. `src/http/stored_admission.c` owns optional record preparation,
 job attachment and rollback. `server.c` owns connection libuv handles,
 response buffers and the timing of
-writes. `src/http/stored_lifecycle.c` owns the retained record's event poll,
+writes. `src/http/response.c` owns shared status/header/error projection and
+final response assembly, while borrowing the connection during that call.
+`src/http/stored_lifecycle.c` owns the retained record's event poll,
 lookup and retirement on the same libuv loop. It lends a stack-only
 record/JSON/model view to the stored OpenAI wire projector for each response.
 The live wire bridge likewise lends a stack-only view to the live JSON/SSE

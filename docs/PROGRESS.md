@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## HTTP response projection has one shared source module — October 14, 2026
+
+`src/http/response.c` now owns the shared HTTP status reason, JSON error body,
+header formatting, bounded text append and final response assembly used by
+OpenAI and Actuator. `server.c` still owns libuv writes, connection closure and
+response timing. The moved bodies match their previous source; protocol and
+ownership behavior are unchanged. The new module still borrows the private
+connection layout, so the opaque transport boundary remains open.
+
+The full host build passes. Focused HTTP, OpenAI, metrics, semantic, stored and
+reactive tests pass 26/26 in normal and ASan/UBSan builds. The older
+`core-semantic-events` failure reproduced on clean `develop` is excluded.
+No model/GPU or HTTP latency measurement was made for this source split.
+
 ## Core job submission has one source owner — October 14, 2026
 
 `src/core_submit.c` now owns client-side request copying, job allocation,

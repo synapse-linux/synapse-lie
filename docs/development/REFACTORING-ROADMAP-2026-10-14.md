@@ -276,6 +276,11 @@ now receives a narrow synchronous borrowed view through
 the private `server` layout. The remaining OpenAI and request-lifecycle modules
 still use `server_internal.h`, so shrinking that header remains open.
 
+Shared response and error projection now lives in `src/http/response.c` for
+OpenAI and Actuator. `server.c` retains libuv writes and connection retirement.
+The response module still borrows the private connection layout; this is a
+source-owner split, not the final opaque HTTP transport interface.
+
 Documentation and offline conversion recipes can be reconciled separately;
 they do not establish support for a new model family. The GLM merge was
 separately requested and completed; the source review alone grants no GPU
