@@ -734,6 +734,7 @@ set(LIE_SERVER_HTTP_SOURCES
   src/http/openai_admission_bridge.c
   src/http/openai_request_options.c
   src/http/openai_stored.c
+  src/http/openai_stored_metadata.c
   src/http/openai_steering.c
   src/http/openai_steering_wire.c
   src/http/openai_steering_parse.c

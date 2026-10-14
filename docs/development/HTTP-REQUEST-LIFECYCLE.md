@@ -64,6 +64,9 @@ steering capability and retained job references to `openai_steering.c`.
 That module no longer includes the private connection/server layout. The
 route and record store still own those references; the view never retains
 them or creates a second job owner.
+`openai_stored_metadata.c` validates the stored Chat metadata update body and
+returns an owned JSON metadata reference. The route applies it through the
+stored lifecycle owner and retains only HTTP status and response projection.
 `src/http/openai_replay.c` owns the replay event cursor and Responses SSE
 projection. Its state is embedded in the observing connection; the transport
 still owns writes and closure. Replay reads the journal and never acquires the

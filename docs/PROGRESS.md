@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Stored metadata parsing has a separate owner — October 14, 2026
+
+The stored Chat metadata update route delegates its JSON shape and field
+validation to `openai_stored_metadata.c`. The parser returns one owned metadata
+reference; the route applies it through the existing stored lifecycle and
+projects the same HTTP response. An invalid non-string value returns the
+existing `invalid_metadata` error and leaves the prior metadata readable.
+This removes protocol validation from the route without adding work to the
+token/event path. Four focused HTTP contracts pass in Release and ASan/UBSan,
+including the new invalid-update/readback case. Actual build and test exits,
+including initial blocked sandbox attempts, are retained in local
+`evidence/stored-metadata-parser-20261014/validation.json`. This is the first
+source slice since the matched `corpus-walk-v2` checkpoint below.
+
 ## Matched checkpoint after stored replay and cancellation refactor — October 14, 2026
 
 The checkpoint again uses the authoritative historical `corpus-walk-v2`:

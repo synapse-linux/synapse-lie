@@ -1021,6 +1021,16 @@ int main(int argc, char **argv) {
                   "updated"),
           "metadata update");
   json_object_put(j);
+  j = json_transfer(api, path, "POST", "{\"metadata\":{\"task\":7}}", 400);
+  require(!strcmp(json_object_get_string(field(field(j, "error"), "code")),
+                  "invalid_metadata"),
+          "invalid metadata value");
+  json_object_put(j);
+  j = json_transfer(api, path, "GET", NULL, 200);
+  require(!strcmp(json_object_get_string(field(field(j, "metadata"), "task")),
+                  "updated"),
+          "invalid metadata preserves stored value");
+  json_object_put(j);
   j = json_transfer(
       api,
       "/chat/"

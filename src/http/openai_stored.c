@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "openai_stored.h"
+#include "openai_stored_metadata.h"
 #include "openai_steering.h"
 #include "server_internal.h"
 #include "stored_lifecycle.h"
@@ -158,31 +159,14 @@ bool lie_http_route_openai_stored(connection *c, char *query) {
       return true;
     }
     if (!responses && !*tail && c->parser.method == HTTP_POST && !query) {
-      bool valid = false;
-      json_object *j = lie_json_parse(c->body, c->body_size, &valid),
-                  *metadata = NULL;
-      if (!valid || !json_object_is_type(j, json_type_object) ||
-          json_object_object_length(j) != 1 ||
-          !json_object_object_get_ex(j, "metadata", &metadata) ||
-          !json_object_is_type(metadata, json_type_object) ||
-          json_object_object_length(metadata) > 16) {
-        json_object_put(j);
-        lie_http_error_response(c, 400, "invalid_metadata");
-        return true;
-      }
-      bool ok = true;
-      json_object_object_foreach(metadata, k, v) {
-        if (strlen(k) > 64 || !lie_json_text(v) ||
-            json_object_get_string_len(v) > 512)
-          ok = false;
-      }
-      if (!ok) {
-        json_object_put(j);
+      json_object *metadata =
+          lie_http_stored_metadata_parse(c->body, c->body_size);
+      if (!metadata) {
         lie_http_error_response(c, 400, "invalid_metadata");
         return true;
       }
       lie_http_stored_set_metadata(r, metadata);
-      json_object_put(j);
+      json_object_put(metadata);
       char *body = lie_http_json_text(lie_http_stored_object(r));
       lie_http_respond(c, 200, "application/json", body);
       free(body);
