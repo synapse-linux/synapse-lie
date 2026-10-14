@@ -42,6 +42,10 @@ options to stored admission or releases them before reporting failure.
 writes. `src/http/response.c` owns shared status/header/error projection and
 final response assembly from data-only arguments. `server.c` performs the
 transport handoff, optional live-wire decoration and write.
+It also owns the first SSE write and its HTTP 200 publication for one-choice
+Chat/Responses, multiple-choice Chat and retained replay. Their event payloads
+remain with the respective OpenAI projectors. The existing `nosniff` header
+on one-choice output, absent on the other two paths, remains unchanged.
 `src/http/openai_connection.c` constructs borrowed OpenAI route/model views
 from the connection, while `src/http/openai.c` retains route selection.
 `request_lifecycle.c` submits the selected Chat or Responses request and owns
@@ -91,6 +95,7 @@ original job's event ticket or returns its output credit.
 | Retained record transaction | Stored admission | Prepare and charge the optional record before core submission; attach the admitted job after submission. On refusal, remove the record from the store and release the connection reference. If attachment fails, cancel and release the admitted job before rollback. |
 | Event acquisition | HTTP event delivery | `next` borrows at most one nonterminal ticket. A retained first choice goes through `lie_record_next`; other choices use the job stream. The loan does not retain a job or record reference. |
 | Buffered or written output | HTTP transport | A streamed event keeps its ticket until the libuv write completes. A buffered event releases its ticket after the bytes are copied. |
+| First SSE response | HTTP transport | Consume the first owned event payload, construct the existing route-specific header, record HTTP 200 once and queue one libuv write. A failed allocation closes before publication. |
 | Output accumulation | HTTP response state | One state per request or choice owns copied text, reasoning and completed tool-call JSON. Both live pumps use the same bounded append and JSON ownership rules; transport retains SSE formatting and libuv writes. |
 | Credit return | HTTP event delivery | Release returns the ticket once and requests the consumed token count. A closing foreground requests no more credit; an attached background record may continue. |
 | Terminal event | Core job and record | `TURN_END` carries final job information but no borrowed ticket. The transport formats the terminal JSON or SSE response. |

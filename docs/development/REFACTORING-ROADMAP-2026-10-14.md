@@ -122,6 +122,11 @@ and completed tool-call JSON copy for both live pumps. Their Chat/Responses
 wire formatting and choice scheduling stay separate. This removes duplicated
 payload ownership rules without adding another event dispatch layer; admission
 and the broad private connection header still need their own boundary work.
+The transport now also publishes the first SSE header/write for one-choice,
+multiple-choice and retained replay through one operation. A matched
+parent/current synthetic witness checks status, header order and frame counts
+for all four routes. This consolidates a request transition, while their event
+projectors and the wider connection layout remain separate work.
 For phase 0b, the GLM serving model now owns the resolved matrix catalog used
 by both its core-facing plan snapshot and session numerical dispatch. The
 standalone session API still resolves a catalog when no admitted model owns

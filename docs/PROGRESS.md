@@ -9877,3 +9877,26 @@ monitors the Q2 reference but cannot attribute a throughput change to this
 HTTP-only source edit. Independent artifact review, strong closure, five-FD
 release and external empty-KFD/two-scan verification passed; the raw evidence
 is under `evidence/http-output-reducer-20261014/`.
+
+## 2026-10-14: transport owns first SSE response publication
+
+`server.c` now constructs and queues the first HTTP 200 SSE write for Chat
+single-choice, Chat multiple-choice and retained replay. Each route still
+creates its own event payload. A matched parent/current loopback witness found
+identical status, ordered headers and frame counts across those routes and
+Responses. The existing `nosniff` header remains present only on single-choice
+and Responses output. Five focused CTest contracts and three Python HTTP
+integration checks pass in both normal and ASan/UBSan builds. Matched synthetic
+CPU ABBA latency changes were below 1% and within observed noise.
+
+The end-of-delivery saved-binary `corpus-walk-v2` repeated the same physical
+2K/4K/6K/8K Q2 input in C1 AR with ABBA order. The historical PP medians are
+1557.505, 1409.789, 1418.563 and 1412.860 tok/s; selected medians are
+1492.109, 1354.045, 1350.842 and 1338.515 tok/s. The paired PP gaps are
+−4.20%, −3.95%, −4.77% and −5.26%, with within-arm drift below 2%; TG is
+about 27.8 tok/s on both binaries. This is a stable comparison of the saved
+Q2 binaries, which predate the HTTP source edit. It does not attribute the PP
+gap to this SSE refactor. Independent review, strong closure, five-FD release
+and two external empty-KFD/owned-process scans passed. Evidence is under
+`evidence/http-stream-begin-20261014/`. The wider HTTP admission and connection
+layout refactor remains open.
