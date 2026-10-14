@@ -210,10 +210,55 @@ static void catalog_roles_and_phases(void) {
     CHECK(!catalog.kda_qkv_grouped);
     CHECK(catalog.plans[1][LIE_GLM53_HC_ATTN_FN].variant==GLM53_MATRIX_GENERIC);
 }
+static void batched_prefill_routes(void) {
+    lie_gguf_tensor t=tensor(GLM53_GGUF_Q8_0,2,4096,8192,0);
+    lie_glm53_batch_matrix_request request={
+        .tensor=&t,.role=LIE_GLM53_KDA_Q,.tokens=1024,
+        .q8_recon_enabled=true,.bf16_matrix_enabled=true,
+        .router_matrix_enabled=true};
+    CHECK(lie_glm53_batch_matrix_route_make(&request)==GLM53_BATCH_Q8_RECON);
+    request.tokens=1023;
+    CHECK(lie_glm53_batch_matrix_route_make(&request)==GLM53_BATCH_Q8_DENSE);
+    request.tokens=1024;t.ne[1]=4096;
+    CHECK(lie_glm53_batch_matrix_route_make(&request)==GLM53_BATCH_Q8_DENSE);
+    t.ne[0]=8192;
+    CHECK(lie_glm53_batch_matrix_route_make(&request)==GLM53_BATCH_Q8_RECON);
+    request.q8_recon_enabled=false;
+    CHECK(lie_glm53_batch_matrix_route_make(&request)==GLM53_BATCH_Q8_DENSE);
+    request.unique=true;
+    CHECK(lie_glm53_batch_matrix_route_make(&request)==GLM53_BATCH_QWEN_MMQ);
+    request.unique=false;t=tensor(GLM53_GGUF_Q2_K,3,4096,2048,288);
+    request.routed=true;
+    CHECK(lie_glm53_batch_matrix_route_make(&request)==GLM53_BATCH_QWEN_MMQ);
+    t.ne[2]=287;
+    CHECK(lie_glm53_batch_matrix_route_make(&request)==GLM53_BATCH_INVALID_BANK);
+    t.ne[2]=288;request.routed=false;
+    CHECK(lie_glm53_batch_matrix_route_make(&request)==GLM53_BATCH_INVALID_BANK);
+    t=tensor(GLM53_GGUF_Q4_K,2,4096,8192,0);
+    CHECK(lie_glm53_batch_matrix_route_make(&request)==GLM53_BATCH_QWEN_MMQ);
+    t.type=GLM53_GGUF_IQ2_XXS;
+    CHECK(lie_glm53_batch_matrix_route_make(&request)==GLM53_BATCH_QWEN_MMQ);
+    t=tensor(GLM53_GGUF_BF16,2,16384,24,0);
+    request.tokens=31;
+    CHECK(lie_glm53_batch_matrix_route_make(&request)==GLM53_BATCH_BF16_DIRECT);
+    request.tokens=32;
+    CHECK(lie_glm53_batch_matrix_route_make(&request)==GLM53_BATCH_BF16_MATRIX);
+    request.bf16_matrix_enabled=false;
+    CHECK(lie_glm53_batch_matrix_route_make(&request)==GLM53_BATCH_BF16_DIRECT);
+    t=tensor(0,2,4096,288,0);request.role=LIE_GLM53_FFN_GATE_INP;
+    CHECK(lie_glm53_batch_matrix_route_make(&request)==GLM53_BATCH_ROUTER_MATRIX);
+    request.router_matrix_enabled=false;
+    CHECK(lie_glm53_batch_matrix_route_make(&request)==GLM53_BATCH_ROUTER_DIRECT);
+    request.role=LIE_GLM53_KDA_Q;
+    CHECK(lie_glm53_batch_matrix_route_make(&request)==GLM53_BATCH_UNSUPPORTED);
+    request.tensor=NULL;
+    CHECK(lie_glm53_batch_matrix_route_make(&request)==GLM53_BATCH_UNSUPPORTED);
+}
 int main(void) {
     single_paths();paired_paths();kda_actual_types();
     kda_lowrank_group_actual_types();specialized_decode();
     catalog_roles_and_phases();
+    batched_prefill_routes();
     printf("GLM matrix selection fixture: %u checks pass; no GPU or model forward\n",checks);
     return 0;
 }

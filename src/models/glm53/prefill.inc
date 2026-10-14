@@ -9,10 +9,13 @@ static lie_status batch_matrix(lie_glm53_session *s,unsigned layer,
     if(!t || t->rank<2 || t->rank>3)
         return fail(e,LIE_BACKEND_FAILED,"Missing Flash batched matrix binding");
     const buffer *w=layer==LIE_GLM53_GLOBAL_LAYER?s->global[role]:s->weights[layer][role];
+    const lie_glm53_batch_matrix_request request={
+        t,role,tokens,routed!=0,unique!=0,
+        LIE_GLM53_Q8_RECON_HGEMM,LIE_GLM53_BF16_MATRIX,LIE_GLM53_ROUTER_MATRIX};
+    const lie_glm53_batch_matrix_route route=
+        lie_glm53_batch_matrix_route_make(&request);
 #if LIE_GLM53_Q8_RECON_HGEMM
-    if(t->type==8 && !routed && !unique && t->rank==2 && tokens>=1024 &&
-       ((t->ne[0]==4096 && t->ne[1]==8192) ||
-        (t->ne[0]==8192 && t->ne[1]==4096))) {
+    if(route==GLM53_BATCH_Q8_RECON) {
         lie_glm53_q8_recon_plan recon;
         lie_status status=lie_glm53_q8_recon_plan_make((uint32_t)t->ne[0],
             (uint32_t)t->ne[1],tokens,&recon,e);
@@ -23,7 +26,7 @@ static lie_status batch_matrix(lie_glm53_session *s,unsigned layer,
             s->batch[GB_EXPERT],e);
     }
 #endif
-    if(t->type==8 && !routed && !unique && t->rank==2) {
+    if(route==GLM53_BATCH_Q8_DENSE) {
         lie_glm53_dense_plan p;
         lie_status status=lie_glm53_dense_plan_make((uint32_t)t->ne[0],
             (uint32_t)t->ne[1],tokens,&p,e);
@@ -33,9 +36,7 @@ static lie_status batch_matrix(lie_glm53_session *s,unsigned layer,
         const lie_glm53_dense_projection group={out,w};
         return lie_glm53_gpu_qwen_dense(s->gpu,&p,s->batch[GB_SCRATCH],x,&group,1,e);
     }
-    if((t->type==8 || t->type==10 || t->type==12 || t->type==16) && !(t->ne[0]%256)) {
-        if((routed && (t->rank!=3 || t->ne[2]!=288)) || (!routed && t->rank!=2))
-            return fail(e,LIE_BACKEND_FAILED,"Unexpected Flash batched matrix banks");
+    if(route==GLM53_BATCH_QWEN_MMQ) {
         lie_glm53_mmq_plan p;
         lie_status status=lie_glm53_mmq_plan_make(t->type,(uint32_t)t->ne[0],
             (uint32_t)t->ne[1],tokens,routed?288:1,routed?8:1,
@@ -50,11 +51,13 @@ static lie_status batch_matrix(lie_glm53_session *s,unsigned layer,
         return lie_glm53_gpu_qwen_mmq(s->gpu,&p,out,s->batch[GB_SCRATCH],w,x,
             NULL,e);
     }
-    if(routed || unique || t->rank!=2)
+    if(route==GLM53_BATCH_INVALID_BANK)
+        return fail(e,LIE_BACKEND_FAILED,"Unexpected Flash batched matrix banks");
+    if(route==GLM53_BATCH_UNSUPPORTED)
         return fail(e,LIE_UNSUPPORTED,"Unsupported Flash batched fallback projection");
-    if(t->type==30) {
+    if(route==GLM53_BATCH_BF16_MATRIX || route==GLM53_BATCH_BF16_DIRECT) {
 #if LIE_GLM53_BF16_MATRIX
-        if(tokens>=32)
+        if(route==GLM53_BATCH_BF16_MATRIX)
             return lie_glm53_gpu_bf16_matrix(s->gpu,out,w,(uint32_t)t->ne[0],
                 (uint32_t)t->ne[1],x,tokens,e);
 #endif
@@ -62,9 +65,10 @@ static lie_status batch_matrix(lie_glm53_session *s,unsigned layer,
             (uint32_t)t->ne[1],x,tokens,e);
     }
     /* Keep the F32 router's original tree and activation precision. */
-    if(t->type==0 && role==LIE_GLM53_FFN_GATE_INP && t->ne[0]==4096 && t->ne[1]==288) {
+    if(route==GLM53_BATCH_ROUTER_MATRIX ||
+       route==GLM53_BATCH_ROUTER_DIRECT) {
 #if LIE_GLM53_ROUTER_MATRIX
-        if(tokens>=32)
+        if(route==GLM53_BATCH_ROUTER_MATRIX)
             return lie_glm53_gpu_router_matrix(s->gpu,out,w,(uint32_t)t->ne[0],
                 (uint32_t)t->ne[1],x,tokens,e);
 #endif

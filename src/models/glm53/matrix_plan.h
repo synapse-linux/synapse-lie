@@ -62,6 +62,27 @@ typedef struct {
     bool kda_qkv_grouped;
 } lie_glm53_matrix_catalog;
 
+/* The batched prefill graph resolves a coarse numerical route before calling
+ * its existing operator planner and HIP launcher. This is not a GPU witness. */
+typedef enum {
+    GLM53_BATCH_Q8_RECON,
+    GLM53_BATCH_Q8_DENSE,
+    GLM53_BATCH_QWEN_MMQ,
+    GLM53_BATCH_BF16_MATRIX,
+    GLM53_BATCH_BF16_DIRECT,
+    GLM53_BATCH_ROUTER_MATRIX,
+    GLM53_BATCH_ROUTER_DIRECT,
+    GLM53_BATCH_INVALID_BANK,
+    GLM53_BATCH_UNSUPPORTED
+} lie_glm53_batch_matrix_route;
+typedef struct {
+    const lie_gguf_tensor *tensor;
+    lie_glm53_role role;
+    uint32_t tokens;
+    bool routed, unique;
+    bool q8_recon_enabled, bf16_matrix_enabled, router_matrix_enabled;
+} lie_glm53_batch_matrix_request;
+
 /* Pure C17 planning: no allocation, payload read, GPU access or launch.
  * A valid but unsupported fast path resolves to the existing generic kernel.
  * Invalid binding geometry is an error and leaves the output unchanged. */
@@ -90,6 +111,8 @@ lie_status lie_glm53_matrix_catalog_make(
     const lie_glm53_matrix_profile *,lie_glm53_matrix_catalog *,lie_error *);
 lie_status lie_glm53_matrix_catalog_from_model(const lie_glm53_model *,
     const lie_glm53_matrix_profile *,lie_glm53_matrix_catalog *,lie_error *);
+lie_glm53_batch_matrix_route lie_glm53_batch_matrix_route_make(
+    const lie_glm53_batch_matrix_request *);
 #ifdef __cplusplus
 }
 #endif

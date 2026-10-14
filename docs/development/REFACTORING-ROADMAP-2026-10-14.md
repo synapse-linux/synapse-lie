@@ -292,6 +292,11 @@ one C17 type/shape rule. The session evaluates it once per admitted layer and
 uses the cached result when decoding; the separate-projection fallback stays
 in place. This adds a CPU-tested binding rule without qualifying an original-
 model GPU launch or completing the remaining numerical selection contract.
+The GLM batched prefill graph now resolves its single-matrix numerical family
+through a typed C17 rule covering Q8 reconstruction/dense, Qwen MMQ, BF16 and
+F32 router. The existing operator planners still enforce scratch bounds and
+the HIP launches are unchanged. Paired projections, full plan publication and
+an original-model path witness remain open.
 
 The role/phase planner is now a pure C17 catalog builder consumed by the GLM
 session and provider. It accepts admitted role tensors and one compiled profile.

@@ -1,6 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## GLM batched matrix dispatch has a typed route selector — October 14, 2026
+
+The GLM prefill graph now asks one C17 resolver which numerical family to
+use for a bound tensor: Q8 reconstruction, Q8 dense, Qwen MMQ, BF16 direct
+or matrix, and F32 router direct or matrix. The resolver combines actual
+GGUF type and dimensions, role, routed/unique state, chunk tokens and
+compiled feature flags. The graph retains the existing operator-specific
+scratch checks and HIP calls; malformed routed banks keep their failure
+path. This removes overlapping type/shape/threshold decisions from the
+numerical dispatcher but does not yet cover paired projections or every
+dynamic operator family.
+
+The pure C17 selection fixture passes in normal and ASan/UBSan builds,
+including original Q4_K and IQ2_XXS cases. The enabled graph branch passes
+a C17 compile check. A full HIP build and original-weight dispatch/PP/TG
+witness remain separate gates. This is the second task since the last host
+benchmark, so another matched performance checkpoint is due now.
+
 ## Chat terminal message has one wire constructor — October 14, 2026
 
 Single-choice and multiple-choice Chat now call the same C17 helper to build

@@ -169,3 +169,33 @@ lie_status lie_glm53_matrix_catalog_from_model(const lie_glm53_model *model,
     }
     return lie_glm53_matrix_catalog_make(roles,profile,out,e);
 }
+lie_glm53_batch_matrix_route lie_glm53_batch_matrix_route_make(
+    const lie_glm53_batch_matrix_request *request) {
+    if(!request || !request->tensor ||
+       (unsigned)request->role>=LIE_GLM53_ROLE_COUNT)
+        return GLM53_BATCH_UNSUPPORTED;
+    const lie_gguf_tensor *t=request->tensor;
+    const bool direct=t->rank==2 && !request->routed && !request->unique;
+    if(t->type==GLM53_GGUF_Q8_0 && direct) {
+        if(request->q8_recon_enabled && request->tokens>=1024 &&
+           ((t->ne[0]==4096 && t->ne[1]==8192) ||
+            (t->ne[0]==8192 && t->ne[1]==4096)))
+            return GLM53_BATCH_Q8_RECON;
+        return GLM53_BATCH_Q8_DENSE;
+    }
+    if(qwen_type(t->type) && !(t->ne[0]%256)) {
+        if((request->routed && (t->rank!=3 || t->ne[2]!=288)) ||
+           (!request->routed && t->rank!=2))
+            return GLM53_BATCH_INVALID_BANK;
+        return GLM53_BATCH_QWEN_MMQ;
+    }
+    if(!direct)return GLM53_BATCH_UNSUPPORTED;
+    if(t->type==GLM53_GGUF_BF16)
+        return request->bf16_matrix_enabled && request->tokens>=32?
+            GLM53_BATCH_BF16_MATRIX:GLM53_BATCH_BF16_DIRECT;
+    if(t->type==0 && request->role==LIE_GLM53_FFN_GATE_INP &&
+       t->ne[0]==4096 && t->ne[1]==288)
+        return request->router_matrix_enabled && request->tokens>=32?
+            GLM53_BATCH_ROUTER_MATRIX:GLM53_BATCH_ROUTER_DIRECT;
+    return GLM53_BATCH_UNSUPPORTED;
+}
