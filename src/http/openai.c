@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "server_internal.h"
+#include "openai_steering.h"
 #include "openai_models.h"
 #include <stdio.h>
 #include <stdlib.h>

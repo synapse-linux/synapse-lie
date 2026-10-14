@@ -160,6 +160,9 @@ detail routes. Stored objects, tool-call JSON, option echoes and JSON/SSE
 decoration now share `src/http/openai_wire.c`; neither module owns transport
 state. OpenAI replay, cancellation and admission still need a narrow
 request-lifecycle interface before the broad private header can be retired.
+The optional steering plan parser and retained-choice control endpoint now
+have one OpenAI module; the core worker still owns steering state. This removes
+that extension from `server.c` without changing the shared core admission path.
 
 The HTTP consumer now has one [event ownership boundary](HTTP-REQUEST-LIFECYCLE.md)
 for event acquisition, loan release, credit return and foreground cancellation

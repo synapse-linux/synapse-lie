@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## OpenAI steering separated from HTTP transport — October 14, 2026
+
+The optional `dir_steering_plan` parser and retained-choice steering endpoint
+now reside in `src/http/openai_steering.c`. The parser receives the request
+bytes and borrowed worker explicitly; it does not own a libuv handle. The
+endpoint still borrows the private request layout, so this source split does
+not finish the OpenAI admission boundary. Validation now checks a scale's JSON
+type before converting it to a number.
+
+The native bench/server steering contract, OpenAI state, semantic event and
+HTTP route tests pass on the CPU fixture in the host build. ASan/UBSan checks
+cover the same parser and lifetime path. No model or GPU run was made.
+
 ## Shared HTTP event delivery — October 14, 2026
 
 `src/http/event_delivery.c` now owns the foreground event loan, ticket release,

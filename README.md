@@ -13,6 +13,8 @@ OpenAI model list and detail responses share one protocol projection.
 Stored-response objects, tool-call JSON, request options and live JSON/SSE
 decoration now share a dedicated OpenAI wire module; libuv transport stays in
 the server.
+The optional OpenAI steering extension has a separate request and record
+module, including plan validation and the retained-choice control endpoint.
 The [HTTP event ownership contract](docs/development/HTTP-REQUEST-LIFECYCLE.md)
 keeps one event-loan and cancellation transition for Chat and Responses while
 the core retains output-credit policy.

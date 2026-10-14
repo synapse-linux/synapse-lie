@@ -120,8 +120,6 @@ void lie_http_respond(connection *c, int code, const char *type, const char *bod
 void lie_http_error_detail(connection *c, int code, const char *key, const char *message);
 void lie_http_error_response(connection *c, int code, const char *key);
 stored_request *lie_http_stored_find(server *s, const char *id, bool responses);
-void lie_http_stored_steering(connection *c, stored_request *r, const char *id,
-                              unsigned choice, bool explicit_choice);
 uint32_t lie_http_output_policy_limit(server *s);
 bool lie_http_backend_ready(server *s);
 void lie_http_pump_replay(connection *c);
