@@ -89,7 +89,16 @@ def main():
                 eventually(ready)
                 info=json.loads(request(m,'/actuator/info')[2]); assert info['backend']['synthetic'] and not info['inference_verified']
                 assert not info['backend']['hardware_qualified'] and info['backend']['ownership']=='synthetic-test-fixture'
-                assert json.loads(request(a,'/v1/models')[2])['data'][0]['id']==MODEL
+                catalog=json.loads(request(a,'/v1/models')[2])
+                assert catalog['object']=='list' and len(catalog['data'])==1
+                model=catalog['data'][0]
+                assert model['id']==MODEL and model['object']=='model'
+                assert model['context_length']>0 and model['max_output_tokens']>0
+                status,_,body=request(a,'/v1/models/'+MODEL)
+                assert status==200
+                detail=json.loads(body)
+                assert detail=={**model,'created':0}
+                assert request(a,'/v1/models/unknown')[0]==404
                 def state():
                     s=json.loads(request(m,'/actuator/llm')[2])['scheduler']; e=s['executor']
                     assert e['scope']=='owner_dispatch_intervals' and e['phase'] in ('none','prefill','decode')

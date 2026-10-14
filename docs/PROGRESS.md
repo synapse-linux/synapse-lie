@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## OpenAI model catalog projection — October 14, 2026
+
+The list and detail model routes now use one pure OpenAI JSON projection in
+`src/http/openai_models.c`. It borrows already resolved model metadata, while
+`server.c` retains connection and libuv ownership. A synthetic serving test
+checks both catalog forms, their shared fields, the detail-only `created`
+field, and a missing model. Serving and route tests pass in host and
+ASan/UBSan builds. This is a source ownership/DRY change, not a model run or
+performance claim. OpenAI request replay and cancellation still use the broad
+private server header; narrowing that lifecycle is a separate task.
+
 ## Shared core queue pickup timing — October 14, 2026
 
 The common C17 worker now records the interval from successful job admission

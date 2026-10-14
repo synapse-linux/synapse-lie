@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "server_internal.h"
+#include "openai_models.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -13,19 +14,13 @@ void lie_http_route_openai(connection *c, char *query) {
                   *data = json_object_new_array();
       json_object_object_add(j, "object", json_object_new_string("list"));
       if (lie_http_backend_ready(s)) {
-        json_object *m = json_object_new_object();
-        json_object_object_add(m, "id", json_object_new_string(s->model_id));
-        json_object_object_add(m, "object", json_object_new_string("model"));
-        json_object_object_add(m, "owned_by",
-                               json_object_new_string(lie_backend_name()));
         lie_core_info info;
         lie_core_snapshot(s->worker, &info);
-        json_object_object_add(m, "context_length",
-                               json_object_new_uint64(info.model.context_tokens));
-        json_object_object_add(
-            m, "max_output_tokens",
-            json_object_new_uint64(lie_http_output_policy_limit(c->owner)));
-        json_object_array_add(data, m);
+        json_object_array_add(
+            data, lie_http_openai_model(
+                      s->model_id, lie_backend_name(),
+                      info.model.context_tokens,
+                      lie_http_output_policy_limit(s), false));
       }
       json_object_object_add(j, "data", data);
       char *body = lie_http_json_text(j);
@@ -257,20 +252,12 @@ void lie_http_route_openai(connection *c, char *query) {
         lie_http_error_response(c, 404, "model_not_found");
         return;
       }
-      json_object *m = json_object_new_object();
-      json_object_object_add(m, "id", json_object_new_string(s->model_id));
-      json_object_object_add(m, "object", json_object_new_string("model"));
-      json_object_object_add(m, "created", json_object_new_int64(0));
-      json_object_object_add(m, "owned_by",
-                             json_object_new_string(lie_backend_name()));
       lie_core_info info;
       lie_core_snapshot(s->worker, &info);
-      json_object_object_add(m, "context_length",
-                             json_object_new_uint64(info.model.context_tokens));
-      json_object_object_add(
-          m, "max_output_tokens",
-          json_object_new_uint64(lie_http_output_policy_limit(c->owner)));
-      char *body = lie_http_json_text(m);
+      char *body = lie_http_json_text(
+          lie_http_openai_model(s->model_id, lie_backend_name(),
+                                info.model.context_tokens,
+                                lie_http_output_policy_limit(s), true));
       lie_http_respond(c, 200, "application/json", body);
       free(body);
       return;

@@ -153,6 +153,12 @@ base still has a monolithic `worker.c`; extracting its owner lifecycle and
 reconciling the tool-history fix remain open. The queue metric does not measure
 the entire capacity wait.
 
+The OpenAI model catalog now has one protocol projection shared by list and
+detail routes. It takes borrowed resolved values and does not own transport
+state. The remaining OpenAI replay, cancellation and admission paths still
+need a narrow request-lifecycle interface before the broad private header can
+be retired.
+
 Documentation and offline conversion recipes can be reconciled separately;
 they do not establish support for a new model family. The GLM merge was
 separately requested and completed; the source review alone grants no GPU
