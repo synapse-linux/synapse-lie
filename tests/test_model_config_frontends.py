@@ -27,7 +27,7 @@ def private_port():
         return sock.getsockname()[1]
 
 
-def serve_profile(server, root, chat_request):
+def serve_profile(server, root, chat_request, expected_status=200):
     api, management = private_port(), private_port()
     while api == management:
         management = private_port()
@@ -56,7 +56,7 @@ def serve_profile(server, root, chat_request):
                     response = conn.getresponse()
                     body = json.loads(response.read())
                     conn.close()
-                    assert response.status == 200, body
+                    assert response.status == expected_status, body
                     return body
             except (OSError, ValueError, KeyError):
                 pass
@@ -159,6 +159,18 @@ def main(bench, server):
         assert [row["user"] for row in choice_jobs] == [0, 1]
         assert [row["finish"] for row in choice_jobs] == [row["finish_reason"] for row in served_choices["choices"]]
         assert sum(row["output_tokens"] for row in choice_jobs) == served_choices["usage"]["completion_tokens"]
+
+        chat_output.unlink()
+        over_budget = chat_request | {"n": 1, "max_tokens": 65}
+        chat_file.write_text(json.dumps(over_budget), encoding="utf-8")
+        bench_rejected = run(bench, "--suite", "core", "--config-dir", str(root),
+                             "--model", ":fixture:", "--chat-file", str(chat_file),
+                             "--output", str(chat_output), "--repetitions", "1",
+                             "--warmups", "0")
+        assert bench_rejected.returncode == 2, bench_rejected.stderr
+        assert not chat_output.exists()
+        served_rejection = serve_profile(server, root, over_budget, expected_status=400)
+        assert served_rejection["error"]["code"] == "max_output_tokens_exceeds_policy"
 
         for binary, base in ((bench, ["--suite", "core"]), (server, [])):
             assert run(binary, *base, "--config-check").returncode == 2

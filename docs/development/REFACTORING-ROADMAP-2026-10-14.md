@@ -61,6 +61,8 @@ admission as HTTP and marks these as `chat-choices` rather than independent
 users. A matched synthetic HTTP/bench `n=2` check covers both completion
 counts and finish reasons. Seeded sampling has per-choice output witnesses,
 but original-weight parity remains open.
+The configured Chat output ceiling is also checked before admission in both
+clients; a Chat JSON request no longer raises the bench's model-wide limit.
 `src/core_config.c` now holds their shared startup options gate and defaults;
 provider-specific capability admission still belongs to the owner after load.
 

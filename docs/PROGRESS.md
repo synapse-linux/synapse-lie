@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Chat benchmark preserves the configured output ceiling — October 14, 2026
+
+The native core bench no longer raises the model-wide generation limit to a
+Chat request's `max_tokens`. Like HTTP, it refuses a request above the
+configured ceiling; an explicit bench `--tg` remains an explicit policy
+override. A matched synthetic profile test now checks the 64-token ceiling:
+Chat `max_tokens=65` is refused before benchmark output is opened, and the
+server returns `max_output_tokens_exceeds_policy`. No model/GPU timing claim
+comes from this host-only admission check.
+
 ## Greedy Chat choices share core admission in bench and server — October 14, 2026
 
 The native core bench now sends a text-only Chat request with `n=2..8`

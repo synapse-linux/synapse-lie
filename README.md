@@ -26,6 +26,7 @@ It uses the server's C parser, Chat-to-core conversion and multi-choice
 admission for `n=2..8`, with a reproducible seed required for sampling.
 Reports identify this single-request cohort
 separately from independent `--users` and from raw text or physical tokens.
+Chat `max_tokens` must fit the configured generation ceiling, as on the server.
 OpenAI model list and detail responses share one protocol projection.
 Stored-response objects, tool-call JSON, request options and live JSON/SSE
 decoration now share a dedicated OpenAI wire module; libuv transport stays in
