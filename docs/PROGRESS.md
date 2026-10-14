@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Core close diagnostics have one formatter — October 15, 2026
+
+Vision-prompt and sequence-close failures now use one C17 diagnostic formatter.
+The existing backend-failure and owner-retirement decisions are unchanged.
+The focused synthetic vision, worker and MTP/vision contracts pass 3/3 in the
+normal build and 3/3 with ASan/UBSan. LeakSanitizer could not initialize under
+the current ptrace environment, so the sanitizer rerun used
+`ASAN_OPTIONS=detect_leaks=0`. This refactor does not qualify original-model
+vision or measure performance.
+
 ## Stored replay borrows wire context without mutating live request — October 15, 2026
 
 The stored Responses replay path used to assign the record's job and logprob

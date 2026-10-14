@@ -6,19 +6,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-static void append_close_error(lie_error *error, const lie_error *closed,
-                               const char *fallback) {
-  const char *message = closed->message[0] ? closed->message : fallback;
-  if (!error->message[0]) {
-    snprintf(error->message, sizeof(error->message), "%s", message);
-    return;
-  }
-  char earlier[sizeof(error->message)];
-  snprintf(earlier, sizeof(earlier), "%s", error->message);
-  snprintf(error->message, sizeof(error->message), "%.110s; close: %.110s",
-           earlier, message);
-}
-
 /* Admission configures one provider sequence before publishing it to the
  * owner slot. The vision prompt is retired here after attachment is attempted. */
 static lie_status configure_sequence(lie_core *w, lie_job *j,
@@ -127,7 +114,8 @@ lie_prepare_result lie_core_prepare_job(lie_core *w, size_t index,
     lie_error close_error = {0};
     lie_status closed = lie_sequence_close(&sequence, &close_error);
     if (closed != LIE_OK)
-      append_close_error(&error, &close_error, "sequence_close_failed");
+      lie_core_append_close_error(&error, &close_error,
+                                  "sequence_close_failed");
     if (closed != LIE_OK || rc == LIE_BACKEND_FAILED)
       lie_worker_poison(w, &error);
     lie_core_finish_job(w, index,

@@ -4,6 +4,19 @@
 #include <stdlib.h>
 #include <string.h>
 
+void lie_core_append_close_error(lie_error *error, const lie_error *closed,
+                                 const char *fallback) {
+  const char *message = closed->message[0] ? closed->message : fallback;
+  if (!error->message[0]) {
+    snprintf(error->message, sizeof(error->message), "%s", message);
+    return;
+  }
+  char earlier[sizeof(error->message)];
+  snprintf(earlier, sizeof(earlier), "%s", error->message);
+  snprintf(error->message, sizeof(error->message), "%.110s; close: %.110s",
+           earlier, message);
+}
+
 /* Prompt preparation owns the close policy, including admission's hand-off.
  * Preserve a prior refusal while making a failed close observable. */
 lie_status lie_core_close_vision_prompt(lie_vision_prompt **vision,
@@ -13,15 +26,7 @@ lie_status lie_core_close_vision_prompt(lie_vision_prompt **vision,
   lie_error closed = {0};
   if (lie_vision_prompt_close(vision, &closed) == LIE_OK)
     return LIE_OK;
-  const char *message = closed.message[0] ? closed.message
-                                          : "vision_prompt_close_failed";
-  char earlier[sizeof(error->message)];
-  snprintf(earlier, sizeof(earlier), "%s", error->message);
-  if (earlier[0])
-    snprintf(error->message, sizeof(error->message), "%.110s; close: %.110s",
-             earlier, message);
-  else
-    snprintf(error->message, sizeof(error->message), "%s", message);
+  lie_core_append_close_error(error, &closed, "vision_prompt_close_failed");
   return LIE_BACKEND_FAILED;
 }
 
