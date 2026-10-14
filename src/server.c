@@ -70,6 +70,41 @@ void lie_http_queue_write(connection *c, char *owned, size_t bytes, int kind) {
     lie_http_event_release(c);
   }
 }
+void lie_http_begin_stream(connection *c, char *first, int kind, bool nosniff) {
+  static const char before[] =
+      "HTTP/1.1 200 OK\r\nContent-Type: text/event-stream; "
+      "charset=utf-8\r\nConnection: close\r\nCache-Control: no-store\r\n";
+  static const char option[] = "X-Content-Type-Options: nosniff\r\n";
+  static const char after[] = "X-Accel-Buffering: no\r\n\r\n";
+  if (!first || c->responded) {
+    free(first);
+    lie_http_close_connection(c);
+    return;
+  }
+  const size_t a = sizeof(before) - 1, b = nosniff ? sizeof(option) - 1 : 0;
+  const size_t z = sizeof(after) - 1, payload = strlen(first);
+  const size_t prefix = a + b + z;
+  if (payload > MAX_RESPONSE - prefix) {
+    free(first);
+    lie_http_close_connection(c);
+    return;
+  }
+  char *wire = malloc(prefix + payload + 1);
+  if (!wire) {
+    free(first);
+    lie_http_close_connection(c);
+    return;
+  }
+  memcpy(wire, before, a);
+  if (b)
+    memcpy(wire + a, option, b);
+  memcpy(wire + a + b, after, z);
+  memcpy(wire + prefix, first, payload + 1);
+  free(first);
+  c->responded = true;
+  lie_http_record_response(c, 200);
+  lie_http_queue_write(c, wire, prefix + payload, kind);
+}
 void lie_http_respond(connection *c, int code, const char *type,
                       const char *body) {
   if (c->responded || uv_is_closing((uv_handle_t *)&c->tcp))

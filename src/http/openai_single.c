@@ -2,7 +2,6 @@
 #include "server_internal.h"
 #include "event_delivery.h"
 #include "openai_single.h"
-#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -18,10 +17,6 @@ void lie_http_pump_single(connection *c) {
     return;
   }
   if (c->streaming && !c->responded && info.prepared) {
-    const char *header = "HTTP/1.1 200 OK\r\nContent-Type: text/event-stream; "
-                         "charset=utf-8\r\nConnection: close\r\nCache-Control: "
-                         "no-store\r\nX-Content-Type-Options: "
-                         "nosniff\r\nX-Accel-Buffering: no\r\n\r\n";
     char *intro =
         c->responses
             ? lie_response_begin(c->request_id, c->owner->model_id, c->created,
@@ -30,18 +25,7 @@ void lie_http_pump_single(connection *c) {
                              0, true);
     c->response_text_started = false;
     intro = lie_http_decorate_wire(c, intro, true);
-    if (!intro) {
-      lie_http_close_connection(c);
-      return;
-    }
-    size_t n = strlen(header) + strlen(intro);
-    char *body = malloc(n + 1);
-    if (body)
-      snprintf(body, n + 1, "%s%s", header, intro);
-    free(intro);
-    c->responded = true;
-    lie_http_record_response(c, 200);
-    lie_http_queue_write(c, body, n, WRITE_STREAM);
+    lie_http_begin_stream(c, intro, WRITE_STREAM, true);
     return;
   }
   if (c->streaming && !c->responded)

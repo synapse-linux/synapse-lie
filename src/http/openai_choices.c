@@ -71,18 +71,14 @@ void lie_http_pump_choices(connection *c) {
     }
     if (!prepared)
       return;
-    char *intro = strdup("HTTP/1.1 200 OK\r\nContent-Type: text/event-stream; "
-                         "charset=utf-8\r\nConnection: close\r\nCache-Control: "
-                         "no-store\r\nX-Accel-Buffering: no\r\n\r\n");
+    char *intro = strdup("");
     for (unsigned i = 0; i < c->choice_count && intro; ++i)
       intro = lie_http_wire_join(
           intro,
           lie_wire_reindex(lie_wire_chunk(c->request_id, c->owner->model_id,
                                           c->created, "", 0, true),
                            i, false));
-    c->responded = true;
-    lie_http_record_response(c, 200);
-    lie_http_queue_write(c, intro, intro ? strlen(intro) : 0, WRITE_STREAM);
+    lie_http_begin_stream(c, intro, WRITE_STREAM, false);
     return;
   }
   for (unsigned scan = 0; scan < c->choice_count; ++scan) {

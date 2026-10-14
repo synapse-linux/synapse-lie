@@ -133,6 +133,9 @@ void lie_http_respond(connection *c, int code, const char *type, const char *bod
 void lie_http_close_connection(connection *c);
 void lie_http_record_response(connection *c, int code);
 void lie_http_queue_write(connection *c, char *owned, size_t bytes, int kind);
+/* Consumes the first owned SSE payload and publishes the 200 header once.
+ * Keep the single-choice nosniff header distinct from the other live routes. */
+void lie_http_begin_stream(connection *c, char *first, int kind, bool nosniff);
 char *lie_http_wire_join(char *a, char *b);
 void lie_http_error_detail(connection *c, int code, const char *key, const char *message);
 void lie_http_error_response(connection *c, int code, const char *key);

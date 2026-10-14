@@ -129,13 +129,9 @@ void lie_http_pump_replay(connection *c) {
       return;
     }
     if (!c->responded) {
-      const char *header =
-          "HTTP/1.1 200 OK\r\nContent-Type: text/event-stream; "
-          "charset=utf-8\r\nConnection: close\r\nCache-Control: "
-          "no-store\r\nX-Accel-Buffering: no\r\n\r\n";
-      part = lie_http_wire_join(strdup(header), part);
-      c->responded = true;
-      lie_http_record_response(c, 200);
+      lie_http_begin_stream(c, part,
+                            terminal ? WRITE_STREAM_END : WRITE_STREAM, false);
+      return;
     }
     if (!*part) {
       free(part);
