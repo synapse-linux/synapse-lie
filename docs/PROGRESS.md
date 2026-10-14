@@ -727,6 +727,14 @@ reproduce the same failures. The local
 `evidence/core-owner-cache-transitions-20261014/result.json` preserves exits.
 Those failures remain separate work; no model or performance result is inferred.
 
+Sequence preparation and steering application now also have explicit owner-step
+boundaries, preserving the existing order, CPU timing buckets and wait/progress
+results. Both builds pass, and 20 focused core contracts pass in each normal
+and ASan/UBSan run. Local exits are in
+`evidence/core-owner-step-boundaries-20261014/result.json`. This completes the
+source boundary for this owner step; phase 4 still needs its host-control and
+original-model performance measurements.
+
 ## Q2 refactoring performance investigation — October 14, 2026
 
 The original-weight checkpoint now uses the historical `corpus-walk-v2`

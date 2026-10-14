@@ -108,6 +108,53 @@ static owner_transition owner_restore_cache(lie_core *w, lie_job *j,
   return OWNER_CONTINUE;
 }
 
+static owner_transition owner_prepare_sequence(lie_core *w, lie_job *j,
+                                               size_t index,
+                                               const lie_core_info *wi,
+                                               lie_host_cpu_probe *host,
+                                               bool *changed) {
+  if (j->sequence)
+    return OWNER_CONTINUE;
+  uint64_t cpu_started = lie_host_cpu_mark(host);
+  lie_prepare_result prepared = lie_core_prepare_job(w, index, wi);
+  lie_host_cpu_add(host, cpu_started, &host->prepare_ns);
+  if (prepared == LIE_PREP_WAIT)
+    return OWNER_WAIT;
+  if (prepared == LIE_PREP_FINISHED)
+    return OWNER_PROGRESS;
+  *changed = true;
+  return OWNER_CONTINUE;
+}
+
+static owner_transition owner_apply_steering(lie_core *w, lie_job *j,
+                                             size_t index,
+                                             lie_host_cpu_probe *host,
+                                             lie_error *error) {
+  uint64_t cpu_started = lie_host_cpu_mark(host);
+  lie_status applied = lie_core_steering_apply(j, error);
+  lie_host_cpu_add(host, cpu_started, &host->steering_ns);
+  if (applied != LIE_OK) {
+    lie_worker_poison(w, error);
+    lie_core_finish_job(w, index, LIE_FINISH_BACKEND, error->message);
+    return OWNER_PROGRESS;
+  }
+  cpu_started = lie_host_cpu_mark(host);
+  lie_status planned = lie_core_steering_schedule_apply(j, error);
+  lie_host_cpu_add(host, cpu_started, &host->steering_ns);
+  if (planned != LIE_OK) {
+    if (planned == LIE_BACKEND_FAILED)
+      lie_worker_poison(w, error);
+    lie_core_finish_job(w, index,
+                        planned == LIE_BACKEND_FAILED
+                            ? LIE_FINISH_BACKEND
+                            : planned == LIE_CANCELLED ? LIE_FINISH_CANCEL
+                                                       : LIE_FINISH_INVALID,
+                        error->message);
+    return OWNER_PROGRESS;
+  }
+  return OWNER_CONTINUE;
+}
+
 /* One owner turn for one admitted slot; the worker retains slot ownership. */
 bool lie_core_owner_step(lie_core *w, size_t index, lie_host_cpu_probe *host) {
   lie_job *j = w->jobs[index];
@@ -141,16 +188,9 @@ bool lie_core_owner_step(lie_core *w, size_t index, lie_host_cpu_probe *host) {
     lie_core_finish_job(w, index, LIE_FINISH_BACKEND, "backend_failed");
     return true;
   }
-  if (!j->sequence) {
-    cpu_started=lie_host_cpu_mark(host);
-    lie_prepare_result prepared = lie_core_prepare_job(w, index, &wi);
-    lie_host_cpu_add(host,cpu_started,&host->prepare_ns);
-    if (prepared == LIE_PREP_WAIT)
-      return false;
-    if (prepared == LIE_PREP_FINISHED)
-      return true;
-    changed = true;
-  }
+  transition = owner_prepare_sequence(w, j, index, &wi, host, &changed);
+  if (transition != OWNER_CONTINUE)
+    return transition == OWNER_PROGRESS;
   if (atomic_load(&j->cancel)) {
     lie_core_finish_job(w, index, LIE_FINISH_CANCEL, "cancelled");
     return true;
@@ -158,19 +198,9 @@ bool lie_core_owner_step(lie_core *w, size_t index, lie_host_cpu_probe *host) {
   transition = owner_restore_cache(w, j, index, host, &error, &changed);
   if (transition != OWNER_CONTINUE)
     return transition == OWNER_PROGRESS;
-  cpu_started=lie_host_cpu_mark(host);
-  lie_status applied=lie_core_steering_apply(j,&error);
-  lie_host_cpu_add(host,cpu_started,&host->steering_ns);
-  if(applied!=LIE_OK){
-    lie_worker_poison(w,&error);lie_core_finish_job(w,index,LIE_FINISH_BACKEND,error.message);return true;
-  }
-  cpu_started=lie_host_cpu_mark(host);
-  lie_status planned=lie_core_steering_schedule_apply(j,&error);
-  lie_host_cpu_add(host,cpu_started,&host->steering_ns);
-  if(planned!=LIE_OK){
-    if(planned==LIE_BACKEND_FAILED)lie_worker_poison(w,&error);
-    lie_core_finish_job(w,index,planned==LIE_BACKEND_FAILED?LIE_FINISH_BACKEND:planned==LIE_CANCELLED?LIE_FINISH_CANCEL:LIE_FINISH_INVALID,error.message);return true;
-  }
+  transition = owner_apply_steering(w, j, index, host, &error);
+  if (transition != OWNER_CONTINUE)
+    return transition == OWNER_PROGRESS;
   if (j->fed < j->tokens)
     return lie_core_prefill_step(w, j, index, &error);
   /* A full cache restore can make a new row decode-ready without a prefill
