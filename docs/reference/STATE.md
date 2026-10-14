@@ -17,6 +17,16 @@ parity until original-model execution passes. Normal cache policy is unchanged.
 
 ## Numerical provider identity
 
+The DGX Spark Qwen CUDA provider uses `qwen4exp-cuda-aligned-v2` for its
+accepted-bank checkpoint layout. Its stable SSD identity binds the original
+GGUF and CUDA device/runtime plus context/chunk and numerical dispatch policy.
+The policy includes GDN/QSA projection fusion, packed expert/dense decode,
+shared-expert fusion, packed gate/up and down prefill, and the FP8 prefill
+budget. Changing prefill fusion from `both` to `decode` therefore invalidates
+old matching-prefix SSD entries without changing the v2 payload format. The
+loaded model's state domain isolates RAM entries. Decode-pending frontiers
+remain ineligible for capture.
+
 SSD identity includes `numerical=q2-format-only-v1` or `q2-optimized-<recipe-sha256>`.
 The default F32 prefill attention policy appends `/attention-f32-<recipe-sha256>`;
 turning it off retains the historical numerical identity. Old half-WMMA prefixes

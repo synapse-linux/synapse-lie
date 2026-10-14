@@ -49,11 +49,6 @@ lie_status lie_gufo_open(const char *p UNUSED, const lie_model_options *o UNUSED
 
 
 
-lie_status lie_sequence_logits(lie_sequence *s UNUSED, float *o UNUSED, size_t c UNUSED, size_t *r UNUSED, lie_error *e) { return unavailable(e); }
-
-
-
-
 lie_status lie_sequence_constrain(lie_sequence *s UNUSED,
                                   const lie_generation_constraints *o UNUSED,
                                   lie_error *e) {

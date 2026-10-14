@@ -540,6 +540,9 @@ logits. Its state format is `qwen4exp-cuda-aligned-v2`; only the accepted
 recurrent, convolution and PLE bank is stored. A frontier after decode
 is skipped because the pending recurrent cycle is not yet checkpointed. This
 does not interrupt inference. MTP and vision remain separate capabilities.
+Changing a CUDA prefill numerical policy, including shared-expert fusion or
+the FP8 budget, changes the SSD state identity so an earlier prefix is
+recomputed before reuse under the new policy.
 
 RAM retention uses a lazily allocated 4 GiB budget by default. Use
 `--kv-cache-ram-mb 0` to disable it, or a larger value for more retained

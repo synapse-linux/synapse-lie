@@ -180,9 +180,21 @@ static int walk_main(struct config *c) {
     }
     code=0;
 done:
-    for(unsigned i=0;i<users;++i)if(walk.sequence[i]&&lie_sequence_close(&walk.sequence[i],&e)!=LIE_OK)code=1;
+    for(unsigned i=0;i<users;++i)if(walk.sequence[i]){
+        lie_error close_error={{0}};
+        if(lie_sequence_close(&walk.sequence[i],&close_error)!=LIE_OK){
+            if(!e.message[0])e=close_error;
+            code=1;
+        }
+    }
     walk_state_dispose(&walk);
-    if(m&&lie_model_close(&m,&e)!=LIE_OK)code=1;
+    if(m){
+        lie_error close_error={{0}};
+        if(lie_model_close(&m,&close_error)!=LIE_OK){
+            if(!e.message[0])e=close_error;
+            code=1;
+        }
+    }
     if(w){for(unsigned i=0;i<c->size_count;++i)free(w[i].ids);free(w);}
     EVP_MD_CTX_free(prefix);EVP_MD_CTX_free(digest_ctx);
     free(logits);free(corpus.ids);

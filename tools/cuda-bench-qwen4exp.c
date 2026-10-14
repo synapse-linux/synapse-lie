@@ -61,21 +61,21 @@ static void usage(FILE *out) {
           "  --top-p N               Sampling top-p in [0,1] (default 1)\n"
           "  --min-p N               Sampling min-p (default 0)\n"
           "  --seed N                Sampling seed (default 0)\n"
-          "  --kv-bits 0|4|8         BF16, packed U4 or I8 KV (default 0/BF16)\n"
-          "  --expert-decode direct|grouped  Expert decode path (default direct)\n"
-          "  --shared-experts separate|prefill|decode|both  Q8 fusion (default separate)\n"
-          "  --packed-gate-up-prefill on|off  SP03 IQ2 tile candidate (default off)\n"
-          "  --packed-down-prefill on|off  SP04 Q2 down tile candidate (default off)\n"
-          "  --packed-expert-decode off|gate-up|down|both  SP06 tile decode (default off)\n"
+          "  --kv-bits 0|4|8         BF16, packed U4 or I8 KV (default 8/I8)\n"
+          "  --expert-decode direct|grouped  Expert decode path (default grouped)\n"
+          "  --shared-experts separate|prefill|decode|both  Q8 fusion (default decode)\n"
+          "  --packed-gate-up-prefill on|off  SP03 IQ2 tile candidate (default on)\n"
+          "  --packed-down-prefill on|off  SP04 Q2 down tile candidate (default on)\n"
+          "  --packed-expert-decode off|gate-up|down|both  SP06 tile decode (default both)\n"
           "  --packed-dense-decode on|off  Diagnostic Q8 K32 packed override (default on)\n"
           "  --packed-joint-decode on|off  Packed joint Q8 for selected decode fusion (default on)\n"
-          "  --gdn-projection separate|prefill|decode|both  Typed Q8/F32 input projection (default separate)\n"
-          "  --qsa-projection separate|prefill|decode|both  Joint Q8 input projection (default separate)\n"
-          "  --io-workers N          Fixed SSD PLE read participants, 1..64 (default 4; native 64)\n"
+          "  --gdn-projection separate|prefill|decode|both  Typed Q8/F32 input projection (default both)\n"
+          "  --qsa-projection separate|prefill|decode|both  Joint Q8 input projection (default both)\n"
+          "  --io-workers N          Fixed SSD PLE read participants, 1..64 (default 64)\n"
           "  --ple-read-ahead on|off  Next-chunk SSD futures (default on; one extra dispatch worker)\n"
           "  --memory-budget-mib N   Upper bound for this run (default: observed free GPU memory)\n"
           "  --host-budget-mib N     Host metadata/staging bound (default: observed available host memory)\n"
-          "  --fp8-prefill-budget-mib N  Opt in to TensorFold W8A8 Q8 prefill sidecars (default 0/off)\n"
+          "  --fp8-prefill-budget-mib N  TensorFold W8A8 Q8 prefill sidecar ceiling (default 4096)\n"
           "  --warmups N --repetitions N  Resident-weight trials (default 1 and 3)\n"
           "  --timeout N             Per-trial deadline in seconds (default 3600)\n"
           "  --plan-only             Print validated memory plan without loading weights\n"
@@ -109,10 +109,16 @@ static int decimal(const char *s,double *out) {
     return isfinite(*out);
 }
 static int options_parse(int argc,char **argv,options *out) {
+    /* Keep the direct bench on the same accepted C17 plan as HTTP/core.
+     * Overrides remain available for controlled diagnostics. Disk KV
+     * persistence is a separate opt-in policy and is never implied here. */
     options o={.context=MAX_CONTEXT,.chunk=2048,.outputs=256,.sessions=1u,
-        .top_p=1.0,.warmups=1,
-        .repetitions=3,.timeout=3600,.io_workers=4u,.ple_read_ahead=1u,
-        .packed_dense_decode=1u};
+        .top_p=1.0,.warmups=1,.repetitions=3,.timeout=3600,
+        .kv_bits=8u,.io_workers=64u,.expert_decode_grouped=1u,
+        .shared_expert_fusion=2u,.gdn_projection_fusion=3u,.qsa_projection_fusion=3u,
+        .ple_read_ahead=1u,.packed_gate_up_prefill=1u,.packed_down_prefill=1u,
+        .packed_expert_decode=3u,.packed_dense_decode=1u,
+        .fp8_prefill_budget=4096u*MIB};
     uint32_t packed_joint_explicit=0u;
     for(int i=1;i<argc;++i) {
         const char *key=argv[i];if(!strcmp(key,"--backend")) {if(++i>=argc||strcmp(argv[i],"antirez-q2"))return 0;continue;}

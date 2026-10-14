@@ -2,6 +2,79 @@
 
 # Development progress
 
+## SP17 closed: automatic defaults and public core benchmark — October 14, 2026
+
+The Spark direct diagnostic defaults and the shared C17 CUDA executor now use
+the accepted phase-specific kernel policy without optimization switches: KV8,
+chunk2048, grouped expert decode, separate shared prefill plus fused shared
+decode, GDN/QSA fusion, packed expert and dense routes, and a bounded 4096-MiB
+FP8 prefill sidecar. SSD prefix persistence remains an independent option. The
+direct original-model default run completed under the exclusive `.158` lease;
+its cold stage held 228 eligible FP8 projections in 2.83 GB and reported no
+budget failures. See `evidence/qwen38-sp17-defaults-20261014-r11/`.
+
+The first public `synapse-lie-bench` 2048+32 corpus run exited1 because the
+CUDA executor did not bind the shared logits ABI. Its cleanup also overwrote
+the primary diagnostic with a transient worker-retirement message; the raw
+failure is retained in `evidence/qwen38-sp17-core-bench-20261014-r12/`.
+The executor now reads the native BF16 head row as exact F32 through the
+existing non-consuming checkpoint reader. The accepted logits remain READY
+for the next decode; after a completed decode budget, the request advances
+one final token to expose its frontier. The benchmark preserves primary
+errors across cleanup. The focused corpus-walk CTest passes normally and
+under ASan/UBSan (`detect_leaks=0`; LeakSanitizer cannot run in this environment).
+
+The corrected public benchmark completed one actual 2048-token raw-corpus
+prefill and 32 reactive decode calls through the shared core, exit0, with
+finite prefill/decode frontiers and the full output budget. Its single cold
+sample recorded PP1059.910 and TG18.269 tok/s; these are functional timings,
+not a steady-state comparison with SP16. The binary SHA256 was
+`9af06bac4b6bdbf5c2c2bc275f0fd4983f3180297f39c260d2f41c1c5ee2eedd`.
+The [r13 JSONL](../evidence/qwen38-sp17-core-bench-20261014-r13/window/core-walk.jsonl)
+and [source/binary hashes](../evidence/qwen38-sp17-core-bench-20261014-r13/window/sha256sums.txt)
+are retained. Two independent postflight scans found no owned process,
+container or GPU compute client, unchanged original model metadata and the
+original lease free. `.156` was not touched. SP18 still owns actual
+128K/256K prompts and memory-admitted C2/C4/C8 qualification.
+
+## SP09 shared-expert phase policy — October 14, 2026
+
+The current CUDA core now selects the separate Q8 shared-expert path for
+prefill and retains fused shared routing for decode. This changes only the
+existing `shared_expert_fusion` admission policy from `both` to `decode`;
+the selected kernels, weights, runtime and shared C17 core are unchanged.
+Persistent CUDA prefix identity now includes shared, packed and FP8 prefill
+choices so checkpoint states from different numerical policies cannot alias.
+The `.156` service remains on its earlier binary and was not modified.
+
+On the dedicated `.158`, the same diagnostic CUDA binary and original Q2
+GGUF ran two complete all-feature arms with exactly2,048 physical prompt
+tokens, chunk2048, KV8, context capacity262144, 256 outputs, one warmup and
+three trials. Only shared-expert prefill fusion differed. Runtime counters
+confirm prefill fused in `both`, separate in `decode`, and decode fused in
+both arms. Median PP rose **1,135.316→1,209.762 tok/s (+6.56%)**; TG was
+**26.099→26.046 tok/s (−0.20%)**, within the trial variation and with
+different generated routes after token27. This is an end-to-end phase-policy
+result, not an isolated decode-kernel speedup. The binary SHA256 is
+`f43c0ed7bc5bc8d9c71a9186137f8bfb5fc7095cc2fa72d9e0b47ec537108da4`;
+[full trial review](../evidence/qwen38-sp09-phase-20261014-r2/analysis.json)
+retains all six rates, dispatch and input/output hashes. The initial
+diagnostic attempt exited2 because it invoked the general bench client;
+its log and exit are retained under `evidence/qwen38-sp09-phase-20261014-r1/`.
+
+Four paired original-model text cases used the same binary and fixed2048
+physical prompts/chunk with 512 outputs each. Both arms remain coherent in
+the bounded SPSC and librarian cases but truncate before completion. The
+weather answer reaches EOS in both arms (430 versus444 tokens); both quote
+the requested key sentence but omit the memo rewrite. No unknown token IDs
+occurred. This smoke check shows no obvious new regression, not broad
+model-quality acceptance; SP16 remains open. [Decoded answers and hashes](../evidence/qwen38-sp09-quality-20261014-r3/decoded-review.json)
+are retained. Both GPU windows exited0 and removed their containers; two
+postflight scans found their process identities absent, no compute clients,
+unchanged original model metadata and the original lease free. The highest
+GPU reading was59°C in the throughput window. The new core default has not
+been deployed to `.156`.
+
 ## Qwen CUDA active-bank checkpoint — October 14, 2026
 
 The CUDA provider's aligned-v2 checkpoint saves only the accepted GDN
@@ -1512,10 +1585,109 @@ every one of 32,768 staged FP8 fragment bytes from independently decoded
 original Q8 blocks, including 16,128 padded bytes, and checks all 512 BF16
 group scales. The next `.158` CUDA fixture also passes 2,176 activation
 fragment bytes, 17 row scales, a zero row and an odd input stride. This closes
-the staged weight/activation mapping question for the tested shapes, not the operator/logit/
-text quality or automatic cache-coverage gates of SP12. The
+the staged weight/activation mapping question for the tested shapes. The
+subsequent `.158` fixture runs the unchanged TensorFold W8A8 operator on
+original-Q8-derived weights and quantized BF16 inputs: all 2,210 output cells
+pass for F32 and BF16, with maximum F32 absolute difference 0.000320435 and
+BF16 at 0 ULP from the independently rounded oracle. The maximum difference
+from uncompressed Q8 arithmetic is 216.693 for this deliberately high-range
+synthetic case; FP8 is lossy and this operator check is not model-quality
+acceptance. The run and its exact source/binary hashes are in
+`evidence/qwen38-sp12-operator-20261014-r6/window/`. Full-model text quality,
+cold-stage/cache coverage and fallback acceptance remain open. The
 [bounded review](../evidence/qwen38-sp10-sp12-numeric-20261013-r1/analysis.json)
 records the actual fixture and model exits plus independent closure.
+
+## SP12 closed: original Q8 to FP8 prefill acceptance — October 14, 2026
+
+The strict operator fixture on `.158` checks 2,210 F32 and BF16 output cells
+against an independent original-Q8→E4M3/activation-rounding oracle. Maximum
+F32 absolute difference is 0.000320435; BF16 matches the oracle's rounded
+bits exactly. Its synthetic input intentionally spans large values, so the
+216.693 maximum difference from uncompressed Q8 arithmetic is a visible
+quantization effect, not an operator error. The preserved first run and strict
+repeat are under `evidence/qwen38-sp12-operator-20261014-r5/` and `-r6/`.
+
+The same CUDA bench binary then ran four paired original-model text prompts,
+each with exactly 2048 physical IDs, chunk2048, KV8 and 512 output IDs, with
+all other model features held constant. The sole difference is native Q8
+prefill versus a 4096 MiB FP8 sidecar budget. Every first output ID agrees;
+subsequent first differences are at indices 104, 71, 66 and 19 (the last
+after EOS). The text remains coherent in both arms, while two responses
+truncate and the memo-editing task is incomplete in both. This is bounded
+quality evidence; broad task acceptance remains SP16. The FP8 arm stages 228
+projection views cold, occupies 2,826,362,880 bytes, has zero budget denials
+or stage failures, and selects all 228 eligible prefill calls. Fourteen
+guarded calls and the one head with insufficient scratch retain Q8, preserving
+their existing status/loan contracts. A prior warm same-model trial reports
+228 cache hits and no new stages. Decode uses Q8 independently. The exact
+responses, dispatch records, source/binary hashes and two-scan released-lease
+check are under `evidence/qwen38-sp12-quality-20261014-r7/`.
+
+## SP13 closed: decode graph PLE reuse and KV growth — October 14, 2026
+
+Four original-model 2048-token/512-output C1 text runs each record two
+prefix and two suffix captures, 509 replays per half, and no PLE pointer or
+window invalidations. The selected parity-keyed path therefore reuses the
+same captured pinned PLE source through rotating read-ahead buffers; the
+existing pointer-change check still retires a suffix before any stale host
+loan could be replayed. A focused functional run with 8128 physical prompt
+IDs, chunk2048, KV8 and 128 output IDs crosses the 8192-position physical
+cache growth step. It records four prefix and four suffix captures, 123
+replays per half, no graph disable/invalidation and no CUDA fault. Those
+additional two captures per half correspond to retiring the old KV-address
+graphs and capturing the new capacity/parity pair. This verifies the C1
+boundary and loan lifetime without claiming a throughput gain. The fixed
+source/binary/prompt hashes, raw profile and two-scan lease closure are in
+`evidence/qwen38-sp13-growth-20261014-r8/`. Longer-context/cohort behavior
+remains SP18.
+
+## SP14 closed: KV8 and QSA attention binding — October 14, 2026
+
+The selected `attn_prep`, QSA score/selection, KV math and attention guard
+CUDA sources are byte-identical to `feature/dgx-spark@89eb38d9`. The C17
+Qwen4Exp binding preserves the source sparse budget2048, ratio4, position,
+physical capacity, context bucket, KV bit width, status and stage loans.
+On `.158`, the independent source CUDA selector fixture passes 10 small and
+three 256K sparse-index/geometry cases against its reference, including
+chunked rows, graph replay, fault statuses and immutable inputs. A same-binary
+original-Q2 model pair uses the same 2048 physical IDs, chunk2048, 256K
+admission, 128 outputs and all other selected features with BF16 KV or KV8.
+Both runs finish with two captures and 125 replays per graph half and zero
+PLE/window invalidations. Their first 33 generated IDs agree; later IDs
+diverge as quantized KV can alter a free-running continuation. This is
+functional binding evidence, not a claim of bitwise BF16/KV8 equality or
+long-context quality. The SP13 run separately crosses the physical 8192
+cache boundary. SP14 source, binary hashes, raw fixture/model outputs and
+two-scan lease closure are in `evidence/qwen38-sp14-kv-attn-20261014-r9/`.
+
+## SP16 closed: combined C1 qualification — October 14, 2026
+
+The existing same-binary SP09 comparison is the full fixed2048/chunk2048,
+KV8, C1, TG256, all-compatible-feature performance gate: one warmup and
+three measured trials for each equally corrected shared-fusion policy.
+Separate prefill plus fused decode reaches median 1209.762 prefill and
+26.046 decode tokens/s; fusion in both phases reaches 1135.316 and 26.099.
+The +6.56% prefill improvement is selected, while the decode difference is
+flat within the observed trial ranges. The first generated ID difference is
+at index27 for the performance prompt, so the comparison does not claim
+bitwise output identity. GPU-event attribution at the corrected checkpoint
+accounts for approximately 37.8 of 38.9 ms/decode token; the remaining
+1.1 ms is outside GPU events. The selected rate is 46.5% of the owner's
+2600 PP target and 49.1% of its 53 TG target; the latter target was stated
+with MTP, which this run does not use. The retained Spark reference is a
+different checkpoint/weight encoding and is not a causal same-model baseline.
+
+Four paired 2048-token/512-output text cases compare the two shared-fusion
+policies under the same CUDA binary. Both produce coherent text, but both
+truncate two cases, miss one reasoning objective, and copy the requested
+quote without completing its rewrite. The additional native-Q8/FP8 paired
+cases preserve the first generated ID and show no bounded FP8 text regression.
+This closes the C1 comparison and its failure accounting, not broad task
+quality or cohort correctness. Raw trials and decoded text are in
+`evidence/qwen38-sp09-phase-20261014-r2/`,
+`evidence/qwen38-sp09-quality-20261014-r3/` and
+`evidence/qwen38-sp12-quality-20261014-r7/`.
 
 ## SP10 in progress: narrow native F32/F16 projections — October 13, 2026
 

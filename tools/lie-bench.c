@@ -170,6 +170,8 @@ struct witness {char pp[65],tg[65];int32_t *ids;unsigned count,stop;bool set;};
  * independent pristine sequences and may share one immutable checkpoint. */
 struct walk_checkpoint {lie_sequence *sequence[MAX_USERS];lie_state *state;bool capture;};
 static bool sample(lie_model *m,const struct prompt *p,unsigned depth,unsigned users,unsigned point,unsigned rep,bool warmup,const struct config *c,unsigned vocab,struct witness *w,struct walk_checkpoint *walk,FILE *f,lie_error *e) {
+    e->message[0]=0;
+    const char *phase="setup";
     lie_sequence *seq[MAX_USERS]={0};unsigned handles=users;
 #ifndef LIE_BENCH_REFERENCE
     lie_flow *flows[MAX_USERS]={0};struct dispatch_counts stats={0};
@@ -187,11 +189,13 @@ static bool sample(lie_model *m,const struct prompt *p,unsigned depth,unsigned u
     num(begin,"monotonic_ns",(int64_t)sample_begin);num(begin,"wall_time_ns",(int64_t)wall_begin);if(!emit(f,begin))goto done;
     if(walk){for(unsigned i=0;i<handles;++i){seq[i]=walk->sequence[i];walk->sequence[i]=NULL;if(!seq[i])goto done;}}
     else for(unsigned i=0;i<handles;++i)if(lie_sequence_create(m,&seq[i],e)!=LIE_OK||!prefill(seq[i],p,0,depth,c->chunk,e))goto done;
+    phase="prefill";
     uint64_t pp_begin=ns();
     for(unsigned i=0;i<handles;++i)if(!prefill(seq[i],p,depth,p->n,c->chunk,e))goto done;
     uint64_t pp_end=ns();
     if(!pp_begin||pp_end<=pp_begin){snprintf(e->message,sizeof(e->message),"invalid prefill clock interval");goto done;}
     uint64_t pp_ns=pp_end-pp_begin;
+    phase="prefill frontier";
     if(!frontier(seq[0],logits,vocab,pp_hash,e))goto done;
     for(unsigned i=1;i<handles;++i){char peer[65];
         if(!frontier(seq[i],logits,vocab,peer,e)||strcmp(peer,pp_hash)){
@@ -216,6 +220,7 @@ static bool sample(lie_model *m,const struct prompt *p,unsigned depth,unsigned u
 #ifndef LIE_BENCH_REFERENCE
     if(reactive)for(unsigned i=0;i<users;++i){lie_flow_options o={1,1,4096};if(lie_flow_create(&o,&flows[i])!=LIE_FLOW_OK||lie_flow_request(flows[i],1)!=LIE_FLOW_OK)goto done;}
 #endif
+    phase="decode";
     uint64_t tg_begin=ns();
     for(unsigned step=0;step<c->tg;++step){bool active=false;
         lie_decode_result decoded[MAX_USERS]={0};
@@ -244,6 +249,7 @@ static bool sample(lie_model *m,const struct prompt *p,unsigned depth,unsigned u
             goto done;
         }
     }
+    phase="decode frontier";
     if(!frontier(seq[0],logits,vocab,tg_hash,e))goto done;
     for(unsigned i=1;i<handles;++i){char other[65];if(counts[i]!=counts[0]||stopped[i]!=stopped[0]||memcmp(output+(size_t)i*c->tg,output,counts[0]*sizeof(*output))||!frontier(seq[i],logits,vocab,other,e)||strcmp(other,tg_hash)){snprintf(e->message,sizeof(e->message),"identical-input peer mismatch");goto done;}}
     if(w->set){if(strcmp(w->pp,pp_hash)||strcmp(w->tg,tg_hash)||w->count!=counts[0]||w->stop!=stopped[0]||memcmp(w->ids,output,counts[0]*sizeof(*output))){snprintf(e->message,sizeof(e->message),"repeatability mismatch");goto done;}}
@@ -263,10 +269,17 @@ static bool sample(lie_model *m,const struct prompt *p,unsigned depth,unsigned u
     num(j,"full_output_budget",counts[0]==c->tg);ok=emit(f,j);
     fprintf(stderr,"point=%u depth=%u users=%u warmup=%u output=%u completed\n",point,depth,users,warmup,counts[0]);
 done:
+    if(!ok && !e->message[0])snprintf(e->message,sizeof(e->message),"%s failed",phase);
 #ifndef LIE_BENCH_REFERENCE
     for(unsigned i=0;i<users;++i)if(flows[i]){(void)lie_flow_cancel(flows[i]);if(lie_flow_destroy(&flows[i])!=LIE_FLOW_OK)ok=false;}
 #endif
-    for(unsigned i=0;i<handles;++i)if(seq[i]&&lie_sequence_close(&seq[i],e)!=LIE_OK)ok=false;
+    for(unsigned i=0;i<handles;++i)if(seq[i]){
+        lie_error close_error={{0}};
+        if(lie_sequence_close(&seq[i],&close_error)!=LIE_OK){
+            if(ok || !e->message[0])*e=close_error;
+            ok=false;
+        }
+    }
     free(output);free(logits);return ok;
 }
 #include "walk-bench.inc"

@@ -107,7 +107,7 @@ lie_status lie_backend_open_batch(const char *path,const lie_model_options *o,ui
     const uint64_t cells=cfg->vocabulary;
     lie_cuda_qwen4exp_admission_options a={
         .context=o->context_tokens,.chunk=o->prefill_chunk_tokens,.sessions=1,.kv_bits=8,
-        .io_workers=64,.expert_decode_grouped=1,.shared_expert_fusion=3,
+        .io_workers=64,.expert_decode_grouped=1,.shared_expert_fusion=2,
         .gdn_projection_fusion=3,.qsa_projection_fusion=3,.ple_read_ahead=1,
         .packed_gate_up_prefill=1,.packed_down_prefill=1,.packed_expert_decode=3,
         .packed_dense_decode=1,.fp8_prefill_budget=4096u*MIB,
@@ -297,6 +297,29 @@ lie_status lie_sequence_terminal_token(lie_sequence *q,int32_t *out,lie_error *e
     if(!out)return LIE_INVALID;
     *out=q->terminal;return LIE_OK;
 }
+lie_status lie_sequence_logits(lie_sequence *q,float *out,size_t capacity,
+                               size_t *required,lie_error *e) {
+    lie_status s=q?usable(q->model,e):LIE_INVALID;if(s!=LIE_OK)return s;
+    if(!required)return fail(e,LIE_INVALID,"Missing CUDA logits length destination");
+    const size_t count=lie_qwen4exp_gguf_config(q->model->model)->vocabulary;
+    *required=count;
+    if(!out||capacity<count)return fail(e,LIE_BUFFER_SMALL,"CUDA logits destination is too small");
+    if(!q->runtime||!q->count||q->stopped)
+        return fail(e,LIE_INVALID,"CUDA sequence has no next-token logits");
+    if(atomic_load(&q->cancelled))return LIE_CANCELLED;
+    if(!q->ready) {
+        if(q->count>=q->model->plan.resolved.context)
+            return fail(e,LIE_RESOURCE_LIMIT,"CUDA sequence has reached its context limit");
+        s=lie_cuda_qwen4exp_runtime_begin_slot_window(q->runtime,0,&q->last,1,
+            LIE_CUDA_QMM_DECODE,1,e);
+        if(s==LIE_OK)s=drive(q,e);
+        if(s!=LIE_OK)return checked(q->model,s);
+    }
+    /* The checkpoint reader converts the native BF16 head row to exact F32
+     * and leaves READY intact. Decode can still consume these same logits. */
+    return checked(q->model,lie_cuda_qwen4exp_runtime_checkpoint_logits_read(
+        q->runtime,out,count,e));
+}
 void lie_sequence_cancel(lie_sequence *q){if(q)atomic_store(&q->cancelled,1);}
 lie_status lie_sequence_close(lie_sequence **ptr,lie_error *e) {
     if(!ptr||!*ptr)return LIE_INVALID;
@@ -333,16 +356,23 @@ lie_status lie_model_state_identity(lie_model *m,lie_state_identity *id,
     for(size_t i=0;i<sizeof(prop.uuid.bytes);++i)
         snprintf(uuid+2u*i,3u,"%02x",(unsigned char)prop.uuid.bytes[i]);
     char policy[512];
+    /* The prefill arithmetic is part of a persistent prefix's identity.
+     * Keep checkpoints from different shared/packed/FP8 policies separate. */
     int n=snprintf(policy,sizeof(policy),
         "lie-qwen4exp-cuda-aligned-v2/prefill-only/kv8/ctx=%u/chunk=%u/"
         "gpu=%s/cc=%d.%d/runtime=%d/driver=%d/"
-        "gdn=%u/qsa=%u/packed-expert=%u/dense=%u",
+        "gdn=%u/qsa=%u/packed-expert=%u/dense=%u/"
+        "shared=%u/packed-gu=%u/packed-down=%u/fp8-budget=%llu",
         m->plan.resolved.context,m->plan.resolved.chunk,uuid,
         prop.major,prop.minor,runtime,driver,
         m->plan.runtime.gdn_projection_fusion,
         m->plan.runtime.qsa_projection_fusion,
         m->plan.runtime.packed_expert_decode,
-        m->plan.resolved.packed_dense_decode);
+        m->plan.resolved.packed_dense_decode,
+        m->plan.runtime.shared_expert_fusion,
+        m->plan.runtime.packed_gate_up_prefill,
+        m->plan.runtime.packed_down_prefill,
+        (unsigned long long)m->plan.resolved.fp8_prefill_budget);
     if(n<0||(size_t)n>=sizeof(policy))return LIE_RESOURCE_LIMIT;
     int fd=lie_gguf_file_fd(m->file);
     if(fd<0)return LIE_INVALID;

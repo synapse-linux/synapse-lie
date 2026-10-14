@@ -18,6 +18,10 @@ static float bf16_float(uint16_t bits) {
     uint32_t word=(uint32_t)bits<<16u;float value;
     memcpy(&value,&word,sizeof(value));return value;
 }
+static uint16_t bf16_round(float value) {
+    uint32_t bits;memcpy(&bits,&value,sizeof(bits));
+    return (uint16_t)((bits+0x7fffu+((bits>>16u)&1u))>>16u);
+}
 static float fp8_float(unsigned code) {
     const unsigned exponent=(code>>3u)&15u,mantissa=code&7u;
     const float value=exponent?ldexpf(1.f+(float)mantissa/8.f,(int)exponent-7):
@@ -114,6 +118,109 @@ done:
     return ok;
 }
 
+/* Exercise the complete selected W8A8 operator after Q8 staging. The CPU
+ * oracle independently rounds each original Q8 coefficient and BF16 input to
+ * E4M3, then applies the stored group and row scales. This checks fragment
+ * consumption and both output dtypes, beyond byte-layout equivalence. */
+static int operator_case(cudaStream_t stream,const uint8_t *raw,
+                         void *d_encoded,void *d_scales,const uint16_t *scales) {
+    enum { M=17, STRIDE=K+3 };
+    const size_t input_bytes=(size_t)M*STRIDE*2u,x8_bytes=(size_t)M*K;
+    const size_t output_bytes=(size_t)M*N*4u;
+    uint16_t *input=malloc(input_bytes),*out_bf16=malloc(output_bytes/2u);
+    float *output=malloc(output_bytes),*row_scales=malloc(M*sizeof(*row_scales));
+    void *d_input=NULL,*d_x8=NULL,*d_row_scales=NULL,*d_output=NULL;
+    int ok=0;float max_f32=0.f,max_bf16=0.f,max_q8_delta=0.f;
+    unsigned max_bf16_ulp=0u;
+    if(!input||!out_bf16||!output||!row_scales)goto done;
+    for(unsigned row=0;row<M;++row)for(unsigned col=0;col<STRIDE;++col) {
+        const float value=col>=K||row==0u?0.f:
+            (float)((int)((row*11u+col*7u)%129u)-64)/16.f;
+        uint32_t word;memcpy(&word,&value,sizeof(word));
+        input[(size_t)row*STRIDE+col]=col>=K?0x7f80u:(uint16_t)(word>>16u);
+    }
+    if(!cuda_ok(cudaMalloc(&d_input,input_bytes),"operator input allocation")||
+       !cuda_ok(cudaMalloc(&d_x8,x8_bytes),"operator x8 allocation")||
+       !cuda_ok(cudaMalloc(&d_row_scales,M*sizeof(*row_scales)),"operator row scales")||
+       !cuda_ok(cudaMalloc(&d_output,output_bytes),"operator output allocation")||
+       !cuda_ok(cudaMemcpyAsync(d_input,input,input_bytes,cudaMemcpyHostToDevice,stream),
+                "operator input upload"))goto done;
+    lie_error error={0};
+    const lie_cuda_modelopt_quantize8_args quant={
+        .abi_version=1u,.struct_bytes=sizeof(quant),.m=M,.k=K,.input_stride=STRIDE,
+        .stream=stream,.input={d_input,input_bytes},.x8={d_x8,x8_bytes},
+        .row_scale={d_row_scales,M*sizeof(*row_scales)}};
+    if(lie_cuda_modelopt_quantize8_enqueue(&quant,&error)!=LIE_OK) {
+        fprintf(stderr,"Operator activation stage failed: %s\n",error.message);goto done;
+    }
+    lie_cuda_modelopt_prefill8w_args mm={
+        .abi_version=1u,.struct_bytes=sizeof(mm),.m=M,.n=N,.k=K,.npad=NPAD,
+        .group=64u,.tile=0u,.l64=0u,.f32=1u,.stream=stream,
+        .x8={d_x8,x8_bytes},.row_scale={d_row_scales,M*sizeof(*row_scales)},
+        .weight={d_encoded,(size_t)NPAD*K},
+        .group_scale={d_scales,(size_t)NPAD*GROUPS*2u},
+        .output={d_output,output_bytes}};
+    if(lie_cuda_modelopt_prefill8w_enqueue(&mm,&error)!=LIE_OK) {
+        fprintf(stderr,"W8A8 F32 operator failed: %s\n",error.message);goto done;
+    }
+    if(!cuda_ok(cudaMemcpyAsync(output,d_output,output_bytes,cudaMemcpyDeviceToHost,stream),
+                "W8A8 F32 download")||
+       !cuda_ok(cudaMemcpyAsync(row_scales,d_row_scales,M*sizeof(*row_scales),
+                cudaMemcpyDeviceToHost,stream),"W8A8 row scales download")||
+       !cuda_ok(cudaStreamSynchronize(stream),"W8A8 F32 complete"))goto done;
+    mm.f32=0u;mm.output.bytes=output_bytes/2u;
+    if(lie_cuda_modelopt_prefill8w_enqueue(&mm,&error)!=LIE_OK) {
+        fprintf(stderr,"W8A8 BF16 operator failed: %s\n",error.message);goto done;
+    }
+    if(!cuda_ok(cudaMemcpyAsync(out_bf16,d_output,output_bytes/2u,cudaMemcpyDeviceToHost,stream),
+                "W8A8 BF16 download")||
+       !cuda_ok(cudaStreamSynchronize(stream),"W8A8 BF16 complete"))goto done;
+    for(unsigned row=0;row<M;++row)for(unsigned col=0;col<N;++col) {
+        float expected=0.f,native=0.f;
+        for(unsigned group=0;group<GROUPS;++group) {
+            const float group_scale=bf16_float(scales[(size_t)group*NPAD+col]);
+            float dot=0.f;
+            for(unsigned k=group*64u;k<(group+1u)*64u;++k) {
+                const float x=bf16_float(input[(size_t)row*STRIDE+k]);
+                const float w=source_value(raw,col,k);
+                const float xq=fp8_float(fp8_nearest(x/row_scales[row]));
+                const float wq=fp8_float(fp8_nearest(w/group_scale));
+                dot=fmaf(xq,wq,dot);
+                native=fmaf(x,w,native);
+            }
+            expected=fmaf(dot,group_scale,expected);
+        }
+        expected*=row_scales[row];
+        const float got=output[(size_t)row*N+col];
+        const float got_bf16=bf16_float(out_bf16[(size_t)row*N+col]);
+        const float f32_error=fabsf(got-expected);
+        const float bf16_error=fabsf(got_bf16-expected);
+        const unsigned rounded=bf16_round(expected);
+        const unsigned actual=out_bf16[(size_t)row*N+col];
+        const unsigned bf16_ulp=actual>rounded?actual-rounded:rounded-actual;
+        if(!isfinite(got)||!isfinite(got_bf16)||
+           f32_error>0.005f+0.00002f*fabsf(expected)||bf16_ulp>1u) {
+            fprintf(stderr,"W8A8 operator mismatch row=%u col=%u got=%.9g bf16=%.9g expected=%.9g bf16_ulp=%u\n",
+                row,col,(double)got,(double)got_bf16,(double)expected,bf16_ulp);
+            goto done;
+        }
+        max_f32=fmaxf(max_f32,f32_error);
+        max_bf16=fmaxf(max_bf16,bf16_error);
+        if(bf16_ulp>max_bf16_ulp)max_bf16_ulp=bf16_ulp;
+        max_q8_delta=fmaxf(max_q8_delta,fabsf(expected-native));
+    }
+    printf("{\"scope\":\"original-q8-to-w8a8-operator\",\"cells_checked\":%u,\"output_dtypes\":[\"f32\",\"bf16\"],\"max_f32_abs_error\":%.9g,\"max_bf16_abs_error\":%.9g,\"max_bf16_ulp_error\":%u,\"max_q8_to_fp8_abs_delta\":%.9g}\n",
+        M*N,(double)max_f32,(double)max_bf16,max_bf16_ulp,(double)max_q8_delta);
+    ok=1;
+done:
+    if(d_input)cudaFree(d_input);
+    if(d_x8)cudaFree(d_x8);
+    if(d_row_scales)cudaFree(d_row_scales);
+    if(d_output)cudaFree(d_output);
+    free(input);free(out_bf16);free(output);free(row_scales);
+    return ok;
+}
+
 int main(void) {
     int devices=0;
     if(!cuda_ok(cudaGetDeviceCount(&devices),"device query")||!devices)return 77;
@@ -187,7 +294,8 @@ int main(void) {
     if(checked!=NPAD*K||padded!=(NPAD-N)*K||!nonzero)goto done;
     printf("{\"scope\":\"q8-original-to-fp8-fragment\",\"checked_bytes\":%u,\"padded_bytes\":%u,\"nonzero_bytes\":%u,\"group_scales_checked\":%u}\n",
         checked,padded,nonzero,NPAD*GROUPS);
-    ok=quantize_rows_case(stream);
+    ok=quantize_rows_case(stream)&&
+       operator_case(stream,raw,d_encoded,d_scales,scales);
 done:
     if(stream)cudaStreamSynchronize(stream);
     if(d_raw)cudaFree(d_raw);

@@ -5,6 +5,9 @@ The Spark Qwen worktree provides the shared C17/CUDA executor. Its admitted
 service is running at `http://192.168.5.156:8000/v1` with model
 `qwen3.8-flash-next-lie`. Local Pi defaults to this provider and model, so
 start it with `pi`.
+The newer SP17 CUDA policy is qualified in the public `synapse-lie-bench`
+through the same C17 core on the dedicated `.158`; it has not been deployed
+to `.156`. Long-context and multi-session qualification is SP18.
 Chat, SSE, reasoning and a Pi read-tool round trip are functionally verified.
 This deployment permits one active sequence, a262144-token configured context
 and4096 output tokens; long-context serving is not qualified by these smoke
@@ -193,9 +196,10 @@ copy-quote case omits the memo rewrite. Broad quality, corrected-path matched
 performance and shared-Q8 promotion remain open; see the
 [qualification evidence](docs/PROGRESS.md#sp16-gdn-correction-passes-cuda-text-coherence-restored--october-13-2026).
 
-On DGX Spark, `make spark` compiles the headless CUDA inference client and the
-Antirez Q2 GGUF/operator path for SM 12.1 into `build/spark/`. This executes
-through `synapse-lie-bench`; the Spark executor is not yet connected to HTTP. The model's FFN
+On DGX Spark, `make spark` compiles the CUDA inference client and the
+Antirez Q2 GGUF/operator path for SM 12.1 into `build/spark/`. The public
+benchmark and HTTP server link the same CUDA executor through the C17 core;
+the current `.156` service uses an earlier qualified binary. The model's FFN
 subgraph includes typed HC readout, routed/shared MoE and grouped HC write-back;
 the source now adapts Spark's 16x64 Tensor Core tiles to original IQ2_XXS
 gate/up and Q2_K down weights, with fused gate/up and grouped prefill routing.
@@ -204,13 +208,13 @@ prefetch/split-K paths; BF16 projections share their planned split-K scratch.
 The optional adapted Q8 K64 dense-decode profile can be selected with
 `make spark SPARK_Q8_K64_DECODE=ON`; it remains off by default pending CUDA
 and model qualification.
-An experimental TensorFold W8A8 E4M3 dense-prefill route is available only
-when explicitly admitted with `synapse-lie-bench --fp8-prefill-budget-mib N`;
-the budget covers retained converted weights and is charged to device-memory
-admission. On `.158`, matched 8K/64K trials improved median prefill by about
-5.4%, while decode was 0.6–1.1% lower. Output IDs diverged from native Q8 at
-the first generated token, so the candidate remains opt-in pending quality
-acceptance; decode stays on native Q8_0.
+The TensorFold W8A8 E4M3 dense-prefill route is now selected by default under
+a bounded 4096-MiB sidecar budget. It stages original Q8 weights lossily for
+eligible prefill calls; guarded and scratch-limited calls retain Q8, and
+decode remains Q8. The four-prompt bounded text check found no new observed
+task failure, but broad quality remains open. The public SP17 core benchmark
+has completed one actual 2048-token corpus prefill and 32 reactive decode
+steps. See the [SP17 record](docs/PROGRESS.md#sp17-closed-automatic-defaults-and-public-core-benchmark--october-14-2026).
 The [Spark performance roadmap](docs/DGX-SPARK.md#performance-gap-analysis-and-roadmap--2026-10-12)
 records the selected-path comparison, dominant expert/layout costs and fixed
 implementation steps. FP8's changed generated state can also change measured
