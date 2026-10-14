@@ -1,6 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Core job teardown uses one destructor — October 14, 2026
+
+`core_submit.c` now initializes the private job gate and its first reference
+before copying the request. If unpublished preparation fails, it cancels any
+created flow and calls `lie_core_job_drop()`; `core_retire.c` owns all resource
+destruction for both unpublished and retired jobs. A flow that was not created
+is skipped. This removes the second field-by-field free list, so later job
+resources have one teardown owner. Two zero-to-zero steering schedule writes
+were removed from the copy path.
+
+The normal and ASan/UBSan bench/server builds pass. Ten focused core, worker,
+steering, prefill and vision CTests pass in each build. LeakSanitizer remains
+disabled under ptrace. No original-model inference or performance benchmark
+was run; the core phase remains open.
+
 ## Core prompt preparation has one owner — October 14, 2026
 
 `src/core_prompt.c` now owns the model-neutral admission work before sequence

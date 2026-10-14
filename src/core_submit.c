@@ -37,13 +37,20 @@ int lie_core_submit_steering(lie_core *w, const lie_core_request *request,
   if (result)
     return result;
   lie_job *j = calloc(1, sizeof(*j));
+  if (!j)
+    goto prepare_failed;
+  if (pthread_mutex_init(&j->gate, NULL)) {
+    free(j);
+    j = NULL;
+    goto prepare_failed;
+  }
+  atomic_init(&j->refs, 1); /* Sole unpublished owner until slot publication. */
   lie_flow_options options = {
       LIE_OUTPUT_SLOTS,
       LIE_CORE_TOKEN_BYTES * (w->mtp_path ? w->info.mtp.max_output_tokens : 1) +
           (request->stop_count ? LIE_STOP_BYTES : 0),
       131072};
-  if (!j ||
-      !lie_core_input_copy_sized(request, &j->request, &j->request_storage,
+  if (!lie_core_input_copy_sized(request, &j->request, &j->request_storage,
                                  &j->request_bytes))
     goto prepare_failed;
   j->loop_options=loop_options;lie_loop_report_init(&j->loop_report);
@@ -54,10 +61,8 @@ int lie_core_submit_steering(lie_core *w, const lie_core_request *request,
     j->schedule=calloc(1,sizeof(*j->schedule));if(!j->schedule)goto prepare_failed;
     j->schedule->abi_version=LIE_STEERING_SCHEDULE_ABI;j->schedule->struct_bytes=sizeof(*j->schedule);
     j->schedule->count=schedule->count;
-    for(size_t i=0;i<schedule->count;++i){j->schedule->steps[i]=schedule->steps[i];
-      if(j->schedule->steps[i].settings.ffn==0)j->schedule->steps[i].settings.ffn=0;
-      if(j->schedule->steps[i].settings.attention==0)j->schedule->steps[i].settings.attention=0;
-    }
+    for (size_t i = 0; i < schedule->count; ++i)
+      j->schedule->steps[i] = schedule->steps[i];
   }
   if (j->request.kind == LIE_INPUT_MESSAGES) {
     if (j->request.chat.reasoning.mode == LIE_THINKING_DEFAULT) {
@@ -96,9 +101,7 @@ int lie_core_submit_steering(lie_core *w, const lie_core_request *request,
               calloc(j->request.max_tokens, sizeof(*j->score_offsets))))) ||
       lie_flow_create(&options, &j->flow) != LIE_FLOW_OK)
     goto prepare_failed;
-  if (pthread_mutex_init(&j->gate, NULL))
-    goto prepare_failed;
-  atomic_init(&j->refs, 2);
+  atomic_store(&j->refs, 2);
   atomic_init(&j->cancel, false);
   atomic_init(&j->semantic_active, false);
   atomic_init(&j->semantic_done, false);
@@ -148,17 +151,9 @@ int lie_core_submit_steering(lie_core *w, const lie_core_request *request,
   return 0;
 prepare_failed:
   if (j) {
-    lie_loop_detector_destroy(j->loop_detector);
-    if (j->flow) {
+    if (j->flow)
       (void)lie_flow_cancel(j->flow);
-      (void)lie_flow_destroy(&j->flow);
-    }
-    free(j->request_storage);
-    free(j->output_ids);
-    free(j->scores);
-    free(j->score_offsets);
-    free(j->schedule);
-    free(j);
+    lie_core_job_drop(j);
   }
   pthread_mutex_lock(&w->gate);
   --w->preparing;

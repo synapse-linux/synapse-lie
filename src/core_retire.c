@@ -54,7 +54,7 @@ void lie_core_job_drop(lie_job *j) {
     return;
   lie_event_stream_destroy(j->events);
   lie_loop_detector_destroy(j->loop_detector);
-  if (lie_flow_destroy(&j->flow) != LIE_FLOW_OK)
+  if (j->flow && lie_flow_destroy(&j->flow) != LIE_FLOW_OK)
     abort();
   free(j->request_storage);
   free(j->output_ids);

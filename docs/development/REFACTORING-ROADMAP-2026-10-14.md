@@ -114,6 +114,11 @@ lookup now live with steering application in `core_steering.c`. Job retain and
 cancellation now live with retirement in `core_retire.c`. `worker.c` retains the
 one owner loop, wakeups and core lifetime; this source move does not change
 the cancellation latch, owner scheduling or numerical dispatch.
+Unpublished admission failures now release job fields through the same
+`lie_core_job_drop()` destructor as retired jobs. Admission initializes its
+private gate and first reference before allocations that can fail. This
+removes a second teardown list while preserving flow cancellation before
+destroy. It is a lifecycle ownership change within the open core phase.
 
 Phase 4 acceptance needs a new causal comparison after Q2 integration. The
 Q2 recovery worktree still uses a monolithic `lie_owner_step()` in
