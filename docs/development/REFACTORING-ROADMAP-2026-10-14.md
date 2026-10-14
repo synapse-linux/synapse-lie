@@ -159,6 +159,13 @@ state. The remaining OpenAI replay, cancellation and admission paths still
 need a narrow request-lifecycle interface before the broad private header can
 be retired.
 
+Actuator's telemetry projections, publication and metric registration now
+reside in `src/http/telemetry.c`, rather than the libuv transport file. The
+module still sees the broad private `server` layout. Moving its mutable
+counters into a single telemetry-owned state, then passing a narrow borrowed
+core/registry view, is the next boundary before shrinking
+`server_internal.h`.
+
 Documentation and offline conversion recipes can be reconciled separately;
 they do not establish support for a new model family. The GLM merge was
 separately requested and completed; the source review alone grants no GPU

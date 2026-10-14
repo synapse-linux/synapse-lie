@@ -1,5 +1,10 @@
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+Actuator metric registration and projections are owned by
+`src/http/telemetry.c`; `server.c` invokes registration and periodic
+publication while retaining libuv and connection ownership. This source split
+does not change metric names, types, units or timing boundaries.
+
 ## GLM53 metrics scope
 
 GLM53 bench and server use the same core token, timing and retirement ledger.

@@ -10,6 +10,8 @@ The server and canonical core bench now share an explicit
 [model-profile loader](docs/guides/MODEL-CONFIG.md); no profile is loaded by
 default.
 OpenAI model list and detail responses share one protocol projection.
+Actuator telemetry registration and projection are isolated from the HTTP
+transport in a C17 module.
 Bench and server share the core's
 [queue pickup and executor timing](docs/reference/HTTP.md#per-request-executor-timings)
 snapshot; queue pickup is separate from prefill and decode work.

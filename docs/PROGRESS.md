@@ -1,6 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## HTTP telemetry separated from transport — October 14, 2026
+
+Actuator's backend, scheduler, cache, completion and diagnostic projections,
+throughput publication and metric registration now live in
+`src/http/telemetry.c`. The change moves more than 500 lines of functional code out of
+`server.c`; the transport still owns the worker, libuv handles, metric
+registry and request connections. The new module uses the existing private
+server layout, so narrowing that shared state is a later boundary.
+
+The no-model HTTP/monitor suite, synthetic serving suite and performance
+accounting fixture pass in host and ASan/UBSan builds. An initial HTTP/monitor
+test invocation failed because it received the synthetic server instead of the
+no-model server expected by that test; the correct invocation passed. No model
+or GPU was used, and the split does not claim a runtime performance change.
+
 ## OpenAI model catalog projection — October 14, 2026
 
 The list and detail model routes now use one pure OpenAI JSON projection in

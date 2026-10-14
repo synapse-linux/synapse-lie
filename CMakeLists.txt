@@ -702,7 +702,7 @@ add_executable(synapse-lie-bench tools/lie-bench.c tools/core-bench.c tools/stat
 target_link_libraries(synapse-lie-bench PRIVATE lie_core lie_bench_native lie_model_config)
 add_executable(synapse-lie-bench-report tools/native/report_main.c)
 target_link_libraries(synapse-lie-bench-report PRIVATE lie_bench_native)
-set(LIE_SERVER_HTTP_SOURCES src/server.c src/http/openai.c src/http/openai_models.c src/http/actuator.c src/http/url.c)
+set(LIE_SERVER_HTTP_SOURCES src/server.c src/http/openai.c src/http/openai_models.c src/http/actuator.c src/http/telemetry.c src/http/url.c)
 add_executable(synapse-lie-server ${LIE_SERVER_HTTP_SOURCES})
 target_link_libraries(synapse-lie-server PRIVATE lie_metrics lie_runtime lie_uv lie_model_config PkgConfig::HTTP)
 if(LIE_GUFO_RUNTIME)

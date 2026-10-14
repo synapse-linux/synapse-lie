@@ -5,6 +5,7 @@
 /* Request-scope, borrowed view. The transport retains all handles and buffers. */
 #include "lie/metrics.h"
 #include "lie/worker.h"
+#include "telemetry.h"
 #include <json-c/json.h>
 #include <stddef.h>
 #include <stdbool.h>
@@ -32,9 +33,6 @@ void lie_http_error_detail(connection *c, int code, const char *key, const char 
 void lie_http_error_response(connection *c, int code, const char *key);
 bool lie_http_decode_component(char *value);
 bool lie_http_backend_ready(server *s);
-json_object *lie_http_backend_json(server *s);
-void lie_http_update_throughput(server *s, bool force);
-char *lie_http_llm_json(server *s);
 void lie_http_route_actuator(connection *c, char *query);
 
 #endif
