@@ -1,0 +1,170 @@
+/* SPDX-License-Identifier: MIT */
+#include "worker_internal.h"
+#include "core_clock.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+/* Client-side admission publishes a prepared job to the sole worker owner. */
+int lie_core_submit_steering(lie_core *w, const lie_core_request *request,
+                            const lie_steering_schedule *schedule,lie_job **out) {
+  if (!w || !request || !out || *out ||
+      request->abi_version != LIE_CORE_REQUEST_ABI ||
+      request->struct_bytes != sizeof(*request))
+    return 3;
+  if(schedule){
+    if(!w->steering_path||schedule->abi_version!=LIE_STEERING_SCHEDULE_ABI||
+       schedule->struct_bytes!=sizeof(*schedule)||!schedule->count||schedule->count>LIE_STEERING_SCHEDULE_MAX||!schedule->steps)return 3;
+    for(size_t i=0;i<schedule->count;++i)
+      if(!lie_core_steering_settings_valid(&schedule->steps[i].settings)||schedule->steps[i].position>=w->options.context||
+         (i&&schedule->steps[i-1].position>=schedule->steps[i].position))return 3;
+  }
+  pthread_mutex_lock(&w->gate);
+  int result = w->info.state != LIE_READY || atomic_load(&w->stop) ? 1
+               : w->info.active + w->info.queued + w->preparing >= LIE_CORE_JOBS
+                   ? 2
+                   : 0;
+  if (!result && request->image_count &&
+      (!w->vision_path || request->image_count > w->info.vision.max_images))
+    result = 3;
+  lie_generation_policy policy = w->generation_policy;
+  lie_loop_options loop_options=w->loops.policy;
+  if (!result && request->max_tokens > policy.max_output_tokens)
+    result = 3;
+  if (!result)
+    ++w->preparing;
+  pthread_mutex_unlock(&w->gate);
+  if (result)
+    return result;
+  lie_job *j = calloc(1, sizeof(*j));
+  lie_flow_options options = {
+      LIE_OUTPUT_SLOTS,
+      LIE_CORE_TOKEN_BYTES * (w->mtp_path ? w->info.mtp.max_output_tokens : 1) +
+          (request->stop_count ? LIE_STOP_BYTES : 0),
+      131072};
+  if (!j ||
+      !lie_core_input_copy_sized(request, &j->request, &j->request_storage,
+                                 &j->request_bytes))
+    goto prepare_failed;
+  j->loop_options=loop_options;lie_loop_report_init(&j->loop_report);
+  lie_job_completion_info_init(&j->completion);
+  if(loop_options.mode!=LIE_LOOP_OFF&&!(j->loop_detector=lie_loop_detector_create(&loop_options)))
+    goto prepare_failed;
+  if(schedule){
+    j->schedule=calloc(1,sizeof(*j->schedule));if(!j->schedule)goto prepare_failed;
+    j->schedule->abi_version=LIE_STEERING_SCHEDULE_ABI;j->schedule->struct_bytes=sizeof(*j->schedule);
+    j->schedule->count=schedule->count;
+    for(size_t i=0;i<schedule->count;++i){j->schedule->steps[i]=schedule->steps[i];
+      if(j->schedule->steps[i].settings.ffn==0)j->schedule->steps[i].settings.ffn=0;
+      if(j->schedule->steps[i].settings.attention==0)j->schedule->steps[i].settings.attention=0;
+    }
+  }
+  if (j->request.kind == LIE_INPUT_MESSAGES) {
+    if (j->request.chat.reasoning.mode == LIE_THINKING_DEFAULT) {
+      j->request.chat.reasoning.mode = policy.reasoning.mode;
+      if (!j->request.chat.reasoning.discard_history)
+        j->request.chat.reasoning.discard_history =
+            policy.reasoning.discard_history;
+    }
+    if (j->request.chat.reasoning.effort == LIE_REASONING_DEFAULT)
+      j->request.chat.reasoning.effort = policy.reasoning.effort;
+    if (j->request.chat.reasoning.mode == LIE_THINKING_ON &&
+        !j->request.chat.reasoning.budget_set &&
+        !j->request.chat.reasoning.budget_tokens)
+      j->request.chat.reasoning.budget_tokens = policy.reasoning.budget_tokens;
+    j->request.chat.reasoning.budget_set = 1;
+    if (j->request.chat.reasoning.budget_tokens &&
+        j->request.chat.reasoning.mode != LIE_THINKING_ON)
+      goto prepare_failed;
+  }
+  lie_reasoning_decoder_init(
+      &j->reasoning, j->request.kind == LIE_INPUT_MESSAGES &&
+                         j->request.chat.reasoning.mode == LIE_THINKING_ON);
+  j->thinking_started=j->reasoning.active;
+  j->automatic_output = !j->request.max_tokens;
+  if (j->automatic_output)
+    j->request.max_tokens = w->options.context - 1 < policy.max_output_tokens
+                                ? w->options.context - 1
+                                : policy.max_output_tokens;
+  j->output_limit = j->request.max_tokens;
+  if (
+      !(j->output_ids =
+            calloc(j->request.max_tokens, sizeof(*j->output_ids))) ||
+      (j->request.generation.logprobs &&
+       (!(j->scores = calloc(j->request.max_tokens, sizeof(*j->scores))) ||
+        !(j->score_offsets =
+              calloc(j->request.max_tokens, sizeof(*j->score_offsets))))) ||
+      lie_flow_create(&options, &j->flow) != LIE_FLOW_OK)
+    goto prepare_failed;
+  if (pthread_mutex_init(&j->gate, NULL))
+    goto prepare_failed;
+  atomic_init(&j->refs, 2);
+  atomic_init(&j->cancel, false);
+  atomic_init(&j->semantic_active, false);
+  atomic_init(&j->semantic_done, false);
+  j->owner = w;
+  j->steering.abi_version=LIE_JOB_STEERING_ABI;
+  j->steering.struct_bytes=sizeof(j->steering);
+  static atomic_uint_fast64_t output_serial = 1;
+  j->trace_id=(uint64_t)atomic_fetch_add(&output_serial,1);
+  snprintf(j->output_identity, sizeof(j->output_identity), "lie-%s-%llu",
+           w->output_namespace,
+           (unsigned long long)j->trace_id);
+  j->info.timing_valid = true;
+  j->info.max_decode_output_tokens =
+      w->mtp_path && !request->stop_count && !request->generation.logprobs &&
+              !request->generation.logit_bias_count
+          ? w->info.mtp.max_output_tokens
+          : 1;
+  (void)lie_flow_request(j->flow, LIE_OUTPUT_SLOTS);
+  pthread_mutex_lock(&w->gate);
+  --w->preparing;
+  size_t index = 0;
+  if (w->info.state != LIE_READY || atomic_load(&w->stop))
+    result = 1;
+  else {
+    while (index < LIE_CORE_JOBS && w->jobs[index])
+      ++index;
+    if (index == LIE_CORE_JOBS)
+      result = 2;
+  }
+  if (!result) {
+    j->prefill = w->prefill;
+    j->queue_enqueued_valid = lie_core_queue_clock_ns(&j->queue_enqueued_ns);
+    w->jobs[index] = j;
+    ++w->info.queued;
+    *out = j;
+    lie_worker_trace_job_locked(w,j,LIE_TRACE_ADMITTED,LIE_OK,0,0,0,true);
+  }
+  pthread_mutex_unlock(&w->gate);
+  if (result) {
+    (void)lie_flow_cancel(j->flow);
+    atomic_store(&j->refs, 1);
+    lie_core_job_drop(j);
+    return result;
+  }
+  lie_worker_signal_fd(w->wake);
+  lie_worker_signal_fd(w->notice);
+  return 0;
+prepare_failed:
+  if (j) {
+    lie_loop_detector_destroy(j->loop_detector);
+    if (j->flow) {
+      (void)lie_flow_cancel(j->flow);
+      (void)lie_flow_destroy(&j->flow);
+    }
+    free(j->request_storage);
+    free(j->output_ids);
+    free(j->scores);
+    free(j->score_offsets);
+    free(j->schedule);
+    free(j);
+  }
+  pthread_mutex_lock(&w->gate);
+  --w->preparing;
+  pthread_mutex_unlock(&w->gate);
+  return 3;
+}
+int lie_core_submit(lie_core *w,const lie_core_request *r,lie_job **out){
+    return lie_core_submit_steering(w,r,NULL,out);
+}

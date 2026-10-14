@@ -131,6 +131,7 @@ void lie_worker_poison(lie_core *w, const lie_error *error);
 void lie_worker_publish_attention_dispatch(lie_core *w);
 lie_status lie_worker_steering_refresh(lie_job *j, lie_error *error);
 uint64_t lie_worker_steering_boundary(const lie_job *j);
+bool lie_core_steering_settings_valid(const lie_steering_settings *settings);
 lie_status lie_core_steering_apply(lie_job *j, lie_error *error);
 lie_status lie_core_steering_schedule_apply(lie_job *j, lie_error *error);
 lie_prepare_result lie_core_prepare_job(lie_core *w, size_t index,

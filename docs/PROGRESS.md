@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Core job submission has one source owner — October 14, 2026
+
+`src/core_submit.c` now owns client-side request copying, job allocation,
+admission-slot publication and refusal cleanup. `src/core_admission.c` keeps
+worker-side prompt and sequence preparation. Both use the same private C17 job
+layout and the existing steering-scale validator; `worker.c` remains the sole
+inference thread. The moved submission and validator bodies match their prior
+source apart from private symbol names.
+
+The full host build passes. Focused core, lifetime, cache, MTP, steering,
+vision, HTTP and benchmark tests pass 49/49 in normal and ASan/UBSan builds.
+Three failures previously reproduced on clean `develop` remain excluded.
+No original-weight inference or host/GPU timing was run for this source split.
+
 ## Core admission and steering preparation have one source module — October 14, 2026
 
 `src/core_admission.c` now owns prompt preparation, sequence creation,

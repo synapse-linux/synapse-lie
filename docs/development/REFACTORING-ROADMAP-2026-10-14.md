@@ -300,6 +300,12 @@ loop remains in `worker.c`; admission, prefill and decode dispatch are now in
 `src/core_admission.c`, `src/core_prefill.c` and `src/core_decode.c`.
 Control-path profiling is still open.
 
+Client-side request copying, job allocation and slot publication now have one
+source owner in `src/core_submit.c`; worker-side prompt and sequence preparation
+remain in `src/core_admission.c`. The same `lie_job` and owner thread are used
+by bench and server. This source split does not measure host-control cost or
+remove any numerical backend dependency.
+
 `src/core_cache.c` now owns the cache lookup, checkpoint, RAM capture/restore
 and SSD completion path. The single worker still decides when those operations
 run. `src/core_retire.c` owns the direct completion, flow and reference-release

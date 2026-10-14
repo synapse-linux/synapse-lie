@@ -2,6 +2,7 @@
 #include "worker_internal.h"
 #include "output_json.h"
 #include <openssl/evp.h>
+#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -88,6 +89,10 @@ static bool truncate_turn(lie_core_request *r) {
   if (!image_count)
     r->images = NULL;
   return true;
+}
+bool lie_core_steering_settings_valid(const lie_steering_settings *s){
+    return s&&s->abi_version==LIE_STEERING_POLICY_ABI&&s->struct_bytes==sizeof(*s)&&
+           isfinite(s->ffn)&&fabsf(s->ffn)<=100&&isfinite(s->attention)&&fabsf(s->attention)<=100;
 }
 /* FINISHED retires the slot; callers must not access the borrowed job again. */
 lie_prepare_result lie_core_prepare_job(lie_core *w, size_t index,
