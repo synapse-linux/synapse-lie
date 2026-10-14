@@ -9,6 +9,20 @@
 #define MAX_RESPONSE LIE_HTTP_MAX_RESPONSE
 #define MAX_TEXT MAX_RESPONSE /* Independent byte bound; storage grows on demand. */
 
+bool lie_http_output_state_init(lie_http_output_state *state) {
+  state->text = calloc(1, 1);
+  if (!state->text)
+    return false;
+  state->text_capacity = 1;
+  return true;
+}
+void lie_http_output_state_dispose(lie_http_output_state *state) {
+  free(state->text);
+  free(state->reasoning);
+  json_object_put(state->calls);
+  *state = (lie_http_output_state){0};
+}
+
 bool lie_http_output_append(char **p, size_t *capacity, size_t *used,
                           const char *text, size_t bytes) {
   if (bytes > MAX_TEXT - *used)

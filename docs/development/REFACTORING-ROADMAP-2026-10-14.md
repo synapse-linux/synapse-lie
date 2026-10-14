@@ -113,6 +113,10 @@ stored lookup now pins a visible record once and matches that record's identity
 to the retained request without per-request ID snapshots. The
 same server and connection layouts are still shared with OpenAI admission
 and event pumps, so the phase 1/2 ownership boundary remains incomplete.
+The OpenAI event pumps now use one owned output-state type for each request or
+choice, with one init/dispose path for accumulated text, reasoning and tool
+calls. Wire cursors and libuv handles remain with the transport. This is a
+source-ownership slice within D; the broader lifecycle contract remains open.
 One server-owned terminal-failure decision now serves the one-choice and
 multiple-choice pumps. It fixes the multi-choice malformed-tool response and
 counter while leaving Chat/Responses SSE projection with their wire owners.

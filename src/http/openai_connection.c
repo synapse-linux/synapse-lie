@@ -35,8 +35,8 @@ bool lie_http_openai_model_view(connection *c, lie_openai_model_view *out) {
 char *lie_http_decorate_wire(connection *c, char *owned, bool stream) {
   lie_live_wire_view view = {
       .request_id = c->request_id,
-      .reasoning = c->reasoning,
-      .reasoning_bytes = c->reasoning_bytes,
+      .reasoning = c->output.reasoning,
+      .reasoning_bytes = c->output.reasoning_bytes,
       .event_token_end = c->delivery.event.token_offset + c->delivery.event.tokens,
       .options = c->stored ? c->stored_options : c->wire_options,
       .job = c->job,

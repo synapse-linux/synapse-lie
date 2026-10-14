@@ -1,6 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## One owned HTTP output state per request or choice — October 14, 2026
+
+The Chat/Responses event pumps now keep accumulated text, reasoning, tool
+calls and semantic-stream status in one C17 output state for each request or
+choice. Admission initializes it and connection retirement disposes it. The
+wire-format cursors and libuv handles remain with the transport. This removes
+duplicated ownership fields without adding a per-token dispatch or allocation.
+
+Four focused HTTP contracts pass in Release and ASan/UBSan. The full synthetic
+Chat, Responses and tool-call suites also pass in both builds. A matched
+private-loopback CPU-fixture ABBA against parent `1b15d4f4` measures median
+Chat single response at 8.650 -> 8.626 ms and two-choice response at 17.176
+-> 17.185 ms, across 60 timed requests per arm and two arms per binary. The
+second parent's Responses arm drifted, so this does not establish a Responses
+latency gain. The fixture includes executor time and cannot resolve small HTTP
+overhead changes or establish original-model throughput. Raw values and exact
+validation exits are retained in local `evidence/http-output-state-20261014/`.
+The end-of-delivery original-Q2 checkpoint follows after its closure.
+
 ## Stored-record lookup reuses the record-store identity — October 14, 2026
 
 The retained route now looks up and pins a visible record once, then matches

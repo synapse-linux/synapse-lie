@@ -108,29 +108,31 @@ void lie_http_pump_choices(connection *c) {
         if(c->streaming) {
           char *chunk=lie_wire_reindex(lie_wire_tool_event(c->request_id,c->owner->model_id,
               c->created,c->delivery.event.call,c->delivery.event.kind==LIE_EVENT_TOOL_START),i,false);
-          row->semantic_streamed=true;c->choice_cursor=(i+1)%c->choice_count;
+          row->output.semantic_streamed = true;
+          c->choice_cursor = (i + 1) % c->choice_count;
           lie_http_queue_write(c,chunk,chunk?strlen(chunk):0,WRITE_STREAM);return;
         }
         lie_http_event_release(c);continue;
       }
       if (c->delivery.event.kind == LIE_EVENT_TOOL_CALL) {
-        if (!row->calls)
-          row->calls = json_object_new_array();
+        if (!row->output.calls)
+          row->output.calls = json_object_new_array();
         json_object *call = lie_output_call_json(c->delivery.event.call);
-        if (!call || !row->calls) {
+        if (!call || !row->output.calls) {
           json_object_put(call);
           lie_http_close_connection(c);
           lie_http_event_release(c);
           return;
         }
-        json_object_array_add(row->calls, call);
+        json_object_array_add(row->output.calls, call);
         lie_http_event_release(c);
         continue;
       }
       if (c->delivery.event.kind == LIE_EVENT_REASONING) {
-        if (!lie_http_output_append(&row->reasoning, &row->reasoning_capacity,
-                           &row->reasoning_bytes, c->delivery.event.text,
-                           c->delivery.event.bytes)) {
+        if (!lie_http_output_append(
+                &row->output.reasoning, &row->output.reasoning_capacity,
+                &row->output.reasoning_bytes, c->delivery.event.text,
+                c->delivery.event.bytes)) {
           lie_http_close_connection(c);
           lie_http_event_release(c);
           return;
@@ -141,7 +143,7 @@ void lie_http_pump_choices(connection *c) {
                                    c->request_id, c->owner->model_id,
                                    c->created, c->delivery.event.text, c->delivery.event.bytes),
                                i, false);
-          row->semantic_streamed = true;
+          row->output.semantic_streamed = true;
           c->choice_cursor = (i + 1) % c->choice_count;
           lie_http_queue_write(c, chunk, chunk ? strlen(chunk) : 0, WRITE_STREAM);
           return;
@@ -149,15 +151,17 @@ void lie_http_pump_choices(connection *c) {
         lie_http_event_release(c);
         continue;
       }
-      if (!lie_http_output_append(&row->text, &row->capacity, &row->bytes, c->delivery.event.text,
-                         c->delivery.event.bytes)) {
+      if (!lie_http_output_append(&row->output.text, &row->output.text_capacity,
+                                  &row->output.text_bytes,
+                                  c->delivery.event.text,
+                                  c->delivery.event.bytes)) {
         lie_http_close_connection(c);
         lie_http_event_release(c);
         return;
       }
       if (!terminal) {
         if (c->streaming && c->delivery.event.bytes) {
-          row->semantic_streamed=true;
+          row->output.semantic_streamed = true;
           c->choice_cursor = (i + 1) % c->choice_count;
           c->logprob_cursor = row->logprob_cursor;
           char *chunk = lie_wire_reindex(
@@ -183,8 +187,8 @@ void lie_http_pump_choices(connection *c) {
         return;
       }
       json_object *message = lie_http_assistant_message(
-          row->text, row->bytes, row->reasoning, row->reasoning_bytes,
-          row->calls);
+          row->output.text, row->output.text_bytes, row->output.reasoning,
+          row->output.reasoning_bytes, row->output.calls);
       if (!message) {
         lie_http_close_connection(c);
         return;
@@ -206,7 +210,7 @@ void lie_http_pump_choices(connection *c) {
       if (c->streaming) {
         c->logprob_cursor = 0;
         chunk =
-            c->buffer_tool_turn && !row->semantic_streamed
+            c->buffer_tool_turn && !row->output.semantic_streamed
                 ? lie_wire_message(c->request_id, c->owner->model_id,
                                    c->created, message, &row->info, true, false)
                 : lie_wire_end(c->request_id, c->owner->model_id, c->created,

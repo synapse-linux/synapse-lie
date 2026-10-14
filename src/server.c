@@ -191,17 +191,13 @@ static void closed(uv_handle_t *h) {
     *p = c->next;
   --s->active;
   lie_http_telemetry_connections(s, s->active);
-  json_object_put(c->calls);
   json_object_put(c->wire_options);
   for (unsigned i = 0; i < c->choice_count; ++i) {
-    free(c->choice[i].text);
-    free(c->choice[i].reasoning);
-    json_object_put(c->choice[i].calls);
+    lie_http_output_state_dispose(&c->choice[i].output);
     json_object_put(c->choice[i].completion);
   }
   free(c->body);
-  free(c->text);
-  free(c->reasoning);
+  lie_http_output_state_dispose(&c->output);
   free(c);
 }
 void lie_http_close_connection(connection *c) {

@@ -178,17 +178,11 @@ void lie_http_submit_chat(connection *c) {
   server *s = c->owner;
   stored_request *stored = c->stored;
   if (c->choices) {
-    free(c->text);
-    free(c->reasoning);
-    c->text = NULL;
-    c->reasoning = NULL;
-    c->text_capacity = c->reasoning_capacity = 0;
+    lie_http_output_state_dispose(&c->output);
     for (unsigned i = 0; i < c->choice_count; ++i) {
       choice_output *row = &c->choice[i];
       row->parent = c;
-      row->text = calloc(1, 1);
-      row->capacity = 1;
-      if (!row->text ||
+      if (!lie_http_output_state_init(&row->output) ||
           uv_poll_init(&s->loop, &row->poll,
                        lie_job_event_fd(lie_choices_job(c->choices, i)))) {
         lie_http_close_connection(c);

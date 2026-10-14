@@ -85,9 +85,7 @@ bool lie_http_admit_chat(connection *c) {
                         (c->logprobs && request.stop_count);
   c->choice_count = request.choices;
   if (!c->streaming || c->buffer_tool_turn || c->responses) {
-    c->text = calloc(1, 1);
-    c->text_capacity = 1;
-    if (!c->text) {
+    if (!lie_http_output_state_init(&c->output)) {
       lie_chat_free(&request);
       lie_http_error_response(c, 500, "allocation_failed");
       return false;

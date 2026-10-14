@@ -15,6 +15,7 @@
 #include "openai_wire.h"
 #include "openai_replay.h"
 #include "request_lifecycle.h"
+#include "response.h"
 #include "telemetry_state.h"
 #include "telemetry.h"
 #include <json-c/json.h>
@@ -29,11 +30,10 @@ typedef struct stored_request stored_request;
 typedef struct {
   uv_poll_t poll;
   connection *parent;
-  bool initialized, done, semantic_streamed;
-  char *text, *reasoning;
-  size_t bytes, capacity, reasoning_bytes, reasoning_capacity;
+  bool initialized, done;
+  lie_http_output_state output;
   uint64_t logprob_cursor;
-  json_object *calls, *completion;
+  json_object *completion;
   lie_job_info info;
 } choice_output;
 typedef struct {
@@ -50,9 +50,9 @@ struct connection {
   char url[2048];
   size_t url_size, headers_size, body_size, wire_size;
   uint64_t started;
-  char *response, *body, *text, *reasoning;
-  size_t body_capacity, text_bytes, text_capacity, reasoning_bytes,
-      reasoning_capacity;
+  char *response, *body;
+  size_t body_capacity;
+  lie_http_output_state output;
   bool response_reasoning_started;
   bool management, responded, input_done, closing, writing, streaming,
       include_usage;
@@ -74,14 +74,13 @@ struct connection {
   uint64_t logprob_cursor;
   json_object *wire_options;
   bool buffer_tool_turn, responses;
-  bool semantic_streamed, response_text_started;
+  bool response_text_started;
   size_t tool_start_count;
   bool await_cancel;
   bool replay;
   lie_http_replay_state replay_state;
   int64_t replay_after;
   uint64_t response_sequence;
-  json_object *calls;
   char request_id[96];
   int64_t created;
 };
