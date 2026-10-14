@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## OpenAI steering input parsed outside transport — October 14, 2026
+
+`src/http/openai_steering_parse.c` now owns the optional steering schedule
+parser and a shared scale validator. The retained steering endpoint uses the
+same validator for `ffn` and `attention`; it still owns its HTTP response and
+borrows the private connection layout. The parser includes only the C17 core
+and JSON contracts. Parsing runs once per request, with no change to the
+numerical path. Host and ASan/UBSan OpenAI, semantic and route tests pass on
+synthetic CPU fixtures; this is not a model throughput result.
+
 ## Live OpenAI wire projection borrows a narrow view — October 14, 2026
 
 `src/http/openai_wire.c` now formats live Chat/Responses JSON and SSE from a
@@ -88,11 +98,12 @@ run, and this source split makes no throughput claim.
 ## OpenAI steering separated from HTTP transport — October 14, 2026
 
 The optional `dir_steering_plan` parser and retained-choice steering endpoint
-now reside in `src/http/openai_steering.c`. The parser receives the request
-bytes and borrowed worker explicitly; it does not own a libuv handle. The
-endpoint still borrows the private request layout, so this source split does
-not finish the OpenAI admission boundary. Validation now checks a scale's JSON
-type before converting it to a number.
+were first moved to `src/http/openai_steering.c`. The parser receives the
+request bytes and borrowed worker explicitly; it does not own a libuv handle.
+The endpoint still borrows the private request layout, so this source split
+does not finish the OpenAI admission boundary. Validation checks a scale's
+JSON type before converting it to a number. The parser was subsequently
+separated into `openai_steering_parse.c`.
 
 The native bench/server steering contract, OpenAI state, semantic event and
 HTTP route tests pass on the CPU fixture in the host build. ASan/UBSan checks

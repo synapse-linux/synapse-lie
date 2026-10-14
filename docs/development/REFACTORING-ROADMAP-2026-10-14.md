@@ -161,9 +161,10 @@ decoration now have separate stored and live formatters. Both borrow narrow
 views; neither owns transport state or includes the libuv connection layout.
 OpenAI replay, cancellation and admission still need a narrow
 request-lifecycle interface before the broad private header can be retired.
-The optional steering plan parser and retained-choice control endpoint now
-have one OpenAI module; the core worker still owns steering state. This removes
-that extension from `server.c` without changing the shared core admission path.
+The optional steering plan parser now has a separate OpenAI source file and a
+single scale validator shared with the retained-choice control endpoint. The
+core worker still owns steering state. The endpoint remains transport-bound;
+this split does not change the shared core admission path.
 
 The HTTP consumer now has one [event ownership boundary](HTTP-REQUEST-LIFECYCLE.md)
 for event acquisition, loan release, credit return and foreground cancellation
