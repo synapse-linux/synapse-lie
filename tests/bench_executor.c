@@ -20,7 +20,7 @@ lie_status lie_model_preparation(lie_model *m, lie_preparation_api *out, lie_err
 #include <string.h>
 #include <time.h>
 struct lie_model { unsigned context,runs,width,chunk; uint64_t domain; uint32_t drafts; int mode; bool mtp; unsigned vision; };
-struct lie_sequence { lie_model *m; unsigned position,step,prefill_chunk,serial; int32_t *prompt; unsigned char scope[32]; atomic_bool cancelled; lie_eos_policy eos_policy; bool capture_mutated; };
+struct lie_sequence { lie_model *m; unsigned position,step,prefill_chunk,serial; int32_t *prompt; unsigned char scope[32]; atomic_bool cancelled; lie_eos_policy eos_policy; bool capture_mutated,forced; int32_t forced_token; };
 static atomic_uint_fast64_t domain_counter=1;
 #ifdef LIE_BENCH_REFERENCE
 /* Reference CLI tests exercise C1 only; this fixture performs no inference. */
@@ -117,6 +117,7 @@ lie_status lie_sequence_prefill(lie_sequence *s,const int32_t *p,size_t n,lie_er
 }
 lie_status lie_sequence_decode(lie_sequence *s,lie_decode_result *d,lie_error *e) {
     if (atomic_load(&s->cancelled)) return LIE_CANCELLED;
+    if(s->forced){s->forced=false;*d=(lie_decode_result){.token=s->forced_token,.emitted=1,.position=++s->position};s->prompt[s->position-1]=d->token;++s->step;return LIE_OK;}
     if (s->m->mode==4) { snprintf(e->message,sizeof(e->message),"synthetic mutating failure; no retry"); return LIE_BACKEND_FAILED; }
     if(s->m->mode>=8&&s->m->mode<=10){struct timespec delay={0,10000000};while(nanosleep(&delay,&delay)&&errno==EINTR){}}
     /* Mode 11 deliberately violates the admitted policy to exercise the
@@ -183,7 +184,9 @@ lie_status lie_model_reasoning_close_tokens(lie_model *m, int32_t *p, size_t c, 
     (void)m; (void)p; (void)c; (void)n; (void)e; return LIE_UNSUPPORTED;
 }
 lie_status lie_sequence_force_next_token(lie_sequence *s, int32_t t, lie_error *e) {
-    (void)s; (void)t; (void)e; return LIE_UNSUPPORTED;
+    (void)e;
+    if(!s||!s->position||s->forced||t<0||t>=256||s->position>=s->m->context)return LIE_INVALID;
+    s->forced=true;s->forced_token=t;return LIE_OK;
 }
 lie_status lie_sequence_constrain(lie_sequence *s,
                                   const lie_generation_constraints *o,

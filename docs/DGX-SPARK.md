@@ -1473,3 +1473,35 @@ publish convolution/KV/PLE/history state transactionally, and coordinate
 rollback/commit. No native CUDA or original-weight test has been run for this
 change, so it establishes host-side contracts only, not GPU correctness or
 performance parity.
+
+### SP16 fixed-continuation scoring — October 14, 2026
+
+`tools/score-bench.inc`, reached by the public `synapse-lie-bench --suite score`,
+now scores a supplied continuation through the existing shared executor. The
+input file contains physical prefix IDs followed by expected continuation IDs:
+
+```sh
+synapse-lie-bench --suite score -m MODEL --prompt-ids prefix-and-continuation.ids \
+  --output NEW-SCORE.jsonl --pp 2048 --tg 256 --prefill-chunk 2048 --ctx-alloc 4096
+```
+
+The path reads raw logits before forcing the expected token, then calls ordinary
+executor decode. CUDA remains responsible for model forward; host double-precision
+log-sum-exp computes only the metric. EOS is scored and consumed as an ordinary
+expected token. Every successful row records its position, expected ID, argmax
+and NLL. The summary reports continuation-only conditional perplexity and argmax
+hits. Input hashes, physical IDs, model policy, synthetic status and completion
+exit status are retained. Nonfinite logits, wrong forced output/position, invalid
+input, cancellation and context overflow refuse success. Output creation is
+exclusive. This is neither a throughput run nor a broad quality certificate;
+reference-generated continuations must be labelled as such because they bias a
+quality comparison. Fixed independent text is needed for model-quality assessment.
+
+The deterministic executor fixture passes the independent softmax oracle, forced
+non-argmax IDs, EOS continuation, NaN refusal, input/capacity/option refusal and
+exclusive-output checks in normal and ASan/UBSan builds (LSan disabled). The
+existing corpus-walk CTest also passes in both builds. The Python score fixture
+is registered only when the existing LIE_LEGACY_PYTHON_TESTS switch is enabled;
+it was executed directly in these builds. This is host protocol/metric evidence,
+not CUDA qualification. No GPU run or default promotion was performed, and SP16
+remains open. HC-Q8 remains a retained faster candidate pending quality assessment.

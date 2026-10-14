@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+For fixed-continuation quality diagnostics, `synapse-lie-bench --suite score
+--help` describes teacher-forced scoring through the shared executor. It reports
+raw-token NLL and conditional perplexity, separately from throughput. See the
+SP16 scoring note in [DGX Spark](docs/DGX-SPARK.md).
+
 The Spark Qwen worktree provides the shared C17/CUDA executor. Its admitted
 service is running at `http://192.168.5.156:8000/v1` with model
 `qwen3.8-flash-next-lie`. Local Pi defaults to this provider and model, so

@@ -1,0 +1,53 @@
+{
+  "scope": "CPU synthetic protocol and metric verification only; no GPU/model inference",
+  "commands": [
+    {
+      "command": "initial cmake --build build/sp17-host --target test-steered-lie-bench -j 4",
+      "exit_code": 1,
+      "diagnostic": "-Werror=misleading-indentation in score-bench.inc cleanup; corrected before subsequent builds"
+    },
+    {
+      "command": "cmake --build build/sp17-host --target test-synthetic-lie-bench -j 4",
+      "exit_code": 0
+    },
+    {
+      "command": "cmake --build build/sp17-host-asan --target test-synthetic-lie-bench -j 4",
+      "exit_code": 0
+    },
+    {
+      "command": "ctest --test-dir build/sp17-host -R ^score-bench-contract$ --output-on-failure",
+      "exit_code": 0,
+      "scope": "No tests found: legacy Python registration disabled; not acceptance evidence"
+    },
+    {
+      "command": "python3 tests/test_score_bench.py build/sp17-host/test-synthetic-lie-bench",
+      "exit_code": 0,
+      "result": "independent numerical/protocol oracle PASS"
+    },
+    {
+      "command": "ASAN_OPTIONS=detect_leaks=0 python3 tests/test_score_bench.py build/sp17-host-asan/test-synthetic-lie-bench",
+      "exit_code": 0,
+      "result": "independent numerical/protocol oracle PASS"
+    },
+    {
+      "command": "ctest --test-dir build/sp17-host -R ^corpus-walk-native-contract$ --output-on-failure",
+      "exit_code": 0,
+      "passed": 1
+    },
+    {
+      "command": "ASAN_OPTIONS=detect_leaks=0 ctest --test-dir build/sp17-host-asan -R ^corpus-walk-native-contract$ --output-on-failure",
+      "exit_code": 0,
+      "passed": 1
+    }
+  ],
+  "source_sha256": {
+    "tools/score-bench.inc": "8942174e93da6f617491d5570caf6c73770965b3a66c51e093f196d08ea75332",
+    "tools/lie-bench.c": "85206f56e66a589c0e12ddd04283bd37191700351c7245b5969319fee253f7ce",
+    "tests/test_score_bench.py": "4aab9f429faa76ab2dd37a1ad8aaa3c57ec5e72d3ec4854420bb8482b0307015",
+    "tests/bench_executor.c": "e33874953be0e7764dfc0d41f53f4a53f4d6a54ba0fbd1b16834cd4e9284bf52",
+    "CMakeLists.txt": "7aeeb6d137d560e107be5424a81cb4e8b27bd53b8fc515e0f2560076d505f221"
+  },
+  "gpu_run": false,
+  "default_changed": false,
+  "sp16_closed": false
+}

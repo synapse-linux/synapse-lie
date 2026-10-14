@@ -3556,6 +3556,7 @@ if(BUILD_TESTING)
   add_executable(test-synthetic-lie-bench tools/lie-bench.c tools/core-bench.c tools/state-bench.c tests/bench_executor.c)
   target_include_directories(test-synthetic-lie-bench PRIVATE include)
   target_link_libraries(test-synthetic-lie-bench PRIVATE lie_core lie_bench_native PkgConfig::JSON OpenSSL::Crypto m)
+  lie_python_test(score-bench-contract ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_score_bench.py $<TARGET_FILE:test-synthetic-lie-bench>)
   add_executable(test-state-bench-native tests/test_state_bench_native.c)
   target_link_libraries(test-state-bench-native PRIVATE lie_bench_native)
   add_test(NAME state-capture-controls-native COMMAND test-state-bench-native

@@ -337,8 +337,12 @@ done:
     free(output);free(logits);return ok;
 }
 #include "walk-bench.inc"
+#ifndef LIE_BENCH_REFERENCE
+#include "score-bench.inc"
+#endif
 int main(int argc,char **argv) {
 #ifndef LIE_BENCH_REFERENCE
+    for(int i=1;i+1<argc;++i)if(!strcmp(argv[i],"--suite")&&!strcmp(argv[i+1],"score"))return score_main(argc,argv);
     extern int lie_core_bench_main(int,char **);
     extern int lie_state_bench_main(int,char **);
     for(int i=1;i+1<argc;++i)if(!strcmp(argv[i],"--suite")&&!strcmp(argv[i+1],"core"))return lie_core_bench_main(argc,argv);
@@ -382,7 +386,7 @@ int main(int argc,char **argv) {
                  "Without --output, --csv NEW-CSV preserves raw evidence as NEW-CSV.jsonl.\n"
                  "Advanced: --restore auto|replay, --rope-scaling native|yarn2|yarn4.\n"
                  "Legacy ds4-walk (C1, natural EOS) and other diagnostics remain explicit --suite choices.\n"
-                 "Use --suite core|state|http|report --help for their separate controls.\n"
+                 "Use --suite core|state|score|http|report --help for their separate controls.\n"
                  "--build-info opens no model. GPU runs require coordinated leases; fixtures are NOT-INFERENCE.");
 #endif
             return 0;
