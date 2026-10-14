@@ -1,0 +1,231 @@
+{
+  "additional_triton_text_sources": [
+    {
+      "bytes": 36235,
+      "http_status": 200,
+      "path": "third_party/triton-f797708c-pipeline/third_party/nvidia/lib/TritonNVIDIAGPUToLLVM/ElementwiseOpToLLVM.cpp",
+      "sha256": "90261ec90c0f47e8d42f9c4aca94f5608cb26d3083bd0e7c05204353c1eed540",
+      "url": "https://raw.githubusercontent.com/triton-lang/triton/f797708c0626e5f9840ca5b0a98790e2c7cb09ad/third_party/nvidia/lib/TritonNVIDIAGPUToLLVM/ElementwiseOpToLLVM.cpp"
+    },
+    {
+      "bytes": 7399,
+      "http_status": 200,
+      "path": "third_party/triton-f797708c-pipeline/python/triton/language/math.py",
+      "sha256": "08abee21ce6230a873ed0831f70f9570b7ce39969dbf9b2f28ae1a1992ee1cc7",
+      "url": "https://raw.githubusercontent.com/triton-lang/triton/f797708c0626e5f9840ca5b0a98790e2c7cb09ad/python/triton/language/math.py"
+    },
+    {
+      "bytes": 31176,
+      "http_status": 200,
+      "path": "third_party/triton-f797708c-pipeline/lib/Conversion/TritonGPUToLLVM/ElementwiseOpToLLVM.cpp",
+      "sha256": "8ccca8b9a61883ab90f5ece69b17cf95053ae43a464451dd446d8d05fd4cab6e",
+      "url": "https://raw.githubusercontent.com/triton-lang/triton/f797708c0626e5f9840ca5b0a98790e2c7cb09ad/lib/Conversion/TritonGPUToLLVM/ElementwiseOpToLLVM.cpp"
+    },
+    {
+      "bytes": 23857,
+      "http_status": 200,
+      "path": "third_party/triton-f797708c-pipeline/third_party/nvidia/backend/compiler.py",
+      "sha256": "d012f2a7e705592e590630a0df58099ceeb9ef71517c561fc81644c0c9399658",
+      "url": "https://raw.githubusercontent.com/triton-lang/triton/f797708c0626e5f9840ca5b0a98790e2c7cb09ad/third_party/nvidia/backend/compiler.py"
+    },
+    {
+      "bytes": 12310,
+      "http_status": 200,
+      "path": "third_party/triton-f797708c-pipeline/third_party/nvidia/lib/TritonNVIDIAGPUToLLVM/TritonGPUToLLVM.cpp",
+      "sha256": "ac2716b1cf94b29956538bafcb43d851aa31eb210f0dc90c161aeef9582c01e2",
+      "url": "https://raw.githubusercontent.com/triton-lang/triton/f797708c0626e5f9840ca5b0a98790e2c7cb09ad/third_party/nvidia/lib/TritonNVIDIAGPUToLLVM/TritonGPUToLLVM.cpp"
+    },
+    {
+      "bytes": 34789,
+      "http_status": 200,
+      "path": "third_party/triton-f797708c-pipeline/python/src/llvm.cc",
+      "sha256": "90edd1a9a774c5056a703006dbb11d2148f5aaea0940b38d0481ae48055eb779",
+      "url": "https://raw.githubusercontent.com/triton-lang/triton/f797708c0626e5f9840ca5b0a98790e2c7cb09ad/python/src/llvm.cc"
+    },
+    {
+      "bytes": 86812,
+      "http_status": 200,
+      "path": "third_party/triton-f797708c-pipeline/python/src/ir.cc",
+      "sha256": "8e62c8c70851b644331f9c213b6b0e47b58a05a568b8613c601ce9e3b2a9d0ef",
+      "url": "https://raw.githubusercontent.com/triton-lang/triton/f797708c0626e5f9840ca5b0a98790e2c7cb09ad/python/src/ir.cc"
+    },
+    {
+      "bytes": 7710,
+      "http_status": 200,
+      "path": "third_party/triton-f797708c-pipeline/include/triton/Conversion/TritonGPUToLLVM/ElementwiseOpToLLVMBase.h",
+      "sha256": "50875351a1708691ee4320b805ba172da9f1d9a52b11cf3c907243dfe9c97aa2",
+      "url": "https://raw.githubusercontent.com/triton-lang/triton/f797708c0626e5f9840ca5b0a98790e2c7cb09ad/include/triton/Conversion/TritonGPUToLLVM/ElementwiseOpToLLVMBase.h"
+    }
+  ],
+  "aggregate_numerical_spdx": "MIT AND Apache-2.0",
+  "base_commit": "30153086286dfebf01d8458a22b52362a7bd0846",
+  "compiled": false,
+  "compiler_provenance": {
+    "bytes": 7951,
+    "path": "third_party/triton-f797708c-pipeline/provenance.json",
+    "sha256": "106751abe8f6496b415a7ba308f53a003b6b8bd135705dc33d30345d3290e04f"
+  },
+  "compiler_source_facts": [
+    "Triton math functions and IR builder produce Math sin/cos operations",
+    "Elementwise math lowering retains attributes; MathToLLVM converts fast-math attributes",
+    "LLVM Math float unary operations default to no fast-math flags",
+    "Pinned NVPTX direct approximate trig patterns require approximate-function flag"
+  ],
+  "contract": "docs/CUDA-ROPE-SOURCE.md",
+  "current_cpp_math_names_prove_original_compiled_math_identity": false,
+  "first_party_control_spdx": "MIT",
+  "historical_qualification_receipts_modified": false,
+  "initial_mit_source_commit": "191188075bca56a7c71074a79375eb4c1cb22e1c",
+  "kind": "manual_source_derivation_not_qualification",
+  "licenses": [
+    "third_party/TensorFold-LICENSE",
+    "third_party/tensorfold-v061-path/LICENSE"
+  ],
+  "llvm_provenance": {
+    "bytes": 1900,
+    "path": "third_party/llvm-1f126a6d-nvptx/provenance.json",
+    "sha256": "0d5825a028026f66b2ad7f62bb7cb56567ccc5eba6c1364d771a04c28016b624"
+  },
+  "new_host_worker_allocation_stream_event_device_wait_or_cpu_model_forward": false,
+  "notice": "third_party/tensorfold-v061-path/NOTICE",
+  "original": [
+    {
+      "bytes": 27255,
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/glue.py",
+      "sha256": "6934d5de5919ee222b347d5841036c2c4ea28784d7f5419f93128f9ff099e5ff"
+    },
+    {
+      "bytes": 20842,
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/attention.py",
+      "sha256": "ab41744715725efb604a95be94c02ed5699e3dcb0148e5c1909ec8db1fa84692"
+    }
+  ],
+  "original_compiler_trig_flags_range_ftz_instructions_accepted": false,
+  "performance_accepted": false,
+  "preserved": [
+    "Position/text/offset/axis selection",
+    "Partner shuffles and frequency lookup",
+    "Normalization and BF16/quantization/store boundaries",
+    "Uniform and numerical guards",
+    "Kernel launches and GPU/HOST thread counts",
+    "C17 reactive scheduling/resource/completion ownership",
+    "Public ABI/HTTP/persisted State and existing allocations/streams/barriers"
+  ],
+  "preserved_native_trig_functions": [
+    "sinf",
+    "cosf"
+  ],
+  "public_abi_layout_changed": false,
+  "remaining": [
+    "Actual original/native trig flag/instruction/range/FTZ correspondence",
+    "Finish selected-path numerical and launch source audit",
+    "Installed tokenizer/XGrammar/LSE/capture/private-pool acceptance",
+    "Deferred grouped build/SDK/whole-model numerical/performance acceptance"
+  ],
+  "retained_llvm_text_sources": [
+    {
+      "bytes": 15141,
+      "http_status": 200,
+      "path": "third_party/llvm-1f126a6d-nvptx/llvm/LICENSE.TXT",
+      "sha256": "8d85c1057d742e597985c7d4e6320b015a9139385cff4cbae06ffc0ebe89afee",
+      "url": "https://raw.githubusercontent.com/llvm/llvm-project/1f126a6dea50d185c0781743a667390037ae88bd/llvm/LICENSE.TXT"
+    },
+    {
+      "bytes": 100387,
+      "http_status": 200,
+      "path": "third_party/llvm-1f126a6d-nvptx/llvm/lib/Target/NVPTX/NVPTXInstrInfo.td",
+      "sha256": "ac0013dfe07f85775bdb3ca505697d36e0b3488eb8aeddfaaa69f271e10c82f7",
+      "url": "https://raw.githubusercontent.com/llvm/llvm-project/1f126a6dea50d185c0781743a667390037ae88bd/llvm/lib/Target/NVPTX/NVPTXInstrInfo.td"
+    },
+    {
+      "bytes": 20604,
+      "http_status": 200,
+      "path": "third_party/llvm-1f126a6d-nvptx/mlir/lib/Conversion/MathToLLVM/MathToLLVM.cpp",
+      "sha256": "e9c49899fd517c455d80c0c68d018f857d0658baf28f6b27d8f2e364eea03bdd",
+      "url": "https://raw.githubusercontent.com/llvm/llvm-project/1f126a6dea50d185c0781743a667390037ae88bd/mlir/lib/Conversion/MathToLLVM/MathToLLVM.cpp"
+    },
+    {
+      "bytes": 37735,
+      "http_status": 200,
+      "path": "third_party/llvm-1f126a6d-nvptx/mlir/include/mlir/Dialect/Math/IR/MathOps.td",
+      "sha256": "3186f063976485ec46ebbf5385d535c9c87c254a155732670ea3d119c8c2b6ac",
+      "url": "https://raw.githubusercontent.com/llvm/llvm-project/1f126a6dea50d185c0781743a667390037ae88bd/mlir/include/mlir/Dialect/Math/IR/MathOps.td"
+    }
+  ],
+  "schema": 1,
+  "selected": [
+    {
+      "bytes": 998,
+      "path": "kernels/cuda/rope_math.cuh",
+      "sha256": "886a08a2b71afe558e3f6cac77e68f7d8a1d6954601f481a87061fee5c734023"
+    },
+    {
+      "bytes": 11339,
+      "path": "kernels/cuda/attn_prep.cu",
+      "sha256": "657ce8c94315c3fdcb92eb13e03902df54123a64de5892ac1179ad328afe0a40"
+    },
+    {
+      "bytes": 15704,
+      "path": "kernels/cuda/qsa_score.cu",
+      "sha256": "e359e6a0b758cb1b3b0f256ba303633d9b08273bfdbd82c1140d5442fac0214f"
+    }
+  ],
+  "separate_mtp_vision_fork_integration_changed_or_accepted": false,
+  "source_changes": [
+    "Shared rotary helper reached by existing serial/storage/multi preparation and pooling wrappers",
+    "Preserved native F32 position conversion/RN frequency multiply",
+    "Preserved partner sine RN multiply and signed cosine FMA",
+    "Preserved caller BF16 conversion and math binding"
+  ],
+  "tested": false,
+  "tests_deferred_by_explicit_owner_instruction": true,
+  "unused_investigation_removed": [
+    {
+      "bytes": 295729,
+      "http_status": 200,
+      "path": "third_party/llvm-1f126a6d-nvptx/llvm/lib/Target/NVPTX/NVPTXISelLowering.cpp",
+      "reason": "Unused investigation reference removed before checkpoint",
+      "retained": false,
+      "sha256": "be887631e100e7cea48c067dd1d3d68d869c2a3da21217a514362cc95af76b91",
+      "url": "https://raw.githubusercontent.com/llvm/llvm-project/1f126a6dea50d185c0781743a667390037ae88bd/llvm/lib/Target/NVPTX/NVPTXISelLowering.cpp"
+    },
+    {
+      "bytes": 1613,
+      "http_status": 200,
+      "path": "third_party/llvm-1f126a6d-nvptx/llvm/lib/Target/NVPTX/CMakeLists.txt",
+      "reason": "Unused investigation reference removed before checkpoint",
+      "retained": false,
+      "sha256": "379c22faf2d2b8da364260440912a7d6c7bd96f57cf46782063b4491ec72b1c4",
+      "url": "https://raw.githubusercontent.com/llvm/llvm-project/1f126a6dea50d185c0781743a667390037ae88bd/llvm/lib/Target/NVPTX/CMakeLists.txt"
+    },
+    {
+      "bytes": 19334,
+      "http_status": 200,
+      "path": "third_party/llvm-1f126a6d-nvptx/llvm/lib/Target/NVPTX/NVPTXTargetMachine.cpp",
+      "reason": "Unused investigation reference removed before checkpoint",
+      "retained": false,
+      "sha256": "10db3cd3fa5a563ce796553ed403d2a2faa66d7aa4950fe5147c39fb0647f581",
+      "url": "https://raw.githubusercontent.com/llvm/llvm-project/1f126a6dea50d185c0781743a667390037ae88bd/llvm/lib/Target/NVPTX/NVPTXTargetMachine.cpp"
+    },
+    {
+      "bytes": 11068,
+      "http_status": 200,
+      "path": "third_party/llvm-1f126a6d-nvptx/llvm/lib/Target/NVPTX/NVPTXGenericToNVVM.cpp",
+      "reason": "Unused investigation reference removed before checkpoint",
+      "retained": false,
+      "sha256": "4a54e6ee5c24455a3778eb119d437269f6f79dce33383108590b6f2402f62ac3",
+      "url": "https://raw.githubusercontent.com/llvm/llvm-project/1f126a6dea50d185c0781743a667390037ae88bd/llvm/lib/Target/NVPTX/NVPTXGenericToNVVM.cpp"
+    },
+    {
+      "bytes": 87065,
+      "http_status": 200,
+      "path": "third_party/llvm-1f126a6d-nvptx/llvm/lib/Target/NVPTX/NVPTXISelDAGToDAG.cpp",
+      "reason": "Unused investigation reference removed before checkpoint",
+      "retained": false,
+      "sha256": "3994dabc912be280d252cb9b15676ed9d4cc6e515a6a19cdafb6b0aae0316167",
+      "url": "https://raw.githubusercontent.com/llvm/llvm-project/1f126a6dea50d185c0781743a667390037ae88bd/llvm/lib/Target/NVPTX/NVPTXISelDAGToDAG.cpp"
+    }
+  ],
+  "upstream_commit": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "whole_algorithmic_parity": false
+}

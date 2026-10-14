@@ -1,0 +1,99 @@
+{
+  "actual_selected_scope": "BF16 current serial storage/multi, shared private chunk body; packed producers unchanged",
+  "aggregate_numerical_spdx": "MIT AND Apache-2.0",
+  "base_commit": "31fd24d5f45f8c7ea5d5fa717855d03035d78a88",
+  "compiled": false,
+  "configuration_build_preparation_sanitizer_sdk_gpu_model_remote_execution": false,
+  "contract": "docs/CUDA-ATTENTION-MATRIX-SOURCE.md",
+  "global_bf16_geometry": {
+    "channels_per_lane": 8,
+    "column": "lane*8",
+    "complete_vectors_before_shared_stores": true,
+    "four_byte_aligned_loan_fallback_preserved": true,
+    "k_v_row": "warp+4*i, i in0..15 with key<n mask and existing sparse IDs",
+    "q_head": "warp+4*i, i in0..3 with head<12 mask"
+  },
+  "historical_original_compiler_text_read_only": [
+    {
+      "bytes": 45393,
+      "path": "evidence/attention-multi-compiler-read-r3/_chunks_multi.ttgir",
+      "sha256": "5ac3c2a3b8fbbbe2331a4948dc37c80ecd11cd5bf51821cb5015bdcf7110bc21"
+    },
+    {
+      "bytes": 77777,
+      "path": "evidence/attention-multi-compiler-read-r3/_chunks_multi.ptx",
+      "sha256": "862dee40622abb1d8dd848754a1995d225103ae5f2c9d1bbc5a3905d9ffe34df"
+    },
+    {
+      "bytes": 1101,
+      "path": "evidence/attention-multi-compiler-read-r3/_chunks_multi.json",
+      "sha256": "1fccbc5befe479cf9284a41535a6290c2961073b4d50c7e31fbac0670047a567"
+    }
+  ],
+  "historical_qualification_receipts_modified": false,
+  "interpretation_correction": "Original BF16 K convert_layout lowers to two N32 shared exchanges plus matrix reads; preceding direct/register interpretation is superseded",
+  "k_conversion": {
+    "borrowed_shared_byte_extent": 16384,
+    "matrix_byte_address": "(read XOR(64*sector))+512*quarter",
+    "n_rows_per_pass": 32,
+    "output_k16_steps": "4*quarter+2*sector and next; x/y then z/w",
+    "output_n32_block": "pass",
+    "passes": 2,
+    "read_byte_base": "((t&7)<<11)|((((t&7)<<4)|((t&96)<<2)) XOR ((t<<1)&48))",
+    "read_retirement": "CTA store/read barriers between passes; final reads retire at V admission before overwrite",
+    "store_byte_address": "(sector ? (write XOR64)+8192 : write)+128*row",
+    "store_vector": "8*pass+2*row+sector",
+    "vector_stores_per_lane_per_pass": 8,
+    "write_byte_base": "(((t<<6)&7680)|((t&7)<<4)) XOR ((t&96)>>1)",
+    "x4_matrix_reads_per_lane_per_pass": 8
+  },
+  "kind": "manual_source_derivation_not_qualification",
+  "licenses": [
+    "third_party/TensorFold-LICENSE",
+    "third_party/tensorfold-v061-path/LICENSE"
+  ],
+  "notice": "third_party/tensorfold-v061-path/NOTICE",
+  "original": {
+    "bytes": 20842,
+    "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/attention.py",
+    "sha256": "ab41744715725efb604a95be94c02ed5699e3dcb0148e5c1909ec8db1fa84692"
+  },
+  "owned_hosts_tb_remote_handles_waiters_reservations_future_grants": "NONE",
+  "performance_accepted": false,
+  "preceding_frozen_source_derivation": "third_party/tensorfold-attention-matrix-source-audit.json",
+  "preserved": [
+    "Original selected QK/PV accumulator order and BF16 boundaries",
+    "Cache/causal/sparse masks and fault suppression before candidate publication",
+    "Chunk512/tile64/four warps and kernel grids",
+    "Existing source shared arrays and sizes",
+    "Public ABI/persisted State, allocation/stream/event owners, HOST/GPU workers",
+    "C17 reactive scheduling/resource/completion ownership"
+  ],
+  "public_abi_layout_changed": false,
+  "q_v_shared_store_order": "Original even-row vectors then odd-row vectors, vec8/perPhase1/maxPhase8",
+  "reactive_ownership_host_gpu_workers_changed": false,
+  "remaining": [
+    "Original KV8 scale/code layout conversion and native shared producers",
+    "Actual current serial compiler specialization and matrix address/register/generated correspondence",
+    "Exact generated ordering, register/local/shared footprint and installed math/FTZ",
+    "Whole-model intermediate/token correctness and repeated matched prefill/decode performance"
+  ],
+  "schema": 1,
+  "separate_mtp_vision_fork_integration_changed_or_accepted": false,
+  "softmax_source_sequence": [
+    "Existing F32 probability exponential",
+    "Accumulator alpha multiply before P BF16 conversion/store",
+    "P store and CTA visibility barrier",
+    "Existing complete P/V fragments and ordered PV MMA",
+    "Existing F32 probability reduction and denominator FMA after PV"
+  ],
+  "source_commit": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "target": {
+    "bytes": 39938,
+    "path": "kernels/cuda/attention.cu",
+    "sha256": "29b54a519d67e9026337621d61d51bce5fdbf7e5eb0a1d62d0126a9acb7e32f5"
+  },
+  "tested": false,
+  "tests_deferred_by_explicit_owner_instruction": true,
+  "whole_engine_algorithmic_parity_accepted": false
+}

@@ -22,6 +22,8 @@ struct lie_flow {
     unsigned char *payload;
     size_t storage, cursor, head, queued, in_flight, borrowed;
     uint64_t demand, generation, published;
+    uint64_t device_generation;
+    int device_held;
     lie_flow_end end;
     int error, terminal_observed;
     int wake[2];
@@ -139,6 +141,29 @@ lie_flow_status lie_flow_begin(lie_flow *f, lie_flow_ticket ticket) {
     pthread_mutex_unlock(&f->mutex);
     return status;
 }
+lie_flow_status lie_flow_hold(lie_flow *f, lie_flow_ticket ticket) {
+    if (!f) return LIE_FLOW_INVALID;
+    pthread_mutex_lock(&f->mutex);
+    lie_flow_status status = LIE_FLOW_INVALID;
+    if (matches(f, ticket, f->in_flight, SLOT_RUNNING)) {
+        if (f->end != LIE_FLOW_ACTIVE) status = LIE_FLOW_CLOSED;
+        else if (f->device_held) status = LIE_FLOW_BUSY;
+        else { f->device_held = 1; f->device_generation = ticket.generation; status = LIE_FLOW_OK; }
+    }
+    pthread_mutex_unlock(&f->mutex);
+    return status;
+}
+lie_flow_status lie_flow_unhold(lie_flow *f, lie_flow_ticket ticket) {
+    if (!f) return LIE_FLOW_INVALID;
+    pthread_mutex_lock(&f->mutex);
+    lie_flow_status status = LIE_FLOW_INVALID;
+    if (ticket.owner == f && f->device_held && ticket.generation == f->device_generation) {
+        f->device_held = 0; status = LIE_FLOW_OK;
+        notify(f, LIE_FLOW_WORK_READY); notify(f, LIE_FLOW_OUTPUT_READY);
+    }
+    pthread_mutex_unlock(&f->mutex);
+    return status;
+}
 lie_flow_status lie_flow_commit(lie_flow *f, lie_flow_ticket ticket, size_t bytes,
                                 uint64_t tokens, int finish) {
     if (!f) return LIE_FLOW_INVALID;
@@ -173,6 +198,22 @@ done:
     pthread_mutex_unlock(&f->mutex);
     return status;
 }
+lie_flow_status lie_flow_return_empty(lie_flow *f, lie_flow_ticket ticket) {
+    if (!f) return LIE_FLOW_INVALID;
+    pthread_mutex_lock(&f->mutex);
+    lie_flow_status status = LIE_FLOW_INVALID;
+    if (matches(f, ticket, f->in_flight, SLOT_RUNNING)) {
+        slot *s = &f->slots[f->in_flight];
+        if (f->end == LIE_FLOW_ACTIVE) {
+            if (f->demand != UINT64_MAX) f->demand = add_demand(f->demand, s->grant);
+            status = LIE_FLOW_OK;
+        } else status = LIE_FLOW_CLOSED;
+        s->state = SLOT_FREE; f->in_flight = NO_SLOT;
+        notify(f, LIE_FLOW_WORK_READY); notify(f, LIE_FLOW_OUTPUT_READY);
+    }
+    pthread_mutex_unlock(&f->mutex);
+    return status;
+}
 lie_flow_status lie_flow_abort(lie_flow *f, lie_flow_ticket ticket, int error) {
     if (!f || !error) return LIE_FLOW_INVALID;
     pthread_mutex_lock(&f->mutex);
@@ -189,7 +230,7 @@ lie_flow_status lie_flow_finish(lie_flow *f) {
     pthread_mutex_lock(&f->mutex);
     lie_flow_status status = LIE_FLOW_OK;
     if (f->end != LIE_FLOW_ACTIVE) status = LIE_FLOW_CLOSED;
-    else if (f->in_flight != NO_SLOT) status = LIE_FLOW_BUSY;
+    else if (f->in_flight != NO_SLOT || f->device_held) status = LIE_FLOW_BUSY;
     else {
         f->end = LIE_FLOW_COMPLETE; f->demand = 0;
         notify(f, LIE_FLOW_WORK_READY); notify(f, LIE_FLOW_OUTPUT_READY);
@@ -220,7 +261,7 @@ lie_flow_status lie_flow_next(lie_flow *f, lie_flow_event *out) {
         *out = (lie_flow_event){LIE_FLOW_ACTIVE, 0, {f, s->generation},
             f->payload + i * f->options.chunk_bytes, s->bytes, s->tokens, s->offset};
         status = LIE_FLOW_OK;
-    } else if (f->end != LIE_FLOW_ACTIVE && f->in_flight == NO_SLOT) {
+    } else if (f->end != LIE_FLOW_ACTIVE && f->in_flight == NO_SLOT && !f->device_held) {
         if (f->terminal_observed) status = LIE_FLOW_CLOSED;
         else {
             *out = (lie_flow_event){ .end = f->end, .error_code = f->error };
@@ -246,9 +287,9 @@ lie_flow_status lie_flow_snapshot(lie_flow *f, lie_flow_state *out) {
     if (!f || !out) return LIE_FLOW_INVALID;
     pthread_mutex_lock(&f->mutex);
     *out = (lie_flow_state){ f->demand, f->published, f->queued,
-        f->in_flight != NO_SLOT, f->borrowed != NO_SLOT, f->storage,
+        f->in_flight != NO_SLOT, f->borrowed != NO_SLOT, f->storage, f->options.chunk_bytes,
         f->in_flight != NO_SLOT && f->slots[f->in_flight].state == SLOT_RUNNING,
-        f->end, f->terminal_observed };
+        f->end, f->terminal_observed, (size_t)f->device_held };
     pthread_mutex_unlock(&f->mutex);
     return LIE_FLOW_OK;
 }
@@ -265,7 +306,7 @@ lie_flow_status lie_flow_destroy(lie_flow **handle) {
     if (!handle || !*handle) return LIE_FLOW_INVALID;
     lie_flow *f = *handle;
     pthread_mutex_lock(&f->mutex);
-    bool busy = f->end == LIE_FLOW_ACTIVE || f->queued || f->in_flight != NO_SLOT || f->borrowed != NO_SLOT;
+    bool busy = f->end == LIE_FLOW_ACTIVE || f->queued || f->in_flight != NO_SLOT || f->borrowed != NO_SLOT || f->device_held;
     pthread_mutex_unlock(&f->mutex);
     if (busy) return LIE_FLOW_BUSY;
     /* External quiescence required; a mutex cannot protect callers after free. */

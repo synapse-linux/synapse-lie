@@ -1,0 +1,76 @@
+{
+  "supervisor": {
+    "pid": 3698607,
+    "start_ticks": 46273299,
+    "group": 3698607,
+    "parent": 3698606,
+    "state": "R"
+  },
+  "started_ns": 1791845547454220118,
+  "argv": [
+    "bash",
+    "-lc",
+    "cmake -S /src -B /build -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON -DLIE_TARGET_PLATFORM=dgx-spark -DLIE_CORE_ONLY=ON -DLIE_CUDA_KERNELS=ON -DLIE_GUFO_RUNTIME=OFF -DCMAKE_CUDA_COMPILER=/usr/local/cuda/bin/nvcc -DCMAKE_CUDA_ARCHITECTURES=121 -DLIE_BUILD_ID=qwen38-sp03-packed-iq2-20261013-r1 && cmake --build /build --target test-qwen4exp-q2-grouped synapse-lie-bench -j2"
+  ],
+  "image": "sha256:05620ace4085baa58e1e4049cd6e9512c5c54959d32744019766672a5d2c824a",
+  "gpu": false,
+  "memory_budget_mib": 8192,
+  "environment": {
+    "LC_ALL": "C",
+    "CUDA_VISIBLE_DEVICES": "-1"
+  },
+  "mounts": [
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/80e201d11a5274ce",
+      "/src",
+      false
+    ],
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/qwen38-sp03-packed-iq2-20261013-r1",
+      "/build",
+      true
+    ]
+  ],
+  "thermal_profile": "fan-controller-firmware-margin-v1",
+  "exit_code": 1,
+  "errors": [],
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "container": "1ddb25a36859d979b4c8c7ce39c4032d0cc420c5b10b622edf82a0f139b90c49",
+  "child": {
+    "pid": 3698706,
+    "start_ticks": 46273365,
+    "group": 3698706,
+    "parent": 3698682,
+    "state": "R"
+  },
+  "state_after": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 1,
+    "Error": "",
+    "StartedAt": "2026-10-12T22:52:27.825316488Z",
+    "FinishedAt": "2026-10-12T22:52:28.234455078Z"
+  },
+  "container_exit_code": 1,
+  "owned_processes": [
+    {
+      "pid": 3698706,
+      "start_ticks": 46273365,
+      "group": 3698706,
+      "parent": 3698682,
+      "state": "R"
+    }
+  ],
+  "container_removed": true,
+  "ended_ns": 1791845549100512176,
+  "signals": []
+}

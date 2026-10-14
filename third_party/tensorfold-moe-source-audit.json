@@ -1,0 +1,270 @@
+{
+  "aggregate_moe_spdx": "MIT AND Apache-2.0",
+  "compiled": false,
+  "contract": "docs/CUDA-MOE.md",
+  "first_party_control_spdx": "MIT",
+  "historical_qualification_receipts_modified": false,
+  "initial_mit_source_commit": "191188075bca56a7c71074a79375eb4c1cb22e1c",
+  "licenses": [
+    "third_party/TensorFold-LICENSE",
+    "third_party/tensorfold-v061-path/LICENSE"
+  ],
+  "notice": "third_party/tensorfold-v061-path/NOTICE",
+  "original": {
+    "bytes": 8022,
+    "path": "third_party/tensorfold-v061-path/src/tensorfold/cuda/moe.py",
+    "sha256": "32c16689dad01b7e10ba8b6a80bec24ad856406c3ee2c13da9f3600f89319e7e"
+  },
+  "performance_accepted": false,
+  "preserved": [
+    "Ordered ex2.approx/div.full and BF16 weight boundaries",
+    "Stable lower-ID ties",
+    "Guard/nonfinite invalid-pick behavior",
+    "Shared pair-output/deferred HC model path",
+    "C17 reactive scheduling/resource ownership and HOST workers",
+    "Router BF16 MMA arithmetic/K order and grouped numerical bodies"
+  ],
+  "remaining": [
+    "Actual original router generated shared swizzle/local-load/ldmatrix and optimized-wait/instruction correspondence",
+    "Selected generated lane/layout and complete instruction correspondence",
+    "Grouped setup/dispatch installed acceptance and nonselected shapes",
+    "Deferred grouped build/SDK/lifetime/model correctness and repeated matched long-context performance"
+  ],
+  "router_source": {
+    "abi": {
+      "containing_structures_grow": true,
+      "http_or_persisted_state_changed": false,
+      "old_binary_objects_compatible": false,
+      "optional_opaque_pointer_appended": true,
+      "version": 1
+    },
+    "additional_setup_keys_max": 2,
+    "block_barriers_per_k_tile": 2,
+    "compiler_commit": "f797708c0626e5f9840ca5b0a98790e2c7cb09ad",
+    "compiler_reference": "third_party/triton-f797708c-pipeline/provenance.json",
+    "compiler_rules_are_source_inference_not_installed_wheel_identity": true,
+    "complete_register_tile_source": true,
+    "contract": "docs/CUDA-ROUTER-PIPELINE.md",
+    "final_speculative_copy_drain": true,
+    "geometry": [
+      {
+        "bk": 256,
+        "bm": 16,
+        "bn": 32,
+        "buffers": 3,
+        "shared_bytes": 73728,
+        "stages": 4,
+        "wait_groups": 4,
+        "wm": 1,
+        "wn": 4
+      },
+      {
+        "bk": 64,
+        "bm": 32,
+        "bn": 64,
+        "buffers": 2,
+        "shared_bytes": 24576,
+        "stages": 3,
+        "wait_groups": 2,
+        "wm": 1,
+        "wn": 4
+      },
+      {
+        "bk": 64,
+        "bm": 64,
+        "bn": 64,
+        "buffers": 2,
+        "shared_bytes": 32768,
+        "stages": 3,
+        "wait_groups": 2,
+        "wm": 2,
+        "wn": 2
+      },
+      {
+        "bk": 64,
+        "bm": 128,
+        "bn": 64,
+        "buffers": 2,
+        "shared_bytes": 49152,
+        "stages": 3,
+        "wait_groups": 2,
+        "wm": 2,
+        "wn": 2
+      }
+    ],
+    "gpu_threads": 128,
+    "operand_commit_groups_per_tile": 2,
+    "original_router_generated_code_accepted": false,
+    "parent_setup_capacity": 128,
+    "shared_layout": "row-major, scalar32 fragment pairs"
+  },
+  "schema": 1,
+  "selected": {
+    "bytes": 14844,
+    "path": "kernels/cuda/moe.cu",
+    "sha256": "1bd54177c770150346c1a896b24336c6e20e91862750f94d05d0c239c11a6d2f"
+  },
+  "selected_routing": {
+    "explicit_unroll_directive": true,
+    "gpu_threads": 128,
+    "new_block_barriers": 0,
+    "parallel_normalized_weight_lanes": 10,
+    "routed_experts": 512,
+    "shared_expert_lane": 10,
+    "slots": 11,
+    "top_k": 10,
+    "total_experts": 513
+  },
+  "source_bindings": [
+    {
+      "bytes": 1612,
+      "path": "src/cuda_moe.c",
+      "sha256": "f9ac9cae3079961f694d3b4f32c061f6814a7236a5058d5e6ef87d91aeead5b6"
+    },
+    {
+      "bytes": 43207,
+      "path": "src/cuda_qwen_collective_forward.c",
+      "sha256": "9293be67c4da13dc611632261021c907c5b6d4ae08bb077939800df429c13bcd"
+    },
+    {
+      "bytes": 10332,
+      "path": "src/cuda_qwen_serial_forward.c",
+      "sha256": "3ce9e83fc5f81e9a9ebeefe1aa368aee153ac73a7cfa4546fafb6984be4f0263"
+    },
+    {
+      "bytes": 21657,
+      "path": "src/cuda_qwen_graph_contract.c",
+      "sha256": "121e417f9704b190fe82acbe4e9f128ee35847be7ef735aadf548eccc8dddc46"
+    },
+    {
+      "bytes": 12979,
+      "path": "src/cuda_qwen_buffers_contract.c",
+      "sha256": "3cb05d5a033a07abc26fc988b9cc4c83db37eaa4f2b0fa0507a42d6a98b06097"
+    },
+    {
+      "bytes": 4636,
+      "path": "src/cuda_moe_contract.c",
+      "sha256": "b61ecf9c754d276e90aba84a1efb4ae0445ff7530c206054b1390a7223efa63d"
+    }
+  ],
+  "standalone_combine": {
+    "block_values": 512,
+    "constant_selected_slots": 11,
+    "gpu_threads": 128,
+    "tail_mask": true,
+    "values_per_lane": 4
+  },
+  "tested": false,
+  "tests_deferred_by_explicit_owner_instruction": true,
+  "unchanged_numerical_body_review": [
+    {
+      "actual_diff_exit_code": 1,
+      "meaning": "Manual whole-file numerical/launch source review; differences include provenance/guards/wrappers; not a runtime test",
+      "original": {
+        "bytes": 10380,
+        "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/gdn.cu",
+        "sha256": "9c280d8389c8732d709e2786e99c44d70b66621f95a23909f28a3c0439314bbd"
+      },
+      "selected": {
+        "bytes": 10244,
+        "path": "kernels/cuda/gdn_decode.cu",
+        "sha256": "97779393980858b8b17dcef6ed12e79ae145ac4cd306877a4711078b3ad73a5f"
+      },
+      "source_diff_tool_chunk": "e57ebc"
+    },
+    {
+      "actual_diff_exit_code": 1,
+      "meaning": "Manual whole-file numerical/launch source review; differences include provenance/guards/wrappers; not a runtime test",
+      "original": {
+        "bytes": 8585,
+        "path": "third_party/tensorfold-v061-path/src/tensorfold/cuda/kernels/gdn_prefill.cu",
+        "sha256": "d0f75d39d5436305d4433f5d825d818432918950aa5a234422eece7485d1bb57"
+      },
+      "selected": {
+        "bytes": 8204,
+        "path": "kernels/cuda/gdn_prefill.cu",
+        "sha256": "7ca4c91f4df1f8a065cd0a85b0241764d04cd40405d75d37b3797f4a9db9a8d0"
+      },
+      "source_diff_tool_chunk": "fd8afd"
+    },
+    {
+      "actual_diff_exit_code": 1,
+      "meaning": "Manual whole-file numerical/launch source review; differences include provenance/guards/wrappers; not a runtime test",
+      "original": {
+        "bytes": 17068,
+        "path": "third_party/tensorfold-v061-path/src/tensorfold/cuda/kernels/gdn.cu",
+        "sha256": "06347072707ee342e4bc45b2f3e9d8fea2042802745c79fd7a038e3d15a1e6e9"
+      },
+      "selected": {
+        "bytes": 19648,
+        "path": "kernels/cuda/gdn_tree.cu",
+        "sha256": "b2ab6ea935565bab192154efd77d85c4f539d2a53ad8a835fa32a9d1801736cb"
+      },
+      "source_diff_tool_chunk": "1cd61f"
+    },
+    {
+      "actual_diff_exit_code": 1,
+      "meaning": "Manual whole-file numerical/launch source review; differences include provenance/guards/wrappers; not a runtime test",
+      "original": {
+        "bytes": 6839,
+        "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/gdn_io.cu",
+        "sha256": "fd834e01a4cb181290312bdc02c753518044ce8cf419ac603beb5b13d1e2f63c"
+      },
+      "selected": {
+        "bytes": 8887,
+        "path": "kernels/cuda/gdn_multi_io.cu",
+        "sha256": "4b5b3299521a247ae32b18f586e0bba9ea73024fd765d48a8c01922d272254b1"
+      },
+      "source_diff_tool_chunk": "5516f0"
+    },
+    {
+      "actual_diff_exit_code": 1,
+      "meaning": "Manual whole-file numerical/launch source review; differences include provenance/guards/wrappers; not a runtime test",
+      "original": {
+        "bytes": 4226,
+        "path": "third_party/tensorfold-v061-path/src/tensorfold/cuda/experts.cuh",
+        "sha256": "8de734885943e6f547feae4796aa1d7bdacf119494c99c776e4d0cc165d1fec0"
+      },
+      "selected": {
+        "bytes": 4460,
+        "path": "kernels/cuda/experts.cuh",
+        "sha256": "970024d4380570c3d091883e0ef1b90e761aee340319f43a302f7096cdeb618a"
+      },
+      "source_diff_tool_chunk": "929c8d"
+    },
+    {
+      "actual_diff_exit_code": 1,
+      "meaning": "Manual whole-file numerical/launch source review; differences include provenance/guards/wrappers; not a runtime test",
+      "original": {
+        "bytes": 14809,
+        "path": "third_party/tensorfold-v061-path/src/tensorfold/cuda/experts.cu",
+        "sha256": "d59f7a410794a8a58ef9c7ebb4ba392dac2d4dffaed5d2ece83f872793f8530c"
+      },
+      "selected": {
+        "bytes": 14063,
+        "path": "kernels/cuda/experts.cu",
+        "sha256": "1b936cebb1a987447d27d4f3015c58438946c52c66648603371659cdb305a661"
+      },
+      "source_diff_tool_chunk": "7ce437"
+    },
+    {
+      "actual_diff_exit_code": 1,
+      "meaning": "Manual whole-file numerical/launch source review; differences include provenance/guards/wrappers; not a runtime test",
+      "original": {
+        "bytes": 8947,
+        "path": "third_party/tensorfold-v061-path/src/tensorfold/cuda/experts_prefill.cu",
+        "sha256": "b5457cbdd750edd93381eea8f5a09eef5a2882596525e6cf0850e17af615e3c3"
+      },
+      "selected": {
+        "bytes": 7976,
+        "path": "kernels/cuda/experts_prefill.cu",
+        "sha256": "4b2b909b6ccd8297175c867e019ad1ccc780f44360bd041d3b495fff12aa32a5"
+      },
+      "source_diff_tool_chunk": "3c7776"
+    }
+  ],
+  "upstream_commit": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "upstream_repository": "https://github.com/ashhart/TensorFold.git",
+  "upstream_version": "v0.6.1",
+  "whole_algorithmic_parity": false
+}

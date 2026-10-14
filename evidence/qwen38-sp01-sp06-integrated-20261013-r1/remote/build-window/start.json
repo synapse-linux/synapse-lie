@@ -1,0 +1,50 @@
+{
+  "supervisor": {
+    "pid": 3883565,
+    "start_ticks": 47077679,
+    "group": 3883565,
+    "parent": 3883564,
+    "state": "R"
+  },
+  "started_ns": 1791853594091213269,
+  "argv": [
+    "bash",
+    "-lc",
+    "cmake -S /src -B /build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_FLAGS_RELEASE=\"-O3 -DNDEBUG -g\" -DBUILD_TESTING=OFF -DLIE_QWEN4EXP_GPU_TESTS=ON -DLIE_TARGET_PLATFORM=dgx-spark -DLIE_CORE_ONLY=ON -DLIE_CUDA_KERNELS=ON -DLIE_GUFO_RUNTIME=OFF -DCMAKE_CUDA_COMPILER=/usr/local/cuda/bin/nvcc -DCMAKE_CUDA_ARCHITECTURES=121 -DLIE_BUILD_ID=qwen38-sp01-sp06-integrated-20261013-r1 && cmake --build /build --target test-qwen4exp-q2-grouped synapse-lie-bench -j2"
+  ],
+  "image": "sha256:05620ace4085baa58e1e4049cd6e9512c5c54959d32744019766672a5d2c824a",
+  "gpu": false,
+  "memory_budget_mib": 8192,
+  "environment": {
+    "LC_ALL": "C",
+    "CUDA_VISIBLE_DEVICES": "-1"
+  },
+  "mounts": [
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/a27c830f5fdf54b0",
+      "/src",
+      false
+    ],
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/qwen38-sp01-sp06-integrated-20261013-r1",
+      "/build",
+      true
+    ]
+  ],
+  "thermal_profile": "fan-controller-firmware-margin-v1",
+  "exit_code": 125,
+  "errors": [],
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "container": "b43321e2545dadaf894f775c41bdac6f0384e2805ede48f861cf52ca710636d9",
+  "child": {
+    "pid": 3883847,
+    "start_ticks": 47078024,
+    "group": 3883847,
+    "parent": 3883822,
+    "state": "S"
+  }
+}

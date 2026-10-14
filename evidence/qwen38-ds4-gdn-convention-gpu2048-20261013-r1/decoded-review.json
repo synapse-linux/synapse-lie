@@ -1,0 +1,59 @@
+{
+  "scope": "Four bounded fixed2048 text-quality smoke cases adapted from pinned recipe. Requires semantic review; not a general quality certificate or a throughput comparison.",
+  "plan_sha256": "1481d39baba67a77fb25fc897051e17f3b9d2e69c07de73691ebe20f2a7e1231",
+  "closure_sha256": "acd7f1f061c0ad3b52f98f094710c873729d9f060be5641b6c85ec94b1957e41",
+  "cases": [
+    {
+      "name": "case-0",
+      "question": "Explain how a lock-free ring buffer can pass messages between one writer and one reader without a mutex.",
+      "arms": {
+        "candidate": {
+          "eos_seen": false,
+          "answer_tokens": 512,
+          "unknown_ids": [],
+          "answer": "A lock-free ring buffer (also known as a Single-Producer Single-Consumer or SPSC queue) achieves thread safety without mutexes by relying on **atomic operations** and **memory ordering guarantees** provided by the CPU and compiler.\n\nHere is the step-by-step logical deduction of how this works.\n\n### 1. The Core Concept: Separation of Concerns\nIn a standard queue, a mutex protects the entire data structure. In a lock-free SPSC queue, we split the state into two distinct parts:\n*   **The Producer (Writer)** only modifies the `write_index` (head).\n*   **The Consumer (Reader)** only modifies the `read_index` (tail).\n\nBecause they modify different variables, they do not need to lock the same resource. The challenge is ensuring that when the Consumer reads data, it sees the data the Producer wrote, and when the Producer writes data, it doesn't overwrite data the Consumer hasn't read yet.\n\n### 2. The Data Structure\nThe buffer consists of:\n1.  A fixed-size array of slots (e.g., `T buffer[N]`).\n2.  An atomic `write_index` (owned by the Producer).\n3.  An atomic `read_index` (owned by the Consumer).\n\n### 3. The Producer (Writer) Logic\nThe Producer wants to write a message. It must ensure it does not overwrite data that the Consumer has not yet read.\n\n**Steps:**\n1.  **Calculate Next Index:** The Producer calculates `next_write = (write_index + 1) % N`.\n2.  **Check for Fullness:** It compares `next_write` against the `read_index`.\n    *   If `next_write == read_index`, the buffer is full. The Producer must wait or fail.\n    *   *Crucial Detail:* The Producer reads the `read_index` using an **atomic load**.\n3.  **Write the Data:** If there is space, the Producer writes the message into `buffer[write_index]`.\n4.  **Publish the Index:** The Producer updates `write_index` to `next_write` using an **atomic store**.\n\n**Why this is safe:**\n*   The Producer never touches `read_index` (except to read it).\n*   The Producer never touches `buffer[read_index]` unless the buffer is empty (which is safe).\n*   The atomic store of `write",
+          "copy_quote_present": null
+        }
+      }
+    },
+    {
+      "name": "case-1",
+      "question": "A librarian has to shelve a cart of books that are already in call-number order. Describe a practical way to merge them into the stacks and what goes wrong if two carts arrive at once.",
+      "arms": {
+        "candidate": {
+          "eos_seen": false,
+          "answer_tokens": 512,
+          "unknown_ids": [],
+          "answer": "A practical way to merge a single cart of books (already in call-number order) into the main stacks is to use a **sequential insertion method** that leverages the existing order of both the cart and the stacks. Here\u2019s how it works:\n\n### Practical Merging Method (Single Cart)\n1. **Start at the beginning of the cart**: Take the first book (lowest call number).\n2. **Find its position in the stacks**: Use the call number to locate the correct shelf location. Since the stacks are ordered, you can use binary search or linear scan depending on shelf organization.\n3. **Insert the book**: Place it in the correct spot. If the shelf is full, shift subsequent books right to make space.\n4. **Proceed to the next book**: Because the cart is already sorted, the next book will have a higher call number than the previous one. This means you can start searching from the position where you just inserted the last book, rather than restarting from the beginning of the stacks. This significantly reduces search time.\n5. **Repeat until the cart is empty**.\n\nThis method is efficient because the sorted order of the cart allows for **incremental searching**, avoiding redundant scans of the stacks.\n\n### What Goes Wrong if Two Carts Arrive at Once?\nIf two carts arrive simultaneously, the simple sequential insertion method breaks down due to **interleaving and ordering conflicts**:\n\n1. **Loss of Global Order**: Each cart is internally sorted, but the two carts are not merged with each other. If you process Cart A completely first, then Cart B, you may insert books from Cart B into positions that should have been occupied by books from Cart A (or vice versa), resulting in a disordered stack.\n2. **Inefficient Search**: If you try to merge both carts simultaneously without a proper merge algorithm, you lose the advantage of incremental searching. You may need to restart searches frequently, leading to O(n\u00b2) behavior instead of O(n).\n3. **Physical Space Issues**: Inserting books from two carts independently can cause repeated shifting of books in the stacks, increasing wear and tear, and potentially causing misshelving if shifts are not carefully managed.\n4. **Error-Prone Manual Merging**: Without a systematic approach, librarians may misplace books, especially when call numbers from the two carts are close together (e.g., Cart A has 100.1, Cart B has 100.2,",
+          "copy_quote_present": null
+        }
+      }
+    },
+    {
+      "name": "case-2",
+      "question": "Write a few paragraphs on why weather forecasts get worse further into the future, using the idea of sensitive dependence rather than a list of model names.",
+      "arms": {
+        "candidate": {
+          "eos_seen": true,
+          "answer_tokens": 430,
+          "unknown_ids": [],
+          "answer": "The degradation of weather forecasts over time is fundamentally rooted in the chaotic nature of the atmosphere, a phenomenon often described as sensitive dependence on initial conditions. The atmosphere is a complex, non-linear system where tiny variations in the starting state\u2014such as a slight difference in temperature, pressure, or humidity at a specific point\u2014can grow exponentially as the system evolves. Because we can never measure the current state of the atmosphere with perfect precision, there is always a small margin of error in our initial data. In a chaotic system, these minute errors do not remain small; instead, they amplify rapidly, leading to vastly different outcomes as time progresses. This means that even if our mathematical models were perfect, the inherent uncertainty in the starting conditions would eventually render long-term predictions meaningless.\n\nAs the forecast horizon extends, the \"butterfly effect\" becomes increasingly dominant. In the short term, the large-scale forces driving weather patterns, such as high-pressure systems or jet streams, are strong enough to overwhelm small initial errors, allowing for relatively accurate predictions. However, as time moves forward, the cumulative effect of countless small-scale interactions\u2014like local wind gusts or minor temperature fluctuations\u2014begins to dominate the larger picture. These small-scale features, which are difficult to observe and model accurately, introduce noise that grows until it completely obscures the signal of the larger weather patterns. Consequently, the range of possible future states widens dramatically, turning a specific forecast into a broad probability distribution.\n\nUltimately, the limit of predictability is not defined by the complexity of the equations we use, but by the physical reality of chaos. The atmosphere acts as a vast amplifier of uncertainty, where the distance between two similar initial states grows exponentially rather than linearly. This exponential divergence means that beyond a certain threshold\u2014typically around one to two weeks for mid-latitude weather\u2014the difference between two slightly different initial conditions becomes as large as the difference between completely unrelated weather scenarios. At this point, the forecast loses its deterministic value, not because the science is flawed, but because the system itself has become too sensitive to the imperfections of our knowledge to yield a reliable specific outcome.",
+          "copy_quote_present": null
+        }
+      }
+    },
+    {
+      "name": "case-3",
+      "question": "You are editing a short memo that already contains this sentence: The spare key is taped under the third drawer. Quote that sentence, then rewrite the memo so a contractor can find the key without reading the rest.",
+      "arms": {
+        "candidate": {
+          "eos_seen": true,
+          "answer_tokens": 10,
+          "unknown_ids": [],
+          "answer": "The spare key is taped under the third drawer.",
+          "copy_quote_present": true
+        }
+      }
+    }
+  ]
+}

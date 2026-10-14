@@ -1,0 +1,642 @@
+{
+  "spdx_license_identifier": "MIT",
+  "schema_version": 1,
+  "date": "2026-10-06",
+  "scope": "Current mapped-PLE/reserved-cache C17 path: ARM64 ownership tests and source-bound SDK linking only",
+  "base_commit": "4fdec70",
+  "attempt": "native-qwen-path-build-r1",
+  "result_sha256": "fcfcda27e8122a52e80e34bd0a9109c1c3eec19cdfb1d7f16a6ccdfabdc386c1",
+  "source_manifest_sha256": "c13e96aba11067ab416c21638439ab241c11ac4acdfbe7cc85e40536bee59942",
+  "compiled_source_files": 557,
+  "source_capsules": {
+    "05b6fa5c4b75ad07": {
+      "tools/tensorfold-v061/run-qwen-path-build.py": "c937c27c1a4c30d4f2f164202b1fa131d81722d4c506cba68983f6c069ac1710",
+      "tools/tensorfold-v061/build-qwen-path-sdk.py": "6faf3725f40acd6f1cea02791163903ba185ddce27a48e3159648930975dbd6a",
+      "tools/tensorfold-v061/qwen-path-build-sources.py": "606f4c51d5d72c18fb488e5e2554a99b89e55ff07a8970935049954f974fc236"
+    },
+    "6b0cf3c624b103c8": {
+      "CMakeLists.txt": "1401144a97ccc22d019628ba76610a61e843d6318cdda80a95fb1914d9ccb1a6",
+      "include/lie/cache_extent.h": "1367709c67f0a66d6b1d4583d6efab61d9749012aca463c573056ac7d30cd84c",
+      "include/lie/cuda_cache_extent.h": "a927ebb106c5696e2dc1d30b7e4191ee3e88deee665f35171cfa3db608a19983",
+      "include/lie/cuda_qwen_cycle.h": "3240eccb7175633d95109d201b5f0c4476a1de8f68b3deb96c0c21683da24a55",
+      "include/lie/cuda_qwen_execution.h": "e1ba84872e763cd7117fffab2e97d813168ced71d23f885365f2afbd991f99d0",
+      "include/lie/cuda_qwen_graph.h": "6467e48a322ca301bcbd3393171cb13cc130fdd55aa35fd8d582df1e6b49a0e6",
+      "include/lie/cuda_qwen_session.h": "7631f6e05ef636feab4dfa29033214d88b1081896e0662b3589e82d2fb77652d",
+      "include/lie/cuda_qwen_state.h": "d7e49c6aeba692768aace2b6461a5459bd60611ef06b38de4c4f172348941641",
+      "include/lie/generation.h": "86ec0c7e8149401b229aa516342d939c7a220de6e538720c01fc7de641f2197a",
+      "include/lie/io.h": "df004f5306e8f144fd5c8399d00736d075449413d2ce0995334df39dc1d5cab8",
+      "include/lie/io_pool.h": "502d630c9fa91d123e4027804ec4bb539d1f6ee818ed4fecacfff67db8194e9e",
+      "include/lie/qwen_ple_host.h": "5fd863c07cf3ff2a4009732861f566959568546ecf57225142f9e26521fd5b16",
+      "include/lie/qwen_ple_pipeline.h": "9b784b4e903e3593a7602ee9a424bbc50d80d109e67e0bd01822d9f3e4588a6c",
+      "include/lie/read_ahead.h": "21d090372ff1b334d20faf94a25d25f20b95c62287727d68155d1091ff631b31",
+      "include/lie/row_gather.h": "62226b379c31bba4e77166a9306e32f82b651b404cbbb1ee51c66fd229ca3d32",
+      "include/lie/tree_plan.h": "d4211263b6c91b3210e05d7512bda8493a16e52c9104b723872603e93602552d",
+      "include/lie/weights.h": "7284519ffeda7716eb99a17d607c5ccf2abd6c14aab5989c5a6cadff2450d555",
+      "src/affine4.c": "38cfcde70fdd305241fa7913e16ef0132197bfe5683dfacac4bb696d28d3da00",
+      "src/cache_extent.c": "d6f560f01af24ad1c9fa44e05ae6e5cd4ecb01a0cafa7f959744209651a3ba11",
+      "src/cuda_attention_contract.c": "b08adfa34672aa7261d4bec4771db38c4b2c40ef2b20b55a4c603a7f3a718e81",
+      "src/cuda_attn_prep_contract.c": "70e0786b2a54fd8d4c0689cc137087ac79d98fb543426939a9efc6883fd8508e",
+      "src/cuda_qsa_contract.c": "72cf1d02eb4b5738a1250f6c99d0ea2435792476edf3c54d601cebe3b2a4d748",
+      "src/cuda_qsa_score_contract.c": "b3a8d40590b09e3f98e7780381e6d96393219cd19d3fae4bd01d57a6b31acf20",
+      "src/cuda_qwen_cycle.c": "6ac9183e90c2e2d4f3839a1a4e51e2e5cec29604e3a4381becd5229b19dcc465"
+    },
+    "67210c4cc4b6fd23": {
+      "src/cuda_qwen_cycle_contract.c": "f445ba4b1b91b43f631e083f002bb697ccb454678e5d3f2f6a36fee16b101e53",
+      "src/cuda_qwen_cycle_internal.h": "27a709040e42a2fb6e143e3bb53f445134166f0ab8e50f78952ab6f54a722858",
+      "src/cuda_qwen_execution.c": "30158574e3e964574a612fc30cc07e942e8c13a4ac745a4d60c9a22073db73a8",
+      "src/cuda_qwen_graph.c": "1bdbd18119b165e2d5f3675bc3bfd950d58529ccc32a7e8c57c9d48770f35faa",
+      "src/cuda_qwen_graph_contract.c": "006dd520ecf5b63d3267c6b2eef09cb32f934d24c78924863992117b58e42b2f",
+      "src/cuda_qwen_session.c": "e0a67c94b98e4598a3f8ebc014ce4af25af4f99626cc10359826e738ea3e8371",
+      "src/cuda_qwen_state.c": "fa9281cdee0bd22884b5a28f00ce9b6e395f3deaf1355d85ac3c4d884b20123d",
+      "src/cuda_qwen_state_contract.c": "d47b5933ef776fe84cce41255ed82403c755b275988a679c1e3f70e5d84744f7",
+      "src/cuda_qwen_state_internal.h": "10cf2886473926c6c439e97ea323c2273df82b91857b363ee7f519ee3d586ef1",
+      "src/generation.c": "b7b00f06e5d059393979d6ef74a8c8028c930fc26ef3fc1cc3a4a7f7946dfe47",
+      "src/io.c": "f6a1200c08380379dff97a932558162e90658c18b825660e15f7fac59b107061",
+      "src/io_pool.c": "47b78a1a33339f8d959922e031c18a8652f8accb6ac3949e79d3722bc2a4a255",
+      "src/models/qwen_ple_pipeline.c": "9f7aabd2f8d458fb65581a261ed7eedd704e837816d97c33a09bc808ddd591d2",
+      "src/models/qwen_ple_weights.c": "47ea1bbe891a231508443feab5b555506a5257b1ea991a0b963ca89ba67f2fe4",
+      "src/read_ahead.c": "b2d83d6520fe3b2126b169455fd9407622053c6cad7e2051c5f286d93e78dc47",
+      "src/row_gather.c": "5db37ad9727d641d38052b329551b5048f2202add8fb53917f6257036b22e100",
+      "src/tree_plan.c": "643d85ff09a89faf38d42a6efe41ec99e1ddc642ac6b27aa312b03bff56817d8",
+      "src/weights.c": "dd82de94c252a1aacdf515119c859171bbfc77d805c36c07a825585b1cc2b031",
+      "tests/cuda_attn_multi_abi.c": "38c14613d6312a184d3edfc7e759f124ee020fb9a1ebc98324defcbf467d5570",
+      "tests/cuda_attn_multi_diag.h": "9a530adb7d52adc48a56fb40a3f1dfb04969b0df4d25716a31765e36af14413c",
+      "tests/cuda_attn_multi_trace.c": "208cdeca8b0b4e7136c2a3e68759ce2db06c5d1bbea2051a0859c34cdc695d70",
+      "tests/cuda_deferred_flow_state_logits_capture.c": "a127534888c9722863fda34d83dc8edaa1ad38caea1d6059b4cc672de0529c68",
+      "tests/cuda_gdn_cycle_byte_validation.cu": "786b058b6416476fc1ab886d2e1425d71e0d7d0ae296bb56580cd935c0429427",
+      "tests/cuda_gdn_tree_equal_input.c": "de54996284ede0d7f5ae9e4ebef9c9f1025ee152c1183f4ba2041dbc4b3fdfad"
+    },
+    "04dcaaa4b39e2f5a": {
+      "tests/cuda_hc_prompt_state_logits_capture.c": "3d7fff7b636f6897331868bddaf60009c1477ac321dbddb3c2dd49cb33e07bb2",
+      "tests/cuda_hc_write_norm_state_logits_capture.c": "da06eccac02bfb625d1aac433a5698c52ff721c12ec3e4dafa2275f30836a2ec",
+      "tests/cuda_output_slices_capture.c": "d22be2f3e325d77d4d16871f5d017ca9436f52dde67cdb887c0fb5d4eebd0c21",
+      "tests/cuda_qsa_capture.c": "5ce0031553b22782469eae2f609bad05c3b31d99c06f3d76071b5f561dfee278",
+      "tests/cuda_qsa_equal_input.c": "8562e3a480898b86527ea705b0035096f49c91b47a8a0cb8ff53443b62266831",
+      "tests/cuda_qsa_pool_model_capture.c": "190fd29101f2a701f7d6d273d3a000eee3dfd09057f3ed4e20e485820d492a27",
+      "tests/cuda_qsa_prefix_capture.c": "b63efd63d3951e40b370b7bb9c93ff61ba8178b133d060978a3ad78190b95896",
+      "tests/cuda_qsa_selector_model_capture.c": "cbe07bc0aa4d2c88f65d56c1743a7ca6d003b62549803c2de86cee28f52ce05a",
+      "tests/cuda_qwen_cycle_model_capture.c": "4baea736c7e936b76c3ea82e4c4d1874bbe920a48a0709971e16df24284b510a",
+      "tests/cuda_qwen_multi_model_capture.c": "43e05f2d7bcacc3baa3098806211ed7e196c3623e07edb044372c56a6e493965",
+      "tests/cuda_qwen_multi_trace.c": "f783b1b64dffd9ef9ee83696077f97a2e054317bdef2a9d4d8f87fdbac724333",
+      "tests/cuda_qwen_multi_trace_runtime.c": "de14326ed4ac9bd1069be45b5e5afb024bfe15d1038b7c23d8d0b0e62d02672d",
+      "tests/cuda_router_weights_equal_input.c": "5e720ca45768b48485abc18a5e88c76c422f1a2cd93ba4b87aaf6d8ae977261f",
+      "tests/cuda_router_weights_probe.cu": "f2bab009dc6cdb4c3c8d46f09f91ce784303413d6db101c70f9f724c3d12a8fd",
+      "tests/cuda_session_stub/runtime.c": "a377f6a3e6146368228513f4b0d9e3726aabe34eee693745c2974abf8b2b2bf6",
+      "tests/cuda_state_logits_capture.c": "38751dacfe4d2784c45b8205b0177c51b273c1c6834ca70bb1135b9b7d4e6132",
+      "tests/test_cache_extent.c": "8fd5f0d664e48f1f6410fe9a8dff7a4b89c37f99e219b691821523ad312795f3",
+      "tests/test_cuda_bench.c": "06fb38150de748645ebb967586d98bdcf432050549eefda1980a3ba2d5cd16fc",
+      "tests/test_cuda_qwen_state.c": "331f7ef914751d006ba888514ae305f5cc53aa62e607c6adcca3f6f02bd2b53d",
+      "tests/test_io.c": "0902a85ebf7b86265da454ee6dd2229871ba8e079ca534cc1d647fe43e2bbafa",
+      "tests/test_io_pool.c": "336f3e171483f5f55d70f1c8e90f2c4cdc90c23ecee72249ef7bcc81ce65dd19",
+      "tests/test_ple_pipeline.c": "fb5c452ea1f2d6d143464d26bbdca6c86757d70e5ad12fea5f937f86bd108d64",
+      "tests/test_qsa.c": "a1177330f38634d45bdaf1f505f3a0088295d250c57680534dff4cd2cd20a3ce",
+      "tests/test_qwen_graph_owner.c": "06e2b91522d02bd6f0852599f11e9f73211d36658547582a0cc2bd6126c9284a"
+    },
+    "70d818ffbb3c6183": {
+      "tests/test_qwen_ple_weights.c": "d459e48981347db43d95cf140f8e2818497577598e528adaa9ef4f206544bae4",
+      "tests/test_read_ahead.c": "f92bd507a38fb55fab528fb0cea0fa180143c71bfe98b25917534c9d5732d502",
+      "tests/test_row_gather.c": "64b24484255a5f58e09ce4780ef2a00b80af8919a59f178d2c13b1b6bc5f341d",
+      "tests/test_tree_plan.c": "b45f27b7eb2215fa47388501d85fbaed45d8fb8312b63fabb80c7afb0078d3d5",
+      "tests/test_weights.c": "feda607b65fe2263974225fa4d69235147e556a119895b75d6bff17a7387f9c0",
+      "tools/cuda-bench.c": "b3b6939cdb8a3fb685c22c7299ece550e5e7cc334343737000e4717b4a866e5d",
+      "tools/run-ple-pipeline-host.py": "e736f82fde4e744b6084073866ea0d33e5657508fb468872a232ea98410699d0"
+    }
+  },
+  "sources_sha256": {
+    "tools/tensorfold-v061/run-qwen-path-build.py": "c937c27c1a4c30d4f2f164202b1fa131d81722d4c506cba68983f6c069ac1710",
+    "tools/tensorfold-v061/build-qwen-path-sdk.py": "6faf3725f40acd6f1cea02791163903ba185ddce27a48e3159648930975dbd6a",
+    "tools/tensorfold-v061/qwen-path-build-sources.py": "606f4c51d5d72c18fb488e5e2554a99b89e55ff07a8970935049954f974fc236",
+    "CMakeLists.txt": "1401144a97ccc22d019628ba76610a61e843d6318cdda80a95fb1914d9ccb1a6",
+    "include/lie/cache_extent.h": "1367709c67f0a66d6b1d4583d6efab61d9749012aca463c573056ac7d30cd84c",
+    "include/lie/cuda_cache_extent.h": "a927ebb106c5696e2dc1d30b7e4191ee3e88deee665f35171cfa3db608a19983",
+    "include/lie/cuda_qwen_cycle.h": "3240eccb7175633d95109d201b5f0c4476a1de8f68b3deb96c0c21683da24a55",
+    "include/lie/cuda_qwen_execution.h": "e1ba84872e763cd7117fffab2e97d813168ced71d23f885365f2afbd991f99d0",
+    "include/lie/cuda_qwen_graph.h": "6467e48a322ca301bcbd3393171cb13cc130fdd55aa35fd8d582df1e6b49a0e6",
+    "include/lie/cuda_qwen_session.h": "7631f6e05ef636feab4dfa29033214d88b1081896e0662b3589e82d2fb77652d",
+    "include/lie/cuda_qwen_state.h": "d7e49c6aeba692768aace2b6461a5459bd60611ef06b38de4c4f172348941641",
+    "include/lie/generation.h": "86ec0c7e8149401b229aa516342d939c7a220de6e538720c01fc7de641f2197a",
+    "include/lie/io.h": "df004f5306e8f144fd5c8399d00736d075449413d2ce0995334df39dc1d5cab8",
+    "include/lie/io_pool.h": "502d630c9fa91d123e4027804ec4bb539d1f6ee818ed4fecacfff67db8194e9e",
+    "include/lie/qwen_ple_host.h": "5fd863c07cf3ff2a4009732861f566959568546ecf57225142f9e26521fd5b16",
+    "include/lie/qwen_ple_pipeline.h": "9b784b4e903e3593a7602ee9a424bbc50d80d109e67e0bd01822d9f3e4588a6c",
+    "include/lie/read_ahead.h": "21d090372ff1b334d20faf94a25d25f20b95c62287727d68155d1091ff631b31",
+    "include/lie/row_gather.h": "62226b379c31bba4e77166a9306e32f82b651b404cbbb1ee51c66fd229ca3d32",
+    "include/lie/tree_plan.h": "d4211263b6c91b3210e05d7512bda8493a16e52c9104b723872603e93602552d",
+    "include/lie/weights.h": "7284519ffeda7716eb99a17d607c5ccf2abd6c14aab5989c5a6cadff2450d555",
+    "src/affine4.c": "38cfcde70fdd305241fa7913e16ef0132197bfe5683dfacac4bb696d28d3da00",
+    "src/cache_extent.c": "d6f560f01af24ad1c9fa44e05ae6e5cd4ecb01a0cafa7f959744209651a3ba11",
+    "src/cuda_attention_contract.c": "b08adfa34672aa7261d4bec4771db38c4b2c40ef2b20b55a4c603a7f3a718e81",
+    "src/cuda_attn_prep_contract.c": "70e0786b2a54fd8d4c0689cc137087ac79d98fb543426939a9efc6883fd8508e",
+    "src/cuda_qsa_contract.c": "72cf1d02eb4b5738a1250f6c99d0ea2435792476edf3c54d601cebe3b2a4d748",
+    "src/cuda_qsa_score_contract.c": "b3a8d40590b09e3f98e7780381e6d96393219cd19d3fae4bd01d57a6b31acf20",
+    "src/cuda_qwen_cycle.c": "6ac9183e90c2e2d4f3839a1a4e51e2e5cec29604e3a4381becd5229b19dcc465",
+    "src/cuda_qwen_cycle_contract.c": "f445ba4b1b91b43f631e083f002bb697ccb454678e5d3f2f6a36fee16b101e53",
+    "src/cuda_qwen_cycle_internal.h": "27a709040e42a2fb6e143e3bb53f445134166f0ab8e50f78952ab6f54a722858",
+    "src/cuda_qwen_execution.c": "30158574e3e964574a612fc30cc07e942e8c13a4ac745a4d60c9a22073db73a8",
+    "src/cuda_qwen_graph.c": "1bdbd18119b165e2d5f3675bc3bfd950d58529ccc32a7e8c57c9d48770f35faa",
+    "src/cuda_qwen_graph_contract.c": "006dd520ecf5b63d3267c6b2eef09cb32f934d24c78924863992117b58e42b2f",
+    "src/cuda_qwen_session.c": "e0a67c94b98e4598a3f8ebc014ce4af25af4f99626cc10359826e738ea3e8371",
+    "src/cuda_qwen_state.c": "fa9281cdee0bd22884b5a28f00ce9b6e395f3deaf1355d85ac3c4d884b20123d",
+    "src/cuda_qwen_state_contract.c": "d47b5933ef776fe84cce41255ed82403c755b275988a679c1e3f70e5d84744f7",
+    "src/cuda_qwen_state_internal.h": "10cf2886473926c6c439e97ea323c2273df82b91857b363ee7f519ee3d586ef1",
+    "src/generation.c": "b7b00f06e5d059393979d6ef74a8c8028c930fc26ef3fc1cc3a4a7f7946dfe47",
+    "src/io.c": "f6a1200c08380379dff97a932558162e90658c18b825660e15f7fac59b107061",
+    "src/io_pool.c": "47b78a1a33339f8d959922e031c18a8652f8accb6ac3949e79d3722bc2a4a255",
+    "src/models/qwen_ple_pipeline.c": "9f7aabd2f8d458fb65581a261ed7eedd704e837816d97c33a09bc808ddd591d2",
+    "src/models/qwen_ple_weights.c": "47ea1bbe891a231508443feab5b555506a5257b1ea991a0b963ca89ba67f2fe4",
+    "src/read_ahead.c": "b2d83d6520fe3b2126b169455fd9407622053c6cad7e2051c5f286d93e78dc47",
+    "src/row_gather.c": "5db37ad9727d641d38052b329551b5048f2202add8fb53917f6257036b22e100",
+    "src/tree_plan.c": "643d85ff09a89faf38d42a6efe41ec99e1ddc642ac6b27aa312b03bff56817d8",
+    "src/weights.c": "dd82de94c252a1aacdf515119c859171bbfc77d805c36c07a825585b1cc2b031",
+    "tests/cuda_attn_multi_abi.c": "38c14613d6312a184d3edfc7e759f124ee020fb9a1ebc98324defcbf467d5570",
+    "tests/cuda_attn_multi_diag.h": "9a530adb7d52adc48a56fb40a3f1dfb04969b0df4d25716a31765e36af14413c",
+    "tests/cuda_attn_multi_trace.c": "208cdeca8b0b4e7136c2a3e68759ce2db06c5d1bbea2051a0859c34cdc695d70",
+    "tests/cuda_deferred_flow_state_logits_capture.c": "a127534888c9722863fda34d83dc8edaa1ad38caea1d6059b4cc672de0529c68",
+    "tests/cuda_gdn_cycle_byte_validation.cu": "786b058b6416476fc1ab886d2e1425d71e0d7d0ae296bb56580cd935c0429427",
+    "tests/cuda_gdn_tree_equal_input.c": "de54996284ede0d7f5ae9e4ebef9c9f1025ee152c1183f4ba2041dbc4b3fdfad",
+    "tests/cuda_hc_prompt_state_logits_capture.c": "3d7fff7b636f6897331868bddaf60009c1477ac321dbddb3c2dd49cb33e07bb2",
+    "tests/cuda_hc_write_norm_state_logits_capture.c": "da06eccac02bfb625d1aac433a5698c52ff721c12ec3e4dafa2275f30836a2ec",
+    "tests/cuda_output_slices_capture.c": "d22be2f3e325d77d4d16871f5d017ca9436f52dde67cdb887c0fb5d4eebd0c21",
+    "tests/cuda_qsa_capture.c": "5ce0031553b22782469eae2f609bad05c3b31d99c06f3d76071b5f561dfee278",
+    "tests/cuda_qsa_equal_input.c": "8562e3a480898b86527ea705b0035096f49c91b47a8a0cb8ff53443b62266831",
+    "tests/cuda_qsa_pool_model_capture.c": "190fd29101f2a701f7d6d273d3a000eee3dfd09057f3ed4e20e485820d492a27",
+    "tests/cuda_qsa_prefix_capture.c": "b63efd63d3951e40b370b7bb9c93ff61ba8178b133d060978a3ad78190b95896",
+    "tests/cuda_qsa_selector_model_capture.c": "cbe07bc0aa4d2c88f65d56c1743a7ca6d003b62549803c2de86cee28f52ce05a",
+    "tests/cuda_qwen_cycle_model_capture.c": "4baea736c7e936b76c3ea82e4c4d1874bbe920a48a0709971e16df24284b510a",
+    "tests/cuda_qwen_multi_model_capture.c": "43e05f2d7bcacc3baa3098806211ed7e196c3623e07edb044372c56a6e493965",
+    "tests/cuda_qwen_multi_trace.c": "f783b1b64dffd9ef9ee83696077f97a2e054317bdef2a9d4d8f87fdbac724333",
+    "tests/cuda_qwen_multi_trace_runtime.c": "de14326ed4ac9bd1069be45b5e5afb024bfe15d1038b7c23d8d0b0e62d02672d",
+    "tests/cuda_router_weights_equal_input.c": "5e720ca45768b48485abc18a5e88c76c422f1a2cd93ba4b87aaf6d8ae977261f",
+    "tests/cuda_router_weights_probe.cu": "f2bab009dc6cdb4c3c8d46f09f91ce784303413d6db101c70f9f724c3d12a8fd",
+    "tests/cuda_session_stub/runtime.c": "a377f6a3e6146368228513f4b0d9e3726aabe34eee693745c2974abf8b2b2bf6",
+    "tests/cuda_state_logits_capture.c": "38751dacfe4d2784c45b8205b0177c51b273c1c6834ca70bb1135b9b7d4e6132",
+    "tests/test_cache_extent.c": "8fd5f0d664e48f1f6410fe9a8dff7a4b89c37f99e219b691821523ad312795f3",
+    "tests/test_cuda_bench.c": "06fb38150de748645ebb967586d98bdcf432050549eefda1980a3ba2d5cd16fc",
+    "tests/test_cuda_qwen_state.c": "331f7ef914751d006ba888514ae305f5cc53aa62e607c6adcca3f6f02bd2b53d",
+    "tests/test_io.c": "0902a85ebf7b86265da454ee6dd2229871ba8e079ca534cc1d647fe43e2bbafa",
+    "tests/test_io_pool.c": "336f3e171483f5f55d70f1c8e90f2c4cdc90c23ecee72249ef7bcc81ce65dd19",
+    "tests/test_ple_pipeline.c": "fb5c452ea1f2d6d143464d26bbdca6c86757d70e5ad12fea5f937f86bd108d64",
+    "tests/test_qsa.c": "a1177330f38634d45bdaf1f505f3a0088295d250c57680534dff4cd2cd20a3ce",
+    "tests/test_qwen_graph_owner.c": "06e2b91522d02bd6f0852599f11e9f73211d36658547582a0cc2bd6126c9284a",
+    "tests/test_qwen_ple_weights.c": "d459e48981347db43d95cf140f8e2818497577598e528adaa9ef4f206544bae4",
+    "tests/test_read_ahead.c": "f92bd507a38fb55fab528fb0cea0fa180143c71bfe98b25917534c9d5732d502",
+    "tests/test_row_gather.c": "64b24484255a5f58e09ce4780ef2a00b80af8919a59f178d2c13b1b6bc5f341d",
+    "tests/test_tree_plan.c": "b45f27b7eb2215fa47388501d85fbaed45d8fb8312b63fabb80c7afb0078d3d5",
+    "tests/test_weights.c": "feda607b65fe2263974225fa4d69235147e556a119895b75d6bff17a7387f9c0",
+    "tools/cuda-bench.c": "b3b6939cdb8a3fb685c22c7299ece550e5e7cc334343737000e4717b4a866e5d",
+    "tools/run-ple-pipeline-host.py": "e736f82fde4e744b6084073866ea0d33e5657508fb468872a232ea98410699d0"
+  },
+  "focused_arm64_tests_per_configuration": 20,
+  "focused_arm64_test_executions": 40,
+  "configurations": [
+    "ARM64 Release",
+    "ARM64 ASan/UBSan/LSan, leak detection enabled"
+  ],
+  "compiled_c17_units": 23,
+  "build_commands": 65,
+  "numerical_units_recompiled": 0,
+  "changed_archives": [
+    "liblie_cuda_attention_contract.a",
+    "liblie_cuda_attn_prep_contract.a",
+    "liblie_cuda_qsa_contract.a",
+    "liblie_cuda_qwen_cycle_contract.a",
+    "liblie_cuda_qwen_execution.a",
+    "liblie_cuda_qwen_graph.a",
+    "liblie_cuda_qwen_graph_contract.a",
+    "liblie_cuda_qwen_session.a",
+    "liblie_cuda_qwen_state.a",
+    "liblie_cuda_qwen_state_contract.a",
+    "liblie_generation.a",
+    "liblie_io.a",
+    "liblie_qwen_ple_weights.a",
+    "liblie_weights.a"
+  ],
+  "new_archives": [
+    "liblie_cache_extent.a",
+    "liblie_io_pool.a",
+    "liblie_qwen_ple_pipeline.a",
+    "liblie_read_ahead.a",
+    "liblie_row_gather.a"
+  ],
+  "unchanged_archives": [
+    "liblie_cuda_affine4.a",
+    "liblie_cuda_affine4_contract.a",
+    "liblie_cuda_attention.a",
+    "liblie_cuda_attn_block.a",
+    "liblie_cuda_attn_block_contract.a",
+    "liblie_cuda_attn_layer.a",
+    "liblie_cuda_attn_layer_contract.a",
+    "liblie_cuda_attn_multi.a",
+    "liblie_cuda_attn_multi_contract.a",
+    "liblie_cuda_attn_prep.a",
+    "liblie_cuda_completion.a",
+    "liblie_cuda_embedding.a",
+    "liblie_cuda_embedding_contract.a",
+    "liblie_cuda_expert_contract.a",
+    "liblie_cuda_experts.a",
+    "liblie_cuda_gdn.a",
+    "liblie_cuda_gdn_contract.a",
+    "liblie_cuda_gdn_cycle.a",
+    "liblie_cuda_gdn_cycle_contract.a",
+    "liblie_cuda_gdn_io.a",
+    "liblie_cuda_gdn_io_contract.a",
+    "liblie_cuda_gdn_pending.a",
+    "liblie_cuda_gdn_round.a",
+    "liblie_cuda_gdn_tables.a",
+    "liblie_cuda_gdn_tree.a",
+    "liblie_cuda_gdn_tree_contract.a",
+    "liblie_cuda_hc.a",
+    "liblie_cuda_hc_byte_compare.a",
+    "liblie_cuda_hc_check_rng_candidate.a",
+    "liblie_cuda_hc_check_rng_contract.a",
+    "liblie_cuda_hc_contract.a",
+    "liblie_cuda_hc_prefill_candidate.a",
+    "liblie_cuda_hc_prefill_contract.a",
+    "liblie_cuda_hc_prompt.a",
+    "liblie_cuda_hc_prompt_contract.a",
+    "liblie_cuda_hc_write_norm.a",
+    "liblie_cuda_hc_write_norm_contract.a",
+    "liblie_cuda_head.a",
+    "liblie_cuda_head_contract.a",
+    "liblie_cuda_linear.a",
+    "liblie_cuda_linear_contract.a",
+    "liblie_cuda_linear_cycle.a",
+    "liblie_cuda_linear_cycle_contract.a",
+    "liblie_cuda_moe.a",
+    "liblie_cuda_moe_contract.a",
+    "liblie_cuda_ple.a",
+    "liblie_cuda_ple_contract.a",
+    "liblie_cuda_qmm.a",
+    "liblie_cuda_qmm_contract.a",
+    "liblie_cuda_qsa.a",
+    "liblie_cuda_qwen_weights.a",
+    "liblie_cuda_sampling.a",
+    "liblie_cuda_sampling_contract.a",
+    "liblie_cuda_window_shift.a",
+    "liblie_cuda_window_shift_contract.a",
+    "liblie_flow.a",
+    "liblie_pending_rows.a",
+    "liblie_qwen_attn_weights.a",
+    "liblie_qwen_gdn_weights.a",
+    "liblie_qwen_hc_weights.a",
+    "liblie_qwen_io_weights.a",
+    "liblie_qwen_mlx_config.a",
+    "liblie_qwen_model_weights.a",
+    "liblie_qwen_moe_weights.a",
+    "liblie_qwen_ple_io.a",
+    "liblie_row_tables.a",
+    "liblie_sampling.a",
+    "liblie_wake.a"
+  ],
+  "retained_archive_members": {
+    "liblie_weights.a": {
+      "before": [
+        "weights.c.o",
+        "affine4.c.o",
+        "affine4_tiled.c.o",
+        "expert4.c.o"
+      ],
+      "after": [
+        "weights.c.o",
+        "affine4.c.o",
+        "affine4_tiled.c.o",
+        "expert4.c.o"
+      ],
+      "preserved_member_sha256": {
+        "affine4_tiled.c.o": "de19c8b94b2d8bc91452232086f9d29f13c0bd21cce26250d1a8237886901bf4",
+        "expert4.c.o": "97f29ce9364b376720b28a57fe8c2aa02fc752c3e950bfbc33a24f1be7fd370e"
+      }
+    },
+    "liblie_cuda_qsa_contract.a": {
+      "before": [
+        "cuda_qsa_contract.c.o",
+        "cuda_qsa_score_contract.c.o"
+      ],
+      "after": [
+        "cuda_qsa_contract.c.o",
+        "cuda_qsa_score_contract.c.o"
+      ],
+      "preserved_member_sha256": {}
+    },
+    "liblie_cuda_attn_prep_contract.a": {
+      "before": [
+        "cuda_attn_prep_contract.c.o"
+      ],
+      "after": [
+        "cuda_attn_prep_contract.c.o"
+      ],
+      "preserved_member_sha256": {}
+    },
+    "liblie_cuda_attention_contract.a": {
+      "before": [
+        "cuda_attention_contract.c.o"
+      ],
+      "after": [
+        "cuda_attention_contract.c.o"
+      ],
+      "preserved_member_sha256": {}
+    },
+    "liblie_io.a": {
+      "before": [
+        "io.c.o"
+      ],
+      "after": [
+        "io.c.o"
+      ],
+      "preserved_member_sha256": {}
+    },
+    "liblie_cuda_qwen_state_contract.a": {
+      "before": [
+        "cuda_qwen_state_contract.c.o"
+      ],
+      "after": [
+        "cuda_qwen_state_contract.c.o"
+      ],
+      "preserved_member_sha256": {}
+    },
+    "liblie_cuda_qwen_state.a": {
+      "before": [
+        "cuda_qwen_state.c.o",
+        "cuda_qwen_cycle.c.o"
+      ],
+      "after": [
+        "cuda_qwen_state.c.o",
+        "cuda_qwen_cycle.c.o"
+      ],
+      "preserved_member_sha256": {}
+    },
+    "liblie_cuda_qwen_graph_contract.a": {
+      "before": [
+        "cuda_qwen_graph_contract.c.o",
+        "cuda_qwen_graph_copy_contract.c.o",
+        "cuda_qwen_graph_tables.c.o"
+      ],
+      "after": [
+        "cuda_qwen_graph_contract.c.o",
+        "cuda_qwen_graph_copy_contract.c.o",
+        "cuda_qwen_graph_tables.c.o"
+      ],
+      "preserved_member_sha256": {
+        "cuda_qwen_graph_copy_contract.c.o": "eaef175ad5653f4d8581b9cf03c62520cd0fd08a82d6bafaf94a478868792ffd",
+        "cuda_qwen_graph_tables.c.o": "94ff5913b959020ec13f0e1c655fca4c29aeda0ae58aeeead9f9a94918d9f914"
+      }
+    },
+    "liblie_cuda_qwen_graph.a": {
+      "before": [
+        "cuda_qwen_graph.c.o",
+        "qwen_graph_copy.cu.o"
+      ],
+      "after": [
+        "cuda_qwen_graph.c.o",
+        "qwen_graph_copy.cu.o"
+      ],
+      "preserved_member_sha256": {
+        "qwen_graph_copy.cu.o": "27b3ae0b4a410262ddd01ef435335c046fdbb67276f3473f28aabea352ed7274"
+      }
+    },
+    "liblie_cuda_qwen_session.a": {
+      "before": [
+        "cuda_qwen_session.c.o"
+      ],
+      "after": [
+        "cuda_qwen_session.c.o"
+      ],
+      "preserved_member_sha256": {}
+    },
+    "liblie_generation.a": {
+      "before": [
+        "generation.c.o"
+      ],
+      "after": [
+        "generation.c.o"
+      ],
+      "preserved_member_sha256": {}
+    },
+    "liblie_cuda_qwen_execution.a": {
+      "before": [
+        "cuda_qwen_execution.c.o"
+      ],
+      "after": [
+        "cuda_qwen_execution.c.o"
+      ],
+      "preserved_member_sha256": {}
+    },
+    "liblie_cuda_qwen_cycle_contract.a": {
+      "before": [
+        "cuda_qwen_cycle_contract.c.o"
+      ],
+      "after": [
+        "cuda_qwen_cycle_contract.c.o"
+      ],
+      "preserved_member_sha256": {}
+    },
+    "liblie_qwen_ple_weights.a": {
+      "before": [
+        "qwen_ngram.c.o",
+        "qwen_ple_weights.c.o"
+      ],
+      "after": [
+        "qwen_ngram.c.o",
+        "qwen_ple_weights.c.o"
+      ],
+      "preserved_member_sha256": {
+        "qwen_ngram.c.o": "5483d51d10105e7562afcfbec414faebf4bc5acd9b520046c07b890f59f234fc"
+      }
+    },
+    "liblie_read_ahead.a": {
+      "before": [],
+      "after": [
+        "read_ahead.c.o"
+      ],
+      "preserved_member_sha256": {}
+    },
+    "liblie_io_pool.a": {
+      "before": [],
+      "after": [
+        "io_pool.c.o"
+      ],
+      "preserved_member_sha256": {}
+    },
+    "liblie_row_gather.a": {
+      "before": [],
+      "after": [
+        "row_gather.c.o"
+      ],
+      "preserved_member_sha256": {}
+    },
+    "liblie_cache_extent.a": {
+      "before": [],
+      "after": [
+        "cache_extent.c.o"
+      ],
+      "preserved_member_sha256": {}
+    },
+    "liblie_qwen_ple_pipeline.a": {
+      "before": [],
+      "after": [
+        "qwen_ple_pipeline.c.o"
+      ],
+      "preserved_member_sha256": {}
+    }
+  },
+  "candidate_artifacts_sha256": {
+    "liblie_cuda_hc_write_norm.a": "92718c60a1e89cb3acf6e5c29ab3f36cdb62fde36b398b7b9e0fa95b391bc4d3",
+    "liblie_cuda_linear_cycle.a": "5086471d03eea7d87ec2083bff1aa906f9f4d30035d966bcae8b8077252056f1",
+    "liblie_cuda_ple_contract.a": "18fd4f553f69c0955500052a6418f833d07920dadb222bdc89730d1a5edcbaae",
+    "liblie_cuda_completion.a": "e0f5a65bbe6c13906ce6dd6650eb884a62f7ec64afa61ccf77c6295ffaf341f8",
+    "liblie_cuda_gdn.a": "6cae15ae2b8cb10a0cd17429f1a497f9d8cc83a24fb7b4d0a9f2c16cfd544cc5",
+    "liblie_qwen_gdn_weights.a": "029bcc70364f378524194aaef790fb119df6cf52dd6346878aee6c4cb047010d",
+    "liblie_cuda_gdn_contract.a": "abeb108b72f3ea705c7e057f712148f6c02154373b75323872ca0fe952e0208a",
+    "liblie_wake.a": "34840fd1f7e5a6cf9d11db4a815b59e94e9b5da51dca1091039be9d64fe740fd",
+    "liblie_cuda_hc_prefill_candidate.a": "099f34c41e35c47f9be5ca54c28dd04a60f2583faa6ae8f54e461aa478e0550d",
+    "liblie_row_gather.a": "a01484b705b6b675e7bf9d3b6e82c141eda911de6b8e6711121c5efe76dd75cc",
+    "liblie_cuda_linear_cycle_contract.a": "f183631ef4089e6c9ba257a067d2cd2a011975f353a0b772f8c8d761ce53231d",
+    "liblie_cuda_attn_layer_contract.a": "39a83c99827a2c7077051380dc612e585d000b7e7dad08a658c86de340395b0e",
+    "liblie_cuda_expert_contract.a": "2e8ac7401f82fa087cd35fb9e9ee6fe749ccc3f693971ecb929752d391c709c0",
+    "liblie_pending_rows.a": "ada6bdc7030e154641f488b4c3d7b720fe4bb42f9fe6b580d7a3484088f6bea5",
+    "liblie_cuda_attn_prep_contract.a": "66ac90ce968edb491193be16392e78df95a58abfdfc67b6dfb17a4a33b23a958",
+    "liblie_qwen_attn_weights.a": "7d796d81003109c20011bdf9646abdf429203f9023bb355c796a9e3dab0ae9f3",
+    "liblie_cuda_window_shift_contract.a": "82e2af327c3dcf90a968ecba48e3e52b9a97ecc1ef7030f25d1309b91ef70529",
+    "liblie_cuda_head.a": "6a2e8b28ba186999fb9833d0cbfe56efa9b6ab9620c6affd1692c3531cec5672",
+    "liblie_cuda_affine4.a": "e98c3998dc92f29c284d4950a394cdafaae837fc500208646aef3b68b87e6c3d",
+    "liblie_cuda_gdn_cycle.a": "0be54aa1a810b101c2d8fb7105af2ea6b2ecedb896c431d009495674095864d8",
+    "liblie_cuda_qwen_state_contract.a": "470a7a103f0fccce17ca2ba20dbc2a94e3a9e0863eee380a98460d865a4eba5a",
+    "liblie_weights.a": "997897bb6d8999a4bbfa4c8f908969ac7d5a7428de11230a1fd3b094ae3a0d95",
+    "liblie_cuda_qsa_contract.a": "56bd731b941127588a11e832917f8a576704907a28ac8bc6df58a91a01108129",
+    "liblie_cuda_qmm.a": "2c76521cb5221eca2273d3050a402584e9eafd00fa1c5c1a76f7d8b27bf391bf",
+    "liblie_cuda_gdn_round.a": "27efbbbdc15aa28b05bda48ebd73c2b9735df41a5de794b839bb27ce3bdb0dff",
+    "liblie_cuda_sampling.a": "298c979e3644a5509687306c96133adbe5c7c16bbde964f49d4cf3ab625caa41",
+    "liblie_cuda_linear.a": "c7ad31f035ffd50b003b0045d9187e5aabba226645d480463061409c494784e8",
+    "liblie_cuda_attn_block.a": "a62783f69c38ab76a672bce8cbce91518a1d6d102d0a11e97451afde34f1314c",
+    "liblie_cuda_hc_check_rng_candidate.a": "73f50f14a4276a4c2012f9bcb4a7ed824fe7ea3d8c1c078065fcfa28ea888e12",
+    "liblie_cuda_embedding.a": "7825cc32d2432aba914283b1f7281dfa70b5602132ba73b4f7e8af825142b8f7",
+    "liblie_cuda_attention_contract.a": "b89b77737a1c5c928550d5db15aab176dfa686e6822989c5329c5899864ceb33",
+    "liblie_cuda_window_shift.a": "dd17ed018a4e2f22731f69f3271e91da8d23a0cee26b78affd5ebb1c4babcd34",
+    "liblie_cuda_hc.a": "a4c456ba21ddee4820fad90508662c876529a73241ac8eba6e1ad0cfe95bcd0b",
+    "liblie_cuda_attention.a": "1fad1e3c99cdf8a9a0e3965e2ddee3ba3521f3164f9e947c85d69ee848f1f703",
+    "liblie_cuda_hc_prefill_contract.a": "4c62662bf8cf288c6884e43d6b2e2ae06f1d338d10c11da6c65933d783de7991",
+    "liblie_cuda_qwen_execution.a": "607ead3bfe027be60952b67eab8b64fb13591042186e07bac70be2b0fad2ab60",
+    "liblie_cuda_hc_prompt_contract.a": "03b74bd1bdd05c3999894fb7fb9654a4c6608f63bd93a9971a43eb6dfaa6a9f8",
+    "liblie_cuda_qwen_graph_contract.a": "ca19fd94cb24beccc8532f7975bf5c681d372fa093c0940f2edf88a0fdd7c012",
+    "liblie_io.a": "99619236a8612d18e70d2c55fbd377ab90dcaa017cc39258e4979315a64e4b4f",
+    "liblie_cuda_moe_contract.a": "de0f1a7b0179a4b39318aec59a1f32006f2705a52a2a9defcb50a6169a280f25",
+    "liblie_cuda_qwen_cycle_contract.a": "d114b144e54c59c3a08c23ce2c2df8e840f429b269b5ead9d780d37a3b8d4666",
+    "liblie_cuda_gdn_io_contract.a": "989af7afa152b3be90ca3891a6e67e1370cf99f7e491e80845477b77951a9040",
+    "liblie_cuda_hc_check_rng_contract.a": "5c9d9fb0ee86ac04e1df1e203c548b809c19e5cae306dde6c4c43d3765101f28",
+    "liblie_read_ahead.a": "e9423801e2aee7e90bc2a3804912ddb042576593a4e07481e2729729a9c9a274",
+    "liblie_qwen_ple_io.a": "5b854561b164631e8442c60a217d3e433a0ed32f8712b1d66b5feb1ee61b4ae1",
+    "liblie_qwen_hc_weights.a": "17a55c57e0cdca937158f7c52f353b70fd53c1565a03d660589c714f90d59199",
+    "liblie_cuda_qwen_graph.a": "ebb74c7dadeb9c6843369e78d885cad9da31226eeec0c02e5adf18680ba25a74",
+    "liblie_cuda_linear_contract.a": "30055180040f55f6e2f4c37a7cd917425bc66422b091ed7bc97aca40ba2a08ba",
+    "liblie_cuda_embedding_contract.a": "5ccb9e85e3513d4db6e9d97e4b34a49e3f07ca71573cdc84fd5d454f1473e4c3",
+    "liblie_cuda_experts.a": "60b881b642ddac05c8b548d66b4b976185b4901f7f7ccd05be18e51f0e34730f",
+    "liblie_cuda_sampling_contract.a": "e28682f3888178441c79c80d9d25f255765b553cd3f52b212ae50d176b27fe22",
+    "liblie_cuda_gdn_cycle_contract.a": "f6c32b100506c96425e692334e5db46c7df9646b9f0862bcaba09da707b50869",
+    "liblie_qwen_ple_weights.a": "1926ccf3e383b73beb231fdd799134dd0b368a2a6bb496d8746ab60926f8734b",
+    "liblie_cuda_ple.a": "f8c3e0f35e8ca6c7da8725920723a77e230fd60953be07b000163213457e5074",
+    "liblie_cuda_head_contract.a": "5bc04d68d33e65c3c22cc038fbc690801d2ed6a0809650e2cdcd84b2933b4999",
+    "liblie_cuda_attn_multi.a": "f18d8054201a603a2de1a35e071ffbb7840a121dc588ba14a03a5d05d293c758",
+    "liblie_qwen_io_weights.a": "2e7527dfb7b701a463c6179a0ef5af012f6e4a0f9bae2a2f45f1ccf3a47be5de",
+    "liblie_cuda_moe.a": "4e39632f8f7c7115a09c09470b26e22517b9da171f33d53e9cdd009e5b9aa233",
+    "liblie_cuda_gdn_io.a": "357fa7b3de7933deee78870756bde15d250a0e80faa15ceecba228eb15dfc89f",
+    "liblie_qwen_moe_weights.a": "5d9c375d9fda3a998e6474cfa85f8b955c6d230c556073139479055b6199012e",
+    "liblie_cache_extent.a": "d0a6e201372b0fbea1b63d56137f33c272ad045fcdd5959d99feb88206a66196",
+    "liblie_cuda_qsa.a": "e1aad084e491e34db056a1b567cd1d7f4787c70abbc3ae184e097e06f32ebd7a",
+    "liblie_cuda_attn_multi_contract.a": "b8989b25295229b41ba818e10025c36861be40b35d08128d9b64055344225325",
+    "liblie_cuda_hc_contract.a": "205fdcc476e4f84fd7063222c99dfd9c2a261280fc7d7ff7a1c4e846915326ba",
+    "liblie_row_tables.a": "4680eb7c4871392f6f4c50b8f5c7d6f960f44825d3401adde3c3d4c64c0ee0d9",
+    "liblie_qwen_ple_pipeline.a": "fbd8e7e8b4997b9aa617a0e38d1e14a3b8c8cc307a4689334f86c031a30a62bd",
+    "liblie_cuda_gdn_tree_contract.a": "310b239393c7c589f1bed02ccad8e8cc013aa9b2dd4ba500e19dba9c3a4a8d85",
+    "liblie_sampling.a": "408062dbe18b178765aebe2810bde713da03a203150e0d065423514d991ad881",
+    "liblie_cuda_attn_layer.a": "750daee020e333979211f1ee42262a790a239909e5b44935316f99023473e305",
+    "liblie_cuda_qwen_state.a": "5634b35277969d40994c89e0b6075e597a348caf9f9f4d75a3b7302649986a8f",
+    "liblie_cuda_gdn_pending.a": "f5a7d46bef2003156c2ccdbd8b15fa377e766d343330d8111ba56a333d3251e5",
+    "liblie_cuda_qwen_weights.a": "bddf267824f50fcaf6aa8833efe66d9631fae72df0fc2893c4a96d47ddaee7b5",
+    "liblie_flow.a": "f85a335b63409d635496f7203d5c09158c66cdd5b38973f630d693b898c168c3",
+    "liblie_cuda_attn_block_contract.a": "6bf8f8fc2f35732d03356eaf33e2e3a9171136724ba88a2a28fcff2affc334db",
+    "liblie_cuda_gdn_tables.a": "33333a63a4226116c73228e2f47e09798de995b01df42d52d5aeaa9bab23bceb",
+    "synapse-lie-bench": "718c949ff97fd7a7ff0b65734281569ffa2eb9fa47317cc3fefd3c1ae7da7a78",
+    "liblie_cuda_qmm_contract.a": "6562f1bb5a26fdd078641b30719843dfae8365e35658edf2d6ed6ca2d11cbf76",
+    "liblie_cuda_hc_prompt.a": "595ca0c1f012a27fb939da0c61274fa39a9f6cdb7295d3b56bbbf11044555b4b",
+    "liblie_cuda_gdn_tree.a": "fbb23b019e42478bce378c7f7b704ec1a55e29c6af30fc56d4a4df900df8a334",
+    "liblie_generation.a": "dc03760b197449d9b7239a3ac0cc060eef6cb73aeb1ca49ee7532190093ae834",
+    "liblie_cuda_qwen_session.a": "124345ec6085c1b869c780cac78e3ea913378fe7e52a9188e2af43856345cb9e",
+    "liblie_qwen_model_weights.a": "1289b6448b19e9c6f29fd544c60762fc1c62e9e9a544e6df3f077ebe53d40269",
+    "liblie_cuda_attn_prep.a": "5b2cb8ab9375c9d354cc3fa27ca39eb4ea47cddd8ff342038fe776961056ba4e",
+    "liblie_cuda_affine4_contract.a": "5ab34f6fa1afcc2669b74ed1ad612d92871702065c217f23f8c5f24ef2c7b120",
+    "liblie_cuda_hc_byte_compare.a": "d9e93763731a9418f60744d283c0c81a2be0997a5842c4005409edd41c96e57b",
+    "liblie_io_pool.a": "29ac16bfe77d99f4652627246513d4c68a501419e90803fcf548b2d2c5112f03",
+    "liblie_cuda_hc_write_norm_contract.a": "da14530638debb15755a2839604033c4e11140084fab0050d4b9cb4b44720700",
+    "liblie_qwen_mlx_config.a": "c387278fa6b3c4eb20950efbd788d0728f8d254e5bcac637a5b94e5f396215a3"
+  },
+  "current_bench_object_replaced": true,
+  "linked_bench": true,
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "retired_supervisor": {
+    "pid": 590442,
+    "start_ticks": 93778314,
+    "group": 590441,
+    "parent": 590441,
+    "state": "R"
+  },
+  "launcher_exit_code": 0,
+  "arms": [
+    {
+      "name": "cpu-release",
+      "exit_code": 0
+    },
+    {
+      "name": "cpu-san",
+      "exit_code": 0
+    },
+    {
+      "name": "sdk-current-c17",
+      "exit_code": 0
+    }
+  ],
+  "postflight": {
+    "sources_and_artifacts_preserved": true,
+    "reference_stopped": true,
+    "reference_configuration_preserved": true,
+    "gpu_free": true
+  },
+  "raw_evidence_root": "evidence/qwen-path-sdk-build-collected-r1/raw",
+  "raw_files_sha256": {
+    "archive-members.json": "c126ecd924ee658c3fdc34d9f4596292d90cca01eeebc7d111195f0d86214742",
+    "build-commands.json": "0afbe8e39879cbc6b66ff6d2006936707d48b4d250e77b4cdceafef4209fd877",
+    "cpu-release/command.log": "ee8ea782c59caaede714ed247b50dd6ed981cebf5d23484bc1825366150f7da7",
+    "cpu-release/observations.jsonl": "11783756d42cef85b67fa22fa64ead2d6d8436c41395ff77ca71a8fa0f6c8853",
+    "cpu-release/result.json": "ac9a3d6a5d77aa346aa6077ad95f8c7cb82d1fd4c0eac6f30bc3ec8d12aa5b3d",
+    "cpu-release/start.json": "542bab55ec0821a0950991a31f083dcce17232444f9ed7a49e5784a786cda7c0",
+    "cpu-san/command.log": "d57ce0fbefd6dbeddb096e5f76d45a4ec3162725f3dfa72518e28201be4ff877",
+    "cpu-san/observations.jsonl": "2cc3d84da634886a2e4ecd4b505ac6e15ab9941d839f03544e25e130989ff4c3",
+    "cpu-san/result.json": "250890c21a2208c602786b8139d2ee436556dbc1482c860b66ddd7723be750ab",
+    "cpu-san/start.json": "6c1b97cf2bb81c921715f1fe32b76bf4ae1860107ac61febc863a235b3c42893",
+    "reference-after.json": "49990e3875c076bf294a3e787a7d30c1ef9dd76ce9fd594d98d673cbf66ffe38",
+    "reference-before.json": "49990e3875c076bf294a3e787a7d30c1ef9dd76ce9fd594d98d673cbf66ffe38",
+    "result.json": "fcfcda27e8122a52e80e34bd0a9109c1c3eec19cdfb1d7f16a6ccdfabdc386c1",
+    "sdk-current-c17/command.log": "d9ad90d7eee23ed50bdc83584454e22d49f0aaaa8bbc8cb7669df24d48f1f059",
+    "sdk-current-c17/observations.jsonl": "ff56887b9834e5af6994ed8ac7d8fbce7abce160430f0e569618118b0404870f",
+    "sdk-current-c17/result.json": "78332f196fa8a52399996c7baacd79602af3d16a446dbd6269e8f3ddef96effb",
+    "sdk-current-c17/start.json": "3d02aa679ef887fc05bc547d3aa812493eceaa0ce20bad707810d8c28748f6e2"
+  },
+  "launch_receipt_sha256": "f1b99c78e2d3416438578deed19dac8a4df2f5f3d3f985ca4592192d2a4f66ab",
+  "retirement_observation_sha256": "eeca48d6e21ab376b5146e9aed7959ff2ac2a074d465756c94b5ae938f335172",
+  "assembler_sha256": "06695c666ede45ee000ba285ad766a67c5618532f3a54c2a11fb42975987e1d1",
+  "gpu_model_forward": false,
+  "gpu_devices_exposed": false,
+  "complete_model_qualified": false,
+  "algorithmic_parity_accepted": false,
+  "performance_accepted": false,
+  "timings_usable": false,
+  "limitations": [
+    "No model forward or GPU numerical execution occurs in this SDK campaign.",
+    "Existing frozen numerical archives and retained members are preserved; no numerical CUDA unit is recompiled.",
+    "Legacy flags/link/device-link inputs are consumed by recorded commands; this receipt does not separately bind every legacy input file.",
+    "Fixed cache allocation, shared buffer layout, transfer placement, broader batching and matched performance remain separate gates."
+  ]
+}

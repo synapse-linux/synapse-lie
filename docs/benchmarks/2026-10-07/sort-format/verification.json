@@ -1,0 +1,34 @@
+{
+  "c17_sources_unchanged": {
+    "include/lie/cuda_sort.h": "1b10ffc9002b72d38caf5f26e13f61ef1e6c5518172f20e75ea93135ac029b0d",
+    "src/cuda_sort.c": "2757c31a7593700af4fcf7513cb99483c8ea2ebf9ca0373fcdc06b0e2cbfbcdb",
+    "src/cuda_sort_contract.c": "000ba51227ca58690540365b67211169cd24b95767f9928f62f6d103e204a423",
+    "src/cuda_sort_internal.h": "8b84497dfc2c8840c2636aed252fd8c062ffdfbe96121b7f72e854388624fe67",
+    "tests/test_cuda_sort.c": "d0bfdf26df82db4306b21271adfcfe11a946bbeba4aabe43f3ccf2d233d75a13"
+  },
+  "current_whitespace_exit": 0,
+  "gpu_action": false,
+  "guard_declarations_fixed": 4,
+  "main_sampler_selected": false,
+  "materialize_exit": 0,
+  "new_cuda_compiled": false,
+  "original_definitions_unchanged": 21,
+  "performance_parity": false,
+  "prior_host_artifacts_verified": 30,
+  "prior_host_receipt_sha256": "644d7b39f4a576496f3564e8ce77e6918acbe5502e45319f05abb424d8d2590d",
+  "prior_numerical_sources_unchanged": 55,
+  "prior_original_metadata_cases": 1470,
+  "schema": "synapse.lie.original-sort-format.v1",
+  "source_check_exit": 0,
+  "source_parent": "8df9bfabc23e2e93e96639b6bd512064890abc55",
+  "source_sha256": {
+    "docs/CUDA-SORT.md": "8798f327ce9af3c7ad61596a472ce54e0f1823b59b417258036feb4e6888ab46",
+    "docs/PROGRESS.md": "0bf7dc1cf1d402c5ba6a8e12ab0a69af19c360ac8596343e6af5acfbdfe9ae81",
+    "kernels/cuda/sort_pinned.cuh": "583e6d1071bf6d14fddc87d370409fb0591729b7bc1c93cae51814fbbe5a61b8",
+    "kernels/cuda/sort_pinned.json": "948e92123bf3ecb85e3ff0a74893a4a0bf635e6f1f756569dec090e1e84bf820",
+    "tools/tensorfold-v061/extract-pytorch-sort.py": "a4fa67769a4b6dd0a6c88d558d1fcc6b2de4e56172b25756472410cbfc21ffe2"
+  },
+  "staged_whitespace_failure_exit": 2,
+  "tests_repeated": false,
+  "whole_algorithm_parity": false
+}

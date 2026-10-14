@@ -1,0 +1,307 @@
+{
+  "schema": "synapse-lie.reasoning-marker-bounds-host.v1",
+  "at_utc": "2026-10-10T10:51:12.321664+00:00",
+  "branch": "feature/sampling-penalties",
+  "parent_commit": "b0abaaeb761184d4f12860c4e9d672a1c4e27694",
+  "scope": "CPU/sanitizer grammar safety correction. NOT-INFERENCE; no remote or model access.",
+  "finding": "The public model-supplied reasoning-marker API accepted 1..64 bytes, but marker() retained 11-byte candidate and 12-entry transition buffers. Length12 already writes transition index12 out of bounds.",
+  "reproduction": "repro-ubsan exit8: src/grammar_composition.c index12 out of bounds. Original failure retained.",
+  "fix": "Use one public 64-byte limit for admission and both work buffers; validate the helper bound. Initialize only active transition rows. No existing ABI layout or ordinary Qwen grammar change.",
+  "source_files_sha256": {
+    "include/lie/grammar_composition.h": "a10b6d673aa21b11b7da34a6eb394da19d7e33a019c9b85a2808b6f30940e0f5",
+    "src/grammar_composition.c": "d2e232fa398649509d297243e92979fc9d6b2778c1c096b1236187edcf1bd747",
+    "tests/test_grammar_composition.c": "03002e402a814dde5a0a04159cce783b8d8973bdb8183a3aee3639188317d006"
+  },
+  "validation": {
+    "core_ctest_passed": 6,
+    "provider_parity_ctest_passed": 2,
+    "additional_work_refusal_check_passed": true,
+    "asan_ubsan_leak_sanitizer": true,
+    "marker_lengths_bytes": [
+      1,
+      8,
+      11,
+      12,
+      13,
+      63,
+      64
+    ],
+    "overlapping_prefixes": true,
+    "caller_storage_mutated_after_copy": true,
+    "incomplete_and_wrong_answer_refused": true,
+    "bounded_work_retirement": true,
+    "pristine_and_fallback_full_witnesses_equal": true,
+    "cpu_thermal_limit_c": 100
+  },
+  "commands": [
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties",
+        "--target",
+        "test-grammar-composition",
+        "test-reasoning-format",
+        "test-reasoning",
+        "test-core-events",
+        "test-openai-http",
+        "test-synthetic-server",
+        "-j1"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 46.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 56.375
+      },
+      "elapsed_s": 2.0639745267108083,
+      "name": "build-fixed",
+      "receipt_sha256": "adfcadecd56221cd2d57df9dbadd5c38f9d1af389ccc45699fb82873469e4117",
+      "log_sha256": "69db19340c16c9c7953efe6525462d28953390f43ff17d663c1a0a1a27379ef8"
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties-host",
+        "--target",
+        "candidate-composition-probe",
+        "fallback-composition-probe",
+        "reference-composition-probe",
+        "candidate-composition-cache-probe",
+        "fallback-composition-cache-probe",
+        "reference-composition-cache-probe",
+        "-j1"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 48.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 70.75
+      },
+      "elapsed_s": 9.455547067336738,
+      "name": "build-provider",
+      "receipt_sha256": "fc70db6118c1f407619519e2ea770d31513a63c4f37ba936f7f47be165ef4f6c",
+      "log_sha256": "1ce850a138ab55bda1c7ec9f95096ec9e0b03ff658e7856a0a2c984e9f1f4015"
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties",
+        "--target",
+        "test-grammar-composition",
+        "-j1"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 44.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 48.875
+      },
+      "elapsed_s": 1.0434322440996766,
+      "name": "build-refusal",
+      "receipt_sha256": "e3d3f45ed2e6848528935e6f4b190f17ad81df28b4555a8f735220703f744426",
+      "log_sha256": "88f2575b86927988652eb9f0e3fb638787b2c498cec014256464d14804d3743e"
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties",
+        "--target",
+        "test-grammar-composition",
+        "-j1"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 45.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 48.125
+      },
+      "elapsed_s": 1.072801643051207,
+      "name": "build-repro",
+      "receipt_sha256": "0c065521b13baae7bcec48547adf4a51e0d26708fb4158549393a58684fbd9d5",
+      "log_sha256": "2151921fbc71426d4cfaccdcc004c65cd533404e13172ab1fd1d9902d863d9d1"
+    },
+    {
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=1:halt_on_error=1",
+        "UBSAN_OPTIONS=halt_on_error=1",
+        "ctest",
+        "--test-dir",
+        "build-penalties",
+        "--output-on-failure",
+        "-R",
+        "^c17-grammar-composition-contract$"
+      ],
+      "child_exit_code": 8,
+      "exit_code": 8,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 46.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 47.875
+      },
+      "elapsed_s": 1.060147893615067,
+      "name": "repro-ubsan",
+      "receipt_sha256": "c79591b0a56a095c0f6f0992844fbed5b6fd9d013032abb7d6ea8845ca3042d8",
+      "log_sha256": "36d7f57fb13cf1b7dd7614aa3d9da2aea65c57993537b920157385273d85de9b"
+    },
+    {
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=1:halt_on_error=1",
+        "UBSAN_OPTIONS=halt_on_error=1",
+        "ctest",
+        "--test-dir",
+        "build-penalties",
+        "--output-on-failure",
+        "-R",
+        "^(c17-grammar-composition-contract|core-reasoning-channel-history|core-model-reasoning-format|core-semantic-events|openai-generation-state-http|openai-generation-state-mtp-http)$"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 48.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 71.75
+      },
+      "elapsed_s": 26.12358664162457,
+      "name": "test-fixed",
+      "receipt_sha256": "36cab9f6e9f764827280108ed6a683173b10b84d2465968ae01c2775bf593437",
+      "log_sha256": "25293db2752b8619296c958920ba39184dae87537d9d88012a8326b9ef5e1544"
+    },
+    {
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=1:halt_on_error=1",
+        "UBSAN_OPTIONS=halt_on_error=1",
+        "ctest",
+        "--test-dir",
+        "build-penalties-host",
+        "--output-on-failure",
+        "-R",
+        "^(composition-reference-parity|composition-cache-reference-parity)$"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 48.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 87.25
+      },
+      "elapsed_s": 29.20522893499583,
+      "name": "test-provider",
+      "receipt_sha256": "aadb61191d5b90315d1847b2d1af9c4496f7ee7d8504875dccdd8b82a25ed28f",
+      "log_sha256": "35ef2bf8a242dcba1d379925ded56a058d495e695466571937ff97bf4b38803a"
+    },
+    {
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=1:halt_on_error=1",
+        "UBSAN_OPTIONS=halt_on_error=1",
+        "ctest",
+        "--test-dir",
+        "build-penalties",
+        "--output-on-failure",
+        "-R",
+        "^c17-grammar-composition-contract$"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 45.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 48.625
+      },
+      "elapsed_s": 1.086967758834362,
+      "name": "test-refusal",
+      "receipt_sha256": "07287232f7f7f9ecf283d9c2f410135b572a472c41b0bc1dd556ed1c70604770",
+      "log_sha256": "df9b84a9fb9720143d5507465ea884b30a04742a0a29e88978cf8b0d60074d77"
+    }
+  ],
+  "witnesses": [
+    {
+      "suite": "composition-parity",
+      "arm": "CANDIDATE",
+      "bytes": 7216080,
+      "sha256": "7e7926832d525acac5828151ab0aa156806ff5c8f3a25f78119452ca4605e993",
+      "archive": "evidence/reasoning-marker-bounds-20261010/probe-witnesses/composition-parity-CANDIDATE.txt.gz",
+      "archive_sha256": "de47fccb0b7e30c70a4ad23521b8690c03f00c18bb763b6d9a927cf8d1fd1b81",
+      "exit_code": 0
+    },
+    {
+      "suite": "composition-parity",
+      "arm": "FALLBACK",
+      "bytes": 7216080,
+      "sha256": "7e7926832d525acac5828151ab0aa156806ff5c8f3a25f78119452ca4605e993",
+      "archive": "evidence/reasoning-marker-bounds-20261010/probe-witnesses/composition-parity-FALLBACK.txt.gz",
+      "archive_sha256": "de47fccb0b7e30c70a4ad23521b8690c03f00c18bb763b6d9a927cf8d1fd1b81",
+      "exit_code": 0
+    },
+    {
+      "suite": "composition-parity",
+      "arm": "REFERENCE",
+      "bytes": 7216080,
+      "sha256": "7e7926832d525acac5828151ab0aa156806ff5c8f3a25f78119452ca4605e993",
+      "archive": "evidence/reasoning-marker-bounds-20261010/probe-witnesses/composition-parity-REFERENCE.txt.gz",
+      "archive_sha256": "de47fccb0b7e30c70a4ad23521b8690c03f00c18bb763b6d9a927cf8d1fd1b81",
+      "exit_code": 0
+    },
+    {
+      "suite": "composition-cache-parity",
+      "arm": "CANDIDATE",
+      "bytes": 126599,
+      "sha256": "f24a13c7d3bd084f39cb7edc066c115ec34f3b5e04ce3b90d7ae570bd994d36e",
+      "archive": "evidence/reasoning-marker-bounds-20261010/probe-witnesses/composition-cache-parity-CANDIDATE.txt.gz",
+      "archive_sha256": "91c0c15afb24bc81007073decf090221d21871075f7e673073be6c9bff5df89e",
+      "exit_code": 0
+    },
+    {
+      "suite": "composition-cache-parity",
+      "arm": "FALLBACK",
+      "bytes": 126599,
+      "sha256": "f24a13c7d3bd084f39cb7edc066c115ec34f3b5e04ce3b90d7ae570bd994d36e",
+      "archive": "evidence/reasoning-marker-bounds-20261010/probe-witnesses/composition-cache-parity-FALLBACK.txt.gz",
+      "archive_sha256": "91c0c15afb24bc81007073decf090221d21871075f7e673073be6c9bff5df89e",
+      "exit_code": 0
+    },
+    {
+      "suite": "composition-cache-parity",
+      "arm": "REFERENCE",
+      "bytes": 126599,
+      "sha256": "f24a13c7d3bd084f39cb7edc066c115ec34f3b5e04ce3b90d7ae570bd994d36e",
+      "archive": "evidence/reasoning-marker-bounds-20261010/probe-witnesses/composition-cache-parity-REFERENCE.txt.gz",
+      "archive_sha256": "91c0c15afb24bc81007073decf090221d21871075f7e673073be6c9bff5df89e",
+      "exit_code": 0
+    }
+  ],
+  "raw_evidence": "evidence/reasoning-marker-bounds-20261010",
+  "active_r9_unchanged": true,
+  "limits": [
+    "The frozen Qwen run uses its 8-byte reasoning marker, below the failing boundary. This finding is not evidence of a cause for its task anomalies.",
+    "Native model tool-argument grammars remain open; this fixes a prerequisite memory-safety defect.",
+    "No GPU, model, quality or performance qualification is claimed."
+  ]
+}

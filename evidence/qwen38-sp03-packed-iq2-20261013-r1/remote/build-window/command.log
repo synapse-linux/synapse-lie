@@ -1,0 +1,23 @@
+-- The C compiler identification is GNU 13.3.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Performing Test LIE_COMPILER_IS_AARCH64_LINUX
+-- Performing Test LIE_COMPILER_IS_AARCH64_LINUX - Success
+-- DGX Spark target selected: native CUDA executor (SM 12.1), headless profile
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Configuring incomplete, errors occurred!
+CMake Error at /usr/local/lib/python3.12/dist-packages/cmake/data/share/cmake-3.31/Modules/FindPackageHandleStandardArgs.cmake:233 (message):
+  Could NOT find OpenSSL, try to set the path to OpenSSL root folder in the
+  system variable OPENSSL_ROOT_DIR (missing: OPENSSL_CRYPTO_LIBRARY
+  OPENSSL_INCLUDE_DIR Crypto)
+Call Stack (most recent call first):
+  /usr/local/lib/python3.12/dist-packages/cmake/data/share/cmake-3.31/Modules/FindPackageHandleStandardArgs.cmake:603 (_FPHSA_FAILURE_MESSAGE)
+  /usr/local/lib/python3.12/dist-packages/cmake/data/share/cmake-3.31/Modules/FindOpenSSL.cmake:691 (find_package_handle_standard_args)
+  CMakeLists.txt:75 (find_package)
+
+

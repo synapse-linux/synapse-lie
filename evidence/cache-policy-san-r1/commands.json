@@ -1,0 +1,107 @@
+[
+  {
+    "configuration": "san",
+    "argv": [
+      "cmake",
+      "-S",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/cache-policy-cache-policy-san-r1-san",
+      "-DCMAKE_C_COMPILER=gcc",
+      "-DCMAKE_BUILD_TYPE=Debug",
+      "-DLIE_CORE_ONLY=ON",
+      "-DLIE_CUDA_KERNELS=OFF",
+      "-DBUILD_TESTING=ON",
+      "-DLIE_SANITIZERS=ON"
+    ],
+    "exit_code": 0,
+    "output": "evidence/cache-policy-san-r1/san-0.log",
+    "environment": {
+      "LC_ALL": "C",
+      "CUDA_VISIBLE_DEVICES": "",
+      "HIP_VISIBLE_DEVICES": "",
+      "ROCR_VISIBLE_DEVICES": "",
+      "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+      "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+    }
+  },
+  {
+    "configuration": "san",
+    "argv": [
+      "cmake",
+      "--build",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/cache-policy-cache-policy-san-r1-san",
+      "--parallel",
+      "2",
+      "--target",
+      "test-cache-policy",
+      "test-memory-gate",
+      "lie_core"
+    ],
+    "exit_code": 0,
+    "output": "evidence/cache-policy-san-r1/san-1.log",
+    "environment": {
+      "LC_ALL": "C",
+      "CUDA_VISIBLE_DEVICES": "",
+      "HIP_VISIBLE_DEVICES": "",
+      "ROCR_VISIBLE_DEVICES": "",
+      "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+      "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+    }
+  },
+  {
+    "configuration": "san",
+    "argv": [
+      "ctest",
+      "--test-dir",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/cache-policy-cache-policy-san-r1-san",
+      "--output-on-failure",
+      "-R",
+      "^(cache-policy|memory-gate)-(owner|original)-cpu$"
+    ],
+    "exit_code": 0,
+    "output": "evidence/cache-policy-san-r1/san-2.log",
+    "environment": {
+      "LC_ALL": "C",
+      "CUDA_VISIBLE_DEVICES": "",
+      "HIP_VISIBLE_DEVICES": "",
+      "ROCR_VISIBLE_DEVICES": "",
+      "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+      "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+    }
+  },
+  {
+    "configuration": "san",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/cache-policy-cache-policy-san-r1-san/test-cache-policy",
+      "--trace"
+    ],
+    "exit_code": 0,
+    "output": "evidence/cache-policy-san-r1/san-3.log",
+    "environment": {
+      "LC_ALL": "C",
+      "CUDA_VISIBLE_DEVICES": "",
+      "HIP_VISIBLE_DEVICES": "",
+      "ROCR_VISIBLE_DEVICES": "",
+      "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+      "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+    }
+  },
+  {
+    "configuration": "san",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/cache-policy-cache-policy-san-r1-san/test-memory-gate",
+      "--trace"
+    ],
+    "exit_code": 0,
+    "output": "evidence/cache-policy-san-r1/san-4.log",
+    "environment": {
+      "LC_ALL": "C",
+      "CUDA_VISIBLE_DEVICES": "",
+      "HIP_VISIBLE_DEVICES": "",
+      "ROCR_VISIBLE_DEVICES": "",
+      "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+      "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+    }
+  }
+]

@@ -1,0 +1,474 @@
+{
+  "schema": "synapse-lie.host-qualification.v1",
+  "classification": "HOST_NOT_INFERENCE",
+  "scope": "Bounded next-chunk prefetch through the C17 inference owner and Qwen preparation registry",
+  "created_at_utc": "2026-10-10T16:42:18.770801+00:00",
+  "host": "cachyos-x8664",
+  "branch": "feature/sampling-penalties",
+  "base_commit": "7cd6a356a0648dba25eeff1116ea550f73907ac8",
+  "source_file_sha256": {
+    "CHANGELOG.md": "f3695e45f846c880471ca4018e24bb0ca2c1016f591f4d8f2da7ae629a1853bb",
+    "README.md": "873bf8d09ae8c9e9fc577d24f44444bdcebd5c47a75a6a9188ffaeaf9bd33dba",
+    "adapters/gufo_preparation.hpp": "5eccae8a568b0f5dd3a0025cf31d8b9708f6e14e050066818a2371d58cb40dad",
+    "docs/BACKEND.md": "6726d02118ccd6995962559100859a0603fdd2325283e80ea30fa17435086890",
+    "docs/INFERENCE-REACTIVE.md": "1ee04fa359b0b03fe3086db50bab278419a637672d0402faddc348f1badf3a93",
+    "docs/PROGRESS.md": "2cb07a6be428fa566fe58cb48172aa50c7f6a71d0932c7feb393a7be591cf45b",
+    "docs/reference/ABI.md": "0e519336817552fc3f6e31b3c3e15f017568382775a7e2768c83d1061c159ac2",
+    "docs/reference/METRICS.md": "1ab9ee2e84c37d7fe8f20b07eb3addf9204fcfa6ca399661b16e0ddfef5b6caf",
+    "include/lie/preparation.h": "54ce81a07ecffa933c85407e186239e3a924efde13ee3b6e88c03d1018951155",
+    "include/lie/qwen_preparation.h": "d37c153fa5848c8f01cf9fdc52bb4ea6002bb87e9da1acd715c685936afa6d21",
+    "src/models/qwen_preparation.c": "ab837f2ad6d4a04def8804b822561a827b9e9a3901c09870bb6d74b3d166bf4e",
+    "src/worker.c": "222ea2d839fb32343b948eaf93be34d639bdccdf0557deaa0846b78324c97f68",
+    "tests/preparation_executor.c": "8eb41b4645163cc509c082187b8e9cb86a5af1ea531a75772e5640efe4e18d66",
+    "tests/preparation_fixture.h": "11d5156854c1061e369e48413386c0e2c9bbbea997233e50d58470e2fb9dcfaa",
+    "tests/test_core_preparation.c": "906ffa8ceb105778966469957ff8442026d5b4d7970d038eddea860cdca0affd",
+    "tests/test_row_oracle.cpp": "f21943a24296bc897e1df69a950c20ccce8ff1d8cb6274318498ca5276d4e0f4",
+    "tests/test_row_reader.c": "a58ebb1f705b7dce521926aafade8c2a58a4b5bd7b7ba9cb7abbe88286bb2e1c",
+    "tests/test_steering_core.c": "9c627745c5dc94cc525617e5509371ddb6394eeec3123a9fde83108e4aa5e167",
+    "third_party/gufo-NOTICE": "3be1cb751440a1dc907391ba90e3ef9cde3bdf103b1bf6218cd23111ee758d82"
+  },
+  "build": {
+    "core": "C17 Debug; -Wall -Wextra -Wpedantic -Werror",
+    "sanitizers": "ASan/UBSan/LSan, detect_leaks=1, halt_on_error=1",
+    "gpu_masked": true,
+    "parallel_jobs": 2,
+    "cpp": "Host syntax only, prepared rows ON and OFF; no HIP/device build",
+    "flags_sha256": "617e2794b584b3252ba5ed5dbf40147b28e72df339751dd2457cda825f15c6e5"
+  },
+  "upstream": {
+    "pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+    "source_manifest_sha256": "8891dc1d32fdebbeba4a0fe13e3a13c5a9d7cdb95483c6b0edec7897a074db51",
+    "composed_files_sha256": "75034c9e81b80a9be04e74d7207f8dc88a7809cface3ddf266f808c9ac49935b",
+    "variant_builder_sha256": "998e104d8b1c8fc9ee5ac3d78891c3e0181c514da8281b12daf3511411ee39cb",
+    "independent_official_source": true,
+    "sibling_artifacts_imported": false
+  },
+  "commands": [
+    {
+      "name": "baseline-build-01",
+      "argv": [
+        "python3",
+        "-B",
+        "evidence/qwen-lookahead-host-20261010/baseline-steering.py"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 45.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 56.0
+      },
+      "elapsed_s": 1.1228372259065509,
+      "artifact_sha256": {
+        "evidence/qwen-lookahead-host-20261010/baseline-build-01/command.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "evidence/qwen-lookahead-host-20261010/baseline-build-01/plan.json": "49286a1fe56fd3b41bb9d012c21b12a79df8aa3b460a2fc545e481cbe4edf56b",
+        "evidence/qwen-lookahead-host-20261010/baseline-build-01/result.json": "59f1095c2125ce3ea65d5d229a085684af3672ea2b2fbad774ca0ce6aaf1af8c",
+        "evidence/qwen-lookahead-host-20261010/baseline-build-01/temperatures.jsonl": "8f1af67b5461ea5a47808f4f8e97cb14f8270225a8b5bb0808774b42d3735770"
+      }
+    },
+    {
+      "name": "baseline-test-01",
+      "argv": [
+        "evidence/qwen-lookahead-host-20261010/baseline-steering"
+      ],
+      "child_exit_code": -6,
+      "exit_code": -6,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 45.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 47.625
+      },
+      "elapsed_s": 1.0559890251606703,
+      "artifact_sha256": {
+        "evidence/qwen-lookahead-host-20261010/baseline-test-01/command.log": "637d92bbd2be6079d7d57a0532a09fc6e36d0a93807b0d41b6e1d0b63f50b735",
+        "evidence/qwen-lookahead-host-20261010/baseline-test-01/plan.json": "1aa6cb042dec1bd2fa3c12de83211ef740657f531691c8b2805f32ae6d391397",
+        "evidence/qwen-lookahead-host-20261010/baseline-test-01/result.json": "a86f6167b44b0a88194076ab4b295b57a384c21c82d2b85d6b4bd2506f75b55c",
+        "evidence/qwen-lookahead-host-20261010/baseline-test-01/temperatures.jsonl": "c87f6c644e9fddc28dfec7d17e561ba93c85d0cc8e17e3d6aafb1705ac36f389"
+      },
+      "outer_tool_exit_code": 250
+    },
+    {
+      "name": "build-01",
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties",
+        "--parallel",
+        "2",
+        "--target",
+        "test-row-reader",
+        "test-row-bound-oracle",
+        "test-core-preparation"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 48.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 68.625
+      },
+      "elapsed_s": 3.1782684540376067,
+      "artifact_sha256": {
+        "evidence/qwen-lookahead-host-20261010/build-01/command.log": "e0083b37751aadec8ff6c2d006d661fafb62f61ac91aaff5d8cdac04aa9a2aca",
+        "evidence/qwen-lookahead-host-20261010/build-01/plan.json": "ecf7def4e92f0c297f58dfacecd387bc3dd3cf4501dfb63b06423c208af7914c",
+        "evidence/qwen-lookahead-host-20261010/build-01/result.json": "8ff5bee9997261d342f544d67324846256cb6b2d5e3d3c13d40fa12596c77193",
+        "evidence/qwen-lookahead-host-20261010/build-01/temperatures.jsonl": "38a058edeaa1ea1a67395ab77724c47e2a4b0f3593af5c0ba45ea28caf26dc32"
+      }
+    },
+    {
+      "name": "build-02",
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties",
+        "--parallel",
+        "2",
+        "--target",
+        "test-row-reader",
+        "test-row-pristine-oracle",
+        "test-row-bound-oracle",
+        "test-core-preparation",
+        "test-worker-timings",
+        "test-throughput",
+        "test-work-clock",
+        "test-prefill-http",
+        "test-synthetic-server",
+        "test-core-ssd",
+        "test-core-ssd-kvc",
+        "test-core-events",
+        "test-steering-core-ds4"
+      ],
+      "child_exit_code": 2,
+      "exit_code": 2,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 48.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 69.75
+      },
+      "elapsed_s": 6.158942341804504,
+      "artifact_sha256": {
+        "evidence/qwen-lookahead-host-20261010/build-02/command.log": "2c66692a7a6b58c5e932fd2f9d61c1a5383327050f21b4c4e4a42ea1c034d8b6",
+        "evidence/qwen-lookahead-host-20261010/build-02/plan.json": "4b25901ffb93fd011843a8deba681122e7057709719d3a79bc6af623e1668c36",
+        "evidence/qwen-lookahead-host-20261010/build-02/result.json": "76f48a3dc86ab1bc8387464deaf0e9d1b9d5332f56aff50838ce80628eb32ecf",
+        "evidence/qwen-lookahead-host-20261010/build-02/temperatures.jsonl": "b59ab371b25e6a8b7e8ea0e30959cf9cedb85da648fad3345f912ddd0ef8e355"
+      }
+    },
+    {
+      "name": "build-03",
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties",
+        "--parallel",
+        "2",
+        "--target",
+        "test-steering-core-aligned",
+        "test-steering-core-kvc"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 47.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 60.125
+      },
+      "elapsed_s": 1.0871660662814975,
+      "artifact_sha256": {
+        "evidence/qwen-lookahead-host-20261010/build-03/command.log": "e6e5e5a0f2904dfe1628e86e4bb12f75da26dddcd6cb80de2ca1c4054129bb1a",
+        "evidence/qwen-lookahead-host-20261010/build-03/plan.json": "9453318ae78102b10b279096f8ebe0ed2675764f78538d9bc39e764b6489ad14",
+        "evidence/qwen-lookahead-host-20261010/build-03/result.json": "125be01d8a33f0bf2e005e5d26f5c8e0ccf27cded896940c4bbc72bb800ce6b8",
+        "evidence/qwen-lookahead-host-20261010/build-03/temperatures.jsonl": "6a3361cd7048df39b319f0eca7eb2e681622e8cb496be795c9adddc9eefdbb1d"
+      }
+    },
+    {
+      "name": "build-04",
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties",
+        "--parallel",
+        "2",
+        "--target",
+        "test-core-preparation"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 47.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 55.25
+      },
+      "elapsed_s": 1.0734979221597314,
+      "artifact_sha256": {
+        "evidence/qwen-lookahead-host-20261010/build-04/command.log": "88b84e792e63ecc3d8fe8a3a3200274fe2b212c243f9e24a93e8807c8f7b6bc4",
+        "evidence/qwen-lookahead-host-20261010/build-04/plan.json": "27e106b34dcbda3709b2ea36e99e20761822bbcac9042906002cf402386fc6ef",
+        "evidence/qwen-lookahead-host-20261010/build-04/result.json": "f702d116485d55ab56c2bd1cc48e01e245902478a1dfe8c98e3fe3f464a860dc",
+        "evidence/qwen-lookahead-host-20261010/build-04/temperatures.jsonl": "64c1b246029f0edee5269da6fa1ab1ff7f3da351eecd03a45ab50137ebed0ab8"
+      }
+    },
+    {
+      "name": "build-05",
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties",
+        "--parallel",
+        "2",
+        "--target",
+        "test-core-preparation",
+        "test-steering-core-aligned",
+        "test-steering-core-kvc"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 46.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 56.5
+      },
+      "elapsed_s": 2.0905998991802335,
+      "artifact_sha256": {
+        "evidence/qwen-lookahead-host-20261010/build-05/command.log": "0ab37c7d99646e7c1ba7c8562ce4a0db97ff77b16e9bf1151facd3e4dbf6f981",
+        "evidence/qwen-lookahead-host-20261010/build-05/plan.json": "378f4aeae0aa7d5049110da67bfad7067ab7ff407128a2668ff42cdffb20136e",
+        "evidence/qwen-lookahead-host-20261010/build-05/result.json": "fad4897e0b43a938cf46a1e0c6dc9277554c54639cb91718ed57727b55fbe682",
+        "evidence/qwen-lookahead-host-20261010/build-05/temperatures.jsonl": "08fd12d3a759c98348c73b58b775fcd114aeeefa65de88c99c883a1564a9a145"
+      }
+    },
+    {
+      "name": "header-off-01",
+      "argv": [
+        "c++",
+        "-std=c++20",
+        "-fsyntax-only",
+        "-D__HIP_PLATFORM_AMD__=1",
+        "-DLIE_GUFO_ADAPTER_OPT_IN=1",
+        "-DLIE_GUFO_STATE_ACCESS=1",
+        "-DLIE_DS4_RUNTIME_CACHE=1",
+        "-DLIE_C17_ROW_READER=0",
+        "-DLIE_C17_SAMPLING=1",
+        "-DLIE_DIRECTIONAL_STEERING=1",
+        "-DLIE_MTP=1",
+        "-DLIE_VISION=1",
+        "-DLIE_ATTENTION_DISPATCH_STATS=1",
+        "-Iinclude",
+        "-Iadapters",
+        "-Ievidence/qwen-preparation-host-20261010/variant",
+        "-I/opt/rocm/include",
+        "adapters/gufo.cpp"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 48.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 62.0
+      },
+      "elapsed_s": 1.1238011764362454,
+      "artifact_sha256": {
+        "evidence/qwen-lookahead-host-20261010/header-off-01/command.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "evidence/qwen-lookahead-host-20261010/header-off-01/plan.json": "c3d04c77bbcd91032343a1fa5d9fdd9bca3c8f6949092504e2fe517109d739c2",
+        "evidence/qwen-lookahead-host-20261010/header-off-01/result.json": "b6f9163bc63f9db099a2d94c7a7fa89eb4fadca579770518664d6be3466245a9",
+        "evidence/qwen-lookahead-host-20261010/header-off-01/temperatures.jsonl": "42780b34eff1fc3f58d3c98b627473b1b61e11927e8d86f7a7fac77ecca18a33"
+      }
+    },
+    {
+      "name": "header-on-01",
+      "argv": [
+        "c++",
+        "-std=c++20",
+        "-fsyntax-only",
+        "-D__HIP_PLATFORM_AMD__=1",
+        "-DLIE_GUFO_ADAPTER_OPT_IN=1",
+        "-DLIE_GUFO_STATE_ACCESS=1",
+        "-DLIE_DS4_RUNTIME_CACHE=1",
+        "-DLIE_C17_ROW_READER=1",
+        "-DLIE_C17_SAMPLING=1",
+        "-DLIE_DIRECTIONAL_STEERING=1",
+        "-DLIE_MTP=1",
+        "-DLIE_VISION=1",
+        "-DLIE_ATTENTION_DISPATCH_STATS=1",
+        "-Iinclude",
+        "-Iadapters",
+        "-Ievidence/qwen-preparation-host-20261010/variant",
+        "-I/opt/rocm/include",
+        "adapters/gufo.cpp"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 48.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 60.0
+      },
+      "elapsed_s": 2.092676004394889,
+      "artifact_sha256": {
+        "evidence/qwen-lookahead-host-20261010/header-on-01/command.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "evidence/qwen-lookahead-host-20261010/header-on-01/plan.json": "108e473975a186df33e0197b880337b0a773b07b750a1e0b339b2bf6bf9df796",
+        "evidence/qwen-lookahead-host-20261010/header-on-01/result.json": "51b969de3a2e54be486f348949c41f724623c475f65ce992de57d8b712dab8f3",
+        "evidence/qwen-lookahead-host-20261010/header-on-01/temperatures.jsonl": "440b0987e9b90fbf3ca965c8163d8e0448c4d23ed90ee16e48b2e0ba74eae5ed"
+      }
+    },
+    {
+      "name": "test-01",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build-penalties",
+        "--output-on-failure",
+        "-R",
+        "^(core-row-reader-reactive|core-preparation-reactive)$"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 48.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 56.125
+      },
+      "elapsed_s": 1.070339628495276,
+      "artifact_sha256": {
+        "evidence/qwen-lookahead-host-20261010/test-01/command.log": "29ad47138be52e2cc483f563ae8979a90fcfcd9bbeb4ae41391d93601437ef06",
+        "evidence/qwen-lookahead-host-20261010/test-01/plan.json": "4513e67f1b52a83f5b1a1ffc1f3f3861a75864c6b5c67577d413e777cc9b127c",
+        "evidence/qwen-lookahead-host-20261010/test-01/result.json": "2f8ae08f1c4cd3ea807ecc1ba866b2a874525d21f35af12f5084d01899165ee1",
+        "evidence/qwen-lookahead-host-20261010/test-01/temperatures.jsonl": "4fa51eed89451a5a90f62a3c2f73e3f286742e12cff0ab4f51410b2fceb56cbc"
+      }
+    },
+    {
+      "name": "test-02",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build-penalties",
+        "--output-on-failure",
+        "-R",
+        "^(core-row-reader-reactive|c17-row-pristine-oracle|c17-row-bound-oracle|core-preparation-reactive|worker-timing-contract|core-throughput-contract|core-overlapping-work-clock|prefill-http-runtime|core-ssd-reactive|core-kvc-ssd-reactive|core-semantic-events|steering-core-.*-admission-text-ram-ssd|native-provider-verification)$"
+      ],
+      "child_exit_code": 8,
+      "exit_code": 8,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 48.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 73.375
+      },
+      "elapsed_s": 15.55851215776056,
+      "artifact_sha256": {
+        "evidence/qwen-lookahead-host-20261010/test-02/command.log": "3f9e7159f1cf524e6887ec8b4d225ebb8ec956c5668b1ae5111ab478bc32dee9",
+        "evidence/qwen-lookahead-host-20261010/test-02/plan.json": "91dcb4d2c05aa584d5352fcfa8fd84ca21f34ff53b5444c94e64967cb622b776",
+        "evidence/qwen-lookahead-host-20261010/test-02/result.json": "9e2d8a2233977d56301fab2fff807f7db8044342ee3d204b3d48acfbbbf02e23",
+        "evidence/qwen-lookahead-host-20261010/test-02/temperatures.jsonl": "7e8ad6bccf38d8ca2d05619b1c3a9fda6c7008d3152f2bca792374a15ef4e810"
+      }
+    },
+    {
+      "name": "test-03",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build-penalties",
+        "--output-on-failure",
+        "-R",
+        "^(core-row-reader-reactive|c17-row-pristine-oracle|c17-row-bound-oracle|core-preparation-reactive|worker-timing-contract|core-throughput-contract|core-overlapping-work-clock|prefill-http-runtime|core-ssd-reactive|core-kvc-ssd-reactive|core-semantic-events|steering-core-.*-admission-text-ram-ssd|native-provider-verification)$"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 48.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 71.25
+      },
+      "elapsed_s": 18.609261421486735,
+      "artifact_sha256": {
+        "evidence/qwen-lookahead-host-20261010/test-03/command.log": "77556f310ac2d5c46558900321f74f5c52d46cfc929b62f60dba24f4e99dec83",
+        "evidence/qwen-lookahead-host-20261010/test-03/plan.json": "d271e1c683c1adfa3e664501e3f1615e379a3fa2deeea7516b0433999d485ffe",
+        "evidence/qwen-lookahead-host-20261010/test-03/result.json": "480b8d33e2f75a4ab319caeae6e2de6b8053fb065ddb6a8af4d91054c2cc62d7",
+        "evidence/qwen-lookahead-host-20261010/test-03/temperatures.jsonl": "4ce56cc34c372d0a5d477588e4f900897d6c998659193a2d932ebe527ccfadca"
+      }
+    }
+  ],
+  "final_gate": {
+    "ctest_total": 14,
+    "ctest_pass": 14,
+    "ctest_fail": 0,
+    "log_sha256": "77556f310ac2d5c46558900321f74f5c52d46cfc929b62f60dba24f4e99dec83"
+  },
+  "verified": [
+    "Hinted synthetic row I/O starts before current-chunk consumption; exact promotion performs two reads for two chunks without repeated planning or live history mutation.",
+    "Same-row hash collisions and stale frontier/history copies are rejected. A consumed parent must be released before promotion. At most one future chunk per sequence.",
+    "Seven failed optional allocations leave no leaked plan or changed demanded ticket. Full capacity declines the hint while current preparation remains usable.",
+    "Current peer demands precede lookahead; ready decode still progresses while another row waits. No polling spin or added inference owner.",
+    "Chained core lookahead retains chunk2 after a runtime default change to4. The clock oracle counts200 rather than double-counting300; serial service remains100.",
+    "Cold/continued checkpoints suppress prediction across their immediate boundaries. Steering at positions2 and5 produces exact five-chunk frontiers over eight physical tokens.",
+    "Cancelled/unconsumed parents discard dependent hints. Restore invalidates copied generations; real held reads retain storage after sequence close and late EIO still fails the model.",
+    "Actual private row consumer uses two prepared chunks with order3 and EOS history, byte-exact BF16/IQ4_NL. Independently pinned pristine row/planner oracle passes.",
+    "RAM/SSD lifecycle, semantic events, HTTP prefill timing, provider inventory/refusal controls and steering under both fair/sweep pass focused CTests."
+  ],
+  "preserved_failures": [
+    "build-02 exit2: mistyped target test-steering-core-ds4; actual aligned/kvc targets build in build-03. No compiler error.",
+    "test-02 exit8: steering aligned/kvc fixtures assume short MTP replies always batch under fair scheduling; identical assertion failure, all12 other tests pass.",
+    "baseline-test-01 child -6 (SIGABRT), outer tool250: previous worker7cd6a356 reproduces the same assertion with unchanged fixture objects and current headers. This fixture exposes no preparation capability.",
+    "Steering fixture correction checks both fair/sweep output/policy and dispatch accounting. Sweep retains the simultaneous-row batch assertion. Production scheduling and Terminal Bench are unchanged.",
+    "Receipt-generation inline script exit1 (exec chunk bd93b5): expected an older CTest summary spelling. No receipt was written; corrected to require successful exit, 14/14 and 100% tests passed."
+  ],
+  "baseline_control": {
+    "worker_pin": "7cd6a356a0648dba25eeff1116ea550f73907ac8",
+    "retained_recipe": "evidence/qwen-lookahead-host-20261010/baseline-steering.py",
+    "recipe_sha256": "ae02ee1e16f0f5bb8c4a36e30969b90f0c1ffcf5f6545f06b9adb3aaf9334692",
+    "receipt_sha256": "7a1d7738fd0d728d529d46aabffcc59d5ca01b6cde79e9d2ae0f18848b017acf",
+    "worker_sha256": "170e8affafaef33fb47bb24d3f397368d92ffd2ee0fd88da20d18d9282817e5f",
+    "original_fixture_sha256": "e28a8c0c7b4deb2c4967473366c03c81d76e3d2ab1271237272bdbcdddf4a109",
+    "synthetic_residue_preserved": {
+      "evidence/qwen-lookahead-host-20261010/baseline-steering-residue/a.f32": "ad73b9acd6e4a74b2f5bb5386658ce3bb146cd040a1867646ab3b973fb6632b1",
+      "evidence/qwen-lookahead-host-20261010/baseline-steering-residue/b.f32": "dc0743b7ae22fa13a2517ce76d3126cb55c8ba4997996a4ce7f39c4ccb5c9e6d"
+    }
+  },
+  "thermal": {
+    "cpu_limit_c": 100,
+    "max_observed_cpu_c": 73.375,
+    "thermal_stops": 0,
+    "gpu_sensor_policy": "observe only; GPU visibility masked",
+    "guard_source_sha256": "e474f6ff581fc6d5d32e967ef41d3f1f3494f2fcb4db55f40a073ca555152bd2",
+    "hardware_tuning": false
+  },
+  "abi": {
+    "owner_preparation": 3,
+    "preparation_info": 1,
+    "qwen_preparation": 1,
+    "row_reader": 1,
+    "row_stage": 1,
+    "numerical_executor_unchanged": true,
+    "persisted_state_bytes_unchanged": true
+  },
+  "limits": [
+    "No GPU/model or remote run, heavyweight model hash/conversion or HIP build. No new Terminal Bench run or harness change.",
+    "Split CPU qualification: real row consumer and synthetic owner/clock controls; not an original-weight end-to-end GPU continuation test.",
+    "Original-model physical-output parity, C2 numerical drift, cache/restore continuation, faults and PP/TG cost remain unqualified.",
+    "The bounded F32 staging copy and optional planning cost require measurement; no speedup is claimed.",
+    "Numerical GPU prefill remains synchronous; bounded I/O lookahead does not complete R3 device submission/completion.",
+    "Default corpus-walk still uses the backend directly; only --suite core uses this shared-owner path.",
+    "R9 headless-terminal timeout cause remains unproved; these fixtures do not establish its remediation.",
+    "Local feature-branch checkpoint only; no merge, push or new GPU admission."
+  ]
+}

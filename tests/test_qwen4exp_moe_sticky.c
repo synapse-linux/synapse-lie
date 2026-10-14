@@ -1,0 +1,222 @@
+/* SPDX-License-Identifier: MIT */
+/* CPU composition contract for decode and grouped-prefill MoE dispatch. */
+#include "lie/cuda_qwen4exp_moe.h"
+#include <assert.h>
+#include <stdint.h>
+
+static const void *stream = (const void *)(uintptr_t)0x1000;
+static const void *status = (const void *)(uintptr_t)0x2000;
+static int order[10];
+static uint32_t used;
+static uint32_t expected_rows=1u,expected_grouped,expected_decode,expected_fused,
+    expected_packed,expected_kind;
+#define HAS_ROUTE (expected_grouped||expected_decode)
+
+static void step(int value) {
+    assert(used < sizeof(order) / sizeof(order[0]));
+    order[used++] = value;
+}
+
+lie_status lie_cuda_qwen4exp_moe_validate(
+    const lie_cuda_qwen4exp_moe_args *a,
+    lie_cuda_qwen4exp_moe_sizes *z, lie_error *e) {
+    (void)e;
+    assert(a && z && a->rows == expected_rows && a->stream == stream);
+    if(HAS_ROUTE)
+        assert(a->route_members.data&&a->route_items.data&&a->route_counts.data);
+    *z = (lie_cuda_qwen4exp_moe_sizes){.status_bytes = sizeof(uint32_t)};
+    return LIE_OK;
+}
+
+lie_status lie_cuda_qwen4exp_router_enqueue(
+    const lie_cuda_qwen4exp_router_args *a, lie_error *e) {
+    (void)e;
+    assert(a && a->rows == expected_rows && a->hidden == 2560 && a->stream == stream);
+    step(1);
+    return LIE_OK;
+}
+
+lie_status lie_cuda_experts_route_enqueue(
+    const lie_cuda_expert_plan *a, lie_error *e) {
+    (void)e;
+    assert(HAS_ROUTE&&a);
+    assert(a->rows==expected_rows&&a->slots==11&&a->experts==513&&
+        a->prefill==expected_grouped&&a->route_tile==0&&a->stream==stream);
+    assert(a->picks.data==(void *)(uintptr_t)0x300a);
+    assert(a->members.data==(void *)(uintptr_t)0x3100);
+    assert(a->items.data==(void *)(uintptr_t)0x3200);
+    assert(a->counts.data==(void *)(uintptr_t)0x3300);
+    step(2);
+    return LIE_OK;
+}
+
+lie_status lie_cuda_qwen4exp_gate_up_enqueue_views(
+    const lie_cuda_qwen4exp_tensor_view *gate,
+    const lie_cuda_qwen4exp_tensor_view *up,
+    const lie_cuda_qwen4exp_gate_up_args *a, lie_error *e) {
+    (void)e;
+    assert(gate && up && a && a->status.data == status && a->stream == stream);
+    assert(a->rows==expected_rows&&a->grouped_prefill==expected_grouped);
+    if(HAS_ROUTE)assert(a->route_plan.rows==expected_rows&&
+        a->route_plan.route_tile==0&&a->route_plan.picks.data==a->expert_ids.data);
+    assert(a->grouped_decode==expected_decode);
+    if(expected_decode)assert(a->decode_launch.gate_up_blocks==2u);
+    assert(a->shared_gate_weights.data==(expected_fused?(void *)(uintptr_t)0x4040:NULL));
+    assert(a->shared_up_weights.data==(expected_fused?(void *)(uintptr_t)0x4050:NULL));
+    assert(a->packed_gate_up_kind==expected_kind);
+    assert(a->packed_gate_up.data==(expected_packed?(void *)(uintptr_t)0x5000:NULL));
+    step(HAS_ROUTE?3:2); /* Clear status before producing faults. */
+    return LIE_OK;
+}
+
+lie_status lie_cuda_qwen4exp_dense_mm_enqueue(
+    const lie_cuda_qwen4exp_tensor_view *w, uint32_t rows, uint32_t stride,
+    lie_cuda_span x, lie_cuda_span out, uint32_t output_f32, void *q,
+    lie_error *e) {
+    (void)x;
+    (void)e;
+    assert(!expected_fused && w && rows == expected_rows && stride >= 640 && q == stream);
+    assert(output_f32 == 1 || output_f32 == 0);
+    if (out.data == (void *)(uintptr_t)0x3010) step(HAS_ROUTE?4:3);
+    else if (out.data == (void *)(uintptr_t)0x3020) step(HAS_ROUTE?5:4);
+    else if (out.data == (void *)(uintptr_t)0x3050) {
+        assert(output_f32==!expected_grouped);step(HAS_ROUTE?8:7);
+    }
+    else assert(!"unexpected dense projection destination");
+    return LIE_OK;
+}
+
+lie_status lie_cuda_qwen4exp_dense_mm_enqueue_with_partials_mode(
+    const lie_cuda_qwen4exp_tensor_view *w,uint32_t rows,uint32_t stride,
+    lie_cuda_span x,lie_cuda_span out,uint32_t output_f32,void *q,
+    lie_cuda_span partials,uint32_t mode,lie_error *e) {
+    assert(mode==(expected_grouped?LIE_CUDA_QMM_PREFILL:LIE_CUDA_QMM_DECODE));
+    assert(!partials.data&&!partials.bytes);
+    return lie_cuda_qwen4exp_dense_mm_enqueue(w,rows,stride,x,out,
+        output_f32,q,e);
+}
+
+lie_status lie_cuda_qwen4exp_moe_swiglu_enqueue(
+    lie_cuda_span gate, lie_cuda_span up, lie_cuda_span out,
+    uint32_t rows, uint32_t width, float limit, void *q, lie_error *e) {
+    (void)e;
+    assert(gate.data == (void *)(uintptr_t)0x3010);
+    assert(up.data == (void *)(uintptr_t)0x3020);
+    assert(out.data == (void *)(uintptr_t)0x3040);
+    assert(rows == expected_rows && width == 640 && limit == 0.f && q == stream);
+    step(HAS_ROUTE?6:5);
+    return LIE_OK;
+}
+
+lie_status lie_cuda_qwen4exp_expert_enqueue_view_sticky(
+    const lie_cuda_qwen4exp_tensor_view *w,
+    const lie_cuda_qwen4exp_expert_args *a, lie_error *e) {
+    (void)e;
+    assert(w && a && a->status.data == status && a->stream == stream);
+    assert(a->input_per_route && a->grouped_prefill == expected_grouped);
+    assert(a->output_bf16==expected_grouped);
+    if(HAS_ROUTE)assert(a->route_plan.rows==expected_rows&&
+        a->route_plan.route_tile==0&&a->route_plan.picks.data==a->expert_ids.data);
+    assert(a->grouped_decode==expected_decode);
+    if(expected_decode)assert(a->decode_launch.q2_blocks==8u);
+    assert(a->shared_weights.data==(expected_fused?(void *)(uintptr_t)0x4060:NULL));
+    assert(a->packed_weights.data==(expected_packed?(void *)(uintptr_t)0x6000:NULL));
+    step(HAS_ROUTE?7:6); /* OR down faults without clearing gate/up status. */
+    return LIE_OK;
+}
+
+lie_status lie_cuda_qwen4exp_moe_pack_shared_enqueue(
+    lie_cuda_span shared, lie_cuda_span outputs, uint32_t rows,
+    uint32_t output_f32, void *q, lie_error *e) {
+    (void)e;
+    assert(shared.data == (void *)(uintptr_t)0x3050);
+    assert(outputs.data == (void *)(uintptr_t)0x3060);
+    assert(rows == expected_rows && q == stream);
+    assert(output_f32==!expected_grouped);
+    step(HAS_ROUTE?9:8);
+    return LIE_OK;
+}
+
+int main(void) {
+    lie_cuda_qwen4exp_moe_args a = {
+        .abi_version = LIE_CUDA_QWEN4EXP_MOE_ABI,
+        .struct_bytes = sizeof(a),
+        .rows = 1,
+        .input_stride = 2560,
+        .stream = (void *)stream,
+        .gate_experts = {.encoded = {(void *)(uintptr_t)0x4010, 64}},
+        .up_experts = {.encoded = {(void *)(uintptr_t)0x4020, 64}},
+        .down_experts = {.encoded = {(void *)(uintptr_t)0x4030, 64}},
+        .shared_gate = {.encoded = {(void *)(uintptr_t)0x4040, 64}},
+        .shared_up = {.encoded = {(void *)(uintptr_t)0x4050, 64}},
+        .shared_down = {.encoded = {(void *)(uintptr_t)0x4060, 64}},
+        .router = {.encoded = {(void *)(uintptr_t)0x4070, 64}},
+        .shared_router = {.encoded = {(void *)(uintptr_t)0x4080, 64}},
+        .router_logits = {(void *)(uintptr_t)0x3000, 1},
+        .shared_logit = {(void *)(uintptr_t)0x3008, 1},
+        .logits = {(void *)(uintptr_t)0x3009, 1},
+        .expert_ids = {(void *)(uintptr_t)0x300a, 1},
+        .route_weights = {(void *)(uintptr_t)0x300b, 1},
+        .routed_activations = {(void *)(uintptr_t)0x300c, 1},
+        .shared_gate_logits = {(void *)(uintptr_t)0x3010, 1},
+        .shared_up_logits = {(void *)(uintptr_t)0x3020, 1},
+        .shared_activations = {(void *)(uintptr_t)0x3040, 1},
+        .shared_down_output = {(void *)(uintptr_t)0x3050, 1},
+        .expert_outputs = {(void *)(uintptr_t)0x3060, 1},
+        .status = {(void *)status, sizeof(uint32_t)}
+    };
+    lie_error e = {0};
+    lie_qwen4exp_dispatch_profile profile={0};a.gate_experts.profile=&profile;
+    assert(lie_cuda_qwen4exp_moe_enqueue(&a, &e) == LIE_OK);
+    assert(profile.moe[LIE_CUDA_QMM_DECODE][0][0].direct==1u);
+    assert(used == 8);
+    for (uint32_t i = 0; i < 8; ++i) assert(order[i] == (int)i + 1);
+
+    /* Multi-row prefill must build one route map and share it across both
+     * routed projections, while preserving the same sticky status order. */
+    expected_rows=2;expected_grouped=1;used=0;
+    a.rows=expected_rows;a.mode=LIE_CUDA_QMM_PREFILL;
+    a.route_members=(lie_cuda_span){(void *)(uintptr_t)0x3100,1024};
+    a.route_items=(lie_cuda_span){(void *)(uintptr_t)0x3200,1024};
+    a.route_counts=(lie_cuda_span){(void *)(uintptr_t)0x3300,12};
+    assert(lie_cuda_qwen4exp_moe_enqueue(&a,&e)==LIE_OK);
+    assert(used==9);
+    for(uint32_t i=0;i<9;++i)assert(order[i]==(int)i+1);
+    expected_grouped=0u;expected_decode=1u;used=0u;
+    a.mode=LIE_CUDA_QMM_DECODE;
+    a.decode_launch=(lie_cuda_qwen4exp_expert_launch){
+        LIE_CUDA_QWEN4EXP_EXPERT_LAUNCH_ABI,sizeof(a.decode_launch),4u,8u,2u,3u,5u,8u,2u,3u,5u,0};
+    assert(lie_cuda_qwen4exp_moe_enqueue(&a,&e)==LIE_OK);
+    assert(used==9u);
+    for(uint32_t i=0;i<9u;++i)assert(order[i]==(int)i+1);
+    /* A retained launch descriptor must not change explicit prefill math. */
+    expected_grouped=1u;expected_decode=0u;used=0u;a.mode=LIE_CUDA_QMM_PREFILL;
+    assert(lie_cuda_qwen4exp_moe_enqueue(&a,&e)==LIE_OK);
+    assert(used==9u);
+    for(uint32_t i=0;i<9u;++i)assert(order[i]==(int)i+1);
+    /* A fused phase has only router, optional route plan, gate/up and sticky
+     * down. Shared matrices must reach those leaves; no separate FFN calls. */
+    expected_fused=1u;a.shared_expert_fused=1u;
+    expected_packed=1u;
+    expected_kind=a.packed_gate_up_kind=LIE_EXPERT_PACK_IQ2_PAIR_EXPANDED;
+    a.packed_gate_up=(lie_cuda_span){(void *)(uintptr_t)0x5000,64u};
+    a.packed_down=(lie_cuda_span){(void *)(uintptr_t)0x6000,64u};
+    profile.capturing=1u;
+    for(uint32_t phase=0u;phase<3u;++phase) {
+        expected_grouped=phase==0u;expected_decode=phase==2u;used=0u;
+        a.mode=expected_grouped?LIE_CUDA_QMM_PREFILL:LIE_CUDA_QMM_DECODE;
+        if(phase==1u)a.decode_launch=(lie_cuda_qwen4exp_expert_launch){0};
+        if(phase==2u)a.decode_launch=(lie_cuda_qwen4exp_expert_launch){
+            LIE_CUDA_QWEN4EXP_EXPERT_LAUNCH_ABI,sizeof(a.decode_launch),4u,8u,2u,3u,5u,8u,2u,3u,5u,0};
+        assert(lie_cuda_qwen4exp_moe_enqueue(&a,&e)==LIE_OK);
+        assert(profile.moe[a.mode][!!HAS_ROUTE][1].captured==1u&&
+            !profile.moe[a.mode][!!HAS_ROUTE][1].direct);
+        assert(used==(HAS_ROUTE?4u:3u));
+        assert(order[0]==1&&order[used-2u]==(HAS_ROUTE?3:2)&&order[used-1u]==(HAS_ROUTE?7:6));
+    }
+    assert(profile.packed_gate_up_prefill.captured==1u&&
+        profile.packed_down_prefill.captured==1u);
+    assert(profile.packed_gate_up_decode.captured==2u&&
+        profile.packed_down_decode.captured==2u);
+    return 0;
+}

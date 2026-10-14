@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "scope": "Patched TensorFold v0.6.1 one-GPU draft=false text AR request and LIE --mode ar serial path",
+  "original_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "original": {
+    "engine.py": {
+      "sha256": "5d0f6d58c4f8e879d523f38352e392bcdb77266ba03d01b98a2c2370d05c065d",
+      "selection": "generate draft=false calls _serial; _serial lazily calls self.e.twin, then fresh prefill(mtp=False) and serial_decode"
+    },
+    "decode.py": {
+      "sha256": "9415e0a5a463245266dedc441f69720ec8aea0a784306db8cc268197835633f0",
+      "selection": "Engine.twin shares weights/scratch but gives the twin independent State, mbuf=None and graphs=None"
+    }
+  },
+  "native": {
+    "src/cuda_qwen_serial_request.c": {
+      "sha256": "8512dddf7cd73b774814b3561df29861e5b3027bc2f2f3ed0c9b596d434df7fd",
+      "selection": "No-draft request enters the fallback controller"
+    },
+    "src/cuda_qwen_serial_fallback.c": {
+      "sha256": "28bb9c53918ab84ec37a9cdcaf791d29b772f342fdb12372d1efe480da8f35e8",
+      "selection": "Fallback lazily creates a twin and starts fresh prefill with no MTP"
+    },
+    "src/cuda_qwen_serial.c": {
+      "sha256": "a467dc6422074bf6355aa48b3c8b01bcf5ae076e83a63656bf8aace68c3dff7d",
+      "selection": "Twin is a new zero-initialized owner; graphs_enable rejects parent/twin; serial step dispatches graph only when p->graphs is present"
+    }
+  },
+  "benchmark_metadata": {
+    "tools/cuda-bench.c_sha256": "7a24e2e2bceef65165850a14793493bbd8d4b3ab9a356b013899cf81f42eb20d",
+    "tools/cuda-bench-serial.h_sha256": "748e7c9a8b60e8cd0d2a7243c61f4c3ee93cc4b06225a9f6c5aa1aeb8643446b",
+    "graphs_field": "Primary startup option, not AR twin decode-graph use"
+  },
+  "selected_ar_decode_graphs": false,
+  "primary_startup_graphs_are_independent": true,
+  "source_review_only": true,
+  "cuda_build_or_model_run": false,
+  "numerical_or_performance_acceptance": false
+}

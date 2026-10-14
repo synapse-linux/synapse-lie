@@ -1,0 +1,259 @@
+{
+  "schema": "synapse-lie.spark-native-pair-q8-fixed2048-review.v1",
+  "plan_sha256": "36762a2f32ddd7abef88031110849922acf879c0bdb32c603b755eec5731bc24",
+  "candidate_commit": "c9652869 plus frozen delta, native BF16 pair ON",
+  "control_commit": "57e82285 corrected GDN/shared-vector ON, group-major Q8",
+  "candidate_binary_sha256": "17dfb485b631b2fbfd248a5b74c7caef04cda95d0365eba11753683328419850",
+  "control_binary_sha256": "2e0bad3d20f13f69b14f0838548b4f5392d81733c7fd9b5f3a08bdbf3ae18986",
+  "model_stat": [
+    66306,
+    34742053,
+    147207127040,
+    1789830972390000000,
+    1789969692273704384
+  ],
+  "records": {
+    "control": {
+      "trials": [
+        {
+          "index": 0,
+          "prefill_tps": 1139.358075,
+          "decode_tps": 26.129424,
+          "prefill_s": 1.797503388,
+          "decode_s": 9.759113027
+        },
+        {
+          "index": 1,
+          "prefill_tps": 1138.487867,
+          "decode_tps": 26.091155,
+          "prefill_s": 1.798877317,
+          "decode_s": 9.773427015
+        },
+        {
+          "index": 2,
+          "prefill_tps": 1136.324633,
+          "decode_tps": 26.107088,
+          "prefill_s": 1.802301861,
+          "decode_s": 9.767462342
+        }
+      ],
+      "median_prefill_tps": 1138.487867,
+      "median_decode_tps": 26.107088,
+      "within_arm_token_deterministic": true,
+      "plan": {
+        "event": "plan",
+        "schema": "synapse-lie.antirez-q2-bench.v1",
+        "engine": "lie-owned-c17-cuda",
+        "sampling": "bf16-gpu-sampling",
+        "sampling_profile": {
+          "temperature": 0,
+          "top_k": 0,
+          "top_p": 1,
+          "min_p": 0,
+          "seed": 0
+        },
+        "sampler_budgets": {
+          "device_bytes": 0,
+          "pinned_bytes": 0,
+          "metadata_bytes": 0
+        },
+        "sessions": 1,
+        "context": 262144,
+        "prompt_tokens": 2048,
+        "output_limit": 256,
+        "chunk": 2048,
+        "kv_bits": 8,
+        "weight_bytes": 49177182720,
+        "fp8_prefill_budget_bytes": 4294967296,
+        "packed_gate_up_prefill": true,
+        "packed_gate_up_bytes": 20761804800,
+        "packed_down_prefill": true,
+        "packed_down_bytes": 15854469120,
+        "packed_expert_decode": "both",
+        "packed_dense_decode": true,
+        "packed_dense_decode_bytes": 3822796800,
+        "packed_joint_decode_mask": 3,
+        "packed_joint_decode_bytes": 2059714560,
+        "packed_resident_mask": 3,
+        "replaced_raw_expert_bytes": 36616273920,
+        "state_device_bytes_per_session": 6665355280,
+        "state_device_bytes": 6665355280,
+        "graph_device_bytes": 42768276,
+        "known_device_bytes": 60180274092,
+        "workspace_headroom_bytes": 51541156567,
+        "known_host_bytes": 1563772900,
+        "known_shared_bytes": 61744046992,
+        "memory_integrated": true,
+        "ple_file_bytes": 102400491520,
+        "device_budget_bytes": 113285203559,
+        "host_budget_bytes": 113285203559,
+        "io_workers": 64,
+        "io_threads_max": 65,
+        "io_worker_stack_bytes": 34078720,
+        "io_queue_bytes": 2960,
+        "gdn_projection": "both",
+        "qsa_projection": "both",
+        "ple_read_ahead": true,
+        "ple_future_host_bytes": 56140360,
+        "host_submission_threads": 1,
+        "mtp": false,
+        "plan_only": false
+      }
+    },
+    "candidate": {
+      "trials": [
+        {
+          "index": 0,
+          "prefill_tps": 1135.076467,
+          "decode_tps": 26.075806,
+          "prefill_s": 1.804283728,
+          "decode_s": 9.779179874
+        },
+        {
+          "index": 1,
+          "prefill_tps": 1136.71285,
+          "decode_tps": 26.065865,
+          "prefill_s": 1.801686327,
+          "decode_s": 9.782909387
+        },
+        {
+          "index": 2,
+          "prefill_tps": 1137.036112,
+          "decode_tps": 26.041265,
+          "prefill_s": 1.801174103,
+          "decode_s": 9.79215114
+        }
+      ],
+      "median_prefill_tps": 1136.71285,
+      "median_decode_tps": 26.065865,
+      "within_arm_token_deterministic": true,
+      "plan": {
+        "event": "plan",
+        "schema": "synapse-lie.antirez-q2-bench.v1",
+        "engine": "lie-owned-c17-cuda",
+        "sampling": "bf16-gpu-sampling",
+        "sampling_profile": {
+          "temperature": 0,
+          "top_k": 0,
+          "top_p": 1,
+          "min_p": 0,
+          "seed": 0
+        },
+        "sampler_budgets": {
+          "device_bytes": 0,
+          "pinned_bytes": 0,
+          "metadata_bytes": 0
+        },
+        "sessions": 1,
+        "context": 262144,
+        "prompt_tokens": 2048,
+        "output_limit": 256,
+        "chunk": 2048,
+        "kv_bits": 8,
+        "weight_bytes": 49177182720,
+        "fp8_prefill_budget_bytes": 4294967296,
+        "packed_gate_up_prefill": true,
+        "packed_gate_up_bytes": 20761804800,
+        "packed_down_prefill": true,
+        "packed_down_bytes": 15854469120,
+        "packed_expert_decode": "both",
+        "packed_dense_decode": true,
+        "packed_dense_decode_bytes": 3822796800,
+        "packed_joint_decode_mask": 3,
+        "packed_joint_decode_bytes": 2059714560,
+        "packed_resident_mask": 3,
+        "replaced_raw_expert_bytes": 36616273920,
+        "state_device_bytes_per_session": 6665355280,
+        "state_device_bytes": 6665355280,
+        "graph_device_bytes": 42768276,
+        "known_device_bytes": 60180274092,
+        "workspace_headroom_bytes": 51775894231,
+        "known_host_bytes": 1563772900,
+        "known_shared_bytes": 61744046992,
+        "memory_integrated": true,
+        "ple_file_bytes": 102400491520,
+        "device_budget_bytes": 113519941223,
+        "host_budget_bytes": 113519941223,
+        "io_workers": 64,
+        "io_threads_max": 65,
+        "io_worker_stack_bytes": 34078720,
+        "io_queue_bytes": 2960,
+        "gdn_projection": "both",
+        "qsa_projection": "both",
+        "ple_read_ahead": true,
+        "ple_future_host_bytes": 56140360,
+        "host_submission_threads": 1,
+        "mtp": false,
+        "plan_only": false
+      }
+    }
+  },
+  "numeric_records": [
+    {
+      "signed_pair_patterns": 65536,
+      "decode_oracle_checks": 130,
+      "decode_comparisons": 59,
+      "k32_decode_comparisons": 35,
+      "k64_profile_checks": 48,
+      "packed_profile_checks": 21,
+      "prefill_checks": 11,
+      "k32_stages": 4,
+      "source_row_tiles": true,
+      "odd_k32_groups_per_slice": true,
+      "two_byte_weight_base": true,
+      "scope": "synthetic-original-q8-algorithms",
+      "decode_group32_scaled_dot": true,
+      "prefill_single_bf16_operand": true,
+      "full_signed_q8": true,
+      "varying_native_f16_scales": true,
+      "ordered_split_k": true
+    }
+  ],
+  "prefill_change_percent": -0.15591004976429623,
+  "decode_change_percent": -0.15789964778915033,
+  "paired_token_diagnostic": [
+    {
+      "index": 0,
+      "identical_tokens": 256,
+      "first_difference": null,
+      "same_execution_profile": true
+    },
+    {
+      "index": 1,
+      "identical_tokens": 256,
+      "first_difference": null,
+      "same_execution_profile": true
+    },
+    {
+      "index": 2,
+      "identical_tokens": 256,
+      "first_difference": null,
+      "same_execution_profile": true
+    }
+  ],
+  "model_quality_qualified": false,
+  "independent_closure_sha256": "0fcbc40a01d4fa361b7b1f14c3e35349c092a64128ea7e8d931157b761371828",
+  "files_collected": 22,
+  "interpretation": "Complete fixed2048/chunk2048 comparison; identical arithmetic, scale plane and dispatch. Only signed Q8 to BF16 operand construction differs; source BF16 pair instructions replace scalar F32 conversion. Timing corpus does not establish broader language quality.",
+  "thermal": {
+    "maximum_gpu_c": 59.0,
+    "maximum_fan_step": 5,
+    "violations": 0
+  },
+  "resolved_ds4": [
+    {
+      "phase": "decode",
+      "gguf_type": 8,
+      "m": 1,
+      "n": 2560,
+      "k": 6144,
+      "path": "q8_ds4_raw",
+      "fp8_reason": "decode",
+      "rows_per_cta": 1,
+      "split_k": 1,
+      "output_f32": 0,
+      "direct_enqueues": 96,
+      "capture_enqueues": 96
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "capsule": "63938847657c4421",
+  "manifest": {
+    "CMakeLists.txt": "4036a9db91ba653dcc71fe9f6c2a7d81d8d00a30a1f92ed028bd0ce222c2f8fe",
+    "include/lie/weights.h": "00075fbedb92cf93d5d0176cf7e96e0121ca713f7a790cd2828dc5d58291c94a",
+    "include/lie/qwen_hc_weights.h": "aa161a599250d0aca13363165e87ce4621388c4dcc450e315b3ef1415da3d2df",
+    "include/lie/cuda_qwen_weights.h": "794be497d8563dd7ed5038abd278fa95a44f30cc4f35bd2e9720f188f1d6ad57",
+    "src/affine4_tiled.c": "599a7384cb736dbc2a217e6d7b94ded98c277896ae200d934903e3478da43452",
+    "src/models/qwen_hc_weights.c": "e5a98a7bcae12a5d592f3ada4631d59c10553f01c5bf699137bc52c62b526440",
+    "src/models/qwen_model_weights.c": "925e38e8bd2cf81bf8e165c70c39650d2222f9f497eec7896a2e1bb475efe217",
+    "src/cuda_qwen_weights.c": "3a2354d925738b4113cb26740e97390859ca0cc783c60607060ee888e43359a2",
+    "tests/test_affine4_tiled.c": "dfbb45c6eaae82c2118cfa495d088da2ba0a9ee930c2cd67c8af7e8a34d1225d",
+    "tests/test_cuda_weight_owner.c": "f3cd65042faa950224dcb785d0d1d381ec6c7262b8000467b022654796fbf354",
+    "tests/test_qwen_graph_owner.c": "4e3f5eab93ac46978093d864a8f875cb98d8644fc794cc25a0f0b991756ba64a",
+    "tests/cuda_hc_tiled_weights.c": "1f4567dc7091869526b9feb8155c596ae8d52cda4c1b9ba859234cdec73b00cd",
+    "tools/tensorfold-v061/capture-original-hc-layouts.py": "2ff51fc01e4747f2a733ba70ecaadaa9b7ce96f5e1ffef7cb935985f9129e878",
+    "tools/tensorfold-v061/run-hc-tiled-loader.py": "7fea60edf7670f0c8a42136550c23cb02a075b327463b6a5150cac34743e3e58"
+  },
+  "archive_bytes": 37424,
+  "archive_sha256": "fa9bb79f885b88b71d039884934af934e408380a75d15b4e3e95332e5c021227"
+}

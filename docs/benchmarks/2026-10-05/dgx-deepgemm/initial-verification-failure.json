@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "scope": "Read-only source and upstream issue assessment",
+  "inspected_utc": "2026-10-04T22:31:05.469252+00:00",
+  "source_capture": "evidence/dgx-deepgemm-assessment-r1/capture.json",
+  "gpu_run": false,
+  "installed": false,
+  "model_converted": false,
+  "model_executor_changed": false,
+  "numerical_qualified": false,
+  "performance_measured": false,
+  "complete_conversion": false,
+  "branches": [],
+  "issues": [],
+  "verified_files": 0,
+  "verified_git_blobs": 0,
+  "dispatch_checks": 0,
+  "command_exits": {
+    "initial_sandbox_api_probe": 1,
+    "public_api_branch_resolution": 0,
+    "pinned_source_capture": 0,
+    "upstream_issue_capture": 0,
+    "local_git_blob_and_dispatch_verification": 1
+  },
+  "initial_failure": "Temporary failure in name resolution in sandbox; public read retry succeeded",
+  "source_capture_sha256": "a363351abee462611c47d0bfb4c114f063b2d940dfe188654164a0df6e1aed7a",
+  "scripts": [
+    {
+      "path": "evidence/dgx-deepgemm-assessment-r1/fetch.py",
+      "sha256": "24a9e155768674d32ff677c3ec442929b3c18c5e43b277c7be0a1655f14c6267"
+    },
+    {
+      "path": "evidence/dgx-deepgemm-assessment-r1/verify.py",
+      "sha256": "f9504a6572583990b9740437ede08d8347b58b6e4198348234cff531b5bddd4c"
+    }
+  ],
+  "error": "AssertionError: ",
+  "exit_code": 1
+}

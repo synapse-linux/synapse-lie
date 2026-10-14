@@ -1,0 +1,77 @@
+{
+  "run_id": "qwen38-spark-q8-source-tile-gpu2048-20261013-r1",
+  "owner": "Codex LIE Spark Q2",
+  "started_ns": 1791917901849410305,
+  "exit_code": 0,
+  "model_payload_hash_performed": false,
+  "future_grant": false,
+  "foreign_process_termination": false,
+  "admission": {
+    "boot_id": "e76bcfaa-1fb9-44df-8644-087a8a8ae5ff",
+    "gpu": "GPU-3c776c03-84d7-ca7e-5851-643dbf837f3c, 41, 0",
+    "model_stat": [
+      66306,
+      34742053,
+      147207127040,
+      1789830972390000000,
+      1789969692273704384
+    ],
+    "lease": {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+      "device": 66306,
+      "inode": 35395086
+    },
+    "control_binary_sha256": "2e0bad3d20f13f69b14f0838548b4f5392d81733c7fd9b5f3a08bdbf3ae18986"
+  },
+  "build_exit": 0,
+  "binaries": {
+    "test-qwen4exp-q8-dense": "d388a0ec72e9a3365d70552d10ab0595ca3745ea1f6030062b277b63f58d9b68",
+    "test-qwen4exp-ds4-q8-decode": "d85016d06b33029457c3e4bccc1b3229b5bd8fb81a432748b761eac81ec9bdcf",
+    "synapse-lie-bench": "ca13fb540b7fcaaeee97e94c118c67430155b4d34104efa6959116635bcc70ab"
+  },
+  "numeric_exit": 0,
+  "model_exit": 0,
+  "outputs": {
+    "dense-numeric.jsonl": {
+      "bytes": 440,
+      "sha256": "8bf985f25597246615aef1a39e2a930e64873301521fe89503a4d6621ef76e7b"
+    },
+    "ds4-packed-numeric.jsonl": {
+      "bytes": 4327,
+      "sha256": "1546702fdf11d379f09809204765c73d1ff0b0ea2b7c75a7a2c80e0bfe87741d"
+    },
+    "control-all-features-2k.jsonl": {
+      "bytes": 24169,
+      "sha256": "be78ea2e91377517359a37b365b69c56dac6d91dd92ac40be83caf885261ddf6"
+    },
+    "candidate-all-features-2k.jsonl": {
+      "bytes": 24307,
+      "sha256": "d3ae6b8447ddd2d7bd60100ecfa181b3d0c1d1179dc4d043a5884ff5f16c79b2"
+    }
+  },
+  "closure_scans": [
+    {
+      "time_ns": 1791918120552979090,
+      "compute_clients": "",
+      "reference": {}
+    },
+    {
+      "time_ns": 1791918121586191225,
+      "compute_clients": "",
+      "reference": {}
+    }
+  ],
+  "lease_before_release": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "model_after": [
+    66306,
+    34742053,
+    147207127040,
+    1789830972390000000,
+    1789969692273704384
+  ],
+  "ended_ns": 1791918122586734432
+}

@@ -1,0 +1,72 @@
+{
+  "started_ns": 1791099000394963453,
+  "supervisor": {
+    "pid": 2182385,
+    "start_ticks": 79554915,
+    "group": 2182385,
+    "parent": 2182382,
+    "state": "R"
+  },
+  "exit_code": 0,
+  "errors": [],
+  "postflight": true,
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "lease_free_before_acquisition": true,
+  "reference_stopped": true,
+  "reference_configuration_preserved": true,
+  "gpu_free": true,
+  "capsules": {
+    "801f56ba21ff5eba": {
+      "verified_files": 849,
+      "manifest_sha256": "8185bc33ecd17b4434bb32f5653c8ab5e54605bbb832fa6290c3acbea745e285"
+    },
+    "74eeb7d26da56e10": {
+      "verified_files": 389,
+      "manifest_sha256": "ec3a27350bbde7887d1d5546023538b89fb0e55f7014513cb685cbfaf092932e"
+    },
+    "6c592c7d38d9b314": {
+      "verified_files": 391,
+      "manifest_sha256": "dfcc2935672478f3c282a399c2171c82d3e8b4675285aabbecab2ea8cfd35d47"
+    },
+    "4a507119983fcc4f": {
+      "verified_files": 392,
+      "manifest_sha256": "8594482be399eade0f73ac9a2b3eb372365dd800646159ba2629b3fac0e575d3"
+    },
+    "61ac0bb742e181d5": {
+      "verified_files": 395,
+      "manifest_sha256": "0298fc9434b70fd4503b94c340349392e72558e9ae0e1c970a27fadf113ad56c"
+    },
+    "5f6e5b4ea8651385": {
+      "verified_files": 396,
+      "manifest_sha256": "29891d9bd65945c5b2e127ae841accff9d449994dd7838a5fe4c70ac5fae1f16"
+    },
+    "675562501c796fc8": {
+      "verified_files": 1,
+      "manifest_sha256": "81021204ea72fc740dbdaab81cc6ce2a14fae9af6e3fc781d31ba0f3a019c450"
+    }
+  },
+  "artifacts_sha256": {
+    "synapse-lie-bench": "7c3ee215348a4e9da6e869032e46d5b4ed50cac58651bbfa76451b3eead66538",
+    "test-cuda-forward-capture": "5dacd0a419743177ac2fee7c4888a66336cbbd67a8b08b3cef484593b84344a1",
+    "test-cuda-layer-guards": "7244b218389307011dc73a7fcd71fe90fbe2383411f17bbffd166d3bf89923e3",
+    "test-cuda-qsa-score": "74884abcf2835e25ce3f29d8e1d0e9e290dbcaed8d61badea8fb92a0a8b2aee0"
+  },
+  "campaign_exits": {
+    "native-qsa-layout-r1": 0,
+    "native-qsa-layout-prose-r1": 0,
+    "native-qsa-layout-128k-r1": 0,
+    "native-qsa-capture-r1": 125,
+    "native-qsa-capture-r2": 125
+  },
+  "observer_executable_sha256": "f3bfd6f38dba30866c0b601d236a571906abc1ec89ad8dd6bc2674203c69ef08",
+  "capture_all_fields_exact": false,
+  "capture_fields_compared": 72,
+  "archive_sha256": "dc4c1a734b282cfabb5ec0e55c5c027b7862924cdc7e23f0eb42b31ccde9ff60",
+  "owned_identities_absent": 290,
+  "files_verified": 435,
+  "ended_ns": 1791099000833651730
+}

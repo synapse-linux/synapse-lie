@@ -1,0 +1,125 @@
+{
+  "supervisor": {
+    "pid": 339713,
+    "start_ticks": 71887957,
+    "group": 339713,
+    "parent": 339711,
+    "state": "R"
+  },
+  "started_ns": 1791022615684440176,
+  "argv": [
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/tensorfold-path-r1/release/synapse-lie-bench",
+    "--root",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/39d6a2b094e6993b",
+    "--model",
+    "/home/paperboy/.cache/huggingface/hub/models--Vontra--Qwen3.8-Flash-Next-MLX-4bit-MTP/snapshots/dadefa8066e3be900a0d148d0f5a2f4eb1cf6534",
+    "--tokens",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/tensorfold-path-model-r2/8192.tokens",
+    "--output",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/tensorfold-path-model-r2/c17-embedded.jsonl",
+    "--context",
+    "262144",
+    "--slots",
+    "5",
+    "--depth",
+    "6",
+    "--concurrency",
+    "1",
+    "--output-tokens",
+    "32",
+    "--warmups",
+    "1",
+    "--repetitions",
+    "5",
+    "--temperature",
+    "0",
+    "--top-k",
+    "20",
+    "--top-p",
+    ".95",
+    "--seed",
+    "1234"
+  ],
+  "image": "sha256:05620ace4085baa58e1e4049cd6e9512c5c54959d32744019766672a5d2c824a",
+  "gpu": true,
+  "memory_budget_mib": 112640,
+  "environment": {
+    "TENSORFOLD_PREFILL_ROWS": "2048",
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "TOKENIZERS_PARALLELISM": "false",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "LC_ALL": "C",
+    "MAX_JOBS": "2",
+    "TORCH_EXTENSIONS_DIR": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-path-r1/torch",
+    "TRITON_CACHE_DIR": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-path-r1/triton"
+  },
+  "mounts": [
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/39d6a2b094e6993b",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/39d6a2b094e6993b",
+      false
+    ],
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/tensorfold-path-r1/release",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/tensorfold-path-r1/release",
+      false
+    ],
+    [
+      "/home/paperboy/.cache/huggingface/hub/models--Vontra--Qwen3.8-Flash-Next-MLX-4bit-MTP",
+      "/home/paperboy/.cache/huggingface/hub/models--Vontra--Qwen3.8-Flash-Next-MLX-4bit-MTP",
+      false
+    ],
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/tensorfold-path-model-r2",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/tensorfold-path-model-r2",
+      true
+    ],
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-path-r1",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-path-r1",
+      true
+    ]
+  ],
+  "exit_code": 0,
+  "errors": [],
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "container": "37f70f4e5033747f0ef1b9265b38111a7a6d9ff971f12101580cf4cea70d1376",
+  "child": {
+    "pid": 347186,
+    "start_ticks": 71916465,
+    "group": 347186,
+    "parent": 347162,
+    "state": "R"
+  },
+  "state_after": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "2026-10-03T10:16:55.847255216Z",
+    "FinishedAt": "2026-10-03T10:19:35.206550164Z"
+  },
+  "container_exit_code": 0,
+  "owned_processes": [
+    {
+      "pid": 347186,
+      "start_ticks": 71916465,
+      "group": 347186,
+      "parent": 347162,
+      "state": "R"
+    }
+  ],
+  "container_removed": true,
+  "ended_ns": 1791022776310043247,
+  "signals": []
+}

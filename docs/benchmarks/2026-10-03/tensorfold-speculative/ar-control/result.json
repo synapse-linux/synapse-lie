@@ -1,0 +1,152 @@
+{
+  "started_ns": 1791029204241828540,
+  "supervisor": {
+    "pid": 456595,
+    "start_ticks": 72575276,
+    "group": 456595,
+    "parent": 456594,
+    "state": "R"
+  },
+  "source_capsule": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/83a3df4992267f92",
+  "driver_sha256": "731fff8382705e340e80687d4bed3b8fa5d4767ccb5f95c9616457b041b32108",
+  "reference_policy": "test-only-no-automatic-restart",
+  "arms": [
+    {
+      "name": "prose-c17-embedded",
+      "workload": "prose",
+      "entry": "c17-embedded",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/tensorfold-drafts-r1/release/synapse-lie-bench",
+        "--root",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/83a3df4992267f92",
+        "--model",
+        "/home/paperboy/.cache/huggingface/hub/models--Vontra--Qwen3.8-Flash-Next-MLX-4bit-MTP/snapshots/dadefa8066e3be900a0d148d0f5a2f4eb1cf6534",
+        "--tokens",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/tensorfold-ar-controls-r1/prose.tokens",
+        "--output",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/tensorfold-ar-controls-r1/prose-c17-embedded.jsonl",
+        "--context",
+        "262144",
+        "--slots",
+        "5",
+        "--depth",
+        "6",
+        "--drafts",
+        "off",
+        "--concurrency",
+        "1",
+        "--output-tokens",
+        "256",
+        "--warmups",
+        "1",
+        "--repetitions",
+        "5",
+        "--temperature",
+        "1",
+        "--top-k",
+        "20",
+        "--top-p",
+        ".95",
+        "--seed",
+        "1234"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "128k-c17-embedded",
+      "workload": "128k",
+      "entry": "c17-embedded",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/tensorfold-drafts-r1/release/synapse-lie-bench",
+        "--root",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/83a3df4992267f92",
+        "--model",
+        "/home/paperboy/.cache/huggingface/hub/models--Vontra--Qwen3.8-Flash-Next-MLX-4bit-MTP/snapshots/dadefa8066e3be900a0d148d0f5a2f4eb1cf6534",
+        "--tokens",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/tensorfold-ar-controls-r1/131072.tokens",
+        "--output",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/tensorfold-ar-controls-r1/128k-c17-embedded.jsonl",
+        "--context",
+        "262144",
+        "--slots",
+        "5",
+        "--depth",
+        "6",
+        "--drafts",
+        "off",
+        "--concurrency",
+        "1",
+        "--output-tokens",
+        "256",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--temperature",
+        "0",
+        "--top-k",
+        "20",
+        "--top-p",
+        ".95",
+        "--seed",
+        "1234"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "errors": [],
+  "exit_code": 0,
+  "scope": "Original imported AR control with same source/executable/settings/prompts and 256-output cap as speculative campaign; C1, depth6 allocated, requests draft off; serial windows, not autonomous C17 execution",
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "executable_sha256": "451bcef7daec491d2d71818195ae72a416beeb4288102706219bce550b9069d0",
+  "environment": {
+    "TENSORFOLD_PREFILL_ROWS": "2048",
+    "TENSORFOLD_MTP_COPY": "1",
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "TOKENIZERS_PARALLELISM": "false",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "LC_ALL": "C",
+    "MAX_JOBS": "2",
+    "TORCH_EXTENSIONS_DIR": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-path-r1/torch",
+    "TRITON_CACHE_DIR": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-path-r1/triton"
+  },
+  "mounts": [
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/83a3df4992267f92",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/83a3df4992267f92",
+      false
+    ],
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/tensorfold-drafts-r1/release",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/tensorfold-drafts-r1/release",
+      false
+    ],
+    [
+      "/home/paperboy/.cache/huggingface/hub/models--Vontra--Qwen3.8-Flash-Next-MLX-4bit-MTP",
+      "/home/paperboy/.cache/huggingface/hub/models--Vontra--Qwen3.8-Flash-Next-MLX-4bit-MTP",
+      false
+    ],
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/tensorfold-ar-controls-r1",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/tensorfold-ar-controls-r1",
+      true
+    ],
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-path-r1",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-path-r1",
+      true
+    ]
+  ],
+  "long_prompt_sha256_i32_le": "5c9e6a9f230b5311c0f68891bbfbf342788a01c9cfbfc25aea8aa36e749ecda1",
+  "thermal_profile": "fan-controller-firmware-margin-v1",
+  "reference_stopped": true,
+  "reference_configuration_preserved": true,
+  "gpu_free": true,
+  "ended_ns": 1791029586400304795,
+  "signals": []
+}

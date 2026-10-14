@@ -1,0 +1,82 @@
+{
+  "schema": "synapse-lie.headless-recorder-diagnostic.v1",
+  "status": "LOCAL_TRANSPORT_REPRODUCED_REMEDIATION_PROFILE_PREPARED_NOT_TASK_QUALIFIED",
+  "original_run": "halo-original-core19-q2-full-20261010-r9",
+  "original_config_sha256": "2d1b0e774817aa540947efd9ad6bb19a0c9ff624aeffba79663e57b072e1a273",
+  "profile": "config/core19-headless-no-recording.json",
+  "profile_sha256": "cce0384c3517ee7eb7f1b536a770f2c3922dff9836ce3aeb2aee8df070b4f5ae",
+  "only_behavioral_config_change": "agents[0].kwargs.record_terminal_session=false; remaining edits relocate job output and original pinned task source",
+  "original_mini_cli_accepts_agent_override": false,
+  "launch_method": "Original Harbor run --config <frozen profile> --yes, under newly admitted supervisor; original task/verifier/agent source unchanged",
+  "source_payload_sha256": "08ad83cacd4f43ae6b9d42686baa187aae080f0a7b14fce41cff6050851c6883",
+  "expected_body_sha256": "5b433d819f9a3bab981aeb850c50f28e359f8b32755f0c5c1cb4e02ea33c7f11",
+  "tmux_sha256": "fad021d22092abdbf09737cfe5e21bcfbb579efd31c164c5fb847cf6d3563d53",
+  "scope": "CPU local transport replay; no generated model code executed, no task or GPU, no dependency installation",
+  "historical_recorder_version": "Unrecorded; Bookworm package 2.2.0 is an inference from original Dockerfile and apt install log, not a historical dpkg receipt",
+  "sources": [
+    "https://github.com/asciinema/asciinema/pull/556",
+    "https://github.com/asciinema/asciinema/pull/569",
+    "https://packages.debian.org/bookworm/asciinema"
+  ],
+  "arms": [
+    {
+      "mode": "none",
+      "body_exact": true,
+      "body_bytes": 27294,
+      "retirement": {
+        "server_reaped": true,
+        "live_remaining": []
+      },
+      "recovered": true
+    },
+    {
+      "mode": "2.2.0",
+      "body_exact": false,
+      "body_bytes": null,
+      "retirement": {
+        "server_reaped": true,
+        "live_remaining": []
+      },
+      "recovered": false
+    },
+    {
+      "mode": "2.4.0",
+      "body_exact": true,
+      "body_bytes": 27294,
+      "retirement": {
+        "server_reaped": true,
+        "live_remaining": []
+      },
+      "recovered": true
+    }
+  ],
+  "raw_evidence": "evidence/headless-pty-diagnosis-20261010",
+  "files": {
+    "evidence/halo-original-core19-q2-full-20261010-r9/collected/q2/benchmark/.runner/configs/lie-original-q2-r9-09-headless-terminal.json": {
+      "sha256": "2d1b0e774817aa540947efd9ad6bb19a0c9ff624aeffba79663e57b072e1a273",
+      "bytes": 1011
+    },
+    "evidence/headless-pty-diagnosis-20261010/recorder-probe.py": {
+      "sha256": "5634b8864ba2217ca894c607863f2706e70f334f69843bfaa4478c27768fc288",
+      "bytes": 6183
+    },
+    "evidence/headless-pty-diagnosis-20261010/recorder-run02/result.json": {
+      "sha256": "edbedc83e72ab1619d3dc65d7b96187e1ab41644804170045f3b54da8ade6f0e",
+      "bytes": 144194
+    },
+    "evidence/headless-pty-diagnosis-20261010/recorder-guard02/result.json": {
+      "sha256": "b800c9e966323d9f819c15210138440e6f219dd1eb53838d52eeab42530a5b40",
+      "bytes": 444
+    },
+    "evidence/headless-pty-diagnosis-20261010/asciinema-source.json": {
+      "sha256": "60aeabe1763642bf013809b9146765198e1388aefbce878e598fd407432a26b8",
+      "bytes": 492
+    }
+  },
+  "limits": [
+    "No end-to-end headless-terminal rerun yet",
+    "No claim that all terminal loops or EOS are resolved",
+    "The optional recording setting differs from r9 and must appear in the new comparison identity"
+  ],
+  "live_jobs_or_future_grant": false
+}

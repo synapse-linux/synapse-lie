@@ -1,0 +1,21 @@
+{
+  "exit_code": 0,
+  "scope": "Static evaluation of the prepared performance admission condition; no remote/GPU work",
+  "finding": "The prepared performance controller refuses the actual 11-file HC write/norm scope because it expects the preceding 13-file HC prompt list",
+  "actual_write_norm_changes": [
+    "CMakeLists.txt",
+    "include/lie/cuda_attn_layer.h",
+    "include/lie/cuda_hc_prompt.h",
+    "include/lie/cuda_linear_layer.h",
+    "include/lie/cuda_qwen_graph.h",
+    "src/cuda_attn_layer.c",
+    "src/cuda_hc_prompt.c",
+    "src/cuda_hc_prompt_contract.c",
+    "src/cuda_linear_layer.c",
+    "src/cuda_qwen_graph.c",
+    "src/cuda_qwen_graph_contract.c"
+  ],
+  "old_condition": "qualified.get('runtime_changes') != sorted(('CMakeLists.txt', 'include/lie/cuda_linear_layer.h', 'include/lie/cuda_attn_layer.h', 'include/lie/cuda_head.h', 'include/lie/cuda_qwen_graph.h', 'src/cuda_linear_contract.c', 'src/cuda_linear_layer.c', 'src/cuda_attn_layer_contract.c', 'src/cuda_attn_layer.c', 'src/cuda_head_contract.c', 'src/cuda_head.c', 'src/cuda_qwen_graph_contract.c', 'src/cuda_qwen_graph.c')) or qualified.get('production_files_verified') != 197 or (not qualified.get('reactive_runtime_preserved'))",
+  "actual_qualification_refused": true,
+  "production_source_changed": false
+}

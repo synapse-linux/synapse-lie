@@ -1,0 +1,15 @@
+{
+  "rows": 2048,
+  "weights": 22528,
+  "source": "Unchanged current original _topk_rows",
+  "compiler_artifacts_sha256": {
+    "cubin": "6dd0314e0ea0ee852135daf432383d08d8008db4f76337d94b06d93d1c0e5443",
+    "ttir": "49801f6977a55e71441f4095f6229c51d9d9a440c08b22b7a3e057ed5ff7f1ba",
+    "ttgir": "5f816a33c683714f09f840aad0aba0fce909e43a60972e125f9b9a422ac23cf3",
+    "ptx": "dcf1e06a256e438ebca7653a9cd381452ce8a49d1dc483c3ff297c3cd9da19ae"
+  },
+  "inputs_sha256": "7f5896b8eace44cc30e3ca27946870eaf0f74db7e78484683dd4e75f5e860176",
+  "replayed_weights_exact": true,
+  "replayed_picks_exact": true,
+  "exit_code": 0
+}

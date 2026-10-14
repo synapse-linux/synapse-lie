@@ -27,6 +27,14 @@ bool lie_core_owner_step(lie_core *w, size_t index, lie_host_cpu_probe *host) {
   uint64_t cpu_started=lie_host_cpu_mark(host);
   lie_core_snapshot(w, &wi);
   lie_host_cpu_add(host,cpu_started,&host->snapshot_ns);
+  if (j->preparation_ticket && (atomic_load(&j->cancel)||atomic_load(&w->stop)||wi.state==LIE_FAILED)) {
+    lie_status retiring=wi.state==LIE_FAILED?LIE_BACKEND_FAILED:LIE_CANCELLED;
+    if (lie_core_preparation_release(j,retiring,&error)!=LIE_OK) {
+      lie_worker_poison(w,&error);lie_core_finish_job(w,index,LIE_FINISH_BACKEND,error.message);return true;
+    }
+    /* Detaching the pending plan permits the existing shutdown capture of
+     * the last completed frontier. Independent I/O storage still drains. */
+  }
   if (j->capture_pending && !atomic_load(&j->cancel) &&
       wi.state != LIE_FAILED) {
     lie_store_info store;
@@ -121,6 +129,7 @@ bool lie_core_owner_step(lie_core *w, size_t index, lie_host_cpu_probe *host) {
       return changed;      /* Other rows may still prefill/decode. */
     j->ssd_checked = true; /* Allocation/budget refusal before any mutation. */
   }
+  if(!j->preparation_ticket){
   cpu_started=lie_host_cpu_mark(host);
   lie_status applied=lie_core_steering_apply(j,&error);
   lie_host_cpu_add(host,cpu_started,&host->steering_ns);
@@ -133,6 +142,7 @@ bool lie_core_owner_step(lie_core *w, size_t index, lie_host_cpu_probe *host) {
   if(planned!=LIE_OK){
     if(planned==LIE_BACKEND_FAILED)lie_worker_poison(w,&error);
     lie_core_finish_job(w,index,planned==LIE_BACKEND_FAILED?LIE_FINISH_BACKEND:planned==LIE_CANCELLED?LIE_FINISH_CANCEL:LIE_FINISH_INVALID,error.message);return true;
+  }
   }
   if (j->fed < j->tokens)
     return lie_core_prefill_step(w, j, index, &error);

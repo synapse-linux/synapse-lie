@@ -1,0 +1,54 @@
+{
+  "arm64_cpu_exit_code": 0,
+  "arm64_current_cpu_configurations": [
+    "ARM64 GCC Release",
+    "ARM64 GCC ASan/UBSan/LSan"
+  ],
+  "complete_conversion_accepted": false,
+  "complete_model_qualified": false,
+  "cycle_attempt": "native-gdn-cycle-qualification-r6",
+  "cycle_capsule": "9a53fe232a9e8621",
+  "cycle_phase": "ordinary0/memcheck active at checkpoint",
+  "focused_tests_per_configuration": 9,
+  "gpu_model_forward": false,
+  "model_capsule": "20b54f30ae1c33aa",
+  "native_artifacts_bound": 89,
+  "native_bench_sha256": "382a2105212e9d2b4d6255286eaf4a20e0d50eaa38ffea813803d54b4a1fbf8e",
+  "performance_accepted": false,
+  "performance_capsule": "d54dc8a22fb74c72",
+  "proof_sha256": {
+    "evidence/dgx-gdn-cycle-qualification-read-r5-terminal/raw/result.json": "ab793354962bf581f2aa2847ba25871368d7c754f1ef246beec6f8d65ad71cd3",
+    "evidence/dgx-gdn-cycle-qualification-status-r6-02/status-stdout.log": "5801403aac58419cf0a532d1983eb4a6493ce264eece9d561cd60c7ca2bf74d8",
+    "evidence/dgx-gdn-cycle-qualification-upload-r6/source.json": "d00a0f48e8592aa754c00b97365bd359ef3c0347fd5db1da267dee213055cf2d",
+    "evidence/dgx-qwen-cycle-model-cpu-read-r1/raw/result.json": "8d1676f2b5a5348830727300277469baa04681273e93bc9849cb15b4edeb9d49",
+    "evidence/dgx-qwen-cycle-model-cpu-status-r1-01/status-stdout.log": "8b394e110a10f56209de9ea168ea5ebc6ea150748420df801795916e5257eb09",
+    "evidence/dgx-qwen-cycle-model-parity-upload-r1-r6/source.json": "9d39079d7013f100f5b37ed6bdbc96e1a4f6eab14852da398769ace95bc27496",
+    "evidence/dgx-qwen-cycle-model-read-r2-terminal/raw/result.json": "5e579420d0bdc3c978ec38b8ca245d7f28385ad44ed05a40b95d4653cba2d14a",
+    "evidence/dgx-qwen-cycle-model-status-r2-17/status-stdout.log": "d75a57ceda90e5c26316ebd6b91ebc3b01972366c5272b4d1bd4c1f6ad94b9a2",
+    "evidence/qwen-diagnostic-sibling-validation-r1/result.json": "f615952abdfda59be83264c25d3cf97231f88aa84f777eb82652004afb2b71a2"
+  },
+  "scope": "Completed full CUDA SDK and current ARM64 Release/sanitizer ownership; cycle GPU qualification in progress, model/performance gates not admitted",
+  "sdk_and_cpu_supervisors_retired": true,
+  "sdk_arms": [
+    {
+      "exit_code": 0,
+      "name": "sdk-configure"
+    },
+    {
+      "exit_code": 0,
+      "name": "sdk-build"
+    },
+    {
+      "exit_code": 0,
+      "name": "cpu-integration"
+    }
+  ],
+  "sdk_exit_code": 0,
+  "sdk_source_manifest_sha256": "f5e67c148dcb45649cfe33c0f8a266aae1da84a533c329ac3649e325330e3c8a",
+  "source_sha256": {
+    "tools/dgx-parity-remote.py": "fa928643a66517edf29b1b0003dca2a4ddc8c59b763c6e3c7e5902088b0ade48",
+    "tools/tensorfold-v061/run-gdn-cycle-qualification.py": "8d0871597ca5876853f5dbaf2cb115d5a26d10e55b0e8ed8c845b7fc86d57ff9",
+    "tools/tensorfold-v061/run-qwen-cycle-model-cpu.py": "1e8b39c91a6a8999ad5f5a01ab256e8f8471bf5ddf729d7835d9a3c6095fc226",
+    "tools/tensorfold-v061/run-qwen-cycle-model-parity.py": "5502564162bb868fed34479c82644e1114f5b6a6195537d588a5b2186621c5ea"
+  }
+}

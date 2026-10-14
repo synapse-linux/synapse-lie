@@ -1,0 +1,212 @@
+{
+  "schema": 1,
+  "created_utc": "2026-10-07T21:42:32.328580+00:00",
+  "parent_checkpoint": "c4ba86596d8b31a7d79d75fcdfa52a127ed02677",
+  "scope": "Shared complete-table cold startup selected in actual serial client; HOST controls only",
+  "branch": "feature/dgx-spark",
+  "original_tensorfold_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "original_recipe_pin": "4c0dea8ebe93a1d445d6a716b5a38995ff6e9362",
+  "original_license": "Apache-2.0 with retained MIT and third-party notices; see LICENSE, NOTICE, LICENSES",
+  "original_frozen_source_files_verified": 815,
+  "original_frozen_manifest_sha256": "2da038a3ccd060553ae7dd95e89cb2533cbd0c2d15b4667cf4bdd21d1710823e",
+  "source_manifest_sha256": "ebcfbc395b4165a76e0e1aedaba8c89bf5afc6147bd974c888c659a27e9d4fd3",
+  "sealed_source_files": 28,
+  "host_compiler": "Clang",
+  "ordinary_build_type": "",
+  "sanitizer_build_type": "Debug",
+  "focused_host_pass": 6,
+  "affected_host_controls_repeated_after_additional_release_retry": 4,
+  "focused_asan_ubsan_pass": 6,
+  "asan_options": "detect_leaks=1:abort_on_error=1",
+  "ubsan_options": "print_stacktrace=1:halt_on_error=1",
+  "generic_notified_page_io_owner_selected": true,
+  "actual_original_order_weight_body_controls": true,
+  "actual_serial_client_selects_shared_table_lifecycle": true,
+  "started_table_reads_retire_on_loading_failure": true,
+  "table_reads_and_temporary_workers_retire_before_state": true,
+  "engine_phase_state_pages_graphs_control_verified": true,
+  "borrowed_release_failure_retry_verified": true,
+  "mapped_pending_read_and_parent_controls_verified": true,
+  "cold_table_error_lock_and_retirement_controls": 6,
+  "original_capacity_estimator_selected": false,
+  "original_component_map_partial_unlock_qualified": false,
+  "original_direct_reader_gpu_overlap_selected": false,
+  "whole_cold_loader_algorithm_verified": false,
+  "synthetic_payload_reads": true,
+  "original_model_payload_read": false,
+  "cpu_neural_forward": false,
+  "gpu_run": false,
+  "installed_sdk_qualified": false,
+  "physical_fit_qualified": false,
+  "whole_engine_algorithmic_parity_verified": false,
+  "performance_qualified": false,
+  "failures_and_actual_exits_preserved": true,
+  "commands": {
+    "ordinary-build": {
+      "sha256": "2fbe07c16222f3a7315800f209a3ba10ed6d88515d3b62705c54b2e5e222e250",
+      "record": {
+        "command": [
+          "cmake",
+          "--build",
+          "build/collective-dev-r1",
+          "-j2",
+          "--target",
+          "test-table-pages",
+          "test-cuda-weight-owner",
+          "test-ple-pipeline",
+          "test-cuda-bench-owner",
+          "test-qwen-serial-owner",
+          "test-qwen-serial-engine-plan",
+          "test-cuda-collective-client-compile"
+        ],
+        "head": "c4ba86596d8b31a7d79d75fcdfa52a127ed02677",
+        "started_utc": "2026-10-07T21:29:18.573596+00:00",
+        "scope": "HOST source/ownership controls only; no GPU/model forward/performance",
+        "exit_code": 0,
+        "completed_utc": "2026-10-07T21:29:22.568944+00:00"
+      },
+      "log_sha256": "53cb68c86359e8ffed945b80f7d03e67081b532961c9ad4a8abc5c48ac32e949"
+    },
+    "ordinary-test": {
+      "sha256": "fcd254d93d3eb7f0999d9ef05cf1695449ff0a61435fb0b399adf053d79082d4",
+      "record": {
+        "command": [
+          "ctest",
+          "--test-dir",
+          "build/collective-dev-r1",
+          "--output-on-failure",
+          "-R",
+          "^(table-pages-original-startup-cpu|cuda-weight-owner-cpu-fixture|ple-pipeline-owner-cpu|cuda-bench-owner-cpu|qwen-serial-owner-lifetimes-cpu|qwen-serial-engine-plan-cpu)$",
+          "--output-junit",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/table-startup-dev-r1/ordinary-test.xml"
+        ],
+        "head": "c4ba86596d8b31a7d79d75fcdfa52a127ed02677",
+        "started_utc": "2026-10-07T21:29:47.161238+00:00",
+        "scope": "HOST source/ownership controls only; no GPU/model forward/performance",
+        "exit_code": 0,
+        "completed_utc": "2026-10-07T21:29:48.881115+00:00"
+      },
+      "log_sha256": "da43d437eaedce54577aa02f5df5b9144ded544081e9bd0c9689f26a8f1da82c"
+    },
+    "ordinary-pages-build-r2": {
+      "sha256": "4965c52c07f9f5a626a5a56b5622c891a4520732b2a113beaeec272b12c904bd",
+      "record": {
+        "command": [
+          "cmake",
+          "--build",
+          "build/collective-dev-r1",
+          "-j2",
+          "--target",
+          "test-table-pages",
+          "test-cuda-weight-owner",
+          "test-ple-pipeline",
+          "test-cuda-bench-owner"
+        ],
+        "head": "c4ba86596d8b31a7d79d75fcdfa52a127ed02677",
+        "started_utc": "2026-10-07T21:32:29.214836+00:00",
+        "scope": "HOST source/ownership controls only; no GPU/model forward/performance",
+        "exit_code": 0,
+        "completed_utc": "2026-10-07T21:32:30.775526+00:00"
+      },
+      "log_sha256": "0ee7223171e998d1006f7b3670af9852308df2e90b8bc2d6c941e0b138d6809d"
+    },
+    "ordinary-pages-test-r2": {
+      "sha256": "6777550a03111f5bfb01d48040bad97a85aeb53bfe04e029dbb3fec3507be1d3",
+      "record": {
+        "command": [
+          "ctest",
+          "--test-dir",
+          "build/collective-dev-r1",
+          "--output-on-failure",
+          "-R",
+          "^(table-pages-original-startup-cpu|cuda-weight-owner-cpu-fixture|ple-pipeline-owner-cpu|cuda-bench-owner-cpu)$",
+          "--output-junit",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/table-startup-dev-r1/ordinary-pages-test-r2.xml"
+        ],
+        "head": "c4ba86596d8b31a7d79d75fcdfa52a127ed02677",
+        "started_utc": "2026-10-07T21:34:05.186902+00:00",
+        "scope": "HOST source/ownership controls only; no GPU/model forward/performance",
+        "exit_code": 0,
+        "completed_utc": "2026-10-07T21:34:06.916161+00:00"
+      },
+      "log_sha256": "73de47f51213b52ed66a2f043b02aea73eb0968a32f37e59e0b8ea900f2e6a52"
+    },
+    "san-build": {
+      "sha256": "eb8784baf65144820424a936c860970eeb4b3a465ea9f5be7a2389dd66ec7fcc",
+      "record": {
+        "command": [
+          "cmake",
+          "--build",
+          "build/collective-san-r1",
+          "-j2",
+          "--target",
+          "test-table-pages",
+          "test-cuda-weight-owner",
+          "test-ple-pipeline",
+          "test-cuda-bench-owner",
+          "test-qwen-serial-owner",
+          "test-qwen-serial-engine-plan",
+          "test-cuda-collective-client-compile"
+        ],
+        "head": "c4ba86596d8b31a7d79d75fcdfa52a127ed02677",
+        "started_utc": "2026-10-07T21:29:55.002100+00:00",
+        "scope": "HOST source/ownership controls only; no GPU/model forward/performance",
+        "exit_code": 0,
+        "completed_utc": "2026-10-07T21:30:00.578896+00:00"
+      },
+      "log_sha256": "83476bce8df6eee3b5dadcb901c08292a3b530e22c00bb8c90cffbb936a35fd2"
+    },
+    "san-pages-build-r2": {
+      "sha256": "a7a76f6cd78822be7de5ffb431f8b5a89d1408ec91e8ff6dfa5ddc868a414aed",
+      "record": {
+        "command": [
+          "cmake",
+          "--build",
+          "build/collective-san-r1",
+          "-j2",
+          "--target",
+          "test-table-pages",
+          "test-cuda-weight-owner",
+          "test-ple-pipeline",
+          "test-cuda-bench-owner"
+        ],
+        "head": "c4ba86596d8b31a7d79d75fcdfa52a127ed02677",
+        "started_utc": "2026-10-07T21:34:19.316535+00:00",
+        "scope": "HOST source/ownership controls only; no GPU/model forward/performance",
+        "exit_code": 0,
+        "completed_utc": "2026-10-07T21:34:21.119584+00:00"
+      },
+      "log_sha256": "7210a8b3eba9c356d847e21ace6277f54fd6bfa5c3b504d23aa5f9c8fd2998ba"
+    },
+    "san-test": {
+      "sha256": "3ec3ea2d5e160ea46c1b937fc661f79bd89dec0c31eae712c7dccb21391ce5d5",
+      "record": {
+        "command": [
+          "ctest",
+          "--test-dir",
+          "build/collective-san-r1",
+          "--output-on-failure",
+          "-R",
+          "^(table-pages-original-startup-cpu|cuda-weight-owner-cpu-fixture|ple-pipeline-owner-cpu|cuda-bench-owner-cpu|qwen-serial-owner-lifetimes-cpu|qwen-serial-engine-plan-cpu)$",
+          "--output-junit",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/table-startup-dev-r1/san-test.xml"
+        ],
+        "head": "c4ba86596d8b31a7d79d75fcdfa52a127ed02677",
+        "started_utc": "2026-10-07T21:35:17.553817+00:00",
+        "scope": "HOST source/ownership controls only; no GPU/model forward/performance",
+        "exit_code": 0,
+        "completed_utc": "2026-10-07T21:35:23.485232+00:00"
+      },
+      "log_sha256": "6f2b035f6b80224b1c999a4ca153b81fab4b646998a07d56adbf9956331180e0"
+    }
+  },
+  "remaining": [
+    "Original O_DIRECT 64 MiB pieces and two pinned staging pieces/event reuse",
+    "Original eight-reader weight read-ahead and two-layer GPU overlap",
+    "Exact fine component/RoPE order and original capacity estimator",
+    "Original component-map/equivalent physical partial lock ownership",
+    "Installed tokenizer/LSE/XGrammar SDK identities under fresh coordinated admission",
+    "Full original-model State/logit/token/grammar/failure parity",
+    "Matched repeated original/native performance campaign"
+  ]
+}

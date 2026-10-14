@@ -1,0 +1,90 @@
+{
+  "scope": "Observed original/native GPU logits at first sampled prose mismatch; no performance evidence",
+  "absolute_position": 84,
+  "output_ordinal_zero_based": 20,
+  "identical_prior_output_ids": 20,
+  "vocab": 248320,
+  "format": "BF16 little-endian",
+  "row_sha256": {
+    "native": "be8b3f61f68e924a2144b4b0f871f018d8bea8ed1aa2148a826a3992309de69d",
+    "original": "bc7644a8c0b1edfc9a8707495e5d284146b1f4e716351c248a65450b7e6181c4"
+  },
+  "exact_values": 3208,
+  "max_abs": 2.375,
+  "rms": 0.3334362538896898,
+  "sampler_replay": {
+    "native": {
+      "upstream_rule_on_captured_row": 2582,
+      "nucleus_count": 5,
+      "nucleus": [
+        {
+          "id": 1144,
+          "logit": 20.75,
+          "probability": 0.432092663999272,
+          "gumbel_score": 20.075192729838104
+        },
+        {
+          "id": 1467,
+          "logit": 20.75,
+          "probability": 0.432092663999272,
+          "gumbel_score": 20.3349742716586
+        },
+        {
+          "id": 2582,
+          "logit": 18.5,
+          "probability": 0.04554223172439346,
+          "gumbel_score": 20.389336474010094
+        },
+        {
+          "id": 2512,
+          "logit": 18.375,
+          "probability": 0.040190878433567126,
+          "gumbel_score": 18.010458715915377
+        },
+        {
+          "id": 1902,
+          "logit": 17.25,
+          "probability": 0.013048067848757054,
+          "gumbel_score": 19.229196382382618
+        }
+      ]
+    },
+    "original": {
+      "upstream_rule_on_captured_row": 1144,
+      "nucleus_count": 5,
+      "nucleus": [
+        {
+          "id": 1144,
+          "logit": 20.75,
+          "probability": 0.5191846876209386,
+          "gumbel_score": 20.075192729838104
+        },
+        {
+          "id": 1467,
+          "logit": 20.375,
+          "probability": 0.3568300695143111,
+          "gumbel_score": 19.9599742716586
+        },
+        {
+          "id": 2512,
+          "logit": 18.25,
+          "probability": 0.042617274368914076,
+          "gumbel_score": 17.885458715915377
+        },
+        {
+          "id": 2582,
+          "logit": 17.625,
+          "probability": 0.022811383158290694,
+          "gumbel_score": 19.514336474010094
+        },
+        {
+          "id": 628,
+          "logit": 17.25,
+          "probability": 0.015678019079086142,
+          "gumbel_score": 17.411428331219916
+        }
+      ]
+    }
+  },
+  "conclusion": "Unchanged upstream draw reproduces both tokens from their respective rows; forward numerical parity remains open"
+}

@@ -1,0 +1,11 @@
+{"argv": ["cc", "-std=c17", "-D_POSIX_C_SOURCE=200809L", "-UNDEBUG", "-Wall", "-Wextra", "-Werror", "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r1/source/include", "-I/usr/local/cuda/include", "-c", "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r1/source/tests/cuda_deferred_flow_qualification.c", "-o", "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r1/deferred-driver-syntax.o"], "exit_code": 1}
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r1/source/tests/cuda_deferred_flow_qualification.c: In function 'device':
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r1/source/tests/cuda_deferred_flow_qualification.c:15:5: error: this 'if' clause does not guard... [-Werror=misleading-indentation]
+   15 |     if(!n)return (lie_cuda_span){0};assert(allocation_count<512);void *p;CUDA(cudaMalloc(&p,n));allocations[allocation_count++]=p;return (lie_cuda_span){p,n};
+      |     ^~
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r1/source/tests/ple_fixture.h:5,
+                 from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r1/source/tests/cuda_deferred_flow_qualification.c:4:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r1/source/tests/cuda_deferred_flow_qualification.c:15:37: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+   15 |     if(!n)return (lie_cuda_span){0};assert(allocation_count<512);void *p;CUDA(cudaMalloc(&p,n));allocations[allocation_count++]=p;return (lie_cuda_span){p,n};
+      |                                     ^~~~~~
+cc1: all warnings being treated as errors

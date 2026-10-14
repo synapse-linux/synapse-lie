@@ -1,0 +1,305 @@
+{
+  "schema": 1,
+  "date": "2026-10-05",
+  "scope": "Same-source original-weight128K equivalent-frontier numerical qualification and one separate uninstrumented native/current-original AR pair; complete original execution/pending owner and performance acceptance remain open",
+  "source_restoration_checkpoint": "632582d",
+  "observer_preparation_checkpoint": "13edbb8",
+  "operator_checkpoint": "8527c00",
+  "model_capsule": "f794ab895b78e8a1",
+  "model_collector_capsule": "8f5dcc75e572a95c",
+  "model_campaign": "native-gdn-prefill-state-logits-r1",
+  "model_exit_code": 0,
+  "model_arms": [
+    {
+      "name": "observer-build",
+      "exit_code": 0
+    },
+    {
+      "name": "native",
+      "exit_code": 0
+    },
+    {
+      "name": "original-v061",
+      "exit_code": 0
+    }
+  ],
+  "performance_campaign": "native-gdn-prefill-128k-parity-r1",
+  "performance_exit_code": 0,
+  "performance_arms": [
+    {
+      "name": "native",
+      "exit_code": 0
+    },
+    {
+      "name": "original-v061",
+      "exit_code": 0
+    }
+  ],
+  "compiled_source_manifest_sha256": "40f9b3bd1d560a4b61f687732ce1a9e83a3ec87648bfeebdfeef9aa6fd670a9c",
+  "compiled_runtime_files_verified": 200,
+  "runtime_changes": [
+    "kernels/cuda/gdn_prefill.cu"
+  ],
+  "qualified_artifacts_sha256": {
+    "synapse-lie-bench": "2ad3c2121fe33dffad6051804d656fe16f9a8f8df2150bd935e6b8d5be3b6608",
+    "test-cuda-qwen-graph": "3e8cb5b0b845d925a026472688cfd1d961a2de1319f7dfe68ca0b73c84344b72",
+    "test-cuda-layer-guards": "d332f70b29c999eed735d9888fc0027502594117f9f45017966fd2b022457c5c",
+    "liblie_cuda_gdn.a": "fd0a84b211f0982b67c0094dc9e2089707fca1f102fcf4d45dbcb7b9ef75f66b"
+  },
+  "original_source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "original_source_files_verified": 849,
+  "physical_prompt_tokens": 131072,
+  "prompt_sha256": "a558fc0029d4c9fc36bfa900507aafb2fe5d3e68cc60ef69bca4d3e10e6186ce",
+  "context_capacity": 262144,
+  "chunk_tokens": 2048,
+  "output_tokens": 256,
+  "concurrency": 1,
+  "kv_bits": 8,
+  "io_workers": 16,
+  "temperature": 0,
+  "top_k": 20,
+  "top_p": 0.95,
+  "seed": 1234,
+  "drafts": false,
+  "warmups": 0,
+  "repetitions": 1,
+  "prefill_state_frontier": 131072,
+  "decode_input_frontier": 131326,
+  "decode_cache_frontier": 131327,
+  "equivalent_frontier_model_qualified": true,
+  "computed_fields_exact": 548,
+  "full_vocabulary_bf16_logit_vectors_exact": 256,
+  "vocabulary_elements_per_vector": 248320,
+  "actual_device_token_status_records_verified": 256,
+  "device_token_status_record_bytes": 8,
+  "activation_files_verified": 1352,
+  "captured_bytes_including_both_sides": 5154648640,
+  "last_original_pending_recurrent_candidate_excluded": true,
+  "complete_model_qualified": false,
+  "complete_conversion_accepted": false,
+  "performance_accepted": false,
+  "reactive_speedup_accepted": false,
+  "reactive_runtime_preserved": true,
+  "service_selection_changed": false,
+  "upmix_submissions": 6144,
+  "write_norm_submissions": 6144,
+  "deferred_flow_selections": {
+    "linear_calls": 11484,
+    "attention_calls": 3828,
+    "incoming_branches": 14674,
+    "no_logits_readouts": 63,
+    "expected_window_count": 319,
+    "all_expected_selections": true
+  },
+  "observer_executable_sha256": "ede58b1a5a5f19869d53fd4299c85f00d5aa957c9d668726e8c09a20fbbec773",
+  "diagnostic_timings_usable": false,
+  "native_uninstrumented_executable_sha256": "2ad3c2121fe33dffad6051804d656fe16f9a8f8df2150bd935e6b8d5be3b6608",
+  "timings": {
+    "native": {
+      "prefill_median_token_s": 1871.2658479693557,
+      "decode_median_token_s": 25.910228662286485
+    },
+    "original-v061": {
+      "prefill_median_token_s": 2346.474625828866,
+      "decode_median_token_s": 30.957021297433837
+    }
+  },
+  "preceding_checkpoint_timings": {
+    "native": {
+      "values": [
+        {
+          "trial": 0,
+          "warmup": false,
+          "prefill_token_s": 1851.2092450812681,
+          "decode_token_s": 26.142322674317857
+        }
+      ],
+      "prefill_median_token_s": 1851.2092450812681,
+      "decode_median_token_s": 26.142322674317857
+    },
+    "original-v061": {
+      "values": [
+        {
+          "trial": 0,
+          "warmup": false,
+          "prefill_token_s": 2345.699257963959,
+          "decode_token_s": 31.094096486547077
+        }
+      ],
+      "prefill_median_token_s": 2345.699257963959,
+      "decode_median_token_s": 31.094096486547077
+    }
+  },
+  "native_single_observation_change_percent": {
+    "prefill_median_token_s": 1.083432515334426,
+    "decode_median_token_s": -0.8878094533634528
+  },
+  "prefill_definition": "131072 / seconds from prompt admission to first sample; no checkpoint-cache reuse",
+  "decode_definition": "255 / seconds between first and last of256 generated outputs",
+  "collections": {
+    "native": {
+      "attempt": "native-gdn-prefill-state-native-collection-r1",
+      "collection_exit_code": 0,
+      "postflight_exit_code": 0,
+      "local_archive_exit_code": 0,
+      "archive_sha256": "dd559db0ca633f13acc08326b8c8f500a4f404451a210e06bd0716a73f4f0db4",
+      "archive_bytes": 2272236834,
+      "members_verified": 832,
+      "uncompressed_bytes": 2579691896,
+      "retired_owned_identities": {
+        "collection": 5,
+        "postflight": 6
+      },
+      "gpu_free": true,
+      "reference_stopped": true,
+      "reference_configuration_preserved": true,
+      "lease": {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+        "device": 66306,
+        "inode": 35395086
+      }
+    },
+    "original": {
+      "attempt": "native-gdn-prefill-state-original-collection-r1",
+      "collection_exit_code": 0,
+      "postflight_exit_code": 0,
+      "local_archive_exit_code": 0,
+      "archive_sha256": "c69078b22d44e512bbcda4cf6cd92614ef35c32d6671ac2f09a9b48f6c3788fb",
+      "archive_bytes": 2272229944,
+      "members_verified": 571,
+      "uncompressed_bytes": 2579689317,
+      "retired_owned_identities": {
+        "collection": 5,
+        "postflight": 6
+      },
+      "gpu_free": true,
+      "reference_stopped": true,
+      "reference_configuration_preserved": true,
+      "lease": {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+        "device": 66306,
+        "inode": 35395086
+      }
+    },
+    "performance": {
+      "attempt": "native-gdn-prefill-performance-collection-r1",
+      "collection_exit_code": 0,
+      "postflight_exit_code": 0,
+      "local_archive_exit_code": 0,
+      "archive_sha256": "715a3c3c3ad44d407fa48f9f9eb33b23e18ac3f4903e432867b18260ad00da31",
+      "archive_bytes": 48006,
+      "members_verified": 16,
+      "uncompressed_bytes": 1897547,
+      "retired_owned_identities": {
+        "collection": 3,
+        "postflight": 4
+      },
+      "gpu_free": true,
+      "reference_stopped": true,
+      "reference_configuration_preserved": true,
+      "lease": {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+        "device": 66306,
+        "inode": 35395086
+      }
+    }
+  },
+  "model_archive_members_verified": 1419,
+  "phase_archive_members_verified_including_operator": 1542,
+  "local_direct_byte_audit": {
+    "exit_code": 0,
+    "errors": [],
+    "started_ns": 1791164241789568747,
+    "scope": "Direct local byte comparison of every548 equivalent-frontier computed GPU fields and256 actual eight-byte device samples; original final pending recurrent candidate excluded",
+    "command": [
+      "python3",
+      "-B",
+      "evidence/native-gdn-prefill-model-archives-audit-r1/audit.py"
+    ],
+    "complete_conversion_accepted": false,
+    "performance_accepted": false,
+    "script_sha256": "16866a9a4bdfa8234d05ad2dde1530bb587721eb2c04fafdca4a802719128a2a",
+    "computed_fields_exact": 548,
+    "full_vocab_logit_vectors": 256,
+    "actual_sampled_ids_verified": 256,
+    "captured_bytes": 5154648640,
+    "archives_sha256": {
+      "native": "dd559db0ca633f13acc08326b8c8f500a4f404451a210e06bd0716a73f4f0db4",
+      "original": "c69078b22d44e512bbcda4cf6cd92614ef35c32d6671ac2f09a9b48f6c3788fb"
+    },
+    "members_verified": {
+      "native": 832,
+      "original": 571
+    },
+    "compiled_source_manifest_sha256": "40f9b3bd1d560a4b61f687732ce1a9e83a3ec87648bfeebdfeef9aa6fd670a9c",
+    "native_executable_sha256": "2ad3c2121fe33dffad6051804d656fe16f9a8f8df2150bd935e6b8d5be3b6608",
+    "helper_sha256": "111c58a2257c2238cc70499fbb10cd1a0b93cfe55cdec133b06522decb0ea422",
+    "pending_last_recurrent_row_excluded": true,
+    "ended_ns": 1791164261126937663
+  },
+  "monitor_summary": {
+    "exit_code": 0,
+    "scope": "Actual completed model-capture and uninstrumented-performance telemetry only",
+    "arms": {
+      "capture/native": {
+        "samples": 275,
+        "gpu_peak_c": 73.0,
+        "acpi_peak_c": 84.5,
+        "fan_peak": 12,
+        "violations": 0
+      },
+      "capture/original-v061": {
+        "samples": 138,
+        "gpu_peak_c": 76.0,
+        "acpi_peak_c": 86.8,
+        "fan_peak": 12,
+        "violations": 0
+      },
+      "performance/native": {
+        "samples": 243,
+        "gpu_peak_c": 75.0,
+        "acpi_peak_c": 85.3,
+        "fan_peak": 12,
+        "violations": 0
+      },
+      "performance/original-v061": {
+        "samples": 126,
+        "gpu_peak_c": 77.0,
+        "acpi_peak_c": 87.8,
+        "fan_peak": 12,
+        "violations": 0
+      }
+    }
+  },
+  "proof_files_sha256": {
+    "evidence/native-gdn-prefill-restore-r1/metadata-r2/raw/result.json": "c17dbc899db2ed57d6d7a405ff03b2ce2ad4ed6e0a5642d9df366c225c3bbd54",
+    "evidence/native-gdn-prefill-state-logits-r1/metadata-terminal-r1/raw/result.json": "f294b8a4670e784fffb1e98ef3da679a684a69434fc328beaa64844394c4041f",
+    "evidence/native-gdn-prefill-state-logits-r1/metadata-terminal-r1/raw/field-comparison.json": "8feb8409007a6143dac177343cd4762b5d15af8d7943aea8f42d89e289941116",
+    "evidence/native-gdn-prefill-state-logits-r1/metadata-terminal-r1/raw/activation-manifest.json": "324fa1745ccd38e3f4cd2e79983edcfe50e91efbc50193f45e792d91987188fd",
+    "evidence/native-gdn-prefill-state-logits-r1/metadata-terminal-r1/raw/output-comparison.json": "902c611128b926dd7e429cb538a7f319e02a2b33f9c72589a8ee71f8c6e5c3b6",
+    "evidence/native-gdn-prefill-128k-parity-r1/metadata-r1/raw/result.json": "27bfd5676eba10597b6d50ec0b0f233ef3c2b51906231c2372bd47bfdaddc4ca",
+    "evidence/native-gdn-prefill-128k-parity-r1/metadata-r1/raw/timing-summary.json": "ec59ca89a7184ba89ef43f18d2939e37d4da391e89502bc985f0eca0bef59e70",
+    "evidence/native-gdn-prefill-128k-parity-r1/metadata-r1/raw/output-comparison.json": "2a0673d6722c9d249a796b4e0a463276a55aedb5d6f456b3b2be23f993597a06",
+    "evidence/native-gdn-prefill-model-archives-audit-r1/result.json": "3665815f3b905533239ac55749f68f9755ccc44a9a68fe174e42927cd49a381e",
+    "evidence/native-gdn-prefill-model-monitor-summary-r1.json": "ce00827b12e8adbbbfc4236968b69b9ca5901b9bc4439f4e3102bb5150adf2ae",
+    "evidence/native-gdn-prefill-128k-parity-r1/local-timing-verification-r1.json": "c3a8eec907c2bfe12223ded0ad9148121e1ec8c8a54b5536cbbfcd667a682cbc",
+    "evidence/native-gdn-prefill-state-native-collection-r1/metadata-r1/raw/verification.json": "7c6698233527cb33cccd3264950bf441a9a957219867c57ba161aa5d4d65bd6d",
+    "evidence/native-gdn-prefill-state-native-collection-r1/metadata-r1/raw/postflight.json": "03278e299167b1be61ad009447eaf86b2eb40ad4f5b1a77d6dd772ea32c0f001",
+    "evidence/native-gdn-prefill-state-native-collection-r1/archive/members-verification.json": "704140af432e0704786a737a979c368d765eca48a7c83d239a7eb502e1803b37",
+    "evidence/native-gdn-prefill-state-native-collection-r1/archive/download-receipt.json": "a16f001c7b53f8319f5a04f90d1a8efc06712118e3be75e633df71d0cd848985",
+    "evidence/native-gdn-prefill-state-original-collection-r1/metadata-r1/raw/verification.json": "531515e18209fa637cf5bd2b032f94525272ad8fb5a52c52276a55dc2ec8d5bd",
+    "evidence/native-gdn-prefill-state-original-collection-r1/metadata-r1/raw/postflight.json": "4d0b021e16fb4374acaac4def116b52917a980dda049faf21c6c03a4dadf8af5",
+    "evidence/native-gdn-prefill-state-original-collection-r1/archive/members-verification.json": "e04fa4465ffee4f7dfcf2f68fc19d5da1f24a8c2b8a23eaa9fbc3bea7d49f6fe",
+    "evidence/native-gdn-prefill-state-original-collection-r1/archive/download-receipt.json": "edfba3a5da5d04fb02b1476a80545bdae1c340d9f8e35d505900b0767e0bf114",
+    "evidence/native-gdn-prefill-performance-collection-r1/metadata-r1/raw/verification.json": "e4d5bd5c17022a26dff6c681276ce7b734c4c345887db45f4597c9cae377f227",
+    "evidence/native-gdn-prefill-performance-collection-r1/metadata-r1/raw/postflight.json": "15feb18b69bd1cb5cafa2caa30dddb29bdf87116d8fa5790368adb87db88c8e3",
+    "evidence/native-gdn-prefill-performance-collection-r1/archive/members-verification.json": "1d674cadb731911b6aa85830d1b3774ce87251e42273f0c933824fce278c23c6",
+    "evidence/native-gdn-prefill-performance-collection-r1/archive/download-receipt.json": "5323e315160c756460a6789465e4c10815df4d8f4308c8de12f54b2e01691f04",
+    "evidence/native-deferred-flow-128k-parity-observation-r1/raw/timing-summary.json": "259bf4baa78347c518f2fc18c1f2e25f2ea9ea7a4f575415c19d8e13912a1221"
+  },
+  "remaining_original_execution": [
+    "Multi GDN IO/windows and per-layer accepted pending banks/sealing/publication",
+    "Attention multi/tree and complete batched forwarding/context growth/PLE read-ahead",
+    "Model graph selection/fallback and complete pending-state/broader context/output/quality/concurrency/performance qualification"
+  ]
+}

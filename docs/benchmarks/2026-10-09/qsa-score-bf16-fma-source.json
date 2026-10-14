@@ -1,0 +1,28 @@
+{
+  "schema": "synapse-lie.qsa-score-bf16-fma-source.v1",
+  "date": "2026-10-09",
+  "scope": "Selected MLX affine4 text QSA block-score local dot on SM121, source only",
+  "native_parent_commit": "c9c7ecb1",
+  "original_source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "original_source": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/attention.py::_scores",
+  "historical_generated_reference": {
+    "path": "evidence/dgx-qsa-score-r1/reference-codegen.json",
+    "ptx_entry": "_scores.ptx",
+    "ptx_sha256": "bb47348b9143b9996eb71ba8776ad1863cc5b405023005dee8b43e99e4887c2f",
+    "observation": "Local channel 1 begins with mul.f32; channels 0,2,3,4,5,6,7 use fma.rn.f32.bf16 with FP32 accumulation; the lane reduction uses butterfly offsets 8,4,2,1."
+  },
+  "native_source": {
+    "path": "kernels/cuda/qsa_score.cu",
+    "before": "BF16 key/query operands were all converted to FP32; channel 0 used __fmul_rn and channels 1..7 used __fmaf_rn on FP32 operands",
+    "after": "Raw BF16 key/query lanes; channel 1 FP32 multiply; channels 0,2..7 inline PTX fma.rn.f32.bf16 with FP32 accumulator on SM80+; BF16 exponent nonfinite check",
+    "unchanged": ["block/key/head traversal", "warp reduction", "ReLU", "division", "score storage", "C17 reactive owner", "public ABI"]
+  },
+  "validation": {
+    "source_and_historical_ptx_read_exit_code": 0,
+    "build_or_tests_run": false,
+    "model_or_gpu_execution": false,
+    "current_generated_code_accepted": false,
+    "numerical_parity_accepted": false,
+    "performance_parity_accepted": false
+  }
+}

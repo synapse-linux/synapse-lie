@@ -1,0 +1,24 @@
+Test project /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/hc-write-norm-debug-r2
+    Start 10: qwen-graph-owner-cpu
+1/7 Test #10: qwen-graph-owner-cpu .............Subprocess aborted***Exception:   0.07 sec
+test-qwen-graph-owner: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tests/test_qwen_graph_owner.c:178: run: Assertion `branch_live' failed.
+
+    Start 16: ple-contract-cpu
+2/7 Test #16: ple-contract-cpu .................   Passed    0.00 sec
+    Start 19: model-io-contract-cpu
+3/7 Test #19: model-io-contract-cpu ............   Passed    0.00 sec
+    Start 21: attn-layer-contract-cpu
+4/7 Test #21: attn-layer-contract-cpu ..........   Passed    0.47 sec
+    Start 28: linear-layer-contract-cpu
+5/7 Test #28: linear-layer-contract-cpu ........   Passed    0.01 sec
+    Start 31: hc-contract-cpu
+6/7 Test #31: hc-contract-cpu ..................   Passed    0.00 sec
+    Start 32: hc-prompt-contract-cpu
+7/7 Test #32: hc-prompt-contract-cpu ...........   Passed    0.00 sec
+
+86% tests passed, 1 tests failed out of 7
+
+Total Test time (real) =   0.55 sec
+
+The following tests FAILED:
+	 10 - qwen-graph-owner-cpu (Subprocess aborted)

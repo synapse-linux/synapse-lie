@@ -1,0 +1,802 @@
+{
+  "schema": "synapse-lie.literal-prompt-cache-host.v1",
+  "at_utc": "2026-10-10T11:36:25.620570+00:00",
+  "branch": "feature/sampling-penalties",
+  "parent_commit": "57a20bce47135f3eb5bcc56aca7f07ebf4c97772",
+  "scope": "Local CPU/sanitizer implementation of G2 literal content and shared-core typed cache rebasing. NOT-INFERENCE; no model payload or remote/GPU job.",
+  "changes": [
+    "Add shared C17 span/range tokenization planning; vocabulary spellings are copied once by the private provider adapter.",
+    "Mark message/system/reasoning/tool-result/argument/name/definition content; ordinary rendered bytes and BPE boundary merges stay unchanged.",
+    "Keep RAM/SSD rebasing compatible with typed input: validate prefix control IDs and byte ranges, copy the canonical suffix, and encode only a partial ordinary token literally.",
+    "Add owner-only literal tokenization and control-ID metadata functions; no public struct layout or DS4KVC format change."
+  ],
+  "upstream_inputs": {
+    "repository": "https://github.com/gufo-org/gufo",
+    "pin": "a41e88da229441f31b49cef5ea1cbfc5f2704dc3",
+    "files": [
+      {
+        "path": "src/core/json_constraint.cpp",
+        "url": "https://raw.githubusercontent.com/gufo-org/gufo/a41e88da229441f31b49cef5ea1cbfc5f2704dc3/src/core/json_constraint.cpp",
+        "git_blob": "5413a8f7bf9b6ed58c697b7b15f214b07ebeffdb",
+        "sha256": "6a2ec0a186d1d82767ac592f5432413edd8cc1a375a6edbd3c7d76d41fed89ce",
+        "bytes": 101373,
+        "local": "evidence/gufo-native-tools-20261010/head-src-core-json_constraint.cpp"
+      },
+      {
+        "path": "src/core/json_constraint.hpp",
+        "url": "https://raw.githubusercontent.com/gufo-org/gufo/a41e88da229441f31b49cef5ea1cbfc5f2704dc3/src/core/json_constraint.hpp",
+        "git_blob": "02fb03b2946be6951e2748431c73146888aa59ce",
+        "sha256": "4130e8985b7a362c5465f7b8db6512768ccce9ccb8053f0136f3cc22358ce840",
+        "bytes": 5033,
+        "local": "evidence/gufo-native-tools-20261010/head-src-core-json_constraint.hpp"
+      },
+      {
+        "path": "src/core/json_schema_lexeme.cpp",
+        "url": "https://raw.githubusercontent.com/gufo-org/gufo/a41e88da229441f31b49cef5ea1cbfc5f2704dc3/src/core/json_schema_lexeme.cpp",
+        "git_blob": "f4bf68ab1ce87cadf034e4178cf2159253e6f2ea",
+        "sha256": "145aa578c856ef321365ec1d351daf92c85e75915a62934cb723af25fcc54074",
+        "bytes": 37455,
+        "local": "evidence/gufo-native-tools-20261010/head-src-core-json_schema_lexeme.cpp"
+      },
+      {
+        "path": "src/core/json_schema_lexeme.hpp",
+        "url": "https://raw.githubusercontent.com/gufo-org/gufo/a41e88da229441f31b49cef5ea1cbfc5f2704dc3/src/core/json_schema_lexeme.hpp",
+        "git_blob": "5b7185de701227e6a78c8491c8f9b9d910e08d1d",
+        "sha256": "530e56dfcc33fce541ddf3445487a63c4494be4a73f81b652242c75729d45eff",
+        "bytes": 2548,
+        "local": "evidence/gufo-native-tools-20261010/head-src-core-json_schema_lexeme.hpp"
+      },
+      {
+        "path": "src/models/qwen/chat_template.cpp",
+        "url": "https://raw.githubusercontent.com/gufo-org/gufo/a41e88da229441f31b49cef5ea1cbfc5f2704dc3/src/models/qwen/chat_template.cpp",
+        "git_blob": "e61e046a285159e2e4f5b30de7401d6e0eb5ebee",
+        "sha256": "98d3126ad784084cc5e26e763e8a8964d1a08cdbe9b446665a1c2e01ad3e1191",
+        "bytes": 27349,
+        "local": "evidence/gufo-native-tools-20261010/head-src-models-qwen-chat_template.cpp"
+      },
+      {
+        "path": "src/models/qwen/chat_template.hpp",
+        "url": "https://raw.githubusercontent.com/gufo-org/gufo/a41e88da229441f31b49cef5ea1cbfc5f2704dc3/src/models/qwen/chat_template.hpp",
+        "git_blob": "97279c4788e5ef6ee4ff3583dd732d7d212e0ad9",
+        "sha256": "41dd797ed91419ff3caabf1f40faa6ae21f513f63b764a858d50d7b13772f34b",
+        "bytes": 8332,
+        "local": "evidence/gufo-native-tools-20261010/head-src-models-qwen-chat_template.hpp"
+      },
+      {
+        "path": "tests/core/json_constraint_test.cpp",
+        "url": "https://raw.githubusercontent.com/gufo-org/gufo/a41e88da229441f31b49cef5ea1cbfc5f2704dc3/tests/core/json_constraint_test.cpp",
+        "git_blob": "a73c652151543442d1e328146946dfe035e93e72",
+        "sha256": "29e419560533805a20c0f4d9b2b4d93a09c08681388a23230b8da70c9f86d11e",
+        "bytes": 100144,
+        "local": "evidence/gufo-native-tools-20261010/head-tests-core-json_constraint_test.cpp"
+      }
+    ]
+  },
+  "tokenizer_fixture": {
+    "pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+    "synthetic_vocabulary": true,
+    "both_eager_decoding_modes": true,
+    "cpp_sha256": "af5493bae7c6f01bb15a42a779812ea28f61806149e7b916bc4cf9ac1dab4481",
+    "hpp_sha256": "d3d67627e0f6b4c2fda60062d633453adfe6a4c0505c37d544796e195a0bc643",
+    "cpp_git_blob": "e4fba149d27b6ba24c2e0bc296f344ddad4ffe57",
+    "hpp_git_blob": "b1dc30d9bf96f0b81ee3e7cdcb9ed34eaf9702c5",
+    "both_match_independent_base_tree": true
+  },
+  "validation": {
+    "asan_ubsan_leak_sanitizer": true,
+    "unique_ctest_passes": 13,
+    "latest_controls": {
+      "c17-qwen-chat-rendering": {
+        "command": "cache-tests-03",
+        "outcome": "Passed    0.01 sec"
+      },
+      "core-literal-prompt-segments": {
+        "command": "prompt-tests-01",
+        "outcome": "Passed    0.00 sec"
+      },
+      "c17-qwen-chat-pristine-oracle": {
+        "command": "prompt-tests-01",
+        "outcome": "Passed    0.49 sec"
+      },
+      "core-prompt-real-tokenizer-fixture": {
+        "command": "prompt-tests-01",
+        "outcome": "Passed    0.03 sec"
+      },
+      "core-semantic-events": {
+        "command": "cache-tests-03",
+        "outcome": "Passed    5.56 sec"
+      },
+      "cache-ds4-policy": {
+        "command": "cache-tests-06",
+        "outcome": "Passed    0.28 sec"
+      },
+      "core-ssd-reactive": {
+        "command": "cache-tests-03",
+        "outcome": "Passed    0.14 sec"
+      },
+      "core-kvc-ssd-reactive": {
+        "command": "cache-tests-03",
+        "outcome": "Passed    0.14 sec"
+      },
+      "mtp-ssd-prefix-reactive": {
+        "command": "cache-tests-03",
+        "outcome": "Passed    0.25 sec"
+      },
+      "inference-reactive-contract": {
+        "command": "cache-tests-03",
+        "outcome": "Passed    0.01 sec"
+      },
+      "openai-generation-state-http": {
+        "command": "cache-tests-03",
+        "outcome": "Passed    7.88 sec"
+      },
+      "openai-generation-state-mtp-http": {
+        "command": "cache-tests-03",
+        "outcome": "Passed    7.88 sec"
+      },
+      "executor-c-layout": {
+        "command": "cache-tests-04",
+        "outcome": "Passed    0.00 sec"
+      }
+    },
+    "pristine_rendering_byte_refusal_cases": 11796,
+    "ram_ssd_rebase_cases": 10,
+    "rebase_cases": [
+      "literal new suffix",
+      "control-to-literal prefix refusal",
+      "literal-to-control prefix refusal",
+      "partial ordinary BPE frontier",
+      "matching controls with different ordinary BPE history"
+    ],
+    "adapter_syntax": [
+      "C17 chat ON",
+      "C17 chat OFF",
+      "direct reference binding"
+    ],
+    "cpu_temperature_limit_c": 100
+  },
+  "negative_control": {
+    "worker_commit": "57a20bce",
+    "source_sha256": "583fcb702e2eff63b9a3a6cad5446bb6334489f993e0dca9cada792a44eb1d2e",
+    "binary_sha256": "d4c71e911c61a1cd013bc8d9ef570bd10d9b2b4a0764b734357c0efa615bf7d0",
+    "build_commands_sha256": "b9466d3e625d2db06bb477524df50ef2e6446871aee29dfbfaf47110c0f98f4d",
+    "command": "cache-legacy-repro",
+    "child_exit_code": -6,
+    "shell_exit_code": 250,
+    "failure": "New physical-prompt regression aborts on assert_prompt: expected physical token sequence differs. The corrected worker passes the same regression.",
+    "note": "Isolated original worker object linked before the current core archive; no ordinary build target overwritten."
+  },
+  "initial_failures_retained": [
+    "prompt-build-01: new CMake target requested before reconfiguration, exit2.",
+    "prompt-build-02: local helper shadowed by existing content boolean and misleading indentation, exit2; corrected.",
+    "cache-tests-01/02/03: new partial-frontier fixture initially expected1 while the existing full-prompt checkpoint correctly reused4; seeded a one-byte prompt to exercise a real partial-token cut.",
+    "cache-tests-04: SSD fixture supplied a relative path; changed to its own absolute ephemeral directory."
+  ],
+  "source_files_sha256": {
+    "CMakeLists.txt": "d92be81c42f4599ac0dc3bfed1bc3ed3a560aac9169ec3e8707217db01414701",
+    "adapters/gufo.cpp": "4b8e7e6920201fd749d59e6f24336cd6d90c78952307a774ea62fc38ac82e47a",
+    "adapters/gufo_prompt.hpp": "371ee883d4cfd0b2ff9427c77d3755d60b182534483b44639e470e352ff48808",
+    "adapters/gufo_reference_bench.cpp": "26eb5daaed246a2ef7858972a2e83ac2f5710d9ec808cbf9c8886d4bc68915c8",
+    "include/lie/prompt.h": "339307659fba94ecec1acc626d36bbcfbf016ca4d7897c126bc2cc5bc4467c4d",
+    "include/lie/executor.h": "11f0a7d90e7175653c5e5ade04c04424eaa8eff86921c02ec6a663f3869c247b",
+    "include/lie/qwen_chat.h": "8644f5b1d7339528f8eeef0dfc394706a2bb44fa81eb86bd4ca2fca7cf4c0f79",
+    "src/prompt.c": "fd0f97e8b58f988bc8e203b7c7bb74485e244b5043cc8c45b7ff751434bdad9f",
+    "src/models/qwen_chat.c": "0c4048440adb1e6bfed80fd66b517091da024318aabb69f0ebe67349ea09993d",
+    "src/worker.c": "bb38eb475352c666919b24c830d64da33dde64870303355ac18419ba30de209d",
+    "src/executor_unavailable.c": "41a7c8b35a522cc5fdf9f2023ca086b8ace14d073cae87de69346f1147ab6162",
+    "tests/test_prompt.c": "ecf6887a3ad253117f54b462ba314eecb6232deb90539492e7159777b5607398",
+    "tests/test_prompt_tokenizer.cpp": "1374e76de999f142bc437bd6c125c5319f014bf408bc986cb6e31eeb52a0a29f",
+    "tests/test_qwen_chat.c": "15a2fafa09807191565023f8e37549bfd150d3ee191f77940550dc493618b1f5",
+    "tests/test_qwen_chat_oracle.cpp": "ab43d94fc9dbb055b888c650b4afeb33c7161d0ecba08907d43985f578b3cd83",
+    "tests/test_cache_policy.c": "af35222e76a08d7fad3061ec8b333496ac7b11feac61ebfc745680a84c1fbe3d",
+    "tests/test_executor_abi.c": "626ddc34a1ddb7967fc024067c38077cd1b0f792a42b2a2b473f6346deed663f",
+    "tests/fake_executor.c": "bf1d7fb7a99997fd4373bd13e22b5ddb1326ab0730391610b9b8d39ee2c165ee",
+    "tests/fake_executor.h": "fc8b9190053b117f1e30d593cca3f7ddda2a11670bac1732d359a51611a5ac21",
+    "tests/bench_executor.c": "2659147c4762a491400440ac6f825deec7707863233fa42e3290110ed2607568",
+    "tests/steering_build_executor.c": "b6b06351dfe6251d4f7b2b8c38f4af2e3d3c9757f0c0460c3139026ecf0f8d45"
+  },
+  "q2_optimized_recipe_unchanged_sha256": "1bc25e0bd2af236f27ea1c2329617e788e21df12ceeae142ee1493e10c7c7afe",
+  "commands": [
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties",
+        "--target",
+        "test-cache-policy",
+        "test-core-ssd",
+        "test-core-events",
+        "test-synthetic-server",
+        "test-openai-http",
+        "test-inference",
+        "-j1"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 47.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 69.375
+      },
+      "elapsed_s": 7.207863205112517,
+      "name": "cache-build-01",
+      "receipt_sha256": "71b5deec92be52b6ccc71cb9ab0e53b37147879e37fd61e78be6eac201e40afa",
+      "log_sha256": "bc96752f9177586281736a94c1d4d653d7bbcc7d2cc7b91457ac8fa84df78e13"
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties",
+        "--target",
+        "test-cache-policy",
+        "-j1"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 46.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 49.625
+      },
+      "elapsed_s": 1.1044602934271097,
+      "name": "cache-build-02",
+      "receipt_sha256": "ed7d050ee7b58659849178a50fcbb54ee2f8dc41586618b742fe69de921da2b4",
+      "log_sha256": "e20ce6fdf9c5a16303c43ad4b087381596407e9e2060e0f7c6c6d59a4476d142"
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties",
+        "--target",
+        "test-cache-policy",
+        "test-core-ssd",
+        "test-core-ssd-kvc",
+        "test-mtp-ssd",
+        "test-core-events",
+        "test-synthetic-server",
+        "test-openai-http",
+        "test-inference",
+        "test-executor-abi",
+        "test-qwen-chat",
+        "-j1"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 47.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 64.875
+      },
+      "elapsed_s": 6.196018005721271,
+      "name": "cache-build-03",
+      "receipt_sha256": "90620f9238f3550e9fca765ce14606a7ea2c99dc60edae01eb42575e9146f7a6",
+      "log_sha256": "4c9c6489bfbe271c1c379b4f9dc36bf7c3bdf7a764350b81bbb162cc84e429da"
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties",
+        "--target",
+        "test-cache-policy",
+        "-j1"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 46.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 50.875
+      },
+      "elapsed_s": 1.0956000871956348,
+      "name": "cache-build-04",
+      "receipt_sha256": "0f127cddd9d16a1169b2a9bc043b4bf23b2d3d8429d438ef35741c2f5b4adda3",
+      "log_sha256": "e20ce6fdf9c5a16303c43ad4b087381596407e9e2060e0f7c6c6d59a4476d142"
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties",
+        "--target",
+        "test-cache-policy",
+        "-j1"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 46.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 49.875
+      },
+      "elapsed_s": 1.0564650585874915,
+      "name": "cache-build-05",
+      "receipt_sha256": "a287ce5a556dde24e43044ff94e226a2b6ad68d7b6c956876309f93c45e5514a",
+      "log_sha256": "e20ce6fdf9c5a16303c43ad4b087381596407e9e2060e0f7c6c6d59a4476d142"
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties",
+        "--target",
+        "test-cache-policy",
+        "-j1"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 33.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 33.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 45.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 53.75
+      },
+      "elapsed_s": 1.0291087543591857,
+      "name": "cache-build-06",
+      "receipt_sha256": "16af0abce3ed657f94df49747cc59a2ecc8f2c79fb12c4af801a54938fd5a2a3",
+      "log_sha256": "61a4a7973b8ab17c31bfc5fe3e2d3655bb8cde4690799f857c0c0a755ede71bb"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "evidence/gufo-native-tools-20261010/cache-legacy-build.py"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 45.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 56.125
+      },
+      "elapsed_s": 1.0816161911934614,
+      "name": "cache-legacy-build",
+      "receipt_sha256": "b6b11c59ae8141da70593d4c715749552952c98dadc03e082bf4e8f9d0654aac",
+      "log_sha256": "de91be7b53efcb2c4912342d7349af4633a0c9dfa8f4c6355e6b3edd48e36131"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "evidence/gufo-native-tools-20261010/cache-legacy-build.py"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 34.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 34.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 46.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 57.875
+      },
+      "elapsed_s": 1.0489382473751903,
+      "name": "cache-legacy-build-02",
+      "receipt_sha256": "6164339294b58d75b64c4036c1951f7b2ef27a8faa9047b7ae28b74858c2f2a4",
+      "log_sha256": "de91be7b53efcb2c4912342d7349af4633a0c9dfa8f4c6355e6b3edd48e36131"
+    },
+    {
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=1:halt_on_error=1",
+        "UBSAN_OPTIONS=halt_on_error=1",
+        "./test-cache-policy-legacy"
+      ],
+      "child_exit_code": -6,
+      "exit_code": -6,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 45.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 48.0
+      },
+      "elapsed_s": 1.1301943082362413,
+      "name": "cache-legacy-repro",
+      "receipt_sha256": "72a4cc5f4915295badeb8b9b51252d722ab6e33059d4520df76cdcacebb96a19",
+      "log_sha256": "0378eb85a3615ca0cba4b6aa9a4931050d53fc699c60f98b9a347b6a19c6b98d"
+    },
+    {
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=1:halt_on_error=1",
+        "UBSAN_OPTIONS=halt_on_error=1",
+        "ctest",
+        "--test-dir",
+        "build-penalties",
+        "--output-on-failure",
+        "-R",
+        "^(cache-ds4-policy|core-ssd-reactive|core-semantic-events|inference-reactive-contract|openai-generation-state-http|openai-generation-state-mtp-http)$"
+      ],
+      "child_exit_code": 8,
+      "exit_code": 8,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 47.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 55.0
+      },
+      "elapsed_s": 22.095586803741753,
+      "name": "cache-tests-01",
+      "receipt_sha256": "4ed4ff556993169e3143ca1ebbc35c4ad2371e458e314249d906b045b215500d",
+      "log_sha256": "a0e79607079d362f5f665878d4e569a42b3017b257f12426da473ca996192974"
+    },
+    {
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=1:halt_on_error=1",
+        "UBSAN_OPTIONS=halt_on_error=1",
+        "ctest",
+        "--test-dir",
+        "build-penalties",
+        "--output-on-failure",
+        "-R",
+        "^cache-ds4-policy$"
+      ],
+      "child_exit_code": 8,
+      "exit_code": 8,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 46.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 47.625
+      },
+      "elapsed_s": 1.1647818833589554,
+      "name": "cache-tests-02",
+      "receipt_sha256": "c6e895c38ccfc739251091d8805ae5eb36ecdc778be556850646eea9f6fa6b32",
+      "log_sha256": "c175680263b5690e2dde4c3fbc5cf571918254792dc8b3d0376ad8b33af5d7b2"
+    },
+    {
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=1:halt_on_error=1",
+        "UBSAN_OPTIONS=halt_on_error=1",
+        "ctest",
+        "--test-dir",
+        "build-penalties",
+        "--output-on-failure",
+        "-R",
+        "^(cache-ds4-policy|core-ssd-reactive|core-kvc-ssd-reactive|mtp-ssd-prefix-reactive|core-semantic-events|inference-reactive-contract|openai-generation-state-http|openai-generation-state-mtp-http|executor-abi|c17-qwen-chat-rendering)$"
+      ],
+      "child_exit_code": 8,
+      "exit_code": 8,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 47.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 54.375
+      },
+      "elapsed_s": 23.07934768218547,
+      "name": "cache-tests-03",
+      "receipt_sha256": "360c5d2c8fefd6a988a9d359e14db5e4e51574561f2411579f3a4d85759a9586",
+      "log_sha256": "2190877b70b993dac3fa4483b87a68babc6894b1ee2441f2b477c3f31c2b61ba"
+    },
+    {
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=1:halt_on_error=1",
+        "UBSAN_OPTIONS=halt_on_error=1",
+        "ctest",
+        "--test-dir",
+        "build-penalties",
+        "--output-on-failure",
+        "-R",
+        "^(cache-ds4-policy|executor-c-layout)$"
+      ],
+      "child_exit_code": 8,
+      "exit_code": 8,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 45.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 47.375
+      },
+      "elapsed_s": 1.0901246210560203,
+      "name": "cache-tests-04",
+      "receipt_sha256": "b96dad04e6e487a2db2951cf4eb9c5eaf789b66d518cda0a53a23aedc8a40a44",
+      "log_sha256": "9822aba390726728601be35c0ca81e0fb3bd2f02ca9156a12ab945c2b83e2485"
+    },
+    {
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=1:halt_on_error=1",
+        "UBSAN_OPTIONS=halt_on_error=1",
+        "ctest",
+        "--test-dir",
+        "build-penalties",
+        "--output-on-failure",
+        "-R",
+        "^cache-ds4-policy$"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 45.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 47.75
+      },
+      "elapsed_s": 1.132956225425005,
+      "name": "cache-tests-05",
+      "receipt_sha256": "e285c0008d83d79f31abf39755a53ad310dc0b5fb07388d50910129bd201033b",
+      "log_sha256": "9d96d43ffb91ea1ffce8e2f2cb4e98f7cf0a6ed7779187d7aa42a7e54c1464cc"
+    },
+    {
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=1:halt_on_error=1",
+        "UBSAN_OPTIONS=halt_on_error=1",
+        "ctest",
+        "--test-dir",
+        "build-penalties",
+        "--output-on-failure",
+        "-R",
+        "^cache-ds4-policy$"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 34.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 34.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 46.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 49.375
+      },
+      "elapsed_s": 1.0469604628160596,
+      "name": "cache-tests-06",
+      "receipt_sha256": "6ccd16b5a5f9ee3f51efa6b3d67faa2853897f7bfc644e2242fd5bc380d63a22",
+      "log_sha256": "9d96d43ffb91ea1ffce8e2f2cb4e98f7cf0a6ed7779187d7aa42a7e54c1464cc"
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties",
+        "--target",
+        "test-synthetic-lie-bench",
+        "test-steering-build",
+        "-j1"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 47.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 60.625
+      },
+      "elapsed_s": 2.1406819242984056,
+      "name": "client-fixture-build",
+      "receipt_sha256": "db9845f0bbbcd5b3005d0d37b56373f5b9cbb4c891b0e354f2d15172cea2af48",
+      "log_sha256": "aa9bab85ad98138076afd10481cacfed7a3968720de2fa47895c1855ac3f4bcf"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "evidence/reasoning-format-host-20261010/adapter-syntax.py"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 46.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 59.375
+      },
+      "elapsed_s": 3.176733924075961,
+      "name": "prompt-adapter-syntax",
+      "receipt_sha256": "4e305637ea35fd75d11b52c672d1f6dee629481c62de98e52516ea31c910888a",
+      "log_sha256": "82e71c41147713ee746230773d165474f9a04ffaf16eb586a9c6bb082c6a25a3"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "evidence/reasoning-format-host-20261010/adapter-syntax.py"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 46.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 63.125
+      },
+      "elapsed_s": 3.2091665100306273,
+      "name": "prompt-adapter-syntax-final",
+      "receipt_sha256": "10b2c95fa4ddb56e285e4af5add4387f8f766e0ebcfdb42c0f330daff31634ac",
+      "log_sha256": "82e71c41147713ee746230773d165474f9a04ffaf16eb586a9c6bb082c6a25a3"
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties",
+        "--target",
+        "test-prompt",
+        "test-qwen-chat",
+        "test-qwen-chat-oracle",
+        "test-prompt-tokenizer",
+        "-j1"
+      ],
+      "child_exit_code": 2,
+      "exit_code": 2,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 45.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 47.75
+      },
+      "elapsed_s": 1.0572685422375798,
+      "name": "prompt-build-01",
+      "receipt_sha256": "d7ee86f190092e714a199cf1a47cfa5ead4581aa878447e844b31ce2a2ad4ddc",
+      "log_sha256": "20f4525db366f72b38f480e2330180301473f499388bed53ef685930a912da1c"
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties",
+        "--target",
+        "test-prompt",
+        "test-qwen-chat",
+        "test-qwen-chat-oracle",
+        "test-prompt-tokenizer",
+        "-j1"
+      ],
+      "child_exit_code": 2,
+      "exit_code": 2,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 45.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 48.125
+      },
+      "elapsed_s": 1.1304955128580332,
+      "name": "prompt-build-02",
+      "receipt_sha256": "86aad2bbd6508cd0e510465a9edb1377ff1f23edac468688fa43f657ef9ae37f",
+      "log_sha256": "049d709bb2f93d0ae1377317a21c852b00dbcc1e8659850593dbd81de26279f8"
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties",
+        "--target",
+        "test-prompt",
+        "test-qwen-chat",
+        "test-qwen-chat-oracle",
+        "test-prompt-tokenizer",
+        "-j1"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 47.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 66.5
+      },
+      "elapsed_s": 5.238239532336593,
+      "name": "prompt-build-03",
+      "receipt_sha256": "40f44fbeb84efbcf78b89bf9ca6ba9b43a9fb871b4c4ad5c30b1a310f6575ff0",
+      "log_sha256": "86f2f426b8b7328ab1c7568ecbff5bc1aab2d5fbad3df021c2f8b3d2533c3242"
+    },
+    {
+      "argv": [
+        "cmake",
+        "-S",
+        ".",
+        "-B",
+        "build-penalties"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 45.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 49.625
+      },
+      "elapsed_s": 1.124752570874989,
+      "name": "prompt-configure",
+      "receipt_sha256": "7f0e476617241824c7e97764b8acb97886b53915b375a0871e32b6cc3de48463",
+      "log_sha256": "2d285fd6ef542fa102147e883aefa9577ad64f0ec74d6391dc19079875a1b5a0"
+    },
+    {
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=1:halt_on_error=1",
+        "UBSAN_OPTIONS=halt_on_error=1",
+        "ctest",
+        "--test-dir",
+        "build-penalties",
+        "--output-on-failure",
+        "-R",
+        "^(core-literal-prompt-segments|core-prompt-real-tokenizer-fixture|c17-qwen-chat-rendering|c17-qwen-chat-pristine-oracle)$"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 46.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 56.25
+      },
+      "elapsed_s": 1.1314020846039057,
+      "name": "prompt-tests-01",
+      "receipt_sha256": "5d6261b0cb3bd591bcb840a72eb171417e35c9f67837b1b3cea5fca6468488e2",
+      "log_sha256": "2daeb32c922daca2536db5c73d8b7e2a4f4b4d5f6b2aa5fede4305677045747e"
+    },
+    {
+      "argv": [
+        "c++",
+        "-std=c++20",
+        "-fsyntax-only",
+        "-D__HIP_PLATFORM_AMD__=1",
+        "-DLIE_C17_SAMPLING=0",
+        "-DLIE_GUFO_STATE_ACCESS=1",
+        "-I",
+        "/opt/rocm/include",
+        "-I",
+        "include",
+        "-I",
+        "adapters",
+        "-I",
+        "build-penalties-host/variant",
+        "-I",
+        ".deps/gufo-f783fedb",
+        "adapters/gufo_reference_bench.cpp"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 46.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 59.75
+      },
+      "elapsed_s": 1.0994927994906902,
+      "name": "reference-adapter-syntax",
+      "receipt_sha256": "194f99363050b0d4e7b1865f06707a5a3a253ed0050ddc6a425442d29e0ee266",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "raw_evidence": "evidence/gufo-native-tools-20261010",
+  "r9_frozen_binary_unchanged": true,
+  "limits": [
+    "Native constrained tool-argument grammars/envelopes remain open; strict JSON guidance is retained.",
+    "The provider image renderer and optional legacy OFF text renderer are not converted by this change.",
+    "No original-model token/numerical, throughput, C2 parity or task-quality claim; the failure is not established as a cause of r9 anomalies.",
+    "No new GPU run, remote build, model hash, merge or publication."
+  ]
+}

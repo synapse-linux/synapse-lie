@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: MIT -->
 # Backend evolution — bootstrap, then requirement-driven refactoring
 
 ## GLM53 canonical provider integration
@@ -8,6 +9,57 @@ core. It does not link the frozen benchmark core or the Gufo executor. See
 refusals and pending original-weight qualification. Numerical ports retain
 their upstream provenance and MIT notices.
 
+The owner requires algorithm parity before the next TensorFold performance
+comparison. Exact outputs and pending-state equality alone do not accept the
+conversion. The [source-bound parity gate](ALGORITHM-PARITY.md) records the
+remaining execution differences and the required algorithm, numerical and
+performance validation order. Shared C17 reactive ownership remains required.
+
+The ModelOpt text startup now has a C17 owner connecting cold weights,
+verified mapped tables, same-queue serial resources, completion, fresh text
+prefill and decode. It waits for table-page and CUDA-initialization frontiers
+before exposing either consumer and the serial autoregressive request owner.
+The prompt path has chunk/read-ahead/final sample control; the request path
+joins it to one-row decode under client token demand. A text-only retained
+point now connects interior GDN cuts, PLE/history snapshots and same-State
+resume in source, with exact token-prefix validation and completed stop-point
+callbacks. A shared cache-prefix copy primitive and ModelOpt resource wrapper
+are connected in source. Durable multi-point cache ownership and
+full OpenAI request control still remain open alongside MTP/vision,
+graph qualification and measured parity. Its startup synthetic warm follows the
+original zero-token/Cut/first-sample/reset sequence in source.
+Decode now routes the numerical forward through the shared CUDA graph context
+with original row/parity/context keys. Startup warms both recurrent parities
+and widths 1 through `depth+1` before the synthetic prompt. Model readiness
+waits for the final State reset. CUDA graph/eager equality remains a
+qualification gate.
+
+The ModelOpt serial resource owner now allocates independent State, both
+Buffer modes, numerical scratch and retained fault collection on the shared
+CUDA queue. Its exclusive window binder supplies the existing reactive
+single-window flow with owned descriptors and prepared numerical launches.
+Cold model/table construction, client selection and multi-window policy remain the
+outer integration gate; source syntax alone does not satisfy GPU parity.
+
+The native cold-loading coordinator is now connected in source to the SDK
+serial benchmark. It owns Reader/ReadAhead, GPU calibration/preparation,
+two-layer event policy, original shard/cache retirement and deferred checked
+PLE startup, independently of HTTP. No build or test was run for this change;
+the owner's deferral applies until remaining functional conversion is complete.
+Native table component mapping and forward lock rollback are connected in source
+with retained partial owners. Original fixed-parameter capacity/fit/receipt
+source selects native context admission and table lock room. Automatic idle
+workspace is connected in shared source and actual native resource/prefill
+wiring. GPU parameter/shared-frequency ownership, physical OS locks and installed SDK artifact/capture
+acceptance remain. [Contract](CUDA-NATIVE-WEIGHT-LOADING.md).
+
+## Original C1 Qwen execution increment — 2026-10-05
+
+The opt-in cycle is owned by CUDA model state and borrowed by the native graph;
+session/execution/shared generation handle asynchronous acceptance independently
+of HTTP. Bench exercises that same C17 execution/generation contract. Original
+numerical kernels and pending-fold semantics remain; no whole-engine conversion
+or batching/MTP/vision acceptance is implied. [Model integration gates](CUDA-QWEN-CYCLE.md).
 
 The destination is **an autonomous Synapse LIE inference backend**, primarily in
 C. The user also permits an initial embedded Gufo adapter to establish real
@@ -15,12 +67,175 @@ inference before completing that reimplementation. This supersedes the previous
 blanket exclusion of an in-process adapter, not the owned-backend objective.
 Historical source, failed checks and qualification receipts remain unchanged.
 
+For TensorFold, the owner subsequently directs **complete unchanged path
+import and performance baseline before conversion or reordering**. The explicit
+`LIE_TENSORFOLD_PATH` experimental build follows that order: all upstream sources
+and the eight reference recipe patches, in-process Python embedding through a
+small C17 benchmark API. It preserves the original inference scheduler and
+numerical path for measurement. It is delegation, has process-lifetime daemon
+ownership, and does not replace the production generation/state/reactive API.
+The [baseline contract](TENSORFOLD-PATH.md) records these limits; final shared
+C17 ownership and reactive scheduling remain acceptance requirements.
+
+The original speculative path is now measured through both benchmark entries
+with `--drafts on`: 55.58/55.66 token/s on short prose and 102.73/102.87 on
+predictable counting at128K. MTP6/confidence0.6 and upstream prompt lookup are
+active; these are different workloads. This extends the imported performance
+reference without claiming a C17 reactive or custom MTP implementation. See
+[the complete decode contract and results](TENSORFOLD-DECODE.md).
+
+The complete imported path has fixed AR baselines at 8K and 128K on .158.
+These retain the original GPU kernels; they do not establish autonomous C17 or
+MTP-enabled throughput parity. Maximum fan power triggers closer telemetry,
+not automatic inference retirement. TensorFold remains stopped between tests
+under the owner's latest direction. See [128K scope and complete values](TENSORFOLD-PATH.md#128k-complete-path-baseline).
+
 A C ABI over Gufo Model/Session is still delegation, not reimplementation. It is
 acceptable as an **explicit transitional implementation**, not something to
 rename and claim as an owned backend. Do not require a big-bang rewrite before
 learning from real workloads; do not let the prototype define the final limits.
 
-## Current roadmap — 2026-10-08 UTC
+<a id="current-roadmap--2026-10-06-utc"></a>
+<a id="current-roadmap--2026-10-08-utc"></a>
+<a id="current-roadmap--2026-10-10-utc"></a>
+
+## Current roadmap
+
+Updated October 10, 2026. This queue covers the shared core and the current Qwen
+integration. DGX Spark, GLM, additional model ports and the separate evaluator
+remain with their respective owners. Their implementation work is not duplicated
+here. HTTP, `lie-bench` and future direct clients must use the same C17 engine
+policy, scheduling, state and metrics contracts.
+
+### Work order and remaining gates
+
+1. **Finish the admitted Q2 task qualification and resolve existing failures.**
+   Original Mini Core-19 r9 is strongly closed: eight tasks passed, then
+   `headless-terminal` hit Harbor's 10,800-second agent deadline; ten tasks were
+   not attempted. Its frozen executable and original harness were unchanged.
+   [Offline analysis](development/CORE19-FAILURES.md#original-mini-r9-headless-terminal-agent-deadline--october-10)
+   locates 91 identical terminal observations after a 27 KB heredoc; the HTTP
+   history and parsed command agree. Actual PTY delivery and terminal state
+   remain unobserved, so the cause is not established and no harness repair is
+   qualified.
+   Premature EOS remains open. The optimized provider's C2
+   output diverges from C1 at token index 22; C4 and dependent controls were not
+   reached. A C1 Terminal Bench pass cannot close that parity gate. Keep the
+   complete qualified Q2 optimization chain in every candidate composition.
+2. **Complete functional compatibility in C17.** G1 and the CPU portion of G3
+   now pass the [host controls](development/validation/gufo-functional-host-2026-10-10.json).
+   G2's literal-content tokenization and typed RAM/SSD prefix checks now pass
+   [CPU controls](development/validation/literal-prompt-cache-host-2026-10-10.json).
+   Native parameter/envelope construction and two argument-parser corrections
+   now pass [host controls](development/validation/native-tool-grammar-host-2026-10-10.json).
+   Reserved-delimiter/parser alignment also passes
+   [CPU controls](development/validation/native-tool-reserved-markers-host-2026-10-10.json).
+   Private native factories now pass
+   [sampler/cache controls](development/validation/native-tool-provider-host-2026-10-10.json).
+   Shared format selection now binds core admission, renderer and sampler in
+   [host controls](development/validation/native-tool-format-host-2026-10-10.json).
+   [Known unrepresentable NUL-literal schemas](development/validation/schema-nul-admission-host-2026-10-10.json)
+   now refuse admission before inference; full length-aware output/history
+   support remains open.
+   Remaining native schema shapes, GPU penalty reduction
+   and original-model qualification remain open. Keep neutral repeat/DRY defaults and model-declared
+   reasoning formats. Rebuild consumers together before model checks; keep
+   Mini/Harbor unchanged.
+3. **Continue executor ownership and reactive completion.** Advance R2/R3 in
+   the [reactive plan](INFERENCE-REACTIVE.md#ordered-implementation-slices) and implement
+   the completion boundary needed by G4 prefetch, with bounded buffer ownership.
+   The [C17 row-preparation slice](development/validation/ngram-reader-host-2026-10-10.json)
+   now passes CPU parity/lifetime controls and is bound to the provider. A
+   [bounded staging owner](development/validation/row-stage-host-2026-10-10.json)
+   and explicit prepared-row consumer also pass CPU checks. The shared owner
+   now consumes I/O readiness; GPU submission/completion is a separate step.
+   A [tested interval ledger](development/validation/work-clock-host-2026-10-10.json)
+   now feeds the optional owner preparation capability, with completion wakeups,
+   cancellation/drain and phase-union metrics passing
+   [CPU controls](development/validation/core-preparation-host-2026-10-10.json).
+   The [Qwen binding](development/validation/qwen-preparation-host-2026-10-10.json)
+   now connects current-chunk staged rows, authoritative generation/revision
+   keys and byte/wait accounting. Bounded next-chunk lookahead now derives
+   history from the current plan, promotes exact matches and gives current
+   peer demands priority. Its [CPU controls](development/validation/qwen-lookahead-host-2026-10-10.json)
+   cover cancellation/restore and overlapping timing. Next: qualify original-model
+   continuation, cache/restore, physical outputs and cost.
+   Phase wall time remains separate from owner service time; actual GPU
+   submission/completion is still synchronous.
+   The inference owner remains one thread. An I/O pool may overlap reads with
+   GPU work; forwarding a blocking `WaitRead()` through a future does not complete
+   the asynchronous contract. The admitted synchronous path remains a reference.
+4. **Port numerical and state improvements selectively.** G5–G7 use narrow
+   model/device operations under C17 ownership. Preserve the Q2 kernels and
+   qualify Q2 and UD-Q4 separately. CPU implementation can advance locally;
+   original-weight, GPU and performance acceptance requires a subsequent
+   coordinated window. Source-only work does not qualify a speedup.
+5. **Move the primary corpus-walk through the shared core.** Add a core probe
+   exposing preparation, prefill, capture, restore/replay and reactive decode.
+   Preserve physical input IDs, exact advancing frontiers, serial PP, concurrent
+   TG and separate restore/replay timing. Today the default walk calls the
+   backend/sequence/inference executor directly; only `--suite core` uses the
+   core request API. The independent evaluator remains design-only here.
+6. **Qualify the combined implementation before broader comparisons.** After
+   functional and parity gates, run matched context/concurrency measurements
+   through 1M with a Gufo reference using the same corpus/EOS contract. Retain
+   the existing open steering-quality, temperature/sampling, long-context HTTP,
+   fault/resource and MTP/vision interaction gates at their recorded source
+   scopes. Compare PP, TG, request latency and memory separately. Complete task
+   qualification for the changed runtime after its functional gates; r9's
+   receipts continue to describe its frozen runtime only.
+
+### Gufo improvements to integrate
+
+The source audit compares our upstream base `f783fedb` with Gufo `a41e88da`
+(October 10): **99 commits and 331 changed paths**. These counts are an inventory,
+not 99 missing features. The [pinned audit](development/validation/gufo-main-roadmap-audit-2026-10-10.json)
+records the selected changes and LIE differences at the audit checkpoint.
+The table below also records subsequent local implementation; CPU qualification
+does not close original-model or performance gates.
+
+| ID | Improvement and upstream source | LIE integration and acceptance |
+| --- | --- | --- |
+| G1 | Mid-conversation system/developer messages ([#449](https://github.com/gufo-org/gufo/pull/449)). | **Implemented locally; CPU/sanitizer controls pass.** Qwen selects stable leading-system order; Chat/Responses preserve late instructions, tool groups, reasoning and media indices. The pristine byte/refusal oracle passes 11,796 cases. Rebuilt original-model continuation remains open. |
+| G2 | Constrained tools in native model syntax ([#441](https://github.com/gufo-org/gufo/pull/441)); literal markers inside reasoning ([#361](https://github.com/gufo-org/gufo/pull/361)). | **Supported native generation is integrated and CPU-qualified.** Core admission, renderer and sampler share one C17 selector; full JSON constraints cover other strict schema shapes. Required/named non-strict calls constrain the envelope, retaining final argument checks. Literal/cache protection, reserved-marker handling, reasoning composition and JSON/SSE reconstruction pass host controls. Broader native shapes, escaped-NUL alignment, image literal protection and original-model continuation remain open. |
+| G3 | Sampling boundaries and faster penalty/vocabulary scans ([#332](https://github.com/gufo-org/gufo/pull/332), [#415](https://github.com/gufo-org/gufo/pull/415)). | **CPU implementation and parity controls pass.** `top_p=0`, ordered penalty scans and safe block skipping are implemented; wire doubles are checked before narrowing, standard nullable controls agree across APIs and errors name the parameter. Full distribution/draw/history/RNG witnesses match the reference in the shared domain; DRY, masks and tie tests pass. GPU penalty reduction and measured cost remain open. |
+| G4 | Next-chunk n-gram prefetch and selective reader wakeups ([#470](https://github.com/gufo-org/gufo/pull/470)). | **Shared-core lookahead, C17 row I/O, retained staging and the private consumer pass CPU controls.** The [reactive prefetch slice](INFERENCE-REACTIVE.md#next-chunk-prefetch-in-the-shared-core) bounds memory, prioritizes current demands and rejects stale state. Original-model parity, exposed I/O waits, PP/TG and mixed-request latency remain to qualify. |
+| G5 | Faster prefill projections/attention/indexer; AR final-layer pruning; chunk-boundary correction; mapped n-gram staging and GDN/SSM reductions ([#421](https://github.com/gufo-org/gufo/pull/421), [#463](https://github.com/gufo-org/gufo/pull/463), [#470](https://github.com/gufo-org/gufo/pull/470), [#485](https://github.com/gufo-org/gufo/pull/485)). | Preserve runtime `--prefill-chunk`. Correct dense/sparse boundaries before qualifying 4096-token chunks. Check full logits/IDs at boundaries and tails, restore and C1/C2/C4, then repeated matched PP/TG and memory. AR already exists in LIE; these optimize its execution. |
+| G6 | Reduced checkpoint copying and correct borrowed live frontiers ([#445](https://github.com/gufo-org/gufo/pull/445), [#476](https://github.com/gufo-org/gufo/pull/476)). | Audit equivalent lifetimes in LIE's own cache, then add asynchronous capture/borrowing where useful. Keep DS4-compatible state identity/serialization and optional SSD persistence; test cancellation, restore, eviction and buffer retirement. |
+| G7 | Seeded MTP replay, residual validity and catch-up boundaries ([#330](https://github.com/gufo-org/gufo/pull/330), [#485](https://github.com/gufo-org/gufo/pull/485)). | Extend owned state contracts for valid residuals, rewind and predictor catch-up. Qualify seeded RAM/SSD restart, rejection/rollback and AR/MTP transitions. The current AR-only task run cannot exercise this change. |
+
+G4/G5 share the chunk-boundary work; larger chunks must not be enabled merely
+because more scratch fits. The audited Gufo source retains **32 n-gram readers**;
+the PR's older 128-reader description is not the merged implementation. Pool
+size is a measured I/O policy, not a definition of reactive execution.
+
+Gufo's new cache framework still lists model adapters and the serving switchover
+as proposed at this pin. It is a design reference, not a production cache to
+copy into LIE. Decode PR #518 is outside the audited main. Neither its claimed
+gain nor upstream performance numbers qualify this Q2 composition.
+
+## Recorded implementation and qualification history
+
+The following entries retain their checkpoint-specific status and old queue
+numbers. The current queue is the roadmap above.
+
+The current correction branch also replaces the Qwen-specific reasoning stream
+decoder with a [model-declared C17 format](reference/ABI.md#model-declared-reasoning-format).
+Opening, channel-close and full forced-suffix strings are owned by the model
+module and copied into the shared core. CPU/sanitizer and pristine-renderer
+checks pass; this local extraction does not alter the frozen r9 GPU binary or
+qualify an additional model family.
+
+The correction branch `feature/sampling-penalties` now passes selected original
+Q2 C1 core/cache/state and HTTP gates on `.157`. Completing the model-declared
+reasoning suffix turns the selected long malformed replay into a response
+accepted by Harbor. Optional DRY removes the observed exact loops in that replay;
+default sampling is unchanged. [Results and limits](development/CORE19-FAILURES.md#reasoning-close-repair-and-remaining-empty-replies--october-10).
+The next gates are premature-EOS controls separating physical token spelling
+from prefill boundaries, unchanged Mini task qualification, and optimized-provider
+C2/C4 parity. The branch is not merged or published by this qualification.
+
+The earlier implementation and qualification history follows.
 
 The October 9 [reactive completion plan](INFERENCE-REACTIVE.md#completion-plan--source-audit-of-develop-october-9-2026)
 turns the internal-forward investigation into ordered slices: completion
@@ -70,6 +285,8 @@ retains reproductions, source identities and actual exits.
 | AUD-03 / P2 | README and Usage described a 4,096-token output ceiling, contradicting this branch's 16,384 default and configurable generation policy. | Reconcile current prose with the runtime default, configurable cap and `/v1/models`; preserve historical benchmark configurations. | **Documentation corrected.** Historical profiles remain unchanged. |
 | AUD-04 / P1 | Harbor/Terminus handles length results by recursive `_query_llm` calls inside one agent episode, with no dedicated recovery bound. The offline fixture admits five truncations plus STOP in one query; only the successful request duration is retained. | Bound iterative recovery by attempts, cumulative tokens and deadline; record every received attempt and preserve cancellation. Verify that episode/retry limits cannot be bypassed by internal recovery. | **Optional private-copy iterative patch; synthetic and installed-SDK loopback bounds/cancellation checks pass.** Full original-model task qualification remains open. |
 | AUD-05 / P2 | The retained Harbor Responses path reads only message `output_text` and leaves `reasoning_content=None`, dropping reasoning items from its returned response. | Preserve typed reasoning outputs, usage and incomplete status; verify supported item forms and history round trips. | **Optional local typed-item patch; synthetic complete/incomplete checks pass.** Full SDK/history integration remains open; the completed benchmark uses Chat. |
+| AUD-06 / P2 | In original Mini r7, job 30 closes reasoning and emits only two newlines. Byte presence alone does not identify a usable answer. | Keep `has_answer`; add the distinct core whitespace observation to API/stdout/Prometheus. Cover split bytes, MTP bursts, empty/nonblank/UTF-8 answers and stop filtering. | **Implemented in completion ABI 2; seven focused normal/sanitizer controls pass.** Observation only; this does not repair premature EOS. |
+| AUD-07 / P1 | An inherited server reasoning budget larger than a short request's output limit made the request invalid before inference. | Treat the inherited budget as a ceiling: cap it below the resolved output limit, or disable forced closing when the marker and an answer token cannot fit. Keep explicit client-budget refusal. | **Implemented; focused normal/sanitizer controls pass.** Preserves explicit zero and admission-time policy. |
 
 The text-prefix tokenization difference remains a separate diagnostic variable,
 not a confirmed Q2 numerical bug. Its matched physical-input comparison is
@@ -1022,7 +1239,7 @@ The earlier MTP and vision branches were integrated from `7d85b2f` and
 `806a790`. The shared contracts remain model-neutral; only the explicitly
 recorded Qwen numerical binding is qualified.
 
-These limits describe the evidence already collected. The numbered queue above
+These limits describe the evidence already collected. The [current roadmap](#current-roadmap)
 defines this thread's tasks; this table does not assign additional broad campaigns.
 
 | Component | Implementation and recorded evidence | Recorded qualification limits |

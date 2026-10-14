@@ -1,0 +1,29 @@
+{
+  "run_id": "qwen38-sp18-c1-longwalk-20261014-r14",
+  "host": "192.168.5.158",
+  "purpose": "SP18 six-frontier actual-token C1 long-context curve and native graph export; no C2 claim",
+  "model_stat_dev_ino_size": [
+    66306,
+    34742053,
+    147207127040
+  ],
+  "source_capsule": "qwen38-sp17-core-bench-20261014-r13",
+  "binary_sha256": "9af06bac4b6bdbf5c2c2bc275f0fd4983f3180297f39c260d2f41c1c5ee2eedd",
+  "check_sh_sha256": "6dfcf88a88531eb6a84378501812fcbd6002f02eea3c6b8ca09b7bd94fcc0406",
+  "window_py_sha256": "1ea8998bcea88d54aaf710e74ec4bdc618ba48d57ead58604bdb07de46426825",
+  "corpus_sha256": "6c613b22e4e44e5dfdeb76d81b6bc61b3de3a6714d83542c7fc6b9080761e8ab",
+  "frontiers": [
+    8192,
+    16384,
+    32768,
+    65536,
+    131072,
+    262015
+  ],
+  "context_capacity": 262144,
+  "chunk": 2048,
+  "output_tokens": 128,
+  "thermal_profile": "fan-controller-firmware-margin-v1",
+  "lease": "fresh original exclusive .158 coordination/gpu.lock held by spark-container.py",
+  "no_157_or_156_use": true
+}

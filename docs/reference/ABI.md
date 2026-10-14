@@ -54,6 +54,306 @@ and EOS-ignore remain unsupported. Optional async, vision, steering, state
 transfer and forced-reasoning APIs refuse. See [GLM53 integration](../GLM53-CORE-INTEGRATION.md).
 
 
+## Owner preparation ABI 3
+
+`lie/preparation.h` adds an optional capability queried once on the inference
+owner. A supported provider supplies a borrowed completion fd and bounded,
+nonblocking submit/ready/bind/release/progress callbacks. ABI 2 added an optional
+copied accounting snapshot (info ABI 1). ABI 3 adds an optional one-chunk
+lookahead callback; rebuild providers and clients together.
+Submit copies the
+physical prefix and binds a unique ticket to its sequence generation and
+frontier. Bind must reject stale input. No callback performs numerical forward.
+Unsupported providers preserve their synchronous path; no fake asynchronous
+wrapper or thread per request is introduced.
+
+The core freezes a chunk between submission and its completed prefill. It can
+dispatch another ready job while that ticket waits. Steering and further
+sequence mutations wait until the current chunk has completed. Preparation
+completion joins the existing owner poll set. Progress drains the notification
+before inspecting the authoritative queue, including discarded reads.
+Release detaches all sequence/input pointers before sequence destruction;
+retained I/O buffers outlive cancellation. The core drains outstanding I/O
+before model close and reports late read failures.
+
+After the current chunk becomes ready, the core may hint the known next chunk
+before numerical prefill. The same bounded provider pool retains copied data;
+no second numerical owner is created. The core skips a hint across an immediate
+cache/steering boundary or when a peer is waiting to prepare its current chunk.
+An ordinary later submit promotes only an exact frontier/history/token match
+after successful parent consumption and release. Capacity refusal declines
+the optional hint; other callback errors propagate. An accepted read's failure
+is never hidden by falling back to synchronous I/O.
+
+Nonconsumed parent release, sequence mutation and close discard dependent hints.
+Already-issued reads still drain independently, and progress/accounting include
+their storage even before the core owns a demanded ticket. A hint is not another
+timed prefill phase: the next phase starts on demand/promotion. Its earlier I/O
+may overlap the current phase and appears in the separate observed-wait counters.
+The [lookahead host controls](../development/validation/qwen-lookahead-host-2026-10-10.json)
+check promotion, boundaries, peer priority, cancellation and no double-counted
+overlap. These are CPU lifecycle controls, not original-model qualification.
+
+The [CPU receipt](../development/validation/core-preparation-host-2026-10-10.json)
+covers both scheduler policies, C2 peer progress, C4 overlap accounting,
+capacity, changing chunk defaults, cancellation, shutdown and late I/O errors.
+These are synthetic ownership controls, not numerical C2/C4 qualification.
+The Qwen binding below now implements this capability when state access,
+DS4-format runtime state and the C17 row reader are enabled and the complete
+prefill reservation fits its bounded reader/stage. It returns `LIE_UNSUPPORTED`
+before admission for unsupported geometry; accepted work never silently falls
+back to unprepared rows. Bounded next-chunk hints are implemented; asynchronous
+GPU completion remains separate. The original-model gate has not run for this binding.
+
+### Qwen preparation ABI 1
+
+`lie/qwen_preparation.h` owns a registry of at most 64 live sequence identities
+and four plan metadata slots; the borrowed stage defaults to two storage slots.
+Model/sequence/generation/revision keys contain no session addresses. Every
+mutation outside a selected prefill invalidates the revision; restore also
+advances generation. Stale copied identities cannot submit new work or close
+another sequence. IDs are never recycled during the model lifetime.
+
+Submit retains the next chunk's exact physical token IDs, actual n-gram history
+and expected tail. Select checks frontier/history; match checks the physical
+IDs again immediately before forward, even when different IDs hash to the same
+rows. Confirm checks the completed frontier/history and consumed stage ticket
+before advancing the revision. Numerical execution and history updates remain
+in the existing executor. The thin private binding borrows those values and
+does not implement scheduling or forward policy.
+
+The additive lookahead function checks the ready parent's physical IDs, derives
+the next history from its expected tail and reserves revision + 1. At most one
+future plan per sequence is allowed. It has no public demanded ticket until
+the next submit promotes it; speculative planning never publishes a live
+revision. A mismatched history, token or frontier is rejected, including row-hash
+collisions. Releasing an unconsumed parent also discards its dependent plan.
+
+Preparation owns at most 8 MiB by default for registry/plans/token copies and
+transient row IDs. Stage storage defaults to 64 MiB including IDs/F32 and pool
+metadata; reader storage is separate. Admission checks the empty reader's ID,
+transient hash and output limits too. Occupied capacity defers admission; an
+allocation failure on an empty, admitted pool is an error, not an endless wait.
+Release drops token/history borrows immediately. Discarded metadata and buffers
+remain charged until actual read completion, even after sequence close.
+
+`lie_core_preparation_snapshot` returns the owner's copied counters under the
+core gate; callers never enter the executor. The same copy feeds HTTP,
+Prometheus, stdout and `synapse-lie-bench --suite core`. See the
+[metrics contract](METRICS.md#prepared-row-accounting) and
+[host qualification](../development/validation/qwen-preparation-host-2026-10-10.json).
+These CPU checks cover the real row consumer and lifecycle rules, not model
+continuation, GPU faults, C2 numerical parity or throughput gains.
+
+## Row preparation ABI 1
+
+`lie/row_reader.h` is a model-neutral C17 component shared by the core and the
+transitional provider. It owns a reopened regular-file descriptor, encoded-row
+cache, resident I/O pool and at most eight outstanding tickets. The file's
+backing bytes must remain immutable for its lifetime. Defaults are two tickets,
+8 MiB encoded cache, at most 32 readers bounded by online CPUs, 64 MiB owned
+allocations and 128 MiB borrowed output. Owned accounting excludes thread
+stacks and caller allocations. The Qwen binding expands the row/output limits
+to cover the core's complete 32,768-token chunk bound, retaining bounded owned
+metadata. It preserves one outstanding gather at its compatibility boundary.
+
+Submission copies physical row IDs and borrows disjoint F32 output spans.
+Tickets bind reader instance, slot and generation; caller tags identify retained
+plans. Prefetch cannot occupy the last free admission slot. Demand reads take
+priority over queued prefetch; already issued kernel reads are not preempted.
+Small cache hits avoid I/O-pool wakeups. There is no per-request thread creation,
+CPU model forward, network dependency or HTTP-specific policy.
+
+An eventfd signals completion; it is a borrowed descriptor and notifications
+may coalesce. Drain it before scanning authoritative tickets. `collect` never
+waits for I/O; `wait` is an explicitly blocking compatibility join. A successful
+collection returns a completion whose status must also be checked. I/O errors
+include `errno`; partial output is invalid. Pending/stale collection preserves
+the completion struct. Float output may be partially written while pending and
+must not be inspected or reused. Cancellation alone never releases this borrow.
+Collection is exactly once; reused/foreign-reader tickets refuse. Destruction
+requires no concurrent API callers, cancels queued work and joins only owned
+readers before retiring storage. An issued kernel read can delay destruction.
+
+Collection ends only the I/O borrow. A GPU consumer must separately retain its
+buffer until its own completion. This module does not yet bind sequence restore,
+model identity or GPU completion to the core scheduler. Its counters describe
+I/O resources, not PP/TG; the existing completed-work ledger stays authoritative.
+
+`lie/qwen_ngram.h` ABI 1 plans immutable `[token][head]` rows from physical IDs
+and newest-first history. The EOS cut and unsigned 64-bit wrapping hash match
+the pinned Qwen behavior. Planning does not mutate live history; an explicit
+tail output permits later commit. Refusal preserves row and tail outputs.
+BF16/IQ4_NL row expansion is additive to `lie/weight_decode.h` ABI 1; existing
+F16/Q8-to-BF16 entry points retain their finite-input contract.
+
+`LIE_C17_ROW_READER=ON` selects the C implementation in the private provider.
+OFF preserves the independent original path. Private `NgramTable` layout changes;
+rebuild all provider and consumer archives together. Build receipts bind this
+selection and every owned input; the Gufo reference requires an OFF row reader
+and OFF sampler. Execution/request/event ABIs and persisted KV bytes do not
+change. [CPU qualification](../development/validation/ngram-reader-host-2026-10-10.json)
+is separate from original-weight and performance acceptance.
+
+### Retained row staging ABI 1
+
+`lie/row_stage.h` owns copied row IDs and F32 staging independently of the
+numerical executor's reused buffer. It is single-owner C17 code; only its
+borrowed reader uses I/O threads. Defaults reserve two plans within 64 MiB,
+including pool metadata. Reader capacity must be at least `slots + 1`, leaving
+an independent demand slot. The Qwen binding configures three reader tickets
+without increasing its worker count. Its reader output budget covers the
+maximum normal gather plus staging; allocated stage memory remains separately
+bounded. Byte counters are reservation accounting, not process RSS; the peak
+includes allocation attempts that later refuse.
+
+A copied key binds model, sequence, generation, plan revision and absolute
+begin/end positions. Claim also compares every actual row ID. Key fields are
+caller-supplied; the integration must derive them from authoritative state and
+invalidate generation on restore/reset. This module alone does not observe
+sequence mutation. The stage ticket is exclusively owned by the pool; callers
+must not collect or cancel it directly through the low-level reader. Poll
+collects I/O once but retains ready storage. Claim returns a read-only loan;
+release is required only after every consumer, including any device consumer,
+has retired. A discarded pending plan becomes stale immediately, while its
+storage remains charged until `reap` observes completion. I/O failure is still
+reported after cancellation. Destroy performs a final blocking drain and must
+precede destruction of the reader.
+
+The private Qwen `NgramTable` now has owner-only staging/bind/unbind entries.
+After an explicit selection, `StartRead` validates and copies the prepared rows
+into the existing pinned, graph-visible buffer. It refuses a mismatched key or
+row list; there is no automatic fallback after selection. `WaitRead` retires
+that CPU staging claim. This preserves the old numerical staging address and
+adds a host copy whose model cost remains unmeasured. The normal unselected
+read path remains available. CPU tests exercise both paths and the pristine
+control. The core now submits/selects the current chunk, polls this completion
+fd and derives generation keys through the Qwen preparation registry above.
+It can also hint the next known chunk through that registry. Full-model
+continuation and performance remain separate gates.
+
+## Model-declared reasoning format
+
+`lie/reasoning_format.h` ABI **1** declares three bounded UTF-8 strings:
+`open_text`, `close_marker` and `close_text`. The first belongs to prompt/history
+rendering; the second ends the first active reasoning frame; the third is the
+entire forced sequence, including leading bytes and answer separators. For Qwen
+these are `<think>\n`, `</think>` and `\n</think>\n\n`. Other model modules supply
+their own immutable description. An empty forced suffix allows natural framing
+but does not authorize budget-forced closure. An unsupported description has
+all three strings empty. Marker/opening bounds are 64 bytes; the full suffix is
+bounded at 256 bytes. An enabled full suffix must contain the channel marker.
+
+The additive owner-only `lie_model_get_reasoning_format` query runs once during
+model loading, without forward computation. The core validates and publishes
+the copied description with READY, then copies it into each admitted job. The
+physical usage decoder and semantic-event decoder consume the same immutable
+format. Unsupported thinking requests refuse; explicitly thinking-OFF and raw
+token/text requests do not interpret markers. A malformed provider description
+fails model readiness. Provider calls remain on the device owner.
+
+When a reasoning budget is requested, the core checks that the complete
+provider-declared token sequence contains no stop token and decodes to exactly
+`close_text`, before sequence creation or prefill. The existing one-token
+reactive forced-decode path, cancellation and credits remain authoritative.
+Separators after the first close marker belong to answer usage. The Qwen
+renderer and provider share `lie_qwen_reasoning_format`, preserving normal
+prompt bytes; no format lookup, allocation or provider call is added per token.
+
+The stream decoder moves from `src/models/qwen_reasoning.c` to shared
+`src/reasoning.c`. Decoder ABI **2** expands its copied marker/pending storage
+and replaces the old initializer with `lie_reasoning_decoder_init_format`.
+Rebuild users of `lie/reasoning.h` and all core/provider source consumers;
+the new symbol prevents an old two-argument initializer from binding silently.
+Executor/request/generation/event layouts and their versions are unchanged.
+Invalid initialization and short-buffer refusals preserve decoder state.
+
+`lie_composition_reasoning_marker` lets model providers construct the C17
+reasoning-to-answer grammar with their declared marker. Construction copies
+the marker into the automaton. Admission and transition/candidate work buffers
+share `LIE_COMPOSITION_MARKER_BYTES` (64). The long-marker
+[sanitizer regression](../development/validation/reasoning-marker-bounds-host-2026-10-10.json)
+covers the old 11-byte boundary, the maximum and bounded-work retirement.
+The original composition entry point and the
+transitional Qwen `WithReasoning` binding retain their Qwen spelling; new model
+bindings must use the marker-aware entry point and include marker identity in
+any grammar cache key. The complete chat/tool renderer is still a model-family
+component. This contract covers one reasoning frame already opened by the
+prepared prompt, not arbitrary Jinja, nested/reopened frames or token-only
+channel protocols. Those formats must not claim this capability silently.
+
+Model declarations are immutable for a core lifetime; there is no HTTP or
+runtime file override. A provider adding configurable templates must bind the
+format to its state/cache identity before enabling reuse. DS4KVC wire framing
+and the current Qwen numerical cache identity are unchanged.
+
+## Model-selected history ordering
+
+`lie_chat_render_order` adds an allocation-free C17 rendering view without
+changing message, generation or executor layouts. A model explicitly selects
+chronological tool correlation or stable leading-system ordering. Qwen selects
+the latter. Returned indices always address the original message/detail/media
+arrays; input storage is not mutated. Capacity, unknown policy and invalid
+history refuse atomically. The existing `lie_chat_tool_result_order` entry point
+retains its chronological semantics.
+
+Chat/Responses admit system/developer updates between pending tool results.
+Responses also keeps reasoning and parallel function-call items together across
+those updates. User/assistant interruptions and incomplete result groups still
+refuse. The renderer, rather than the transport or scheduler, selects the final
+model order. Future model modules can retain their own ordering rules.
+
+## Repetition and DRY controls
+
+Generation ABI **4**, core request ABI **11**, generation-policy ABI **3** and
+dense/ranked sampler ABIs **2** append repetition/DRY state and controls.
+Executor ABI 5 and event ABI 3 remain unchanged. Recompile source consumers and
+providers together; old generation/request structures are refused before their
+new fields are accessed. The DS4KVC wire format and numerical KV identity are
+unchanged.
+
+`lie/penalties.h` owns fixed-size options and inline breaker strings. `set` bits
+select overrides; an all-zero object inherits neutral defaults. Initialize a
+policy before setting it. Admission snapshots policy, resolves request overrides
+and copies every string. Frequency/presence bits distinguish explicit zero from
+an omitted value; existing direct callers with nonzero generation values still
+override defaults. Changes to a core policy affect later admissions only.
+HTTP is a projection of these same controls, with no network-owned sampler state.
+
+`top_p` admits finite values in `[0,1]` throughout request admission, the adapter
+and both transitional sampler arms. Zero keeps the highest-ranked `min_keep`
+candidates (at least one); it does not disable the filter. HTTP checks the parsed
+double before provider float conversion. Standard optional `temperature`,
+`top_p`, `seed`, frequency and presence controls accept null as omission; a null
+penalty does not set an override bit. LIE extensions retain their explicit type
+requirements. The wire seed range remains `0..INT64_MAX`; `-1` is the internal
+default sentinel, so negative OpenAI seeds are still outside this contract.
+
+The C17 sampler merges sorted sparse penalty counts during each ascending scan.
+An unadjusted 64-token block may be skipped only when its finite maximum cannot
+improve the retained candidate; blocks with penalties, bias or DRY still execute
+their full checks. RNG, normalization order, tie rules and error semantics remain
+covered by the [host parity receipt](../development/validation/gufo-functional-host-2026-10-10.json).
+
+`lie/dry.h` ABI 1 owns bounded token history, reverse-Z scratch, compiled breaker
+records and per-token penalties. It accepts prompt and committed generated IDs,
+checks IDs before history mutation, allocates no memory per accepted token and
+deep-clones speculative state. The provider rebuilds prompt history on prefix
+restore instead of persisting sampler state in KV. Grammar masks remain binding;
+dense/compact selection and reported logprobs consume the same adjusted logits.
+Disabled DRY allocates no state and leaves existing numerical paths selected.
+
+The transitional adapter caches one immutable compiled breaker table per model,
+with at most 8 MiB of requested record capacity, and limits each DRY state to
+32 MiB of requested object/array/record bytes. Allocator metadata, tokenizer
+scratch, transient realloc/copy storage and concurrent speculative copies are
+outside those per-object limits; these are not a process-wide memory ceiling or
+the KV retention budget. Invalid controls and allocation refusal do not mutate
+another sequence. C17-sampler OFF refuses enabled DRY rather than ignoring it.
+
+The algorithm/reference pin, neutral defaults, history differences and pending
+GPU gates are recorded in [C17 sampling](../development/C17-SAMPLING.md#dry-and-repetition-controls).
+
 ## C17 sequence admission and completed frontiers
 
 `lie/sequence_policy.h` adds an allocation-free, owner-only policy library.
@@ -63,6 +363,14 @@ IDs, context, chunk size, validity and cancellation before submission. Batch
 admission verifies every row, duplicate handles, model identity, output budgets
 and forced-token reservations before atomically publishing the active row map.
 Cancelled rows retain their cohort identity but consume no dispatch slot.
+
+`lie_sequence_check_prefill_complete` checks the returned cumulative position,
+retained token count, model/sequence identity, context, vocabulary and valid
+non-stopped frontier. A malformed frontier is a backend failure, even if the
+operation was also cancelled; a valid completed cancellation returns CANCELLED.
+The transitional provider calls it after numerical synchronization and before
+completion publication. No-op synchronization of an exactly restored prefix is
+allowed. The caller still owns the snapshots and all provider storage.
 
 Completed AR/MTP output is checked for token range, reserved output, stop flags
 and exact position advancement before publication. Capacity arithmetic cannot
@@ -75,7 +383,7 @@ This is a control extraction. Gufo still owns session storage, forward execution
 and numerical synchronization. No async completion, kernel change, C2 parity
 repair or GPU-performance improvement is claimed by these CPU checks.
 
-## Completion observation ABI 1
+## Completion observation ABI 2
 
 `lie_job_completion_info` and `lie_completion_info` are additive tagged C17
 snapshots, initialized with their corresponding `_init` functions. Invalid
@@ -83,6 +391,10 @@ destinations remain unchanged. The per-job snapshot is final at retirement;
 its lifetime follows the retained job, independently of provider destruction.
 The core retains one latest job and aggregate counters for all jobs. These
 describe physical retirement, not subsequent consumer-side validation.
+Completion ABI 2 adds `answer_whitespace_only` and the `whitespace_only`
+natural-stop counter. Recompile callers; ABI 1 destinations are refused without
+mutation. `has_answer` still means byte presence. Only the six ASCII whitespace
+bytes count as whitespace; UTF-8 bytes remain content. No output is removed.
 
 `lie_sequence_terminal_token` is an owner-only additive provider query. It
 returns the actually selected terminal ID, or -1 when none was observed.
@@ -93,7 +405,7 @@ the target stop predicate in both prepare and verification paths; a bounded
 scoped mapping keeps scalar/batch/MTP rows separate without changing selection.
 Its header and exact edit recipe are part of provider build provenance.
 
-Completion observations and [prefill diagnostics ABI 2](METRICS.md#optional-pipeline-diagnostics)
+Completion observations and [prefill diagnostics ABI 3](METRICS.md#optional-pipeline-diagnostics)
 have CPU fixture/sanitizer coverage. Original-weight observation and overhead
 still require qualification; they are not repairs for Q2 numerical drift.
 
@@ -121,7 +433,7 @@ Diagnostic replay cannot infer the original ID sequence from normalized text.
 
 ## Reasoning and generation policy
 
-Executor ABI **5**, core request ABI **10** and event ABI **3** require providers
+Executor ABI **5**, core request ABI **11** and event ABI **3** require providers
 and clients to be recompiled together. `lie_chat_template.reasoning` contains
 thinking mode, effort and history policy; assistant-only
 `lie_chat_details.reasoning_content` is copied at admission. Core/job snapshots
@@ -143,7 +455,8 @@ reasoning separate from final answers/tools and credit accounting.
 
 ## Reasoning budget and generation policy ABI 2
 
-Generation policy ABI **2** adds `reasoning.budget_tokens` and `budget_set`.
+Generation policy ABI **2** introduced `reasoning.budget_tokens` and `budget_set`;
+current ABI **3** also includes the penalty defaults described above.
 Zero disables forced closure. Requests inherit the captured core budget unless
 `budget_set=1` explicitly selects their value, including zero. Positive budgets
 require thinking ON and a chat request; they are counted in accepted tokens,
@@ -156,18 +469,25 @@ there is no HTTP-specific marker injection. On the existing reactive owner,
 `lie_sequence_force_next_token` replaces only the next draw. A forced dispatch
 has a one-token budget and advances actual inference, grammar, sampler history
 and KV/state. The core verifies the accepted ID before publication. MTP bursts
-are bounded before the close and resume after it. Cancellation and consumer
+are bounded before the close and resume after the entire declared sequence,
+including any answer separator after `</think>`. The parser closing the
+reasoning frame does not discard the remaining forced IDs. The Qwen provider
+tokenizes the owned renderer's `\n</think>\n\n` sequence; the core contains no
+Qwen-specific token IDs. Cancellation and consumer
 credits retain their normal contracts; no extra worker is created.
 
-Forced tokens count once within output/reasoning and throughput, and additionally
-in `forced_reasoning_tokens`. Their constrained logprob is zero. Job
+Forced tokens count once within output and throughput, and additionally in
+`forced_reasoning_tokens`. Only tokens accepted while the reasoning frame is
+open also count toward reasoning; post-close separators belong to the answer.
+The cap reserves the complete sequence, so the reasoning count can finish below
+the cap by the number of post-close tokens. Their constrained logprob is zero. Job
 `reasoning_token_limit` reports the resolved cap, zero when disabled.
 The disabled path makes neither provider call. Natural EOS before the cap
 still ends the response; budgeting does not guarantee a valid answer.
 DS4KVC framing and persisted model state do not change. CPU fixtures and masked
 adapter compilation do not qualify original-weight AR/MTP/cache quality.
 
-## Diagnostic ABI 1 and retained output capacity
+## Diagnostic ABI 3 and retained output capacity
 
 `lie/diagnostics.h` defines an additive tagged snapshot, independent of the
 executor/request ABIs. `lie_core_diagnostics_enable` is default-off and refuses
@@ -184,32 +504,47 @@ charges the actual admitted job and journal atomically. Failure leaves the
 record, quota and caller's job reference intact. HTTP's earlier explicit budget
 resolution remains supported. Stored request AUTO semantics are preserved.
 
-## Throughput ABI 1
+## Throughput ABI 2
 
 `lie/throughput.h` is an additive C17 observation contract. Initialize
 `lie_throughput_info` before `lie_core_throughput_snapshot`; invalid tags, sizes
 or pointers refuse without changing output. The borrowed core must remain alive
 through the call. Its existing gate serializes completed updates and snapshot
-copying; a snapshot never waits for or includes an in-flight executor result.
-No existing core/job, executor or checkpoint layout changes.
+copying; a snapshot never waits for an executor or I/O result. Phase records now
+include `scope` and `active`. Diagnostics ABI 3 embeds the updated phase type;
+`lie_job_info` appends `prefill_timing_scope`. Rebuild static clients together.
+Execution/request/checkpoint layouts and persisted cache bytes are unchanged.
+
+`LIE_TIMING_EXECUTOR_CALLS` retains the existing completed-call clock.
+`LIE_TIMING_PREPARED_PHASES` measures accepted preparation through completed
+prefill or job cancellation, including I/O wait and ready dispatch delay. The
+core publishes the interval union once a whole overlapping cohort closes;
+rates are unavailable while `active` is nonzero. Completed cohort counters stay
+visible. Job timings retain individual elapsed intervals and cannot be summed
+for core throughput. I/O buffer draining after job cancellation is a lifetime
+obligation, not confirmed prefill work. Serial call diagnostics retain their
+own boundaries and never include the overlapping phase union.
 
 `lie_throughput_rate` is the shared API/stdout arithmetic: `chunk=false` selects
 the core-lifetime weighted mean, `true` selects the current service interval.
 Unavailable rates return false and leave the output double unchanged. The
-ledger reads no additional inference clock, allocates no per-token storage and
-creates no thread. Counters saturate; validity identifies overflow, invalid
+ledger uses the same monotonic source, allocates no per-token storage and
+creates no thread. Unsupported providers take the original timing path without
+additional clock samples. Counters saturate; validity identifies overflow, invalid
 clocks or unknown work from failed calls. A failed/unknown interval permanently
 invalidates that phase's rates for this core instance. Raw counts remain visible.
 See [measurement semantics](METRICS.md#shared-core-throughput).
 
-## Qwen text rendering ABI 1
+## Qwen text rendering ABI 2
 
 `lie/qwen_chat.h` is an additive, transport-independent C17 model component.
 Initialize `lie_qwen_chat_options` with its initializer; the tagged layout and
 configured context (1 through 1,048,576 tokens) must be valid. The renderer
 borrows immutable normalized messages/tools and applies the existing C17
 tool-result correlation. It preserves Qwen thinking ON/OFF, effort and assistant history,
-Unicode stripping, strict-function JSON guidance and generation prefix.
+Unicode stripping and generation prefix. The `tool_format` member defaults to
+AUTO and uses the shared tool policy below; JSON explicitly selects compatibility
+guidance. Rebuild renderer consumers for the new tagged options layout.
 It is a native family renderer, not a general Jinja interpreter or tokenizer.
 
 `lie_qwen_chat_render` measures before writing. `LIE_BUFFER_SMALL` reports the
@@ -226,8 +561,95 @@ The adapter selects this text path with default-ON `LIE_C17_CHAT_TEMPLATE`; OFF
 retains the original control. GGUF recognition, tokenization, image rendering,
 model/session state and numerical execution remain provider responsibilities.
 The CPU pristine-reference check qualifies bytes/refusals only. Existing
-renderer options ABI remains 1. The reasoning increment above changes executor,
+renderer options ABI is 2. This increment does not change executor or request
+layouts. The separate reasoning increment above changes executor,
 request and snapshot layouts; persisted DS4KVC framing remains unchanged.
+
+### Shared tool format policy ABI 1
+
+`lie/tool_format.h` supplies initialized, tagged `lie_tool_format_plan` values.
+`lie_tool_format_select` borrows immutable normalized tools, validates bounded
+definitions and records strictness for up to 128 tools. The core uses this
+decision for required/strict admission; the renderer and sampler pass the same
+model syntax and preference to choose their format. Refusals preserve the plan.
+There is no global state, model access, worker creation or grammar compilation.
+
+AUTO chooses native only for entirely strict lists with representable direct
+object schemas. Other strict shapes use the full JSON schema compiler, without
+relaxing validation. `lie_schema_frontend_native_shape` is a representability
+probe, not schema validation; the selected compiler remains authoritative and
+may refuse an invalid or unsupported schema. Explicit NATIVE refuses rather
+than falling back. The compatibility sampler switch forces JSON in rendering
+and generation together, including the legacy/image renderer binding.
+
+Current semantic output/history strings are NUL-free. A schema containing
+decoded U+0000 in a key or string value now refuses before core queue admission
+(`lie_core_submit` returns its existing invalid-input code 3, leaving the job
+NULL). The shared selector/renderer reports `LIE_UNSUPPORTED` with
+`tool schema contains unsupported U+0000`, preserving output buffers/plans.
+This includes nested const/enum/definition values and every syntax preference;
+literal backslash-u0000 text is unaffected. The bounded scan adds no allocation
+or thread. Generic C17 JSON and grammar primitives retain their wider domain.
+
+This is an early refusal of known unrepresentable schema text, not complete
+NUL support. Generic string schemas can still allow such output; final semantic
+validation continues to reject it. End-to-end support requires length-aware
+output values, tool history and transport validation together. The
+[CPU receipt](../development/validation/schema-nul-admission-host-2026-10-10.json)
+covers current admission and unchanged ordinary tool behavior; no model
+qualification or performance claim follows from it.
+
+Required/named non-strict tools use a JSON object grammar for their arguments,
+with a constrained envelope/name and mandatory final argument validation.
+Mixed lists retain exact strict constraints for their strict members. Optional
+non-strict text requests remain unconstrained. Named selection filters the tool
+list before both formatting and sampling. This adds no CLI format switch or
+persisted cache layout; [CPU round trips and limitations](../development/validation/native-tool-format-host-2026-10-10.json)
+do not establish original-model quality or performance.
+
+### Literal content and typed cache continuation
+
+The additive `lie_qwen_chat_render_spans` entry point returns the same bytes and
+ordered `lie_prompt_span` ranges. Client/system text, retained reasoning, tool
+results, serialized definitions, names and argument values are literal;
+template delimiters and generated instructions are framing. `BUFFER_SMALL`
+reports both byte and span counts without writing either buffer. Other refusals
+preserve both counts. Input, output and count storage must be disjoint and
+immutable throughout the measuring/writing passes. Empty content emits no span.
+
+`lie/prompt.h` supplies the model-neutral ABI1 planner. A tagged description
+borrows the rendered bytes, sorted nonoverlapping content ranges and actual
+special spellings from the model vocabulary. Its `[begin,end)` plan uses absolute
+offsets. Only content spans containing a complete spelling in that range are
+split and encoded without special matching. Unaffected content stays attached
+to framing, retaining BPE boundary merges when later history adds literal
+markers. Empty ranges return no segments; no segment adds BOS/EOS. Limits are
+65,536 spans, 4,096 special spellings and 1,024 bytes per spelling. Invalid
+descriptions leave destinations unchanged; a short segment buffer updates only
+the required count. The planner allocates nothing and performs no model or I/O
+operation. The adapter copies vocabulary spellings once per model owner.
+
+Two additive executor functions support typed cache rebasing:
+`lie_model_token_is_control` classifies all tokenizer control IDs, not only stop
+IDs; `lie_model_tokenize_literal` disables control matching and adds no BOS/EOS.
+They follow the existing owner-only tokenizer contracts. Providers must export
+these symbols when rebuilt with the core; unavailable providers return
+`LIE_UNSUPPORTED`. No existing struct layout or persisted cache format changes.
+
+The shared core first accepts an exact physical prefix without extra metadata
+reads. When BPE segmentation differs, it compares decoded prefix bytes and each
+control ID's byte range against the prepared prompt. The suffix's complete
+physical IDs are copied. A cut inside an ordinary token encodes only that
+token's remaining literal bytes, then verifies round-trip bytes and absence of
+control IDs before publication. Incompatible/unknown framing refuses textual
+rebasing; ordinary physical prefix lookup remains available. An opaque custom
+text key cannot rewrite input unless it also matches the decoded prompt.
+This same policy applies to RAM and SSD. All temporary work is unpublished until
+validated, so a refused candidate leaves the physical prompt unchanged.
+
+The new literal handling applies to default-ON C17 text rendering. The original
+OFF renderer and provider image path remain reference/qualification gaps. CPU
+tests with synthetic vocabulary do not qualify original-model IDs or speed.
 
 ## Scheduling and trace ABI 1
 
@@ -721,6 +1143,77 @@ identities; the adapter still projects templates and translates exceptions.
 Existing engine/sampler/grammar/state/HTTP
 layouts, DS4 framing and reactive worker contracts remain unchanged. See
 [host validation](../development/validation/c17-composition-host-2026-10-06.json).
+
+### Native tool grammar construction
+
+`lie/tool_syntax.h` ABI 2 declares bounded model syntax independently of HTTP
+and provider types. Its eight delimiters and reserved parameter marker are
+nonempty and at most 64 bytes each; construction copies their bytes. Rebuild
+consumers of the earlier declaration. `lie_qwen_tool_syntax()` supplies Qwen's
+data. The reserved marker must occur in the parameter's framing delimiter.
+Raw values exclude NUL and that marker, including occurrences crossing into framing.
+Typed JSON values may contain it inside quoted strings; the complete and
+streaming output parsers apply the same quote/escape-aware scan.
+The current contract describes one envelope per call; grouped envelopes and
+explicit string/type attributes need a further declaration rather than an
+implicit model-name condition. Native identifiers use the documented 128-byte
+ASCII subset.
+
+`lie_tool_syntax_key()` serializes the ABI and nine length-prefixed spellings
+into caller storage bounded by `LIE_TOOL_SYNTAX_KEY_BYTES` (589 bytes). Its
+identity is independent of addresses, padding and locale. Invalid declarations
+preserve both output destinations. This additive entry point leaves ABI 2
+layouts unchanged.
+
+`lie_schema_frontend_compile_parameters()` reuses the existing schema validator
+and publication/lifetime contracts. It supports direct closed object roots with
+at most 128 directly typed properties; nested JSON values retain the existing
+schema language. Strict mode still requires every property. Up to ten fields
+permit any order without duplicates; larger objects retain schema order. Root
+references/unions/finite objects and directly untyped/union/reference parameters
+refuse. Raw strings retain Unicode, length, pattern, format and filtered
+enum/const constraints, intersected with the delimiter's representable language.
+Finite strings containing NUL or containing/overlapping a delimiter or reserved marker refuse. Other schemas
+requiring reserved delimiters must remain on a separately validated format;
+this compiler does not promise a general emptiness proof for that intersection.
+The retained prompt describes the original schema, not a replacement chat
+template. A failed construction must be retired; outputs publish atomically.
+
+`lie_lexeme_delimited_create()` adds immutable `LIE_LEXEME_RAW_STRING` without
+changing existing ABI layouts. It retains a quoted-string predicate's policy,
+copies a delimiter, and consumes NUL-free literal UTF-8 plus the first complete delimiter.
+Its fixed 24-byte state holds the quoted-string state and pending delimiter
+length; quoted escapes are virtual input to the existing policy, never changes
+to argument text. Scalar limits count content only. DFA scratch and work limits
+remain in force. Canonicalization changes copied mask keys only. Predicates may
+outlive compiler/input storage through the existing retained table contract.
+The additive `lie_lexeme_delimited_excluding_create()` also copies an optional
+reserved spelling and packs its partial match into the same 24-byte state.
+Framing is excluded from content limits; a marker beginning in content and
+ending in framing is rejected before publication. The older constructor keeps
+its original delimiter-only behavior. See the
+[reserved-marker regression receipt](../development/validation/native-tool-reserved-markers-host-2026-10-10.json).
+
+`lie_composition_native_tools()` imports these native argument programs and
+model delimiters. Required mode permits only whitespace before a call;
+automatic mode permits preceding prose. After a call, only whitespace or an
+explicitly permitted parallel call is accepted. Filtering the tool list selects
+a named function. The normal reasoning composition wraps the result. Source
+programs/tables remain alive until their lexeme origins are retained; then the
+independent composition owns its tables and the caller owns its bound predicates.
+The existing JSON composition entry point is unchanged. The transitional
+provider selects these construction APIs through the shared format policy.
+See [host controls and limits](../development/validation/native-tool-grammar-host-2026-10-10.json).
+
+The private provider's `ToolParameters` and `WithNativeTools` factories project
+these C17 programs into the existing sampler. They retain compiled parameters
+and compositions in separate existing C17 caches keyed by complete syntax and
+strictness. Mixing JSON parameters or a different native syntax is refused.
+The private C++ handles do not implement schema policy, transitions or eviction.
+The [sampler fixture](../development/validation/native-tool-provider-host-2026-10-10.json)
+checks token masks, EOS, copied state and cache retirement. The format-policy
+round trips additionally cover rendering and complete/streamed output parsing.
+Original-model qualification remains pending; the admitted Mini runtime is frozen.
 
 `lie/grammar_cache.h` adds separate compiled-schema cache ABI 1: copied byte
 keys, bounded entries, opaque retained values and explicit release. Concurrent
@@ -1485,6 +1978,20 @@ fields mean `stop`. Current host checks do not qualify original-weight fixed
 TG128 or change the retained physical 1M failure.
 
 
+## State diagnostic terminal observations
+
+The `--suite state` JSONL stream additionally emits `first_frontier` once for
+each pair/arm, before its first sample: full-logit SHA-256, vocabulary size and
+up to eight descending raw logits with token IDs and `is_stop`. A provider
+without stop-token metadata reports JSON null, not false. Ties retain ascending
+token ID. `decode_stop` records pair, arm, step, completed position, emitted count,
+result token and the actual observed `terminal_token` (null if unavailable).
+Matched state arms compare terminal identity as well as full logits and tokens.
+An exact restored pair can legitimately stop immediately; parity is not an
+answer-quality verdict. Observations neither mask EOS nor modify sampling and
+their work is outside the measured prefill interval. These additive diagnostic
+events do not change the executor or persisted-state ABI.
+
 ## Optional C17 SSD store contract
 
 `lie/store.h` owns a versioned prefix file representation and one asynchronous
@@ -1560,6 +2067,27 @@ discarded them, with exact overlap checks against known native slices. Ordinary
 state, request and executor ABIs are unchanged. State layout helpers were moved
 unchanged to `state_layout.c` so offline mapping links without provider stubs.
 
+## Model metadata view ABI 1
+
+`lie/model_metadata.h` defines a borrowed, model-neutral lookup contract. The
+reader owns value storage; metadata validators may retain returned strings and
+array spans only until that validator call returns. `ABSENT` means the key does
+not exist; a present value of the wrong type must be returned as `OTHER`. The
+ABI adds no executor, state or request layout changes.
+
+`lie/qwen4exp_config.h` owns the Qwen geometry value descriptor and C17 parser.
+Its GGUF adapter copies bounded arrays into distinct stack spans for the full
+parse, then returns a self-contained config value. The Q2 pre-device admission
+API checks the pinned file before and after reading metadata, preserves the
+profile's exact context/RoPE/predictor/PLE constraints, and does not bind tensor
+weights or read tensor payload. `ple_rows` is the logical maximum head-range
+extent; `ple_table_rows` is the physical GGUF table row count including padding.
+The generic metadata parser leaves the physical count unset. The Antirez Q2
+adapter validates that logical ranges fit the physical table and uses the
+physical row count for GGUF tensor shape and SSD-table planning. Recompile Qwen
+catalog consumers after the descriptor's appended fields; existing executor
+and persisted-state ABIs remain unchanged.
+
 ## OpenAI generation and response records
 
 Generation ABI 3 retains ABI 2's bounded token bias and optional target
@@ -1592,3 +2120,721 @@ background; only that collector releases loans and grants confirmed-token
 credits. Stop-filtered probability copies omit hidden bytes while preserving
 physical token witnesses and token usage. Automatic truncation changes only the
 job-owned admission copy; the client retains the originally submitted history.
+
+## Qwen4Exp dense split-K workspace ABI
+
+The current descriptors and implementations compile/link together with
+CUDA13.0.88/SM121 on Spark. October12 cluster/numerical fixtures pass104 exact
+GPU cases and retained Q8/native comparisons. Original-model2K/8K outputs
+preserve the preceding checkpoint. Full original-reference/performance gates
+remain open; earlier compilation-only statements below describe prior states.
+
+The direct Q8_0 CUDA matmul is ABI 5. Its explicit `mode` selects
+`LIE_CUDA_QMM_DECODE` (0) or `LIE_CUDA_QMM_PREFILL` (1); other values reject.
+The optional `partials` loan, introduced in ABI4,
+provides F32 `[split_k, M, N]` storage for the shape-selected cross-CTA split-K
+path (up to 32 K slices); the operator reduces slices in ascending order into
+the requested F32 or BF16 output. A null span retains the standalone two/four
+warp-local split-K policy. Partial storage is caller-owned, aligned to four
+bytes, disjoint from inputs/output/status, and live through completion on the
+borrowed stream. The loan is optional decode scratch: prefill uses one unsplit
+K chain and neither requires nor writes it. The helper remains a conservative
+decode envelope. `lie_cuda_q8_0_mm_partial_bytes` reports its required capacity
+without inspecting a device or allocating memory.
+
+Qwen4Exp GDN ABI **4** appends `projection_fused` (0 or1). When enabled,
+qkv/z must be Q8_0 and beta/alpha matching Q8_0 or F32. All four raw spans must
+be exact and adjacent in that order, with no padding; validation refuses any
+type, extent, address, alignment or overlap mismatch before enqueue. Homogeneous
+Q8 uses one N16480/K2560 projection directly into `packed_projection`. The
+actual Q8/F32 model uses N16384 Q8 plus N96 native F32 projections and a two-plane
+pack. Zero retains four projections plus pack. The existing `projected` scratch
+remains reserved/validated. Stream, sticky status and state lifetimes are unchanged.
+Composite versions are recurrent layer9, decoder6, compute9 and graph-init2;
+rebuild all consumers together. Runtime ABI **4** appends `gdn_projection_fusion`
+(bit0 prefill, bit1 decode) and zero `reserved`. Phase binding follows explicit
+mode, including M1 prefill, after every graph bootstrap; choices are immutable.
+Workspace planning/binding reserves native pair partials even for a separate
+bootstrap, because later windows can select fusion in the other phase.
+
+`lie_cuda_weight_source_upload` loads exact original bytes into an exclusive
+caller-owned device slice without allocating, converting or taking a source
+loan. ReadAhead-backed sources refuse before I/O. The caller retains the owning
+allocation through actual stream retirement, including partial failure; the
+source never frees the slice. Post-I/O failure poisons the source. Qwen's opaque
+weight owner uses one raw parent per eligible GDN group; exact child views retain
+their original types/extents. Only the parent retires; failed retirement preserves
+it and all child views for retry. Resident bytes remain the original tensor sum;
+added metadata and partial scratch are budgeted. Host contracts pass. Homogeneous
+Q8 synthetic GPU cases pass; R1 refused the actual mixed model. Corrected R2
+passes eight homogeneous/mixed GPU shapes and both original-model functional
+arms, with changed fused greedy IDs and no reference-quality acceptance. Concatenation can change Q8 split
+order and native F32 dispatch/accumulation, so numerical/quality and independent
+PP/TG acceptance remain distinct.
+
+Qwen4Exp dense descriptors now carry a `q8_partials` loan through HC readout,
+QSA, GDN, MoE/router and PLE. The decoder workspace planner reserves one
+maximum-sized span with a whole-forward lifetime and binds it to those
+operators, including the final HC mixer. The scratch is reused because every
+projection is ordered on the same stream. The nested descriptor layout changes
+are versioned by their public ABI constants: Q8 matmul 5; HC readout 6;
+attention 3; GDN 3; MoE 5; router 3; PLE 2; grouped HC 2; FFN 5;
+recurrent layer 6; attention layer 5; head 3; decoder 3; and compute 6.
+Rebuild all consumers of these
+headers together. This contract describes the submitted implementation; CUDA
+compilation and device qualification are separate evidence gates.
+
+The original-format F16/F32 matmul (`cuda_qwen4exp_scalar_mm.h`, historical API
+name) is ABI 2. It now reports selected M/N tile dimensions and split count,
+and accepts an appended optional F32 `partials` loan. Wide K64-aligned matrices
+use 16x64 or 128x64 Tensor Core tiles, two BF16 weight components for F16 or
+three for F32, and up to 32 cross-CTA K slices. Prefetch has three staging
+slots except wide F32 BM128, which uses two: its larger original source and
+third component plane otherwise exceed the per-CTA shared-memory budget on
+GB10 and select synchronous fallback. Source arithmetic, tile dimensions,
+component order and ordered K reduction remain unchanged. A tile
+whose source cannot be represented by those components recomputes from the
+original weights. Narrow/irregular shapes use the scalar operator. No cast or
+repacking changes the resident weight format. The legacy-named `q8_partials`
+workspace loan now budgets native F16/F32 and BF16 projections as well as Q8_0;
+BF16 dispatch uses the Spark split-K planner when a loan is supplied. Rebuild
+all consumers of the native matmul header. No CUDA compilation or numerical
+qualification follows from the host contracts.
+
+The Q8/native BM16 and IQ2/Q2 short-route CUDA kernels now use the shared
+Spark-derived `spark_decode_tile.cuh` register MMA/ldmatrix helper and LaneTile
+geometry. This is private numerical implementation: descriptors, arena loans,
+streams, split-K reduction order and public ABI versions do not change. Existing
+K16/high/low/tail accumulation order and original resident source formats remain;
+BM128/grouped prefill keeps its preceding WMMA body. Ten synthetic register/WMMA
+GPU comparisons pass bitwise. The subsequent short-row implementation decodes
+original weights into BF16 component pairs directly in each lane's registers
+and uses XOR-swizzled activation chunks with matching ldmatrix addresses.
+It removes shared dequantized weight planes, retaining raw-byte prefetch,
+component order and native exceptional-value source recomputation. Twenty
+additional direct/swizzled GPU comparisons, original-format fixtures, filtered
+racecheck and2K/8K checkpoint-token preservation pass. The public contracts and
+arena loans stay unchanged. BM128/grouped prefill still uses shared component
+planes; cluster split-K remains open. See `docs/PROGRESS.md` for the qualified
+scope and the measured per-CTA shared-memory reduction.
+
+The subsequent cluster implementation preserves Q8 ABI4/native ABI2 and the
+same required partial loan/capacity/lifetime. Eligible BM16 with2/4/8 slices
+uses ordered distributed shared-memory reduction and leaves that loan untouched.
+Capability/occupancy is checked before submission; unsupported geometry,
+BM128 and larger splits retain the buffered reducer. Submitted launch errors
+propagate without fallback/retry. Device cluster barriers are internal; no
+host synchronization, allocation or thread is added. Native exceptional source
+recomputation joins the same cluster barriers even when only one K slice
+requires it. Final BF16/F32 output rounds only after ascending slice addition.
+104 exact component cases, guard/scratch preservation, six graph replays and
+filtered racecheck pass. Actual-model execution selects8,310 Q8 and1,440 F32
+clusters; F16 BM16's32 slices retain buffered reduction.2K/8K checkpoint tokens
+are preserved; this does not establish complete reference/performance parity.
+
+The subsequent prefill adaptation extends direct lane fragments and XOR
+activation swizzle to BM128 and grouped experts without changing public
+structures, versions, arena loans or stream ownership. Dense BM128 reuses a
+decoded fragment across eight M16 tiles and applies12 MiB L2 row bands with
+64-bit flattened-grid arithmetic. The existing shared expert planner's
+`route_tile=0` default selects64 routes; explicit16 remains supported, while
+explicit64 remains rejected by the existing public planner contract. The C17
+expert launch planner derives grid groups from the resolved tile, rather than
+assuming16. CUDA stages route metadata cooperatively, reuses weight fragments
+across four M16 tiles and skips wholly inactive tiles. Logical640/physical768
+Q2 down padding, per-output accumulation/component order, final rounding,
+sticky status and raw resident weight formats are retained. Shared decoded
+weight planes are removed. Component comparisons, filtered racecheck and
+three focused normal/ASan/UBSan CTests pass; the complete model executes1,132
+new prefill calls and preserves all four2K/8K checkpoint outputs. Wider N tiles
+and source shape policy remain open. This is execution/preservation evidence,
+not complete original-reference or performance parity.
+
+The additive `lie_cuda_qwen4exp_runtime_begin_no_logits` entry submits an
+intermediate prefill window with the normal PLE/decoder/state transaction but
+omits final HC readout and vocabulary projection. READY still means accepted
+state commit; `logits_discard` retires that window, while `logits_copy` and
+`argmax` reject it without consuming READY. Ordinary `begin` continues to
+request a final-logit row. Headless windows never enter the decode graph cache,
+including one-row chunks, so head-bearing captures cannot be replayed under
+that mode. The additive compute suffix entry
+`lie_cuda_qwen4exp_compute_enqueue_from_ple_no_logits` retains full descriptor
+validation, PLE upload/decoder order and the aggregate 98-source status OR.
+Logits storage remains untouched and contains no valid result for that window.
+Public struct layouts/versions, allocation envelopes and numerical kernels are
+unchanged. Benchmark schema v1 adds `prefill_windows`, `prefill_logit_windows`
+and `prefill_no_logits_windows` to identify requested work; these counters are
+host dispatch records, not a replacement for GPU execution traces.
+
+The IQ2 codebook cache adaptation changes no public layout/version, resident
+weight encoding, descriptor, dispatch predicate or mathematical operation.
+The original 2 KiB module table uses immutable global storage and read-only u64
+loads in place of lane-varying constant loads. The all 256-code GPU comparison
+links the identical enhanced fixture to preceding/candidate archives and
+compares 1,830,400 BF16 results byte-for-byte. A matched original-model 8K/TG256
+comparison preserves all six full outputs, and its subsequent trace verifies
+the existing imported paths/fusions/graphs. Median PP improves7.464% in the
+recorded sequential trials; TG ranges overlap. These results do not establish
+original-reference quality, algorithmic parity or physical 256K acceptance.
+
+The original GGUF catalogue has native BF16 token/PLE embeddings, Q8_0 dense
+projections, IQ2_XXS routed gate/up, Q2_K routed down, F16 HC and F32 auxiliary
+tensors. `weights_view` preserves source type and byte extent. The separate
+`weights_bf16_view` exposes an explicit derived runtime representation for 73
+F32 GDN convolution/norm and PLE convolution tensors (3,040,256 device bytes),
+retaining the original F32 spans; it must not be described as their stored
+type. Quantized matrix kernels use transient BF16 components inside their MMA
+implementation without changing original resident matrix encoding. BF16 KV
+storage is a separate state contract. The unbound MTP block's Q4_K/MXFP4
+sources are outside the current AR profile.
+
+The Qwen4Exp weights ABI5 tensor view additionally carries its original model
+owner/tensor identity and the admitted optional FP8 prefill budget. Only an
+unchanged original Q8_0 view can request the owner's lazy E4M3 sidecar; derived
+and joined views do not qualify. With a nonzero budget, unguarded PREFILL
+dispatch may use TensorFold W8A8 when the planned shared scratch holds the
+quantized activation rows and F32 row scales. Decode, guarded calls, and the
+zero-budget profile keep native Q8_0 execution. The direct benchmark's
+`--fp8-prefill-budget-mib` charges the full sidecar ceiling to memory admission.
+This opt-in path has host contract coverage; CUDA numerical, model-quality and
+performance acceptance remain pending.
+
+### Qwen4Exp packed expert operands (SP02)
+
+Weights ABI7 extends the snapshot with packed sidecar bytes; clients rebuild
+against the corresponding header before creating a weight owner.
+
+`lie_expert_pack_plan` and `lie_expert_pack` define a lossless 32-row tile
+layout for original IQ2_XXS gate/up pairs and Q2_K down matrices. The plan
+reports one source matrix's bytes, packed pair/down bytes and bounded host
+staging. The IQ2 pair keeps each half scale and all code bytes plus the
+complete sign/scale auxiliary word per group32. The Q2 tile keeps both F16
+block scalars, each scale/minimum nibble and every 2-bit code per group16.
+`logical_k` does not truncate physical-K payload. `lie_expert_unpack` is an
+exact byte recovery check, not model forward.
+
+The CUDA weight owner exposes `packed_experts_view(layer)` and
+`packed_experts_release(layer)`. A view owns one layer's gate/up and down
+sidecars in one allocation; the caller completes dependent work on the ordered
+queue before release. The owner checks remaining `resident_budget_bytes` after
+reserving `fp8_prefill_budget_bytes` and stages one expert at a time from the
+pinned GGUF. Original `weights_view` spans remain unchanged. A failed
+retirement retains the sidecar for a checked retry. `weights_snapshot` appends
+`packed_expert_bytes`, included in loaded/resident totals. SP03 binds the IQ2
+gate/up prefill consumer and SP04 binds Q2 down; SP06 still needs the decode
+consumer in the last qualified release. The
+direct bench also reports this resident subset as
+`execution_profile.packed_expert_bytes` (zero until a caller stages a view).
+
+### Qwen4Exp packed gate/up prefill ABI (SP03)
+
+Gate/up ABI6 appends an optional 16-byte-aligned `packed_gate_up` span. It
+must contain at least the lossless pair extent for all experts. At SP03 it was
+accepted only in grouped prefill; SP06 extends it to decode. MoE ABI8 passes
+the same loan through to gate/up. Runtime ABI9 appends `packed_gate_up_prefill`, an explicit
+admission selector that stages all 48 layer sidecars before model execution
+and binds them only for prefill. The CUDA weight owner exposes a gate/up-only
+view/release pair, charges `packed_expert_bytes` before allocation, retains
+original IQ2 views and rejects incomplete staging. Callers must close the
+runtime before releasing a weight sidecar. The direct benchmark includes the
+20,761,804,800-byte sidecar ceiling in memory admission when
+`--packed-gate-up-prefill on` is selected; the default remains raw pending
+SP16/17. Its plan emits `packed_gate_up_prefill` and
+`packed_gate_up_bytes`; the trial's `execution_profile` emits direct and
+capture enqueue counts for the selected packed path. Captured enqueues count
+graph construction, not replayed GPU work. MoE ABI9 and runtime ABI10 append
+the independent SP04 down loan and selector described below; ABI8/9 here
+describe when the SP03 fields were introduced.
+
+### Qwen4Exp packed Q2_K down prefill ABI (SP04)
+
+Expert ABI8 appends an optional 16-byte-aligned `packed_weights` span of
+exact original-Q2_K byte extent. It requires Q2_K and, at introduction,
+grouped prefill; SP06 extends it to decode. The contract retains a
+32-row-aligned output width and K64-aligned logical width; the original
+weight span remains required. The contract checks the packed extent,
+alignment and nonoverlap with all operands and route scratch. MoE ABI9
+appends `packed_down`; at SP04 it rejected this loan outside prefill. Runtime ABI10 appends
+`packed_down_prefill`; the C17 owner stages 48 down-only views from the
+original GGUF, charges `packed_expert_bytes` and retains them until weight
+owner retirement. Gate/up-only and down-only views can coexist without
+duplicating either sidecar. The full SP02 combined view remains available
+for future consumers.
+
+The direct bench admits 15,854,469,120 extra device bytes when
+`--packed-down-prefill on` is selected. Its plan emits
+`packed_down_prefill` and `packed_down_bytes`; the trial profile emits
+`packed_down_prefill.direct_enqueues` and `capture_enqueues`.
+That SP04 result used original Q2_K for decode.
+
+### Qwen4Exp packed expert decode (SP06)
+
+Runtime-options ABI11 adds `packed_expert_decode`: bit0 selects the SP02
+IQ2 gate/up pair, bit1 selects Q2_K down, and zero retains original decode.
+The owner admits a sidecar when either its prefill flag or its decode bit is
+set, then binds it only in the selected phase. The gate/up and down contracts
+accept optional aligned spans in direct or grouped decode, preserve original
+source spans for fallback, and check full extents and nonoverlap. CUDA decode
+keeps the source N32/four-warp/two-register-stage schedule, loading packed
+code/sign/scale or Q2 code/scale/minimum fields per group. Shared Q8_0 stays
+independently fused or separate. Benchmark
+`--packed-expert-decode off|gate-up|down|both` is a diagnostic selector; the
+plan reports its selection and resident bytes, and trial diagnostics add
+`packed_gate_up_decode`/`packed_down_decode` direct and capture enqueues.
+The direct/grouped CUDA numerical fixture and the combined SP01–SP06
+8K/C1/TG256 model gate pass with exact paired output tokens. That gate
+measures a +12.40% median TG change with no new sidecar allocation when
+prefill already admits both views. Long-context and default-policy acceptance
+remain SP16/17; counters alone do not establish a performance gain.
+
+### SP01–SP06 correction contracts
+
+Weights ABI **8** adds `packed_resident` (IQ2 pair bit0, Q2 down bit1).
+The plan reports the original expert bytes replaced as
+`packed_resident_bytes`; replacement preserves the original total byte count,
+whereas mixed-phase sidecars still add their full size. Load skips selected
+raw GPU uploads and directly stages the lossless packed layouts. A typed
+`packed_only` view retains its original catalogue/type/dimensions with an
+empty `encoded` span. Runtime creation rejects such ownership unless **both**
+prefill and decode select the corresponding packed consumer. The MoE and
+leaf contracts require that packed loan and reject a missing raw fallback;
+a failed load never exposes usable views. Allocations remain owned until
+ordered consumer retirement, with checked retry on failed close.
+
+Expert-launch ABI **3** adds four capacities prepared from the actual packed
+CUDA template, covering down/gate-up with and without shared Q8 fusion.
+Q2 expert ABI **9**, gate/up ABI **7**, MoE ABI **10** and FFN ABI **8** carry
+those descriptors and admit typed packed-only storage. Launch preparation
+still occurs before capture; no occupancy query enters the token loop.
+
+`weights_fp8_prefill_projection_view` accepts an original Q8 matrix or the
+exact registered contiguous Q8 prefix of a fused GDN/QSA projection bundle.
+It checks the source catalogue, parent address, full Q8 extent and K geometry.
+Native F32 rate suffixes are excluded. Joined entries have a separate cache
+from their original children, preserve stream identity, share the admitted
+FP8 budget, and participate in retryable owner retirement. This extends the
+existing opt-in lossy prefill path; native Q8 decode remains unchanged.
+
+### Qwen4Exp resolved execution diagnostics (SP01)
+
+Weights ABI6 appends a borrowed creator-owned dispatch profile to tensor views;
+runtime ABI8 appends graph statistics to the runtime snapshot. Rebuild clients
+and all enclosing descriptors. The fixed 256-entry shape histogram records
+successful host dense dispatches by phase, source type, M/N/K, selected kernel
+family, FP8 decision, row tile, split count and output type. Zero BF16 row tile
+means unspecified by this dispatcher. Joined typed views retain diagnostics;
+only original source identity permits an FP8 derivative. Overflow and all
+counters saturate; overflow makes the shape inventory incomplete.
+
+`direct_enqueues` count submitted calls; `capture_enqueues` count graph
+construction and are **not** extra device executions. Prefix/suffix capture
+attempts, successful captures, replays, disable events and PLE-pointer/window
+invalidations are separate runtime counters. MoE counts record actual grouped
+and shared-fused selections. FP8 stages/hits/denials/failures reset per trial;
+resident bytes describe the retained cross-trial sidecar cache. Snapshot/reset
+are creator-thread-only; reset is permitted between retired trials, not during
+capture. There are no diagnostic CUDA events, allocations, waits or logs in
+numerical dispatch. CUDA traces remain authoritative for device kernel counts,
+fused operators bypassing dense dispatch, and timing.
+
+The direct bench appends `execution_profile` with schema
+`synapse-lie.qwen4exp-dispatch.v1` after the measured interval. `prefill_tps`
+uses all prompt tokens divided by PP-only time. `prefill_to_first_sample_s`
+and `_tps` include first sampling for every session before decode begins;
+for C1 that duration equals TTFT, while C>1 retains first-session TTFT
+separately. `decode_tps` still excludes each session's first output token.
+Configuration and existing timing fields are preserved. Profiling runs must
+not be compared as throughput benchmarks against uninstrumented campaigns.
+
+The preceding Q8 numerical adaptation retained ABI4/struct layout, shape/resource
+planning, guard semantics and stream/buffer lifetime. Decode kernels use exact
+signed-integer MMA operands followed by original F16 scales in K32 group order
+(zero affine bias); prefill rounds original `q*d` to one BF16 operand and keeps
+one FP32 accumulation chain. Cross-CTA/cluster/local reductions retain their
+ordered slice addition. ABI5 supersedes row-count classification with explicit
+mode. Every prefill uses an unsplit FP32 chain; only decode retains split-K.
+Eligible decode now uses four K32 stages through
+`kernels/cuda/qwen4exp_q8_decode.cuh`; prefill and no-partial local split
+retain their preceding bodies. Original34-byte Q8 groups are read in place
+through transient36-byte shared rows, aligned32-byte asynchronous bulk copies
+and bounded native-half header/tail loads. Integer MMA operands and native
+F16 scales retain ordered group FMAs; direct paired stores and ordered cluster
+or buffered reductions preserve output boundaries. ABI5 and stream/buffer
+lifetimes are unchanged. The existing16/128-row and K64-based split planner
+still differ from the source16/32/64 decode policy. GPU comparisons cover21
+new K32 and24 retained local-fallback cases; both sets match the preceding
+decode bitwise. This does not establish complete source-policy parity.
+Q8 semantic ABI6 retains the layout and selects source policy when a caller
+supplies a partial loan: BM16/32/64, target160 column CTAs independent of M,
+at least eight K32 groups/slice, split<=32 and N2560/K6144 override8. All three
+row tiles permit ordered clusters for2..8 slices; the supplied partial buffer
+supports ordinary fallback and larger splits. `partial_bytes` reports the
+full fallback extent for every split>1. A nonzero four-byte loan selects the
+source row policy for unsplit shapes without being read/written. The C runtime
+workspace binder provides this marker for wide unsplit Q8 projections. No-loan
+convenience calls retain preceding local split behavior. Prefill ignores the
+decode loan and preserves its own geometry/arithmetic. Earlier ABI5 descriptors
+are rejected. All648 policy shapes match the retained original C planner;
+61 independent decode oracles cover odd K32 groups per slice too. The numerical
+K64 test entry compares at the new requested slice order where representable;
+it must not be described as a benchmark of the historical policy.
+Component correctness does not qualify original-model quality
+or speed. PP and TG performance acceptance must remain separate, and a benefit
+limited to one path must not be discarded because the other path is unchanged.
+
+The preceding IQ2/Q2 expert ABI5 and fused gate/up ABI3 retained their layouts, span validation,
+status-word behavior and stream lifetime. The `grouped_prefill` flag now also
+selects the phase's arithmetic: direct IQ2 has signed-magnitude K32 dots and
+native-F16 group scales; direct Q2_K has unsigned K16 dots and ordered scale/
+minimum FMAs using the activation-group sum. Zero-padded physical columns do
+not contribute to either dot or bias. Grouped prefill reconstructs the affine
+weight with F32 FMA, rounds to a single BF16 operand and accumulates FP32 over
+all K. This is transient arithmetic, not a changed resident weight encoding.
+Fused SwiGLU still rounds gate/up and SiLU to BF16 before its BF16 result.
+The subsequent N32 decode removed the scalar unaligned fallback; bounded
+register loads handle odd strides. Explicit caller mode selects grouped prefill for short pieces,
+including one row; the expert contract accepts matching one-row grouped plans.
+These numerical gates do not
+qualify model quality or phase throughput. A PP-only/TG-only gain selects only
+the corresponding optimized path and retains the other qualified baseline;
+inconclusive performance remains unqualified.
+
+Expert ABI5 and gate/up ABI3 retained their layouts and lifetimes while reporting
+N32 decode warp units in `grid_output`; `grid_rows` remains the route count.
+Decode flattens route/column units over four independent warps per block and
+uses a64-bit stride loop with a65535-block bound. Prefill retains its64/128
+column tiles and route-plan sizes. Two register stages load original IQ2 K32
+or Q2 K16 groups; vector payload reads use nonallocating cache hints and safe
+two-byte fallbacks. BF16 activations are loaded directly, respecting logical
+K padding and odd strides. Scale/minimum FMAs stay ordered by group; fused
+gate/up retains its BF16 epilogue. F32/BF16 paired stores handle odd output
+strides and tails without a shared accumulator stage. Shared IDs produce zero;
+other invalid signed IDs OR status and produce zero for their route. Existing
+sticky-status and publication rules remain. CPU/sanitizer, independent GPU
+phase oracles and short original-model checkpoint checks pass. Independent
+PP/TG speed acceptance remains open; the compiled kernels report1024 static shared bytes despite
+having no shared staging/access/barrier instructions or local spills.
+
+Expert ABI6 and gate/up ABI4 add a mutually exclusive `grouped_decode` flag
+and a value-owned `lie_cuda_qwen4exp_expert_launch` descriptor (ABI1).
+Grouped decode requires a matching shared route plan with `prefill=0` and
+`route_tile=0` (16 routes); prefill retains `prefill=1` and its64/16 policy.
+`grid_groups` reports the route-item capacity; `grid_rows` remains the physical
+route count. Each warp maps rows to `gq`/`gq+8`, reuses each original encoded
+weight across up to16 routes and strides over actual device item counts.
+The three prepared capacities are queried for the exact IQ2 projection,
+Q2 projection and fused IQ2 gate/up symbols at128 threads/zero dynamic shared
+bytes through `lie_cuda_kernel_setup_capacity`, before capture. A shared
+registry can be borrowed for setup; no registry or allocation is retained.
+Validation checks descriptor ABI/size, positive capacities and device identity
+before enqueue. The caller must preserve the CUDA context/module lifetime.
+Counts[2] faults suppress all grouped numerical writes and OR status; sticky
+down enqueue preserves earlier gate/up status. Sentinel shared items write
+zero to their member rows. Original arithmetic, output precision and stream
+loan lifetimes are unchanged; all23 grouped/direct GPU comparisons are exact.
+
+MoE ABI6 adds the prepared descriptor: all-zero retains direct-route decode,
+nonzero selects grouped16 only for DECODE. Its scratch planner/validator now
+covers single-row grouped decode. FFN/recurrent-layer/attention-layer/decoder/
+compute versions are6/7/6/4/7. Runtime-options ABI2 replaces the first reserved
+word with `expert_decode_grouped` (0/1), retaining the options size. The runtime
+prepares once on creation and rebinds its immutable descriptor after each graph
+bootstrap, before state/workspace binding or capture; there is no per-token
+occupancy query or setup allocation. Each runtime's selection is immutable,
+so captured graphs cannot mix choices. `--expert-decode direct|grouped` selects
+the candidate independently in the physical-token benchmark; default is direct.
+Trial schema v1 adds `expert_decode` to record that choice. Prefill remains on
+its existing path regardless of the option. Numerical/functionality evidence
+does not qualify separate PP/TG performance or original-reference quality.
+
+Expert ABI7/gate-up ABI5 add optional original Q8 shared matrix loans.
+Expert `shared_weights` is Q8_0 [N,logical_K] and requires a shared sentinel,
+Q2_K routed weights, per-route input and logical_K divisible by32. Its byte
+extent excludes routed padding. Gate/up requires both Q8 loans or neither.
+Span/overflow/alignment/overlap and route-scratch checks include these loans;
+they stay alive until the ordered stream completes. Empty loans preserve
+zero shared slots and the separately dispatched shared FFN. With loans, the
+sentinel consumes its own route activation on down and writes the original
+slot directly. Other signed invalid IDs and sticky status retain their rules.
+The original resident IQ2/Q2/Q8 encodings do not change.
+
+Launch ABI2 adds `shared_q2_blocks` and `shared_gate_up_blocks` for the two
+exact heterogeneous grouped-decode symbols. Preparation queries all five
+symbols before capture; every capacity must be positive. Decode uses N32
+warp units, two register stages, native F16 Q8 scales and one ordered F32
+scale FMA after each K32 integer dot. Shared grouped prefill rounds each
+scaled Q8 weight once to BF16 for the unsplit F32 MMA chain, reusing swizzled
+activation fragments across routes. Its two encoded K64 stages use bounded
+aligned4-byte copies plus U16 header/tail loads within original34-byte groups.
+Gate/up keeps the existing BF16 SwiGLU epilogue. Routed-only specializations
+remain selectable independently.
+
+MoE ABI7 adds phase-local `shared_expert_fused` (0/1), requiring Q8_0 shared
+views when enabled. It passes shared matrices to both routed launches and
+skips separate gate/up/SwiGLU/down/pack calls. Existing workspace scratch
+remains reserved for compatibility. FFN/recurrent-layer/attention-layer/
+decoder/compute versions are7/8/7/5/8. Runtime-options ABI3 replaces its last
+reserved word with immutable `shared_expert_fusion`: bit0 prefill, bit1 decode.
+Options size stays unchanged; values beyond3 and older versions are rejected.
+The C owner rebinds the phase choice after graph bootstrap, before bindings
+and capture. `--shared-experts separate|prefill|decode|both` selects it in the
+physical-token benchmark, default separate; trial v1 records `shared_experts`.
+Each phase requires independent numerical, quality and performance acceptance.
+
+The same benchmark's v1 plan/trial JSON adds `io_workers` (1..64),
+`io_worker_stack_bytes` and `host_submission_threads` (1); the plan additionally
+reports `io_queue_bytes`. `--io-workers 64` selects the native SSD profile,
+using the existing shared C17 I/O task batch. Default4 preserves the preceding
+Q2 profile because the matched8K comparison shows no observed gain for64.
+The fixed FIFO worker participates
+and the other workers are helpers; no model forward moves to those threads.
+Requested512KiB stacks per participant enter the existing host/shared-memory
+admission before allocation. The client creates one pool before the trial loop
+and retains it through all result loans and checked close. Original Q2/IQ2/Q8
+weights, BF16 PLE rows, CUDA kernels and runtime-options ABI3 are unchanged.
+These additive JSON fields do not qualify throughput or reference-model quality.
+
+HC grouped ABI3 retains ABI2's layout, storage flag, span validation and
+borrowed lifetimes, while adopting source CUDA combination for BF16 prefill
+too: all eleven router weights enter ordered F32 FMAs, the branch rounds once
+to BF16 and residual blending uses one BF16 FMA. `expert_output_f32` selects
+down storage only (0 BF16 prefill,1 F32 decode). Write-back does not recompute
+the shared sigmoid; its logits descriptor retains validation/lifetime rules.
+Plain and fused-normalization entries use the same arithmetic, matching the
+unchanged generic Spark kernel in all42 cases. Earlier ABI2 clients must be
+rebuilt and are rejected. The deliberate prefill rounding correction changes
+functional token IDs; quality and independent PP/TG acceptance remain open.
+
+`lie_cuda_qwen4exp_runtime_begin_window(runtime, ids, rows, mode, logits, error)`
+is the preferred additive client entry. `logits=0` is allowed only for prefill.
+The runtime threads mode through the new explicit compute/decoder state binders
+and phase-aware dense bridge entries, then through every leaf descriptor and
+the final sliced head. Compositions reject mismatched phases. State binders
+validate and stage before publishing changes. Every prefill bypasses decode
+capture even with one row and logits; decode alone admits that cache. Runtime
+status reuses its reserved word as `mode` without changing status layout or
+runtime-options ABI at that stage. Runtime-options ABI2 above adds the separate
+expert-decode selection. Legacy runtime/state convenience entries infer decode
+for one row; legacy dense conveniences retain their M128 boundary. They do not
+replace explicit phase for model clients. There is no thread-local/global
+execution phase, allocation, additional host worker or stream synchronization.
+
+Grouped HC ABI2 uses the former padding word as `expert_output_f32` (0 or1).
+Zero retains the BF16 prefill output/combination contract. One consumes F32
+`expert_outputs[rows,11,2560]`, combines all eleven F32 route weights using
+ordered FMAs, rounds the branch once to BF16 and blends with H using one BF16
+FMA. Its expert span requires four-byte alignment/capacity; zero requires two.
+Both plain and fused-normalization entries share the flag and sticky guard.
+MoE ABI5 plans four-byte routed/shared down outputs for DECODE and two-byte
+outputs for PREFILL. Shared packing copies the matching type without rounding.
+FFN rejects a precision flag inconsistent with explicit execution mode. Graph
+initialization, transactional state binding and workspace binding set it
+coherently; nested consumers use the versions listed above. H/PSS remain
+BF16/F32 and existing aliases/lifetimes remain. The42-case GPU comparison and
+functional2048+1/TG4 transition pass; original-reference quality and independent
+phase performance remain separate gates. Prefill still retains its preceding
+separate routed/shared combination, rather than claiming source CUDA rounding
+parity for that phase.
+
+The wider-prefill implementation keeps those ABI versions and operand/arena
+layouts. For M>128/N>=128/K64-aligned dense shapes, the host plan now reports
+N128 grid geometry. The numerical kernel uses source-default128x128/eight
+warps, four M16 fragments per warp and native K32 or Q8 K64 raw stages. All12
+source shape variants (M64/128,N64/128/256,warp/stage table) are implemented;
+optional variants are exercised through private GPU differential controls,
+while normal inference selects source tile0. Requested stage depth is capped
+by an88 KiB dynamic budget for the original source format. Unsupported opt-in
+shared memory can fall back to a one-stage launch before submission; submitted
+launch failures propagate. N64-based split selection/loan sizes and per-N64
+native exceptional source-FMA fallback remain unchanged, independently of the
+new grid width. Grouped64-route/N>=128 experts now report N128 grid geometry,
+use the source64x128/eight-warp tile and store Q2/SwiGLU outputs directly from
+registers.16-route/narrow output operation retains N64. GPU qualification
+covers192 dense comparisons,65-row/137-column grouped tails and filtered
+racechecks; the model executes940 dense and192 expert wide calls while all
+four2K/8K checkpoint outputs remain exact. This closes the recorded prefill
+mechanisms, not the original-reference/performance acceptance gates.
+
+HC readout ABI 5 fuses Q8_0/F16 up projection and ordered stream mixing with
+Tensor Core arithmetic. Its `up_output` loan is optional for a Q8_0/F16
+`[320,10240]` up view: an empty span has zero planned bytes, while a supplied
+span requires the full BF16 `[rows,10240]` extent and remains disjoint/live
+through completion. A half-null, short or overlapping supplied loan is rejected.
+BF16/F32 up source formats require this intermediate and retain separate
+operators. Original F16 weights use two exact transient BF16 components and
+two staging slots, retaining the Spark32x128/eight-warp prefill tile without
+creating a second persistent weight representation. Nonfinite F16 source
+weights trigger the native operator's source-FMA/warp-reduction recomputation
+for the corresponding logical N64 tile. The numerical stage boundaries remain BF16 projection, BF16 sigmoid,
+BF16 product, ascending-stream FP32 sum and BF16 averaged result. Large-tile
+shared-memory rejection falls back to the small fused Tensor Core tile, with no
+allocation or host synchronization. ABI 4 and older descriptors are rejected; rebuild
+consumers together. The generic head workspace remains conservative. The new
+GPU parity fixture compares Q8 and F16 projection/mix, optional intermediates,
+unaligned sources, F16 subnormal/nonfinite weights and an M2048 prefill window.
+Its current CUDA compilation/numerical results are tracked in `docs/PROGRESS.md`.
+
+Within-layer HC branch/writeback and the following FFN readout use a private
+paired continuation. It requires matching rows, stream, H and partial-sum
+loans and a disjoint full normalization output. Validation occurs before any
+parent-layer CUDA submission. Public descriptors and standalone operations
+retain their existing ABI; the continuation skips only normalization already
+produced by the paired writeback. There is no new allocation or host wait.
+
+The decoder also pairs grouped-MoE writeback with the following layer's
+attention normalization through private C17 continuations. All adjacent edges
+are validated before submission; none crosses PLE or a capture-range boundary.
+H/PSS, row count and stream must match, and the normalized output must be
+disjoint from every live grouped-MoE operand. Standalone layer/FFN calls retain
+their unfused public behavior. Both REC/QSA attention normalization outputs
+use workspace family13 (slot0, lifetime0..4), shared across sequential layers
+and disjoint from all other transient loans. The scratch is included in the
+existing arena budget; public structures and ABI versions do not change.
+
+Qwen4Exp decoder ABI1 retains its layout and caller-owned H/PSS loans. Before
+layer0 and after the in-place PLE residual update, it now queues the existing
+mode0 HC writeback reduction with HOUT==H. This produces ordered F32 partial
+sums from the current BF16 residual without changing H, allocating storage or
+waiting on the device. PSS need not be initialized before a fresh embedding
+window; each producer and following readout stay ordered on the same borrowed
+stream. A failed reduction submission prevents subsequent layer submission.
+
+### Original-Q8 QSA projection contracts — October 12, 2026
+
+Qwen4Exp attention ABI4 appends projection_fused (0/1). Selection1 requires
+exact original Q8 child extents in q/k/v/index-q/index-k order, adjacent within
+one parent; validation of all loans precedes the single N13952 enqueue into
+prep.projected. Selection0 preserves five projections plus pack. Both choices
+retain the complete declared scratch through completion. The opaque shared
+weight owner retires each raw parent once; failed retirement retains all child
+aliases for retry. No conversion, extra resident copy or numerical worker is
+introduced. Containing attention-layer/decoder/compute/graph-init ABIs become
+8/7/10/3; stale versions refuse. Runtime ABI5 appends qsa_projection_fusion
+(PP1/TG2 mask, default0) and retains reserved0. Phase choices rebind after each
+bootstrap, including M1 prefill; capture copies retain the selected descriptor.
+Workspace plan/bind include joint split capacity regardless of initial phase.
+Host evidence does not establish CUDA numerical, model-quality or speed parity.
+
+### Antirez Q2 request States (runtime ABI7)
+
+`lie_cuda_qwen4exp_runtime_options` adds `state_slots` (zero selects the
+original one-State behavior; maximum16). The runtime allocates one dynamic
+Q2 State per slot from the shared memory/compute owner, dividing the total
+State device and pinned budgets across slots. `begin_slot_window` selects one
+slot for a normal forward; `slot_snapshot` and IDLE-only `slot_recycle` expose
+the per-request lifecycle. Model weights, graph storage, workspace and queue
+remain shared. This is serial per-slot execution and does not claim source
+MultiDecoder cohort batching. Stale runtime ABI6 callers refuse.
+
+### Antirez Q2 PLE futures (runtime ABI6)
+
+`lie_cuda_qwen4exp_runtime_options` adds `ple_read_ahead` and `ple_workers`.
+The prefetched-window entry validates both current/following geometry before
+State begin; immutable future keys are copied before current row scratch reuse.
+The typed `qwen4exp_ple_pipeline` borrows its table, direct queue and four pinned
+outputs through checked close. Consumer release requires real H2D/state
+completion. Its own dispatch/helper producers retire before scratch/output
+parents. INVALID close preserves all remaining handles for FD-driven retry.
+Runtime output/capture ownership includes the exact pinned source identity.
+No HTTP dependency, CPU model forward or GPU speed guarantee is introduced.
+
+### Antirez Q2 packed dense Q8 (weight ABI10, Q8 matmul ABI7)
+
+`lie_cuda_qwen4exp_weights_options.packed_dense_decode` explicitly admits an
+additive, decode-only lossless Q8 sidecar. The planner reports its exact
+`packed_dense_decode_bytes` before payload I/O. Original GGUF Q8 spans remain
+resident; `lie_cuda_qwen4exp_tensor_view` adds borrowed `packed_q8_codes` and
+`packed_q8_scales` spans only when its original matrix has been packed.
+`lie_cuda_q8_0_pack_plan/enqueue` lay out signed bytes as
+`[K/32,ceil(N/64),64,32]` and native F16 scales as `[K/32,Npad]`, preserving
+both K32 scales inside every K64 tile. Enqueue is ordered on the borrowed
+weight-owner queue before graph capture. Q8 matmul ABI7 accepts the complete
+pair only in decode, rejects overlapping/undersized loans, and retains the raw
+span for prefill and explicit K64 comparison. SP08 extends the weight ABI to
+10: `packed_joint_decode` bit0/bit1 admits a separate exact Q8 prefix for GDN/
+QSA decode fusion and requires `packed_dense_decode`. The planner reports
+`packed_joint_decode_bytes` separately. Only the first original child view
+carries the borrowed joint code/scale pair and exact column count. GDN/QSA
+composition validates original adjacency and that count before assigning the
+joint planes; individual child packed spans are never reinterpreted as a
+concatenated matrix. Version-6/8/9 descriptors are rejected rather than
+silently interpreted with new fields.
+
+
+### Raw DS4 Q8 decode selection — October 13, 2026
+
+Q8 matmul ABI7 retains its argument layout and conservative scratch validator.
+The default enqueue selects raw DS4 for aligned BF16 M1 N2560/K6144 or
+N320/K10240 decode, the fixed-operand winners. Other shapes retain Spark;
+`lie_cuda_q8_0_mm_ds4_decode_warps` reports4 independent output warps or8
+cooperating warps for N<=1024/K>=4096, and0 for Spark fallback. It is a
+eligibility query after validation, not an extent validator.
+`lie_cuda_q8_0_mm_ds4_decode_selected` reports the automatic measured-shape
+selection. Original Q8
+codes and F16 scales remain unchanged; the original dot and XOR reduction
+may round differently from K32 MMA. Optional packed planes and scratch stay
+borrowed and validated but the raw path does not consume or modify them.
+PREFILL selection is independent. Explicit K64 comparison bypasses DS4.
+The immutable nonzero device guard suppresses all writes, including graph
+replay. Stream, loan retirement, capture and C17 owner rules are unchanged.
+
+Dispatch profile v1 gains additive `q8_ds4_raw` and `q8_ds4_raw_split8` path
+names; existing numeric enum values and the ten-key bin layout are stable.
+`rows_per_cta` is the1/2/4/8 token bucket and `split_k=1` means no cross-CTA
+split; the split8 name identifies the internal eight-warp reduction.
+`compiled_q8_decode_k` describes the native group/default fallback, not the
+resolved kernel. Packed resident bytes do not assert those bytes were read.
+
+### CUDA GDN weight convention
+
+`lie_cuda_gdn_args`, IO, tree and replay descriptors append `convention`;
+`struct_bytes` must match the rebuilt descriptor. Zero (`LIE_GDN_TENSORFOLD`)
+keeps A_log and grouped value heads. `LIE_GDN_GGUF_TILED` consumes folded
+`-exp(A_log)` directly and maps value head h to key head h modulo nk. Other
+values are rejected. This immutable weight/state format is selected by the
+GGUF binder, not a user performance switch. Cycle weights carry it to all
+three stages; mixed front/tree/back conventions are invalid. State and saved
+K/V/G/beta belong to the same convention for their entire lifetime.
+
+## Owned Qwen4Exp CUDA executor binding
+
+The existing executor ABI can also be selected at link time by full CUDA
+builds. It keeps the completed-call owner contract and drives the same C17
+runtime as the physical-token client. Initial exposed width is one; unsupported
+batch, snapshot, grammar, penalty/logprob, MTP, vision and steering operations
+refuse without synthesizing capability. Runtime/state/sampler retire before
+the resident resource group; partial failed owners stay live until checked
+retirement succeeds. HTTP and general bench both use this binding. Host
+lifecycle tests are separate from pending CUDA/HTTP qualification.
+
+
+## DS4 dense prefill contract
+
+`lie/cuda_ds4_dense_prefill.h` ABI1 borrows original F16/Q8/F32/BF16 weights,
+BF16 activations, an explicit CUDA stream and a model-owned cuBLAS handle.
+Its C17 plan preserves the source two/three-product component and pedantic-F32
+variants. The planner accounts for all activation, bounded weight, F32 output
+and32-MiB cuBLAS scratch regions before enqueue; insufficient/misaligned or
+aliasing loans fail without submission or output mutation. A guarded request
+uses private result storage and leaves output unchanged when status is set.
+Enqueue allocates no model buffer and performs no host wait. Create/close are
+startup/retirement operations; a failed close preserves the handle for retry.
+The caller must retire stream work before releasing scratch or the handle.
+The library handle/context overhead remains part of CUDA startup overhead,
+not an exact allocator-owned byte count. `cublasSetStream` is followed by
+`cublasSetWorkspace` because the former resets the library workspace selection,
+as documented in the [NVIDIA cuBLAS API](https://docs.nvidia.com/cuda/cublas/index.html#cublassetworkspace).
+
+The Qwen shared dense bridge selects this path only for eligible prefill rows
+in the source-bound qualification build. Linked-choice metadata and separate
+F16/Q8/F32 profile IDs identify admission and actual enqueues respectively.
+These additions do not change the executor ABI or the selected C1 decode path.
+
+The Qwen CUDA executor exposes `lie_cuda_qwen4exp_model_profile_snapshot` as an
+owner-thread, host-only diagnostic. Success publishes dispatch and weight
+snapshots together with the currently live runtime's graph counters; failure
+leaves the output unchanged. Dispatch totals are cumulative for the model
+owner, while graph totals restart with each runtime. Absent runtime means zero
+graph counters and `live_runtime=0`. The operation does not advance inference,
+consume logits, reset counters or wait for CUDA. Benchmark clients share the
+formatter and identify this scope explicitly in each diagnostic event.

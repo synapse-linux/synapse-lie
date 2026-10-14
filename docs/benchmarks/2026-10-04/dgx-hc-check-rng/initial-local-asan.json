@@ -1,0 +1,60 @@
+[
+  {
+    "mode": "ordinary",
+    "phase": "build",
+    "argv": [
+      "cc",
+      "-std=c17",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-Werror",
+      "-UNDEBUG",
+      "-Iinclude",
+      "src/cuda_hc_check_rng_contract.c",
+      "tests/test_hc_check_rng_contract.c",
+      "-o",
+      "evidence/native-hc-check-rng-cpu-r1/contract-ordinary"
+    ],
+    "exit_code": 0
+  },
+  {
+    "mode": "ordinary",
+    "phase": "test",
+    "argv": [
+      "evidence/native-hc-check-rng-cpu-r1/contract-ordinary"
+    ],
+    "exit_code": 0
+  },
+  {
+    "mode": "asan",
+    "phase": "build",
+    "argv": [
+      "cc",
+      "-std=c17",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-Werror",
+      "-UNDEBUG",
+      "-Iinclude",
+      "src/cuda_hc_check_rng_contract.c",
+      "tests/test_hc_check_rng_contract.c",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-o",
+      "evidence/native-hc-check-rng-cpu-r1/contract-asan"
+    ],
+    "exit_code": 0
+  },
+  {
+    "mode": "asan",
+    "phase": "test",
+    "argv": [
+      "evidence/native-hc-check-rng-cpu-r1/contract-asan"
+    ],
+    "exit_code": 1
+  }
+]

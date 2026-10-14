@@ -19,10 +19,13 @@ static bool ident(const char **input, char *out, size_t cap) {
     while (isalnum((unsigned char)*p) || *p == '_') { if (n + 1 == cap) return false; out[n++] = *p++; }
     out[n] = 0; *input = p; return true;
 }
-static int optional_rate(const char *name){
+#define OPTIONAL_GAUGES 7u
+static int optional_gauge(const char *name){
     const char *names[]={"llm_prefill_throughput","llm_decode_throughput",
-        "llm_prefill_throughput_instant","llm_decode_throughput_instant"};
-    for(unsigned n=0;n<4;++n)if(!strcmp(name,names[n]))return (int)n;
+        "llm_prefill_throughput_instant","llm_decode_throughput_instant",
+        "llm_loop_last_period","llm_loop_last_repetitions","llm_loop_last_tokens"};
+    _Static_assert(sizeof(names)/sizeof(*names)==OPTIONAL_GAUGES,"optional gauge inventory");
+    for(unsigned n=0;n<OPTIONAL_GAUGES;++n)if(!strcmp(name,names[n]))return (int)n;
     return -1;
 }
 static bool parse(const char *p, sample *s) {
@@ -118,7 +121,7 @@ int lie_prometheus_check(const char *text, lie_scrape *out, char *error, size_t 
                 if (!strcmp(types[i].name, s->name)) gauge = types[i].gauge;
             if (!gauge) { failure = "unavailable sample lacks gauge metadata"; goto fail; }
         }
-        if(optional_rate(s->name)>=0&&s->value<0){failure="negative throughput";goto fail;}
+        if(optional_gauge(s->name)>=0&&s->value<0){failure="negative optional gauge";goto fail;}
         for (size_t i = 0; i < n; ++i) if (!strcmp(samples[i].name, s->name) && same_labels(&samples[i], s, false)) { failure = "duplicate series"; goto fail; }
         unsigned long long sh = hash(1469598103934665603ULL, s->name);
         for (size_t i = 0; i < s->nlabels; ++i) { sh = hash(sh, s->labels[i].key); sh = hash(sh, "="); sh = hash(sh, s->labels[i].value); sh = hash(sh, "\xff"); }

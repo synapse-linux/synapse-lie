@@ -1,0 +1,399 @@
+{
+  "schema": "synapse-lie.mlx-current-original-long.v1",
+  "date": "2026-10-09",
+  "scope": "One-shot original/native serial text AR on physical 131072 and 260095 public prose IDs, 2048 outputs each. Native PLE used mapped RAM and original PLE used SSD, so rates are not a storage-matched comparison. 260095 is the largest physical prompt allowed by pinned original _limit with a 262144 logical window and 2048 outputs. Original 260095 arm first stopped at the 5C GPU firmware-margin supervisor guard and succeeded on a separate cooled retry with a 3C guard; its observed minimum margin was 10C. Neither intermediate numerical equality nor performance variance is established.",
+  "native_source_commit": "464292c454b57753fb46e8858ba9280257945bb0",
+  "native_binary_sha256": "d480b2f3f7e2960d3938bc9f0c13e993cc4da1baa89cdde169f1f1cf4678aaa8",
+  "original_source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "recipe_pin": "4c0dea8ebe93a1d445d6a716b5a38995ff6e9362",
+  "model_id": "Vontra/Qwen3.8-Flash-Next-MLX-4bit-MTP",
+  "model_revision": "dadefa8066e3be900a0d148d0f5a2f4eb1cf6534",
+  "input_generator": {
+    "path": "tools/tensorfold-v061/prepare-prose-context.py",
+    "sha256": "816c7614a5dc3dcbb66cc34d04235566f766ddf722baf9de306dcc82b677ff48",
+    "seed": 1234,
+    "public_prose": true,
+    "cpu_only": true,
+    "preparations": {
+      "r1": {
+        "controller_exit_code": 0,
+        "transport_exit_code": 0,
+        "postflight": {
+          "containers_absent": true,
+          "gpu_free": true,
+          "lease": {
+            "device": 66306,
+            "inode": 35395086,
+            "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock"
+          },
+          "model_stats_unchanged": true,
+          "owned_identities_absent": 2,
+          "reference_stopped": true,
+          "run_exit_code": 0
+        },
+        "manifest_sha256": "56adb6e344ef0e4ca8c1ef198dbec3a97957d8cf78cad501fccd472b2af857ca",
+        "inputs": {
+          "context_131072_public_prose_t0": {
+            "physical_tokens": 131072,
+            "prose_words": 120131,
+            "padding_words": 0,
+            "rendered_sha256": "1484d664b5973ff602594146ac361d23b053b615a1e4aaaa6016943db032152e",
+            "packed_i32_le_sha256": "623c2179a1e511e2128d67c78b60665dddfffa66e3331b5179c680cfc98b4fb7",
+            "file_sha256": "06e17934dd527658230d9d75b12ca12cdf914893dbd1d58e259832228deff7c7",
+            "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/public-prose-context-r1/generated/inputs/context_131072_public_prose_t0.tokens"
+          },
+          "context_260096_public_prose_t0": {
+            "physical_tokens": 260096,
+            "prose_words": 238358,
+            "padding_words": 0,
+            "rendered_sha256": "9a48b17b35dfcc93749636c96c9187dca592c004b8c73f1fc1619683f6db3055",
+            "packed_i32_le_sha256": "e5b23f9f82a0bd6cee08d6d6e743543ea349dc3d39976dfa46d30c50d4510886",
+            "file_sha256": "068787b6a6fefd1d579948be91910264e519b342ab5594cfbbf85b40b433fcc8",
+            "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/public-prose-context-r1/generated/inputs/context_260096_public_prose_t0.tokens"
+          }
+        },
+        "command": [
+          "python3",
+          "-B",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/public-prose-context-r1/prepare-prose-context.py",
+          "--source",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/801f56ba21ff5eba",
+          "--model",
+          "/home/paperboy/.cache/huggingface/hub/models--Vontra--Qwen3.8-Flash-Next-MLX-4bit-MTP/snapshots/dadefa8066e3be900a0d148d0f5a2f4eb1cf6534",
+          "--output",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/public-prose-context-r1/generated",
+          "--target",
+          "131072",
+          "--target",
+          "260096",
+          "--seed",
+          "1234"
+        ],
+        "child_exit_code": 0,
+        "remote_script_sha256": "816c7614a5dc3dcbb66cc34d04235566f766ddf722baf9de306dcc82b677ff48"
+      },
+      "r2": {
+        "controller_exit_code": 0,
+        "transport_exit_code": 0,
+        "postflight": {
+          "containers_absent": true,
+          "gpu_free": true,
+          "lease": {
+            "device": 66306,
+            "inode": 35395086,
+            "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock"
+          },
+          "model_stats_unchanged": true,
+          "owned_identities_absent": 2,
+          "reference_stopped": true,
+          "run_exit_code": 0
+        },
+        "manifest_sha256": "05ab9035b5d91a09a102c094994ac0edc51cce12145c04ed0e95e507599ede75",
+        "inputs": {
+          "context_260095_public_prose_t0": {
+            "physical_tokens": 260095,
+            "prose_words": 238357,
+            "padding_words": 0,
+            "rendered_sha256": "476a4308868512d346ac7aa3be444256dcf54781af4f705cc649aa3caa196edd",
+            "packed_i32_le_sha256": "0608194dcce5ecf32c6ed80456b2b9489289292334823f154021da42afb4efc8",
+            "file_sha256": "000010461401d55d49e6b4bbae9d618bfd2b308d69ff4814aac5677f64a49d01",
+            "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/public-prose-context-r2/generated/inputs/context_260095_public_prose_t0.tokens"
+          }
+        },
+        "command": [
+          "python3",
+          "-B",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/public-prose-context-r2/prepare-prose-context.py",
+          "--source",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/801f56ba21ff5eba",
+          "--model",
+          "/home/paperboy/.cache/huggingface/hub/models--Vontra--Qwen3.8-Flash-Next-MLX-4bit-MTP/snapshots/dadefa8066e3be900a0d148d0f5a2f4eb1cf6534",
+          "--output",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/public-prose-context-r2/generated",
+          "--target",
+          "260095",
+          "--seed",
+          "1234"
+        ],
+        "child_exit_code": 0,
+        "remote_script_sha256": "816c7614a5dc3dcbb66cc34d04235566f766ddf722baf9de306dcc82b677ff48"
+      }
+    }
+  },
+  "options": {
+    "physical_inputs": [
+      {
+        "physical_tokens": 131072,
+        "prose_words": 120131,
+        "padding_words": 0,
+        "rendered_sha256": "1484d664b5973ff602594146ac361d23b053b615a1e4aaaa6016943db032152e",
+        "packed_i32_le_sha256": "623c2179a1e511e2128d67c78b60665dddfffa66e3331b5179c680cfc98b4fb7",
+        "file_sha256": "06e17934dd527658230d9d75b12ca12cdf914893dbd1d58e259832228deff7c7",
+        "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/public-prose-context-r1/generated/inputs/context_131072_public_prose_t0.tokens",
+        "name": "context_131072_public_prose_t0",
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/public-prose-context-r1/generated/inputs/context_131072_public_prose_t0.tokens"
+      },
+      {
+        "physical_tokens": 260095,
+        "prose_words": 238357,
+        "padding_words": 0,
+        "rendered_sha256": "476a4308868512d346ac7aa3be444256dcf54781af4f705cc649aa3caa196edd",
+        "packed_i32_le_sha256": "0608194dcce5ecf32c6ed80456b2b9489289292334823f154021da42afb4efc8",
+        "file_sha256": "000010461401d55d49e6b4bbae9d618bfd2b308d69ff4814aac5677f64a49d01",
+        "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/public-prose-context-r2/generated/inputs/context_260095_public_prose_t0.tokens",
+        "name": "context_260095_public_prose_t0",
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/public-prose-context-r2/generated/inputs/context_260095_public_prose_t0.tokens"
+      }
+    ],
+    "logical_context": 262144,
+    "prefill_chunk": 2048,
+    "kv_bits": 8,
+    "ple_storage_native": "mapped-ram",
+    "ple_storage_original": "ssd",
+    "slots": 1,
+    "mtp_depth": 0,
+    "mode": "ar",
+    "primary_graphs": true,
+    "ar_twin_graphs": false,
+    "prefix_cache": "fresh",
+    "sampling": "device",
+    "temperature": 1,
+    "top_k": 20,
+    "top_p": 0.95,
+    "seed": 1234,
+    "output_tokens": 2048,
+    "stop_eos": false,
+    "warmups": 0,
+    "repetitions": 1
+  },
+  "command_exit_codes": {
+    "r1_controller": 125,
+    "r1_transport": 125,
+    "r1_arms": [
+      {
+        "name": "context_131072_public_prose_t0-native",
+        "exit_code": 0
+      },
+      {
+        "name": "context_131072_public_prose_t0-original",
+        "exit_code": 0
+      },
+      {
+        "name": "context_260095_public_prose_t0-native",
+        "exit_code": 0
+      },
+      {
+        "name": "context_260095_public_prose_t0-original",
+        "exit_code": 125
+      }
+    ],
+    "r1_independent_postflight": 0,
+    "r1_evidence_copy": 0,
+    "r2_controller": 0,
+    "r2_transport": 0,
+    "r2_arms": [
+      {
+        "name": "context_260095_public_prose_t0-original",
+        "exit_code": 0
+      }
+    ],
+    "r2_independent_postflight": 0,
+    "r2_evidence_copy": 0
+  },
+  "cases": [
+    {
+      "context": 131072,
+      "input": "context_131072_public_prose_t0",
+      "native_outputs": 2048,
+      "original_outputs": 2048,
+      "all_ids_equal": true,
+      "first_mismatch": null,
+      "native_ids_sha256": "3d069b789ff8a6a1ece03b07ded834617157604eb18bfa17b580c8ca25cc987d",
+      "original_ids_sha256": "3d069b789ff8a6a1ece03b07ded834617157604eb18bfa17b580c8ca25cc987d",
+      "native_prefill_s": 61.31635905,
+      "native_decode_s": 76.05803896500001,
+      "original_prefill_s": 56.6897,
+      "original_decode_s": 66.0864,
+      "native_decode_tps": 26.91,
+      "original_decode_tps": 30.97,
+      "native_prefill_tps": 2137.635078643829,
+      "original_prefill_tps": 2312.0954953016158,
+      "native_prefill_vs_original_pct": -7.545554109348251,
+      "native_decode_vs_original_pct": -13.109460768485626
+    },
+    {
+      "context": 260095,
+      "input": "context_260095_public_prose_t0",
+      "native_outputs": 2048,
+      "original_outputs": 2048,
+      "all_ids_equal": true,
+      "first_mismatch": null,
+      "native_ids_sha256": "d39d7788b1d38b4cb42f3a8e097a73f76a01f465b38a619ab5d42cdd8bee66ef",
+      "original_ids_sha256": "d39d7788b1d38b4cb42f3a8e097a73f76a01f465b38a619ab5d42cdd8bee66ef",
+      "native_prefill_s": 149.48646499100002,
+      "native_decode_s": 78.96584916,
+      "original_prefill_s": 127.8749,
+      "original_decode_s": 69.6344,
+      "native_decode_tps": 25.92,
+      "original_decode_tps": 29.4,
+      "native_prefill_tps": 1739.9234105620149,
+      "original_prefill_tps": 2033.9800852239182,
+      "native_prefill_vs_original_pct": -14.457205200685685,
+      "native_decode_vs_original_pct": -11.836734693877538
+    }
+  ],
+  "thermal": {
+    "r1": {
+      "context_131072_public_prose_t0-native": {
+        "samples": 192,
+        "violation_samples": 0,
+        "max_gpu_c": 71.0,
+        "max_platform_c": 79.2,
+        "min_gpu_firmware_margin_c": 18.0,
+        "max_fan_step": 12
+      },
+      "context_131072_public_prose_t0-original": {
+        "samples": 191,
+        "violation_samples": 0,
+        "max_gpu_c": 75.0,
+        "max_platform_c": 84.2,
+        "min_gpu_firmware_margin_c": 13.0,
+        "max_fan_step": 12
+      },
+      "context_260095_public_prose_t0-native": {
+        "samples": 339,
+        "violation_samples": 0,
+        "max_gpu_c": 76.0,
+        "max_platform_c": 83.7,
+        "min_gpu_firmware_margin_c": 12.0,
+        "max_fan_step": 12
+      },
+      "context_260095_public_prose_t0-original": {
+        "samples": 210,
+        "violation_samples": 1,
+        "max_gpu_c": 80.0,
+        "max_platform_c": 89.8,
+        "min_gpu_firmware_margin_c": 5.0,
+        "max_fan_step": 12
+      }
+    },
+    "r2": {
+      "context_260095_public_prose_t0-original": {
+        "samples": 303,
+        "violation_samples": 0,
+        "max_gpu_c": 78.0,
+        "max_platform_c": 87.9,
+        "min_gpu_firmware_margin_c": 10.0,
+        "max_fan_step": 12
+      }
+    },
+    "r2_guard_source_sha256": "cd90cddb1573dc500a3085b315105fef2388d8d2454b560886afb28ae0a05a9e",
+    "r2_guard_modified_sha256": "808b478bbf884f1957cc739e825d1212ff9fa8877d2da29fbe73489f05de6c79",
+    "r2_guard_c": 3.0,
+    "r2_initial_cooldown": {
+      "gpu_c": 43.0,
+      "firmware_margin_c": 52.0,
+      "seconds": 0.024135234009008855
+    }
+  },
+  "postflight": {
+    "r1": {
+      "checks": {
+        "containers_absent": true,
+        "gpu_free": true,
+        "lease": {
+          "device": 66306,
+          "inode": 35395086,
+          "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock"
+        },
+        "model_stats_unchanged": true,
+        "owned_identities_absent": 13,
+        "reference_stopped": true,
+        "run_exit_code": 125
+      },
+      "remote_evidence_sha256": {
+        "client-root/adapters/tensorfold/lie_tensorfold_path.py": "0898468e9ac1a8f9b88a2cfcb5d37f2d06ec952b049e10c3cb8b6af66d3c55bc",
+        "client-root/adapters/tensorfold/profile-v061.json": "1180484a91b49a50c711f13041fe7e95142a483f70f013d0871c237a4659705e",
+        "comparison-run.json": "6e05273df6813cad327642913c310c416ef92de8b579c8bd7765804a327236c5",
+        "context_131072_public_prose_t0-native.jsonl": "f5e5ab1d9c457a8877338d64c82b35e4713dc24934876d10d69bce2c35d4065e",
+        "context_131072_public_prose_t0-native/command.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "context_131072_public_prose_t0-native/observations.jsonl": "4223931836e67218ffc43b5a0006a76c05cc57ad2da0168faf83055c1c97bc67",
+        "context_131072_public_prose_t0-native/result.json": "ea67fd2ea4d3fb5ff2938b020d9b29a6e2ecda1a9df763f734f0500d22499e82",
+        "context_131072_public_prose_t0-native/start.json": "2e6c805691aad24369eb25d290e17d8f60632aae1737f785fb5b6b6b2d652072",
+        "context_131072_public_prose_t0-original.jsonl": "9d7b267908bcbbf39dfc8d56e67cade205413380df1d6aba85df0c1c2eee3596",
+        "context_131072_public_prose_t0-original/command.log": "b6a069fdcfb3cf7283d141342651a0806f630bc9049bce09e8a971dbc080af03",
+        "context_131072_public_prose_t0-original/observations.jsonl": "df7b9c3dd85387b7246a4a2a866278f254c9a9ee29ac44ba46b4f8882f49704d",
+        "context_131072_public_prose_t0-original/result.json": "a366f3de8617798accbaea34eb6f41958484d2b3b86959e6e12e49d605a61924",
+        "context_131072_public_prose_t0-original/start.json": "91d06666e381112ddb17e45844565097d914773bfe932b64cc5efc92d006af10",
+        "context_260095_public_prose_t0-native.jsonl": "510e2738f2693487861a84260076057e9a10d2a8dc0aed19fec417ae3c9f4021",
+        "context_260095_public_prose_t0-native/command.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "context_260095_public_prose_t0-native/observations.jsonl": "34d123d01c5baf6284012a7667c4789cace9637ed22cfd9feb189fa91570c423",
+        "context_260095_public_prose_t0-native/result.json": "67392c0b510a601d9183f1bff6361968b951defd2bfa6f75aeba2dfaa0d7413a",
+        "context_260095_public_prose_t0-native/start.json": "6fa26c96318539649bc651b99f417b463dedc1e5931f89b7640d5b70490e81e6",
+        "context_260095_public_prose_t0-original.jsonl": "a23996eb6d05e5523780c3563fde2e1e05f8fa9b0bb495ed2e8cc1fe8e3b30d5",
+        "context_260095_public_prose_t0-original/command.log": "82ee51764132518f44e46ad0c98f82ba5b95336c55f4025e42c9f13b8e2e2cc3",
+        "context_260095_public_prose_t0-original/observations.jsonl": "3fc48f53abf464462caeb865466db57ab732d8a33e2305db1a8cac9d6fc4367e",
+        "context_260095_public_prose_t0-original/result.json": "c90d348696386615d42df84ffc834a05f9451bc937bf467b3f5211ef9ee1f90b",
+        "context_260095_public_prose_t0-original/start.json": "577f653b1583821a2720d89edac92571154d98043af70db9fa80436d509bce00",
+        "model-stat-before.json": "b20dc40d5a24ea4cbeeb2594b65fb16d294fd18f3d2eaee2ed306793fd404f55",
+        "reference-after.json": "4e92aa283bb0edce32b17e0c18622bd046ae289d7ffb975bb2e45e504dfbe472",
+        "reference-before.json": "4e92aa283bb0edce32b17e0c18622bd046ae289d7ffb975bb2e45e504dfbe472"
+      },
+      "local_evidence_sha256": {
+        "controller.py": "931903f260ed28463db67bdb862c7e9701fae294bb4e16626dad662437822626",
+        "launch.py": "db0556077dbe3a5ddc3de9acf0dee0ae3a55c0d0a0d5d0615f27ace8ecaa9b74",
+        "postflight.py": "4cdf63c03dbbdcde9412acdb700dad55426b41071bf57cd31f258fb1fef3e47c",
+        "postflight.json": "5496c850ccf28038948dc15267828235a6ee61d73c04204f373a9fa0ca74eed7",
+        "controller.log": "c24441caf9514a653578e0f071c63e13bc7e706f0308690aaa83930cb6292568",
+        "transport-result.json": "a11345b3263ca9a44820be15d118eace3805486d63f7694965731313f9bda709"
+      }
+    },
+    "r2": {
+      "checks": {
+        "containers_absent": true,
+        "gpu_free": true,
+        "lease": {
+          "device": 66306,
+          "inode": 35395086,
+          "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock"
+        },
+        "model_stats_unchanged": true,
+        "owned_identities_absent": 6,
+        "reference_stopped": true,
+        "run_exit_code": 0
+      },
+      "remote_evidence_sha256": {
+        "client-root/adapters/tensorfold/lie_tensorfold_path.py": "0898468e9ac1a8f9b88a2cfcb5d37f2d06ec952b049e10c3cb8b6af66d3c55bc",
+        "client-root/adapters/tensorfold/profile-v061.json": "1180484a91b49a50c711f13041fe7e95142a483f70f013d0871c237a4659705e",
+        "comparison-run.json": "3f73797278055931f8dfcbcc0d1a4ac94de417d6ebf5579d066d1ed1ad0ff24b",
+        "context_260095_public_prose_t0-original.jsonl": "5827163a57d535adc0087c529b44a3184d982eb7f29bb7b7c4e10218b021c1c2",
+        "context_260095_public_prose_t0-original/command.log": "480540920ae977ae7837c70b39120cc6528aaa33435dc08a29b520feb44d2232",
+        "context_260095_public_prose_t0-original/observations.jsonl": "5e9e55f7555635a08b14a2e5212c64a1ed4f5f95bd9e7b12bad64a39af3f20a6",
+        "context_260095_public_prose_t0-original/result.json": "811c959bd939bb2f77a82076b897a79ebcd0f49d5b8c608fa90f7c6887827ade",
+        "context_260095_public_prose_t0-original/start.json": "5439546d7e3d70d925c5b6f34ca681b142e892c5b979e943827269c4a90519d3",
+        "model-stat-before.json": "b20dc40d5a24ea4cbeeb2594b65fb16d294fd18f3d2eaee2ed306793fd404f55",
+        "reference-after.json": "4e92aa283bb0edce32b17e0c18622bd046ae289d7ffb975bb2e45e504dfbe472",
+        "reference-before.json": "4e92aa283bb0edce32b17e0c18622bd046ae289d7ffb975bb2e45e504dfbe472",
+        "runner/tools/spark-run.py": "acce9d7a93af0a163f8efa3aa4e579bf97a93f3f9e2d87effb8db21592c8032a",
+        "runner/tools/spark-thermal.py": "808b478bbf884f1957cc739e825d1212ff9fa8877d2da29fbe73489f05de6c79"
+      },
+      "local_evidence_sha256": {
+        "controller.py": "c8dea00f4a1e3064935b5b9b0b0df96441727fa6afa5ee61987f4250ef40fe79",
+        "launch.py": "db0556077dbe3a5ddc3de9acf0dee0ae3a55c0d0a0d5d0615f27ace8ecaa9b74",
+        "postflight.py": "54efa881f4a78ffb8cf8cdbb7880f7208c67ec8944d7ac95935934914b6476dd",
+        "postflight.json": "f30d21d6d45b671e90ed33f64610144bfe5ec221b432159b6e237bdad9ad33a9",
+        "controller.log": "7c9cf64cb18051bcdae70dc595779d97749c1283a14922b930fe9009befb7ccb",
+        "transport-result.json": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+      }
+    }
+  },
+  "limits": [
+    "PLE storage differs: native plan requested mapped RAM and original logs report SSD; rate differences cannot be attributed solely to engine execution.",
+    "One run per accepted context; no repeatability estimate.",
+    "Full sampled output IDs match, but intermediate State/logits and all source branches are not proven 1:1.",
+    "The public prose prompt differs from the earlier 8K/64K inputs, so cross-context trends should not be attributed only to length.",
+    "The original 260095 run followed a thermal interruption; retry measurements may reflect different thermal history.",
+    "The reused build tree embeds a stale LIE_BUILD_ID; source manifest and binary SHA identify the native build.",
+    "MTP, vision, HTTP and concurrency are outside this serial prepared-ID comparison."
+  ]
+}

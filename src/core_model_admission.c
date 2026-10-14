@@ -1,5 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 #include "worker_internal.h"
+#include "throughput.h"
+#include "work_clock.h"
 #include <stdatomic.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -8,6 +10,7 @@
 /* Sole owner thread: open, validate and publish the admitted model once. */
 void lie_core_model_admit(lie_core *w, lie_error *error_out) {
     lie_error error={0};
+    lie_reasoning_format format;lie_reasoning_format_init(&format);
     lie_model_options options={LIE_EXECUTOR_ABI,sizeof(options),w->options.context,w->prefill.capacity_tokens,w->options.rope_profile};
     lie_model_info model={0};lie_mtp_info mtp={.abi_version=LIE_MTP_ABI,.struct_bytes=sizeof(mtp)};
     lie_kernel_plan_info kernel_plan;lie_kernel_plan_info_init(&kernel_plan);
@@ -43,6 +46,33 @@ void lie_core_model_admit(lie_core *w, lie_error *error_out) {
                     "invalid admitted kernel selection name");
                 break;
             }
+    if (rc==LIE_OK) {
+        lie_preparation_api api={.abi_version=LIE_PREPARATION_ABI,.struct_bytes=sizeof(api),.ready_fd=-1};
+        lie_status prepared=lie_model_preparation(w->model,&api,&error);
+        if (prepared==LIE_OK) {
+            if (api.abi_version!=LIE_PREPARATION_ABI || api.struct_bytes!=sizeof(api) ||
+                api.ready_fd<0 || !api.submit || !api.ready || !api.bind || !api.release ||
+                !api.progress || !lie_core_preparation_clock_init(&w->prefill_clock)) {
+                rc=LIE_BACKEND_FAILED;
+                snprintf(error.message,sizeof(error.message),"invalid preparation capability");
+            } else {
+                w->preparation=api;
+                pthread_mutex_lock(&w->gate);
+                w->throughput.prefill.scope=LIE_TIMING_PREPARED_PHASES;
+                pthread_mutex_unlock(&w->gate);
+            }
+        } else if (prepared!=LIE_UNSUPPORTED) rc=prepared;
+    }
+    if (rc==LIE_OK) {
+        lie_error format_error={0};
+        lie_status format_rc=lie_model_get_reasoning_format(w->model,&format,&format_error);
+        if(format_rc==LIE_UNSUPPORTED)lie_reasoning_format_init(&format);
+        else if(format_rc!=LIE_OK){rc=format_rc;error=format_error;}
+        else if(!lie_reasoning_format_valid(&format)){
+            rc=LIE_BACKEND_FAILED;
+            snprintf(error.message,sizeof(error.message),"invalid model reasoning format");
+        }
+    }
     if (rc==LIE_OK && model.prefill_capacity <
         (w->prefill.capacity_tokens < model.context_tokens ?
          w->prefill.capacity_tokens : model.context_tokens)) {
@@ -95,6 +125,7 @@ void lie_core_model_admit(lie_core *w, lie_error *error_out) {
     lie_store_info initial_store;lie_store_snapshot(w->store,&initial_store);
     pthread_mutex_lock(&w->gate);
     w->info.model=model;w->info.mtp=mtp;w->info.vision=vision;
+    w->reasoning_format=format;
     if(rc==LIE_OK)w->kernel_plan=kernel_plan;
     w->steering_info=steering;
     w->info.ssd=initial_store;

@@ -1,0 +1,8 @@
+{
+  "capsule": "0eed3d28acf87e90",
+  "manifest": {
+    "tools/tensorfold-v061/collect-gdn-tree.py": "0568d098e5396ac188f26685f4032d4253f7356532b12e1230d206f8f159d94b"
+  },
+  "archive_bytes": 4252,
+  "archive_sha256": "60aad785941b2af42e879a7098c0352805908371a821d4f1734ee87c89902c74"
+}

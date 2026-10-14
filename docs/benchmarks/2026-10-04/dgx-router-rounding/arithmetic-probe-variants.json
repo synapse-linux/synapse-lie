@@ -1,0 +1,47 @@
+{
+  "variants": [
+    {
+      "variant": 0,
+      "weights_sha256": "9a487875c4c46d96edafb4975431bf747fe4793df1df651226e0312e7c9b7a44",
+      "exact": false,
+      "mismatching_weights": 1,
+      "first_weight_mismatch": 9901
+    },
+    {
+      "variant": 1,
+      "weights_sha256": "d0d858a0e1b22635492bf51eb6c31e69600fff2c014c4d4af0ebc48087d45143",
+      "exact": true,
+      "mismatching_weights": 0,
+      "first_weight_mismatch": null
+    },
+    {
+      "variant": 2,
+      "weights_sha256": "d0d858a0e1b22635492bf51eb6c31e69600fff2c014c4d4af0ebc48087d45143",
+      "exact": true,
+      "mismatching_weights": 0,
+      "first_weight_mismatch": null
+    },
+    {
+      "variant": 3,
+      "weights_sha256": "9a487875c4c46d96edafb4975431bf747fe4793df1df651226e0312e7c9b7a44",
+      "exact": false,
+      "mismatching_weights": 1,
+      "first_weight_mismatch": 9901
+    },
+    {
+      "variant": 4,
+      "weights_sha256": "d0d858a0e1b22635492bf51eb6c31e69600fff2c014c4d4af0ebc48087d45143",
+      "exact": true,
+      "mismatching_weights": 0,
+      "first_weight_mismatch": null
+    },
+    {
+      "variant": 5,
+      "weights_sha256": "5ed53fda6651664f94f8b8dd4f5d566fbe987c85196290fbc774488e9105fec3",
+      "exact": false,
+      "mismatching_weights": 3,
+      "first_weight_mismatch": 7783
+    }
+  ],
+  "scope": "Diagnostic alternatives, not a production correction or acceptance"
+}

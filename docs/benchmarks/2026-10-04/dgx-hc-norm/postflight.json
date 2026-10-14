@@ -1,0 +1,26 @@
+{
+  "scope": "Independent post-collection retirement/lease/reference/artifact verification; no model forward",
+  "started_ns": 1791074320519841054,
+  "exit_code": 0,
+  "errors": [],
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "lease_available": true,
+  "owned_identities_absent": 427,
+  "collector_absent": true,
+  "reference_stopped": true,
+  "reference_configuration_preserved": true,
+  "gpu_free": true,
+  "artifacts": {
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-hc-norm-r1/release/test-cuda-hc": "1011629e290650b4b4dacea5728b530a1154e2aa9aa01efd790545fd80130b8e",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-norm-order-r2/release/test-cuda-projection-capture": "f7091e79446e383e54048539e14e614100ce70b8f913e3ce8491e2358dafde9e",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-forward-norm-r1/release/synapse-lie-bench": "7b96b3066cc8d8b3def86aa77d20f68320f5a128add114871bb93db7121ca63a",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-forward-norm-r1/release/liblie_cuda_hc.a": "2f2022d6ea2f74ac5191a7733b3b60a06b3991125a1b5add4cb148cdf87d14a5",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-decode-logits-r1/release/test-cuda-forward-capture": "0f6156193d5dbff63f68c0ddd97a096b7dbdfdd151a9fce6115e3c63a7159033"
+  },
+  "archive_sha256": "654d4e05f640b5305dd8eb19a2ecf7f48ed2bb9a04a791186a20295f831bfc93",
+  "ended_ns": 1791074320776548424
+}

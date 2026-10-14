@@ -1,0 +1,25 @@
+[
+  {
+    "argv": [
+      "cmake",
+      "--build",
+      "/tmp/lie-ds4-decode-host-20261013",
+      "--target",
+      "test-qwen4exp-expert-pack",
+      "-j2"
+    ],
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "ctest",
+      "--test-dir",
+      "/tmp/lie-ds4-decode-host-20261013",
+      "--output-on-failure",
+      "--no-tests=error",
+      "-R",
+      "^qwen4exp-expert-pack-lossless-cpu$"
+    ],
+    "exit_code": 0
+  }
+]

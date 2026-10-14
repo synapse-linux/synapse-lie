@@ -1,0 +1,25 @@
+{
+  "exit_code": 0,
+  "files_sha256": {
+    "activation-manifest.json": "324fa1745ccd38e3f4cd2e79983edcfe50e91efbc50193f45e792d91987188fd",
+    "asan-no-lsan-receipt.json": "601db7a278ca072b56a27b936e6249bd9a4314e773e8d4e56166159ec0d24e54",
+    "capture.json": "f2e8104c8d5129498f073a15d10555b0ef03a24d371e5777c1efac1b9e675697",
+    "ctest-receipts.json": "1872b27f867645ed895cf4f8c054589cdc2eeebb96ac5792a74f6fdcdde70e55",
+    "field-comparison.json": "8feb8409007a6143dac177343cd4762b5d15af8d7943aea8f42d89e289941116",
+    "final-syntax.json": "d4cade69ee740f8abc50fd016318f7d701b9df9848f1102f0c8dcf9729813c75",
+    "helper-boundary-final.json": "406295b88599831208bbff2a20a3ab0cc80cf496104d8d2e29c560f5f50cb45c",
+    "helper-boundary.json": "fb3da6559aebb5b0bc5aafeeeb77176cfbbd0c0a97ecd42c469f88d5c544b053",
+    "native-collection.json": "0dec91820b81ce03abfcc4bd07ae2f045d40e4688dc2e58cab3320c061984201",
+    "native-download.json": "dfe562a63ccaf914bc5a91fce728f4a277d3b27c6a632b4b9ebf7353d985ab15",
+    "native-members.json": "e5623b39f05f41221e5be68b7f207b3a1eb2781e83e962363f19812631a1359b",
+    "native-postflight.json": "763358c5da802e70d79be20f74df3bdd2349b975d8bc699bd2d9358513fbcebd",
+    "original-capture.json": "c36800195fd4c853da50c3a58486e966e0e05ce5fdeb382a51d7989637036ae5",
+    "original-collection.json": "97a8a706403c24e754f447118e7a1988b1ddf4c0f3d95381a4b6fbf0267ade16",
+    "original-download.json": "4704121ecfcd46838af94308f118c882533d5c62d52f9553de01f669e9cab6a7",
+    "original-members.json": "eb3b28e72392ac6a1e0ab714e511f423343ff2209cb795b3814532cc8574e43b",
+    "original-postflight.json": "cb53d749213e7fcf5709c1b831e80cb0a575dcf31afa091f221228ecc0cbeaf1",
+    "output-comparison.json": "902c611128b926dd7e429cb538a7f319e02a2b33f9c72589a8ee71f8c6e5c3b6",
+    "syntax.json": "bd0064d64654545ff64d5b4448f9bea6e6e76e6bfbfb86818249ad31060ce7d6"
+  },
+  "scope": "Bindings for source-qualified capture, every-field comparison, both complete archive/transport/member proofs and preserved local fixture limitations"
+}

@@ -1,0 +1,40 @@
+{
+  "schema": "synapse-lie.sp01-sp06-integrated-plan.v1",
+  "run_id": "qwen38-sp01-sp06-integrated-20261013-r1",
+  "authorization": "Owner request: test SP01-SP06 together; all compatible SP05 features; dedicated .158",
+  "host": "192.168.5.158",
+  "boot_id": "e76bcfaa-1fb9-44df-8644-087a8a8ae5ff",
+  "source_archive_sha256": "a27c830f5fdf54b0732174090255dc9d7fdea35a24fa888457d7d1c71f120fbe",
+  "source_manifest_sha256": "9555307f2b3d9b0770386f2b4e9deb0c7d6a9937669880012c1273363e34e9de",
+  "runner_sha256": "e919f927872176cddbbffdf68044880ab7922c6df67a33fbbc11ed677c2b6406",
+  "benchmark_sha256": "68baf547f4d2f1a03886db64a17feb48f732d3fa5639910c0cd5c5e8a75ef897",
+  "input_sha256": "e41a833407759e0030bb6aba21fa7b1031dc37a0c0e5ab248356f403dae7f4d5",
+  "lease": "original 66306:35395086 EX|NB",
+  "model": "read-only 66306:34742053",
+  "commands": [
+    "bounded CUDA build",
+    "complete grouped expert fixture including packed direct/grouped decode",
+    "read-only CUDA resource inspection",
+    "same-binary full-feature 8K original-model baseline packed decode off and candidate both; one warmup and three trials each"
+  ],
+  "context_capacity": 262144,
+  "chunk": 2048,
+  "kv_bits": 8,
+  "model_output_tokens": 256,
+  "memory_budget": "observed available (container observer bound 110000 MiB)",
+  "host_budget": "observed available",
+  "all_compatible_features": [
+    "grouped decode",
+    "shared expert fusion both phases",
+    "packed IQ2 gate/up prefill",
+    "packed Q2 down prefill",
+    "packed IQ2/Q2 decode candidate",
+    "GDN projection both phases",
+    "QSA projection both phases",
+    "PLE read ahead",
+    "64 I/O workers",
+    "FP8 prefill 4096 MiB budget"
+  ],
+  "thermal_profile": "fan-controller-firmware-margin-v1",
+  "closure": "owned process/container retirement, two independent postflight scans, unchanged model stat, release original lease; no future grant"
+}

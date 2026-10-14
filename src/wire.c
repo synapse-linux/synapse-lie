@@ -52,6 +52,7 @@ static json_object *timings(const lie_job_info *i) {
     json_object_object_add(t,"forced_reasoning_tokens",json_object_new_int64(i->forced_reasoning_tokens));
     json_object_object_add(t,"prefill_calls",json_object_new_int64(i->prefill_calls));
     json_object_object_add(t,"decode_calls",json_object_new_int64(i->decode_calls));
+    json_object_object_add(t,"prefill_scope",json_object_new_string(i->prefill_timing_scope==LIE_TIMING_PREPARED_PHASES?"prepared_phase_elapsed":"completed_executor_calls"));
     json_object_object_add(t,"prefill_ms",i->timing_valid?json_object_new_double((double)i->prefill_ns/1e6):NULL);
     json_object_object_add(t,"decode_ms",i->timing_valid?json_object_new_double((double)i->decode_ns/1e6):NULL);
     json_object_object_add(t,"prefill_tokens_per_second",i->timing_valid && i->prefill_ns?

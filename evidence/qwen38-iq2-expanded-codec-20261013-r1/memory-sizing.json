@@ -1,0 +1,19 @@
+{
+  "scope": "Static codec sizing only; not a runtime admission or measured peak. Integration must replace old packed allocation, not retain a duplicate. Full scratch and unified-memory admission remain required.",
+  "source_analysis_sha256": "512956e70a0ada9408a7c4d605e33e6a1327ced90cc2e404b853658afc47f80e",
+  "experts": 512,
+  "layers": 48,
+  "n": 640,
+  "k": 2560,
+  "old_bytes_per_expert": 844800,
+  "expanded_bytes_per_expert": 2483200,
+  "added_model_bytes": 40265318400,
+  "added_model_GiB": 37.5,
+  "prior_known_device_bytes": 60180274092,
+  "projected_known_device_bytes": 100445592492,
+  "prior_known_shared_bytes": 61744046992,
+  "projected_known_shared_bytes": 102009365392,
+  "recorded_device_budget_bytes": 113519941223,
+  "projected_shared_headroom_bytes": 11510575831,
+  "runtime_admitted": false
+}

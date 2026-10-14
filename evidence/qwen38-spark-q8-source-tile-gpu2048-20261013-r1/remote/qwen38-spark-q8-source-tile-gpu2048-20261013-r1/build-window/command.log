@@ -1,0 +1,637 @@
+-- Performing Test LIE_COMPILER_IS_AARCH64_LINUX
+-- Performing Test LIE_COMPILER_IS_AARCH64_LINUX - Success
+-- DGX Spark target selected: native CUDA executor (SM 12.1), headless profile
+-- Skipping OpenSSL discovery for the headless Spark benchmark target
+-- Configuring done (0.1s)
+-- Generating done (0.1s)
+-- Build files have been written to: /build
+[1/16] Building C object CMakeFiles/lie_cuda_q8_0_mm_contract.dir/src/cuda_q8_0_mm_contract.c.o
+[2/16] Linking C static library liblie_cuda_q8_0_mm_contract.a
+[3/16] Building C object CMakeFiles/lie_cuda_qwen4exp_weights.dir/src/cuda_qwen4exp_weights.c.o
+[4/16] Building C object CMakeFiles/lie_cuda_qwen4exp_linear.dir/src/cuda_qwen4exp_linear.c.o
+[5/16] Building C object CMakeFiles/lie_cuda_qwen4exp_compute.dir/src/cuda_qwen4exp_workspace_bind.c.o
+[6/16] Building C object CMakeFiles/synapse-lie-bench.dir/tools/cuda-bench-qwen4exp.c.o
+[7/16] Building C object CMakeFiles/test-qwen4exp-q8-dense.dir/tests/test_qwen4exp_q8_dense.c.o
+[8/16] Building C object CMakeFiles/test-qwen4exp-ds4-q8-decode.dir/tests/test_qwen4exp_ds4_q8_decode.c.o
+[9/16] Building CUDA object CMakeFiles/lie_cuda_q8_0_mm.dir/kernels/cuda/q8_0_mm.cu.o
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=64, OUTPUT_F32=true, GUARDED=false, PIPELINED=true, REGISTER=true, CLUSTER=true, DECODE=true, SOURCE_GROUPED=true]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=64, OUTPUT_F32=true, GUARDED=false, PIPELINED=true, DECODE=true, SOURCE_GROUPED=true]" at line 855
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=true, GUARDED=false, DECODE=true]" at line 997
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=64, OUTPUT_F32=true, GUARDED=false, PIPELINED=false, REGISTER=true, CLUSTER=true, DECODE=true, SOURCE_GROUPED=true]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=64, OUTPUT_F32=true, GUARDED=false, PIPELINED=false, DECODE=true, SOURCE_GROUPED=true]" at line 624
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=64, OUTPUT_F32=true, GUARDED=false, PIPELINED=true, DECODE=true, SOURCE_GROUPED=true]" at line 855
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=true, GUARDED=false, DECODE=true]" at line 997
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=32, OUTPUT_F32=true, GUARDED=false, PIPELINED=true, REGISTER=true, CLUSTER=true, DECODE=true, SOURCE_GROUPED=true]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=32, OUTPUT_F32=true, GUARDED=false, PIPELINED=true, DECODE=true, SOURCE_GROUPED=true]" at line 860
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=true, GUARDED=false, DECODE=true]" at line 997
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=32, OUTPUT_F32=true, GUARDED=false, PIPELINED=false, REGISTER=true, CLUSTER=true, DECODE=true, SOURCE_GROUPED=true]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=32, OUTPUT_F32=true, GUARDED=false, PIPELINED=false, DECODE=true, SOURCE_GROUPED=true]" at line 624
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=32, OUTPUT_F32=true, GUARDED=false, PIPELINED=true, DECODE=true, SOURCE_GROUPED=true]" at line 860
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=true, GUARDED=false, DECODE=true]" at line 997
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=16, OUTPUT_F32=true, GUARDED=false, PIPELINED=true, REGISTER=true, CLUSTER=true, DECODE=true, SOURCE_GROUPED=true]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=16, OUTPUT_F32=true, GUARDED=false, PIPELINED=true, DECODE=true, SOURCE_GROUPED=true]" at line 864
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=true, GUARDED=false, DECODE=true]" at line 997
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=16, OUTPUT_F32=true, GUARDED=false, PIPELINED=false, REGISTER=true, CLUSTER=true, DECODE=true, SOURCE_GROUPED=true]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=16, OUTPUT_F32=true, GUARDED=false, PIPELINED=false, DECODE=true, SOURCE_GROUPED=true]" at line 624
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=16, OUTPUT_F32=true, GUARDED=false, PIPELINED=true, DECODE=true, SOURCE_GROUPED=true]" at line 864
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=true, GUARDED=false, DECODE=true]" at line 997
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=64, OUTPUT_F32=true, GUARDED=false, PIPELINED=true, REGISTER=true, CLUSTER=true, DECODE=true, SOURCE_GROUPED=false]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=64, OUTPUT_F32=true, GUARDED=false, PIPELINED=true, DECODE=true, SOURCE_GROUPED=false]" at line 880
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=true, GUARDED=false, DECODE=true]" at line 997
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=64, OUTPUT_F32=true, GUARDED=false, PIPELINED=false, REGISTER=true, CLUSTER=true, DECODE=true, SOURCE_GROUPED=false]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=64, OUTPUT_F32=true, GUARDED=false, PIPELINED=false, DECODE=true, SOURCE_GROUPED=false]" at line 624
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=64, OUTPUT_F32=true, GUARDED=false, PIPELINED=true, DECODE=true, SOURCE_GROUPED=false]" at line 880
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=true, GUARDED=false, DECODE=true]" at line 997
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=32, OUTPUT_F32=true, GUARDED=false, PIPELINED=true, REGISTER=true, CLUSTER=true, DECODE=true, SOURCE_GROUPED=false]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=32, OUTPUT_F32=true, GUARDED=false, PIPELINED=true, DECODE=true, SOURCE_GROUPED=false]" at line 885
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=true, GUARDED=false, DECODE=true]" at line 997
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=32, OUTPUT_F32=true, GUARDED=false, PIPELINED=false, REGISTER=true, CLUSTER=true, DECODE=true, SOURCE_GROUPED=false]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=32, OUTPUT_F32=true, GUARDED=false, PIPELINED=false, DECODE=true, SOURCE_GROUPED=false]" at line 624
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=32, OUTPUT_F32=true, GUARDED=false, PIPELINED=true, DECODE=true, SOURCE_GROUPED=false]" at line 885
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=true, GUARDED=false, DECODE=true]" at line 997
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=16, OUTPUT_F32=true, GUARDED=false, PIPELINED=true, REGISTER=true, CLUSTER=true, DECODE=true, SOURCE_GROUPED=false]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=16, OUTPUT_F32=true, GUARDED=false, PIPELINED=true, DECODE=true, SOURCE_GROUPED=false]" at line 889
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=true, GUARDED=false, DECODE=true]" at line 997
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=16, OUTPUT_F32=true, GUARDED=false, PIPELINED=false, REGISTER=true, CLUSTER=true, DECODE=true, SOURCE_GROUPED=false]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=16, OUTPUT_F32=true, GUARDED=false, PIPELINED=false, DECODE=true, SOURCE_GROUPED=false]" at line 624
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=16, OUTPUT_F32=true, GUARDED=false, PIPELINED=true, DECODE=true, SOURCE_GROUPED=false]" at line 889
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=true, GUARDED=false, DECODE=true]" at line 997
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=64, OUTPUT_F32=false, GUARDED=false, PIPELINED=true, REGISTER=true, CLUSTER=true, DECODE=true, SOURCE_GROUPED=true]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=64, OUTPUT_F32=false, GUARDED=false, PIPELINED=true, DECODE=true, SOURCE_GROUPED=true]" at line 855
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=false, GUARDED=false, DECODE=true]" at line 998
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=64, OUTPUT_F32=false, GUARDED=false, PIPELINED=false, REGISTER=true, CLUSTER=true, DECODE=true, SOURCE_GROUPED=true]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=64, OUTPUT_F32=false, GUARDED=false, PIPELINED=false, DECODE=true, SOURCE_GROUPED=true]" at line 624
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=64, OUTPUT_F32=false, GUARDED=false, PIPELINED=true, DECODE=true, SOURCE_GROUPED=true]" at line 855
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=false, GUARDED=false, DECODE=true]" at line 998
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=32, OUTPUT_F32=false, GUARDED=false, PIPELINED=true, REGISTER=true, CLUSTER=true, DECODE=true, SOURCE_GROUPED=true]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=32, OUTPUT_F32=false, GUARDED=false, PIPELINED=true, DECODE=true, SOURCE_GROUPED=true]" at line 860
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=false, GUARDED=false, DECODE=true]" at line 998
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=32, OUTPUT_F32=false, GUARDED=false, PIPELINED=false, REGISTER=true, CLUSTER=true, DECODE=true, SOURCE_GROUPED=true]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=32, OUTPUT_F32=false, GUARDED=false, PIPELINED=false, DECODE=true, SOURCE_GROUPED=true]" at line 624
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=32, OUTPUT_F32=false, GUARDED=false, PIPELINED=true, DECODE=true, SOURCE_GROUPED=true]" at line 860
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=false, GUARDED=false, DECODE=true]" at line 998
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=16, OUTPUT_F32=false, GUARDED=false, PIPELINED=true, REGISTER=true, CLUSTER=true, DECODE=true, SOURCE_GROUPED=true]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=16, OUTPUT_F32=false, GUARDED=false, PIPELINED=true, DECODE=true, SOURCE_GROUPED=true]" at line 864
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=false, GUARDED=false, DECODE=true]" at line 998
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=16, OUTPUT_F32=false, GUARDED=false, PIPELINED=false, REGISTER=true, CLUSTER=true, DECODE=true, SOURCE_GROUPED=true]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=16, OUTPUT_F32=false, GUARDED=false, PIPELINED=false, DECODE=true, SOURCE_GROUPED=true]" at line 624
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=16, OUTPUT_F32=false, GUARDED=false, PIPELINED=true, DECODE=true, SOURCE_GROUPED=true]" at line 864
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=false, GUARDED=false, DECODE=true]" at line 998
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=64, OUTPUT_F32=false, GUARDED=false, PIPELINED=true, REGISTER=true, CLUSTER=true, DECODE=true, SOURCE_GROUPED=false]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=64, OUTPUT_F32=false, GUARDED=false, PIPELINED=true, DECODE=true, SOURCE_GROUPED=false]" at line 880
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=false, GUARDED=false, DECODE=true]" at line 998
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=64, OUTPUT_F32=false, GUARDED=false, PIPELINED=false, REGISTER=true, CLUSTER=true, DECODE=true, SOURCE_GROUPED=false]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=64, OUTPUT_F32=false, GUARDED=false, PIPELINED=false, DECODE=true, SOURCE_GROUPED=false]" at line 624
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=64, OUTPUT_F32=false, GUARDED=false, PIPELINED=true, DECODE=true, SOURCE_GROUPED=false]" at line 880
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=false, GUARDED=false, DECODE=true]" at line 998
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=32, OUTPUT_F32=false, GUARDED=false, PIPELINED=true, REGISTER=true, CLUSTER=true, DECODE=true, SOURCE_GROUPED=false]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=32, OUTPUT_F32=false, GUARDED=false, PIPELINED=true, DECODE=true, SOURCE_GROUPED=false]" at line 885
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=false, GUARDED=false, DECODE=true]" at line 998
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=32, OUTPUT_F32=false, GUARDED=false, PIPELINED=false, REGISTER=true, CLUSTER=true, DECODE=true, SOURCE_GROUPED=false]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=32, OUTPUT_F32=false, GUARDED=false, PIPELINED=false, DECODE=true, SOURCE_GROUPED=false]" at line 624
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=32, OUTPUT_F32=false, GUARDED=false, PIPELINED=true, DECODE=true, SOURCE_GROUPED=false]" at line 885
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=false, GUARDED=false, DECODE=true]" at line 998
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=16, OUTPUT_F32=false, GUARDED=false, PIPELINED=true, REGISTER=true, CLUSTER=true, DECODE=true, SOURCE_GROUPED=false]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=16, OUTPUT_F32=false, GUARDED=false, PIPELINED=true, DECODE=true, SOURCE_GROUPED=false]" at line 889
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=false, GUARDED=false, DECODE=true]" at line 998
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=16, OUTPUT_F32=false, GUARDED=false, PIPELINED=false, REGISTER=true, CLUSTER=true, DECODE=true, SOURCE_GROUPED=false]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=16, OUTPUT_F32=false, GUARDED=false, PIPELINED=false, DECODE=true, SOURCE_GROUPED=false]" at line 624
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=16, OUTPUT_F32=false, GUARDED=false, PIPELINED=true, DECODE=true, SOURCE_GROUPED=false]" at line 889
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=false, GUARDED=false, DECODE=true]" at line 998
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=64, OUTPUT_F32=true, GUARDED=true, PIPELINED=true, REGISTER=true, CLUSTER=true, DECODE=true, SOURCE_GROUPED=true]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=64, OUTPUT_F32=true, GUARDED=true, PIPELINED=true, DECODE=true, SOURCE_GROUPED=true]" at line 855
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=true, GUARDED=true, DECODE=true]" at line 1004
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=64, OUTPUT_F32=true, GUARDED=true, PIPELINED=false, REGISTER=true, CLUSTER=true, DECODE=true, SOURCE_GROUPED=true]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=64, OUTPUT_F32=true, GUARDED=true, PIPELINED=false, DECODE=true, SOURCE_GROUPED=true]" at line 624
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=64, OUTPUT_F32=true, GUARDED=true, PIPELINED=true, DECODE=true, SOURCE_GROUPED=true]" at line 855
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=true, GUARDED=true, DECODE=true]" at line 1004
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=32, OUTPUT_F32=true, GUARDED=true, PIPELINED=true, REGISTER=true, CLUSTER=true, DECODE=true, SOURCE_GROUPED=true]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=32, OUTPUT_F32=true, GUARDED=true, PIPELINED=true, DECODE=true, SOURCE_GROUPED=true]" at line 860
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=true, GUARDED=true, DECODE=true]" at line 1004
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=32, OUTPUT_F32=true, GUARDED=true, PIPELINED=false, REGISTER=true, CLUSTER=true, DECODE=true, SOURCE_GROUPED=true]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=32, OUTPUT_F32=true, GUARDED=true, PIPELINED=false, DECODE=true, SOURCE_GROUPED=true]" at line 624
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=32, OUTPUT_F32=true, GUARDED=true, PIPELINED=true, DECODE=true, SOURCE_GROUPED=true]" at line 860
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=true, GUARDED=true, DECODE=true]" at line 1004
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=16, OUTPUT_F32=true, GUARDED=true, PIPELINED=true, REGISTER=true, CLUSTER=true, DECODE=true, SOURCE_GROUPED=true]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=16, OUTPUT_F32=true, GUARDED=true, PIPELINED=true, DECODE=true, SOURCE_GROUPED=true]" at line 864
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=true, GUARDED=true, DECODE=true]" at line 1004
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=16, OUTPUT_F32=true, GUARDED=true, PIPELINED=false, REGISTER=true, CLUSTER=true, DECODE=true, SOURCE_GROUPED=true]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=16, OUTPUT_F32=true, GUARDED=true, PIPELINED=false, DECODE=true, SOURCE_GROUPED=true]" at line 624
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=16, OUTPUT_F32=true, GUARDED=true, PIPELINED=true, DECODE=true, SOURCE_GROUPED=true]" at line 864
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=true, GUARDED=true, DECODE=true]" at line 1004
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=64, OUTPUT_F32=true, GUARDED=true, PIPELINED=true, REGISTER=true, CLUSTER=true, DECODE=true, SOURCE_GROUPED=false]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=64, OUTPUT_F32=true, GUARDED=true, PIPELINED=true, DECODE=true, SOURCE_GROUPED=false]" at line 880
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=true, GUARDED=true, DECODE=true]" at line 1004
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=64, OUTPUT_F32=true, GUARDED=true, PIPELINED=false, REGISTER=true, CLUSTER=true, DECODE=true, SOURCE_GROUPED=false]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=64, OUTPUT_F32=true, GUARDED=true, PIPELINED=false, DECODE=true, SOURCE_GROUPED=false]" at line 624
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=64, OUTPUT_F32=true, GUARDED=true, PIPELINED=true, DECODE=true, SOURCE_GROUPED=false]" at line 880
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=true, GUARDED=true, DECODE=true]" at line 1004
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=32, OUTPUT_F32=true, GUARDED=true, PIPELINED=true, REGISTER=true, CLUSTER=true, DECODE=true, SOURCE_GROUPED=false]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=32, OUTPUT_F32=true, GUARDED=true, PIPELINED=true, DECODE=true, SOURCE_GROUPED=false]" at line 885
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=true, GUARDED=true, DECODE=true]" at line 1004
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=32, OUTPUT_F32=true, GUARDED=true, PIPELINED=false, REGISTER=true, CLUSTER=true, DECODE=true, SOURCE_GROUPED=false]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=32, OUTPUT_F32=true, GUARDED=true, PIPELINED=false, DECODE=true, SOURCE_GROUPED=false]" at line 624
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=32, OUTPUT_F32=true, GUARDED=true, PIPELINED=true, DECODE=true, SOURCE_GROUPED=false]" at line 885
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=true, GUARDED=true, DECODE=true]" at line 1004
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=16, OUTPUT_F32=true, GUARDED=true, PIPELINED=true, REGISTER=true, CLUSTER=true, DECODE=true, SOURCE_GROUPED=false]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=16, OUTPUT_F32=true, GUARDED=true, PIPELINED=true, DECODE=true, SOURCE_GROUPED=false]" at line 889
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=true, GUARDED=true, DECODE=true]" at line 1004
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=16, OUTPUT_F32=true, GUARDED=true, PIPELINED=false, REGISTER=true, CLUSTER=true, DECODE=true, SOURCE_GROUPED=false]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=16, OUTPUT_F32=true, GUARDED=true, PIPELINED=false, DECODE=true, SOURCE_GROUPED=false]" at line 624
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=16, OUTPUT_F32=true, GUARDED=true, PIPELINED=true, DECODE=true, SOURCE_GROUPED=false]" at line 889
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=true, GUARDED=true, DECODE=true]" at line 1004
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=64, OUTPUT_F32=false, GUARDED=true, PIPELINED=true, REGISTER=true, CLUSTER=true, DECODE=true, SOURCE_GROUPED=true]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=64, OUTPUT_F32=false, GUARDED=true, PIPELINED=true, DECODE=true, SOURCE_GROUPED=true]" at line 855
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=false, GUARDED=true, DECODE=true]" at line 1005
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=64, OUTPUT_F32=false, GUARDED=true, PIPELINED=false, REGISTER=true, CLUSTER=true, DECODE=true, SOURCE_GROUPED=true]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=64, OUTPUT_F32=false, GUARDED=true, PIPELINED=false, DECODE=true, SOURCE_GROUPED=true]" at line 624
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=64, OUTPUT_F32=false, GUARDED=true, PIPELINED=true, DECODE=true, SOURCE_GROUPED=true]" at line 855
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=false, GUARDED=true, DECODE=true]" at line 1005
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=32, OUTPUT_F32=false, GUARDED=true, PIPELINED=true, REGISTER=true, CLUSTER=true, DECODE=true, SOURCE_GROUPED=true]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=32, OUTPUT_F32=false, GUARDED=true, PIPELINED=true, DECODE=true, SOURCE_GROUPED=true]" at line 860
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=false, GUARDED=true, DECODE=true]" at line 1005
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=32, OUTPUT_F32=false, GUARDED=true, PIPELINED=false, REGISTER=true, CLUSTER=true, DECODE=true, SOURCE_GROUPED=true]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=32, OUTPUT_F32=false, GUARDED=true, PIPELINED=false, DECODE=true, SOURCE_GROUPED=true]" at line 624
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=32, OUTPUT_F32=false, GUARDED=true, PIPELINED=true, DECODE=true, SOURCE_GROUPED=true]" at line 860
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=false, GUARDED=true, DECODE=true]" at line 1005
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=16, OUTPUT_F32=false, GUARDED=true, PIPELINED=true, REGISTER=true, CLUSTER=true, DECODE=true, SOURCE_GROUPED=true]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=16, OUTPUT_F32=false, GUARDED=true, PIPELINED=true, DECODE=true, SOURCE_GROUPED=true]" at line 864
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=false, GUARDED=true, DECODE=true]" at line 1005
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=16, OUTPUT_F32=false, GUARDED=true, PIPELINED=false, REGISTER=true, CLUSTER=true, DECODE=true, SOURCE_GROUPED=true]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=16, OUTPUT_F32=false, GUARDED=true, PIPELINED=false, DECODE=true, SOURCE_GROUPED=true]" at line 624
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=16, OUTPUT_F32=false, GUARDED=true, PIPELINED=true, DECODE=true, SOURCE_GROUPED=true]" at line 864
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=false, GUARDED=true, DECODE=true]" at line 1005
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=64, OUTPUT_F32=false, GUARDED=true, PIPELINED=true, REGISTER=true, CLUSTER=true, DECODE=true, SOURCE_GROUPED=false]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=64, OUTPUT_F32=false, GUARDED=true, PIPELINED=true, DECODE=true, SOURCE_GROUPED=false]" at line 880
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=false, GUARDED=true, DECODE=true]" at line 1005
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=64, OUTPUT_F32=false, GUARDED=true, PIPELINED=false, REGISTER=true, CLUSTER=true, DECODE=true, SOURCE_GROUPED=false]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=64, OUTPUT_F32=false, GUARDED=true, PIPELINED=false, DECODE=true, SOURCE_GROUPED=false]" at line 624
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=64, OUTPUT_F32=false, GUARDED=true, PIPELINED=true, DECODE=true, SOURCE_GROUPED=false]" at line 880
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=false, GUARDED=true, DECODE=true]" at line 1005
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=32, OUTPUT_F32=false, GUARDED=true, PIPELINED=true, REGISTER=true, CLUSTER=true, DECODE=true, SOURCE_GROUPED=false]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=32, OUTPUT_F32=false, GUARDED=true, PIPELINED=true, DECODE=true, SOURCE_GROUPED=false]" at line 885
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=false, GUARDED=true, DECODE=true]" at line 1005
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=32, OUTPUT_F32=false, GUARDED=true, PIPELINED=false, REGISTER=true, CLUSTER=true, DECODE=true, SOURCE_GROUPED=false]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=32, OUTPUT_F32=false, GUARDED=true, PIPELINED=false, DECODE=true, SOURCE_GROUPED=false]" at line 624
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=32, OUTPUT_F32=false, GUARDED=true, PIPELINED=true, DECODE=true, SOURCE_GROUPED=false]" at line 885
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=false, GUARDED=true, DECODE=true]" at line 1005
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=16, OUTPUT_F32=false, GUARDED=true, PIPELINED=true, REGISTER=true, CLUSTER=true, DECODE=true, SOURCE_GROUPED=false]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=16, OUTPUT_F32=false, GUARDED=true, PIPELINED=true, DECODE=true, SOURCE_GROUPED=false]" at line 889
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=false, GUARDED=true, DECODE=true]" at line 1005
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=16, OUTPUT_F32=false, GUARDED=true, PIPELINED=false, REGISTER=true, CLUSTER=true, DECODE=true, SOURCE_GROUPED=false]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=16, OUTPUT_F32=false, GUARDED=true, PIPELINED=false, DECODE=true, SOURCE_GROUPED=false]" at line 624
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=16, OUTPUT_F32=false, GUARDED=true, PIPELINED=true, DECODE=true, SOURCE_GROUPED=false]" at line 889
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=false, GUARDED=true, DECODE=true]" at line 1005
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=64, OUTPUT_F32=true, GUARDED=true, PIPELINED=true, REGISTER=true, CLUSTER=true, DECODE=false, SOURCE_GROUPED=false]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=64, OUTPUT_F32=true, GUARDED=true, PIPELINED=true, DECODE=false, SOURCE_GROUPED=false]" at line 880
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=true, GUARDED=true, DECODE=false]" at line 1045
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=64, OUTPUT_F32=true, GUARDED=true, PIPELINED=false, REGISTER=true, CLUSTER=true, DECODE=false, SOURCE_GROUPED=false]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=64, OUTPUT_F32=true, GUARDED=true, PIPELINED=false, DECODE=false, SOURCE_GROUPED=false]" at line 624
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=64, OUTPUT_F32=true, GUARDED=true, PIPELINED=true, DECODE=false, SOURCE_GROUPED=false]" at line 880
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=true, GUARDED=true, DECODE=false]" at line 1045
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=32, OUTPUT_F32=true, GUARDED=true, PIPELINED=true, REGISTER=true, CLUSTER=true, DECODE=false, SOURCE_GROUPED=false]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=32, OUTPUT_F32=true, GUARDED=true, PIPELINED=true, DECODE=false, SOURCE_GROUPED=false]" at line 885
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=true, GUARDED=true, DECODE=false]" at line 1045
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=32, OUTPUT_F32=true, GUARDED=true, PIPELINED=false, REGISTER=true, CLUSTER=true, DECODE=false, SOURCE_GROUPED=false]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=32, OUTPUT_F32=true, GUARDED=true, PIPELINED=false, DECODE=false, SOURCE_GROUPED=false]" at line 624
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=32, OUTPUT_F32=true, GUARDED=true, PIPELINED=true, DECODE=false, SOURCE_GROUPED=false]" at line 885
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=true, GUARDED=true, DECODE=false]" at line 1045
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=16, OUTPUT_F32=true, GUARDED=true, PIPELINED=true, REGISTER=true, CLUSTER=true, DECODE=false, SOURCE_GROUPED=false]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=16, OUTPUT_F32=true, GUARDED=true, PIPELINED=true, DECODE=false, SOURCE_GROUPED=false]" at line 889
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=true, GUARDED=true, DECODE=false]" at line 1045
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=16, OUTPUT_F32=true, GUARDED=true, PIPELINED=false, REGISTER=true, CLUSTER=true, DECODE=false, SOURCE_GROUPED=false]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=16, OUTPUT_F32=true, GUARDED=true, PIPELINED=false, DECODE=false, SOURCE_GROUPED=false]" at line 624
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=16, OUTPUT_F32=true, GUARDED=true, PIPELINED=true, DECODE=false, SOURCE_GROUPED=false]" at line 889
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=true, GUARDED=true, DECODE=false]" at line 1045
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=64, OUTPUT_F32=false, GUARDED=true, PIPELINED=true, REGISTER=true, CLUSTER=true, DECODE=false, SOURCE_GROUPED=false]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=64, OUTPUT_F32=false, GUARDED=true, PIPELINED=true, DECODE=false, SOURCE_GROUPED=false]" at line 880
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=false, GUARDED=true, DECODE=false]" at line 1046
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=64, OUTPUT_F32=false, GUARDED=true, PIPELINED=false, REGISTER=true, CLUSTER=true, DECODE=false, SOURCE_GROUPED=false]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=64, OUTPUT_F32=false, GUARDED=true, PIPELINED=false, DECODE=false, SOURCE_GROUPED=false]" at line 624
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=64, OUTPUT_F32=false, GUARDED=true, PIPELINED=true, DECODE=false, SOURCE_GROUPED=false]" at line 880
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=false, GUARDED=true, DECODE=false]" at line 1046
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=32, OUTPUT_F32=false, GUARDED=true, PIPELINED=true, REGISTER=true, CLUSTER=true, DECODE=false, SOURCE_GROUPED=false]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=32, OUTPUT_F32=false, GUARDED=true, PIPELINED=true, DECODE=false, SOURCE_GROUPED=false]" at line 885
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=false, GUARDED=true, DECODE=false]" at line 1046
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=32, OUTPUT_F32=false, GUARDED=true, PIPELINED=false, REGISTER=true, CLUSTER=true, DECODE=false, SOURCE_GROUPED=false]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=32, OUTPUT_F32=false, GUARDED=true, PIPELINED=false, DECODE=false, SOURCE_GROUPED=false]" at line 624
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=32, OUTPUT_F32=false, GUARDED=true, PIPELINED=true, DECODE=false, SOURCE_GROUPED=false]" at line 885
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=false, GUARDED=true, DECODE=false]" at line 1046
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=16, OUTPUT_F32=false, GUARDED=true, PIPELINED=true, REGISTER=true, CLUSTER=true, DECODE=false, SOURCE_GROUPED=false]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=16, OUTPUT_F32=false, GUARDED=true, PIPELINED=true, DECODE=false, SOURCE_GROUPED=false]" at line 889
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=false, GUARDED=true, DECODE=false]" at line 1046
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=16, OUTPUT_F32=false, GUARDED=true, PIPELINED=false, REGISTER=true, CLUSTER=true, DECODE=false, SOURCE_GROUPED=false]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=16, OUTPUT_F32=false, GUARDED=true, PIPELINED=false, DECODE=false, SOURCE_GROUPED=false]" at line 624
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=16, OUTPUT_F32=false, GUARDED=true, PIPELINED=true, DECODE=false, SOURCE_GROUPED=false]" at line 889
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=false, GUARDED=true, DECODE=false]" at line 1046
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=64, OUTPUT_F32=true, GUARDED=false, PIPELINED=true, REGISTER=true, CLUSTER=true, DECODE=false, SOURCE_GROUPED=false]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=64, OUTPUT_F32=true, GUARDED=false, PIPELINED=true, DECODE=false, SOURCE_GROUPED=false]" at line 880
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=true, GUARDED=false, DECODE=false]" at line 1047
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=64, OUTPUT_F32=true, GUARDED=false, PIPELINED=false, REGISTER=true, CLUSTER=true, DECODE=false, SOURCE_GROUPED=false]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=64, OUTPUT_F32=true, GUARDED=false, PIPELINED=false, DECODE=false, SOURCE_GROUPED=false]" at line 624
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=64, OUTPUT_F32=true, GUARDED=false, PIPELINED=true, DECODE=false, SOURCE_GROUPED=false]" at line 880
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=true, GUARDED=false, DECODE=false]" at line 1047
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=32, OUTPUT_F32=true, GUARDED=false, PIPELINED=true, REGISTER=true, CLUSTER=true, DECODE=false, SOURCE_GROUPED=false]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=32, OUTPUT_F32=true, GUARDED=false, PIPELINED=true, DECODE=false, SOURCE_GROUPED=false]" at line 885
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=true, GUARDED=false, DECODE=false]" at line 1047
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=32, OUTPUT_F32=true, GUARDED=false, PIPELINED=false, REGISTER=true, CLUSTER=true, DECODE=false, SOURCE_GROUPED=false]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=32, OUTPUT_F32=true, GUARDED=false, PIPELINED=false, DECODE=false, SOURCE_GROUPED=false]" at line 624
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=32, OUTPUT_F32=true, GUARDED=false, PIPELINED=true, DECODE=false, SOURCE_GROUPED=false]" at line 885
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=true, GUARDED=false, DECODE=false]" at line 1047
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=16, OUTPUT_F32=true, GUARDED=false, PIPELINED=true, REGISTER=true, CLUSTER=true, DECODE=false, SOURCE_GROUPED=false]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=16, OUTPUT_F32=true, GUARDED=false, PIPELINED=true, DECODE=false, SOURCE_GROUPED=false]" at line 889
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=true, GUARDED=false, DECODE=false]" at line 1047
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=16, OUTPUT_F32=true, GUARDED=false, PIPELINED=false, REGISTER=true, CLUSTER=true, DECODE=false, SOURCE_GROUPED=false]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=16, OUTPUT_F32=true, GUARDED=false, PIPELINED=false, DECODE=false, SOURCE_GROUPED=false]" at line 624
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=16, OUTPUT_F32=true, GUARDED=false, PIPELINED=true, DECODE=false, SOURCE_GROUPED=false]" at line 889
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=true, GUARDED=false, DECODE=false]" at line 1047
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=64, OUTPUT_F32=false, GUARDED=false, PIPELINED=true, REGISTER=true, CLUSTER=true, DECODE=false, SOURCE_GROUPED=false]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=64, OUTPUT_F32=false, GUARDED=false, PIPELINED=true, DECODE=false, SOURCE_GROUPED=false]" at line 880
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=false, GUARDED=false, DECODE=false]" at line 1048
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=64, OUTPUT_F32=false, GUARDED=false, PIPELINED=false, REGISTER=true, CLUSTER=true, DECODE=false, SOURCE_GROUPED=false]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=64, OUTPUT_F32=false, GUARDED=false, PIPELINED=false, DECODE=false, SOURCE_GROUPED=false]" at line 624
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=64, OUTPUT_F32=false, GUARDED=false, PIPELINED=true, DECODE=false, SOURCE_GROUPED=false]" at line 880
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=false, GUARDED=false, DECODE=false]" at line 1048
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=32, OUTPUT_F32=false, GUARDED=false, PIPELINED=true, REGISTER=true, CLUSTER=true, DECODE=false, SOURCE_GROUPED=false]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=32, OUTPUT_F32=false, GUARDED=false, PIPELINED=true, DECODE=false, SOURCE_GROUPED=false]" at line 885
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=false, GUARDED=false, DECODE=false]" at line 1048
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=32, OUTPUT_F32=false, GUARDED=false, PIPELINED=false, REGISTER=true, CLUSTER=true, DECODE=false, SOURCE_GROUPED=false]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=32, OUTPUT_F32=false, GUARDED=false, PIPELINED=false, DECODE=false, SOURCE_GROUPED=false]" at line 624
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=32, OUTPUT_F32=false, GUARDED=false, PIPELINED=true, DECODE=false, SOURCE_GROUPED=false]" at line 885
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=false, GUARDED=false, DECODE=false]" at line 1048
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=16, OUTPUT_F32=false, GUARDED=false, PIPELINED=true, REGISTER=true, CLUSTER=true, DECODE=false, SOURCE_GROUPED=false]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=16, OUTPUT_F32=false, GUARDED=false, PIPELINED=true, DECODE=false, SOURCE_GROUPED=false]" at line 889
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=false, GUARDED=false, DECODE=false]" at line 1048
+
+/src/kernels/cuda/q8_0_mm.cu(366): warning #128-D: loop is not reachable
+      for(int t=0;t<tiles_per_warp;++t) {
+      ^
+          detected during:
+            instantiation of "void <unnamed>::q8_0_mm_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,REGISTER,CLUSTER,DECODE,SOURCE_GROUPED>(const __nv_bfloat16 *, const uint8_t *, void *, uint32_t, uint32_t, uint32_t, uint32_t, float *, uint32_t, const unsigned int *) [with BM=16, OUTPUT_F32=false, GUARDED=false, PIPELINED=false, REGISTER=true, CLUSTER=true, DECODE=false, SOURCE_GROUPED=false]" at line 601
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=16, OUTPUT_F32=false, GUARDED=false, PIPELINED=false, DECODE=false, SOURCE_GROUPED=false]" at line 624
+            instantiation of "lie_status <unnamed>::launch_tensorcore<BM,OUTPUT_F32,GUARDED,PIPELINED,DECODE,SOURCE_GROUPED>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, const dim3 &, lie_error *, uint32_t, __nv_bool) [with BM=16, OUTPUT_F32=false, GUARDED=false, PIPELINED=true, DECODE=false, SOURCE_GROUPED=false]" at line 889
+            instantiation of "lie_status enqueue<OUTPUT_F32,GUARDED,DECODE>(const lie_cuda_q8_0_mm_args *, lie_cuda_span, lie_error *, __nv_bool, __nv_bool, __nv_bool, __nv_bool, __nv_bool) [with OUTPUT_F32=false, GUARDED=false, DECODE=false]" at line 1048
+
+[10/16] Linking CUDA static library liblie_cuda_q8_0_mm.a
+[11/16] Linking CUDA static library liblie_cuda_qwen4exp_weights.a
+[12/16] Linking CUDA executable test-qwen4exp-q8-dense
+[13/16] Linking CUDA static library liblie_cuda_qwen4exp_linear.a
+[14/16] Linking CUDA static library liblie_cuda_qwen4exp_compute.a
+[15/16] Linking CUDA executable test-qwen4exp-ds4-q8-decode
+[16/16] Linking CUDA executable synapse-lie-bench

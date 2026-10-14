@@ -1,0 +1,18 @@
+{"scope":"synthetic-graph-memory","full_device_bytes":7041852,"compact_device_bytes":7033596,"full_logits_bytes":8514,"compact_logits_bytes":258}
+{"scope":"synthetic-complete-GPU-graph","rows":33,"prefill":1,"head_mode":0,"fault":0,"accepted":0,"position":0,"steps":5,"ple_waits":1,"candidate_hash":"4885b3cdf0a1d235"}
+{"scope":"synthetic-complete-GPU-graph","rows":33,"prefill":1,"head_mode":0,"fault":0,"accepted":0,"position":0,"steps":5,"ple_waits":1,"candidate_hash":"4885b3cdf0a1d235"}
+{"scope":"synthetic-complete-GPU-graph","rows":33,"prefill":1,"head_mode":1,"fault":0,"accepted":0,"position":0,"steps":5,"ple_waits":1,"candidate_hash":"4885b3cdf0a1d235"}
+{"scope":"synthetic-complete-GPU-graph","rows":33,"prefill":1,"head_mode":1,"fault":0,"accepted":0,"position":0,"steps":5,"ple_waits":1,"candidate_hash":"4885b3cdf0a1d235"}
+{"scope":"synthetic-complete-GPU-graph","rows":33,"prefill":1,"head_mode":2,"fault":0,"accepted":0,"position":0,"steps":5,"ple_waits":1,"candidate_hash":"4885b3cdf0a1d235"}
+{"scope":"synthetic-complete-GPU-graph","rows":33,"prefill":1,"head_mode":2,"fault":1,"accepted":0,"position":0,"steps":5,"ple_waits":1,"candidate_hash":"0000000000000000"}
+{"scope":"synthetic-complete-GPU-graph","rows":33,"prefill":1,"head_mode":2,"fault":2,"accepted":0,"position":0,"steps":3,"ple_waits":1,"candidate_hash":"0000000000000000"}
+{"scope":"synthetic-complete-GPU-graph","rows":33,"prefill":1,"head_mode":2,"fault":0,"accepted":0,"position":0,"steps":5,"ple_waits":1,"candidate_hash":"4885b3cdf0a1d235"}
+{"scope":"synthetic-complete-GPU-graph","rows":33,"prefill":1,"head_mode":2,"fault":1,"accepted":0,"position":0,"steps":5,"ple_waits":1,"candidate_hash":"0000000000000000"}
+{"scope":"synthetic-complete-GPU-graph","rows":33,"prefill":1,"head_mode":2,"fault":2,"accepted":0,"position":0,"steps":3,"ple_waits":1,"candidate_hash":"0000000000000000"}
+{"scope":"synthetic-complete-GPU-graph","rows":33,"prefill":1,"head_mode":0,"fault":1,"accepted":0,"position":0,"steps":5,"ple_waits":1,"candidate_hash":"0000000000000000"}
+{"scope":"synthetic-complete-GPU-graph","rows":33,"prefill":1,"head_mode":0,"fault":2,"accepted":0,"position":0,"steps":3,"ple_waits":1,"candidate_hash":"0000000000000000"}
+{"scope":"synthetic-complete-GPU-graph","rows":33,"prefill":1,"head_mode":2,"fault":0,"accepted":1,"position":33,"steps":5,"ple_waits":1,"candidate_hash":"4885b3cdf0a1d235"}
+{"scope":"synthetic-complete-GPU-graph","rows":1,"prefill":0,"head_mode":0,"fault":0,"accepted":0,"position":33,"steps":5,"ple_waits":1,"candidate_hash":"506dcca3ad2d90a1"}
+{"scope":"synthetic-complete-GPU-graph","rows":1,"prefill":0,"head_mode":0,"fault":1,"accepted":0,"position":33,"steps":5,"ple_waits":1,"candidate_hash":"0000000000000000"}
+{"scope":"synthetic-complete-GPU-graph","rows":1,"prefill":0,"head_mode":0,"fault":0,"accepted":1,"position":34,"steps":5,"ple_waits":1,"candidate_hash":"506dcca3ad2d90a1"}
+Full synthetic GPU graph, async PLE, exact rollback/recovery and PP-to-TG transition: PASS

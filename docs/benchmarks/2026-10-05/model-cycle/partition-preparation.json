@@ -1,0 +1,46 @@
+{
+  "bytes_per_control": 11305173984,
+  "complete_case_body_ast_unchanged": true,
+  "complete_conversion_accepted": false,
+  "complete_cycle_qualified": false,
+  "complete_model_qualified": false,
+  "metadata_negative_controls": 10,
+  "metadata_parser_exit_code": 0,
+  "model_capsule": "589a5a751a96de0b",
+  "new_sanitizer_processes_per_mode": 8,
+  "numerical_runtime_changed": false,
+  "performance_accepted": false,
+  "performance_capsule": "1e8d6c0912eb9aba",
+  "proof_sha256": {
+    "evidence/dgx-gdn-cycle-qualification-read-r6-terminal-01/raw/equal-input-racecheck/result.json": "00e698a921f9c70d9c15274a5ad2adbd991ab76722c690345211ef8a702f814c",
+    "evidence/dgx-gdn-cycle-qualification-read-r6-terminal-01/raw/result.json": "936b3713778d6c1357cfcefebc8ba6d66b3d33fb475419a0ec6005a50991f1d0",
+    "evidence/dgx-gdn-cycle-qualification-status-r6-21/status-stdout.log": "669b341d8a3bff2bd6da0fc860dc31e134e4b40beb50ced5b98d7a455a7c0a9c",
+    "evidence/dgx-gdn-cycle-qualification-status-r7-02/status-stdout.log": "209a699e378d9af511a82d1fd1007eeb40fb719f8fc6027db6a981e4003388c8",
+    "evidence/dgx-gdn-cycle-qualification-upload-r7/source.json": "1d055aeccd6a6634860c53e1b4f166e9df506ddf04adce2933bfc7fc62f0aa27",
+    "evidence/dgx-qwen-cycle-model-parity-upload-r1-r7/source.json": "4ec9452d2b0de61cf21e1c38d7916917fb236980f5d94857b6043fa1f4bdc680",
+    "evidence/gdn-cycle-partition-parser-r1/result.json": "ba83ebbec4f6967e0c46b98842df2d172503d94b3c9fbdbdf1d4458506bd204f"
+  },
+  "r6_completed_controls": [
+    "ordinary",
+    "memcheck",
+    "initcheck"
+  ],
+  "r6_controller_signals": [],
+  "r6_exit_code": 125,
+  "r6_racecheck_exit_code": 9,
+  "r6_racecheck_oom_killed": true,
+  "r6_supervisor_retired": true,
+  "r7_attempt": "native-gdn-cycle-qualification-r7",
+  "r7_capsule": "83fee4510f9f62a1",
+  "r7_phase": "racecheck case6 active",
+  "rounds_per_complete_case": 9,
+  "scope": "Retain R6 sanitizer OOM and complete all remaining geometries in fresh processes; no model qualification yet",
+  "source_sha256": {
+    "tools/dgx-parity-remote.py": "75f5d7d194719c69e2dc8ab850e6d9f12371ec3336367e9ab6f38a0790d9a5b6",
+    "tools/tensorfold-v061/gdn-cycle-evidence.py": "329335a810a3ff0fdbf98d668e3b0f34c384ec7d5175e1de9fd5e758fdaceaa7",
+    "tools/tensorfold-v061/probe-gdn-cycle.py": "6c44668526e42373d4d67eab5137e642e9b1bce71e8208d7342195785348c710",
+    "tools/tensorfold-v061/run-gdn-cycle-partitions.py": "a82f520c27cae0326bc278506cb5e5e3947644f58902b1fd6a2379cace4c4351",
+    "tools/tensorfold-v061/run-qwen-cycle-model-parity.py": "a36cf25260fd5da928d0545cea6d19d9c9aa3dd8547fa83bc8e9368d97ab398b"
+  },
+  "whole_fields_per_control": 1032
+}

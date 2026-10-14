@@ -1,0 +1,66 @@
+{
+  "run_id": "qwen38-sp06-fixed-route-profile-20261013-r1",
+  "owner": "Codex LIE Spark session",
+  "started_ns": 1791854422576414329,
+  "exit_code": 0,
+  "future_grant": false,
+  "model_payload_hash_performed": false,
+  "foreign_process_termination": false,
+  "model_before": [
+    66306,
+    34742053,
+    147207127040,
+    1789830972390000000,
+    1789969692273704384
+  ],
+  "admission": {
+    "boot_id": "e76bcfaa-1fb9-44df-8644-087a8a8ae5ff",
+    "gpu": "GPU-3c776c03-84d7-ca7e-5851-643dbf837f3c, 41, 0",
+    "lease": {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+      "device": 66306,
+      "inode": 35395086
+    },
+    "compute_clients": []
+  },
+  "profile_exit": 0,
+  "outputs": {
+    "fixture.nsys-rep": {
+      "bytes": 135009,
+      "sha256": "876c0d9fe616182687f02528ae94a69ef3384327ebd8ee0baa9246635d2e583a"
+    },
+    "fixture.sqlite": {
+      "bytes": 532480,
+      "sha256": "7adc6d9de39aae7c3d7d4c2a93be3ffee6b762eb0fbe9d89e8832ff40be0d2a8"
+    },
+    "profile-window/command.log": {
+      "bytes": 9931,
+      "sha256": "1a69fd2ae63740869656019975265e7346c2e0b3f48e4673be66ffac95ec796a"
+    }
+  },
+  "closure_scans": [
+    {
+      "time_ns": 1791854433340058815,
+      "compute_clients": "",
+      "reference": {}
+    },
+    {
+      "time_ns": 1791854434375838089,
+      "compute_clients": "",
+      "reference": {}
+    }
+  ],
+  "lease_before_release": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "model_after": [
+    66306,
+    34742053,
+    147207127040,
+    1789830972390000000,
+    1789969692273704384
+  ],
+  "ended_ns": 1791854435376015056
+}

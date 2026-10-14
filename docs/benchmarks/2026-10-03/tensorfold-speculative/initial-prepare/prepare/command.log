@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "<string>", line 12, in <module>
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/83a3df4992267f92/third_party/tensorfold-path/src/tensorfold/server/text.py", line 113, in render_prompt_ids
+    ids = [int(t) for t in rendered]
+           ^^^^^^
+ValueError: invalid literal for int() with base 10: 'input_ids'

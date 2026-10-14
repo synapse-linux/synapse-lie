@@ -11,6 +11,7 @@ if(NOT EXISTS "${pristine}" OR NOT PATCH_PROGRAM OR NOT CXX_PROGRAM)
 endif()
 include("${REPOSITORY}/cmake/provider/Source.cmake")
 set(LIE_QWEN_Q2_OPTIMIZED OFF)
+set(LIE_QWEN_F32_PREFILL_ATTENTION OFF) # Test the original format-only recipe.
 file(READ "${REPOSITORY}/adapters/gufo-state/qwen-q2-format-edits.json" recipe)
 string(JSON selected_files GET "${recipe}" selected_files_sha256)
 string(JSON file_count LENGTH "${selected_files}")

@@ -1,0 +1,64 @@
+{
+  "schema": "synapse-lie.mlx-current-source-build.v1",
+  "date": "2026-10-09",
+  "scope": "Compile and link the patched MLX text AR native benchmark at source checkpoint 464292c4 on dedicated .158; no CUDA model execution or performance benchmark",
+  "source_commit": "464292c454b57753fb46e8858ba9280257945bb0",
+  "remote_source_root": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark",
+  "source_sync": {
+    "previous_verified_checkpoint": "06dded326d3f8df1305c21016602965a67640c37",
+    "changed_tracked_files": 18,
+    "verified_tracked_files": 4618,
+    "delta_archive_sha256": "0ce3639723c11b9f9a0329b942fd5898f4c8081ecc7ef88116512570674a89f6",
+    "full_manifest_sha256": "ada34a293dca32b06a848c5ba8a7a6386b2723ddcccf3c327342648740547459",
+    "mismatches": 0
+  },
+  "build": {
+    "tree": "build/modelopt-source-c5a0f0dd",
+    "command": "CUDA_VISIBLE_DEVICES=-1 cmake --build build/modelopt-source-c5a0f0dd --target synapse-lie-bench --parallel 2",
+    "supervisor_exit_code": 0,
+    "child_exit_code": 0,
+    "duration_seconds": 13.83943021701998,
+    "samples": 15,
+    "samples_with_violations": 0,
+    "maximum_observed_gpu_c": 42.0,
+    "minimum_observed_available_bytes": 125902307328,
+    "compiled_changed_cuda_objects": [
+      "qsa_score.cu",
+      "gdn_decode.cu",
+      "hc_fused.cu"
+    ],
+    "executable_sha256": "d480b2f3f7e2960d3938bc9f0c13e993cc4da1baa89cdde169f1f1cf4678aaa8"
+  },
+  "postflight": {
+    "exit_code": 0,
+    "lease_free": true,
+    "lease_device": 66306,
+    "lease_inode": 35395086,
+    "child_absent": true,
+    "remaining_owned_identities": 0,
+    "executable_hash_matches_build": true
+  },
+  "local_evidence_sha256": {
+    "evidence/native-current-build-464292c4/start.json": "c43b27a9b7c3dbbb8a53cdbf032b6db1fc4a4222397486aadc78d5b5ae7ffa8a",
+    "evidence/native-current-build-464292c4/result.json": "c996a9b146b9f1f44d85cae4904285c6801e8eca3a1a7518d78bc8ae9e6445e0",
+    "evidence/native-current-build-464292c4/command.log": "f025f53901ebb71c4906794c9f95878e858d5b0bc2224b68351e628afe5d5c6b",
+    "evidence/native-current-build-464292c4/observations.jsonl": "d9e1c143c28b90266dc1900cee7437142e77ede7df5d5948adb810d3e3395dcc",
+    "evidence/native-current-build-464292c4/build-current-464292c4-sync.json": "4c867060e23d6f6cf81f6630bc12e00925ad091a0aae4dffb1e0f279b5a2c90c",
+    "evidence/native-current-build-464292c4/postflight.json": "914d9751c71aff36531545f86e355809b04c8708460aa2263a241f80529badcd"
+  },
+  "command_exit_codes": {
+    "initial_sandboxed_ssh": 255,
+    "escalated_read_only_ssh": 0,
+    "source_transfer": 0,
+    "supervised_build": 0,
+    "first_evidence_copy_with_literal_braces": 1,
+    "corrected_evidence_copy": 0,
+    "sync_receipt_copy": 0,
+    "independent_postflight": 0
+  },
+  "limitation": "The reused configured build tree retains an older embedded LIE_BUILD_ID. This proves compilation/link at the verified source checkpoint only; the generated numerical operations, State/logits/tokens, GPU fault behavior and performance have not been checked for this checkpoint.",
+  "tests_run": false,
+  "gpu_model_execution": false,
+  "algorithmic_parity_accepted": false,
+  "performance_parity_accepted": false
+}

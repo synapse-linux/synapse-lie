@@ -1,0 +1,61 @@
+{
+  "schema": "synapse-lie.recipe-quality-fixed2048.v1",
+  "recipe_source": "third_party/tensorfold-v061-recipe/tools/bench.py",
+  "recipe_sha256": "6ba0c5bea60a9675b30403df37305acfefbe4be3ab64fd115cdc582876490b1f",
+  "tokenizer_mapping": {
+    "tokenizer_ids_verified": 248077,
+    "gguf_vocab": 248320,
+    "metadata_bytes_read": 4851673,
+    "mapping_sha256": "1ea47dc65bdc42fb4bfacda3f3f2b60ca6e996c8a71331edafc9c5e7d0dd2a2a",
+    "model_stat": [
+      66306,
+      34742053,
+      147207127040,
+      1789830972390000000,
+      1789969692273704384
+    ],
+    "tensor_payload_read": false
+  },
+  "adapter": "Original NATURAL questions, prefixed with a token-boundary prefix of the original prose generator, then rendered through the unchanged checkpoint chat template with thinking disabled. All complete prompts are exactly2048 physical tokens. This is a fixed2K adaptation, not the unmodified upstream suite.",
+  "thinking": false,
+  "generation_limit": 512,
+  "eos_token_id": 248046,
+  "cases": [
+    {
+      "name": "case-0",
+      "question": "Explain how a lock-free ring buffer can pass messages between one writer and one reader without a mutex.",
+      "seed": 1729,
+      "prose_prefix_tokens": 2014,
+      "physical_prompt_tokens": 2048,
+      "ids_sha256": "cc9293ffda1c7de8b446c6503e356d15678c81535082a743cbfb6ada3eadf003",
+      "rendered_sha256": "7b6db63aec5d5194731386fba57861808cef8b53ee15d65b9f97ff9bfae8dde9"
+    },
+    {
+      "name": "case-1",
+      "question": "A librarian has to shelve a cart of books that are already in call-number order. Describe a practical way to merge them into the stacks and what goes wrong if two carts arrive at once.",
+      "seed": 1730,
+      "prose_prefix_tokens": 1996,
+      "physical_prompt_tokens": 2048,
+      "ids_sha256": "b0913fe0393078f9451720d38936b66a37cb74f535c118d3bde41a15250aa4d8",
+      "rendered_sha256": "483b93b53fdd3a1eac53017be9f10cdd00888f8da7808e5fd055d9ee52b2e72f"
+    },
+    {
+      "name": "case-2",
+      "question": "Write a few paragraphs on why weather forecasts get worse further into the future, using the idea of sensitive dependence rather than a list of model names.",
+      "seed": 1731,
+      "prose_prefix_tokens": 2006,
+      "physical_prompt_tokens": 2048,
+      "ids_sha256": "4523949caa23ec33ca1e9770dbaa227a324735a7e23d07d5b9633c4197de04cf",
+      "rendered_sha256": "51cf8b3025957946083553dbcf5a23de48dfea7f90d1a3c8844d1658dd0af46d"
+    },
+    {
+      "name": "case-3",
+      "question": "You are editing a short memo that already contains this sentence: The spare key is taped under the third drawer. Quote that sentence, then rewrite the memo so a contractor can find the key without reading the rest.",
+      "seed": 1732,
+      "prose_prefix_tokens": 1993,
+      "physical_prompt_tokens": 2048,
+      "ids_sha256": "94ae0f81921f3dcdaa8d54fad92cbf64d2a47048016bfcb2f552f6caaee5c75a",
+      "rendered_sha256": "88419b48cf20d0fc06b2c38c9b14d848681ee8f1a620506a98c66748624c645a"
+    }
+  ]
+}

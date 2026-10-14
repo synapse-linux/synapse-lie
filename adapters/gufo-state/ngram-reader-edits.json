@@ -1,0 +1,31 @@
+{
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "description": "C17 row planner and bounded ticketed row I/O; narrow transitional type bindings, no model forward port.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/ngram.hpp",
+      "old": "#include \"src/models/qwen38_flash_next/config.hpp\"",
+      "new": "#include \"src/models/qwen38_flash_next/config.hpp\"\n#define LIE_GUFO_ROW_READER_BINDING 1\n#if LIE_C17_ROW_READER\n#include \"lie/row_reader.h\"\n#include \"lie/row_stage.h\"\n#endif"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/ngram.hpp",
+      "old": "  struct Job {\n    std::uint32_t row;\n    float* dst;\n  };\n  struct Copy {\n    const float* src;\n    float* dst;\n  };\n  void DecodeRow(const std::uint8_t* src, float* dst) const;\n  bool ReadCached(std::uint32_t row, float* dst);\n  bool ReadOne(std::uint32_t row, float* dst, std::vector<std::uint8_t>& buf);\n  void Worker();\n\n  struct CacheEntry {\n    std::atomic_flag busy = ATOMIC_FLAG_INIT;\n    std::uint32_t row{0};\n    bool valid{false};\n  };\n  std::unique_ptr<CacheEntry[]> cache_entries_;\n  std::vector<std::uint8_t> cache_rows_;\n  std::size_t cache_count_{0};\n\n  int fd_{-1};\n  bool direct_{false};\n  std::uint64_t base_offset_{0};\n  std::uint64_t rows_{0};\n  std::uint32_t row_dim_{0};\n  std::size_t row_bytes_{0};\n  core::GgmlType type_{core::GgmlType::kIQ4_NL};\n\n  // A small resident pool keeps decode-time reads from paying thread\n  // creation; prefill batches fan out over the same workers.\n  std::vector<std::thread> workers_;\n  std::mutex mutex_;\n  std::condition_variable wake_;\n  std::condition_variable done_;\n  std::vector<Job> jobs_;\n  std::vector<Copy> copies_;\n  std::size_t next_job_{0};\n  std::size_t pending_{0};\n  bool active_{false};\n  bool failed_{false};\n  bool stop_{false};",
+      "new": "#if LIE_C17_ROW_READER\n  lie_row_reader* reader_{nullptr};\n  lie_row_stage* stage_{nullptr};\n  lie_row_stage_key prepared_key_{};\n  lie_row_ticket prepared_ticket_{};\n  bool selected_{false}, prepared_active_{false};\n  lie_row_ticket ticket_{};\n  std::mutex binding_mutex_;\n  bool active_{false};\n  std::uint64_t rows_{0};\n  std::uint32_t row_dim_{0};\n  std::size_t row_bytes_{0};\n#else\n  struct Job {\n    std::uint32_t row;\n    float* dst;\n  };\n  struct Copy {\n    const float* src;\n    float* dst;\n  };\n  void DecodeRow(const std::uint8_t* src, float* dst) const;\n  bool ReadCached(std::uint32_t row, float* dst);\n  bool ReadOne(std::uint32_t row, float* dst, std::vector<std::uint8_t>& buf);\n  void Worker();\n\n  struct CacheEntry {\n    std::atomic_flag busy = ATOMIC_FLAG_INIT;\n    std::uint32_t row{0};\n    bool valid{false};\n  };\n  std::unique_ptr<CacheEntry[]> cache_entries_;\n  std::vector<std::uint8_t> cache_rows_;\n  std::size_t cache_count_{0};\n\n  int fd_{-1};\n  bool direct_{false};\n  std::uint64_t base_offset_{0};\n  std::uint64_t rows_{0};\n  std::uint32_t row_dim_{0};\n  std::size_t row_bytes_{0};\n  core::GgmlType type_{core::GgmlType::kIQ4_NL};\n\n  // A small resident pool keeps decode-time reads from paying thread\n  // creation; prefill batches fan out over the same workers.\n  std::vector<std::thread> workers_;\n  std::mutex mutex_;\n  std::condition_variable wake_;\n  std::condition_variable done_;\n  std::vector<Job> jobs_;\n  std::vector<Copy> copies_;\n  std::size_t next_job_{0};\n  std::size_t pending_{0};\n  bool active_{false};\n  bool failed_{false};\n  bool stop_{false};\n#endif"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/ngram.cpp",
+      "old": "#include \"src/models/qwen38_flash_next/ngram.hpp\"",
+      "new": "#include \"src/models/qwen38_flash_next/ngram.hpp\"\n#if LIE_C17_ROW_READER\n#include \"gufo_ngram.hpp\"\n#else"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/ngram.cpp",
+      "old": "}  // namespace gufo::models::qwen38_flash_next",
+      "new": "}  // namespace gufo::models::qwen38_flash_next\n#endif // LIE_C17_ROW_READER"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/ngram.hpp",
+      "old": "  [[nodiscard]] std::size_t RowBytes() const noexcept { return row_bytes_; }",
+      "new": "  [[nodiscard]] std::size_t RowBytes() const noexcept { return row_bytes_; }\n#if LIE_C17_ROW_READER\n  // Existing inference owner only. Staging policy/storage is entirely C17.\n  [[nodiscard]] lie_row_stage* RowStage() noexcept { return stage_; }\n  [[nodiscard]] lie_row_reader* RowReader() noexcept { return reader_; }\n  [[nodiscard]] int RowReadyFd() const noexcept { return lie_row_reader_fd(reader_); }\n  [[nodiscard]] lie_row_status BindPrepared(lie_row_ticket, const lie_row_stage_key&);\n  void UnbindPrepared() noexcept;\n#endif"
+    }
+  ]
+}

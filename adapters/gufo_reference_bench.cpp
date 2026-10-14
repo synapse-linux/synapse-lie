@@ -111,6 +111,20 @@ extern "C" lie_status lie_sequence_create(lie_model *m,lie_sequence **out,lie_er
             s->sessions.push_back(std::move(session));s->samplers.emplace_back();}
         *out=s.release();return LIE_OK; });
 }
+extern "C" lie_status lie_model_tokenize_literal(lie_model *m,const char *text,size_t bytes,
+    int32_t *out,size_t capacity,size_t *required,lie_error *e){
+    if(!m||!text||!required||(!out&&capacity)||bytes>LIE_CHAT_BODY_BYTES)return LIE_INVALID;
+    return protect(e,[&]{
+        auto tokens=m->model->tokenizer().Encode(std::string_view(text,bytes),{false,false,false});
+        *required=tokens.size();if(tokens.size()>capacity)return LIE_BUFFER_SMALL;
+        if(!tokens.empty())std::copy(tokens.begin(),tokens.end(),out);
+        return LIE_OK;
+    });
+}
+extern "C" lie_status lie_model_token_is_control(lie_model *m,int32_t token,uint32_t *out,lie_error *e){
+    if(!m||!out||token<0||static_cast<uint32_t>(token)>=m->model->VocabSize())return LIE_INVALID;
+    return protect(e,[&]{*out=m->model->tokenizer().IsSpecialToken(static_cast<uint32_t>(token))?1u:0u;return LIE_OK;});
+}
 extern "C" lie_status lie_sequence_prefill(lie_sequence *s,const int32_t *p,size_t n,lie_error *e) {
     return protect(e,[&] {for(auto &session:s->sessions){std::string error;if(!session->Sync({p,n},&error))return fail(e,error.c_str());}return LIE_OK;});
 }

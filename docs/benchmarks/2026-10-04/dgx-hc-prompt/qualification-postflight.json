@@ -1,0 +1,2128 @@
+{
+  "started_ns": 1791130111408098592,
+  "supervisor": {
+    "pid": 2784343,
+    "start_ticks": 82666015,
+    "group": 2784342,
+    "parent": 2784342,
+    "state": "R"
+  },
+  "exit_code": 0,
+  "errors": [],
+  "scope": "Immutable evidence, artifact and process-retirement verification only",
+  "postflight": true,
+  "arm": "qualification",
+  "conversion_one_to_one_accepted": false,
+  "performance_accepted": false,
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "compiled_source_manifest_sha256": "a4c5fb1e539c8a164aee45f0153d33cd66c097920b6d29abcff90528f8306f46",
+  "production_files_verified": 192,
+  "qualified_artifacts_sha256": {
+    "synapse-lie-bench": "f4cb56fa998084901cf363dbe1457359665ae4e3e1297728b6273904a3b1ee1c",
+    "test-cuda-hc-prompt-qualification": "d9a348fa1fb245376adccb6736dd0c00bea6b422535396ef82c385cbebfebd5f",
+    "test-cuda-hc-tiled-weights": "b8ed0988150a0d8a8a12ffecf5400290af33ee023a84c6cb97d592a3f488aae8",
+    "test-cuda-layer-guards": "7ee812e2f7063205a2f5db4e5bc0a242eec6a62f6fa51bf3cdc82110d6d75fe2",
+    "test-cuda-forward-capture": "4e4f5a6b858ef9f6604ffc61044e349853e86c27ccce4c3949d5dcaf82cd52d2",
+    "test-cuda-qsa-score": "d1ef417cc0fe5342ce079bc0b45491d3a66dcf700d30a8a7aa72b49be738a1f4",
+    "test-cuda-moe": "6be23c1462a6248dcb3915e1edfa9d5560c5469ccae04ce7f51960bd5ce8e4be"
+  },
+  "preceding_artifacts_sha256": {
+    "synapse-lie-bench": "47cb4bf8de7f3c88f57b8b4a0acafee61915a0f34a90988b75163ae6ec6eab85",
+    "test-cuda-hc-tiled-weights": "5f7b96d1b6463a7b3b73ea7ac15d45157ebd5d72a0a556c745575d0894b9fbc4",
+    "test-cuda-layer-guards": "4942d5c0b326bb73698fd6e9f64716826e57391f71459cb5cb501dd8d5db225e",
+    "test-cuda-forward-capture": "e28d0093f4474d467805f927d2851e1a83d382ee707c1d76742b85b8b14a3c79",
+    "test-cuda-qsa-score": "d04d29bfcbd681ff703de211596c86e450a2844dc423286f8c6887e53dfd015e",
+    "test-cuda-moe": "48c25fe10e73a402d6102af8d0c36b048fc34e9aec50fa85e4c9cb10467d3991"
+  },
+  "preserved_initial_exit_code": 125,
+  "raw_selfcheck_witnesses_verified": 180,
+  "original_fields_exact": 30,
+  "guard_cases_passed": 6,
+  "comparison_reports": {
+    "ordinary": {
+      "fields": [
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "tiled-words",
+          "reference": "tiled-words",
+          "bytes": 1638400,
+          "exact": true,
+          "first_mismatch": 1638400
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "scales",
+          "reference": "scales",
+          "bytes": 204800,
+          "exact": true,
+          "first_mismatch": 204800
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "biases",
+          "reference": "biases",
+          "bytes": 204800,
+          "exact": true,
+          "first_mismatch": 204800
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "tiled-words",
+          "reference": "tiled-words",
+          "bytes": 1638400,
+          "exact": true,
+          "first_mismatch": 1638400
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "scales",
+          "reference": "scales",
+          "bytes": 204800,
+          "exact": true,
+          "first_mismatch": 204800
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "biases",
+          "reference": "biases",
+          "bytes": 204800,
+          "exact": true,
+          "first_mismatch": 204800
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "act",
+          "reference": "act",
+          "bytes": 10880,
+          "exact": true,
+          "first_mismatch": 10880
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "normed",
+          "reference": "normed",
+          "bytes": 348160,
+          "exact": true,
+          "first_mismatch": 348160
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-released-up",
+          "reference": "original-up",
+          "bytes": 348160,
+          "exact": true,
+          "first_mismatch": 348160
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-fused-up",
+          "reference": "original-up",
+          "bytes": 348160,
+          "exact": true,
+          "first_mismatch": 348160
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-released-mixed",
+          "reference": "original-mixed",
+          "bytes": 87040,
+          "exact": true,
+          "first_mismatch": 87040
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-fused-mixed",
+          "reference": "original-mixed",
+          "bytes": 87040,
+          "exact": true,
+          "first_mismatch": 87040
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-released-sums",
+          "reference": "original-sums",
+          "bytes": 5440,
+          "exact": true,
+          "first_mismatch": 5440
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-fused-sums",
+          "reference": "original-sums",
+          "bytes": 5440,
+          "exact": true,
+          "first_mismatch": 5440
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-0-released-mixed",
+          "reference": "original-mixed",
+          "bytes": 87040,
+          "exact": true,
+          "first_mismatch": 87040
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-0-fused-mixed",
+          "reference": "original-mixed",
+          "bytes": 87040,
+          "exact": true,
+          "first_mismatch": 87040
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-0-released-sums",
+          "reference": "original-sums",
+          "bytes": 5440,
+          "exact": true,
+          "first_mismatch": 5440
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-0-fused-sums",
+          "reference": "original-sums",
+          "bytes": 5440,
+          "exact": true,
+          "first_mismatch": 5440
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "act",
+          "reference": "act",
+          "bytes": 20480,
+          "exact": true,
+          "first_mismatch": 20480
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "normed",
+          "reference": "normed",
+          "bytes": 655360,
+          "exact": true,
+          "first_mismatch": 655360
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-released-up",
+          "reference": "original-up",
+          "bytes": 655360,
+          "exact": true,
+          "first_mismatch": 655360
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-fused-up",
+          "reference": "original-up",
+          "bytes": 655360,
+          "exact": true,
+          "first_mismatch": 655360
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-released-mixed",
+          "reference": "original-mixed",
+          "bytes": 163840,
+          "exact": true,
+          "first_mismatch": 163840
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-fused-mixed",
+          "reference": "original-mixed",
+          "bytes": 163840,
+          "exact": true,
+          "first_mismatch": 163840
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-released-sums",
+          "reference": "original-sums",
+          "bytes": 10240,
+          "exact": true,
+          "first_mismatch": 10240
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-fused-sums",
+          "reference": "original-sums",
+          "bytes": 10240,
+          "exact": true,
+          "first_mismatch": 10240
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-0-released-mixed",
+          "reference": "original-mixed",
+          "bytes": 163840,
+          "exact": true,
+          "first_mismatch": 163840
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-0-fused-mixed",
+          "reference": "original-mixed",
+          "bytes": 163840,
+          "exact": true,
+          "first_mismatch": 163840
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-0-released-sums",
+          "reference": "original-sums",
+          "bytes": 10240,
+          "exact": true,
+          "first_mismatch": 10240
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-0-fused-sums",
+          "reference": "original-sums",
+          "bytes": 10240,
+          "exact": true,
+          "first_mismatch": 10240
+        }
+      ],
+      "guards": [
+        {
+          "event": "guard",
+          "rows": 512,
+          "value": 1,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        },
+        {
+          "event": "guard",
+          "rows": 512,
+          "value": 8,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        },
+        {
+          "event": "guard",
+          "rows": 512,
+          "value": 2147483648,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        },
+        {
+          "event": "guard",
+          "rows": 2048,
+          "value": 1,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        },
+        {
+          "event": "guard",
+          "rows": 2048,
+          "value": 8,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        },
+        {
+          "event": "guard",
+          "rows": 2048,
+          "value": 2147483648,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        }
+      ],
+      "qualification": {
+        "event": "qualification",
+        "passed": 1,
+        "checked": 1,
+        "cached": 0,
+        "mismatch": 0,
+        "backend_failed": 0,
+        "fields": 30,
+        "unequal": 0
+      },
+      "completion": {
+        "event": "complete",
+        "exit_code": 0,
+        "fields_exact": 30,
+        "private_draws": 7,
+        "comparison_rounds": 4,
+        "guard_cases": 6,
+        "device_decision_cached": true
+      },
+      "command_log_sha256": "b414e1489da7dabc46b89bab94f361b58099e20c5b4487670dc7bd52b862a398"
+    },
+    "asan": {
+      "fields": [
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "tiled-words",
+          "reference": "tiled-words",
+          "bytes": 1638400,
+          "exact": true,
+          "first_mismatch": 1638400
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "scales",
+          "reference": "scales",
+          "bytes": 204800,
+          "exact": true,
+          "first_mismatch": 204800
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "biases",
+          "reference": "biases",
+          "bytes": 204800,
+          "exact": true,
+          "first_mismatch": 204800
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "tiled-words",
+          "reference": "tiled-words",
+          "bytes": 1638400,
+          "exact": true,
+          "first_mismatch": 1638400
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "scales",
+          "reference": "scales",
+          "bytes": 204800,
+          "exact": true,
+          "first_mismatch": 204800
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "biases",
+          "reference": "biases",
+          "bytes": 204800,
+          "exact": true,
+          "first_mismatch": 204800
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "act",
+          "reference": "act",
+          "bytes": 10880,
+          "exact": true,
+          "first_mismatch": 10880
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "normed",
+          "reference": "normed",
+          "bytes": 348160,
+          "exact": true,
+          "first_mismatch": 348160
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-released-up",
+          "reference": "original-up",
+          "bytes": 348160,
+          "exact": true,
+          "first_mismatch": 348160
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-fused-up",
+          "reference": "original-up",
+          "bytes": 348160,
+          "exact": true,
+          "first_mismatch": 348160
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-released-mixed",
+          "reference": "original-mixed",
+          "bytes": 87040,
+          "exact": true,
+          "first_mismatch": 87040
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-fused-mixed",
+          "reference": "original-mixed",
+          "bytes": 87040,
+          "exact": true,
+          "first_mismatch": 87040
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-released-sums",
+          "reference": "original-sums",
+          "bytes": 5440,
+          "exact": true,
+          "first_mismatch": 5440
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-fused-sums",
+          "reference": "original-sums",
+          "bytes": 5440,
+          "exact": true,
+          "first_mismatch": 5440
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-0-released-mixed",
+          "reference": "original-mixed",
+          "bytes": 87040,
+          "exact": true,
+          "first_mismatch": 87040
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-0-fused-mixed",
+          "reference": "original-mixed",
+          "bytes": 87040,
+          "exact": true,
+          "first_mismatch": 87040
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-0-released-sums",
+          "reference": "original-sums",
+          "bytes": 5440,
+          "exact": true,
+          "first_mismatch": 5440
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-0-fused-sums",
+          "reference": "original-sums",
+          "bytes": 5440,
+          "exact": true,
+          "first_mismatch": 5440
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "act",
+          "reference": "act",
+          "bytes": 20480,
+          "exact": true,
+          "first_mismatch": 20480
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "normed",
+          "reference": "normed",
+          "bytes": 655360,
+          "exact": true,
+          "first_mismatch": 655360
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-released-up",
+          "reference": "original-up",
+          "bytes": 655360,
+          "exact": true,
+          "first_mismatch": 655360
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-fused-up",
+          "reference": "original-up",
+          "bytes": 655360,
+          "exact": true,
+          "first_mismatch": 655360
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-released-mixed",
+          "reference": "original-mixed",
+          "bytes": 163840,
+          "exact": true,
+          "first_mismatch": 163840
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-fused-mixed",
+          "reference": "original-mixed",
+          "bytes": 163840,
+          "exact": true,
+          "first_mismatch": 163840
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-released-sums",
+          "reference": "original-sums",
+          "bytes": 10240,
+          "exact": true,
+          "first_mismatch": 10240
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-fused-sums",
+          "reference": "original-sums",
+          "bytes": 10240,
+          "exact": true,
+          "first_mismatch": 10240
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-0-released-mixed",
+          "reference": "original-mixed",
+          "bytes": 163840,
+          "exact": true,
+          "first_mismatch": 163840
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-0-fused-mixed",
+          "reference": "original-mixed",
+          "bytes": 163840,
+          "exact": true,
+          "first_mismatch": 163840
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-0-released-sums",
+          "reference": "original-sums",
+          "bytes": 10240,
+          "exact": true,
+          "first_mismatch": 10240
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-0-fused-sums",
+          "reference": "original-sums",
+          "bytes": 10240,
+          "exact": true,
+          "first_mismatch": 10240
+        }
+      ],
+      "guards": [
+        {
+          "event": "guard",
+          "rows": 512,
+          "value": 1,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        },
+        {
+          "event": "guard",
+          "rows": 512,
+          "value": 8,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        },
+        {
+          "event": "guard",
+          "rows": 512,
+          "value": 2147483648,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        },
+        {
+          "event": "guard",
+          "rows": 2048,
+          "value": 1,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        },
+        {
+          "event": "guard",
+          "rows": 2048,
+          "value": 8,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        },
+        {
+          "event": "guard",
+          "rows": 2048,
+          "value": 2147483648,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        }
+      ],
+      "qualification": {
+        "event": "qualification",
+        "passed": 1,
+        "checked": 1,
+        "cached": 0,
+        "mismatch": 0,
+        "backend_failed": 0,
+        "fields": 30,
+        "unequal": 0
+      },
+      "completion": {
+        "event": "complete",
+        "exit_code": 0,
+        "fields_exact": 30,
+        "private_draws": 7,
+        "comparison_rounds": 4,
+        "guard_cases": 6,
+        "device_decision_cached": true
+      },
+      "command_log_sha256": "b414e1489da7dabc46b89bab94f361b58099e20c5b4487670dc7bd52b862a398"
+    },
+    "memcheck": {
+      "fields": [
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "tiled-words",
+          "reference": "tiled-words",
+          "bytes": 1638400,
+          "exact": true,
+          "first_mismatch": 1638400
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "scales",
+          "reference": "scales",
+          "bytes": 204800,
+          "exact": true,
+          "first_mismatch": 204800
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "biases",
+          "reference": "biases",
+          "bytes": 204800,
+          "exact": true,
+          "first_mismatch": 204800
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "tiled-words",
+          "reference": "tiled-words",
+          "bytes": 1638400,
+          "exact": true,
+          "first_mismatch": 1638400
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "scales",
+          "reference": "scales",
+          "bytes": 204800,
+          "exact": true,
+          "first_mismatch": 204800
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "biases",
+          "reference": "biases",
+          "bytes": 204800,
+          "exact": true,
+          "first_mismatch": 204800
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "act",
+          "reference": "act",
+          "bytes": 10880,
+          "exact": true,
+          "first_mismatch": 10880
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "normed",
+          "reference": "normed",
+          "bytes": 348160,
+          "exact": true,
+          "first_mismatch": 348160
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-released-up",
+          "reference": "original-up",
+          "bytes": 348160,
+          "exact": true,
+          "first_mismatch": 348160
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-fused-up",
+          "reference": "original-up",
+          "bytes": 348160,
+          "exact": true,
+          "first_mismatch": 348160
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-released-mixed",
+          "reference": "original-mixed",
+          "bytes": 87040,
+          "exact": true,
+          "first_mismatch": 87040
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-fused-mixed",
+          "reference": "original-mixed",
+          "bytes": 87040,
+          "exact": true,
+          "first_mismatch": 87040
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-released-sums",
+          "reference": "original-sums",
+          "bytes": 5440,
+          "exact": true,
+          "first_mismatch": 5440
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-fused-sums",
+          "reference": "original-sums",
+          "bytes": 5440,
+          "exact": true,
+          "first_mismatch": 5440
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-0-released-mixed",
+          "reference": "original-mixed",
+          "bytes": 87040,
+          "exact": true,
+          "first_mismatch": 87040
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-0-fused-mixed",
+          "reference": "original-mixed",
+          "bytes": 87040,
+          "exact": true,
+          "first_mismatch": 87040
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-0-released-sums",
+          "reference": "original-sums",
+          "bytes": 5440,
+          "exact": true,
+          "first_mismatch": 5440
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-0-fused-sums",
+          "reference": "original-sums",
+          "bytes": 5440,
+          "exact": true,
+          "first_mismatch": 5440
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "act",
+          "reference": "act",
+          "bytes": 20480,
+          "exact": true,
+          "first_mismatch": 20480
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "normed",
+          "reference": "normed",
+          "bytes": 655360,
+          "exact": true,
+          "first_mismatch": 655360
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-released-up",
+          "reference": "original-up",
+          "bytes": 655360,
+          "exact": true,
+          "first_mismatch": 655360
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-fused-up",
+          "reference": "original-up",
+          "bytes": 655360,
+          "exact": true,
+          "first_mismatch": 655360
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-released-mixed",
+          "reference": "original-mixed",
+          "bytes": 163840,
+          "exact": true,
+          "first_mismatch": 163840
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-fused-mixed",
+          "reference": "original-mixed",
+          "bytes": 163840,
+          "exact": true,
+          "first_mismatch": 163840
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-released-sums",
+          "reference": "original-sums",
+          "bytes": 10240,
+          "exact": true,
+          "first_mismatch": 10240
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-fused-sums",
+          "reference": "original-sums",
+          "bytes": 10240,
+          "exact": true,
+          "first_mismatch": 10240
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-0-released-mixed",
+          "reference": "original-mixed",
+          "bytes": 163840,
+          "exact": true,
+          "first_mismatch": 163840
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-0-fused-mixed",
+          "reference": "original-mixed",
+          "bytes": 163840,
+          "exact": true,
+          "first_mismatch": 163840
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-0-released-sums",
+          "reference": "original-sums",
+          "bytes": 10240,
+          "exact": true,
+          "first_mismatch": 10240
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-0-fused-sums",
+          "reference": "original-sums",
+          "bytes": 10240,
+          "exact": true,
+          "first_mismatch": 10240
+        }
+      ],
+      "guards": [
+        {
+          "event": "guard",
+          "rows": 512,
+          "value": 1,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        },
+        {
+          "event": "guard",
+          "rows": 512,
+          "value": 8,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        },
+        {
+          "event": "guard",
+          "rows": 512,
+          "value": 2147483648,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        },
+        {
+          "event": "guard",
+          "rows": 2048,
+          "value": 1,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        },
+        {
+          "event": "guard",
+          "rows": 2048,
+          "value": 8,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        },
+        {
+          "event": "guard",
+          "rows": 2048,
+          "value": 2147483648,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        }
+      ],
+      "qualification": {
+        "event": "qualification",
+        "passed": 1,
+        "checked": 1,
+        "cached": 0,
+        "mismatch": 0,
+        "backend_failed": 0,
+        "fields": 30,
+        "unequal": 0
+      },
+      "completion": {
+        "event": "complete",
+        "exit_code": 0,
+        "fields_exact": 30,
+        "private_draws": 7,
+        "comparison_rounds": 4,
+        "guard_cases": 6,
+        "device_decision_cached": true
+      },
+      "command_log_sha256": "c2b75350f28ad00adf93bf3dd8fc3415dd65951e9e73ab1aec99e1292b097e9d"
+    },
+    "initcheck": {
+      "fields": [
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "tiled-words",
+          "reference": "tiled-words",
+          "bytes": 1638400,
+          "exact": true,
+          "first_mismatch": 1638400
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "scales",
+          "reference": "scales",
+          "bytes": 204800,
+          "exact": true,
+          "first_mismatch": 204800
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "biases",
+          "reference": "biases",
+          "bytes": 204800,
+          "exact": true,
+          "first_mismatch": 204800
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "tiled-words",
+          "reference": "tiled-words",
+          "bytes": 1638400,
+          "exact": true,
+          "first_mismatch": 1638400
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "scales",
+          "reference": "scales",
+          "bytes": 204800,
+          "exact": true,
+          "first_mismatch": 204800
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "biases",
+          "reference": "biases",
+          "bytes": 204800,
+          "exact": true,
+          "first_mismatch": 204800
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "act",
+          "reference": "act",
+          "bytes": 10880,
+          "exact": true,
+          "first_mismatch": 10880
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "normed",
+          "reference": "normed",
+          "bytes": 348160,
+          "exact": true,
+          "first_mismatch": 348160
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-released-up",
+          "reference": "original-up",
+          "bytes": 348160,
+          "exact": true,
+          "first_mismatch": 348160
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-fused-up",
+          "reference": "original-up",
+          "bytes": 348160,
+          "exact": true,
+          "first_mismatch": 348160
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-released-mixed",
+          "reference": "original-mixed",
+          "bytes": 87040,
+          "exact": true,
+          "first_mismatch": 87040
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-fused-mixed",
+          "reference": "original-mixed",
+          "bytes": 87040,
+          "exact": true,
+          "first_mismatch": 87040
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-released-sums",
+          "reference": "original-sums",
+          "bytes": 5440,
+          "exact": true,
+          "first_mismatch": 5440
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-fused-sums",
+          "reference": "original-sums",
+          "bytes": 5440,
+          "exact": true,
+          "first_mismatch": 5440
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-0-released-mixed",
+          "reference": "original-mixed",
+          "bytes": 87040,
+          "exact": true,
+          "first_mismatch": 87040
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-0-fused-mixed",
+          "reference": "original-mixed",
+          "bytes": 87040,
+          "exact": true,
+          "first_mismatch": 87040
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-0-released-sums",
+          "reference": "original-sums",
+          "bytes": 5440,
+          "exact": true,
+          "first_mismatch": 5440
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-0-fused-sums",
+          "reference": "original-sums",
+          "bytes": 5440,
+          "exact": true,
+          "first_mismatch": 5440
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "act",
+          "reference": "act",
+          "bytes": 20480,
+          "exact": true,
+          "first_mismatch": 20480
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "normed",
+          "reference": "normed",
+          "bytes": 655360,
+          "exact": true,
+          "first_mismatch": 655360
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-released-up",
+          "reference": "original-up",
+          "bytes": 655360,
+          "exact": true,
+          "first_mismatch": 655360
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-fused-up",
+          "reference": "original-up",
+          "bytes": 655360,
+          "exact": true,
+          "first_mismatch": 655360
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-released-mixed",
+          "reference": "original-mixed",
+          "bytes": 163840,
+          "exact": true,
+          "first_mismatch": 163840
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-fused-mixed",
+          "reference": "original-mixed",
+          "bytes": 163840,
+          "exact": true,
+          "first_mismatch": 163840
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-released-sums",
+          "reference": "original-sums",
+          "bytes": 10240,
+          "exact": true,
+          "first_mismatch": 10240
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-fused-sums",
+          "reference": "original-sums",
+          "bytes": 10240,
+          "exact": true,
+          "first_mismatch": 10240
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-0-released-mixed",
+          "reference": "original-mixed",
+          "bytes": 163840,
+          "exact": true,
+          "first_mismatch": 163840
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-0-fused-mixed",
+          "reference": "original-mixed",
+          "bytes": 163840,
+          "exact": true,
+          "first_mismatch": 163840
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-0-released-sums",
+          "reference": "original-sums",
+          "bytes": 10240,
+          "exact": true,
+          "first_mismatch": 10240
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-0-fused-sums",
+          "reference": "original-sums",
+          "bytes": 10240,
+          "exact": true,
+          "first_mismatch": 10240
+        }
+      ],
+      "guards": [
+        {
+          "event": "guard",
+          "rows": 512,
+          "value": 1,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        },
+        {
+          "event": "guard",
+          "rows": 512,
+          "value": 8,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        },
+        {
+          "event": "guard",
+          "rows": 512,
+          "value": 2147483648,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        },
+        {
+          "event": "guard",
+          "rows": 2048,
+          "value": 1,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        },
+        {
+          "event": "guard",
+          "rows": 2048,
+          "value": 8,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        },
+        {
+          "event": "guard",
+          "rows": 2048,
+          "value": 2147483648,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        }
+      ],
+      "qualification": {
+        "event": "qualification",
+        "passed": 1,
+        "checked": 1,
+        "cached": 0,
+        "mismatch": 0,
+        "backend_failed": 0,
+        "fields": 30,
+        "unequal": 0
+      },
+      "completion": {
+        "event": "complete",
+        "exit_code": 0,
+        "fields_exact": 30,
+        "private_draws": 7,
+        "comparison_rounds": 4,
+        "guard_cases": 6,
+        "device_decision_cached": true
+      },
+      "command_log_sha256": "c2b75350f28ad00adf93bf3dd8fc3415dd65951e9e73ab1aec99e1292b097e9d"
+    },
+    "racecheck": {
+      "fields": [
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "tiled-words",
+          "reference": "tiled-words",
+          "bytes": 1638400,
+          "exact": true,
+          "first_mismatch": 1638400
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "scales",
+          "reference": "scales",
+          "bytes": 204800,
+          "exact": true,
+          "first_mismatch": 204800
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "biases",
+          "reference": "biases",
+          "bytes": 204800,
+          "exact": true,
+          "first_mismatch": 204800
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "tiled-words",
+          "reference": "tiled-words",
+          "bytes": 1638400,
+          "exact": true,
+          "first_mismatch": 1638400
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "scales",
+          "reference": "scales",
+          "bytes": 204800,
+          "exact": true,
+          "first_mismatch": 204800
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "biases",
+          "reference": "biases",
+          "bytes": 204800,
+          "exact": true,
+          "first_mismatch": 204800
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "act",
+          "reference": "act",
+          "bytes": 10880,
+          "exact": true,
+          "first_mismatch": 10880
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "normed",
+          "reference": "normed",
+          "bytes": 348160,
+          "exact": true,
+          "first_mismatch": 348160
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-released-up",
+          "reference": "original-up",
+          "bytes": 348160,
+          "exact": true,
+          "first_mismatch": 348160
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-fused-up",
+          "reference": "original-up",
+          "bytes": 348160,
+          "exact": true,
+          "first_mismatch": 348160
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-released-mixed",
+          "reference": "original-mixed",
+          "bytes": 87040,
+          "exact": true,
+          "first_mismatch": 87040
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-fused-mixed",
+          "reference": "original-mixed",
+          "bytes": 87040,
+          "exact": true,
+          "first_mismatch": 87040
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-released-sums",
+          "reference": "original-sums",
+          "bytes": 5440,
+          "exact": true,
+          "first_mismatch": 5440
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-fused-sums",
+          "reference": "original-sums",
+          "bytes": 5440,
+          "exact": true,
+          "first_mismatch": 5440
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-0-released-mixed",
+          "reference": "original-mixed",
+          "bytes": 87040,
+          "exact": true,
+          "first_mismatch": 87040
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-0-fused-mixed",
+          "reference": "original-mixed",
+          "bytes": 87040,
+          "exact": true,
+          "first_mismatch": 87040
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-0-released-sums",
+          "reference": "original-sums",
+          "bytes": 5440,
+          "exact": true,
+          "first_mismatch": 5440
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-0-fused-sums",
+          "reference": "original-sums",
+          "bytes": 5440,
+          "exact": true,
+          "first_mismatch": 5440
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "act",
+          "reference": "act",
+          "bytes": 20480,
+          "exact": true,
+          "first_mismatch": 20480
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "normed",
+          "reference": "normed",
+          "bytes": 655360,
+          "exact": true,
+          "first_mismatch": 655360
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-released-up",
+          "reference": "original-up",
+          "bytes": 655360,
+          "exact": true,
+          "first_mismatch": 655360
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-fused-up",
+          "reference": "original-up",
+          "bytes": 655360,
+          "exact": true,
+          "first_mismatch": 655360
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-released-mixed",
+          "reference": "original-mixed",
+          "bytes": 163840,
+          "exact": true,
+          "first_mismatch": 163840
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-fused-mixed",
+          "reference": "original-mixed",
+          "bytes": 163840,
+          "exact": true,
+          "first_mismatch": 163840
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-released-sums",
+          "reference": "original-sums",
+          "bytes": 10240,
+          "exact": true,
+          "first_mismatch": 10240
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-fused-sums",
+          "reference": "original-sums",
+          "bytes": 10240,
+          "exact": true,
+          "first_mismatch": 10240
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-0-released-mixed",
+          "reference": "original-mixed",
+          "bytes": 163840,
+          "exact": true,
+          "first_mismatch": 163840
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-0-fused-mixed",
+          "reference": "original-mixed",
+          "bytes": 163840,
+          "exact": true,
+          "first_mismatch": 163840
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-0-released-sums",
+          "reference": "original-sums",
+          "bytes": 10240,
+          "exact": true,
+          "first_mismatch": 10240
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-0-fused-sums",
+          "reference": "original-sums",
+          "bytes": 10240,
+          "exact": true,
+          "first_mismatch": 10240
+        }
+      ],
+      "guards": [
+        {
+          "event": "guard",
+          "rows": 512,
+          "value": 1,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        },
+        {
+          "event": "guard",
+          "rows": 512,
+          "value": 8,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        },
+        {
+          "event": "guard",
+          "rows": 512,
+          "value": 2147483648,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        },
+        {
+          "event": "guard",
+          "rows": 2048,
+          "value": 1,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        },
+        {
+          "event": "guard",
+          "rows": 2048,
+          "value": 8,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        },
+        {
+          "event": "guard",
+          "rows": 2048,
+          "value": 2147483648,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        }
+      ],
+      "qualification": {
+        "event": "qualification",
+        "passed": 1,
+        "checked": 1,
+        "cached": 0,
+        "mismatch": 0,
+        "backend_failed": 0,
+        "fields": 30,
+        "unequal": 0
+      },
+      "completion": {
+        "event": "complete",
+        "exit_code": 0,
+        "fields_exact": 30,
+        "private_draws": 7,
+        "comparison_rounds": 4,
+        "guard_cases": 6,
+        "device_decision_cached": true
+      },
+      "command_log_sha256": "df42d24ccbf9ebd091b76186e7cb0e869fcc69bc91a7019eed24a778c7a9a2bb"
+    },
+    "synccheck": {
+      "fields": [
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "tiled-words",
+          "reference": "tiled-words",
+          "bytes": 1638400,
+          "exact": true,
+          "first_mismatch": 1638400
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "scales",
+          "reference": "scales",
+          "bytes": 204800,
+          "exact": true,
+          "first_mismatch": 204800
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "biases",
+          "reference": "biases",
+          "bytes": 204800,
+          "exact": true,
+          "first_mismatch": 204800
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "tiled-words",
+          "reference": "tiled-words",
+          "bytes": 1638400,
+          "exact": true,
+          "first_mismatch": 1638400
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "scales",
+          "reference": "scales",
+          "bytes": 204800,
+          "exact": true,
+          "first_mismatch": 204800
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "biases",
+          "reference": "biases",
+          "bytes": 204800,
+          "exact": true,
+          "first_mismatch": 204800
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "act",
+          "reference": "act",
+          "bytes": 10880,
+          "exact": true,
+          "first_mismatch": 10880
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "normed",
+          "reference": "normed",
+          "bytes": 348160,
+          "exact": true,
+          "first_mismatch": 348160
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-released-up",
+          "reference": "original-up",
+          "bytes": 348160,
+          "exact": true,
+          "first_mismatch": 348160
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-fused-up",
+          "reference": "original-up",
+          "bytes": 348160,
+          "exact": true,
+          "first_mismatch": 348160
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-released-mixed",
+          "reference": "original-mixed",
+          "bytes": 87040,
+          "exact": true,
+          "first_mismatch": 87040
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-fused-mixed",
+          "reference": "original-mixed",
+          "bytes": 87040,
+          "exact": true,
+          "first_mismatch": 87040
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-released-sums",
+          "reference": "original-sums",
+          "bytes": 5440,
+          "exact": true,
+          "first_mismatch": 5440
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-fused-sums",
+          "reference": "original-sums",
+          "bytes": 5440,
+          "exact": true,
+          "first_mismatch": 5440
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-0-released-mixed",
+          "reference": "original-mixed",
+          "bytes": 87040,
+          "exact": true,
+          "first_mismatch": 87040
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-0-fused-mixed",
+          "reference": "original-mixed",
+          "bytes": 87040,
+          "exact": true,
+          "first_mismatch": 87040
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-0-released-sums",
+          "reference": "original-sums",
+          "bytes": 5440,
+          "exact": true,
+          "first_mismatch": 5440
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-0-fused-sums",
+          "reference": "original-sums",
+          "bytes": 5440,
+          "exact": true,
+          "first_mismatch": 5440
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "act",
+          "reference": "act",
+          "bytes": 20480,
+          "exact": true,
+          "first_mismatch": 20480
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "normed",
+          "reference": "normed",
+          "bytes": 655360,
+          "exact": true,
+          "first_mismatch": 655360
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-released-up",
+          "reference": "original-up",
+          "bytes": 655360,
+          "exact": true,
+          "first_mismatch": 655360
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-fused-up",
+          "reference": "original-up",
+          "bytes": 655360,
+          "exact": true,
+          "first_mismatch": 655360
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-released-mixed",
+          "reference": "original-mixed",
+          "bytes": 163840,
+          "exact": true,
+          "first_mismatch": 163840
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-fused-mixed",
+          "reference": "original-mixed",
+          "bytes": 163840,
+          "exact": true,
+          "first_mismatch": 163840
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-released-sums",
+          "reference": "original-sums",
+          "bytes": 10240,
+          "exact": true,
+          "first_mismatch": 10240
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-fused-sums",
+          "reference": "original-sums",
+          "bytes": 10240,
+          "exact": true,
+          "first_mismatch": 10240
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-0-released-mixed",
+          "reference": "original-mixed",
+          "bytes": 163840,
+          "exact": true,
+          "first_mismatch": 163840
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-0-fused-mixed",
+          "reference": "original-mixed",
+          "bytes": 163840,
+          "exact": true,
+          "first_mismatch": 163840
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-0-released-sums",
+          "reference": "original-sums",
+          "bytes": 10240,
+          "exact": true,
+          "first_mismatch": 10240
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-0-fused-sums",
+          "reference": "original-sums",
+          "bytes": 10240,
+          "exact": true,
+          "first_mismatch": 10240
+        }
+      ],
+      "guards": [
+        {
+          "event": "guard",
+          "rows": 512,
+          "value": 1,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        },
+        {
+          "event": "guard",
+          "rows": 512,
+          "value": 8,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        },
+        {
+          "event": "guard",
+          "rows": 512,
+          "value": 2147483648,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        },
+        {
+          "event": "guard",
+          "rows": 2048,
+          "value": 1,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        },
+        {
+          "event": "guard",
+          "rows": 2048,
+          "value": 8,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        },
+        {
+          "event": "guard",
+          "rows": 2048,
+          "value": 2147483648,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        }
+      ],
+      "qualification": {
+        "event": "qualification",
+        "passed": 1,
+        "checked": 1,
+        "cached": 0,
+        "mismatch": 0,
+        "backend_failed": 0,
+        "fields": 30,
+        "unequal": 0
+      },
+      "completion": {
+        "event": "complete",
+        "exit_code": 0,
+        "fields_exact": 30,
+        "private_draws": 7,
+        "comparison_rounds": 4,
+        "guard_cases": 6,
+        "device_decision_cached": true
+      },
+      "command_log_sha256": "c2b75350f28ad00adf93bf3dd8fc3415dd65951e9e73ab1aec99e1292b097e9d"
+    }
+  },
+  "sources_verified": {
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/2702f2979ce88e89": 20,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/8da0d3b2344ad47b": 9,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/7336b51df651e5b0": 7,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/801f56ba21ff5eba": 849,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/ec62c48e39d81c51": 1,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-hc-prompt-qualification-r2/source": 421,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-hc-tiled-loader-r2/source": 403
+  },
+  "reference_stopped": true,
+  "reference_configuration_preserved": true,
+  "gpu_free": true,
+  "archive_sha256": "eb32c8928371af3ea9f55b80fad496147fc847e4bcf45456a3ec138cf08e37a0",
+  "archive_bytes": 43004265,
+  "owned_identities_absent": 437,
+  "files_verified": 249,
+  "ended_ns": 1791130111616216748
+}

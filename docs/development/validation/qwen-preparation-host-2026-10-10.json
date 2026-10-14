@@ -1,0 +1,500 @@
+{
+  "schema": "synapse-lie.host-qualification.v1",
+  "classification": "HOST_NOT_INFERENCE",
+  "scope": "Qwen physical-row preparation through the shared C17 owner; lifecycle/identity/metrics and private row-consumer controls",
+  "created_at_utc": "2026-10-10T16:11:20.923007+00:00",
+  "host": "cachyos-x8664",
+  "base_commit": "a374a36c49266e1f9355f65cd0d4e074f2d36eca",
+  "branch": "feature/sampling-penalties",
+  "source_file_sha256": {
+    "CMakeLists.txt": "fa085a8d12784de22334a6daa58d6707ae6b241b0ce0fc0848b2cbe02e2f0541",
+    "adapters/gufo-state/access.hpp": "67bd86fcd4ce09cf729509d1aab825b079e76b5b39589bc13c6cda6e56da4847",
+    "adapters/gufo-state/ngram-reader-edits.json": "b78890982e4b33bcf7cd9fe4ff2d6a08435bb5f924411c25141c9a60acba5cb0",
+    "adapters/gufo.cpp": "ca157e0f28eef12da8589756a46e3af1f0605dcfbc68acf604bacdd0708c1049",
+    "adapters/gufo_preparation.hpp": "f3aae09bb4b80ec999ddd0f1e24ccf31fa2abe51aa9aad2ed65e212a605626a0",
+    "cmake/gufo-runtime/CMakeLists.txt": "4792b894e0755fa5dc6a8dec1d06a94dd2480587d138758a481b4b981e7d7244",
+    "cmake/provider/Build.cmake": "b22c24c661883227385193a0a9e3a2209f61b581be2230bd7b6384a9e2aed120",
+    "cmake/provider/Verify.cmake": "52394fe2439824046a7354f7f686e9b40435789e501fadaae2b06e9551b2ff54",
+    "include/lie/core.h": "9c49b9bec17f46fb8750fd18a460e1e5b4f948194aeb0646fee157ffab74a136",
+    "include/lie/preparation.h": "45446927e259e893f3923009af9992ce3d8f6eb5c84adaf6d12bb334b94e4a59",
+    "include/lie/qwen_preparation.h": "ebfd06283f870050ce739af470e9836d5a0d700e26c49531cde9d76436aabca5",
+    "include/lie/row_reader.h": "e22e19a4245e71f30c5a28ec4ef544bd24753d3aeff784d387268d926a28c247",
+    "include/lie/row_stage.h": "0d2cc8eab1d18f453101f3d1630b42be15719478e7b9b25a91da5b4c8cbebc71",
+    "src/models/qwen_preparation.c": "ded7bba140e693b267a75f0eb95dc2a962d2276e6268931b2c5e46c4615c1843",
+    "src/monitor.c": "10880ccdbf05a699e58c7fc851864b7da4f178ccbcab62a5bf9b8fd835232c94",
+    "src/row_reader.c": "0cf1ffb2402ae669f1b067aa8e73beb6e2646783cba2c6682fd98268b29a73d3",
+    "src/row_stage.c": "ad2ca6a136ddf030285ca3834e2c09a3743f63effb1a68062422dbdc80c12b81",
+    "src/server.c": "13046a825668aa40faeb29c094fcc566ba6400d1532d326da78e30a1197cea2d",
+    "src/worker.c": "170e8affafaef33fb47bb24d3f397368d92ffd2ee0fd88da20d18d9282817e5f",
+    "tests/preparation_executor.c": "b450c88703c4c0a4d1e50317ef72612ba12d19a2c6087f28a830c31b28529584",
+    "tests/provider_contract.cmake": "c5ca6fc282998ad46c14d1c335d328677a9aaa18375f9721b2e9c9e30ba1129a",
+    "tests/test_core_preparation.c": "4b3854309c66b72f324346087f8e305646ca69348ea310086134953cb796b610",
+    "tests/test_prefill_http.c": "89e7a115ce4195d469efff1ec584ae727aaffd082b297b6483db810434d84963",
+    "tests/test_row_oracle.cpp": "8378d55f2d9f5b53d29ca84b5153407beb4774849092a8bfe111a37d03aa9791",
+    "tests/test_row_reader.c": "a80b2a793972eddd8768c5d7304d0368ab449317795f837291c5152f20226650",
+    "tools/core-bench.c": "a22ad36b793b63cc9d14c6169e9809dffab5c452b4b09567a205984b253af3ce"
+  },
+  "build": {
+    "core": "C17 Debug; -Wall -Wextra -Wpedantic -Werror",
+    "sanitizers": "ASan/UBSan, detect_leaks=1, halt_on_error=1 for final focused CTests",
+    "gpu_masked": true,
+    "parallel_jobs": 2,
+    "flags_file_sha256": "ec3f02a6474144f80d92058e055a130c72ef6238a5a5b1ffe5d26c4088708989",
+    "cpp": "Host syntax only: active state+DS4+C17 rows, rows OFF, and minimal adapter without state access. No HIP compilation/link/device work."
+  },
+  "upstream": {
+    "pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+    "source_manifest_sha256": "8891dc1d32fdebbeba4a0fe13e3a13c5a9d7cdb95483c6b0edec7897a074db51",
+    "composed_files_sha256": "75034c9e81b80a9be04e74d7207f8dc88a7809cface3ddf266f808c9ac49935b",
+    "variant_builder_sha256": "998e104d8b1c8fc9ee5ac3d78891c3e0181c514da8281b12daf3511411ee39cb",
+    "independent_official_source": true,
+    "sibling_artifacts_imported": false
+  },
+  "commands": [
+    {
+      "name": "build-01",
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties",
+        "--parallel",
+        "2",
+        "--target",
+        "test-row-reader",
+        "test-row-pristine-oracle",
+        "test-row-bound-oracle"
+      ],
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "elapsed_s": 7.405467329546809,
+      "reason": null,
+      "artifacts": {
+        "evidence/qwen-preparation-host-20261010/build-01/command.log": "a7431a50fe779168575c12184bb4bc7126617f28b125de7b7b0d55f74dabd781",
+        "evidence/qwen-preparation-host-20261010/build-01/plan.json": "4baba908c2f8fabf1eaab0fe0835c41e4f8cbae27756b06ef953b4f7d4e20665",
+        "evidence/qwen-preparation-host-20261010/build-01/result.json": "84df3ea621288fd38a90cdbd54f79d38a8a1d99557df59517d95e8dbe32312f6",
+        "evidence/qwen-preparation-host-20261010/build-01/temperatures.jsonl": "0a320a03f1721d93511af0acb9ff02b98ffab0a63df8926100f536a723511039"
+      }
+    },
+    {
+      "name": "build-02",
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties",
+        "--parallel",
+        "2",
+        "--target",
+        "test-row-reader",
+        "test-row-pristine-oracle",
+        "test-row-bound-oracle",
+        "test-core-preparation",
+        "test-worker-timing",
+        "test-prefill-http",
+        "test-synthetic-server",
+        "synapse-lie-monitor",
+        "test-synthetic-lie-bench"
+      ],
+      "exit_code": 2,
+      "child_exit_code": 2,
+      "elapsed_s": 4.191240122541785,
+      "reason": null,
+      "artifacts": {
+        "evidence/qwen-preparation-host-20261010/build-02/command.log": "28c7be5723bfa6cfd13fa79b026be16dee60a6f9773bb90c0a99c8ca85de0adf",
+        "evidence/qwen-preparation-host-20261010/build-02/plan.json": "8d2613a6ddab89371e7a0067f1de5782242ebdb264338f65df794a18d3dffe7c",
+        "evidence/qwen-preparation-host-20261010/build-02/result.json": "b732a4d602211b7ee14f9334cad09b2198ad53e8dd51022bf1a35df4160f79ea",
+        "evidence/qwen-preparation-host-20261010/build-02/temperatures.jsonl": "cb3023065c12b4536dcb21679f8eb477d8d1e5280cf1a259297a5af5b95f0fbe"
+      }
+    },
+    {
+      "name": "build-03",
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties",
+        "--parallel",
+        "2",
+        "--target",
+        "test-row-reader",
+        "test-row-pristine-oracle",
+        "test-row-bound-oracle",
+        "test-core-preparation",
+        "test-worker-timings",
+        "test-throughput",
+        "test-work-clock",
+        "test-prefill-http",
+        "test-synthetic-server",
+        "synapse-lie-monitor",
+        "synapse-lie-bench",
+        "test-synthetic-lie-bench",
+        "test-prometheus",
+        "test-metrics",
+        "test-core-ssd",
+        "test-core-ssd-kvc",
+        "test-core-events"
+      ],
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "elapsed_s": 6.085495509207249,
+      "reason": null,
+      "artifacts": {
+        "evidence/qwen-preparation-host-20261010/build-03/command.log": "902a88fb08e471bfd48bca5b48f071f05c9dcfa95d2375aab9858575965796f5",
+        "evidence/qwen-preparation-host-20261010/build-03/plan.json": "a57e26be06fe5cc9b2114b5004668fda070fba307bf009cf2185ae468045ef54",
+        "evidence/qwen-preparation-host-20261010/build-03/result.json": "78d0c3d08a7949202914453cd8ef7d7f6782336772fa41cde8747f70f5a01684",
+        "evidence/qwen-preparation-host-20261010/build-03/temperatures.jsonl": "38e7a0d497dffa39252da08067c8bd0aad89e8ad3d27632ef8153f29ae4f9c40"
+      }
+    },
+    {
+      "name": "build-04",
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties",
+        "--parallel",
+        "2",
+        "--target",
+        "test-row-reader",
+        "test-row-bound-oracle",
+        "test-core-preparation",
+        "test-prefill-http",
+        "test-synthetic-server",
+        "synapse-lie-monitor",
+        "synapse-lie-bench",
+        "test-synthetic-lie-bench"
+      ],
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "elapsed_s": 3.119651036337018,
+      "reason": null,
+      "artifacts": {
+        "evidence/qwen-preparation-host-20261010/build-04/command.log": "4a91c0945a1fe0edd1719e16616c1104a6898eea497804b9ddd7bb8a8ee17cdc",
+        "evidence/qwen-preparation-host-20261010/build-04/plan.json": "3484fa7ae55111a36f56843293ecdb32c45b642f13fa28cebafad51fa1c0386a",
+        "evidence/qwen-preparation-host-20261010/build-04/result.json": "bcb96a6fa6ad609c19d62ee5c701f5a3c1933b61bd5e1862684588288e6536e9",
+        "evidence/qwen-preparation-host-20261010/build-04/temperatures.jsonl": "1b35ae69c368a391c1ce934aad4801d464d54e88a71e9c75d3d85f02f9d28ed0"
+      }
+    },
+    {
+      "name": "build-05",
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties",
+        "--parallel",
+        "2",
+        "--target",
+        "test-row-reader",
+        "test-row-bound-oracle"
+      ],
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "elapsed_s": 1.0689258659258485,
+      "reason": null,
+      "artifacts": {
+        "evidence/qwen-preparation-host-20261010/build-05/command.log": "cb14e59772146792d85ffd047faf5bae5a09e3f68e22872bfbf6fc37c0852c32",
+        "evidence/qwen-preparation-host-20261010/build-05/plan.json": "53f96a4614ca3940ba02b07dce2c77971e737c2e4a4f61a9b990e1d7c9106485",
+        "evidence/qwen-preparation-host-20261010/build-05/result.json": "a2615a72d35f70cf554c4f0ce3ea1e7d7999f877c7f71f8832daee247683a809",
+        "evidence/qwen-preparation-host-20261010/build-05/temperatures.jsonl": "6895b50f15a43a9d417781afed4c0fff169bd31556d6d5443002ee91dab285fd"
+      }
+    },
+    {
+      "name": "header-01",
+      "argv": [
+        "c++",
+        "-std=c++20",
+        "-fsyntax-only",
+        "-D__HIP_PLATFORM_AMD__=1",
+        "-DLIE_GUFO_ADAPTER_OPT_IN=1",
+        "-DLIE_GUFO_STATE_ACCESS=1",
+        "-DLIE_DS4_RUNTIME_CACHE=1",
+        "-DLIE_C17_ROW_READER=1",
+        "-DLIE_C17_SAMPLING=1",
+        "-DLIE_DIRECTIONAL_STEERING=1",
+        "-DLIE_MTP=1",
+        "-DLIE_VISION=1",
+        "-DLIE_ATTENTION_DISPATCH_STATS=1",
+        "-Iinclude",
+        "-Iadapters",
+        "-Ievidence/qwen-preparation-host-20261010/variant",
+        "-I/opt/rocm/include",
+        "adapters/gufo.cpp"
+      ],
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "elapsed_s": 2.1719214506447315,
+      "reason": null,
+      "artifacts": {
+        "evidence/qwen-preparation-host-20261010/header-01/command.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "evidence/qwen-preparation-host-20261010/header-01/plan.json": "84e4b32a64a7708027817d49d58db0ed17420b4c9bf8808a9dc029ed62c4b0ef",
+        "evidence/qwen-preparation-host-20261010/header-01/result.json": "7996b63aa20c656bc5212bf4f8da8052c906da7f29ae53351f8f4fc6544c7e18",
+        "evidence/qwen-preparation-host-20261010/header-01/temperatures.jsonl": "2d36b9c737a9a0d462fef9e01a543b24f6b3a88d755afed4436f569125cd0a96"
+      }
+    },
+    {
+      "name": "header-02",
+      "argv": [
+        "c++",
+        "-std=c++20",
+        "-fsyntax-only",
+        "-D__HIP_PLATFORM_AMD__=1",
+        "-DLIE_GUFO_ADAPTER_OPT_IN=1",
+        "-DLIE_GUFO_STATE_ACCESS=1",
+        "-DLIE_DS4_RUNTIME_CACHE=1",
+        "-DLIE_C17_ROW_READER=1",
+        "-DLIE_C17_SAMPLING=1",
+        "-DLIE_DIRECTIONAL_STEERING=1",
+        "-DLIE_MTP=1",
+        "-DLIE_VISION=1",
+        "-DLIE_ATTENTION_DISPATCH_STATS=1",
+        "-Iinclude",
+        "-Iadapters",
+        "-Ievidence/qwen-preparation-host-20261010/variant",
+        "-I/opt/rocm/include",
+        "adapters/gufo.cpp"
+      ],
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "elapsed_s": 2.1079159807413816,
+      "reason": null,
+      "artifacts": {
+        "evidence/qwen-preparation-host-20261010/header-02/command.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "evidence/qwen-preparation-host-20261010/header-02/plan.json": "84e4b32a64a7708027817d49d58db0ed17420b4c9bf8808a9dc029ed62c4b0ef",
+        "evidence/qwen-preparation-host-20261010/header-02/result.json": "e94856c025e09780e461cbab5dd6f05eb1988851447adb523ba8ee4e9404120d",
+        "evidence/qwen-preparation-host-20261010/header-02/temperatures.jsonl": "4f15d23a9c808326e0cb791050ba71dbfe09d58b77d999817632a681db812bee"
+      }
+    },
+    {
+      "name": "header-minimal-01",
+      "argv": [
+        "c++",
+        "-std=c++20",
+        "-fsyntax-only",
+        "-D__HIP_PLATFORM_AMD__=1",
+        "-DLIE_GUFO_ADAPTER_OPT_IN=1",
+        "-DLIE_C17_ROW_READER=0",
+        "-DLIE_C17_SAMPLING=0",
+        "-DLIE_DIRECTIONAL_STEERING=0",
+        "-DLIE_MTP=1",
+        "-DLIE_VISION=1",
+        "-Iinclude",
+        "-Iadapters",
+        "-Ievidence/qwen-preparation-host-20261010/variant",
+        "-I/opt/rocm/include",
+        "adapters/gufo.cpp"
+      ],
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "elapsed_s": 1.1376677686348557,
+      "reason": null,
+      "artifacts": {
+        "evidence/qwen-preparation-host-20261010/header-minimal-01/command.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "evidence/qwen-preparation-host-20261010/header-minimal-01/plan.json": "2e26c20c6913697059f8a189695c86ddcb33ebc578c956a088d81bdde398cce0",
+        "evidence/qwen-preparation-host-20261010/header-minimal-01/result.json": "b335b59fb969f7c69e13f27f8fe6422c9c4969acee2d1b8f5ca7a5a2f085ea7c",
+        "evidence/qwen-preparation-host-20261010/header-minimal-01/temperatures.jsonl": "9548faccdbe7140996e18f63f371c3362e0d1be37dba11ebe47e087aff259d4b"
+      }
+    },
+    {
+      "name": "header-off-01",
+      "argv": [
+        "c++",
+        "-std=c++20",
+        "-fsyntax-only",
+        "-D__HIP_PLATFORM_AMD__=1",
+        "-DLIE_GUFO_ADAPTER_OPT_IN=1",
+        "-DLIE_GUFO_STATE_ACCESS=1",
+        "-DLIE_DS4_RUNTIME_CACHE=1",
+        "-DLIE_C17_ROW_READER=0",
+        "-DLIE_C17_SAMPLING=1",
+        "-DLIE_DIRECTIONAL_STEERING=1",
+        "-DLIE_MTP=1",
+        "-DLIE_VISION=1",
+        "-DLIE_ATTENTION_DISPATCH_STATS=1",
+        "-Iinclude",
+        "-Iadapters",
+        "-Ievidence/qwen-preparation-host-20261010/variant",
+        "-I/opt/rocm/include",
+        "adapters/gufo.cpp"
+      ],
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "elapsed_s": 2.071825529448688,
+      "reason": null,
+      "artifacts": {
+        "evidence/qwen-preparation-host-20261010/header-off-01/command.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "evidence/qwen-preparation-host-20261010/header-off-01/plan.json": "a25e644657cab4a9c19d63a03bfa57fcd258afa98ccca5a225bdf566110962ef",
+        "evidence/qwen-preparation-host-20261010/header-off-01/result.json": "d8f6166d8dbad81754831c6d2cccf520cc90b0e14ef4b5b1ff7c390a4e1d172e",
+        "evidence/qwen-preparation-host-20261010/header-off-01/temperatures.jsonl": "6a8be1b89a798a91b45e176b6f5f5d4470743cee5783497df31253ad2869c5f3"
+      }
+    },
+    {
+      "name": "provider-02",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build-penalties",
+        "--output-on-failure",
+        "-R",
+        "^native-provider-verification$"
+      ],
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "elapsed_s": 8.289103018119931,
+      "reason": null,
+      "artifacts": {
+        "evidence/qwen-preparation-host-20261010/provider-02/command.log": "bf3c12cba2b0e308540c1f0710b3efbde52e36c1323663a161084fbbeb80120d",
+        "evidence/qwen-preparation-host-20261010/provider-02/plan.json": "439407abc7bae6160c2c45d6b9130508aae44a945b47b21d23a7f94eaf801611",
+        "evidence/qwen-preparation-host-20261010/provider-02/result.json": "0390774c7a03e868dc7cc7ab05cf47e67f6056e2666bd16b311bcf67bb0d50c8",
+        "evidence/qwen-preparation-host-20261010/provider-02/temperatures.jsonl": "6c2fc25d19aad0c53bc9c42e307267a66c98c9a70898fd88b5eed2f3aba2ae63"
+      }
+    },
+    {
+      "name": "test-01",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build-penalties",
+        "--output-on-failure",
+        "-R",
+        "^(core-row-reader-reactive|c17-row-pristine-oracle|c17-row-bound-oracle)$"
+      ],
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "elapsed_s": 1.0801595952361822,
+      "reason": null,
+      "artifacts": {
+        "evidence/qwen-preparation-host-20261010/test-01/command.log": "70888931c2acfe57d5f4257fcc1bebf4ba7111c13d0a20ce2d77a4c027e72bfb",
+        "evidence/qwen-preparation-host-20261010/test-01/plan.json": "34f7cb1e1ed8b47e26f8a1dceca823709425b6deaf986d661eb0e48d56368393",
+        "evidence/qwen-preparation-host-20261010/test-01/result.json": "70e27507d4521515916885e0a0f190475788ca0e70dcdc1cefb4c8f6fd6f4019",
+        "evidence/qwen-preparation-host-20261010/test-01/temperatures.jsonl": "ea24a48d6bfb4ca44556756b3398d9893f8d9a60d6c1bba91215fc75398105d7"
+      }
+    },
+    {
+      "name": "test-02",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build-penalties",
+        "--output-on-failure",
+        "-R",
+        "^(core-row-reader-reactive|c17-row-pristine-oracle|c17-row-bound-oracle|core-preparation-reactive|worker-timing-contract|core-throughput-contract|core-overlapping-work-clock|prefill-http-runtime|monitor-parser|metrics|core-ssd-reactive|core-kvc-ssd-reactive|core-semantic-events|native-provider-verification)$"
+      ],
+      "exit_code": 8,
+      "child_exit_code": 8,
+      "elapsed_s": 7.414430972188711,
+      "reason": null,
+      "artifacts": {
+        "evidence/qwen-preparation-host-20261010/test-02/command.log": "e85da9f961130255453f08a0b65b54bc51bdf493c6190f2fe2150ccc2be6089f",
+        "evidence/qwen-preparation-host-20261010/test-02/plan.json": "1dc2ef0e189d03c0ce2dc7ab5ba2824ad051448afdc349fd40c8be9316efd3cb",
+        "evidence/qwen-preparation-host-20261010/test-02/result.json": "53a2fb22b0d794b9211f00f50e9d3b1dd1d98c04ce62a98d3fda27e9877bd4d3",
+        "evidence/qwen-preparation-host-20261010/test-02/temperatures.jsonl": "4f8d9fbcfe1aa187257b0c1fefeb4351ef863b97bc706a9d8625f0ce8a3da5c4"
+      }
+    },
+    {
+      "name": "test-03",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build-penalties",
+        "--output-on-failure",
+        "-R",
+        "^(core-row-reader-reactive|c17-row-pristine-oracle|c17-row-bound-oracle|core-preparation-reactive|worker-timing-contract|core-throughput-contract|core-overlapping-work-clock|prefill-http-runtime|monitor-parser|metrics|core-ssd-reactive|core-kvc-ssd-reactive|core-semantic-events|native-provider-verification)$"
+      ],
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "elapsed_s": 15.640981695614755,
+      "reason": null,
+      "artifacts": {
+        "evidence/qwen-preparation-host-20261010/test-03/command.log": "4d9937c8ad5e21064b79962f8378ba50971b5f6cff24bea640a62aeef069ff0d",
+        "evidence/qwen-preparation-host-20261010/test-03/plan.json": "7f91c06d29f98cfb9c3beecaa016a5051789653becb1d95b0c33f23d1b5f2428",
+        "evidence/qwen-preparation-host-20261010/test-03/result.json": "22cbfafb94122269ab7cf9d9982f9169b49faf7f841571726fa391a5f360feb6",
+        "evidence/qwen-preparation-host-20261010/test-03/temperatures.jsonl": "119951290a845203696870aa3e2a11e23d3afb5e7629048c9ed3eb7d78ee00fc"
+      }
+    },
+    {
+      "name": "variant-01",
+      "argv": [
+        "cmake",
+        "-P",
+        "evidence/qwen-preparation-host-20261010/variant.cmake"
+      ],
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "elapsed_s": 10.419794767163694,
+      "reason": null,
+      "artifacts": {
+        "evidence/qwen-preparation-host-20261010/variant-01/command.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "evidence/qwen-preparation-host-20261010/variant-01/plan.json": "4b4f5152046f143382460b6bcc0031390eb1644830c54e500b4ba2aa02850a85",
+        "evidence/qwen-preparation-host-20261010/variant-01/result.json": "9ff563f09cec9cd137b5aa3172bac87eb29c6f7cd1fba1c85a086f7934895d14",
+        "evidence/qwen-preparation-host-20261010/variant-01/temperatures.jsonl": "9f472cef8a1fcca84da5a6de9aca2818d5392141e2c484e7c9dbd45d5eaee8d4"
+      }
+    }
+  ],
+  "launcher_failure": {
+    "classification": "HOST_COMMAND_NOT_STARTED",
+    "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/sampling-penalties/build-penalties",
+    "argv": [
+      "python3",
+      "-B",
+      "../reactive-sequence-policy/tools/thermal-run.py",
+      "--limit-c",
+      "100",
+      "--timeout",
+      "180",
+      "--output",
+      "evidence/qwen-preparation-host-20261010/provider-01",
+      "--",
+      "cmake",
+      "-DREPOSITORY=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/sampling-penalties",
+      "-P",
+      "../tests/provider_contract.cmake"
+    ],
+    "exit_code": 2,
+    "error": "Relative thermal-run.py path did not exist from build-penalties; guard and test never started. Replaced with provider-02 from worktree root.",
+    "provenance": "Retained from exec tool result chunk4a6bf0, not a guard-generated receipt."
+  },
+  "final_gate": {
+    "ctest_total": 14,
+    "ctest_pass": 14,
+    "ctest_fail": 0,
+    "log_sha256": "4d9937c8ad5e21064b79962f8378ba50971b5f6cff24bea640a62aeef069ff0d"
+  },
+  "verified": [
+    "Actual C17 row consumer versus independently pinned pristine BF16/IQ4_NL rows and n-gram planner; byte-exact CPU fixtures only.",
+    "Held real file read permits another row preparation; same-row hash collisions do not bypass exact physical-token validation.",
+    "Authoritative sequence registry rejects stale copied restore identity; cancelled and closed sequences drop input borrows while issued I/O is retained; late EIO remains observable.",
+    "Stage-fitting but reader-inadmissible max rows, output bytes or transient planner budgets refuse the capability before admission.",
+    "Seven injected allocation failures return an error with no surviving ticket instead of permanent capacity wait.",
+    "Synthetic core C2/C4 controls prove owner peer progress, no spin, overlap union, cancellation and shutdown retirement; not numerical C2/C4 model parity.",
+    "Positive copied core preparation snapshot and HTTP/Prometheus unavailable-state controls; normal timing, monitor, semantic events and RAM/SSD lifecycle fixtures pass.",
+    "Production source drift and incomplete preparation inventories refuse; current sampling inventory135 and ON/OFF reference selection validate."
+  ],
+  "preserved_failures": [
+    "build-02 exit2: mistyped test-worker-timing target; corrected plural target in build-03. No source compile failure.",
+    "test-02 exit8: obsolete provider synthetic manifest failed at missing src/tool_syntax.c; review also found production count129 inconsistent with135 inputs. Corrected manifest/count/row inventory, strict verification retained.",
+    "provider launch exit2: relative guard path used from wrong cwd; no guard/test started. Retained in provider-launch-error.json; provider-02 exits0."
+  ],
+  "thermal": {
+    "cpu_limit_c": 100,
+    "max_observed_cpu_c": 84.875,
+    "thermal_stops": 0,
+    "gpu_sensor_policy": "observe only; GPU visibility masked",
+    "guard_source_sha256": "e474f6ff581fc6d5d32e967ef41d3f1f3494f2fcb4db55f40a073ca555152bd2",
+    "hardware_tuning": false
+  },
+  "abi": {
+    "owner_preparation": 2,
+    "preparation_info": 1,
+    "qwen_preparation": 1,
+    "row_reader": 1,
+    "row_stage": 1,
+    "execution_unchanged": true,
+    "persisted_kv_bytes_unchanged": true
+  },
+  "limits": [
+    "No GPU/model/remote run, model payload hash or conversion; no new Terminal Bench run, benchmark harness change, merge or push.",
+    "Real model+core+GPU continuation/cache/restore/performance and C2 numeric drift remain unqualified.",
+    "Current chunk preparation only; next-chunk lookahead and asynchronous GPU submission/completion are not implemented here.",
+    "Temporary encoded/F32 staging copy and bounded planning run on CPU; no CPU model forward. Cost on actual hardware/model is unmeasured.",
+    "Split host controls: real row consumer + synthetic core readiness; not a full original-model end-to-end core test.",
+    "Default corpus-walk remains direct backend; only --suite core uses this owner path. No PP/TG speedup claim.",
+    "R9 headless timeout cause remains unproved; this work is not evidence that the observed task timeout is repaired."
+  ]
+}

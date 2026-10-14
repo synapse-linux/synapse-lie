@@ -1,0 +1,279 @@
+{
+  "schema": "synapse-lie.weights-verification.v1",
+  "recorded_at": "2026-10-02T07:44:08.531551+00:00",
+  "platform": "Linux-7.1.8-1-cachyos-x86_64-with-glibc2.44",
+  "branch": "feature/dgx-spark",
+  "base_commit": "d36b0ab",
+  "scope": "Local x86 CPU synthetic checks; no ARM/CUDA/model inference or model payload access",
+  "source_sha256": {
+    "CMakeLists.txt": "d626f98502db779d4912ad96174c5b0438580ac98a2a0c8cc8812f4e3c3d6d88",
+    "CMakePresets.json": "1fb6427bf43556d2db01e130aaaf9e4e417e4237bd78468e93efd7811fa15deb",
+    "include/lie/weights.h": "8543699dc4fe6ff39cf41d369bcd6d9cec9d25d1be2e9293b72da55ece962c85",
+    "src/weights.c": "3aac4b449bb1458a7505dda53dcf0300b07e1ea15d41d61ba54048549ece3de2",
+    "src/affine4.c": "4e05c7817fee1ac44c85fd61ceeaccb3801cd73e5dad22054f4e94fda802fc22",
+    "tests/test_weights.c": "ab0e68bb2fca5e397bac908c4c5b5ad1c4843845d6fb27a0d53aeb23dcab9755",
+    "third_party/TensorFold-LICENSE": "be6a9ee4462784a762b21790954b8e76c4dcacc9fb6da2a40d03a8a9bddec93e"
+  },
+  "binaries_sha256": {
+    "build/host-core/test-weights": "b9fb657208c4235e475657d53f261e78e4c84456e58fc0fbbe263401e256c226",
+    "build/host-core-asan/test-weights": "d4d5a6da5e7199ec94ae08048978deefb22cf789464268e3c611415367ae6554"
+  },
+  "thermal_supervisor": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/openai-reactive-api/tools/thermal-run.py",
+    "sha256": "03ac2bc72966837d06e32b1f9c0e332bfb86e581ab7196e6257f1933ca1d969a",
+    "limit_c": 85,
+    "lower_sensor_limits_preserved": true
+  },
+  "results": {
+    "debug_ctest": "4/4 passed",
+    "asan_ubsan_ctest": "4/4 passed",
+    "leak_detection": true,
+    "sanitizer_execution": "outside sandbox ptrace; same thermal/GPU-disabled supervisor",
+    "cuda": "not built or run",
+    "original_checkpoint_payload": "not read",
+    "performance": "not measured"
+  },
+  "commands": [
+    {
+      "path": "evidence/dgx-weights-r1/build/result.json",
+      "argv": [
+        "cmake",
+        "--build",
+        "--preset",
+        "host-core"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 35.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 35.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 60.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 69.375
+      },
+      "elapsed_s": 1.1207577558234334
+    },
+    {
+      "path": "evidence/dgx-weights-r1/configure/result.json",
+      "argv": [
+        "cmake",
+        "--preset",
+        "host-core"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 35.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 35.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 61.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 71.75
+      },
+      "elapsed_s": 1.1298535419628024
+    },
+    {
+      "path": "evidence/dgx-weights-r2/build/result.json",
+      "argv": [
+        "cmake",
+        "--build",
+        "--preset",
+        "host-core"
+      ],
+      "child_exit_code": null,
+      "exit_code": 125,
+      "reason": "thermal_limit",
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 35.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 35.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 67.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 88.375
+      },
+      "elapsed_s": 0.039523281157016754
+    },
+    {
+      "path": "evidence/dgx-weights-r3/build/result.json",
+      "argv": [
+        "cmake",
+        "--build",
+        "--preset",
+        "host-core"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 38.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 38.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 61.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 78.875
+      },
+      "elapsed_s": 1.1275987224653363
+    },
+    {
+      "path": "evidence/dgx-weights-r3/test/result.json",
+      "argv": [
+        "ctest",
+        "--preset",
+        "host-core"
+      ],
+      "child_exit_code": null,
+      "exit_code": 125,
+      "reason": "thermal_limit",
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 37.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 37.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 63.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 90.125
+      },
+      "elapsed_s": 0.08205544669181108
+    },
+    {
+      "path": "evidence/dgx-weights-r4/test/result.json",
+      "argv": [
+        "ctest",
+        "--preset",
+        "host-core"
+      ],
+      "child_exit_code": null,
+      "exit_code": 125,
+      "reason": "thermal_limit",
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 37.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 37.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 73.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 95.5
+      },
+      "elapsed_s": 0.045399997383356094
+    },
+    {
+      "path": "evidence/dgx-weights-r5/asan-build/result.json",
+      "argv": [
+        "cmake",
+        "--build",
+        "--preset",
+        "host-core-asan"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 37.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 37.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 60.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 69.25
+      },
+      "elapsed_s": 1.0909919356927276
+    },
+    {
+      "path": "evidence/dgx-weights-r5/asan-configure/result.json",
+      "argv": [
+        "cmake",
+        "--preset",
+        "host-core-asan"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 37.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 37.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 60.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 69.75
+      },
+      "elapsed_s": 1.1173731731250882
+    },
+    {
+      "path": "evidence/dgx-weights-r5/asan-test/result.json",
+      "argv": [
+        "ctest",
+        "--preset",
+        "host-core-asan"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 37.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 37.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 58.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 66.375
+      },
+      "elapsed_s": 1.1418998762965202
+    },
+    {
+      "path": "evidence/dgx-weights-r5/test/result.json",
+      "argv": [
+        "ctest",
+        "--preset",
+        "host-core"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 37.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 37.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 61.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 72.0
+      },
+      "elapsed_s": 1.126051845960319
+    }
+  ],
+  "strix_ngram_source_identity": {
+    "commit": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+    "read_only": true,
+    "files": {
+      "src/models/qwen38_flash_next/ngram.cpp": "7f39b2ed99982301d9874fd850aebace7cc1ec3c601936c53e1d4f97a34cdf37",
+      "src/models/qwen38_flash_next/engine.cpp": "c621dce3a6e2468f9668407035c94c6fc68979c724ca3dde7d29893b87fa55dd",
+      "src/models/qwen38_flash_next/kernels/rocm/executor.cpp": "b186b9c41f7c8c05d309b7bdde3b3e06afa09fd86b6c452fa9ad40c97b9a47d4",
+      "src/models/qwen38_flash_next/kernels/rocm/batch.cpp": "316589346461f5a117ed5f7800799cc4df35c8ba499c365eda0713d8d36c388a"
+    }
+  },
+  "evidence_sha256": {
+    "evidence/dgx-weights-r1/build/command.log": "afec3c570cc5fed0ba43e2802b787f579ebc7cab52d7ff8d0039a3854e514884",
+    "evidence/dgx-weights-r1/build/plan.json": "9bd8f3099a97ccb37bb36d6f455cd7b9ade074d0c7cf46d1a299cb7835102198",
+    "evidence/dgx-weights-r1/build/result.json": "e7160ad4e15d8be315c2e36bda95e78853c287aabe9cd0bd9b9a7515dc683d5a",
+    "evidence/dgx-weights-r1/build/temperatures.jsonl": "b5ad559b214187f52e2b14b2c4d93d25a481d7115dfc0e36f5dcfc202625ed1a",
+    "evidence/dgx-weights-r1/configure/command.log": "485584e8c30e3892624c50fa9342dda34daa9dc7a04fcfed5a856facb5991cec",
+    "evidence/dgx-weights-r1/configure/plan.json": "54c5a970496fd7407ffd26592dd3297108b363a75ea4f56300ae61ab9bc2d7c3",
+    "evidence/dgx-weights-r1/configure/result.json": "27210ae7cb5b0a65ac66437faad17d0a861010a1edf405e11aabecc9721e1f5b",
+    "evidence/dgx-weights-r1/configure/temperatures.jsonl": "48c2fb72e882caeb16f6fa98ce022182113b3ca65ed564e94a17e604a6388981",
+    "evidence/dgx-weights-r2/build/command.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/dgx-weights-r2/build/plan.json": "9bd8f3099a97ccb37bb36d6f455cd7b9ade074d0c7cf46d1a299cb7835102198",
+    "evidence/dgx-weights-r2/build/result.json": "f8023f84a2990cb44b403ac722620f210284ea041af36abb77e30786324f339c",
+    "evidence/dgx-weights-r2/build/temperatures.jsonl": "074af4532381eb02a6afe35b63a413e213924f473475ccfb9d71921967e3960c",
+    "evidence/dgx-weights-r3/build/command.log": "26edfea80fe2bdd234e9e3511eb1fc9c723ace73ad33d1c1723e6872224edc0c",
+    "evidence/dgx-weights-r3/build/plan.json": "9bd8f3099a97ccb37bb36d6f455cd7b9ade074d0c7cf46d1a299cb7835102198",
+    "evidence/dgx-weights-r3/build/result.json": "0d5b984ac6e07ff429f7ba44e58be25760b8a2648b1cea1d5544320cd413be05",
+    "evidence/dgx-weights-r3/build/temperatures.jsonl": "0e2b7036a0fdca377d9a559646d9d7319b9bed866e0f7b9f8dd9a9cbe2bfb6ec",
+    "evidence/dgx-weights-r3/test/command.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/dgx-weights-r3/test/plan.json": "a8eb11da2716ef3f3976fcfcef212c5bb52a4ea73b221063a4efeb262afe2beb",
+    "evidence/dgx-weights-r3/test/result.json": "a9e1a9255226e4546ba6913a0fabe3beec2ba0d5410ac0344e84b0d20a29ea87",
+    "evidence/dgx-weights-r3/test/temperatures.jsonl": "9ed64044990f5c1e82e816c2f3a6030e56b3c8e537921bdfa3351b3f8448c42a",
+    "evidence/dgx-weights-r4/test/command.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/dgx-weights-r4/test/plan.json": "a8eb11da2716ef3f3976fcfcef212c5bb52a4ea73b221063a4efeb262afe2beb",
+    "evidence/dgx-weights-r4/test/result.json": "45df27929bd5cf9b58fb587c7c4d5a39c324da96a1f8ac3bf74fb77035e3fd79",
+    "evidence/dgx-weights-r4/test/temperatures.jsonl": "afa108fd83ac32b8d7c1a48a5cd17a4506a6a7b9ad3cd6de231f8bcbcb1bc83b",
+    "evidence/dgx-weights-r5/asan-build/command.log": "afec3c570cc5fed0ba43e2802b787f579ebc7cab52d7ff8d0039a3854e514884",
+    "evidence/dgx-weights-r5/asan-build/plan.json": "4389f00e8c9543a1e6c1b407f3999064f5f439709526665b7b8b638e48963995",
+    "evidence/dgx-weights-r5/asan-build/result.json": "054640537a5c72694cd9b497605739a17de8a8b54c9e04d844dd19f2da981d68",
+    "evidence/dgx-weights-r5/asan-build/temperatures.jsonl": "9b9c8041bd17268c83039c60b66d88584e6b65f459a6dc33f167c9ab11c9158c",
+    "evidence/dgx-weights-r5/asan-configure/command.log": "57acaae4af1e85c9c7467960b66a5b5d813cfaa042eaa2f8239d48520dfdacb2",
+    "evidence/dgx-weights-r5/asan-configure/plan.json": "1efb12ad8c66af6fbbb57541dc73d21292deb2ada29e0b8b22f4734178f1ffc0",
+    "evidence/dgx-weights-r5/asan-configure/result.json": "11574141b7becb840e9ac37c61573c2468d07de773d080bda9a4103bcc9e2470",
+    "evidence/dgx-weights-r5/asan-configure/temperatures.jsonl": "c5d6d60f8b798030755b1b24ea942c5b0cb31eb60d21738ed71c3b980a31bdbd",
+    "evidence/dgx-weights-r5/asan-test/LastTest.log": "7e890f0deab11c542a0e33719eb9d38e65dfe9a7f36efe43109ee00b7563936c",
+    "evidence/dgx-weights-r5/asan-test/command.log": "2abdba260b731ca4fe3f517f85e45607afd163877ab0ec8edb1cf7fe7b036f61",
+    "evidence/dgx-weights-r5/asan-test/plan.json": "f1ab69aeb969d93298e8c228f4d4ea0f3a0a72961176ea6589b7fec539c2f8b6",
+    "evidence/dgx-weights-r5/asan-test/result.json": "5a20985d5a35389a3a913ec291410d478d268d508bead0b9946e2e1dc2307cda",
+    "evidence/dgx-weights-r5/asan-test/temperatures.jsonl": "4f1b48a2e70618f4bf85ecfe294fefbc33a8a3e142045c81f1fc361afe2e54bb",
+    "evidence/dgx-weights-r5/test/LastTest.log": "9e8fb9aac485c927ddf1531d47fe5413767e8bf581366a84a4054f1262a3e42d",
+    "evidence/dgx-weights-r5/test/command.log": "7bf74ff06721555e6d66b08d144314bd010d5c4d7a46668a6d4db8611e137e2c",
+    "evidence/dgx-weights-r5/test/plan.json": "a8eb11da2716ef3f3976fcfcef212c5bb52a4ea73b221063a4efeb262afe2beb",
+    "evidence/dgx-weights-r5/test/result.json": "e4b8eac095229f896452e87bcddce54caf6f1406038672263cf568d8f49ec624",
+    "evidence/dgx-weights-r5/test/temperatures.jsonl": "7f46cba12aaf4e4b9cde9679768a4bbcb9653660082c5945d1ed981812277034",
+    "evidence/dgx-weights-review-r1/build-receipt.json": "1c75f26f16e03e616f5638fa44e634af2c66179dc9db6129e1f3c477b23fab9c",
+    "evidence/dgx-weights-review-r1/ngram-sources.json": "05f46bf339239a7f7e363d1444cf7dfbf41588916f35aabcec3d4a1e83cdadf6",
+    "evidence/dgx-weights-review-r1/thermal-observations.jsonl": "7553605c071e1f0d0ffc7e25a0744273ea52089ac75bf2def75c7c186b09d2e6"
+  }
+}

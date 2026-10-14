@@ -1,0 +1,4 @@
+[1/4] Building C object CMakeFiles/test-gdn-cycle.dir/tests/test_gdn_cycle.c.o
+[2/4] Linking C executable test-gdn-cycle
+[3/4] Building C object CMakeFiles/test-qwen4exp-gdn-cycle.dir/tests/test_qwen4exp_gdn_cycle.c.o
+[4/4] Linking C executable test-qwen4exp-gdn-cycle

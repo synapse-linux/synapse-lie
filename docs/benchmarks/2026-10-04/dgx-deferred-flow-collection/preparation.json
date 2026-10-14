@@ -1,0 +1,61 @@
+{
+  "schema": "lie.deferred_flow.collection_preparation.v1",
+  "scope": "Source-bound raw collection/verifier preparation and historical capture replay; no current GPU numerical/performance acceptance",
+  "previous_goal_turn": "progress",
+  "current_goal_turn": "progress",
+  "exit_code": 0,
+  "local_cpu_fixtures_passed": 9,
+  "source_sha256": {
+    "tools/dgx-parity-remote.py": "6d657d82d37ca11b041726370315e54c1ca721d87c170b14d08deace9cdaf01b",
+    "tools/tensorfold-v061/deferred-flow-evidence.py": "111c58a2257c2238cc70499fbb10cd1a0b93cfe55cdec133b06522decb0ea422",
+    "tools/tensorfold-v061/collect-deferred-flow.py": "e742e6ef3e2dabb11d5842b62be3c2fc9d2c1de2c1642f04d20766578613737c",
+    "tools/tensorfold-v061/verify-deferred-flow-archive.py": "b897d4d7678c7ba9c29a4790d8e5e7bcdb9175560d08529bc835efe6d6a8ab43",
+    "tests/test_deferred_flow_evidence.py": "03b1f2391da5dfc6788ba308277b7250b62f3af0326e5fdbe4ad76d094ba58a2"
+  },
+  "collector_capsule": "08aeeecdb53b5436",
+  "collector_launched": false,
+  "compiled_source_manifest_sha256": "abea718ee917b778c9642928a9c05b54f1da05be9bc91a4c6b84dd308e483c12",
+  "compiled_runtime_files": 200,
+  "expected_qualification_arms": 28,
+  "expected_additional_gpu_arms": 15,
+  "expected_graph_cases_per_placement": 16,
+  "historical_replay": {
+    "scope": "Preceding frozen197-runtime HC write/norm capture only",
+    "compiled_source_manifest_sha256": "14ad76402086b693c2771fd890c342988057facde1b48ed39a08fa3632cf3b44",
+    "archive_members_verified": 1402,
+    "activation_files_verified": 1352,
+    "computed_fields_exact": 548,
+    "full_vocab_logit_vectors": 256,
+    "actual_sampled_ids_verified": 256,
+    "replay_program_sha256": "5fd7bd6f7a89386d0a063dd507536b96e2b3cd04a8757c84307e75e2f43ad6dc"
+  },
+  "current_gpu_guard_qualification_completed": false,
+  "current_model_byte_parity_accepted": false,
+  "performance_accepted": false,
+  "complete_conversion_accepted": false,
+  "files_sha256": {
+    "cpu-fixtures.json": "ef85778a370006c5a1dbc992cfd81f76d3b972b0cf61555c4ba1af8b7a68a0ea",
+    "cpu-fixtures.log": "62000f2469809d6d3a968fa2d598ee7907b8a0dfd1b406c78c5436524f8dea6e",
+    "collector-source.json": "46b6a7311f97ee5f0502c29b3cf4ea3ab62167fb4bd37d6721327921bacd6a28",
+    "historical-raw-replay.json": "4a3c385bcf5e9ee31f59da20d3ac652bd9b1b83ab456692cb0f73e01b6251fcc"
+  },
+  "live_qualification_observation": {
+    "attempt": "native-deferred-flow-qualification-r2",
+    "observation_sha256": "0d35ad5e255a3e1d0f8bade33775b5c078b40d73d6ad4846345ffb7b5a3b6754",
+    "supervisor": {
+      "pid": 3076214,
+      "start_ticks": 84169591,
+      "state": "S",
+      "same_identity": true
+    },
+    "container_init": {
+      "pid": 3109775,
+      "start_ticks": 84179207,
+      "state": "S",
+      "same_identity": true
+    },
+    "active_arm": "cuda-build",
+    "ended_ns": null,
+    "errors": []
+  }
+}

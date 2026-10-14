@@ -1,0 +1,8 @@
+{
+  "capsule": "b9450015ecc4dfca",
+  "manifest": {
+    "tools/tensorfold-v061/collect-hc-write-norm.py": "5e090c978fa42d168b96d3ba0bf2e065670cb4ed1a0eb0d5ae2427aa3b8972a2"
+  },
+  "archive_bytes": 5041,
+  "archive_sha256": "7ca9bad5fe581a5dc163df9312316da54389e92db350aaeb439d187ce2f99d37"
+}

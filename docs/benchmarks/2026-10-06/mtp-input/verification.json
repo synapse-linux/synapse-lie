@@ -1,0 +1,493 @@
+{
+  "schema": "lie.mtp-input-host-and-original-artifacts.v1",
+  "created": "2026-10-06T18:04:09.910375+00:00",
+  "base_commit": "a049b418dbd55f72b84a4b62da268d117bf8c964",
+  "branch": "feature/dgx-spark",
+  "source_state": "working-tree snapshot; source hashes authoritative",
+  "sources": {
+    "CMakeLists.txt": {
+      "bytes": 95049,
+      "sha256": "4c5e14c0b844007bbe768bafef84f0449436cb03d6fbdd740e568459be90fee5"
+    },
+    "include/lie/cuda_embedding.h": {
+      "bytes": 1582,
+      "sha256": "c869f223e48b4a73242713ce742e999fe5e44b79ec538896948954d028828f9e"
+    },
+    "include/lie/cuda_mtp_input.h": {
+      "bytes": 1797,
+      "sha256": "38bbe05f217a870fb8a8243a4c2df5b7b478dc6ff911c6701854fd35eb5beb70"
+    },
+    "include/lie/cuda_qmm.h": {
+      "bytes": 3486,
+      "sha256": "cbb94615abeab5239512e86d8b7dd34fc80c3fbc7ed1a786536e5cc22b469bb5"
+    },
+    "include/lie/cuda_qwen_buffers.h": {
+      "bytes": 7605,
+      "sha256": "4c22afd5c6a2c191a92e5b9f4e4a8aa2200cfae80fcd574ae91b7bae991cd9b1"
+    },
+    "include/lie/cuda_qwen_weights.h": {
+      "bytes": 5249,
+      "sha256": "bbddd77d96e83998a2dd4ebcb6afcf671247f56348e3e1f1d9b674a71c7d7399"
+    },
+    "include/lie/cuda_rmsnorm.h": {
+      "bytes": 2346,
+      "sha256": "584158bdc4b94fcc7e5fedbb047667fd39be8f12a93c911e4ac25a3b22efe6d9"
+    },
+    "kernels/cuda/hc_reduce.cuh": {
+      "bytes": 1736,
+      "sha256": "dd80c3d0ce6af61555178289b33bdd525bff3620548440956d04d047528decec"
+    },
+    "kernels/cuda/rmsnorm.cu": {
+      "bytes": 6521,
+      "sha256": "3a25f8118aafc9d27798608f876714f38ec073e4f242366c50993feb3e53c0d1"
+    },
+    "src/cuda_mtp_input.c": {
+      "bytes": 707,
+      "sha256": "7c0398d5e31da6d6cc10b0b0c64e08a1c573195cfdde00e6587db86994f2c0b5"
+    },
+    "src/cuda_mtp_input_contract.c": {
+      "bytes": 3531,
+      "sha256": "fb61c07927bd70c43179cde8d93cfcf88896d180f5bd2b7762cb91fb33dd846f"
+    },
+    "src/cuda_qwen_mtp_input.c": {
+      "bytes": 3064,
+      "sha256": "c40a015f19263702bb0570bc6a46b6f426c44bca357a9ac51b7c874bb3aebf86"
+    },
+    "src/cuda_rmsnorm_contract.c": {
+      "bytes": 3253,
+      "sha256": "3f096ae430e3e1449b0b81620452d97784bef8276b8f6bcca3f0419d402b8acc"
+    },
+    "tests/test_mtp_input.c": {
+      "bytes": 7040,
+      "sha256": "73692f7944b775f35b3dabd5975cbb9fad5b27611423694a96a102d2d76b710d"
+    },
+    "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/forward.py": {
+      "bytes": 31141,
+      "sha256": "f0c89a55f101cac9491c2f948be701003e003e343642b70686f463d60639a28a"
+    },
+    "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/glue.py": {
+      "bytes": 27255,
+      "sha256": "6934d5de5919ee222b347d5841036c2c4ea28784d7f5419f93128f9ff099e5ff"
+    },
+    "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/mtp.py": {
+      "bytes": 3843,
+      "sha256": "f30169ad2053e17d557bb84b40f11be240ec70a63ce6a2f2ec996380ec08abd7"
+    }
+  },
+  "artifacts": {
+    "evidence/collective-mtp-primitives-dev-r1/artifacts/dev/test-mtp-input": {
+      "bytes": 83472,
+      "sha256": "ffb400cc7fa04b8c8f5d8df63960cc29519315080d49906407edb3a3382a1056"
+    },
+    "evidence/collective-mtp-primitives-dev-r1/artifacts/dev/liblie_cuda_rmsnorm_contract.a": {
+      "bytes": 11470,
+      "sha256": "3c61b6f2107e2478605940057c8badeb1fc886af57f2a22b315dbc5a8b3d0edf"
+    },
+    "evidence/collective-mtp-primitives-dev-r1/artifacts/dev/liblie_cuda_mtp_input_contract.a": {
+      "bytes": 13262,
+      "sha256": "203674164c24d7424e958d3f208801d3f0c3d4ac418ca7c16fb0be670c403851"
+    },
+    "evidence/collective-mtp-primitives-dev-r1/artifacts/san/test-mtp-input": {
+      "bytes": 442296,
+      "sha256": "04d13abe07078ed2a1215315b1f549c8b14c6c039dc4ba08dfe0fc4d8c96ae66"
+    },
+    "evidence/collective-mtp-primitives-dev-r1/artifacts/san/liblie_cuda_rmsnorm_contract.a": {
+      "bytes": 82334,
+      "sha256": "0397e8b02e1e89f22d0a7fc43e082713d9d8861a890e74f8f819aba73cd0a518"
+    },
+    "evidence/collective-mtp-primitives-dev-r1/artifacts/san/liblie_cuda_mtp_input_contract.a": {
+      "bytes": 90470,
+      "sha256": "0c3ded25df79e6e2afaa2d32da72a9e002990252407884331676c2ab4ac9772a"
+    }
+  },
+  "commands": {
+    "debug-build-r2": {
+      "command": {
+        "argv": [
+          "cmake",
+          "--build",
+          "build/collective-dev-r1",
+          "--target",
+          "test-mtp-input",
+          "-j2"
+        ],
+        "environment": {},
+        "started": "2026-10-06T17:59:12.159757+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "248a5e50cfc6e656be3858bbfde560591603a6c20d9e5873e53caff683441d8d"
+    },
+    "debug-build": {
+      "command": {
+        "argv": [
+          "cmake",
+          "--build",
+          "build/collective-dev-r1",
+          "--target",
+          "test-mtp-input",
+          "-j2"
+        ],
+        "environment": {},
+        "started": "2026-10-06T17:58:39.385254+00:00"
+      },
+      "exit": 2,
+      "log_sha256": "9f6a1e4a987b85120c04409223607f21ac8905fcf30f363f2403f8c94b0b37b4"
+    },
+    "debug-config": {
+      "command": {
+        "argv": [
+          "cmake",
+          "-S",
+          ".",
+          "-B",
+          "build/collective-dev-r1"
+        ],
+        "environment": {},
+        "started": "2026-10-06T17:58:38.905547+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "dcfd8e121050c3f596695c2c3685f48817362126b6b9fde379ee6475277aaee6"
+    },
+    "debug-test": {
+      "command": {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/collective-dev-r1",
+          "--output-on-failure",
+          "-R",
+          "^mtp-input-wiring-cpu$"
+        ],
+        "environment": {},
+        "started": "2026-10-06T17:59:12.341413+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "ef78c395e758fc17728ce2b6fac8774e4e962a4d7086f94be963a82ac2804dd7"
+    },
+    "disassembler-query": {
+      "command": {
+        "argv": [
+          "ssh",
+          "-o",
+          "BatchMode=yes",
+          "-o",
+          "ConnectTimeout=10",
+          "paperboy@192.168.5.158",
+          "python3 -B -c 'import json,shutil; print(json.dumps({n:shutil.which(n) for n in ['\"'\"'cuobjdump'\"'\"','\"'\"'nvdisasm'\"'\"']}))'"
+        ]
+      },
+      "exit": 0,
+      "stdout_sha256": "4156d4d3d22f9a0accf686b0686e068dba8b6e04a1c2be1f87b9e4a0384a30eb",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "read": {
+      "command": {
+        "argv": [
+          "ssh",
+          "-o",
+          "BatchMode=yes",
+          "-o",
+          "ConnectTimeout=10",
+          "paperboy@192.168.5.158",
+          "python3 -B -c '\nimport hashlib,json,struct\nfrom pathlib import Path\ncache=Path('\"'\"'/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-v061-baseline-r1/triton'\"'\"')\nfiles={}\nfor name in ('\"'\"'_rmsnorm'\"'\"','\"'\"'_add_streams'\"'\"'):\n for p in sorted(cache.glob('\"'\"'*/'\"'\"'+name+'\"'\"'.json'\"'\"')):\n  for ext in ('\"'\"'.json'\"'\"','\"'\"'.ttir'\"'\"','\"'\"'.ttgir'\"'\"','\"'\"'.llir'\"'\"','\"'\"'.ptx'\"'\"'):\n   f=p.with_suffix(ext)\n   if f.is_file():\n    b=f.read_bytes();assert len(b)<2000000\n    files[str(f.relative_to(cache))]={'\"'\"'sha256'\"'\"':hashlib.sha256(b).hexdigest(),'\"'\"'text'\"'\"':b.decode()}\nmodel=Path('\"'\"'/home/paperboy/.cache/huggingface/hub/models--Vontra--Qwen3.8-Flash-Next-MLX-4bit-MTP/snapshots/dadefa8066e3be900a0d148d0f5a2f4eb1cf6534'\"'\"')\nconfig=(model/'\"'\"'config.json'\"'\"').read_bytes();index=(model/'\"'\"'model.safetensors.index.json'\"'\"').read_bytes()\nweights=json.loads(index)['\"'\"'weight_map'\"'\"'];names={k:v for k,v in weights.items() if k.startswith('\"'\"'language_model.mtp.'\"'\"')}\ntensors={}\nfor shard in sorted(set(names.values())):\n assert Path(shard).name==shard\n with (model/shard).open('\"'\"'rb'\"'\"') as f:\n  size=struct.unpack('\"'\"'<Q'\"'\"',f.read(8))[0];assert 1<=size<=33554432\n  header=json.loads(f.read(size))\n for name in names:\n  if names[name]==shard:tensors[name]=header[name]\nprint(json.dumps({'\"'\"'cache_root'\"'\"':str(cache),'\"'\"'files'\"'\"':files,'\"'\"'model'\"'\"':str(model),'\"'\"'config_sha256'\"'\"':hashlib.sha256(config).hexdigest(),'\"'\"'index_sha256'\"'\"':hashlib.sha256(index).hexdigest(),'\"'\"'mtp_tensors'\"'\"':tensors}))\n'"
+        ],
+        "started": "2026-10-06T17:44:48.837113+00:00"
+      },
+      "exit": 0,
+      "stdout_sha256": "bf9121fb403a7afdc1bca1f64eb1979af9cc49536e2ec4e82f7afe398b44f969",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "san-build": {
+      "command": {
+        "argv": [
+          "cmake",
+          "--build",
+          "build/collective-san-r1",
+          "--target",
+          "test-mtp-input",
+          "-j2"
+        ],
+        "environment": {},
+        "started": "2026-10-06T17:59:20.411829+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "856180894fa32841389904b253f8e0c35f37a11c9d4d9cd30d5bbf8de43bda71"
+    },
+    "san-config": {
+      "command": {
+        "argv": [
+          "cmake",
+          "-S",
+          ".",
+          "-B",
+          "build/collective-san-r1"
+        ],
+        "environment": {},
+        "started": "2026-10-06T17:58:38.904526+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "8550a376563955e98fb8b540a373cf38e7f4dbddb71a14aa0697986942d484ae"
+    },
+    "san-test": {
+      "command": {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/collective-san-r1",
+          "--output-on-failure",
+          "-R",
+          "^mtp-input-wiring-cpu$"
+        ],
+        "environment": {
+          "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+          "UBSAN_OPTIONS": "halt_on_error=1"
+        },
+        "started": "2026-10-06T17:59:22.816921+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "8d29fde37080838835e805af6b616f113f0914a96ec4c11db5aea033042037ec"
+    },
+    "sass-read-r2": {
+      "command": {
+        "argv": [
+          "ssh",
+          "-o",
+          "BatchMode=yes",
+          "-o",
+          "ConnectTimeout=10",
+          "paperboy@192.168.5.158",
+          "python3 -B -c '\nimport hashlib,json,os,subprocess\nfrom pathlib import Path\ncache=Path('\"'\"'/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-v061-baseline-r1/triton'\"'\"')\nimage='\"'\"'sha256:05620ace4085baa58e1e4049cd6e9512c5c54959d32744019766672a5d2c824a'\"'\"'\nsubprocess.run(['\"'\"'docker'\"'\"','\"'\"'image'\"'\"','\"'\"'inspect'\"'\"',image],stdout=subprocess.DEVNULL,check=True)\nfiles=sorted(cache.glob('\"'\"'*/_rmsnorm.cubin'\"'\"'))+sorted(cache.glob('\"'\"'*/_add_streams.cubin'\"'\"'))\nassert len(files)==3\ninner=\"import json,subprocess,sys; out={};\\nfor f in sys.argv[1:]:\\n r=subprocess.run(['\"'\"'/usr/local/cuda/bin/cuobjdump'\"'\"','\"'\"'--dump-sass'\"'\"',f],capture_output=True,text=True); assert r.returncode==0 and '\"'\"'Function'\"'\"' in r.stdout,(r.returncode,r.stdout,r.stderr); out[f]=r.stdout\\nprint(json.dumps(out))\"\ninner=inner.replace('\"'\"'\\n'\"'\"','\"'\"'\n'\"'\"')\ncommand=['\"'\"'docker'\"'\"','\"'\"'create'\"'\"','\"'\"'--runtime'\"'\"','\"'\"'runc'\"'\"','\"'\"'--network'\"'\"','\"'\"'none'\"'\"','\"'\"'--read-only'\"'\"','\"'\"'--cpus'\"'\"','\"'\"'1'\"'\"','\"'\"'--memory'\"'\"','\"'\"'512m'\"'\"','\"'\"'--pids-limit'\"'\"','\"'\"'32'\"'\"','\"'\"'--user'\"'\"',str(os.getuid())+'\"'\"':'\"'\"'+str(os.getgid()),'\"'\"'--env'\"'\"','\"'\"'NVIDIA_VISIBLE_DEVICES=void'\"'\"','\"'\"'--env'\"'\"','\"'\"'PYTHONDONTWRITEBYTECODE=1'\"'\"','\"'\"'--mount'\"'\"','\"'\"'type=bind,src='\"'\"'+str(cache)+'\"'\"',dst=/original-cache,readonly'\"'\"','\"'\"'--entrypoint'\"'\"','\"'\"'python3'\"'\"',image,'\"'\"'-B'\"'\"','\"'\"'-c'\"'\"',inner]\ncommand += ['\"'\"'/original-cache/'\"'\"'+str(p.relative_to(cache)) for p in files]\ncreated=subprocess.run(command,capture_output=True,text=True,check=True);cid=created.stdout.strip();assert len(cid)==64\ninspection=json.loads(subprocess.check_output(['\"'\"'docker'\"'\"','\"'\"'inspect'\"'\"',cid],text=True))[0]\nassert inspection['\"'\"'HostConfig'\"'\"']['\"'\"'Runtime'\"'\"']=='\"'\"'runc'\"'\"' and not inspection['\"'\"'HostConfig'\"'\"']['\"'\"'DeviceRequests'\"'\"']\nrun=subprocess.run(['\"'\"'docker'\"'\"','\"'\"'start'\"'\"','\"'\"'--attach'\"'\"',cid],capture_output=True,text=True,timeout=30)\nstate=json.loads(subprocess.check_output(['\"'\"'docker'\"'\"','\"'\"'inspect'\"'\"',cid],text=True))[0]['\"'\"'State'\"'\"'];assert not state['\"'\"'Running'\"'\"']\nremoved=subprocess.run(['\"'\"'docker'\"'\"','\"'\"'rm'\"'\"',cid],capture_output=True,text=True,check=True)\nabsent=subprocess.run(['\"'\"'docker'\"'\"','\"'\"'inspect'\"'\"',cid],capture_output=True,text=True);assert absent.returncode==1\nsource=Path('\"'\"'/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/78e78c898d4bf7c9/third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/glue.py'\"'\"')\nprint(json.dumps({'\"'\"'command'\"'\"':command,'\"'\"'container'\"'\"':cid,'\"'\"'device_requests'\"'\"':inspection['\"'\"'HostConfig'\"'\"']['\"'\"'DeviceRequests'\"'\"'],'\"'\"'gpu'\"'\"':False,'\"'\"'exit'\"'\"':run.returncode,'\"'\"'container_exit'\"'\"':state['\"'\"'ExitCode'\"'\"'],'\"'\"'removed'\"'\"':removed.returncode==0,'\"'\"'absent_exit'\"'\"':absent.returncode,'\"'\"'sass'\"'\"':run.stdout,'\"'\"'stderr'\"'\"':run.stderr,'\"'\"'cubins'\"'\"':{str(p.relative_to(cache)):hashlib.sha256(p.read_bytes()).hexdigest() for p in files},'\"'\"'original_glue_sha256'\"'\"':hashlib.sha256(source.read_bytes()).hexdigest()}))\n'"
+        ]
+      },
+      "exit": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "a33cae2beea0ef57600f279b6bd1548d57b1f6b424ae6ace9cc03d392317d615"
+    },
+    "sass-read-r3": {
+      "command": {
+        "argv": [
+          "ssh",
+          "-o",
+          "BatchMode=yes",
+          "-o",
+          "ConnectTimeout=10",
+          "paperboy@192.168.5.158",
+          "python3 -B -c '\nimport hashlib,json,os,subprocess\nfrom pathlib import Path\ncache=Path('\"'\"'/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-v061-baseline-r1/triton'\"'\"')\nimage='\"'\"'sha256:05620ace4085baa58e1e4049cd6e9512c5c54959d32744019766672a5d2c824a'\"'\"'\nsubprocess.run(['\"'\"'docker'\"'\"','\"'\"'image'\"'\"','\"'\"'inspect'\"'\"',image],stdout=subprocess.DEVNULL,check=True)\nfiles=sorted(cache.glob('\"'\"'*/_rmsnorm.cubin'\"'\"'))+sorted(cache.glob('\"'\"'*/_add_streams.cubin'\"'\"'))\nassert len(files)==3\ninner=\"import json,subprocess,sys; out={};\\\\nfor f in sys.argv[1:]:\\\\n r=subprocess.run(['\"'\"'/usr/local/cuda/bin/cuobjdump'\"'\"','\"'\"'--dump-sass'\"'\"',f],capture_output=True,text=True); assert r.returncode==0 and '\"'\"'Function'\"'\"' in r.stdout,(r.returncode,r.stdout,r.stderr); out[f]=r.stdout\\\\nprint(json.dumps(out))\"\ninner=inner.replace('\"'\"'\\\\n'\"'\"','\"'\"'\\n'\"'\"')\ncommand=['\"'\"'docker'\"'\"','\"'\"'create'\"'\"','\"'\"'--runtime'\"'\"','\"'\"'runc'\"'\"','\"'\"'--network'\"'\"','\"'\"'none'\"'\"','\"'\"'--read-only'\"'\"','\"'\"'--cpus'\"'\"','\"'\"'1'\"'\"','\"'\"'--memory'\"'\"','\"'\"'512m'\"'\"','\"'\"'--pids-limit'\"'\"','\"'\"'32'\"'\"','\"'\"'--user'\"'\"',str(os.getuid())+'\"'\"':'\"'\"'+str(os.getgid()),'\"'\"'--env'\"'\"','\"'\"'NVIDIA_VISIBLE_DEVICES=void'\"'\"','\"'\"'--env'\"'\"','\"'\"'PYTHONDONTWRITEBYTECODE=1'\"'\"','\"'\"'--mount'\"'\"','\"'\"'type=bind,src='\"'\"'+str(cache)+'\"'\"',dst=/original-cache,readonly'\"'\"','\"'\"'--entrypoint'\"'\"','\"'\"'python3'\"'\"',image,'\"'\"'-B'\"'\"','\"'\"'-c'\"'\"',inner]\ncommand += ['\"'\"'/original-cache/'\"'\"'+str(p.relative_to(cache)) for p in files]\ncreated=subprocess.run(command,capture_output=True,text=True,check=True);cid=created.stdout.strip();assert len(cid)==64\ninspection=json.loads(subprocess.check_output(['\"'\"'docker'\"'\"','\"'\"'inspect'\"'\"',cid],text=True))[0]\nassert inspection['\"'\"'HostConfig'\"'\"']['\"'\"'Runtime'\"'\"']=='\"'\"'runc'\"'\"' and not inspection['\"'\"'HostConfig'\"'\"']['\"'\"'DeviceRequests'\"'\"']\nrun=subprocess.run(['\"'\"'docker'\"'\"','\"'\"'start'\"'\"','\"'\"'--attach'\"'\"',cid],capture_output=True,text=True,timeout=30)\nstate=json.loads(subprocess.check_output(['\"'\"'docker'\"'\"','\"'\"'inspect'\"'\"',cid],text=True))[0]['\"'\"'State'\"'\"'];assert not state['\"'\"'Running'\"'\"']\nremoved=subprocess.run(['\"'\"'docker'\"'\"','\"'\"'rm'\"'\"',cid],capture_output=True,text=True,check=True)\nabsent=subprocess.run(['\"'\"'docker'\"'\"','\"'\"'inspect'\"'\"',cid],capture_output=True,text=True);assert absent.returncode==1\nsource=Path('\"'\"'/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/78e78c898d4bf7c9/third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/glue.py'\"'\"')\nprint(json.dumps({'\"'\"'command'\"'\"':command,'\"'\"'container'\"'\"':cid,'\"'\"'device_requests'\"'\"':inspection['\"'\"'HostConfig'\"'\"']['\"'\"'DeviceRequests'\"'\"'],'\"'\"'gpu'\"'\"':False,'\"'\"'exit'\"'\"':run.returncode,'\"'\"'container_exit'\"'\"':state['\"'\"'ExitCode'\"'\"'],'\"'\"'removed'\"'\"':removed.returncode==0,'\"'\"'absent_exit'\"'\"':absent.returncode,'\"'\"'sass'\"'\"':run.stdout,'\"'\"'stderr'\"'\"':run.stderr,'\"'\"'cubins'\"'\"':{str(p.relative_to(cache)):hashlib.sha256(p.read_bytes()).hexdigest() for p in files},'\"'\"'original_glue_sha256'\"'\"':hashlib.sha256(source.read_bytes()).hexdigest()}))\n'"
+        ]
+      },
+      "exit": 0,
+      "stdout_sha256": "99831287039b538787aaf54f92c9ccea1ffacb1fa73feb4db550abf8228c92b5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sass-read-r4": {
+      "command": {
+        "argv": [
+          "ssh",
+          "-o",
+          "BatchMode=yes",
+          "-o",
+          "ConnectTimeout=10",
+          "paperboy@192.168.5.158",
+          "python3 -B -c '\nimport hashlib,json,os,subprocess\nfrom pathlib import Path\ncache=Path('\"'\"'/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-v061-baseline-r1/triton'\"'\"')\nimage='\"'\"'sha256:05620ace4085baa58e1e4049cd6e9512c5c54959d32744019766672a5d2c824a'\"'\"'\nsubprocess.run(['\"'\"'docker'\"'\"','\"'\"'image'\"'\"','\"'\"'inspect'\"'\"',image],stdout=subprocess.DEVNULL,check=True)\nfiles=sorted(cache.glob('\"'\"'*/_rmsnorm.cubin'\"'\"'))+sorted(cache.glob('\"'\"'*/_add_streams.cubin'\"'\"'))\nassert len(files)==3\ninner=\"import json,subprocess,sys; out={};\\\\nfor f in sys.argv[1:]:\\\\n r=subprocess.run(['\"'\"'/usr/local/cuda/bin/cuobjdump'\"'\"','\"'\"'--dump-sass'\"'\"',f],capture_output=True,text=True); assert r.returncode==0 and '\"'\"'Function'\"'\"' in r.stdout,(r.returncode,r.stdout,r.stderr); out[f]=r.stdout\\\\nprint(json.dumps(out))\"\ninner=inner.replace('\"'\"'\\\\n'\"'\"','\"'\"'\\n'\"'\"')\ncommand=['\"'\"'docker'\"'\"','\"'\"'create'\"'\"','\"'\"'--runtime'\"'\"','\"'\"'runc'\"'\"','\"'\"'--network'\"'\"','\"'\"'none'\"'\"','\"'\"'--read-only'\"'\"','\"'\"'--tmpfs'\"'\"','\"'\"'/tmp:rw,noexec,nosuid,nodev,size=64m'\"'\"','\"'\"'--cpus'\"'\"','\"'\"'1'\"'\"','\"'\"'--memory'\"'\"','\"'\"'512m'\"'\"','\"'\"'--pids-limit'\"'\"','\"'\"'32'\"'\"','\"'\"'--user'\"'\"',str(os.getuid())+'\"'\"':'\"'\"'+str(os.getgid()),'\"'\"'--env'\"'\"','\"'\"'NVIDIA_VISIBLE_DEVICES=void'\"'\"','\"'\"'--env'\"'\"','\"'\"'PYTHONDONTWRITEBYTECODE=1'\"'\"','\"'\"'--mount'\"'\"','\"'\"'type=bind,src='\"'\"'+str(cache)+'\"'\"',dst=/original-cache,readonly'\"'\"','\"'\"'--entrypoint'\"'\"','\"'\"'python3'\"'\"',image,'\"'\"'-B'\"'\"','\"'\"'-c'\"'\"',inner]\ncommand += ['\"'\"'/original-cache/'\"'\"'+str(p.relative_to(cache)) for p in files]\ncreated=subprocess.run(command,capture_output=True,text=True,check=True);cid=created.stdout.strip();assert len(cid)==64\ninspection=json.loads(subprocess.check_output(['\"'\"'docker'\"'\"','\"'\"'inspect'\"'\"',cid],text=True))[0]\nassert inspection['\"'\"'HostConfig'\"'\"']['\"'\"'Runtime'\"'\"']=='\"'\"'runc'\"'\"' and not inspection['\"'\"'HostConfig'\"'\"']['\"'\"'DeviceRequests'\"'\"']\nrun=subprocess.run(['\"'\"'docker'\"'\"','\"'\"'start'\"'\"','\"'\"'--attach'\"'\"',cid],capture_output=True,text=True,timeout=30)\nstate=json.loads(subprocess.check_output(['\"'\"'docker'\"'\"','\"'\"'inspect'\"'\"',cid],text=True))[0]['\"'\"'State'\"'\"'];assert not state['\"'\"'Running'\"'\"']\nremoved=subprocess.run(['\"'\"'docker'\"'\"','\"'\"'rm'\"'\"',cid],capture_output=True,text=True,check=True)\nabsent=subprocess.run(['\"'\"'docker'\"'\"','\"'\"'inspect'\"'\"',cid],capture_output=True,text=True);assert absent.returncode==1\nsource=Path('\"'\"'/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/78e78c898d4bf7c9/third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/glue.py'\"'\"')\nprint(json.dumps({'\"'\"'command'\"'\"':command,'\"'\"'container'\"'\"':cid,'\"'\"'device_requests'\"'\"':inspection['\"'\"'HostConfig'\"'\"']['\"'\"'DeviceRequests'\"'\"'],'\"'\"'gpu'\"'\"':False,'\"'\"'exit'\"'\"':run.returncode,'\"'\"'container_exit'\"'\"':state['\"'\"'ExitCode'\"'\"'],'\"'\"'removed'\"'\"':removed.returncode==0,'\"'\"'absent_exit'\"'\"':absent.returncode,'\"'\"'sass'\"'\"':run.stdout,'\"'\"'stderr'\"'\"':run.stderr,'\"'\"'cubins'\"'\"':{str(p.relative_to(cache)):hashlib.sha256(p.read_bytes()).hexdigest() for p in files},'\"'\"'original_glue_sha256'\"'\"':hashlib.sha256(source.read_bytes()).hexdigest()}))\n'"
+        ]
+      },
+      "exit": 0,
+      "stdout_sha256": "e3b9b8cf79eefd5298ff7292c0862363a43ef0e5a16e1672a6e2d2881fd93992",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sass-read": {
+      "command": {
+        "argv": [
+          "ssh",
+          "-o",
+          "BatchMode=yes",
+          "-o",
+          "ConnectTimeout=10",
+          "paperboy@192.168.5.158",
+          "python3 -B -c '\nimport hashlib,json,os,subprocess\nfrom pathlib import Path\ncache=Path('\"'\"'/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-v061-baseline-r1/triton'\"'\"')\nimage='\"'\"'sha256:05620ace4085baa58e1e4049cd6e9512c5c54959d32744019766672a5d2c824a'\"'\"'\nsubprocess.run(['\"'\"'docker'\"'\"','\"'\"'image'\"'\"','\"'\"'inspect'\"'\"',image],stdout=subprocess.DEVNULL,check=True)\nfiles=sorted(cache.glob('\"'\"'*/_rmsnorm.cubin'\"'\"'))+sorted(cache.glob('\"'\"'*/_add_streams.cubin'\"'\"'))\nassert len(files)==3\ncommand=['\"'\"'docker'\"'\"','\"'\"'create'\"'\"','\"'\"'--runtime'\"'\"','\"'\"'runc'\"'\"','\"'\"'--network'\"'\"','\"'\"'none'\"'\"','\"'\"'--read-only'\"'\"','\"'\"'--cpus'\"'\"','\"'\"'1'\"'\"','\"'\"'--memory'\"'\"','\"'\"'512m'\"'\"','\"'\"'--pids-limit'\"'\"','\"'\"'32'\"'\"','\"'\"'--user'\"'\"',str(os.getuid())+'\"'\"':'\"'\"'+str(os.getgid()),'\"'\"'--env'\"'\"','\"'\"'NVIDIA_VISIBLE_DEVICES=void'\"'\"','\"'\"'--mount'\"'\"','\"'\"'type=bind,src='\"'\"'+str(cache)+'\"'\"',dst=/original-cache,readonly'\"'\"','\"'\"'--entrypoint'\"'\"','\"'\"'/usr/local/cuda/bin/cuobjdump'\"'\"',image,'\"'\"'--dump-sass'\"'\"']\ncommand += ['\"'\"'/original-cache/'\"'\"'+str(p.relative_to(cache)) for p in files]\ncreated=subprocess.run(command,capture_output=True,text=True,check=True);cid=created.stdout.strip();assert len(cid)==64\ninspection=json.loads(subprocess.check_output(['\"'\"'docker'\"'\"','\"'\"'inspect'\"'\"',cid],text=True))[0]\nassert inspection['\"'\"'HostConfig'\"'\"']['\"'\"'Runtime'\"'\"']=='\"'\"'runc'\"'\"' and not inspection['\"'\"'HostConfig'\"'\"']['\"'\"'DeviceRequests'\"'\"']\nrun=subprocess.run(['\"'\"'docker'\"'\"','\"'\"'start'\"'\"','\"'\"'--attach'\"'\"',cid],capture_output=True,text=True,timeout=30)\nstate=json.loads(subprocess.check_output(['\"'\"'docker'\"'\"','\"'\"'inspect'\"'\"',cid],text=True))[0]['\"'\"'State'\"'\"'];assert not state['\"'\"'Running'\"'\"']\nremoved=subprocess.run(['\"'\"'docker'\"'\"','\"'\"'rm'\"'\"',cid],capture_output=True,text=True,check=True)\nabsent=subprocess.run(['\"'\"'docker'\"'\"','\"'\"'inspect'\"'\"',cid],capture_output=True,text=True);assert absent.returncode==1\nsource=Path('\"'\"'/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/78e78c898d4bf7c9/third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/glue.py'\"'\"')\nprint(json.dumps({'\"'\"'command'\"'\"':command,'\"'\"'container'\"'\"':cid,'\"'\"'device_requests'\"'\"':inspection['\"'\"'HostConfig'\"'\"']['\"'\"'DeviceRequests'\"'\"'],'\"'\"'gpu'\"'\"':False,'\"'\"'exit'\"'\"':run.returncode,'\"'\"'container_exit'\"'\"':state['\"'\"'ExitCode'\"'\"'],'\"'\"'removed'\"'\"':removed.returncode==0,'\"'\"'absent_exit'\"'\"':absent.returncode,'\"'\"'sass'\"'\"':run.stdout,'\"'\"'stderr'\"'\"':run.stderr,'\"'\"'cubins'\"'\"':{str(p.relative_to(cache)):hashlib.sha256(p.read_bytes()).hexdigest() for p in files},'\"'\"'original_glue_sha256'\"'\"':hashlib.sha256(source.read_bytes()).hexdigest()}))\n'"
+        ]
+      },
+      "exit": 0,
+      "stdout_sha256": "70537e3857093e579db694393628e23d5519b6c039957651efe343d910bc9945",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "original_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "original_cache_artifacts": {
+    "original-cache/G6PXJ55QYSGJPIBB4B5CV527XQBJSJAU3Q7X4NSVEZQAIK4SOHGA/_rmsnorm.json": {
+      "bytes": 1094,
+      "sha256": "96e9c4d471e93ded09d1a855005fd668efe82be4d546a872008142637a496f66"
+    },
+    "original-cache/G6PXJ55QYSGJPIBB4B5CV527XQBJSJAU3Q7X4NSVEZQAIK4SOHGA/_rmsnorm.llir": {
+      "bytes": 41768,
+      "sha256": "45c209c92505bb1e3eeb02c1bdd6cc5ba31146c407cfca9164170a9c1629db61"
+    },
+    "original-cache/G6PXJ55QYSGJPIBB4B5CV527XQBJSJAU3Q7X4NSVEZQAIK4SOHGA/_rmsnorm.ptx": {
+      "bytes": 31599,
+      "sha256": "2d1a9d2cc2691846710a862f2b6896a6511650780b8a2f08c31c9b6c78488a4e"
+    },
+    "original-cache/G6PXJ55QYSGJPIBB4B5CV527XQBJSJAU3Q7X4NSVEZQAIK4SOHGA/_rmsnorm.sass": {
+      "bytes": 80032,
+      "sha256": "53c2d4216fdd5df0ecf5c2ebd2fa4a08eb615c2e0e72551efedab17803bfb964"
+    },
+    "original-cache/G6PXJ55QYSGJPIBB4B5CV527XQBJSJAU3Q7X4NSVEZQAIK4SOHGA/_rmsnorm.ttgir": {
+      "bytes": 15361,
+      "sha256": "381519fae9e18992a9e47afe28cd9788f63096afbea1512587982d15046f3e90"
+    },
+    "original-cache/G6PXJ55QYSGJPIBB4B5CV527XQBJSJAU3Q7X4NSVEZQAIK4SOHGA/_rmsnorm.ttir": {
+      "bytes": 14336,
+      "sha256": "28bee61900caa9c4ba75f7e125c82133f1dc1c42de50329b9ce328eefd637d09"
+    },
+    "original-cache/I4T3MLCIOX375KRDNSJTCTLB3QVZEDKDQ4IFSJSREY2S6ZLZRE7Q/_rmsnorm.json": {
+      "bytes": 1095,
+      "sha256": "cecd9777bff0ad2376fbc603a8a5120001e6b033a8de2e19dc70bff3bf60eecf"
+    },
+    "original-cache/I4T3MLCIOX375KRDNSJTCTLB3QVZEDKDQ4IFSJSREY2S6ZLZRE7Q/_rmsnorm.llir": {
+      "bytes": 69880,
+      "sha256": "85bf4e9a6bce7440590efc73d2d82d1c4bb12e1bb1bfda9e376418e1c87dfa40"
+    },
+    "original-cache/I4T3MLCIOX375KRDNSJTCTLB3QVZEDKDQ4IFSJSREY2S6ZLZRE7Q/_rmsnorm.ptx": {
+      "bytes": 47020,
+      "sha256": "3bbdd4aa46c6574b1d83764833ca82a2ff546f64016d0e60af2c529c67ac0d2d"
+    },
+    "original-cache/I4T3MLCIOX375KRDNSJTCTLB3QVZEDKDQ4IFSJSREY2S6ZLZRE7Q/_rmsnorm.sass": {
+      "bytes": 116896,
+      "sha256": "b1be726cfcfd47b198c8a8463309f448f49e7a3e691cff5253dbc46984068a4f"
+    },
+    "original-cache/I4T3MLCIOX375KRDNSJTCTLB3QVZEDKDQ4IFSJSREY2S6ZLZRE7Q/_rmsnorm.ttgir": {
+      "bytes": 15403,
+      "sha256": "be65f599290156f459282ae51d50698f5cf76d06f5870641491c0807b0348255"
+    },
+    "original-cache/I4T3MLCIOX375KRDNSJTCTLB3QVZEDKDQ4IFSJSREY2S6ZLZRE7Q/_rmsnorm.ttir": {
+      "bytes": 14378,
+      "sha256": "2483c5e4b99c2efbbb841586361fd347ba098a6825893d5db765e4c277298545"
+    },
+    "original-cache/M23KPXMBP3KVJW7IJBYVNYVQLDLZTWPKKDM7DKKVLKTHAIRUUDBA/_add_streams.json": {
+      "bytes": 1096,
+      "sha256": "5dcd3c22c3599d57372cb91f8cf23060786ee1cd7aa1db1726defd931085795c"
+    },
+    "original-cache/M23KPXMBP3KVJW7IJBYVNYVQLDLZTWPKKDM7DKKVLKTHAIRUUDBA/_add_streams.llir": {
+      "bytes": 8306,
+      "sha256": "b47b3b647b1f68112c16f3424f9529892a73e99bdcd463270050e795a34e3b6b"
+    },
+    "original-cache/M23KPXMBP3KVJW7IJBYVNYVQLDLZTWPKKDM7DKKVLKTHAIRUUDBA/_add_streams.ptx": {
+      "bytes": 7666,
+      "sha256": "634542da827945c69ab45066bd2684db61d7b88a0cabc664dd578e9f0060c21b"
+    },
+    "original-cache/M23KPXMBP3KVJW7IJBYVNYVQLDLZTWPKKDM7DKKVLKTHAIRUUDBA/_add_streams.sass": {
+      "bytes": 9860,
+      "sha256": "0ebfedd7af85c9465f0b9f43c547cbf79bcf0985c972ece20213c4b5db0d4ede"
+    },
+    "original-cache/M23KPXMBP3KVJW7IJBYVNYVQLDLZTWPKKDM7DKKVLKTHAIRUUDBA/_add_streams.ttgir": {
+      "bytes": 11673,
+      "sha256": "7a06a4d7ededa133d3f922d3d533324786b339000bab851c157e2bcfeae9d84b"
+    },
+    "original-cache/M23KPXMBP3KVJW7IJBYVNYVQLDLZTWPKKDM7DKKVLKTHAIRUUDBA/_add_streams.ttir": {
+      "bytes": 10834,
+      "sha256": "26e7faefcee6e2393d3f01c26ae2383cd294285ce0a3c0c07acd7b3330eecd1f"
+    }
+  },
+  "original_glue_sha256": "6934d5de5919ee222b347d5841036c2c4ea28784d7f5419f93128f9ff099e5ff",
+  "cubins": {
+    "G6PXJ55QYSGJPIBB4B5CV527XQBJSJAU3Q7X4NSVEZQAIK4SOHGA/_rmsnorm.cubin": "de5ad65fd5ab44c7b2aefada5dd7c27c8fdeb84ccc52dbf51812098bbfdc1b64",
+    "I4T3MLCIOX375KRDNSJTCTLB3QVZEDKDQ4IFSJSREY2S6ZLZRE7Q/_rmsnorm.cubin": "f10ed9b498e0306adea418a9a2ac6b263022986a08f34e5aa29da5deadb0eb58",
+    "M23KPXMBP3KVJW7IJBYVNYVQLDLZTWPKKDM7DKKVLKTHAIRUUDBA/_add_streams.cubin": "6734a5a36c390bb91fa2af0976fa21ac1bc47628f9e8277d7895c48ad8de2b85"
+  },
+  "checkpoint_metadata": {
+    "model": "/home/paperboy/.cache/huggingface/hub/models--Vontra--Qwen3.8-Flash-Next-MLX-4bit-MTP/snapshots/dadefa8066e3be900a0d148d0f5a2f4eb1cf6534",
+    "config_sha256": "4efd5f41c47e8de9f55c678df4a237cbbc78e4d517dad42a906889f7d94f79a2",
+    "index_sha256": "8848503860c7da8619fdc8d5e65201868f8f1d21d69d2e21166c95522379ff77",
+    "mtp_tensor_headers": 76,
+    "norm_embedding": {
+      "data_offsets": [
+        986654624,
+        986659744
+      ],
+      "dtype": "BF16",
+      "shape": [
+        2560
+      ]
+    },
+    "norm_hidden": {
+      "data_offsets": [
+        619217824,
+        619238304
+      ],
+      "dtype": "BF16",
+      "shape": [
+        10240
+      ]
+    }
+  },
+  "cpu_containers": [
+    {
+      "container": "78a234769278044ea271c3601761fc40a39fae1f704e6de825f4289b02b4b99a",
+      "exit": 0,
+      "gpu": false,
+      "removed": true,
+      "absent_exit": 1
+    },
+    {
+      "container": "016b917343a0d345363a32f6a0365589dbccb882c26a94a6e7ed82358c8e8222",
+      "exit": 1,
+      "gpu": false,
+      "removed": true,
+      "absent_exit": 1
+    },
+    {
+      "container": "162bd3851b3bd62f9b0514e5028b1ad9eea991bc6cd35e268df4fd5bde8ac6ed",
+      "exit": 0,
+      "gpu": false,
+      "removed": true,
+      "absent_exit": 1
+    }
+  ],
+  "passed": [
+    "original compiled-source hash equals frozen local glue",
+    "original2560/10240 widths and captured adjacent8/4-or-8-warp reductions",
+    "C17 resident binding and six ordered submissions in prefill/decode",
+    "whole-wide hidden norm before rows*streams FC reshape",
+    "canonical alias and guard/refusal before any enqueue",
+    "six partial-submission failure boundaries in each mode",
+    "Debug and ASan/UBSan/LeakSanitizer descriptor controls"
+  ],
+  "host_tests_per_configuration": 1,
+  "gpu_execution": false,
+  "cpu_model_forward": false,
+  "cuda_compilation": false,
+  "numerical_translation_accepted": false,
+  "collective_mtp_selected": false,
+  "performance_requalified": false,
+  "failed_attempts": {
+    "first_sass": {
+      "ssh_exit": 0,
+      "container_exit": 0,
+      "accepted": false,
+      "reason": "cuobjdump printed usage for multiple input files"
+    },
+    "second_sass": {
+      "ssh_exit": 1,
+      "container_created": false,
+      "reason": "remote string escaping SyntaxError"
+    },
+    "third_sass": {
+      "ssh_exit": 0,
+      "container_exit": 1,
+      "accepted": false,
+      "reason": "read-only temp prevented cuobjdump output"
+    },
+    "debug_build": {
+      "exit": 2,
+      "reason": "fixture matrix initializer omitted preceding layout; corrected to named fields"
+    }
+  },
+  "open": [
+    "real SDK compile and equal-input native/original RMS/stream-add/FC results",
+    "actual collective MTP selection and tail attention/MoE/mixer/head",
+    "reduced draft vocabulary",
+    "original synthetic warm/cut",
+    "prefix snapshot/restore and waiting pressure",
+    "full State/logits/stochastic checks",
+    "matched repeatable performance"
+  ]
+}

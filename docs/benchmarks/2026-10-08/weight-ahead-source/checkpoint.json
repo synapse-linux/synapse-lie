@@ -1,0 +1,65 @@
+{
+  "branch": "feature/dgx-spark",
+  "compiled": false,
+  "configuration_build_ctest_sanitizer_remote_gpu_runs": [],
+  "current_goal_turn": "progress: source implementation and checkpoint",
+  "matched_performance_acceptance": false,
+  "metadata_commands": [
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "git",
+        "ls-files",
+        "-m",
+        "-o",
+        "--exclude-standard",
+        "-z"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "git",
+        "branch",
+        "--show-current"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "original_model_numerical_parity": false,
+  "original_recipe_pin": "4c0dea8ebe93a1d445d6a716b5a38995ff6e9362",
+  "original_source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "own_remote_handles": {
+    ".155": "NONE",
+    ".157": "NONE",
+    ".158": "NONE",
+    ".161": "NONE",
+    "Terminal Bench": "NONE"
+  },
+  "parent": "9ed9faea0f1ef886b11b7746958adbfcb8d09f19",
+  "previous_goal_turn": "no_progress: owner-requested status checklist only",
+  "recorded_at_utc": "2026-10-07T22:57:16.519758+00:00",
+  "remaining": [
+    "shared native cached side/consumer-stream allocator integration",
+    "actual resident loader consumers, GPU packing and two-layer retirement",
+    "fine component/calibration/draft/RoPE order",
+    "original capacity and mapping/partial-lock semantics",
+    "grouped SDK/model/long-context numerical and performance qualification"
+  ],
+  "resident_loader_selection": false,
+  "schema": 1,
+  "scope": "source-only weight ReadAhead and GPU preparation",
+  "source_bytes": 1175173,
+  "source_files": 26,
+  "source_manifest_sha256": "ceb3d77012f228f2e763cb660a90755fa49de1b483b369d8859fbe3f66b3cb89",
+  "tested": false,
+  "tests_deferred_by_explicit_owner_instruction": true,
+  "whole_algorithmic_parity": false
+}

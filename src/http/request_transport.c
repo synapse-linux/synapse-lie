@@ -6,6 +6,7 @@
 #include "openai_route_api.h"
 #include "openai_single.h"
 #include "response.h"
+#include "debug_witness.h"
 #include "stored_lifecycle.h"
 #include "output_policy.h"
 #include "telemetry.h"
@@ -161,6 +162,7 @@ void lie_http_choice_event(uv_poll_t *poll, int status, int events) {
 void lie_http_submit_chat(connection *c) {
   if (!lie_http_admit_chat(c))
     return;
+  lie_http_debug_request_begin(c);
   server *s = c->owner;
   stored_request *stored = c->request.stored;
   if (c->request.choices) {

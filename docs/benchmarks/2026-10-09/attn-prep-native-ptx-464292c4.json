@@ -1,0 +1,58 @@
+{
+  "schema": "synapse-lie.attn-prep-native-ptx.v1",
+  "date": "2026-10-09",
+  "scope": "Read-only generated-code comparison for selected KV8/text/guarded attention preparation; no GPU execution, model access or benchmark",
+  "original": {
+    "source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+    "source_function": "src/tensorfold/families/qwen4_exp/cuda/glue.py::_attn_prep/_prep_row",
+    "selected_ptx_sha256": "26f435fc506f03257d65d203b543c03d02535cb4f516bb6481548a5373f0e041",
+    "cached_sass_gzip_sha256": "0083d1798140742b9230dbaa6bb0f573f14d7187a589a5d57353962b321588a5",
+    "metadata_arch": "sm121",
+    "fp_fusion_enabled": true,
+    "ftz_reflection_enabled": true,
+    "ptx_rotary_final": "mul.f32x2 partner*sin, then fma.rn.f32x2 primary*cos plus signed partner term, then cvt.rn.bf16x2.f32"
+  },
+  "native": {
+    "source_commit": "464292c454b57753fb46e8858ba9280257945bb0",
+    "source_function": "kernels/cuda/attn_prep.cu::prep<8,0,true>",
+    "object_sha256": "ba5316d9dabc532622145d01bd732062de8e1039f3aa2f60cb9c01ec10b95945",
+    "all_ptx_sha256": "d9133305d18196aa22a921925e327ae9e792252b5773b27a9acc1dc54000ddb6",
+    "selected_ptx_sha256": "47cb89f83c6434ea5a75611724c9b8f88d6c3f64dac79e22408f4f022473390b",
+    "selected_sass_sha256": "61624cccb0e5a9819e045ac22df2910515efeae08504c9cb416e9a6722fb8d13",
+    "selected_resource_sha256": "2a7bc1a2ad65ed17bf3a687de4ede2d4bfc595fc3fa0cd8a0db70439db8092d1",
+    "ptx_arch": "sm_121",
+    "ptxas_options": "--fmad false",
+    "registers": 39,
+    "stack_bytes": 0,
+    "local_bytes": 0,
+    "shared_bytes": 1040
+  },
+  "observed_selected_ptx": {
+    "original_and_native_direct_sin_cos_approx_instructions": 0,
+    "original_and_native_libdevice_reduction_coefficients": {
+      "0f3F22F983": 4,
+      "0fBFC90FDA": 4,
+      "0fB3A22168": 4,
+      "0fA7C234C5": 4,
+      "0f37CBAC00": 8,
+      "0fBAB607ED": 8
+    },
+    "original_and_native_div_full_f32": 2,
+    "original_and_native_sqrt_approx_ftz_f32": 1,
+    "native_final_rotary": "scalar partner*sin multiply followed by scalar fma.rn.f32 primary*cos plus signed partner term and RN BF16 conversion",
+    "original_rotary_transport": "f32x2 packed PTX",
+    "native_rotary_transport": "scalar f32 PTX"
+  },
+  "command_exit_codes": {
+    "two_parallel_ssh_listing_timeouts": [255, 255],
+    "retry_elf_listing": 0,
+    "text_listing": 0,
+    "native_ptx_read": 0,
+    "native_sass_read": 0,
+    "native_resource_read": 0,
+    "native_object_hash_read": 0
+  },
+  "finding": "The actual selected native specialization uses the same libdevice trigonometric coefficient family and normalization PTX instruction classes as the retained original. Source expressions also retain the same partner multiplication, FMA order and BF16 boundary. This narrows the RoPE math-binding gap; scalar versus packed layout, actual SASS dataflow, full-range FTZ/rounding, outputs and performance remain unaccepted.",
+  "algorithmic_parity_accepted": false,
+  "performance_parity_accepted": false
+}

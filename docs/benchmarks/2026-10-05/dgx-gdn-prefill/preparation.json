@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "scope": "Complete selected prefill source restoration and private qualification preparation; GPU build active, no numerical/performance acceptance",
+  "created_ns": 1791159613433524707,
+  "source_manifest": {
+    "kernels/cuda/gdn_prefill.cu": "7ca4c91f4df1f8a065cd0a85b0241764d04cd40405d75d37b3797f4a9db9a8d0",
+    "tools/import-gdn-prefill-kernels.py": "0995c5b338713b67624bd0d143035e06bcbf2c570142bd01e29b12120d487a1e",
+    "tests/test_gdn_prefill_source.py": "39762567ba44d8712c167b73c3434a59c71c79fdd02cdc272015b949f3c7dc38",
+    "tests/cuda_gdn_prefill_equal_input.c": "a18f013fbfd07b8a4c02a771ce99492b627dc8439a99101dc787309312023f53",
+    "tools/tensorfold-v061/probe-gdn-prefill.py": "784b6bc1e8fd91fd5367bf94102ea7bd2d85533d07ffa13a04e5b4ca3147cabe",
+    "tools/tensorfold-v061/run-gdn-prefill-restore.py": "8532dfa90fa526fa87b7f48ce3ea6f19df51e2eadd6b8a4be433d9e5aa4f2fc2",
+    "tools/tensorfold-v061/gdn-prefill-evidence.py": "750698f927f88972dc14622a51eb62366c0aaf3e45395d0f2af06a010bc57eff",
+    "tests/test_gdn_prefill_evidence.py": "10af1dbfb695a043d15c30a3f6e33d8cdd83773b6360e821dd5066a5dbfed61c",
+    "tools/tensorfold-v061/collect-gdn-prefill.py": "05ba217c240ae346ebb704a4325efe41d92f7f19a9eb65d9f14bed387c04ebe5",
+    "tools/tensorfold-v061/verify-gdn-prefill-archive.py": "9589a5ade72146a6e26ae79a35461d4143d846deedd1862e8e5d71c010078445",
+    "tools/tensorfold-v061/run-gdn-prefill-state-logits.py": "0efbf2c442b052148a46d37ced163e8ca2aa5ed88f6e031dc490eca15b7f67c2",
+    "tools/tensorfold-v061/run-gdn-prefill-128k-parity.py": "f52e4da1b0362b56251e6489f6135d3795435d93d6a17b19355641fec9ba6973",
+    "tools/dgx-parity-remote.py": "9f314faaaec00e3dbe76c9145f5b64391d3ea3411c981cadb9e76a8e9d6b7c03"
+  },
+  "local_controls": {
+    "evidence/native-gdn-prefill-original-r1/result.json": {
+      "sha256": "773ca7b46db43a177128d0ba93515584ec44fc19cc97989cad158a6a625ed95d",
+      "bytes": 323
+    },
+    "evidence/native-gdn-prefill-local-r1/result.json": {
+      "sha256": "e3163fcd15509cfeda67106ab0808294659b5e8a46ec558e1113a34854a7b600",
+      "bytes": 1765
+    },
+    "evidence/native-gdn-prefill-local-r1/source-counterexamples-result.json": {
+      "sha256": "3457afcdd1502a142c5c9cfb98c6292c2a619874e20e736fd39353663ed067dd",
+      "bytes": 102
+    },
+    "evidence/native-gdn-prefill-local-r1/source-counterexamples-stdout.log": {
+      "sha256": "6a45f624b292ec282fb8f95872072da65bff53846b5079cc2c60ecd8e55992d8",
+      "bytes": 1084
+    },
+    "evidence/native-gdn-prefill-local-r1/evidence-parser-result.json": {
+      "sha256": "4fa481a3f56698a986598fefce85d738bf7f80a6fcbe944fc6b5e18190093ae2",
+      "bytes": 334
+    },
+    "evidence/native-gdn-prefill-local-r1/evidence-parser-stdout.log": {
+      "sha256": "a5a2d56f5d03e8c43fd8d2d09acdce7e26e05b695766d3d89278e3d15f3edb5f",
+      "bytes": 1202
+    },
+    "evidence/native-gdn-prefill-local-r1/evidence-parser-r2-result.json": {
+      "sha256": "5b4d79063eb14c4f13abfa8873dcc4d0867c9aa136e7ad5546468c69d13b1882",
+      "bytes": 447
+    },
+    "evidence/native-gdn-prefill-local-r1/evidence-parser-r2-stdout.log": {
+      "sha256": "a5a2d56f5d03e8c43fd8d2d09acdce7e26e05b695766d3d89278e3d15f3edb5f",
+      "bytes": 1202
+    }
+  },
+  "capsules": {
+    "restore": {
+      "capsule": "1c4d8732a97940f1",
+      "manifest": {
+        "kernels/cuda/gdn_prefill.cu": "7ca4c91f4df1f8a065cd0a85b0241764d04cd40405d75d37b3797f4a9db9a8d0",
+        "tools/import-gdn-prefill-kernels.py": "0995c5b338713b67624bd0d143035e06bcbf2c570142bd01e29b12120d487a1e",
+        "tests/cuda_gdn_prefill_equal_input.c": "a18f013fbfd07b8a4c02a771ce99492b627dc8439a99101dc787309312023f53",
+        "tools/tensorfold-v061/probe-gdn-prefill.py": "784b6bc1e8fd91fd5367bf94102ea7bd2d85533d07ffa13a04e5b4ca3147cabe",
+        "tools/tensorfold-v061/run-gdn-prefill-restore.py": "8532dfa90fa526fa87b7f48ce3ea6f19df51e2eadd6b8a4be433d9e5aa4f2fc2"
+      },
+      "source_receipt_sha256": "1bb5ae951ace017d483b378beb59cb90f6594a9150b8a5f7e5cdb647652bc282",
+      "uploaded_only": false
+    },
+    "collection": {
+      "capsule": "26e3fdaefe7bf1b5",
+      "manifest": {
+        "tools/tensorfold-v061/collect-gdn-prefill.py": "05ba217c240ae346ebb704a4325efe41d92f7f19a9eb65d9f14bed387c04ebe5",
+        "tools/tensorfold-v061/gdn-prefill-evidence.py": "750698f927f88972dc14622a51eb62366c0aaf3e45395d0f2af06a010bc57eff"
+      },
+      "source_receipt_sha256": "034ff1ab2ac5b21a01d85a2ff3b5d25e1b075d3ec29d1cc7738594041f3d17d6",
+      "uploaded_only": true
+    },
+    "model": {
+      "capsule": "f794ab895b78e8a1",
+      "manifest": {
+        "tools/tensorfold-v061/run-gdn-prefill-state-logits.py": "0efbf2c442b052148a46d37ced163e8ca2aa5ed88f6e031dc490eca15b7f67c2",
+        "tools/tensorfold-v061/run-gdn-prefill-128k-parity.py": "f52e4da1b0362b56251e6489f6135d3795435d93d6a17b19355641fec9ba6973",
+        "tools/tensorfold-v061/gdn-prefill-evidence.py": "750698f927f88972dc14622a51eb62366c0aaf3e45395d0f2af06a010bc57eff",
+        "tests/cuda_deferred_flow_state_logits_capture.c": "a127534888c9722863fda34d83dc8edaa1ad38caea1d6059b4cc672de0529c68",
+        "tools/tensorfold-v061/capture-original-state-logits.py": "38d718285203d9b19a756c0cb4ea8b5ed50f211669584520bdae3a2649687520"
+      },
+      "source_receipt_sha256": "1fd3f4e61e0e47d049052c865675e16e024b72da70cdedea9af6c8cb0cd6bd97",
+      "uploaded_only": true
+    }
+  },
+  "planned_original_cases": 24,
+  "planned_executions_per_comparison_control": 240,
+  "runtime_files": 200,
+  "runtime_changes": [
+    "kernels/cuda/gdn_prefill.cu"
+  ],
+  "reactive_runtime_preserved": true,
+  "gpu_build_active": true,
+  "operator_numerical_qualified": false,
+  "full_model_qualified": false,
+  "performance_accepted": false,
+  "complete_conversion_accepted": false,
+  "exit_code": 0,
+  "observed_job": {
+    "attempt": "native-gdn-prefill-restore-r1",
+    "exec_session": 85999,
+    "status_file": "evidence/native-gdn-prefill-restore-r1/status-r5/status-stdout.log",
+    "status_sha256": "a30fc862fc8ee887677c2291360bdf77ac427ac639bc70b786836437b7dd366a",
+    "supervisor_pid": 3360897,
+    "supervisor_start_ticks": 85504197,
+    "ended": false
+  },
+  "provenance": {
+    "path": "third_party/tensorfold-gdn-prefill-v061-audit.json",
+    "sha256": "56d2c7872770264fe4c855a3d7523f4dfa0ffab5239ad3fda97da83ee2bbced8"
+  }
+}

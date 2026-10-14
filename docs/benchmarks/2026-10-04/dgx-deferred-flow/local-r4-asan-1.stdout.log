@@ -1,0 +1,19 @@
+Test project /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/hc-write-norm-asan-r1
+    Start 10: qwen-graph-owner-cpu
+1/7 Test #10: qwen-graph-owner-cpu .............   Passed    0.06 sec
+    Start 16: ple-contract-cpu
+2/7 Test #16: ple-contract-cpu .................   Passed    0.02 sec
+    Start 19: model-io-contract-cpu
+3/7 Test #19: model-io-contract-cpu ............   Passed    0.01 sec
+    Start 21: attn-layer-contract-cpu
+4/7 Test #21: attn-layer-contract-cpu ..........   Passed    2.33 sec
+    Start 28: linear-layer-contract-cpu
+5/7 Test #28: linear-layer-contract-cpu ........   Passed    0.05 sec
+    Start 31: hc-contract-cpu
+6/7 Test #31: hc-contract-cpu ..................   Passed    0.01 sec
+    Start 32: hc-prompt-contract-cpu
+7/7 Test #32: hc-prompt-contract-cpu ...........   Passed    0.00 sec
+
+100% tests passed out of 7
+
+Total Test time (real) =   2.49 sec

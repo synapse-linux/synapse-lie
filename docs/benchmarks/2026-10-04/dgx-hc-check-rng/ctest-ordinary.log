@@ -1,0 +1,13 @@
+Test project /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/host-core
+    Start 31: hc-contract-cpu
+1/4 Test #31: hc-contract-cpu ..................   Passed    0.00 sec
+    Start 32: hc-prefill-upmix-contract-cpu
+2/4 Test #32: hc-prefill-upmix-contract-cpu ....   Passed    0.00 sec
+    Start 33: hc-check-rng-contract-cpu
+3/4 Test #33: hc-check-rng-contract-cpu ........   Passed    0.00 sec
+    Start 38: cuda-qmm-contract-cpu
+4/4 Test #38: cuda-qmm-contract-cpu ............   Passed    0.00 sec
+
+100% tests passed out of 4
+
+Total Test time (real) =   0.00 sec

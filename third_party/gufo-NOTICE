@@ -7,6 +7,41 @@ See THIRD_PARTY_NOTICES.md for provenance, versions and distribution boundaries;
 full imported notices are installed alongside it in third-party/.
 
 Adapted code includes:
+- Native typed parameters, subset-order construction and envelope policy in
+  schema_frontend.c and grammar_composition.c follow independently fetched MIT
+  Gufo a41e88da229441f31b49cef5ea1cbfc5f2704dc3, json_constraint.cpp (PR441).
+  LIE retains exact supported schema validation and explicit unsupported-shape
+  refusals; the upstream loose/best-effort fallback is not imported. tool_syntax
+  is first-party declarative policy. The raw delimiter predicate independently
+  reuses the already attributed C17 quoted-string/Unicode state machine; it
+  consumes framing in a bounded state rather than copying the new C++ matcher.
+  Private ToolParameters/WithNativeTools factories only project C17 programs
+  and shared owners into the existing sampler. C17 owns syntax cache identity,
+  schema/grammar policy and eviction. Shared tool_format selection and the
+  required/named core admission correction are first-party C17 policy. The
+  adapter only binds selected programs; strict schemas never use a permissive
+  fallback. Non-strict required calls constrain the JSON envelope and keep
+  final argument validation.
+  No DS4 or sibling source is imported.
+- Literal/framing segmentation in src/prompt.c follows EncodeRendered in
+  src/models/qwen/chat_template.cpp at independently fetched official Gufo
+  a41e88da229441f31b49cef5ea1cbfc5f2704dc3 (MIT). C17 owns range validation and
+  selective splitting; the Qwen C renderer supplies literal spans. LIE also
+  protects serialized definitions/names and validates control identity during
+  RAM/SSD rebasing. The private adapter binds vocabulary and tokenizer calls.
+  The CPU tokenizer fixture uses untouched f783fedb tokenizer sources, with
+  CMake SHA256 verification. No model data or sibling artifacts are imported.
+- Stable model-selected system-message ordering in lie/chat_history.h and the
+  Qwen renderer follows official Gufo 05688f94aec4ecae21ea9be0d9eb5c6516e18829
+  (PR449), independently reviewed against pinned base f783fedb. Original message
+  indices, media ownership and transport normalization remain LIE contracts.
+- Sampling range and vocabulary-scan improvements follow official Gufo
+  7e450e8c0bc5458d056b34675e6d7f844d0ef23f (PR332) and
+  b945d0afdb26e4b790b8cb260762105e167ee1a3 (PR415), MIT. LIE's C17 sampler uses
+  an ordered penalty cursor and guarded raw-block bounds while retaining its
+  DRY/bias/error semantics. sampling-range-edits.json records the exact
+  top_p=0 provider change; the GPU penalty reduction is not imported here.
+  Full upstream main, DS4 and sibling artifacts are not imported by this slice.
 - Complete native schema_frontend orchestration follows the independently pinned
   Gufo compiler/factory visitation, leaf registration and publication sequence.
   First-party C17 code composes the previously attributed schema/grammar modules,
@@ -361,3 +396,47 @@ This does not complete model/controller/kernel ownership or remove C++/HIP.
 No DS4 or sibling CachyOS/peer artifact is imported. Source and written fixtures
 are unverified pending the owner-requested final qualification phase; earlier
 HOST/GPU receipts do not qualify this increment or establish performance gains.
+
+C17 n-gram row preparation (CPU-qualified, model gate pending)
+------------------------------------------------------------
+The physical hash/EOS rules and BF16/IQ4_NL byte interpretation follow the
+independently fetched official Gufo f783fedb9bea2ec7de941f6da4e02f4a4596b29e
+ngram.cpp/ngram.hpp and core/quant/ggml_dequant.cpp/.hpp, under the upstream MIT
+notice above. The IQ4_NL codebook retains its original order. The selective
+wake policy was also checked against independently fetched official main
+a41e88da229441f31b49cef5ea1cbfc5f2704dc3 (PR470); the source audit is retained
+under evidence/gufo-main-gap-audit-20261010. No model data or sibling/DS4 code
+is imported. LIE owns the C17 immutable planner, bounded request/resource policy,
+I/O lifetime, instance/generation tickets and completion events. The guarded
+ngram-reader-edits.json recipe changes only the two n-gram source files;
+gufo_ngram.hpp translates private types and preserves the compatibility join.
+The pinned 8MiB encoded cache remains; main's 128MiB tuning is not imported.
+The provider's model/session/layer controller remains transitional C++/HIP.
+CPU fixture parity does not establish full-model numerical or performance parity.
+
+C17 prepared-row staging
+------------------------
+row_stage.c/.h implement first-party MIT reservation, immutable identity, claim
+and cancellation/retirement policy. The private ngram-reader recipe and
+NgramTable binding expose that owned staging without copying model forward or
+session control. Prepared F32 rows are copied into the pinned upstream staging
+address; existing numerical code and the retained Q2 recipe are unchanged.
+CPU synthetic oracles exercise the real private consumer and independent
+f783fedb control. Next-chunk prefetch and GPU/performance acceptance remain
+open; this does not complete ownership of the model/session/executor.
+
+C17 Qwen preparation owner binding
+---------------------------------
+qwen_preparation.c/.h implement first-party MIT physical-token/history plans,
+authoritative identity, resource admission and cancellation accounting over the
+existing C17 row stage. gufo_preparation.hpp and LieStateAccess only borrow the
+actual table/history and connect callbacks to the C owner; they do not copy or
+replace upstream numerical forward. The row recipe adds access to the existing
+reader. No new upstream source or sibling artifacts are imported. The same
+independent f783fedb source and MIT notice above apply. Provider verification
+binds the new C files, preparation ABI, private binding and access header.
+The C17 owner now hints one known next chunk, derives its copied history from
+the current plan and promotes it only after exact frontier confirmation.
+This extends first-party scheduling/retirement; no new upstream code is copied.
+Core scheduling/API/accounting are owned C17; GPU/model execution remains the
+transitional C++/HIP path pending separate qualification and replacement.

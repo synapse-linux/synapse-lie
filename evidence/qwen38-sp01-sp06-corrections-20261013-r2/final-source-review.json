@@ -1,0 +1,11 @@
+{
+  "tested_source_archive_sha256": "07176e926af5625fd44716629e8fcb5f3922e72d82ea93a6d963a3e45ab64067",
+  "post_freeze_source_edits": [
+    {
+      "path": "include/lie/cuda_qwen4exp_q2_experts.h",
+      "kind": "comments only",
+      "preprocessor_and_declarations_identical": true
+    }
+  ],
+  "runtime_source_changed_after_test": false
+}

@@ -1,0 +1,62 @@
+{
+  "started_ns": 1791122785117483686,
+  "supervisor": {
+    "pid": 2611562,
+    "start_ticks": 81933386,
+    "group": 2611561,
+    "parent": 2611561,
+    "state": "R"
+  },
+  "exit_code": 0,
+  "errors": [],
+  "scope": "Immutable evidence, artifact and process-retirement verification only",
+  "postflight": true,
+  "production_model_selection": false,
+  "conversion_one_to_one_accepted": false,
+  "performance_accepted": false,
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "rng_fields_exact": 64,
+  "counter_transitions_exact": 64,
+  "packing_fields_exact": 6,
+  "frozen_original_fields_exact": 10,
+  "fixture_files_verified": 141,
+  "preserved_initial_exit_code": 125,
+  "qualified_artifacts_sha256": {
+    "synapse-lie-bench": "47cb4bf8de7f3c88f57b8b4a0acafee61915a0f34a90988b75163ae6ec6eab85",
+    "test-cuda-hc-tiled-weights": "5f7b96d1b6463a7b3b73ea7ac15d45157ebd5d72a0a556c745575d0894b9fbc4",
+    "test-cuda-layer-guards": "4942d5c0b326bb73698fd6e9f64716826e57391f71459cb5cb501dd8d5db225e",
+    "test-cuda-forward-capture": "e28d0093f4474d467805f927d2851e1a83d382ee707c1d76742b85b8b14a3c79",
+    "test-cuda-qsa-score": "d04d29bfcbd681ff703de211596c86e450a2844dc423286f8c6887e53dfd015e",
+    "test-cuda-moe": "48c25fe10e73a402d6102af8d0c36b048fc34e9aec50fa85e4c9cb10467d3991"
+  },
+  "sources_verified": {
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/313713d49c5fd832": 7,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/7336b51df651e5b0": 7,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0387fec33a0cef65": 1,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/330154f14957d987": 1,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/d5c9d839286d57a6": 1,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/801f56ba21ff5eba": 849,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-hc-tiled-loader-r2/source": 403
+  },
+  "candidate_artifacts_sha256": {
+    "equal-input-ordinary": "8d5d7c27c45b66bed698bfe9cd8f89b4664d2c5017124dade9c4c6f3811169f4",
+    "equal-input-asan": "254333642a97baab2bcd4c4be3015bb11d146e64256887d2c9205948a8e50253",
+    "libhc-check-rng.so": "31a7fa65cb8b4f477a0e121ef9c9a0f26f906a3724aa8e1f767613b22341e0dc",
+    "rng.o": "615183bbe4192516f76d2852e3031c1ed0c12c2422c9290f94f43f22d4b57456",
+    "contract.o": "fedc6972e59f2634fd8d14178fdfed053b0123954d135ea036be9fc06181858d",
+    "contract-ordinary": "11dddc5d497819e77a96d25866c9970ac692344ac9c5f2e0e8f73b1b2f8cb498",
+    "contract-asan": "71733a8431f8714feaba741a40d6da31cca5a520985f7eea4d19ef32183313e5"
+  },
+  "reference_stopped": true,
+  "reference_configuration_preserved": true,
+  "gpu_free": true,
+  "archive_sha256": "7331e841b92deb1e29f1be7f857f5573ad94f06860757c94ee07b4be59f21ff4",
+  "archive_bytes": 73111427,
+  "owned_identities_absent": 46,
+  "files_verified": 356,
+  "ended_ns": 1791122785338255911
+}

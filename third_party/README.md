@@ -1,6 +1,87 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Provenance and dependency boundaries
 
+October 13 direct DS4 native decode import: the independently fetched MIT
+[`ds4-spark-top5`](ds4-spark-top5/README.md) snapshot pins
+`matrixfede/ds4@spark-top5-experts@31a4f814eb0c1c653d5ca1a3ca9e68ffa6aac29e`
+and retains its full license. `kernels/cuda/ds4_spark_decode.cuh` copies the
+F16 split8 projection and F16/Q8 HC mix execution structure with explicit BF16
+loan adaptations. C17 dispatch selects them for single-row decode; Spark
+prefill remains separate. Earlier dated statements below about no DS4 import
+describe earlier checkpoints, not this import. No sibling-workspace source
+or other agent's DS4 checkout was used or changed.
+
+`kernels/cuda/qwen4exp_q8_decode.cuh` adapts the retained
+`feature/dgx-spark@89eb38d9`/TensorFold17c73e `qmm_decode.cu` four K32 stages,
+swizzled activation loads, integer MMA/scale FMAs,12MiB row bands and direct
+ordered-cluster epilogues to original GGML Q8_0 blocks. It retains
+`MIT AND Apache-2.0` and existing TensorFold licenses/notices. The transient
+36-byte shared encoding preserves original34-byte resident blocks and native
+F16 scales; no model conversion or persistent repack occurs. The C17 public
+planner/layout/lifetimes and preceding prefill bodies are unchanged. Source
+row/split policy, quality and phase-specific speed remain separate open gates.
+The subsequent Q8 ABI6 C17 planner adapts the retained MIT TensorFold
+`qmm.py`/`cuda_qmm_contract.c` row/split policy, including the projection
+override. The adapted source notice is retained. Kernel arithmetic and original
+resident blocks are unchanged; cluster selection now covers all three source
+row tiles. The metadata fixture links the unchanged original C planner as its
+independent oracle. No new upstream or model artifact is imported.
+The enhanced synthetic fixture is first-party MIT. No DS4 or sibling-workspace
+source/artifact is introduced.
+
+`kernels/cuda/qwen4exp_expert_decode.cuh` adapts the retained
+`feature/dgx-spark@89eb38d9`/TensorFold `experts.cu` N32/four-warp units,
+two register stages and paired epilogues to original IQ2_XXS/Q2_K encodings.
+It retains `MIT AND Apache-2.0`, the existing TensorFold pin/license notices
+and the independently verified GGML IQ2 codebook. Raw groups use bounded vector
+nonallocating loads and native alignment fallbacks; no tensor is repacked or
+converted. C17 launch geometry and synthetic fixtures are first-party MIT.
+At that checkpoint all four retained prefill bodies were byte-identical. The source,
+compiled resource/PTX and independent phase-oracle receipts distinguish this
+port from still-open quality/performance gates. The subsequent grouped16
+adaptation retains the same provenance: source `gq`/`gq+8` route mapping,
+two-row activation register stages, weight reuse and flattened warp-unit
+stride. Its C17 runtime owns immutable capacities prepared for the three exact
+IQ2/Q2 CUDA symbols through the shared kernel-setup API. Grouped decode remains
+independently opt-in until its phase-specific performance is qualified.
+No DS4 or sibling-workspace source/artifact is introduced.
+
+The subsequent shared Q8 specialization in `qwen4exp_expert_decode.cuh` and
+new `kernels/cuda/qwen4exp_shared_q8_prefill.cuh` adapt the same retained
+Spark/TensorFold route dispatch, register MMA, swizzled activation and fused
+epilogue mechanisms to heterogeneous original IQ2/Q2 plus Q8_0 weights. Both
+retain `MIT AND Apache-2.0` and the existing TensorFold pin/license notices.
+Encoded Q8 fragments preserve native F16 scales and original34-byte groups;
+temporary padding supports bounded aligned copies without resident repacking.
+Routed-only specializations remain available; source arithmetic for routed
+experts is unchanged. The five exact decode symbols have C17-owned prepared
+capacities, and the immutable phase mask is first-party MIT. Fixtures/oracles
+are synthetic first-party MIT; no upstream, DS4 or sibling artifact is added.
+
+The grouped HC F32 decode path adapts the retained TensorFold CUDA
+`families/qwen4_exp/cuda/glue.py::_hc_writeback` and `hc_fused.py::_write_norm`
+through `feature/dgx-spark@89eb38d9`'s `hc.cu`/`hc_write_norm.cu`: eleven ordered
+slot-weight FMAs, one BF16 branch rounding and compiled-artifact BF16 residual
+FMA. Numerical files retain `MIT AND Apache-2.0` and the recorded TensorFold
+licenses/notices. C17 precision/span/phase/workspace contracts and the fixture
+are first-party MIT. HC semantic ABI3 now adapts the same eleven-slot CUDA
+combination and residual FMA to BF16 prefill down storage, replacing the
+preceding attributed Metal-derived separate roundings. The fixture compares
+both phases' plain/fused entries against the unchanged qualified
+generic CUDA kernel and contains a precision witness; it is not an independent
+model quality oracle. No new upstream, DS4 or sibling-workspace artifact, model
+conversion or resident-weight format change is introduced.
+
+The Qwen4Exp explicit execution-mode propagation is first-party MIT C17
+runtime/binding/contract code. Its Q8 CUDA selector adapts the retained,
+attributed Spark/TensorFold prefill and decode mechanisms to original GGML
+Q8_0 bytes; the numerical file retains `MIT AND Apache-2.0`. The expert route
+contract now permits matching one-row prefill plans. No new upstream, DS4 or
+sibling-workspace source/artifact, model conversion or quantization table is
+introduced. Source capsules bind the ABI-dependent rebuild and the subsequent
+single-C-unit correction; functional/component passes do not establish quality
+or performance acceptance.
+
 Original Qwen IQ2/Q2 format support uses the selected first-party
 `patches/gufo-q2.patch` against independently fetched official Gufo
 `f783fedb9bea2ec7de941f6da4e02f4a4596b29e`. The CMake-native
@@ -56,6 +137,14 @@ qualify original-weight tokens, cache continuation or performance. See the
 [source and command receipt](../docs/development/validation/c17-qwen-chat-host-2026-10-09.json).
 
 First-party runtime, tools, tests, ABI and adapter use MIT (`../LICENSE`). The
+new C17 DRY component derives its algorithm and breaker behavior from official
+llama.cpp at `f2918cabbffe8abf8e2a90c1c089085fa116c2cf`; its
+[MIT notice and credits](llama.cpp-NOTICE) are retained. This is source-level
+algorithm provenance, not a runtime/library dependency. No AGPL ancestor or
+DS4 source was imported. Owned storage/limits, request policy and CLI/API
+integration are implemented in LIE; the [sampler record](../docs/development/C17-SAMPLING.md#dry-and-repetition-controls)
+states the remaining semantic differences and qualification scope.
+The
 owned dense sampler is an attributed C17 port of independently fetched official
 Gufo, with its [MIT notice](gufo-NOTICE) and [license](gufo-LICENSE) retained.
 The request-history C17 component implements the same pinned Gufo semantics

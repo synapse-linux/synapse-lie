@@ -1,0 +1,170 @@
+{
+  "supervisor": {
+    "pid": 3076214,
+    "start_ticks": 84169591,
+    "group": 3076213,
+    "parent": 3076213,
+    "state": "R"
+  },
+  "started_ns": 1791148886090656435,
+  "argv": [
+    "compute-sanitizer",
+    "--tool",
+    "memcheck",
+    "--error-exitcode",
+    "99",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/cuda/test-cuda-qwen-graph",
+    "33",
+    "1",
+    "1"
+  ],
+  "image": "sha256:05620ace4085baa58e1e4049cd6e9512c5c54959d32744019766672a5d2c824a",
+  "gpu": true,
+  "memory_budget_mib": 6144,
+  "environment": {
+    "LC_ALL": "C",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "TENSORFOLD_NO_UPDATE_CHECK": "1",
+    "TORCH_EXTENSIONS_DIR": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-v061-baseline-r1/torch",
+    "TRITON_CACHE_DIR": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-v061-baseline-r1/triton",
+    "MAX_JOBS": "2",
+    "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "mounts": [
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/b28f1af03b5556b1",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/b28f1af03b5556b1",
+      false
+    ],
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/801f56ba21ff5eba",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/801f56ba21ff5eba",
+      false
+    ],
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0d2e993ada8f73a4",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0d2e993ada8f73a4",
+      false
+    ],
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-hc-write-norm-qualification-r1/source",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-hc-write-norm-qualification-r1/source",
+      false
+    ],
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-hc-write-norm-qualification-r1/cuda",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-hc-write-norm-qualification-r1/cuda",
+      false
+    ],
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/source",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/source",
+      false
+    ],
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-hc-check-rng-r2/original-fixtures",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-hc-check-rng-r2/original-fixtures",
+      false
+    ],
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-deferred-flow-qualification-r2",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-deferred-flow-qualification-r2",
+      true
+    ],
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2",
+      true
+    ],
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-v061-baseline-r1",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-v061-baseline-r1",
+      true
+    ],
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-deferred-flow-qualification-r2/original-fixtures",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-deferred-flow-qualification-r2/original-fixtures",
+      false
+    ]
+  ],
+  "thermal_profile": "fan-controller-firmware-margin-v1",
+  "exit_code": 0,
+  "errors": [],
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "container": "5897ba3e5ff88cf39f9998c882e57b09988352a443ac8c0b7ea9bf5528974907",
+  "child": {
+    "pid": 3237375,
+    "start_ticks": 84543517,
+    "group": 3237375,
+    "parent": 3237351,
+    "state": "S"
+  },
+  "state_after": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "2026-10-04T21:21:26.356883554Z",
+    "FinishedAt": "2026-10-04T21:21:28.268755611Z"
+  },
+  "container_exit_code": 0,
+  "owned_processes": [
+    {
+      "pid": 3237375,
+      "start_ticks": 84543517,
+      "group": 3237375,
+      "parent": 3237351,
+      "state": "S"
+    },
+    {
+      "pid": 3237468,
+      "start_ticks": 84543532,
+      "group": 3237375,
+      "parent": 3237375,
+      "state": "S"
+    },
+    {
+      "pid": 3237469,
+      "start_ticks": 84543533,
+      "group": 3237469,
+      "parent": 3237468,
+      "state": "S"
+    },
+    {
+      "pid": 3237470,
+      "start_ticks": 84543533,
+      "group": 3237469,
+      "parent": 3237469,
+      "state": "R"
+    },
+    {
+      "pid": 3237504,
+      "start_ticks": 84543573,
+      "group": 3237375,
+      "parent": 3237375,
+      "state": "S"
+    },
+    {
+      "pid": 3237510,
+      "start_ticks": 84543573,
+      "group": 3237375,
+      "parent": 3237504,
+      "state": "S"
+    }
+  ],
+  "container_removed": true,
+  "ended_ns": 1791148888989675310,
+  "signals": []
+}

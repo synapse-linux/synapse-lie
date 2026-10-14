@@ -1,0 +1,40 @@
+{
+  "actual_callers": [
+    "kernels/cuda/attn_prep.cu",
+    "kernels/cuda/qsa_score.cu"
+  ],
+  "base_commit": "30153086286dfebf01d8458a22b52362a7bd0846",
+  "branch": "feature/dgx-spark",
+  "compiled": false,
+  "configuration_build_preparation_sanitizer_sdk_gpu_model_remote_execution": false,
+  "contract": "docs/CUDA-ROPE-SOURCE.md",
+  "current_derivation": "third_party/tensorfold-rope-source-audit.json",
+  "historical_qualification_receipts_modified": false,
+  "http_persisted_state_reactive_ownership_host_gpu_thread_counts_changed": false,
+  "kind": "uncompiled_source_checkpoint_not_qualification",
+  "local_cleanup": "evidence/rope-trig-source-r1/source-cleanup.json",
+  "local_hook_inspection": "evidence/rope-trig-source-r1/hook-inspection.json",
+  "local_manifest": "evidence/rope-trig-source-r1/source-manifest.json",
+  "local_metadata_commands": "evidence/rope-trig-source-r1/metadata-commands.json",
+  "local_source_reads": "evidence/rope-trig-source-r1/inspection-records.json",
+  "manifest_sha256": "0104084703f5aa7bf54665f8a9c7a86cb6d7d503b1e9fa6a8399112ddaed84da",
+  "native_math_binding": [
+    "sinf",
+    "cosf"
+  ],
+  "new_allocation_stream_event_device_wait_or_cpu_model_forward": false,
+  "official_llvm_commit": "1f126a6dea50d185c0781743a667390037ae88bd",
+  "official_triton_commit": "f797708c0626e5f9840ca5b0a98790e2c7cb09ad",
+  "original_generated_math_instruction_range_ftz_accepted": false,
+  "original_tensorfold_commit": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "owned_hosts_tb_remote_handles_waiters_reservations_future_grants": "NONE",
+  "performance_accepted": false,
+  "public_abi_layout_changed": false,
+  "schema": 1,
+  "separate_mtp_vision_fork_integration_changed_or_accepted": false,
+  "shared_helper": "kernels/cuda/rope_math.cuh",
+  "source_files": 28,
+  "tested": false,
+  "tests_deferred_by_explicit_owner_instruction": true,
+  "whole_changed_source_text_bytes": 1201499
+}

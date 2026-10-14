@@ -5,12 +5,15 @@
 #include "generation.h"
 #include "lie/core.h"
 #include "lie/inference.h"
-#include "output_json.h"
+#include "lie/tool_format.h"
 #include "prefix_cache.h"
 #include "scheduler.h"
 #include "throughput.h"
 #include "diagnostics.h"
+#include "work_clock.h"
+#include "lie/preparation.h"
 _Static_assert(LIE_CORE_JOBS==LIE_SCHEDULER_ROWS,"scheduler row capacity must match the core");
+_Static_assert(LIE_CORE_JOBS<=LIE_WORK_CLOCK_SLOTS,"preparation clock must fit all admitted jobs");
 #include "lie/reasoning.h"
 #include <errno.h>
 #include <math.h>
@@ -136,6 +139,21 @@ static void *work(void *arg) {
         pthread_mutex_unlock(&w->gate);
         uint64_t cpu_started=lie_host_cpu_mark(&host);
         bool progress=lie_core_ssd_collect(w); size_t present=0;
+        if (w->preparation.progress) {
+            lie_error prep_error={0};
+            lie_status prep_rc=w->preparation.progress(w->model,&w->preparation_outstanding,&prep_error);
+            if (prep_rc!=LIE_OK) lie_worker_poison(w,&prep_error);
+            if(w->preparation.snapshot){
+                lie_preparation_info info;lie_preparation_info_init(&info);
+                prep_rc=w->preparation.snapshot(w->model,&info,&prep_error);
+                if(prep_rc!=LIE_OK||info.abi_version!=LIE_PREPARATION_INFO_ABI||info.struct_bytes!=sizeof(info)){
+                    if(!prep_error.message[0])snprintf(prep_error.message,sizeof(prep_error.message),"invalid preparation accounting snapshot");
+                    lie_worker_poison(w,&prep_error);
+                }else{
+                    pthread_mutex_lock(&w->gate);w->preparation_info=info;pthread_mutex_unlock(&w->gate);
+                }
+            }
+        }
         lie_host_cpu_add(&host,cpu_started,&host.store_ns);
         if(mode==LIE_SCHEDULE_SWEEP){
             /* Preserve the original live slot sweep for a matched control. */
@@ -202,11 +220,12 @@ static void *work(void *arg) {
             }
             pthread_mutex_unlock(&w->gate);
         }
-        if (atomic_load(&w->stop) && !present && !store.pending) break;
+        if (atomic_load(&w->stop) && !present && !store.pending && !w->preparation_outstanding) break;
         if (progress) continue;
-        struct pollfd fds[LIE_CORE_JOBS+2]; size_t count=1;
+        struct pollfd fds[LIE_CORE_JOBS+3]; size_t count=1;
         fds[0]=(struct pollfd){w->wake,POLLIN,0};
         if(w->store)fds[count++]=(struct pollfd){lie_store_fd(w->store),POLLIN,0};
+        if(w->preparation.progress)fds[count++]=(struct pollfd){w->preparation.ready_fd,POLLIN,0};
         pthread_mutex_lock(&w->gate);
         bool poll_active=w->info.active||w->info.queued;
         for (size_t i=0;i<LIE_CORE_JOBS;++i) if (w->jobs[i]) {
@@ -224,7 +243,8 @@ static void *work(void *arg) {
             pthread_mutex_unlock(&w->gate);
         }
         if (result<0) abort();
-        for (size_t i=0;i<count;++i) if ((fds[i].revents&POLLIN)&&fds[i].fd!=lie_store_fd(w->store)) drain_fd(fds[i].fd);
+        for (size_t i=0;i<count;++i) if ((fds[i].revents&POLLIN)&&fds[i].fd!=lie_store_fd(w->store)&&
+            (!w->preparation.progress||fds[i].fd!=w->preparation.ready_fd)) drain_fd(fds[i].fd);
     }
     /* Drain the bounded independent writer before reporting STOPPED. */
     lie_store_close(&w->store);
@@ -248,6 +268,7 @@ lie_core *lie_core_create_prefill(const lie_core_options *o,const lie_prefill_op
     lie_generation_policy_init(&w->generation_policy);
     lie_scheduler_init(&w->scheduler);
     lie_throughput_info_init(&w->throughput);
+    lie_preparation_info_init(&w->preparation_info);
     lie_diagnostics_info_init(&w->diagnostics);
     lie_loop_info_init(&w->loops);
     lie_completion_info_init(&w->completions);

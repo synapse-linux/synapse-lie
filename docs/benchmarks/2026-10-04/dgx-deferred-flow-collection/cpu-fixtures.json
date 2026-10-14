@@ -1,0 +1,26 @@
+{
+  "scope": "Private CPU evidence corruption fixtures only; no model/GPU execution or benchmark acceptance",
+  "started_ns": 1791146906229645816,
+  "exit_code": 0,
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "tests/test_deferred_flow_evidence.py",
+        "-v"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "python_ast_passed": 5,
+  "remote_program_ast_passed": 1,
+  "ended_ns": 1791146906301622161,
+  "source_sha256": {
+    "tools/dgx-parity-remote.py": "6d657d82d37ca11b041726370315e54c1ca721d87c170b14d08deace9cdaf01b",
+    "tools/tensorfold-v061/deferred-flow-evidence.py": "111c58a2257c2238cc70499fbb10cd1a0b93cfe55cdec133b06522decb0ea422",
+    "tools/tensorfold-v061/collect-deferred-flow.py": "e742e6ef3e2dabb11d5842b62be3c2fc9d2c1de2c1642f04d20766578613737c",
+    "tools/tensorfold-v061/verify-deferred-flow-archive.py": "b897d4d7678c7ba9c29a4790d8e5e7bcdb9175560d08529bc835efe6d6a8ab43",
+    "tests/test_deferred_flow_evidence.py": "03b1f2391da5dfc6788ba308277b7250b62f3af0326e5fdbe4ad76d094ba58a2"
+  }
+}

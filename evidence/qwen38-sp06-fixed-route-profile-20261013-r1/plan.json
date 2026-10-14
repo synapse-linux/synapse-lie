@@ -1,0 +1,19 @@
+{
+  "schema": "synapse-lie.sp06-fixed-route-profile-plan.v1",
+  "run_id": "qwen38-sp06-fixed-route-profile-20261013-r1",
+  "authorization": "Owner request: test SP01-SP06 together; one fixed-route kernel attribution after integrated all-feature result; .158 dedicated",
+  "host": "192.168.5.158",
+  "boot_id": "e76bcfaa-1fb9-44df-8644-087a8a8ae5ff",
+  "source_archive_sha256": "a27c830f5fdf54b0732174090255dc9d7fdea35a24fa888457d7d1c71f120fbe",
+  "binary_sha256": "076aa84f41132959df4e0dc348a9f9562f69d93b8c53784a6f6546fa7dc3b0cf",
+  "runner_sha256": "c915d58745be12984052151a16151100f4a5b48a6393f976b8230b2577c32e94",
+  "profile_sha256": "357388acae47c91309cc035685bd9d59dad1d6f1087dc0074da687ecf71de04a",
+  "commands": [
+    "one bounded Nsight CUDA software trace of already-qualified synthetic fixed-route fixture",
+    "SQLite export and selected raw/packed decode kernel comparison"
+  ],
+  "model": "read-only metadata check only; no original-weight load",
+  "lease": "original 66306:35395086 EX|NB",
+  "thermal_profile": "fan-controller-firmware-margin-v1",
+  "closure": "owned process/container retirement, two independent postflight scans, unchanged model stat, release original lease; no future grant"
+}

@@ -14,7 +14,45 @@ static int grow(void *ctx, size_t n, lie_sampling_probability **p, size_t *cap) 
   if (!next) return 1;
   *p = next; *cap = n; return 0;
 }
+/* Independent scalar reference: intentionally scans unsorted history for each
+ * token. Check cursor gaps/block boundaries, boosts, masks and ID tie-breaking. */
+static void sparse_scan(void) {
+  enum {N=1025};float logits[N],bias[N];uint8_t mask[N];
+  lie_sampling_penalty penalties[]={{0,1,1},{63,2,1},{64,3,1},{129,5,1},{900,7,1},{4096,1,1}};
+  size_t limit=N,count=0;lie_sampling_workspace w={.grow=grow,.context=&limit};
+  lie_sampling_options o;lie_sampling_options_init(&o);
+  o.repeat_penalty=1.5f;o.frequency_penalty=-.5f;o.presence_penalty=-.25f;
+  for(unsigned shape=0;shape<4;++shape)for(unsigned masked=0;masked<2;++masked)
+    for(unsigned biased=0;biased<2;++biased){
+      for(size_t i=0;i<N;++i){
+        logits[i]=shape==0?0:shape==1?(float)(i%13)-8:shape==2?-(float)i:(float)(N-i)/128;
+        bias[i]=(float)(i%5)/8;mask[i]=(uint8_t)(i%3==1);
+      }
+      logits[127]=NAN;logits[128]=INFINITY;logits[192]=-INFINITY;
+      lie_sampling_row r={.logits=logits,.count=N,.penalties=penalties,.penalty_count=6,
+        .bias=biased?bias:NULL,.bias_count=biased?N:0,.allowed=masked?mask:NULL,.allowed_count=masked?N:0};
+      double best=-INFINITY;uint32_t expected=UINT32_MAX;
+      for(size_t i=0;i<N;++i){
+        if((masked&&!mask[i])||!isfinite(logits[i]))continue;
+        double value=logits[i];
+        for(size_t k=0;k<6;++k)if(penalties[k].token==i){
+          value=value<=0?value*o.repeat_penalty:value/o.repeat_penalty;
+          value-=(double)o.frequency_penalty*penalties[k].generated_count;
+          if(penalties[k].generated_count)value-=o.presence_penalty;
+        }
+        value+=biased?bias[i]:0;
+        if(value>best){best=value;expected=(uint32_t)i;}
+      }
+      uint32_t actual=UINT32_MAX;
+      assert(lie_sampling_greedy(&r,&o,&actual)==LIE_SAMPLING_OK&&actual==expected);
+      o.temperature=1;o.top_k=1;
+      assert(lie_sampling_build(&r,&o,&w,&count)==LIE_SAMPLING_OK&&count==1&&w.entries[0].token==expected);
+      o.temperature=0;
+    }
+  free(w.entries);
+}
 int main(void) {
+  sparse_scan();
   lie_sampling_options o; lie_sampling_options_init(&o);
   float logits[] = {0, 1, 1, NAN, INFINITY, -INFINITY};
   lie_sampling_row r = {.logits=logits,.count=6};
@@ -48,6 +86,14 @@ int main(void) {
   assert(lie_sampling_build(&r,&o,&w,&count)==LIE_SAMPLING_OK && count==1);
   o.min_keep=2;
   assert(lie_sampling_build(&r,&o,&w,&count)==LIE_SAMPLING_OK && count==2);
+  o.top_p=0;
+  assert(lie_sampling_build(&r,&o,&w,&count)==LIE_SAMPLING_OK && count==2);
+  assert(w.entries[0].token==1 && w.entries[1].token==2 && w.entries[0].value==.5);
+  o.min_keep=0;o.top_k=0;
+  assert(lie_sampling_build(&r,&o,&w,&count)==LIE_SAMPLING_OK && count==1);
+  assert(w.entries[0].token==1 && w.entries[0].value==1);
+  o.top_p=-FLT_MIN;
+  assert(lie_sampling_options_validate(&o)==LIE_SAMPLING_INVALID);
   lie_sampling_options_init(&o);o.temperature=.25f;o.min_p=.9f;
   assert(lie_sampling_build(&r,&o,&w,&count)==LIE_SAMPLING_OK && count==2);
   assert(w.entries[0].token==1 && w.entries[1].token==2);
@@ -56,6 +102,10 @@ int main(void) {
   lie_sampling_options_init(&o);o.temperature=1;o.top_p=.75f;
   assert(lie_sampling_build(&r,&o,&w,&count)==LIE_SAMPLING_OK && count==3073);
   for(size_t i=0;i<count;++i)assert(w.entries[i].token==i);
+  o.top_p=0;o.min_keep=3;
+  assert(lie_sampling_build(&r,&o,&w,&count)==LIE_SAMPLING_OK && count==3);
+  for(size_t i=0;i<count;++i)assert(w.entries[i].token==i && w.entries[i].value==1.0/3);
+  o.min_keep=0;
   for(size_t i=0;i<4097;++i)large[i]=(float)i;
   o.top_k=7;o.top_p=1;
   assert(lie_sampling_build(&r,&o,&w,&count)==LIE_SAMPLING_OK && count==7);

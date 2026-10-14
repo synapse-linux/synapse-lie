@@ -1,0 +1,38 @@
+{
+  "schema": "synapse-lie.hc-pair-wait-source.v1",
+  "date": "2026-10-09",
+  "scope": "Selected single-Spark patched MLX affine4 tiled HC, source scheduling only",
+  "native_parent_commit": "a561a9006b707aa32be8079f2b6d4128f4653a39",
+  "upstream_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "retained_original": {
+    "down_ttgir": "evidence/hc-original-cache-fb01c3af/NX37FRQIIEO3T5AYZ5SOHGXCU6GI6ULLV2J3BS5CTC36DPB37W7Q/_qmm_hcdown.ttgir",
+    "down_ttgir_sha256": "20955df68e74b1089c7faeb17e45568a2406f36885966e38a1b4336c03d18e60",
+    "down_outer_iterations": 5,
+    "down_async_commits_per_group": 3,
+    "down_pair_wait_num": 6,
+    "up_ttgir": "evidence/hc-original-cache-fb01c3af/C7LHVYKWOHHL4LAN2ZB2SQM2XNWS52T6HKSJXYEEXSQ4X5QOSIQA/_qmm_upmix.ttgir",
+    "up_ttgir_sha256": "d064ac18d6bab9770894618e0988b2296319d819231ec8bb62431c98d4cd26ec",
+    "up_outer_iterations_per_stream": 5,
+    "up_async_commits_per_group": 2,
+    "up_pair_wait_num": 4,
+    "observation": "Both selected TTGIR loops wait on the two GPI2 members together before the first group of each outer iteration; each loop has a final async_wait num=0."
+  },
+  "native_correction": {
+    "files": ["kernels/cuda/qmm_tiled_pipeline.cuh", "kernels/cuda/hc_tiled.cuh"],
+    "commits_per_group": 1,
+    "ring_entries": 4,
+    "waits_before": "One cp.async.wait_group per group; first pair waited with allowances 3 then 3 after the first refill.",
+    "waits_after": "One cp.async.wait_group per GPI2 outer pair; allowances for five pairs are 2,2,2,2,0.",
+    "proof": "After four initial commits, wait_group 2 retires groups 0 and 1. Each pair refills the two retired slots after their shared readers finish. The next wait_group 2 retires the next pair; the final wait_group 0 drains groups 8 and 9. Existing CTA barriers retain cross-thread shared visibility.",
+    "unchanged": ["GPU mathematical operations", "BF16/F32 boundaries", "group and stream order", "ring slot count", "per-group shared retirement barriers", "kernel launches", "C17 reactive owner", "public ABI"]
+  },
+  "commands": {
+    "original_ttgir_read_exit_code": 0,
+    "native_source_read_exit_code": 0,
+    "git_diff_check_exit_code": 0
+  },
+  "build_run": false,
+  "model_or_gpu_execution": false,
+  "numerical_parity_accepted": false,
+  "performance_parity_accepted": false
+}

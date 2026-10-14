@@ -1,6 +1,46 @@
 <!-- SPDX-License-Identifier: MIT -->
 # C17 sampling and grammar runtime
 
+## DRY and repetition controls
+
+`lie/penalties.h` resolves the shared-core default policy and request overrides;
+`lie/dry.h` and `src/dry.c` own per-sequence DRY history and penalties in C17.
+The CLI uses the same long names as llama.cpp. Semantics and reference vectors
+were checked against official llama.cpp
+[`f2918cabbffe8abf8e2a90c1c089085fa116c2cf`](https://github.com/ggml-org/llama.cpp/blob/f2918cabbffe8abf8e2a90c1c089085fa116c2cf/src/llama-sampler.cpp),
+including multi-token breakers and the reverse-Z suffix calculation. The
+[MIT notice](../../third_party/llama.cpp-NOTICE) preserves attribution.
+The adapter only projects tokenizer pieces, ownership and exceptions; it does
+not contain a second DRY algorithm or call an external llama.cpp library.
+
+Neutral defaults remain repeat=1, frequency/presence=0 and DRY multiplier=0.
+Repeat and DRY accept prompt plus committed output; existing frequency/presence
+counts remain generated-only and are not changed to llama.cpp's windowed
+counts. Existing LIE double arithmetic/order is retained when DRY is off.
+Enabled DRY applies its float adjustment after repeat/frequency/presence and
+before logit bias; grammar masks and temperature/top-k/top-p/min-p retain their
+existing order. No full-chain numerical equivalence to llama.cpp is claimed.
+
+DRY state is cloned for speculative proposals, reset on prompt history, and
+updated once for committed tokens. Compact proposal positions are mapped to
+physical vocabulary IDs. Reporting uses the same adjustment as selection.
+`dry-sampling-edits.json` records exact provider integration, and native build
+receipts hash that recipe plus the 129-file owned sampling inventory. C17 OFF
+refuses enabled DRY. This changes private provider layouts as well as the
+[public generation/sampler contracts](../reference/ABI.md#repetition-and-dry-controls),
+so rebuild consumers and providers together.
+
+Host tests cover five pinned probability vectors, 32,000 independent quadratic
+suffix-oracle comparisons, observed 69/174-token period fixtures, breaker
+compilation, quotas, invalid input, clone/reset ownership, greedy/dense/compact
+selection, grammar masking, logprobs and synthetic MTP proposal/verification.
+Unmodified controls compare complete probability/RNG witnesses with the
+independent pinned Gufo and C17-OFF implementations. These checks do not
+establish GPU cost, model quality or a repair for the observed empty/JSON
+replies. The original live Core-19 runtime and its sampling settings are
+unchanged. See [usage and bounds](../guides/USAGE.md#repetition-and-dry-penalties)
+and the [host receipt](validation/sampling-penalties-host-2026-10-10.json).
+
 The owner-only [sampling observer](../reference/ABI.md) now supplies the missing
 numerical witnesses for actual MTP-controller qualification: completed target
 draws, compact proposals, target verification, RNG frontiers and grammar masks.

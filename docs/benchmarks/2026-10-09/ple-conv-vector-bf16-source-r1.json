@@ -1,0 +1,18 @@
+{
+  "scope": "selected affine4/group32 MLX text AR PLE convolution vector and BF16 residual arithmetic",
+  "result": "source correction; no current CUDA build or model run",
+  "original_function": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/glue.py::_ple_conv",
+  "historical_function_ast_equals_current_pin": true,
+  "original_ptx_sequence": "ld.global.v2.b32 tail/current/gated/hidden, conditional current-row mul.f32x2 and BF16 conversion, four ordered tap FMAs, cvt.rn.bf16x2.f32 activation, two add.bf16x2 residual boundaries, four-channel OUT/NROW st.global.v2.b32",
+  "native_after": "load4 BF16 inputs, scale_round_pair current-row/own normalization, unchanged ordered FMA taps, add_pair twice for residual, store4 OUT/NROW",
+  "selected_alignment": "PLE contract guarantees 16-byte BF16 tail/gated/hidden/OUT/NROW bases; dimensions are multiples of 512 and lane columns are four BF16 elements. NC is guaranteed four-byte aligned and uses conditional vector loading.",
+  "sha256": {
+    "historical_original_conv_ptx": "5e1823ee49c63f708eb965681e643494738797ba481a4b7cea2aa19aacd9b817",
+    "native_ple_before": "59164b76dbaf59603ecb60e0c8eb8bb5e4acc7e0c2c710400006924fc061e561",
+    "native_ple_after": "d7972748f3f66465008b14c17c0c1d0a5eb5fea3d8b4c3d86a4707293f7379b6",
+    "native_bf16_vector_before": "ead7aea6edcbcb8b550a95410da5579f8848c60a26bb5e9e7e6a0dea690e649b",
+    "native_bf16_vector_after": "f2f0c42907e069ea09b84342ac3d54164350d0ada2f2d2b013c2a229b4eca9dc"
+  },
+  "local_evidence": "evidence/dgx-ple-r1/references/42QFTDUMNVGGN3KXHB7T3N7RNJK5EHFTL7SFDXGTBOHTAL4VTDZQ/_ple_conv.ptx",
+  "limitation": "No current native PTX/SASS, numerical, injected-fault or throughput acceptance. The historical original PTX has an AST-identical function body at the current pin."
+}

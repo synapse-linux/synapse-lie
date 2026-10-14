@@ -1,0 +1,413 @@
+{
+  "schema": "synapse-lie.ple-storage-segment-source.v1",
+  "date_utc": "2026-10-08T22:24:21.294951+00:00",
+  "parent_checkpoint": "dde5f710c03d70f42929921b9e44f98ed3849a00",
+  "branch": "feature/dgx-spark",
+  "original_source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "recipe_pin": "4c0dea8ebe93a1d445d6a716b5a38995ff6e9362",
+  "scope": "Source correspondence and wiring for audit gaps G1/G2/G3. No compiler/test/numerical/performance execution.",
+  "status": "source_connected_unbuilt_unexecuted",
+  "original_audit": "docs/benchmarks/2026-10-08/engine-source-gaps/checkpoint.json",
+  "operation_mapping": "docs/ALGORITHM-PARITY.md#ple-storage-and-segment-source-conversion--2026-10-09",
+  "resolutions": [
+    {
+      "id": "G1",
+      "implementation": "Shared sorted-unique/component-major adjacent runs capped at 1 MiB; <=16 read stripes; inverse row copy; separately owned RANDOM descriptors; actual storage-selected plan/create/cold pipeline and bench.",
+      "validation": "deferred"
+    },
+    {
+      "id": "G2",
+      "implementation": "SSD-only future hashing/submission in serial, collective and legacy session; RAM asynchronous current gather with no future lookup.",
+      "validation": "deferred"
+    },
+    {
+      "id": "G3",
+      "implementation": "Collective IDs first; per-stream current/future keys; one segment gather then all HOST planes before the three offset DEVICE copies; checked segment retirement.",
+      "validation": "deferred"
+    }
+  ],
+  "intentional_native_work": [
+    "bounded admitted scratch/queues",
+    "pinned-inode identity checks",
+    "failure/cancellation retirement",
+    "nonblocking inference owner with independent decode/prefill I/O",
+    "existing reserved RAM startup/future queue"
+  ],
+  "default_selection": {
+    "engine": "mapped-ram",
+    "recipe": "ssd",
+    "recipe_chunk": 2048,
+    "native_recipe_controls": [
+      "--ple-on-ssd",
+      "--io-workers",
+      "16",
+      "--chunk",
+      "2048"
+    ],
+    "changes_kv_policy": false
+  },
+  "prepared_checks": [
+    "original-ssd-row-read-cpu",
+    "ple-pipeline-owner-cpu",
+    "qwen collective segment staging/cancellation fixture",
+    "cuda bench CLI storage refusal",
+    "cuda report storage/schedule identity"
+  ],
+  "remaining_source": [
+    "G4 alternative PLE encodings",
+    "G5 alternative checkpoints",
+    "G6 TP2/broader geometry",
+    "complete admitted operation/reduction/precision correspondence including HC/attention/rotary/normalization"
+  ],
+  "separate_owners": [
+    "MTP",
+    "vision"
+  ],
+  "build_run": false,
+  "tests_run": false,
+  "sanitizers_run": false,
+  "gpu_run": false,
+  "benchmark_run": false,
+  "remote_jobs": [],
+  "leases": [],
+  "whole_engine_parity_accepted": false,
+  "source_anchors": [
+    {
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/ssd_table.py",
+      "sha256": "b3fabaee9cdfbb6ce5d69bf216f63afe98ae54abc88b222a0c8f1312dd6af45e",
+      "bytes": 7824,
+      "anchors": [
+        {
+          "text": "WORKERS = 16",
+          "lines": [
+            14
+          ]
+        },
+        {
+          "text": "MAX_READ = 1 << 20",
+          "lines": [
+            15
+          ]
+        },
+        {
+          "text": "def _layout(",
+          "lines": [
+            77
+          ]
+        },
+        {
+          "text": "def gather(",
+          "lines": [
+            115
+          ]
+        },
+        {
+          "text": "def _reads(",
+          "lines": [
+            140
+          ]
+        },
+        {
+          "text": "def _fill(",
+          "lines": [
+            51
+          ]
+        },
+        {
+          "text": "def prefetch(",
+          "lines": [
+            156
+          ]
+        }
+      ],
+      "import_manifest_sha256": "b3fabaee9cdfbb6ce5d69bf216f63afe98ae54abc88b222a0c8f1312dd6af45e",
+      "matches_import_manifest": true
+    },
+    {
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/host_table.py",
+      "sha256": "6ebca08380e3a63b13094efa5da3294d984b6c7482231bbb3848973b213b4a00",
+      "bytes": 21102,
+      "anchors": [
+        {
+          "text": "def open_table(",
+          "lines": [
+            304
+          ]
+        },
+        {
+          "text": "class ReadAhead",
+          "lines": [
+            334
+          ]
+        }
+      ],
+      "import_manifest_sha256": "6ebca08380e3a63b13094efa5da3294d984b6c7482231bbb3848973b213b4a00",
+      "matches_import_manifest": true
+    },
+    {
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/forward.py",
+      "sha256": "f0c89a55f101cac9491c2f948be701003e003e343642b70686f463d60639a28a",
+      "bytes": 31141,
+      "anchors": [
+        {
+          "text": "def stage_ple_rows(",
+          "lines": [
+            298
+          ]
+        },
+        {
+          "text": "def stage(",
+          "lines": [
+            442
+          ]
+        },
+        {
+          "text": "def read_ahead(",
+          "lines": [
+            474
+          ]
+        }
+      ],
+      "import_manifest_sha256": "f0c89a55f101cac9491c2f948be701003e003e343642b70686f463d60639a28a",
+      "matches_import_manifest": true
+    },
+    {
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/cuda/geometry.py",
+      "sha256": "81ab37af8f6853632ceb7c886ea0a0766f9add62e6279760d6357aac053f91c6",
+      "bytes": 28989,
+      "anchors": [
+        {
+          "text": "def indexed_weights(",
+          "lines": [
+            84
+          ]
+        }
+      ],
+      "import_manifest_sha256": "81ab37af8f6853632ceb7c886ea0a0766f9add62e6279760d6357aac053f91c6",
+      "matches_import_manifest": true
+    },
+    {
+      "path": "third_party/tensorfold-v061-recipe/scripts/config.sh",
+      "sha256": "373d529524181b26a74f40bca5774c327ca3d4e17708c98bcee83f3e4ee503d3",
+      "bytes": 9342,
+      "anchors": [
+        {
+          "text": "PLE_ON_SSD=",
+          "lines": [
+            44,
+            72
+          ]
+        },
+        {
+          "text": "TENSORFOLD_PREFILL_ROWS-2048",
+          "lines": [
+            75
+          ]
+        }
+      ],
+      "import_manifest_sha256": "373d529524181b26a74f40bca5774c327ca3d4e17708c98bcee83f3e4ee503d3",
+      "matches_import_manifest": true
+    },
+    {
+      "path": "src/row_read.c",
+      "sha256": "916c0f7feedceeaa5f553b3aa58955e20619ceaf0b9d7db25b28bbb0978764e5",
+      "bytes": 7633,
+      "anchors": [
+        {
+          "text": "static int compare(",
+          "lines": [
+            39
+          ]
+        },
+        {
+          "text": "static lie_status fill(",
+          "lines": [
+            50
+          ]
+        },
+        {
+          "text": "lie_status lie_row_read(",
+          "lines": [
+            59
+          ]
+        }
+      ]
+    },
+    {
+      "path": "src/models/qwen_ple_weights.c",
+      "sha256": "1a63dd97aec56da56f1423e475dfda4904e00872b722366b18c732e691702a64",
+      "bytes": 39244,
+      "anchors": [
+        {
+          "text": "lie_status lie_qwen_ple_ssd_create(",
+          "lines": [
+            452
+          ]
+        },
+        {
+          "text": "lie_status lie_qwen_ple_ssd_gather(",
+          "lines": [
+            485
+          ]
+        },
+        {
+          "text": "lie_status lie_qwen_ple_ssd_close(",
+          "lines": [
+            516
+          ]
+        }
+      ]
+    },
+    {
+      "path": "src/models/qwen_ple_pipeline.c",
+      "sha256": "aa7553b728e1ef703e6f16fe32b311600ab85a63b22ffb99f0ebe6801feabe39",
+      "bytes": 33082,
+      "anchors": [
+        {
+          "text": "lie_status lie_qwen_ple_pipeline_plan_storage(",
+          "lines": [
+            91
+          ]
+        },
+        {
+          "text": "static lie_status read_rows(",
+          "lines": [
+            95
+          ]
+        },
+        {
+          "text": "lie_status lie_qwen_ple_pipeline_startup_map(",
+          "lines": [
+            223
+          ]
+        },
+        {
+          "text": "lie_status lie_qwen_ple_pipeline_startup_start(",
+          "lines": [
+            246
+          ]
+        },
+        {
+          "text": "lie_status lie_qwen_ple_pipeline_prefetch(",
+          "lines": [
+            344
+          ]
+        }
+      ]
+    },
+    {
+      "path": "src/weights.c",
+      "sha256": "2de95c68d61c987624ae6bb3380e82b859ed1f1d26b60e7fb4f875e84bdc97da",
+      "bytes": 37271,
+      "anchors": [
+        {
+          "text": "lie_status lie_weight_source_open_random(",
+          "lines": [
+            182
+          ]
+        },
+        {
+          "text": "lie_status lie_weight_source_read_fd(",
+          "lines": [
+            301
+          ]
+        }
+      ]
+    },
+    {
+      "path": "src/cuda_qwen_collective.c",
+      "sha256": "89f1606c21ec97a169c097f19d99dd3f2a066ccb7bb157f89a0dc7d9f09e63bd",
+      "bytes": 45983,
+      "anchors": [
+        {
+          "text": "static lie_status gather(",
+          "lines": [
+            203
+          ]
+        },
+        {
+          "text": "static lie_status stage(",
+          "lines": [
+            314
+          ]
+        }
+      ]
+    },
+    {
+      "path": "src/cuda_qwen_serial.c",
+      "sha256": "2994abcadf74243bd92ffb588d82e99a9e16e3617d3fc25f134da9829ef20356",
+      "bytes": 76896,
+      "anchors": [
+        {
+          "text": "static lie_status forecast(",
+          "lines": [
+            296
+          ]
+        }
+      ]
+    },
+    {
+      "path": "src/cuda_qwen_session.c",
+      "sha256": "1776b63be7851d443b23c48921c471f2a7fafdde77a2902c4c635aed10ddb01c",
+      "bytes": 38985,
+      "anchors": [
+        {
+          "text": "lie_status lie_cuda_qwen_session_begin_next(",
+          "lines": [
+            260
+          ]
+        }
+      ]
+    },
+    {
+      "path": "src/models/qwen_capacity.c",
+      "sha256": "585c4c606eb0b3468e4acdb6cb483fdbd8c17513c6360a984e6c73f7fe9064a6",
+      "bytes": 14082,
+      "anchors": [
+        {
+          "text": "lie_status lie_qwen_capacity_weight_plan_storage(",
+          "lines": [
+            38
+          ]
+        }
+      ]
+    }
+  ],
+  "changed_files_sha256": {
+    "CMakeLists.txt": "a41bbc5e8ef335fe21bfb74838914f382b6c9db13c515fb9000b6e330d0d0865",
+    "README.md": "087c2340dea2d2ea9f755dc170423a48491897ba30c52983faa06e6acdf49f54",
+    "docs/ABI.md": "54bac790ac996ff6b2bd7480d1a7d9c48e61c25c6341c479740239c67538a9f9",
+    "docs/ALGORITHM-PARITY.md": "047c3bf112bf3a20af167abe46c49337040ef8b7c366f4a323af337375ea6244",
+    "docs/CUDA-NATIVE-WEIGHT-LOADING.md": "1a8bf03aa8f4cee6d113eb121276d7aabc5ba7124267238b14a93f1859aed3b6",
+    "docs/METRICS.md": "342ddf34f625accbe647c0fedaf31ba3be011082d22767eb08f81c50c0d584ef",
+    "docs/PROGRESS.md": "6c24352a796db0ecc0f1f571e024a89791045ef270ce9e42b9f2276845e423a2",
+    "docs/STATE.md": "d566c45fd77cb69c66d8bc05a25b0b93a682a19d776e20a1119a77ff20577520",
+    "include/lie/qwen_capacity.h": "54bf8a4cee6e205e6fa7d6c9429e12310d71b1291bf95439f43c7a3e11e38c0f",
+    "include/lie/qwen_ple_host.h": "9e4cf072390748b03286f0169f0c611d8edf93cb30991575a1e2fa061731cbcb",
+    "include/lie/qwen_ple_pipeline.h": "1450182262112ce88c3e66bfdfcd6d52e983bc3094288a849b0baba27c1e0827",
+    "include/lie/row_read.h": "a5cec115784bddcbeae1f9bf933b457ccf2e99325d7b902b9cf2685a40c6e4c9",
+    "include/lie/weights.h": "e77b0831b5e551797330c1e1b268549e12d0ecc197fc5dc43a0b4d8f9ec9340e",
+    "src/cuda_qwen_collective.c": "89f1606c21ec97a169c097f19d99dd3f2a066ccb7bb157f89a0dc7d9f09e63bd",
+    "src/cuda_qwen_collective_internal.h": "ee6444b67da8d0bdbaca410397e6d6df399bbd8679e8aecd0e23fbbd7b6db30f",
+    "src/cuda_qwen_serial.c": "2994abcadf74243bd92ffb588d82e99a9e16e3617d3fc25f134da9829ef20356",
+    "src/cuda_qwen_session.c": "1776b63be7851d443b23c48921c471f2a7fafdde77a2902c4c635aed10ddb01c",
+    "src/models/qwen_capacity.c": "585c4c606eb0b3468e4acdb6cb483fdbd8c17513c6360a984e6c73f7fe9064a6",
+    "src/models/qwen_ple_pipeline.c": "aa7553b728e1ef703e6f16fe32b311600ab85a63b22ffb99f0ebe6801feabe39",
+    "src/models/qwen_ple_weights.c": "1a63dd97aec56da56f1423e475dfda4904e00872b722366b18c732e691702a64",
+    "src/row_read.c": "916c0f7feedceeaa5f553b3aa58955e20619ceaf0b9d7db25b28bbb0978764e5",
+    "src/weights.c": "2de95c68d61c987624ae6bb3380e82b859ed1f1d26b60e7fb4f875e84bdc97da",
+    "tests/test_cuda_bench.c": "3c610aa19d56b6caee3fab2f49a9a0cab3651bc0d470b0109271aef5893e2c9c",
+    "tests/test_cuda_bench_report.py": "01869c50d8dd14afe893b42bab2636bbfe2f617eb2d76af8d98dde3b7e8964fb",
+    "tests/test_ple_pipeline.c": "3fb84210e84fa814274a8f078c1d9a0a8a848e5c322d99d6a027b9276ff6937b",
+    "tests/test_qwen_collective.c": "f97846a09061ffa259de60f192e8c9e4c50e02836f37128877ae1d9306337fa5",
+    "tests/test_row_read.c": "e488ed5fa3973f9699b82d21376dae1d6e0f1fdc5faa5a9a53f1759564480a77",
+    "third_party/README.md": "311633bdf5619238c74c60fbd4c562cae4a787b8839fe7c9fad6e8f543d47352",
+    "tools/bench-report.py": "4bc7f7e71c840976a126d4aeefe336a4950000a28886388d5c763fb7fdd20ddf",
+    "tools/cuda-bench-collective.h": "49af22c5f8026cbd9208d39fa6bdfbb077227ce632b9fddf78f0c330f4fa68f1",
+    "tools/cuda-bench-original.h": "387f616070393a5a9d326e5c4654ce0b45262505aa04522a686cde692d86b7f6",
+    "tools/cuda-bench-serial.h": "5b41b1f95ac50d7b3febcbd2861cc9c9f957e7b6d03da1045fde3c6751e16570",
+    "tools/cuda-bench.c": "36766b0aef835f967aa812bb8b9c5fd7614a7760594f881f8d708e76acf6aa8d",
+    "tools/run-ple-pipeline-host.py": "6c024dc48667823b3f1b90b2cd4d307eb5dd2446ba7b6c3dbf59df11ca00b97b"
+  },
+  "source_receipt_issues": []
+}

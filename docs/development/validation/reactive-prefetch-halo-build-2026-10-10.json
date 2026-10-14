@@ -1,0 +1,230 @@
+{
+  "schema": "synapse-lie.reactive-prefetch-halo-build.v1",
+  "created_at_utc": "2026-10-10T16:54:44.693019+00:00",
+  "classification": "HOST_BUILD_NOT_INFERENCE",
+  "source_commit": "ac40d1550f21407b0bb51c6d53f5bd57cd5a0b6c",
+  "branch": "feature/sampling-penalties",
+  "scope": "Local .155 gfx1151 provider and server/bench compilation/linking, model-free build-info and ELF inspection; all GPU visibility masked.",
+  "commands": [
+    {
+      "argv": [
+        "cmake",
+        "-DLABEL=reactive-prefetch-halo-provider",
+        "-DLIE_HIP_ARCHITECTURE=gfx1151",
+        "-DLIE_C17_SAMPLING=ON",
+        "-DLIE_C17_ROW_READER=ON",
+        "-DLIE_QWEN_Q2_OPTIMIZED=ON",
+        "-P",
+        "cmake/provider/Build.cmake"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 48.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 86.25
+      },
+      "elapsed_s": 195.23819260578603,
+      "artifacts": {
+        "evidence/reactive-prefetch-halo-build-20261010/provider-guard/plan.json": "6868769a5c95b67896a198b455f4d74485e13beed6c54eb44782fbf0d2a344e4",
+        "evidence/reactive-prefetch-halo-build-20261010/provider-guard/result.json": "f923746b706ca5d480808020bcf8b331f724d7c3bf88bdc4f01957684111c2f3",
+        "evidence/reactive-prefetch-halo-build-20261010/provider-guard/command.log": "6b633fedf86b81a5f03b17410e2b110a719bb940c899c910c4d81f46ea5b8b2c",
+        "evidence/reactive-prefetch-halo-build-20261010/provider-guard/temperatures.jsonl": "b9cef8c1222ea38037d30d0f63eaff82a93071b97068b6a4c10a0c10ade0c233"
+      }
+    },
+    {
+      "argv": [
+        "cmake",
+        "-S",
+        ".",
+        "-B",
+        "build/reactive-prefetch-halo-runtime",
+        "-G",
+        "Ninja",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DBUILD_TESTING=OFF",
+        "-DLIE_GUFO_RUNTIME=ON",
+        "-DLIE_GUFO_STATE_ACCESS=ON",
+        "-DLIE_GUFO_REFERENCE_BENCH=OFF",
+        "-DLIE_C17_SAMPLING=ON",
+        "-DLIE_C17_ROW_READER=ON",
+        "-DLIE_QWEN_Q2_OPTIMIZED=ON",
+        "-DLIE_HIP_ARCHITECTURE=gfx1151",
+        "-DGPU_TARGETS=gfx1151",
+        "-DGUFO_SOURCE=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/sampling-penalties/.deps/gufo-state-access-reactive-prefetch-halo-provider",
+        "-DGUFO_BUILD=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/sampling-penalties/build/reactive-prefetch-halo-provider",
+        "-DLIE_BUILD_ID=reactive-prefetch-ac40d155"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 30.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 46.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 75.875
+      },
+      "elapsed_s": 7.310006571933627,
+      "artifacts": {
+        "evidence/reactive-prefetch-halo-build-20261010/runtime-configure/plan.json": "a4ae4caaa5fac6f3c395707447d024b973ed32dad95d2469d62df1a095747c3a",
+        "evidence/reactive-prefetch-halo-build-20261010/runtime-configure/result.json": "770a18e132de20a556b13ff9ce834188257da46211f92a149bf1e23cf453b001",
+        "evidence/reactive-prefetch-halo-build-20261010/runtime-configure/command.log": "ece5ad8ae46b9f71a9afcc905aa61a465705cd80d733d98615147062c34b2284",
+        "evidence/reactive-prefetch-halo-build-20261010/runtime-configure/temperatures.jsonl": "239b32b8b9bc54322167b70fe24ff8d66ad4334f652267dfe6a73d2a245e8145"
+      }
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build/reactive-prefetch-halo-runtime",
+        "--target",
+        "synapse-lie-server",
+        "synapse-lie-bench",
+        "--parallel",
+        "2"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 49.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 77.5
+      },
+      "elapsed_s": 12.439437565393746,
+      "artifacts": {
+        "evidence/reactive-prefetch-halo-build-20261010/runtime-build/plan.json": "5b74b075a8e498fda586117e06a561e7afc05502465327e3d4a46f3a96ee9b00",
+        "evidence/reactive-prefetch-halo-build-20261010/runtime-build/result.json": "06b8e88cb727bcc74f5b29a1890026ade080b9704be2621e95f5b1695b090a54",
+        "evidence/reactive-prefetch-halo-build-20261010/runtime-build/command.log": "4c0f1542350d238dc9b62a2295d1d47436d86e66e9ec1ff441dc21c43c11e415",
+        "evidence/reactive-prefetch-halo-build-20261010/runtime-build/temperatures.jsonl": "63e3c7b4e98c32b347b30c38ab633b6d965b3e7cce6e626748388ff285944c54"
+      }
+    }
+  ],
+  "provider_receipt": "evidence/reactive-prefetch-halo-provider/result.json",
+  "provider_sha256": "8f2e2ab8ae7aaf92f264b9d91942b2d7be979010e57d7e29629233d14d594427",
+  "provider_libraries": {
+    "libgufo_core.a": "7ef1fc4651f1bc8a6be039e8652de0d8313351796b8031a2d780043506b1d8c3",
+    "src/models/qwen38_flash_next/libgufo_qwen38_flash_next.a": "88c38ab3fc1a22a276b4d277e6f0e53233743c697b4d062b280454cbe96eed9b",
+    "src/models/qwen38_flash_next/libgufo_qwen38_flash_next_mmq.a": "6716874296469da3c8041a749ea12167b524e2c867904dd9e2d250ec3879b8dd"
+  },
+  "owned_row_reader_files": {
+    "adapters/gufo-state/access.hpp": "67bd86fcd4ce09cf729509d1aab825b079e76b5b39589bc13c6cda6e56da4847",
+    "adapters/gufo-state/ngram-reader-edits.json": "b78890982e4b33bcf7cd9fe4ff2d6a08435bb5f924411c25141c9a60acba5cb0",
+    "adapters/gufo_ngram.hpp": "d826938b70017c9383e07c3bb9c0be5fda70f19c3078ca736891621c84d9b327",
+    "adapters/gufo_preparation.hpp": "5eccae8a568b0f5dd3a0025cf31d8b9708f6e14e050066818a2371d58cb40dad",
+    "include/lie/prefill.h": "926ad3334ef151ae97be015ebe6646a647c25d3959589c0cc3c8a9f6b4e9e6fc",
+    "include/lie/preparation.h": "54ce81a07ecffa933c85407e186239e3a924efde13ee3b6e88c03d1018951155",
+    "include/lie/qwen_ngram.h": "21d76729a0da3c684e58df22779919d9a1b014b8c78ca779c56372ab898a231f",
+    "include/lie/qwen_preparation.h": "d37c153fa5848c8f01cf9fdc52bb4ea6002bb87e9da1acd715c685936afa6d21",
+    "include/lie/row_reader.h": "e22e19a4245e71f30c5a28ec4ef544bd24753d3aeff784d387268d926a28c247",
+    "include/lie/row_stage.h": "0d2cc8eab1d18f453101f3d1630b42be15719478e7b9b25a91da5b4c8cbebc71",
+    "src/models/qwen_ngram.c": "6fdb1a135c9d8b63525a3aa9e18eeace986448945c0307ea7ebabcf34e6116ca",
+    "src/models/qwen_preparation.c": "ab837f2ad6d4a04def8804b822561a827b9e9a3901c09870bb6d74b3d166bf4e",
+    "src/row_reader.c": "0cf1ffb2402ae669f1b067aa8e73beb6e2646783cba2c6682fd98268b29a73d3",
+    "src/row_stage.c": "ad2ca6a136ddf030285ca3834e2c09a3743f63effb1a68062422dbdc80c12b81"
+  },
+  "binaries": {
+    "server": {
+      "path": "build/reactive-prefetch-halo-runtime/synapse-lie-server",
+      "sha256": "3c09ab70bc8c6267580caf1a14eaa6db086fb304254dec78fa0aedc9409cc005",
+      "bytes": 51165728,
+      "build_info": "evidence/reactive-prefetch-halo-build-20261010/server-build-info.json",
+      "build_info_sha256": "c8566bf480a2086c7bae9c81613990bf578642fe85904d343a3068c2fda6c72d",
+      "build_info_exit_code": 0,
+      "elf_inspection_exit_code": 0,
+      "elf_sha256": "48418c4be8b8f683e63930f1a0261aa24d1020c1ebd11887ee5eeb880cc97efc",
+      "needed": [
+        "libjson-c.so.5",
+        "libllhttp.so.9.3",
+        "libzstd.so.1",
+        "libhipblas.so.3",
+        "libhipblaslt.so.1",
+        "librocblas.so.5",
+        "libamdhip64.so.7",
+        "libicuuc.so.78",
+        "libicui18n.so.78",
+        "libcrypto.so.3",
+        "libpng16.so.16",
+        "libz.so.1",
+        "libjpeg.so.8",
+        "libcurl.so.4",
+        "libstdc++.so.6",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux-x86-64.so.2"
+      ],
+      "has_python_shared_dependency": false
+    },
+    "bench": {
+      "path": "build/reactive-prefetch-halo-runtime/synapse-lie-bench",
+      "sha256": "0a722cc5e5349e7846d6b12b8bfded47627b5be6e53bb225dab145fc0d5bf1b3",
+      "bytes": 51067272,
+      "build_info": "evidence/reactive-prefetch-halo-build-20261010/bench-build-info.json",
+      "build_info_sha256": "d882a26346a2e71d53918750fdc12d52f7dc508d16185e94dc5f1a76afdc400b",
+      "build_info_exit_code": 0,
+      "elf_inspection_exit_code": 0,
+      "elf_sha256": "545e1f5e95427daefb9c97e96c299d3338726f3063a64d1d822383016f9c8212",
+      "needed": [
+        "libcrypto.so.3",
+        "libjson-c.so.5",
+        "libcurl.so.4",
+        "libpng16.so.16",
+        "libz.so.1",
+        "libm.so.6",
+        "libzstd.so.1",
+        "libhipblas.so.3",
+        "libhipblaslt.so.1",
+        "librocblas.so.5",
+        "libamdhip64.so.7",
+        "libicuuc.so.78",
+        "libicui18n.so.78",
+        "libjpeg.so.8",
+        "libstdc++.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux-x86-64.so.2"
+      ],
+      "has_python_shared_dependency": false
+    }
+  },
+  "selection": {
+    "qwen_q2_formats": true,
+    "qwen_q2_optimized": true,
+    "c17_sampling": true,
+    "c17_row_reader": true,
+    "owner_preparation_abi": 3,
+    "hip_architecture": "gfx1151"
+  },
+  "thermal": {
+    "cpu_limit_c": 100,
+    "max_cpu_observed_c": 86.25,
+    "thermal_stops": 0,
+    "gpu_sensor_policy": "observation only",
+    "hardware_tuning": false
+  },
+  "host_contract_receipt": "docs/development/validation/qwen-lookahead-host-2026-10-10.json",
+  "host_contract_receipt_sha256": "f72958cac1738be1c162bef29f740d14035d8bc40ef063d656bc71e2d5a6d968",
+  "preserved_diagnostic_errors": [
+    {
+      "tool_chunk": "911ee8",
+      "exit_code": 1,
+      "reason": "Inline inspection expected SUCCESS instead of the provider's explicit LIBRARIES_BUILT_NOT_EXECUTED_NOT_INFERENCE_QUALIFIED state. The compile guard exited0; the corrected inspection (94d416) exited0. No provider receipt changed."
+    }
+  ],
+  "hardware_qualified": false,
+  "gpu_run": false,
+  "remote_stage": false,
+  "future_grant": false,
+  "no_model_payload_read": true,
+  "limitations": [
+    "Compilation and model-free metadata do not qualify original-weight output or performance.",
+    "The complete Q2 optimization composition and separate MMQ archive are retained.",
+    "Original-model prefetch parity, cache/restore, cancellation and measured I/O/PP/TG cost remain open.",
+    "Known optimized C2 drift and Core-19 r9 headless-terminal timeout are not resolved by this build.",
+    "No Terminal Bench/harness change, remote operation, service, installation, model hashing/conversion, merge or push."
+  ]
+}

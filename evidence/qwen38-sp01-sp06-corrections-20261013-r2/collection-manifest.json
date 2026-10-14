@@ -1,0 +1,144 @@
+{
+  "files": [
+    {
+      "path": "remote/prompt-8192.ids",
+      "bytes": 39853,
+      "sha256": "e41a833407759e0030bb6aba21fa7b1031dc37a0c0e5ab248356f403dae7f4d5"
+    },
+    {
+      "path": "remote/plan.json",
+      "bytes": 2401,
+      "sha256": "0f7d20e3f0c8e954b7290220c3c3b9f7b60f2d651d90eca760d76ad8a27cd95f"
+    },
+    {
+      "path": "remote/benchmark.sh",
+      "bytes": 719,
+      "sha256": "f41bdfa2d7b9829732ac90841304f3ba1d01ba8ff2f057846f36657c9c984292"
+    },
+    {
+      "path": "remote/admission.json",
+      "bytes": 339,
+      "sha256": "dacf7bdec35404500edd58638e2823e270b16c4fe16985ab70f6a9c1b251e66e"
+    },
+    {
+      "path": "remote/window-result.json",
+      "bytes": 2441,
+      "sha256": "5c86384c04fa3fa48f07aa3bbe2ee1423540ae622649f2d5aaa47fc2f4ddf93e"
+    },
+    {
+      "path": "remote/candidate-all-features-8k.jsonl",
+      "bytes": 24359,
+      "sha256": "9523e983e20046c01e867415f21f024f464cd44cda80f51c27b5e7abff0ba96d"
+    },
+    {
+      "path": "remote/resource-usage.txt",
+      "bytes": 268250,
+      "sha256": "e4aed4090de55e3009909f42dd3b67eb13c433a099babc595daa344a1c882ad0"
+    },
+    {
+      "path": "remote/baseline-all-features-8k.jsonl",
+      "bytes": 23193,
+      "sha256": "9c88d07d52b6470276c1a9a10c301667a35038d782da0a65148a3c747f19fbbc"
+    },
+    {
+      "path": "remote/build-window/start.json",
+      "bytes": 1692,
+      "sha256": "d18551765c4c4f1106de84abe6a0d587348c0b40eb9de1c8efa608b330451993"
+    },
+    {
+      "path": "remote/build-window/observations.jsonl",
+      "bytes": 263670,
+      "sha256": "4eed38d9dd51875df3b89a5f60408de8b8e47df37bb047a95fdbaf01b9749992"
+    },
+    {
+      "path": "remote/build-window/command.log",
+      "bytes": 143922,
+      "sha256": "f43befd4cec22f8dde287ee9dad60e2b73aafa33360081f0226413a07452f920"
+    },
+    {
+      "path": "remote/build-window/result.json",
+      "bytes": 45687,
+      "sha256": "2f8fbc40ca2989013e88d58bddf323ffebe843d6ef3e936e58ce6c80249c9362"
+    },
+    {
+      "path": "remote/operator-window/start.json",
+      "bytes": 1377,
+      "sha256": "66bc1e9926e6da09916497124b29fe276ba588bd760554461840bdcde82ee8de"
+    },
+    {
+      "path": "remote/operator-window/observations.jsonl",
+      "bytes": 12577,
+      "sha256": "74ad3d02487781b8a1e3518b1f3fc5e68156dd47d312a37bcf22531b9ef8370e"
+    },
+    {
+      "path": "remote/operator-window/command.log",
+      "bytes": 1046,
+      "sha256": "f2721698d1a60f27561ae38e954e4ca400d16176dc6c681c8c669f4c981dac6a"
+    },
+    {
+      "path": "remote/operator-window/result.json",
+      "bytes": 1956,
+      "sha256": "ca3c9cab85bcf7fe68e379ad9fc6b03126e137e2f3c28543300812c4b6577a8a"
+    },
+    {
+      "path": "remote/baseline-window/start.json",
+      "bytes": 1514,
+      "sha256": "c87bc3f5ff6d854ed2762541c429468aa0c8d0c10fc27b7e43eca7a45a131fdc"
+    },
+    {
+      "path": "remote/baseline-window/observations.jsonl",
+      "bytes": 516828,
+      "sha256": "aa9cc4978537c33ef118e4b1a4f04c834f5eabe5da84ecb87966b980c641caa9"
+    },
+    {
+      "path": "remote/baseline-window/command.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "remote/baseline-window/result.json",
+      "bytes": 2629,
+      "sha256": "854cd056513b3dc88ad312efc3b01c61c50730dc023cd1f771977b8c5c1c4ec9"
+    },
+    {
+      "path": "remote/resource-window/start.json",
+      "bytes": 1515,
+      "sha256": "49ad0bc2ae65d224908d8c8eeda412e82b43465fda616a80f8e158866888073b"
+    },
+    {
+      "path": "remote/resource-window/observations.jsonl",
+      "bytes": 4796,
+      "sha256": "fd87969d406ce846a917fb7b8d7d71abd2f424ab3c14a1c5c93ea5f26fd74802"
+    },
+    {
+      "path": "remote/resource-window/command.log",
+      "bytes": 30,
+      "sha256": "fb3c7aab4a2a7714215b467f9ee6726afb03ebf6b49d2016f914c8f33452f926"
+    },
+    {
+      "path": "remote/resource-window/result.json",
+      "bytes": 2094,
+      "sha256": "a535309c664a9f62bda0598db95a28d7153870a6dbdb7aea6d57ae08873f2ac2"
+    },
+    {
+      "path": "remote/candidate-window/start.json",
+      "bytes": 1516,
+      "sha256": "d8cc02595375fdaae4392fc83e3b21e80ed652ba92c2d351f24022d8161e9629"
+    },
+    {
+      "path": "remote/candidate-window/observations.jsonl",
+      "bytes": 478501,
+      "sha256": "bfbaf9a9012bc62188cae606f9c5de6edb1ac0fb480d758839cdb5d87d488552"
+    },
+    {
+      "path": "remote/candidate-window/command.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "remote/candidate-window/result.json",
+      "bytes": 3167,
+      "sha256": "082b423c780036c88808427921902b2e9243597f9f742b4006956da35a2f2afd"
+    }
+  ]
+}

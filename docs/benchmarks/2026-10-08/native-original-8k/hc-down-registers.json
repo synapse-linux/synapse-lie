@@ -1,0 +1,182 @@
+{
+  "schema": "synapse-lie.native-hc-down-registers.v1",
+  "date": "2026-10-08",
+  "source_base": "b3cc73ec344d35eee1dbaf309a8d2ab8b14c6157",
+  "source_delta": {
+    "kernels/cuda/hc_fused.cu": "491383e2cc4b062198b8e8da1038ede064ad9b4bb9c76c7f96127fb90624251f",
+    "kernels/cuda/hc_tiled.cuh": "0822d8a6b50deefa20250809c62f90cd1cf424aa25a95ba8c5ef3425e488fc01"
+  },
+  "scope": "HC down single-row operand transport, exact complete2048 IDs and first3 full logit vectors versus retained original. One uninstrumented8192+2048 request; no repeated performance, long-context or optional-branch acceptance.",
+  "physical_prompt_tokens": 8192,
+  "output_tokens": 2048,
+  "context_window": 262144,
+  "chunk": 2048,
+  "kv_bits": 8,
+  "concurrency": 1,
+  "mtp_depth": 0,
+  "vision": false,
+  "request_graph_replay": false,
+  "original_evidence": "evidence/native-original-530a5a66-r1/r3",
+  "original_rerun": false,
+  "original_prefill_tps": 2208.443414029223,
+  "original_decode_tps": 33.027460823850554,
+  "prior_native_evidence": "evidence/native-original-530a5a66-r1/r17",
+  "prior_native_prefill_tps": 2306.3049174588346,
+  "prior_native_decode_tps": 29.45351751048072,
+  "native_evidence": "evidence/native-original-530a5a66-r1/r19",
+  "binary_sha256": "ad995f910848fe8edec1af1492dfa133264f1080fcc2402cb452ca9fa1cd3d95",
+  "native_output_sha256": "4aaf1071debb3aed8d2f1807f9254e7ba43f1481d5b25a732c4910b02eec1f4d",
+  "exit_code": 0,
+  "outputs": 2048,
+  "all_ids_equal": true,
+  "prefill_s": 3.308767538,
+  "decode_s": 69.38613424200001,
+  "prefill_tps": 2475.846340342088,
+  "inter_output_tps": 29.501571493529518,
+  "ttft_s": 3.500265837,
+  "prefill_vs_original_percent": 12.108208189269298,
+  "decode_vs_original_percent": -10.675629437958001,
+  "decode_vs_previous_native_percent": 0.16315193263995997,
+  "diagnosis": {
+    "evidence": "evidence/native-original-530a5a66-r1/r18",
+    "original_profile_reused": "evidence/native-original-530a5a66-r1/r13/original",
+    "first3_logits": [
+      {
+        "position": 8192,
+        "elements": 248320,
+        "all_bits_equal": true,
+        "native_sha256": "5e8cb6251a8449f2d0db21d6a058c5ffab9a095dd82ab2a8e8ec865318070c46",
+        "original_sha256": "5e8cb6251a8449f2d0db21d6a058c5ffab9a095dd82ab2a8e8ec865318070c46"
+      },
+      {
+        "position": 8193,
+        "elements": 248320,
+        "all_bits_equal": true,
+        "native_sha256": "2e41e5ca4cbcad8574f6a38578cd63642688821e104c4520148a8bd14939e79a",
+        "original_sha256": "2e41e5ca4cbcad8574f6a38578cd63642688821e104c4520148a8bd14939e79a"
+      },
+      {
+        "position": 8194,
+        "elements": 248320,
+        "all_bits_equal": true,
+        "native_sha256": "8924e6c4d264cd616149bfea8a300c7f972516d9e6894a0f6b72737657ac7bf7",
+        "original_sha256": "8924e6c4d264cd616149bfea8a300c7f972516d9e6894a0f6b72737657ac7bf7"
+      }
+    ],
+    "all2048_ids_equal": true,
+    "traces": [
+      {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-original-530a5a66-r1/r18/native/cuda-trace.sqlite",
+        "bytes": 5001216,
+        "sha256": "f24f642fcf7827c009c2e0a3afe52e09ef935799f3de11050372e31910664f51"
+      },
+      {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-original-530a5a66-r1/r18/native/cuda-trace.nsys-rep",
+        "bytes": 2059461,
+        "sha256": "e09859601e8444a75e275c75bf18478bf3b299a1f51a991d192118e85e37ce7c"
+      },
+      {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-original-530a5a66-r1/r13/original/cuda-trace.sqlite",
+        "bytes": 3657728,
+        "sha256": "136bfe54fd6d55fdd3f159b89e7981f9fea0d13d7d71ae8474023e3cda26cfc3"
+      },
+      {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-original-530a5a66-r1/r13/original/cuda-trace.nsys-rep",
+        "bytes": 1465047,
+        "sha256": "d156b0f98e232e55a01f2febbd1da823660bd6ee1bbd6855ad9c01282458a5de"
+      }
+    ],
+    "before_after": {
+      "native_before": {
+        "wall_ns": 32837526.70967742,
+        "kernel_busy_ns": 27624910.451612905,
+        "device_uncovered_ns": 5154298.838709678,
+        "kernel_calls": 999.0,
+        "memset_calls": 115.0,
+        "complete_intervals": 31,
+        "hc_down_ms": 2.0961083870967743,
+        "hc_up_ms": 2.6660593548387097,
+        "attention_ms": 1.1407690322580646,
+        "qmm_ms": 9.446201806451613
+      },
+      "native_after": {
+        "wall_ns": 31935834.83870968,
+        "kernel_busy_ns": 27407713.032258064,
+        "device_uncovered_ns": 4498259.612903226,
+        "kernel_calls": 999.0,
+        "memset_calls": 55.0,
+        "complete_intervals": 31,
+        "hc_down_ms": 1.8811674838709678,
+        "hc_up_ms": 2.6606203870967744,
+        "attention_ms": 1.1113321290322582,
+        "qmm_ms": 9.482908903225805,
+        "hc_down_resources": [
+          {
+            "name": "void lie_hc_tiled::down<(bool)1, (bool)0, (bool)1>(lie_cuda_hc_args, const unsigned int *)",
+            "registersPerThread": 123,
+            "staticSharedMemory": 0,
+            "dynamicSharedMemory": 0,
+            "localMemoryPerThread": 0,
+            "localMemoryTotal": 75497472
+          },
+          {
+            "name": "void lie_hc_tiled::down<(bool)1, (bool)1, (bool)1>(lie_cuda_hc_args, const unsigned int *)",
+            "registersPerThread": 123,
+            "staticSharedMemory": 0,
+            "dynamicSharedMemory": 0,
+            "localMemoryPerThread": 0,
+            "localMemoryTotal": 75497472
+          }
+        ]
+      },
+      "original": {
+        "wall_ns": 27831173.16129032,
+        "kernel_busy_ns": 25203741.93548387,
+        "device_uncovered_ns": 2618944.0,
+        "kernel_calls": 875.0,
+        "memset_calls": 2.0,
+        "complete_intervals": 31,
+        "hc_down_ms": 1.7654472258064515,
+        "hc_up_ms": 1.9436851612903228,
+        "attention_ms": 0.5262038709677419,
+        "qmm_ms": 9.498211096774194,
+        "hc_down_resources": [
+          {
+            "name": "_qmm_hcdown",
+            "registersPerThread": 80,
+            "staticSharedMemory": 0,
+            "dynamicSharedMemory": 12800,
+            "localMemoryPerThread": 0,
+            "localMemoryTotal": 75497472
+          }
+        ]
+      }
+    },
+    "hc_down_gpu_change_percent": -10.254283821816657,
+    "scope": "31 complete observed intervals per capture; no throughput qualification. Native-before predates both the preceding status-reset change and current HC down transport, so its wall difference is not attributed solely to HC down. The trace also verifies115->55 memsets/token."
+  },
+  "invariants": [
+    "Same ten ordered PSS sums per stream, inverse-RMS helper, two F32 activation multiplications and BF16 cast.",
+    "Same four-adjacent-value sum and 4/2/1 XOR tree; shuffles only transport already rounded BF16 words into the same m16n8k16 registers.",
+    "Same group32 sequence, four-group lookahead, two ordered k16 MMAs, scale/bias FMAs, split32 partials, grid and four warps. Normalized output has one writer per element.",
+    "Only one-row selected tiled HC uses warp-private registers; multiple rows retain shared staging. No ABI, State/KV, guards, C17 reactive ownership, CPU workers or precision changes."
+  ],
+  "closure": {
+    "lease_free": true,
+    "lease": [
+      66306,
+      35395086
+    ],
+    "clients": "",
+    "owned_identities_live": []
+  },
+  "diagnostic_closure": {
+    "lease_free": true,
+    "lease": [
+      66306,
+      35395086
+    ],
+    "clients": "",
+    "owned_identities_live": []
+  }
+}

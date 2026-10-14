@@ -1,0 +1,288 @@
+{
+  "branch": "feature/dgx-spark",
+  "commands": {
+    "debug-build": {
+      "command": {
+        "argv": [
+          "cmake",
+          "--build",
+          "build/collective-dev-r1",
+          "-j2",
+          "--target",
+          "test-qwen-collective",
+          "test-draft-accept",
+          "test-draft",
+          "test-cuda-topk",
+          "test-cuda-row-reduce",
+          "test-cuda-collective-client-compile"
+        ],
+        "environment": {},
+        "started": "2026-10-06T21:51:18.120046+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "e219471e2928b25549e9381212fe257380eb0881d85c91d5adb47e19dfec6c07"
+    },
+    "debug-config": {
+      "command": {
+        "argv": [
+          "cmake",
+          "-S",
+          ".",
+          "-B",
+          "build/collective-dev-r1",
+          "-DCMAKE_BUILD_TYPE=Debug"
+        ],
+        "environment": {},
+        "started": "2026-10-06T21:51:17.705399+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "fbcff6fa3eaaac3122eb334c07f75e27d3f2a31d02f2ed4b4f805e264e550511"
+    },
+    "debug-test": {
+      "command": {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/collective-dev-r1",
+          "--output-on-failure",
+          "-R",
+          "^(qwen-collective-(owner|mtp-forward|mtp-absorb|mtp-draft|mtp-packets|verification)-cpu|original-draft-(policy|accept)-cpu|cuda-topk-owner-cpu|cuda-row-reduce-owner-cpu)$"
+        ],
+        "environment": {},
+        "started": "2026-10-06T21:51:45.675511+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "27227637cde090cc52e4200b1233fde22c0586c240262a79b8254d42a5804f61"
+    },
+    "original-accept": {
+      "command": {
+        "argv": [
+          "python3",
+          "-B",
+          "tools/tensorfold-v061/check-accept-host.py",
+          "--accept-binary",
+          "build/collective-dev-r1/test-draft-accept",
+          "--collective-binary",
+          "build/collective-dev-r1/test-qwen-collective",
+          "--output",
+          "evidence/draft-verify-dev-r1/original-accept.json"
+        ],
+        "environment": {},
+        "started": "2026-10-06T21:53:06.826264+00:00"
+      },
+      "exit": 1,
+      "log_sha256": "ba26f08fdcc12c55e12dddb2072a7556b0464486f413961b2dcaf33c97022acf"
+    },
+    "original-accept-r2": {
+      "command": {
+        "argv": [
+          "python3",
+          "-B",
+          "tools/tensorfold-v061/check-accept-host.py",
+          "--accept-binary",
+          "build/collective-dev-r1/test-draft-accept",
+          "--collective-binary",
+          "build/collective-dev-r1/test-qwen-collective",
+          "--output",
+          "evidence/draft-verify-dev-r1/original-accept.json"
+        ],
+        "environment": {},
+        "started": "2026-10-06T21:53:41.910721+00:00"
+      },
+      "exit": 1,
+      "log_sha256": "0c1d67730edcd86e32576493e7b357470dc986a66b978a4086389c6595400deb"
+    },
+    "original-accept-r3": {
+      "command": {
+        "argv": [
+          "python3",
+          "-B",
+          "tools/tensorfold-v061/check-accept-host.py",
+          "--accept-binary",
+          "build/collective-dev-r1/test-draft-accept",
+          "--collective-binary",
+          "build/collective-dev-r1/test-qwen-collective",
+          "--output",
+          "evidence/draft-verify-dev-r1/original-accept.json"
+        ],
+        "environment": {},
+        "started": "2026-10-06T21:53:58.497261+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "b8162ff763001ef5597548709cfc53c40f261e0b41832196b607ecccfd1a8152"
+    },
+    "preserve": {
+      "command": {
+        "argv": [
+          "python3",
+          "evidence/draft-verify-dev-r1/preserve.py"
+        ],
+        "environment": {},
+        "started": "2026-10-06T21:57:23.575012+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "bf44815439f1d806dd34c2b72954b7f3945488bf56911e799ddcef215780b95f"
+    },
+    "san-build": {
+      "command": {
+        "argv": [
+          "cmake",
+          "--build",
+          "build/collective-san-r1",
+          "-j2",
+          "--target",
+          "test-qwen-collective",
+          "test-draft-accept",
+          "test-draft",
+          "test-cuda-topk",
+          "test-cuda-row-reduce",
+          "test-cuda-collective-client-compile"
+        ],
+        "environment": {},
+        "started": "2026-10-06T21:53:20.003276+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "03066b557650ee5409bee05b104fccc97d6c5d465ed9a5d2bc1b51000cbe5b76"
+    },
+    "san-config": {
+      "command": {
+        "argv": [
+          "cmake",
+          "-S",
+          ".",
+          "-B",
+          "build/collective-san-r1",
+          "-DCMAKE_BUILD_TYPE=Debug",
+          "-DLIE_SANITIZERS=ON"
+        ],
+        "environment": {},
+        "started": "2026-10-06T21:53:06.826247+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "d1705113b4398d8ccb43acbd1e7d6cc97bc0da1313227caf29033615dfac5294"
+    },
+    "san-test": {
+      "command": {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/collective-san-r1",
+          "--output-on-failure",
+          "-R",
+          "^(qwen-collective-(owner|mtp-forward|mtp-absorb|mtp-draft|mtp-packets|verification)-cpu|original-draft-(policy|accept)-cpu|cuda-topk-owner-cpu|cuda-row-reduce-owner-cpu)$"
+        ],
+        "environment": {
+          "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+          "UBSAN_OPTIONS": "halt_on_error=1"
+        },
+        "started": "2026-10-06T21:53:58.497358+00:00"
+      },
+      "exit": 8,
+      "log_sha256": "24f59ee7d37cb5d02ca6b8513f58e20fb674dca635092067e9a8673d789dbddb"
+    },
+    "san-test-r2": {
+      "command": {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/collective-san-r1",
+          "--output-on-failure",
+          "-R",
+          "^(qwen-collective-(owner|mtp-forward|mtp-absorb|mtp-draft|mtp-packets|verification)-cpu|original-draft-(policy|accept)-cpu|cuda-topk-owner-cpu|cuda-row-reduce-owner-cpu)$"
+        ],
+        "environment": {
+          "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+          "UBSAN_OPTIONS": "halt_on_error=1"
+        },
+        "started": "2026-10-06T21:54:28.527116+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "2697c8f359ee5b3ee11fe2771f68aa0c263fafadbf3930c12113e883cf7a353b"
+    }
+  },
+  "evidence": "evidence/draft-verify-dev-r1",
+  "original_report": {
+    "binaries_sha256": {
+      "build/collective-dev-r1/test-draft-accept": "5300d084f31e15604c34d4fa056f2643864bd177c097c3d1fdcae540222ddb48",
+      "build/collective-dev-r1/test-qwen-collective": "663f01d31e63cbb4ceaa86e8f9d4faf7ad0828282cd870d3a5a8349028a40eca"
+    },
+    "collective_cohorts": 20,
+    "collective_segments": 38,
+    "cuda_arithmetic_qualified": false,
+    "gpu_model_state_qualified": false,
+    "main_gpu_sampling_qualified": false,
+    "mixed_prompt_cohorts": 2,
+    "original_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+    "original_sha256": {
+      "third_party/tensorfold-v061-path/src/tensorfold/cuda/streams.py": "0d25ff39bc6eb70cd8cd9131b36bf5f1b564415c47bdf3cfeee9396a661ac251",
+      "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/forward.py": "f0c89a55f101cac9491c2f948be701003e003e343642b70686f463d60639a28a",
+      "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/gdn_multi.py": "8f9721bf2510b312c475d107637e0ee3fba427205d305947a6031700367e90d4"
+    },
+    "paths_terminals_new_tokens_history_positions_keep_rows_equal": true,
+    "performance_qualified": false,
+    "qualification": "HOST token/row metadata and original unchanged AST methods only",
+    "schema": "synapse-lie-original-accept-host/1",
+    "tree_cases": 1800
+  },
+  "original_report_sha256": "f779af5248c6c30fc2ebef4e5e5e065408b6bdeb173cf792e91352d6d6cd64df",
+  "preserved_failures": {
+    "original-accept": "Missing inert torch.no_grad decorator in the original metadata oracle; exit1.",
+    "original-accept-r2": "Original commit fixture used config instead of cfg; exit1.",
+    "san-test": "LeakSanitizer cannot inspect processes under ptrace; CTest exit8. Same controls pass outside ptrace with leak checking enabled."
+  },
+  "qualification": {
+    "actual_collective_partial_commit_source_binding": true,
+    "asan_ubsan_lsan_tests": 10,
+    "benchmark_request_selection": "AR",
+    "collective_cohorts": 20,
+    "cuda_sdk_compiled": false,
+    "debug_tests": 10,
+    "existing_gdn_count_factory_preserved": true,
+    "failed_commit_retirements": 5,
+    "fresh_original_weight_inference": false,
+    "gpu_state_numeric_qualified": false,
+    "main_gpu_sampling_production": false,
+    "mixed_prompt_cohorts": 2,
+    "neural_cpu_forward": false,
+    "new_events": 0,
+    "new_explicit_synchronizations": 0,
+    "new_verification_hot_allocations": 0,
+    "new_workers": 0,
+    "next_round_prefix_counts_global_rows": true,
+    "original_collective_segments": 38,
+    "original_tree_cases": 1800,
+    "performance_parity": false,
+    "request_output_controller_integrated": false,
+    "shared_c17_acceptance_metadata": true,
+    "whole_algorithm_parity": false
+  },
+  "remaining": [
+    "complete original main GPU sample_streams grouping/nucleus/fallback and stream grammar/probabilities/emission/done policy",
+    "per-request sampling reconfiguration, original copy-index/single-engine/nondefault-vocabulary branches",
+    "constructor synthetic warmup/partial cut and kept snapshots",
+    "prefix restore/resume-tail and pending-stream suspension/pressure",
+    "fresh coherent CUDA dependency rebuild and installed-vendor equivalence",
+    "equal-input integrated GPU State/logit/token/stochastic/mixed/long/fault acceptance",
+    "matched repeated original/native performance"
+  ],
+  "schema": "synapse-lie.collective-main-verify-host.v1",
+  "snapshots": {
+    "failed-original-r1": {
+      "files": 10,
+      "manifest_sha256": "e847ffcddc4873beb005ba1d61de9104770abf708690334c35f2137228658e0e"
+    },
+    "failed-original-r2": {
+      "files": 10,
+      "manifest_sha256": "762cd8996995bea96f00d96ddf888bf68f24a714e00e2d08f5b6a423738f118a"
+    },
+    "failed-san-ptrace": {
+      "files": 22,
+      "manifest_sha256": "288876bd8afb99ede5f55e0dfee8da8b302718713fb6876cb9bd6dd0fcdce394"
+    },
+    "final": {
+      "files": 962,
+      "manifest_sha256": "84f61aedd4d353fc5bbbbe69e6e14ac570be63d131b39891633d4a2b77716610"
+    }
+  },
+  "source_parent": "5a0b921d4bea55ceea08f491cbeb02e3792996dd"
+}

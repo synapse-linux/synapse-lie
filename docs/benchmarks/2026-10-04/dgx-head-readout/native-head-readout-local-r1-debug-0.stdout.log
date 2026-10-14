@@ -1,0 +1,13 @@
+-- Configuring done (0.1s)
+-- Generating done (0.1s)
+-- Build files have been written to: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/hc-write-norm-debug-r2
+[ 12%] Built target lie_cuda_embedding_contract
+[ 25%] Built target lie_cuda_qmm_contract
+[ 37%] Built target lie_cuda_hc_contract
+[ 50%] Built target lie_cuda_hc_write_norm_contract
+[ 62%] Built target lie_cuda_hc_prompt_contract
+[ 75%] Building C object CMakeFiles/lie_cuda_head_contract.dir/src/cuda_head_contract.c.o
+[ 75%] Linking C static library liblie_cuda_head_contract.a
+[ 75%] Built target lie_cuda_head_contract
+[ 75%] Building C object CMakeFiles/test-model-io.dir/src/cuda_head.c.o
+[ 87%] Building C object CMakeFiles/test-model-io.dir/tests/test_model_io.c.o

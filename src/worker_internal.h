@@ -12,6 +12,7 @@
 #include "scheduler.h"
 #include "throughput.h"
 #include "diagnostics.h"
+#include "work_clock.h"
 #include <pthread.h>
 #include <stdatomic.h>
 
@@ -28,6 +29,7 @@ struct lie_job {
   float *reporting_logits;
   lie_stop_state stop;
   lie_reasoning_decoder reasoning;
+  lie_reasoning_format reasoning_format; /* Immutable admission copy. */
   bool thinking_started;
   lie_job_completion_info completion; /* Job gate; final physical observation. */
   lie_loop_options loop_options;
@@ -35,7 +37,7 @@ struct lie_job {
   lie_loop_report loop_report; /* Job gate; accepted physical output only. */
   int32_t reasoning_close[LIE_REASONING_CLOSE_MAX];
   size_t reasoning_close_count, reasoning_close_offset;
-  bool forcing_reasoning, has_answer;
+  bool forcing_reasoning, has_answer, answer_non_whitespace, reasoning_budget_inherited;
   lie_flow *flow;
   lie_event_stream *events;
   unsigned
@@ -50,6 +52,10 @@ struct lie_job {
   uint64_t queue_enqueued_ns;
   bool queue_enqueued_valid, queue_started;
   lie_prefill_info prefill; /* Immutable job admission configuration. */
+  uint64_t preparation_ticket; /* Owner-only; zero disables the prepared path. */
+  size_t preparation_count;
+  lie_work_ticket preparation_clock;
+  bool preparation_timed;
   lie_sequence *sequence; /* worker only */
   unsigned char cache_scope[32];
   unsigned char semantic_scope[32]; /* Image/chunk identity before steering composition. */
@@ -82,6 +88,7 @@ struct lie_core {
   lie_kernel_plan_info kernel_plan;
   lie_core_options options;
   lie_generation_policy generation_policy;
+  lie_reasoning_format reasoning_format; /* Owner-published with READY. */
   lie_loop_info loops; /* Core gate; shared authoritative observations. */
   lie_completion_info completions; /* Core gate; one latest record, all counts. */
   lie_prefill_info prefill; /* Configuration protected by the core gate. */
@@ -104,6 +111,11 @@ struct lie_core {
   lie_throughput_info throughput; /* Same completed-call clocks; core gate. */
   lie_diagnostics_info diagnostics; /* Optional, core gate; no extra owner. */
   uint64_t diagnostics_revision;
+  lie_preparation_api preparation; /* Owner-only immutable capability. */
+  lie_preparation_info preparation_info; /* Owner-published under core gate. */
+  uint32_t preparation_outstanding;
+  lie_work_clock prefill_clock; /* Owner only; public counters use the gate. */
+  lie_work_clock_info prefill_published;
 };
 typedef enum {
   LIE_PREP_WAIT,
@@ -120,6 +132,9 @@ void lie_core_set_output_blocked(lie_core *w, lie_job *j, bool value);
 void lie_core_job_drop(lie_job *j);
 void lie_core_publish_outcome(lie_job *j, lie_job_finish finish,
                               const char *message);
+bool lie_core_preparation_clock_init(lie_work_clock *);
+void lie_core_preparation_end(lie_job *, lie_status, uint64_t, uint64_t, bool);
+lie_status lie_core_preparation_release(lie_job *, lie_status, lie_error *);
 void lie_core_finish_job(lie_core *w, size_t index, lie_job_finish finish,
                          const char *message);
 

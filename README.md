@@ -45,6 +45,24 @@ events through a narrow borrowed view that does not expose libuv connections.
 Bench and server share the core's
 [queue pickup and executor timing](docs/reference/HTTP.md#per-request-executor-timings)
 snapshot; queue pickup is separate from prefill and decode work.
+For fixed-continuation quality diagnostics, `synapse-lie-bench --suite score
+--help` describes teacher-forced scoring through the shared executor. It reports
+raw-token NLL and conditional perplexity, separately from throughput. See the
+SP16 scoring note in [DGX Spark](docs/DGX-SPARK.md).
+
+The Spark Qwen worktree provides the shared C17/CUDA executor. Its admitted
+service is running at `http://192.168.5.156:8000/v1` with model
+`qwen3.8-flash-next-lie`. Local Pi defaults to this provider and model, so
+start it with `pi`.
+The newer SP17 CUDA defaults passed one functional public `synapse-lie-bench`
+run through the same C17 core on `.158`; the shared production policy is still
+open and has not been deployed to `.156`. Long-context and multi-session
+qualification is SP18; the current integration is still under qualification.
+Chat, SSE, reasoning and a Pi read-tool round trip are functionally verified.
+This deployment permits one active sequence, a262144-token configured context
+and4096 output tokens; long-context serving is not qualified by these smoke
+checks. Prefix snapshots, constrained grammar and active sampling penalties
+are not supported by this CUDA binding. See [progress](docs/PROGRESS.md).
 
 Synapse LIE is a local GPU inference engine with an OpenAI-compatible HTTP API
 and a command-line benchmark tool. Its shared C17 core manages reactive
@@ -53,12 +71,25 @@ The core now reconsiders ready decode between prefill chunks; the
 [scheduler contract](docs/reference/ABI.md#scheduling-and-trace-abi-1) also exposes
 the previous sweep policy and bounded diagnostic traces to direct clients.
 The current numerical backend is an embedded Gufo adapter using C++ and HIP,
-with owned [C17 sampling, grammar and schema components](docs/development/C17-SAMPLING.md)
-and a [native C17 Qwen text renderer](docs/guides/USAGE.md#chat-template).
+with owned [C17 sampling, grammar and schema components](docs/development/C17-SAMPLING.md),
+a [native C17 Qwen text renderer](docs/guides/USAGE.md#chat-template), and
+[C17 n-gram row preparation](docs/reference/ABI.md#row-preparation-abi-1) with bounded staging.
+The [owner readiness contract](docs/reference/ABI.md#owner-preparation-abi-3)
+binds Qwen row preparation and bounded next-chunk prefetch to the core.
+CPU checks pass; original-model GPU qualification remains pending.
+Model modules declare their [reasoning format](docs/reference/ABI.md#model-declared-reasoning-format)
+for the shared parser and complete forced-close path. The C17 text path keeps
+literal message content separate from model control tokens, including cache reuse.
+The [native tool grammar compiler](docs/reference/ABI.md#native-tool-grammar-construction)
+now shares format selection between the core, prompt renderer and sampler.
+Supported strict tools use native calls; other supported schemas retain JSON
+constraints. [Schema limits](docs/reference/ABI.md#shared-tool-format-policy-abi-1)
+apply consistently to direct-core clients, rendering and sampling.
+This integration passes CPU checks; original-model qualification remains pending.
+Tool parsing preserves literal tags inside quoted JSON arguments, including streaming.
 Gufo still owns model execution and controller state. The current
-[backend roadmap](docs/BACKEND.md#current-roadmap--2026-10-08-utc) covers the
-sampler integration and qualification; full executor ownership is the
-architectural destination.
+[backend roadmap](docs/BACKEND.md#current-roadmap) covers executor ownership,
+reactive prefetch, upstream improvements and the remaining qualification.
 
 **Development status:** text inference is tested with Qwen3.8 Flash Next
 (Unsloth UD-Q4_K_XL) on AMD Strix Halo (`gfx1151`) and Strix Point (`gfx1150`).
@@ -118,7 +149,8 @@ Repeated reasoning and empty answers remain under
 [diagnostics](docs/guides/USAGE.md#token-loop-diagnostics) report exact repeated
 token periods, completion state and prefill call shapes.
 An optional shared-core [reasoning budget](docs/guides/USAGE.md#thinking-and-output-limits)
-now bounds the thought phase; its original-weight quality test is pending.
+bounds the thought phase and evaluates the model's complete closing separator;
+original-weight qualification of the full separator remains pending.
 
 [Build](docs/guides/BUILD.md) · [Usage](docs/guides/USAGE.md) ·
 [Benchmarks and graphs](docs/benchmarks/README.md) · [Changelog](CHANGELOG.md)
@@ -126,11 +158,20 @@ now bounds the thought phase; its original-weight quality test is pending.
 [Benchmark usage](docs/guides/BENCHMARKS.md) explains each workload, timing scope
 and the core report's prefill-dispatch fields.
 
+The current source adds shared executor dispatch snapshots to the public
+benchmark, using the kernel diagnostic's formatter and explicit counter lifetime.
+The combined CUDA server/bench build and113 synthetic DS4 dense/HC/cohort cases
+pass in `evidence/qwen38-ds4-integration-20261014-r18/analysis.json`; original-model
+cohort and combined performance acceptance remain open. The candidate defaults
+and the frozen `.156` deployment are not changed by these numerical checks.
+
 ## Features
 
 - Chat Completions and Responses, with JSON/SSE, multiple choices, token
   probabilities, constrained JSON output and configurable temperature/top-k/top-p/min-p.
   Greedy decoding (`temperature: 0`) is the default.
+  Optional [repetition and DRY controls](docs/guides/USAGE.md#repetition-and-dry-penalties)
+  use llama.cpp flag names and run in the shared C17 sampler.
   Unsupported top-level request fields are named in `error.param`.
 - Stored Responses, conversation continuation and cancellable background jobs;
   history and resource limits live in the shared C core.
@@ -159,6 +200,14 @@ and the core report's prefill-dispatch fields.
   Text-prefix reuse preserves saved token boundaries in both RAM and SSD.
   [SSD text-restart checks](docs/benchmarks/models/qwen3.8-flash-next/strix-point/README.md#ssd-text-reconstruction-across-processes)
   cover original-weight AR/MTP histories longer than fresh tokenization.
+- Fresh Spark builds select the qualified DS4 GDN decode and small-row HC
+  writeback paths; prefill retains its separately selected implementation.
+  Explicit CMake diagnostic overrides are preserved. See SP16/SP17 in
+  [the Spark roadmap](docs/DGX-SPARK.md) for performance and quality scope.
+- For exact-token diagnostics, `synapse-lie-bench --prompt-ids FILE` accepts
+  whitespace-separated nonnegative vocabulary IDs instead of `--prompt-file`.
+  It bypasses tokenization, preserves chat special IDs and labels evidence
+  `explicit-token-ids`. The file must cover the requested physical context.
 - `synapse-lie-bench` defaults to an [advancing raw-corpus walk](docs/guides/BENCHMARKS.md#corpus-walk-prefill-and-decode-through-context):
   DS4-style context flags, serial prefill and native reactive decode at
   `--concurrency 1..8`. It records separate prefill/decode durations and
@@ -186,7 +235,7 @@ explicit positive output budgets remain exact.
 | System | Linux, a C17 compiler, Make, Ninja, CMake 3.21 or newer, and pkg-config. |
 | C libraries | OpenSSL Crypto, json-c, llhttp, libcurl and libpng development files; Zstandard for the default checkpoint build. |
 | Event loop | **libuv 1.52.1 is included** and linked statically. A system-library option is available. |
-| GPU backend | AMD Strix Halo or Strix Point, C++20, ROCm/HIP, hipBLAS, hipBLASLt, rocBLAS, hipCUB/rocPRIM, ICU, PNG and JPEG. |
+| GPU backend | AMD Strix Halo or Strix Point: C++20 and ROCm/HIP libraries. DGX Spark engine build: ARM64, CUDA 13+ and `nvcc`. |
 
 Build, server, benchmarks, graphs and the default tests run without Python.
 `libsynapse-core` is not currently linked. Detailed dependencies and build options are in the
@@ -205,6 +254,353 @@ its programs are in `build/strix-point/`. The command fetches the pinned provide
 source, builds the HIP backend and LIE, and reuses a verified provider on repeat
 builds. It does not download model weights. See [build instructions](docs/guides/BUILD.md)
 for dependencies, advanced options, the Gufo comparison control and CPU tests.
+**Spark Q2 quality status (October 13):** the GGUF GDN folded-decay and
+head-mapping correction passes40 serial GPU numerical cases and restores
+coherent text on four fixed2048-token recipe checks. Task acceptance remains
+partial: two answers truncate at512, one contains a reasoning error, and the
+copy-quote case omits the memo rewrite. Broad quality, corrected-path matched
+performance and shared-Q8 promotion remain open; see the
+[qualification evidence](docs/PROGRESS.md#sp16-gdn-correction-passes-cuda-text-coherence-restored--october-13-2026).
+
+The additional DS4 cuBLAS F16/Q8/F32 prefill import is integrated into the
+C17 model owner, workspace planner and phase dispatcher as an internal
+qualification candidate. CUDA numerical and combined performance acceptance
+are pending; its presence is not a new throughput result.
+
+On DGX Spark, `make spark` builds `synapse-lie-server`, the public
+`synapse-lie-bench`, its report tool and the separate
+`synapse-lie-kernel-bench` diagnostic for SM 12.1 into `build/spark/`. The public
+benchmark and HTTP server link the same CUDA executor through the C17 core;
+the current `.156` service uses an earlier qualified binary. The model's FFN
+subgraph includes typed HC readout, routed/shared MoE and grouped HC write-back;
+the source now adapts Spark's 16x64 Tensor Core tiles to original IQ2_XXS
+gate/up and Q2_K down weights, with fused gate/up and grouped prefill routing.
+Q8_0 and wide native F16/F32 projections have Spark-derived Tensor Core
+prefetch/split-K paths; BF16 projections share their planned split-K scratch.
+The optional adapted Q8 K64 dense-decode profile can be selected with
+`make spark SPARK_Q8_K64_DECODE=ON`; it remains off by default pending CUDA
+and model qualification.
+The TensorFold W8A8 E4M3 dense-prefill route is now selected by default under
+a bounded 4096-MiB sidecar budget. It stages original Q8 weights lossily for
+eligible prefill calls; guarded and scratch-limited calls retain Q8, and
+decode remains Q8. The four-prompt bounded text check found no new observed
+task failure, but broad quality remains open. The public SP17 core benchmark
+has completed one actual 2048-token corpus prefill and 32 reactive decode
+steps. This is a functional check; SP17 production-policy acceptance remains
+open. See the [SP17 record](docs/PROGRESS.md#sp17-partial-automatic-defaults-and-public-core-benchmark--october-14-2026).
+The [Spark performance roadmap](docs/DGX-SPARK.md#performance-gap-analysis-and-roadmap--2026-10-12)
+records the selected-path comparison, dominant expert/layout costs and fixed
+implementation steps. FP8's changed generated state can also change measured
+TG; its prefill-only dispatch does not establish a decode-kernel regression.
+SP02 provides lossless IQ2_XXS/Q2_K expert packing in 32-row GPU operand
+tiles with bounded per-layer CUDA sidecars; original tensor views remain
+available. SP03 now binds the IQ2 gate/up pair to prefill when admitted with
+`--packed-gate-up-prefill on`; its retained qualification used original-IQ2
+decode. A fixed-route
+CUDA test agrees bit-for-bit and the 8K model trace cuts gate/up GPU time by
+44.6%. The extra 20.76 GB and one unexplained slow unprofiled run keep the
+candidate opt-in until the integrated default-policy gate. See the
+[SP03 record](docs/DGX-SPARK.md#sp03-completed-packed-iq2-gateup-prefill--october-13-2026).
+SP04 now binds the lossless Q2_K down tile to prefill with
+`--packed-down-prefill on`; its retained qualification used original-Q2_K decode.
+The original GGUF down slice passes bitwise/raw/oracle comparison, and a
+matched 8K CUDA trace reduces down GPU time by 26.98% over 192 calls.
+The 15.85 GB sidecar and single unprofiled 8K comparison keep this selector
+opt-in until the integrated default gate. See the
+[SP04 record](docs/DGX-SPARK.md#sp04-completed-packed-q2_k-down-prefill--october-13-2026).
+SP06 separately selects lossless packed gate/up or down decode with
+`--packed-expert-decode off|gate-up|down|both`. The combined SP01–SP06
+all-feature 8K/C1/TG256 comparison passes with identical output tokens:
+median prefill 887.701→888.194 and decode 8.114→9.120 tok/s. This is an
+opt-in 8K result; longer contexts and automatic policy remain SP16/17.
+The subsequent [SP01–SP06 correction](docs/DGX-SPARK.md#sp01sp06-correction-review--october-13-2026)
+loads a single lossless expert representation when both phases use packed
+operands, avoiding 34.10 GiB of duplicate raw GPU weights. Mixed-phase policies
+retain their raw fallback. It also fixes actual packed launch capacities,
+removes padded decode groups, reuses quantized register fragments and admits
+registered fused Q8 projections into the existing opt-in FP8 prefill cache.
+Seven ASan/UBSan tests and the complete CUDA fixture pass. Matched 8K/C1,
+KV8, TG256 medians improve **887.753→1018.771 PP (+14.76%)** and
+**9.107→9.319 TG (+2.33%)**. Sampled CUDA process peak falls76.70→44.43 GiB.
+Expanded FP8 prefill changes output tokens; quality/default acceptance remains
+open, so this is an end-to-end performance result, not an isolated TG gain.
+SP05 sizes expert async stages from the packed IQ2/Q2 bytes and fixes the
+shared-Q8 dynamic-memory allocation when packed prefill and shared fusion
+run together. On `.158`, a matched 8K all-compatible-feature benchmark keeps
+the faster 3/2-stage wide shape: median prefill is 887.49 tok/s for the
+SP04 control and 886.69 tok/s for the final policy, with the same 32 output
+IDs. The [SP05 record](docs/DGX-SPARK.md#sp05-completed-source-expert-launch-policy--october-13-2026)
+includes the enabled options, short-route numerical tests and exact receipts.
+SP01 now adds resolved per-trial dispatch/FP8/graph diagnostics and both
+PP-only and PP-through-first-sample rates to the direct bench. The
+[current 8K CUDA profile](docs/DGX-SPARK.md#sp01-completed--resolved-execution-profile-2026-10-13)
+confirms native K32 decode, prefill-only FP8 and stable graph reuse; its
+section timings are profiling evidence, separate from throughput benchmarks.
+Q8_0/F16 HC up projection and ordered stream mixing now share a Tensor Core
+kernel, with an optional intermediate for numerical inspection. A complete
+model CUDA trace confirms3,104 native F16 fusion calls and zero separate HC
+mixes across two2K/TG16 trials; the checkpoint's original F16 bytes stay intact.
+Within-layer HC writeback also produces the next FFN normalization in its
+launch. These paths compile/link on DGX Spark with CUDA 13.0.88/SM121;
+Five preceding numerical GPU fixtures pass; the expanded HC upmix fixture
+also passes18 exact Q8/F16 cases, including M2048 and exceptional source values.
+The Q2 runtime also exposes an optional nonblocking single-request sampling
+adapter over the shared GPU sampler; complete request penalties, grammar,
+logprob and MultiDecoder cohort sampling remain open. TensorFold's request/KV
+memory policy and original `Constraint._window` controller are restored as
+separate C17 APIs, distinct from text-prefix caching and byte-level grammar.
+Their host builds and focused CPU checks pass; XGrammar-enabled and CUDA
+acceptance remain pending.
+The current model trace confirms Tensor Core paths, cross-CTA split-K,
+within-layer write/norm, GDN, QSA, PLE and52 successful decode graph replays.
+Runtime ABI7 also supports up to16 independent request States while sharing
+the model, workspace and queue; execution remains one slot at a time until
+native cohort scheduling is connected.
+F32 BM128 now uses two prefetch stages and its pipelined variant executes in
+the model. The IQ2 short-row gate/up kernel's missing cooperative-load barrier
+is corrected; distinct gate/up regression and filtered GPU racecheck pass.
+Initial and post-PLE HC partial sums are now produced by the shared CUDA
+reduction; all four2K/8K TG16 trials pass exact token repeatability. Inter-layer
+grouped MoE write/next norm now executes46 fused edges per forward:26 GPU
+equivalence cases pass, and all four2K/8K outputs preserve the preceding
+checkpoint's exact tokens. Shared Spark LaneTile/ldmatrix/register-MMA now
+executes in Q8/native BM16 and IQ2/Q2 short-route kernels:17,044 calls in the
+model trace. These short-row paths now decode original weights directly into
+lane registers and use swizzled activation staging: thirty GPU comparisons
+pass bitwise, shared memory falls by16/24 KiB per CTA, racecheck passes and all
+four2K/8K outputs stay exact. Ordered cluster split-K now executes8,310 Q8
+and1,440 native F32 calls, removing9,750 standalone reducer launches from the
+same profiled trials;104 component comparisons and filtered racecheck pass.
+Native F16's32-slice matrices retain the buffered path. BM128/grouped prefill
+now also executes register-weight reuse and swizzled activations:1,132 calls
+in the model trace. Dense prefill now selects source-default128x128/eight-warp geometry with12 MiB
+L2 bands; grouped experts use64x128/eight warps and64-route items. All12 dense
+shape variants pass192 bitwise GPU comparisons. Grouped16/64-route checks,
+65-row/137-column tails, both filtered racechecks and all four2K/8K model
+checkpoint outputs pass. The new wide geometry executes all1,132 prefill calls
+and reduces their CUDA blocks by 49.94% versus N64, with zero reported
+local-memory spill (F16 N320 tails reduce blocks by 40%).
+Optional N256 variants are fixture-qualified; normal inference uses tile0.
+The numerical dispatch checkpoint is `07497b8b`. The subsequent shared C17
+controller skips the unused vocabulary head on intermediate prefill chunks:
+CPU/sanitizer/target-host checks and CUDA relink pass, an8K trace confirms all
+three intermediate heads are omitted, and two8K/TG256 outputs preserve the
+preceding checkpoint exactly. The matched8K N64/wider128 comparison preceding
+this controller change improves median prefill from453.803 to505.804 tok/s
+(11.459%); decode remains similar at8.797/8.865 tok/s. These results use
+synthetic physical IDs, not prose/reference quality. See the
+[all-trial timings and limits](docs/PROGRESS.md#dgx-spark-antirez-qwen38-path--october-12-2026).
+The subsequent IQ2 read-only codebook adaptation preserves all six 8K/TG256
+outputs and improves matched median prefill from 506.549 to 544.360 tok/s;
+decode medians are 8.606/9.066 tok/s with overlapping trial ranges. The original
+GGUF header confirms Q8 dense, IQ2/Q2 experts, F16 HC, F32 auxiliaries and two
+native BF16 embedding tables. Seventy-three small F32 auxiliary tensors have
+explicit derived BF16 runtime views; compressed matrix sources stay intact.
+The same progress record distinguishes active hardware mechanisms from the
+remaining quantized GEMM/routing/rounding differences against the Spark source.
+The subsequent Q8 algorithm adaptation now passes numerical GPU checks:
+K32 integer-dot/scale decode and single-BF16-operand prefill, 192 prefill-shape
+comparisons and 104 cluster/buffered comparisons. Original Q8 bytes stay intact;
+original-model quality and separate PP/TG performance remain unqualified for
+this arithmetic. IQ2/Q2 now also pass separate phase oracles: K32/K16
+integer-dot/scale/bias decode, single-BF16-operand grouped prefill, and aligned
+plus unaligned fused gate/up. The runtime now propagates an explicit prefill or
+decode phase through all48 layers, PLE and the final head, including one-row
+prefill chunks. Q8 prefill uses an unsplit K chain; decode retains its separate
+split-K/cluster policy. CPU/sanitizer and CUDA component checks pass; the
+original-model functional qualification is recorded in the progress document.
+Decode now retains F32 routed/shared down outputs until the source CUDA
+eleven-slot weighted HC combination and BF16 residual FMA; prefill retains its
+preceding BF16 path. All42 HC GPU cases and the2048+1/TG4 model transition pass.
+The subsequent prefill correction also adopts the ordered eleven-slot/FMA
+combination while keeping BF16 down storage. Both phases' plain/fused HC
+entries now pass42 comparisons against the generic Spark CUDA kernel;
+the deliberate prefill rounding change alters functional output IDs.
+Independent PP/TG performance acceptance and original-reference quality remain
+open; a gain in either phase selects only that phase's optimized path.
+Expert decode now also uses32-column warp units, two register stages, original
+IQ2/Q2 vector payload loads and direct paired stores. Independent phase oracles
+and the2048+1/TG4 checkpoint pass; the retained prefill bodies are unchanged.
+The grouped16 decode candidate now reuses original expert weights across
+routes and uses occupancy capacities prepared once by the C runtime. Select
+it independently with `synapse-lie-bench --backend antirez-q2 --expert-decode grouped`;
+`direct` remains the default until a decode gain is qualified. All23 grouped
+decode comparisons are bitwise equal to direct decode, including odd strides
+and F32/BF16 outputs; the2048+1/TG4 model checkpoint preserves all four IDs.
+Separate PP/TG acceptance remains open; prefill retains its existing path.
+A gain confirmed only for prefill selects that path while decode retains its
+qualified baseline; the corresponding rule applies to a decode-only gain.
+Inconclusive results remain pending, and neither phase rejects a gain in the other.
+Eligible Q8 decode now also uses four asynchronous K32 stages and direct
+register/ordered-cluster epilogues, reading original34-byte blocks in place.
+All21 new-path and24 retained-fallback comparisons are bitwise exact;
+Q8 prefill and cluster/capture checks pass, and the2048+1/TG4 checkpoint
+preserves all four IDs. Source row/split policy and independent speed
+acceptance remain open; prefill retains its preceding implementation.
+The subsequent Q8 ABI6 adaptation closes runtime row/split policy: workspace
+decode uses source16/32/64 tiles, ordered clusters/buffers and source K32
+slice selection. It passes648 original-planner comparisons,61 independent
+decode oracles and104 cluster/buffer cases. Prefill remains separate;
+split-order changes alter the short model checkpoint's last token.
+Full-model reference parity, quality and performance
+acceptance remain open. Resident weights retain their original encoding. See the [dispatch audit](docs/PROGRESS.md#actual-imported-path-dispatch-verified).
+SP07's ABI7 adds a separately budgeted, lossless Q8 code/F16-scale plane for
+decode while retaining those original bytes for prefill. The adapted K32
+Tensor Core path is the direct benchmark default; `--packed-dense-decode off`
+is a diagnostic raw-path override. On the original model at C1/8K/TG256,
+the same-binary comparison keeps all output IDs identical, changes median
+decode from 9.299 to 10.259 tok/s (+10.33%), and leaves prefill within 0.1%.
+The packed planes add 3.56 GiB. Exact-head and full test evidence is in the
+[SP07 roadmap result](docs/DGX-SPARK.md#sp07-completed-packed-dense-q8-decode--october-13-2026).
+SP08 adds separately admitted packed joint Q8 decode views for GDN and QSA.
+At C1/8K/TG256, the same-binary original-model comparison keeps all output
+IDs identical, changes median decode 10.309→11.441 tok/s (+10.98%) and leaves
+prefill within 0.04%; the sidecars add 1.92 GiB. Selected decode fusion uses
+this path by default; `--packed-joint-decode off` retains the raw diagnostic.
+[SP08 result](docs/PROGRESS.md#sp08-closed-packed-joint-gdnqsa-decode--october-13-2026).
+An SP10 M1/N1 native F32/F16 candidate passes isolated numerical checks and
+reduces paired F32 operator time 7.34→2.10 ms per 512 calls. In the original
+8K/C1 model comparison it raises decode 11.441→11.685 tok/s (+2.13%) with
+identical generated IDs. A later exact-order N4/K10240 F16 decode route keeps
+all 256 generated IDs identical in three paired original-model trials and
+raises median decode 11.482→12.428 tok/s (+8.24%). Prefill retains the prior
+kernel. Other HC/native shapes remain under qualification; see the
+[SP10 comparison](docs/PROGRESS.md#ds4-shared-kernel-comparison-q2-decode-gap--october-13-2026).
+The subsequent [direct DS4 decode import](docs/PROGRESS.md#direct-ds4-native-decode-import--october-13-2026)
+selects vector/split8 N4 and fused HC F16/Q8 up/mix, with their MIT source
+and license retained. Numerical checks pass; the matched synthetic-ID
+8K/C1/TG256 comparison improves median decode 12.570→13.350 tok/s (+6.20%),
+with prefill 1021.094→1020.935 tok/s. Generated IDs differ; natural-language
+quality remains open. Greedy token differences alone do not reject a kernel.
+The subsequent [DS4 routed-expert import](docs/PROGRESS.md#direct-ds4-routed-expert-decode-import--october-13-2026)
+selects `moe_mv` for C1 IQ2/Q2 and shared-Q8 decode, preserving the original
+or losslessly packed weight values. Fixed-route numerical checks pass;
+the matched all-feature 8K/chunk2048/TG256 comparison improves median decode
+13.351→18.693 tok/s (+40.01%), with prefill1019.305→1020.556 tok/s.
+Generated IDs differ; broader model quality remains open.
+The [complete chunk2048 prefill comparison](docs/PROGRESS.md#complete-ds4-moe-prefill-comparison-at-chunk2048--october-13-2026)
+tests gate/up, down and shared Q8 together with all compatible features.
+The [HC prefill import](docs/PROGRESS.md#sp11-closed-direct-ds4-hc-prefill-selected--october-13-2026)
+is automatic for native F16: fixed2048-token prompt/chunk PP improves1008→1109
+tok/s (+9.98%), with TG19.72 tok/s and unchanged decode dispatch. The slower
+DS4 TF32 fallback stays unselected. Peak optimization now uses only fixed2K;
+longer-context work is deferred, and text quality remains a separate gate.
+The [native DS4 projection import](docs/PROGRESS.md#direct-ds4-native-projection-import-qualified--october-13-2026)
+selects original F16/F32 decode for HC-down, router and GDN rates. The complete
+8K/chunk2048 comparison reaches19.29 TG versus18.84, with PP stable near1020;
+synthetic timing inputs do not establish natural-language quality.
+The [direct dense-Q8 import](docs/PROGRESS.md#direct-ds4-dense-q8-import-qualified--october-13-2026)
+passes numerical/graph checks and selects DS4 on measured shapes; joined
+inputs/head retain faster Spark kernels. The output projection drops
+4.449→4.114 GPU ms/token, but the complete 8K/chunk2048 comparison shows
+no overall gain: PP1019.408→1019.532, TG18.844→18.715 tok/s. Using the direct DS4 MoE path for prefill reduces median PP1020.772→166.052 tok/s;
+the selected implementation therefore keeps Spark prefill and DS4 decode.
+SP12's original Q8→FP8 staging now passes a 32,768-byte fragment and
+512-scale GPU check plus 2,176 activation bytes and 17 row scales; operator,
+logit and text quality remain to be tested.
+The shared Q8 expert can now join routed gate/up/SwiGLU and down with
+`--shared-experts separate|prefill|decode|both` (default `separate`). Prefill
+and decode are independent candidates; enabling one never enables the other.
+Component/functional qualification is tracked in the progress document;
+the completed 8K comparison observes635.365/7.621 PP/TG token/s with separate
+shared experts, and635.659/7.965 with decode-only fusion (+4.51% TG).
+Prefill-only fusion observes633.060 PP token/s (−0.36%), so the selected
+performance candidate is `--shared-experts decode`, preserving separate prefill.
+These are three-measurement medians after one warmup, actual8192 prompt tokens,
+capacity262144 and255 timed decode calls from256 outputs. Changed cross-arm
+greedy outputs, sequential arm order and missing reference-quality/long-context
+acceptance limit the conclusion; the default remains separate.
+See [complete samples and phase graph](docs/PROGRESS.md#dgx-spark-antirez-qwen38-path--october-12-2026).
+The recurrent
+GDN branch binds source-typed projections around the shared CUDA
+GDN chain, and a single-branch HC write-back is available for recurrent outputs.
+The recurrent layer entry point composes HC, GDN, write-back and FFN for the 36
+recurrent layers. The QSA branch composes five original Q8_0 projections,
+BF16 row packing, bounded prompt windows, compact attention partials and the
+Q8_0 output projection for the 12 attention layers. Its C17 layer entry point
+adds HC readout, guarded attention HC write-back and the complete FFN subgraph
+under one sticky device status. The metadata-ordered 48-layer scheduler now
+inserts PLE at its declared layer; the C17 forward composition performs direct
+Q8_0/F16/BF16/F32 embedding lookup, decoder submission and final no-injection
+HC/vocabulary projection. It still requires pre-bound per-layer workspaces and
+caller-owned row-ID, pinned-output and scratch buffers for the active-state PLE
+stage, which plans physical IDs and submits the bounded SSD gather. Its result
+binder checks the active state generation before connecting staged rows to the
+forward descriptor. The workspace arena reserves the device WORDS plane through
+PLE consumption. A transactional binder maps original typed GGUF views into all
+48 HC/GDN/QSA/MoE descriptors plus PLE Q8_0 key/value and BF16 convolution
+weights before submission. The forward queues an OR of embedding, PLE,
+recurrent GDN, MoE and QSA gate status words into one completion word. Model
+startup classifies TensorFold cscale and binds derived F32 gamma values for HC,
+QSA and PLE while retaining raw GGUF weights. A C17 runtime now owns active
+hybrid-state windows, cache admission/commit, graph storage, reusable workspace
+and asynchronous SSD PLE gathering, and exposes committed final logits to its
+caller. Decode reuses immutable weight descriptors prepared at startup; the
+workspace owner reuses its validated private layout while checking every
+buffer lookup. State/cache/loan checks remain per window. The
+`synapse-lie-bench --backend antirez-q2` source now drives that
+runtime with pre-tokenized physical IDs, defaults to 256K context, 2K prefill
+chunks and 256 greedy outputs, and writes PP/TTFT/decode measurements as JSONL.
+`--gdn-projection separate|prefill|decode|both` independently selects the
+concatenated typed GDN input projection (default separate). The new path
+loads adjacent raw qkv/z/b/a views into one owning allocation. The actual Q8/F32
+model uses two typed projections plus pack; homogeneous Q8 needs one projection.
+Host contracts, eight mixed/homogeneous GPU shapes and original-model functional
+execution pass. Fusion changes greedy output; reference-quality and independent
+phase performance acceptance remain open.
+
+Native multi-request QSA now binds the original Q8 projections to the Spark
+AttnStep storage/controller, with per-slot cache/position loans and full
+preflight before submission. Native Q8/F32 GDN projections now bind around the
+Spark retained pending-cycle owner, including accepted-prefix convolution.
+Focused host composition and ASan/UBSan checks pass. These adapters have not
+been compiled or run on the GPU; the MultiDecoder controller, request
+prefix/memory policy and complete sampling binding remain in progress.
+
+`--qsa-projection separate|prefill|decode|both` independently selects the
+new original-Q8 packed attention input path (default separate). It replaces
+five projections plus pack with one projection, without converting weights.
+Host contracts pass; CUDA/model and phase-performance qualification are pending.
+
+`--ple-read-ahead on|off` controls the new next-chunk PLE futures (default on).
+The runtime forecasts exact physical rows before the current gather, retains
+four pinned output/scratch slots, and reuses Spark's depth-two cache and separate
+future/direct lanes. Host ownership/EOS fixtures pass; original-model GPU and
+performance acceptance are pending. `off` retains the preceding gather path.
+
+The direct Antirez Q2 benchmark also accepts `--sessions 2..16`. It repeats the
+physical-token prompt across independent States, prefills those States serially,
+then runs collective decode with per-slot GPU sampling. `--temperature`,
+`--top-k`, `--top-p`, `--min-p` and `--seed` select the shared sampler profile;
+temperature zero retains the GPU argmax path by default. JSONL records the
+profile, aggregate token counts and session-major outputs. This exercises the
+current cohort runtime from the direct client; it does not enable HTTP batching
+or claim GPU performance until the updated CUDA client is built and qualified.
+
+`--io-workers 1..64` controls SSD PLE read participants (default4;64 selects
+the native Spark profile and16 the source fallback). With read-ahead enabled,
+maximum total I/O threads is N+1: two dispatchers and N-1 shared gather helpers.
+With it disabled, the FIFO worker and N-1 precreated helpers total N. Numerical
+submission remains on one owner. Pools are fixed per runtime/trial and reused
+across its tokens; stacks, keys and staging are charged before model allocation.
+Plan/trial records expose participants, maximum threads and requested stacks;
+read-ahead trials also expose cache hits/misses/duplicates. The earlier matched8K
+comparison found no gain for64 on repeated IDs, so4 remains default. This reader
+is independent of optional SSD KV persistence.
+The physical-token client requires no tokenizer; MTP and vision are not bound.
+Greedy sampling uses the original BF16 GPU
+argmax and reads back only its winning index. Strict host syntax and CMake
+configuration pass. The earlier CUDA client builds on DGX Spark and accepts the
+Q2 checkpoint's header metadata; its `--plan-only` mode validates memory
+geometry without loading weight payloads. Qwen metadata admission now passes
+through a shared borrowed C17 contract before the Q2 tensor catalogue binds
+weights; the catalog still enforces the checkpoint's exact context, predictor,
+RoPE, attention schedule and PLE table profile. Full-model Q2 forwards now run
+on Spark at 2K/32, 8K/32 and 64K/1 input/output sizes, including a 64K prompt
+with 256K cache capacity. These are single samples, so numerical parity,
+quality and stable comparative PP/TG performance remain unqualified; HTTP
+integration also remains open. `make spark` compiles targets only; it does not
+run a model or build the HTTP server.
 
 ## Run
 
@@ -239,6 +635,9 @@ automatic cancellation requires explicit `--loop-detection stop`.
 
 Use `--debug-pipeline` for prefill call sizes, cache work and waits, or
 `--diagnostics` for API counters without additional stdout logging.
+For reproducible empty-answer investigations, the optional
+[`--debug-request-dir`](docs/guides/USAGE.md#request-replay-diagnostics) retains
+request bodies and the core's physical token IDs in a private directory.
 
 `--prefill-chunk N` selects up to 32,768 prompt tokens per call. Reserve a larger
 `--prefill-capacity N` at startup to change the chunk live through the shared
@@ -273,3 +672,26 @@ the build, platform, model format and command used.
 Maintained by [Synapse Linux](https://github.com/synapse-linux).
 First-party code is [MIT licensed](LICENSE); bundled and linked components retain
 [their own licenses and attribution](third_party/README.md).
+
+### CUDA Qwen core binding status
+
+With `LIE_CUDA_KERNELS=ON` and `LIE_CORE_ONLY=OFF`, the existing HTTP server
+and general benchmark link the same owned C17 Qwen executor. Admission, loaded
+resources and numerical runtime are shared components; HTTP contains no model
+forward. This composition is under qualification, not a deployed endpoint.
+The initial binding admits one active sequence, native RoPE and KV8. It supports
+Qwen GGUF text/chat tokenization, greedy and temperature/top-k/top-p/min-p GPU
+sampling, EOS and cancellation. Prefix snapshots, constrained grammar,
+penalties/logprobs, MTP and vision are not yet bound. The original benchmark
+path remains available as `synapse-lie-kernel-bench` in the full composition.
+See `docs/PROGRESS.md` for build/test status and remaining serving work.
+
+<!-- HC phase dispatch development status -->
+The Spark Qwen4Exp HC writeback selector now carries the explicit inference
+phase: the selected small-row optimization applies to decode, while short
+prefill tails retain their prefill path. This revision is host-contract checked;
+CUDA qualification remains pending. See [development progress](docs/PROGRESS.md).
+
+The DS4 HC F16-to-Q8 derived-weight path is now connected to startup ownership
+and phase-specific HC consumers as an internal, disabled diagnostic. CUDA
+numerical and model acceptance remain pending; it does not modify the GGUF.

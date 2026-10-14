@@ -1,0 +1,66 @@
+{
+  "adaptations": [
+    "C17 scalar/function names",
+    "C branch hint and scalar swap facade",
+    "caller preadmitted scratch replaces realloc/free without changing merge decisions"
+  ],
+  "generated_sha256": "3ddad4adb69e301d528f1034bc6dcbb15795be0c432faa4581e80e0266ca103f",
+  "license": "BSD-3-Clause",
+  "numpy_runtime_dependency": false,
+  "numpy_tag": "v2.4.3",
+  "original_definitions_sha256": {
+    "acount_run_": "c8444820d74d9095a7fa013dfdaa9e895de97173f24a2b51d99be5619620e4bc",
+    "aforce_collapse_": "e183f44649e312858918835d9e3ec44e22ad08d7aaeeb614e58f08af7f42c813",
+    "afound_new_run_": "cfb30057014b4dfc73aff7c42ddb29bb94be42daa627f742618cf5c7b0080919",
+    "agallop_left_": "e393bdc808d8a4d11424367e8f4562288d929c6484396e95b6d2bccfb25f6767",
+    "agallop_right_": "746da73f4da3178211ea070418ea72d5fc0b28266f4cca22dd1e514745a3d2c0",
+    "amerge_at_": "7213da546416df408bef5b566fc00e5f023c9b2975ae28395c08738815a9a1a6",
+    "amerge_left_": "c2fb0a8ac80994b0718b2020902ccdc0ddf2a18d486204bed94ca9c2d127f09e",
+    "amerge_right_": "180c2524268a2697ae31c5417c3d318b984192630e907396d0d1356c1e6582cd",
+    "atimsort_": "dbe00d859a57b3bf24f533f66e076c153b3d1f638ef559efc3b52f1a51274e52",
+    "compute_min_run": "794aeb04bcf0f722cef05650af9cdd10af2ba11284f81e077e6916928acc7196",
+    "powerloop": "093a11ced41301845bc5331af2b815a90ac784d3a8309888b0051742e8ee799d"
+  },
+  "raw_source_sha256": {
+    "LICENSE.txt": {
+      "bytes": 1543,
+      "sha256": "1be1df33863f97a7bc1c4d67980bd6c69c9a6fef0a5ee76e6ad6cb91e56e8491",
+      "url": "https://raw.githubusercontent.com/numpy/numpy/v2.4.3/LICENSE.txt"
+    },
+    "numpy/_core/src/common/numpy_tag.h": {
+      "bytes": 7380,
+      "sha256": "d6f4b1fc9d41dcabddb631e6df453c16b9d7d4e2402c3701d4762dfeab0e980e",
+      "url": "https://raw.githubusercontent.com/numpy/numpy/v2.4.3/numpy/_core/src/common/numpy_tag.h"
+    },
+    "numpy/_core/src/multiarray/arraytypes.c.src": {
+      "bytes": 132777,
+      "sha256": "b866d807d45835771e72b2104e1c5e836b79f49c5dd975fae8a9bd2eab5c2aa5",
+      "url": "https://raw.githubusercontent.com/numpy/numpy/v2.4.3/numpy/_core/src/multiarray/arraytypes.c.src"
+    },
+    "numpy/_core/src/multiarray/item_selection.c": {
+      "bytes": 104508,
+      "sha256": "f3310a7dd552ed5add1b1c76f02883e9c6ee2304c812b731118369943d94bb09",
+      "url": "https://raw.githubusercontent.com/numpy/numpy/v2.4.3/numpy/_core/src/multiarray/item_selection.c"
+    },
+    "numpy/_core/src/npysort/npysort_common.h": {
+      "bytes": 8719,
+      "sha256": "d65509483df65b8c7b19f929625b03300ffa53a64be2f6de322486c5c0727ba3",
+      "url": "https://raw.githubusercontent.com/numpy/numpy/v2.4.3/numpy/_core/src/npysort/npysort_common.h"
+    },
+    "numpy/_core/src/npysort/radixsort.cpp": {
+      "bytes": 8810,
+      "sha256": "6e623ab6328740e5f70dc52480ce1205d0d38063211ec2a54dcf7f56df8565a8",
+      "url": "https://raw.githubusercontent.com/numpy/numpy/v2.4.3/numpy/_core/src/npysort/radixsort.cpp"
+    },
+    "numpy/_core/src/npysort/timsort.cpp": {
+      "bytes": 70762,
+      "sha256": "51da4f5000c8958e3c11d4fa85872a9fa03c455be92c50c1b8c6401cc2b5bf27",
+      "url": "https://raw.githubusercontent.com/numpy/numpy/v2.4.3/numpy/_core/src/npysort/timsort.cpp"
+    }
+  },
+  "schema": "synapse.lie.numpy-stable-sampling-sort.v1",
+  "sorts": [
+    "I64 ID key first",
+    "F32 negative-value key second"
+  ]
+}

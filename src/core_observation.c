@@ -102,6 +102,15 @@ lie_status lie_job_output_tokens(lie_job *j, int32_t *out, size_t cap, size_t *n
 void lie_core_snapshot(lie_core *w, lie_core_info *out) {
     pthread_mutex_lock(&w->gate); *out=w->info; pthread_mutex_unlock(&w->gate);
 }
+lie_status lie_core_preparation_snapshot(lie_core *w, lie_preparation_info *out,
+    lie_error *e) {
+    if(!w||!out||out->abi_version!=LIE_PREPARATION_INFO_ABI||out->struct_bytes!=sizeof(*out)){
+        if(e)snprintf(e->message,sizeof(e->message),"invalid preparation snapshot");
+        return LIE_INVALID;
+    }
+    pthread_mutex_lock(&w->gate);*out=w->preparation_info;pthread_mutex_unlock(&w->gate);
+    return LIE_OK;
+}
 lie_status lie_core_attention_dispatch_snapshot(lie_core *w,
     lie_attention_dispatch_info *out,lie_error *e) {
     if(!w||!out||out->abi_version!=LIE_ATTENTION_DISPATCH_ABI||out->struct_bytes!=sizeof(*out)){

@@ -1,0 +1,175 @@
+{
+  "schema": "synapse-lie.sp01-sp06-integrated-analysis.v1",
+  "run_id": "qwen38-sp01-sp06-integrated-20261013-r1",
+  "source_archive_sha256": "a27c830f5fdf54b0732174090255dc9d7fdea35a24fa888457d7d1c71f120fbe",
+  "source_files_verified": 11236,
+  "binary_sha256": "2850fd67cbce4d1e5fba3d74258aee016107833e669af6e36e4f6104c6c89bfe",
+  "context_capacity": 262144,
+  "physical_prompt_tokens": 8192,
+  "chunk": 2048,
+  "output_tokens": 256,
+  "kv_bits": 8,
+  "sessions": 1,
+  "warmups": 1,
+  "measured_trials": 3,
+  "all_compatible_features": [
+    "packed IQ2/Q2 prefill",
+    "grouped decode",
+    "shared/GDN/QSA fusion both phases",
+    "FP8 prefill 4096 MiB",
+    "KV8",
+    "PLE read-ahead",
+    "64 I/O workers"
+  ],
+  "arms_differ_only_in_packed_expert_decode": "off versus both",
+  "all_output_tokens_identical": true,
+  "model_results": {
+    "baseline": {
+      "prefill_tps": [
+        887.772491,
+        887.701274,
+        887.519615
+      ],
+      "decode_tps": [
+        8.044477,
+        8.114085,
+        8.124553
+      ],
+      "prefill_median_tps": 887.701274,
+      "decode_median_tps": 8.114085,
+      "tokens_sha256": "9d196cb681870ae2836ceb38420a4dc70b7c9feb09f34033c690c8358cd3152f",
+      "packed_prefill_enqueues_per_trial": 192,
+      "packed_decode_direct_enqueues_per_trial": 0,
+      "packed_decode_capture_enqueues_per_trial": 0
+    },
+    "candidate": {
+      "prefill_tps": [
+        888.193965,
+        888.518674,
+        887.717001
+      ],
+      "decode_tps": [
+        9.158391,
+        9.119696,
+        9.119909
+      ],
+      "prefill_median_tps": 888.193965,
+      "decode_median_tps": 9.119909,
+      "tokens_sha256": "dd57f56fa72b52966991e7675e4b808e16d18bc0fbc79f7db362356c864fb6cb",
+      "packed_prefill_enqueues_per_trial": 192,
+      "packed_decode_direct_enqueues_per_trial": 96,
+      "packed_decode_capture_enqueues_per_trial": 96
+    },
+    "prefill_change_percent": 0.05550189173211262,
+    "decode_change_percent": 12.396024936884453
+  },
+  "fixed_route_profile_run_id": "qwen38-sp06-fixed-route-profile-20261013-r1",
+  "fixed_route_binary_sha256": "076aa84f41132959df4e0dc348a9f9562f69d93b8c53784a6f6546fa7dc3b0cf",
+  "fixed_route_kernel_pairs": {
+    "q2_direct": {
+      "matches": [
+        {
+          "grid_x": 132,
+          "raw_ms": 0.128067,
+          "packed_ms": 0.082594
+        },
+        {
+          "grid_x": 132,
+          "raw_ms": 0.129347,
+          "packed_ms": 0.051841
+        },
+        {
+          "grid_x": 132,
+          "raw_ms": 0.126787,
+          "packed_ms": 0.051329
+        },
+        {
+          "grid_x": 132,
+          "raw_ms": 0.130051,
+          "packed_ms": 0.051714
+        }
+      ],
+      "raw_median_ms": 0.128707,
+      "packed_median_ms": 0.051777500000000004,
+      "change_percent": -59.771030324690955
+    },
+    "q2_grouped": {
+      "matches": [
+        {
+          "grid_x": 1,
+          "raw_ms": 1.352833,
+          "packed_ms": 0.832468
+        },
+        {
+          "grid_x": 1,
+          "raw_ms": 1.350209,
+          "packed_ms": 0.615567
+        },
+        {
+          "grid_x": 1,
+          "raw_ms": 1.344801,
+          "packed_ms": 0.614191
+        },
+        {
+          "grid_x": 1,
+          "raw_ms": 1.346112,
+          "packed_ms": 0.615631
+        }
+      ],
+      "raw_median_ms": 1.3481605,
+      "packed_median_ms": 0.615599,
+      "change_percent": -54.33785517377196
+    },
+    "iq2_gate_up_direct": {
+      "matches": [
+        {
+          "grid_x": 3575,
+          "raw_ms": 13.297987,
+          "packed_ms": 10.397021
+        },
+        {
+          "grid_x": 3575,
+          "raw_ms": 11.867233,
+          "packed_ms": 10.363516
+        }
+      ],
+      "raw_median_ms": 12.582609999999999,
+      "packed_median_ms": 10.3802685,
+      "change_percent": -17.503057791666432
+    },
+    "iq2_gate_up_grouped": {
+      "matches": [
+        {
+          "grid_x": 2,
+          "raw_ms": 51.323297,
+          "packed_ms": 49.224302
+        },
+        {
+          "grid_x": 2,
+          "raw_ms": 50.926135,
+          "packed_ms": 44.854755
+        }
+      ],
+      "raw_median_ms": 51.124716,
+      "packed_median_ms": 47.0395285,
+      "change_percent": -7.990631185119923
+    }
+  },
+  "window_exits": {
+    "build_exit": 0,
+    "operator_exit": 0,
+    "resource_exit": 0,
+    "baseline_exit": 0,
+    "candidate_exit": 0
+  },
+  "fixed_route_profile_exit": 0,
+  "independent_closure": {
+    "integrated": "e7b36b98fd969d5aa15c03bd86dd55d146909cae36f68680fb6affc13ef0c14d",
+    "fixed_route": "1f372d9a02cc2de5cff7832b950cdf95fdb76f57a3d21570e2146e5df4a19ed7"
+  },
+  "limitations": [
+    "One 8K physical prompt at C1, not a long-context result",
+    "FP8 output quality and automatic default selection remain SP12 and SP16/17",
+    "Nsight operator durations are diagnostic and are not uninstrumented model throughput"
+  ]
+}

@@ -1,0 +1,44 @@
+[0/1] Re-running CMake...
+-- summary of build options:
+    Install prefix:  /usr/local
+    Target system:   Linux
+    Compiler:
+      C compiler:    /usr/bin/cc (GNU)
+      CFLAGS:         
+
+-- clang-tidy found: /usr/bin/clang-tidy
+-- Configuring done (0.3s)
+-- Generating done (0.1s)
+-- Build files have been written to: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/qwen38-antirez-dgxspark/build/sp17-host-asan
+[1/33] Building C object CMakeFiles/lie_cuda_ds4_q4_contract.dir/src/cuda_ds4_q4_decode_contract.c.o
+[2/33] Building C object CMakeFiles/test-ds4-dense-prefill-contract.dir/tests/test_ds4_dense_prefill_contract.c.o
+[3/33] Linking C static library liblie_cuda_ds4_q4_contract.a
+[4/33] Building C object CMakeFiles/test-qwen4exp-workspace-bind-ds4.dir/src/cuda_qwen4exp_workspace.c.o
+[5/33] Building C object CMakeFiles/lie_cuda_q8_0_mm_contract.dir/src/cuda_q8_0_mm_contract.c.o
+[6/33] Building C object CMakeFiles/test-qwen4exp-native-dense-contract.dir/src/cuda_qwen4exp_linear.c.o
+[7/33] Building C object CMakeFiles/lie_qwen4exp_expert_pack.dir/src/qwen4exp_expert_pack.c.o
+[8/33] Building C object CMakeFiles/test-qwen4exp-workspace-bind-ds4.dir/src/cuda_q8_0_mm_contract.c.o
+[9/33] Building C object CMakeFiles/test-ds4-dense-bridge.dir/src/cuda_qwen4exp_linear.c.o
+[10/33] Building C object CMakeFiles/lie_cuda_ds4_dense_contract.dir/src/cuda_ds4_dense_prefill_contract.c.o
+[11/33] Building C object CMakeFiles/test-qwen4exp-native-dense-contract.dir/src/cuda_q8_0_mm_contract.c.o
+[12/33] Linking C static library liblie_cuda_q8_0_mm_contract.a
+[13/33] Building C object CMakeFiles/test-qwen4exp-workspace-bind.dir/src/cuda_qwen4exp_workspace.c.o
+[14/33] Building C object CMakeFiles/test-qwen4exp-workspace-bind.dir/src/cuda_q8_0_mm_contract.c.o
+[15/33] Building C object CMakeFiles/test-ds4-dense-bridge.dir/src/cuda_q8_0_mm_contract.c.o
+[16/33] Linking C static library liblie_qwen4exp_expert_pack.a
+[17/33] Linking C static library liblie_cuda_ds4_dense_contract.a
+[18/33] Building C object CMakeFiles/test-ds4-dense-bridge.dir/tests/test_ds4_dense_bridge.c.o
+[19/33] Building C object CMakeFiles/test-qwen4exp-native-dense-contract.dir/tests/test_qwen4exp_native_dense_contract.c.o
+[20/33] Linking C executable test-ds4-dense-prefill-contract
+[21/33] Linking C executable test-ds4-dense-bridge
+[22/33] Linking C executable test-qwen4exp-native-dense-contract
+[23/33] Building C object CMakeFiles/test-qwen4exp-workspace-bind.dir/tests/test_qwen4exp_workspace_bind.c.o
+[24/33] Building C object CMakeFiles/test-qwen4exp-workspace-bind-ds4.dir/tests/test_qwen4exp_workspace_bind.c.o
+[25/33] Building C object CMakeFiles/test-qwen4exp-workspace-bind-ds4.dir/src/cuda_qwen4exp_workspace_bind.c.o
+[26/33] Linking C executable test-qwen4exp-workspace-bind-ds4
+[27/33] Building C object CMakeFiles/test-qwen4exp-workspace-bind.dir/src/cuda_qwen4exp_workspace_bind.c.o
+[28/33] Linking C executable test-qwen4exp-workspace-bind
+[29/33] Building C object CMakeFiles/test-qwen4exp-hc-q8-owner.dir/tests/test_qwen4exp_hc_q8_owner.c.o
+[30/33] Linking C executable test-qwen4exp-hc-q8-owner
+[31/33] Building C object CMakeFiles/test-qwen4exp-weight-bundles.dir/tests/test_qwen4exp_weight_bundles.c.o
+[32/33] Linking C executable test-qwen4exp-weight-bundles

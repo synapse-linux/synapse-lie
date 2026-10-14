@@ -1,0 +1,102 @@
+{
+  "schema": "synapse-lie.native-original-long-context.v1",
+  "date": "2026-10-08",
+  "source_commit": "12692f388c26d19a4003c4739d02a5ef53f7d064",
+  "binary_sha256": "ad995f910848fe8edec1af1492dfa133264f1080fcc2402cb452ca9fa1cd3d95",
+  "evidence": "evidence/native-original-530a5a66-r1/r20",
+  "scope": "First matched physical65536 AR C1 original/native request after the integrated native port. One request per engine, complete2048 IDs compared. Not repeated performance, full-logit/State identity or task-quality acceptance.",
+  "physical_prompt_tokens": 65536,
+  "requested_output_limit": 2048,
+  "actual_output_tokens": 2048,
+  "logical_context": 262144,
+  "chunk": 2048,
+  "kv_bits": 8,
+  "concurrency": 1,
+  "mtp_depth": 0,
+  "vision": false,
+  "request_graph_replay": false,
+  "prefix_policy": "fresh",
+  "temperature": 1,
+  "top_k": 20,
+  "top_p": 0.95,
+  "seed": 1234,
+  "input": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/tensorfold-v061-c-entry-r3/inputs/context_65536_t0.tokens",
+    "tokens": 65536,
+    "packed_i32_le_sha256": "5ebc5900da3c5d41da2ddc6108ad469873c04290606ebe20ea96947150bd4c4f",
+    "file_sha256": "557ecc3f757d20c7bc82831d9f9fc65fcead63255faa41121b6acced75cb811b",
+    "rendered_sha256": "72c9260e93d27aeb5ec2c820de0d3a9c8074ce851b511439a0c773486f98709b",
+    "name": "context_65536_t0"
+  },
+  "order": [
+    "native",
+    "original"
+  ],
+  "original_new_reference_reason": "Previously retained64k C-entry controls used MTP6 and cannot serve as an AR/depth0 performance control. The original8k control is still reused for8k.",
+  "original_identity": {
+    "source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+    "recipe_pin": "4c0dea8ebe93a1d445d6a716b5a38995ff6e9362",
+    "context": 262144,
+    "cache_slots": 262145,
+    "slots": 1,
+    "depth": 0,
+    "vision": false,
+    "kv": "int8",
+    "prefill_rows": 2048
+  },
+  "original_module_hashes_equal_retained_8k": true,
+  "original_modules_sha256": "273abc2587dce5b7ea22fa9d57c5c36e6a5c41a1baa6d2f243e72053cd74edb1",
+  "native": {
+    "reported_load_s": 32.578077044,
+    "reported_setup_s": 1.176431569,
+    "prefill_s_raw": 27.228045516,
+    "decode_s_raw": 72.317605242,
+    "prefill_tps": 2406.9300149174906,
+    "inter_output_tps": 28.30569393372502,
+    "ttft_s": 27.414601987,
+    "output_sha256": "3c77b3379a2544300b3085cb5191657da79454cd3a5dd47b586bfb27b77fb21a",
+    "exit_code": 0
+  },
+  "original": {
+    "reported_load_s": 16.67326848,
+    "prefill_s_reported": 25.8713,
+    "decode_s_reported": 64.8066,
+    "inter_output_s": 64.806589366,
+    "prefill_tps": 2533.1544993873517,
+    "inter_output_tps": 31.586294233745527,
+    "ttft_s": 26.051278856,
+    "upstream_stats": {
+      "prefill_s": 25.8713,
+      "cached": 0,
+      "drafts": false,
+      "decode_s": 64.8066,
+      "rounds": 2047,
+      "decode_tps": 31.59
+    },
+    "output_sha256": "9a29e61fc718824fb8f2b92621218493ac01ab55d2c28912836ff290e56ffa35",
+    "exit_code": 0
+  },
+  "deltas_percent": {
+    "prefill": -4.982897194008052,
+    "decode": -10.386151271001731
+  },
+  "all2048_ids_equal": true,
+  "full_logits_observed": false,
+  "measurement_limits": [
+    "One native-first pair with uncontrolled OS page cache; no repeated performance or causal speedup attribution.",
+    "Original prefill time is reported at four decimal places; native prefill preserves its raw timing.",
+    "Reported loading/setup windows are retained as emitted by each entry. These values are not a matched cold/warm loading qualification.",
+    "Original and native use the same prepared token input. This occupied-context tutorial workload is distinct from the upstream MTP63/96tok/s headline workloads."
+  ],
+  "controller_exit_code": 0,
+  "errors": [],
+  "closure": {
+    "lease_free": true,
+    "lease": [
+      66306,
+      35395086
+    ],
+    "clients": "",
+    "owned_identities_live": []
+  }
+}

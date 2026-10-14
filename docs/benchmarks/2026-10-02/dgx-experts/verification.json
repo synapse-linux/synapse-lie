@@ -1,0 +1,1757 @@
+{
+  "schema": "synapse-lie.dgx-experts-qualification.v1",
+  "scope": "Native GB10 group32 MoE operators; selected original-weight slices; NOT FULL MODEL / NOT PERFORMANCE",
+  "source_parent_commit": "d24ac51",
+  "source_manifest": {
+    "CMakeLists.txt": "90ad2a21537e959580dd9781327bbfd4c273674dc307bd242b9e70d943ca1e40",
+    "CMakePresets.json": "ecb32be0a18e3d24e776f46875e66e33365ab79cf838fe7b9823a10c8127e58b",
+    "LICENSE": "7ea461cf01583ff889f2c0705702f4e97bc1751fd96d5381895754638dc1263d",
+    "cmake/LiePlatform.cmake": "f3ddd06c930bfe8bc0958cc4df8921b1dba3cd7474a65554e47751f13bc67d15",
+    "cmake/gufo-runtime/CMakeLists.txt": "0e61c0be387b84998d548427b554616227291699f7f42a53a369f5bae877699a",
+    "include/lie/chat.h": "be84f7685ea0e6e0323c8b953abb9f7ac1b547c004a552ded638fcc109ce17cb",
+    "include/lie/core.h": "3e7be849ede29ab5578dc4277b8ac5e043c88b948b0eb94869602a6653fd92f6",
+    "include/lie/cuda_experts.h": "b69d33be50d24b10d6fb50157120c5efe94cf53429aba93ea150b69f78a18de8",
+    "include/lie/cuda_qmm.h": "7a938bd1250e46d170661a1c19c8e0bc138735f2c68817ba7c4349ce528a1c4e",
+    "include/lie/executor.h": "b899e6d8334c466adb81bc5bbe6bd3c3696c32cce25046f57ddda828527ddfb7",
+    "include/lie/flow.h": "1cd547bf3d553d2b4ecf4edb428728fc0f68661506a8609253ae0154ece4afc5",
+    "include/lie/inference.h": "bf3a10a914f2f499586a8ab58a8d71ea06f0add4a19b773bebb38c59b5718b5c",
+    "include/lie/metrics.h": "9140e38d94f25b3dae4584da15ebf70adc060cdbc0638f0194baa1fbd2e692ba",
+    "include/lie/prometheus.h": "5a113cc99376dcf9c5d7540b5424cb48f315dc1cd5b59e58f5227d60c5ca272a",
+    "include/lie/qwen_mlx.h": "c175d17e5b82a45958c49ae02cf0dfedf6b2af1553474d19f1826df02b9f9dd4",
+    "include/lie/qwen_state.h": "193d29e270e2d39437e213fe75aad345eeeb21de50618e73aa537e73e5b569ae",
+    "include/lie/responses.h": "08a1aa5cb03fb1607cb41c2cdc400e730d4cae6176993a1256a220e328750643",
+    "include/lie/state.h": "db7f2b956025dabf1e723ea7426c54f435056fa03788bafdd91762d4aa54da47",
+    "include/lie/text.h": "0bc8e7bbf0aeff85ddc9632963fab4e88e94fc34a8789f406b85d0b53d9e806b",
+    "include/lie/tools.h": "493ba51cf04e8e18d173de0e30545a4c3fe1a47db0d2b0ce57a4f08016398316",
+    "include/lie/weights.h": "3ae6c00d6df9a601854a5c78cf2eb92e4e1f40e1111ede59e3913902622edec5",
+    "include/lie/wire.h": "63dc3cba8d66150ed338411045c1cfa72deb49f271cff023c22648a1397bc005",
+    "include/lie/worker.h": "49839ba31e97d278f25a5a3bc616aa176d04875363be61e30c600dfede5ac1ef",
+    "kernels/cuda/experts.cu": "1b936cebb1a987447d27d4f3015c58438946c52c66648603371659cdb305a661",
+    "kernels/cuda/experts.cuh": "970024d4380570c3d091883e0ef1b90e761aee340319f43a302f7096cdeb618a",
+    "kernels/cuda/experts_api.cu": "55408c711070faa50da612044aec5529e950d2f257be71d0ff6ecf8e21f29898",
+    "kernels/cuda/experts_internal.cuh": "b8a1f0cf0c29b732d8c9767f73ccb91fd0e2281958a3e3f5e5ca74041e5a1f1f",
+    "kernels/cuda/experts_prefill.cu": "4b2b909b6ccd8297175c867e019ad1ccc780f44360bd041d3b495fff12aa32a5",
+    "kernels/cuda/qmm_api.cu": "18319938d156034e98621d5591f6231b6426733df6747ad68eac905ebc3ab577",
+    "kernels/cuda/qmm_decode.cu": "c4f10bfdc6447b9c50ffd22cb30bc5862e5d00b2fdb3e6d3ef2cc0379a6b8384",
+    "kernels/cuda/qmm_frag.cuh": "16c37727edab718f268e3991f59211b1b93cc6cb024cc3e08977506bc8a43d45",
+    "kernels/cuda/qmm_internal.cuh": "66347240ef7584e45e0539bafb5057cda60d127a4def6c9ec9202aa82bcfa427",
+    "kernels/cuda/qmm_prefill.cu": "f8e45ef98db70907e99aecc72b72666a067ca0d476a5038df25de0bd30c4c266",
+    "src/affine4.c": "74dfa310ccd5e1a720d57d986a4777c3ad5d17201cd3f2455f3d771b914ea866",
+    "src/chat.c": "df077445a40abacfbfc8a643285029981d6b17201d2fa51a1aef2c49e1830102",
+    "src/chat_tools.c": "3db1abdd27a65ea86fdddde8f456fd9faf95636fb6b5cc4d0fa7db69cbd8eecd",
+    "src/core_input.c": "1ab2f981a0d7103712d8af982c728dd0e8a7a0ad18b2b03b90031021f84e0eaa",
+    "src/core_input.h": "0c6eedac2cd679dfb836fc22cbbd19e373e7acd2be6870d3283e5f99cf9b3793",
+    "src/cuda_expert_contract.c": "e2bf86a0967a708eacac2fd63be3d4037122a09aaf281232936aee2fe35977cc",
+    "src/cuda_qmm_contract.c": "35a057b4784e01d481ad3fa3e4920190df214bdd33e97701a5ac22d9149a6701",
+    "src/executor_unavailable.c": "20914ba9feccfb16c416eb04369ebc2a1442acbe0127d9ce02b298e4847e3962",
+    "src/expert4.c": "0e879ce543a7455de7a90801fca75ab5d63105e52500187d92dd5fdafb44d63e",
+    "src/flow.c": "b636727e479a7e97aeafc3bea22f8a14641fbaa93ce6f2c80e45192ebb10be90",
+    "src/inference.c": "c05418baa2add3ea2ff76695b7969f5579146b4189fb62e0cd1f7f484a8e7293",
+    "src/metrics.c": "b0c2c84c608301d3784b478bf597fe0110c3dc018b21dfcdb1d22976046dff6c",
+    "src/model_json.c": "14187e85200266f9afca333f783a59a6d804c13a38a052778fc4da36a81066f8",
+    "src/model_json.h": "8a8c987e662ca03f75df7eba1946f01c366ae189e6f0b3341a2858d167100baf",
+    "src/models/qwen_flash_state.c": "9725ea5f7c205712d863a069e6a03a0ba5e3a76385c3fe94e031cbf867894d5c",
+    "src/models/qwen_mlx_config.c": "6bbdfd0cc3c26d0a28af809da09c90a183178f050d35b4041cab7d93c9b2b580",
+    "src/monitor.c": "9720d133ce15043b4307305ea97cea8a9a70f0fb92f3ff620d8a4d964ec9467b",
+    "src/prefix_cache.c": "bd36b8c57b8bdb44fcca2d5ce36f8aabf8f03af0f12aa61fd07714e95b20e50f",
+    "src/prefix_cache.h": "115916c3bb8e81b1ad7769ce4b92de637155d69c84a174f29d119213e1a7623c",
+    "src/prometheus.c": "62f880f1e3d635ec8767fc61d78ddc2751ad34996d46e1a454e9a1b158d70234",
+    "src/responses.c": "7a2f7e663d091056cb2914f8c928413d54c93603688030f44a513b665e5a14a1",
+    "src/server.c": "625b5618bb1845614a74309a7a7906028ab85ee16938c072a4c7c238cb97da61",
+    "src/state.c": "ed58e1dd78203533c0b2189ad7376a2dee8857c0dcabb1a44234eb0ec9c2c338",
+    "src/text.c": "8f1068d91df3378cdbcfa880f4b5ca0e66c9649a9455101ed920bb191c2b7b4d",
+    "src/tools.c": "2dfb7eada235f515151ecd9e5acf0df2dfa3e62c4032b4d4a1ae06c9574e43f9",
+    "src/weight_json.h": "4ddc168b7eac428b0e8204b736997f9b3ea22d8a60ef6ded3f585b32690bbf06",
+    "src/weights.c": "e7343f405ee781e0820769de624c45c203a26f0435d5a083ee27c6b6505c2eb0",
+    "src/wire.c": "54fa9f0bb5dc93da4c81e531b211bba49f6933a287543e07e7dd6e5c74e86716",
+    "src/worker.c": "ec211035558ac70f149ecb5f210090b93dc96b60f35760572e9289d928cc0604",
+    "src/worker_http.c": "0f7d51fa82a1eace1bb121c905918d197ead198b8473beb4d3711a7c47c4d9cf",
+    "tests/bench_executor.c": "871aa90ec3015a00c762d791a3715dcb9ef743a317ee4737dc5b92845fab6cb9",
+    "tests/check_weight_index.c": "1cc2d5316e8164c07f1493296cad774c7b14f188216d4c43187a9d769bf38cd8",
+    "tests/cuda_expert_reference.cu": "0c4c9fb4d8c531b13b77d119ff03c76ddd544107f4a3693629d0dc3c26340c85",
+    "tests/fake_executor.c": "4f6288e758ef740338dc516408e3d9b8a27f109afa82e87e8fa24d66e3561812",
+    "tests/fake_executor.h": "d3087bcd93f8970c5bfe2ccdce1f402ae32246a40f672982d082dbb3b89a6615",
+    "tests/fixtures/qwen-mlx-config.json": "765ebb4450586bf29e4b514c72865ca1367dde4f9675444d261f47430a403919",
+    "tests/test_bench_http.py": "337d525e3f0d6270d351695baa57828c2045d34c1848e76140034b999d3da9f9",
+    "tests/test_cache_http.py": "3148611481cf23b779d28dd7ae4fc522c8f3ebda8272fb54daceecc4178f8cad",
+    "tests/test_chat.c": "5111ef5cd186003a50bb163c1ad3ead4aaaf0f855fe011b871afaef406e25eae",
+    "tests/test_context_http.py": "073d578cbbfc0fe2920f6089a9f99fa305ab3b1f818f2b9fce86472b567b5082",
+    "tests/test_core.c": "f955693375de90413953e55ac890f6954a19d86ca2139e915ba7bec3fa552cd3",
+    "tests/test_core_bench.py": "2c2301f1559ed00659f0fa8ad9fef2e59b3356c3dd7577cacb72447bfc4556a7",
+    "tests/test_cuda_experts.c": "9e19c19c09ee925244b5fb58e56e55537a7fc99f552c4f11edb4813181c2d625",
+    "tests/test_cuda_qmm.c": "1fda65e155bd3a6b117f32dca38e47232756080e967b7981c0a8d74496db8d7b",
+    "tests/test_cuda_qmm_contract.c": "ef096b05f045c5a42679363c715ddc82465f1759e413dfa00a5af4b5ee7513b2",
+    "tests/test_executor_abi.c": "63786a9009a351e0af277e70cb644ea2a138925e977e63b3dff97c447ca4182a",
+    "tests/test_executor_bench.py": "0ec3a6c09029de5b39d9114856c04a376c640c01d149273bbc9efc7bba650429",
+    "tests/test_expert4.c": "f153dacad8879dbb0a269f929690a8a69484fef312aee473e0056278163caf03",
+    "tests/test_flow.c": "3634474676a50f96ec9236eae7b38c045e9cc40f4335ede48384afc61e2c1cb9",
+    "tests/test_gufo_chat.cpp": "1dc63f1ebaedfcab259eed3c9a60f22e965ce0e9c8d38c03c96f77733e9cf785",
+    "tests/test_http.py": "4b205127d79af982224453793949b9859a4c9e3f7855fb20e88e6d1bb184aa12",
+    "tests/test_inference.c": "86ae9f79653dc199b70f0283be2c478e9f661d5ffd7a7b19a904fb50c172495d",
+    "tests/test_lie_bench.py": "f799832196d6dd898baaeb64f3fbe13c6cec1c693f257daa373b39fc19224879",
+    "tests/test_metrics.c": "686265fb7d194320956fac445a023426906883885757032e346b4813b748115d",
+    "tests/test_performance.py": "23503e925e6ba9abc721d4b19eca324fadb1ca9521143e1fb80e4578ed84aa85",
+    "tests/test_pi_tools.py": "e37e75d0c2d7e56f1b064d3be121d99d29d96879c78d29c722449b85396552a6",
+    "tests/test_platform_config.py": "c627f8c69f902cc90ed2a3e11f8005d980071ed6d7e3a1115647d4ce058cc8a6",
+    "tests/test_prefix_cache.c": "02cc1a407785430fc2521215daaf9343a779af7be0cee19728eb8a286c79ec30",
+    "tests/test_prometheus.c": "0ca46c735be356855b1111987200dcf37324c4e7b12782de58c4d8268fb6d856",
+    "tests/test_qwen_mlx_config.c": "13b5e2ee2c61e82807e9adce69a5e2026e344a6ce3b91a5c04929748b67328ce",
+    "tests/test_responses_http.py": "ca633531d15691fa8b07dc2e59430997da58bcc2c10d275b3484dceaae83148e",
+    "tests/test_safetensors_inventory.py": "a9a8c90b7b7a1caeeaf6ac9659be9d676f1017201e9853b98ca94fae8e11103a",
+    "tests/test_serving.py": "854260e62a207a8e0903fd5630dc8b4d129248c725dd07052dc3c93300c9fe29",
+    "tests/test_serving_checks.py": "5b27f9e87db4e17ab0cd20eeaa324388c1fc25162bb5ef4c1f7f5c4376a98089",
+    "tests/test_smoke_model.py": "1680bf88576e1a70e975a43853f4a1c100fea6af7a8db366a5989d533bbe37cc",
+    "tests/test_spark_runner.py": "8016cc18c539060a1df50df1b3ee31e9a38242781f3041541cf9322cb55f2b10",
+    "tests/test_state.c": "652b81082efa1b18a84682606b74eab4c450ab6f5964853b5e7a46ffcd44c57c",
+    "tests/test_tools.c": "d858f7dfcb671844877562ade53fb05ba0c69c358a1aec3527c71b8b0ced11b5",
+    "tests/test_tools_http.py": "00407dc8db7b7fb3c378029a46497b4f480af989b8d1cb35b2ba549ebf511e31",
+    "tests/test_weight_index.c": "0e681bdbded52150d7fa5aa198676dfddcee79ddfef4b94ec9dfc5aa954db835",
+    "tests/test_weights.c": "b03c5c236094287a33fce376afe5539d8e5a08ff1e77242296cb906efe476cb9",
+    "tests/test_worker.c": "3b8304e69e4efb5c6a0af7a63f09691985de7a3f7f2b3c87e3ffba696de1cacd",
+    "tests/test_worker_contract.c": "398f4b7e758bac00954e09f4a151908f6a160cccc51ef1c196bb45e29114c2c5",
+    "tests/test_worker_timings.c": "1cd481f742a0cddbe175b947887a0e12f5241b877663ebe045a6a8df05f7b225",
+    "third_party/TensorFold-LICENSE": "be6a9ee4462784a762b21790954b8e76c4dcacc9fb6da2a40d03a8a9bddec93e",
+    "third_party/tensorfold-audit.json": "6c99c3dee9da622e33d4289f7299175c9834bcfcd6de9d4d8212eca5b1746d1d",
+    "tools/spark-run.py": "f7096e728d0fbb1c32c1fc5f113008dc369fa2beee40aea6cdf29a103610e7e2"
+  },
+  "capsules": {
+    "73ecb08094ddfbc8": {
+      "files": 110,
+      "sha256": "73ecb08094ddfbc8047749b7936967067ea7e113b541e21e26e38df2e9df2d29"
+    },
+    "d3819250115cd629": {
+      "files": 110,
+      "sha256": "d3819250115cd62986f3ca5090ede1381805eea30f4505a293bb5bdf530e17f8"
+    },
+    "f9b82121b666b915": {
+      "files": 110,
+      "sha256": "f9b82121b666b915d665b41ab2c020ea25676c78316f14f87c21038bb62fa4cf"
+    }
+  },
+  "revision_r1_to_r2": [
+    "tests/cuda_expert_reference.cu",
+    "tests/test_cuda_experts.c"
+  ],
+  "local_results": {
+    "evidence/dgx-experts-r1/build/result.json": {
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 33.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 33.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 52.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 63.5
+      }
+    },
+    "evidence/dgx-experts-r1/build-asan/result.json": {
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 33.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 33.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 50.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 59.875
+      }
+    },
+    "evidence/dgx-experts-r1/test/result.json": {
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 33.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 33.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 51.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 58.625
+      }
+    },
+    "evidence/dgx-experts-r1/test-asan/result.json": {
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 33.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 33.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 50.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 57.5
+      }
+    },
+    "evidence/dgx-experts-r2/bounds-asan-build/result.json": {
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 35.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 35.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 60.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 70.125
+      }
+    },
+    "evidence/dgx-experts-r2/bounds-asan-test/result.json": {
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 36.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 36.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 60.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 69.75
+      }
+    },
+    "evidence/dgx-experts-r2/bounds-build/result.json": {
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 36.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 36.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 60.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 70.25
+      }
+    },
+    "evidence/dgx-experts-r2/bounds-test/result.json": {
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 36.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 36.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 60.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 70.25
+      }
+    }
+  },
+  "native_results": {
+    "experts-r1/asan-build": {
+      "argv": [
+        "cmake",
+        "--build",
+        "--preset",
+        "dgx-spark-core-asan"
+      ],
+      "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/73ecb08094ddfbc8",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "memory_budget_mib": 2048,
+      "supervisor": {
+        "pid": 3496485,
+        "start_ticks": 63028917,
+        "group": 3496409,
+        "state": "R"
+      },
+      "child": {
+        "pid": 3496490,
+        "start_ticks": 63028925,
+        "group": 3496490,
+        "state": "R"
+      },
+      "started_ns": 1790933740405423944,
+      "ended_ns": 1790933742620056910
+    },
+    "experts-r1/asan-configure": {
+      "argv": [
+        "cmake",
+        "--preset",
+        "dgx-spark-core-asan"
+      ],
+      "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/73ecb08094ddfbc8",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "memory_budget_mib": 1024,
+      "supervisor": {
+        "pid": 3496410,
+        "start_ticks": 63028797,
+        "group": 3496409,
+        "state": "R"
+      },
+      "child": {
+        "pid": 3496415,
+        "start_ticks": 63028806,
+        "group": 3496415,
+        "state": "D"
+      },
+      "started_ns": 1790933739211991505,
+      "ended_ns": 1790933740384618990
+    },
+    "experts-r1/asan-test": {
+      "argv": [
+        "ctest",
+        "--preset",
+        "dgx-spark-core-asan"
+      ],
+      "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/73ecb08094ddfbc8",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "memory_budget_mib": 1024,
+      "supervisor": {
+        "pid": 3496409,
+        "start_ticks": 63028797,
+        "group": 3496409,
+        "state": "R"
+      },
+      "child": {
+        "pid": 3496874,
+        "start_ticks": 63029148,
+        "group": 3496874,
+        "state": "R"
+      },
+      "started_ns": 1790933742640549316,
+      "ended_ns": 1790933743822865729
+    },
+    "experts-r1/build": {
+      "argv": [
+        "cmake",
+        "--build",
+        "--preset",
+        "dgx-spark-cuda"
+      ],
+      "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/73ecb08094ddfbc8",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "memory_budget_mib": 2048,
+      "supervisor": {
+        "pid": 3494676,
+        "start_ticks": 63005508,
+        "group": 3494676,
+        "state": "R"
+      },
+      "child": {
+        "pid": 3494833,
+        "start_ticks": 63005742,
+        "group": 3494833,
+        "state": "R"
+      },
+      "started_ns": 1790933508575712429,
+      "ended_ns": 1790933514952264205
+    },
+    "experts-r1/configure": {
+      "argv": [
+        "cmake",
+        "--preset",
+        "dgx-spark-cuda"
+      ],
+      "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/73ecb08094ddfbc8",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "memory_budget_mib": 2048,
+      "supervisor": {
+        "pid": 3494677,
+        "start_ticks": 63005508,
+        "group": 3494676,
+        "state": "R"
+      },
+      "child": {
+        "pid": 3494682,
+        "start_ticks": 63005517,
+        "group": 3494682,
+        "state": "R"
+      },
+      "started_ns": 1790933506320974307,
+      "ended_ns": 1790933508555615453
+    },
+    "experts-r1/core-test": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/dgx-spark-cuda",
+        "--output-on-failure"
+      ],
+      "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/73ecb08094ddfbc8",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "memory_budget_mib": 512,
+      "supervisor": {
+        "pid": 3495649,
+        "start_ticks": 63009909,
+        "group": 3495648,
+        "state": "R"
+      },
+      "child": {
+        "pid": 3495654,
+        "start_ticks": 63009918,
+        "group": 3495654,
+        "state": "R"
+      },
+      "started_ns": 1790933550331932772,
+      "ended_ns": 1790933551514977383
+    },
+    "experts-r1/memcheck": {
+      "argv": [
+        "/usr/local/cuda/bin/compute-sanitizer",
+        "--tool",
+        "memcheck",
+        "--error-exitcode",
+        "99",
+        "build/dgx-spark-cuda/test-cuda-experts"
+      ],
+      "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/73ecb08094ddfbc8",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "memory_budget_mib": 2048,
+      "supervisor": {
+        "pid": 3495924,
+        "start_ticks": 63014642,
+        "group": 3495922,
+        "state": "R"
+      },
+      "child": {
+        "pid": 3495929,
+        "start_ticks": 63014651,
+        "group": 3495929,
+        "state": "R"
+      },
+      "started_ns": 1790933597666846026,
+      "ended_ns": 1790933598854528055
+    },
+    "experts-r1/original": {
+      "argv": [
+        "build/dgx-spark-cuda/test-cuda-experts",
+        "--model",
+        "/home/paperboy/.cache/huggingface/hub/models--Vontra--Qwen3.8-Flash-Next-MLX-4bit-MTP/snapshots/dadefa8066e3be900a0d148d0f5a2f4eb1cf6534"
+      ],
+      "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/73ecb08094ddfbc8",
+      "exit_code": 2,
+      "child_exit_code": 2,
+      "reason": null,
+      "memory_budget_mib": 1024,
+      "supervisor": {
+        "pid": 3496210,
+        "start_ticks": 63025223,
+        "group": 3496210,
+        "state": "R"
+      },
+      "child": {
+        "pid": 3496215,
+        "start_ticks": 63025230,
+        "group": 3496215,
+        "state": "R"
+      },
+      "started_ns": 1790933703475424696,
+      "ended_ns": 1790933704635952618
+    },
+    "experts-r1/racecheck": {
+      "argv": [
+        "/usr/local/cuda/bin/compute-sanitizer",
+        "--tool",
+        "racecheck",
+        "--error-exitcode",
+        "99",
+        "build/dgx-spark-cuda/test-cuda-experts"
+      ],
+      "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/73ecb08094ddfbc8",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "memory_budget_mib": 2048,
+      "supervisor": {
+        "pid": 3495922,
+        "start_ticks": 63014641,
+        "group": 3495922,
+        "state": "R"
+      },
+      "child": {
+        "pid": 3495958,
+        "start_ticks": 63014772,
+        "group": 3495958,
+        "state": "R"
+      },
+      "started_ns": 1790933598876303861,
+      "ended_ns": 1790933602181629458
+    },
+    "experts-r1/synthetic": {
+      "argv": [
+        "build/dgx-spark-cuda/test-cuda-experts"
+      ],
+      "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/73ecb08094ddfbc8",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "memory_budget_mib": 1024,
+      "supervisor": {
+        "pid": 3495648,
+        "start_ticks": 63009909,
+        "group": 3495648,
+        "state": "R"
+      },
+      "child": {
+        "pid": 3495687,
+        "start_ticks": 63010040,
+        "group": 3495687,
+        "state": "R"
+      },
+      "started_ns": 1790933551552636594,
+      "ended_ns": 1790933552726710899
+    },
+    "experts-r2/build": {
+      "argv": [
+        "cmake",
+        "--build",
+        "--preset",
+        "dgx-spark-cuda"
+      ],
+      "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/d3819250115cd629",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "memory_budget_mib": 2048,
+      "supervisor": {
+        "pid": 3497649,
+        "start_ticks": 63054094,
+        "group": 3497496,
+        "state": "R"
+      },
+      "child": {
+        "pid": 3497654,
+        "start_ticks": 63054104,
+        "group": 3497654,
+        "state": "R"
+      },
+      "started_ns": 1790933992193490548,
+      "ended_ns": 1790933998607452486
+    },
+    "experts-r2/configure": {
+      "argv": [
+        "cmake",
+        "--preset",
+        "dgx-spark-cuda"
+      ],
+      "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/d3819250115cd629",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "memory_budget_mib": 2048,
+      "supervisor": {
+        "pid": 3497497,
+        "start_ticks": 63053870,
+        "group": 3497496,
+        "state": "R"
+      },
+      "child": {
+        "pid": 3497502,
+        "start_ticks": 63053878,
+        "group": 3497502,
+        "state": "R"
+      },
+      "started_ns": 1790933989933781663,
+      "ended_ns": 1790933992157515127
+    },
+    "experts-r2/original": {
+      "argv": [
+        "build/dgx-spark-cuda/test-cuda-experts",
+        "--model",
+        "/home/paperboy/.cache/huggingface/hub/models--Vontra--Qwen3.8-Flash-Next-MLX-4bit-MTP/snapshots/dadefa8066e3be900a0d148d0f5a2f4eb1cf6534"
+      ],
+      "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/d3819250115cd629",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "memory_budget_mib": 1024,
+      "supervisor": {
+        "pid": 3498489,
+        "start_ticks": 63060061,
+        "group": 3498488,
+        "state": "R"
+      },
+      "child": {
+        "pid": 3498494,
+        "start_ticks": 63060067,
+        "group": 3498494,
+        "state": "R"
+      },
+      "started_ns": 1790934051852094894,
+      "ended_ns": 1790934053000854929
+    },
+    "experts-r2/original-memcheck": {
+      "argv": [
+        "/usr/local/cuda/bin/compute-sanitizer",
+        "--tool",
+        "memcheck",
+        "--error-exitcode",
+        "99",
+        "build/dgx-spark-cuda/test-cuda-experts",
+        "--model",
+        "/home/paperboy/.cache/huggingface/hub/models--Vontra--Qwen3.8-Flash-Next-MLX-4bit-MTP/snapshots/dadefa8066e3be900a0d148d0f5a2f4eb1cf6534"
+      ],
+      "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/d3819250115cd629",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "memory_budget_mib": 2048,
+      "supervisor": {
+        "pid": 3498505,
+        "start_ticks": 63060178,
+        "group": 3498488,
+        "state": "R"
+      },
+      "child": {
+        "pid": 3498510,
+        "start_ticks": 63060186,
+        "group": 3498510,
+        "state": "R"
+      },
+      "started_ns": 1790934053021415937,
+      "ended_ns": 1790934054198944796
+    },
+    "experts-r2/original-racecheck": {
+      "argv": [
+        "/usr/local/cuda/bin/compute-sanitizer",
+        "--tool",
+        "racecheck",
+        "--error-exitcode",
+        "99",
+        "build/dgx-spark-cuda/test-cuda-experts",
+        "--model",
+        "/home/paperboy/.cache/huggingface/hub/models--Vontra--Qwen3.8-Flash-Next-MLX-4bit-MTP/snapshots/dadefa8066e3be900a0d148d0f5a2f4eb1cf6534"
+      ],
+      "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/d3819250115cd629",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "memory_budget_mib": 2048,
+      "supervisor": {
+        "pid": 3498488,
+        "start_ticks": 63060060,
+        "group": 3498488,
+        "state": "R"
+      },
+      "child": {
+        "pid": 3498539,
+        "start_ticks": 63060308,
+        "group": 3498539,
+        "state": "R"
+      },
+      "started_ns": 1790934054232715697,
+      "ended_ns": 1790934056468058086
+    },
+    "experts-r2/synthetic": {
+      "argv": [
+        "build/dgx-spark-cuda/test-cuda-experts"
+      ],
+      "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/d3819250115cd629",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "memory_budget_mib": 1024,
+      "supervisor": {
+        "pid": 3497496,
+        "start_ticks": 63053869,
+        "group": 3497496,
+        "state": "R"
+      },
+      "child": {
+        "pid": 3498281,
+        "start_ticks": 63054747,
+        "group": 3498281,
+        "state": "R"
+      },
+      "started_ns": 1790933998628135606,
+      "ended_ns": 1790933999827693437
+    },
+    "experts-r3/asan-build": {
+      "argv": [
+        "cmake",
+        "--build",
+        "--preset",
+        "dgx-spark-core-asan"
+      ],
+      "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/f9b82121b666b915",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "memory_budget_mib": 2048,
+      "supervisor": {
+        "pid": 3500344,
+        "start_ticks": 63111614,
+        "group": 3499420,
+        "state": "R"
+      },
+      "child": {
+        "pid": 3500350,
+        "start_ticks": 63111622,
+        "group": 3500350,
+        "state": "R"
+      },
+      "started_ns": 1790934567380831094,
+      "ended_ns": 1790934569597530090
+    },
+    "experts-r3/asan-configure": {
+      "argv": [
+        "cmake",
+        "--preset",
+        "dgx-spark-core-asan"
+      ],
+      "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/f9b82121b666b915",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "memory_budget_mib": 2048,
+      "supervisor": {
+        "pid": 3500268,
+        "start_ticks": 63111496,
+        "group": 3499420,
+        "state": "R"
+      },
+      "child": {
+        "pid": 3500273,
+        "start_ticks": 63111503,
+        "group": 3500273,
+        "state": "R"
+      },
+      "started_ns": 1790934566197102259,
+      "ended_ns": 1790934567361029678
+    },
+    "experts-r3/asan-test": {
+      "argv": [
+        "ctest",
+        "--preset",
+        "dgx-spark-core-asan"
+      ],
+      "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/f9b82121b666b915",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "memory_budget_mib": 2048,
+      "supervisor": {
+        "pid": 3500730,
+        "start_ticks": 63111838,
+        "group": 3499420,
+        "state": "R"
+      },
+      "child": {
+        "pid": 3500735,
+        "start_ticks": 63111846,
+        "group": 3500735,
+        "state": "R"
+      },
+      "started_ns": 1790934569617950906,
+      "ended_ns": 1790934570778130810
+    },
+    "experts-r3/build": {
+      "argv": [
+        "cmake",
+        "--build",
+        "--preset",
+        "dgx-spark-cuda"
+      ],
+      "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/f9b82121b666b915",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "memory_budget_mib": 2048,
+      "supervisor": {
+        "pid": 3499573,
+        "start_ticks": 63110496,
+        "group": 3499420,
+        "state": "R"
+      },
+      "child": {
+        "pid": 3499578,
+        "start_ticks": 63110504,
+        "group": 3499578,
+        "state": "R"
+      },
+      "started_ns": 1790934556194672558,
+      "ended_ns": 1790934562588910001
+    },
+    "experts-r3/configure": {
+      "argv": [
+        "cmake",
+        "--preset",
+        "dgx-spark-cuda"
+      ],
+      "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/f9b82121b666b915",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "memory_budget_mib": 2048,
+      "supervisor": {
+        "pid": 3499421,
+        "start_ticks": 63110271,
+        "group": 3499420,
+        "state": "R"
+      },
+      "child": {
+        "pid": 3499426,
+        "start_ticks": 63110279,
+        "group": 3499426,
+        "state": "R"
+      },
+      "started_ns": 1790934553946640426,
+      "ended_ns": 1790934556172113261
+    },
+    "experts-r3/core-test": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/dgx-spark-cuda",
+        "--output-on-failure"
+      ],
+      "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/f9b82121b666b915",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "memory_budget_mib": 2048,
+      "supervisor": {
+        "pid": 3500202,
+        "start_ticks": 63111137,
+        "group": 3499420,
+        "state": "R"
+      },
+      "child": {
+        "pid": 3500207,
+        "start_ticks": 63111145,
+        "group": 3500207,
+        "state": "R"
+      },
+      "started_ns": 1790934562611610226,
+      "ended_ns": 1790934563786362860
+    },
+    "experts-r3/original": {
+      "argv": [
+        "build/dgx-spark-cuda/test-cuda-experts",
+        "--model",
+        "/home/paperboy/.cache/huggingface/hub/models--Vontra--Qwen3.8-Flash-Next-MLX-4bit-MTP/snapshots/dadefa8066e3be900a0d148d0f5a2f4eb1cf6534"
+      ],
+      "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/f9b82121b666b915",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "memory_budget_mib": 2048,
+      "supervisor": {
+        "pid": 3500252,
+        "start_ticks": 63111376,
+        "group": 3499420,
+        "state": "R"
+      },
+      "child": {
+        "pid": 3500257,
+        "start_ticks": 63111384,
+        "group": 3500257,
+        "state": "R"
+      },
+      "started_ns": 1790934565002393941,
+      "ended_ns": 1790934566176850565
+    },
+    "experts-r3/synthetic": {
+      "argv": [
+        "build/dgx-spark-cuda/test-cuda-experts"
+      ],
+      "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/f9b82121b666b915",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "memory_budget_mib": 2048,
+      "supervisor": {
+        "pid": 3500236,
+        "start_ticks": 63111258,
+        "group": 3499420,
+        "state": "R"
+      },
+      "child": {
+        "pid": 3500241,
+        "start_ticks": 63111264,
+        "group": 3500241,
+        "state": "R"
+      },
+      "started_ns": 1790934563818643309,
+      "ended_ns": 1790934564979434098
+    }
+  },
+  "operators": {
+    "synthetic": [
+      {
+        "rows": 1,
+        "slots": 1,
+        "experts": 1,
+        "dims": 32,
+        "width": 32,
+        "prefill": 0,
+        "original_weights": false,
+        "gate_max_abs": 0,
+        "down_max_abs": 0,
+        "prefill_roundoff_ratio": 0,
+        "row_exact": true,
+        "invalid_pick_refused": true
+      },
+      {
+        "rows": 1,
+        "slots": 1,
+        "experts": 1,
+        "dims": 32,
+        "width": 32,
+        "prefill": 1,
+        "original_weights": false,
+        "gate_max_abs": 0,
+        "down_max_abs": 9.31322575e-10,
+        "prefill_roundoff_ratio": 0.0278773043,
+        "row_exact": true,
+        "invalid_pick_refused": true
+      },
+      {
+        "rows": 17,
+        "slots": 3,
+        "experts": 7,
+        "dims": 64,
+        "width": 96,
+        "prefill": 0,
+        "original_weights": false,
+        "gate_max_abs": 0,
+        "down_max_abs": 3.7252903e-09,
+        "prefill_roundoff_ratio": 0,
+        "row_exact": true,
+        "invalid_pick_refused": true
+      },
+      {
+        "rows": 17,
+        "slots": 3,
+        "experts": 7,
+        "dims": 64,
+        "width": 96,
+        "prefill": 1,
+        "original_weights": false,
+        "gate_max_abs": 0,
+        "down_max_abs": 7.4505806e-09,
+        "prefill_roundoff_ratio": 0.0361486106,
+        "row_exact": true,
+        "invalid_pick_refused": true
+      },
+      {
+        "rows": 129,
+        "slots": 3,
+        "experts": 7,
+        "dims": 96,
+        "width": 32,
+        "prefill": 0,
+        "original_weights": false,
+        "gate_max_abs": 0,
+        "down_max_abs": 3.7252903e-09,
+        "prefill_roundoff_ratio": 0,
+        "row_exact": true,
+        "invalid_pick_refused": true
+      },
+      {
+        "rows": 129,
+        "slots": 3,
+        "experts": 7,
+        "dims": 96,
+        "width": 32,
+        "prefill": 1,
+        "original_weights": false,
+        "gate_max_abs": 0,
+        "down_max_abs": 3.7252903e-09,
+        "prefill_roundoff_ratio": 0.0612287089,
+        "row_exact": true,
+        "invalid_pick_refused": true
+      },
+      {
+        "rows": 343,
+        "slots": 3,
+        "experts": 7,
+        "dims": 64,
+        "width": 64,
+        "prefill": 0,
+        "original_weights": false,
+        "gate_max_abs": 0,
+        "down_max_abs": 3.7252903e-09,
+        "prefill_roundoff_ratio": 0,
+        "row_exact": true,
+        "invalid_pick_refused": true
+      },
+      {
+        "rows": 343,
+        "slots": 3,
+        "experts": 7,
+        "dims": 64,
+        "width": 64,
+        "prefill": 1,
+        "original_weights": false,
+        "gate_max_abs": 0,
+        "down_max_abs": 1.11758709e-08,
+        "prefill_roundoff_ratio": 0.0559732002,
+        "row_exact": true,
+        "invalid_pick_refused": true
+      },
+      {
+        "rows": 1,
+        "slots": 11,
+        "experts": 513,
+        "dims": 32,
+        "width": 32,
+        "prefill": 0,
+        "original_weights": false,
+        "gate_max_abs": 0,
+        "down_max_abs": 2.32830644e-10,
+        "prefill_roundoff_ratio": 0,
+        "row_exact": true,
+        "invalid_pick_refused": true
+      },
+      {
+        "rows": 1,
+        "slots": 11,
+        "experts": 513,
+        "dims": 32,
+        "width": 32,
+        "prefill": 1,
+        "original_weights": false,
+        "gate_max_abs": 0,
+        "down_max_abs": 9.31322575e-10,
+        "prefill_roundoff_ratio": 0.044218775,
+        "row_exact": true,
+        "invalid_pick_refused": true
+      },
+      {
+        "rows": 103,
+        "slots": 11,
+        "experts": 1024,
+        "dims": 32,
+        "width": 32,
+        "prefill": 0,
+        "original_weights": false,
+        "gate_max_abs": 0,
+        "down_max_abs": 1.86264515e-09,
+        "prefill_roundoff_ratio": 0,
+        "row_exact": true,
+        "invalid_pick_refused": true
+      },
+      {
+        "rows": 103,
+        "slots": 11,
+        "experts": 1024,
+        "dims": 32,
+        "width": 32,
+        "prefill": 1,
+        "original_weights": false,
+        "gate_max_abs": 0,
+        "down_max_abs": 3.7252903e-09,
+        "prefill_roundoff_ratio": 0.0857163103,
+        "row_exact": true,
+        "invalid_pick_refused": true
+      }
+    ],
+    "original": [
+      {
+        "rows": 3,
+        "slots": 3,
+        "experts": 3,
+        "dims": 2560,
+        "width": 640,
+        "prefill": 0,
+        "original_weights": true,
+        "gate_max_abs": 0,
+        "down_max_abs": 1.86264515e-09,
+        "prefill_roundoff_ratio": 0,
+        "row_exact": true,
+        "invalid_pick_refused": true
+      },
+      {
+        "rows": 3,
+        "slots": 3,
+        "experts": 3,
+        "dims": 2560,
+        "width": 640,
+        "prefill": 1,
+        "original_weights": true,
+        "gate_max_abs": 0,
+        "down_max_abs": 1.3038516e-08,
+        "prefill_roundoff_ratio": 0.0104992361,
+        "row_exact": true,
+        "invalid_pick_refused": true
+      }
+    ]
+  },
+  "oracle": {
+    "scalar_fp32_tolerance": "5e-5 + 3e-5 * abs(reference)",
+    "gate_bf16": "<= 1 ULP, same sign; finite; equal signed zeros accepted",
+    "prefill_down_fp32": "Independent FP64 GPU dot product with gamma_K * sum(abs(products)), gamma_K=(K*2^-24)/(1-K*2^-24)",
+    "prefill_down_bf16": "Exact RN-even conversion of the independently bounded native FP32 output",
+    "retained_failure": "experts-r1/original exit 2: output-only BF16 ULP check too strict at cancellation; production kernels unchanged"
+  },
+  "model": {
+    "repository": "Vontra/Qwen3.8-Flash-Next-MLX-4bit-MTP",
+    "revision": "dadefa8066e3be900a0d148d0f5a2f4eb1cf6534",
+    "layer": 0,
+    "experts": [
+      0,
+      511,
+      "shared"
+    ],
+    "matrices": [
+      "gate",
+      "up",
+      "down"
+    ],
+    "raw_payload_bytes_per_arm": 9216000,
+    "activations": "Synthetic BF16; test supplied routing; not model forward",
+    "metadata": {
+      "config.json": {
+        "bytes": 5361,
+        "sha256": "4efd5f41c47e8de9f55c678df4a237cbbc78e4d517dad42a906889f7d94f79a2",
+        "device": 66306,
+        "inode": 3441024,
+        "mtime_ns": 1790740438939163479,
+        "ctime_ns": 1790740438940753611
+      },
+      "generation_config.json": {
+        "bytes": 202,
+        "sha256": "e70c136c1b78ddc1fb0905bac8e733a4dc448d4f852a5dd75143fffc70be550e",
+        "device": 66306,
+        "inode": 3441039,
+        "mtime_ns": 1790740439688165383,
+        "ctime_ns": 1790740439690789966
+      },
+      "model.safetensors.index.json": {
+        "bytes": 420813,
+        "sha256": "8848503860c7da8619fdc8d5e65201868f8f1d21d69d2e21166c95522379ff77",
+        "device": 66306,
+        "inode": 3441106,
+        "mtime_ns": 1790753024105989787,
+        "ctime_ns": 1790753024107414142
+      }
+    }
+  },
+  "thermal": {
+    "gpu_peak_c": 46.0,
+    "platform_peak_c": 57.9,
+    "min_available_mib": 10786.9375,
+    "violations": 0,
+    "limitation": "ACPI platform sensors are not qualified per-core CPU sensors; no hard process memory limit"
+  },
+  "postflight": {
+    "utc": "2026-10-02T09:50:06.110364+00:00",
+    "owned_absent": 48,
+    "all_absent": true,
+    "lease": {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+      "device": 66306,
+      "inode": 35395086
+    },
+    "lease_free": true,
+    "observation": {
+      "time_ns": 1790934606147728722,
+      "gpu_uuid": "GPU-3c776c03-84d7-ca7e-5851-643dbf837f3c",
+      "gpu_c": 45.0,
+      "gpu_utilization": 0,
+      "temperatures": [
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp1_input",
+          "limit_c": 85.0,
+          "label": null,
+          "value_c": 47.1
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp2_input",
+          "limit_c": 85.0,
+          "label": null,
+          "value_c": 44.4
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp3_input",
+          "limit_c": 85.0,
+          "label": null,
+          "value_c": 45.1
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp4_input",
+          "limit_c": 85.0,
+          "label": null,
+          "value_c": 44.3
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp5_input",
+          "limit_c": 85.0,
+          "label": null,
+          "value_c": 44.9
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp6_input",
+          "limit_c": 85.0,
+          "label": null,
+          "value_c": 47.1
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp7_input",
+          "limit_c": 85.0,
+          "label": null,
+          "value_c": 45.8
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp1_input",
+          "limit_c": 82.85,
+          "label": "Composite",
+          "value_c": 42.85
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp2_input",
+          "limit_c": 85.0,
+          "label": "Sensor 1",
+          "value_c": 45.85
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp3_input",
+          "limit_c": 85.0,
+          "label": "Sensor 2",
+          "value_c": 42.85
+        }
+      ],
+      "clients": [
+        {
+          "pid": 2423815,
+          "start_ticks": 49904449,
+          "group": 2423815,
+          "state": "S",
+          "memory_mib": "105353",
+          "reference": true,
+          "owned": false
+        }
+      ],
+      "violations": [],
+      "available_bytes": 12644921344
+    }
+  },
+  "binaries": {
+    "capsules/73ecb08094ddfbc8/build/dgx-spark-core-asan/check-weight-index": {
+      "sha256": "ec1aaf8aecf22136925212a4feb3d94ba9c2f4d0323370ffd3f2092cc7ec340c",
+      "bytes": 648368
+    },
+    "capsules/73ecb08094ddfbc8/build/dgx-spark-core-asan/liblie_core.a": {
+      "sha256": "2596befbfaefe4c30ec32d9c5d07e63415d3a6fb85c5501061cf9519089cd720",
+      "bytes": 831288
+    },
+    "capsules/73ecb08094ddfbc8/build/dgx-spark-core-asan/liblie_cuda_expert_contract.a": {
+      "sha256": "02a0a8966bbd62a3956dd692a4c4bde9e61444e0fd9a7c08b8adaa961fef4bec",
+      "bytes": 127762
+    },
+    "capsules/73ecb08094ddfbc8/build/dgx-spark-core-asan/liblie_cuda_qmm_contract.a": {
+      "sha256": "462c5f7c1ba19b8bb90f18af3b4f031770ffac7b6b7e9a9da7f8076d5ca81ea1",
+      "bytes": 88192
+    },
+    "capsules/73ecb08094ddfbc8/build/dgx-spark-core-asan/liblie_flow.a": {
+      "sha256": "814d5258846112e09bb94e7f4d6bbc7edc4e610c1c3d108f9af687485c6c74c8",
+      "bytes": 230744
+    },
+    "capsules/73ecb08094ddfbc8/build/dgx-spark-core-asan/liblie_inference.a": {
+      "sha256": "5579caa22a3a705d9ae686ac6b593a2328e292581a0049ad35642e97deb33acc",
+      "bytes": 80916
+    },
+    "capsules/73ecb08094ddfbc8/build/dgx-spark-core-asan/liblie_qwen_mlx_config.a": {
+      "sha256": "e6d8e8ee93ca13f8b2a30a82e0db30c23c640c558c2d03bbd2bc68a217bd1616",
+      "bytes": 304992
+    },
+    "capsules/73ecb08094ddfbc8/build/dgx-spark-core-asan/liblie_qwen_state.a": {
+      "sha256": "a6868f408eb015fffb4ac2ef19203bfadadb0105840cb6dd855a4bb78d4b86ac",
+      "bytes": 54160
+    },
+    "capsules/73ecb08094ddfbc8/build/dgx-spark-core-asan/liblie_state.a": {
+      "sha256": "e73161ab7a983d4805e3f597166d5f64ad0bff6bae0139e950b825231d8528f7",
+      "bytes": 126456
+    },
+    "capsules/73ecb08094ddfbc8/build/dgx-spark-core-asan/liblie_weights.a": {
+      "sha256": "50371696d9d54fe359355b9a594fcbc6f4bfee842f53c49ea1b3aa3750e4254f",
+      "bytes": 487508
+    },
+    "capsules/73ecb08094ddfbc8/build/dgx-spark-core-asan/test-core": {
+      "sha256": "d797e9d2f9b82da4356b4252c4a10d19a8a0d48e03a5d4e8555b50aad85f4bc5",
+      "bytes": 1320192
+    },
+    "capsules/73ecb08094ddfbc8/build/dgx-spark-core-asan/test-cuda-qmm-contract": {
+      "sha256": "56c5a60292ef94718f1b54d38449133356e4ad6f6b5fefb156b6001aa02c035d",
+      "bytes": 112016
+    },
+    "capsules/73ecb08094ddfbc8/build/dgx-spark-core-asan/test-expert4": {
+      "sha256": "7443b3f0bd512354681e35ce2dea7df855fe693d8a95123310db0dad23058d1b",
+      "bytes": 545200
+    },
+    "capsules/73ecb08094ddfbc8/build/dgx-spark-core-asan/test-prefix-cache": {
+      "sha256": "62ff00ab4f025fab2d0addeec913c91803f059bfb0bbde51fbe432212707979d",
+      "bytes": 1319336
+    },
+    "capsules/73ecb08094ddfbc8/build/dgx-spark-core-asan/test-qwen-mlx-config": {
+      "sha256": "2ecf83feaf3868dd7c0ff89fa307a39992563f591b056f6391455730f8af7ba1",
+      "bytes": 662128
+    },
+    "capsules/73ecb08094ddfbc8/build/dgx-spark-core-asan/test-state": {
+      "sha256": "9853d6e48794bcc7b1f12a5f4378a3791fdaab410e4bfd4a0c336f5a9b56d0eb",
+      "bytes": 446448
+    },
+    "capsules/73ecb08094ddfbc8/build/dgx-spark-core-asan/test-weight-index": {
+      "sha256": "2f22ff1e7526293adf31a4c8c6197058050b96bad6189ddd1fed3a6755eb3a59",
+      "bytes": 445440
+    },
+    "capsules/73ecb08094ddfbc8/build/dgx-spark-core-asan/test-weights": {
+      "sha256": "0feab7c49f5682d973377dd4651a7c3b83cbbb6907826e707f6a921e56f93906",
+      "bytes": 529520
+    },
+    "capsules/73ecb08094ddfbc8/build/dgx-spark-cuda/check-weight-index": {
+      "sha256": "711b266e2b6711a93fdf95f00225f84565a913ac3e089aa54f7364478ad58d17",
+      "bytes": 120456
+    },
+    "capsules/73ecb08094ddfbc8/build/dgx-spark-cuda/liblie_core.a": {
+      "sha256": "a80f64cdac0cf89e1c4ed432959b25124f1a40dd46022b439faa61c4234e0d6b",
+      "bytes": 114336
+    },
+    "capsules/73ecb08094ddfbc8/build/dgx-spark-cuda/liblie_cuda_expert_contract.a": {
+      "sha256": "c0666d9c62f1b3089dde2bb6b1eaa5b40bfe3048d664ddfe203f9fca7de3d90f",
+      "bytes": 16354
+    },
+    "capsules/73ecb08094ddfbc8/build/dgx-spark-cuda/liblie_cuda_experts.a": {
+      "sha256": "088398adab4c2bbb6d279a6e4f3cae0ccd3a53ba4d15c1aaba6a66109d4aa09a",
+      "bytes": 661262
+    },
+    "capsules/73ecb08094ddfbc8/build/dgx-spark-cuda/liblie_cuda_qmm.a": {
+      "sha256": "400fd85363d17a01693c75c2f15ed323b8c51418dc387494424fb4eea98b9aeb",
+      "bytes": 1341312
+    },
+    "capsules/73ecb08094ddfbc8/build/dgx-spark-cuda/liblie_cuda_qmm_contract.a": {
+      "sha256": "fa5f4b92eada4aceb9772a87ef727e3a56dac8e5bb7d34df40d89a7821f1aa29",
+      "bytes": 12880
+    },
+    "capsules/73ecb08094ddfbc8/build/dgx-spark-cuda/liblie_flow.a": {
+      "sha256": "38158733076b48a952135bc9abfec391c1ce7a5bc2f078cc81c05a545c5c27b8",
+      "bytes": 27912
+    },
+    "capsules/73ecb08094ddfbc8/build/dgx-spark-cuda/liblie_inference.a": {
+      "sha256": "826906e3c0ee97660189a55c8dfa75d560097d07bd78e3cfecfe8c7ce5fba832",
+      "bytes": 14076
+    },
+    "capsules/73ecb08094ddfbc8/build/dgx-spark-cuda/liblie_qwen_mlx_config.a": {
+      "sha256": "433e0bd5892c5fa61c91f89a73b9d5a81b4d62ffe1956ea4631d3e540bf37d95",
+      "bytes": 68152
+    },
+    "capsules/73ecb08094ddfbc8/build/dgx-spark-cuda/liblie_qwen_state.a": {
+      "sha256": "907d5251419601b365bf5ecb58ca53f6d9a5bfe79b491b7f0fb060ebd6e5142e",
+      "bytes": 10968
+    },
+    "capsules/73ecb08094ddfbc8/build/dgx-spark-cuda/liblie_state.a": {
+      "sha256": "be074314042464b5bf1b846bc387394350ed6295388d97532ad10dd08c4f88b7",
+      "bytes": 21352
+    },
+    "capsules/73ecb08094ddfbc8/build/dgx-spark-cuda/liblie_weights.a": {
+      "sha256": "e5fb00084ea65166e0cfb7f7740d5d2e0f50f83d671bebd95b46f7299441331e",
+      "bytes": 92516
+    },
+    "capsules/73ecb08094ddfbc8/build/dgx-spark-cuda/test-core": {
+      "sha256": "d417319cc227f0e78511f9dd5706254743ca4c07c7f0d891f1ae26e7bf530ee9",
+      "bytes": 221288
+    },
+    "capsules/73ecb08094ddfbc8/build/dgx-spark-cuda/test-cuda-experts": {
+      "sha256": "28671785ad3868336e63f4bb1bc4f7c86cfb41804c1adda0020c875222bc0d50",
+      "bytes": 708296
+    },
+    "capsules/73ecb08094ddfbc8/build/dgx-spark-cuda/test-cuda-qmm": {
+      "sha256": "5985e064b022104a9605da7b90a99d6aaa7ba36b420cee29913633f189d983ef",
+      "bytes": 1069808
+    },
+    "capsules/73ecb08094ddfbc8/build/dgx-spark-cuda/test-cuda-qmm-contract": {
+      "sha256": "e3a850018f0aa608e32afb76c63212c4eb7485450d67fc9af26671d29a56086a",
+      "bytes": 78072
+    },
+    "capsules/73ecb08094ddfbc8/build/dgx-spark-cuda/test-expert4": {
+      "sha256": "9ee516b47339a2df9693f915217a965d654d48d13212eb804fa032abc416688b",
+      "bytes": 111872
+    },
+    "capsules/73ecb08094ddfbc8/build/dgx-spark-cuda/test-prefix-cache": {
+      "sha256": "56768d3436d34d1abc7691d8c0d45890b98ce6f4a5535af228b03d46edce48ef",
+      "bytes": 221040
+    },
+    "capsules/73ecb08094ddfbc8/build/dgx-spark-cuda/test-qwen-mlx-config": {
+      "sha256": "54efd35bd8a5ffed5aa035972a6b904f9f93ea692a977b53c5a8f3ce496ed1fe",
+      "bytes": 122824
+    },
+    "capsules/73ecb08094ddfbc8/build/dgx-spark-cuda/test-state": {
+      "sha256": "19556eea0c8c3742b56ec3903edf10ce51603dd4bd3f3c2da262f6d398583d32",
+      "bytes": 106872
+    },
+    "capsules/73ecb08094ddfbc8/build/dgx-spark-cuda/test-weight-index": {
+      "sha256": "8ae0eb590a10e24463f0c5d043094f50df76ef04d8a2a0480ad59d8b3632df1b",
+      "bytes": 108048
+    },
+    "capsules/73ecb08094ddfbc8/build/dgx-spark-cuda/test-weights": {
+      "sha256": "3516f3f31c35e02c88c5afa8ac1e0b7e168c4c2199af31e66219364ef45e7632",
+      "bytes": 110080
+    },
+    "capsules/d3819250115cd629/build/dgx-spark-cuda/check-weight-index": {
+      "sha256": "617e4af9168765514d0c59284101c30f8b98900e06fb60b4d46eed538fa2f33f",
+      "bytes": 120456
+    },
+    "capsules/d3819250115cd629/build/dgx-spark-cuda/liblie_core.a": {
+      "sha256": "b8f68694fbfdd6c53d65a9827ec1fe18434f877f157be21042bd7e1290c8cf9d",
+      "bytes": 114336
+    },
+    "capsules/d3819250115cd629/build/dgx-spark-cuda/liblie_cuda_expert_contract.a": {
+      "sha256": "999775bb191ca0e1abf5181a0f16d364b275af3be3884e8998f850d98cd63aee",
+      "bytes": 16354
+    },
+    "capsules/d3819250115cd629/build/dgx-spark-cuda/liblie_cuda_experts.a": {
+      "sha256": "dc45c7053bb632c70d04a148f285976ef143bd192b408f75adacf27927753a91",
+      "bytes": 661262
+    },
+    "capsules/d3819250115cd629/build/dgx-spark-cuda/liblie_cuda_qmm.a": {
+      "sha256": "968f2a178e46ccb05a91a8c70801cf25826a4348a315dc8e500f7ff40c1a99a5",
+      "bytes": 1341312
+    },
+    "capsules/d3819250115cd629/build/dgx-spark-cuda/liblie_cuda_qmm_contract.a": {
+      "sha256": "a170d83648336e15a4f9a5619ac0cda2f0463f574fda2a05166ec1446ed4be14",
+      "bytes": 12880
+    },
+    "capsules/d3819250115cd629/build/dgx-spark-cuda/liblie_flow.a": {
+      "sha256": "4830180a9855868769ad326d61c43f76f9b0c93c20a8a3c2d4d68de64bcd952d",
+      "bytes": 27912
+    },
+    "capsules/d3819250115cd629/build/dgx-spark-cuda/liblie_inference.a": {
+      "sha256": "becc4f0eaf08818b634df255101dd8d7846a472fbac9cec8a32a05cdf2c82472",
+      "bytes": 14076
+    },
+    "capsules/d3819250115cd629/build/dgx-spark-cuda/liblie_qwen_mlx_config.a": {
+      "sha256": "ae647c68c604cd362dc27a52adbfe6042680086a3329bf8f870ef71dd3c0649b",
+      "bytes": 68152
+    },
+    "capsules/d3819250115cd629/build/dgx-spark-cuda/liblie_qwen_state.a": {
+      "sha256": "b2a432a3260ca146482ea1a5922f2b8bfae5a6fb919207c29f6e0711a44b2234",
+      "bytes": 10968
+    },
+    "capsules/d3819250115cd629/build/dgx-spark-cuda/liblie_state.a": {
+      "sha256": "602a70d3ca49a103d4060c5ffd6e7619d5647ec2a60de1e32bf75c15c68fe45d",
+      "bytes": 21352
+    },
+    "capsules/d3819250115cd629/build/dgx-spark-cuda/liblie_weights.a": {
+      "sha256": "0ce8b457a36743c7cf8873ea3b198cde0aabcecd632bc8df931563b5fbc02b1e",
+      "bytes": 92516
+    },
+    "capsules/d3819250115cd629/build/dgx-spark-cuda/test-core": {
+      "sha256": "d27c772b8b0e45d90cae18ea7a2af3d462e3445672368e7bd1434c18ca528be2",
+      "bytes": 221288
+    },
+    "capsules/d3819250115cd629/build/dgx-spark-cuda/test-cuda-experts": {
+      "sha256": "1ffb1b12d8d971c5611fae3e675a77953483db405dc7b3dc20d670321ccc34e8",
+      "bytes": 715184
+    },
+    "capsules/d3819250115cd629/build/dgx-spark-cuda/test-cuda-qmm": {
+      "sha256": "9956bbd9252e291a904207424853d66523c4eb16985a03cc254d3fca81371630",
+      "bytes": 1069808
+    },
+    "capsules/d3819250115cd629/build/dgx-spark-cuda/test-cuda-qmm-contract": {
+      "sha256": "e11392b6422c81d33101d014c326aa55a8fa0c8afc6a50454e32f28590f9587b",
+      "bytes": 78072
+    },
+    "capsules/d3819250115cd629/build/dgx-spark-cuda/test-expert4": {
+      "sha256": "bc2a90edc96b5d0c2195b3b0ff01f7cea72930fe0d1208f75906c352431dc7d7",
+      "bytes": 111872
+    },
+    "capsules/d3819250115cd629/build/dgx-spark-cuda/test-prefix-cache": {
+      "sha256": "064ddf94dc1dad8a06d840cf0d03189680a57b71d3044400b98d18a814c095e1",
+      "bytes": 221040
+    },
+    "capsules/d3819250115cd629/build/dgx-spark-cuda/test-qwen-mlx-config": {
+      "sha256": "b6b1a7612fb5a796b0f3cd7fad8b0b6163a6954df78bf2ffa08cece33895fa92",
+      "bytes": 122824
+    },
+    "capsules/d3819250115cd629/build/dgx-spark-cuda/test-state": {
+      "sha256": "38a37ea22a9cdd4ba4bc65eccb0a64576719016bcb5421e761d5aa37f8849de6",
+      "bytes": 106872
+    },
+    "capsules/d3819250115cd629/build/dgx-spark-cuda/test-weight-index": {
+      "sha256": "d9a47c07696f273cfb951040c328c62072bee74d579b0e4b25bf174126c1d44f",
+      "bytes": 108048
+    },
+    "capsules/d3819250115cd629/build/dgx-spark-cuda/test-weights": {
+      "sha256": "c504f3acd8e23bc12719c9a0f739c01e21c24878ffb3ecaff719f0511b498e83",
+      "bytes": 110080
+    },
+    "capsules/f9b82121b666b915/build/dgx-spark-core-asan/check-weight-index": {
+      "sha256": "6cd2e982f57f22dee57dbb88bb64a1707bae4f6f1bc266ce217c35d422e2d795",
+      "bytes": 648368
+    },
+    "capsules/f9b82121b666b915/build/dgx-spark-core-asan/liblie_core.a": {
+      "sha256": "b5c0b05262aa2fba41e2f082ebc2880d235242edf9fed3a18c27fd93f03561ec",
+      "bytes": 831288
+    },
+    "capsules/f9b82121b666b915/build/dgx-spark-core-asan/liblie_cuda_expert_contract.a": {
+      "sha256": "84a17366155cf7cda6ec7173a0e0c8ce151eb64876a39010427ee920400f398a",
+      "bytes": 131122
+    },
+    "capsules/f9b82121b666b915/build/dgx-spark-core-asan/liblie_cuda_qmm_contract.a": {
+      "sha256": "68fb130e43e041a966c646450312201b68e99cae4784c5404bb9daf43fbda4fb",
+      "bytes": 88192
+    },
+    "capsules/f9b82121b666b915/build/dgx-spark-core-asan/liblie_flow.a": {
+      "sha256": "0c5972b4f7260e45b4e056612b17aa32adfaf94d8e35d48fb1917514d8e5a8cd",
+      "bytes": 230744
+    },
+    "capsules/f9b82121b666b915/build/dgx-spark-core-asan/liblie_inference.a": {
+      "sha256": "cc1e210b5bcedaba8b22c10cd402fe0573349633611c35edc08998a3df7a8eae",
+      "bytes": 80916
+    },
+    "capsules/f9b82121b666b915/build/dgx-spark-core-asan/liblie_qwen_mlx_config.a": {
+      "sha256": "b3bc88d9f787f0f5c9f489bc3e98942dc2f363f95253dbc8776b7815c0cb8559",
+      "bytes": 304992
+    },
+    "capsules/f9b82121b666b915/build/dgx-spark-core-asan/liblie_qwen_state.a": {
+      "sha256": "92d2a4e73d158a40e744a032b4e8003cf29a892cd92eb9a79826af43a589bddb",
+      "bytes": 54160
+    },
+    "capsules/f9b82121b666b915/build/dgx-spark-core-asan/liblie_state.a": {
+      "sha256": "5a52a90dbcfacecac513543b2cbf0e0fc998ebf7291575e30ce7455a66fa8f71",
+      "bytes": 126456
+    },
+    "capsules/f9b82121b666b915/build/dgx-spark-core-asan/liblie_weights.a": {
+      "sha256": "f1454b36e2fef2b39f482f4263ad05a43b82ff5bc7b84c34bb28dfb0aaee6e9b",
+      "bytes": 487508
+    },
+    "capsules/f9b82121b666b915/build/dgx-spark-core-asan/test-core": {
+      "sha256": "6ec317740bd893e2ad73db780fc4867a9ab59dbe620c06aedd10abf1154c32c9",
+      "bytes": 1320192
+    },
+    "capsules/f9b82121b666b915/build/dgx-spark-core-asan/test-cuda-qmm-contract": {
+      "sha256": "39ec895a6fc0c9a9773943c104a8832eb5d6e176347508eea099be394721b22c",
+      "bytes": 112016
+    },
+    "capsules/f9b82121b666b915/build/dgx-spark-core-asan/test-expert4": {
+      "sha256": "0bd14e6e3ef6558dd4495e30080d1afa81da62b31153c513873a2e8c6f9d6b07",
+      "bytes": 546328
+    },
+    "capsules/f9b82121b666b915/build/dgx-spark-core-asan/test-prefix-cache": {
+      "sha256": "afdefb25481b41f6cb028498d8928fd9d72593d223a948db671f7da88e4ae78b",
+      "bytes": 1319336
+    },
+    "capsules/f9b82121b666b915/build/dgx-spark-core-asan/test-qwen-mlx-config": {
+      "sha256": "3834bc6e1547e27e505547d7b45bd9d0b90b525175714f867e1fb078e7ce21b1",
+      "bytes": 662128
+    },
+    "capsules/f9b82121b666b915/build/dgx-spark-core-asan/test-state": {
+      "sha256": "c55fd7e3350ac8183450ef6889792a3f8c4a7b60c3d974124cb0c69590e96cf4",
+      "bytes": 446448
+    },
+    "capsules/f9b82121b666b915/build/dgx-spark-core-asan/test-weight-index": {
+      "sha256": "d2e98e38a5af9e5544b297b6d4e305cef0ba28fc4503ccdf05fbbde2ee00eca4",
+      "bytes": 445440
+    },
+    "capsules/f9b82121b666b915/build/dgx-spark-core-asan/test-weights": {
+      "sha256": "55db05c81c1f67774339ee4ae5a64cfe313ea1ebe7673d2d98e9761d67692bfa",
+      "bytes": 529520
+    },
+    "capsules/f9b82121b666b915/build/dgx-spark-cuda/check-weight-index": {
+      "sha256": "4d98285a793829faffb08565c03917d0e92cc4f5557095838115497a61a53d04",
+      "bytes": 120456
+    },
+    "capsules/f9b82121b666b915/build/dgx-spark-cuda/liblie_core.a": {
+      "sha256": "28fbcf9519279b573195f2bb945d2ee098c4002756a5436af98dcca607f607cb",
+      "bytes": 114336
+    },
+    "capsules/f9b82121b666b915/build/dgx-spark-cuda/liblie_cuda_expert_contract.a": {
+      "sha256": "0aa735e59c9bab0c933ad1c0169aafa4b22770908d965a6516a73a698dcc49f1",
+      "bytes": 16522
+    },
+    "capsules/f9b82121b666b915/build/dgx-spark-cuda/liblie_cuda_experts.a": {
+      "sha256": "8dc0f3ac23ab9f332a2b36a6894a9f1c4cf6753ec385e6900e98695a1ee2dc6e",
+      "bytes": 661262
+    },
+    "capsules/f9b82121b666b915/build/dgx-spark-cuda/liblie_cuda_qmm.a": {
+      "sha256": "d42ab95ab083a02bbd76aad0ad3eef5eb8e357c52363e47ef223a5d28efac15f",
+      "bytes": 1341312
+    },
+    "capsules/f9b82121b666b915/build/dgx-spark-cuda/liblie_cuda_qmm_contract.a": {
+      "sha256": "330e577c43e8149a860a7f4e8006f41915fde742a1ae948a051becc0d90d5b9d",
+      "bytes": 12880
+    },
+    "capsules/f9b82121b666b915/build/dgx-spark-cuda/liblie_flow.a": {
+      "sha256": "c9509b66d150021ea06a1db3d717e24d6ee21192ad634a98f4a23665606c38ee",
+      "bytes": 27912
+    },
+    "capsules/f9b82121b666b915/build/dgx-spark-cuda/liblie_inference.a": {
+      "sha256": "96c62f43e123b0b47d307204c7acc36ab39fd9d31013dc13adaa5ad8c3f44dda",
+      "bytes": 14076
+    },
+    "capsules/f9b82121b666b915/build/dgx-spark-cuda/liblie_qwen_mlx_config.a": {
+      "sha256": "38aa8beb2cbe850e52335b6151958b6c010f59cd86dd8f14c5cef5a9b5fe656d",
+      "bytes": 68152
+    },
+    "capsules/f9b82121b666b915/build/dgx-spark-cuda/liblie_qwen_state.a": {
+      "sha256": "6b67c381783a6c5ddc675b6b909ebb71ecacc4a6575fd3210430283f1111a595",
+      "bytes": 10968
+    },
+    "capsules/f9b82121b666b915/build/dgx-spark-cuda/liblie_state.a": {
+      "sha256": "eb894c6003bf08faf06ed8927f720e78c3fabc785b4a7fe2f23bef2bae3f5143",
+      "bytes": 21352
+    },
+    "capsules/f9b82121b666b915/build/dgx-spark-cuda/liblie_weights.a": {
+      "sha256": "54c92b8d7d0ab73c84d269c32b5b14c9dd936cadf036593c165432a0d7395c9f",
+      "bytes": 92516
+    },
+    "capsules/f9b82121b666b915/build/dgx-spark-cuda/test-core": {
+      "sha256": "2b25d01a707a82b1c4c06c8dc6dd720648448c67ddbbfaf8fd182fee926cd91a",
+      "bytes": 221288
+    },
+    "capsules/f9b82121b666b915/build/dgx-spark-cuda/test-cuda-experts": {
+      "sha256": "ec4f43c447bcdd3fdfc140449b2ba313ff05bffd5acc98d056f9b8e67509f5c4",
+      "bytes": 715256
+    },
+    "capsules/f9b82121b666b915/build/dgx-spark-cuda/test-cuda-qmm": {
+      "sha256": "e30b91c4c0c9ea83fb792306b92b185a253a0be48ad3f5dcb4ac5626f717de28",
+      "bytes": 1069808
+    },
+    "capsules/f9b82121b666b915/build/dgx-spark-cuda/test-cuda-qmm-contract": {
+      "sha256": "8aa67e6ae7fc4cf26265ff07014d57685d5d61696acb9d575a457bfac217751f",
+      "bytes": 78072
+    },
+    "capsules/f9b82121b666b915/build/dgx-spark-cuda/test-expert4": {
+      "sha256": "ceb119fb3ef4acb898d4c28616e64b7ce8564568c054cd61237e37f62428726c",
+      "bytes": 111960
+    },
+    "capsules/f9b82121b666b915/build/dgx-spark-cuda/test-prefix-cache": {
+      "sha256": "429d4cdbdda6f39fd8bc998d11704a318f912a63e9c27b6c8f9d09e805306f2b",
+      "bytes": 221040
+    },
+    "capsules/f9b82121b666b915/build/dgx-spark-cuda/test-qwen-mlx-config": {
+      "sha256": "89f63992ec65075e40a379f17853dd692732c5237fe352a31ca1e78ac8d3edeb",
+      "bytes": 122824
+    },
+    "capsules/f9b82121b666b915/build/dgx-spark-cuda/test-state": {
+      "sha256": "39bd8768e90e4a2a913681ded01f064db050b5d749aea00d8e4e19b8c6d505c2",
+      "bytes": 106872
+    },
+    "capsules/f9b82121b666b915/build/dgx-spark-cuda/test-weight-index": {
+      "sha256": "a754a871c1dc31c71f590304ed22bf342d09aac02d7fecb9c9afe381d80c52e0",
+      "bytes": 108048
+    },
+    "capsules/f9b82121b666b915/build/dgx-spark-cuda/test-weights": {
+      "sha256": "fe8a110cf981c14ca861914658415b8809eefe5d1b36afa90ea26214c90b425f",
+      "bytes": 110080
+    }
+  },
+  "runtime_linkage": "\tlinux-vdso.so.1 (0x0000f87d56f5e000)\n\tlibm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000f87d56dd0000)\n\tlibcudart.so.13 => /usr/local/cuda/targets/sbsa-linux/lib/libcudart.so.13 (0x0000f87d56d10000)\n\tlibstdc++.so.6 => /lib/aarch64-linux-gnu/libstdc++.so.6 (0x0000f87d56a80000)\n\tlibgcc_s.so.1 => /lib/aarch64-linux-gnu/libgcc_s.so.1 (0x0000f87d56a40000)\n\tlibc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000f87d56880000)\n\t/lib/ld-linux-aarch64.so.1 (0x0000f87d56f10000)\n\tlibdl.so.2 => /lib/aarch64-linux-gnu/libdl.so.2 (0x0000f87d56850000)\n\tlibpthread.so.0 => /lib/aarch64-linux-gnu/libpthread.so.0 (0x0000f87d56820000)\n\tlibrt.so.1 => /lib/aarch64-linux-gnu/librt.so.1 (0x0000f87d567f0000)\n",
+  "driver": "NVIDIA GB10, GPU-3c776c03-84d7-ca7e-5851-643dbf837f3c, 580.178.04\n",
+  "nvcc_version": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Wed_Aug_20_01:57:39_PM_PDT_2025\nCuda compilation tools, release 13.0, V13.0.88\nBuild cuda_13.0.r13.0/compiler.36424714_0\n",
+  "collection": {
+    "local": "evidence/dgx-experts-r3",
+    "remote": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/experts-r1, experts-r2 and experts-r3",
+    "files_verified": 99,
+    "archive_sha256": "84c577595354188272ec81226f0c6ffc9e7d5d7856c8e79e3d654430b3f97353",
+    "file_hashes": {
+      "evidence/experts-r1/asan-build/command.log": "6c86c5eac8788c8aab7645588ad3a2cf4418b5fb94b1d627432fab4513d38405",
+      "evidence/experts-r1/asan-build/observations.jsonl": "df090eb2042737335c60175215ea4dad3e7e3ec72ce589526def2fa2e6d54c25",
+      "evidence/experts-r1/asan-build/result.json": "4979f2a72501c032fd7f4d9a47a28cfae4f7c59a9ef21312ba7f510ff05fabbb",
+      "evidence/experts-r1/asan-build/start.json": "b95e1d7c4d520d135826d024f89504dc1a32d8a723ee73661f9484a55996e80d",
+      "evidence/experts-r1/asan-configure/command.log": "03b9d28ab5407d4f86735c9a67752ea96a210ed7d5de00759f915077ebe8ff05",
+      "evidence/experts-r1/asan-configure/observations.jsonl": "22fea5f6a4ed4f752f2ede11fedd3d2ae43de28bd773113760578b084c08eb84",
+      "evidence/experts-r1/asan-configure/result.json": "bc730cb0a31086b42eb34ed1e671836f796d401224acd3eb8dfde235bf9a548a",
+      "evidence/experts-r1/asan-configure/start.json": "500add499c6fda432938fd46085ca96dc4547694542e9596dabf2f9c163bd2f7",
+      "evidence/experts-r1/asan-test/command.log": "4f2f1a2d0c354f1287ee3297df21580cc402bdc5e5337d323e831236d35a24e5",
+      "evidence/experts-r1/asan-test/observations.jsonl": "bc06ec82920fdc31c4e0f93be302b08cbafd5304258e1bbce8cf90afff8edaa6",
+      "evidence/experts-r1/asan-test/result.json": "13806b247409011ee701c51b997ef790c93c8af7c29a65c957c3500c4451bb9d",
+      "evidence/experts-r1/asan-test/start.json": "1d7193bdc5eefaddc65f554a714df2f499243a6c62fe74126d1513c06e03a0e0",
+      "evidence/experts-r1/build/command.log": "2295c743f12054c0fe0e711fed82a718b11510bc0cc92a9d0462174aeb1b04f9",
+      "evidence/experts-r1/build/observations.jsonl": "c75adedf2662a1390b21d7f15240036dff26bae5502b202da152db2a3090b2e9",
+      "evidence/experts-r1/build/result.json": "2cf4236f5d41b05559a47e8b8be56c1efa387435607475ab4b02953cc066d0bd",
+      "evidence/experts-r1/build/start.json": "38e86ca461f6284b3a4372b8a1ebee0d016b8aaad0ff58318cb35ada099e129e",
+      "evidence/experts-r1/configure/command.log": "d299df7f329bf21d7f3c461561b17a301239b9bce450cadf6f127e3064869a2e",
+      "evidence/experts-r1/configure/observations.jsonl": "f62c26216242578fcc531a6fbb5ee065480f76ce608b88a4883a418e50d0a4f9",
+      "evidence/experts-r1/configure/result.json": "520fff2001a132ea021f6cd6b0752b30b4e391f55effa470b7cac7a0431bf9b6",
+      "evidence/experts-r1/configure/start.json": "7943bd7ad84402100b5aaa60b8a503d283f60cd2db11d70df2064c5e38807844",
+      "evidence/experts-r1/core-test/command.log": "41dfeab816780331294c57ca2eb81ed69ad43c9ac2fe933764f38e1dc2da7232",
+      "evidence/experts-r1/core-test/observations.jsonl": "b02f72b60772aab1f094e197d317453b7995628081f24b34347d3bfa07439005",
+      "evidence/experts-r1/core-test/result.json": "164f9ff66e4a135f7896f2726f064202fd886a142b408ebf1cd603ce5f55afda",
+      "evidence/experts-r1/core-test/start.json": "e32b1c41c4b012a8edc7a300cf42609ad0ee2c94c2215cdddd015427b31ec8d3",
+      "evidence/experts-r1/memcheck/command.log": "911273f69112755e480bc954dd01bd1b595490f8d909d40776770dc5ca7db8a6",
+      "evidence/experts-r1/memcheck/observations.jsonl": "338800c95bd6d41ccafb376c54d68b4d11cf5372af0869dfb86a8351714f88aa",
+      "evidence/experts-r1/memcheck/result.json": "177a858adb7f6dd20b0be6e701a25e7d084f1fc24bb69e49571013ed83701cf2",
+      "evidence/experts-r1/memcheck/start.json": "38de8b4b8b0eb807c1128ee9bde8b30327a11fddccb056546a710ecd421f411e",
+      "evidence/experts-r1/original/command.log": "c1c711266fc80a57fee5b22d8e38d7157e0554024d11353b25c4fc2f89957330",
+      "evidence/experts-r1/original/observations.jsonl": "bccdf67e571e3edf7d1d47337467cc5959c1e3ce2d74c81eb20a57bead9205b9",
+      "evidence/experts-r1/original/result.json": "9f1580c163a71d6ca6fabfdfa1c80eb3594f71138c2b7d3447d937af90de770f",
+      "evidence/experts-r1/original/start.json": "623430b3492a4c4a3d4e1d6d247e5580505fa5310d859fc14a577dcea01bb760",
+      "evidence/experts-r1/racecheck/command.log": "3a5fcd647a7dfafc9ab33151c7a21246584499e82afdc070da6bd1c3b2644658",
+      "evidence/experts-r1/racecheck/observations.jsonl": "9d99e5893760ef5b8879e8adab12d1b06b64086daeaa1d3e1bba09c2afed1256",
+      "evidence/experts-r1/racecheck/result.json": "5b9e64564549cec1fbb1c193baed1c4e71dd80f9defbd64c347047efcd499ff2",
+      "evidence/experts-r1/racecheck/start.json": "e70b7b631ff2f66062365fa383cf5f5f83001b101b922bf1001e710ab4f942ba",
+      "evidence/experts-r1/synthetic/command.log": "50b5827a578b47ceb8d0996c03ea5687218fe79deaa51352038375f3d3ba14ec",
+      "evidence/experts-r1/synthetic/observations.jsonl": "c24b73666b73fe958d4481fafb48908d53525ce0fab3568b523fd088a6becfa9",
+      "evidence/experts-r1/synthetic/result.json": "91719aa7391bbd808f26878c39de49b151baf8a0e1523b6bd936d24c59a41309",
+      "evidence/experts-r1/synthetic/start.json": "06043b5ff3a91e852f87dd4d22485ec545e4ad762deabb172125ef200d4b4392",
+      "evidence/experts-r2/build/command.log": "3c88433114b798ddd363c89408d1a02266d0c228e71664bd2c687be2d1eb4753",
+      "evidence/experts-r2/build/observations.jsonl": "1300b4bb6dfacae261051e14d13bc736b2d2b01bdaf5a08f5d31b210fc3e1ce1",
+      "evidence/experts-r2/build/result.json": "3aeece68eb1c37ba0e003aaaa7284e28104fe4dc94c8142ac270912b2967ebfc",
+      "evidence/experts-r2/build/start.json": "2cacd06499a231845c4e9fc0b2a688ff39365dd2d76258ed29fbb1a94747fea1",
+      "evidence/experts-r2/configure/command.log": "b0b897fb7c8bc5ff79cf9236824a039b1de948ad240afe0a29c12826d2311c4f",
+      "evidence/experts-r2/configure/observations.jsonl": "89f196f31248f1fa4a4c95ad603d60e1f31cecf4c237d50c7b80ccfb22f8cbde",
+      "evidence/experts-r2/configure/result.json": "285cd26747089179b25d8a52a13ef0ec2915d0d8d08f728fc37d8f60520d26dc",
+      "evidence/experts-r2/configure/start.json": "516fc3e99f04a1cb7973238691f4b1606019b0fd00dd7e8decd61da680d9b7a5",
+      "evidence/experts-r2/original/command.log": "60ecf824ae4c9cde7cc340470a72ea7a34274bf7e45936a13e6e63de98ed7be8",
+      "evidence/experts-r2/original/observations.jsonl": "37e442aec7b33c1e241e969f328cad5c08c4e960ae3bbc540860af4d328efbc1",
+      "evidence/experts-r2/original/result.json": "91b1b6d08ccf36f78a4763a8c7438d855a590b6aebaf991fa1f619e3d2b6b082",
+      "evidence/experts-r2/original/start.json": "bc54aff10698540315bfa9862492acbf1d538ea2e7e3d4b783533e4f9dcac11d",
+      "evidence/experts-r2/original-memcheck/command.log": "8756c7fba6d55aa0950b1101f37fbbfdf084495d9065ae811de61e2b72686107",
+      "evidence/experts-r2/original-memcheck/observations.jsonl": "912dee21fba9f2bed67c86d0c174d84bfdb36dd976a11f1c48776a812f7dec5e",
+      "evidence/experts-r2/original-memcheck/result.json": "d2643e6ba1f4c5025d3d3f8ae90bd8cdae43235d9ffd4a8141ab18d6d82eadca",
+      "evidence/experts-r2/original-memcheck/start.json": "1116a49f39403d81f62f5ee25001ccacb42296062aa7ac639fbc78ef50ab3c0a",
+      "evidence/experts-r2/original-racecheck/command.log": "d566afa1ba770c68d27c6947b45756057adc78879b3e5c43210a285466d57408",
+      "evidence/experts-r2/original-racecheck/observations.jsonl": "b6462a059fddc80484a7baad37c513925e03eb5a50ec1d1901b9c270c89595d0",
+      "evidence/experts-r2/original-racecheck/result.json": "27da511051ac71625ebf8eea3438d2a151ef6919ef0896090378d4824b85621d",
+      "evidence/experts-r2/original-racecheck/start.json": "50539d90158eeda6d93df72ed3b2c6da9552bb7a829bc0e3301dbe737d384899",
+      "evidence/experts-r2/postflight.json": "50b0a7ffa233de645fe9e6a4b2d720142483211c7399e2f97db6d7755547641b",
+      "evidence/experts-r2/synthetic/command.log": "fecc1ee1b38fcce47d2f7e25813b06c893201694238616de8a19cdd745b4a2b7",
+      "evidence/experts-r2/synthetic/observations.jsonl": "7ab88d39372cda7c7cf8b6fcc67cb53404a01d27c819b0a76b40e1851c449b61",
+      "evidence/experts-r2/synthetic/result.json": "1b8dacf9c6f85b987e76f4312c6b0fae9aade2bc15fa0aae3806ff69e2f4eac5",
+      "evidence/experts-r2/synthetic/start.json": "307f09831f893008e3a224517c97e1264b5bfdc3efae8aa6ebe14d68dd94c3d8",
+      "evidence/experts-r3/asan-build/command.log": "51a9f59609aed2a0ae6314d6b41fce5712806cb210006fe8897bcffd8ca4d95e",
+      "evidence/experts-r3/asan-build/observations.jsonl": "5899985d2eb6e8c6977726a958d18239b57eb35b66c48864f0bb65069ccba20a",
+      "evidence/experts-r3/asan-build/result.json": "3529a6097cb8b33b74a237cbe0f2d6865f04e56af290880d1bde976e8556e08b",
+      "evidence/experts-r3/asan-build/start.json": "51997cb399a9890568353006800cd3361742cb3f0ed729b783aadb5ad0060ce2",
+      "evidence/experts-r3/asan-configure/command.log": "b53e2e8171bf6b1f2db64f0d9e156391123e13eb879b9d9ea2ddb72918c622b8",
+      "evidence/experts-r3/asan-configure/observations.jsonl": "9a21ab2a25e45fe7e46dc7827438cd274450975531e198f7d5faf69f15fe7e53",
+      "evidence/experts-r3/asan-configure/result.json": "b1564a6425e3b02a182fedaa2dee7b762140fd97390699c6196c97d60a82c841",
+      "evidence/experts-r3/asan-configure/start.json": "10a87eb912c2fa65ef307cd791f36cca668dc5d15fb5f751052126d8b02595a8",
+      "evidence/experts-r3/asan-test/command.log": "e5389665ea8440d9fe6fde80973104ead374d66db109cb7aa0f9535d9a7855ab",
+      "evidence/experts-r3/asan-test/observations.jsonl": "e3b3b81ce3cb7f115d16927c1ea18e3536411c1ada5cd236bd0cf3c76d6f7736",
+      "evidence/experts-r3/asan-test/result.json": "0fb33eddfee23f1cbc1c4f8be85cd5ede937c216c8450ae591cc4977be47c028",
+      "evidence/experts-r3/asan-test/start.json": "18c1779639c8903fa91d06b74cb83f77e63e09a85e0e00770262d8b0dd3a14a7",
+      "evidence/experts-r3/build/command.log": "d3180582f1050a6e213d453a339dfb76fda40fddf7a0e34565658b8e89f16536",
+      "evidence/experts-r3/build/observations.jsonl": "c704b750105d5216b69ed78c794e042672331adab8bffdc5df7b6e6cdadda24c",
+      "evidence/experts-r3/build/result.json": "db476caf98dc1540c0b9e0518f294b897430c053e74ca7f551dffb7edc40228e",
+      "evidence/experts-r3/build/start.json": "6a9a82567d97c1f2cd1c1bd0a05246fc39404414d16e8a60f5b6c6c10b3b553f",
+      "evidence/experts-r3/configure/command.log": "46f966b6aed2f2633ceecdc45fa9d929fc7250771571aee08ff623a5ff188add",
+      "evidence/experts-r3/configure/observations.jsonl": "e96aedc4fce5e897c9eb878059461e2ca3e4eb94844066d2c9c0e32ede6b728c",
+      "evidence/experts-r3/configure/result.json": "d7d46e9e9353a8ef9246e80c0de7592f21676c92fc2249e47ce7515b846a626f",
+      "evidence/experts-r3/configure/start.json": "051dd6d7c5b3a7736fb3195fb4b3f07cdd5066623cf5db7b72a4cebadd1f2bf4",
+      "evidence/experts-r3/controller.log": "ee838d13683e19de7d583c95f5669e5eb92e15f953fc48efcb4690411ae18155",
+      "evidence/experts-r3/core-test/command.log": "92ee28d1bf1d59230983b11269f06c6843f4051ce08d37bd073ab0e000bcf3ef",
+      "evidence/experts-r3/core-test/observations.jsonl": "fa2792d291a1ddb43b4490688a729c97fcc42d9cf3e530b50ca6d7fdcda5b2bd",
+      "evidence/experts-r3/core-test/result.json": "43739e9adb954fb5b7660d40db616a804be70562de06d7441ab0b40b8c405b41",
+      "evidence/experts-r3/core-test/start.json": "327cd63b9dba48165d2ac8b7a31c8c40422cb6b1251ae244f7a2b5fdc4f63de7",
+      "evidence/experts-r3/original/command.log": "60ecf824ae4c9cde7cc340470a72ea7a34274bf7e45936a13e6e63de98ed7be8",
+      "evidence/experts-r3/original/observations.jsonl": "c0ef223d6db0f0d03c6cf6de6be91f12ce157691ca360d65f80deacd68218910",
+      "evidence/experts-r3/original/result.json": "c5c4e05f33fb18bd00627f8762eb7eedb144961b6a06cb885d01880b0545789f",
+      "evidence/experts-r3/original/start.json": "eade4f5a7e09b86abbf2ae3751dc8280a9307e1915d29da89c4e9fd42a258f99",
+      "evidence/experts-r3/postflight.json": "be2943049d2b68c7a7764a2a0369d31965ae8d585936dc34f8315c1a9b9d28ae",
+      "evidence/experts-r3/synthetic/command.log": "fecc1ee1b38fcce47d2f7e25813b06c893201694238616de8a19cdd745b4a2b7",
+      "evidence/experts-r3/synthetic/observations.jsonl": "7217c8a4e9632757023223dee6e07c604928b9bb78ff31071e1c373cedf94cc3",
+      "evidence/experts-r3/synthetic/result.json": "834da2248485bf8763ff287076985c0cd10bd6b99fd5eb2a29d327bb7d5d7929",
+      "evidence/experts-r3/synthetic/start.json": "59f235c1cf0564494820d06b18b1ff08ca97af37d989c2311e847495bcb407a1"
+    }
+  },
+  "revision_r2_to_r3": {
+    "changed_files": [
+      "src/cuda_expert_contract.c",
+      "tests/test_expert4.c",
+      "third_party/tensorfold-audit.json"
+    ],
+    "reason": "Reject extreme prepared launch capacity that could overflow the signed decode-loop increment; no CUDA arithmetic changes."
+  }
+}

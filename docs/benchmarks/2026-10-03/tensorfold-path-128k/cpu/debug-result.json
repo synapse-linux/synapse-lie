@@ -1,0 +1,134 @@
+{
+  "supervisor": {
+    "pid": 385781,
+    "start_ticks": 72152123,
+    "group": 385781,
+    "parent": 385780,
+    "state": "R"
+  },
+  "started_ns": 1791024972484131370,
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "import json,subprocess,sys\ncommands=[['cmake', '-S', '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/a8b94a2ec7105a01', '-B', '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/tensorfold-fan-r1/debug', '-DLIE_TENSORFOLD_PATH=ON', '-DLIE_CORE_ONLY=ON', '-DBUILD_TESTING=ON', '-DCMAKE_BUILD_TYPE=Debug', '-DLIE_SANITIZERS=OFF'], ['cmake', '--build', '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/tensorfold-fan-r1/debug', '--parallel', '2', '--target', 'synapse-lie-bench', 'test-tensorfold-path'], ['ctest', '--test-dir', '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/tensorfold-fan-r1/debug', '--output-on-failure', '-R', '^(tensorfold-path-(owner|cli)|spark-fan-thermal)-cpu$']]\nfor argv in commands:\n r=subprocess.run(argv)\n print(json.dumps({\"command\":argv,\"exit_code\":r.returncode}),flush=True)\n if r.returncode:sys.exit(r.returncode)\n"
+  ],
+  "image": "sha256:05620ace4085baa58e1e4049cd6e9512c5c54959d32744019766672a5d2c824a",
+  "gpu": false,
+  "memory_budget_mib": 4096,
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "CUDA_VISIBLE_DEVICES": "",
+    "LC_ALL": "C",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "mounts": [
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/a8b94a2ec7105a01",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/a8b94a2ec7105a01",
+      false
+    ],
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/tensorfold-fan-r1",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/tensorfold-fan-r1",
+      true
+    ],
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/tensorfold-fan-build-r1",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/tensorfold-fan-build-r1",
+      true
+    ]
+  ],
+  "thermal_profile": "conservative",
+  "exit_code": 0,
+  "errors": [],
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "container": "d668fbbfae8d6f018ed504bd4eb90cb3549e7418f922414fb463eb937319270e",
+  "child": {
+    "pid": 385856,
+    "start_ticks": 72152152,
+    "group": 385856,
+    "parent": 385832,
+    "state": "S"
+  },
+  "state_after": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "2026-10-03T10:56:12.710452444Z",
+    "FinishedAt": "2026-10-03T10:56:14.091617888Z"
+  },
+  "container_exit_code": 0,
+  "owned_processes": [
+    {
+      "pid": 385856,
+      "start_ticks": 72152152,
+      "group": 385856,
+      "parent": 385832,
+      "state": "S"
+    },
+    {
+      "pid": 385869,
+      "start_ticks": 72152157,
+      "group": 385856,
+      "parent": 385856,
+      "state": "R"
+    },
+    {
+      "pid": 386053,
+      "start_ticks": 72152213,
+      "group": 385856,
+      "parent": 385856,
+      "state": "S"
+    },
+    {
+      "pid": 386054,
+      "start_ticks": 72152219,
+      "group": 385856,
+      "parent": 386053,
+      "state": "S"
+    },
+    {
+      "pid": 386303,
+      "start_ticks": 72152251,
+      "group": 385856,
+      "parent": 386054,
+      "state": "S"
+    },
+    {
+      "pid": 386306,
+      "start_ticks": 72152252,
+      "group": 385856,
+      "parent": 386303,
+      "state": "S"
+    },
+    {
+      "pid": 386394,
+      "start_ticks": 72152260,
+      "group": 385856,
+      "parent": 386306,
+      "state": "S"
+    },
+    {
+      "pid": 386473,
+      "start_ticks": 72152269,
+      "group": 385856,
+      "parent": 386306,
+      "state": "S"
+    }
+  ],
+  "container_removed": true,
+  "ended_ns": 1791024975005256051,
+  "signals": []
+}

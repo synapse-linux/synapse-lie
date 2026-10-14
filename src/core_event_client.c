@@ -13,7 +13,7 @@ lie_flow *lie_job_flow(lie_job *j) {
 static bool semantic_mode(lie_job *j) {
     if(!j||j->output_mode==1)return false;
     if(!j->events){lie_job_info info;lie_job_snapshot(j,&info);
-        j->events=lie_event_stream_create(j,j->flow,&j->request,info.max_decode_output_tokens,j->output_identity);}
+        j->events=lie_event_stream_create(j,j->flow,&j->request,info.max_decode_output_tokens,j->output_identity,&j->reasoning_format);}
     if(!j->events)return false;
     j->output_mode=2;atomic_store(&j->semantic_active,true);return true;
 }

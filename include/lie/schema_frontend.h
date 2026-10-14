@@ -4,6 +4,7 @@
 #include "lie/schema_compiler.h"
 #include "lie/schema_arena.h"
 #include "lie/schema_string.h"
+#include "lie/tool_syntax.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -50,6 +51,11 @@ typedef struct {
   lie_lexeme_table_info lexemes;
 } lie_schema_frontend_info;
 void lie_schema_frontend_description_init(lie_schema_frontend_description *);
+/* Allocation-free representability probe for a model's native parameter
+ * syntax. This does not validate a schema or weaken strictness: the selected
+ * format must still pass the normal compiler. False selects the JSON form.
+ * Schemas and syntax remain borrowed and immutable for this call. */
+bool lie_schema_frontend_native_shape(const lie_json_value *, const lie_tool_syntax *);
 /* Complete native C17 frontend, no typed schema/regex factory callbacks.
  * Owns compilation state, copied derived roots, predicate registration/memos,
  * temporary body/normalization arenas, leaf policies and diagnostics. Uses
@@ -78,6 +84,22 @@ lie_schema_frontend_status lie_schema_frontend_compile(lie_schema_frontend *,
   const lie_json_value *, bool strict, bool object_only,
   lie_schema_frontend_output *, lie_schema_frontend_error *);
 void lie_schema_frontend_describe(const lie_schema_frontend *, lie_schema_frontend_info *);
+/* Compile native parameter blocks through the SAME schema validator. No
+ * best-effort weakening: unsupported roots/string unions/reference envelopes
+ * refuse explicitly. The root must be a closed object with directly typed
+ * properties (at most 128); nested typed JSON values keep the full existing
+ * schema language. Root unions/finite values and strings requiring the reserved
+ * delimiter are not representable by this entry point. Strings retain length,
+ * Unicode, pattern, format and filtered enum/const constraints as literal UTF-8.
+ * Required names are mandatory, duplicates/unknown names impossible. Up to ten
+ * properties permit any order; larger objects retain schema order. The normal
+ * strict rule (all properties required) remains unchanged. Syntax is borrowed
+ * for this synchronous call only; published programs own all delimiters.
+ * Output program/table/prompt ownership and failure-phase rules match compile.
+ * This API does not select a model, change prompts or enable a server path. */
+lie_schema_frontend_status lie_schema_frontend_compile_parameters(
+  lie_schema_frontend *, const lie_json_value *, bool strict,
+  const lie_tool_syntax *, lie_schema_frontend_output *, lie_schema_frontend_error *);
 void lie_schema_frontend_release(lie_schema_frontend *);
 /* Output is a move-only ownership record: never shallow-copy owning records.
  * Release retires program before predicate table and resets the record. */

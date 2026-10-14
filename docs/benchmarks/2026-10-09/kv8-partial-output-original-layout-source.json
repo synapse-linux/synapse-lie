@@ -1,0 +1,48 @@
+{
+  "schema": "synapse-lie.kv8-partial-output-original-layout-source.v1",
+  "date": "2026-10-09",
+  "scope": "Source-only selected quantized attention MMA-to-blocked partial-output exchange",
+  "original_source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "reference_cached_ptx_sha256": "23a1377df1c8f8ac72f97ef34e128913b5e838c9897da5686a6a895583cd06ff",
+  "reference_cached_ttgir_sha256": "e49c99b1ed80f1343a6228cdb4affd5945aef13f0fbe1eba61984722fc0ecbfc",
+  "reference_python_attention_sha256": "ab41744715725efb604a95be94c02ed5699e3dcb0148e5c1909ec8db1fa84692",
+  "native_base_commit": "a99e3eac4aa9618f9de15ad55a7f2fd48d45bfbd",
+  "file": "kernels/cuda/attention.cu",
+  "before_sha256": "9b9abd0f19730648cadb8d02909f7d1d373ef389e825bc33ca2efd565c1b40ed",
+  "after_sha256": "82a8e8b65a85148356b8193e975771cb0fb94b124dd9ff472280083f1a1db873",
+  "source_mapping": {
+    "quantized_only": true,
+    "original_shared_writer_reader_formula_matched": true,
+    "shared_bytes_reused": 16384,
+    "shared_four_fp32_stores_per_lane": 8,
+    "shared_four_fp32_loads_per_lane": 8,
+    "active_four_fp32_global_stores_per_lane": 6,
+    "public_four_byte_alignment_fallback": true,
+    "global_head_indexing": "Additive original Python and TTGIR semantics",
+    "numerical_arithmetic_changed": false,
+    "reactive_or_resource_owner_changed": false
+  },
+  "host_mapping_check": {
+    "exit_code": 0,
+    "lanes_enumerated": 128,
+    "accumulator_words_per_lane": 32,
+    "distinct_shared_words": 4096,
+    "largest_shared_word_byte_offset": 16380,
+    "distinct_live_output_words_per_chunk_and_kv_group": 3072,
+    "chunks_checked": [0, 1, 2],
+    "kv_groups_checked": [0, 1],
+    "every_live_output_matches_original_accumulator_logical_head_and_channel": true,
+    "output_address_collisions": 0
+  },
+  "cached_ptx_global_address_observation": {
+    "original_python_and_ttgir_add_head_offset": true,
+    "ptx_first_two_head_offsets_use_or_b32": true,
+    "executed_sass_or_runtime_effect_verified": false,
+    "native_retains_original_source_addition": true
+  },
+  "cuda_compiled": false,
+  "model_output_tested": false,
+  "fault_equivalence_tested": false,
+  "performance_measured": false,
+  "no_future_gpu_grant_inferred": true
+}

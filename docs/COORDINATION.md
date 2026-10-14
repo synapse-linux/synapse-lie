@@ -1,5 +1,2405 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark HC quality r46 retired — October 14, 2026
+
+Plan36cd90edbe5414d4192bae7ee985895257d911f14c897960c0f170a543bfb059
+builds source6080d770 with HC phase masks0/1 and completes six fixed-continuation
+score runs (prefix2048/chunk2048/continuation512), without throughput tests.
+Runner0/postflight0/local analysis0. Evidence collected and hash-recorded;
+two scans show owned processes/containers absent, no compute clients, original
+lease released and model stat unchanged. No .156/.157 access, model file
+conversion/hash, deployment, tuning or future reservation.
+
+## Dedicated Spark HC inject r44 retired — October 14, 2026
+
+Pland5be4b54a67f161ec33ea0c42ffcd9d52073d986cc3ad0d84c4738a5f36265ba
+builds b6eb36de, passes the selected Q8 numerical suite, runs two complete
+fixed2048/TG256 performance arms and four exact2048/TG512 quality cases.
+The original-HC performance control is the SHA-verified retained R42 binary;
+quality reference is retained R38 output. Runner0/postflight0; two scans verify
+owned processes/containers absent, no compute clients, original lease released,
+model stat unchanged. All evidence collected and reviewed locally. No .156/.157
+access, file conversion/hash, deployment, tuning or future reservation.
+
+## Dedicated Spark HC Q8 r41–r43 retired — October 14, 2026
+
+R41 plan0f3376a3a19373a958e848134dff2718e1579b500d42c4a2d548547d368fdacc:
+shared-client CUDA build, source quantizer byte oracle and HC fixtures pass.
+R42 pland15f2824926a0b21c4e125df34f1ae2008cfc79af65937233a1829acaf6e9b62:
+three complete fixed2048/TG256 phase comparisons finish.
+R43 plan2f41c377e6eddbe37dd48bb1c52d9a450853d9395f5c756e30862d79bc0ec082:
+exact R42 decode binary profiled once, no rebuild. All runner/postflight exits0;
+each two-scan receipt confirms owned processes/containers absent, no compute
+clients, original lease released and model stat unchanged. Source capsules,
+raw evidence, hashes and local analysis retained. No .156/.157 access, model
+file conversion/hash, deployment, tuning or future reservation. R42 converts
+only admitted in-memory HC derivatives during owned startup. A read-only
+progress query failed on root-owned files and a later SSH query timed out;
+neither caused a job restart. Collection subsequently completed successfully.
+
+## Dedicated Spark paired-Q8 r40 retired — October 14, 2026
+
+Plan9d403a5a4a8f8d8799aee7c55d0fe2d505768eb03c09da86cd9e936695ce2741
+freezes the4c6d5b4b working-tree kernel patch by full source manifest. Both
+CUDA builds, numerical suites and fixed2048/TG256 warmup1/trials3 model arms
+complete; runner0/postflight0. Original .158 lease released, owned processes/
+containers absent, compute clients empty, model stat unchanged in two scans.
+No .156/.157 access, deployment or future reservation. Raw evidence retained.
+
+## Dedicated Spark selected-path profile r39 retired — October 14, 2026
+
+Plan7c92bf9e18d9e00a1643cea36ae4afc53d4251f05315bc34ea0fae5b3f410794
+profiles the verified R38 candidate binary without rebuilding. Runner0 and
+two-scan postflight0; original lease released, owned processes/containers absent,
+compute clients empty and model stat unchanged. SQLite and raw trace collected.
+No .156/.157 access or future reservation. Instrumented timings are diagnostic.
+
+## Dedicated Spark exact-input quality r38 retired — October 14, 2026
+
+Planb4c8d662f05449f871aa8f4bfa776281ab765c39ad3b870cdc67a5c10745cd2f
+builds sourcee39a908f and completes eight original-model quality executions
+with unchanged R36 numerical policies and exact input IDs. Runner0/postflight0;
+local input/output review passes. Two scans confirm no owned processes or
+containers, empty compute clients, original lease released and model unchanged.
+No .156/.157 access, deployment, tuning or future reservation. R38 retained.
+
+## Dedicated Spark quality r37 retired — October 14, 2026
+
+Plancf0aed11356e51e7eb0119eea47ae4ef6c2d6cd1ec59d90c8023d73d5baa5e62
+reuses hash-verified R36 binaries (no build) for eight original-model executions.
+Runner0/postflight0; two scans confirm owned resources absent, model unchanged,
+compute clients empty and original .158 lease released. Local prompt-identity
+review exits1; results are not accepted as the intended quality comparison.
+No .156/.157 modification or future grant. Evidence retained under r37.
+
+## Dedicated Spark phase-separated r36 completed — October 14, 2026
+
+Planf1822199241f12932ba436e448d245e3ed11db48cc077391d230c7654bc9f0e9
+runs source836a0806 using original .158 lease, pinned image/model and existing
+fan supervision. Two complete fixed2048/TG256 arms, each warmup1/trials3,
+finish with runner0/postflight0. Two scans confirm owned processes/containers
+absent, empty compute clients, unchanged model stat and original lease released.
+Collected raw results and hashes locally; no .156/.157 access or future grant.
+Evidence: `evidence/qwen38-ds4-phase-selected-20261014-r36/analysis.json`.
+
+## Dedicated Spark C1 combined r35 completed — October 14, 2026
+
+Plan59c6868ab8c618be7755494a686f3dbe9d1824c3f38359078ae6ab0aa5edff9e
+ran source41c33720 under the original .158 lease, pinned image and existing fan
+supervisor. Both arms complete one warmup and three2048+256 samples. Runner
+exit0, postflight exit0; two scans show owned processes/containers absent,
+compute clients empty, model stat unchanged and original lease released.
+Results collected locally. No .156/.157 access or future reservation.
+Evidence: `evidence/qwen38-ds4-c1-combined-20261014-r35/window/postflight.json`.
+
+## Dedicated Spark cohort sampling r34 completed — October 14, 2026
+
+Plan `b42e466467bed10db0bc16c2e61c045c974fa979e35d454b05660b881f48da42`
+ranfc57bb82 under the original .158 lease, model-stat check, pinned image and
+fan supervisor. Build and C2/C4/C8 functional runs pass; runner exit0 and
+two-scan postflight exit0. Original lease released, owned resources absent,
+model stat unchanged. No .156/.157 access or future grant. Evidence in r34.
+
+## Dedicated Spark cohort phase check r33 — October 14, 2026
+
+Plan `16e9e8820f2003acc9d78d04c6e166e156c55accb694e5daba3cdd0e410f5127`
+ran1bb574d6 under original .158 lease, unchanged model stat, pinned image and
+fan supervisor. Build passes; C2 reaches sampling and rejects the State phase.
+Runner exit1, two-scan postflight exit0; owned resources absent, original lease
+released. No .156/.157 access or future grant. Evidence retained in r33.
+
+## Dedicated Spark combined QSA check r32 — October 14, 2026
+
+Plan `cc7b9eb2bf3f8d432e943f7ff5bd3bee5c3005fcfb8fab74d040be76bb8909c9`
+ran9f141f16 under the original .158 lease, unchanged model stat, pinned image
+and fan supervisor. CUDA build passes; C2 passes QSA and rejects PLE phase
+consistency. Run exit1, two-scan postflight exit0; original lease released and
+owned resources absent. No .156/.157 access or future grant. Evidence in r32.
+
+## Dedicated Spark cohort cycle check r31 — October 14, 2026
+
+Plan `a568744b772889f76429c2d92f98d53b789911a65df6caa2c81c6a0527f819b6`
+ran b5816df4 under the original .158 lease, pinned image, unchanged model stat
+and fan supervisor. CUDA build passes; C2 passes GDN preflight and fails QSA
+storage validation. Runner exit1, two-scan postflight exit0, original lease
+released and owned resources absent. No .156/.157 use or future grant.
+Evidence: `evidence/qwen38-ds4-cohort-cycle-20261014-r31/analysis.json`.
+
+## Dedicated Spark cohort alias check r30 — October 14, 2026
+
+Plan `db2ea5d160ee3b2e80ad0ecc790c7c331282aa118e8cd0e4ca68ad873af3b26d`
+freezes e3aed1dd plus the exact shared-scratch exclusion. The first transfer
+failed before connection/staging; the retry passed source, original .158 lease
+and model-stat preflight. Pinned image and fan supervisor unchanged. CUDA build
+passes; C2 rejects a GDN cycle layer loan after passing the previous alias
+check. Runner exit1, two-scan postflight exit0; original lease released and
+owned resources absent. No .156/.157 access or future grant. Evidence in r30.
+
+## Dedicated Spark cohort PLE check r29 — October 14, 2026
+
+Plan `dc1941bc065e543dc149897014e0a2a220f7fa9c7435c87fad398b0c98f1ed2e`
+freezes 0b137e6a plus the workspace-lifecycle patch. Original .158 lease,
+model stat, pinned image and fan supervisor were verified. Initial transfer
+connection timed out before staging; a read-only check confirmed no r29 window
+before retry. CUDA build passes, C2 rejects GDN operand overlap; run exit1,
+two-scan postflight exit0, owned resources absent and original lease released.
+No .156/.157 access or future grant. Evidence retained under r29.
+
+## Dedicated Spark cohort descriptor check r28 — October 14, 2026
+
+Frozen plan `17f3893ade68fe9b667d83b7215c52d7ee3d787d80fa9007521ee64764e3882b`
+ran source b54051c1 under the original dedicated .158 lease, pinned image and
+existing fan supervisor. Five incremental build steps pass; C2 fails PLE span
+validation before C4/C8. Runner exit1, two-scan postflight exit0; owned
+resources absent, original lease released and model stat unchanged. No .156
+or .157 access, deployment, tuning or model conversion. No future grant.
+Evidence: `evidence/qwen38-ds4-cohort-fixed-20261014-r28/analysis.json`.
+
+## Dedicated Spark backend diagnostic r27 — October 14, 2026
+
+Plan `0d65ad37ae65290c97ef6d895d70f6c646ee7f15b424058542acd2293ba92040`
+ran source346ba786, C2 physical2048/chunk2048/TG32, under the original `.158`
+lease and existing bounded runner/fan supervisor. Preflight passed. The run
+exited1 on the cohort QSA binding; postflight exited0 with two empty owned
+process/container scans, no compute clients and original lease release.
+Collected evidence is retained; no job/reservation/future grant remains.
+No `.156` change, deployment, model conversion or payload hash.
+
+## Dedicated Spark C2 diagnostics r25/r26 — October 14, 2026
+
+R25 plan `610563898750d70a170dce56f85b3eb6ce1c5544768354bd82b0155c1c00d6f5`
+and r26 plan `e21b2c4a6f2107739282c08a407ad828b72a52746de9b85f266f572423d70950`
+ran sequentially after their own preflights under the original `.158` lease,
+existing bounded runner and fan supervisor. Both target only C2 fixed2048,
+chunk2048/TG32 with model read-only. Both run exit1, postflight exit0; two scans
+confirm no owned processes/containers, no compute client and lease release.
+Sources/logs/closure hashes are collected. No `.156` use or deployment, no
+remaining job, reservation or future grant from either diagnostic window.
+
+## Dedicated Spark corrected model r24 — October 14, 2026
+
+Plan `91fd40fdcc5ddef850acf55d042e9e11143c5b64413b870767fb331f28869a20`
+used sourced40cbfe3 under the existing `.158` lease/runner/fan supervisor,
+110000 MiB headroom and1800-second bound. Preflight verified the source,
+original lease/model metadata and empty compute list. C1 completed2048+32;
+C2 failed decode frontier validation, so C4/C8 were not reached. Runner exit1,
+postflight exit0; two scans confirm own processes/container absent, no compute
+clients and original lease released. Logs and binary hashes are collected.
+No deployment, `.156` change, remaining job, reservation or future grant.
+
+## Dedicated Spark dense diagnostic r23 — October 14, 2026
+
+Plan `236df130c407570107bd11d33dfb748e5c3e50fc9c85614544b512d488fa93bb`
+ran source6ed10d6c with the same all-candidate CUDA flags on dedicated `.158`.
+Source, binary build inputs, original lease and model metadata passed preflight;
+the existing bounded runner owned the original lease and thermal supervisor.
+Build succeeded; original-model C1 prefill failed on an absent scratch loan.
+Runner exit1, postflight exit0, two scans confirmed no owned process/container
+or compute client and original lease release. Evidence is collected locally.
+No deployment, `.156` use, model modification or future grant.
+
+## Dedicated Spark combined model integration r22 — October 14, 2026
+
+Plan `a2df5ad5138892db0e65085452408824226fb21fa7fcc4f6d185af889bb01a4c`
+uses the r21 source capsule and verified public benchmark binary
+`4d124fbfc25fb07377d55b1d40338a20d20d97755462aea6ec4330ad6b43e29f`.
+The bounded functional window runs C1/C2/C4/C8, physical2048/chunk2048,
+context8192/TG32, no warmups, one repetition. Model/source/build are read-only;
+only the owned evidence directory is writable. No performance promotion,
+deployment or `.156` change. Original lease identity, model metadata, empty
+compute list, source manifest and binary hash passed preflight. The existing
+runner owns the lease and fan supervisor with110000 MiB headroom and1800-second
+timeout. R22 ended with run exit1 at the initial C1 dense-loan validation; C2/C4/C8
+were not reached. Postflight exits0 with two empty owned-process/container
+scans, no compute clients, original model metadata unchanged and lease
+released. No remaining job or reservation from this window.
+
+## Dedicated Spark GDN qualification r21 — October 14, 2026
+
+Plan `3da5566939390c88b31c75e7c0c6402172247ce19c4e1e616d7ff815cefba989`
+freezes source `1369b157` in `qwen38-ds4-gdn-integration-20261014-r21`.
+It builds the server and both benchmark clients with the GDN prefill/decode,
+cuBLAS and HC candidates, then runs the existing synthetic GDN numerical
+fixture with GGUF convention. No original-model payload is mounted, no
+throughput comparison or deployment is performed. Source/component hashes,
+original lease66306:35395086, empty compute list and original model metadata
+were checked before the runner started. It uses the pinned dependency image,
+16384 MiB admission headroom,1800-second bound and existing fan-controller
+supervisor. The initial sandbox SSH failed before connection; escalation
+started the same plan after successful preflight. R21 completed with runner exit0 and postflight exit0:28 GDN numerical cases
+pass, the public/kernel binaries link, two scans show no owned process or
+container and no compute client, and the original lease is released. Collected
+hashes and results are retained under the exact r21 evidence directory. No job,
+reservation or future grant remains from this window.
+
+## Dedicated Spark combined import qualification — October 14, 2026
+
+Plan `8cbdefcef4107d84fd9bd7e05fc4bfcf3378e00749820fa72fb164e14278a14d`
+freezes `qwen38-ds4-integration-20261014-r17`: one CUDA build of the public
+server/bench, kernel diagnostic and focused synthetic numeric fixtures for
+DS4 dense component GEMMs, HC writeback/upmix and cohort MoE. Source hashes
+are verified in the isolated persistent capsule before execution. The runner
+uses the original `.158` lease66306:35395086, pinned dependency image and
+existing fan-controller/firmware-margin supervisor, bounded to1800 seconds
+and16 GiB admission headroom. Original model payload is not mounted or read;
+only its original metadata is checked. No throughput comparison, deployment,
+foreign termination, `.156` change or `.157` use is authorized by this window.
+Preflight found unchanged boot/model identity, empty compute/container lists
+and the original lease available. A staging SSH connection timed out before
+connection; a fresh check proved the candidate path absent before retrying.
+The r17 runner exited1 at public-client link: the full build had ICU disabled
+while the native schema sampler requires Unicode symbols. CUDA source objects
+and the kernel diagnostic linked; no numerical fixture ran. Two-scan postflight
+passed, the owned container/processes are absent, original model metadata is
+unchanged and the original lease is released. Collected hashes are retained.
+Follow-up r18 plan `1419df2b138a62ff64279beef6be4cc331d93491d50fba72ba2cea68e7a8adf2`
+enables the ICU dependency already present in the pinned image, corrects
+`make spark`, and reuses r17 build objects. It preserves numerical source and
+the same bounded fixture commands. R18 exits0: complete public/kernel builds
+and113 synthetic numeric cases pass. Two-scan closure
+`52b85824763e38c0e8038d0c095b8c5c557cfeb4bbc9599e81e8619788cc51b6`
+confirms no owned process/container or compute client and release of the
+original lease. Collected file hashes and results are verified locally.
+No remaining job, reservation or future grant; original-model and throughput
+acceptance remain separate.
+
+## .156 LIE service ACPI100 admission — October 13, 2026
+
+After the r2 thermal closure, a fresh read-only preflight found boot
+`7bd02634-13df-4102-b285-587c13eca15b`, unchanged original model metadata,
+original lease66306:8258315 available, both LIE ports free, expected GPU UUID,
+zero compute clients and ACPI firmware critical trips104.8°C. Plan
+`0e7d25f2f23f88e584e801f599b0d1b2d8be1cb036248e8cd857455d077dbcb0`
+was hashed with the new service-only ACPI100 supervisor and the same verified
+server binary. The new release is isolated at `releases/20261013-r3`;
+`synapse-lie-qwen-156-r3.service` is currently LIVE with Restart=no. Its own
+original lease remains held for the lifetime of the service; this is no closure
+or future grant. First post-test check: active, API model ready, 43 thermal
+observations without violations, ACPI limit100, NVMe limits unchanged. No
+.157 use, model conversion, host package installation, fan tuning or foreign
+process termination. Evidence:
+`evidence/qwen38-serving-http-20261013-r1/acpi100-service-20261013-r1/`.
+
+## Spark HTTP deployment — October 13, 2026
+
+Isolated dependency image: `sha256:01359afa954045ab56e4f9d296d2ba70bcbba26d7193ee921e62985917358d5f`.
+Final .158 build plan: `53ed7a65d640771e0a0f130d42d868c002531a443b0337fc8f1bc88441135abf`.
+Server SHA256: `a2af4e5c82d7ceab17bf631351ea2b8b0aa99c2b187b143456643e66a496b144`.
+Independent build closure: `4b4a92a3019e0414a87e2be32ae599a17cfd73d85ec027a42369d32ee7559c29`;
+original .158 lease released, owned jobs/containers absent. No .157 use.
+
+The separately authorized .156 service has now stopped after an ACPI sensor
+reached its configured85.0°C limit. The supervisor reports exit125, no owned
+children and its original lease released; no new admission or restart was
+performed. Frozen r2 plan
+`75a4c8bb805e0e85f2b80c45599f2795d89a373e40bd30c7d74a392bf7df3a31`
+held its original own lease66306:8258315 while serving port8000; management
+bound loopback19880. Unit `synapse-lie-qwen-156.service` has Restart=no and
+is not enabled at boot. Original weights remain read-only and unconverted;
+no host dependency installation or foreign process termination. The earlier
+functional HTTP/Pi checks used that admitted r2 service.
+The initial r1 service was stopped and its own children retired before r2.
+Evidence and failed attempts: `evidence/qwen38-serving-http-20261013-r1/`.
+
+## Dedicated Spark shared-core build — October 13, 2026
+
+Frozen build-only plan `1a55eec00e16e5e7e51607d8b18a3d466bb612ebf296676db30e1eb277db9c83`
+compiled the physical-token bench and common-core CUDA executor archive with
+exit0. No GPU inference, throughput test, model payload hash/conversion,
+foreign termination or .157 use. Independent closure
+`bd487bff963b43a0bb064a89388c3131eda206e0e09e109ccaae72047533449e`
+confirms two empty process/container/compute scans, unchanged model metadata
+and release of original66306:35395086 lease. No outstanding job/reservation or
+future grant. Full HTTP build/deployment remains pending development dependencies.
+
+
+## Dedicated Spark expanded IQ2 window — October 13, 2026
+
+Plan `1c6783fcc9565a25615df1daac1c7eb84fcdf9c44b45206f3297dddeca8b1027` completed build, numerical fixtures and complete
+fixed2048 comparison with exit0. Collected hashes verify; independent closure
+`6d1ed61abb28fef9fa4d0def65483932738a6f97ecfe4567df001582d9b06cb8` confirms two empty owned-resource/compute scans, unchanged original
+model metadata and released66306:35395086 lease. No .157 use, model payload
+hash/conversion, foreign termination, remaining job/reservation or future
+grant. Candidate loses decode and prefill throughput; qualified default stays.
+
+## Dedicated Spark native Q8 pair window — October 13, 2026
+
+Plan `36762a2f32ddd7abef88031110849922acf879c0bdb32c603b755eec5731bc24` completed build, exhaustive pair/dense
+numeric checks and complete fixed2048 comparison with exit0. Collected
+hashes verify; independent closure
+`0fcbc40a01d4fa361b7b1f14c3e35349c092a64128ea7e8d931157b761371828` confirms two empty owned-resource/
+compute scans, unchanged model metadata and released original66306:35395086
+lease. Maximum59°C, fan step5/12, zero violations. No .157 use, payload hash,
+model conversion, foreign process termination, remaining owned job or
+reservation, or future grant. A later window requires fresh admission.
+
+
+## Dedicated Spark source-tile Q8 window — October 13, 2026
+
+Frozen plan `43cdc12c5180dbd44c7edd03a8d5b052177293e63dfe6a0eb7881eb3ee2e7bf8` completed CUDA build,
+numerical qualification and both complete fixed2048 comparison arms with
+exit0. Collected output hashes verify. Independent closure
+`3a5d55df8b72323f6848d8fd8f39fa58ea39ccfe31b40225aea13dccd738015b` confirms two scans without
+owned processes/containers/compute clients, unchanged original model
+metadata and release of original66306:35395086 EX|NB lease. GPU maximum59°C,
+fan step5/12, zero thermal violations. No .157 use, model payload hash or
+conversion, foreign process termination, outstanding job/reservation or
+future grant. A subsequent window requires fresh admission.
+
+
+## Dedicated Spark corrected comparison and profile — October 13, 2026
+
+Plan `e176046eb767d3d14b965081f3666862658271ebf74d07088caaaa45d3f74e71` completes scalar/vector shared-Q8 comparison after
+identical GDN correction; build, six numeric cases and matched exact2048
+throughput arms exit0. Independent closure
+`423c4e66326e7cdc76e7ca39cf9e6c3f71f526688771a5068c3cf43b57f1d700` verifies empty owned resources, unchanged
+model metadata and original66306:35395086 lease release. Max59°C, fan step5/12,
+zero violations.
+
+Subsequent plan `206395e868d0b2152d7b13cf47349e2832219b838c971b54dc65105199312553` records one fixed2048 current-binary trace,
+exit0. Collected hashes verify; independent closure
+`0a56e43a21820f3e517ebddd88f6fde1566698e7aecd76008b116026c049e2d3` confirms two empty process/container/compute scans,
+unchanged model metadata and released original lease. No .157 use, foreign
+termination, model conversion/payload hash, owned job/reservation or future
+grant from either window. A later window requires fresh admission.
+
+## Dedicated Spark GDN convention qualification — October 13, 2026
+
+Frozen plan `1481d39baba67a77fb25fc897051e17f3b9d2e69c07de73691ebe20f2a7e1231`
+completed build,40 serial numerical cases and4 exact2048 quality cases with
+exit0 under original66306:35395086 EX|NB lease custody. Quality acceptance is
+partial; command success is not a semantic certificate. Collected hashes
+verify; independent closure `acd7f1f061c0ad3b52f98f094710c873729d9f060be5641b6c85ec94b1957e41` confirms two
+empty owned-process/container/compute scans, unchanged original model metadata
+and released lease. GPU54°C max, fan step5/12, zero thermal violations.
+No .157 use, model payload hash/conversion, foreign termination, outstanding
+owned job/reservation or future grant. Any next window needs fresh admission.
+
+
+## Dedicated Spark text-quality diagnosis — October 13, 2026
+
+The four paired exact2048 recipe quality cases completed under plan
+`428ff194c6b7f9eb3c075ac1da6bbb1960458c2dbad632f66ef3a23df8a2bf78`.
+All eight commands exit0 but both arms fail semantic acceptance. Collected
+hashes verify; independent closure
+`0d5dd32eba92d21adafd32985e2b4bc78732bc456e792c902d74a1e38a3b939e`
+confirms two empty owned-process/container/compute scans, unchanged model
+metadata and released original lease.
+
+The subsequent one-case native-prefill diagnostic, plan
+`ede35b106a6b171c7b9ab586a0d734bc4cf11ea92ae67bb9b3ac97cfa2e63e44`,
+reacquires original66306:35395086 EX|NB custody and also exits0 while failing
+the text task. FP8 budget/dispatch are zero. Its independent closure
+`cc1257629c0459edb05524e42e01558f654f8922ffd7cc737ab365b6daa92896`
+confirms two empty owned-resource/compute scans, unchanged model metadata and
+lease release. No `.157` use, tensor payload hash, model conversion, foreign
+termination, remaining owned job/reservation or future grant. Tokenizer ID
+verification read only4,851,673 GGUF metadata bytes, not tensor data.
+
+## Dedicated Spark shared Q8 vector qualification — October 13, 2026
+
+Plan `049117323f77bb89097b59db9f8ba5c7110ff1fba67cf260b5368488cf86979c`
+completed build,6 source-codec/fault cases and complete paired fixed2048 model
+comparison with exit0 under original66306:35395086 EX|NB custody. Collected
+hashes verify; independent closure
+`ea0fe28c9486d9dc673dc17863ea7875feae44eb3d2934cc677089c773af72a4`
+confirms two empty owned-process/container/compute scans, unchanged original
+model metadata and lease release. GPU59°C/fan step5/12, zero violations.
+No `.157` use, model hash/conversion, foreign termination, remaining owned job
+or reservation, or future grant.
+
+## Dedicated Spark packed Q8 section profile — October 13, 2026
+
+Plan `382e57052b2cc45b650428f8557a7a86a64995fc1069023886c3eb8f596645e1`
+completed one fixed2048 candidate trace with exit0 under original exclusive
+lease custody. Output hashes verify; independent closure
+`417ce21d002becb37f07db2c58e80e10d4f63966446bbb7a12f4e30ddb90e2e1`
+confirms two scans without owned processes/containers/compute clients,
+unchanged model metadata and lease release. No `.157` use or future grant.
+The subsequent shared-Q8 candidate has a separate frozen plan and admission.
+
+## Dedicated Spark packed Q8 complete fixed2K comparison — October 13, 2026
+
+Plan `bad37b2c81d62e079fb85964b585c0cbbd40cd80d424bd885e442e8bbae51c72`
+completed build, numerical gate and both original-model arms with exit0.
+Collected output hashes verify; independent closure
+`ae80747fbdd2a91f751ae6477cf9b624b8c28abf3e4aef439e69f503d3487a74`
+confirms two scans without owned process/container/compute clients, unchanged
+model metadata and released original66306:35395086 lease. GPU58°C/fan step5/12,
+zero violations. No `.157` use, model payload hash/conversion, foreign process
+termination, pending job/reservation or future grant.
+
+## Dedicated Spark packed Q8 numerical qualification — October 13, 2026
+
+Plan `646ef0e864a9f4f24c11828d8f10234b276c598b2e9901661cdf73f70d13f994`
+completed CUDA build and18 packed Q8 numeric/graph cases with exit0, under
+original66306:35395086 EX|NB custody. Collected output hash verifies; independent
+closure `3e6d4fd2713bd4f958fe21d726ea3cbced062e3fb527b2db721cce2936df0851`
+confirms two scans without owned processes/containers/compute clients, original
+model unchanged and lease released. The preceding r1 stopped before admission
+on a verified default-only CMake baseline difference; exit125 is retained.
+The following complete-model fixed2048 candidate window has its own frozen
+plan and admission. Neither closure grants future GPU use.
+
+## Dedicated Spark current fixed-2048 profile — October 13, 2026
+
+Plan `2a86a70c8bd6bc35b8c16d4d0b5614ab9b0353c5b304abd9538e18c7ca8d3054`
+completed the current accepted binary profile with exit0 under original
+66306:35395086 EX|NB custody. Collected JSON, SQLite and profiler output hashes
+verify. Independent closure
+`3942ab60eaa5c334bac9144a9c0a15657af9b5674f402c1621810d24af7a5e1a`
+records two scans without owned processes/containers or compute clients,
+unchanged model metadata and released original lease. No `.157` use, model
+conversion/hash, foreign termination or future grant. Any subsequent window
+requires fresh admission.
+
+## Dedicated Spark prepared binding staging — October 13, 2026
+
+Plan `2bf679c89c7a1f655b86a98a7531ed6533eba95e897cb6ef76a0c454bbf250dc`
+passes incremental build and complete fixed2048/chunk2048/TG256 comparison
+under fresh original66306:35395086 EX|NB custody, verified boot/GPU/model stat.
+Collected output hashes match; independent closure
+`626bae25b95161df5018ef4ae8ad650969a23e218baeafbea77bbf8c253c4899`
+confirms owned process/container identities absent in two scans, empty compute,
+unchanged model metadata and released original lease. No `.157` use, model
+hash/conversion, foreign termination or future grant. A subsequent current
+GPU-section profile requires its own fresh admission.
+
+## Dedicated Spark private workspace lookup — October 13, 2026
+
+Plan `94bfac3b0c3e04646c3e47944283406e18c80661798d5c924955f19b096c4f6d`
+passes incremental build and complete paired fixed2048/chunk2048 comparison
+under fresh original66306:35395086 EX|NB custody, boot/GPU/model-stat checks.
+Output hashes match; independent closure
+`852850829d5d6b44bc8b12b4adea8f8a51f7a77c6640e306664d66014d329812`
+confirms both owned groups/containers absent in two scans, empty compute,
+unchanged model and original lease released. No `.157` use, model payload hash
+or conversion, foreign termination, remaining job/reservation or future grant.
+
+## Dedicated Spark decode descriptor reuse — October 13, 2026
+
+Frozen plan `75f40d126d77dc88fe838c79fabbfa0caa9e5a01d3d958b8084f3ecfde76644c`
+passes incremental build and complete paired fixed2048 model comparison under
+fresh original66306:35395086 EX|NB admission and boot/GPU/model-stat checks.
+Outputs hash-verified; independent closure
+`15c0aa3a5621a64b97ce387d9c4f01ca3a43819f1b2664b4dae8692f9ce328e7`
+confirms two empty owned-process/container/compute scans, unchanged original
+model and released lease. No `.157` work, model payload hash/conversion,
+foreign termination or future grant. The following workspace experiment
+requires its own fresh admission, not this released custody.
+
+## Dedicated Spark expert weight-layout comparison — October 13, 2026
+
+Frozen plan `18051a23043ce82ca381eb0813837bbf0a0cf844979fb00b6a017261f8aedad1`
+compares complete fixed2048 paths on the same accepted binary, under fresh
+original66306:35395086 EX|NB custody and verified boot/GPU/model metadata.
+Both memory plans and model arms exit0. Hash-verified collection and independent
+two-scan closure `fc56e4db741214f32a5958549ecb55fff7003470772bd0c952b04697b4eb64bb`
+confirm the owned container/process identities absent, empty compute, unchanged
+original model and lease released. A first launch before staging completed
+exited2 without a controller or GPU job. No `.157` work, model hash/conversion,
+foreign termination, outstanding job, reservation or future grant.
+
+## Dedicated Spark small n-gram request comparison — October 13, 2026
+
+Frozen plan `d082990ddb751dcb7b0aeb094c79e22a62aae4338f3371e208fb8f79a9a5ceb1`
+reacquires original66306:35395086 EX|NB custody after boot/GPU/model-stat and
+empty-compute checks. Incremental build and complete paired fixed2048/chunk2048
+model comparison exit0; unchanged numerical-kernel evidence is reused.
+Collected output hashes match. Independent two-scan closure
+`fafc9d2cf089c3f148f6c7967e816b19c200eee6658e232ce3f3198c6066392c`
+confirms both owned containers/process identities absent, empty compute,
+unchanged original GGUF metadata and original lease released. No `.157` use,
+model payload hash/conversion, foreign termination, remaining job or future grant.
+
+## Fixed2048 owner correction — October 13, 2026
+
+Only fixed2048-token prompt/chunk performance windows are authorized until
+the peak target is reached; longer-context and curve work is deferred.
+Frozen benchmark-only plan
+`1dfa5ddfa1eb5546cdc6da176f3dfdb51c12f8b4d7ba1c9b28d7344187345d87`
+reuses the accepted binaries, under fresh original66306:35395086 EX|NB custody.
+Both complete arms exit0, every trial verifies2048 inputs/256 outputs, and
+collected hashes match. Independent closure
+`366c8ace95ff2d1abf87cff426e7041b9e54ed09c0573ea99fb978ce79d5821e`
+confirms owned processes/container absent in two scans, original model stat
+unchanged and lease released. No outstanding job, reservation or future grant.
+
+## Dedicated Spark native prefill comparison — October 13, 2026
+
+Plan `c3c1bcc56b77a30fed8c4e85d4eb3ba3b5066090518e709a228285bbc42423bb`
+passes build,28 native numeric/graph cases,3 HC cases and both full model
+arms under original66306:35395086 EX|NB custody. Its candidate is slower in
+prefill and is not promoted. Collected hashes match; independent closure
+`29a90a9960d8e15fe630b6652d9696e259cf7b60eb399f92f88b55d6cfeffb83`
+confirms both scans empty, all three owned containers/groups retired,
+original model metadata unchanged and original lease released. No future grant.
+The separate paired profile freezes plan
+`464980c86c258b57204b34918549f667a10abc6ffedf2b6511c00db9b445726c`
+on the same complete binaries/features/chunk2048; it exits0, with collected
+hashes verified and independent closure
+`72c69d737e8c9b9084df1261c07cf041dc8959a08053231627e66b644cdaf511`.
+The final HC-only selection (Spark native prefill retained) uses frozen plan
+`1652f2c7409464023f6574af13495eb594406973fd343a836d62f3bd3ade04db`;
+identical-kernel numeric evidence is reused, followed by the complete model
+comparison under a new original lease. Build/model exit0; collected hashes
+match. Independent closure
+`7ede88de95e8242ecd7a282bd9665829c48c3beffaa1a3312b8c6a58c28844c6`
+confirms two scans, both owned containers/groups absent, unchanged model
+metadata and original lease free. No current job, reservation or future grant.
+
+## Dedicated Spark native projections — October 13, 2026
+
+Frozen plan `eab13be2fa22c603dbe73c5a2a56cef7a418229e928de058586a80eae65aaf32`
+uses the original66306:35395086 EX|NB lease and verifies boot/GPU/model stat.
+Build,16 numeric cases and paired full8K/chunk2048/TG256 commands exit0.
+Collected19 artifact hashes are verified; independent closure SHA256
+`e7a8080dc5eab8b404bc8dba5aa2add9f02b0314aadbcd07614dc586effd7ea7` confirms
+owned groups/containers absent in two scans, empty GPU, unchanged original
+model metadata and released original lease. No future grant, .157 access,
+model hash/conversion, foreign process or tuning. Local evidence lives under
+`evidence/qwen38-ds4-native-projections-20261013-r1/`.
+
+## Dedicated Spark direct Q8 import and section diagnosis — October 13, 2026
+
+Owner-authorized R1/R2/R4 windows preserve all failures and actual exits.
+R1 build exits1 on the CUDA fixture API signature; closure SHA256
+`0b977dfd20140d7f491289c592d084fd5cdd7dbe74a5e0eab30ab369d293e463`.
+R2 builds and passes all28 direct-source cases, then exits1 on the old packed
+fixture's row-tile expectation; closure SHA256
+`0a212da8de622f47f89a2a40ee70028b1251a579beadffe7b7eb01702e0f790f`.
+R3 is staged but never admitted or run. R4 freezes the measured shape policy,
+plan SHA256 `a994ceba5bc7008ecf635953053f2f7920f43367d643543056f7c2ae5d47fb98`.
+Build, targeted numeric and the complete paired 8K/chunk2048 model commands
+exit0. Its independent closure SHA256 is
+`e457a0bf60745cf11bb2a4fff9fa65beb66c6adeb51fbfccd28d9a9a3c0296fa`.
+
+With no overall throughput gain, the separately frozen paired section
+profile uses plan SHA256
+`ae36c8987bf2870a3d62895e9eac75b1e0ca2d85978ee3a7037722043998b68a`;
+profile commands exit0, collected SQLite/report hashes match. Independent
+closure SHA256 `b03b94a1173f246f137b2b587cb3b8d68920c9b82dd9823434747940cef163cc`.
+Every admitted window verifies boot/GPU/model metadata, empty compute and
+fresh original66306:35395086 EX|NB custody. Closures confirm owned process
+identities and containers absent in two scans, original GGUF unchanged and
+lease free. No `.157` work, original model hash/conversion, foreign process
+termination or future grant.
+
+
+## Dedicated Spark complete DS4 MoE prefill at chunk2048 — October 13, 2026
+
+The owner requested the complete DS4 path also be measured in prefill,
+always at chunk2048 with all compatible features. R1 frozen plan SHA256
+`72f10a86fde7682354d1d7ac811af783363ad7e855442abdc0657269df3c843a`
+builds successfully; its numeric fixture exits1 on BF16 midpoint amplification,
+before any model run. Independent closure SHA256 is
+`1b2a232009ac0b0e5a941a78ecb5f247b1bf2041144b1b812b0f614744a9c553`.
+R2 preserves CUDA arithmetic and propagates the independent dot error bound
+through the BF16 epilogue. Its frozen plan SHA256 is
+`08b16ea6757e1229d581ad9c3718fa1907d14401cb803d06b0003f1bade5b1e0`.
+Both windows reacquire fresh original66306:35395086 EX|NB admission after
+boot/GPU/model-stat/empty-compute checks. R2 build, full-chunk numeric and
+matched original-Q2 model commands all exit0. The
+[review](../evidence/qwen38-ds4-moe-prefill2048-20261013-r2/analysis.json)
+verifies19 collected artifacts. Independent closure SHA256
+`4dc03b47940ce7a45ed86b5f5c61ae73263aae1f9a1c93c4fa05228394d0b909`
+verifies three owned process/container groups absent in two scans, empty
+GPU compute, unchanged model stat and original lease free. GPU peak78°C,
+fan step12/12 with active observation, zero recorded policy violations.
+No `.157` use, model payload hash/conversion, foreign termination or future grant.
+
+## Dedicated Spark direct DS4 routed-expert import — October 13, 2026
+
+Two owner-authorized bounded `.158` windows import and verify the direct
+`moe_mv` path. R1 plan SHA256
+`240996501d44d948a21fe9385c5d57b8e4121176623af54e3517e2ef3a0f84f6`
+builds CUDA but exits1 on an unused static helper in the new C fixture; no
+numeric or model run starts. Its independent closure SHA256 is
+`534932b1fef866c7eca15a2f9f7265d407be9e3cca519d9facc611785dd7def6`.
+R2 corrects the helper, reuses unchanged objects and reacquires fresh original
+66306:35395086 EX|NB admission after boot/GPU/model-stat/empty-compute checks.
+Its frozen plan SHA256 is
+`1d6669b280b46b049f000f6dec22c8ee719a2681de7546c3d65e8594383004c3`;
+build, both numeric fixtures and the all-feature original-Q2 comparison exit0.
+[Collected results](../evidence/qwen38-ds4-moe-decode-20261013-r2/analysis.json)
+verify19 artifacts. Independent closure SHA256
+`66884c9216436fe6887471b85ba89d269e0e717de66fcb9e9527392516d9dfa3`
+verifies all three owned process/container groups absent in two scans, empty
+compute clients, unchanged GGUF stat and the original lease free. No `.157`
+use, model hash/conversion, foreign termination or future grant.
+
+## Dedicated Spark direct DS4 native decode import — October 13, 2026
+
+The owner-authorized direct MIT-source import used one admitted `.158`
+window, `qwen38-ds4-native-decode-20261013-r2`, frozen plan SHA256
+`5509555ae52809ab326592f0bfb0215fa8a5c3b0892248df6ec45f57d7a46e9e`.
+R1 exited125 before lease/build/GPU because two retained capsule comments
+had different hashes from HEAD; their accepted source hashes were inspected
+before freezing R2. Fresh boot/GPU/model-stat/empty-compute checks and the
+original66306:35395086 EX|NB lease preceded the build. CUDA build, paired
+native/HC numerical fixtures and the combined original-Q2 8K/C1/TG256
+comparison all exit0. The [collected review](../evidence/qwen38-ds4-native-decode-20261013-r2/analysis.json)
+verifies actual timings and artifact hashes. Independent two-scan closure
+SHA256 `e4fb2067bef59e5dcaf495c22d403fd5c1bbc187e120b00407d18b5df9e0c6c3`
+confirms all three owned groups/containers absent, empty compute clients,
+unchanged GGUF metadata and the original lease free. No `.157` job, foreign
+termination, model payload hash/conversion, waiter, reservation or future grant.
+The candidate and control binaries remain as bounded comparison checkpoints.
+
+
+## Dedicated Spark current-Q2 attribution and exact N4 route — October 13, 2026
+
+Five further bounded `.158` windows profiled the accepted all-feature Q2
+binary, compared the DS4-derived N4 split8 route and qualified an exact-order
+N4 decode route. Their frozen plan SHA256 values are
+`17f19c593bf8b4a9372a9d4de9c80f11ad9970803ebdd00b4cfa1349a4a8e683`,
+`ca1aae254057995c2cc5d6b6b1fdeafc8119a0a36c536a03d1bf23b3826463f1`,
+`e1129c0a263649a41a8dd7a9c59fe485764b5e7d32f389ace9d3dc665b8c6f46`,
+`99272a949c18841e531224e118e2d2d4c2bde723b319e5811464f2f9f1bcfd6f`
+and `ae88569807e8b1950a9e4dc02149d545bea16ff38601ab009f0ed27bba05ceda`.
+All build, numeric, profile and model commands exit 0. Each run reacquired the
+original 66306:35395086 EX|NB lease after fresh boot/GPU/model-stat and
+empty-compute checks. Its independent two-scan postflight confirms every
+owned group/container absent, empty compute clients, unchanged GGUF metadata
+and the original lease free. The [profile](../evidence/qwen38-current-q2-decode-profile-20261013-r1/analysis.json),
+[split8 review](../evidence/qwen38-ds4-n4-split8-model-20261013-r1/analysis.json)
+and [exact-route comparison](../evidence/qwen38-ds4-n4-rowcta-model-20261013-r1/analysis.json)
+retain actual exits and hashes. No `.157` use, model payload hash/conversion,
+foreign process termination, remaining job/lease/waiter or future grant.
+After collection, the independently closed rejected candidate build, capsule
+and staging copies were removed from `.158`; the accepted exact-route
+build/capsule and all run evidence remain. Docker-owned subdirectories caused
+the first cleanup command to exit 1; the scoped retry exited 0.
+
+## Dedicated Spark DS4 shared-kernel review — October 13, 2026
+
+Five bounded `.158` windows tested read-only adaptations from
+`matrixfede/ds4@spark-top5-experts` (`31a4f814eb0c1c653d5ca1a3ca9e68ffa6aac29e`)
+against LIE's Q2 paths. Their frozen plan SHA256 values are
+`3ceb7527f2c070f09d0191712f8e568fda4d3efdc9a2f844a0e4c9d2bc42b91a`,
+`8beaa3eee5665750a0b3fb843bedb039080d09ca1477ae6fca421e315dda9d91`,
+`52ce537ce0d265de6dd127fbba900c68c9a1d5cede6ae10b59570bf7f77e656f`,
+`c69f1cfc60efd3a2dda48bbd0e2a76c27c3dc02a1c053e5cbc950bb60d149fb2`
+and `7b5aa6bd8a9992fa5924c3c7525026ab6bc80d573f84dc7c67fa0e231f86540f`.
+The first run retained its actual exit 125 after a stale fixture expectation;
+the remaining four exit 0. Each window had fresh original EX|NB admission,
+immutable GGUF stat checks, collected command exits and independent two-scan
+closure. All five closures confirm no owned process/container or GPU compute
+client, unchanged model metadata and the original lease free. The
+[comparison](../evidence/qwen38-ds4-hc-split8-model-20261013-r1/analysis.json)
+records the rejected Q8/HC candidates and SP12 mapping fixture. There is no
+`.157` job, model conversion/hash, foreign termination or future GPU grant.
+
+## Dedicated Spark SP10 model and SP12 staging window — October 13, 2026
+
+The user's active SP08–SP12 goal admitted a bounded original-model SP10
+candidate comparison and SP12 FP8 staging fixture on dedicated `.158`. Frozen
+plan SHA256 `e7c1886252bfde6b3a06ff7e681fb9561a68e536d3e2a8acbeb8d8ec3d5b7b6f`;
+source SHA256 `4110bcb8f692d0bbdbcfa74263f5885de156cca552d574342ebe3ffa490ef01f`.
+The previous four-container closure was checked before a fresh original
+66306:35395086 EX|NB lease; boot, GPU, empty compute clients and unchanged
+model metadata were verified. CUDA build, native F16/F32 numeric/timing,
+original Q8→FP8 staging numeric and full-model SP10 candidate all exited 0.
+The [review](../evidence/qwen38-sp10-sp12-numeric-20261013-r1/analysis.json)
+verifies identical 256-token outputs and dispatch counts versus the retained
+SP08 joint arm. Independent [two-scan closure](../evidence/qwen38-sp10-sp12-numeric-20261013-r1/remote/postflight.json)
+finds all four owned groups/containers absent, empty GPU compute clients,
+unchanged original GGUF metadata and the original lease free. No `.157` work,
+model hash/conversion, foreign process termination or future grant occurred.
+
+## Dedicated Spark SP08 phase and SP10 numeric window — October 13, 2026
+
+The user's active SP08–SP12 goal admitted one bounded original-model phase
+comparison and narrow native operator check on dedicated `.158`. Frozen plan
+SHA256 `dcba6fd9ccd15d142317f6629489f00ab4bc820a99e1183ebe5f2c22df7e9b68`;
+source SHA256 `d0f9eb70552cdd04c95429c45086c843b1f093536881b5428a81dcaabf1bda6e`.
+Fresh boot/GPU/model metadata, empty compute clients and the original
+66306:35395086 EX|NB lease were checked before the CUDA build. The build,
+SP10 native numeric/timing fixture, SP08 raw joined control and packed joined
+model trial all exited 0. The [review](../evidence/qwen38-sp08-sp10-phase-20261013-r1/analysis.json)
+verifies identical 256-token outputs, unchanged unrelated dispatch and graph
+counts, and phase-specific medians. The independent
+[two-scan closure](../evidence/qwen38-sp08-sp10-phase-20261013-r1/remote/postflight.json)
+finds all four owned groups/containers absent, empty GPU compute clients,
+unchanged original GGUF metadata and the original lease free. SP10's isolated
+operator result is not a whole-model gain claim. No `.157` work, model
+hash/conversion, foreign process termination or future grant occurred.
+
+## Dedicated Spark SP08 joint Q8 numeric window — October 13, 2026
+
+The user's active SP08–SP12 goal admitted a bounded SP08 numeric/build window
+on dedicated `.158`, with fresh boot/GPU/model-stat and original lease checks.
+Frozen plan SHA256 `bdaecb508ecb3ee83daef0ca19dcef59df639201aefec7052fc4805b5d337a4e`;
+source SHA256 `84e3fdae6353263e47dcfc0b88894888340c9763ba1cdc6a43d4fa6ec2cc61a8`.
+Build, packed N16384/N13952 numerical fixture and typed GDN projection fixture
+all exited 0. The independent [two-scan closure](../evidence/qwen38-sp08-joint-packed-20261013-r1/remote/qwen38-sp08-joint-packed-20261013-r1/postflight.json)
+finds all three owned groups/containers absent, empty GPU compute clients,
+unchanged original GGUF metadata and the original lease free. No `.157` work,
+foreign process termination, model hash/conversion or future grant occurred.
+This window did not execute full-model SP08 performance or quality arms.
+
+## Dedicated Spark SP07 packed dense Q8 — October 13, 2026
+
+The user's SP07 instruction admitted three bounded windows on dedicated
+`.158`, each under a fresh original 66306:35395086 EX|NB lease after
+boot/GPU/model-stat/empty-compute/reference checks. The numeric/build/shape
+plan SHA256 is `f1f1afd095a2acdcb58d88020b19fdea89f0dd7ec6e4c2abc32adab2faad12f0`;
+the same-binary all-feature 8K/TG256 raw-versus-packed plan is
+`5ef0152afa6bcfa9cc8164056d954243a771e6f96483c9089d156f2623a34fa8`;
+the exact N248320 head-only correction is
+`d4fea1e9c8e0fed8d6ab44ba616f5b4603d199fa37eb364a25d449bc3dbb70af`.
+All seven owned build/test/model containers exited 0. The
+[integrated review](../evidence/qwen38-sp07-integrated-20261013-r1/analysis.json)
+verifies identical 256-token sequences, the +10.33% median decode result,
+the selected Q8 packed paths and the admitted 3.56 GiB sidecar. Independent
+two-scan [numeric/shape](../evidence/qwen38-sp07-packed-dense-20261013-r1/postflight.json),
+[integrated](../evidence/qwen38-sp07-integrated-20261013-r1/postflight.json)
+and [exact-head](../evidence/qwen38-sp07-head-exact-20261013-r1/postflight.json)
+receipts find all owned PID/start groups and containers absent, empty GPU
+compute clients, unchanged original model metadata and the original lease
+free/released. No `.157` work, foreign process termination,
+model hash/conversion or future grant occurred. Maximum measured GPU was 58°C
+and fan step 8/12, with no thermal violation.
+
+## Dedicated Spark SP01–SP06 corrections — October 13, 2026
+
+The owner request “risolvi” admits one coherent correction and comparison on
+user-dedicated `.158`: bounded CUDA build, full numerical expert fixture,
+resource inspection, then retained SP06 versus corrected all-feature 8K
+runs (one warmup and three TG256 trials each). Original weights stay read-only;
+lossless packed residency replaces redundant raw expert device copies only
+when both phases select packed consumers. The existing opt-in FP8 budget now
+also covers registered fused Q8 projections; this changes prefill arithmetic
+coverage and must not be described as an isolated decode comparison.
+Fresh boot/GPU/model metadata, empty compute/reference checks and original
+66306:35395086 EX|NB admission precede the window. Persistent source, owned
+containers, existing firmware-margin fan observer, collected actual exits,
+two-scan closure and original-lease release apply. No `.157`, foreign process
+termination, model hash/conversion, service, tuning or future grant is involved.
+Frozen inputs and receipts: `../evidence/qwen38-sp01-sp06-corrections-20261013-r1/`.
+R1's CUDA numerical objects compile, but the C bench build exits1 on its
+new trailing option initializer under `-Werror`; no model run starts. The
+collected independent postflight confirms the sole owned container/group is
+absent in two scans, model metadata unchanged and original lease free.
+R2 corrects that initializer, reuses only the owned build directory and
+reacquires fresh original admission. Frozen plan SHA256 is
+`0f7d20e3f0c8e954b7290220c3c3b9f7b60f2d651d90eca760d76ad8a27cd95f`;
+source archive SHA256 is
+`07176e926af5625fd44716629e8fcb5f3922e72d82ea93a6d963a3e45ab64067`.
+All five commands exit0. The [review](../evidence/qwen38-sp01-sp06-corrections-20261013-r2/analysis.json)
+verifies28 collected artifacts and actual model timings/dispatch. The
+[independent postflight](../evidence/qwen38-sp01-sp06-corrections-20261013-r2/postflight.json)
+checks all five owned containers and PID/start groups absent in two scans,
+empty compute clients, unchanged original model stat and original lease free.
+No job, FD, lease, waiter, reservation or future grant remains on `.158`.
+No `.157` resource was used.
+
+## Dedicated Spark SP01–SP06 combined windows — October 13, 2026
+
+The owner requested SP01–SP06 be tested together, with all compatible
+features enabled, on dedicated `.158`. The frozen integrated plan SHA256 is
+`3a1eb5be73e7c4683321a1410c50db4c765b2b7a7cfb52d594ea7cb918624d2c`;
+source archive SHA256 is
+`a27c830f5fdf54b0732174090255dc9d7fdea35a24fa888457d7d1c71f120fbe`.
+The original 66306:35395086 EX|NB lease and unchanged read-only GGUF
+66306:34742053 were checked before the bounded CUDA build and GPU runs.
+Build, full grouped/packed numerical fixture, resource inspection, baseline
+and candidate original-model arms all exited 0. The same binary used one
+warmup and three trials per arm with every compatible SP01–SP06 feature;
+only packed expert decode differed. The [analysis](../evidence/qwen38-sp01-sp06-integrated-20261013-r1/analysis.json)
+verifies all three identical 256-token output sequences, matched dispatch
+counts and median PP/TG. The [independent postflight](../evidence/qwen38-sp01-sp06-integrated-20261013-r1/remote/postflight.json)
+checks five owned containers and PID/start groups absent in two scans,
+empty compute clients, unchanged original model metadata and free lease.
+
+One subsequent fixed-route Nsight diagnostic reused the SHA-verified
+fixture binary under a fresh lease and frozen plan SHA256
+`9e05dd31ba7837cbf85ebbca6e82f355f791f0b9cd495017e0ba975dac32f181`.
+Profile and SQLite export exited 0; paired raw/packed expert durations are in
+the same analysis. Its [independent closure](../evidence/qwen38-sp06-fixed-route-profile-20261013-r1/remote/postflight.json)
+finds the owned container and groups absent in two scans, no compute client,
+unchanged model metadata and the original lease free. No `.157` resource was
+used. No job, FD, lease, waiter, reservation or future grant remains on
+`.158`; a later GPU window requires fresh admission.
+
+## Dedicated Spark SP05 expert-launch windows — October 13, 2026
+
+The owner admitted five bounded SP05 windows on dedicated `.158`, each with
+fresh boot/GPU/model-stat checks and the original 66306:35395086 EX|NB lease.
+R1 built CUDA and passed the grouped operator fixture, but the model child
+exited 2 before loading because its requested host budget exceeded observed
+memory; the window exited 125. R2 accepted the observed-memory plan but the
+old SP04 control child exited 4 and the window exited 125 on a
+packed-plus-shared CUDA access: its routed buffer was 46,080 bytes
+while shared Q8 down needed 47,104. R3 built the corrected SP05 candidate,
+passed the fixture and all-compatible-feature model trials. R4 rebuilt the
+frozen SP04 control with only that shared-buffer correction and rejected the
+wide 4/3-stage candidate on matched throughput. R5 built the final wide
+3/2-stage policy, passed packed 16/64-route fixtures and matched all-feature
+SP04/SP05 trials. The [analysis](../evidence/qwen38-sp05-expert-launch-20261013-r5/analysis.json)
+verifies final output hashes, token/dispatch identity and all five actual
+exit codes. The [independent R5 postflight](../evidence/qwen38-sp05-expert-launch-20261013-r5/postflight.json)
+finds all five final-window containers and their PID/start groups absent in
+two scans, empty compute clients, unchanged original GGUF stat and the
+original lease free. Each failed/intermediate window also has an independent
+two-scan closure receipt. No `.157` resource was used. No job, FD, lease,
+reservation or future grant remains on `.158`; another window requires
+fresh admission.
+
+## Dedicated Spark SP04 packed-Q2-down windows — October 13, 2026
+
+The owner's SP04 request admitted bounded work on the dedicated `.158` only.
+Five frozen windows used the original 66306:35395086 EX|NB lease, the
+unchanged original GGUF 66306:34742053 and the firmware-margin fan observer.
+R1 CUDA build exited 0 but the expanded host fixture exited 139 because its
+fourth phase wrote past a three-element oracle array. A bounded GDB
+diagnostic used a fresh lease and exited 0 after capturing that host crash.
+R2 corrected the fixture: targeted CUDA build, isolated/full GPU tests and
+raw/packed 8K model arms all exited 0. R3 reused the SHA-verified R2 model
+binary for matched Nsight CUDA traces; both arms exited 0. R4 introduced an
+original GGUF slice fixture but read 256 bytes before its payload, so raw
+oracle validation exited 1. R5 corrected the GGUF header offset: CUDA build,
+isolated packed, real-slice and full operator fixtures all exited 0.
+R1/R4 failures retain actual logs and exit codes.
+
+Each window retained model metadata, lease identity, owned process/container
+retirement and two closure scans. The independent final R5
+[postflight receipt](../evidence/qwen38-sp04-packed-down-20261013-r5/postflight.json)
+finds four owned containers and their PID/start groups absent, no compute
+apps, unchanged model stat and the original lease free. The
+[SP04 analysis](../evidence/qwen38-sp04-packed-down-20261013-r5/analysis.json)
+verifies 13 collected artifact hashes. No job, FD, lease, reservation or
+future grant remains on `.158`; any later window requires fresh admission.
+No `.157` resource was used.
+
+## Dedicated Spark SP03 packed-IQ2 windows — October 13, 2026
+
+Four bounded `.158` windows used the original 66306:35395086 EX|NB lease,
+unchanged original GGUF 66306:34742053, the existing firmware-fan observer
+and owned containers only. R1 build exited 1 at CMake because the general
+test suite requires OpenSSL development files absent from the image. R2 used
+the existing targeted GPU-test configuration: CUDA build, operator fixture
+and one 8K packed-model trial exited 0. R3 reused the exact binary for a raw
+control; R4 reused it for matched raw/packed CUDA traces. Each run retained
+its actual exit code, logs, model stat and original-lease release. An
+independent final two-scan check found all seven owned PID/start groups and
+containers absent, no compute clients, unchanged model stat and the original
+lease free. Full local [SP03 analysis](../evidence/qwen38-sp03-packed-iq2-20261013-r4/analysis.json)
+and [postflight receipt](../evidence/qwen38-sp03-packed-iq2-20261013-r4/postflight.json)
+are retained. No job, FD, lease, reservation or future grant remains.
+
+## Dedicated Spark SP01 execution profile — October 13, 2026
+
+The owner request “ok procedi con SP01” authorizes one bounded .158 build and
+8K/TG32 CUDA trace of the current diagnostic counters, FP8 prefill budget
+4096 MiB, BF16 KV, C1, chunk 2048, native Q8 decode, existing default fusion
+policies. No throughput campaign or kernel optimization is included. The
+existing dedicated-host authorization applies; fresh boot/GPU/model-stat,
+empty compute/reference checks and the original EX|NB lease 66306:35395086
+precede build/run. Persistent source, bounded owned containers, firmware fan
+step monitoring, evidence collection and two-scan retirement apply. No .157,
+model conversion/hash, reference restart, tuning or future grant. Frozen plan
+and receipts: `../evidence/qwen38-sp01-profile-20261013-r1/`.
+
+R1 build and model run exit 0, but Nsight 2026.3's hardware tracing returns no
+kernel events, so trace qualification fails. Its outputs and empty trace are
+preserved. R2 uses the **same SHA-verified executable** with documented
+`--trace=cuda-sw --cuda-graph-trace=node:host-only`; no rebuild or extra arm.
+Fresh original-lease and closure/admission checks apply. R2 plan SHA256
+`8601b70a188ec1b025511f3efd3265dcdf8e2774a1fcf821c25271bc7b887fee`.
+
+R2 exits 0 with 62,396 kernel events and 14 successful dispatch/counter
+reconciliations. R1/R2 collected manifests verify 17/13 files. Two final scans
+verify 344 owned PID/start identities and their groups absent, both owned
+windows' containers removed, compute clients empty, TensorFold still stopped,
+model metadata unchanged, original lease 66306:35395086 acquired nonblocking
+and released. Source/binary identity and the complete closure are in
+`../evidence/qwen38-sp01-profile-20261013-r2/collection-review.json`.
+No GPU work, lease, reservation or future grant remains.
+
+## Dedicated Q8_0 versus TensorFold W8A8 E4M3 prefill comparison — October 12, 2026
+
+R3 completed and was collected/hash verified. Frozen plan SHA256
+`a148c5213ec2dd81abe930c3fbee22d9d1a8e6bb3931263dd5fa63d36873a75b`, source
+manifest SHA256 `ed2b40d8243e4bb0b7286b7604b34d1d363e6c62f614adb40818988cbbb7a7dd`,
+archive SHA256 `974dbac2e2161d999b2c7ebf6e9903f455f49a2e38c7cb916daf6b97fcf00f54`.
+Matched 8K/64K prompt trials measured +5.37%/+5.49% median prefill and
+−1.11%/−0.62% median decode. Output IDs diverged at token 0; no quality gate
+was run, so W8A8 remains opt-in and decode remains native Q8. The full CUDA
+build and run exited 0. Thermal maximum was 63°C GPU with fan step 10/12 and
+no recorded violations. Strong closure verified no owned compute work, the
+original model metadata was unchanged, and the original lease was released.
+Full results: `../evidence/q2-q8-fp8-prefill-perf-20261012-r3/`. No future
+GPU grant is implied.
+
+## Dedicated Spark integrated Q8 K64 runtime build — October 12, 2026
+
+R2 exits0 and is collected/hash verified. Frozen plan SHA256
+`51cef77e5ca6b9dac9c5e8a54e3e4eb10ba359cf2d719d68cb10c05603e52375`; source
+archive SHA256 `b3e77b849bbf3259505f8b7c4d9af08a1f3eb955f4f53f95cc03dc1eb70e13bd`.
+The headless C/CUDA runtime and `test-qwen4exp-q8-dense` target compile with
+`LIE_Q8_K64_DECODE=ON`. Compile-command checks confirm the option reaches both
+`cuda_qwen4exp_linear.c` and `cuda_qwen4exp_compute.c`. No fixture executes and
+no model or performance trial runs. Collection verifies five artifacts; two
+closure scans find no owned identities/groups, compute apps are empty, model
+metadata is unchanged and the original lease is free.
+
+R1 exits1 during CMake configure because its source archive omitted
+`third_party/ryu-source.json`; no project target compiled. Its actual configure
+failure, two empty closure scans, unchanged model metadata and free original
+lease are preserved in the
+[R1 collection review](../evidence/qwen38-antirez-dgxspark/q8-k64-integrated-build-20261012-r1/collection-review.json).
+The successful [R2 collection review](../evidence/qwen38-antirez-dgxspark/q8-k64-integrated-build-20261012-r2/collection-review.json)
+closes this build gate. No future grant is implied.
+
+## Dedicated Spark Q8 K64 original-block alignment numeric fixture — October 12, 2026
+
+R2 exits0 and is collected/hash verified. Frozen plan SHA256
+`48f49e4951bbdc7ba811469e7064e573d566e50c5ff08aea3c3e93fdd105da86`; source
+archive SHA256 `a044acf9e873b8733cad12e44a446356cba15dec15343dbaf3d5bb8dbde1006e`.
+The Q8 K64 CUDA unit compiles and its synthetic fixture passes48 direct K64
+checks,109 decode oracle checks,59 matching-slice comparisons and11 prefill
+checks. No model or performance trial runs. The original lease is free, compute
+apps are empty, model metadata is unchanged, and two closure scans find no
+owned identities or groups. Review verifies five collected artifacts.
+
+R1 exits1 at the harness before child launch: the observer looked for the lease
+under the wrong worktree root. Its actual observer exit125, two empty closure
+scans, unchanged model metadata and free original lease are preserved in the
+[R1 collection review](../evidence/qwen38-antirez-dgxspark/q8-k64-aligned-stage-gpu-20261012-r1/collection-review.json).
+No kernel compilation or numerical execution occurred in R1. The successful
+[R2 collection review](../evidence/qwen38-antirez-dgxspark/q8-k64-aligned-stage-gpu-20261012-r2/collection-review.json)
+supersedes it for this numerical gate. No future grant is implied.
+
+## Dedicated Spark independent typed GDN phase comparison — October 12, 2026
+
+The mixed GDN numerical/functional window is strongly closed, original lease
+released06:11:04.298342 UTC. Existing dedicated `.158` authorization
+conditionally admits `qwen38-gdn-projection-perf8k-20261012-r1`, frozen plan
+SHA256 `c900f3d18e385d5f0b9ff078acde05d4cb4103019afbe3579631594b0726853e`.
+Four sequential separate/prefill/decode/both arms reuse sealed client
+`9953142525c454d30d9c079c825e3762673cb934da17389145266f00a9e8eee3`.
+All use the same actual8192 physical IDs, capacity262144/chunk2048/TG256/BF16
+KV, grouped routed decode/shared-Q8 fusion decode-only, io4/one owner,
+one warmup and three resident-weight measurements per arm,90,000MiB device/
+host bounds,600/900-second trial/child limits. Full256 outputs must repeat
+within each arm; separate must preserve the qualified parent. Cross-arm changes
+are recorded because altered accumulation can change routed workload. Judge
+PP and TG independently, retaining useful phase candidates. No randomized
+order, confidence interval, original-reference quality or long-context claim.
+Fresh host/boot/GPU/empty-compute/model-stat and original EX|NB lease66306:35395086
+checks precede staging; firmware-margin thermal/owned-tree pidfd observation,
+collection/hash and fresh two-scan/leasefree closure apply. No `.157`, build,
+payload hash/conversion, install, tuning, service, profiler, foreign termination,
+reservation or future grant is included.
+
+## Dedicated Spark original-Q8 GDN projection qualification — October 12, 2026
+
+R2 exits0: all eight homogeneous/mixed GPU shapes and both original-model
+functional arms pass. Separate retains prior IDs; fusion changes them, so no
+reference-quality or speed acceptance follows. Review verifies24 artifact
+hashes,1,026 source hashes and119 parent inputs. Initial R2 SSH timeout occurred
+before staging, confirmed read-only; the successful retry is preserved.
+Original lease released06:11:04.298342 UTC. Fresh two scans find owned groups
+absent, compute empty, model metadata unchanged and original lease free.
+No job, reservation or future grant remains. Admissions and R1 failure follow.
+
+R1 is collected/hash verified and strongly closed, original lease released
+05:57:05.021138 UTC. Compilation and four homogeneous Q8 GPU shapes pass;
+separate original-model execution retains IDs28699/378/2058/1996. The fused
+model arm exits3 before forwarding because the initial all-Q8 assumption is
+wrong: retained catalogue beta/alpha are F32. No performance acceptance follows.
+All23 collected hashes verify; fresh two scans find owned groups absent,
+compute empty, model metadata unchanged and original lease free.
+
+Existing dedicated `.158` authorization conditionally admits corrected
+`qwen38-gdn-projection-build-numeric-20261012-r2`, frozen plan SHA256
+`784a78b1b6fdeb31631bd3bbeb40424a031d070de1e70203c1260a5ee8d2964b`.
+R2 rebuilds17 C/one CUDA unit plus the expanded fixture from checked119 R1
+inputs. The actual mixed original-Q8/F32 tensors share one raw parent;
+qkv/z and beta/alpha use separate typed projections plus a two-plane pack.
+Native F32 scratch is budgeted before allocation, independently of phase choice.
+Four additional mixed GPU shapes check both typed projections and the pack;
+the same two original-model arms follow only after numerical success.
+Original R1 bounds, firmware-margin observer, fresh EX|NB admission and
+collection/strong closure apply. No speed/quality acceptance or future grant.
+
+The native SSD pool comparison is strongly closed, original lease released
+05:20:31.939512 UTC. Existing dedicated `.158` authorization conditionally
+admits `qwen38-gdn-projection-build-numeric-20261012-r1`, frozen plan SHA256
+`bbc3058a28ce5c784b90144d37317ab6fe56bc4d2362e726c82b6c0a29235b61`.
+Rebuild38 C/11 CUDA units in the complete changed-header closure plus one
+projection fixture, preserving119 checked parent inputs/unchanged archive
+members. CUDA numerical bodies are unchanged. Original Q8 qkv/z/b/a tensors
+load directly into adjacent slices of one owning allocation; a phase-selected
+single projection writes packed GDN input. Defaults stay separate.
+
+Synthetic GPU cases cover M1 decode and M1/17/2048 prefill, independent sparse
+BF16 oracles for each selected K order, tensor boundaries and full unsplit
+prefill equality. Only after success, two original-model2048+1/TG4 arms run
+separate/both at capacity262144/chunk2048/BF16 KV, grouped experts/shared fusion
+decode-only, four I/O participants and one numerical owner. No PP/TG speed or
+reference-quality acceptance is included. Build/fixture/child limits are
+900/300/600 seconds; trial limit300 seconds, no warmup, one repetition,
+90,000MiB device/host bounds. Fresh host/boot/GPU/empty-compute/model-stat checks
+and original EX|NB lease66306:35395086 precede staging. Firmware-margin thermal
+and owned-tree pidfd observation, collection/hash and fresh two-scan/leasefree
+closure apply. No `.157`, payload hash/conversion, install, tuning, service,
+profiler, foreign termination, reservation or future grant is included.
+
+## Dedicated Spark native SSD PLE pool comparison — October 12, 2026
+
+This window exits0 with one C-only rebuild and all four plan/inference commands
+complete. All six full256 sequences match the qualified parent. Source archive,
+manifest and119 retained numerical/core link inputs verify. Neither PP nor TG
+shows an accepted64-participant gain on the repeated8K prompt; default4 is
+retained, native64 remains available. Original lease released05:20:31.939512 UTC.
+Fresh two scans verify owned identities/groups absent, compute empty, original
+lease free and model metadata unchanged. No future grant remains. Admission
+of the source-native64 candidate follows; its explicit4/64 measurements are
+unchanged by the subsequent default/help-text choice.
+
+The shared-Q8 four-arm comparison is strongly closed, original lease released
+05:03:07.617463 UTC. Existing dedicated `.158` authorization conditionally
+admits `qwen38-ple-pool-build-perf8k-20261012-r1`, frozen plan SHA256
+`34e0cdafcb2f49fd121cc93881520e7a7bcd278beda914b99b264ce523022974`.
+Only the changed C client recompiles; all1,022 core/numerical source files and
+119 actual linked inputs are hash checked against the qualified parent.
+The existing C17 SSD queue precreates its FIFO worker and helpers once;
+`--io-workers 1..64` selects participants, native default64, with one numerical
+submission owner. All requested stacks are charged before allocation.
+Same-binary explicit4/native64 arms use identical8192 physical IDs, grouped
+routed decode and shared fusion decode-only, capacity262144/chunk2048/TG256,
+BF16 KV, one warmup plus three resident-weight measurements per arm and90,000MiB
+device/host limits. All256 output IDs must equal the qualified same-arithmetic
+parent in every trial. PP/TG are reported independently; no randomized-order,
+confidence-interval, prose/reference-quality or long-context claim. Build/child
+limits are900 seconds; each trial has600 seconds. Fresh host/boot/GPU/empty-
+compute/model-stat checks and original EX|NB lease66306:35395086 precede staging.
+Firmware-margin thermal/owned-tree pidfd observation, collection/hash and
+fresh two-scan/leasefree closure apply. No `.157`, CUDA rebuild, payload hash,
+conversion, install, tuning, service, profiler, foreign termination or future
+grant is included.
+
+## Dedicated Spark independent shared-Q8 phase comparison — October 12, 2026
+
+This window exits0: all eight commands complete, all three measured outputs
+repeat within each arm, and36 collected artifact hashes verify against the
+manifest. Phase rates are recorded separately in the progress document;
+decode-only fusion is retained as an8K performance candidate, with no PP
+benefit from prefill fusion and no original-reference quality/default change.
+Original lease released05:03:07.617463 UTC. Fresh two scans verify owned
+identities/groups absent, compute empty, original lease free and model metadata
+unchanged. No job, lease, reservation or future grant remains. Admission follows.
+
+The shared-Q8 R3 component/function window is strongly closed, original lease
+free at04:38:53.195261 UTC. Dedicated `.158` authorization conditionally admits
+`qwen38-shared-q8-perf8k-20261012-r1`, frozen plan SHA256
+`003f3c59b428a57909c4ab859ab25b6b3b3bc447f1d234f68beadba4a4fa7cab`.
+Four sequential arms use the same sealed client
+`ed955d25776f11b43979adb58d9c01ddb021ba075a52dd223c1816d296a88550`,
+original read-only Q2 GGUF and checked8192 physical-ID prompt: shared separate,
+prefill-only, decode-only and both. Grouped expert decode is fixed across arms.
+Context capacity262144 is distinct from the actual8192-token prompt. Each arm
+uses chunk2048, TG256, BF16 KV, one warmup and three measured resident-weight
+trials, four I/O workers/one submitting owner and90,000MiB device/host bounds.
+Per-trial/child bounds are600/900 seconds. Greedy repetitions must match within
+an arm; deliberately changed shared accumulation permits cross-arm output
+differences, which are recorded. Phase gains/regressions are judged separately;
+no randomized-order, confidence-interval or original-reference quality claim.
+Fresh host/boot/GPU/empty-compute/model-stat checks and original EX|NB lease
+66306:35395086 precede staging. Firmware-margin thermal/owned-tree pidfd
+observation, collection/hash and fresh two-scan/leasefree closure apply. No
+`.157`, build, payload hash/conversion, install, tuning, service, profiler,
+foreign termination or future grant is included.
+
+## Dedicated Spark heterogeneous shared Q8 qualification — October 12, 2026
+
+R3 exits0: retained routed checks and24 heterogeneous phase oracles pass,
+non-shared routed results stay bitwise equal, and functional2048+1/TG4 executes
+both fusion phases with grouped decode. All18 collected hashes/1027 source
+hashes and119 actual link inputs verify. One CUDA unit/fixture rebuild reuses
+the checked unchanged R2 C/CUDA artifacts. Release04:38:53.195261 UTC and fresh
+two-scan closure verify owned identities/groups absent, compute empty, original
+lease free and unchanged model metadata. A prior SSH connection attempt timed
+out before staging; its actual exit255 is preserved, and a read-only check
+confirmed the same boot before fresh R3 admission. No future grant remains.
+Independent PP/TG speed and original-reference quality are not accepted.
+
+R2 compiles/links successfully. The retained expert suite passes; the new
+fixture stops because decode16 needs more route items than its prefill64
+allocation. No model runs. Release04:33:02.274612 UTC and two fresh scans
+confirm owned identities/groups absent, compute empty, original lease free
+and model metadata unchanged. R3 corrects the fixture capacity and reduces
+Q8 decode loads to each lane's eight consumed bytes, with disjoint routed/
+shared stage lifetimes. Unchanged R2 source/link artifacts are checked and
+reused; only one CUDA unit and one fixture rebuild. Dedicated `.158`
+authorization conditionally admits `qwen38-shared-q8-build-numeric-20261012-r3`,
+plan SHA256 `b1e501847267766a402ed6bfc28a0dfecf5e9fe9146f8e2b93060273d6373387`,
+with the same bounded numerical/functional scope and fresh original lease.
+
+R1 exits1 at CUDA compilation: the new shared helper needed explicit template
+arguments. No fixture or model runs. Its artifacts are collected; original
+lease release is04:30:35.281670 UTC. Two fresh scans verify owned identities/
+groups absent, compute empty, model metadata unchanged and original lease free.
+R2 corrects template deduction and dead-branch warnings with the same bounded
+scope. Dedicated `.158` authorization conditionally admits
+`qwen38-shared-q8-build-numeric-20261012-r2`, frozen plan SHA256
+`1bc1a773e65b986ed38d08a8e2af8239760d0d6d7cd11908bc21b55c54879ab3`,
+requiring fresh original EX|NB admission and the same observation/closure.
+
+The Q8 policy window is strongly closed with the original lease free at
+04:04:17.990076 UTC. Dedicated `.158` authorization conditionally admits
+`qwen38-shared-q8-build-numeric-20261012-r1`, frozen plan SHA256
+`7ac9b47e2f5ec2ba505b889e49d42f149fe8d7570bc5dd2cb43a1939448ace6c`.
+Three CUDA/23 C affected linked units and one fixture rebuild from checked119
+parent inputs, preserving unchanged archive members. The existing expert suite
+is extended with24 heterogeneous Q8 phase oracles and bitwise routed baselines,
+covering original F16 scales, signed I8, two-byte weight alignment, odd strides,
+tail N/K and16/64-route items. After numerical success, one functional model
+2048+1/TG4 run uses both shared fusion phases, grouped decode, context262144,
+BF16 KV and90,000MiB device/host bounds, no warmup/MTP/SSD KV. Build/fixture/model
+outer limits are900/300/600 seconds. Fresh host/boot/GPU/empty-compute/model-stat
+checks and original EX|NB lease66306:35395086 precede staging. Firmware-margin
+thermal and owned-tree pidfd observation, collection/hash and fresh two-scan
+closure apply. No `.157`, payload hash/conversion, install, tuning, service,
+foreign termination, PP/TG performance or reference-quality acceptance or
+future grant is included. Prefill/decode selection remains independently opt-in.
+
+## Dedicated Spark Q8 source row/split policy — October 12, 2026
+
+This window exits0 and is collected/hash verified and strongly closed.
+All61 independent decode checks,59 matching-slice K64 comparisons,11 Q8
+prefill checks and104 cluster/buffer cases pass, including six graph replays.
+The model preserves its prefill first ID; the corrected decode split order
+changes its last ID. Review verifies20 artifact/1026 source hashes and119
+parent inputs. Original lease released04:04:17.990076 UTC; fresh two scans
+find no owned identities/groups, compute empty and model metadata unchanged.
+No future grant remains. The completed admission record follows.
+
+The prefill HC window is collected/hash verified and strongly closed; original
+lease free at 03:50:05.948979 UTC. Existing dedicated `.158` authorization
+conditionally admits `qwen38-q8-policy-build-numeric-20261012-r1`, frozen plan
+SHA256 `0cd790901d40b19cb9789f1dd9c9d1b8171393a772dc0d220fe3bd5edd17e46d`.
+One CUDA and three C affected units plus two fixtures rebuild against 119
+actual parent inputs, preserving unchanged archive members. Q8 semantic ABI6
+retains layout and adapts source BM16/32/64, target160 column CTAs, minimum
+eight K32 groups/slice, split<=32 and N2560/K6144 split8 override. All three
+source row tiles permit ordered cluster reduction with buffered fallback.
+Runtime workspace supplies a four-byte marker for unsplit Q8 source shapes;
+the no-loan convenience API retains its local split compatibility path.
+Four focused normal/ASan/UBSan CPU tests pass, including 648 comparisons
+against the retained source planner; the final marker change's workspace
+contract also passes in both builds. GPU Q8 cases cover all row boundaries,
+odd nine-group slices, odd strides and two-byte weights with independent
+integer/F16 oracles and matching-slice K64 comparisons where representable.
+Cluster/buffered/guard/replay cases exercise source split2..32. Unchanged HC
+and192 prefill-shape evidence is retained. Only after numerical success,
+bounded model2048+1/TG4 runs with grouped experts/context262144/BF16 KV,
+no MTP/SSD KV and90,000 MiB host/device bounds. Split-order changes may alter
+IDs; no quality/performance acceptance. Build/fixture/model limits900/300/600
+seconds. Fresh host/boot/GPU/empty-compute/modelstat, original EX|NB
+lease66306:35395086, firmware thermal/owned-tree pidfd observer and final
+collection/hash/two-scan closure apply. No `.157`, model hash/conversion,
+dependency installation, tuning, service or foreign termination; no future grant.
+
+## Dedicated Spark prefill HC source combination — October 12, 2026
+
+This window exits0 and is collected/hash verified and strongly closed.
+All42 independent plain/fused HC cases and the model transition pass; changed
+prefill roundings change checkpoint IDs. Review verifies18 artifact/1025 source
+hashes and119 parent inputs. Original lease released03:50:05.948979 UTC;
+fresh two scans find no owned identities/groups, compute empty and model
+metadata unchanged. First closure SSH exit255 and successful retry are
+preserved. No future grant remains. Completed admission record follows.
+
+The Q8 R2 window is collected/hash verified and strongly closed, original
+lease free at 03:35:16.356283 UTC. Existing dedicated `.158` authorization
+conditionally admits `qwen38-prefill-hc-build-numeric-20261012-r1`, frozen
+plan SHA256 `7f5e2a21c8376c5ee84023cec83e9327af64c6e920453669f7c73962824df003`.
+One CUDA and 19 C affected units plus one fixture rebuild against 119 actual
+parent inputs, preserving unchanged archive members. Prefill keeps BF16 down
+storage and adopts source eleven-slot F32 combination/one BF16 residual FMA;
+decode F32 arithmetic is retained. HC semantic ABI3 keeps the struct layout.
+All 42 plain/fused HC cases compare against the unchanged generic Spark
+CUDA oracle, including 26 BF16 cases, 16 F32 cases, four norm formats,
+in-place/out-of-place and sticky faults. Unrelated Q8 fixtures are not rerun.
+After numerical success, the bounded 2048+1/TG4 original-model functional
+case repeats with grouped experts/context262144/BF16 KV/no MTP or SSD KV.
+Changed prefill rounding may change IDs; no quality or speed acceptance.
+Build/fixture/model bounds are 900/300/600 seconds and host/device budgets
+90,000 MiB. Fresh host/boot/GPU/empty-compute/modelstat and original EX|NB
+lease66306:35395086 precede staging. Firmware thermal/owned-tree pidfd
+observation, collection/hash and two-scan closure apply. No `.157`, model
+hash/conversion, dependency install, tuning, service or foreign termination;
+no future grant remains after closure.
+
+## Dedicated Spark Q8 fully asynchronous bulk copy — October 12, 2026
+
+R2 exits0 and is collected/hash verified and strongly closed. Its21 K32 plus
+24 retained-local decode comparisons,11 Q8 prefill and104 cluster/buffered
+cases pass; unchanged192 prefill-shape cases retain R1 evidence. The model
+preserves `[11,11,68,0]`. Review verifies20 artifact/1026 source hashes and119
+original inputs. Original lease released03:35:16.356283 UTC; fresh two scans
+find no owned identities/groups, compute empty and model metadata unchanged.
+No future grant remains. The following is the completed admission record.
+
+Q8 K32 R1 exits0, is collected/hash verified and strongly closed with original
+lease free at03:27:15.345903 UTC. Its45 decode/K64 comparisons,11 Q8 prefill
+oracles,104 cluster/buffered/capture and192 prefill-shape cases pass; the model
+preserves all four checkpoint IDs. Dedicated `.158` authorization conditionally
+admits `qwen38-q8-k32-build-numeric-20261012-r2`, frozen plan SHA256
+`122a985453fd257b01a992cb1cc99e1311833d8f502d670ed5ad2c1249a32ac2`.
+R2 aligns the32-byte bulk copy for every original Q8 group using a transient
+36-byte shared row and a bounded U16 tail/header. One CUDA object and two C
+fixtures rebuild, preserving119 actual parent inputs and unchanged archive
+members. Only Q8 and104 cluster/capture checks repeat; unchanged192 prefill
+shape checks and CPU contracts retain R1 evidence. After numeric success, the
+same2048+1/TG4 grouped-expert functional case repeats. Bounds, fresh preflight,
+original EX|NB lease, firmware thermal/owned-tree observer and collection/hash/
+two-scan closure match R1 below. No `.157`, model hash/conversion, installation,
+tuning, service, foreign termination, performance/quality claim or future grant.
+
+## Dedicated Spark Q8 K32 staging qualification — October 12, 2026
+
+The grouped-decode window is collected and strongly closed with original lease
+free at03:07:23.889000 UTC. Dedicated `.158` authorization conditionally admits
+`qwen38-q8-k32-build-numeric-20261012-r1`, frozen plan SHA256
+`f541a9742305cd38a4a1a79af9c15a8cc4830ed91af641e620b67af46946502a`.
+One CUDA object and three C fixtures rebuild, checking119 actual parent link
+inputs and preserving unchanged archive members. Q8 decode adapts four source
+K32 stages and direct register/ordered-cluster epilogues to original34-byte
+blocks; native F16 scales and bounded two-byte copies retain resident encoding.
+Existing prefill/local-split bodies and row/split policy remain unchanged.
+Checks compare decode bitwise to K64 and an independent oracle, including
+short chains, odd strides and two-byte bases, then run the existing104
+cluster/buffered/capture and192 prefill-shape comparisons. Only after numeric
+success, one original-model2048+1/TG4 functional case uses grouped experts,
+context262144/BF16 KV, no warmup/MTP/SSD KV, one repetition and90,000MiB
+host/device bounds. Build/each-fixture/model limits are900/300/600 seconds.
+Fresh host/boot/GPU/empty-compute/model-stat checks and original exclusive
+nonblocking lease66306:35395086 precede staging. Firmware thermal/owned-tree
+pidfd observation, collection/hash and two-scan closure apply. No `.157`,
+payload hash/conversion, installation, tuning, service, foreign termination,
+performance/quality acceptance or future grant.
+
+## Dedicated Spark grouped expert decode qualification — October 12, 2026
+
+The preceding warp-decode window is collected and strongly closed, with the
+original lease free at02:39:23.580513 UTC. Dedicated `.158` authorization
+conditionally admits `qwen38-expert-grouped-build-numeric-20261012-r1`, frozen
+plan SHA256 `1e29752bfd2452c3e26104589a204bc162ae7d22de40c2f4de9965dc4b5860de`.
+Three CUDA/23 C affected linked units and one C fixture rebuild, checking119
+actual parent link inputs and preserving unchanged archive members. This
+adapts source decode16 grouped routes and exact-kernel occupancy launch bounds
+to original IQ2/Q2; runtime preparation precedes capture. Grouped decode is
+independently opt-in, direct decode stays default, and four prefill bodies
+remain byte-identical. Numerical checks cover18 varied three-path projection
+cases, five fused IQ2 cases, bounded-capacity strides, grouped route faults,
+sticky down faults and retained constant/direct65535-row fixtures. Only after
+numerical success, one original-model functional2048+1/TG4 case selects grouped
+decode at context262144/BF16 KV, no warmup/MTP/SSD KV, one repetition and90,000MiB
+host/device bounds. Build/fixture/model outer limits are900/300/600 seconds.
+Fresh host/boot/GPU/empty-compute/model-stat checks and the original exclusive
+nonblocking lease66306:35395086 precede staging. Firmware thermal/owned-tree
+pidfd observation, collection/hash and two-scan closure apply. No `.157`,
+payload hash/conversion, installation, tuning, service, foreign termination,
+performance/quality acceptance or future grant.
+
+The grouped-decode window exits0: all54 projection path-oracle checks,
+23 exact grouped/direct comparisons, grouped-route/sticky-down faults and the
+retained cases pass; the2048+1/TG4 model checkpoint preserves all four IDs.
+All18 collected hashes/1025 source hashes and119 original link inputs verify,
+with unchanged archive members preserved. Release03:07:23.889000 UTC and fresh
+two-scan closure find owned groups absent, compute empty, model metadata
+unchanged and the original lease free. No future grant remains. Independent
+PP/TG performance and original-reference quality remain unqualified.
+
+## Dedicated Spark expert warp decode qualification — October 12, 2026
+
+The decode-F32 window is collected and strongly closed with original lease
+free at02:17:30.381019 UTC. Dedicated `.158` authorization conditionally admits
+`qwen38-expert-warp-build-numeric-20261012-r1`, frozen plan SHA256
+`c94d8a8c04abdf431752e9061b361c77e79f9416e07a7445f87c4d0c0104e29f`.
+Three CUDA/23 C changed/header-dependent linked units and one C fixture rebuild,
+checking119 original link inputs and preserving unchanged archive members.
+The decode-only adaptation uses N32 warp units, two register stages, original
+IQ2/Q2 nonallocating loads and direct paired stores without shared staging.
+The retained prefill kernels are unchanged. Independent numerical checks cover
+18 varied projection cases/36 phase oracles, two constant Q2 cases, five fused
+IQ2 cases and a65535-row synthetic grid-stride/signed-invalid-ID case. Compiled
+PTX and resource usage are collected. Build is bounded to900 seconds and the
+fixture to300. Only after numerical success, one original-model functional
+2048+1/TG4 case uses capacity262144/BF16 KV, no warmup/MTP/SSD KV, one repetition,
+90,000MiB host/device bounds and a600-second outer limit. No quality/performance
+claim is included. Fresh host/boot/GPU/empty-compute/model-stat checks and the
+original exclusive nonblocking lease66306:35395086 precede staging. Firmware
+thermal/owned ancestry-pidfd observation, collection/hash and two-scan closure
+apply. No `.157`, model payload hash/conversion, installation, tuning, service,
+foreign termination or future grant.
+
+The window exits0:18 varied projection cases/36 phase checks, two constant Q2
+cases, five fused IQ2 cases and the65535-row stride/invalid-ID fixture pass.
+The2048+1/TG4 original-model run preserves the preceding four output IDs.
+All18 collected hashes/1025 source hashes and119 original link inputs verify;
+unchanged archive members remain intact. PTX/resource review confirms no shared
+staging/access/barrier instructions or local spills in the new kernels, while
+compiled static shared allocation is1024 bytes per entry. Release02:39:23.580513
+UTC and fresh two-scan closure find owned groups absent, compute empty, model
+metadata unchanged and the original lease free. No future grant remains.
+Original-reference quality and separate PP/TG performance stay unqualified.
+
+## Dedicated Spark decode F32 combination qualification — October 12, 2026
+
+The explicit-phase R2 window is collected and strongly closed, with original
+lease free at01:56:52.499155 UTC. Dedicated `.158` owner authorization conditionally
+admits `qwen38-decode-f32-build-numeric-20261012-r1`, frozen plan SHA256
+`a117933c386ccbd8faf96526e1b124f8873ec67907cb1ad3eb6d209d3a988491`.
+Two CUDA/21 C affected linked units and one C fixture rebuild with captured
+flags;119 qualified parent artifacts and unchanged archive members are checked
+and retained. The42-case HC fixture preserves26 BF16 prefill comparisons and
+adds16 F32 decode comparisons against the qualified generic Spark CUDA HC
+kernel, with meaningful precision witnesses, four norm encodings, in-place
+operation and sticky fault. Build is bounded to900 seconds and fixture to300.
+Only after numeric success, one original-model functional2048+1/TG4 case uses
+capacity262144, BF16 KV, no MTP/SSD KV, no warmup and one repetition, with
+90,000MiB device/host accounting bounds and a600-second outer limit. It makes
+no performance or original-reference quality claim. Fresh host/boot/GPU/empty
+compute/model-stat checks and original exclusive nonblocking lease66306:35395086
+precede staging. Firmware-margin thermal and owned ancestry/pidfd observation,
+collection/hash and two-scan closure apply. No `.157`, model payload hash,
+conversion, install, tuning, service, foreign termination or future grant.
+
+The window exits0: all42 HC component cases and the original-model2048+1/TG4
+functional transition pass. All16 collected hashes/1023 source hashes and119
+original link inputs verify, with unchanged archive members preserved.
+Release02:17:30.381019 UTC and fresh two-scan closure find owned groups absent,
+compute empty, model metadata unchanged and the original lease free. No future
+grant remains. Original-reference quality and independent PP/TG performance
+acceptance remain unqualified.
+
+## Dedicated Spark explicit phase qualification — October 12, 2026
+
+R1 compiles all44 affected units (10 CUDA/34 C) and three C fixtures. Q8,
+192 prefill-shape and104 cluster comparisons pass. The functional run exits3
+because the older expert route-plan contract still rejects a one-row prefill;
+its underlying planner and kernel accept it. All20 collected hashes/1025 source
+hashes and119 unchanged parent artifacts verify. Release01:51:36.470467 UTC and
+fresh two-scan closure find owned groups absent, compute empty, model metadata
+unchanged and original lease free. Dedicated `.158` authorization conditionally
+admits corrected `qwen38-explicit-phase-build-numeric-20261012-r2`, plan SHA256
+`79aa44573655ebe74dd097997ba90392ba03e72a3fbcdf5c3e05f49b3befd2f9`.
+Only the C expert-contract unit recompiles and the full client relinks. All
+numerical CUDA and the already passed fixtures are reused without rerunning.
+The same2048+1/TG4 functional case repeats; bounds, fresh preflight, original
+nonblocking lease, thermal/owned-tree/collection/closure protocol and exclusions
+below remain unchanged. No performance acceptance or future grant.
+
+R2 exits0: the corrected contract recompiles and the full client completes
+2048+1 prefill and four greedy outputs. All14 collected hashes/339 source hashes
+and119 unchanged original link artifacts verify; no CUDA/fixture rerun occurs.
+The initial R2 SSH connection timeout is preserved; authoritative RUN/source/
+build absence precedes its retry. Release01:56:52.499155 UTC and fresh two-scan
+closure find owned groups absent, compute empty, model metadata unchanged and
+original lease free. Functional phase transition passes; original-reference
+quality and independent PP/TG performance remain unqualified. No future grant.
+
+The preceding IQ2/Q2 R2 window is collected and strongly closed, with original
+lease free at01:23:17.493094 UTC. Dedicated `.158` owner authorization conditionally
+admits `qwen38-explicit-phase-build-numeric-20261012-r1`, frozen plan SHA256
+`a0f3c529aa967a2e090301e5be227d252a5411911e9fa4a5b3843adbfde9f0d8`.
+All44 linked C/CUDA units affected by explicit execution-mode descriptors and
+three C GPU fixtures rebuild; unaffected link inputs and archive members retain
+their qualified bytes. Build is bounded to900 seconds and each numerical fixture
+to300 seconds. Only after numerical success, one original-model functional run
+uses2049 physical IDs, chunks2048+1, four greedy outputs, context262144, BF16 KV,
+no warmup and one repetition, with90,000MiB device/host accounting bounds and
+a600-second outer limit. This exercises one-row prefill separately from decode;
+it provides no performance or quality acceptance. Fresh host/boot/GPU/empty
+compute/model-stat checks and original exclusive nonblocking lease66306:35395086
+precede staging. Firmware-margin thermal and owned-tree ancestry/pidfd
+observation, collection/hash and two-scan closure apply. No `.157`, payload hash,
+conversion, installation, tuning, service, foreign termination or future grant.
+
+## Dedicated Spark expert oracle-boundary correction — October 12, 2026
+
+R1 compiles/relinks successfully and passes all 16 raw IQ2/Q2 phase-oracle cases,
+then its fused gate/up oracle fails because it omitted retained BF16 gate/up/SiLU
+rounding. Ten collected hashes verify; release01:21:24 UTC and fresh two-scan
+closure find owned groups absent, compute empty, model unchanged and lease free.
+Dedicated `.158` owner authorization conditionally admits `qwen38-iq2-q2-algorithms-build-numeric-20261012-r2`,
+plan SHA256 `1141550110c72005a0df7cb1221bbff453f4290490d85524443076101cd150c7`. Only the C fixture recompiles;
+R1 CUDA object/archive and complete client are reused byte-for-byte. The fixed
+oracle includes those documented rounding boundaries. Bounds, fresh preflight,
+original nonblocking lease, thermal/owned-tree/collection/closure requirements
+and all exclusions remain unchanged. No model run, benchmark or future grant.
+
+R2 exits0: all 16 raw projection cases/32 independent phase checks, two constant
+Q2 cases and five fused IQ2 gate/up cases pass, including unaligned fallback.
+Ten collected hashes/133 source hashes,121 original link artifacts and six
+qualified fixture inputs verify. CUDA object/archive/current headless client
+are byte-identical to successful R1 build outputs. Release 01:23:17.493094 UTC
+and fresh two-scan closure find owned groups absent, compute empty, model
+metadata unchanged and original lease free. No future grant remains. Original
+model quality and separate prefill/decode performance remain unqualified.
+
+## Dedicated Spark IQ2/Q2 phase algorithms — October 12, 2026
+
+The preceding Q8 R3 window is collected and strongly closed with the original
+lease free. Dedicated `.158` owner authorization conditionally admits
+`qwen38-iq2-q2-algorithms-build-numeric-20261012-r1`, frozen plan SHA256 `8811297a0dc9c0dde1be1a8903577db20f0a8f04187fc609ae8c7f329b832d31`.
+One CUDA unit and one C fixture compile, and the current headless client relinks
+with the already qualified Q8 archive. Separate decode/prefill numerical oracles
+cover IQ2 signs/scales/codebook and Q2 scale/minimum/group padding, F32/BF16,
+route tiles16/64 and aligned/unaligned fallbacks. Build is bounded to900 seconds;
+the component fixture to300 seconds. Fresh host/boot/GPU/empty compute/model
+metadata and original exclusive nonblocking lease66306:35395086 precede staging.
+Firmware-margin thermal/owned-tree ancestry-pidfd observation, collection/hash
+and two-scan closure apply. No original-model inference, performance measurement,
+`.157`, payload hash, conversion, install, tuning, service, foreign termination
+or future grant is included. Performance acceptance is separate per phase.
+
+## Dedicated Spark Q8 qualified fixture object paths — October 12, 2026
+
+R2 links the Q8 fixture, then exits 1 because prefill-shape/cluster fixture
+objects are in their separately qualified builds, not the wide-expert-N tree.
+No GPU fixture executes. Seven collected artifact hashes verify; release
+00:59:53 UTC and fresh two-scan closure find owned groups absent, compute empty,
+model unchanged and original lease free. Dedicated `.158` authorization
+conditionally admits `qwen38-q8-algorithms-build-numeric-20261012-r3`, plan SHA256
+`755a2f3075c45fd90a5173c091c85836464e7434b66aa3d0a548002b6bb56578`.
+It reuses R1 outputs without compilation and the actual qualified fixture C
+objects from the wide-N R2/cluster R2 builds. Bounds, original nonblocking lease,
+fresh identity/thermal/owned-tree/collection/closure protocol and exclusions
+remain unchanged. No model inference, performance run or future grant applies.
+
+R3 exits 0: Q8 numerical checks, 192 prefill-shape comparisons and 104 cluster/
+buffered comparisons with six graph replays pass. All 131 source hashes,
+14 collected hashes,121 original link artifacts and five qualified fixture
+inputs verify. The four successful R1 build outputs are reused byte-for-byte;
+no CUDA/C compilation is repeated. Release 01:03:09.932640 UTC and fresh two-scan
+closure find owned groups absent, compute empty, model metadata unchanged and
+original lease free. No future grant remains. Original-model quality and PP/TG
+performance acceptance are unqualified and remain independent for each path.
+
+## Dedicated Spark Q8 fixture-link correction — October 12, 2026
+
+R1 successfully compiles the Q8 CUDA unit/new C fixture and links the complete
+headless client, then exits 1: link-input evidence attempts to hash the replaced
+old fixture object, which was never built. No GPU fixture executes. Seven
+collected artifact hashes verify; release 00:57:19 UTC and fresh two-scan closure
+find owned groups absent, compute empty, model unchanged and original lease
+free. Dedicated `.158` authorization conditionally admits corrected frozen R2:
+`qwen38-q8-algorithms-build-numeric-20261012-r2`, plan SHA256
+`59453e038fd405521144925b168e5cafacf5717778bb8dc4b304644665330b58`.
+It reuses all four successful
+R1 build outputs byte-for-byte, links only the three fixtures and runs the same
+bounded component checks. No CUDA/C recompilation, model inference or benchmark
+is included. The original nonblocking lease/fresh identity/thermal/owned-tree/
+collection/closure protocol remains unchanged. No future grant is included.
+
+## Dedicated Spark Q8 algorithm adaptation — October 12, 2026
+
+The IQ2 comparison window is collected/strongly closed with the original lease
+free. Dedicated `.158` owner authorization conditionally admits
+`qwen38-q8-algorithms-build-numeric-20261012-r1`, frozen plan SHA256
+`7a0b0c21362abb75ccc1b764a51437cd41cf7d295d1aa4e0b53fe8bcaaae3331`.
+The source overlay preserves original Q8 bytes while separately adapting decode
+to K32 integer dots/F16 scale epilogues and prefill to a single rounded BF16
+operand. One CUDA unit and one numeric fixture C unit compile using captured
+flags; owned archives relink the current headless client and three component
+fixtures. Numeric Q8, prefill-shape and cluster/buffered checks run separately.
+Compile/relink is bounded to 900 seconds and each fixture to 300 seconds. Fresh
+host/boot/GPU/empty compute/model metadata and original exclusive nonblocking
+lease 66306:35395086 precede staging/build. Firmware-margin thermal/owned-tree
+ancestry-pidfd observation, collection/hash and two-scan closure apply.
+No original-model inference/performance measurement, `.157`, payload hash,
+conversion, install, tuning, service, foreign termination or future grant is
+included. Prefill/decode performance acceptance remains independent.
+
+## Dedicated Spark IQ2 matched model comparison — October 12, 2026
+
+Corrected IQ2 build R2 exits0 and 17 collected hashes verify; release 00:25:27
+UTC and fresh two-scan closure find owned trees/groups absent, compute empty,
+model metadata unchanged and original lease free. The same enhanced fixture
+produces 3,660,800 identical bytes (1,830,400 BF16 values) for constant and
+read-only kernels, covering all256 codes and16/64 routes. Embedded PTX confirms
+constant versus global storage and read-only u64 loads;121 original link
+artifacts and every unchanged archive member remain identical.
+Dedicated `.158` owner authorization conditionally admits
+`qwen38-iq2-readonly-model8k-20261012-r1`, frozen plan SHA256
+`0b7a794ee44697b88afb862109017257c1111d1ebe9dcc1998345d65ed0fb97c`.
+Baseline `bb9f9fc6873206b382e1a268d35d6db265a2743e22a63e048d2e0b99a6b25506`
+and candidate `4774302b999d0b4558a9e95fe532357abca686c0db24ecaff00d4ddc6bc92c34`
+use identical original Q2 weights, synthetic8K physical IDs, capacity262144,
+chunk2048/TG256/BF16 KV/no MTP/SSD KV/one host and four PLE I/O workers.
+Each client has one resident-weight warmup and three unprofiled measured
+trials; all full256 outputs must preserve the qualified checkpoint exactly.
+A subsequent candidate8K/TG16 graph-node Nsight trial checks dispatch, fusion,
+head omission and graph replay. Each trial is bounded to600 seconds and child
+to900 seconds. Fresh host/boot/GPU/empty compute/model metadata and original
+exclusive nonblocking lease66306:35395086 precede staging/execution; firmware
+thermal/owned ancestry-pidfd observation, collection/hash and two-scan closure
+apply. No `.157`, build, model conversion/payload hash, installation, tuning,
+service, foreign termination or future grant is included. Sequential trial
+order does not establish randomized statistics or original-reference quality.
+
+The window exits 0 and 30 collected artifact hashes verify; release 00:33:46.525724
+UTC. Fresh two-scan closure verifies owned groups absent, compute empty, model
+metadata unchanged and original lease free. All six full256 outputs and the
+profiled 16-token prefix preserve the preceding checkpoint. Median PP is
+506.549 versus 544.360 tok/s (+7.464%); median TG is 8.606 versus 9.066 tok/s,
+with overlapping trial ranges. The trace verifies 52 source hashes/all 22 path
+checks, three omitted heads, unchanged fusions and 26 graph replays. No future
+grant remains. The later requested tensor-type audit reads only the bounded
+GGUF directory (ending at 11,025,350 bytes); no payload/GPU/build/lease is used,
+and original file metadata remains unchanged. Its two incomplete type-reporting
+attempts retain actual exit 1; corrected R3 exits 0 and records all 1,256 tensors.
+
+## Dedicated Spark IQ2 build working-directory correction — October 12, 2026
+
+R1 exits1 before producing a CUDA object or running any GPU fixture: the
+captured nvcc command's relative include response file was resolved from the
+supervisor directory. Seven collected hashes verify; release00:23:42 UTC and
+fresh two-scan closure find owned trees/groups absent, compute empty, model
+metadata unchanged and original lease free. Dedicated `.158` owner authorization
+conditionally admits `qwen38-iq2-readonly-build-numeric-20261012-r2`, frozen plan
+SHA256 `a518dd54d84fc0eb14196ce7a6307f7236f1e925050c59e22af1193a293b870c`.
+The three source hashes, fixture scope, bounds and original lease protocol
+are unchanged. Captured commands now run in their original CMake build working
+directory; every output remains absolute in the new owned build directory.
+No model inference or future grant is included; R1 evidence remains intact.
+
+## Dedicated Spark IQ2 read-only codebook adaptation — October 12, 2026
+
+The intermediate-head model window is collected and strongly closed; local
+checkpoint `51d35e61` retains the qualified C17 controller. Dedicated `.158`
+owner authorization conditionally admits
+`qwen38-iq2-readonly-build-numeric-20261012-r1`, frozen plan SHA256
+`1b13af957471301dca9ab5e3651ada5f4f631526646b432de5527a4e35c6f631`.
+Three hash-bound files change only IQ2 codebook storage/cache loads and extend
+the grouped fixture to all 256 codes, distinct gate/up signs/scales and output
+capture. Every original codebook byte and arithmetic operation is preserved.
+One expert CUDA unit and one fixture C unit compile with captured flags;
+the current headless client relinks against an owned archive, preserving every
+other archive member and all original link artifacts. The same enhanced GPU
+fixture links separately to constant-cache baseline and read-only candidate;
+3,660,800 output bytes must match exactly across 16/64-route cases and poisoned
+repeats. Embedded PTX must confirm global read-only versus constant storage.
+Build is bounded to 900 seconds and each fixture to 300 seconds. Fresh host,
+boot, GPU, empty compute/model metadata and original exclusive nonblocking
+lease66306:35395086 precede staging/build; firmware-margin thermal and owned
+ancestry/pidfd observation, collection/hash and two-scan closure apply.
+No model inference/performance claim, `.157`, conversion/model payload hash,
+installation, tuning, service, foreign termination or future grant is included.
+
+## Dedicated Spark intermediate-head original-model qualification — October 12, 2026
+
+Corrected link R2 exits0, the target C fixture passes, and121 original link/
+response artifacts remain byte-identical. Nine collected hashes verify;
+release00:03:08 UTC. Fresh two-scan closure finds owned groups absent, compute
+empty, original lease free and model metadata unchanged. The first R2 SSH
+connection times out before connecting; authoritative observation finds RUN
+absent before the same frozen plan is retried. No compilation/inference is
+replayed by that retry.
+Dedicated `.158` owner authorization conditionally admits
+`qwen38-intermediate-head-model-20261012-r1`, frozen plan SHA256
+`648c569a6a9d6102e49804bbb148d2a644f8e63df3428a1108dacfac993e9187`,
+client `bb9f9fc6873206b382e1a268d35d6db265a2743e22a63e048d2e0b99a6b25506`.
+One8K/TG16 Nsight graph-node trial verifies actual head omission; two8K/TG256
+unprofiled trials must preserve the retained full256 outputs exactly. All use
+capacity262144/chunk2048/BF16 KV/warmups0, four PLE I/O workers and one host
+submission thread. Each trial is bounded to600 seconds, each child to900.
+Fresh identity/empty compute/model metadata and the original nonblocking
+exclusive lease66306:35395086 precede staging/execution; firmware-margin
+thermal/owned-tree observation, collection/hash and two-scan closure apply.
+No `.157`, build, conversion/model payload hash, installation, tuning, service,
+foreign termination or future grant is included. This is control-path dispatch
+and output preservation, not original-reference quality or matched throughput.
+
+The window exits0: the8K trace confirms16 vocabulary projections instead of19,
+all three intermediate heads omitted,1,840 F16 upmix calls,1,880 dense wide
+calls,192 IQ2/192 Q2 grouped calls and26 successful graph replays. Both
+unprofiled8K/TG256 outputs preserve the preceding checkpoint exactly.
+Collection verifies22 hashes and release00:08:53 UTC. Fresh two-scan closure
+finds owned groups absent, compute empty, original lease free and model
+metadata unchanged. No future grant remains. Source/dispatch review binds the
+new C overlay to unchanged numerical artifacts and preserves all22 imported
+path checks, including excluded variants. This does not establish original
+reference quality or a matched throughput gain from head omission.
+
+## Dedicated Spark intermediate-head link response correction — October 12, 2026
+
+R1 compiles all three changed C17 units and validates both private archives,
+then exits1 at link: the recipe did not expand CMake's relative `@objects1.rsp`
+and `@linkLibs.rsp`. Seven collected artifact hashes verify, release23:58:01
+UTC; fresh two-scan closure finds owned groups absent, compute empty, original
+lease free and model metadata unchanged. No model inference starts.
+The dedicated `.158` owner authorization conditionally admits frozen
+`qwen38-intermediate-head-build-20261012-r2`, plan SHA256
+`571aacb0c7e877596a6f785e49c8cec3a462e119ef7ba8c857dc8c17a4f7b07c`:
+preserve R1 and reuse its three
+objects/two private archives, verify all six overlay source hashes and archive
+members, expand the recorded response files, relink in a new owned directory
+and run the target CPU fixture. Original CUDA/link artifacts remain unchanged;
+no repeated C or CUDA compilation is included. Fresh identity/empty compute/
+model metadata, original nonblocking exclusive lease66306:35395086, thermal/
+owned-tree observation,300-second step bound, collection/hash and two-scan
+closure apply. No `.157`, model inference/conversion/payload hash, install,
+tuning, service, foreign termination or future grant is included.
+
+## Dedicated Spark intermediate-head C17 relink — October 12, 2026
+
+The matched8K window exits0 and20 artifact hashes verify; release is23:52:59
+UTC. Fresh two-scan closure finds owned processes/groups absent, compute empty,
+the original lease free and model metadata unchanged. Dedicated `.158` owner
+authorization conditionally admits `qwen38-intermediate-head-build-20261012-r1`,
+frozen plan SHA256
+`7fb5d7db3790df977b26f1cbd562782dd5939d431d5ca85ed619988ce11d256a`.
+Six hash-bound source/header/fixture files form a private persistent overlay.
+Only compute/runtime/bench C17 units compile with captured CMake flags; private
+copies of the two C archives replace those members and retain every other
+member byte-for-byte. The original link command links the owned client against
+unchanged qualified CUDA archives and immutable objects. Original link-artifact
+hashes must remain unchanged. One actual target-host CPU composition fixture
+runs with GPU visibility masked; the entire step has a300-second bound.
+Fresh identity/empty compute/model metadata and the original exclusive
+nonblocking lease66306:35395086 precede staging/build. Firmware-margin thermal,
+owned-tree observation, collection/hash and two-scan closure apply. No model
+inference, numerical CUDA rebuild, `.157`, model conversion/payload hash,
+installation, tuning, service, foreign termination or future grant is included.
+
+## Dedicated Spark matched 8K prefill comparison — October 12, 2026
+
+The complete wider-prefill model window is collected and strongly closed;
+the qualified numerical sources are checkpointed at `07497b8b`. Dedicated
+`.158` owner authorization conditionally admits
+`qwen38-wide-prefill-perf8k-20261012-r1`, frozen plan SHA256
+`77c87885288f9071333c6aa1e557ffd6fe5a9958358a7dd53ebb30d77f877837`.
+The sealed N64 client `a0589edf10b67904daf2d3f7b8ff7b9787b5e2452ef37338b4e26a024c8245d8`
+and wider client `ee8863a8df54206fa76137b0ff89fa44b59f10ae11ff7105e27b4da67e86528a`
+run sequentially over identical original Q2 weights and the same historical
+8,192 physical IDs, capacity262144/chunk2048/TG256/BF16 KV, no MTP/SSD KV or
+profiler. Each client has one resident-weight warmup and three measured trials;
+full256 output repeatability and exact cross-client equality are required.
+Each trial is bounded to600 seconds, each child to900 seconds. Fresh identity,
+empty compute/model metadata and the original exclusive nonblocking
+lease66306:35395086 precede staging/execution; firmware-margin thermal and
+ancestry/pidfd observation, collection/hash and two-scan closure apply.
+One host submission thread and four PLE I/O workers remain. This qualifies a
+matched checkpoint comparison, not original TensorFold-model parity, prose
+quality, randomized-order statistics or physical256K input. SSH uses an
+explicit empty configuration after a system-config ownership error; the host
+configuration is unchanged. No `.157`, build, conversion/model payload hash,
+installation, tuning, service, foreign termination or future grant is included.
+
+The window exits0. All six measured256-token outputs match exactly. Median
+N64/wider128 prefill is453.803/505.804 tok/s (+11.459%); decode is8.797/8.865
+tok/s, with overlapping trial ranges. Collection verifies20 hashes and release
+23:52:59 UTC. Fresh two-scan closure finds owned groups absent, compute empty,
+original lease free and model metadata unchanged. No future grant remains.
+These measurements precede the intermediate-head controller adaptation and
+do not establish reference-model quality or the requested2600/53 tok/s target.
+
+## Dedicated Spark combined wider-prefill model check — October 12, 2026
+
+Dense wider-N r2 and grouped expert N128 build/numeric both exit0, their
+profile/equality/racecheck evidence verifies, and fresh closure of failed r1,
+passed r2 and expert window finds owned trees/groups absent, compute empty,
+original lease free and model metadata unchanged. Expert release is23:24:58 UTC.
+Dedicated `.158` owner authorization conditionally admits `qwen38-wide-prefill-model-20261012-r1`, frozen
+plan SHA256 `5b2a6a6e14e5bf4e817b446b02f2311331c10a95490116356d9f74f00b6a463e`, complete client `ee8863a8df54206fa76137b0ff89fa44b59f10ae11ff7105e27b4da67e86528a`. One final model window covers
+both dense128x128/eight-warp source-default geometry and expert64x128/eight-warp
+geometry.2K physical IDs are graph-node Nsight-profiled, then8K is unprofiled;
+context262144 capacity/chunk2048/TG16/warmups0/two fresh-runtime trials each.
+Exact retained checkpoint output is required; failure skips the next arm.
+Each child has a600-second bound. Fresh host/boot/GPU/empty-compute/model-stat
+checks and original exclusive nonblocking lease66306:35395086 precede work;
+firmware-margin thermal/ancestry-pidfd observer, collection/hash and two-scan
+closure apply. This is execution/output-preservation qualification, not
+comparative throughput. No `.157`, build, model conversion/payload hash,
+installation, tuning, service, foreign termination or future grant is included.
+
+
+The combined model window exits 0: all four 2K/8K TG16 outputs preserve the
+checkpoint exactly. Nsight verifies 940 dense128x128 and 192 expert64x128 calls,
+with total executed wide blocks falling from 4,760,512 to 2,383,328 (49.94%;
+F16 N320 tails:40%), zero reported local-memory spill and 52 graph replays.
+The source-bound offline audit verifies 43 numerical/dispatch source hashes
+and 22 paths. Collection verifies 22 model,15 expert and17 dense artifacts;
+model release is23:27:40 UTC. Fresh two-scan closure of failed dense r1,
+passed r2/expert and model finds owned trees/groups absent, compute empty,
+original lease free and model metadata unchanged. No future grant remains.
+Initial collection/closure SSH connections time out before connecting;
+read-only retries succeed without GPU replay. The missing-collection offline
+audit attempt is retained. These are complete-model CUDA bench observations;
+HTTP backend integration, reference quality, matched throughput and physical
+long-context acceptance remain open.
+
+## Dedicated Spark grouped expert N128 adaptation — October 12, 2026
+
+Wider-N r2 exits0:192 exact dense comparisons across12 shapes and all source/
+output formats, helper fixture and32-case filtered racecheck pass. Collection
+verifies17 hashes/release23:16:59 UTC; fresh two-scan closure of r1/r2 finds
+owned trees/groups absent, compute empty, original lease free and model
+metadata unchanged. Dedicated `.158` owner authorization conditionally admits
+`qwen38-wide-expert-n-build-numeric-20261012-r1`, frozen plan SHA256 `31a791a71dbe73e28fd5e8f414dbd405346866fec2dcd80587d06b415d9750b4`. A private copy of the wider-N r2 source
+plus seven hash-bound files builds the complete client and grouped fixture,
+GPU visibility disabled/two workers/1800-second bound. Conditional GPU profile
+and filtered racecheck cover16/64-route original IQ2/Q2 equality,65 gate rows,
+137 down columns spanningN128/tail, shared sentinel and distinct gate/up poisoned
+repeats; each GPU step has a300-second bound. Dense passed fixtures are not
+repeated. Three focused normal and ASan/UBSan CTests pass (LSan disabled).
+No model inference or comparative throughput is admitted. Fresh identity,
+empty compute/model-stat, original exclusive nonblocking lease66306:35395086,
+firmware-margin thermal/ancestry-pidfd observation, collection/hash and two-scan
+closure apply. No `.157`, conversion/model payload hash, installation, tuning,
+service, foreign termination or future grant is included.
+
+## Dedicated Spark wider-N nvcc parsing correction — October 12, 2026
+
+Wider-N r1 exits1/build2 before GPU execution: nvcc rejects two adjacent
+`std::is_same_v<Weight,float>?` ternary expressions. Eight collected hashes
+verify; release is23:13:45 UTC and fresh two-scan closure finds owned groups
+absent, compute empty, model metadata unchanged and original lease free.
+Only whitespace around those two conditional expressions is corrected.
+`qwen38-wide-n-build-numeric-20261012-r2`, frozen plan SHA256 `7d4f7c822098a369818317bcac25b3dde89800d4f54aca83f61b71e976020353`, conditionally admits a private source
+copy of r1 with the one-header hash-bound correction, the same complete
+build/192-case profile/helper fixture/32-case racecheck, same bounds and
+original dedicated `.158` exclusive nonblocking lease. Fresh identity/empty
+compute/model-stat and firmware-margin/owned-tree observation, collection/hash
+and two-scan closure apply. No model inference, `.157`, model conversion/hash,
+installation, tuning, service, foreign termination or future grant is included.
+The original failed snapshot/log/exit remain preserved.
+
+## Dedicated Spark wider-N prefill adaptation — October 12, 2026
+
+After collected and freshly closed prefill-register/wide-route/model windows,
+the dedicated `.158` owner authorization conditionally admits `qwen38-wide-n-build-numeric-20261012-r1`,
+frozen plan SHA256 `68ffb98ddd1ee867e512ebf402d1940eda264b1badadaac4bcc31f37af6d0930`. A private copy of the wide-route source and
+hash-bound14-file overlay build the complete client and two numerical fixtures
+with GPU visibility disabled, two compiler workers and1800-second bound.
+Conditional GPU steps profile192 exact original-format comparisons across the
+12 Spark tile variants, Q8/F16/F32, BF16/F32 outputs, ragged M129/N333, odd
+stride/unaligned sources, split loans, asymmetric N64 exceptional fallback and
+Q8 guarded no-write/tails. The ordinary default dispatcher is checked. The
+retained register/WMMA helper fixture runs once, then a32-case/default128 and
+wide256 filtered racecheck with one worker/error exit86. GPU steps each have
+a300-second bound. Two focused CPU contract CTests pass normally and with
+ASan/UBSan (LSan disabled). No model inference or comparative throughput is
+admitted. Fresh host/boot/GPU/empty-compute/model-stat checks and original
+exclusive nonblocking lease66306:35395086 precede work; firmware-margin thermal,
+ancestry/pidfd observer, collection/hash and two-scan closure apply. No `.157`,
+conversion/model payload hash, installation, tuning, service, foreign termination
+or future grant is included.
+
+## Dedicated Spark complete prefill dispatch check — October 12, 2026
+
+After prefill-register and wide-route build/numeric both exit0, collected
+fixture equality/profile/racecheck evidence verifies and fresh closure finds
+their owned trees/groups absent, compute empty, model metadata unchanged and
+original lease free. Wide-route release is22:48:40 UTC. The dedicated `.158`
+owner authorization conditionally admits `qwen38-prefill-register-model-20261012-r1`,
+frozen plan SHA256 `4f1f51bd5671ba2771ad46ad646675df93698a5d425a5738223b37c896447af4`,
+complete client `a0589edf10b67904daf2d3f7b8ff7b9787b5e2452ef37338b4e26a024c8245d8`.
+One final model window covers the combined BM128/grouped register fragment
+reuse, swizzled staging, L2 row bands and64-route policy changes:2K physical
+IDs with Nsight graph-node profiling, then8K unprofiled, context262144 capacity,
+chunk2048/TG16/warmups0/two fresh-runtime trials each. Each child has a600-second
+bound; failure skips the next arm. Exact pre-change checkpoint tokens are
+required. This is dispatch/output-preservation evidence, not comparative
+throughput. Fresh host/boot/GPU/empty-compute/model-stat checks and original
+exclusive nonblocking lease66306:35395086 precede GPU work; firmware-margin
+thermal and ancestry/pidfd ownership observer, collection/hash and two-scan
+closure apply. No `.157`, build, conversion/model payload hash, installation,
+tuning, service, foreign termination or future grant is included.
+
+The prefill model window subsequently exits0: all four2K/8K TG16 outputs
+preserve the pre-change checkpoint exactly. The offline Nsight audit verifies
+1,132 BM128/grouped register-prefill calls,64-route gridY865, retained short-row
+clusters/fusions and52 successful graph replays. All new prefill variants have
+zero reported local-memory spill. Collection verifies22 model,15 wide-route
+and19 initial prefill artifacts. Model release is22:53:01 UTC; fresh two-scan
+closure covers all three windows with owned trees/groups absent, compute
+empty, original lease free and model metadata unchanged. No future grant is
+retained. This verifies imported-path execution and checkpoint preservation,
+not original-reference quality or comparative throughput.
+
+## Dedicated Spark wide-route prefill adaptation — October 12, 2026
+
+After prefill-register build/numeric exits0 (all fixtures/racecheck pass,
+19 collected hashes, release22:35:56 UTC), the dedicated `.158` owner
+authorization conditionally admits `qwen38-wide-route-build-numeric-20261012-r1`,
+frozen plan SHA256 `48a448cbf764e3ea0178c8e3484e851bfcf0d3796874da3f63cc5d5bf9381045`.
+A private source copy and hash-bound nine-file overlay build the complete
+client and extended grouped-expert fixture with GPU visibility disabled,
+two compiler workers and1200-second bound. Conditional GPU steps profile
+original-format16/64-route comparisons including65 gate rows, item/tile tails,
+shared sentinel and distinct gate/up repeats, then one filtered racecheck
+with installed absolute CUDA path, one worker/error exit86. Each has a
+300-second bound. Already passed dense/tile cases are not repeated. Three
+focused CPU metadata/composition CTests pass normally and with ASan/UBSan
+(LSan disabled for the established host restriction). No model inference or
+comparative throughput is included. Fresh host/boot/GPU/empty-compute/model-stat
+checks and original exclusive nonblocking lease66306:35395086 precede work;
+firmware-margin thermal and ancestry/pidfd ownership observer, collection/hash
+and two-scan closure apply. No `.157`, conversion/model payload hash,
+installation, tuning, service, foreign termination or future grant is admitted.
+
+## Dedicated Spark prefill register adaptation — October 12, 2026
+
+The dedicated `.158` owner authorization conditionally admits
+`qwen38-prefill-register-build-numeric-20261012-r1`, frozen plan SHA256
+`0e6082ca2a08e4f7b014e6be61573f1283710e7488634ddc2fb969041b3ad41e`. After the collected and freshly
+closed cluster windows, a private source copy and hash-bound seven-file
+overlay build the complete client and tile/Q8/native/grouped-expert fixtures.
+Build GPU visibility is disabled, two compiler workers and1200-second bound.
+Conditional GPU execution covers the retained short-row comparisons,25 BM128
+weight-fragment reuse comparisons, multi-band/ragged L2 grid bijection and
+original Q8/F16/F32/IQ2/Q2 cases. One filtered grouped-prefill racecheck uses
+the installed absolute CUDA path, one worker and error exit86. Each GPU step
+has a300-second bound. No model inference or throughput claim is included.
+Fresh host/boot/GPU/empty-compute/model-stat checks, original exclusive
+nonblocking lease66306:35395086, firmware-margin thermal and ancestry/pidfd
+ownership observer, collection/hash and two-scan closure apply. No `.157`,
+conversion/model payload hash, installation, tuning, service, foreign process
+action or future grant is admitted.
+
+## Dedicated Spark cluster model dispatch — October 12, 2026
+
+After cluster build/numeric r2 exits0, all104 exact component cases and six
+graph replays pass, filtered racecheck reports zero errors/warnings,19 hashes
+verify and the original lease releases at22:12:40 UTC. Fresh two-scan closure
+finds both cluster build windows' owned trees/groups absent, compute empty,
+model metadata unchanged and the original lease free. The dedicated `.158`
+owner authorization conditionally admits `qwen38-cluster-model-20261012-r1`,
+frozen plan SHA256 `1713b61c26a26147d6ef8ee7edd81f5300a2ff803d184ec6c7b38092bd0570dd`,
+complete client `9c70e654873cac071a4ade34bc5ce4330019ea2e16c2478d1630266af5b07609`.
+2K physical-ID prefill is Nsight-profiled with graph nodes;8K is unprofiled.
+Context capacity262144/chunk2048/TG16/warmups0/two fresh-runtime trials each
+match the retained checkpoint. Each child has a600-second bound and failure
+skips the next arm. Fresh host/boot/GPU/empty-compute/model-stat checks,
+original exclusive nonblocking lease66306:35395086, firmware-margin thermal
+and ancestry/pidfd ownership observer, collection/hash and two-scan closure
+apply. This qualifies dispatch and output preservation, not comparative
+throughput. No `.157`, build, model conversion/payload hash, installation,
+tuning, service, foreign termination or future grant is included.
+
+The cluster model window subsequently exits0: all four2K/8K TG16 outputs
+preserve the retained checkpoint exactly. Nsight verifies8,310 Q8 and1,440
+native F32 cluster calls,9,750 fewer standalone reducer launches and52
+successful graph replays. Native F16's actual32-slice geometry retains buffered
+reduction. Collection verifies22 model artifacts and19 build/numeric artifacts;
+model release is22:21:53 UTC. Two fresh scans cover failed build r1, successful
+build/numeric r2 and model: all owned trees/groups are absent, compute empty,
+model metadata unchanged and the original lease free. No future grant remains.
+The first model SSH attempt times out before connecting; a read-only check
+confirms RUN absent before the same frozen plan is retried. The initial offline
+audit's expectation that actual F16 would use clusters fails; actual32-slice
+geometry is recorded and the audit corrected without another GPU execution.
+Both failed attempts remain preserved. No reference parity or speedup is claimed.
+
+## Dedicated Spark cluster build fixture correction — October 12, 2026
+
+Cluster r1 compiles/links the complete client, including all new CUDA cluster
+specializations, but the new C17 fixture fails compilation on a misleading
+same-line pair of cleanup `if` statements under `-Werror`. No GPU test or model
+starts. The preserved window exits1/build2, verifies8 artifact hashes and
+releases the original lease at22:09:52 UTC, with owned groups/compute empty
+and model metadata unchanged. Only that fixture formatting is corrected;
+numerical sources are unchanged. `qwen38-cluster-build-numeric-20261012-r2`,
+frozen plan SHA256 `9949b13adb14f79ad56d205de111e7eb55d5e6c4249dec28d5d360afb133222c`, conditionally admits the same
+complete private build and declared GPU/profile/racecheck steps/bounds from r1,
+under a fresh original exclusive nonblocking `.158` lease and the same current
+identity/empty-compute/model-stat, thermal/owned-tree, collection/hash and
+closure controls. No `.157`, model inference, conversion/hash, installation,
+tuning, service, foreign termination or future grant is included. R1 sources
+and failure evidence remain intact.
+
+## Dedicated Spark cluster split-K adaptation — October 12, 2026
+
+After the direct-lane windows are collected and freshly closed, the dedicated
+`.158` owner authorization conditionally admits
+`qwen38-cluster-build-numeric-20261012-r1`, frozen plan SHA256
+`57f6bd299d35c847ad0cba7905e1334ef577e7c2134d8cc3fe92e7a3ed2cf6f4`. A private complete-source copy plus a hash-bound
+eight-file overlay builds the client and cluster/Q8/native fixtures with GPU
+visibility disabled, two compiler workers and1200-second bound. Conditional GPU
+steps profile104 cluster/buffered comparisons including2/4/8 slices, BF16/F32,
+ragged/odd-stride, asymmetric exceptional slice,16/32-slice and BM128 fallback,
+guards and6 graph replays. Retained Q8/native fixtures run once, followed by
+one tensorcore-filtered racecheck using the installed absolute CUDA path,
+one worker and error exit86. Each GPU step is bounded to300 seconds. No model
+inference or comparative throughput is admitted. Fresh host/boot/GPU/empty
+compute/model-stat checks, original exclusive nonblocking lease identity
+66306:35395086, firmware-margin thermal and ancestry/pidfd ownership observer,
+collection/hash and two-scan closure apply. No `.157`, model conversion/payload
+hash, installation, tuning, service, foreign termination or future grant is
+included.
+
+## Dedicated Spark direct-lane model dispatch — October 11, 2026
+
+After all six build/numeric steps pass in r1 and the separately corrected
+racecheck exits0 with zero displayed hazards, collected racecheck releases at
+21:50:32 UTC. The dedicated `.158` owner authorization conditionally admits
+`qwen38-direct-lane-model-20261011-r1`, frozen plan SHA256
+`5c83c075ba37e800f12b6cc680911c42df3bd395964b997053e3df9b6497f646`, complete client
+`d3855c279a58829b55a760bf28febfacb15c591376f3e79d1a1eb19f6d8b7a6d`.
+2K physical IDs are profiled with Nsight graph-node tracing, then8K unprofiled;
+context capacity262144/chunk2048/TG16/warmups0/two fresh-runtime trials each.
+Exact previous checkpoint tokens are required; the next arm is skipped on
+failure. Each child has a600-second bound. Offline audit checks actual register
+entry points and reduced per-CTA shared memory against the prior trace. This
+is dispatch/resource/output-preservation qualification, not comparative
+throughput or text quality. Fresh host/boot/GPU/empty-compute/model-stat checks
+and original exclusive nonblocking lease identity66306:35395086 precede GPU
+work; firmware-margin thermal and ancestry/pidfd ownership, collection/hash
+and two-scan closure apply. No `.157`, build, model conversion/payload hash,
+installation, tuning, service, foreign termination or future grant is admitted.
+
+The direct-lane model window subsequently exits0. All four2K/8K TG16 outputs
+preserve the previous checkpoint exactly. Nsight verifies17,044 direct-lane/
+swizzled calls across seven variants and16/24 KiB less dynamic shared memory
+per CTA, with unchanged fusion counts and52 graph replays. Collection verifies
+22 artifacts; release is21:53:41 UTC. Two fresh independent scans cover build/
+numeric, corrected racecheck and model: owned process/group sets are absent,
+compute is empty, model metadata is unchanged and the original lease is free.
+All three windows are closed; the build/numeric failure remains recorded and
+no future grant is retained. No throughput or full-reference parity is claimed.
+
+## Dedicated Spark direct-lane racecheck continuation — October 11, 2026
+
+Build/numeric r1 builds the complete client and passes all four fixtures with
+exit0, including30 exact register/direct/swizzled comparisons. Its final
+racecheck command does not start (FileNotFoundError: executable not in PATH),
+so the window exits1 and releases at21:46:48 UTC;19 collected hashes verify,
+owned groups/compute are empty and model metadata is unchanged. No model runs.
+`qwen38-direct-lane-racecheck-20261011-r1`, frozen plan SHA256
+`5d49e336bf9d0fcf817287f3010586036112f8a3536c2c78b420f5ba84fabc15`, conditionally admits only the already installed
+`/usr/local/cuda/bin/compute-sanitizer` over the unchanged built expert fixture,
+filter `kns=register_decode`, one racecheck worker, error exit86 and300-second
+bound. Build and the passed numeric fixtures are not repeated. The dedicated
+`.158` original exclusive nonblocking lease identity66306:35395086, fresh
+host/boot/GPU/empty-compute/model-stat checks, existing thermal/owned-tree
+observer, collection/hash and two-scan closure apply. No model inference,
+`.157`, conversion/payload hash, installation, tuning, service, foreign
+termination or future grant is admitted.
+
+## Dedicated Spark direct-lane decode adaptation — October 11, 2026
+
+After the register-decode build/model windows are collected and freshly closed,
+the dedicated `.158` owner authorization admits
+`qwen38-direct-lane-build-numeric-20261011-r1`, frozen plan SHA256
+`bdd4ee42aa7c4aca951a79aa83d499d8f701810c5f74f41ab5ced03be8e055b2`. A private copy of the preceding complete source plus a
+hash-bound five-file overlay builds the complete client and existing tile,
+Q8/native/expert fixtures with GPU visibility disabled, two compiler workers
+and a1200-second bound. Conditional GPU steps run each fixture once, including
+10 direct-lane/WMMA and10 swizzled direct-lane/WMMA exact comparisons, then one
+filtered short-expert racecheck with error exit86. Each GPU step is bounded to
+300 seconds. No model inference or comparative throughput is admitted. Fresh
+host/boot/GPU/empty-compute/model-stat and original exclusive nonblocking lease
+identity66306:35395086 checks, firmware-margin thermal observation, ancestry/
+pidfd-owned retirement, collection/hash and two-scan closure apply. No `.157`,
+model conversion/payload hash, installation, tuning, service, foreign termination
+or future grant is included.
+
+## Dedicated Spark register decode model dispatch — October 11, 2026
+
+After collected build/numeric window `qwen38-register-decode-build-numeric-20261011-r1`
+exits0 and releases the original lease at21:28:27 UTC, the dedicated `.158`
+owner authorization admits `qwen38-register-decode-model-20261011-r1`, frozen
+plan SHA256 `5da81da0f7b595dc146971c1b3198c68fe1aece7df740bf92f9ea97eaa70c1c6`. It executes the freshly built complete client
+`2d52e9a84fc140ea8e8afcabe2e15e8704f28d3a046447417d7eaaa2da9652db`:
+2K physical-ID prefill profiled with graph-node Nsight tracing, then8K
+unprofiled, context capacity262144/chunk2048/TG16, zero warmups and two fresh
+runtime trials each. The token gate requires exact retained PSS-corrected
+checkpoint output; failure stops before the next arm. Each child has a
+600-second bound. This qualifies dispatch/output preservation, not quality or
+comparative throughput. Fresh host/boot/GPU, empty compute, read-only model
+metadata and original exclusive nonblocking lease identity66306:35395086
+checks precede any GPU work. The existing firmware-margin thermal profile,
+ancestry/pidfd-owned observer, collection/hash and two-scan process/group closure
+apply. No `.157`, remote build, model payload hash/conversion, installation,
+tuning, service, foreign process action or future grant is admitted.
+
+The window subsequently exits0: both2K and8K pairs preserve the retained tokens
+exactly. The offline Nsight audit finds9,812 Q8 BM16,4,352 native BM16 and
+1,440 calls each of the new IQ2 gate/up and Q2 down register entry points;
+52 graph replays and the preceding fusion counts remain. Collection verifies
+22 model artifacts; build/numeric collection verifies17 artifacts. Original
+lease release is21:36:22 UTC for the model and21:28:27 UTC for build/numeric.
+Two fresh independent scans find both owned process/group sets absent, no
+compute process, unchanged model metadata and the original lease free.
+Both windows are closed; no future grant is retained. This proves dispatch
+and checkpoint output preservation, not reference parity or throughput gain.
+
+## Dedicated Spark register decode adaptation — October 11, 2026
+
+After the closed grouped-norm windows, `qwen38-register-decode-build-numeric-20261011-r1`
+admits a private copy of that complete source snapshot with a hash-bound overlay
+of CMake, Q8/native/expert CUDA sources, the shared register tile and its fixture.
+The private build targets the complete `synapse-lie-bench`, register/WMMA tile,
+Q8 dense, native dense and grouped Q2/IQ2 fixtures. GPU visibility is disabled
+while building (1200-second bound, two compiler workers). Conditional synthetic
+GPU execution compares ten register-MMA/WMMA cases bitwise and runs each of the
+three original-format component fixtures once (300-second bounds). No model
+inference or comparative benchmark is admitted. The dedicated `.158` original
+exclusive nonblocking lease, fresh host/boot/GPU/empty-compute/model-stat checks,
+owned-tree thermal observer, collection/hash and two-scan owned group/process
+closure apply. No `.157`, model conversion/payload hash, installation, tuning,
+service or foreign termination is included; no future window is granted.
+
+## Dedicated Spark inter-layer grouped HC fusion — October 11, 2026
+
+`qwen38-grouped-norm-build-numeric-20261011-r1` conditionally admits a compact
+current-source snapshot, private CUDA build of `synapse-lie-bench` and
+`test-qwen4exp-hc-grouped-norm-gpu`, followed only by that synthetic fixture.
+The user-confirmed dedicated `.158` original exclusive nonblocking lease,
+fresh host/boot/GPU/empty-compute checks, owned-tree thermal observation,
+collection/hash and two-scan owned process/group closure apply. Build GPU
+visibility is disabled; the build is bounded to1200 seconds and the fixture
+to300 seconds. The26 fixture cases compare fused grouped MoE write/next norm
+with the existing separate CUDA kernels, bitwise H/PSS/norm, all four norm
+encodings, in/out-of-place H and sticky-fault output suppression. No model
+inference is included; model metadata is checked without payload reads.
+Focused decoder/arena/loan CTests pass3/3 normally and3/3 with ASan/UBSan
+(LSan disabled for the existing host restriction), plus strict C17 syntax.
+No `.157`, model conversion/payload hash, installation, tuning, service or
+foreign termination is admitted. The window confers no future GPU grant.
+
+Build/numeric r1 exits0 and releases at21:12:30 UTC. All26 synthetic GPU cases
+pass with bitwise H/PSS/norm equality and sticky-fault suppression;11 artifact
+hashes, two empty owned-tree/group scans, empty compute and unchanged model
+metadata verify. The complete model client SHA256 is
+`846c09f5e2e91d2fb566d26188862f4daa434cce79fd404bb5dd262119a083ef`.
+`qwen38-grouped-norm-model-20261011-r1` conditionally admits this client only:
+historical2K and8K physical-ID inputs, context256K capacity, chunk2048, TG16,
+zero warmups, two repetitions each, GPU greedy ArgMax, BF16 KV, no MTP/SSD KV.
+Installed CUDA-only Nsight observes the2K arm and graph-node dispatch;8K runs
+without profiling. Both token pairs must also exactly match the retained
+pre-fusion PSS-corrected checkpoint; a failed2K comparison prevents8K startup.
+Each step is bounded to600 seconds. Fresh identity/empty-compute/model-stat
+checks, the original exclusive nonblocking lease, owned-tree thermal observer,
+collection/hash and two-scan owned process/group closure apply. This admits no
+build, payload hash/conversion, installation, tuning, service, foreign process
+termination or `.157` access, and grants no future window. Instrumented timing
+is not comparative performance evidence.
+
+Model r1 finishes all four original-weight trials with exit0, exact2K/8K token
+preservation against the PSS-corrected checkpoint,1,472 observed fused grouped
+write/norm calls and52 successful graph replays. All22 collected hashes verify;
+two owned-tree/group scans and compute are empty, model metadata is unchanged,
+and the original lease releases at21:16:27 UTC. Both dedicated windows are
+closed; no process, lease, waiter, reservation or future grant remains.
+
+## Dedicated Spark native prefetch and IQ2 barrier — October 11, 2026
+
+After the closed F16 dispatch window, source review identifies a missing CTA
+barrier between cooperative up-weight decomposition and WMMA consumption in
+the IQ2 short-row gate/up kernel. The grouped prefill kernel has this barrier.
+`qwen38-iq2-barrier-baseline-20261011-r1` admits one kernel-filtered installed
+Compute Sanitizer racecheck of the previously built synthetic Q2/IQ2 fixture
+SHA256`64812f17a93e5f04e5b103e99add74b6042bdb788a399ff509dd3171ff6789f2`,
+bounded to300 seconds. It reads no model. The original `.158` exclusive lease,
+fresh host/boot/GPU/empty-compute checks and existing owned-tree thermal
+observer apply; sanitizer failures are retained with their actual exit codes.
+
+The baseline process exits0, reports zero displayed hazards, and closes all
+owned groups/releases its lease at20:15:19 UTC; eight collected artifact hashes
+verify. This limited constant-weight probe does not establish the absence of
+the source-level missing barrier or explain the full-model discrepancy.
+
+After baseline closure, `qwen38-native-prefetch-iq2-barrier-build-20261011-r1`
+stages current source without historical raw evidence/build artifacts and
+compiles the model client plus native dense and Q2/IQ2 fixtures. Source F32
+BM128 prefetch uses two staging slots, preserving arithmetic while reducing
+shared-memory pressure. The IQ2 decode kernel gains its missing producer/
+consumer barrier. GPU visibility is disabled during the1200-second build;
+no model execution or fixture execution is included. Collection/hash and
+owned-group retirement release the original lease. Subsequent GPU checks
+require their own recorded conditional admission. No `.157`, model conversion/
+payload hash, installation, tuning, service or foreign termination occurs.
+An additional private control links the expanded IQ2 regression fixture with
+the preceding read-only IQ2 numerical library; all other new-build libraries
+remain identical. Its later bounded execution can compare distinct gate/up
+matrices against the corrected kernel without changing the old artifacts.
+
+All three CUDA build targets finish with exit0. The additional control-link
+preparation exits1 because its CMake library list is in a response file;
+the overall build receipt preserves exit1 and releases at20:18:07 UTC.
+Fresh remote closure verifies both scans empty, GPU empty and original lease
+free. `qwen38-native-prefetch-iq2-numeric-20261011-r1` now admits only expansion
+of those recorded link response files into a private control executable,
+hashing the three new binaries/control, native dense and Q2/IQ2 synthetic
+execution, and filtered IQ2 racecheck. Each step is bounded to300 seconds.
+The corrected native dense fixture runs under installed CUDA-only Nsight to
+observe F32 BM128 prefetch selection. The old-kernel regression control may
+exit0 or1; both outcomes are evidence, not an automatic diagnosis. Model
+access remains excluded. The original lease, fresh identity/empty-compute
+checks, existing thermal/owned-tree observer and collected-hash/two-scan
+closure apply. No numerical source or existing binary is changed remotely.
+
+Numeric r1 finishes with exit0 and releases at20:23:52 UTC. Nineteen collected
+artifact hashes verify, both owned-tree/group scans and compute list are empty.
+All nine native cases pass, including F32 M2048/N513/K2560; Nsight observes
+BM128 F32 PIPELINED=true. The distinct IQ2 gate/up fixture and three repeats
+pass with the new library; the private old-library control fails that same
+fixture with exit1. Filtered corrected-kernel racecheck reports zero hazards.
+These component results do not establish original-model repeatability.
+
+Conditional `qwen38-native-prefetch-iq2-model-20261011-r1` admits client SHA256
+`3303a24ba34f49a54e62800da16d6c119ddaf3aa41716509ddb670305d1e6ffa`
+on original read-only weights: historical2K and8K physical-ID inputs,
+context256K capacity, chunk2048, TG16, BF16 KV, zero warmups and two repetitions
+per input, no MTP/SSD KV. Installed CUDA-only Nsight traces actual F32 prefetch
+and imported kernels;600-second per-step bounds apply. If2K tokens differ
+between repetitions,8K is not started. Instrumented timings are not benchmark
+evidence. Fresh identity/model-stat/empty-compute checks, original lease,
+thermal/owned-tree observation, collection/hash and two-scan closure apply.
+No build, conversion/payload hash, installation, tuning, service, foreign
+termination or `.157` operation is admitted in this model window.
+
+Model r1 exits1 at the2K repeatability gate (inference child0), so8K remains
+unstarted. All14 collected hashes verify; F32 BM128 executes96 pipelined
+calls, while the first generated token differs1076/18 between repetitions.
+Unchanged model metadata, two empty owned-tree/group scans, empty compute
+list and original lease release at20:26:42 UTC close this window.
+
+`qwen38-stage-diagnosis-20261011-r1` admits a private C17 link-time readback
+probe against those unchanged numerical libraries and client objects.
+Preparation compiles/links only the probe with GPU visibility disabled;
+the local probe SHA and exact expanded link command are retained. Conditional
+execution repeats only historical2K physical IDs with context256K capacity,
+chunk2048, output1, zero warmups and two fresh-runtime repetitions. Readbacks
+hash layer intermediates and synchronize the stream; they cannot support a
+performance claim and can mask a timing-dependent defect. Each preparation/
+model step has a600-second bound. Fresh host/boot/GPU/model-stat/empty-compute
+checks, original exclusive nonblocking lease, thermal/owned-tree observer,
+collection/hash and two-scan closure apply. No numerical source/existing
+binary/model mutation, payload hash/conversion, installation, tuning, service,
+foreign termination or `.157` operation is admitted.
+
+Stage diagnosis r1 finishes both repetitions with exit0 and differing tokens
+(1076/19). Seventeen collected hashes verify; the first differing intermediate
+is layer0 HC normalization while the embedding's last row matches bitwise.
+Source inspection finds no initial HC PSS producer, and no refresh after PLE.
+Two empty owned-tree/group scans, empty compute list and unchanged model
+metadata close the original lease at20:38:44 UTC.
+
+`qwen38-pss-refresh-model-20261011-r1` admits compilation/linking of the repaired
+C17 decoder against the preceding unchanged CUDA libraries/client objects,
+with preparation GPU visibility disabled. The decoder now queues the existing
+source-derived mode0 HC reduction before layer0 and after PLE; it does not
+clear PSS or change residual bytes/numerical kernels. Two focused CTests and
+two ASan/UBSan checks pass locally (LSan disabled for the known host ptrace
+restriction). Conditional original-model execution uses the historical2K,
+then8K physical-ID inputs, context256K capacity, chunk2048, output16, zero
+warmups and two repetitions per input. A2K output mismatch prevents8K startup.
+The600-second per-step bounds, fresh host/boot/GPU/model-stat/empty-compute
+checks, original exclusive nonblocking lease, thermal/owned-tree observer,
+collection/hash and two-scan closure apply. This is correctness validation,
+not comparative throughput evidence. No numerical library/model mutation,
+model payload hash/conversion, dependency installation, tuning, service,
+foreign termination or `.157` operation is admitted.
+
+PSS r1 stops before inference because the old private link does not include
+the shared HC library. Nine artifact hashes verify, both closure scans and
+compute list are empty, model metadata is unchanged and the original lease
+releases at20:43:54 UTC (window exit1). R2 additionally builds only the existing
+unmodified shared HC target and its declared dependencies in a private build
+with GPU visibility disabled, then links it into the repaired client. The
+600-second step bounds, original lease and conditional2K/8K correctness arms
+remain unchanged. Existing CUDA libraries and qualified binaries are retained.
+
+PSS r2 stops during configuration because the private HC build omitted the
+base build's ICU OFF headless option. No dependency is installed and no
+inference starts. Seven hashes, empty owned-tree/group/compute closure and
+unchanged model metadata verify; lease release20:46:45 UTC, exit1. R3 restores
+the same headless options as the base build; declared scope/limits are unchanged.
+Its first transport attempt times out before establishing SSH (exit255);
+the failed transport record is retained. A subsequent read-only hostname
+check succeeds; retry of this still-unstaged r3 requires the same fresh
+identity/empty-compute/original-lease admission as every earlier window.
+The connected r3 attempt stops during configuration because the private build
+also omitted the explicit CUDA compiler/architecture from the qualified base
+command. No inference starts. Eight hashes verify, closure is empty, metadata
+matches and lease release is20:50:15 UTC (exit1). R4 uses the complete existing
+headless CUDA13/SM121 configuration, including explicit nvcc and architecture;
+the same bounded HC build and2K/conditional8K validation scope apply.
+
+PSS r4 compiles/links the shared HC target and repaired C17 client, then passes
+both2K and8K correctness arms (two fresh-runtime TG16 repetitions each), all
+step exits0. Exact generated IDs match within each pair. Twenty-nine collected
+artifact hashes and five additional HC/dependency library hashes verify;
+model metadata is unchanged, both owned-tree/group scans and compute list are
+empty, and the original lease releases at20:54:27 UTC. This qualifies scoped
+token repeatability, not full reference parity, quality or throughput. No
+owned GPU job or lease remains, and no future window is granted by this closure.
+
+## Dedicated Spark F16 HC upmix build — October 11, 2026
+
+The active owner goal imports/adapts the Spark optimizations, and GPU testing
+remains explicitly authorized on the dedicated `.158`. After the closed
+dispatch trace, `qwen38-hc-f16-upmix-build-20261011-r1` stages the current
+source snapshot and compiles/links only the updated model client and targeted
+Q8/F16 upmix fixture, with GPU visibility disabled and a1200-second bound.
+Fresh host/boot/GPU/empty-compute checks and original exclusive nonblocking
+lease66306:35395086 apply. There is no model access/execution, service,
+installation, tuning, foreign termination, conversion or `.157` access.
+The fixture's GPU execution and any model trace require a separately recorded
+bounded follow-up after successful build; collection and owned-group closure
+release this build's lease. Full-model performance trials remain deferred
+while the existing8K numerical discrepancy is unresolved.
+
+The updated model client and Q8/F16 upmix fixture compile/link with exit0;
+the original build lease releases at19:56:44 UTC. All collected manifest
+hashes verify. The conditional follow-up
+`qwen38-hc-f16-upmix-numeric-20261011-r1` admits only the new fixture
+SHA256`92cd2fc1b4e8da6ac1bafb0dfa0316aefc33ca733576a78695b4833ee9b051d9`,
+with300-second bound, fresh identity/empty-compute checks and original lease.
+It exercises18 synthetic Q8/F16 cases, including M2048, unaligned loans,
+subnormal/nonfinite source values and omitted intermediates. No model is read.
+
+The numeric fixture completes all18 cases with exit0 and exact BF16 projection
+and mix comparisons. Its original lease releases at19:58:15 UTC; collection
+hashes, two empty owned-group scans and empty compute list verify closure.
+Conditional follow-up `qwen38-hc-f16-upmix-model-20261011-r1` admits only the
+new model client SHA256
+`78b5c9adc8b071a775c963699643dcb3b7935befb10757968f4a0e13cd327ab9`:
+two historical2K/context256K/TG16 trials, chunk2048, BF16 KV, zero warmups,
+greedy AR, no MTP or SSD KV, under installed CUDA-only Nsight node tracing.
+The600-second bound, original lease, fresh host/boot/GPU/empty-compute checks
+and existing fan-controller/firmware-margin observer apply. The purpose is
+actual F16-fusion dispatch and token comparison with the unchanged2K trace;
+instrumented timing is not performance evidence. Collection/hash, unchanged
+model metadata, two owned-tree/group closure scans and original-FD release
+close this window. No conversion, model payload hash, installation, tuning,
+service, foreign termination or `.157` operation occurs.
+
+The model diagnostic completes with process exit0 and65,622 executed kernels,
+including3,104 F16 upmix calls, zero separate HC mixes and52 successful graph
+replays. Its first trial matches all16 previous2K trace tokens; the second
+differs at token index1, so numerical acceptance fails and no performance
+qualification follows. All14 collected artifact hashes verify. Model metadata
+matches, two scans find no owned identities/groups, the compute list is empty
+and the original lease releases at20:03:09 UTC. No owned GPU job, FD lease or
+future window remains from this diagnostic.
+
+## Dedicated Spark dispatch trace — October 11, 2026
+
+The owner asks to verify whether the imported paths are actually used.
+`qwen38-spark-path-trace-20261011-r1` is a bounded diagnostic under the
+existing exclusive `.158` owner authorization and original nonblocking lease
+66306:35395086, with fresh host/boot/GPU/empty-compute checks. It executes
+the unchanged corrected model-r3 client (SHA256
+`a23eee75d0df2fe74da3740a5f36595d7032fa5446b66cdc472cb0e17a2b1eb1`)
+once: historical2K IDs, context256K, chunk2048, TG16, BF16 KV, zero warmups.
+The installed Nsight Systems captures CUDA kernel/API/graph-node execution;
+600-second process bound and the existing thermal observer apply. These
+instrumented times are not performance evidence. Collection/hash, owned group
+retirement, unchanged model metadata and original-lease release close this
+window. No build, installation, tuning, services, model conversion/payload hash,
+foreign termination or `.157` use is admitted or performed.
+
+Trace r1 stops during startup because Nsight creates its model child in a
+different process group; the group-only observer rejects it (profile exit143).
+Both closure scans are empty, model metadata is unchanged, the GPU is empty
+and the original lease releases. Trace r2 uses the existing ancestry/pidfd
+`OwnedTree` observer to admit only proven descendants of this private profiler
+root and retire all its child sessions. Workload, binary, thermal limits and
+600-second bound remain unchanged; r1 evidence is preserved.
+
+R2 completes with exit0 and records34,363 executed CUDA kernels, four
+successful graph captures/instantiations and26 successful graph replays.
+Collection verifies all14 manifest hashes. Two scans find no owned tree
+identity/group, the final compute list is empty, model metadata is unchanged
+and the original lease releases at19:36:34 UTC. No job or lease remains.
+A subsequent read-only GGUF header catalogue (first11,025,350 bytes of header
+address range; no tensor payload/hash/conversion) confirms the HC up weights
+are F16; metadata matches before/after. Diagnostic timing is not a performance
+claim and this closure grants no future window.
+
+## Dedicated DGX Spark numerical test admission — October 11, 2026
+
+Following the exclusive `.158` owner confirmation and completed build r2,
+the owner explicitly requests “procedi con i test”. Window
+`qwen38-spark-port-numeric-20261011-r1` admits the four newly built GPU
+numeric fixtures, sequentially, with 300-second per-fixture timeouts and the
+original exclusive nonblocking Spark lease. Binary identities must match r2;
+host/boot/GPU/empty-compute checks repeat under that lease. Collect exact
+outputs/exits and temperature/fan-step observations, then retire owned groups
+and release the original lease. No `.157` use, foreign termination, tuning,
+installation, model hash/conversion or service occurs. Full-model checks are
+conditional on numerical success and use a separately recorded bounded plan.
+
+The four numeric fixtures finish with exit0 and retire their groups/release
+the lease. Follow-up `qwen38-spark-port-hc-norm-20261011-r1` compiles one new
+C17 fixture against the unchanged r2 CUDA libraries and executes it under the
+same dedicated-host protocol. It compares fused/separate HC residual, partial
+sums and normalization for four norm encodings, three row counts, in-place
+and separate outputs, plus sticky-fault suppression. No model is loaded here.
+
+All 24 HC write/norm cases pass with exact residual/PSS/norm outputs and
+sticky-fault suppression. The authorized next window is
+`qwen38-spark-port-model-20261011-r1`: unchanged r2 binary, original Q2
+checkpoint read-only, historical 2K/8K/64K physical-ID prompts, chunk2048,
+BF16 KV, greedy AR, no MTP or SSD KV. Arms are 2K/context4K/TG32 (0 warmups,
+1 repetition), 8K/context256K/TG256 (1 warmup,3 repetitions) and
+64K/context256K/TG256 (0 warmups,1 repetition). Each arm is bounded to 1800s,
+stops subsequent arms on failure and uses the original exclusive lease.
+The existing qualified fan-controller/firmware-margin monitor observes fan
+step12/12 without stopping solely for maximum fan speed. Model metadata is
+compared before/after; no payload hash, conversion, tuning, installation or
+foreign process/service operation occurs. These synthetic prompts support
+functional/timing evidence and are not text-quality tests.
+
+Model r1 stops at runtime startup (exit3): the client supplied simple memory
+metadata to the new queued CUDA graph context. No timing trial completes;
+8K/64K arms do not run. The owned groups retire, model metadata is unchanged
+and the lease releases. Model r2 preserves the r1 evidence and rebuilds only
+the corrected C17 client in its private run directory against the unchanged
+r2 CUDA libraries. The client now plans/creates the same bounded queued
+allocator (128 event tokens). All other declared arms/limits remain identical.
+Private r2 preparation stops before compilation because CMake's object list
+uses response files. R3 expands those original lists before substituting the
+corrected client object; no numerical library or workload parameter changes.
+
+R3 completes its 2K control and all three measured 8K/TG256 repetitions.
+The 8K first greedy token differs between repetitions (391/18/81); numerical
+repeatability is therefore not accepted despite inference exit0. The owner
+session deliberately stops only its own 64K process group on discovering that
+discrepancy (child exit-15, window exit1), preserving all partial evidence and
+claiming no 64K timing. Model metadata remains unchanged. Two closure scans
+find all owned children/groups retired, the final compute list is empty and
+the original lease releases at19:20:06 UTC. No GPU job or lease from this
+window remains. Further performance trials are deferred pending correctness
+diagnosis; no new window is claimed by this closure.
+
+## Dedicated DGX Spark build admission — October 11, 2026
+
+The owner explicitly confirms: “la .158 la usi solo tu / è libera”. This
+admits this session's Qwen3.8 Spark compilation on the dedicated `.158`; it
+does not require declarations from users of the separate `.157`. Window
+`qwen38-spark-port-cuda-build-20261011-r2` covers source staging, CUDA SM121
+compilation/linking, log collection and retirement of its owned build group.
+GPU visibility is disabled; no executable tests, model access, inference,
+benchmark, service, dependency installation or tuning is included.
+
+Fresh preflight at 20:32:42 +02:00 identifies `spark-9677`, boot
+`e76bcfaa-1fb9-44df-8644-087a8a8ae5ff`, GPU
+`GPU-3c776c03-84d7-ca7e-5851-643dbf837f3c`, no compute process, GPU43 C/0%
+and fan step0/12. The original `dgx-spark/coordination/gpu.lock` identity is
+66306:35395086. The build must recheck identity while retaining that original
+exclusive nonblocking lease. The new source archive/plan and actual exits are
+retained under local `evidence/qwen38-antirez-dgxspark/`. No `.157` resource
+is requested. This admission supersedes the missing owner evidence in the
+unexecuted r1 attempt; it does not assert CUDA correctness or performance.
+
+R2 subsequently configures, compiles and links all five declared executables
+with exit0. The original lease releases at 20:41:02 +02:00. Collection hashes
+verify; two fresh scans find the owned supervisor/groups absent, no compute
+process and original lease identity 66306:35395086 free. No model or fixture
+execution occurs. The local r2 collection/closure receipts retain actual exits.
+
 ## Root windows closed after owner stop and prefill recheck — October 9, 2026
 
 The owner requests Terminal Bench termination, an unchanged Q2 prefill check,
@@ -3419,7 +5819,7 @@ reinterpretation of the prior failed campaign.
 The 2026-10-02 direct-benchmark follow-up uses only .161, not .157/.158.
 The first eight-depth `single` window ended FAILED at CPU85 C during the 8K
 warmup, with no OOM. It preserved its partial JSONL, 114 thermal observations,
-actual exit1, model-stat identity and complete owned cleanup. A fresh collector
+actual exit 1, model-stat identity and complete owned cleanup. A fresh collector
 found child/supervisor absent, private lease free and llama restored. Two
 subsequent cooled 0/4K reference and LIE windows plus two 256K-capacity
 loading windows exited0 under separate admission; each restored llama and freed

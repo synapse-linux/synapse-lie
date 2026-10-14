@@ -1,0 +1,319 @@
+{
+  "schema": 1,
+  "created_utc": "2026-10-07T19:46:37.990325+00:00",
+  "branch": "feature/dgx-spark",
+  "parent_checkpoint": "b6a33b755c3e530d0b12d021ea3a983913d8a64a",
+  "scope": "Actual C17 serial engine and thin C1 benchmark client; bounded HOST lifetime/plan/report controls only",
+  "original_tensorfold_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "original_recipe_pin": "4c0dea8ebe93a1d445d6a716b5a38995ff6e9362",
+  "original_license": "Apache-2.0 with retained MIT and third-party notices; see LICENSE, NOTICE, LICENSES",
+  "original_reference_sha256": {
+    "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "NOTICE": "74b59811a5ebc3c28e7fc89f8f189854b6ca6d44392a98394950b24ba3c1b8e7",
+    "LICENSES/MIT.txt": "be6a9ee4462784a762b21790954b8e76c4dcacc9fb6da2a40d03a8a9bddec93e",
+    "src/tensorfold/families/qwen4_exp/cuda/state.py": "e37bdf97b2b04d2ad53242394a575bad4af3a4cc6ffd6d1e6189db0653d6868c",
+    "src/tensorfold/families/qwen4_exp/cuda/gdn.py": "7f4f7deed17e0d0e764828a543be29b140476714f0f85992507a8b2dfd31f0a6",
+    "src/tensorfold/families/qwen4_exp/cuda/forward.py": "f0c89a55f101cac9491c2f948be701003e003e343642b70686f463d60639a28a",
+    "src/tensorfold/families/qwen4_exp/cuda/decode.py": "9415e0a5a463245266dedc441f69720ec8aea0a784306db8cc268197835633f0",
+    "src/tensorfold/families/qwen4_exp/cuda/engine.py": "5d0f6d58c4f8e879d523f38352e392bcdb77266ba03d01b98a2c2370d05c065d",
+    "src/tensorfold/families/qwen4_exp/cuda/graphs.py": "dc8b583b55e8c9bbc21b0100c0a24c68747027551ce52dc60e2db69508be647f",
+    "src/tensorfold/families/qwen4_exp/cuda/mtp.py": "f30169ad2053e17d557bb84b40f11be240ec70a63ce6a2f2ec996380ec08abd7",
+    "src/tensorfold/families/qwen4_exp/cuda/weights.py": "7d765c4106584ae688bec4f4ff6888e1defc1bf06689a1ee8dab48d21938a9e6",
+    "src/tensorfold/families/qwen4_exp/host_table.py": "6ebca08380e3a63b13094efa5da3294d984b6c7482231bbb3848973b213b4a00",
+    "src/tensorfold/cuda/markers.py": "6bacc2d9536a4339cd16d1066d54efb84d1c5eec41aa875283f3e8bc603e6f24",
+    "src/tensorfold/engine/prefill_plan.py": "28f917f14f9e33ffa4e88c4ec81267bde99cb1520633e9718f3a14d1d7625c1d",
+    "src/tensorfold/cuda/sampling.py": "3b1ca5ff6f034a97dc0166fdc525d81c928c96d2b09d18f04b7e58c4e8ffdd7b",
+    "src/tensorfold/cuda/logprobs.py": "bc1681e7c53a6a322cb3b12ff0c3a208b17456662d84a822279de49e84ee3d42",
+    "src/tensorfold/engine/probabilities.py": "5dd98df214ee4a477db38f7503d79b3eac153e2c1e0a356e513c56428741bb90"
+  },
+  "host_compiled": true,
+  "host_compiler": "Clang",
+  "ordinary_build_type": "",
+  "sanitizer_build_type": "Debug",
+  "strict_c_flags": [
+    "-std=c17",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-Werror",
+    "-fno-common",
+    "-UNDEBUG"
+  ],
+  "focused_host_ctests_pass": 18,
+  "focused_sanitizer_ctests_pass": 18,
+  "affected_final_host_checks_pass": 2,
+  "affected_final_sanitizer_checks_pass": 2,
+  "asan_options": "detect_leaks=1:abort_on_error=1",
+  "ubsan_options": "print_stacktrace=1:halt_on_error=1",
+  "owner_scope": [
+    "Six startup abort boundaries",
+    "Primary/twin independent State ownership",
+    "Creator-thread and input-copy/exclusive-request controls",
+    "24 actual constructor failure injections",
+    "Checked abort/close and pinned parent lifetimes"
+  ],
+  "report_scope": "31 fabricated wire/report controls, including raw timers, MTP hidden commits, resident distributions and figures",
+  "host_endpoints_inert_or_refusing": true,
+  "cpu_neural_forward": false,
+  "installed_sdk_qualified": false,
+  "gpu_run": false,
+  "model_payload_read": false,
+  "performance_qualified": false,
+  "whole_engine_algorithmic_parity_verified": false,
+  "actual_serial_bench_client_source_selected": true,
+  "reactive_dependency_wait_is_distinct_from_speculative_read_ahead": true,
+  "new_compute_queue_or_inference_worker": false,
+  "gcc_build_established": false,
+  "local_command_evidence": {
+    "clang-build-r6.json": {
+      "sha256": "cdf4a38805b70f22fc764f4bf1fcd786903115f0a766b16bd5436f8c8483f0fd",
+      "exit_code": 0
+    },
+    "fixture-correction.json": {
+      "sha256": "7afc1c0492331950bf4a1f74fc18f78b55d496a1e89e5deb22da21d76af9c2de",
+      "exit_code": 0
+    },
+    "san-build-result.json": {
+      "sha256": "126a2b923ee22413f072064624bb800cb78a23d70d6100995b33f024cbd73484",
+      "exit_code": 0
+    },
+    "san-ctest.json": {
+      "sha256": "fdcf31cf73f35161807b466592fa09347f67d6df670b7b4f7b622b8f6b05bb9b",
+      "exit_code": 0
+    },
+    "extended-result.json": {
+      "sha256": "5bd54ebbb20dc83d1d91e71d949ef83742c423ea6401f9de53a7a64c8a3fcc3c",
+      "exit_code": 0
+    },
+    "san-extended.json": {
+      "sha256": "9c84445bc18492cf54c8a01fbafce47aab79895db80a7080204a3927f02a881b",
+      "exit_code": 0
+    },
+    "report-final.json": {
+      "sha256": "72b484edeb7bf664147d36b99cb1533815160e2feceebcc63084bdfa60bb86b8",
+      "exit_code": 0
+    },
+    "build-result.json": {
+      "sha256": "705eb72fc3eef0f2a856d410f573e5497d1ab979f0e78221b31e27572b7f5148",
+      "record": {
+        "scope": "Grouped local complete serial C17 controller build; no GPU/SDK/model qualification",
+        "started_utc": "2026-10-07T19:05:08.363587+00:00",
+        "commands": [
+          {
+            "argv": [
+              "cmake",
+              "-S",
+              ".",
+              "-B",
+              "build/collective-dev-r1",
+              "-DCMAKE_BUILD_TYPE=Debug",
+              "-DBUILD_TESTING=ON",
+              "-DLIE_SANITIZERS=OFF"
+            ],
+            "exit_code": 0,
+            "log": "evidence/serial-bench-integration-r1/build-0.log"
+          },
+          {
+            "argv": [
+              "cmake",
+              "--build",
+              "build/collective-dev-r1",
+              "--target",
+              "test-qwen-serial-owner",
+              "test-qwen-serial-engine-plan",
+              "test-qwen-serial-cache-plan",
+              "test-qwen-serial-prefill-plan",
+              "test-qwen-serial-kept-plan",
+              "test-qwen-serial-graph-plan",
+              "test-qwen-serial-plan",
+              "test-qwen-serial-resources",
+              "test-cuda-collective-client-compile",
+              "test-qwen-collective",
+              "-j",
+              "2"
+            ],
+            "exit_code": 2,
+            "log": "evidence/serial-bench-integration-r1/build-1.log"
+          }
+        ],
+        "exit_code": 2,
+        "ended_utc": "2026-10-07T19:05:08.981091+00:00"
+      }
+    },
+    "clang-build-result.json": {
+      "sha256": "6c0ad45d50352a4139f78711204d39cf58f259f482288b7a883a9d47ce6797e4",
+      "record": {
+        "scope": "Grouped local actual C17 controllers with strict Clang diagnostics; prior GCC indentation failure retained",
+        "started_utc": "2026-10-07T19:07:03.021885+00:00",
+        "commands": [
+          {
+            "argv": [
+              "cmake",
+              "-S",
+              ".",
+              "-B",
+              "build/collective-dev-r1",
+              "-DCMAKE_C_COMPILER=/usr/bin/clang",
+              "-DCMAKE_BUILD_TYPE=Debug",
+              "-DBUILD_TESTING=ON",
+              "-DLIE_SANITIZERS=OFF"
+            ],
+            "exit_code": 0,
+            "log": "evidence/serial-bench-integration-r1/clang-build-0.log"
+          },
+          {
+            "argv": [
+              "cmake",
+              "--build",
+              "build/collective-dev-r1",
+              "--target",
+              "test-qwen-serial-owner",
+              "test-qwen-serial-engine-plan",
+              "test-qwen-serial-cache-plan",
+              "test-qwen-serial-prefill-plan",
+              "test-qwen-serial-kept-plan",
+              "test-qwen-serial-graph-plan",
+              "test-qwen-serial-plan",
+              "test-qwen-serial-resources",
+              "test-cuda-collective-client-compile",
+              "test-qwen-collective",
+              "-j",
+              "2"
+            ],
+            "exit_code": 2,
+            "log": "evidence/serial-bench-integration-r1/clang-build-1.log"
+          }
+        ],
+        "exit_code": 2,
+        "ended_utc": "2026-10-07T19:07:06.727912+00:00"
+      }
+    },
+    "clang-build-r3.json": {
+      "sha256": "51f641055755f9c4733d1575ea2e258b12c31c836ce3deafeaf910f5cfaef8fc",
+      "record": {
+        "argv": [
+          "cmake",
+          "--build",
+          "build/collective-dev-r1",
+          "--target",
+          "test-qwen-serial-owner",
+          "test-qwen-serial-engine-plan",
+          "test-qwen-serial-cache-plan",
+          "test-qwen-serial-prefill-plan",
+          "test-qwen-serial-kept-plan",
+          "test-qwen-serial-graph-plan",
+          "test-qwen-serial-plan",
+          "test-qwen-serial-resources",
+          "test-cuda-collective-client-compile",
+          "test-qwen-collective",
+          "-j",
+          "2"
+        ],
+        "exit_code": 2,
+        "scope": "Grouped build corrected fixture composition; no model/SDK/GPU qualification"
+      }
+    },
+    "clang-build-r4.json": {
+      "sha256": "82884eced1447fbec5d0036cbd75e77e76916d9422ef3f5b43810df0c4517118",
+      "record": {
+        "argv": [
+          "cmake",
+          "--build",
+          "build/collective-dev-r1",
+          "--target",
+          "test-qwen-serial-owner",
+          "test-qwen-serial-engine-plan",
+          "test-qwen-serial-cache-plan",
+          "test-qwen-serial-prefill-plan",
+          "test-qwen-serial-kept-plan",
+          "test-qwen-serial-graph-plan",
+          "test-qwen-serial-plan",
+          "test-qwen-serial-resources",
+          "test-cuda-collective-client-compile",
+          "test-qwen-collective",
+          "--",
+          "-j2",
+          "-k"
+        ],
+        "exit_code": 2
+      }
+    },
+    "clang-build-r5.json": {
+      "sha256": "82884eced1447fbec5d0036cbd75e77e76916d9422ef3f5b43810df0c4517118",
+      "record": {
+        "argv": [
+          "cmake",
+          "--build",
+          "build/collective-dev-r1",
+          "--target",
+          "test-qwen-serial-owner",
+          "test-qwen-serial-engine-plan",
+          "test-qwen-serial-cache-plan",
+          "test-qwen-serial-prefill-plan",
+          "test-qwen-serial-kept-plan",
+          "test-qwen-serial-graph-plan",
+          "test-qwen-serial-plan",
+          "test-qwen-serial-resources",
+          "test-cuda-collective-client-compile",
+          "test-qwen-collective",
+          "--",
+          "-j2",
+          "-k"
+        ],
+        "exit_code": 2
+      }
+    },
+    "ctest-result.json": {
+      "sha256": "e3e07bc74ded1694a6f11921d6596f2726358e58da11c45bf6b9b509d3781f5b",
+      "record": {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/collective-dev-r1",
+          "--output-on-failure",
+          "-R",
+          "^(qwen-serial-.*|qwen-collective-.*|qwen-initial-draft-packets-cpu|cuda-bench-report-cpu)$",
+          "--output-junit",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/serial-bench-integration-r1/ctest.xml"
+        ],
+        "exit_code": 8
+      }
+    },
+    "owner-debug.json": {
+      "sha256": "2cfa0ca01bba3a2ed110eaabec41d06d418d42b98f03858be1a3f9c9f1ddcd7e",
+      "record": {
+        "argv": [
+          "gdb",
+          "--batch",
+          "-ex",
+          "run",
+          "-ex",
+          "bt",
+          "--args",
+          "build/collective-dev-r1/test-qwen-serial-owner"
+        ],
+        "debugger_exit_code": 0,
+        "inferior_success": false
+      }
+    },
+    "san-owner-initial.json": {
+      "sha256": "4158d0c0ecc1c9156041049998050c5b30bed89200e30ab620b06ea82c0fe656",
+      "record": {
+        "argv": [
+          "build/collective-san-r1/test-qwen-serial-owner"
+        ],
+        "exit_code": -6
+      }
+    }
+  },
+  "failures_preserved": true,
+  "remaining": [
+    "Exact original cold weight/table loading with overlapping whole-table prefetch and conditional pinning",
+    "Loaded MTP presence/depth0 and original dtype behavior",
+    "Original installed tokenizer/LSE/XGrammar artifacts and SDK graph identity",
+    "Broader actual hot-controller/fault/order/cancellation controls",
+    "Original-weight full State/logit/token/grammar/failure parity",
+    "Matched repeated original/native performance under fresh coordination and original leases",
+    "Terminal Bench last"
+  ]
+}

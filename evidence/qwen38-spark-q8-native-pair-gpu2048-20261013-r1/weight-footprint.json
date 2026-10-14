@@ -1,0 +1,72 @@
+{
+  "scope": "Analytical one-read weight footprint divided by instrumented kernel time. Not actual DRAM traffic, hardware counters, a peak-bandwidth limit or a new performance test.",
+  "source_profile_sha256": "a03ff7bcb418ec563cd18750080ad0f4b574d16c6ee074dd51c4114e46387517",
+  "source_binary": "2e0bad3d20f13f69b14f0838548b4f5392d81733c7fd9b5f3a08bdbf3ae18986",
+  "trace_sha256": "7fd39f749944725fac441bcc31639be3293311878ac830f69afae533911bf38f",
+  "sections": [
+    {
+      "section": "Q8 joined GDN input",
+      "calls_per_token": 36,
+      "one_read_weight_bytes_per_token": 1604321280,
+      "kernel_ms_per_token": 6.778071853174603,
+      "payload_GB_per_s": 236.6928700008682,
+      "notes": "Full original codes plus native F16 scales; joined shape from resolved profile."
+    },
+    {
+      "section": "Q8 joined attention input",
+      "calls_per_token": 12,
+      "one_read_weight_bytes_per_token": 455393280,
+      "kernel_ms_per_token": 1.9345383412698414,
+      "payload_GB_per_s": 235.4015272197073,
+      "notes": "Full codes and scale footprint, excluding activation traffic."
+    },
+    {
+      "section": "Q8 vocabulary head",
+      "calls_per_token": 1,
+      "one_read_weight_bytes_per_token": 675430400,
+      "kernel_ms_per_token": 2.86593475,
+      "payload_GB_per_s": 235.67542840952677,
+      "notes": "One full vocabulary weight scan."
+    },
+    {
+      "section": "Q8 GDN output",
+      "calls_per_token": 36,
+      "one_read_weight_bytes_per_token": 601620480,
+      "kernel_ms_per_token": 3.0452174206349203,
+      "payload_GB_per_s": 197.56240586413156,
+      "notes": "Selected raw DS4 path."
+    },
+    {
+      "section": "F16 HC up/mix",
+      "calls_per_token": 97,
+      "one_read_weight_bytes_per_token": 635699200,
+      "kernel_ms_per_token": 3.007030107142857,
+      "payload_GB_per_s": 211.40433495825968,
+      "notes": "Native F16 weights; excludes normalized residual and activation reads."
+    },
+    {
+      "section": "F16 HC down",
+      "calls_per_token": 97,
+      "one_read_weight_bytes_per_token": 635699200,
+      "kernel_ms_per_token": 2.9322040515873016,
+      "payload_GB_per_s": 216.79910020446036,
+      "notes": "Native F16 weights; excludes normed activation reads."
+    },
+    {
+      "section": "IQ2 routed plus shared gate/up",
+      "calls_per_token": 48,
+      "one_read_weight_bytes_per_token": 572620800,
+      "kernel_ms_per_token": 4.627034468253968,
+      "payload_GB_per_s": 123.75546452673844,
+      "notes": "10 routed experts plus one shared slot (src/cuda_qwen4exp_moe.c); SP02 is byte-preserving. Excludes codebook and activation reads."
+    },
+    {
+      "section": "Q2 routed plus shared down",
+      "calls_per_token": 48,
+      "one_read_weight_bytes_per_token": 393216000,
+      "kernel_ms_per_token": 3.1245285833333334,
+      "payload_GB_per_s": 125.8481046060735,
+      "notes": "Conservative complete physical K768 blocks for routed K640: padded bytes need not all be fetched. Excludes input and output traffic."
+    }
+  ]
+}

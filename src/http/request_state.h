@@ -40,7 +40,7 @@ typedef struct {
   uint64_t logprob_cursor;
   json_object *wire_options;
   size_t tool_start_count;
-  bool await_cancel, replay;
+  bool await_cancel, replay, debug_request_recorded;
   lie_http_replay_state replay_state;
   int64_t replay_after;
   uint64_t response_sequence;

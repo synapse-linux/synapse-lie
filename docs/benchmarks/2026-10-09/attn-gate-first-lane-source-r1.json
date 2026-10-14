@@ -1,0 +1,19 @@
+{
+  "scope": "selected affine4/group32 MLX text AR attention gate four-BF16 local sum",
+  "result": "source correction; no current CUDA build or model test",
+  "original_function": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/glue.py::_attn_gate",
+  "historical_function_ast_equals_current_pin": true,
+  "original_ptx_local_sequence": "convert rounded BF16 out[1] to FP32; add rounded out[0] and out[1]; add out[2]; add out[3]; xor-shuffle reductions at offsets 4, 2, 1",
+  "native_before": "float sum=0; for i=0..3: sum=__fadd_rn(sum,rounded_out[i])",
+  "native_after": "sum=rounded_out[0]; for i=1..3: sum=__fadd_rn(sum,rounded_out[i])",
+  "sha256": {
+    "historical_original_glue_py": "1e43ccf19c089d933a3b463fb1ab123d5943e995465f6964e42949de6f4ae7a6",
+    "current_pinned_original_glue_py": "6934d5de5919ee222b347d5841036c2c4ea28784d7f5419f93128f9ff099e5ff",
+    "historical_original_gate_ptx": "04fa69cddb5eeb1492434f05f61e6e924fc1a3181a44b99c04dcb126fb7402a7",
+    "historical_original_gate_ttgir": "52307f5474fd01c7f4587efb2fe0912ca118f2cf946eb13cdd8b4367e5cceb15",
+    "native_attention_before": "c715d88f1aff1ec81a0622258d403379cce885db6d5bf0cb177eecd85f3dadf2",
+    "native_attention_after": "a5914c233e44ec6df0bb0a1421a444e0888ab500599b410b03b9e67ae788f1f9"
+  },
+  "local_evidence": "evidence/mlx-attn-gate-source-r1/original/",
+  "limitation": "The original PTX is a retained historical specialization with an AST-identical function body; current pinned PTX and native generated instructions have not been compared. No numerical, fault or performance result follows."
+}

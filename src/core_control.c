@@ -11,7 +11,7 @@ void lie_generation_policy_init(lie_generation_policy *p) {
         sizeof(*p),
         LIE_CORE_DEFAULT_OUTPUT,
         {lie_backend_is_synthetic() ? LIE_THINKING_OFF : LIE_THINKING_ON,
-         LIE_REASONING_XHIGH, 0, 0, 0}};
+         LIE_REASONING_XHIGH, 0, 0, 0}, {0}, 0, 0};
 }
 void lie_job_completion_info_init(lie_job_completion_info *i){
   if(i)*i=(lie_job_completion_info){.abi_version=LIE_COMPLETION_ABI,

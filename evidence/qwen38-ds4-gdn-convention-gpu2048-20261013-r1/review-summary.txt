@@ -1,0 +1,5 @@
+closure acd7f1f061c0ad3b52f98f094710c873729d9f060be5641b6c85ec94b1957e41
+case-0 {'candidate': {'eos_seen': False, 'answer_tokens': 512, 'unknown_ids': [], 'copy_quote_present': None}}
+case-1 {'candidate': {'eos_seen': False, 'answer_tokens': 512, 'unknown_ids': [], 'copy_quote_present': None}}
+case-2 {'candidate': {'eos_seen': True, 'answer_tokens': 430, 'unknown_ids': [], 'copy_quote_present': None}}
+case-3 {'candidate': {'eos_seen': True, 'answer_tokens': 10, 'unknown_ids': [], 'copy_quote_present': True}}

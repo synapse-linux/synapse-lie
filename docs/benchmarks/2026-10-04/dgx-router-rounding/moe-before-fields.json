@@ -1,0 +1,190 @@
+{
+  "scope": "Actual4K prefix, byte equality only; observer waits excluded from performance evidence",
+  "fields": [
+    {
+      "name": "hc-167-h.bin",
+      "bytes": 41943040,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "1b5a517cc5b2fc9307a8c44715f36b07d58e5d1eef203cbdc82e4b7602d16204",
+      "original_sha256": "1b5a517cc5b2fc9307a8c44715f36b07d58e5d1eef203cbdc82e4b7602d16204"
+    },
+    {
+      "name": "hc-167-inject.bin",
+      "bytes": 16384,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "b0462261fa6825118dbf2102a83b355205453bb6c163f9a17c51b7effb124495",
+      "original_sha256": "b0462261fa6825118dbf2102a83b355205453bb6c163f9a17c51b7effb124495"
+    },
+    {
+      "name": "hc-167-mix-sums.bin",
+      "bytes": 320,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "7ad335ce857085477f9efee92bbbc257b55b47f2345153a859400f971baeefb4",
+      "original_sha256": "7ad335ce857085477f9efee92bbbc257b55b47f2345153a859400f971baeefb4"
+    },
+    {
+      "name": "hc-167-mixed.bin",
+      "bytes": 10485760,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "b9f0543e79ed97ae881271b6c39e0feb58508d4186d2192805b22d2885e0159c",
+      "original_sha256": "b9f0543e79ed97ae881271b6c39e0feb58508d4186d2192805b22d2885e0159c"
+    },
+    {
+      "name": "hc-167-normed.bin",
+      "bytes": 41943040,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "ad006ad726fee79f6c27e1811478ceff159be0f5aa6047571f3b30ca0ebb9a21",
+      "original_sha256": "ad006ad726fee79f6c27e1811478ceff159be0f5aa6047571f3b30ca0ebb9a21"
+    },
+    {
+      "name": "hc-167-pss.bin",
+      "bytes": 327680,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "2d2b19598726f37e77214a3553422445ab6f41477baafee51619df382018a312",
+      "original_sha256": "2d2b19598726f37e77214a3553422445ab6f41477baafee51619df382018a312"
+    },
+    {
+      "name": "hc-168-h.bin",
+      "bytes": 41943040,
+      "exact": false,
+      "first_byte_mismatch": 18432036,
+      "native_sha256": "c46841e9f91a83c42bbaace49c653893c10f0180373757fab99c40925f8cec9e",
+      "original_sha256": "8172c8f345e5437fec5101073eb75c94bf4824d8aca56c4412cadc5a29b03a5c"
+    },
+    {
+      "name": "hc-168-inject.bin",
+      "bytes": 16384,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "d8a34ac1c2f2d5601fd8d4c600574be401ff18c0a16a0fcca57408eb48f397aa",
+      "original_sha256": "d8a34ac1c2f2d5601fd8d4c600574be401ff18c0a16a0fcca57408eb48f397aa"
+    },
+    {
+      "name": "hc-168-mix-sums.bin",
+      "bytes": 320,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "f699adf15e13527fbc79fdafb92b54920c00b31a735dbb447db8a9ebecf0b229",
+      "original_sha256": "f699adf15e13527fbc79fdafb92b54920c00b31a735dbb447db8a9ebecf0b229"
+    },
+    {
+      "name": "hc-168-mixed.bin",
+      "bytes": 10485760,
+      "exact": false,
+      "first_byte_mismatch": 4608026,
+      "native_sha256": "5a0b44ffd86121f35c480f04fb2e62ca6724b6fb8dc0d0423610904a31bef391",
+      "original_sha256": "f131f134332947e15aebe955e48dc12b75f5cf246293dd553a5018089c46e94b"
+    },
+    {
+      "name": "hc-168-normed.bin",
+      "bytes": 41943040,
+      "exact": false,
+      "first_byte_mismatch": 18432036,
+      "native_sha256": "8a37b85f841b49a427d79dbb9070ef13a47074a360565f8799ddc8a8d22c4189",
+      "original_sha256": "12d9f3b0ed7ff44bb0e461dd97cf733147ae6d3a6ba631508fcee26ca546c587"
+    },
+    {
+      "name": "hc-168-pss.bin",
+      "bytes": 327680,
+      "exact": false,
+      "first_byte_mismatch": 144000,
+      "native_sha256": "aaa0ff8ae0bf4b66c4625ebb0f500943f87720a30c8f2af4306c2b03a2456fa3",
+      "original_sha256": "3e176979512d1c66fa909bf0f913db9271f1a92f6548b07fc4895bc1e1d13663"
+    },
+    {
+      "name": "moe-083-act.bin",
+      "bytes": 28835840,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "4112766714bb233b2d1a2f8acb7f80794d1aadcf68be5f2b080b30e2aa1f56ca",
+      "original_sha256": "4112766714bb233b2d1a2f8acb7f80794d1aadcf68be5f2b080b30e2aa1f56ca"
+    },
+    {
+      "name": "moe-083-logits.bin",
+      "bytes": 4202496,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "7f5896b8eace44cc30e3ca27946870eaf0f74db7e78484683dd4e75f5e860176",
+      "original_sha256": "7f5896b8eace44cc30e3ca27946870eaf0f74db7e78484683dd4e75f5e860176"
+    },
+    {
+      "name": "moe-083-picks.bin",
+      "bytes": 90112,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "6a1e3764e7017ced3e5689b34ff8c1b9428e390a5e06d86a6b4e1ec21b1fce44",
+      "original_sha256": "6a1e3764e7017ced3e5689b34ff8c1b9428e390a5e06d86a6b4e1ec21b1fce44"
+    },
+    {
+      "name": "moe-083-weights.bin",
+      "bytes": 90112,
+      "exact": false,
+      "first_byte_mismatch": 39606,
+      "native_sha256": "9a487875c4c46d96edafb4975431bf747fe4793df1df651226e0312e7c9b7a44",
+      "original_sha256": "d0d858a0e1b22635492bf51eb6c31e69600fff2c014c4d4af0ebc48087d45143"
+    },
+    {
+      "name": "moe-083-x.bin",
+      "bytes": 10485760,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "b9f0543e79ed97ae881271b6c39e0feb58508d4186d2192805b22d2885e0159c",
+      "original_sha256": "b9f0543e79ed97ae881271b6c39e0feb58508d4186d2192805b22d2885e0159c"
+    },
+    {
+      "name": "moe-083-y.bin",
+      "bytes": 115343360,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "817a07dccccbbe5a3996cc012796b2efde311db0994668e41bdb5ca2d0d35a77",
+      "original_sha256": "817a07dccccbbe5a3996cc012796b2efde311db0994668e41bdb5ca2d0d35a77"
+    },
+    {
+      "name": "moe-wb-083-h.bin",
+      "bytes": 41943040,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "1b5a517cc5b2fc9307a8c44715f36b07d58e5d1eef203cbdc82e4b7602d16204",
+      "original_sha256": "1b5a517cc5b2fc9307a8c44715f36b07d58e5d1eef203cbdc82e4b7602d16204"
+    },
+    {
+      "name": "moe-wb-083-hout.bin",
+      "bytes": 41943040,
+      "exact": false,
+      "first_byte_mismatch": 18432036,
+      "native_sha256": "c46841e9f91a83c42bbaace49c653893c10f0180373757fab99c40925f8cec9e",
+      "original_sha256": "8172c8f345e5437fec5101073eb75c94bf4824d8aca56c4412cadc5a29b03a5c"
+    },
+    {
+      "name": "moe-wb-083-inject.bin",
+      "bytes": 16384,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "b0462261fa6825118dbf2102a83b355205453bb6c163f9a17c51b7effb124495",
+      "original_sha256": "b0462261fa6825118dbf2102a83b355205453bb6c163f9a17c51b7effb124495"
+    },
+    {
+      "name": "moe-wb-083-pss.bin",
+      "bytes": 327680,
+      "exact": false,
+      "first_byte_mismatch": 144000,
+      "native_sha256": "aaa0ff8ae0bf4b66c4625ebb0f500943f87720a30c8f2af4306c2b03a2456fa3",
+      "original_sha256": "3e176979512d1c66fa909bf0f913db9271f1a92f6548b07fc4895bc1e1d13663"
+    },
+    {
+      "name": "sampling-000-logits.bin",
+      "bytes": 496640,
+      "exact": false,
+      "first_byte_mismatch": 0,
+      "native_sha256": "83eb8a7d69272d84b08984182787c5fad19532d9f140f546574be4e180c36f6d",
+      "original_sha256": "a4d52a52a2b0e46099059e299b753105d5f0a98d495f4ee0400acdc4e7b62d1f"
+    }
+  ],
+  "all_fields_exact": false
+}

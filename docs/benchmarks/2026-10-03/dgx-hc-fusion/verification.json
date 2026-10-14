@@ -1,0 +1,349 @@
+{
+  "status": "ORIGINAL_8K_HC_FUSION_FUNCTIONAL_PASS_PERFORMANCE_OPEN",
+  "host": "192.168.5.158",
+  "gpu": "GB10 cc12.1",
+  "model": "Vontra/Qwen3.8-Flash-Next-MLX-4bit-MTP",
+  "model_revision": "dadefa8066e3be900a0d148d0f5a2f4eb1cf6534",
+  "tensorfold_pin": "191188075bca56a7c71074a79375eb4c1cb22e1c",
+  "context_capacity": 262144,
+  "chunk": 2048,
+  "concurrency": 1,
+  "kv_bits": 8,
+  "io_workers": 16,
+  "inference_owners": 1,
+  "output_limit": 32,
+  "warmups_per_arm": 1,
+  "repetitions_per_arm": 5,
+  "state_policy": "fresh-session-per-trial",
+  "baseline_executable_sha256": "c883d2466da43968fee9b7c2d8867bffa437233ca06129bfc35a1f4118cd3044",
+  "candidate_executable": {
+    "sha256": "c507f812d1ed66ef15ce5da59d95785b3fcaa6cdef162a7bb66820c2088bb728",
+    "capsule": "071c17bb0cdbc562"
+  },
+  "model_window_exit_code": 0,
+  "original_arms_exit_codes": [
+    0,
+    0,
+    0
+  ],
+  "all_13_output_id_sequences_equal": true,
+  "expected_output_ids": [
+    16,
+    11,
+    220,
+    17,
+    11,
+    220,
+    18,
+    11,
+    220,
+    19,
+    11,
+    220,
+    20,
+    11,
+    220,
+    21,
+    11,
+    220,
+    22,
+    11,
+    220,
+    23,
+    11,
+    220,
+    24,
+    11,
+    220,
+    16,
+    15,
+    11,
+    220,
+    16
+  ],
+  "physical_input_sha256": "ff97f0763e54bfb9341f13a3864452f69d51aafa7b4e3f6f2131b780d9c122c7",
+  "reference_preserved": true,
+  "reference_after": {
+    "pid": 305016,
+    "start_ticks": 71482305,
+    "group": 305016,
+    "parent": 304994,
+    "state": "S"
+  },
+  "reference_health": {
+    "ok": true,
+    "backend": "tensorfold",
+    "busy": false,
+    "requests_running": 0,
+    "prompt_tokens_total": 0,
+    "completion_tokens_total": 0,
+    "prefill_seconds_total": 0.0,
+    "context_length": 262144
+  },
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "lease_free": true,
+  "owned_identities_absent": 90,
+  "collector_absent": true,
+  "postflight_time_ns": 1791018663642559841,
+  "capsules": [
+    {
+      "id": "60c9679c988b3d5d",
+      "files": 681,
+      "unchanged": true
+    },
+    {
+      "id": "071c17bb0cdbc562",
+      "files": 704,
+      "unchanged": true
+    }
+  ],
+  "collected_files_hash_verified": 220,
+  "gpu_peak_c": 67.0,
+  "platform_peak_c": 76.5,
+  "minimum_mem_available_bytes": 39968043008,
+  "native_debug_focused_ctest": "3/3 PASS",
+  "native_asan_ubsan_focused_ctest": "3/3 PASS",
+  "synthetic_operator_cases": 16,
+  "original_weight_operator_cases": 10,
+  "fused_and_decomposed_exact": true,
+  "cuda_memcheck": "PASS",
+  "cuda_initcheck": "PASS",
+  "cuda_racecheck": "PASS",
+  "guards_graph_resident_bench": "PASS",
+  "qualification_receipts": [
+    {
+      "path": "hc-fusion-r1/original-decode-attn-7/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-fusion-r1/hc-prefill-model-16/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-fusion-r1/cuda-configure/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-fusion-r1/hc-prefill-model-7/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-fusion-r1/initcheck-hc/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-fusion-r1/dgx-spark-core-asan-test/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-fusion-r1/memcheck-hc/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-fusion-r1/hc-decode-model-16/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-fusion-r1/original-prefill-mlp-7/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-fusion-r1/hc-decode-model-17/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-fusion-r1/hc-prefill-model-1/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-fusion-r1/dgx-spark-core-build/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-fusion-r1/dgx-spark-core-asan-build/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-fusion-r1/hc-prefill-mixer-7/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-fusion-r1/hc-prefill-wide-7/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-fusion-r1/original-decode-attn-33/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-fusion-r1/cuda-build/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-fusion-r1/hc-decode-model-33/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-fusion-r1/dgx-spark-core-configure/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-fusion-r1/dgx-spark-core-test/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-fusion-r1/hc-decode-small-7/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-fusion-r1/guards/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-fusion-r1/racecheck-hc/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-fusion-r1/hc-prefill-small-7/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-fusion-r1/original-decode-attn-1/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-fusion-r1/hc-decode-wide-7/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-fusion-r1/original-prefill-attn-1/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-fusion-r1/original-prefill-attn-33/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-fusion-r1/bench/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-fusion-r1/hc-decode-model-7/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-fusion-r1/original-prefill-mixer-7/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-fusion-r1/hc-prefill-model-17/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-fusion-r1/initcheck-guards/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-fusion-r1/graph/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-fusion-r1/original-prefill-attn-7/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-fusion-r1/hc-decode-model-1/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-fusion-r1/dgx-spark-core-asan-configure/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-fusion-r1/hc-prefill-model-33/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-fusion-r1/hc-decode-mixer-7/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-fusion-r1/original-decode-mixer-7/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-fusion-r1/original-decode-mlp-7/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-fusion-model-r1/profile-8192/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-fusion-model-r1/candidate-8192/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-fusion-model-r1/baseline-8192/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    }
+  ],
+  "retained_failures": [],
+  "performance_improvement_established": false,
+  "performance_target_met": false,
+  "limitations": [
+    "Same repetitive 8K prompt, serial arm order, uncontrolled filesystem/page cache and thermals",
+    "Separate single-trial profile has overhead and is excluded from medians",
+    "Five trials establish no significance or confidence interval",
+    "Historical baseline profile is a different campaign; no matched baseline trace",
+    "No new long-context, concurrency, HTTP, MTP/vision or matched TensorFold measurement"
+  ]
+}

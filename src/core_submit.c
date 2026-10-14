@@ -28,6 +28,7 @@ int lie_core_submit_steering(lie_core *w, const lie_core_request *request,
       (!w->vision_path || request->image_count > w->info.vision.max_images))
     result = 3;
   lie_generation_policy policy = w->generation_policy;
+  lie_reasoning_format reasoning_format = w->reasoning_format;
   lie_loop_options loop_options=w->loops.policy;
   if (!result && request->max_tokens > policy.max_output_tokens)
     result = 3;
@@ -46,6 +47,14 @@ int lie_core_submit_steering(lie_core *w, const lie_core_request *request,
       !lie_core_input_copy_sized(request, &j->request, &j->request_storage,
                                  &j->request_bytes))
     goto prepare_failed;
+  if (!lie_penalty_options_resolve(&policy.penalties, &request->generation.penalties,
+                                   &j->request.generation.penalties)) goto prepare_failed;
+  if (!(request->generation.penalties.set & LIE_PENALTY_FREQUENCY) &&
+      request->generation.frequency_penalty == 0)
+    j->request.generation.frequency_penalty = policy.frequency_penalty;
+  if (!(request->generation.penalties.set & LIE_PENALTY_PRESENCE) &&
+      request->generation.presence_penalty == 0)
+    j->request.generation.presence_penalty = policy.presence_penalty;
   j->loop_options=loop_options;lie_loop_report_init(&j->loop_report);
   lie_job_completion_info_init(&j->completion);
   if(loop_options.mode!=LIE_LOOP_OFF&&!(j->loop_detector=lie_loop_detector_create(&loop_options)))
@@ -70,16 +79,20 @@ int lie_core_submit_steering(lie_core *w, const lie_core_request *request,
       j->request.chat.reasoning.effort = policy.reasoning.effort;
     if (j->request.chat.reasoning.mode == LIE_THINKING_ON &&
         !j->request.chat.reasoning.budget_set &&
-        !j->request.chat.reasoning.budget_tokens)
+        !j->request.chat.reasoning.budget_tokens) {
       j->request.chat.reasoning.budget_tokens = policy.reasoning.budget_tokens;
+      j->reasoning_budget_inherited=policy.reasoning.budget_tokens!=0;
+    }
     j->request.chat.reasoning.budget_set = 1;
     if (j->request.chat.reasoning.budget_tokens &&
         j->request.chat.reasoning.mode != LIE_THINKING_ON)
       goto prepare_failed;
   }
-  lie_reasoning_decoder_init(
+  j->reasoning_format = reasoning_format;
+  if (!lie_reasoning_decoder_init_format(
       &j->reasoning, j->request.kind == LIE_INPUT_MESSAGES &&
-                         j->request.chat.reasoning.mode == LIE_THINKING_ON);
+                         j->request.chat.reasoning.mode == LIE_THINKING_ON,
+      &j->reasoning_format)) goto prepare_failed;
   j->thinking_started=j->reasoning.active;
   j->automatic_output = !j->request.max_tokens;
   if (j->automatic_output)

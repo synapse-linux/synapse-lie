@@ -1,0 +1,558 @@
+{
+  "scope": "Actual4K prefix, byte equality only; observer waits excluded from performance evidence",
+  "fields": [
+    {
+      "name": "attn-160-counts.bin",
+      "bytes": 1024,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "eaa9481bae7d8282e8293de4a70fc475b84d562f9084705fc7c5b6d112e1ca07",
+      "original_sha256": "eaa9481bae7d8282e8293de4a70fc475b84d562f9084705fc7c5b6d112e1ca07"
+    },
+    {
+      "name": "attn-160-ids-used.bin",
+      "bytes": 2101248,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "d7b6b3423a1fa89c982df919e5036cefbe10ce8386f430d2570f9cfe3424d521",
+      "original_sha256": "d7b6b3423a1fa89c982df919e5036cefbe10ce8386f430d2570f9cfe3424d521"
+    },
+    {
+      "name": "attn-160-out-last.bin",
+      "bytes": 12288,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "8420909b7c82f2a28e24785aec27cacc24cc9fa900e38a583cf2f5b163d3c568",
+      "original_sha256": "8420909b7c82f2a28e24785aec27cacc24cc9fa900e38a583cf2f5b163d3c568"
+    },
+    {
+      "name": "attn-160-out.bin",
+      "bytes": 3145728,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "80881424f07f56c0cc3b019b8e28750eba19e473a061c8ba071f147f4c548db8",
+      "original_sha256": "80881424f07f56c0cc3b019b8e28750eba19e473a061c8ba071f147f4c548db8"
+    },
+    {
+      "name": "attn-160-sparse.bin",
+      "bytes": 1024,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "f32fc9046d31a0566cf07646100e025b9bb287386d8ffdb6f7e1ccc27db04cf0",
+      "original_sha256": "f32fc9046d31a0566cf07646100e025b9bb287386d8ffdb6f7e1ccc27db04cf0"
+    },
+    {
+      "name": "attn-161-counts.bin",
+      "bytes": 1024,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "eaa9481bae7d8282e8293de4a70fc475b84d562f9084705fc7c5b6d112e1ca07",
+      "original_sha256": "eaa9481bae7d8282e8293de4a70fc475b84d562f9084705fc7c5b6d112e1ca07"
+    },
+    {
+      "name": "attn-161-ids-used.bin",
+      "bytes": 2101248,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "089a0cd8466a7082dba3f49a532da7dab60444e81775b9e287c58a8a142f2dcc",
+      "original_sha256": "089a0cd8466a7082dba3f49a532da7dab60444e81775b9e287c58a8a142f2dcc"
+    },
+    {
+      "name": "attn-161-out-last.bin",
+      "bytes": 12288,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "35fbc279613c1d6f07b55fae217ea227e1da7dff9f2a2fc91a4e394424d78ea8",
+      "original_sha256": "35fbc279613c1d6f07b55fae217ea227e1da7dff9f2a2fc91a4e394424d78ea8"
+    },
+    {
+      "name": "attn-161-out.bin",
+      "bytes": 3145728,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "668f9c7a85bd236f474481b5aceca138fdbd2f349b28c8d66da1a14712383ab1",
+      "original_sha256": "668f9c7a85bd236f474481b5aceca138fdbd2f349b28c8d66da1a14712383ab1"
+    },
+    {
+      "name": "attn-161-sparse.bin",
+      "bytes": 1024,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "26f8c588887560686c7a2169bf19e754836bc3c7fe8f553e46ff400fb5fa588b",
+      "original_sha256": "26f8c588887560686c7a2169bf19e754836bc3c7fe8f553e46ff400fb5fa588b"
+    },
+    {
+      "name": "attn-162-counts.bin",
+      "bytes": 1024,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "eaa9481bae7d8282e8293de4a70fc475b84d562f9084705fc7c5b6d112e1ca07",
+      "original_sha256": "eaa9481bae7d8282e8293de4a70fc475b84d562f9084705fc7c5b6d112e1ca07"
+    },
+    {
+      "name": "attn-162-ids-used.bin",
+      "bytes": 2101248,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "f491ebb15dfb22092a4ad725ede5e62980e3921def6e753d9de6c941af524ed7",
+      "original_sha256": "f491ebb15dfb22092a4ad725ede5e62980e3921def6e753d9de6c941af524ed7"
+    },
+    {
+      "name": "attn-162-out-last.bin",
+      "bytes": 12288,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "aebb0d55de476cc9a11dbf155ac7ddc6f8da4fa25045458eb1f80227a222fe7b",
+      "original_sha256": "aebb0d55de476cc9a11dbf155ac7ddc6f8da4fa25045458eb1f80227a222fe7b"
+    },
+    {
+      "name": "attn-162-out.bin",
+      "bytes": 3145728,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "3d86c9e9881ac378f12af66f4ad95d9418d90d182d873805c6ffaec8aa25813e",
+      "original_sha256": "3d86c9e9881ac378f12af66f4ad95d9418d90d182d873805c6ffaec8aa25813e"
+    },
+    {
+      "name": "attn-162-sparse.bin",
+      "bytes": 1024,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "26f8c588887560686c7a2169bf19e754836bc3c7fe8f553e46ff400fb5fa588b",
+      "original_sha256": "26f8c588887560686c7a2169bf19e754836bc3c7fe8f553e46ff400fb5fa588b"
+    },
+    {
+      "name": "attn-163-counts.bin",
+      "bytes": 1024,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "eaa9481bae7d8282e8293de4a70fc475b84d562f9084705fc7c5b6d112e1ca07",
+      "original_sha256": "eaa9481bae7d8282e8293de4a70fc475b84d562f9084705fc7c5b6d112e1ca07"
+    },
+    {
+      "name": "attn-163-ids-used.bin",
+      "bytes": 2101248,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "91e4fded2a6f06d3ee88d00fb28cea1d18f3fe9d9c9493fa06c56f3a894e9c15",
+      "original_sha256": "91e4fded2a6f06d3ee88d00fb28cea1d18f3fe9d9c9493fa06c56f3a894e9c15"
+    },
+    {
+      "name": "attn-163-out-last.bin",
+      "bytes": 12288,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "a87cf827fe06bb24019ed76afa5be41070e0ec1ec4f4c2909b2de3fc0c595a6c",
+      "original_sha256": "a87cf827fe06bb24019ed76afa5be41070e0ec1ec4f4c2909b2de3fc0c595a6c"
+    },
+    {
+      "name": "attn-163-out.bin",
+      "bytes": 3145728,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "af03044ffb1460680e0821e16a3ccd2e918e9896a46ca475706df24429101f09",
+      "original_sha256": "af03044ffb1460680e0821e16a3ccd2e918e9896a46ca475706df24429101f09"
+    },
+    {
+      "name": "attn-163-sparse.bin",
+      "bytes": 1024,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "26f8c588887560686c7a2169bf19e754836bc3c7fe8f553e46ff400fb5fa588b",
+      "original_sha256": "26f8c588887560686c7a2169bf19e754836bc3c7fe8f553e46ff400fb5fa588b"
+    },
+    {
+      "name": "attn-164-counts.bin",
+      "bytes": 1024,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "eaa9481bae7d8282e8293de4a70fc475b84d562f9084705fc7c5b6d112e1ca07",
+      "original_sha256": "eaa9481bae7d8282e8293de4a70fc475b84d562f9084705fc7c5b6d112e1ca07"
+    },
+    {
+      "name": "attn-164-ids-used.bin",
+      "bytes": 2101248,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "1f28b9da301feb2c1b23dd25acad0daead75f2a7a31b882a5effa5c40e728324",
+      "original_sha256": "1f28b9da301feb2c1b23dd25acad0daead75f2a7a31b882a5effa5c40e728324"
+    },
+    {
+      "name": "attn-164-out-last.bin",
+      "bytes": 12288,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "5194e9ac4a59f40ba2dee95c4bd9a354f54321613dc28500851cdebb959db827",
+      "original_sha256": "5194e9ac4a59f40ba2dee95c4bd9a354f54321613dc28500851cdebb959db827"
+    },
+    {
+      "name": "attn-164-out.bin",
+      "bytes": 3145728,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "377b195fb790090b157f44771a9a491b1fe61c5da614c0e5cf537804f151a887",
+      "original_sha256": "377b195fb790090b157f44771a9a491b1fe61c5da614c0e5cf537804f151a887"
+    },
+    {
+      "name": "attn-164-sparse.bin",
+      "bytes": 1024,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "26f8c588887560686c7a2169bf19e754836bc3c7fe8f553e46ff400fb5fa588b",
+      "original_sha256": "26f8c588887560686c7a2169bf19e754836bc3c7fe8f553e46ff400fb5fa588b"
+    },
+    {
+      "name": "attn-165-counts.bin",
+      "bytes": 1024,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "eaa9481bae7d8282e8293de4a70fc475b84d562f9084705fc7c5b6d112e1ca07",
+      "original_sha256": "eaa9481bae7d8282e8293de4a70fc475b84d562f9084705fc7c5b6d112e1ca07"
+    },
+    {
+      "name": "attn-165-ids-used.bin",
+      "bytes": 2101248,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "57f31a43eb0d48464b5328322e7441b68071ca935895b3aad310766e34a88449",
+      "original_sha256": "57f31a43eb0d48464b5328322e7441b68071ca935895b3aad310766e34a88449"
+    },
+    {
+      "name": "attn-165-out-last.bin",
+      "bytes": 12288,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "c3f0a72fb76115a9215e8f2984d28708bd324c60d548929f24111778959b5b71",
+      "original_sha256": "c3f0a72fb76115a9215e8f2984d28708bd324c60d548929f24111778959b5b71"
+    },
+    {
+      "name": "attn-165-out.bin",
+      "bytes": 3145728,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "8a3e1707522af1944c57954ed6f66dc14f81e555c2403cf8efc5f9f29aee0328",
+      "original_sha256": "8a3e1707522af1944c57954ed6f66dc14f81e555c2403cf8efc5f9f29aee0328"
+    },
+    {
+      "name": "attn-165-sparse.bin",
+      "bytes": 1024,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "26f8c588887560686c7a2169bf19e754836bc3c7fe8f553e46ff400fb5fa588b",
+      "original_sha256": "26f8c588887560686c7a2169bf19e754836bc3c7fe8f553e46ff400fb5fa588b"
+    },
+    {
+      "name": "attn-166-counts.bin",
+      "bytes": 1024,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "eaa9481bae7d8282e8293de4a70fc475b84d562f9084705fc7c5b6d112e1ca07",
+      "original_sha256": "eaa9481bae7d8282e8293de4a70fc475b84d562f9084705fc7c5b6d112e1ca07"
+    },
+    {
+      "name": "attn-166-ids-used.bin",
+      "bytes": 2101248,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "6a23e86c5e317113fbb8b43d8fd7557d5ec5c2de344004653da38e2911211f34",
+      "original_sha256": "6a23e86c5e317113fbb8b43d8fd7557d5ec5c2de344004653da38e2911211f34"
+    },
+    {
+      "name": "attn-166-out-last.bin",
+      "bytes": 12288,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "35705d514ebe865b8db71b9ba24c5ac886f1bfbccad7b65d5bbb77aaf059c604",
+      "original_sha256": "35705d514ebe865b8db71b9ba24c5ac886f1bfbccad7b65d5bbb77aaf059c604"
+    },
+    {
+      "name": "attn-166-out.bin",
+      "bytes": 3145728,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "dfdc8f372ef9178b68ad573c316d2b894ec3eee16fb3762217b94e9354e4cfe7",
+      "original_sha256": "dfdc8f372ef9178b68ad573c316d2b894ec3eee16fb3762217b94e9354e4cfe7"
+    },
+    {
+      "name": "attn-166-sparse.bin",
+      "bytes": 1024,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "26f8c588887560686c7a2169bf19e754836bc3c7fe8f553e46ff400fb5fa588b",
+      "original_sha256": "26f8c588887560686c7a2169bf19e754836bc3c7fe8f553e46ff400fb5fa588b"
+    },
+    {
+      "name": "attn-167-counts.bin",
+      "bytes": 1024,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "eaa9481bae7d8282e8293de4a70fc475b84d562f9084705fc7c5b6d112e1ca07",
+      "original_sha256": "eaa9481bae7d8282e8293de4a70fc475b84d562f9084705fc7c5b6d112e1ca07"
+    },
+    {
+      "name": "attn-167-ids-used.bin",
+      "bytes": 2101248,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "a1958f949d86f26708fe0c0e04b8365c32a2df08719123b8a88f469a1102b463",
+      "original_sha256": "a1958f949d86f26708fe0c0e04b8365c32a2df08719123b8a88f469a1102b463"
+    },
+    {
+      "name": "attn-167-out-last.bin",
+      "bytes": 12288,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "568a8380dd1f14592fa2d951431d7eec21f3c0cd949ff41dcff444d2aca83850",
+      "original_sha256": "568a8380dd1f14592fa2d951431d7eec21f3c0cd949ff41dcff444d2aca83850"
+    },
+    {
+      "name": "attn-167-out.bin",
+      "bytes": 3145728,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "854b3bed9eff08255cd81c14c40f83cee5f9cad2d347625f33b591231d16b997",
+      "original_sha256": "854b3bed9eff08255cd81c14c40f83cee5f9cad2d347625f33b591231d16b997"
+    },
+    {
+      "name": "attn-167-sparse.bin",
+      "bytes": 1024,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "26f8c588887560686c7a2169bf19e754836bc3c7fe8f553e46ff400fb5fa588b",
+      "original_sha256": "26f8c588887560686c7a2169bf19e754836bc3c7fe8f553e46ff400fb5fa588b"
+    },
+    {
+      "name": "hc-166-h.bin",
+      "bytes": 41943040,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "c6d9221950dbe0e7d24cd33bb49dd19fd651e5747a187fdf5ae68d4b33be1d5e",
+      "original_sha256": "c6d9221950dbe0e7d24cd33bb49dd19fd651e5747a187fdf5ae68d4b33be1d5e"
+    },
+    {
+      "name": "hc-166-mix-sums.bin",
+      "bytes": 320,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "ff9682ffcdd3fce2e17797617bd04674d06da029f762af8bac1f0cfcfec41cd1",
+      "original_sha256": "ff9682ffcdd3fce2e17797617bd04674d06da029f762af8bac1f0cfcfec41cd1"
+    },
+    {
+      "name": "hc-166-mixed.bin",
+      "bytes": 10485760,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "2cc617e0f72b82aef376e6f60870dd979135ed5a0612b5270a0653e3ff1c21c3",
+      "original_sha256": "2cc617e0f72b82aef376e6f60870dd979135ed5a0612b5270a0653e3ff1c21c3"
+    },
+    {
+      "name": "hc-166-normed.bin",
+      "bytes": 41943040,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "99768b588b275b9499dadc08b4f940fd3c9ab8017404ab1f7fd9fb4ec5ae02d2",
+      "original_sha256": "99768b588b275b9499dadc08b4f940fd3c9ab8017404ab1f7fd9fb4ec5ae02d2"
+    },
+    {
+      "name": "hc-166-pss.bin",
+      "bytes": 327680,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "6eded84bf7b34ab6506c0afc3245dcbda66e7464d9f1ec7e59b956fea0c32fcc",
+      "original_sha256": "6eded84bf7b34ab6506c0afc3245dcbda66e7464d9f1ec7e59b956fea0c32fcc"
+    },
+    {
+      "name": "hc-167-h.bin",
+      "bytes": 41943040,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "1b5a517cc5b2fc9307a8c44715f36b07d58e5d1eef203cbdc82e4b7602d16204",
+      "original_sha256": "1b5a517cc5b2fc9307a8c44715f36b07d58e5d1eef203cbdc82e4b7602d16204"
+    },
+    {
+      "name": "hc-167-mix-sums.bin",
+      "bytes": 320,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "7ad335ce857085477f9efee92bbbc257b55b47f2345153a859400f971baeefb4",
+      "original_sha256": "7ad335ce857085477f9efee92bbbc257b55b47f2345153a859400f971baeefb4"
+    },
+    {
+      "name": "hc-167-mixed.bin",
+      "bytes": 10485760,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "b9f0543e79ed97ae881271b6c39e0feb58508d4186d2192805b22d2885e0159c",
+      "original_sha256": "b9f0543e79ed97ae881271b6c39e0feb58508d4186d2192805b22d2885e0159c"
+    },
+    {
+      "name": "hc-167-normed.bin",
+      "bytes": 41943040,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "ad006ad726fee79f6c27e1811478ceff159be0f5aa6047571f3b30ca0ebb9a21",
+      "original_sha256": "ad006ad726fee79f6c27e1811478ceff159be0f5aa6047571f3b30ca0ebb9a21"
+    },
+    {
+      "name": "hc-167-pss.bin",
+      "bytes": 327680,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "2d2b19598726f37e77214a3553422445ab6f41477baafee51619df382018a312",
+      "original_sha256": "2d2b19598726f37e77214a3553422445ab6f41477baafee51619df382018a312"
+    },
+    {
+      "name": "hc-168-h.bin",
+      "bytes": 41943040,
+      "exact": false,
+      "first_byte_mismatch": 18432036,
+      "native_sha256": "c46841e9f91a83c42bbaace49c653893c10f0180373757fab99c40925f8cec9e",
+      "original_sha256": "8172c8f345e5437fec5101073eb75c94bf4824d8aca56c4412cadc5a29b03a5c"
+    },
+    {
+      "name": "hc-168-mix-sums.bin",
+      "bytes": 320,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "f699adf15e13527fbc79fdafb92b54920c00b31a735dbb447db8a9ebecf0b229",
+      "original_sha256": "f699adf15e13527fbc79fdafb92b54920c00b31a735dbb447db8a9ebecf0b229"
+    },
+    {
+      "name": "hc-168-mixed.bin",
+      "bytes": 10485760,
+      "exact": false,
+      "first_byte_mismatch": 4608026,
+      "native_sha256": "5a0b44ffd86121f35c480f04fb2e62ca6724b6fb8dc0d0423610904a31bef391",
+      "original_sha256": "f131f134332947e15aebe955e48dc12b75f5cf246293dd553a5018089c46e94b"
+    },
+    {
+      "name": "hc-168-normed.bin",
+      "bytes": 41943040,
+      "exact": false,
+      "first_byte_mismatch": 18432036,
+      "native_sha256": "8a37b85f841b49a427d79dbb9070ef13a47074a360565f8799ddc8a8d22c4189",
+      "original_sha256": "12d9f3b0ed7ff44bb0e461dd97cf733147ae6d3a6ba631508fcee26ca546c587"
+    },
+    {
+      "name": "hc-168-pss.bin",
+      "bytes": 327680,
+      "exact": false,
+      "first_byte_mismatch": 144000,
+      "native_sha256": "aaa0ff8ae0bf4b66c4625ebb0f500943f87720a30c8f2af4306c2b03a2456fa3",
+      "original_sha256": "3e176979512d1c66fa909bf0f913db9271f1a92f6548b07fc4895bc1e1d13663"
+    },
+    {
+      "name": "prep-020-i-scale.bin",
+      "bytes": 512,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "6caaa5007a89a726765f3f78f3efc8e19d65f5fa949eeccb0935ab25650f4edb",
+      "original_sha256": "6caaa5007a89a726765f3f78f3efc8e19d65f5fa949eeccb0935ab25650f4edb"
+    },
+    {
+      "name": "prep-020-ikc.bin",
+      "bytes": 1048576,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "3566822e2d1458c95521ccbdd6c1ed20e5640fd0aaca3410c6ac7b440c6c559a",
+      "original_sha256": "3566822e2d1458c95521ccbdd6c1ed20e5640fd0aaca3410c6ac7b440c6c559a"
+    },
+    {
+      "name": "prep-020-inv-freq.bin",
+      "bytes": 128,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "893d634b8543f91bb5334f5b1724f257c0faedd138611f436b1ed703478ec25c",
+      "original_sha256": "893d634b8543f91bb5334f5b1724f257c0faedd138611f436b1ed703478ec25c"
+    },
+    {
+      "name": "prep-020-iq.bin",
+      "bytes": 2097152,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "542f55152b43d1e3946778742e7b3c4a591de0f508bd4e80a365e37fb5c80109",
+      "original_sha256": "542f55152b43d1e3946778742e7b3c4a591de0f508bd4e80a365e37fb5c80109"
+    },
+    {
+      "name": "prep-020-k-scale.bin",
+      "bytes": 1024,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "60467df74c583ad470a6b60a39de882f9456e0b021ab3137bfb15ecaa113af59",
+      "original_sha256": "60467df74c583ad470a6b60a39de882f9456e0b021ab3137bfb15ecaa113af59"
+    },
+    {
+      "name": "prep-020-kc.bin",
+      "bytes": 2097152,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "d8b60a868065a0789caadf9beeb12008ffa2b53bb91ab91180175b0a73fe1add",
+      "original_sha256": "d8b60a868065a0789caadf9beeb12008ffa2b53bb91ab91180175b0a73fe1add"
+    },
+    {
+      "name": "prep-020-ks.bin",
+      "bytes": 131072,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "408bf8ec819f6b2f6c11f1f51ca9eb9cb94b1d11b5a74448e1a9945f57946a08",
+      "original_sha256": "408bf8ec819f6b2f6c11f1f51ca9eb9cb94b1d11b5a74448e1a9945f57946a08"
+    },
+    {
+      "name": "prep-020-projected-last.bin",
+      "bytes": 27904,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "10fa32ae34dd858928a9b84d02ee64d5c25f94864df9188388da3768be085ab9",
+      "original_sha256": "10fa32ae34dd858928a9b84d02ee64d5c25f94864df9188388da3768be085ab9"
+    },
+    {
+      "name": "prep-020-projected.bin",
+      "bytes": 57147392,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "994c4473627a2605cad0275fab0b5f0da1a156778f0459cebfff6f99f465a1df",
+      "original_sha256": "994c4473627a2605cad0275fab0b5f0da1a156778f0459cebfff6f99f465a1df"
+    },
+    {
+      "name": "prep-020-q-scale.bin",
+      "bytes": 1024,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "67c08fdab1ad8b544067ad5ae63d5adfb6569bbeaf2031bc5972d6972c9c7d43",
+      "original_sha256": "67c08fdab1ad8b544067ad5ae63d5adfb6569bbeaf2031bc5972d6972c9c7d43"
+    },
+    {
+      "name": "prep-020-q.bin",
+      "bytes": 25165824,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "c8858146e9391f7fc52242daf6d9c0120e0c575242e07a66b4ac1a8367ee97bf",
+      "original_sha256": "c8858146e9391f7fc52242daf6d9c0120e0c575242e07a66b4ac1a8367ee97bf"
+    },
+    {
+      "name": "prep-020-vc.bin",
+      "bytes": 2097152,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "8ea7eb9176730812e09346fffcfde6b2dae6448a583b19fcb2e23f63c971c33a",
+      "original_sha256": "8ea7eb9176730812e09346fffcfde6b2dae6448a583b19fcb2e23f63c971c33a"
+    },
+    {
+      "name": "prep-020-vs.bin",
+      "bytes": 131072,
+      "exact": true,
+      "first_byte_mismatch": null,
+      "native_sha256": "c3008ede94ef604ac8eca505a33ecb6ee17e047f357dd5f1cd66de9aeaea5a5b",
+      "original_sha256": "c3008ede94ef604ac8eca505a33ecb6ee17e047f357dd5f1cd66de9aeaea5a5b"
+    },
+    {
+      "name": "sampling-000-logits.bin",
+      "bytes": 496640,
+      "exact": false,
+      "first_byte_mismatch": 0,
+      "native_sha256": "83eb8a7d69272d84b08984182787c5fad19532d9f140f546574be4e180c36f6d",
+      "original_sha256": "a4d52a52a2b0e46099059e299b753105d5f0a98d495f4ee0400acdc4e7b62d1f"
+    }
+  ],
+  "all_fields_exact": false
+}

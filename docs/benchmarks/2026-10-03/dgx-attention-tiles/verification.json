@@ -1,0 +1,883 @@
+{
+  "status": "ORIGINAL_8K_128K_BEFORE_AFTER_PASS",
+  "host": "192.168.5.158",
+  "scope": "One original-model observation per arm, C1, greedy, output32, capacity262144, chunk2048, int8 KV; physical repetitive number-list workload. No repeated performance qualification or context-quality claim. TensorFold 8K agrees on raw output IDs, with different serving allocation/boundaries; 128K reference aborted thermally.",
+  "model": "Vontra/Qwen3.8-Flash-Next-MLX-4bit-MTP",
+  "model_revision": "dadefa8066e3be900a0d148d0f5a2f4eb1cf6534",
+  "upstream_tensorfold": "191188075bca56a7c71074a79375eb4c1cb22e1c",
+  "baseline_sha256": "c473ed777e018bd24780bc1ea60a4d3f818bd6f58e0e69de5bd122d25d54c7a1",
+  "candidate_sha256": "d838a723d2be72c4031deb7d7dca8d52f3dd29f73384b571e7599501aa2a3e03",
+  "window_exit_code": 0,
+  "reference_restored": true,
+  "reference_configuration_preserved": true,
+  "reference_after": {
+    "pid": 114358,
+    "start_ticks": 69887139,
+    "group": 114358,
+    "state": "S"
+  },
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "lease_free": true,
+  "owned_processes": [
+    {
+      "pid": 83122,
+      "start_ticks": 69806014,
+      "group": 83122,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 83781,
+      "start_ticks": 69820168,
+      "group": 83781,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 112876,
+      "start_ticks": 69860816,
+      "group": 112876,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 83212,
+      "start_ticks": 69806273,
+      "group": 83212,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 84544,
+      "start_ticks": 69833961,
+      "group": 84544,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 76850,
+      "start_ticks": 69771352,
+      "group": 76849,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 76866,
+      "start_ticks": 69771362,
+      "group": 76866,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 79192,
+      "start_ticks": 69775548,
+      "group": 76849,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 79209,
+      "start_ticks": 69775557,
+      "group": 79209,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 81385,
+      "start_ticks": 69777676,
+      "group": 76849,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 81401,
+      "start_ticks": 69777683,
+      "group": 81401,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 79364,
+      "start_ticks": 69775774,
+      "group": 76849,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 79381,
+      "start_ticks": 69775784,
+      "group": 79381,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 79036,
+      "start_ticks": 69772474,
+      "group": 76849,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 79053,
+      "start_ticks": 69772483,
+      "group": 79053,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 77922,
+      "start_ticks": 69771802,
+      "group": 76849,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 77940,
+      "start_ticks": 69771811,
+      "group": 77940,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 77958,
+      "start_ticks": 69771923,
+      "group": 76849,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 77975,
+      "start_ticks": 69771932,
+      "group": 77975,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 78052,
+      "start_ticks": 69772043,
+      "group": 76849,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 78068,
+      "start_ticks": 69772051,
+      "group": 78068,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 76943,
+      "start_ticks": 69771474,
+      "group": 76849,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 76959,
+      "start_ticks": 69771483,
+      "group": 76959,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 82414,
+      "start_ticks": 69793392,
+      "group": 82357,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 82430,
+      "start_ticks": 69793404,
+      "group": 82430,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 82474,
+      "start_ticks": 69793749,
+      "group": 82357,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 82491,
+      "start_ticks": 69793759,
+      "group": 82491,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 82445,
+      "start_ticks": 69793625,
+      "group": 82357,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 82461,
+      "start_ticks": 69793634,
+      "group": 82461,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 82358,
+      "start_ticks": 69793148,
+      "group": 82357,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 82375,
+      "start_ticks": 69793158,
+      "group": 82375,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 82386,
+      "start_ticks": 69793269,
+      "group": 82357,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 82402,
+      "start_ticks": 69793280,
+      "group": 82402,
+      "state": "R",
+      "absent": true
+    }
+  ],
+  "postflight_ns": 1791002473977665740,
+  "collection": {
+    "files": 101,
+    "archive_sha256": "0642e6667ad1dd64718e8053627c388f66fe71818290ef5e42edf768475ddcd6"
+  },
+  "native_checks": [
+    {
+      "campaign": "attention-tiles-r1",
+      "arm": "asan-build",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "argv": [
+        "cmake",
+        "--build",
+        "--preset",
+        "dgx-spark-core-asan",
+        "--target",
+        "test-attn-block",
+        "test-attn-layer",
+        "test-qwen-graph-owner",
+        "test-cuda-bench-owner"
+      ]
+    },
+    {
+      "campaign": "attention-tiles-r1",
+      "arm": "asan-configure",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "argv": [
+        "cmake",
+        "--preset",
+        "dgx-spark-core-asan"
+      ]
+    },
+    {
+      "campaign": "attention-tiles-r1",
+      "arm": "asan-ctest",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "argv": [
+        "ctest",
+        "--preset",
+        "dgx-spark-core-asan",
+        "-R",
+        "^(attn-block-contract-cpu|attn-layer-contract-cpu|qwen-graph-owner-cpu|cuda-bench-owner-cpu)$"
+      ]
+    },
+    {
+      "campaign": "attention-tiles-r1",
+      "arm": "core-build",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "argv": [
+        "cmake",
+        "--build",
+        "--preset",
+        "dgx-spark-core",
+        "--target",
+        "test-attn-block",
+        "test-attn-layer",
+        "test-qwen-graph-owner",
+        "test-cuda-bench-owner"
+      ]
+    },
+    {
+      "campaign": "attention-tiles-r1",
+      "arm": "core-configure",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "argv": [
+        "cmake",
+        "--preset",
+        "dgx-spark-core"
+      ]
+    },
+    {
+      "campaign": "attention-tiles-r1",
+      "arm": "core-ctest",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "argv": [
+        "ctest",
+        "--preset",
+        "dgx-spark-core",
+        "-R",
+        "^(attn-block-contract-cpu|attn-layer-contract-cpu|qwen-graph-owner-cpu|cuda-bench-owner-cpu)$"
+      ]
+    },
+    {
+      "campaign": "attention-tiles-r1",
+      "arm": "cuda-build",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "argv": [
+        "cmake",
+        "--build",
+        "--preset",
+        "dgx-spark-cuda-release",
+        "--target",
+        "synapse-lie-bench",
+        "test-cuda-attn-tiles",
+        "test-cuda-qwen-graph"
+      ]
+    },
+    {
+      "campaign": "attention-tiles-r1",
+      "arm": "cuda-configure",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "argv": [
+        "cmake",
+        "--preset",
+        "dgx-spark-cuda-release"
+      ]
+    },
+    {
+      "campaign": "attention-tiles-r1",
+      "arm": "gpu-tiles",
+      "exit_code": -6,
+      "child_exit_code": -6,
+      "reason": null,
+      "argv": [
+        "build/dgx-spark-cuda-release/test-cuda-attn-tiles"
+      ]
+    },
+    {
+      "campaign": "attention-tiles-r3",
+      "arm": "fixture-compile",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "argv": [
+        "cc",
+        "-std=c17",
+        "-O3",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-UNDEBUG",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/d656160afe8d00b6/include",
+        "-I/usr/local/cuda/include",
+        "-c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/d656160afe8d00b6/tests/test_cuda_attn_tiles.c",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-tiles-r3/fixture.o"
+      ]
+    },
+    {
+      "campaign": "attention-tiles-r3",
+      "arm": "fixture-link",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "argv": [
+        "/usr/bin/g++",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-tiles-r3/fixture.o",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-tiles-r3/test-cuda-attn-tiles",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_cuda_attn_block.a",
+        "-lm",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_cuda_attn_block_contract.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_cuda_qmm.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_cuda_qmm_contract.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_cuda_attn_prep.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_cuda_attn_prep_contract.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_cuda_qsa.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_cuda_qsa_contract.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_cuda_attention.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_cuda_attention_contract.a",
+        "/usr/local/cuda-13.0/targets/sbsa-linux/lib/libcudart.so",
+        "-lcudadevrt",
+        "-lcudart_static",
+        "-lrt",
+        "-lpthread",
+        "-ldl",
+        "-L/usr/local/cuda/targets/sbsa-linux/lib/stubs",
+        "-L/usr/local/cuda/targets/sbsa-linux/lib"
+      ]
+    },
+    {
+      "campaign": "attention-tiles-r3",
+      "arm": "gpu-graph",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/test-cuda-qwen-graph"
+      ]
+    },
+    {
+      "campaign": "attention-tiles-r3",
+      "arm": "gpu-tiles",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-tiles-r3/test-cuda-attn-tiles"
+      ]
+    },
+    {
+      "campaign": "attention-tiles-r3",
+      "arm": "initcheck",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "argv": [
+        "/usr/local/cuda/bin/compute-sanitizer",
+        "--tool",
+        "initcheck",
+        "--error-exitcode",
+        "99",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-tiles-r3/test-cuda-attn-tiles"
+      ]
+    }
+  ],
+  "earlier_failures": [
+    "r1 GPU fixture aborted (-6; shell/controller exit250) because synthetic weights produced zero output; corrected only two fixture bias constants, preserving engine binary.",
+    "r2 controller exit1 before any arm: CMake link uses response files; corrected fixture compile/link orchestration in r3.",
+    "Initial raw-token TensorFold requests returned HTTP400: CUDA endpoint requires text.",
+    "Reference HTTP staging refused an existing historical numerical-reference directory before submitting work; preserved it and used a distinct HTTP campaign directory."
+  ],
+  "comparison": [
+    {
+      "output_ids_equal": true,
+      "baseline": {
+        "event": "request",
+        "request": 0,
+        "prompt_tokens": 8192,
+        "outputs": 32,
+        "position": 8223,
+        "finish": 2,
+        "outcome": 0,
+        "decode_windows": 31,
+        "prefill_to_sample_ns": 7800572017,
+        "ttft_ns": 7800572017,
+        "last_output_ns": 9552239477,
+        "end_ns": 9552239477,
+        "ids": [
+          16,
+          11,
+          220,
+          17,
+          11,
+          220,
+          18,
+          11,
+          220,
+          19,
+          11,
+          220,
+          20,
+          11,
+          220,
+          21,
+          11,
+          220,
+          22,
+          11,
+          220,
+          23,
+          11,
+          220,
+          24,
+          11,
+          220,
+          16,
+          15,
+          11,
+          220,
+          16
+        ],
+        "token_ns": [
+          7800572017,
+          7884338810,
+          7940304311,
+          7984386034,
+          8028684031,
+          8072683944,
+          8117026214,
+          8161290851,
+          8205943238,
+          8249359655,
+          8293330736,
+          8337168791,
+          8381379107,
+          8455030034,
+          8527547953,
+          8584182919,
+          8649939098,
+          8714879490,
+          8770559115,
+          8835067948,
+          8902229682,
+          8958245520,
+          9025511511,
+          9091439996,
+          9146889394,
+          9212055292,
+          9277263032,
+          9336668291,
+          9382177905,
+          9428002404,
+          9492214161,
+          9552239477
+        ]
+      },
+      "tiled": {
+        "event": "request",
+        "request": 0,
+        "prompt_tokens": 8192,
+        "outputs": 32,
+        "position": 8223,
+        "finish": 2,
+        "outcome": 0,
+        "decode_windows": 31,
+        "prefill_to_sample_ns": 7623006354,
+        "ttft_ns": 7623006354,
+        "last_output_ns": 9228329279,
+        "end_ns": 9228329279,
+        "ids": [
+          16,
+          11,
+          220,
+          17,
+          11,
+          220,
+          18,
+          11,
+          220,
+          19,
+          11,
+          220,
+          20,
+          11,
+          220,
+          21,
+          11,
+          220,
+          22,
+          11,
+          220,
+          23,
+          11,
+          220,
+          24,
+          11,
+          220,
+          16,
+          15,
+          11,
+          220,
+          16
+        ],
+        "token_ns": [
+          7623006354,
+          7689256843,
+          7741691067,
+          7786786249,
+          7831300462,
+          7875668194,
+          7920045654,
+          7966908187,
+          8012916068,
+          8057091749,
+          8102072289,
+          8146517526,
+          8190773304,
+          8256363000,
+          8310718178,
+          8364786344,
+          8421887718,
+          8478946357,
+          8531169185,
+          8588098014,
+          8644590612,
+          8696512477,
+          8752565533,
+          8806875702,
+          8859446040,
+          8914968257,
+          8970687757,
+          9021278436,
+          9067145468,
+          9112338282,
+          9175509002,
+          9228329279
+        ]
+      }
+    },
+    {
+      "output_ids_equal": true,
+      "baseline": {
+        "event": "request",
+        "request": 0,
+        "prompt_tokens": 131072,
+        "outputs": 32,
+        "position": 131103,
+        "finish": 2,
+        "outcome": 0,
+        "decode_windows": 31,
+        "prefill_to_sample_ns": 141702938277,
+        "ttft_ns": 141702938277,
+        "last_output_ns": 143497265097,
+        "end_ns": 143497265097,
+        "ids": [
+          16,
+          11,
+          220,
+          17,
+          11,
+          220,
+          18,
+          11,
+          220,
+          19,
+          11,
+          220,
+          20,
+          11,
+          220,
+          21,
+          11,
+          220,
+          22,
+          11,
+          220,
+          23,
+          11,
+          220,
+          24,
+          11,
+          220,
+          16,
+          15,
+          11,
+          220,
+          16
+        ],
+        "token_ns": [
+          141702938277,
+          141772797849,
+          141830224889,
+          141878262878,
+          141926304292,
+          141975657194,
+          142023657807,
+          142070772488,
+          142117743104,
+          142165064172,
+          142212143093,
+          142258702407,
+          142305890449,
+          142380950536,
+          142447235452,
+          142506156672,
+          142571769676,
+          142640854661,
+          142697224855,
+          142763470315,
+          142830587339,
+          142888748484,
+          142957213814,
+          143023379017,
+          143080224049,
+          143153510529,
+          143221481356,
+          143281425581,
+          143327991247,
+          143374434383,
+          143439467715,
+          143497265097
+        ]
+      },
+      "tiled": {
+        "event": "request",
+        "request": 0,
+        "prompt_tokens": 131072,
+        "outputs": 32,
+        "position": 131103,
+        "finish": 2,
+        "outcome": 0,
+        "decode_windows": 31,
+        "prefill_to_sample_ns": 143475397224,
+        "ttft_ns": 143475397224,
+        "last_output_ns": 145191334421,
+        "end_ns": 145191334421,
+        "ids": [
+          16,
+          11,
+          220,
+          17,
+          11,
+          220,
+          18,
+          11,
+          220,
+          19,
+          11,
+          220,
+          20,
+          11,
+          220,
+          21,
+          11,
+          220,
+          22,
+          11,
+          220,
+          23,
+          11,
+          220,
+          24,
+          11,
+          220,
+          16,
+          15,
+          11,
+          220,
+          16
+        ],
+        "token_ns": [
+          143475397224,
+          143541316379,
+          143597376719,
+          143644446063,
+          143691663168,
+          143738689904,
+          143785838145,
+          143832919441,
+          143880152819,
+          143927185602,
+          143973673834,
+          144020814955,
+          144068076317,
+          144141649827,
+          144200772319,
+          144255443921,
+          144311750392,
+          144370818978,
+          144420795544,
+          144481063154,
+          144534838376,
+          144594093365,
+          144665206732,
+          144725078273,
+          144783696278,
+          144854591241,
+          144920952546,
+          144978177621,
+          145025011634,
+          145072054081,
+          145133626892,
+          145191334421
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "capsule": "92af78173a7660c1",
+      "files": 601,
+      "manifest_sha256": "92af78173a7660c1a569fdbc84d6e947188dc8cc86c0694e7786cca8cdaecc0b"
+    },
+    {
+      "capsule": "31482bf8fc6e1531",
+      "files": 607,
+      "manifest_sha256": "31482bf8fc6e153184b97d3a0710c11d0fb50a25959f7a7f6505e574696d8963"
+    },
+    {
+      "capsule": "d656160afe8d00b6",
+      "files": 607,
+      "manifest_sha256": "d656160afe8d00b66b61d12e89688e3ff76388a91714914864c375d63e0d1af7"
+    }
+  ],
+  "model_metadata": {
+    "config.json": {
+      "bytes": 5361,
+      "sha256": "4efd5f41c47e8de9f55c678df4a237cbbc78e4d517dad42a906889f7d94f79a2",
+      "device": 66306,
+      "inode": 3441024,
+      "mtime_ns": 1790740438939163479,
+      "ctime_ns": 1790740438940753611
+    },
+    "generation_config.json": {
+      "bytes": 202,
+      "sha256": "e70c136c1b78ddc1fb0905bac8e733a4dc448d4f852a5dd75143fffc70be550e",
+      "device": 66306,
+      "inode": 3441039,
+      "mtime_ns": 1790740439688165383,
+      "ctime_ns": 1790740439690789966
+    },
+    "model.safetensors.index.json": {
+      "bytes": 420813,
+      "sha256": "8848503860c7da8619fdc8d5e65201868f8f1d21d69d2e21166c95522379ff77",
+      "device": 66306,
+      "inode": 3441106,
+      "mtime_ns": 1790753024105989787,
+      "ctime_ns": 1790753024107414142
+    }
+  },
+  "local_comment_only_updates_after_qualification": [
+    "include/lie/cuda_attn_layer.h",
+    "include/lie/cuda_qwen_graph.h"
+  ],
+  "reference_comparison": "tensorfold-reference.json",
+  "artifact_sha256": {
+    "benchmark.png": "94b19c71292d0d84ee81ba4bfd1885aa8e49c5ca8e71e43f25c43d1f378c990e",
+    "benchmark.svg": "fd3d2ab42594b18dcdf0de2fe34acc956f0480afe3d17dda5ea3c7071d09047c",
+    "measurements.csv": "60e97372f42a378abcba80ebf1f5c986b17cc5b1312213c2d6c1d1f2acc0e0f6",
+    "measurements.json": "f6414a4133de1c58b77b99e04e8fe48fa630ce657ebe0f01e16ba39812bb8fb6",
+    "model-window.py": "972567d6edc7c28a795213f0e883bef8bf8c494b1ad4fb21fcfd34da888f4dd0",
+    "plot.py": "b278e91653dab80f633a0396887348337d711c662aacb84c37237dbc10e7428b",
+    "reference.py": "bab16997e9510e1aaa6b2e6689198002acd46943419d76f2936c867010b2967d",
+    "tensorfold-8192-response.json": "82f77eeb32293d4a7a373814500d92c9be666b5de60449743a0556eba43c3016",
+    "tensorfold-reference.json": "291721ac518c8d217a055da53a8f5c7d216d8c8264e6949c288270b6357d8eb8"
+  }
+}

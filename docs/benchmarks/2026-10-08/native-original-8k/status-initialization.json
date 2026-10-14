@@ -1,0 +1,56 @@
+{
+  "schema": "synapse-lie.native-status-initialization.v1",
+  "date": "2026-10-08",
+  "source_base": "7a3e599a3def5896b2073f094b2a7613afecfdb1",
+  "source_delta": {
+    "kernels/cuda/attention.cu": "4947cd676668f84d621a1ac22ab2d9665535c96d3c94472a2dbc5a653a931472",
+    "kernels/cuda/experts.cu": "73249509b27289492ad43cd623ac036412cfe32497971256b91776edf3f61ae4"
+  },
+  "scope": "One uninstrumented native8192+2048 AR C1 request after folding status resets into existing single-CTA plan kernels; retained originalr3/native r15 reused. No new full-logit trace, fault injection, long-context or repeated performance qualification.",
+  "physical_prompt_tokens": 8192,
+  "output_tokens": 2048,
+  "context_window": 262144,
+  "chunk": 2048,
+  "kv_bits": 8,
+  "concurrency": 1,
+  "mtp_depth": 0,
+  "vision": false,
+  "request_graph_replay": false,
+  "original_evidence": "evidence/native-original-530a5a66-r1/r3",
+  "original_rerun": false,
+  "original_prefill_tps": 2208.443414029223,
+  "original_decode_tps": 33.027460823850554,
+  "prior_native_evidence": "evidence/native-original-530a5a66-r1/r15",
+  "prior_native_prefill_tps": 2289.6049723467454,
+  "prior_native_decode_tps": 29.201901745151403,
+  "native_evidence": "evidence/native-original-530a5a66-r1/r17",
+  "binary_sha256": "ea1107bab79130b9cc45f2b1ac5c1f9fbb4b608019bdb506369a0d7a9ad2a083",
+  "native_output_sha256": "d4300efbd7218e5619ea6faa1ada86724c4359ae1fd9e0e392b5e79586d9ad07",
+  "exit_code": 0,
+  "outputs": 2048,
+  "all_ids_equal": true,
+  "prefill_s": 3.5520021390000003,
+  "decode_s": 69.499339061,
+  "prefill_tps": 2306.3049174588346,
+  "inter_output_tps": 29.45351751048072,
+  "ttft_s": 4.018354493,
+  "prefill_vs_original_percent": 4.431243418234887,
+  "decode_vs_original_percent": -10.82112649359026,
+  "decode_vs_previous_native_percent": 0.8616417092461859,
+  "source_counted_removed_memsets_per_decode_step": 60,
+  "memset_count_measured_in_new_trace": false,
+  "invariants": [
+    "Small expert plans have one CTA: thread0 initializes the error flag before the existing barrier; place_items fully writes both counts before downstream consumers. Wide multi-CTA plans retain their ordered reset.",
+    "Single-row attention plans have one CTA and store the complete flag including zero. Same-stream chunk and merge consumers follow the plan kernel. Multirow plans retain reset plus atomic error aggregation.",
+    "Invalid ID, upstream, position, selection and numerical fault guards remain. No numerical expression, layout, precision, State/KV representation, public ABI, C17 reactive ownership or worker count changes."
+  ],
+  "closure": {
+    "lease_free": true,
+    "lease": [
+      66306,
+      35395086
+    ],
+    "clients": "",
+    "owned_identities_live": []
+  }
+}

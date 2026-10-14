@@ -1,19 +1,35 @@
 # SPDX-License-Identifier: MIT
 cmake_minimum_required(VERSION 3.21)
 include("${CMAKE_CURRENT_LIST_DIR}/provider/Source.cmake")
-if(NOT DEFINED LIE_QWEN_Q2_OPTIMIZED)
-  set(LIE_QWEN_Q2_OPTIMIZED ON)
-endif()
+foreach(option IN ITEMS LIE_QWEN_Q2_OPTIMIZED LIE_QWEN_F32_PREFILL_ATTENTION)
+  if(NOT DEFINED ${option})
+    set(${option} ON)
+  endif()
+endforeach()
+set(numerical_options
+  "-DLIE_QWEN_Q2_OPTIMIZED=${LIE_QWEN_Q2_OPTIMIZED}"
+  "-DLIE_QWEN_F32_PREFILL_ATTENTION=${LIE_QWEN_F32_PREFILL_ATTENTION}")
 
-if(LIE_BUILD_TARGET STREQUAL "strix-halo")
+if(LIE_BUILD_TARGET STREQUAL "spark")
+  set(architecture 121)
+elseif(LIE_BUILD_TARGET STREQUAL "strix-halo")
   set(architecture gfx1151)
 elseif(LIE_BUILD_TARGET STREQUAL "strix-point")
   set(architecture gfx1150)
 else()
-  message(FATAL_ERROR "Build target must be strix-halo or strix-point")
+  message(FATAL_ERROR "Build target must be spark, strix-halo, or strix-point")
 endif()
 if(NOT DEFINED LIE_BUILD_JOBS)
   set(LIE_BUILD_JOBS 2)
+endif()
+if(NOT DEFINED SPARK_Q8_K64_DECODE)
+  set(SPARK_Q8_K64_DECODE OFF)
+endif()
+if(NOT SPARK_Q8_K64_DECODE MATCHES "^(ON|OFF)$")
+  message(FATAL_ERROR "SPARK_Q8_K64_DECODE must be ON or OFF")
+endif()
+if(SPARK_Q8_K64_DECODE AND NOT LIE_BUILD_TARGET STREQUAL "spark")
+  message(FATAL_ERROR "SPARK_Q8_K64_DECODE is available only for the spark target")
 endif()
 if(NOT LIE_BUILD_JOBS MATCHES "^[1-9][0-9]?$" OR LIE_BUILD_JOBS GREATER 64)
   message(FATAL_ERROR "Build jobs must be an integer from 1 to 64")
@@ -43,7 +59,11 @@ set(receipt "{\"commands\":[],\"gpu_execution\":false,\"installation\":false,\"s
 lie_json_quote(quoted "${LIE_BUILD_TARGET}")
 string(JSON receipt SET "${receipt}" target "${quoted}")
 lie_json_quote(quoted "${architecture}")
-string(JSON receipt SET "${receipt}" hip_architecture "${quoted}")
+if(LIE_BUILD_TARGET STREQUAL "spark")
+  string(JSON receipt SET "${receipt}" cuda_architecture "${quoted}")
+else()
+  string(JSON receipt SET "${receipt}" hip_architecture "${quoted}")
+endif()
 file(WRITE "${run}/result.json" "${receipt}\n")
 
 function(run_recorded phase)
@@ -84,6 +104,25 @@ function(run_recorded phase)
   endif()
 endfunction()
 
+if(LIE_BUILD_TARGET STREQUAL "spark")
+  message(STATUS "Configuring the local DGX Spark CUDA engine for SM 12.1; no model execution")
+  run_recorded(configure "${CMAKE_COMMAND}" -S "${LIE_SOURCE_ROOT}" -B "${build}" -G "Unix Makefiles"
+    -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DLIE_CORE_ONLY=OFF
+    -DLIE_TARGET_PLATFORM=dgx-spark -DLIE_CUDA_KERNELS=ON
+    "-DLIE_Q8_K64_DECODE=${SPARK_Q8_K64_DECODE}"
+    -DCMAKE_CUDA_ARCHITECTURES=121 -DCMAKE_CUDA_COMPILER=/usr/local/cuda/bin/nvcc
+    -DLIE_GUFO_RUNTIME=OFF -DLIE_GUFO_HEADER_CHECK=OFF
+    -DLIE_TENSORFOLD_PATH=OFF -DLIE_XGRAMMAR=OFF
+    -DLIE_UNICODE_ICU=ON)
+  run_recorded(products "${CMAKE_COMMAND}" --build "${build}" --parallel "${LIE_BUILD_JOBS}"
+    --target synapse-lie-server synapse-lie-bench synapse-lie-bench-report
+    synapse-lie-kernel-bench)
+  string(JSON receipt SET "${receipt}" state "\"BUILT_NOT_EXECUTED\"")
+  file(WRITE "${run}/result.json" "${receipt}\n")
+  message(STATUS "CUDA shared-core server, benchmark, report and kernel diagnostic are ready in ${build}")
+  return()
+endif()
+
 set(pristine "${LIE_SOURCE_ROOT}/.deps/gufo-f783fedb")
 if(NOT EXISTS "${pristine}")
   message(STATUS "Fetching the pinned provider source")
@@ -107,7 +146,7 @@ if(EXISTS "${pointer}")
     -DLIE_C17_SAMPLING=ON -DLIE_VISION_WEIGHT_DECODE=ON -DLIE_DIRECTIONAL_STEERING=ON
     -DLIE_ATTENTION_DISPATCH_STATS=ON -DLIE_LONG_CONTEXT_WMMA=ON
     -DLIE_QWEN_Q2_FORMATS=ON
-    "-DLIE_QWEN_Q2_OPTIMIZED=${LIE_QWEN_Q2_OPTIMIZED}"
+    ${numerical_options}
     -P "${LIE_SOURCE_ROOT}/cmake/provider/Verify.cmake")
   if(last_result STREQUAL "0")
     run_recorded(verify-target "${CMAKE_COMMAND}" "-DGUFO_BUILD=${provider}"
@@ -123,6 +162,7 @@ if(NOT provider_ready)
   set(provider "${LIE_SOURCE_ROOT}/build/${label}")
   message(STATUS "Building the HIP provider for ${architecture}; logs: ${run}")
   run_recorded(provider "${CMAKE_COMMAND}" "-DLABEL=${label}"
+    ${numerical_options}
     "-DLIE_HIP_ARCHITECTURE=${architecture}" -P "${LIE_SOURCE_ROOT}/cmake/provider/Build.cmake")
   lie_json_quote(quoted "${label}")
   file(WRITE "${pointer}.new" "{\"label\":${quoted}}\n")
@@ -137,7 +177,7 @@ run_recorded(configure "${CMAKE_COMMAND}" -S "${LIE_SOURCE_ROOT}" -B "${build}" 
   -DLIE_C17_SAMPLING=ON -DLIE_VISION_WEIGHT_DECODE=ON -DLIE_DIRECTIONAL_STEERING=ON
   -DLIE_ATTENTION_DISPATCH_STATS=ON -DLIE_LONG_CONTEXT_WMMA=ON -DLIE_DS4_RUNTIME_CACHE=ON
   -DLIE_QWEN_Q2_FORMATS=ON
-  "-DLIE_QWEN_Q2_OPTIMIZED=${LIE_QWEN_Q2_OPTIMIZED}"
+  ${numerical_options}
   "-DLIE_HIP_ARCHITECTURE=${architecture}" "-DGUFO_SOURCE=${source}" "-DGUFO_BUILD=${provider}")
 run_recorded(products "${CMAKE_COMMAND}" --build "${build}" --parallel "${LIE_BUILD_JOBS}"
   --target synapse-lie-server synapse-lie-bench synapse-lie-bench-report

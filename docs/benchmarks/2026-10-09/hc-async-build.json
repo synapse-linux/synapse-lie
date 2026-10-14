@@ -1,0 +1,76 @@
+{
+  "schema": "synapse-lie.hc-async-build.v1",
+  "date": "2026-10-09",
+  "scope": "One device-hidden incremental C17/CUDA build/link of the HC one-row async dispatch correction on dedicated .158; no model, test or benchmark execution",
+  "source_commit": "da3d64ee4a5b881298b255a97165b423ad2b17c4",
+  "source_sync": {
+    "prior_remote_checkpoint": "18d03bbf9d2ba2383f0f9e4a613ba91dccad20d7",
+    "prior_full_tracked_manifest_sha256": "6ca3fe89a95e50d5e8b1d5c0b5bbc3788ade92fa91caba0721c4585989def23b",
+    "changed_tracked_files": 9,
+    "delta_archive_sha256": "07e54f6b79d17164644be2befa19ef299d7d850940e0f63b43f5531b098940ce",
+    "full_tracked_manifest_sha256": "865268582052e6c590efc2ea6ae6fab5b2f6f7af9d13d6482a420a09ade25b43",
+    "tracked_files_verified_before_build": 4611,
+    "build_script_sha256": "cc882d1f3c5d90871c3ba527656b309b43d6ea257b573d0b36c6f33ba71ac426",
+    "source_transfer_exit_code": 0
+  },
+  "build": {
+    "tree": "build/modelopt-source-c5a0f0dd",
+    "command": "CUDA_VISIBLE_DEVICES=-1 cmake --build build/modelopt-source-c5a0f0dd --target synapse-lie-bench --parallel 2",
+    "hc_cuda_object_compilations": 1,
+    "benchmark_executable_links": 1,
+    "supervisor_exit_code": 0,
+    "child_exit_code": 0,
+    "elapsed_seconds": 4.387330344994552,
+    "samples": 6,
+    "samples_with_violations": 0,
+    "maximum_observed_gpu_c": 41.0,
+    "minimum_observed_available_bytes": 126741442560,
+    "child_absent": true,
+    "remaining_owned_identities": 0,
+    "lease_device": 66306,
+    "lease_inode": 35395086,
+    "executable_sha256": "56b4b0d6ad4bf7e5f27dd4a120fbc67f397f3f630c57c618da47d5494ff1f06e"
+  },
+  "independent_postflight": {
+    "exit_code": 0,
+    "lease_device": 66306,
+    "lease_inode": 35395086,
+    "nonblocking_lock_acquired": true,
+    "executable_sha256": "56b4b0d6ad4bf7e5f27dd4a120fbc67f397f3f630c57c618da47d5494ff1f06e"
+  },
+  "resource_inspection": {
+    "prior_selected_one_row_down_registers": 127,
+    "prior_selected_one_row_down_shared_bytes": 0,
+    "prior_selected_one_row_up_registers": 88,
+    "prior_selected_one_row_up_shared_bytes": 2048,
+    "new_selected_down_registers": 56,
+    "new_selected_down_shared_bytes": 10880,
+    "new_selected_up_registers": 55,
+    "new_selected_up_shared_bytes": 7168,
+    "selected_single_row_register_instantiations": 0,
+    "resource_dump_sha256": "71e4d45ca80c865af771cdf5f5563e0b05ae2d68572738f421837bdeeaaf8f4a",
+    "note": "Resource usage confirms the selected native shared transport. It does not prove byte-identical original code or numerical/performance parity."
+  },
+  "local_evidence_sha256": {
+    "evidence/native-hc-build-da3d64ee/start.json": "32f966066609d2085f5d774e85fce7955c7f57de4b84e356e515244f3de18ff9",
+    "evidence/native-hc-build-da3d64ee/result.json": "29edf68f3192069360c511f24822a7ba9c85e450958b3d319cf419c2566742c8",
+    "evidence/native-hc-build-da3d64ee/command.log": "ae13970d93367f4c155c960dea4d74fe57c3be15dac71dc73f4e4a5425f2c23a",
+    "evidence/native-hc-build-da3d64ee/observations.jsonl": "702fc66c843e9169854087d1e2143819ed45ceb9634c186cbf37e2c713dcc8e8",
+    "evidence/native-hc-build-da3d64ee/resource-usage.txt": "71e4d45ca80c865af771cdf5f5563e0b05ae2d68572738f421837bdeeaaf8f4a"
+  },
+  "command_exit_codes": {
+    "source_transfer": 0,
+    "supervised_build": 0,
+    "first_evidence_scp_timeout": 255,
+    "evidence_scp_retry": 0,
+    "first_cuobjdump_path_unavailable": 127,
+    "second_cuobjdump_ssh_timeout": 255,
+    "cuobjdump_retry_absolute_path": 0,
+    "independent_postflight": 0
+  },
+  "limitation": "The reused build tree retains its older configured LIE_BUILD_ID. This compiles and links the corrected source, but does not establish CUDA numerical correctness, complete model algorithmic parity or throughput. The grouped model campaign needs an exact current-checkpoint build label.",
+  "tests_run": false,
+  "gpu_execution": false,
+  "algorithmic_parity_accepted": false,
+  "performance_parity_accepted": false
+}

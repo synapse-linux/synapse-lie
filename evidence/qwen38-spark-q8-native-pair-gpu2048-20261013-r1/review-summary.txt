@@ -1,0 +1,64 @@
+{
+  "schema": "synapse-lie.spark-native-pair-q8-fixed2048-review.v1",
+  "plan_sha256": "36762a2f32ddd7abef88031110849922acf879c0bdb32c603b755eec5731bc24",
+  "candidate_commit": "c9652869 plus frozen delta, native BF16 pair ON",
+  "control_commit": "57e82285 corrected GDN/shared-vector ON, group-major Q8",
+  "candidate_binary_sha256": "17dfb485b631b2fbfd248a5b74c7caef04cda95d0365eba11753683328419850",
+  "control_binary_sha256": "2e0bad3d20f13f69b14f0838548b4f5392d81733c7fd9b5f3a08bdbf3ae18986",
+  "model_stat": [
+    66306,
+    34742053,
+    147207127040,
+    1789830972390000000,
+    1789969692273704384
+  ],
+  "prefill_change_percent": -0.15591004976429623,
+  "decode_change_percent": -0.15789964778915033,
+  "paired_token_diagnostic": [
+    {
+      "index": 0,
+      "identical_tokens": 256,
+      "first_difference": null,
+      "same_execution_profile": true
+    },
+    {
+      "index": 1,
+      "identical_tokens": 256,
+      "first_difference": null,
+      "same_execution_profile": true
+    },
+    {
+      "index": 2,
+      "identical_tokens": 256,
+      "first_difference": null,
+      "same_execution_profile": true
+    }
+  ],
+  "model_quality_qualified": false,
+  "independent_closure_sha256": "0fcbc40a01d4fa361b7b1f14c3e35349c092a64128ea7e8d931157b761371828",
+  "files_collected": 22,
+  "interpretation": "Complete fixed2048/chunk2048 comparison; identical arithmetic, scale plane and dispatch. Only signed Q8 to BF16 operand construction differs; source BF16 pair instructions replace scalar F32 conversion. Timing corpus does not establish broader language quality.",
+  "thermal": {
+    "maximum_gpu_c": 59.0,
+    "maximum_fan_step": 5,
+    "violations": 0
+  },
+  "resolved_ds4": [
+    {
+      "phase": "decode",
+      "gguf_type": 8,
+      "m": 1,
+      "n": 2560,
+      "k": 6144,
+      "path": "q8_ds4_raw",
+      "fp8_reason": "decode",
+      "rows_per_cta": 1,
+      "split_k": 1,
+      "output_f32": 0,
+      "direct_enqueues": 96,
+      "capture_enqueues": 96
+    }
+  ]
+}
+control {"trials": [{"index": 0, "prefill_tps": 1139.358075, "decode_tps": 26.129424, "prefill_s": 1.797503388, "decode_s": 9.759113027}, {"index": 1, "prefill_tps": 1138.487867, "decode_tps": 26.091155, "prefill_s": 1.798877317, "decode_s": 9.773427015}, {"index": 2, "prefill_tps": 1136.324633, "decode_tps": 26.107088, "prefill_s": 1.802301861, "decode_s": 9.767462342}], "median_prefill_tps": 1138.487867, "median_decode_tps": 26.107088, "within_arm_token_deterministic": true}
+candidate {"trials": [{"index": 0, "prefill_tps": 1135.076467, "decode_tps": 26.075806, "prefill_s": 1.804283728, "decode_s": 9.779179874}, {"index": 1, "prefill_tps": 1136.71285, "decode_tps": 26.065865, "prefill_s": 1.801686327, "decode_s": 9.782909387}, {"index": 2, "prefill_tps": 1137.036112, "decode_tps": 26.041265, "prefill_s": 1.801174103, "decode_s": 9.79215114}], "median_prefill_tps": 1136.71285, "median_decode_tps": 26.065865, "within_arm_token_deterministic": true}

@@ -1,0 +1,106 @@
+{
+  "prefix-before": {
+    "metadata_receipt": "evidence/native-qsa-prefix-capture-r1/metadata/read-receipt.json",
+    "metadata_files_verified": 20,
+    "files": {
+      "docs/benchmarks/2026-10-04/dgx-router-rounding/prefix-before.json": "82712de52a2e2ac9965e53058e92e3df84e1fd393d577e8aaff390498062e969",
+      "docs/benchmarks/2026-10-04/dgx-router-rounding/prefix-before-fields.json": "a0be2f394e84f19182d806c785b851c929136e6adda7b81e88c40bdc5af779cf"
+    }
+  },
+  "gdn-before": {
+    "metadata_receipt": "evidence/native-gdn-prefix-capture-r1/metadata-r2/read-receipt.json",
+    "metadata_files_verified": 21,
+    "files": {
+      "docs/benchmarks/2026-10-04/dgx-router-rounding/gdn-before.json": "3e4c4a084755634633e70cb5395d98ca73954885216acf26bda038b7a3c513e4",
+      "docs/benchmarks/2026-10-04/dgx-router-rounding/gdn-before-fields.json": "491ae02ed681610f39782f22d563532111e7b3b77722a7f650cb7e5406cf6325"
+    }
+  },
+  "attention-before": {
+    "metadata_receipt": "evidence/native-attn-hc-prefix-capture-r1/metadata-r1/read-receipt.json",
+    "metadata_files_verified": 21,
+    "files": {
+      "docs/benchmarks/2026-10-04/dgx-router-rounding/attention-before.json": "59f7c3e61f8ba8e85f9682d6a9788cb8caef03497da58440dc38f72325de1649",
+      "docs/benchmarks/2026-10-04/dgx-router-rounding/attention-before-fields.json": "348640dbc1ed31193124b961917fcd9f87bd644832f99698f2b4cf63e37495ad"
+    }
+  },
+  "moe-before": {
+    "metadata_receipt": "evidence/native-moe-prefix-capture-r1/metadata-r2/read-receipt.json",
+    "metadata_files_verified": 21,
+    "files": {
+      "docs/benchmarks/2026-10-04/dgx-router-rounding/moe-before.json": "08cf2e346904fbae867c25dc0a42318812c63d4b0c9b92bfac09624c377f732d",
+      "docs/benchmarks/2026-10-04/dgx-router-rounding/moe-before-fields.json": "77add502156972cda451878acdbe0aec9888283080dc777015777a68968c4b0e"
+    }
+  },
+  "arithmetic-probe": {
+    "metadata_receipt": "evidence/native-router-weights-r1/metadata-r1/read-receipt.json",
+    "metadata_files_verified": 18,
+    "files": {
+      "docs/benchmarks/2026-10-04/dgx-router-rounding/arithmetic-probe.json": "9a032b5851e6d7e048983b1376cb4d419e8a79d9c8ece46bd8673a11e9a307f1",
+      "docs/benchmarks/2026-10-04/dgx-router-rounding/arithmetic-probe-variants.json": "3355fd02c8ebc4057416235ae5fbf7208723d55d0daeb5b6480593e7231efb16",
+      "docs/benchmarks/2026-10-04/dgx-router-rounding/arithmetic-probe-original-replay.json": "4127510e555c26c6e0e636aac063b05a00a98ed678975071f5cb425c1fdbbf51"
+    }
+  },
+  "qualification": {
+    "metadata_receipt": "evidence/native-router-qualification-r1/metadata-r2/read-receipt.json",
+    "metadata_files_verified": 55,
+    "files": {
+      "docs/benchmarks/2026-10-04/dgx-router-rounding/qualification.json": "3e67f24f1fe717c320fdb9c13be7f15bcdf538fb0f514fda422c37e5e125419b"
+    }
+  },
+  "prefix-after": {
+    "metadata_receipt": "evidence/native-router-prefix-parity-r1/metadata-r2/read-receipt.json",
+    "metadata_files_verified": 21,
+    "files": {
+      "docs/benchmarks/2026-10-04/dgx-router-rounding/prefix-after.json": "546d3813e43bb9830c7c799314cf874f5fe4c46bb70fa8f2867346e011ee684c",
+      "docs/benchmarks/2026-10-04/dgx-router-rounding/prefix-after-fields.json": "c2d0abfe567af36f46b8c488ac2f85e9d2e84d81cb7cfab5c3faacb258b41a59",
+      "docs/benchmarks/2026-10-04/dgx-router-rounding/prefix-after-output.json": "807032bacad0c16689f5151ab1e9c92b1b8e68e0861911edbf0235dd0489ba79"
+    }
+  },
+  "128k-after": {
+    "metadata_receipt": "evidence/native-router-128k-capture-r1/metadata-r3/read-receipt.json",
+    "metadata_files_verified": 20,
+    "files": {
+      "docs/benchmarks/2026-10-04/dgx-router-rounding/128k-after.json": "ddf74e15aea510e986579b6a008e8dde73ad862b7a3e05fc92b1a207d258dded",
+      "docs/benchmarks/2026-10-04/dgx-router-rounding/128k-after-fields.json": "986ec5a64150c50c3611d7d461c069977a2a9af14ea045b4e985bc8023e77ee7",
+      "docs/benchmarks/2026-10-04/dgx-router-rounding/128k-after-output.json": "dfa7bb8f14bf661d16dc18234d24b4467257231c235e9980b17f68c2f009bfd7"
+    }
+  },
+  "128k-control": {
+    "metadata_receipt": "evidence/native-router-128k-parity-r1/metadata-r3/read-receipt.json",
+    "metadata_files_verified": 15,
+    "files": {
+      "docs/benchmarks/2026-10-04/dgx-router-rounding/128k-control.json": "5851da26989fcc46944ee1d5c0d5ee38270572ed58fcaa37bcd9ae8b93a13197",
+      "docs/benchmarks/2026-10-04/dgx-router-rounding/128k-times.json": "1af125f8c61549944e12928a5ce37a6b451781e004a1507baded503f791aa3fe",
+      "docs/benchmarks/2026-10-04/dgx-router-rounding/128k-control-output.json": "2a0673d6722c9d249a796b4e0a463276a55aedb5d6f456b3b2be23f993597a06"
+    }
+  },
+  "collection": {
+    "metadata_receipt": "evidence/native-router-collection-r2/metadata-r4/read-receipt.json",
+    "metadata_files_verified": 2,
+    "files": {
+      "docs/benchmarks/2026-10-04/dgx-router-rounding/collection.json": "6c4ed3ef4432c896973d1de0ac8c43781fe98facc8cf856b2ad34134c152faec",
+      "docs/benchmarks/2026-10-04/dgx-router-rounding/postflight.json": "b5cdf2767e001ba7a3ddaf55b642c7375047b281b84226b6b218c4773d407871"
+    }
+  },
+  "initial-collection-failure": {
+    "metadata_receipt": "evidence/native-router-collection-r1/metadata-r1/read-receipt.json",
+    "metadata_files_verified": 1,
+    "files": {
+      "docs/benchmarks/2026-10-04/dgx-router-rounding/initial-collection-failure.json": "b0ed8c04ee67752462e299daed609be11071a7003aeae7b5f3a031aa809f7186"
+    }
+  },
+  "local_verification_artifacts": {
+    "metadata_files_verified": null,
+    "metadata_receipt": null,
+    "files": {
+      "docs/benchmarks/2026-10-04/dgx-router-rounding/archive-members.json": "93c18b6942011bd947c42c94e31703ef8f85df3dbe07ab29522f790269dd21b7",
+      "docs/benchmarks/2026-10-04/dgx-router-rounding/archive-download.json": "77a26f06aa7b68793e010d146d4c1a3d5d182f05173f24d64735ea41c60b549d",
+      "docs/benchmarks/2026-10-04/dgx-router-rounding/helper-boundary.json": "1625dd2a90ae24734132d43df3f0806023767ffb30d26c6fe7d08126f0311a40",
+      "docs/benchmarks/2026-10-04/dgx-router-rounding/helper-stream.json": "b4ee19cfb7d4716b96a2c9df697ab65a980f000b52af2b5d7d764886edf1acf6",
+      "docs/benchmarks/2026-10-04/dgx-router-rounding/initial-collection-failure.json": "b0ed8c04ee67752462e299daed609be11071a7003aeae7b5f3a031aa809f7186",
+      "docs/benchmarks/2026-10-04/dgx-router-rounding/collection.json": "6c4ed3ef4432c896973d1de0ac8c43781fe98facc8cf856b2ad34134c152faec",
+      "docs/benchmarks/2026-10-04/dgx-router-rounding/postflight.json": "b5cdf2767e001ba7a3ddaf55b642c7375047b281b84226b6b218c4773d407871",
+      "docs/benchmarks/2026-10-04/dgx-router-rounding/execution-audit.json": "66cae2e505ecc9e20bb3357cead932f93d4bea555de472bc19a67d6d881ec882"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "gguf-numeric.jsonl": {
+    "cases": 20,
+    "maximum_state_tolerance_ratio": 0.0015979481,
+    "maximum_output_tolerance_ratio": 0.255623722
+  },
+  "tensorfold-numeric.jsonl": {
+    "cases": 20,
+    "maximum_state_tolerance_ratio": 0.0015458437,
+    "maximum_output_tolerance_ratio": 0.464468184
+  }
+}

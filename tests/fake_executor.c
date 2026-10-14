@@ -1,6 +1,12 @@
 /* SPDX-License-Identifier: MIT */
 /* Synthetic transport/lifetime fixture. No weights, neural computation or GPU. */
 #include "lie/executor.h"
+#include "lie/preparation.h"
+lie_status lie_model_preparation(lie_model *m, lie_preparation_api *out, lie_error *e) {
+    (void)m; (void)out; (void)e;
+    /* Synchronous provider until the prepared-row binding is qualified. */
+    return LIE_UNSUPPORTED;
+}
 #include "lie/mtp.h"
 #include "lie/vision.h"
 #include "lie/state.h"
@@ -17,6 +23,9 @@
 #include <string.h>
 #include <time.h>
 struct lie_model { pthread_t owner; unsigned context, chunk, sequences, width; bool failed, mtp; uint64_t domain; uint32_t drafts, predictor; bool mtp_state; unsigned vision; bool vision_state;
+  bool reasoning_suffix;
+  bool reasoning_alternative, reasoning_mismatch;
+  lie_reasoning_format reasoning_format;
   lie_steering_bank *steering_bank;
   lie_steering_settings steering_defaults;
 };
@@ -38,6 +47,14 @@ struct lie_sequence {
 };
 static pthread_mutex_t gate=PTHREAD_MUTEX_INITIALIZER;
 static pthread_cond_t condition=PTHREAD_COND_INITIALIZER;
+static lie_generation_options last_generation;
+lie_generation_options fake_generation_snapshot(void) {
+  pthread_mutex_lock(&gate);lie_generation_options o=last_generation;pthread_mutex_unlock(&gate);return o;
+}
+static fake_constraints last_constraints;
+fake_constraints fake_constraints_snapshot(void) {
+  pthread_mutex_lock(&gate);fake_constraints o=last_constraints;pthread_mutex_unlock(&gate);return o;
+}
 static bool held, entered;
 static fake_phase held_phase;
 static atomic_uint prefill_calls, decode_calls, text_calls, create_calls, close_calls, batch_calls, capture_calls, restore_calls, state_fault;
@@ -47,6 +64,8 @@ static atomic_uint steering_fault;
 void fake_steering_fault(unsigned value){atomic_store(&steering_fault,value);}
 static atomic_bool merge_tokenizer;
 void fake_tokenizer_merge(bool enabled){atomic_store(&merge_tokenizer,enabled);}
+static atomic_bool control_tokenizer;
+void fake_tokenizer_controls(bool enabled){atomic_store(&control_tokenizer,enabled);}
 void fake_state_padding(unsigned bytes){atomic_store(&state_padding,bytes);}
 void fake_state_fault(unsigned value){atomic_store(&state_fault,value);}
 static const char *reasoning_outputs[] = {
@@ -79,6 +98,7 @@ void fake_barrier_arm(void) { fake_barrier_arm_phase(FAKE_DECODE); }
 void fake_barrier_wait(void) { pthread_mutex_lock(&gate); while (!entered) pthread_cond_wait(&condition,&gate); pthread_mutex_unlock(&gate); }
 void fake_barrier_release(void) { pthread_mutex_lock(&gate); held=false; pthread_cond_broadcast(&condition); pthread_mutex_unlock(&gate); }
 void fake_calls_reset(void) {
+    pthread_mutex_lock(&gate);memset(&last_constraints,0,sizeof(last_constraints));pthread_mutex_unlock(&gate);
     atomic_store(&steering_fault,0);
     atomic_store(&capture_calls,0);atomic_store(&restore_calls,0);atomic_store(&state_fault,0);
     atomic_store(&prefill_calls,0); atomic_store(&decode_calls,0); atomic_store(&text_calls,0);
@@ -119,10 +139,24 @@ lie_status lie_model_state_identity(lie_model *m,lie_state_identity *id,uint64_t
     id->bytes[21]^=(unsigned char)m->vision;*domain=m->domain;return LIE_OK;
 }
 lie_status lie_gufo_open(const char *path, const lie_model_options *o, lie_model **out, lie_error *e) {
-    if ((strcmp(path,":fixture:")&&strcmp(path,":fixture-prefill-limit:")) || o->abi_version!=LIE_EXECUTOR_ABI) return error(e,LIE_INVALID,"fixture_path_required");
+    if ((strcmp(path,":fixture:")&&strcmp(path,":fixture-prefill-limit:")&&strcmp(path,":fixture-reasoning-suffix:")&&
+         strcmp(path,":fixture-reasoning-alt:")&&strcmp(path,":fixture-reasoning-none:")&&
+         strcmp(path,":fixture-reasoning-invalid:")&&strcmp(path,":fixture-reasoning-mismatch:")) ||
+        o->abi_version!=LIE_EXECUTOR_ABI) return error(e,LIE_INVALID,"fixture_path_required");
     lie_model *m=calloc(1,sizeof(*m)); assert(m);
     m->domain=atomic_fetch_add(&domain_counter,1);m->owner=pthread_self(); m->width=1; m->context=o->context_tokens; m->chunk=o->prefill_chunk_tokens;
     if(!strcmp(path,":fixture-prefill-limit:")&&m->chunk>8)m->chunk=8;
+    m->reasoning_suffix = !strcmp(path, ":fixture-reasoning-suffix:");
+    m->reasoning_alternative = !strcmp(path, ":fixture-reasoning-alt:");
+    m->reasoning_mismatch = !strcmp(path, ":fixture-reasoning-mismatch:");
+    lie_reasoning_format_init(&m->reasoning_format);
+    m->reasoning_format.supported = 1;
+    strcpy(m->reasoning_format.open_text, m->reasoning_alternative ? "[[reason]]\n" : "<think>\n");
+    strcpy(m->reasoning_format.close_marker, m->reasoning_alternative ? "[[/reason]]" : "</think>");
+    strcpy(m->reasoning_format.close_text, m->reasoning_alternative ? "\n[[/reason]]\n\n" :
+        m->reasoning_suffix ? "\n</think>\n\n" : "</think>");
+    if(!strcmp(path, ":fixture-reasoning-none:"))lie_reasoning_format_init(&m->reasoning_format);
+    if(!strcmp(path, ":fixture-reasoning-invalid:"))m->reasoning_format.supported = 2;
     *out=m; return LIE_OK;
 }
 lie_status lie_model_get_info(lie_model *m, lie_model_info *out, lie_error *e) {
@@ -143,6 +177,14 @@ lie_status lie_model_kernel_plan_snapshot(lie_model *m,
 lie_status lie_model_close(lie_model **m, lie_error *e) { (void)e; owner(*m); assert(!(*m)->sequences); lie_steering_bank_release(&(*m)->steering_bank); free(*m); *m=NULL; return LIE_OK; }
 lie_status lie_model_chat_tokens(lie_model *m, const lie_chat_message *messages, size_t count, int32_t *out, size_t capacity, size_t *required, lie_error *e) {
     owner(m); assert(count && !m->failed);
+    if(atomic_load(&control_tokenizer)){
+        /* Explicit synthetic framing arm, never a production template rule. */
+        if(count==2&&messages[0].role==LIE_CHAT_SYSTEM&&
+           !strcmp(messages[0].content,"FIXTURE-CONTROL-FRAME"))
+            return lie_model_tokenize(m,messages[1].content,messages[1].bytes,out,capacity,required,e);
+        return lie_model_tokenize_literal(m,messages[count-1].content,
+            messages[count-1].bytes,out,capacity,required,e);
+    }
     const char *text=messages[count-1].content;
     int mode=!strcmp(text,"FAULT")?2:!strcmp(text,"LONG-A")?3:!strcmp(text,"LONG-B")?4:
              !strcmp(text,"CONTROL")?10:!strcmp(text,"EMPTY")?6:!strcmp(text,"PREFILL-FAULT")?7:!strcmp(text,"SLOW-PREFILL")?8:
@@ -154,8 +196,14 @@ lie_status lie_model_chat_tokens(lie_model *m, const lie_chat_message *messages,
     for (size_t i=0;i<sizeof(tool_modes)/sizeof(*tool_modes);++i) if (!strcmp(text,tool_modes[i])) mode=100+(int)i;
     if(!strcmp(text,"TOOL-TWICE"))mode=108;
     if(!strcmp(text,"TOOL-JSON"))mode=109;
+    if(!strcmp(text,"TOOL-ABSENT"))mode=121;
     if(!strcmp(text,"TOKEN-LOOP"))mode=114;
     if(!strcmp(text,"REASONING-CLOSED-EMPTY"))mode=115;
+    if(!strcmp(text,"REASONING-WHITESPACE"))mode=116;
+    if(!strcmp(text,"REASONING-WHITESPACE-TEXT"))mode=117;
+    if(!strcmp(text,"WHITESPACE"))mode=118;
+    if(!strcmp(text,"WHITESPACE-STOP"))mode=119;
+    if(!strcmp(text,"REASONING-UTF8-SPACE"))mode=120;
     const char *reasoning_modes[] = {"REASONING", "REASONING-TOOL",
                                      "REASONING-UNCLOSED", "REASONING-PARTIAL"};
     for (unsigned i = 0; i < 4; ++i)
@@ -196,13 +244,37 @@ lie_status lie_model_chat_tokens_ex(lie_model *m, const lie_chat_template *t, in
 }
 lie_status lie_model_tokenize(lie_model *m, const char *s, size_t n, int32_t *out, size_t cap, size_t *needed, lie_error *e) {
     owner(m);bool merged=atomic_load(&merge_tokenizer)&&n>=5&&s[0]=='a'&&s[1]=='b';
+    if(atomic_load(&control_tokenizer)){
+        size_t count=0;for(size_t i=0;i<n;++count){
+            if(i==0&&n>=8&&merged){if(count<cap)out[count]=500;i=2;continue;}
+            bool special=n-i>=5&&!memcmp(s+i,"<ctl>",5);
+            if(count<cap)out[count]=special?600:128+(unsigned char)s[i];
+            i+=special?5:1;
+        }
+        *needed=count;return count>cap?LIE_BUFFER_SMALL:LIE_OK;
+    }
     *needed=n-(merged?1:0);if(*needed>cap)return error(e,LIE_BUFFER_SMALL,"fixture_byte_bound");
     if(merged)out[0]=500;
     for(size_t i=merged?2:0;i<n;++i)out[i-(merged?1:0)]=128+(unsigned char)s[i];
     return LIE_OK;
 }
+lie_status lie_model_tokenize_literal(lie_model *m,const char *s,size_t n,int32_t *out,size_t cap,size_t *needed,lie_error *e){
+    owner(m);*needed=n;if(n>cap)return error(e,LIE_BUFFER_SMALL,"fixture_literal_bound");
+    for(size_t i=0;i<n;++i)out[i]=128+(unsigned char)s[i];
+    return LIE_OK;
+}
+lie_status lie_model_token_is_control(lie_model *m,int32_t token,uint32_t *out,lie_error *e){
+    owner(m);if(!out||token<0||token>=2048)return error(e,LIE_INVALID,"invalid fixture control token");
+    *out=token==600||token==2047;return LIE_OK;
+}
+lie_status lie_model_token_is_stop(lie_model *m, int32_t token, uint32_t *out, lie_error *e) {
+    owner(m);
+    if(!out || token < 0 || token >= 2048)return error(e,LIE_INVALID,"invalid fixture token");
+    *out = token == 2047; return LIE_OK;
+}
 lie_status lie_model_token_text(lie_model *m, int32_t token, char *out, size_t capacity, size_t *required, lie_error *e) {
     owner(m); assert(!m->failed); atomic_fetch_add(&text_calls,1);
+    if(token==600){*required=5;if(capacity<5)return LIE_BUFFER_SMALL;memcpy(out,"<ctl>",5);return LIE_OK;}
     if (token==1010 || token==1011) {
         *required=capacity+1;
         if (token==1010) { out[0]='X'; return LIE_OK; } /* Invalid claimed size, not an actual overrun. */
@@ -246,8 +318,9 @@ static lie_status fixture_prefill(lie_sequence *s, const int32_t *tokens, size_t
     s->mode=tokens[0];
     /* Deliberate malformed-output fixtures also bypass a configured grammar,
      * so the core's final required-tool/schema checks are exercised. */
-    if (s->mode == 112 || s->mode == 113)
+    if (s->mode == 112 || s->mode == 113 || s->mode == 121)
       s->constrained_output = NULL;
+    if (s->mode == 121) s->mode = 0; /* Explicit faulty provider: plain output despite required tool. */
     if (s->mode==8) { struct timespec t={0,500000000}; nanosleep(&t,NULL); }
     if (atomic_load(&s->cancelled)) return LIE_CANCELLED;
     if (s->mode==PREFILL_REFUSAL) return error(e,LIE_INVALID,"synthetic_prefill_refusal");
@@ -265,7 +338,12 @@ static lie_status fixture_decode(lie_sequence *s, lie_decode_result *out, lie_er
       s->prompt[s->position++] = s->forced_token;
       *out = (lie_decode_result){s->forced_token, 1, 0, s->position};
       /* Synthetic model continuation after a real accepted close marker. */
-      if (s->forced_token == 128 + '>') {
+      size_t close_bytes = strlen(s->model->reasoning_format.close_marker);
+      bool closed = close_bytes && s->position >= close_bytes;
+      for(size_t k = 0; closed && k < close_bytes; ++k)
+        closed = s->prompt[s->position - close_bytes + k] ==
+                 128 + (unsigned char)s->model->reasoning_format.close_marker[k];
+      if (closed) {
         s->constrained_output = s->constrained_output && strstr(s->constrained_output, "{\"ok\":true}")
             ? "{\"ok\":true}" : "Budget answer.";
         s->step = 0;
@@ -293,8 +371,15 @@ static lie_status fixture_decode(lie_sequence *s, lie_decode_result *out, lie_er
       }
       return LIE_OK;
     }
-    if (s->mode >= 110 && s->mode <= 115) {
-      const char *text = s->mode==115?"Done.</think>":reasoning_outputs[s->mode - 110];
+    if (s->mode >= 110 && s->mode <= 120) {
+      const char *text = s->mode==110 && s->model->reasoning_alternative
+        ? "Check </think> literally.[[/reason]]Final answer."
+        : s->mode==115?"Done.</think>":
+        s->mode==116?"Done.</think>\n\t \r\n":
+        s->mode==117?"Done.</think> \nFinal":
+        s->mode==118?" \t\n\v\f\r":
+        s->mode==119?" \tSTOPignored":
+        s->mode==120?"Done.</think>\xc2\xa0":reasoning_outputs[s->mode - 110];
       bool done = s->step == strlen(text);
       *out = (lie_decode_result){.stop = done, .position = s->position};
       if (!done) {
@@ -388,6 +473,9 @@ lie_status lie_sequence_configure(lie_sequence *s,const lie_generation_options *
     (void)e; owner(s->model); assert(!s->position);
     /* Internal synthetic submissions historically use an all-zero request. */
     assert(!o->abi_version || (o->abi_version==LIE_GENERATION_ABI && o->struct_bytes==sizeof(*o)));
+    assert(lie_penalty_options_valid(&o->penalties));
+    pthread_mutex_lock(&gate);last_generation=*o;last_generation.logit_bias=NULL;
+    last_generation.logit_bias_count=0;pthread_mutex_unlock(&gate);
     for (size_t i = 0; i < o->logit_bias_count; ++i) {
       if (o->logit_bias[i].token >= 2048)
         return LIE_INVALID;
@@ -401,12 +489,24 @@ lie_status lie_sequence_constrain(lie_sequence *s,
   (void)e;
   owner(s->model);
   assert(!s->position);
+  pthread_mutex_lock(&gate);
+  ++last_constraints.calls;last_constraints.required=o->required;
+  last_constraints.parallel=o->parallel;last_constraints.tools=o->tool_count;
+  snprintf(last_constraints.first_name,sizeof(last_constraints.first_name),"%s",
+      o->tool_count ? o->tools[0].name : "");
+  pthread_mutex_unlock(&gate);
   if (o->format != LIE_FORMAT_TEXT)
     s->constrained_output = "{\"ok\":true}";
   if (o->tool_count)
     s->constrained_output = "<tool_call>{\"name\":\"read\",\"arguments\":{"
                             "\"path\":\"fixture.txt\"}}</tool_call>";
   if (o->thinking && s->constrained_output) {
+    if (s->model->reasoning_alternative) {
+      s->constrained_output = o->tool_count
+        ? "Check </think> literally.[[/reason]]<tool_call>{\"name\":\"read\",\"arguments\":{\"path\":\"fixture.txt\"}}</tool_call>"
+        : "Check </think> literally.[[/reason]]{\"ok\":true}";
+      return LIE_OK;
+    }
     s->constrained_output =
         o->tool_count ? "Check "
                         "constraints.</"
@@ -416,11 +516,22 @@ lie_status lie_sequence_constrain(lie_sequence *s,
   }
   return LIE_OK;
 }
+lie_status lie_model_get_reasoning_format(lie_model *m, lie_reasoning_format *out,
+    lie_error *e) {
+  owner(m);
+  if (!out || out->abi_version != LIE_REASONING_FORMAT_ABI || out->struct_bytes != sizeof(*out))
+    return error(e, LIE_INVALID, "invalid fixture reasoning format");
+  *out = m->reasoning_format;
+  return LIE_OK;
+}
 lie_status lie_model_reasoning_close_tokens(lie_model *m, int32_t *p,
     size_t capacity, size_t *required, lie_error *e) {
-  owner(m); *required = 8;
-  if (capacity < 8) return error(e, LIE_BUFFER_SMALL, "fixture close capacity");
-  for (size_t i = 0; i < 8; ++i) p[i] = 128 + "</think>"[i];
+  owner(m);
+  if (!m->reasoning_format.close_text[0]) return LIE_UNSUPPORTED;
+  const char *close = m->reasoning_mismatch ? "<wrong>" : m->reasoning_format.close_text;
+  *required = strlen(close);
+  if (capacity < *required) return error(e, LIE_BUFFER_SMALL, "fixture close capacity");
+  for (size_t i = 0; i < *required; ++i) p[i] = 128 + close[i];
   return LIE_OK;
 }
 lie_status lie_sequence_force_next_token(lie_sequence *s, int32_t token, lie_error *e) {

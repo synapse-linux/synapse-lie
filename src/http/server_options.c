@@ -3,6 +3,7 @@
 #include "lie/cli_options.h"
 #include "lie/state.h"
 #include "lie/wire.h"
+#include "lie/penalties.h"
 #include <locale.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -20,6 +21,7 @@ int lie_http_server_options_parse(int argc, char **argv,
   setlocale(LC_ALL, "C");
   int port = 19879, management_port = 19880;
   const char *host = "127.0.0.1", *management_host = "127.0.0.1";
+  const char *debug_request_dir = NULL;
   bool debug_timings=false;
   bool diagnostics=false,debug_pipeline=false,debug_loops=false,debug_completions=false;
   bool config_check=false;
@@ -49,6 +51,18 @@ int lie_http_server_options_parse(int argc, char **argv,
   int timeout_ms = (int)(INFERENCE_TIMEOUT_NS / 1000000);
   for (int i = 1; i < argc; ++i) {
     const char *key = lie_cache_option_name(argv[i]);
+    int penalty_arg = lie_penalty_cli(
+        &generation_policy.penalties, &generation_policy.frequency_penalty,
+        &generation_policy.presence_penalty, key,
+        i + 1 < argc ? argv[i + 1] : NULL);
+    if (penalty_arg < 0) {
+      fprintf(stderr, "Invalid value for %s\n", key);
+      return 2;
+    }
+    if (penalty_arg) {
+      ++i;
+      continue;
+    }
     if (!strcmp(key, "--build-info")) {
       printf(
           "{\"build_id\":\"%s\",\"engine\":\"%s\",\"source_pin\":\"%s\","
@@ -73,7 +87,7 @@ int lie_http_server_options_parse(int argc, char **argv,
           "1..32768] [--prefill-capacity 1..32768] [--max-active 1..8] "
           "[--max-output-tokens N] [--thinking on|off] [--reasoning-budget N] [--request-timeout-ms "
           "N] [--debug-timings] [--diagnostics] [--debug-pipeline] [--debug-loops] [--debug-completions] "
-          "[--loop-detection off|report|stop] [--loop-max-period 256] "
+          "[--debug-request-dir PRIVATE-DIRECTORY] [--loop-detection off|report|stop] [--loop-max-period 256] "
           "[--loop-min-repeats 4] [--loop-min-tokens 128] [--response-store-ram-mb 256] "
           "[--response-store-records 128] [--response-store-ttl-seconds 3600] "
           "[--kv-cache-ram-mb 4096] "
@@ -118,6 +132,7 @@ int lie_http_server_options_parse(int argc, char **argv,
           "--debug-loops or --debug-pipeline prints the shared core observations. "
           "Explicit stop cancels the affected job after a completed decode burst; "
           "it never fabricates an answer or EOS. Repetitions can be legitimate.");
+      puts(lie_penalty_cli_help());
       return 0;
     }
     if (!strcmp(key, "--config-dir") || !strcmp(key, "--profile")) {
@@ -130,6 +145,12 @@ int lie_http_server_options_parse(int argc, char **argv,
     if(!strcmp(key,"--debug-loops")){debug_loops=true;continue;}
     if(!strcmp(key,"--diagnostics")){diagnostics=true;continue;}
     if(!strcmp(key,"--debug-pipeline")){diagnostics=true;debug_pipeline=true;debug_timings=true;continue;}
+    if (!strcmp(key, "--debug-request-dir")) {
+      if (i + 1 == argc || argv[i + 1][0] != '/')
+        return 2;
+      debug_request_dir = argv[++i];
+      continue;
+    }
     if (i + 1 == argc) {
       fputs("Missing option value\n", stderr);
       return 2;
@@ -301,6 +322,7 @@ int lie_http_server_options_parse(int argc, char **argv,
       .host = host,
       .management_host = management_host,
       .model_id = model_id,
+      .debug_request_dir = debug_request_dir,
       .debug_timings = debug_timings,
       .diagnostics = diagnostics,
       .debug_pipeline = debug_pipeline,

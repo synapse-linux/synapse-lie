@@ -1,0 +1,347 @@
+{
+  "schema": "synapse-lie.host-qualification.v1",
+  "classification": "HOST_NOT_INFERENCE",
+  "scope": "C17 immutable n-gram planning, bounded row I/O and transitional provider binding",
+  "created_at_utc": "2026-10-10T13:50:47.402420+00:00",
+  "host": "cachyos-x8664",
+  "branch": "feature/sampling-penalties",
+  "base_commit": "bda266a3f32bd2c8aa74779f271d6257092d645d",
+  "source_file_sha256": {
+    "CMakeLists.txt": "76169a4bfb1d98aa2fc8ee561a4d8c7057282364a45379cabf471faa0eeeff31",
+    "adapters/gufo-state/ngram-reader-edits.json": "a70d1510cbef3683f44acd172a60811368184a5c205a3651062c1042ee172c42",
+    "adapters/gufo_ngram.hpp": "55677c64f26eab9298ca929661c2554e0e2f58199c8a6f1573779ca837d1208a",
+    "cmake/gufo-runtime/CMakeLists.txt": "6c58651ffbbc9d6a531000fe8c37f3fa04ae43a1c29870af97c2a1d26acefd81",
+    "cmake/provider/Build.cmake": "de18e4a0cf7b1b92d868decbeb440db8d7582a4cd73acedc5015a3a79c987c10",
+    "cmake/provider/Reference.cmake": "a996ac120867ec9dd6deb6831c6fd4c41622450d5c248717080c48a35cd951df",
+    "cmake/provider/Source.cmake": "9024738f04b1cf08428539ced55c5ac4cc15eb8f3f40bfc9463c15d5059ceed3",
+    "cmake/provider/Verify.cmake": "0d1a44929f23c23e54fe2ae44257f1a57b6dc125a30c5eacb507ab9d4a379f3d",
+    "cmake/row-reader-oracle.cmake": "050e61e071f3aca89c478511d63e755716a2630119afec0eb673c8a0d32718f7",
+    "include/lie/qwen_ngram.h": "21d76729a0da3c684e58df22779919d9a1b014b8c78ca779c56372ab898a231f",
+    "include/lie/row_reader.h": "ff609ac8e8ee6a817928f6a2f2c052654006bc539cd1dbb8b741c761c8464269",
+    "include/lie/weight_decode.h": "556199b7efb3138801e1d31658d89e90a20599d75f15669c52e33cff0f2b9936",
+    "src/models/qwen_ngram.c": "6fdb1a135c9d8b63525a3aa9e18eeace986448945c0307ea7ebabcf34e6116ca",
+    "src/row_reader.c": "18739c556a59586350c745bd0cab589d864887f63292398f6290c0fe48445cf5",
+    "src/weight_decode.c": "c91fcdd51389340394df4526d3e14abbeb9ecc5cb814f14c83be58672693dfc4",
+    "tests/test_row_oracle.cpp": "9e1b5cd0bd7b6aac3857f22908dbee6388460ca5ad4c90a96338e459f438649a",
+    "tests/test_row_reader.c": "523e42b7e2aa8433ca3e1648d4ead36189f30df7341a0dd88a24b98f0a191684",
+    "third_party/gufo-NOTICE": "3a5290f53d4578ef3ccade41ca7d915505b84a70cb39c9c6f4dd272bdea87225"
+  },
+  "upstream": {
+    "repository": "https://github.com/gufo-org/gufo",
+    "base_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+    "independent_inventory_sha256": "8891dc1d32fdebbeba4a0fe13e3a13c5a9d7cdb95483c6b0edec7897a074db51",
+    "pristine_oracle_files": {
+      "src/core/gguf_reader.hpp": "7e86d8b011a27a5dd4dd517bf5d39f55f3498873dd7cb7e916f8483fceb86262",
+      "src/core/quant/ggml_dequant.cpp": "4e657ab6edb267bf3fe7e6759b40ef54026745888b1decb05bc1b31f941f27e1",
+      "src/core/quant/ggml_dequant.hpp": "3ebf894a14f18408e98b2077c82bb9358bf7fc2f25e48ed80c750e459e853f2c",
+      "src/models/qwen38_flash_next/config.hpp": "3ae68647743327dce8331ed63e62d6490ad2f5836d384094c1a7889400e46dab",
+      "src/models/qwen38_flash_next/ngram.cpp": "7f39b2ed99982301d9874fd850aebace7cc1ec3c601936c53e1d4f97a34cdf37",
+      "src/models/qwen38_flash_next/ngram.hpp": "806ea9ccc6c52406ed83944bffc6def3f777d71b33e94d863c9318a9ebf46ff3"
+    },
+    "source": "Independent pinned official source only; no DS4/sibling import"
+  },
+  "q2_numerical_recipe": {
+    "path": "adapters/gufo-state/qwen-q2-optimized-edits.json",
+    "sha256": "1bc25e0bd2af236f27ea1c2329617e788e21df12ceeae142ee1493e10c7c7afe",
+    "modified": false
+  },
+  "provider_input_inventory": [
+    "include/lie/prefill.h",
+    "include/lie/qwen_ngram.h",
+    "include/lie/row_reader.h",
+    "src/models/qwen_ngram.c",
+    "src/row_reader.c",
+    "adapters/gufo_ngram.hpp",
+    "adapters/gufo-state/ngram-reader-edits.json"
+  ],
+  "provider_input_inventory_mirrored": true,
+  "commands": [
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties",
+        "--target",
+        "test-row-reader",
+        "test-weight-decode",
+        "-j",
+        "2"
+      ],
+      "child_exit_code": 2,
+      "exit_code": 2,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 35.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 35.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 94.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 92.75
+      },
+      "elapsed_s": 1.12692064139992,
+      "evidence": "evidence/ngram-reader-host-20261010/build-01",
+      "log_sha256": "1dc6b4ea64916ac15c5d467adadcd0bf4fb696f9958b21a5fdda51e2c6ed8587",
+      "plan_sha256": "7ca4eaa985c67e971373c91c9773f31f9c0dd2b2e1c0395cd2ed772ee3a8e6de"
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties",
+        "--target",
+        "test-row-reader",
+        "test-weight-decode",
+        "-j",
+        "2"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 35.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 35.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 92.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 93.625
+      },
+      "elapsed_s": 1.059225588105619,
+      "evidence": "evidence/ngram-reader-host-20261010/build-02",
+      "log_sha256": "8b752aae11575919d86e4da2c6301aae9bd415a45dcb41056509a7633a48a9f1",
+      "plan_sha256": "7ca4eaa985c67e971373c91c9773f31f9c0dd2b2e1c0395cd2ed772ee3a8e6de"
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties",
+        "--target",
+        "test-row-pristine-oracle",
+        "test-row-bound-oracle",
+        "-j",
+        "2"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 33.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 33.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 49.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 71.0
+      },
+      "elapsed_s": 3.1496479818597436,
+      "evidence": "evidence/ngram-reader-host-20261010/build-03",
+      "log_sha256": "5b8ffd2c79d66d9c3823366bb2c7edd9b3e95bd9d296ce5bccd36d174192b696",
+      "plan_sha256": "7177c9b224c79ecf69097d95e3c768afb6cf2cd7d3ba419e38c14dea559e8501"
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties",
+        "--target",
+        "test-row-reader",
+        "test-row-pristine-oracle",
+        "test-row-bound-oracle",
+        "test-weight-decode",
+        "test-core-events",
+        "test-core-prefill",
+        "test-inference",
+        "test-sequence-policy",
+        "-j",
+        "2"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 33.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 49.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 76.375
+      },
+      "elapsed_s": 8.249874463304877,
+      "evidence": "evidence/ngram-reader-host-20261010/build-04",
+      "log_sha256": "64147577e1f100c7d97968c355e04c11b332b37bf29895c7bd6cb3af162690ba",
+      "plan_sha256": "45d0e0326ede84ab394670e8d17fce4c5efed741f132ddd0c601a2353bc4e711"
+    },
+    {
+      "argv": [
+        "cmake",
+        "-S",
+        ".",
+        "-B",
+        "build-penalties"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 35.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 35.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 92.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 93.625
+      },
+      "elapsed_s": 1.056824247352779,
+      "evidence": "evidence/ngram-reader-host-20261010/configure-01",
+      "log_sha256": "d06becb78c794dfec14fbec0ed937aa18e1aecfab057ac8990c136399b8ed5d1",
+      "plan_sha256": "e928e722e70f4096740cfd32b082156d19cf53a7276d3ab9daace40474039e80"
+    },
+    {
+      "argv": [
+        "cmake",
+        "-S",
+        ".",
+        "-B",
+        "build-penalties",
+        "-DLIE_ROW_READER_ORACLE=ON"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 34.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 34.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 50.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 81.125
+      },
+      "elapsed_s": 5.292063609696925,
+      "evidence": "evidence/ngram-reader-host-20261010/configure-02",
+      "log_sha256": "a21146ddf736c59426541706f6f39023f1b36d6a5bc0295395bfc7474add9ff9",
+      "plan_sha256": "bcc53c7eb898fafaf85e7f4b3ea974d5065d22bf6965737178102716659636f0"
+    },
+    {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build-penalties",
+        "-R",
+        "^(core-row-reader-reactive|c17-weight-decode-contract)$",
+        "--output-on-failure"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 35.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 35.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 94.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 93.875
+      },
+      "elapsed_s": 1.1272142678499222,
+      "evidence": "evidence/ngram-reader-host-20261010/test-01",
+      "log_sha256": "a8e05a84a030525bcba8ddd5dbfd1d0aef8ccca88d7ebdcdf2b52c4189993f00",
+      "plan_sha256": "ad2e6d564a62f083e8244d58cf775028366358d6e13206320fbf0ac82c7845b2"
+    },
+    {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build-penalties",
+        "-R",
+        "^c17-row-(pristine|bound)-oracle$",
+        "-V"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 33.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 33.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 47.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 53.25
+      },
+      "elapsed_s": 1.1293418388813734,
+      "evidence": "evidence/ngram-reader-host-20261010/test-02",
+      "log_sha256": "e9f972e149b17355387a6302d879d2b06b88d1948b485da8d0217f7915d7c567",
+      "plan_sha256": "c2a507cae42d6b99cb7ecfcb1375a789380739d8b6693e7cadc17539de436644"
+    },
+    {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build-penalties",
+        "-R",
+        "^(core-row-reader-reactive|c17-row-(pristine|bound)-oracle|c17-weight-decode-contract|core-semantic-events|core-prefill-runtime|inference-reactive-contract|sequence-policy-frontiers)$",
+        "-V"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 35.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 35.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 47.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 57.25
+      },
+      "elapsed_s": 7.136709555052221,
+      "evidence": "evidence/ngram-reader-host-20261010/test-03",
+      "log_sha256": "f0d64f103fed12db983bcefeb3197970bb7208d1be71923f4c3c54fb2ce1a103",
+      "plan_sha256": "5091bd25bac041cb19aed1769504bb1e420058b8b868e2afc74549f8bbe9adb5"
+    }
+  ],
+  "qualification": {
+    "focused_ctest_pass": 8,
+    "asan": true,
+    "ubsan": true,
+    "leak_sanitizer": true,
+    "physical_row_ids_compared": 666144,
+    "bf16_patterns": 65536,
+    "iq4_nl_scale_patterns": 65536,
+    "iq4_nl_codes_per_scale": 16,
+    "exact": "byte-exact F32 and physical rows against pristine; ON binding and original OFF control",
+    "lifetime_cases": [
+      "one held read while unrelated ticket completes",
+      "demand priority over queued prefetch",
+      "prefetch leaves demand admission capacity",
+      "borrow retained during cancellation",
+      "queued cancellation leaves output unchanged",
+      "exactly-once collection and stale/foreign tickets",
+      "deduplication and warm cache with no extra I/O wake",
+      "EIO, EINTR and short buffered reads",
+      "allocation and partial thread creation failure cleanup",
+      "shutdown joins owned readers before retiring borrow",
+      "required direct I/O unaligned EOF row",
+      "private file handle remains valid after caller closes original descriptor"
+    ],
+    "core_controls": [
+      "sequence frontiers",
+      "semantic events",
+      "runtime prefill chunk control",
+      "reactive inference fixture"
+    ]
+  },
+  "initial_failures": [
+    {
+      "scope": "build-01",
+      "exit_code": 2,
+      "cause": "New C source had misleading-indentation warnings rejected by -Werror; formatting corrected; failure log retained."
+    },
+    {
+      "scope": "receipt-generation-first-attempt",
+      "exit_code": 1,
+      "cause": "Audit helper expected a different CTest success-summary spelling. No test rerun or product change; the retained exit0 and all eight individual pass lines were checked."
+    }
+  ],
+  "thermal": {
+    "cpu_limit_c": 100,
+    "peak_cpu_c": 93.875,
+    "guard_stops": []
+  },
+  "limits": [
+    "CPU synthetic byte preparation only; no original model or CPU model forward",
+    "No GPU run, remote build, model hashing/conversion or performance claim",
+    "Compatibility WaitRead remains blocking; actual core/GPU pending-ready bridge and next-chunk submission remain open",
+    "Sequence restore/chunk/model identity and GPU buffer lifetime are not provided by reader tickets alone",
+    "C2 optimized-provider divergence remains open",
+    "Full provider/consumer HIP rebuild and model qualification pending; build identity now requires row selection and owned input hashes",
+    "Frozen Terminal Bench Mini r9 and its harness are unchanged"
+  ],
+  "binaries": {
+    "test-row-reader": "a3b2b01d8841c79ea61ffb9e77d9aebf6d23937dc9a3b6010e7d1de68552fcdc",
+    "test-row-pristine-oracle": "459cddd14e2e076467a7572eabe2b9890d18c88f6aef61a8c4ec8010c1ef4b4f",
+    "test-row-bound-oracle": "5ad732a8da74a80be75c92926dcbb7997ab7a6a287887b5b6173e667bf76b1a7",
+    "test-weight-decode": "5b2c0ee5bb34f5f133baf4cf63e58537fd3b8b23a02a1dd3f0f05ac18b2b19ee",
+    "test-core-events": "a71d79ccf995f95eeaa46e37ae810863d1a1c5e4cd86d7689d6458559f863a40",
+    "test-core-prefill": "5cec63f538ee33edb0ffc2beb601a1d9b9ebf44f6b5f72b3a75ac3592c385591",
+    "test-inference": "108f6492eeedfb2cb7930da791bbce40dc28848407c80ef7f63d8048c1cd02e7",
+    "test-sequence-policy": "88d63a491c6af0fb8c6759f2f5c7374ca4f5583db5854d0e23cf80ac927c6190"
+  }
+}

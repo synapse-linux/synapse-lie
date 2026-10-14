@@ -1,0 +1,150 @@
+{
+  "schema": "synapse-lie.sp03-review.v1",
+  "windows": {
+    "r1": {
+      "exit_code": 125,
+      "artifact_checks": {},
+      "binary_sha256": null,
+      "model_unchanged": true
+    },
+    "r2": {
+      "exit_code": 0,
+      "artifact_checks": {
+        "packed-8k.jsonl": {
+          "sha256_ok": true,
+          "bytes_ok": true
+        },
+        "operator-window/command.log": {
+          "sha256_ok": true,
+          "bytes_ok": true
+        }
+      },
+      "binary_sha256": "0b44dbf0afb349f870f02a4d4e98e6380b885a74e83535ee8a1f43f6ecad3a8f",
+      "model_unchanged": true
+    },
+    "r3": {
+      "exit_code": 0,
+      "artifact_checks": {
+        "raw-8k.jsonl": {
+          "sha256_ok": true,
+          "bytes_ok": true
+        }
+      },
+      "binary_sha256": "0b44dbf0afb349f870f02a4d4e98e6380b885a74e83535ee8a1f43f6ecad3a8f",
+      "model_unchanged": true
+    },
+    "r4": {
+      "exit_code": 0,
+      "artifact_checks": {
+        "profile-raw.jsonl": {
+          "sha256_ok": true,
+          "bytes_ok": true
+        },
+        "profile-raw.sqlite": {
+          "sha256_ok": true,
+          "bytes_ok": true
+        },
+        "profile-raw.nsys-rep": {
+          "sha256_ok": true,
+          "bytes_ok": true
+        },
+        "profile-packed.jsonl": {
+          "sha256_ok": true,
+          "bytes_ok": true
+        },
+        "profile-packed.sqlite": {
+          "sha256_ok": true,
+          "bytes_ok": true
+        },
+        "profile-packed.nsys-rep": {
+          "sha256_ok": true,
+          "bytes_ok": true
+        }
+      },
+      "binary_sha256": "0b44dbf0afb349f870f02a4d4e98e6380b885a74e83535ee8a1f43f6ecad3a8f",
+      "model_unchanged": true
+    }
+  },
+  "operator_fixed_route": {
+    "raw_ms": 1.68443,
+    "packed_ms": 0.973352,
+    "improvement_percent": 42.214755139720864,
+    "bitwise_agreement": true
+  },
+  "model_gate_up_gpu": {
+    "raw_ms": 6375.815818,
+    "packed_ms": 3532.101801,
+    "calls_each": 192,
+    "improvement_percent": 44.60157097028614,
+    "raw_registers": 127,
+    "packed_registers": 121
+  },
+  "trials": {
+    "r2-packed": {
+      "prefill_s": 19.20535086,
+      "prefill_tps": 426.547792,
+      "decode_tps": 7.282506,
+      "tokens": [
+        44123,
+        26355,
+        26355,
+        44123,
+        111080,
+        26355,
+        111080,
+        111080
+      ],
+      "packed_dispatch": {
+        "direct_enqueues": 192,
+        "capture_enqueues": 0
+      }
+    },
+    "r3-raw": {
+      "prefill_s": 12.517341401,
+      "prefill_tps": 654.452071,
+      "decode_tps": 7.774958,
+      "tokens": [
+        44123,
+        26355,
+        26355,
+        44123,
+        111080,
+        26355,
+        111080,
+        111080
+      ],
+      "packed_dispatch": {
+        "direct_enqueues": 0,
+        "capture_enqueues": 0
+      }
+    },
+    "r4-raw": {
+      "prefill_s": 12.561156823,
+      "prefill_tps": 652.169232,
+      "decode_tps": 0.0,
+      "tokens": [
+        44123
+      ],
+      "packed_dispatch": {
+        "direct_enqueues": 0,
+        "capture_enqueues": 0
+      }
+    },
+    "r4-packed": {
+      "prefill_s": 9.764794216,
+      "prefill_tps": 838.93217,
+      "decode_tps": 0.0,
+      "tokens": [
+        44123
+      ],
+      "packed_dispatch": {
+        "direct_enqueues": 192,
+        "capture_enqueues": 0
+      }
+    }
+  },
+  "cold_packed_result_unexplained": true,
+  "extra_device_sidecar_bytes": 20761804800,
+  "independent_postflight_scans": 2,
+  "lease_released": true
+}

@@ -16,6 +16,14 @@ int main() {
   config.temperature = 1;
   SamplerState random(config);
   assert(random.Distribution(logits).probability(0) > .999);
+  config.top_p=0;config.logit_bias.clear();config.min_keep=1;
+  SamplerState zero(config);
+  assert(zero.Distribution(logits).probability(1)==1 && zero.Sample(logits)==1);
+  config.min_keep=2;
+  SamplerState zero_two(config);
+  assert(zero_two.Distribution(logits).probability(1)>0 &&
+         zero_two.Distribution(logits).probability(0)>0 &&
+         zero_two.Distribution(logits).probability(2)==0);
   auto schema = gufo::json::parse(
       R"({"type":"object","properties":{"ok":{"type":"boolean","enum":[true]}},"required":["ok"],"additionalProperties":false})");
   auto grammar = JsonConstraint::Compile(schema, true);

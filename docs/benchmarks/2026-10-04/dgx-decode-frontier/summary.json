@@ -1,0 +1,135 @@
+{
+  "scope": "Saved read-only GPU observations of selected AR decode and committed recurrent state; not whole-output or performance acceptance",
+  "physical_prompt_tokens": 64,
+  "capacity_tokens": 262144,
+  "prefill_rows": 2048,
+  "kv_bits": 8,
+  "concurrency": 1,
+  "io_workers": 16,
+  "temperature": 1,
+  "top_k": 20,
+  "top_p": 0.95,
+  "seed": 1234,
+  "sampling": "host",
+  "observations": [
+    {
+      "attempt": "native-decode-followup-r2",
+      "position": 66,
+      "decode_step": 2,
+      "linear_layer": 0,
+      "exact_fields": 1513,
+      "computed_fields": 1513,
+      "all_fields_exact": true,
+      "state_elements": 786432,
+      "state_exact_elements": 786432,
+      "state_exact": true,
+      "state_max_abs": 0,
+      "state_rms": 0,
+      "logits_exact": true,
+      "logits_rms": 0.0,
+      "first_nonexact_gdn_field": null
+    },
+    {
+      "attempt": "native-decode-late-r1",
+      "position": 161,
+      "decode_step": 97,
+      "linear_layer": 0,
+      "exact_fields": 107,
+      "computed_fields": 1513,
+      "all_fields_exact": false,
+      "state_elements": 786432,
+      "state_exact_elements": 786432,
+      "state_exact": true,
+      "state_max_abs": 0,
+      "state_rms": 0,
+      "logits_exact": false,
+      "logits_rms": 0.0508238180908109,
+      "first_nonexact_gdn_field": "gdn-001-output.bf16"
+    },
+    {
+      "attempt": "native-gdn1-first-r1",
+      "position": 65,
+      "decode_step": 1,
+      "linear_layer": 1,
+      "exact_fields": 1513,
+      "computed_fields": 1513,
+      "all_fields_exact": true,
+      "state_elements": 786432,
+      "state_exact_elements": 786432,
+      "state_exact": true,
+      "state_max_abs": 0,
+      "state_rms": 0,
+      "logits_exact": true,
+      "logits_rms": 0.0,
+      "first_nonexact_gdn_field": null
+    },
+    {
+      "attempt": "native-gdn1-second-r1",
+      "position": 66,
+      "decode_step": 2,
+      "linear_layer": 1,
+      "exact_fields": 1513,
+      "computed_fields": 1513,
+      "all_fields_exact": true,
+      "state_elements": 786432,
+      "state_exact_elements": 786432,
+      "state_exact": true,
+      "state_max_abs": 0,
+      "state_rms": 0,
+      "logits_exact": true,
+      "logits_rms": 0.0,
+      "first_nonexact_gdn_field": null
+    },
+    {
+      "attempt": "native-gdn1-state-r1",
+      "position": 161,
+      "decode_step": 97,
+      "linear_layer": 1,
+      "exact_fields": 106,
+      "computed_fields": 1513,
+      "all_fields_exact": false,
+      "state_elements": 786432,
+      "state_exact_elements": 394826,
+      "state_exact": false,
+      "state_max_abs": 3.0562980100512505e-05,
+      "state_rms": 2.0323219808411e-07,
+      "logits_exact": false,
+      "logits_rms": 0.0508238180908109,
+      "first_nonexact_gdn_field": "gdn-001-output.bf16"
+    }
+  ],
+  "complete_output_quality_controller_exit": 125,
+  "complete_output_first_mismatch_ordinal": 97,
+  "production_runtime_files_unchanged": 179,
+  "reactive_contracts_preserved": true,
+  "reactive_speedup_established": false,
+  "native_performance_accepted": false,
+  "thermal": {
+    "native-decode-followup-r2": {
+      "gpu_peak_c": 54.0,
+      "acpi_peak_c": 60.7,
+      "minimum_gpu_firmware_margin_c": 26.0
+    },
+    "native-decode-late-r1": {
+      "gpu_peak_c": 64.0,
+      "acpi_peak_c": 62.3,
+      "minimum_gpu_firmware_margin_c": 38.0
+    },
+    "native-gdn1-state-r1": {
+      "gpu_peak_c": 63.0,
+      "acpi_peak_c": 61.1,
+      "minimum_gpu_firmware_margin_c": 40.0
+    },
+    "native-gdn1-first-r1": {
+      "gpu_peak_c": 51.0,
+      "acpi_peak_c": 60.9,
+      "minimum_gpu_firmware_margin_c": 22.0
+    },
+    "native-gdn1-second-r1": {
+      "gpu_peak_c": 54.0,
+      "acpi_peak_c": 60.4,
+      "minimum_gpu_firmware_margin_c": 24.0
+    }
+  },
+  "thermal_violations": []
+}

@@ -1,0 +1,169 @@
+{
+  "collector": {
+    "pid": 464589,
+    "start_ticks": 72650131,
+    "group": 464589,
+    "parent": 464588,
+    "state": "R"
+  },
+  "time_ns": 1791029967593587484,
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "owned_identities": [
+    {
+      "pid": 456595,
+      "start_ticks": 72575276,
+      "group": 456595,
+      "parent": 456594,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 459962,
+      "start_ticks": 72593328,
+      "group": 459962,
+      "parent": 459938,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 456698,
+      "start_ticks": 72575338,
+      "group": 456698,
+      "parent": 456674,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 464589,
+      "start_ticks": 72650131,
+      "group": 464589,
+      "parent": 464588,
+      "state": "R",
+      "absent": true
+    }
+  ],
+  "qualification": [
+    {
+      "path": "tensorfold-ar-controls-r1/result.json",
+      "exit_code": 0,
+      "container_exit_code": null,
+      "container_removed": null
+    },
+    {
+      "path": "tensorfold-ar-controls-r1/128k-c17-embedded/result.json",
+      "exit_code": 0,
+      "container_exit_code": 0,
+      "container_removed": true
+    },
+    {
+      "path": "tensorfold-ar-controls-r1/prose-c17-embedded/result.json",
+      "exit_code": 0,
+      "container_exit_code": 0,
+      "container_removed": true
+    }
+  ],
+  "capsules": [
+    {
+      "id": "83a3df4992267f92",
+      "files": 1182,
+      "unchanged": true
+    },
+    {
+      "id": "39d6a2b094e6993b",
+      "files": 1110,
+      "unchanged": true
+    }
+  ],
+  "original_speculative_records_verified": 61,
+  "binary_sha256": "451bcef7daec491d2d71818195ae72a416beeb4288102706219bce550b9069d0",
+  "reference_running": false,
+  "reference_preserved": true,
+  "gpu_free": true,
+  "lease_free": true,
+  "collector_absent": true,
+  "final_observation": {
+    "time_ns": 1791029967693956703,
+    "gpu_uuid": "GPU-3c776c03-84d7-ca7e-5851-643dbf837f3c",
+    "gpu_c": 42.0,
+    "gpu_utilization": 0,
+    "temperatures": [
+      {
+        "name": "acpitz",
+        "path": "/sys/class/hwmon/hwmon0/temp1_input",
+        "limit_c": 85.0,
+        "label": null,
+        "value_c": 44.8
+      },
+      {
+        "name": "acpitz",
+        "path": "/sys/class/hwmon/hwmon0/temp2_input",
+        "limit_c": 85.0,
+        "label": null,
+        "value_c": 42.3
+      },
+      {
+        "name": "acpitz",
+        "path": "/sys/class/hwmon/hwmon0/temp3_input",
+        "limit_c": 85.0,
+        "label": null,
+        "value_c": 42.7
+      },
+      {
+        "name": "acpitz",
+        "path": "/sys/class/hwmon/hwmon0/temp4_input",
+        "limit_c": 85.0,
+        "label": null,
+        "value_c": 42.4
+      },
+      {
+        "name": "acpitz",
+        "path": "/sys/class/hwmon/hwmon0/temp5_input",
+        "limit_c": 85.0,
+        "label": null,
+        "value_c": 43.2
+      },
+      {
+        "name": "acpitz",
+        "path": "/sys/class/hwmon/hwmon0/temp6_input",
+        "limit_c": 85.0,
+        "label": null,
+        "value_c": 44.8
+      },
+      {
+        "name": "acpitz",
+        "path": "/sys/class/hwmon/hwmon0/temp7_input",
+        "limit_c": 85.0,
+        "label": null,
+        "value_c": 43.8
+      },
+      {
+        "name": "nvme",
+        "path": "/sys/class/hwmon/hwmon1/temp1_input",
+        "limit_c": 82.85,
+        "label": "Composite",
+        "value_c": 42.85
+      },
+      {
+        "name": "nvme",
+        "path": "/sys/class/hwmon/hwmon1/temp2_input",
+        "limit_c": 85.0,
+        "label": "Sensor 1",
+        "value_c": 44.85
+      },
+      {
+        "name": "nvme",
+        "path": "/sys/class/hwmon/hwmon1/temp3_input",
+        "limit_c": 85.0,
+        "label": "Sensor 2",
+        "value_c": 42.85
+      }
+    ],
+    "clients": [],
+    "violations": [],
+    "available_bytes": 126652870656
+  }
+}

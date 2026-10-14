@@ -1,0 +1,51 @@
+{
+  "exit_code": 0,
+  "scope": "Python/nested controller syntax only; no GPU/model work",
+  "sources": [
+    {
+      "source": "tools/dgx-parity-remote.py",
+      "sha256": "5e403ab3fe3925d1728b36cdebe1489ebda9f2479882dd2846acc966ba9bf563",
+      "nested_programs": [
+        {
+          "line": 18,
+          "sha256": "bba840055f8425fd8a597a5591c9ece69f9e61be476fea3a6a39505b6370cfda"
+        }
+      ]
+    },
+    {
+      "source": "tools/tensorfold-v061/probe-hc-write-norm.py",
+      "sha256": "809a83fef978a2fb88a46ad0a967e711891bfa2b1f0f8f96559e500a1d56f176",
+      "nested_programs": []
+    },
+    {
+      "source": "tools/tensorfold-v061/run-hc-write-norm-qualification.py",
+      "sha256": "c807ed5a299aa789dd630b54a037c2466920b38d08fb6e4a4308013d27bbc6fb",
+      "nested_programs": [
+        {
+          "line": 125,
+          "sha256": "40c9f26574fbd40562a9727eac22c2e3ca6d95de9de5c282cac42c224ce83c52"
+        }
+      ]
+    },
+    {
+      "source": "tools/tensorfold-v061/run-hc-write-norm-state-logits.py",
+      "sha256": "5d85cd1b5a20befbfaad4a0080c3e2ada812f6b648515f3a6674d0f91642759b",
+      "nested_programs": [
+        {
+          "line": 93,
+          "sha256": "6b53883a5ea39ef98bef16bb5a2a2c163d554c64d7cd67390f63f5f7e04e7cfd"
+        }
+      ]
+    },
+    {
+      "source": "tools/tensorfold-v061/run-hc-write-norm-128k-parity.py",
+      "sha256": "96dd2ba92a74cee389c24063ff7b57e0a9275bd7c506a866c589f0609b93f663",
+      "nested_programs": []
+    },
+    {
+      "source": "tools/tensorfold-v061/collect-hc-write-norm.py",
+      "sha256": "5e090c978fa42d168b96d3ba0bf2e065670cb4ed1a0eb0d5ae2427aa3b8972a2",
+      "nested_programs": []
+    }
+  ]
+}

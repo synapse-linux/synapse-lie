@@ -4,6 +4,7 @@
 /.deps/
 __pycache__/
 *.pyc
+matplotlib-cache/
 /run/
 # Local audit data and downloaded research docs are kept, not published by default.
 /evidence/*

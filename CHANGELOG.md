@@ -7,6 +7,94 @@ stable release is declared. Detailed validation history is in
 
 ## Unreleased
 
+- Prepare one known prompt chunk ahead through the shared C17 owner. Reuse exact
+  physical-token/history plans, prioritize current peer demands and retire
+  cancelled reads safely. Preparation ABI 3 adds the optional lookahead callback;
+  speculative waits do not inflate the next chunk's measured prefill time.
+  CPU fixtures pass; original-model GPU parity and performance remain unqualified.
+- Connect Qwen row preparation to the shared C17 owner, with authoritative
+  sequence generations, exact physical-token checks and bounded I/O retirement.
+  Publish preparation bytes, memory and observed wait through the core, API,
+  Prometheus, readable logs and core bench. Rebuild providers and consumers
+  together. CPU checks pass; GPU qualification remains.
+- Fix provider verification's obsolete sampling inventory count (129 versus
+  135 inputs) and update its synthetic manifests and refusal controls.
+
+- Fix native monitor validation of unavailable loop gauges and newer completion
+  and prefill-shape counters. Use the registry's 64-family bound; keep malformed
+  values and unknown unavailable gauges rejected.
+
+- Add nonblocking preparation to the shared inference owner, with peer progress,
+  cancellation-safe I/O draining and explicit overlap timing. Throughput ABI 2
+  and diagnostics ABI 3 distinguish prepared phases from serial call service.
+  CPU controls pass; providers without this capability keep their synchronous path.
+
+- Refuse schemas containing decoded U+0000 before core admission and tool
+  grammar selection. The current semantic/history representation cannot retain
+  that value. Literal backslash-u0000 text remains valid; full length-aware
+  string/history support is still pending. No schema is silently rewritten.
+- Retain prepared n-gram rows in bounded C17 staging with sequence/frontier keys,
+  exact-row validation and cancellation-safe retirement. The private consumer
+  preserves the existing pinned executor address. CPU checks pass; original-model
+  qualification remains open. The owner now
+  consumes the overlap ledger for optional preparation capabilities; the
+  previously qualified Gufo binary retains its existing public PP/TG clocks.
+
+- Move n-gram row planning, compressed-row caching and bounded asynchronous file
+  reads into reusable C17 components. `LIE_C17_ROW_READER` defaults ON; OFF keeps
+  the original provider path. CPU parity and lifetime checks pass. Rebuild the
+  provider and consumers together; original-model prefetch qualification remains pending.
+
+- Share tool-format selection between core admission, prompt rendering and the
+  sampler. Supported strict schemas use native calls; remaining strict schemas
+  retain full JSON constraints. Required/named non-strict calls now constrain
+  the envelope and function name before generation, with final argument checks
+  retained. Rebuild renderer consumers for Qwen options ABI 2. CPU controls pass;
+  original-model qualification is pending.
+- Preserve closing parameter tags inside quoted JSON tool values, including
+  escaped quotes and streamed fragments. Native tool declarations now specify
+  their reserved marker (tool-syntax ABI 2); raw text refuses ambiguous markers.
+- Preserve literal tool/function tags inside native arguments and a final CR
+  with LF framing. Complete parsing and streamed argument fragments now agree;
+  the parameter's closing delimiter remains reserved.
+- Add shared C17 construction APIs for model-declared tool envelopes and typed
+  parameters, preserving strict schema validation. Original-model qualification
+  remains separate work.
+- Keep literal token spellings in messages, reasoning history and tools separate
+  from model control tokens in the default C17 text path. Ordinary prompts keep
+  their existing BPE boundaries; no new runtime flag is required.
+- Preserve typed suffix IDs during RAM/SSD text-prefix reuse and reject cached
+  prefixes whose control framing differs. Compatible BPE history remains
+  reusable, including partial ordinary-token boundaries. Providers must rebuild
+  for the additive literal-tokenization/control-metadata functions; the cache
+  file format is unchanged. CPU regressions pass; model qualification is pending.
+- Add a model-declared C17 reasoning format: opening text, channel-close marker
+  and complete forced suffix. Physical accounting and semantic events copy the
+  same declaration; inconsistent closing IDs refuse before prefill. The Qwen
+  renderer retains its bytes, while other providers can declare different
+  markers. The decoder ABI changes to 2; rebuild source consumers. This does
+  not add a general Jinja interpreter or arbitrary HTTP template override.
+- Complete the provider-declared reasoning close sequence before resuming
+  ordinary decoding, including separators after the close marker. Qwen shares
+  its renderer's full close text with the provider. Forced separators count as
+  answer output; CPU regressions cover cache, credits, cancellation and MTP.
+  Selected original-Q2 C1 GPU replays also pass; the long malformed continuation
+  becomes parseable by Harbor. Early EOS and full task quality remain open.
+- Add optional repeat and DRY penalties in the C17 sampler, with llama.cpp CLI
+  spellings, shared-core defaults and Chat/Responses overrides. Defaults preserve
+  existing sampling; original-model quality and cost remain unqualified.
+  Clients/providers must rebuild for generation/request/policy ABI 4/11/3 and
+  dense/ranked sampler ABI 2. Responses preserves parameter names on normalized
+  sampling errors.
+- Inherited reasoning caps now fit smaller per-request output limits; explicit
+  incompatible client budgets remain rejected. An inherited cap shorter than
+  the model's complete close sequence disables forced closing for that request.
+- Completion observations distinguish whitespace-only answers across the core,
+  management API, Prometheus and readable logs. Optional `--debug-request-dir`
+  saves exact accepted bodies and physical token IDs for replay.
+- State qualification accepts non-aligned checkpoints with matched prefill
+  frontiers. `--verify-capture` adds an in-place capture control and reports the
+  first full-logit mismatch separately from restoration.
 - Prefill timing excludes the metadata lock and trace publication before the
   executor call. Optional diagnostics separate full chunks from shorter calls.
 - Shared-core completion snapshots retain the selected terminal token when

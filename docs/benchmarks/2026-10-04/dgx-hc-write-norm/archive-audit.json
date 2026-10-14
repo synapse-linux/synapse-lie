@@ -1,0 +1,52 @@
+{
+  "exit_code": 0,
+  "scope": "All archived members/raw private fields compared locally; no new GPU work or model acceptance",
+  "archive_sha256": "736da8c520312c4c138988f2c699c28f3f5077e7052e267c89a27dafda421db5",
+  "members_verified": 384,
+  "selfcheck_byte_witnesses_verified": 282,
+  "controls": [
+    {
+      "arm": "ordinary",
+      "fields_byte_equal": 47,
+      "guards_verified": 60
+    },
+    {
+      "arm": "asan",
+      "fields_byte_equal": 47,
+      "guards_verified": 60
+    },
+    {
+      "arm": "memcheck",
+      "fields_byte_equal": 47,
+      "guards_verified": 60
+    },
+    {
+      "arm": "initcheck",
+      "fields_byte_equal": 47,
+      "guards_verified": 60
+    },
+    {
+      "arm": "racecheck",
+      "fields_byte_equal": 47,
+      "guards_verified": 60
+    },
+    {
+      "arm": "synccheck",
+      "fields_byte_equal": 47,
+      "guards_verified": 60
+    }
+  ],
+  "original_fields_verified": 27,
+  "original_compiler_artifacts_verified": 20,
+  "compiled_source_files": 432,
+  "compiled_runtime_files": 197,
+  "current_runtime_differences": [
+    "include/lie/cuda_head.h",
+    "src/cuda_head.c"
+  ],
+  "difference_reason": "Additive readout-only C17 head API from checkpoint d2fb2c3; not selected by the graph or part of this frozen GPU qualification",
+  "owned_identities_absent": 278,
+  "postflight_owned_identities_absent": 279,
+  "model_numerical_accepted": false,
+  "complete_conversion_accepted": false
+}

@@ -1,0 +1,166 @@
+{
+  "supervisor": {
+    "pid": 1810253,
+    "start_ticks": 57497851,
+    "group": 1810249,
+    "parent": 1810249,
+    "state": "R"
+  },
+  "started_ns": 1791957792737315611,
+  "argv": [
+    "bash",
+    "/evidence/check.sh"
+  ],
+  "image": "sha256:01359afa954045ab56e4f9d296d2ba70bcbba26d7193ee921e62985917358d5f",
+  "gpu": true,
+  "memory_budget_mib": 110000,
+  "environment": {},
+  "mounts": [
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/qwen38-ds4-hc-score-20261014-r46",
+      "/src",
+      false
+    ],
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/qwen38-ds4-integration-20261014-r17",
+      "/build",
+      true
+    ],
+    [
+      "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+      "/model.gguf",
+      false
+    ],
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/qwen38-ds4-hc-score-20261014-r46/window",
+      "/evidence",
+      true
+    ]
+  ],
+  "thermal_profile": "fan-controller-firmware-margin-v1",
+  "exit_code": 0,
+  "errors": [],
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "container": "d38aa7da6659776219a470bf6828c5ceb8766f6428413cf5a950aca27ff0cff8",
+  "child": {
+    "pid": 1810334,
+    "start_ticks": 57497891,
+    "group": 1810334,
+    "parent": 1810311,
+    "state": "S"
+  },
+  "state_after": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "2026-10-14T06:03:13.086649091Z",
+    "FinishedAt": "2026-10-14T06:08:37.708182403Z"
+  },
+  "container_exit_code": 0,
+  "owned_processes": [
+    {
+      "pid": 1810334,
+      "start_ticks": 57497891,
+      "group": 1810334,
+      "parent": 1810311,
+      "state": "S"
+    },
+    {
+      "pid": 1810430,
+      "start_ticks": 57497907,
+      "group": 1810334,
+      "parent": 1810334,
+      "state": "S"
+    },
+    {
+      "pid": 1810432,
+      "start_ticks": 57497907,
+      "group": 1810432,
+      "parent": 1810430,
+      "state": "S"
+    },
+    {
+      "pid": 1810433,
+      "start_ticks": 57497907,
+      "group": 1810432,
+      "parent": 1810432,
+      "state": "R"
+    },
+    {
+      "pid": 1810464,
+      "start_ticks": 57497953,
+      "group": 1810334,
+      "parent": 1810334,
+      "state": "R"
+    },
+    {
+      "pid": 1810560,
+      "start_ticks": 57498116,
+      "group": 1810334,
+      "parent": 1810334,
+      "state": "R"
+    },
+    {
+      "pid": 1811595,
+      "start_ticks": 57503693,
+      "group": 1810334,
+      "parent": 1810334,
+      "state": "R"
+    },
+    {
+      "pid": 1812808,
+      "start_ticks": 57509176,
+      "group": 1810334,
+      "parent": 1810334,
+      "state": "R"
+    },
+    {
+      "pid": 1816022,
+      "start_ticks": 57514782,
+      "group": 1810334,
+      "parent": 1810334,
+      "state": "R"
+    },
+    {
+      "pid": 1816117,
+      "start_ticks": 57514941,
+      "group": 1810334,
+      "parent": 1810334,
+      "state": "R"
+    },
+    {
+      "pid": 1816128,
+      "start_ticks": 57514943,
+      "group": 1810334,
+      "parent": 1810334,
+      "state": "R"
+    },
+    {
+      "pid": 1817273,
+      "start_ticks": 57520146,
+      "group": 1810334,
+      "parent": 1810334,
+      "state": "R"
+    },
+    {
+      "pid": 1819333,
+      "start_ticks": 57525289,
+      "group": 1810334,
+      "parent": 1810334,
+      "state": "D"
+    }
+  ],
+  "container_removed": true,
+  "ended_ns": 1791958118108365591,
+  "signals": []
+}

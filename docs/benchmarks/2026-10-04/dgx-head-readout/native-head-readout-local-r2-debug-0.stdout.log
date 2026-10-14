@@ -1,0 +1,21 @@
+[ 12%] Built target lie_cuda_embedding_contract
+[ 25%] Built target lie_cuda_qmm_contract
+[ 37%] Built target lie_cuda_hc_contract
+[ 50%] Built target lie_cuda_hc_write_norm_contract
+[ 62%] Built target lie_cuda_hc_prompt_contract
+[ 75%] Built target lie_cuda_head_contract
+[ 87%] Building C object CMakeFiles/test-model-io.dir/tests/test_model_io.c.o
+[100%] Linking C executable test-model-io
+[100%] Built target test-model-io
+[ 20%] Built target lie_cuda_qmm_contract
+[ 20%] Built target lie_cuda_hc_prefill_contract
+[ 40%] Built target lie_cuda_hc_contract
+[ 60%] Built target lie_cuda_hc_write_norm_contract
+[ 80%] Built target lie_cuda_hc_prompt_contract
+[100%] Built target test-hc-prompt
+[ 33%] Built target lie_cuda_qmm_contract
+[ 66%] Built target lie_cuda_hc_contract
+[100%] Building C object CMakeFiles/test-hc.dir/src/cuda_hc.c.o
+[100%] Building C object CMakeFiles/test-hc.dir/tests/test_hc.c.o
+[100%] Linking C executable test-hc
+[100%] Built target test-hc

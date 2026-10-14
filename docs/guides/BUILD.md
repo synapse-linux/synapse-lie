@@ -23,7 +23,7 @@ manager. Package names vary; CMake checks the dependencies below.
 | Dependency | Used by | Required when |
 | --- | --- | --- |
 | C17 compiler, CMake ≥ 3.21, Threads and libm | Shared engine and tools. | Always. |
-| Make and Ninja | Single-command GPU build. | `make strix-halo` or `make strix-point`. |
+| Make and Ninja | Single-command HIP build. | `make strix-halo` or `make strix-point`; Spark uses Make only. |
 | OpenSSL Crypto | State identity, integrity and KVC interchange. | Always. |
 | Zstandard | Lossless checkpoint blocks. | `LIE_CHECKPOINT_COMPRESSION=ON` (default). |
 | pkg-config, json-c and llhttp (`libllhttp.pc`) | HTTP parsing, protocol and tools. | Full build. |
@@ -33,6 +33,7 @@ manager. Package names vary; CMake checks the dependencies below.
 | C++20, ROCm/HIP, hipBLAS, hipBLASLt, rocBLAS and hipCUB/rocPRIM | Transitional GPU provider. | `LIE_GUFO_RUNTIME=ON`. |
 | ICU `uc` | Reusable C17 Unicode-set registry and UTF8 input decoding. | `LIE_UNICODE_ICU=ON` (default). |
 | ICU `i18n` and JPEG | Coupled provider components. | GPU provider build. |
+| ARM64 and CUDA 13+ with `nvcc` | DGX Spark SM 12.1 engine compilation. | `make spark`. |
 
 `libsynapse-core` is not currently a dependency. Source/archive verification
 uses CMake. All benchmark clients, CSV/JSON reports and SVG/PNG exports use C17.
@@ -64,6 +65,14 @@ target. A changed provider gets a new build directory; old build and failure
 logs remain intact in `build/` and `evidence/`. Run logs and actual child exit
 codes are in `evidence/strix-halo-build/` or `evidence/strix-point-build/`.
 
+On a local DGX Spark shell, `make spark` configures `LIE_TARGET_PLATFORM=dgx-spark`
+and compiles the headless CUDA Qwen client for SM 12.1 into `build/spark/`.
+It records configure/build exits under `evidence/spark-build/`, does not execute
+the model, and does not build the HTTP server. The Antirez Q2 weight binding and
+HTTP backend integration are still in progress. CUDA compilation requires the
+existing CUDA 13+ toolkit; the target does not install dependencies. Remote
+builds remain subject to the coordination gate.
+
 The normal build omits the separate Gufo comparison executable. To build that
 control or select other CMake options, use the advanced recipe below.
 
@@ -76,7 +85,7 @@ build; the source fetcher refuses to replace an existing source directory.
 cmake -P cmake/provider/Fetch.cmake
 lie_target_arch=gfx1151 # Strix Halo; use gfx1150 for Strix Point.
 cmake -DLABEL=qwen-hip -DLIE_HIP_ARCHITECTURE="$lie_target_arch" -P cmake/provider/Build.cmake
-cmake -DLABEL=qwen-reference-hip -DLIE_C17_SAMPLING=OFF \
+cmake -DLABEL=qwen-reference-hip -DLIE_C17_SAMPLING=OFF -DLIE_C17_ROW_READER=OFF \
   -DLIE_HIP_ARCHITECTURE="$lie_target_arch" -P cmake/provider/Build.cmake
 cmake -S . -B build/release -DCMAKE_BUILD_TYPE=Release \
   -DBUILD_TESTING=OFF -DLIE_GUFO_RUNTIME=ON -DLIE_GUFO_STATE_ACCESS=ON \
@@ -103,6 +112,17 @@ F16 HC injection widening. Recognizing the unused MXFP4 predictor descriptor
 does not enable its MTP execution. The [format contract](../Q2-FORMAT-CONTRACT.md)
 states the supported geometry; current-provider GPU quality/performance remain
 under qualification.
+
+`LIE_QWEN_F32_PREFILL_ATTENTION` defaults to `ON` in the owned Qwen provider.
+It retains F32 query, softmax and context arithmetic in prefill attention, using
+the existing HIP fallback. This repairs a reproduced cache-boundary-dependent
+premature EOS; KV storage and scalar decode are unchanged. Prefill can be slower.
+Pass `-DLIE_QWEN_F32_PREFILL_ATTENTION=OFF` to the provider build and application
+configure commands to retain the previous half-WMMA control for comparison.
+Rebuild explicitly: archive verification rejects mixed selections, and SSD
+prefix identities separate the two arithmetic policies. The independent upstream
+reference remains unchanged. See the [retained diagnostic](../development/validation/q2-eos-f32-attention-gpu-2026-10-10.json)
+for the tested scope; full task quality and performance qualification are pending.
 
 Prefill attention observation is default ON. To disable it, pass
 `-DLIE_ATTENTION_DISPATCH_STATS=OFF` to **both provider build commands and the
@@ -175,11 +195,14 @@ cmake --build build/core -j2
 | `LIE_GUFO_STATE_ACCESS` | `OFF` | Enable the verified provider state-access variant. |
 | `LIE_UNICODE_ICU` | `ON` | Build `lie_grammar_unicode`, using public ICU C APIs. OFF omits it for a minimal core; C17 provider sampling requires ON. ICU remains a third-party dependency. |
 | `LIE_C17_SAMPLING` | `ON` | Use owned C selection/history, speculative probabilities, grammar runtimes, regex syntax/assertion/expression/derivative/DFA construction and Unicode-set/input handling; OFF selects the provider control. Provider and application builds must agree. |
+| `LIE_C17_ROW_READER` | `ON` | Use the shared C17 n-gram row planner and bounded I/O pool. OFF selects the original provider path; provider and application builds must agree. Model/performance qualification is pending. |
+| `LIE_ROW_READER_ORACLE` | `OFF` | Build CPU-only comparisons against independently pinned pristine Gufo. Requires the recorded source; uses synthetic rows, not model weights or a GPU. |
 | `LIE_C17_CHAT_TEMPLATE` | `ON` | Select the shared C17 Qwen text renderer in the adapter. OFF retains the previous text-rendering control. Tokenization and multimodal rendering stay in the provider; this consumer option does not alter numerical provider archives. |
 | `LIE_CHAT_TEMPLATE_ORACLE` | `OFF` | Development-only CPU byte/refusal comparison against verified pristine Gufo text-renderer sources under `GUFO_SOURCE`; requires C++20 and ICU `uc`, and opens no model or GPU. |
 | `LIE_VISION_WEIGHT_DECODE` | `ON` | Decode F16/Q8_0 projector weights once for the BF16 GPU encoder. OFF accepts BF16 dense weights only; provider and application builds must agree. |
 | `LIE_DIRECTIONAL_STEERING` | `ON` | Build experimental activation operators; requires the verified state-access provider variant and matching archive selection. Public controls/GPU qualification remain pending. |
 | `LIE_LONG_CONTEXT_WMMA` | `ON` | Enable a separate sparse-WMMA workspace through 1M visible tokens. Requires the owned source variant and matching provider/application selection. OFF retains the 262k WMMA limit and scalar fallback. Long-depth GPU qualification remains pending. |
+| `LIE_QWEN_F32_PREFILL_ATTENTION` | `ON` | Use F32 Q/softmax/context arithmetic in Qwen prefill attention. Bypasses half-WMMA attention, including its long-context workspace; preserves F16 KV storage. Provider/application selections must match. |
 | `LIE_CORE_ONLY` | `OFF` | Build the engine without HTTP or provider integration. |
 | `LIE_DS4_CACHE_POLICY` | `ON` | Use progressive checkpoints and text-prefix matching by default. |
 | `LIE_DS4_RUNTIME_CACHE` | `ON` | Use DS4 model payloads for runtime checkpoints; requires KVC interchange. |

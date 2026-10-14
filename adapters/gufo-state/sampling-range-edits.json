@@ -1,0 +1,13 @@
+{
+  "schema": "synapse-lie.gufo-sampling-range.v1",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "upstream_reference": "7e450e8c0bc5458d056b34675e6d7f844d0ef23f",
+  "scope": "Admit top_p=0 in both transitional sampler arms, after LIE validates request doubles. Zero keeps min_keep highest-ranked entries (at least one); no RNG or forward algorithm change.",
+  "edits": [
+    {
+      "path": "src/core/sampling.cpp",
+      "old": "  if (!std::isfinite(top_p) || top_p <= 0.0F || top_p > 1.0F) {\n    throw std::invalid_argument(\"sampling top-p must be in (0, 1]\");\n  }",
+      "new": "  if (!std::isfinite(top_p) || top_p < 0.0F || top_p > 1.0F) {\n    throw std::invalid_argument(\"sampling top-p must be in [0, 1]\");\n  }"
+    }
+  ]
+}

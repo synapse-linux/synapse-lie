@@ -1,0 +1,111 @@
+{
+  "schema": "synapse-lie.hc-write-norm.phase.v1",
+  "exit_code": 0,
+  "previous_goal_turn": "progress",
+  "current_goal_turn": "progress",
+  "objective": "garantire la parita numerica con il porting 1:1",
+  "scope": "Qualified original HC write/norm private modes plus activated full128K model and separate one-pair AR performance; full engine objective stays active",
+  "compiled_source_manifest_sha256": "14ad76402086b693c2771fd890c342988057facde1b48ed39a08fa3632cf3b44",
+  "collections": [
+    {
+      "kind": "qualification",
+      "members_verified": 384,
+      "archive_sha256": "736da8c520312c4c138988f2c699c28f3f5077e7052e267c89a27dafda421db5",
+      "owned_identities_absent": 278,
+      "postflight_owned_identities_absent": 279
+    },
+    {
+      "kind": "native",
+      "members_verified": 831,
+      "archive_sha256": "c490daf3dfedf3f28b9e5310b7cdd711f5638bcafc8a22ca2760bdca38ba67ba",
+      "owned_identities_absent": 9,
+      "postflight_owned_identities_absent": 10
+    },
+    {
+      "kind": "original",
+      "members_verified": 571,
+      "archive_sha256": "525ea3d28f79a2b5403a9bc50ed6f939f8365a53ef7ee096e7453e47a6061de3",
+      "owned_identities_absent": 9,
+      "postflight_owned_identities_absent": 10
+    },
+    {
+      "kind": "performance",
+      "members_verified": 16,
+      "archive_sha256": "2f48d2f1567ebbfdf8f7cab771d1b8d01aab154ca750e72beb1119e2e98dce15",
+      "owned_identities_absent": 3,
+      "postflight_owned_identities_absent": 4
+    }
+  ],
+  "all_archive_members_verified": 1802,
+  "model_fields_exact": 548,
+  "model_raw_files_verified": 1352,
+  "model_output_logits_equal": 256,
+  "owner_write_norm_submissions": 6144,
+  "owner_upmix_submissions": 6144,
+  "current_unqualified_runtime_changes": [
+    "include/lie/cuda_head.h",
+    "src/cuda_head.c"
+  ],
+  "remaining_execution_groups": [
+    "Deferred branches/in-place buffers/final readout integration",
+    "GDN/attention multi/tree/prefill dispatch",
+    "Batched forward/context growth/PLE read-ahead",
+    "CUDA Graph preparation/selection/fallback"
+  ],
+  "remaining_final_acceptance": [
+    "Actual 256K/1M memory/context qualification",
+    "2048 output-token matrix",
+    "Concurrency",
+    "Broader quality",
+    "Performance acceptance"
+  ],
+  "mtp_vision_owned_by_other_forks": true,
+  "complete_conversion_accepted": false,
+  "performance_accepted": false,
+  "files_sha256": {
+    "activation-manifest.json": "324fa1745ccd38e3f4cd2e79983edcfe50e91efbc50193f45e792d91987188fd",
+    "archive-audit.json": "93c63d9d66a8f8515e93e8f36c484c59b0bdb940df1ff2094b2784a898d3c0ee",
+    "collection.json": "80761bbfc2796bb8da4ba82dd89ed88eb3f009d8f19958f59a93cfe024ebb056",
+    "collector-source.json": "41d6c6ba785c8e36458fcf1a62a67eaa9d5a9b684a651948908721154f430a52",
+    "compiled-source.json": "14ad76402086b693c2771fd890c342988057facde1b48ed39a08fa3632cf3b44",
+    "control-gate-tests.json": "f362313279785737fa82fe84e84eba4c25baca8914e7b845f6f072cfe8772dfb",
+    "control-harness-failure.json": "70d1dd95afd7aa057087d6e786dada6612384d4f95c06f77c96cbdf86c2c8076",
+    "control-scope-finding.json": "5e09d20f56228cc0074abbb9ddf1ae7b85f0338d8be16f714e20937534cfa1c5",
+    "control-syntax.json": "ef1d10b29ba75ceafdfe8a172cae36da3cb049c3bab07d144e2cea85c796b4ef",
+    "download-receipt.json": "d21a9e70dbf18c91ee43d77b1f40b56598d2bac2b2818b12de44f5d41c4b2a63",
+    "hc-created.json": "b34909f310a8e413ec5697a4aeceb3572e8cc93d2b18bac674c924d531c67bb3",
+    "hc-final.json": "f24cd3ef55c7e31704956b5b0dfcc66616cb464f7e59ad8fe699bd90431c5340",
+    "initial-archive-harness-failure.json": "09014315f45af0b99fc248469ee7cf421855754408defe285e582d7d0fe4f69f",
+    "model-archives-audit.json": "56998f1dfe8d9f8895926233769363ab795cd50959e752f7c6ad7ebb854ad80b",
+    "model-field-comparison.json": "8feb8409007a6143dac177343cd4762b5d15af8d7943aea8f42d89e289941116",
+    "model-original-capture.json": "c36800195fd4c853da50c3a58486e966e0e05ce5fdeb382a51d7989637036ae5",
+    "model-original-header.json": "04b62fc24a7ec140b0bea9345449c3e33d6407bd046cfe3b35c838f7ab0c91a7",
+    "model-original.json": "dd76ecf86f9e77ec89895e20203e6b2020b1cbb58d221f2689c2b43f737f9a83",
+    "model-output-comparison.json": "902c611128b926dd7e429cb538a7f319e02a2b33f9c72589a8ee71f8c6e5c3b6",
+    "model-source.json": "3274965afa811c9377607fc69c15a2ed6451cbfa5480b92ee8a38d38ce2e133e",
+    "model-summary.json": "d70ac37bdcc9779bbeef3e53a4bf4631deb0c8c186dad30e3ccd9b90ad49ee00",
+    "native-archive-audit.json": "befa9cea01436361d2c23488307836d9471b9298179e98dc8ad0756d400a83b2",
+    "native-collection.json": "46e07d404c7a062ce2c24a1c12a465b864e746171d2c0a4b84baad362580adf3",
+    "native-postflight.json": "b96a6796fcd73eaf01c18605f7bd9f2ccc97b0ae4fcbce159fb83e2a204987b9",
+    "native.jsonl": "939fe32d8313d1455adc9ca388da788a3982ef7742d6ecab182c091b941e7de5",
+    "original-archive-audit.json": "b0dad6110a3847deb950917db87ca0cb5125095102ea57aed4c86c07df93d568",
+    "original-collection.json": "90d7a674617bc1419b18d49050db16f7bd0350a025b6477e37632c7118470d08",
+    "original-postflight.json": "51beb072a03d4b7c7b55eaba3d18afd4828518135fb459141bd414f4d9776492",
+    "original-private-check.json": "7ea6ba86024ee4f39ec1902b58cf36cd78c5ee6a9bfebab15d59b5f81e57d526",
+    "original.jsonl": "61f720c2fefe41507e8dd6644fdf706aa456291e073c007edd8c7ce914e8fb78",
+    "output-comparison.json": "2a0673d6722c9d249a796b4e0a463276a55aedb5d6f456b3b2be23f993597a06",
+    "performance-archive-audit.json": "b1b74c897e3b4abc8378faed23d0b0edd8b606867f05868c82fc9cf462ada156",
+    "performance-collection.json": "2d575785260f7122f41ae907de5027e3b9db06e1abe480d6529b8dc307539f4b",
+    "performance-postflight.json": "6bce1e348541e8f3d6bb8ec8d8cbc8be5834fb4449af00c9a94474f52ba6caa4",
+    "performance-summary.json": "e651eed882634a8cb6f12321f8f3e8812eb50d8628e30b5da6f0c0fe330f26b6",
+    "performance.json": "c299f74f6c4497bb39c62dcbc7fde4569aab6cca601b0212d2979adac05f3a5b",
+    "postflight.json": "05d6888ed8a3848094826d660cfceeb726d2fa0dfa1901a042c839f4370003e1",
+    "preceding-runtime-blobs.json": "2a15b05f4b5ad248272aab6afc6426e0914b49bf1932c167a6b22a7cdebadbba",
+    "qualification-summary.json": "310836c447302f98263aa0d178c65d0ef0783203c076172fe49db441883b322f",
+    "qualification.json": "9dc266dc4d42d92edcc94e4b1b291772afe23148547fe56e7a33cde080e36b90",
+    "state-logits.json": "12581c6c87d9615ef2c4d513cc7f5f437dff4bed087204da770a06267d25e1fb",
+    "timing-summary.json": "f4cbca6b5c92d881b94712fb1c7fc211a059cad5033b2c08348557cc94dd5a1e",
+    "write-norm-created.json": "c4eed53891c3e2c48a590484f644d7d0e1bb91fba77c10c6f035f69faf0278f4",
+    "write-norm-final.json": "76299f4f1d3982411eff927cb8692a1d31a300916bd3df57303ce6ca17f853e2"
+  }
+}

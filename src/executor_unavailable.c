@@ -1,6 +1,12 @@
 /* SPDX-License-Identifier: MIT */
 /* Link-time unavailable implementation. Never supplies model output. */
 #include "lie/executor.h"
+#include "lie/preparation.h"
+lie_status lie_model_preparation(lie_model *m, lie_preparation_api *out, lie_error *e) {
+    (void)m; (void)out; (void)e;
+    /* Synchronous provider until the prepared-row binding is qualified. */
+    return LIE_UNSUPPORTED;
+}
 #include "lie/mtp.h"
 #include "lie/sampling_observer.h"
 #include "lie/activation_observer.h"
@@ -15,6 +21,8 @@ static lie_status unavailable(lie_error *e) {
     return LIE_UNSUPPORTED;
 }
 lie_status lie_sequence_terminal_token(lie_sequence *s UNUSED,int32_t *t UNUSED,lie_error *e) { return unavailable(e); }
+lie_status lie_model_get_reasoning_format(lie_model *m UNUSED,
+    lie_reasoning_format *f UNUSED, lie_error *e) { return unavailable(e); }
 lie_status lie_model_reasoning_close_tokens(lie_model *m UNUSED, int32_t *p UNUSED,
     size_t c UNUSED, size_t *n UNUSED, lie_error *e) { return unavailable(e); }
 lie_status lie_sequence_force_next_token(lie_sequence *s UNUSED, int32_t t UNUSED,
@@ -34,6 +42,8 @@ lie_status lie_gufo_open(const char *p UNUSED, const lie_model_options *o UNUSED
 lie_status lie_model_get_info(lie_model *m UNUSED, lie_model_info *i UNUSED, lie_error *e) { return unavailable(e); }
 lie_status lie_model_close(lie_model **m UNUSED, lie_error *e) { return unavailable(e); }
 lie_status lie_model_tokenize(lie_model *m UNUSED, const char *s UNUSED, size_t n UNUSED, int32_t *t UNUSED, size_t c UNUSED, size_t *r UNUSED, lie_error *e) { return unavailable(e); }
+lie_status lie_model_tokenize_literal(lie_model *m UNUSED, const char *s UNUSED, size_t n UNUSED, int32_t *t UNUSED, size_t c UNUSED, size_t *r UNUSED, lie_error *e) { return unavailable(e); }
+lie_status lie_model_token_is_control(lie_model *m UNUSED, int32_t t UNUSED, uint32_t *o UNUSED, lie_error *e) { return unavailable(e); }
 lie_status lie_model_token_text(lie_model *m UNUSED, int32_t t UNUSED, char *s UNUSED, size_t c UNUSED, size_t *r UNUSED, lie_error *e) { return unavailable(e); }
 lie_status lie_model_token_is_stop(lie_model *m UNUSED, int32_t t UNUSED, uint32_t *o UNUSED, lie_error *e) { return unavailable(e); }
 lie_status lie_model_chat_tokens(lie_model *m UNUSED, const lie_chat_message *s UNUSED, size_t n UNUSED, int32_t *t UNUSED, size_t c UNUSED, size_t *r UNUSED, lie_error *e) { return unavailable(e); }

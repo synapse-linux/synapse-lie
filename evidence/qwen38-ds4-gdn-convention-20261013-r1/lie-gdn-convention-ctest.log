@@ -1,0 +1,285 @@
+Test project /tmp/lie-ds4-decode-host-20261013
+      Start 143: gdn-cycle-owner-cpu
+Could not find executable /tmp/lie-ds4-decode-host-20261013/test-gdn-cycle
+Looked in the following places:
+/tmp/lie-ds4-decode-host-20261013/test-gdn-cycle
+/tmp/lie-ds4-decode-host-20261013/test-gdn-cycle
+/tmp/lie-ds4-decode-host-20261013/Release/test-gdn-cycle
+/tmp/lie-ds4-decode-host-20261013/Release/test-gdn-cycle
+/tmp/lie-ds4-decode-host-20261013/Debug/test-gdn-cycle
+/tmp/lie-ds4-decode-host-20261013/Debug/test-gdn-cycle
+/tmp/lie-ds4-decode-host-20261013/MinSizeRel/test-gdn-cycle
+/tmp/lie-ds4-decode-host-20261013/MinSizeRel/test-gdn-cycle
+/tmp/lie-ds4-decode-host-20261013/RelWithDebInfo/test-gdn-cycle
+/tmp/lie-ds4-decode-host-20261013/RelWithDebInfo/test-gdn-cycle
+/tmp/lie-ds4-decode-host-20261013/Deployment/test-gdn-cycle
+/tmp/lie-ds4-decode-host-20261013/Deployment/test-gdn-cycle
+/tmp/lie-ds4-decode-host-20261013/Development/test-gdn-cycle
+/tmp/lie-ds4-decode-host-20261013/Development/test-gdn-cycle
+tmp/lie-ds4-decode-host-20261013/test-gdn-cycle
+tmp/lie-ds4-decode-host-20261013/test-gdn-cycle
+tmp/lie-ds4-decode-host-20261013/Release/test-gdn-cycle
+tmp/lie-ds4-decode-host-20261013/Release/test-gdn-cycle
+tmp/lie-ds4-decode-host-20261013/Debug/test-gdn-cycle
+tmp/lie-ds4-decode-host-20261013/Debug/test-gdn-cycle
+tmp/lie-ds4-decode-host-20261013/MinSizeRel/test-gdn-cycle
+tmp/lie-ds4-decode-host-20261013/MinSizeRel/test-gdn-cycle
+tmp/lie-ds4-decode-host-20261013/RelWithDebInfo/test-gdn-cycle
+tmp/lie-ds4-decode-host-20261013/RelWithDebInfo/test-gdn-cycle
+tmp/lie-ds4-decode-host-20261013/Deployment/test-gdn-cycle
+tmp/lie-ds4-decode-host-20261013/Deployment/test-gdn-cycle
+tmp/lie-ds4-decode-host-20261013/Development/test-gdn-cycle
+tmp/lie-ds4-decode-host-20261013/Development/test-gdn-cycle
+Unable to find executable: /tmp/lie-ds4-decode-host-20261013/test-gdn-cycle
+ 1/11 Test #143: gdn-cycle-owner-cpu ...............***Not Run   0.00 sec
+      Start 144: gdn-cycle-fields-owner-cpu
+Could not find executable /tmp/lie-ds4-decode-host-20261013/test-gdn-cycle
+Looked in the following places:
+/tmp/lie-ds4-decode-host-20261013/test-gdn-cycle
+/tmp/lie-ds4-decode-host-20261013/test-gdn-cycle
+/tmp/lie-ds4-decode-host-20261013/Release/test-gdn-cycle
+/tmp/lie-ds4-decode-host-20261013/Release/test-gdn-cycle
+/tmp/lie-ds4-decode-host-20261013/Debug/test-gdn-cycle
+/tmp/lie-ds4-decode-host-20261013/Debug/test-gdn-cycle
+/tmp/lie-ds4-decode-host-20261013/MinSizeRel/test-gdn-cycle
+/tmp/lie-ds4-decode-host-20261013/MinSizeRel/test-gdn-cycle
+/tmp/lie-ds4-decode-host-20261013/RelWithDebInfo/test-gdn-cycle
+/tmp/lie-ds4-decode-host-20261013/RelWithDebInfo/test-gdn-cycle
+/tmp/lie-ds4-decode-host-20261013/Deployment/test-gdn-cycle
+/tmp/lie-ds4-decode-host-20261013/Deployment/test-gdn-cycle
+/tmp/lie-ds4-decode-host-20261013/Development/test-gdn-cycle
+/tmp/lie-ds4-decode-host-20261013/Development/test-gdn-cycle
+tmp/lie-ds4-decode-host-20261013/test-gdn-cycle
+tmp/lie-ds4-decode-host-20261013/test-gdn-cycle
+tmp/lie-ds4-decode-host-20261013/Release/test-gdn-cycle
+tmp/lie-ds4-decode-host-20261013/Release/test-gdn-cycle
+tmp/lie-ds4-decode-host-20261013/Debug/test-gdn-cycle
+tmp/lie-ds4-decode-host-20261013/Debug/test-gdn-cycle
+tmp/lie-ds4-decode-host-20261013/MinSizeRel/test-gdn-cycle
+tmp/lie-ds4-decode-host-20261013/MinSizeRel/test-gdn-cycle
+tmp/lie-ds4-decode-host-20261013/RelWithDebInfo/test-gdn-cycle
+tmp/lie-ds4-decode-host-20261013/RelWithDebInfo/test-gdn-cycle
+tmp/lie-ds4-decode-host-20261013/Deployment/test-gdn-cycle
+tmp/lie-ds4-decode-host-20261013/Deployment/test-gdn-cycle
+tmp/lie-ds4-decode-host-20261013/Development/test-gdn-cycle
+tmp/lie-ds4-decode-host-20261013/Development/test-gdn-cycle
+Unable to find executable: /tmp/lie-ds4-decode-host-20261013/test-gdn-cycle
+ 2/11 Test #144: gdn-cycle-fields-owner-cpu ........***Not Run   0.00 sec
+      Start 145: gdn-cycle-factory-owner-cpu
+Could not find executable /tmp/lie-ds4-decode-host-20261013/test-gdn-cycle
+Looked in the following places:
+/tmp/lie-ds4-decode-host-20261013/test-gdn-cycle
+/tmp/lie-ds4-decode-host-20261013/test-gdn-cycle
+/tmp/lie-ds4-decode-host-20261013/Release/test-gdn-cycle
+/tmp/lie-ds4-decode-host-20261013/Release/test-gdn-cycle
+/tmp/lie-ds4-decode-host-20261013/Debug/test-gdn-cycle
+/tmp/lie-ds4-decode-host-20261013/Debug/test-gdn-cycle
+/tmp/lie-ds4-decode-host-20261013/MinSizeRel/test-gdn-cycle
+/tmp/lie-ds4-decode-host-20261013/MinSizeRel/test-gdn-cycle
+/tmp/lie-ds4-decode-host-20261013/RelWithDebInfo/test-gdn-cycle
+/tmp/lie-ds4-decode-host-20261013/RelWithDebInfo/test-gdn-cycle
+/tmp/lie-ds4-decode-host-20261013/Deployment/test-gdn-cycle
+/tmp/lie-ds4-decode-host-20261013/Deployment/test-gdn-cycle
+/tmp/lie-ds4-decode-host-20261013/Development/test-gdn-cycle
+/tmp/lie-ds4-decode-host-20261013/Development/test-gdn-cycle
+tmp/lie-ds4-decode-host-20261013/test-gdn-cycle
+tmp/lie-ds4-decode-host-20261013/test-gdn-cycle
+tmp/lie-ds4-decode-host-20261013/Release/test-gdn-cycle
+tmp/lie-ds4-decode-host-20261013/Release/test-gdn-cycle
+tmp/lie-ds4-decode-host-20261013/Debug/test-gdn-cycle
+tmp/lie-ds4-decode-host-20261013/Debug/test-gdn-cycle
+tmp/lie-ds4-decode-host-20261013/MinSizeRel/test-gdn-cycle
+tmp/lie-ds4-decode-host-20261013/MinSizeRel/test-gdn-cycle
+tmp/lie-ds4-decode-host-20261013/RelWithDebInfo/test-gdn-cycle
+tmp/lie-ds4-decode-host-20261013/RelWithDebInfo/test-gdn-cycle
+tmp/lie-ds4-decode-host-20261013/Deployment/test-gdn-cycle
+tmp/lie-ds4-decode-host-20261013/Deployment/test-gdn-cycle
+tmp/lie-ds4-decode-host-20261013/Development/test-gdn-cycle
+tmp/lie-ds4-decode-host-20261013/Development/test-gdn-cycle
+Unable to find executable: /tmp/lie-ds4-decode-host-20261013/test-gdn-cycle
+ 3/11 Test #145: gdn-cycle-factory-owner-cpu .......***Not Run   0.00 sec
+      Start 146: qwen4exp-gdn-retained-cycle-cpu
+Could not find executable /tmp/lie-ds4-decode-host-20261013/test-qwen4exp-gdn-cycle
+Looked in the following places:
+/tmp/lie-ds4-decode-host-20261013/test-qwen4exp-gdn-cycle
+/tmp/lie-ds4-decode-host-20261013/test-qwen4exp-gdn-cycle
+/tmp/lie-ds4-decode-host-20261013/Release/test-qwen4exp-gdn-cycle
+/tmp/lie-ds4-decode-host-20261013/Release/test-qwen4exp-gdn-cycle
+/tmp/lie-ds4-decode-host-20261013/Debug/test-qwen4exp-gdn-cycle
+/tmp/lie-ds4-decode-host-20261013/Debug/test-qwen4exp-gdn-cycle
+/tmp/lie-ds4-decode-host-20261013/MinSizeRel/test-qwen4exp-gdn-cycle
+/tmp/lie-ds4-decode-host-20261013/MinSizeRel/test-qwen4exp-gdn-cycle
+/tmp/lie-ds4-decode-host-20261013/RelWithDebInfo/test-qwen4exp-gdn-cycle
+/tmp/lie-ds4-decode-host-20261013/RelWithDebInfo/test-qwen4exp-gdn-cycle
+/tmp/lie-ds4-decode-host-20261013/Deployment/test-qwen4exp-gdn-cycle
+/tmp/lie-ds4-decode-host-20261013/Deployment/test-qwen4exp-gdn-cycle
+/tmp/lie-ds4-decode-host-20261013/Development/test-qwen4exp-gdn-cycle
+/tmp/lie-ds4-decode-host-20261013/Development/test-qwen4exp-gdn-cycle
+tmp/lie-ds4-decode-host-20261013/test-qwen4exp-gdn-cycle
+tmp/lie-ds4-decode-host-20261013/test-qwen4exp-gdn-cycle
+tmp/lie-ds4-decode-host-20261013/Release/test-qwen4exp-gdn-cycle
+tmp/lie-ds4-decode-host-20261013/Release/test-qwen4exp-gdn-cycle
+tmp/lie-ds4-decode-host-20261013/Debug/test-qwen4exp-gdn-cycle
+tmp/lie-ds4-decode-host-20261013/Debug/test-qwen4exp-gdn-cycle
+tmp/lie-ds4-decode-host-20261013/MinSizeRel/test-qwen4exp-gdn-cycle
+tmp/lie-ds4-decode-host-20261013/MinSizeRel/test-qwen4exp-gdn-cycle
+tmp/lie-ds4-decode-host-20261013/RelWithDebInfo/test-qwen4exp-gdn-cycle
+tmp/lie-ds4-decode-host-20261013/RelWithDebInfo/test-qwen4exp-gdn-cycle
+tmp/lie-ds4-decode-host-20261013/Deployment/test-qwen4exp-gdn-cycle
+tmp/lie-ds4-decode-host-20261013/Deployment/test-qwen4exp-gdn-cycle
+tmp/lie-ds4-decode-host-20261013/Development/test-qwen4exp-gdn-cycle
+tmp/lie-ds4-decode-host-20261013/Development/test-qwen4exp-gdn-cycle
+Unable to find executable: /tmp/lie-ds4-decode-host-20261013/test-qwen4exp-gdn-cycle
+ 4/11 Test #146: qwen4exp-gdn-retained-cycle-cpu ...***Not Run   0.00 sec
+      Start 246: gdn-contract-cpu
+Could not find executable /tmp/lie-ds4-decode-host-20261013/test-gdn
+Looked in the following places:
+/tmp/lie-ds4-decode-host-20261013/test-gdn
+/tmp/lie-ds4-decode-host-20261013/test-gdn
+/tmp/lie-ds4-decode-host-20261013/Release/test-gdn
+/tmp/lie-ds4-decode-host-20261013/Release/test-gdn
+/tmp/lie-ds4-decode-host-20261013/Debug/test-gdn
+/tmp/lie-ds4-decode-host-20261013/Debug/test-gdn
+/tmp/lie-ds4-decode-host-20261013/MinSizeRel/test-gdn
+/tmp/lie-ds4-decode-host-20261013/MinSizeRel/test-gdn
+/tmp/lie-ds4-decode-host-20261013/RelWithDebInfo/test-gdn
+/tmp/lie-ds4-decode-host-20261013/RelWithDebInfo/test-gdn
+/tmp/lie-ds4-decode-host-20261013/Deployment/test-gdn
+/tmp/lie-ds4-decode-host-20261013/Deployment/test-gdn
+/tmp/lie-ds4-decode-host-20261013/Development/test-gdn
+/tmp/lie-ds4-decode-host-20261013/Development/test-gdn
+tmp/lie-ds4-decode-host-20261013/test-gdn
+tmp/lie-ds4-decode-host-20261013/test-gdn
+tmp/lie-ds4-decode-host-20261013/Release/test-gdn
+tmp/lie-ds4-decode-host-20261013/Release/test-gdn
+tmp/lie-ds4-decode-host-20261013/Debug/test-gdn
+tmp/lie-ds4-decode-host-20261013/Debug/test-gdn
+tmp/lie-ds4-decode-host-20261013/MinSizeRel/test-gdn
+tmp/lie-ds4-decode-host-20261013/MinSizeRel/test-gdn
+tmp/lie-ds4-decode-host-20261013/RelWithDebInfo/test-gdn
+tmp/lie-ds4-decode-host-20261013/RelWithDebInfo/test-gdn
+tmp/lie-ds4-decode-host-20261013/Deployment/test-gdn
+tmp/lie-ds4-decode-host-20261013/Deployment/test-gdn
+tmp/lie-ds4-decode-host-20261013/Development/test-gdn
+tmp/lie-ds4-decode-host-20261013/Development/test-gdn
+Unable to find executable: /tmp/lie-ds4-decode-host-20261013/test-gdn
+ 5/11 Test #246: gdn-contract-cpu ..................***Not Run   0.00 sec
+      Start 247: gdn-tree-contract-cpu
+Could not find executable /tmp/lie-ds4-decode-host-20261013/test-gdn-tree-contract
+Looked in the following places:
+/tmp/lie-ds4-decode-host-20261013/test-gdn-tree-contract
+/tmp/lie-ds4-decode-host-20261013/test-gdn-tree-contract
+/tmp/lie-ds4-decode-host-20261013/Release/test-gdn-tree-contract
+/tmp/lie-ds4-decode-host-20261013/Release/test-gdn-tree-contract
+/tmp/lie-ds4-decode-host-20261013/Debug/test-gdn-tree-contract
+/tmp/lie-ds4-decode-host-20261013/Debug/test-gdn-tree-contract
+/tmp/lie-ds4-decode-host-20261013/MinSizeRel/test-gdn-tree-contract
+/tmp/lie-ds4-decode-host-20261013/MinSizeRel/test-gdn-tree-contract
+/tmp/lie-ds4-decode-host-20261013/RelWithDebInfo/test-gdn-tree-contract
+/tmp/lie-ds4-decode-host-20261013/RelWithDebInfo/test-gdn-tree-contract
+/tmp/lie-ds4-decode-host-20261013/Deployment/test-gdn-tree-contract
+/tmp/lie-ds4-decode-host-20261013/Deployment/test-gdn-tree-contract
+/tmp/lie-ds4-decode-host-20261013/Development/test-gdn-tree-contract
+/tmp/lie-ds4-decode-host-20261013/Development/test-gdn-tree-contract
+tmp/lie-ds4-decode-host-20261013/test-gdn-tree-contract
+tmp/lie-ds4-decode-host-20261013/test-gdn-tree-contract
+tmp/lie-ds4-decode-host-20261013/Release/test-gdn-tree-contract
+tmp/lie-ds4-decode-host-20261013/Release/test-gdn-tree-contract
+tmp/lie-ds4-decode-host-20261013/Debug/test-gdn-tree-contract
+tmp/lie-ds4-decode-host-20261013/Debug/test-gdn-tree-contract
+tmp/lie-ds4-decode-host-20261013/MinSizeRel/test-gdn-tree-contract
+tmp/lie-ds4-decode-host-20261013/MinSizeRel/test-gdn-tree-contract
+tmp/lie-ds4-decode-host-20261013/RelWithDebInfo/test-gdn-tree-contract
+tmp/lie-ds4-decode-host-20261013/RelWithDebInfo/test-gdn-tree-contract
+tmp/lie-ds4-decode-host-20261013/Deployment/test-gdn-tree-contract
+tmp/lie-ds4-decode-host-20261013/Deployment/test-gdn-tree-contract
+tmp/lie-ds4-decode-host-20261013/Development/test-gdn-tree-contract
+tmp/lie-ds4-decode-host-20261013/Development/test-gdn-tree-contract
+Unable to find executable: /tmp/lie-ds4-decode-host-20261013/test-gdn-tree-contract
+ 6/11 Test #247: gdn-tree-contract-cpu .............***Not Run   0.00 sec
+      Start 248: gdn-io-round-contract-cpu
+Could not find executable /tmp/lie-ds4-decode-host-20261013/test-gdn-io-round
+Looked in the following places:
+/tmp/lie-ds4-decode-host-20261013/test-gdn-io-round
+/tmp/lie-ds4-decode-host-20261013/test-gdn-io-round
+/tmp/lie-ds4-decode-host-20261013/Release/test-gdn-io-round
+/tmp/lie-ds4-decode-host-20261013/Release/test-gdn-io-round
+/tmp/lie-ds4-decode-host-20261013/Debug/test-gdn-io-round
+/tmp/lie-ds4-decode-host-20261013/Debug/test-gdn-io-round
+/tmp/lie-ds4-decode-host-20261013/MinSizeRel/test-gdn-io-round
+/tmp/lie-ds4-decode-host-20261013/MinSizeRel/test-gdn-io-round
+/tmp/lie-ds4-decode-host-20261013/RelWithDebInfo/test-gdn-io-round
+/tmp/lie-ds4-decode-host-20261013/RelWithDebInfo/test-gdn-io-round
+/tmp/lie-ds4-decode-host-20261013/Deployment/test-gdn-io-round
+/tmp/lie-ds4-decode-host-20261013/Deployment/test-gdn-io-round
+/tmp/lie-ds4-decode-host-20261013/Development/test-gdn-io-round
+/tmp/lie-ds4-decode-host-20261013/Development/test-gdn-io-round
+tmp/lie-ds4-decode-host-20261013/test-gdn-io-round
+tmp/lie-ds4-decode-host-20261013/test-gdn-io-round
+tmp/lie-ds4-decode-host-20261013/Release/test-gdn-io-round
+tmp/lie-ds4-decode-host-20261013/Release/test-gdn-io-round
+tmp/lie-ds4-decode-host-20261013/Debug/test-gdn-io-round
+tmp/lie-ds4-decode-host-20261013/Debug/test-gdn-io-round
+tmp/lie-ds4-decode-host-20261013/MinSizeRel/test-gdn-io-round
+tmp/lie-ds4-decode-host-20261013/MinSizeRel/test-gdn-io-round
+tmp/lie-ds4-decode-host-20261013/RelWithDebInfo/test-gdn-io-round
+tmp/lie-ds4-decode-host-20261013/RelWithDebInfo/test-gdn-io-round
+tmp/lie-ds4-decode-host-20261013/Deployment/test-gdn-io-round
+tmp/lie-ds4-decode-host-20261013/Deployment/test-gdn-io-round
+tmp/lie-ds4-decode-host-20261013/Development/test-gdn-io-round
+tmp/lie-ds4-decode-host-20261013/Development/test-gdn-io-round
+Unable to find executable: /tmp/lie-ds4-decode-host-20261013/test-gdn-io-round
+ 7/11 Test #248: gdn-io-round-contract-cpu .........***Not Run   0.00 sec
+      Start 264: gdn-io-original-source-cpu
+ 8/11 Test #264: gdn-io-original-source-cpu ........***Failed    0.02 sec
+Complete original GDN IO body differs beyond immutable guards
+
+      Start 265: gdn-io-source-rejections-cpu
+ 9/11 Test #265: gdn-io-source-rejections-cpu ......***Failed    0.24 sec
+F.
+======================================================================
+FAIL: test_complete_original (__main__.Fidelity.test_complete_original)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/qwen38-antirez-dgxspark/tests/test_gdn_io_source.py", line 32, in test_complete_original
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 1 != 0 : Complete original GDN IO body differs beyond immutable guards
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.213s
+
+FAILED (failures=1)
+
+      Start 266: gdn-tree-original-source-cpu
+10/11 Test #266: gdn-tree-original-source-cpu ......***Failed    0.02 sec
+Complete original GDN numerical body differs beyond the four guard additions
+
+      Start 267: gdn-tree-source-rejections-cpu
+11/11 Test #267: gdn-tree-source-rejections-cpu ....***Failed    0.03 sec
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/qwen38-antirez-dgxspark/tests/test_gdn_tree_source.py", line 51, in <module>
+    main()
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/qwen38-antirez-dgxspark/tests/test_gdn_tree_source.py", line 40, in main
+    assert r.returncode == 0, (r.stdout, r.stderr)
+           ^^^^^^^^^^^^^^^^^
+AssertionError: ('', 'Complete original GDN numerical body differs beyond the four guard additions\n')
+
+
+0% tests passed, 11 tests failed out of 11
+
+Total Test time (real) =   0.31 sec
+
+The following tests FAILED:
+	143 - gdn-cycle-owner-cpu (Not Run)
+	144 - gdn-cycle-fields-owner-cpu (Not Run)
+	145 - gdn-cycle-factory-owner-cpu (Not Run)
+	146 - qwen4exp-gdn-retained-cycle-cpu (Not Run)
+	246 - gdn-contract-cpu (Not Run)
+	247 - gdn-tree-contract-cpu (Not Run)
+	248 - gdn-io-round-contract-cpu (Not Run)
+	264 - gdn-io-original-source-cpu (Failed)
+	265 - gdn-io-source-rejections-cpu (Failed)
+	266 - gdn-tree-original-source-cpu (Failed)
+	267 - gdn-tree-source-rejections-cpu (Failed)
+Errors while running CTest

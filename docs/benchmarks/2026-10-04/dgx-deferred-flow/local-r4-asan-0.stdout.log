@@ -1,0 +1,74 @@
+[ 11%] Built target lie_cuda_expert_contract
+[ 11%] Built target lie_cuda_qmm_contract
+[ 11%] Built target lie_cuda_affine4_contract
+[ 22%] Built target lie_cuda_moe_contract
+[ 33%] Built target lie_cuda_gdn_contract
+[ 44%] Built target lie_cuda_hc_contract
+[ 55%] Built target lie_cuda_hc_write_norm_contract
+[ 66%] Built target lie_cuda_hc_prompt_contract
+[ 77%] Built target lie_cuda_linear_contract
+[100%] Built target test-linear-layer
+[  7%] Built target lie_cuda_expert_contract
+[  7%] Built target lie_cuda_qmm_contract
+[ 23%] Built target lie_cuda_attention_contract
+[ 23%] Built target lie_cuda_attn_prep_contract
+[ 38%] Built target lie_cuda_hc_contract
+[ 46%] Built target lie_cuda_qsa_contract
+[ 53%] Built target lie_cuda_moe_contract
+[ 61%] Built target lie_cuda_hc_write_norm_contract
+[ 69%] Built target lie_cuda_attn_block_contract
+[ 76%] Built target lie_cuda_hc_prompt_contract
+[ 84%] Built target lie_cuda_attn_layer_contract
+[100%] Built target test-attn-layer
+[  0%] Built target lie_cuda_qmm_contract
+[ 50%] Built target lie_cuda_ple_contract
+[100%] Built target test-ple
+[  0%] Built target lie_cuda_qmm_contract
+[  3%] Built target lie_cuda_expert_contract
+[  6%] Built target lie_cuda_attn_prep_contract
+[ 10%] Built target lie_cuda_attention_contract
+[ 17%] Built target lie_cuda_qsa_contract
+[ 24%] Built target lie_weights
+[ 27%] Built target lie_cuda_ple_contract
+[ 31%] Built target lie_cuda_qwen_state_contract
+[ 34%] Built target lie_cuda_embedding_contract
+[ 37%] Built target lie_cuda_hc_contract
+[ 41%] Built target lie_cuda_moe_contract
+[ 44%] Built target lie_cuda_gdn_contract
+[ 48%] Built target lie_cuda_attn_block_contract
+[ 51%] Built target lie_qwen_gdn_weights
+[ 58%] Built target lie_qwen_ple_weights
+[ 58%] Built target lie_qwen_io_weights
+[ 62%] Built target lie_qwen_hc_weights
+[ 65%] Built target lie_qwen_attn_weights
+[ 68%] Built target lie_qwen_moe_weights
+[ 72%] Built target lie_cuda_hc_write_norm_contract
+[ 75%] Built target lie_qwen_model_weights
+[ 79%] Built target lie_cuda_hc_prompt_contract
+[ 82%] Built target lie_cuda_attn_layer_contract
+[ 86%] Built target lie_cuda_linear_contract
+[ 89%] Built target lie_cuda_head_contract
+[ 93%] Building C object CMakeFiles/lie_cuda_qwen_graph_contract.dir/src/cuda_qwen_graph_copy_contract.c.o
+[ 93%] Building C object CMakeFiles/lie_cuda_qwen_graph_contract.dir/src/cuda_qwen_graph_contract.c.o
+[ 93%] Linking C static library liblie_cuda_qwen_graph_contract.a
+[ 93%] Built target lie_cuda_qwen_graph_contract
+[ 96%] Building C object CMakeFiles/test-qwen-graph-owner.dir/tests/test_qwen_graph_owner.c.o
+[ 96%] Building C object CMakeFiles/test-qwen-graph-owner.dir/src/cuda_qwen_graph.c.o
+[100%] Linking C executable test-qwen-graph-owner
+[100%] Built target test-qwen-graph-owner
+[  0%] Built target lie_cuda_qmm_contract
+[ 16%] Built target lie_cuda_embedding_contract
+[ 33%] Built target lie_cuda_hc_contract
+[ 50%] Built target lie_cuda_hc_write_norm_contract
+[ 66%] Built target lie_cuda_hc_prompt_contract
+[ 83%] Built target lie_cuda_head_contract
+[100%] Built target test-model-io
+[  0%] Built target lie_cuda_hc_prefill_contract
+[  0%] Built target lie_cuda_qmm_contract
+[ 25%] Built target lie_cuda_hc_contract
+[ 50%] Built target lie_cuda_hc_write_norm_contract
+[ 75%] Built target lie_cuda_hc_prompt_contract
+[100%] Built target test-hc-prompt
+[  0%] Built target lie_cuda_qmm_contract
+[ 50%] Built target lie_cuda_hc_contract
+[100%] Built target test-hc

@@ -1,0 +1,597 @@
+{
+  "schema": 1,
+  "date": "2026-10-05",
+  "scope": "Complete original front/back source, C17 composition/host metadata and private SM121 build preparation only",
+  "preceding_checkpoint": "adcac30",
+  "original_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "source_check": {
+    "exit_code": 0,
+    "scope": "Complete numerical source/launch fidelity only; no GPU or model acceptance",
+    "original_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+    "original_sha256": "fd834e01a4cb181290312bdc02c753518044ce8cf419ac603beb5b13d1e2f63c",
+    "original_body_sha256": "da1158beba06bca2a31397589afccb61c83c98b25487bbb53966f2d6196d453c",
+    "native_sha256": "4b5b3299521a247ae32b18f586e0bba9ea73024fd765d48a8c01922d272254b1",
+    "complete_body_equal_after_guard_removal": true,
+    "immutable_guarded_kernels": 2,
+    "heads": [
+      24,
+      48
+    ],
+    "gpu_threads_per_block": 128,
+    "wrapper_sha256": "76151ff9e12ef087d88756add3b3dc80a3189698ace6238f74659385cdf6193f",
+    "gpu_qualified": false
+  },
+  "source_sha256": {
+    "CMakeLists.txt": "cb4aa72460f4a0501f34b93c97ace9200013235b8099eed8cb701b1c9c17340d",
+    "include/lie/cuda_gdn_io.h": "6f5d7b6ebf1cb38adc10c3b75c7ca113ea39d414be05d301ec4cbfd8de2ff5a0",
+    "include/lie/cuda_gdn_round.h": "034b8ab1c255ddd4e830d333196cefbc452dc7b6502530e5ac2c518fa34620ef",
+    "include/lie/cuda_gdn_tables.h": "751c6c09721d4ec4a25fb95c3c06784b4381a872f2527dd52dbf0bfab1495786",
+    "src/cuda_gdn_io_contract.c": "1eec2cb14be6308ed8f2f22826a40634e9d5ed9182d21097cf44e2bae4a97b0f",
+    "src/cuda_gdn_round.c": "41cebaa2b68e46db0fd9d78497a482dc347b5507762b1ccf9df4149bb65bcc22",
+    "src/cuda_gdn_tables.c": "1ac12ea1c61f11d3d7474f79a5d1074497d502ac570601bca75751e0188852d7",
+    "kernels/cuda/gdn_multi_io.cu": "4b5b3299521a247ae32b18f586e0bba9ea73024fd765d48a8c01922d272254b1",
+    "tests/test_gdn_io_round.c": "953e32d350977e9adb7120e506de1afd4cb2a43914493dbd9d1b147f8e1c5c03",
+    "tests/test_gdn_io_source.py": "04281973ec632c9c9b5a2f10e1b4a3dabbbf869f561fd304bf9d8bd74aa80457",
+    "tests/test_gdn_tables.c": "84b475b82af49cc1f972e980876c66885efc341024f580ed26e1b73118ff2d37",
+    "tools/import-gdn-io-kernels.py": "378ed2d95d8f026e18c2bb78a68185247753337cdc41374b1e36d805c9380533",
+    "tools/tensorfold-v061/check-gdn-tables.py": "c3ceecffdc2946291a94287268b17948a3784ed1aa193462c753c04dbf6a84de",
+    "tools/tensorfold-v061/run-gdn-io-build.py": "4e215e811a930b03d2b9176df2bcb60e4d7d42b006546b8527800181d90e97e4",
+    "tools/dgx-parity-remote.py": "bff5ac8731aef4f99ce1a82fb3995b83c165c853191612aa4e871ff66d492783"
+  },
+  "host_commands": [
+    {
+      "name": "gcc-debug-configure",
+      "argv": [
+        "cmake",
+        "-S",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/gdn-io-tables-gcc-debug",
+        "-DLIE_CORE_ONLY=ON",
+        "-DBUILD_TESTING=ON",
+        "-DCMAKE_BUILD_TYPE=Debug"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "gcc-debug-build",
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/gdn-io-tables-gcc-debug",
+        "--parallel",
+        "2",
+        "--target",
+        "test-gdn-io-round",
+        "test-gdn-tables",
+        "test-gdn-tree-contract",
+        "test-gdn",
+        "test-gdn-block"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "gcc-debug-ctest",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/gdn-io-tables-gcc-debug",
+        "--output-on-failure",
+        "-R",
+        "^(gdn-io-.*-cpu|gdn-tables-contract-cpu|gdn-tree-.*-cpu|gdn-contract-cpu|gdn-block-contract-cpu)$"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "gcc-debug-round-fixture",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/gdn-io-tables-gcc-debug/test-gdn-io-round"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "gcc-debug-tables-fixture",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/gdn-io-tables-gcc-debug/test-gdn-tables"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "clang-release-configure",
+      "argv": [
+        "cmake",
+        "-S",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/gdn-io-tables-clang-release",
+        "-DLIE_CORE_ONLY=ON",
+        "-DBUILD_TESTING=ON",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_C_COMPILER=clang",
+        "-DCMAKE_CXX_COMPILER=clang++"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "clang-release-build",
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/gdn-io-tables-clang-release",
+        "--parallel",
+        "2",
+        "--target",
+        "test-gdn-io-round",
+        "test-gdn-tables",
+        "test-gdn-tree-contract",
+        "test-gdn",
+        "test-gdn-block"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "clang-release-ctest",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/gdn-io-tables-clang-release",
+        "--output-on-failure",
+        "-R",
+        "^(gdn-io-.*-cpu|gdn-tables-contract-cpu|gdn-tree-.*-cpu|gdn-contract-cpu|gdn-block-contract-cpu)$"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "clang-release-round-fixture",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/gdn-io-tables-clang-release/test-gdn-io-round"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "clang-release-tables-fixture",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/gdn-io-tables-clang-release/test-gdn-tables"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "asan-ubsan-configure",
+      "argv": [
+        "cmake",
+        "-S",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/gdn-io-tables-asan-ubsan",
+        "-DLIE_CORE_ONLY=ON",
+        "-DBUILD_TESTING=ON",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DLIE_SANITIZERS=ON"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "asan-ubsan-build",
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/gdn-io-tables-asan-ubsan",
+        "--parallel",
+        "2",
+        "--target",
+        "test-gdn-io-round",
+        "test-gdn-tables",
+        "test-gdn-tree-contract",
+        "test-gdn",
+        "test-gdn-block"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "asan-ubsan-ctest",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/gdn-io-tables-asan-ubsan",
+        "--output-on-failure",
+        "-R",
+        "^(gdn-io-.*-cpu|gdn-tables-contract-cpu|gdn-tree-.*-cpu|gdn-contract-cpu|gdn-block-contract-cpu)$"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "asan-ubsan-round-fixture",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/gdn-io-tables-asan-ubsan/test-gdn-io-round"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "asan-ubsan-tables-fixture",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/gdn-io-tables-asan-ubsan/test-gdn-tables"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "c17-syntax",
+      "argv": [
+        "cc",
+        "-std=c17",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-Iinclude",
+        "-fsyntax-only",
+        "src/cuda_gdn_io_contract.c",
+        "src/cuda_gdn_round.c",
+        "src/cuda_gdn_tables.c",
+        "tests/test_gdn_io_round.c",
+        "tests/test_gdn_tables.c"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "cpp-headers",
+      "argv": [
+        "c++",
+        "-std=c++17",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-Iinclude",
+        "-x",
+        "c++",
+        "-fsyntax-only",
+        "include/lie/cuda_gdn_round.h",
+        "include/lie/cuda_gdn_tables.h"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "focused_ctest_suites_per_configuration": 9,
+  "host_round_geometries": 32,
+  "host_round_refusals": 48,
+  "host_table_refusals": 46,
+  "source_counterexamples_refused": 12,
+  "original_host_controls": {
+    "gcc": {
+      "cases": 506,
+      "exact_fields": 1989350,
+      "exact_bytes": 8167632,
+      "original_table_keep_sha256": "33d797df9c73f67d48efe9740ce8cf64dcfb80c2e66b65e61806e1f7e067078b",
+      "library_sha256": "e641d8195af50d7666aa8e4711db4a3c5b78a149900828fe27876c65120fad69"
+    },
+    "clang": {
+      "cases": 506,
+      "exact_fields": 1989350,
+      "exact_bytes": 8167632,
+      "original_table_keep_sha256": "33d797df9c73f67d48efe9740ce8cf64dcfb80c2e66b65e61806e1f7e067078b",
+      "library_sha256": "b12ffcbcdd74e51ddebe03c930bf70b9800c76b7c3939c83aefdda759e70093b"
+    }
+  },
+  "local_leak_detection": false,
+  "dedicated_leak_detection": true,
+  "remote_build_attempt": "native-gdn-io-build-r1",
+  "remote_build_capsule": "cbd628562405cd9b",
+  "remote_build_controller_exit_code": 0,
+  "remote_build_arms": [
+    {
+      "name": "cuda-build",
+      "exit_code": 0
+    },
+    {
+      "name": "cpu-round-ordinary",
+      "exit_code": 0
+    },
+    {
+      "name": "cpu-tables-ordinary",
+      "exit_code": 0
+    },
+    {
+      "name": "cpu-round-asan",
+      "exit_code": 0
+    },
+    {
+      "name": "cpu-tables-asan",
+      "exit_code": 0
+    }
+  ],
+  "actual_remote_compiler_commands": [
+    {
+      "argv": [
+        "cc",
+        "-std=c17",
+        "-O3",
+        "-g",
+        "-UNDEBUG",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/cbd628562405cd9b/include",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/source/include",
+        "-fPIC",
+        "-c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/cbd628562405cd9b/src/cuda_gdn_io_contract.c",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-io-build-r1/cuda_gdn_io_contract.o"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "cc",
+        "-std=c17",
+        "-O3",
+        "-g",
+        "-UNDEBUG",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/cbd628562405cd9b/include",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/source/include",
+        "-fPIC",
+        "-c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/cbd628562405cd9b/src/cuda_gdn_round.c",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-io-build-r1/cuda_gdn_round.o"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "cc",
+        "-std=c17",
+        "-O3",
+        "-g",
+        "-UNDEBUG",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/cbd628562405cd9b/include",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/source/include",
+        "-fPIC",
+        "-c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/cbd628562405cd9b/src/cuda_gdn_tables.c",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-io-build-r1/cuda_gdn_tables.o"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "nvcc",
+        "-O3",
+        "--fmad=false",
+        "-std=c++17",
+        "-arch=sm_121",
+        "-lineinfo",
+        "-Xptxas=-v",
+        "-Xcompiler=-fPIC",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/cbd628562405cd9b/include",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/source/include",
+        "-c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/cbd628562405cd9b/kernels/cuda/gdn_multi_io.cu",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-io-build-r1/io.o"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "nvcc",
+        "--shared",
+        "--cudart=shared",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-io-build-r1/cuda_gdn_io_contract.o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-io-build-r1/cuda_gdn_round.o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-io-build-r1/cuda_gdn_tables.o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-io-build-r1/io.o",
+        "-L/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-tree-build-r1",
+        "-lgdn-tree",
+        "-Xlinker",
+        "-rpath",
+        "-Xlinker",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-tree-build-r1",
+        "-Xlinker",
+        "--no-undefined",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-io-build-r1/libgdn-multi.so"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "cc",
+        "-std=c17",
+        "-O3",
+        "-g",
+        "-UNDEBUG",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/cbd628562405cd9b/include",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/source/include",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/cbd628562405cd9b/src/cuda_gdn_io_contract.c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/cbd628562405cd9b/src/cuda_gdn_round.c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/5d28654e6f10704b/src/cuda_gdn_tree_contract.c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/cbd628562405cd9b/tests/test_gdn_io_round.c",
+        "-lm",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-io-build-r1/round-ordinary"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "cc",
+        "-std=c17",
+        "-O3",
+        "-g",
+        "-UNDEBUG",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/cbd628562405cd9b/include",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/source/include",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/cbd628562405cd9b/src/cuda_gdn_tables.c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/cbd628562405cd9b/tests/test_gdn_tables.c",
+        "-lm",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-io-build-r1/tables-ordinary"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "cc",
+        "-std=c17",
+        "-O3",
+        "-g",
+        "-UNDEBUG",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/cbd628562405cd9b/include",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/source/include",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/cbd628562405cd9b/src/cuda_gdn_io_contract.c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/cbd628562405cd9b/src/cuda_gdn_round.c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/5d28654e6f10704b/src/cuda_gdn_tree_contract.c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/cbd628562405cd9b/tests/test_gdn_io_round.c",
+        "-lm",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-io-build-r1/round-asan"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "cc",
+        "-std=c17",
+        "-O3",
+        "-g",
+        "-UNDEBUG",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/cbd628562405cd9b/include",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/source/include",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/cbd628562405cd9b/src/cuda_gdn_tables.c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/cbd628562405cd9b/tests/test_gdn_tables.c",
+        "-lm",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-io-build-r1/tables-asan"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "candidate_artifacts_sha256": {
+    "tables-ordinary": "d3cff836fc8c43c50e0f3baf674066d14fac61729d891ecc1224994cd38a4a81",
+    "io.o": "e106176aeea16f504b9333f08bf15afaaef22882b658590ce18f23cad73ae681",
+    "cuda_gdn_round.o": "7a954f11f1e36bee9d039f773196a190f10dd7db828a7149d08021d9f9d7949f",
+    "libgdn-multi.so": "2afcc0a477abc6a18429291ab312226eab4a27318c6e27d3bbc2bdffffbc50a5",
+    "round-asan": "ec7491a20ac1145980a7e9f03f661ba68ccb6ca56162eb63c260199afcf7c904",
+    "cuda_gdn_tables.o": "74c273cea4ed049d885609abb5a77f19cba8a7a23a9e3eac893867707e530d67",
+    "tables-asan": "2bb74467afb3eff31c2eefa5c9ca971664e92b540d7b6993c1b4bf231756b439",
+    "cuda_gdn_io_contract.o": "94c8e9f149d4b32c2ebca0d9d7a77483019f60118a9bc4cad838ffa6c3c7ba81",
+    "round-ordinary": "272f99c16bbecab9f6841bb377582356a53c678710d56e88ab6b734d3027c1ec"
+  },
+  "retained_artifacts_sha256": {
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/cuda/synapse-lie-bench": "049832d82892435479a148cb3bf18362737ed42ccca99272e7ad0c16648ff07e",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/cuda/test-cuda-deferred-flow": "f9d25d72c3b92d79b0fd7aa42db150c84383f2f557815c6f59c31521176831ec",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/cuda/test-cuda-qwen-graph": "ee55279699aa53b8e4fc5b7f4c882780af9643ea74bdbe8e28742b1c5a28a915",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/cuda/test-cuda-hc-write-norm-qualification": "4ce188decda6b48f377a9f743e025f91ea2178b547ce79d11be6755300deefe3",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/cuda/test-cuda-hc-tiled-weights": "47b44c9638257d09e958c12b7cb6b2236fbba23271458ccf6d1f9083601123ac",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/cuda/test-cuda-layer-guards": "e444019299d1bafc7e1f6ec3a395ec04ff9adaf74573bbe7c54a3061556d7083",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/cuda/test-cuda-forward-capture": "6c0703faa2bf9245edf6efaa37873ba0448197a84eaa234b0d75f1e685a42ad9",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/cuda/test-cuda-qsa-score": "aa6bcfb989e5ec9abdb5300893f042a7031cfb442dd7423b2497080e7222276b",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/cuda/test-cuda-moe": "e142aeb4e2eb21da5a2be0265cb54a5d5b3d3019f836b251c2a78819c3c9105b",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-prefill-restore-r1/cuda/synapse-lie-bench": "2ad3c2121fe33dffad6051804d656fe16f9a8f8df2150bd935e6b8d5be3b6608",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-prefill-restore-r1/cuda/test-cuda-qwen-graph": "3e8cb5b0b845d925a026472688cfd1d961a2de1319f7dfe68ca0b73c84344b72",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-prefill-restore-r1/cuda/test-cuda-layer-guards": "d332f70b29c999eed735d9888fc0027502594117f9f45017966fd2b022457c5c",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-prefill-restore-r1/cuda/liblie_cuda_gdn.a": "fd0a84b211f0982b67c0094dc9e2089707fca1f102fcf4d45dbcb7b9ef75f66b",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-tree-build-r1/libgdn-tree.so": "790d0d3fdb1f437cfcc6771b909c5f9bd6c5de1eaa1e5fd2c22e8f0954e8fba1",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-tree-build-r1/tree.o": "469d48fc00e8658d35daea2f9a522640e78e75331747e8a8fa598baf9b87f448",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-tree-build-r1/contract.o": "4eebfc90d7d74d0fdf030cd16eaebea54f3ccd376bc64e23f794515f2894c7f6",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-tree-build-r1/contract-ordinary": "a938f76ac0ee331cedc6781d955a671c96de6f76112f61abc81cdaa2c38384b6",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-tree-build-r1/contract-asan": "295fbcc13ae8c3fbbe8451b0c5581748f3f4693e8ea61932026d425664657094"
+  },
+  "source_files_verified": {
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/cbd628562405cd9b": 12,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/801f56ba21ff5eba": 849,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/source": 437,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-prefill-restore-r1/source": 441,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/5d28654e6f10704b": 7,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/071816ac0e263ea3": 6
+  },
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "reference_stopped": true,
+  "reference_configuration_preserved": true,
+  "gpu_free_at_build_postflight": true,
+  "owned_supervisor_absent": true,
+  "metadata_files_verified": 23,
+  "gpu_numerical_qualified": false,
+  "current_model_selection_changed": false,
+  "pending_model_owner_implemented": false,
+  "final_original_pending_state_qualified": false,
+  "complete_conversion_accepted": false,
+  "performance_accepted": false,
+  "failures_preserved": {
+    "scope": "Observed development failures only; no GPU/model action depended on a failed lookup",
+    "failed_reads": [
+      {
+        "command": "cat third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/gdn_multi.py",
+        "exit_code": 1,
+        "reason": "Actual file is below cuda/; unchanged pinned file subsequently found"
+      },
+      {
+        "command": "sed -n 1,145p tests/test_tree_plan_source.py",
+        "exit_code": 2,
+        "reason": "Comparator is tools/tensorfold-v061/check-tree-plan.py"
+      },
+      {
+        "command": "rg -n gdn/recurrent/convolution src/cuda_qwen_graph.c src/cuda_qwen_state.c src/cuda_qwen_engine.c",
+        "exit_code": 2,
+        "reason": "Last requested path does not exist; existing graph/state reads succeeded"
+      }
+    ],
+    "first_strict_tables_syntax_exit_code": 1,
+    "first_strict_tables_syntax_reason": "REJECT macro with one formal argument encountered a compound literal comma",
+    "correction": "Variadic refusal macro; corrected strict C17 syntax, all compiler/sanitizer CTests and ARM64 controls exit0",
+    "documentation_patch_tool_error": "Expected PROGRESS heading absent; patch applied no changes and was corrected after reading the heading",
+    "remote_build_exit_code": 0,
+    "gpu_numerical_runs": 0
+  },
+  "proof_files": {
+    "evidence/native-gdn-io-tables-local-r1/result.json": "ba7bdad8fbb0d0c75e6925192a9698cadfdd95057050ff02fc880e9c4c9ca857",
+    "evidence/native-gdn-tables-original-host-r1/result.json": "b7d272e072ac738e31c9c43c06d2caa71cebc00b691ed4fd115090ddc2249897",
+    "evidence/native-gdn-io-build-r1/upload-r1/source.json": "284ad0c3b7dbafd64eab55f60888ef3d7467dab472e7b20f1345360986d96488",
+    "evidence/native-gdn-io-build-r1/metadata-r1/raw/result.json": "da41e0c92154471a35760c44e07e07bb436a402af534dcb4f65c103459810241",
+    "evidence/native-gdn-io-build-r1/status-r1/status-stdout.log": "5534323156b5ac10f379a7e75fca8f62e98bfcfa6551ff04135134d62af6dc1d",
+    "evidence/native-gdn-io-build-r1/metadata-r1/read-receipt.json": "608fd78d0ae030fde712595d01959abd4f1fc96fa2ac801446752fb9f0c552b9",
+    "evidence/native-gdn-multi-preparation-audit-r1/source-check.stdout.log": "8add928d181120cd0693e08f4fad98555add86c1a5c8e9ac1cb447a349485248",
+    "evidence/native-gdn-multi-preparation-audit-r1/development-failures.json": "d186f4d0f036523f706e44622a39a18559c0441c080e21ecaced0a350a189ed3"
+  },
+  "remaining": [
+    "Original full front/tree/back GPU bytes, guards, capture and sanitizer qualification",
+    "Actual model owner sealed tables, per-layer scratch/committed banks, stable stream IDs and completion-bound accepted pending ownership",
+    "Final original pending state and fresh complete-model logit/output/performance acceptance",
+    "Attention multi/tree, batching/context growth, PLE read-ahead, model graphs and broader contexts/output/quality/concurrency/performance"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "schema": "synapse-lie.attention-shared-output-ptx-proof.v1",
+  "date": "2026-10-09",
+  "scope": "Selected QSA/KV8 _chunks to chunks_storage<true,5,true,false> final 16 KiB MMA-to-blocked shared output exchange; static PTX and HOST address proof only",
+  "original": {
+    "path": "evidence/attention-ptx-f61688ac-r1/original/_chunks.ptx",
+    "sha256": "23a1377df1c8f8ac72f97ef34e128913b5e838c9897da5686a6a895583cd06ff",
+    "writer_registers": "r1861..r1869 and r1800..r1807, lines 4243-4276",
+    "reader_registers": "r1870..r1877, lines 4284-4300"
+  },
+  "native": {
+    "source": "kernels/cuda/attention.cu:564",
+    "source_sha256": "c715d88f1aff1ec81a0622258d403379cce885db6d5bf0cb177eecd85f3dadf2",
+    "ptx_path": "evidence/mlx-attention-build-4f63be95-r1/attention.ptx",
+    "ptx_sha256": "ab99c52e65a00425cd6d0f3751b9a646e58356409d205aa01f3c8d9fd285b4dd",
+    "selected_entry_sha256": "c431b1adef33ef995e5b100da6f7a45ffe682afa086cb652af55ba722fdc3cb9",
+    "writer_registers": "r2405..r2419 and r2355, selected entry lines 5069-5095",
+    "reader_registers": "r2421..r2429, selected entry lines 5153-5162"
+  },
+  "formula": {
+    "writer": "write = (((lane<<4)&384 | lane&96) XOR ((lane&1 ? 8256 : 0) | (lane&4 ? 4128 : 0))) + ((lane<<3)&16); store write+j*512 for j=0..7",
+    "reader": "read = (((lane<<6)&3584 | (lane<<4)&112) XOR (lane&64 ? 4128 : 0)); load read+j*128 and (read XOR 64)+8192+j*128 for j=0..3",
+    "compiler_variation": "The current PTX uses OR for the writer's final bit16, while the original uses addition. The preceding XOR expression uses bits5,6,7,8,12,13 only, so bit16 is zero and OR equals addition."
+  },
+  "exhaustive_host_result": {
+    "lanes": 128,
+    "writer_vectors": 1024,
+    "unique_writer_vectors": 1024,
+    "reader_vectors": 1024,
+    "unique_reader_vectors": 1024,
+    "writer_reader_address_sets_equal": true,
+    "minimum_byte_address": 0,
+    "maximum_vector_start_byte_address": 16368,
+    "covered_bytes": 16384,
+    "original_native_formula_equal_for_all_lanes": true
+  },
+  "conclusion": "Original and current native selected PTX use the same final shared writer/read addresses and full vector coverage. The compiled output exchange is present; this closes its shared-address correspondence, not register-value or whole-kernel equivalence.",
+  "limits": "No original/current GPU values, fault injection, SASS dataflow, performance or whole-model equivalence was measured. Other attention matrix input layouts remain open."
+}

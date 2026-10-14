@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "created_ns": 1791187847978710154,
+  "scope": "In-progress C17 GDN cycle and convolution acceptance checkpoint; ordinary GPU equal-input proof only",
+  "checkpoint_status": "cuda_sanitizers_running",
+  "numerical_qualified": false,
+  "production_model_selection": false,
+  "complete_conversion_accepted": false,
+  "performance_accepted": false,
+  "graph_owner_qualified": false,
+  "hardware_cuda_fault_qualified": false,
+  "raw_archive_collected": false,
+  "raw_archive_locally_verified": false,
+  "source_sha256": {
+    "CMakeLists.txt": "ed9f24d73fce59d445223a53ad1715e154fadea198d27dfb15be22e17e912408",
+    "include/lie/cuda_gdn_cycle.h": "b92238407830f0a304e38cb4181a46cac81250940c95cbe9609a2e034f86a4b0",
+    "src/cuda_gdn_cycle.c": "2af00741e246c984a76f64a4755ac7ce55ab9f0c9d30093a0c018818ce783f69",
+    "src/cuda_gdn_cycle_contract.c": "6b89d48e2dfa335bd33dde65a4b7f10a098b9e8f7486e031efa8d7048ef576d6",
+    "src/cuda_gdn_cycle_internal.h": "d7d32785442c21f65aa6cb4f98e61eddc22cb04c0807f5eb452e212b12009823",
+    "tests/test_gdn_cycle.c": "dd9e5565a56cd69873e842f007083aedd67c0d134fc8932bf32643567236d6c1",
+    "tests/probe_gdn_cycle_abi.c": "25269b2c395cd42733c5756657b7927e8c20b8c3dba60724b6bc938de5af4e07",
+    "tools/tensorfold-v061/gdn-cycle-ctypes.py": "c66bf4d315c5c445aa873585e2029a448df61f16d3ea0f02c646880b272add8f",
+    "tools/tensorfold-v061/probe-gdn-cycle.py": "f0e84676cd170d8cbc6d5f0f499e13ffa8656fe9955f230db59e971ef058b80b",
+    "tools/tensorfold-v061/run-gdn-cycle-qualification.py": "c139d497b7d6212ac313b7fd3db108525eac7dde51a8f5276dae68b30f0a56bc",
+    "tools/tensorfold-v061/gdn-cycle-evidence.py": "629002efc91264095f9f720541e925123ae2cd2aa47c364b50da1dc82cd5e994",
+    "tools/tensorfold-v061/collect-gdn-cycle.py": "d15438ce93ed4f937cf38f757234f5c5ae3d38e57a51bef255131c3e4625f4e7",
+    "tests/test_gdn_cycle_evidence.py": "ad2285de2192efb79e8142db28e1203a025b5511496c8e631d7448bf6742dc22",
+    "tools/dgx-parity-remote.py": "b9198835b95e9618b09fa7d48b0adf82b75705ffd9dba63d83d784f1105746de"
+  },
+  "host": {
+    "source_bound_files": 21,
+    "profiles": {
+      "gcc-debug": 7,
+      "clang-release": 7,
+      "asan-ubsan": 7
+    },
+    "strict_c17_exit_code": 0,
+    "strict_cpp17_exit_code": 0,
+    "compiled_abi_types": 15,
+    "metadata_parser_passing_controls": 1,
+    "metadata_parser_refusals": 14
+  },
+  "ordinary_gpu": {
+    "attempt": "native-gdn-cycle-qualification-r4",
+    "capsule": "a49a1e2bcd203484",
+    "exit_code": 0,
+    "case_count": 8,
+    "rounds": 72,
+    "fields_exact": 1032,
+    "exact_bytes": 11305173984,
+    "frozen_reference_attempt": "native-gdn-cycle-qualification-r2",
+    "frozen_reference_result_sha256": "88358289e96e7afff52b492c6a0267c7f549b7fa05805e77e81db9acb9665d4e",
+    "result_sha256": "46330f23c9892f45e91c9dff75562a73bac0782e34f721a32bba0e274717d187",
+    "event_observer": "Private CUDA runtime host gate; no timed numerical delay or production worker",
+    "actual_not_ready_polls": [
+      31,
+      32,
+      48,
+      116,
+      31,
+      37,
+      65,
+      193
+    ]
+  },
+  "retained_failures": [
+    {
+      "attempt": "r1",
+      "controller_exit_code": 125,
+      "sdk_arm_exit_code": 1,
+      "cause": "Generated SDK command placeholder syntax; no compilation/numerical GPU execution"
+    },
+    {
+      "attempt": "r2",
+      "controller_exit_code": 125,
+      "ordinary_gpu_exit_code": 0,
+      "memcheck_probe_exit_code": 125,
+      "memcheck_cuda_errors": 0,
+      "cause": "Timed diagnostic NotReady observation missing after nine exact rounds"
+    },
+    {
+      "attempt": "r3",
+      "controller_exit_code": 125,
+      "ordinary_probe_exit_code": 125,
+      "cause": "Frozen witness read-only mount omitted; FileNotFoundError before numerical block"
+    }
+  ],
+  "live_observation": {
+    "attempt": "native-gdn-cycle-qualification-r4",
+    "supervisor": {
+      "pid": 3782493,
+      "start_ticks": 88363398,
+      "state": "S",
+      "same_identity": true
+    },
+    "recorded_exit_code": 125,
+    "ended_ns": null,
+    "errors": [],
+    "arms": [
+      {
+        "name": "sdk-build",
+        "exit_code": 0
+      },
+      {
+        "name": "cpu-cycle-ordinary",
+        "exit_code": 0
+      },
+      {
+        "name": "cpu-cycle-asan",
+        "exit_code": 0
+      },
+      {
+        "name": "equal-input-ordinary",
+        "exit_code": 0
+      },
+      {
+        "name": "equal-input-memcheck",
+        "exit_code": null
+      }
+    ]
+  },
+  "proof_sha256": {
+    "evidence/gdn-cycle-commit-host-r2/result.json": "2f6ae7a3d5dd31f3f3e044bc0882d23d2f55bbc9e819838727120936da64aba0",
+    "evidence/gdn-cycle-abi-r1/result.json": "e97731872a2f4a1733425ecafc151ac8ee35b3a343eb635d531386f8d6ad500f",
+    "evidence/gdn-cycle-parser-r2/result.json": "8072b65463d2809fcb2b7437cd7e866e93b3531560e4b5956153da3194eac929",
+    "evidence/gdn-cycle-prelaunch-r2/result.json": "99a4f74cd656e8997573aaa8b74d2b5439f53fcec6d9f4306ac32e4c9ce6912a",
+    "evidence/gdn-cycle-prelaunch-r3/result.json": "970bcccf45ecf8e4c94159a17b5e215127cf843f472a9d8616fc812ec1d58627",
+    "evidence/gdn-cycle-prelaunch-r4/result.json": "42a013923388fd2db4c938898c6fada5abcbfd2d20a54698eebc2c0fbd167b38",
+    "evidence/dgx-gdn-cycle-qualification-read-r1/raw/result.json": "99ce8824de74e7c28bb358a5df848b2a98819d5fbbd8f59706175d2c7a7904aa",
+    "evidence/dgx-gdn-cycle-qualification-read-r2-01/raw/result.json": "4c8a666ff074d9fc58f0f975f7fbb0f4571456b40c746b05291b0a58a78ebc65",
+    "evidence/dgx-gdn-cycle-qualification-read-r2-01/raw/equal-input-ordinary/operator/result.json": "88358289e96e7afff52b492c6a0267c7f549b7fa05805e77e81db9acb9665d4e",
+    "evidence/dgx-gdn-cycle-qualification-read-r2-01/raw/equal-input-memcheck/operator/result.json": "062647c3f8112fb0e128cb4cb18a9814905b5c12e2c0b7a9f47bd74f8a3a2c52",
+    "evidence/dgx-gdn-cycle-qualification-read-r3-01/raw/result.json": "7509a6d010d369abe5a522359a7ffc9aac469cfe08070461a925269814b658eb",
+    "evidence/dgx-gdn-cycle-qualification-read-r3-01/raw/equal-input-ordinary/operator/result.json": "d089fc467d639c6ef633d4394a26d0acef1545bf55c041303c2587a48977d249",
+    "evidence/dgx-gdn-cycle-qualification-read-r4-01/read-receipt.json": "313eb824f9fbcd3823739e7598628ac9a934fc9613e8d49bb6d9be240037217e",
+    "evidence/dgx-gdn-cycle-qualification-read-r4-01/raw/result.json": "781dc7e9fa5c77b6d972e31b7a9b72018ee4bac40a0eec4fb8b1392310ffd118",
+    "evidence/dgx-gdn-cycle-qualification-read-r4-01/raw/equal-input-ordinary/operator/result.json": "46330f23c9892f45e91c9dff75562a73bac0782e34f721a32bba0e274717d187",
+    "evidence/dgx-gdn-cycle-qualification-status-r4-04/status-stdout.log": "72a8262b68a24e40e36e2866ca09867bfc84a283adc59f092d38aeb682c2d2e4"
+  },
+  "remaining": [
+    "All four actual CUDA sanitizer controls and final source/artifact/reference/process postflight",
+    "Complete immutable raw collection, independent postflight and local byte/archive verification",
+    "Selected-model original pending state, per-layer prefill/decode transitions and complete PLE/KV/history commits",
+    "Attention multi/tree, batching/context growth, original read-ahead/graph flow",
+    "Full-model state/logits including final pending row, context/quality/concurrency/performance gates"
+  ]
+}

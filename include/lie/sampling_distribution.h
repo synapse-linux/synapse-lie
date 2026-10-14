@@ -7,7 +7,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-#define LIE_DISTRIBUTION_ABI 1u
+#define LIE_DISTRIBUTION_ABI 2u
 #define LIE_PROPOSAL_UNITS (1u << 24)
 typedef struct {
   uint32_t abi_version, struct_bytes;
@@ -18,6 +18,7 @@ typedef struct {
   size_t token_id_count;
   const lie_sampling_penalty *penalties;
   size_t penalty_count;
+  lie_dry_state *dry;
 } lie_sampling_ranked_row;
 typedef struct {
   const uint32_t *ids;

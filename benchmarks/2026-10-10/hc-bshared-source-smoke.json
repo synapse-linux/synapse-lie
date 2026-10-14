@@ -1,0 +1,70 @@
+{
+  "schema": "synapse-lie-hc-bshared-source-and-smoke-v1",
+  "date": "2026-10-10",
+  "branch": "feature/dgx-spark",
+  "base_commit": "b99b4c1d3ca12325ded947ba429d43230b4e2999",
+  "original_source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "source_sha256": {
+    "kernels/cuda/hc_tiled.cuh": "317ad9fcb39d5a54c2475d395444b36be5ac194fe3fbe7529e32d9af89ad0b9e",
+    "kernels/cuda/qmm_tiled_operand.cuh": "8cfcca5651fa07bd788e0593c908f9d65bf9b55c28014844729f97d73628be5b",
+    "tools/verify_hc_tiled_mma_coordinates.py": "1dd7f30520dd47dcf55b69e445029693014872395710393931dbf949fba947c5"
+  },
+  "coordinate_report_sha256": "141a3030fc249d921d22c4a4aa910a580c89b8bee47c0ce16caa4896002c3862",
+  "supervised_exits": {
+    "stage": 0,
+    "configure": 0,
+    "build": 0,
+    "8k256": 0
+  },
+  "binary_sha256": "c640fd09a410bb0320b4e5e89eb7b850824a90cfc0a332617720caec03db26db",
+  "model_id": "Vontra/Qwen3.8-Flash-Next-MLX-4bit-MTP",
+  "model_revision": "dadefa8066e3be900a0d148d0f5a2f4eb1cf6534",
+  "input_sha256": "19aea64c0714ecc60ee86d77620a3b3ae679403ee93134c919890f119e0f5374",
+  "options": {
+    "context": 262144,
+    "physical_prompt": 8192,
+    "chunk": 2048,
+    "outputs": 256,
+    "concurrency": 1,
+    "kv_bits": 8,
+    "mtp_depth": 0,
+    "gdn_flow": "collective",
+    "sampling": "device",
+    "temperature": 1,
+    "top_k": 20,
+    "top_p": 0.95,
+    "seed": 1234,
+    "ple": "ram"
+  },
+  "outputs": {
+    "native_ids": 256,
+    "reference_prefix_ids": 256,
+    "equal": true,
+    "i32le_sha256": "6e907850c02252ee8a859e492b4a46642e9933d6a028c7593e53d3dd03630352"
+  },
+  "sass": {
+    "before_ldsm": [
+      80,
+      4,
+      4
+    ],
+    "after_ldsm": [
+      120,
+      8,
+      8
+    ],
+    "hmma_and_ldgsts_unchanged": true,
+    "evidence_sha256": "25f0bb189991dbd3dbb02a4ee58586df434a55e8fbc16f54140b0a534ea67fcc"
+  },
+  "supervisor": {
+    "all_children_absent": true,
+    "remaining_owned_identities": 0,
+    "thermal_violations": 0,
+    "max_gpu_c": 60.0,
+    "postflight_lease_reacquired": true,
+    "postflight_two_scans_clear": true
+  },
+  "local_evidence": "evidence/hc-bshared-20261010-r1",
+  "remote_files_hash_equal": 17,
+  "limits": "One 8K/256 C1 ID witness and static SASS counts. No State/logit register-payload comparison, multi-request/long-context/fault qualification or repeatable performance claim. HC decode checklist item remains open."
+}

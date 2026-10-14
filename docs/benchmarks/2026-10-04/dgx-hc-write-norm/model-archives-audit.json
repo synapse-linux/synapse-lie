@@ -1,0 +1,35 @@
+{
+  "exit_code": 0,
+  "scope": "Both local archives,1352 raw activation bindings,548 paired field hashes/sizes and256 sampled IDs/statuses; complete conversion not accepted",
+  "archives": [
+    {
+      "exit_code": 0,
+      "kind": "native",
+      "scope": "Streamed verification of every archive member and raw activation hash; native sampling token/status uses the actual eight-byte contract",
+      "members_verified": 831,
+      "activation_files_verified": 804,
+      "sampled_ids_verified": 256,
+      "archive_sha256": "c490daf3dfedf3f28b9e5310b7cdd711f5638bcafc8a22ca2760bdca38ba67ba",
+      "owned_identities_absent": 9,
+      "postflight_owned_identities_absent": 10,
+      "complete_conversion_accepted": false
+    },
+    {
+      "exit_code": 0,
+      "kind": "original",
+      "scope": "Streamed verification of every archive member and raw activation hash; native sampling token/status uses the actual eight-byte contract",
+      "members_verified": 571,
+      "activation_files_verified": 548,
+      "sampled_ids_verified": 0,
+      "archive_sha256": "525ea3d28f79a2b5403a9bc50ed6f939f8365a53ef7ee096e7453e47a6061de3",
+      "owned_identities_absent": 9,
+      "postflight_owned_identities_absent": 10,
+      "complete_conversion_accepted": false
+    }
+  ],
+  "fields_paired": 548,
+  "activation_files_verified": 1352,
+  "sampled_ids_verified": 256,
+  "model_archive_members_verified": 1402,
+  "complete_conversion_accepted": false
+}

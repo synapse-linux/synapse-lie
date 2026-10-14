@@ -1,0 +1,124 @@
+{
+  "C17_ABI_State_reactive_ownership_workers_launch_geometry_changed": false,
+  "actual_bindings": [
+    "Separate HC act/injection/mix through existing sig/SiLU calls",
+    "Selected paired tiled and fragment fused HC gates",
+    "HC prefill upmix existing BF16 sigmoid wrapper",
+    "Attention, PLE and router existing exp/full-div wrappers"
+  ],
+  "algorithmic_parity_accepted": false,
+  "base_commit": "b2097e060c28db84a26fbccf89e233d6ea2641f1",
+  "compiler_reference_commit": "f797708c0626e5f9840ca5b0a98790e2c7cb09ad",
+  "compiler_reference_proves_installed_transform_identity": false,
+  "compiler_source_linked": false,
+  "configuration_build_preparation_tests_sanitizer_sdk_gpu_model_remote_execution": false,
+  "contract": "docs/CUDA-TRITON-F32-SOURCE.md",
+  "deferred": [
+    "Complete remaining selected-path operation/launch source correspondence",
+    "Actual installed PTX/SASS, contraction, FTZ and compiled resource cost",
+    "Grouped coherent HOST/sanitizer/SDK/GPU/model correctness",
+    "State/logit/token identity and matched repeated cold/warm long-context PP/TG"
+  ],
+  "derived_caller_licenses": "MIT AND Apache-2.0; retained TensorFold LICENSE/NOTICE",
+  "frontend_Jinja_blocks_prepared_ID_inference_completion": false,
+  "kind": "manual_source_correspondence",
+  "native_sources": [
+    {
+      "bytes": 1157,
+      "path": "kernels/cuda/triton_f32.cuh",
+      "sha256": "829c93b5ff0e51df9bc041f559b56b4039514db02d95456b5b39339cdbcb89d7"
+    },
+    {
+      "bytes": 16233,
+      "path": "kernels/cuda/hc.cu",
+      "sha256": "8ff99de7567bd6bafcc1c3d178b0cb53641f20b21803f7f78b9655a0c9d4c7e1"
+    },
+    {
+      "bytes": 11874,
+      "path": "kernels/cuda/hc_tiled.cuh",
+      "sha256": "2578aa787441d75ea655f67ea35983ea31413cd5dfe52762482356d4daf99b90"
+    },
+    {
+      "bytes": 17760,
+      "path": "kernels/cuda/hc_fused.cu",
+      "sha256": "95beb3ca19cab89e966a88fa2f641991c83a13aaa3bd305f8f2c9728055b4762"
+    },
+    {
+      "bytes": 7622,
+      "path": "kernels/cuda/hc_prefill_upmix.cu",
+      "sha256": "d8133942267fd7da1707391e62f9bd41944d46f86ec3110747be74ce4c55b67e"
+    },
+    {
+      "bytes": 55280,
+      "path": "kernels/cuda/attention.cu",
+      "sha256": "3cb54f498a6c15df63611182869b81b11d1602cef4a2db654843c973f1a7ad2c"
+    },
+    {
+      "bytes": 11631,
+      "path": "kernels/cuda/ple.cu",
+      "sha256": "2e730a669d25bb6a3f8451527059ca5beff1bf019e02cd84319f9e0f8495d6a3"
+    },
+    {
+      "bytes": 15593,
+      "path": "kernels/cuda/moe.cu",
+      "sha256": "9335fcfe5387d71502256c548868cb5131a01bd9e7f6242f45342a3908dd123b"
+    }
+  ],
+  "new_helper_license": "MIT",
+  "operations": {
+    "BF16_rounding": "Retained in callers at original boundaries",
+    "FTZ": "No explicit FTZ suffix added; installed acceptance deferred",
+    "divide": "div.full.f32; original numerator and denominator",
+    "exp": "FP32 RN multiply by 0x1.715476p+0f, then ex2.approx.f32",
+    "sigmoid": "divide(1, RN add(1, exp(-x)))",
+    "silu": "divide(x, RN add(1, exp(-x))); no sigmoid multiply"
+  },
+  "performance_accepted": false,
+  "preserved_original_CUDA_math": [
+    "GDN expf, log1pf, sigmoid/softplus/convolution arithmetic",
+    "Expert SwiGLU expf and ordinary denominator division",
+    "Captured attention H32 reciprocal/FMA specialization",
+    "PLE roots and selected HC S4 quarter multiply"
+  ],
+  "recipe_commit": "4c0dea8ebe93a1d445d6a716b5a38995ff6e9362",
+  "recorded_original_compiler": "3.7.1+gitf797708c.nv26.7",
+  "references": [
+    {
+      "bytes": 36235,
+      "path": "third_party/triton-f797708c-pipeline/third_party/nvidia/lib/TritonNVIDIAGPUToLLVM/ElementwiseOpToLLVM.cpp",
+      "sha256": "90261ec90c0f47e8d42f9c4aca94f5608cb26d3083bd0e7c05204353c1eed540"
+    },
+    {
+      "bytes": 1132,
+      "path": "third_party/triton-f797708c-pipeline/LICENSE",
+      "sha256": "92640fb97222fd0a698ff28ce0c3782c172623f8d6c609b557636a80f28fb946"
+    },
+    {
+      "bytes": 27255,
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/glue.py",
+      "sha256": "6934d5de5919ee222b347d5841036c2c4ea28784d7f5419f93128f9ff099e5ff"
+    },
+    {
+      "bytes": 10380,
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/gdn.cu",
+      "sha256": "9c280d8389c8732d709e2786e99c44d70b66621f95a23909f28a3c0439314bbd"
+    },
+    {
+      "bytes": 4226,
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/cuda/experts.cuh",
+      "sha256": "8de734885943e6f547feae4796aa1d7bdacf119494c99c776e4d0cc165d1fec0"
+    },
+    {
+      "bytes": 11358,
+      "path": "third_party/tensorfold-v061-path/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "bytes": 356,
+      "path": "third_party/tensorfold-v061-path/NOTICE",
+      "sha256": "74b59811a5ebc3c28e7fc89f8f189854b6ca6d44392a98394950b24ba3c1b8e7"
+    }
+  ],
+  "schema": 1,
+  "tensorfold_commit": "17c73e189f5e6a5304cda7ea37f086f9c49b4788"
+}

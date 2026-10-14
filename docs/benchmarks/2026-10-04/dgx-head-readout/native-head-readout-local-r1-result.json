@@ -1,0 +1,27 @@
+{
+  "started_ns": 1791138297826502981,
+  "scope": "C17 readout-only head submission/contracts only; no CPU model arithmetic or GPU work",
+  "commands": [
+    {
+      "variant": "debug",
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/hc-write-norm-debug-r2",
+        "--parallel",
+        "2",
+        "--target",
+        "test-model-io",
+        "test-hc-prompt",
+        "test-hc"
+      ],
+      "exit_code": 2
+    }
+  ],
+  "exit_code": 2,
+  "error": {
+    "type": "RuntimeError",
+    "message": "Focused readout test failed"
+  },
+  "ended_ns": 1791138298144167486
+}

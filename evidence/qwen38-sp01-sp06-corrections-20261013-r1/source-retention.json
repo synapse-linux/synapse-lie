@@ -1,0 +1,6 @@
+{
+  "source_archive_sha256": "d5838b69c49b017710c9ba4e135042d9bf6b48f72462590136bfb6a24922a600",
+  "local_transfer_archive_removed": true,
+  "persistent_source": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/d5838b69c49b0177",
+  "persistent_archive": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/staging/qwen38-sp01-sp06-corrections-20261013-r1/source.tar.gz"
+}

@@ -1,0 +1,3 @@
+label,scope,run,prompt_tokens,concurrency,accounted_bytes,memory_budget_bytes,load_ns,setup_ns,generation_ns,output_tokens,output_per_generation_wall_tps,seed,temperature,top_k,top_p,ignore_eos
+Synthetic GPU fixture - NOT MODEL PERFORMANCE,Unclassified CUDA input; model identity and qualification not recorded,0,15,1,25667640,31653700,9862109,2201233,23524962,5,212.54019453889023,1234,1,20,0.95,False
+Synthetic GPU fixture - NOT MODEL PERFORMANCE,Unclassified CUDA input; model identity and qualification not recorded,1,15,2,31653700,31653700,8019850,1796563,15410361,10,648.9140650241743,1234,1,20,0.95,False

@@ -1,0 +1,596 @@
+{
+  "cast_domain": [
+    "BOOL",
+    "U8",
+    "I8",
+    "U16",
+    "I16",
+    "F16",
+    "BF16",
+    "U32",
+    "I32",
+    "F32",
+    "U64",
+    "I64",
+    "F64",
+    "F8_E4M3FN"
+  ],
+  "cuda_compiled": false,
+  "definitions": [
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "fa91df9487e4f878ffd0d95f1da6bb93840939e07abc0397b39a2bfca38dbcc6",
+      "needle": "template <typename T>\nstruct function_traits",
+      "nvidia_section": false,
+      "original_sha256": "fa91df9487e4f878ffd0d95f1da6bb93840939e07abc0397b39a2bfca38dbcc6",
+      "path": "aten/src/ATen/detail/FunctionTraits.h"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "5376ce918f14d03bc3fa9d3344b7417ab0e9a2c3ced4ff6d7f766b5454e5ade5",
+      "needle": "template <typename ClassType, typename T>\nstruct function_traits",
+      "nvidia_section": false,
+      "original_sha256": "5376ce918f14d03bc3fa9d3344b7417ab0e9a2c3ced4ff6d7f766b5454e5ade5",
+      "path": "aten/src/ATen/detail/FunctionTraits.h"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "1fc389ce1ff98e6dece5cb517b7020b3ae99063a0e53495b8cf1ddaa31dc77f8",
+      "needle": "template <typename ClassType, typename ReturnType, typename... Args>\nstruct function_traits",
+      "nvidia_section": false,
+      "original_sha256": "1fc389ce1ff98e6dece5cb517b7020b3ae99063a0e53495b8cf1ddaa31dc77f8",
+      "path": "aten/src/ATen/detail/FunctionTraits.h"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "bf188c75f003152baaea153a38b071e8b0b277732e5cdea2eb0b3d1b19ed3c01",
+      "needle": "template <typename T>\nstruct function_traits<T&>",
+      "nvidia_section": false,
+      "original_sha256": "bf188c75f003152baaea153a38b071e8b0b277732e5cdea2eb0b3d1b19ed3c01",
+      "path": "aten/src/ATen/detail/FunctionTraits.h"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "fb446b0f0ff649e45580b808e0c7d595e0d99433da5e972ba9109afb1e42198c",
+      "needle": "template <typename T>\nstruct function_traits<T*>",
+      "nvidia_section": false,
+      "original_sha256": "fb446b0f0ff649e45580b808e0c7d595e0d99433da5e972ba9109afb1e42198c",
+      "path": "aten/src/ATen/detail/FunctionTraits.h"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "b3b230544149451f9327ac0f7a738ec49b6666dd10ef8dab85bfacaf6531f1eb",
+      "needle": "template <typename ReturnType, typename... Args>\nstruct function_traits",
+      "nvidia_section": false,
+      "original_sha256": "b3b230544149451f9327ac0f7a738ec49b6666dd10ef8dab85bfacaf6531f1eb",
+      "path": "aten/src/ATen/detail/FunctionTraits.h"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "327575f4b0a3fe0a1bb42918d92ff79f067c9209681093ba7269cc43ab755c32",
+      "needle": "template <class To, class From>",
+      "nvidia_section": false,
+      "original_sha256": "327575f4b0a3fe0a1bb42918d92ff79f067c9209681093ba7269cc43ab755c32",
+      "path": "torch/headeronly/util/bit_cast.h"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "cb1ff478c8717446c00bac1d4f76cb8d0000d63dd08abbd11ae62295ffd30695",
+      "needle": "struct alignas(2) BFloat16 {",
+      "nvidia_section": false,
+      "original_sha256": "cb1ff478c8717446c00bac1d4f76cb8d0000d63dd08abbd11ae62295ffd30695",
+      "path": "torch/headeronly/util/BFloat16.h"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "2b32c60e5b04cee254dbc4a07c3021bc8efbaa496accb81de3dd65f685a6721c",
+      "needle": "inline C10_HOST_DEVICE float f32_from_bits(",
+      "nvidia_section": false,
+      "original_sha256": "2b32c60e5b04cee254dbc4a07c3021bc8efbaa496accb81de3dd65f685a6721c",
+      "path": "torch/headeronly/util/BFloat16.h"
+    },
+    {
+      "bounded_by": "\n\n} // namespace detail",
+      "kernel_guard_added": false,
+      "materialized_sha256": "b15eb4eff5d6def3842490fd26aac0ccc0b5c3f2bbc83ab37e1ee8b661477c0c",
+      "needle": "inline C10_HOST_DEVICE uint16_t round_to_nearest_even(",
+      "nvidia_section": false,
+      "original_sha256": "b15eb4eff5d6def3842490fd26aac0ccc0b5c3f2bbc83ab37e1ee8b661477c0c",
+      "path": "torch/headeronly/util/BFloat16.h"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "31c89c55c6ac5c872e95e5cb698a3444bc90719de999cb3074006b0c05a4151d",
+      "needle": "inline C10_HOST_DEVICE BFloat16::BFloat16(float value)",
+      "nvidia_section": false,
+      "original_sha256": "31c89c55c6ac5c872e95e5cb698a3444bc90719de999cb3074006b0c05a4151d",
+      "path": "torch/headeronly/util/BFloat16.h"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "749db34738e7da5adf4b2e17e27752c9b16d25a9baff36340504000a632c100c",
+      "needle": "inline C10_HOST_DEVICE BFloat16::operator float() const",
+      "nvidia_section": false,
+      "original_sha256": "749db34738e7da5adf4b2e17e27752c9b16d25a9baff36340504000a632c100c",
+      "path": "torch/headeronly/util/BFloat16.h"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "c9b10a2ab5b4683e6a1e99dc2e5f49d761b227f42e34a88023f210485f42c1e0",
+      "needle": "inline C10_HOST_DEVICE BFloat16::BFloat16(const __nv_bfloat16& value)",
+      "nvidia_section": false,
+      "original_sha256": "c9b10a2ab5b4683e6a1e99dc2e5f49d761b227f42e34a88023f210485f42c1e0",
+      "path": "torch/headeronly/util/BFloat16.h"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "f76f18e0d310fbf5ee86a5f9bcf87f2f1afe7edf34029a4616d550101dd239bd",
+      "needle": "inline C10_HOST_DEVICE BFloat16::operator __nv_bfloat16() const",
+      "nvidia_section": false,
+      "original_sha256": "f76f18e0d310fbf5ee86a5f9bcf87f2f1afe7edf34029a4616d550101dd239bd",
+      "path": "torch/headeronly/util/BFloat16.h"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "7f31d06b9875fc68a9ce5ca535ed504a6bdf0b1fc7067b74290c06eea8e28fd8",
+      "needle": "template <typename T>\nstruct LoadImpl",
+      "nvidia_section": false,
+      "original_sha256": "7f31d06b9875fc68a9ce5ca535ed504a6bdf0b1fc7067b74290c06eea8e28fd8",
+      "path": "c10/util/Load.h"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "dd0621b3b2c3e16b84e4ed0398517a0dd4ef51d893a747be9956bf668dddb266",
+      "needle": "template <typename T>\nC10_HOST_DEVICE constexpr T load(const void* src)",
+      "nvidia_section": false,
+      "original_sha256": "dd0621b3b2c3e16b84e4ed0398517a0dd4ef51d893a747be9956bf668dddb266",
+      "path": "c10/util/Load.h"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "d21a9d0cb5c35b8f7086e95ad7a64651290ee20816d8802a17fd35829be67354",
+      "needle": "template <typename scalar_t>\nC10_HOST_DEVICE constexpr scalar_t load(const scalar_t* src)",
+      "nvidia_section": false,
+      "original_sha256": "d21a9d0cb5c35b8f7086e95ad7a64651290ee20816d8802a17fd35829be67354",
+      "path": "c10/util/Load.h"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "4dfa54d1144062c6346e5a6310b66e070f4c11ab2da911242d1231129e5aacfd",
+      "needle": "template <typename dest_t, typename src_t>\nstruct needs_real",
+      "nvidia_section": false,
+      "original_sha256": "4dfa54d1144062c6346e5a6310b66e070f4c11ab2da911242d1231129e5aacfd",
+      "path": "c10/util/TypeCast.h"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "0abf7afc3affce53e439dbea0b372a93aaded19b9e02bf7c0a1b883a5a9deb5e",
+      "needle": "template <bool, typename src_t>\nstruct maybe_real",
+      "nvidia_section": false,
+      "original_sha256": "0abf7afc3affce53e439dbea0b372a93aaded19b9e02bf7c0a1b883a5a9deb5e",
+      "path": "c10/util/TypeCast.h"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "a67fb5b7e8700a1fd7be1e616c61ceb1d457b6b29446f36e0d2dd3efc697578e",
+      "needle": "template <typename dest_t, typename src_t>\nC10_HOST_DEVICE __ubsan_ignore_undefined__",
+      "nvidia_section": false,
+      "original_sha256": "a67fb5b7e8700a1fd7be1e616c61ceb1d457b6b29446f36e0d2dd3efc697578e",
+      "path": "c10/util/TypeCast.h"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "4a0fa940171e1b52b0bd5203ca7e7ab5780ec3270eeb39e3a8ede1f4d0817210",
+      "needle": "template <typename dest_t, typename src_t>\nstruct static_cast_with_inter_type",
+      "nvidia_section": false,
+      "original_sha256": "4a0fa940171e1b52b0bd5203ca7e7ab5780ec3270eeb39e3a8ede1f4d0817210",
+      "path": "c10/util/TypeCast.h"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "0d6f8c93923e6c1f7ef4fcf2f1663e7ab6f7075ecb6001dc77a5fbe1abd0c602",
+      "needle": "template <typename To, typename From>\nC10_HOST_DEVICE To convert(",
+      "nvidia_section": false,
+      "original_sha256": "0d6f8c93923e6c1f7ef4fcf2f1663e7ab6f7075ecb6001dc77a5fbe1abd0c602",
+      "path": "c10/util/TypeCast.h"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "lie_extension": "E4M3FN checkpoint scalar source cast; original DynamicCast body otherwise retained",
+      "materialized_sha256": "6e1cea630ddccd19014af26cd1155cd4098fbea5809c613cb30ac5c609f151db",
+      "needle": "template <typename dest_t>\nC10_HOST_DEVICE inline dest_t fetch_and_cast(",
+      "nvidia_section": false,
+      "original_sha256": "aeeeb03faeb18bb53eae6a2998967ceb2ff7f076a1270bc742f846fc0cdb8f9a",
+      "path": "c10/core/DynamicCast.h"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "e2f7c3417f836d2cea52133cc6c1a47100db615b0a178e088e03644fee206452",
+      "needle": "template <typename src_t>\nC10_HOST_DEVICE inline void cast_and_store(",
+      "nvidia_section": false,
+      "original_sha256": "e2f7c3417f836d2cea52133cc6c1a47100db615b0a178e088e03644fee206452",
+      "path": "c10/core/DynamicCast.h"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "f8da6b17a31962de6cb4246a01be6aa2ff67c04fda06992f729de57670245872",
+      "needle": "template <typename Value>\nstruct DivMod",
+      "nvidia_section": false,
+      "original_sha256": "f8da6b17a31962de6cb4246a01be6aa2ff67c04fda06992f729de57670245872",
+      "path": "aten/src/ATen/cuda/detail/IntegerDivider.cuh"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "a63416ddaa997a4a5be8ce4c28b8a285851669d773417d50ec3f0103fc2462b8",
+      "needle": "template <typename Value>\nstruct IntDivider",
+      "nvidia_section": false,
+      "original_sha256": "a63416ddaa997a4a5be8ce4c28b8a285851669d773417d50ec3f0103fc2462b8",
+      "path": "aten/src/ATen/cuda/detail/IntegerDivider.cuh"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "dd1ec63e69ecd2eb0c2bf8bd30af09529fc3d1a4121ca20218d342c93ffa056e",
+      "needle": "template <>\nstruct IntDivider<unsigned int>",
+      "nvidia_section": false,
+      "original_sha256": "dd1ec63e69ecd2eb0c2bf8bd30af09529fc3d1a4121ca20218d342c93ffa056e",
+      "path": "aten/src/ATen/cuda/detail/IntegerDivider.cuh"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "4c1b8595a01367e21026a994aad4d8990f12d2bdb1faf3580600cc6cc626cc8c",
+      "needle": "template <int NARGS, typename index_t = uint32_t, bool signed_strides = false>",
+      "nvidia_section": false,
+      "original_sha256": "4c1b8595a01367e21026a994aad4d8990f12d2bdb1faf3580600cc6cc626cc8c",
+      "path": "aten/src/ATen/cuda/detail/OffsetCalculator.cuh"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "4bbc5fdff91fc02f8650ed8944e030cbab1c4fedbd0c11c5137d9576647c0c4f",
+      "needle": "template <int NARGS, typename index_t = uint32_t>\nstruct TrivialOffsetCalculator",
+      "nvidia_section": false,
+      "original_sha256": "4bbc5fdff91fc02f8650ed8944e030cbab1c4fedbd0c11c5137d9576647c0c4f",
+      "path": "aten/src/ATen/cuda/detail/OffsetCalculator.cuh"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "47a0ac6561f00c8a9d652268b840e14e1f841b6baa75f3534369c911746ab33f",
+      "needle": "constexpr uint32_t num_threads()",
+      "nvidia_section": true,
+      "original_sha256": "47a0ac6561f00c8a9d652268b840e14e1f841b6baa75f3534369c911746ab33f",
+      "path": "aten/src/ATen/native/cuda/thread_constants.h"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "fa26644f77f4b27d6edfc94f5954e9d0fcc8ca440885a933e82f501e2edfb4c8",
+      "needle": "template<template<int i> typename func, int end, int current=0>",
+      "nvidia_section": false,
+      "original_sha256": "fa26644f77f4b27d6edfc94f5954e9d0fcc8ca440885a933e82f501e2edfb4c8",
+      "path": "aten/src/ATen/native/cuda/MemoryAccess.cuh"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "9f6fb41b000d5231a8092f1e1db647c43593e5ae2242736489bfd3cfadcff74c",
+      "needle": "template<template<int i> typename func, int end>\nstruct static_unroll",
+      "nvidia_section": false,
+      "original_sha256": "9f6fb41b000d5231a8092f1e1db647c43593e5ae2242736489bfd3cfadcff74c",
+      "path": "aten/src/ATen/native/cuda/MemoryAccess.cuh"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "ef9dcbabbe0563831ff72a7be925d8491bbe68dacb77d058b225bf48ebbed7ea",
+      "needle": "template<int arg_index>\nstruct vectorized_load_helper",
+      "nvidia_section": false,
+      "original_sha256": "ef9dcbabbe0563831ff72a7be925d8491bbe68dacb77d058b225bf48ebbed7ea",
+      "path": "aten/src/ATen/native/cuda/MemoryAccess.cuh"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "1336fe7e1b5d0bcf5350bc8f00a072f10e38fa86ac0d5f72774f1a52b6676c7c",
+      "needle": "template<int arg_index>\nstruct unroll_load_helper",
+      "nvidia_section": false,
+      "original_sha256": "1336fe7e1b5d0bcf5350bc8f00a072f10e38fa86ac0d5f72774f1a52b6676c7c",
+      "path": "aten/src/ATen/native/cuda/MemoryAccess.cuh"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "826313cec1dbe4311920eff1789f15a33bdadeffcfab589f03c988877cdbc7c7",
+      "needle": "struct LoadWithoutCast {",
+      "nvidia_section": false,
+      "original_sha256": "826313cec1dbe4311920eff1789f15a33bdadeffcfab589f03c988877cdbc7c7",
+      "path": "aten/src/ATen/native/cuda/MemoryAccess.cuh"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "631a0f267ff5459ada2dfb2cc8f4d687708acf833e4322f63b65a69699931017",
+      "needle": "template <int N>\nstruct LoadWithCast",
+      "nvidia_section": false,
+      "original_sha256": "631a0f267ff5459ada2dfb2cc8f4d687708acf833e4322f63b65a69699931017",
+      "path": "aten/src/ATen/native/cuda/MemoryAccess.cuh"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "b2114b92305851fd221286fe643d331597fa567039d3f14cd5b910e6186da69b",
+      "needle": "struct StoreWithoutCast {",
+      "nvidia_section": false,
+      "original_sha256": "b2114b92305851fd221286fe643d331597fa567039d3f14cd5b910e6186da69b",
+      "path": "aten/src/ATen/native/cuda/MemoryAccess.cuh"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "98e5c8df01f799bd9483305690f1dc80efb1cf1a5de461c03ac46601b467320d",
+      "needle": "template <int N = 1>\nstruct StoreWithCast",
+      "nvidia_section": false,
+      "original_sha256": "98e5c8df01f799bd9483305690f1dc80efb1cf1a5de461c03ac46601b467320d",
+      "path": "aten/src/ATen/native/cuda/MemoryAccess.cuh"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "356103148481c247d28c32cd587fa36df7769118dfbaadd588a0d899e4c0e85f",
+      "needle": "template<typename scalar_t, int vec_size>\nstruct alignas(",
+      "nvidia_section": false,
+      "original_sha256": "356103148481c247d28c32cd587fa36df7769118dfbaadd588a0d899e4c0e85f",
+      "path": "aten/src/ATen/native/cuda/MemoryAccess.cuh"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "c3e0d1ae44e6a1e4ae3c9719af9a03bcba004a6cce3518bc1935a00ca38dc1f3",
+      "needle": "template <int vec_size, typename scalar_t>\n__device__ aligned_vector<scalar_t, vec_size> load_vector(",
+      "nvidia_section": false,
+      "original_sha256": "c3e0d1ae44e6a1e4ae3c9719af9a03bcba004a6cce3518bc1935a00ca38dc1f3",
+      "path": "aten/src/ATen/native/cuda/MemoryAccess.cuh"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "4d4b97c33a22ebe29f73db4d3813ba3f9c1ca9b677f4d9912bee47f1850d1db3",
+      "needle": "template <\n    int num_threads,\n    typename data_t,",
+      "nvidia_section": false,
+      "original_sha256": "4d4b97c33a22ebe29f73db4d3813ba3f9c1ca9b677f4d9912bee47f1850d1db3",
+      "path": "aten/src/ATen/native/cuda/MemoryAccess.cuh"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "78d52bc0cb06f54aad064ff177d6bd8f9b9160932c313db10fae01ed840fafb6",
+      "needle": "using unroll = unroll_base",
+      "nvidia_section": false,
+      "original_sha256": "78d52bc0cb06f54aad064ff177d6bd8f9b9160932c313db10fae01ed840fafb6",
+      "path": "aten/src/ATen/native/cuda/MemoryAccess.cuh"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "6d34ce290fcd85cf942d83babc1e8d3674a643344756357829b0f9c2988e2e5e",
+      "needle": "template <int vec_size, typename data_t, int elems_per_thread>",
+      "nvidia_section": false,
+      "original_sha256": "6d34ce290fcd85cf942d83babc1e8d3674a643344756357829b0f9c2988e2e5e",
+      "path": "aten/src/ATen/native/cuda/MemoryAccess.cuh"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "bd055ff70acd1c3de56f7b31a744f78f173b24e56b583ea57e131afbc40abfc1",
+      "needle": "template <bool reverted_idx = false, typename func_t, typename policy_t>",
+      "nvidia_section": false,
+      "original_sha256": "bd055ff70acd1c3de56f7b31a744f78f173b24e56b583ea57e131afbc40abfc1",
+      "path": "aten/src/ATen/native/cuda/Loops.cuh"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "f3fa48fa28b18cd9818ef1e7eb1d6a4fd3653fee3381545ad8d95d7bf43297d2",
+      "needle": "template <typename args_t, size_t... Is>\nconstexpr auto sum_of_sizes(",
+      "nvidia_section": false,
+      "original_sha256": "f3fa48fa28b18cd9818ef1e7eb1d6a4fd3653fee3381545ad8d95d7bf43297d2",
+      "path": "aten/src/ATen/native/cuda/CUDALoops.cuh"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "9d3ab47e967328d17b95eaab5c2f1f986f32453c7903967eee1cb3ecbc3e8c5f",
+      "needle": "template <int io_sizes>\nconstexpr auto elems_per_thread()",
+      "nvidia_section": true,
+      "original_sha256": "9d3ab47e967328d17b95eaab5c2f1f986f32453c7903967eee1cb3ecbc3e8c5f",
+      "path": "aten/src/ATen/native/cuda/CUDALoops.cuh"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "0ca8baa9856281dba77c7472e7d724d366bb4123f66a897753fb533c3cd80b2a",
+      "needle": "template <int io_sizes>\nconstexpr auto io_block_work_size()",
+      "nvidia_section": false,
+      "original_sha256": "0ca8baa9856281dba77c7472e7d724d366bb4123f66a897753fb533c3cd80b2a",
+      "path": "aten/src/ATen/native/cuda/CUDALoops.cuh"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "0cbb0ef4ef9a01870328bd0eda174e0e9a747c930d113114abfc9b20b12e17fe",
+      "needle": "template <typename func_t>\nconstexpr auto calc_io_size()",
+      "nvidia_section": false,
+      "original_sha256": "0cbb0ef4ef9a01870328bd0eda174e0e9a747c930d113114abfc9b20b12e17fe",
+      "path": "aten/src/ATen/native/cuda/CUDALoops.cuh"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": true,
+      "materialized_sha256": "97a9ea7347ea13f5255b817f7f002d9186e405998db8ef63cafea81353f30b32",
+      "needle": "template <int vec_size, typename func_t, typename array_t>\nC10_LAUNCH_BOUNDS_1(num_threads())",
+      "nvidia_section": false,
+      "original_sha256": "66e98adae49e68857ba77f221051e0fd39b112fdfe6f67dc71b6a476deb57ff0",
+      "path": "aten/src/ATen/native/cuda/CUDALoops.cuh"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": true,
+      "materialized_sha256": "002341f7272690fb506fa67ae390a9492887429628f7e5924b8f0504e7e216bf",
+      "needle": "template <\n    typename func_t,\n    typename array_t,\n    int elems_per_thread,",
+      "nvidia_section": false,
+      "original_sha256": "41a8e4c6290e042c9dd3615b7f25c75a30f9cf901906637383dd6b91b3d42564",
+      "path": "aten/src/ATen/native/cuda/CUDALoops.cuh"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": true,
+      "materialized_sha256": "8dd5159808d887cb9767fce44d845ef67687b52f94f071bdf09a3f37346b4004",
+      "needle": "template <int nt, int vt, typename func_t>\nC10_LAUNCH_BOUNDS_2(nt, 4)",
+      "nvidia_section": false,
+      "original_sha256": "572db2fed27623ab42265d428c768d0ed8a2241ca6392065e9adb9a7ede0b591",
+      "path": "aten/src/ATen/native/cuda/CUDALoops.cuh"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "b1afd66d5a93dab7f2cd4bc6ace42947a54567d7fb7e0304b0f1fd5c946b0cb7",
+      "needle": "template <typename traits, typename func_t, typename index_t, size_t... INDEX>",
+      "nvidia_section": false,
+      "original_sha256": "b1afd66d5a93dab7f2cd4bc6ace42947a54567d7fb7e0304b0f1fd5c946b0cb7",
+      "path": "aten/src/ATen/native/cuda/CUDALoops.cuh"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "b296e83a5feac998a6a41e7e44832f5cd54b712461b200a1857e26490c45b32a",
+      "needle": "template <\n    typename func_t,\n    typename index_t,\n    typename traits = function_traits<func_t>>",
+      "nvidia_section": false,
+      "original_sha256": "b296e83a5feac998a6a41e7e44832f5cd54b712461b200a1857e26490c45b32a",
+      "path": "aten/src/ATen/native/cuda/CUDALoops.cuh"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "c050a482cec3b98732aa2d54fc9183b26b0b2b9d43d4b108b21b70e32e7c4792",
+      "needle": "template<typename arg1_t, typename arg2_t, typename return_t, typename func_t>\nstruct AUnaryFunctor",
+      "nvidia_section": false,
+      "original_sha256": "c050a482cec3b98732aa2d54fc9183b26b0b2b9d43d4b108b21b70e32e7c4792",
+      "path": "aten/src/ATen/native/cuda/Loops.cuh"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "eda7df20ba8f1e4a3cf6d495a174cfb30f8b9a025e22864c76bc6281609b79ec",
+      "needle": "template<typename arg1_t, typename arg2_t, typename return_t, typename func_t>\nstruct BUnaryFunctor",
+      "nvidia_section": false,
+      "original_sha256": "eda7df20ba8f1e4a3cf6d495a174cfb30f8b9a025e22864c76bc6281609b79ec",
+      "path": "aten/src/ATen/native/cuda/Loops.cuh"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "1a3e4009e4bb893cdbb98ab3e59dd3e1d4ad2268b563a9b657956df0479f3c10",
+      "needle": "template <typename T>\nstruct MulFunctor",
+      "nvidia_section": false,
+      "original_sha256": "1a3e4009e4bb893cdbb98ab3e59dd3e1d4ad2268b563a9b657956df0479f3c10",
+      "path": "aten/src/ATen/native/cuda/BinaryInternal.h"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "0b536d85613f8e1d51d2ac8a9941eacdcb6cac3332bc0e700c2009f095594bde",
+      "needle": "template <typename T>\nC10_HOST_DEVICE C10_ALWAYS_INLINE T add(",
+      "nvidia_section": false,
+      "original_sha256": "0b536d85613f8e1d51d2ac8a9941eacdcb6cac3332bc0e700c2009f095594bde",
+      "path": "aten/src/ATen/native/ufunc/add.h"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "879f15a7bf1784c91545b0dc73a929decd091240c4d03505ff702f5aa751f729",
+      "needle": "template<typename scalar_t>\nstruct FillFunctor",
+      "nvidia_section": false,
+      "original_sha256": "879f15a7bf1784c91545b0dc73a929decd091240c4d03505ff702f5aa751f729",
+      "path": "aten/src/ATen/native/cuda/FillKernel.cu"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "35c7ac8f5a7c1b22a0d7891cb0ae8aac0ce67cb04f865bf16e2409a5bc732c28",
+      "needle": "template <typename scalar_t>\n__host__ __device__ static inline scalar_t floor_wrapper(",
+      "nvidia_section": false,
+      "original_sha256": "35c7ac8f5a7c1b22a0d7891cb0ae8aac0ce67cb04f865bf16e2409a5bc732c28",
+      "path": "aten/src/ATen/native/cuda/UnaryFractionKernels.cu"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "cfac939a40ca2f5a152f30845c492357e1a2eb47e635931f67ba2d3dbc8b1d4c",
+      "needle": "[] GPU_LAMBDA(scalar_t x)",
+      "nvidia_section": false,
+      "original_sha256": "cfac939a40ca2f5a152f30845c492357e1a2eb47e635931f67ba2d3dbc8b1d4c",
+      "path": "aten/src/ATen/native/cuda/Copy.cu"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "049020ad4a111ade9079afd2beea344c9f44e34bb0ebf1a989b6a7740b1e6871",
+      "needle": "[]GPU_LAMBDA(scalar_t a) -> scalar_t {\n        return std::exp(a);",
+      "nvidia_section": false,
+      "original_sha256": "049020ad4a111ade9079afd2beea344c9f44e34bb0ebf1a989b6a7740b1e6871",
+      "path": "aten/src/ATen/native/cuda/UnaryOpsKernel.cu"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "0e887fcc60ddb38f881b6b135eff19238d02652713a86ca6c6300f6d4887fc18",
+      "needle": "[]GPU_LAMBDA(scalar_t a) -> scalar_t {\n          return floor_wrapper(a);",
+      "nvidia_section": false,
+      "original_sha256": "0e887fcc60ddb38f881b6b135eff19238d02652713a86ca6c6300f6d4887fc18",
+      "path": "aten/src/ATen/native/cuda/UnaryFractionKernels.cu"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "89efdd0936da2b55b9c0ad6531a200e6359401044934c13f54d2213d62e22939",
+      "needle": "[=] GPU_LAMBDA(int idx) {\n    auto offsets = offset_calc.get(idx);",
+      "nvidia_section": false,
+      "original_sha256": "89efdd0936da2b55b9c0ad6531a200e6359401044934c13f54d2213d62e22939",
+      "path": "aten/src/ATen/native/cuda/CUDALoops.cuh"
+    }
+  ],
+  "gpu_arithmetic_tested": false,
+  "guarded_execution_kernels": 3,
+  "header_sha256": "18c4b8ca950fbbc6d4a1022968104c7d33a402329bddab7243104be530bb2717",
+  "main_sampler_selected": false,
+  "schema": 1,
+  "upstream_commit": "9186a08b2c12b534aa935ca92e3f94834939c06a",
+  "whole_algorithm_parity": false,
+  "worklets_sha256": "498f7e672ff7e472e78b17cc29ab89ba61506a65b92386d79deb5f2fb2628335"
+}

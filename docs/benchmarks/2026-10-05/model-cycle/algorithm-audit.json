@@ -1,0 +1,570 @@
+{
+  "schema": "synapse-lie.algorithm-audit.v1",
+  "scope": "Source-bound reviewed gaps; not a proof of algorithmic equivalence or a GPU run",
+  "source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "recipe_pin": "4c0dea8ebe93a1d445d6a716b5a38995ff6e9362",
+  "original_manifest_sha256": "2da038a3ccd060553ae7dd95e89cb2533cbd0c2d15b4667cf4bdd21d1710823e",
+  "original_files_verified": 815,
+  "compiled_source_manifest_sha256": "f5e67c148dcb45649cfe33c0f8a266aae1da84a533c329ac3649e325330e3c8a",
+  "native_production_files_verified": 230,
+  "native_exact_comment_deltas": [
+    {
+      "path": "include/lie/cuda_qwen_state.h",
+      "sdk_sha256": "4a2f504d77a16dbf2cc401e8de9a953376264d39ecced837ec6889f049de04a1",
+      "current_sha256": "d301289d47a8909189094fd9a0a9edfd70cfa1d2ed79c1c62f7d3d6a0ac97bdb",
+      "exact_comment_edits": 2
+    }
+  ],
+  "numerical_receipt": {
+    "path": "docs/benchmarks/2026-10-05/model-cycle/model-qualified.json",
+    "sha256": "460701a4b944c291ff70d92a7fe75d0de1c4c2b7ff0cdaa30eadd9b8b520fa69",
+    "campaign_sha256": "7cbdce99157d443e2e31f2fcb40eb8399a91e769dc41548401b160038bc7aab1",
+    "fields": 984,
+    "prompt_tokens": 131072,
+    "output_tokens": 256
+  },
+  "algorithmic_parity_accepted": false,
+  "execution_parity_accepted": false,
+  "performance_comparison_acceptance_ready": false,
+  "findings": [
+    {
+      "id": "output-projection-reduction",
+      "status": "execution-difference",
+      "finding": "Decode output projections return FP32 split-K slices to HC upstream. Native linear-cycle and attention paths request reduced BF16 output; the cluster performs the reduction before HC consumes a mode-1 branch. The observed output equality does not accept this different fusion boundary.",
+      "sources": [
+        {
+          "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/forward.py",
+          "sha256": "f0c89a55f101cac9491c2f948be701003e003e343642b70686f463d60639a28a",
+          "line": 201,
+          "anchor": "got = _mm(x, q, xs, b.branch[:R], b, reduce=False)"
+        },
+        {
+          "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/glue.py",
+          "sha256": "6934d5de5919ee222b347d5841036c2c4ea28784d7f5419f93128f9ff099e5ff",
+          "line": 64,
+          "anchor": "elif MODE == 3 or MODE == 4:"
+        },
+        {
+          "path": "src/cuda_linear_cycle.c",
+          "sha256": "1b99c29b95c15121f3d1ae2c020b64c0de164920c912ff65eba87c446561881f",
+          "line": 33,
+          "anchor": "lie_cuda_qmm_guarded_enqueue_summed(&a->output_projection"
+        },
+        {
+          "path": "src/cuda_linear_cycle_contract.c",
+          "sha256": "0cea3e7ed39a94a470ae3e35bb760d9960198290d6015a4b4f38090c497102d4",
+          "line": 11,
+          "anchor": "w[1].mode=1;"
+        },
+        {
+          "path": "src/cuda_attn_block.c",
+          "sha256": "6c0565fbd1db185f895caeff3099c1545df4b520b1dcaffc3c3d2bd906e62c09",
+          "line": 37,
+          "anchor": "lie_cuda_qmm_guarded_enqueue_summed(&a->output"
+        },
+        {
+          "path": "kernels/cuda/qmm_decode.cu",
+          "sha256": "d8b2b44c8af8d2e9eaf86878d6833cddec9690733334ee59ad9b0d07172cce4b",
+          "line": 294,
+          "anchor": "dispatch<false,true,true>(a,s,guard)"
+        }
+      ]
+    },
+    {
+      "id": "decode-attention-dispatch",
+      "status": "execution-difference",
+      "finding": "MultiDecoder constructs attn_multi.Step even with one live stream. Native graph attention still binds one state and calls the single-state block; no native per-row stream/cache-table path is selected here.",
+      "sources": [
+        {
+          "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/multi.py",
+          "sha256": "843ef7122094733abbb1c759324e400319cda4dddb6b61ee489630bdb28a4f5b",
+          "line": 466,
+          "anchor": "self.buf.attn_step = attn_multi.Step"
+        },
+        {
+          "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/attn_multi.py",
+          "sha256": "c075cf5e9c3dbf80a7ae2eaf3a6af4105d4efb23d78dc58721bb73636406cac7",
+          "line": 123,
+          "anchor": "def layer("
+        },
+        {
+          "path": "src/cuda_qwen_graph.c",
+          "sha256": "2d8efd691bef5df99b4bd47f375e38b1834fe722de5c96a7389ff228d0f24992",
+          "line": 204,
+          "anchor": "lie_cuda_attn_layer_deferred_enqueue"
+        },
+        {
+          "path": "src/cuda_attn_block.c",
+          "sha256": "6c0565fbd1db185f895caeff3099c1545df4b520b1dcaffc3c3d2bd906e62c09",
+          "line": 29,
+          "anchor": "lie_cuda_attn_prep_guard_enqueue"
+        }
+      ]
+    },
+    {
+      "id": "prefill-qsa-pool-and-launch-bounds",
+      "status": "execution-difference",
+      "finding": "Original pools the whole prompt piece once, then scores/selects/attends in ATT_ROWS=256 windows with context equal to each window end. Native tiled attention calls the combined pool+score operation for each window and retains the whole-piece context bound. This can select a different selection variant near its threshold despite identical selected IDs.",
+      "sources": [
+        {
+          "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/forward.py",
+          "sha256": "f0c89a55f101cac9491c2f948be701003e003e343642b70686f463d60639a28a",
+          "line": 247,
+          "anchor": "for r0 in range(a0, a1, ATT_ROWS):"
+        },
+        {
+          "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/forward.py",
+          "sha256": "f0c89a55f101cac9491c2f948be701003e003e343642b70686f463d60639a28a",
+          "line": 252,
+          "anchor": "context=ends)"
+        },
+        {
+          "path": "src/cuda_attn_block.c",
+          "sha256": "6c0565fbd1db185f895caeff3099c1545df4b520b1dcaffc3c3d2bd906e62c09",
+          "line": 17,
+          "anchor": "lie_cuda_qsa_score_guarded_enqueue(&q,sticky,e)"
+        },
+        {
+          "path": "kernels/cuda/qsa_score.cu",
+          "sha256": "199a264cf68c852bf0acc9dca05352a2f48e45c6a99d64fa3d00153e7525ad02",
+          "line": 112,
+          "anchor": "pool<<<a->rows/4+2,32,0,stream>>>"
+        }
+      ]
+    },
+    {
+      "id": "long-qsa-selection-policy",
+      "status": "execution-difference",
+      "finding": "Both sources use ordered-F32 keys, 33 cutoff halvings below the register threshold and four radix passes above it. The current original chooses TB4096/8 warps for rows>=64 and TB8192/16 warps for smaller windows. Native tiled selection fixes TB4096/512 threads for both. Its listing also advances in 512-entry pieces rather than the original TB.",
+      "sources": [
+        {
+          "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/attention.py",
+          "sha256": "ab41744715725efb604a95be94c02ed5699e3dcb0148e5c1909ec8db1fa84692",
+          "line": 367,
+          "anchor": "tb, warps = (4096, 8) if rows >= 64 else (8192, 16)"
+        },
+        {
+          "path": "kernels/cuda/qsa_select.cu",
+          "sha256": "e401e2beabfbdbf8869c886e9a414f8f847f8bf4c757f8cd7e7b881438ad23ad",
+          "line": 12,
+          "anchor": "constexpr unsigned THREADS=512;"
+        },
+        {
+          "path": "kernels/cuda/qsa_select.cu",
+          "sha256": "e401e2beabfbdbf8869c886e9a414f8f847f8bf4c757f8cd7e7b881438ad23ad",
+          "line": 79,
+          "anchor": "tile+=4096"
+        },
+        {
+          "path": "kernels/cuda/qsa_select.cu",
+          "sha256": "e401e2beabfbdbf8869c886e9a414f8f847f8bf4c757f8cd7e7b881438ad23ad",
+          "line": 97,
+          "anchor": "at+=THREADS"
+        }
+      ]
+    },
+    {
+      "id": "next-prompt-ple-read-ahead",
+      "status": "execution-difference",
+      "finding": "Original schedules the next prompt piece n-gram reads before computing the current piece. Native session jobs are for its admitted current window. Sixteen I/O workers do not establish the same read-ahead algorithm.",
+      "sources": [
+        {
+          "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/multi.py",
+          "sha256": "843ef7122094733abbb1c759324e400319cda4dddb6b61ee489630bdb28a4f5b",
+          "line": 298,
+          "anchor": "def _read_ahead("
+        },
+        {
+          "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/forward.py",
+          "sha256": "f0c89a55f101cac9491c2f948be701003e003e343642b70686f463d60639a28a",
+          "line": 474,
+          "anchor": "def read_ahead("
+        },
+        {
+          "path": "src/cuda_qwen_session.c",
+          "sha256": "545351a61886063c71362389ef18f417a0ac5fcb3f7671ddf176fa583560cba4",
+          "line": 21,
+          "anchor": "ple_job jobs[LIE_QWEN_MLX_PLE_LAYERS];"
+        }
+      ]
+    },
+    {
+      "id": "extra-validation-and-publication",
+      "status": "intentional-difference-needs-accounting",
+      "finding": "Native contracts add fault/finite validation and completion/credit publication. Preserve reactive ownership, cancellation and drain safety; inventory the extra operations independently of model arithmetic. Do not remove guards or attribute their cost without measurement.",
+      "sources": [
+        {
+          "path": "kernels/cuda/attention.cu",
+          "sha256": "829184cacc33854a3754edc0d4b8c9a67cd952f06a4da2e98e8738dc7d046e6e",
+          "line": 74,
+          "anchor": "__syncthreads_or(bad)"
+        },
+        {
+          "path": "kernels/cuda/linear_cycle_check.cu",
+          "sha256": "c18c8f2a48544c1896d19302d70f8872d02be5b745df7ae4000aa9de084dc0d4",
+          "line": 9,
+          "anchor": "struct fields { field value[13]; };"
+        },
+        {
+          "path": "src/cuda_qwen_session.c",
+          "sha256": "545351a61886063c71362389ef18f417a0ac5fcb3f7671ddf176fa583560cba4",
+          "line": 16,
+          "anchor": "lie_cuda_completion"
+        },
+        {
+          "path": "src/generation.c",
+          "sha256": "4b710f735daf9d16a5f5c96ca1b011ae33b71fa522b2a3a4bc53374d94c5ac0c",
+          "line": 14,
+          "anchor": "LIE_"
+        }
+      ]
+    }
+  ],
+  "remaining_stage_review": [
+    {
+      "id": "embedding-and-ple",
+      "status": "complete-stage-review-open",
+      "sources": [
+        {
+          "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/glue.py",
+          "sha256": "6934d5de5919ee222b347d5841036c2c4ea28784d7f5419f93128f9ff099e5ff"
+        },
+        {
+          "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/ngram.py",
+          "sha256": "cf3c061978f1dc33ea2d714807763524c6498e30a2373123829af41fcf790736"
+        },
+        {
+          "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/reader.py",
+          "sha256": "c06b340443e5aa862d6ffafedffe5282587e1f9d9ae08f5387ab34022af7e437"
+        },
+        {
+          "path": "src/models/qwen_ngram.c",
+          "sha256": "94a9f26a15fc8527b50a335beafdbf207184f5277afa216db083775fc2bbc1b1"
+        },
+        {
+          "path": "src/models/qwen_ple_io.c",
+          "sha256": "24c4742cd8be3c30171a12b9a9af35bcbd695147c80303ffa8d0d5ab0a3ea52c"
+        },
+        {
+          "path": "src/cuda_ple.c",
+          "sha256": "bf19cf7e2e415a3dfb068fc7fc15d8665a53ea5e7a65cd977211a55df565b41a"
+        },
+        {
+          "path": "kernels/cuda/ple.cu",
+          "sha256": "99c9906e53220ed9f32803f1910e783cba2cdf45ca406f2edcd98c8370b54247"
+        }
+      ]
+    },
+    {
+      "id": "qmm-packing-prefill-and-decode",
+      "status": "complete-stage-review-open",
+      "sources": [
+        {
+          "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/qmm.py",
+          "sha256": "772123811351485844054504ecd27c3398cef8d043420c000b16b26d3a986e11"
+        },
+        {
+          "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/weights.py",
+          "sha256": "7d765c4106584ae688bec4f4ff6888e1defc1bf06689a1ee8dab48d21938a9e6"
+        },
+        {
+          "path": "src/cuda_qmm_contract.c",
+          "sha256": "e708fcff8714458ae7dd234e8d377a7466b3f1a443379d389751337c1f66f7a0"
+        },
+        {
+          "path": "kernels/cuda/qmm_prefill.cu",
+          "sha256": "e72bbcf459ae21e15cf23e22ee430cdbbe32586ca0b201c9ce9fa4c87d2ca5fa"
+        },
+        {
+          "path": "kernels/cuda/qmm_decode.cu",
+          "sha256": "d8b2b44c8af8d2e9eaf86878d6833cddec9690733334ee59ad9b0d07172cce4b"
+        }
+      ]
+    },
+    {
+      "id": "hc-precision-fusion-and-eligibility",
+      "status": "complete-stage-review-open",
+      "sources": [
+        {
+          "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/forward.py",
+          "sha256": "f0c89a55f101cac9491c2f948be701003e003e343642b70686f463d60639a28a"
+        },
+        {
+          "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/hc_fused.py",
+          "sha256": "0cedb247eb4269e218dc61eb7edabe56e19a54fb98120bd39c1c961bd8b95994"
+        },
+        {
+          "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/hc_upmix.py",
+          "sha256": "e2d0a75c4b080e511fdb14f67786b7b90a18c762b4644b45feefc8f1f7afb577"
+        },
+        {
+          "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/hc_check.py",
+          "sha256": "e5241860067d233fb438ca1c71d736f1932e355caf92a81198f5af7077c6fbcd"
+        },
+        {
+          "path": "src/cuda_hc.c",
+          "sha256": "57a5123fe03e56547af545a61adba641e394254f1a21c9d03ab0a651eb914927"
+        },
+        {
+          "path": "src/cuda_hc_prompt.c",
+          "sha256": "a38360afacd384a42496d39d682d5f5977fc4af6e92b002eddfff15f7d72027c"
+        },
+        {
+          "path": "src/cuda_hc_selfcheck.c",
+          "sha256": "ad03d73b2839a2808d002b96760fcf76ac6400d54acf60d0cbbd6b27992abc3a"
+        },
+        {
+          "path": "kernels/cuda/hc.cu",
+          "sha256": "29c9beb7751de9472b905dc60f30babc74690d76b62cae02922b1962aa2d769b"
+        },
+        {
+          "path": "kernels/cuda/hc_fused.cu",
+          "sha256": "8344e80aa98e0d00b2cd8733140da438913065b3c58e8fe68a1a951e43837b38"
+        }
+      ]
+    },
+    {
+      "id": "gdn-prefill-chain-and-pending-tree",
+      "status": "complete-stage-review-open",
+      "sources": [
+        {
+          "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/forward.py",
+          "sha256": "f0c89a55f101cac9491c2f948be701003e003e343642b70686f463d60639a28a"
+        },
+        {
+          "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/gdn_multi.py",
+          "sha256": "8f9721bf2510b312c475d107637e0ee3fba427205d305947a6031700367e90d4"
+        },
+        {
+          "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/gdn_io.py",
+          "sha256": "8516b19320df5044e8eea1c5a896aaf14f46b3f7ef294a163661f212b8d384e0"
+        },
+        {
+          "path": "src/cuda_gdn.c",
+          "sha256": "7e40c71d1722f9ec63f22e83780d11a0f252aabd6c61917304b9f97b111a51cd"
+        },
+        {
+          "path": "src/cuda_gdn_cycle.c",
+          "sha256": "2af00741e246c984a76f64a4755ac7ce55ab9f0c9d30093a0c018818ce783f69"
+        },
+        {
+          "path": "src/cuda_qwen_cycle.c",
+          "sha256": "f860dc85c9386e485710237a4bb2b7d72f1face71ec386a38b80e1bca5f6cfda"
+        },
+        {
+          "path": "src/cuda_linear_cycle.c",
+          "sha256": "1b99c29b95c15121f3d1ae2c020b64c0de164920c912ff65eba87c446561881f"
+        }
+      ]
+    },
+    {
+      "id": "attention-prep-kv-quantization-rope",
+      "status": "complete-stage-review-open",
+      "sources": [
+        {
+          "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/glue.py",
+          "sha256": "6934d5de5919ee222b347d5841036c2c4ea28784d7f5419f93128f9ff099e5ff"
+        },
+        {
+          "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/kvquant.py",
+          "sha256": "b893b9841117629f3e6f37eb9e3c3994242bf8d3476657f7cc6885d3bb6c8123"
+        },
+        {
+          "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/kvcache.py",
+          "sha256": "091bb547edfe75612f098cbd54af581dd4274c84df9551112084365bc4ce3f19"
+        },
+        {
+          "path": "kernels/cuda/attn_prep.cu",
+          "sha256": "0a5e8b910382091071ec6a51f73ded5650a07d2b6087e9805483c7d41818fa39"
+        },
+        {
+          "path": "src/cuda_attn_prep_contract.c",
+          "sha256": "4dd10f77c953747257f8baf460d857baea0dd338bd34c5b7cb9504cd0c19b010"
+        }
+      ]
+    },
+    {
+      "id": "qsa-score-and-attention-reductions",
+      "status": "complete-stage-review-open",
+      "sources": [
+        {
+          "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/attention.py",
+          "sha256": "ab41744715725efb604a95be94c02ed5699e3dcb0148e5c1909ec8db1fa84692"
+        },
+        {
+          "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/attn_multi.py",
+          "sha256": "c075cf5e9c3dbf80a7ae2eaf3a6af4105d4efb23d78dc58721bb73636406cac7"
+        },
+        {
+          "path": "kernels/cuda/qsa_score.cu",
+          "sha256": "199a264cf68c852bf0acc9dca05352a2f48e45c6a99d64fa3d00153e7525ad02"
+        },
+        {
+          "path": "kernels/cuda/attention.cu",
+          "sha256": "829184cacc33854a3754edc0d4b8c9a67cd952f06a4da2e98e8738dc7d046e6e"
+        }
+      ]
+    },
+    {
+      "id": "moe-routing-grouping-and-experts",
+      "status": "complete-stage-review-open",
+      "sources": [
+        {
+          "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/forward.py",
+          "sha256": "f0c89a55f101cac9491c2f948be701003e003e343642b70686f463d60639a28a"
+        },
+        {
+          "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/state.py",
+          "sha256": "e37bdf97b2b04d2ad53242394a575bad4af3a4cc6ffd6d1e6189db0653d6868c"
+        },
+        {
+          "path": "src/cuda_qwen_graph_contract.c",
+          "sha256": "bd5d9db58dbc84fae60018438a13848f3688c271d0a000acc94cf239b69e56c8"
+        },
+        {
+          "path": "kernels/cuda/moe.cu",
+          "sha256": "5486275152eeec12e0123abac5d70cc0f9867386b9d234cbbd745367c69afafa"
+        },
+        {
+          "path": "kernels/cuda/experts.cu",
+          "sha256": "1b936cebb1a987447d27d4f3015c58438946c52c66648603371659cdb305a661"
+        },
+        {
+          "path": "kernels/cuda/experts_prefill.cu",
+          "sha256": "4b2b909b6ccd8297175c867e019ad1ccc780f44360bd041d3b495fff12aa32a5"
+        }
+      ]
+    },
+    {
+      "id": "head-and-device-sampling",
+      "status": "complete-stage-review-open",
+      "sources": [
+        {
+          "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/forward.py",
+          "sha256": "f0c89a55f101cac9491c2f948be701003e003e343642b70686f463d60639a28a"
+        },
+        {
+          "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/multi.py",
+          "sha256": "843ef7122094733abbb1c759324e400319cda4dddb6b61ee489630bdb28a4f5b"
+        },
+        {
+          "path": "src/cuda_head.c",
+          "sha256": "9e08840d17e3ce65cc6352208ed26f0cf6f918d78755135aea34bb26fed9d5aa"
+        },
+        {
+          "path": "kernels/cuda/sampling.cu",
+          "sha256": "84333961e67c22559143e116433057be813c325507713851b294d45276fb99bc"
+        },
+        {
+          "path": "src/sampling.c",
+          "sha256": "3d42abe9addc8d8de66aa2a6bdb7daa08e5d2114d747611fc27698f32078740c"
+        }
+      ]
+    },
+    {
+      "id": "acceptance-bank-frontiers-and-reuse",
+      "status": "complete-stage-review-open",
+      "sources": [
+        {
+          "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/forward.py",
+          "sha256": "f0c89a55f101cac9491c2f948be701003e003e343642b70686f463d60639a28a"
+        },
+        {
+          "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/gdn_multi.py",
+          "sha256": "8f9721bf2510b312c475d107637e0ee3fba427205d305947a6031700367e90d4"
+        },
+        {
+          "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/multi.py",
+          "sha256": "843ef7122094733abbb1c759324e400319cda4dddb6b61ee489630bdb28a4f5b"
+        },
+        {
+          "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/state.py",
+          "sha256": "e37bdf97b2b04d2ad53242394a575bad4af3a4cc6ffd6d1e6189db0653d6868c"
+        },
+        {
+          "path": "src/cuda_qwen_state.c",
+          "sha256": "51c19b5a75d3193a9b410f56388470ce2eaf780cf05d4faf004e221f007fcccb"
+        },
+        {
+          "path": "src/cuda_qwen_cycle.c",
+          "sha256": "f860dc85c9386e485710237a4bb2b7d72f1face71ec386a38b80e1bca5f6cfda"
+        },
+        {
+          "path": "src/cuda_gdn_cycle.c",
+          "sha256": "2af00741e246c984a76f64a4755ac7ce55ab9f0c9d30093a0c018818ce783f69"
+        },
+        {
+          "path": "src/pending_rows.c",
+          "sha256": "5fa1366790962d58b70966d434068f7ee42e3330a4febecf69ffe8c74c9c20ad"
+        }
+      ]
+    }
+  ],
+  "wider_engine_obligations": [
+    "Batched/mixed forward and dynamic cache growth/reuse",
+    "Single-slot CUDA graph capture/replay",
+    "Non-greedy sampling and all supported model shapes"
+  ],
+  "separate_fork_work": [
+    "MTP",
+    "vision"
+  ],
+  "reviewed_sources_sha256": {
+    "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/forward.py": "f0c89a55f101cac9491c2f948be701003e003e343642b70686f463d60639a28a",
+    "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/glue.py": "6934d5de5919ee222b347d5841036c2c4ea28784d7f5419f93128f9ff099e5ff",
+    "src/cuda_linear_cycle.c": "1b99c29b95c15121f3d1ae2c020b64c0de164920c912ff65eba87c446561881f",
+    "src/cuda_linear_cycle_contract.c": "0cea3e7ed39a94a470ae3e35bb760d9960198290d6015a4b4f38090c497102d4",
+    "src/cuda_attn_block.c": "6c0565fbd1db185f895caeff3099c1545df4b520b1dcaffc3c3d2bd906e62c09",
+    "kernels/cuda/qmm_decode.cu": "d8b2b44c8af8d2e9eaf86878d6833cddec9690733334ee59ad9b0d07172cce4b",
+    "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/multi.py": "843ef7122094733abbb1c759324e400319cda4dddb6b61ee489630bdb28a4f5b",
+    "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/attn_multi.py": "c075cf5e9c3dbf80a7ae2eaf3a6af4105d4efb23d78dc58721bb73636406cac7",
+    "src/cuda_qwen_graph.c": "2d8efd691bef5df99b4bd47f375e38b1834fe722de5c96a7389ff228d0f24992",
+    "kernels/cuda/qsa_score.cu": "199a264cf68c852bf0acc9dca05352a2f48e45c6a99d64fa3d00153e7525ad02",
+    "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/attention.py": "ab41744715725efb604a95be94c02ed5699e3dcb0148e5c1909ec8db1fa84692",
+    "kernels/cuda/qsa_select.cu": "e401e2beabfbdbf8869c886e9a414f8f847f8bf4c757f8cd7e7b881438ad23ad",
+    "src/cuda_qwen_session.c": "545351a61886063c71362389ef18f417a0ac5fcb3f7671ddf176fa583560cba4",
+    "kernels/cuda/attention.cu": "829184cacc33854a3754edc0d4b8c9a67cd952f06a4da2e98e8738dc7d046e6e",
+    "kernels/cuda/linear_cycle_check.cu": "c18c8f2a48544c1896d19302d70f8872d02be5b745df7ae4000aa9de084dc0d4",
+    "src/generation.c": "4b710f735daf9d16a5f5c96ca1b011ae33b71fa522b2a3a4bc53374d94c5ac0c",
+    "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/ngram.py": "cf3c061978f1dc33ea2d714807763524c6498e30a2373123829af41fcf790736",
+    "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/reader.py": "c06b340443e5aa862d6ffafedffe5282587e1f9d9ae08f5387ab34022af7e437",
+    "src/models/qwen_ngram.c": "94a9f26a15fc8527b50a335beafdbf207184f5277afa216db083775fc2bbc1b1",
+    "src/models/qwen_ple_io.c": "24c4742cd8be3c30171a12b9a9af35bcbd695147c80303ffa8d0d5ab0a3ea52c",
+    "src/cuda_ple.c": "bf19cf7e2e415a3dfb068fc7fc15d8665a53ea5e7a65cd977211a55df565b41a",
+    "kernels/cuda/ple.cu": "99c9906e53220ed9f32803f1910e783cba2cdf45ca406f2edcd98c8370b54247",
+    "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/qmm.py": "772123811351485844054504ecd27c3398cef8d043420c000b16b26d3a986e11",
+    "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/weights.py": "7d765c4106584ae688bec4f4ff6888e1defc1bf06689a1ee8dab48d21938a9e6",
+    "src/cuda_qmm_contract.c": "e708fcff8714458ae7dd234e8d377a7466b3f1a443379d389751337c1f66f7a0",
+    "kernels/cuda/qmm_prefill.cu": "e72bbcf459ae21e15cf23e22ee430cdbbe32586ca0b201c9ce9fa4c87d2ca5fa",
+    "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/hc_fused.py": "0cedb247eb4269e218dc61eb7edabe56e19a54fb98120bd39c1c961bd8b95994",
+    "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/hc_upmix.py": "e2d0a75c4b080e511fdb14f67786b7b90a18c762b4644b45feefc8f1f7afb577",
+    "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/hc_check.py": "e5241860067d233fb438ca1c71d736f1932e355caf92a81198f5af7077c6fbcd",
+    "src/cuda_hc.c": "57a5123fe03e56547af545a61adba641e394254f1a21c9d03ab0a651eb914927",
+    "src/cuda_hc_prompt.c": "a38360afacd384a42496d39d682d5f5977fc4af6e92b002eddfff15f7d72027c",
+    "src/cuda_hc_selfcheck.c": "ad03d73b2839a2808d002b96760fcf76ac6400d54acf60d0cbbd6b27992abc3a",
+    "kernels/cuda/hc.cu": "29c9beb7751de9472b905dc60f30babc74690d76b62cae02922b1962aa2d769b",
+    "kernels/cuda/hc_fused.cu": "8344e80aa98e0d00b2cd8733140da438913065b3c58e8fe68a1a951e43837b38",
+    "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/gdn_multi.py": "8f9721bf2510b312c475d107637e0ee3fba427205d305947a6031700367e90d4",
+    "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/gdn_io.py": "8516b19320df5044e8eea1c5a896aaf14f46b3f7ef294a163661f212b8d384e0",
+    "src/cuda_gdn.c": "7e40c71d1722f9ec63f22e83780d11a0f252aabd6c61917304b9f97b111a51cd",
+    "src/cuda_gdn_cycle.c": "2af00741e246c984a76f64a4755ac7ce55ab9f0c9d30093a0c018818ce783f69",
+    "src/cuda_qwen_cycle.c": "f860dc85c9386e485710237a4bb2b7d72f1face71ec386a38b80e1bca5f6cfda",
+    "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/kvquant.py": "b893b9841117629f3e6f37eb9e3c3994242bf8d3476657f7cc6885d3bb6c8123",
+    "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/kvcache.py": "091bb547edfe75612f098cbd54af581dd4274c84df9551112084365bc4ce3f19",
+    "kernels/cuda/attn_prep.cu": "0a5e8b910382091071ec6a51f73ded5650a07d2b6087e9805483c7d41818fa39",
+    "src/cuda_attn_prep_contract.c": "4dd10f77c953747257f8baf460d857baea0dd338bd34c5b7cb9504cd0c19b010",
+    "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/state.py": "e37bdf97b2b04d2ad53242394a575bad4af3a4cc6ffd6d1e6189db0653d6868c",
+    "src/cuda_qwen_graph_contract.c": "bd5d9db58dbc84fae60018438a13848f3688c271d0a000acc94cf239b69e56c8",
+    "kernels/cuda/moe.cu": "5486275152eeec12e0123abac5d70cc0f9867386b9d234cbbd745367c69afafa",
+    "kernels/cuda/experts.cu": "1b936cebb1a987447d27d4f3015c58438946c52c66648603371659cdb305a661",
+    "kernels/cuda/experts_prefill.cu": "4b2b909b6ccd8297175c867e019ad1ccc780f44360bd041d3b495fff12aa32a5",
+    "src/cuda_head.c": "9e08840d17e3ce65cc6352208ed26f0cf6f918d78755135aea34bb26fed9d5aa",
+    "kernels/cuda/sampling.cu": "84333961e67c22559143e116433057be813c325507713851b294d45276fb99bc",
+    "src/sampling.c": "3d42abe9addc8d8de66aa2a6bdb7daa08e5d2114d747611fc27698f32078740c",
+    "src/cuda_qwen_state.c": "51c19b5a75d3193a9b410f56388470ce2eaf780cf05d4faf004e221f007fcccb",
+    "src/pending_rows.c": "5fa1366790962d58b70966d434068f7ee42e3330a4febecf69ffe8c74c9c20ad"
+  },
+  "exit_code": 0,
+  "tool_sha256": "dadd5893b08cd36103305f026711f4e1f2c5a10c741c1620ddb549e7416e9093",
+  "parity_required": false
+}

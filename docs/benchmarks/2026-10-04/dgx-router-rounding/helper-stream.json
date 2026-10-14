@@ -1,0 +1,48 @@
+{
+  "exit_code": 0,
+  "cases": [
+    {
+      "case": "valid",
+      "accepted": true,
+      "transport_retired": true,
+      "owned_transport_terminated": false,
+      "error": null
+    },
+    {
+      "case": "truncated",
+      "accepted": false,
+      "transport_retired": true,
+      "owned_transport_terminated": false,
+      "error": "Evidence archive transport verification failed"
+    },
+    {
+      "case": "excess",
+      "accepted": false,
+      "transport_retired": true,
+      "owned_transport_terminated": true,
+      "error": "Evidence stream exceeds verified size"
+    },
+    {
+      "case": "wrong-hash",
+      "accepted": false,
+      "transport_retired": true,
+      "owned_transport_terminated": false,
+      "error": "Evidence archive transport verification failed"
+    },
+    {
+      "case": "wrong-size-type",
+      "accepted": false,
+      "transport_retired": true,
+      "owned_transport_terminated": true,
+      "error": "Unexpected evidence archive size"
+    },
+    {
+      "case": "broken-header",
+      "accepted": false,
+      "transport_retired": true,
+      "owned_transport_terminated": true,
+      "error": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+    }
+  ],
+  "scope": "Local simulated transport boundary/lifetime checks; no SSH/GPU execution"
+}

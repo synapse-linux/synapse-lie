@@ -1,0 +1,113 @@
+{
+  "schema": "synapse-lie.selected-generated-a7a3a844.v1",
+  "date": "2026-10-09",
+  "scope": "Read-only PTX/SASS/resource inspection of already-built selected HC and attention-preparation objects on dedicated .158; no GPU kernel, model, build or benchmark run",
+  "source_commit": "a7a3a844a3ddc71bfefe027ef23e8cf6782f60d5",
+  "objects_sha256": {
+    "hc_fused.cu.o": "838533095a926a615ad2e4eb45ce7cb8aca76493985ad2b43082601ca5b24553",
+    "attn_prep.cu.o": "905aa1ba5be9725f763f712fce2ec7d0ce3da66c525b4eacfaf71b0dfaafa71b"
+  },
+  "local_evidence_sha256": {
+    "hc-fused.sass": "5cffcc029ea40a5525947614ce346b62f62394b8a01833725a01b7a4b3bdc77f",
+    "hc-fused.ptx": "82d773041c550ab111bccc6717bab2b731cefeda177daf4d6c649de83681b7af",
+    "hc-fused-resources.txt": "60d1257df42955e92accda2923e54aa0d4cafe11c38aee3fe098d0b0166fd958",
+    "attn-prep-current.ptx": "67fdfdd436c486b44ca052b10467e4c734a378fc5afdf447afae8c5712adfb2c"
+  },
+  "original_hc_sha256": {
+    "original-hcdown.sass": "22fea48da8fde9e459ce2b0053020a314fa6b4bf10668e85bcb04fd503f6939f",
+    "original-upmix.sass": "947a8aed6ca43981dea7c43bee12855e0db56c4c4fc2e8bb787ac97410e7b0f0"
+  },
+  "hc_sass_static": {
+    "original_down": {
+      "LDGSTS.E.64": 12,
+      "LDGSTS.E": 6,
+      "LDGDEPBAR": 18,
+      "DEPBAR.LE": 2,
+      "BAR.SYNC.DEFER_BLOCKING": 12,
+      "LDSM.16.M88.4": 8,
+      "HMMA.16816.F32.BF16": 8
+    },
+    "current_down_unguarded": {
+      "LDGSTS.E.64": 12,
+      "LDGSTS.E": 6,
+      "LDGDEPBAR": 18,
+      "DEPBAR.LE": 2,
+      "BAR.SYNC.DEFER_BLOCKING": 8,
+      "LDSM.16.M88.4": 4,
+      "HMMA.16816.F32.BF16": 8
+    },
+    "original_upmix": {
+      "LDGSTS.E.64": 56,
+      "LDGSTS.E": 56,
+      "LDGDEPBAR": 112,
+      "DEPBAR.LE": 24,
+      "BAR.SYNC.DEFER_BLOCKING": 99,
+      "LDSM.16.M88.4": 120,
+      "HMMA.16816.F32.BF16": 80
+    },
+    "current_upmix_unguarded": {
+      "LDGSTS.E.64": 56,
+      "LDGSTS.E": 40,
+      "LDGDEPBAR": 112,
+      "DEPBAR.LE": 24,
+      "BAR.SYNC.DEFER_BLOCKING": 89,
+      "LDSM.16.M88.4": 80,
+      "HMMA.16816.F32.BF16": 80
+    }
+  },
+  "hc_down_ptx": {
+    "original_commit_group": 18,
+    "current_commit_group": 18,
+    "original_wait_group": [
+      "6",
+      "0"
+    ],
+    "current_wait_group": [
+      "6",
+      "0"
+    ]
+  },
+  "rope_selected_prep": {
+    "function": "prep<8,0,true>",
+    "source_sha256": {
+      "attn_prep.cu": "03093b742c0bc6d0bb7b30cb91c9d5e6e86d8d189e3b9d925963eac05115412d",
+      "rope_math.cuh": "3394a5dcfb47cbd989e33f261a01831744dbe05961edd11e3e402bec2e14a1a8"
+    },
+    "original_ptx_sha256": "26f435fc506f03257d65d203b543c03d02535cb4f516bb6481548a5373f0e041",
+    "current_selected_contains": {
+      "mul.f32x2": 10,
+      "fma.rn.f32x2": 2,
+      "cvt.rn.bf16x2.f32": 6,
+      "sin.approx": 0,
+      "cos.approx": 0
+    },
+    "current_selected_ptx_sha256": "3c77853ceb85c4c213195161328f39a1a6c6b5973cba00e9aff9b9c76495991b",
+    "original_and_current_trig_coefficient_occurrences": {
+      "0f3F22F983": [
+        4,
+        4
+      ],
+      "0fBFC90FDA": [
+        4,
+        4
+      ],
+      "0fB3A22168": [
+        4,
+        4
+      ],
+      "0fA7C234C5": [
+        4,
+        4
+      ],
+      "0f37CBAC00": [
+        8,
+        8
+      ],
+      "0fBAB607ED": [
+        8,
+        8
+      ]
+    }
+  },
+  "finding": "Current generated HC down retains the original 18 async commits, wait 6/0, 8 BF16 HMMA and 8/4-byte copy counts. Upmix retains 80 static BF16 HMMA and 112 commits but has 16 fewer static 4-byte async copies and fewer LDSM/barrier instructions than original. This is a generated transport difference, not proof of a numerical mismatch or dynamic instruction difference. Current selected prep emits packed RoPE F32x2 multiply/FMA and BF16x2 conversion with the original libdevice trig family. Register values, GPU arithmetic, faults, whole-path State/logits and performance remain unverified."
+}

@@ -1,0 +1,48 @@
+{
+  "job": "qwen38-ds4-hc-score-20261014-r46",
+  "base_capsule": "qwen38-ds4-hc-inject-20261014-r44",
+  "source_commit": "6080d77032a3a12db3159f9e0259067d5f115752",
+  "working_tree_patch": false,
+  "purpose": "Paired teacher-forced HC F16 versus HC Q8 decode quality; identical source and independent fixed continuations; no throughput run or default promotion",
+  "source_overrides": [
+    "CMakeLists.txt",
+    "README.md",
+    "docs/COORDINATION.md",
+    "docs/DGX-SPARK.md",
+    "docs/PROGRESS.md",
+    "tests/bench_executor.c",
+    "third_party/ds4-spark-top5/README.md",
+    "tools/lie-bench.c",
+    "tools/score-bench.inc",
+    "tests/test_score_bench.py"
+  ],
+  "scope": {
+    "prefix": 2048,
+    "chunk": 2048,
+    "scored_tokens": 512,
+    "cases": 3,
+    "mtp": false,
+    "host": ".158 only",
+    "model_files": "read-only; no hash/conversion"
+  },
+  "sha256": {
+    "case-0.ids": "267eb23a12ec84ff2390cf407d3c86f02a660e83ca3397bda29d5e587c25e842",
+    "case-1.ids": "7b988d3e5c75b3a40013e9e57a8712c6c350ff365d0e80104a05452dd2beb791",
+    "case-2.ids": "bf8305e1cd14fe2d445fb800c9ca1cd8841687032acd3035badebc5bef0b7679",
+    "check.sh": "e406d9ba289a01acc06d6224db59f4670b78bbdce101cc4c6d4a08d216d92b0d",
+    "input-manifest.json": "7502945e5ec5efbb52e309cabd103463bd8e34edd73e2d07b1ee2db53145cf03",
+    "patch/CMakeLists.txt": "7aeeb6d137d560e107be5424a81cb4e8b27bd53b8fc515e0f2560076d505f221",
+    "patch/README.md": "2397c0c177e1e7278d606dfc5491f9990d21a10a2908e9c8fa9ec2c86f33d866",
+    "patch/docs/COORDINATION.md": "466c9c57ad6b6ddfda98fca286646b9da3c72638a2eda38e1fd22c61d4d3fe58",
+    "patch/docs/DGX-SPARK.md": "d6e5217e7d2e1601178ddda6c34ee91c80a83f09c988da5f907a534164a255e1",
+    "patch/docs/PROGRESS.md": "5e618409f662900028395b0a58c948b0d76757c5d1ecdd3f442a05d7b2da3abd",
+    "patch/tests/bench_executor.c": "e33874953be0e7764dfc0d41f53f4a53f4d6a54ba0fbd1b16834cd4e9284bf52",
+    "patch/tests/test_score_bench.py": "4aab9f429faa76ab2dd37a1ad8aaa3c57ec5e72d3ec4854420bb8482b0307015",
+    "patch/third_party/ds4-spark-top5/README.md": "3029426d4f12bf524b1ef959458b039707320b959f520ae518f08a35a75fee90",
+    "patch/tools/lie-bench.c": "85206f56e66a589c0e12ddd04283bd37191700351c7245b5969319fee253f7ce",
+    "patch/tools/score-bench.inc": "8942174e93da6f617491d5570caf6c73770965b3a66c51e093f196d08ea75332",
+    "postflight.py": "2bdc2aced0f7d02522a40ae0d4419ee1fb9da0a85f4ec4e8b98d75d50a913f2e",
+    "source-manifest.json": "120a64fb987e9eb5b2129d6c96592692f4970a994babf2ac1bcbb43a93a9a2c2",
+    "window.py": "0e5e0fe67805259c6b342484757a984516179768f9635f6fee4fc5f797fe18c7"
+  }
+}

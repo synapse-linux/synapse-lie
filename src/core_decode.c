@@ -61,7 +61,8 @@ bool lie_core_decode_ready(lie_core *w) {
                   : 1};
       uint64_t boundary=lie_worker_steering_boundary(j);
       if(boundary-j->position<rows[n].step_tokens)rows[n].step_tokens=(uint32_t)(boundary-j->position);
-      if (j->reasoning_close_count && j->reasoning.active) {
+      if (j->reasoning_close_count && j->reasoning.active &&
+          !j->forcing_reasoning) {
         unsigned close_at = j->request.chat.reasoning.budget_tokens -
                             (unsigned)j->reasoning_close_count;
         if (j->info.reasoning_tokens >= close_at) {
@@ -70,6 +71,10 @@ bool lie_core_decode_ready(lie_core *w) {
         } else if (rows[n].step_tokens > close_at - j->info.reasoning_tokens)
           rows[n].step_tokens = close_at - j->info.reasoning_tokens;
       }
+      /* Continue the whole provider-declared suffix even after its close
+       * marker changes the channel decoder to answer mode. */
+      if (j->forcing_reasoning)
+        rows[n].step_tokens = 1;
       ++n;
     }
   }
@@ -88,7 +93,7 @@ bool lie_core_decode_ready(lie_core *w) {
     for (size_t i = 0; i < n && rc == LIE_OK; ++i) {
       if (rows[i].selected) {
         lie_job *j = w->jobs[indices[i]];
-        if (j->forcing_reasoning && j->reasoning.active) {
+        if (j->forcing_reasoning) {
           if (j->reasoning_close_offset >= j->reasoning_close_count) {
             rc = LIE_BACKEND_FAILED;
             snprintf(error.message, sizeof(error.message), "reasoning_close_did_not_close_frame");
@@ -226,7 +231,8 @@ bool lie_core_decode_ready(lie_core *w) {
           size_t thought = 0, answer = 0;
           if (!lie_reasoning_feed(
                   &j->reasoning, (char *)r->reservation.data + bytes[i], part,
-                  false, NULL, NULL, part + 8, &thought, &answer))
+                  false, NULL, NULL, part + LIE_REASONING_MARKER_BYTES,
+                  &thought, &answer))
             abort();
           if (active)
             ++reasoning_tokens[i];
@@ -340,8 +346,20 @@ bool lie_core_decode_ready(lie_core *w) {
     if (forced) {
       ++j->reasoning_close_offset;
       ++j->info.forced_reasoning_tokens;
+      if (j->reasoning_close_offset == j->reasoning_close_count &&
+          !j->reasoning.active)
+        j->forcing_reasoning = false;
     }
     j->has_answer |= answer_bytes[i] != 0;
+    /* Count only released answer bytes, after reasoning and stop filtering.
+     * Use locale-neutral ASCII whitespace; UTF-8 content is not discarded. */
+    if(answer_bytes[i]&&!j->answer_non_whitespace){
+      const unsigned char *answer = (const unsigned char *)r->reservation.data +
+                                    bytes[i] - answer_bytes[i];
+      for(size_t k=0;k<answer_bytes[i]&&!j->answer_non_whitespace;++k)
+        j->answer_non_whitespace=answer[k]!=' '&&answer[k]!='\t'&&answer[k]!='\r'&&
+                                answer[k]!='\n'&&answer[k]!='\v'&&answer[k]!='\f';
+    }
     bool end = d.stop || j->info.output_tokens >= j->output_limit;
     bool loop_cancel=loop_events&&j->loop_options.mode==LIE_LOOP_STOP&&!end;
     if(loop_cancel)j->loop_report.stopped=true;

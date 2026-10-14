@@ -1,0 +1,109 @@
+{
+  "actual_composition_source": [
+    "src/cuda_attn_block.c",
+    "src/cuda_attn_multi.c",
+    "src/cuda_attn_multi_storage.c"
+  ],
+  "actual_scope": "Selected preparation and QSA pooling/scoring producers; shared private bodies used by actual serial/storage/multi paths",
+  "aggregate_numerical_spdx": "MIT AND Apache-2.0",
+  "base_commit": "54760ef544e0c2480dfe6a910cf050a1129f01aa",
+  "compiled": false,
+  "configuration_build_preparation_sanitizer_sdk_gpu_model_remote_execution": false,
+  "contract": "docs/CUDA-ROTARY-PRODUCERS-SOURCE.md",
+  "generated_access_elimination_reordering_accepted": false,
+  "historical_layout_metadata_read_only": {
+    "bytes": 4159,
+    "path": "docs/benchmarks/2026-10-04/dgx-qsa-layout/layout-inspection.json",
+    "sha256": "822808d194f43d72cdcccf891631293a51e5f3da49aaa056fce74155ba5636ee"
+  },
+  "historical_qualification_receipts_modified": false,
+  "kind": "manual_source_derivation_not_qualification",
+  "licenses": [
+    "third_party/TensorFold-LICENSE",
+    "third_party/tensorfold-v061-path/LICENSE",
+    "third_party/MiaAI-TensorFold-LICENSE"
+  ],
+  "native_vector_producers": {
+    "caller_alignment_strengthened": false,
+    "original_generated_access_widths_accepted": false,
+    "pool": "Four retained BF16 row vectors, independently for primary and partner; uint2 aligned8/two-word fallback; guarded output similarly packed",
+    "preparation": "Four BF16 channels per lane; uint2 when aligned8, otherwise two U32 words; raw indexer, primary, partner and K/V values",
+    "public_alignment_bytes": 4,
+    "score": "Eight BF16 channels per half-warp lane; uint4 aligned16/four-word fallback; key block mask before address/load"
+  },
+  "notice": "third_party/tensorfold-v061-path/NOTICE",
+  "original_bodies": [
+    "glue.py._prep_row",
+    "attention.py._pool_block",
+    "attention.py._scores"
+  ],
+  "original_generated_pool_or_prep_artifact_read_this_turn": false,
+  "original_source": [
+    {
+      "bytes": 27255,
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/glue.py",
+      "sha256": "6934d5de5919ee222b347d5841036c2c4ea28784d7f5419f93128f9ff099e5ff"
+    },
+    {
+      "bytes": 20842,
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/attention.py",
+      "sha256": "ab41744715725efb604a95be94c02ed5699e3dcb0148e5c1909ec8db1fa84692"
+    }
+  ],
+  "owned_hosts_tb_remote_handles_waiters_reservations_future_grants": "NONE",
+  "partner_channel": "column<32 ? column+32 : column<64 ? column-32 : column",
+  "performance_accepted": false,
+  "pool_sequence": [
+    "Four primary cache rows, ordered additions, divide4/BF16",
+    "Existing mean RMS and reciprocal norm",
+    "Primary normalization/scale/BF16",
+    "Four partner cache rows, same ordered mean/BF16",
+    "Partner normalization/own scale/BF16 with same reciprocal norm",
+    "Existing RoPE/BF16 and guarded output"
+  ],
+  "preceding_native_difference": "Partner from shuffle of normalized primary channel; original source instead loads projected/cache partner and independently normalizes it",
+  "preparation_live_masks": "Original live128/256 head; masked indexer group forms no out-of-head source address/read; raw indexer key branch remains separate",
+  "preparation_sequence": [
+    "Live primary projected input",
+    "Existing ordered RMS reduction and reciprocal norm",
+    "Primary value*rinv*weight, BF16 boundary",
+    "Partner projected input and partner weight load",
+    "Partner value*same_rinv*partner_weight, independent BF16 boundary",
+    "Existing shared RoPE/BF16 and query H32 or K/V/cache/indexer output"
+  ],
+  "preserved": [
+    "Existing RMS/division/sqrt/score arithmetic and BF16 boundaries",
+    "Shared rotary math helper and native sinf/cosf binding",
+    "BITS0/8 and MODE0/1/2 dispatch, kernel grids/shared arrays",
+    "Native absolute rotary history, finite/position guards and failed-candidate publication",
+    "Public ABI/persisted State, allocation/stream/event owners and worker counts",
+    "Shared C17 reactive scheduling/resource/completion ownership"
+  ],
+  "public_abi_layout_changed": false,
+  "reactive_ownership_host_gpu_workers_changed": false,
+  "remaining": [
+    "Actual current original/native generated producer access widths/layout/packing and compiler read elimination",
+    "RMS/math/FTZ/trig instruction correspondence, register/local/shared footprint and masked aligned4 loan cases",
+    "Whole current model intermediate/token parity and repeated matched long-context prefill/decode performance",
+    "Complete remaining engine/frontend and separate fork integration scope in ALGORITHM-PARITY.md"
+  ],
+  "schema": 1,
+  "score_preserved": "BB64/four warps, eight complete key register groups and query reuse; same ordered FMA/half-warp reduction/ReLU/head sum/division",
+  "separate_mtp_vision_fork_integration_changed_or_accepted": false,
+  "source_commit": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "targets": [
+    {
+      "bytes": 12495,
+      "path": "kernels/cuda/attn_prep.cu",
+      "sha256": "af2a898862a05c0449d67c7f5d5714e2af2e5a51730580eb109bda2b5e111eef"
+    },
+    {
+      "bytes": 18064,
+      "path": "kernels/cuda/qsa_score.cu",
+      "sha256": "214d435bef525f9c316af9b61916a1e0aac29f261cbce1ab61d4c577bf1b5fe0"
+    }
+  ],
+  "tested": false,
+  "tests_deferred_by_explicit_owner_instruction": true,
+  "whole_engine_algorithmic_parity_accepted": false
+}

@@ -1,0 +1,68 @@
+{
+  "schema": "synapse-lie.hc-direct-down-exact.v1",
+  "date": "2026-10-10",
+  "scope": "Pinned TensorFold versus selected native CUDA HC-down; synthetic operand values only",
+  "host": "192.168.5.158",
+  "upstream_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "pinned_qmm_source_sha256": "772123811351485844054504ecd27c3398cef8d043420c000b16b26d3a986e11",
+  "test_source_commit": "150429bf",
+  "python_reference_script_sha256": "68ab31d0b8c2cbe47d0baef1a4d25e3e58bc5c7c4ee620d8d715876377df8516",
+  "direct_comparator_source_sha256": "68f4858031cd0ada32fef8eadcb7052663747336fb793a32a64f3663ef0517b5",
+  "reference_cubins": {
+    "rows_1": {
+      "triton_cache_key": "TUEFSWZ3XSPQPT47B73RONMXIB5GXZVH665SJBCBLKWAX35SOQIQ",
+      "sha256": "17691d4ba355f808cc8735289240317cb72a1ef396c9c7730de0ea3b17dde5c8"
+    },
+    "rows_5": {
+      "triton_cache_key": "FY4RXWXSDJJNMSLK3SGN4FCPLJUQWHKKI2QCBQIBTZYNKAWKP4QQ",
+      "sha256": "1d74ca1ed59ceb191d2ec9ec86260d336d34f24a1d10c0d984ef483f99bace4c"
+    }
+  },
+  "specialization": {
+    "n": 320,
+    "k": 10240,
+    "sk": 32,
+    "gpi": 2,
+    "inject": false,
+    "rows": [1, 5],
+    "native_entry": "lie_hc_tiled::down<false,false>",
+    "reference_dynamic_shared_bytes": 12800
+  },
+  "arms": ["bias-only", "dot-only", "combined"],
+  "repetitions_per_arm_and_row_count": 3,
+  "python_reference": {
+    "supervisor_exit_code": 0,
+    "container_exit_code": 0,
+    "zero_partials_per_repetition": 0,
+    "bit_drift_between_repetitions": false,
+    "command_log_sha256": "15e46c71db42c89c2387812bf070ccd8b1aadfccb9701bdebdf709edd373ba42"
+  },
+  "direct_comparator": {
+    "build_exit_code": 0,
+    "run_exit_code": 0,
+    "reference_zero_partials_in_all_18_launches": 0,
+    "reference_bit_drift_in_all_18_launches": false,
+    "normed_bf16_and_partial_f32_bits_equal_in_all_6_arms": true,
+    "command_log_sha256": "baedba8b6e2493d338e0815475caa2e6d7894ee50dae7c2308ab395b8044ab6b"
+  },
+  "earlier_failed_boundary": {
+    "receipt": "benchmarks/2026-10-10/hc-direct-down-boundary.json",
+    "cause": "Previously retained NX37 cubin was compiled for a different Triton M specialization; passing rows 1 or 5 into that direct launch yielded intermittent zero partials. Python/Triton selected separate row-1 and row-5 cubins."
+  },
+  "local_raw_evidence": "evidence/hc-direct-compare-20261010-r1/",
+  "local_reference_cubins": "evidence/hc-original-matched-cubins-20261010-r1/",
+  "closure": {
+    "container_removed": true,
+    "supervised_children_absent": true,
+    "postflight_gpu_compute_clients": 0,
+    "original_lease_reacquired_free": true,
+    "lease_device": 66306,
+    "lease_inode": 35395086,
+    "used_157": false
+  },
+  "qualified_boundary": "HC-down N=320/no-inject synthetic operands at rows 1 and 5",
+  "whole_hc_decode_accepted": false,
+  "performance_parity_accepted": false,
+  "roadmap_top_level_checked": 40,
+  "roadmap_top_level_open": 21
+}

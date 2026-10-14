@@ -1,0 +1,154 @@
+{
+  "supervisor": {
+    "pid": 388714,
+    "start_ticks": 72168405,
+    "group": 388714,
+    "parent": 388710,
+    "state": "R"
+  },
+  "started_ns": 1791025445316561373,
+  "argv": [
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/tensorfold-path-r1/release/synapse-lie-bench",
+    "--root",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/a8b94a2ec7105a01",
+    "--model",
+    "/home/paperboy/.cache/huggingface/hub/models--Vontra--Qwen3.8-Flash-Next-MLX-4bit-MTP/snapshots/dadefa8066e3be900a0d148d0f5a2f4eb1cf6534",
+    "--tokens",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/tensorfold-path-long-r2/131072.tokens",
+    "--output",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/tensorfold-path-long-r2/c17-embedded.jsonl",
+    "--context",
+    "262144",
+    "--slots",
+    "5",
+    "--depth",
+    "6",
+    "--concurrency",
+    "1",
+    "--output-tokens",
+    "32",
+    "--warmups",
+    "0",
+    "--repetitions",
+    "1",
+    "--temperature",
+    "0",
+    "--top-k",
+    "20",
+    "--top-p",
+    ".95",
+    "--seed",
+    "1234"
+  ],
+  "image": "sha256:05620ace4085baa58e1e4049cd6e9512c5c54959d32744019766672a5d2c824a",
+  "gpu": true,
+  "memory_budget_mib": 112640,
+  "environment": {
+    "TENSORFOLD_PREFILL_ROWS": "2048",
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "TOKENIZERS_PARALLELISM": "false",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "LC_ALL": "C",
+    "MAX_JOBS": "2",
+    "TORCH_EXTENSIONS_DIR": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-path-r1/torch",
+    "TRITON_CACHE_DIR": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-path-r1/triton"
+  },
+  "mounts": [
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/a8b94a2ec7105a01",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/a8b94a2ec7105a01",
+      false
+    ],
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/tensorfold-path-r1/release",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/tensorfold-path-r1/release",
+      false
+    ],
+    [
+      "/home/paperboy/.cache/huggingface/hub/models--Vontra--Qwen3.8-Flash-Next-MLX-4bit-MTP",
+      "/home/paperboy/.cache/huggingface/hub/models--Vontra--Qwen3.8-Flash-Next-MLX-4bit-MTP",
+      false
+    ],
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/tensorfold-path-long-r2",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/tensorfold-path-long-r2",
+      true
+    ],
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-path-r1",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-path-r1",
+      true
+    ]
+  ],
+  "thermal_profile": "fan-controller-firmware-margin-v1",
+  "exit_code": 0,
+  "errors": [],
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "container": "3a5ee59c3108ab120a993c855b384123de6a77d23580aef998a4ee3b9be120e9",
+  "child": {
+    "pid": 398000,
+    "start_ticks": 72199439,
+    "group": 398000,
+    "parent": 397976,
+    "state": "R"
+  },
+  "state_after": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "2026-10-03T11:04:05.574893549Z",
+    "FinishedAt": "2026-10-03T11:07:18.296781331Z"
+  },
+  "container_exit_code": 0,
+  "owned_processes": [
+    {
+      "pid": 398000,
+      "start_ticks": 72199439,
+      "group": 398000,
+      "parent": 397976,
+      "state": "R"
+    },
+    {
+      "pid": 400487,
+      "start_ticks": 72212441,
+      "group": 398000,
+      "parent": 398000,
+      "state": "S"
+    },
+    {
+      "pid": 400505,
+      "start_ticks": 72212444,
+      "group": 398000,
+      "parent": 400487,
+      "state": "S"
+    },
+    {
+      "pid": 400506,
+      "start_ticks": 72212444,
+      "group": 400506,
+      "parent": 400505,
+      "state": "S"
+    },
+    {
+      "pid": 400507,
+      "start_ticks": 72212444,
+      "group": 400506,
+      "parent": 400506,
+      "state": "R"
+    }
+  ],
+  "container_removed": true,
+  "ended_ns": 1791025638998669158,
+  "signals": []
+}

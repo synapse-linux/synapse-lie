@@ -1,0 +1,13 @@
+Test project /tmp/lie-ds4-decode-host-20261013
+    Start 143: gdn-cycle-owner-cpu
+1/4 Test #143: gdn-cycle-owner-cpu ...............   Passed    0.01 sec
+    Start 144: gdn-cycle-fields-owner-cpu
+2/4 Test #144: gdn-cycle-fields-owner-cpu ........   Passed    0.01 sec
+    Start 145: gdn-cycle-factory-owner-cpu
+3/4 Test #145: gdn-cycle-factory-owner-cpu .......   Passed    0.01 sec
+    Start 146: qwen4exp-gdn-retained-cycle-cpu
+4/4 Test #146: qwen4exp-gdn-retained-cycle-cpu ...   Passed    0.00 sec
+
+100% tests passed out of 4
+
+Total Test time (real) =   0.04 sec

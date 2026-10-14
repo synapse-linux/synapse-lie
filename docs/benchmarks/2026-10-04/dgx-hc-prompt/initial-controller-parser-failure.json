@@ -1,0 +1,8 @@
+{
+  "initial_embedded_parser_exit_code": 1,
+  "initial_shell_exit_code": 0,
+  "initial_error": "SyntaxError: generated embedded build source joined definition to preceding statement",
+  "initial_capsule": "4a10e0d612ed681e",
+  "initial_capsule_launched": false,
+  "corrected_controller_and_embedded_parser_exit_code": 0
+}

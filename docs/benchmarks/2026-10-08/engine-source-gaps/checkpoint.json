@@ -1,0 +1,497 @@
+{
+  "schema": "synapse-lie.engine-source-gap-audit.v1",
+  "date_utc": "2026-10-08T21:49:18.864945+00:00",
+  "native_source_commit": "a3464f18148f02774351cc36c753468734ffde16",
+  "branch": "feature/dgx-spark",
+  "original_source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "recipe_pin": "4c0dea8ebe93a1d445d6a716b5a38995ff6e9362",
+  "reference": "Imported original with complete default recipe patch already applied; all referenced original/recipe hashes checked against import manifests.",
+  "scope": "Manual source correspondence audit of the Qwen Flash Next CUDA inference family. Not an automatic equivalence proof, all-family audit or timing comparison.",
+  "findings": [
+    {
+      "id": "G1",
+      "status": "missing_selected_storage_branch",
+      "scope": "PLE storage in the actual native family pipeline",
+      "finding": "No native original SSDTable selection; legacy pread gather has a different run/component partition.",
+      "original": [
+        {
+          "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/host_table.py",
+          "line": 304,
+          "anchor": "def open_table("
+        },
+        {
+          "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/ssd_table.py",
+          "line": 115,
+          "anchor": "def gather("
+        },
+        {
+          "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/ssd_table.py",
+          "line": 140,
+          "anchor": "def _reads("
+        },
+        {
+          "path": "third_party/tensorfold-v061-recipe/scripts/config.sh",
+          "line": 44,
+          "anchor": "PLE_ON_SSD=\"${PLE_ON_SSD:-1}\""
+        }
+      ],
+      "native": [
+        {
+          "path": "include/lie/qwen_ple_pipeline.h",
+          "line": 12,
+          "anchor": "uint32_t max_rows,slots,gather_workers;"
+        },
+        {
+          "path": "src/models/qwen_ple_pipeline.c",
+          "line": 89,
+          "anchor": "static lie_status read_rows("
+        },
+        {
+          "path": "src/affine4.c",
+          "line": 194,
+          "anchor": "lie_status lie_affine4_gather_with_io("
+        }
+      ],
+      "not_claimed": "This is not KV-cache SSD support; no numerical error or timing explanation is established."
+    },
+    {
+      "id": "G2",
+      "status": "different_active_dispatch",
+      "scope": "RAM-mode serial prefill, also native collective forecasts",
+      "finding": "Original mapped HostTable has no future lookup; native enables two-entry read-ahead for the mapped table.",
+      "original": [
+        {
+          "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/host_table.py",
+          "line": 59,
+          "anchor": "class HostTable:"
+        },
+        {
+          "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/host_table.py",
+          "line": 329,
+          "anchor": "else ReadAhead(SSDTable(files)) if ssd else HostTable(files)"
+        },
+        {
+          "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/forward.py",
+          "line": 474,
+          "anchor": "def read_ahead("
+        }
+      ],
+      "native": [
+        {
+          "path": "src/cuda_qwen_serial.c",
+          "line": 296,
+          "anchor": "static lie_status forecast("
+        },
+        {
+          "path": "src/models/qwen_ple_pipeline.c",
+          "line": 125,
+          "anchor": "lie_read_ahead_create_split("
+        },
+        {
+          "path": "tools/cuda-bench.c",
+          "line": 329,
+          "anchor": "sizeof(lie_cuda_qwen_serial_options),.prefetch=1"
+        }
+      ],
+      "not_claimed": "No assertion of different row values. Asynchronous current-gather ownership may remain."
+    },
+    {
+      "id": "G3",
+      "status": "different_collective_dataflow",
+      "scope": "Multi-request PLE stage; not dedicated serial staging",
+      "finding": "Native joins segments into one gather and stages PLE before IDs; original gathers per segment after ID upload and fills all HOST planes before DEVICE copies.",
+      "original": [
+        {
+          "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/forward.py",
+          "line": 442,
+          "anchor": "def stage("
+        },
+        {
+          "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/forward.py",
+          "line": 298,
+          "anchor": "def stage_ple_rows("
+        }
+      ],
+      "native": [
+        {
+          "path": "src/cuda_qwen_collective.c",
+          "line": 203,
+          "anchor": "static lie_status gather("
+        },
+        {
+          "path": "src/cuda_qwen_collective.c",
+          "line": 302,
+          "anchor": "static lie_status stage("
+        },
+        {
+          "path": "src/cuda_qwen_serial.c",
+          "line": 343,
+          "anchor": "static lie_status stage_ids("
+        },
+        {
+          "path": "src/cuda_qwen_serial.c",
+          "line": 363,
+          "anchor": "static lie_status stage_ple("
+        }
+      ],
+      "implication": "Joined byte keys can differ from per-stream forecasts; grouping can alter job splitting and cache reuse, without proving different output bytes."
+    },
+    {
+      "id": "G4",
+      "status": "missing_alternative_encodings",
+      "scope": "Other PLE table formats in the Qwen family",
+      "finding": "BF16, FP8, NVFP4 and EXL3 PLE branches have no native end-to-end table dispatch.",
+      "original": [
+        {
+          "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/host_table.py",
+          "line": 153,
+          "anchor": "class BF16Table:"
+        },
+        {
+          "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/host_table.py",
+          "line": 220,
+          "anchor": "class FP8Table("
+        },
+        {
+          "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/host_table.py",
+          "line": 250,
+          "anchor": "class NVFP4Table("
+        },
+        {
+          "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/forward.py",
+          "line": 268,
+          "anchor": "def ple_block("
+        }
+      ],
+      "native": [
+        {
+          "path": "src/models/qwen_ple_weights.c",
+          "line": 34,
+          "anchor": "lie_status lie_qwen_ple_weights_open("
+        },
+        {
+          "path": "include/lie/cuda_ple.h",
+          "line": 11,
+          "anchor": "LIE_PLE_WORDS,LIE_PLE_SCALES,LIE_PLE_BIASES"
+        },
+        {
+          "path": "kernels/cuda/ple.cu",
+          "line": 31,
+          "anchor": "__global__ void embed("
+        },
+        {
+          "path": "src/cuda_qwen_buffers_contract.c",
+          "line": 82,
+          "anchor": "T(PLE_V,BF16"
+        }
+      ],
+      "not_claimed": "Allocated BF16 row buffers are not an implemented loader/stager/embedding branch; installed affine4 tables do not select these formats."
+    },
+    {
+      "id": "G5",
+      "status": "missing_alternative_checkpoint_paths",
+      "scope": "Broader Qwen weight formats/key forms, not the installed MLX checkpoint",
+      "finding": "Native config and bindings support affine4/group32; original dispatch also includes ModelOpt/BF16/MXFP8/block-FP8/EXL3.",
+      "original": [
+        {
+          "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/weights.py",
+          "line": 32,
+          "anchor": "def load("
+        },
+        {
+          "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/weights.py",
+          "line": 112,
+          "anchor": "def face("
+        },
+        {
+          "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/forward.py",
+          "line": 34,
+          "anchor": "def _mm("
+        },
+        {
+          "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/forward.py",
+          "line": 318,
+          "anchor": "def moe_block("
+        }
+      ],
+      "native": [
+        {
+          "path": "src/models/qwen_mlx_config.c",
+          "line": 20,
+          "anchor": "static int quant("
+        },
+        {
+          "path": "src/models/qwen_ple_weights.c",
+          "line": 43,
+          "anchor": "language_model.model.layers.%u.ple"
+        }
+      ],
+      "not_claimed": "This does not identify missing selected group32 GEMM arithmetic."
+    },
+    {
+      "id": "G6",
+      "status": "narrower_geometry_and_world_coverage",
+      "scope": "Other geometry, multiple PLE layers and TP2",
+      "finding": "Native serial/collective support the fixed installed attention geometry, at most one PLE layer and world1. Original has TP2 rank slicing/gather.",
+      "original": [
+        {
+          "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/engine.py",
+          "line": 66,
+          "anchor": "if tp not in (1, 2)"
+        },
+        {
+          "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/weights.py",
+          "line": 45,
+          "anchor": "rank, world = tp"
+        },
+        {
+          "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/forward.py",
+          "line": 25,
+          "anchor": "def _gather("
+        }
+      ],
+      "native": [
+        {
+          "path": "src/cuda_qwen_serial_contract.c",
+          "line": 15,
+          "anchor": "c->ple_count>1"
+        },
+        {
+          "path": "src/cuda_qwen_collective.c",
+          "line": 24,
+          "anchor": "c->ple_count>1"
+        },
+        {
+          "path": "include/lie/cuda_qwen_collective.h",
+          "line": 73,
+          "anchor": "world1."
+        }
+      ],
+      "not_claimed": "Multi-request batching is present; this finding concerns tensor parallelism/geometry beyond the installed single Spark."
+    }
+  ],
+  "separate_remaining_items": [
+    {
+      "id": "V1",
+      "status": "correspondence_not_closed_not_confirmed_mismatch",
+      "scope": "HC/attention translations and rotary/normalization math",
+      "references": [
+        {
+          "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/glue.py",
+          "line": 325,
+          "anchor": "cos = tl.cos(ang)"
+        },
+        {
+          "path": "kernels/cuda/rope_math.cuh",
+          "line": 16,
+          "anchor": "const float term="
+        },
+        {
+          "path": "kernels/cuda/triton_f32.cuh",
+          "line": 12,
+          "anchor": "namespace "
+        }
+      ],
+      "criterion": "Compare operations, rounding, reduction and actual lowering. Neither timings nor exact SASS identity is the criterion."
+    },
+    {
+      "id": "A1",
+      "status": "optional_artifact_integration",
+      "scope": "Raw logprob LSE",
+      "references": [
+        {
+          "path": "third_party/tensorfold-v061-path/src/tensorfold/cuda/logprobs.py",
+          "line": 9,
+          "anchor": "def _parts("
+        },
+        {
+          "path": "src/cuda_logprob_lse.c",
+          "line": 42,
+          "anchor": "cuModuleLoadData("
+        },
+        {
+          "path": "tools/cuda-bench.c",
+          "line": 700,
+          "anchor": "Original LSE build bundle differs"
+        }
+      ],
+      "finding": "C capture/collector exists; numerical LSE uses original compiled kernels, not rewritten C bodies. An admitted bundle is required; absence refuses rather than approximates."
+    },
+    {
+      "id": "A2",
+      "status": "optional_build_integration",
+      "scope": "XGrammar",
+      "references": [
+        {
+          "path": "CMakeLists.txt",
+          "line": 14,
+          "anchor": "option(LIE_XGRAMMAR"
+        },
+        {
+          "path": "tools/cuda-bench.c",
+          "line": 694,
+          "anchor": "Structured output requires the original XGrammar build backend"
+        }
+      ],
+      "finding": "Source integration exists, retained AR build disables it. Not a confirmed sampling-algorithm difference."
+    },
+    {
+      "id": "I1",
+      "status": "intentional_native_work",
+      "scope": "Shared reactive ownership, bounded loans and fault propagation",
+      "references": [
+        {
+          "path": "src/cuda_qwen_collective_forward.c",
+          "line": 20,
+          "anchor": "static lie_status sticky("
+        },
+        {
+          "path": "src/cuda_qwen_serial.c",
+          "line": 384,
+          "anchor": "static lie_status diagnostic("
+        }
+      ],
+      "finding": "Required LIE ownership is additional execution work; preserve it and distinguish from arithmetic omissions."
+    }
+  ],
+  "source_files": {
+    "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/host_table.py": {
+      "sha256": "6ebca08380e3a63b13094efa5da3294d984b6c7482231bbb3848973b213b4a00",
+      "bytes": 21102,
+      "matches_import_manifest": true
+    },
+    "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/ssd_table.py": {
+      "sha256": "b3fabaee9cdfbb6ce5d69bf216f63afe98ae54abc88b222a0c8f1312dd6af45e",
+      "bytes": 7824,
+      "matches_import_manifest": true
+    },
+    "third_party/tensorfold-v061-recipe/scripts/config.sh": {
+      "sha256": "373d529524181b26a74f40bca5774c327ca3d4e17708c98bcee83f3e4ee503d3",
+      "bytes": 9342,
+      "matches_recipe_manifest": true
+    },
+    "include/lie/qwen_ple_pipeline.h": {
+      "sha256": "63a95da64fe8af035849c81b200176da531d0a73b57b349bd1a67d5a49b7dcc2",
+      "bytes": 8429
+    },
+    "src/models/qwen_ple_pipeline.c": {
+      "sha256": "4d090fce632d29c96f3bfaca91573b7af6e71d297500494d599a5a760d4d32fc",
+      "bytes": 29888
+    },
+    "src/affine4.c": {
+      "sha256": "76470576316f1100abbb27c1fc8393c63b0cbfa92832fc9e71c7a72ef3aca85a",
+      "bytes": 18151
+    },
+    "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/forward.py": {
+      "sha256": "f0c89a55f101cac9491c2f948be701003e003e343642b70686f463d60639a28a",
+      "bytes": 31141,
+      "matches_import_manifest": true
+    },
+    "src/cuda_qwen_serial.c": {
+      "sha256": "043a68770ce8851ec05304622501766fbbeae6ab6c25404e0b1802a102a613d6",
+      "bytes": 76817
+    },
+    "tools/cuda-bench.c": {
+      "sha256": "5151e6eebab304e796f8a5b84496715fbf347fd7f0e7113e341d21277e4a5752",
+      "bytes": 72987
+    },
+    "src/cuda_qwen_collective.c": {
+      "sha256": "cc4e54f83b073ed65066aa11d30c0d804d56638b1b10cca81e177c919c02db12",
+      "bytes": 45055
+    },
+    "src/models/qwen_ple_weights.c": {
+      "sha256": "081014d518e8df58acaeabfb63c046d3a76297160cbc830d4c53b2b4b8c584be",
+      "bytes": 31960
+    },
+    "include/lie/cuda_ple.h": {
+      "sha256": "6407cc0f68b8d9df2eaf2a28a89ac9fd2a2820892114904c07b4a18c2649f322",
+      "bytes": 3323
+    },
+    "kernels/cuda/ple.cu": {
+      "sha256": "0f69f8132c8de3d36f43c50672107a162434efaf335f7d79dae0591ac97e62b7",
+      "bytes": 12048
+    },
+    "src/cuda_qwen_buffers_contract.c": {
+      "sha256": "6c5f1eef92d2edb5bc240a742f00ae80a2350a31363140311fac70e51fb30746",
+      "bytes": 13092
+    },
+    "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/weights.py": {
+      "sha256": "7d765c4106584ae688bec4f4ff6888e1defc1bf06689a1ee8dab48d21938a9e6",
+      "bytes": 26799,
+      "matches_import_manifest": true
+    },
+    "src/models/qwen_mlx_config.c": {
+      "sha256": "6bbdfd0cc3c26d0a28af809da09c90a183178f050d35b4041cab7d93c9b2b580",
+      "bytes": 10179
+    },
+    "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/engine.py": {
+      "sha256": "5d0f6d58c4f8e879d523f38352e392bcdb77266ba03d01b98a2c2370d05c065d",
+      "bytes": 25350,
+      "matches_import_manifest": true
+    },
+    "src/cuda_qwen_serial_contract.c": {
+      "sha256": "37db76b67dee5207f297af3dacab22470a14b86778c2056342aa74f7967cc465",
+      "bytes": 3705
+    },
+    "include/lie/cuda_qwen_collective.h": {
+      "sha256": "f65da1b1271abc4661abd6627bbbcca6051908032b51671980828a96e9181866",
+      "bytes": 23704
+    },
+    "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/glue.py": {
+      "sha256": "6934d5de5919ee222b347d5841036c2c4ea28784d7f5419f93128f9ff099e5ff",
+      "bytes": 27255,
+      "matches_import_manifest": true
+    },
+    "kernels/cuda/rope_math.cuh": {
+      "sha256": "886a08a2b71afe558e3f6cac77e68f7d8a1d6954601f481a87061fee5c734023",
+      "bytes": 998
+    },
+    "kernels/cuda/triton_f32.cuh": {
+      "sha256": "3504019bdc4ffc98a46d460671f636a500d8c91457298a3df20cb54ba6c416fe",
+      "bytes": 1981
+    },
+    "third_party/tensorfold-v061-path/src/tensorfold/cuda/logprobs.py": {
+      "sha256": "bc1681e7c53a6a322cb3b12ff0c3a208b17456662d84a822279de49e84ee3d42",
+      "bytes": 3316,
+      "matches_import_manifest": true
+    },
+    "src/cuda_logprob_lse.c": {
+      "sha256": "1baf88349bb23dfa09deb75895c79d03d04adf788a8a88d317cdbaf7a40a3bb6",
+      "bytes": 6841
+    },
+    "CMakeLists.txt": {
+      "sha256": "c1926b98439bea3dd9a2cf16949a065caa33f246371ee5d6617ec5eff09db5ae",
+      "bytes": 139983
+    },
+    "src/cuda_qwen_collective_forward.c": {
+      "sha256": "9fc3d6ed97c0694bb6ab6042be54331756f5073de3b8ee2624252cca3422f32a",
+      "bytes": 43522
+    }
+  },
+  "already_converted_not_missing": [
+    "Selected group32 QMM/expert numerical bodies (prior direct source review)",
+    "Selected HC/attention/QSA dispatch and pending writeback (bounded operation/dispatch review)",
+    "KV4 quantization/cache/attention caller wiring",
+    "Optional affine4 PLE table scale and original shard-key fallback"
+  ],
+  "next_source_priorities": [
+    "G1/G2: original mapped versus SSD dispatch and exact SSD gather while retaining C17 reactive ownership",
+    "G3: original per-segment collective staging and HOST/DEVICE copy order"
+  ],
+  "no_new_conversion_claim": true,
+  "whole_engine_parity_accepted": false,
+  "build_run": false,
+  "tests_run": false,
+  "gpu_run": false,
+  "performance_measurement_run": false,
+  "deferred_validation": "No new test or build campaign. Existing tests stay deferred until functional source integration.",
+  "separate_ownership": [
+    "MTP",
+    "vision"
+  ],
+  "outside_inference": [
+    "HTTP",
+    "Jinja",
+    "prompt tokenizer frontend"
+  ]
+}

@@ -1,0 +1,12 @@
+[1/14] Building C object CMakeFiles/test-gdn.dir/tests/test_gdn.c.o
+[2/14] Building C object CMakeFiles/test-gdn.dir/src/cuda_gdn.c.o
+FAILED: [code=1] CMakeFiles/test-gdn.dir/src/cuda_gdn.c.o 
+/usr/bin/cc -DLIE_ATTENTION_DISPATCH_STATS=1 -DLIE_BUILD_ID=\"unrecorded\" -DLIE_C17_CHAT_TEMPLATE=1 -DLIE_LONG_CONTEXT_WMMA=1 -DLIE_MTP=1 -DLIE_VISION=1 -D_POSIX_C_SOURCE=200809L -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/qwen38-antirez-dgxspark/include -g -std=c17 -Wall -Wextra -Wpedantic -Werror -fno-common -fsanitize=address,undefined -fno-omit-frame-pointer -UNDEBUG -MD -MT CMakeFiles/test-gdn.dir/src/cuda_gdn.c.o -MF CMakeFiles/test-gdn.dir/src/cuda_gdn.c.o.d -o CMakeFiles/test-gdn.dir/src/cuda_gdn.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/qwen38-antirez-dgxspark/src/cuda_gdn.c
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/qwen38-antirez-dgxspark/src/cuda_gdn.c:3:10: fatal error: cuda_runtime_api.h: No such file or directory
+    3 | #include <cuda_runtime_api.h>
+      |          ^~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+[3/14] Building C object CMakeFiles/test-gdn-cycle.dir/tests/test_gdn_cycle.c.o
+[4/14] Building C object CMakeFiles/test-qwen4exp-gdn-cycle.dir/src/cuda_gdn_cycle.c.o
+[5/14] Building C object CMakeFiles/test-qwen4exp-gdn-cycle.dir/tests/test_qwen4exp_gdn_cycle.c.o
+ninja: build stopped: subcommand failed.

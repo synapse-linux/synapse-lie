@@ -35,5 +35,17 @@ int main(void) {
     if (lie_sequence_prefill_observed(NULL, NULL, 1, NULL, &error) != LIE_UNSUPPORTED ||
         !error.message[0])
         return 6;
+    lie_reasoning_format format, saved;
+    memset(&format, 0xa5, sizeof(format));
+    format.abi_version = LIE_REASONING_FORMAT_ABI;
+    format.struct_bytes = sizeof(format); saved = format;
+    if (lie_model_get_reasoning_format(NULL, &format, &error) != LIE_UNSUPPORTED ||
+        memcmp(&format, &saved, sizeof(format)) || !error.message[0])
+        return 7;
+    size_t needed=314;int32_t token=271;
+    if(lie_model_token_is_control(NULL,0,&stop,&error)!=LIE_UNSUPPORTED||stop!=0x12345678)
+        return 8;
+    if(lie_model_tokenize_literal(NULL,"<control>",9,&token,1,&needed,&error)!=LIE_UNSUPPORTED||
+       needed!=314||token!=271)return 9;
     return 0;
 }

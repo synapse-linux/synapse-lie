@@ -1,0 +1,38 @@
+{
+  "schema": "synapse-lie.bf16-partial-output-original-layout-source.v1",
+  "date": "2026-10-09",
+  "scope": "Source-only BF16 serial-storage and multi attention chunk partial-output transport",
+  "original_source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "reference_bf16_multi_ptx_sha256": "862dee40622abb1d8dd848754a1995d225103ae5f2c9d1bbc5a3905d9ffe34df",
+  "reference_bf16_multi_ttgir_sha256": "5ac3c2a3b8fbbbe2331a4948dc37c80ecd11cd5bf51821cb5015bdcf7110bc21",
+  "reference_kv8_chunk_ptx_sha256": "23a1377df1c8f8ac72f97ef34e128913b5e838c9897da5686a6a895583cd06ff",
+  "native_base_commit": "f17b948104a3fd71563be8c7e81f21b822e0457a",
+  "file": "kernels/cuda/attention.cu",
+  "before_sha256": "82a8e8b65a85148356b8193e975771cb0fb94b124dd9ff472280083f1a1db873",
+  "after_sha256": "356a8330d65e24d066b9b029dd7b44ee5362a13402c165880c7542e5f2e0fa4c",
+  "source_selection": {
+    "bf16_storage_and_multi_select_original_shared_exchange": true,
+    "legacy_bf16_scalar_publication_unchanged": true,
+    "quantized_selection_unchanged": true,
+    "shared_bytes_reused": 16384,
+    "numerical_arithmetic_changed": false,
+    "state_launch_reactive_or_public_abi_changed": false
+  },
+  "static_ptx_comparison": {
+    "bf16_and_kv8_shared_writer_reader_formulas_identical": true,
+    "bf16_static_four_fp32_global_stores": 8,
+    "bf16_active_four_fp32_global_stores_per_lane": 6,
+    "preceding_native_bf16_static_scalar_stores": 32,
+    "preceding_native_bf16_active_scalar_stores_average_per_lane": 24,
+    "bf16_ptx_first_two_global_head_offsets_use_or_b32": true,
+    "original_python_global_head_indexing_is_additive": true,
+    "executed_sass_or_runtime_effect_verified": false,
+    "prior_host_mapping_receipt": "kv8-partial-output-original-layout-source.json",
+    "new_host_check_run": false
+  },
+  "cuda_compiled": false,
+  "model_output_tested": false,
+  "fault_equivalence_tested": false,
+  "performance_measured": false,
+  "no_future_gpu_grant_inferred": true
+}

@@ -1,0 +1,79 @@
+{
+  "run_id": "qwen38-sp03-packed-iq2-20261013-r2",
+  "owner": "Codex LIE Spark session",
+  "started_ns": 1791845656727111622,
+  "exit_code": 0,
+  "model_payload_hash_performed": false,
+  "foreign_process_termination": false,
+  "future_grant": false,
+  "source_files_verified": 7376,
+  "previous_closure_scans": [
+    {
+      "time_ns": 1791845656906756377,
+      "owned_live": [],
+      "container_exists": false
+    },
+    {
+      "time_ns": 1791845657926225261,
+      "owned_live": [],
+      "container_exists": false
+    }
+  ],
+  "model_before": {
+    "dev": 66306,
+    "inode": 34742053,
+    "size": 147207127040,
+    "mtime_ns": 1789830972390000000,
+    "ctime_ns": 1789969692273704384
+  },
+  "admission": {
+    "boot_id": "e76bcfaa-1fb9-44df-8644-087a8a8ae5ff",
+    "gpu": "GPU-3c776c03-84d7-ca7e-5851-643dbf837f3c, 39, 0",
+    "lease": {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+      "device": 66306,
+      "inode": 35395086
+    },
+    "compute_clients": [],
+    "reference_running": false
+  },
+  "build_exit": 0,
+  "binary_sha256": "0b44dbf0afb349f870f02a4d4e98e6380b885a74e83535ee8a1f43f6ecad3a8f",
+  "operator_exit": 0,
+  "model_exit": 0,
+  "outputs": {
+    "packed-8k.jsonl": {
+      "bytes": 8569,
+      "sha256": "07f3b9e0c1d10c0c44cfa4893272b32d4278529e1e73a4bffc74017bec96ad51"
+    },
+    "operator-window/command.log": {
+      "bytes": 844,
+      "sha256": "2a3e39659b3ef8b471da9ccd64b7dfc7dcdf421e6ea90c16a21f8d7e3ad478c8"
+    }
+  },
+  "closure_scans": [
+    {
+      "time_ns": 1791845852368287804,
+      "compute_clients": "",
+      "reference": {}
+    },
+    {
+      "time_ns": 1791845853402085635,
+      "compute_clients": "",
+      "reference": {}
+    }
+  ],
+  "lease_before_release": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "model_after": {
+    "dev": 66306,
+    "inode": 34742053,
+    "size": 147207127040,
+    "mtime_ns": 1789830972390000000,
+    "ctime_ns": 1789969692273704384
+  },
+  "ended_ns": 1791845854402961037
+}

@@ -1,0 +1,21 @@
+{
+  "exit_code": 0,
+  "files_sha256": {
+    "collection.json": "c0a52a5dcef37c630b3fd60bbb2c18e4b9158929b8da34a6a5ccaef866d5c85f",
+    "collector-source.json": "eea9961de36b194ee1ad0e7f7a75ec4f12dc9804bad96c4d9cd5d52151212c1d",
+    "comparisons.json": "61b44d6990afc877960896f8049bdc98314c306774f00ce7ca4665ae46d8aa2c",
+    "compiled-source.json": "23096ea65eec20897a3df270436b6962a0392d5a9e7dc44476baf106acc77244",
+    "download.json": "0a488112446813906fee730573a9b6010c1490cb3ff39e9f5db98237f13bf002",
+    "initial-failure.json": "96eab60804ed4c32e3fbd699196503140276182ad8eef0e19760e728152320fe",
+    "local-audit.json": "19d82bf0fb2da0741195f1afb096c811fb0c0a5252c735fda1720b745cbe6f77",
+    "local-helper.json": "186bc736eae72253c664cf57f8c73265356a13a5f5eef7622bf1723a5b3802b2",
+    "local-host.json": "53d1c865f4290813020c286f41edb9732d69db3293e09bd85375ba9c8cc77b4e",
+    "members.json": "65ab7bb1f265e845e0d41daa3ffcd76a87b4fc95e16264b84ae5acdac466d2c8",
+    "monitor-summary.json": "2d62081f14e39153c90c87241dd6333490e1bc653d66b701077739a2174a1cc0",
+    "original-layouts.json": "a6d6b9524405ea9c928961c4a8d9fd61f0cd06f72067d7b702a9da7f1df892aa",
+    "postflight.json": "5b32e66509e40163c6bd930ef283782695b917281dd66a80d92ba5377dfa2211",
+    "qualification.json": "cb93297e43caa6b00b5d3b06e3abd16446828ca8a6b6aeed19da3ab5a8964e4b",
+    "source.json": "f44a3aeccf0cce741bac9c3c674cc9a7da7d26088346df81f82a13789de8310b"
+  },
+  "scope": "Immutable HC layout qualification/source/collection/download/member receipt bindings; full model controls remain historical"
+}

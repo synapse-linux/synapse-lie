@@ -1,0 +1,597 @@
+{
+  "spdx_license_identifier": "MIT",
+  "schema_version": 1,
+  "date": "2026-10-05",
+  "scope": "HOST contracts and stopping order only; no CUDA/model inference",
+  "base_commit": "6b3693b",
+  "cpu_metadata_only": true,
+  "gpu_execution": false,
+  "remote_connection": false,
+  "model_selection": false,
+  "throughput_admitted": false,
+  "existing_public_layouts_unchanged": true,
+  "new_binding_abi": 1,
+  "focused_tests": [
+    "attn-multi-composition-contract-cpu",
+    "attn-multi-contract-cpu",
+    "attn-layer-contract-cpu",
+    "attn-block-contract-cpu"
+  ],
+  "configurations": [
+    "GCC Debug",
+    "Clang Release",
+    "GCC Debug ASan/UBSan/LSan"
+  ],
+  "receipts": [
+    {
+      "path": "evidence/attention-multi-composition-host-r6/result.json",
+      "sha256": "758495cc6d3aab4db34ad97b5425a17e1429346d58eb293ec0fe8562292a1b4a",
+      "result": {
+        "commands": [
+          {
+            "configuration": "debug",
+            "argv": [
+              "cmake",
+              "-S",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+              "-B",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/attention-multi-composition-debug-attention-multi-composition-host-r6",
+              "-DCMAKE_C_COMPILER=gcc",
+              "-DCMAKE_BUILD_TYPE=Debug",
+              "-DLIE_CORE_ONLY=ON",
+              "-DBUILD_TESTING=ON"
+            ],
+            "exit_code": 0
+          },
+          {
+            "configuration": "debug",
+            "argv": [
+              "cmake",
+              "--build",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/attention-multi-composition-debug-attention-multi-composition-host-r6",
+              "--target",
+              "test-attn-multi-composition",
+              "test-attn-multi",
+              "test-attn-layer",
+              "test-attn-block",
+              "-j",
+              "4"
+            ],
+            "exit_code": 0
+          },
+          {
+            "configuration": "debug",
+            "argv": [
+              "ctest",
+              "--test-dir",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/attention-multi-composition-debug-attention-multi-composition-host-r6",
+              "--output-on-failure",
+              "-R",
+              "^(attn-multi-composition|attn-multi|attn-layer|attn-block)-contract-cpu$"
+            ],
+            "exit_code": 0
+          },
+          {
+            "configuration": "release",
+            "argv": [
+              "cmake",
+              "-S",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+              "-B",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/attention-multi-composition-release-attention-multi-composition-host-r6",
+              "-DCMAKE_C_COMPILER=clang",
+              "-DCMAKE_BUILD_TYPE=Release",
+              "-DLIE_CORE_ONLY=ON",
+              "-DBUILD_TESTING=ON"
+            ],
+            "exit_code": 0
+          },
+          {
+            "configuration": "release",
+            "argv": [
+              "cmake",
+              "--build",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/attention-multi-composition-release-attention-multi-composition-host-r6",
+              "--target",
+              "test-attn-multi-composition",
+              "test-attn-multi",
+              "test-attn-layer",
+              "test-attn-block",
+              "-j",
+              "4"
+            ],
+            "exit_code": 0
+          },
+          {
+            "configuration": "release",
+            "argv": [
+              "ctest",
+              "--test-dir",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/attention-multi-composition-release-attention-multi-composition-host-r6",
+              "--output-on-failure",
+              "-R",
+              "^(attn-multi-composition|attn-multi|attn-layer|attn-block)-contract-cpu$"
+            ],
+            "exit_code": 0
+          }
+        ],
+        "exit_code": 0,
+        "cpu_metadata_only": true,
+        "source_sha256": {
+          "include/lie/cuda_attn_multi.h": "27d564b491dec8673027aa51ab2ae10f19d35107f2ca3e0b914f633c49ea8cfc",
+          "include/lie/cuda_attn_block.h": "3309ca77a694c2be55530075126542e58cbb2252aaf6f9be374bcf093301e353",
+          "include/lie/cuda_attn_layer.h": "e12d08358de67968fa876c5c71d2288a5136e933fea6498f9f5df8a083bafec0",
+          "src/cuda_attn_multi_internal.h": "4a76777572115880cc2176b016453518c5207989b3d0c02a3f4c25f5eb73b145",
+          "src/cuda_attn_multi.c": "64e655117f88fa0521dae2d5c7bdff30c632596f8ac5862a8137206069e3f526",
+          "src/cuda_attn_multi_contract.c": "f76c2dd54b2a956f6307f818f9310fd8e536ae2fbb0066e7789ea3d555b6b29f",
+          "src/cuda_attn_internal.h": "2c31496aedd71c06f5cde6e3fea23b64f59523e5311b3f1cafb6457f44318aec",
+          "src/cuda_attn_block_multi_contract.c": "bd7932f81661e13c78500f43f549ed88ae772f921a19b5eec06da871b38706ea",
+          "src/cuda_attn_block_multi.c": "4ebf864b1e6e5295bd153d18bdeac86caaaa017976f378aceb2e128f63527a4d",
+          "src/cuda_attn_layer_contract.c": "fb7940f455133be0dbf1db3a09f59e14ba43786fe5554ca7e572d393a40e4143",
+          "src/cuda_attn_layer_multi.c": "880c307732ccdab7fceb561c9e522615e4d5de95927ccb171915040e21d97a20",
+          "tests/test_attn_multi_composition.c": "8252eeea4d2a6e9df36cb3a8fc673170fce20b1b728dbe0305b5a7a14336b201",
+          "tests/test_attn_multi.c": "496b365a717235f3aa664bebd73247ca5ab2dbab9e07e51213c42b40cd08890d",
+          "tests/test_attn_block.c": "ae625d9326613d01789ddd062deb636821541796c2bbce465efa74467def62a8",
+          "tests/test_attn_layer.c": "1b1a751a6da02b0cc477a4cf1360720eb5cc8d6034f3720e1561574c32925dff",
+          "CMakeLists.txt": "19daa4da696408eefaacbc63fee3ccbaf34fcc382cfd5e6c4ce19865ffa628f9"
+        }
+      },
+      "logs": {
+        "evidence/attention-multi-composition-host-r6/debug-0.log": "e720611e368ac566fde6062223b063fed071cc9832dbac9bf35fb42705270d25",
+        "evidence/attention-multi-composition-host-r6/debug-1.log": "df5d2dd2f231c87643f3fe05b7abeb2829ed7e10198aeca2c2d763e7e7a5d9c4",
+        "evidence/attention-multi-composition-host-r6/debug-2.log": "260df3e15e4c5c525c12b213e3676582590bab635011392bf0ee06410f8a3e88",
+        "evidence/attention-multi-composition-host-r6/release-0.log": "8c59bd7bb89ecc39a466002e0e5e5a97482d4ff22f4c2c668e8fd89a4fae8a68",
+        "evidence/attention-multi-composition-host-r6/release-1.log": "070bca2e2381926bfed76136d502025aaeeab2549479b1daec27aee3d5b8e06a",
+        "evidence/attention-multi-composition-host-r6/release-2.log": "7a84260a44a61d192245dc86a0528ff86bf083699bade0e68973ccfae4c6ef89"
+      }
+    },
+    {
+      "path": "evidence/attention-multi-composition-san-r1/result.json",
+      "sha256": "3c8807732f72f4efa2c162cfbe111698aae20e9bba0478fa9cecfd80b53c36bb",
+      "result": {
+        "commands": [
+          {
+            "configuration": "san",
+            "argv": [
+              "cmake",
+              "-S",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+              "-B",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/attention-multi-composition-san-attention-multi-composition-san-r1",
+              "-DCMAKE_C_COMPILER=gcc",
+              "-DCMAKE_BUILD_TYPE=Debug",
+              "-DLIE_CORE_ONLY=ON",
+              "-DBUILD_TESTING=ON",
+              "-DLIE_SANITIZERS=ON"
+            ],
+            "exit_code": 0
+          },
+          {
+            "configuration": "san",
+            "argv": [
+              "cmake",
+              "--build",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/attention-multi-composition-san-attention-multi-composition-san-r1",
+              "--target",
+              "test-attn-multi-composition",
+              "test-attn-multi",
+              "test-attn-layer",
+              "test-attn-block",
+              "-j",
+              "4"
+            ],
+            "exit_code": 0
+          },
+          {
+            "configuration": "san",
+            "argv": [
+              "ctest",
+              "--test-dir",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/attention-multi-composition-san-attention-multi-composition-san-r1",
+              "--output-on-failure",
+              "-R",
+              "^(attn-multi-composition|attn-multi|attn-layer|attn-block)-contract-cpu$"
+            ],
+            "exit_code": 0
+          }
+        ],
+        "exit_code": 0,
+        "cpu_metadata_only": true,
+        "source_sha256": {
+          "include/lie/cuda_attn_multi.h": "27d564b491dec8673027aa51ab2ae10f19d35107f2ca3e0b914f633c49ea8cfc",
+          "include/lie/cuda_attn_block.h": "3309ca77a694c2be55530075126542e58cbb2252aaf6f9be374bcf093301e353",
+          "include/lie/cuda_attn_layer.h": "e12d08358de67968fa876c5c71d2288a5136e933fea6498f9f5df8a083bafec0",
+          "src/cuda_attn_multi_internal.h": "4a76777572115880cc2176b016453518c5207989b3d0c02a3f4c25f5eb73b145",
+          "src/cuda_attn_multi.c": "64e655117f88fa0521dae2d5c7bdff30c632596f8ac5862a8137206069e3f526",
+          "src/cuda_attn_multi_contract.c": "f76c2dd54b2a956f6307f818f9310fd8e536ae2fbb0066e7789ea3d555b6b29f",
+          "src/cuda_attn_internal.h": "2c31496aedd71c06f5cde6e3fea23b64f59523e5311b3f1cafb6457f44318aec",
+          "src/cuda_attn_block_multi_contract.c": "bd7932f81661e13c78500f43f549ed88ae772f921a19b5eec06da871b38706ea",
+          "src/cuda_attn_block_multi.c": "4ebf864b1e6e5295bd153d18bdeac86caaaa017976f378aceb2e128f63527a4d",
+          "src/cuda_attn_layer_contract.c": "fb7940f455133be0dbf1db3a09f59e14ba43786fe5554ca7e572d393a40e4143",
+          "src/cuda_attn_layer_multi.c": "880c307732ccdab7fceb561c9e522615e4d5de95927ccb171915040e21d97a20",
+          "tests/test_attn_multi_composition.c": "8252eeea4d2a6e9df36cb3a8fc673170fce20b1b728dbe0305b5a7a14336b201",
+          "tests/test_attn_multi.c": "496b365a717235f3aa664bebd73247ca5ab2dbab9e07e51213c42b40cd08890d",
+          "tests/test_attn_block.c": "ae625d9326613d01789ddd062deb636821541796c2bbce465efa74467def62a8",
+          "tests/test_attn_layer.c": "1b1a751a6da02b0cc477a4cf1360720eb5cc8d6034f3720e1561574c32925dff",
+          "CMakeLists.txt": "19daa4da696408eefaacbc63fee3ccbaf34fcc382cfd5e6c4ce19865ffa628f9"
+        }
+      },
+      "logs": {
+        "evidence/attention-multi-composition-san-r1/san-0.log": "a7e16634b3f70ae630516d3c6188be325d1edea903e90597beda62c1264b7821",
+        "evidence/attention-multi-composition-san-r1/san-1.log": "b743535cc7fee491b9717f6fb011c291c7b35d71ed6ab4242aef72ff05fdb6ee",
+        "evidence/attention-multi-composition-san-r1/san-2.log": "0a9baedd18dacdc32d8e4daa25887e4bb0a84ed5963e7fba8a3063bd8c5ee19a"
+      }
+    }
+  ],
+  "preparation_failures": [
+    {
+      "path": "evidence/attention-multi-composition-host-r1/result.json",
+      "sha256": "39cf5269b57018e5431fcee2928b7fe08877bf3f6e1b2411d66a579e134d9848",
+      "exit_code": 2,
+      "commands": [
+        {
+          "configuration": "debug",
+          "argv": [
+            "cmake",
+            "-S",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/attention-multi-composition-debug-attention-multi-composition-host-r1",
+            "-DCMAKE_C_COMPILER=gcc",
+            "-DCMAKE_BUILD_TYPE=Debug",
+            "-DLIE_CORE_ONLY=ON",
+            "-DBUILD_TESTING=ON"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "debug",
+          "argv": [
+            "cmake",
+            "--build",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/attention-multi-composition-debug-attention-multi-composition-host-r1",
+            "--target",
+            "test-attn-multi-composition",
+            "test-attn-multi",
+            "test-attn-layer",
+            "test-attn-block",
+            "-j",
+            "4"
+          ],
+          "exit_code": 2
+        }
+      ],
+      "source_sha256": {
+        "include/lie/cuda_attn_multi.h": "27d564b491dec8673027aa51ab2ae10f19d35107f2ca3e0b914f633c49ea8cfc",
+        "include/lie/cuda_attn_block.h": "3309ca77a694c2be55530075126542e58cbb2252aaf6f9be374bcf093301e353",
+        "include/lie/cuda_attn_layer.h": "e12d08358de67968fa876c5c71d2288a5136e933fea6498f9f5df8a083bafec0",
+        "src/cuda_attn_multi_internal.h": "b00e4e1749c18b3ebac8963d53831c1ba13725e9002a76c737e503f378497ba5",
+        "src/cuda_attn_multi.c": "64e655117f88fa0521dae2d5c7bdff30c632596f8ac5862a8137206069e3f526",
+        "src/cuda_attn_multi_contract.c": "cd458e00618b94012c81764258c14288aceff35f4470b5824a598df4a82083c3",
+        "src/cuda_attn_internal.h": "2c31496aedd71c06f5cde6e3fea23b64f59523e5311b3f1cafb6457f44318aec",
+        "src/cuda_attn_block_multi_contract.c": "bd7932f81661e13c78500f43f549ed88ae772f921a19b5eec06da871b38706ea",
+        "src/cuda_attn_block_multi.c": "4ebf864b1e6e5295bd153d18bdeac86caaaa017976f378aceb2e128f63527a4d",
+        "src/cuda_attn_layer_contract.c": "58ccb5f63312adfa29ab883b2e1b6afd496cef8a1753306190c08b490a4b9135",
+        "src/cuda_attn_layer_multi.c": "880c307732ccdab7fceb561c9e522615e4d5de95927ccb171915040e21d97a20",
+        "tests/test_attn_multi_composition.c": "c4b1cf5b9bc12c44d73f8028a6cd853dd0446efb5e6d6d09883dbd5ce840642f",
+        "tests/test_attn_multi.c": "496b365a717235f3aa664bebd73247ca5ab2dbab9e07e51213c42b40cd08890d",
+        "tests/test_attn_block.c": "ae625d9326613d01789ddd062deb636821541796c2bbce465efa74467def62a8",
+        "tests/test_attn_layer.c": "1b1a751a6da02b0cc477a4cf1360720eb5cc8d6034f3720e1561574c32925dff",
+        "CMakeLists.txt": "19daa4da696408eefaacbc63fee3ccbaf34fcc382cfd5e6c4ce19865ffa628f9"
+      }
+    },
+    {
+      "path": "evidence/attention-multi-composition-host-r2/result.json",
+      "sha256": "b4286f3cb0cf7e615f8116f34b75e2620bdd693597c526c465f7dc0a7cd5ae1f",
+      "exit_code": 8,
+      "commands": [
+        {
+          "configuration": "debug",
+          "argv": [
+            "cmake",
+            "-S",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/attention-multi-composition-debug-attention-multi-composition-host-r2",
+            "-DCMAKE_C_COMPILER=gcc",
+            "-DCMAKE_BUILD_TYPE=Debug",
+            "-DLIE_CORE_ONLY=ON",
+            "-DBUILD_TESTING=ON"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "debug",
+          "argv": [
+            "cmake",
+            "--build",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/attention-multi-composition-debug-attention-multi-composition-host-r2",
+            "--target",
+            "test-attn-multi-composition",
+            "test-attn-multi",
+            "test-attn-layer",
+            "test-attn-block",
+            "-j",
+            "4"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "debug",
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/attention-multi-composition-debug-attention-multi-composition-host-r2",
+            "--output-on-failure",
+            "-R",
+            "^(attn-multi-composition|attn-multi|attn-layer|attn-block)-contract-cpu$"
+          ],
+          "exit_code": 8
+        }
+      ],
+      "source_sha256": {
+        "include/lie/cuda_attn_multi.h": "27d564b491dec8673027aa51ab2ae10f19d35107f2ca3e0b914f633c49ea8cfc",
+        "include/lie/cuda_attn_block.h": "3309ca77a694c2be55530075126542e58cbb2252aaf6f9be374bcf093301e353",
+        "include/lie/cuda_attn_layer.h": "e12d08358de67968fa876c5c71d2288a5136e933fea6498f9f5df8a083bafec0",
+        "src/cuda_attn_multi_internal.h": "b00e4e1749c18b3ebac8963d53831c1ba13725e9002a76c737e503f378497ba5",
+        "src/cuda_attn_multi.c": "64e655117f88fa0521dae2d5c7bdff30c632596f8ac5862a8137206069e3f526",
+        "src/cuda_attn_multi_contract.c": "cd458e00618b94012c81764258c14288aceff35f4470b5824a598df4a82083c3",
+        "src/cuda_attn_internal.h": "2c31496aedd71c06f5cde6e3fea23b64f59523e5311b3f1cafb6457f44318aec",
+        "src/cuda_attn_block_multi_contract.c": "bd7932f81661e13c78500f43f549ed88ae772f921a19b5eec06da871b38706ea",
+        "src/cuda_attn_block_multi.c": "4ebf864b1e6e5295bd153d18bdeac86caaaa017976f378aceb2e128f63527a4d",
+        "src/cuda_attn_layer_contract.c": "58ccb5f63312adfa29ab883b2e1b6afd496cef8a1753306190c08b490a4b9135",
+        "src/cuda_attn_layer_multi.c": "880c307732ccdab7fceb561c9e522615e4d5de95927ccb171915040e21d97a20",
+        "tests/test_attn_multi_composition.c": "b41d2b0eae4240f8f4e62fc873ffcdf76a55d908ecc2a17226ceb39a15d6d54c",
+        "tests/test_attn_multi.c": "496b365a717235f3aa664bebd73247ca5ab2dbab9e07e51213c42b40cd08890d",
+        "tests/test_attn_block.c": "ae625d9326613d01789ddd062deb636821541796c2bbce465efa74467def62a8",
+        "tests/test_attn_layer.c": "1b1a751a6da02b0cc477a4cf1360720eb5cc8d6034f3720e1561574c32925dff",
+        "CMakeLists.txt": "19daa4da696408eefaacbc63fee3ccbaf34fcc382cfd5e6c4ce19865ffa628f9"
+      }
+    },
+    {
+      "path": "evidence/attention-multi-composition-host-r3/result.json",
+      "sha256": "1c8adfca64d24c031a53998a8f7b2afc7233a96b02fb669254c96530e41c15dd",
+      "exit_code": 8,
+      "commands": [
+        {
+          "configuration": "debug",
+          "argv": [
+            "cmake",
+            "-S",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/attention-multi-composition-debug-attention-multi-composition-host-r3",
+            "-DCMAKE_C_COMPILER=gcc",
+            "-DCMAKE_BUILD_TYPE=Debug",
+            "-DLIE_CORE_ONLY=ON",
+            "-DBUILD_TESTING=ON"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "debug",
+          "argv": [
+            "cmake",
+            "--build",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/attention-multi-composition-debug-attention-multi-composition-host-r3",
+            "--target",
+            "test-attn-multi-composition",
+            "test-attn-multi",
+            "test-attn-layer",
+            "test-attn-block",
+            "-j",
+            "4"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "debug",
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/attention-multi-composition-debug-attention-multi-composition-host-r3",
+            "--output-on-failure",
+            "-R",
+            "^(attn-multi-composition|attn-multi|attn-layer|attn-block)-contract-cpu$"
+          ],
+          "exit_code": 8
+        }
+      ],
+      "source_sha256": {
+        "include/lie/cuda_attn_multi.h": "27d564b491dec8673027aa51ab2ae10f19d35107f2ca3e0b914f633c49ea8cfc",
+        "include/lie/cuda_attn_block.h": "3309ca77a694c2be55530075126542e58cbb2252aaf6f9be374bcf093301e353",
+        "include/lie/cuda_attn_layer.h": "e12d08358de67968fa876c5c71d2288a5136e933fea6498f9f5df8a083bafec0",
+        "src/cuda_attn_multi_internal.h": "b00e4e1749c18b3ebac8963d53831c1ba13725e9002a76c737e503f378497ba5",
+        "src/cuda_attn_multi.c": "64e655117f88fa0521dae2d5c7bdff30c632596f8ac5862a8137206069e3f526",
+        "src/cuda_attn_multi_contract.c": "cd458e00618b94012c81764258c14288aceff35f4470b5824a598df4a82083c3",
+        "src/cuda_attn_internal.h": "2c31496aedd71c06f5cde6e3fea23b64f59523e5311b3f1cafb6457f44318aec",
+        "src/cuda_attn_block_multi_contract.c": "bd7932f81661e13c78500f43f549ed88ae772f921a19b5eec06da871b38706ea",
+        "src/cuda_attn_block_multi.c": "4ebf864b1e6e5295bd153d18bdeac86caaaa017976f378aceb2e128f63527a4d",
+        "src/cuda_attn_layer_contract.c": "58ccb5f63312adfa29ab883b2e1b6afd496cef8a1753306190c08b490a4b9135",
+        "src/cuda_attn_layer_multi.c": "880c307732ccdab7fceb561c9e522615e4d5de95927ccb171915040e21d97a20",
+        "tests/test_attn_multi_composition.c": "a735b5e5081f0d5942d86c48cd220467b1c0044feb152a4eef280d5d360dabae",
+        "tests/test_attn_multi.c": "496b365a717235f3aa664bebd73247ca5ab2dbab9e07e51213c42b40cd08890d",
+        "tests/test_attn_block.c": "ae625d9326613d01789ddd062deb636821541796c2bbce465efa74467def62a8",
+        "tests/test_attn_layer.c": "1b1a751a6da02b0cc477a4cf1360720eb5cc8d6034f3720e1561574c32925dff",
+        "CMakeLists.txt": "19daa4da696408eefaacbc63fee3ccbaf34fcc382cfd5e6c4ce19865ffa628f9"
+      }
+    },
+    {
+      "path": "evidence/attention-multi-composition-host-r4/result.json",
+      "sha256": "8c4e08cd907578b4f43ca68be363b3530d363b239aaae893cd9cbc84e9316904",
+      "exit_code": 8,
+      "commands": [
+        {
+          "configuration": "debug",
+          "argv": [
+            "cmake",
+            "-S",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/attention-multi-composition-debug-attention-multi-composition-host-r4",
+            "-DCMAKE_C_COMPILER=gcc",
+            "-DCMAKE_BUILD_TYPE=Debug",
+            "-DLIE_CORE_ONLY=ON",
+            "-DBUILD_TESTING=ON"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "debug",
+          "argv": [
+            "cmake",
+            "--build",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/attention-multi-composition-debug-attention-multi-composition-host-r4",
+            "--target",
+            "test-attn-multi-composition",
+            "test-attn-multi",
+            "test-attn-layer",
+            "test-attn-block",
+            "-j",
+            "4"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "debug",
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/attention-multi-composition-debug-attention-multi-composition-host-r4",
+            "--output-on-failure",
+            "-R",
+            "^(attn-multi-composition|attn-multi|attn-layer|attn-block)-contract-cpu$"
+          ],
+          "exit_code": 8
+        }
+      ],
+      "source_sha256": {
+        "include/lie/cuda_attn_multi.h": "27d564b491dec8673027aa51ab2ae10f19d35107f2ca3e0b914f633c49ea8cfc",
+        "include/lie/cuda_attn_block.h": "3309ca77a694c2be55530075126542e58cbb2252aaf6f9be374bcf093301e353",
+        "include/lie/cuda_attn_layer.h": "e12d08358de67968fa876c5c71d2288a5136e933fea6498f9f5df8a083bafec0",
+        "src/cuda_attn_multi_internal.h": "b00e4e1749c18b3ebac8963d53831c1ba13725e9002a76c737e503f378497ba5",
+        "src/cuda_attn_multi.c": "64e655117f88fa0521dae2d5c7bdff30c632596f8ac5862a8137206069e3f526",
+        "src/cuda_attn_multi_contract.c": "cd458e00618b94012c81764258c14288aceff35f4470b5824a598df4a82083c3",
+        "src/cuda_attn_internal.h": "2c31496aedd71c06f5cde6e3fea23b64f59523e5311b3f1cafb6457f44318aec",
+        "src/cuda_attn_block_multi_contract.c": "bd7932f81661e13c78500f43f549ed88ae772f921a19b5eec06da871b38706ea",
+        "src/cuda_attn_block_multi.c": "4ebf864b1e6e5295bd153d18bdeac86caaaa017976f378aceb2e128f63527a4d",
+        "src/cuda_attn_layer_contract.c": "58ccb5f63312adfa29ab883b2e1b6afd496cef8a1753306190c08b490a4b9135",
+        "src/cuda_attn_layer_multi.c": "880c307732ccdab7fceb561c9e522615e4d5de95927ccb171915040e21d97a20",
+        "tests/test_attn_multi_composition.c": "d0465faadac4add353d45ec5281b38f2f977fab40bb6b03da337c196719eee72",
+        "tests/test_attn_multi.c": "496b365a717235f3aa664bebd73247ca5ab2dbab9e07e51213c42b40cd08890d",
+        "tests/test_attn_block.c": "ae625d9326613d01789ddd062deb636821541796c2bbce465efa74467def62a8",
+        "tests/test_attn_layer.c": "1b1a751a6da02b0cc477a4cf1360720eb5cc8d6034f3720e1561574c32925dff",
+        "CMakeLists.txt": "19daa4da696408eefaacbc63fee3ccbaf34fcc382cfd5e6c4ce19865ffa628f9"
+      }
+    },
+    {
+      "path": "evidence/attention-multi-composition-host-r5/result.json",
+      "sha256": "0b34ca05132ae8a10a3dd50118946c4e7944e5adbd21d3e94b8d7407fb31d47c",
+      "exit_code": 8,
+      "commands": [
+        {
+          "configuration": "debug",
+          "argv": [
+            "cmake",
+            "-S",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/attention-multi-composition-debug-attention-multi-composition-host-r5",
+            "-DCMAKE_C_COMPILER=gcc",
+            "-DCMAKE_BUILD_TYPE=Debug",
+            "-DLIE_CORE_ONLY=ON",
+            "-DBUILD_TESTING=ON"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "debug",
+          "argv": [
+            "cmake",
+            "--build",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/attention-multi-composition-debug-attention-multi-composition-host-r5",
+            "--target",
+            "test-attn-multi-composition",
+            "test-attn-multi",
+            "test-attn-layer",
+            "test-attn-block",
+            "-j",
+            "4"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "debug",
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/attention-multi-composition-debug-attention-multi-composition-host-r5",
+            "--output-on-failure",
+            "-R",
+            "^(attn-multi-composition|attn-multi|attn-layer|attn-block)-contract-cpu$"
+          ],
+          "exit_code": 8
+        }
+      ],
+      "source_sha256": {
+        "include/lie/cuda_attn_multi.h": "27d564b491dec8673027aa51ab2ae10f19d35107f2ca3e0b914f633c49ea8cfc",
+        "include/lie/cuda_attn_block.h": "3309ca77a694c2be55530075126542e58cbb2252aaf6f9be374bcf093301e353",
+        "include/lie/cuda_attn_layer.h": "e12d08358de67968fa876c5c71d2288a5136e933fea6498f9f5df8a083bafec0",
+        "src/cuda_attn_multi_internal.h": "4a76777572115880cc2176b016453518c5207989b3d0c02a3f4c25f5eb73b145",
+        "src/cuda_attn_multi.c": "64e655117f88fa0521dae2d5c7bdff30c632596f8ac5862a8137206069e3f526",
+        "src/cuda_attn_multi_contract.c": "f76c2dd54b2a956f6307f818f9310fd8e536ae2fbb0066e7789ea3d555b6b29f",
+        "src/cuda_attn_internal.h": "2c31496aedd71c06f5cde6e3fea23b64f59523e5311b3f1cafb6457f44318aec",
+        "src/cuda_attn_block_multi_contract.c": "bd7932f81661e13c78500f43f549ed88ae772f921a19b5eec06da871b38706ea",
+        "src/cuda_attn_block_multi.c": "4ebf864b1e6e5295bd153d18bdeac86caaaa017976f378aceb2e128f63527a4d",
+        "src/cuda_attn_layer_contract.c": "fb7940f455133be0dbf1db3a09f59e14ba43786fe5554ca7e572d393a40e4143",
+        "src/cuda_attn_layer_multi.c": "880c307732ccdab7fceb561c9e522615e4d5de95927ccb171915040e21d97a20",
+        "tests/test_attn_multi_composition.c": "367d23981d4f8f450dd72df37c2d69b45213ea7db15ca59f02c354d8d29fc43f",
+        "tests/test_attn_multi.c": "496b365a717235f3aa664bebd73247ca5ab2dbab9e07e51213c42b40cd08890d",
+        "tests/test_attn_block.c": "ae625d9326613d01789ddd062deb636821541796c2bbce465efa74467def62a8",
+        "tests/test_attn_layer.c": "1b1a751a6da02b0cc477a4cf1360720eb5cc8d6034f3720e1561574c32925dff",
+        "CMakeLists.txt": "19daa4da696408eefaacbc63fee3ccbaf34fcc382cfd5e6c4ce19865ffa628f9"
+      }
+    }
+  ],
+  "source_sha256": {
+    "include/lie/cuda_attn_multi.h": "27d564b491dec8673027aa51ab2ae10f19d35107f2ca3e0b914f633c49ea8cfc",
+    "include/lie/cuda_attn_block.h": "3309ca77a694c2be55530075126542e58cbb2252aaf6f9be374bcf093301e353",
+    "include/lie/cuda_attn_layer.h": "e12d08358de67968fa876c5c71d2288a5136e933fea6498f9f5df8a083bafec0",
+    "src/cuda_attn_multi_internal.h": "4a76777572115880cc2176b016453518c5207989b3d0c02a3f4c25f5eb73b145",
+    "src/cuda_attn_multi.c": "64e655117f88fa0521dae2d5c7bdff30c632596f8ac5862a8137206069e3f526",
+    "src/cuda_attn_multi_contract.c": "f76c2dd54b2a956f6307f818f9310fd8e536ae2fbb0066e7789ea3d555b6b29f",
+    "src/cuda_attn_internal.h": "2c31496aedd71c06f5cde6e3fea23b64f59523e5311b3f1cafb6457f44318aec",
+    "src/cuda_attn_block_multi_contract.c": "bd7932f81661e13c78500f43f549ed88ae772f921a19b5eec06da871b38706ea",
+    "src/cuda_attn_block_multi.c": "4ebf864b1e6e5295bd153d18bdeac86caaaa017976f378aceb2e128f63527a4d",
+    "src/cuda_attn_layer_contract.c": "fb7940f455133be0dbf1db3a09f59e14ba43786fe5554ca7e572d393a40e4143",
+    "src/cuda_attn_layer_multi.c": "880c307732ccdab7fceb561c9e522615e4d5de95927ccb171915040e21d97a20",
+    "tests/test_attn_multi_composition.c": "8252eeea4d2a6e9df36cb3a8fc673170fce20b1b728dbe0305b5a7a14336b201",
+    "tests/test_attn_multi.c": "496b365a717235f3aa664bebd73247ca5ab2dbab9e07e51213c42b40cd08890d",
+    "tests/test_attn_block.c": "ae625d9326613d01789ddd062deb636821541796c2bbce465efa74467def62a8",
+    "tests/test_attn_layer.c": "1b1a751a6da02b0cc477a4cf1360720eb5cc8d6034f3720e1561574c32925dff",
+    "CMakeLists.txt": "19daa4da696408eefaacbc63fee3ccbaf34fcc382cfd5e6c4ce19865ffa628f9",
+    "tools/run-attn-multi-composition-host.py": "40f94ad9217359fb402e6c718ab3fad1eeffafbec0cb24c2b64bc343eefdab59",
+    "tests/attn_layer_fixture.h": "fdaeb7e38d6affb9c32391992c12bd3645e85203d90ee229c0a9b7b7f20bd694",
+    "tests/attn_block_fixture.h": "7668d964133f1798eeacd43c98fabeb0465b23ab8dbb6395567601ff38ac4d66",
+    "src/cuda_attn_layer_internal.h": "bfa71ed808da5147b73e74989efdf1cf8ef9e1bbb3c567e73f6fba06780dad43",
+    "src/cuda_deferred_internal.h": "8bce846a5e4781ed4210dc6fd8f06c493cb7d4d102a7c893fa8ae237e94c1643",
+    "src/cuda_output_projection.h": "94d2a096a9ff0d63bec965e4ceb981eb7a3e932605e0896cbd2e656a85027547",
+    "src/row_tables.c": "99a1fc7f6c4c8a1a1c137f40c537d33f933e354e0634c42e6d1480c160d34b34",
+    "include/lie/row_tables.h": "20689b0699261a80c3fd61e4379346238e20926cc297423130d6ebb386b373a5"
+  },
+  "unchanged_numerical_source_sha256": {
+    "kernels/cuda/attn_prep.cu": "7e20e717d8cf78a3c448b32fe86f4317b657d949852104715a335053c5fb8ac9",
+    "kernels/cuda/qsa_score.cu": "3f72a7bd3dac5a30a45bcbdb5f7f0ff7d8089746138d3ff9e8c125b54590453b",
+    "kernels/cuda/attention.cu": "3f7768ba1792b2f3d4c10e0abeb2735a7b71a74ac342c898d94e849882c48600",
+    "kernels/cuda/attn_check.cu": "6e394f0e1c508bfbcdd4c978ad5e3dff8af80d553a6914c4de465bb49d315d9a",
+    "kernels/cuda/attn_layer_check.cu": "a4e064d5eb77ff1437e313c9cefc0b73ddc35e12371a0c7836f8beb4c1f3503f"
+  },
+  "next_gates": [
+    "retained pinned graph/session table owner and budget admission",
+    "exact asynchronous HOST/DEVICE table sealing and model selection",
+    "source-bound private SDK linking and GPU controls",
+    "complete 128K original-model comparison",
+    "PLE next-piece read-ahead and wider stage/shape reviews",
+    "whole algorithm acceptance before comparative timings"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "schema": "synapse-lie.sp03-packed-iq2-plan.v1",
+  "run_id": "qwen38-sp03-packed-iq2-20261013-r3",
+  "authorization": "Owner request: procedi con SP03; .158 dedicated to this worktree",
+  "host": "192.168.5.158",
+  "boot_id": "e76bcfaa-1fb9-44df-8644-087a8a8ae5ff",
+  "source_archive_sha256": "80e201d11a5274ceb5bd3c083fa178829d8750dcf0e77338b7a25540ae2a06b7",
+  "source_manifest_sha256": "75fa0b439bd560310f18414fe60ae715e9d6515208207ee4435535e6ef198f76",
+  "runner_sha256": "b49611d2d524c04312f4aa600f847f9064c2f9dca3ad7c748e52321779ca3ed7",
+  "benchmark_sha256": "a049afadb68f91f70d773cffdf0321a0ec04ed6a45129ee8ec882f757a99101b",
+  "input_sha256": "e41a833407759e0030bb6aba21fa7b1031dc37a0c0e5ab248356f403dae7f4d5",
+  "lease": "original 66306:35395086 EX|NB",
+  "model": "read-only 66306:34742053",
+  "commands": [
+    "reuse exact SP03 binary",
+    "one 8K physical-ID original-model raw control"
+  ],
+  "context_capacity": 262144,
+  "chunk": 2048,
+  "kv_bits": 0,
+  "model_output_tokens": 8,
+  "memory_budget_mib": 90000,
+  "host_budget_mib": 90000,
+  "thermal_profile": "fan-controller-firmware-margin-v1",
+  "closure": "owned process/container retirement, two postflight scans, unchanged model stat, release original lease; no future grant",
+  "previous_attempt": {
+    "run_id": "qwen38-sp03-packed-iq2-20261013-r2",
+    "build_exit": 0,
+    "operator_exit": 0,
+    "model_exit": 0,
+    "packed_prefill_tps": 426.547792
+  },
+  "binary_sha256": "0b44dbf0afb349f870f02a4d4e98e6380b885a74e83535ee8a1f43f6ecad3a8f"
+}

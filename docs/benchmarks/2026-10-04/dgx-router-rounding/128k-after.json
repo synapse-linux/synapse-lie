@@ -1,0 +1,122 @@
+{
+  "started_ns": 1791108717552885134,
+  "supervisor": {
+    "pid": 2343396,
+    "start_ticks": 80526630,
+    "group": 2343395,
+    "parent": 2343395,
+    "state": "R"
+  },
+  "capsule": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/9437d81c202e2d2f",
+  "scope": "Read-only original-weight QSA final-row intermediates at 128K; diagnostic waits only, no performance or whole-model numerical acceptance",
+  "workload": "128k",
+  "exit_code": 0,
+  "errors": [],
+  "arms": [
+    {
+      "name": "observer-build",
+      "exit_code": 0
+    },
+    {
+      "name": "native",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-router-128k-capture-r1/test-cuda-qsa-capture",
+        "--model",
+        "/home/paperboy/.cache/huggingface/hub/models--Vontra--Qwen3.8-Flash-Next-MLX-4bit-MTP/snapshots/dadefa8066e3be900a0d148d0f5a2f4eb1cf6534",
+        "--tokens",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-router-128k-capture-r1/prompt.tokens",
+        "--output",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-router-128k-capture-r1/native.jsonl",
+        "--context",
+        "262144",
+        "--chunk",
+        "2048",
+        "--output-tokens",
+        "1",
+        "--concurrency",
+        "1",
+        "--kv-bits",
+        "8",
+        "--io-workers",
+        "16",
+        "--memory-budget-mib",
+        "112640",
+        "--timeout",
+        "1800",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--temperature",
+        "0",
+        "--top-k",
+        "20",
+        "--top-p",
+        ".95",
+        "--seed",
+        "1234",
+        "--sampling",
+        "device"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "original-v061",
+      "argv": [
+        "python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/9437d81c202e2d2f/tools/tensorfold-v061/capture-original-qsa.py",
+        "--adapter-root",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-router-qualification-r1/source",
+        "--source-root",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/801f56ba21ff5eba",
+        "--model",
+        "/home/paperboy/.cache/huggingface/hub/models--Vontra--Qwen3.8-Flash-Next-MLX-4bit-MTP/snapshots/dadefa8066e3be900a0d148d0f5a2f4eb1cf6534",
+        "--output",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-router-128k-capture-r1"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "serial_arm_order": [
+    "native",
+    "original-v061"
+  ],
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "source_files_verified": {
+    "9437d81c202e2d2f": 3,
+    "801f56ba21ff5eba": 849,
+    "source": 391
+  },
+  "compiled_runtime_files_identical": 179,
+  "runtime_changes": [
+    "kernels/cuda/moe.cu"
+  ],
+  "reactive_runtime_preserved": true,
+  "retained_ar_jsonl_sha256": "4c93c4fef281de8b9be8aaca68e4abccb6a90bf2919ef2cfc8fc4d77ae89a375",
+  "physical_prompt_tokens": 131072,
+  "prompt_file_sha256": "a558fc0029d4c9fc36bfa900507aafb2fe5d3e68cc60ef69bca4d3e10e6186ce",
+  "output_tokens": 1,
+  "context_capacity": 262144,
+  "chunk_limit": 2048,
+  "kv_bits": 8,
+  "concurrency": 1,
+  "native_io_workers": 16,
+  "drafts": false,
+  "sampling_backend": "device",
+  "native_executable_sha256": "63298ec25a50ee80f90205023fe075eaaf8ac48405aff1e7378792ad5a1c5b00",
+  "observer_executable_sha256": "6209fe9026a1a6dd40ec8fb10eb412bf5127bc80343083a2b3e3c21d8a98be49",
+  "captured_prompt_position": 131071,
+  "captured_attention_layers": 12,
+  "all_fields_exact": true,
+  "fields_compared": 72,
+  "first_output_equal": true,
+  "reference_stopped": true,
+  "reference_configuration_preserved": true,
+  "gpu_free": true,
+  "ended_ns": 1791109024651432194
+}

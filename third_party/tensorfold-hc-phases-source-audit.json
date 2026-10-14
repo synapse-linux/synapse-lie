@@ -1,0 +1,255 @@
+{
+  "C17_source_or_public_abi_layout_changed": false,
+  "actual_composition_source": [
+    "src/cuda_hc.c",
+    "src/cuda_hc_prompt.c",
+    "src/cuda_qwen_collective_forward.c"
+  ],
+  "aggregate_numerical_spdx": "MIT AND Apache-2.0",
+  "archive_identity": {
+    "bytes": 20978575,
+    "historical_receipt_sha256": "736da8c520312c4c138988f2c699c28f3f5077e7052e267c89a27dafda421db5",
+    "path": "evidence/native-hc-write-norm-qualification-download-r1/evidence.tar.gz",
+    "receipt": "docs/benchmarks/2026-10-04/dgx-hc-write-norm/qualification-summary.json",
+    "sha256_recomputed_this_increment": false
+  },
+  "base_commit": "e148180a5fa3e4c0a09dc2984ddbee991eda450e",
+  "compiled": false,
+  "complete_fused_phases": [
+    "whole partial/slot producer before ascending per-channel F32 add/FMA",
+    "branch BF16 once",
+    "whole stream H before raw BF16 residual FMA and HOUT stores",
+    "all residual producers/stores before PSS square reduction",
+    "whole scale producer before scalar F32 normalization and BF16 once",
+    "all NORMED stores before decoded-original-bits group32 reduction"
+  ],
+  "configuration_build_preparation_sanitizer_sdk_gpu_model_remote_execution": false,
+  "contract": "docs/CUDA-HC-PHASES-SOURCE.md",
+  "current_launch_geometry_and_shared_declaration_changed": false,
+  "generated_resource_footprint_accepted": false,
+  "historical_qualification_receipts_modified": false,
+  "kind": "manual_source_derivation_not_qualification",
+  "licenses": [
+    "third_party/TensorFold-LICENSE",
+    "third_party/tensorfold-v061-path/LICENSE"
+  ],
+  "notice": "third_party/tensorfold-v061-path/NOTICE",
+  "original_HC_scalar_normalization_preserved": true,
+  "original_SASS_inverse_FFMA_boundary_preserved": true,
+  "original_archive_text_members": [
+    {
+      "archive": "evidence/native-hc-write-norm-qualification-download-r1/evidence.tar.gz",
+      "bytes": 56309,
+      "manual_read_extent": "layout declarations inspected; no full numerical-body acceptance",
+      "member": "native-hc-write-norm-qualification-r1/original-fixtures/mode-0-original.ttgir",
+      "sha256": "907db592351ff27837c6931fbd8da51aad5ef2cb3d740c2d8af9c2efef8aac90"
+    },
+    {
+      "archive": "evidence/native-hc-write-norm-qualification-download-r1/evidence.tar.gz",
+      "bytes": 209801,
+      "manual_read_extent": "selected producer/arithmetic passages inspected; no native generated comparison",
+      "member": "native-hc-write-norm-qualification-r1/original-fixtures/mode-0-original.ptx",
+      "sha256": "bd5f9037e5407284c8672e9fa8a54f4679dc9088228849ccf00d85ebe717631b"
+    },
+    {
+      "archive": "evidence/native-hc-write-norm-qualification-download-r1/evidence.tar.gz",
+      "bytes": 440483,
+      "manual_read_extent": "selected FFMA/inverse/sqrt passages inspected; no native generated comparison",
+      "member": "native-hc-write-norm-qualification-r1/original-fixtures/mode-0-original.sass",
+      "sha256": "4d4e5fc79ab0e56d5696af12f6d0120744a5d0221e5490d66ce864f6fc440369"
+    },
+    {
+      "archive": "evidence/native-hc-write-norm-qualification-download-r1/evidence.tar.gz",
+      "bytes": 65197,
+      "manual_read_extent": "layout declarations inspected; no full numerical-body acceptance",
+      "member": "native-hc-write-norm-qualification-r1/original-fixtures/mode-1-original.ttgir",
+      "sha256": "73a4984851c098d3921f94df79a4b431eb4765affb601781fc6fd14d9f8aa848"
+    },
+    {
+      "archive": "evidence/native-hc-write-norm-qualification-download-r1/evidence.tar.gz",
+      "bytes": 224778,
+      "manual_read_extent": "selected producer/arithmetic passages inspected; no native generated comparison",
+      "member": "native-hc-write-norm-qualification-r1/original-fixtures/mode-1-original.ptx",
+      "sha256": "e2147b97efd44b44c7dab85a18a00a06fa3739868eef42f3c3e8d1dd5b832059"
+    },
+    {
+      "archive": "evidence/native-hc-write-norm-qualification-download-r1/evidence.tar.gz",
+      "bytes": 483491,
+      "manual_read_extent": "textual identity only; numerical/generated correspondence not inspected",
+      "member": "native-hc-write-norm-qualification-r1/original-fixtures/mode-1-original.sass",
+      "sha256": "60fca6fcdcf5c373657d6393ab8f91fa970e9f7fd77676cf3b197e25c47a7a9a"
+    },
+    {
+      "archive": "evidence/native-hc-write-norm-qualification-download-r1/evidence.tar.gz",
+      "bytes": 76184,
+      "manual_read_extent": "layout declarations inspected; no full numerical-body acceptance",
+      "member": "native-hc-write-norm-qualification-r1/original-fixtures/mode-2-original.ttgir",
+      "sha256": "66ef9b5b29535a174753c095cecd33cf6dadaa16d7ad5f6b43186dede696c3ed"
+    },
+    {
+      "archive": "evidence/native-hc-write-norm-qualification-download-r1/evidence.tar.gz",
+      "bytes": 292436,
+      "manual_read_extent": "selected producer/arithmetic passages inspected; no native generated comparison",
+      "member": "native-hc-write-norm-qualification-r1/original-fixtures/mode-2-original.ptx",
+      "sha256": "b0e6599f3247b67a387dc19116eb869174079b0864ac02eafc3369b80dd85746"
+    },
+    {
+      "archive": "evidence/native-hc-write-norm-qualification-download-r1/evidence.tar.gz",
+      "bytes": 628899,
+      "manual_read_extent": "textual identity only; numerical/generated correspondence not inspected",
+      "member": "native-hc-write-norm-qualification-r1/original-fixtures/mode-2-original.sass",
+      "sha256": "31d3b0b28dec0bf6c7ae2ac65d0c37f11c93bd5d586e11b26191277e91a52c02"
+    },
+    {
+      "archive": "evidence/native-hc-write-norm-qualification-download-r1/evidence.tar.gz",
+      "bytes": 68051,
+      "manual_read_extent": "layout declarations inspected; no full numerical-body acceptance",
+      "member": "native-hc-write-norm-qualification-r1/original-fixtures/mode-3-original.ttgir",
+      "sha256": "74c20b8b235e1918228fe077a7dcd4e67de1ee7ffff94c626c47a9c69669a19b"
+    },
+    {
+      "archive": "evidence/native-hc-write-norm-qualification-download-r1/evidence.tar.gz",
+      "bytes": 245996,
+      "manual_read_extent": "selected producer/arithmetic passages inspected; no native generated comparison",
+      "member": "native-hc-write-norm-qualification-r1/original-fixtures/mode-3-original.ptx",
+      "sha256": "7c92a831e29b2b612bf2520f3ac60b8ffd6be1f9d7a52d77c13f04af87897c37"
+    },
+    {
+      "archive": "evidence/native-hc-write-norm-qualification-download-r1/evidence.tar.gz",
+      "bytes": 510115,
+      "manual_read_extent": "textual identity only; numerical/generated correspondence not inspected",
+      "member": "native-hc-write-norm-qualification-r1/original-fixtures/mode-3-original.sass",
+      "sha256": "9796fa723c1716e47b278754d0e654d832c38eaa7d4a3b897d2d4ea1f762fcaf"
+    },
+    {
+      "archive": "evidence/native-hc-write-norm-qualification-download-r1/evidence.tar.gz",
+      "bytes": 68051,
+      "manual_read_extent": "layout declarations inspected; no full numerical-body acceptance",
+      "member": "native-hc-write-norm-qualification-r1/original-fixtures/mode-4-original.ttgir",
+      "sha256": "74c20b8b235e1918228fe077a7dcd4e67de1ee7ffff94c626c47a9c69669a19b"
+    },
+    {
+      "archive": "evidence/native-hc-write-norm-qualification-download-r1/evidence.tar.gz",
+      "bytes": 245996,
+      "manual_read_extent": "textual identity only; numerical/generated correspondence not inspected",
+      "member": "native-hc-write-norm-qualification-r1/original-fixtures/mode-4-original.ptx",
+      "sha256": "7c92a831e29b2b612bf2520f3ac60b8ffd6be1f9d7a52d77c13f04af87897c37"
+    },
+    {
+      "archive": "evidence/native-hc-write-norm-qualification-download-r1/evidence.tar.gz",
+      "bytes": 510115,
+      "manual_read_extent": "textual identity only; numerical/generated correspondence not inspected",
+      "member": "native-hc-write-norm-qualification-r1/original-fixtures/mode-4-original.sass",
+      "sha256": "9796fa723c1716e47b278754d0e654d832c38eaa7d4a3b897d2d4ea1f762fcaf"
+    },
+    {
+      "archive": "evidence/native-hc-write-norm-qualification-download-r1/evidence.tar.gz",
+      "bytes": 11941,
+      "manual_read_extent": "historical fixture metadata only; original selfcheck not current qualification",
+      "member": "native-hc-write-norm-qualification-r1/original-fixtures/result.json",
+      "sha256": "7ea6ba86024ee4f39ec1902b58cf36cd78c5ee6a9bfebab15d59b5f81e57d526"
+    }
+  ],
+  "original_bodies": [
+    "hc_fused._write_norm",
+    "glue._hc_writeback/_hc_normed/_hc_act/_hc_mix",
+    "hc_upmix._upmix output BF16 boundary"
+  ],
+  "original_fixture": {
+    "dims": 2560,
+    "modes": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "parts": 3,
+    "rows": 7,
+    "scope": "historical original fixture; no current numerical/model/performance acceptance",
+    "seed": 1927,
+    "slots": 9,
+    "streams": 4
+  },
+  "original_source": [
+    {
+      "bytes": 3669,
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/hc_fused.py",
+      "sha256": "0cedb247eb4269e218dc61eb7edabe56e19a54fb98120bd39c1c961bd8b95994"
+    },
+    {
+      "bytes": 27255,
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/glue.py",
+      "sha256": "6934d5de5919ee222b347d5841036c2c4ea28784d7f5419f93128f9ff099e5ff"
+    },
+    {
+      "bytes": 4164,
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/hc_upmix.py",
+      "sha256": "e2d0a75c4b080e511fdb14f67786b7b90a18c762b4644b45feefc8f1f7afb577"
+    }
+  ],
+  "owned_hosts_tb_remote_handles_waiters_reservations_future_grants": "NONE",
+  "paired_RMS_lowering_generalized_to_HC": false,
+  "performance_accepted": false,
+  "preserved": [
+    "ordered numerical add/FMA/BF16 boundaries",
+    "whole-vector mask before pointer formation",
+    "aligned/fallback loans",
+    "existing grids/shared arrays/barriers",
+    "Mode0 exact-alias omission and distinct HOUT copy",
+    "C17 reactive worker/resource ownership",
+    "immutable guard and borrowed stream/span completion",
+    "startup byte gate and drained fallback",
+    "public ABI1 and persisted State"
+  ],
+  "private_transport_spdx": "MIT",
+  "reactive_ownership_host_gpu_workers_changed": false,
+  "remaining": [
+    "current native generated order/layout/math/resources/hazards",
+    "model slots11/SK32 and generic native specialization acceptance",
+    "original prefill-upmix generated mapping acceptance",
+    "complete decode normalized producer/register/staging audit and conversion",
+    "native text/template/tokenizer and original-model client/HTTP integration",
+    "whole-model State/logit/token and branch parity",
+    "matched repeated cold/warm long-context PP/TG campaign"
+  ],
+  "rounded_BF16_retention": [
+    "private first-party raw BF16 pack4 overload",
+    "separate HC writeback/norm512/act320/mix",
+    "fused write_norm",
+    "prefill_upmix final MIXED/group sums"
+  ],
+  "schema": 1,
+  "separate_MTP_vision_integration_changed_or_accepted": false,
+  "source_commit": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "targets": [
+    {
+      "bytes": 4005,
+      "path": "kernels/cuda/bf16_vector.cuh",
+      "sha256": "d3db68d676cb24fc413ff4c3b7c1faa54b18d89ffa308370b0b7497229a5d2db"
+    },
+    {
+      "bytes": 16133,
+      "path": "kernels/cuda/hc.cu",
+      "sha256": "83900f9d044b2aebd173de1e2f391f8cde80829c114014ed0033583bcd27ba31"
+    },
+    {
+      "bytes": 10848,
+      "path": "kernels/cuda/hc_write_norm.cu",
+      "sha256": "204bc5a980ffc56e1c17bc921746c67cc24fb4f553e8c5e381737c8f9d36806d"
+    },
+    {
+      "bytes": 7739,
+      "path": "kernels/cuda/hc_prefill_upmix.cu",
+      "sha256": "b3c79ad157e01312581596f7822f78de2d6274348cb29a15847d6323a6e0630d"
+    },
+    {
+      "bytes": 2437,
+      "path": "include/lie/cuda_hc_write_norm.h",
+      "sha256": "dedc231dd6bf6a027402e4572991b54dda6e59a732f7894e96543482840ea0b4"
+    }
+  ],
+  "tested": false,
+  "tests_deferred_by_explicit_owner_instruction": true,
+  "whole_engine_algorithmic_parity_accepted": false
+}

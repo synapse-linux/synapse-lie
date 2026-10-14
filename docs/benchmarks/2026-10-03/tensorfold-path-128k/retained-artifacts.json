@@ -1,0 +1,98 @@
+{
+  "cpu/debug-command.log": {
+    "source": "tensorfold-fan-build-r1/debug/command.log",
+    "sha256": "a6564cc73eeeccfc5707f3bef8b32956099b9fcfeba79fd1a29b58641f7cabe6"
+  },
+  "cpu/debug-result.json": {
+    "source": "tensorfold-fan-build-r1/debug/result.json",
+    "sha256": "e32a4ca79b20f6eac21f0a78945f3d8ec999e8806c9343d8635f934dc8f612af"
+  },
+  "cpu/asan-command.log": {
+    "source": "tensorfold-fan-build-r1/asan/command.log",
+    "sha256": "ef2d2ec129cf04d544b57e80ce26769481b3eca82905390439d9d58a44163ff6"
+  },
+  "cpu/asan-result.json": {
+    "source": "tensorfold-fan-build-r1/asan/result.json",
+    "sha256": "04a86e997492f2303cdec88e7c0930d81059894ebe64bd311cfeffb6f8fd8682"
+  },
+  "cpu/release-command.log": {
+    "source": "tensorfold-fan-build-r1/release/command.log",
+    "sha256": "49b0a7600e72c81dcdda780b54ef7b9eeb038b913556e34978ac5408c95a72c0"
+  },
+  "cpu/release-result.json": {
+    "source": "tensorfold-fan-build-r1/release/result.json",
+    "sha256": "a7fb5164acfc7112c2c1b6b500c79253daecaa4e1105d1fdb7e4ff606d4cac68"
+  },
+  "model/python-direct-command.log": {
+    "source": "tensorfold-path-long-r2/python-direct/command.log",
+    "sha256": "c998792ab88e4c31d96937f538bcd43b72597231a855080d40f93d4b216b47dd"
+  },
+  "model/python-direct-result.json": {
+    "source": "tensorfold-path-long-r2/python-direct/result.json",
+    "sha256": "34cf9098fd6433e380a54d3798d44c4561b723511ee6a687444b94e37bd6a965"
+  },
+  "model/python-direct.jsonl": {
+    "source": "tensorfold-path-long-r2/python-direct.jsonl",
+    "sha256": "e75904b091d1270e5c6be5785963d223919519d797869e3a6a76f50383fbb6bd"
+  },
+  "model/c17-embedded-command.log": {
+    "source": "tensorfold-path-long-r2/c17-embedded/command.log",
+    "sha256": "fdfcc5810ad35a2519caedbd11293f5ac1a2487907aa9eaaf0aa35f91b88fc70"
+  },
+  "model/c17-embedded-result.json": {
+    "source": "tensorfold-path-long-r2/c17-embedded/result.json",
+    "sha256": "561191e1c4917b8215829bed36beebdf49e1b7ed8f943419e247cbe4a19f97de"
+  },
+  "model/c17-embedded.jsonl": {
+    "source": "tensorfold-path-long-r2/c17-embedded.jsonl",
+    "sha256": "88949bfda9aa23570d1114b2d1053532f4a7ea887643c862bdaa8289d068b005"
+  },
+  "model/result.json": {
+    "source": "tensorfold-path-long-r2/result.json",
+    "sha256": "1c22ad722bbcf699c85e94bca9a3a6f32844dc03fd0b7b4ae391cbe471a537df"
+  },
+  "model/comparison-131072.json": {
+    "source": "tensorfold-path-long-r2/comparison-131072.json",
+    "sha256": "21a23e100374d41678f10edcae1d0b45d6ea9d14d79c25bff4ebc1cd48ae13d4"
+  },
+  "model/collection-final-manifest.json": {
+    "source": "tensorfold-path-long-r2/collection-final-manifest.json",
+    "sha256": "2dec9575b74e8b0d026ee5628ea77f683213977aee8220e7b2e80ae686b72551"
+  },
+  "model/postflight-final.json": {
+    "source": "tensorfold-path-long-r2/postflight-final.json",
+    "sha256": "4454ccd13e797aed2e3c463384a7e061bfac50da309ab4f01674f5276a88653f"
+  },
+  "controllers/collect.py": {
+    "source": "tensorfold-path-long-driver-r2/collect.py",
+    "sha256": "2debe51564f417589e505c1e7ac931a21f9dd8f6c88a22c49531d0ee0dbef962"
+  },
+  "controllers/postflight.py": {
+    "source": "tensorfold-path-long-driver-r2/postflight.py",
+    "sha256": "cd1410112f805facc165ffd05bd6e8cc2e047f02eb90701564b6206dc1ee5120"
+  },
+  "controllers/model-window.py": {
+    "source": "tensorfold-path-long-driver-r2/model-window.py",
+    "sha256": "a453c5b67748b9f2c90e381724554f183c7ecb831a9572508af0072876da990f"
+  },
+  "controllers/build-controller.py": {
+    "source": "tensorfold-fan-driver-r1/build-controller.py",
+    "sha256": "43fc903043862a07941be1080bc4a0888b6438399d800014b6918157ca23c069"
+  },
+  "old-policy/result.json": {
+    "source": "tensorfold-path-long-r1/result.json",
+    "sha256": "8e2b949fcb5d38d1f65d28d9c9dc1f28202c4cf85d57b4bdedf06eec79276f6c"
+  },
+  "old-policy/python-direct.jsonl": {
+    "source": "tensorfold-path-long-r1/python-direct.jsonl",
+    "sha256": "1b7434503a5c877496a979d00df4ead3e0e6b957dbd7f003cc85d324755dd189"
+  },
+  "old-policy/python-direct/result.json": {
+    "source": "tensorfold-path-long-r1/python-direct/result.json",
+    "sha256": "6dde093c3069f84dfea2ef6125023d1ae1ba5a059f2a120282157320c3ef8929"
+  },
+  "old-policy/python-direct/command.log": {
+    "source": "tensorfold-path-long-r1/python-direct/command.log",
+    "sha256": "53a71c412ca47dfbc18b9a3ee70161a4d4b6f36bd86d3d156111ffb8421c6b35"
+  }
+}

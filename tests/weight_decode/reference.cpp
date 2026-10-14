@@ -21,7 +21,7 @@ int main() {
     for (unsigned h = 0; h <= UINT16_MAX; ++h) {
         if ((h & 0x7c00) == 0x7c00) continue;
         auto half = static_cast<std::uint16_t>(h);
-        assert(lie_weight_decode_bf16(LIE_WEIGHT_F16, &half, 2, 1,
+        assert(lie_weight_decode_bf16(LIE_WEIGHT_ENCODING_F16, &half, 2, 1,
                                      decoded.data(), decoded.size()) == LIE_WEIGHT_OK);
         assert(decoded[0] == bf16(gufo::quant::Fp16ToFloat(half)));
         for (unsigned b = 0; b < blocks.size(); ++b) {
@@ -30,7 +30,7 @@ int main() {
                 blocks[b].qs[j] = static_cast<std::int8_t>(b * 32 + j);
         }
         gufo::quant::DequantizeQ8_0(blocks.data(), reference.data(), reference.size());
-        assert(lie_weight_decode_bf16(LIE_WEIGHT_Q8_0, blocks.data(), sizeof(blocks),
+        assert(lie_weight_decode_bf16(LIE_WEIGHT_ENCODING_Q8_0, blocks.data(), sizeof(blocks),
                                      decoded.size(), decoded.data(), decoded.size()) == LIE_WEIGHT_OK);
         for (unsigned j = 0; j < decoded.size(); ++j)
             assert(decoded[j] == bf16(reference[j]));

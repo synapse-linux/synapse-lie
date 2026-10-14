@@ -1,0 +1,87 @@
+{
+  "exit_code": 0,
+  "adverse_witnesses": [
+    {
+      "name": "missing-rng-case",
+      "rejected": true,
+      "message": "Actual RNG witness coverage differs"
+    },
+    {
+      "name": "wrong-counter",
+      "rejected": true,
+      "message": "Private RNG frontier differs"
+    },
+    {
+      "name": "wrong-grid",
+      "rejected": true,
+      "message": "Private RNG original launch policy differs"
+    },
+    {
+      "name": "wrong-row-count",
+      "rejected": true,
+      "message": "Original private RNG sequence differs"
+    },
+    {
+      "name": "changed-native-bytes",
+      "rejected": true,
+      "message": "Private RNG bytes differ"
+    },
+    {
+      "name": "changed-packing",
+      "rejected": true,
+      "message": "Original GPU packing differs"
+    },
+    {
+      "name": "missing-frozen-input",
+      "rejected": true,
+      "message": "Unchanged self-check input coverage differs"
+    },
+    {
+      "name": "changed-frozen-input",
+      "rejected": true,
+      "message": "Private RNG differs from frozen unchanged self-check"
+    },
+    {
+      "name": "short-counter-witness",
+      "rejected": true,
+      "message": "Original counter witness size differs"
+    },
+    {
+      "name": "wrong-candidate-fma-definition",
+      "rejected": true,
+      "message": "Exact private RNG build additions differ"
+    }
+  ],
+  "accepted_complete_private_rng_proof": {
+    "source_files_verified": 7,
+    "rng_fields_exact": 64,
+    "counter_transitions_exact": 64,
+    "packing_fields_exact": 6,
+    "frozen_original_fields_exact": 10,
+    "production_model_selection": false,
+    "performance_measured": false,
+    "archive_members_verified": 356,
+    "receipt_sha256": {
+      "docs/benchmarks/2026-10-04/dgx-hc-check-rng/build-definition.json": "667d3b4b48e828bc565f3ddc05a473aadf2e97e03fa6a673dfc68615176e0c19",
+      "docs/benchmarks/2026-10-04/dgx-hc-check-rng/build.log": "50465a8384de80ae1e4410a2e3a91bc03284d8c7ace40a677da1e34384cd9972",
+      "docs/benchmarks/2026-10-04/dgx-hc-check-rng/collection.json": "c0b56d880bad143710573f0c2c0effd2370f2d52e10efc3148e2b0238247430f",
+      "docs/benchmarks/2026-10-04/dgx-hc-check-rng/collector-source.json": "150feb51ec8b66a2ea77d778951e82c83ca6e7febbb91eaec96412f9ef542969",
+      "docs/benchmarks/2026-10-04/dgx-hc-check-rng/ctest-asan.log": "e4a634147b472dec1823e6cad30cec7c9d4bfd72e36a2e441f30971bd6b76ee6",
+      "docs/benchmarks/2026-10-04/dgx-hc-check-rng/ctest-ordinary.log": "de306cb2040d33d24ae3d737cd6baae527130e548ac9f2a03439016140e234a1",
+      "docs/benchmarks/2026-10-04/dgx-hc-check-rng/ctest.json": "24a340d8cbaa4d62307d1b1f5643222f15bfdde7d72f385e8c80a1962a0a5e75",
+      "docs/benchmarks/2026-10-04/dgx-hc-check-rng/download.json": "99ca5bd393aea04337834b6c3107fa6246c04110cf6cfcbcf144782d61f2020d",
+      "docs/benchmarks/2026-10-04/dgx-hc-check-rng/initial-failure.json": "fa867611d098128724cbe0d181e946d7cbadfb40d381b54a2321b0999a331f6f",
+      "docs/benchmarks/2026-10-04/dgx-hc-check-rng/initial-local-asan.json": "419b07b07d72cfb9c63ac173896e381ee34a958f0da03eac08ee352962cf223a",
+      "docs/benchmarks/2026-10-04/dgx-hc-check-rng/initial-primitive.json": "f10c3d5058629de55367c1c38d17a5874e1a98851f17d3c197977b9c789714d7",
+      "docs/benchmarks/2026-10-04/dgx-hc-check-rng/initial-source.json": "45945f5277738207b8781a490d8eab6f8141d787bba2fdf6f08147156d451089",
+      "docs/benchmarks/2026-10-04/dgx-hc-check-rng/installed-package.json": "a77ba65ad0966a938b3abe54622bedf89fffbddfd7fb9607e98fed5522aeee00",
+      "docs/benchmarks/2026-10-04/dgx-hc-check-rng/local-asan.json": "41483dc5bf7235c05f03b348bfb3641dc4648572542f7ca40b467363f3490186",
+      "docs/benchmarks/2026-10-04/dgx-hc-check-rng/members.json": "7011541d9c88818c719dd3333a6177870f45a719756e88c3cbe5261ac85be1e9",
+      "docs/benchmarks/2026-10-04/dgx-hc-check-rng/postflight.json": "6324ed7c8658b5a7a7ffd50a49f5a7c1e421b724a8277fbc68d8d0c4ecd2aad7",
+      "docs/benchmarks/2026-10-04/dgx-hc-check-rng/primitive.json": "1419841f5953172c067b5877c60314dc2b71671438900ae5a4bee9adc86ec731",
+      "docs/benchmarks/2026-10-04/dgx-hc-check-rng/qualification.json": "a8e576be3cd06127d0346f0cc5f02b2d9112f847aacb28224db1df29d03a5fad",
+      "docs/benchmarks/2026-10-04/dgx-hc-check-rng/source.json": "e6fd253d1cef5071b04f65761929b28bb76b5290a03e7e729109a783b14ea9ce"
+    }
+  },
+  "scope": "In-memory refusal checks only; no CUDA/model run or alteration of frozen evidence"
+}

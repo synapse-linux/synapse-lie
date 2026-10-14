@@ -1,0 +1,437 @@
+{
+  "scope": "Unchanged-original private five-mode byte oracle only; no model forward or performance measurement",
+  "seed": 1927,
+  "rows": 7,
+  "dims": 2560,
+  "streams": 4,
+  "slots": 9,
+  "parts": 3,
+  "fixture_manifest": {
+    "input-source.bin": {
+      "bytes": 143360,
+      "sha256": "e82db4e250510b577a50fed9ebc44f92824e50efe8e30515ea39fb7a7eb48120",
+      "dtype": "torch.bfloat16",
+      "shape": [
+        7,
+        10240
+      ]
+    },
+    "input-scale.bin": {
+      "bytes": 40960,
+      "sha256": "eca18bbc9fdf28b05771d707f009df734cadd4a7986059dfff4047ea3ea779b8",
+      "dtype": "torch.float32",
+      "shape": [
+        10240
+      ]
+    },
+    "input-inject.bin": {
+      "bytes": 56,
+      "sha256": "f85155373634ce9bc610afb7d169a76d4285f7a554d1cb13a50da0db7080b828",
+      "dtype": "torch.bfloat16",
+      "shape": [
+        7,
+        4
+      ]
+    },
+    "input-branch.bin": {
+      "bytes": 35840,
+      "sha256": "9b488b46ee1bed6811580cf622fb5c6350814c0801a845f5877dada7cfa982b7",
+      "dtype": "torch.bfloat16",
+      "shape": [
+        7,
+        2560
+      ]
+    },
+    "input-y.bin": {
+      "bytes": 322560,
+      "sha256": "346d3a98c2c4ed5f2dc206cb43dc4f6ccac862f60b2a2990e588cde060e97126",
+      "dtype": "torch.bfloat16",
+      "shape": [
+        7,
+        9,
+        2560
+      ]
+    },
+    "input-wts.bin": {
+      "bytes": 252,
+      "sha256": "8e2ba49d35e94410fc236582757ef5a763defc36d4146018f6521c217b3c623c",
+      "dtype": "torch.float32",
+      "shape": [
+        7,
+        9
+      ]
+    },
+    "mode-0-original-h.bin": {
+      "bytes": 143360,
+      "sha256": "e82db4e250510b577a50fed9ebc44f92824e50efe8e30515ea39fb7a7eb48120",
+      "dtype": "torch.bfloat16",
+      "shape": [
+        7,
+        10240
+      ]
+    },
+    "mode-0-original-pss.bin": {
+      "bytes": 1120,
+      "sha256": "ba866cd5daceb55097f6583980a4816c2db2e32a8142ebecec2856b475d6e023",
+      "dtype": "torch.float32",
+      "shape": [
+        7,
+        10,
+        4
+      ]
+    },
+    "mode-0-original-normed.bin": {
+      "bytes": 143360,
+      "sha256": "e19398009db8cdd7045e3488cee88c337be9dd05b3866eea054bb908ec657588",
+      "dtype": "torch.bfloat16",
+      "shape": [
+        7,
+        10240
+      ]
+    },
+    "mode-0-original-sums.bin": {
+      "bytes": 8960,
+      "sha256": "cd86146b1fbe94b29bf9a301d553caa90af59eaf63f089c3b6ba9ca65a078e4a",
+      "dtype": "torch.float32",
+      "shape": [
+        7,
+        320
+      ]
+    },
+    "mode-1-original-h.bin": {
+      "bytes": 143360,
+      "sha256": "1540d3aaf29a87f4186420ad4a0c0bdcf4a7b30bf44abe637c4d897ff4d4dd5d",
+      "dtype": "torch.bfloat16",
+      "shape": [
+        7,
+        10240
+      ]
+    },
+    "mode-1-original-pss.bin": {
+      "bytes": 1120,
+      "sha256": "5faebba0012a39197cc7dce90a9eb4b57ee38ea6bffbee2c285b15ea43b17e76",
+      "dtype": "torch.float32",
+      "shape": [
+        7,
+        10,
+        4
+      ]
+    },
+    "mode-1-original-normed.bin": {
+      "bytes": 143360,
+      "sha256": "065608b10c930c761a8f247ad7b108bd64fcc98a20ca2e7b65b9860c289c8c55",
+      "dtype": "torch.bfloat16",
+      "shape": [
+        7,
+        10240
+      ]
+    },
+    "mode-1-original-sums.bin": {
+      "bytes": 8960,
+      "sha256": "64c071a7115a158329f6bbf178faa9f636fef36cf826b9779673d74eee3e5bd4",
+      "dtype": "torch.float32",
+      "shape": [
+        7,
+        320
+      ]
+    },
+    "mode-2-original-h.bin": {
+      "bytes": 143360,
+      "sha256": "3412818db4de4472c688b70731cb78f26e2eeeb75fa25faf5b7655563737cf0d",
+      "dtype": "torch.bfloat16",
+      "shape": [
+        7,
+        10240
+      ]
+    },
+    "mode-2-original-pss.bin": {
+      "bytes": 1120,
+      "sha256": "539891391e0eb7c2dea55aa85f538cb29b14ad5fbdcc02d78221d56ae7b3fcc8",
+      "dtype": "torch.float32",
+      "shape": [
+        7,
+        10,
+        4
+      ]
+    },
+    "mode-2-original-normed.bin": {
+      "bytes": 143360,
+      "sha256": "89d9edde857b2db7498e501052fdbc0f7b3209b3e27c9db3cee5f199519340fd",
+      "dtype": "torch.bfloat16",
+      "shape": [
+        7,
+        10240
+      ]
+    },
+    "mode-2-original-sums.bin": {
+      "bytes": 8960,
+      "sha256": "5e073c4c5f65459618215946641ada5bc30f04f938e4110421a8332c1a0f89da",
+      "dtype": "torch.float32",
+      "shape": [
+        7,
+        320
+      ]
+    },
+    "input-partial.bin": {
+      "bytes": 215040,
+      "sha256": "83d12cf513896abd5db42780112fce28fea29242a707573704f443d241d6421a",
+      "dtype": "torch.float32",
+      "shape": [
+        3,
+        7,
+        2560
+      ]
+    },
+    "mode-3-original-h.bin": {
+      "bytes": 143360,
+      "sha256": "713bcd31f26f0403de33d3a3c2c740577cd2e202d3ae65f1796987e74ed7261f",
+      "dtype": "torch.bfloat16",
+      "shape": [
+        7,
+        10240
+      ]
+    },
+    "mode-3-original-pss.bin": {
+      "bytes": 1120,
+      "sha256": "f218ef1a74e804f485c7368e3046235c0ba2d707e8b6d45a914bc5670834a75d",
+      "dtype": "torch.float32",
+      "shape": [
+        7,
+        10,
+        4
+      ]
+    },
+    "mode-3-original-normed.bin": {
+      "bytes": 143360,
+      "sha256": "1bb9a51cfda5354b21506ba96bc61c700fb0504c692f82e9ddb90ffb8ab124fc",
+      "dtype": "torch.bfloat16",
+      "shape": [
+        7,
+        10240
+      ]
+    },
+    "mode-3-original-sums.bin": {
+      "bytes": 8960,
+      "sha256": "d4c9b7a6c196ace6b31f29ebe38e994e06caf5d0f7f8526d12fcf333db07a30d",
+      "dtype": "torch.float32",
+      "shape": [
+        7,
+        320
+      ]
+    },
+    "mode-4-original-h.bin": {
+      "bytes": 143360,
+      "sha256": "713bcd31f26f0403de33d3a3c2c740577cd2e202d3ae65f1796987e74ed7261f",
+      "dtype": "torch.bfloat16",
+      "shape": [
+        7,
+        10240
+      ]
+    },
+    "mode-4-original-pss.bin": {
+      "bytes": 1120,
+      "sha256": "f218ef1a74e804f485c7368e3046235c0ba2d707e8b6d45a914bc5670834a75d",
+      "dtype": "torch.float32",
+      "shape": [
+        7,
+        10,
+        4
+      ]
+    },
+    "mode-4-original-normed.bin": {
+      "bytes": 143360,
+      "sha256": "1bb9a51cfda5354b21506ba96bc61c700fb0504c692f82e9ddb90ffb8ab124fc",
+      "dtype": "torch.bfloat16",
+      "shape": [
+        7,
+        10240
+      ]
+    },
+    "mode-4-original-sums.bin": {
+      "bytes": 8960,
+      "sha256": "d4c9b7a6c196ace6b31f29ebe38e994e06caf5d0f7f8526d12fcf333db07a30d",
+      "dtype": "torch.float32",
+      "shape": [
+        7,
+        320
+      ]
+    }
+  },
+  "compiler_manifest": {
+    "mode-0-original.ptx": {
+      "bytes": 209801,
+      "sha256": "bd5f9037e5407284c8672e9fa8a54f4679dc9088228849ccf00d85ebe717631b"
+    },
+    "mode-0-original.cubin": {
+      "bytes": 168600,
+      "sha256": "9a1b0195d63e683a6866e2ca549336343de9e52bcb05088bd01a0028a4026802"
+    },
+    "mode-0-original.ttgir": {
+      "bytes": 56309,
+      "sha256": "907db592351ff27837c6931fbd8da51aad5ef2cb3d740c2d8af9c2efef8aac90"
+    },
+    "mode-0-original.sass": {
+      "bytes": 440483,
+      "sha256": "4d4e5fc79ab0e56d5696af12f6d0120744a5d0221e5490d66ce864f6fc440369"
+    },
+    "mode-1-original.ptx": {
+      "bytes": 224778,
+      "sha256": "e2147b97efd44b44c7dab85a18a00a06fa3739868eef42f3c3e8d1dd5b832059"
+    },
+    "mode-1-original.cubin": {
+      "bytes": 187608,
+      "sha256": "1ec9676a0166a60e89b8aeed511f9903dc2b1d5169142bc6f1876e88ccb9e30c"
+    },
+    "mode-1-original.ttgir": {
+      "bytes": 65197,
+      "sha256": "73a4984851c098d3921f94df79a4b431eb4765affb601781fc6fd14d9f8aa848"
+    },
+    "mode-1-original.sass": {
+      "bytes": 483491,
+      "sha256": "60fca6fcdcf5c373657d6393ab8f91fa970e9f7fd77676cf3b197e25c47a7a9a"
+    },
+    "mode-2-original.ptx": {
+      "bytes": 292436,
+      "sha256": "b0e6599f3247b67a387dc19116eb869174079b0864ac02eafc3369b80dd85746"
+    },
+    "mode-2-original.cubin": {
+      "bytes": 241448,
+      "sha256": "078894131afa1501230ec3608fce5a3970a1abfb2fdadb2189106c33e2e9e8b3"
+    },
+    "mode-2-original.ttgir": {
+      "bytes": 76184,
+      "sha256": "66ef9b5b29535a174753c095cecd33cf6dadaa16d7ad5f6b43186dede696c3ed"
+    },
+    "mode-2-original.sass": {
+      "bytes": 628899,
+      "sha256": "31d3b0b28dec0bf6c7ae2ac65d0c37f11c93bd5d586e11b26191277e91a52c02"
+    },
+    "mode-3-original.ptx": {
+      "bytes": 245996,
+      "sha256": "7c92a831e29b2b612bf2520f3ac60b8ffd6be1f9d7a52d77c13f04af87897c37"
+    },
+    "mode-3-original.cubin": {
+      "bytes": 197784,
+      "sha256": "301c463a194728792f83bb6d472b20fdd05ca2c8919fb261a156f0406605d30c"
+    },
+    "mode-3-original.ttgir": {
+      "bytes": 68051,
+      "sha256": "74c20b8b235e1918228fe077a7dcd4e67de1ee7ffff94c626c47a9c69669a19b"
+    },
+    "mode-3-original.sass": {
+      "bytes": 510115,
+      "sha256": "9796fa723c1716e47b278754d0e654d832c38eaa7d4a3b897d2d4ea1f762fcaf"
+    },
+    "mode-4-original.ptx": {
+      "bytes": 245996,
+      "sha256": "7c92a831e29b2b612bf2520f3ac60b8ffd6be1f9d7a52d77c13f04af87897c37"
+    },
+    "mode-4-original.cubin": {
+      "bytes": 197784,
+      "sha256": "301c463a194728792f83bb6d472b20fdd05ca2c8919fb261a156f0406605d30c"
+    },
+    "mode-4-original.ttgir": {
+      "bytes": 68051,
+      "sha256": "74c20b8b235e1918228fe077a7dcd4e67de1ee7ffff94c626c47a9c69669a19b"
+    },
+    "mode-4-original.sass": {
+      "bytes": 510115,
+      "sha256": "9796fa723c1716e47b278754d0e654d832c38eaa7d4a3b897d2d4ea1f762fcaf"
+    }
+  },
+  "modes": [
+    {
+      "mode": 0,
+      "replay_exact": true,
+      "compiler": {
+        "ptx": {
+          "bytes": 209801,
+          "sha256": "bd5f9037e5407284c8672e9fa8a54f4679dc9088228849ccf00d85ebe717631b"
+        },
+        "cubin": {
+          "bytes": 168600,
+          "sha256": "9a1b0195d63e683a6866e2ca549336343de9e52bcb05088bd01a0028a4026802"
+        },
+        "ttgir": {
+          "bytes": 56309,
+          "sha256": "907db592351ff27837c6931fbd8da51aad5ef2cb3d740c2d8af9c2efef8aac90"
+        }
+      }
+    },
+    {
+      "mode": 1,
+      "replay_exact": true,
+      "compiler": {
+        "ptx": {
+          "bytes": 224778,
+          "sha256": "e2147b97efd44b44c7dab85a18a00a06fa3739868eef42f3c3e8d1dd5b832059"
+        },
+        "cubin": {
+          "bytes": 187608,
+          "sha256": "1ec9676a0166a60e89b8aeed511f9903dc2b1d5169142bc6f1876e88ccb9e30c"
+        },
+        "ttgir": {
+          "bytes": 65197,
+          "sha256": "73a4984851c098d3921f94df79a4b431eb4765affb601781fc6fd14d9f8aa848"
+        }
+      }
+    },
+    {
+      "mode": 2,
+      "replay_exact": true,
+      "compiler": {
+        "ptx": {
+          "bytes": 292436,
+          "sha256": "b0e6599f3247b67a387dc19116eb869174079b0864ac02eafc3369b80dd85746"
+        },
+        "cubin": {
+          "bytes": 241448,
+          "sha256": "078894131afa1501230ec3608fce5a3970a1abfb2fdadb2189106c33e2e9e8b3"
+        },
+        "ttgir": {
+          "bytes": 76184,
+          "sha256": "66ef9b5b29535a174753c095cecd33cf6dadaa16d7ad5f6b43186dede696c3ed"
+        }
+      }
+    },
+    {
+      "mode": 3,
+      "replay_exact": true,
+      "compiler": {
+        "ptx": {
+          "bytes": 245996,
+          "sha256": "7c92a831e29b2b612bf2520f3ac60b8ffd6be1f9d7a52d77c13f04af87897c37"
+        },
+        "cubin": {
+          "bytes": 197784,
+          "sha256": "301c463a194728792f83bb6d472b20fdd05ca2c8919fb261a156f0406605d30c"
+        },
+        "ttgir": {
+          "bytes": 68051,
+          "sha256": "74c20b8b235e1918228fe077a7dcd4e67de1ee7ffff94c626c47a9c69669a19b"
+        }
+      }
+    },
+    {
+      "mode": 4,
+      "replay_exact": true,
+      "compiler": {
+        "ptx": {
+          "bytes": 245996,
+          "sha256": "7c92a831e29b2b612bf2520f3ac60b8ffd6be1f9d7a52d77c13f04af87897c37"
+        },
+        "cubin": {
+          "bytes": 197784,
+          "sha256": "301c463a194728792f83bb6d472b20fdd05ca2c8919fb261a156f0406605d30c"
+        },
+        "ttgir": {
+          "bytes": 68051,
+          "sha256": "74c20b8b235e1918228fe077a7dcd4e67de1ee7ffff94c626c47a9c69669a19b"
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "exit_code": 0,
+  "original_unchanged_selfcheck_passed": true
+}

@@ -1,0 +1,64 @@
+{
+  "schema": "synapse-lie.spark-source-tile-q8-fixed2048-review.v1",
+  "plan_sha256": "43cdc12c5180dbd44c7edd03a8d5b052177293e63dfe6a0eb7881eb3ee2e7bf8",
+  "candidate_commit": "6a4438e2 source-tile layout ON",
+  "control_commit": "57e82285 corrected GDN/shared-vector ON, group-major Q8",
+  "candidate_binary_sha256": "ca13fb540b7fcaaeee97e94c118c67430155b4d34104efa6959116635bcc70ab",
+  "control_binary_sha256": "2e0bad3d20f13f69b14f0838548b4f5392d81733c7fd9b5f3a08bdbf3ae18986",
+  "model_stat": [
+    66306,
+    34742053,
+    147207127040,
+    1789830972390000000,
+    1789969692273704384
+  ],
+  "prefill_change_percent": 0.2649453661786927,
+  "decode_change_percent": -0.7585110908484793,
+  "paired_token_diagnostic": [
+    {
+      "index": 0,
+      "identical_tokens": 256,
+      "first_difference": null,
+      "same_execution_profile": true
+    },
+    {
+      "index": 1,
+      "identical_tokens": 256,
+      "first_difference": null,
+      "same_execution_profile": true
+    },
+    {
+      "index": 2,
+      "identical_tokens": 256,
+      "first_difference": null,
+      "same_execution_profile": true
+    }
+  ],
+  "model_quality_qualified": false,
+  "independent_closure_sha256": "3a5d55df8b72323f6848d8fd8f39fa58ea39ccfe31b40225aea13dccd738015b",
+  "files_collected": 23,
+  "interpretation": "Complete fixed2048/chunk2048 comparison; identical arithmetic, scale plane and dispatch. Only lossless Q8 code-plane ordering differs. Timing corpus does not establish broader language quality.",
+  "thermal": {
+    "maximum_gpu_c": 59.0,
+    "maximum_fan_step": 5,
+    "violations": 0
+  },
+  "resolved_ds4": [
+    {
+      "phase": "decode",
+      "gguf_type": 8,
+      "m": 1,
+      "n": 2560,
+      "k": 6144,
+      "path": "q8_ds4_raw",
+      "fp8_reason": "decode",
+      "rows_per_cta": 1,
+      "split_k": 1,
+      "output_f32": 0,
+      "direct_enqueues": 96,
+      "capture_enqueues": 96
+    }
+  ]
+}
+control {"trials": [{"index": 0, "prefill_tps": 1137.685893, "decode_tps": 26.039171, "prefill_s": 1.800145376, "decode_s": 9.792938625}, {"index": 1, "prefill_tps": 1135.313685, "decode_tps": 26.04981, "prefill_s": 1.803906732, "decode_s": 9.788938923}, {"index": 2, "prefill_tps": 1133.796444, "decode_tps": 26.037028, "prefill_s": 1.806320712, "decode_s": 9.793744606}], "median_prefill_tps": 1135.313685, "median_decode_tps": 26.039171, "within_arm_token_deterministic": true}
+candidate {"trials": [{"index": 0, "prefill_tps": 1138.6704, "decode_tps": 25.855657, "prefill_s": 1.79858895, "decode_s": 9.862445215}, {"index": 1, "prefill_tps": 1138.321646, "decode_tps": 25.841661, "prefill_s": 1.799139995, "decode_s": 9.867786728}, {"index": 2, "prefill_tps": 1136.472813, "decode_tps": 25.827417, "prefill_s": 1.802066866, "decode_s": 9.873228844}], "median_prefill_tps": 1138.321646, "median_decode_tps": 25.841661, "within_arm_token_deterministic": true}

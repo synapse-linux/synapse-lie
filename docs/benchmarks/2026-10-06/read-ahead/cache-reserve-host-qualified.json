@@ -1,0 +1,660 @@
+{
+  "schema": "synapse-lie.cache-reserve.host-qualified.v1",
+  "scope": "HOST/STUB metadata, byte and ownership controls only; no new ARM64/GPU/model or performance qualification",
+  "source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "recipe_pin": "4c0dea8ebe93a1d445d6a716b5a38995ff6e9362",
+  "source_sha256": {
+    "CMakeLists.txt": "1401144a97ccc22d019628ba76610a61e843d6318cdda80a95fb1914d9ccb1a6",
+    "include/lie/read_ahead.h": "21d090372ff1b334d20faf94a25d25f20b95c62287727d68155d1091ff631b31",
+    "src/read_ahead.c": "b2d83d6520fe3b2126b169455fd9407622053c6cad7e2051c5f286d93e78dc47",
+    "include/lie/io.h": "df004f5306e8f144fd5c8399d00736d075449413d2ce0995334df39dc1d5cab8",
+    "src/io.c": "f6a1200c08380379dff97a932558162e90658c18b825660e15f7fac59b107061",
+    "include/lie/wake.h": "0afea4dc10c8e15996617cf5125048c2b913a3afbad25ce9cef8eca4bcdd5d8d",
+    "src/wake.c": "0f5843cc02f80f60190c3d1a6270d4ce1baccaeca66cf71a0a84d165a7366c91",
+    "include/lie/io_pool.h": "502d630c9fa91d123e4027804ec4bb539d1f6ee818ed4fecacfff67db8194e9e",
+    "src/io_pool.c": "47b78a1a33339f8d959922e031c18a8652f8accb6ac3949e79d3722bc2a4a255",
+    "tests/test_io_pool.c": "336f3e171483f5f55d70f1c8e90f2c4cdc90c23ecee72249ef7bcc81ce65dd19",
+    "include/lie/row_gather.h": "62226b379c31bba4e77166a9306e32f82b651b404cbbb1ee51c66fd229ca3d32",
+    "src/row_gather.c": "5db37ad9727d641d38052b329551b5048f2202add8fb53917f6257036b22e100",
+    "include/lie/weights.h": "7284519ffeda7716eb99a17d607c5ccf2abd6c14aab5989c5a6cadff2450d555",
+    "src/weights.c": "dd82de94c252a1aacdf515119c859171bbfc77d805c36c07a825585b1cc2b031",
+    "src/affine4.c": "38cfcde70fdd305241fa7913e16ef0132197bfe5683dfacac4bb696d28d3da00",
+    "include/lie/qwen_ple_host.h": "5fd863c07cf3ff2a4009732861f566959568546ecf57225142f9e26521fd5b16",
+    "tests/test_weights.c": "feda607b65fe2263974225fa4d69235147e556a119895b75d6bff17a7387f9c0",
+    "tests/test_qwen_ple_weights.c": "d459e48981347db43d95cf140f8e2818497577598e528adaa9ef4f206544bae4",
+    "tests/test_row_gather.c": "64b24484255a5f58e09ce4780ef2a00b80af8919a59f178d2c13b1b6bc5f341d",
+    "tools/check-row-gather-original.py": "05df7a741a8d19ffb7373afb364877f9950e8f18a22388ce7f57f080b343af79",
+    "include/lie/qwen_ple_pipeline.h": "9b784b4e903e3593a7602ee9a424bbc50d80d109e67e0bd01822d9f3e4588a6c",
+    "src/models/qwen_ple_pipeline.c": "9f7aabd2f8d458fb65581a261ed7eedd704e837816d97c33a09bc808ddd591d2",
+    "include/lie/generation.h": "86ec0c7e8149401b229aa516342d939c7a220de6e538720c01fc7de641f2197a",
+    "src/generation.c": "b7b00f06e5d059393979d6ef74a8c8028c930fc26ef3fc1cc3a4a7f7946dfe47",
+    "include/lie/cuda_qwen_session.h": "7631f6e05ef636feab4dfa29033214d88b1081896e0662b3589e82d2fb77652d",
+    "src/cuda_qwen_session.c": "e0a67c94b98e4598a3f8ebc014ce4af25af4f99626cc10359826e738ea3e8371",
+    "include/lie/cuda_qwen_execution.h": "e1ba84872e763cd7117fffab2e97d813168ced71d23f885365f2afbd991f99d0",
+    "src/cuda_qwen_execution.c": "30158574e3e964574a612fc30cc07e942e8c13a4ac745a4d60c9a22073db73a8",
+    "src/models/qwen_ple_io.c": "24c4742cd8be3c30171a12b9a9af35bcbd695147c80303ffa8d0d5ab0a3ea52c",
+    "src/models/qwen_ple_weights.c": "47ea1bbe891a231508443feab5b555506a5257b1ea991a0b963ca89ba67f2fe4",
+    "src/models/qwen_ngram.c": "94a9f26a15fc8527b50a335beafdbf207184f5277afa216db083775fc2bbc1b1",
+    "src/models/qwen_model_weights.c": "925e38e8bd2cf81bf8e165c70c39650d2222f9f497eec7896a2e1bb475efe217",
+    "tests/test_io.c": "0902a85ebf7b86265da454ee6dd2229871ba8e079ca534cc1d647fe43e2bbafa",
+    "tests/test_read_ahead.c": "f92bd507a38fb55fab528fb0cea0fa180143c71bfe98b25917534c9d5732d502",
+    "tests/test_ple_pipeline.c": "fb5c452ea1f2d6d143464d26bbdca6c86757d70e5ad12fea5f937f86bd108d64",
+    "tests/test_generation.c": "b60a0a0edb23ad3e1a95c75c4a4797e1e7f1344357406ece86c4884f406e53e4",
+    "tests/test_cuda_qwen_session.c": "cb57403e39ffc490bd7b19d51d67189d01b9e6b92bcc02edc8b43579c74d3a79",
+    "tests/test_cuda_generation.c": "9c4d2980e7fc1906694f7170b7084a6d22017f3c7e32e947fa7ec24c90a6bf7f",
+    "tests/test_cuda_bench.c": "06fb38150de748645ebb967586d98bdcf432050549eefda1980a3ba2d5cd16fc",
+    "tests/cuda_session_stub/runtime.c": "a377f6a3e6146368228513f4b0d9e3726aabe34eee693745c2974abf8b2b2bf6",
+    "tests/cuda_session_stub/cuda_runtime_api.h": "32d7c50bbd0caef6997da3131c94b9ef32e050212146862b3721bb3ef8dbc63e",
+    "tests/qwen_model_fixture.c": "646827e5c08c14b8b75cd9b29c757172f6cc6eccb55f140d73f36f0c1bad3cc5",
+    "tests/qwen_model_fixture.h": "cb4f74653fc37f724bc6d0054e247f4999d028530e42f27f5154cb0089148df7",
+    "tools/cuda-bench.c": "b3b6939cdb8a3fb685c22c7299ece550e5e7cc334343737000e4717b4a866e5d",
+    "tools/check-read-ahead-original.py": "816cc23920ce53576894966c213011393b534d56c8e42565bb1187ab191af5a2",
+    "tools/check-ple-pipeline-original.py": "ce42f043cc13d26a343cbeec54f55709096e96afa86f8475b7d1d3e751f39ddc",
+    "tools/run-ple-pipeline-host.py": "e736f82fde4e744b6084073866ea0d33e5657508fb468872a232ea98410699d0",
+    "include/lie/cache_extent.h": "1367709c67f0a66d6b1d4583d6efab61d9749012aca463c573056ac7d30cd84c",
+    "include/lie/cuda_cache_extent.h": "a927ebb106c5696e2dc1d30b7e4191ee3e88deee665f35171cfa3db608a19983",
+    "src/cache_extent.c": "d6f560f01af24ad1c9fa44e05ae6e5cd4ecb01a0cafa7f959744209651a3ba11",
+    "include/lie/cuda_qwen_state.h": "d7e49c6aeba692768aace2b6461a5459bd60611ef06b38de4c4f172348941641",
+    "src/cuda_qwen_state_internal.h": "10cf2886473926c6c439e97ea323c2273df82b91857b363ee7f519ee3d586ef1",
+    "src/cuda_qwen_state_contract.c": "d47b5933ef776fe84cce41255ed82403c755b275988a679c1e3f70e5d84744f7",
+    "src/cuda_qwen_state.c": "fa9281cdee0bd22884b5a28f00ce9b6e395f3deaf1355d85ac3c4d884b20123d",
+    "include/lie/cuda_qwen_cycle.h": "3240eccb7175633d95109d201b5f0c4476a1de8f68b3deb96c0c21683da24a55",
+    "src/cuda_qwen_cycle_internal.h": "27a709040e42a2fb6e143e3bb53f445134166f0ab8e50f78952ab6f54a722858",
+    "src/cuda_qwen_cycle_contract.c": "f445ba4b1b91b43f631e083f002bb697ccb454678e5d3f2f6a36fee16b101e53",
+    "src/cuda_qwen_cycle.c": "6ac9183e90c2e2d4f3839a1a4e51e2e5cec29604e3a4381becd5229b19dcc465",
+    "include/lie/cuda_qwen_graph.h": "6467e48a322ca301bcbd3393171cb13cc130fdd55aa35fd8d582df1e6b49a0e6",
+    "src/cuda_qwen_graph_internal.h": "88938e9c09046dad683de54af14e4fcd99404fcc202b4016f742434a0d9e1d47",
+    "src/cuda_qwen_graph_contract.c": "006dd520ecf5b63d3267c6b2eef09cb32f934d24c78924863992117b58e42b2f",
+    "src/cuda_qwen_graph.c": "1bdbd18119b165e2d5f3675bc3bfd950d58529ccc32a7e8c57c9d48770f35faa",
+    "src/cuda_qwen_graph_tables.c": "82086a97e07eb407f141c8b1ddf201fc302b71702b8b78b9ad21edae6422675a",
+    "src/cuda_attn_prep_contract.c": "70e0786b2a54fd8d4c0689cc137087ac79d98fb543426939a9efc6883fd8508e",
+    "src/cuda_qsa_score_contract.c": "b3a8d40590b09e3f98e7780381e6d96393219cd19d3fae4bd01d57a6b31acf20",
+    "src/cuda_qsa_contract.c": "72cf1d02eb4b5738a1250f6c99d0ea2435792476edf3c54d601cebe3b2a4d748",
+    "src/cuda_attention_contract.c": "b08adfa34672aa7261d4bec4771db38c4b2c40ef2b20b55a4c603a7f3a718e81",
+    "src/cuda_attn_multi_contract.c": "f76c2dd54b2a956f6307f818f9310fd8e536ae2fbb0066e7789ea3d555b6b29f",
+    "src/cuda_attn_block_multi_contract.c": "bd7932f81661e13c78500f43f549ed88ae772f921a19b5eec06da871b38706ea",
+    "src/cuda_attn_block_multi.c": "4ebf864b1e6e5295bd153d18bdeac86caaaa017976f378aceb2e128f63527a4d",
+    "src/cuda_attn_layer_multi.c": "880c307732ccdab7fceb561c9e522615e4d5de95927ccb171915040e21d97a20",
+    "src/cuda_attn_multi.c": "64e655117f88fa0521dae2d5c7bdff30c632596f8ac5862a8137206069e3f526",
+    "src/cuda_gdn_cycle.c": "2af00741e246c984a76f64a4755ac7ce55ab9f0c9d30093a0c018818ce783f69",
+    "tests/cuda_state_cycle_stubs.c": "447efb8431b738ea0734e840c4b342893a372e368e5a6f07be99265e7bea1140",
+    "tests/cuda_state_stub/cuda_runtime_api.h": "cf31add0af5a4e8c668ed5a14e4d4514719a76d9cd3f7c7e3531861d5e567a87",
+    "tests/cuda_graph_stub/cuda_runtime_api.h": "b847aed3a5fc3fa61a4a05759e83a6e3de8af349f4ff6f1de4e575fc4ae468df",
+    "tests/test_cache_extent.c": "8fd5f0d664e48f1f6410fe9a8dff7a4b89c37f99e219b691821523ad312795f3",
+    "tests/test_cuda_qwen_state.c": "331f7ef914751d006ba888514ae305f5cc53aa62e607c6adcca3f6f02bd2b53d",
+    "tests/test_qwen_graph_owner.c": "06e2b91522d02bd6f0852599f11e9f73211d36658547582a0cc2bd6126c9284a",
+    "tests/test_attention.c": "47e0d34982648ef65e5e9ddf12b5f369309d8604beaba1ce0761158d4fb502e5",
+    "tests/test_attn_prep.c": "ec0ea0f8a70ec69c26635fd2257ff8032d386096a62bbb49788d07a3c81e8462",
+    "tests/test_qsa_score.c": "f918114a9ccdcd8bae987d9fdbb4c0917b4db9d40a5650c41510b956604d7032",
+    "tests/test_qsa.c": "a1177330f38634d45bdaf1f505f3a0088295d250c57680534dff4cd2cd20a3ce",
+    "tests/test_attn_multi.c": "496b365a717235f3aa664bebd73247ca5ab2dbab9e07e51213c42b40cd08890d",
+    "tests/test_attn_multi_composition.c": "8252eeea4d2a6e9df36cb3a8fc673170fce20b1b728dbe0305b5a7a14336b201",
+    "tools/check-cache-extent-original.py": "84164a82220ef53464292cf8cb5c81514bb0a86570bf6b7791e0ba915f14e5c5"
+  },
+  "binary_sha256": {
+    "build/ple-pipeline-debug-cache-reserve-host-r3/test-row-gather": "45eaa1c2e548b6d1c44c4285bdcaea806b428e4562bd1e39af2db9990f61d3ee",
+    "build/ple-pipeline-debug-cache-reserve-host-r3/test-weights": "a597a1af9617ee4196efea48a665340c98bcccda169bbf766b1442249cfdb476",
+    "build/ple-pipeline-debug-cache-reserve-host-r3/test-qwen-ple-weights": "557f666e2467933f6c0b86a1856e0ca5c8fae88b79fba80ddb3c8675712cc3d7",
+    "build/ple-pipeline-debug-cache-reserve-host-r3/test-io-pool": "99b4ccbbee4d0994c80df998ff98c48bc94f25031fb52ed364e8449e68797b9b",
+    "build/ple-pipeline-debug-cache-reserve-host-r3/test-ple-pipeline": "9d7e8073deec94b83ad6985e8af88cf1e05eeab20b6b6221e614a712be64d1ac",
+    "build/ple-pipeline-debug-cache-reserve-host-r3/test-read-ahead": "7ae3b81dfb9509f24f7217c4ff9e07fd1c4da0e54b2421d12685ee51ba5da023",
+    "build/ple-pipeline-debug-cache-reserve-host-r3/test-io": "7cc742ebe0765cb41bf2f72b93a3e9da02fa538516890e9320c4303852b4b07a",
+    "build/ple-pipeline-debug-cache-reserve-host-r3/test-generation": "14de896b924b3cbc4ca0101112b52d571bf900a3a687e3be55f83b45b3291515",
+    "build/ple-pipeline-debug-cache-reserve-host-r3/test-qwen-session-owner": "4665979c76afa5f483810a43cd9ee238c58a17abfb0eaee540f973c889d55640",
+    "build/ple-pipeline-debug-cache-reserve-host-r3/test-cuda-generation-owner": "f4868c8035d155360d7490dcc1e6b3160380b2f3be04fae3a8c91549daa9c4ce",
+    "build/ple-pipeline-debug-cache-reserve-host-r3/test-cuda-bench-owner": "645512431750e0d18e09ba9dffe085b6d8d32b4a52cccd986b4049aeee112101",
+    "build/ple-pipeline-debug-cache-reserve-host-r3/test-cache-extent": "723eefac1637a32c564ad4a72263a55c11394eb584e3bd66d9dcb7d442eacf07",
+    "build/ple-pipeline-debug-cache-reserve-host-r3/test-cuda-state-owner": "be973211d8b16e6541e652341ca7e14170e45aa4de8d06355ca1a417da7c7a2d",
+    "build/ple-pipeline-debug-cache-reserve-host-r3/test-qwen-graph-owner": "69b51de77f397c5ab28aa572d935d4f2ddd30c0fc43e89cfe382defb5d523bf0",
+    "build/ple-pipeline-debug-cache-reserve-host-r3/test-attention": "5b2e50fc410a4f594f779977d7cbf41a3b6633856c7901a0274f7a2de80cc8f7",
+    "build/ple-pipeline-debug-cache-reserve-host-r3/test-attn-prep": "5f2a8382cd735c8ab47f54cd9eef8cbf1510cd9248164f8f8b0628cbf0ff9409",
+    "build/ple-pipeline-debug-cache-reserve-host-r3/test-qsa-score": "a7ea813455f8712dfd9f3eb9f1debeaf91e4293869c13c5efd3e3fd317369d78",
+    "build/ple-pipeline-debug-cache-reserve-host-r3/test-qsa": "ce0bdd0c2685073165336df89cb441edff1ddba2ae3523ef46c0e0bd20e0a039",
+    "build/ple-pipeline-debug-cache-reserve-host-r3/test-attn-multi": "7316de35022c0e2e768651d1ab5c7bef27bb3f174b30a09255d9061eaf0ac4a2",
+    "build/ple-pipeline-debug-cache-reserve-host-r3/test-attn-multi-composition": "1fefd4405d096773e15c70ce24698de7544e5b4786642d73b0b4ade37fcb10b8",
+    "build/ple-pipeline-release-cache-reserve-host-r3/test-row-gather": "936d77537656819da44408e5e56668923df52c7d08da212065bef4cce6c25f49",
+    "build/ple-pipeline-release-cache-reserve-host-r3/test-weights": "8046cdb330eb9f6acd2022972dc59aa22c209f1bf9808e01f043392c3d3cc1e5",
+    "build/ple-pipeline-release-cache-reserve-host-r3/test-qwen-ple-weights": "9b6706d26a524673acc6250ba5e8b858f3840540ebc48a8d6ceab27a0eb21e84",
+    "build/ple-pipeline-release-cache-reserve-host-r3/test-io-pool": "9a894ea3624a95d1927d5b1dd5fe87cf90dee33b0cfb07b3f85fe3b7e8547649",
+    "build/ple-pipeline-release-cache-reserve-host-r3/test-ple-pipeline": "2c82123622bb3c12e82208dae02b7d42bdc54ae244b2498826324d8077118b29",
+    "build/ple-pipeline-release-cache-reserve-host-r3/test-read-ahead": "813fe23922ba3d3f6df3eb9c0b56913e5cd52d8f86d7dc6a14c270de79e985b8",
+    "build/ple-pipeline-release-cache-reserve-host-r3/test-io": "591ef64906b97053ee9dd4b4d9106b50f670b9b7c79024ea10ce7b41e79e010c",
+    "build/ple-pipeline-release-cache-reserve-host-r3/test-generation": "d3dd3f70eed2e754c43bc5bd680b7c5e302858c36ae078eb41ba4c4546dd03a6",
+    "build/ple-pipeline-release-cache-reserve-host-r3/test-qwen-session-owner": "3d8f2b64568846690d93a2969235d5f08dd3362516fda35200ca055a2c62286f",
+    "build/ple-pipeline-release-cache-reserve-host-r3/test-cuda-generation-owner": "16868e2fd1abbc5189555fd9b2f419d5ddfcbd81f43ff9b4e8e243a37f0bb7bb",
+    "build/ple-pipeline-release-cache-reserve-host-r3/test-cuda-bench-owner": "872534d6405482240db7828b86ec037ffdd169eea9ee08ed1a19b9b62d79db52",
+    "build/ple-pipeline-release-cache-reserve-host-r3/test-cache-extent": "48e030d304de865af12986da4f54063f97472933b1118f4414fc2cb59d1308e9",
+    "build/ple-pipeline-release-cache-reserve-host-r3/test-cuda-state-owner": "dbe228e18f9656251c2d34de18747caa91f1d02fd1704f214c835febc95250e8",
+    "build/ple-pipeline-release-cache-reserve-host-r3/test-qwen-graph-owner": "1de08064be0992e0ce29de6a7ae37c0ec32984a82e6213c6290606797fa1285a",
+    "build/ple-pipeline-release-cache-reserve-host-r3/test-attention": "1c94259968a06180bc5b774e41071b87c2f4e1387aafd95c78a21134e4734bf7",
+    "build/ple-pipeline-release-cache-reserve-host-r3/test-attn-prep": "9cb9f63aa9e5a8e5dce27c48fdb2439b9f006df1e7dcd0c28517f05f0bc06e31",
+    "build/ple-pipeline-release-cache-reserve-host-r3/test-qsa-score": "9b18fbbad48ab3eaf0e22d50271147c599ece08a5ad75572e7f7a24c8b06cec4",
+    "build/ple-pipeline-release-cache-reserve-host-r3/test-qsa": "f9be30f821e323b9a4862711de906f72774feecf069f96305ef8e5463b48c464",
+    "build/ple-pipeline-release-cache-reserve-host-r3/test-attn-multi": "0df3d209da5dc198463da97d22adcfc5a307780b49ff9e80e3dfbb30e09cb3d8",
+    "build/ple-pipeline-release-cache-reserve-host-r3/test-attn-multi-composition": "8519020fbf4abe4e273e6c41e63827bca2341e1e64b222c1aa5680dab5271840",
+    "build/ple-pipeline-san-cache-reserve-san-r3/test-row-gather": "01a2ddd4d12473ce1f92225e58302570a83c7a17a8ba3f250e9c1089e0d5a820",
+    "build/ple-pipeline-san-cache-reserve-san-r3/test-weights": "9d0113bab1d384a0165ad62e0fdb28127858b2b33b5c9772ca5b0f686abf3ebc",
+    "build/ple-pipeline-san-cache-reserve-san-r3/test-qwen-ple-weights": "b04cad68e4274fca05ca870a52dc6b635351dbcab339e84ba99440e90e6614bc",
+    "build/ple-pipeline-san-cache-reserve-san-r3/test-io-pool": "91c1409c920edb32d09b75702a2db65ad407808506a0d7dafefb5ed23f352760",
+    "build/ple-pipeline-san-cache-reserve-san-r3/test-ple-pipeline": "ef798eb4e0de1676b6a21615f4974f341bdcbf0a8e56fcd1aa9d1598c7405273",
+    "build/ple-pipeline-san-cache-reserve-san-r3/test-read-ahead": "367e8338717fb262d9c608c98036842a887afd635eaba3b0969c800fb510b0cf",
+    "build/ple-pipeline-san-cache-reserve-san-r3/test-io": "69187f5a978f317914f5c08ede97e0e23de37f8a7119ab3215829e03751c1571",
+    "build/ple-pipeline-san-cache-reserve-san-r3/test-generation": "47e4ed2e3bf38391c9fcb412c4d5c669960a9e4792e8a6b0e95f3ff42abd8b3c",
+    "build/ple-pipeline-san-cache-reserve-san-r3/test-qwen-session-owner": "ba80fdcf9d418d130b629cad6138372c8f05f2e81f5cb7dae884e6e76f2c2279",
+    "build/ple-pipeline-san-cache-reserve-san-r3/test-cuda-generation-owner": "e374acffcbff17b3497ea42a73b2ebf4f85a48de75c8924d7b7d97c0403cd5f5",
+    "build/ple-pipeline-san-cache-reserve-san-r3/test-cuda-bench-owner": "3bd3a7022fd1a553eaf74389fb5bff22cb321a7b5fe8d3350a64e50a96773f31",
+    "build/ple-pipeline-san-cache-reserve-san-r3/test-cache-extent": "9f59a4439cbff2f2c7dbfd0576477d129145d9ea70f3caa2c526b92a69182d29",
+    "build/ple-pipeline-san-cache-reserve-san-r3/test-cuda-state-owner": "7f923b33f0534ce81fc0d0b5a2e263b7074bdf0c9f6457b7d5bc3fea07e4c726",
+    "build/ple-pipeline-san-cache-reserve-san-r3/test-qwen-graph-owner": "7acb76fc121fbc8f965b6443e715ca90779858f3bb9cec08cc978dc866280d72",
+    "build/ple-pipeline-san-cache-reserve-san-r3/test-attention": "a21a2e2b6dbb1908e85afce6a211223ac973607d20f3d159f27f207f2c57dc5b",
+    "build/ple-pipeline-san-cache-reserve-san-r3/test-attn-prep": "9b664e8e1453288410165de3606aefdadb11e52d5db3fba42aab94ac7e6f665c",
+    "build/ple-pipeline-san-cache-reserve-san-r3/test-qsa-score": "8734933d17c7b7f27341b34910e017e8be9be6527e81c4c60c87b5308d9546f7",
+    "build/ple-pipeline-san-cache-reserve-san-r3/test-qsa": "e856ece2bedc3c9ad417049dda088830cc8634724a6c7fa33da1ec28b518d728",
+    "build/ple-pipeline-san-cache-reserve-san-r3/test-attn-multi": "b99e52b42c332cc07dbe7631c5df2c98c5c6f9f5632fc2a9c26277e9d770973f",
+    "build/ple-pipeline-san-cache-reserve-san-r3/test-attn-multi-composition": "ba065a2c732e4da117995614904090ab479abae58255ea9b67c744737b112ca1"
+  },
+  "raw_sha256": {
+    "evidence/cache-reserve-host-r3/debug-0.log": "f90c4ab67066c78ea0af2c37a2806e5f7686e90dcf7295d014500ae34e5e6bf3",
+    "evidence/cache-reserve-host-r3/debug-1.log": "5688cc1f9ccebae28f981df2004ef5c2158450f26d7f2d13e0ed08a40d9541ee",
+    "evidence/cache-reserve-host-r3/debug-2.log": "185fba387beaddc015f7e9cea9a2d6488613edb128bae3e0a5d9e391f5acf904",
+    "evidence/cache-reserve-host-r3/debug-3.log": "2aa16f3826e92629624a706753fc35c9fc7f5bbd487a9d9a9e37708071c09da2",
+    "evidence/cache-reserve-host-r3/debug-4.log": "ac405bca96af36ef2ea63b9c6d4f02d941fb86b39c96f12f629cd562c4d3911a",
+    "evidence/cache-reserve-host-r3/debug-5.log": "ae9bccb96f8aa60d422470b838ae6e3436f6c50cef43d785c076abe1ba99cc39",
+    "evidence/cache-reserve-host-r3/debug-6.log": "267e4d669a3ca63dcfee0eb3eae9bfd1b96e22d0d656f82b79da6492a7a15524",
+    "evidence/cache-reserve-host-r3/release-0.log": "54ce47444e01622a9652345d771a4f027af52b2eed552fb2150aa01569ff0fee",
+    "evidence/cache-reserve-host-r3/release-1.log": "5bbfb8021c9f5bb507b066a166633439e7f978f33f6609c8f4583495e9eee673",
+    "evidence/cache-reserve-host-r3/release-2.log": "3534dc3b57fb0a25b1764d0ea95eedc5a3b317175477060f74759443ebcb710a",
+    "evidence/cache-reserve-host-r3/release-3.log": "2aa16f3826e92629624a706753fc35c9fc7f5bbd487a9d9a9e37708071c09da2",
+    "evidence/cache-reserve-host-r3/release-4.log": "ac405bca96af36ef2ea63b9c6d4f02d941fb86b39c96f12f629cd562c4d3911a",
+    "evidence/cache-reserve-host-r3/release-5.log": "ae9bccb96f8aa60d422470b838ae6e3436f6c50cef43d785c076abe1ba99cc39",
+    "evidence/cache-reserve-host-r3/release-6.log": "267e4d669a3ca63dcfee0eb3eae9bfd1b96e22d0d656f82b79da6492a7a15524",
+    "evidence/cache-reserve-host-r3/result.json": "f80215b95834252503d6b4ba4ea88f9926bc08ed32298e1b20d1a174a5697840",
+    "evidence/cache-reserve-host-r3/debug-read-ahead-original/native-stdout.log": "6b26a55ffc86c42efc36252d4fc1b996ec7d7a931238cb5434618a76ec674887",
+    "evidence/cache-reserve-host-r3/debug-read-ahead-original/native-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/cache-reserve-host-r3/debug-read-ahead-original/result.json": "5373d58ed508fb680fd60fbdd97c9dfa85b38b523778af34d7e7a033244fa563",
+    "evidence/cache-reserve-host-r3/debug-pipeline-original/native-stdout.log": "1e856c1354621e436fd52cfad6b80614e3fb12b119176505b32a2f654620ffef",
+    "evidence/cache-reserve-host-r3/debug-pipeline-original/native-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/cache-reserve-host-r3/debug-pipeline-original/result.json": "bd5ca882d3f2bf03f2819204d9ccd7ecdae1ac01ec631aa2b3c3cca484e0511e",
+    "evidence/cache-reserve-host-r3/debug-row-gather-original/native-stdout.log": "dc0c5b77ccc1e56f73d1a0a9bcd21ef825892f39c749ecebc12603ba87b9b9ba",
+    "evidence/cache-reserve-host-r3/debug-row-gather-original/native-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/cache-reserve-host-r3/debug-row-gather-original/comparison.json": "ba036c53c4c32883f18595a08965ef70f966e69205abf81840f65be0666b8b98",
+    "evidence/cache-reserve-host-r3/debug-cache-extent-original/native.jsonl": "3630ac60ea23c6489347899b88ff363dd43720ae6c08b1b835d7d2ba0a924c59",
+    "evidence/cache-reserve-host-r3/debug-cache-extent-original/native.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/cache-reserve-host-r3/debug-cache-extent-original/result.json": "d72a8f2d1384bc041b48c7865acf33ec4c52e0d1e7cac1b161bf3c3a7f760176",
+    "evidence/cache-reserve-host-r3/release-read-ahead-original/native-stdout.log": "6b26a55ffc86c42efc36252d4fc1b996ec7d7a931238cb5434618a76ec674887",
+    "evidence/cache-reserve-host-r3/release-read-ahead-original/native-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/cache-reserve-host-r3/release-read-ahead-original/result.json": "5373d58ed508fb680fd60fbdd97c9dfa85b38b523778af34d7e7a033244fa563",
+    "evidence/cache-reserve-host-r3/release-pipeline-original/native-stdout.log": "1e856c1354621e436fd52cfad6b80614e3fb12b119176505b32a2f654620ffef",
+    "evidence/cache-reserve-host-r3/release-pipeline-original/native-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/cache-reserve-host-r3/release-pipeline-original/result.json": "bd5ca882d3f2bf03f2819204d9ccd7ecdae1ac01ec631aa2b3c3cca484e0511e",
+    "evidence/cache-reserve-host-r3/release-row-gather-original/native-stdout.log": "dc0c5b77ccc1e56f73d1a0a9bcd21ef825892f39c749ecebc12603ba87b9b9ba",
+    "evidence/cache-reserve-host-r3/release-row-gather-original/native-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/cache-reserve-host-r3/release-row-gather-original/comparison.json": "ba036c53c4c32883f18595a08965ef70f966e69205abf81840f65be0666b8b98",
+    "evidence/cache-reserve-host-r3/release-cache-extent-original/native.jsonl": "3630ac60ea23c6489347899b88ff363dd43720ae6c08b1b835d7d2ba0a924c59",
+    "evidence/cache-reserve-host-r3/release-cache-extent-original/native.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/cache-reserve-host-r3/release-cache-extent-original/result.json": "d72a8f2d1384bc041b48c7865acf33ec4c52e0d1e7cac1b161bf3c3a7f760176",
+    "evidence/cache-reserve-san-r3/san-0.log": "748e70e450134d244397b6f8cb2be63731fb85c3fbafd2682865a018c0d00709",
+    "evidence/cache-reserve-san-r3/san-1.log": "a8815b274d62d670c1e987e5593942f625c2b88d45e7bbca04b2bf3e77b93aa4",
+    "evidence/cache-reserve-san-r3/san-2.log": "031ea51e1d015a018b59ebab88435d3828950ba2a6e89fe95ff15b10b77c1fbe",
+    "evidence/cache-reserve-san-r3/san-3.log": "2aa16f3826e92629624a706753fc35c9fc7f5bbd487a9d9a9e37708071c09da2",
+    "evidence/cache-reserve-san-r3/san-4.log": "ac405bca96af36ef2ea63b9c6d4f02d941fb86b39c96f12f629cd562c4d3911a",
+    "evidence/cache-reserve-san-r3/san-5.log": "ae9bccb96f8aa60d422470b838ae6e3436f6c50cef43d785c076abe1ba99cc39",
+    "evidence/cache-reserve-san-r3/san-6.log": "267e4d669a3ca63dcfee0eb3eae9bfd1b96e22d0d656f82b79da6492a7a15524",
+    "evidence/cache-reserve-san-r3/result.json": "bf8766c223c38a9975002fa791aae1da35db709e00219117413dfa3c01e57a78",
+    "evidence/cache-reserve-san-r3/san-read-ahead-original/native-stdout.log": "6b26a55ffc86c42efc36252d4fc1b996ec7d7a931238cb5434618a76ec674887",
+    "evidence/cache-reserve-san-r3/san-read-ahead-original/native-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/cache-reserve-san-r3/san-read-ahead-original/result.json": "5373d58ed508fb680fd60fbdd97c9dfa85b38b523778af34d7e7a033244fa563",
+    "evidence/cache-reserve-san-r3/san-pipeline-original/native-stdout.log": "1e856c1354621e436fd52cfad6b80614e3fb12b119176505b32a2f654620ffef",
+    "evidence/cache-reserve-san-r3/san-pipeline-original/native-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/cache-reserve-san-r3/san-pipeline-original/result.json": "bd5ca882d3f2bf03f2819204d9ccd7ecdae1ac01ec631aa2b3c3cca484e0511e",
+    "evidence/cache-reserve-san-r3/san-row-gather-original/native-stdout.log": "dc0c5b77ccc1e56f73d1a0a9bcd21ef825892f39c749ecebc12603ba87b9b9ba",
+    "evidence/cache-reserve-san-r3/san-row-gather-original/native-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/cache-reserve-san-r3/san-row-gather-original/comparison.json": "ba036c53c4c32883f18595a08965ef70f966e69205abf81840f65be0666b8b98",
+    "evidence/cache-reserve-san-r3/san-cache-extent-original/native.jsonl": "3630ac60ea23c6489347899b88ff363dd43720ae6c08b1b835d7d2ba0a924c59",
+    "evidence/cache-reserve-san-r3/san-cache-extent-original/native.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/cache-reserve-san-r3/san-cache-extent-original/result.json": "d72a8f2d1384bc041b48c7865acf33ec4c52e0d1e7cac1b161bf3c3a7f760176"
+  },
+  "oracle_records": {
+    "evidence/cache-reserve-host-r3/debug-read-ahead-original/result.json": {
+      "cases": 3,
+      "exit_code": 0,
+      "sha256": "5373d58ed508fb680fd60fbdd97c9dfa85b38b523778af34d7e7a033244fa563"
+    },
+    "evidence/cache-reserve-host-r3/debug-pipeline-original/result.json": {
+      "cases": 7,
+      "exit_code": 0,
+      "sha256": "bd5ca882d3f2bf03f2819204d9ccd7ecdae1ac01ec631aa2b3c3cca484e0511e"
+    },
+    "evidence/cache-reserve-host-r3/debug-row-gather-original/comparison.json": {
+      "cases": 8,
+      "exit_code": 0,
+      "sha256": "ba036c53c4c32883f18595a08965ef70f966e69205abf81840f65be0666b8b98"
+    },
+    "evidence/cache-reserve-host-r3/debug-cache-extent-original/result.json": {
+      "cases": 144,
+      "exit_code": 0,
+      "sha256": "d72a8f2d1384bc041b48c7865acf33ec4c52e0d1e7cac1b161bf3c3a7f760176"
+    },
+    "evidence/cache-reserve-host-r3/release-read-ahead-original/result.json": {
+      "cases": 3,
+      "exit_code": 0,
+      "sha256": "5373d58ed508fb680fd60fbdd97c9dfa85b38b523778af34d7e7a033244fa563"
+    },
+    "evidence/cache-reserve-host-r3/release-pipeline-original/result.json": {
+      "cases": 7,
+      "exit_code": 0,
+      "sha256": "bd5ca882d3f2bf03f2819204d9ccd7ecdae1ac01ec631aa2b3c3cca484e0511e"
+    },
+    "evidence/cache-reserve-host-r3/release-row-gather-original/comparison.json": {
+      "cases": 8,
+      "exit_code": 0,
+      "sha256": "ba036c53c4c32883f18595a08965ef70f966e69205abf81840f65be0666b8b98"
+    },
+    "evidence/cache-reserve-host-r3/release-cache-extent-original/result.json": {
+      "cases": 144,
+      "exit_code": 0,
+      "sha256": "d72a8f2d1384bc041b48c7865acf33ec4c52e0d1e7cac1b161bf3c3a7f760176"
+    },
+    "evidence/cache-reserve-san-r3/san-read-ahead-original/result.json": {
+      "cases": 3,
+      "exit_code": 0,
+      "sha256": "5373d58ed508fb680fd60fbdd97c9dfa85b38b523778af34d7e7a033244fa563"
+    },
+    "evidence/cache-reserve-san-r3/san-pipeline-original/result.json": {
+      "cases": 7,
+      "exit_code": 0,
+      "sha256": "bd5ca882d3f2bf03f2819204d9ccd7ecdae1ac01ec631aa2b3c3cca484e0511e"
+    },
+    "evidence/cache-reserve-san-r3/san-row-gather-original/comparison.json": {
+      "cases": 8,
+      "exit_code": 0,
+      "sha256": "ba036c53c4c32883f18595a08965ef70f966e69205abf81840f65be0666b8b98"
+    },
+    "evidence/cache-reserve-san-r3/san-cache-extent-original/result.json": {
+      "cases": 144,
+      "exit_code": 0,
+      "sha256": "d72a8f2d1384bc041b48c7865acf33ec4c52e0d1e7cac1b161bf3c3a7f760176"
+    }
+  },
+  "configurations": [
+    {
+      "configuration": "debug",
+      "raw_directory": "evidence/cache-reserve-host-r3",
+      "ctest_executions": 20,
+      "original_comparisons": 162,
+      "commands": [
+        {
+          "configuration": "debug",
+          "argv": [
+            "cmake",
+            "-S",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-debug-cache-reserve-host-r3",
+            "-DCMAKE_C_COMPILER=gcc",
+            "-DCMAKE_BUILD_TYPE=Debug",
+            "-DLIE_CORE_ONLY=ON",
+            "-DBUILD_TESTING=ON"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "debug",
+          "argv": [
+            "cmake",
+            "--build",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-debug-cache-reserve-host-r3",
+            "--target",
+            "test-row-gather",
+            "test-weights",
+            "test-qwen-ple-weights",
+            "test-io-pool",
+            "test-ple-pipeline",
+            "test-read-ahead",
+            "test-io",
+            "test-generation",
+            "test-qwen-session-owner",
+            "test-cuda-generation-owner",
+            "test-cuda-bench-owner",
+            "test-cache-extent",
+            "test-cuda-state-owner",
+            "test-qwen-graph-owner",
+            "test-attention",
+            "test-attn-prep",
+            "test-qsa-score",
+            "test-qsa",
+            "test-attn-multi",
+            "test-attn-multi-composition",
+            "-j",
+            "4"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "debug",
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-debug-cache-reserve-host-r3",
+            "--output-on-failure",
+            "-R",
+            "^(original-row-gather-cpu|weights-synthetic|qwen-ple-weights-cpu|shared-io-pool-cpu|ple-pipeline-owner-cpu|read-ahead-owner-cpu|bounded-io-cpu|reactive-generation-cpu|qwen-session-owner-cpu|cuda-generation-owner-cpu|cuda-bench-owner-cpu|cache-extent-contract-cpu|cuda-state-owner-cpu|qwen-graph-owner-cpu|attention-contract-cpu|attn-prep-contract-cpu|qsa-score-contract-cpu|qsa-contract-cpu|attn-multi-contract-cpu|attn-multi-composition-contract-cpu)$"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "debug",
+          "argv": [
+            "python3",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tools/check-read-ahead-original.py",
+            "--binary",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-debug-cache-reserve-host-r3/test-read-ahead",
+            "--output",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/cache-reserve-host-r3/debug-read-ahead-original"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "debug",
+          "argv": [
+            "python3",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tools/check-ple-pipeline-original.py",
+            "--binary",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-debug-cache-reserve-host-r3/test-ple-pipeline",
+            "--output",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/cache-reserve-host-r3/debug-pipeline-original"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "debug",
+          "argv": [
+            "python3",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tools/check-row-gather-original.py",
+            "--binary",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-debug-cache-reserve-host-r3/test-row-gather",
+            "--output",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/cache-reserve-host-r3/debug-row-gather-original"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "debug",
+          "argv": [
+            "python3",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tools/check-cache-extent-original.py",
+            "--binary",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-debug-cache-reserve-host-r3/test-cache-extent",
+            "--output",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/cache-reserve-host-r3/debug-cache-extent-original"
+          ],
+          "exit_code": 0
+        }
+      ]
+    },
+    {
+      "configuration": "release",
+      "raw_directory": "evidence/cache-reserve-host-r3",
+      "ctest_executions": 20,
+      "original_comparisons": 162,
+      "commands": [
+        {
+          "configuration": "release",
+          "argv": [
+            "cmake",
+            "-S",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-release-cache-reserve-host-r3",
+            "-DCMAKE_C_COMPILER=clang",
+            "-DCMAKE_BUILD_TYPE=Release",
+            "-DLIE_CORE_ONLY=ON",
+            "-DBUILD_TESTING=ON"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "release",
+          "argv": [
+            "cmake",
+            "--build",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-release-cache-reserve-host-r3",
+            "--target",
+            "test-row-gather",
+            "test-weights",
+            "test-qwen-ple-weights",
+            "test-io-pool",
+            "test-ple-pipeline",
+            "test-read-ahead",
+            "test-io",
+            "test-generation",
+            "test-qwen-session-owner",
+            "test-cuda-generation-owner",
+            "test-cuda-bench-owner",
+            "test-cache-extent",
+            "test-cuda-state-owner",
+            "test-qwen-graph-owner",
+            "test-attention",
+            "test-attn-prep",
+            "test-qsa-score",
+            "test-qsa",
+            "test-attn-multi",
+            "test-attn-multi-composition",
+            "-j",
+            "4"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "release",
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-release-cache-reserve-host-r3",
+            "--output-on-failure",
+            "-R",
+            "^(original-row-gather-cpu|weights-synthetic|qwen-ple-weights-cpu|shared-io-pool-cpu|ple-pipeline-owner-cpu|read-ahead-owner-cpu|bounded-io-cpu|reactive-generation-cpu|qwen-session-owner-cpu|cuda-generation-owner-cpu|cuda-bench-owner-cpu|cache-extent-contract-cpu|cuda-state-owner-cpu|qwen-graph-owner-cpu|attention-contract-cpu|attn-prep-contract-cpu|qsa-score-contract-cpu|qsa-contract-cpu|attn-multi-contract-cpu|attn-multi-composition-contract-cpu)$"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "release",
+          "argv": [
+            "python3",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tools/check-read-ahead-original.py",
+            "--binary",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-release-cache-reserve-host-r3/test-read-ahead",
+            "--output",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/cache-reserve-host-r3/release-read-ahead-original"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "release",
+          "argv": [
+            "python3",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tools/check-ple-pipeline-original.py",
+            "--binary",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-release-cache-reserve-host-r3/test-ple-pipeline",
+            "--output",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/cache-reserve-host-r3/release-pipeline-original"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "release",
+          "argv": [
+            "python3",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tools/check-row-gather-original.py",
+            "--binary",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-release-cache-reserve-host-r3/test-row-gather",
+            "--output",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/cache-reserve-host-r3/release-row-gather-original"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "release",
+          "argv": [
+            "python3",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tools/check-cache-extent-original.py",
+            "--binary",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-release-cache-reserve-host-r3/test-cache-extent",
+            "--output",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/cache-reserve-host-r3/release-cache-extent-original"
+          ],
+          "exit_code": 0
+        }
+      ]
+    },
+    {
+      "configuration": "san",
+      "raw_directory": "evidence/cache-reserve-san-r3",
+      "ctest_executions": 20,
+      "original_comparisons": 162,
+      "commands": [
+        {
+          "configuration": "san",
+          "argv": [
+            "cmake",
+            "-S",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-san-cache-reserve-san-r3",
+            "-DCMAKE_C_COMPILER=gcc",
+            "-DCMAKE_BUILD_TYPE=Debug",
+            "-DLIE_CORE_ONLY=ON",
+            "-DBUILD_TESTING=ON",
+            "-DLIE_SANITIZERS=ON"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "san",
+          "argv": [
+            "cmake",
+            "--build",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-san-cache-reserve-san-r3",
+            "--target",
+            "test-row-gather",
+            "test-weights",
+            "test-qwen-ple-weights",
+            "test-io-pool",
+            "test-ple-pipeline",
+            "test-read-ahead",
+            "test-io",
+            "test-generation",
+            "test-qwen-session-owner",
+            "test-cuda-generation-owner",
+            "test-cuda-bench-owner",
+            "test-cache-extent",
+            "test-cuda-state-owner",
+            "test-qwen-graph-owner",
+            "test-attention",
+            "test-attn-prep",
+            "test-qsa-score",
+            "test-qsa",
+            "test-attn-multi",
+            "test-attn-multi-composition",
+            "-j",
+            "4"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "san",
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-san-cache-reserve-san-r3",
+            "--output-on-failure",
+            "-R",
+            "^(original-row-gather-cpu|weights-synthetic|qwen-ple-weights-cpu|shared-io-pool-cpu|ple-pipeline-owner-cpu|read-ahead-owner-cpu|bounded-io-cpu|reactive-generation-cpu|qwen-session-owner-cpu|cuda-generation-owner-cpu|cuda-bench-owner-cpu|cache-extent-contract-cpu|cuda-state-owner-cpu|qwen-graph-owner-cpu|attention-contract-cpu|attn-prep-contract-cpu|qsa-score-contract-cpu|qsa-contract-cpu|attn-multi-contract-cpu|attn-multi-composition-contract-cpu)$"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "san",
+          "argv": [
+            "python3",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tools/check-read-ahead-original.py",
+            "--binary",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-san-cache-reserve-san-r3/test-read-ahead",
+            "--output",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/cache-reserve-san-r3/san-read-ahead-original"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "san",
+          "argv": [
+            "python3",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tools/check-ple-pipeline-original.py",
+            "--binary",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-san-cache-reserve-san-r3/test-ple-pipeline",
+            "--output",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/cache-reserve-san-r3/san-pipeline-original"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "san",
+          "argv": [
+            "python3",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tools/check-row-gather-original.py",
+            "--binary",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-san-cache-reserve-san-r3/test-row-gather",
+            "--output",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/cache-reserve-san-r3/san-row-gather-original"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "san",
+          "argv": [
+            "python3",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tools/check-cache-extent-original.py",
+            "--binary",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-san-cache-reserve-san-r3/test-cache-extent",
+            "--output",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/cache-reserve-san-r3/san-cache-extent-original"
+          ],
+          "exit_code": 0
+        }
+      ]
+    }
+  ],
+  "ctest_executions": 60,
+  "original_comparisons": 486,
+  "extent_comparisons": 432,
+  "leak_detection_enabled": true,
+  "selected_bench": {
+    "logical_positions": 262144,
+    "reserve_positions": 7,
+    "physical_positions": 262151,
+    "qsa_block_stride": 65538
+  },
+  "maximum_metadata": {
+    "logical_positions": 1048576,
+    "reserve_positions": 16,
+    "physical_positions": 1048592,
+    "qsa_block_stride": 262148
+  },
+  "whole_algorithm_parity": false,
+  "fresh_gpu_qualification": false,
+  "performance_parity": false,
+  "exit_code": 0,
+  "assembler_sha256": "088527c54fd15a430e894d6114982dde0fc25b384c0b69eeafe48364f2b65a03"
+}

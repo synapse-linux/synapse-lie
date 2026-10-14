@@ -1,0 +1,33 @@
+[1/33] Building C object CMakeFiles/lie_kernel_setup.dir/src/kernel_setup.c.o
+[2/33] Building C object CMakeFiles/lie_cuda_hc_contract.dir/src/cuda_hc_contract.c.o
+[3/33] Building C object CMakeFiles/lie_model_json.dir/src/model_json.c.o
+[4/33] Linking C static library liblie_model_json.a
+[5/33] Building C object CMakeFiles/lie_cuda_moe_contract.dir/src/cuda_moe_contract.c.o
+[6/33] Linking C static library liblie_kernel_setup.a
+[7/33] Building C object CMakeFiles/lie_cuda_memory_contract.dir/src/cuda_memory_contract.c.o
+[8/33] Building C object CMakeFiles/lie_cuda_memory_contract.dir/src/cuda_graph_context_contract.c.o
+[9/33] Linking C static library liblie_cuda_hc_contract.a
+[10/33] Linking C static library liblie_cuda_moe_contract.a
+[11/33] Building C object CMakeFiles/lie_cache_pool.dir/src/cache_pool.c.o
+[12/33] Building C object CMakeFiles/lie_qwen_mlx_config.dir/src/models/qwen_mlx_config.c.o
+[13/33] Linking C static library liblie_cache_pool.a
+[14/33] Linking C static library liblie_qwen_mlx_config.a
+[15/33] Building C object CMakeFiles/lie_cuda_qwen_gdn_contract.dir/src/cuda_qwen_gdn_contract.c.o
+[16/33] Linking C static library liblie_cuda_memory_contract.a
+[17/33] Linking C static library liblie_cuda_qwen_gdn_contract.a
+[18/33] Building C object CMakeFiles/lie_cuda_qwen_buffers_contract.dir/src/cuda_qwen_buffers_contract.c.o
+[19/33] Building C object CMakeFiles/test-qwen-gdn.dir/src/cuda_qwen_gdn.c.o
+[20/33] Linking C static library liblie_cuda_qwen_buffers_contract.a
+[21/33] Building C object CMakeFiles/test-qwen-gdn.dir/src/cuda_qwen_buffers.c.o
+[22/33] Building C object CMakeFiles/test-qwen-gdn.dir/src/cuda_memory.c.o
+[23/33] Building C object CMakeFiles/test-qwen-gdn.dir/src/cuda_gdn_cycle.c.o
+[24/33] Building C object CMakeFiles/test-qwen-gdn.dir/tests/test_qwen_gdn.c.o
+[25/33] Linking C executable test-qwen4exp-bind
+[26/33] Building C object CMakeFiles/test-gdn-io-round.dir/tests/test_gdn_io_round.c.o
+[27/33] Linking C executable test-qwen4exp-state-bind
+[28/33] Linking C executable test-gdn-cycle
+[29/33] Building C object CMakeFiles/test-gdn-tree-contract.dir/tests/test_gdn_tree_contract.c.o
+[30/33] Linking C executable test-qwen4exp-gdn-cycle
+[31/33] Linking C executable test-gdn-tree-contract
+[32/33] Linking C executable test-gdn-io-round
+[33/33] Linking C executable test-qwen-gdn

@@ -1,0 +1,19 @@
+Test project /tmp/synapse-lie-sp06-host
+    Start 51: qwen4exp-original-weight-binding-cpu
+1/7 Test #51: qwen4exp-original-weight-binding-cpu ...........   Passed    0.00 sec
+    Start 52: qwen4exp-q2-experts-output-tile-contract-cpu
+2/7 Test #52: qwen4exp-q2-experts-output-tile-contract-cpu ...   Passed    0.00 sec
+    Start 55: qwen4exp-native-dense-contract-cpu
+3/7 Test #55: qwen4exp-native-dense-contract-cpu .............   Passed    0.00 sec
+    Start 56: qwen4exp-moe-grouped-route-plan-cpu
+4/7 Test #56: qwen4exp-moe-grouped-route-plan-cpu ............   Passed    0.00 sec
+    Start 57: qwen4exp-moe-sticky-status-cpu
+5/7 Test #57: qwen4exp-moe-sticky-status-cpu .................   Passed    0.00 sec
+    Start 59: qwen4exp-decoder-workspace-binding-cpu
+6/7 Test #59: qwen4exp-decoder-workspace-binding-cpu .........   Passed    0.61 sec
+    Start 66: qwen4exp-original-q8-bundles-cpu
+7/7 Test #66: qwen4exp-original-q8-bundles-cpu ...............   Passed    0.01 sec
+
+100% tests passed out of 7
+
+Total Test time (real) =   0.64 sec

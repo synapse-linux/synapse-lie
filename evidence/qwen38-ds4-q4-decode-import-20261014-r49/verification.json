@@ -1,0 +1,36 @@
+{
+  "scope": "Source algorithm import and CPU contract checks only",
+  "source_pin": "31a4f814eb0c1c653d5ca1a3ca9e68ffa6aac29e",
+  "source_function": "ds4_qwen4_cuda.cuh::matvec_q4",
+  "source_function_sha256": "d4da51353e986bb73c7580f509353fc6e9deadf0e0b232f2e6267fb0662073da",
+  "preserved": [
+    "Q4_0 block18 layout",
+    "four bytes/lane and low/high nibble association",
+    "eight blocks/warp/step",
+    "eight-value dot and scale multiplication order",
+    "XOR reduction",
+    "ROWS1/2/4/8 register specialization"
+  ],
+  "adapted": [
+    "BF16 activation loans and explicit row stride",
+    "optional BF16 output boundary",
+    "uniform immutable fault guard",
+    "C17 validated spans and external stream"
+  ],
+  "host_build_exit": 0,
+  "host_ctest_exit": 0,
+  "asan_ubsan_build_exit": 0,
+  "asan_ubsan_ctest_exit": 0,
+  "asan_options": "detect_leaks=0",
+  "cuda_build": false,
+  "gpu_numerical_validation": false,
+  "model_runtime_selected": false,
+  "stock_q2_changed": false,
+  "source_sha256": {
+    "include/lie/cuda_ds4_q4_decode.h": "7cc53296d2750280657fccb529c915a57c973460876c7b96172d879313ddd2f1",
+    "src/cuda_ds4_q4_decode_contract.c": "764d5f70a563af9f4c9b12f88f9e9c466b962d3025aae2758ffc110a0854073e",
+    "kernels/cuda/ds4_q4_decode.cu": "524305f56038396745ff0aca5fe67a60b75dd93c28b5fc63ed03bdd6825f8dbf",
+    "kernels/cuda/ds4_spark_q4_decode.cuh": "00fdccbcbd51b1ae4c1ae8778b45471f326dbfd58b1314c3f6bd55cb11127840",
+    "tests/test_ds4_q4_decode_contract.c": "73e5197b1ffe6735010a8fcf51afd5e22c29f38b8f4ebe8163f9da5144131ba2"
+  }
+}

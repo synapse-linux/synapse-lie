@@ -1,0 +1,101 @@
+{
+  "supervisor": {
+    "pid": 434701,
+    "start_ticks": 72384416,
+    "group": 434701,
+    "parent": 434700,
+    "state": "R"
+  },
+  "started_ns": 1791027295430015503,
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "ROOT='/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/83a3df4992267f92'\nMODEL='/home/paperboy/.cache/huggingface/hub/models--Vontra--Qwen3.8-Flash-Next-MLX-4bit-MTP/snapshots/dadefa8066e3be900a0d148d0f5a2f4eb1cf6534'\nOUT='/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/tensorfold-drafts-model-r1'\nfrom pathlib import Path\nimport hashlib,json,sys\nsys.path.insert(0,ROOT+'/third_party/tensorfold-path/src')\nfrom transformers import AutoTokenizer\nfrom tensorfold.server.text import render_prompt_ids\nmodel=Path(MODEL);out=Path(OUT)\ntokenizer=AutoTokenizer.from_pretrained(str(model),local_files_only=True,trust_remote_code=False)\ntext='Explain why the sky is blue in a few paragraphs.'\nids=render_prompt_ids(tokenizer,[{'role':'user','content':text}],enable_thinking=True)\n(out/'prose.tokens').write_text(' '.join(map(str,ids))+'\\n')\nreceipt={'text':text,'thinking':True,'tokens':len(ids),'ids':ids,'sha256_i32_le':hashlib.sha256(b''.join(i.to_bytes(4,'little') for i in ids)).hexdigest(),'tokenizer':'existing AutoTokenizer, original imported render_prompt_ids'}\n(out/'prose-prompt.json').write_text(json.dumps(receipt,indent=2)+'\\n')\nprint(json.dumps(receipt))\n"
+  ],
+  "image": "sha256:05620ace4085baa58e1e4049cd6e9512c5c54959d32744019766672a5d2c824a",
+  "gpu": false,
+  "memory_budget_mib": 4096,
+  "environment": {
+    "TENSORFOLD_PREFILL_ROWS": "2048",
+    "TENSORFOLD_MTP_COPY": "1",
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "TOKENIZERS_PARALLELISM": "false",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "LC_ALL": "C",
+    "MAX_JOBS": "2",
+    "TORCH_EXTENSIONS_DIR": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-path-r1/torch",
+    "TRITON_CACHE_DIR": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-path-r1/triton",
+    "CUDA_VISIBLE_DEVICES": ""
+  },
+  "mounts": [
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/83a3df4992267f92",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/83a3df4992267f92",
+      false
+    ],
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/tensorfold-drafts-r1/release",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/tensorfold-drafts-r1/release",
+      false
+    ],
+    [
+      "/home/paperboy/.cache/huggingface/hub/models--Vontra--Qwen3.8-Flash-Next-MLX-4bit-MTP",
+      "/home/paperboy/.cache/huggingface/hub/models--Vontra--Qwen3.8-Flash-Next-MLX-4bit-MTP",
+      false
+    ],
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/tensorfold-drafts-model-r1",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/tensorfold-drafts-model-r1",
+      true
+    ],
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-path-r1",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-path-r1",
+      true
+    ]
+  ],
+  "thermal_profile": "conservative",
+  "exit_code": 1,
+  "errors": [],
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "container": "f01a10710c28b8077b60b2b62c6f25efafeddb7952f6992c5c7d4f0d746e0bbd",
+  "child": {
+    "pid": 434800,
+    "start_ticks": 72384444,
+    "group": 434800,
+    "parent": 434777,
+    "state": "R"
+  },
+  "state_after": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 1,
+    "Error": "",
+    "StartedAt": "2026-10-03T11:34:55.622202076Z",
+    "FinishedAt": "2026-10-03T11:34:58.768464999Z"
+  },
+  "container_exit_code": 1,
+  "owned_processes": [
+    {
+      "pid": 434800,
+      "start_ticks": 72384444,
+      "group": 434800,
+      "parent": 434777,
+      "state": "R"
+    }
+  ],
+  "container_removed": true,
+  "ended_ns": 1791027299038442535,
+  "signals": []
+}

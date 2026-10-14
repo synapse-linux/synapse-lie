@@ -1,0 +1,27 @@
+{
+  "capsule": "2702f2979ce88e89",
+  "manifest": {
+    "CMakeLists.txt": "db69ce4cfa2148bb8c7bfdb8d7b1b645e89b3322a6ba71a14d1a69c9e5ad9250",
+    "include/lie/cuda_hc_prompt.h": "ba5d94980f7ae74e0e99d1f770109a4789f19c940c10099a9b0b71d5e7842f93",
+    "include/lie/cuda_linear_layer.h": "27c5ff9ed6e82a5b7369f7cb16f3b520606c7d9c2624e8fcb9f33f3e8f978ecd",
+    "include/lie/cuda_attn_layer.h": "d26bdbaa9ebf99f0a728ceed09cfdb5674878e9148de959cc5695b715d828ae5",
+    "include/lie/cuda_head.h": "02a67f73755e92913c980a08a6e020a9195f24700071027fe84bdb661508b289",
+    "include/lie/cuda_qwen_graph.h": "9d64da0be84b7b0dd96bad8083359984e5780c504c65b7cfadb1e8dbc6153dcb",
+    "src/cuda_hc_prompt_contract.c": "ae068a02b5bae6cb1a462dca9ff8c1ff78f794f6bca10d3bfecfd75600d60413",
+    "src/cuda_hc_prompt.c": "7d23760ee6688992896f67ab4010ce215934d714af9e128fb7e35bf6e72b320e",
+    "src/cuda_hc_selfcheck.c": "ad03d73b2839a2808d002b96760fcf76ac6400d54acf60d0cbbd6b27992abc3a",
+    "src/cuda_hc_selfcheck_internal.h": "c9b08611b6abb24cb7a73cb6b8b709f600fb639c0b6da76071ad1f6da4f0fcfd",
+    "kernels/cuda/hc_selfcheck.cu": "9ef3fd91159afa7dd02ea07917105f5174376762d9b0d7d395e7326c97ebf035",
+    "src/cuda_linear_contract.c": "aa2279cb4dfcb2b5c8a52c84917bacbb8b1ee612b07db6ad7be5e6eed3b99781",
+    "src/cuda_linear_layer.c": "2a5c578cc2c9eda1dfc67922c63f610e622a3ea0305d4d1c40afa7ca19a672e4",
+    "src/cuda_attn_layer_contract.c": "01751a2439a2b35227304de85c3e8f365a1be90971c7763ce3c605be018dc516",
+    "src/cuda_attn_layer.c": "4f95d93ab500569519d41e46f16e33e8f78f669a6b42c9b909b45dd0afc3e8e0",
+    "src/cuda_head_contract.c": "4f07891660af2cc394b9e901984a16434fadc31077e01d9a7cc900a06824729c",
+    "src/cuda_head.c": "ec0637b7ecb539c62025de68a24378fbe33c21c74295d1d3efe7922614099f2d",
+    "src/cuda_qwen_graph_contract.c": "07034562e76d6d439e7551f3a7131706bf424fbf2e18a13f77f9079e03405bc6",
+    "src/cuda_qwen_graph.c": "12ca2f1b162418bc7f3587b53a7b814cd62dc9cf5763a3dd62dfc155234ca7b9",
+    "tools/tensorfold-v061/run-hc-prompt-qualification.py": "dcc850fec597b59f3e119b731a724aecfb9f3ae2147de1e4b706ecf9a7a799c2"
+  },
+  "archive_bytes": 35262,
+  "archive_sha256": "0835813f1211f903216b5263b410d8363f45043fdfb9ea80817302ef69bf68ff"
+}

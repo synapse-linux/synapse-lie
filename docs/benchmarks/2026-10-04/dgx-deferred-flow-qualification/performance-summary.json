@@ -1,0 +1,78 @@
+{
+  "schema": "synapse-lie.deferred-flow.performance.v1",
+  "scope": "Serial native/original AR controls; uncontrollable filesystem/thermal history, no MTP comparison or established scheduler gain",
+  "exit_code": 0,
+  "arms": [
+    {
+      "name": "native",
+      "exit_code": 0
+    },
+    {
+      "name": "original-v061",
+      "exit_code": 0
+    }
+  ],
+  "compiled_source_manifest_sha256": "abea718ee917b778c9642928a9c05b54f1da05be9bc91a4c6b84dd308e483c12",
+  "native_executable_sha256": "049832d82892435479a148cb3bf18362737ed42ccca99272e7ad0c16648ff07e",
+  "activation_report_sha256": "2e985e40ebdbc28198d23d6c2d49ae2bb390b6e1e0edbe0186983787c506e01a",
+  "physical_prompt_tokens": 131072,
+  "context_capacity": 262144,
+  "output_tokens": 256,
+  "chunk_limit": 2048,
+  "kv_bits": 8,
+  "concurrency": 1,
+  "native_io_workers": 16,
+  "drafts": false,
+  "warmups": 0,
+  "repetitions": 1,
+  "temperature": 0.0,
+  "seed": 1234,
+  "top_k": 20,
+  "top_p": 0.95,
+  "all_full_ids_equal": true,
+  "timing_arms": {
+    "native": {
+      "values": [
+        {
+          "trial": 0,
+          "warmup": false,
+          "prefill_token_s": 1851.2092450812681,
+          "decode_token_s": 26.142322674317857
+        }
+      ],
+      "prefill_median_token_s": 1851.2092450812681,
+      "decode_median_token_s": 26.142322674317857
+    },
+    "original-v061": {
+      "values": [
+        {
+          "trial": 0,
+          "warmup": false,
+          "prefill_token_s": 2345.699257963959,
+          "decode_token_s": 31.094096486547077
+        }
+      ],
+      "prefill_median_token_s": 2345.699257963959,
+      "decode_median_token_s": 31.094096486547077
+    }
+  },
+  "native_original_ratio": {
+    "prefill": 0.7891929192526144,
+    "decode": 0.840748747455273
+  },
+  "local_raw_intervals_recomputed": {
+    "actual_performance_output_ids_verified": 256,
+    "timing_arms_recomputed": 2
+  },
+  "verifier_sha256": "111c58a2257c2238cc70499fbb10cd1a0b93cfe55cdec133b06522decb0ea422",
+  "raw_collections_complete": false,
+  "complete_conversion_accepted": false,
+  "performance_accepted": false,
+  "files_sha256": {
+    "performance.json": "c0e9350cf4ff5d8b44e33b47b2100c40f702dd3848edb6a98badce10179c0f3c",
+    "performance-native.jsonl": "288acbec521a7334b564258b367aeafed98dc5ac486eed86f81f0f1b692befaa",
+    "performance-original.jsonl": "1fa5072eebfc6a0ecb91e1ba7e86e097af99379cbb532488298842a22baef8b8",
+    "performance-output-comparison.json": "2a0673d6722c9d249a796b4e0a463276a55aedb5d6f456b3b2be23f993597a06",
+    "timing-summary.json": "259bf4baa78347c518f2fc18c1f2e25f2ea9ea7a4f575415c19d8e13912a1221"
+  }
+}

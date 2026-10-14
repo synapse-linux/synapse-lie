@@ -1,0 +1,241 @@
+{
+  "exit_code": 0,
+  "scope": "Focused C17 cache policy HOST qualification; no model, remote or GPU execution.",
+  "source_sha256": {
+    "CMakeLists.txt": "1e28cfd104bc1fcfdba5989a1a6d959fd07cc2b46b3bf6da3ba66ed2b5b885df",
+    "include/lie/cache_policy.h": "a545e9c0593f2ff957425f8c99346fa8f69de890dcfcb2b72332b572957d62c5",
+    "src/cache_policy.c": "26bbb4c505751525c751ee2dea2f6fffa30f7957a0f5b05cd5ff8575410dfcfa",
+    "tests/test_cache_policy.c": "da28fc90e5fa81d242e90a6f6c7a709386b24fb3586c363dcaa10e75ad2f83e4",
+    "include/lie/memory_gate.h": "0057ae13ec235c63567cd22566a8003dbb9604b89b4044f3c31ba9e2fa7847b8",
+    "src/memory_gate.c": "649a0a71b64d5f7e3da1f24751731bc72afc1128a6cc7a7bdc88bf1e81ee0d36",
+    "tests/test_memory_gate.c": "9c20f6484f5f3edf446fb3b782b47a1a14e4f4f705c77b452c55c10dcd15a821",
+    "include/lie/cache_storage.h": "51ccf337db9eb54fb5bd5e154405a151c6b7b71c124aefd51fbca5b52fdf6d7b",
+    "include/lie/core.h": "3e7be849ede29ab5578dc4277b8ac5e043c88b948b0eb94869602a6653fd92f6",
+    "tools/check-cache-policy-original.py": "1352daedac0260944da4c83fbe092823e857294a45277e994a7f44d2aa050e1a",
+    "tools/check-memory-gate-original.py": "23e65e9bb48c2b65bc1045b90564b18af9bf94abeda580883458f94d54d2c554",
+    "tools/run-cache-policy-host.py": "bea86f887cb15b6b8cd81812c2393ce6be0d6c748f74314e2d182f05a057dea2",
+    "third_party/tensorfold-v061-path/manifest.json": "2da038a3ccd060553ae7dd95e89cb2533cbd0c2d15b4667cf4bdd21d1710823e",
+    "third_party/tensorfold-v061-path/src/tensorfold/cuda/memory_gate.py": "9cbf96a789498aef35882bd1fe87d23ea643db8518c7cb9b5153e98c003a2dbd",
+    "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/multi.py": "843ef7122094733abbb1c759324e400319cda4dddb6b61ee489630bdb28a4f5b"
+  },
+  "commands": [
+    {
+      "configuration": "debug",
+      "argv": [
+        "cmake",
+        "-S",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/cache-policy-cache-policy-host-r2-debug",
+        "-DCMAKE_C_COMPILER=gcc",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DLIE_CORE_ONLY=ON",
+        "-DLIE_CUDA_KERNELS=OFF",
+        "-DBUILD_TESTING=ON",
+        "-DLIE_SANITIZERS=OFF"
+      ],
+      "exit_code": 0,
+      "output": "evidence/cache-policy-host-r2/debug-0.log",
+      "environment": {
+        "LC_ALL": "C",
+        "CUDA_VISIBLE_DEVICES": "",
+        "HIP_VISIBLE_DEVICES": "",
+        "ROCR_VISIBLE_DEVICES": "",
+        "ASAN_OPTIONS": null,
+        "UBSAN_OPTIONS": null
+      }
+    },
+    {
+      "configuration": "debug",
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/cache-policy-cache-policy-host-r2-debug",
+        "--parallel",
+        "2",
+        "--target",
+        "test-cache-policy",
+        "test-memory-gate",
+        "lie_core"
+      ],
+      "exit_code": 0,
+      "output": "evidence/cache-policy-host-r2/debug-1.log",
+      "environment": {
+        "LC_ALL": "C",
+        "CUDA_VISIBLE_DEVICES": "",
+        "HIP_VISIBLE_DEVICES": "",
+        "ROCR_VISIBLE_DEVICES": "",
+        "ASAN_OPTIONS": null,
+        "UBSAN_OPTIONS": null
+      }
+    },
+    {
+      "configuration": "debug",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/cache-policy-cache-policy-host-r2-debug",
+        "--output-on-failure",
+        "-R",
+        "^(cache-policy|memory-gate)-(owner|original)-cpu$"
+      ],
+      "exit_code": 0,
+      "output": "evidence/cache-policy-host-r2/debug-2.log",
+      "environment": {
+        "LC_ALL": "C",
+        "CUDA_VISIBLE_DEVICES": "",
+        "HIP_VISIBLE_DEVICES": "",
+        "ROCR_VISIBLE_DEVICES": "",
+        "ASAN_OPTIONS": null,
+        "UBSAN_OPTIONS": null
+      }
+    },
+    {
+      "configuration": "debug",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/cache-policy-cache-policy-host-r2-debug/test-cache-policy",
+        "--trace"
+      ],
+      "exit_code": 0,
+      "output": "evidence/cache-policy-host-r2/debug-3.log",
+      "environment": {
+        "LC_ALL": "C",
+        "CUDA_VISIBLE_DEVICES": "",
+        "HIP_VISIBLE_DEVICES": "",
+        "ROCR_VISIBLE_DEVICES": "",
+        "ASAN_OPTIONS": null,
+        "UBSAN_OPTIONS": null
+      }
+    },
+    {
+      "configuration": "debug",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/cache-policy-cache-policy-host-r2-debug/test-memory-gate",
+        "--trace"
+      ],
+      "exit_code": 0,
+      "output": "evidence/cache-policy-host-r2/debug-4.log",
+      "environment": {
+        "LC_ALL": "C",
+        "CUDA_VISIBLE_DEVICES": "",
+        "HIP_VISIBLE_DEVICES": "",
+        "ROCR_VISIBLE_DEVICES": "",
+        "ASAN_OPTIONS": null,
+        "UBSAN_OPTIONS": null
+      }
+    },
+    {
+      "configuration": "release",
+      "argv": [
+        "cmake",
+        "-S",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/cache-policy-cache-policy-host-r2-release",
+        "-DCMAKE_C_COMPILER=clang",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DLIE_CORE_ONLY=ON",
+        "-DLIE_CUDA_KERNELS=OFF",
+        "-DBUILD_TESTING=ON",
+        "-DLIE_SANITIZERS=OFF"
+      ],
+      "exit_code": 0,
+      "output": "evidence/cache-policy-host-r2/release-0.log",
+      "environment": {
+        "LC_ALL": "C",
+        "CUDA_VISIBLE_DEVICES": "",
+        "HIP_VISIBLE_DEVICES": "",
+        "ROCR_VISIBLE_DEVICES": "",
+        "ASAN_OPTIONS": null,
+        "UBSAN_OPTIONS": null
+      }
+    },
+    {
+      "configuration": "release",
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/cache-policy-cache-policy-host-r2-release",
+        "--parallel",
+        "2",
+        "--target",
+        "test-cache-policy",
+        "test-memory-gate",
+        "lie_core"
+      ],
+      "exit_code": 0,
+      "output": "evidence/cache-policy-host-r2/release-1.log",
+      "environment": {
+        "LC_ALL": "C",
+        "CUDA_VISIBLE_DEVICES": "",
+        "HIP_VISIBLE_DEVICES": "",
+        "ROCR_VISIBLE_DEVICES": "",
+        "ASAN_OPTIONS": null,
+        "UBSAN_OPTIONS": null
+      }
+    },
+    {
+      "configuration": "release",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/cache-policy-cache-policy-host-r2-release",
+        "--output-on-failure",
+        "-R",
+        "^(cache-policy|memory-gate)-(owner|original)-cpu$"
+      ],
+      "exit_code": 0,
+      "output": "evidence/cache-policy-host-r2/release-2.log",
+      "environment": {
+        "LC_ALL": "C",
+        "CUDA_VISIBLE_DEVICES": "",
+        "HIP_VISIBLE_DEVICES": "",
+        "ROCR_VISIBLE_DEVICES": "",
+        "ASAN_OPTIONS": null,
+        "UBSAN_OPTIONS": null
+      }
+    },
+    {
+      "configuration": "release",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/cache-policy-cache-policy-host-r2-release/test-cache-policy",
+        "--trace"
+      ],
+      "exit_code": 0,
+      "output": "evidence/cache-policy-host-r2/release-3.log",
+      "environment": {
+        "LC_ALL": "C",
+        "CUDA_VISIBLE_DEVICES": "",
+        "HIP_VISIBLE_DEVICES": "",
+        "ROCR_VISIBLE_DEVICES": "",
+        "ASAN_OPTIONS": null,
+        "UBSAN_OPTIONS": null
+      }
+    },
+    {
+      "configuration": "release",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/cache-policy-cache-policy-host-r2-release/test-memory-gate",
+        "--trace"
+      ],
+      "exit_code": 0,
+      "output": "evidence/cache-policy-host-r2/release-4.log",
+      "environment": {
+        "LC_ALL": "C",
+        "CUDA_VISIBLE_DEVICES": "",
+        "HIP_VISIBLE_DEVICES": "",
+        "ROCR_VISIBLE_DEVICES": "",
+        "ASAN_OPTIONS": null,
+        "UBSAN_OPTIONS": null
+      }
+    }
+  ],
+  "sources_unchanged": true,
+  "sanitizers": false,
+  "configurations_completed": 2,
+  "gpu_forward": false,
+  "cpu_model_forward": false,
+  "global_cuda_allocator_or_slot_integration_accepted": false,
+  "whole_algorithm_accepted": false,
+  "matched_performance": false
+}

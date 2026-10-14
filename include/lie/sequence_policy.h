@@ -33,6 +33,11 @@ lie_status lie_sequence_plan_decode(const lie_sequence_frontier *,
 lie_status lie_sequence_check_prefill(const lie_sequence_frontier *,
     const int32_t *prior, size_t prior_count, const int32_t *prefix,
     size_t count, uint32_t chunk, lie_error *);
+/* Confirm the completed append before publishing timing, capture or steering
+ * state. Cancellation does not hide a malformed completed frontier. */
+lie_status lie_sequence_check_prefill_complete(const lie_sequence_frontier *before,
+    const lie_sequence_frontier *after, size_t prefix_count,
+    size_t retained_count, lie_error *);
 
 /* Validates completed numerical work before any output becomes publishable.
  * This neither completes a device ticket nor proves asynchronous execution. */

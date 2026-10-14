@@ -1,0 +1,30 @@
+{
+  "schema": "synapse-lie.mlx-current-state-logits-observer-source.v1",
+  "date": "2026-10-09",
+  "scope": "Diagnostic source prepared for current 8K patched MLX text AR State/logit comparison; no CUDA build or GPU run",
+  "original_source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "native_capture_points": [
+    "lie_qcol_serial_commit",
+    "lie_cuda_gdn_serial_guard_enqueue",
+    "lie_cuda_sampling_streams_begin"
+  ],
+  "default_physical_prompt_tokens": 8192,
+  "default_output_tokens": 256,
+  "logical_context": 262144,
+  "kv_bits": 8,
+  "prefill_rows": 2048,
+  "source_sha256": {
+    "tests/cuda_current_state_logits_capture.c": "b353c8b1f0cee506ccb523311f517594e7c0f35b509274fa1514c1a755b545c8",
+    "tools/tensorfold-v061/capture-original-current-state-logits.py": "11cf995262b8d742bebdf1450b35e900df93c1e3a3e7457cbc981dac68f9e41a"
+  },
+  "validation": {
+    "python_cli_help_exit": 0,
+    "c17_syntax_with_cuda_api_stub_exit": 0,
+    "git_diff_check_exit": 0,
+    "cuda_compile_or_link": false,
+    "gpu_model_run": false,
+    "state_or_logit_parity": false,
+    "performance_evidence": false
+  },
+  "historical_capture_sources_modified": false
+}

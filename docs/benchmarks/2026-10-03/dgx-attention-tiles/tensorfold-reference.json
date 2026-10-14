@@ -1,0 +1,337 @@
+{
+  "status": "8K_REFERENCE_EXACT_128K_THERMAL_ABORT",
+  "comparison_8192": {
+    "prompt_tokens": 8192,
+    "prompt_sha256_i32_le": "ff97f0763e54bfb9341f13a3864452f69d51aafa7b4e3f6f2131b780d9c122c7",
+    "http_wall_ns": 4053009735,
+    "usage": {
+      "prompt_tokens": 8192,
+      "completion_tokens": 32,
+      "total_tokens": 8224
+    },
+    "timings": {
+      "prefill_s": 3.1538,
+      "decode_s": 0.8918,
+      "rounds": 31,
+      "drafts": false,
+      "drafted": 0,
+      "accepted": 0,
+      "cached": 0,
+      "min_rows": 1,
+      "token_sha": "dd0d5da06234",
+      "token_ids": [
+        16,
+        11,
+        220,
+        17,
+        11,
+        220,
+        18,
+        11,
+        220,
+        19,
+        11,
+        220,
+        20,
+        11,
+        220,
+        21,
+        11,
+        220,
+        22,
+        11,
+        220,
+        23,
+        11,
+        220,
+        24,
+        11,
+        220,
+        16,
+        15,
+        11,
+        220,
+        16
+      ]
+    },
+    "ids": [
+      16,
+      11,
+      220,
+      17,
+      11,
+      220,
+      18,
+      11,
+      220,
+      19,
+      11,
+      220,
+      20,
+      11,
+      220,
+      21,
+      11,
+      220,
+      22,
+      11,
+      220,
+      23,
+      11,
+      220,
+      24,
+      11,
+      220,
+      16,
+      15,
+      11,
+      220,
+      16
+    ],
+    "ids_evidence": "raw server token IDs",
+    "lie_ids_equal": true
+  },
+  "reference_prefill_tokens_s": 2597.501426850149,
+  "reference_decode_tokens_s": 34.7611572101368,
+  "supervisor_result": {
+    "argv": [
+      "python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-http-reference-r1/reference.py",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-http-reference-r1/data"
+    ],
+    "cwd": "/home/paperboy",
+    "supervisor": {
+      "pid": 117308,
+      "start_ticks": 69914045,
+      "group": 117308,
+      "state": "R"
+    },
+    "started_ns": 1791002591707518010,
+    "memory_budget_mib": 1024,
+    "exclusive_model": false,
+    "scope": "Build or bounded CUDA operators; reference coexistence; NOT PERFORMANCE",
+    "lease": {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+      "device": 66306,
+      "inode": 35395086
+    },
+    "reference_processes": {
+      "114358": 69887139
+    },
+    "sensors": [
+      {
+        "name": "acpitz",
+        "path": "/sys/class/hwmon/hwmon0/temp1_input",
+        "limit_c": 85.0,
+        "label": null
+      },
+      {
+        "name": "acpitz",
+        "path": "/sys/class/hwmon/hwmon0/temp2_input",
+        "limit_c": 85.0,
+        "label": null
+      },
+      {
+        "name": "acpitz",
+        "path": "/sys/class/hwmon/hwmon0/temp3_input",
+        "limit_c": 85.0,
+        "label": null
+      },
+      {
+        "name": "acpitz",
+        "path": "/sys/class/hwmon/hwmon0/temp4_input",
+        "limit_c": 85.0,
+        "label": null
+      },
+      {
+        "name": "acpitz",
+        "path": "/sys/class/hwmon/hwmon0/temp5_input",
+        "limit_c": 85.0,
+        "label": null
+      },
+      {
+        "name": "acpitz",
+        "path": "/sys/class/hwmon/hwmon0/temp6_input",
+        "limit_c": 85.0,
+        "label": null
+      },
+      {
+        "name": "acpitz",
+        "path": "/sys/class/hwmon/hwmon0/temp7_input",
+        "limit_c": 85.0,
+        "label": null
+      },
+      {
+        "name": "nvme",
+        "path": "/sys/class/hwmon/hwmon1/temp1_input",
+        "limit_c": 82.85,
+        "label": "Composite"
+      },
+      {
+        "name": "nvme",
+        "path": "/sys/class/hwmon/hwmon1/temp2_input",
+        "limit_c": 85.0,
+        "label": "Sensor 1"
+      },
+      {
+        "name": "nvme",
+        "path": "/sys/class/hwmon/hwmon1/temp3_input",
+        "limit_c": 85.0,
+        "label": "Sensor 2"
+      }
+    ],
+    "child": {
+      "pid": 117324,
+      "start_ticks": 69914056,
+      "group": 117324,
+      "state": "R"
+    },
+    "exit_code": 125,
+    "child_exit_code": -15,
+    "reason": "Platform thermal limit or invalid reading; Platform thermal limit or invalid reading",
+    "elapsed_s": 47.14715636894107,
+    "child_absent": true,
+    "remaining_owned_identities": [],
+    "ended_ns": 1791002638854649546
+  },
+  "postflight": {
+    "time_ns": 1791002722387508393,
+    "lease": {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+      "device": 66306,
+      "inode": 35395086
+    },
+    "lease_free": true,
+    "owned_processes": [
+      {
+        "pid": 117308,
+        "start_ticks": 69914045,
+        "group": 117308,
+        "state": "R",
+        "absent": true
+      },
+      {
+        "pid": 117324,
+        "start_ticks": 69914056,
+        "group": 117324,
+        "state": "R",
+        "absent": true
+      }
+    ],
+    "reference": {
+      "114358": 69887139
+    },
+    "observation": {
+      "time_ns": 1791002722419902342,
+      "gpu_uuid": "GPU-3c776c03-84d7-ca7e-5851-643dbf837f3c",
+      "gpu_c": 46.0,
+      "gpu_utilization": 0,
+      "temperatures": [
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp1_input",
+          "limit_c": 85.0,
+          "label": null,
+          "value_c": 48.7
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp2_input",
+          "limit_c": 85.0,
+          "label": null,
+          "value_c": 45.5
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp3_input",
+          "limit_c": 85.0,
+          "label": null,
+          "value_c": 45.3
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp4_input",
+          "limit_c": 85.0,
+          "label": null,
+          "value_c": 45.6
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp5_input",
+          "limit_c": 85.0,
+          "label": null,
+          "value_c": 45.8
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp6_input",
+          "limit_c": 85.0,
+          "label": null,
+          "value_c": 48.7
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp7_input",
+          "limit_c": 85.0,
+          "label": null,
+          "value_c": 46.8
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp1_input",
+          "limit_c": 82.85,
+          "label": "Composite",
+          "value_c": 46.85
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp2_input",
+          "limit_c": 85.0,
+          "label": "Sensor 1",
+          "value_c": 49.85
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp3_input",
+          "limit_c": 85.0,
+          "label": "Sensor 2",
+          "value_c": 46.85
+        }
+      ],
+      "clients": [
+        {
+          "pid": 114358,
+          "start_ticks": 69887139,
+          "group": 114358,
+          "state": "S",
+          "memory_mib": "104581",
+          "reference": true,
+          "owned": false
+        }
+      ],
+      "violations": [],
+      "available_bytes": 13258465280
+    }
+  },
+  "health_after_failure": {
+    "time_ns": 1791002718071873532,
+    "health": {
+      "ok": true,
+      "backend": "tensorfold",
+      "busy": false,
+      "requests_running": 0,
+      "prompt_tokens_total": 139264,
+      "completion_tokens_total": 33,
+      "prefill_seconds_total": 60.709441,
+      "context_length": 262144
+    }
+  },
+  "collection": {
+    "files": 18,
+    "archive_sha256": "690ab68aadddc634cdbd3b2762f620b22e437ddc4f657b963e91c20ab31d6dc6"
+  },
+  "gpu_peak_c": 73.0,
+  "platform_peak_c": 85.2,
+  "limits": "ACPI temp1/temp6 reached 85.2 C, policy limit85 C; GPU72 C. HTTP client retired with signal15. 128K has no completed response or comparative rate. Service subsequently healthy/idle; no threshold or configuration changed."
+}

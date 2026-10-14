@@ -1,0 +1,496 @@
+{
+  "schema": "synapse-lie.host-qualification.v1",
+  "classification": "HOST_NOT_INFERENCE",
+  "scope": "C17 owner preparation capability, eventfd retirement, overlap metrics and native monitor compatibility",
+  "created_at_utc": "2026-10-10T15:29:00.379704+00:00",
+  "host": "cachyos-x8664",
+  "base_commit": "9b4ff8e05687bdc6f1c453c3b21a4014574ec14b",
+  "branch": "feature/sampling-penalties",
+  "source_file_sha256": {
+    "CMakeLists.txt": "6d3a71b2dd7ceb460350f9ea490a619f4a264fb1d8d014a1151ba3312c863fd2",
+    "adapters/gufo.cpp": "40962821db3f158fcb077a044287d8f3f9d1819b1b424fccb217a553b405a899",
+    "include/lie/core.h": "959cbb5278a71dc14339bfaf731c98b7822bbdd018a8146c4a67fc7380300fdc",
+    "include/lie/diagnostics.h": "c45c7b0e852eb6732060e94fd8c251ed05e70af31efde89a524d051d1a91783b",
+    "include/lie/preparation.h": "d962044c1b9ea9d474a268a400d27e7752ec557eb1e200325801ac0aa5ef7b14",
+    "include/lie/prometheus.h": "98a397ed55c613f72c54deea0141036b8d2b6eb42b85bc2958b02ce103207a25",
+    "include/lie/throughput.h": "e261c55a4996a69798e39909a9a7e65a0cf53b89475f0c7d7f8224d6e833e9ea",
+    "src/executor_unavailable.c": "41175263e3b17235e284d81911010791061b5fd8f69e4b23df2a3e1b9986b2e4",
+    "src/monitor.c": "1943b3d5159c7fb1a678c7b9a7f97296bd8a7089fe3574286a931b4c228e4452",
+    "src/prometheus.c": "48433461a76df64918424dab53888091f2e497e28a380fe699f8a8e1daae2340",
+    "src/server.c": "cfa3bf519a6bcce0386fdb65e8fed7397ff6b87a8f976a640e131450c5f3fb03",
+    "src/throughput.c": "0348286d1f5d35cb4c10a407deb6f5d34f67439a403792a2989c456a46a35f8f",
+    "src/throughput.h": "2b3d76eca4e762cff8d4fef496545e7500a51f665b5e32b3589823902d85cca9",
+    "src/wire.c": "675f5b277e80e8956d032f08a2a7b2c58fc78fd0c3d0db76bd6de4625828e943",
+    "src/work_clock.c": "ec24227b0cd6f8665292eb20d13a17623d0f0ba63539923c0b846d1b35109765",
+    "src/work_clock.h": "6c3e48e017e2548122f0330e877fcabc97aa06721ba04b556d5cd4d5898d76b5",
+    "src/worker.c": "3bde9f8e0abd12b791b8616b125d276dbc680543aea0e2c8aa55d792b2c68401",
+    "tests/bench_executor.c": "5682cab36195ec2a0a31257f147b8e5e93214da9633ed10b098fe2edae8c0e29",
+    "tests/fake_executor.c": "4c6291a8dead86acdf29b987deebcfedaa4f565f9b979f5d9b7bf0d3f9998772",
+    "tests/preparation_executor.c": "d5ae8560e1b1aea3af9d83186d4ae53b4873f662ff414a35ae2340e575e73e3d",
+    "tests/preparation_fixture.h": "0387e068329bde15c85e033589279355e32f26fd8030a561afb97c2927bd25e7",
+    "tests/sampling_capture_executor.c": "4a03d2668871389728dc308bb86311f7ebd5993ae25f124ba0ae0b0f1258f400",
+    "tests/test_core_preparation.c": "75da406c2153be99f4b46f1a85fce7de20dd86418f38f882a7c3585ef01f0f32",
+    "tests/test_prefill_http.c": "42df98928a34e6fb309ac4c9377c847b2e17bc72df452a46d1362df254fbca26",
+    "tests/test_prometheus.c": "b2c2e8faa245a1cce88817eacb6e476d57301d6cf64d777371e34830993143a8",
+    "tests/test_work_clock.c": "069c9d6d655fdd50d191391a444f7452ac213dc771c829aa6c327944706db9f1",
+    "tools/core-bench.c": "69d5844f37392f6d03d99b5f602950ded7fe0b277ff9833273b4d312dd505b80"
+  },
+  "build": {
+    "core": "C17 Debug, -Wall -Wextra -Wpedantic -Werror",
+    "sanitizers": "ASan/UBSan with detect_leaks=1 and halt_on_error=1; unsandboxed local tests",
+    "flags_file_sha256": "edb7ad60e66e344224bebf587fe94e1d252357a262996df37399f482660c4660",
+    "gpu_masked": true,
+    "parallel_jobs": 2,
+    "cpp_check": "Host syntax only, independent Gufo f783fedb headers; no HIP link or GPU build"
+  },
+  "commands": [
+    {
+      "name": "build-01",
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties",
+        "--target",
+        "test-core-preparation",
+        "test-worker-timings",
+        "test-work-clock",
+        "test-throughput",
+        "test-worker-contract",
+        "test-core-events",
+        "test-core-ssd",
+        "test-core-dispatch",
+        "test-chat",
+        "test-synthetic-server",
+        "test-lie-bench",
+        "--parallel",
+        "2"
+      ],
+      "exit_code": 2,
+      "child_exit_code": 2,
+      "elapsed_s": 6.108539856038988,
+      "reason": null,
+      "artifacts": {
+        "evidence/core-preparation-host-20261010/build-01/command.log": "62912fecabc4eeff6e63548c79509feb56f06747bb04f6d0ba19896d6f513981",
+        "evidence/core-preparation-host-20261010/build-01/plan.json": "0de9dfd91fe7d230eb0fd301b9be70624695b9ca27870e331f6b3869496df6ae",
+        "evidence/core-preparation-host-20261010/build-01/result.json": "e6868beffee6a97f8624fb56e4cfd4115dd143e47913ad6c9ebb75e2ee992e9c",
+        "evidence/core-preparation-host-20261010/build-01/temperatures.jsonl": "cb3ee663c1afa0187445c47d9b510dabc06275339cbd239dd650aa5b965c57e5"
+      }
+    },
+    {
+      "name": "build-02",
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties",
+        "--target",
+        "test-core-preparation",
+        "test-worker-timings",
+        "test-work-clock",
+        "test-throughput",
+        "test-worker-contract",
+        "test-core-events",
+        "test-core-ssd",
+        "test-core-dispatch",
+        "test-chat",
+        "test-synthetic-server",
+        "test-synthetic-lie-bench",
+        "test-diagnostics-http",
+        "test-openai-http",
+        "--parallel",
+        "2"
+      ],
+      "exit_code": 2,
+      "child_exit_code": 2,
+      "elapsed_s": 6.204071540385485,
+      "reason": null,
+      "artifacts": {
+        "evidence/core-preparation-host-20261010/build-02/command.log": "ec8fa1e85fcf9afb0a1f45d117dc078a57ad3bc1d27a0fefd5feeffd8067fcf8",
+        "evidence/core-preparation-host-20261010/build-02/plan.json": "4c9eb9b93f4b5e49eb86aacf6a41af795d46ed63d1aa652ffda8650e8956ed69",
+        "evidence/core-preparation-host-20261010/build-02/result.json": "1ed306671bd04aac3a6df97ddba9c0f814e7f49748401d1077306d3c53b6d414",
+        "evidence/core-preparation-host-20261010/build-02/temperatures.jsonl": "46f7da569c477caf41fe4ad14036a2d643fe62410b5cf7da36332c574c443f09"
+      }
+    },
+    {
+      "name": "build-03",
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties",
+        "--target",
+        "test-core-preparation",
+        "test-worker-timings",
+        "test-work-clock",
+        "test-throughput",
+        "test-worker-contract",
+        "test-core-events",
+        "test-core-ssd",
+        "test-core-dispatch",
+        "test-chat",
+        "test-synthetic-server",
+        "test-synthetic-lie-bench",
+        "test-prefill-http",
+        "synapse-lie-monitor",
+        "test-openai-http",
+        "--parallel",
+        "2"
+      ],
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "elapsed_s": 2.175394671037793,
+      "reason": null,
+      "artifacts": {
+        "evidence/core-preparation-host-20261010/build-03/command.log": "8541317ec78f90c0f9456d5ee33697d691214587f54f0dba72e77b8cd3fc3571",
+        "evidence/core-preparation-host-20261010/build-03/plan.json": "3f419050b5fd15b1824156ea54c2caf6e0ed34f02344dfa1ebd4b1c123ac0a53",
+        "evidence/core-preparation-host-20261010/build-03/result.json": "60258928b04ca89ef0456780a8276cb2b4e30fa06605f286e3923e6b36416615",
+        "evidence/core-preparation-host-20261010/build-03/temperatures.jsonl": "5adcc11232c987f4b87a063c8e7dd776547c2440954915a300279c7804acfd28"
+      }
+    },
+    {
+      "name": "build-04",
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties",
+        "--target",
+        "test-core-preparation",
+        "test-worker-timings",
+        "test-work-clock",
+        "test-throughput",
+        "test-worker-contract",
+        "test-core-events",
+        "test-core-ssd",
+        "test-core-dispatch",
+        "test-chat",
+        "test-synthetic-server",
+        "test-synthetic-lie-bench",
+        "test-prefill-http",
+        "synapse-lie-monitor",
+        "test-openai-http",
+        "--parallel",
+        "2"
+      ],
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "elapsed_s": 4.219449482858181,
+      "reason": null,
+      "artifacts": {
+        "evidence/core-preparation-host-20261010/build-04/command.log": "2c79f2fcf12c8f9d1eb0b97f07937f8f516466fcb07ef81e83ff10cd4c3fb86e",
+        "evidence/core-preparation-host-20261010/build-04/plan.json": "a714a798b8063f51e0e8274dac416197f26b1d9a27fdf7f782e96f733cc2445b",
+        "evidence/core-preparation-host-20261010/build-04/result.json": "661b113194d91979941e7638d47bb187e07d0978b4c99c6a090b131e075d1d84",
+        "evidence/core-preparation-host-20261010/build-04/temperatures.jsonl": "538f064564339bf912e2b026196329b83509cd11a7c05dee09f456e3b4f3dd33"
+      }
+    },
+    {
+      "name": "build-05",
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties",
+        "--target",
+        "test-core-preparation",
+        "test-worker-timings",
+        "test-work-clock",
+        "test-throughput",
+        "test-worker-contract",
+        "test-core-events",
+        "test-core-ssd",
+        "test-core-dispatch",
+        "test-chat",
+        "test-synthetic-server",
+        "test-synthetic-lie-bench",
+        "test-prefill-http",
+        "synapse-lie-monitor",
+        "test-openai-http",
+        "test-prometheus",
+        "--parallel",
+        "2"
+      ],
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "elapsed_s": 4.19448284432292,
+      "reason": null,
+      "artifacts": {
+        "evidence/core-preparation-host-20261010/build-05/command.log": "82251b2cbd85ca057604c81f08b990af6cc0f1062af02d2bf1b9278cc4d6add4",
+        "evidence/core-preparation-host-20261010/build-05/plan.json": "792a0d35bc998104dd2e269c2c92ea1f992c25962df0d2ac7b1a077d1ae4d26e",
+        "evidence/core-preparation-host-20261010/build-05/result.json": "00971e39404b5b325032abf5477f6ee35754669526ee09425694d635d50625e0",
+        "evidence/core-preparation-host-20261010/build-05/temperatures.jsonl": "8526d11ade37d12639e0c2c9224e0316cb5502daa0fcf9d1626c36b5e7ba028f"
+      }
+    },
+    {
+      "name": "build-http-01",
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties",
+        "--target",
+        "test-prefill-http",
+        "--parallel",
+        "2"
+      ],
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "elapsed_s": 1.1163328662514687,
+      "reason": null,
+      "artifacts": {
+        "evidence/core-preparation-host-20261010/build-http-01/command.log": "954a3742ea04dfe9f6a768af43d96d8e8b3b7a7c9d7c6c4f98540fda3c684e1c",
+        "evidence/core-preparation-host-20261010/build-http-01/plan.json": "bc0fd09c01974837c4a12f09da799d26de5270c271e4096c4ba551451c1b79f6",
+        "evidence/core-preparation-host-20261010/build-http-01/result.json": "b2fe06867fba4d78f19bbdf6c35a535e4376154a13349ad6f78a0b5ed1e4bdf9",
+        "evidence/core-preparation-host-20261010/build-http-01/temperatures.jsonl": "c8addabddf3384c5939795bd8252311874aeca064da30a924d272e7e79b91b98"
+      }
+    },
+    {
+      "name": "build-monitor-01",
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties",
+        "--target",
+        "test-prometheus",
+        "test-prefill-http",
+        "synapse-lie-monitor",
+        "--parallel",
+        "2"
+      ],
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "elapsed_s": 1.1164065934717655,
+      "reason": null,
+      "artifacts": {
+        "evidence/core-preparation-host-20261010/build-monitor-01/command.log": "01488fa0bb255d8ae9e4f8bd3befe059a30e54bda2a6ceb4fd7df9c0108eb673",
+        "evidence/core-preparation-host-20261010/build-monitor-01/plan.json": "3f314336f192729e79dcd3fb103896d5aab4819dc8d1167eca2760bba7bba7b2",
+        "evidence/core-preparation-host-20261010/build-monitor-01/result.json": "f70a2d255893f93294478486ade736b9dee92d27daee80c46ae71c31b2912f1b",
+        "evidence/core-preparation-host-20261010/build-monitor-01/temperatures.jsonl": "3382dd95c1ba5d791d1bb4d9907e3e84b02181984d926c1bbfb2dcbc4d32d70d"
+      }
+    },
+    {
+      "name": "configure-01",
+      "argv": [
+        "cmake",
+        "-S",
+        ".",
+        "-B",
+        "build-penalties"
+      ],
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "elapsed_s": 5.268096365965903,
+      "reason": null,
+      "artifacts": {
+        "evidence/core-preparation-host-20261010/configure-01/command.log": "6c00a0c97ed5c9e57d08519d5c060770ad8d7ef1e3e661b26d964aaab32b7f5e",
+        "evidence/core-preparation-host-20261010/configure-01/plan.json": "f3d24881d2def08c38d792750767562adcc71e2ca13f80b7956ee20fcfbaafd3",
+        "evidence/core-preparation-host-20261010/configure-01/result.json": "26365a2e5d8e657db513c92b1e8c2251e82539e949a4d0442238916fc67b9de3",
+        "evidence/core-preparation-host-20261010/configure-01/temperatures.jsonl": "e271e34e08974d314a5bd72514fb84cde0f81e0a9ce0b375c0d44137a2b2d7c6"
+      }
+    },
+    {
+      "name": "header-01",
+      "argv": [
+        "c++",
+        "-std=c++20",
+        "-fsyntax-only",
+        "-DLIE_GUFO_ADAPTER_OPT_IN=1",
+        "-Iinclude",
+        "-I.deps/gufo-f783fedb",
+        "adapters/gufo.cpp"
+      ],
+      "exit_code": 1,
+      "child_exit_code": 1,
+      "elapsed_s": 1.1304628336802125,
+      "reason": null,
+      "artifacts": {
+        "evidence/core-preparation-host-20261010/header-01/command.log": "72c887cafb239be666c0943e711c1aa2fa6851620f8d9e42560a85bf4bd2ef60",
+        "evidence/core-preparation-host-20261010/header-01/plan.json": "38ae37103bdb91a0dc7ad65e58949190a70d4089306c44f531ccb316c6814897",
+        "evidence/core-preparation-host-20261010/header-01/result.json": "ff3c9e07dc668b9962b0571a2e19af54eb1d5d9ace4af6d8541c0513403e4db0",
+        "evidence/core-preparation-host-20261010/header-01/temperatures.jsonl": "739cf59220b4302870a26f63fdea5186279940f2b470abe8928156dd4786c604"
+      }
+    },
+    {
+      "name": "header-02",
+      "argv": [
+        "c++",
+        "-std=c++20",
+        "-fsyntax-only",
+        "-DLIE_GUFO_ADAPTER_OPT_IN=1",
+        "-DLIE_MTP=1",
+        "-DLIE_VISION=1",
+        "-Iinclude",
+        "-I.deps/gufo-f783fedb",
+        "adapters/gufo.cpp"
+      ],
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "elapsed_s": 1.213291121646762,
+      "reason": null,
+      "artifacts": {
+        "evidence/core-preparation-host-20261010/header-02/command.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "evidence/core-preparation-host-20261010/header-02/plan.json": "44b7db23794473cf7d27615cfecc56e2b15cbd54254add183a682f0474a53e18",
+        "evidence/core-preparation-host-20261010/header-02/result.json": "792246e5ae695ab7e90d837c80ca2d94e7d5155c72b609a31c89254f1b549ddb",
+        "evidence/core-preparation-host-20261010/header-02/temperatures.jsonl": "10bc23973a034357a0e6841bd4c8e30c2440f930f138552786c788ced3c9da72"
+      }
+    },
+    {
+      "name": "test-01",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build-penalties",
+        "--output-on-failure",
+        "-R",
+        "^(core-preparation-reactive|worker-timing-contract|core-overlapping-work-clock|core-throughput-contract|worker-executor-contract|core-semantic-events|core-attention-dispatch-publication|chat-parser-wire)$"
+      ],
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "elapsed_s": 7.1389762088656425,
+      "reason": null,
+      "artifacts": {
+        "evidence/core-preparation-host-20261010/test-01/command.log": "38e75a49406ee86265b3c6a7d3d10069f41499b847d8c8eea280574b7fc58c33",
+        "evidence/core-preparation-host-20261010/test-01/plan.json": "28839ffe9a24742ba13d88301451ea25500dffc21c2d99066d1b9532ad951ce7",
+        "evidence/core-preparation-host-20261010/test-01/result.json": "9a21588aa80600f504de991f3ed325152d20b31da43700c88f75a6cf54573096",
+        "evidence/core-preparation-host-20261010/test-01/temperatures.jsonl": "bf5845f79bafa7027a1127cb65434e2747eae3bb5276e7d85368d31c2ba4d935"
+      }
+    },
+    {
+      "name": "test-02",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build-penalties",
+        "--output-on-failure",
+        "-R",
+        "^(core-preparation-reactive|worker-timing-contract|core-overlapping-work-clock|core-throughput-contract|worker-executor-contract|core-semantic-events|core-attention-dispatch-publication|chat-parser-wire|core-ssd-reactive|prefill-http-runtime|openai-generation-state-http)$"
+      ],
+      "exit_code": 8,
+      "child_exit_code": 8,
+      "elapsed_s": 14.751071743667126,
+      "reason": null,
+      "artifacts": {
+        "evidence/core-preparation-host-20261010/test-02/command.log": "53a9f85ffff206c5741dd12f8035d3a5858e6c2d0018d2f7d14ee5f4448ac7aa",
+        "evidence/core-preparation-host-20261010/test-02/plan.json": "5e26da4d9494d0351951bbfbfa1611cd3d96288ee29532094d68a826370a3baf",
+        "evidence/core-preparation-host-20261010/test-02/result.json": "883f80db009c6c2dbd5461e570aede2859f02d3993304159ca9ee3ec09ae47f1",
+        "evidence/core-preparation-host-20261010/test-02/temperatures.jsonl": "e13f1f22975a6cc1e26ec6db19c9f34fab1fa9eee6e2941888cbca33aae2c4d2"
+      }
+    },
+    {
+      "name": "test-03",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build-penalties",
+        "--output-on-failure",
+        "-R",
+        "^(core-preparation-reactive|worker-timing-contract|core-overlapping-work-clock|core-throughput-contract|worker-executor-contract|core-semantic-events|core-attention-dispatch-publication|chat-parser-wire|core-ssd-reactive|prefill-http-runtime|openai-generation-state-http)$"
+      ],
+      "exit_code": 8,
+      "child_exit_code": 8,
+      "elapsed_s": 15.777110529132187,
+      "reason": null,
+      "artifacts": {
+        "evidence/core-preparation-host-20261010/test-03/command.log": "65fa415436b648e12f60f372e1cb0a27f96d72ef9e48714adfb0deba2cec059f",
+        "evidence/core-preparation-host-20261010/test-03/plan.json": "c8743070dfe1452d486b69296c1eb158bd905a31c03fffb832e586a13ec34906",
+        "evidence/core-preparation-host-20261010/test-03/result.json": "97ee92134e81915241c9c9cdcda7ab545e17638adc61c3b6bfa2a39f6af39b8b",
+        "evidence/core-preparation-host-20261010/test-03/temperatures.jsonl": "6e185fa11b8a9f170a8b2bc37a48659560a4ecd7e9d34b3c22898aa363eddc02"
+      }
+    },
+    {
+      "name": "test-final",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build-penalties",
+        "--output-on-failure",
+        "-R",
+        "^(core-preparation-reactive|worker-timing-contract|core-overlapping-work-clock|core-throughput-contract|worker-executor-contract|core-semantic-events|core-attention-dispatch-publication|chat-parser-wire|core-ssd-reactive|prefill-http-runtime|openai-generation-state-http|monitor-parser)$"
+      ],
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "elapsed_s": 15.715440473519266,
+      "reason": null,
+      "artifacts": {
+        "evidence/core-preparation-host-20261010/test-final/command.log": "c1f4cff0bd8295c2a515213e0abcfae7bfa74b78c076ae42061fe62dd23057c2",
+        "evidence/core-preparation-host-20261010/test-final/plan.json": "7942e019590d50e0bb3afecbe01390fee594b7ea351e53bad478e32f5ed3f544",
+        "evidence/core-preparation-host-20261010/test-final/result.json": "75eb6d16cc2d0c04293bbae084eddc7a687e9ba39da2c884443747fd3c676140",
+        "evidence/core-preparation-host-20261010/test-final/temperatures.jsonl": "995d0c26fa9822b7e8efaf5c86863df93c35c6b3f204eeee01b1d5318f5a5b49"
+      }
+    },
+    {
+      "name": "test-http-01",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build-penalties",
+        "--output-on-failure",
+        "-R",
+        "^prefill-http-runtime$"
+      ],
+      "exit_code": 8,
+      "child_exit_code": 8,
+      "elapsed_s": 1.118511226028204,
+      "reason": null,
+      "artifacts": {
+        "evidence/core-preparation-host-20261010/test-http-01/command.log": "e6d2e45ac2b6f1cb289e0b5cbfceb1c00706dd0dac76ce66a5cfb2070e5b5c28",
+        "evidence/core-preparation-host-20261010/test-http-01/plan.json": "1b2e60b441b6f8772fa648d08e042d1abc57218d3a70b5dac27975dd1b5842a4",
+        "evidence/core-preparation-host-20261010/test-http-01/result.json": "4a6041e209b37de7e5cd2fc417ae94fdedc6a469a7b3c1a85d57b1d20f12ac6b",
+        "evidence/core-preparation-host-20261010/test-http-01/temperatures.jsonl": "0bd7ef17e5da3177f1b11ad2b175c8eece19c1d3842757733b897e67f4ee00fa"
+      }
+    },
+    {
+      "name": "test-monitor-01",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build-penalties",
+        "--output-on-failure",
+        "-R",
+        "^(prefill-http-runtime|monitor-parser)$"
+      ],
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "elapsed_s": 1.1245994810014963,
+      "reason": null,
+      "artifacts": {
+        "evidence/core-preparation-host-20261010/test-monitor-01/command.log": "297302043188e2d22897befa1e50a2159536cb1b31bd290d0663ab846b1839e4",
+        "evidence/core-preparation-host-20261010/test-monitor-01/plan.json": "297d7544b1c81d26ea9b1d31fcc1f1a34e2c2642887fa9bc5f3dfebd64f7f7f9",
+        "evidence/core-preparation-host-20261010/test-monitor-01/result.json": "584fe1b8075da53bb0b4e21457a774a7abdf0ce2f052e42025e9369904863798",
+        "evidence/core-preparation-host-20261010/test-monitor-01/temperatures.jsonl": "233d61883b206e5ba7698c407e7606fbaccaad2d3f96319a8ee26e9bd53f85c1"
+      }
+    }
+  ],
+  "retained_failures": {
+    "build-01": "Requested nonexistent test-lie-bench target after preceding targets built; corrected target list.",
+    "build-02": "Requested nonexistent test-diagnostics-http target; actual HTTP control is test-prefill-http.",
+    "header-01": "Direct syntax command lacked LIE_MTP/LIE_VISION definitions normally supplied by CMake; corrected in header-02.",
+    "test-02": "HTTP scrape rejected: new preparation gauges were not initialized without a model; fixed. Existing latest-loop NaN validation also required correction.",
+    "test-03": "HTTP scrape still rejected after initialization fix; retained parser did not accept intentional unavailable loop gauges.",
+    "test-http-01": "Retains exact synthetic scrape proving the three latest-loop NaN gauges. Monitor also had obsolete 32-family bound and missing counter classifications; fixed without general NaN acceptance."
+  },
+  "validated": [
+    "Existing owner event loop waits on provider completion; no per-request thread and no polling spin in held fixture.",
+    "C2 peer prefill/decode progresses while another preparation waits, under both fair and sweep policies.",
+    "Controlled-clock C4 overlap counts union once; job elapsed sums differ intentionally from canonical phase time.",
+    "Capacity refusal, immutable per-job chunk across default changes, exact prefix/frontier binding and stale-plan refusal.",
+    "Cancellation retires sequence/input before independent pending I/O; shutdown waits for actual completion.",
+    "Late discarded-read failure remains visible; last completed checkpoint still captured during shutdown.",
+    "Legacy synchronous timing, shared semantic events, SSD lifetime and OpenAI HTTP controls remain passing.",
+    "API/stdout/Prometheus rate parity and live native monitor check; strict positive/negative optional-gauge parser controls."
+  ],
+  "thermal": {
+    "cpu_guard_c": 100,
+    "peak_observed_cpu_c": 76.25,
+    "gpu_observe_only": true,
+    "tuning": false
+  },
+  "limits": [
+    "Synthetic completion and fake executor only: no original-weight inference, model quality, performance or numerical C2/C4 parity claim.",
+    "Gufo preparation capability remains unsupported; binding retained rows/generation identity and per-read/byte accounting is pending.",
+    "Current-chunk preparation lifecycle only; next-chunk lookahead and asynchronous GPU completion remain pending.",
+    "Prepared rates are unavailable while an overlapping cohort remains active; cohorts can span multiple jobs. Serial diagnostics remain separate.",
+    "No Terminal Bench change/restart, .157 use, model access/hash/conversion, remote build, install, tuning, merge or push.",
+    "R9 headless-terminal timeout cause remains unproved; these host changes are not a demonstrated remediation for it."
+  ],
+  "result": {
+    "pass": true,
+    "focused_ctest_passed": 12,
+    "gpu_run": false,
+    "terminal_bench_run": false
+  }
+}

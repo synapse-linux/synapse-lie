@@ -358,7 +358,7 @@ int main(int argc, char **argv) {
       json_object_put(q);
       const char *inputs[] = {
           "TOOL-TRUNCATED", "TOOL-UNKNOWN", "TOOL-DUPLICATE", "TOOL-JSON-BAD",
-          "TOOL",           "TOOL",         "normal",         "TOOL-TWICE"};
+          "TOOL",           "TOOL",         "TOOL-ABSENT",    "TOOL-TWICE"};
       for (unsigned bad = 0; bad < 8; ++bad) {
         q = request(responses, stream, inputs[bad], bad == 4 ? 40 : 512,
                     bad == 5   ? "none"

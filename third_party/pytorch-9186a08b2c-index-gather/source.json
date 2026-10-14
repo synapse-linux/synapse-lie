@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "upstream": "pytorch/pytorch",
+  "commit": "9186a08b2c12b534aa935ca92e3f94834939c06a",
+  "created_utc": "2026-10-07T08:26:22.717233+00:00",
+  "scope": "Official vectorized gather source; no compiled runtime dependency",
+  "files": {
+    "LICENSE": {
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/LICENSE",
+      "bytes": 3464,
+      "sha256": "bd018feef8825e88181c84eb7e3aa4eafb8f08a20d9fd6ef948569610c4a3e43"
+    },
+    "aten/src/ATen/native/cuda/IndexKernelUtils.cu": {
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/native/cuda/IndexKernelUtils.cu",
+      "bytes": 8060,
+      "sha256": "4c44748f0bbb4bab6445f19a9d84879662dd6720a72cf697f3bc7e67d1335f5e"
+    }
+  },
+  "complete": true,
+  "errors": []
+}

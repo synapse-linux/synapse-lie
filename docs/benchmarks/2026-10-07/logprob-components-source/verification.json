@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "created_utc": "2026-10-07T07:07:22.722267+00:00",
+  "source_parent": "0085381c38645f2a7cc5958e46ce3cc71141f482",
+  "branch": "feature/dgx-spark",
+  "status": "functional-components-source-wip-unqualified",
+  "scope": [
+    "original signed-I64 top-k radix conversion/eight passes and typed numerical bindings",
+    "original I64 small/medium/backup SDK sort and existing-ID gather/copy ordering",
+    "shared bounded C17 original absolute-position probability collector",
+    "finite/strict alternative/replay/emitted semantics and sequential partial effects",
+    "provider holds and inert legacy HOST fixture link endpoints"
+  ],
+  "source_archive": "evidence/logprob-components-dev-r1/source-checkpoint-r1/manifest.json",
+  "source_archive_files": 32,
+  "source_provenance": "kernels/cuda/logprob_i64_source.json",
+  "commands": [
+    {
+      "record": "evidence/logprob-components-dev-r1/provenance-source-r1.command.json",
+      "actual_exit_code": 0,
+      "scope": "retained source/selected-trait identity audit only"
+    },
+    {
+      "record": "evidence/logprob-components-dev-r1/source-format-r1.command.json",
+      "actual_exit_code": 0,
+      "scope": "source whitespace only"
+    },
+    {
+      "record": "evidence/logprob-components-dev-r1/archive-source-r1.command.json",
+      "actual_exit_code": 0,
+      "scope": "persistent source archive only"
+    }
+  ],
+  "failures": "evidence/logprob-components-dev-r1/source-read-failures-r1.json",
+  "compiled": false,
+  "tests_run": false,
+  "sanitizers_run": false,
+  "cuda_sdk_build": false,
+  "new_integer_test_cases_prepared": false,
+  "legacy_fixture_link_endpoints_updated": true,
+  "collector_selected_by_inference": false,
+  "complete_logprob_gpu_capture_provider": false,
+  "device_integer_order_accepted": false,
+  "raw_triton_lse_accepted": false,
+  "model_state_logit_token_accepted": false,
+  "fault_pressure_accepted": false,
+  "native_memory_fit_accepted": false,
+  "performance_accepted": false,
+  "original_pinned_numerical_bodies_modified": false,
+  "typed_cuda_bindings_changed": true,
+  "upstream_fetched": false,
+  "model_hash_conversion_download": false,
+  "sequencing": "Complete remaining functional blocks, grouped coherent build/control/lifetime/metric/sanitizer checks, integrated original-weight GPU, matched repeated performance, Terminal Bench last.",
+  "remaining": [
+    "complete original raw logprob LSE/key/gather producer and three HOST frontiers before commit",
+    "concrete grammar provider and pre-forward constraint.window/decode masking",
+    "single-engine/unmapped/configurable-head branches",
+    "grouped checks for all new and preceding unqualified functional sources",
+    "coherent installed SDK/vendor/link rebuild including integer templates and lie_probabilities",
+    "integrated original-weight State/logit/token/fault/pressure/native-fit acceptance",
+    "matched repeated original/native startup/warmup/performance; Terminal Bench last"
+  ],
+  "own_remote_state": {
+    "jobs": [],
+    "builds": [],
+    "clients": [],
+    "live_handles": [],
+    "leases": [],
+    "windows": [],
+    "waiters": [],
+    "reservations": []
+  },
+  "peer_state_observed": "Root r47 .161 verified release07:04:06UTC is peer-owned evidence, not admission/grant for this worktree.",
+  "notes": [
+    "No build/test/sanitizer/benchmark campaign in this block.",
+    "Concrete collector and integer binding source does not imply a complete inference logprob provider.",
+    "I64 entry family establishes scalar type; eight-byte ABI geometry alone does not distinguish F64.",
+    "Original raw Triton tree must not be replaced by main-sampling reduction.",
+    "All frozen vendor source/license bytes and pinned numerical definitions remain unchanged.",
+    "Receipt follows the32-file archive and is not self-hashed within it."
+  ]
+}

@@ -1,6 +1,182 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Core-19 failure analysis
 
+## Original Mini r9: headless-terminal agent deadline — October 10
+
+The unchanged r9 suite stops after eight passes and one failed task; ten tasks
+remain unattempted. `headless-terminal` runs from 11:05:52.655559 to
+14:07:42.211980 UTC. Its agent reaches Harbor's unchanged 10,800-second
+deadline; the task reward is zero. The traceback cancels an outstanding model
+request and is not evidence of an HTTP transport failure by itself. The harness
+command exits zero while the window correctly records the failed task and
+exits one. Independent review and strong closure are complete; no restart.
+
+The native trajectory retains 110 steps and 256,298 completion tokens. The
+first stuck observation follows step 10's **27,343-byte heredoc**. Its closing
+delimiter is present. The parsed argument contains 564 LF characters and no
+other control characters; its four `\x13` occurrences are literal escape text,
+not XOFF bytes. The assistant history echoed into the next HTTP request matches
+the trajectory's command byte for byte. The agent's subsequent XOFF explanation
+is therefore unsupported by the retained payload. Actual control characters
+appear later during its unsuccessful recovery attempts.
+
+The frozen installed Harbor code routes this oversized argument through
+`tmux paste-buffer`. A local recorder running only its inspected routing and
+construction methods retains the exact bytes through base64. It executes no
+shell or generated command. Both inspected source hashes still match the run
+manifest; this is not an independent upstream package provenance check.
+**91 observations repeat the same terminal screen.** The verifier eventually
+reports an unimportable `headless_terminal` module in all seven checks.
+
+The subsequent [local transport replay](validation/headless-recorder-local-2026-10-10.json)
+reproduces a recorder deadlock with the same heredoc. It uses private tmux 3.5a
+and official, unmodified asciinema sources; only the destination filename is
+relocated. The quoted body is written as data and never executed.
+
+| Recorder | Exact 27,294-byte body received | Terminal responds after Ctrl-C |
+| --- | --- | --- |
+| None | Yes | Yes |
+| asciinema 2.2.0 | No | No |
+| asciinema 2.4.0 | Yes | Yes |
+
+Asciinema 2.2.0 can block writing pasted input while the child blocks writing
+echoed output. Upstream [PR 556](https://github.com/asciinema/asciinema/pull/556)
+fixes this mutual PTY blockage; [PR 569](https://github.com/asciinema/asciinema/pull/569)
+handles a subsequent nonblocking-write race. Original r9 logs confirm that
+recording started after an apt installation in a Bookworm task image.
+[Bookworm supplies 2.2.0](https://packages.debian.org/bookworm/asciinema), but
+r9 did not retain the installed version: attribution to that exact historical
+binary remains an inference. The local reproduction and its paired controls
+are direct evidence. All private processes and sockets were retired.
+
+The prepared [Harbor profile](../../config/core19-headless-no-recording.json)
+sets its existing `record_terminal_session=false` option. This removes the
+recorder and its installation from this path; pane logs and the native agent
+trajectory remain available. Model kwargs, summarization, command delivery,
+deadlines, task and verifier are preserved. The profile relocates only job
+output and the pinned task source. Mini's pinned CLI has no agent-kwargs
+passthrough, so this profile is consumed by the **original Harbor** command
+`harbor run --config PROFILE --yes`, under a newly admitted supervisor.
+It must be labeled as a recorder-disabled profile, not as the identical r9
+configuration. No new task run or score is claimed. No dependency was installed
+or benchmark source patched. Re-enabling recording requires a separately
+qualified fixed recorder; neither command truncation nor task-specific prompts
+are a remedy. Token penalties do not detect repeated tool observations.
+
+Core counters show 69,511 new PP tokens in 72.029 seconds and 260,626 TG tokens
+in 9,471.273 seconds. The 4,328-token difference from native completion usage
+matches the final cancelled, still-open reasoning response. These durations
+are separate completed-call observations, not the task wall time. The decode
+ledger ends with one failed/cancelled call and is invalid for its published
+lifetime rate; a raw token/duration ratio is diagnostic only. Prometheus and
+core counters agree. Six additional thought-only empty completions and three
+loop log records also remain in this task's evidence. The final cancellation is
+the only recorded failed decode; it does not establish a preceding executor
+fault. End-to-end verification of the recorder-disabled profile remains open.
+
+Sources retained locally under
+`evidence/halo-original-core19-q2-full-20261010-r9/`: independent review,
+`collected/q2/task-metrics/headless-terminal-audit.json`, the original task
+`result.json` and `agent/trajectory.json`. This frozen runtime is `c9f686f7`;
+later host-only changes are not tested by this run.
+
+## Local source audit: tool constraints — October 10
+
+The core previously attached tool constraints when a selected tool was strict;
+required/named non-strict calls depended on final output validation. The local
+format-selection change now attaches their envelope/name constraints before
+generation. Renderer and sampler share the same native/JSON decision. CPU
+controls cover actual token masking plus required/named core dispatch; no
+Terminal Bench task or harness is changed by this repair.
+
+A separate CPU diagnostic confirms an existing limitation: a strict JSON
+schema with a string constant `\u0000` compiles and accepts that escaped value,
+but the semantic output parser rejects its decoded NUL. Its output is retained
+in `evidence/gufo-native-tools-20261010/format-nul-diagnosis01/command.log`.
+Exit 0 confirms the discrepancy at that checkpoint. Raw native parameters
+reject NUL consistently. A later
+[host-qualified admission guard](validation/schema-nul-admission-host-2026-10-10.json)
+now refuses schemas containing decoded U+0000 before queue/format selection;
+literal backslash text remains supported. No strict schema is rewritten.
+This fixes known unrepresentable literals, not the full JSON/history domain:
+generic string schemas still permit U+0000, so length-aware output, history and
+transport representation remain open. There is no evidence connecting this
+diagnostic to an observed Core-19 failure.
+
+The [host receipt](validation/native-tool-format-host-2026-10-10.json) records
+the fixes, diagnostic, initial failures and uncompleted original-model gates.
+
+## Reasoning-close repair and remaining empty replies — October 10
+
+The `.157` correction replay qualifies source `c9f686f7` in
+`feature/sampling-penalties`, with original Q2 weights, C1, greedy AR and cache
+disabled for HTTP. The same captured request bodies and physical input IDs
+reach both binaries. This is a diagnostic replay, not a Terminal Bench score.
+
+| Long replay | Output tokens | Finish | Retained Harbor parser | Exact repeated periods |
+| --- | ---: | --- | --- | --- |
+| Old r8 server | 10,240 | Length limit | No JSON object | 78, 171 and 115 tokens; final 115-token run has 13 copies |
+| Complete reasoning close | 8,646 | Stop | Three commands; Markdown fence warnings | 78 and 171 tokens during reasoning |
+| Complete close plus optional DRY | 8,570 | Stop | Three commands; no warnings | None at detector thresholds |
+
+Neutral outputs are identical through token 8188 (zero-based); the first
+difference is the forced close. The new core accepts the complete physical
+sequence `[198, 248069, 271]` for `\n</think>\n\n`. This prevents the observed
+post-close repetition in this replay. DRY uses multiplier 1, base 1.75, allowed
+length 128, history 4096 and no sequence breakers. It is soft suppression and
+remains optional: reasoning still reaches its ceiling. Observed decode is
+27.97 token/s neutral and 27.51 with DRY in this single ordered pair; task
+quality and a repeatable cost estimate remain unassessed. No generated command
+is executed by the offline parser check.
+
+SQLite remains a distinct issue. The later
+[four-arm EOS diagnostic](validation/q2-eos-frontier-gpu-2026-10-10.json)
+varies token spelling and prefill boundary separately using unchanged c9f
+numerical libraries on `.157`. Chunk capacity is 2048 throughout.
+
+| Physical input | Intermediate boundary | First greedy token | Result |
+| --- | ---: | ---: | --- |
+| Saved 9765 IDs | 9475 | EOS 248044 | Immediate empty stop |
+| Same saved IDs | Full frontier | 760 | Nonempty 16-token prefix |
+| Canonical 9753 IDs | 9475 | 20043 | Nonempty 16-token prefix |
+| Same canonical IDs | Full frontier | 760 | Nonempty 16-token prefix |
+
+All three fresh/restored/capture-only pairs have exact full logits and tokens
+at matched frontiers in each arm. EOS is observed, never inferred from an empty
+array or masked. The saved full frontier selects token 760 at logit 17.8694,
+above EOS at 16.5804. Splitting at 9475 instead selects EOS at 17.7627, above
+token 760 at 16.2838. Thus prefill partition changes the numerical result before
+sampling; this evidence does not identify a faulty kernel or prove KV corruption.
+Canonicalization alone is not established as a repair, and compatible generated
+BPE history must not be discarded without qualification.
+
+The two spellings decode to exactly the same rendered bytes; their first
+difference is at index 844, where two separate newlines correspond to one
+combined newline token. Full task output and other generated cache histories
+remain unqualified. The earlier short SQLite HTTP controls truncated JSON at a
+deliberately reduced 256-token cap; neither those controls nor the new 16-token
+diagnostic qualifies Mini's 16,384-token answer contract. The four diagnostic
+commands, independent review, strong closure and three notices are complete.
+
+The [activation localization](validation/q2-eos-activations-gpu-2026-10-10.json)
+uses the retained observer ABI without changing numerical libraries. All
+attention and FFN rows for layers 0–2 are byte-identical. The first differing
+row is layer 3 attention: maximum absolute delta `1.3113e-6`, RMS delta
+`3.0523e-7`. By layer 47's FFN residual, the maximum delta is `1.2292`.
+Both final full-logit hashes exactly reproduce the previous factorial run,
+so the observation itself did not change those outcomes. This narrows the
+numerical investigation to attention before downstream amplification. The
+local sparse-query-isolation candidate is not promoted by this diagnostic.
+
+The subsequent [query-isolation gate](validation/q2-eos-query-isolation-gpu-2026-10-10.json)
+removes that partition drift on the saved 9765-token case: all 96 observed rows
+and both final full-logit hashes are byte-identical. Both arms still select
+natural EOS 248044, so the gate fails and stops before the remaining boundaries,
+state controls and performance measurements. The candidate changes sparse
+query grouping and causal partial-tile accumulation; it is not promoted and
+is not an EOS repair. A separate precision diagnostic compares the existing
+F32 attention path without suppressing EOS or changing the input history.
+
 ## Completion evidence and prefill timer correction — October 9
 
 The r6 suite is now closed at the owner's request after **two passes**. The
@@ -658,3 +834,20 @@ The [source-bound analysis receipt](validation/core19-failure-analysis-2026-10-0
 records hashes, counts, source URLs, actual exits and retained diagnostic-helper
 failures. The [model-switch receipt](validation/core19-model-switch-2026-10-09.json)
 preserves the original start witnesses and final Q2 outcome.
+
+## Precision repair for the retained immediate EOS — October 10
+
+The [F32 attention diagnostic](validation/q2-eos-f32-attention-gpu-2026-10-10.json)
+replaces only half-WMMA attention with the existing F32 HIP attention path.
+Both the saved 9765-token input and canonical 9753-token input have byte-exact
+full/split activations at all 96 observed rows and identical final logits.
+Both choose token 760 instead of EOS at the 9475-token boundary. All nine
+fresh/restore/capture-only arms then emit the same 16 IDs, without masking EOS.
+This identifies attention arithmetic as a sufficient repair for the reproduced
+case. It does not establish that every empty response has the same cause.
+
+The owned source enables this policy through the default-ON compile option
+`LIE_QWEN_F32_PREFILL_ATTENTION`. OFF retains the previous numerical control;
+SSD identities prevent mixing its checkpoints with F32 attention. Full-response
+and task qualification and the prefill cost remain open. The diagnostic window
+is reviewed and strongly closed; no new task score is claimed.

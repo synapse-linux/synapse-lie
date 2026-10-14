@@ -1,0 +1,79 @@
+{
+  "scope": "First AR decode position65; computed fields only, not performance acceptance or a root-cause claim",
+  "computed_fields_compared": 887,
+  "exact_fields": 28,
+  "embedding_first_two_hcs_first_gdn_exact": true,
+  "first_nonexact_hc": "hc-002-h.bf16",
+  "first_nonexact_boundary": "Residue after first MoE, already different before PLE; MoE or its writeback needs isolation",
+  "h_after_ple_exact_elements": 8591,
+  "h_after_ple_elements": 10240,
+  "h_after_ple_max_abs": 0.0009765625,
+  "logits": {
+    "elements": 248320,
+    "exact_elements": 7779,
+    "exact": false,
+    "max_abs": 0.578125,
+    "rms": 0.1095294692845439,
+    "native_sha256": "4590f23ed8ef9fcb0b310aa6ab9ebf2ccdad21c5ea176ba5b9fc5a6108870afe",
+    "original_sha256": "48a8d84e7105b4086605bc0b9597a5d934f2a21f55574953cd2dee18a26e0dbb",
+    "selected_tokens": [
+      {
+        "token": 1144,
+        "native": 24.875,
+        "original": 24.75
+      }
+    ],
+    "native_top20": [
+      1144,
+      513,
+      599,
+      1902,
+      1220,
+      1132,
+      2582,
+      998,
+      628,
+      1467,
+      1381,
+      1066,
+      4221,
+      4021,
+      14235,
+      1318,
+      1990,
+      4777,
+      1156,
+      1459
+    ],
+    "original_top20": [
+      1144,
+      513,
+      599,
+      1902,
+      1220,
+      1132,
+      2582,
+      998,
+      628,
+      1467,
+      1066,
+      1381,
+      14235,
+      4221,
+      1318,
+      4021,
+      4777,
+      1156,
+      1990,
+      22916
+    ]
+  },
+  "full_decode_quality_qualified": false,
+  "thermal": {
+    "observations": 178,
+    "gpu_peak_c": 50.0,
+    "acpi_peak_c": 59.5,
+    "minimum_gpu_firmware_margin_c": 25.0,
+    "violations": 0
+  }
+}

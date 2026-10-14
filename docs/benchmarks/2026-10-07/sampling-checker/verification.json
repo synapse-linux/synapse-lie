@@ -1,0 +1,96 @@
+{
+  "schema": "synapse.lie.sampling-numeric-checker-sdk.v1",
+  "checkpoint_parent": "b9eff4e9",
+  "controller_exit": 0,
+  "arm_exit": 0,
+  "source_capsule": "a1e57d1686bffe51",
+  "source_files": 379,
+  "source_manifest_sha256": "85914e820bed193a1f9655179b694f8df1b66ebc4c675f4589104ddbdf975149",
+  "binary": {
+    "binary_sha256": "0d07026ebc4609b91e5e9103d4d0f3c1c12dcb87277ef226b047bde07a772e9d",
+    "object_sha256": "887ba0260689a061d0b851e412ea9f53f2046ca1c7b442f36c89e55c6645080f"
+  },
+  "sdk_archives": {
+    "liblie_cache_pool.a": "199695fef693c018987915b1ada0522a9bf9ea118ade112c6b0f467fe600b154",
+    "liblie_cuda_draft_packet.a": "9550a72b8411c10b26ab577b9a01db53efa83a0703203a6b1df3cca31e81dd58",
+    "liblie_cuda_draft_packet_contract.a": "b5e9f9fef497def808d43d1ce2d91e4b96822b76d50940eb0903c0e99f3313cd",
+    "liblie_cuda_memory.a": "4ebc71dc64ecc36a92fc506aff1388e499b1df5d77ecc91e624a025b48dea99e",
+    "liblie_cuda_memory_contract.a": "53d6ed15c1b554dc0738f88bf3f2c38bf010670a916bb1f1c15aede084d220d2",
+    "liblie_cuda_reduce.a": "936a754741a721d6bd33a8a4e84cda186871e49c0764440ca2080aea84016204",
+    "liblie_cuda_reduce_contract.a": "8e583b326325f3f18b02eb5cba36b56d3dcf0003652eecd2faa9767f3a5ee7e9",
+    "liblie_cuda_reduce_geometry.a": "f0cfd64f2ae13c5cea9a08a2fd0728407a599dbeda99e8f5fcb780e6806856fb",
+    "liblie_cuda_row_reduce.a": "e8086a49262153aa4655d9472a5704cb6fe8a2961cd53f60ec3ad8aeb7a1f195",
+    "liblie_cuda_row_reduce_contract.a": "c695d53ad35c2f032698ddfdd07f51d6bb62f2616cc2aee3781189a781a4f241",
+    "liblie_cuda_topk.a": "6b12aa5c72e3e31baba53d5118c94662856bfdae7a091bad0f936d94e03fa086",
+    "liblie_cuda_topk_contract.a": "fc35794e6278b7ec67d80558aca019d13355df686bd9df3e40f4fc98c770e029",
+    "liblie_draft.a": "d9851fe81f98016beef5029435cf867cff4eabaceb11287742daf029d7f02ea2",
+    "liblie_sampling.a": "12ab6823bca2f6970f7bfc21532d81e43e871403ef6a4e67263c2963c141bc48"
+  },
+  "compile_and_link_exits": [
+    0,
+    0
+  ],
+  "invalid_cli_exits": [
+    2,
+    2
+  ],
+  "closure": {
+    "time_ns": 1791329891237649392,
+    "supervisor": {
+      "pid": 1744694,
+      "same_identity": false
+    },
+    "owned_processes": [
+      {
+        "pid": 1744811,
+        "same_identity": false
+      },
+      {
+        "pid": 1744829,
+        "same_identity": false
+      },
+      {
+        "pid": 1744830,
+        "same_identity": false
+      }
+    ],
+    "container_inspect_exit": 1,
+    "container_inspect_stderr": "error: no such object: f3c1bfa99aa27e6d1cda8af443a2c95cb44b6ecd8f6d2772374013105bc5d3af\n",
+    "lease": {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+      "device": 66306,
+      "inode": 35395086
+    },
+    "lease_observed_free": true,
+    "gpu_clients": "",
+    "result_exit": 0
+  },
+  "closure_utc": "2026-10-06T23:38:11.237649+00:00",
+  "gpu_requested": false,
+  "gpu_numerical_run": false,
+  "model_forward": false,
+  "whole_engine_link": false,
+  "algorithm_accepted": false,
+  "performance_accepted": false,
+  "planned_gpu_cases": 88,
+  "planned_by_family": {
+    "0": 8,
+    "1": 14,
+    "2": 14,
+    "3": 8,
+    "4": 22,
+    "5": 22
+  },
+  "planned_guard_cases": 6,
+  "sequencing": "GPU qualification deferred until remaining functional implementation is complete, following owner steering relayed by root.",
+  "local_verification": {
+    "argv": [
+      "python3",
+      "-B",
+      "evidence/sampling-numeric-r1/verify.py"
+    ],
+    "source_sha256": "5f68423a7728cb1afb675599f0a21ccbeee2c398a22dae6f78275c85c68f6f3c",
+    "exit_code": 0,
+    "stdout_sha256": "0c5f00a80908e8a2348eac1f0eaa1791906476a1736bc0ca7aa6f7806eb91248"
+  }
+}

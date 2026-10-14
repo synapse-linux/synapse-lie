@@ -1,0 +1,59 @@
+{
+  "started_ns": 1791094752881672064,
+  "supervisor": {
+    "pid": 2040809,
+    "start_ticks": 79130162,
+    "group": 2040809,
+    "parent": 2040808,
+    "state": "R"
+  },
+  "exit_code": 0,
+  "errors": [],
+  "postflight": false,
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "lease_free_before_acquisition": true,
+  "reference_stopped": true,
+  "reference_configuration_preserved": true,
+  "gpu_free": true,
+  "capsules": {
+    "801f56ba21ff5eba": {
+      "verified_files": 849,
+      "manifest_sha256": "8185bc33ecd17b4434bb32f5653c8ab5e54605bbb832fa6290c3acbea745e285"
+    },
+    "74eeb7d26da56e10": {
+      "verified_files": 389,
+      "manifest_sha256": "ec3a27350bbde7887d1d5546023538b89fb0e55f7014513cb685cbfaf092932e"
+    },
+    "0025b461020007d0": {
+      "verified_files": 392,
+      "manifest_sha256": "2a7f934030ff486ab6de94bdfcae5fec2132ec11359a13e451d2bedbd5b5f88d"
+    },
+    "14751277d4be1310": {
+      "verified_files": 393,
+      "manifest_sha256": "27c35be17f9f3470fbe598ae0b5c67d4d8c46c1896bfa58f88e0c48b9d0a5557"
+    },
+    "bf0dad1d0401ce73": {
+      "verified_files": 1,
+      "manifest_sha256": "66c03d788b31563f752539c5934eebe6a85a0dd68ccf8057e511ae931a283655"
+    },
+    "31d84e365864d4a3": {
+      "verified_files": 1,
+      "manifest_sha256": "01228d01a06d75c55e0ace976ca18fc0a133a3381e25838b5897acadc5f9fcb8"
+    }
+  },
+  "artifacts_sha256": {
+    "synapse-lie-bench": "234092053e8e5ab56440426f9435c81cf44ca71bea78e079c51c9d0290b02ec4",
+    "test-cuda-forward-capture": "9f9b0528c38de8fad6ee99487180a8b53b33c6c370ab8bbee5eae420d0bb8d17",
+    "test-cuda-layer-guards": "0707dee8e9aa9acd6850f2413e92c5b5a1d9df027ad6839f1132d9e672ceea60",
+    "test-cuda-qmm": "d0712aa25c5ff0c40cdaa714afaa990d9a83a8fa0d11ef36485909aa0b15c1c0"
+  },
+  "owned_identities_absent": 60,
+  "files_verified": 50,
+  "archive_bytes": 126140623,
+  "archive_sha256": "5ccd2222f21c5fb4a15e61226e3aa44fa47a218954a66c90a013e48247dadf2b",
+  "ended_ns": 1791094784342566411
+}

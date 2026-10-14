@@ -43,10 +43,11 @@ typedef struct {
 } lie_flow_event;
 typedef struct {
     uint64_t demand, published_tokens;
-    size_t queued, in_flight, borrowed, storage_bytes;
+    size_t queued, in_flight, borrowed, storage_bytes, chunk_bytes;
     size_t dispatch_started; /* in_flight also includes pre-dispatch reservations. */
     lie_flow_end end;
     int terminal_observed;
+    size_t device_in_flight; /* Device span outlives early confirmed data loans. */
 } lie_flow_state;
 
 lie_flow_status lie_flow_storage(const lie_flow_options *, size_t *required);
@@ -62,12 +63,23 @@ lie_flow_status lie_flow_reserve(lie_flow *, uint64_t step_limit, lie_flow_reser
  * work, not a promise of instantaneous GPU preemption. On refusal the caller
  * must still abort its reservation (no worker may retain an abandoned loan). */
 lie_flow_status lie_flow_begin(lie_flow *, lie_flow_ticket);
+/* Optional device-span pin, attached to a matching RUNNING reservation before
+ * dispatch. One span per flow; confirmed data may be published before the span
+ * completes. Terminal observation/destruction wait for unhold. Cancel that
+ * wins hold refuses dispatch. Unhold ONLY after actual device completion. */
+lie_flow_status lie_flow_hold(lie_flow *, lie_flow_ticket);
+lie_flow_status lie_flow_unhold(lie_flow *, lie_flow_ticket);
 /* Producer asserts these tokens are confirmed. Data already lives in the loan.
  * Validation refusal keeps the reservation; abort it after work is finished.
  * Cancel/fail do not unpin a reservation. Matching commit/abort does, and a
  * late completion after cancel/fail is discarded, never delivered as data. */
 lie_flow_status lie_flow_commit(lie_flow *, lie_flow_ticket, size_t bytes,
                                 uint64_t tokens, int finish);
+/* A completed numerical step with no confirmed output (e.g. a prompt piece).
+ * Requires a RUNNING loan and completed device work. Refunds all credits,
+ * preserves ACTIVE, and retires the loan after cancellation without output.
+ * It does not cancel a step or authorize freeing outstanding GPU inputs. */
+lie_flow_status lie_flow_return_empty(lie_flow *, lie_flow_ticket);
 /* Retire failed work ONLY after it completed or was never dispatched.
  * This does not interrupt/wait for a kernel. Never use it as async GPU abort. */
 lie_flow_status lie_flow_abort(lie_flow *, lie_flow_ticket, int error_code);

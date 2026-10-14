@@ -1,0 +1,136 @@
+{
+  "schema": "synapse-lie.mlx-correctness.v1",
+  "date": "2026-10-09",
+  "scope": "One matched-SSD original/native patched MLX AR correctness case at physically occupied 8192 tokens and 2048 generated tokens; single observation, not repeatable performance evidence",
+  "native_source_commit": "f61688acef243f5bbf140825fec7264664b76e74",
+  "native_binary_sha256": "c57411601426dde9b3f9723f15f2a787f7863efe8b91958d6ead54fd1dec67af",
+  "original_source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "recipe_pin": "4c0dea8ebe93a1d445d6a716b5a38995ff6e9362",
+  "model_id": "Vontra/Qwen3.8-Flash-Next-MLX-4bit-MTP",
+  "model_revision": "dadefa8066e3be900a0d148d0f5a2f4eb1cf6534",
+  "input": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/tensorfold-v061-c-entry-r3/inputs/context_8192_t0.tokens",
+    "tokens": 8192,
+    "packed_i32_le_sha256": "9781933013121cc0c81d11ed5c28bc5ee56c482eb8442ae3bc7cbf151c5f7f60",
+    "file_sha256": "19aea64c0714ecc60ee86d77620a3b3ae679403ee93134c919890f119e0f5374",
+    "rendered_sha256": "9bc67f03a29f180a1ab853d07191b1df09c9a231115c097d045c359cd760e4ff",
+    "name": "context_8192_t0"
+  },
+  "options": {
+    "logical_context": 262144,
+    "prefill_chunk": 2048,
+    "kv_bits": 8,
+    "ple_storage_native": "ssd",
+    "ple_storage_original": "ssd",
+    "slots": 1,
+    "mtp_depth": 0,
+    "mode": "ar",
+    "primary_graphs": true,
+    "ar_twin_graphs": false,
+    "prefix_cache": "fresh",
+    "sampling": "device",
+    "temperature": 1,
+    "top_k": 20,
+    "top_p": 0.95,
+    "seed": 1234,
+    "output_tokens": 2048,
+    "warmups": 0,
+    "repetitions": 1
+  },
+  "case": {
+    "context": 8192,
+    "input": "context_8192_t0",
+    "native_outputs": 2048,
+    "original_outputs": 2048,
+    "all_ids_equal": true,
+    "first_mismatch": null,
+    "native_ids_sha256": "f638a8c2466923c76d5648c4dff4f941c8828e403e2d65a087186d32a49fee47",
+    "original_ids_sha256": "f638a8c2466923c76d5648c4dff4f941c8828e403e2d65a087186d32a49fee47",
+    "native_prefill_s": 3.491534981,
+    "native_decode_s": 73.900983235,
+    "original_prefill_s": 3.9607,
+    "original_decode_s": 62.5088,
+    "native_decode_tps": 27.7,
+    "original_decode_tps": 32.75,
+    "native_prefill_tps": 2346.246004859947,
+    "original_prefill_tps": 2068.3212563435754,
+    "native_prefill_vs_original_pct": 13.437213762802646,
+    "native_decode_vs_original_pct": -15.419847328244273
+  },
+  "thermal": {
+    "native": {
+      "samples": 102,
+      "violations": 0,
+      "max_gpu_c": 61.0,
+      "max_platform_c": 66.8,
+      "container_exit_code": 0,
+      "supervisor_exit_code": 0
+    },
+    "original": {
+      "samples": 73,
+      "violations": 0,
+      "max_gpu_c": 64.0,
+      "max_platform_c": 71.8,
+      "container_exit_code": 0,
+      "supervisor_exit_code": 0
+    }
+  },
+  "command_exit_codes": {
+    "remote_controller": 0,
+    "transport": 0,
+    "native_arm": 0,
+    "original_arm": 0,
+    "independent_postflight": 0,
+    "evidence_copy": 0
+  },
+  "postflight": {
+    "containers_absent": true,
+    "gpu_free": true,
+    "lease": {
+      "device": 66306,
+      "inode": 35395086,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock"
+    },
+    "model_stats_unchanged": true,
+    "owned_identities_absent": 6,
+    "reference_stopped": true,
+    "run_exit_code": 0
+  },
+  "remote_evidence_sha256": {
+    "client-root/adapters/tensorfold/lie_tensorfold_path.py": "f1d459bbb5ed0719aa7da457ab711ff3080e23e70bf24e4f25a6ef061fa5f31e",
+    "client-root/adapters/tensorfold/profile-v061.json": "1180484a91b49a50c711f13041fe7e95142a483f70f013d0871c237a4659705e",
+    "comparison-run.json": "55e2ef0c0560ba43c80000c321b873ccbbebe663ebab0e0a01eb8dbccc8bcc23",
+    "context_8192_t0-native.jsonl": "85101e0b909d7ca062610d9526ccdb38f42c8bbb55fbe9af5b63418f16f9f039",
+    "context_8192_t0-native/command.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "context_8192_t0-native/observations.jsonl": "667b644386320e41ab195768e4124a175222800a2db60087c4d0b24e47bc0e8c",
+    "context_8192_t0-native/result.json": "ab00069f2b9a23721228324f52c2a54e59890030055fe24e9ad2991d54100dfa",
+    "context_8192_t0-native/start.json": "11b5fd1994987511113331e3d7f73fa443f6c09f0e99b29315b0dfc1dcf319a9",
+    "context_8192_t0-original.jsonl": "0dbb430bbfd3fbe753c7ee66f3f2c65ba61ceb207a98be885b318421fd071e14",
+    "context_8192_t0-original/command.log": "6c7aff522e74385a97a83768462481f0ea88f96231f4bff3455fff93301705b3",
+    "context_8192_t0-original/observations.jsonl": "b40c0d49487815f8305810e53e957ef1d91757743b2eaf10850c1cfd261d014e",
+    "context_8192_t0-original/result.json": "3e2b4e9a24c3a6963fcaf4e48a28e7d856c445d2bd921e074a00afef8e16d890",
+    "context_8192_t0-original/start.json": "c07e3ec36389700f74b5f27b7bc21dc7776778de2969c2f004da5314a2daafa3",
+    "model-stat-before.json": "b20dc40d5a24ea4cbeeb2594b65fb16d294fd18f3d2eaee2ed306793fd404f55",
+    "reference-after.json": "929d90df8943e45af5b0d25d56d6e7b5421d914156273e94dee244ef844b6052",
+    "reference-before.json": "4e92aa283bb0edce32b17e0c18622bd046ae289d7ffb975bb2e45e504dfbe472"
+  },
+  "local_evidence_sha256": {
+    "controller.py": "4cde5274620b9c67ab707a289383d62092f0115a940435d33dd9bb6f7d5a98f6",
+    "launch.py": "943e4b1b549c5095240c7af20d5d0b9011ffb1e78354e02db5a0d228bb0b87fb",
+    "controller.log": "7be31942869048612c33c35e3cfdb2f752930ff5cce94fff4487fca505b36261",
+    "transport-result.json": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2",
+    "postflight.py": "16f6d53716e95df4e194a8677e0a15cbbd7777d2b3b5ca77b50a2a90c19207bd",
+    "postflight.json": "dffcc977ad61cfb8bdf5512eb0bac2e4b56dece1da479b80d54f46c1b8361a8c",
+    "postflight.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "postflight-transport.json": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+  },
+  "limits": [
+    "One fixed-order case without repetition; rates are diagnostic and do not establish sustained superiority or parity.",
+    "Full generated IDs agree, but intermediate State/logits and GPU fault behavior were not compared at this checkpoint.",
+    "Only physical 8192-token context was executed; long-context performance of this source remains open.",
+    "C17 control and numerical GPU stages both contribute to wall time; the decode gap is not attributed to a single cause by this run."
+  ],
+  "source_algorithm_parity_accepted": false,
+  "intermediate_numerical_parity_accepted": false,
+  "performance_parity_accepted": false
+}

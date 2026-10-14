@@ -1,0 +1,8 @@
+{
+  "capsule": "664f8844cc2a1a64",
+  "manifest": {
+    "tools/tensorfold-v061/collect-hc-tiled-loader.py": "69bef14ec81f3eea0e0d16573861108c94bdac121d6c0af390598984500eef35"
+  },
+  "archive_bytes": 3812,
+  "archive_sha256": "02f787829474db814207d299f57db115569ac5b6fe3d710c12993c59579a7ad0"
+}

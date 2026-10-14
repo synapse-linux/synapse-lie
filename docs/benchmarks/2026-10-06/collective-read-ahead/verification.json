@@ -1,0 +1,110 @@
+{
+  "acceptance": {
+    "asan_ubsan_lsan_policy_original_owner_ctests": 3,
+    "cuda_sdk": null,
+    "debug_policy_original_owner_ctests": 3,
+    "fabricated_report_cases": 25,
+    "final_io_order_owner_ctests_debug": 1,
+    "final_io_order_owner_ctests_sanitized": 1,
+    "full_algorithm_parity": false,
+    "gpu_model": null,
+    "host_client_compilation_exit": 0,
+    "original_ewma_observations": 6,
+    "original_piece_selections": 16,
+    "original_read_ahead_forecasts": 16,
+    "performance_parity": false
+  },
+  "artifacts_sha256": {
+    "evidence/collective-read-ahead-dev-r1/checkpoint/client-host.o": "3817a6dfb50b50eeaac5ef5f9953fb30079f720d2425f175245db2e8e5c8aff3",
+    "evidence/collective-read-ahead-dev-r1/checkpoint/test-prompt-policy-debug": "0864c720580bc23f69a0689abeae087576d676ddb318925ad429a31befaf37ab",
+    "evidence/collective-read-ahead-dev-r1/checkpoint/test-prompt-policy-sanitized": "ffa34b23e9892ea2d023dc906a4ec41ece17be7b40a0fb20f076d253821e62b8",
+    "evidence/collective-read-ahead-dev-r1/checkpoint/test-qwen-collective-debug": "c8d044d97ca4e4a7b7f1011f35ac05ccfff7a434e10ddb90c56e8e8804014599",
+    "evidence/collective-read-ahead-dev-r1/checkpoint/test-qwen-collective-sanitized": "9c69535943dafdecd35f926c268195a855ae50ec481b4b91b19225a09ebd9f6a"
+  },
+  "base_commit": "a0dd250a4fa8681d3bad34f3c7b68e62934e9c40",
+  "branch": "feature/dgx-spark",
+  "contract": {
+    "client": "Attaches IDs to core selection and forecasts; owns no planning formula",
+    "forecast": "Selected unfinished prompts only; full configured row width; read-only metadata; no allocation/I/O/worker/wait",
+    "original_io_order": [
+      "Decode gather if any",
+      "Selected prompt forecasts",
+      "Prompt gather"
+    ],
+    "refusal": "Geometry refuses before mutation/submission; partial failure requires checked close",
+    "resources": "Same queue/owner and existing gather/future workers; no additional thread or numerical kernel"
+  },
+  "evidence_exits": {
+    "evidence/collective-read-ahead-dev-r1/build-final.exit": 0,
+    "evidence/collective-read-ahead-dev-r1/build.exit": 0,
+    "evidence/collective-read-ahead-dev-r1/observations.exit": 0,
+    "evidence/collective-read-ahead-dev-r1/report.exit": 0,
+    "evidence/collective-read-ahead-dev-r1/san-build-final.exit": 0,
+    "evidence/collective-read-ahead-dev-r1/san-build.exit": 0,
+    "evidence/collective-read-ahead-dev-r1/san-test-final.exit": 0,
+    "evidence/collective-read-ahead-dev-r1/san-test.exit": 0,
+    "evidence/collective-read-ahead-dev-r1/test-final.exit": 0,
+    "evidence/collective-read-ahead-dev-r1/test.exit": 0
+  },
+  "evidence_sha256": {
+    "evidence/collective-read-ahead-dev-r1/build-final.command.json": "29796f8083faeaa82fe20bd830a5a3b05e1e34934733e008feb57edb3bffa5d3",
+    "evidence/collective-read-ahead-dev-r1/build-final.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/collective-read-ahead-dev-r1/build-final.log": "aa737eba6840168ce992d6f6dd73538dd354a2185a54b77a66a97dfe55cccae6",
+    "evidence/collective-read-ahead-dev-r1/build.command.json": "d2cd041adefa6958c007792ac5846eb8cb10e224e107f14abb59e474c344dec7",
+    "evidence/collective-read-ahead-dev-r1/build.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/collective-read-ahead-dev-r1/build.log": "78935c82b1b1e2655ccded66a8071d68cc370fa0b313a0ec2843ae1eb3733cbc",
+    "evidence/collective-read-ahead-dev-r1/observations.command.json": "72b7167b2c3a058d100bd76f68aa4814f99c9765029a0d88f0509e519456248e",
+    "evidence/collective-read-ahead-dev-r1/observations.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/collective-read-ahead-dev-r1/observations.jsonl": "f9bf478c8b706346654e35cde8e483289f9935b0bcc28bd4faaac550800a8374",
+    "evidence/collective-read-ahead-dev-r1/observations.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/collective-read-ahead-dev-r1/report.command.json": "d2dac8dcf168971fe5aa6b6993fdeff390d6a167e29507f8ddfd632a228735c5",
+    "evidence/collective-read-ahead-dev-r1/report.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/collective-read-ahead-dev-r1/report.log": "2ef4de3a018f160ed829b02e2e731a11d8a439c6ef4ef12561a68d8440ec0a26",
+    "evidence/collective-read-ahead-dev-r1/run.py": "41fbb4a978f50ed8acff9c5cc82a1d6504d81ea345047743e73c745c00ffdf72",
+    "evidence/collective-read-ahead-dev-r1/san-build-final.command.json": "1f6db951fdb8dc5ae0b0f657a375c4021cfb98bf299b6d6aaaa92579ad721e13",
+    "evidence/collective-read-ahead-dev-r1/san-build-final.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/collective-read-ahead-dev-r1/san-build-final.log": "03c4ff5782d42272efd4daedd87dba2c09840590208dca418867e9ed470dfb9d",
+    "evidence/collective-read-ahead-dev-r1/san-build.command.json": "84f1db4952596e449f305f1e5dc0a3dbf0e8c4969acd31d75af8e9fde44be8a2",
+    "evidence/collective-read-ahead-dev-r1/san-build.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/collective-read-ahead-dev-r1/san-build.log": "bd7ee453bbb66174cd45dd557748af22c51367c16bca0e2caf611e989f630663",
+    "evidence/collective-read-ahead-dev-r1/san-test-final.command.json": "2027003c8bab70272f7512870be3b2d70ab58b729ae35c6e5334ff293d5e03db",
+    "evidence/collective-read-ahead-dev-r1/san-test-final.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/collective-read-ahead-dev-r1/san-test-final.log": "c00e1bb8de10fbb374a071ed6f1111e7cda7897df1f8284f1f75d14605c5e5d5",
+    "evidence/collective-read-ahead-dev-r1/san-test.command.json": "dfb1ad9369807342537608b97b4d4e83df74c54b5d6fca2758fc61d404691710",
+    "evidence/collective-read-ahead-dev-r1/san-test.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/collective-read-ahead-dev-r1/san-test.log": "852f9c3c6d703755d4899b4f46ff68bd17722859371500e9be5ac29e3b7b290e",
+    "evidence/collective-read-ahead-dev-r1/test-final.command.json": "9a684233b7ad4de832621d25507a52c36b4655289be3923ccf5fc4db0391d4a8",
+    "evidence/collective-read-ahead-dev-r1/test-final.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/collective-read-ahead-dev-r1/test-final.log": "716f2253afdae25f0e535ae8e23a01e7bef4706b676eb5b923ba892f0b32c527",
+    "evidence/collective-read-ahead-dev-r1/test.command.json": "ddf2a558e4c9cc489f2b2ce3433b556f106229022f1809a225f306ce1de9d20f",
+    "evidence/collective-read-ahead-dev-r1/test.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/collective-read-ahead-dev-r1/test.log": "c607225302b67933488d7a136b8f54d4fe52d27335d710b8ae9a13d4cb672e24"
+  },
+  "options_abi": 2,
+  "original_source_sha256": {
+    "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/forward.py": "f0c89a55f101cac9491c2f948be701003e003e343642b70686f463d60639a28a",
+    "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/multi.py": "843ef7122094733abbb1c759324e400319cda4dddb6b61ee489630bdb28a4f5b"
+  },
+  "remaining": [
+    "Fresh actual SDK/model/state/logit/pressure qualification",
+    "Stochastic absolute-position sampling qualification",
+    "Original synthetic/MTP startup and cut/prefix integration",
+    "Pending-stream suspension",
+    "Matched performance acceptance"
+  ],
+  "scope": "Original selected-prompt forecast and original I/O submission order in shared C17 core; HOST metadata/ownership only",
+  "source_sha256": {
+    "include/lie/cuda_qwen_collective.h": "23ac2ca40aef9d8967f34a3f7cf79503aa2863595f94fdbd60ad51cec12764a5",
+    "include/lie/prompt_policy.h": "363d1a7ced71a05c2b792518839fae9b5e9851f0b0848f859c8a4ba06dffc985",
+    "src/cuda_qwen_collective.c": "91c785d2d33776dfaa48d7842f66638d474aa8c88d547cce48054e533844be03",
+    "src/cuda_qwen_collective_policy.c": "960af11e1424aefdbeeb8be490b64435ba6ee487b49a760d833b13839abc5fbf",
+    "src/prompt_policy.c": "0fec84ec1ebac77d02190847a2f3c64f3e9b85d8caf7ba606249edc41c0e3742",
+    "tests/test_cuda_bench_report.py": "0d7d0ccd688ded4766fea2b8c339a42c63dfa876d8ccf35165df5bf9529980da",
+    "tests/test_prompt_policy.c": "672e65f347ecfe0bd6d3364883e49d53f9aae53fa74a362dfe031dc8d0735afd",
+    "tests/test_prompt_policy_original.py": "1eb91470be8d90fb834409b9b7289e839ada56c96fe8f9673e470b62913964ad",
+    "tests/test_qwen_collective.c": "f4d782b65840770dc50e0c21332b5c1e625656db8c4e7329c36848b5161e6b7f",
+    "tools/bench-report.py": "f3952dc48df5b4e5525d7312609e9fcae9db0c82140bff29fbfe436cecf55691",
+    "tools/cuda-bench-collective.h": "9c45f2d64554a75ac16937908ae6080ba5f410556343751828a76fdb41daa83e",
+    "tools/cuda-bench.c": "bbbfc0bb4095e224719259f83fed2f139f0db169e679a12739f2d71b3f1c5dba"
+  }
+}

@@ -1,0 +1,21 @@
+Test project /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/qwen38-antirez-dgxspark/build/sp17-host
+    Start 41: qwen4exp-hc-q8-owner-cpu
+1/8 Test #41: qwen4exp-hc-q8-owner-cpu .................   Passed    0.00 sec
+    Start 43: ds4-q4-decode-contract-cpu
+2/8 Test #43: ds4-q4-decode-contract-cpu ...............   Passed    0.00 sec
+    Start 61: qwen4exp-native-dense-contract-cpu
+3/8 Test #61: qwen4exp-native-dense-contract-cpu .......   Passed    0.00 sec
+    Start 62: ds4-dense-bridge-cpu
+4/8 Test #62: ds4-dense-bridge-cpu .....................   Passed    0.00 sec
+    Start 63: ds4-dense-prefill-contract-cpu
+5/8 Test #63: ds4-dense-prefill-contract-cpu ...........   Passed    0.00 sec
+    Start 67: qwen4exp-decoder-workspace-binding-cpu
+6/8 Test #67: qwen4exp-decoder-workspace-binding-cpu ...   Passed    0.01 sec
+    Start 68: qwen4exp-ds4-joined-workspace-cpu
+7/8 Test #68: qwen4exp-ds4-joined-workspace-cpu ........   Passed    0.01 sec
+    Start 75: qwen4exp-original-q8-bundles-cpu
+8/8 Test #75: qwen4exp-original-q8-bundles-cpu .........   Passed    0.00 sec
+
+100% tests passed out of 8
+
+Total Test time (real) =   0.03 sec

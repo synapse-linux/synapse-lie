@@ -1,0 +1,219 @@
+{
+  "schema": "synapse-lie.mlx-attention-current-build.v1",
+  "date": "2026-10-09",
+  "scope": "One hash-pinned, device-hidden attention.cu incremental CUDA build/link on dedicated .158; static PTX inspection only; no model, GPU kernel test or benchmark",
+  "source_commit": "4f63be95fa1f0c0514ca61bd164489d483f81e87",
+  "base_attention_commit": "d3a152615a6a0919481434aaf4927a6596d7647c",
+  "source_before_sha256": "3ac6465899b033eb27f1ee66c774e358405b68d008614247a2e0d8f707d6b3e1",
+  "source_after_sha256": "c715d88f1aff1ec81a0622258d403379cce885db6d5bf0cb177eecd85f3dadf2",
+  "build": {
+    "target": "synapse-lie-bench",
+    "supervisor_exit_code": 0,
+    "child_exit_code": 0,
+    "build_exit_code": 0,
+    "elapsed_seconds": 13.902267730998574,
+    "binary_sha256": "49beb8c3ac6bd66532999128e6b65d94919bc291c46c7d0b7395c3caa923f305",
+    "cuda_visible_devices": "-1"
+  },
+  "postflight": {
+    "source_sha256": "c715d88f1aff1ec81a0622258d403379cce885db6d5bf0cb177eecd85f3dadf2",
+    "binary_sha256": "49beb8c3ac6bd66532999128e6b65d94919bc291c46c7d0b7395c3caa923f305",
+    "lease_identity": [
+      66306,
+      35395086
+    ],
+    "lease_free": true,
+    "owned_processes_live": [],
+    "gpu_clients": "",
+    "gpu_query_exit_code": 0,
+    "telemetry_samples": 15,
+    "telemetry_violations": 0,
+    "gpu_c_max": 42.0,
+    "platform_c_max": 57.9,
+    "errors": []
+  },
+  "static_ptx": {
+    "before_sha256": "dd07af1c273a0cbe4809882e300da00921d055c1c6529c5ad5f9c3a5acd3b225",
+    "after_sha256": "ab99c52e65a00425cd6d0f3751b9a646e58356409d205aa01f3c8d9fd285b4dd",
+    "entries": {
+      "standalone_kv8_chunk": {
+        "before": {
+          "mma": 64,
+          "ldmatrix": 8,
+          "stmatrix": 3,
+          "barrier": 16,
+          "shared_v4_store": 45,
+          "global_v4_store": 0,
+          "global_scalar_f32_store": 34,
+          "local_load": 0,
+          "local_store": 0,
+          "bf16_pair_convert": 132
+        },
+        "after": {
+          "mma": 64,
+          "ldmatrix": 8,
+          "stmatrix": 3,
+          "barrier": 17,
+          "shared_v4_store": 53,
+          "global_v4_store": 6,
+          "global_scalar_f32_store": 2,
+          "local_load": 0,
+          "local_store": 0,
+          "bf16_pair_convert": 132
+        }
+      },
+      "standalone_bf16_chunk": {
+        "before": {
+          "mma": 64,
+          "ldmatrix": 20,
+          "stmatrix": 0,
+          "barrier": 6,
+          "shared_v4_store": 0,
+          "global_v4_store": 0,
+          "global_scalar_f32_store": 34,
+          "local_load": 0,
+          "local_store": 0,
+          "bf16_pair_convert": 0
+        },
+        "after": {
+          "mma": 64,
+          "ldmatrix": 52,
+          "stmatrix": 1,
+          "barrier": 10,
+          "shared_v4_store": 44,
+          "global_v4_store": 6,
+          "global_scalar_f32_store": 2,
+          "local_load": 0,
+          "local_store": 0,
+          "bf16_pair_convert": 4
+        }
+      },
+      "standalone_kv8_merge": {
+        "before": {
+          "mma": 0,
+          "ldmatrix": 0,
+          "stmatrix": 0,
+          "barrier": 0,
+          "shared_v4_store": 0,
+          "global_v4_store": 0,
+          "global_scalar_f32_store": 0,
+          "local_load": 0,
+          "local_store": 0,
+          "bf16_pair_convert": 0
+        },
+        "after": {
+          "mma": 0,
+          "ldmatrix": 8,
+          "stmatrix": 8,
+          "barrier": 17,
+          "shared_v4_store": 8,
+          "global_v4_store": 3,
+          "global_scalar_f32_store": 0,
+          "local_load": 0,
+          "local_store": 0,
+          "bf16_pair_convert": 12
+        }
+      },
+      "standalone_bf16_merge": {
+        "before": {
+          "mma": 0,
+          "ldmatrix": 0,
+          "stmatrix": 0,
+          "barrier": 0,
+          "shared_v4_store": 0,
+          "global_v4_store": 0,
+          "global_scalar_f32_store": 0,
+          "local_load": 0,
+          "local_store": 0,
+          "bf16_pair_convert": 0
+        },
+        "after": {
+          "mma": 0,
+          "ldmatrix": 0,
+          "stmatrix": 0,
+          "barrier": 1,
+          "shared_v4_store": 0,
+          "global_v4_store": 3,
+          "global_scalar_f32_store": 0,
+          "local_load": 0,
+          "local_store": 0,
+          "bf16_pair_convert": 12
+        }
+      },
+      "selected_kv8_storage_chunk": {
+        "before": {
+          "mma": 64,
+          "ldmatrix": 8,
+          "stmatrix": 3,
+          "barrier": 16,
+          "shared_v4_store": 45,
+          "global_v4_store": 0,
+          "global_scalar_f32_store": 34,
+          "local_load": 0,
+          "local_store": 0,
+          "bf16_pair_convert": 132
+        },
+        "after": {
+          "mma": 64,
+          "ldmatrix": 8,
+          "stmatrix": 3,
+          "barrier": 17,
+          "shared_v4_store": 53,
+          "global_v4_store": 6,
+          "global_scalar_f32_store": 2,
+          "local_load": 0,
+          "local_store": 0,
+          "bf16_pair_convert": 132
+        }
+      },
+      "selected_bf16_storage_chunk": {
+        "before": {
+          "mma": 64,
+          "ldmatrix": 52,
+          "stmatrix": 1,
+          "barrier": 9,
+          "shared_v4_store": 36,
+          "global_v4_store": 0,
+          "global_scalar_f32_store": 34,
+          "local_load": 0,
+          "local_store": 0,
+          "bf16_pair_convert": 4
+        },
+        "after": {
+          "mma": 64,
+          "ldmatrix": 52,
+          "stmatrix": 1,
+          "barrier": 10,
+          "shared_v4_store": 44,
+          "global_v4_store": 6,
+          "global_scalar_f32_store": 2,
+          "local_load": 0,
+          "local_store": 0,
+          "bf16_pair_convert": 4
+        }
+      }
+    },
+    "interpretation": "The selected KV8 and standalone BF16 chunks retain 64 static MMA instructions. Current chunks request six vector FP32 partial stores, with a scalar alignment fallback; current standalone and storage variants have matching selected instruction counts. This is generated PTX shape, not original/native value, fault or performance equality."
+  },
+  "collection": {
+    "remote_evidence_hashes_match_local": true,
+    "local_evidence_sha256": {
+      "evidence/mlx-attention-build-4f63be95-r1/build-current-attention.py": "257d7ef8d99f128fab5ffc57a0db2bd33ed08c1267f269e87d6feca5f0df70ac",
+      "evidence/mlx-attention-build-4f63be95-r1/postflight.py": "a54fac85f79e38030d14b5d9ca2856544952986d2c4ec9d622f4878247988610",
+      "evidence/mlx-attention-build-4f63be95-r1/postflight.json": "249e51668a1965f0b7741e8c9303fe06aa1ee4c42158f275ce21fe558fb236c5",
+      "evidence/mlx-attention-build-4f63be95-r1/transport-attempts.json": "f6185ffce35fcd8b4d2c3de73f67da156f57d33873cb3d605b6c50c6aa3e141c",
+      "evidence/mlx-attention-build-4f63be95-r1/ptx-audit.json": "ced2ca552d581b5ce71a8daba96923b2ab7f805920a14bed10198370cdd3aafb",
+      "evidence/mlx-attention-build-4f63be95-r1/attention.ptx": "ab99c52e65a00425cd6d0f3751b9a646e58356409d205aa01f3c8d9fd285b4dd",
+      "evidence/mlx-attention-build-4f63be95-r1/remote/build-receipt.json": "f569a6961086607538c0637fa758c40d049b8e3866cc2b9214ae2a6516b3062d",
+      "evidence/mlx-attention-build-4f63be95-r1/remote/result.json": "6f743ac21b2979e1194823a631fd19f6ea370e9cae99b191b944295e5e366b2e",
+      "evidence/mlx-attention-build-4f63be95-r1/remote/start.json": "909d08c8ecfeca1811ebdd3e67eb349d9b4351a69a5623b7218260015c4dc0d5",
+      "evidence/mlx-attention-build-4f63be95-r1/remote/command.log": "3135e725e8b91fbb2de1262f328999e655fc0336f79e426ce0f44515eb33946b",
+      "evidence/mlx-attention-build-4f63be95-r1/remote/observations.jsonl": "9b8f5ae7fe3b3fa776e06da61bb1ca07bce6450958d801a6689f628624746234"
+    }
+  },
+  "limitations": [
+    "The configured reusable build tree retains an older embedded build ID label.",
+    "No current-source model execution, intermediate numerical comparison, fault injection or throughput measurement was made.",
+    "Static PTX counts do not establish generated machine-code identity, original/native algorithm parity or speed."
+  ]
+}

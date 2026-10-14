@@ -1,0 +1,53 @@
+{
+  "started_ns": 1791114865990463890,
+  "supervisor": {
+    "pid": 2433463,
+    "start_ticks": 81141475,
+    "group": 2433462,
+    "parent": 2433462,
+    "state": "R"
+  },
+  "exit_code": 0,
+  "errors": [],
+  "scope": "Immutable evidence, artifact and process-retirement verification only",
+  "postflight": true,
+  "performance_accepted": false,
+  "conversion_one_to_one_accepted": false,
+  "model_integration_accepted": false,
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "fixture_files_verified": 66,
+  "reference_stopped": true,
+  "reference_configuration_preserved": true,
+  "gpu_free": true,
+  "sources_verified": {
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/e9b64519004f7140": 7,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/801f56ba21ff5eba": 849,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/eac7166e7f21d30d": 1,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-router-qualification-r1/source": 391
+  },
+  "qualified_artifacts_sha256": {
+    "synapse-lie-bench": "63298ec25a50ee80f90205023fe075eaaf8ac48405aff1e7378792ad5a1c5b00",
+    "test-cuda-forward-capture": "91bce9bf429726f919435f15cedef96330f58f2293dd745d2da71977ef3403ab",
+    "test-cuda-layer-guards": "695f4948684daf8b82ee15915e5cf2a2251db4db740841218dfdfdafb170e1be",
+    "test-cuda-qsa-score": "4c9cd58900e252763d146d25305a73ed01201b607154b2ac4c7b27d9f83cab35",
+    "test-cuda-moe": "6ce1dfc0566cc9d66acd7931a42278820b7a2739388c1a996461f29491710d6d"
+  },
+  "candidate_artifacts_sha256": {
+    "equal-input-ordinary": "03db3b4e4da9742ff7137982f895c2537f82c8f05f26d7b80caa03539bcb8cae",
+    "equal-input-asan": "8a2455adc5f1bdf649fa3747c38340c32882e759d9d8b6c8a2c174eed65b7566",
+    "upmix.o": "b12aa2298029ac8899ce8ec776d31911c9fedddda39c7bf53222efe7c7baf705",
+    "libhc-prefill-upmix.so": "cf87727a144a3c790c1a2615faa60e64b62414bd895adc479a5d770196226205",
+    "contract.o": "ebae4620a082c0e5a39e35cf442cd1fe1fb4d68258004575803fcaefcc354ff8",
+    "contract-ordinary": "01ba020327e7c83b3a8fa75d3428c17239604ffd60073205925d22fcd78fe434",
+    "contract-asan": "6dda924994d87b5af7eb2d7d23584069ed983e2f33104d8e231f1908e103e839"
+  },
+  "archive_sha256": "e1418e5caa839c39575a9d21e6db78b9b726d3a5d3ccf36238b5ff68b3934960",
+  "archive_bytes": 220009908,
+  "owned_identities_absent": 42,
+  "files_verified": 110,
+  "ended_ns": 1791114866448032248
+}

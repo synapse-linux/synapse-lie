@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 /* Independent C language/identity/lifetime/accounting/refusal oracles. */
 #include "lie/grammar_composition.h"
+#include "lie/reasoning_format.h"
 #include <assert.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -64,6 +65,8 @@ static bool text(const lie_grammar_program *p, const char *s) {
   return accepts(p, (const uint8_t *)s, strlen(s));
 }
 int main(void) {
+  _Static_assert(LIE_COMPOSITION_MARKER_BYTES >= LIE_REASONING_MARKER_BYTES,
+                 "Composition must support every declared reasoning marker");
   size_t oracles = 0, refusals = 0;
   lie_grammar_program *base = make(false), *arg = make(true);
   lie_composition_description d; lie_composition_description_init(&d);
@@ -76,6 +79,46 @@ int main(void) {
   }
   assert(text(p, "<</thi</think>A") && !text(p, "</think>B") && !text(p, "thinking")); oracles += 3;
   lie_grammar_program_release(p);
+  char close[] = "[[/reason]]";
+  assert(lie_composition_reasoning_marker(&d, base, true, close, strlen(close), &c) == LIE_COMPOSITION_OK);
+  memset(close, 'x', sizeof(close)); /* Construction owns its marker automaton. */
+  p = runtime(c, NULL); lie_composition_release(c);
+  assert(text(p, "Literal </think>.[[/reason]]A"));
+  assert(!text(p, "</think>A") && !text(p, "[[/reason]]B"));
+  lie_grammar_program_release(p); oracles += 3;
+  /* Model-declared markers exceed the legacy 11-byte tool opener. Exercise
+   * the old boundary and the declared maximum with self-overlapping prefixes. */
+  const size_t marker_lengths[] = {1, 8, 11, 12, 13, 63, 64};
+  for (size_t i=0;i<sizeof(marker_lengths)/sizeof(*marker_lengths);++i) {
+    size_t n=marker_lengths[i];
+    char declared[64], saved[64], framed[160];
+    memset(declared,'a',n); declared[n-1]='b'; memcpy(saved,declared,n);
+    assert(lie_composition_reasoning_marker(&d,base,true,declared,n,&c)==LIE_COMPOSITION_OK);
+    memset(declared,0,sizeof(declared));
+    p=runtime(c,NULL); lie_composition_release(c);
+    memcpy(framed,"prefix:",7); memcpy(framed+7,saved,n); framed[7+n]='A';
+    assert(accepts(p,(const uint8_t *)framed,8+n));
+    assert(!accepts(p,(const uint8_t *)framed,7+n));
+    framed[7+n]='B'; assert(!accepts(p,(const uint8_t *)framed,8+n));
+    memset(framed,'a',n-1); memcpy(framed+n-1,saved,n); framed[2*n-1]='A';
+    assert(accepts(p,(const uint8_t *)framed,2*n));
+    lie_grammar_program_release(p); oracles+=4;
+  }
+  c = (lie_grammar_composition *)&d;
+  assert(lie_composition_reasoning_marker(&d, base, true, NULL, 1, &c) == LIE_COMPOSITION_INVALID);
+  assert(lie_composition_reasoning_marker(&d, base, true, "", 0, &c) == LIE_COMPOSITION_INVALID);
+  assert(lie_composition_reasoning_marker(&d, base, true, "x", 65, &c) == LIE_COMPOSITION_INVALID);
+  assert(c == (lie_grammar_composition *)&d); refusals += 3;
+  /* A bounded-work refusal after partial construction must retire all owned
+   * storage without publishing a grammar, including maximum-length markers. */
+  {
+    memory m={0}; lie_composition_description limited=d; limited.max_work=20000;
+    limited.allocator=(lie_grammar_allocator){&m,allocate,release};
+    char wide[LIE_COMPOSITION_MARKER_BYTES]; memset(wide,'a',sizeof(wide)); wide[sizeof(wide)-1]='b';
+    c=(lie_grammar_composition *)&d;
+    assert(lie_composition_reasoning_marker(&limited,base,true,wide,sizeof(wide),&c)==LIE_COMPOSITION_WORK_LIMIT);
+    assert(c==(lie_grammar_composition *)&d && m.calls>5 && !m.live && !m.bytes); ++refusals;
+  }
   const lie_composition_tool tools[] = {{(const uint8_t *)"run", 3, arg}, {(const uint8_t *)"same", 4, arg}};
   const char *call = "<tool_call>{\"name\":\"run\",\"arguments\":B}</tool_call>";
   char twice[256]; (void)snprintf(twice, sizeof(twice), "%s%s", call, call);

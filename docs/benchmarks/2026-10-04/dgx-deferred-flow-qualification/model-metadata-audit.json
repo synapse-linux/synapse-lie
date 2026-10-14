@@ -1,0 +1,34 @@
+{
+  "exit_code": 0,
+  "recorded_ns": 1791149931739049133,
+  "scope": "Independent local transported metadata coverage, source binding and actual dispatch reports; raw bytes remain on .158 and require separate collection verification",
+  "compiled_source_manifest_sha256": "abea718ee917b778c9642928a9c05b54f1da05be9bc91a4c6b84dd308e483c12",
+  "fields_verified": 548,
+  "full_logit_vectors": 256,
+  "logit_elements_per_vector": 248320,
+  "output_ids_verified": 256,
+  "raw_witness_files_bound": 1352,
+  "deferred_flow_selections": {
+    "linear_calls": 11484,
+    "attention_calls": 3828,
+    "incoming_branches": 14674,
+    "no_logits_readouts": 63,
+    "expected_window_count": 319,
+    "all_expected_selections": true
+  },
+  "prefill_state_frontier": 131072,
+  "decode_input_frontier": 131326,
+  "decode_cache_frontier": 131327,
+  "pending_last_recurrent_row_excluded": true,
+  "complete_conversion_accepted": false,
+  "performance_accepted": false,
+  "files_sha256": {
+    "tools/tensorfold-v061/deferred-flow-evidence.py": "111c58a2257c2238cc70499fbb10cd1a0b93cfe55cdec133b06522decb0ea422",
+    "evidence/native-deferred-flow-qualification-observation-r3/raw/result.json": "0298fa725c85293f71033ed01e9248f65351fda9d5d7ffa8bf3832babc2932d4",
+    "evidence/native-deferred-flow-state-logits-observation-r1/raw/result.json": "2e985e40ebdbc28198d23d6c2d49ae2bb390b6e1e0edbe0186983787c506e01a",
+    "evidence/native-deferred-flow-state-logits-observation-r1/raw/field-comparison.json": "8feb8409007a6143dac177343cd4762b5d15af8d7943aea8f42d89e289941116",
+    "evidence/native-deferred-flow-state-logits-observation-r1/raw/output-comparison.json": "902c611128b926dd7e429cb538a7f319e02a2b33f9c72589a8ee71f8c6e5c3b6",
+    "evidence/native-deferred-flow-state-logits-observation-r1/raw/activation-manifest.json": "324fa1745ccd38e3f4cd2e79983edcfe50e91efbc50193f45e792d91987188fd",
+    "evidence/native-deferred-flow-state-logits-observation-r1/raw/native-activations/deferred-flow.json": "d4991496a1eb3ab43e8eb449bce618e3555d23b83a5b4e4cd5ded6cb313619e5"
+  }
+}

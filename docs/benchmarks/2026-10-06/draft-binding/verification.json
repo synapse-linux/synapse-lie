@@ -1,0 +1,516 @@
+{
+  "branch": "feature/dgx-spark",
+  "checker_source_sha256": "6f2d03b998d9b90679330b7d3cd1b7b4b7dc138a7516775388f8e5bdc95ccc9c",
+  "client_object_sha256": "0775006f1d38402ec3aea436c27feceb46fc92d28167a820bb8c4106efe94d62",
+  "client_source_sha256": "84487977c5aca3bd72d9974c496cd7c344d70954f65cb869a478932ccf6fc102",
+  "commands": {
+    "debug-build": {
+      "command": {
+        "argv": [
+          "cmake",
+          "--build",
+          "build/collective-dev-r1",
+          "--target",
+          "test-qwen-collective",
+          "test-cuda-collective-client-compile",
+          "-j2"
+        ],
+        "environment": {},
+        "started": "2026-10-06T20:03:35.066203+00:00"
+      },
+      "exit": 2,
+      "log_sha256": "50752099bb016bd362c98c377a5f20edf6c0d7dab6da31202a179a7ceb2e2359"
+    },
+    "debug-build-r2": {
+      "command": {
+        "argv": [
+          "cmake",
+          "--build",
+          "build/collective-dev-r1",
+          "--target",
+          "test-qwen-collective",
+          "test-cuda-collective-client-compile",
+          "-j2"
+        ],
+        "environment": {},
+        "started": "2026-10-06T20:04:04.469563+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "4365037da2ab88f1d144f8484987667e833eb5bbe01605d3637526bcd202f556"
+    },
+    "debug-build-r3": {
+      "command": {
+        "argv": [
+          "cmake",
+          "--build",
+          "build/collective-dev-r1",
+          "--target",
+          "test-qwen-collective",
+          "-j2"
+        ],
+        "environment": {},
+        "started": "2026-10-06T20:05:24.563888+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "328353d3677d4662bfa6e96062e444c4aa067c7a5aeb775f7a202395657c9512"
+    },
+    "debug-build-r4": {
+      "command": {
+        "argv": [
+          "cmake",
+          "--build",
+          "build/collective-dev-r1",
+          "--target",
+          "test-qwen-collective",
+          "-j2"
+        ],
+        "environment": {},
+        "started": "2026-10-06T20:05:39.051196+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "521c2bae48616faa4bae7f4845f7731f3924428a4f7a9f858ec007f7090cb5c2"
+    },
+    "debug-build-r5": {
+      "command": {
+        "argv": [
+          "cmake",
+          "--build",
+          "build/collective-dev-r1",
+          "--target",
+          "test-qwen-collective",
+          "-j2"
+        ],
+        "environment": {},
+        "started": "2026-10-06T20:06:08.403588+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "cada1fea3111d3c7f2dcbe4e24a4a0660fa74c9cd8e74a55578688b6e79c254a"
+    },
+    "debug-configure": {
+      "command": {
+        "argv": [
+          "cmake",
+          "-S",
+          ".",
+          "-B",
+          "build/collective-dev-r1"
+        ],
+        "environment": {},
+        "started": "2026-10-06T20:03:34.597072+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "fbcff6fa3eaaac3122eb334c07f75e27d3f2a31d02f2ed4b4f805e264e550511"
+    },
+    "debug-test": {
+      "command": {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/collective-dev-r1",
+          "--output-on-failure",
+          "-R",
+          "^qwen-collective-(owner|mtp-forward|mtp-absorb|mtp-draft)-cpu$"
+        ],
+        "environment": {},
+        "started": "2026-10-06T20:04:09.973361+00:00"
+      },
+      "exit": 8,
+      "log_sha256": "fddad2a7fb0ac9362227fab9912dfb2a1f59cbb7bf1cc3ea2f746f7a9a17f0c4"
+    },
+    "debug-test-r2": {
+      "command": {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/collective-dev-r1",
+          "--output-on-failure",
+          "-R",
+          "^qwen-collective-(owner|mtp-forward|mtp-absorb|mtp-draft)-cpu$"
+        ],
+        "environment": {},
+        "started": "2026-10-06T20:05:25.088844+00:00"
+      },
+      "exit": 8,
+      "log_sha256": "b44cb73ac9c0e0834807300ddc767461f9d22ae91a10294c8bf10ae9f777d657"
+    },
+    "debug-test-r3": {
+      "command": {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/collective-dev-r1",
+          "--output-on-failure",
+          "-R",
+          "^qwen-collective-(owner|mtp-forward|mtp-absorb|mtp-draft)-cpu$"
+        ],
+        "environment": {},
+        "started": "2026-10-06T20:05:39.586595+00:00"
+      },
+      "exit": 8,
+      "log_sha256": "5353b109a8b278778fcef6f72b96596323eeaa2a85091657aebd2f946fad0ec5"
+    },
+    "debug-test-r4": {
+      "command": {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/collective-dev-r1",
+          "--output-on-failure",
+          "-R",
+          "^qwen-collective-(owner|mtp-forward|mtp-absorb|mtp-draft)-cpu$"
+        ],
+        "environment": {},
+        "started": "2026-10-06T20:06:08.928118+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "2dcf643b9d96d3ea46470b586975bbbad52d03eccc701b3fda174949b41847c4"
+    },
+    "diagnose": {
+      "command": {
+        "argv": [
+          "gdb",
+          "--batch",
+          "-ex",
+          "break tests/test_qwen_collective.c:455",
+          "-ex",
+          "run --draft",
+          "-ex",
+          "print mtp_norms",
+          "-ex",
+          "print mtp_adds",
+          "-ex",
+          "print mtp_readouts",
+          "-ex",
+          "print mtp_f32",
+          "-ex",
+          "print mtp_mm_count",
+          "-ex",
+          "print draft_source_count",
+          "-ex",
+          "print n",
+          "build/collective-dev-r1/test-qwen-collective"
+        ],
+        "environment": {},
+        "started": "2026-10-06T20:04:23.700187+00:00"
+      },
+      "exit": 1,
+      "log_sha256": "f608c592c383d4666970a3cbc4c5e5ca8adb98e7d261e0956138b605b441e2b6"
+    },
+    "diagnose-r2": {
+      "command": {
+        "argv": [
+          "gdb",
+          "-nx",
+          "-nh",
+          "--batch",
+          "-ex",
+          "run --draft",
+          "-ex",
+          "print mtp_norms",
+          "-ex",
+          "print mtp_adds",
+          "-ex",
+          "print mtp_readouts",
+          "-ex",
+          "print mtp_f32",
+          "-ex",
+          "print mtp_mm_count",
+          "-ex",
+          "print draft_source_count",
+          "-ex",
+          "bt 4",
+          "build/collective-dev-r1/test-qwen-collective"
+        ],
+        "environment": {},
+        "started": "2026-10-06T20:04:55.237854+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "42c177164569b5f1128e056cd53443aaa1af2057d379671d2bd62773db0b4542"
+    },
+    "failed-build-preserve": {
+      "command": {
+        "argv": [
+          "python3",
+          "-B",
+          "evidence/collective-draft-binding-dev-r1/capture.py",
+          "failed-build",
+          "dev"
+        ],
+        "environment": {},
+        "started": "2026-10-06T20:04:04.234750+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "7187bfeaadbc41c863f0dba25729a302ccf263018285e0d7427e697cc0cd18a9"
+    },
+    "failed-control-preserve": {
+      "command": {
+        "argv": [
+          "python3",
+          "-B",
+          "evidence/collective-draft-binding-dev-r1/capture.py",
+          "failed-control",
+          "dev"
+        ],
+        "environment": {},
+        "started": "2026-10-06T20:04:23.429637+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "14e20f030453609b4a8f1b3b03c3c5813fb19f94f5b82eeb23c2840086046dcd"
+    },
+    "failed-control-r2-preserve": {
+      "command": {
+        "argv": [
+          "python3",
+          "-B",
+          "evidence/collective-draft-binding-dev-r1/capture.py",
+          "failed-control-r2",
+          "dev"
+        ],
+        "environment": {},
+        "started": "2026-10-06T20:05:38.818982+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "8bcc70bd07eb2cc89e7033fc0542e2ce22906172c592381e6dcbd56345c1a998"
+    },
+    "failed-control-r3-preserve": {
+      "command": {
+        "argv": [
+          "python3",
+          "-B",
+          "evidence/collective-draft-binding-dev-r1/capture.py",
+          "failed-control-r3",
+          "dev"
+        ],
+        "environment": {},
+        "started": "2026-10-06T20:06:08.114893+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "1692256b76e57d1a94d76a3822d10d4c0dc9ca43c1d0570efebfb94cace3c9df"
+    },
+    "final-preserve": {
+      "command": {
+        "argv": [
+          "python3",
+          "-B",
+          "evidence/collective-draft-binding-dev-r1/capture.py",
+          "final",
+          "dev",
+          "san"
+        ],
+        "environment": {},
+        "started": "2026-10-06T20:10:55.223621+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "35254378f797cadf754dc43ab5ee8685e7779d90ff6c26c83b54c04543011c75"
+    },
+    "original-chain": {
+      "command": {
+        "argv": [
+          "python3",
+          "-B",
+          "tools/tensorfold-v061/check-draft-policy-host.py",
+          "--binary",
+          "build/collective-dev-r1/test-qwen-collective",
+          "--chains-only",
+          "--output",
+          "evidence/collective-draft-binding-dev-r1/original-chain.json"
+        ],
+        "environment": {},
+        "started": "2026-10-06T20:06:20.196160+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "6569f3c6a84411d44271bda843d82dfa4537eac88c5d86ae8f36a1efb4d73dff"
+    },
+    "original-chain-r2": {
+      "command": {
+        "argv": [
+          "python3",
+          "-B",
+          "tools/tensorfold-v061/check-draft-policy-host.py",
+          "--binary",
+          "build/collective-dev-r1/test-qwen-collective",
+          "--chains-only",
+          "--output",
+          "evidence/collective-draft-binding-dev-r1/original-chain-r2.json"
+        ],
+        "environment": {},
+        "started": "2026-10-06T20:08:03.310384+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "2750bd4177a7240ec2b1dedb8a2fb7285a5ee0bc71a66be372f44ba18b2aa153"
+    },
+    "san-build": {
+      "command": {
+        "argv": [
+          "cmake",
+          "--build",
+          "build/collective-san-r1",
+          "--target",
+          "test-qwen-collective",
+          "-j2"
+        ],
+        "environment": {},
+        "started": "2026-10-06T20:06:20.893810+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "bafd4321fdef4b3a082810d1299bc44f2155cba38cf68e02c5b5481bd43ccf10"
+    },
+    "san-configure": {
+      "command": {
+        "argv": [
+          "cmake",
+          "-S",
+          ".",
+          "-B",
+          "build/collective-san-r1"
+        ],
+        "environment": {},
+        "started": "2026-10-06T20:06:20.436716+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "d1705113b4398d8ccb43acbd1e7d6cc97bc0da1313227caf29033615dfac5294"
+    },
+    "san-test": {
+      "command": {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/collective-san-r1",
+          "--output-on-failure",
+          "-R",
+          "^qwen-collective-(owner|mtp-forward|mtp-absorb|mtp-draft)-cpu$"
+        ],
+        "environment": {
+          "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+          "UBSAN_OPTIONS": "halt_on_error=1"
+        },
+        "started": "2026-10-06T20:07:13.558360+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "1371f82d3581a7161f8e964bed3c7e6a435358043979e936e5150953e879e730"
+    },
+    "source-check": {
+      "command": {
+        "argv": [
+          "git",
+          "diff",
+          "--check"
+        ],
+        "environment": {},
+        "started": "2026-10-06T20:10:55.147869+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "evidence": "evidence/collective-draft-binding-dev-r1",
+  "original_chain": {
+    "binary_sha256": "3c78eafc3b42f3bfe374d3c668271b125d831c9514c87a86a66a39be1f4a74bb",
+    "bit_exact_confidences": 0,
+    "candidate_consumer_tested": false,
+    "choice_frames": 0,
+    "full_algorithm_parity": false,
+    "gpu_candidate_extraction": false,
+    "matching_chain_frames": 16,
+    "matching_physical_tokens": 0,
+    "maximum_confidence_ulp": 0,
+    "numpy_version": "2.5.3",
+    "original_sha256": {
+      "engine/exact_sampling.py": "2c48ecd6ae129e5c08706cd7a1508893c0772e995914af1c02e4b5aa6053c8d8",
+      "families/qwen4_exp/cuda/gdn_multi.py": "8f9721bf2510b312c475d107637e0ee3fba427205d305947a6031700367e90d4",
+      "families/qwen4_exp/cuda/multi.py": "843ef7122094733abbb1c759324e400319cda4dddb6b61ee489630bdb28a4f5b"
+    },
+    "performance_evidence": false,
+    "real_model_inference": false,
+    "schema": "synapse-lie.original-draft-policy-host.v1",
+    "scope": "unchanged original methods over symbolic residuals/completed candidate packets; HOST policy/sampling only",
+    "upstream_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788"
+  },
+  "original_chain_sha256": "c82ec627cb6cfd45dc65f64ef2f8453136f641914bfca317350f48564d1cef0d",
+  "preserved_failures": {
+    "debug-build": "Fixture printf loop triggers misleading-indentation warning",
+    "debug-test": "Fixture expects separate qmm for input projection owned inside multi-attention",
+    "debug-test-r2": "Fixture MoE instrumentation count accumulates across separate owner cases",
+    "debug-test-r3": "Fixture RMS instrumentation is not reset between independent failure owners",
+    "diagnose": "GDB startup initialization/ptrace refusal; no inferior trace",
+    "diagnose-r2": "Diagnostic exit0 observes SIGABRT/counters, not successful test execution"
+  },
+  "qualification": {
+    "asan_ubsan_lsan_tests": 4,
+    "benchmark_request_selection": "AR",
+    "copy_index_producer": false,
+    "cpu_model_forward": false,
+    "debug_tests": 4,
+    "extra_explicit_stream_drains": 0,
+    "failure_retirement_cases": 11,
+    "full_algorithm_parity": false,
+    "gpu_arithmetic": false,
+    "gpu_candidate_extraction": false,
+    "literal_original_gdn_kept_row_operands": true,
+    "new_completion_objects": 0,
+    "new_workers": 0,
+    "original_constructor_warm_cut": false,
+    "original_host_chain_traces": 16,
+    "original_single_packet_readback": false,
+    "performance_parity": false,
+    "prefix_resume_pending_pressure": false,
+    "real_model_inference": false,
+    "remote_cuda_build": false,
+    "selected_core_numerical_mtp_draft_binding": true,
+    "speculative_main_prefix_acceptance": false,
+    "unchanged_old_phase_values_public_layouts": true
+  },
+  "remaining": [
+    "original GPU candidate producer bound before the same single-packet readback frontier",
+    "speculative main acceptance, copy-index production and single-engine prompt-join draft branch",
+    "kept snapshots, partial cuts and constructor synthetic warm-up",
+    "prefix restore/resume-tail and pending-stream memory pressure",
+    "complete fresh CUDA SDK/model State/logit/token/stochastic/mixed/long-context/fault acceptance",
+    "matched repeated native/original performance comparison"
+  ],
+  "schema": "synapse-lie.collective-mtp-draft-host.v1",
+  "snapshots": {
+    "failed-build": {
+      "accepted_qualification": false,
+      "artifact_files": 266,
+      "files": 434,
+      "incomplete_build_artifacts": true,
+      "manifest_sha256": "dfdeb1ccb144fbb3fda0b9cada6fb30f20cdfedb0558b7ed519b48183f3f10c5",
+      "source_files": 168
+    },
+    "failed-control": {
+      "accepted_qualification": false,
+      "artifact_files": 266,
+      "files": 434,
+      "incomplete_build_artifacts": false,
+      "manifest_sha256": "384b11da2a508c37984f879dd5eeb8fc917e14a64791a86dd6e875e7b2154bc0",
+      "source_files": 168
+    },
+    "failed-control-r2": {
+      "accepted_qualification": false,
+      "artifact_files": 266,
+      "files": 434,
+      "incomplete_build_artifacts": false,
+      "manifest_sha256": "cae2dd9e88f67f9e3b002a5afe8839c6bfc764d8a43f86727403d1e150a0cee4",
+      "source_files": 168
+    },
+    "failed-control-r3": {
+      "accepted_qualification": false,
+      "artifact_files": 266,
+      "files": 434,
+      "incomplete_build_artifacts": false,
+      "manifest_sha256": "f5eec45f61f0192564461ec8eee9973df0ce3346621ef03e01a5aab5563e5cdd",
+      "source_files": 168
+    },
+    "final": {
+      "accepted_qualification": true,
+      "artifact_files": 533,
+      "files": 720,
+      "incomplete_build_artifacts": false,
+      "manifest_sha256": "63056eed9894c1d9d1d56fedfa59fe84d91f6e10dcaaadecb585d2bbba85e696",
+      "source_files": 187
+    }
+  },
+  "source_parent": "dacc948f9d0efd6e6ef94678b6a766993d40008a",
+  "upstream_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788"
+}

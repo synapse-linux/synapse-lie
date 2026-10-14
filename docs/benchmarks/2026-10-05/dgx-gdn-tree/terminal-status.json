@@ -1,0 +1,26 @@
+{
+  "attempt": "native-gdn-tree-build-r1",
+  "supervisor": {
+    "pid": 3318353,
+    "same_identity": false,
+    "missing": true
+  },
+  "recorded_exit_code": 0,
+  "ended_ns": 1791154561673175734,
+  "errors": [],
+  "arms": [
+    {
+      "name": "cuda-build",
+      "exit_code": 0
+    },
+    {
+      "name": "cpu-contract-ordinary",
+      "exit_code": 0
+    },
+    {
+      "name": "cpu-contract-asan",
+      "exit_code": 0
+    }
+  ],
+  "container_inspect_exit_code": 1
+}

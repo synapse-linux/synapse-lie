@@ -1,0 +1,80 @@
+{
+  "schema": "synapse-lie.hc-upmix-unroll-build.v1",
+  "date": "2026-10-09",
+  "scope": "One device-hidden incremental build/link of HC up/mix outer-pair unroll on dedicated .158, followed by read-only SASS/resources; no GPU model or benchmark execution",
+  "source_commit": "06dded326d3f8df1305c21016602965a67640c37",
+  "source_sync": {
+    "prior_remote_checkpoint": "da3d64ee4a5b881298b255a97165b423ad2b17c4",
+    "prior_full_tracked_manifest_sha256": "865268582052e6c590efc2ea6ae6fab5b2f6f7af9d13d6482a420a09ade25b43",
+    "changed_tracked_files": 7,
+    "delta_archive_sha256": "fc7223813155fc8ff2c2319f560dba4107bbe693652af4ad65840678962367e6",
+    "full_tracked_manifest_sha256": "d85bcd68b03131151db20ab6bf174e52ec7fca5edacf4a2ac585132de5d427db",
+    "tracked_files_verified_before_build": 4613,
+    "build_script_sha256": "ead254c65efcc696632698d02ae758e3bec82c2ec255a4a0fd6cac68214f0051",
+    "source_transfer_exit_code": 0
+  },
+  "build": {
+    "tree": "build/modelopt-source-c5a0f0dd",
+    "command": "CUDA_VISIBLE_DEVICES=-1 cmake --build build/modelopt-source-c5a0f0dd --target synapse-lie-bench --parallel 2",
+    "hc_cuda_object_compilations": 1,
+    "benchmark_executable_links": 1,
+    "supervisor_exit_code": 0,
+    "child_exit_code": 0,
+    "elapsed_seconds": 5.44949094299227,
+    "samples": 7,
+    "samples_with_violations": 0,
+    "maximum_observed_gpu_c": 41.0,
+    "minimum_observed_available_bytes": 126707109888,
+    "child_absent": true,
+    "remaining_owned_identities": 0,
+    "lease_device": 66306,
+    "lease_inode": 35395086,
+    "executable_sha256": "f10a405b4a1fad3b3cadb42f878929bfbf201e600e1ff60e22d3eb49eb039799"
+  },
+  "independent_postflight": {
+    "exit_code": 0,
+    "nonblocking_lock_acquired": true,
+    "lease_device": 66306,
+    "lease_inode": 35395086,
+    "executable_sha256": "f10a405b4a1fad3b3cadb42f878929bfbf201e600e1ff60e22d3eb49eb039799"
+  },
+  "generated_comparison": {
+    "original_cubin_sha256": "6bc8e5100d60186fb198929661f69335ec09be499d96c2008a9b2a849c3ec6e3",
+    "original_upmix_static_hmma_bf16": 80,
+    "previous_native_static_hmma_bf16": 16,
+    "current_native_static_hmma_bf16": 80,
+    "current_native_selected_upmix_registers": 54,
+    "current_native_selected_upmix_shared_bytes": 7168,
+    "current_native_selected_upmix_stack_bytes": 0,
+    "current_native_selected_upmix_local_bytes": 0,
+    "original_upmix_registers": 108,
+    "original_upmix_static_shared_bytes": 1024,
+    "original_upmix_shared_bytes_from_cache_metadata": 8192,
+    "current_native_selected_down_registers": 56,
+    "current_native_selected_down_shared_bytes": 10880,
+    "note": "Static HMMA count and source loop expansion now correspond. Different resources and instruction scheduling remain; no equality of numerical output or throughput follows."
+  },
+  "local_evidence_sha256": {
+    "evidence/native-hc-unroll-build-06dded32/start.json": "c03a93a6b9939e6503adef809245e246e1abdba4d2c6d8628bd40497d1a8123c",
+    "evidence/native-hc-unroll-build-06dded32/result.json": "d4b94f016886ea008c37b2695efe9868ab744e1662cfe5f91360a4bf73b85dfd",
+    "evidence/native-hc-unroll-build-06dded32/command.log": "7f88bcefc660f9d9b076b8b8830ff4b8142cb4829bce0ed4ee3742882b1d10a2",
+    "evidence/native-hc-unroll-build-06dded32/observations.jsonl": "a4d0999700186e72dce66bb14b85587d5fa2781f0342f4d65a60fd71ac300643",
+    "evidence/native-hc-unroll-build-06dded32/upmix-selected.sass": "72c5e612140120d255f716906cb49b034b8136e55adb0df6598dfd1cfc9a1724",
+    "evidence/native-hc-unroll-build-06dded32/resource-usage.txt": "6ec21224707c7fca9fca30f67a3c95330d5b92afcf7dadfefea0b5fd8241fd4b",
+    "evidence/native-hc-unroll-build-06dded32/original-upmix-resources.txt": "a2b4e63bd310cd6caaa7ffbdb6c463e99ccc10627b05c57734ab926a1f7054d0"
+  },
+  "command_exit_codes": {
+    "source_transfer": 0,
+    "supervised_build": 0,
+    "evidence_collection": 0,
+    "independent_postflight": 0,
+    "native_selected_sass_read": 0,
+    "native_resource_read": 0,
+    "original_resource_read": 0
+  },
+  "limitation": "The reused build tree retains an older configured LIE_BUILD_ID. This verifies compilation and one generated scheduling property, not full model correctness or performance. The grouped model campaign needs a build labeled for the exact current checkpoint.",
+  "tests_run": false,
+  "gpu_execution": false,
+  "algorithmic_parity_accepted": false,
+  "performance_parity_accepted": false
+}

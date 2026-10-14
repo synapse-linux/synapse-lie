@@ -128,7 +128,7 @@ static char *string(reader *r, size_t *bytes) {
     } else
       goto fail;
   }
-  if (!closed || !lie_utf8_valid(out, n, true))
+  if (!closed || !lie_utf8_valid(out, n, false))
     goto fail;
   out[n] = 0;
   *bytes = n;
@@ -242,8 +242,8 @@ static oj_node *value(reader *r, unsigned depth) {
           key->type = OJ_STRING;
           key->start = r->p;
           key->string = string(r, &key->string_bytes);
-          if (!key->string) {
-            free(key);
+          if (!key->string || memchr(key->string, 0, key->string_bytes)) {
+            oj_free(key);
             goto fail;
           }
           key->bytes = (size_t)(r->p - key->start);

@@ -1,0 +1,532 @@
+{
+  "scope": "Complete48-layer64-token prefill diagnostic; first two HC captures have64 rows, later HC/GDN captures have the last row, first GDN has64 rows; original v0.6.1 does not expose97 computed down-projection buffers",
+  "first_hc_exact": true,
+  "first_gdn": {
+    "original-forward-order-r2": {
+      "compared_fields": 1394,
+      "exact_fields": 64,
+      "all_fields_exact": false,
+      "first_gdn_fields": {
+        "gdn-000-q.f32": {
+          "original_sha256": "7e207ddd106c75d3118bc0d020f5e8fa95176247603a883a1151d83be9f9e0a6",
+          "native_sha256": "7e207ddd106c75d3118bc0d020f5e8fa95176247603a883a1151d83be9f9e0a6",
+          "exact": true
+        },
+        "gdn-000-k.f32": {
+          "original_sha256": "704bdb460b97dcc35915b318885d7cbf2d533fa0e435ae3fd982f1456bb73bc2",
+          "native_sha256": "704bdb460b97dcc35915b318885d7cbf2d533fa0e435ae3fd982f1456bb73bc2",
+          "exact": true
+        },
+        "gdn-000-v.bf16": {
+          "original_sha256": "438cdad6186c02cd266fd64a3b1f15e2dbda9dbe69dd6cf5f259e689a250b044",
+          "native_sha256": "438cdad6186c02cd266fd64a3b1f15e2dbda9dbe69dd6cf5f259e689a250b044",
+          "exact": true
+        },
+        "gdn-000-output.bf16": {
+          "original_sha256": "84a895e2a879b7cde7c2880fdbe0c8ced5550df9e4c0c31184f173a2c08d7b68",
+          "native_sha256": "84a895e2a879b7cde7c2880fdbe0c8ced5550df9e4c0c31184f173a2c08d7b68",
+          "exact": true
+        },
+        "gdn-000-g.f32": {
+          "original_sha256": "d5938f239a2c91aaa9f3c62929e22d48def2b2b4e206d273e5aaf947935db919",
+          "native_sha256": "d5938f239a2c91aaa9f3c62929e22d48def2b2b4e206d273e5aaf947935db919",
+          "exact": true
+        },
+        "gdn-000-beta.f32": {
+          "original_sha256": "eeff565bc3ee0e27663bb298e9dca8ba4746a02f5aa82aa1741078f674953667",
+          "native_sha256": "eeff565bc3ee0e27663bb298e9dca8ba4746a02f5aa82aa1741078f674953667",
+          "exact": true
+        },
+        "gdn-000-projection.bf16": {
+          "original_sha256": "14c12fe2b3d6c0608aa57d9be96726d059c2635540c6463ef9cb6dbd86351bd1",
+          "native_sha256": "14c12fe2b3d6c0608aa57d9be96726d059c2635540c6463ef9cb6dbd86351bd1",
+          "exact": true
+        },
+        "gdn-000-sums.f32": {
+          "original_sha256": "f2d58bb587460560c74a6f5ac8befbc7b606d0b56905a33fb1a7501dfb7896d8",
+          "native_sha256": "f2d58bb587460560c74a6f5ac8befbc7b606d0b56905a33fb1a7501dfb7896d8",
+          "exact": true
+        },
+        "gdn-000-y.bf16": {
+          "original_sha256": "b556d3913af0c130b4e1c6bd497f7cfb2e427b1082ab860bb32a0ca130ad2aaa",
+          "native_sha256": "b556d3913af0c130b4e1c6bd497f7cfb2e427b1082ab860bb32a0ca130ad2aaa",
+          "exact": true
+        }
+      }
+    },
+    "original-forward-v061-r1": {
+      "compared_fields": 1297,
+      "exact_fields": 62,
+      "all_fields_exact": false,
+      "first_gdn_fields": {
+        "gdn-000-q.f32": {
+          "original_sha256": "7e207ddd106c75d3118bc0d020f5e8fa95176247603a883a1151d83be9f9e0a6",
+          "native_sha256": "7e207ddd106c75d3118bc0d020f5e8fa95176247603a883a1151d83be9f9e0a6",
+          "exact": true
+        },
+        "gdn-000-k.f32": {
+          "original_sha256": "704bdb460b97dcc35915b318885d7cbf2d533fa0e435ae3fd982f1456bb73bc2",
+          "native_sha256": "704bdb460b97dcc35915b318885d7cbf2d533fa0e435ae3fd982f1456bb73bc2",
+          "exact": true
+        },
+        "gdn-000-v.bf16": {
+          "original_sha256": "438cdad6186c02cd266fd64a3b1f15e2dbda9dbe69dd6cf5f259e689a250b044",
+          "native_sha256": "438cdad6186c02cd266fd64a3b1f15e2dbda9dbe69dd6cf5f259e689a250b044",
+          "exact": true
+        },
+        "gdn-000-output.bf16": {
+          "original_sha256": "84a895e2a879b7cde7c2880fdbe0c8ced5550df9e4c0c31184f173a2c08d7b68",
+          "native_sha256": "84a895e2a879b7cde7c2880fdbe0c8ced5550df9e4c0c31184f173a2c08d7b68",
+          "exact": true
+        },
+        "gdn-000-g.f32": {
+          "original_sha256": "d5938f239a2c91aaa9f3c62929e22d48def2b2b4e206d273e5aaf947935db919",
+          "native_sha256": "d5938f239a2c91aaa9f3c62929e22d48def2b2b4e206d273e5aaf947935db919",
+          "exact": true
+        },
+        "gdn-000-beta.f32": {
+          "original_sha256": "eeff565bc3ee0e27663bb298e9dca8ba4746a02f5aa82aa1741078f674953667",
+          "native_sha256": "eeff565bc3ee0e27663bb298e9dca8ba4746a02f5aa82aa1741078f674953667",
+          "exact": true
+        },
+        "gdn-000-projection.bf16": {
+          "original_sha256": "14c12fe2b3d6c0608aa57d9be96726d059c2635540c6463ef9cb6dbd86351bd1",
+          "native_sha256": "14c12fe2b3d6c0608aa57d9be96726d059c2635540c6463ef9cb6dbd86351bd1",
+          "exact": true
+        },
+        "gdn-000-sums.f32": {
+          "original_sha256": "f2d58bb587460560c74a6f5ac8befbc7b606d0b56905a33fb1a7501dfb7896d8",
+          "native_sha256": "f2d58bb587460560c74a6f5ac8befbc7b606d0b56905a33fb1a7501dfb7896d8",
+          "exact": true
+        },
+        "gdn-000-y.bf16": {
+          "original_sha256": "b556d3913af0c130b4e1c6bd497f7cfb2e427b1082ab860bb32a0ca130ad2aaa",
+          "native_sha256": "b556d3913af0c130b4e1c6bd497f7cfb2e427b1082ab860bb32a0ca130ad2aaa",
+          "exact": true
+        }
+      }
+    }
+  },
+  "original_versions": {
+    "scope": "Read-only comparison of completed original GPU activation captures; no new GPU work or performance evidence",
+    "compared_fields": 1297,
+    "exact_fields": 1297,
+    "legacy_only": [
+      "hc-000-down.bf16",
+      "hc-001-down.bf16",
+      "hc-002-down.bf16",
+      "hc-003-down.bf16",
+      "hc-004-down.bf16",
+      "hc-005-down.bf16",
+      "hc-006-down.bf16",
+      "hc-007-down.bf16",
+      "hc-008-down.bf16",
+      "hc-009-down.bf16",
+      "hc-010-down.bf16",
+      "hc-011-down.bf16",
+      "hc-012-down.bf16",
+      "hc-013-down.bf16",
+      "hc-014-down.bf16",
+      "hc-015-down.bf16",
+      "hc-016-down.bf16",
+      "hc-017-down.bf16",
+      "hc-018-down.bf16",
+      "hc-019-down.bf16",
+      "hc-020-down.bf16",
+      "hc-021-down.bf16",
+      "hc-022-down.bf16",
+      "hc-023-down.bf16",
+      "hc-024-down.bf16",
+      "hc-025-down.bf16",
+      "hc-026-down.bf16",
+      "hc-027-down.bf16",
+      "hc-028-down.bf16",
+      "hc-029-down.bf16",
+      "hc-030-down.bf16",
+      "hc-031-down.bf16",
+      "hc-032-down.bf16",
+      "hc-033-down.bf16",
+      "hc-034-down.bf16",
+      "hc-035-down.bf16",
+      "hc-036-down.bf16",
+      "hc-037-down.bf16",
+      "hc-038-down.bf16",
+      "hc-039-down.bf16",
+      "hc-040-down.bf16",
+      "hc-041-down.bf16",
+      "hc-042-down.bf16",
+      "hc-043-down.bf16",
+      "hc-044-down.bf16",
+      "hc-045-down.bf16",
+      "hc-046-down.bf16",
+      "hc-047-down.bf16",
+      "hc-048-down.bf16",
+      "hc-049-down.bf16",
+      "hc-050-down.bf16",
+      "hc-051-down.bf16",
+      "hc-052-down.bf16",
+      "hc-053-down.bf16",
+      "hc-054-down.bf16",
+      "hc-055-down.bf16",
+      "hc-056-down.bf16",
+      "hc-057-down.bf16",
+      "hc-058-down.bf16",
+      "hc-059-down.bf16",
+      "hc-060-down.bf16",
+      "hc-061-down.bf16",
+      "hc-062-down.bf16",
+      "hc-063-down.bf16",
+      "hc-064-down.bf16",
+      "hc-065-down.bf16",
+      "hc-066-down.bf16",
+      "hc-067-down.bf16",
+      "hc-068-down.bf16",
+      "hc-069-down.bf16",
+      "hc-070-down.bf16",
+      "hc-071-down.bf16",
+      "hc-072-down.bf16",
+      "hc-073-down.bf16",
+      "hc-074-down.bf16",
+      "hc-075-down.bf16",
+      "hc-076-down.bf16",
+      "hc-077-down.bf16",
+      "hc-078-down.bf16",
+      "hc-079-down.bf16",
+      "hc-080-down.bf16",
+      "hc-081-down.bf16",
+      "hc-082-down.bf16",
+      "hc-083-down.bf16",
+      "hc-084-down.bf16",
+      "hc-085-down.bf16",
+      "hc-086-down.bf16",
+      "hc-087-down.bf16",
+      "hc-088-down.bf16",
+      "hc-089-down.bf16",
+      "hc-090-down.bf16",
+      "hc-091-down.bf16",
+      "hc-092-down.bf16",
+      "hc-093-down.bf16",
+      "hc-094-down.bf16",
+      "hc-095-down.bf16",
+      "hc-096-down.bf16"
+    ],
+    "v061_only": []
+  },
+  "branch_blend": {
+    "prefill-branch.bf16": {
+      "elements": 163840,
+      "exact_elements": 163840,
+      "exact": true,
+      "left_sha256": "63139a95a69588119d5df5ead59ce4e0c0daa23ab3ac0736b635306288dacaa3",
+      "right_sha256": "63139a95a69588119d5df5ead59ce4e0c0daa23ab3ac0736b635306288dacaa3"
+    },
+    "prefill-h.bf16": {
+      "elements": 655360,
+      "exact_elements": 655360,
+      "exact": true,
+      "left_sha256": "5eeee461e2289e12ecdb6b91c7ce9655542b35e162ee1a2b06ca870ee5f19dd2",
+      "right_sha256": "5eeee461e2289e12ecdb6b91c7ce9655542b35e162ee1a2b06ca870ee5f19dd2"
+    },
+    "prefill-pss.f32": {
+      "elements": 2560,
+      "exact_elements": 2560,
+      "exact": true,
+      "left_sha256": "ef17510693cd87f31f5b2bd0b8fde885a085df1de9a588692589f4cdeac120cf",
+      "right_sha256": "ef17510693cd87f31f5b2bd0b8fde885a085df1de9a588692589f4cdeac120cf"
+    },
+    "affine-branch.bf16": {
+      "elements": 163840,
+      "exact_elements": 163840,
+      "exact": true,
+      "left_sha256": "59f6392486c3019db1904602b9f0bedae116148f0502d1226326faa376628703",
+      "right_sha256": "59f6392486c3019db1904602b9f0bedae116148f0502d1226326faa376628703"
+    },
+    "affine-h.bf16": {
+      "elements": 655360,
+      "exact_elements": 655360,
+      "exact": true,
+      "left_sha256": "f22ea5c0da71fa46d0901346aaa340a79d8cfc30c9d654f01c14b9d44ecadb57",
+      "right_sha256": "f22ea5c0da71fa46d0901346aaa340a79d8cfc30c9d654f01c14b9d44ecadb57"
+    },
+    "affine-pss.f32": {
+      "elements": 2560,
+      "exact_elements": 2560,
+      "exact": true,
+      "left_sha256": "c71dc46ccd05da3d92b28b941fc768a7a65c1cbe786d63c8a85c7eb430785d1b",
+      "right_sha256": "c71dc46ccd05da3d92b28b941fc768a7a65c1cbe786d63c8a85c7eb430785d1b"
+    },
+    "reference-h.bf16": {
+      "elements": 655360,
+      "exact_elements": 655360,
+      "exact": true,
+      "left_sha256": "5eeee461e2289e12ecdb6b91c7ce9655542b35e162ee1a2b06ca870ee5f19dd2",
+      "right_sha256": "5eeee461e2289e12ecdb6b91c7ce9655542b35e162ee1a2b06ca870ee5f19dd2"
+    },
+    "original-retained-h.bf16": {
+      "elements": 655360,
+      "exact_elements": 655360,
+      "exact": true,
+      "left_sha256": "5eeee461e2289e12ecdb6b91c7ce9655542b35e162ee1a2b06ca870ee5f19dd2",
+      "right_sha256": "5eeee461e2289e12ecdb6b91c7ce9655542b35e162ee1a2b06ca870ee5f19dd2"
+    },
+    "reference-pss.f32": {
+      "elements": 2560,
+      "exact_elements": 2560,
+      "exact": true,
+      "left_sha256": "ef17510693cd87f31f5b2bd0b8fde885a085df1de9a588692589f4cdeac120cf",
+      "right_sha256": "ef17510693cd87f31f5b2bd0b8fde885a085df1de9a588692589f4cdeac120cf"
+    },
+    "original-retained-pss.f32": {
+      "elements": 2560,
+      "exact_elements": 2560,
+      "exact": true,
+      "left_sha256": "ef17510693cd87f31f5b2bd0b8fde885a085df1de9a588692589f4cdeac120cf",
+      "right_sha256": "ef17510693cd87f31f5b2bd0b8fde885a085df1de9a588692589f4cdeac120cf"
+    }
+  },
+  "hc_001_before_after": {
+    "hc-001-down.bf16": {
+      "before": {
+        "bytes": 41472,
+        "elements": 20736,
+        "same_shape": true,
+        "exact_elements": 15178,
+        "exact": false,
+        "max_abs": 1.0,
+        "rms": 0.05994262467464511
+      },
+      "after": {
+        "bytes": 41472,
+        "elements": 20736,
+        "same_shape": true,
+        "exact_elements": 20735,
+        "exact": false,
+        "max_abs": 0.015625,
+        "rms": 0.00010850694444444444
+      }
+    },
+    "hc-001-act_sums.f32": {
+      "before": {
+        "bytes": 2560,
+        "elements": 640,
+        "same_shape": true,
+        "exact_elements": 3,
+        "exact": false,
+        "max_abs": 0.14722442626953125,
+        "rms": 0.030006397402096
+      },
+      "after": {
+        "bytes": 2560,
+        "elements": 640,
+        "same_shape": true,
+        "exact_elements": 640,
+        "exact": true
+      }
+    },
+    "hc-001-mix_sums.f32": {
+      "before": {
+        "bytes": 20480,
+        "elements": 5120,
+        "same_shape": true,
+        "exact_elements": 11,
+        "exact": false,
+        "max_abs": 0.0435638427734375,
+        "rms": 0.009056041303709817
+      },
+      "after": {
+        "bytes": 20480,
+        "elements": 5120,
+        "same_shape": true,
+        "exact_elements": 5120,
+        "exact": true
+      }
+    },
+    "hc-001-up.bf16": {
+      "before": {
+        "bytes": 1310720,
+        "elements": 655360,
+        "same_shape": true,
+        "exact_elements": 399840,
+        "exact": false,
+        "max_abs": 0.25,
+        "rms": 0.015036191090692092
+      },
+      "after": {
+        "bytes": 1310720,
+        "elements": 655360,
+        "same_shape": true,
+        "exact_elements": 655360,
+        "exact": true
+      }
+    },
+    "hc-001-act.bf16": {
+      "before": {
+        "bytes": 40960,
+        "elements": 20480,
+        "same_shape": true,
+        "exact_elements": 15478,
+        "exact": false,
+        "max_abs": 0.125,
+        "rms": 0.005270615475946266
+      },
+      "after": {
+        "bytes": 40960,
+        "elements": 20480,
+        "same_shape": true,
+        "exact_elements": 20480,
+        "exact": true
+      }
+    },
+    "hc-001-norm_sums.f32": {
+      "before": {
+        "bytes": 81920,
+        "elements": 20480,
+        "same_shape": true,
+        "exact_elements": 306,
+        "exact": false,
+        "max_abs": 0.1807861328125,
+        "rms": 0.019730560050195488
+      },
+      "after": {
+        "bytes": 81920,
+        "elements": 20480,
+        "same_shape": true,
+        "exact_elements": 20479,
+        "exact": false,
+        "max_abs": 0.0009765625,
+        "rms": 6.823937919616057e-06
+      }
+    },
+    "hc-001-normed.bf16": {
+      "before": {
+        "bytes": 1310720,
+        "elements": 655360,
+        "same_shape": true,
+        "exact_elements": 515040,
+        "exact": false,
+        "max_abs": 0.125,
+        "rms": 0.0034215430414868356
+      },
+      "after": {
+        "bytes": 1310720,
+        "elements": 655360,
+        "same_shape": true,
+        "exact_elements": 655359,
+        "exact": false,
+        "max_abs": 0.0009765625,
+        "rms": 1.206313194339134e-06
+      }
+    },
+    "hc-001-inject.bf16": {
+      "before": {
+        "bytes": 512,
+        "elements": 256,
+        "same_shape": true,
+        "exact_elements": 239,
+        "exact": false,
+        "max_abs": 0.00390625,
+        "rms": 0.000534287328390615
+      },
+      "after": {
+        "bytes": 512,
+        "elements": 256,
+        "same_shape": true,
+        "exact_elements": 256,
+        "exact": true
+      }
+    },
+    "hc-001-pss.f32": {
+      "before": {
+        "bytes": 10240,
+        "elements": 2560,
+        "same_shape": true,
+        "exact_elements": 0,
+        "exact": false,
+        "max_abs": 0.0004830360412597656,
+        "rms": 3.1581380316089996e-05
+      },
+      "after": {
+        "bytes": 10240,
+        "elements": 2560,
+        "same_shape": true,
+        "exact_elements": 2560,
+        "exact": true
+      }
+    },
+    "hc-001-h.bf16": {
+      "before": {
+        "bytes": 1310720,
+        "elements": 655360,
+        "same_shape": true,
+        "exact_elements": 509770,
+        "exact": false,
+        "max_abs": 0.0009765625,
+        "rms": 2.094662782558046e-05
+      },
+      "after": {
+        "bytes": 1310720,
+        "elements": 655360,
+        "same_shape": true,
+        "exact_elements": 655360,
+        "exact": true
+      }
+    },
+    "hc-001-mixed.bf16": {
+      "before": {
+        "bytes": 327680,
+        "elements": 163840,
+        "same_shape": true,
+        "exact_elements": 87521,
+        "exact": false,
+        "max_abs": 0.03125,
+        "rms": 0.0015830424146071923
+      },
+      "after": {
+        "bytes": 327680,
+        "elements": 163840,
+        "same_shape": true,
+        "exact_elements": 163840,
+        "exact": true
+      }
+    }
+  },
+  "initial_prefill_logits": {
+    "position": 64,
+    "before": {
+      "bytes": 496640,
+      "elements": 248320,
+      "same_shape": true,
+      "exact_elements": 3839,
+      "exact": false,
+      "max_abs": 0.9375,
+      "rms": 0.19186100436318657
+    },
+    "after": {
+      "bytes": 496640,
+      "elements": 248320,
+      "same_shape": true,
+      "exact_elements": 4572,
+      "exact": false,
+      "max_abs": 0.96875,
+      "rms": 0.16805145277106115
+    },
+    "older_output21_position84_rms": 0.333436,
+    "older_position_comparable": false
+  },
+  "complete_native_capture": {
+    "counts": {
+      "event": "capture_counts",
+      "hc": 97,
+      "ple": 1,
+      "gdn": 36,
+      "position": 64,
+      "vocab": 248320
+    },
+    "native_activation_files": 1394,
+    "compared_fields": 1070,
+    "exact_fields": 49,
+    "first_nonexact_hc": "hc-001-normed.bf16",
+    "all_fields_exact": false
+  },
+  "all_parity_gates_passed": false
+}

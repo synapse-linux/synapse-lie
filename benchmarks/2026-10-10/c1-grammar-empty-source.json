@@ -1,0 +1,23 @@
+{
+  "schema": "synapse-lie-c1-grammar-empty-source-v2",
+  "date": "2026-10-10",
+  "branch": "feature/dgx-spark",
+  "original_source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "source_sha256": {
+    "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/multi.py": "843ef7122094733abbb1c759324e400319cda4dddb6b61ee489630bdb28a4f5b",
+    "include/lie/prompt_policy.h": "8e21e733149ea1864451c266afe1f47804f545069c6cfb7e4318ef2d093664d4",
+    "src/prompt_policy.c": "8df7ccd95857661a5e5b8ce3f698bbcec46f39acfe647c9c83dda32a74d52567",
+    "tools/cuda-bench-original.h": "e822634cea3cadbec166ff1a5f62df163d2349b1275f767bb8216240c831e787",
+    "tests/test_prompt_policy.c": "4f6aa685e562afb6bc2e76a3f0e0c2655b105f83d3223ed5339018607f3a156a"
+  },
+  "source_boundary": "MultiDecoder.round returns failed streams when grammar preparation leaves no live decoder, before selecting a converged prompt piece. Shared C17 prompt policy now returns the same decision; the original-request comparison client re-enters _make_room on the next round.",
+  "focused_verification": {
+    "prompt_policy_ctest_normal_exit": 0,
+    "prompt_policy_ctest_asan_ubsan_exit": 0,
+    "focused_ctests_per_build": 2,
+    "client_object_compile_normal_exit": 0,
+    "client_object_compile_asan_ubsan_exit": 0,
+    "git_diff_check_exit": 0
+  },
+  "limits": "Source control correspondence and object compilation only. No original-weight GPU mixed-request, State/logit, failure-retirement, or performance qualification."
+}

@@ -1,0 +1,9 @@
+{
+  "exit_code": 0,
+  "time_ns": 1791099283958392987,
+  "archive_sha256": "dc4c1a734b282cfabb5ec0e55c5c027b7862924cdc7e23f0eb42b31ccde9ff60",
+  "archive_bytes": 236099763,
+  "files_verified": 435,
+  "remote_numerical_capture_exit_code": 125,
+  "raw_numeric_failures_preserved": true
+}

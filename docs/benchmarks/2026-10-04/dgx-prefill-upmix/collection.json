@@ -1,0 +1,580 @@
+{
+  "started_ns": 1791114789401202067,
+  "supervisor": {
+    "pid": 2433244,
+    "start_ticks": 81133815,
+    "group": 2433243,
+    "parent": 2433243,
+    "state": "R"
+  },
+  "exit_code": 0,
+  "errors": [],
+  "scope": "Immutable evidence, artifact and process-retirement verification only",
+  "postflight": false,
+  "performance_accepted": false,
+  "conversion_one_to_one_accepted": false,
+  "model_integration_accepted": false,
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "fixture_files_verified": 66,
+  "reference_stopped": true,
+  "reference_configuration_preserved": true,
+  "gpu_free": true,
+  "sources_verified": {
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/e9b64519004f7140": 7,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/801f56ba21ff5eba": 849,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/eac7166e7f21d30d": 1,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-router-qualification-r1/source": 391
+  },
+  "qualified_artifacts_sha256": {
+    "synapse-lie-bench": "63298ec25a50ee80f90205023fe075eaaf8ac48405aff1e7378792ad5a1c5b00",
+    "test-cuda-forward-capture": "91bce9bf429726f919435f15cedef96330f58f2293dd745d2da71977ef3403ab",
+    "test-cuda-layer-guards": "695f4948684daf8b82ee15915e5cf2a2251db4db740841218dfdfdafb170e1be",
+    "test-cuda-qsa-score": "4c9cd58900e252763d146d25305a73ed01201b607154b2ac4c7b27d9f83cab35",
+    "test-cuda-moe": "6ce1dfc0566cc9d66acd7931a42278820b7a2739388c1a996461f29491710d6d"
+  },
+  "candidate_artifacts_sha256": {
+    "equal-input-ordinary": "03db3b4e4da9742ff7137982f895c2537f82c8f05f26d7b80caa03539bcb8cae",
+    "equal-input-asan": "8a2455adc5f1bdf649fa3747c38340c32882e759d9d8b6c8a2c174eed65b7566",
+    "upmix.o": "b12aa2298029ac8899ce8ec776d31911c9fedddda39c7bf53222efe7c7baf705",
+    "libhc-prefill-upmix.so": "cf87727a144a3c790c1a2615faa60e64b62414bd895adc479a5d770196226205",
+    "contract.o": "ebae4620a082c0e5a39e35cf442cd1fe1fb4d68258004575803fcaefcc354ff8",
+    "contract-ordinary": "01ba020327e7c83b3a8fa75d3428c17239604ffd60073205925d22fcd78fe434",
+    "contract-asan": "6dda924994d87b5af7eb2d7d23584069ed983e2f33104d8e231f1908e103e839"
+  },
+  "owned_identities_absent": 41,
+  "files_verified": 110,
+  "files": {
+    "native-prefill-upmix-qualification-r1/build/command.log": "f3841656cce7ad4ab15928491dcaec14f4c2134fcc65678fefff6321ee3fc26d",
+    "native-prefill-upmix-qualification-r1/build/observations.jsonl": "5bde587a5ae61ea93551ebae69f879b9a6d22fb724551feae4a8cb1965d707a4",
+    "native-prefill-upmix-qualification-r1/build/result.json": "2906c75a04cdf33f72863cc7c45074d844db33c425aa55c02d7abdd1eecb663e",
+    "native-prefill-upmix-qualification-r1/build/start.json": "4451a54c0c7371e16992b321826d8083ddc575c3fef22daa78d48e9be09ae2e9",
+    "native-prefill-upmix-qualification-r1/cpu-contract-asan/command.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "native-prefill-upmix-qualification-r1/cpu-contract-asan/observations.jsonl": "e51452ed6b65d6dd9db19d286090533dc31beca99df959e8326d283e5406b2d7",
+    "native-prefill-upmix-qualification-r1/cpu-contract-asan/result.json": "ba6702b53fb717e7d13f7cb18ca77ed7c7636d8287f9b32e024fae101c781304",
+    "native-prefill-upmix-qualification-r1/cpu-contract-asan/start.json": "08517d85546ff12fb938d7710a60adbc630ee30326fc5d1722490865f87c2a67",
+    "native-prefill-upmix-qualification-r1/cpu-contract-ordinary/command.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "native-prefill-upmix-qualification-r1/cpu-contract-ordinary/observations.jsonl": "8ec658b4ddc19cb85122f90b907774f58172e5ae23a4b4f62d490d7e3d1dd69d",
+    "native-prefill-upmix-qualification-r1/cpu-contract-ordinary/result.json": "46b47361508d9051f9ff0dbcb9901ef32e886a9d9b2470a2b6c8b95f0e83fa77",
+    "native-prefill-upmix-qualification-r1/cpu-contract-ordinary/start.json": "215a31e910179bfed292be8fda4b810912efd1c04aac75bb805b365d242e47b0",
+    "native-prefill-upmix-qualification-r1/equal-input-asan/command.log": "da5f3ce9101c5055e2660ad5bfde4c68b4189735046ec924530e2782d2c9cf0c",
+    "native-prefill-upmix-qualification-r1/equal-input-asan/observations.jsonl": "feb15669bede513d4fd02cb61d0f5edc47143eb601643b00ec5b388f695ee304",
+    "native-prefill-upmix-qualification-r1/equal-input-asan/result.json": "63e371e86405810d9755e987df39e62ab2620a1652f6918884c9756b81abb3b0",
+    "native-prefill-upmix-qualification-r1/equal-input-asan/start.json": "4d4a6447a53de1492abb5b91b8fc13ddc731ae57002c2e5f8bf3ad4aa54ab70c",
+    "native-prefill-upmix-qualification-r1/equal-input-initcheck/command.log": "7af79204ed78e1d328c211b785d8c34191ec0dc05f45e961447af3b4c712456c",
+    "native-prefill-upmix-qualification-r1/equal-input-initcheck/observations.jsonl": "3e783cf489b22de68e9863527b0d833adfb16e792f74c280d3e3920620045ac1",
+    "native-prefill-upmix-qualification-r1/equal-input-initcheck/result.json": "4f991d3f2a7c0242b588d4316373c8dabeb08f93d9754f4d0199e9c9974182a3",
+    "native-prefill-upmix-qualification-r1/equal-input-initcheck/start.json": "ad190fb1d26244555014f606df74ec6bc8398e4bf9b36a6370f7c18c7b793f6e",
+    "native-prefill-upmix-qualification-r1/equal-input-memcheck/command.log": "7af79204ed78e1d328c211b785d8c34191ec0dc05f45e961447af3b4c712456c",
+    "native-prefill-upmix-qualification-r1/equal-input-memcheck/observations.jsonl": "51e8418553433b352fe682ce1ec910090cf05e7920efeaba819ff9b6e71d4ad9",
+    "native-prefill-upmix-qualification-r1/equal-input-memcheck/result.json": "76255be73b6ebc0059b30747589d4ab318e2b4bc96a492897c5a777f8ffc05f0",
+    "native-prefill-upmix-qualification-r1/equal-input-memcheck/start.json": "325e59c0ffb3bebb22d904f19b76b6d51c2ae0b13236c63be815ddd51c68bb84",
+    "native-prefill-upmix-qualification-r1/equal-input-ordinary/command.log": "da5f3ce9101c5055e2660ad5bfde4c68b4189735046ec924530e2782d2c9cf0c",
+    "native-prefill-upmix-qualification-r1/equal-input-ordinary/observations.jsonl": "4aab965b19997ffc0bb575ce4c5f354457e05bd3632b94390fa227c87a5f4b07",
+    "native-prefill-upmix-qualification-r1/equal-input-ordinary/result.json": "82a9faf96ecd3cbf58d4f05f1d6e611937ea02b69821b60d725b55014c7e97b6",
+    "native-prefill-upmix-qualification-r1/equal-input-ordinary/start.json": "b2e5be449ca1250a9116cd29020eff819525f419242929ad0becb7ffce2549e5",
+    "native-prefill-upmix-qualification-r1/equal-input-racecheck/command.log": "503285af100c395977710308f0d19f1f1727f234c20dc999c029fc5381f000cb",
+    "native-prefill-upmix-qualification-r1/equal-input-racecheck/observations.jsonl": "eb96b7274a0c8f87463bba05c3204015adf0bf251493bb6ce4b598a7edab9d86",
+    "native-prefill-upmix-qualification-r1/equal-input-racecheck/result.json": "dd6a2f84178ce77da6f852e8a8539f257e4a99615339d573aaf083b5dae3f9af",
+    "native-prefill-upmix-qualification-r1/equal-input-racecheck/start.json": "4b2e9c1c6fdcf79612c0834e0e00a7d802b11bd0b6183767bdace1b0ca0d5df1",
+    "native-prefill-upmix-qualification-r1/equal-input-synccheck/command.log": "7af79204ed78e1d328c211b785d8c34191ec0dc05f45e961447af3b4c712456c",
+    "native-prefill-upmix-qualification-r1/equal-input-synccheck/observations.jsonl": "8dcff663f568df005fc84a9ee594155e9033fe1b22c5e8570a6fcafb0e2cb289",
+    "native-prefill-upmix-qualification-r1/equal-input-synccheck/result.json": "ea1a5df5ff3c2ee450d09c7792016402fd8cee20b3d889bbe81f2f16d5d2e077",
+    "native-prefill-upmix-qualification-r1/equal-input-synccheck/start.json": "9fb32a1d22d1b93c9f503f6d16fa62c3ab0333d45f5de051a603f75c1e38b954",
+    "native-prefill-upmix-qualification-r1/original-fixtures/result.json": "9f7c511260fccdefa2c0cd44a25c5e9a37ea57f6f5f2f2d59463925c864bbdaf",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-17-act.bin": "541651b80be986ceb08d064e8f3d1a019d6e80dd6a4900cca95ba9ea45b79cef",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-17-biases.bin": "5dae61dc5d132906fb3a70f123ab5ad6f51ca38ed7131f1efcd498e646d62a6b",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-17-native-mixed.bin": "ec27495914e07a418267b2297eb152c78602a926477b669c456f16900b6faa57",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-17-native-sums.bin": "5beb2803afcf76965d38e8a7a5b6b4af9d1479b9ce80ae79f0407075b5c5a21b",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-17-native-up.bin": "350451a764cf2e96cac5b32b27d20e6236965465591cccdfb31342f5bab01199",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-17-normed.bin": "e6a975044c29fd785a4e693434ca27e68b60d8ea53189c9c1a9459681492f669",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-17-original-mixed.bin": "ec27495914e07a418267b2297eb152c78602a926477b669c456f16900b6faa57",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-17-original-sums.bin": "5beb2803afcf76965d38e8a7a5b6b4af9d1479b9ce80ae79f0407075b5c5a21b",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-17-original-up.bin": "350451a764cf2e96cac5b32b27d20e6236965465591cccdfb31342f5bab01199",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-17-scales.bin": "4d99e4ba097de00ac8a9dc62b07d17cb0f4ae2fd8492ca60088b75c763ab0358",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-17-tiled-words.bin": "3086d0aa00b3e80493b6649c42ec17c25d40457f5f48d5d9d98325584f867f73",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-2048-act.bin": "2e64f072c29a8a6dde0987cbb2d1249fb3a60ea4483af2a308b9247a019f9c60",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-2048-biases.bin": "5dae61dc5d132906fb3a70f123ab5ad6f51ca38ed7131f1efcd498e646d62a6b",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-2048-native-mixed.bin": "60cd806a02336ecd8a005493147b1cd7e1fe01ebf9c14558de7a0c1f554a275f",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-2048-native-sums.bin": "f6fca3b18336ada478d6f2b00dde27e5d1c6fb7b2be253c28622454fadee7e6c",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-2048-native-up.bin": "47d92244e9e034d7c6cc9df540b88a2f44048dba1b0f0755993f8ee886959895",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-2048-normed.bin": "5a52e73101ca16aea103d8395934406918496bc5ea845126ab00ad7c3613352e",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-2048-original-mixed.bin": "60cd806a02336ecd8a005493147b1cd7e1fe01ebf9c14558de7a0c1f554a275f",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-2048-original-sums.bin": "f6fca3b18336ada478d6f2b00dde27e5d1c6fb7b2be253c28622454fadee7e6c",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-2048-original-up.bin": "47d92244e9e034d7c6cc9df540b88a2f44048dba1b0f0755993f8ee886959895",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-2048-scales.bin": "4d99e4ba097de00ac8a9dc62b07d17cb0f4ae2fd8492ca60088b75c763ab0358",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-2048-tiled-words.bin": "3086d0aa00b3e80493b6649c42ec17c25d40457f5f48d5d9d98325584f867f73",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-32-act.bin": "99f0336165144e8e422326b9c75d1e55033d45ebe1d96c90d3126bc06ed744f2",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-32-biases.bin": "5dae61dc5d132906fb3a70f123ab5ad6f51ca38ed7131f1efcd498e646d62a6b",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-32-native-mixed.bin": "65162864babcff001cc505c35513e6b0cc9c43734fa0701160bafba07cf964bf",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-32-native-sums.bin": "0d0931c03ff47e716d2ffbdf6a8463355eaa7f245dbe5a7fa16718f5ebd81ddd",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-32-native-up.bin": "8b78095bbf80c3529dadb67e8e518c8973af196da26178f4dc16ed8affd0a47e",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-32-normed.bin": "25071ec9e90696b51b6c3fb8e2444e122d43628f03a4a9b5ec57bf4cc1aa5c7c",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-32-original-mixed.bin": "65162864babcff001cc505c35513e6b0cc9c43734fa0701160bafba07cf964bf",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-32-original-sums.bin": "0d0931c03ff47e716d2ffbdf6a8463355eaa7f245dbe5a7fa16718f5ebd81ddd",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-32-original-up.bin": "8b78095bbf80c3529dadb67e8e518c8973af196da26178f4dc16ed8affd0a47e",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-32-scales.bin": "4d99e4ba097de00ac8a9dc62b07d17cb0f4ae2fd8492ca60088b75c763ab0358",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-32-tiled-words.bin": "3086d0aa00b3e80493b6649c42ec17c25d40457f5f48d5d9d98325584f867f73",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-511-act.bin": "6c2f9097aeadaff1d68d7e5b3ee12b0474e582c977f876bdaf9f166861d1bf08",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-511-biases.bin": "5dae61dc5d132906fb3a70f123ab5ad6f51ca38ed7131f1efcd498e646d62a6b",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-511-native-mixed.bin": "a3b6534ffbf4cf9e8073253873042e68431505fe6ea84d4191c2e99a6f017e0b",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-511-native-sums.bin": "4cdc8f0623d5fd9e8d5d5dde8f11a557d543b88babfcaaf59d3a181ee9dbe3de",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-511-native-up.bin": "952d574468b2a9c93f6fc1dc030d0ff95763b5ba69463ec8954a459038aece9a",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-511-normed.bin": "40e3997e9721ffde9d9a1de96ea4a2bf60d739e92409415ab4fa6d21857d4ed0",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-511-original-mixed.bin": "a3b6534ffbf4cf9e8073253873042e68431505fe6ea84d4191c2e99a6f017e0b",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-511-original-sums.bin": "4cdc8f0623d5fd9e8d5d5dde8f11a557d543b88babfcaaf59d3a181ee9dbe3de",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-511-original-up.bin": "952d574468b2a9c93f6fc1dc030d0ff95763b5ba69463ec8954a459038aece9a",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-511-scales.bin": "4d99e4ba097de00ac8a9dc62b07d17cb0f4ae2fd8492ca60088b75c763ab0358",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-511-tiled-words.bin": "3086d0aa00b3e80493b6649c42ec17c25d40457f5f48d5d9d98325584f867f73",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-512-act.bin": "58262b473f5fde68118883e50ff2405f1f4e3154f657c3cebd48470cb04492d2",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-512-biases.bin": "5dae61dc5d132906fb3a70f123ab5ad6f51ca38ed7131f1efcd498e646d62a6b",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-512-native-mixed.bin": "f1835a8eb798311688e4c245b6a666a7d7d8da33f0d160573686af3958182b45",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-512-native-sums.bin": "72b808cee6e255b012d3952cbe215d79efe7a63451c6f2972ec8ff2f8c8320c6",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-512-native-up.bin": "de62aaf9ab700f05c12633e3d4f574ef0ed36e7f40f447fc04f3ade2d6ef6ad9",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-512-normed.bin": "7715ef3c869eb80eaf5fccd5e9a96be03830398f330bdc06a60a82c247e4218a",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-512-original-mixed.bin": "f1835a8eb798311688e4c245b6a666a7d7d8da33f0d160573686af3958182b45",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-512-original-sums.bin": "72b808cee6e255b012d3952cbe215d79efe7a63451c6f2972ec8ff2f8c8320c6",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-512-original-up.bin": "de62aaf9ab700f05c12633e3d4f574ef0ed36e7f40f447fc04f3ade2d6ef6ad9",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-512-scales.bin": "4d99e4ba097de00ac8a9dc62b07d17cb0f4ae2fd8492ca60088b75c763ab0358",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-512-tiled-words.bin": "3086d0aa00b3e80493b6649c42ec17c25d40457f5f48d5d9d98325584f867f73",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-513-act.bin": "c6e6e99c27f727d2eb6e8def6f99cf5ebee5f62ae9b2b925c290230a9077a7c1",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-513-biases.bin": "5dae61dc5d132906fb3a70f123ab5ad6f51ca38ed7131f1efcd498e646d62a6b",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-513-native-mixed.bin": "b3c09b0091abf73592976494bf43aa716e50f920e20fdaa3f137018c0d65db3c",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-513-native-sums.bin": "7f1c3bbda04dca4161bbfebb18e79a31735a88ef627811665811bae58c4e434d",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-513-native-up.bin": "3e7e5405e796941305e2188704ea437a78aa61c665caf43a71a47cb3fc0f3879",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-513-normed.bin": "eae3f6dc9b412c2cb220ee2b024e80589ca4ba5b89a710c7dead11ad194d4638",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-513-original-mixed.bin": "b3c09b0091abf73592976494bf43aa716e50f920e20fdaa3f137018c0d65db3c",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-513-original-sums.bin": "7f1c3bbda04dca4161bbfebb18e79a31735a88ef627811665811bae58c4e434d",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-513-original-up.bin": "3e7e5405e796941305e2188704ea437a78aa61c665caf43a71a47cb3fc0f3879",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-513-scales.bin": "4d99e4ba097de00ac8a9dc62b07d17cb0f4ae2fd8492ca60088b75c763ab0358",
+    "native-prefill-upmix-qualification-r1/original-fixtures/rows-513-tiled-words.bin": "3086d0aa00b3e80493b6649c42ec17c25d40457f5f48d5d9d98325584f867f73",
+    "native-prefill-upmix-qualification-r1/original-selfcheck/command.log": "39570394771443603b1d6e5a520592b26c73cc6d3f79be0fe35b75bfbe309415",
+    "native-prefill-upmix-qualification-r1/original-selfcheck/observations.jsonl": "49b7fb49bae6a61139eb282036c78a14b593e677b8624281872b93b8257e818a",
+    "native-prefill-upmix-qualification-r1/original-selfcheck/result.json": "05cdc48dd0e92aa756c641ad67490c84e707f32176046ac8369877fb994530c9",
+    "native-prefill-upmix-qualification-r1/original-selfcheck/start.json": "63455b4c738b6d56dcbe8ec6eaf7d0d00a4c3c95f3f672a814d279b9eb7d0f9b",
+    "native-prefill-upmix-qualification-r1/reference-after.json": "49990e3875c076bf294a3e787a7d30c1ef9dd76ce9fd594d98d673cbf66ffe38",
+    "native-prefill-upmix-qualification-r1/reference-before.json": "49990e3875c076bf294a3e787a7d30c1ef9dd76ce9fd594d98d673cbf66ffe38",
+    "native-prefill-upmix-qualification-r1/result.json": "f3fc0b898fdff6711869933bd4dc18bad9efe9653ab9219a70a0e73fa2b2c4bd"
+  },
+  "identities": [
+    {
+      "pid": 2429213,
+      "start_ticks": 81100675,
+      "group": 2429212,
+      "parent": 2429212,
+      "state": "R"
+    },
+    {
+      "pid": 2429316,
+      "start_ticks": 81100715,
+      "group": 2429316,
+      "parent": 2429293,
+      "state": "S"
+    },
+    {
+      "pid": 2429316,
+      "start_ticks": 81100715,
+      "group": 2429316,
+      "parent": 2429293,
+      "state": "S"
+    },
+    {
+      "pid": 2429339,
+      "start_ticks": 81100720,
+      "group": 2429316,
+      "parent": 2429316,
+      "state": "S"
+    },
+    {
+      "pid": 2429341,
+      "start_ticks": 81100721,
+      "group": 2429316,
+      "parent": 2429339,
+      "state": "D"
+    },
+    {
+      "pid": 2429213,
+      "start_ticks": 81100675,
+      "group": 2429212,
+      "parent": 2429212,
+      "state": "R"
+    },
+    {
+      "pid": 2429213,
+      "start_ticks": 81100675,
+      "group": 2429212,
+      "parent": 2429212,
+      "state": "R"
+    },
+    {
+      "pid": 2429213,
+      "start_ticks": 81100675,
+      "group": 2429212,
+      "parent": 2429212,
+      "state": "R"
+    },
+    {
+      "pid": 2430871,
+      "start_ticks": 81101745,
+      "group": 2430871,
+      "parent": 2430845,
+      "state": "R"
+    },
+    {
+      "pid": 2430871,
+      "start_ticks": 81101745,
+      "group": 2430871,
+      "parent": 2430845,
+      "state": "R"
+    },
+    {
+      "pid": 2429213,
+      "start_ticks": 81100675,
+      "group": 2429212,
+      "parent": 2429212,
+      "state": "R"
+    },
+    {
+      "pid": 2431460,
+      "start_ticks": 81102200,
+      "group": 2431460,
+      "parent": 2431435,
+      "state": "S"
+    },
+    {
+      "pid": 2431460,
+      "start_ticks": 81102200,
+      "group": 2431460,
+      "parent": 2431435,
+      "state": "S"
+    },
+    {
+      "pid": 2431533,
+      "start_ticks": 81102211,
+      "group": 2431460,
+      "parent": 2431460,
+      "state": "S"
+    },
+    {
+      "pid": 2431534,
+      "start_ticks": 81102211,
+      "group": 2431460,
+      "parent": 2431533,
+      "state": "Z"
+    },
+    {
+      "pid": 2431535,
+      "start_ticks": 81102211,
+      "group": 2431460,
+      "parent": 2431533,
+      "state": "S"
+    },
+    {
+      "pid": 2431536,
+      "start_ticks": 81102211,
+      "group": 2431460,
+      "parent": 2431533,
+      "state": "S"
+    },
+    {
+      "pid": 2431556,
+      "start_ticks": 81102214,
+      "group": 2431460,
+      "parent": 2431460,
+      "state": "S"
+    },
+    {
+      "pid": 2431557,
+      "start_ticks": 81102214,
+      "group": 2431557,
+      "parent": 2431556,
+      "state": "S"
+    },
+    {
+      "pid": 2431558,
+      "start_ticks": 81102214,
+      "group": 2431557,
+      "parent": 2431557,
+      "state": "R"
+    },
+    {
+      "pid": 2431591,
+      "start_ticks": 81102259,
+      "group": 2431460,
+      "parent": 2431460,
+      "state": "S"
+    },
+    {
+      "pid": 2431597,
+      "start_ticks": 81102259,
+      "group": 2431460,
+      "parent": 2431591,
+      "state": "Z"
+    },
+    {
+      "pid": 2429213,
+      "start_ticks": 81100675,
+      "group": 2429212,
+      "parent": 2429212,
+      "state": "R"
+    },
+    {
+      "pid": 2431126,
+      "start_ticks": 81101918,
+      "group": 2431126,
+      "parent": 2431101,
+      "state": "S"
+    },
+    {
+      "pid": 2431126,
+      "start_ticks": 81101918,
+      "group": 2431126,
+      "parent": 2431101,
+      "state": "S"
+    },
+    {
+      "pid": 2431201,
+      "start_ticks": 81101928,
+      "group": 2431126,
+      "parent": 2431126,
+      "state": "S"
+    },
+    {
+      "pid": 2431202,
+      "start_ticks": 81101928,
+      "group": 2431126,
+      "parent": 2431201,
+      "state": "Z"
+    },
+    {
+      "pid": 2431203,
+      "start_ticks": 81101928,
+      "group": 2431126,
+      "parent": 2431201,
+      "state": "S"
+    },
+    {
+      "pid": 2431204,
+      "start_ticks": 81101928,
+      "group": 2431126,
+      "parent": 2431201,
+      "state": "S"
+    },
+    {
+      "pid": 2431225,
+      "start_ticks": 81101931,
+      "group": 2431126,
+      "parent": 2431126,
+      "state": "S"
+    },
+    {
+      "pid": 2431226,
+      "start_ticks": 81101931,
+      "group": 2431226,
+      "parent": 2431225,
+      "state": "S"
+    },
+    {
+      "pid": 2431227,
+      "start_ticks": 81101931,
+      "group": 2431226,
+      "parent": 2431226,
+      "state": "R"
+    },
+    {
+      "pid": 2431259,
+      "start_ticks": 81101972,
+      "group": 2431126,
+      "parent": 2431126,
+      "state": "S"
+    },
+    {
+      "pid": 2431265,
+      "start_ticks": 81101973,
+      "group": 2431126,
+      "parent": 2431259,
+      "state": "S"
+    },
+    {
+      "pid": 2429213,
+      "start_ticks": 81100675,
+      "group": 2429212,
+      "parent": 2429212,
+      "state": "R"
+    },
+    {
+      "pid": 2430621,
+      "start_ticks": 81101575,
+      "group": 2430621,
+      "parent": 2430597,
+      "state": "R"
+    },
+    {
+      "pid": 2430621,
+      "start_ticks": 81101575,
+      "group": 2430621,
+      "parent": 2430597,
+      "state": "R"
+    },
+    {
+      "pid": 2429213,
+      "start_ticks": 81100675,
+      "group": 2429212,
+      "parent": 2429212,
+      "state": "R"
+    },
+    {
+      "pid": 2431791,
+      "start_ticks": 81102486,
+      "group": 2431791,
+      "parent": 2431768,
+      "state": "S"
+    },
+    {
+      "pid": 2431791,
+      "start_ticks": 81102486,
+      "group": 2431791,
+      "parent": 2431768,
+      "state": "S"
+    },
+    {
+      "pid": 2431884,
+      "start_ticks": 81102502,
+      "group": 2431791,
+      "parent": 2431791,
+      "state": "S"
+    },
+    {
+      "pid": 2431885,
+      "start_ticks": 81102502,
+      "group": 2431885,
+      "parent": 2431884,
+      "state": "S"
+    },
+    {
+      "pid": 2431886,
+      "start_ticks": 81102502,
+      "group": 2431885,
+      "parent": 2431885,
+      "state": "R"
+    },
+    {
+      "pid": 2431919,
+      "start_ticks": 81102548,
+      "group": 2431791,
+      "parent": 2431791,
+      "state": "S"
+    },
+    {
+      "pid": 2431925,
+      "start_ticks": 81102548,
+      "group": 2431791,
+      "parent": 2431919,
+      "state": "R"
+    },
+    {
+      "pid": 2429213,
+      "start_ticks": 81100675,
+      "group": 2429212,
+      "parent": 2429212,
+      "state": "R"
+    },
+    {
+      "pid": 2432562,
+      "start_ticks": 81104175,
+      "group": 2432562,
+      "parent": 2432538,
+      "state": "S"
+    },
+    {
+      "pid": 2432562,
+      "start_ticks": 81104175,
+      "group": 2432562,
+      "parent": 2432538,
+      "state": "S"
+    },
+    {
+      "pid": 2432636,
+      "start_ticks": 81104185,
+      "group": 2432562,
+      "parent": 2432562,
+      "state": "S"
+    },
+    {
+      "pid": 2432639,
+      "start_ticks": 81104185,
+      "group": 2432562,
+      "parent": 2432636,
+      "state": "R"
+    },
+    {
+      "pid": 2432659,
+      "start_ticks": 81104188,
+      "group": 2432562,
+      "parent": 2432562,
+      "state": "S"
+    },
+    {
+      "pid": 2432660,
+      "start_ticks": 81104188,
+      "group": 2432660,
+      "parent": 2432659,
+      "state": "S"
+    },
+    {
+      "pid": 2432661,
+      "start_ticks": 81104188,
+      "group": 2432660,
+      "parent": 2432660,
+      "state": "R"
+    },
+    {
+      "pid": 2432694,
+      "start_ticks": 81104232,
+      "group": 2432562,
+      "parent": 2432562,
+      "state": "S"
+    },
+    {
+      "pid": 2432700,
+      "start_ticks": 81104232,
+      "group": 2432562,
+      "parent": 2432694,
+      "state": "R"
+    },
+    {
+      "pid": 2429213,
+      "start_ticks": 81100675,
+      "group": 2429212,
+      "parent": 2429212,
+      "state": "R"
+    },
+    {
+      "pid": 2430244,
+      "start_ticks": 81101070,
+      "group": 2430244,
+      "parent": 2430220,
+      "state": "R"
+    },
+    {
+      "pid": 2430244,
+      "start_ticks": 81101070,
+      "group": 2430244,
+      "parent": 2430220,
+      "state": "R"
+    },
+    {
+      "pid": 2429213,
+      "start_ticks": 81100675,
+      "group": 2429212,
+      "parent": 2429212,
+      "state": "R"
+    }
+  ],
+  "archive_bytes": 220009908,
+  "archive_sha256": "e1418e5caa839c39575a9d21e6db78b9b726d3a5d3ccf36238b5ff68b3934960",
+  "ended_ns": 1791114802046610191
+}

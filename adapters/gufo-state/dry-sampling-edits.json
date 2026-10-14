@@ -1,0 +1,101 @@
+{
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "scope": "C17 DRY per-sequence state, clone/reset/accept, dense/compact/grammar/MTP probabilities and reporting; disabled by default.",
+  "edits": [
+    {
+      "path": "src/core/sampling.hpp",
+      "old": "#include \"lie/sampling.h\"",
+      "new": "#include \"lie/sampling.h\"\n#include \"gufo_dry.hpp\""
+    },
+    {
+      "path": "src/core/sampling.hpp",
+      "old": "  std::shared_ptr<const TokenConstraint> constraint;",
+      "new": "  std::shared_ptr<const TokenConstraint> constraint;\n  std::shared_ptr<const lie_gufo::DryConfig> dry;"
+    },
+    {
+      "path": "src/core/sampling.hpp",
+      "old": "  lie_gufo::OwnedHistory history_;",
+      "new": "  lie_gufo::OwnedHistory history_;\n  lie_gufo::OwnedDry dry_;"
+    },
+    {
+      "path": "src/core/sampling.cpp",
+      "old": "void SamplingConfig::Validate() const {",
+      "new": "void SamplingConfig::Validate() const {\n#if !LIE_C17_SAMPLING\n  if (dry) throw std::invalid_argument(\"DRY requires the C17 sampler\");\n#endif\n  if (dry && (!lie_dry_options_valid(&dry->options) || !dry->vocabulary || !dry->breakers))\n    throw std::invalid_argument(\"invalid C17 DRY configuration\");"
+    },
+    {
+      "path": "src/core/sampling.cpp",
+      "old": "  return !logit_bias.empty() || repeat_penalty != 1.0F || frequency_penalty != 0.0F ||",
+      "new": "  return bool(dry) || !logit_bias.empty() || repeat_penalty != 1.0F || frequency_penalty != 0.0F ||"
+    },
+    {
+      "path": "src/core/sampling.cpp",
+      "old": "    std::span<const TokenId> generated_tokens) {\n  if (config.constraint) {",
+      "new": "    std::span<const TokenId> generated_tokens) {\n  if (config.constraint || config.dry) {"
+    },
+    {
+      "path": "src/core/sampling.cpp",
+      "old": "    : config_(config),\n      rng_state_(InitialRngState(config.seed)) {",
+      "new": "    : config_(config),\n#if LIE_C17_SAMPLING\n      dry_(config.dry),\n#endif\n      rng_state_(InitialRngState(config.seed)) {"
+    },
+    {
+      "path": "src/core/sampling.cpp",
+      "old": "  lie_gufo::history_reset(config_, history_, initial_history);",
+      "new": "  dry_.check(initial_history);\n  lie_gufo::history_reset(config_, history_, initial_history);\n  dry_.reset(initial_history);"
+    },
+    {
+      "path": "src/core/sampling.cpp",
+      "old": "      history_(other.history_),\n#if !LIE_C17_SAMPLING",
+      "new": "      history_(other.history_),\n#if LIE_C17_SAMPLING\n      dry_(other.dry_),\n#endif\n#if !LIE_C17_SAMPLING"
+    },
+    {
+      "path": "src/core/sampling.cpp",
+      "old": "  history_ = other.history_;\n#if !LIE_C17_SAMPLING",
+      "new": "  history_ = other.history_;\n#if LIE_C17_SAMPLING\n  dry_ = other.dry_;\n#endif\n#if !LIE_C17_SAMPLING"
+    },
+    {
+      "path": "src/core/sampling.cpp",
+      "old": "  lie_gufo::history_reset(config_, history_, tokens);",
+      "new": "  dry_.check(tokens);\n  lie_gufo::history_reset(config_, history_, tokens);\n  dry_.reset(tokens);"
+    },
+    {
+      "path": "src/core/sampling.cpp",
+      "old": "void SamplerState::Accept(std::span<const TokenId> tokens) {\n#if LIE_C17_SAMPLING",
+      "new": "void SamplerState::Accept(std::span<const TokenId> tokens) {\n#if LIE_C17_SAMPLING\n  dry_.check(tokens);"
+    },
+    {
+      "path": "src/core/sampling.cpp",
+      "old": "  } else {\n    lie_gufo::history_accept(history_, tokens);\n  }\n#else",
+      "new": "  } else {\n    lie_gufo::history_accept(history_, tokens);\n  }\n  dry_.accept(tokens);\n#else"
+    },
+    {
+      "path": "src/core/sampling.cpp",
+      "old": "lie_gufo::dense_distribution(logits, config_, history_.penalties())",
+      "new": "lie_gufo::dense_distribution(logits, config_, history_.penalties(), dry_.get())"
+    },
+    {
+      "path": "src/core/sampling.cpp",
+      "old": "lie_gufo::distribution_ranked(logits, config_, history_.penalties(), token_ids)",
+      "new": "lie_gufo::distribution_ranked(logits, config_, history_.penalties(), token_ids, dry_.get())"
+    },
+    {
+      "path": "src/core/sampling.cpp",
+      "old": "lie_gufo::dense_greedy(logits, config_, history_.penalties());",
+      "new": "lie_gufo::dense_greedy(logits, config_, history_.penalties(), {}, dry_.get());"
+    },
+    {
+      "path": "src/core/sampling.cpp",
+      "old": "lie_gufo::dense_greedy(logits, config_, history_.penalties(), *mask);",
+      "new": "lie_gufo::dense_greedy(logits, config_, history_.penalties(), *mask, dry_.get());"
+    },
+    {
+      "path": "src/core/sampling.cpp",
+      "old": "  return bias + (found == counts.end() || found->token != token\n      ? static_cast<double>(logit)\n      : lie_sampling_penalize(logit, config_.repeat_penalty,\n          config_.frequency_penalty, config_.presence_penalty,\n          found->repeated, found->generated_count));",
+      "new": "  double value = found == counts.end() || found->token != token\n      ? static_cast<double>(logit)\n      : lie_sampling_penalize(logit, config_.repeat_penalty,\n          config_.frequency_penalty, config_.presence_penalty,\n          found->repeated, found->generated_count);\n  if (dry_.get()) value = lie_dry_adjust(dry_.get(),token,static_cast<float>(value));\n  return bias + value;"
+    },
+    {
+      "path": "src/core/sampling.cpp",
+      "old": "std::vector<float> SamplerState::ReportingLogits(std::span<const float> logits) const {",
+      "new": "std::vector<float> SamplerState::ReportingLogits(std::span<const float> logits) const {\n#if LIE_C17_SAMPLING\n  dry_.prepare();\n#endif"
+    }
+  ]
+}

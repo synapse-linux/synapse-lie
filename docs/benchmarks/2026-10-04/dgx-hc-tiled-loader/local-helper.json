@@ -1,0 +1,64 @@
+{
+  "exit_code": 0,
+  "cases": [
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "tools/dgx-parity-remote.py",
+        "upload",
+        "--source",
+        "OtherCMakeLists.txt",
+        "--output",
+        "evidence/native-hc-tiled-local-r1/refused-0"
+      ],
+      "exit_code": 2
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "tools/dgx-parity-remote.py",
+        "upload",
+        "--source",
+        "src/CMakeLists.txt",
+        "--output",
+        "evidence/native-hc-tiled-local-r1/refused-1"
+      ],
+      "exit_code": 2
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "tools/dgx-parity-remote.py",
+        "upload",
+        "--source",
+        "../CMakeLists.txt",
+        "--output",
+        "evidence/native-hc-tiled-local-r1/refused-2"
+      ],
+      "exit_code": 2
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "tools/dgx-parity-remote.py",
+        "launch",
+        "--capsule",
+        "e9b64519004f7140",
+        "--controller",
+        "run-hc-tiled-loader.py",
+        "--attempt",
+        "trial",
+        "--postflight",
+        "--output",
+        "evidence/native-hc-tiled-local-r1/refused-3"
+      ],
+      "exit_code": 2
+    }
+  ],
+  "controller_allowlists_equal": true,
+  "only_exact_root_CMakeLists_allowed": true
+}

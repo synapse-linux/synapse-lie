@@ -1,0 +1,1421 @@
+{
+  "status": "ORIGINAL_8K_PASS_128K_THERMAL_STOP",
+  "host": "192.168.5.158",
+  "model": "Vontra/Qwen3.8-Flash-Next-MLX-4bit-MTP",
+  "model_revision": "dadefa8066e3be900a0d148d0f5a2f4eb1cf6534",
+  "tensorfold_pin": "191188075bca56a7c71074a79375eb4c1cb22e1c",
+  "scope": "C1, capacity262144, chunk2048, int8 KV, greedy output32, repetitive physical token workload. One completed unprofiled pair at 8K and separate 8K trace; baseline 128K complete, candidate 128K thermally interrupted with no rate. No context-quality or repeated performance qualification.",
+  "baseline_sha256": "d093e69358854f5666ef57b48d3144c4357976885e111656dafc296f82e82fd6",
+  "candidate_sha256": "1524c54f2aab5f7b0ecd2cf3ffbef14aab717cb7d7e39d08e186d3b70f0e51ab",
+  "window_exit_code": 125,
+  "reference_restored": true,
+  "reference_configuration_preserved": true,
+  "reference_after": {
+    "pid": 165482,
+    "start_ticks": 70318457,
+    "group": 165482,
+    "parent": 165458,
+    "state": "S"
+  },
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "lease_free": true,
+  "owned_processes": [
+    {
+      "pid": 161303,
+      "start_ticks": 70230535,
+      "group": 161303,
+      "parent": 161302,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 162572,
+      "start_ticks": 70258723,
+      "group": 162572,
+      "parent": 161303,
+      "state": "D",
+      "absent": true
+    },
+    {
+      "pid": 162603,
+      "start_ticks": 70258748,
+      "group": 162572,
+      "parent": 162572,
+      "state": "S",
+      "absent": true
+    },
+    {
+      "pid": 162604,
+      "start_ticks": 70258748,
+      "group": 162604,
+      "parent": 162603,
+      "state": "D",
+      "absent": true
+    },
+    {
+      "pid": 162605,
+      "start_ticks": 70258748,
+      "group": 162572,
+      "parent": 162603,
+      "state": "S",
+      "absent": true
+    },
+    {
+      "pid": 161980,
+      "start_ticks": 70245002,
+      "group": 161980,
+      "parent": 161303,
+      "state": "D",
+      "absent": true
+    },
+    {
+      "pid": 161391,
+      "start_ticks": 70230786,
+      "group": 161391,
+      "parent": 161303,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 163211,
+      "start_ticks": 70272610,
+      "group": 163211,
+      "parent": 161303,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 164483,
+      "start_ticks": 70299440,
+      "group": 164483,
+      "parent": 161303,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 159916,
+      "start_ticks": 70211592,
+      "group": 159600,
+      "parent": 159600,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 159932,
+      "start_ticks": 70211603,
+      "group": 159932,
+      "parent": 159916,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 159676,
+      "start_ticks": 70210617,
+      "group": 159600,
+      "parent": 159600,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 159692,
+      "start_ticks": 70210626,
+      "group": 159692,
+      "parent": 159676,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 159957,
+      "start_ticks": 70211823,
+      "group": 159600,
+      "parent": 159600,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 159977,
+      "start_ticks": 70211832,
+      "group": 159977,
+      "parent": 159957,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 160044,
+      "start_ticks": 70212154,
+      "group": 159600,
+      "parent": 159600,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 160060,
+      "start_ticks": 70212164,
+      "group": 160060,
+      "parent": 160044,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 159704,
+      "start_ticks": 70210738,
+      "group": 159600,
+      "parent": 159600,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 159721,
+      "start_ticks": 70210748,
+      "group": 159721,
+      "parent": 159704,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 159751,
+      "start_ticks": 70210861,
+      "group": 159600,
+      "parent": 159600,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 159768,
+      "start_ticks": 70210870,
+      "group": 159768,
+      "parent": 159751,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 159806,
+      "start_ticks": 70211101,
+      "group": 159600,
+      "parent": 159600,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 159823,
+      "start_ticks": 70211111,
+      "group": 159823,
+      "parent": 159806,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 159650,
+      "start_ticks": 70210497,
+      "group": 159600,
+      "parent": 159600,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 159667,
+      "start_ticks": 70210505,
+      "group": 159667,
+      "parent": 159650,
+      "state": "D",
+      "absent": true
+    },
+    {
+      "pid": 159779,
+      "start_ticks": 70210981,
+      "group": 159600,
+      "parent": 159600,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 159795,
+      "start_ticks": 70210990,
+      "group": 159795,
+      "parent": 159779,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 159601,
+      "start_ticks": 70210274,
+      "group": 159600,
+      "parent": 159600,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 159617,
+      "start_ticks": 70210282,
+      "group": 159617,
+      "parent": 159601,
+      "state": "D",
+      "absent": true
+    },
+    {
+      "pid": 159862,
+      "start_ticks": 70211346,
+      "group": 159600,
+      "parent": 159600,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 159878,
+      "start_ticks": 70211356,
+      "group": 159878,
+      "parent": 159862,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 159889,
+      "start_ticks": 70211469,
+      "group": 159600,
+      "parent": 159600,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 159905,
+      "start_ticks": 70211479,
+      "group": 159905,
+      "parent": 159889,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 159834,
+      "start_ticks": 70211222,
+      "group": 159600,
+      "parent": 159600,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 159851,
+      "start_ticks": 70211233,
+      "group": 159851,
+      "parent": 159834,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 160089,
+      "start_ticks": 70212383,
+      "group": 159600,
+      "parent": 159600,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 160107,
+      "start_ticks": 70212393,
+      "group": 160107,
+      "parent": 160089,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 160111,
+      "start_ticks": 70212393,
+      "group": 160107,
+      "parent": 160107,
+      "state": "D",
+      "absent": true
+    },
+    {
+      "pid": 160645,
+      "start_ticks": 70222802,
+      "group": 160513,
+      "parent": 160513,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 160661,
+      "start_ticks": 70222810,
+      "group": 160661,
+      "parent": 160645,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 160675,
+      "start_ticks": 70222817,
+      "group": 160675,
+      "parent": 160661,
+      "state": "S",
+      "absent": true
+    },
+    {
+      "pid": 160678,
+      "start_ticks": 70222817,
+      "group": 160675,
+      "parent": 160675,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 160679,
+      "start_ticks": 70222817,
+      "group": 160679,
+      "parent": 160678,
+      "state": "S",
+      "absent": true
+    },
+    {
+      "pid": 160689,
+      "start_ticks": 70222824,
+      "group": 160661,
+      "parent": 160661,
+      "state": "Z",
+      "absent": true
+    },
+    {
+      "pid": 160514,
+      "start_ticks": 70222441,
+      "group": 160513,
+      "parent": 160513,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 160531,
+      "start_ticks": 70222451,
+      "group": 160531,
+      "parent": 160514,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 160532,
+      "start_ticks": 70222452,
+      "group": 160531,
+      "parent": 160531,
+      "state": "S",
+      "absent": true
+    },
+    {
+      "pid": 160542,
+      "start_ticks": 70222564,
+      "group": 160513,
+      "parent": 160513,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 160559,
+      "start_ticks": 70222573,
+      "group": 160559,
+      "parent": 160542,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 160587,
+      "start_ticks": 70222590,
+      "group": 160559,
+      "parent": 160559,
+      "state": "S",
+      "absent": true
+    },
+    {
+      "pid": 160588,
+      "start_ticks": 70222591,
+      "group": 160588,
+      "parent": 160587,
+      "state": "Z",
+      "absent": true
+    },
+    {
+      "pid": 160589,
+      "start_ticks": 70222591,
+      "group": 160559,
+      "parent": 160587,
+      "state": "S",
+      "absent": true
+    }
+  ],
+  "postflight_ns": 1791006821703477015,
+  "collection": {
+    "files": 130,
+    "archive_sha256": "06b41e51b0ba836dc94fcb3d89db2f1fcac7eb01f281988bb9f3f125bb839a7c"
+  },
+  "verified_capsules": {
+    "31482bf8fc6e1531": {
+      "files": 607,
+      "manifest_sha256": "31482bf8fc6e153184b97d3a0710c11d0fb50a25959f7a7f6505e574696d8963"
+    },
+    "83076cdd002689bb": {
+      "files": 618,
+      "manifest_sha256": "83076cdd002689bb009837f65aacfc6103d7d1d7ef4e31debf5f0fcd29fe720d"
+    },
+    "a190e50fbddd04e9": {
+      "files": 629,
+      "manifest_sha256": "a190e50fbddd04e9ec8a21c8c98f2d744b9de306e467d0dcdaf43da1d23746f6"
+    }
+  },
+  "native_checks": [
+    {
+      "campaign": "attention-vector-r1",
+      "arm": "archive",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "argv": [
+        "ar",
+        "qc",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-vector-r1/liblie_cuda_attention.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-vector-r1/attention.o"
+      ]
+    },
+    {
+      "campaign": "attention-vector-r1",
+      "arm": "compile",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "argv": [
+        "/usr/local/cuda/bin/nvcc",
+        "-O3",
+        "-DNDEBUG",
+        "-std=c++17",
+        "--generate-code=arch=compute_121,code=[compute_121,sm_121]",
+        "--fmad=false",
+        "--ptxas-options=-v",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/a190e50fbddd04e9/include",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/a190e50fbddd04e9/kernels/cuda",
+        "-c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/a190e50fbddd04e9/kernels/cuda/attention.cu",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-vector-r1/attention.o"
+      ]
+    },
+    {
+      "campaign": "attention-vector-r1",
+      "arm": "compile-fixture",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "argv": [
+        "cc",
+        "-std=c17",
+        "-O3",
+        "-UNDEBUG",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/a190e50fbddd04e9/include",
+        "-I/usr/local/cuda/include",
+        "-c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/a190e50fbddd04e9/tests/test_cuda_attention.c",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-vector-r1/test_cuda_attention.c.o"
+      ]
+    },
+    {
+      "campaign": "attention-vector-r1",
+      "arm": "compile-oracle",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "argv": [
+        "/usr/local/cuda/bin/nvcc",
+        "-O3",
+        "-std=c++17",
+        "--generate-code=arch=compute_121,code=[compute_121,sm_121]",
+        "--fmad=false",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/a190e50fbddd04e9/include",
+        "-c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/a190e50fbddd04e9/tests/cuda_attention_reference.cu",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-vector-r1/cuda_attention_reference.cu.o"
+      ]
+    },
+    {
+      "campaign": "attention-vector-r1",
+      "arm": "gpu-long",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-vector-r1/test-cuda-attention",
+        "long",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-reference-r1/AXC4AAMQ6EVOFB5GFHKRAPMOYVVQT2DLBLUTH3KFFUTB5UXGCEFQ/_chunks.cubin",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-reference-r1/MFUSFLS6FZBZ4LAIT7DUI6XWAU2SLNOID6NXWBXF3GZN2IGEN2KA/_merge.cubin",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-reference-r1/JV43JULWMEJYJ5SPSTB2LZUGOOUROHBNKOIM72U6NCFHDUOQSFFA/_attn_gate.cubin"
+      ]
+    },
+    {
+      "campaign": "attention-vector-r1",
+      "arm": "gpu-profile",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-vector-r1/test-cuda-attention",
+        "profile",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-reference-r1/AXC4AAMQ6EVOFB5GFHKRAPMOYVVQT2DLBLUTH3KFFUTB5UXGCEFQ/_chunks.cubin",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-reference-r1/MFUSFLS6FZBZ4LAIT7DUI6XWAU2SLNOID6NXWBXF3GZN2IGEN2KA/_merge.cubin",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-reference-r1/JV43JULWMEJYJ5SPSTB2LZUGOOUROHBNKOIM72U6NCFHDUOQSFFA/_attn_gate.cubin"
+      ]
+    },
+    {
+      "campaign": "attention-vector-r1",
+      "arm": "gpu-small",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-vector-r1/test-cuda-attention",
+        "small",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-reference-r1/AXC4AAMQ6EVOFB5GFHKRAPMOYVVQT2DLBLUTH3KFFUTB5UXGCEFQ/_chunks.cubin",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-reference-r1/MFUSFLS6FZBZ4LAIT7DUI6XWAU2SLNOID6NXWBXF3GZN2IGEN2KA/_merge.cubin",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-reference-r1/JV43JULWMEJYJ5SPSTB2LZUGOOUROHBNKOIM72U6NCFHDUOQSFFA/_attn_gate.cubin"
+      ]
+    },
+    {
+      "campaign": "attention-vector-r1",
+      "arm": "gpu-tiles",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-vector-r1/test-cuda-attn-tiles"
+      ]
+    },
+    {
+      "campaign": "attention-vector-r1",
+      "arm": "initcheck",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "argv": [
+        "/usr/local/cuda/bin/compute-sanitizer",
+        "--tool",
+        "initcheck",
+        "--error-exitcode",
+        "99",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-vector-r1/test-cuda-attention",
+        "small",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-reference-r1/AXC4AAMQ6EVOFB5GFHKRAPMOYVVQT2DLBLUTH3KFFUTB5UXGCEFQ/_chunks.cubin",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-reference-r1/MFUSFLS6FZBZ4LAIT7DUI6XWAU2SLNOID6NXWBXF3GZN2IGEN2KA/_merge.cubin",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-reference-r1/JV43JULWMEJYJ5SPSTB2LZUGOOUROHBNKOIM72U6NCFHDUOQSFFA/_attn_gate.cubin"
+      ]
+    },
+    {
+      "campaign": "attention-vector-r1",
+      "arm": "link-synapse-lie-bench",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "argv": [
+        "/usr/bin/g++",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/CMakeFiles/synapse-lie-bench.dir/tools/cuda-bench.c.o",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-vector-r1/synapse-lie-bench",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_cuda_qwen_execution.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_qwen_mlx_config.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_cuda_qwen_session.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_cuda_qwen_graph.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_cuda_qwen_graph_contract.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_cuda_qwen_weights.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_qwen_model_weights.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_qwen_io_weights.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_qwen_hc_weights.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_qwen_gdn_weights.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_qwen_attn_weights.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_qwen_moe_weights.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_cuda_affine4.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_cuda_affine4_contract.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_cuda_qwen_state.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_cuda_qwen_state_contract.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_cuda_embedding.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_cuda_embedding_contract.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_cuda_linear.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_cuda_linear_contract.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_cuda_gdn.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_cuda_gdn_contract.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_cuda_attn_layer.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_cuda_attn_layer_contract.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_cuda_moe.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_cuda_moe_contract.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_cuda_experts.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_cuda_expert_contract.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_cuda_attn_block.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_cuda_attn_block_contract.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_cuda_attn_prep.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_cuda_attn_prep_contract.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_cuda_qsa.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_cuda_qsa_contract.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-vector-r1/liblie_cuda_attention.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_cuda_attention_contract.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_cuda_ple.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_cuda_ple_contract.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_cuda_head.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_cuda_head_contract.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_cuda_hc.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_cuda_qmm.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_cuda_hc_contract.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_cuda_qmm_contract.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_cuda_completion.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_wake.a",
+        "/usr/local/cuda-13.0/targets/sbsa-linux/lib/libcudart.so",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_qwen_ple_io.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_qwen_ple_weights.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_generation.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_sampling.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_flow.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_io.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_weights.a",
+        "-lm",
+        "-lcudadevrt",
+        "-lcudart_static",
+        "-lrt",
+        "-lpthread",
+        "-ldl",
+        "-L/usr/local/cuda/targets/sbsa-linux/lib/stubs",
+        "-L/usr/local/cuda/targets/sbsa-linux/lib"
+      ]
+    },
+    {
+      "campaign": "attention-vector-r1",
+      "arm": "link-test-cuda-attention",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "argv": [
+        "/usr/bin/g++",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-vector-r1/test_cuda_attention.c.o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-vector-r1/cuda_attention_reference.cu.o",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-vector-r1/test-cuda-attention",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-vector-r1/liblie_cuda_attention.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_cuda_qsa.a",
+        "/usr/local/cuda/targets/sbsa-linux/lib/stubs/libcuda.so",
+        "-lm",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_cuda_attention_contract.a",
+        "/usr/local/cuda-13.0/targets/sbsa-linux/lib/libcudart.so",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_cuda_qsa_contract.a",
+        "-lcudadevrt",
+        "-lcudart_static",
+        "-lrt",
+        "-lpthread",
+        "-ldl",
+        "-L/usr/local/cuda/targets/sbsa-linux/lib/stubs",
+        "-L/usr/local/cuda/targets/sbsa-linux/lib"
+      ]
+    },
+    {
+      "campaign": "attention-vector-r1",
+      "arm": "link-test-cuda-attn-tiles",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "argv": [
+        "/usr/bin/g++",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-tiles-r3/fixture.o",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-vector-r1/test-cuda-attn-tiles",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_cuda_attn_block.a",
+        "-lm",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_cuda_attn_block_contract.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_cuda_qmm.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_cuda_qmm_contract.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_cuda_attn_prep.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_cuda_attn_prep_contract.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_cuda_qsa.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_cuda_qsa_contract.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-vector-r1/liblie_cuda_attention.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_cuda_attention_contract.a",
+        "/usr/local/cuda-13.0/targets/sbsa-linux/lib/libcudart.so",
+        "-lcudadevrt",
+        "-lcudart_static",
+        "-lrt",
+        "-lpthread",
+        "-ldl",
+        "-L/usr/local/cuda/targets/sbsa-linux/lib/stubs",
+        "-L/usr/local/cuda/targets/sbsa-linux/lib"
+      ]
+    },
+    {
+      "campaign": "attention-vector-r1",
+      "arm": "memcheck",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "argv": [
+        "/usr/local/cuda/bin/compute-sanitizer",
+        "--tool",
+        "memcheck",
+        "--error-exitcode",
+        "99",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-vector-r1/test-cuda-attention",
+        "small",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-reference-r1/AXC4AAMQ6EVOFB5GFHKRAPMOYVVQT2DLBLUTH3KFFUTB5UXGCEFQ/_chunks.cubin",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-reference-r1/MFUSFLS6FZBZ4LAIT7DUI6XWAU2SLNOID6NXWBXF3GZN2IGEN2KA/_merge.cubin",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-reference-r1/JV43JULWMEJYJ5SPSTB2LZUGOOUROHBNKOIM72U6NCFHDUOQSFFA/_attn_gate.cubin"
+      ]
+    },
+    {
+      "campaign": "attention-vector-r1",
+      "arm": "ncu",
+      "exit_code": 1,
+      "child_exit_code": 1,
+      "reason": null,
+      "argv": [
+        "/opt/nvidia/nsight-compute/2025.3.1/ncu",
+        "--target-processes",
+        "all",
+        "--clock-control",
+        "none",
+        "--cache-control",
+        "none",
+        "--kernel-name",
+        "regex:chunks",
+        "--launch-count",
+        "2",
+        "--section",
+        "SpeedOfLight",
+        "--section",
+        "MemoryWorkloadAnalysis",
+        "--section",
+        "LaunchStats",
+        "--section",
+        "Occupancy",
+        "--export",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-vector-r1/attention-counters",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-vector-r1/test-cuda-attention",
+        "profile",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-reference-r1/AXC4AAMQ6EVOFB5GFHKRAPMOYVVQT2DLBLUTH3KFFUTB5UXGCEFQ/_chunks.cubin",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-reference-r1/MFUSFLS6FZBZ4LAIT7DUI6XWAU2SLNOID6NXWBXF3GZN2IGEN2KA/_merge.cubin",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-reference-r1/JV43JULWMEJYJ5SPSTB2LZUGOOUROHBNKOIM72U6NCFHDUOQSFFA/_attn_gate.cubin"
+      ]
+    },
+    {
+      "campaign": "attention-vector-trace-r1",
+      "arm": "baseline",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "argv": [
+        "/usr/local/bin/nsys",
+        "profile",
+        "--sample=none",
+        "--trace=cuda",
+        "--stats=false",
+        "--export=sqlite",
+        "--output=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-vector-trace-r1/baseline",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-vector-trace-r1/baseline-test",
+        "profile",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-reference-r1/AXC4AAMQ6EVOFB5GFHKRAPMOYVVQT2DLBLUTH3KFFUTB5UXGCEFQ/_chunks.cubin",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-reference-r1/MFUSFLS6FZBZ4LAIT7DUI6XWAU2SLNOID6NXWBXF3GZN2IGEN2KA/_merge.cubin",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-reference-r1/JV43JULWMEJYJ5SPSTB2LZUGOOUROHBNKOIM72U6NCFHDUOQSFFA/_attn_gate.cubin"
+      ]
+    },
+    {
+      "campaign": "attention-vector-trace-r1",
+      "arm": "candidate",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "argv": [
+        "/usr/local/bin/nsys",
+        "profile",
+        "--sample=none",
+        "--trace=cuda",
+        "--stats=false",
+        "--export=sqlite",
+        "--output=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-vector-trace-r1/candidate",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-vector-r1/test-cuda-attention",
+        "profile",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-reference-r1/AXC4AAMQ6EVOFB5GFHKRAPMOYVVQT2DLBLUTH3KFFUTB5UXGCEFQ/_chunks.cubin",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-reference-r1/MFUSFLS6FZBZ4LAIT7DUI6XWAU2SLNOID6NXWBXF3GZN2IGEN2KA/_merge.cubin",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-reference-r1/JV43JULWMEJYJ5SPSTB2LZUGOOUROHBNKOIM72U6NCFHDUOQSFFA/_attn_gate.cubin"
+      ]
+    },
+    {
+      "campaign": "attention-vector-trace-r1",
+      "arm": "link",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "argv": [
+        "/usr/bin/g++",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-vector-r1/test_cuda_attention.c.o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-vector-r1/cuda_attention_reference.cu.o",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-vector-trace-r1/baseline-test",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-layout-r3/liblie_cuda_attention.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_cuda_qsa.a",
+        "/usr/local/cuda/targets/sbsa-linux/lib/stubs/libcuda.so",
+        "-lm",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_cuda_attention_contract.a",
+        "/usr/local/cuda-13.0/targets/sbsa-linux/lib/libcudart.so",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/31482bf8fc6e1531/build/dgx-spark-cuda-release/liblie_cuda_qsa_contract.a",
+        "-lcudadevrt",
+        "-lcudart_static",
+        "-lrt",
+        "-lpthread",
+        "-ldl",
+        "-L/usr/local/cuda/targets/sbsa-linux/lib/stubs",
+        "-L/usr/local/cuda/targets/sbsa-linux/lib"
+      ]
+    }
+  ],
+  "comparison": [
+    {
+      "output_ids_equal": true,
+      "expected": [
+        16,
+        11,
+        220,
+        17,
+        11,
+        220,
+        18,
+        11,
+        220,
+        19,
+        11,
+        220,
+        20,
+        11,
+        220,
+        21,
+        11,
+        220,
+        22,
+        11,
+        220,
+        23,
+        11,
+        220,
+        24,
+        11,
+        220,
+        16,
+        15,
+        11,
+        220,
+        16
+      ],
+      "arms": {
+        "baseline": {
+          "event": "request",
+          "request": 0,
+          "prompt_tokens": 8192,
+          "outputs": 32,
+          "position": 8223,
+          "finish": 2,
+          "outcome": 0,
+          "decode_windows": 31,
+          "prefill_to_sample_ns": 7546794757,
+          "ttft_ns": 7546794757,
+          "last_output_ns": 9192335499,
+          "end_ns": 9192335499,
+          "ids": [
+            16,
+            11,
+            220,
+            17,
+            11,
+            220,
+            18,
+            11,
+            220,
+            19,
+            11,
+            220,
+            20,
+            11,
+            220,
+            21,
+            11,
+            220,
+            22,
+            11,
+            220,
+            23,
+            11,
+            220,
+            24,
+            11,
+            220,
+            16,
+            15,
+            11,
+            220,
+            16
+          ],
+          "token_ns": [
+            7546794757,
+            7614919201,
+            7668842572,
+            7714098879,
+            7760205873,
+            7807601443,
+            7851466936,
+            7897647866,
+            7944869371,
+            7990904878,
+            8037140225,
+            8080943030,
+            8126536378,
+            8195769366,
+            8253672142,
+            8308506424,
+            8368856669,
+            8425110086,
+            8479363121,
+            8537191561,
+            8594781648,
+            8646276478,
+            8703988694,
+            8763469707,
+            8816521992,
+            8874123376,
+            8932132567,
+            8989448895,
+            9034295364,
+            9079981640,
+            9142341612,
+            9192335499
+          ]
+        },
+        "candidate": {
+          "event": "request",
+          "request": 0,
+          "prompt_tokens": 8192,
+          "outputs": 32,
+          "position": 8223,
+          "finish": 2,
+          "outcome": 0,
+          "decode_windows": 31,
+          "prefill_to_sample_ns": 4420692622,
+          "ttft_ns": 4420692622,
+          "last_output_ns": 5705767829,
+          "end_ns": 5705767829,
+          "ids": [
+            16,
+            11,
+            220,
+            17,
+            11,
+            220,
+            18,
+            11,
+            220,
+            19,
+            11,
+            220,
+            20,
+            11,
+            220,
+            21,
+            11,
+            220,
+            22,
+            11,
+            220,
+            23,
+            11,
+            220,
+            24,
+            11,
+            220,
+            16,
+            15,
+            11,
+            220,
+            16
+          ],
+          "token_ns": [
+            4420692622,
+            4479641775,
+            4521091818,
+            4554374451,
+            4588060285,
+            4623018998,
+            4657945280,
+            4693367754,
+            4727010947,
+            4761453164,
+            4796337014,
+            4830176047,
+            4864255673,
+            4919336200,
+            4964935940,
+            5004849680,
+            5052653724,
+            5100900137,
+            5141803125,
+            5189566467,
+            5234039183,
+            5276226635,
+            5322368360,
+            5368651541,
+            5410205057,
+            5456846911,
+            5502499452,
+            5543845479,
+            5577961185,
+            5611884971,
+            5663171161,
+            5705767829
+          ]
+        },
+        "profile": {
+          "event": "request",
+          "request": 0,
+          "prompt_tokens": 8192,
+          "outputs": 32,
+          "position": 8223,
+          "finish": 2,
+          "outcome": 0,
+          "decode_windows": 31,
+          "prefill_to_sample_ns": 4467057297,
+          "ttft_ns": 4467057297,
+          "last_output_ns": 5783457479,
+          "end_ns": 5783457479,
+          "ids": [
+            16,
+            11,
+            220,
+            17,
+            11,
+            220,
+            18,
+            11,
+            220,
+            19,
+            11,
+            220,
+            20,
+            11,
+            220,
+            21,
+            11,
+            220,
+            22,
+            11,
+            220,
+            23,
+            11,
+            220,
+            24,
+            11,
+            220,
+            16,
+            15,
+            11,
+            220,
+            16
+          ],
+          "token_ns": [
+            4467057297,
+            4526360922,
+            4569405391,
+            4603899257,
+            4638546884,
+            4673033710,
+            4708927194,
+            4743831573,
+            4778307231,
+            4813452746,
+            4847445460,
+            4882504143,
+            4917747915,
+            4976091795,
+            5024932463,
+            5068325076,
+            5116034559,
+            5163413882,
+            5206511823,
+            5252802184,
+            5300668627,
+            5341235174,
+            5389910593,
+            5436416587,
+            5477915550,
+            5525711433,
+            5573586980,
+            5616372121,
+            5652455798,
+            5687445424,
+            5739253312,
+            5783457479
+          ]
+        }
+      }
+    }
+  ],
+  "model_metadata": {
+    "config.json": {
+      "bytes": 5361,
+      "sha256": "4efd5f41c47e8de9f55c678df4a237cbbc78e4d517dad42a906889f7d94f79a2",
+      "device": 66306,
+      "inode": 3441024,
+      "mtime_ns": 1790740438939163479,
+      "ctime_ns": 1790740438940753611
+    },
+    "generation_config.json": {
+      "bytes": 202,
+      "sha256": "e70c136c1b78ddc1fb0905bac8e733a4dc448d4f852a5dd75143fffc70be550e",
+      "device": 66306,
+      "inode": 3441039,
+      "mtime_ns": 1790740439688165383,
+      "ctime_ns": 1790740439690789966
+    },
+    "model.safetensors.index.json": {
+      "bytes": 420813,
+      "sha256": "8848503860c7da8619fdc8d5e65201868f8f1d21d69d2e21166c95522379ff77",
+      "device": 66306,
+      "inode": 3441106,
+      "mtime_ns": 1790753024105989787,
+      "ctime_ns": 1790753024107414142
+    }
+  },
+  "retained_failures": [
+    "Optional Nsight Compute counters return exit1 ERR_NVGPUCTRPERM; fixture itself passes. No privilege, driver parameter or clock change is attempted.",
+    "128K candidate: supervisor125 / child130 at ACPI temp1/temp6=85.0 C, GPU72 C. Position110592, zero outputs. No completed rate."
+  ],
+  "baseline_128k_output_ids_equal_prior": true,
+  "thermal_stop": {
+    "position": 110592,
+    "observations": [
+      {
+        "time_ns": 1791006634173383398,
+        "gpu_uuid": "GPU-3c776c03-84d7-ca7e-5851-643dbf837f3c",
+        "gpu_c": 72.0,
+        "gpu_utilization": 96,
+        "temperatures": [
+          {
+            "name": "acpitz",
+            "path": "/sys/class/hwmon/hwmon0/temp1_input",
+            "limit_c": 85.0,
+            "label": null,
+            "value_c": 85.0
+          },
+          {
+            "name": "acpitz",
+            "path": "/sys/class/hwmon/hwmon0/temp2_input",
+            "limit_c": 85.0,
+            "label": null,
+            "value_c": 61.3
+          },
+          {
+            "name": "acpitz",
+            "path": "/sys/class/hwmon/hwmon0/temp3_input",
+            "limit_c": 85.0,
+            "label": null,
+            "value_c": 61.1
+          },
+          {
+            "name": "acpitz",
+            "path": "/sys/class/hwmon/hwmon0/temp4_input",
+            "limit_c": 85.0,
+            "label": null,
+            "value_c": 61.6
+          },
+          {
+            "name": "acpitz",
+            "path": "/sys/class/hwmon/hwmon0/temp5_input",
+            "limit_c": 85.0,
+            "label": null,
+            "value_c": 68.4
+          },
+          {
+            "name": "acpitz",
+            "path": "/sys/class/hwmon/hwmon0/temp6_input",
+            "limit_c": 85.0,
+            "label": null,
+            "value_c": 85.0
+          },
+          {
+            "name": "acpitz",
+            "path": "/sys/class/hwmon/hwmon0/temp7_input",
+            "limit_c": 85.0,
+            "label": null,
+            "value_c": 65.0
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp1_input",
+            "limit_c": 82.85,
+            "label": "Composite",
+            "value_c": 46.85
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp2_input",
+            "limit_c": 85.0,
+            "label": "Sensor 1",
+            "value_c": 50.85
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp3_input",
+            "limit_c": 85.0,
+            "label": "Sensor 2",
+            "value_c": 46.85
+          }
+        ],
+        "clients": [
+          {
+            "pid": 164483,
+            "start_ticks": 70299440,
+            "group": 164483,
+            "parent": 161303,
+            "state": "S",
+            "memory_mib": "80698",
+            "reference": false,
+            "owned": true
+          }
+        ],
+        "violations": [
+          "Platform thermal limit or invalid reading",
+          "Platform thermal limit or invalid reading"
+        ],
+        "available_bytes": 40663986176
+      }
+    ],
+    "result": {
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-vector-r1/synapse-lie-bench",
+        "--model",
+        "/home/paperboy/.cache/huggingface/hub/models--Vontra--Qwen3.8-Flash-Next-MLX-4bit-MTP/snapshots/dadefa8066e3be900a0d148d0f5a2f4eb1cf6534",
+        "--tokens",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-vector-model-r1/131072.tokens",
+        "--context",
+        "262144",
+        "--chunk",
+        "2048",
+        "--output-tokens",
+        "32",
+        "--concurrency",
+        "1",
+        "--temperature",
+        "0",
+        "--top-k",
+        "20",
+        "--top-p",
+        ".95",
+        "--seed",
+        "1234",
+        "--memory-budget-mib",
+        "98304",
+        "--timeout",
+        "3600",
+        "--output",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/attention-vector-model-r1/candidate-131072.jsonl"
+      ],
+      "cwd": "/home/paperboy",
+      "supervisor": {
+        "pid": 161303,
+        "start_ticks": 70230535,
+        "group": 161303,
+        "parent": 161302,
+        "state": "R"
+      },
+      "started_ns": 1791006445569970068,
+      "memory_budget_mib": 98304,
+      "exclusive_model": true,
+      "process_tree": true,
+      "scope": "Exclusive model window; no reference co-residency; admission estimate, not reservation",
+      "lease": {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+        "device": 66306,
+        "inode": 35395086
+      },
+      "reference_processes": {},
+      "sensors": [
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp1_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp2_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp3_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp4_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp5_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp6_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp7_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp1_input",
+          "limit_c": 82.85,
+          "label": "Composite"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp2_input",
+          "limit_c": 85.0,
+          "label": "Sensor 1"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp3_input",
+          "limit_c": 85.0,
+          "label": "Sensor 2"
+        }
+      ],
+      "child": {
+        "pid": 164483,
+        "start_ticks": 70299440,
+        "group": 164483,
+        "parent": 161303,
+        "state": "R"
+      },
+      "owned_processes": [
+        {
+          "pid": 164483,
+          "start_ticks": 70299440,
+          "group": 164483,
+          "parent": 161303,
+          "state": "R"
+        }
+      ],
+      "exit_code": 125,
+      "child_exit_code": 130,
+      "reason": "Platform thermal limit or invalid reading; Platform thermal limit or invalid reading",
+      "elapsed_s": 190.11348257097416,
+      "child_absent": true,
+      "remaining_owned_identities": [],
+      "ended_ns": 1791006635683415374
+    }
+  }
+}

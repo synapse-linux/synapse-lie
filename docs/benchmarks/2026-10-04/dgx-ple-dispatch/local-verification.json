@@ -1,0 +1,11 @@
+{
+  "started_ns": 1791085377699593798,
+  "exit_code": 0,
+  "errors": [],
+  "archive_sha256": "5843beba9c292010a78608d8e1687c9b4323863d1e7683f02570c5ac2972e72d",
+  "archive_bytes": 1364771782,
+  "uncompressed_bytes": 1516591332,
+  "files_verified": 19001,
+  "capsules_verified": 13,
+  "ended_ns": 1791085388651183074
+}

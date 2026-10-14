@@ -5,6 +5,7 @@ if(NOT EXISTS "${REPOSITORY}/.deps/gufo-f783fedb")
   return()
 endif()
 include("${REPOSITORY}/cmake/provider/Source.cmake")
+set(LIE_QWEN_F32_PREFILL_ATTENTION OFF) # Historical retained numerical capsule.
 file(READ "${REPOSITORY}/adapters/gufo-state/qwen-q2-optimized-edits.json" recipe)
 file(READ "${REPOSITORY}/config/q2-prefill-chunks-source.json" retained)
 string(JSON expected GET "${recipe}" composed_default_files_sha256)

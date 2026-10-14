@@ -1,0 +1,50 @@
+{
+  "started_ns": 1791119232553291524,
+  "supervisor": {
+    "pid": 2575923,
+    "start_ticks": 81578130,
+    "group": 2575922,
+    "parent": 2575922,
+    "state": "R"
+  },
+  "exit_code": 0,
+  "errors": [],
+  "scope": "Immutable evidence, artifact and process-retirement verification only",
+  "postflight": true,
+  "arm": "original",
+  "performance_accepted": false,
+  "conversion_one_to_one_accepted": false,
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "campaign_exit_code": 0,
+  "all_fields_exact": true,
+  "reference_stopped": true,
+  "reference_configuration_preserved": true,
+  "gpu_free": true,
+  "sources_verified": {
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/6eedc762e587eebb": 4,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/801f56ba21ff5eba": 849,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/4a908ecfaf079ca1": 1,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-hc-tiled-loader-r2/source": 403
+  },
+  "qualified_artifacts_sha256": {
+    "synapse-lie-bench": "47cb4bf8de7f3c88f57b8b4a0acafee61915a0f34a90988b75163ae6ec6eab85",
+    "test-cuda-hc-tiled-weights": "5f7b96d1b6463a7b3b73ea7ac15d45157ebd5d72a0a556c745575d0894b9fbc4",
+    "test-cuda-layer-guards": "4942d5c0b326bb73698fd6e9f64716826e57391f71459cb5cb501dd8d5db225e",
+    "test-cuda-forward-capture": "e28d0093f4474d467805f927d2851e1a83d382ee707c1d76742b85b8b14a3c79",
+    "test-cuda-qsa-score": "d04d29bfcbd681ff703de211596c86e450a2844dc423286f8c6887e53dfd015e",
+    "test-cuda-moe": "48c25fe10e73a402d6102af8d0c36b048fc34e9aec50fa85e4c9cb10467d3991"
+  },
+  "compiled_source_manifest_sha256": "23096ea65eec20897a3df270436b6962a0392d5a9e7dc44476baf106acc77244",
+  "model_control_kind": "full-state-logits",
+  "observer_executable_sha256": "7d3b73fca8c2c4f1cf1b2172adf168097dd9c887517b8966a54bc0baf2e932c2",
+  "activation_files_verified": 1352,
+  "archive_sha256": "50975d63c38f7f85e197f14b0caef45ced733697eadfd21f98f31479843c69af",
+  "archive_bytes": 2272225688,
+  "owned_identities_absent": 6,
+  "files_verified": 571,
+  "ended_ns": 1791119237254175425
+}

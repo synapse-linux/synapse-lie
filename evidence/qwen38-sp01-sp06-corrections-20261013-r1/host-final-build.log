@@ -1,0 +1,11 @@
+[1/11] Building C object CMakeFiles/test-qwen4exp-workspace-bind.dir/src/cuda_qwen4exp_workspace.c.o
+[2/11] Building C object CMakeFiles/test-qwen4exp-bind.dir/src/cuda_qwen4exp_bind.c.o
+[3/11] Building C object CMakeFiles/test-qwen4exp-bind.dir/tests/test_qwen4exp_bind.c.o
+[4/11] Building C object CMakeFiles/test-qwen4exp-workspace-bind.dir/tests/test_qwen4exp_workspace_bind.c.o
+[5/11] Building C object CMakeFiles/test-qwen4exp-workspace-bind.dir/src/cuda_gdn_contract.c.o
+[6/11] Building C object CMakeFiles/test-qwen4exp-workspace-bind.dir/src/cuda_q8_0_mm_contract.c.o
+[7/11] Building C object CMakeFiles/test-qwen4exp-workspace-bind.dir/src/cuda_qwen_bf16_mm_contract.c.o
+[8/11] Building C object CMakeFiles/test-qwen4exp-workspace-bind.dir/src/cuda_qwen4exp_scalar_mm_contract.c.o
+[9/11] Linking C executable test-qwen4exp-bind
+[10/11] Building C object CMakeFiles/test-qwen4exp-workspace-bind.dir/src/cuda_qwen4exp_workspace_bind.c.o
+[11/11] Linking C executable test-qwen4exp-workspace-bind

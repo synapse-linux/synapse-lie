@@ -1,0 +1,113 @@
+{
+  "exit_code": 0,
+  "cases": [
+    {
+      "case": "parent-source",
+      "argv": [
+        "python3",
+        "-B",
+        "tools/dgx-parity-remote.py",
+        "upload",
+        "--source",
+        "../AGENTS.md",
+        "--output",
+        "evidence/dgx-helper-boundary-r1/parent-source"
+      ],
+      "exit_code": 2
+    },
+    {
+      "case": "absolute-source",
+      "argv": [
+        "python3",
+        "-B",
+        "tools/dgx-parity-remote.py",
+        "upload",
+        "--source",
+        "/etc/passwd",
+        "--output",
+        "evidence/dgx-helper-boundary-r1/absolute-source"
+      ],
+      "exit_code": 2
+    },
+    {
+      "case": "non-source",
+      "argv": [
+        "python3",
+        "-B",
+        "tools/dgx-parity-remote.py",
+        "upload",
+        "--source",
+        "docs/ABI.md",
+        "--output",
+        "evidence/dgx-helper-boundary-r1/non-source"
+      ],
+      "exit_code": 2
+    },
+    {
+      "case": "parent-attempt",
+      "argv": [
+        "python3",
+        "-B",
+        "tools/dgx-parity-remote.py",
+        "read",
+        "--attempt",
+        "..",
+        "--output",
+        "evidence/dgx-helper-boundary-r1/parent-attempt"
+      ],
+      "exit_code": 2
+    },
+    {
+      "case": "outside-output",
+      "argv": [
+        "python3",
+        "-B",
+        "tools/dgx-parity-remote.py",
+        "read",
+        "--attempt",
+        "native-router-weights-r1",
+        "--output",
+        "/tmp/dgx-helper-output-refused"
+      ],
+      "exit_code": 2
+    },
+    {
+      "case": "wrong-postflight",
+      "argv": [
+        "python3",
+        "-B",
+        "tools/dgx-parity-remote.py",
+        "launch",
+        "--capsule",
+        "f236d680bbf1b2cf",
+        "--controller",
+        "run-router-weights.py",
+        "--postflight",
+        "--attempt",
+        "unused",
+        "--output",
+        "evidence/dgx-helper-boundary-r1/wrong-postflight"
+      ],
+      "exit_code": 2
+    },
+    {
+      "case": "unknown-controller",
+      "argv": [
+        "python3",
+        "-B",
+        "tools/dgx-parity-remote.py",
+        "launch",
+        "--capsule",
+        "f236d680bbf1b2cf",
+        "--controller",
+        "unowned.py",
+        "--attempt",
+        "unused",
+        "--output",
+        "evidence/dgx-helper-boundary-r1/unknown-controller"
+      ],
+      "exit_code": 2
+    }
+  ],
+  "scope": "Local helper boundary rejection; no SSH/GPU execution"
+}

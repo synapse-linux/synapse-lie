@@ -1,0 +1,41 @@
+{
+  "started_ns": 1791063792555415865,
+  "supervisor": {
+    "pid": 1229933,
+    "start_ticks": 76034131,
+    "group": 1229933,
+    "parent": 1229932,
+    "state": "R"
+  },
+  "capsule": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/a52f28d77a56e8b1",
+  "scope": "CPU-only shared confirmed-window and lifetime fixtures; no numerical model or GPU evidence",
+  "exit_code": 0,
+  "errors": [],
+  "arms": [
+    {
+      "name": "debug",
+      "exit_code": 0
+    },
+    {
+      "name": "asan",
+      "exit_code": 0
+    },
+    {
+      "name": "release",
+      "exit_code": 0
+    }
+  ],
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "source_files_verified": 332,
+  "original_source_files_verified": 849,
+  "binary_sha256": "8b8b3b8e27dd0789f03ed7518d08981d162952ee88b4d266eeb61a51c2bf47f2",
+  "bridge_sha256": "6e5140238a182d39718dd991265b9dfeb7decb7f546fadd883ed2da798dbeadd",
+  "reference_stopped": true,
+  "reference_configuration_preserved": true,
+  "gpu_free": true,
+  "ended_ns": 1791063806526660062
+}

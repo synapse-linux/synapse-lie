@@ -1,0 +1,52 @@
+{
+  "schema": "synapse-lie.hc-selected-async-source.v1",
+  "date": "2026-10-09",
+  "scope": "Selected affine4 one-row HC down/upmix dispatch source correction; no build, test, model or performance run after edit",
+  "native_parent_commit": "fb01c3af14f9d6ab48ae5f4c82460237a8de20c7",
+  "upstream_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "reference": {
+    "provenance": "Read-only original TensorFold v0.6.1 installed SM121 Triton 3.7.1 cache on dedicated .158",
+    "archive_path": "evidence/hc-original-cache-fb01c3af.tar.gz",
+    "archive_sha256": "46f5d528e3f88f6be83f0fefd22bdbf6306b3fa0e61d55a49ac1d374be9584b5",
+    "down_ttgir_path": "evidence/hc-original-cache-fb01c3af/NX37FRQIIEO3T5AYZ5SOHGXCU6GI6ULLV2J3BS5CTC36DPB37W7Q/_qmm_hcdown.ttgir",
+    "down_ttgir_sha256": "20955df68e74b1089c7faeb17e45568a2406f36885966e38a1b4336c03d18e60",
+    "up_ttgir_path": "evidence/hc-original-cache-fb01c3af/C7LHVYKWOHHL4LAN2ZB2SQM2XNWS52T6HKSJXYEEXSQ4X5QOSIQA/_qmm_upmix.ttgir",
+    "up_ttgir_sha256": "d064ac18d6bab9770894618e0988b2296319d819231ec8bb62431c98d4cd26ec",
+    "observation": "Both TTGIR bodies have four raw shared slots across two statically unrolled groups per outer iteration, five outer iterations, async global-to-local copies and final wait0; down loop waits on six tokens and up loop on four",
+    "down_shared_bytes_from_cache_metadata": 12800,
+    "up_shared_bytes_from_cache_metadata": 8192,
+    "down_registers_from_previous_matched_original_observation": 80,
+    "down_registers_source": "docs/benchmarks/2026-10-08/native-original-8k/hc-down-registers.json"
+  },
+  "previous_native_binary": {
+    "source_commit": "fb01c3af14f9d6ab48ae5f4c82460237a8de20c7",
+    "resource_dump_path": "evidence/hc-resources-current-fb01c3af.txt",
+    "resource_dump_sha256": "dce97539d4e024aa7631013996d1b6e07c311db5a1e08443e31cfe35d666dd34",
+    "selected_one_row_down_registers": 127,
+    "selected_one_row_down_shared_bytes": 0,
+    "selected_one_row_up_registers": 88,
+    "selected_one_row_up_shared_bytes": 2048,
+    "compiled_multirow_down_registers": 56,
+    "compiled_multirow_down_shared_bytes": 10880,
+    "compiled_multirow_up_registers": 55,
+    "compiled_multirow_up_shared_bytes": 7168,
+    "note": "These are prior-binary resource values, not generated resources for the corrected source"
+  },
+  "native_correction": {
+    "file": "kernels/cuda/hc_fused.cu",
+    "change": "Tiled guarded and unguarded launch wrappers select the existing paired asynchronous shared executor for down and upmix at every admitted row count, including one row",
+    "unselected_code": "The register-transport SINGLE_ROW specialization remains in hc_tiled.cuh but no longer has a selected launch",
+    "limits": "Source dispatch and broad async staging correspond; exact compiler copy/wait schedule, arithmetic, numerical output, model parity and speed remain unverified"
+  },
+  "command_exit_codes": {
+    "remote_rg_first_filter_unavailable": 127,
+    "remote_cuobjdump_resource_retry": 0,
+    "remote_reference_cache_discovery": 0,
+    "remote_reference_archive_read_only": 0,
+    "local_diff_check": 0
+  },
+  "tests_run_after_edit": false,
+  "gpu_execution_after_edit": false,
+  "algorithmic_parity_accepted": false,
+  "performance_parity_accepted": false
+}

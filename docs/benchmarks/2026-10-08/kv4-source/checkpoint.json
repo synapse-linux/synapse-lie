@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "kind": "source_conversion_and_build_not_runtime_qualification",
+  "parent_commit": "c34f8abf55f59e857a61419cafcfea6d4fb0ceac",
+  "branch": "feature/dgx-spark",
+  "original_tensorfold_commit": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "contract": "docs/ALGORITHM-PARITY.md#four-bit-kv-source-conversion",
+  "source_correspondence": [
+    "H32 stages, F32 absmax/epsilon/reciprocal and ordered quantizer",
+    "F16 scales and even-channel low-nibble packing",
+    "Unsigned code dequantization: subtract 7.5, multiply scale, multiply .125, round BF16",
+    "Original attention tile/chunk, QK/softmax/PV and merge flow retained",
+    "Packed cache extents propagated through C17 State, scalar/storage/multi dispatch and actual client"
+  ],
+  "native_transport": "Expand packed U4 into byte lanes before the existing shared transpose/MMA mapping; no int8 cache or requantization.",
+  "original_source_sha256": {
+    "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/kvquant.py": "b893b9841117629f3e6f37eb9e3c3994242bf8d3476657f7cc6885d3bb6c8123",
+    "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/glue.py": "6934d5de5919ee222b347d5841036c2c4ea28784d7f5419f93128f9ff099e5ff",
+    "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/attention.py": "ab41744715725efb604a95be94c02ed5699e3dcb0148e5c1909ec8db1fa84692",
+    "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/kvcache.py": "091bb547edfe75612f098cbd54af581dd4274c84df9551112084365bc4ce3f19",
+    "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/state.py": "e37bdf97b2b04d2ad53242394a575bad4af3a4cc6ffd6d1e6189db0653d6868c"
+  },
+  "build_source_delta_sha256": {
+    "include/lie/cuda_attention.h": "0d4b7b496fb0bd73c22881a7e1588c88424619406fdc0de9efdcf2f8931cd775",
+    "include/lie/cuda_attn_prep.h": "4e6d9fe8569ddab56b3c71419eb981700f24691c3254dfcc19242860623d4f72",
+    "include/lie/cuda_qwen_state.h": "ea329a2b42ec92b302fffcf989140831d0777c58ed40e44e20c69ca69fcc5bd2",
+    "kernels/cuda/attention.cu": "5e8871cc82895d0308cf67ac4b08b9b6065d6ed166469b82562d0d93df658960",
+    "kernels/cuda/attn_prep.cu": "faac46d5089b97ec74caebeb73d8d19f7a6a64f795342e51804df6bdc1310a35",
+    "kernels/cuda/kv_math.cuh": "78d97a5cf2361670d9047345430c1c74de529c43f8074885e92f13ac01d780ac",
+    "src/cuda_attention_contract.c": "cddbac10072e37a90972a9a1687a23ae7e09f5509dba472bf18bb8765fc4075d",
+    "src/cuda_attn_multi_contract.c": "bb192f040424061f3444a504d9680ad75b59efa4ef6f70409fff04fb796f40c5",
+    "src/cuda_attn_prep_contract.c": "0d4f5eac5dbf80b6dff871a13e50c03a5b915d914ca65684088933ab928437b8",
+    "src/cuda_qwen_collective.c": "cc4e54f83b073ed65066aa11d30c0d804d56638b1b10cca81e177c919c02db12",
+    "src/cuda_qwen_state.c": "208c0df42ad9cc954e46d1db7a5db706bc6b5f4098fe79a4fa0e2ddd6f8b24cc",
+    "src/cuda_qwen_state_contract.c": "e45fb16a04fcf2168a1a8208a4d7332320553f18045ab090ad892ae929039d30",
+    "tools/bench-report.py": "4c7acd87a292e0af3213f05b46c8150aeb4595f9264a32fef595f63be8b992fc",
+    "tools/check-slot-recycle-original.py": "c15ac526dc09a7b667968987ddc5196ab0e32ce652da3b397e40a9defa54195d",
+    "tools/cuda-bench.c": "5151e6eebab304e796f8a5b84496715fbf347fd7f0e7113e341d21277e4a5752"
+  },
+  "build": {
+    "attempt": "r18",
+    "exit_code": 0,
+    "host": "192.168.5.158",
+    "commands": [
+      [
+        "cmake",
+        "-S",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/native-integrated-ecf60aaf-r1",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-integrated-ecf60aaf-r1/release",
+        "-G",
+        "Unix Makefiles",
+        "-DCMAKE_CUDA_COMPILER=/usr/local/cuda/bin/nvcc",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DLIE_CORE_ONLY=ON",
+        "-DLIE_TARGET_PLATFORM=dgx-spark",
+        "-DLIE_CUDA_KERNELS=ON",
+        "-DLIE_TENSORFOLD_PATH=OFF",
+        "-DLIE_XGRAMMAR=OFF",
+        "-DBUILD_TESTING=OFF",
+        "-DLIE_BUILD_ID=ecf60aaf-native-integrated",
+        "-DLIE_SANITIZERS=OFF",
+        "-DCMAKE_C_FLAGS=-Wno-error=misleading-indentation"
+      ],
+      [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-integrated-ecf60aaf-r1/release",
+        "--parallel",
+        "2",
+        "--target",
+        "synapse-lie-bench",
+        "--",
+        "-k"
+      ]
+    ],
+    "binary_sha256": "5d26edeffbe0a2e29cdb275ea577a9f0cf98b4bd732d95c5942dc51bba6f76a2",
+    "gpu_exposed": false,
+    "model_payload_read": false,
+    "local_record": "evidence/native-integrated-ecf60aaf-r1/r18-collection.json",
+    "local_record_sha256": "6a817e797533baceedacc0549deaf84e1db6b8a8003cb08b5a126516408ff296"
+  },
+  "independent_collection": {
+    "source_files_matched": 89,
+    "source_mismatches": [],
+    "binary_matched": true,
+    "container_removed": true,
+    "owned_identities_live": [],
+    "lease_identity": [
+      66306,
+      35395086
+    ],
+    "lease_free": true,
+    "gpu_clients": []
+  },
+  "tests_run": false,
+  "tests_deferred_by_owner_instruction": true,
+  "numeric_acceptance": false,
+  "performance_acceptance": false,
+  "whole_engine_source_parity_accepted": false,
+  "remaining": [
+    "Full in-scope original/native implementation correspondence",
+    "Grouped focused CTest and ASan/UBSan for format admission, byte accounting, lifecycle and report parsing",
+    "Deferred original/native KV4 numerical and lifecycle acceptance",
+    "Later matched whole-model performance/context acceptance"
+  ],
+  "public_abi_layout_changed": false,
+  "reactive_ownership_changed": false,
+  "separate_mtp_vision_work_changed": false
+}

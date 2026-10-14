@@ -1,0 +1,245 @@
+{
+  "schema": 1,
+  "scope": "HOST metadata only; no GPU/model inference",
+  "algorithmic_whole_path_parity_accepted": false,
+  "performance_acceptance": false,
+  "receipts": [
+    {
+      "path": "evidence/attention-row-tables-original-r1/result.json",
+      "sha256": "8fe8e761641d7f298ecda0e6048c578bc5ccf167f3e20d04d8d503e883a3984e",
+      "result": {
+        "schema": 1,
+        "original_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+        "original_sha256": {
+          "src/tensorfold/families/qwen4_exp/cuda/attn_multi.py": "c075cf5e9c3dbf80a7ae2eaf3a6af4105d4efb23d78dc58721bb73636406cac7"
+        },
+        "started_ns": 1791215708596880676,
+        "exit_code": 0,
+        "errors": [],
+        "commands": [
+          {
+            "variant": "gcc",
+            "argv": [
+              "gcc",
+              "-std=c17",
+              "-O2",
+              "-Wall",
+              "-Wextra",
+              "-Wpedantic",
+              "-Werror",
+              "-shared",
+              "-fPIC",
+              "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/include",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/src/row_tables.c",
+              "-o",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/attention-row-tables-original-r1/gcc-tables.so"
+            ],
+            "exit_code": 0
+          },
+          {
+            "variant": "clang",
+            "argv": [
+              "clang",
+              "-std=c17",
+              "-O2",
+              "-Wall",
+              "-Wextra",
+              "-Wpedantic",
+              "-Werror",
+              "-shared",
+              "-fPIC",
+              "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/include",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/src/row_tables.c",
+              "-o",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/attention-row-tables-original-r1/clang-tables.so"
+            ],
+            "exit_code": 0
+          }
+        ],
+        "cpu_metadata_only": true,
+        "gpu_inference": false,
+        "algorithmic_whole_path_parity_accepted": false,
+        "performance_acceptance": false,
+        "completed_controls": {
+          "gcc": {
+            "cases": 280,
+            "exact_fields": 776,
+            "exact_bytes": 1135208,
+            "original_tables_sha256": "150075ff3372cbc6537de3fc4df02a947c8af10687e51f3878e6f1eebb1cf80c",
+            "library_sha256": "8e2966229c79281d2957df8c9a4d69f23c715c94c1eb4eefa7b6a00b939595c2"
+          },
+          "clang": {
+            "cases": 280,
+            "exact_fields": 776,
+            "exact_bytes": 1135208,
+            "original_tables_sha256": "150075ff3372cbc6537de3fc4df02a947c8af10687e51f3878e6f1eebb1cf80c",
+            "library_sha256": "818221ce39ab9720145d90ffb64792e3b907e0bcd293e06af00bc332e83660e9"
+          }
+        },
+        "source_sha256": {
+          "include/lie/row_tables.h": "20689b0699261a80c3fd61e4379346238e20926cc297423130d6ebb386b373a5",
+          "src/row_tables.c": "99a1fc7f6c4c8a1a1c137f40c537d33f933e354e0634c42e6d1480c160d34b34",
+          "tests/test_row_tables.c": "8e0e9ee15037e848a6b6c71868355ab66c4558f1722c101d4ce625d03316a54e",
+          "tools/tensorfold-v061/check-attention-tables.py": "737f5cf7e9e524d5eea0cf936e8e54721f55068bdb093ccfa2ee676234285fcf",
+          "CMakeLists.txt": "d9dc0634efc88fb862bb389de3a4933a0217f083aedb0a2065d6273da548e24b"
+        },
+        "ended_ns": 1791215708831384683
+      }
+    },
+    {
+      "path": "evidence/attention-row-tables-host-r1/result.json",
+      "sha256": "1133753264a1468371c9ae79e0ed59e34f6231a8a30ebb90c19e7e0a620153ae",
+      "result": {
+        "schema": 1,
+        "commands": [
+          {
+            "configuration": "debug",
+            "argv": [
+              "cmake",
+              "-S",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+              "-B",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/attention-row-tables-debug-attention-row-tables-host-r1",
+              "-DCMAKE_C_COMPILER=gcc",
+              "-DCMAKE_BUILD_TYPE=Debug",
+              "-DLIE_CORE_ONLY=ON",
+              "-DBUILD_TESTING=ON"
+            ],
+            "exit_code": 0
+          },
+          {
+            "configuration": "debug",
+            "argv": [
+              "cmake",
+              "--build",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/attention-row-tables-debug-attention-row-tables-host-r1",
+              "--target",
+              "test-row-tables",
+              "-j",
+              "4"
+            ],
+            "exit_code": 0
+          },
+          {
+            "configuration": "debug",
+            "argv": [
+              "ctest",
+              "--test-dir",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/attention-row-tables-debug-attention-row-tables-host-r1",
+              "--output-on-failure",
+              "-R",
+              "^row-tables-contract-cpu$"
+            ],
+            "exit_code": 0
+          },
+          {
+            "configuration": "release",
+            "argv": [
+              "cmake",
+              "-S",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+              "-B",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/attention-row-tables-release-attention-row-tables-host-r1",
+              "-DCMAKE_C_COMPILER=clang",
+              "-DCMAKE_BUILD_TYPE=Release",
+              "-DLIE_CORE_ONLY=ON",
+              "-DBUILD_TESTING=ON"
+            ],
+            "exit_code": 0
+          },
+          {
+            "configuration": "release",
+            "argv": [
+              "cmake",
+              "--build",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/attention-row-tables-release-attention-row-tables-host-r1",
+              "--target",
+              "test-row-tables",
+              "-j",
+              "4"
+            ],
+            "exit_code": 0
+          },
+          {
+            "configuration": "release",
+            "argv": [
+              "ctest",
+              "--test-dir",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/attention-row-tables-release-attention-row-tables-host-r1",
+              "--output-on-failure",
+              "-R",
+              "^row-tables-contract-cpu$"
+            ],
+            "exit_code": 0
+          }
+        ],
+        "exit_code": 0,
+        "cpu_metadata_only": true,
+        "source_sha256": {
+          "include/lie/row_tables.h": "20689b0699261a80c3fd61e4379346238e20926cc297423130d6ebb386b373a5",
+          "src/row_tables.c": "99a1fc7f6c4c8a1a1c137f40c537d33f933e354e0634c42e6d1480c160d34b34",
+          "tests/test_row_tables.c": "8e0e9ee15037e848a6b6c71868355ab66c4558f1722c101d4ce625d03316a54e",
+          "CMakeLists.txt": "d9dc0634efc88fb862bb389de3a4933a0217f083aedb0a2065d6273da548e24b"
+        }
+      }
+    },
+    {
+      "path": "evidence/attention-row-tables-san-r1/result.json",
+      "sha256": "b359a276c30739615d6567dc9c81dcf99b8973c6be95e5e851cf450c4f024a90",
+      "result": {
+        "schema": 1,
+        "commands": [
+          {
+            "configuration": "san",
+            "argv": [
+              "cmake",
+              "-S",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+              "-B",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/attention-row-tables-san-attention-row-tables-san-r1",
+              "-DCMAKE_C_COMPILER=gcc",
+              "-DCMAKE_BUILD_TYPE=Debug",
+              "-DLIE_CORE_ONLY=ON",
+              "-DBUILD_TESTING=ON",
+              "-DLIE_SANITIZERS=ON"
+            ],
+            "exit_code": 0
+          },
+          {
+            "configuration": "san",
+            "argv": [
+              "cmake",
+              "--build",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/attention-row-tables-san-attention-row-tables-san-r1",
+              "--target",
+              "test-row-tables",
+              "-j",
+              "4"
+            ],
+            "exit_code": 0
+          },
+          {
+            "configuration": "san",
+            "argv": [
+              "ctest",
+              "--test-dir",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/attention-row-tables-san-attention-row-tables-san-r1",
+              "--output-on-failure",
+              "-R",
+              "^row-tables-contract-cpu$"
+            ],
+            "exit_code": 0
+          }
+        ],
+        "exit_code": 0,
+        "cpu_metadata_only": true,
+        "source_sha256": {
+          "include/lie/row_tables.h": "20689b0699261a80c3fd61e4379346238e20926cc297423130d6ebb386b373a5",
+          "src/row_tables.c": "99a1fc7f6c4c8a1a1c137f40c537d33f933e354e0634c42e6d1480c160d34b34",
+          "tests/test_row_tables.c": "8e0e9ee15037e848a6b6c71868355ab66c4558f1722c101d4ce625d03316a54e",
+          "CMakeLists.txt": "d9dc0634efc88fb862bb389de3a4933a0217f083aedb0a2065d6273da548e24b"
+        }
+      }
+    }
+  ]
+}

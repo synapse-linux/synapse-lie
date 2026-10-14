@@ -1,0 +1,335 @@
+{
+  "schema": "synapse-lie.forward-diagnosis.v1",
+  "source_checkpoint": "fa93a3045c59852fdf1e495349a54a0713112d80",
+  "native_binary_sha256": "03273205e0aa2ed30662f9b3bd0ce9c77d53c9275811e5dd999a7e3bd9aaefa9",
+  "scope": "Read-only first and last rows per tensor in the complete 8192-token prompt. Captured equality does not establish equality for unobserved rows or whole-engine parity. Separate observer binary uses production objects. Diagnostic timings invalid.",
+  "earliest_captured_difference": "first attention branch, layer index 3, before MLP readout",
+  "pieces": [
+    {
+      "chunk": 0,
+      "equal_boundaries_before_first": 73,
+      "first_difference": {
+        "name": "chunk-0000-layer-03-hc-1-h.bf16",
+        "elements": 20480,
+        "equal": 13531,
+        "exact": false,
+        "max_abs": 0.0205078125,
+        "rms": 0.0012626877333403728,
+        "first": [
+          [
+            10240,
+            0.0045166015625,
+            0.004119873046875
+          ],
+          [
+            10241,
+            0.0035858154296875,
+            0.0036773681640625
+          ],
+          [
+            10242,
+            -0.0029449462890625,
+            -0.002899169921875
+          ],
+          [
+            10243,
+            0.003143310546875,
+            0.00262451171875
+          ]
+        ]
+      }
+    },
+    {
+      "chunk": 2048,
+      "equal_boundaries_before_first": 73,
+      "first_difference": {
+        "name": "chunk-2048-layer-03-hc-1-h.bf16",
+        "elements": 20480,
+        "equal": 6886,
+        "exact": false,
+        "max_abs": 0.0263671875,
+        "rms": 0.0012440496938177694,
+        "first": [
+          [
+            0,
+            -0.0020751953125,
+            -0.0018768310546875
+          ],
+          [
+            1,
+            -0.00013828277587890625,
+            -0.00019168853759765625
+          ],
+          [
+            2,
+            -0.007598876953125,
+            -0.00775146484375
+          ],
+          [
+            3,
+            0.0048828125,
+            0.004974365234375
+          ]
+        ]
+      }
+    },
+    {
+      "chunk": 4096,
+      "equal_boundaries_before_first": 73,
+      "first_difference": {
+        "name": "chunk-4096-layer-03-hc-1-h.bf16",
+        "elements": 20480,
+        "equal": 6661,
+        "exact": false,
+        "max_abs": 0.014892578125,
+        "rms": 0.0011787691128925277,
+        "first": [
+          [
+            0,
+            -0.000614166259765625,
+            -0.00058746337890625
+          ],
+          [
+            1,
+            -0.000507354736328125,
+            -0.000537872314453125
+          ],
+          [
+            2,
+            -0.00151824951171875,
+            -0.00148773193359375
+          ],
+          [
+            3,
+            0.0018157958984375,
+            0.001861572265625
+          ]
+        ]
+      }
+    },
+    {
+      "chunk": 6144,
+      "equal_boundaries_before_first": 73,
+      "first_difference": {
+        "name": "chunk-6144-layer-03-hc-1-h.bf16",
+        "elements": 20480,
+        "equal": 6379,
+        "exact": false,
+        "max_abs": 0.042327880859375,
+        "rms": 0.001202441338834716,
+        "first": [
+          [
+            0,
+            0.0084228515625,
+            0.00823974609375
+          ],
+          [
+            1,
+            0.0012359619140625,
+            0.00109100341796875
+          ],
+          [
+            2,
+            -0.0048828125,
+            -0.005340576171875
+          ],
+          [
+            3,
+            -0.0028228759765625,
+            -0.00274658203125
+          ]
+        ]
+      }
+    }
+  ],
+  "raw_evidence": "evidence/native-original-530a5a66-r1/r6",
+  "closure": {
+    "lease_free": true,
+    "clients": "",
+    "owned_identities_live": []
+  },
+  "attention_observation": {
+    "raw_evidence": "evidence/native-original-530a5a66-r1/r7",
+    "exact_queries": 16,
+    "observed_query_rows": 16,
+    "complete_first_piece_kv_exact": true,
+    "complete_first_piece_kv_scales_exact": true,
+    "rotary_frequencies_and_norm_scales_exact": true,
+    "partial_maxima_and_denominators_exact": true,
+    "partial_value_output_exact": false,
+    "cause": "Native KV8 transposed V code word/byte selectors paired code rows with different probability and scale rows.",
+    "corrected_key_rows": "32*(step/2) + 4*(threadIdx.x%4) + 2*(step%2) + 16*part + {0,1}",
+    "fixed_source_sha256": "c075bbc537144a65782ecb2da1856245216d39a78d57f9b5001be15d2d4cab58",
+    "post_fix_acceptance": "Full native request r8 completes 2048 outputs but still diverges at token index2; correction is insufficient for whole-engine parity"
+  },
+  "corrected_native_request": {
+    "evidence": "evidence/native-original-530a5a66-r1/r8",
+    "binary_sha256": "24afe1609459fbd4203d51992b88462eefb15ebcdead628055539aa277ce9402",
+    "native_exit": 0,
+    "original_rerun": false,
+    "native_output_sha256": "7484c4f17af39deacb0b3ad4fbc5acf8ab339ffdb52b39c9d76bf48a0f4e825e",
+    "original_output_sha256": "109b78306d1cdb3e908b238658d0181bc8734efc54a3221425cb0205937fc23c",
+    "outputs": [
+      2048,
+      2048
+    ],
+    "matching_prefix": 2,
+    "exact": false,
+    "first_difference": {
+      "index": 2,
+      "native": [
+        310,
+        4087,
+        1156,
+        579,
+        1622,
+        13,
+        14235,
+        3165
+      ],
+      "original": [
+        4087,
+        1156,
+        579,
+        1622,
+        13,
+        2570,
+        3766,
+        264
+      ]
+    },
+    "native_prefill_s": 3.4301010290000002,
+    "native_prefill_tps": 2388.267847139263,
+    "native_decode_s": 71.37946488600001,
+    "native_decode_tps": 28.677715688528338,
+    "native_ttft_s": 3.620159712,
+    "original_prefill_tps": 2208.443414029223,
+    "original_decode_tps": 33.027460823850554,
+    "native_first_ids": [
+      1596,
+      1144,
+      310,
+      4087,
+      1156,
+      579,
+      1622,
+      13,
+      14235,
+      3165,
+      1248,
+      20856,
+      303,
+      6163,
+      383,
+      1204,
+      8831,
+      48380,
+      944,
+      13,
+      2302,
+      3766,
+      264,
+      6552,
+      4055
+    ],
+    "original_first_ids": [
+      1596,
+      1144,
+      4087,
+      1156,
+      579,
+      1622,
+      13,
+      2570,
+      3766,
+      264,
+      6552,
+      3299,
+      31393,
+      4222,
+      38400,
+      30,
+      2302,
+      2466,
+      25,
+      328,
+      4274,
+      279,
+      1414,
+      3294,
+      11
+    ]
+  },
+  "after_value_coordinate_fix": {
+    "evidence": "evidence/native-original-530a5a66-r1/r10",
+    "partial_o_captured_elements": 122880,
+    "partial_o_exact": true,
+    "merged_outputs_exact": false,
+    "first_attention_residual_before": {
+      "different": 6949,
+      "elements": 20480
+    },
+    "first_attention_residual_after": {
+      "different": 18,
+      "elements": 20480
+    },
+    "post_prefill_logit_rms_before": 1.0925895394652831,
+    "post_prefill_logit_rms_after": 0.13497867340299427
+  },
+  "normalization_correction": {
+    "source_sha256": "41d5c268a0eed87a211a5f130640acf111bbec055926bf8b4318d07da9a028b6",
+    "description": "Restore original reciprocal multiply/first-H32 FMA rounding for quantized serial storage and multi merge; BF16 branch unchanged.",
+    "binary_sha256": "b06507baeafdefd8485bdc23b3a23a5c06b834af3c6b9d88e46fb9a51cd12524",
+    "evidence": "evidence/native-original-530a5a66-r1/r11",
+    "original_reference": "evidence/native-original-530a5a66-r1/r5",
+    "original_rerun": false,
+    "diagnostic_timings_valid": false,
+    "logits": [
+      {
+        "step": 0,
+        "exact": true,
+        "equal": 248320,
+        "vocabulary": 248320,
+        "max_abs": 0.0,
+        "rms": 0.0,
+        "native_pick": 1596,
+        "original_pick": 1596
+      },
+      {
+        "step": 1,
+        "exact": true,
+        "equal": 248320,
+        "vocabulary": 248320,
+        "max_abs": 0.0,
+        "rms": 0.0,
+        "native_pick": 1144,
+        "original_pick": 1144
+      },
+      {
+        "step": 2,
+        "exact": true,
+        "equal": 248320,
+        "vocabulary": 248320,
+        "max_abs": 0.0,
+        "rms": 0.0,
+        "native_pick": 4087,
+        "original_pick": 4087
+      }
+    ],
+    "closure": {
+      "lease_free": true,
+      "clients": "",
+      "owned_identities_live": []
+    }
+  },
+  "scope_current": "All248320 BF16 logits exact at first3 output positions of retained8k AR input; all2048 generated IDs exact in uninstrumented r12. Extended/concurrent performance remains open; native decode is13.5% slower in this single case.",
+  "whole_sequence_after_both_corrections": {
+    "receipt": "corrected-comparison.json",
+    "evidence": "evidence/native-original-530a5a66-r1/r12",
+    "outputs": 2048,
+    "all_ids_exact": true,
+    "original_rerun": false,
+    "native_exit": 0,
+    "binary_sha256": "b06507baeafdefd8485bdc23b3a23a5c06b834af3c6b9d88e46fb9a51cd12524"
+  }
+}

@@ -1,0 +1,228 @@
+{
+  "C17_ABI_State_reactive_ownership_changed": false,
+  "base_commit": "0fbe2ed37845e1beafb5570e2f75f373584b8eea",
+  "body_comparisons": [
+    {
+      "differences": "GUARDED template, guard argument and early return",
+      "native": "kernels/cuda/qmm_decode.cu",
+      "native_identity": {
+        "bytes": 14566,
+        "path": "kernels/cuda/qmm_decode.cu",
+        "sha256": "ce8a6a406bfa07b57210884297e303d76b57b656c7abfc9df80f68e3c0bbd012"
+      },
+      "original": "third_party/tensorfold-v061-path/src/tensorfold/cuda/kernels/qmm.cu",
+      "original_identity": {
+        "bytes": 15062,
+        "path": "third_party/tensorfold-v061-path/src/tensorfold/cuda/kernels/qmm.cu",
+        "sha256": "8aa8a7c554959e9fa1ae812f3597f1480d5c47f607593a19332341437130b45e"
+      },
+      "scope": "Lane kernel and ordered reduction, before launch wrappers"
+    },
+    {
+      "differences": "Guard template/argument/early return and comment; padded-column predicate preserved",
+      "native": "kernels/cuda/qmm_prefill.cu",
+      "native_identity": {
+        "bytes": 9858,
+        "path": "kernels/cuda/qmm_prefill.cu",
+        "sha256": "a11d736caa9f3d2097ba685d6dae5cee31b4e312186d56a5d0a1acf5630ef48c"
+      },
+      "original": "third_party/tensorfold-v061-path/src/tensorfold/cuda/kernels/qmm_prefill.cu",
+      "original_identity": {
+        "bytes": 9991,
+        "path": "third_party/tensorfold-v061-path/src/tensorfold/cuda/kernels/qmm_prefill.cu",
+        "sha256": "be112df7a73c47530f998caaf44fd75a8490e59ec1152f89d170d72f10c13f9b"
+      },
+      "scope": "Tile shapes, pair FMA and prefill kernel, before launch wrappers"
+    },
+    {
+      "differences": "Four-line SPDX/provenance prefix only",
+      "native": "kernels/cuda/qmm_frag.cuh",
+      "native_identity": {
+        "bytes": 5847,
+        "path": "kernels/cuda/qmm_frag.cuh",
+        "sha256": "7d34ab1356f8062c26c154be12ea6b8e7b591785df48db6fa32af38a1cb5baf0"
+      },
+      "original": "third_party/tensorfold-v061-path/src/tensorfold/cuda/kernels/qmm_frag.cuh",
+      "original_identity": {
+        "bytes": 5588,
+        "path": "third_party/tensorfold-v061-path/src/tensorfold/cuda/kernels/qmm_frag.cuh",
+        "sha256": "476da5f919b1593375faab72c4c6c75f7620b78ae0a85f60856c80102e715833"
+      },
+      "scope": "Complete helper body"
+    },
+    {
+      "differences": "Four-line SPDX/provenance prefix only",
+      "native": "kernels/cuda/experts.cuh",
+      "native_identity": {
+        "bytes": 4460,
+        "path": "kernels/cuda/experts.cuh",
+        "sha256": "970024d4380570c3d091883e0ef1b90e761aee340319f43a302f7096cdeb618a"
+      },
+      "original": "third_party/tensorfold-v061-path/src/tensorfold/cuda/experts.cuh",
+      "original_identity": {
+        "bytes": 4226,
+        "path": "third_party/tensorfold-v061-path/src/tensorfold/cuda/experts.cuh",
+        "sha256": "8de734885943e6f547feae4796aa1d7bdacf119494c99c776e4d0cc165d1fec0"
+      },
+      "scope": "Complete helper and epilogue body"
+    },
+    {
+      "differences": "Early return on LIE plan fault word; numerical body unchanged",
+      "native": "kernels/cuda/experts_prefill.cu",
+      "native_identity": {
+        "bytes": 8230,
+        "path": "kernels/cuda/experts_prefill.cu",
+        "sha256": "0c6e01eaa2491f66ec421696e244db2a13a822c9b9eae94a604c1f69da3bee62"
+      },
+      "original": "third_party/tensorfold-v061-path/src/tensorfold/cuda/experts_prefill.cu",
+      "original_identity": {
+        "bytes": 8947,
+        "path": "third_party/tensorfold-v061-path/src/tensorfold/cuda/experts_prefill.cu",
+        "sha256": "b5457cbdd750edd93381eea8f5a09eef5a2882596525e6cf0850e17af615e3c3"
+      },
+      "scope": "Pre, pair FMA and prefill kernel; launch wrappers reviewed separately"
+    },
+    {
+      "differences": "Fault return and invalid-ID guards; valid-ID rank/histogram/items/scatter unchanged",
+      "native": "kernels/cuda/experts.cu",
+      "native_identity": {
+        "bytes": 14384,
+        "path": "kernels/cuda/experts.cu",
+        "sha256": "ccdd5cc3190bf943c84c977a70e7d326706245d420dbfc03b7fb5e2e5c7fa674"
+      },
+      "original": "third_party/tensorfold-v061-path/src/tensorfold/cuda/experts.cu",
+      "original_identity": {
+        "bytes": 14809,
+        "path": "third_party/tensorfold-v061-path/src/tensorfold/cuda/experts.cu",
+        "sha256": "d59f7a410794a8a58ef9c7ebb4ba392dac2d4dffaed5d2ece83f872793f8530c"
+      },
+      "scope": "Decode helpers/kernel and plan kernels, before launch wrappers"
+    }
+  ],
+  "compiled": false,
+  "configuration_build_preparation_sanitizer_sdk_gpu_model_remote_execution": false,
+  "contract": "docs/CUDA-QMM-EXPERT-SOURCE-AUDIT.md",
+  "declared_options": {
+    "actual_toolchain_or_inherited_flags_proven": false,
+    "original_and_native_GDN": [
+      "-O3",
+      "--fmad=false"
+    ],
+    "original_and_native_QMM_experts": [
+      "-O3"
+    ],
+    "reviewed_original_QMM_expert_use_fast_math": false
+  },
+  "deferred": [
+    "Remaining selected Triton-derived mappings and whole-path source gaps",
+    "Installed PTX/SASS, resources and numerical State/logit/token acceptance",
+    "Grouped build/HOST/sanitizer/SDK/model campaign and matched repeated long-context PP/TG"
+  ],
+  "frontend_jinja_tokenizer_is_separate_from_prepared_ID_inference": true,
+  "generated_code_identity_accepted": false,
+  "initial_MIT_numerical_source_commit": "191188075bca56a7c71074a79375eb4c1cb22e1c",
+  "kind": "manual_selected_source_review_not_qualification",
+  "licenses": "Initial expert MIT and current QMM MIT AND Apache-2.0 markers/notices remain; frozen vendor tree unchanged",
+  "native_boundary_differences": [
+    "Admitted C spans and owned stream replace ATen access/current-stream discovery",
+    "Shared C17 setup and occupancy registries replace wrapper static booleans",
+    "Fault and invalid-ID guards retain native validation"
+  ],
+  "performance_accepted": false,
+  "previous_goal_turn_classification": "progress",
+  "read_only_dispatch_and_license_references": [
+    {
+      "bytes": 13092,
+      "path": "src/cuda_qwen_buffers_contract.c",
+      "sha256": "6c5f1eef92d2edb5bc240a742f00ae80a2350a31363140311fac70e51fb30746"
+    },
+    {
+      "bytes": 12603,
+      "path": "src/cuda_qwen_serial_resources.c",
+      "sha256": "2690cbb7864837a99c59a20c10c9d504110069dc5253e81b578ce1162a000a43"
+    },
+    {
+      "bytes": 3053,
+      "path": "src/cuda_qwen_serial_resources_contract.c",
+      "sha256": "4d3a3f13a3152b0b45c2d490327881524932c8e1cd5731a40fad76211166e6cf"
+    },
+    {
+      "bytes": 10332,
+      "path": "src/cuda_qwen_serial_forward.c",
+      "sha256": "3ce9e83fc5f81e9a9ebeefe1aa368aee153ac73a7cfa4546fafb6984be4f0263"
+    },
+    {
+      "bytes": 43471,
+      "path": "src/cuda_qwen_collective_forward.c",
+      "sha256": "ea8e422f43b24949ad6f8c006e48574ec2b9c424e5876d26b7304bfbbe9fc2ab"
+    },
+    {
+      "bytes": 139983,
+      "path": "CMakeLists.txt",
+      "sha256": "c1926b98439bea3dd9a2cf16949a065caa33f246371ee5d6617ec5eff09db5ae"
+    },
+    {
+      "bytes": 31141,
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/forward.py",
+      "sha256": "f0c89a55f101cac9491c2f948be701003e003e343642b70686f463d60639a28a"
+    },
+    {
+      "bytes": 23726,
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/decode.py",
+      "sha256": "9415e0a5a463245266dedc441f69720ec8aea0a784306db8cc268197835633f0"
+    },
+    {
+      "bytes": 18236,
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/qmm.py",
+      "sha256": "772123811351485844054504ecd27c3398cef8d043420c000b16b26d3a986e11"
+    },
+    {
+      "bytes": 7476,
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/cuda/experts.py",
+      "sha256": "71534ff9a82c33109d81264d72c30ca50e8c0d36d81810b53fba54eabb37da3e"
+    },
+    {
+      "bytes": 12483,
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/cuda/kernels/qmm.py",
+      "sha256": "0f86c9abcfd1922d82b6481fa5001f415bbb2a9fe15415e0e4d5d2e24191eaf2"
+    },
+    {
+      "bytes": 8228,
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/cuda/build.py",
+      "sha256": "e83056393167d0d7c86ce38189e33282f8c602123c862bcb74671c15e372cf81"
+    },
+    {
+      "bytes": 11358,
+      "path": "third_party/tensorfold-v061-path/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "bytes": 356,
+      "path": "third_party/tensorfold-v061-path/NOTICE",
+      "sha256": "74b59811a5ebc3c28e7fc89f8f189854b6ca6d44392a98394950b24ba3c1b8e7"
+    },
+    {
+      "bytes": 1080,
+      "path": "third_party/TensorFold-LICENSE",
+      "sha256": "be6a9ee4462784a762b21790954b8e76c4dcacc9fb6da2a40d03a8a9bddec93e"
+    }
+  ],
+  "recipe_commit": "4c0dea8ebe93a1d445d6a716b5a38995ff6e9362",
+  "schema": 1,
+  "selected_dispatch": {
+    "HC_decode": "Original fused eligibility through 16 rows",
+    "QMM_decode": "BM16/32/64, BN64, WM1/WN4, stages4, PIPE=false; ordered K slices retained",
+    "QMM_prefill": "All twelve original tile choices; selected default BM128/BN128/WM2/WN4/stages3",
+    "attention_prompt": "Preparation/pooling before 256-row attention windows",
+    "expert_prefill": "GS32 RT2 WM2 WN4; EPI2 gate/up M2 and EPI3 down M1",
+    "group64_grouped_qmm_selected": false,
+    "model": "single-GPU affine4 group32 Qwen",
+    "pending_and_finish": "Pending MoE writeback and prompt-end selection before mixer/head reviewed; not every consumer operation",
+    "primary_serial_MoE": "Original moe_prefill=True; shared native decode buffer-group role binds same pair arithmetic"
+  },
+  "source_code_changed": false,
+  "tensorfold_commit": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "tested": false,
+  "tests_deferred_by_owner": true,
+  "whole_algorithmic_parity_accepted": false
+}

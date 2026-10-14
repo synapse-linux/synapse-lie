@@ -1,0 +1,103 @@
+{
+  "started_ns": 1791109507727847121,
+  "supervisor": {
+    "pid": 2361064,
+    "start_ticks": 80605647,
+    "group": 2361063,
+    "parent": 2361063,
+    "state": "R"
+  },
+  "exit_code": 125,
+  "errors": [
+    {
+      "type": "KeyError",
+      "message": "'capsule'"
+    }
+  ],
+  "postflight": false,
+  "numerical_conversion_accepted": false,
+  "performance_accepted": false,
+  "scope": "Immutable evidence, artifact and process-retirement verification only",
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "reference_stopped": true,
+  "reference_configuration_preserved": true,
+  "gpu_free": true,
+  "lease_free_before_acquisition": true,
+  "qualified_artifacts_sha256": {
+    "synapse-lie-bench": "7c3ee215348a4e9da6e869032e46d5b4ed50cac58651bbfa76451b3eead66538",
+    "test-cuda-forward-capture": "5dacd0a419743177ac2fee7c4888a66336cbbd67a8b08b3cef484593b84344a1",
+    "test-cuda-layer-guards": "7244b218389307011dc73a7fcd71fe90fbe2383411f17bbffd166d3bf89923e3",
+    "test-cuda-qsa-score": "74884abcf2835e25ce3f29d8e1d0e9e290dbcaed8d61badea8fb92a0a8b2aee0"
+  },
+  "campaigns": {
+    "native-qsa-prefix-capture-r1": {
+      "exit_code": 125,
+      "fields_compared": 920,
+      "exact_fields": 818,
+      "activation_files_verified": 2080,
+      "observer_executable_sha256": "50c62643af39147077d01ddda638c36ae67d40d895d8ed3f15a70d6669494322",
+      "first_output_equal": null,
+      "errors": [
+        {
+          "type": "RuntimeError",
+          "message": "Observed model request failed"
+        }
+      ]
+    },
+    "native-gdn-prefix-capture-r1": {
+      "exit_code": 125,
+      "fields_compared": 44,
+      "exact_fields": 28,
+      "activation_files_verified": 89,
+      "observer_executable_sha256": "5f71e6adeb0c7b08f08dc26d05f6a721e3c47ed16b05a475a205d3e051c160c1",
+      "first_output_equal": true,
+      "errors": [
+        {
+          "type": "RuntimeError",
+          "message": "Actual4K prefix fields differ; numerical conversion gate remains open"
+        }
+      ]
+    },
+    "native-attn-hc-prefix-capture-r1": {
+      "exit_code": 125,
+      "fields_compared": 69,
+      "exact_fields": 64,
+      "activation_files_verified": 148,
+      "observer_executable_sha256": "1aa8150556ffc7e3bcc9eaf535fcb71a337194bcb2f15386f87a7d8b9628b4b2",
+      "first_output_equal": true,
+      "errors": [
+        {
+          "type": "RuntimeError",
+          "message": "Actual4K prefix fields differ; numerical conversion gate remains open"
+        }
+      ]
+    },
+    "native-moe-prefix-capture-r1": {
+      "exit_code": 125,
+      "fields_compared": 23,
+      "exact_fields": 15,
+      "activation_files_verified": 48,
+      "observer_executable_sha256": "8a613cfc0ceb1e03cfd54db6c7e4e94617d5c512d41361778cc4332edc174eca",
+      "first_output_equal": true,
+      "errors": [
+        {
+          "type": "RuntimeError",
+          "message": "Actual4K prefix fields differ; numerical conversion gate remains open"
+        }
+      ]
+    }
+  },
+  "corrected_source_files_verified": 391,
+  "corrected_artifacts_sha256": {
+    "synapse-lie-bench": "63298ec25a50ee80f90205023fe075eaaf8ac48405aff1e7378792ad5a1c5b00",
+    "test-cuda-forward-capture": "91bce9bf429726f919435f15cedef96330f58f2293dd745d2da71977ef3403ab",
+    "test-cuda-layer-guards": "695f4948684daf8b82ee15915e5cf2a2251db4db740841218dfdfdafb170e1be",
+    "test-cuda-qsa-score": "4c9cd58900e252763d146d25305a73ed01201b607154b2ac4c7b27d9f83cab35",
+    "test-cuda-moe": "6ce1dfc0566cc9d66acd7931a42278820b7a2739388c1a996461f29491710d6d"
+  },
+  "ended_ns": 1791109514251660774
+}

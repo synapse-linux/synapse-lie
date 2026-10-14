@@ -1,0 +1,114 @@
+{
+  "started_ns": 1791108252204438015,
+  "supervisor": {
+    "pid": 2292927,
+    "start_ticks": 80480096,
+    "group": 2292926,
+    "parent": 2292926,
+    "state": "R"
+  },
+  "exit_code": 0,
+  "errors": [],
+  "arms": [
+    {
+      "name": "cpu-debug",
+      "exit_code": 0
+    },
+    {
+      "name": "cpu-release",
+      "exit_code": 0
+    },
+    {
+      "name": "cpu-debug-asan",
+      "exit_code": 0
+    },
+    {
+      "name": "cuda-build",
+      "exit_code": 0
+    },
+    {
+      "name": "equal-input-build",
+      "exit_code": 0
+    },
+    {
+      "name": "synthetic-moe",
+      "exit_code": 0
+    },
+    {
+      "name": "gpu-layer-guards",
+      "exit_code": 0
+    },
+    {
+      "name": "actual-input-release",
+      "exit_code": 0
+    },
+    {
+      "name": "actual-input-asan",
+      "exit_code": 0
+    },
+    {
+      "name": "actual-input-memcheck",
+      "exit_code": 0
+    },
+    {
+      "name": "actual-input-initcheck",
+      "exit_code": 0
+    },
+    {
+      "name": "actual-input-racecheck",
+      "exit_code": 0
+    },
+    {
+      "name": "actual-input-synccheck",
+      "exit_code": 0
+    }
+  ],
+  "production_files_changed": 1,
+  "scope": "Original router PTX restoration: focused CPU/sanitizer contracts, actual-input exact GPU selection and synthetic MoE/guards; no full-model or performance acceptance",
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "source_files_verified": {
+    "657d9ba7ff90ede9": 3,
+    "801f56ba21ff5eba": 849,
+    "6c592c7d38d9b314": 391
+  },
+  "qualified_artifacts_sha256": {
+    "synapse-lie-bench": "7c3ee215348a4e9da6e869032e46d5b4ed50cac58651bbfa76451b3eead66538",
+    "test-cuda-forward-capture": "5dacd0a419743177ac2fee7c4888a66336cbbd67a8b08b3cef484593b84344a1",
+    "test-cuda-layer-guards": "7244b218389307011dc73a7fcd71fe90fbe2383411f17bbffd166d3bf89923e3",
+    "test-cuda-qsa-score": "74884abcf2835e25ce3f29d8e1d0e9e290dbcaed8d61badea8fb92a0a8b2aee0"
+  },
+  "actual_inputs_sha256": {
+    "native-activations/moe-083-logits.bin": "7f5896b8eace44cc30e3ca27946870eaf0f74db7e78484683dd4e75f5e860176",
+    "native-activations/moe-083-weights.bin": "9a487875c4c46d96edafb4975431bf747fe4793df1df651226e0312e7c9b7a44",
+    "native-activations/moe-083-picks.bin": "6a1e3764e7017ced3e5689b34ff8c1b9428e390a5e06d86a6b4e1ec21b1fce44",
+    "original-activations/moe-083-logits.bin": "7f5896b8eace44cc30e3ca27946870eaf0f74db7e78484683dd4e75f5e860176",
+    "original-activations/moe-083-weights.bin": "d0d858a0e1b22635492bf51eb6c31e69600fff2c014c4d4af0ebc48087d45143",
+    "original-activations/moe-083-picks.bin": "6a1e3764e7017ced3e5689b34ff8c1b9428e390a5e06d86a6b4e1ec21b1fce44"
+  },
+  "runtime_changes": [
+    "kernels/cuda/moe.cu"
+  ],
+  "production_files_verified": 179,
+  "compiled_source": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-router-qualification-r1/source",
+  "compiled_source_manifest_sha256": "1663cc1d78742d4e42d09f1815adb011d51d9f80bd577b11d6338a09df4c958e",
+  "artifacts_sha256": {
+    "synapse-lie-bench": "63298ec25a50ee80f90205023fe075eaaf8ac48405aff1e7378792ad5a1c5b00",
+    "test-cuda-forward-capture": "91bce9bf429726f919435f15cedef96330f58f2293dd745d2da71977ef3403ab",
+    "test-cuda-layer-guards": "695f4948684daf8b82ee15915e5cf2a2251db4db740841218dfdfdafb170e1be",
+    "test-cuda-qsa-score": "4c9cd58900e252763d146d25305a73ed01201b607154b2ac4c7b27d9f83cab35",
+    "test-cuda-moe": "6ce1dfc0566cc9d66acd7931a42278820b7a2739388c1a996461f29491710d6d"
+  },
+  "actual_weights_compared_per_arm": 22528,
+  "actual_picks_compared_per_arm": 22528,
+  "actual_weights_exact": true,
+  "actual_picks_exact": true,
+  "reactive_runtime_preserved": true,
+  "reference_stopped": true,
+  "reference_configuration_preserved": true,
+  "gpu_free": true,
+  "ended_ns": 1791108387823202234
+}

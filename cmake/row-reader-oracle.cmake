@@ -1,0 +1,41 @@
+# SPDX-License-Identifier: MIT
+# CPU-only byte preparation oracle; no model forward, HIP language or weights.
+include("${CMAKE_CURRENT_LIST_DIR}/provider/Source.cmake")
+file(READ "${LIE_SOURCE_ROOT}/third_party/gufo-source.json" row_pristine)
+set(row_files "{}")
+foreach(name IN ITEMS src/models/qwen38_flash_next/ngram.cpp src/models/qwen38_flash_next/ngram.hpp
+    src/models/qwen38_flash_next/config.hpp src/core/gguf_reader.hpp
+    src/core/quant/ggml_dequant.cpp src/core/quant/ggml_dequant.hpp)
+  string(JSON hash GET "${row_pristine}" files "${name}")
+  string(JSON row_files SET "${row_files}" "${name}" "\"${hash}\"")
+endforeach()
+lie_verify_files("${GUFO_SOURCE}" "${row_files}")
+# Use the exact production composition, including the numerical Q2 recipe.
+lie_variant_files(ON ON row_variant_files row_changed)
+set(row_variant "${CMAKE_CURRENT_BINARY_DIR}/row-reader-variant")
+foreach(name IN ITEMS src/models/qwen38_flash_next/ngram.cpp src/models/qwen38_flash_next/ngram.hpp)
+  string(JSON content GET "${row_changed}" "${name}")
+  get_filename_component(parent "${row_variant}/${name}" DIRECTORY)
+  file(MAKE_DIRECTORY "${parent}")
+  file(WRITE "${row_variant}/${name}" "${content}")
+endforeach()
+enable_language(CXX)
+foreach(mode IN ITEMS pristine bound)
+  if(mode STREQUAL pristine)
+    set(row_source "${GUFO_SOURCE}")
+    set(row_enabled 0)
+  else()
+    set(row_source "${row_variant}")
+    set(row_enabled 1)
+  endif()
+  add_executable(test-row-${mode}-oracle tests/test_row_oracle.cpp
+    "${row_source}/src/models/qwen38_flash_next/ngram.cpp"
+    "${GUFO_SOURCE}/src/core/quant/ggml_dequant.cpp")
+  target_compile_features(test-row-${mode}-oracle PRIVATE cxx_std_20)
+  target_compile_options(test-row-${mode}-oracle PRIVATE -fno-fast-math -ffp-contract=off -UNDEBUG)
+  target_compile_definitions(test-row-${mode}-oracle PRIVATE LIE_C17_ROW_READER=${row_enabled})
+  target_include_directories(test-row-${mode}-oracle PRIVATE "${row_source}" "${GUFO_SOURCE}" adapters)
+  target_link_libraries(test-row-${mode}-oracle PRIVATE lie_row_reader lie_qwen_ngram)
+  add_test(NAME c17-row-${mode}-oracle COMMAND test-row-${mode}-oracle)
+  set_tests_properties(c17-row-${mode}-oracle PROPERTIES TIMEOUT 45)
+endforeach()

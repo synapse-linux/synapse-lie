@@ -1,0 +1,64 @@
+[0/1] Re-running CMake...
+-- Configuring done (0.2s)
+-- Generating done (0.1s)
+-- Build files have been written to: /tmp/lie-ds4-decode-host-20261013
+[1/47] Building C object CMakeFiles/lie_cuda_qmm_contract.dir/src/cuda_qmm_contract.c.o
+[2/47] Building C object CMakeFiles/lie_cuda_gdn_tables.dir/src/cuda_gdn_tables.c.o
+[3/47] Linking C static library liblie_cuda_gdn_tables.a
+[4/47] Building C object CMakeFiles/lie_pending_rows.dir/src/pending_rows.c.o
+[5/47] Building C object CMakeFiles/lie_cuda_gdn_io_contract.dir/src/cuda_gdn_io_contract.c.o
+[6/47] Linking C static library liblie_pending_rows.a
+[7/47] Building C object CMakeFiles/lie_cuda_gdn_tree_contract.dir/src/cuda_gdn_tree_contract.c.o
+[8/47] Linking C static library liblie_cuda_qmm_contract.a
+[9/47] Building C object CMakeFiles/lie_cuda_gdn_pending.dir/src/cuda_gdn_pending.c.o
+[10/47] Building C object CMakeFiles/lie_cuda_gdn_contract.dir/src/cuda_gdn_block_contract.c.o
+[11/47] Building C object CMakeFiles/lie_cuda_gdn_contract.dir/src/cuda_gdn_contract.c.o
+[12/47] Linking C static library liblie_cuda_gdn_tree_contract.a
+[13/47] Linking C static library liblie_cuda_gdn_io_contract.a
+[14/47] Building C object CMakeFiles/lie_cuda_q8_0_mm_contract.dir/src/cuda_q8_0_mm_contract.c.o
+[15/47] Linking C static library liblie_cuda_gdn_pending.a
+[16/47] Building C object CMakeFiles/lie_cuda_gdn_cycle_contract.dir/src/cuda_gdn_cycle_contract.c.o
+[17/47] Building C object CMakeFiles/lie_cuda_gdn_round.dir/src/cuda_gdn_round.c.o
+[18/47] Building C object CMakeFiles/lie_cuda_window_shift_contract.dir/src/cuda_window_shift_contract.c.o
+[19/47] Building C object CMakeFiles/test-qwen4exp-bind.dir/src/cuda_qwen4exp_bind.c.o
+[20/47] Building C object CMakeFiles/test-qwen4exp-bind.dir/tests/test_qwen4exp_bind.c.o
+[21/47] Building C object CMakeFiles/test-qwen4exp-state-bind.dir/src/cuda_qwen4exp_ple_rows.c.o
+[22/47] Building C object CMakeFiles/test-qwen4exp-state-bind.dir/src/cuda_qwen4exp_qsa_prepare.c.o
+[23/47] Building C object CMakeFiles/test-qwen4exp-state-bind.dir/src/models/qwen_ngram.c.o
+[24/47] Linking C static library liblie_cuda_q8_0_mm_contract.a
+[25/47] Building C object CMakeFiles/test-qwen4exp-state-bind.dir/src/row_tables.c.o
+[26/47] Linking C static library liblie_cuda_gdn_contract.a
+[27/47] Linking C static library liblie_cuda_gdn_round.a
+[28/47] Linking C static library liblie_cuda_gdn_cycle_contract.a
+[29/47] Linking C static library liblie_cuda_window_shift_contract.a
+[30/47] Building C object CMakeFiles/test-qwen4exp-state-bind.dir/tests/test_qwen4exp_state_bind.c.o
+[31/47] Building C object CMakeFiles/test-gdn-cycle.dir/tests/test_gdn_cycle.c.o
+FAILED: [code=1] CMakeFiles/test-gdn-cycle.dir/tests/test_gdn_cycle.c.o 
+/usr/bin/cc -DLIE_ATTENTION_DISPATCH_STATS=1 -DLIE_BUILD_ID=\"unrecorded\" -DLIE_C17_CHAT_TEMPLATE=1 -DLIE_LONG_CONTEXT_WMMA=1 -DLIE_MTP=1 -DLIE_VISION=1 -D_POSIX_C_SOURCE=200809L -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/qwen38-antirez-dgxspark/tests/cuda_gdn_cycle_stub -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/qwen38-antirez-dgxspark/src -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/qwen38-antirez-dgxspark/include -g -std=c17 -Wall -Wextra -Wpedantic -Werror -fno-common -fsanitize=address,undefined -fno-omit-frame-pointer -UNDEBUG -MD -MT CMakeFiles/test-gdn-cycle.dir/tests/test_gdn_cycle.c.o -MF CMakeFiles/test-gdn-cycle.dir/tests/test_gdn_cycle.c.o.d -o CMakeFiles/test-gdn-cycle.dir/tests/test_gdn_cycle.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/qwen38-antirez-dgxspark/tests/test_gdn_cycle.c
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/qwen38-antirez-dgxspark/tests/test_gdn_cycle.c: In function ‘weights’:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/qwen38-antirez-dgxspark/tests/test_gdn_cycle.c:75:9: error: missing initializer for field ‘convention’ of ‘lie_cuda_gdn_cycle_weights’ [-Werror=missing-field-initializers]
+   75 |         memory(10,1,nv*4u),memory(10,2,nv*4u),memory(10,3,256u),1e-6f};
+      |         ^~~~~~
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/qwen38-antirez-dgxspark/src/cuda_gdn_cycle_internal.h:4,
+                 from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/qwen38-antirez-dgxspark/tests/test_gdn_cycle.c:5:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/qwen38-antirez-dgxspark/include/lie/cuda_gdn_cycle.h:43:83: note: ‘convention’ declared here
+   43 | typedef struct { lie_cuda_span conv_w,a_log,dt_bias,norm_w;float epsilon;uint32_t convention; } lie_cuda_gdn_cycle_weights;
+      |                                                                                   ^~~~~~~~~~
+cc1: all warnings being treated as errors
+[32/47] Building C object CMakeFiles/test-qwen4exp-state-bind.dir/src/cuda_qwen4exp_state_bind.c.o
+[33/47] Building C object CMakeFiles/test-gdn-cycle.dir/src/cuda_gdn_cycle.c.o
+[34/47] Building C object CMakeFiles/test-qwen4exp-gdn-cycle.dir/tests/test_qwen4exp_gdn_cycle.c.o
+FAILED: [code=1] CMakeFiles/test-qwen4exp-gdn-cycle.dir/tests/test_qwen4exp_gdn_cycle.c.o 
+/usr/bin/cc -DLIE_ATTENTION_DISPATCH_STATS=1 -DLIE_BUILD_ID=\"unrecorded\" -DLIE_C17_CHAT_TEMPLATE=1 -DLIE_LONG_CONTEXT_WMMA=1 -DLIE_MTP=1 -DLIE_VISION=1 -D_POSIX_C_SOURCE=200809L -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/qwen38-antirez-dgxspark/tests/cuda_gdn_cycle_stub -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/qwen38-antirez-dgxspark/src -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/qwen38-antirez-dgxspark/include -g -std=c17 -Wall -Wextra -Wpedantic -Werror -fno-common -fsanitize=address,undefined -fno-omit-frame-pointer -UNDEBUG -ffunction-sections -fdata-sections -MD -MT CMakeFiles/test-qwen4exp-gdn-cycle.dir/tests/test_qwen4exp_gdn_cycle.c.o -MF CMakeFiles/test-qwen4exp-gdn-cycle.dir/tests/test_qwen4exp_gdn_cycle.c.o.d -o CMakeFiles/test-qwen4exp-gdn-cycle.dir/tests/test_qwen4exp_gdn_cycle.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/qwen38-antirez-dgxspark/tests/test_qwen4exp_gdn_cycle.c
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/qwen38-antirez-dgxspark/tests/test_qwen4exp_gdn_cycle.c:8:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/qwen38-antirez-dgxspark/tests/test_gdn_cycle.c: In function ‘weights’:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/qwen38-antirez-dgxspark/tests/test_gdn_cycle.c:75:9: error: missing initializer for field ‘convention’ of ‘lie_cuda_gdn_cycle_weights’ [-Werror=missing-field-initializers]
+   75 |         memory(10,1,nv*4u),memory(10,2,nv*4u),memory(10,3,256u),1e-6f};
+      |         ^~~~~~
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/qwen38-antirez-dgxspark/src/cuda_gdn_cycle_internal.h:4,
+                 from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/qwen38-antirez-dgxspark/tests/test_gdn_cycle.c:5:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/qwen38-antirez-dgxspark/include/lie/cuda_gdn_cycle.h:43:83: note: ‘convention’ declared here
+   43 | typedef struct { lie_cuda_span conv_w,a_log,dt_bias,norm_w;float epsilon;uint32_t convention; } lie_cuda_gdn_cycle_weights;
+      |                                                                                   ^~~~~~~~~~
+cc1: all warnings being treated as errors
+ninja: build stopped: subcommand failed.

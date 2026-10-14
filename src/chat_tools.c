@@ -247,7 +247,7 @@ bool lie_chat_messages_parse(json_object *root, lie_chat_request *r, const char 
         else if (lie_json_literal(role,"assistant")) { m->role=LIE_CHAT_ASSISTANT; }
         else if (lie_json_literal(role,"tool")) { m->role=LIE_CHAT_TOOL; }
         else return false;
-        if (m->role!=LIE_CHAT_TOOL && pending_count) { *why="missing_tool_results"; return false; }
+        if (m->role!=LIE_CHAT_TOOL && m->role!=LIE_CHAT_SYSTEM && pending_count) { *why="missing_tool_results"; return false; }
         json_object *reasoning = field(msg, "reasoning_content");
         if (reasoning) {
           if (m->role != LIE_CHAT_ASSISTANT || !lie_json_text(reasoning))
@@ -268,6 +268,10 @@ bool lie_chat_messages_parse(json_object *root, lie_chat_request *r, const char 
         } else {
             if (call_id) return false;
             d->name=name?json_object_get_string(name):NULL;
+            /* System/developer updates do not consume or reset tool results.
+             * Preserve their original position; the model selects rendering
+             * order later. Ordinary conversation still cannot interrupt calls. */
+            if (m->role==LIE_CHAT_SYSTEM) continue;
             memset(pending,0,sizeof(pending));
             for (size_t k=0;k<d->call_count;++k) {
                 const char *call=d->calls[k].id;

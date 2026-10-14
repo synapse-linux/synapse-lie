@@ -53,7 +53,9 @@ Thought-only means STOP with reasoning tokens and no answer bytes passing the
 stop filter. LENGTH is classified by whether the reasoning frame remains open.
 These physical retirement counts precede final semantic tool/schema validation;
 they are not quality scores or replacements for `output_validation_errors`.
-Forced-close tokens are a subset of existing output/reasoning counts. API,
+Forced-close tokens are a subset of existing output counts. Tokens after the
+reasoning close marker belong to the answer even when they are forced model
+separators; they do not inflate reasoning usage. API,
 Prometheus's periodic projection and human `--debug-timings` lines read the
 same core counters; samples at different times can differ. Chat `lie_timings`
 also exposes per-job `reasoning_token_limit` and `forced_reasoning_tokens`.
@@ -103,13 +105,19 @@ null when unavailable and is never added to generated-token usage.
 without answer bytes, separating an unclosed thought, a seen closing marker,
 and disabled reasoning. Immediate EOS is included, even with zero output.
 `pending_close_bytes` identifies an incomplete closing marker.
+`last.answer_whitespace_only` distinguishes a nonempty answer containing only
+ASCII space, tab, CR, LF, vertical tab or form feed. `has_answer` retains its
+byte-presence meaning. The `whitespace_only` aggregate counts natural stops
+with that property; user stop strings, cancellation and length exhaustion are
+excluded from this aggregate. Split output and MTP bursts use the same core
+classification after reasoning and stop-string filtering.
 `stop_token_known`/`stop_token_unknown` classify native STOP observations;
 stop-string matches, length limits and cancellation are excluded. An unknown
 ID can mean an unsupported provider or a non-token provider stop such as a
 capacity boundary; it is not proof of a tokenizer failure.
 
 Prometheus exports these five counters as
-`llm_completion_observations_total{kind="empty_open"}` (and the other four
+`llm_completion_observations_total{kind="empty_open"}` (and the other five
 names). Logs, API and metrics share the core snapshot. The log prints the
 latest record at each update, not a lossless per-request journal. No output
 text, sampling override or extra inference worker is introduced.
@@ -219,6 +227,34 @@ interval accumulates completed calls until reaching at least one second of
 phase service; the next completed call starts a new interval. A single prefill
 call may itself exceed one second. Idle wall time changes neither rate.
 
+Throughput ABI 2 also admits `scope=prepared_phase_union` on the prefill
+record when a provider implements owner preparation ABI 3. The outer scope is
+then `per_phase`; decode retains `completed_executor_calls`. Both records expose
+`active`. The prepared interval starts at accepted I/O submission and ends at
+completed prefill or job cancellation. The core publishes complete overlapping
+cohorts, counting their interval union once. Until all phases in a cohort end,
+prior cohort counters remain visible and rates are unavailable. Per-job
+`lie_timings.prefill_scope=prepared_phase_elapsed` identifies individual elapsed
+times, which must not be summed. Initial request/capacity queues, cache transfers
+and post-cancellation buffer draining are excluded. Ready dispatch delay is
+included. Optional pipeline diagnostics continue measuring serial call service,
+so their prefill time can differ from the prepared-phase union.
+
+An optional next-chunk hint does not start another timed phase. It issues while
+the current chunk's phase is active; the next phase starts at demanded submit
+or promotion and includes any remaining exposed read wait. Its early I/O can
+overlap the current chunk and must not be counted a second time in the next
+chunk. Cache or steering work between phases remains outside PP. Prepared-row
+wait/bytes below include hints, even when discarded; promotion is not a second
+read/submission. The owner, API, stdout and core bench share these counters.
+
+Prometheus `llm_prefill_prepared_scope` is 1 for this mode and 0 for completed
+calls; `llm_prefill_active` counts unfinished phases. API, gauges and readable
+stdout use the same core snapshot. The Qwen binding now admits this capability
+when its reservation fits bounded row staging. Previously qualified binaries
+retain their recorded clocks; the new binding has only CPU qualification.
+Compare equal scopes before claiming a model prefetch speedup.
+
 Empty, zero-time or invalid intervals render JSON `null`, Prometheus `NaN` and
 stdout `n/a`, never an invented zero. Counters saturate; overflow, invalid clock
 or a failed/uncertain executor call invalidates that phase's rates for the rest
@@ -237,6 +273,39 @@ checks raw core counts, weighted arithmetic, shared batch duration, queue/credit
 exclusion, RAM/SSD reuse, invalid clocks/overflow, unavailable gauges and
 API/stdout parity. These fixtures are NOT-INFERENCE. Original-weight cost and
 numerical qualification remain pending; Core-19 uses its frozen earlier binary.
+
+## Prepared-row accounting
+
+`lie_core_preparation_snapshot` (preparation info ABI 1) returns a copy published
+by the existing inference owner. The `preparation` field of `/actuator/llm`, Prometheus,
+`--debug-timings` / `--debug-pipeline` stdout and the core bench use this copy.
+An unavailable provider reports `available=false`; zero counters in this state
+do not mean measured zero I/O. A server without a core reports JSON `null`.
+
+| Metric family | Meaning |
+| --- | --- |
+| `llm.preparation.available`, `.valid` | Capability availability and counter/clock validity |
+| `llm.preparation.io_pending`, `.tickets` | Actual reads awaiting retirement and retained logical plans |
+| `llm.preparation.volume{kind}` | Cumulative prepared, consumed or discarded F32 bytes; `read` counts encoded physical read bytes |
+| `llm.preparation.memory{kind}` | Current owned plan/stage/reader allocations; `reader_output_borrow` aliases stage storage and must not be added again |
+| `llm.preparation.wait` | Seconds summed from accepted submission to the first observation of completion, including discarded reads |
+
+Prometheus maps dots to underscores, appends byte/second units and adds `_total`
+to counters (for example, `llm_preparation_wait_seconds_total`). JSON and
+core bench additionally expose submitted/bound/consumed/discarded plans, I/O
+failures, encoded read calls/cache hits, allocation peaks and observed wait in
+nanoseconds. Counts are cumulative over the core lifetime, including warmups.
+Memory excludes thread stacks, allocator overhead and device/runtime allocations.
+Peaks include reserved allocation attempts and are not process RSS.
+
+Observed wait includes row planning, dispatch and owner observation delay. It
+can overlap another request's compute and other reads: never add this sum to
+prefill phase-union or serial executor-service time. A discarded plan retains
+its memory and wait accounting until actual completion, even after its sequence
+is gone. Counter overflow or invalid clocks make `timing_valid=false`; known
+counts remain visible. This is host resource accounting, not a GPU kernel timer.
+The [CPU receipt](../development/validation/qwen-preparation-host-2026-10-10.json)
+does not establish original-weight performance or model continuation.
 
 ## Scheduler observations
 
@@ -555,13 +624,19 @@ HELP text escapes backslash/newline. No exemplar/timestamp/OpenMetrics claim.
 Content-Type is exactly `text/plain; version=0.0.4; charset=utf-8`.
 Explicitly unavailable gauges emit `NaN`; finite updates make them available
 again. Counters/timers retain their existing finite-value requirements.
-The native monitor accepts canonical `NaN` only in these four optional
-throughput series with `TYPE gauge` metadata, and JSON null only in their VALUE
+The native monitor accepts canonical `NaN` only in the four optional
+throughput series and the three latest-loop series with `TYPE gauge` metadata,
+and JSON null only in their VALUE
 measurements. Required readiness, uptime, counters and histograms remain finite;
 negative rates, infinities, payload NaNs and incorrect types refuse. The new
-phase token/duration meters are recognized as counters. NaN-to-finite changes
+phase token/duration, loop, completion and prefill-shape meters are recognized
+as counters. Inventory validation uses the registry's bounded 64-family limit.
+NaN-to-finite changes
 retain the series layout identity. Both formats and the complete live native
 monitor path have [focused host/sanitizer coverage](../development/validation/prometheus-throughput-host-2026-10-09.json).
+The [October 10 controls](../development/validation/core-preparation-host-2026-10-10.json)
+also cover the expanded inventory and unavailable loop gauges. The rejected
+scrape and original command failures are retained in that receipt.
 
 ## Instrumentation actually wired now
 
@@ -1075,3 +1150,67 @@ configure the server or the supervising campaign deadline.
 C17 [root schema admission](../development/C17-SAMPLING.md#root-schema-admission)
 adds no serving metric or inference thread. Its bounded work counter is a
 construction refusal budget; it is not prefill/decode throughput or GPU cost.
+
+## Spark packed expert diagnostics
+
+The direct Antirez Q2 benchmark reports `packed_gate_up_prefill` and
+`packed_gate_up_bytes`, plus the independent SP04
+`packed_down_prefill`/`packed_down_bytes`, in its plan. Its trial
+`execution_profile` reports
+`packed_expert_bytes` actually resident and
+`packed_gate_up_prefill.direct_enqueues` / `capture_enqueues` from the C17 MoE
+dispatch, with the same two counters under `packed_down_prefill`. Direct
+counts are submitted host calls; captured counts describe
+graph construction, not replayed GPU calls. A nonzero resident byte count
+alone does not prove kernel selection. The `.158` SP03 trace joins demangled
+CUDA names to kernel duration for that proof; PP-only excludes initial sample
+while PP-through-first-sample includes it. Fixed-route operator milliseconds,
+traced kernel milliseconds and whole-window PP are separate measurements.
+The SP04 matched trace selects the packed down kernel 192 times and reduces
+its summed GPU duration from 1,792.80 to 1,309.17 ms; the single unprofiled
+8K trial improves PP from 654.49 to 671.76 tok/s. Decode used original Q2_K
+in that retained trial. The SP06 candidate adds separate
+`packed_gate_up_decode` and `packed_down_decode` enqueue counters. They
+distinguish decode selection from prefill; captured enqueues still describe
+graph construction, not replayed GPU calls. The combined SP01–SP06 8K/C1
+comparison passes with identical 256-token outputs, median PP
+887.701→888.194 and TG 8.114→9.120 tok/s. Fixed-route instrumented
+operator timings and the uninstrumented model rates remain distinct evidence.
+
+The SP01–SP06 correction adds `packed_resident_mask` to the plan and trial
+profile. `replaced_raw_expert_bytes` in the plan identifies the original GPU
+storage avoided when both phases use packed operands. `packed_expert_bytes`
+still counts actual packed storage; it is no longer necessarily an **extra**
+copy. Trial `weight_resident_bytes` includes base weights, packed storage and
+staged FP8. `fp8.stages`, cache hits and selected dense shapes distinguish
+registered fused GDN/QSA FP8 usage from the previous native-Q8 fallback.
+These are owner/dispatch counters, not performance or quality claims.
+
+The corrected all-feature 8K/C1 comparison verifies GDN N16384 (144 calls)
+and QSA N13952 (48 calls) select FP8, with144→336 cache hits and no staging
+failures/denials. PP medians887.753→1018.771 and TG9.107→9.319 tok/s include
+changed prompt state/output IDs; they do not isolate a decode kernel effect.
+The observed process peak78,544→45,500 MiB is sampled from NVIDIA's process
+allocation report, while exact avoided raw bytes are36,616,273,920. Neither
+value is total host RSS. Both graph halves retain2 captures/253 replays.
+
+SP07 adds `packed_dense_decode_bytes` to the direct Antirez-Q2 plan and
+execution profile. The `q8_packed_k32` dense path label proves that an actual
+decode enqueue borrows the aligned code/F16-scale planes; `q8_mma_k32`
+continues to identify the original raw path, including joined GDN/QSA
+fallback. These bytes are additive to raw dense residency and distinct from
+`packed_expert_bytes`, which may replace original experts. `direct_enqueues`
+and `capture_enqueues` are host records; graph replays are reported separately
+and do not increment them. The same-binary C1/8K/TG256 review records a
+9.299→10.259 tok/s decode median with identical output IDs and no material
+prefill change. These are end-to-end trial rates, while the exact-head
+CUDA-event comparison is an isolated operator diagnostic.
+
+SP08 adds `packed_joint_decode_mask` and `packed_joint_decode_bytes` to the
+direct plan, and `packed_joint_decode_bytes` to the execution profile. These
+bytes are additional to `packed_dense_decode_bytes`; no child sidecar is
+silently reused as a joined layout. The original-model 8K/C1 comparison
+records `q8_packed_k32` for N16384/N13952 with the same direct/captured counts
+as raw joined K32, unchanged generated IDs and 10.309→11.441 tok/s median
+decode. Synthetic all-column equality and boundary oracles provide the
+separate operator-level numerical check.

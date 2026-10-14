@@ -1,6 +1,12 @@
 /* SPDX-License-Identifier: MIT */
 /* Direct corpus walk and explicit diagnostics over completed executor calls. */
 #include "lie/executor.h"
+#ifdef LIE_BENCH_QWEN4EXP_CUDA
+#include "lie/cuda_qwen4exp_executor.h"
+#include "lie/cuda_qwen4exp_linear.h"
+#include "lie/cuda_q8_0_mm.h"
+#include "qwen4exp-profile.inc"
+#endif
 #include "lie/prefill.h"
 #include "native/bench_native.h"
 #include "lie/inference.h"
@@ -65,7 +71,7 @@ static bool list(const char *s,unsigned maximum,unsigned *values,unsigned *count
     }
     free(copy);return ok&&*count>0;
 }
-struct config {const char *model,*output,*csv,*suite,*graphs,*compare,*execution,*corpus,*restore;unsigned chunk,pp,tg,repetitions,warmups,depths[MAX_POINTS],depth_count,users[MAX_POINTS],user_count,sizes[MAX_POINTS],size_count,context,walk_context,ctx_start,ctx_max,step_incr,concurrency;double step_mul;lie_rope_profile rope;bool sizes_given,walk_options,users_given,depths_given,warmups_given,geometry_given,context_given,old_geometry_given;};
+struct config {const char *model,*output,*csv,*suite,*graphs,*compare,*execution,*corpus,*restore;unsigned chunk,pp,tg,repetitions,warmups,depths[MAX_POINTS],depth_count,users[MAX_POINTS],user_count,sizes[MAX_POINTS],size_count,context,walk_context,ctx_start,ctx_max,step_incr,concurrency;double step_mul;lie_rope_profile rope;bool corpus_ids,sizes_given,walk_options,users_given,depths_given,warmups_given,geometry_given,context_given,old_geometry_given;};
 static json_object *identity(const struct config *c) {
     json_object *j=event("identity");str(j,"schema","synapse-lie.bench.v1");str(j,"program","synapse-lie-bench");str(j,"build_id",LIE_BUILD_ID);
     str(j,"engine",lie_backend_name());str(j,"source_pin",lie_backend_source_pin());str(j,"ownership",lie_backend_ownership());
@@ -105,8 +111,39 @@ static bool open_model(const struct config *c,unsigned context,unsigned users,li
 #endif
     uint64_t elapsed=ns()-begin;
     if(lie_model_get_info(*m,info,e)!=LIE_OK||info->context_tokens!=context||!info->vocab_tokens||info->vocab_tokens>1048576)return false;
+#ifdef LIE_BENCH_QWEN4EXP_CUDA
+    lie_cuda_qwen4exp_admission_options policy;
+    lie_cuda_qwen4exp_weights_sizes weight_sizes;
+    if(lie_cuda_qwen4exp_model_policy_snapshot(*m,&policy,&weight_sizes,e)!=LIE_OK)return false;
+#endif
     json_object *j=event("model_loaded");num(j,"context_capacity",context);num(j,"users",users);num(j,"model_load_ns",(int64_t)elapsed);
     num(j,"resident_bytes_estimate",(int64_t)info->weights_bytes);num(j,"session_bytes_estimate",(int64_t)info->session_bytes);
+#ifdef LIE_BENCH_QWEN4EXP_CUDA
+    json_object *p=json_object_new_object();
+    str(p,"owner","shared-c17-model-admission");
+    num(p,"kv_bits",policy.kv_bits);num(p,"prefill_chunk",policy.chunk);
+    num(p,"expert_decode_grouped",policy.expert_decode_grouped);
+    num(p,"shared_expert_fusion",policy.shared_expert_fusion);
+    num(p,"gdn_projection_fusion",policy.gdn_projection_fusion);
+    num(p,"qsa_projection_fusion",policy.qsa_projection_fusion);
+    num(p,"packed_gate_up_prefill",policy.packed_gate_up_prefill);
+    num(p,"packed_down_prefill",policy.packed_down_prefill);
+    num(p,"packed_expert_decode",policy.packed_expert_decode);
+    num(p,"packed_dense_decode",policy.packed_dense_decode);
+    num(p,"packed_joint_decode",policy.packed_joint_decode);
+    num(p,"shared_q8_vector_decode",lie_cuda_qwen4exp_shared_q8_vector_enabled());
+    num(p,"hc_writeback_variant",lie_cuda_qwen4exp_hc_writeback_variant());
+    num(p,"hc_q8_phase_mask",weight_sizes.hc_q8_phase_mask);
+    num(p,"hc_q8_bytes",(int64_t)weight_sizes.hc_q8_bytes);
+    num(p,"ds4_cublas_prefill",lie_cuda_qwen4exp_ds4_dense_prefill_enabled());
+    num(p,"ds4_gdn_prefill",lie_cuda_gdn_ds4_prefill_enabled());
+    num(p,"ds4_gdn_decode",lie_cuda_gdn_ds4_decode_enabled());
+    num(p,"q8_paired_stage",lie_cuda_q8_0_paired_stage_enabled());
+    num(p,"packed_joint_decode_bytes",(int64_t)weight_sizes.packed_joint_decode_bytes);
+    num(p,"fp8_prefill_budget_bytes",(int64_t)policy.fp8_prefill_budget);
+    num(p,"ple_read_ahead",policy.ple_read_ahead);num(p,"io_workers",policy.io_workers);
+    json_object_object_add(j,"admitted_execution_policy",p);
+#endif
     str(j,"loading_scope","model load in existing OS cache conditions; excludes HTTP readiness, not cold-file loading");return emit(f,j);
 }
 struct prompt {int32_t *ids;size_t n;};
@@ -170,6 +207,8 @@ struct witness {char pp[65],tg[65];int32_t *ids;unsigned count,stop;bool set;};
  * independent pristine sequences and may share one immutable checkpoint. */
 struct walk_checkpoint {lie_sequence *sequence[MAX_USERS];lie_state *state;bool capture;};
 static bool sample(lie_model *m,const struct prompt *p,unsigned depth,unsigned users,unsigned point,unsigned rep,bool warmup,const struct config *c,unsigned vocab,struct witness *w,struct walk_checkpoint *walk,FILE *f,lie_error *e) {
+    e->message[0]=0;
+    const char *phase="setup";
     lie_sequence *seq[MAX_USERS]={0};unsigned handles=users;
 #ifndef LIE_BENCH_REFERENCE
     lie_flow *flows[MAX_USERS]={0};struct dispatch_counts stats={0};
@@ -187,11 +226,13 @@ static bool sample(lie_model *m,const struct prompt *p,unsigned depth,unsigned u
     num(begin,"monotonic_ns",(int64_t)sample_begin);num(begin,"wall_time_ns",(int64_t)wall_begin);if(!emit(f,begin))goto done;
     if(walk){for(unsigned i=0;i<handles;++i){seq[i]=walk->sequence[i];walk->sequence[i]=NULL;if(!seq[i])goto done;}}
     else for(unsigned i=0;i<handles;++i)if(lie_sequence_create(m,&seq[i],e)!=LIE_OK||!prefill(seq[i],p,0,depth,c->chunk,e))goto done;
+    phase="prefill";
     uint64_t pp_begin=ns();
     for(unsigned i=0;i<handles;++i)if(!prefill(seq[i],p,depth,p->n,c->chunk,e))goto done;
     uint64_t pp_end=ns();
     if(!pp_begin||pp_end<=pp_begin){snprintf(e->message,sizeof(e->message),"invalid prefill clock interval");goto done;}
     uint64_t pp_ns=pp_end-pp_begin;
+    phase="prefill frontier";
     if(!frontier(seq[0],logits,vocab,pp_hash,e))goto done;
     for(unsigned i=1;i<handles;++i){char peer[65];
         if(!frontier(seq[i],logits,vocab,peer,e)||strcmp(peer,pp_hash)){
@@ -216,6 +257,7 @@ static bool sample(lie_model *m,const struct prompt *p,unsigned depth,unsigned u
 #ifndef LIE_BENCH_REFERENCE
     if(reactive)for(unsigned i=0;i<users;++i){lie_flow_options o={1,1,4096};if(lie_flow_create(&o,&flows[i])!=LIE_FLOW_OK||lie_flow_request(flows[i],1)!=LIE_FLOW_OK)goto done;}
 #endif
+    phase="decode";
     uint64_t tg_begin=ns();
     for(unsigned step=0;step<c->tg;++step){bool active=false;
         lie_decode_result decoded[MAX_USERS]={0};
@@ -238,12 +280,18 @@ static bool sample(lie_model *m,const struct prompt *p,unsigned depth,unsigned u
     uint64_t tg_end=ns();
     if(!tg_begin||tg_end<=tg_begin){snprintf(e->message,sizeof(e->message),"invalid decode clock interval");goto done;}
     uint64_t tg_ns=tg_end-tg_begin;
+#ifdef LIE_BENCH_QWEN4EXP_CUDA
+    /* Take counters before the untimed final-frontier forward. */
+    lie_cuda_qwen4exp_execution_profile execution_profile;
+    if(lie_cuda_qwen4exp_model_profile_snapshot(m,&execution_profile,e)!=LIE_OK)goto done;
+#endif
     if(!strcmp(c->suite,"corpus-walk"))for(unsigned i=0;i<users;++i){
         if(counts[i]!=c->tg||stopped[i]){
             snprintf(e->message,sizeof(e->message),"corpus-walk-v2 requires the full decode budget without an EOS stop");
             goto done;
         }
     }
+    phase="decode frontier";
     if(!frontier(seq[0],logits,vocab,tg_hash,e))goto done;
     for(unsigned i=1;i<handles;++i){char other[65];if(counts[i]!=counts[0]||stopped[i]!=stopped[0]||memcmp(output+(size_t)i*c->tg,output,counts[0]*sizeof(*output))||!frontier(seq[i],logits,vocab,other,e)||strcmp(other,tg_hash)){snprintf(e->message,sizeof(e->message),"identical-input peer mismatch");goto done;}}
     if(w->set){if(strcmp(w->pp,pp_hash)||strcmp(w->tg,tg_hash)||w->count!=counts[0]||w->stop!=stopped[0]||memcmp(w->ids,output,counts[0]*sizeof(*output))){snprintf(e->message,sizeof(e->message),"repeatability mismatch");goto done;}}
@@ -261,17 +309,40 @@ static bool sample(lie_model *m,const struct prompt *p,unsigned depth,unsigned u
 #endif
     if(walk){str(j,"checkpoint_method",capture_method);num(j,"checkpoint_begin_monotonic_ns",capture_begin);num(j,"checkpoint_end_monotonic_ns",capture_end);num(j,"checkpoint_ns",capture_end-capture_begin);num(j,"checkpoint_bytes",capture_bytes);}
     num(j,"full_output_budget",counts[0]==c->tg);ok=emit(f,j);
+#ifdef LIE_BENCH_QWEN4EXP_CUDA
+    if(ok) {
+        fprintf(f,"{\"event\":\"execution_profile\",\"point\":%u,\"rep\":%u,"
+            "\"warmup\":%u,\"live_runtime\":%u,"
+            "\"dispatch_scope\":\"model-lifetime-through-decode-end\","
+            "\"graph_scope\":\"live-runtime-through-decode-end\"",
+            point,rep,(unsigned)warmup,execution_profile.live_runtime);
+        ok=qwen4exp_profile_write(f,&execution_profile.dispatch,
+            &execution_profile.weights,&execution_profile.graphs)==LIE_OK;
+        if(fputs("}\n",f)==EOF||fflush(f))ok=false;
+    }
+#endif
     fprintf(stderr,"point=%u depth=%u users=%u warmup=%u output=%u completed\n",point,depth,users,warmup,counts[0]);
 done:
+    if(!ok && !e->message[0])snprintf(e->message,sizeof(e->message),"%s failed",phase);
 #ifndef LIE_BENCH_REFERENCE
     for(unsigned i=0;i<users;++i)if(flows[i]){(void)lie_flow_cancel(flows[i]);if(lie_flow_destroy(&flows[i])!=LIE_FLOW_OK)ok=false;}
 #endif
-    for(unsigned i=0;i<handles;++i)if(seq[i]&&lie_sequence_close(&seq[i],e)!=LIE_OK)ok=false;
+    for(unsigned i=0;i<handles;++i)if(seq[i]){
+        lie_error close_error={{0}};
+        if(lie_sequence_close(&seq[i],&close_error)!=LIE_OK){
+            if(ok || !e->message[0])*e=close_error;
+            ok=false;
+        }
+    }
     free(output);free(logits);return ok;
 }
 #include "walk-bench.inc"
+#ifndef LIE_BENCH_REFERENCE
+#include "score-bench.inc"
+#endif
 int main(int argc,char **argv) {
 #ifndef LIE_BENCH_REFERENCE
+    for(int i=1;i+1<argc;++i)if(!strcmp(argv[i],"--suite")&&!strcmp(argv[i+1],"score"))return score_main(argc,argv);
     extern int lie_core_bench_main(int,char **);
     extern int lie_state_bench_main(int,char **);
     for(int i=1;i+1<argc;++i)if(!strcmp(argv[i],"--suite")&&!strcmp(argv[i+1],"core"))return lie_core_bench_main(argc,argv);
@@ -311,10 +382,11 @@ int main(int argc,char **argv) {
                  "  [--prefill-chunk 2048] [--warmups 0] [--repetitions 1]\n"
                  "  [--graphs DIRECTORY] [--compare REFERENCE-JSONL]\n"
                  "Default corpus-walk: serial prefill, reactive batched decode. Raw UTF-8, no chat template.\n"
+                 "Diagnostic --prompt-ids FILE accepts whitespace-separated original token IDs.\n"
                  "Without --output, --csv NEW-CSV preserves raw evidence as NEW-CSV.jsonl.\n"
                  "Advanced: --restore auto|replay, --rope-scaling native|yarn2|yarn4.\n"
                  "Legacy ds4-walk (C1, natural EOS) and other diagnostics remain explicit --suite choices.\n"
-                 "Use --suite core|state|http|report --help for their separate controls.\n"
+                 "Use --suite core|state|score|http|report --help for their separate controls.\n"
                  "--build-info opens no model. GPU runs require coordinated leases; fixtures are NOT-INFERENCE.");
 #endif
             return 0;
@@ -323,7 +395,7 @@ int main(int argc,char **argv) {
         if(i+1==argc)goto usage;
         const char *key=argv[i],*value=argv[++i];
         if(!strcmp(key,"--model")||!strcmp(key,"-m"))c.model=value;else if(!strcmp(key,"--output"))c.output=value;else if(!strcmp(key,"--suite"))c.suite=value;
-        else if(!strcmp(key,"--corpus")||!strcmp(key,"--prompt-file")){c.corpus=value;c.walk_options=true;}
+        else if(!strcmp(key,"--corpus")||!strcmp(key,"--prompt-file")||!strcmp(key,"--prompt-ids")){if(c.corpus)goto usage;c.corpus=value;c.corpus_ids=!strcmp(key,"--prompt-ids");c.walk_options=true;}
         else if(!strcmp(key,"--ctx-start")){if(!integer(value,LIE_CONTEXT_LIMIT,&c.ctx_start)||!c.ctx_start)goto usage;c.geometry_given=true;}
         else if(!strcmp(key,"--ctx-max")){if(!integer(value,LIE_CONTEXT_LIMIT,&c.ctx_max)||!c.ctx_max)goto usage;c.geometry_given=true;}
         else if(!strcmp(key,"--step-incr")){if(!integer(value,LIE_CONTEXT_LIMIT,&c.step_incr))goto usage;c.geometry_given=true;}

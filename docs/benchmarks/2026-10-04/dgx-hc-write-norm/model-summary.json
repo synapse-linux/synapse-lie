@@ -1,0 +1,32 @@
+{
+  "schema": "synapse-lie.hc-write-norm.model-control.v1",
+  "scope": "Same frozen binary, all548 committed/equivalent-frontier fields and all256 full logits/IDs exact; no performance or complete conversion acceptance",
+  "exit_code": 0,
+  "physical_prompt_tokens": 131072,
+  "output_tokens": 256,
+  "compiled_source_manifest_sha256": "14ad76402086b693c2771fd890c342988057facde1b48ed39a08fa3632cf3b44",
+  "bench_sha256": "17f1b44b742eb691cfe8db7c1863ca13a06b40c5ab1b1bd742343912cb84be11",
+  "prefill_state_frontier": 131072,
+  "decode_input_frontier": 131326,
+  "decode_cache_frontier": 131327,
+  "pending_last_recurrent_row_excluded": true,
+  "upmix_submissions": 6144,
+  "write_norm_submissions": 6144,
+  "captured_bytes": 5154648640,
+  "raw_collection_pending": false,
+  "performance_pending": false,
+  "files_sha256": {
+    "state-logits.json": "12581c6c87d9615ef2c4d513cc7f5f437dff4bed087204da770a06267d25e1fb",
+    "activation-manifest.json": "324fa1745ccd38e3f4cd2e79983edcfe50e91efbc50193f45e792d91987188fd",
+    "hc-created.json": "b34909f310a8e413ec5697a4aeceb3572e8cc93d2b18bac674c924d531c67bb3",
+    "hc-final.json": "f24cd3ef55c7e31704956b5b0dfcc66616cb464f7e59ad8fe699bd90431c5340",
+    "write-norm-created.json": "c4eed53891c3e2c48a590484f644d7d0e1bb91fba77c10c6f035f69faf0278f4",
+    "write-norm-final.json": "76299f4f1d3982411eff927cb8692a1d31a300916bd3df57303ce6ca17f853e2",
+    "model-field-comparison.json": "8feb8409007a6143dac177343cd4762b5d15af8d7943aea8f42d89e289941116",
+    "model-original-capture.json": "c36800195fd4c853da50c3a58486e966e0e05ce5fdeb382a51d7989637036ae5",
+    "model-original-header.json": "04b62fc24a7ec140b0bea9345449c3e33d6407bd046cfe3b35c838f7ab0c91a7",
+    "model-original.json": "dd76ecf86f9e77ec89895e20203e6b2020b1cbb58d221f2689c2b43f737f9a83",
+    "model-output-comparison.json": "902c611128b926dd7e429cb538a7f319e02a2b33f9c72589a8ee71f8c6e5c3b6"
+  },
+  "model_archives_audit_sha256": "56998f1dfe8d9f8895926233769363ab795cd50959e752f7c6ad7ebb854ad80b"
+}

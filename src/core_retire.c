@@ -78,9 +78,16 @@ void lie_core_publish_outcome(lie_job *j, lie_job_finish finish, const char *mes
 void lie_core_finish_job(lie_core *w, size_t index, lie_job_finish finish,
                        const char *message) {
   lie_job *j = w->jobs[index];
-  lie_error error = {0};
+  lie_error error = {0}, preparation_error = {0};
   if (j->ssd_ticket)
     lie_store_cancel(w->store, j->ssd_ticket);
+  if (lie_core_preparation_release(j,
+        finish==LIE_FINISH_CANCEL?LIE_CANCELLED:LIE_BACKEND_FAILED,
+        &preparation_error)!=LIE_OK) {
+    lie_worker_poison(w,&preparation_error);
+    finish=LIE_FINISH_BACKEND;
+    message=preparation_error.message;
+  }
   lie_core_set_output_blocked(w, j, false);
   /* Detach under the cancellation gate. An external latch call cannot race
    * sequence destruction; no backend work runs while holding this gate. */
@@ -140,7 +147,8 @@ void lie_core_finish_job(lie_core *w, size_t index, lie_job_finish finish,
     .retired=true,.thinking=j->thinking_started,
     .reasoning_open=j->reasoning.active,
     .close_seen=j->thinking_started&&!j->reasoning.active,
-    .has_answer=j->has_answer,.stop_string=j->stop.matched,.terminal_token=terminal_token};
+    .has_answer=j->has_answer,.stop_string=j->stop.matched,.terminal_token=terminal_token,
+    .answer_whitespace_only=j->has_answer&&!j->answer_non_whitespace};
   if (message)
     snprintf(j->info.error, sizeof(j->info.error), "%s", message);
   pthread_mutex_unlock(&j->gate);
@@ -169,6 +177,7 @@ void lie_core_finish_job(lie_core *w, size_t index, lie_job_finish finish,
       else if(j->thinking_started)++w->completions.empty_closed;
       else ++w->completions.empty_no_reasoning;
     }
+    if(j->completion.answer_whitespace_only)++w->completions.whitespace_only;
   }
   if (finish == LIE_FINISH_STOP || finish == LIE_FINISH_LENGTH)
     ++w->info.completed_requests;

@@ -8,7 +8,7 @@ const char *const lie_http_pipeline_phase_names[]={"owner.other", "poll.active",
 const char *const lie_http_host_cpu_phase_names[]={"turn","snapshot","prepare","steering","slot_scan","store"};
 const char *const lie_http_diagnostic_buckets[]={"1-32", "33-128", "129-512", "513+"};
 const char *const lie_http_diagnostic_shapes[]={"full_chunk","remainder"};
-const char *const lie_http_completion_kinds[]={"empty_open","empty_closed","empty_no_reasoning","stop_token_known","stop_token_unknown"};
+const char *const lie_http_completion_kinds[]={"empty_open","empty_closed","empty_no_reasoning","stop_token_known","stop_token_unknown","whitespace_only"};
 
 bool lie_http_init_metrics_view(lie_http_telemetry_view *s) {
     lie_metric_spec spec = {"runtime.uptime", "Runtime uptime", "seconds", LIE_GAUGE, NULL, 0};
@@ -58,6 +58,30 @@ bool lie_http_init_metrics_view(lie_http_telemetry_view *s) {
       if(lie_metrics_register(s->metrics,&spec,NULL,0,&s->telemetry->loop_last[i])||
          lie_gauge_unset(s->metrics,s->telemetry->loop_last[i]))return false;
     }
+    spec=(lie_metric_spec){"llm.prefill.prepared_scope","1 selects preparation/prefill interval union; 0 completed executor calls",NULL,LIE_GAUGE,NULL,0};
+    if(lie_metrics_register(s->metrics,&spec,NULL,0,&s->telemetry->preparation_scope)||
+       lie_gauge_set(s->metrics,s->telemetry->preparation_scope,0))return false;
+    spec=(lie_metric_spec){"llm.prefill.active","Accepted prefill phases still preparing or executing; rates unavailable until cohort retirement",NULL,LIE_GAUGE,NULL,0};
+    if(lie_metrics_register(s->metrics,&spec,NULL,0,&s->telemetry->preparation_active)||
+       lie_gauge_set(s->metrics,s->telemetry->preparation_active,0))return false;
+    const char *prep_gauges[]={"llm.preparation.available","llm.preparation.valid","llm.preparation.io_pending","llm.preparation.tickets"};
+    lie_meter *prep_meters[]={&s->telemetry->preparation_available,&s->telemetry->preparation_valid,&s->telemetry->preparation_io,&s->telemetry->preparation_tickets};
+    for(unsigned k=0;k<4;++k){
+        spec=(lie_metric_spec){prep_gauges[k],"Owner-published preparation state; unavailable providers expose available=0",NULL,LIE_GAUGE,NULL,0};
+        if(lie_metrics_register(s->metrics,&spec,NULL,0,prep_meters[k])||lie_gauge_set(s->metrics,*prep_meters[k],0))return false;
+    }
+    const char *prep_kinds[]={"prepared","consumed","discarded","read"};
+    const char *prep_memory[]={"plan","stage","reader","reader_output_borrow"};
+    for(unsigned k=0;k<4;++k){
+        lie_tag tag={"kind",prep_kinds[k]};
+        spec=(lie_metric_spec){"llm.preparation.volume","Prepared/consumed/discarded F32 row bytes and encoded physical read bytes","bytes",LIE_COUNTER,NULL,0};
+        if(lie_metrics_register(s->metrics,&spec,&tag,1,&s->telemetry->preparation_bytes[k]))return false;
+        tag.value=prep_memory[k];
+        spec=(lie_metric_spec){"llm.preparation.memory","Owned plan/stage/reader allocations; reader output borrows stage, do not add it again","bytes",LIE_GAUGE,NULL,0};
+        if(lie_metrics_register(s->metrics,&spec,&tag,1,&s->telemetry->preparation_memory[k])||lie_gauge_set(s->metrics,s->telemetry->preparation_memory[k],0))return false;
+    }
+    spec=(lie_metric_spec){"llm.preparation.wait","Sum submit-to-completion-observed; includes owner delay and may overlap compute","seconds",LIE_COUNTER,NULL,0};
+    if(lie_metrics_register(s->metrics,&spec,NULL,0,&s->telemetry->preparation_wait))return false;
     for(unsigned n=0;n<2;++n){
         const char *phase=n?"decode":"prefill";
         const char *suffix[]={"tokens","duration","throughput","throughput.instant"};
@@ -96,7 +120,7 @@ bool lie_http_init_metrics_view(lie_http_telemetry_view *s) {
         lie_tag tag={"input_tokens",lie_http_diagnostic_buckets[i]};
         if(lie_metrics_register(s->metrics,&spec,&tag,1,&s->telemetry->diagnostic_bucket[i][k]))return false;
     }
-    for(unsigned i=0;i<5;++i){
+    for(unsigned i=0;i<6;++i){
         spec=(lie_metric_spec){"llm.completion.observations","Natural-stop observations from the shared core","responses",LIE_COUNTER,NULL,0};
         lie_tag tag={"kind",lie_http_completion_kinds[i]};
         if(lie_metrics_register(s->metrics,&spec,&tag,1,&s->telemetry->completion_counters[i]))return false;

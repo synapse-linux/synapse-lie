@@ -1,0 +1,255 @@
+{
+  "primary": {
+    "identity": {
+      "schema": "synapse-lie.cuda-bench.v1",
+      "suite": "cuda",
+      "scope": "Unclassified CUDA input; model identity and qualification not recorded",
+      "synthetic": null,
+      "repetitions": null,
+      "warmups": null
+    },
+    "source": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/dgx-cuda-report-r1/collected/evidence/cuda-report-r3/synthetic-gpu.jsonl",
+    "source_sha256": "bc40ad323ee6819839c59bbf258614427c007ab1840c2a77181699b4d696bacb",
+    "runs": [
+      {
+        "run": 0,
+        "plan": {
+          "event": "plan",
+          "schema": "synapse-lie.cuda-bench.v1",
+          "engine": "lie-owned-cuda",
+          "prompt_tokens": 15,
+          "output_limit": 5,
+          "context": 64,
+          "chunk": 7,
+          "concurrency": 1,
+          "kv_bits": 8,
+          "weights_bytes": 10751872,
+          "loading_peak_device_bytes": 10751872,
+          "loading_staging_bytes": 8929280,
+          "session_device_bytes": 4824028,
+          "session_pinned_bytes": 588,
+          "session_host_bytes": 1094536,
+          "accounted_bytes": 25667640,
+          "memory_budget_bytes": 31653700,
+          "metadata_only": false
+        },
+        "input": {
+          "event": "input",
+          "ids": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            1
+          ]
+        },
+        "physical_ids_sha256": "d824a10cd2d0122e650d0d366b168bd98c4ed30a7c1844129642610ab28c8f7e",
+        "timing": {
+          "event": "run",
+          "status": 0,
+          "mode": "ar",
+          "seed": 1234,
+          "temperature": 1,
+          "top_k": 20,
+          "top_p": 0.95,
+          "ignore_eos": false,
+          "load_ns": 9862109,
+          "setup_ns": 2201233,
+          "generation_ns": 23524962
+        },
+        "requests": [
+          {
+            "event": "request",
+            "request": 0,
+            "prompt_tokens": 15,
+            "outputs": 5,
+            "position": 19,
+            "finish": 2,
+            "outcome": 0,
+            "decode_windows": 4,
+            "prefill_to_sample_ns": 10063245,
+            "ttft_ns": 10063245,
+            "last_output_ns": 23524274,
+            "end_ns": 23524274,
+            "ids": [
+              15,
+              17,
+              0,
+              17,
+              5
+            ],
+            "token_ns": [
+              10063245,
+              13914307,
+              17170749,
+              20859460,
+              23524274
+            ],
+            "full_output_budget": true,
+            "prefill_to_sample_tps": 1490.5728718718465,
+            "inter_output_ns": 13461029,
+            "inter_output_tps": 297.1541031521439,
+            "inter_token_ns": [
+              3851062,
+              3256442,
+              3688711,
+              2664814
+            ]
+          }
+        ],
+        "output_per_generation_wall_tps": 212.54019453889023
+      },
+      {
+        "run": 1,
+        "plan": {
+          "event": "plan",
+          "schema": "synapse-lie.cuda-bench.v1",
+          "engine": "lie-owned-cuda",
+          "prompt_tokens": 15,
+          "output_limit": 5,
+          "context": 64,
+          "chunk": 7,
+          "concurrency": 2,
+          "kv_bits": 8,
+          "weights_bytes": 10751872,
+          "loading_peak_device_bytes": 10751872,
+          "loading_staging_bytes": 8929280,
+          "session_device_bytes": 4824028,
+          "session_pinned_bytes": 588,
+          "session_host_bytes": 1094536,
+          "accounted_bytes": 31653700,
+          "memory_budget_bytes": 31653700,
+          "metadata_only": false
+        },
+        "input": {
+          "event": "input",
+          "ids": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            1
+          ]
+        },
+        "physical_ids_sha256": "d824a10cd2d0122e650d0d366b168bd98c4ed30a7c1844129642610ab28c8f7e",
+        "timing": {
+          "event": "run",
+          "status": 0,
+          "mode": "ar",
+          "seed": 1234,
+          "temperature": 1,
+          "top_k": 20,
+          "top_p": 0.95,
+          "ignore_eos": false,
+          "load_ns": 8019850,
+          "setup_ns": 1796563,
+          "generation_ns": 15410361
+        },
+        "requests": [
+          {
+            "event": "request",
+            "request": 0,
+            "prompt_tokens": 15,
+            "outputs": 5,
+            "position": 19,
+            "finish": 2,
+            "outcome": 0,
+            "decode_windows": 4,
+            "prefill_to_sample_ns": 7948379,
+            "ttft_ns": 7948379,
+            "last_output_ns": 15406825,
+            "end_ns": 15406825,
+            "ids": [
+              15,
+              17,
+              0,
+              17,
+              5
+            ],
+            "token_ns": [
+              7948379,
+              10973878,
+              12497692,
+              13562997,
+              15406825
+            ],
+            "full_output_budget": true,
+            "prefill_to_sample_tps": 1887.177247083965,
+            "inter_output_ns": 7458446,
+            "inter_output_tps": 536.304747664594,
+            "inter_token_ns": [
+              3025499,
+              1523814,
+              1065305,
+              1843828
+            ]
+          },
+          {
+            "event": "request",
+            "request": 1,
+            "prompt_tokens": 15,
+            "outputs": 5,
+            "position": 19,
+            "finish": 2,
+            "outcome": 0,
+            "decode_windows": 4,
+            "prefill_to_sample_ns": 7951387,
+            "ttft_ns": 7951387,
+            "last_output_ns": 15409785,
+            "end_ns": 15409785,
+            "ids": [
+              15,
+              17,
+              0,
+              17,
+              5
+            ],
+            "token_ns": [
+              7951387,
+              10976790,
+              12501868,
+              13564997,
+              15409785
+            ],
+            "full_output_budget": true,
+            "prefill_to_sample_tps": 1886.4633302340837,
+            "inter_output_ns": 7458398,
+            "inter_output_tps": 536.308199160195,
+            "inter_token_ns": [
+              3025403,
+              1525078,
+              1063129,
+              1844788
+            ]
+          }
+        ],
+        "output_per_generation_wall_tps": 648.9140650241743
+      }
+    ],
+    "aggregation": "No repeat/warmup inference or sample averaging",
+    "timing_scope": "Direct client; prefill includes sampling/readback/scheduling. Inter-output rate excludes first token. Generation-wall rate includes prefill; it is not decode throughput."
+  },
+  "reference": null,
+  "comparison": null,
+  "label": "Synthetic GPU fixture - NOT MODEL PERFORMANCE"
+}

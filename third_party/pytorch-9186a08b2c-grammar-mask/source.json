@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "upstream": "pytorch/pytorch",
+  "commit": "9186a08b2c12b534aa935ca92e3f94834939c06a",
+  "created_utc": "2026-10-07T09:14:34.057647+00:00",
+  "files": {
+    "LICENSE": {
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/LICENSE",
+      "bytes": 3464,
+      "sha256": "bd018feef8825e88181c84eb7e3aa4eafb8f08a20d9fd6ef948569610c4a3e43"
+    },
+    "aten/src/ATen/native/TensorAdvancedIndexing.cpp": {
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/native/TensorAdvancedIndexing.cpp",
+      "bytes": 106118,
+      "sha256": "3b6db2006b8d9d1e82acebbfe4721e65c328141ce53fb3d8556bd74662e164e5"
+    },
+    "aten/src/ATen/native/PadNd.cpp": {
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/native/PadNd.cpp",
+      "bytes": 10581,
+      "sha256": "30739118d95b93d8a504428afb0b1fdee8155dd58838b9bfe3a0f3156bd4d97a"
+    },
+    "aten/src/ATen/AccumulateType.h": {
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/AccumulateType.h",
+      "bytes": 6111,
+      "sha256": "f1defbdc257362abe5c4530baf558bb58880d8d5522b411da12b466cf6de7c08"
+    }
+  },
+  "complete": true,
+  "errors": [],
+  "scope": "Original masked_fill clone/constant padding/control; source only"
+}

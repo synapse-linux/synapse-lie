@@ -1,0 +1,14 @@
+{
+  "capsule": "313713d49c5fd832",
+  "manifest": {
+    "include/lie/cuda_hc_check_rng.h": "f797456b89387c8097f86090d5239004ed9d12a7207e7fb049496017144e3dc8",
+    "src/cuda_hc_check_rng_contract.c": "4fdc63c2d75426c824ff8e0db6e921bb6418e8c4995981023a3079e53f21ee50",
+    "kernels/cuda/hc_check_rng.cu": "d3d9a57c307885d2498c9cae892a37301b806872ca4524e1fc69cef8d8162406",
+    "tests/test_hc_check_rng_contract.c": "0597d0917219d4e8ccdb810ac14fb710d245bca95ecf8859cdb8108065325881",
+    "tests/cuda_hc_check_rng_equal_input.c": "52053f443bfc1663fd56d0370b4ddb4865d50dc8dabc4e21eba223450756cde7",
+    "tools/tensorfold-v061/probe-hc-check-rng.py": "cf15c0948bd12a14def96562302386aa1283df1060654adbee8074556d921474",
+    "tools/tensorfold-v061/run-hc-check-rng.py": "ca5baa4fcf753a9be3970f723d92b4bf8324d1a57bee4baf5029a3f3ff6efef8"
+  },
+  "archive_bytes": 12615,
+  "archive_sha256": "d32863aadd58205a2c932cebc7b44e536e80cf65bdb1841c5992cea09a4a5612"
+}

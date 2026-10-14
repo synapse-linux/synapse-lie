@@ -112,6 +112,24 @@ The prefill diagnostics also separate `full_chunk` from `remainder` calls.
 Compare their weighted rates before comparing an agent workload with a walk
 that always appends 2048 tokens. Restore/checkpoint durations remain separate.
 
+## Request replay diagnostics
+
+Create a private directory (`mkdir -m 700 /absolute/path/request-debug`) and
+start the server with `--debug-request-dir /absolute/path/request-debug` to
+retain accepted request bodies and physical token IDs. This is off by default.
+For each foreground request, `.request.json` preserves the HTTP body. The
+`.0.prompt.json` and `.0.output.json` arrays contain IDs copied from the retained
+core job; `.0.witness.json` records its terminal observation, resolved limits
+and phase timings. Additional choices use their own numeric suffix.
+
+Files use mode 0600. They contain conversation content; headers are omitted.
+Writes run on the HTTP thread and add diagnostic I/O outside PP/TG timing.
+Use a fresh directory per run and account for its disk usage. A disconnect or
+background request that outlives its connection records unavailable physical
+IDs rather than presenting a partial capture as complete. The files are replay
+evidence, not an exact-session checkpoint. The shared core still owns all token
+and timing observations.
+
 ## Token-loop diagnostics
 
 The shared core checks consecutive **generated token IDs** for exact periodic
@@ -158,18 +176,42 @@ templates refuse model readiness. Its native renderer formats messages and tools
 with thinking enabled by default for model serving. This is not a general Jinja
 interpreter, and there is currently no arbitrary-template override.
 
+Reasoning framing is declared by each model module using the shared C17
+[`lie_reasoning_format` contract](../reference/ABI.md#model-declared-reasoning-format).
+It separates opening text, the marker that ends the reasoning channel and the
+complete forced suffix, including answer separators. The core's physical-token
+accounting and semantic events use an admission-time copy of that description.
+A new model can use different markers without adding model-name conditions to
+the scheduler. The current Qwen declaration preserves its existing prompt bytes.
+
 The shared C17 core normalizes message/tool history and correlates tool results
 before rendering. HTTP and direct clients use that same contract. The native
 text renderer is now an owned C17 model component (`lie/qwen_chat.h`), selected
 by default with `LIE_C17_CHAT_TEMPLATE=ON`; OFF retains the previous renderer
-as a comparison control. Strict functions keep their JSON syntax guidance.
+as a comparison control. The renderer and sampler share tool-format selection:
+supported strict schemas use native function tags, while other strict schemas
+retain JSON constraints and matching guidance. Required/named non-strict calls
+constrain their envelope and selected function; arguments are validated before
+a complete tool event is published. No extra runtime flag is required.
+Qwen moves late system/developer messages into the leading instruction block,
+preserving their relative order. Tool results remain paired with their calls;
+intervening instructions do not discard pending calls, reasoning or image
+attachments. Other model modules select their own rendering order.
+With the default C17 text renderer, a token spelling such as `<|im_end|>` inside
+a message, reasoning history, tool result or argument remains literal text.
+Only the template's framing becomes control tokens. Ordinary content retains
+its existing tokenization even when a later message contains such a spelling.
+Textual KV reuse preserves that distinction; byte-identical text with different
+control framing is not substituted for the prepared prompt.
 The tokenizer, GGUF template recognition, image-prompt renderer and model
-execution remain in the transitional provider. The new text path passes exact
-byte/refusal comparison against the pinned renderer on CPU; original-weight
+execution remain in the transitional provider. The JSON compatibility path passes exact
+byte/refusal comparison against the pinned renderer with matching guidance on CPU; original-weight
 token, cache, continuation and performance gates remain pending. Existing
-recorded GPU results use their separately frozen binaries. Current thinking
-passes 11,028 pristine CPU byte/refusal cases; real-model quality and cost remain
-pending.
+recorded GPU results use their separately frozen binaries. The current renderer
+passes 11,796 pristine CPU byte/refusal cases, including normalized late-message
+histories. Native/JSON generation also passes CPU sampler and streamed-output
+round trips. Broader native schema shapes and original-model quality/cost
+qualification remain pending.
 
 ## Directional steering
 
@@ -308,9 +350,16 @@ For an explicit reasoning cap, add `--reasoning-budget 4096` to the server or
 top-level `"reasoning_budget":4096` to a Chat/Responses request. The default is
 zero (disabled); explicit request zero overrides a server cap. The cap includes
 the model's closing tokens and must leave at least one token under the resolved
-total-output limit. Too-small caps and thinking-OFF combinations are refused.
-The shared core evaluates the closing tokens through inference before moving
-to the answer. This does not guarantee a complete/valid answer or prevent an
+total-output limit. Explicit incompatible caps and thinking-OFF combinations
+are refused. An inherited server cap is reduced to fit a smaller request's
+resolved output limit. If the inherited cap cannot accommodate the complete
+closing sequence, forced closing is disabled for that request. Explicit zero
+still disables the cap. Resolved limits and forced-token counts remain observable.
+The shared core evaluates the complete closing sequence through inference,
+including the model's answer separator after `</think>`. Qwen uses the same
+`\n</think>\n\n` text as its chat renderer. Post-close separator tokens count
+as output, not reasoning, so reasoning usage can finish below the cap.
+This does not guarantee a complete/valid answer or prevent an
 earlier natural EOS. CPU contracts are checked; model quality/performance with
 this option still needs GPU qualification. `reasoning_effort` remains a separate
 template control, not a numeric cap.
@@ -340,6 +389,67 @@ memory budget. Outputs remain subject to context and resource admission.
 Native benchmark profiles retain explicit greedy/thinking OFF controls.
 Basic reasoning/EOS passes the selected original-Q2 first task. Forced reasoning
 closure remains CPU-qualified only; the other 18 Core-19 tasks are pending.
+
+## Repetition and DRY penalties
+
+The server and `synapse-lie-bench --suite core` accept the following llama.cpp
+flag spellings. The default corpus-walk workload is unchanged. Server flags set
+shared-core defaults for newly admitted requests; existing jobs retain their
+captured values. Direct clients use `lie_generation_policy` and
+`lie_generation_options.penalties` without an HTTP server.
+
+| CLI flag | Chat/Responses field | Default |
+|---|---|---:|
+| `--repeat-penalty` | `repeat_penalty` | 1, disabled |
+| `--repeat-last-n` | `repeat_last_n` | 64 |
+| `--frequency-penalty` | `frequency_penalty` | 0 |
+| `--presence-penalty` | `presence_penalty` | 0 |
+| `--dry-multiplier` | `dry_multiplier` | 0, disabled |
+| `--dry-base` | `dry_base` | 1.75 |
+| `--dry-allowed-length` | `dry_allowed_length` | 2 |
+| `--dry-penalty-last-n` | `dry_penalty_last_n` | 64 |
+| `--dry-sequence-breaker` | `dry_sequence_breakers` | newline, `:`, `"`, `*` |
+
+Repeat penalizes individual tokens in the most recent prompt/output window.
+DRY penalizes candidate tokens that would extend a repeated sequence beyond
+the allowed length. It searches the selected history window, including matches
+that are not consecutive. Both affect greedy decoding too. DRY is a soft penalty,
+not a guarantee that a sequence cannot recur or that a response will end.
+It does not repair malformed JSON, an early EOS or an unclosed reasoning frame.
+
+For example, these request fields select a 4096-token DRY window, allow the
+first 128 tokens of a matching sequence and disable breaker strings:
+
+```json
+{"dry_multiplier":0.8,"dry_base":1.75,"dry_allowed_length":128,
+ "dry_penalty_last_n":4096,"dry_sequence_breakers":[]}
+```
+
+Equivalent server flags are `--dry-multiplier 0.8 --dry-base 1.75
+--dry-allowed-length 128 --dry-penalty-last-n 4096 --dry-sequence-breaker none`.
+These are example settings, not a qualified quality preset. The default window
+of 64 cannot cover the observed 69- or 174-token loops. Breakers reset matching
+across their tokenized boundaries, so default newline breakers also matter for
+multiline output. The first explicit CLI breaker replaces the default list;
+additional occurrences append, and `none` clears it. In JSON, use an array;
+`"none"` inside that array is a literal breaker. Explicit request values,
+including zero, override server defaults.
+
+Windows and allowed length accept 0..1048576; a zero window disables its
+penalty. Negative windows are rejected, matching the pinned llama.cpp version.
+The repeat multiplier must be positive and finite with a finite reciprocal;
+DRY multiplier must be nonnegative, and base must be at least 1.
+Breakers are limited to 16 strings of 1..40 UTF-8 bytes, without embedded NUL.
+Frequency/presence retain LIE's existing -2..2 range and count all generated
+tokens, excluding the prompt; they do not adopt llama.cpp's windowed history.
+The full sampling chains are therefore not interchangeable numerical controls.
+
+DRY requires `LIE_C17_SAMPLING=ON` (the default build option); the OFF provider
+rejects enabled DRY explicitly. State is separate per sequence, rebuilt from
+physical prompt IDs on cache reuse and cloned for speculative proposals. It
+is not KV state and does not change the SSD format. CPU tests cover these
+contracts; enabled-penalty GPU quality, cost and cache/MTP acceptance remain
+pending. See the [sampler contract](../reference/ABI.md#repetition-and-dry-controls).
 
 ## MTP with images
 
@@ -426,6 +536,18 @@ higher concurrency and larger contexts increase memory requirements.
 
 ## KV cache in RAM and on disk
 
+These checkpoint options require a model provider that exposes complete prefix
+state (`prefix_state=true` in `/actuator/llm`). The DGX Spark `qwen4exp-cuda`
+provider now saves and restores completed text-prefill frontiers, including
+KV8, recurrent and convolution banks, PLE tails, token history and final
+logits. Its state format is `qwen4exp-cuda-aligned-v2`; only the accepted
+recurrent, convolution and PLE bank is stored. A frontier after decode
+is skipped because the pending recurrent cycle is not yet checkpointed. This
+does not interrupt inference. MTP and vision remain separate capabilities.
+Changing a CUDA prefill numerical policy, including shared-expert fusion or
+the FP8 budget, changes the SSD state identity so an earlier prefix is
+recomputed before reuse under the new policy.
+
 RAM retention uses a lazily allocated 4 GiB budget by default. Use
 `--kv-cache-ram-mb 0` to disable it, or a larger value for more retained
 checkpoints. This cache reuses matching prompts; it does not eliminate the
@@ -435,10 +557,11 @@ To persist KV checkpoints on disk, add these options to the server command:
 
 ```sh
 --kv-disk-dir /absolute/path/to/lie-cache \
---kv-disk-space-mb 16384 --kv-disk-staging-mb 8192
+--kv-disk-space-mb 81920 --kv-disk-staging-mb 8192
 ```
 
 LIE creates the final private directory; its parent must already exist.
+The example sets an 80 GiB SSD quota (81,920 MiB), not a preallocation.
 The directory holds LIE-owned checkpoints. Its quota limits retained disk usage;
 the staging budget bounds in-flight state transfers. Keep enough staging space
 for one checkpoint. RAM and SSD can be enabled independently. SSD persistence
@@ -446,6 +569,13 @@ is **off unless explicitly configured**. Experimental MTP follows the same
 cache defaults when its provider admits complete predictor state; see the
 [MTP guide](../development/MTP.md#cache-and-remaining-gates) for configuration
 and qualification limits.
+
+For a 256K-token Spark server, use `--context 262144 --prefill-chunk 2048`
+with the SSD options above. The original Q2 model has a verified 2,048-token
+SSD reuse at this configured context; a complete 256K-token prefill and
+cross-process restart have not been qualified by that check. Cold prompts
+still require prefill. RAM retention stays at its 4 GiB default unless
+`--kv-cache-ram-mb` changes it.
 
 All `--kv-*` options configure inference state, never model weights. Budget
 options ending in `-mb` use binary MiB (1,048,576 bytes). These names also apply
@@ -524,6 +654,11 @@ Chat accepts `n`, `stop`, `logit_bias`, `logprobs`, `top_logprobs`, and
 `top_logprobs` for optional probability reporting. Strict functions use
 `strict:true` in their definition. Unsupported schema features are errors.
 
+Both APIs accept `temperature` in 0..2 and `top_p` in 0..1. With positive
+temperature, `top_p:0` retains the highest-probability candidate in ordinary
+generation; `top_p:1` leaves nucleus filtering disabled. Invalid numerical
+controls name the offending field in `error.param`.
+
 Both APIs accept the LIE sampling extensions `top_k` (integer 0..2147483647)
 and `min_p` (number 0..1). Zero disables that filter. Null, strings, booleans and
 out-of-range values are errors. Defaults remain `temperature:0`, `top_p:1`,
@@ -536,9 +671,12 @@ curl http://127.0.0.1:8000/v1/chat/completions \
 ```
 
 Both APIs also accept `seed` (integer 0..9223372036854775807) and
-`frequency_penalty`/`presence_penalty` (finite numbers in -2..2). An omitted seed
-uses the engine default; omitted penalties are zero. Null, other types and
-out-of-range values are errors. Responses retains supplied filters, seed and
+`frequency_penalty`/`presence_penalty` (finite numbers in -2..2). An omitted or
+null standard control uses the engine policy/default; null penalties do not
+override server policy. This also applies to `temperature` and `top_p`, following
+the [OpenAI nullable request contract](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create).
+Strings, booleans and out-of-range numbers are errors. The wire seed range above
+still excludes negative seeds. Responses retains supplied filters, seed and
 penalties in completed and stored objects. The seed makes sampling repeatable
 within the qualified runtime and model; it does not promise equality across
 different models or decoding implementations.

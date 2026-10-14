@@ -1,0 +1,240 @@
+{
+  "schema": "synapse-lie.host-qualification.v1",
+  "classification": "HOST_NOT_INFERENCE",
+  "scope": "native-tool-factories-sampler-cache-projection",
+  "created_at_utc": "2026-10-10T12:41:55.839793+00:00",
+  "host": "cachyos-x8664",
+  "base_commit": "1dbe2d3bacfff80853a9479be9f50bd821cbf2a4",
+  "branch": "feature/sampling-penalties",
+  "source_file_sha256": {
+    "include/lie/tool_syntax.h": "0c34aa902c0733a3fba2db5636df311d85f7b919150021e5281b1612a1f68375",
+    "src/tool_syntax.c": "d1fd6dbee22e85f48c44c99c9a513e5ccccf42a1741e51efb8808e87a617f682",
+    "adapters/gufo_schema_frontend.hpp": "d5ff74efd536c8606a3cc4f8df7cf5cafbc563c3cecd4dfd5d255a4515c21d6f",
+    "adapters/gufo-state/schema-frontend-edits.json": "66bb3644429fd3612db99c3c455fc2910e207834746e802a3652f23604d281d0",
+    "tests/sampling/CMakeLists.txt": "2e6b878883d009d30199aca394754e0dd4261910bbcaa53c2cbfb7fc9832dbf5",
+    "tests/sampling/native_tools.cpp": "1b53cb93d5d4bd6e9b3e86d239f4d1d15d0ad38669c95bcca505f1525a227a96"
+  },
+  "generated_private_provider_sha256": {
+    "src/core/json_constraint.hpp": "8c65590739e6357f1ba75ff76f7a86806ddbf7e622b46ff5c7f0cd8400042458",
+    "src/core/json_constraint.cpp": "1d81bbe3629fec5b16ac3b2b677f92e15c26194ae829d985ae0aee1254849ffd"
+  },
+  "upstream": {
+    "repository": "https://github.com/gufo-org/gufo",
+    "base_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+    "independent_inventory_sha256": "8891dc1d32fdebbeba4a0fe13e3a13c5a9d7cdb95483c6b0edec7897a074db51",
+    "native_syntax_reference_pin": "a41e88da229441f31b49cef5ea1cbfc5f2704dc3",
+    "source": "Existing independently fetched source only; no sibling or DS4 import"
+  },
+  "commands": [
+    {
+      "directory": "evidence/gufo-native-tools-20261010/provider-configure02",
+      "argv": [
+        "cmake",
+        "-S",
+        "tests/sampling",
+        "-B",
+        "build-penalties-host",
+        "-DLIE_SANITIZERS=ON",
+        "-DCMAKE_BUILD_TYPE=Debug"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 47.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 79.25
+      },
+      "elapsed_s": 6.202700977213681,
+      "result_sha256": "b52698471e5695c64fda97237adcb83aea9d9675a9914b90190b909f7264c5ea",
+      "log_sha256": "5bb9221e3d755799025cddee76bbd528db29bf5d8790058f3ea67fc6c4750e0e"
+    },
+    {
+      "directory": "evidence/gufo-native-tools-20261010/provider-build02",
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties-host",
+        "--target",
+        "candidate-native-tools",
+        "candidate-composition-probe",
+        "candidate-composition-cache-probe",
+        "fallback-composition-probe",
+        "fallback-composition-cache-probe",
+        "reference-composition-probe",
+        "reference-composition-cache-probe",
+        "--parallel",
+        "2"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 49.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 74.375
+      },
+      "elapsed_s": 15.651334541849792,
+      "result_sha256": "424d58b39608c0316ef3967bba0c7fd0d40d5bfb2812151196f95629165a54b4",
+      "log_sha256": "c07f22445dabd3cdac5c5894d9684cbd11151958e2e2fc21a7fbe6b36214429b"
+    },
+    {
+      "directory": "evidence/gufo-native-tools-20261010/provider-tests02",
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=1:halt_on_error=1",
+        "UBSAN_OPTIONS=halt_on_error=1",
+        "ctest",
+        "--test-dir",
+        "build-penalties-host",
+        "--output-on-failure",
+        "-R",
+        "^(candidate-native-tool-projection|composition-reference-parity|composition-cache-reference-parity)$"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 48.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 84.25
+      },
+      "elapsed_s": 30.660836863331497,
+      "result_sha256": "d574e877111ef5aa00a57847cb339bd05bb9363656962d9b93bceca1dda71dd7",
+      "log_sha256": "a6979cc8173cb6f60bccc0147d3eca9e179b0a0e4f591cfc63da1e5243b7f7a0"
+    },
+    {
+      "directory": "evidence/gufo-native-tools-20261010/provider-build03",
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties-host",
+        "--target",
+        "candidate-native-tools",
+        "--parallel",
+        "2"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 34.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 34.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 47.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 61.875
+      },
+      "elapsed_s": 2.039605705998838,
+      "result_sha256": "e5dbbc4a2c1b4437b43f5e89ed6e7a1f59c4c1663ae5a98297748bc26cdb53c8",
+      "log_sha256": "936dd23e103efc01a48ee7fc14f5055d4a5a07cccbf83c860971848d1e3c2a00"
+    },
+    {
+      "directory": "evidence/gufo-native-tools-20261010/provider-tests03",
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=1:halt_on_error=1",
+        "UBSAN_OPTIONS=halt_on_error=1",
+        "ctest",
+        "--test-dir",
+        "build-penalties-host",
+        "--output-on-failure",
+        "-R",
+        "^candidate-native-tool-projection$"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 47.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 65.875
+      },
+      "elapsed_s": 2.0669051306322217,
+      "result_sha256": "519bb6277cee1ee2f32fc459b89dbe27c8efed34eea9327fed4d77f643b7a598",
+      "log_sha256": "ec42355ddc360641df63a506ee080f4351b964a42b8c117c89bb0d563af43456"
+    }
+  ],
+  "checks": {
+    "sanitizers": [
+      "ASan",
+      "UBSan",
+      "LeakSanitizer"
+    ],
+    "focused_unique_ctest_passes": 3,
+    "token_prefixes": 2058,
+    "greedy_sampler_draws": 2041,
+    "counterfactual": "Disallowed tokens outrank the expected valid continuation before masking",
+    "modes": [
+      "required",
+      "automatic",
+      "parallel",
+      "JSON answer or free text",
+      "reasoning wrapper"
+    ],
+    "ownership": [
+      "sampler copy/rollback",
+      "all nine syntax spellings in cache identity",
+      "length-prefix collision control",
+      "589-byte maximal syntax key and atomic invalid-output preservation",
+      "4 concurrent cache clients, 20 iterations each",
+      "20 format eviction controls, retained live grammar after original parameters retire"
+    ],
+    "refusals": [
+      "JSON arguments in native composition",
+      "native arguments in JSON composition",
+      "cross-syntax parameters",
+      "native parameter program as answer",
+      "NULL argument grammar",
+      "unrepresentable function name",
+      "missing strict required parameters"
+    ],
+    "ctest_log_sha256": "9e660ac09052218ae14b8db695d4672e95b2681855f8324d641f4b643b72684f"
+  },
+  "unchanged_json_witnesses": {
+    "composition-parity": {
+      "REFERENCE": {
+        "bytes": 7216080,
+        "sha256": "7e7926832d525acac5828151ab0aa156806ff5c8f3a25f78119452ca4605e993",
+        "exit": "0"
+      },
+      "CANDIDATE": {
+        "bytes": 7216080,
+        "sha256": "7e7926832d525acac5828151ab0aa156806ff5c8f3a25f78119452ca4605e993",
+        "exit": "0"
+      },
+      "FALLBACK": {
+        "bytes": 7216080,
+        "sha256": "7e7926832d525acac5828151ab0aa156806ff5c8f3a25f78119452ca4605e993",
+        "exit": "0"
+      }
+    },
+    "composition-cache-parity": {
+      "REFERENCE": {
+        "bytes": 126599,
+        "sha256": "f24a13c7d3bd084f39cb7edc066c115ec34f3b5e04ce3b90d7ae570bd994d36e",
+        "exit": "0"
+      },
+      "CANDIDATE": {
+        "bytes": 126599,
+        "sha256": "f24a13c7d3bd084f39cb7edc066c115ec34f3b5e04ce3b90d7ae570bd994d36e",
+        "exit": "0"
+      },
+      "FALLBACK": {
+        "bytes": 126599,
+        "sha256": "f24a13c7d3bd084f39cb7edc066c115ec34f3b5e04ce3b90d7ae570bd994d36e",
+        "exit": "0"
+      }
+    }
+  },
+  "unchanged_q2_numeric_recipe_sha256": "1bc25e0bd2af236f27ea1c2329617e788e21df12ceeae142ee1493e10c7c7afe",
+  "prerequisite_receipt_sha256": "b16c705a8f6622540430066781c80e6873254707c7e77406899b07f4b2d8423c",
+  "limits": [
+    "Local CPU contracts and synthetic vocabulary/logits only; GPU masked",
+    "Production request-format selection still uses JSON constraints; not complete G2 activation",
+    "No model forward, performance claim, remote build or new GPU window",
+    "Original Mini r9 runtime and harness unchanged"
+  ]
+}

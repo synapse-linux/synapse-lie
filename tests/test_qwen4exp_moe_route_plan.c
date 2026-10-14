@@ -1,0 +1,134 @@
+/* SPDX-License-Identifier: MIT */
+#include "lie/cuda_qwen4exp_moe.h"
+#include <assert.h>
+
+static int token;
+
+static lie_cuda_qwen4exp_tensor_view view(uint32_t type, uint32_t rank,
+                                           uint64_t d0, uint64_t d1,
+                                           uint64_t d2) {
+    lie_cuda_qwen4exp_tensor_view v = {.encoded = {.data = &token}, .type = type, .rank = rank};
+    v.dimensions[0] = d0;
+    if (rank > 1u) v.dimensions[1] = d1;
+    if (rank > 2u) v.dimensions[2] = d2;
+    return v;
+}
+
+int main(void) {
+    lie_cuda_qwen4exp_moe_args args = {
+        .abi_version = LIE_CUDA_QWEN4EXP_MOE_ABI,
+        .struct_bytes = sizeof(args),
+        .rows = 2,.mode=LIE_CUDA_QMM_PREFILL,
+        .input_stride = 2560,
+        .swiglu_limit = 7.0f,
+        .stream = &args,
+        .router = view(LIE_GGUF_F32, 2, 2560, 512, 0),
+        .shared_router = view(LIE_GGUF_F32, 1, 2560, 0, 0),
+        .gate_experts = view(LIE_GGUF_IQ2_XXS, 3, 2560, 640, 512),
+        .up_experts = view(LIE_GGUF_IQ2_XXS, 3, 2560, 640, 512),
+        .down_experts = view(LIE_GGUF_Q2_K, 3, 768, 2560, 512),
+        .shared_gate = view(LIE_GGUF_Q8_0, 2, 2560, 640, 0),
+        .shared_up = view(LIE_GGUF_Q8_0, 2, 2560, 640, 0),
+        .shared_down = view(LIE_GGUF_Q8_0, 2, 640, 2560, 0)
+    };
+    lie_cuda_qwen4exp_moe_sizes sizes;
+    lie_error error = {0};
+    assert(lie_cuda_qwen4exp_moe_plan(&args, &sizes, &error) == LIE_OK);
+    assert(sizes.router_logits_bytes==args.rows*512u*4u);
+    assert(sizes.shared_logit_bytes==args.rows*4u);
+    assert(sizes.logits_bytes==args.rows*513u*4u);
+    assert(sizes.route_plan.pairs == 22u);
+    assert(sizes.route_plan.max_items == 22u);
+    assert(sizes.route_plan.tile == 64u);
+    assert(sizes.route_plan.members_bytes == 22u * 4u);
+    assert(sizes.route_plan.items_bytes == 22u * 12u);
+    assert(sizes.route_plan.counts_bytes == 12u);
+    assert(sizes.route_plan.rank_bytes == 0u);
+    assert(sizes.route_plan.hist_bytes == 0u);
+    assert(sizes.router_weight_bytes == 2560u * 512u * 4u);
+    assert(sizes.shared_router_weight_bytes == 2560u * 4u);
+    assert(sizes.shared_gate_weight_bytes == 2560u * 640u / 32u * 34u);
+    args.shared_expert_fused=1u;
+    assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_OK);
+
+    args.router.type=LIE_GGUF_Q8_0;
+    args.shared_router.type=LIE_GGUF_Q8_0;
+    args.shared_gate.type=LIE_GGUF_F16;
+    assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_INVALID);
+    args.shared_expert_fused=0u;
+    assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_OK);
+    assert(sizes.router_weight_bytes==2560u*512u/32u*34u);
+    assert(sizes.shared_gate_weight_bytes==2560u*640u*2u);
+
+    args.rows = 2048u;
+    assert(lie_cuda_qwen4exp_moe_plan(&args, &sizes, &error) == LIE_OK);
+    assert(sizes.route_plan.tile == 64u);
+    assert(sizes.route_plan.max_items == 865u);
+    assert(sizes.route_plan.items_bytes == 865u*12u);
+
+    args.rows = 1u;
+    args.shared_gate.type=LIE_GGUF_Q8_0;
+    assert(lie_cuda_qwen4exp_moe_plan(&args, &sizes, &error) == LIE_OK);
+    assert(sizes.route_plan.pairs == 11u); /* One-row prefill still groups. */
+    args.packed_down=(lie_cuda_span){(void *)(uintptr_t)0x90000000u,
+        UINT64_C(512)*2560u*3u*84u};
+    assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_OK);
+    args.packed_down.bytes=0u;
+    assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_INVALID);
+    args.packed_down.bytes=UINT64_C(512)*2560u*3u*84u;
+    args.mode=LIE_CUDA_QMM_DECODE;
+    assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_OK);
+    args.packed_gate_up=(lie_cuda_span){(void *)(uintptr_t)0xa0000000u,
+        UINT64_C(2)*512u*640u*10u*66u};
+    assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_OK);
+    /* A lossless packed replacement retains geometry, never a fake raw span.
+     * Both phase plans require the matching packed loan before dispatch. */
+    args.gate_experts.encoded=args.up_experts.encoded=args.down_experts.encoded=(lie_cuda_span){0};
+    args.gate_experts.packed_only=args.up_experts.packed_only=LIE_EXPERT_PACK_IQ2_PAIR;
+    args.down_experts.packed_only=LIE_EXPERT_PACK_Q2_DOWN;
+    assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_OK);
+    args.mode=LIE_CUDA_QMM_PREFILL;
+    assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_OK);
+    args.packed_gate_up_kind=LIE_EXPERT_PACK_IQ2_PAIR_EXPANDED;
+    /* Old metadata cannot be dispatched with a new physical tile stride. */
+    assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_INVALID);
+    args.gate_experts.packed_only=args.up_experts.packed_only=LIE_EXPERT_PACK_IQ2_PAIR_EXPANDED;
+    args.packed_gate_up.bytes=UINT64_C(512)*20u*10u*12416u;
+    assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_OK);
+    assert(sizes.packed_gate_up_bytes==args.packed_gate_up.bytes);
+    args.mode=LIE_CUDA_QMM_DECODE;
+    assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_OK);
+    args.mode=LIE_CUDA_QMM_PREFILL;
+    args.packed_gate_up_kind=0u;
+    assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_INVALID);
+    args.gate_experts.packed_only=args.up_experts.packed_only=LIE_EXPERT_PACK_IQ2_PAIR;
+    args.packed_gate_up.bytes=UINT64_C(2)*512u*640u*10u*66u;
+    args.down_experts.packed_only=LIE_EXPERT_PACK_IQ2_PAIR;
+    assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_INVALID);
+    args.down_experts.packed_only=LIE_EXPERT_PACK_Q2_DOWN;
+    args.packed_gate_up=(lie_cuda_span){0};
+    args.packed_down=(lie_cuda_span){0};
+    assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_INVALID);
+    args.gate_experts=view(LIE_GGUF_IQ2_XXS,3,2560,640,512);
+    args.up_experts=args.gate_experts;
+    args.down_experts=view(LIE_GGUF_Q2_K,3,768,2560,512);
+    args.mode=LIE_CUDA_QMM_DECODE;
+    assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_OK);
+    assert(sizes.shared_down_bytes==2560u*4u);
+    assert(sizes.expert_output_bytes==11u*2560u*4u);
+    assert(sizes.route_plan.pairs == 0u);
+    assert(sizes.route_plan.members_bytes == 0u);
+    args.decode_launch=(lie_cuda_qwen4exp_expert_launch){
+        LIE_CUDA_QWEN4EXP_EXPERT_LAUNCH_ABI,sizeof(args.decode_launch),4u,8u,2u,3u,5u,8u,2u,3u,5u,0};
+    assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_OK);
+    assert(sizes.route_plan.pairs==11u&&sizes.route_plan.tile==16u);
+    args.rows=2048u;
+    assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_OK);
+    assert(sizes.route_plan.tile==16u&&sizes.route_plan.max_items==1921u);
+    args.decode_launch.packed_q2_blocks=0u;
+    assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_INVALID);
+    args.decode_launch.packed_q2_blocks=8u;
+    args.decode_launch.gate_up_blocks=0u;
+    assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_INVALID);
+    return 0;
+}

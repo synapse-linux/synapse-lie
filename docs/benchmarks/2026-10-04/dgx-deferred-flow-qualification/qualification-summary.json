@@ -1,0 +1,317 @@
+{
+  "schema": "synapse-lie.deferred-flow.qualification.v1",
+  "scope": "Frozen437-source/200-runtime deferred/shared/in-place/final-readout qualification; full128K model comparison running and unaccepted",
+  "qualification_exit_code": 0,
+  "arms": [
+    {
+      "name": "cpu-debug",
+      "exit_code": 0
+    },
+    {
+      "name": "cpu-release",
+      "exit_code": 0
+    },
+    {
+      "name": "cpu-asan",
+      "exit_code": 0
+    },
+    {
+      "name": "gpu-driver-syntax",
+      "exit_code": 0
+    },
+    {
+      "name": "cuda-build",
+      "exit_code": 0
+    },
+    {
+      "name": "asan-driver-build",
+      "exit_code": 0
+    },
+    {
+      "name": "original-private-check",
+      "exit_code": 0
+    },
+    {
+      "name": "original-selfcheck-ordinary",
+      "exit_code": 0
+    },
+    {
+      "name": "original-selfcheck-asan",
+      "exit_code": 0
+    },
+    {
+      "name": "original-selfcheck-memcheck",
+      "exit_code": 0
+    },
+    {
+      "name": "original-selfcheck-initcheck",
+      "exit_code": 0
+    },
+    {
+      "name": "original-selfcheck-racecheck",
+      "exit_code": 0
+    },
+    {
+      "name": "original-selfcheck-synccheck",
+      "exit_code": 0
+    },
+    {
+      "name": "deferred-byte-ple-ordinary",
+      "exit_code": 0
+    },
+    {
+      "name": "deferred-graph-ple-0-ordinary",
+      "exit_code": 0
+    },
+    {
+      "name": "deferred-graph-ple-1-ordinary",
+      "exit_code": 0
+    },
+    {
+      "name": "deferred-byte-ple-memcheck",
+      "exit_code": 0
+    },
+    {
+      "name": "deferred-graph-ple-0-memcheck",
+      "exit_code": 0
+    },
+    {
+      "name": "deferred-graph-ple-1-memcheck",
+      "exit_code": 0
+    },
+    {
+      "name": "deferred-byte-ple-initcheck",
+      "exit_code": 0
+    },
+    {
+      "name": "deferred-graph-ple-0-initcheck",
+      "exit_code": 0
+    },
+    {
+      "name": "deferred-graph-ple-1-initcheck",
+      "exit_code": 0
+    },
+    {
+      "name": "deferred-byte-ple-racecheck",
+      "exit_code": 0
+    },
+    {
+      "name": "deferred-graph-ple-0-racecheck",
+      "exit_code": 0
+    },
+    {
+      "name": "deferred-graph-ple-1-racecheck",
+      "exit_code": 0
+    },
+    {
+      "name": "deferred-byte-ple-synccheck",
+      "exit_code": 0
+    },
+    {
+      "name": "deferred-graph-ple-0-synccheck",
+      "exit_code": 0
+    },
+    {
+      "name": "deferred-graph-ple-1-synccheck",
+      "exit_code": 0
+    }
+  ],
+  "compiled_source_manifest_sha256": "abea718ee917b778c9642928a9c05b54f1da05be9bc91a4c6b84dd308e483c12",
+  "bench_sha256": "049832d82892435479a148cb3bf18362737ed42ccca99272e7ad0c16648ff07e",
+  "source_files_verified": {
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/b28f1af03b5556b1": 5,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/801f56ba21ff5eba": 849,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0d2e993ada8f73a4": 24,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-hc-write-norm-qualification-r1/source": 432
+  },
+  "production_files_verified": 200,
+  "qualified_artifacts_sha256": {
+    "synapse-lie-bench": "049832d82892435479a148cb3bf18362737ed42ccca99272e7ad0c16648ff07e",
+    "test-cuda-deferred-flow": "f9d25d72c3b92d79b0fd7aa42db150c84383f2f557815c6f59c31521176831ec",
+    "test-cuda-qwen-graph": "ee55279699aa53b8e4fc5b7f4c882780af9643ea74bdbe8e28742b1c5a28a915",
+    "test-cuda-hc-write-norm-qualification": "4ce188decda6b48f377a9f743e025f91ea2178b547ce79d11be6755300deefe3",
+    "test-cuda-hc-tiled-weights": "47b44c9638257d09e958c12b7cb6b2236fbba23271458ccf6d1f9083601123ac",
+    "test-cuda-layer-guards": "e444019299d1bafc7e1f6ec3a395ec04ff9adaf74573bbe7c54a3061556d7083",
+    "test-cuda-forward-capture": "6c0703faa2bf9245edf6efaa37873ba0448197a84eaa234b0d75f1e685a42ad9",
+    "test-cuda-qsa-score": "aa6bcfb989e5ec9abdb5300893f042a7031cfb442dd7423b2497080e7222276b",
+    "test-cuda-moe": "e142aeb4e2eb21da5a2be0265cb54a5d5b3d3019f836b251c2a78819c3c9105b"
+  },
+  "fields_exact_per_control": 47,
+  "guards_per_control": 60,
+  "byte_witnesses": 282,
+  "copy_cases": 6,
+  "ple_cases": 4,
+  "uninitialized_guard_cases": 21,
+  "graph_ple_placements": [
+    0,
+    1
+  ],
+  "additional_gpu_controls_verified": {
+    "deferred-byte-ple-ordinary": {
+      "report": {
+        "scope": "GPU guarded byte copy and exact in-place PLE candidates",
+        "copy_cases": 6,
+        "ple_cases": 4,
+        "uninitialized_guard_cases": 21,
+        "exact": true,
+        "full_model_qualified": false
+      },
+      "command_log_sha256": "f39cd3cdec0f05c05fadfc5362fa731d84ac6d08b068f8b16a47e5fec24ef148"
+    },
+    "deferred-graph-ple-0-ordinary": {
+      "ple_layer": 0,
+      "completed_graph_cases": 16,
+      "command_log_sha256": "b4f0dfb6af3688b39fde5d3db5bf909a191afe49b12659717537bc14eda63521"
+    },
+    "deferred-graph-ple-1-ordinary": {
+      "ple_layer": 1,
+      "completed_graph_cases": 16,
+      "command_log_sha256": "985e2202dcd4fc8c7c4dda2932391ead821f4c3830455c59b1926366e7761285"
+    },
+    "deferred-byte-ple-memcheck": {
+      "report": {
+        "scope": "GPU guarded byte copy and exact in-place PLE candidates",
+        "copy_cases": 6,
+        "ple_cases": 4,
+        "uninitialized_guard_cases": 21,
+        "exact": true,
+        "full_model_qualified": false
+      },
+      "command_log_sha256": "61b564ffbcdada35ef946862e2642b2bea4ce59e99ad0fabdf1600037ff65a13"
+    },
+    "deferred-graph-ple-0-memcheck": {
+      "ple_layer": 0,
+      "completed_graph_cases": 16,
+      "command_log_sha256": "4cef5314897963ae49d1924ec5503c41393d4c145838342a48a3929495c20f87"
+    },
+    "deferred-graph-ple-1-memcheck": {
+      "ple_layer": 1,
+      "completed_graph_cases": 16,
+      "command_log_sha256": "471a019cb8aa2e0114926192725d6ac1c0c1ddb749e94814f9cd70bddd3ccf8d"
+    },
+    "deferred-byte-ple-initcheck": {
+      "report": {
+        "scope": "GPU guarded byte copy and exact in-place PLE candidates",
+        "copy_cases": 6,
+        "ple_cases": 4,
+        "uninitialized_guard_cases": 21,
+        "exact": true,
+        "full_model_qualified": false
+      },
+      "command_log_sha256": "61b564ffbcdada35ef946862e2642b2bea4ce59e99ad0fabdf1600037ff65a13"
+    },
+    "deferred-graph-ple-0-initcheck": {
+      "ple_layer": 0,
+      "completed_graph_cases": 16,
+      "command_log_sha256": "4cef5314897963ae49d1924ec5503c41393d4c145838342a48a3929495c20f87"
+    },
+    "deferred-graph-ple-1-initcheck": {
+      "ple_layer": 1,
+      "completed_graph_cases": 16,
+      "command_log_sha256": "471a019cb8aa2e0114926192725d6ac1c0c1ddb749e94814f9cd70bddd3ccf8d"
+    },
+    "deferred-byte-ple-racecheck": {
+      "report": {
+        "scope": "GPU guarded byte copy and exact in-place PLE candidates",
+        "copy_cases": 6,
+        "ple_cases": 4,
+        "uninitialized_guard_cases": 21,
+        "exact": true,
+        "full_model_qualified": false
+      },
+      "command_log_sha256": "032675d2a1791103610affe64da1ac13ec949a53c64fe97b93816bd66f3209f7"
+    },
+    "deferred-graph-ple-0-racecheck": {
+      "ple_layer": 0,
+      "completed_graph_cases": 16,
+      "command_log_sha256": "75f9f42a9555ccc87b52de8df6dd6c330b805b5241cd90aff42f2cf40919b9c4"
+    },
+    "deferred-graph-ple-1-racecheck": {
+      "ple_layer": 1,
+      "completed_graph_cases": 16,
+      "command_log_sha256": "3dc4a59f6c8eeba3e53fb4eb40fdf8531305dad6b236834df1cd10169caf742c"
+    },
+    "deferred-byte-ple-synccheck": {
+      "report": {
+        "scope": "GPU guarded byte copy and exact in-place PLE candidates",
+        "copy_cases": 6,
+        "ple_cases": 4,
+        "uninitialized_guard_cases": 21,
+        "exact": true,
+        "full_model_qualified": false
+      },
+      "command_log_sha256": "61b564ffbcdada35ef946862e2642b2bea4ce59e99ad0fabdf1600037ff65a13"
+    },
+    "deferred-graph-ple-0-synccheck": {
+      "ple_layer": 0,
+      "completed_graph_cases": 16,
+      "command_log_sha256": "4cef5314897963ae49d1924ec5503c41393d4c145838342a48a3929495c20f87"
+    },
+    "deferred-graph-ple-1-synccheck": {
+      "ple_layer": 1,
+      "completed_graph_cases": 16,
+      "command_log_sha256": "471a019cb8aa2e0114926192725d6ac1c0c1ddb749e94814f9cd70bddd3ccf8d"
+    }
+  },
+  "archive_members_verified": 448,
+  "archive_sha256": "5b31e873e27af23f507b78561ca12a5c2060b0579aa276f87560075108f40beb",
+  "archive_bytes": 21006115,
+  "collection_exit_code": 0,
+  "postflight_exit_code": 0,
+  "local_archive_verification_exit_code": 0,
+  "owned_identities_absent_collection": 374,
+  "owned_identities_absent_postflight": 375,
+  "original_numerical_kernels_preserved": true,
+  "reactive_runtime_preserved": true,
+  "qualification_retired": true,
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "model_comparison_attempt": "native-deferred-flow-state-logits-r1",
+  "model_observer_build_exit_code": 0,
+  "full_model_qualified": false,
+  "complete_conversion_accepted": false,
+  "performance_accepted": false,
+  "files_sha256": {
+    "qualification.json": "0298fa725c85293f71033ed01e9248f65351fda9d5d7ffa8bf3832babc2932d4",
+    "collection.json": "ae3a6fcd7901ee4a04493018f5a268b29774c24d2b685dea691e3ba6f23dab76",
+    "postflight.json": "7a4690d61817bbaeacc5cf43c1ec789ff91d44bfc157fb6303f41f33fd998b02",
+    "compiled-source.json": "abea718ee917b778c9642928a9c05b54f1da05be9bc91a4c6b84dd308e483c12",
+    "preceding-runtime-blobs.json": "4783ac003120d67ed6e7193ab50acd9adfb57af96ffeeefd4e5393f6fac43491",
+    "archive-audit.json": "2f300deedd69447870e48acd9e6433553483455bac68fecd40641d24d549caac",
+    "download-receipt.json": "c8cb54b20192084ba5a5ca03392f9f9e68b565dc86c372b26edb97266d6ae5f6",
+    "model-admission-status.json": "4385090f134e5922e81edc3e9c8eae5f0409a61f8c721d54809f3a30ac33f022",
+    "deferred-byte-ple-ordinary-command.log": "f39cd3cdec0f05c05fadfc5362fa731d84ac6d08b068f8b16a47e5fec24ef148",
+    "deferred-byte-ple-ordinary-result.json": "2e368b5cc46ec94a5458e310e830e53f83b2106ad69442056aa53cccfa8eac73",
+    "deferred-graph-ple-0-ordinary-command.log": "b4f0dfb6af3688b39fde5d3db5bf909a191afe49b12659717537bc14eda63521",
+    "deferred-graph-ple-0-ordinary-result.json": "7ee316400b9bc0f253368ca986f822dff91845640f7cb136b6631583d0a407cb",
+    "deferred-graph-ple-1-ordinary-command.log": "985e2202dcd4fc8c7c4dda2932391ead821f4c3830455c59b1926366e7761285",
+    "deferred-graph-ple-1-ordinary-result.json": "20f457d69bcecab94a90c1e7b866dcc10a2eed8c3ee1be5cc552b39fc565a621",
+    "deferred-byte-ple-memcheck-command.log": "61b564ffbcdada35ef946862e2642b2bea4ce59e99ad0fabdf1600037ff65a13",
+    "deferred-byte-ple-memcheck-result.json": "f5ee54b704254c0d0e946de10ffb98218b30e5d41632c334ba2c0d13c02af5af",
+    "deferred-graph-ple-0-memcheck-command.log": "4cef5314897963ae49d1924ec5503c41393d4c145838342a48a3929495c20f87",
+    "deferred-graph-ple-0-memcheck-result.json": "8a4d6471bdb38805b114c14756f0196fa1e3b3d91dffb89cbfaad168466b8d86",
+    "deferred-graph-ple-1-memcheck-command.log": "471a019cb8aa2e0114926192725d6ac1c0c1ddb749e94814f9cd70bddd3ccf8d",
+    "deferred-graph-ple-1-memcheck-result.json": "837f40670f895dd144825d7b1edc9aa0079551da31418a437075c3c85f57e827",
+    "deferred-byte-ple-initcheck-command.log": "61b564ffbcdada35ef946862e2642b2bea4ce59e99ad0fabdf1600037ff65a13",
+    "deferred-byte-ple-initcheck-result.json": "607699cf38fcb00008cd74116b8cfad442ba7a914856736bdde91931065dafe2",
+    "deferred-graph-ple-0-initcheck-command.log": "4cef5314897963ae49d1924ec5503c41393d4c145838342a48a3929495c20f87",
+    "deferred-graph-ple-0-initcheck-result.json": "67bcab041343b17867134de0a2b5a76e5e64a4858f63448a48089c7db6fb664a",
+    "deferred-graph-ple-1-initcheck-command.log": "471a019cb8aa2e0114926192725d6ac1c0c1ddb749e94814f9cd70bddd3ccf8d",
+    "deferred-graph-ple-1-initcheck-result.json": "8a4dc5fadba7bb7a8b9d2996a63930f800dd52ecd666fad52c33f9cf307d046f",
+    "deferred-byte-ple-racecheck-command.log": "032675d2a1791103610affe64da1ac13ec949a53c64fe97b93816bd66f3209f7",
+    "deferred-byte-ple-racecheck-result.json": "23e22cc18d48281d4ed4947f42f52cab867c78c0139063c81a8612c6ac3e159b",
+    "deferred-graph-ple-0-racecheck-command.log": "75f9f42a9555ccc87b52de8df6dd6c330b805b5241cd90aff42f2cf40919b9c4",
+    "deferred-graph-ple-0-racecheck-result.json": "80f7915b3fbfd55541b5d271a5d15453149c5e7d2f81703ba9ddb0325b59cd91",
+    "deferred-graph-ple-1-racecheck-command.log": "3dc4a59f6c8eeba3e53fb4eb40fdf8531305dad6b236834df1cd10169caf742c",
+    "deferred-graph-ple-1-racecheck-result.json": "1e734b2d32107f39dedce9092b2363f9086de149823ec07d790466cbc71b944e",
+    "deferred-byte-ple-synccheck-command.log": "61b564ffbcdada35ef946862e2642b2bea4ce59e99ad0fabdf1600037ff65a13",
+    "deferred-byte-ple-synccheck-result.json": "536a8e68398e793a5feb58c34028acd8abd834f1b40f6294425018bdc9749abd",
+    "deferred-graph-ple-0-synccheck-command.log": "4cef5314897963ae49d1924ec5503c41393d4c145838342a48a3929495c20f87",
+    "deferred-graph-ple-0-synccheck-result.json": "135428a99bc20c801792ed4cc3d166453edb7b46fcb2589a4ab4486b3d87609f",
+    "deferred-graph-ple-1-synccheck-command.log": "471a019cb8aa2e0114926192725d6ac1c0c1ddb749e94814f9cd70bddd3ccf8d",
+    "deferred-graph-ple-1-synccheck-result.json": "067b07be91a6dab3a2f333f9a615bbaaae91de0750ac33c734272ab6ad97d429"
+  }
+}

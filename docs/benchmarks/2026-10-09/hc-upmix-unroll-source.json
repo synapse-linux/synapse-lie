@@ -1,0 +1,49 @@
+{
+  "schema": "synapse-lie.hc-upmix-unroll-source.v1",
+  "date": "2026-10-09",
+  "scope": "Current pinned TensorFold SM121 HC cubin versus preceding native selected tiled HC; source-only up/mix outer-pair expansion correction",
+  "native_parent_commit": "d206faeba52b3c67b44f7e8e42d418c703c2a61f",
+  "upstream_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "reference": {
+    "cache_root": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-v061-baseline-r1/triton",
+    "down_cache_key": "NX37FRQIIEO3T5AYZ5SOHGXCU6GI6ULLV2J3BS5CTC36DPB37W7Q",
+    "up_cache_key": "C7LHVYKWOHHL4LAN2ZB2SQM2XNWS52T6HKSJXYEEXSQ4X5QOSIQA",
+    "down_cubin_path": "evidence/native-hc-build-da3d64ee/_qmm_hcdown.cubin",
+    "down_cubin_sha256": "f3c0874e0a698457971ee7316b3742c1383bcdc9cb691289dcd484700473e31d",
+    "up_cubin_path": "evidence/native-hc-build-da3d64ee/_qmm_upmix.cubin",
+    "up_cubin_sha256": "6bc8e5100d60186fb198929661f69335ec09be499d96c2008a9b2a849c3ec6e3",
+    "down_sass_sha256": "22fea48da8fde9e459ce2b0053020a314fa6b4bf10668e85bcb04fd503f6939f",
+    "up_sass_sha256": "947a8aed6ca43981dea7c43bee12855e0db56c4c4fc2e8bb787ac97410e7b0f0",
+    "down_static_hmma_bf16": 8,
+    "up_static_hmma_bf16": 80,
+    "observation": "The original up/mix expands four streams by five GPI2 pairs and four K16 tensor-core operations per pair; original down retains eight static HMMAs inside its outer loop"
+  },
+  "previous_native_binary": {
+    "source_commit": "da3d64ee4a5b881298b255a97165b423ad2b17c4",
+    "executable_sha256": "56b4b0d6ad4bf7e5f27dd4a120fbc67f397f3f630c57c618da47d5494ff1f06e",
+    "selected_sass_sha256": "64ad58dc7f2f754b562086d329a2ae56f59345cd5e09668db8ad31adf77ee2d0",
+    "down_static_hmma_bf16": 8,
+    "up_static_hmma_bf16": 16,
+    "source_cause": "The shared upmix template explicitly used #pragma unroll 1 for its KG/GPI outer loop; five runtime trips cover the same arithmetic but have a different generated schedule"
+  },
+  "native_correction": {
+    "file": "kernels/cuda/hc_tiled.cuh",
+    "change": "Request unroll KG/GPI=5 for selected shared upmix; leave down loop unchanged",
+    "arithmetic": "No expression, quantization boundary, group/stream visit order, launch or public ABI changed",
+    "limits": "Source intent does not establish that NVCC actually emits the original 80 static HMMAs, matching resources, exact values or performance"
+  },
+  "command_exit_codes": {
+    "remote_cache_find_wrong_parent": 1,
+    "remote_cached_cubin_presence": 0,
+    "first_native_function_filter_warnings_with_useful_output": 0,
+    "remote_multiple_cubin_cuobjdump_usage_only": 0,
+    "remote_down_cubin_disassembly": 0,
+    "remote_up_cubin_disassembly": 0,
+    "original_cubin_copy": 0,
+    "local_diff_check": 0
+  },
+  "tests_run": false,
+  "gpu_execution": false,
+  "algorithmic_parity_accepted": false,
+  "performance_parity_accepted": false
+}

@@ -1,0 +1,32 @@
+{
+  "scope": "Four fixed2048/chunk2048 recipe cases after GGUF GDN correction. Manual bounded semantic review, not general model qualification.",
+  "result": "COHERENCE_RESTORED_PARTIAL_TASK_ACCEPTANCE",
+  "cases": [
+    {
+      "name": "case-0",
+      "result": "partial_truncated",
+      "finding": "Coherent SPSC ownership/capacity discussion, truncated at512 before completing publication ordering. No complete correctness pass."
+    },
+    {
+      "name": "case-1",
+      "result": "partial_with_reasoning_error",
+      "finding": "Coherent sorted insertion and contention discussion, truncated at512. Claim that sequentially processing two individually sorted carts necessarily disorders the stacks is incorrect."
+    },
+    {
+      "name": "case-2",
+      "result": "bounded_pass",
+      "finding": "Complete topical explanation of sensitive dependence and finite forecast horizon; EOS at430."
+    },
+    {
+      "name": "case-3",
+      "result": "partial_instruction_following",
+      "finding": "Exact requested sentence is reproduced; EOS at10 and memo rewrite omitted."
+    }
+  ],
+  "default_promotion": "Shared-Q8 candidate remains unpromoted; compare against equally corrected baseline, not broken forward.",
+  "remaining": [
+    "Matched corrected baseline/candidate performance at fixed2048/chunk2048 with all compatible features.",
+    "Quality comparison between corrected baseline and shared-Q8 vector candidate; source correction does not certify broad model quality.",
+    "Complete remaining DS4 imports/phase selection toward49 decode tok/s."
+  ]
+}

@@ -39,17 +39,22 @@ struct lie_event_stream {
 lie_event_stream *lie_event_stream_create(lie_job *job, lie_flow *flow,
                                           const lie_core_request *r,
                                           unsigned burst,
-                                          const char *identity) {
+                                          const char *identity,
+                                          const lie_reasoning_format *format) {
   lie_event_stream *s = calloc(1, sizeof(*s));
   if (!s)
     return NULL;
   s->job = job;
   s->flow = flow;
   s->capacity =
-      ((size_t)burst * LIE_CORE_TOKEN_BYTES + LIE_STOP_BYTES + 1) * 3 + 8;
+      ((size_t)burst * LIE_CORE_TOKEN_BYTES + LIE_STOP_BYTES + 1) * 3 +
+      LIE_REASONING_MARKER_BYTES;
   s->thinking = r->kind == LIE_INPUT_MESSAGES &&
                 r->chat.reasoning.mode == LIE_THINKING_ON;
-  lie_reasoning_decoder_init(&s->reasoning, s->thinking);
+  if (!lie_reasoning_decoder_init_format(&s->reasoning, s->thinking, format)) {
+    free(s);
+    return NULL;
+  }
   s->scratch = malloc(s->capacity);
   s->decoded = malloc(s->capacity);
   s->thought = malloc(s->capacity);
@@ -263,7 +268,7 @@ lie_flow_status lie_event_stream_next(lie_event_stream *s, lie_event *e) {
       s->raw_loan = true;
       size_t n = 0;
       if (!lie_utf8_feed(&s->utf8, (const char *)s->raw.data, s->raw.bytes,
-                         false, s->decoded, s->capacity - 8, &n))
+                         false, s->decoded, s->capacity - LIE_REASONING_MARKER_BYTES, &n))
         abort();
       size_t thought = 0, answer = 0;
       if (!lie_reasoning_feed(&s->reasoning, s->decoded, n, false, s->thought,
@@ -312,7 +317,8 @@ lie_flow_status lie_event_stream_next(lie_event_stream *s, lie_event *e) {
     } else if (s->final.finish == LIE_FINISH_STOP ||
                s->final.finish == LIE_FINISH_LENGTH) {
       size_t n = 0;
-      if (!lie_utf8_feed(&s->utf8, "", 0, true, s->decoded, s->capacity - 8,
+      if (!lie_utf8_feed(&s->utf8, "", 0, true, s->decoded,
+                         s->capacity - LIE_REASONING_MARKER_BYTES,
                          &n))
         abort();
       size_t thought = 0, answer = 0;

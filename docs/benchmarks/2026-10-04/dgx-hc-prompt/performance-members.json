@@ -1,0 +1,18 @@
+{
+  "exit_code": 0,
+  "errors": [],
+  "started_ns": 1791130862257002068,
+  "command": [
+    "python3",
+    "-B",
+    "tools/tensorfold-v061/verify-hc-prompt-archive.py",
+    "--arm",
+    "performance"
+  ],
+  "scope": "Every owned downloaded tar member SHA-256, size and name; no extraction or model inference",
+  "members_verified": 16,
+  "uncompressed_bytes": 1915791,
+  "archive_sha256": "d389a248c3f4bfef0e3e4532c01578b1478f81b5a27537cc03c4049aaa9889d0",
+  "archive_bytes": 48312,
+  "ended_ns": 1791130862260795119
+}

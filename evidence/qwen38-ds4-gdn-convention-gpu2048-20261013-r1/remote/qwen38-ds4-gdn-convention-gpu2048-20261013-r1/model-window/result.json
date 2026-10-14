@@ -1,0 +1,139 @@
+{
+  "supervisor": {
+    "pid": 912649,
+    "start_ticks": 53310825,
+    "group": 912649,
+    "parent": 912648,
+    "state": "R"
+  },
+  "started_ns": 1791915997432907388,
+  "argv": [
+    "bash",
+    "/evidence/benchmark.sh"
+  ],
+  "image": "sha256:05620ace4085baa58e1e4049cd6e9512c5c54959d32744019766672a5d2c824a",
+  "gpu": true,
+  "memory_budget_mib": 110000,
+  "environment": {
+    "LC_ALL": "C",
+    "HF_HUB_OFFLINE": "1"
+  },
+  "mounts": [
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/qwen38-ds4-gdn-convention-gpu2048-20261013-r1",
+      "/src",
+      false
+    ],
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/qwen38-ds4-gdn-convention-gpu2048-20261013-r1",
+      "/build",
+      false
+    ],
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/qwen38-ds4-shared-vector2048-20261013-r1",
+      "/control",
+      false
+    ],
+    [
+      "/home/paperboy/ds4-launcher/models/gguf",
+      "/model",
+      false
+    ],
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/qwen38-ds4-gdn-convention-gpu2048-20261013-r1",
+      "/evidence",
+      true
+    ]
+  ],
+  "thermal_profile": "fan-controller-firmware-margin-v1",
+  "exit_code": 0,
+  "errors": [],
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "container": "a199d24b47c9f9083eb08c76a015eebc18b2a0f9b84aecb97474cad0efe29e6c",
+  "child": {
+    "pid": 916639,
+    "start_ticks": 53318351,
+    "group": 916639,
+    "parent": 916616,
+    "state": "S"
+  },
+  "state_after": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "2026-10-13T18:26:37.681529925Z",
+    "FinishedAt": "2026-10-13T18:30:16.384960985Z"
+  },
+  "container_exit_code": 0,
+  "owned_processes": [
+    {
+      "pid": 916639,
+      "start_ticks": 53318351,
+      "group": 916639,
+      "parent": 916616,
+      "state": "S"
+    },
+    {
+      "pid": 916732,
+      "start_ticks": 53318366,
+      "group": 916639,
+      "parent": 916639,
+      "state": "S"
+    },
+    {
+      "pid": 916733,
+      "start_ticks": 53318366,
+      "group": 916733,
+      "parent": 916732,
+      "state": "S"
+    },
+    {
+      "pid": 916734,
+      "start_ticks": 53318366,
+      "group": 916733,
+      "parent": 916733,
+      "state": "R"
+    },
+    {
+      "pid": 916766,
+      "start_ticks": 53318406,
+      "group": 916639,
+      "parent": 916639,
+      "state": "D"
+    },
+    {
+      "pid": 919293,
+      "start_ticks": 53323909,
+      "group": 916639,
+      "parent": 916639,
+      "state": "R"
+    },
+    {
+      "pid": 921610,
+      "start_ticks": 53329560,
+      "group": 916639,
+      "parent": 916639,
+      "state": "R"
+    },
+    {
+      "pid": 923901,
+      "start_ticks": 53335103,
+      "group": 916639,
+      "parent": 916639,
+      "state": "R"
+    }
+  ],
+  "container_removed": true,
+  "ended_ns": 1791916217086667090,
+  "signals": []
+}

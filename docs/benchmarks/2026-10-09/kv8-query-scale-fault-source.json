@@ -1,0 +1,23 @@
+{
+  "schema": "synapse-lie.kv8-query-scale-fault-source.v1",
+  "date": "2026-10-09",
+  "scope": "Source-only selected quantized attention fault admission; no compiler, GPU, model, or throughput qualification",
+  "original_source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "native_base_commit": "122345b6",
+  "file": "kernels/cuda/attention.cu",
+  "before_sha256": "3ac6465899b033eb27f1ee66c774e358405b68d008614247a2e0d8f707d6b3e1",
+  "after_sha256": "137ff396a5a83c8de067b4ab5a9b9e05719e9d6199eb998e3d9f4030f3db10aa",
+  "change": "Carry the query nonfinite predicate into the first quantized tile's existing combined K/V scale collective; later tiles do not repeat the query predicate",
+  "source_reasoning": {
+    "active_chunk_has_first_tile": "chunk_row returns when start >= n; otherwise min(n-start,512) >= 1 and tiles >= 1",
+    "query_first_use": "The first QK MMA follows quantized_operands and its collective fault check",
+    "separate_shared_regions": "KV8 Q occupies the existing upper shared region while scale staging uses the existing lower region",
+    "preserved_paths": "Nonquantized BF16 and legacy paths retain their early query fault check; selected quantized numerical body is unchanged"
+  },
+  "predicted_source_effect": "One fewer collective fault check per active quantized attention chunk",
+  "cuda_compiled": false,
+  "gpu_fault_equivalence_tested": false,
+  "model_output_tested": false,
+  "performance_measured": false,
+  "no_future_gpu_grant_inferred": true
+}

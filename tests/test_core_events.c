@@ -2,6 +2,7 @@
 /* Headless semantic lifecycle/parser contracts; fixtures only, NOT-INFERENCE.
  */
 #include "../src/output_json.h"
+#include "../src/core_input.h"
 #include "fake_executor.h"
 #include "lie/events.h"
 #include "lie/output.h"
@@ -287,6 +288,71 @@ static void incremental_prefixes(void) {
     lie_output_turn_clear(&validated);
   }
 }
+static void required_dispatch(lie_core *c) {
+  const char *schema = "{\"type\":\"object\",\"properties\":{\"path\":{\"type\":\"string\"}},\"required\":[\"path\"]}";
+  lie_chat_tool tools[] = {{"other","Other",schema,"{}"},{"read","Read",schema,"{}"}};
+  lie_chat_message m = {LIE_CHAT_USER,"normal",6};
+  for (unsigned named = 0; named < 2; ++named) {
+    lie_core_request r;lie_core_request_init(&r);
+    r.chat.messages=&m;r.chat.count=1;r.chat.tools=tools;r.chat.tool_count=2;
+    r.tool_choice=named ? LIE_TOOLS_NAMED : LIE_TOOLS_REQUIRED;
+    r.named_tool=named ? "read" : NULL;r.max_tokens=256;
+    fake_constraints before=fake_constraints_snapshot();
+    lie_job *job=NULL;assert(lie_core_submit(c,&r,&job)==LIE_OK);
+    unsigned calls=0;
+    for (;;) {
+      lie_event e=next(job);
+      if(e.kind==LIE_EVENT_TURN_END){assert(e.reason==LIE_TURN_TOOL_CALLS&&calls==1);break;}
+      if(e.kind==LIE_EVENT_TOOL_CALL){
+        ++calls;assert(!strcmp(e.call->name,"read"));
+        assert(!strcmp(e.call->arguments_json,"{\"path\":\"fixture.txt\"}"));
+      }
+      release(job,e);
+    }
+    lie_job_release(job);
+    fake_constraints after=fake_constraints_snapshot();
+    assert(after.calls==before.calls+1 && after.required && after.tools==(named?1u:2u));
+    assert(!strcmp(after.first_name,named?"read":"other"));
+  }
+}
+static void unrepresentable_schema_admission(lie_core *c) {
+  const char *bad[] = {
+    "{\"type\":\"object\",\"properties\":{\"x\":{\"const\":\"\\u0000\"}}}",
+    "{\"type\":\"object\",\"properties\":{\"x\\u0000y\":{\"type\":\"string\"}}}",
+    "{\"$defs\":{\"x\":{\"enum\":[\"a\",\"b\\u0000c\"]}},\"$ref\":\"#/$defs/x\"}"
+  };
+  lie_chat_message m = {LIE_CHAT_USER, "normal", 6};
+  lie_chat_tool tool = {"read", "Read", NULL, "{\"function\":{\"strict\":true}}"};
+  fake_calls before = fake_calls_snapshot();
+  fake_constraints constrained = fake_constraints_snapshot();
+  for (unsigned as_tool = 0; as_tool < 2; ++as_tool)
+    for (size_t i = 0; i < sizeof(bad)/sizeof(*bad); ++i) {
+      lie_core_request r; lie_core_request_init(&r);
+      r.chat.messages = &m; r.chat.count = 1;
+      if (as_tool) {
+        tool.parameters_json = bad[i];
+        r.chat.tools = &tool; r.chat.tool_count = 1;
+        r.tool_choice = LIE_TOOLS_REQUIRED;
+      } else {
+        r.format = LIE_FORMAT_JSON_SCHEMA; r.strict = true; r.schema_json = bad[i];
+      }
+      lie_core_request copy; memset(&copy, 0xa5, sizeof(copy));
+      lie_core_request saved = copy; void *storage = NULL; size_t bytes = 77;
+      assert(!lie_core_input_copy_sized(&r, &copy, &storage, &bytes));
+      assert(!memcmp(&saved, &copy, sizeof(copy)) && !storage && bytes == 77);
+      lie_job *job = NULL; assert(lie_core_submit(c, &r, &job) == 3 && !job);
+      /* A literal backslash spelling is ordinary text, not a decoded NUL. */
+      const char *literal = "{\"type\":\"object\",\"properties\":{\"x\":{\"const\":\"\\\\u0000\"}}}";
+      if (as_tool) tool.parameters_json = literal;
+      else r.schema_json = literal;
+      assert(lie_core_input_copy_sized(&r, &copy, &storage, &bytes));
+      assert(storage && bytes); free(storage);
+    }
+  fake_calls after = fake_calls_snapshot();
+  assert(before.prefill == after.prefill && before.decode == after.decode &&
+         before.text == after.text && before.create == after.create);
+  assert(fake_constraints_snapshot().calls == constrained.calls);
+}
 static void family(const char *predictor) {
   lie_core_options o = {.model_path = ":fixture:",
                         .context = 1024,
@@ -295,6 +361,8 @@ static void family(const char *predictor) {
                         .mtp_model_path = predictor};
   lie_core *c = lie_core_create(&o);
   assert(c);
+  state(c, LIE_READY);
+  unrepresentable_schema_admission(c);
   state(c, LIE_READY);
   consume(submit(c, "normal", false, 32, LIE_TOOLS_AUTO), LIE_TURN_STOP, 0,
           false);
@@ -311,8 +379,14 @@ static void family(const char *predictor) {
           false);
   consume(submit(c, "TOOL", true, 512, LIE_TOOLS_NONE), LIE_TURN_ERROR, 0,
           false);
-  consume(submit(c, "normal", true, 32, LIE_TOOLS_REQUIRED), LIE_TURN_ERROR, 0,
+  /* The faulty provider deliberately bypasses the configured required grammar.
+   * Keep testing final validation independently of the real sampler mask. */
+  fake_constraints before = fake_constraints_snapshot();
+  consume(submit(c, "TOOL-ABSENT", true, 32, LIE_TOOLS_REQUIRED), LIE_TURN_ERROR, 0,
           false);
+  fake_constraints after = fake_constraints_snapshot();
+  assert(after.calls == before.calls + 1 && after.required && after.tools == 1 &&
+    !strcmp(after.first_name, "read"));
   consume(submit(c, "TOOL", true, 512, LIE_TOOLS_AUTO), LIE_TURN_CANCELLED, 0,
           true);
   consume(submit(c, "TOOL-TWICE", true, 512, LIE_TOOLS_AUTO),
@@ -322,6 +396,7 @@ static void family(const char *predictor) {
   lie_core_info info;
   lie_core_snapshot(c, &info);
   assert(info.output_validation_errors == 8);
+  required_dispatch(c);
   /* Hold a provisional argument loan while another row completes. */
   lie_job *tool_job = submit(c, "TOOL", true, 512, LIE_TOOLS_AUTO);
   lie_event argument;

@@ -79,6 +79,7 @@ struct server {
   uint64_t request_counter, inference_timeout_ns;
   unsigned max_active;
   bool steering_enabled;
+  int debug_request_fd; /* Explicit private artifact directory; -1 disables. */
 };
 /* The request holds job/record/choice references; delivery owns only the
  * borrowed event ticket. These inline adapters add no per-token dispatch. */

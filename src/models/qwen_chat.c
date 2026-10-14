@@ -18,6 +18,14 @@ static const char guide[]=
     "<tool_call>{\"name\":\"function_name\",\"arguments\":{...}}</tool_call>. "
     "This replaces the XML function and parameter blocks described above. "
     "Arguments must satisfy the selected function's schema.";
+const lie_tool_syntax *lie_qwen_tool_syntax(void) {
+    static const lie_tool_syntax syntax = {
+        LIE_TOOL_SYNTAX_ABI, sizeof(lie_tool_syntax), "<tool_call>", "</tool_call>",
+        "\n<function=", ">\n", "</function>\n",
+        "<parameter=", ">\n", "\n</parameter>\n", "</parameter>"
+    };
+    return &syntax;
+}
 static const char low_reasoning_instruction[] =
     "Reasoning effort is set to low. Keep your thinking brief and focused, "
     "moving directly to the conclusion without unnecessary elaboration.";
@@ -51,7 +59,10 @@ static const char *const wide_space[]={
     "\xe2\x80\xa9","\xe2\x80\xaf","\xe2\x81\x9f","\xe3\x80\x80"
 };
 typedef struct {const char *p;size_t n;} span;
-typedef struct {char *p;size_t n,limit;bool valid;} sink;
+typedef struct {
+    char *p;size_t n,limit;bool valid;
+    lie_prompt_span *spans;size_t span_count,span_capacity;
+} sink;
 static bool ascii_space(unsigned char c){return (c>=9&&c<=13)||(c>=0x1c&&c<=0x20);}
 static span strip(span s){
     for(;;){
@@ -83,6 +94,17 @@ static void put(sink *s,const char *p,size_t n){
     s->n+=n;
 }
 static void text(sink *s,const char *p){put(s,p,strlen(p));}
+static void content_end(sink *s,size_t start){
+    if(!s->valid||s->n==start)return;
+    if(s->spans){
+        if(s->span_count>=s->span_capacity){s->valid=false;return;}
+        s->spans[s->span_count]=(lie_prompt_span){start,s->n-start};
+    }
+    ++s->span_count;
+}
+static void content(sink *s,const char *p,size_t n){
+    const size_t start=s->n;put(s,p,n);content_end(s,start);
+}
 static void spacing(sink *s,const char *p){
     bool quoted=false,escaped=false;
     for(;*p;++p){put(s,p,1);
@@ -141,7 +163,7 @@ static lie_status refuse(lie_error *e,lie_status rc,const char *message){
     return rc;
 }
 static lie_status validate(const lie_chat_template *in,size_t order[LIE_CHAT_MAX_MESSAGES],
-                            bool *guided,size_t *estimate,lie_error *e){
+                            lie_tool_format preference,bool *guided,size_t *estimate,lie_error *e){
   if (!in || !in->messages || !in->count || in->count > LIE_CHAT_MAX_MESSAGES ||
       in->tool_count > LIE_CHAT_MAX_TOOLS || (in->tool_count && !in->tools) ||
       in->reasoning.mode > LIE_THINKING_ON ||
@@ -196,26 +218,20 @@ static lie_status validate(const lie_chat_template *in,size_t order[LIE_CHAT_MAX
          !*in->details[i].tool_call_id))
       return refuse(e, LIE_INVALID, "invalid tool-result correlation");
   }
-    if(!lie_chat_tool_result_order(in,order,LIE_CHAT_MAX_MESSAGES))
+    if(!lie_chat_render_order(in,LIE_CHAT_ORDER_LEADING_SYSTEM,order,LIE_CHAT_MAX_MESSAGES))
         return refuse(e,LIE_INVALID,"invalid tool-result correlation");
     for(size_t i=0;i<in->tool_count;++i){const lie_chat_tool *t=&in->tools[i];
         if(!string_bound(t->name,&total)||!string_bound(t->description,&total)||
            !string_bound(t->parameters_json,&total)||!string_bound(t->definition_json,&total))
             return refuse(e,LIE_INVALID,"invalid/bounded tool definition");
         *estimate+=strlen(t->name)+strlen(t->description)+strlen(t->parameters_json)+2*strlen(t->definition_json)+96;
-        if(*t->definition_json){
-            lie_json_value *v=NULL;
-            lie_json_value_status rc=lie_json_value_parse(t->definition_json,strlen(t->definition_json),NULL,NULL,&v,NULL,NULL);
-            if(rc!=LIE_JSON_VALUE_OK)return refuse(e,rc==LIE_JSON_VALUE_RESOURCE?LIE_RESOURCE_LIMIT:LIE_INVALID,"invalid constrained tool definition");
-            const lie_json_value *function=lie_json_value_find(v,"function",8);
-            const lie_json_value *strict=lie_json_value_find(function,"strict",6);
-            bool invalid=strict&&lie_json_value_type(strict)!=LIE_JSON_VALUE_NULL&&lie_json_value_type(strict)!=LIE_JSON_VALUE_BOOL;
-            if(strict&&lie_json_value_type(strict)==LIE_JSON_VALUE_BOOL)*guided|=lie_json_value_boolean(strict,false);
-            lie_json_value_release(v);
-            if(invalid)return refuse(e,LIE_INVALID,"invalid constrained tool definition");
-        }
     }
-    if(*guided)*estimate+=sizeof(guide)-1+(in->messages[0].role==LIE_CHAT_SYSTEM?2:32);
+    lie_tool_format_plan plan;lie_tool_format_plan_init(&plan);
+    lie_status status=lie_tool_format_select(in->tools,in->tool_count,in->require_tool_call,
+        lie_qwen_tool_syntax(),preference,&plan,e);
+    if(status!=LIE_OK)return status;
+    *guided=plan.constrained&&plan.format==LIE_TOOL_FORMAT_JSON;
+    if(*guided)*estimate+=sizeof(guide)-1+(in->messages[order[0]].role==LIE_CHAT_SYSTEM?2:32);
     return LIE_OK;
 }
 static void tools(sink *s,const lie_chat_template *in){
@@ -223,10 +239,12 @@ static void tools(sink *s,const lie_chat_template *in){
     text(s,"# Tools\n\nYou have access to the following functions:\n\n<tools>");
     for(size_t i=0;i<in->tool_count;++i){const lie_chat_tool *t=&in->tools[i];
         text(s,"\n");
-        if(*t->definition_json){spacing(s,t->definition_json);continue;}
+        const size_t start=s->n;
+        if(*t->definition_json){spacing(s,t->definition_json);content_end(s,start);continue;}
         text(s,"{\"type\": \"function\", \"function\": {\"name\": ");json_string(s,t->name);
         text(s,", \"description\": ");json_string(s,t->description);
         text(s,", \"parameters\": ");spacing(s,*t->parameters_json?t->parameters_json:"{}");text(s,"}}");
+        content_end(s,start);
     }
     text(s,tool_suffix);
     if(in->require_tool_call)text(s,"\n\nYou must call at least one available function. Do not answer the user directly.");
@@ -276,19 +294,19 @@ static bool render(sink *s,const lie_chat_template *in,const size_t *order,bool 
       if (*instruction && in->tool_count)
         text(s, "\n\n");
       tools(s, in);
-      bool content = false;
+      bool has_content = false;
       if (guided && first == 0) {
         if (in->tool_count || *instruction)
           text(s, "\n\n");
         text(s, guide);
-        content = true;
+        has_content = true;
       }
       for (size_t i = 0; i < first; ++i) {
         const lie_chat_message *m = &in->messages[order[i]];
         span c = strip((span){m->content, m->bytes});
         if (!c.n && !(guided && i == 0))
           continue;
-        if (content)
+        if (has_content)
           text(s, "\n");
         else if (in->tool_count || *instruction)
           text(s, "\n\n");
@@ -297,13 +315,13 @@ static bool render(sink *s,const lie_chat_template *in,const size_t *order,bool 
            * inside the prompt; only its original leading space strips. */
           span head = strip((span){m->content, m->bytes});
           if (head.n)
-            put(s, head.p, m->bytes - (size_t)(head.p - m->content));
+            content(s, head.p, m->bytes - (size_t)(head.p - m->content));
           if (head.n)
             text(s, "\n\n");
           text(s, guide);
         } else
-          put(s, c.p, c.n);
-        content = true;
+          content(s, c.p, c.n);
+        has_content = true;
       }
       text(s, "<|im_end|>\n");
     }
@@ -312,7 +330,7 @@ static bool render(sink *s,const lie_chat_template *in,const size_t *order,bool 
         if(m->role==LIE_CHAT_SYSTEM)return false;
         if(m->role==LIE_CHAT_TOOL){text(s,"<|im_start|>user\n");
             do {m=&in->messages[order[i]];c=strip((span){m->content,m->bytes});
-                text(s,"<tool_response>\n");put(s,c.p,c.n);text(s,"\n</tool_response>");++i;
+                text(s,"<tool_response>\n");content(s,c.p,c.n);text(s,"\n</tool_response>");++i;
                 if(i<in->count&&in->messages[order[i]].role==LIE_CHAT_TOOL)text(s,"\n");
             }while(i<in->count&&in->messages[order[i]].role==LIE_CHAT_TOOL);
             --i;text(s,"<|im_end|>\n");continue;
@@ -322,38 +340,68 @@ static bool render(sink *s,const lie_chat_template *in,const size_t *order,bool 
         const lie_chat_details *d=in->details?&in->details[order[i]]:NULL;
         if (m->role == LIE_CHAT_ASSISTANT &&
             (!in->reasoning.discard_history || i > last_user)) {
-          text(s, "<think>\n");
+          text(s, lie_qwen_reasoning_format()->open_text);
           if (d && d->reasoning_content) {
             span thought = strip(
                 (span){d->reasoning_content, strlen(d->reasoning_content)});
-            put(s, thought.p, thought.n);
+            content(s, thought.p, thought.n);
           }
-          text(s, "\n</think>\n\n");
+          text(s, lie_qwen_reasoning_close_text());
         }
-        put(s, c.p, c.n);
+        content(s, c.p, c.n);
         if(m->role==LIE_CHAT_ASSISTANT&&d&&d->call_count){if(c.n)text(s,"\n\n");calls(s,d);}
         text(s,"<|im_end|>\n");
     }
-    text(s, thinking ? "<|im_start|>assistant\n<think>\n"
-                     : "<|im_start|>assistant\n<think>\n\n</think>\n\n");
+    text(s, "<|im_start|>assistant\n");
+    text(s, lie_qwen_reasoning_format()->open_text);
+    if (!thinking)
+      text(s, lie_qwen_reasoning_close_text());
     return s->valid;
 }
 void lie_qwen_chat_options_init(lie_qwen_chat_options *o){
-    if(o)*o=(lie_qwen_chat_options){LIE_QWEN_CHAT_ABI,sizeof(*o),4096};
+    if(o)*o=(lie_qwen_chat_options){LIE_QWEN_CHAT_ABI,sizeof(*o),4096,LIE_TOOL_FORMAT_AUTO};
+}
+const char *lie_qwen_reasoning_close_text(void) {
+    return lie_qwen_reasoning_format()->close_text;
+}
+const lie_reasoning_format *lie_qwen_reasoning_format(void) {
+    static const lie_reasoning_format format = {
+        .abi_version = LIE_REASONING_FORMAT_ABI, .struct_bytes = sizeof(format),
+        .supported = 1, .open_text = "<think>\n", .close_marker = "</think>",
+        .close_text = "\n</think>\n\n"};
+    return &format;
+}
+static lie_status render_output(const lie_chat_template *in,const lie_qwen_chat_options *o,
+    char *output,size_t capacity,size_t *required,lie_prompt_span *spans,
+    size_t span_capacity,size_t *span_required,lie_error *e){
+    if(!o||o->abi_version!=LIE_QWEN_CHAT_ABI||o->struct_bytes!=sizeof(*o)||!o->context_tokens||
+       o->context_tokens>LIE_CONTEXT_LIMIT||!required||(!output&&capacity)||
+       (!spans&&span_capacity))
+        return refuse(e,LIE_INVALID,"invalid Qwen rendering configuration/output");
+    size_t order[LIE_CHAT_MAX_MESSAGES],estimate=0;bool guided=false;
+    lie_status rc=validate(in,order,o->tool_format,&guided,&estimate,e);if(rc!=LIE_OK)return rc;
+    size_t bound=(size_t)o->context_tokens*128u;if(bound<1024u*1024u)bound=1024u*1024u;
+    if(estimate>bound||estimate>INT32_MAX)return refuse(e,LIE_INVALID,"rendered prompt estimated length exceeds maximum bound");
+    sink measure={.limit=bound,.valid=true};
+    if(!render(&measure,in,order,guided))return refuse(e,LIE_INVALID,"invalid Qwen message order or rendered prompt bound");
+    if(span_required&&measure.span_count>LIE_PROMPT_MAX_SPANS)
+        return refuse(e,LIE_RESOURCE_LIMIT,"chat content span limit exceeded");
+    if(measure.n>=capacity||(span_required&&measure.span_count>span_capacity)){
+        *required=measure.n;if(span_required)*span_required=measure.span_count;
+        return refuse(e,LIE_BUFFER_SMALL,"chat rendering buffer too small");}
+    sink write={.p=output,.limit=measure.n,.valid=true,.spans=spans,.span_capacity=span_capacity};
+    if(!render(&write,in,order,guided)||write.n!=measure.n)return refuse(e,LIE_INVALID,"chat inputs changed during rendering");
+    output[write.n]=0;*required=write.n;if(span_required)*span_required=write.span_count;
+    if(e)e->message[0]=0;
+    return LIE_OK;
 }
 lie_status lie_qwen_chat_render(const lie_chat_template *in,const lie_qwen_chat_options *o,
     char *output,size_t capacity,size_t *required,lie_error *e){
-    if(!o||o->abi_version!=LIE_QWEN_CHAT_ABI||o->struct_bytes!=sizeof(*o)||!o->context_tokens||
-       o->context_tokens>LIE_CONTEXT_LIMIT||!required||(!output&&capacity))
-        return refuse(e,LIE_INVALID,"invalid Qwen rendering configuration/output");
-    size_t order[LIE_CHAT_MAX_MESSAGES],estimate=0;bool guided=false;
-    lie_status rc=validate(in,order,&guided,&estimate,e);if(rc!=LIE_OK)return rc;
-    size_t bound=(size_t)o->context_tokens*128u;if(bound<1024u*1024u)bound=1024u*1024u;
-    if(estimate>bound||estimate>INT32_MAX)return refuse(e,LIE_INVALID,"rendered prompt estimated length exceeds maximum bound");
-    sink measure={NULL,0,bound,true};
-    if(!render(&measure,in,order,guided))return refuse(e,LIE_INVALID,"invalid Qwen message order or rendered prompt bound");
-    if(measure.n>=capacity){*required=measure.n;return refuse(e,LIE_BUFFER_SMALL,"chat rendering buffer too small");}
-    sink write={output,0,measure.n,true};
-    if(!render(&write,in,order,guided)||write.n!=measure.n)return refuse(e,LIE_INVALID,"chat inputs changed during rendering");
-    output[write.n]=0;*required=write.n;if(e)e->message[0]=0;return LIE_OK;
+    return render_output(in,o,output,capacity,required,NULL,0,NULL,e);
+}
+lie_status lie_qwen_chat_render_spans(const lie_chat_template *in,const lie_qwen_chat_options *o,
+    char *output,size_t capacity,size_t *required,lie_prompt_span *spans,
+    size_t span_capacity,size_t *span_required,lie_error *e){
+    if(!span_required)return refuse(e,LIE_INVALID,"missing chat span count");
+    return render_output(in,o,output,capacity,required,spans,span_capacity,span_required,e);
 }

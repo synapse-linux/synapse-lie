@@ -1,0 +1,1516 @@
+{
+  "schema": 1,
+  "scope": "C17 accepted-prefix/event ownership, CPU original metadata and actual CUDA SDK linking only",
+  "preceding_checkpoint": "bc19ad9",
+  "preceding_receipt": {
+    "path": "docs/benchmarks/2026-10-05/pending-owner/qualification.json",
+    "sha256": "5b53d3e9d97c0978bbe21001185d1dd06522448a6202cacbf86889a935aedb9c"
+  },
+  "source_sha256": {
+    "CMakeLists.txt": "6cf5b5ec537680d70ce420348ebeaf98ba94f917196397081660d3adbabf3a79",
+    "include/lie/pending_rows.h": "94a9c97618bc7aef42d9cf767805e00693d3f25dca29cfb592ad274d80338e97",
+    "src/pending_rows.c": "5fa1366790962d58b70966d434068f7ee42e3330a4febecf69ffe8c74c9c20ad",
+    "tests/test_pending_rows.c": "1d1392deac6e9fe668e5041f2366dfdc3db12417b94669395e79158f78863356",
+    "include/lie/cuda_gdn_pending.h": "3c190908d69dd03db9c7c041376b7a4a3662321e9ede368d87caca6de534f7b8",
+    "src/cuda_gdn_pending.c": "a7623b4c73d6769233dd35221c7bf373750a2329d7ed06f62e5364de24fbdfc9",
+    "tests/test_gdn_pending.c": "360dc87ca0a1a385c422247c21b03c2a855e43382564f1b12e6a1dc9e49ccb45",
+    "include/lie/cuda_gdn_cycle.h": "b4a8d6f05d935e99cd7aa036026894e115b129276c5e5888657346203e62475a",
+    "src/cuda_gdn_cycle_internal.h": "b4074114da28908c7c3b99188de9904c6188ec213f8552ac91075e8b3d1e11a2",
+    "src/cuda_gdn_cycle_contract.c": "2d4ea02d15e38e768fd2ef1d924001a5501e4f82f3aa33888ca4718ef8a8c3d8",
+    "src/cuda_gdn_cycle.c": "f8125f157bd7f6c4705bb5b508a7894fff37da32054825d11f827904e82f18c3",
+    "tests/cuda_gdn_cycle_stub/cuda_runtime_api.h": "4bb7b87f385543463c843480fdb6459ff18bd7f40129265b9509e482c960be07",
+    "tests/test_gdn_cycle.c": "c370cb2ac07dedd13ed8c1c5e63b18c63d71bda41da6057e498bf456ff57930f",
+    "src/cuda_gdn_round.c": "41cebaa2b68e46db0fd9d78497a482dc347b5507762b1ccf9df4149bb65bcc22",
+    "src/cuda_gdn_io_contract.c": "1eec2cb14be6308ed8f2f22826a40634e9d5ed9182d21097cf44e2bae4a97b0f",
+    "src/cuda_gdn_tree_contract.c": "bc4e80c62e96a6fb75a234ab1e4c2cd29ebd5d5323b24ea569af5a818982ace3",
+    "src/cuda_gdn_tables.c": "1ac12ea1c61f11d3d7474f79a5d1074497d502ac570601bca75751e0188852d7",
+    "tools/tensorfold-v061/check-pending-owner.py": "3ac691dff84a4ec990ea64097d121e7954ff2de8000a9bcaf8ead21b7bccb8e2",
+    "tools/tensorfold-v061/check-gdn-tables.py": "c3ceecffdc2946291a94287268b17948a3784ed1aa193462c753c04dbf6a84de",
+    "tools/tensorfold-v061/run-gdn-cycle-build.py": "2f2ed2837a0f70dcf7e093e6112a324dfba3a1b80f0658a1b29f3b8177de37fb",
+    "include/lie/cuda_gdn_io.h": "6f5d7b6ebf1cb38adc10c3b75c7ca113ea39d414be05d301ec4cbfd8de2ff5a0",
+    "include/lie/cuda_gdn_tree.h": "98cdd65cb45b694e652eea396a5101145c9c69b4c9d7c110dab2de3189b5bf08",
+    "include/lie/cuda_gdn_round.h": "034b8ab1c255ddd4e830d333196cefbc452dc7b6502530e5ac2c518fa34620ef",
+    "include/lie/cuda_gdn_tables.h": "751c6c09721d4ec4a25fb95c3c06784b4381a872f2527dd52dbf0bfab1495786",
+    "tests/test_gdn_io_round.c": "953e32d350977e9adb7120e506de1afd4cb2a43914493dbd9d1b147f8e1c5c03",
+    "tests/test_gdn_tables.c": "84b475b82af49cc1f972e980876c66885efc341024f580ed26e1b73118ff2d37"
+  },
+  "host": {
+    "scope": "CPU metadata/lifetimes and CUDA event simulator; no GPU/model/performance proof",
+    "started_ns": 1791177318485542947,
+    "source_sha256": {
+      "CMakeLists.txt": "6cf5b5ec537680d70ce420348ebeaf98ba94f917196397081660d3adbabf3a79",
+      "include/lie/pending_rows.h": "94a9c97618bc7aef42d9cf767805e00693d3f25dca29cfb592ad274d80338e97",
+      "src/pending_rows.c": "5fa1366790962d58b70966d434068f7ee42e3330a4febecf69ffe8c74c9c20ad",
+      "tests/test_pending_rows.c": "1d1392deac6e9fe668e5041f2366dfdc3db12417b94669395e79158f78863356",
+      "include/lie/cuda_gdn_pending.h": "3c190908d69dd03db9c7c041376b7a4a3662321e9ede368d87caca6de534f7b8",
+      "src/cuda_gdn_pending.c": "a7623b4c73d6769233dd35221c7bf373750a2329d7ed06f62e5364de24fbdfc9",
+      "tests/test_gdn_pending.c": "360dc87ca0a1a385c422247c21b03c2a855e43382564f1b12e6a1dc9e49ccb45",
+      "include/lie/cuda_gdn_cycle.h": "b4a8d6f05d935e99cd7aa036026894e115b129276c5e5888657346203e62475a",
+      "src/cuda_gdn_cycle_internal.h": "b4074114da28908c7c3b99188de9904c6188ec213f8552ac91075e8b3d1e11a2",
+      "src/cuda_gdn_cycle_contract.c": "2d4ea02d15e38e768fd2ef1d924001a5501e4f82f3aa33888ca4718ef8a8c3d8",
+      "src/cuda_gdn_cycle.c": "f8125f157bd7f6c4705bb5b508a7894fff37da32054825d11f827904e82f18c3",
+      "tests/cuda_gdn_cycle_stub/cuda_runtime_api.h": "4bb7b87f385543463c843480fdb6459ff18bd7f40129265b9509e482c960be07",
+      "tests/test_gdn_cycle.c": "c370cb2ac07dedd13ed8c1c5e63b18c63d71bda41da6057e498bf456ff57930f",
+      "src/cuda_gdn_round.c": "41cebaa2b68e46db0fd9d78497a482dc347b5507762b1ccf9df4149bb65bcc22",
+      "src/cuda_gdn_io_contract.c": "1eec2cb14be6308ed8f2f22826a40634e9d5ed9182d21097cf44e2bae4a97b0f",
+      "src/cuda_gdn_tree_contract.c": "bc4e80c62e96a6fb75a234ab1e4c2cd29ebd5d5323b24ea569af5a818982ace3",
+      "src/cuda_gdn_tables.c": "1ac12ea1c61f11d3d7474f79a5d1074497d502ac570601bca75751e0188852d7"
+    },
+    "strict_commands": [
+      {
+        "label": "strict-c17",
+        "argv": [
+          "cc",
+          "-std=c17",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/include",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/src",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tests/cuda_gdn_cycle_stub",
+          "-fsyntax-only",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/src/pending_rows.c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tests/test_pending_rows.c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/src/cuda_gdn_cycle.c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/src/cuda_gdn_cycle_contract.c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tests/test_gdn_cycle.c"
+        ],
+        "exit_code": 0
+      },
+      {
+        "label": "strict-cpp17-public",
+        "argv": [
+          "c++",
+          "-std=c++17",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/include",
+          "-fsyntax-only",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/pending-cycle-host-r3/public-header.cc"
+        ],
+        "exit_code": 0
+      }
+    ],
+    "profiles": [
+      {
+        "profile": "gcc-debug",
+        "commands": [
+          {
+            "label": "gcc-debug-configure",
+            "argv": [
+              "cmake",
+              "-S",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+              "-B",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/pending-cycle-r3-gcc-debug",
+              "-DLIE_CORE_ONLY=ON",
+              "-DBUILD_TESTING=ON",
+              "-DCMAKE_BUILD_TYPE=Debug",
+              "-DCMAKE_C_COMPILER=cc",
+              "-DLIE_SANITIZERS=OFF"
+            ],
+            "exit_code": 0
+          },
+          {
+            "label": "gcc-debug-build",
+            "argv": [
+              "cmake",
+              "--build",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/pending-cycle-r3-gcc-debug",
+              "--parallel",
+              "4",
+              "--target",
+              "test-pending-rows",
+              "test-gdn-pending",
+              "test-gdn-cycle",
+              "test-round",
+              "test-gdn-io-round",
+              "test-gdn-tables",
+              "lie_core"
+            ],
+            "exit_code": 0
+          },
+          {
+            "label": "gcc-debug-ctest",
+            "argv": [
+              "ctest",
+              "--test-dir",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/pending-cycle-r3-gcc-debug",
+              "--output-on-failure",
+              "--output-junit",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/pending-cycle-host-r3/gcc-debug-ctest.xml",
+              "-R",
+              "^(pending-rows-owner-cpu|gdn-pending-owner-cpu|gdn-cycle-owner-cpu|reactive-round-cpu|gdn-io-round-contract-cpu|gdn-tables-contract-cpu)$"
+            ],
+            "exit_code": 0
+          }
+        ],
+        "exit_code": 0,
+        "tests": [
+          "gdn-cycle-owner-cpu",
+          "gdn-io-round-contract-cpu",
+          "gdn-pending-owner-cpu",
+          "gdn-tables-contract-cpu",
+          "pending-rows-owner-cpu",
+          "reactive-round-cpu"
+        ],
+        "sanitizers": false,
+        "lsan": false,
+        "executables": {
+          "test-pending-rows": "6d8a4ee71f0d25d26ff81a3f522a8de96d83997b6a366c0833edaccfc23252df",
+          "test-gdn-pending": "1d761217a12466d0a931fefb81410c38586f1e0a0032f6fd9d9d2faa91240ff5",
+          "test-gdn-cycle": "f1ea6d32918aa1d98ef9c0ff782cb0c67f68ca1556ecc581e814f6576bf79d7b",
+          "test-round": "ff065b799818225d0ce5555843cd386755362caf8d32dc2f60ee68b1194a0cd9",
+          "test-gdn-io-round": "66949c99377144d98ed2fe212ab18d2f41a09fd97caefacfadaf22779405b404",
+          "test-gdn-tables": "7204c311f478a8574f9877f137975a59e753abab1e6437215cc3445f094a8499"
+        }
+      },
+      {
+        "profile": "clang-release",
+        "commands": [
+          {
+            "label": "clang-release-configure",
+            "argv": [
+              "cmake",
+              "-S",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+              "-B",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/pending-cycle-r3-clang-release",
+              "-DLIE_CORE_ONLY=ON",
+              "-DBUILD_TESTING=ON",
+              "-DCMAKE_BUILD_TYPE=Release",
+              "-DCMAKE_C_COMPILER=clang",
+              "-DLIE_SANITIZERS=OFF"
+            ],
+            "exit_code": 0
+          },
+          {
+            "label": "clang-release-build",
+            "argv": [
+              "cmake",
+              "--build",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/pending-cycle-r3-clang-release",
+              "--parallel",
+              "4",
+              "--target",
+              "test-pending-rows",
+              "test-gdn-pending",
+              "test-gdn-cycle",
+              "test-round",
+              "test-gdn-io-round",
+              "test-gdn-tables",
+              "lie_core"
+            ],
+            "exit_code": 0
+          },
+          {
+            "label": "clang-release-ctest",
+            "argv": [
+              "ctest",
+              "--test-dir",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/pending-cycle-r3-clang-release",
+              "--output-on-failure",
+              "--output-junit",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/pending-cycle-host-r3/clang-release-ctest.xml",
+              "-R",
+              "^(pending-rows-owner-cpu|gdn-pending-owner-cpu|gdn-cycle-owner-cpu|reactive-round-cpu|gdn-io-round-contract-cpu|gdn-tables-contract-cpu)$"
+            ],
+            "exit_code": 0
+          }
+        ],
+        "exit_code": 0,
+        "tests": [
+          "gdn-cycle-owner-cpu",
+          "gdn-io-round-contract-cpu",
+          "gdn-pending-owner-cpu",
+          "gdn-tables-contract-cpu",
+          "pending-rows-owner-cpu",
+          "reactive-round-cpu"
+        ],
+        "sanitizers": false,
+        "lsan": false,
+        "executables": {
+          "test-pending-rows": "b71b22ed272bf69752549d0734a189d7f71fd10d98ee453ef1e7082386342db6",
+          "test-gdn-pending": "f203a08a5f178ecd4f8e3b35d0752b1fbb1eedd63d409452afc13ae0acef9b69",
+          "test-gdn-cycle": "3bd36c5f20d32bd87dce054d2d1f171ed51d1b583b9c5978371ab7ed2396bee2",
+          "test-round": "ffd8bb235f3b83e99cad36be0fd8a9aade09ddca26d33f544e147153017955be",
+          "test-gdn-io-round": "a2aa5866b399629a2fb200956ad69b4224145ff4fb1efbfeeeefad704ae5133a",
+          "test-gdn-tables": "14ad2750058eab8ec3a3459f2c1d5e3749bd7a69b96e102050fb2ab61d757228"
+        }
+      },
+      {
+        "profile": "asan-ubsan",
+        "commands": [
+          {
+            "label": "asan-ubsan-configure",
+            "argv": [
+              "cmake",
+              "-S",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+              "-B",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/pending-cycle-r3-asan-ubsan",
+              "-DLIE_CORE_ONLY=ON",
+              "-DBUILD_TESTING=ON",
+              "-DCMAKE_BUILD_TYPE=Debug",
+              "-DCMAKE_C_COMPILER=cc",
+              "-DLIE_SANITIZERS=ON"
+            ],
+            "exit_code": 0
+          },
+          {
+            "label": "asan-ubsan-build",
+            "argv": [
+              "cmake",
+              "--build",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/pending-cycle-r3-asan-ubsan",
+              "--parallel",
+              "4",
+              "--target",
+              "test-pending-rows",
+              "test-gdn-pending",
+              "test-gdn-cycle",
+              "test-round",
+              "test-gdn-io-round",
+              "test-gdn-tables",
+              "lie_core"
+            ],
+            "exit_code": 0
+          },
+          {
+            "label": "asan-ubsan-ctest",
+            "argv": [
+              "ctest",
+              "--test-dir",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/pending-cycle-r3-asan-ubsan",
+              "--output-on-failure",
+              "--output-junit",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/pending-cycle-host-r3/asan-ubsan-ctest.xml",
+              "-R",
+              "^(pending-rows-owner-cpu|gdn-pending-owner-cpu|gdn-cycle-owner-cpu|reactive-round-cpu|gdn-io-round-contract-cpu|gdn-tables-contract-cpu)$"
+            ],
+            "exit_code": 0
+          }
+        ],
+        "exit_code": 0,
+        "tests": [
+          "gdn-cycle-owner-cpu",
+          "gdn-io-round-contract-cpu",
+          "gdn-pending-owner-cpu",
+          "gdn-tables-contract-cpu",
+          "pending-rows-owner-cpu",
+          "reactive-round-cpu"
+        ],
+        "sanitizers": true,
+        "lsan": false,
+        "executables": {
+          "test-pending-rows": "a5da329da4b10da73c4e7b08b9d01fc15f0df88c3ca028273b7b50ea647775a5",
+          "test-gdn-pending": "835aaaffc331b933b408d7591bdab7cbad95387052d6bb6ed1ed6648b3a6b85b",
+          "test-gdn-cycle": "f076f4758991216f65b97abd7255e0226fa1284ffc0e238d93baaff175ad9d1b",
+          "test-round": "58379f611bacbfbc4402710124a19ef6f0b7aa24dcc2272c0c1b3d2ee9a38267",
+          "test-gdn-io-round": "14dd29a44b300ee0501e7221be3b7dc7ec287b0ddacdf076d87417185cb750f9",
+          "test-gdn-tables": "be68bb547cff38e75a8b6f77946500dfdc85d14eea7db7e5c3267b01acd93749"
+        }
+      }
+    ],
+    "source_unchanged": true,
+    "exit_code": 0,
+    "ended_ns": 1791177320896168048
+  },
+  "original_comparison": {
+    "scope": "CPU original Tables/keep and C17 pending metadata only; no GPU/model/performance proof",
+    "started_ns": 1791176186177990918,
+    "exit_code": 0,
+    "commands": [
+      {
+        "argv": [
+          "cc",
+          "-std=c17",
+          "-O2",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror",
+          "-shared",
+          "-fPIC",
+          "-pthread",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/include",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/src/pending_rows.c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/src/cuda_gdn_pending.c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/src/cuda_gdn_tables.c",
+          "-o",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/pending-cycle-original-r1/gcc-pending.so"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "clang",
+          "-std=c17",
+          "-O2",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror",
+          "-shared",
+          "-fPIC",
+          "-pthread",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/include",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/src/pending_rows.c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/src/cuda_gdn_pending.c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/src/cuda_gdn_tables.c",
+          "-o",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/pending-cycle-original-r1/clang-pending.so"
+        ],
+        "exit_code": 0
+      }
+    ],
+    "errors": [],
+    "controls": {
+      "gcc": {
+        "sequences": [
+          {
+            "nv": 24,
+            "layers": 1,
+            "streams": 1,
+            "capacity": 2048,
+            "rounds": 128,
+            "fields": 58535,
+            "bytes": 235164,
+            "sha256": "d99b56f6e32f73f48e723e982cb0f3a98f02bf8e159474396f5bcdeece12d452",
+            "scenarios": {
+              "accepted": 113,
+              "suppressed": 8,
+              "executed_discard": 7,
+              "invalid_accept": 113
+            }
+          },
+          {
+            "nv": 24,
+            "layers": 2,
+            "streams": 3,
+            "capacity": 2048,
+            "rounds": 128,
+            "fields": 195292,
+            "bytes": 787312,
+            "sha256": "40cd7e510a819e26092caa94818eb86d71836d019e10d8f6bec5e4aa1375d833",
+            "scenarios": {
+              "accepted": 113,
+              "suppressed": 8,
+              "executed_discard": 7,
+              "invalid_accept": 113
+            }
+          },
+          {
+            "nv": 24,
+            "layers": 36,
+            "streams": 8,
+            "capacity": 2048,
+            "rounds": 128,
+            "fields": 618968,
+            "bytes": 2770784,
+            "sha256": "e647a068878a78bdf9f1c6b3a8b69e8a6e37d0de156fa8da14315a46fd0396fb",
+            "scenarios": {
+              "accepted": 113,
+              "suppressed": 8,
+              "executed_discard": 7,
+              "invalid_accept": 113
+            }
+          },
+          {
+            "nv": 24,
+            "layers": 36,
+            "streams": 1,
+            "capacity": 8192,
+            "rounds": 3,
+            "fields": 205027,
+            "bytes": 820972,
+            "sha256": "bb42a63afbd0ea57ec3a2fb44b6685d6a200c9a403d44fcb51aadd4b03ce7581",
+            "scenarios": {
+              "accepted": 3,
+              "suppressed": 0,
+              "executed_discard": 0,
+              "invalid_accept": 3
+            }
+          },
+          {
+            "nv": 24,
+            "layers": 36,
+            "streams": 1,
+            "capacity": 65536,
+            "rounds": 3,
+            "fields": 1638627,
+            "bytes": 6555372,
+            "sha256": "1b016b9adbf96ecb57ca36b5fb7585ff4917cc106e0a73930454615746f9bf44",
+            "scenarios": {
+              "accepted": 3,
+              "suppressed": 0,
+              "executed_discard": 0,
+              "invalid_accept": 3
+            }
+          },
+          {
+            "nv": 24,
+            "layers": 36,
+            "streams": 1,
+            "capacity": 131072,
+            "rounds": 3,
+            "fields": 3277027,
+            "bytes": 13108972,
+            "sha256": "718f165bec272de8f5f89e1b201db0a361ff6e745b678d7c4836c8151a330d2e",
+            "scenarios": {
+              "accepted": 3,
+              "suppressed": 0,
+              "executed_discard": 0,
+              "invalid_accept": 3
+            }
+          },
+          {
+            "nv": 48,
+            "layers": 1,
+            "streams": 1,
+            "capacity": 2048,
+            "rounds": 128,
+            "fields": 53357,
+            "bytes": 214452,
+            "sha256": "f8b3ca8b723d0d5750062eae9890dd9340e7651baedea77a8f52fc8df4669787",
+            "scenarios": {
+              "accepted": 113,
+              "suppressed": 8,
+              "executed_discard": 7,
+              "invalid_accept": 113
+            }
+          },
+          {
+            "nv": 48,
+            "layers": 2,
+            "streams": 3,
+            "capacity": 2048,
+            "rounds": 128,
+            "fields": 186688,
+            "bytes": 752896,
+            "sha256": "5b187aea737a3e095b0848e35139927a15e036a0512d04efba952e9f8947d7c9",
+            "scenarios": {
+              "accepted": 113,
+              "suppressed": 8,
+              "executed_discard": 7,
+              "invalid_accept": 113
+            }
+          },
+          {
+            "nv": 48,
+            "layers": 36,
+            "streams": 8,
+            "capacity": 2048,
+            "rounds": 128,
+            "fields": 511344,
+            "bytes": 2340288,
+            "sha256": "bca3105b3e6bc25d5ddfb5a89bec912240ab0f6318706f87be4e9b20fe3cf376",
+            "scenarios": {
+              "accepted": 113,
+              "suppressed": 8,
+              "executed_discard": 7,
+              "invalid_accept": 113
+            }
+          },
+          {
+            "nv": 48,
+            "layers": 36,
+            "streams": 1,
+            "capacity": 8192,
+            "rounds": 3,
+            "fields": 205027,
+            "bytes": 820972,
+            "sha256": "8a2ef93bc2e0edbf5765089d9f210e486ffe494d0a3c10a8b91ee14861193f24",
+            "scenarios": {
+              "accepted": 3,
+              "suppressed": 0,
+              "executed_discard": 0,
+              "invalid_accept": 3
+            }
+          },
+          {
+            "nv": 48,
+            "layers": 36,
+            "streams": 1,
+            "capacity": 65536,
+            "rounds": 3,
+            "fields": 1638627,
+            "bytes": 6555372,
+            "sha256": "f524cadc19261c20f9d896e8fdae2a91304ccaac2513dba216594016a2ffe6e5",
+            "scenarios": {
+              "accepted": 3,
+              "suppressed": 0,
+              "executed_discard": 0,
+              "invalid_accept": 3
+            }
+          },
+          {
+            "nv": 48,
+            "layers": 36,
+            "streams": 1,
+            "capacity": 131072,
+            "rounds": 3,
+            "fields": 3277027,
+            "bytes": 13108972,
+            "sha256": "be090d64299677af93914e8efe648d07e1cd3893d6b8995bdb45aae51a400d99",
+            "scenarios": {
+              "accepted": 3,
+              "suppressed": 0,
+              "executed_discard": 0,
+              "invalid_accept": 3
+            }
+          }
+        ],
+        "rounds": 786,
+        "exact_fields": 11865546,
+        "exact_bytes": 48071528,
+        "library_sha256": "23c1c7353c9ffd9fd4d3589fae307442cb5005e88976c47e78e626ca8904544a"
+      },
+      "clang": {
+        "sequences": [
+          {
+            "nv": 24,
+            "layers": 1,
+            "streams": 1,
+            "capacity": 2048,
+            "rounds": 128,
+            "fields": 58535,
+            "bytes": 235164,
+            "sha256": "d99b56f6e32f73f48e723e982cb0f3a98f02bf8e159474396f5bcdeece12d452",
+            "scenarios": {
+              "accepted": 113,
+              "suppressed": 8,
+              "executed_discard": 7,
+              "invalid_accept": 113
+            }
+          },
+          {
+            "nv": 24,
+            "layers": 2,
+            "streams": 3,
+            "capacity": 2048,
+            "rounds": 128,
+            "fields": 195292,
+            "bytes": 787312,
+            "sha256": "40cd7e510a819e26092caa94818eb86d71836d019e10d8f6bec5e4aa1375d833",
+            "scenarios": {
+              "accepted": 113,
+              "suppressed": 8,
+              "executed_discard": 7,
+              "invalid_accept": 113
+            }
+          },
+          {
+            "nv": 24,
+            "layers": 36,
+            "streams": 8,
+            "capacity": 2048,
+            "rounds": 128,
+            "fields": 618968,
+            "bytes": 2770784,
+            "sha256": "e647a068878a78bdf9f1c6b3a8b69e8a6e37d0de156fa8da14315a46fd0396fb",
+            "scenarios": {
+              "accepted": 113,
+              "suppressed": 8,
+              "executed_discard": 7,
+              "invalid_accept": 113
+            }
+          },
+          {
+            "nv": 24,
+            "layers": 36,
+            "streams": 1,
+            "capacity": 8192,
+            "rounds": 3,
+            "fields": 205027,
+            "bytes": 820972,
+            "sha256": "bb42a63afbd0ea57ec3a2fb44b6685d6a200c9a403d44fcb51aadd4b03ce7581",
+            "scenarios": {
+              "accepted": 3,
+              "suppressed": 0,
+              "executed_discard": 0,
+              "invalid_accept": 3
+            }
+          },
+          {
+            "nv": 24,
+            "layers": 36,
+            "streams": 1,
+            "capacity": 65536,
+            "rounds": 3,
+            "fields": 1638627,
+            "bytes": 6555372,
+            "sha256": "1b016b9adbf96ecb57ca36b5fb7585ff4917cc106e0a73930454615746f9bf44",
+            "scenarios": {
+              "accepted": 3,
+              "suppressed": 0,
+              "executed_discard": 0,
+              "invalid_accept": 3
+            }
+          },
+          {
+            "nv": 24,
+            "layers": 36,
+            "streams": 1,
+            "capacity": 131072,
+            "rounds": 3,
+            "fields": 3277027,
+            "bytes": 13108972,
+            "sha256": "718f165bec272de8f5f89e1b201db0a361ff6e745b678d7c4836c8151a330d2e",
+            "scenarios": {
+              "accepted": 3,
+              "suppressed": 0,
+              "executed_discard": 0,
+              "invalid_accept": 3
+            }
+          },
+          {
+            "nv": 48,
+            "layers": 1,
+            "streams": 1,
+            "capacity": 2048,
+            "rounds": 128,
+            "fields": 53357,
+            "bytes": 214452,
+            "sha256": "f8b3ca8b723d0d5750062eae9890dd9340e7651baedea77a8f52fc8df4669787",
+            "scenarios": {
+              "accepted": 113,
+              "suppressed": 8,
+              "executed_discard": 7,
+              "invalid_accept": 113
+            }
+          },
+          {
+            "nv": 48,
+            "layers": 2,
+            "streams": 3,
+            "capacity": 2048,
+            "rounds": 128,
+            "fields": 186688,
+            "bytes": 752896,
+            "sha256": "5b187aea737a3e095b0848e35139927a15e036a0512d04efba952e9f8947d7c9",
+            "scenarios": {
+              "accepted": 113,
+              "suppressed": 8,
+              "executed_discard": 7,
+              "invalid_accept": 113
+            }
+          },
+          {
+            "nv": 48,
+            "layers": 36,
+            "streams": 8,
+            "capacity": 2048,
+            "rounds": 128,
+            "fields": 511344,
+            "bytes": 2340288,
+            "sha256": "bca3105b3e6bc25d5ddfb5a89bec912240ab0f6318706f87be4e9b20fe3cf376",
+            "scenarios": {
+              "accepted": 113,
+              "suppressed": 8,
+              "executed_discard": 7,
+              "invalid_accept": 113
+            }
+          },
+          {
+            "nv": 48,
+            "layers": 36,
+            "streams": 1,
+            "capacity": 8192,
+            "rounds": 3,
+            "fields": 205027,
+            "bytes": 820972,
+            "sha256": "8a2ef93bc2e0edbf5765089d9f210e486ffe494d0a3c10a8b91ee14861193f24",
+            "scenarios": {
+              "accepted": 3,
+              "suppressed": 0,
+              "executed_discard": 0,
+              "invalid_accept": 3
+            }
+          },
+          {
+            "nv": 48,
+            "layers": 36,
+            "streams": 1,
+            "capacity": 65536,
+            "rounds": 3,
+            "fields": 1638627,
+            "bytes": 6555372,
+            "sha256": "f524cadc19261c20f9d896e8fdae2a91304ccaac2513dba216594016a2ffe6e5",
+            "scenarios": {
+              "accepted": 3,
+              "suppressed": 0,
+              "executed_discard": 0,
+              "invalid_accept": 3
+            }
+          },
+          {
+            "nv": 48,
+            "layers": 36,
+            "streams": 1,
+            "capacity": 131072,
+            "rounds": 3,
+            "fields": 3277027,
+            "bytes": 13108972,
+            "sha256": "be090d64299677af93914e8efe648d07e1cd3893d6b8995bdb45aae51a400d99",
+            "scenarios": {
+              "accepted": 3,
+              "suppressed": 0,
+              "executed_discard": 0,
+              "invalid_accept": 3
+            }
+          }
+        ],
+        "rounds": 786,
+        "exact_fields": 11865546,
+        "exact_bytes": 48071528,
+        "library_sha256": "64ed1b4bad64af80f9a504eb3281ffd229b183092d5ba71b06d0e18bbd627cd1"
+      }
+    },
+    "source_sha256": {
+      "include/lie/pending_rows.h": "94a9c97618bc7aef42d9cf767805e00693d3f25dca29cfb592ad274d80338e97",
+      "src/pending_rows.c": "5fa1366790962d58b70966d434068f7ee42e3330a4febecf69ffe8c74c9c20ad",
+      "include/lie/cuda_gdn_pending.h": "3c190908d69dd03db9c7c041376b7a4a3662321e9ede368d87caca6de534f7b8",
+      "src/cuda_gdn_pending.c": "a7623b4c73d6769233dd35221c7bf373750a2329d7ed06f62e5364de24fbdfc9",
+      "src/cuda_gdn_tables.c": "1ac12ea1c61f11d3d7474f79a5d1074497d502ac570601bca75751e0188852d7",
+      "tests/test_pending_rows.c": "1d1392deac6e9fe668e5041f2366dfdc3db12417b94669395e79158f78863356",
+      "tests/test_gdn_pending.c": "360dc87ca0a1a385c422247c21b03c2a855e43382564f1b12e6a1dc9e49ccb45",
+      "tools/tensorfold-v061/check-pending-owner.py": "3ac691dff84a4ec990ea64097d121e7954ff2de8000a9bcaf8ead21b7bccb8e2",
+      "tools/tensorfold-v061/check-gdn-tables.py": "c3ceecffdc2946291a94287268b17948a3784ed1aa193462c753c04dbf6a84de",
+      "CMakeLists.txt": "6cf5b5ec537680d70ce420348ebeaf98ba94f917196397081660d3adbabf3a79"
+    },
+    "original_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+    "original_source_sha256": {
+      "src/tensorfold/families/qwen4_exp/cuda/gdn_multi.py": "8f9721bf2510b312c475d107637e0ee3fba427205d305947a6031700367e90d4",
+      "src/tensorfold/cuda/kernels/gdn.py": "84c8cebbadd11fc676ab15757d345ec7db150033e958a37ca2e3db62457264bf"
+    },
+    "numpy_version": "2.5.3",
+    "source_unchanged": true,
+    "ended_ns": 1791176192806690242
+  },
+  "original_metadata_witnesses_unchanged": true,
+  "fixture_output": {
+    "reactive-round-cpu": "Shared C17 confirmed-window demand, capacity, empty steps, ownership and retirement PASS (CPU fixtures only)\n",
+    "pending-rows-owner-cpu": "CPU pending rows: stable cohorts, guarded discard, prefix parity, partial-fold poison and 33 refusal-preserving checks; no inference\n",
+    "gdn-pending-owner-cpu": "CPU GDN pending bridge: two geometries, retained stable-ID/prefix tables, selected layer pointers and 16 unchanged-output refusals; no inference\n",
+    "gdn-cycle-owner-cpu": "CPU GDN cycle simulator: retained banks/tables, actual C17 submission order, two event frontiers, irrevocable prefix counts and failed-drain retirement; no GPU/model inference\n",
+    "gdn-io-round-contract-cpu": "CPU GDN IO/round contracts: 32 geometries, 48 refusals; no model inference\n",
+    "gdn-tables-contract-cpu": "CPU GDN tables/keep: original chain layout, padding and 46 refusals; no inference\n"
+  },
+  "dedicated": {
+    "attempt": "native-gdn-cycle-build-r2",
+    "capsule": "0b336fabb198dee2",
+    "scope": "Private real CUDA SDK linking and ARM64 CPU lifetime/event simulators only",
+    "controller_exit_code": 0,
+    "lease": {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+      "device": 66306,
+      "inode": 35395086
+    },
+    "source_files_verified": {
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2": 23,
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/801f56ba21ff5eba": 849,
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/source": 437,
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-prefill-restore-r1/source": 441,
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/cbd628562405cd9b": 12,
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/5d28654e6f10704b": 7,
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/071816ac0e263ea3": 6,
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/7ca968784f61c0fd": 10,
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/047c6896b0b0fe7f": 10,
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/b3ef50cd69789b52": 23
+    },
+    "arms": [
+      {
+        "name": "cuda-sdk-link-build",
+        "exit_code": 0,
+        "container_removed": true,
+        "container": "36d7e499e27898299ac459e2e7d56e2b80df0b13cab8aafa093fc926a174fcce",
+        "image": "sha256:05620ace4085baa58e1e4049cd6e9512c5c54959d32744019766672a5d2c824a",
+        "gpu_visible": false
+      },
+      {
+        "name": "cpu-pending-ordinary",
+        "exit_code": 0,
+        "container_removed": true,
+        "container": "937ead0d8402550b5f0afa5679659adfd48349f0c457cd403c26472f7f35d2e8",
+        "image": "sha256:05620ace4085baa58e1e4049cd6e9512c5c54959d32744019766672a5d2c824a",
+        "gpu_visible": false
+      },
+      {
+        "name": "cpu-binding-ordinary",
+        "exit_code": 0,
+        "container_removed": true,
+        "container": "3e093953315453ead23c118e6883b45d7aeac699e8fdd90c42dacc14743b3401",
+        "image": "sha256:05620ace4085baa58e1e4049cd6e9512c5c54959d32744019766672a5d2c824a",
+        "gpu_visible": false
+      },
+      {
+        "name": "cpu-cycle-ordinary",
+        "exit_code": 0,
+        "container_removed": true,
+        "container": "b0ebbd7dedbd5b01d313c8ab7231b4bf49041daf322d86062ce81accce164ca8",
+        "image": "sha256:05620ace4085baa58e1e4049cd6e9512c5c54959d32744019766672a5d2c824a",
+        "gpu_visible": false
+      },
+      {
+        "name": "cpu-round-ordinary",
+        "exit_code": 0,
+        "container_removed": true,
+        "container": "573475e50a63fca59197d59b1e2d645e223afa17307d79c9c2bd1e40d6bed36f",
+        "image": "sha256:05620ace4085baa58e1e4049cd6e9512c5c54959d32744019766672a5d2c824a",
+        "gpu_visible": false
+      },
+      {
+        "name": "cpu-tables-ordinary",
+        "exit_code": 0,
+        "container_removed": true,
+        "container": "f1a69e81cee4c10db2ef1e91f8b222600cee9faa13966a2b1ab8bc7ed2d52cf5",
+        "image": "sha256:05620ace4085baa58e1e4049cd6e9512c5c54959d32744019766672a5d2c824a",
+        "gpu_visible": false
+      },
+      {
+        "name": "cpu-pending-asan",
+        "exit_code": 0,
+        "container_removed": true,
+        "container": "15133edb84902451e4b71820ae480c3db2a5ad408a788350099290c4edf875f4",
+        "image": "sha256:05620ace4085baa58e1e4049cd6e9512c5c54959d32744019766672a5d2c824a",
+        "gpu_visible": false
+      },
+      {
+        "name": "cpu-binding-asan",
+        "exit_code": 0,
+        "container_removed": true,
+        "container": "c9d4ea2273cc501afed3a33b50a2608cd04ecbb5fe0770aad4b4064be6d47ee5",
+        "image": "sha256:05620ace4085baa58e1e4049cd6e9512c5c54959d32744019766672a5d2c824a",
+        "gpu_visible": false
+      },
+      {
+        "name": "cpu-cycle-asan",
+        "exit_code": 0,
+        "container_removed": true,
+        "container": "8da056b3faee74ea84fd899ad1f0f03b72573c96497891abb4a2708c34ac6715",
+        "image": "sha256:05620ace4085baa58e1e4049cd6e9512c5c54959d32744019766672a5d2c824a",
+        "gpu_visible": false
+      },
+      {
+        "name": "cpu-round-asan",
+        "exit_code": 0,
+        "container_removed": true,
+        "container": "1a54eae5a2fcca4a803ed187ef7a04b49481ecf6473d15b942757ba97389c4af",
+        "image": "sha256:05620ace4085baa58e1e4049cd6e9512c5c54959d32744019766672a5d2c824a",
+        "gpu_visible": false
+      },
+      {
+        "name": "cpu-tables-asan",
+        "exit_code": 0,
+        "container_removed": true,
+        "container": "7c00e1091e3e3caa95d53f6c33c59a4c0497b7a5ff75caf8c2d870518a5d1ea1",
+        "image": "sha256:05620ace4085baa58e1e4049cd6e9512c5c54959d32744019766672a5d2c824a",
+        "gpu_visible": false
+      }
+    ],
+    "actual_build_commands": [
+      {
+        "argv": [
+          "cc",
+          "-std=c17",
+          "-O3",
+          "-g",
+          "-UNDEBUG",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror",
+          "-pthread",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/include",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/src",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/source/include",
+          "-isystem",
+          "/usr/local/cuda/include",
+          "-fPIC",
+          "-c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/src/pending_rows.c",
+          "-o",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-cycle-build-r2/pending_rows.o"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "cc",
+          "-std=c17",
+          "-O3",
+          "-g",
+          "-UNDEBUG",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror",
+          "-pthread",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/include",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/src",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/source/include",
+          "-isystem",
+          "/usr/local/cuda/include",
+          "-fPIC",
+          "-c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/src/cuda_gdn_pending.c",
+          "-o",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-cycle-build-r2/cuda_gdn_pending.o"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "cc",
+          "-std=c17",
+          "-O3",
+          "-g",
+          "-UNDEBUG",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror",
+          "-pthread",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/include",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/src",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/source/include",
+          "-isystem",
+          "/usr/local/cuda/include",
+          "-fPIC",
+          "-c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/src/cuda_gdn_tables.c",
+          "-o",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-cycle-build-r2/cuda_gdn_tables.o"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "cc",
+          "-std=c17",
+          "-O3",
+          "-g",
+          "-UNDEBUG",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror",
+          "-pthread",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/include",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/src",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/source/include",
+          "-isystem",
+          "/usr/local/cuda/include",
+          "-fPIC",
+          "-c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/src/cuda_gdn_cycle_contract.c",
+          "-o",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-cycle-build-r2/cuda_gdn_cycle_contract.o"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "cc",
+          "-std=c17",
+          "-O3",
+          "-g",
+          "-UNDEBUG",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror",
+          "-pthread",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/include",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/src",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/source/include",
+          "-isystem",
+          "/usr/local/cuda/include",
+          "-fPIC",
+          "-c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/src/cuda_gdn_cycle.c",
+          "-o",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-cycle-build-r2/cuda_gdn_cycle.o"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "nvcc",
+          "--shared",
+          "--cudart=shared",
+          "-Xcompiler=-pthread",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-cycle-build-r2/pending_rows.o",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-cycle-build-r2/cuda_gdn_pending.o",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-cycle-build-r2/cuda_gdn_tables.o",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-cycle-build-r2/cuda_gdn_cycle_contract.o",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-cycle-build-r2/cuda_gdn_cycle.o",
+          "-L/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-io-build-r1",
+          "-lgdn-multi",
+          "-L/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-tree-build-r1",
+          "-lgdn-tree",
+          "-Xlinker",
+          "-rpath",
+          "-Xlinker",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-io-build-r1",
+          "-Xlinker",
+          "-rpath",
+          "-Xlinker",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-tree-build-r1",
+          "-Xlinker",
+          "--no-undefined",
+          "-o",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-cycle-build-r2/libgdn-cycle.so"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "cc",
+          "-std=c17",
+          "-O3",
+          "-g",
+          "-UNDEBUG",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror",
+          "-pthread",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/include",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/src",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/source/include",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/tests/cuda_gdn_cycle_stub",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/src/pending_rows.c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/tests/test_pending_rows.c",
+          "-lm",
+          "-o",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-cycle-build-r2/pending-ordinary"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "cc",
+          "-std=c17",
+          "-O3",
+          "-g",
+          "-UNDEBUG",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror",
+          "-pthread",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/include",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/src",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/source/include",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/tests/cuda_gdn_cycle_stub",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/src/pending_rows.c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/src/cuda_gdn_pending.c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/src/cuda_gdn_tables.c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/tests/test_gdn_pending.c",
+          "-lm",
+          "-o",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-cycle-build-r2/binding-ordinary"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "cc",
+          "-std=c17",
+          "-O3",
+          "-g",
+          "-UNDEBUG",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror",
+          "-pthread",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/include",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/src",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/source/include",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/tests/cuda_gdn_cycle_stub",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/src/pending_rows.c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/src/cuda_gdn_pending.c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/src/cuda_gdn_tables.c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/src/cuda_gdn_cycle_contract.c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/src/cuda_gdn_cycle.c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/src/cuda_gdn_round.c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/src/cuda_gdn_io_contract.c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/src/cuda_gdn_tree_contract.c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/tests/test_gdn_cycle.c",
+          "-lm",
+          "-o",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-cycle-build-r2/cycle-ordinary"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "cc",
+          "-std=c17",
+          "-O3",
+          "-g",
+          "-UNDEBUG",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror",
+          "-pthread",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/include",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/src",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/source/include",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/tests/cuda_gdn_cycle_stub",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/src/cuda_gdn_round.c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/src/cuda_gdn_io_contract.c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/src/cuda_gdn_tree_contract.c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/tests/test_gdn_io_round.c",
+          "-lm",
+          "-o",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-cycle-build-r2/round-ordinary"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "cc",
+          "-std=c17",
+          "-O3",
+          "-g",
+          "-UNDEBUG",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror",
+          "-pthread",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/include",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/src",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/source/include",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/tests/cuda_gdn_cycle_stub",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/src/cuda_gdn_tables.c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/tests/test_gdn_tables.c",
+          "-lm",
+          "-o",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-cycle-build-r2/tables-ordinary"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "cc",
+          "-std=c17",
+          "-O3",
+          "-g",
+          "-UNDEBUG",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror",
+          "-pthread",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/include",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/src",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/source/include",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/tests/cuda_gdn_cycle_stub",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/src/pending_rows.c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/tests/test_pending_rows.c",
+          "-lm",
+          "-o",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-cycle-build-r2/pending-asan"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "cc",
+          "-std=c17",
+          "-O3",
+          "-g",
+          "-UNDEBUG",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror",
+          "-pthread",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/include",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/src",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/source/include",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/tests/cuda_gdn_cycle_stub",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/src/pending_rows.c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/src/cuda_gdn_pending.c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/src/cuda_gdn_tables.c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/tests/test_gdn_pending.c",
+          "-lm",
+          "-o",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-cycle-build-r2/binding-asan"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "cc",
+          "-std=c17",
+          "-O3",
+          "-g",
+          "-UNDEBUG",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror",
+          "-pthread",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/include",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/src",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/source/include",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/tests/cuda_gdn_cycle_stub",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/src/pending_rows.c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/src/cuda_gdn_pending.c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/src/cuda_gdn_tables.c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/src/cuda_gdn_cycle_contract.c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/src/cuda_gdn_cycle.c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/src/cuda_gdn_round.c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/src/cuda_gdn_io_contract.c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/src/cuda_gdn_tree_contract.c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/tests/test_gdn_cycle.c",
+          "-lm",
+          "-o",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-cycle-build-r2/cycle-asan"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "cc",
+          "-std=c17",
+          "-O3",
+          "-g",
+          "-UNDEBUG",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror",
+          "-pthread",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/include",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/src",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/source/include",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/tests/cuda_gdn_cycle_stub",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/src/cuda_gdn_round.c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/src/cuda_gdn_io_contract.c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/src/cuda_gdn_tree_contract.c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/tests/test_gdn_io_round.c",
+          "-lm",
+          "-o",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-cycle-build-r2/round-asan"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "cc",
+          "-std=c17",
+          "-O3",
+          "-g",
+          "-UNDEBUG",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror",
+          "-pthread",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/include",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/src",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/source/include",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/tests/cuda_gdn_cycle_stub",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/src/cuda_gdn_tables.c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b336fabb198dee2/tests/test_gdn_tables.c",
+          "-lm",
+          "-o",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-cycle-build-r2/tables-asan"
+        ],
+        "exit_code": 0
+      }
+    ],
+    "candidate_artifacts_sha256": {
+      "libgdn-cycle.so": "8a2625e2e326f320ccae09ed7a7c7c5bbeeb5c99a80f4edce78dee5cfd2229de",
+      "cuda_gdn_cycle.o": "5585864b2fedd8c36450cc7354cfcb2408474096ed5d08378e0cc8490bcfa2f7",
+      "tables-ordinary": "17246e64aac48ecf8d1fdba331a10e898ce2462e711b04489d8568c8e3b07a5d",
+      "binding-asan": "1936556aee9d5db50881f8180c85c5d6fbea6fb11ff60a4e7f1032b70ce86a8d",
+      "pending-asan": "514e15e530594c06ecc9dcc72d427640975985006c79d8d667a029fc85e63a28",
+      "cuda_gdn_pending.o": "0b65bb886bff2d0ee1c12fb027cd14e1ff147f2d8709c0a5c052b4e65b54d2e5",
+      "cycle-ordinary": "5f990cce2900454407a96e015cbaf0d7f801d962624250d340e31c7e343eab74",
+      "cuda_gdn_cycle_contract.o": "c73d45758e48ac64d1da579d3b96ac5deaf56bcc104ca5d0af3803127b9591f7",
+      "binding-ordinary": "ceb7b96a44ae0c90b90972df44bed02d465ea3c341f7d631140d5dc17575110b",
+      "round-asan": "31eb4683f85f73846a76d35f25e3fbead3f972884133c3e098b69f9648ee3a1e",
+      "pending_rows.o": "eb9b8193df10be13e8f1dea22aaec560ed0af4759d34103594ea1f1d27e20d63",
+      "cycle-asan": "8554b2168d35629ac393d219b3a0805ff68986193875fd912c507b49af33ce58",
+      "pending-ordinary": "6f072170efa1a8e497997a18249ddb0eb83e0d87db9bd0bd6d7e98b4603ababb",
+      "cuda_gdn_tables.o": "cc104f62e5bc3cbd3c7ce9a28d7f4d913401fd57643600d86fa67671b4b558ab",
+      "tables-asan": "ef4e88d84406983408df1fd8dcc0de1d0648d0ad5870210af74f5df0006e01b5",
+      "round-ordinary": "783c52f9216bc9d4c6ab6ab3f73ba03a7866d155b3db1ad7a49adaa700b93611"
+    },
+    "retained_artifacts_sha256": {
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/cuda/synapse-lie-bench": "049832d82892435479a148cb3bf18362737ed42ccca99272e7ad0c16648ff07e",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/cuda/test-cuda-deferred-flow": "f9d25d72c3b92d79b0fd7aa42db150c84383f2f557815c6f59c31521176831ec",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/cuda/test-cuda-qwen-graph": "ee55279699aa53b8e4fc5b7f4c882780af9643ea74bdbe8e28742b1c5a28a915",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/cuda/test-cuda-hc-write-norm-qualification": "4ce188decda6b48f377a9f743e025f91ea2178b547ce79d11be6755300deefe3",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/cuda/test-cuda-hc-tiled-weights": "47b44c9638257d09e958c12b7cb6b2236fbba23271458ccf6d1f9083601123ac",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/cuda/test-cuda-layer-guards": "e444019299d1bafc7e1f6ec3a395ec04ff9adaf74573bbe7c54a3061556d7083",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/cuda/test-cuda-forward-capture": "6c0703faa2bf9245edf6efaa37873ba0448197a84eaa234b0d75f1e685a42ad9",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/cuda/test-cuda-qsa-score": "aa6bcfb989e5ec9abdb5300893f042a7031cfb442dd7423b2497080e7222276b",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/cuda/test-cuda-moe": "e142aeb4e2eb21da5a2be0265cb54a5d5b3d3019f836b251c2a78819c3c9105b",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-prefill-restore-r1/cuda/synapse-lie-bench": "2ad3c2121fe33dffad6051804d656fe16f9a8f8df2150bd935e6b8d5be3b6608",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-prefill-restore-r1/cuda/test-cuda-qwen-graph": "3e8cb5b0b845d925a026472688cfd1d961a2de1319f7dfe68ca0b73c84344b72",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-prefill-restore-r1/cuda/test-cuda-layer-guards": "d332f70b29c999eed735d9888fc0027502594117f9f45017966fd2b022457c5c",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-prefill-restore-r1/cuda/liblie_cuda_gdn.a": "fd0a84b211f0982b67c0094dc9e2089707fca1f102fcf4d45dbcb7b9ef75f66b",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-tree-build-r1/libgdn-tree.so": "790d0d3fdb1f437cfcc6771b909c5f9bd6c5de1eaa1e5fd2c22e8f0954e8fba1",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-tree-build-r1/tree.o": "469d48fc00e8658d35daea2f9a522640e78e75331747e8a8fa598baf9b87f448",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-tree-build-r1/contract.o": "4eebfc90d7d74d0fdf030cd16eaebea54f3ccd376bc64e23f794515f2894c7f6",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-tree-build-r1/contract-ordinary": "a938f76ac0ee331cedc6781d955a671c96de6f76112f61abc81cdaa2c38384b6",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-tree-build-r1/contract-asan": "295fbcc13ae8c3fbbe8451b0c5581748f3f4693e8ea61932026d425664657094",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-io-build-r1/tables-ordinary": "d3cff836fc8c43c50e0f3baf674066d14fac61729d891ecc1224994cd38a4a81",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-io-build-r1/io.o": "e106176aeea16f504b9333f08bf15afaaef22882b658590ce18f23cad73ae681",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-io-build-r1/cuda_gdn_round.o": "7a954f11f1e36bee9d039f773196a190f10dd7db828a7149d08021d9f9d7949f",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-io-build-r1/libgdn-multi.so": "2afcc0a477abc6a18429291ab312226eab4a27318c6e27d3bbc2bdffffbc50a5",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-io-build-r1/round-asan": "ec7491a20ac1145980a7e9f03f661ba68ccb6ca56162eb63c260199afcf7c904",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-io-build-r1/cuda_gdn_tables.o": "74c273cea4ed049d885609abb5a77f19cba8a7a23a9e3eac893867707e530d67",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-io-build-r1/tables-asan": "2bb74467afb3eff31c2eefa5c9ca971664e92b540d7b6993c1b4bf231756b439",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-io-build-r1/cuda_gdn_io_contract.o": "94c8e9f149d4b32c2ebca0d9d7a77483019f60118a9bc4cad838ffa6c3c7ba81",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-io-build-r1/round-ordinary": "272f99c16bbecab9f6841bb377582356a53c678710d56e88ab6b734d3027c1ec",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-multi-qualification-r1/equal-input-ordinary": "63abc22f12ff67c5b546f5eaf26c8b2e1e103f475f639bebdf572ca920c54af7",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-multi-qualification-r1/equal-input-asan": "0900bbbcb27b971719ac53184b174c18e8d499433e5b8731dec35f6e7bbe2dce",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-multi-qualification-r1/cache/torch/tensorfold_gdn_v2/tensorfold_gdn_v2.so": "9a479c425640ad25128cd55e589fdc26c3997d5fc229def7143b38048d96ee78",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-multi-qualification-r1/cache/torch/tensorfold_gdn_v2/build.ninja": "9d58a3e546ab0fa5a13f3a28c89c724c71f7c912a0f8555a556a86c3d9ba0629",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-multi-qualification-r1/cache/torch/tensorfold_qwen4_exp_gdn_io/tensorfold_qwen4_exp_gdn_io.so": "5192028e02606baeded960daa397596caff775b6e714240e7d2fccdbac244103",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-multi-qualification-r1/cache/torch/tensorfold_qwen4_exp_gdn_io/build.ninja": "b6f93624811eca7ee08fe2f391e125c73888a820c3531272762844e5ad5ccab3"
+    },
+    "preceding_build_gate_sha256": "a3c47566601926b7b9088cc00a04c3f8cc7dc74a9bbb88b3598af8a5fe2ae7b2",
+    "preceding_build_artifacts_sha256": {
+      "libgdn-cycle.so": "d8c9b4573f12155586c00eb61bc2770663fb1873afc9a99dd7e2fdaa3a4bdc11",
+      "cuda_gdn_cycle.o": "295410cbe70fbcded5a13d9deca5481b3a142dfe956270c12c1bb6d4751b3352",
+      "tables-ordinary": "6141a358fbc1c8f68b6bbffc13bd3c4cd9e7f64bfd79e7a397e8cfa2d06fefcd",
+      "binding-asan": "ea6bfbf54d40787b91e0a07151b07d51cab0aecbb257cb8ff91efcab740ed5d3",
+      "pending-asan": "5227d1d08326c0c08ed67855a1979718d8b62ab5407304136a0ef0c0685d17dd",
+      "cuda_gdn_pending.o": "cd3c286e60775ed1714480e2d1443d756fef99d21a9051d1f5bdabb32ce07ece",
+      "cycle-ordinary": "c412541a4045c610c37eab9fbed4b92d42f773d16edc5a415d2862bec64c7b2c",
+      "cuda_gdn_cycle_contract.o": "f2df6040ee30195156bed4a55a6bb86aa28f83c2e4da14f9dd7b221da70d946e",
+      "binding-ordinary": "e52f775dadf5d25fd949a4846d84eda7cf606ac9b7804ebeaac1bbb61859df83",
+      "round-asan": "584910a14f2c186a3b88d237c7aea7bd5d8bdcea52435ead0d5443a8ec611b8b",
+      "pending_rows.o": "3f504d9cc78f8d4b52b4ee99e1be86c68340440ac6ed99a5e94d4b687e177aab",
+      "cycle-asan": "6be37ccde1193effd9bfe94c2832185aa607540bac19f69e544c3e4910f45825",
+      "pending-ordinary": "3a58757e9166f27a96b8499043e39b4c7a1238b94132c1960eee2a7d2b7d13b0",
+      "cuda_gdn_tables.o": "7a9cd48e7d6f799f1ec223f82773de65f1fc163e72243ee60b5e6b18b419bf64",
+      "tables-asan": "3973cfb9cd4496a95460cbefd99ea53137713fad6aa281c4cd895116f710fe68",
+      "round-ordinary": "fed0dae2008f32a0d326cf0e075db6e14906545a44b25489b5a920ab363bd28f"
+    },
+    "reference_stopped": true,
+    "reference_configuration_preserved": true,
+    "sources_and_artifacts_preserved": true,
+    "gpu_free_after": true,
+    "all_owned_containers_removed": true,
+    "supervisor_absent": {
+      "pid": 3654977,
+      "same_identity": false,
+      "missing": true
+    },
+    "ended_ns": 1791177427958754560,
+    "metadata_files_verified": 47
+  },
+  "gpu_numerical_run": false,
+  "real_gpu_cycle_qualified": false,
+  "selected_model_changed": false,
+  "numerical_library_changed": false,
+  "model_specific_commit_kernels_implemented": false,
+  "complete_conversion_accepted": false,
+  "performance_measured": false,
+  "production_thread_added": false,
+  "local_leak_detection": false,
+  "dedicated_cpu_leak_detection": true,
+  "preceding_checks": {
+    "host_r1_exit_code": 0,
+    "host_r3_reason": "Reject actual legacy/per-thread CUDA default pseudo-handles before first CUDA access; preserve all earlier source-bound controls",
+    "receipt_assembly_initial_exit_code": 1,
+    "receipt_assembly_failure": "KeyError for an old receipt field; corrected without rerunning passed tests"
+  },
+  "proof_files": {
+    "evidence/dgx-gdn-cycle-read-r2/raw/cpu-binding-asan/command.log": "b8b17b24ac52229ea83f16591bd3091899fc0f3a328439f32afe62db555daa36",
+    "evidence/dgx-gdn-cycle-read-r2/raw/cpu-binding-asan/observations.jsonl": "6192a026244624258b81ea2d1cc9d32e4229eaa99dba97ce206d77a56dcdf0d0",
+    "evidence/dgx-gdn-cycle-read-r2/raw/cpu-binding-asan/result.json": "05691d1da79ecbe4b572bc22f8db17617bcdd26b5fc8016a2f87770de9699d0c",
+    "evidence/dgx-gdn-cycle-read-r2/raw/cpu-binding-asan/start.json": "d83c18fd6732afed1305b7beb9275acf0ca751a7a05723514993dd292589b828",
+    "evidence/dgx-gdn-cycle-read-r2/raw/cpu-binding-ordinary/command.log": "b8b17b24ac52229ea83f16591bd3091899fc0f3a328439f32afe62db555daa36",
+    "evidence/dgx-gdn-cycle-read-r2/raw/cpu-binding-ordinary/observations.jsonl": "1d882d4266fa4e46010fa3c01e0df51785a2ac92acce18af9393b86c8a11c2ef",
+    "evidence/dgx-gdn-cycle-read-r2/raw/cpu-binding-ordinary/result.json": "69db9ffb27ba13034c0896430e22d276453c0192ea5ee7fe183d1caddf5320a7",
+    "evidence/dgx-gdn-cycle-read-r2/raw/cpu-binding-ordinary/start.json": "b7be6fa9934d8c727695b458961fdc4f6ab89a0e88812a6b6d468432f5994ec7",
+    "evidence/dgx-gdn-cycle-read-r2/raw/cpu-cycle-asan/command.log": "8c4e094cf9d3b30ea1adcc43036d2cf3ca5b8eef0e45d282387d5c0be45bbe8f",
+    "evidence/dgx-gdn-cycle-read-r2/raw/cpu-cycle-asan/observations.jsonl": "7ee6efa9f9190d194e0913e84fce707245ae8524f4147b72dfd926b14a4fa710",
+    "evidence/dgx-gdn-cycle-read-r2/raw/cpu-cycle-asan/result.json": "58d90ee2441ebbd30f2561d3d12eea4c82ad0825f7a397b59eeaec73f2daf1bf",
+    "evidence/dgx-gdn-cycle-read-r2/raw/cpu-cycle-asan/start.json": "b14f52dbebc00ce4d1d0294b2c6abb98f02ecce5d1f2efddb62af4360eca07bd",
+    "evidence/dgx-gdn-cycle-read-r2/raw/cpu-cycle-ordinary/command.log": "8c4e094cf9d3b30ea1adcc43036d2cf3ca5b8eef0e45d282387d5c0be45bbe8f",
+    "evidence/dgx-gdn-cycle-read-r2/raw/cpu-cycle-ordinary/observations.jsonl": "d8efba84e099b9eac4e15faebf9e81cf7f59e03467d0af6163a5f9b5bb081b71",
+    "evidence/dgx-gdn-cycle-read-r2/raw/cpu-cycle-ordinary/result.json": "9118e36a4feea207aae7c0bebab6bf22f224e15d2fef2bde08910b445311d1d7",
+    "evidence/dgx-gdn-cycle-read-r2/raw/cpu-cycle-ordinary/start.json": "fbfaf891d53e49522af5efa7218a9ad587e4b82bce56e0910b8dd99af87590bd",
+    "evidence/dgx-gdn-cycle-read-r2/raw/cpu-pending-asan/command.log": "7f0bda5b3d2fca55b13de550037da946a79e45b70d62665b6bf34f9b5d067ca8",
+    "evidence/dgx-gdn-cycle-read-r2/raw/cpu-pending-asan/observations.jsonl": "dee40076d4574f3206a5fba5a5556954afbae91cad85845e01e3cd5af6a4f3e9",
+    "evidence/dgx-gdn-cycle-read-r2/raw/cpu-pending-asan/result.json": "5d8104720d31030a91cde26a70be9fdb32607451dc346166a2bf8883cceb9426",
+    "evidence/dgx-gdn-cycle-read-r2/raw/cpu-pending-asan/start.json": "918759db73a385b3a49e4adfb61e5ad87c79e47c3010f469462dd82ebd2abdef",
+    "evidence/dgx-gdn-cycle-read-r2/raw/cpu-pending-ordinary/command.log": "7f0bda5b3d2fca55b13de550037da946a79e45b70d62665b6bf34f9b5d067ca8",
+    "evidence/dgx-gdn-cycle-read-r2/raw/cpu-pending-ordinary/observations.jsonl": "4cfda9625dfb887ab7f90753d401247dd9ad37060be12de4acb5225709ec619a",
+    "evidence/dgx-gdn-cycle-read-r2/raw/cpu-pending-ordinary/result.json": "6598016367d970332850e9a1a8c7c43be2ec269fe2cda6dc1ca313dcd909728b",
+    "evidence/dgx-gdn-cycle-read-r2/raw/cpu-pending-ordinary/start.json": "70302c36014caa3d9405989cd7c279fb375000c346d187f1b9e943a93b1adee2",
+    "evidence/dgx-gdn-cycle-read-r2/raw/cpu-round-asan/command.log": "71abd8f4704bb76e5b5fdb345ce6912dc265bb12e13adb24709d8c762e51c6b2",
+    "evidence/dgx-gdn-cycle-read-r2/raw/cpu-round-asan/observations.jsonl": "d17095502af229cd07cc313e28450d5dcb9860de0c16e9d598a11d5b49373ff2",
+    "evidence/dgx-gdn-cycle-read-r2/raw/cpu-round-asan/result.json": "6fc5a30e99f7255811e7144986ef6db32405ea29b3c66900f3499d2f5c98d140",
+    "evidence/dgx-gdn-cycle-read-r2/raw/cpu-round-asan/start.json": "91713bbdd243ca136370f992df14e60cd8826034c9544666bc1bc757c8e21964",
+    "evidence/dgx-gdn-cycle-read-r2/raw/cpu-round-ordinary/command.log": "71abd8f4704bb76e5b5fdb345ce6912dc265bb12e13adb24709d8c762e51c6b2",
+    "evidence/dgx-gdn-cycle-read-r2/raw/cpu-round-ordinary/observations.jsonl": "f6f36f35eca76e5ed1774c6dc031aa9f3cd367a54ed52a5173bf8e6f819673c3",
+    "evidence/dgx-gdn-cycle-read-r2/raw/cpu-round-ordinary/result.json": "66b7b48bf5132781de7aa87697805d1bdb5c2ba927c1229215eabd15d775a3c8",
+    "evidence/dgx-gdn-cycle-read-r2/raw/cpu-round-ordinary/start.json": "ad8bb095e4d705c8e2922c1393446c9f15fc13aae66f017a2b3e41c01cbac0bc",
+    "evidence/dgx-gdn-cycle-read-r2/raw/cpu-tables-asan/command.log": "e4f432f06545eabbef6ec97305a935e9de15077462f2a73122939ca9610765ad",
+    "evidence/dgx-gdn-cycle-read-r2/raw/cpu-tables-asan/observations.jsonl": "e4a76808d0fcb5787f1ea09ca1c61c0d74a1c84315d6506a70d84968fa9e4924",
+    "evidence/dgx-gdn-cycle-read-r2/raw/cpu-tables-asan/result.json": "b5d3a76dd0568eb168261da8c49a7d33cd89d7310e9dadfefe5bff876e71a6e6",
+    "evidence/dgx-gdn-cycle-read-r2/raw/cpu-tables-asan/start.json": "fa65773de906a1b0ab433460e5ba0aed24da5f7621d8acc121d2c5763432ec66",
+    "evidence/dgx-gdn-cycle-read-r2/raw/cpu-tables-ordinary/command.log": "e4f432f06545eabbef6ec97305a935e9de15077462f2a73122939ca9610765ad",
+    "evidence/dgx-gdn-cycle-read-r2/raw/cpu-tables-ordinary/observations.jsonl": "a23cad5674a8ffc51b1d3972bebf10f582478da0c6c9fc2e504cdc73d9abbbaa",
+    "evidence/dgx-gdn-cycle-read-r2/raw/cpu-tables-ordinary/result.json": "699934919a049ae1c50a7a717bc728698b73e26d30201520352d0ec3e83e4f7c",
+    "evidence/dgx-gdn-cycle-read-r2/raw/cpu-tables-ordinary/start.json": "c39a9dcd4b6fe40c00925f8dc6321539418222d0e2a561ae538cb7d12b1cfce3",
+    "evidence/dgx-gdn-cycle-read-r2/raw/cuda-sdk-link-build/command.log": "4bcfdad3e844980046efed59bea9a9928d8f27c6063dcc38166460474fd7e9b2",
+    "evidence/dgx-gdn-cycle-read-r2/raw/cuda-sdk-link-build/observations.jsonl": "42d20365dc12d3456b92b4851002734ec4d44afac714fd4b3ad313e594de78c1",
+    "evidence/dgx-gdn-cycle-read-r2/raw/cuda-sdk-link-build/result.json": "87a83153210e9e5e32be10ab930ec3a00703c6ca3ca4c6aa54176ab3e1a5a4c4",
+    "evidence/dgx-gdn-cycle-read-r2/raw/cuda-sdk-link-build/start.json": "a8e79f202476ffba0e6d8c92659cd334273a4c7dfbe4db73985d7394fe3d1e07",
+    "evidence/dgx-gdn-cycle-read-r2/raw/reference-after.json": "49990e3875c076bf294a3e787a7d30c1ef9dd76ce9fd594d98d673cbf66ffe38",
+    "evidence/dgx-gdn-cycle-read-r2/raw/reference-before.json": "49990e3875c076bf294a3e787a7d30c1ef9dd76ce9fd594d98d673cbf66ffe38",
+    "evidence/dgx-gdn-cycle-read-r2/raw/result.json": "aa74c80ef6f97045913cd91e57c72c7405b0234db380c1789f6dadc0270d9d40",
+    "evidence/dgx-gdn-cycle-status-r2/status-stdout.log": "f6fbeedf37506fd9327c22508cc0349cc924952beb72d3a5923f1603ca3179fc",
+    "evidence/dgx-gdn-cycle-upload-r2/source.json": "71d0cb6f45efb0487107e962a78d3dad0fb65a4fe9ae546faf5fb2c7d0c5e60f",
+    "evidence/dgx-gdn-cycle-read-r2/read-receipt.json": "c894a0eb27a7dcd8f3756ae87e8772cd85ef8ab22ae46d7062ee1857ea33eb33",
+    "evidence/pending-cycle-host-r1/result.json": "13e3b7c0bccde5e59133d2f4906d16a70b3bc1b46671e141fc25b10af44cdf65",
+    "evidence/pending-cycle-host-r1/check.py": "01a6b7f9960904e16052c961f1fa060a64856a7f5fe1337d0e7f76ba3523db57",
+    "evidence/pending-cycle-host-r3/check.py": "12733987454ad603cbd8ef7a44fe0b648e8fac115db2563a525dc25b2ccdbcc7",
+    "evidence/pending-cycle-receipt-r1/preceding-failure.json": "2cf30fd10721d2a4e1681ad6a7d5dc892e73c849b7e909322f40f4b4dddc5a9b",
+    "evidence/pending-cycle-receipt-r2/assemble.py": "298d5cccf2207e544eb021e70e9286fd7c73620f12122fa4722440456afd9eed",
+    "evidence/pending-cycle-host-r3/result.json": "b6c5270a2f9f83e3035da9cb0a26dc346154c3b635da66cd0ddcc0d4c8ec7f9a",
+    "evidence/pending-cycle-original-r1/result.json": "912807b7793b3bc1afc05eb6aa64dddc2181dbf58d30c61ec91cf8807b9a7b19",
+    "docs/benchmarks/2026-10-05/pending-cycle/qualification.json": "4054b5a8045552e98c8511ae981119fbbd75c0fdde507231815693e7766e48be"
+  },
+  "remaining": [
+    "Real multi-round CUDA cycle/fault/drain qualification",
+    "Original accepted convolution/PLE/KV/history commit",
+    "Selected model integration and per-layer recurrent selection through prefill/decode",
+    "Complete model state/logit equality including final original pending state",
+    "Attention multi/tree and batching/context growth",
+    "Original PLE read-ahead/graphs and remaining full execution path",
+    "Full-model numerical/performance/context/quality/concurrency gates"
+  ],
+  "assembled_ns": 1791177524846150511,
+  "exit_code": 0
+}

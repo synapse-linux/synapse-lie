@@ -1,0 +1,44 @@
+{
+  "scope": "Read-only selected D2560/S4/taps4/dilation3 PLE convolution generated-code comparison",
+  "source_checkpoint": "67cbe72f",
+  "original": {
+    "tensorfold_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+    "function": "families/qwen4_exp/cuda/glue.py::_ple_conv",
+    "historical_function_ast_equals_current_pin": true,
+    "ptx_sha256": "5e1823ee49c63f708eb965681e643494738797ba481a4b7cea2aa19aacd9b817",
+    "cubin_sha256_local_and_remote": "66cf73fcfaa52f0091b38168d38a140bc9f84bd7b3068d95ea733c76159df547",
+    "sass_sha256": "c2c627c69eb8d8762f12afadb0ffafe75672ed031e5fad877b312ffea0e4382b",
+    "selected_static_sass": {
+      "instructions": 496,
+      "ffma": 21,
+      "hadd2": 2,
+      "global_load": 36,
+      "branch": 5
+    }
+  },
+  "native": {
+    "source_sha256": "88b31b720a058210f13044f230cd998ad29d8d84c5ed66c6047c45e75b784cad",
+    "cuda_object_sha256": "a242562c47b3b6d45aa1ad190e64b18bd903225adee73e1dff51e643c33fb8a8",
+    "binary_sha256": "343ab50809e206fdf7d13e99ba5c53a4e5b959462312ceacc138281d66633052",
+    "sass_sha256": "ee746df4996ccf356a239318c10a6d0ef7c49a21a37b3a6103519f3168740ce5",
+    "selected_function_sass_sha256": "5e118ba53046cbaf39dd204e9d17f4bc486202ff586d9f666a0a63fd8e555a04",
+    "selected_function_unchanged_from_preceding_build": true,
+    "selected_static_sass": {
+      "instructions": 880,
+      "ffma": 53,
+      "hadd2": 2,
+      "global_load": 90,
+      "branch": 50
+    }
+  },
+  "finding": "Both selected cubins contain two HADD2 instructions for the two BF16 residual boundaries. Current source retains four ordered tap FMAs. Static FFMA/load/branch counts differ substantially, but include native fault checks, public alignment fallbacks and paths that may not execute; they cannot establish different finite-value arithmetic or dynamic cost. A matched intermediate-value and actual-path qualification remains necessary.",
+  "execution": {
+    "host": "192.168.5.158",
+    "operation": "cuobjdump --dump-sass on hash-matched original cubin and current native object",
+    "gpu_kernel_run": false,
+    "model_run": false,
+    "lease_or_gpu_job": false,
+    "source_or_build_mutation": false
+  },
+  "local_evidence": "evidence/mlx-ple-conv-sass-inspection-r1"
+}

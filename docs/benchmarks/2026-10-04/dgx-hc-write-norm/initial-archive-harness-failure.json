@@ -1,0 +1,6 @@
+{
+  "exit_code": 1,
+  "scope": "Local archive audit only; qualified GPU captures are unchanged",
+  "error": "Audit assumed a four-byte token, but the actual lie_cuda_sampling_result contract is eight bytes: signed32 token plus unsigned32 status",
+  "correction": "Read <iI and require zero status, matching the captured API and controller"
+}

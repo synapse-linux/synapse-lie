@@ -1,0 +1,146 @@
+# SPDX-License-Identifier: MIT
+"""Capture native/current-original logits at the first divergent AR sample."""
+from pathlib import Path
+import argparse
+import fcntl
+import hashlib
+import importlib.util
+import json
+import math
+import os
+import struct
+import time
+
+p=argparse.ArgumentParser(description=__doc__)
+for key in ('capsule','attempt'):p.add_argument('--'+key,required=True)
+a=p.parse_args()
+for name in (a.capsule,a.attempt):
+    if not name or any(c not in 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-.' for c in name) or name in ('.','..'):
+        p.error('Expected a single owned directory name')
+ROOT=Path('/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark')
+CAP=ROOT/'capsules'/a.capsule
+BASE=ROOT/'capsules/801f56ba21ff5eba'
+COMPILED=ROOT/'capsules/923c0991fb3c05ce'
+PRIOR=ROOT/'evidence/native-parity-prose-r1'
+OUT=ROOT/'evidence'/a.attempt;OUT.mkdir(exist_ok=False)
+BUILD=ROOT/'builds'/a.attempt;BUILD.mkdir(exist_ok=False)
+CACHE=ROOT/'cache/tensorfold-v061-baseline-r1'
+MODEL=Path('/home/paperboy/.cache/huggingface/hub/models--Vontra--Qwen3.8-Flash-Next-MLX-4bit-MTP/snapshots/dadefa8066e3be900a0d148d0f5a2f4eb1cf6534')
+
+
+def module(name,path):
+    spec=importlib.util.spec_from_file_location(name,path)
+    value=importlib.util.module_from_spec(spec);spec.loader.exec_module(value);return value
+
+
+def save(name,value):
+    (OUT/name).write_text(json.dumps(value,indent=2)+'\n')
+
+
+o=module('decode_logits_observer',CAP/'tools/spark-run.py')
+r=module('decode_logits_runner',CAP/'tools/spark-container.py')
+fd=os.open(ROOT/'coordination/gpu.lock',os.O_RDWR|os.O_NOFOLLOW)
+record={'started_ns':time.time_ns(),'supervisor':o.identity(os.getpid()),'capsule':str(CAP),
+        'scope':'Native and unchanged original v0.6.1 AR logits at position84 after20 identical generated tokens; GPU diagnostic only, no full sequence/performance qualification',
+        'position':84,'ordinal':20,'exit_code':125,'errors':[],'arms':[]}
+before=None
+try:
+    fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    record['lease']=o.check_lease(fd,ROOT/'coordination/gpu.lock')
+    if (record['lease']['device'],record['lease']['inode'])!=(66306,35395086):raise RuntimeError('Lease identity changed')
+    manifests={}
+    for source in (CAP,BASE,COMPILED):
+        manifest=json.loads((source/'source-manifest.json').read_text());manifests[source.name]=manifest
+        for name,digest in manifest.items():
+            if hashlib.sha256((source/name).read_bytes()).hexdigest()!=digest:raise RuntimeError('Source capsule changed: '+name)
+        record.setdefault('source_files_verified',{})[source.name]=len(manifest)
+    runtime=[name for name in manifests[COMPILED.name] if name.startswith(('src/','include/','kernels/')) or name in ('CMakeLists.txt','tools/cuda-bench.c')]
+    if any(manifests[CAP.name].get(name)!=manifests[COMPILED.name][name] for name in runtime):raise RuntimeError('Qualified native runtime source changed')
+    record['compiled_runtime_files_identical']=len(runtime)
+    for name,field in (('native-forward-norm-r1','all_fields_exact'),('original-forward-norm-v061-r1','all_native_fields_exact')):
+        previous=json.loads((ROOT/'evidence'/name/'result.json').read_text())
+        if previous['exit_code'] or not previous[field]:raise RuntimeError('Complete prefill parity gate failed')
+    previous=json.loads((PRIOR/'result.json').read_text())
+    if previous['exit_code']!=125 or [arm['exit_code'] for arm in previous['arms']]!=[0,0]:raise RuntimeError('Expected retained completed numerical arms with quality failure')
+    references={}
+    for name in ('native','original'):
+        path=PRIOR/(name+'.jsonl');data=path.read_bytes()
+        rows=[json.loads(line) for line in data.decode().splitlines()]
+        requests=[row for row in rows if row.get('event')=='request'] if name=='native' else [row['requests'][0] for row in rows if row.get('event')=='trial']
+        if len(requests)!=6 or any(len(row['ids'])!=256 or row['ids']!=requests[0]['ids'] for row in requests):raise RuntimeError('Retained current-version output is not deterministic')
+        references[name]=requests[0]['ids'];record.setdefault('retained_jsonl_sha256',{})[name]=hashlib.sha256(data).hexdigest()
+    first=next((i for i,(left,right) in enumerate(zip(references['native'],references['original'])) if left!=right),None)
+    if first!=20:raise RuntimeError('Current first divergence differs from selected diagnostic')
+    data=(ROOT/'evidence/native-forward-norm-r1/prose.tokens').read_bytes()
+    if len(data.split())!=64 or data!=(PRIOR/'prompt.tokens').read_bytes():raise RuntimeError('Physical prompt differs')
+    (OUT/'prose.tokens').write_bytes(data);record['prompt_sha256']=hashlib.sha256(data).hexdigest()
+    if o.reference_processes():raise RuntimeError('Reference is active')
+    before=json.loads(o.query(['docker','inspect',o.REFERENCE_CONTAINER]))[0];save('reference-before.json',before)
+    if before['State']['Running'] or before['State']['Pid']:raise RuntimeError('Reference must remain stopped')
+    if o.query(['nvidia-smi','--query-compute-apps=pid','--format=csv,noheader,nounits']).strip():raise RuntimeError('GPU clients already active')
+    mounts=[(str(path),str(path),False) for path in (CAP,BASE,MODEL.parents[1])]+[(str(path),str(path),True) for path in (BUILD,OUT,CACHE)]
+    env={'LC_ALL':'C','PYTHONDONTWRITEBYTECODE':'1','HF_HUB_OFFLINE':'1','TRANSFORMERS_OFFLINE':'1','TOKENIZERS_PARALLELISM':'false',
+         'TENSORFOLD_PREFILL_ROWS':'2048','TENSORFOLD_MTP_COPY':'1','TENSORFOLD_NO_UPDATE_CHECK':'1',
+         'TORCH_EXTENSIONS_DIR':str(CACHE/'torch'),'TRITON_CACHE_DIR':str(CACHE/'triton'),'MAX_JOBS':'2'}
+    b=BUILD/'release'
+    commands=[['cmake','-S',str(CAP),'-B',str(b),'-DLIE_CORE_ONLY=ON','-DLIE_TARGET_PLATFORM=dgx-spark','-DLIE_CUDA_KERNELS=ON','-DCMAKE_CUDA_ARCHITECTURES=121','-DBUILD_TESTING=ON','-DCMAKE_BUILD_TYPE=Release'],
+              ['cmake','--build',str(b),'--parallel','2','--target','test-cuda-forward-capture']]
+    body='import json,subprocess,sys\ncommands='+repr(commands)+'\nfor argv in commands:\n r=subprocess.run(argv)\n print(json.dumps({"command":argv,"exit_code":r.returncode}),flush=True)\n if r.returncode:sys.exit(r.returncode)\n'
+    destination=OUT/'native-activations';destination.mkdir()
+    native=[str(b/'test-cuda-forward-capture'),'--model',str(MODEL),'--tokens',str(OUT/'prose.tokens'),'--output',str(OUT/'native.jsonl'),
+            '--context','262144','--chunk','2048','--output-tokens','21','--concurrency','1','--kv-bits','8','--io-workers','64','--memory-budget-mib','112640',
+            '--warmups','0','--repetitions','1','--temperature','1','--top-k','20','--top-p','.95','--seed','1234','--sampling','host']
+    original=['python3','-B',str(CAP/'tools/tensorfold-v061/capture-original-logits.py'),'--adapter-root',str(CAP),'--source-root',str(BASE),'--model',str(MODEL),'--output',str(OUT)]
+    for name,argv,gpu in (('build',['python3','-B','-c',body],False),('native',native,True),('original-v061',original,True)):
+        arm_env=dict(env)
+        if name=='native':arm_env.update(LIE_LOGITS_CAPTURE_POSITION='84',LIE_ACTIVATIONS_DIR=str(destination))
+        proof=OUT/name;proof.mkdir();record['arms'].append({'name':name,'argv':argv});save('result.json',record)
+        code=r.run(ROOT,CAP,proof,argv,mounts=mounts,env=arm_env,gpu=gpu,budget_mib=112640 if gpu else 4096,timeout=1800,lease_fd=fd,
+                   thermal_profile='fan-controller-firmware-margin-v1' if gpu else 'conservative')
+        record['arms'][-1]['exit_code']=code;save('result.json',record)
+        if code:raise RuntimeError('Logits diagnostic arm failed: '+name)
+    log=[json.loads(line) for line in (OUT/'native/command.log').read_text().splitlines() if line.startswith('{')]
+    counts=[row for row in log if row.get('event')=='capture_counts']
+    if counts!=[{'event':'capture_counts','hc':2037,'ple':21,'gdn':756,'position':84,'vocab':248320}]:raise RuntimeError('Native selected stage counts differ')
+    record['counts']=counts[0]
+    nrows=[json.loads(line) for line in (OUT/'native.jsonl').read_text().splitlines()]
+    n=[row for row in nrows if row.get('event')=='request']
+    original=json.loads((OUT/'original.json').read_text());q=original['requests']
+    if nrows[-1].get('exit_code')!=0 or len(n)!=1 or len(q)!=1 or n[0]['outcome'] or original['draft'] is not False:raise RuntimeError('Invalid completed diagnostic requests')
+    nids,oids=n[0]['ids'],q[0]['ids']
+    if len(nids)!=21 or len(oids)!=21 or nids[:20]!=oids[:20]:raise RuntimeError('Input history differs before selected logits')
+    for name,actual in (('native',nids),('original',oids)):
+        if actual!=references[name][:21]:raise RuntimeError('Diagnostic alters sampled output: '+name)
+    record['captured_prefixes_reproduce_current_controls']=True
+    record['output_ids']={'native':nids,'original_v061':oids}
+    left=(destination/'logits.bf16').read_bytes();right=(OUT/'original-logits.bf16').read_bytes()
+    if len(left)!=496640 or len(right)!=len(left) or list(destination.iterdir())!=[destination/'logits.bf16']:raise RuntimeError('Selected logits capture shape/count differs')
+    decode=lambda raw:[struct.unpack('<f',struct.pack('<I',word[0]<<16))[0] for word in struct.iter_unpack('<H',raw)]
+    x,y=decode(left),decode(right)
+    if not all(math.isfinite(v) for v in x+y):raise RuntimeError('Captured logits are not finite')
+    diffs=[abs(xx-yy) for xx,yy in zip(x,y)]
+    comparison={'elements':248320,'exact_elements':sum(left[i:i+2]==right[i:i+2] for i in range(0,len(left),2)),'exact':left==right,
+                'max_abs':max(diffs),'rms':math.sqrt(math.fsum(d*d for d in diffs)/len(diffs)),
+                'native_sha256':hashlib.sha256(left).hexdigest(),'original_sha256':hashlib.sha256(right).hexdigest(),
+                'selected_tokens':[{'token':token,'native':x[token],'original':y[token]} for token in sorted(set((nids[20],oids[20])))],
+                'native_top20':sorted(range(len(x)),key=lambda i:(-x[i],i))[:20],
+                'original_top20':sorted(range(len(y)),key=lambda i:(-y[i],i))[:20]}
+    save('logits-comparison.json',comparison);record['logits_comparison']=comparison
+    record['exit_code']=0
+except BaseException as error:record['errors'].append({'type':type(error).__name__,'message':str(error)})
+finally:
+    try:
+        o.check_lease(fd,ROOT/'coordination/gpu.lock')
+        after=json.loads(o.query(['docker','inspect',o.REFERENCE_CONTAINER]))[0];save('reference-after.json',after)
+        if after['State']['Running'] or after['State']['Pid']:raise RuntimeError('Reference running state changed')
+        if before:
+            for key in ('Config','HostConfig','Image','Id'):
+                if before[key]!=after[key]:raise RuntimeError('Reference changed: '+key)
+            canonical=lambda xs:sorted(json.dumps(x,sort_keys=True,separators=(',',':')) for x in xs)
+            if canonical(before['Mounts'])!=canonical(after['Mounts']):raise RuntimeError('Reference mounts changed')
+        if o.query(['nvidia-smi','--query-compute-apps=pid','--format=csv,noheader,nounits']).strip():raise RuntimeError('GPU clients remain')
+        record.update(reference_stopped=True,reference_configuration_preserved=True,gpu_free=True)
+    except BaseException as error:
+        record['errors'].append({'phase':'postflight','type':type(error).__name__,'message':str(error)});record['exit_code']=125
+    record['ended_ns']=time.time_ns();save('result.json',record);os.close(fd)
+print(json.dumps(record),flush=True);raise SystemExit(record['exit_code'])

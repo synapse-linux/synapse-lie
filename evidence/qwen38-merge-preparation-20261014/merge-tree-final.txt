@@ -1,0 +1,78 @@
+fc23c4320421fb3be3514616b310fc1517a83960
+CMakeLists.txt
+README.md
+docs/BACKEND.md
+docs/PROGRESS.md
+include/lie/core.h
+include/lie/gguf.h
+src/core_input.c
+src/gguf.c
+src/models/qwen_chat.c
+src/monitor.c
+src/prometheus.c
+src/server.c
+src/worker.c
+tests/bench_executor.c
+tests/test_executor_abi.c
+tests/test_prometheus.c
+tools/core-bench.c
+
+Auto-merging .gitignore
+Auto-merging CMakeLists.txt
+CONFLICT (content): Merge conflict in CMakeLists.txt
+Auto-merging README.md
+CONFLICT (content): Merge conflict in README.md
+Auto-merging adapters/gufo.cpp
+Auto-merging adapters/gufo_chat.hpp
+Auto-merging adapters/gufo_reference_bench.cpp
+Auto-merging docs/BACKEND.md
+CONFLICT (content): Merge conflict in docs/BACKEND.md
+Auto-merging docs/PROGRESS.md
+CONFLICT (content): Merge conflict in docs/PROGRESS.md
+Auto-merging docs/guides/USAGE.md
+Auto-merging docs/reference/ABI.md
+Auto-merging docs/reference/METRICS.md
+Auto-merging include/lie/core.h
+CONFLICT (content): Merge conflict in include/lie/core.h
+Auto-merging include/lie/diagnostics.h
+Auto-merging include/lie/executor.h
+Auto-merging include/lie/gguf.h
+CONFLICT (add/add): Merge conflict in include/lie/gguf.h
+Auto-merging include/lie/qwen_chat.h
+Auto-merging src/chat.c
+Auto-merging src/chat_tools.c
+Auto-merging src/core_input.c
+CONFLICT (content): Merge conflict in src/core_input.c
+Auto-merging src/executor_unavailable.c
+Auto-merging src/gguf.c
+CONFLICT (add/add): Merge conflict in src/gguf.c
+Auto-merging src/models/qwen_chat.c
+CONFLICT (content): Merge conflict in src/models/qwen_chat.c
+Auto-merging src/models/qwen_output.c
+Auto-merging src/monitor.c
+CONFLICT (content): Merge conflict in src/monitor.c
+Auto-merging src/prometheus.c
+CONFLICT (content): Merge conflict in src/prometheus.c
+Auto-merging src/responses.c
+Auto-merging src/server.c
+CONFLICT (content): Merge conflict in src/server.c
+Auto-merging src/wire.c
+Auto-merging src/worker.c
+CONFLICT (content): Merge conflict in src/worker.c
+Auto-merging tests/bench_executor.c
+CONFLICT (content): Merge conflict in tests/bench_executor.c
+Auto-merging tests/fake_executor.c
+Auto-merging tests/test_core.c
+Auto-merging tests/test_event_http.c
+Auto-merging tests/test_executor_abi.c
+CONFLICT (content): Merge conflict in tests/test_executor_abi.c
+Auto-merging tests/test_native_bench.c
+Auto-merging tests/test_prefill_http.c
+Auto-merging tests/test_prometheus.c
+CONFLICT (content): Merge conflict in tests/test_prometheus.c
+Auto-merging tests/test_qwen_chat.c
+Auto-merging tests/test_qwen_chat_oracle.cpp
+Auto-merging third_party/README.md
+Auto-merging tools/core-bench.c
+CONFLICT (content): Merge conflict in tools/core-bench.c
+Auto-merging tools/native/report.c

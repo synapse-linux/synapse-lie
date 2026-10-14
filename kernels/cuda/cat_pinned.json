@@ -1,0 +1,148 @@
+{
+  "cuda_compiled": false,
+  "definitions": [
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "356103148481c247d28c32cd587fa36df7769118dfbaadd588a0d899e4c0e85f",
+      "needle": "template<typename scalar_t, int vec_size>\nstruct alignas(",
+      "original_sha256": "356103148481c247d28c32cd587fa36df7769118dfbaadd588a0d899e4c0e85f",
+      "path": "aten/src/ATen/native/cuda/MemoryAccess.cuh"
+    },
+    {
+      "bounded_by": "template <class... Args>\ninline constexpr bool dependent_false",
+      "kernel_guard_added": false,
+      "materialized_sha256": "6f123de5364378f4ccc05a0c95dc3eaee8cbae34ddc8ec0af22cdd9bc253c268",
+      "needle": "template <bool Value, class... Args>",
+      "original_sha256": "6f123de5364378f4ccc05a0c95dc3eaee8cbae34ddc8ec0af22cdd9bc253c268",
+      "path": "aten/src/ATen/native/cuda/MemoryAccess.cuh"
+    },
+    {
+      "bounded_by": "template <int Size>\nunion Vec;",
+      "kernel_guard_added": false,
+      "materialized_sha256": "80fcea9a1053de0265ef1fa49b64d3cfa8add9810cf0f43593b80e879dfa5bc7",
+      "needle": "template <class... Args>\ninline constexpr bool dependent_false",
+      "original_sha256": "80fcea9a1053de0265ef1fa49b64d3cfa8add9810cf0f43593b80e879dfa5bc7",
+      "path": "aten/src/ATen/native/cuda/MemoryAccess.cuh"
+    },
+    {
+      "bounded_by": "template <>\nunion Vec<4>",
+      "kernel_guard_added": false,
+      "materialized_sha256": "3536722b753051d0837a31d12a229f079be58220c91e8d8c29ea80277e99c2c0",
+      "needle": "template <int Size>\nunion Vec;",
+      "original_sha256": "3536722b753051d0837a31d12a229f079be58220c91e8d8c29ea80277e99c2c0",
+      "path": "aten/src/ATen/native/cuda/MemoryAccess.cuh"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "fe1aebbbc4fd3b6c89a9e0c67885617cfca0294eb835ae7481e6f228c58116f4",
+      "needle": "template <>\nunion Vec<4>",
+      "original_sha256": "fe1aebbbc4fd3b6c89a9e0c67885617cfca0294eb835ae7481e6f228c58116f4",
+      "path": "aten/src/ATen/native/cuda/MemoryAccess.cuh"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "1931a3d66b11336dc5948dd50a8c852189731555cb66d1867c884db2d1276f6a",
+      "needle": "template <>\nunion Vec<8>",
+      "original_sha256": "1931a3d66b11336dc5948dd50a8c852189731555cb66d1867c884db2d1276f6a",
+      "path": "aten/src/ATen/native/cuda/MemoryAccess.cuh"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "5b018e9d499479e87760f984b991b4777379e6d68a2375cef5ac47469495c671",
+      "needle": "template <>\nunion alignas(16) Vec<16>",
+      "original_sha256": "5b018e9d499479e87760f984b991b4777379e6d68a2375cef5ac47469495c671",
+      "path": "aten/src/ATen/native/cuda/MemoryAccess.cuh"
+    },
+    {
+      "bounded_by": "template <int Alignment, typename T>\n__device__ __inline__ void st_vec",
+      "kernel_guard_added": false,
+      "materialized_sha256": "2cd1f001eb1b6b81f73df8c10203c71e52292ac684b45ed78b1cab211e34cc2e",
+      "needle": "template <int Alignment, typename T>\n__device__ __inline__ Vec<Alignment> ld_vec",
+      "original_sha256": "2cd1f001eb1b6b81f73df8c10203c71e52292ac684b45ed78b1cab211e34cc2e",
+      "path": "aten/src/ATen/native/cuda/MemoryAccess.cuh"
+    },
+    {
+      "bounded_by": "} // namespace at::native::memory",
+      "kernel_guard_added": false,
+      "materialized_sha256": "8dc1d9a887e144d3713a45d6696d1a7535544b2d59ba4c5ba0ee854d3345e354",
+      "needle": "template <int Alignment, typename T>\n__device__ __inline__ void st_vec",
+      "original_sha256": "8dc1d9a887e144d3713a45d6696d1a7535544b2d59ba4c5ba0ee854d3345e354",
+      "path": "aten/src/ATen/native/cuda/MemoryAccess.cuh"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "b140ad5e4c2f0e481fb4ea17000f4fab700220573d5a9493248a0ae6da4f0ee0",
+      "needle": "template <unsigned N> struct alignas(N) OpaqueType",
+      "original_sha256": "b140ad5e4c2f0e481fb4ea17000f4fab700220573d5a9493248a0ae6da4f0ee0",
+      "path": "aten/src/ATen/native/cuda/Shape.cu"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "5ea4fec0bbfc06c6979bc022523b60e0fd2f1cd94121332ea2fda5ab0c7bd909",
+      "needle": "template <typename IndexType, int Dims>\nstruct CatArrIndexToOffset",
+      "original_sha256": "5ea4fec0bbfc06c6979bc022523b60e0fd2f1cd94121332ea2fda5ab0c7bd909",
+      "path": "aten/src/ATen/native/cuda/Shape.cu"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "5697204588a7d9bf1c194e1e8f0b672433b3c39cef78224298a0382943c1efc2",
+      "needle": "template<typename IndexType, unsigned int MaxDims>\nstruct TensorSizeStride",
+      "original_sha256": "5697204588a7d9bf1c194e1e8f0b672433b3c39cef78224298a0382943c1efc2",
+      "path": "aten/src/ATen/native/cuda/Shape.cu"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": false,
+      "materialized_sha256": "fde0081b2b073a2221720b3fcc95f40d065577d6b259001a7f8fcd9cdf4f8054",
+      "needle": "template <typename T, typename IndexType, int n, int stride_size>\nstruct CatArrInputTensorMetadata",
+      "original_sha256": "fde0081b2b073a2221720b3fcc95f40d065577d6b259001a7f8fcd9cdf4f8054",
+      "path": "aten/src/ATen/native/cuda/Shape.cu"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": true,
+      "materialized_sha256": "1e5de581fc61d6abcfe24aca97ad3000e5676eaac88f56a1a98e10d6b6a527b3",
+      "needle": "template <typename T, typename IndexType, int Dims, int batch_size, int stride_size>\n__global__ void CatArrayBatchedCopy(",
+      "original_sha256": "043be8ec89453e65fffb6cf150891d60d24849b859d9cb5076b06d11f4dc266e",
+      "path": "aten/src/ATen/native/cuda/Shape.cu"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": true,
+      "materialized_sha256": "b57da3b7498d2d2b7029f39bce3dba6b3f9c276ef8dc2a156fd73d6f8ccb4239",
+      "needle": "template <typename T, typename IndexType, int Dims, int batch_size, int stride_size>\n__global__ void CatArrayBatchedCopy_contig(",
+      "original_sha256": "6b20f10e05afbac69b5867cfd4fd87ded8aee7a7452ee350762b80fd55f090f9",
+      "path": "aten/src/ATen/native/cuda/Shape.cu"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": true,
+      "materialized_sha256": "24149cfe727013ceff346460af67611586cdc8a885c664bf9ef37b6eefce9f48",
+      "needle": "template <typename T, typename IndexType, int Dims, int batch_size, int stride_size, int alignment, int elems_per_vec>\n__global__ void CatArrayBatchedCopy_vectorized(",
+      "original_sha256": "d083b3b5398ee02211dd6a618e87f9433ebc1eb4ab8006155b8f66fabfa6062b",
+      "path": "aten/src/ATen/native/cuda/Shape.cu"
+    },
+    {
+      "bounded_by": null,
+      "kernel_guard_added": true,
+      "materialized_sha256": "b3782eee6e1cda25228d08e1df702664fd46d891ba5abf419227b4dca50e1518",
+      "needle": "template <typename T, typename IndexType, int Dims, int batch_size, int stride_size, int aligned_vec_load_bytes>\n__global__ void CatArrayBatchedCopy_alignedK_contig(",
+      "original_sha256": "f6365287fb1a807ef826c2b7bf197c386b72838c5a887b6a159db956dc85260c",
+      "path": "aten/src/ATen/native/cuda/Shape.cu"
+    }
+  ],
+  "gpu_arithmetic_tested": false,
+  "guarded_execution_kernels": 4,
+  "header_sha256": "7942b052f3193cd98335c608332a2e258cb00a93ae3e4d890fc1e5511df82a3a",
+  "main_sampler_selected": false,
+  "schema": 1,
+  "upstream_commit": "9186a08b2c12b534aa935ca92e3f94834939c06a",
+  "whole_algorithm_parity": false
+}

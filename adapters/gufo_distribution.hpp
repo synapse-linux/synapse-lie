@@ -44,7 +44,7 @@ inline ProbabilityStorage
 distribution_ranked(std::span<const float> logits,
                     const gufo::sampling::SamplingConfig &config,
                     std::span<const gufo::sampling::TokenPenalty> penalties,
-                    std::span<const uint32_t> ids = {}) {
+                    std::span<const uint32_t> ids = {}, lie_dry_state *dry = nullptr) {
   config.Validate();
   auto options = dense_options(config);
   lie_sampling_ranked_row row;
@@ -55,6 +55,7 @@ distribution_ranked(std::span<const float> logits,
   row.penalty_count = penalties.size();
   row.token_ids = ids.data();
   row.token_id_count = ids.size();
+  row.dry = dry;
   ProbabilityStorage entries, scratch;
   auto w = distribution_storage(entries), s = distribution_storage(scratch);
   size_t count = 0;

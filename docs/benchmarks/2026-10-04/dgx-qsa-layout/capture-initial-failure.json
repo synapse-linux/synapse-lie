@@ -1,0 +1,125 @@
+{
+  "started_ns": 1791098187431451674,
+  "supervisor": {
+    "pid": 2163617,
+    "start_ticks": 79473617,
+    "group": 2163617,
+    "parent": 2163616,
+    "state": "R"
+  },
+  "capsule": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/61ac0bb742e181d5",
+  "scope": "Read-only original-weight QSA final-row intermediates at 128K; diagnostic waits only, no performance or whole-model numerical acceptance",
+  "workload": "128k",
+  "exit_code": 125,
+  "errors": [
+    {
+      "type": "RuntimeError",
+      "message": "Native/original QSA capture arm failed: original-v061"
+    }
+  ],
+  "arms": [
+    {
+      "name": "observer-build",
+      "exit_code": 0
+    },
+    {
+      "name": "native",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-qsa-capture-r1/test-cuda-qsa-capture",
+        "--model",
+        "/home/paperboy/.cache/huggingface/hub/models--Vontra--Qwen3.8-Flash-Next-MLX-4bit-MTP/snapshots/dadefa8066e3be900a0d148d0f5a2f4eb1cf6534",
+        "--tokens",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-qsa-capture-r1/prompt.tokens",
+        "--output",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-qsa-capture-r1/native.jsonl",
+        "--context",
+        "262144",
+        "--chunk",
+        "2048",
+        "--output-tokens",
+        "1",
+        "--concurrency",
+        "1",
+        "--kv-bits",
+        "8",
+        "--io-workers",
+        "16",
+        "--memory-budget-mib",
+        "112640",
+        "--timeout",
+        "1800",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--temperature",
+        "0",
+        "--top-k",
+        "20",
+        "--top-p",
+        ".95",
+        "--seed",
+        "1234",
+        "--sampling",
+        "device"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "original-v061",
+      "argv": [
+        "python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/61ac0bb742e181d5/tools/tensorfold-v061/capture-original-qsa.py",
+        "--adapter-root",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/61ac0bb742e181d5",
+        "--source-root",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/801f56ba21ff5eba",
+        "--model",
+        "/home/paperboy/.cache/huggingface/hub/models--Vontra--Qwen3.8-Flash-Next-MLX-4bit-MTP/snapshots/dadefa8066e3be900a0d148d0f5a2f4eb1cf6534",
+        "--output",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-qsa-capture-r1"
+      ],
+      "exit_code": 1
+    }
+  ],
+  "serial_arm_order": [
+    "native",
+    "original-v061"
+  ],
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "source_files_verified": {
+    "61ac0bb742e181d5": 395,
+    "801f56ba21ff5eba": 849,
+    "6c592c7d38d9b314": 391
+  },
+  "compiled_runtime_files_identical": 179,
+  "inherited_gate_scope": "Prior short-context selected decode/frontier and prefill gates apply to unchanged runtime; new QSA scoring is separately compared to current-original cubin through 1M synthetic positions",
+  "selected_decode_parity_fields": 1534,
+  "selected_decode_position": 161,
+  "preceding_frontier_fields": 873,
+  "reactive_runtime_preserved": true,
+  "retained_ar_jsonl_sha256": "4c93c4fef281de8b9be8aaca68e4abccb6a90bf2919ef2cfc8fc4d77ae89a375",
+  "physical_prompt_tokens": 131072,
+  "prompt_file_sha256": "a558fc0029d4c9fc36bfa900507aafb2fe5d3e68cc60ef69bca4d3e10e6186ce",
+  "output_tokens": 1,
+  "context_capacity": 262144,
+  "chunk_limit": 2048,
+  "kv_bits": 8,
+  "concurrency": 1,
+  "native_io_workers": 16,
+  "drafts": false,
+  "sampling_backend": "device",
+  "native_executable_sha256": "7c3ee215348a4e9da6e869032e46d5b4ed50cac58651bbfa76451b3eead66538",
+  "observer_executable_sha256": "f3bfd6f38dba30866c0b601d236a571906abc1ec89ad8dd6bc2674203c69ef08",
+  "captured_prompt_position": 131071,
+  "captured_attention_layers": 12,
+  "reference_stopped": true,
+  "reference_configuration_preserved": true,
+  "gpu_free": true,
+  "ended_ns": 1791098496547237694
+}

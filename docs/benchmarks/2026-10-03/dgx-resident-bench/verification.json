@@ -1,0 +1,145 @@
+{
+  "status": "ORIGINAL_8K_RESIDENT_TRIALS_PASS",
+  "host": "192.168.5.158",
+  "gpu": "GB10 cc12.1",
+  "model": "Vontra/Qwen3.8-Flash-Next-MLX-4bit-MTP",
+  "model_revision": "dadefa8066e3be900a0d148d0f5a2f4eb1cf6534",
+  "tensorfold_pin": "191188075bca56a7c71074a79375eb4c1cb22e1c",
+  "context_capacity": 262144,
+  "chunk": 2048,
+  "concurrency": 1,
+  "kv_bits": 8,
+  "output_limit": 32,
+  "warmups_per_arm": 1,
+  "repetitions_per_arm": 5,
+  "state_policy": "fresh-session-per-trial",
+  "executable": {
+    "sha256": "f4c98d8f03c7af028c30e0e8294df850a2ee29f844ea5382248e9ef6eb3e2a83",
+    "capsule": "b3925015b57b9f01"
+  },
+  "model_window_exit_code": 0,
+  "original_arms_exit_codes": [
+    0,
+    0,
+    0
+  ],
+  "all_18_output_id_sequences_equal": true,
+  "expected_output_ids": [
+    16,
+    11,
+    220,
+    17,
+    11,
+    220,
+    18,
+    11,
+    220,
+    19,
+    11,
+    220,
+    20,
+    11,
+    220,
+    21,
+    11,
+    220,
+    22,
+    11,
+    220,
+    23,
+    11,
+    220,
+    24,
+    11,
+    220,
+    16,
+    15,
+    11,
+    220,
+    16
+  ],
+  "physical_input_sha256": "ff97f0763e54bfb9341f13a3864452f69d51aafa7b4e3f6f2131b780d9c122c7",
+  "reference_preserved": true,
+  "reference_after": {
+    "pid": 228138,
+    "start_ticks": 70823736,
+    "group": 228138,
+    "parent": 228114,
+    "state": "S"
+  },
+  "reference_health": {
+    "ok": true,
+    "backend": "tensorfold",
+    "busy": false,
+    "requests_running": 0,
+    "prompt_tokens_total": 0,
+    "completion_tokens_total": 0,
+    "prefill_seconds_total": 0.0,
+    "context_length": 262144
+  },
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "lease_free": true,
+  "owned_identities_absent": 62,
+  "collector_absent": true,
+  "postflight_time_ns": 1791012411266629230,
+  "capsules": [
+    {
+      "id": "97f7d41b3fd6d3a2",
+      "files": 658,
+      "unchanged": true
+    },
+    {
+      "id": "b3925015b57b9f01",
+      "files": 658,
+      "unchanged": true
+    },
+    {
+      "id": "4e384ab0df5535d2",
+      "files": 658,
+      "unchanged": true
+    },
+    {
+      "id": "fe829486dcd1b6d8",
+      "files": 658,
+      "unchanged": true
+    }
+  ],
+  "collected_files_hash_verified": 180,
+  "gpu_peak_c": 67.0,
+  "platform_peak_c": 77.3,
+  "minimum_mem_available_bytes": 40559665152,
+  "native_debug_ctest": "41/41 PASS",
+  "native_asan_ubsan_ctest": "41/41 PASS",
+  "cuda_bench_synthetic": "PASS",
+  "cuda_memcheck": "PASS",
+  "cuda_initcheck": "PASS",
+  "final_focused_debug_ctest": "2/2 PASS",
+  "final_focused_asan_ubsan_ctest": "2/2 PASS",
+  "report_cases": 19,
+  "report_optional_matplotlib_skips": 2,
+  "retained_failures": [
+    {
+      "stage": "initial CUDA build",
+      "exit_code": 2,
+      "reason": "native-branch local variable name collision; corrected and rebuilt"
+    },
+    {
+      "stage": "initial record collector",
+      "exit_code": 1,
+      "reason": "fixture combined stdout/stderr interrupted JSON; fixture flush fixed, reports generated without model rerun"
+    }
+  ],
+  "performance_target_met": false,
+  "limitations": [
+    "same repetitive 8K prompt, serial arm order, uncontrolled filesystem/page cache",
+    "fresh KV/GDN/ngram state, no prefix reuse; resident weights/I/O across each arm",
+    "no new long-context, concurrency, HTTP, MTP/vision or TensorFold matched reference measurement",
+    "five measured trials do not establish statistical significance or optimal default I/O workers"
+  ],
+  "production_files_unchanged_since_model_capsule": 172,
+  "final_qualified_client_and_test_files": 176
+}

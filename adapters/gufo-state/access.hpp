@@ -28,6 +28,12 @@ namespace gufo::models::qwen38_flash_next {
 class LieStateAccess {
 public:
 #ifdef LIE_DS4_RUNTIME_CACHE
+#if LIE_C17_ROW_READER
+  static NgramTable* RowTable(Model& m) noexcept { return m.ngram_.get(); }
+  static std::span<const std::int32_t> RowHistory(Session& s) noexcept {
+    return s.session_->ngram_.prev;
+  }
+#endif
   // Borrow only the actual readers retained by the admitted model. Reopening
   // the pathname would let a rename during load bind SSD to different weights.
   static auto ModelReaders(Model& m) {

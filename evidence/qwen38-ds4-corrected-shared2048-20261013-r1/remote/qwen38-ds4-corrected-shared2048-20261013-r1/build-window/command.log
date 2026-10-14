@@ -1,0 +1,21 @@
+-- Performing Test LIE_COMPILER_IS_AARCH64_LINUX
+-- Performing Test LIE_COMPILER_IS_AARCH64_LINUX - Success
+-- DGX Spark target selected: native CUDA executor (SM 12.1), headless profile
+-- Skipping OpenSSL discovery for the headless Spark benchmark target
+-- Configuring done (0.1s)
+-- Generating done (0.1s)
+-- Build files have been written to: /build
+[1/4] Building CUDA object CMakeFiles/lie_cuda_qwen4exp_q2_experts.dir/kernels/cuda/qwen4exp_q2_experts.cu.o
+/src/kernels/cuda/qwen4exp_q2_experts.cu(22): warning #177-D: variable "<unnamed>::PREFILL_WARPS" was declared but never referenced
+  constexpr int PREFILL_M=16,PREFILL_N=64,PREFILL_K=64,PREFILL_WARPS=4,PREFILL_THREADS=128;
+                                                       ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/src/kernels/cuda/qwen4exp_q2_experts.cu(64): warning #177-D: function "<unnamed>::queue_route_x_tile" was declared but never referenced
+                            void queue_route_x_tile(
+                                 ^
+
+[2/4] Linking CUDA static library liblie_cuda_qwen4exp_q2_experts.a
+[3/4] Linking CUDA executable test-qwen4exp-ds4-moe-decode
+[4/4] Linking CUDA executable synapse-lie-bench

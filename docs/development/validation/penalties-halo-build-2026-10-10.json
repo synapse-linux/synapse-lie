@@ -1,0 +1,170 @@
+{
+  "schema": "synapse-lie.penalties-halo-build.v1",
+  "at_utc": "2026-10-10T06:50:41.021329+00:00",
+  "branch": "feature/sampling-penalties",
+  "source_commit": "c9f686f7fdb143220a141cbf2c3f4486a73b9b68",
+  "scope": "Local .155 CPU compilation/linking for gfx1151, model-free build-info and ELF inspection; GPU visibility masked, no service, model payload or .157 access.",
+  "commands": [
+    {
+      "argv": [
+        "cmake",
+        "-DLABEL=penalties-halo-provider",
+        "-DLIE_HIP_ARCHITECTURE=gfx1151",
+        "-DLIE_C17_SAMPLING=ON",
+        "-DLIE_QWEN_Q2_OPTIMIZED=ON",
+        "-P",
+        "cmake/provider/Build.cmake"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 49.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 85.5
+      },
+      "elapsed_s": 193.98114882968366,
+      "receipt": "evidence/penalties-halo-build-20261010/provider-guard/result.json",
+      "receipt_sha256": "eccb21d87cd69acf7f6e1a66920c2eb307a135e943f4e6f95971af4555f61985",
+      "log_sha256": "6b633fedf86b81a5f03b17410e2b110a719bb940c899c910c4d81f46ea5b8b2c"
+    },
+    {
+      "argv": [
+        "cmake",
+        "-S",
+        ".",
+        "-B",
+        "build/penalties-halo-runtime",
+        "-G",
+        "Ninja",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DBUILD_TESTING=OFF",
+        "-DLIE_GUFO_RUNTIME=ON",
+        "-DLIE_GUFO_STATE_ACCESS=ON",
+        "-DLIE_GUFO_REFERENCE_BENCH=OFF",
+        "-DLIE_HIP_ARCHITECTURE=gfx1151",
+        "-DGPU_TARGETS=gfx1151",
+        "-DGUFO_SOURCE=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/sampling-penalties/.deps/gufo-state-access-penalties-halo-provider",
+        "-DGUFO_BUILD=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/sampling-penalties/build/penalties-halo-provider",
+        "-DLIE_BUILD_ID=penalties-halo-c9f686f7"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 46.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 76.875
+      },
+      "elapsed_s": 7.357311679050326,
+      "receipt": "evidence/penalties-halo-build-20261010/runtime-configure/result.json",
+      "receipt_sha256": "ec326a5374eee8b2e12c09ff5dcd4db8aac4f59cd78c9e15c717a07462ec144d",
+      "log_sha256": "19778d00d37ea4f9f368365c10220e94464dfeeb8d2379daa6ff6c712de04ae9"
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build/penalties-halo-runtime",
+        "--target",
+        "synapse-lie-server",
+        "synapse-lie-bench",
+        "--parallel",
+        "1"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 48.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 73.875
+      },
+      "elapsed_s": 21.865087719634175,
+      "receipt": "evidence/penalties-halo-build-20261010/runtime-build/result.json",
+      "receipt_sha256": "4fcdb7864f38358ccc7fa6630ab9954c96d4c006336fa14eef934b43474ccae5",
+      "log_sha256": "838119262c16319fb2a7242b97b25ee189efaf8f5efc7407311c1ff8b67341cb"
+    }
+  ],
+  "provider_receipt": "evidence/penalties-halo-provider/result.json",
+  "provider_sha256": "4ec755bad58ed33c447299113cf3a7d642769be5860c8a95495bc6253a7f1c67",
+  "binaries": {
+    "server": {
+      "path": "build/penalties-halo-runtime/synapse-lie-server",
+      "sha256": "23031196a49dfcbbe1532ed06dfd4c5205a6d137be20995f9661f58d946d229d",
+      "bytes": 51651136,
+      "build_info": "evidence/penalties-halo-build-20261010/server-build-info.json",
+      "build_info_sha256": "27001c46769a019eb99552a6b1edab4f5914187ee5bd0c921f766799a07ac034",
+      "build_info_exit_code": 0,
+      "elf_inspection_exit_code": 0,
+      "needed": [
+        "libjson-c.so.5",
+        "libllhttp.so.9.3",
+        "libzstd.so.1",
+        "libhipblas.so.3",
+        "libhipblaslt.so.1",
+        "librocblas.so.5",
+        "libamdhip64.so.7",
+        "libicuuc.so.78",
+        "libicui18n.so.78",
+        "libcrypto.so.3",
+        "libpng16.so.16",
+        "libz.so.1",
+        "libjpeg.so.8",
+        "libcurl.so.4",
+        "libstdc++.so.6",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux-x86-64.so.2"
+      ],
+      "needed_matches_saved_r8_binary": true,
+      "has_python_shared_dependency": false
+    },
+    "bench": {
+      "path": "build/penalties-halo-runtime/synapse-lie-bench",
+      "sha256": "b34ca592dcb66bdfd59fdc0f399b50d09e9857604403c100e19efcbac456fbaf",
+      "bytes": 51552704,
+      "build_info": "evidence/penalties-halo-build-20261010/bench-build-info.json",
+      "build_info_sha256": "98dbd07f5844962dbd00d3f5a031e97d51b402cd31f00cfcbf977f1499fb149d",
+      "build_info_exit_code": 0,
+      "elf_inspection_exit_code": 0,
+      "needed": [
+        "libcrypto.so.3",
+        "libjson-c.so.5",
+        "libcurl.so.4",
+        "libpng16.so.16",
+        "libz.so.1",
+        "libm.so.6",
+        "libzstd.so.1",
+        "libhipblas.so.3",
+        "libhipblaslt.so.1",
+        "librocblas.so.5",
+        "libamdhip64.so.7",
+        "libicuuc.so.78",
+        "libicui18n.so.78",
+        "libjpeg.so.8",
+        "libstdc++.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux-x86-64.so.2"
+      ],
+      "needed_matches_saved_r8_binary": true,
+      "has_python_shared_dependency": false
+    }
+  },
+  "source_diff_exit_code": 0,
+  "hardware_qualified": false,
+  "gpu_run": false,
+  "remote_stage": false,
+  "future_grant": false,
+  "limitations": [
+    "Linked executables are not original-weight inference qualification.",
+    "Matching ELF NEEDED names does not establish complete remote DSO or GPU compatibility.",
+    "GPU suffix semantics, penalty quality/cost and early-EOS cold/restore diagnosis remain pending.",
+    "No change to original Terminal Bench Mini, Harbor, tasks or verifier."
+  ]
+}

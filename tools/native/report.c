@@ -269,6 +269,11 @@ static const char *policy_keys[] = {"cache_min_tokens", "cache_cold_max_tokens",
                                     "cache_trim_tokens", "cache_align_tokens"};
 static json_object *core_generation(json_object *id) {
   const char *keys[] = {"temperature", "top_p", "frequency_penalty", "presence_penalty"};
+  const char *penalty_keys[] = {"repeat_penalty", "repeat_last_n", "dry_multiplier",
+                                "dry_base", "dry_allowed_length", "dry_penalty_last_n"};
+  const char *penalty_flags[] = {"--repeat-penalty", "--repeat-last-n", "--dry-multiplier",
+                                 "--dry-base", "--dry-allowed-length", "--dry-penalty-last-n"};
+  lie_penalty_options requested = {0}, penalties;
   const double lower[] = {0, 0, -2, -2}, upper[] = {2, 1, 2, 2};
   double values[] = {0, 1, 0, 0};
   int64_t seed = -1, top_k = 0;
@@ -279,9 +284,12 @@ static json_object *core_generation(json_object *id) {
       return NULL;
     json_object_object_foreach(declared, name, entry) {
       (void)entry;
-      bool known = !strcmp(name, "seed") || !strcmp(name, "top_k") || !strcmp(name, "min_p");
+      bool known = !strcmp(name, "seed") || !strcmp(name, "top_k") || !strcmp(name, "min_p") ||
+                   !strcmp(name, "dry_sequence_breakers");
       for (size_t k = 0; k < 4; ++k)
         known = known || !strcmp(name, keys[k]);
+      for (size_t k = 0; k < 6; ++k)
+        known = known || !strcmp(name, penalty_keys[k]);
       if (!known)
         return NULL;
     }
@@ -314,7 +322,30 @@ static json_object *core_generation(json_object *id) {
       if (!isfinite(min_p) || min_p < 0 || min_p > 1)
         return NULL;
     }
+    for (size_t k = 0; k < 6; ++k) {
+      if (!json_object_object_get_ex(declared, penalty_keys[k], &v)) continue;
+      bool integer = k == 1 || k == 4 || k == 5;
+      if ((!json_object_is_type(v, json_type_int) &&
+           (integer || !json_object_is_type(v, json_type_double))) ||
+          lie_penalty_cli(&requested, &values[2], &values[3], penalty_flags[k],
+                          json_object_get_string(v)) != 1) return NULL;
+    }
+    if (json_object_object_get_ex(declared, "dry_sequence_breakers", &v)) {
+      if (!json_object_is_type(v, json_type_array) ||
+          json_object_array_length(v) > LIE_DRY_BREAKERS_MAX) return NULL;
+      requested.set |= LIE_PENALTY_DRY_BREAKERS;
+      requested.breaker_count = (uint32_t)json_object_array_length(v);
+      for (size_t k = 0; k < requested.breaker_count; ++k) {
+        json_object *s = json_object_array_get_idx(v, k);
+        if (!json_object_is_type(s, json_type_string)) return NULL;
+        const char *text = json_object_get_string(s);
+        size_t bytes = (size_t)json_object_get_string_len(s);
+        if (!bytes || bytes > LIE_DRY_BREAKER_BYTES || strlen(text) != bytes) return NULL;
+        memcpy(requested.breakers[k], text, bytes + 1);
+      }
+    }
   }
+  if (!lie_penalty_options_resolve(NULL, &requested, &penalties)) return NULL;
   /* Historical core streams predate configurable sampling and are greedy. */
   json_object *out = json_object_new_object();
   for (size_t k = 0; k < 4; ++k)
@@ -322,6 +353,16 @@ static json_object *core_generation(json_object *id) {
   nb_num(out, "seed", seed);
   nb_num(out, "top_k", top_k);
   nb_real(out, "min_p", min_p);
+  nb_real(out, "repeat_penalty", penalties.repeat_penalty);
+  nb_num(out, "repeat_last_n", penalties.repeat_last_n);
+  nb_real(out, "dry_multiplier", penalties.dry.multiplier);
+  nb_real(out, "dry_base", penalties.dry.base);
+  nb_num(out, "dry_allowed_length", penalties.dry.allowed_length);
+  nb_num(out, "dry_penalty_last_n", penalties.dry.penalty_last_n);
+  json_object *breakers = json_object_new_array();
+  for (size_t k = 0; k < penalties.breaker_count; ++k)
+    json_object_array_add(breakers, json_object_new_string(penalties.breakers[k]));
+  json_object_object_add(out, "dry_sequence_breakers", breakers);
   return out;
 }
 static bool steering_scale(json_object *o,const char *key,double *out){

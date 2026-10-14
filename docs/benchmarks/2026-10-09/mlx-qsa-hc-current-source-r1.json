@@ -1,0 +1,35 @@
+{
+  "spdx": "MIT",
+  "date": "2026-10-09",
+  "scope": "read-only selected-source and already-built PTX inspection; no GPU inference, build, or benchmark",
+  "original": {
+    "tensorfold_commit": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+    "recipe_patch": "4c0dea8ebe93a1d445d6a716b5a38995ff6e9362",
+    "forward_py_sha256": "f0c89a55f101cac9491c2f948be701003e003e343642b70686f463d60639a28a",
+    "hc_fused_py_sha256": "0cedb247eb4269e218dc61eb7edabe56e19a54fb98120bd39c1c961bd8b95994",
+    "retained_hc_mode2_ptx_sha256": "b0e6599f3247b67a387dc19116eb869174079b0864ac02eafc3369b80dd85746",
+    "retained_hc_mode2_fixture_slots": 9
+  },
+  "native": {
+    "worktree_branch": "feature/dgx-spark",
+    "source_checkpoint": "ea3da25d",
+    "collective_forward_c_sha256": "db77a8399a8f8d3b20b167afd5c72ae7e725177b429f31de8d22c8d12cec43f5",
+    "attn_prefill_storage_c_sha256": "ddb0cf8d0c68e1bb9804d11c2ed7a1c4d758e239d426a0e27a6835086f1063ac",
+    "attn_block_c_sha256": "f82ecd8b5e746e4d6ef259e8a966a684e353372d49eea776a35c5569f6c31b53",
+    "hc_write_norm_cu_sha256": "204bc5a980ffc56e1c17bc921746c67cc24fb4f553e8c5e381737c8f9d36806d",
+    "remote_hc_object_sha256": "e3d408cec98a67c5a0d0a9d47c45a88d21f570b159e2ef48893128e97c509858",
+    "extracted_selected_hc_ptx_sha256": "f51a5b51f8ef76280f2f433f0f82ae9c5b6951209f828b480760b868fa559311",
+    "selected_hc_entry": "write_norm<4096,2,4,2560,11,0,0>"
+  },
+  "observations": [
+    "Pinned forward.py attn_block calls qsa_pool once before its ATT_ROWS loop, then qsa_rows and attention for each window with context equal to that window's end.",
+    "Current collective attention_prompt, standalone storage prefill and standalone tiled attention each enqueue the pool before their tile loop and give row selection and attention a window-end context. The historical per-window-pool and whole-piece-launch findings no longer describe these current caller sources.",
+    "The current .158 HC object matches the current hc_write_norm.cu hash and contains the selected D2560/S4/BF16/slots11 entry. The retained original generated fixture uses slots9, so it cannot establish generated-code or numerical identity for slots11.",
+    "Retained original MODE2 PTX emits BF16 fused residual FMA, and the current selected native PTX also emits BF16 fused residual FMA. This identifies one operation family, not full HC parity."
+  ],
+  "open": [
+    "Actual selected original slots11 generated artifact and corresponding native arithmetic/register/dataflow comparison.",
+    "Current-build intermediate State/logit, injected-fault and whole-model numerical comparison.",
+    "Matched, repeated prefill/decode performance after algorithm and numerical closure."
+  ]
+}

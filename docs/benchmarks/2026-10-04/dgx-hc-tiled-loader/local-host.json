@@ -1,0 +1,64 @@
+{
+  "cpu": [
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build/host-core",
+        "--target",
+        "test-affine4-tiled",
+        "test-cuda-weight-owner",
+        "test-qwen-model-weights",
+        "test-qwen-hc-weights",
+        "test-qwen-graph-owner",
+        "test-weights",
+        "test-hc",
+        "test-hc-prefill-upmix-contract"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/host-core",
+        "--output-on-failure",
+        "-R",
+        "^(affine4-tiled-contract-cpu|cuda-weight-owner-cpu-fixture|qwen-model-weight-catalogue-cpu|qwen-hc-weights-cpu|qwen-graph-owner-cpu|weights-synthetic|hc-contract-cpu|hc-prefill-upmix-contract-cpu)$"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "asan": [
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build/host-core-asan",
+        "--target",
+        "test-affine4-tiled",
+        "test-cuda-weight-owner",
+        "test-qwen-model-weights",
+        "test-qwen-hc-weights",
+        "test-qwen-graph-owner",
+        "test-weights",
+        "test-hc",
+        "test-hc-prefill-upmix-contract"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/host-core-asan",
+        "--output-on-failure",
+        "-R",
+        "^(affine4-tiled-contract-cpu|cuda-weight-owner-cpu-fixture|qwen-model-weight-catalogue-cpu|qwen-hc-weights-cpu|qwen-graph-owner-cpu|weights-synthetic|hc-contract-cpu|hc-prefill-upmix-contract-cpu)$"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "asan_options": "detect_leaks=0:halt_on_error=1",
+  "local_lsan_reason": "Known local ptrace constraint; remote focused CPU suites use detect_leaks=1"
+}

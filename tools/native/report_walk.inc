@@ -46,6 +46,7 @@ static bool walk_prefix_inputs(json_object *corpus,json_object *inputs,int64_t p
 static bool walk_evidence(json_object *rows,json_object *id,json_object *inputs,
                            size_t reps,nb_error *e) {
   size_t points=json_object_array_length(inputs),seen=0,begins=0;
+  bool profile_seen=false;
   json_object *corpus=NULL,*last=NULL,*begin_row=NULL,*restore=NULL;
   int64_t pp=nb_number(id,"pp_target"),context=nb_number(id,"context_capacity");
   bool modern=eqs(id,"suite","corpus-walk");
@@ -87,7 +88,8 @@ static bool walk_evidence(json_object *rows,json_object *id,json_object *inputs,
   for(size_t i=1;i<json_object_array_length(rows);++i){
     json_object *row=json_object_array_get_idx(rows,i);
     if(eqs(row,"event","corpus")){
-      CHECK(!corpus&&!seen&&ids(row)&&eqs(row,"tokenization","raw-utf8-no-chat-template")&&
+      CHECK(!corpus&&!seen&&ids(row)&&(eqs(row,"tokenization","raw-utf8-no-chat-template")||
+            eqs(row,"tokenization","explicit-token-ids"))&&
             nb_count(row,"source_bytes",1,LIE_CHAT_BODY_BYTES,NULL)&&
             nb_count(row,"tokenized_source_tokens",nb_number(row,"prompt_tokens"),LIE_CHAT_BODY_BYTES,NULL)&&
             walk_hash_string(row,"source_text_sha256"),"Invalid DS4 physical corpus");
@@ -97,7 +99,19 @@ static bool walk_evidence(json_object *rows,json_object *id,json_object *inputs,
             nb_count(row,"point",(int64_t)(seen%points),(int64_t)(seen%points),NULL)&&
             nb_count(row,"rep",(int64_t)(seen/points),(int64_t)(seen/points),NULL)&&
             nb_count(row,"users",users,users,NULL),"Missing or reordered corpus sample begin");
-      begin_row=row;++begins;
+      begin_row=row;profile_seen=false;++begins;
+    }else if(eqs(row,"event","execution_profile")){
+      /* Optional diagnostics belong to one completed sample. They do not prove
+       * numerical correctness or contribute to throughput accounting. */
+      CHECK(last&&!begin_row&&!profile_seen&&i>0&&
+            eqs(json_object_array_get_idx(rows,i-1),"event","sample")&&
+            nb_same(row,last,"point")&&nb_same(row,last,"rep")&&nb_same(row,last,"warmup")&&
+            nb_count(row,"live_runtime",1,1,NULL)&&
+            eqs(row,"dispatch_scope","model-lifetime-through-decode-end")&&
+            eqs(row,"graph_scope","live-runtime-through-decode-end")&&
+            eqs(nb_get(row,"execution_profile"),"schema","synapse-lie.qwen4exp-dispatch.v1"),
+            "Unbound or invalid corpus execution profile");
+      profile_seen=true;
     }else if(eqs(row,"event","sample")){
       size_t point=seen%points;int64_t rep=(int64_t)(seen/points);
       CHECK(begin_row&&seen<points*reps&&nb_count(row,"point",(int64_t)point,(int64_t)point,NULL)&&

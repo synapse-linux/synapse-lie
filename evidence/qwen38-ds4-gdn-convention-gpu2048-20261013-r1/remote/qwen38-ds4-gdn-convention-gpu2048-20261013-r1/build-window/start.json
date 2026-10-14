@@ -1,0 +1,49 @@
+{
+  "supervisor": {
+    "pid": 912649,
+    "start_ticks": 53310825,
+    "group": 912649,
+    "parent": 912648,
+    "state": "R"
+  },
+  "started_ns": 1791915922789983140,
+  "argv": [
+    "bash",
+    "/src/evidence-build.sh"
+  ],
+  "image": "sha256:05620ace4085baa58e1e4049cd6e9512c5c54959d32744019766672a5d2c824a",
+  "gpu": false,
+  "memory_budget_mib": 8192,
+  "environment": {
+    "LC_ALL": "C",
+    "CUDA_VISIBLE_DEVICES": "-1"
+  },
+  "mounts": [
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/qwen38-ds4-gdn-convention-gpu2048-20261013-r1",
+      "/src",
+      false
+    ],
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/qwen38-ds4-gdn-convention-gpu2048-20261013-r1",
+      "/build",
+      true
+    ]
+  ],
+  "thermal_profile": "fan-controller-firmware-margin-v1",
+  "exit_code": 125,
+  "errors": [],
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "container": "b7859b38417fc2ca4ec48236ae200492fac462dbe263638b2f373f18676651fc",
+  "child": {
+    "pid": 912749,
+    "start_ticks": 53310899,
+    "group": 912749,
+    "parent": 912726,
+    "state": "S"
+  }
+}

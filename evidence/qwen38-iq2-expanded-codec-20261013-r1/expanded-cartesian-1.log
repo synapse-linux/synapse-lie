@@ -1,0 +1,7 @@
+Test project /tmp/lie-ds4-decode-host-20261013
+    Start 130: qwen4exp-expert-pack-lossless-cpu
+1/1 Test #130: qwen4exp-expert-pack-lossless-cpu ...   Passed    0.62 sec
+
+100% tests passed out of 1
+
+Total Test time (real) =   0.62 sec

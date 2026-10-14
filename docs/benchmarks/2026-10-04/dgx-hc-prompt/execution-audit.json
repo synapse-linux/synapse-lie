@@ -1,0 +1,562 @@
+{
+  "schema": "synapse-lie.tensorfold-execution-audit.v1",
+  "scope": "Static pinned source audit and saved GPU execution receipts; no new model forward or causal performance attribution",
+  "source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "recipe_pin": "4c0dea8ebe93a1d445d6a716b5a38995ff6e9362",
+  "original_files_verified": 815,
+  "native_compiled_source_files_unchanged": 171,
+  "native_compiled_source_files_verified": 192,
+  "native_diagnostic_production_files_unchanged_after_router": 179,
+  "preceding_build_files_verified_by_exact_addition_removal": [
+    "CMakeLists.txt:private-hc-check-rng-additions"
+  ],
+  "independent_prefill_upmix_source_files_verified": 7,
+  "independent_hc_check_rng_source_files_verified": 7,
+  "runtime_changes_since_qsa64": [
+    "kernels/cuda/moe.cu",
+    "CMakeLists.txt",
+    "include/lie/cuda_qwen_weights.h",
+    "include/lie/qwen_hc_weights.h",
+    "include/lie/weights.h",
+    "src/cuda_qwen_weights.c",
+    "src/models/qwen_hc_weights.c",
+    "src/models/qwen_model_weights.c"
+  ],
+  "controls": {
+    "prose": {
+      "multi_decoder_eager": true,
+      "prefill_hc_write_norm_fusion": true,
+      "prefill_hc_upmix_fusion": true,
+      "prompt_tokens": 64,
+      "full_output_witnesses": 12
+    },
+    "128k": {
+      "multi_decoder_eager": true,
+      "prefill_hc_write_norm_fusion": true,
+      "prefill_hc_upmix_fusion": true,
+      "prompt_tokens": 131072,
+      "full_output_witnesses": 2
+    }
+  },
+  "receipt_sha256": {
+    "docs/benchmarks/2026-10-04/dgx-prefill-upmix/qualification.json": "f3fc0b898fdff6711869933bd4dc18bad9efe9653ab9219a70a0e73fa2b2c4bd",
+    "docs/benchmarks/2026-10-04/dgx-prefill-upmix/primitive.json": "9f7c511260fccdefa2c0cd44a25c5e9a37ea57f6f5f2f2d59463925c864bbdaf",
+    "docs/benchmarks/2026-10-04/dgx-prefill-upmix/source.json": "a5c3da2899db1db940f04bd584dabbe4217c3ae30482d1509d7468239ecfdfd1",
+    "docs/benchmarks/2026-10-04/dgx-prefill-upmix/collector-source.json": "7f0e05e95d74f9eabb54707ca3352b1ea55296ca7d1608128b88d67f8d978fdd",
+    "docs/benchmarks/2026-10-04/dgx-prefill-upmix/collection.json": "c0dc759b74d4e6bd35fb082122dd0c5daa001a1a238ae1bd58df8e0f7a87b0d0",
+    "docs/benchmarks/2026-10-04/dgx-prefill-upmix/postflight.json": "c1590d6dc57966cb1e1d4e611bfad8204313db4af2935a2e89a7580d5f24cdb8",
+    "docs/benchmarks/2026-10-04/dgx-prefill-upmix/download.json": "8114d68e20f8b33b949f66578f289650b815c3f7060edabee82a4fe94a8ab4d3",
+    "docs/benchmarks/2026-10-04/dgx-prefill-upmix/members.json": "ee7dcd8148a5ca92077964c07f004c1b3eb6a6d0bd8e8be1543e58424d629bf9",
+    "docs/benchmarks/2026-10-04/dgx-prefill-upmix/host-cpu.json": "fb0fb8786fac64038cdce8c337ee47595103a484d1bd29a50fe9b35eec088c81",
+    "docs/benchmarks/2026-10-04/dgx-prefill-upmix/host-asan.json": "b0da9fed4456ff13909c559a4b9fb5668456232fbe02dff2686d0708caf5ac73",
+    "docs/benchmarks/2026-10-04/dgx-prefill-upmix/helper-boundaries.json": "ec9344cc080526a3c624971552fbb689ba345ed038748afbf5cf49538d2b5300",
+    "docs/benchmarks/2026-10-04/dgx-prefill-upmix/telemetry.json": "0fa5562e8af737559a23d13c7da3d98d122eb1f37e075c12d3ce7f1e7f6f2876",
+    "docs/benchmarks/2026-10-04/dgx-prefill-upmix/receipt-bindings.json": "93b93cc6993f291b8ea61656b77c2d155a3f41d26c2434370d1657dcb1aceffa",
+    "docs/benchmarks/2026-10-04/dgx-hc-tiled-loader/qualification.json": "cb93297e43caa6b00b5d3b06e3abd16446828ca8a6b6aeed19da3ab5a8964e4b",
+    "docs/benchmarks/2026-10-04/dgx-hc-tiled-loader/original-layouts.json": "a6d6b9524405ea9c928961c4a8d9fd61f0cd06f72067d7b702a9da7f1df892aa",
+    "docs/benchmarks/2026-10-04/dgx-hc-tiled-loader/source.json": "f44a3aeccf0cce741bac9c3c674cc9a7da7d26088346df81f82a13789de8310b",
+    "docs/benchmarks/2026-10-04/dgx-hc-tiled-loader/collector-source.json": "eea9961de36b194ee1ad0e7f7a75ec4f12dc9804bad96c4d9cd5d52151212c1d",
+    "docs/benchmarks/2026-10-04/dgx-hc-tiled-loader/initial-failure.json": "96eab60804ed4c32e3fbd699196503140276182ad8eef0e19760e728152320fe",
+    "docs/benchmarks/2026-10-04/dgx-hc-tiled-loader/compiled-source.json": "23096ea65eec20897a3df270436b6962a0392d5a9e7dc44476baf106acc77244",
+    "docs/benchmarks/2026-10-04/dgx-hc-tiled-loader/comparisons.json": "61b44d6990afc877960896f8049bdc98314c306774f00ce7ca4665ae46d8aa2c",
+    "docs/benchmarks/2026-10-04/dgx-hc-tiled-loader/monitor-summary.json": "2d62081f14e39153c90c87241dd6333490e1bc653d66b701077739a2174a1cc0",
+    "docs/benchmarks/2026-10-04/dgx-hc-tiled-loader/local-host.json": "53d1c865f4290813020c286f41edb9732d69db3293e09bd85375ba9c8cc77b4e",
+    "docs/benchmarks/2026-10-04/dgx-hc-tiled-loader/collection.json": "c0a52a5dcef37c630b3fd60bbb2c18e4b9158929b8da34a6a5ccaef866d5c85f",
+    "docs/benchmarks/2026-10-04/dgx-hc-tiled-loader/postflight.json": "5b32e66509e40163c6bd930ef283782695b917281dd66a80d92ba5377dfa2211",
+    "docs/benchmarks/2026-10-04/dgx-hc-tiled-loader/download.json": "0a488112446813906fee730573a9b6010c1490cb3ff39e9f5db98237f13bf002",
+    "docs/benchmarks/2026-10-04/dgx-hc-tiled-loader/members.json": "65ab7bb1f265e845e0d41daa3ffcd76a87b4fc95e16264b84ae5acdac466d2c8",
+    "docs/benchmarks/2026-10-04/dgx-hc-tiled-loader/receipt-bindings.json": "3186386c26874cb2cba7bce8850615fbcc983f28fc1408b993323adcc3c328be",
+    "docs/benchmarks/2026-10-04/dgx-hc-tiled-loader/local-audit.json": "19d82bf0fb2da0741195f1afb096c811fb0c0a5252c735fda1720b745cbe6f77",
+    "docs/benchmarks/2026-10-04/dgx-hc-tiled-loader/local-helper.json": "186bc736eae72253c664cf57f8c73265356a13a5f5eef7622bf1723a5b3802b2",
+    "docs/benchmarks/2026-10-04/dgx-hc-tiled-model/capture.json": "5287a06e8caafdbdbee1c906bb487b1b5c287961aacb705db35d3a5423dacdda",
+    "docs/benchmarks/2026-10-04/dgx-hc-tiled-model/field-comparison.json": "8feb8409007a6143dac177343cd4762b5d15af8d7943aea8f42d89e289941116",
+    "docs/benchmarks/2026-10-04/dgx-hc-tiled-model/output-comparison.json": "902c611128b926dd7e429cb538a7f319e02a2b33f9c72589a8ee71f8c6e5c3b6",
+    "docs/benchmarks/2026-10-04/dgx-hc-tiled-model/activation-manifest.json": "324fa1745ccd38e3f4cd2e79983edcfe50e91efbc50193f45e792d91987188fd",
+    "docs/benchmarks/2026-10-04/dgx-hc-tiled-model/original-capture.json": "c36800195fd4c853da50c3a58486e966e0e05ce5fdeb382a51d7989637036ae5",
+    "docs/benchmarks/2026-10-04/dgx-hc-tiled-model/source.json": "a919c9bbcc7d99292c32ab492ee5c9fdf0b7a696ebfb976725548a684a5cbd9e",
+    "docs/benchmarks/2026-10-04/dgx-hc-tiled-model/collector-source.json": "0335e58772e3988e3c1525a97a89c05639a1031f9f8f093e87a376b336414819",
+    "docs/benchmarks/2026-10-04/dgx-hc-tiled-model/local-tools.json": "25c495b134759a9017a418c55b291dd1a2e83485d257837bbea88f843094292c",
+    "docs/benchmarks/2026-10-04/dgx-hc-tiled-model/capture-monitor.json": "44e07e5853f762dc0217ae574736db1fbee5859b5c711d55d8131f4324419aa7",
+    "docs/benchmarks/2026-10-04/dgx-hc-tiled-model/128k-control.json": "6e67e66cd78e338e4a13a989a81c34c40469acec8ce563577e427a5ba99716cc",
+    "docs/benchmarks/2026-10-04/dgx-hc-tiled-model/timing-summary.json": "08661375d90c408b2e65b800f95eeb4ad810ad1155fa6b8f46e059614326432d",
+    "docs/benchmarks/2026-10-04/dgx-hc-tiled-model/128k-outputs.json": "2a0673d6722c9d249a796b4e0a463276a55aedb5d6f456b3b2be23f993597a06",
+    "docs/benchmarks/2026-10-04/dgx-hc-tiled-model/performance-monitor.json": "e6181356ef2609cd1bae72237e1e7fe62895f75de89de867767a6d204510e38f",
+    "docs/benchmarks/2026-10-04/dgx-hc-tiled-model/native-collection.json": "6896fa38861f1e3ca4612efdd1978b0b2bc3e13655f8b9e668009c717db7af25",
+    "docs/benchmarks/2026-10-04/dgx-hc-tiled-model/native-postflight.json": "a4ef4e599d7f6a2bfdaaad3ce6cdcef1772bc4a495a0f3b3be9a252dbe59ca06",
+    "docs/benchmarks/2026-10-04/dgx-hc-tiled-model/native-download.json": "615b5bf44e8e752aa1ee39320ab291a66583ca87de9b9edda40f7a68e39489b6",
+    "docs/benchmarks/2026-10-04/dgx-hc-tiled-model/native-members.json": "e6a6caa8fd18cf575cb49347d9b090dee77be1f2785cf42c29fb6a2fb5279f49",
+    "docs/benchmarks/2026-10-04/dgx-hc-tiled-model/original-collection.json": "a17a2fda55d973f4ddee7e5c30c3d80befd4016dfed9dedaaa9a0a29345ea36c",
+    "docs/benchmarks/2026-10-04/dgx-hc-tiled-model/original-postflight.json": "22118c3723814a96f5bdec2356a996bb548a52d99425a962de03d0d7b77c839e",
+    "docs/benchmarks/2026-10-04/dgx-hc-tiled-model/original-download.json": "25b873af8476ff1a2761c7e6d7778fd591350aa51ea98f14e051ec3d88965bfc",
+    "docs/benchmarks/2026-10-04/dgx-hc-tiled-model/original-members.json": "c231be55c57a3ca1c09d410fdfdef0a90f3acede76987ca01f72c82c44513e1d",
+    "docs/benchmarks/2026-10-04/dgx-hc-tiled-model/performance-collection.json": "16c97313cf412af7994f62119489a23d183922dba897e6a9f90df2d693f1a75a",
+    "docs/benchmarks/2026-10-04/dgx-hc-tiled-model/performance-postflight.json": "37b973b9de3f12952eca4c97e101b04300dcc15090eb248ec310a0bb7dbbef6b",
+    "docs/benchmarks/2026-10-04/dgx-hc-tiled-model/performance-download.json": "b185c6f631654b33bba1300632b57ea9e80e80dd8bfed15f85e4af4bd4ae116b",
+    "docs/benchmarks/2026-10-04/dgx-hc-tiled-model/performance-members.json": "c74449850de20fa5b17a5c2f567e29292a37615a611a65927a99a533f4bb2d9f",
+    "docs/benchmarks/2026-10-04/dgx-hc-tiled-model/receipt-bindings.json": "05809e48114d207ebe0be7a2f1456d62ef5abb601b64fb9a9cc67b40cf2daa5e",
+    "docs/benchmarks/2026-10-04/dgx-hc-tiled-model/local-audit.json": "07863c5d6c60baac3775c161d29c8ba985981ba22757c5bf108701756ca185b4",
+    "docs/benchmarks/2026-10-04/dgx-hc-tiled-model/local-audit-initial-failure.json": "554a036e4f8071b44cbfb5155c3006ab218716ce124064895f7188b69501d294",
+    "docs/benchmarks/2026-10-04/dgx-hc-tiled-model/original-execution.json": "21d6160e0345be960eb319754a4f790326f8174bccbf7169917005b8d2e01a5f",
+    "docs/benchmarks/2026-10-04/dgx-state-logits/capture.json": "f2e8104c8d5129498f073a15d10555b0ef03a24d371e5777c1efac1b9e675697",
+    "docs/benchmarks/2026-10-04/dgx-state-logits/field-comparison.json": "8feb8409007a6143dac177343cd4762b5d15af8d7943aea8f42d89e289941116",
+    "docs/benchmarks/2026-10-04/dgx-state-logits/output-comparison.json": "902c611128b926dd7e429cb538a7f319e02a2b33f9c72589a8ee71f8c6e5c3b6",
+    "docs/benchmarks/2026-10-04/dgx-state-logits/activation-manifest.json": "324fa1745ccd38e3f4cd2e79983edcfe50e91efbc50193f45e792d91987188fd",
+    "docs/benchmarks/2026-10-04/dgx-state-logits/original-capture.json": "c36800195fd4c853da50c3a58486e966e0e05ce5fdeb382a51d7989637036ae5",
+    "docs/benchmarks/2026-10-04/dgx-state-logits/ctest-receipts.json": "1872b27f867645ed895cf4f8c054589cdc2eeebb96ac5792a74f6fdcdde70e55",
+    "docs/benchmarks/2026-10-04/dgx-state-logits/asan-no-lsan-receipt.json": "601db7a278ca072b56a27b936e6249bd9a4314e773e8d4e56166159ec0d24e54",
+    "docs/benchmarks/2026-10-04/dgx-state-logits/syntax.json": "bd0064d64654545ff64d5b4448f9bea6e6e76e6bfbfb86818249ad31060ce7d6",
+    "docs/benchmarks/2026-10-04/dgx-state-logits/helper-boundary.json": "fb3da6559aebb5b0bc5aafeeeb77176cfbbd0c0a97ecd42c469f88d5c544b053",
+    "docs/benchmarks/2026-10-04/dgx-state-logits/helper-boundary-final.json": "406295b88599831208bbff2a20a3ab0cc80cf496104d8d2e29c560f5f50cb45c",
+    "docs/benchmarks/2026-10-04/dgx-state-logits/native-collection.json": "0dec91820b81ce03abfcc4bd07ae2f045d40e4688dc2e58cab3320c061984201",
+    "docs/benchmarks/2026-10-04/dgx-state-logits/native-postflight.json": "763358c5da802e70d79be20f74df3bdd2349b975d8bc699bd2d9358513fbcebd",
+    "docs/benchmarks/2026-10-04/dgx-state-logits/original-collection.json": "97a8a706403c24e754f447118e7a1988b1ddf4c0f3d95381a4b6fbf0267ade16",
+    "docs/benchmarks/2026-10-04/dgx-state-logits/original-postflight.json": "cb53d749213e7fcf5709c1b831e80cb0a575dcf31afa091f221228ecc0cbeaf1",
+    "docs/benchmarks/2026-10-04/dgx-state-logits/native-download.json": "dfe562a63ccaf914bc5a91fce728f4a277d3b27c6a632b4b9ebf7353d985ab15",
+    "docs/benchmarks/2026-10-04/dgx-state-logits/original-download.json": "4704121ecfcd46838af94308f118c882533d5c62d52f9553de01f669e9cab6a7",
+    "docs/benchmarks/2026-10-04/dgx-state-logits/final-syntax.json": "d4cade69ee740f8abc50fd016318f7d701b9df9848f1102f0c8dcf9729813c75",
+    "docs/benchmarks/2026-10-04/dgx-state-logits/native-members.json": "e5623b39f05f41221e5be68b7f207b3a1eb2781e83e962363f19812631a1359b",
+    "docs/benchmarks/2026-10-04/dgx-state-logits/original-members.json": "eb3b28e72392ac6a1e0ab714e511f423343ff2209cb795b3814532cc8574e43b",
+    "docs/benchmarks/2026-10-04/dgx-state-logits/receipt-bindings.json": "30e1be7fdefb8786c57cc8f7d9f94ed9bdba8a26356d932a73d6b31feef6df65",
+    "evidence/native-qsa-layout-collection-r2/raw/native-qsa-layout-prose-r1/result.json": "dcb290b62c158e41057fc5e2ebdadcf75a18e7a4b26c913c1e94dfd5e7e86684",
+    "evidence/native-qsa-layout-collection-r2/raw/native-qsa-layout-prose-r1/original-v061/command.log": "1d776170b3e64a49b7d28573da2ad80f640ee09bccd8332229e307f14253c6fb",
+    "evidence/native-qsa-layout-collection-r2/raw/native-qsa-layout-prose-r1/timing-summary.json": "dd319e74be289314cebc442ad581696bb37e63065526245af3939f394070ae4e",
+    "evidence/native-qsa-layout-collection-r2/raw/native-qsa-layout-128k-r1/result.json": "512ccf9e300e136f2b3fb4b1f480a371d2e3b0f64899a3aae797103b6d665d9d",
+    "evidence/native-qsa-layout-collection-r2/raw/native-qsa-layout-128k-r1/original-v061/command.log": "2fcca92dedc683f62ba45abeb2792496b2e22a4dfb298ac007443a5f4fe164d4",
+    "evidence/native-qsa-layout-collection-r2/raw/native-qsa-layout-128k-r1/timing-summary.json": "7f02e3903d8f74e40a2de974e3f68dddbeeafc92c054e47f3953c299ac2271f8",
+    "docs/benchmarks/2026-10-04/dgx-hc-check-rng/build-definition.json": "667d3b4b48e828bc565f3ddc05a473aadf2e97e03fa6a673dfc68615176e0c19",
+    "docs/benchmarks/2026-10-04/dgx-hc-check-rng/build.log": "50465a8384de80ae1e4410a2e3a91bc03284d8c7ace40a677da1e34384cd9972",
+    "docs/benchmarks/2026-10-04/dgx-hc-check-rng/collection.json": "c0b56d880bad143710573f0c2c0effd2370f2d52e10efc3148e2b0238247430f",
+    "docs/benchmarks/2026-10-04/dgx-hc-check-rng/collector-source.json": "150feb51ec8b66a2ea77d778951e82c83ca6e7febbb91eaec96412f9ef542969",
+    "docs/benchmarks/2026-10-04/dgx-hc-check-rng/ctest-asan.log": "e4a634147b472dec1823e6cad30cec7c9d4bfd72e36a2e441f30971bd6b76ee6",
+    "docs/benchmarks/2026-10-04/dgx-hc-check-rng/ctest-ordinary.log": "de306cb2040d33d24ae3d737cd6baae527130e548ac9f2a03439016140e234a1",
+    "docs/benchmarks/2026-10-04/dgx-hc-check-rng/ctest.json": "24a340d8cbaa4d62307d1b1f5643222f15bfdde7d72f385e8c80a1962a0a5e75",
+    "docs/benchmarks/2026-10-04/dgx-hc-check-rng/download.json": "99ca5bd393aea04337834b6c3107fa6246c04110cf6cfcbcf144782d61f2020d",
+    "docs/benchmarks/2026-10-04/dgx-hc-check-rng/initial-failure.json": "fa867611d098128724cbe0d181e946d7cbadfb40d381b54a2321b0999a331f6f",
+    "docs/benchmarks/2026-10-04/dgx-hc-check-rng/initial-local-asan.json": "419b07b07d72cfb9c63ac173896e381ee34a958f0da03eac08ee352962cf223a",
+    "docs/benchmarks/2026-10-04/dgx-hc-check-rng/initial-primitive.json": "f10c3d5058629de55367c1c38d17a5874e1a98851f17d3c197977b9c789714d7",
+    "docs/benchmarks/2026-10-04/dgx-hc-check-rng/initial-source.json": "45945f5277738207b8781a490d8eab6f8141d787bba2fdf6f08147156d451089",
+    "docs/benchmarks/2026-10-04/dgx-hc-check-rng/installed-package.json": "a77ba65ad0966a938b3abe54622bedf89fffbddfd7fb9607e98fed5522aeee00",
+    "docs/benchmarks/2026-10-04/dgx-hc-check-rng/local-asan.json": "41483dc5bf7235c05f03b348bfb3641dc4648572542f7ca40b467363f3490186",
+    "docs/benchmarks/2026-10-04/dgx-hc-check-rng/members.json": "7011541d9c88818c719dd3333a6177870f45a719756e88c3cbe5261ac85be1e9",
+    "docs/benchmarks/2026-10-04/dgx-hc-check-rng/postflight.json": "6324ed7c8658b5a7a7ffd50a49f5a7c1e421b724a8277fbc68d8d0c4ecd2aad7",
+    "docs/benchmarks/2026-10-04/dgx-hc-check-rng/primitive.json": "1419841f5953172c067b5877c60314dc2b71671438900ae5a4bee9adc86ec731",
+    "docs/benchmarks/2026-10-04/dgx-hc-check-rng/qualification.json": "a8e576be3cd06127d0346f0cc5f02b2d9112f847aacb28224db1df29d03a5fad",
+    "docs/benchmarks/2026-10-04/dgx-hc-check-rng/source.json": "e6fd253d1cef5071b04f65761929b28bb76b5290a03e7e729109a783b14ea9ce",
+    "docs/benchmarks/2026-10-04/dgx-hc-check-rng/local-audit.json": "6d50d75d788ba4ff2b6ba7943a26e599ab5a4fb5cd086e29daeb29b48873cd7f"
+  },
+  "native_qualification": "hc-prompt-activated-model128k",
+  "controls_are_preceding_router_baseline": true,
+  "model_controls_precede_hc_loader_rebuild": false,
+  "current_numerical_gates": {
+    "preceding_qsa64_gates": {
+      "qsa64_operator_exit_code": 0,
+      "actual_equal_input_scores": 393216,
+      "actual_equal_input_selection_ids": 24576,
+      "actual_model_capture_exit_code": 125,
+      "actual_model_fields_exact": false,
+      "actual_model_fields_compared": 72
+    },
+    "router_operator_exit_code": 0,
+    "actual_equal_input_router_weights": 22528,
+    "actual_4k_fields_exact": true,
+    "actual_4k_fields_compared": 921,
+    "actual_4k_model_capture_exit_code": 0,
+    "actual_128k_fields_exact": true,
+    "actual_128k_fields_compared": 72,
+    "actual_128k_model_capture_exit_code": 0,
+    "actual_128k_all_256_output_ids_equal": true,
+    "actual_128k_full_logits_vectors_exact": 256,
+    "actual_128k_state_logits_fields_exact": 548,
+    "actual_128k_state_logits_bytes_compared": 5154648640,
+    "state_frontiers": [
+      131072,
+      131326,
+      131327
+    ],
+    "pending_last_original_recurrent_candidate_excluded": true,
+    "prefill_upmix_primitive_fields_exact": 30,
+    "prefill_upmix_original_selfcheck_passed": true,
+    "prefill_upmix_model_selected": true,
+    "prefill_upmix_performance_measured": true,
+    "hc_layout_host_fields_exact": 1164,
+    "hc_layout_selected_device_fields_exact": 108,
+    "hc_layout_original_connections": 97,
+    "rebuilt_loader_model_forward_qualified": true,
+    "rebuilt_loader_performance_measured": true,
+    "rebuilt_loader_state_logits_fields_exact": 548,
+    "rebuilt_loader_full_logits_vectors_exact": 256,
+    "rebuilt_loader_uninstrumented_control": {
+      "native": {
+        "values": [
+          {
+            "trial": 0,
+            "warmup": false,
+            "prefill_token_s": 1722.7003838081798,
+            "decode_token_s": 25.79509592837472
+          }
+        ],
+        "prefill_median_token_s": 1722.7003838081798,
+        "decode_median_token_s": 25.79509592837472
+      },
+      "original-v061": {
+        "values": [
+          {
+            "trial": 0,
+            "warmup": false,
+            "prefill_token_s": 2338.476583414795,
+            "decode_token_s": 31.010593962057204
+          }
+        ],
+        "prefill_median_token_s": 2338.476583414795,
+        "decode_median_token_s": 31.010593962057204
+      }
+    },
+    "private_hc_check_rng": {
+      "source_files_verified": 7,
+      "rng_fields_exact": 64,
+      "counter_transitions_exact": 64,
+      "packing_fields_exact": 6,
+      "frozen_original_fields_exact": 10,
+      "production_model_selection": false,
+      "performance_measured": false,
+      "archive_members_verified": 356
+    },
+    "hc_prompt": {
+      "selfcheck_fields_exact": 30,
+      "guard_cases_passed": 6,
+      "private_draws": 7,
+      "model_upmix_submissions": 6144,
+      "fields_exact": 548,
+      "logits_exact": 256,
+      "output_ids_exact": 256,
+      "current_performance_control": {
+        "scope": "Serial native/original AR controls; uncontrollable filesystem/thermal history, no MTP comparison or established scheduler gain",
+        "quality_qualified": true,
+        "arms": {
+          "native": {
+            "values": [
+              {
+                "trial": 0,
+                "warmup": false,
+                "prefill_token_s": 1788.3855483079903,
+                "decode_token_s": 25.880117862079835
+              }
+            ],
+            "prefill_median_token_s": 1788.3855483079903,
+            "decode_median_token_s": 25.880117862079835
+          },
+          "original-v061": {
+            "values": [
+              {
+                "trial": 0,
+                "warmup": false,
+                "prefill_token_s": 2350.4322494525627,
+                "decode_token_s": 31.018669227126843
+              }
+            ],
+            "prefill_median_token_s": 2350.4322494525627,
+            "decode_median_token_s": 31.018669227126843
+          }
+        }
+      }
+    }
+  },
+  "conversion_one_to_one_accepted": false,
+  "performance_accepted": false,
+  "entries": [
+    {
+      "component": "prefill-hc-write-norm",
+      "original_sha256": {
+        "src/tensorfold/families/qwen4_exp/cuda/forward.py": "f0c89a55f101cac9491c2f948be701003e003e343642b70686f463d60639a28a",
+        "src/tensorfold/families/qwen4_exp/cuda/hc_fused.py": "0cedb247eb4269e218dc61eb7edabe56e19a54fb98120bd39c1c961bd8b95994",
+        "src/tensorfold/families/qwen4_exp/cuda/hc_check.py": "e5241860067d233fb438ca1c71d736f1932e355caf92a81198f5af7077c6fbcd"
+      },
+      "native_sha256": {
+        "src/cuda_linear_layer.c": "303b904540bf4e13157805a8e43239b320162af38e074d861ea900bf161c2adf",
+        "src/cuda_attn_layer.c": "061e69abddb4c15830b042cade6a8d0151c6a27a2843ca504cbeb24e72277313",
+        "src/cuda_hc.c": "57a5123fe03e56547af545a61adba641e394254f1a21c9d03ab0a651eb914927",
+        "kernels/cuda/hc.cu": "29c9beb7751de9472b905dc60f30babc74690d76b62cae02922b1962aa2d769b"
+      },
+      "status": "open",
+      "observation": "Original enables one fused writeback/normalization launch; native uses separate launches."
+    },
+    {
+      "component": "prefill-hc-upmix",
+      "original_sha256": {
+        "src/tensorfold/families/qwen4_exp/cuda/forward.py": "f0c89a55f101cac9491c2f948be701003e003e343642b70686f463d60639a28a",
+        "src/tensorfold/families/qwen4_exp/cuda/hc_upmix.py": "e2d0a75c4b080e511fdb14f67786b7b90a18c762b4644b45feefc8f1f7afb577",
+        "src/tensorfold/families/qwen4_exp/cuda/hc_check.py": "e5241860067d233fb438ca1c71d736f1932e355caf92a81198f5af7077c6fbcd"
+      },
+      "native_sha256": {
+        "src/cuda_hc.c": "57a5123fe03e56547af545a61adba641e394254f1a21c9d03ab0a651eb914927",
+        "src/cuda_hc_contract.c": "ec5a09bbc6de4fd42f517f9ffbadb9b4d01134b3cfe62d3396ebff3d495a3cb6",
+        "kernels/cuda/hc_fused.cu": "8344e80aa98e0d00b2cd8733140da438913065b3c58e8fe68a1a951e43837b38"
+      },
+      "status": "original-selfcheck-selected-full128k-byte-qualified",
+      "observation": "Actual6144 upmix submissions; all548 state/logit fields and256 outputs exact. Remaining original execution branches and performance acceptance stay open."
+    },
+    {
+      "component": "decode-qmm-dispatch",
+      "original_sha256": {
+        "src/tensorfold/families/qwen4_exp/cuda/qmm.py": "772123811351485844054504ecd27c3398cef8d043420c000b16b26d3a986e11"
+      },
+      "native_sha256": {
+        "src/cuda_qmm_contract.c": "e708fcff8714458ae7dd234e8d377a7466b3f1a443379d389751337c1f66f7a0",
+        "src/cuda_hc_contract.c": "ec5a09bbc6de4fd42f517f9ffbadb9b4d01134b3cfe62d3396ebff3d495a3cb6"
+      },
+      "status": "qualified-selected-model-shapes",
+      "observation": "Current PLE 1/4, output 8 and explicit HC 32 preserve recorded reduction order; arbitrary future shapes are not qualified."
+    },
+    {
+      "component": "decode-moe-arithmetic",
+      "original_sha256": {
+        "src/tensorfold/families/qwen4_exp/cuda/multi.py": "843ef7122094733abbb1c759324e400319cda4dddb6b61ee489630bdb28a4f5b",
+        "src/tensorfold/families/qwen4_exp/cuda/forward.py": "f0c89a55f101cac9491c2f948be701003e003e343642b70686f463d60639a28a"
+      },
+      "native_sha256": {
+        "src/cuda_qwen_graph_contract.c": "9839ef3d90eb29504a81ce6d24db6dfde4d78dab9196979ba7997a5ebc409a8b",
+        "src/cuda_linear_contract.c": "2e4d36b315e4da910b946d1400275414738c756ad65905d8cdf536939a2bda68",
+        "src/cuda_attn_layer_contract.c": "ec8d0bee2d980f06a32612cd74d7214a064a24d531ce65d824cdae9da473f823"
+      },
+      "status": "qualified-current-controls",
+      "observation": "Grouped BF16 expert arithmetic is independent of surrounding decode mode in both compared paths."
+    },
+    {
+      "component": "cuda-graph-selection",
+      "original_sha256": {
+        "src/tensorfold/families/qwen4_exp/cuda/engine.py": "5d0f6d58c4f8e879d523f38352e392bcdb77266ba03d01b98a2c2370d05c065d",
+        "src/tensorfold/families/qwen4_exp/cuda/multi.py": "843ef7122094733abbb1c759324e400319cda4dddb6b61ee489630bdb28a4f5b",
+        "src/tensorfold/families/qwen4_exp/cuda/graphs.py": "dc8b583b55e8c9bbc21b0100c0a24c68747027551ce52dc60e2db69508be647f"
+      },
+      "native_sha256": {
+        "src/cuda_qwen_graph.c": "dd094a22c946b1a8c00ba060c0a3d96312d23e46f6a71a71df8b3ff14417f329"
+      },
+      "status": "matched-eager-controls-serial-graphs-open",
+      "observation": "The compared original has five slots and uses eager MultiDecoder; constructor graphs=True does not mean replay is active. Original serial replay is a separate unported path."
+    },
+    {
+      "component": "ple-next-chunk-read-ahead",
+      "original_sha256": {
+        "src/tensorfold/families/qwen4_exp/cuda/multi.py": "843ef7122094733abbb1c759324e400319cda4dddb6b61ee489630bdb28a4f5b",
+        "src/tensorfold/families/qwen4_exp/cuda/forward.py": "f0c89a55f101cac9491c2f948be701003e003e343642b70686f463d60639a28a"
+      },
+      "native_sha256": {
+        "src/cuda_qwen_session.c": "d5e5ad5811790a47df9ba3ffab445ab5bc6e6aeb6bb25fa9f64bf3b522806ba1"
+      },
+      "status": "open",
+      "observation": "Original can read ahead the next prompt chunk; native submits PLE reads for the current window. Equivalent overlap has not been qualified."
+    },
+    {
+      "component": "batched-forward-and-memory",
+      "original_sha256": {
+        "src/tensorfold/families/qwen4_exp/cuda/multi.py": "843ef7122094733abbb1c759324e400319cda4dddb6b61ee489630bdb28a4f5b",
+        "src/tensorfold/families/qwen4_exp/cuda/forward.py": "f0c89a55f101cac9491c2f948be701003e003e343642b70686f463d60639a28a",
+        "src/tensorfold/families/qwen4_exp/cuda/state.py": "e37bdf97b2b04d2ad53242394a575bad4af3a4cc6ffd6d1e6189db0653d6868c"
+      },
+      "native_sha256": {
+        "src/cuda_qwen_graph.c": "dd094a22c946b1a8c00ba060c0a3d96312d23e46f6a71a71df8b3ff14417f329",
+        "src/cuda_qwen_session.c": "d5e5ad5811790a47df9ba3ffab445ab5bc6e6aeb6bb25fa9f64bf3b522806ba1",
+        "src/cuda_qwen_state.c": "58cc4ce6e92863a3803e338003c0869baa5f57765727589d11c784cb6d5392dd"
+      },
+      "status": "open",
+      "observation": "Original shares workspace and batches live rows with prompt passes; complete native GPU batch and matching growth/reuse are not yet qualified."
+    },
+    {
+      "component": "pending-branch-and-hc-buffer-reuse",
+      "original_sha256": {
+        "src/tensorfold/families/qwen4_exp/cuda/forward.py": "f0c89a55f101cac9491c2f948be701003e003e343642b70686f463d60639a28a"
+      },
+      "native_sha256": {
+        "src/cuda_linear_layer.c": "303b904540bf4e13157805a8e43239b320162af38e074d861ea900bf161c2adf",
+        "src/cuda_linear_contract.c": "2e4d36b315e4da910b946d1400275414738c756ad65905d8cdf536939a2bda68",
+        "src/cuda_attn_layer_contract.c": "ec8d0bee2d980f06a32612cd74d7214a064a24d531ce65d824cdae9da473f823"
+      },
+      "status": "open",
+      "observation": "Original defers a MoE branch to the next HC and uses its streams in place; native layers write the branch at layer exit and perform a separate mode-zero copy/PSS rebuild at the next layer entrance. Matching values does not accept this extra work as one-to-one."
+    },
+    {
+      "component": "multi-deltanet-dispatch",
+      "original_sha256": {
+        "src/tensorfold/families/qwen4_exp/cuda/multi.py": "843ef7122094733abbb1c759324e400319cda4dddb6b61ee489630bdb28a4f5b",
+        "src/tensorfold/families/qwen4_exp/cuda/forward.py": "f0c89a55f101cac9491c2f948be701003e003e343642b70686f463d60639a28a",
+        "src/tensorfold/families/qwen4_exp/cuda/gdn_multi.py": "8f9721bf2510b312c475d107637e0ee3fba427205d305947a6031700367e90d4"
+      },
+      "native_sha256": {
+        "src/cuda_qwen_graph_contract.c": "9839ef3d90eb29504a81ce6d24db6dfde4d78dab9196979ba7997a5ebc409a8b",
+        "src/cuda_gdn_block.c": "aaabef3ce7f6047766eb009cee5d6ad2f60291b554e8bcca8d4132cd565f5e61"
+      },
+      "status": "open",
+      "observation": "Original MultiDecoder sets gdn_tables even with one live request and selects the multi/tree path; native uses the serial chain. Current output equality does not establish dispatch parity."
+    },
+    {
+      "component": "multi-attention-dispatch",
+      "original_sha256": {
+        "src/tensorfold/families/qwen4_exp/cuda/multi.py": "843ef7122094733abbb1c759324e400319cda4dddb6b61ee489630bdb28a4f5b",
+        "src/tensorfold/families/qwen4_exp/cuda/forward.py": "f0c89a55f101cac9491c2f948be701003e003e343642b70686f463d60639a28a",
+        "src/tensorfold/families/qwen4_exp/cuda/attn_multi.py": "c075cf5e9c3dbf80a7ae2eaf3a6af4105d4efb23d78dc58721bb73636406cac7"
+      },
+      "native_sha256": {
+        "src/cuda_qwen_graph_contract.c": "9839ef3d90eb29504a81ce6d24db6dfde4d78dab9196979ba7997a5ebc409a8b",
+        "src/cuda_attn_block.c": "6c0565fbd1db185f895caeff3099c1545df4b520b1dcaffc3c3d2bd906e62c09"
+      },
+      "status": "open",
+      "observation": "Original MultiDecoder sets attn_step even with one live request and selects multi attention; native uses its single-state attention block. Current output equality does not establish dispatch parity."
+    },
+    {
+      "component": "prefill-qsa-and-attention-layout",
+      "original_sha256": {
+        "src/tensorfold/families/qwen4_exp/cuda/attention.py": "ab41744715725efb604a95be94c02ed5699e3dcb0148e5c1909ec8db1fa84692"
+      },
+      "native_sha256": {
+        "kernels/cuda/qsa_score.cu": "199a264cf68c852bf0acc9dca05352a2f48e45c6a99d64fa3d00153e7525ad02",
+        "kernels/cuda/attention.cu": "829184cacc33854a3754edc0d4b8c9a67cd952f06a4da2e98e8738dc7d046e6e"
+      },
+      "status": "qsa-layout-and-actual-128k-fields-qualified-execution-open",
+      "observation": "Original64-block layout and original router instruction rounding restore all72 observed actual128K query/pooled/score/selection fields;256 AR outputs match. Complete attention/forward execution conversion and performance remain open."
+    },
+    {
+      "component": "state-and-completion",
+      "original_sha256": {
+        "src/tensorfold/families/qwen4_exp/cuda/forward.py": "f0c89a55f101cac9491c2f948be701003e003e343642b70686f463d60639a28a",
+        "src/tensorfold/families/qwen4_exp/cuda/multi.py": "843ef7122094733abbb1c759324e400319cda4dddb6b61ee489630bdb28a4f5b"
+      },
+      "native_sha256": {
+        "src/cuda_qwen_state.c": "58cc4ce6e92863a3803e338003c0869baa5f57765727589d11c784cb6d5392dd",
+        "src/cuda_qwen_session.c": "d5e5ad5811790a47df9ba3ffab445ab5bc6e6aeb6bb25fa9f64bf3b522806ba1",
+        "src/generation.c": "32f02c98236b4a013a8cb99b5ebee6c17ca1d3f3c289b23ef855c9daa14275cb"
+      },
+      "status": "rebuilt-loader-full-logits-and-equivalent-state-qualified-execution-open",
+      "observation": "Fresh rebuilt-loader and unchanged original controls match all548 fields, all256 full logits and full256 AR outputs at128K. Timings are from separate uninstrumented arms; the final pending recurrent candidate and complete execution/performance acceptance remain open."
+    },
+    {
+      "component": "router-weight-instruction-rounding",
+      "original_sha256": {
+        "src/tensorfold/cuda/moe.py": "32c16689dad01b7e10ba8b6a80bec24ad856406c3ee2c13da9f3600f89319e7e"
+      },
+      "native_sha256": {
+        "kernels/cuda/moe.cu": "5486275152eeec12e0123abac5d70cc0f9867386b9d234cbbd745367c69afafa"
+      },
+      "status": "actual-equal-input-and-4k-fields-qualified",
+      "observation": "Original ex2.approx.f32/div.full.f32 restored before BF16 weights;22528 actual weights/IDs and921 model4K fields exact. Full execution/performance and long-context acceptance remain separate."
+    },
+    {
+      "component": "hc-tiled-fragment-loading",
+      "original_sha256": {
+        "src/tensorfold/families/qwen4_exp/cuda/weights.py": "7d765c4106584ae688bec4f4ff6888e1defc1bf06689a1ee8dab48d21938a9e6",
+        "src/tensorfold/families/qwen4_exp/cuda/qmm.py": "772123811351485844054504ecd27c3398cef8d043420c000b16b26d3a986e11"
+      },
+      "native_sha256": {
+        "src/affine4_tiled.c": "599a7384cb736dbc2a217e6d7b94ded98c277896ae200d934903e3478da43452",
+        "src/cuda_qwen_weights.c": "3a2354d925738b4113cb26740e97390859ca0cc783c60607060ee888e43359a2",
+        "src/models/qwen_model_weights.c": "925e38e8bd2cf81bf8e165c70c39650d2222f9f497eec7896a2e1bb475efe217"
+      },
+      "status": "actual-weight-layout-and-selected-device-loading-qualified",
+      "observation": "All97 HC connections/1164 planes and selected108 CUDA planes are exact. Original tiled words and unpadded group-major BF16 parameters coexist with fragment loans; admission includes both. Dormant fusion remains open. Fresh full128K model/performance controls pass; complete execution/performance acceptance remains open."
+    },
+    {
+      "component": "hc-private-selfcheck-inputs",
+      "original_sha256": {
+        "src/tensorfold/families/qwen4_exp/cuda/hc_check.py": "e5241860067d233fb438ca1c71d736f1932e355caf92a81198f5af7077c6fbcd"
+      },
+      "native_sha256": {
+        "src/cuda_hc_check_rng_contract.c": "4fdc63c2d75426c824ff8e0db6e921bb6418e8c4995981023a3079e53f21ee50",
+        "kernels/cuda/hc_check_rng.cu": "d3d9a57c307885d2498c9cae892a37301b806872ca4524e1fc69cef8d8162406"
+      },
+      "status": "original-inputs-and-model-preparation-qualified",
+      "observation": "Original private inputs feed the activated once-per-device self-check with released fallback; no inference wait, allocation or new thread."
+    }
+  ],
+  "current_compiled_source_files_verified": 421,
+  "runtime_changes_since_hc_loader": [
+    "CMakeLists.txt",
+    "include/lie/cuda_attn_layer.h",
+    "include/lie/cuda_head.h",
+    "include/lie/cuda_linear_layer.h",
+    "include/lie/cuda_qwen_graph.h",
+    "src/cuda_attn_layer.c",
+    "src/cuda_attn_layer_contract.c",
+    "src/cuda_head.c",
+    "src/cuda_head_contract.c",
+    "src/cuda_linear_contract.c",
+    "src/cuda_linear_layer.c",
+    "src/cuda_qwen_graph.c",
+    "src/cuda_qwen_graph_contract.c"
+  ],
+  "runtime_additions_since_hc_loader": [
+    "include/lie/cuda_hc_check_rng.h",
+    "include/lie/cuda_hc_prompt.h",
+    "kernels/cuda/hc_check_rng.cu",
+    "kernels/cuda/hc_selfcheck.cu",
+    "src/cuda_hc_check_rng_contract.c",
+    "src/cuda_hc_prompt.c",
+    "src/cuda_hc_prompt_contract.c",
+    "src/cuda_hc_selfcheck.c",
+    "src/cuda_hc_selfcheck_internal.h"
+  ],
+  "native_runtime_files_unchanged_since_hc_loader": 170,
+  "complete_historical_gate": {
+    "exit_code": 0,
+    "command": [
+      "python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/native-hc-prompt-audit-history-thb81v8i/view/tools/tensorfold-execution-audit.py",
+      "--hc-check-rng",
+      "--output",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/native-hc-prompt-audit-history-thb81v8i/audit.json"
+    ],
+    "ancestor_commit": "0867fc5",
+    "preceding_source_files_reconstructed": 403,
+    "preceding_runtime_files_reconstructed": 183,
+    "ancestor_auditor_sha256": "aa07cc4715367474f41b250476ae0b42bc18a89f0b52ac206c1a3b18304929a9",
+    "result_sha256": "3db3bea42761adbcb67dd453ece8d00d3655117603249eb317e9f11d8fe9f6a8",
+    "audit_sha256": "2e70fe3fe9f8d53f196634f0a4e137763a1b038e40a95e91ebac9a2f8fe2876b"
+  },
+  "hc_prompt_receipt_sha256": {
+    "128k-control.json": "10a885dbd7f5d56ca805ea02b49f3d4608926ac70cac29af238134754c163129",
+    "activation-manifest.json": "324fa1745ccd38e3f4cd2e79983edcfe50e91efbc50193f45e792d91987188fd",
+    "build-tests.json": "bdee33903c533fe962f6e3ab0cdaff95324ff65072e9d042ffa870f1f9e90d76",
+    "capture-monitor.json": "e1105c1f52bbbc3be3529d74cbd655c15292c3f2f2c97b4f4692ca8db3f52f52",
+    "capture.json": "d9cf74ee7e39d386f9e9e437ffe1cacb6bce0d64537a4677e1e59d99835808df",
+    "collector-source.json": "9550f0e82305d6684be51e22cfe6bf066ec82a808253261aed1e1c95070bd2ce",
+    "compiled-source.json": "a4c5fb1e539c8a164aee45f0153d33cd66c097920b6d29abcff90528f8306f46",
+    "field-comparison.json": "8feb8409007a6143dac177343cd4762b5d15af8d7943aea8f42d89e289941116",
+    "final-tests.json": "800e7b0a8b70ce4a0c3e4a306086aa02cafde589172efbeb1c69fd0c03c968e3",
+    "hc-created.json": "b34909f310a8e413ec5697a4aeceb3572e8cc93d2b18bac674c924d531c67bb3",
+    "hc-final.json": "f24cd3ef55c7e31704956b5b0dfcc66616cb464f7e59ad8fe699bd90431c5340",
+    "initial-controller-parser-failure.json": "90cf980f0aa0c1ef5694e5d85ceb4779bb81071d66d0fcb6a2af39d5f2d0a721",
+    "initial-failed-qualification.json": "e77001959c9940b208e31d6d1271f82f62ecdc95cbef80990246a13ddbb3a5f2",
+    "initial-historical-audit-failure.json": "1761ddb9a6c278aff5053433c004df99ea3f613976bbbb2f95bee1c872e6e893",
+    "initial-local-witness-audit-failure.json": "df00cedd5d09e2c0f345f542afd5a302b7fe3f709bd1d611ed43f10095937d03",
+    "local-tools.json": "1a6b5de4ca6c2606a810f8fbc448b0419b581f87da85b2f088093e2e0c0f84d9",
+    "model-source.json": "1d284619e24a31ed4d04cdc36c3596964984212ea9ebce1c699624a07005ea21",
+    "native-collection.json": "63dfc398d00e27d5b7bed8635c641ae2437e3fc85cc92cae6675661d5bd6516a",
+    "native-download.json": "3bfc191fcb281f6b734d952c6fa66555d6f97490bca29eab53c7b72eb41ab506",
+    "native-members.json": "4df558066fba57fb6043b3ac14275dfca1af57e8bd82fafdcb2bc551e4631e8a",
+    "native-postflight.json": "55acf36d5f0a06df2974bac225882bd9b331eeaa3e1fb8551e61eae1460e6c79",
+    "original-collection.json": "09769d08b34cfbd505177315c7628bf7b5e949617befa34e62e1c2fcc1b38515",
+    "original-download.json": "21287f157b9dab0019557e47a8e87acecd6544e10ce6e2b810f4f34961996c32",
+    "original-members.json": "8e88da202233f2ae9895cffd973db3e97303a39e9f8c9a87b8f1cb6ada38c646",
+    "original-postflight.json": "325a86a4ac9b48264fe62a0039c4cef1abc7432693ca35992cf60c45f5afb4b2",
+    "output-comparison.json": "902c611128b926dd7e429cb538a7f319e02a2b33f9c72589a8ee71f8c6e5c3b6",
+    "performance-collection.json": "1d77b6f9c1d5c48ef26a96cca7131ccdc85cef0e8cf428a8517b5ee8ffef6d98",
+    "performance-download.json": "6c821b55519fd0409eb71f67584a3c1634984340e520a424d11b37a6e625748f",
+    "performance-members.json": "a7d70297205d260dd08156475e0118d3d00e6558a65f080b5e4865295e4a59b4",
+    "performance-monitor.json": "96db731435ee44d46b14bf8cec6c85a9ba114b6e48449e37c6fd7bdd8b2286bb",
+    "performance-postflight.json": "6d6fd0e16f026934256e406dbc0144ef86fe72cf54e715b364535a552423ebfc",
+    "preceding-runtime-blobs.json": "72a3ae434c140aa32c41554ac30aac38d23c88c5efd8a4429d734bc3f856fa7a",
+    "prior-gate-refusal.json": "8d14e506fa8f571ebf63e0615aba9c9376f4b84ab88ab4047fd43405565b53a6",
+    "qualification-collection.json": "181219b45169256a3e88ad7ac78e9fd3255661d84ac5491067fd5bd98cd82b7f",
+    "qualification-download.json": "6f02527e09e0bded27835c6c7bd35db631dff1191133deb91281f8fc8a356dca",
+    "qualification-members.json": "80a1915a7f5d0748a98e34f10383d8e277c14a825beb4e79a7badedd65f5fac2",
+    "qualification-monitor.json": "babaf146d86834fcc8799ba1756fc5510b47f6e49201b985d517c207b63f872d",
+    "qualification-postflight.json": "4e4f23bd34b286cc2516ca74db66a8efa7b8d54d7e67a158b5516cf0595b3566",
+    "qualification.json": "c680a4e445a295233262d229da5542e0abb0f0c9f6d9cef719ff10a48a279315",
+    "selfcheck-field-manifest.json": "cb0b9f0badf55627c11bec71962b9d97599f1eed81d2c00fec6f19f8552cab6e",
+    "source-manifest.json": "2be41a83789b93e879b9eddcc33b25929e19384827323121e3f98f877d4341a4",
+    "source.json": "5fa0d4a9eb007a995eac1b9d58e5bb49cdd9e22a1286b5c0cefd0237633cf1ff",
+    "startup-lifetimes.json": "a6e414f886c68ab7c2a7f194574485b4826e3a00280dd856d71f2bd1467ec06f",
+    "test-source.json": "9efe62fcdfcfa103021697d50ac47013dbd61f19aacf610628393f02c688a7af",
+    "timing-summary.json": "7a4a3853a37d3b7c23fd0691e0b30c7bbf35f2a2b889edf160e29213f1659104"
+  },
+  "archived_members_verified": 1665
+}

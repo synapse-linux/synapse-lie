@@ -1,8 +1,36 @@
 # C17 prefix state, RAM cache and optional SSD
 
+## Matched capture and restore checks
+
+`synapse-lie-bench --suite state --verify-capture` adds a third RAM arm to each
+greedy/seeded/clone comparison: capture the checkpoint and continue in the same
+sequence, without restoring it. Fresh, capture-only and restored arms visit
+identical prefill frontiers. `--pp` may select a non-aligned checkpoint, including
+the boundary between a cached chat prefix and its new suffix. Generated-frontier
+controls keep decode replay separate from prefill timing.
+
+Each step compares all F32 logits and confirmed output IDs. Failure records the
+first differing step/arm, number of different logits, both argmax IDs and maximum
+absolute delta. `capture_only_checked` and its hash identify the extra control.
+This is a qualification tool; adding controls does not establish numerical
+parity until original-model execution passes. Normal cache policy is unchanged.
+
 ## Numerical provider identity
 
+The DGX Spark Qwen CUDA provider uses `qwen4exp-cuda-aligned-v2` for its
+accepted-bank checkpoint layout. Its stable SSD identity binds the original
+GGUF and CUDA device/runtime plus context/chunk and numerical dispatch policy.
+The policy includes GDN/QSA projection fusion, packed expert/dense decode,
+shared-expert fusion, packed gate/up and down prefill, and the FP8 prefill
+budget. Changing prefill fusion from `both` to `decode` therefore invalidates
+old matching-prefix SSD entries without changing the v2 payload format. The
+loaded model's state domain isolates RAM entries. Decode-pending frontiers
+remain ineligible for capture.
+
 SSD identity includes `numerical=q2-format-only-v1` or `q2-optimized-<recipe-sha256>`.
+The default F32 prefill attention policy appends `/attention-f32-<recipe-sha256>`;
+turning it off retains the historical numerical identity. Old half-WMMA prefixes
+cannot be restored into the F32 attention provider, even with identical weights.
 Switching to the retained optimized provider, or changing its composition recipe,
 cannot reuse a prefix calculated by a different numerical implementation. RAM
 checkpoints remain confined to the loaded model's state domain. DS4KVC framing
@@ -717,3 +745,29 @@ publishes `retired`. The retained consumer accepts CLOSED demand and continues
 until semantic TURN_END; it neither treats that interval as a collection error
 nor declares the response complete early. This rule also applies after the
 creating background stream disconnects. Invalid credit operations remain errors.
+
+## Spark lossless packed weight residency
+
+The original GGUF remains read-only and is separate from request/KV state.
+When both numerical phases select a packed expert loader, the weight owner
+can retain only that lossless packed representation. Typed original metadata
+remains available, but raw device spans are empty and cannot be used as a
+fallback. Mixed-phase ownership retains both representations and charges both.
+The runtime rejects incompatible phase policies before creating its state or
+graphs. Weight loans outlive all request graphs and consumers; checked close
+retains unreleased allocations after a retirement failure. No KV/SSD policy
+or reactive submission-owner count changes with this optimization.
+
+SP07 dense Q8 packing is additive to that expert replacement: the original
+dense GGUF span and the exact code/F16-scale decode sidecar coexist. The C17
+owner admits their combined bytes, packs on its ordered CUDA queue before
+runtime graphs borrow either view, and retires each allocation after dependent
+work. A failed retirement retains the allocation for checked retry. This
+changes no request State, KV cache, PLE/SSD ownership or reactive thread count.
+
+SP08's selected joint Q8 prefix is a third, separately admitted storage class.
+It is packed after the raw bundle uploads, before dependent runtime graphs
+borrow it, and retired before the raw bundle parent. A retirement failure
+retains the sidecar and owner for checked retry. The two joined projections
+borrow that sidecar only for decode; original F32 rates and prefill retain
+their own typed views. No State or reactive ownership changes.

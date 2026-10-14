@@ -1,0 +1,32 @@
+{
+  "scope": "CPU executor lifecycle/dispatch contract; no GPU or throughput evidence",
+  "base_commit": "7615f083",
+  "change": "Cohort PLE admission/I/O phases use existing completion FDs through poll, like serial phases; GPU progression retains its current bounded wait",
+  "failures": [
+    {
+      "exit_code": 1,
+      "stage": "first fixture compile",
+      "reason": "macro-renamed system poll prototype carried access(write_only) attribute; corrected by including system headers before test wrapper macros"
+    },
+    {
+      "exit_code": 1,
+      "stage": "normal and sanitizer fixture link",
+      "reason": "existing fixture omitted hc_q8_variant and paired_stage symbols added by earlier revisions; added variant-aware stubs and identity assertions"
+    }
+  ],
+  "verification": {
+    "normal_build": 0,
+    "normal_ctest": 0,
+    "asan_ubsan_build": 0,
+    "asan_ubsan_ctest": 0,
+    "ctest": "qwen4exp-executor-lifecycle-cpu",
+    "asan_options": "detect_leaks=0",
+    "assertions": "serial and cohort admission/I/O use completion poll; cohort GPU forward retains bounded wait; policy identity distinguishes seven linked variants"
+  },
+  "source_sha256": {
+    "src/cuda_qwen4exp_executor.c": "3d45972178cba2e8fd4c6035e23858b21088db161f906bdbde7395072b81ef44",
+    "tests/test_qwen4exp_executor.c": "cd03a76be90bdf30f495a71ce82d55150a9b33fd0c66454bad64fe5cf760d838"
+  },
+  "performance_claim": false,
+  "gpu_run": false
+}

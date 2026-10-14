@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 #include "worker_internal.h"
 #include "output_json.h"
+#include "lie/tool_format.h"
 #include <openssl/evp.h>
 #include <math.h>
 #include <stdio.h>
@@ -95,6 +96,45 @@ bool lie_core_steering_settings_valid(const lie_steering_settings *s){
            isfinite(s->ffn)&&fabsf(s->ffn)<=100&&isfinite(s->attention)&&fabsf(s->attention)<=100;
 }
 /* FINISHED retires the slot; callers must not access the borrowed job again. */
+/* Verify the provider's forced suffix against the immutable model format
+ * before sequence creation or prefill. This keeps channel parsing and forced
+ * output tied to the same model-owned descriptor. */
+static lie_status validate_reasoning_close(lie_core *w, lie_job *j,
+                                           lie_error *e) {
+  const char *expected = j->reasoning_format.close_text;
+  size_t expected_bytes = strlen(expected), matched = 0;
+  if (!expected_bytes || !j->reasoning_close_count ||
+      j->reasoning_close_count > LIE_REASONING_CLOSE_MAX)
+    goto mismatch;
+  for (size_t i = 0; i < j->reasoning_close_count; ++i) {
+    int32_t token = j->reasoning_close[i];
+    if (token < 0 || (uint32_t)token >= w->info.model.vocab_tokens)
+      goto mismatch;
+    uint32_t stop = 0;
+    lie_status rc = lie_model_token_is_stop(w->model, token, &stop, e);
+    if (rc != LIE_OK)
+      return rc;
+    if (stop)
+      goto mismatch;
+    char text[LIE_REASONING_CLOSE_BYTES + 1];
+    size_t bytes = 0;
+    rc = lie_model_token_text(w->model, token, text, sizeof(text), &bytes, e);
+    if (rc != LIE_OK)
+      return rc;
+    if (!bytes || bytes > expected_bytes - matched ||
+        memcmp(expected + matched, text, bytes))
+      goto mismatch;
+    matched += bytes;
+  }
+  if (matched == expected_bytes)
+    return LIE_OK;
+mismatch:
+  if (e)
+    snprintf(e->message, sizeof(e->message),
+             "model_reasoning_close_format_mismatch");
+  return LIE_UNSUPPORTED;
+}
+
 lie_prepare_result lie_core_prepare_job(lie_core *w, size_t index,
                                       const lie_core_info *wi) {
   lie_job *j = w->jobs[index];
@@ -205,9 +245,26 @@ lie_prepare_result lie_core_prepare_job(lie_core *w, size_t index,
     unsigned budget = r->chat.reasoning.budget_tokens;
     rc = lie_model_reasoning_close_tokens(w->model, j->reasoning_close,
         LIE_REASONING_CLOSE_MAX, &j->reasoning_close_count, &error);
-    if (rc != LIE_OK || !j->reasoning_close_count ||
+    if (rc == LIE_OK)
+      rc = validate_reasoning_close(w, j, &error);
+    /* An inherited server budget is only an upper bound: a smaller request
+     * must not become invalid merely because the complete close suffix and
+     * answer cannot fit. Explicit request budgets retain strict validation. */
+    if (rc == LIE_OK && j->reasoning_close_count &&
+        j->reasoning_close_count <= LIE_REASONING_CLOSE_MAX &&
+        j->reasoning_budget_inherited) {
+      if (budget >= j->output_limit)
+        budget = j->output_limit - 1;
+      if (budget < j->reasoning_close_count) {
+        budget = 0;
+        j->reasoning_close_count = 0;
+      }
+      j->request.chat.reasoning.budget_tokens = budget;
+    }
+    if (rc != LIE_OK || (budget && !j->reasoning_close_count) ||
         j->reasoning_close_count > LIE_REASONING_CLOSE_MAX ||
-        budget < j->reasoning_close_count || budget >= j->output_limit) {
+        (budget && (budget < j->reasoning_close_count ||
+                    budget >= j->output_limit))) {
       if (vision) (void)lie_vision_prompt_close(&vision, NULL);
       if (rc == LIE_BACKEND_FAILED) lie_worker_poison(w, &error);
       lie_core_finish_job(w, index, rc == LIE_BACKEND_FAILED ? LIE_FINISH_BACKEND
@@ -284,19 +341,16 @@ lie_prepare_result lie_core_prepare_job(lie_core *w, size_t index,
         .parallel = r->parallel_tool_calls,
         .thinking = r->kind == LIE_INPUT_MESSAGES &&
                     r->chat.reasoning.mode == LIE_THINKING_ON};
-    bool constrained = false;
-    for (size_t t = 0; t < tool_count; ++t) {
-      oj_node *def = oj_parse(tools[t].definition_json,
-                              strlen(tools[t].definition_json));
-      const oj_node *strict = oj_field(oj_field(def, "function"), "strict");
-      constrained |= strict && strict->type == OJ_BOOL && strict->boolean;
-      oj_free(def);
-    }
-    if (constrained) {
+    lie_tool_format_plan plan;
+    lie_tool_format_plan_init(&plan);
+    rc = lie_tool_format_select(tools, tool_count, constraints.required, NULL,
+                                LIE_TOOL_FORMAT_JSON, &plan, &error);
+    if (rc == LIE_OK && plan.constrained) {
       constraints.tools = tools;
       constraints.tool_count = tool_count;
     }
-    if (r->format != LIE_FORMAT_TEXT || constrained)
+    if (rc == LIE_OK &&
+        (r->format != LIE_FORMAT_TEXT || plan.constrained))
       rc = lie_sequence_constrain(sequence, &constraints, &error);
   }
   if (rc == LIE_OK && r->generation.logprobs) {
@@ -330,6 +384,7 @@ lie_prepare_result lie_core_prepare_job(lie_core *w, size_t index,
     lie_sequence_cancel(sequence);
   j->info.prompt_tokens = (unsigned)j->tokens;
   j->info.output_token_limit = j->output_limit;
+  j->info.prefill_timing_scope=w->preparation.submit?LIE_TIMING_PREPARED_PHASES:LIE_TIMING_EXECUTOR_CALLS;
   j->info.prepared = true;
   lie_core_cache_checkpoint_targets(w, j);
   pthread_mutex_unlock(&j->gate);

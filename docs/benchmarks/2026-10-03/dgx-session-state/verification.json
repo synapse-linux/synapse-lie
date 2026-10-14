@@ -1,0 +1,3387 @@
+{
+  "schema": "synapse-lie.cuda-session-state-verification.v1",
+  "date": "2026-10-03",
+  "date_timezone": "Europe/Rome",
+  "base_commit": "baf09f8",
+  "branch": "feature/dgx-spark",
+  "scope": "C17 CUDA text-session state ownership, immutable accepted recurrent/conv/PLE banks, append-only cache prefix, asynchronous event completion and whole-window commit/discard. GPU byte fixtures, no model forward.",
+  "qualification_capsule": "1f0ba0a811257c66",
+  "source_sha256": {
+    "CMakeLists.txt": "50c068381278c62e6f1a56e8e52497e85991d3e017ba33c83d44e22377079d79",
+    "CMakePresets.json": "ecb32be0a18e3d24e776f46875e66e33365ab79cf838fe7b9823a10c8127e58b",
+    "LICENSE": "7ea461cf01583ff889f2c0705702f4e97bc1751fd96d5381895754638dc1263d",
+    "cmake/LiePlatform.cmake": "f3ddd06c930bfe8bc0958cc4df8921b1dba3cd7474a65554e47751f13bc67d15",
+    "cmake/gufo-runtime/CMakeLists.txt": "0e61c0be387b84998d548427b554616227291699f7f42a53a369f5bae877699a",
+    "include/lie/chat.h": "be84f7685ea0e6e0323c8b953abb9f7ac1b547c004a552ded638fcc109ce17cb",
+    "include/lie/core.h": "3e7be849ede29ab5578dc4277b8ac5e043c88b948b0eb94869602a6653fd92f6",
+    "include/lie/cuda_affine4.h": "75eed8314030a315024330ad27132413b0623c5ff2eacc9c5c042289b08e5cef",
+    "include/lie/cuda_attention.h": "42e85e09281cb65ea00abec661aa9a15319366840c8c8a0943021c680ac68222",
+    "include/lie/cuda_attn_block.h": "2ea72206c398031ba98d8fb797715af882cd0a656e6b80cce5580689c49606f4",
+    "include/lie/cuda_attn_layer.h": "9aad843c68f6fed062fea8875fb7d11e1d0ee4966a2619a11f937c9f2b9f0def",
+    "include/lie/cuda_attn_prep.h": "d0d1b4e186813aefeb1a487a502c4088d27afe89e320373d42677fcdf60b7382",
+    "include/lie/cuda_embedding.h": "c869f223e48b4a73242713ce742e999fe5e44b79ec538896948954d028828f9e",
+    "include/lie/cuda_experts.h": "b69d33be50d24b10d6fb50157120c5efe94cf53429aba93ea150b69f78a18de8",
+    "include/lie/cuda_gdn.h": "3e96e2975fa1f5db58a3f488cc92a018d46a68f6130278257f367daae0a36ac0",
+    "include/lie/cuda_gdn_block.h": "735dfb336c9eb339a31fb453692db8620afda73d84228e7be36203747e1f8465",
+    "include/lie/cuda_hc.h": "b31f548c7b4a3fd08a362c6760f8821b234686a17518bbeece2ebfcf7d0c8e2e",
+    "include/lie/cuda_head.h": "c16a882ea0818b4b6caa56641bc1c9a478b0679b65ddfe48087ceb036d9c61f3",
+    "include/lie/cuda_linear_layer.h": "0795ab1a4c51e5f561a8ae33187a903991b3ffe7c6b5e9dbf8fdfd7f50c9343c",
+    "include/lie/cuda_moe.h": "9500cc7a64487992c78de8c4792d80b5e9ee3ed66f9567f7fbeeec39c338b51a",
+    "include/lie/cuda_ple.h": "408a75b3f305462467e661938a06398a29308a6a6450acec2013eb51124e5e57",
+    "include/lie/cuda_qmm.h": "cbb94615abeab5239512e86d8b7dd34fc80c3fbc7ed1a786536e5cc22b469bb5",
+    "include/lie/cuda_qsa.h": "c48048978d8bade77c117426070c45ba1ac575f0af86a62169a5d9be853e7b9b",
+    "include/lie/cuda_qsa_score.h": "6a7334d3606e501dcdaf2cec9821dcc091d952ed59c6b244f595b89730e6f926",
+    "include/lie/cuda_qwen_state.h": "e4b125010db3d7ac413493613b64f06b67d912dd8acbcf82627521db0850eb94",
+    "include/lie/cuda_qwen_weights.h": "8a24b9c5db9161c914b2b7c3b976a5407f284ead6e47f398aa68cbc7c25fd493",
+    "include/lie/executor.h": "b899e6d8334c466adb81bc5bbe6bd3c3696c32cce25046f57ddda828527ddfb7",
+    "include/lie/flow.h": "1cd547bf3d553d2b4ecf4edb428728fc0f68661506a8609253ae0154ece4afc5",
+    "include/lie/inference.h": "bf3a10a914f2f499586a8ab58a8d71ea06f0add4a19b773bebb38c59b5718b5c",
+    "include/lie/io.h": "cd533ed3eb09dd671b550124adbac471a576916c8914d1f2c77909fb03aa305d",
+    "include/lie/metrics.h": "9140e38d94f25b3dae4584da15ebf70adc060cdbc0638f0194baa1fbd2e692ba",
+    "include/lie/prometheus.h": "5a113cc99376dcf9c5d7540b5424cb48f315dc1cd5b59e58f5227d60c5ca272a",
+    "include/lie/qwen_attn_weights.h": "ebe698a83374647ed72cca3a8abb4fdeacb49e8e127ce15c376a97f53efaf516",
+    "include/lie/qwen_gdn_weights.h": "c0cab9e2152ce8e5e23841c439a7fb83e08a9905fc33ac5c5d44d6df9d617580",
+    "include/lie/qwen_hc_weights.h": "83da822956a8e8a4f3d06393ba41a306fd51b78fc4361ddf56e0d82fc467c8dc",
+    "include/lie/qwen_io_weights.h": "815f8effb2c965f0fd9934399871997ec3a466ca95dacd6b6a4ad9ac87406f05",
+    "include/lie/qwen_mlx.h": "c175d17e5b82a45958c49ae02cf0dfedf6b2af1553474d19f1826df02b9f9dd4",
+    "include/lie/qwen_model_weights.h": "6b7a5a1c0925a1b065b48245ef2b8f9ad9c4f5eea0348b80ff4e79a7b43791ff",
+    "include/lie/qwen_moe_weights.h": "e14587b045700f41cba139a6424ce58d42ca5740c155b8be101c2a08f65bd9b4",
+    "include/lie/qwen_ngram.h": "0d7c9201697c0325db9fee97552e8be6987370866491eafa6b9ec9255d34cb73",
+    "include/lie/qwen_ple_io.h": "6c8e7600a8baeb2517467e5f1c1754487a0a64c78313b417b62a1d96f67e4309",
+    "include/lie/qwen_ple_weights.h": "cf3483686389458faf414be1757062baa6fc0589df197d02cef9496cef5f7c64",
+    "include/lie/qwen_state.h": "193d29e270e2d39437e213fe75aad345eeeb21de50618e73aa537e73e5b569ae",
+    "include/lie/responses.h": "08a1aa5cb03fb1607cb41c2cdc400e730d4cae6176993a1256a220e328750643",
+    "include/lie/state.h": "db7f2b956025dabf1e723ea7426c54f435056fa03788bafdd91762d4aa54da47",
+    "include/lie/text.h": "0bc8e7bbf0aeff85ddc9632963fab4e88e94fc34a8789f406b85d0b53d9e806b",
+    "include/lie/tools.h": "493ba51cf04e8e18d173de0e30545a4c3fe1a47db0d2b0ce57a4f08016398316",
+    "include/lie/weights.h": "7fd2301c258ec0b51997d420d2c0762ec4b18ecdce2c9fc1678e3f0ceebe5aaa",
+    "include/lie/wire.h": "63dc3cba8d66150ed338411045c1cfa72deb49f271cff023c22648a1397bc005",
+    "include/lie/worker.h": "49839ba31e97d278f25a5a3bc616aa176d04875363be61e30c600dfede5ac1ef",
+    "kernels/cuda/affine4.cu": "f0a15fa44cd97c164e7346d490fd80be1d5e2e0d2184977e2d94950c7a078018",
+    "kernels/cuda/attention.cu": "958a0123cae5d81fe05187ee8d2f63f4c163e404a3916d8d22ad9279ba097580",
+    "kernels/cuda/attn_check.cu": "7a75bedf96304bb7358531caa08683ff24aa8f1d72bea13a5957961ff0c609c8",
+    "kernels/cuda/attn_layer_check.cu": "a4e064d5eb77ff1437e313c9cefc0b73ddc35e12371a0c7836f8beb4c1f3503f",
+    "kernels/cuda/attn_prep.cu": "0a5e8b910382091071ec6a51f73ded5650a07d2b6087e9805483c7d41818fa39",
+    "kernels/cuda/embedding.cu": "e700e250c1646d6692d739ca8e1b9c91546460ddfe2281769ee301cbc6ce64b9",
+    "kernels/cuda/experts.cu": "1b936cebb1a987447d27d4f3015c58438946c52c66648603371659cdb305a661",
+    "kernels/cuda/experts.cuh": "970024d4380570c3d091883e0ef1b90e761aee340319f43a302f7096cdeb618a",
+    "kernels/cuda/experts_api.cu": "55408c711070faa50da612044aec5529e950d2f257be71d0ff6ecf8e21f29898",
+    "kernels/cuda/experts_internal.cuh": "b8a1f0cf0c29b732d8c9767f73ccb91fd0e2281958a3e3f5e5ca74041e5a1f1f",
+    "kernels/cuda/experts_prefill.cu": "4b2b909b6ccd8297175c867e019ad1ccc780f44360bd041d3b495fff12aa32a5",
+    "kernels/cuda/gdn_api.cu": "a806e1c3388531eea9fad257647d0801f579a9133e6ad94a59f51c3f08ec4732",
+    "kernels/cuda/gdn_decode.cu": "97779393980858b8b17dcef6ed12e79ae145ac4cd306877a4711078b3ad73a5f",
+    "kernels/cuda/gdn_internal.cuh": "5aeadc469422ff8c205b1698f6b4ed65ee1da9d6296f276c7dd4a7c02cf97276",
+    "kernels/cuda/gdn_io.cu": "38bb1e8a0b197d8f1d813dd595768db1c7c41f8c418c3552b8c6321abcf99df0",
+    "kernels/cuda/gdn_prefill.cu": "0bd14e578e60fc798cae9f7ca636a05bc15221fc649d7e7b31d9c78f0ae79c82",
+    "kernels/cuda/hc.cu": "5a1c6dca8e8b9cad937949e2908362b3e7ec5aa30ceb72e8b3d9db66d98a8b34",
+    "kernels/cuda/head_check.cu": "79ec100f59947b9d5c50ffe67019d518b7e6083a5dc748072035b16c38fd46e2",
+    "kernels/cuda/kv_math.cuh": "ecdd277e407301b104adbb85b1bf2d2be1164c8a584a5612651a7531390d6ae4",
+    "kernels/cuda/linear_check.cu": "d51b959a8bbad3b9ab47fd4ff654fc5b78bd6242df9c951d9fe4f607c5985cdc",
+    "kernels/cuda/moe.cu": "3110d07d3013a89da6467635eb70e2a09c64a870619993582c94e786085dc21c",
+    "kernels/cuda/ple.cu": "99c9906e53220ed9f32803f1910e783cba2cdf45ca406f2edcd98c8370b54247",
+    "kernels/cuda/qmm_api.cu": "a2432cc3b55c3076032f29b44026b6a5d410510f98c3c793f882829d8c87aaaa",
+    "kernels/cuda/qmm_decode.cu": "d8b2b44c8af8d2e9eaf86878d6833cddec9690733334ee59ad9b0d07172cce4b",
+    "kernels/cuda/qmm_frag.cuh": "16c37727edab718f268e3991f59211b1b93cc6cb024cc3e08977506bc8a43d45",
+    "kernels/cuda/qmm_internal.cuh": "aea97d8ddcc9f3ad40861df195dcfa02d4cb7566a5180240ca3675cfcb9b4b4a",
+    "kernels/cuda/qmm_prefill.cu": "e72bbcf459ae21e15cf23e22ee430cdbbe32586ca0b201c9ce9fa4c87d2ca5fa",
+    "kernels/cuda/qsa_score.cu": "0f70cb693cf7c349b1815126b292edfa036c755bd7a4f5e241a21659e7599690",
+    "kernels/cuda/qsa_select.cu": "e401e2beabfbdbf8869c886e9a414f8f847f8bf4c757f8cd7e7b881438ad23ad",
+    "src/affine4.c": "ab5cffdd9b534b2aa38bc1a3a5326d22b9f08aecf1d5e333ce66c852c8fbb007",
+    "src/chat.c": "df077445a40abacfbfc8a643285029981d6b17201d2fa51a1aef2c49e1830102",
+    "src/chat_tools.c": "3db1abdd27a65ea86fdddde8f456fd9faf95636fb6b5cc4d0fa7db69cbd8eecd",
+    "src/core_input.c": "1ab2f981a0d7103712d8af982c728dd0e8a7a0ad18b2b03b90031021f84e0eaa",
+    "src/core_input.h": "0c6eedac2cd679dfb836fc22cbbd19e373e7acd2be6870d3283e5f99cf9b3793",
+    "src/cuda_affine4_contract.c": "07054858caa3b583730b28fe0516bc077458e0caeb409714f173eb37af974e32",
+    "src/cuda_attention_contract.c": "3ac942cb87ef76cfc4eea2d7d12370184293142130da53b062ba9c7a6fb042ed",
+    "src/cuda_attn_block.c": "501f6daa81f86e54c44d6560cc3b434a9df00eebfcbbf5d83432c4a3de482558",
+    "src/cuda_attn_block_contract.c": "a88b1215055da6e25945a72c7d7089783826f0bce62a3f224b2e38e76bc82397",
+    "src/cuda_attn_internal.h": "42811a2a0f1046a6d0cb245951884f17d35bc02941e591f4de932f414372616c",
+    "src/cuda_attn_layer.c": "061e69abddb4c15830b042cade6a8d0151c6a27a2843ca504cbeb24e72277313",
+    "src/cuda_attn_layer_contract.c": "5f11784a0dbf9ab89171f5df144d37947f6d1c729673a9740276b8c08cb01b3d",
+    "src/cuda_attn_layer_internal.h": "bfa71ed808da5147b73e74989efdf1cf8ef9e1bbb3c567e73f6fba06780dad43",
+    "src/cuda_attn_prep_contract.c": "4dd10f77c953747257f8baf460d857baea0dd338bd34c5b7cb9504cd0c19b010",
+    "src/cuda_embedding_contract.c": "5baeb0e7c063e3f7bcf2fb6dc116172afb6bdc33e043266be0ccc396c1a76279",
+    "src/cuda_expert_contract.c": "e2bf86a0967a708eacac2fd63be3d4037122a09aaf281232936aee2fe35977cc",
+    "src/cuda_gdn.c": "7e40c71d1722f9ec63f22e83780d11a0f252aabd6c61917304b9f97b111a51cd",
+    "src/cuda_gdn_block.c": "aaabef3ce7f6047766eb009cee5d6ad2f60291b554e8bcca8d4132cd565f5e61",
+    "src/cuda_gdn_block_contract.c": "5c4ec2ab1e3af3123376005f872a95a9c04c7bb0c1b33c4285caf353b9caca22",
+    "src/cuda_gdn_contract.c": "376ba8e718b2be15d45db42057ff8f60b61104fca43dd67de63c5a15f9035bfd",
+    "src/cuda_gdn_internal.h": "15d25901d9ddcf283944ea9a098bcf4abbf221d9eebe13de9be3a1aa1f56edfa",
+    "src/cuda_guard.h": "95925659396d8c2e81101027387bc0197d72af09704f873b3400fa7e429653a6",
+    "src/cuda_hc.c": "ec7c9798468c675111a2e94f412f5f2dadb37d3002e87ab2297caa9e15f73ea6",
+    "src/cuda_hc_contract.c": "c4e6b47ef61cdcb82ba1dc91cad907941eeec5842b8b71896cfc7d21a1820f10",
+    "src/cuda_hc_internal.h": "afc98173644c1989e66ac52da766bb64b10f5dc81c6b8a3296769a7e95f9b286",
+    "src/cuda_head.c": "eddcbf3fee7c8707787fbda3a93ed50a2299c238d916dfbe5f09843c85183b73",
+    "src/cuda_head_contract.c": "73bf47cb276c884b6b69f92e7ae1615d8a9ce3d89918701a6d40a016c38fbe40",
+    "src/cuda_head_internal.h": "485c340eddb18f959c8c1877d7eff4cdccef2398e2f50514e79fd18878a85e48",
+    "src/cuda_linear_contract.c": "b84346553f64b468dbe601494016b981127c30ba0c8d3f063ba5a5bcf718689f",
+    "src/cuda_linear_internal.h": "cbb1d99f96454db30b012d58efa806f43d67fb06945126df13bf227963ae633c",
+    "src/cuda_linear_layer.c": "303b904540bf4e13157805a8e43239b320162af38e074d861ea900bf161c2adf",
+    "src/cuda_moe.c": "f9ac9cae3079961f694d3b4f32c061f6814a7236a5058d5e6ef87d91aeead5b6",
+    "src/cuda_moe_contract.c": "b61ecf9c754d276e90aba84a1efb4ae0445ff7530c206054b1390a7223efa63d",
+    "src/cuda_moe_internal.h": "fca0aed12ef9b35c1c4eeb77d8ef3b07e0c4bb28fbcbfc71497d9ff137f57434",
+    "src/cuda_ple.c": "5dcc678e1199fdfad42ba2d30b25e60f2d97add96ce516ab6bd6a542c6b73df6",
+    "src/cuda_ple_contract.c": "1decc832aadbd6bc13eb5d9339088aab04caeee5380b26b8df42380ed52d7481",
+    "src/cuda_ple_internal.h": "f8503b23661ef0afb5a8da2db6883d285b9e4a28182aa453a1607a155372b1a2",
+    "src/cuda_qmm_contract.c": "c040bb89acd452d372801e7702da4f3c2c95ff869e2223f4d402e7b4d82e8482",
+    "src/cuda_qsa_contract.c": "a960810294898fd50b151687797d74242c9d4c2c2ff67215cd080494e0b1b8ea",
+    "src/cuda_qsa_score_contract.c": "a21317280e9bf540e816fb8e7b7abc63154e2dd3c1f1d038f95154e0a32940d8",
+    "src/cuda_qwen_state.c": "12f7c32acba6859210b0c631bfd8dd29f586ede71f09cb21a5488b62ccff5544",
+    "src/cuda_qwen_state_contract.c": "2efb7bf204f7ebf9d07f96980d3bb74fee819861e3788d99dc71a977d93d204c",
+    "src/cuda_qwen_state_internal.h": "05b3eab9885403af903d7a5c19c1fd6bebc185e4fa3fb88d5bf5669259892740",
+    "src/cuda_qwen_weights.c": "19b3fa111fa34a4c743910eede8217b4fb9a3464f8f5912d2eb03080fab1d72d",
+    "src/executor_unavailable.c": "20914ba9feccfb16c416eb04369ebc2a1442acbe0127d9ce02b298e4847e3962",
+    "src/expert4.c": "0e879ce543a7455de7a90801fca75ab5d63105e52500187d92dd5fdafb44d63e",
+    "src/flow.c": "b636727e479a7e97aeafc3bea22f8a14641fbaa93ce6f2c80e45192ebb10be90",
+    "src/inference.c": "c05418baa2add3ea2ff76695b7969f5579146b4189fb62e0cd1f7f484a8e7293",
+    "src/io.c": "27b4a88d650b4fa3c870885503246c372c630348648151d6e062430f67debba1",
+    "src/metrics.c": "b0c2c84c608301d3784b478bf597fe0110c3dc018b21dfcdb1d22976046dff6c",
+    "src/model_json.c": "14187e85200266f9afca333f783a59a6d804c13a38a052778fc4da36a81066f8",
+    "src/model_json.h": "8a8c987e662ca03f75df7eba1946f01c366ae189e6f0b3341a2858d167100baf",
+    "src/models/qwen_attn_weights.c": "a9e546b8ba99cc0624d452ba2fd875096eedf2b9349935d48494cb6a7dd69a96",
+    "src/models/qwen_flash_state.c": "9725ea5f7c205712d863a069e6a03a0ba5e3a76385c3fe94e031cbf867894d5c",
+    "src/models/qwen_gdn_weights.c": "390ed88e9903758d37492c29d1a764ddcaebefad4c8dc7feb9da0cf8696c3c6f",
+    "src/models/qwen_hc_weights.c": "32dc5f0ef9ffcfc3b633b62231b7d3436f58652a59fe091a544e7a21b85d2ae1",
+    "src/models/qwen_io_weights.c": "e1ab1ca6ed064abce94b6bf971ec876fa591f081554847713c0ad9f147a5a598",
+    "src/models/qwen_mlx_config.c": "6bbdfd0cc3c26d0a28af809da09c90a183178f050d35b4041cab7d93c9b2b580",
+    "src/models/qwen_model_weights.c": "be4565be856593b81528c73684ab1ec5ae8867c339ca52a0c107863b2c47bfb2",
+    "src/models/qwen_moe_weights.c": "fea3a9d19bf680c5d862afac3da32747de6dd93a8d1f2cd6a3e1f4f88f1c58cf",
+    "src/models/qwen_ngram.c": "94a9f26a15fc8527b50a335beafdbf207184f5277afa216db083775fc2bbc1b1",
+    "src/models/qwen_ple_io.c": "ca50c71ceb61dd94e9929bc10ddc5ed02cfae791db220aead9c7e7d77f91bfdd",
+    "src/models/qwen_ple_weights.c": "e9ea0f0f46af59265e3e1402ce7c644b3acb125ee31bf58d4464496b87a2b829",
+    "src/monitor.c": "9720d133ce15043b4307305ea97cea8a9a70f0fb92f3ff620d8a4d964ec9467b",
+    "src/prefix_cache.c": "bd36b8c57b8bdb44fcca2d5ce36f8aabf8f03af0f12aa61fd07714e95b20e50f",
+    "src/prefix_cache.h": "115916c3bb8e81b1ad7769ce4b92de637155d69c84a174f29d119213e1a7623c",
+    "src/prometheus.c": "62f880f1e3d635ec8767fc61d78ddc2751ad34996d46e1a454e9a1b158d70234",
+    "src/responses.c": "7a2f7e663d091056cb2914f8c928413d54c93603688030f44a513b665e5a14a1",
+    "src/server.c": "625b5618bb1845614a74309a7a7906028ab85ee16938c072a4c7c238cb97da61",
+    "src/state.c": "ed58e1dd78203533c0b2189ad7376a2dee8857c0dcabb1a44234eb0ec9c2c338",
+    "src/text.c": "8f1068d91df3378cdbcfa880f4b5ca0e66c9649a9455101ed920bb191c2b7b4d",
+    "src/tools.c": "2dfb7eada235f515151ecd9e5acf0df2dfa3e62c4032b4d4a1ae06c9574e43f9",
+    "src/weight_json.h": "4ddc168b7eac428b0e8204b736997f9b3ea22d8a60ef6ded3f585b32690bbf06",
+    "src/weights.c": "e7343f405ee781e0820769de624c45c203a26f0435d5a083ee27c6b6505c2eb0",
+    "src/wire.c": "54fa9f0bb5dc93da4c81e531b211bba49f6933a287543e07e7dd6e5c74e86716",
+    "src/worker.c": "ec211035558ac70f149ecb5f210090b93dc96b60f35760572e9289d928cc0604",
+    "src/worker_http.c": "0f7d51fa82a1eace1bb121c905918d197ead198b8473beb4d3711a7c47c4d9cf",
+    "tests/attn_block_fixture.h": "7668d964133f1798eeacd43c98fabeb0465b23ab8dbb6395567601ff38ac4d66",
+    "tests/attn_layer_fixture.h": "f4cdb57e2bdb006ddedcfc62ce987319fbed9f37e023330ab05d4cd1ace402ea",
+    "tests/bench_executor.c": "871aa90ec3015a00c762d791a3715dcb9ef743a317ee4737dc5b92845fab6cb9",
+    "tests/check_weight_index.c": "1cc2d5316e8164c07f1493296cad774c7b14f188216d4c43187a9d769bf38cd8",
+    "tests/cuda_affine4_reference.cu": "77c2f027bcf50a1d3319e65222f05e112653fb493ed85c163411a622cb73d3af",
+    "tests/cuda_attention_reference.cu": "2d8702ae05e8af6e72cefc90f63dc1668582c2184d61b6c967e68f470dff5d03",
+    "tests/cuda_attn_prep_reference.cu": "72503c0d6cdab43e8292e58498ac0058da95a5e99770faf9552c71c31c83776a",
+    "tests/cuda_embedding_reference.cu": "991ef5746afcd8a2fd20314c076b7e319d31eba496fc37ca439bdbfdff36c260",
+    "tests/cuda_expert_reference.cu": "0c4c9fb4d8c531b13b77d119ff03c76ddd544107f4a3693629d0dc3c26340c85",
+    "tests/cuda_gdn_reference.cu": "ac83e3f25c6dd9da4ce8a1d1f7a6da570f5a611bca90f7b143261822449a04b7",
+    "tests/cuda_hc_reference.cu": "39ed4ddd812e432150af7ace53f0ae828291dc61b2a613a1560dde3237746b38",
+    "tests/cuda_moe_reference.cu": "8e0e5a95f7e3e4143f23836d5829abb14d64944809b92f90020c7a47d0c1c729",
+    "tests/cuda_qmm_reference.cu": "8ccadd92f21c63180d51b775d36195483372f88c96d926139142d2781b02bbcd",
+    "tests/cuda_qsa_reference.cu": "3a0479a2c32b4cc6817206026c5d7a94596cb991a0a75e2624bbfef2df654ec8",
+    "tests/cuda_qsa_score_reference.cu": "c3f9ecc1b43c7ff3cda5641576edd7a1b3d1f631882284d08008093e16ea5f55",
+    "tests/cuda_state_stub/cuda_runtime_api.h": "5a0dae1bb4b2729cd1b77beeeeab2bbddf979a9159f6d496195dc492e0a5b72a",
+    "tests/cuda_weight_stub/cuda_runtime_api.h": "9c33d7339c1fdf862cb5516a261d83e8002dd7552fd42a6c96ae81dc0b72a63e",
+    "tests/fake_executor.c": "4f6288e758ef740338dc516408e3d9b8a27f109afa82e87e8fa24d66e3561812",
+    "tests/fake_executor.h": "d3087bcd93f8970c5bfe2ccdce1f402ae32246a40f672982d082dbb3b89a6615",
+    "tests/fixtures/qwen-mlx-config.json": "765ebb4450586bf29e4b514c72865ca1367dde4f9675444d261f47430a403919",
+    "tests/model_io_fixture.h": "4a6f338fe3371f2b0676fb38d608ac29287f5386d8a94eb1d844049ea61b69ba",
+    "tests/ngram_golden.h": "935c6fede8ed7a112ad756ea4c1fea0e3272016f43455cdb99b67bf1c69ea48f",
+    "tests/ple_fixture.h": "b284bb4b9424cf3127f9ffd6cd2f43b0ca870fa240ff8c5b038609ec7133f826",
+    "tests/qwen_model_fixture.c": "8899bf51dbbd638155018919ada68f423d2bd21a2f3added3bb10dfac956aa41",
+    "tests/qwen_model_fixture.h": "1490a4283b2a87025d3d27d53227d21180711341ade80e000b995ffb9a59b29d",
+    "tests/test_attention.c": "47e0d34982648ef65e5e9ddf12b5f369309d8604beaba1ce0761158d4fb502e5",
+    "tests/test_attn_block.c": "acd937aea3d218ecb503737772dcad660f512c5753c636a22701bad3b7bfb94c",
+    "tests/test_attn_layer.c": "4b252ba31b8a50dc641a45d25e4ba2ef598d6b13f702288a590ca3a2d4771ddd",
+    "tests/test_attn_prep.c": "ec0ea0f8a70ec69c26635fd2257ff8032d386096a62bbb49788d07a3c81e8462",
+    "tests/test_bench_http.py": "337d525e3f0d6270d351695baa57828c2045d34c1848e76140034b999d3da9f9",
+    "tests/test_cache_http.py": "3148611481cf23b779d28dd7ae4fc522c8f3ebda8272fb54daceecc4178f8cad",
+    "tests/test_chat.c": "5111ef5cd186003a50bb163c1ad3ead4aaaf0f855fe011b871afaef406e25eae",
+    "tests/test_context_http.py": "073d578cbbfc0fe2920f6089a9f99fa305ab3b1f818f2b9fce86472b567b5082",
+    "tests/test_core.c": "f955693375de90413953e55ac890f6954a19d86ca2139e915ba7bec3fa552cd3",
+    "tests/test_core_bench.py": "2c2301f1559ed00659f0fa8ad9fef2e59b3356c3dd7577cacb72447bfc4556a7",
+    "tests/test_cuda_attention.c": "51a1399067ec2a51217c2589b16eaad0d66efe2aa005333428642f3b4dea7ab7",
+    "tests/test_cuda_attn_block.c": "b6dc7ab5bbb1d43859ddde12301f0b17877925649b35d9871792f1fb8949cd23",
+    "tests/test_cuda_attn_layer.c": "9c9dbd96950a60cfbfe54b01920527067a99fd2d8e5a7a63d2f9a839db71d765",
+    "tests/test_cuda_attn_prep.c": "ae4a25466d798459cbe2bb0dbe8c517e91a6af16ce99dbe33f362222549832b4",
+    "tests/test_cuda_experts.c": "9e19c19c09ee925244b5fb58e56e55537a7fc99f552c4f11edb4813181c2d625",
+    "tests/test_cuda_gdn.c": "a7c9b5d2e9f94f9b368800cd92ed1396a81699d919dafc7b082b8e911ce16728",
+    "tests/test_cuda_gdn_block.c": "eec7a0910bed55aee78c3333d1f89bb3ae624c806362a00c6929d9b6d61a6725",
+    "tests/test_cuda_guards.c": "4b1fb626ff6df370717c8a3e452122655b5b5833243c5bb408b72d075be2870f",
+    "tests/test_cuda_hc.c": "294af94a6649ffc9d3bb021c50005455476b2c574fb8faa502981ea5777c89d6",
+    "tests/test_cuda_layer_guards.c": "c470ead074d13a1493c3e90e56263e221678d86d4b11a8aa129ea4b940be84a3",
+    "tests/test_cuda_linear_layer.c": "d11843103a68aaf0c65fd1233dd5634bc9daad5dd1b5bc65a471ef9c0f0805d6",
+    "tests/test_cuda_model_io.c": "6e48fd16cd96bbe755e5c811585a80ab1e3a166e5fe9c53167cfed393ba187b7",
+    "tests/test_cuda_moe.c": "ac3d90d6bc70ddcff2a7c6a5c52c252d05da3ae3f897df4f74c7b7efa3b9e7f3",
+    "tests/test_cuda_ple.c": "0dfb3dd6a0dccc1e61eb632fb3b4481ff37573fa8a687639d032eecfb1ba5375",
+    "tests/test_cuda_qmm.c": "d5cbb39e0d91daa992bfeea6349de5d363fdd6e61f00b5595fe0d14f6a52e969",
+    "tests/test_cuda_qmm_contract.c": "450bc36a6d7a8a088f440c2a6b10b9b9815e7f9de711e8979055513a5bd9a7ce",
+    "tests/test_cuda_qsa.c": "ac34a2ef2790652f2e2e9ea073da25bc3b3853650ea8be44d72d86fa260250ee",
+    "tests/test_cuda_qsa_score.c": "719c45d26beab199fb088624b95d1fe79e152dcc837ce664fc8dba987769bfae",
+    "tests/test_cuda_qwen_state.c": "045293993d3b57ddb2586c29ddfe5ec21234f8d6ed96dbf1e417afd4c5f1ac6c",
+    "tests/test_cuda_qwen_weights.c": "de53815ccc40ea58e2a1e6c7e46ea5588f7188c5a8fb69826fceff9ebce308f1",
+    "tests/test_cuda_weight_owner.c": "0f64b141e61c1fce15a772589db7db565bc94e6dde93cfb3cab0ad56cac4da56",
+    "tests/test_executor_abi.c": "63786a9009a351e0af277e70cb644ea2a138925e977e63b3dff97c447ca4182a",
+    "tests/test_executor_bench.py": "0ec3a6c09029de5b39d9114856c04a376c640c01d149273bbc9efc7bba650429",
+    "tests/test_expert4.c": "f153dacad8879dbb0a269f929690a8a69484fef312aee473e0056278163caf03",
+    "tests/test_flow.c": "3634474676a50f96ec9236eae7b38c045e9cc40f4335ede48384afc61e2c1cb9",
+    "tests/test_gdn.c": "413f019fe193e2a266026b59eeb4619f0e39d7c21d5a158fd7071696fcbf9a48",
+    "tests/test_gdn_block.c": "6dbe29b0a7c6da6f84df734a5c97e1a85df2943c7bbcf1d9d75914f01fad0dd9",
+    "tests/test_gufo_chat.cpp": "1dc63f1ebaedfcab259eed3c9a60f22e965ce0e9c8d38c03c96f77733e9cf785",
+    "tests/test_hc.c": "a2e5719320adeee9f470ccaba9552d26c7d12e7647d3d715e2e21236bec9d38f",
+    "tests/test_http.py": "4b205127d79af982224453793949b9859a4c9e3f7855fb20e88e6d1bb184aa12",
+    "tests/test_inference.c": "86ae9f79653dc199b70f0283be2c478e9f661d5ffd7a7b19a904fb50c172495d",
+    "tests/test_io.c": "167a7db0090377cb417f62d8ce05dec3265bc77109588200c4ccf23c921ea773",
+    "tests/test_lie_bench.py": "f799832196d6dd898baaeb64f3fbe13c6cec1c693f257daa373b39fc19224879",
+    "tests/test_linear_layer.c": "d72829f11d7ef48dbca48fd2086f6f1be305acc496ab899e622c79787051e292",
+    "tests/test_metrics.c": "686265fb7d194320956fac445a023426906883885757032e346b4813b748115d",
+    "tests/test_model_io.c": "89603484c2150f589856761daf9d1efbc5c1a25b5e9451bb8bacfe5e7756909b",
+    "tests/test_moe.c": "30b605b3bc82528753ab9285ca92629c8338b6e39e00c4f6695c4d32faccc4e2",
+    "tests/test_performance.py": "23503e925e6ba9abc721d4b19eca324fadb1ca9521143e1fb80e4578ed84aa85",
+    "tests/test_pi_tools.py": "e37e75d0c2d7e56f1b064d3be121d99d29d96879c78d29c722449b85396552a6",
+    "tests/test_platform_config.py": "c627f8c69f902cc90ed2a3e11f8005d980071ed6d7e3a1115647d4ce058cc8a6",
+    "tests/test_ple.c": "0254da9dd54622b910c457f5dd7f2b078017648d3196446aa81b8e130331aa37",
+    "tests/test_prefix_cache.c": "02cc1a407785430fc2521215daaf9343a779af7be0cee19728eb8a286c79ec30",
+    "tests/test_prometheus.c": "0ca46c735be356855b1111987200dcf37324c4e7b12782de58c4d8268fb6d856",
+    "tests/test_qsa.c": "094e0f75d97c35fc118202f20bec1c7a74a68367f866c8222665e95d925f58a9",
+    "tests/test_qsa_score.c": "2c5235e02268f2890cd1009c9216fa7a97b2b61e3f782e30a69136e913e2289b",
+    "tests/test_qwen_attn_weights.c": "947868827c8a6eeb4593ecbd60d682de3c16fe5fcf7fc2b8b9bafbe70dabfdc2",
+    "tests/test_qwen_gdn_weights.c": "82318b682d2e74000efe590edb30220847198ae9357683ae3f6245f7ecb3f251",
+    "tests/test_qwen_hc_weights.c": "a30b9065c66bc3f5b33833adf60e5eec54e10c7c7a9d96bf5b81dcc4a97ac4ee",
+    "tests/test_qwen_io_weights.c": "3fc2060ad0454b40200c13ab6238672df05bf62fc6a2175564654961b873dcf1",
+    "tests/test_qwen_mlx_config.c": "13b5e2ee2c61e82807e9adce69a5e2026e344a6ce3b91a5c04929748b67328ce",
+    "tests/test_qwen_model_weights.c": "1cf0c9535f48da7b1217ee67467942ab0ae28307d346229d9f60aa09d05eace7",
+    "tests/test_qwen_moe_weights.c": "7b1ba1572238328ebb59f552e041630d1b9b25ba154c94264e56c681e9feae36",
+    "tests/test_qwen_ngram.c": "6c73b60c1b2862718a2bc0ad53e9caab4484bf16307716a2b8b480386929a09f",
+    "tests/test_qwen_ple_io.c": "b454b2f908432f122728c7cf8dc71309f0afa2a9280e7f772e7c9b26030d5d73",
+    "tests/test_qwen_ple_weights.c": "00f61a22e9a8e93072e02b30e7f4eb9a6096b6e4c28472211ec7387a16eac343",
+    "tests/test_responses_http.py": "ca633531d15691fa8b07dc2e59430997da58bcc2c10d275b3484dceaae83148e",
+    "tests/test_safetensors_inventory.py": "a9a8c90b7b7a1caeeaf6ac9659be9d676f1017201e9853b98ca94fae8e11103a",
+    "tests/test_serving.py": "854260e62a207a8e0903fd5630dc8b4d129248c725dd07052dc3c93300c9fe29",
+    "tests/test_serving_checks.py": "5b27f9e87db4e17ab0cd20eeaa324388c1fc25162bb5ef4c1f7f5c4376a98089",
+    "tests/test_smoke_model.py": "1680bf88576e1a70e975a43853f4a1c100fea6af7a8db366a5989d533bbe37cc",
+    "tests/test_spark_runner.py": "8016cc18c539060a1df50df1b3ee31e9a38242781f3041541cf9322cb55f2b10",
+    "tests/test_state.c": "652b81082efa1b18a84682606b74eab4c450ab6f5964853b5e7a46ffcd44c57c",
+    "tests/test_tools.c": "d858f7dfcb671844877562ade53fb05ba0c69c358a1aec3527c71b8b0ced11b5",
+    "tests/test_tools_http.py": "00407dc8db7b7fb3c378029a46497b4f480af989b8d1cb35b2ba549ebf511e31",
+    "tests/test_weight_index.c": "0e681bdbded52150d7fa5aa198676dfddcee79ddfef4b94ec9dfc5aa954db835",
+    "tests/test_weights.c": "3e7fa48524f689a5f202e07fcc4411ff9ac2201da0efc42141c7a4fa517b8bbd",
+    "tests/test_worker.c": "3b8304e69e4efb5c6a0af7a63f09691985de7a3f7f2b3c87e3ffba696de1cacd",
+    "tests/test_worker_contract.c": "398f4b7e758bac00954e09f4a151908f6a160cccc51ef1c196bb45e29114c2c5",
+    "tests/test_worker_timings.c": "1cd481f742a0cddbe175b947887a0e12f5241b877663ebe045a6a8df05f7b225",
+    "third_party/MiaAI-TensorFold-LICENSE": "ed01c9ef861bcb1c20f028739d8c7102c6f04364ffe9903e5088c6d6449a4aff",
+    "third_party/TensorFold-LICENSE": "be6a9ee4462784a762b21790954b8e76c4dcacc9fb6da2a40d03a8a9bddec93e",
+    "third_party/tensorfold-audit.json": "2f6ca96f7dca8b055ce02929f766fdf7a6e4955f07ae40a7b746da01d97efa8e",
+    "tools/spark-run.py": "f7096e728d0fbb1c32c1fc5f113008dc369fa2beee40aea6cdf29a103610e7e2"
+  },
+  "capsules": {
+    "67d29ab48cf818af": {
+      "files": 264,
+      "sha256": "67d29ab48cf818afa556791e4b1227a70a96c55078e698699e11024f7bc695d3"
+    },
+    "bc7e219c897a4d22": {
+      "files": 264,
+      "sha256": "bc7e219c897a4d2248b7d6779138b55d8290e109f842af7f80b4aeb979f1a594"
+    },
+    "1f0ba0a811257c66": {
+      "files": 264,
+      "sha256": "1f0ba0a811257c66ef3ff0298df21c02666671c376d9b01f3094565678dc73fa"
+    }
+  },
+  "binaries": {
+    "capsules/67d29ab48cf818af/build/dgx-spark-core/liblie_core.a": {
+      "sha256": "41803c336a34bc8d711d85a9d4518cdbbd53fe019f7cd629ed4e0e849843d3d0",
+      "bytes": 114336
+    },
+    "capsules/67d29ab48cf818af/build/dgx-spark-core/liblie_cuda_affine4_contract.a": {
+      "sha256": "fa10645af04fa0c45a4f3be4e5fe5828ee84a78b557f487cad78c0130d631ce3",
+      "bytes": 10124
+    },
+    "capsules/67d29ab48cf818af/build/dgx-spark-core/liblie_cuda_attention_contract.a": {
+      "sha256": "a075e5248748250dd4be5f7327f04576f23d252b6a273a26c88ebef18fd43326",
+      "bytes": 15202
+    },
+    "capsules/67d29ab48cf818af/build/dgx-spark-core/liblie_cuda_attn_prep_contract.a": {
+      "sha256": "9c247e16a51a4275844baec5f1985c308d4b03a6fed0e65ad08823a888c8a6d7",
+      "bytes": 14986
+    },
+    "capsules/67d29ab48cf818af/build/dgx-spark-core/liblie_cuda_embedding_contract.a": {
+      "sha256": "534089c80b1064e0b47619f435976339a5c405cbed7668ff847e656f92fdfb78",
+      "bytes": 10868
+    },
+    "capsules/67d29ab48cf818af/build/dgx-spark-core/liblie_cuda_expert_contract.a": {
+      "sha256": "0fb8630d4190cbc51e6df7c74ff8f92d4ae8d2b1e5e57717551b60f25d7b7c14",
+      "bytes": 16522
+    },
+    "capsules/67d29ab48cf818af/build/dgx-spark-core/liblie_cuda_gdn_contract.a": {
+      "sha256": "203c5461996740d331b71dcd0542618ac24802d5997ef733ca9db87417f0603f",
+      "bytes": 30008
+    },
+    "capsules/67d29ab48cf818af/build/dgx-spark-core/liblie_cuda_hc_contract.a": {
+      "sha256": "46c3d8baa1a6b68fac088470d188f930a4087c6c1d9510629eaec0f0270145fa",
+      "bytes": 23182
+    },
+    "capsules/67d29ab48cf818af/build/dgx-spark-core/liblie_cuda_qmm_contract.a": {
+      "sha256": "6c355a3e9026910d1e0cc03627c6902ebba1e68866adff2e14532870522fea8a",
+      "bytes": 16772
+    },
+    "capsules/67d29ab48cf818af/build/dgx-spark-core/liblie_cuda_qsa_contract.a": {
+      "sha256": "8ecf8e8ca825b470d12fc8f3ed7c9feb0d5c5c719e06771ca7c86e8c2c39139d",
+      "bytes": 26996
+    },
+    "capsules/67d29ab48cf818af/build/dgx-spark-core/liblie_cuda_qwen_state_contract.a": {
+      "sha256": "6db9917225284d3b377504d4730b04ba63f13030b11abbf2d9dd3178a8403687",
+      "bytes": 16938
+    },
+    "capsules/67d29ab48cf818af/build/dgx-spark-core/liblie_flow.a": {
+      "sha256": "0f371e0fd6e974f9d4f989622183bf61798b83c322fc7da972bea232ed86f109",
+      "bytes": 27912
+    },
+    "capsules/67d29ab48cf818af/build/dgx-spark-core/liblie_inference.a": {
+      "sha256": "47c22bb10a1375d42e1c7b986ae93be3609a362149ca476237789844832a9122",
+      "bytes": 14076
+    },
+    "capsules/67d29ab48cf818af/build/dgx-spark-core/liblie_io.a": {
+      "sha256": "2599c09958df24c002085d47404bd3b3eb23826f5690c2dd7093a79461f9c5af",
+      "bytes": 32446
+    },
+    "capsules/67d29ab48cf818af/build/dgx-spark-core/liblie_qwen_attn_weights.a": {
+      "sha256": "00a75255da3b2adad41c9a9036059fea754585a84d08c246ca9e0fdca300406d",
+      "bytes": 25166
+    },
+    "capsules/67d29ab48cf818af/build/dgx-spark-core/liblie_qwen_gdn_weights.a": {
+      "sha256": "f4c295d510f032704834e0ef58b30a0f85c786c581ea8735981708bfb52fde8c",
+      "bytes": 23824
+    },
+    "capsules/67d29ab48cf818af/build/dgx-spark-core/liblie_qwen_hc_weights.a": {
+      "sha256": "5855a7652250cce1a1f7fbbd00fa2a6751198bd38a0454e50a2e14d3ef821c35",
+      "bytes": 29958
+    },
+    "capsules/67d29ab48cf818af/build/dgx-spark-core/liblie_qwen_io_weights.a": {
+      "sha256": "1086dbc48f3fa31f85808f75372a996600490f012516f193d6fd1ed747a3c6a9",
+      "bytes": 15862
+    },
+    "capsules/67d29ab48cf818af/build/dgx-spark-core/liblie_qwen_moe_weights.a": {
+      "sha256": "63de97d8027204881ab9f4d226cf200120bff4935152a22bb626b672b3e51e7d",
+      "bytes": 24640
+    },
+    "capsules/67d29ab48cf818af/build/dgx-spark-core/liblie_qwen_state.a": {
+      "sha256": "50471f64c413fa5e38471cff984ff5bc28e1b40b208ab8b4f7acc12bdf9d1b57",
+      "bytes": 10968
+    },
+    "capsules/67d29ab48cf818af/build/dgx-spark-core/liblie_state.a": {
+      "sha256": "91592232b9f203911dfb6b26da54e79109e1df2a0405ed9d814fee6af6d3e7c7",
+      "bytes": 21352
+    },
+    "capsules/67d29ab48cf818af/build/dgx-spark-core/liblie_weights.a": {
+      "sha256": "a5dcba4e01b6df9ce0304684d777c107d09f4d8c98d1a4c8b82b9ab63f77ebb1",
+      "bytes": 107304
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/check-weight-index": {
+      "sha256": "eaf3d974d1c438bd8f4e88e91d949181519f0d55bc2859095a1b2972ac90380d",
+      "bytes": 125696
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/liblie_core.a": {
+      "sha256": "a730205be6c323a69407008eba35e6b31b01ab008479cdccb25455c10600b86a",
+      "bytes": 114336
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/liblie_cuda_affine4_contract.a": {
+      "sha256": "960e9151bfd197db1dea9752fdb740396ffcecb3848fd3050682d7ff0491deef",
+      "bytes": 10124
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/liblie_cuda_attention_contract.a": {
+      "sha256": "f88b348f118bf1ea58fd5cb34cae954a250529470be3c43b4462cbed89c06eba",
+      "bytes": 15202
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/liblie_cuda_attn_block_contract.a": {
+      "sha256": "f32898914758ee9c67dee097c4a480bd53c3c792fd6fdfb00525dca8ad057ca8",
+      "bytes": 27620
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/liblie_cuda_attn_layer_contract.a": {
+      "sha256": "b6f266d41a4df5fca93ef90734e056bf132622e8b5ed784ad757e0d9b7f4b257",
+      "bytes": 27698
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/liblie_cuda_attn_prep_contract.a": {
+      "sha256": "596de74427b3a5a0278496e0a0a869beff95873b5116105c8604dd700c9738c4",
+      "bytes": 14986
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/liblie_cuda_embedding_contract.a": {
+      "sha256": "f34adddedbb6105ef221ac7988a65f4bc589998dd92e90e1cd062d59d619c39e",
+      "bytes": 10868
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/liblie_cuda_expert_contract.a": {
+      "sha256": "ab4439a6e3d0cc9e5423e6d5b6c7c410492f9131cc05ba410b640b7afa1ae5ec",
+      "bytes": 16522
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/liblie_cuda_gdn_contract.a": {
+      "sha256": "c999f79adefd69f539f204d132826e1b939f7bc8d388761c75209d7a489ccde2",
+      "bytes": 30008
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/liblie_cuda_hc_contract.a": {
+      "sha256": "0c875fad2edadb0846144a0d4b49f793c0816168b17e4a0fcfe39cf411eb292b",
+      "bytes": 23182
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/liblie_cuda_head_contract.a": {
+      "sha256": "0e19e344e7f37847bb8ae1d229c868b276c6769df116a25e59ff9a5c50bd70d3",
+      "bytes": 13492
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/liblie_cuda_linear_contract.a": {
+      "sha256": "8a968105eea9745235fd70c014c093dcec2d649e83e8164f3a16b245aa702986",
+      "bytes": 24998
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/liblie_cuda_moe_contract.a": {
+      "sha256": "3a14ac6b6964993a3c903a384e2504a110d8b8a71a6f58baf46d9adba012fca2",
+      "bytes": 18438
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/liblie_cuda_ple_contract.a": {
+      "sha256": "ff6094c7341b7f280b7be8f0573aa2f47164085ade06edca67cf1a4d1227e4f8",
+      "bytes": 19332
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/liblie_cuda_qmm_contract.a": {
+      "sha256": "4a5e58678f1e12375a765212e1fd0b49bd97bab7bac7e89280da9bab3493efe9",
+      "bytes": 16772
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/liblie_cuda_qsa_contract.a": {
+      "sha256": "d48659acc374399e3a52dc0bc9d18198620b04037e521905214b19058765e794",
+      "bytes": 26996
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/liblie_cuda_qwen_state_contract.a": {
+      "sha256": "0ca4c77461f06a418db70974ed244a86c805fa124a69b228b4b7f01e1c5d97e0",
+      "bytes": 16938
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/liblie_flow.a": {
+      "sha256": "3455e170c8d183d8516a812087c4bb88a4303a49e78a94774d40b6aeb2cdf71c",
+      "bytes": 27912
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/liblie_inference.a": {
+      "sha256": "17d6a7a6afc27f651734cdbc93f358af112ac77a5a77d899bea143e912d83505",
+      "bytes": 14076
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/liblie_io.a": {
+      "sha256": "2e3b14151b9ae867a97e85fd514f2f1c18a26bf07e7bfbbcb3ea14ced025fde8",
+      "bytes": 32446
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/liblie_qwen_attn_weights.a": {
+      "sha256": "70bdd82d337362b466dd87dba849bb4f30c2ab5be2451e7fcc2ca3cbb1c5c55d",
+      "bytes": 25166
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/liblie_qwen_gdn_weights.a": {
+      "sha256": "d56649d5ae393baa8fe931e20c1e00b6f1563ccc46b34f5e309ea12cd08f82c4",
+      "bytes": 23824
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/liblie_qwen_hc_weights.a": {
+      "sha256": "b8d529f58a766e9bf2aa61699f5931f2bb909ec9aa95d004526101ba9b3d0cfb",
+      "bytes": 29958
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/liblie_qwen_io_weights.a": {
+      "sha256": "a4f340e13508516be8513d21a1f1a91243dec53b2392dedd53819bfab9aafa2e",
+      "bytes": 15862
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/liblie_qwen_mlx_config.a": {
+      "sha256": "118ab8c7602f43e25271a2e2a8f99ff52497133918c81467f02c4cd84109fba5",
+      "bytes": 68152
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/liblie_qwen_model_weights.a": {
+      "sha256": "d0f78bcca38c0f14e69eaaf12bf3e78d24bcb498b009d1ea0ba406fd620830d9",
+      "bytes": 36070
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/liblie_qwen_moe_weights.a": {
+      "sha256": "717c1f71030a1ff9a1f970c363126285ac6f00e92265013f8f8a76157e80477f",
+      "bytes": 24640
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/liblie_qwen_ple_io.a": {
+      "sha256": "3cfde9c855dc270d33969212d0b17508544f12289fc56b509ca687b3731d8491",
+      "bytes": 8014
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/liblie_qwen_ple_weights.a": {
+      "sha256": "590404ec42a4095fa4be4557dfe9cff7194c341972a2215f57d9b9005d588db6",
+      "bytes": 59148
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/liblie_qwen_state.a": {
+      "sha256": "efa44ad8dbc73442a3e59c0886539a7133c3d8aa20545144ae9bdf9b15806a84",
+      "bytes": 10968
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/liblie_state.a": {
+      "sha256": "a58d09f827ba21d71fa7ce6c89769ba79ceba6aead440db49cabcec1c01dd8cd",
+      "bytes": 21352
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/liblie_weights.a": {
+      "sha256": "4f5da73d457a81fd75f770c4f7d9d11a0a8aab045191d1435dd00eb7760b583c",
+      "bytes": 107304
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/test-attention": {
+      "sha256": "71fadd702275923f255ddfda9577718e6dd088777594bd3b332597ee4ea4c3b6",
+      "bytes": 80504
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/test-attn-block": {
+      "sha256": "1d37625b0429cc0116e09b10d6b33d63f37f66281a97f68d270061a323bcd9ed",
+      "bytes": 117216
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/test-attn-layer": {
+      "sha256": "6d623ded2ce1ff93ae4f28b2da194802c8e7c23ab963defa27c465aa3f150f17",
+      "bytes": 146336
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/test-attn-prep": {
+      "sha256": "6a95fb1262b89aa994413980b595845495118e071652e748d5d5be9802532884",
+      "bytes": 79576
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/test-core": {
+      "sha256": "1dd10aa4a8aa9555d04e9743bf4bc5a129f80dfee1a7ce6d3464461e5c71f78e",
+      "bytes": 221288
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/test-cuda-qmm-contract": {
+      "sha256": "6c24077adb10573cb4e096f9570d63657b6d6d1aec4a41713595b679265c1abc",
+      "bytes": 79992
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/test-cuda-state-owner": {
+      "sha256": "a8ea284bfbe750a0280b9730e1e2873991a8c6cbd633d183250147915b64075a",
+      "bytes": 107376
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/test-cuda-weight-owner": {
+      "sha256": "3706d6b6918c9c4bc05e3021adf76e3ec80972f1ddf7f787972e8d16379719ed",
+      "bytes": 272736
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/test-expert4": {
+      "sha256": "aa2d69e0a474285c3f452b2cf6a6ab6c811171ae4669a29967a27e235595ec3a",
+      "bytes": 117168
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/test-gdn": {
+      "sha256": "2f6a12d089859884be992d5481150d930f21b6e856de9b645e58fc4d779b0575",
+      "bytes": 83872
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/test-gdn-block": {
+      "sha256": "d1ea147499b57367dbcdbffd25696660af66cae42651a3566553fbbaccd153c5",
+      "bytes": 94576
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/test-hc": {
+      "sha256": "befb7ab890dcc9efb8bdb6a2454d24dde165b9d76ef3701be3acad43142ebf24",
+      "bytes": 94648
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/test-io": {
+      "sha256": "aaef99077698f1dd66675c88e51efc8ab0f7cc07d860254f7f125c1b2cc66d4f",
+      "bytes": 95416
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/test-linear-layer": {
+      "sha256": "f9a7cf3dafb7cb99fd7473b9749e8cc9afcfff1d7f54d572a1ad4957a66032aa",
+      "bytes": 126976
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/test-model-io": {
+      "sha256": "3e435ce9f92a06f324dbd79a9ecf8e1d75c4cac237019a8f1dcebffc2733abb9",
+      "bytes": 99648
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/test-moe": {
+      "sha256": "a2651e2725d4f5ad4f3067abeaf46edf216a3410c274aeb0bc71ccce1cbf3749",
+      "bytes": 91208
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/test-ple": {
+      "sha256": "397e81cc666fdd57f85c50e90f1475c6c096888117e0d2047de86289be4a5fa2",
+      "bytes": 92032
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/test-prefix-cache": {
+      "sha256": "cff3a68fc81819b6f3a2c0aecd9848d613b574d67f1a953126d3f8051f653fd8",
+      "bytes": 221040
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/test-qsa": {
+      "sha256": "a6d7e83e08529c51f3b0297780b42753eb8b424d51d66839cc28abbb30124487",
+      "bytes": 78096
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/test-qsa-score": {
+      "sha256": "14e3c193aa9ea0c86458c1de62625774242577c6f4c6e3415adf73625a943dfb",
+      "bytes": 78792
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/test-qwen-attn-weights": {
+      "sha256": "4cd699af06826d47a50c022666954854eac2ef97b00c56913f77f5ee497c2e72",
+      "bytes": 121160
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/test-qwen-gdn-weights": {
+      "sha256": "0ee93d120d6d60e8f64650e5bc81c37927a8858627193a245236ca1cf12b1622",
+      "bytes": 119792
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/test-qwen-hc-weights": {
+      "sha256": "6654bd1133c46056a4216e01d84b09481770ca68be3f07abdc5bdb094a73c9da",
+      "bytes": 123576
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/test-qwen-io-weights": {
+      "sha256": "a667a3dd74750adecf9c6bbc332569a031bdec898600566a74cccb3e30b67b50",
+      "bytes": 116320
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/test-qwen-mlx-config": {
+      "sha256": "9d38aad4cde16af2f91c9a2e60d2dce3d36a98aa408b7fe8a4b869af92a9ee42",
+      "bytes": 128064
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/test-qwen-model-weights": {
+      "sha256": "859b18d54f6492d91d66e85f5dec651edc16302c1719abbd8a921c8bfd9c3a54",
+      "bytes": 252216
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/test-qwen-moe-weights": {
+      "sha256": "b1558f3237d07ef1bfe0161a5a6c743fcbeb78532fb61994af63a34de6828bb4",
+      "bytes": 123816
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/test-qwen-ngram": {
+      "sha256": "4db6d1f134b06949f843afc8bf9c76cb99e9c53aa9f0fd70ce041c0f56bef0ae",
+      "bytes": 85224
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/test-qwen-ple-io": {
+      "sha256": "4d2240ceea39ed015b2ec80a25975c1bbcb3700b126eccb3f92f7574166b259b",
+      "bytes": 241032
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/test-qwen-ple-weights": {
+      "sha256": "009727c8d2727389f438982b3fcd835289e95a62333a6343e859db630e6f2673",
+      "bytes": 134872
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/test-state": {
+      "sha256": "e5d389b766978fd1d556c139d7571be52aaf2d9eca5a31da6935c1b74f6de47d",
+      "bytes": 106872
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/test-weight-index": {
+      "sha256": "fb6e3889150f46e9bb102f94df7a0ebc6fbf39762dacc35e6b4258bcc57f36a8",
+      "bytes": 113288
+    },
+    "capsules/bc7e219c897a4d22/build/dgx-spark-core/test-weights": {
+      "sha256": "58249d3dbb035ff36cc93390e46e1291031dde4204c1447f605bbae9376993d8",
+      "bytes": 115696
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/check-weight-index": {
+      "sha256": "e6345b3fa1a1b63e382563aadfc926c1265a060486f94dfbe295a3d6ca60fb20",
+      "bytes": 125696
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/liblie_core.a": {
+      "sha256": "17330331b15a55952bd1586b10e0f9f90260dc058aca5827676c3f2f9df1cdf8",
+      "bytes": 114336
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/liblie_cuda_affine4_contract.a": {
+      "sha256": "b705c68a0495f1c1c068f10a35525227cda3747c6d62a6ccddd118471d591e0a",
+      "bytes": 10124
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/liblie_cuda_attention_contract.a": {
+      "sha256": "dff2fdf303a9c2013c4a3f50f7df40cc7514ad90abe02229494b86faf2c0b55d",
+      "bytes": 15202
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/liblie_cuda_attn_block_contract.a": {
+      "sha256": "0fb018cae2e490fe5f14075b2125096d7da7b5bb84a14fe9dbabab9b593e99da",
+      "bytes": 27620
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/liblie_cuda_attn_layer_contract.a": {
+      "sha256": "1766bafd1434bfd1a9b5d9fe219fb4c3f5f7a88a3495dfada606c47ca1f6872a",
+      "bytes": 27698
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/liblie_cuda_attn_prep_contract.a": {
+      "sha256": "f1a409cf4f6155e73b74d685d0154001bef4a49b781d6fc4d167793d23175dfa",
+      "bytes": 14986
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/liblie_cuda_embedding_contract.a": {
+      "sha256": "6582d4edef3081f6bdd4a5e19f1e47af55683b822c8a1738d5c2454aa08ad528",
+      "bytes": 10868
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/liblie_cuda_expert_contract.a": {
+      "sha256": "8439932bf58afafb53bcb4db589c9889b12d0af4b699f9cd67c43788db345901",
+      "bytes": 16522
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/liblie_cuda_gdn_contract.a": {
+      "sha256": "bb8a652e01d928ae2eee9dea582b23edcd1dd3734c8fbc837f645ff13bf512d4",
+      "bytes": 30008
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/liblie_cuda_hc_contract.a": {
+      "sha256": "37b5f263570b45b99b8093a92c5ad00ea21589a975d776dffe0107f2ee1c4a94",
+      "bytes": 23182
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/liblie_cuda_head_contract.a": {
+      "sha256": "a2ecf887fda75b643bbe816d9b9f1055dbff8140f5fa06534cb1239832c3658e",
+      "bytes": 13492
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/liblie_cuda_linear_contract.a": {
+      "sha256": "cc310c84d487e3aefb3f73c9c61ef0c742d96e2510652603ffa5cb7c489ab616",
+      "bytes": 24998
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/liblie_cuda_moe_contract.a": {
+      "sha256": "c7e99bb26840acab8166263c03175ac5756ab887aae732f22198789afd2f3430",
+      "bytes": 18438
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/liblie_cuda_ple_contract.a": {
+      "sha256": "743558fef6ae1d4127f0ff1a71a936c993d104bb4ecee98e6eac86a3297db41b",
+      "bytes": 19332
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/liblie_cuda_qmm_contract.a": {
+      "sha256": "2813023043d3e016f980a6c921c1b0eb89cdfeb5f904df5f289e625c208669c3",
+      "bytes": 16772
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/liblie_cuda_qsa_contract.a": {
+      "sha256": "663729b90b7c84127137f88df8a8480b598a1ee47d024617d61c70a697bb3379",
+      "bytes": 26996
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/liblie_cuda_qwen_state_contract.a": {
+      "sha256": "e7b9c166488ab091f77ea664b0619c7c24fdb04adff386ae6d9f7c3e660172dc",
+      "bytes": 16954
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/liblie_flow.a": {
+      "sha256": "31d60475e15e2dcd803db652dfc96372105b3a8ed7a0751a8d696b3466298015",
+      "bytes": 27912
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/liblie_inference.a": {
+      "sha256": "426aeb95534f6af5abc7d45bda614c1fe5188d6e5efb6ebd5d0cf801964e87cd",
+      "bytes": 14076
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/liblie_io.a": {
+      "sha256": "b87c5b72f785bed14f33de29f7faa1f73d0da992229043062cb480acade00243",
+      "bytes": 32446
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/liblie_qwen_attn_weights.a": {
+      "sha256": "f08f9e5479383aa6269e62da1a9fcd1728ca1978dd3452fb36dc43664bd32be2",
+      "bytes": 25166
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/liblie_qwen_gdn_weights.a": {
+      "sha256": "177b8335f5f4a3be88078800068adb6be28e6397a74f0c6d2a2b78d08f35bf47",
+      "bytes": 23824
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/liblie_qwen_hc_weights.a": {
+      "sha256": "a85d5fb103d380e13d20b4d6550c4474e66d9440c4ebe129447c1f2d6d058c6c",
+      "bytes": 29958
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/liblie_qwen_io_weights.a": {
+      "sha256": "86ab5e96eb9de77a4cb9c05814093343443c24e11c1380df7fb15c65a6e4e3f0",
+      "bytes": 15862
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/liblie_qwen_mlx_config.a": {
+      "sha256": "c2b60c5f2edd68fcc0d0a8f6dc21e06b929fa14c41593e2f7386ad0e78f38a78",
+      "bytes": 68152
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/liblie_qwen_model_weights.a": {
+      "sha256": "3f16831b6e20e82e353d41118ad1d71898194e05a051537e8b94af096be25e41",
+      "bytes": 36070
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/liblie_qwen_moe_weights.a": {
+      "sha256": "80d7c2ed175e07cc27f264f9e1c9791e424d83b419b352c4f896f4e819d742d9",
+      "bytes": 24640
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/liblie_qwen_ple_io.a": {
+      "sha256": "22fed733efee1be14b7ee8609ed0a528dba79e522eaadbdf08f152da89f3feb5",
+      "bytes": 8014
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/liblie_qwen_ple_weights.a": {
+      "sha256": "90bd096108ca7cb150219cdc2dbec54a4adf7bc6644944b20e6f583b67d83f40",
+      "bytes": 59148
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/liblie_qwen_state.a": {
+      "sha256": "51f7dd7ab049046e5bbdfed2e6078ff3f197b96cb348432f8aa8120d37c489d5",
+      "bytes": 10968
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/liblie_state.a": {
+      "sha256": "134ed3d79422cc000ce97494555c9d85767f7ed757d5c923c4064aaabb3c8f19",
+      "bytes": 21352
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/liblie_weights.a": {
+      "sha256": "c4e77dc8022bce59f5f20ff7a9660cdf9ba2721b3191c7593f10ead5b63da02d",
+      "bytes": 107304
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/test-attention": {
+      "sha256": "58ab4db3c50d6024d268fecb91574066f73408483d637efa264d6f00f6f8d729",
+      "bytes": 80504
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/test-attn-block": {
+      "sha256": "5837eb31929717b0cf1fdae860851c089a8c3d10ea11b81c83c81023ee64cc29",
+      "bytes": 117216
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/test-attn-layer": {
+      "sha256": "894b116cc2e54dc93627fbd9b9a1cef5ec22920c43d0f3ad8a3947389d37da3f",
+      "bytes": 146336
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/test-attn-prep": {
+      "sha256": "ed421bfc094ecd5a04ee2baa0c932dc73cf8b8ea74a981d9dc102dd6b0cfee32",
+      "bytes": 79576
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/test-core": {
+      "sha256": "56c3b491e2ea6f7b36c8aa25db6bd58d33f46eedf7224834fb58be6231d13c21",
+      "bytes": 221288
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/test-cuda-qmm-contract": {
+      "sha256": "366268aa05650682ae0a12612d7ce5b8136bb51b41282a14afaba4b18eb681b7",
+      "bytes": 79992
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/test-cuda-state-owner": {
+      "sha256": "8780a97bd7e91fb11b70734a13602b0369f6b1b379b4cf7c923fa3837280e175",
+      "bytes": 107376
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/test-cuda-weight-owner": {
+      "sha256": "dab54343ca6cd333507634f614464199ac91b0ba9517bd3e26adf0a0895b374c",
+      "bytes": 272736
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/test-expert4": {
+      "sha256": "1b95940c62361045ba61d85279e9e79538f03348da110d1eec6def56915a4083",
+      "bytes": 117168
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/test-gdn": {
+      "sha256": "64d81774147b2c87c8c821912721bd8353c7599e949aaa24fb6167de03668f54",
+      "bytes": 83872
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/test-gdn-block": {
+      "sha256": "8d88dd0c977b3ed49945a0b3c2b2d4063179e48811a72b83f955c7b581abc660",
+      "bytes": 94576
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/test-hc": {
+      "sha256": "b7992cb52d0f63c42a060cbf03f97f67502147b094f2ed4f70786c0f9f39b2c7",
+      "bytes": 94648
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/test-io": {
+      "sha256": "83fdc73739859126dd7a1977ac09482dcc9243e1f96336fc4614975cf1458366",
+      "bytes": 95416
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/test-linear-layer": {
+      "sha256": "bd230e15dbffa1d1f3f3d1e3201fe6a0993b37e7a9a1b2bed0f067ea833cd721",
+      "bytes": 126976
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/test-model-io": {
+      "sha256": "138a9a4c98e1f2e9808d9aa5d60079ee1d3223c8df31da1c9500ad61f9aa9ae7",
+      "bytes": 99648
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/test-moe": {
+      "sha256": "f0b7d88328125d4477491e7b66578371f920c09d3dfc3e76f4b3ac5a1c1210bd",
+      "bytes": 91208
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/test-ple": {
+      "sha256": "d6e36162c86e996cae32dc60631a2531967b50eaa988c3c790bfe939004c3f25",
+      "bytes": 92032
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/test-prefix-cache": {
+      "sha256": "706ad3a85890355e95bb7a07df3d4e9a5247765f85b22743cbb3245d0de8c402",
+      "bytes": 221040
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/test-qsa": {
+      "sha256": "6b1d12b619a910000156cc9ada9497455aae889cf41cf5eb7ed994e7e64b8cdd",
+      "bytes": 78096
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/test-qsa-score": {
+      "sha256": "397ee1ad17ad85df3984eeb877323c58253f20ce7f0e6afac5225f78ba653369",
+      "bytes": 78792
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/test-qwen-attn-weights": {
+      "sha256": "2f25374226f08670acb44a63d58a78b48d6867fa734083b3052431601a43d187",
+      "bytes": 121160
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/test-qwen-gdn-weights": {
+      "sha256": "554ea33e92d477e1ef527d1dde4fd1caa4eb5120e9a189713008425b46df23cf",
+      "bytes": 119792
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/test-qwen-hc-weights": {
+      "sha256": "10ba8ddf34eb857be30a5ab34144506c77e774e348dcb8359df535f817c840af",
+      "bytes": 123576
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/test-qwen-io-weights": {
+      "sha256": "b3faea28a6a6d80be71ec5bbe9bf126a481b85f19dcdd424be9a358025a7f692",
+      "bytes": 116320
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/test-qwen-mlx-config": {
+      "sha256": "eeb6c5d1ef942d0db2820faf4bf4404e963ea6d7078ddac702e6d1723b107a3c",
+      "bytes": 128064
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/test-qwen-model-weights": {
+      "sha256": "f4ff81a145d5527d7a6f577c8e407753634f80db0328ec5074f38170587cf0e4",
+      "bytes": 252216
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/test-qwen-moe-weights": {
+      "sha256": "ed3f617758eb5ccb6e42689244d9f39af771b68abdb2ee419e36bcff137d7649",
+      "bytes": 123816
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/test-qwen-ngram": {
+      "sha256": "7d038f251cbe8cdd1f5e9e27f8a1bd07c67d139f56c598d25680429c9c811532",
+      "bytes": 85224
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/test-qwen-ple-io": {
+      "sha256": "82b1000fbdc664debeee186654697b4b3f56f09dde9f8e0b477b8187878f2333",
+      "bytes": 241032
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/test-qwen-ple-weights": {
+      "sha256": "47b8ab4b418504b0786cc554d04eb1383cdf825989759206d4b82e8ec2d0c458",
+      "bytes": 134872
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/test-state": {
+      "sha256": "eb77993a88843a9d32154e3fbbceec61bf06264bce8b438c6aaf05adf31d9b81",
+      "bytes": 106872
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/test-weight-index": {
+      "sha256": "01d9cb91b0e1c8761f5206eeab6720afca5683efc1f6ebe988c039025c327a50",
+      "bytes": 113288
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core/test-weights": {
+      "sha256": "8049d6c88dbbe4351fa4c04a76e4425d3fc11936fa7d86c202a7c57655f1882a",
+      "bytes": 115696
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/check-weight-index": {
+      "sha256": "a8d09a6fb5eee05b9c10741f75d1afc1517d59f9f6806c49594ca891398deb40",
+      "bytes": 743968
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/liblie_core.a": {
+      "sha256": "aa818244018a7ab51d9047854cc7e75bb4f06232a005e9874aeccd540be51d26",
+      "bytes": 831288
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/liblie_cuda_affine4_contract.a": {
+      "sha256": "715fbfb86b6b2177f2d2fea29c299bf39485fb86d191552fe830fdefc086d67f",
+      "bytes": 48452
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/liblie_cuda_attention_contract.a": {
+      "sha256": "44ec8f4ec78ff0de1d30c0c0198a59c0d4c61e974b2d66ab62dcfac2ee553198",
+      "bytes": 109082
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/liblie_cuda_attn_block_contract.a": {
+      "sha256": "05831a7a914c51ff460cf0df2f76cdea1fff54d0b888220ea75b36f2feb8ff0c",
+      "bytes": 205028
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/liblie_cuda_attn_layer_contract.a": {
+      "sha256": "cc0cbbb3962d6d8b4efa6d552c1df0051497dd63b54bcc8f42cd545f4d783f7d",
+      "bytes": 179538
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/liblie_cuda_attn_prep_contract.a": {
+      "sha256": "59e44ac74aaa08834cd741e6739ef2d6e8153f8839a0d6633f64fa81d3cca88d",
+      "bytes": 104378
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/liblie_cuda_embedding_contract.a": {
+      "sha256": "d96b3725dcb62552ee174da4f6a30fabd805773c0228e394d6c538fb89dea8d1",
+      "bytes": 64516
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/liblie_cuda_expert_contract.a": {
+      "sha256": "f0ba12ba6825d792563f3de8fbd7b4eec9758eb096ff712093b041dd4819931e",
+      "bytes": 131122
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/liblie_cuda_gdn_contract.a": {
+      "sha256": "c42e6e7d2d83629e03229f32b4896659afc429292c7fdee5b7ea3fadca8795c4",
+      "bytes": 155240
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/liblie_cuda_hc_contract.a": {
+      "sha256": "c1d19e9560bc642c33d7e36b95661de5d8de8f6e1f0b890890235e94871a14ba",
+      "bytes": 193094
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/liblie_cuda_head_contract.a": {
+      "sha256": "e38e682f410c536a4f70a0b304a23e618dfd3ce2dd03c11fd912d63e2e88dd10",
+      "bytes": 64532
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/liblie_cuda_linear_contract.a": {
+      "sha256": "270c8d17d9eabd2e0c66ed6ec180574016a34613dde22761061803949f82167e",
+      "bytes": 184014
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/liblie_cuda_moe_contract.a": {
+      "sha256": "82cca282c55bd6284adf8bd39814bba50280bbdad4c2ddb8fb7758ecaaaadf8d",
+      "bytes": 130350
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/liblie_cuda_ple_contract.a": {
+      "sha256": "d7859aa4df9d0a2847fb9a303a0ec2ece5d3e551d079dc7e37d54a239654053e",
+      "bytes": 148012
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/liblie_cuda_qmm_contract.a": {
+      "sha256": "13fdcc626af886d15739e1982dd0d4159cfc75ebce3d8e7a7082c21ca05ef80d",
+      "bytes": 114332
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/liblie_cuda_qsa_contract.a": {
+      "sha256": "85fe8e1119de8fbbcdd138fdb5cbf6d622293c8e85f3e7eb703acd1b8ebb0ccc",
+      "bytes": 202924
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/liblie_cuda_qwen_state_contract.a": {
+      "sha256": "84afda24e01e6e6b655f993aa25d66374cf5277d8c1a57593149d6be215d9d42",
+      "bytes": 95298
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/liblie_flow.a": {
+      "sha256": "60245f4c653ce8e2fdcb3ca7f6efc56fbdd828fc7e7113fb50e1b69b5bb0c897",
+      "bytes": 230744
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/liblie_inference.a": {
+      "sha256": "c668cae5efd1cbfd90f2f544c7101c1f3940921873d51d0f0926119d1c47496e",
+      "bytes": 80916
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/liblie_io.a": {
+      "sha256": "48874e290b5097988a6340638bde48163381066dc3da75a5f58baf1d8130ea7e",
+      "bytes": 181950
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/liblie_qwen_attn_weights.a": {
+      "sha256": "67dc57a065a155ebf1bede631f51fbb6f1b4dec2137dd9b9b200cabc6a3c96e0",
+      "bytes": 116358
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/liblie_qwen_gdn_weights.a": {
+      "sha256": "66be049fb5fe1cb92e9c0bb9b5cc080afebf08fa77192cf2b425e0225dd2fa1d",
+      "bytes": 126760
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/liblie_qwen_hc_weights.a": {
+      "sha256": "f146e8fe91f875b6fc17ec07ca8c2067e9331abb98b958e984f7e015af6dda57",
+      "bytes": 149566
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/liblie_qwen_io_weights.a": {
+      "sha256": "5815727b6dad84df5dfe925ba41f252b40b938d4c7d3db0a68cae76b84a924f3",
+      "bytes": 48574
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/liblie_qwen_mlx_config.a": {
+      "sha256": "725d3e517ab1f33b31c2d469573094691584191163e9cd6720bea603e4dd20c6",
+      "bytes": 304992
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/liblie_qwen_model_weights.a": {
+      "sha256": "359d1c836325c2ad3b00f32c94c7523bed5d904615ade708f0e8fb8cf8e55127",
+      "bytes": 187534
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/liblie_qwen_moe_weights.a": {
+      "sha256": "5388f49cea384925cb0c82b32358c0601ac5b7e15bb14100d7fa6a548046cb60",
+      "bytes": 110912
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/liblie_qwen_ple_io.a": {
+      "sha256": "9acf882c688f44c2ac04246699bf1e0288411ac961071ff6e542120be486fa0e",
+      "bytes": 18374
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/liblie_qwen_ple_weights.a": {
+      "sha256": "ae8b604fdc70cb8a2acdf0ec31efef948c23cca13bdab97c0f43562745632b9a",
+      "bytes": 319052
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/liblie_qwen_state.a": {
+      "sha256": "b97bd10f5a08de34ed6f54f39fea2417397e1c3471fed89ddaa3a0c065dd3f6b",
+      "bytes": 54160
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/liblie_state.a": {
+      "sha256": "cd4078422162457b3e45a883c9614b833db7521ed908d6acc7c5aac768fb90e4",
+      "bytes": 126456
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/liblie_weights.a": {
+      "sha256": "6eeecb180a41b09defff987034b44d3c4cfdad9d597891f729eebe75d8cf7562",
+      "bytes": 584760
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/test-attention": {
+      "sha256": "a2389fb176eef4d038f2204dedcef3d66ddf11f145389788b2a2157b8ce070a9",
+      "bytes": 199136
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/test-attn-block": {
+      "sha256": "f0d3d7ca3956f62d9f79858f438cc23e5cf79cfe16e8253a592eb4a2469c6945",
+      "bytes": 743744
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/test-attn-layer": {
+      "sha256": "2213a1155a97470cb7c45f862ccfbd928d4a8ed01176abb8cde2a34735a637cd",
+      "bytes": 1208832
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/test-attn-prep": {
+      "sha256": "d492c487c603ab5bc410c3c67f81cf16e9b4ea908b55e337371b9fdd1e16db88",
+      "bytes": 188296
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/test-core": {
+      "sha256": "01e1196f61dfde6f0866836194d10e14e2cfc25ef1e400c8457b57c50ec126c3",
+      "bytes": 1320192
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/test-cuda-qmm-contract": {
+      "sha256": "6e06ca7af3207d58849db395fea969c43a2fb2ae4949f388d34fb591dc52e4ff",
+      "bytes": 188280
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/test-cuda-state-owner": {
+      "sha256": "606e86d083ea08638ec8571f297cd82e0e0809146383e9fd2a8364a72825510f",
+      "bytes": 431696
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/test-cuda-weight-owner": {
+      "sha256": "6783e585c57625bea07bbf01f57fa67041188c1298c1026b4207353c449a5e72",
+      "bytes": 1673704
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/test-expert4": {
+      "sha256": "3b8139ee7e6a4d49f0ef019d96bb5c5191d63ad7ca2a4f57d5622abe6b560920",
+      "bytes": 641776
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/test-gdn": {
+      "sha256": "f758b68d84a08d908da5b97c88ebeee4d0c97608a67d574873565b1e87d8d394",
+      "bytes": 187816
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/test-gdn-block": {
+      "sha256": "24828541078563d72b6d93da7f1abbc5b8c2b72331e7cac7461aa1bd8647e3ba",
+      "bytes": 315888
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/test-hc": {
+      "sha256": "c31d3c854d7ffed101bc7ca1234640382094fd794b9321fc6afca761e9441d6b",
+      "bytes": 328304
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/test-io": {
+      "sha256": "8fb6d7a24368913e0259beaf0721cdc992ac4cd75e2d35386a092716be7b97d5",
+      "bytes": 299632
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/test-linear-layer": {
+      "sha256": "178c823291951389b674d00020bad5e8294d2edb331b928cf90317f3a58c8744",
+      "bytes": 860464
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/test-model-io": {
+      "sha256": "fb17269681e45e536929470d8862fec08e9882fbb3b09335092a47ecb7288020",
+      "bytes": 440712
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/test-moe": {
+      "sha256": "d167b34bb9ebfae21714b7e986625eb048203550dfa1826ede3f0fc579c14f95",
+      "bytes": 311872
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/test-ple": {
+      "sha256": "fbe7ad59c6b785739623d43f443328a253e95d594d6cb80ec5d30b151d6ee248",
+      "bytes": 324720
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/test-prefix-cache": {
+      "sha256": "cb151f074411126cdc73243df41fee0b2c7f82969f807e30e1e42db13af64b98",
+      "bytes": 1319336
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/test-qsa": {
+      "sha256": "40a705d0bc87a6fc9882290a90fabe025c64e15e073b8a8785c390639f995124",
+      "bytes": 116544
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/test-qsa-score": {
+      "sha256": "3f283f647647d560f7568448e0e19918afff674b5c4b11be054b2b6da3f4b3ba",
+      "bytes": 184136
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/test-qwen-attn-weights": {
+      "sha256": "c6ed77fcb1dc03319148464fbe7a0be8d7cc880cc97585a9a9dd338505461bc1",
+      "bytes": 650632
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/test-qwen-gdn-weights": {
+      "sha256": "28b025dd9fcb31fdfc4c3b1f88bd2d620e430b913ae5daeca001e8af8a5687a6",
+      "bytes": 648240
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/test-qwen-hc-weights": {
+      "sha256": "e82fc40d066f6de38dee7e5b8e209fd715b32aeaf4b0b94f2e95e2d3f41434af",
+      "bytes": 658976
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/test-qwen-io-weights": {
+      "sha256": "9707f09da1fae06989bf18d0b53fa8548694d00f5c8f4d1affac77db3a8f2223",
+      "bytes": 551600
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/test-qwen-mlx-config": {
+      "sha256": "9d0e28921cbc5dd5939821f3cd93cc2f77b8e5c548097c6a611b68bda3a8fdfe",
+      "bytes": 757696
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/test-qwen-model-weights": {
+      "sha256": "e9e3c11003cc0e963eca87e110067dbdeb7df36017f98e0151e7179dd1beec2c",
+      "bytes": 1440312
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/test-qwen-moe-weights": {
+      "sha256": "8e8467ba20da7b4bca66a9fbcd9e148190c24af56bcd026353bd3cb9390ea1a8",
+      "bytes": 653776
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/test-qwen-ngram": {
+      "sha256": "2c92924a28c4538b128f33f2f79426b0398996e447277e1ea0569ad24c121ba8",
+      "bytes": 200400
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/test-qwen-ple-io": {
+      "sha256": "85b12ccd0df130acca00d6d07844a427b54a0996c35cd44c2f685cb6f8f110e8",
+      "bytes": 1303792
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/test-qwen-ple-weights": {
+      "sha256": "2ab154fde8de3f72ab7ab0c399a5f78357cd45bdff354071b8a75971bade1da4",
+      "bytes": 852920
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/test-state": {
+      "sha256": "83b3f5124be34a4e6ac9b4a0e4bdc8e5da9eb42cfded126c78ca6245b14ad52b",
+      "bytes": 446448
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/test-weight-index": {
+      "sha256": "20decad05c94a2a56af7a77f8366c1961b30e0800ad81b71df33889f56009957",
+      "bytes": 541008
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-core-asan/test-weights": {
+      "sha256": "3ff16a4db590c153f384a43d5cffb265be60a495ecc896d02dcd24723f525c09",
+      "bytes": 627472
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-cuda/liblie_cuda_qwen_state.a": {
+      "sha256": "3e9b7493d30803d33ff0e1aecaba212281fd4a5d8fba79e9f46149e342b7ebe9",
+      "bytes": 43264
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-cuda/liblie_cuda_qwen_state_contract.a": {
+      "sha256": "06e658b31f0a2b28d41102791bf0da764992768c7daa794f08c673962287120e",
+      "bytes": 16954
+    },
+    "capsules/1f0ba0a811257c66/build/dgx-spark-cuda/test-cuda-qwen-state": {
+      "sha256": "ad40b3ccf66176c164522ab3059465ad67b534b7dbe7bd10746ff25a91b8fd19",
+      "bytes": 107960
+    }
+  },
+  "runtime_linkage": "\tlinux-vdso.so.1 (0x0000fb137d27a000)\n\tlibcudart.so.13 => /usr/local/cuda-13.0/targets/sbsa-linux/lib/libcudart.so.13 (0x0000fb137d140000)\n\tlibc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000fb137cf80000)\n\t/lib/ld-linux-aarch64.so.1 (0x0000fb137d230000)\n\tlibdl.so.2 => /lib/aarch64-linux-gnu/libdl.so.2 (0x0000fb137cf50000)\n\tlibpthread.so.0 => /lib/aarch64-linux-gnu/libpthread.so.0 (0x0000fb137cf20000)\n\tlibrt.so.1 => /lib/aarch64-linux-gnu/librt.so.1 (0x0000fb137cef0000)\n\tlibstdc++.so.6 => /lib/aarch64-linux-gnu/libstdc++.so.6 (0x0000fb137cc60000)\n\tlibm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000fb137cbb0000)\n\tlibgcc_s.so.1 => /lib/aarch64-linux-gnu/libgcc_s.so.1 (0x0000fb137cb70000)\n",
+  "cc_version": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+  "nvcc_version": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Wed_Aug_20_01:57:39_PM_PDT_2025\nCuda compilation tools, release 13.0, V13.0.88\nBuild cuda_13.0.r13.0/compiler.36424714_0\n",
+  "driver": "NVIDIA GB10, GPU-3c776c03-84d7-ca7e-5851-643dbf837f3c, 580.178.04\n",
+  "model_metadata": {
+    "config.json": {
+      "bytes": 5361,
+      "sha256": "4efd5f41c47e8de9f55c678df4a237cbbc78e4d517dad42a906889f7d94f79a2",
+      "device": 66306,
+      "inode": 3441024,
+      "mtime_ns": 1790740438939163479,
+      "ctime_ns": 1790740438940753611
+    },
+    "generation_config.json": {
+      "bytes": 202,
+      "sha256": "e70c136c1b78ddc1fb0905bac8e733a4dc448d4f852a5dd75143fffc70be550e",
+      "device": 66306,
+      "inode": 3441039,
+      "mtime_ns": 1790740439688165383,
+      "ctime_ns": 1790740439690789966
+    },
+    "model.safetensors.index.json": {
+      "bytes": 420813,
+      "sha256": "8848503860c7da8619fdc8d5e65201868f8f1d21d69d2e21166c95522379ff77",
+      "device": 66306,
+      "inode": 3441106,
+      "mtime_ns": 1790753024105989787,
+      "ctime_ns": 1790753024107414142
+    }
+  },
+  "model_shard_stat": {
+    "model-00001-of-00022.safetensors": {
+      "bytes": 5283195887,
+      "device": 66306,
+      "inode": 3441031,
+      "mtime_ns": 1790746980556779987,
+      "ctime_ns": 1790746980574155699
+    },
+    "model-00002-of-00022.safetensors": {
+      "bytes": 5250035137,
+      "device": 66306,
+      "inode": 3441030,
+      "mtime_ns": 1790745917731325193,
+      "ctime_ns": 1790745917907038823
+    },
+    "model-00003-of-00022.safetensors": {
+      "bytes": 5250035154,
+      "device": 66306,
+      "inode": 3441043,
+      "mtime_ns": 1790745714530082654,
+      "ctime_ns": 1790745714595081154
+    },
+    "model-00004-of-00022.safetensors": {
+      "bytes": 5250035160,
+      "device": 66306,
+      "inode": 3441051,
+      "mtime_ns": 1790746040949782938,
+      "ctime_ns": 1790746040967393197
+    },
+    "model-00005-of-00022.safetensors": {
+      "bytes": 5250035164,
+      "device": 66306,
+      "inode": 3441054,
+      "mtime_ns": 1790745808471128136,
+      "ctime_ns": 1790745808515776326
+    },
+    "model-00006-of-00022.safetensors": {
+      "bytes": 5250035184,
+      "device": 66306,
+      "inode": 3441055,
+      "mtime_ns": 1790746068440498672,
+      "ctime_ns": 1790746068459498482
+    },
+    "model-00007-of-00022.safetensors": {
+      "bytes": 5067850140,
+      "device": 66306,
+      "inode": 3441058,
+      "mtime_ns": 1790746315967701131,
+      "ctime_ns": 1790746316040216260
+    },
+    "model-00008-of-00022.safetensors": {
+      "bytes": 5337131618,
+      "device": 66306,
+      "inode": 3441061,
+      "mtime_ns": 1790746595897836778,
+      "ctime_ns": 1790746596028866144
+    },
+    "model-00009-of-00022.safetensors": {
+      "bytes": 5337131558,
+      "device": 66306,
+      "inode": 3441064,
+      "mtime_ns": 1790751533316225956,
+      "ctime_ns": 1790751533584212378
+    },
+    "model-00010-of-00022.safetensors": {
+      "bytes": 4970130103,
+      "device": 66306,
+      "inode": 3441067,
+      "mtime_ns": 1790751786610641301,
+      "ctime_ns": 1790751786625770380
+    },
+    "model-00011-of-00022.safetensors": {
+      "bytes": 5341257482,
+      "device": 66306,
+      "inode": 3441070,
+      "mtime_ns": 1790752204126495769,
+      "ctime_ns": 1790752204309029282
+    },
+    "model-00012-of-00022.safetensors": {
+      "bytes": 4967968541,
+      "device": 66306,
+      "inode": 3441073,
+      "mtime_ns": 1790753023143998783,
+      "ctime_ns": 1790753023226394780
+    },
+    "model-00013-of-00022.safetensors": {
+      "bytes": 5337131651,
+      "device": 66306,
+      "inode": 3441076,
+      "mtime_ns": 1790752455671025335,
+      "ctime_ns": 1790752455716167941
+    },
+    "model-00014-of-00022.safetensors": {
+      "bytes": 5337131799,
+      "device": 66306,
+      "inode": 3441079,
+      "mtime_ns": 1790752662102624470,
+      "ctime_ns": 1790752662115154494
+    },
+    "model-00015-of-00022.safetensors": {
+      "bytes": 4970130195,
+      "device": 66306,
+      "inode": 3441082,
+      "mtime_ns": 1790752674205492810,
+      "ctime_ns": 1790752674241142968
+    },
+    "model-00016-of-00022.safetensors": {
+      "bytes": 5341257440,
+      "device": 66306,
+      "inode": 3441085,
+      "mtime_ns": 1790753447119702443,
+      "ctime_ns": 1790753447229489169
+    },
+    "model-00017-of-00022.safetensors": {
+      "bytes": 4967968481,
+      "device": 66306,
+      "inode": 3441088,
+      "mtime_ns": 1790755069762302075,
+      "ctime_ns": 1790755069774673564
+    },
+    "model-00018-of-00022.safetensors": {
+      "bytes": 5337131695,
+      "device": 66306,
+      "inode": 3441123,
+      "mtime_ns": 1790766728139489375,
+      "ctime_ns": 1790766728321141509
+    },
+    "model-00019-of-00022.safetensors": {
+      "bytes": 5337131801,
+      "device": 66306,
+      "inode": 3441126,
+      "mtime_ns": 1790766731225415934,
+      "ctime_ns": 1790766731277733748
+    },
+    "model-00020-of-00022.safetensors": {
+      "bytes": 4970130135,
+      "device": 66306,
+      "inode": 3441097,
+      "mtime_ns": 1790766591021082599,
+      "ctime_ns": 1790766591160611946
+    },
+    "model-00021-of-00022.safetensors": {
+      "bytes": 5341257436,
+      "device": 66306,
+      "inode": 3441103,
+      "mtime_ns": 1790766547340380178,
+      "ctime_ns": 1790766547367553841
+    },
+    "model-00022-of-00022.safetensors": {
+      "bytes": 3715570974,
+      "device": 66306,
+      "inode": 3441127,
+      "mtime_ns": 1790766020857522156,
+      "ctime_ns": 1790766020859283981
+    }
+  },
+  "checks": {
+    "native_ctest": "33/33 Debug and ASan/UBSan with leak detection on ARM64.",
+    "runtime_failure_boundaries": 30,
+    "gpu": "Three-layer synthetic byte state, two linear and one attention, two PLE tails. Capacity64/window33, int8 KV. Double banks initially zero; token copy, completion observation, holds, stale tickets, cancellation, numerical-fault discard, prefix preservation and recovery. CUDA memcheck zero errors.",
+    "failure_scope": "CPU deferred-operation runtime only: metadata allocation, initial device query, stream/event/device/pinned allocation, each initial memset, initialization drain, both begin copies, status readback, event record/query and all retirement calls. Failed resources retained for checked retirement.",
+    "memory_plan": "16 accounting cases, 48-layer geometry, windows33, axes storage enabled, capacities8192..1048576 and BF16/int8 KV. No allocation or inference at these context capacities.",
+    "ownership": "Creator/current-device enforced. External holds prevent begin, resolve and close; completion never commits implicitly. All recurrent/conv/PLE banks and raw token history advance with the host frontier only after explicit acceptance of a completed zero-status candidate.",
+    "reactive": "Begin/seal/query do not wait for GPU completion or create an inference thread. Initialization and final retirement drain. Event-query API is not yet an eventfd/reactor completion bridge.",
+    "original_payload_bytes": 0
+  },
+  "state_accounting_cases": [
+    {
+      "scope": "state-accounting-only",
+      "capacity": 8192,
+      "kv_bits": 0,
+      "device_bytes": 464167072,
+      "cache_bytes": 232783872,
+      "metadata_bytes": 43176
+    },
+    {
+      "scope": "state-accounting-only",
+      "capacity": 16384,
+      "kv_bits": 0,
+      "device_bytes": 697049248,
+      "cache_bytes": 465567744,
+      "metadata_bytes": 43176
+    },
+    {
+      "scope": "state-accounting-only",
+      "capacity": 32768,
+      "kv_bits": 0,
+      "device_bytes": 1162813600,
+      "cache_bytes": 931135488,
+      "metadata_bytes": 43176
+    },
+    {
+      "scope": "state-accounting-only",
+      "capacity": 65536,
+      "kv_bits": 0,
+      "device_bytes": 2094342304,
+      "cache_bytes": 1862270976,
+      "metadata_bytes": 43176
+    },
+    {
+      "scope": "state-accounting-only",
+      "capacity": 131072,
+      "kv_bits": 0,
+      "device_bytes": 3957399712,
+      "cache_bytes": 3724541952,
+      "metadata_bytes": 43176
+    },
+    {
+      "scope": "state-accounting-only",
+      "capacity": 262144,
+      "kv_bits": 0,
+      "device_bytes": 7683514528,
+      "cache_bytes": 7449083904,
+      "metadata_bytes": 43176
+    },
+    {
+      "scope": "state-accounting-only",
+      "capacity": 524288,
+      "kv_bits": 0,
+      "device_bytes": 15135744160,
+      "cache_bytes": 14898167808,
+      "metadata_bytes": 43176
+    },
+    {
+      "scope": "state-accounting-only",
+      "capacity": 1048576,
+      "kv_bits": 0,
+      "device_bytes": 30040203424,
+      "cache_bytes": 29796335616,
+      "metadata_bytes": 43176
+    },
+    {
+      "scope": "state-accounting-only",
+      "capacity": 8192,
+      "kv_bits": 8,
+      "device_bytes": 369795232,
+      "cache_bytes": 138412032,
+      "metadata_bytes": 43176
+    },
+    {
+      "scope": "state-accounting-only",
+      "capacity": 16384,
+      "kv_bits": 8,
+      "device_bytes": 508305568,
+      "cache_bytes": 276824064,
+      "metadata_bytes": 43176
+    },
+    {
+      "scope": "state-accounting-only",
+      "capacity": 32768,
+      "kv_bits": 8,
+      "device_bytes": 785326240,
+      "cache_bytes": 553648128,
+      "metadata_bytes": 43176
+    },
+    {
+      "scope": "state-accounting-only",
+      "capacity": 65536,
+      "kv_bits": 8,
+      "device_bytes": 1339367584,
+      "cache_bytes": 1107296256,
+      "metadata_bytes": 43176
+    },
+    {
+      "scope": "state-accounting-only",
+      "capacity": 131072,
+      "kv_bits": 8,
+      "device_bytes": 2447450272,
+      "cache_bytes": 2214592512,
+      "metadata_bytes": 43176
+    },
+    {
+      "scope": "state-accounting-only",
+      "capacity": 262144,
+      "kv_bits": 8,
+      "device_bytes": 4663615648,
+      "cache_bytes": 4429185024,
+      "metadata_bytes": 43176
+    },
+    {
+      "scope": "state-accounting-only",
+      "capacity": 524288,
+      "kv_bits": 8,
+      "device_bytes": 9095946400,
+      "cache_bytes": 8858370048,
+      "metadata_bytes": 43176
+    },
+    {
+      "scope": "state-accounting-only",
+      "capacity": 1048576,
+      "kv_bits": 8,
+      "device_bytes": 17960607904,
+      "cache_bytes": 17716740096,
+      "metadata_bytes": 43176
+    }
+  ],
+  "retained_failures": [
+    {
+      "arm": "session-state-r1/core-build",
+      "exit_code": 2,
+      "cause": "Two misleading-indentation errors in the new test fixture."
+    },
+    {
+      "arm": "session-state-r2/core-ctest",
+      "exit_code": 8,
+      "cause": "Accounting assertion: 12 control-alignment bytes were charged to recurrent state. Final planner assigns that padding to control; device offsets/total for this geometry are unchanged."
+    }
+  ],
+  "native_results": {
+    "session-state-r1/core-configure": {
+      "argv": [
+        "cmake",
+        "--preset",
+        "dgx-spark-core"
+      ],
+      "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/67d29ab48cf818af",
+      "supervisor": {
+        "pid": 4019864,
+        "start_ticks": 67903543,
+        "group": 4019863,
+        "state": "R"
+      },
+      "started_ns": 1790982486683024428,
+      "memory_budget_mib": 2048,
+      "scope": "Build or bounded CUDA operators; reference coexistence; NOT PERFORMANCE",
+      "lease": {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+        "device": 66306,
+        "inode": 35395086
+      },
+      "sensors": [
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp1_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp2_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp3_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp4_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp5_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp6_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp7_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp1_input",
+          "limit_c": 82.85,
+          "label": "Composite"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp2_input",
+          "limit_c": 85.0,
+          "label": "Sensor 1"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp3_input",
+          "limit_c": 85.0,
+          "label": "Sensor 2"
+        }
+      ],
+      "child": {
+        "pid": 4019869,
+        "start_ticks": 67903553,
+        "group": 4019869,
+        "state": "R"
+      },
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "elapsed_s": 1.18824778101407,
+      "child_absent": true,
+      "remaining_owned_identities": [],
+      "ended_ns": 1790982487871254705
+    },
+    "session-state-r1/core-build": {
+      "argv": [
+        "cmake",
+        "--build",
+        "--preset",
+        "dgx-spark-core"
+      ],
+      "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/67d29ab48cf818af",
+      "supervisor": {
+        "pid": 4019939,
+        "start_ticks": 67903666,
+        "group": 4019863,
+        "state": "R"
+      },
+      "started_ns": 1790982487909487072,
+      "memory_budget_mib": 2048,
+      "scope": "Build or bounded CUDA operators; reference coexistence; NOT PERFORMANCE",
+      "lease": {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+        "device": 66306,
+        "inode": 35395086
+      },
+      "sensors": [
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp1_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp2_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp3_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp4_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp5_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp6_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp7_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp1_input",
+          "limit_c": 82.85,
+          "label": "Composite"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp2_input",
+          "limit_c": 85.0,
+          "label": "Sensor 1"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp3_input",
+          "limit_c": 85.0,
+          "label": "Sensor 2"
+        }
+      ],
+      "child": {
+        "pid": 4019944,
+        "start_ticks": 67903675,
+        "group": 4019944,
+        "state": "R"
+      },
+      "exit_code": 2,
+      "child_exit_code": 2,
+      "reason": null,
+      "elapsed_s": 2.226151858922094,
+      "child_absent": true,
+      "remaining_owned_identities": [],
+      "ended_ns": 1790982490135567477
+    },
+    "session-state-r2/core-configure": {
+      "argv": [
+        "cmake",
+        "--preset",
+        "dgx-spark-core"
+      ],
+      "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/bc7e219c897a4d22",
+      "supervisor": {
+        "pid": 4020992,
+        "start_ticks": 67918417,
+        "group": 4020991,
+        "state": "R"
+      },
+      "started_ns": 1790982635417680583,
+      "memory_budget_mib": 2048,
+      "scope": "Build or bounded CUDA operators; reference coexistence; NOT PERFORMANCE",
+      "lease": {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+        "device": 66306,
+        "inode": 35395086
+      },
+      "sensors": [
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp1_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp2_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp3_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp4_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp5_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp6_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp7_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp1_input",
+          "limit_c": 82.85,
+          "label": "Composite"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp2_input",
+          "limit_c": 85.0,
+          "label": "Sensor 1"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp3_input",
+          "limit_c": 85.0,
+          "label": "Sensor 2"
+        }
+      ],
+      "child": {
+        "pid": 4020997,
+        "start_ticks": 67918427,
+        "group": 4020997,
+        "state": "R"
+      },
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "elapsed_s": 1.1856751549057662,
+      "child_absent": true,
+      "remaining_owned_identities": [],
+      "ended_ns": 1790982636603322155
+    },
+    "session-state-r2/core-ctest": {
+      "argv": [
+        "ctest",
+        "--preset",
+        "dgx-spark-core"
+      ],
+      "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/bc7e219c897a4d22",
+      "supervisor": {
+        "pid": 4022385,
+        "start_ticks": 67918974,
+        "group": 4020991,
+        "state": "R"
+      },
+      "started_ns": 1790982640991323146,
+      "memory_budget_mib": 2048,
+      "scope": "Build or bounded CUDA operators; reference coexistence; NOT PERFORMANCE",
+      "lease": {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+        "device": 66306,
+        "inode": 35395086
+      },
+      "sensors": [
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp1_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp2_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp3_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp4_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp5_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp6_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp7_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp1_input",
+          "limit_c": 82.85,
+          "label": "Composite"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp2_input",
+          "limit_c": 85.0,
+          "label": "Sensor 1"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp3_input",
+          "limit_c": 85.0,
+          "label": "Sensor 2"
+        }
+      ],
+      "child": {
+        "pid": 4022390,
+        "start_ticks": 67918983,
+        "group": 4022390,
+        "state": "R"
+      },
+      "exit_code": 8,
+      "child_exit_code": 8,
+      "reason": null,
+      "elapsed_s": 3.2752145600970834,
+      "child_absent": true,
+      "remaining_owned_identities": [],
+      "ended_ns": 1790982644266514507
+    },
+    "session-state-r2/core-build": {
+      "argv": [
+        "cmake",
+        "--build",
+        "--preset",
+        "dgx-spark-core"
+      ],
+      "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/bc7e219c897a4d22",
+      "supervisor": {
+        "pid": 4021067,
+        "start_ticks": 67918539,
+        "group": 4020991,
+        "state": "R"
+      },
+      "started_ns": 1790982636638045176,
+      "memory_budget_mib": 2048,
+      "scope": "Build or bounded CUDA operators; reference coexistence; NOT PERFORMANCE",
+      "lease": {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+        "device": 66306,
+        "inode": 35395086
+      },
+      "sensors": [
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp1_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp2_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp3_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp4_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp5_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp6_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp7_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp1_input",
+          "limit_c": 82.85,
+          "label": "Composite"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp2_input",
+          "limit_c": 85.0,
+          "label": "Sensor 1"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp3_input",
+          "limit_c": 85.0,
+          "label": "Sensor 2"
+        }
+      ],
+      "child": {
+        "pid": 4021072,
+        "start_ticks": 67918549,
+        "group": 4021072,
+        "state": "R"
+      },
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "elapsed_s": 4.31475760799367,
+      "child_absent": true,
+      "remaining_owned_identities": [],
+      "ended_ns": 1790982640952778465
+    },
+    "session-state-r3/core-configure": {
+      "argv": [
+        "cmake",
+        "--preset",
+        "dgx-spark-core"
+      ],
+      "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/1f0ba0a811257c66",
+      "supervisor": {
+        "pid": 4023023,
+        "start_ticks": 67923891,
+        "group": 4023022,
+        "state": "R"
+      },
+      "started_ns": 1790982690145376341,
+      "memory_budget_mib": 2048,
+      "scope": "Build or bounded CUDA operators; reference coexistence; NOT PERFORMANCE",
+      "lease": {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+        "device": 66306,
+        "inode": 35395086
+      },
+      "sensors": [
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp1_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp2_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp3_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp4_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp5_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp6_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp7_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp1_input",
+          "limit_c": 82.85,
+          "label": "Composite"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp2_input",
+          "limit_c": 85.0,
+          "label": "Sensor 1"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp3_input",
+          "limit_c": 85.0,
+          "label": "Sensor 2"
+        }
+      ],
+      "child": {
+        "pid": 4023028,
+        "start_ticks": 67923899,
+        "group": 4023028,
+        "state": "R"
+      },
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "elapsed_s": 1.1809017279883847,
+      "child_absent": true,
+      "remaining_owned_identities": [],
+      "ended_ns": 1790982691326243142
+    },
+    "session-state-r3/asan-ctest": {
+      "argv": [
+        "ctest",
+        "--preset",
+        "dgx-spark-core-asan"
+      ],
+      "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/1f0ba0a811257c66",
+      "supervisor": {
+        "pid": 4025879,
+        "start_ticks": 67925220,
+        "group": 4023022,
+        "state": "R"
+      },
+      "started_ns": 1790982703447833339,
+      "memory_budget_mib": 2048,
+      "scope": "Build or bounded CUDA operators; reference coexistence; NOT PERFORMANCE",
+      "lease": {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+        "device": 66306,
+        "inode": 35395086
+      },
+      "sensors": [
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp1_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp2_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp3_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp4_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp5_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp6_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp7_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp1_input",
+          "limit_c": 82.85,
+          "label": "Composite"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp2_input",
+          "limit_c": 85.0,
+          "label": "Sensor 1"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp3_input",
+          "limit_c": 85.0,
+          "label": "Sensor 2"
+        }
+      ],
+      "child": {
+        "pid": 4025884,
+        "start_ticks": 67925230,
+        "group": 4025884,
+        "state": "R"
+      },
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "elapsed_s": 40.10211321699899,
+      "child_absent": true,
+      "remaining_owned_identities": [],
+      "ended_ns": 1790982743549849950
+    },
+    "session-state-r3/core-ctest": {
+      "argv": [
+        "ctest",
+        "--preset",
+        "dgx-spark-core"
+      ],
+      "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/1f0ba0a811257c66",
+      "supervisor": {
+        "pid": 4024411,
+        "start_ticks": 67924338,
+        "group": 4023022,
+        "state": "R"
+      },
+      "started_ns": 1790982694621682517,
+      "memory_budget_mib": 2048,
+      "scope": "Build or bounded CUDA operators; reference coexistence; NOT PERFORMANCE",
+      "lease": {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+        "device": 66306,
+        "inode": 35395086
+      },
+      "sensors": [
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp1_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp2_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp3_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp4_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp5_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp6_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp7_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp1_input",
+          "limit_c": 82.85,
+          "label": "Composite"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp2_input",
+          "limit_c": 85.0,
+          "label": "Sensor 1"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp3_input",
+          "limit_c": 85.0,
+          "label": "Sensor 2"
+        }
+      ],
+      "child": {
+        "pid": 4024416,
+        "start_ticks": 67924345,
+        "group": 4024416,
+        "state": "R"
+      },
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "elapsed_s": 2.2281381440116093,
+      "child_absent": true,
+      "remaining_owned_identities": [],
+      "ended_ns": 1790982696849800262
+    },
+    "session-state-r3/asan-configure": {
+      "argv": [
+        "cmake",
+        "--preset",
+        "dgx-spark-core-asan"
+      ],
+      "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/1f0ba0a811257c66",
+      "supervisor": {
+        "pid": 4024484,
+        "start_ticks": 67924563,
+        "group": 4023022,
+        "state": "R"
+      },
+      "started_ns": 1790982696872582361,
+      "memory_budget_mib": 2048,
+      "scope": "Build or bounded CUDA operators; reference coexistence; NOT PERFORMANCE",
+      "lease": {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+        "device": 66306,
+        "inode": 35395086
+      },
+      "sensors": [
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp1_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp2_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp3_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp4_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp5_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp6_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp7_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp1_input",
+          "limit_c": 82.85,
+          "label": "Composite"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp2_input",
+          "limit_c": 85.0,
+          "label": "Sensor 1"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp3_input",
+          "limit_c": 85.0,
+          "label": "Sensor 2"
+        }
+      ],
+      "child": {
+        "pid": 4024489,
+        "start_ticks": 67924571,
+        "group": 4024489,
+        "state": "R"
+      },
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "elapsed_s": 1.1804574050474912,
+      "child_absent": true,
+      "remaining_owned_identities": [],
+      "ended_ns": 1790982698053002725
+    },
+    "session-state-r3/asan-build": {
+      "argv": [
+        "cmake",
+        "--build",
+        "--preset",
+        "dgx-spark-core-asan"
+      ],
+      "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/1f0ba0a811257c66",
+      "supervisor": {
+        "pid": 4024559,
+        "start_ticks": 67924684,
+        "group": 4023022,
+        "state": "R"
+      },
+      "started_ns": 1790982698073562631,
+      "memory_budget_mib": 2048,
+      "scope": "Build or bounded CUDA operators; reference coexistence; NOT PERFORMANCE",
+      "lease": {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+        "device": 66306,
+        "inode": 35395086
+      },
+      "sensors": [
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp1_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp2_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp3_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp4_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp5_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp6_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp7_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp1_input",
+          "limit_c": 82.85,
+          "label": "Composite"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp2_input",
+          "limit_c": 85.0,
+          "label": "Sensor 1"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp3_input",
+          "limit_c": 85.0,
+          "label": "Sensor 2"
+        }
+      ],
+      "child": {
+        "pid": 4024564,
+        "start_ticks": 67924692,
+        "group": 4024564,
+        "state": "R"
+      },
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "elapsed_s": 5.338131148018874,
+      "child_absent": true,
+      "remaining_owned_identities": [],
+      "ended_ns": 1790982703411676979
+    },
+    "session-state-r3/core-build": {
+      "argv": [
+        "cmake",
+        "--build",
+        "--preset",
+        "dgx-spark-core"
+      ],
+      "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/1f0ba0a811257c66",
+      "supervisor": {
+        "pid": 4023098,
+        "start_ticks": 67924011,
+        "group": 4023022,
+        "state": "R"
+      },
+      "started_ns": 1790982691347266013,
+      "memory_budget_mib": 2048,
+      "scope": "Build or bounded CUDA operators; reference coexistence; NOT PERFORMANCE",
+      "lease": {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+        "device": 66306,
+        "inode": 35395086
+      },
+      "sensors": [
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp1_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp2_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp3_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp4_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp5_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp6_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp7_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp1_input",
+          "limit_c": 82.85,
+          "label": "Composite"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp2_input",
+          "limit_c": 85.0,
+          "label": "Sensor 1"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp3_input",
+          "limit_c": 85.0,
+          "label": "Sensor 2"
+        }
+      ],
+      "child": {
+        "pid": 4023103,
+        "start_ticks": 67924020,
+        "group": 4023103,
+        "state": "R"
+      },
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "elapsed_s": 3.2539735910249874,
+      "child_absent": true,
+      "remaining_owned_identities": [],
+      "ended_ns": 1790982694601201349
+    },
+    "session-state-r4/cuda-configure": {
+      "argv": [
+        "cmake",
+        "--preset",
+        "dgx-spark-cuda"
+      ],
+      "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/1f0ba0a811257c66",
+      "supervisor": {
+        "pid": 4026319,
+        "start_ticks": 67931582,
+        "group": 4026318,
+        "state": "R"
+      },
+      "started_ns": 1790982767068021143,
+      "memory_budget_mib": 2048,
+      "scope": "Build or bounded CUDA operators; reference coexistence; NOT PERFORMANCE",
+      "lease": {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+        "device": 66306,
+        "inode": 35395086
+      },
+      "sensors": [
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp1_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp2_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp3_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp4_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp5_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp6_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp7_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp1_input",
+          "limit_c": 82.85,
+          "label": "Composite"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp2_input",
+          "limit_c": 85.0,
+          "label": "Sensor 1"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp3_input",
+          "limit_c": 85.0,
+          "label": "Sensor 2"
+        }
+      ],
+      "child": {
+        "pid": 4026324,
+        "start_ticks": 67931592,
+        "group": 4026324,
+        "state": "R"
+      },
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "elapsed_s": 2.235571207012981,
+      "child_absent": true,
+      "remaining_owned_identities": [],
+      "ended_ns": 1790982769303562127
+    },
+    "session-state-r4/memcheck": {
+      "argv": [
+        "/usr/local/cuda/bin/compute-sanitizer",
+        "--tool",
+        "memcheck",
+        "--error-exitcode",
+        "99",
+        "build/dgx-spark-cuda/test-cuda-qwen-state"
+      ],
+      "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/1f0ba0a811257c66",
+      "supervisor": {
+        "pid": 4026564,
+        "start_ticks": 67932056,
+        "group": 4026318,
+        "state": "R"
+      },
+      "started_ns": 1790982771811395729,
+      "memory_budget_mib": 2048,
+      "scope": "Build or bounded CUDA operators; reference coexistence; NOT PERFORMANCE",
+      "lease": {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+        "device": 66306,
+        "inode": 35395086
+      },
+      "sensors": [
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp1_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp2_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp3_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp4_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp5_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp6_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp7_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp1_input",
+          "limit_c": 82.85,
+          "label": "Composite"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp2_input",
+          "limit_c": 85.0,
+          "label": "Sensor 1"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp3_input",
+          "limit_c": 85.0,
+          "label": "Sensor 2"
+        }
+      ],
+      "child": {
+        "pid": 4026569,
+        "start_ticks": 67932064,
+        "group": 4026569,
+        "state": "R"
+      },
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "elapsed_s": 1.1670517650200054,
+      "child_absent": true,
+      "remaining_owned_identities": [],
+      "ended_ns": 1790982772978408598
+    },
+    "session-state-r4/cuda-build": {
+      "argv": [
+        "cmake",
+        "--build",
+        "--preset",
+        "dgx-spark-cuda",
+        "--target",
+        "test-cuda-qwen-state"
+      ],
+      "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/1f0ba0a811257c66",
+      "supervisor": {
+        "pid": 4026471,
+        "start_ticks": 67931809,
+        "group": 4026318,
+        "state": "R"
+      },
+      "started_ns": 1790982769339777934,
+      "memory_budget_mib": 2048,
+      "scope": "Build or bounded CUDA operators; reference coexistence; NOT PERFORMANCE",
+      "lease": {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+        "device": 66306,
+        "inode": 35395086
+      },
+      "sensors": [
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp1_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp2_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp3_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp4_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp5_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp6_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp7_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp1_input",
+          "limit_c": 82.85,
+          "label": "Composite"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp2_input",
+          "limit_c": 85.0,
+          "label": "Sensor 1"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp3_input",
+          "limit_c": 85.0,
+          "label": "Sensor 2"
+        }
+      ],
+      "child": {
+        "pid": 4026476,
+        "start_ticks": 67931819,
+        "group": 4026476,
+        "state": "R"
+      },
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "elapsed_s": 1.186285194940865,
+      "child_absent": true,
+      "remaining_owned_identities": [],
+      "ended_ns": 1790982770525979610
+    },
+    "session-state-r4/gpu-state": {
+      "argv": [
+        "build/dgx-spark-cuda/test-cuda-qwen-state"
+      ],
+      "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/1f0ba0a811257c66",
+      "supervisor": {
+        "pid": 4026547,
+        "start_ticks": 67931931,
+        "group": 4026318,
+        "state": "R"
+      },
+      "started_ns": 1790982770557288674,
+      "memory_budget_mib": 2048,
+      "scope": "Build or bounded CUDA operators; reference coexistence; NOT PERFORMANCE",
+      "lease": {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+        "device": 66306,
+        "inode": 35395086
+      },
+      "sensors": [
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp1_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp2_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp3_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp4_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp5_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp6_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp7_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp1_input",
+          "limit_c": 82.85,
+          "label": "Composite"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp2_input",
+          "limit_c": 85.0,
+          "label": "Sensor 1"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp3_input",
+          "limit_c": 85.0,
+          "label": "Sensor 2"
+        }
+      ],
+      "child": {
+        "pid": 4026552,
+        "start_ticks": 67931940,
+        "group": 4026552,
+        "state": "R"
+      },
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "elapsed_s": 1.2085006179986522,
+      "child_absent": true,
+      "remaining_owned_identities": [],
+      "ended_ns": 1790982771765753692
+    }
+  },
+  "thermal": {
+    "gpu_peak_c": 47.0,
+    "platform_peak_c": 61.9,
+    "minimum_available_bytes": 13966110720,
+    "samples": 96,
+    "limitations": "ACPI is not per-core CPU telemetry. The 2048 MiB admission estimate is not a reservation/cap. Loaded-reference coexistence excludes clean performance attribution."
+  },
+  "postflight": {
+    "utc": "2026-10-02T23:13:58.606210+00:00",
+    "owned_processes": [
+      {
+        "pid": 4019939,
+        "start_ticks": 67903666,
+        "group": 4019863,
+        "state": "R",
+        "absent": true
+      },
+      {
+        "pid": 4019944,
+        "start_ticks": 67903675,
+        "group": 4019944,
+        "state": "R",
+        "absent": true
+      },
+      {
+        "pid": 4019864,
+        "start_ticks": 67903543,
+        "group": 4019863,
+        "state": "R",
+        "absent": true
+      },
+      {
+        "pid": 4019869,
+        "start_ticks": 67903553,
+        "group": 4019869,
+        "state": "R",
+        "absent": true
+      },
+      {
+        "pid": 4021067,
+        "start_ticks": 67918539,
+        "group": 4020991,
+        "state": "R",
+        "absent": true
+      },
+      {
+        "pid": 4021072,
+        "start_ticks": 67918549,
+        "group": 4021072,
+        "state": "R",
+        "absent": true
+      },
+      {
+        "pid": 4020992,
+        "start_ticks": 67918417,
+        "group": 4020991,
+        "state": "R",
+        "absent": true
+      },
+      {
+        "pid": 4020997,
+        "start_ticks": 67918427,
+        "group": 4020997,
+        "state": "R",
+        "absent": true
+      },
+      {
+        "pid": 4022385,
+        "start_ticks": 67918974,
+        "group": 4020991,
+        "state": "R",
+        "absent": true
+      },
+      {
+        "pid": 4022390,
+        "start_ticks": 67918983,
+        "group": 4022390,
+        "state": "R",
+        "absent": true
+      },
+      {
+        "pid": 4024559,
+        "start_ticks": 67924684,
+        "group": 4023022,
+        "state": "R",
+        "absent": true
+      },
+      {
+        "pid": 4024564,
+        "start_ticks": 67924692,
+        "group": 4024564,
+        "state": "R",
+        "absent": true
+      },
+      {
+        "pid": 4024484,
+        "start_ticks": 67924563,
+        "group": 4023022,
+        "state": "R",
+        "absent": true
+      },
+      {
+        "pid": 4024489,
+        "start_ticks": 67924571,
+        "group": 4024489,
+        "state": "R",
+        "absent": true
+      },
+      {
+        "pid": 4025879,
+        "start_ticks": 67925220,
+        "group": 4023022,
+        "state": "R",
+        "absent": true
+      },
+      {
+        "pid": 4025884,
+        "start_ticks": 67925230,
+        "group": 4025884,
+        "state": "R",
+        "absent": true
+      },
+      {
+        "pid": 4023098,
+        "start_ticks": 67924011,
+        "group": 4023022,
+        "state": "R",
+        "absent": true
+      },
+      {
+        "pid": 4023103,
+        "start_ticks": 67924020,
+        "group": 4023103,
+        "state": "R",
+        "absent": true
+      },
+      {
+        "pid": 4023023,
+        "start_ticks": 67923891,
+        "group": 4023022,
+        "state": "R",
+        "absent": true
+      },
+      {
+        "pid": 4023028,
+        "start_ticks": 67923899,
+        "group": 4023028,
+        "state": "R",
+        "absent": true
+      },
+      {
+        "pid": 4024411,
+        "start_ticks": 67924338,
+        "group": 4023022,
+        "state": "R",
+        "absent": true
+      },
+      {
+        "pid": 4024416,
+        "start_ticks": 67924345,
+        "group": 4024416,
+        "state": "R",
+        "absent": true
+      },
+      {
+        "pid": 4026471,
+        "start_ticks": 67931809,
+        "group": 4026318,
+        "state": "R",
+        "absent": true
+      },
+      {
+        "pid": 4026476,
+        "start_ticks": 67931819,
+        "group": 4026476,
+        "state": "R",
+        "absent": true
+      },
+      {
+        "pid": 4026319,
+        "start_ticks": 67931582,
+        "group": 4026318,
+        "state": "R",
+        "absent": true
+      },
+      {
+        "pid": 4026324,
+        "start_ticks": 67931592,
+        "group": 4026324,
+        "state": "R",
+        "absent": true
+      },
+      {
+        "pid": 4026547,
+        "start_ticks": 67931931,
+        "group": 4026318,
+        "state": "R",
+        "absent": true
+      },
+      {
+        "pid": 4026552,
+        "start_ticks": 67931940,
+        "group": 4026552,
+        "state": "R",
+        "absent": true
+      },
+      {
+        "pid": 4026564,
+        "start_ticks": 67932056,
+        "group": 4026318,
+        "state": "R",
+        "absent": true
+      },
+      {
+        "pid": 4026569,
+        "start_ticks": 67932064,
+        "group": 4026569,
+        "state": "R",
+        "absent": true
+      }
+    ],
+    "lease": {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+      "device": 66306,
+      "inode": 35395086
+    },
+    "lease_free": true,
+    "observation": {
+      "time_ns": 1790982838646995491,
+      "gpu_uuid": "GPU-3c776c03-84d7-ca7e-5851-643dbf837f3c",
+      "gpu_c": 45.0,
+      "gpu_utilization": 0,
+      "temperatures": [
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp1_input",
+          "limit_c": 85.0,
+          "label": null,
+          "value_c": 47.2
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp2_input",
+          "limit_c": 85.0,
+          "label": null,
+          "value_c": 44.1
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp3_input",
+          "limit_c": 85.0,
+          "label": null,
+          "value_c": 44.2
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp4_input",
+          "limit_c": 85.0,
+          "label": null,
+          "value_c": 44.2
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp5_input",
+          "limit_c": 85.0,
+          "label": null,
+          "value_c": 44.8
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp6_input",
+          "limit_c": 85.0,
+          "label": null,
+          "value_c": 47.2
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp7_input",
+          "limit_c": 85.0,
+          "label": null,
+          "value_c": 45.8
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp1_input",
+          "limit_c": 82.85,
+          "label": "Composite",
+          "value_c": 43.85
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp2_input",
+          "limit_c": 85.0,
+          "label": "Sensor 1",
+          "value_c": 45.85
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp3_input",
+          "limit_c": 85.0,
+          "label": "Sensor 2",
+          "value_c": 43.85
+        }
+      ],
+      "clients": [
+        {
+          "pid": 2423815,
+          "start_ticks": 49904449,
+          "group": 2423815,
+          "state": "S",
+          "memory_mib": "105353",
+          "reference": true,
+          "owned": false
+        }
+      ],
+      "violations": [],
+      "available_bytes": 14471454720
+    }
+  },
+  "evidence": {
+    "local_root": "evidence/dgx-session-state-r1/collected",
+    "remote_root": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark",
+    "verified_files": {
+      "evidence/session-state-r1/controller.log": "6e0e317306d0fa5792960444d01c8bb6ce84607599d460a98c2f362e4c8b108c",
+      "evidence/session-state-r1/core-build/command.log": "5c6aaaa69d170fd08b0f7a8e72daae1c1af4f8de33a427505d4f32bf0d591f42",
+      "evidence/session-state-r1/core-build/observations.jsonl": "d3bd7cf72af17bdc8a93a60f025def4af8b378a7625021382a19b8906cfb0274",
+      "evidence/session-state-r1/core-build/result.json": "7e9d8915b237efdee6a291a44d6bc9ed572af8cb2cee3e9394feee063c85d43f",
+      "evidence/session-state-r1/core-build/start.json": "19f81883190d4aa47fde2609493ce4b76eade7f379b9747b6ddd3c77d2a46e5a",
+      "evidence/session-state-r1/core-configure/command.log": "c684c332f8e5c456f333f4a6b0bdf17249909d992c4c56735e6941db1ee2ea67",
+      "evidence/session-state-r1/core-configure/observations.jsonl": "a7fe6bb238ab5478f333d0ccf445a4b5f71503d1b1d5aa5f4ab9ce4ea1f931f5",
+      "evidence/session-state-r1/core-configure/result.json": "04d64231c31587d031f2aba5c4b246ccab9ec97a69594354d6516096ece276d2",
+      "evidence/session-state-r1/core-configure/start.json": "1e85d8b6bbe29f3c5db0629a3c4f8c34e9c76215309306bcf41d05f30cb3f8c4",
+      "evidence/session-state-r2/controller.log": "bb3afbff1471d9f87ab3a71c2ce5fb024d915e7f88b435fcf6c01ca69b39e13d",
+      "evidence/session-state-r2/core-build/command.log": "89f71666ae64c20d35e9bb90a4faf8a93281149f1bd8404f514713b07811b846",
+      "evidence/session-state-r2/core-build/observations.jsonl": "fd79f394620d03573f845a34aafe2e42adfa1e071d5c7fcaf5317085b5baf4b4",
+      "evidence/session-state-r2/core-build/result.json": "59ea6c686de26c9e8c5a4c75541db9381fe4aea6184d022d609fa840e8b02468",
+      "evidence/session-state-r2/core-build/start.json": "4053d4c08213b103e9ba01f096375e71a518218fc5475e56d75eb06609f44a15",
+      "evidence/session-state-r2/core-configure/command.log": "b7de0d3e71aa7d57c229039ae143279695a1a226821b64d62eeac97d917b8443",
+      "evidence/session-state-r2/core-configure/observations.jsonl": "f91bb28985a9482d2042fa6a7ec78187aff7ae8f19c91c78acc32b5ad26e9c9e",
+      "evidence/session-state-r2/core-configure/result.json": "b8cb4978f73979562eae978ec1d7e37f622b0a9ab333906651c44601d9f00c9b",
+      "evidence/session-state-r2/core-configure/start.json": "8afcdcad9136433e4b8614dd66bc4d4be66c0802dcdfaf52a9fb3373775eaa1e",
+      "evidence/session-state-r2/core-ctest/command.log": "34b666176c376177a420a5478c2edfaf34ff36fadc3118b8dc696c72e37be7fb",
+      "evidence/session-state-r2/core-ctest/observations.jsonl": "b2979100179a3d05fe37579aa9edf0c10b1dfcf0ed80a59df1c9ad4d785916c5",
+      "evidence/session-state-r2/core-ctest/result.json": "ec087ffea36a8d1098498d7661dfc67d8bad39e82850bc34a5938c7841deff91",
+      "evidence/session-state-r2/core-ctest/start.json": "00691dc79e234d04a95280fd151bbd4195803e8204e58ef92c37b0aa778af179",
+      "evidence/session-state-r3/asan-build/command.log": "e2839c861e99b4962505c2f6f6cfe91b60d24253f35e0952a93e6a24a111df19",
+      "evidence/session-state-r3/asan-build/observations.jsonl": "7043829cf5b00cc5ee6fc8762f11030f20a313b240345b4b0dd68f329a990d41",
+      "evidence/session-state-r3/asan-build/result.json": "9b20095a767380f1f8a3d4a46b7d3184035c9edd6ef16aa0ce156985a0316905",
+      "evidence/session-state-r3/asan-build/start.json": "2e3bb3fa1217b175d5995861d2d8ab9116e86d153195534be86b32281d1364bf",
+      "evidence/session-state-r3/asan-configure/command.log": "aa31f7b500ffd0beec6d0171841a97e188108ac87d9929be2cc0d86406d85ade",
+      "evidence/session-state-r3/asan-configure/observations.jsonl": "789ed78eb81776aa3d05349b90da7bb5a877d98738431b6f7b463157b85dc3bf",
+      "evidence/session-state-r3/asan-configure/result.json": "60cf4f163bde6d0edc2f6740736d78e551d101e192f6701557b7247d8c6dc309",
+      "evidence/session-state-r3/asan-configure/start.json": "3e05e5e2f931b2724cedd18885064af923e2ca6c8b4a37dec447939f229c5abb",
+      "evidence/session-state-r3/asan-ctest/command.log": "03c1f5b302fee46183698c5d97f87ffcbd3103c8f800c1ad0e24e54b8659f3d9",
+      "evidence/session-state-r3/asan-ctest/observations.jsonl": "6ab0305ff67db078b6ce471bd7a08fe48efb5bb445b93e9918ebc63846b26b28",
+      "evidence/session-state-r3/asan-ctest/result.json": "d01158aade1026ea85c6c7513090cf0790aa362aff9123abc962b1bafbf1cf41",
+      "evidence/session-state-r3/asan-ctest/start.json": "9c3351031ef9bf6995be00fc519d1d18a625c732afc79b1dac6e637b6e93b804",
+      "evidence/session-state-r3/controller.log": "2289a8b6ad9f748c96b1d11f84f804abced28265fc0e242a3e4bdee169161fef",
+      "evidence/session-state-r3/core-build/command.log": "bca5410559168856550470e4e46684bbba0ed3fe45509f95ec67458fcffeee61",
+      "evidence/session-state-r3/core-build/observations.jsonl": "f8b1c79cc759467720663bfa717da74f54302637d271f895dd8755cccfc0db75",
+      "evidence/session-state-r3/core-build/result.json": "4462589ea7b519281f12a5e3dcc77ec3c0276102b56933f3b31ad5410052a0de",
+      "evidence/session-state-r3/core-build/start.json": "167e7c06994eb09876981cb813a817d6877da3e0040f73d82b2bf7e2cba9433b",
+      "evidence/session-state-r3/core-configure/command.log": "1c6489ef64fb22f3b3efde6ff706c7dbf3d80f688f479bf20e3cee2f4e9e2864",
+      "evidence/session-state-r3/core-configure/observations.jsonl": "0eef2370b824ff44e830c9db7a9c2423031a4e6f38095b92b718ccee66e1b283",
+      "evidence/session-state-r3/core-configure/result.json": "33516244a4a64ddd8726489ecc28854ce8b932c42f490f1df8bd9a6557324b05",
+      "evidence/session-state-r3/core-configure/start.json": "e72b08a77e15ff58ffc944648552870961c8675a6c9f9eceef7b726ca00a113c",
+      "evidence/session-state-r3/core-ctest/command.log": "81745375e46267fdc6b2b89c59dba486480b5ccf4a920e25ce5b82f9e6d2171d",
+      "evidence/session-state-r3/core-ctest/observations.jsonl": "bf25f901b969cd8c9d64f23a3e34491a06f81c35e1c8fe5760427fc76bae7713",
+      "evidence/session-state-r3/core-ctest/result.json": "1184c151a8e0118bccde756037bb3fa4888c774e49209fd7d1666a89e3314333",
+      "evidence/session-state-r3/core-ctest/start.json": "ec790d8e4a39a15ffc0ace663a7751f60c96172033757883596c6b067ebb7b8f",
+      "evidence/session-state-r4/controller.log": "530f2ceef3f4ce458748aab7a1d1bdbebc3885b60af727782111eb27e067e5ab",
+      "evidence/session-state-r4/cuda-build/command.log": "5541fdd29d8bde025f207a1a69a12126cac9c9bdcc6516c4297c0d80ebd08830",
+      "evidence/session-state-r4/cuda-build/observations.jsonl": "319143452994b5792128c80af9639dc49c58e8490682efb3198c5148587a3785",
+      "evidence/session-state-r4/cuda-build/result.json": "7e1e8fdeb18fb7a76fccac1a74f7da48cabab944abb84bd47ca49decf82e5ba3",
+      "evidence/session-state-r4/cuda-build/start.json": "8d61f099628488fd8aba5b1d224f0ea332eeec0beea162090f04d59d202f812d",
+      "evidence/session-state-r4/cuda-configure/command.log": "437aa923dcd8cb1d248fff109b737380e0d60eba6bb904672c27dddf505636d7",
+      "evidence/session-state-r4/cuda-configure/observations.jsonl": "931eee329c836c7abb605eadcc235df66dbb15488602385ccfa257b09b911929",
+      "evidence/session-state-r4/cuda-configure/result.json": "5d4ab9d645dd75ad878db41383d35469f6bef7f3f378799988bf9a0b4d4af370",
+      "evidence/session-state-r4/cuda-configure/start.json": "536bbcc8c4f2433d04f1c690ee1a1e5d83b23cd333e76b84ea0a89d72d576874",
+      "evidence/session-state-r4/dgx-spark-core-LastTest.log": "5ceada7a44ec731a8eb62d43cace4143639f61f70f7b11ea7eee755032f84656",
+      "evidence/session-state-r4/dgx-spark-core-asan-LastTest.log": "ede9e35d5282992d70060718bd6153928b361d3de45e80644e27525a54b2c696",
+      "evidence/session-state-r4/gpu-state/command.log": "b6b850a90f17f62e5f33049d397a2b1cfd383d6a90889cfa0249ea9f77a3f654",
+      "evidence/session-state-r4/gpu-state/observations.jsonl": "73fbc9204a70f4f55b139a1f0290ab8f799bac6fbb425fe5dd161728ce26f586",
+      "evidence/session-state-r4/gpu-state/result.json": "473b87b27fff2ae3453bbc4606986e3db1ab854e9e31a29f21fb4f67c17c34f9",
+      "evidence/session-state-r4/gpu-state/start.json": "9920c0c60c125a3e02fae06138afd2804e8ac52a676b06f9d8481e49da845294",
+      "evidence/session-state-r4/memcheck/command.log": "d14a007f76251e58c7142f93193889027be8145f886ebed909cc11f3405a4749",
+      "evidence/session-state-r4/memcheck/observations.jsonl": "12036b01b2bf967560c5ea610284e5f0d499d3556026ed315e0df64a0eec6f4f",
+      "evidence/session-state-r4/memcheck/result.json": "84aea0aac4c09ae05d302bb132ff8d05680a84c774bf93cc48b2cc01910bf5b6",
+      "evidence/session-state-r4/memcheck/start.json": "0cc9ba92223001b3cc9d956aa0dfab492372f2125b27cf75b7345211246ed8ed",
+      "evidence/session-state-r4/postflight.json": "510ed656f11feaaab9202472e75d12ae8fdde1522a367ddd60f0661c451dddc3"
+    },
+    "archive_sha256": "18ed89878929fae15f6c8ac20ee9ab88145e96f33f318ade1732cee2047000dd"
+  },
+  "limitations": [
+    "No original-weight numerical forward, generated token, quality/context support, memory-fit or throughput claim.",
+    "Full graph/scratch composition, eventfd completion integration and PLE I/O scheduling remain required. The caller must ensure the final status covers every candidate producer; this state owner does not infer graph completeness.",
+    "Whole-window acceptance only. MTP accepted-prefix replay, vision position construction and MTP caches are not implemented by this interface.",
+    "Append-prefix invariants require correct producer spans and kernels; passing a raw view does not enforce arbitrary external writes. No state serialization, RAM-prefix reuse or optional SSD persistence is added.",
+    "Only capacity64/int8 cache is allocated in the GPU byte fixture. Larger BF16/int8 sizes and axes storage are accounting checks only.",
+    "Reference remains loaded with admitted identity. No main/Q2 ACK, .157 work, foreign termination, installation, tuning, deployment or publication."
+  ]
+}

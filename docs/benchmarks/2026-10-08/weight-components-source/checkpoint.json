@@ -1,0 +1,73 @@
+{
+  "branch": "feature/dgx-spark",
+  "compiled": false,
+  "configuration_build_ctest_sanitizer_remote_gpu_runs": [],
+  "current_goal_turn": "progress: typed GPU components, original draft selector and conversion checklist",
+  "matched_performance_acceptance": false,
+  "metadata_commands": [
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "git",
+        "branch",
+        "--show-current"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "git",
+        "ls-files",
+        "-m",
+        "-o",
+        "--exclude-standard",
+        "-z"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "original_model_numerical_parity": false,
+  "original_recipe_pin": "4c0dea8ebe93a1d445d6a716b5a38995ff6e9362",
+  "original_source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "own_remote_handles": {
+    ".155": "NONE",
+    ".157": "NONE",
+    ".158": "NONE",
+    ".161": "NONE",
+    "Terminal Bench": "NONE"
+  },
+  "parent": "91b7a697bd2aafe7141c77cc34a32fa15e77088b",
+  "recorded_at_utc": "2026-10-08T00:01:28.629850+00:00",
+  "remaining": [
+    "full resident native loader selection, current/next queue and two-layer event retirement",
+    "original GDN channel intermediates and qkv/conv row selection",
+    "original GPU calibration and global CPU FP64-to-F32 RoPE preparation order",
+    "original capacity, mapping, partial-lock and capture semantics",
+    "installed tokenizer, Triton LSE and XGrammar integration acceptance",
+    "deferred grouped HOST/sanitizer/SDK/model and repeated long-context performance qualification"
+  ],
+  "resident_loader_selection": false,
+  "schema": 1,
+  "scope": "source-only attention/MoE/PLE/decoder/MTP/draft GPU preparation and exact norm arithmetic staging",
+  "source_bytes": 1239002,
+  "source_files": 23,
+  "source_implemented": [
+    "typed attention, whole-array MoE, PLE and decoder/MTP composition GPU preparation",
+    "separate norm cast and scalar add with ordered intermediate retirement",
+    "separate shared-router F32 multiply, F32 add and BF16 cast without FMA",
+    "original GPU-to-HOST PLE constant checking with retained failed-copy buffers",
+    "full lm_head reread and original PyTorch small-index/generic/vectorized row selection",
+    "source-only conversion and remaining-integration checklist"
+  ],
+  "source_manifest_sha256": "cb55be95d97ce7847b3b0e1d39f42527436b1b95c8f0068384fcdfd65ec93485",
+  "tested": false,
+  "tests_deferred_by_explicit_owner_instruction": true,
+  "whole_algorithmic_parity": false
+}

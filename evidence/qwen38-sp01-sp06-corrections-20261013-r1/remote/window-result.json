@@ -1,0 +1,58 @@
+{
+  "run_id": "qwen38-sp01-sp06-corrections-20261013-r1",
+  "owner": "Codex LIE Spark session",
+  "started_ns": 1791857045678098443,
+  "exit_code": 125,
+  "model_payload_hash_performed": false,
+  "foreign_process_termination": false,
+  "future_grant": false,
+  "source_files_verified": 10951,
+  "previous_closure_scans": [
+    {
+      "time_ns": 1791857046151729084,
+      "owned_live": [],
+      "container_exists": []
+    },
+    {
+      "time_ns": 1791857047250016844,
+      "owned_live": [],
+      "container_exists": []
+    }
+  ],
+  "model_before": {
+    "dev": 66306,
+    "inode": 34742053,
+    "size": 147207127040,
+    "mtime_ns": 1789830972390000000,
+    "ctime_ns": 1789969692273704384
+  },
+  "admission": {
+    "boot_id": "e76bcfaa-1fb9-44df-8644-087a8a8ae5ff",
+    "gpu": "GPU-3c776c03-84d7-ca7e-5851-643dbf837f3c, 41, 0",
+    "lease": {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+      "device": 66306,
+      "inode": 35395086
+    },
+    "compute_clients": [],
+    "reference_running": false
+  },
+  "build_exit": 1,
+  "error": {
+    "type": "RuntimeError",
+    "message": "CUDA build exited 1"
+  },
+  "lease_before_release": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "model_after": {
+    "dev": 66306,
+    "inode": 34742053,
+    "size": 147207127040,
+    "mtime_ns": 1789830972390000000,
+    "ctime_ns": 1789969692273704384
+  },
+  "ended_ns": 1791857172694819648
+}

@@ -1,6 +1,12 @@
 /* SPDX-License-Identifier: MIT */
 /* Deterministic ABI fixture for benchmark accounting, never neural computation. */
 #include "lie/executor.h"
+#include "lie/preparation.h"
+lie_status lie_model_preparation(lie_model *m, lie_preparation_api *out, lie_error *e) {
+    (void)m; (void)out; (void)e;
+    /* Synchronous provider until the prepared-row binding is qualified. */
+    return LIE_UNSUPPORTED;
+}
 #include "lie/mtp.h"
 #include "lie/vision.h"
 #include "lie/state.h"
@@ -14,7 +20,7 @@
 #include <string.h>
 #include <time.h>
 struct lie_model { unsigned context,runs,width,chunk; uint64_t domain; uint32_t drafts; int mode; bool mtp; unsigned vision; };
-struct lie_sequence { lie_model *m; unsigned position,step,prefill_chunk,serial; int64_t configured_seed; int32_t *prompt; unsigned char scope[32]; atomic_bool cancelled; lie_eos_policy eos_policy; };
+struct lie_sequence { lie_model *m; unsigned position,step,prefill_chunk,serial; int64_t configured_seed; int32_t *prompt; unsigned char scope[32]; atomic_bool cancelled; lie_eos_policy eos_policy; bool capture_mutated,forced; int32_t forced_token; };
 static atomic_uint_fast64_t domain_counter=1;
 #ifdef LIE_BENCH_REFERENCE
 /* Reference CLI tests exercise C1 only; this fixture performs no inference. */
@@ -61,7 +67,7 @@ lie_status lie_backend_open(const char *p,const lie_model_options *o,lie_model *
     if(!strcmp(p,":load-failure:")){snprintf(e->message,sizeof(e->message),"synthetic model allocation failure");return LIE_BACKEND_FAILED;}
     (void)e; *m=calloc(1,sizeof(**m)); if (!*m) return LIE_BACKEND_FAILED;
     (*m)->context=o->context_tokens;(*m)->width=1;(*m)->chunk=o->prefill_chunk_tokens;(*m)->domain=atomic_fetch_add(&domain_counter,1);
-    const char *names[]={":fixture:",":eos:",":nan:",":drift:",":failure:",":frontier:",":render-bound:",":sampling:",":progress-fixture:",":progress-failure:",":progress-timeout:",":eos-policy-fault:",":snapshot-limit:",":capture-failure:",":restore-failure:",":output-drift:",":output-short:",":output-long:",":sampled-choices:"};
+    const char *names[]={":fixture:",":eos:",":nan:",":drift:",":failure:",":frontier:",":render-bound:",":sampling:",":progress-fixture:",":progress-failure:",":progress-timeout:",":eos-policy-fault:",":snapshot-limit:",":capture-failure:",":restore-failure:",":output-drift:",":output-short:",":output-long:",":sampled-choices:",":capture-mutates:"};
     for (unsigned i=0;i<sizeof(names)/sizeof(*names);++i) if (!strcmp(p,names[i])) { (*m)->mode=(int)i; return LIE_OK; }
     free(*m); *m=NULL; return LIE_INVALID;
 }
@@ -102,7 +108,9 @@ lie_status lie_sequence_create(lie_model *m,lie_sequence **s,lie_error *e) {
 }
 lie_status lie_sequence_close(lie_sequence **s,lie_error *e) { (void)e; free((*s)->prompt);free(*s); *s=NULL; return LIE_OK; }
 lie_status lie_sequence_terminal_token(lie_sequence *s,int32_t *out,lie_error *e){
-    (void)s;(void)out;(void)e;return LIE_UNSUPPORTED;
+    (void)e;
+    if(s&&out&&s->m->mode==1){*out=s->step==7&&s->eos_policy==LIE_EOS_STOP?255:-1;return LIE_OK;}
+    return LIE_UNSUPPORTED;
 }
 lie_status lie_sequence_prefill(lie_sequence *s,const int32_t *p,size_t n,lie_error *e) {
     (void)e; (void)p;
@@ -117,6 +125,7 @@ lie_status lie_sequence_prefill(lie_sequence *s,const int32_t *p,size_t n,lie_er
 }
 lie_status lie_sequence_decode(lie_sequence *s,lie_decode_result *d,lie_error *e) {
     if (atomic_load(&s->cancelled)) return LIE_CANCELLED;
+    if(s->forced){s->forced=false;*d=(lie_decode_result){.token=s->forced_token,.emitted=1,.position=++s->position};s->prompt[s->position-1]=d->token;++s->step;return LIE_OK;}
     if (s->m->mode==4) { snprintf(e->message,sizeof(e->message),"synthetic mutating failure; no retry"); return LIE_BACKEND_FAILED; }
     if(s->m->mode>=8&&s->m->mode<=10){struct timespec delay={0,10000000};while(nanosleep(&delay,&delay)&&errno==EINTR){}}
     /* Mode 11 deliberately violates the admitted policy to exercise the
@@ -138,6 +147,7 @@ lie_status lie_sequence_logits(lie_sequence *s,float *p,size_t cap,size_t *n,lie
     for (size_t i=0;i<*n;++i) p[i]=(float)(s->position%256)+(float)i/256.0f;
     if (s->m->mode==2) p[17]=NAN;
     if (s->m->mode==3 && s->m->runs>3) p[23]+=1.0f;
+    if(s->capture_mutated)p[23]+=1.0f;
     return LIE_OK;
 }
 
@@ -150,6 +160,12 @@ lie_status lie_model_chat_tokens_ex(lie_model *m,const lie_chat_template *t,int3
 }
 lie_status lie_model_tokenize(lie_model *m,const char *s,size_t bytes,int32_t *p,size_t cap,size_t *n,lie_error *e) {
     lie_chat_message message={LIE_CHAT_USER,s,bytes};return lie_model_chat_tokens(m,&message,1,p,cap,n,e);
+}
+lie_status lie_model_tokenize_literal(lie_model *m,const char *s,size_t bytes,int32_t *p,size_t cap,size_t *n,lie_error *e) {
+    return lie_model_tokenize(m,s,bytes,p,cap,n,e);
+}
+lie_status lie_model_token_is_control(lie_model *m,int32_t token,uint32_t *out,lie_error *e) {
+    (void)m;(void)token;(void)e;if(!out)return LIE_INVALID;*out=0;return LIE_OK;
 }
 lie_status lie_model_token_text(lie_model *m,int32_t token,char *out,size_t cap,size_t *n,lie_error *e) {
     (void)e;*n=m->mode==1&&token==255?0:1;if(cap<*n)return LIE_BUFFER_SMALL;if(*n)out[0]=(char)('a'+token%26);return LIE_OK;
@@ -168,11 +184,21 @@ lie_status lie_sequence_configure(lie_sequence *s,const lie_generation_options *
     s->configured_seed=o->seed;
     return LIE_OK;
 }
+lie_status lie_model_token_is_stop(lie_model *m, int32_t token, uint32_t *out, lie_error *e) {
+    (void)e;
+    if(m&&out&&m->mode==1){*out=token==255;return LIE_OK;}
+    return LIE_UNSUPPORTED;
+}
+lie_status lie_model_get_reasoning_format(lie_model *m, lie_reasoning_format *f, lie_error *e) {
+    (void)m; (void)f; (void)e; return LIE_UNSUPPORTED;
+}
 lie_status lie_model_reasoning_close_tokens(lie_model *m, int32_t *p, size_t c, size_t *n, lie_error *e) {
     (void)m; (void)p; (void)c; (void)n; (void)e; return LIE_UNSUPPORTED;
 }
 lie_status lie_sequence_force_next_token(lie_sequence *s, int32_t t, lie_error *e) {
-    (void)s; (void)t; (void)e; return LIE_UNSUPPORTED;
+    (void)e;
+    if(!s||!s->position||s->forced||t<0||t>=256||s->position>=s->m->context)return LIE_INVALID;
+    s->forced=true;s->forced_token=t;return LIE_OK;
 }
 lie_status lie_sequence_constrain(lie_sequence *s,
                                   const lie_generation_constraints *o,
@@ -212,7 +238,9 @@ lie_status lie_sequence_state_read(lie_sequence *s,const lie_state_layout *l,voi
     if(atomic_load(&s->cancelled))return LIE_CANCELLED;
     memcpy((char*)p+l->sections[0].offset,s->prompt,l->sections[0].bytes);
     if(l->section_count==3)memcpy((char*)p+l->sections[2].offset,s->scope,32);
-    size_t used;return lie_sequence_logits(s,(float*)((char*)p+l->sections[1].offset),256,&used,e);
+    size_t used;lie_status rc=lie_sequence_logits(s,(float*)((char*)p+l->sections[1].offset),256,&used,e);
+    if(rc==LIE_OK&&s->m->mode==18)s->capture_mutated=true;
+    return rc;
 }
 lie_status lie_sequence_state_write(lie_sequence *s,const lie_state_layout *l,const void *p,size_t n,lie_error *e){
     (void)e;uint64_t bytes;if(!lie_state_validate(l,&bytes)||bytes!=n||s->position)return LIE_INVALID;

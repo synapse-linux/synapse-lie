@@ -1,0 +1,16 @@
+{
+  "capture": {
+    "multi_decoder_eager": true,
+    "hc_write_norm_enabled": true,
+    "hc_upmix_enabled": true,
+    "evidence_file": "native-hc-tiled-state-logits-r1/original-v061/command.log",
+    "sha256": "b31c5af167876281b0a91f29f9bb9f5e60b1f8457dd0e803623da696101181cd"
+  },
+  "performance": {
+    "multi_decoder_eager": true,
+    "hc_write_norm_enabled": true,
+    "hc_upmix_enabled": true,
+    "evidence_file": "native-hc-tiled-128k-parity-r1/original-v061/command.log",
+    "sha256": "6c69999b3c788d13b5a5787c9ba6efeb720887b8fe4c6f2fb3e182b160592c1e"
+  }
+}

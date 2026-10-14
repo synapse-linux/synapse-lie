@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "created_utc": "2026-10-07T07:46:24.437111+00:00",
+  "source_parent": "87aacbe8f6ae3f3ecc4888f69811008944337cac",
+  "branch": "feature/dgx-spark",
+  "status": "functional-numerical-source-wip-unqualified",
+  "scope": [
+    "C17 owner of unchanged original raw-LSE build artifacts; builder prepared, not executed",
+    "BF16 last-dimension gather with I64 indices and original opaque kernel",
+    "original BF16 SmallIndex selected rows <=16 and bounded startup SM metadata",
+    "original BOOL/I32/opaque/bitwise/arange pointwise bindings",
+    "full14-operation original integer-key expression with whole-program lifetime validation"
+  ],
+  "source_archive": "evidence/logprob-gpu-path-dev-r1/source-checkpoint-r1/manifest.json",
+  "source_archive_files": 57,
+  "source_identity": "evidence/logprob-gpu-path-dev-r1/source-identity.json",
+  "commands": [
+    {
+      "record": "evidence/logprob-gpu-path-dev-r1/archive-source-r1.command.json",
+      "actual_exit_code": 0,
+      "scope": "source import/materialization/identity/format/archive only"
+    },
+    {
+      "record": "evidence/logprob-gpu-path-dev-r1/generate-gather.command.json",
+      "actual_exit_code": 0,
+      "scope": "source import/materialization/identity/format/archive only"
+    },
+    {
+      "record": "evidence/logprob-gpu-path-dev-r1/generate-logprob-pointwise-r2.command.json",
+      "actual_exit_code": 0,
+      "scope": "source import/materialization/identity/format/archive only"
+    },
+    {
+      "record": "evidence/logprob-gpu-path-dev-r1/generate-logprob-pointwise-r3.command.json",
+      "actual_exit_code": 0,
+      "scope": "source import/materialization/identity/format/archive only"
+    },
+    {
+      "record": "evidence/logprob-gpu-path-dev-r1/generate-logprob-pointwise.command.json",
+      "actual_exit_code": 1,
+      "scope": "source import/materialization/identity/format/archive only"
+    },
+    {
+      "record": "evidence/logprob-gpu-path-dev-r1/generate-logprob-rows.command.json",
+      "actual_exit_code": 0,
+      "scope": "source import/materialization/identity/format/archive only"
+    },
+    {
+      "record": "evidence/logprob-gpu-path-dev-r1/generate-pointwise.command.json",
+      "actual_exit_code": 0,
+      "scope": "source import/materialization/identity/format/archive only"
+    },
+    {
+      "record": "evidence/logprob-gpu-path-dev-r1/source-equality.command.json",
+      "actual_exit_code": 0,
+      "scope": "source import/materialization/identity/format/archive only"
+    },
+    {
+      "record": "evidence/logprob-gpu-path-dev-r1/source-format-r1.command.json",
+      "actual_exit_code": 0,
+      "scope": "source import/materialization/identity/format/archive only"
+    },
+    {
+      "record": "evidence/logprob-gpu-path-dev-r1/source-identity-r1.command.json",
+      "actual_exit_code": 0,
+      "scope": "source import/materialization/identity/format/archive only"
+    },
+    {
+      "record": "evidence/logprob-gpu-path-dev-r1/source-import.command.json",
+      "actual_exit_code": 0,
+      "scope": "source import/materialization/identity/format/archive only"
+    },
+    {
+      "record": "evidence/logprob-gpu-path-dev-r1/source-where-control.command.json",
+      "actual_exit_code": 0,
+      "scope": "source import/materialization/identity/format/archive only"
+    }
+  ],
+  "failures": "evidence/logprob-gpu-path-dev-r1/source-read-failures-r1.json",
+  "official_upstream_source_fetched": true,
+  "new_official_files": 10,
+  "existing_frozen_vendor_bytes_modified": false,
+  "compiled": false,
+  "tests_run": false,
+  "sanitizers_run": false,
+  "cuda_sdk_build": false,
+  "original_lse_builder_executed": false,
+  "original_lse_artifacts_generated": false,
+  "complete_logprob_gpu_capture_provider": false,
+  "capture_selected_by_inference": false,
+  "capture_three_host_frontiers_complete": false,
+  "capture_before_commit_complete": false,
+  "device_integer_order_accepted": false,
+  "raw_triton_lse_accepted": false,
+  "installed_vendor_accepted": false,
+  "model_state_logit_token_accepted": false,
+  "fault_pressure_accepted": false,
+  "native_memory_fit_accepted": false,
+  "performance_accepted": false,
+  "model_hash_conversion_download": false,
+  "dependency_installation": false,
+  "remote_action": false,
+  "sequencing": "Complete functional blocks, then grouped coherent build/control/lifetime/parser/metric/sanitizer checks, installed SDK/original-weight GPU, matched repeated performance, Terminal Bench last.",
+  "remaining": [
+    "bounded original capture owner/chunking/selected rows/LSE/gather/key/top-k wiring",
+    "chosen->top-score->top-ID checked HOST frontiers with existing shared completion",
+    "collector.add for every Stream before State commit/grammar advance/emission",
+    "original >16 selected-row gather branch for broader vocabulary shapes",
+    "concrete grammar/window/configuration/single-engine branches",
+    "grouped verification for new and preceding unqualified sources",
+    "installed reference compiler/binary/SDK and original-weight numerical/fault/fit qualification",
+    "matched repeated original/native startup/warmup/performance; Terminal Bench last"
+  ],
+  "own_remote_state": {
+    "jobs": [],
+    "builds": [],
+    "clients": [],
+    "live_handles": [],
+    "leases": [],
+    "windows": [],
+    "waiters": [],
+    "reservations": []
+  },
+  "peer_state_observed": "Root r48 .161 verified release07:39:39UTC/checkpoint eb323310 are peer-owned; later PP32K preflight intent is not admission/grant for this worktree.",
+  "notes": [
+    "No build/test/sanitizer/benchmark campaign in this block.",
+    "Triton main-branch API reference is not installed SDK acceptance; installed .158 version remains to record.",
+    "Immutable bundle source identity is an admission contract, not proof of binary or device equality.",
+    "LSE snapshot artifact bytes/submissions are not GPU ownership bytes/completions.",
+    "Selected numerical bodies unchanged; typed facades/launch guards/dispatch bindings are attributed changes.",
+    "Source materialization first failure exit1 is preserved with corrected reruns.",
+    "Receipt follows the57-file source archive and is not self-hashed within it."
+  ]
+}

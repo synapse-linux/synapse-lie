@@ -1,0 +1,209 @@
+{
+  "schema": "synapse-lie.penalties-r8-composition.v1",
+  "at_utc": "2026-10-10T06:47:45.076588+00:00",
+  "base_commit": "18c2365edfaa63b2f9ac1f2429d3d3b0901d251e",
+  "imported_runtime_commit": "b4ecfc876465d893627cfc9c3747dad0e27bfdc1",
+  "branch": "feature/sampling-penalties",
+  "scope": "Local CPU fixtures and masked-device gfx1151 compilation only; no GPU/model/remote lease or original Mini changes.",
+  "repair": "Inherited reasoning ceiling too small for the full provider-declared closing sequence disables forced closing; explicit budgets remain strict. Existing r8 fixes compose with DRY and full suffix.",
+  "source_sha256": {
+    "CMakeLists.txt": "1762f802a0dbec9c533852a955b7dca7c3f61dc734c6451b8433d8a247bb362b",
+    "include/lie/core.h": "2b5131b0a1fc25d3f865561947e5ac923ff0850c751b814414c6a804c34e7f48",
+    "src/server.c": "6a5f9d2addea485cdb5ca922b4b397d025ec34faf7a8f09eb744d33eccc1533b",
+    "src/worker.c": "46c780ccf9be60c57b17db6a9044c0afde16fa84a1d88231e0af44492a9dc4a8",
+    "tests/bench_executor.c": "d061adbed48e7e31d7d5039cd718089d3ece39176e6d421a9d2750f27829ddf3",
+    "tests/fake_executor.c": "41c5507f8bf3dbbac7fdb4c18538e382a178862a506a2a7c21eeff8d9fd85875",
+    "tests/test_completion.c": "1139a6b9913aab529a168f5e0bff800f1fe1c7e16165ebb69cb6011bc920cb30",
+    "tests/test_openai_http.c": "4b8caf4ea3bef9cc1bc6dae55802f51f40fee221b4dad3fe703465a6876cace7",
+    "tests/test_reasoning.c": "79f19c8199608371407a4941ceeb50999a8a5cdb059825f3644ef152d9ddee94",
+    "tests/test_state_bench_native.c": "24a9dab0820016a6aecfe24d0f54a2d71e329f9ac0ccf71fcd0840fae19fc21a",
+    "tools/state-bench.c": "03376178567d0921e82e4f43d3445127a65e1e21ec80bb2253cb92fe25c7a7d3"
+  },
+  "commands": [
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties",
+        "--target",
+        "test-reasoning",
+        "-j1"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 48.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 73.875
+      },
+      "elapsed_s": 2.040629574097693,
+      "receipt": "evidence/penalties-r8-composition-20261010/baseline-build/result.json",
+      "receipt_sha256": "8e6fdf90af6780ca555422399233c6a40efa6b46cdb7b3e7cbb00cc05a2d68f6",
+      "log_sha256": "83f7540c8a17cd00ddc4903ed2bbd4f64451cdd3788795627ebe94ad9c5f5448"
+    },
+    {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build-penalties",
+        "-R",
+        "^core-reasoning-channel-history$",
+        "--output-on-failure"
+      ],
+      "child_exit_code": 8,
+      "exit_code": 8,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 45.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 47.375
+      },
+      "elapsed_s": 1.12502730358392,
+      "receipt": "evidence/penalties-r8-composition-20261010/baseline-test/result.json",
+      "receipt_sha256": "177d86c5cc5f5661ea7fb9000b07bb6716cf96f332ef6fefff34a1bdd2ebe2bf",
+      "log_sha256": "b511ca1536733e932872ca96ff07d4d055f27b36e28e654468b6529876932249"
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties",
+        "--target",
+        "test-reasoning",
+        "test-completion",
+        "test-openai-core",
+        "test-openai-http",
+        "test-core",
+        "test-state-bench-native",
+        "synapse-lie-server",
+        "synapse-lie-bench",
+        "-j1"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 47.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 65.875
+      },
+      "elapsed_s": 6.264262187294662,
+      "receipt": "evidence/penalties-r8-composition-20261010/build/result.json",
+      "receipt_sha256": "da8134b8361459d566c13876ed15ea1b91a3bfe6d9405402b8df9baaa6ac2cfc",
+      "log_sha256": "eb0455c48ab13b03a7eef5e8e4342a3a5cb516878d205c33a7389e60d623fd08"
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties",
+        "--target",
+        "test-synthetic-server",
+        "test-synthetic-lie-bench",
+        "-j1"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 46.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 62.625
+      },
+      "elapsed_s": 2.1501641124486923,
+      "receipt": "evidence/penalties-r8-composition-20261010/build-companions/result.json",
+      "receipt_sha256": "8bc9dea63d03044ef87d40cbbf44f552bbde53b546e0ca865b2fefaf26c48c64",
+      "log_sha256": "ed80bf4962394a92e1542f48dfc396feea501eed199afb0c4d5c817bf070e2c2"
+    },
+    {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build-penalties",
+        "-R",
+        "^(core-reasoning-channel-history|core-completion-observations|openai-headless-controls-state|core-headless-lifecycle|state-capture-controls-native|openai-generation-state-http|openai-generation-state-mtp-http)$",
+        "--output-on-failure"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 47.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 53.0
+      },
+      "elapsed_s": 27.296470190398395,
+      "receipt": "evidence/penalties-r8-composition-20261010/ctest/result.json",
+      "receipt_sha256": "d6036d54f4b2d8b8c627abdd07a6bdbbd56fd750f76027e5904957d3f15d7e5a",
+      "log_sha256": "f05ef2e329130fda536d0c40f83bd39a22eb372e2822f478a76922c50b0b4f75"
+    }
+  ],
+  "validation": {
+    "before_regression_exit_code": 8,
+    "after_ctest_exit_code": 0,
+    "after_ctest_count": 7,
+    "sanitizers": [
+      "ASan",
+      "UBSan",
+      "LeakSanitizer"
+    ],
+    "close_lengths": [
+      8,
+      11
+    ],
+    "budget_cases": "below/equal/above close length; output limits1,close-1,close,close+1,16; AR/MTP; cold/hot cache; explicit budget refusal; peer/cancel/credits"
+  },
+  "provider": {
+    "receipt": "evidence/penalties-halo-provider/result.json",
+    "sha256": "4ec755bad58ed33c447299113cf3a7d642769be5860c8a95495bc6253a7f1c67",
+    "state": "LIBRARIES_BUILT_NOT_EXECUTED_NOT_INFERENCE_QUALIFIED",
+    "libraries": {
+      "libgufo_core.a": "e7f27278386a78fdc889b0725944641661ff23799fcff483792be190841107ff",
+      "src/models/qwen38_flash_next/libgufo_qwen38_flash_next.a": "69d55c2e4ec77a3f73a6012d75f9720fe86d335b37fb27f6e597f7b3ace160d8",
+      "src/models/qwen38_flash_next/libgufo_qwen38_flash_next_mmq.a": "d5bae94ea756ae2345447b42b4ce16fe4313832ea1edb579597c04ceb5610f0e"
+    },
+    "gpu_execution": false,
+    "guard": {
+      "argv": [
+        "cmake",
+        "-DLABEL=penalties-halo-provider",
+        "-DLIE_HIP_ARCHITECTURE=gfx1151",
+        "-DLIE_C17_SAMPLING=ON",
+        "-DLIE_QWEN_Q2_OPTIMIZED=ON",
+        "-P",
+        "cmake/provider/Build.cmake"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 49.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 85.5
+      },
+      "elapsed_s": 193.98114882968366
+    }
+  },
+  "abi": {
+    "executor": 5,
+    "generation": 4,
+    "request": 11,
+    "policy": 3,
+    "completion": 2,
+    "event": 3
+  },
+  "pending": [
+    "Original-model neutral sampling parity and enabled penalties quality/cost",
+    "Actual-model full reasoning-close sequence semantics and output",
+    "Matched exact physical-ID cold/restore diagnosis of early EOS",
+    "C2 numerical drift",
+    "Fresh coordinated GPU qualification; no automatic run"
+  ]
+}

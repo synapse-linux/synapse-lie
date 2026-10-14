@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "created_utc": "2026-10-07T10:59:12.478808+00:00",
+  "branch": "feature/dgx-spark",
+  "parent_checkpoint": "4a6a346d373e3f2a0c345eaec59ab615dd84cc76",
+  "scope": "Original grammar request/refusal/C17 JSON normalization and actual core/client cached compiler preflight; source only",
+  "original_cpython_commit": "f6650f9ad73359051f3e558c2431a109bc016664",
+  "original_files_verified": 10,
+  "whole_original_dtoa_sha256": "2072ee790e50a0caf134ec0227b549d11c38c8f8073694fdac824d08b5e63804",
+  "unchanged_shortest_formatting_body_sha256": "f39a7cb5957fbe7fba26459994954c78e2d61fe5df43922a335718ec300ef992",
+  "materialization_command_exit": 0,
+  "compiled": false,
+  "tests_run": false,
+  "sanitizers_run": false,
+  "sdk_initialized": false,
+  "gpu_run": false,
+  "model_payload_read": false,
+  "performance_qualified": false,
+  "prepared_control": "tests/test_grammar_request.c: CPU admission/lifetime only; uncompiled/unrun",
+  "boundary": "Finite counted UTF8 JSON; explicit body/node/depth/text/number/scratch bounds; lone-surrogate refusal; bounded diagnostics",
+  "remaining": [
+    "original configuration/single-engine source branches",
+    "grouped C17/optional original dependency compilation",
+    "focused lifetime/parser/metrics CTest and ASan/UBSan",
+    "installed original SDK/XGrammar/tokenizer/artifacts under fresh admission",
+    "full original-weight state/logit/token/grammar/failure parity",
+    "matched repeated original/native performance",
+    "Terminal Bench last"
+  ],
+  "source_read_observations": [
+    {
+      "warning": "docs/PROVENANCE.md was a guessed missing path in a compound read whose final command exited0; attribution is now in docs/GRAMMAR-REQUEST.md and original source.json"
+    }
+  ]
+}

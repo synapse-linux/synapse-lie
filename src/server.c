@@ -10,6 +10,7 @@
 #include "lie/worker.h"
 #include "http/server_internal.h"
 #include "http/event_delivery.h"
+#include "http/debug_witness.h"
 #include "http/openai_route_api.h"
 #include "http/response.h"
 #include "http/server_options.h"
@@ -17,12 +18,14 @@
 #include "http/actuator_api.h"
 #include "http/telemetry.h"
 #include <json-c/json.h>
+#include <fcntl.h>
 #include <llhttp.h>
 #include <poll.h>
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/stat.h>
 #include <time.h>
 #include <unistd.h>
 #include <uv.h>
@@ -217,6 +220,7 @@ static void closed(uv_handle_t *h) {
     return;
   if (c->writing || lie_http_event_has_loan(c))
     abort();
+  lie_http_debug_request_end(c);
   lie_http_retire_request(&c->request, s->stopping);
   connection **p = &s->connections;
   while (*p && *p != c)
@@ -344,9 +348,24 @@ int main(int argc, char **argv) {
   lie_steering_model_options steering = parsed.steering;
   lie_records_options record_options = parsed.record_options;
   server s = {0};
+  s.debug_request_fd = -1;
   s.records = lie_records_create(&record_options);
   if (!s.records)
     return 1;
+  if (parsed.debug_request_dir) {
+    s.debug_request_fd = open(parsed.debug_request_dir,
+        O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC);
+    struct stat st;
+    if (s.debug_request_fd < 0 || fstat(s.debug_request_fd, &st) ||
+        !S_ISDIR(st.st_mode) || st.st_uid != geteuid() || (st.st_mode & 077)) {
+      fputs("Debug request directory must exist, be owner-only, and belong to the server user\n",
+            stderr);
+      if (s.debug_request_fd >= 0)
+        close(s.debug_request_fd);
+      lie_records_destroy(s.records);
+      return 2;
+    }
+  }
   s.started = lie_monotonic_ns();
   s.model_id = model_id;
   s.max_active = options.max_active;
@@ -359,6 +378,8 @@ int main(int argc, char **argv) {
   if (!s.metrics || !lie_http_init_metrics(&s) || uv_loop_init(&s.loop)) {
     lie_records_destroy(s.records);
     lie_metrics_destroy(s.metrics);
+    if (s.debug_request_fd >= 0)
+      close(s.debug_request_fd);
     return 1;
   }
   llhttp_settings_init(&s.settings);
@@ -379,6 +400,8 @@ int main(int argc, char **argv) {
     uv_loop_close(&s.loop);
     lie_records_destroy(s.records);
     lie_metrics_destroy(s.metrics);
+    if (s.debug_request_fd >= 0)
+      close(s.debug_request_fd);
     return 1;
   }
   uv_timer_init(&s.loop, &s.timer);
@@ -428,6 +451,8 @@ int main(int argc, char **argv) {
       }
       uv_loop_close(&s.loop);
       lie_metrics_destroy(s.metrics);
+      if (s.debug_request_fd >= 0)
+        close(s.debug_request_fd);
       return 1;
     }
   }
@@ -441,5 +466,6 @@ int main(int argc, char **argv) {
   if (s.worker)
     lie_worker_destroy(s.worker);
   lie_metrics_destroy(s.metrics);
+  if(s.debug_request_fd>=0)close(s.debug_request_fd);
   return rc ? 1 : 0;
 }

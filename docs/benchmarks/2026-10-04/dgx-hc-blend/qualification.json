@@ -1,0 +1,380 @@
+{
+  "scope": "Original-weight numerical diagnostics and operator qualification; no CPU model forward, matched-performance or full model parity acceptance",
+  "parameters": {
+    "physical_prompt_tokens": 64,
+    "prompt_sha256": "57240133c192a5afb25d24ea6e5d701ef9a9188a6a2b59cbf954c33a2cc3395f",
+    "context_capacity": 262144,
+    "prefill_chunk_rows": 2048,
+    "kv_bits": 8,
+    "io_workers": 16,
+    "output_tokens": 1,
+    "concurrency": 1,
+    "temperature": 1,
+    "top_k": 20,
+    "top_p": 0.95,
+    "seed": 1234,
+    "drafts": false
+  },
+  "attempts": {
+    "native-forward-order-r1": {
+      "scope": "Complete native48-layer,64-token prefill with read-only GPU activation observers against retained historical original GPU capture; no CPU model forward, v0.6.1 whole-model parity or performance qualification",
+      "capsule": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/f317e28a7904f0c4",
+      "source_files_verified": 371,
+      "exit_code": 0,
+      "errors": [],
+      "arms": [
+        {
+          "name": "build",
+          "exit_code": 0
+        },
+        {
+          "name": "native",
+          "exit_code": 0
+        }
+      ],
+      "started_ns": 1791067223521739718,
+      "ended_ns": 1791067397675531177,
+      "lease": {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+        "device": 66306,
+        "inode": 35395086
+      },
+      "counts": {
+        "event": "capture_counts",
+        "hc": 97,
+        "ple": 1,
+        "gdn": 36,
+        "position": 64,
+        "vocab": 248320
+      },
+      "native_activation_files": 1394,
+      "compared_fields": 1070,
+      "exact_fields": 25,
+      "first_nonexact_hc": "hc-001-act.bf16",
+      "all_fields_exact": false,
+      "reference_stopped": true,
+      "reference_configuration_preserved": true,
+      "gpu_free": true
+    },
+    "native-forward-order-r2": {
+      "scope": "Complete native48-layer,64-token prefill with read-only GPU activation observers against retained historical original GPU capture; no CPU model forward, v0.6.1 whole-model parity or performance qualification",
+      "capsule": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/d4eefc3f87f78135",
+      "source_files_verified": 376,
+      "exit_code": 0,
+      "errors": [],
+      "arms": [
+        {
+          "name": "build",
+          "exit_code": 0
+        },
+        {
+          "name": "native",
+          "exit_code": 0
+        }
+      ],
+      "started_ns": 1791069629453629290,
+      "ended_ns": 1791069799814685630,
+      "lease": {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+        "device": 66306,
+        "inode": 35395086
+      },
+      "counts": {
+        "event": "capture_counts",
+        "hc": 97,
+        "ple": 1,
+        "gdn": 36,
+        "position": 64,
+        "vocab": 248320
+      },
+      "native_activation_files": 1394,
+      "compared_fields": 1070,
+      "exact_fields": 49,
+      "first_nonexact_hc": "hc-001-normed.bf16",
+      "all_fields_exact": false,
+      "reference_stopped": true,
+      "reference_configuration_preserved": true,
+      "gpu_free": true
+    },
+    "original-forward-order-r1": {
+      "scope": "Original GPU64-token AR prefill capture with unchanged numerical functions; scalar/hash comparisons of GPU data only, no CPU model forward or performance qualification",
+      "capsule": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/3840bfaa1f325335",
+      "version": "v0.3.6.3",
+      "source_root": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/83a3df4992267f92",
+      "source_capsules": {
+        "3840bfaa1f325335": 373
+      },
+      "exit_code": 125,
+      "errors": [
+        {
+          "type": "FileNotFoundError",
+          "message": "[Errno 2] No such file or directory: '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/83a3df4992267f92/source-manifest.json'"
+        }
+      ],
+      "arms": [],
+      "started_ns": 1791067739187527535,
+      "ended_ns": 1791067739227749137,
+      "lease": {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+        "device": 66306,
+        "inode": 35395086
+      },
+      "reference_stopped": true,
+      "reference_configuration_preserved": true,
+      "gpu_free": true
+    },
+    "original-forward-order-r2": {
+      "scope": "Original GPU64-token AR prefill capture with unchanged numerical functions; scalar/hash comparisons of GPU data only, no CPU model forward or performance qualification",
+      "capsule": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/bbdcb55756e2bda9",
+      "version": "v0.3.6.3",
+      "source_root": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/83a3df4992267f92",
+      "source_capsules": {
+        "bbdcb55756e2bda9": 373,
+        "83a3df4992267f92": 1182
+      },
+      "exit_code": 0,
+      "errors": [],
+      "arms": [
+        {
+          "name": "original",
+          "exit_code": 0
+        }
+      ],
+      "started_ns": 1791067829159217615,
+      "ended_ns": 1791067969270356620,
+      "lease": {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+        "device": 66306,
+        "inode": 35395086
+      },
+      "original_activation_files": 1394,
+      "all_native_fields_exact": false,
+      "all_retained_original_fields_exact": true,
+      "reference_stopped": true,
+      "reference_configuration_preserved": true,
+      "gpu_free": true
+    },
+    "original-forward-v061-r1": {
+      "scope": "Original GPU64-token AR prefill capture with unchanged numerical functions; scalar/hash comparisons of GPU data only, no CPU model forward or performance qualification",
+      "capsule": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/bbdcb55756e2bda9",
+      "version": "v0.6.1",
+      "source_root": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/801f56ba21ff5eba",
+      "source_capsules": {
+        "bbdcb55756e2bda9": 373,
+        "801f56ba21ff5eba": 849
+      },
+      "exit_code": 0,
+      "errors": [],
+      "arms": [
+        {
+          "name": "original",
+          "exit_code": 0
+        }
+      ],
+      "started_ns": 1791068186604780288,
+      "ended_ns": 1791068215593125247,
+      "lease": {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+        "device": 66306,
+        "inode": 35395086
+      },
+      "original_activation_files": 1297,
+      "all_native_fields_exact": false,
+      "reference_stopped": true,
+      "reference_configuration_preserved": true,
+      "gpu_free": true
+    },
+    "native-projection-order-r1": {
+      "scope": "Original-weight output projection/writeback on retained original GPU inputs; numerical operator diagnostic only, no CPU model forward or performance evidence",
+      "capsule": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/611dae358bc272a9",
+      "source_files_verified": 376,
+      "exit_code": 0,
+      "errors": [],
+      "arms": [
+        {
+          "name": "build",
+          "exit_code": 0
+        },
+        {
+          "name": "original",
+          "exit_code": 0
+        },
+        {
+          "name": "native",
+          "exit_code": 0
+        },
+        {
+          "name": "memcheck",
+          "exit_code": 0
+        }
+      ],
+      "started_ns": 1791068629631245915,
+      "ended_ns": 1791068648521404260,
+      "lease": {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+        "device": 66306,
+        "inode": 35395086
+      },
+      "reference_stopped": true,
+      "reference_configuration_preserved": true,
+      "gpu_free": true,
+      "packed_weight_comparison": {
+        "elements": 9830400,
+        "exact_elements": 9830400,
+        "exact": true,
+        "left_sha256": "6d8d8f0714740d74f706a658c7c5534ab9303533a8236d5f342fd6964f097203",
+        "right_sha256": "6d8d8f0714740d74f706a658c7c5534ab9303533a8236d5f342fd6964f097203"
+      },
+      "isolated_original_reproduces_full_capture": true,
+      "sanitizer_outputs_exact": true
+    },
+    "native-projection-order-r2": {
+      "scope": "Original-weight output projection/writeback on retained original GPU inputs; numerical operator diagnostic only, no CPU model forward or performance evidence",
+      "capsule": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/90b377b4b2a0be67",
+      "source_files_verified": 376,
+      "exit_code": 0,
+      "errors": [],
+      "arms": [
+        {
+          "name": "build",
+          "exit_code": 0
+        },
+        {
+          "name": "original",
+          "exit_code": 0
+        },
+        {
+          "name": "native",
+          "exit_code": 0
+        },
+        {
+          "name": "memcheck",
+          "exit_code": 0
+        }
+      ],
+      "started_ns": 1791069236492792323,
+      "ended_ns": 1791069254140388264,
+      "lease": {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+        "device": 66306,
+        "inode": 35395086
+      },
+      "reference_stopped": true,
+      "reference_configuration_preserved": true,
+      "gpu_free": true,
+      "packed_weight_comparison": {
+        "elements": 9830400,
+        "exact_elements": 9830400,
+        "exact": true,
+        "left_sha256": "6d8d8f0714740d74f706a658c7c5534ab9303533a8236d5f342fd6964f097203",
+        "right_sha256": "6d8d8f0714740d74f706a658c7c5534ab9303533a8236d5f342fd6964f097203"
+      },
+      "isolated_original_reproduces_full_capture": true,
+      "sanitizer_outputs_exact": true
+    },
+    "native-hc-blend-r1": {
+      "scope": "Native HC operators and first original-weight HC on retained original GPU activations; no CPU model forward, full-model numerical or performance qualification",
+      "capsule": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/067cd175e02a5c2a",
+      "source_files_verified": 376,
+      "exit_code": 125,
+      "errors": [
+        {
+          "type": "RuntimeError",
+          "message": "Native HC qualification failed: writeback-1-model"
+        }
+      ],
+      "arms": [
+        {
+          "name": "build",
+          "exit_code": 0
+        },
+        {
+          "name": "writeback-1-model",
+          "exit_code": 2
+        }
+      ],
+      "started_ns": 1791068889028913587,
+      "ended_ns": 1791068900937553098,
+      "lease": {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+        "device": 66306,
+        "inode": 35395086
+      },
+      "reference_stopped": true,
+      "reference_configuration_preserved": true,
+      "gpu_free": true
+    },
+    "native-hc-blend-r2": {
+      "scope": "Native HC operators and first original-weight HC on retained original GPU activations; no CPU model forward, full-model numerical or performance qualification",
+      "capsule": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/90b377b4b2a0be67",
+      "source_files_verified": 376,
+      "exit_code": 0,
+      "errors": [],
+      "arms": [
+        {
+          "name": "build",
+          "exit_code": 0
+        },
+        {
+          "name": "writeback-1-model",
+          "exit_code": 0
+        },
+        {
+          "name": "writeback-7-small",
+          "exit_code": 0
+        },
+        {
+          "name": "writeback-33-wide",
+          "exit_code": 0
+        },
+        {
+          "name": "writeback-129-model",
+          "exit_code": 0
+        },
+        {
+          "name": "writeback-257-small",
+          "exit_code": 0
+        },
+        {
+          "name": "writeback-2048-model",
+          "exit_code": 0
+        },
+        {
+          "name": "hc-decode",
+          "exit_code": 0
+        },
+        {
+          "name": "hc-prefill",
+          "exit_code": 0
+        },
+        {
+          "name": "first-hc",
+          "exit_code": 0
+        },
+        {
+          "name": "memcheck",
+          "exit_code": 0
+        },
+        {
+          "name": "initcheck",
+          "exit_code": 0
+        },
+        {
+          "name": "racecheck",
+          "exit_code": 0
+        }
+      ],
+      "started_ns": 1791069162530169220,
+      "ended_ns": 1791069203374873179,
+      "lease": {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+        "device": 66306,
+        "inode": 35395086
+      },
+      "reference_stopped": true,
+      "reference_configuration_preserved": true,
+      "gpu_free": true,
+      "all_first_hc_fields_exact": true
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "supervisor": {
+    "pid": 942493,
+    "start_ticks": 53508761,
+    "group": 942493,
+    "parent": 942492,
+    "state": "R"
+  },
+  "started_ns": 1791917902136278951,
+  "argv": [
+    "bash",
+    "/src/evidence-build.sh"
+  ],
+  "image": "sha256:05620ace4085baa58e1e4049cd6e9512c5c54959d32744019766672a5d2c824a",
+  "gpu": false,
+  "memory_budget_mib": 8192,
+  "environment": {
+    "LC_ALL": "C",
+    "CUDA_VISIBLE_DEVICES": "-1"
+  },
+  "mounts": [
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/qwen38-spark-q8-source-tile-gpu2048-20261013-r1",
+      "/src",
+      false
+    ],
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/qwen38-spark-q8-source-tile-gpu2048-20261013-r1",
+      "/build",
+      true
+    ]
+  ],
+  "thermal_profile": "fan-controller-firmware-margin-v1",
+  "exit_code": 125,
+  "errors": [],
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "container": "775dcc5e27c98223ce93965b085ee1982a6ca61cdf6a9bf4b72741d4ff628491",
+  "child": {
+    "pid": 942777,
+    "start_ticks": 53508835,
+    "group": 942777,
+    "parent": 942752,
+    "state": "S"
+  }
+}

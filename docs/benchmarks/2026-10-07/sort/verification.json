@@ -1,0 +1,527 @@
+{
+  "artifact_sha256": {
+    "debug/CMakeCache.txt": "090dcf823b659beac46c7d898e6c6f29fdbe62cc56207f8e5c1af2ca60787d90",
+    "debug/CMakeFiles/lie_cuda_sort_contract.dir/flags.make": "52588176f1b50d3e24870ed6f3b192882e572722155269323ec05cf05dcece28",
+    "debug/CMakeFiles/lie_cuda_sort_contract.dir/link.txt": "a2a32650f21cefba46e7d579546b88c8808afe178858b31a8ff4b2a3521e806b",
+    "debug/CMakeFiles/lie_cuda_sort_contract.dir/src/cuda_sort_contract.c.o": "3449f2d86e374676b13aef103ac3df00280d9038609428a0bdbd6ada8b099598",
+    "debug/CMakeFiles/lie_cuda_sort_contract.dir/src/cuda_sort_contract.c.o.d": "da313b97717eb2f72079b231a3093172bc22afec7ba3609bd02cc44f8db9bf57",
+    "debug/CMakeFiles/test-cuda-sort.dir/flags.make": "a9f0772b004b8722e4fffdde5c487aa6f9e13f8bbb274bb9caff206eaf631405",
+    "debug/CMakeFiles/test-cuda-sort.dir/link.txt": "117c4ba9a91b50dbe6cde3f8c76130450514d64d001f47e3714c83b8c536d3ed",
+    "debug/CMakeFiles/test-cuda-sort.dir/src/cuda_sort.c.o": "e9bee51a179fd670f4fb7485884721b2c7298692591d9eeda4a9635aa40e9aff",
+    "debug/CMakeFiles/test-cuda-sort.dir/src/cuda_sort.c.o.d": "c5d2b38dc55dbfb9ea355c3c67ae9541831b2b664def8c2527691f71da0dfa73",
+    "debug/CMakeFiles/test-cuda-sort.dir/tests/test_cuda_sort.c.o": "e40f803eb534f59b084a7faa36ba78b7c0628fdbce3a1524b8df906054b70281",
+    "debug/CMakeFiles/test-cuda-sort.dir/tests/test_cuda_sort.c.o.d": "2f48d5e27543ade344c2306f1516eeed0d1b88ce5db3f587caace0d7f1196e8d",
+    "debug/liblie_cuda_sort_contract.a": "17d27e37ee148f2d10a05707f5031ba587b0a294b57b9de149c9778c9a161d37",
+    "debug/liblie_cuda_topk_contract.a": "c068dc503b5d2a56632e1dba25204bb8e8de6dc7817f2fa31192485a5daa8ff3",
+    "debug/test-cuda-sort": "f318988268156377ced70ab1350d7609316f2078cd86af5fb5e3b87a31021746",
+    "debug/test-cuda-topk": "15ebda57caea5543231ef3cbe9ec6bf07745682d44578d098d85be0c293ba9e5",
+    "san/CMakeCache.txt": "592c98ac07103fd0f9181bc30cb4bc47cc7003c36adbe468911df8a45d9d98ef",
+    "san/CMakeFiles/lie_cuda_sort_contract.dir/flags.make": "84fed6fdbb013b2df8973d296f6984fb1dd8f0633383f002883fc4fac11a8ec2",
+    "san/CMakeFiles/lie_cuda_sort_contract.dir/link.txt": "a2a32650f21cefba46e7d579546b88c8808afe178858b31a8ff4b2a3521e806b",
+    "san/CMakeFiles/lie_cuda_sort_contract.dir/src/cuda_sort_contract.c.o": "efcf23213e3af43cb53ef0e02c770e9ad29c73b8e54232caa52cb2bdea5b77ca",
+    "san/CMakeFiles/lie_cuda_sort_contract.dir/src/cuda_sort_contract.c.o.d": "da313b97717eb2f72079b231a3093172bc22afec7ba3609bd02cc44f8db9bf57",
+    "san/CMakeFiles/test-cuda-sort.dir/flags.make": "f236ea37c1f0a2660f559c249c6af66e833c55b76bebfd3ebdd5b787769c582e",
+    "san/CMakeFiles/test-cuda-sort.dir/link.txt": "0ee8afb7b78cd56c767ffaa3452b381b706ac0b62639a5419b18649fad6d59ee",
+    "san/CMakeFiles/test-cuda-sort.dir/src/cuda_sort.c.o": "30acaf2256c6a1eaa4bf69abd362aa709adc1af9b292a7aecdf69ec02f5c817d",
+    "san/CMakeFiles/test-cuda-sort.dir/src/cuda_sort.c.o.d": "c5d2b38dc55dbfb9ea355c3c67ae9541831b2b664def8c2527691f71da0dfa73",
+    "san/CMakeFiles/test-cuda-sort.dir/tests/test_cuda_sort.c.o": "65c9871b78fc09e21b20f654fee0e9214a56eef2b298fc617ef8b2f3342479b7",
+    "san/CMakeFiles/test-cuda-sort.dir/tests/test_cuda_sort.c.o.d": "2f48d5e27543ade344c2306f1516eeed0d1b88ce5db3f587caace0d7f1196e8d",
+    "san/liblie_cuda_sort_contract.a": "5fc83b6a1d2ab43690a80fe2739f1c864fb058a1a40f02d0d5de7fb51cfa5841",
+    "san/liblie_cuda_topk_contract.a": "d6775466fd2364c83546fd606acfa27bac5b9ef8e7af5721df20baff064c324e",
+    "san/test-cuda-sort": "50754050df1c35ba2cc3529ab20d15d8cae76c36b1001ccb383e607b97cbf635",
+    "san/test-cuda-topk": "9daa917cc3f75f9bf11ab7cc72a8693dba4656cd33352701347a4a1c7c42a6c3"
+  },
+  "commands": {
+    "debug-build": {
+      "argv": [
+        "cmake",
+        "--build",
+        "build/collective-dev-r1",
+        "--parallel",
+        "2",
+        "--target",
+        "test-cuda-sort",
+        "test-cuda-topk"
+      ],
+      "exit_code": 0,
+      "log_sha256": "46c1e32727446324fb032d67ca477fa929fad581b07b2f3142ca701a2063f763"
+    },
+    "debug-configure": {
+      "argv": [
+        "cmake",
+        "-S",
+        ".",
+        "-B",
+        "build/collective-dev-r1",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DBUILD_TESTING=ON",
+        "-DLIE_SANITIZERS=OFF"
+      ],
+      "exit_code": 0,
+      "log_sha256": "fbcff6fa3eaaac3122eb334c07f75e27d3f2a31d02f2ed4b4f805e264e550511"
+    },
+    "debug-test": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/collective-dev-r1",
+        "--output-on-failure",
+        "-R",
+        "^cuda-(sort|topk)-owner-cpu$"
+      ],
+      "exit_code": 0,
+      "log_sha256": "dda8d4f8044f044e16e4ef1c081313fd09060c233e8a127096db2ba8c9f34e38"
+    },
+    "generate": {
+      "argv": [
+        "python3",
+        "-B",
+        "tools/tensorfold-v061/extract-pytorch-sort.py"
+      ],
+      "exit_code": 0,
+      "log_sha256": "f92af1e3093cd1a4b0c2908f2557ada1b6a2ae41001acf237a1cbaaba15aa738"
+    },
+    "old-topk-source-check": {
+      "argv": [
+        "python3",
+        "-B",
+        "tools/tensorfold-v061/extract-pytorch-topk.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "log_sha256": "73b949a00564a001c4a157e39007823753597f887d09ec736dbecc2f885d3bfb"
+    },
+    "original-sort": {
+      "argv": [
+        "python3",
+        "-B",
+        "tools/tensorfold-v061/check-pytorch-all-sort-host.py",
+        "--binary",
+        "build/collective-dev-r1/test-cuda-sort",
+        "--output",
+        "evidence/sampling-sort-dev-r1/original-sort.json"
+      ],
+      "exit_code": 0,
+      "log_sha256": "1cc22095a498eec0efbd8219362dd15d92d84b30b507348179209365725937f2"
+    },
+    "preserve": {
+      "argv": [
+        "python3",
+        "-B",
+        "evidence/sampling-sort-dev-r1/preserve.py"
+      ],
+      "exit_code": 1,
+      "log_sha256": "a97f2ae4e6f739f61fcd9cbf1d3cd63da259127603015be23af9099e107ac9e0"
+    },
+    "san-build": {
+      "argv": [
+        "cmake",
+        "--build",
+        "build/collective-san-r1",
+        "--parallel",
+        "2",
+        "--target",
+        "test-cuda-sort",
+        "test-cuda-topk"
+      ],
+      "exit_code": 0,
+      "log_sha256": "de1ebfc09d070b7a57f1ae6a1047c1cb9e2a9daea0dd30f2459ce32f461eaef7"
+    },
+    "san-configure": {
+      "argv": [
+        "cmake",
+        "-S",
+        ".",
+        "-B",
+        "build/collective-san-r1",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DBUILD_TESTING=ON",
+        "-DLIE_SANITIZERS=ON"
+      ],
+      "exit_code": 0,
+      "log_sha256": "d1705113b4398d8ccb43acbd1e7d6cc97bc0da1313227caf29033615dfac5294"
+    },
+    "san-test": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/collective-san-r1",
+        "--output-on-failure",
+        "-R",
+        "^cuda-(sort|topk)-owner-cpu$"
+      ],
+      "exit_code": 0,
+      "log_sha256": "13f3cf63d61623ae14060c00b54756d98becc5253827604d8c3c91abd23ffcc7"
+    },
+    "source-check": {
+      "argv": [
+        "python3",
+        "-B",
+        "tools/tensorfold-v061/extract-pytorch-sort.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "log_sha256": "f92af1e3093cd1a4b0c2908f2557ada1b6a2ae41001acf237a1cbaaba15aa738"
+    }
+  },
+  "focused_asan_ubsan_lsan_ctests": 2,
+  "focused_debug_ctests": 2,
+  "gpu_numerical_tested": false,
+  "guarded_execution_kernels": 6,
+  "host_only": true,
+  "local_verification": {
+    "argv": [
+      "python3",
+      "-B",
+      "evidence/sampling-sort-dev-r1/verify.py"
+    ],
+    "exit_code": 0,
+    "source_sha256": "f1e552fafca468b599b02b268204bb0ed5d82839129aff4602d6f9a7396717ee",
+    "stdout_sha256": "574ef1a72025e5f2f567192aef88c32283a86df9187d77351c8f4c3484891523"
+  },
+  "main_sampler_selected": false,
+  "neural_cpu_forward": false,
+  "new_cuda_compiled": false,
+  "numerical_definitions": [
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "fece213d93ba0eb48b75abb0845219490bdae3082600a89e5dd6b68795b1888a",
+      "needle": "__device__ __forceinline__ void WARP_SYNC(",
+      "original_sha256": "fece213d93ba0eb48b75abb0845219490bdae3082600a89e5dd6b68795b1888a",
+      "path": "aten/src/ATen/cuda/DeviceUtils.cuh",
+      "purpose": "execution"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "4fa28c4443540fb4d08de7ba3c2b873dc3183e884366686c533686b35794de47",
+      "needle": "template <typename T, std::enable_if_t<std::is_floating_point_v<T>, int> = 0>",
+      "original_sha256": "4fa28c4443540fb4d08de7ba3c2b873dc3183e884366686c533686b35794de47",
+      "path": "aten/src/ATen/NumericUtils.h",
+      "purpose": "execution"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "f8da6b17a31962de6cb4246a01be6aa2ff67c04fda06992f729de57670245872",
+      "needle": "template <typename Value>\nstruct DivMod",
+      "original_sha256": "f8da6b17a31962de6cb4246a01be6aa2ff67c04fda06992f729de57670245872",
+      "path": "aten/src/ATen/cuda/detail/IntegerDivider.cuh",
+      "purpose": "execution"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "a63416ddaa997a4a5be8ce4c28b8a285851669d773417d50ec3f0103fc2462b8",
+      "needle": "template <typename Value>\nstruct IntDivider",
+      "original_sha256": "a63416ddaa997a4a5be8ce4c28b8a285851669d773417d50ec3f0103fc2462b8",
+      "path": "aten/src/ATen/cuda/detail/IntegerDivider.cuh",
+      "purpose": "execution"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "dd1ec63e69ecd2eb0c2bf8bd30af09529fc3d1a4121ca20218d342c93ffa056e",
+      "needle": "template <>\nstruct IntDivider<unsigned int>",
+      "original_sha256": "dd1ec63e69ecd2eb0c2bf8bd30af09529fc3d1a4121ca20218d342c93ffa056e",
+      "path": "aten/src/ATen/cuda/detail/IntegerDivider.cuh",
+      "purpose": "execution"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "e4fa25a20a7489f937602de24471d2430fa035979c9a039dc6a76c4b644af785",
+      "needle": "template <int N> struct alignas(N) OpaqueType",
+      "original_sha256": "e4fa25a20a7489f937602de24471d2430fa035979c9a039dc6a76c4b644af785",
+      "path": "aten/src/ATen/cuda/cub.h",
+      "purpose": "execution"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "0813617b31356f7a1e869961e559067831877c95afe71869902dd1a30567fb97",
+      "needle": "template <> struct alignas(8) OpaqueType<8>",
+      "original_sha256": "0813617b31356f7a1e869961e559067831877c95afe71869902dd1a30567fb97",
+      "path": "aten/src/ATen/cuda/cub.h",
+      "purpose": "execution"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "78f08fab267189d544a74263224e0cf069b88a118f7dcd1fb824c1149a0e531c",
+      "needle": "template <typename scalar_t, bool handleNaN = false>\nstruct GTOp",
+      "original_sha256": "78f08fab267189d544a74263224e0cf069b88a118f7dcd1fb824c1149a0e531c",
+      "path": "aten/src/ATen/native/cuda/SortingCommon.cuh",
+      "purpose": "execution"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "e899ea0f67d3af08e2c74b603ca367c71053dbe64e22a4477a484ce1f947bf22",
+      "needle": "template <typename scalar_t, bool handleNaN = false>\nstruct LTOp",
+      "original_sha256": "e899ea0f67d3af08e2c74b603ca367c71053dbe64e22a4477a484ce1f947bf22",
+      "path": "aten/src/ATen/native/cuda/SortingCommon.cuh",
+      "purpose": "execution"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "e0dd943eb0e0ea8638571236f2ee7686e0136cc3656df5b3075692ee000e7831",
+      "needle": "template <typename T>\n__device__ inline void swapVars(",
+      "original_sha256": "e0dd943eb0e0ea8638571236f2ee7686e0136cc3656df5b3075692ee000e7831",
+      "path": "aten/src/ATen/native/cuda/SortUtils.cuh",
+      "purpose": "execution"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "8e4980865c06536b892522c5f61d5ba572700a48022d943718dc15c5238824ea",
+      "needle": "template <typename Comparator, typename K, typename V>\n__device__ inline void bitonicSwap(",
+      "original_sha256": "8e4980865c06536b892522c5f61d5ba572700a48022d943718dc15c5238824ea",
+      "path": "aten/src/ATen/native/cuda/SortUtils.cuh",
+      "purpose": "execution"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "260730800a14156b64d81135c6075d0b875de86d0273cc6577489723fd6708a7",
+      "needle": "template <int Power2SortSize, typename IndexType, typename Comparator,",
+      "original_sha256": "260730800a14156b64d81135c6075d0b875de86d0273cc6577489723fd6708a7",
+      "path": "aten/src/ATen/native/cuda/SortUtils.cuh",
+      "purpose": "execution"
+    },
+    {
+      "kernel_guard_added": true,
+      "materialized_sha256": "ce3df170d8ccf182bbf6cd0ffebf59dcd5c08420970513c165d96ef912a41933",
+      "needle": "template <int KeyDims, int ValueDims, int block_dim_x, int max_block_dim_y,",
+      "original_sha256": "08b67be8c6925475fd08710239fb139acd4fb9eba28321b50ab0ad778df8ddfa",
+      "path": "aten/src/ATen/native/cuda/SortUtils.cuh",
+      "purpose": "execution"
+    },
+    {
+      "kernel_guard_added": true,
+      "materialized_sha256": "09ee17bffaac359f7f7ec7e7344c4f442f8a1d98eebb28bd0c601c76a3366320",
+      "needle": "template <int KeyDims, int ValueDims, int sort_size, int max_block_dim_y,",
+      "original_sha256": "45f322996f7cf0d328ca49e75eb8b71c1f111934547e3c4a3db169743c937a63",
+      "path": "aten/src/ATen/native/cuda/SortUtils.cuh",
+      "purpose": "execution"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "08b67be8c6925475fd08710239fb139acd4fb9eba28321b50ab0ad778df8ddfa",
+      "needle": "template <int KeyDims, int ValueDims, int block_dim_x, int max_block_dim_y,",
+      "original_sha256": "08b67be8c6925475fd08710239fb139acd4fb9eba28321b50ab0ad778df8ddfa",
+      "path": "aten/src/ATen/native/cuda/SortUtils.cuh",
+      "purpose": "original occupancy query only"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "45f322996f7cf0d328ca49e75eb8b71c1f111934547e3c4a3db169743c937a63",
+      "needle": "template <int KeyDims, int ValueDims, int sort_size, int max_block_dim_y,",
+      "original_sha256": "45f322996f7cf0d328ca49e75eb8b71c1f111934547e3c4a3db169743c937a63",
+      "path": "aten/src/ATen/native/cuda/SortUtils.cuh",
+      "purpose": "original occupancy query only"
+    },
+    {
+      "kernel_guard_added": true,
+      "materialized_sha256": "d37dd2514ae526067286b0dd8bd6fd9fe4758bd6fcc4634cc4d26784f7bfe4e6",
+      "needle": "template <int KeyDims, int ValueDims,\n          int block_size, int items_per_thread,",
+      "original_sha256": "e9c436ca4692c3a1c3d8254b205e8723f67e9d32da9c325336a67eaf139dae73",
+      "path": "aten/src/ATen/native/cuda/SortUtils.cuh",
+      "purpose": "execution"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "0099f2875089593f69abf6f134f07e8c5dd1b3248a446fde9ea00c100c71c36b",
+      "needle": "struct offset_t {",
+      "original_sha256": "0099f2875089593f69abf6f134f07e8c5dd1b3248a446fde9ea00c100c71c36b",
+      "path": "aten/src/ATen/native/cuda/SortStable.cu",
+      "purpose": "execution"
+    },
+    {
+      "kernel_guard_added": true,
+      "materialized_sha256": "8b9c4c72d9b2f0d2d1f75145cc7b0b8d091ffd3847de746c648a751322eb1b52",
+      "needle": "template <typename scalar_t>\n__global__ void sort_postprocess_kernel(",
+      "original_sha256": "61bf584766d2862fa0f72842987e01ac0b78302cdff74c8315f9348633fb48c5",
+      "path": "aten/src/ATen/native/cuda/SortStable.cu",
+      "purpose": "execution"
+    },
+    {
+      "kernel_guard_added": true,
+      "materialized_sha256": "4cb9f02881bdceeb240d8d7ddfbdddfd0ff322f4e00e03657fa03abb89805584",
+      "needle": "C10_LAUNCH_BOUNDS_1(at::cuda::detail::CUDA_NUM_THREADS)\n__global__ void fill_index_and_segment_kernel(",
+      "original_sha256": "1c7d9373d0b0ad4aa1d12f004cb21447ee9244028eaa5ab5975de86caf835cdf",
+      "path": "aten/src/ATen/native/cuda/SortStable.cu",
+      "purpose": "execution"
+    },
+    {
+      "kernel_guard_added": true,
+      "materialized_sha256": "d0a998d56c42bda1d3654c593d45842e5a708cdd50d7bcaf7b347c9ee8c014f0",
+      "needle": "C10_LAUNCH_BOUNDS_1(at::cuda::detail::CUDA_NUM_THREADS)\n__global__ void fill_reverse_indices_kernel(",
+      "original_sha256": "5375aea9182267bf0f325e95f2b9a77159a2e3a9a88184c07c41aed1235f3e05",
+      "path": "aten/src/ATen/native/cuda/SortStable.cu",
+      "purpose": "execution"
+    }
+  ],
+  "original_definition_sha256": {
+    "blocks": "181471dfce986153891a1b89769ec14ca7fd7f0be1e2ac41d908522ec5108c05",
+    "ceil": "f4456b0582159e6870c00ee9b678e9a538100a02bf19bab8df75d57b395de245",
+    "collapse": "1523eaf8b394ec8c4a41a00ff63ab5df3faf84fe229ba302c5a1c78b4a34a9d8",
+    "contiguous": "8a1e0d6dc01dae4a2953e857ad534c62bcb956ef34f0068f2c9c1da897c7105c",
+    "grid": "2b68d1ced279e1b78e0e5f4532bdac49149b157537eefb95393e21bd160c9cd2",
+    "has_nan": "55387b97fec2af648968880ef887efe178c67243c389a16fb23cbcaca9255ce1",
+    "inplace_selector": "8a033f514c74465b7bbea881a0632733027806f7504451902dfee7273775ca39",
+    "large_selector": "f30945d03f0bd2c471ea190e6853491bc79971f088186c0d8e322b42ddbc4459",
+    "medium": "5b313a94c438d83dd7ecbf2c656602c8a457f525f64b611fff8990e4813ee8a5",
+    "occupancy": "679c729c2b8581d220aac6994b1add21166111b502cf4dd5a33426a9d4125103",
+    "power": "77a330bb9a64b5f67384673d0318d0fe548ace772e70d119dd0ebcfcf29e3535",
+    "segment_bits": "56bb7c2d2a740a77cbce67adace6fecce12ef912c1a788940699acb5cd27ba2c",
+    "small": "dd6b0ca415658d16d5a59b64a54fd2de174376aeed3870d62acd903bb38487c6",
+    "warp": "f7a1f56b7461876a8910e967daa820dc4c939d589d1f70ed0481a08cba161baa"
+  },
+  "original_geometry_matches": 1470,
+  "original_source_sha256": {
+    "aten/src/ATen/CollapseDims.h": "61c15b1f58fe964c537301ebe6daecc25dd6244653a7c55c5bab1fb26d75fe80",
+    "aten/src/ATen/ceil_div.h": "4ed90a9eace5025a5fce794d0480da3541f10fcab5411111564963f95126e50e",
+    "aten/src/ATen/cuda/detail/KernelUtils.h": "b23d1650a0ab7e367705298784ccf55d10af25f443e9c8ab442c2919533c6339",
+    "aten/src/ATen/cuda/detail/TensorInfo.cuh": "568d92f7e239b3003592fe3b171da8f3237ac041d0464724d24f5fa6af17d85c",
+    "aten/src/ATen/native/cuda/Sort.cu": "c86fc6cb4eebd24c78cdeb4bdc352b852c273d9577a0d83c1ea9396863c03984",
+    "aten/src/ATen/native/cuda/SortStable.cu": "7e696569ec7350dcf7ba4fd0cb3230224d71731ac1cf29d52dff24eddeb8c32b",
+    "aten/src/ATen/native/cuda/SortingCommon.cuh": "70e01e301e7c9066c5b247f5dfccacbe1b78078b8c0995c122a8fd10deac20d1"
+  },
+  "performance_parity": false,
+  "preservation_correction": {
+    "corrected_exit": 0,
+    "first_exit": 1,
+    "reason": "Exclude the current running archive command from terminal-exit inspection; preserve the initial partial archive and failed command."
+  },
+  "preserved_failure": {
+    "command_exit": 1,
+    "http_status": 404,
+    "source_written": false,
+    "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/cuda/cub-RadixSortKeys.cuh"
+  },
+  "remaining": "Original top-k -> sort -> existing-ID gather -> separate copies, mass/shares/readbacks/main request selection; then remaining warm/cut/prefix/pressure branches and current-source SDK/GPU/model/performance acceptance.",
+  "remote_build": false,
+  "schema": "synapse.lie.original-sort-host.v1",
+  "source_parent": "d4efc422974b3a7719d73b798d8d173a075c2737",
+  "source_sha256": {
+    "CMakeLists.txt": "5126f481be79125359e559821b4f4c956ef0159f648a40368b703731da6ad988",
+    "README.md": "0827a28825c96ce1a2af6c5e794054b090ca5cc3542c00b2c1efb1a076add8a7",
+    "docs/ABI.md": "ddd9787547c16cd424e9e3016646e4875bb561d5d0162c49339b4d801785e94f",
+    "docs/ALGORITHM-PARITY.md": "8b6b653c700373c399625856539bb9a4cee00223c2d04b21affe5dd0097eddd9",
+    "docs/COORDINATION.md": "282f0107fe3ae520c2366342eb66aabb32499c923b1e2448c59c045c8feb983b",
+    "docs/CUDA-SAMPLING-SDK.md": "a9db5e2f6ea6cf372153821a0c241d6fd752252dfaacabe97998ccce12beec7e",
+    "docs/CUDA-SORT.md": "dd422ae82eecb5ca45a7b5a4afa83bce6350c059cae201991ed6523d1388afce",
+    "docs/CUDA-TOPK-F64.md": "5c802b9556ba162b0f3c11476f507309e5f21b53a830aa5d09892027c7584022",
+    "docs/MAIN-SAMPLING.md": "12bbea523016d1ddec8a32687a806c8d9ba491948d16502387d8f8198a1be61c",
+    "docs/PROGRESS.md": "23e3d786590958edb63d8ec02fa752b122f59ca28de627f8e291f464fb182d15",
+    "include/lie/cuda_sort.h": "1b10ffc9002b72d38caf5f26e13f61ef1e6c5518172f20e75ea93135ac029b0d",
+    "kernels/cuda/sort.cu": "aa5d93ed47b71cdf3403dbae37560d90e692c70471ecf0afe38c2fb198bd343f",
+    "kernels/cuda/sort_pinned.cuh": "77bff89f5ab5753c4fb6deb079a2eb2e3ee649ca184bc02cb4b30662d9138d71",
+    "kernels/cuda/sort_pinned.json": "6c3757143c7e19018e9809cf85345ce5c936be226219a01f67a6117699e0051a",
+    "src/cuda_sort.c": "2757c31a7593700af4fcf7513cb99483c8ea2ebf9ca0373fcdc06b0e2cbfbcdb",
+    "src/cuda_sort_contract.c": "000ba51227ca58690540365b67211169cd24b95767f9928f62f6d103e204a423",
+    "src/cuda_sort_internal.h": "8b84497dfc2c8840c2636aed252fd8c062ffdfbe96121b7f72e854388624fe67",
+    "tests/test_cuda_sort.c": "d0bfdf26df82db4306b21271adfcfe11a946bbeba4aabe43f3ccf2d233d75a13",
+    "third_party/README.md": "73073c0705df1d4c3b6707d20bcecc0c2f8d5771af709a5d12ad70536f068363",
+    "third_party/pytorch-9186a08b2c-candidates/LICENSE": "bd018feef8825e88181c84eb7e3aa4eafb8f08a20d9fd6ef948569610c4a3e43",
+    "third_party/pytorch-9186a08b2c-candidates/aten/src/ATen/CollapseDims.h": "61c15b1f58fe964c537301ebe6daecc25dd6244653a7c55c5bab1fb26d75fe80",
+    "third_party/pytorch-9186a08b2c-candidates/aten/src/ATen/NumericUtils.h": "2ac2aec325c036bdca70db9d9eac6103a6c4fae44d8f632edc75c82f3dc40af7",
+    "third_party/pytorch-9186a08b2c-candidates/aten/src/ATen/TensorIterator.cpp": "8587cb2a9efcc0d7b85951cec640208ef6f94f5bd420dca3cf60ef4a75a17f26",
+    "third_party/pytorch-9186a08b2c-candidates/aten/src/ATen/ceil_div.h": "4ed90a9eace5025a5fce794d0480da3541f10fcab5411111564963f95126e50e",
+    "third_party/pytorch-9186a08b2c-candidates/aten/src/ATen/cuda/AsmUtils.cuh": "2d0cd119839ede395568da20240507faff5f95d4ee19042c85c34d794e09cc3e",
+    "third_party/pytorch-9186a08b2c-candidates/aten/src/ATen/cuda/DeviceUtils.cuh": "8cbc981d74ab0e205ae7e8d17290c7dc23dc98c774838d2fdc376bf6745afcaa",
+    "third_party/pytorch-9186a08b2c-candidates/aten/src/ATen/cuda/NumericLimits.cuh": "2f424b0c2f8a18936a1b8eba0175e507bb7057b2d1c8c463dea1e4a7eff901b1",
+    "third_party/pytorch-9186a08b2c-candidates/aten/src/ATen/cuda/ScanUtils.cuh": "3a8954dea06c4c9ba9426725e34eec15391ea7167b81d50ee718b58b58814312",
+    "third_party/pytorch-9186a08b2c-candidates/aten/src/ATen/cuda/cub-RadixSortKeys.cu": "e57f4881bcc979c521f60c93c71617b8f6a92c3420c90b05584e5b7435f33d23",
+    "third_party/pytorch-9186a08b2c-candidates/aten/src/ATen/cuda/cub-RadixSortPairs.cuh": "bd441acce468ffc362ce6c4a80bffb9ee276a3489e40fced7acee8c03df2d253",
+    "third_party/pytorch-9186a08b2c-candidates/aten/src/ATen/cuda/cub.cu": "d73ecd4c1047b720712175b3c839477cdb903bbb596c6d87f7fde6e97b565e8f",
+    "third_party/pytorch-9186a08b2c-candidates/aten/src/ATen/cuda/cub.cuh": "cc430d2a7482edaff34b7b4ede7e5330ca18b9caf3333025a5d59aa9fe1ed111",
+    "third_party/pytorch-9186a08b2c-candidates/aten/src/ATen/cuda/cub.h": "be9c18a6781072348934c6b6429572f251a500046ef53ef62c801234ae98024b",
+    "third_party/pytorch-9186a08b2c-candidates/aten/src/ATen/cuda/detail/IntegerDivider.cuh": "a8f25f13f760d958eb33c96036ded8540ee5b5183e5f5aadf765c90925bec3fa",
+    "third_party/pytorch-9186a08b2c-candidates/aten/src/ATen/cuda/detail/KernelUtils.h": "b23d1650a0ab7e367705298784ccf55d10af25f443e9c8ab442c2919533c6339",
+    "third_party/pytorch-9186a08b2c-candidates/aten/src/ATen/cuda/detail/OffsetCalculator.cuh": "5d115380151ee3b40a1445047bcb418239277f7284def9ba6d9bac02458d5fb7",
+    "third_party/pytorch-9186a08b2c-candidates/aten/src/ATen/cuda/detail/TensorInfo.cuh": "568d92f7e239b3003592fe3b171da8f3237ac041d0464724d24f5fa6af17d85c",
+    "third_party/pytorch-9186a08b2c-candidates/aten/src/ATen/detail/FunctionTraits.h": "1b9e2230038a36ae64aa1325714dd3aa428e0fee1c9914a844c320a0b7f19976",
+    "third_party/pytorch-9186a08b2c-candidates/aten/src/ATen/native/ReduceOps.cpp": "5a844156d01e77864ec6f04ed3a498d261760cc5d4c6d92c0aa4e9ae36824236",
+    "third_party/pytorch-9186a08b2c-candidates/aten/src/ATen/native/ReduceOpsUtils.h": "5eaa250dc86fa333b296ea17777f7a8041c9e3b76ecc11967e120f21cf464bde",
+    "third_party/pytorch-9186a08b2c-candidates/aten/src/ATen/native/SharedReduceOps.h": "582740ea0b91a3ef01387fc7aedec801310fd374f8d839419555d762e74be009",
+    "third_party/pytorch-9186a08b2c-candidates/aten/src/ATen/native/StridedRandomAccessor.h": "70f3204806cdab9411f33c0a60f6bd98ac5197fd713d0940b14822f93e317ba4",
+    "third_party/pytorch-9186a08b2c-candidates/aten/src/ATen/native/cuda/KernelUtils.cuh": "57115b1d64500ef17dd742b276f869de8ce57503de458288110165ed596baae6",
+    "third_party/pytorch-9186a08b2c-candidates/aten/src/ATen/native/cuda/MemoryAccess.cuh": "0e747833b11cfaa806f3025d2caa420f26a5307b9cc0618543af7198bb39f315",
+    "third_party/pytorch-9186a08b2c-candidates/aten/src/ATen/native/cuda/Reduce.cuh": "cade7b14eb5b1d50947cc5e4141eb625a24326184909ce7a81257041c2de34b7",
+    "third_party/pytorch-9186a08b2c-candidates/aten/src/ATen/native/cuda/ReduceArgMaxKernel.cu": "c56a107521690861b43422515d9b17791092bde639a3620093428b6e0e603935",
+    "third_party/pytorch-9186a08b2c-candidates/aten/src/ATen/native/cuda/ReduceMaxValuesKernel.cu": "983ccc4f2a7e3216ee4a28a5f4a7a560ca613b31bf3b888622663cf4f79b92b8",
+    "third_party/pytorch-9186a08b2c-candidates/aten/src/ATen/native/cuda/ReduceOps.h": "228aed6d661a88f5e85b8064a4d09d38db357fc325703ad4a0c0c68d4af43801",
+    "third_party/pytorch-9186a08b2c-candidates/aten/src/ATen/native/cuda/ReduceSumProdKernel.cu": "6c913046db78b3577ae9d44f5a657b21654ae1f141fbe1cd51fffaa39b10b6de",
+    "third_party/pytorch-9186a08b2c-candidates/aten/src/ATen/native/cuda/ScanUtils.cuh": "6c42e91d14b901b0cb26d31b000f0178c35941a355273c5dd0315760a1ccdc9e",
+    "third_party/pytorch-9186a08b2c-candidates/aten/src/ATen/native/cuda/Sort.cpp": "2fda4881bf8a2ef392451f4d9c030f0629f3845acda86c2cc87f526bf625e6d5",
+    "third_party/pytorch-9186a08b2c-candidates/aten/src/ATen/native/cuda/Sort.cu": "c86fc6cb4eebd24c78cdeb4bdc352b852c273d9577a0d83c1ea9396863c03984",
+    "third_party/pytorch-9186a08b2c-candidates/aten/src/ATen/native/cuda/Sort.h": "4b6470ad091654aa2368d7e9c8b17a7b9a0ac26058babbdd3bdefea99ea3ba1d",
+    "third_party/pytorch-9186a08b2c-candidates/aten/src/ATen/native/cuda/SortStable.cu": "7e696569ec7350dcf7ba4fd0cb3230224d71731ac1cf29d52dff24eddeb8c32b",
+    "third_party/pytorch-9186a08b2c-candidates/aten/src/ATen/native/cuda/SortUtils.cuh": "ee7be444befcb0d2fdcdfcd2408125b21db12e5ca54d163535aa8e1f299e37a3",
+    "third_party/pytorch-9186a08b2c-candidates/aten/src/ATen/native/cuda/SortingCommon.cuh": "70e01e301e7c9066c5b247f5dfccacbe1b78078b8c0995c122a8fd10deac20d1",
+    "third_party/pytorch-9186a08b2c-candidates/aten/src/ATen/native/cuda/SortingRadixSelect.cuh": "2c2cfe4c299d776dc3e9b35a75958ced6aa7b9c2bc99ba7241c7231530e376d9",
+    "third_party/pytorch-9186a08b2c-candidates/aten/src/ATen/native/cuda/TensorTopK.cpp": "59660e9db8eb469518adc5fdd58de4035c949091568ccfc2898402502751b8c0",
+    "third_party/pytorch-9186a08b2c-candidates/aten/src/ATen/native/cuda/TensorTopK.cu": "4a52bc2171023e8916b93c6aca080e7879e928c3f24a14c7810c3175e4381cd4",
+    "third_party/pytorch-9186a08b2c-candidates/aten/src/ATen/native/cuda/UnaryLogKernels.cu": "4ffc9f091bbbae5d612bb0a8475f315c701e17ad25e636765f7b291322512ce4",
+    "third_party/pytorch-9186a08b2c-candidates/aten/src/ATen/native/cuda/UnaryOpsKernel.cu": "ae9e870121de229ffb5cac1cfccab0bde4184d1c6da91dcd2c10de3ddaa9a4e5",
+    "third_party/pytorch-9186a08b2c-candidates/aten/src/ATen/native/cuda/thread_constants.h": "cf53b44ad55ef33337d809ed67103d425790a7fe024a669543c8d8f35eb9982a",
+    "third_party/pytorch-9186a08b2c-candidates/c10/macros/Macros.h": "de4d808d8f961cce54acc12bda7628257aa7ddaabeb230fd15ee516605eafaa1",
+    "third_party/pytorch-9186a08b2c-candidates/c10/util/Load.h": "fc3896575045fccfac3e5ad94acb81dd8072f97da54eb13b95f0594a3641f3b3",
+    "third_party/pytorch-9186a08b2c-candidates/source.json": "17e840c0433afec4ad859d71d8aadada84a0a798fe7fd26835a84b7bd1be297c",
+    "third_party/pytorch-9186a08b2c-candidates/torch/headeronly/macros/Macros.h": "8e2bb536021a2bc804c58fc80bca381d7444c9009c897aa616628ae22d15269e",
+    "tools/tensorfold-v061/check-pytorch-all-sort-host.py": "426582ed77a05944d7a41230ff085bff660a6121936dbfbbd098da2c0fc2bd1f",
+    "tools/tensorfold-v061/extract-pytorch-sort.py": "8915f35c2e719ef394836dce0d110b4108c07feca4f286e9d04508eb52b5304b",
+    "tools/tensorfold-v061/extract-pytorch-topk.py": "226457b11f95c80062146238152fe0f0ad161ce0573bcb4f6a24d83506536f3a"
+  },
+  "unchanged_existing_numerical_sha256": {
+    "kernels/cuda/affine4.cu": "f0a15fa44cd97c164e7346d490fd80be1d5e2e0d2184977e2d94950c7a078018",
+    "kernels/cuda/attention.cu": "54f34af1d08d335ddfe0a2a3ee7cee6b6284b477c0440b080fb7c742af5ea6d7",
+    "kernels/cuda/attn_check.cu": "6f24f2c94c3a82e2185dfd69556a4fb9f13de1eba3cd92ded7a0f70383a99804",
+    "kernels/cuda/attn_layer_check.cu": "a4e064d5eb77ff1437e313c9cefc0b73ddc35e12371a0c7836f8beb4c1f3503f",
+    "kernels/cuda/attn_multi_tables.cuh": "bbb6cf507d89c8542843a960074310a80d3abb27860de938d232c0e9828b614d",
+    "kernels/cuda/attn_prep.cu": "c71851cde690e9f9ef9a00987eab25f23c58aec7a9c6cb649c50b4e9939c37fb",
+    "kernels/cuda/draft_packet.cu": "12c20126a4edaa13751af390d7dc95acd3215f3d42dcff868a63b3fd238ac228",
+    "kernels/cuda/embedding.cu": "e700e250c1646d6692d739ca8e1b9c91546460ddfe2281769ee301cbc6ce64b9",
+    "kernels/cuda/experts.cu": "1b936cebb1a987447d27d4f3015c58438946c52c66648603371659cdb305a661",
+    "kernels/cuda/experts.cuh": "970024d4380570c3d091883e0ef1b90e761aee340319f43a302f7096cdeb618a",
+    "kernels/cuda/experts_api.cu": "55408c711070faa50da612044aec5529e950d2f257be71d0ff6ecf8e21f29898",
+    "kernels/cuda/experts_internal.cuh": "b8a1f0cf0c29b732d8c9767f73ccb91fd0e2281958a3e3f5e5ca74041e5a1f1f",
+    "kernels/cuda/experts_prefill.cu": "4b2b909b6ccd8297175c867e019ad1ccc780f44360bd041d3b495fff12aa32a5",
+    "kernels/cuda/gdn_api.cu": "a806e1c3388531eea9fad257647d0801f579a9133e6ad94a59f51c3f08ec4732",
+    "kernels/cuda/gdn_decode.cu": "97779393980858b8b17dcef6ed12e79ae145ac4cd306877a4711078b3ad73a5f",
+    "kernels/cuda/gdn_internal.cuh": "5aeadc469422ff8c205b1698f6b4ed65ee1da9d6296f276c7dd4a7c02cf97276",
+    "kernels/cuda/gdn_io.cu": "38bb1e8a0b197d8f1d813dd595768db1c7c41f8c418c3552b8c6321abcf99df0",
+    "kernels/cuda/gdn_multi_io.cu": "4b5b3299521a247ae32b18f586e0bba9ea73024fd765d48a8c01922d272254b1",
+    "kernels/cuda/gdn_prefill.cu": "7ca4c91f4df1f8a065cd0a85b0241764d04cd40405d75d37b3797f4a9db9a8d0",
+    "kernels/cuda/gdn_tree.cu": "b2ab6ea935565bab192154efd77d85c4f539d2a53ad8a835fa32a9d1801736cb",
+    "kernels/cuda/hc.cu": "29c9beb7751de9472b905dc60f30babc74690d76b62cae02922b1962aa2d769b",
+    "kernels/cuda/hc_check_rng.cu": "d3d9a57c307885d2498c9cae892a37301b806872ca4524e1fc69cef8d8162406",
+    "kernels/cuda/hc_fused.cu": "8344e80aa98e0d00b2cd8733140da438913065b3c58e8fe68a1a951e43837b38",
+    "kernels/cuda/hc_prefill_upmix.cu": "3af16f9dc8747484b5dd6105b10ba5e626382b97a4c0adb0ca4c4276d4d443f3",
+    "kernels/cuda/hc_reduce.cuh": "dd80c3d0ce6af61555178289b33bdd525bff3620548440956d04d047528decec",
+    "kernels/cuda/hc_selfcheck.cu": "9ef3fd91159afa7dd02ea07917105f5174376762d9b0d7d395e7326c97ebf035",
+    "kernels/cuda/hc_write_norm.cu": "2cf6714b6fce4d55d5fa3c995bd389d64543023811560630f821a3e5843c03ca",
+    "kernels/cuda/head_check.cu": "79ec100f59947b9d5c50ffe67019d518b7e6083a5dc748072035b16c38fd46e2",
+    "kernels/cuda/kv_math.cuh": "ecdd277e407301b104adbb85b1bf2d2be1164c8a584a5612651a7531390d6ae4",
+    "kernels/cuda/linear_check.cu": "d51b959a8bbad3b9ab47fd4ff654fc5b78bd6242df9c951d9fe4f607c5985cdc",
+    "kernels/cuda/linear_cycle_check.cu": "6c399214aa272588eb91651a2217c2080ec8f80d4758e7d74f1e60524bfc7003",
+    "kernels/cuda/moe.cu": "5486275152eeec12e0123abac5d70cc0f9867386b9d234cbbd745367c69afafa",
+    "kernels/cuda/ple.cu": "99c9906e53220ed9f32803f1910e783cba2cdf45ca406f2edcd98c8370b54247",
+    "kernels/cuda/qmm_api.cu": "a2432cc3b55c3076032f29b44026b6a5d410510f98c3c793f882829d8c87aaaa",
+    "kernels/cuda/qmm_decode.cu": "d8b2b44c8af8d2e9eaf86878d6833cddec9690733334ee59ad9b0d07172cce4b",
+    "kernels/cuda/qmm_frag.cuh": "16c37727edab718f268e3991f59211b1b93cc6cb024cc3e08977506bc8a43d45",
+    "kernels/cuda/qmm_internal.cuh": "aea97d8ddcc9f3ad40861df195dcfa02d4cb7566a5180240ca3675cfcb9b4b4a",
+    "kernels/cuda/qmm_prefill.cu": "e72bbcf459ae21e15cf23e22ee430cdbbe32586ca0b201c9ce9fa4c87d2ca5fa",
+    "kernels/cuda/qsa_score.cu": "1c32331260015f44b175dbd21715fecd63ec43a0f9b6bf80c4e05216c49457b6",
+    "kernels/cuda/qsa_select.cu": "cb1bb4648e476c070ab068136c8ada15ecc55d3afbf0e23ff9428b34471a40f2",
+    "kernels/cuda/qwen_buffer_windows.cu": "125702ad0fb02e9ed51f4ef6a0b87251a11054f9e9857990f1a960ed3ee11683",
+    "kernels/cuda/qwen_collective_control.cu": "eb05176dc773b9ea5bb6e851fcc817da2c3ba7f1ad9521e350a572e291a074d4",
+    "kernels/cuda/qwen_graph_copy.cu": "0c38d34ad81a3119287b44fc2c47e5bb1db10f6794170c46041eccb2641fed5a",
+    "kernels/cuda/reduce.cu": "d3cccac7441cae0f8ae2080d9c21f01a851fb1ace7d67f4ba62bde2c82fe6a52",
+    "kernels/cuda/reduce_launch.cuh": "fcd626699f7f63a68a062f28d4419a71a1d8e9e713da6e7a07fc6816f7a4b9c1",
+    "kernels/cuda/reduce_pinned.cuh": "08c3f67a1c08e496189cbce6819004a37995bf71e4308db6ac824baffddcd1ea",
+    "kernels/cuda/reduce_pinned.json": "6fe27248ffa98db881b1c9d9bd894567d8ca4b4a8d8a50ac3af5d3b87e21c8b8",
+    "kernels/cuda/rmsnorm.cu": "3a25f8118aafc9d27798608f876714f38ec073e4f242366c50993feb3e53c0d1",
+    "kernels/cuda/row_reduce.cu": "a8440fbb7d0a6cb1aed5229a9eb4c809554e2f82aafc9ef394d9055a52ee82a3",
+    "kernels/cuda/row_reduce.cuh": "ae2001904fa51e5c9a602dcf3919536c712ed2847803f3db0076fa376a5f9baf",
+    "kernels/cuda/sampling.cu": "84333961e67c22559143e116433057be813c325507713851b294d45276fb99bc",
+    "kernels/cuda/topk.cu": "5529611b7ace840a2ad2576acd2e7dfa1cbb0f8fb2c0ddb945e227d1c7978879",
+    "kernels/cuda/topk_pinned.cuh": "e2ffa75cf98528ddb77fa216e2ac6092c2b097470f5a2a49634abf45753bb735",
+    "kernels/cuda/topk_pinned.json": "bb058a89e94e6caaeac16a13dcaccb76bc474e67bcf6d2024b9eaa8f2ea1596a",
+    "kernels/cuda/window_shift.cu": "1a28b79a5dae61c61591ad0d6da00d43bc71fa4e9a4194185700f4820ba49160"
+  },
+  "unguarded_original_occupancy_kernels": 2,
+  "whole_algorithm_parity": false
+}

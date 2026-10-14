@@ -12,6 +12,7 @@
 #include "lie/diagnostics.h"
 #include "lie/token_loop.h"
 #include "lie/throughput.h"
+#include "lie/preparation.h"
 #include <stdbool.h>
 #include <stdint.h>
 
@@ -75,13 +76,14 @@ typedef enum { LIE_EXECUTOR_IDLE, LIE_EXECUTOR_PREFILL, LIE_EXECUTOR_DECODE,
                LIE_EXECUTOR_CAPTURE, LIE_EXECUTOR_RESTORE } lie_executor_phase;
 typedef enum { LIE_FINISH_NONE, LIE_FINISH_STOP, LIE_FINISH_LENGTH, LIE_FINISH_CANCEL,
                LIE_FINISH_INVALID, LIE_FINISH_BACKEND } lie_job_finish;
-#define LIE_COMPLETION_ABI 1u
+#define LIE_COMPLETION_ABI 2u
 typedef struct {
     uint32_t abi_version, struct_bytes;
     uint64_t job_id;
     lie_job_finish finish;
     uint32_t output_tokens, reasoning_tokens, pending_close_bytes;
     bool retired, thinking, reasoning_open, close_seen, has_answer, stop_string;
+    bool answer_whitespace_only; /* Nonempty answer, exclusively ASCII whitespace. */
     int32_t terminal_token; /* -1: unavailable or no selected terminal ID. */
 } lie_job_completion_info;
 typedef struct {
@@ -90,6 +92,7 @@ typedef struct {
     /* Natural stops only; tools count as answer bytes at this layer. */
     uint64_t empty_open, empty_closed, empty_no_reasoning;
     uint64_t stop_token_known, stop_token_unknown;
+    uint64_t whitespace_only; /* Natural stop, nonempty ASCII-whitespace answer. */
     lie_job_completion_info last;
 } lie_completion_info;
 void lie_job_completion_info_init(lie_job_completion_info *);
@@ -126,10 +129,12 @@ typedef enum {
 lie_core_options_problem lie_core_options_check(const lie_core_options *,
                                                 const lie_prefill_options *,
                                                 bool model_optional);
-#define LIE_GENERATION_POLICY_ABI 2u
+#define LIE_GENERATION_POLICY_ABI 3u
 typedef struct {
   uint32_t abi_version, struct_bytes, max_output_tokens;
   lie_reasoning_options reasoning;
+    lie_penalty_options penalties;
+    double frequency_penalty, presence_penalty;
 } lie_generation_policy;
 void lie_generation_policy_init(lie_generation_policy *);
 /* Captured for subsequently admitted jobs, including queued jobs. No provider
@@ -154,7 +159,8 @@ typedef struct {
         generated_reasoning_tokens; /* Subset of confirmed generated_tokens. */
     uint64_t output_validation_errors; /* Semantic output; executor counts stay physical. */
     uint64_t reasoning_only_stops, length_in_reasoning, length_in_answer;
-    uint64_t forced_reasoning_tokens; /* Included in generated/reasoning totals. */
+    uint64_t forced_reasoning_tokens; /* Complete forced sequence, within output
+                                      * totals; post-close suffix is answer. */
     uint64_t mtp_drafted, mtp_accepted;
     lie_prefix_cache_info cache;
     lie_cache_policy cache_policy;
@@ -176,8 +182,10 @@ typedef struct {
     bool prepared, retired;
     bool semantic_checked, output_invalid;
     unsigned tool_calls;
-    /* Completed executor-call wall durations. Shared batch durations overlap
-     * across jobs; they exclude queue/flow/client waits and are not GPU-only. */
+    /* Completed executor-call wall durations, or per-job preparation-through-
+     * prefill elapsed time selected by prefill_timing_scope. Shared batch and
+     * prepared-job times overlap across jobs; never sum them for core rates.
+     * Queue-before-admission/flow/client waits are excluded. Not GPU-only. */
     bool timing_valid;
     /* Admission to first worker step; independent of executor PP/TG timing. */
     bool queue_timing_valid;
@@ -191,6 +199,7 @@ typedef struct {
     unsigned ssd_cached_tokens;
     uint64_t ssd_read_ns; /* File read/validation, excludes owner GPU upload. */
     char error[256];
+    uint32_t prefill_timing_scope; /* lie_timing_scope; phases include preparation wait. */
 } lie_job_info;
 
 /* One device owner; cancellation is a lifetime-protected cross-thread latch.
@@ -219,10 +228,14 @@ lie_status lie_core_set_prefill_chunk(lie_core *, uint32_t tokens, lie_error *);
  * records; it never blocks inference. Existing request/info layouts unchanged. */
 lie_status lie_core_set_schedule_mode(lie_core *, lie_schedule_mode, lie_error *);
 lie_status lie_core_schedule_snapshot(lie_core *, lie_schedule_info *, lie_error *);
-/* Completed phase counters and current/total rates share the existing executor
- * clocks. Copied under the core gate, in any state; invalid tags preserve output.
+/* Phase counters and rates use the same monotonic source and explicit scopes.
+ * Prepared-phase cohorts include I/O; serial call diagnostics stay separate.
+ * Copied under the core gate, in any state; invalid tags preserve output.
  * Does not reset intervals, synchronize devices or sum overlapping job timers. */
 lie_status lie_core_throughput_snapshot(lie_core *, lie_throughput_info *, lie_error *);
+/* Immutable owner-published row preparation counters; no executor call on the
+ * reader's thread. available=false when the provider exposes no accounting. */
+lie_status lie_core_preparation_snapshot(lie_core *, lie_preparation_info *, lie_error *);
 lie_status lie_core_trace_enable(lie_core *, bool, lie_error *);
 /* Disabled by default; change only with no admitted/preparing jobs. Totals
  * retain earlier enabled intervals. Snapshots never enable/reset diagnostics. */

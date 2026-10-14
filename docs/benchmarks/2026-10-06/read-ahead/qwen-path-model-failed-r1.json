@@ -1,0 +1,100 @@
+{
+  "spdx_license_identifier": "MIT",
+  "schema_version": 1,
+  "date": "2026-10-06",
+  "scope": "Retired failed current-path capture attempt; no model comparison or performance acceptance",
+  "attempt": "native-qwen-path-model-r1",
+  "capsule": "8092cf154c6064f3",
+  "sources_sha256": {
+    "tools/tensorfold-v061/run-qwen-path-model.py": "65753c119d88ae8f4c0e85e98fb1903c304afb4d1a2b786d3fa01a6cb5c5d1f8",
+    "tests/cuda_qwen_path_model_capture.c": "df97e3689d59defaed038e6becf5c970239185d78cc0d7042058bb4507410d66",
+    "tests/cuda_qwen_path_qsa_capture.c": "45c7d818a060b644efbbb3220a2cf3fb4c0b8c599d1d06a46b9ad77eaf9e85c2",
+    "tests/cuda_qwen_multi_trace.c": "f783b1b64dffd9ef9ee83696077f97a2e054317bdef2a9d4d8f87fdbac724333",
+    "tests/cuda_attn_multi_diag.h": "9a530adb7d52adc48a56fb40a3f1dfb04969b0df4d25716a31765e36af14413c",
+    "tests/cuda_qwen_multi_trace_runtime.c": "de14326ed4ac9bd1069be45b5e5afb024bfe15d1038b7c23d8d0b0e62d02672d",
+    "tools/tensorfold-v061/check-qwen-multi-trace.py": "95e913c21c0d26ebbe9bd55e541da30c3c7e9a896c2032d69be878513561c02d",
+    "tools/tensorfold-v061/attn-multi-ctypes.py": "db88fbe90dc68d2cc0fb73d521bdb237d2f3660db4e663a4d6fd00d0e2ff88cd",
+    "tools/tensorfold-v061/capture-original-qwen-multi-model.py": "ecfe62bce8898879fe4f48f71ec5c8c14ccd88d52dd1dcc0c814c8e197857dfc",
+    "tools/tensorfold-v061/capture-original-qsa-pool-model.py": "db3e6936ad0092eb445e65cd2b5892a2c7aed3f5fdb27672f9071d96f8080bd6"
+  },
+  "result_sha256": "9f06b0e8119b712012c9d172ac23658d750d17b19d582abe519ffaeafcaff0a4",
+  "observer_executable_sha256": "0ba31a7043b4a9a7ccbfa5a35afa0e6b43ea83fb6f0ed74cb886c6ca007d653d",
+  "launcher_exit_code": 125,
+  "arms": [
+    {
+      "name": "observer-build",
+      "exit_code": 0
+    },
+    {
+      "name": "trace-control",
+      "exit_code": 0
+    },
+    {
+      "name": "runtime-control",
+      "exit_code": 0
+    },
+    {
+      "name": "native",
+      "exit_code": 90
+    }
+  ],
+  "errors": [
+    {
+      "type": "RuntimeError",
+      "message": "Owned model arm failed: native"
+    }
+  ],
+  "retired_supervisor": {
+    "pid": 643910,
+    "start_ticks": 93887163,
+    "group": 643909,
+    "parent": 643909,
+    "state": "R"
+  },
+  "retirement_observation_sha256": "75c5ccc0bb8f77c253626deac1841d771636e93c0d1387b30ae60b1b869f2e3a",
+  "launch_receipt_sha256": "efeb8d256f91f9c559ae85ee4f5b35302121bc7e7c059462cf98ef7a85b52f1c",
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "postflight": {
+    "sources_and_artifacts_preserved": true,
+    "reference_stopped": true,
+    "reference_configuration_preserved": true,
+    "gpu_free": true
+  },
+  "prompt_tokens": 131072,
+  "output_limit": 256,
+  "complete_model_qualified": false,
+  "algorithmic_parity_accepted": false,
+  "performance_accepted": false,
+  "timings_usable": false,
+  "raw_evidence_root": "evidence/qwen-path-model-failed-collected-r1/raw",
+  "raw_files_sha256": {
+    "native/command.log": "450b64d5b682a58b0ac57ca203260f93550bdb8ebcd8433341b8fb8f22747fe9",
+    "native/observations.jsonl": "98f1a517415b7b73a4cfebcfbd88f52c7a31cdf100dbf0db55f8e9d8f35e21a1",
+    "native/result.json": "c2c69930a84f7c80b038975851d016e9d03c6c5f7193d6d108ef38e8ca04774e",
+    "native/start.json": "c32bbaf41a799d443eac092b5b2746afad988c76d39003308fa789c47c619e90",
+    "native-cooling.json": "a9c455cf6532df4f793042d130e89c593e18ee503cae77aaa870d653ee7fa0d5",
+    "native.jsonl": "7d027fd394a4132734aa3ec3a1eddfaedcf0c0438cbdf955d7ee8e413e03e71d",
+    "observer-build/command.log": "846452a1a3c254959d00d6509482a95cffd2a0b16b982c2ac62545ae3daf1fad",
+    "observer-build/observations.jsonl": "d9fdde2dd79ff9d74bf530cc46ffbee34bf96b3f31fc168f25f7a9aef428277d",
+    "observer-build/result.json": "29f331f091df8f8e9cee9f21454806f5ab634db9533188e600937a9d0ddd6483",
+    "observer-build/start.json": "27914392961b06f33a89aad0878a7a3600f93979fd1d9d4e5e0a72a75ae38917",
+    "reference-after.json": "49990e3875c076bf294a3e787a7d30c1ef9dd76ce9fd594d98d673cbf66ffe38",
+    "reference-before.json": "49990e3875c076bf294a3e787a7d30c1ef9dd76ce9fd594d98d673cbf66ffe38",
+    "result.json": "9f06b0e8119b712012c9d172ac23658d750d17b19d582abe519ffaeafcaff0a4",
+    "runtime-control/command.log": "74d301a90aeba23df6437f252766303872a1f673a8f7ca603ece135f69c93b7b",
+    "runtime-control/observations.jsonl": "16e54b6e728c32ea3011d04ce2f9ba94ce99c50b4d45ac8e1b1ea8735f63d633",
+    "runtime-control/result.json": "ce41935b3003ee7801387747e6f182eaf0e174c49bf841a2166a9ee5548beb71",
+    "runtime-control/start.json": "07358eb1fe6f4de8771ba3f39ee802ccb87bf2320e3d5f15f0a3191eb609afd1",
+    "runtime-control-cooling.json": "8173105a8433fbea5b979bde6014c2a36f72c5b892505903c730851b77f5bd72",
+    "trace-control/command.log": "adace4e434f2ac8c1cb660f1ce6a4105b79d839606524dff1d7af05fc360cc33",
+    "trace-control/observations.jsonl": "7ab911f2c3f0ff82edb43f6538ca94c1f4a6435b7fdc244bcae3ee8303d55155",
+    "trace-control/result.json": "77ae74221f9bee60b5c3d42a1bf9b8d8d1d0d63f55ac894dff7a6df68c33eee5",
+    "trace-control/start.json": "d452f3436e9f0ef41dbd1a5c67523a0acd3260326d4d24320cbf1b198f580ebc",
+    "trace-control-cooling.json": "e5841c7939c7b7605e2c98b1aa2a518fff37fb76779e15dcebff0f022942db9b"
+  },
+  "failure": "Controller omits creation of the native capture directory. First exclusive diagnostic file creation fails; the capture contract exits90 and retirement remains successful. Corrective attempt must verify absence and create its own new directory."
+}

@@ -1,0 +1,94 @@
+{
+  "started_ns": 1791157080567869581,
+  "supervisor": {
+    "pid": 3359924,
+    "start_ticks": 85362932,
+    "group": 3359923,
+    "parent": 3359923,
+    "state": "R"
+  },
+  "exit_code": 0,
+  "errors": [],
+  "scope": "Immutable evidence, artifact and process-retirement verification only",
+  "postflight": true,
+  "production_model_selection": false,
+  "complete_conversion_accepted": false,
+  "performance_accepted": false,
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "source_files_verified": {
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/801f56ba21ff5eba": 849,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/5d28654e6f10704b": 7,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/a6e9482b97a3a69d": 6,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0eed3d28acf87e90": 1,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/071816ac0e263ea3": 6,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/source": 437
+  },
+  "actual_controls": {
+    "ordinary": {
+      "exit_code": 0,
+      "cases": 154,
+      "passes": 1540,
+      "fields_exact": 22700,
+      "bytes_compared": 3332654480,
+      "command_log_sha256": "0a3eee211e0cdecb08f46841e3d3e9c184265d0d079a34f964403dc012608bfa"
+    },
+    "asan": {
+      "exit_code": 0,
+      "cases": 154,
+      "passes": 1540,
+      "fields_exact": 22700,
+      "bytes_compared": 3332654480,
+      "command_log_sha256": "0a3eee211e0cdecb08f46841e3d3e9c184265d0d079a34f964403dc012608bfa"
+    },
+    "memcheck": {
+      "exit_code": 0,
+      "cases": 154,
+      "passes": 1540,
+      "fields_exact": 22700,
+      "bytes_compared": 3332654480,
+      "command_log_sha256": "0ed4a5f35dfddc114687ecb9e2a272fd66c013b2e24d2a18eaa1eee378d72b94"
+    },
+    "initcheck": {
+      "exit_code": 0,
+      "cases": 154,
+      "passes": 1540,
+      "fields_exact": 22700,
+      "bytes_compared": 3332654480,
+      "command_log_sha256": "0ed4a5f35dfddc114687ecb9e2a272fd66c013b2e24d2a18eaa1eee378d72b94"
+    },
+    "racecheck": {
+      "exit_code": 0,
+      "cases": 154,
+      "passes": 1540,
+      "fields_exact": 22700,
+      "bytes_compared": 3332654480,
+      "command_log_sha256": "c2f0429c51b4a3dac8650370ea0da4fb9dd92dddf55ef6de328735e77d0159b5"
+    },
+    "synccheck": {
+      "exit_code": 0,
+      "cases": 154,
+      "passes": 1540,
+      "fields_exact": 22700,
+      "bytes_compared": 3332654480,
+      "command_log_sha256": "0ed4a5f35dfddc114687ecb9e2a272fd66c013b2e24d2a18eaa1eee378d72b94"
+    }
+  },
+  "preceding_operand_output_pairs_unchanged": 142,
+  "actual_live_slot_cases_exact": 12,
+  "operator_cases_exact": 154,
+  "original_native_raw_pairs_verified": 154,
+  "original_fixture_files_verified": 310,
+  "qualification_sha256": "730d95c1fb70ba79cacc067ff4d2fbab4774f88ce1d5809cfcefd1cefec0214b",
+  "reference_stopped": true,
+  "reference_configuration_preserved": true,
+  "gpu_free": true,
+  "archive_bytes": 1138344999,
+  "archive_sha256": "8cb4e37f4e67e44b2d58377b4ca257de937ba31815b2de8dee3a88d7f94a3d70",
+  "owned_identities_absent": 57,
+  "files_verified": 504,
+  "ended_ns": 1791157082849120386
+}

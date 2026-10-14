@@ -1,0 +1,4 @@
+[1/4] Building C object CMakeFiles/lie_qwen4exp_expert_pack.dir/src/qwen4exp_expert_pack.c.o
+[2/4] Building C object CMakeFiles/test-qwen4exp-expert-pack.dir/tests/test_qwen4exp_expert_pack.c.o
+[3/4] Linking C static library liblie_qwen4exp_expert_pack.a
+[4/4] Linking C executable test-qwen4exp-expert-pack

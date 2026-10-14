@@ -1,0 +1,203 @@
+{
+  "scope": "Read-only metadata predicate rejection only; no GPU/model or benchmark claim",
+  "exit_code": 0,
+  "cases": [
+    {
+      "gate": "model_build",
+      "case": "complete-candidate-accepted",
+      "passed": true
+    },
+    {
+      "gate": "model_source",
+      "case": "complete-candidate-accepted",
+      "passed": true
+    },
+    {
+      "gate": "model_dispatch",
+      "case": "complete-candidate-accepted",
+      "passed": true
+    },
+    {
+      "gate": "performance_source",
+      "case": "complete-candidate-accepted",
+      "passed": true
+    },
+    {
+      "gate": "performance_dispatch",
+      "case": "complete-candidate-accepted",
+      "passed": true
+    },
+    {
+      "gate": "performance_parity",
+      "case": "complete-candidate-accepted",
+      "passed": true
+    },
+    {
+      "gate": "model_build",
+      "case": "old12arms",
+      "passed": true
+    },
+    {
+      "gate": "model_build",
+      "case": "27arms",
+      "passed": true
+    },
+    {
+      "gate": "model_build",
+      "case": "failed",
+      "passed": true
+    },
+    {
+      "gate": "model_build",
+      "case": "wrong-source",
+      "passed": true
+    },
+    {
+      "gate": "model_build",
+      "case": "failed-final-cuda-tool",
+      "passed": true
+    },
+    {
+      "gate": "model_source",
+      "case": "production_files_verified",
+      "passed": true
+    },
+    {
+      "gate": "model_source",
+      "case": "deferred_graph_guards_qualified",
+      "passed": true
+    },
+    {
+      "gate": "model_source",
+      "case": "reactive_runtime_preserved",
+      "passed": true
+    },
+    {
+      "gate": "model_source",
+      "case": "runtime_changes",
+      "passed": true
+    },
+    {
+      "gate": "performance_source",
+      "case": "production_files_verified",
+      "passed": true
+    },
+    {
+      "gate": "performance_source",
+      "case": "deferred_graph_guards_qualified",
+      "passed": true
+    },
+    {
+      "gate": "performance_source",
+      "case": "reactive_runtime_preserved",
+      "passed": true
+    },
+    {
+      "gate": "performance_source",
+      "case": "runtime_changes",
+      "passed": true
+    },
+    {
+      "gate": "model_dispatch",
+      "case": "linear_calls",
+      "passed": true
+    },
+    {
+      "gate": "model_dispatch",
+      "case": "attention_calls",
+      "passed": true
+    },
+    {
+      "gate": "model_dispatch",
+      "case": "incoming_branches",
+      "passed": true
+    },
+    {
+      "gate": "model_dispatch",
+      "case": "no_logits_readouts",
+      "passed": true
+    },
+    {
+      "gate": "model_dispatch",
+      "case": "expected_window_count",
+      "passed": true
+    },
+    {
+      "gate": "model_dispatch",
+      "case": "all_expected_selections",
+      "passed": true
+    },
+    {
+      "gate": "performance_dispatch",
+      "case": "linear_calls",
+      "passed": true
+    },
+    {
+      "gate": "performance_dispatch",
+      "case": "attention_calls",
+      "passed": true
+    },
+    {
+      "gate": "performance_dispatch",
+      "case": "incoming_branches",
+      "passed": true
+    },
+    {
+      "gate": "performance_dispatch",
+      "case": "no_logits_readouts",
+      "passed": true
+    },
+    {
+      "gate": "performance_dispatch",
+      "case": "expected_window_count",
+      "passed": true
+    },
+    {
+      "gate": "performance_dispatch",
+      "case": "all_expected_selections",
+      "passed": true
+    },
+    {
+      "gate": "performance_parity",
+      "case": "fields_compared",
+      "passed": true
+    },
+    {
+      "gate": "performance_parity",
+      "case": "all_fields_exact",
+      "passed": true
+    },
+    {
+      "gate": "performance_parity",
+      "case": "all256_logits_equal",
+      "passed": true
+    },
+    {
+      "gate": "performance_parity",
+      "case": "all256_outputs_equal",
+      "passed": true
+    },
+    {
+      "gate": "performance_parity",
+      "case": "compiled_source_manifest_sha256",
+      "passed": true
+    },
+    {
+      "gate": "performance_parity",
+      "case": "native_executable_sha256",
+      "passed": true
+    },
+    {
+      "gate": "performance_parity",
+      "case": "write_norm_submissions",
+      "passed": true
+    },
+    {
+      "gate": "performance_parity",
+      "case": "upmix_submissions",
+      "passed": true
+    }
+  ],
+  "case_count": 39,
+  "ended_ns": 1791145538560608538
+}

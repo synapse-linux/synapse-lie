@@ -1,0 +1,6 @@
+{
+  "exit_code": 1,
+  "scope": "Evidence packaging only; completed CPU test results are unchanged",
+  "error": "Packaging expected an older CTest summary string; actual summary is 100% tests passed out of 3",
+  "correction": "Verify each of the three named Passed records and no failed result"
+}

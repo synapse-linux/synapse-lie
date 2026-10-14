@@ -2,6 +2,7 @@
 #include "core_input.h"
 #include "lie/text.h"
 #include "lie/tool_arguments.h"
+#include "schema_text_policy.h"
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
@@ -42,11 +43,17 @@ static const char *string(arena *a, const char *s, bool required) {
     if (required && !n) { a->valid=false;return NULL; }
     return span(a,s,n);
 }
+static const char *schema_text(arena *a, const char *s, bool required) {
+    const char *copy = string(a, s, required);
+    if (a->valid && s && lie_schema_text_has_nul(s, strlen(s)))
+        a->valid = false;
+    return copy;
+}
 static bool generation_valid(const lie_generation_options *o) {
   return o->abi_version == LIE_GENERATION_ABI &&
-         o->struct_bytes == sizeof(*o) && isfinite(o->temperature) &&
+         o->struct_bytes == sizeof(*o) && lie_penalty_options_valid(&o->penalties) && isfinite(o->temperature) &&
          o->temperature >= 0 && o->temperature <= 2 && isfinite(o->top_p) &&
-         o->top_p > 0 && o->top_p <= 1 && o->top_k >= 0 &&
+         o->top_p >= 0 && o->top_p <= 1 && o->top_k >= 0 &&
          isfinite(o->min_p) && o->min_p >= 0 && o->min_p <= 1 &&
          isfinite(o->frequency_penalty) &&
          o->frequency_penalty >= -2 && o->frequency_penalty <= 2 &&
@@ -73,7 +80,7 @@ static bool layout(const lie_core_request *r, lie_core_request *out, arena *a) {
   }
   out->generation.logit_bias = r->generation.logit_bias_count ? bias : NULL;
   out->schema_json =
-      string(a, r->schema_json, r->format == LIE_FORMAT_JSON_SCHEMA);
+      schema_text(a, r->schema_json, r->format == LIE_FORMAT_JSON_SCHEMA);
   for (size_t i = 0; i < r->stop_count; ++i) {
     if (!r->stop[i] || !*r->stop[i] ||
         strnlen(r->stop[i], LIE_STOP_BYTES + 1) > LIE_STOP_BYTES)
@@ -198,7 +205,7 @@ static bool layout(const lie_core_request *r, lie_core_request *out, arena *a) {
     lie_chat_tool tool = t->tools[i];
     tool.name = string(a, tool.name, true);
     tool.description = string(a, tool.description, false);
-    tool.parameters_json = string(a, tool.parameters_json, true);
+    tool.parameters_json = schema_text(a, tool.parameters_json, true);
     tool.definition_json = string(a, tool.definition_json, true);
     if (a->valid && r->named_tool && !strcmp(r->named_tool, t->tools[i].name))
       named = true;

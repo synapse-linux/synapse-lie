@@ -1,0 +1,92 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.q2-eos-f32-attention.v1",
+  "date": "2026-10-10",
+  "scope": "Original Q2 GPU attention diagnostic; no task-quality or performance qualification",
+  "manifest_sha256": "1654000194221f4d365b99b318e1006f35ec68f310a60d17703fe906033d3299",
+  "review_sha256": "4c70335bd6b42cb5e4dbcb1f9ccd425f88e28ce4905acd6189d3b9622ead0671",
+  "actual_window_exit": 0,
+  "actual_review_exit": 0,
+  "physical_inputs": [
+    {
+      "input": {
+        "event": "input",
+        "prompt_tokens": 9765,
+        "split": 9475,
+        "physical_ids_sha256": "c5197028e356caf267da040e894dd1601c3adb6b74344f2d6440a5dd07965a7c",
+        "layers": 48,
+        "width": 2560,
+        "branches": 4
+      },
+      "all_activation_rows_exact": true,
+      "frontiers": [
+        {
+          "event": "frontier",
+          "arm": "full",
+          "full_logits_sha256": "e0b397e54c7125a11e6c84a20bde279ad515b923df0b3705059a67228034dfef",
+          "argmax": 760,
+          "argmax_is_stop": 0,
+          "rows": 96
+        },
+        {
+          "event": "frontier",
+          "arm": "split",
+          "full_logits_sha256": "e0b397e54c7125a11e6c84a20bde279ad515b923df0b3705059a67228034dfef",
+          "argmax": 760,
+          "argmax_is_stop": 0,
+          "rows": 96
+        }
+      ]
+    },
+    {
+      "input": {
+        "event": "input",
+        "prompt_tokens": 9753,
+        "split": 9475,
+        "physical_ids_sha256": "8d9edb841505f9edd7fb50a414913265f69e8e372c80274aa95884bd17bfde1d",
+        "layers": 48,
+        "width": 2560,
+        "branches": 4
+      },
+      "all_activation_rows_exact": true,
+      "frontiers": [
+        {
+          "event": "frontier",
+          "arm": "full",
+          "full_logits_sha256": "736fbf63430ba1b03396b653efb51801d572ac55dabda36936f04f38146357bb",
+          "argmax": 760,
+          "argmax_is_stop": 0,
+          "rows": 96
+        },
+        {
+          "event": "frontier",
+          "arm": "split",
+          "full_logits_sha256": "736fbf63430ba1b03396b653efb51801d572ac55dabda36936f04f38146357bb",
+          "argmax": 760,
+          "argmax_is_stop": 0,
+          "rows": 96
+        }
+      ]
+    }
+  ],
+  "state": {
+    "pairs": 3,
+    "arms_per_pair": 3,
+    "decode_tokens_per_arm": 16,
+    "all_full_logits_and_tokens_exact": true,
+    "stop_events": [],
+    "first_token": 760
+  },
+  "terminal_task_run": false,
+  "eos_masking": false,
+  "gpu_model_forward": true,
+  "numerical_change": "F32 attention Q/softmax/context; F16 KV retained; same scalar decode",
+  "files_verified": 35,
+  "strong_closure_sha256": "51fb5c2ea1ec12e0bffd1036bb650ea6cb2d99d99e2651810596b5a566fcb99b",
+  "release_sha256": "9961f4cb613609afa5d2fd3502ed993d2a470e8d2caf5c0242351b2a8d3195e9",
+  "limitations": [
+    "Only this retained empty-response conversation and both physical tokenizations tested.",
+    "The 16-token continuation starts reasoning, not a complete answer.",
+    "Full HTTP answer, task quality and matched PP/TG cost remain open."
+  ]
+}

@@ -1,0 +1,241 @@
+{
+  "cuda_compiled": false,
+  "definitions": [
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "fa91df9487e4f878ffd0d95f1da6bb93840939e07abc0397b39a2bfca38dbcc6",
+      "needle": "template <typename T>\nstruct function_traits :",
+      "original_sha256": "fa91df9487e4f878ffd0d95f1da6bb93840939e07abc0397b39a2bfca38dbcc6",
+      "path": "aten/src/ATen/detail/FunctionTraits.h"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "5376ce918f14d03bc3fa9d3344b7417ab0e9a2c3ced4ff6d7f766b5454e5ade5",
+      "needle": "template <typename ClassType, typename T>\nstruct function_traits<T ClassType::*>",
+      "original_sha256": "5376ce918f14d03bc3fa9d3344b7417ab0e9a2c3ced4ff6d7f766b5454e5ade5",
+      "path": "aten/src/ATen/detail/FunctionTraits.h"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "1fc389ce1ff98e6dece5cb517b7020b3ae99063a0e53495b8cf1ddaa31dc77f8",
+      "needle": "template <typename ClassType, typename ReturnType, typename... Args>\nstruct function_traits<ReturnType(ClassType::*)(Args...) const>",
+      "original_sha256": "1fc389ce1ff98e6dece5cb517b7020b3ae99063a0e53495b8cf1ddaa31dc77f8",
+      "path": "aten/src/ATen/detail/FunctionTraits.h"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "bf188c75f003152baaea153a38b071e8b0b277732e5cdea2eb0b3d1b19ed3c01",
+      "needle": "template <typename T>\nstruct function_traits<T&>",
+      "original_sha256": "bf188c75f003152baaea153a38b071e8b0b277732e5cdea2eb0b3d1b19ed3c01",
+      "path": "aten/src/ATen/detail/FunctionTraits.h"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "fb446b0f0ff649e45580b808e0c7d595e0d99433da5e972ba9109afb1e42198c",
+      "needle": "template <typename T>\nstruct function_traits<T*>",
+      "original_sha256": "fb446b0f0ff649e45580b808e0c7d595e0d99433da5e972ba9109afb1e42198c",
+      "path": "aten/src/ATen/detail/FunctionTraits.h"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "b3b230544149451f9327ac0f7a738ec49b6666dd10ef8dab85bfacaf6531f1eb",
+      "needle": "template <typename ReturnType, typename... Args>\nstruct function_traits<ReturnType(Args...)>",
+      "original_sha256": "b3b230544149451f9327ac0f7a738ec49b6666dd10ef8dab85bfacaf6531f1eb",
+      "path": "aten/src/ATen/detail/FunctionTraits.h"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "ec3f1f8628b713bc68409a0a98a0e4ab690719de710b2b6d36e21bbb4f35c0e9",
+      "needle": "template <typename T>\nstruct binary_function_traits",
+      "original_sha256": "ec3f1f8628b713bc68409a0a98a0e4ab690719de710b2b6d36e21bbb4f35c0e9",
+      "path": "aten/src/ATen/detail/FunctionTraits.h"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "27e03761c59c2851d876b7e556b824c500945250c3b61ea403a1bc51e149b031",
+      "needle": "template <typename T>\n__device__ __forceinline__ T WARP_SHFL_DOWN(",
+      "original_sha256": "27e03761c59c2851d876b7e556b824c500945250c3b61ea403a1bc51e149b031",
+      "path": "aten/src/ATen/cuda/DeviceUtils.cuh"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "7f31d06b9875fc68a9ce5ca535ed504a6bdf0b1fc7067b74290c06eea8e28fd8",
+      "needle": "template <typename T>\nstruct LoadImpl",
+      "original_sha256": "7f31d06b9875fc68a9ce5ca535ed504a6bdf0b1fc7067b74290c06eea8e28fd8",
+      "path": "c10/util/Load.h"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "d21a9d0cb5c35b8f7086e95ad7a64651290ee20816d8802a17fd35829be67354",
+      "needle": "template <typename scalar_t>\nC10_HOST_DEVICE constexpr scalar_t load(",
+      "original_sha256": "d21a9d0cb5c35b8f7086e95ad7a64651290ee20816d8802a17fd35829be67354",
+      "path": "c10/util/Load.h"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "4fa28c4443540fb4d08de7ba3c2b873dc3183e884366686c533686b35794de47",
+      "needle": "template <typename T, std::enable_if_t<std::is_floating_point_v<T>, int> = 0>\ninline C10_HOST_DEVICE bool _isnan(",
+      "original_sha256": "4fa28c4443540fb4d08de7ba3c2b873dc3183e884366686c533686b35794de47",
+      "path": "aten/src/ATen/NumericUtils.h"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "f8da6b17a31962de6cb4246a01be6aa2ff67c04fda06992f729de57670245872",
+      "needle": "template <typename Value>\nstruct DivMod",
+      "original_sha256": "f8da6b17a31962de6cb4246a01be6aa2ff67c04fda06992f729de57670245872",
+      "path": "aten/src/ATen/cuda/detail/IntegerDivider.cuh"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "a63416ddaa997a4a5be8ce4c28b8a285851669d773417d50ec3f0103fc2462b8",
+      "needle": "template <typename Value>\nstruct IntDivider",
+      "original_sha256": "a63416ddaa997a4a5be8ce4c28b8a285851669d773417d50ec3f0103fc2462b8",
+      "path": "aten/src/ATen/cuda/detail/IntegerDivider.cuh"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "dd1ec63e69ecd2eb0c2bf8bd30af09529fc3d1a4121ca20218d342c93ffa056e",
+      "needle": "template <>\nstruct IntDivider<unsigned int>",
+      "original_sha256": "dd1ec63e69ecd2eb0c2bf8bd30af09529fc3d1a4121ca20218d342c93ffa056e",
+      "path": "aten/src/ATen/cuda/detail/IntegerDivider.cuh"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "4c1b8595a01367e21026a994aad4d8990f12d2bdb1faf3580600cc6cc626cc8c",
+      "needle": "template <int NARGS, typename index_t = uint32_t, bool signed_strides = false>\nstruct OffsetCalculator",
+      "original_sha256": "4c1b8595a01367e21026a994aad4d8990f12d2bdb1faf3580600cc6cc626cc8c",
+      "path": "aten/src/ATen/cuda/detail/OffsetCalculator.cuh"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "356103148481c247d28c32cd587fa36df7769118dfbaadd588a0d899e4c0e85f",
+      "needle": "template<typename scalar_t, int vec_size>\nstruct alignas(sizeof(scalar_t) * vec_size) aligned_vector",
+      "original_sha256": "356103148481c247d28c32cd587fa36df7769118dfbaadd588a0d899e4c0e85f",
+      "path": "aten/src/ATen/native/cuda/MemoryAccess.cuh"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "c3e0d1ae44e6a1e4ae3c9719af9a03bcba004a6cce3518bc1935a00ca38dc1f3",
+      "needle": "template <int vec_size, typename scalar_t>\n__device__ aligned_vector<scalar_t, vec_size> load_vector(",
+      "original_sha256": "c3e0d1ae44e6a1e4ae3c9719af9a03bcba004a6cce3518bc1935a00ca38dc1f3",
+      "path": "aten/src/ATen/native/cuda/MemoryAccess.cuh"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "5550251cf537902b152b25eb986a50dc49ea49b5eaaca092344bd4c3e82344ed",
+      "needle": "template <typename scalar_t>\nstruct GreaterOrNan",
+      "original_sha256": "5550251cf537902b152b25eb986a50dc49ea49b5eaaca092344bd4c3e82344ed",
+      "path": "aten/src/ATen/native/SharedReduceOps.h"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "50786d2f80a3ccdb6445b69e52f2fef26a35ef4434c961f386c65007dbf86a72",
+      "needle": "template <typename comp_t>\nstruct MinMaxReductionOps",
+      "original_sha256": "50786d2f80a3ccdb6445b69e52f2fef26a35ef4434c961f386c65007dbf86a72",
+      "path": "aten/src/ATen/native/SharedReduceOps.h"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "d5ee5ff91bb722ef9dcbd13b789a92eb64a406a3c0970bf4f8ece93ba2fb76a1",
+      "needle": "template <typename comp_t>\nstruct ArgReductionOps",
+      "original_sha256": "d5ee5ff91bb722ef9dcbd13b789a92eb64a406a3c0970bf4f8ece93ba2fb76a1",
+      "path": "aten/src/ATen/native/SharedReduceOps.h"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "3c0cfeda2dd3d42bdf5d8f0510129cdcc504ad65a1d68085191bf88e98a9bfe4",
+      "needle": "template <typename scalar_t>\nstruct ArgMaxOps",
+      "original_sha256": "3c0cfeda2dd3d42bdf5d8f0510129cdcc504ad65a1d68085191bf88e98a9bfe4",
+      "path": "aten/src/ATen/native/SharedReduceOps.h"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "db53fc955b23628d3a7c65699a2e009bad80fa64d75cdc925ac3d75c9b00f6ab",
+      "needle": "template <typename scalar_t>\nstruct MaxOps",
+      "original_sha256": "db53fc955b23628d3a7c65699a2e009bad80fa64d75cdc925ac3d75c9b00f6ab",
+      "path": "aten/src/ATen/native/SharedReduceOps.h"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "2ed77a7e99f656e5b8d396954cfcdb568519b1a9826595961de78b22386c0375",
+      "needle": "template <typename acc_t>\nstruct MaxNanFunctor",
+      "original_sha256": "2ed77a7e99f656e5b8d396954cfcdb568519b1a9826595961de78b22386c0375",
+      "path": "aten/src/ATen/native/cuda/ReduceMaxValuesKernel.cu"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "c9cfddfa61aa711e1eeed405d8b191d3c6a5946acb49dd38030cfdf71738be09",
+      "needle": "static inline int64_t div_up(",
+      "original_sha256": "c9cfddfa61aa711e1eeed405d8b191d3c6a5946acb49dd38030cfdf71738be09",
+      "path": "aten/src/ATen/native/cuda/Reduce.cuh"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "7ba1aa559940ed52ff93b5993284cefa5ce786a75c44fa920386537ef230d17d",
+      "needle": "static inline int last_pow2(",
+      "original_sha256": "7ba1aa559940ed52ff93b5993284cefa5ce786a75c44fa920386537ef230d17d",
+      "path": "aten/src/ATen/native/cuda/Reduce.cuh"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "3231b36eb2d369e1ada8757643e448e25bed4df52b5790c999d1426fc6a79b98",
+      "needle": "C10_HOST_DEVICE static void reduce_fraction(",
+      "original_sha256": "3231b36eb2d369e1ada8757643e448e25bed4df52b5790c999d1426fc6a79b98",
+      "path": "aten/src/ATen/native/cuda/Reduce.cuh"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "ca4161e344bcd9db85fb407cf57fa7b644cbc842ec825746220382a7825d7d31",
+      "needle": "template <typename T>\nstruct mnt_wrapper",
+      "original_sha256": "ca4161e344bcd9db85fb407cf57fa7b644cbc842ec825746220382a7825d7d31",
+      "path": "aten/src/ATen/native/cuda/Reduce.cuh"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "0c8b662abb3b7698cc530aaf7ef107a90e503e80cdc1454c78cb98fa5159ac8a",
+      "needle": "struct ReduceConfig {",
+      "original_sha256": "0c8b662abb3b7698cc530aaf7ef107a90e503e80cdc1454c78cb98fa5159ac8a",
+      "path": "aten/src/ATen/native/cuda/Reduce.cuh"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "bf4ca3abe27f830613854084c44026432ad5494eca8412c4852eb1f7b3a35e0d",
+      "needle": "template <typename out_scalar_t, typename func_t>\nstruct func_wrapper_t",
+      "original_sha256": "bf4ca3abe27f830613854084c44026432ad5494eca8412c4852eb1f7b3a35e0d",
+      "path": "aten/src/ATen/native/cuda/Reduce.cuh"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "29945788d333d8e9229823eef6102382adf67883a5763a27270feaf42545e048",
+      "needle": "template <typename scalar_t, typename func_t>\nfunc_wrapper_t<scalar_t, func_t> func_wrapper(",
+      "original_sha256": "29945788d333d8e9229823eef6102382adf67883a5763a27270feaf42545e048",
+      "path": "aten/src/ATen/native/cuda/Reduce.cuh"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "c6bbdf38e35394a2180f749c2946aaa4d69984511ea7b7214d719578663e9438",
+      "needle": "template <typename scalar_t, typename ops_t, typename index_t, typename out_scalar_t=scalar_t, int vt0=4, int input_vec_size=vt0>\nstruct ReduceOp",
+      "original_sha256": "c6bbdf38e35394a2180f749c2946aaa4d69984511ea7b7214d719578663e9438",
+      "path": "aten/src/ATen/native/cuda/Reduce.cuh"
+    },
+    {
+      "kernel_guard_added": true,
+      "materialized_sha256": "5642738a6138d296afed9e123bd8665cb255f2ecc4a5e27db6e56f7801883935",
+      "needle": "template<int nt, int output_vec_size, typename R>\nC10_LAUNCH_BOUNDS_2(nt, 4)",
+      "original_sha256": "277d69bbcd1bd11956f35063ad147c289fd74e2238369ecdf8b33e2a465a3ed8",
+      "path": "aten/src/ATen/native/cuda/Reduce.cuh"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "46df457921f2c1bcd81b89358636c9550c4e9adda889e924e38d0a488d5216ce",
+      "needle": "[] GPU_LAMBDA(acc_t a, acc_t b) -> acc_t ",
+      "original_sha256": "46df457921f2c1bcd81b89358636c9550c4e9adda889e924e38d0a488d5216ce",
+      "path": "aten/src/ATen/native/cuda/ReduceSumProdKernel.cu"
+    }
+  ],
+  "gpu_arithmetic_tested": false,
+  "header_sha256": "08c3f67a1c08e496189cbce6819004a37995bf71e4308db6ac824baffddcd1ea",
+  "schema": 1,
+  "upstream_commit": "9186a08b2c12b534aa935ca92e3f94834939c06a",
+  "whole_algorithm_parity": false
+}

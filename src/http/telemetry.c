@@ -213,6 +213,10 @@ static json_object *prefix_cache_json(const lie_prefix_cache_info *i,const lie_s
 /* Only the core owns timing and rate arithmetic. Wall time here throttles
  * printing; it never contributes to a throughput numerator or denominator. */
 static void publish_throughput(lie_http_telemetry_view *s, const lie_throughput_info *info, bool force) {
+    (void)lie_gauge_set(s->metrics,s->telemetry->preparation_scope,
+                        info->prefill.scope==LIE_TIMING_PREPARED_PHASES);
+    (void)lie_gauge_set(s->metrics,s->telemetry->preparation_active,
+                        info->prefill.active);
     const lie_phase_throughput *phase[]={&info->prefill,&info->decode};
     const lie_phase_throughput *seen[]={&s->telemetry->throughput_seen.prefill,&s->telemetry->throughput_seen.decode};
     uint64_t now=s->telemetry->debug_timings?lie_monotonic_ns():0;
@@ -240,7 +244,9 @@ static void publish_throughput(lie_http_telemetry_view *s, const lie_throughput_
                 (unsigned long long)p->calls,(double)p->duration_ns/1e9,(unsigned long long)p->failed_calls);
             if(!n)printf(" | cached %llu%s",(unsigned long long)info->cached_tokens,
                 info->cache_count_valid?"":" (invalid count)");
-            puts(" | executor time; avg since core creation");
+            if(p->scope==LIE_TIMING_PREPARED_PHASES)
+                printf(" | preparation + prefill interval union | active %u; avg since core creation\n",p->active);
+            else puts(" | executor time; avg since core creation");
             s->telemetry->debug_calls[n]=p->calls;printed=true;
         }
     }
@@ -251,9 +257,68 @@ static bool read_throughput(lie_http_telemetry_view *s,lie_throughput_info *info
     lie_throughput_info_init(info);
     return s->worker&&lie_core_throughput_snapshot(s->worker,info,NULL)==LIE_OK;
 }
+static void publish_preparation(lie_http_telemetry_view *s,
+                                const lie_preparation_info *info, bool force) {
+    lie_http_telemetry_state *state = s->telemetry;
+    (void)lie_gauge_set(s->metrics,state->preparation_available,info->available);
+    (void)lie_gauge_set(s->metrics,state->preparation_valid,
+                        info->available&&info->timing_valid);
+    (void)lie_gauge_set(s->metrics,state->preparation_io,info->io_outstanding);
+    (void)lie_gauge_set(s->metrics,state->preparation_tickets,info->tickets);
+    const lie_preparation_info *old=&state->preparation_seen;
+    uint64_t bytes[]={info->prepared_bytes,info->consumed_bytes,
+                      info->discarded_bytes,info->read_bytes};
+    uint64_t seen[]={old->prepared_bytes,old->consumed_bytes,
+                     old->discarded_bytes,old->read_bytes};
+    uint64_t memory[]={info->owned_bytes,info->staged_bytes,
+                       info->reader_owned_bytes,info->reader_output_bytes};
+    for(unsigned k=0;k<4;++k){
+        if(bytes[k]>seen[k])
+            (void)lie_counter_add(s->metrics,state->preparation_bytes[k],
+                                  (double)(bytes[k]-seen[k]));
+        (void)lie_gauge_set(s->metrics,state->preparation_memory[k],
+                            (double)memory[k]);
+    }
+    if(info->observed_wait_ns>old->observed_wait_ns)
+        (void)lie_counter_add(s->metrics,state->preparation_wait,
+            (double)(info->observed_wait_ns-old->observed_wait_ns)/1e9);
+    uint64_t now=(state->debug_timings||state->debug_pipeline)?lie_monotonic_ns():0;
+    if(info->available&&(state->debug_timings||state->debug_pipeline)&&
+       (info->submitted!=old->submitted||info->io_outstanding!=old->io_outstanding||force)&&
+       (force||!state->preparation_last_ns||now-state->preparation_last_ns>=UINT64_C(1000000000))){
+        printf("LIE preparation: reads pending %u | tickets %u | prepared %llu B | consumed %llu B | discarded %llu B | observed read wait sum %.6f s | plan/stage/reader memory %llu/%llu/%llu B | %s; wait includes owner delay and may overlap compute\n",
+            info->io_outstanding,info->tickets,(unsigned long long)info->prepared_bytes,
+            (unsigned long long)info->consumed_bytes,(unsigned long long)info->discarded_bytes,
+            (double)info->observed_wait_ns/1e9,(unsigned long long)info->owned_bytes,
+            (unsigned long long)info->staged_bytes,(unsigned long long)info->reader_owned_bytes,
+            info->timing_valid?"valid":"invalid counters");
+        state->preparation_last_ns=now;fflush(stdout);
+    }
+    state->preparation_seen=*info;
+}
+static json_object *preparation_json(const lie_preparation_info *info) {
+    json_object *j=json_object_new_object();
+    json_object_object_add(j,"available",json_object_new_boolean(info->available));
+    json_object_object_add(j,"timing_valid",json_object_new_boolean(info->available&&info->timing_valid));
+    json_object_object_add(j,"wait_scope",json_object_new_string("sum_submit_to_completion_observed; includes_owner_delay; overlaps_compute"));
+    json_object_object_add(j,"memory_scope",json_object_new_string("plan+stage+reader allocations; reader_output borrows stage; excludes stacks and allocator/driver overhead"));
+#define PREPARATION_FIELD(name) json_object_object_add(j,#name,json_object_new_uint64(info->name))
+    PREPARATION_FIELD(tickets);PREPARATION_FIELD(io_outstanding);PREPARATION_FIELD(owned_bytes);
+    PREPARATION_FIELD(peak_owned_bytes);PREPARATION_FIELD(staged_bytes);PREPARATION_FIELD(peak_staged_bytes);
+    PREPARATION_FIELD(reader_owned_bytes);PREPARATION_FIELD(reader_output_bytes);
+    PREPARATION_FIELD(submitted);PREPARATION_FIELD(bound);PREPARATION_FIELD(consumed);PREPARATION_FIELD(discarded);
+    PREPARATION_FIELD(io_failures);PREPARATION_FIELD(prepared_bytes);PREPARATION_FIELD(consumed_bytes);
+    PREPARATION_FIELD(discarded_bytes);PREPARATION_FIELD(observed_wait_ns);
+    PREPARATION_FIELD(read_calls);PREPARATION_FIELD(read_bytes);PREPARATION_FIELD(cache_hits);
+#undef PREPARATION_FIELD
+    return j;
+}
 void lie_http_update_throughput_view(lie_http_telemetry_view *s,bool force){
     lie_throughput_info info;
     if(read_throughput(s,&info))publish_throughput(s,&info,force);
+    lie_preparation_info preparation;lie_preparation_info_init(&preparation);
+    if(s->worker&&lie_core_preparation_snapshot(s->worker,&preparation,NULL)==LIE_OK)
+        publish_preparation(s,&preparation,force);
     lie_loop_info loops;lie_loop_info_init(&loops);
     if(s->worker&&lie_core_loop_snapshot(s->worker,&loops,NULL)==LIE_OK)publish_loops(s,&loops);
     lie_completion_info completions;lie_completion_info_init(&completions);
@@ -270,8 +335,11 @@ static json_object *phase_throughput_json(const lie_phase_throughput *p){
 #define PHASE_FIELD(name) json_object_object_add(j,#name,json_object_new_uint64(p->name))
     PHASE_FIELD(calls);PHASE_FIELD(tokens);PHASE_FIELD(duration_ns);PHASE_FIELD(failed_calls);
     PHASE_FIELD(chunk_calls);PHASE_FIELD(chunk_tokens);PHASE_FIELD(chunk_ns);
+    PHASE_FIELD(active);
 #undef PHASE_FIELD
     json_object_object_add(j,"valid",json_object_new_boolean(p->valid));
+    json_object_object_add(j,"scope",json_object_new_string(
+        p->scope==LIE_TIMING_PREPARED_PHASES?"prepared_phase_union":"completed_executor_calls"));
     double rate;
     json_object_object_add(j,"instant_tokens_per_second",lie_throughput_rate(p,true,&rate)?json_object_new_double(rate):NULL);
     json_object_object_add(j,"mean_tokens_per_second",lie_throughput_rate(p,false,&rate)?json_object_new_double(rate):NULL);
@@ -279,7 +347,8 @@ static json_object *phase_throughput_json(const lie_phase_throughput *p){
 }
 static json_object *throughput_json(const lie_throughput_info *info){
     json_object *j=json_object_new_object();
-    json_object_object_add(j,"scope",json_object_new_string("completed_executor_calls"));
+    json_object_object_add(j,"scope",json_object_new_string(
+        info->prefill.scope==LIE_TIMING_PREPARED_PHASES?"per_phase":"completed_executor_calls"));
     json_object_object_add(j,"mean_scope",json_object_new_string("core_lifetime"));
     json_object_object_add(j,"instant_scope",json_object_new_string("current_one_second_service_chunk"));
     json_object_object_add(j,"prefill",phase_throughput_json(&info->prefill));
@@ -292,13 +361,13 @@ static const char *completion_finish(lie_job_finish f){
     const char *names[]={"none","stop","length","cancel","invalid","backend"};
     return f>=LIE_FINISH_NONE&&f<=LIE_FINISH_BACKEND?names[f]:"unknown";
 }
-static void completion_counts(const lie_completion_info *i,uint64_t v[5]){
+static void completion_counts(const lie_completion_info *i,uint64_t v[6]){
     v[0]=i->empty_open;v[1]=i->empty_closed;v[2]=i->empty_no_reasoning;
-    v[3]=i->stop_token_known;v[4]=i->stop_token_unknown;
+    v[3]=i->stop_token_known;v[4]=i->stop_token_unknown;v[5]=i->whitespace_only;
 }
 static void publish_completions(lie_http_telemetry_view *s,const lie_completion_info *i){
-    uint64_t v[5],old[5];completion_counts(i,v);completion_counts(&s->telemetry->completions_seen,old);
-    for(unsigned k=0;k<5;++k)if(v[k]>old[k])
+    uint64_t v[6],old[6];completion_counts(i,v);completion_counts(&s->telemetry->completions_seen,old);
+    for(unsigned k=0;k<6;++k)if(v[k]>old[k])
         (void)lie_counter_add(s->metrics,s->telemetry->completion_counters[k],(double)(v[k]-old[k]));
     if(s->telemetry->debug_completions&&i->retired_jobs!=s->telemetry->completions_seen.retired_jobs){
         const lie_job_completion_info *r=&i->last;char token[32]="unavailable";
@@ -306,15 +375,16 @@ static void publish_completions(lie_http_telemetry_view *s,const lie_completion_
         printf("LIE completion: job %llu | finish %s | output %u | reasoning %u (%s) | close marker %s | pending close bytes %u | answer %s | stop string %s | terminal token %s | retired total %llu; latest snapshot\n",
             (unsigned long long)r->job_id,completion_finish(r->finish),r->output_tokens,r->reasoning_tokens,
             r->reasoning_open?"open":r->thinking?"closed":"disabled",r->close_seen?"seen":"not seen",
-            r->pending_close_bytes,r->has_answer?"present":"empty",r->stop_string?"matched":"none",token,
+            r->pending_close_bytes,r->answer_whitespace_only?"whitespace-only":r->has_answer?"present":"empty",
+            r->stop_string?"matched":"none",token,
             (unsigned long long)i->retired_jobs);fflush(stdout);
     }
     s->telemetry->completions_seen=*i;
 }
 static json_object *completions_json(const lie_completion_info *i){
-    json_object *j=json_object_new_object();uint64_t values[5];completion_counts(i,values);
+    json_object *j=json_object_new_object();uint64_t values[6];completion_counts(i,values);
     json_object_object_add(j,"retired_jobs",json_object_new_uint64(i->retired_jobs));
-    for(unsigned k=0;k<5;++k)json_object_object_add(j,lie_http_completion_kinds[k],json_object_new_uint64(values[k]));
+    for(unsigned k=0;k<6;++k)json_object_object_add(j,lie_http_completion_kinds[k],json_object_new_uint64(values[k]));
     json_object *last=NULL;
     if(i->last.retired){
         const lie_job_completion_info *r=&i->last;last=json_object_new_object();
@@ -324,6 +394,7 @@ static json_object *completions_json(const lie_completion_info *i){
 #undef COMPLETE_UINT
 #define COMPLETE_BOOL(name) json_object_object_add(last,#name,json_object_new_boolean(r->name))
         COMPLETE_BOOL(thinking);COMPLETE_BOOL(reasoning_open);COMPLETE_BOOL(close_seen);COMPLETE_BOOL(has_answer);COMPLETE_BOOL(stop_string);
+        COMPLETE_BOOL(answer_whitespace_only);
 #undef COMPLETE_BOOL
         json_object_object_add(last,"terminal_token",r->terminal_token>=0?json_object_new_int(r->terminal_token):NULL);
     }
@@ -513,6 +584,11 @@ char *lie_http_llm_json_view(lie_http_telemetry_view *s) {
     if(s->worker&&lie_core_completion_snapshot(s->worker,&completions,NULL)==LIE_OK){
         publish_completions(s,&completions);json_object_object_add(j,"completions",completions_json(&completions));
     }else json_object_object_add(j,"completions",NULL);
+    lie_preparation_info preparation;lie_preparation_info_init(&preparation);
+    if(s->worker&&lie_core_preparation_snapshot(s->worker,&preparation,NULL)==LIE_OK){
+        publish_preparation(s,&preparation,false);
+        json_object_object_add(j,"preparation",preparation_json(&preparation));
+    }else json_object_object_add(j,"preparation",NULL);
     const char *unknown[]={"memory","speculation","latency"};
     for (size_t i=0;i<sizeof(unknown)/sizeof(*unknown);++i) json_object_object_add(j,unknown[i],NULL);
     return lie_http_json_text(j);

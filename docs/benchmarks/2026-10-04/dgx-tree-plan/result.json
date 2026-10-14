@@ -1,0 +1,160 @@
+{
+  "scope": "CPU host scheduling metadata only; no model arithmetic, numerical forward, GPU/tree activation, context qualification or performance acceptance",
+  "started_ns": 1791148247765715142,
+  "exit_code": 0,
+  "errors": [],
+  "commands": [
+    {
+      "variant": "gcc",
+      "argv": [
+        "cc",
+        "-std=c17",
+        "-O1",
+        "-g",
+        "-UNDEBUG",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/include",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/src/tree_plan.c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tests/test_tree_plan.c",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/native-tree-plan-local-r2/test-tree-plan-gcc"
+      ],
+      "exit_code": 0
+    },
+    {
+      "variant": "gcc",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/native-tree-plan-local-r2/test-tree-plan-gcc",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/native-tree-plan-local-r2/original-host-plans.bin"
+      ],
+      "exit_code": 0
+    },
+    {
+      "variant": "clang",
+      "argv": [
+        "clang",
+        "-std=c17",
+        "-O1",
+        "-g",
+        "-UNDEBUG",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/include",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/src/tree_plan.c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tests/test_tree_plan.c",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/native-tree-plan-local-r2/test-tree-plan-clang"
+      ],
+      "exit_code": 0
+    },
+    {
+      "variant": "clang",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/native-tree-plan-local-r2/test-tree-plan-clang",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/native-tree-plan-local-r2/original-host-plans.bin"
+      ],
+      "exit_code": 0
+    },
+    {
+      "variant": "asan-ubsan",
+      "argv": [
+        "cc",
+        "-std=c17",
+        "-O1",
+        "-g",
+        "-UNDEBUG",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/include",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/src/tree_plan.c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tests/test_tree_plan.c",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/native-tree-plan-local-r2/test-tree-plan-asan-ubsan"
+      ],
+      "exit_code": 0
+    },
+    {
+      "variant": "asan-ubsan",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/native-tree-plan-local-r2/test-tree-plan-asan-ubsan",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/native-tree-plan-local-r2/original-host-plans.bin"
+      ],
+      "exit_code": 0
+    },
+    {
+      "variant": "private-ctest",
+      "argv": [
+        "cmake",
+        "-S",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/native-tree-plan-local-r2/ctest",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/native-tree-plan-local-r2/ctest-build"
+      ],
+      "exit_code": 0
+    },
+    {
+      "variant": "private-ctest",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/native-tree-plan-local-r2/ctest-build",
+        "--output-on-failure"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "local_leak_detection": false,
+  "production_dispatch_selected": false,
+  "original_engine_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "original_planner_sha256": "84c8cebbadd11fc676ab15757d345ec7db150033e958a37ca2e3db62457264bf",
+  "cases": 2356,
+  "original_valid_cases": 2348,
+  "original_refused_cases": 8,
+  "original_refusal_statuses": {
+    "7": 3,
+    "1": 5
+  },
+  "original_int32_fields": 6293755,
+  "fixture_sha256": "f319417edf49d22d3f5db756893f4e348e71ec60f806e59ac723ae1846a070e0",
+  "fixture_bytes": 33625556,
+  "completed_controls": {
+    "gcc": {
+      "scope": "CPU host metadata only, unchanged original tree planner",
+      "cases": 2356,
+      "valid": 2348,
+      "refused": 8,
+      "int32_fields_exact": 6293755,
+      "gpu_model_qualified": false
+    },
+    "clang": {
+      "scope": "CPU host metadata only, unchanged original tree planner",
+      "cases": 2356,
+      "valid": 2348,
+      "refused": 8,
+      "int32_fields_exact": 6293755,
+      "gpu_model_qualified": false
+    },
+    "asan-ubsan": {
+      "scope": "CPU host metadata only, unchanged original tree planner",
+      "cases": 2356,
+      "valid": 2348,
+      "refused": 8,
+      "int32_fields_exact": 6293755,
+      "gpu_model_qualified": false
+    }
+  },
+  "focused_ctest_suites_passed": 3,
+  "source_sha256": {
+    "include/lie/tree_plan.h": "d4211263b6c91b3210e05d7512bda8493a16e52c9104b723872603e93602552d",
+    "src/tree_plan.c": "643d85ff09a89faf38d42a6efe41ec99e1ddc642ac6b27aa312b03bff56817d8",
+    "tests/test_tree_plan.c": "b45f27b7eb2215fa47388501d85fbaed45d8fb8312b63fabb80c7afb0078d3d5",
+    "tools/tensorfold-v061/check-tree-plan.py": "c405f4fe63e0554173b16e20207cde376b9cc9d4ec6148be0f633df835d8ba1b"
+  },
+  "ended_ns": 1791148254493601714
+}

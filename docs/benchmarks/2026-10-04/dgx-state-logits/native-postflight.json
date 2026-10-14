@@ -1,0 +1,47 @@
+{
+  "started_ns": 1791112182765616174,
+  "supervisor": {
+    "pid": 2401265,
+    "start_ticks": 80873152,
+    "group": 2401264,
+    "parent": 2401264,
+    "state": "R"
+  },
+  "exit_code": 0,
+  "errors": [],
+  "scope": "Immutable evidence, artifact and process-retirement verification only",
+  "postflight": true,
+  "arm": "native",
+  "performance_accepted": false,
+  "conversion_one_to_one_accepted": false,
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "campaign_exit_code": 0,
+  "all_fields_exact": true,
+  "reference_stopped": true,
+  "reference_configuration_preserved": true,
+  "gpu_free": true,
+  "sources_verified": {
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0b18639916552b9d": 3,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/801f56ba21ff5eba": 849,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/778331e9dac2154e": 1,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-router-qualification-r1/source": 391
+  },
+  "qualified_artifacts_sha256": {
+    "synapse-lie-bench": "63298ec25a50ee80f90205023fe075eaaf8ac48405aff1e7378792ad5a1c5b00",
+    "test-cuda-forward-capture": "91bce9bf429726f919435f15cedef96330f58f2293dd745d2da71977ef3403ab",
+    "test-cuda-layer-guards": "695f4948684daf8b82ee15915e5cf2a2251db4db740841218dfdfdafb170e1be",
+    "test-cuda-qsa-score": "4c9cd58900e252763d146d25305a73ed01201b607154b2ac4c7b27d9f83cab35",
+    "test-cuda-moe": "6ce1dfc0566cc9d66acd7931a42278820b7a2739388c1a996461f29491710d6d"
+  },
+  "observer_executable_sha256": "89af510b6d32c3e2cd6a7f1736cc24383e9fecac349c92818e67d78f6f8188c6",
+  "activation_files_verified": 1352,
+  "archive_sha256": "b0782b02c93023d97a4718784bf2860d0b0c18e6f46396a20705284d7bdbe228",
+  "archive_bytes": 2272232279,
+  "owned_identities_absent": 5,
+  "files_verified": 827,
+  "ended_ns": 1791112187511094771
+}

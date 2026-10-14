@@ -1,0 +1,129 @@
+{
+  "actual_callers": "Existing private chunk_row serves serial storage and multi; legacy standalone also uses the same body with its packed order",
+  "aggregate_numerical_spdx": "MIT AND Apache-2.0",
+  "base_commit": "ef68d536d0bd4edb1a0af4a28b24ffa4bd72d660",
+  "compiled": false,
+  "configuration_build_preparation_sanitizer_sdk_gpu_model_remote_execution": false,
+  "contract": "docs/CUDA-ATTENTION-MATRIX-SOURCE.md",
+  "current_bf16": {
+    "k": "Complete sixteen pairs of uint2 B fragments retained before shared reuse",
+    "operand_order": "kWidth2",
+    "p": "Complete four uint4 fragments using ldmatrix.x4 before PV",
+    "p_store": "stmatrix.x4 after existing RN BF16 probability conversion",
+    "q": "Complete sixteen uint4 fragments using ldmatrix.x4 before QK",
+    "shared_layout": "vec8/perPhase1/maxPhase8",
+    "v_load": "Complete sixteen uint4 fragments using ldmatrix.x4.trans before PV; x/y then z/w feed ordered K16 steps",
+    "v_preparation": "Global load before QK into the existing cache shared tile"
+  },
+  "fault_change": "Existing V nonfinite barrier now precedes QK; failed candidates still cannot publish",
+  "historical_original_compiler_text_read_only": [
+    {
+      "bytes": 45393,
+      "path": "evidence/attention-multi-compiler-read-r3/_chunks_multi.ttgir",
+      "sha256": "5ac3c2a3b8fbbbe2331a4948dc37c80ecd11cd5bf51821cb5015bdcf7110bc21"
+    },
+    {
+      "bytes": 77777,
+      "path": "evidence/attention-multi-compiler-read-r3/_chunks_multi.ptx",
+      "sha256": "862dee40622abb1d8dd848754a1995d225103ae5f2c9d1bbc5a3905d9ffe34df"
+    },
+    {
+      "bytes": 1101,
+      "path": "evidence/attention-multi-compiler-read-r3/_chunks_multi.json",
+      "sha256": "1fccbc5befe479cf9284a41535a6290c2961073b4d50c7e31fbac0670047a567"
+    },
+    {
+      "bytes": 47185,
+      "path": "evidence/dgx-attention-r1/AXC4AAMQ6EVOFB5GFHKRAPMOYVVQT2DLBLUTH3KFFUTB5UXGCEFQ/_chunks.ttgir",
+      "sha256": "ba7d852c873a97ddc7e2e3cc796d3ca32ba605674229e9874188eebf0d26aa0c"
+    },
+    {
+      "bytes": 203117,
+      "path": "evidence/dgx-attention-r1/AXC4AAMQ6EVOFB5GFHKRAPMOYVVQT2DLBLUTH3KFFUTB5UXGCEFQ/_chunks.ptx",
+      "sha256": "ac2636dd8f8ec17b9b0fa8f7552bab5e798dbc4c49b6cb8f262791129674a017"
+    },
+    {
+      "bytes": 1095,
+      "path": "evidence/dgx-attention-r1/AXC4AAMQ6EVOFB5GFHKRAPMOYVVQT2DLBLUTH3KFFUTB5UXGCEFQ/_chunks.json",
+      "sha256": "7d4bc3b1118ac302ecc14c7ab2e6a6169d318874788563764c411489279a8a79"
+    }
+  ],
+  "historical_original_multi_metadata": {
+    "architecture": 121,
+    "fp_fusion": true,
+    "not_current_native_compilation_or_installed_sdk_acceptance": true,
+    "reflect_ftz": true,
+    "shared": 43008,
+    "stages": 1,
+    "triton_version": "3.7.1",
+    "warps": 4
+  },
+  "historical_qualification_receipts_modified": false,
+  "historical_reference_scope": {
+    "current_multi_bf16": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+    "current_serial_generated_specialization_accepted": false,
+    "initial_mit_kv8": "191188075bca56a7c71074a79375eb4c1cb22e1c",
+    "new_artifact_generation_or_execution": false
+  },
+  "initial_mit_port_commit": "191188075bca56a7c71074a79375eb4c1cb22e1c",
+  "kind": "manual_source_derivation_not_qualification",
+  "kv8_and_legacy": {
+    "k": "Same B pairs retained completely before shared reuse",
+    "operand_order": "Existing packed kWidth4",
+    "q_and_p": "Same preceding A pairs prepared as complete matrix fragments",
+    "v": "Same packed B pairs retained before QK; native shared staging remains distinct from original KV8 direct-register producer"
+  },
+  "licenses": [
+    "third_party/TensorFold-LICENSE",
+    "third_party/tensorfold-v061-path/LICENSE"
+  ],
+  "new_shared_reuse_barrier": "All warps retire K shared reads before V overwrites existing tile",
+  "notice": "third_party/tensorfold-v061-path/NOTICE",
+  "original": {
+    "bytes": 20842,
+    "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/attention.py",
+    "sha256": "ab41744715725efb604a95be94c02ed5699e3dcb0148e5c1909ec8db1fa84692"
+  },
+  "owned_hosts_tb_remote_handles_waiters_reservations_future_grants": "NONE",
+  "performance_accepted": false,
+  "preserved": [
+    "Cache IDs, masks, F16 scales, midpoint quant8 conversion and BF16 bits",
+    "Outer K16 and inner N8 QK/PV MMA and accumulator order",
+    "Score scale, F32 softmax, probability BF16 boundary, partials, merge and output",
+    "Chunk512/tile64, four warps and existing grids",
+    "Existing shared array declarations and sizes",
+    "Public ABI, persisted State, streams/events, memory ownership and HOST/GPU workers",
+    "C17 reactive scheduling, resource and completion ownership"
+  ],
+  "public_abi_layout_changed": false,
+  "reactive_ownership_host_gpu_workers_changed": false,
+  "remaining_source_and_acceptance_differences": [
+    "Native K shared staging versus original direct/register conversion",
+    "Native KV8 V shared staging versus original direct dequantized register producer",
+    "Exact global vectorization, shared stores/barriers, matrix addresses/register packing and generated schedule",
+    "Extended register lifetimes, spills/local storage and occupancy require actual compiler/resource acceptance",
+    "Current original serial generated specialization and installed compiler math/FTZ",
+    "Whole-model intermediate/token parity and repeated matched prefill/decode performance"
+  ],
+  "schema": 1,
+  "separate_mtp_vision_fork_integration_changed_or_accepted": false,
+  "shared_source_array_bytes": {
+    "compiled_allocation_accepted": false,
+    "kv": 32768,
+    "m_denominator_alpha": 192,
+    "probability": 2048,
+    "q": 8192,
+    "reduction": 256,
+    "sum": 43456,
+    "unchanged_from_base": true
+  },
+  "source_commit": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "target": {
+    "bytes": 35877,
+    "path": "kernels/cuda/attention.cu",
+    "sha256": "dc3b4cb700b406d458774f11fc7c2b30df6df3cd00083f17f1a35786e282e096"
+  },
+  "tested": false,
+  "tests_deferred_by_explicit_owner_instruction": true,
+  "whole_engine_algorithmic_parity_accepted": false
+}

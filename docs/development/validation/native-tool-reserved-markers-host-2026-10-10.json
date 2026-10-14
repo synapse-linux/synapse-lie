@@ -1,0 +1,288 @@
+{
+  "schema": "synapse-lie.host-qualification.v1",
+  "classification": "HOST_NOT_INFERENCE",
+  "scope": "native-tool-reserved-marker-parser-alignment",
+  "created_at_utc": "2026-10-10T12:29:56.148784+00:00",
+  "host": "cachyos-x8664",
+  "branch": "feature/sampling-penalties",
+  "base_commit": "83338ad01e9454c62d6ee8039ea75c4c7b5bd204",
+  "source_file_sha256": {
+    "include/lie/grammar_lexeme.h": "30d17a32303363fd308c92bbd5bdc90bcf42408a623fc8ff334ef2f24f3f0d55",
+    "include/lie/tool_syntax.h": "c7756666e58a89938d2c5be14e4cbb51267f3b87bebef81fb5ee6bc884326023",
+    "src/grammar_lexeme.c": "b4418dad5e01ae7c754b2beaadeb71ade4fbc8fdef6a90f804f500f87ee46a1c",
+    "src/models/qwen_chat.c": "42d64ecb85a9e787936a7283212aa9d295a09516941211643a000f505599d992",
+    "src/models/qwen_output.c": "363c2c1155d59972a77c9469246cf424c5d6a4da7c884aad3dabd1d0e7fda503",
+    "src/schema_frontend.c": "ebfe32bee05b60d5497f49f88efefe4b23cab2fe31e783d96b3abb25d927998b",
+    "src/tool_syntax.c": "84b13a8c7da903902ea83e0dd3e7ed4cee56e3f95cad6ded7df5a06a94db90e3",
+    "tests/test_native_tool_grammar.c": "5fb554842493b2943891a45cdfe26d738e0f24c6d804c0d533b3dd9cf2e0609c"
+  },
+  "commands": [
+    {
+      "directory": "evidence/gufo-native-tools-20261010/reserved-build01",
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties",
+        "--parallel",
+        "2",
+        "--target",
+        "test-native-tool-grammar",
+        "test-core-events",
+        "test-tools",
+        "test-synthetic-server",
+        "test-schema-frontend",
+        "test-grammar-lexeme"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 46.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 57.375
+      },
+      "elapsed_s": 2.0776402093470097,
+      "result_sha256": "94ff77cdec73e1631b4234acd402c5259565dc5166cc0afa9d845d0d5b407b94",
+      "log_sha256": "95bf54ce83df07e3307b00d3dae0791b4af1f7ef90e2e174d002a18c1c4a80ca",
+      "expected_negative_control": false
+    },
+    {
+      "directory": "evidence/gufo-native-tools-20261010/reserved-tests01",
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=1:halt_on_error=1",
+        "UBSAN_OPTIONS=halt_on_error=1",
+        "ctest",
+        "--test-dir",
+        "build-penalties",
+        "--output-on-failure",
+        "-R",
+        "^(core-native-tool-grammar|c17-grammar-lexeme-ownership-dispatch|c17-schema-native-frontend|core-semantic-events|tool-protocol|semantic-http-contract|semantic-mtp-http-contract)$"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 46.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 48.5
+      },
+      "elapsed_s": 16.80575494747609,
+      "result_sha256": "06d4bb9f266b8e0895c20cafa0e4c705c520838c066e24a639075a628a68575e",
+      "log_sha256": "a2d522d7a3755cceba40af7bfe39166806d25bb05e543a4646f5f4a7ab3cb72b",
+      "expected_negative_control": false
+    },
+    {
+      "directory": "evidence/gufo-native-tools-20261010/reserved-build02",
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties",
+        "--target",
+        "test-native-tool-grammar",
+        "test-core-events",
+        "test-tools",
+        "test-synthetic-server",
+        "test-schema-frontend",
+        "test-grammar-lexeme",
+        "--parallel",
+        "2"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 47.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 57.875
+      },
+      "elapsed_s": 2.17026493512094,
+      "result_sha256": "b5f89e9f17835b6976171d381ea8a7e60a99bcae23c9f8cba18c42f990b30397",
+      "log_sha256": "dec75f8ae9fbaf3ad9b7f9ff613c1e8e9f8349560d0e324e0759651ba69e8326",
+      "expected_negative_control": false
+    },
+    {
+      "directory": "evidence/gufo-native-tools-20261010/reserved-tests02",
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=1:halt_on_error=1",
+        "UBSAN_OPTIONS=halt_on_error=1",
+        "ctest",
+        "--test-dir",
+        "build-penalties",
+        "--output-on-failure",
+        "-R",
+        "^(core-native-tool-grammar|c17-grammar-lexeme-ownership-dispatch|c17-schema-native-frontend|core-semantic-events|tool-protocol|semantic-http-contract|semantic-mtp-http-contract)$"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 46.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 49.875
+      },
+      "elapsed_s": 16.805797373875976,
+      "result_sha256": "7e4ab0c0f153020a4d300016bcd836abcc6417854719abf5bfced8e2ba57bf7b",
+      "log_sha256": "b4602ce32e05f62709bd952e2f324ba46476974ed52e88a963d3112ea5173c7c",
+      "expected_negative_control": false
+    },
+    {
+      "directory": "evidence/gufo-native-tools-20261010/reserved-legacy-build01",
+      "argv": [
+        "python3",
+        "-B",
+        "evidence/gufo-native-tools-20261010/legacy-marker-build.py"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 47.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 49.625
+      },
+      "elapsed_s": 1.126724480651319,
+      "result_sha256": "90c5c3ebc7e0381745fc21b7e6242dd171046e7c8900f45807334887abce66fa",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "expected_negative_control": false
+    },
+    {
+      "directory": "evidence/gufo-native-tools-20261010/reserved-negative-marker01",
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=1:halt_on_error=1",
+        "UBSAN_OPTIONS=halt_on_error=1",
+        "evidence/gufo-native-tools-20261010/test-native-tool-grammar-legacy-marker"
+      ],
+      "child_exit_code": -6,
+      "exit_code": -6,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 46.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 49.25
+      },
+      "elapsed_s": 1.1182491835206747,
+      "result_sha256": "4d534caf78bddf79eac1c044b17dfd9ca65a79e77fedc564aff1c0578cd97d25",
+      "log_sha256": "82dc451a500181236f3397ed5778b3700839d7025829fd048d0b639c3e34f235",
+      "expected_negative_control": true
+    }
+  ],
+  "checks": {
+    "sanitizers": [
+      "ASan",
+      "UBSan",
+      "LeakSanitizer"
+    ],
+    "final_ctest_passes": 7,
+    "exhaustive_marker_framing_cases": 6141,
+    "injected_allocation_failures_retired": 245,
+    "typed_json_cases": [
+      "literal close marker in nested JSON string",
+      "escaped quote before close marker",
+      "escaped backslash before close marker",
+      "escaped newline before close marker"
+    ],
+    "streaming": "Every byte boundary reconstructs identical JSON argument values with append-only fragments",
+    "raw_values": "Exclude bare reserved markers and value/framing overlap; preserve partial markers followed by different framing",
+    "unchanged_lexeme_state_bytes": 24,
+    "tool_syntax_abi": 2,
+    "pristine_parser_negative": {
+      "source_commit": "83338ad0",
+      "source_sha256": "51d34d1bf6b34c1dd2d9f4e3accc6f801112cdccb64a2010fd26358a4056dc26",
+      "commands": {
+        "baseline": "83338ad0",
+        "baseline_source_sha256": "51d34d1bf6b34c1dd2d9f4e3accc6f801112cdccb64a2010fd26358a4056dc26",
+        "compile": [
+          "/usr/bin/cc",
+          "-DLIE_ATTENTION_DISPATCH_STATS=1",
+          "-DLIE_BUILD_ID=\"sampling-penalties-cpu\"",
+          "-DLIE_C17_CHAT_TEMPLATE=1",
+          "-DLIE_CACHE_UTILITY=1",
+          "-DLIE_CHECKPOINT_COMPRESSION=1",
+          "-DLIE_DIRECTIONAL_STEERING=1",
+          "-DLIE_DS4_CACHE_POLICY=1",
+          "-DLIE_LONG_CONTEXT_WMMA=1",
+          "-DLIE_MTP=1",
+          "-DLIE_VISION=1",
+          "-D_POSIX_C_SOURCE=200809L",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/sampling-penalties/include",
+          "-g",
+          "-std=c17",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror",
+          "-fno-common",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/sampling-penalties/src/models",
+          "-c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/sampling-penalties/evidence/gufo-native-tools-20261010/legacy-output-83338ad0.c",
+          "-o",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/sampling-penalties/evidence/gufo-native-tools-20261010/legacy-output-83338ad0.o"
+        ],
+        "link": [
+          "/usr/bin/cc",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/sampling-penalties/evidence/gufo-native-tools-20261010/legacy-output-83338ad0.o",
+          "-g",
+          "-fsanitize=address,undefined",
+          "CMakeFiles/test-native-tool-grammar.dir/tests/test_native_tool_grammar.c.o",
+          "-o",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/sampling-penalties/evidence/gufo-native-tools-20261010/test-native-tool-grammar-legacy-marker",
+          "liblie_sampling.a",
+          "liblie_qwen_chat.a",
+          "liblie_core.a",
+          "liblie_prompt.a",
+          "liblie_sampling.a",
+          "liblie_grammar_unicode.a",
+          "liblie_sampling.a",
+          "liblie_grammar_unicode.a",
+          "/usr/lib/libicuuc.so",
+          "liblie_chat_history.a",
+          "liblie_reasoning.a",
+          "liblie_text.a",
+          "liblie_dispatch.a",
+          "liblie_rope.a",
+          "liblie_steering_state.a",
+          "liblie_steering.a",
+          "liblie_weight_decode.a",
+          "liblie_vision.a",
+          "liblie_store.a",
+          "liblie_retention.a",
+          "-lm",
+          "/usr/lib/libcrypto.so",
+          "-ldl",
+          "liblie_state.a",
+          "/usr/lib/libzstd.so",
+          "liblie_inference.a",
+          "liblie_sequence_policy.a",
+          "liblie_flow.a",
+          "liblie_scheduler.a"
+        ]
+      },
+      "failure": "Typed marker case 0 refused: invalid_tool_arguments; assertion in typed_marker_round_trip",
+      "child_exit_code": -6,
+      "shell_exit_code": 250
+    }
+  },
+  "ctest_log": {
+    "path": "evidence/gufo-native-tools-20261010/reserved-final-ctest.log",
+    "sha256": "f4e23f2a26dc7badbd7fb8f6a9ff43ae73c34e5f0a0f77b2011357961cf67003"
+  },
+  "parent_receipt_sha256": "de71b023a57a92f56e30f7310e96db9623866c8e04f500098035b90245bcc8b5",
+  "unchanged_q2_numeric_recipe_sha256": "1bc25e0bd2af236f27ea1c2329617e788e21df12ceeae142ee1493e10c7c7afe",
+  "limits": [
+    "CPU fixtures only; GPU masked throughout",
+    "No original-weight inference, performance, or remote build",
+    "Native provider tool grammar selection still pending; no claim of complete G2",
+    "Frozen original Mini r9 binary and harness unchanged"
+  ]
+}

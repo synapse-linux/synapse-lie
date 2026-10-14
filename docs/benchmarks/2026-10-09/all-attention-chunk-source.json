@@ -1,0 +1,24 @@
+{
+  "schema": "synapse-lie.all-attention-chunk-source.v1",
+  "date": "2026-10-09",
+  "scope": "Source-only BF16 standalone attention chunk selection of the common TensorFold _chunk translation",
+  "original_source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "reference_python_attention_sha256": "ab41744715725efb604a95be94c02ed5699e3dcb0148e5c1909ec8db1fa84692",
+  "reference_python_attn_multi_sha256": "c075cf5e9c3dbf80a7ae2eaf3a6af4105d4efb23d78dc58721bb73636406cac7",
+  "native_base_commit": "d5722a911bbdb97e75c6b037f0f85d5b4fbdec98",
+  "file": "kernels/cuda/attention.cu",
+  "before_sha256": "7db964dd094ec88d1ca4aaceaebf9f8e26861a386acb5c127f137c5a1c6a79da",
+  "after_sha256": "c715d88f1aff1ec81a0622258d403379cce885db6d5bf0cb177eecd85f3dadf2",
+  "source_selection": {
+    "python_standalone_and_multi_call_same_chunk": true,
+    "native_standalone_storage_and_multi_call_same_chunk_row": true,
+    "bf16_plain_vector_and_transposed_v_path_common": true,
+    "old_standalone_packed_kwidth4_branch_removed": true,
+    "kv8_kv4_arithmetic_or_public_abi_changed": false
+  },
+  "cuda_compiled": false,
+  "model_output_tested": false,
+  "fault_equivalence_tested": false,
+  "performance_measured": false,
+  "no_future_gpu_grant_inferred": true
+}

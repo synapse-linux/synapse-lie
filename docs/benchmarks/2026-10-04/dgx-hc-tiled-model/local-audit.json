@@ -1,0 +1,51 @@
+{
+  "exit_code": 0,
+  "scope": "In-memory malformed witness injection after SHA layer; real source and proof files remain untouched",
+  "cases": [
+    {
+      "fault": "missing-logit-vector",
+      "rejected": true,
+      "reason": "Rebuilt complete state/logits coverage differs"
+    },
+    {
+      "fault": "paired-fields-differ-from-frozen-original",
+      "rejected": true,
+      "reason": "Unchanged original field differs from frozen control: decode-history.bin"
+    },
+    {
+      "fault": "wrong-rebuilt-source",
+      "rejected": true,
+      "reason": "Rebuilt model source/artifact binding differs: capture"
+    },
+    {
+      "fault": "wrong-physical-capacity",
+      "rejected": true,
+      "reason": "Rebuilt model physical-input/options differ: performance"
+    },
+    {
+      "fault": "wrong-full-output-sequence",
+      "rejected": true,
+      "reason": "Instrumented/uninstrumented complete output sequences differ"
+    },
+    {
+      "fault": "missing-archive-member",
+      "rejected": true,
+      "reason": "Rebuilt model archival coverage/retirement/artifacts differ: native"
+    },
+    {
+      "fault": "old-artifact-in-new-postflight",
+      "rejected": true,
+      "reason": "Rebuilt model archival coverage/retirement/artifacts differ: native"
+    },
+    {
+      "fault": "disabled-original-fusion",
+      "rejected": true,
+      "reason": "Current unchanged original execution selection differs"
+    },
+    {
+      "fault": "wrong-original-execution-log",
+      "rejected": true,
+      "reason": "Current original execution log archive binding differs"
+    }
+  ]
+}
