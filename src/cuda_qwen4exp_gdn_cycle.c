@@ -62,8 +62,12 @@ static lie_status prepare(lie_cuda_gdn_cycle *owner,lie_pending_rows_ticket tick
     if(extra_bytes)all[count++]=(lie_cuda_span){(void *)a->extra_outer,extra_bytes};
     for(uint32_t i=0;i<a->extra_outer_count;++i)all[count++]=a->extra_outer[i];
     for(uint32_t i=0;i<count;++i)
-        for(uint32_t j=0;j<i;++j)if(overlap(all[i],all[j]))
-            return bad(e,"Native GDN cycle enclosing operands overlap");
+        for(uint32_t j=0;j<i;++j)if(overlap(all[i],all[j])) {
+            if(e)snprintf(e->message,sizeof(e->message),
+                "Native GDN cycle enclosing operands overlap: slots %u/%u, bytes %llu/%llu",
+                j,i,(unsigned long long)all[j].bytes,(unsigned long long)all[i].bytes);
+            return LIE_INVALID;
+        }
     return lie_cuda_gdn_cycle_outer_validate(owner,ticket,all,count,e);
 }
 lie_status lie_cuda_qwen4exp_gdn_cycle_validate(lie_cuda_gdn_cycle *owner,

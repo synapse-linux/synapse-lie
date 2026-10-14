@@ -1,5 +1,15 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark cohort alias check r30 — October 14, 2026
+
+Plan `db2ea5d160ee3b2e80ad0ecc790c7c331282aa118e8cd0e4ca68ad873af3b26d`
+freezes e3aed1dd plus the exact shared-scratch exclusion. The first transfer
+failed before connection/staging; the retry passed source, original .158 lease
+and model-stat preflight. Pinned image and fan supervisor unchanged. CUDA build
+passes; C2 rejects a GDN cycle layer loan after passing the previous alias
+check. Runner exit1, two-scan postflight exit0; original lease released and
+owned resources absent. No .156/.157 access or future grant. Evidence in r30.
+
 ## Dedicated Spark cohort PLE check r29 — October 14, 2026
 
 Plan `dc1941bc065e543dc149897014e0a2a220f7fa9c7435c87fad398b0c98f1ed2e`

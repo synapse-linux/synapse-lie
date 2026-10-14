@@ -54,6 +54,12 @@ lie_status lie_cuda_qwen4exp_gdn_cycle_validate(lie_cuda_gdn_cycle *owner,
     (void)e;assert(owner==cycle_owner&&ticket.owner==cycle_ticket.owner&&
         ticket.generation==cycle_ticket.generation&&layer==11u);
     assert(a&&a->projection.rows==2u);++cycle_validates;
+    /* The cycle already lists this shared scratch as a base operand. */
+    assert(!has_span(a,(uintptr_t)a->projection.q8_partials.data,
+        a->projection.q8_partials.bytes));
+    for(uint32_t i=0;i<a->extra_outer_count;++i)
+        if(a->extra_outer[i].data==a->projection.q8_partials.data)
+            return LIE_INVALID; /* A nonidentical overlapping extent was retained. */
     if(a->projection.mode!=LIE_CUDA_QMM_DECODE)return LIE_INVALID;
     assert(!a->projection.packed_projection.data&&!a->projection.packed_projection.bytes);
     assert(a->projection.qkv.encoded.data==(void *)(uintptr_t)0xA100);
@@ -170,6 +176,8 @@ int main(void) {
     a.ffn.moe=(lie_cuda_qwen4exp_moe_args){.status={(void *)(uintptr_t)0x18000,4},
         .router_logits={(void *)(uintptr_t)0x18100,4}};
 
+    a.ffn.moe.q8_partials=a.recurrent.q8_partials;
+
     lie_cuda_qwen4exp_recurrent_layer_sizes sizes={0};lie_error e={0};
     assert(lie_cuda_qwen4exp_recurrent_layer_validate(&a,&sizes,&e)==LIE_OK);
     assert(cycle_validates==1u&&!serial_validates);
@@ -180,6 +188,9 @@ int main(void) {
     assert(lie_cuda_qwen4exp_recurrent_layer_enqueue(&a,&e)==LIE_OK);
     assert(cycle_validates==4u&&cycle_enqueues==1u&&!serial_enqueues);
     assert(readout_enqueues==1u&&writeback_enqueues==1u&&ffn_enqueues==1u);
+    a.ffn.moe.q8_partials.bytes/=2u;
+    assert(lie_cuda_qwen4exp_recurrent_layer_validate(&a,&sizes,&e)==LIE_INVALID);
+    a.ffn.moe.q8_partials=a.recurrent.q8_partials;
     a.recurrent.gdn.mode=LIE_GDN_PREFILL;
     assert(lie_cuda_qwen4exp_recurrent_layer_validate(&a,&sizes,&e)==LIE_INVALID);
     assert(!serial_validates&&cycle_enqueues==1u);

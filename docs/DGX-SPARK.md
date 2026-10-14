@@ -653,8 +653,11 @@ workspace fixtures pass normally and with ASan/UBSan (LSan unavailable under
 sandbox ptrace). R29 now passes PLE after removing redundant binds of nonempty workspace
 loans, then rejects GDN enclosing-operand overlap. CUDA build and two host
 workspace fixtures (normal/ASan/UBSan) pass. Review shared-arena lifetimes and
-the GDN alias contract before the next GPU run; C2/C4/C8 remain unqualified
-and SP18 stays open.
+the GDN alias contract before the next GPU run. R30 confirms the fix for an
+exact duplicate of shared MoE/GDN Q8 scratch; partial-overlap refusal remains
+covered by host fixtures. C2 proceeds to `Invalid GDN cycle layer loan`, so
+cycle lifecycle/loan integration remains open. C2/C4/C8 are unqualified and
+SP18 stays open.
 
 Current corrected-GDN profile (same fixed2K geometry): decode38.938 ms/token
 wall,37.802 ms GPU-event union,1.136 ms outside. Largest sections: Q8 GDN

@@ -77,7 +77,7 @@ static lie_status multi_cycle_args(const lie_cuda_qwen4exp_recurrent_layer_args 
     outer_add(outer,&n,r->activations,z->attention_readout.activation_bytes);
     outer_add(outer,&n,r->up_output,z->attention_readout.up_output_bytes);
     outer_add(outer,&n,r->injection,z->attention_readout.injection_bytes);
-    if(r->q8_partials.data!=g->q8_partials.data)
+    if(!same_span(r->q8_partials,g->q8_partials))
         outer_add(outer,&n,r->q8_partials,r->q8_partials.bytes);
     outer_add(outer,&n,r->norm.encoded,r->norm.encoded.bytes);
     outer_add(outer,&n,r->down.encoded,r->down.encoded.bytes);
@@ -100,7 +100,7 @@ static lie_status multi_cycle_args(const lie_cuda_qwen4exp_recurrent_layer_args 
     outer_add(outer,&n,f->up_output,z->ffn.readout.up_output_bytes);
     outer_add(outer,&n,f->mixed,z->ffn.readout.mixed_bytes);
     outer_add(outer,&n,f->injection,z->ffn.readout.injection_bytes);
-    if(f->q8_partials.data!=g->q8_partials.data)
+    if(!same_span(f->q8_partials,g->q8_partials))
         outer_add(outer,&n,f->q8_partials,f->q8_partials.bytes);
     outer_add(outer,&n,f->norm.encoded,f->norm.encoded.bytes);
     outer_add(outer,&n,f->down.encoded,f->down.encoded.bytes);
@@ -132,7 +132,11 @@ static lie_status multi_cycle_args(const lie_cuda_qwen4exp_recurrent_layer_args 
     outer_add(outer,&n,m->route_counts,z->ffn.moe.route_plan.counts_bytes);
     outer_add(outer,&n,m->route_rank,z->ffn.moe.route_plan.rank_bytes);
     outer_add(outer,&n,m->route_hist,z->ffn.moe.route_plan.hist_bytes);
-    outer_add(outer,&n,m->q8_partials,m->q8_partials.bytes);
+    /* Readout, recurrent projections and MoE share the admitted Q8 scratch
+     * sequentially. The cycle already lists the exact loan as a base operand.
+     * Different extents remain explicit so partial overlaps are still rejected. */
+    if(!same_span(m->q8_partials,g->q8_partials))
+        outer_add(outer,&n,m->q8_partials,m->q8_partials.bytes);
     cycle.extra_outer=outer;cycle.extra_outer_count=n;
     *out=cycle;*outer_count=n;
     (void)b;

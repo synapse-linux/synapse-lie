@@ -2,6 +2,23 @@
 
 # Development progress
 
+## SP18 exact shared Q8 scratch exclusion — October 14, 2026
+
+The enclosing layer listed the shared MoE Q8 scratch a second time even though
+GDN already declares it as a base operand. The adapter now excludes that exact
+address-and-extent duplicate, consistently for readout and MoE. Nonidentical
+extents remain in the list and partial overlap is still rejected. The cohort
+fixture reproduces failure before the fix and passes after it; it also checks
+that a shorter overlapping MoE span remains rejected. Both recurrent-layer and
+retained-cycle fixtures pass normally and with ASan/UBSan (LSan disabled for
+the sandbox limitation). Alias errors now identify operand slots and sizes.
+
+R30 builds the frozen patch and passes the enclosing-operand alias check, then
+C2 fails `Invalid GDN cycle layer loan`. C4/C8 do not run. This exposes the next
+cycle lifecycle/loan integration issue, not numerical/performance evidence.
+Runner exit1, postflight exit0; owned resources and lease released. Evidence:
+`evidence/qwen38-ds4-cohort-alias-20261014-r30/analysis.json`. SP18 stays open.
+
 ## SP18 retain workspace loans across cohort stages — October 14, 2026
 
 Source review found two redundant workspace binds after cohort State/stage
