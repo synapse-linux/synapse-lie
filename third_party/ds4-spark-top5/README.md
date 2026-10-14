@@ -236,3 +236,22 @@ per arm. That small average does not repair R44's specific SPSC fullness error:
 with N8/read0/write8, the written `write+1 == read` is false despite occupancy8,
 and the next modulo store overwrites slot0. The candidate remains retained,
 without claiming exact quality equivalence or promoting a default.
+
+### SP07 DS4 Q4_0 head decode primitive — October 14, 2026
+
+The previously reference-only `ds4_qwen4_cuda.cuh::matvec_q4` is now imported
+into `kernels/cuda/ds4_spark_q4_decode.cuh`, with C17 span admission and a CUDA
+entry in `cuda_ds4_q4_decode.h` / `ds4_q4_decode.cu`. It preserves four output
+warps, four code bytes per lane, paired low/high nibbles, eight-value dot order,
+F16 block scales, K traversal, XOR reduction and row1/2/4/8 specialization.
+BF16 input/stride, optional BF16 output and an immutable guard adapt LIE loans.
+It requires original Q4_0 weights; it does not requantize the stock Q8 head.
+
+Host geometry, bounds, alias, alignment, stride, output type and guard checks
+pass normally and under ASan/UBSan. Evidence R49 records source function and
+candidate hashes. The CUDA target is present but has not yet been compiled or
+numerically qualified. It is not yet linked into the model dispatcher: Q4
+prefill and complete loader/owner admission remain necessary before selecting
+an actual Q4 head. Existing dense type refusal is deliberately retained until
+those consumers exist. No new model support, speedup or checklist closure is
+claimed; stock-Q2 inference and .156 remain unchanged.

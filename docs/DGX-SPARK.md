@@ -575,6 +575,10 @@ MTP bindings. These are real implementation/checkpoint differences, not a
 throughput-derived parity estimate. See `third_party/ds4-spark-top5/README.md`
 for exact boundaries. No additional scope or SP identifiers are introduced.
 
+R49 imports the donor Q4_0 head decode primitive and its C17 contract
+under SP07. It is not runtime-selected: Q4 prefill, owner/loader integration
+and CUDA qualification remain pending. Stock-Q2 paths are unchanged.
+
 SP01–SP18 are fixed identifiers for this performance objective. Existing
 partial implementations are described in the rows; an unchecked item means
 the stated deliverable is not closed. The original offline analysis itself
