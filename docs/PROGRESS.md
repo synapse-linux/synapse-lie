@@ -737,11 +737,13 @@ original-model performance measurements.
 
 The final owner-step gate now groups shutdown capture, cancellation and backend
 failure before sequence preparation, preserving their original precedence.
-Both builds and the same 20 focused core contracts pass again. A direct host
-diagnostic attempt with the host-only bench build exited 1 because that binary
-lacks the Gufo HIP adapter; it is retained as a failed diagnostic, not a timing
-result. The phase-4 measurement gate still needs a GPU-capable local binary and
-the coordinated original-Q2 window.
+Both builds, the same 20 focused core contracts and three HTTP lifecycle
+contracts pass again in normal and ASan/UBSan runs. A direct host diagnostic
+attempt with the host-only bench build exited 1 because that binary lacks the
+Gufo HIP adapter; it is retained as a failed diagnostic, not a timing result.
+This branch and the Q2 recovery worktree have different numerical sources, so
+the phase-4 measurement gate needs the integrated Q2 source, a GPU-capable
+local binary and a coordinated original-Q2 window.
 
 ## Q2 refactoring performance investigation — October 14, 2026
 
