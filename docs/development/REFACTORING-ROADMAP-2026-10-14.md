@@ -62,8 +62,11 @@ provider-specific capability admission still belongs to the owner after load.
 Phase 1 progress: the retained steering handler now receives a borrowed,
 typed route view rather than including `server_internal.h`. The stored route
 constructs this view on the stack and keeps connection/record ownership.
-This removes one layout dependency; admission, stored lifecycle and event
-pumps still require narrower interfaces before phase 1 is complete.
+The OpenAI Chat/Responses parser and steering validation now also take a
+borrowed, stack-only request view; the HTTP bridge retains the connection,
+history and job/record transaction. This removes two layout dependencies;
+the admission bridge, stored lifecycle and event pumps still require narrower
+interfaces before phase 1/2 is complete.
 
 ## How each change is accepted
 

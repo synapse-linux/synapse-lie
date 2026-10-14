@@ -1,6 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## OpenAI request parsing has a data-only boundary — October 14, 2026
+
+`src/http/openai_admission.c` now parses Chat or Responses input and validates
+the steering plan from a borrowed request view. It has no connection, server or
+libuv layout dependency. `src/http/openai_admission_bridge.c` still owns retained
+history lookup, HTTP error and telemetry mapping, optional record preparation,
+core submission and connection state. A successful parse transfers the chat
+request to the bridge; steering failure releases it in the parser. The same
+error codes and parameter ownership are preserved.
+
+The full host build passes. Focused HTTP, OpenAI, semantic, stored, reactive,
+metrics and steering tests pass 28/28 in normal and ASan/UBSan builds. The
+`core-semantic-events` failure reproduced on clean `develop` remains excluded.
+No GPU/model run or HTTP latency measurement was made. The bridge and stored
+request lifecycle still use the broad private layout, so phase 1/2 is open.
+
 ## HTTP response projection is independent of transport state — October 14, 2026
 
 `src/http/response.c` now accepts only status, content type, body and error

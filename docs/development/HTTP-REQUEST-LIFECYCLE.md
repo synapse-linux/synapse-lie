@@ -15,8 +15,11 @@ the transport to write or close. No second listener or core job owner exists.
 `src/http/openai_single.c` owns the one-choice event pump and final Chat/Responses
 assembly. Both pumps use the same event-loan operations; `server.c` selects
 the pump and keeps connection writes and closure.
-`src/http/openai_admission.c` owns parsing, policy validation and core
-submission. `src/http/stored_admission.c` owns optional record preparation,
+`src/http/openai_admission.c` owns Chat/Responses parsing and steering
+validation from a borrowed, stack-only body/model/history/worker view.
+`src/http/openai_admission_bridge.c` owns history lookup, HTTP error mapping,
+policy validation, core submission and mutable connection state.
+`src/http/stored_admission.c` owns optional record preparation,
 job attachment and rollback. `server.c` owns connection libuv handles,
 response buffers and the timing of
 writes. `src/http/response.c` owns shared status/header/error projection and
@@ -53,6 +56,6 @@ original job's event ticket or returns its output credit.
 
 This slice centralizes the event loan and cancellation transition without a
 new job scheduler, per-token callback layer or per-request heap object. The
-OpenAI admission and stored-route cancellation still use the broad private server layout;
+OpenAI admission bridge and stored-route cancellation still use the broad private server layout;
 the full phase 1/2 request boundary remains open. CPU fixture tests establish
 protocol and lifetime behavior, not model quality or GPU performance.
