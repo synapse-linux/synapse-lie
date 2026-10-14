@@ -343,16 +343,24 @@ static lie_status layer(lie_cuda_gdn_cycle *p,uint32_t li,const lie_cuda_gdn_cyc
     if(r==LIE_OK)*out=a;
     return r;
 }
-lie_status lie_cuda_gdn_cycle_layer(lie_cuda_gdn_cycle *p,lie_pending_rows_ticket t,uint32_t li,
-                                   const lie_cuda_gdn_cycle_weights *w,lie_cuda_gdn_round_args *out,lie_error *e) {
+static lie_status inspect_layer(lie_cuda_gdn_cycle *p,lie_pending_rows_ticket t,uint32_t li,
+    const lie_cuda_gdn_cycle_weights *w,lie_cuda_gdn_round_args *out,uint32_t next_only,lie_error *e) {
     lie_pending_rows_status s;lie_status r=check(p,0,&s,e);if(r!=LIE_OK)return r;
     if(!ticket(p,t) || p->round.phase!=LIE_GDN_CYCLE_ACTIVE || s.phase!=LIE_PENDING_ACTIVE ||
-       li!=s.layers_attempted || li>=p->options.layers || !loan(out,sizeof(*out),_Alignof(lie_cuda_gdn_round_args)) ||
+       (next_only&&li!=s.layers_attempted) || li>=p->options.layers || !loan(out,sizeof(*out),_Alignof(lie_cuda_gdn_round_args)) ||
        internal(p,out,sizeof(*out)) || storage_overlap(p,out,sizeof(*out)) ||
        state_overlap(p,out,sizeof(*out)))
         return fail(e,LIE_INVALID,"Invalid GDN cycle layer loan");
     if(s.cancelled)return fail(e,LIE_CANCELLED,"GDN cycle was cancelled");
     return layer(p,li,w,out,e);
+}
+lie_status lie_cuda_gdn_cycle_layer(lie_cuda_gdn_cycle *p,lie_pending_rows_ticket t,uint32_t li,
+    const lie_cuda_gdn_cycle_weights *w,lie_cuda_gdn_round_args *out,lie_error *e) {
+    return inspect_layer(p,t,li,w,out,1u,e);
+}
+lie_status lie_cuda_gdn_cycle_layer_inspect(lie_cuda_gdn_cycle *p,lie_pending_rows_ticket t,uint32_t li,
+    const lie_cuda_gdn_cycle_weights *w,lie_cuda_gdn_round_args *out,lie_error *e) {
+    return inspect_layer(p,t,li,w,out,0u,e);
 }
 lie_status lie_cuda_gdn_cycle_outer_validate(lie_cuda_gdn_cycle *p,lie_pending_rows_ticket t,
     const lie_cuda_span *spans,uint32_t count,lie_error *e) {

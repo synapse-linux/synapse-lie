@@ -88,6 +88,11 @@ static lie_cuda_qwen4exp_gdn_cycle_args native_args(unsigned layer) {
 int main(void) {
     fixture f;create(&f,48);begin(&f,0);
     dense_calls=pack_calls=numerical_calls=0;fail_stage=UINT_MAX;
+    /* Whole-decoder preflight inspects future layers without consuming them. */
+    lie_cuda_qwen4exp_gdn_cycle_args future=native_args(1);
+    assert(lie_cuda_qwen4exp_gdn_cycle_validate(f.cycle,f.ticket,1,&future,NULL)==LIE_OK);
+    assert(lie_cuda_qwen4exp_gdn_cycle_enqueue(f.cycle,f.ticket,1,&future,NULL)==LIE_INVALID);
+    assert(!dense_calls&&!pack_calls&&!numerical_calls&&!status(&f).layers_attempted);
     for(uint32_t layer=0;layer<2;++layer) {
         lie_cuda_qwen4exp_gdn_cycle_args a=native_args(layer);
         lie_cuda_span enclosing=memory(13,layer,(uint64_t)6u*2560u*2u);
@@ -126,6 +131,10 @@ int main(void) {
             numerical_calls==numeric_before&&status(&f).layers_attempted==attempted_before);
         assert(lie_cuda_qwen4exp_gdn_cycle_enqueue(f.cycle,f.ticket,layer,&a,&error)==LIE_OK);
         assert(dense_calls==(layer+1u)*5u&&pack_calls==layer+1u);
+        assert(numerical_calls==(layer+1u)*3u&&status(&f).layers_attempted==layer+1u);
+        /* Suffix preflight may inspect a prefix layer already submitted. */
+        assert(lie_cuda_qwen4exp_gdn_cycle_validate(f.cycle,f.ticket,layer,&a,NULL)==LIE_OK);
+        assert(lie_cuda_qwen4exp_gdn_cycle_enqueue(f.cycle,f.ticket,layer,&a,NULL)==LIE_INVALID);
         assert(numerical_calls==(layer+1u)*3u&&status(&f).layers_attempted==layer+1u);
     }
     finish(&f,LIE_PENDING_EXECUTED);

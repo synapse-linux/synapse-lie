@@ -2,6 +2,24 @@
 
 # Development progress
 
+## SP18 separate GDN inspection from submission loan — October 14, 2026
+
+R30's cycle-layer error is reproduced locally: whole-decoder validation asks
+for every recurrent layer, but `lie_cuda_gdn_cycle_layer` intentionally accepts
+only the next unsubmitted ordinal. The suffix repeats whole-decoder validation
+including the submitted prefix. A new read-only `layer_inspect` API validates
+active ticket, owner, bounds, weights and retained buffer geometry without
+claiming execution order. Qwen preflight uses inspection; enqueue keeps the
+original next-only loan and strict order checks. No state advance, allocation,
+GPU submission or numerical change is added by inspection.
+
+The regression fails before the change and passes afterward: future and past
+layers can be inspected without counters changing, while future/repeated
+enqueue remains rejected. Four cycle fixtures pass normally and under
+ASan/UBSan (LSan disabled for the sandbox limitation). Original-model CUDA
+confirmation remains pending; SP18 stays open. Evidence:
+`evidence/qwen38-ds4-gdn-layer-inspect-20261014/analysis.json`.
+
 ## SP18 exact shared Q8 scratch exclusion — October 14, 2026
 
 The enclosing layer listed the shared MoE Q8 scratch a second time even though

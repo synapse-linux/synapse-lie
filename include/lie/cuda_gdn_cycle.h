@@ -117,6 +117,11 @@ lie_status lie_cuda_gdn_cycle_begin(lie_cuda_gdn_cycle *,lie_pending_rows_ticket
  * consumes OUT/XS before the next layer overwrites shared intermediates.
  * Weights stay borrowed/immutable. Selected recurrent pointers are independent
  * of scratch parity. No CPU model arithmetic or numerical state publication. */
+/* Read-only geometry preflight for any layer of the active ticket, including
+ * submitted prefix layers. Does not acquire submission order or advance state.
+ * Enqueue and the ordinary layer loan still require the next unsubmitted layer. */
+lie_status lie_cuda_gdn_cycle_layer_inspect(lie_cuda_gdn_cycle *,lie_pending_rows_ticket,uint32_t,
+    const lie_cuda_gdn_cycle_weights *,lie_cuda_gdn_round_args *,lie_error *);
 lie_status lie_cuda_gdn_cycle_layer(lie_cuda_gdn_cycle *,lie_pending_rows_ticket,uint32_t,
                                    const lie_cuda_gdn_cycle_weights *,lie_cuda_gdn_round_args *,lie_error *);
 /* Metadata preflight for an enclosing model's complete independent operands.

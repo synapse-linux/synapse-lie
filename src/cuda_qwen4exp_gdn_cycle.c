@@ -13,7 +13,7 @@ static int overlap(lie_cuda_span a,lie_cuda_span b) {
 }
 static lie_status prepare(lie_cuda_gdn_cycle *owner,lie_pending_rows_ticket ticket,
     uint32_t layer,const lie_cuda_qwen4exp_gdn_cycle_args *a,
-    lie_cuda_gdn_round_args *round,lie_cuda_qwen4exp_gdn_projection_args *projection,lie_error *e) {
+    lie_cuda_gdn_round_args *round,lie_cuda_qwen4exp_gdn_projection_args *projection,uint32_t enqueue,lie_error *e) {
     if(!a||(uintptr_t)a%_Alignof(lie_cuda_qwen4exp_gdn_cycle_args)||
        a->abi_version!=LIE_CUDA_QWEN4EXP_GDN_CYCLE_ABI||a->struct_bytes!=sizeof(*a)||
        a->projection.mode!=LIE_CUDA_QMM_DECODE||
@@ -29,7 +29,9 @@ static lie_status prepare(lie_cuda_gdn_cycle *owner,lie_pending_rows_ticket tick
        overlap((lie_cuda_span){(void *)a,sizeof(*a)},
                (lie_cuda_span){(void *)a->extra_outer,extra_bytes})))
         return bad(e,"Invalid native GDN enclosing-operand list");
-    lie_status s=lie_cuda_gdn_cycle_layer(owner,ticket,layer,&a->weights,round,e);if(s!=LIE_OK)return s;
+    lie_status s=enqueue?lie_cuda_gdn_cycle_layer(owner,ticket,layer,&a->weights,round,e):
+        lie_cuda_gdn_cycle_layer_inspect(owner,ticket,layer,&a->weights,round,e);
+    if(s!=LIE_OK)return s;
     if(round->front.nk!=16u||round->front.nv!=48u||a->projection.rows!=round->front.rows||
        a->projection.stream!=round->front.stream||a->output.rank!=2u||
        a->output.dimensions[0]!=6144u||a->output.dimensions[1]!=2560u)
@@ -73,7 +75,7 @@ static lie_status prepare(lie_cuda_gdn_cycle *owner,lie_pending_rows_ticket tick
 lie_status lie_cuda_qwen4exp_gdn_cycle_validate(lie_cuda_gdn_cycle *owner,
     lie_pending_rows_ticket ticket,uint32_t layer,const lie_cuda_qwen4exp_gdn_cycle_args *a,lie_error *e) {
     lie_cuda_gdn_round_args round;lie_cuda_qwen4exp_gdn_projection_args projection;
-    return prepare(owner,ticket,layer,a,&round,&projection,e);
+    return prepare(owner,ticket,layer,a,&round,&projection,0u,e);
 }
 static lie_status aborted(lie_cuda_gdn_cycle *owner,lie_pending_rows_ticket ticket,
     lie_status original,lie_error *e) {
@@ -85,7 +87,7 @@ static lie_status aborted(lie_cuda_gdn_cycle *owner,lie_pending_rows_ticket tick
 lie_status lie_cuda_qwen4exp_gdn_cycle_enqueue(lie_cuda_gdn_cycle *owner,
     lie_pending_rows_ticket ticket,uint32_t layer,const lie_cuda_qwen4exp_gdn_cycle_args *a,lie_error *e) {
     lie_cuda_gdn_round_args round;lie_cuda_qwen4exp_gdn_projection_args projection;
-    lie_status s=prepare(owner,ticket,layer,a,&round,&projection,e);if(s!=LIE_OK)return s;
+    lie_status s=prepare(owner,ticket,layer,a,&round,&projection,1u,e);if(s!=LIE_OK)return s;
     s=lie_cuda_qwen4exp_gdn_projection_enqueue(&projection,e);
     if(s==LIE_OK)s=lie_cuda_gdn_cycle_enqueue(owner,ticket,layer,&round,a->guard,e);
     if(s==LIE_OK) {
