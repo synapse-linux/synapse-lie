@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 #include "openai_admission.h"
 #include "openai_request_parse.h"
+#include "openai_request_options.h"
 #include "stored_admission.h"
 #include "server_internal.h"
 #include "stored_lifecycle.h"

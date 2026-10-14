@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## OpenAI request options have one source owner — October 14, 2026
+
+`src/http/openai_request_options.c` now copies the retained Chat/Responses
+request options used by both live admission and stored-record preparation.
+The function body is byte-identical to the former copy in
+`openai_stored_wire.c`; stored output projection remains there. The new module
+has no connection, server or libuv layout dependency.
+
+The full host build passes. Focused HTTP, OpenAI, semantic, stored, reactive,
+metrics and steering tests pass 28/28 in normal and ASan/UBSan builds. The
+known clean-`develop` `core-semantic-events` failure remains excluded. This
+source move has no GPU/model run or performance measurement.
+
 ## Stored-response record preparation has one data boundary — October 14, 2026
 
 `src/http/stored_record_prepare.c` now inserts the retained record, builds its

@@ -19,6 +19,9 @@ the pump and keeps connection writes and closure.
 validation from a borrowed, stack-only body/model/history/worker view.
 `src/http/openai_admission_bridge.c` owns history lookup, HTTP error mapping,
 policy validation, core submission and mutable connection state.
+`src/http/openai_request_options.c` owns the common copied request options
+used by live admission and stored records; stored output projection stays in
+`openai_stored_wire.c`.
 `src/http/stored_admission.c` owns record linkage to the server and connection,
 job attachment and rollback.
 `src/http/stored_record_prepare.c` owns record insertion, options construction

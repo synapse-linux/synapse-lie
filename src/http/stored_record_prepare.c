@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "stored_record_prepare.h"
-#include "openai_stored_wire.h"
+#include "openai_request_options.h"
 #include <string.h>
 
 bool lie_http_stored_record_prepare(lie_records *records, lie_worker *worker,

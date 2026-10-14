@@ -22,5 +22,4 @@ static inline bool lie_http_wire_is_output_text(json_object *part) {
 }
 
 json_object *lie_http_project_stored(const lie_stored_wire_view *view);
-json_object *lie_http_stored_options(lie_chat_request *request, bool responses);
 #endif
