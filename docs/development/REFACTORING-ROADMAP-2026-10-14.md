@@ -50,6 +50,9 @@ parser and both apply loop and generation policies to `lie_core`. Benchmark
 identity and comparison include loop and reasoning policies. Matching raw-ID and HTTP
 message inputs, reasoning, original-weight multi-choice, state and feature capability
 gates still need their separate parity witnesses; this is not completion of phase 3.
+The current [feature-path matrix](BENCH-SERVER-FEATURE-MATRIX-2026-10-14.md)
+names the shared owner, both client entries and the missing acceptance witness
+for KV/cache, MTP, concurrency, vision, loop/reasoning and state restore.
 The bench now has an explicit `--chat-file` path through the server's Chat
 parser and Chat-to-core conversion, with a separate report input kind and a
 physical-ID witness. A matched synthetic HTTP-versus-bench run on the same

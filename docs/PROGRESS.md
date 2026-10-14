@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Bench/server feature reachability audit — October 14, 2026
+
+The [source-backed feature matrix](development/BENCH-SERVER-FEATURE-MATRIX-2026-10-14.md)
+records the shared C17 owner, both client entries, synthetic evidence and
+missing original-weight witness for prefill/decode, choices/concurrency,
+KV/SSD, MTP, vision, loop/reasoning and state restore. It distinguishes the
+bench's direct provider state suite from its shared-core suite and distinguishes
+raw physical IDs from HTTP Chat input. This is an inventory required by phase
+3; it does not close bench/server parity or justify a performance claim.
+
 ## OpenAI multiple-choice terminal ownership — October 14, 2026
 
 The multiple-choice event pump now delegates completed-choice JSON/SSE
