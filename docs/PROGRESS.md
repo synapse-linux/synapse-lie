@@ -1,6 +1,33 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Matched checkpoint after stored-route and transport slices — October 14, 2026
+
+The second two-slice checkpoint again uses the authoritative
+`corpus-walk-v2`: same saved Q2 historical and selected binaries, physical
+token IDs, C1 AR/no MTP, context 133,760, chunk 2,048 and TG128. Fresh ABBA
+median prefill token/s (historic -> selected) is **1,559.782 -> 1,489.336**
+at 2K (-4.52%), **1,412.742 -> 1,356.257** at 4K (-4.00%),
+**1,419.921 -> 1,355.949** at 6K (-4.51%), and
+**1,416.980 -> 1,352.258** at 8K (-4.57%). Decode remains near
+27.76–27.83 token/s. Both arms repeat their output IDs and agree with their
+previous same-binary walks. The historical provider gap remains; these saved
+Q2 binaries predate the stored-HTTP changes, so the GPU measurement is an
+environment/readiness witness, not a code-attribution test for HTTP.
+
+The direct code-effect checkpoint is a Release HTTP CPU-fixture ABBA against
+`c31af64f`, 100 requests per arm: the current `60671796` median is +0.09%
+for one choice and +0.90% for three, with identical choices and usage. One of
+the two three-choice candidate samples is higher than the other; the result
+does not establish a stable latency regression. All raw samples and the
+hash-checked review are in local
+`evidence/stored-transport-boundary-20261014/`. Frozen Q2 plan SHA is
+`0b7c5768a36260471184c11c7425ee961531229dc7a98e1741eba8546cd5433a`,
+strong closure `d0c09eef3d3030ae39cd1b65bfebaaac9e333bec9cb5c105bb2b98b74638524a`,
+five-FD release `b07e08d8b654689fd163ef0ada9ae2a9af4623de85c78bd071d7c32aa637fcf1`.
+External verification passed with empty KFD, two empty owned scans and all
+five original locks free. No future window is granted.
+
 ## Stored transport borrowing is explicit — October 14, 2026
 
 `server.c` no longer includes the mutable stored-request definition. The
