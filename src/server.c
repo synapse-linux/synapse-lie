@@ -40,6 +40,12 @@
 #define INFERENCE_TIMEOUT_NS UINT64_C(600000000000)
 
 static void closed(uv_handle_t *h);
+lie_http_telemetry_view lie_http_server_telemetry_view(server *s) {
+  return (lie_http_telemetry_view){.metrics=s->metrics, .telemetry=&s->telemetry,
+                                   .worker=s->worker, .model_id=s->model_id,
+                                   .started=s->started, .max_active=s->max_active,
+                                   .stopping=s->stopping};
+}
 lie_actuator_view lie_http_actuator_view(connection *c) {
   return (lie_actuator_view){.owner = c->owner, .url = c->url,
                              .method = c->parser.method, .body = c->body,

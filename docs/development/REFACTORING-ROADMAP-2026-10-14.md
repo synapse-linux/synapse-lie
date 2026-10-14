@@ -75,6 +75,10 @@ Stored job attachment and its cancellation/refcount rollback now have one
 C17 transaction with explicit borrowed references. The HTTP bridge still owns
 the connection and record linkage; this does not complete the phase 1/2
 request-lifecycle contract.
+The Actuator telemetry bridge now borrows its view from `server.c`, the sole
+owner of the full server layout, without including `server_internal.h`.
+Telemetry still uses one synchronous stack view per call; the remaining HTTP
+bridges and private request header need the same ownership review.
 
 ## How each change is accepted
 

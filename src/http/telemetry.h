@@ -30,7 +30,9 @@ typedef enum {
 } lie_http_rejection;
 
 /* Transport-facing functions take an opaque server. The implementation in
- * server.c borrows the narrow view for the duration of each synchronous call. */
+ * telemetry_bridge.c borrows the narrow view for each synchronous call. Only
+ * server.c reads the full server layout to construct that view. */
+lie_http_telemetry_view lie_http_server_telemetry_view(server *s);
 bool lie_http_init_metrics(server *s);
 void lie_http_telemetry_configure(server *s, bool timings, bool pipeline,
                                   bool loops, bool completions, bool diagnostics);

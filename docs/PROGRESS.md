@@ -9072,3 +9072,13 @@ GPU behavior or performance path was changed.
 The normal CTest selection passed 132/132 with two expected source-contract
 skips; 12 focused cache/MTP/scheduler/HTTP/bench tests passed under ASan/UBSan.
 Three unrelated baseline failures remain excluded as documented in the roadmap.
+
+## 2026-10-14: Actuator telemetry borrows server state through its owner
+
+The telemetry bridge no longer includes the full private server/connection
+layout. `server.c` constructs its existing stack-only view, while the bridge
+continues to call the same Actuator and Prometheus functions. The view fields,
+response paths and metrics are unchanged. No per-token callback or allocation
+was added. Seven focused HTTP/metric contracts pass in normal and ASan/UBSan
+builds. This narrows one phase-1 dependency; the broader private HTTP header
+and shared Chat/Responses lifecycle remain open.
