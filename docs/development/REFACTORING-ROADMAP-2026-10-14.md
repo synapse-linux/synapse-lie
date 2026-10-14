@@ -46,10 +46,11 @@ independent engines or a general-purpose callback framework.
 | 7. Build and public contracts | Remove obsolete options/headers after callers migrate. Keep generic core headers free of Qwen/Gufo types. Simplify CMake target groups, update README, `docs/PROGRESS.md`, ABI/state/metrics contracts and build provenance. | Build graph has one source owner per feature, no stale product Gufo link, and docs describe observed behavior rather than intended behavior. |
 
 Phase 4 progress: the owner now collects decode-ready rows and resolves each
-row's steering, MTP and reasoning-close budget in named C17 operations before
-batch admission. Slot traversal and publication order are unchanged. This is
-an ownership boundary within the decode path; dispatch, validation and
-publication still share `lie_core_decode_ready()`, and phase 4 is open.
+row's steering, MTP and reasoning-close budget before batch admission.
+Numerical dispatch, batch-wide validation and output publication have separate
+C17 operations in the same owner module. Slot traversal, cancellation and
+credit order are unchanged. The broader owner-step admission/preparation
+boundary and measured host-control cost still keep phase 4 open.
 
 Phase 3 progress: the server and native core bench now use one C17 loop-option
 parser and both apply loop and generation policies to `lie_core`. Benchmark

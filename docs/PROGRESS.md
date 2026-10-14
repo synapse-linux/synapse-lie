@@ -709,6 +709,15 @@ selection retains the independent JSON parser assertion in
 `evidence/core-decode-row-owner-20261014/result.json` records command exits.
 No original-model PP/TG measurement or phase-4 completion is claimed.
 
+The decode owner now calls separate dispatch, whole-batch validation and
+publication operations. The validation boundary precedes any output-credit
+commit; cancellation and failed rows still retire through the publication
+owner. The final slice passes 18 focused core contracts and three HTTP
+contracts in both normal and ASan/UBSan builds. Local command exits are in
+`evidence/core-decode-phase-boundaries-20261014/result.json`. This remains a
+source-ownership change; the phase-4 host-control and original-model
+performance gates have not run.
+
 ## Q2 refactoring performance investigation — October 14, 2026
 
 The original-weight checkpoint now uses the historical `corpus-walk-v2`
