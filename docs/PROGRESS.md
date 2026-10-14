@@ -18,8 +18,23 @@ The existing TensorFold source-fidelity regression passes, including its eight
 mutation counterexamples, after keeping the new include outside the preserved
 body. The initial source-check failure and corrected receipt are retained in
 `evidence/qwen38-ds4-gdn-scan-20261014-r1/`. This is source validation only;
-CUDA build/numerical/model/performance acceptance remain pending. Decode's
-fused chain is unchanged and still requires a separate source adaptation.
+CUDA build/numerical/model/performance acceptance remain pending. The original fused decode chain remains available.
+The follow-up connects the same scan to the shared decode entry behind a
+separate OFF-by-default `LIE_DS4_GDN_DECODE_CANDIDATE`. The C17 contract admits
+Q/Y for GGUF decode, so the existing workspace planner/binder owns both loans.
+Front/scan/back run on the same stream; the serial ABI retains sticky finite
+checking after all state/output writers and preserves an existing fault without
+reading skipped outputs. The donor's scan mapping is reused, while BF16
+boundaries and no-contraction arithmetic remain explicit LIE adaptations.
+
+Two existing/new host contract fixtures pass with candidate OFF/ON, normally
+and under ASan/UBSan. They cover buffer extents, guard aliases, rejected spans,
+serial layout and submission failure ordering, not the CUDA kernel body.
+Evidence is under the same directory (`decode-*-ctest.log`). GPU compilation
+and arithmetic remain pending for both phases. Before any persistent-cache
+qualification, the compiled candidates must also enter the executor's cache
+identity and linked-path metadata; their arithmetic is not interchangeable
+with historical cached prefixes.
 No SP item closes, and no performance result is claimed for this candidate.
 
 ## SP11/SP18 joined projection integration correction — October 14, 2026

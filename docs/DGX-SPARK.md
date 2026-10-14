@@ -621,7 +621,9 @@ comparison geometry; prior context curves remain evidence for their actual scope
 SP16 residual work now includes the imported DS4 GDN scan candidate, wired
 through the common prefill entry with existing loans. Source mapping and the
 8/9-row fixture boundary are recorded in [PROGRESS](PROGRESS.md#sp16-residual-gdn-scan-import--october-14-2026).
-It is not CUDA-qualified or a default, and does not close SP16 or change decode.
+The same scan is now connected to decode as a separately selectable internal
+candidate, with planner-owned Q/Y and serial fault handling. Both candidates
+remain OFF and require CUDA qualification; neither closes SP16.
 
 Current corrected-GDN profile (same fixed2K geometry): decode38.938 ms/token
 wall,37.802 ms GPU-event union,1.136 ms outside. Largest sections: Q8 GDN

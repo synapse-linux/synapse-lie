@@ -35,6 +35,12 @@ int main(void) {
         a.convention=convention;
         a.mode=mode;spans(&a);assert(lie_cuda_gdn_validate(&a,&s,&e)==LIE_OK);
         assert(s.channels==10240 && s.projection_width==16480 && s.bytes[LIE_GDN_STATE_IN]==3145728);
+        unsigned prepared=mode==LIE_GDN_PREFILL;
+#ifdef LIE_DS4_GDN_DECODE_CANDIDATE
+        prepared|=mode==LIE_GDN_DECODE&&convention==LIE_GDN_GGUF_TILED;
+#endif
+        assert(s.bytes[LIE_GDN_Q]==(prepared?s.bytes[LIE_GDN_K]:0u));
+        assert(s.bytes[LIE_GDN_Y]==(prepared?s.bytes[LIE_GDN_V]:0u));
         unsigned n=mode==1?5:3;calls=fail_at=0;assert(lie_cuda_gdn_enqueue(&a,&e)==LIE_OK && calls==n);
         assert(trace[0]==0 && trace[n-1]==6);
         if (mode==1) assert(trace[1]==2 && trace[2]==3 && trace[3]==4);else assert(trace[1]==(mode?5u:1u));

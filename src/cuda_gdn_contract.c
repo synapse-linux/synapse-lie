@@ -26,7 +26,13 @@ lie_status lie_cuda_gdn_layout(const lie_cuda_gdn_args *a,lie_cuda_gdn_sizes *s,
         b[LIE_GDN_A_LOG]=b[LIE_GDN_DT_BIAS]=nv*4;b[LIE_GDN_NORM]=128*2;
         b[LIE_GDN_OUTPUT]=r*nv*128*2;b[LIE_GDN_SUMS]=r*nv*4*4;
     }
-    if (a->mode==LIE_GDN_PREFILL) { b[LIE_GDN_Q]=b[LIE_GDN_K];b[LIE_GDN_Y]=b[LIE_GDN_V]; }
+    uint32_t prepared=a->mode==LIE_GDN_PREFILL;
+#ifdef LIE_DS4_GDN_DECODE_CANDIDATE
+    /* DS4 scan uses the existing prepared front/back buffers for decode too.
+     * Admission and binding must see this extent before any kernel launch. */
+    prepared|=a->mode==LIE_GDN_DECODE&&a->convention==LIE_GDN_GGUF_TILED;
+#endif
+    if (prepared) { b[LIE_GDN_Q]=b[LIE_GDN_K];b[LIE_GDN_Y]=b[LIE_GDN_V]; }
     return LIE_OK;
 }
 static lie_status buffers_validate(const lie_cuda_gdn_args *a,const lie_cuda_gdn_sizes *s,lie_error *e) {

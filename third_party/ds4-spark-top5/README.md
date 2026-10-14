@@ -163,6 +163,11 @@ four contiguous key columns per lane and XOR reductions. The shared core
 LIE lends separate prepared F32 Q/K and gates, BF16 V/Y, and out-of-place
 F32 state. Its existing front/back kernels, BF16 boundaries, guard and
 `--fmad=false` contract remain; this is not full F32 DS4 pipeline parity.
-No temporary allocation or host synchronization is introduced. Decode keeps
-its fused implementation. GPU compilation, numeric qualification and complete
-fixed2048 performance comparison of this candidate remain pending.
+No temporary allocation or host synchronization is introduced. Decode has an independent OFF-by-default `LIE_DS4_GDN_DECODE_CANDIDATE`:
+its common decode entry uses the existing front/back and the same DS4 scan.
+The C17 layout admits Q/Y for GGUF decode before binding; serial callers retain
+a same-stream sticky finite check after the state/output writers. Replay and
+non-GGUF conventions keep their existing paths. Both phase candidates still
+need GPU compilation, numeric qualification and complete fixed2048 comparison.
+Host admission/guard/alias/order fixtures pass with and without the decode
+candidate, including ASan/UBSan; they are not GPU arithmetic evidence.

@@ -203,7 +203,40 @@ __global__ void __launch_bounds__(1024) replay_kernel(
 
 }  // namespace
 
+#ifdef LIE_DS4_GDN_DECODE_CANDIDATE
+#include "ds4_spark_gdn_scan.cuh"
+/* Serial callers previously received the chain kernel's sticky finite check.
+ * Keep it after all output/state writers, on the same owned stream. */
+__global__ static void ds4_decode_status(const float *state,size_t state_count,
+    const __nv_bfloat16 *output,size_t output_count,const float *sums,
+    size_t sum_count,unsigned *status) {
+    if(atomicOr(status,0u))return;
+    const size_t first=(size_t)blockIdx.x*blockDim.x+threadIdx.x;
+    const size_t stride=(size_t)gridDim.x*blockDim.x;
+    bool bad=false;
+    for(size_t i=first;i<state_count;i+=stride)bad|=!isfinite(state[i]);
+    for(size_t i=first;i<output_count;i+=stride)bad|=!isfinite(__bfloat162float(output[i]));
+    for(size_t i=first;i<sum_count;i+=stride)bad|=!isfinite(sums[i]);
+    if(bad)atomicOr(status,0x80000000u);
+}
+#endif
+
 extern "C" lie_status lie_cuda_gdn_decode(const lie_cuda_gdn_args *a,lie_cuda_span guard,uint32_t sticky,lie_error *e) {
+#ifdef LIE_DS4_GDN_DECODE_CANDIDATE
+    if(a->convention==LIE_GDN_GGUF_TILED) {
+        lie_status s=lie_cuda_gdn_front(a,guard,e);if(s!=LIE_OK)return s;
+        s=lie_ds4_gdn::enqueue(a,guard,e);if(s!=LIE_OK)return s;
+        s=lie_cuda_gdn_back(a,guard,e);if(s!=LIE_OK)return s;
+        if(sticky) {
+            ds4_decode_status<<<128,256,0,gs(a)>>>(gp<float>(a,LIE_GDN_STATE_OUT),
+                (size_t)a->nv*128u*128u,gp<__nv_bfloat16>(a,LIE_GDN_OUTPUT),
+                (size_t)a->rows*a->nv*128u,gp<float>(a,LIE_GDN_SUMS),
+                (size_t)a->rows*a->nv*4u,(unsigned *)guard.data);
+            return gr(cudaGetLastError(),e);
+        }
+        return LIE_OK;
+    }
+#endif
     auto launch=[&](auto kernel) {
         kernel<<<a->nv,1024,0,gs(a)>>>(gp<__nv_bfloat16>(a,LIE_GDN_PROJECTION),gp<__nv_bfloat16>(a,LIE_GDN_CONV_IN),
             gp<__nv_bfloat16>(a,LIE_GDN_CONV_WEIGHT),gp<float>(a,LIE_GDN_STATE_IN),gp<float>(a,LIE_GDN_A_LOG),
