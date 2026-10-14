@@ -1,6 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Core-first refactoring checkpoint — October 14, 2026
+
+The active worktree is `feature/http-private-transport-header`. Further GLM
+provider cleanup is deferred while the shared C17 core admission, owner,
+event and state contracts are consolidated for Qwen Strix Halo and GLM.
+`core_steering.c` now owns live and scheduled steering transitions, and
+`core_admission.c` has one private sequence-configuration operation for the
+existing cache-scope, vision, generation, constraint and logprob order. Both
+bench and server link the same `lie_core`; no model dispatch was changed.
+
+Normal and ASan/UBSan builds pass. Five focused core, prefill, output-schema
+and vision CTests pass 5/5 in each build. `core-semantic-events` still exits 8
+at the parser assertion in `tests/test_core_events.c:176`; the same failure was
+reproduced with the unchanged admission source before this extraction. It is
+not counted as passing or as a newly introduced regression. No original-model
+benchmark was run because the core phase remains open. The roadmap now states
+the active core-first order separately from historical package A–F status.
+
 ## Bench/server feature reachability audit — October 14, 2026
 
 The [source-backed feature matrix](development/BENCH-SERVER-FEATURE-MATRIX-2026-10-14.md)

@@ -35,9 +35,33 @@ model executor. Qwen on Strix Halo and GLM must then consume the same core
 contracts; provider-only cleanup does not complete a core phase. Work on this
 feature branch does not include integration into another branch.
 
-## Ordered work
+## Current execution order
 
-| Phase | Source change | Required result before the next phase |
+The numbered phases below identify acceptance areas, not the order of the next
+edits. Packages A-D are historical deliveries and do not authorize work on
+another branch. The active sequence on this feature branch is:
+
+1. **Core C17:** finish admission, owner transitions, event/credit publication,
+   cancellation and shared state/capability contracts (phases 0, 0b, 4 and the
+   core part of 5). Keep bench and server on the same core implementation.
+2. **Client parity:** make matched bench and server inputs use those contracts;
+   retain explicit raw-ID versus Chat differences (phase 3).
+3. **HTTP boundaries:** finish OpenAI/Actuator separation and the request
+   lifecycle on top of the core contract (phases 1 and 2).
+4. **Model executors:** migrate Qwen on Strix Halo and GLM, one family and one
+   operator at a time, to the typed core selection contract (phases 5 and 5a).
+5. **Gufo retirement and build cleanup:** remove each upstream responsibility
+   only after its owned path passes the applicable acceptance gate (phases 6
+   and 7).
+
+Each intermediate source slice receives focused functional checks. The matched
+original-model performance benchmark is due when an applicable phase closes,
+using the same reference and coordination protocol. A source extraction alone
+does not close a phase or establish a speed change.
+
+## Workstreams and acceptance gates
+
+| Phase | Source change | Acceptance gate for this workstream |
 | --- | --- | --- |
 | 0. Inventory and invariants | Record the current `lie_core_request` path, connection/job/record ownership, preparation tickets, output publication and Gufo call map. Capture the present bench/server feature matrix and baseline build/test times. | Each mutable state has one named owner and a documented acquire/retire transition. The audit names intentionally different raw-ID and chat-template inputs. No speculative “duplicate” removal. |
 | 0a. Consolidate completed work | Use the [cross-branch review](REFACTORING-AUDIT-2026-10-14.md#cross-branch-integration-review) to select functional slices. Separate committed changes from working-tree changes and distinguish existing source from missing Git ancestry. Preserve failed experiments and frozen baselines outside the selected product. | One identified integration base, a source hash for each selected slice, explicit dependency order and a resolved conflict review. A clean textual merge is not acceptance. GLM is integrated with its selected profile; negative experiments stay opt-in. CUDA, Q2 and NPU require separate review. |
@@ -76,6 +100,10 @@ Owner-side steering changes and scheduled boundary application now have one
 core source owner, `core_steering.c`. Live and scheduled changes share the
 provider-change/refresh/scale-confirmation rule; `core_admission.c` keeps job
 preparation. This is a core ownership slice, not phase-4 completion.
+Sequence configuration is being separated from admission publication within
+`core_admission.c`; the extracted operation preserves the existing cache-scope,
+vision, generation, constraint and logprob order. This remains a core source
+boundary, not a completed phase or an original-model performance result.
 
 Phase 4 acceptance needs a new causal comparison after Q2 integration. The
 Q2 recovery worktree still uses a monolithic `lie_owner_step()` in
@@ -303,8 +331,12 @@ records host, sanitizer and HIP build checks. It does not qualify an original
 GLM model request, complete HTTP/tool/cache behavior or a throughput change.
 The older `feature/glm53-dsa-decode-split` worktree remains clean at its source
 head; future GLM work starts from updated `develop` to retain these ABI fixes.
-The directly requested GLM merge was completed ahead of packages A–D; those
-packages remain the next refactoring sequence.
+The directly requested GLM merge was completed ahead of packages A–D; the
+package order below records that earlier integration sequence.
+
+The package table below records that earlier integration sequence. It is not
+the current edit order: further GLM numerical changes wait for the shared C17
+core boundaries listed above. This worktree is not the owner's merge branch.
 
 | Order | Reviewable delivery | Acceptance boundary |
 | --- | --- | --- |
