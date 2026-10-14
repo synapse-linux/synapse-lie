@@ -298,7 +298,7 @@ class CoreBench(unittest.TestCase):
             self.assertEqual(result['jobs'][0]['output_ids'],result['jobs'][1]['output_ids'])
             output.unlink()
             for change in ({'model':'wrong-model'}, {'stream':True},
-                           {'temperature':0.7}, {'n':2}):
+                           {'temperature':0.7}):
                 bad=request|change;source.write_text(json.dumps(bad))
                 run=subprocess.run(base,capture_output=True,text=True,timeout=15)
                 self.assertEqual(run.returncode,2,run.stderr)
@@ -309,6 +309,34 @@ class CoreBench(unittest.TestCase):
                 run=subprocess.run(base+extra,capture_output=True,text=True,timeout=15)
                 self.assertEqual(run.returncode,2,run.stderr)
                 self.assertFalse(output.exists())
+
+    def test_chat_choices_are_one_core_request_not_independent_users(self):
+        with tempfile.TemporaryDirectory(prefix='lie-core-chat-choices-') as tmp:
+            root=Path(tmp);source=root/'chat.json';output=root/'chat.jsonl'
+            request={'model':'cpu-test-fixture','messages':[{'role':'user','content':'one two three'}],
+                     'max_tokens':16,'n':2,'chat_template_kwargs':{'enable_thinking':False}}
+            source.write_text(json.dumps(request))
+            base=[BINARY,'--suite','core','--model',':fixture:',
+                  '--chat-file',str(source),'--output',str(output),
+                  '--context','128','--chunk','4','--kv-cache-ram-mb','0',
+                  '--repetitions','2']
+            run=subprocess.run(base,capture_output=True,text=True,timeout=15)
+            self.assertEqual(run.returncode,0,run.stderr)
+            result=REPORT['read_result'](output)
+            self.assertEqual(result['identity']['cohort_kind'],'chat-choices')
+            self.assertEqual(result['identity']['users'],2)
+            self.assertEqual([r['user'] for r in result['jobs']],[0,1,0,1])
+            self.assertEqual(len(result['samples']),2)
+            self.assertEqual(result['jobs'][0]['output_ids'],result['jobs'][1]['output_ids'])
+            output.unlink()
+            refused=subprocess.run(base+['--users','3'],capture_output=True,text=True,timeout=15)
+            self.assertEqual(refused.returncode,2,refused.stderr)
+            self.assertFalse(output.exists())
+            request.update(temperature=0.5,seed=7)
+            source.write_text(json.dumps(request))
+            refused=subprocess.run(base,capture_output=True,text=True,timeout=15)
+            self.assertEqual(refused.returncode,2,refused.stderr)
+            self.assertFalse(output.exists())
 
     def test_failure_preserved_and_no_average(self):
         with tempfile.TemporaryDirectory(prefix='lie-core-failure-') as tmp:

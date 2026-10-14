@@ -141,6 +141,25 @@ def main(bench, server):
         assert served["usage"]["completion_tokens"] == chat_job["output_tokens"]
         assert served["choices"][0]["finish_reason"] == chat_job["finish"]
 
+        # n=2 must use the server's single-request choices admission, not two
+        # unrelated bench submissions that happen to share a prompt.
+        chat_request["n"] = 2
+        chat_file.write_text(json.dumps(chat_request), encoding="utf-8")
+        chat_output.unlink()
+        choices_sample = run(bench, "--suite", "core", "--config-dir", str(root),
+                             "--model", ":fixture:", "--chat-file", str(chat_file),
+                             "--output", str(chat_output), "--repetitions", "1",
+                             "--warmups", "0")
+        assert choices_sample.returncode == 0, choices_sample.stderr
+        choice_events = [json.loads(line) for line in chat_output.read_text().splitlines()]
+        choice_jobs = [row for row in choice_events if row["event"] == "job"]
+        served_choices = serve_profile(server, root, chat_request)
+        assert choice_events[0]["cohort_kind"] == "chat-choices"
+        assert len(choice_jobs) == len(served_choices["choices"]) == 2
+        assert [row["user"] for row in choice_jobs] == [0, 1]
+        assert [row["finish"] for row in choice_jobs] == [row["finish_reason"] for row in served_choices["choices"]]
+        assert sum(row["output_tokens"] for row in choice_jobs) == served_choices["usage"]["completion_tokens"]
+
         for binary, base in ((bench, ["--suite", "core"]), (server, [])):
             assert run(binary, *base, "--config-check").returncode == 2
             bad = run(binary, *base, "--profile", "demo", "--config-check")

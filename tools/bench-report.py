@@ -231,6 +231,9 @@ def read_core_result(path,rows):
     if state_format.startswith('synthetic-') and not identity.get('synthetic'):
         raise ValueError('synthetic state format in a model benchmark')
     users=identity['users'];reps=identity['warmups']+identity['repetitions']
+    cohort_kind=identity.get('cohort_kind','independent-users')
+    if cohort_kind not in ('independent-users','chat-choices') or (cohort_kind=='chat-choices' and (identity.get('input_kind')!='chat-messages' or users<2)):
+        raise ValueError('invalid core cohort kind')
     loop_policy={
         'loop_detection':identity.get('loop_detection','report'),
         'loop_max_period':identity.get('loop_max_period',256),
@@ -330,7 +333,7 @@ def read_core_result(path,rows):
             raise ValueError('core batch width accounting')
     measured=[r for r in jobs if not r['warmup']]
     point={k:identity[k] for k in ['users','context_capacity','prefill_chunk','input_kind','output_limit','repetitions']}
-    point.update(loop_policy=loop_policy,reasoning_policy=reasoning_policy,cache_policy=cache_policy,prefix_cache_bytes=cache_budget,
+    point.update(cohort_kind=cohort_kind,loop_policy=loop_policy,reasoning_policy=reasoning_policy,cache_policy=cache_policy,prefix_cache_bytes=cache_budget,
         checkpoint_policy=identity.get('checkpoint_policy','legacy'),checkpoint_parameters={key:identity.get(key,0) for key in policy_keys},
         checkpoint_flags={key:identity.get(key,False) for key in policy_flags},
         cache_retention_policy=identity.get('cache_retention_policy','lru'),checkpoint_compression=identity.get('checkpoint_compression',False),
@@ -357,7 +360,7 @@ def compare_core(a,b,compare_cache_build=False):
     if a['identity']['suite']!='core' or b['identity']['suite']!='core' or a['identity']['synthetic']!=b['identity']['synthetic']:
         raise ValueError('core scope/provider-kind mismatch')
     p=a['configurations'][0];q=b['configurations'][0]
-    for k in ['users','context_capacity','prefill_chunk','input_kind','output_limit','physical_ids_sha256','cache_policy','prefix_cache_bytes','ssd_quota_bytes','ssd_staging_bytes']:
+    for k in ['users','cohort_kind','context_capacity','prefill_chunk','input_kind','output_limit','physical_ids_sha256','cache_policy','prefix_cache_bytes','ssd_quota_bytes','ssd_staging_bytes']:
         if p[k]!=q[k]:raise ValueError('core comparison input/settings mismatch')
     if p['loop_policy']!=q['loop_policy']:raise ValueError('core loop policy mismatch')
     if p['reasoning_policy']!=q['reasoning_policy']:raise ValueError('core reasoning policy mismatch')

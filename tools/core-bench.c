@@ -2,6 +2,7 @@
 /* Direct client of the production C core. Reports client and executor scopes. */
 #include "lie/core.h"
 #include "lie/chat.h"
+#include "lie/choices.h"
 #include "lie/events.h"
 #include "lie/model_config.h"
 #include "lie/worker.h"
@@ -218,10 +219,10 @@ static bool progress(lie_core *core,const consumer *rows,unsigned users,
     }
     return emit(stderr,line);
 }
-static bool sample(lie_core *c,const lie_core_request *r,unsigned users,unsigned rep,bool warmup,
+static bool sample(lie_core *c,const lie_core_request *r,unsigned users,bool chat_choices,unsigned rep,bool warmup,
                    unsigned timeout,unsigned progress_ms,const lie_steering_schedule *plan,witness *w,
                    lie_job_info *completed,FILE *f,char error[256]) {
-    consumer rows[LIE_CORE_JOBS]={0};bool ok=false;unsigned finished=0;
+    consumer rows[LIE_CORE_JOBS]={0};lie_choices *choices=NULL;bool ok=false;unsigned finished=0;
     int32_t *output=NULL;
     uint64_t begin=now(),last=0,deadline=begin+(uint64_t)timeout*1000000u,next_progress=begin;
     if(!begin){snprintf(error,256,"clock failure");return false;}
@@ -231,7 +232,13 @@ static bool sample(lie_core *c,const lie_core_request *r,unsigned users,unsigned
     lie_core_info before;lie_core_snapshot(c,&before);
     lie_attention_dispatch_info dispatch_before;lie_attention_dispatch_info_init(&dispatch_before);
     bool dispatch_start=lie_core_attention_dispatch_snapshot(c,&dispatch_before,NULL)==LIE_OK;
-    for(unsigned i=0;i<users;++i){rows[i].start=now();rows[i].scheduled=plan!=NULL;
+    if(chat_choices){
+        uint64_t admitted=now();
+        if(!admitted||lie_core_submit_choices_steering(c,r,users,plan,&choices)){
+            snprintf(error,256,"core choices admission refused");goto done;}
+        for(unsigned i=0;i<users;++i){rows[i].start=admitted;rows[i].scheduled=plan!=NULL;
+            rows[i].job=lie_choices_job(choices,i);}
+    }else for(unsigned i=0;i<users;++i){rows[i].start=now();rows[i].scheduled=plan!=NULL;
         if(!rows[i].start||lie_core_submit_steering(c,r,plan,&rows[i].job)){snprintf(error,256,"core admission refused");goto done;}}
     while(finished<users){
         if(interrupted||!now()||now()>=deadline){snprintf(error,256,"interrupted or core deadline exceeded");goto done;}
@@ -380,7 +387,8 @@ done:
     if(progress_ms&&!progress(c,rows,users,rep,warmup,begin,true)){
         snprintf(error,256,"core progress output failed");ok=false;
     }
-    for(unsigned i=0;i<users;++i)if(rows[i].job)lie_job_release(rows[i].job);
+    if(choices){if(!ok)lie_choices_cancel(choices);lie_choices_release(choices);}
+    else for(unsigned i=0;i<users;++i)if(rows[i].job)lie_job_release(rows[i].job);
     free(output);
     return ok;
 }
@@ -683,7 +691,7 @@ static bool prefill_cache_probe(lie_core *core,const lie_core_request *request,c
             snprintf(error,256,"prefill cache namespace change refused");return false;
         }
         lie_job_info info;
-        if(!sample(core,request,1,step,false,timeout,0,NULL,w,&info,f,error))return false;
+        if(!sample(core,request,1,false,step,false,timeout,0,NULL,w,&info,f,error))return false;
         uint64_t deadline=now()+(uint64_t)timeout*1000000u;
         lie_core_info state;
         do{
@@ -748,7 +756,7 @@ int lie_core_bench_main(int argc,char **argv) {
         if(model_config->profile.max_output_tokens_set)tg=generation_policy.max_output_tokens;
     }
     for(int i=1;i<argc;++i){
-        if(!strcmp(argv[i],"--help")){puts("Usage: synapse-lie-bench --suite core --model FIRST-SHARD --output NEW-JSONL\n  [--config-dir DIR --profile NAME] [--config-check]\n  (--prompt-file UTF8 | --tokens-file JSON-INT-ARRAY | --chat-file OPENAI-CHAT-JSON) [--model-id ID] [--context 128..1048576] [--rope-scaling native|yarn2|yarn4]\n  [--model-mtp PREDICTOR.gguf --mtp-draft-tokens N] [--model-vision PROJECTOR.gguf --image-file PNG-OR-JPEG] [--prefill-chunk 1..32768] [--prefill-capacity 1..32768] [--users 1..8] [--tg 128] [--warmups 0] [--repetitions 3]\n  [--loop-detection off|report|stop] [--loop-max-period 1..512] [--loop-min-repeats 2..65536] [--loop-min-tokens 2..1048576]\n  [--temperature 0..2 --seed 0..9223372036854775807] [--top-p 0<p<=1] [--top-k 0..2147483647] [--min-p 0..1]\n  [--frequency-penalty -2..2] [--presence-penalty -2..2] [--ignore-eos]\n  [--dir-steering-file LAYER-MAJOR.f32 --dir-steering-ffn -100..100 --dir-steering-attn -100..100] [--dir-steering-plan JSON-FILE]\n  [--timeout-ms 600000] [--progress-ms 0|100..60000] [--diagnostics] [--graphs DIRECTORY] [--kv-cache-ram-mb 4096] [--kv-cache-policy ds4|legacy]\n  [--kv-cache-min-tokens 512] [--kv-cache-cold-max-tokens 30000] [--kv-cache-continued-interval-tokens 10000]\n  [--kv-cache-boundary-trim-tokens 32] [--kv-cache-boundary-align-tokens 2048] [--kv-cache-text-prefix on|off] [--kv-cache-capture-finish on|off]\n  [--kv-disk-dir ABSOLUTE-DIRECTORY --kv-disk-space-mb N --kv-disk-staging-mb N]\n  [--reactive-probe] requires physical tokens, C2, one repetition, no warmup/cache/vision, TG>=16; holds a borrowed output loan while a peer completes, then cancels the held job. Functional gate, not a throughput benchmark.\n  [--prefill-probe live|ram|ssd] functional qualification only: physical tokens longer than the initial chunk, larger explicit capacity, greedy --ignore-eos, TG>=32, one repetition, no warmup/graphs/progress/vision/steering. live uses C2/cache off; ram uses C1/RAM only; ssd uses C1/SSD only. Live changes preserve active/queued choices, borrowed output and peer progress; cancellation during prefill must recover. Cache probes require full-prefix cold/hot reuse across chunk changes; capacity never changes.\nDirect shared reactive core; raw text has no chat template. EOS ends generation by default; --ignore-eos continues to the fixed token budget and records the EOS token without masking it. Only raw-text/token samples allow this flag; vision and reactive probes retain natural EOS. Greedy AR by default; nonzero temperature requires an explicit reproducible seed. RAM prefix cache on by default (zero disables); KV disk persistence is opt-in; MTP requires an explicit predictor; KV reuse requires complete admitted predictor state; vision accepts a prompt file and an image; MTP and vision can be combined.\nReports core-client total/first-token latency and separate per-job executor calls. Progress is optional JSONL on stderr; 0 disables it. Snapshots report completed prefill tokens, cache reuse and confirmed output, with a final observation before job release. Progress applies to regular samples, not --reactive-probe. --diagnostics adds cumulative shared-core pipeline counters, including warmups, to regular samples; disabled by default. Per-job gaps and credit waits overlap. Reports reject comparing enabled and disabled observation modes as matched settings.\nSteering uses fixed initial model-wide scales (defaults FFN 1, attention 0), a bounded 16 MiB vector bank and shared RAM/SSD semantic identity. --dir-steering-plan reads 1..64 changes [{\"position\":0,\"ffn\":1,\"attention\":0}, ...] at strictly increasing retained physical frontiers, splitting prefill/MTP work and recording applied results. Unreached changes fail the sample. Plans require a bank and are excluded from --reactive-probe. Numerical GPU qualification remains pending.\nShared GPU requires coordinated admission. Synthetic builds are NOT-INFERENCE.");puts("--chat-file uses the server Chat parser and request conversion for one text-only, non-streaming choice. JSON max_tokens supplies --tg when omitted; Chat sampling belongs in JSON. --model-id must match the Chat model field.");return 0;}
+        if(!strcmp(argv[i],"--help")){puts("Usage: synapse-lie-bench --suite core --model FIRST-SHARD --output NEW-JSONL\n  [--config-dir DIR --profile NAME] [--config-check]\n  (--prompt-file UTF8 | --tokens-file JSON-INT-ARRAY | --chat-file OPENAI-CHAT-JSON) [--model-id ID] [--context 128..1048576] [--rope-scaling native|yarn2|yarn4]\n  [--model-mtp PREDICTOR.gguf --mtp-draft-tokens N] [--model-vision PROJECTOR.gguf --image-file PNG-OR-JPEG] [--prefill-chunk 1..32768] [--prefill-capacity 1..32768] [--users 1..8] [--tg 128] [--warmups 0] [--repetitions 3]\n  [--loop-detection off|report|stop] [--loop-max-period 1..512] [--loop-min-repeats 2..65536] [--loop-min-tokens 2..1048576]\n  [--temperature 0..2 --seed 0..9223372036854775807] [--top-p 0<p<=1] [--top-k 0..2147483647] [--min-p 0..1]\n  [--frequency-penalty -2..2] [--presence-penalty -2..2] [--ignore-eos]\n  [--dir-steering-file LAYER-MAJOR.f32 --dir-steering-ffn -100..100 --dir-steering-attn -100..100] [--dir-steering-plan JSON-FILE]\n  [--timeout-ms 600000] [--progress-ms 0|100..60000] [--diagnostics] [--graphs DIRECTORY] [--kv-cache-ram-mb 4096] [--kv-cache-policy ds4|legacy]\n  [--kv-cache-min-tokens 512] [--kv-cache-cold-max-tokens 30000] [--kv-cache-continued-interval-tokens 10000]\n  [--kv-cache-boundary-trim-tokens 32] [--kv-cache-boundary-align-tokens 2048] [--kv-cache-text-prefix on|off] [--kv-cache-capture-finish on|off]\n  [--kv-disk-dir ABSOLUTE-DIRECTORY --kv-disk-space-mb N --kv-disk-staging-mb N]\n  [--reactive-probe] requires physical tokens, C2, one repetition, no warmup/cache/vision, TG>=16; holds a borrowed output loan while a peer completes, then cancels the held job. Functional gate, not a throughput benchmark.\n  [--prefill-probe live|ram|ssd] functional qualification only: physical tokens longer than the initial chunk, larger explicit capacity, greedy --ignore-eos, TG>=32, one repetition, no warmup/graphs/progress/vision/steering. live uses C2/cache off; ram uses C1/RAM only; ssd uses C1/SSD only. Live changes preserve active/queued choices, borrowed output and peer progress; cancellation during prefill must recover. Cache probes require full-prefix cold/hot reuse across chunk changes; capacity never changes.\nDirect shared reactive core; raw text has no chat template. EOS ends generation by default; --ignore-eos continues to the fixed token budget and records the EOS token without masking it. Only raw-text/token samples allow this flag; vision and reactive probes retain natural EOS. Greedy AR by default; nonzero temperature requires an explicit reproducible seed. RAM prefix cache on by default (zero disables); KV disk persistence is opt-in; MTP requires an explicit predictor; KV reuse requires complete admitted predictor state; vision accepts a prompt file and an image; MTP and vision can be combined.\nReports core-client total/first-token latency and separate per-job executor calls. Progress is optional JSONL on stderr; 0 disables it. Snapshots report completed prefill tokens, cache reuse and confirmed output, with a final observation before job release. Progress applies to regular samples, not --reactive-probe. --diagnostics adds cumulative shared-core pipeline counters, including warmups, to regular samples; disabled by default. Per-job gaps and credit waits overlap. Reports reject comparing enabled and disabled observation modes as matched settings.\nSteering uses fixed initial model-wide scales (defaults FFN 1, attention 0), a bounded 16 MiB vector bank and shared RAM/SSD semantic identity. --dir-steering-plan reads 1..64 changes [{\"position\":0,\"ffn\":1,\"attention\":0}, ...] at strictly increasing retained physical frontiers, splitting prefill/MTP work and recording applied results. Unreached changes fail the sample. Plans require a bank and are excluded from --reactive-probe. Numerical GPU qualification remains pending.\nShared GPU requires coordinated admission. Synthetic builds are NOT-INFERENCE.");puts("--chat-file uses the server Chat parser and request conversion for text-only, non-streaming Chat. JSON n=2..8 uses the server core multi-choice admission with greedy sampling only; --users, if supplied, must equal n. JSON max_tokens supplies --tg when omitted; Chat sampling belongs in JSON. --model-id must match the Chat model field.");return 0;}
         if(!strcmp(argv[i],"--build-info")){build_info=true;continue;}
         if(!strcmp(argv[i],"--config-check")){config_check=true;continue;}
         if(!strcmp(argv[i],"--config-dir")||!strcmp(argv[i],"--profile")){if(++i==argc)goto usage;continue;}
@@ -862,16 +870,20 @@ int lie_core_bench_main(int argc,char **argv) {
         chat_owned=true;
         if(chat.max_tokens&&!(seen&256u))tg=chat.max_tokens;
         json_object *steering_field=NULL;
-        if(chat.choices!=1||chat.stream||chat.background||chat.store||chat.image_count||
+        if(!chat.choices||chat.choices>LIE_CORE_JOBS||
+           ((seen&128u)&&users!=chat.choices)||chat.stream||chat.background||chat.store||chat.image_count||
            (chat.max_tokens&&chat.max_tokens!=tg)||tg>=context||
            json_object_object_get_ex(chat.json_owner,"dir_steering_plan",&steering_field)||
-           (chat.generation.temperature>0&&chat.generation.seed<0))goto usage;
+           (chat.generation.temperature>0&&chat.generation.seed<0)||
+           (chat.choices>1&&chat.generation.temperature>0))goto usage;
+        users=chat.choices;
+        if(!model_config)options.max_active=users;
         lie_chat_core_request(&chat,&request);
         request.max_tokens=tg;
         generation_policy.max_output_tokens=tg;
     }
     json_object *identity=event("identity");text(identity,"schema","synapse-lie.core-bench.v1");text(identity,"suite","core");
-    text(identity,"execution","shared-reactive-core");text(identity,"mode",mtp?(encoder?"mtp+vision":"mtp"):(encoder?"vision":"ar"));text(identity,"vision_model",encoder?encoder:"");text(identity,"mtp_model",mtp?mtp:"");number(identity,"mtp_draft_tokens_requested",mtp_drafts);text(identity,"provider",lie_backend_name());text(identity,"build_id",LIE_BUILD_ID);
+    text(identity,"execution","shared-reactive-core");text(identity,"cohort_kind",chat_owned&&chat.choices>1?"chat-choices":"independent-users");text(identity,"mode",mtp?(encoder?"mtp+vision":"mtp"):(encoder?"vision":"ar"));text(identity,"vision_model",encoder?encoder:"");text(identity,"mtp_model",mtp?mtp:"");number(identity,"mtp_draft_tokens_requested",mtp_drafts);text(identity,"provider",lie_backend_name());text(identity,"build_id",LIE_BUILD_ID);
     text(identity,"ownership",lie_backend_ownership());text(identity,"source_pin",lie_backend_source_pin());
     if(model_config&&model_config->profile.id)text(identity,"model_profile",model_config->profile.id);
     text(identity,"dense_sampling",lie_backend_dense_sampling());
@@ -995,10 +1007,10 @@ int lie_core_bench_main(int argc,char **argv) {
     json_object_object_add(ready,"steering",bank);if(!emit(f,ready))goto done;
     if(prefill_probe){
         if(!strcmp(prefill_probe,"live")){
-            if(!sample(core,&request,1,0,false,timeout,0,NULL,&w,NULL,f,error)||
+            if(!sample(core,&request,1,false,0,false,timeout,0,NULL,&w,NULL,f,error)||
                !reactive_probe(core,&request,tg,timeout,mtp!=NULL,&w,f,error)||
                !prefill_cancel_probe(core,&request,timeout,f,error)||
-               !sample(core,&request,1,1,false,timeout,0,NULL,&w,NULL,f,error))goto done;
+               !sample(core,&request,1,false,1,false,timeout,0,NULL,&w,NULL,f,error))goto done;
         }else if(!prefill_cache_probe(core,&request,prefill_probe,timeout,&w,f,error))goto done;
         json_object *proof=event("prefill_probe_complete");text(proof,"mode",prefill_probe);
         json_object_object_add(proof,"synthetic",json_object_new_boolean(lie_backend_is_synthetic()));
@@ -1006,7 +1018,7 @@ int lie_core_bench_main(int argc,char **argv) {
         json_object_object_add(proof,"baseline_output_ids",ids_json(w.output,w.output_count));
         if(!emit(f,proof))goto done;
     }else if(probe){if(!reactive_probe(core,&request,tg,timeout,mtp!=NULL,NULL,f,error))goto done;}
-    else for(unsigned rep=0;rep<warmups+repetitions;++rep)if(!sample(core,&request,users,rep,rep<warmups,timeout,progress_ms,plan_path?&plan:NULL,&w,NULL,f,error))goto done;
+    else for(unsigned rep=0;rep<warmups+repetitions;++rep)if(!sample(core,&request,users,chat_owned&&chat.choices>1,rep,rep<warmups,timeout,progress_ms,plan_path?&plan:NULL,&w,NULL,f,error))goto done;
     code=0;
 done:
     if(core){lie_core_stop(core);if(!wait_core(core,LIE_STOPPED,0))code=1;else {

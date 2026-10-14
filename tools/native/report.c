@@ -434,6 +434,9 @@ static json_object *core(json_object *rows, nb_error *e) {
   CHECK(repetition_config(id) && eqs(id, "suite", "core") &&
             eqs(id, "execution", "shared-reactive-core") &&
             nb_count(id, "users", 1, 8, NULL) &&
+            (!nb_get(id,"cohort_kind") || eqs(id,"cohort_kind","independent-users") ||
+             (eqs(id,"cohort_kind","chat-choices") && eqs(id,"input_kind","chat-messages") &&
+              nb_number(id,"users")>=2)) &&
             prefill_config(id,false,&chunk,&capacity),
         "Invalid core identity");
   generation = core_generation(id);
@@ -645,6 +648,7 @@ static json_object *core(json_object *rows, nb_error *e) {
   json_object_array_add(points, point);
   nb_add(point, "generation", generation);
   nb_add(point, "steering", steering);
+  nb_str(point,"cohort_kind",nb_get(id,"cohort_kind")?nb_string(id,"cohort_kind"):"independent-users");
   nb_str(point, "eos_policy", ignore_eos ? "ignore" : "stop");
   nb_num(point,"prefill_capacity",capacity);
   fields(point, id,
@@ -1028,7 +1032,7 @@ static json_object *comparison(json_object *a, json_object *b, bool cache_build,
       }
     }
     CHECK(q, "Missing comparison point");
-    const char *samecore[] = {"users",           "context_capacity",
+    const char *samecore[] = {"users",           "cohort_kind", "context_capacity",
                               "prefill_chunk",   "prefill_capacity", "input_kind",
                               "output_limit",    "physical_ids_sha256",
                               "cache_policy",    "prefix_cache_bytes",

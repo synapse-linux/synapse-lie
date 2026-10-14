@@ -1,6 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Greedy Chat choices share core admission in bench and server — October 14, 2026
+
+The native core bench now sends a text-only Chat request with `n=2..8`
+through `lie_core_submit_choices_steering`, the same multi-choice core entry
+point used by HTTP. A separate `cohort_kind` report field distinguishes one
+Chat request with several choices from several independent `--users` jobs.
+The Python and native report comparisons reject mixing these cohorts.
+Bench output still records each choice's physical prompt, confirmed output
+and retirement. Non-greedy multi-choice is held for a per-choice witness and
+report contract; it is not silently treated as repeated greedy output.
+
+The synthetic bench suite passes 23/23, the matched HTTP/bench profile test
+passes for `n=1` and `n=2`, and the native reporter accepts a completed `n=2`
+sample. The new choice path and matched frontend test pass under ASan/UBSan
+with leak detection disabled because LeakSanitizer cannot run under this
+container's ptrace restrictions. No GPU or original-weight inference ran;
+these checks establish client behavior, not throughput.
+
 ## Core model admission has one source owner — October 14, 2026
 
 `src/core_model_admission.c` now opens the selected provider, validates its
