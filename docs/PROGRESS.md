@@ -773,12 +773,17 @@ justify removing a check. The actual model-context host profile and matched
 `corpus-walk-v2` PP/TG gate remain due after integration. Local command and
 values are in `evidence/core-phase4-synthetic-host-20261014/result.json`.
 
-The phase-4 final performance contract now calls for two fresh binaries from
-one integrated Q2 numerical source, differing only in the four C17 owner
-files changed since pre-phase-4 commit `a82d61c8`. Earlier saved-bin corpus
-checkpoints remain noncausal references. The paired original-Q2
-`corpus-walk-v2` and a separate host-CPU diagnostic can run only after the
-user-owned integration resolves; no candidate PP/TG result is claimed here.
+The phase-4 final performance contract calls for two fresh binaries from one
+integrated Q2 numerical source. A read-only comparison found that the Q2
+recovery worktree still uses monolithic `lie_owner_step()` with
+`prefill_next`, whereas this branch uses the split `lie_core_owner_step()`.
+The four-file phase-4 diff against `a82d61c8` is valid only within this
+branch; the actual merged source must first prove one owner and retain the
+selected Q2 lookahead before deriving a causal control/candidate
+pair. Earlier saved-bin corpus checkpoints remain noncausal references. The
+original-Q2 `corpus-walk-v2` and separate host-CPU diagnostic remain due;
+no candidate PP/TG result is claimed here. Read-only source evidence is in
+`evidence/phase4-owner-divergence-20261014/result.json`.
 
 ## Q2 refactoring performance investigation — October 14, 2026
 
