@@ -1,6 +1,41 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Matched checkpoint after stored metadata and Chat-list ownership — October 14, 2026
+
+The two-slice checkpoint keeps the authoritative historical `corpus-walk-v2`:
+the same saved historical and selected Q2 binaries, physical 2K/4K/6K/8K
+prefixes, C1 AR/no MTP, context 133,760, chunk 2,048 and TG128. ABBA median
+prefill token/s (historical -> selected) is **1,559.352 -> 1,494.052** at 2K
+(-4.19%), **1,366.732 -> 1,292.836** at 4K (-5.41%), **1,419.209 ->
+1,355.543** at 6K (-4.49%) and **1,414.621 -> 1,349.662** at 8K (-4.59%).
+Decode medians remain between 27.76 and 27.84 token/s. The 4K median is
+unreliable: historical arm samples are 1,313.971 and 1,419.493 token/s,
+selected arm samples are 1,330.815 and 1,254.857. The extra 4K time appears
+inside the executor timing in both arms; this run did not collect a GPU clock
+or kernel trace, so its cause is unassigned. The other three prefixes remain
+near the preceding matched gap. Physical input hashes and output IDs pass the
+independent review, including comparison with the preceding same-binary walk.
+These saved Q2 binaries predate the HTTP changes and cannot attribute their
+provider gap to this refactor.
+
+The direct Release CPU-fixture ABBA compares source baseline `cd307740` with
+the two stored-route changes through `e452f421`, using 100 metadata updates
+and 100 list requests per arm and a full replica. Metadata median latency is
+71.476 vs 71.304 microseconds and 72.476 vs 71.544 in the replica
+(baseline vs candidate). List latency is 66.094 vs 64.729 microseconds and
+64.666 vs 64.786 in the replica. The list difference changes sign and the
+first baseline run has high tail latency; no stable route-cost regression or
+gain is established. Endpoint responses and the focused Release/ASan/UBSan
+suite pass. Frozen plan, raw results, independent review and external closure
+are retained locally in `evidence/stored-route-boundary-20261014/`.
+Strong closure SHA256 is
+`980516538427d514b0673887d0a54de5051baced538a98337c29ce0996ecd4c1`;
+five-FD release SHA256 is
+`457676cdfc4605278a2ec5d8adb895e2af03f333b2d5fbbb363df01cfb73b8d3`.
+Two owned scans and KFD are empty, and all five original locks are available.
+No later GPU window is granted by this checkpoint.
+
 ## Stored Chat list follows the record owner — October 14, 2026
 
 The stored lifecycle now constructs the newest-first list of visible Chat
@@ -9,9 +44,9 @@ pagination and sends the response without walking another module's mutable
 record list. The list function returns an owned JSON array and reports
 allocation failure as HTTP 500. Existing stored-list and other focused HTTP
 contracts pass 4/4 in Release and ASan/UBSan. Actual checks are retained in
-local `evidence/stored-chat-list-owner-20261014/validation.json`. This is the
-second source slice since the matched Q2 checkpoint; the next source change
-waits for a matched `corpus-walk-v2` performance check.
+local `evidence/stored-chat-list-owner-20261014/validation.json`. This was the
+second source slice since the preceding matched Q2 checkpoint; its new
+performance check is recorded above.
 
 ## Stored metadata parsing has a separate owner — October 14, 2026
 
