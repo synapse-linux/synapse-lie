@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Core observation APIs have one source owner — October 14, 2026
+
+`src/core_observation.c` now owns job/core snapshots, retained token and
+logprob reads, output-capacity accounting and the steering-model snapshot.
+The functions were moved byte-for-byte from `worker.c`; the remaining worker
+source is otherwise unchanged and still owns the only inference thread.
+`worker.c` is now 352 lines, down from 479 before this split.
+
+The full host build passes. Eight of nine focused CTests pass; the sole failure,
+`core-semantic-events`, reproduces at the same JSON parser assertion on clean
+`develop`. Four focused ASan/UBSan tests pass. This source split does not
+establish original-model correctness or a performance change.
+
 ## Chat benchmark preserves the configured output ceiling — October 14, 2026
 
 The native core bench no longer raises the model-wide generation limit to a

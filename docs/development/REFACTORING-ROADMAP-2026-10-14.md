@@ -366,3 +366,8 @@ The per-slot owner step now lives in `src/core_owner_step.c`. Its body was
 moved byte-for-byte apart from the exported private function name; `worker.c`
 continues to own slot selection, polling, the sole thread and lifecycle.
 This file split changes no dispatch, cache, steering or retirement order.
+Read-only job/core observations now have a separate C17 source owner in
+`src/core_observation.c`: snapshots, token/logprob reads and retention
+estimation moved without changing their bodies. The worker remains the sole
+mutable inference owner. The known `core-semantic-events` parser assertion
+still reproduces on clean `develop`; owner-path profiling remains open.
