@@ -119,6 +119,11 @@ Unpublished admission failures now release job fields through the same
 private gate and first reference before allocations that can fail. This
 removes a second teardown list while preserving flow cancellation before
 destroy. It is a lifecycle ownership change within the open core phase.
+Model admission now has named C17 checks for the selected backend composition,
+kernel plan, steering, MTP, vision and prefix-state support. Their original
+order and failure messages remain unchanged before one publication under the
+core gate. This clarifies the capability boundary for both model families; it
+does not complete family-specific feature qualification.
 
 Phase 4 acceptance needs a new causal comparison after Q2 integration. The
 Q2 recovery worktree still uses a monolithic `lie_owner_step()` in

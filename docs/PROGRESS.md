@@ -1,6 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Model capability admission is explicit — October 14, 2026
+
+`core_model_admission.c` now names each step of the one owner-side admission:
+provider composition, kernel-plan validation, steering, MTP, vision and
+prefix-state capability checks. It retains the prior check order, diagnostics,
+SSD identity/open path and publication under the core gate. The frontend ABI,
+model executor and numerical dispatch are unchanged. This makes each model
+family's admitted capability record visible in the shared core path used by
+bench and server; it does not by itself qualify either provider.
+
+Normal and ASan/UBSan bench/server builds pass. Nine focused steering, MTP,
+vision, core lifecycle and dispatch CTests pass in each build, with
+LeakSanitizer disabled under ptrace. No original-model performance run occurred
+because the core phase remains open.
+
 ## Core job teardown uses one destructor — October 14, 2026
 
 `core_submit.c` now initializes the private job gate and its first reference
