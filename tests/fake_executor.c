@@ -50,6 +50,8 @@ static atomic_bool model_close_fault;
 void fake_model_close_fault(bool enabled){atomic_store(&model_close_fault,enabled);}
 static atomic_bool vision_close_fault;
 void fake_vision_close_fault(bool enabled){atomic_store(&vision_close_fault,enabled);}
+static atomic_bool sampling_logits_fault;
+void fake_sampling_logits_fault(bool enabled){atomic_store(&sampling_logits_fault,enabled);}
 static atomic_uint kernel_plan_fault;
 void fake_kernel_plan_fault(unsigned value){atomic_store(&kernel_plan_fault,value);}
 void fake_steering_fault(unsigned value){atomic_store(&steering_fault,value);}
@@ -88,6 +90,7 @@ void fake_barrier_wait(void) { pthread_mutex_lock(&gate); while (!entered) pthre
 void fake_barrier_release(void) { pthread_mutex_lock(&gate); held=false; pthread_cond_broadcast(&condition); pthread_mutex_unlock(&gate); }
 void fake_calls_reset(void) {
     atomic_store(&steering_fault,0);
+    atomic_store(&sampling_logits_fault,false);
     atomic_store(&capture_calls,0);atomic_store(&restore_calls,0);atomic_store(&state_fault,0);
     atomic_store(&prefill_calls,0); atomic_store(&decode_calls,0); atomic_store(&text_calls,0);
     atomic_store(&batch_calls,0); atomic_store(&create_calls,0); atomic_store(&close_calls,0);
@@ -477,8 +480,9 @@ lie_status lie_sequence_force_next_token(lie_sequence *s, int32_t token, lie_err
 lie_status lie_sequence_sampling_logits(lie_sequence *s, float *row,
                                         size_t capacity, size_t *required,
                                         lie_error *e) {
-  (void)e;
   owner(s->model);
+  if (atomic_exchange(&sampling_logits_fault, false))
+    return error(e, LIE_BACKEND_FAILED, "synthetic_sampling_logits_failure");
   *required = 2048;
   if (capacity < 2048)
     return LIE_BUFFER_SMALL;

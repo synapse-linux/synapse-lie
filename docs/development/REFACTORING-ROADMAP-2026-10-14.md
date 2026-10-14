@@ -97,7 +97,11 @@ row's steering, MTP and reasoning-close budget before batch admission.
 Numerical dispatch, batch-wide validation and output publication have separate
 C17 operations in the same owner module. Slot traversal, cancellation and
 credit order are unchanged. Measured host-control cost and the original-model
-performance gate still keep phase 4 open. Queue timing,
+performance gate still keep phase 4 open.
+Pre-dispatch logits failures now retire without reporting an executor call or
+duration; a synthetic fault covers this boundary in normal and sanitizer
+builds. This is an accounting correction within the still-open phase 4.
+Queue timing,
 pending cache capture, shutdown/cancel/failure gating, RAM/SSD restore,
 sequence preparation and steering now have explicit continue/wait/progress
 transitions inside the one owner. Prefill now separates frontier selection,

@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Decode setup failures do not count as executor calls — October 15, 2026
+
+A logits-read failure before `lie_inference_run` previously incremented the
+global dispatch and per-job decode-call counters and recorded a zero-work
+duration. The owner now returns that failure before publishing an executor
+start. The existing validation/retirement path still fails the job and core.
+A synthetic pre-dispatch fault checks zero decode calls and a backend-error
+terminal in normal and ASan/UBSan builds. This corrects core accounting; it
+does not change a successful decode or establish a performance result.
+
 ## Pending HTTP writes retain their event loan — October 14, 2026
 
 If a new response is rejected while an earlier libuv write is pending, the

@@ -80,6 +80,25 @@ static void cancellation(fake_phase phase) {
     a=submit(w,"EMPTY",1); ji=terminal(a,LIE_FLOW_COMPLETE);
     assert(ji.finish==LIE_FINISH_STOP && !ji.output_tokens); lie_job_release(a); stop(w);
 }
+static void predispatch_logits_failure(void) {
+    lie_worker *w=start();
+    lie_chat_request request={.count=1,.max_tokens=1};
+    request.messages[0]=(lie_chat_message){LIE_CHAT_USER,strdup("normal"),6};
+    lie_core_request defaults; lie_core_request_init(&defaults);
+    request.generation=defaults.generation;
+    request.generation.logprobs=true;
+    fake_sampling_logits_fault(true);
+    lie_job *job=NULL;
+    assert(request.messages[0].content && !lie_worker_submit(w,&request,&job));
+    lie_job_info result=terminal(job,LIE_FLOW_ERROR);
+    lie_worker_info state=wait_state(w,LIE_FAILED);
+    assert(result.finish==LIE_FINISH_BACKEND && !result.decode_calls &&
+           !result.decode_ns && !result.output_tokens);
+    assert(!state.decode_started && !state.decode_returned &&
+           !state.decode_single_calls && !state.decode_batches &&
+           !fake_calls_snapshot().decode);
+    lie_job_release(job); stop(w);
+}
 int main(void) {
     const char *cases[]={"BAD-POSITION","BAD-EMITTED","BAD-STOP","NO-PROGRESS","BAD-EOS-POSITION",
         "NEGATIVE-TOKEN","LARGE-TOKEN","DECODE-REFUSAL","PREFILL-REFUSAL","TEXT-REFUSAL","TEXT-SIZE",
@@ -116,6 +135,7 @@ int main(void) {
     lie_worker_info info=idle(w);assert(info.state==LIE_FAILED&&info.decode_batches==1&&info.decode_batch_rows==2);
     assert(!fake_calls_snapshot().text);lie_job_release(a);lie_job_release(b);stop(w);
     cancellation(FAKE_PREFILL); cancellation(FAKE_DECODE);
+    predispatch_logits_failure();
     puts("executor frontier/byte guards, fail-closed peers, prefill/decode cancellation and retirement: PASS (NOT-INFERENCE)");
     return 0;
 }

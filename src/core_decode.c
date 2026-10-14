@@ -120,7 +120,10 @@ static lie_status dispatch_decode_batch(lie_core *w, lie_inference_row *rows,
       }
     }
   }
-  bool dispatched=rc==LIE_OK;
+  /* Setup failed before lie_inference_run: no executor call or per-row
+   * duration exists to publish. The caller retires the prepared batch. */
+  if (rc != LIE_OK)
+    return rc;
   pthread_mutex_lock(&w->gate);
   w->info.executor_phase = LIE_EXECUTOR_DECODE;
   ++w->info.decode_started;
@@ -132,15 +135,12 @@ static lie_status dispatch_decode_batch(lie_core *w, lie_inference_row *rows,
   for (size_t i = 0; i < n; ++i)
     if (rows[i].selected)
       w->jobs[indices[i]]->executing = true;
-  if(dispatched){
-    lie_scheduler_count(&w->scheduler,&w->scheduler.info.decode_dispatches);
-    trace_batch_locked(w,rows,indices,n,LIE_TRACE_DECODE_BEGIN,LIE_OK,0,true);
-  }
+  lie_scheduler_count(&w->scheduler,&w->scheduler.info.decode_dispatches);
+  trace_batch_locked(w,rows,indices,n,LIE_TRACE_DECODE_BEGIN,LIE_OK,0,true);
   pthread_mutex_unlock(&w->gate);
   uint64_t started = 0, ended = 0;
   bool a = lie_worker_clock_ns(&started);
-  if (rc == LIE_OK)
-    rc = lie_inference_run(batch, error);
+  rc = lie_inference_run(batch, error);
   bool b = lie_worker_clock_ns(&ended);
   /* A shared call's duration is attributed to every participating row.
    * These per-request durations overlap; never sum them as GPU elapsed. */
@@ -158,7 +158,7 @@ static lie_status dispatch_decode_batch(lie_core *w, lie_inference_row *rows,
     }
   pthread_mutex_lock(&w->gate);
   ++w->info.decode_returned;
-  if(dispatched){
+  {
     uint64_t tokens=0;bool failed=rc!=LIE_OK;
     for(size_t i=0;i<n;++i)if(rows[i].selected){
       if(rc==LIE_OK&&rows[i].outcome.status==LIE_OK)
@@ -192,8 +192,8 @@ static lie_status dispatch_decode_batch(lie_core *w, lie_inference_row *rows,
       if(!valid)d->valid=false;
     }
   }
-  if(dispatched)trace_batch_locked(w,rows,indices,n,LIE_TRACE_DECODE_END,rc,
-                                    a&&b&&ended>=started?ended-started:0,a&&b&&ended>=started);
+  trace_batch_locked(w,rows,indices,n,LIE_TRACE_DECODE_END,rc,
+                     a&&b&&ended>=started?ended-started:0,a&&b&&ended>=started);
   w->info.executor_phase = LIE_EXECUTOR_IDLE;
   for (size_t i = 0; i < n; ++i)
     if (rows[i].selected)
