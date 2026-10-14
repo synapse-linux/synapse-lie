@@ -80,6 +80,10 @@ by bench and HTTP. Each client retains the decision to grant credit, and the
 single- and multi-choice pumps still own their protocol projections. This
 removes one duplicated loan transition; it does not complete phase 2's
 terminal-publication and slow-client acceptance gates.
+The owner turn and decode planner now copy a compact internal core view under
+the existing lock instead of the full public aggregate. Functional and
+sanitizer fixtures pass; host-time and original-model PP/TG effects remain
+unmeasured, so phase 4 is still open.
 An HTTP rejection during a pending libuv write now leaves the event loan with
 the write-completion callback. Synthetic HTTP checks pass in normal and
 ASan/UBSan builds; an observed slow-client run is still required for phase 2.

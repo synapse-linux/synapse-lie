@@ -92,7 +92,7 @@ static bool truncate_turn(lie_core_request *r) {
 /* Construct and validate the prompt before a provider sequence is published.
  * The prepared vision prompt transfers to admission only on success. */
 lie_prepare_result lie_core_prepare_prompt(lie_core *w, size_t index,
-                                           const lie_core_info *wi,
+                                           const lie_core_owner_view *wi,
                                            lie_core_prompt_preparation *out) {
   lie_job *j = w->jobs[index];
   lie_error error = {0};
@@ -107,7 +107,7 @@ lie_prepare_result lie_core_prepare_prompt(lie_core *w, size_t index,
     for (size_t k = 0; k < r->image_count; ++k) {
       lie_image_dimensions d;
       if (lie_image_inspect(&r->images[k], &d, &error) != LIE_OK ||
-          !(wi->vision.format_mask & (1u << r->images[k].format))) {
+          !(wi->vision_format_mask & (1u << r->images[k].format))) {
         lie_core_finish_job(w, index, LIE_FINISH_INVALID,
                    "unsupported image encoding");
         return LIE_PREP_FINISHED;
@@ -115,8 +115,8 @@ lie_prepare_result lie_core_prepare_prompt(lie_core *w, size_t index,
       pixels += (uint64_t)d.width * d.height;
       bytes += r->images[k].bytes;
     }
-    if (pixels > wi->vision.max_pixels ||
-        bytes > wi->vision.max_encoded_bytes) {
+    if (pixels > wi->vision_max_pixels ||
+        bytes > wi->vision_max_encoded_bytes) {
       lie_core_finish_job(w, index, LIE_FINISH_INVALID, "model image budget exceeded");
       return LIE_PREP_FINISHED;
     }
@@ -225,7 +225,7 @@ lie_prepare_result lie_core_prepare_prompt(lie_core *w, size_t index,
                          "steering_schedule_outside_generation", false);
   }
   for (size_t k = 0; k < j->tokens; ++k)
-    if (j->prompt[k] < 0 || (uint32_t)j->prompt[k] >= wi->model.vocab_tokens) {
+    if (j->prompt[k] < 0 || (uint32_t)j->prompt[k] >= wi->vocab_tokens) {
       return reject_prompt(w, index, &vision, LIE_FINISH_INVALID,
                            "invalid_prompt_token", false);
     }

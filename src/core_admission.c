@@ -13,7 +13,7 @@ static lie_status configure_sequence(lie_core *w, lie_job *j,
                                      lie_vision_prompt *vision,
                                      const lie_chat_tool *tools,
                                      size_t tool_count,
-                                     const lie_core_info *wi,
+                                     const lie_core_owner_view *wi,
                                      lie_error *error) {
   lie_core_request *r = &j->request;
   lie_status rc = vision ? lie_vision_prompt_cache_scope(vision, j->semantic_scope, error)
@@ -76,7 +76,7 @@ static lie_status configure_sequence(lie_core *w, lie_job *j,
   }
   if (rc == LIE_OK && r->generation.logprobs) {
     j->reporting_logits =
-        calloc(wi->model.vocab_tokens, sizeof(*j->reporting_logits));
+        calloc(wi->vocab_tokens, sizeof(*j->reporting_logits));
     if (!j->reporting_logits) {
       rc = LIE_RESOURCE_LIMIT;
       snprintf(error->message, sizeof(error->message),
@@ -88,7 +88,7 @@ static lie_status configure_sequence(lie_core *w, lie_job *j,
 
 /* FINISHED retires the slot; callers must not access the borrowed job again. */
 lie_prepare_result lie_core_prepare_job(lie_core *w, size_t index,
-                                      const lie_core_info *wi) {
+                                      const lie_core_owner_view *wi) {
   lie_job *j = w->jobs[index];
   lie_error error = {0};
   if (wi->active >= w->options.max_active)

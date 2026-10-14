@@ -30,14 +30,15 @@ static void trace_batch_locked(lie_core *w,const lie_inference_row *rows,
 }
 /* Resolve the output budget before batch admission. The owner alone changes
  * forcing_reasoning; the inference layer receives only the bounded row. */
-static uint32_t decode_step_budget(lie_job *j, const lie_core_info *wi) {
+static uint32_t decode_step_budget(lie_job *j,
+                                   const lie_core_owner_view *wi) {
   uint32_t steps =
-      wi->model.speculative_supported && !j->request.stop_count &&
+      wi->speculative_supported && !j->request.stop_count &&
               !j->request.generation.logprobs &&
               !j->request.generation.logit_bias_count
-          ? (j->output_limit - j->info.output_tokens < wi->mtp.max_output_tokens
+          ? (j->output_limit - j->info.output_tokens < wi->mtp_max_output_tokens
                  ? j->output_limit - j->info.output_tokens
-                 : wi->mtp.max_output_tokens)
+                 : wi->mtp_max_output_tokens)
           : 1;
   uint64_t boundary = lie_core_steering_boundary(j);
   if (boundary - j->position < steps)
@@ -57,7 +58,7 @@ static uint32_t decode_step_budget(lie_job *j, const lie_core_info *wi) {
 
 /* Preserve slot traversal order: it is also the row order for admission,
  * output-credit reservation and completion publication. */
-static size_t collect_decode_rows(lie_core *w, const lie_core_info *wi,
+static size_t collect_decode_rows(lie_core *w, const lie_core_owner_view *wi,
                                   lie_inference_row *rows, size_t *indices) {
   size_t n = 0;
   for (size_t i = 0; i < LIE_CORE_JOBS; ++i) {
@@ -73,7 +74,7 @@ static size_t collect_decode_rows(lie_core *w, const lie_core_info *wi,
           .flow = j->flow,
           .position = j->position,
           .context = w->options.context,
-          .vocab = wi->model.vocab_tokens,
+          .vocab = wi->vocab_tokens,
           .step_tokens = decode_step_budget(j, wi),
       };
       ++n;
@@ -87,7 +88,7 @@ static size_t collect_decode_rows(lie_core *w, const lie_core_info *wi,
 static lie_status dispatch_decode_batch(lie_core *w, lie_inference_row *rows,
                                         const size_t *indices, size_t n,
                                         lie_inference_batch *batch,
-                                        const lie_core_info *wi,
+                                        const lie_core_owner_view *wi,
                                         bool *forced_rows, lie_error *error) {
   lie_status rc = LIE_OK;
   for (size_t i = 0; i < n && rc == LIE_OK; ++i) {
@@ -106,10 +107,10 @@ static lie_status dispatch_decode_batch(lie_core *w, lie_inference_row *rows,
       if (j->request.generation.logprobs) {
         size_t needed = 0;
         rc = lie_sequence_sampling_logits(j->sequence, j->reporting_logits,
-                                          wi->model.vocab_tokens, &needed,
+                                          wi->vocab_tokens, &needed,
                                           error);
         if (rc == LIE_OK &&
-            (needed != wi->model.vocab_tokens ||
+            (needed != wi->vocab_tokens ||
              !lie_logprob_row(j->reporting_logits, needed,
                               j->request.generation.top_logprobs,
                               j->scores + j->info.output_tokens))) {
@@ -450,8 +451,7 @@ bool lie_core_decode_ready(lie_core *w) {
   lie_inference_row rows[LIE_CORE_JOBS] = {0};
   bool forced_rows[LIE_CORE_JOBS] = {0};
   size_t indices[LIE_CORE_JOBS];
-  lie_core_info wi;
-  lie_core_snapshot(w, &wi);
+  lie_core_owner_view wi = lie_core_owner_snapshot(w);
   if (wi.state != LIE_READY)
     return false;
   size_t n = collect_decode_rows(w, &wi, rows, indices);
@@ -459,7 +459,7 @@ bool lie_core_decode_ready(lie_core *w) {
     return false;
   lie_inference_batch batch = {0};
   lie_error error = {0};
-  lie_status rc = lie_inference_prepare(rows, n, wi.model.native_batch_capacity,
+  lie_status rc = lie_inference_prepare(rows, n, wi.native_batch_capacity,
                                         &batch, &error);
   for (size_t i = 0; i < n; ++i) {
     lie_job *j = w->jobs[indices[i]];

@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Owner turns read a compact internal core view — October 15, 2026
+
+The C17 prefill owner and decode planner previously copied the full public
+`lie_core_info` on each turn. They now read only the state, admission count,
+error presence and model/MTP/vision limits they use, under the same core lock.
+The public snapshot, scheduler choice, request state and numerical dispatch
+remain unchanged. Both product binaries build; seven focused scheduler,
+prefill, decode, vision and worker contracts pass in normal and ASan/UBSan
+builds. The sanitizer run disables LeakSanitizer because it cannot initialize
+under the current ptrace environment. This is a source-level host-work
+reduction; its PP/TG effect is unmeasured until the phase benchmark.
+
 ## Core close diagnostics have one formatter — October 15, 2026
 
 Vision-prompt and sequence-close failures now use one C17 diagnostic formatter.

@@ -29,7 +29,7 @@ static void owner_mark_queue_start(lie_job *j) {
  * Keep the job slot owned throughout the wait, capture and finish transition. */
 static owner_transition owner_finish_capture(lie_core *w, lie_job *j,
                                              size_t index,
-                                             const lie_core_info *wi,
+                                             const lie_core_owner_view *wi,
                                              lie_host_cpu_probe *host,
                                              lie_error *error) {
   if (!j->capture_pending || atomic_load(&j->cancel) ||
@@ -110,7 +110,7 @@ static owner_transition owner_restore_cache(lie_core *w, lie_job *j,
 
 static owner_transition owner_prepare_sequence(lie_core *w, lie_job *j,
                                                size_t index,
-                                               const lie_core_info *wi,
+                                               const lie_core_owner_view *wi,
                                                lie_host_cpu_probe *host,
                                                bool *changed) {
   if (j->sequence)
@@ -156,9 +156,10 @@ static owner_transition owner_apply_steering(lie_core *w, lie_job *j,
 }
 
 static owner_transition owner_gate_job(lie_core *w, lie_job *j,
-                                       size_t index, const lie_core_info *wi) {
+                                       size_t index,
+                                       const lie_core_owner_view *wi) {
   if (atomic_load(&w->stop) && !atomic_load(&j->cancel) && j->sequence &&
-      !wi->error[0] && w->options.cache_policy.enabled &&
+      !wi->has_error && w->options.cache_policy.enabled &&
       w->options.cache_policy.capture_finish && !j->shutdown_saved &&
       (w->options.prefix_cache_bytes || w->store) && j->position &&
       j->position >= w->options.cache_policy.min_tokens) {
@@ -185,9 +186,9 @@ bool lie_core_owner_step(lie_core *w, size_t index, lie_host_cpu_probe *host) {
   owner_mark_queue_start(j);
   bool changed=false;
   lie_error error = {0};
-  lie_core_info wi;
+  lie_core_owner_view wi;
   uint64_t cpu_started=lie_host_cpu_mark(host);
-  lie_core_snapshot(w, &wi);
+  wi = lie_core_owner_snapshot(w);
   lie_host_cpu_add(host,cpu_started,&host->snapshot_ns);
   owner_transition transition =
       owner_finish_capture(w, j, index, &wi, host, &error);

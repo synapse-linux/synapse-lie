@@ -105,6 +105,33 @@ struct lie_core {
   lie_diagnostics_info diagnostics; /* Optional, core gate; no extra owner. */
   uint64_t diagnostics_revision;
 };
+/* Owner-only admission data. Keep the public aggregate snapshot out of the
+ * prefill/decode turn while reading every decision field under one core gate. */
+typedef struct {
+  lie_core_state state;
+  unsigned active;
+  bool has_error;
+  uint32_t vocab_tokens, native_batch_capacity, speculative_supported;
+  uint32_t mtp_max_output_tokens;
+  uint32_t vision_format_mask, vision_max_pixels, vision_max_encoded_bytes;
+} lie_core_owner_view;
+static inline lie_core_owner_view lie_core_owner_snapshot(lie_core *w) {
+  pthread_mutex_lock(&w->gate);
+  lie_core_owner_view view = {
+      .state = w->info.state,
+      .active = w->info.active,
+      .has_error = w->info.error[0] != 0,
+      .vocab_tokens = w->info.model.vocab_tokens,
+      .native_batch_capacity = w->info.model.native_batch_capacity,
+      .speculative_supported = w->info.model.speculative_supported,
+      .mtp_max_output_tokens = w->info.mtp.max_output_tokens,
+      .vision_format_mask = w->info.vision.format_mask,
+      .vision_max_pixels = w->info.vision.max_pixels,
+      .vision_max_encoded_bytes = w->info.vision.max_encoded_bytes,
+  };
+  pthread_mutex_unlock(&w->gate);
+  return view;
+}
 typedef enum {
   LIE_PREP_WAIT,
   LIE_PREP_READY,
@@ -142,9 +169,9 @@ bool lie_core_steering_settings_valid(const lie_steering_settings *settings);
 lie_status lie_core_steering_apply(lie_job *j, lie_error *error);
 lie_status lie_core_steering_schedule_apply(lie_job *j, lie_error *error);
 lie_prepare_result lie_core_prepare_job(lie_core *w, size_t index,
-                                        const lie_core_info *info);
+                                        const lie_core_owner_view *info);
 lie_prepare_result lie_core_prepare_prompt(lie_core *w, size_t index,
-                                           const lie_core_info *info,
+                                           const lie_core_owner_view *info,
                                            lie_core_prompt_preparation *out);
 lie_status lie_core_close_vision_prompt(lie_vision_prompt **vision,
                                         lie_error *error);
