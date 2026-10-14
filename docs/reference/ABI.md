@@ -26,6 +26,13 @@ close failed; an earlier core failure remains before the close error. The
 status does not claim that a provider which retained its
 opaque handle on failure released that handle.
 
+For a provider whose admitted `lie_kernel_plan_info.supported` is true, the
+owner validates each retirement snapshot against the admitted static
+selection, including every entry identity, and checks that dispatch counters
+and route-mask bits are monotonic. Read failure or drift is a backend error
+before the request terminal. A validated host launcher return still does not
+prove GPU execution; device traces remain the numerical-path witness.
+
 The current source uses executor ABI 6, core request ABI 11 and Qwen chat
 rendering ABI 2. `lie_tool_argument` adds `name_bytes` and `value_bytes`:
 nonzero lengths describe exact borrowed spans, including decoded NUL in names

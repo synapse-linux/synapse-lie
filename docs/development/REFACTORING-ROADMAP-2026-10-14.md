@@ -138,6 +138,11 @@ Worker shutdown now also retains `lie_model_close` errors in the core snapshot
 instead of silently reporting an error-free STOPPED state. The provider still
 owns cleanup of its opaque model on failure; this core change does not claim
 resource release for a provider that retains the handle.
+The typed kernel-plan witness now fails closed if the supported provider's
+retirement snapshot cannot be read or its static selection differs from the
+admitted plan. Only verified monotonic launcher observations update the core
+snapshot. This is a host-launch consistency check, not a GPU trace or phase-0b
+qualification of every selected operator.
 
 Phase 4 acceptance needs a new causal comparison after Q2 integration. The
 Q2 recovery worktree still uses a monolithic `lie_owner_step()` in

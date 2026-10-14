@@ -196,12 +196,46 @@ static void model_close_failure(void) {
     assert(!strcmp(info.error,"synthetic_model_close_failure"));
     lie_core_destroy(core);
 }
+static void kernel_plan_retirement(void) {
+    lie_core_options options={.model_path=":fixture:",.context=128,
+                              .chunk=4,.max_active=1};
+    for(unsigned mode=1;mode<=4;++mode){
+        fake_kernel_plan_fault(mode);
+        lie_core *core=lie_core_create(&options);assert(core);
+        wait_state(core,LIE_READY);
+        lie_kernel_plan_info plan;lie_kernel_plan_info_init(&plan);
+        assert(lie_core_kernel_plan_snapshot(core,&plan,NULL)==LIE_OK&&
+               plan.supported&&plan.count==1&&!plan.entries[0].dispatch_count);
+        lie_core_request request;lie_core_request_init(&request);
+        int32_t prompt[]={1,10,10,10};request.kind=LIE_INPUT_TOKENS;
+        request.tokens=prompt;request.token_count=4;request.max_tokens=1;
+        fake_barrier_arm_phase(FAKE_CLOSE);
+        lie_job *job=NULL;assert(!lie_core_submit(core,&request,&job));
+        fake_barrier_wait();
+        lie_flow_event event=next(job);
+        assert(event.end==LIE_FLOW_ACTIVE&&event.tokens==1);
+        assert(lie_flow_release(lie_job_flow(job),event.ticket)==LIE_FLOW_OK);
+        fake_barrier_release();
+        event=next(job);
+        assert(event.end==(mode==4?LIE_FLOW_COMPLETE:LIE_FLOW_ERROR));
+        lie_job_info info;lie_job_snapshot(job,&info);
+        assert(info.retired&&info.finish==(mode==4?LIE_FINISH_LENGTH:LIE_FINISH_BACKEND));
+        lie_core_info core_info;lie_core_snapshot(core,&core_info);
+        assert(core_info.state==(mode==4?LIE_READY:LIE_FAILED));
+        lie_kernel_plan_info_init(&plan);
+        assert(lie_core_kernel_plan_snapshot(core,&plan,NULL)==LIE_OK&&
+               plan.entries[0].dispatch_count==(mode==4?1u:0u));
+        lie_job_release(job);stopped(core);
+    }
+    fake_kernel_plan_fault(0);
+}
 int main(void) {
     eos_sequence_contract();
     automatic_output_budget();
     invalid_model_capabilities();
     sequence_close_failure();
     model_close_failure();
+    kernel_plan_retirement();
     lie_core_options options={.model_path=":fixture:",.context=1024,.chunk=2,.max_active=2};
     lie_core *c=lie_core_create(&options);assert(c);wait_state(c,LIE_READY);
     lie_core_request r;lie_core_request_init(&r);r.kind=LIE_INPUT_TOKENS;

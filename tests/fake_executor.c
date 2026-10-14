@@ -16,7 +16,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
-struct lie_model { pthread_t owner; unsigned context, chunk, sequences, width; bool failed, mtp; uint64_t domain; uint32_t drafts, predictor; bool mtp_state; unsigned vision; bool vision_state; unsigned info_fault;
+struct lie_model { pthread_t owner; unsigned context, chunk, sequences, width; bool failed, mtp; uint64_t domain; uint32_t drafts, predictor; bool mtp_state; unsigned vision; bool vision_state; unsigned info_fault, kernel_plan_fault, kernel_plan_reads;
   lie_steering_bank *steering_bank;
   lie_steering_settings steering_defaults;
 };
@@ -48,6 +48,8 @@ static atomic_bool close_fault;
 void fake_close_fault(bool enabled){atomic_store(&close_fault,enabled);}
 static atomic_bool model_close_fault;
 void fake_model_close_fault(bool enabled){atomic_store(&model_close_fault,enabled);}
+static atomic_uint kernel_plan_fault;
+void fake_kernel_plan_fault(unsigned value){atomic_store(&kernel_plan_fault,value);}
 void fake_steering_fault(unsigned value){atomic_store(&steering_fault,value);}
 static atomic_bool merge_tokenizer;
 void fake_tokenizer_merge(bool enabled){atomic_store(&merge_tokenizer,enabled);}
@@ -131,7 +133,7 @@ lie_status lie_gufo_open(const char *path, const lie_model_options *o, lie_model
     else if(!strcmp(path,":fixture-bad-info-speculation:"))info_fault=5;
     if ((!info_fault&&strcmp(path,":fixture:")&&strcmp(path,":fixture-prefill-limit:")) || o->abi_version!=LIE_EXECUTOR_ABI) return error(e,LIE_INVALID,"fixture_path_required");
     lie_model *m=calloc(1,sizeof(*m)); assert(m);
-    m->domain=atomic_fetch_add(&domain_counter,1);m->owner=pthread_self(); m->width=1; m->context=o->context_tokens; m->chunk=o->prefill_chunk_tokens;m->info_fault=info_fault;
+    m->domain=atomic_fetch_add(&domain_counter,1);m->owner=pthread_self(); m->width=1; m->context=o->context_tokens; m->chunk=o->prefill_chunk_tokens;m->info_fault=info_fault;m->kernel_plan_fault=atomic_load(&kernel_plan_fault);
     if(!strcmp(path,":fixture-prefill-limit:")&&m->chunk>8)m->chunk=8;
     *out=m; return LIE_OK;
 }
@@ -156,7 +158,25 @@ lie_status lie_model_kernel_plan_snapshot(lie_model *m,
     lie_kernel_plan_info *out,lie_error *e) {
     if(!m||!out||out->abi_version!=LIE_KERNEL_PLAN_ABI||out->struct_bytes!=sizeof(*out))
         return error(e,LIE_INVALID,"invalid fixture kernel plan snapshot");
-    owner(m);lie_kernel_plan_info_init(out);return LIE_OK;
+    owner(m);lie_kernel_plan_info_init(out);
+    if(!m->kernel_plan_fault)return LIE_OK;
+    out->supported=true;out->count=1;out->fingerprint=UINT64_C(0x4c4945504c414e);
+    snprintf(out->provider,sizeof(out->provider),"fixture");
+    lie_kernel_plan_entry *entry=&out->entries[0];
+    entry->role=1;entry->phase=0;entry->storage_type=2;
+    entry->k=4;entry->m=8;entry->experts=1;entry->selected_variant=3;
+    entry->requested=true;entry->compiled=true;
+    snprintf(entry->name,sizeof(entry->name),"fixture.projection");
+    if(++m->kernel_plan_reads>1){
+        if(m->kernel_plan_fault==1)++out->fingerprint;
+        if(m->kernel_plan_fault==2)
+            return error(e,LIE_BACKEND_FAILED,"synthetic_kernel_plan_snapshot_failure");
+        if(m->kernel_plan_fault==3)
+            snprintf(entry->name,sizeof(entry->name),"fixture.other");
+        entry->dispatch_count=1;
+        entry->observed_route_mask=1;
+    }
+    return LIE_OK;
 }
 lie_status lie_model_close(lie_model **m, lie_error *e) { owner(*m); assert(!(*m)->sequences); bool fault=atomic_exchange(&model_close_fault,false); lie_steering_bank_release(&(*m)->steering_bank); free(*m); *m=NULL; return fault?error(e,LIE_BACKEND_FAILED,"synthetic_model_close_failure"):LIE_OK; }
 lie_status lie_model_chat_tokens(lie_model *m, const lie_chat_message *messages, size_t count, int32_t *out, size_t capacity, size_t *required, lie_error *e) {

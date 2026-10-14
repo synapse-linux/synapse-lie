@@ -7,16 +7,48 @@
 
 /* The model owner is the sole writer. Publish once at retirement, never from
  * HTTP or the token hot path. The admission selection remains authoritative. */
-static void publish_kernel_dispatch(lie_core *w) {
-  if (!w->kernel_plan.supported || !w->model) return;
+static bool same_kernel_selection(const lie_kernel_plan_entry *a,
+                                  const lie_kernel_plan_entry *b) {
+  return a->role==b->role && a->phase==b->phase &&
+         a->storage_type==b->storage_type && a->k==b->k && a->m==b->m &&
+         a->experts==b->experts && a->selected_variant==b->selected_variant &&
+         a->fallback_reason==b->fallback_reason &&
+         a->requested==b->requested && a->compiled==b->compiled &&
+         !strcmp(a->name,b->name) &&
+         b->dispatch_count>=a->dispatch_count &&
+         (b->observed_route_mask&a->observed_route_mask)==a->observed_route_mask;
+}
+
+static lie_status publish_kernel_dispatch(lie_core *w, lie_error *error) {
+  if (!w->kernel_plan.supported || !w->model) return LIE_OK;
   lie_kernel_plan_info observed;lie_kernel_plan_info_init(&observed);
-  if (lie_model_kernel_plan_snapshot(w->model,&observed,NULL)!=LIE_OK ||
-      observed.abi_version!=LIE_KERNEL_PLAN_ABI ||
+  if (lie_model_kernel_plan_snapshot(w->model,&observed,error)!=LIE_OK) {
+    if (!error->message[0])
+      snprintf(error->message,sizeof(error->message),
+               "kernel_plan_snapshot_failed");
+    return LIE_BACKEND_FAILED;
+  }
+  bool invalid=observed.abi_version!=LIE_KERNEL_PLAN_ABI ||
       observed.struct_bytes!=sizeof(observed) || !observed.supported ||
       observed.count!=w->kernel_plan.count ||
       observed.fingerprint!=w->kernel_plan.fingerprint ||
-      memcmp(observed.provider,w->kernel_plan.provider,
-             sizeof(observed.provider))) return;
+      !memchr(observed.provider,0,sizeof(observed.provider)) ||
+      strcmp(observed.provider,w->kernel_plan.provider);
+  if (!invalid) {
+    for (uint32_t i=0;i<observed.count;++i) {
+      if (!memchr(observed.entries[i].name,0,sizeof(observed.entries[i].name)) ||
+          !same_kernel_selection(&w->kernel_plan.entries[i],
+                                 &observed.entries[i])) {
+        invalid=true;
+        break;
+      }
+    }
+  }
+  if (invalid) {
+    snprintf(error->message,sizeof(error->message),
+             "kernel_plan_changed_after_admission");
+    return LIE_BACKEND_FAILED;
+  }
   pthread_mutex_lock(&w->gate);
   for (uint32_t i=0;i<observed.count;++i) {
     w->kernel_plan.entries[i].dispatch_count=observed.entries[i].dispatch_count;
@@ -24,6 +56,7 @@ static void publish_kernel_dispatch(lie_core *w) {
         observed.entries[i].observed_route_mask;
   }
   pthread_mutex_unlock(&w->gate);
+  return LIE_OK;
 }
 
 void lie_core_set_output_blocked(lie_core *w, lie_job *j, bool value) {
@@ -79,6 +112,7 @@ void lie_core_finish_job(lie_core *w, size_t index, lie_job_finish finish,
                        const char *message) {
   lie_job *j = w->jobs[index];
   lie_error error = {0};
+  lie_error plan_error = {0};
   if (j->ssd_ticket)
     lie_store_cancel(w->store, j->ssd_ticket);
   lie_core_set_output_blocked(w, j, false);
@@ -117,7 +151,14 @@ void lie_core_finish_job(lie_core *w, size_t index, lie_job_finish finish,
       finish = LIE_FINISH_BACKEND;
       message = error.message;
     }
-    publish_kernel_dispatch(w);
+    if (closed == LIE_OK &&
+        publish_kernel_dispatch(w,&plan_error)!=LIE_OK) {
+      if (finish != LIE_FINISH_BACKEND) {
+        lie_worker_poison(w,&plan_error);
+        finish=LIE_FINISH_BACKEND;
+        message=plan_error.message;
+      }
+    }
     pthread_mutex_lock(&w->gate);
     --w->info.active;
     pthread_mutex_unlock(&w->gate);

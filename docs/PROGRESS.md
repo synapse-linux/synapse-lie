@@ -1,6 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Kernel selection witness is checked at retirement — October 14, 2026
+
+The shared core previously ignored a failed or changed provider kernel-plan
+snapshot after a job. A provider could publish an admitted plan at load, change
+its static selection later, and still leave a successful request with stale
+dispatch observations. For providers that support the typed plan, retirement
+now validates the ABI, provider, count, fingerprint, each static entry and
+monotonic dispatch observations before copying counters. A mismatch makes the
+job and core fail before a successful terminal is published. An existing
+backend failure keeps its original cause. Providers without a typed plan keep
+the previous unsupported behavior.
+
+The synthetic fixture tests read failure, fingerprint drift, entry drift and
+a valid counter update. Core lifecycle and GLM canonical-core tests pass in
+normal and ASan/UBSan builds. An initial ASan test assumed that an unconsumed
+queued token survives backend failure; the flow correctly discards that queue.
+The final test consumes the token while sequence close is held, then checks
+the terminal. No original-model GPU run or launch-proof trace was performed.
+
 ## Model shutdown reports provider close failures — October 14, 2026
 
 The shared worker previously discarded the result of `lie_model_close` and

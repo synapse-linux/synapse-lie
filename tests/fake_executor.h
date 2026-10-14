@@ -17,6 +17,7 @@ void fake_decode_delay_ns(unsigned);
 void fake_state_fault(unsigned); /* 1 invalid layout, 2 read fault, 3 mutating write fault. */
 void fake_close_fault(bool); /* One close fails after retiring its fixture sequence. */
 void fake_model_close_fault(bool); /* One model close fails after freeing the fixture. */
+void fake_kernel_plan_fault(unsigned); /* 0 unsupported; 1 fingerprint, 2 read, 3 entry drift, 4 valid. */
 void fake_steering_fault(unsigned); /* 1 pure refusal; 2 mutating backend failure. */
 void fake_state_padding(unsigned); /* Extra deterministic bytes; set between requests only. */
 fake_calls fake_calls_snapshot(void);
