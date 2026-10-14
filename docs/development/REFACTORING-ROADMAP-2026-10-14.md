@@ -188,6 +188,11 @@ header remain to be narrowed.
 The event loan now owns only its event and borrowed-ticket bit; its C module
 uses core types rather than the private libuv connection layout. Inline
 adapters pass close/background/write policy without a new per-event call.
+Retained record preparation, charge, attachment and rollback now have one
+source owner in `stored_admission.c`. OpenAI admission keeps parsing, policy,
+core submission and HTTP errors. A bounded synthetic test covers refusal
+after an admitted job and reuse after record deletion; the broader private
+request layout and timeout/terminal contract remain phase 1/2 work.
 
 The first phase 0b operator slice puts GLM index-selection applicability in
 the C17 planner. Its HIP launcher consumes the resolved strategy, rather than

@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 #include "openai_admission.h"
 #include "openai_steering.h"
+#include "stored_admission.h"
 #include "server_internal.h"
 #include "stored_lifecycle.h"
 #include <stdio.h>
@@ -99,7 +100,6 @@ bool lie_http_admit_chat(connection *c) {
   c->created = (int64_t)time(NULL);
   lie_core_request input;
   lie_chat_core_request(&request, &input);
-  stored_request *stored = NULL;
   lie_generation_policy generation_policy;
   lie_generation_policy_init(&generation_policy);
   if (lie_core_generation_policy_snapshot(s->worker, &generation_policy,
@@ -113,62 +113,11 @@ bool lie_http_admit_chat(connection *c) {
     lie_http_error_response(c, 400, "max_output_tokens_exceeds_policy");
     return false;
   }
-  if (request.store || request.background) {
-    stored = calloc(1, sizeof(*stored));
-    json_object *source = NULL, *instructions = NULL;
-    if (c->responses) {
-      json_object_object_get_ex(request.json_owner, "lie_response", &source);
-      json_object_object_get_ex(source, "instructions", &instructions);
-    }
-    unsigned auto_limit = input.max_tokens;
-    if (!input.max_tokens) {
-      lie_core_info core_info;
-      lie_core_snapshot(s->worker, &core_info);
-      input.max_tokens = core_info.model.context_tokens - 1 <
-                                 generation_policy.max_output_tokens
-                             ? core_info.model.context_tokens - 1
-                             : generation_policy.max_output_tokens;
-    }
-    lie_record *record =
-        stored
-            ? lie_records_insert(s->records, c->request_id, c->created, &input,
-                                 instructions ? 1 : 0, request.background)
-            : NULL;
-    input.max_tokens = auto_limit;
-    if (!record) {
-      free(stored);
-      lie_chat_free(&request);
-      lie_http_error_response(c, 429, "response_store_full");
-      return false;
-    }
-    stored->started = lie_monotonic_ns();
-    stored->owner = s;
-    stored->record = record;
-    stored->responses = c->responses;
-    stored->store = request.store;
-    stored->background = request.background;
-    stored->choices = request.choices;
-    stored->options = lie_http_stored_options(&request, c->responses);
-    size_t options_charge =
-        stored->options ? strlen(json_object_to_json_string_ext(
-                              stored->options, JSON_C_TO_STRING_PLAIN)) *
-                                  8 +
-                              8192
-                        : 0;
-    if (!stored->options || !lie_record_charge(record, options_charge)) {
-      lie_records_delete(s->records, c->request_id);
-      lie_record_release(record);
-      json_object_put(stored->options);
-      free(stored);
-      lie_chat_free(&request);
-      lie_http_error_response(c, 429, "response_store_full");
-      return false;
-    }
-    stored->foreground = c;
-    stored->next = s->stored;
-    s->stored = stored;
-    c->stored = stored;
-    c->record = lie_records_get(s->records, c->request_id, c->created);
+  if ((request.store || request.background) &&
+      !lie_http_stored_prepare(c, &request, &input, &generation_policy)) {
+    lie_chat_free(&request);
+    lie_http_error_response(c, 429, "response_store_full");
+    return false;
   }
   int result =
       c->choice_count > 1
@@ -182,13 +131,7 @@ bool lie_http_admit_chat(connection *c) {
   if (!result && c->choices)
     c->job = lie_choices_job(c->choices, 0);
   if (result) {
-    if (stored) {
-      lie_records_delete(s->records, c->request_id);
-      lie_http_stored_dispose(stored);
-      c->stored = NULL;
-      lie_record_release(c->record);
-      c->record = NULL;
-    }
+    lie_http_stored_abort(c);
     lie_http_telemetry_reject(s, result == 2 ? LIE_HTTP_REJECT_CAPACITY
                                              : LIE_HTTP_REJECT_BACKEND);
     lie_http_error_response(c,
@@ -200,44 +143,9 @@ bool lie_http_admit_chat(connection *c) {
                                           : "backend_unavailable");
     return false;
   }
-  if (stored) {
-    if (c->choices)
-      lie_job_retain(c->job);
-    size_t extra_charge = 0;
-    for (unsigned i = 1;
-         s->steering_enabled && c->choices && i < c->choice_count; ++i) {
-      size_t bytes = lie_job_retention_bytes(lie_choices_job(c->choices, i));
-      if (bytes > SIZE_MAX - extra_charge) {
-        extra_charge = SIZE_MAX;
-        break;
-      }
-      extra_charge += bytes;
-    }
-    if (!lie_record_charge(stored->record, extra_charge) ||
-        !lie_record_attach(stored->record, c->job)) {
-      if (c->choices)
-        lie_job_release(c->job);
-      lie_job_cancel(c->job);
-      if (c->choices) {
-        lie_choices_cancel(c->choices);
-        lie_choices_release(c->choices);
-        c->choices = NULL;
-      } else
-        lie_job_release(c->job);
-      c->job = NULL;
-      lie_records_delete(s->records, c->request_id);
-      lie_http_stored_dispose(stored);
-      c->stored = NULL;
-      lie_record_release(c->record);
-      c->record = NULL;
-      lie_http_error_response(c, 429, "response_store_full");
-      return false;
-    }
-    for (unsigned i = 1;
-         s->steering_enabled && c->choices && i < c->choice_count; ++i) {
-      stored->steering_choices[i] = lie_choices_job(c->choices, i);
-      lie_job_retain(stored->steering_choices[i]);
-    }
+  if (!lie_http_stored_attach(c)) {
+    lie_http_error_response(c, 429, "response_store_full");
+    return false;
   }
   return true;
 }

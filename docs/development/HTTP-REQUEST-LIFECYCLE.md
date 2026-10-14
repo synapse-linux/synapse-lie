@@ -15,8 +15,9 @@ the transport to write or close. No second listener or core job owner exists.
 `src/http/openai_single.c` owns the one-choice event pump and final Chat/Responses
 assembly. Both pumps use the same event-loan operations; `server.c` selects
 the pump and keeps connection writes and closure.
-`src/http/openai_admission.c` owns parsing, policy validation, optional
-record creation and job attachment. `server.c` owns connection libuv handles,
+`src/http/openai_admission.c` owns parsing, policy validation and core
+submission. `src/http/stored_admission.c` owns optional record preparation,
+job attachment and rollback. `server.c` owns connection libuv handles,
 response buffers and the timing of
 writes. `src/http/stored_lifecycle.c` owns the retained record's event poll,
 lookup and retirement on the same libuv loop. It lends a stack-only
@@ -31,7 +32,8 @@ original job's event ticket or returns its output credit.
 
 | Transition | Owner | Rule |
 | --- | --- | --- |
-| Request admission | OpenAI admission and core | Parse and validate once, submit to the shared core, and attach the optional record only after the job is admitted. Errors are sent before transport polls start. |
+| Request admission | OpenAI admission and core | Parse and validate once, then submit to the shared core. Errors are sent before transport polls start. |
+| Retained record transaction | Stored admission | Prepare and charge the optional record before core submission; attach the admitted job after submission. On refusal, remove the record from the store and release the connection reference. If attachment fails, cancel and release the admitted job before rollback. |
 | Event acquisition | HTTP event delivery | `next` borrows at most one nonterminal ticket. A retained first choice goes through `lie_record_next`; other choices use the job stream. The loan does not retain a job or record reference. |
 | Buffered or written output | HTTP transport | A streamed event keeps its ticket until the libuv write completes. A buffered event releases its ticket after the bytes are copied. |
 | Credit return | HTTP event delivery | Release returns the ticket once and requests the consumed token count. A closing foreground requests no more credit; an attached background record may continue. |

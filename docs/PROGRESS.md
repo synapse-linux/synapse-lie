@@ -1,6 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Retained HTTP admission has one transaction owner — October 14, 2026
+
+`src/http/stored_admission.c` now owns record preparation, quota charge, job
+attachment and rollback. The OpenAI admission route still parses the request,
+checks generation policy, submits to the shared core and chooses the HTTP
+error. A refusal before or after core submission retires the prepared record;
+an attachment refusal also cancels and releases the admitted job. The record
+store and job keep their existing ownership and event-credit rules.
+
+Focused host and ASan/UBSan HTTP tests pass. A new synthetic integration test
+covers attachment refusal under a 1 MiB quota, a full one-record store, access
+to the unaffected record, and reuse after deletion. Responses replay and
+background fixtures pass on host. This changes no model executor or numerical
+path and provides no GPU or throughput measurement.
+
 ## HTTP event loan no longer borrows the transport layout — October 14, 2026
 
 `src/http/event_delivery.c` now owns a typed event loan containing the current
