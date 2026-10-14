@@ -1,6 +1,42 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## One admitted GLM matrix catalog for plan and session — October 14, 2026
+
+The GLM model binder now resolves the role/phase matrix catalog once and owns
+it until model close. The core-facing kernel-plan snapshot and each serving
+session use that same resolved catalog; standalone session callers retain
+their independent resolver. This removes a second serving-time policy
+resolution that could diverge from the reported plan. No per-token operation
+or additional GPU allocation was introduced. The executor contract checks the
+admitted catalog reaches both AR and MTP session opens and is not resolved
+again there. Matrix selection, executor and session lifetime contracts pass
+in Release, in the batched Qwen/MTP host profile, and with ASan/UBSan
+(`ASAN_OPTIONS=detect_leaks=0`; LeakSanitizer cannot operate under this
+environment's ptrace). An integrated HIP configure cannot complete locally:
+the pinned numerical dependency's `LICENSE` is absent from this worktree's
+`.deps`. Original-GLM numerical launch and throughput remain unverified for
+this source change; no missing dependency was installed or fetched.
+
+The end-of-delivery Q2 `corpus-walk-v2` used the same saved historical and
+selected binaries and physical 2K/4K/6K/8K prefixes as prior checkpoints,
+C1 AR/no MTP, context 133,760, chunk 2,048 and TG128. Fresh ABBA median
+prefill token/s (historical -> selected): **1,557.883 -> 1,492.348** at 2K,
+**1,411.804 -> 1,358.298** at 4K, **1,407.547 -> 1,353.194** at 6K and
+**1,418.616 -> 1,350.267** at 8K. Decode is approximately 27.8 token/s.
+Selected 8K arms (1,351.065 and 1,349.469) agree with the preceding
+same-binary repeat; the historical 4K and 6K arms drift, so the exact gap at
+those lengths is less stable. The binaries predate this GLM edit, so this
+checkpoint monitors the agreed Q2 reference rather than measuring the edited
+GLM provider. Physical input hashes and output IDs pass independent review.
+Strong closure SHA256 is
+`b42bbed9cfe64e43c34b32fc29aac7c234ced31a1484e8b304f862fe952041fb`;
+five-FD release SHA256 is
+`e467bceb9e1f3f4a84e84dd4f8d88e267e993d94956575e6e9869d0faf40cc1c`.
+The external checker found no owned process or KFD client and all five locks
+free. Frozen plan and local review are in `evidence/matrix-catalog-20261014/`.
+This checkpoint grants no later GPU window.
+
 ## One owned HTTP output state per request or choice — October 14, 2026
 
 The Chat/Responses event pumps now keep accumulated text, reasoning, tool
