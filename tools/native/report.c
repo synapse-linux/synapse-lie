@@ -990,6 +990,16 @@ static json_object *comparison(json_object *a, json_object *b, bool cache_build,
   bool iscore = eqs(ai, "suite", "core"),
        http = eqs(ai, "schema", "synapse-lie.http-bench.v1");
   CHECK(!cache_build || iscore, "Cache build comparison requires core results");
+  if(iscore){
+    json_object *al=nb_get(a,"loading"),*bl=nb_get(b,"loading");
+    json_object *ar=json_object_is_type(al,json_type_array)?
+        json_object_array_get_idx(al,0):NULL;
+    json_object *br=json_object_is_type(bl,json_type_array)?
+        json_object_array_get_idx(bl,0):NULL;
+    json_object *aplan=nb_get(ar,"kernel_plan"),*bplan=nb_get(br,"kernel_plan");
+    CHECK((!aplan&&!bplan)||(aplan&&bplan&&json_object_equal(aplan,bplan)),
+          "Core comparison kernel plan mismatch");
+  }
   if (http) {
     ap = nb_get(a, "cases");
     bp = nb_get(b, "cases");

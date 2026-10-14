@@ -1042,6 +1042,34 @@ static void steering_contract(char *server,char *bench){
   save_rows("historical-no-steering.jsonl",rows);json_object_put(rows);
   char historical[2400],current[2400];path(historical,"historical-no-steering.jsonl");path(current,"core.jsonl");path(graphs,"historical-no-steering-graphs");
   require(!nb_report(current,graphs,"current",historical,"historical",false,&error),"legacy unsteered reports lost compatibility");
+  rows=read_json("core.jsonl",true);
+  for(size_t k=0;k<json_object_array_length(rows);++k){
+    json_object *r=json_object_array_get_idx(rows,k);
+    if(!strcmp(nb_string(r,"event"),"core_ready"))json_object_object_del(r,"kernel_plan");
+  }
+  save_rows("historical-no-kernel-plan.jsonl",rows);json_object_put(rows);
+  char legacy_plan[2400];path(legacy_plan,"historical-no-kernel-plan.jsonl");
+  path(graphs,"historical-no-kernel-plan-graphs");
+  require(!nb_report(legacy_plan,graphs,"earlier",legacy_plan,"later",false,&error),
+          "paired historical receipts without kernel plans lost compatibility");
+  path(graphs,"mixed-kernel-plan-graphs");
+  require(nb_report(current,graphs,"current",legacy_plan,"historical",false,&error)!=0,
+          "one-sided kernel plan absence accepted as matched");
+  rows=read_json("core.jsonl",true);
+  for(size_t k=0;k<json_object_array_length(rows);++k){
+    json_object *r=json_object_array_get_idx(rows,k);
+    if(!strcmp(nb_string(r,"event"),"core_ready")){
+      json_object *kernel=nb_get(r,"kernel_plan");
+      require(json_object_is_type(kernel,json_type_object),"core kernel identity absent");
+      json_object_object_add(kernel,"supported",json_object_new_boolean(true));
+      json_object_object_add(kernel,"fingerprint",json_object_new_string("0000000000000001"));
+    }
+  }
+  save_rows("kernel-plan-mismatch.jsonl",rows);json_object_put(rows);
+  char mismatched[2400];path(mismatched,"kernel-plan-mismatch.jsonl");
+  path(graphs,"kernel-plan-mismatch-graphs");
+  require(nb_report(current,graphs,"selected",mismatched,"changed",false,&error)!=0,
+          "different admitted kernel plans accepted as matched");
   path(bank,"steering.f32");char *duplicate[]={bench,"--suite","core","--build-info","--dir-steering-file",bank,
     "--dir-steering-ffn","1","--dir-steering-ffn","1",NULL};run(duplicate,2);
   char *server_duplicate[]={server,"--model",":fixture:","--dir-steering-file",bank,

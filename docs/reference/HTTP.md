@@ -58,6 +58,9 @@ types. A composite route has a null role and storage type. `launch_verified` is
 always false in this static view; an original-model launch trace needs its own
 qualification. Neither client requests a provider snapshot per HTTP call or
 token: both read the copy acquired by the core at model load.
+The native core bench reporter compares the complete admitted plan when both
+runs provide it and rejects a comparison if only one does. Pairs of older
+receipts without this field retain their historical comparison behavior.
 
 `scheduler.executor` has scope `owner_dispatch_intervals`: `phase` is `none`,
 `prefill` or `decode`, with cumulative `prefill_started/returned` and

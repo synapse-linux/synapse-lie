@@ -196,6 +196,8 @@ has a separate composite entry. One JSON projection now serves direct bench
 `core_ready` and the management Actuator endpoint. Nonmatrix operators,
 dynamic shape selection and the actual launch witness remain open;
 this slice alone does not complete phase 0b.
+The native core bench reporter also refuses comparisons with different
+admitted plan views. Historical pairs without the new field remain readable.
 
 Actuator's telemetry projections, publication and metric registration now
 reside in `src/http/telemetry.c`, rather than the libuv transport file. The

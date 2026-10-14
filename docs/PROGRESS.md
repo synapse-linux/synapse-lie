@@ -8575,3 +8575,13 @@ observed launch. It does not change the numerical path or add per-token work.
 Focused synthetic bench, HTTP route and live-management tests pass. The
 projection fixture checks 64-bit identity and composite route null fields.
 No original-model inference, GPU run or performance claim follows.
+
+## 2026-10-14: kernel plan identity guards core bench comparisons
+
+The native core bench reporter now requires two modern runs to have the same
+admitted kernel-plan view. It rejects a run pair when one plan is absent or the
+selection differs, before deriving a performance comparison. Two historical
+receipts without a plan remain comparable under the existing rules. The
+focused native benchmark fixture checks both historical compatibility and
+the mismatch refusal. This prevents a static dispatch change from being
+mistaken for a controlled PP/TG comparison; it is not a launch witness.
