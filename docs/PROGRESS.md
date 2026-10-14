@@ -2,6 +2,32 @@
 
 # Development progress
 
+## SP18 C2/C4/C8 original-model functional pass — October 14, 2026
+
+R34 buildsfc57bb82 and completes public shared-core C2/C4/C8, each with2048
+physical prompt tokens, chunk2048, KV8,32 generated tokens per session, no
+warmup and one sample. Each width records32 batch calls with64/128/256 rows,
+finite logits, equal peer token sequences and equal peer final-frontier hashes.
+The complete32 IDs and final-frontier hash also match across all three widths.
+Run exit0 and two-scan postflight exit0; owned resources and lease released.
+
+Cold functional rates (not accepted steady throughput):
+
+| Sessions | Aggregate PP tok/s | Aggregate TG tok/s | TG per session tok/s |
+| --- | ---: | ---: | ---: |
+| 2 | 667.233 | 33.113 | 16.557 |
+| 4 | 700.191 | 58.622 | 14.656 |
+| 8 | 699.039 | 82.006 | 10.251 |
+
+Prefill remains serial across sessions. These aggregate rates do not meet or
+replace the49 tok/s C1 objective. All-candidate cuBLAS takes prefill precedence:
+FP8 stages/resident bytes are0. Cohort decode graph capture/replay remains0.
+The historical r24 C1 prefill hash matches, but generated IDs diverge at index2;
+this is not a same-binary numerical/quality comparison and must be assessed.
+SP18 remains open for the complete quality/context/accounting scope; the
+multisession functional integration blocker is resolved at this checkpoint.
+Evidence: `evidence/qwen38-ds4-cohort-sampling-20261014-r34/analysis.json`.
+
 ## SP18 sample only retired cohort States — October 14, 2026
 
 R33 builds1bb574d6 and reaches cohort sampling after forward and acceptance.

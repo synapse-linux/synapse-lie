@@ -674,7 +674,11 @@ ASan/UBSan pass. R33 reaches sampling after forward/acceptance, then rejects
 State READY versus post-commit IDLE. Sampling now requires retired IDLE,
 zero pending rows and matching owner/generation. The existing acceptance
 fixture passes; the changed runtime guard awaits GPU confirmation. C2/C4/C8
-are unqualified and SP18 stays open.
+now complete in R34 on the original model:32 steps per session, identical
+peer IDs/frontier hashes and identical IDs across widths. Cold aggregate TG
+33.113/58.622/82.006 tok/s is functional evidence, not the49 TG C1 target.
+The prior C1 differs from index2 despite the same prefill hash; quality and
+current long-context acceptance remain open. SP18 stays open.
 
 Current corrected-GDN profile (same fixed2K geometry): decode38.938 ms/token
 wall,37.802 ms GPU-event union,1.136 ms outside. Largest sections: Q8 GDN

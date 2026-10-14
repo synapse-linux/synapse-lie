@@ -1,5 +1,13 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark cohort sampling r34 completed — October 14, 2026
+
+Plan `b42e466467bed10db0bc16c2e61c045c974fa979e35d454b05660b881f48da42`
+ranfc57bb82 under the original .158 lease, model-stat check, pinned image and
+fan supervisor. Build and C2/C4/C8 functional runs pass; runner exit0 and
+two-scan postflight exit0. Original lease released, owned resources absent,
+model stat unchanged. No .156/.157 access or future grant. Evidence in r34.
+
 ## Dedicated Spark cohort phase check r33 — October 14, 2026
 
 Plan `16e9e8820f2003acc9d78d04c6e166e156c55accb694e5daba3cdd0e410f5127`
