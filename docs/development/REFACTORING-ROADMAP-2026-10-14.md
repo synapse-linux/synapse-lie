@@ -207,8 +207,14 @@ before phase 1/2 is complete. Synthetic host and sanitizer HTTP fixtures
 pass; no model throughput is inferred from the source split.
 Retained-request lookup, event polling and retirement now have one source owner
 in `src/http/stored_lifecycle.c`, with a narrow three-operation caller header.
-Connection ownership and admission remain in `server.c`; phase 2 still needs
-their shared lifecycle interface.
+Connection ownership remains in `server.c`; phase 2 still needs its shared
+lifecycle interface.
+The next slice moves Chat/Responses parsing, policy checks, optional record
+creation and core submission into `src/http/openai_admission.c`. `server.c`
+now starts libuv polls only after that function admits the job. Admission
+still borrows the broad private layout, so this completes the source-owner
+split but not phase 1's opaque transport interface or phase 2's complete
+request lifecycle contract.
 
 Actuator's telemetry projections, publication and metric registration now
 reside in `src/http/telemetry.c`, rather than the libuv transport file. The

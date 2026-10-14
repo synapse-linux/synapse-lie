@@ -6,13 +6,15 @@ The C17 core owns jobs, event tickets and output credit. `lie_records` owns
 retained history; a live foreground connection is its sole event consumer when
 attached. `src/http/event_delivery.c` is the HTTP consumer boundary for both
 Chat and Responses, with the same operations for one or several choices.
-`server.c` owns connection libuv handles, response buffers and the timing of
+`src/http/openai_admission.c` owns parsing, policy validation, optional
+record creation and job attachment. `server.c` owns connection libuv handles,
+response buffers and the timing of
 writes. `src/http/stored_lifecycle.c` owns the retained record's event poll,
 lookup and retirement on the same libuv loop.
 
 | Transition | Owner | Rule |
 | --- | --- | --- |
-| Request admission | Core job and optional record | Admission returns a job or an error. The record retains a job only after a successful attach. |
+| Request admission | OpenAI admission and core | Parse and validate once, submit to the shared core, and attach the optional record only after the job is admitted. Errors are sent before transport polls start. |
 | Event acquisition | HTTP event delivery | `next` borrows at most one nonterminal ticket. A retained first choice goes through `lie_record_next`; other choices use the job stream. |
 | Buffered or written output | HTTP transport | A streamed event keeps its ticket until the libuv write completes. A buffered event releases its ticket after the bytes are copied. |
 | Credit return | HTTP event delivery | Release returns the ticket once and requests the consumed token count. A closing foreground requests no more credit; an attached background record may continue. |

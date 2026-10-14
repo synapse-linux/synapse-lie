@@ -1,6 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## OpenAI admission separated from libuv transport — October 14, 2026
+
+`src/http/openai_admission.c` now parses Chat/Responses input, resolves
+steering, validates the shared core generation policy, creates an optional
+retained record, submits the same normalized request to the core and attaches
+the admitted job. `server.c` starts the appropriate foreground or background
+poll and owns connection writes and closure. The admission function returns
+only success or an already sent protocol error; it adds no request heap
+wrapper or per-token callback. The private HTTP layout is still shared and
+needs a narrower borrowed view in later phase 1/2 work.
+
+Focused OpenAI/semantic CTest, Responses and synthetic serving pass on the
+host. Responses and tool HTTP fixtures pass under ASan/UBSan. These are CPU
+fixtures; no original-weight inference or throughput measurement was made.
+
 ## Stored request lifecycle has one source owner — October 14, 2026
 
 `src/http/stored_lifecycle.c` now owns retained-request lookup, its libuv event
