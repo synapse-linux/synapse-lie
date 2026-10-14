@@ -63,6 +63,7 @@ struct connection {
   lie_job *job;
   lie_record *record;
   stored_request *stored;
+  bool stored_background; /* Copied at admission for the per-event loan path. */
   lie_choices *choices;
   choice_output choice[LIE_CORE_JOBS];
   unsigned choice_count, choice_done, choice_cursor;
@@ -104,20 +105,6 @@ struct server {
   unsigned max_active;
   bool steering_enabled;
 };
-struct stored_request {
-  server *owner;
-  stored_request *next;
-  lie_record *record;
-  uv_poll_t poll;
-  bool polling, closing, background, responses, store;
-  json_object *options;
-  json_object *completion;
-  uint64_t started;
-  connection *foreground;
-  unsigned choices;
-  lie_job *steering_choices[LIE_CORE_JOBS]; /* Retained extra choices; record owns 0. */
-};
-
 /* The request holds job/record/choice references; delivery owns only the
  * borrowed event ticket. These inline adapters add no per-token dispatch. */
 static inline lie_flow_status lie_http_event_next(connection *c,
@@ -126,11 +113,11 @@ static inline lie_flow_status lie_http_event_next(connection *c,
 }
 static inline void lie_http_event_release(connection *c) {
   /* A background record continues after its foreground disconnects. */
-  bool background = c->stored && c->stored->background;
+  bool background = c->stored && c->stored_background;
   lie_http_loan_release(&c->delivery, c->job, !c->closing || background);
 }
 static inline void lie_http_event_cancel(connection *c) {
-  bool background = c->stored && c->stored->background;
+  bool background = c->stored && c->stored_background;
   lie_http_loan_cancel(&c->delivery, c->job, c->choices, background, c->writing,
                        !c->closing || background);
 }

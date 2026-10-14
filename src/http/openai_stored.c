@@ -3,6 +3,7 @@
 #include "openai_steering.h"
 #include "server_internal.h"
 #include "stored_lifecycle.h"
+#include "stored_request_internal.h"
 #include "url.h"
 #include <stdio.h>
 #include <stdlib.h>

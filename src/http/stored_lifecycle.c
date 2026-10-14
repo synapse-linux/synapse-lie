@@ -2,6 +2,7 @@
 #include "stored_lifecycle.h"
 #include "openai_stored_wire.h"
 #include "server_internal.h"
+#include "stored_request_internal.h"
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>

@@ -1,6 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Stored-request layout is private to its owners — October 14, 2026
+
+`server_internal.h` now keeps only an opaque stored-request pointer. Its
+mutable record, libuv poll, response and choice fields live in
+`stored_request_internal.h`, included by the stored owner and the transport
+code that retires its handles. The event-loan inline path reads a background
+flag copied once at admission, so the layout split adds no per-event function
+call or allocation. Admission clears that flag when it aborts a prepared
+record. This narrows the connection contract borrowed by the single-choice,
+multi-choice and admission modules; the whole connection layout is still
+private but broad.
+
+Four focused HTTP contracts pass in Release and ASan/UBSan builds. Commands
+and exits are retained in local
+`evidence/stored-layout-boundary-20261014/validation.json`. This is the
+second roadmap task since the Q2 corpus checkpoint, so a matched performance
+check is due before the next source task.
+
 ## Stored-request history and completion have one owner — October 14, 2026
 
 The stored lifecycle module now reads completed record history for Responses

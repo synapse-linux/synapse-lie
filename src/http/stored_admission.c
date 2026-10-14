@@ -4,6 +4,7 @@
 #include "stored_lifecycle.h"
 #include "stored_job_attach.h"
 #include "stored_record_prepare.h"
+#include "stored_request_internal.h"
 #include <stdlib.h>
 
 void lie_http_stored_abort(connection *c) {
@@ -12,6 +13,7 @@ void lie_http_stored_abort(connection *c) {
   lie_records_delete(c->owner->records, c->request_id);
   lie_http_stored_dispose(c->stored);
   c->stored = NULL;
+  c->stored_background = false;
   if (c->record)
     lie_record_release(c->record);
   c->record = NULL;
@@ -44,6 +46,7 @@ bool lie_http_stored_prepare(connection *c, lie_chat_request *request,
   stored->next = s->stored;
   s->stored = stored;
   c->stored = stored;
+  c->stored_background = stored->background;
   c->record = lie_records_get(s->records, c->request_id, c->created);
   if (!c->record) {
     lie_http_stored_abort(c);

@@ -17,6 +17,7 @@
 #include "http/response.h"
 #include "http/server_options.h"
 #include "http/stored_lifecycle.h"
+#include "http/stored_request_internal.h"
 #include "http/output_policy.h"
 #include "http/actuator_api.h"
 #include "http/telemetry.h"
