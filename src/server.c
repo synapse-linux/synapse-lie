@@ -17,7 +17,6 @@
 #include "http/response.h"
 #include "http/server_options.h"
 #include "http/stored_lifecycle.h"
-#include "http/stored_request_internal.h"
 #include "http/output_policy.h"
 #include "http/actuator_api.h"
 #include "http/telemetry.h"
@@ -79,15 +78,15 @@ char *lie_http_decorate_wire(connection *c, char *owned, bool stream) {
       .reasoning = c->reasoning,
       .reasoning_bytes = c->reasoning_bytes,
       .event_token_end = c->delivery.event.token_offset + c->delivery.event.tokens,
-      .options = c->stored ? c->stored->options : c->wire_options,
+      .options = c->stored ? c->stored_options : c->wire_options,
       .job = c->job,
       .logprob_cursor = &c->logprob_cursor,
       .responses = c->responses,
       .replay = c->replay,
       .logprobs = c->logprobs,
       .stored = c->stored != NULL,
-      .store = c->stored && c->stored->store,
-      .background = c->stored && c->stored->background,
+      .store = c->stored && c->stored_store,
+      .background = c->stored && c->stored_background,
       .multiple_choices = c->choices != NULL,
   };
   return lie_http_decorate_wire_view(&view, owned, stream);
@@ -307,9 +306,8 @@ void lie_http_submit_chat(connection *c) {
     lie_http_pump_choices(c);
     return;
   }
-  if (stored && stored->background && !c->streaming) {
-    stored->foreground = NULL;
-    if (!lie_http_stored_start(stored)) {
+  if (stored && c->stored_background && !c->streaming) {
+    if (!lie_http_stored_begin_background(stored)) {
       lie_http_error_response(c, 500, "background_unavailable");
       return;
     }
@@ -495,10 +493,8 @@ static void close_handle(uv_handle_t *handle, void *data) {
   if (s && s->worker_poll_initialized &&
       handle == (uv_handle_t *)&s->worker_poll)
     return;
-  if (s)
-    for (stored_request *r = s->stored; r; r = r->next)
-      if (r->polling && handle == (uv_handle_t *)&r->poll)
-        return;
+  if (s && lie_http_stored_owns_handle(s, handle))
+    return;
   if (!uv_is_closing(handle))
     uv_close(handle, NULL);
 }

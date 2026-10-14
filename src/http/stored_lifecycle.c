@@ -171,3 +171,13 @@ bool lie_http_stored_start(stored_request *r) {
     return false;
   return lie_record_pump(r->record);
 }
+bool lie_http_stored_begin_background(stored_request *r) {
+  r->foreground = NULL;
+  return lie_http_stored_start(r);
+}
+bool lie_http_stored_owns_handle(server *s, const uv_handle_t *handle) {
+  for (stored_request *r = s->stored; r; r = r->next)
+    if (r->polling && handle == (const uv_handle_t *)&r->poll)
+      return true;
+  return false;
+}

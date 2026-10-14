@@ -63,6 +63,8 @@ struct connection {
   lie_job *job;
   lie_record *record;
   stored_request *stored;
+  json_object *stored_options; /* Borrowed while the stored record is attached. */
+  bool stored_store;
   bool stored_background; /* Copied at admission for the per-event loan path. */
   lie_choices *choices;
   choice_output choice[LIE_CORE_JOBS];

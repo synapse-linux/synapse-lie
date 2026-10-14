@@ -1,6 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Stored transport borrowing is explicit — October 14, 2026
+
+`server.c` no longer includes the mutable stored-request definition. The
+stored lifecycle owns background start and protects its own libuv poll handles
+during server shutdown. Admission copies the stored wire-options pointer and
+the immutable store/background flags into the connection; abort clears them.
+The pointer remains borrowed while the foreground connection is attached.
+This preserves the direct per-event wire path without adding a lifecycle call
+for each token or SSE event. The broad connection layout still needs later
+phase 1/2 work.
+
+Four focused HTTP contracts pass in Release and ASan/UBSan, and the extended
+Responses protocol test passes in both builds, including background, replay,
+large streaming output and stored history. Commands and exits are retained in
+local `evidence/stored-transport-boundary-20261014/validation.json`. This is
+the second source slice since the matched Q2 corpus checkpoint, so the next
+source change waits for the matched performance check.
+
 ## Stored OpenAI routes borrow a lifecycle-owned view — October 14, 2026
 
 The stored retrieve, steering, cancellation, history, metadata and list routes

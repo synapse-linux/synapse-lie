@@ -7,6 +7,7 @@
 #include <json-c/json.h>
 #include <stdbool.h>
 #include <stdint.h>
+#include <uv.h>
 struct server;
 struct stored_request;
 /* Borrowed only during one stored-route call on the server's libuv thread.
@@ -35,6 +36,12 @@ bool lie_http_stored_history(struct stored_request *r, lie_core_request *out,
 bool lie_http_stored_complete_choices(struct stored_request *r,
                                        json_object *complete);
 bool lie_http_stored_start(struct stored_request *r);
+/* The stored owner releases its foreground reference before beginning a
+ * background pump. The caller still owns its connection and response. */
+bool lie_http_stored_begin_background(struct stored_request *r);
+/* During server shutdown, protect stored poll handles from generic uv_walk
+ * closure; the stored owner closes them with their record-aware callback. */
+bool lie_http_stored_owns_handle(struct server *s, const uv_handle_t *handle);
 void lie_http_stored_dispose(struct stored_request *r);
 /* Drop the foreground reference after its connection handles have closed. */
 void lie_http_stored_detach(struct stored_request *r, bool stopping);

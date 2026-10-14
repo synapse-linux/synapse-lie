@@ -13,6 +13,8 @@ void lie_http_stored_abort(connection *c) {
   lie_records_delete(c->owner->records, c->request_id);
   lie_http_stored_dispose(c->stored);
   c->stored = NULL;
+  c->stored_options = NULL;
+  c->stored_store = false;
   c->stored_background = false;
   if (c->record)
     lie_record_release(c->record);
@@ -46,6 +48,8 @@ bool lie_http_stored_prepare(connection *c, lie_chat_request *request,
   stored->next = s->stored;
   s->stored = stored;
   c->stored = stored;
+  c->stored_options = stored->options;
+  c->stored_store = stored->store;
   c->stored_background = stored->background;
   c->record = lie_records_get(s->records, c->request_id, c->created);
   if (!c->record) {
