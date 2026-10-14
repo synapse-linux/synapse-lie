@@ -775,11 +775,14 @@ values are in `evidence/core-phase4-synthetic-host-20261014/result.json`.
 
 The phase-4 final performance contract calls for two fresh binaries from one
 integrated Q2 numerical source. A read-only comparison found that the Q2
-recovery worktree still uses monolithic `lie_owner_step()` with
-`prefill_next`, whereas this branch uses the split `lie_core_owner_step()`.
+recovery worktree still uses monolithic `lie_owner_step()` with asynchronous
+preparation, execution frames and `prefill_next`, whereas this branch uses the
+split `lie_core_owner_step()` without those execution paths. The selected Q2
+owner is the functional base: the phase-4 source boundaries must be reapplied
+there without dropping its preparation, completion or lookahead behavior.
 The four-file phase-4 diff against `a82d61c8` is valid only within this
-branch; the actual merged source must first prove one owner and retain the
-selected Q2 lookahead before deriving a causal control/candidate
+branch; the actual merged source must first prove one owner before deriving a
+causal control/candidate
 pair. Earlier saved-bin corpus checkpoints remain noncausal references. The
 original-Q2 `corpus-walk-v2` and separate host-CPU diagnostic remain due;
 no candidate PP/TG result is claimed here. Read-only source evidence is in

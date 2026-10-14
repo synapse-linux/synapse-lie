@@ -61,15 +61,19 @@ operations; their decode ordering and FIFO/cursor rules remain unchanged.
 
 Phase 4 acceptance needs a new causal comparison after Q2 integration. The
 Q2 recovery worktree still uses a monolithic `lie_owner_step()` in
-`core_prefill.c` and adds the `prefill_next` lookahead path; this branch uses
-`lie_core_owner_step()` and split C17 modules. The integration must establish
-which single owner is linked into bench and server and preserve the selected
-Q2 lookahead behavior before a performance comparison. Build control and
-candidate from the same integrated numerical source, compiler
+`core_prefill.c` with asynchronous preparation, execution frames and the
+selected `prefill_next` lookahead path; this branch uses
+`lie_core_owner_step()` and split C17 modules without those execution paths.
+Use the selected Q2 owner as the functional integration base. Reapply the
+phase-4 source boundaries to that owner, preserving its preparation,
+execution-completion and lookahead contracts. Verify that exactly one owner
+is linked into both bench and server before a performance comparison. Build
+control and candidate from the same integrated numerical source, compiler
 settings and model profile. In this branch, the phase-4 change since
 `a82d61c8` touches only `core_decode.c`, `core_owner_step.c`,
-`core_prefill.c` and `worker.c`; rederive that source boundary from the actual
-merged tree if integration changes it. Run the same original Q2
+`core_prefill.c` and `worker.c`; this is not a drop-in four-file replacement
+for the Q2 tree. Re-derive the changed source boundary from the actual merged
+tree. Run the same original Q2
 `corpus-walk-v2` physical 2K/4K/6K/8K prefixes, C1, context 133760, chunk
 2048, TG128 and cache off in control/candidate/candidate/control order, and
 compare PP, TG and output
