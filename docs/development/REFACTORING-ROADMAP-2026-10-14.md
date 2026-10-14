@@ -157,8 +157,9 @@ the entire capacity wait.
 
 The OpenAI model catalog now has one protocol projection shared by list and
 detail routes. Stored objects, tool-call JSON, option echoes and JSON/SSE
-decoration now share `src/http/openai_wire.c`; neither module owns transport
-state. OpenAI replay, cancellation and admission still need a narrow
+decoration now have separate stored and live formatters. Both borrow narrow
+views; neither owns transport state or includes the libuv connection layout.
+OpenAI replay, cancellation and admission still need a narrow
 request-lifecycle interface before the broad private header can be retired.
 The optional steering plan parser and retained-choice control endpoint now
 have one OpenAI module; the core worker still owns steering state. This removes

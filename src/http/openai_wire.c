@@ -1,35 +1,36 @@
 /* SPDX-License-Identifier: MIT */
 #include "openai_wire.h"
-#include "server_internal.h"
+#include "lie/responses.h"
+#include "lie/wire.h"
 #include <stdlib.h>
 #include <string.h>
 
 #define MAX_RESPONSE LIE_HTTP_MAX_RESPONSE
 
-static void project_options(connection *c, json_object *o) {
-  json_object *options = c->stored ? c->stored->options : c->wire_options;
-  if (options) {
-    json_object_object_foreach(options, k, v) {
-      if (c->responses || !strcmp(k, "metadata") || !strcmp(k, "user") ||
+static void project_options(const lie_live_wire_view *view, json_object *o) {
+  if (view->options) {
+    json_object_object_foreach(view->options, k, v) {
+      if (view->responses || !strcmp(k, "metadata") || !strcmp(k, "user") ||
           !strcmp(k, "service_tier"))
         json_object_object_add(o, k, json_object_get(v));
     }
   }
-  if (c->responses && !c->replay) {
+  if (view->responses && !view->replay) {
     json_object_object_add(
-        o, "store", json_object_new_boolean(c->stored && c->stored->store));
+        o, "store", json_object_new_boolean(view->store));
     json_object_object_add(
-        o, "background",
-        json_object_new_boolean(c->stored && c->stored->background));
+        o, "background", json_object_new_boolean(view->background));
   }
 }
-char *lie_http_decorate_wire(connection *c, char *owned, bool stream) {
+char *lie_http_decorate_wire_view(lie_live_wire_view *view, char *owned,
+                                  bool stream) {
   if (!owned)
     return NULL;
-  if (c->responses && stream && !c->logprobs &&
+  if (view->responses && stream && !view->logprobs &&
       !strncmp(owned, "event: response.output_text.delta\n", 34))
     return owned;
-  if (!c->reasoning_bytes && !c->logprobs && !c->stored && !c->wire_options)
+  if (!view->reasoning_bytes && !view->logprobs && !view->stored &&
+      !view->options)
     return owned;
   size_t capacity = strlen(owned) + 4096, length = 0;
   char *out = malloc(capacity);
@@ -57,19 +58,19 @@ char *lie_http_decorate_wire(connection *c, char *owned, bool stream) {
     if (o) {
       json_object *response = NULL, *choices = NULL, *type = NULL;
       if (json_object_object_get_ex(o, "response", &response))
-        project_options(c, response);
+        project_options(view, response);
       else if (!stream || json_object_object_get_ex(o, "choices", &choices))
-        project_options(c, o);
-      if (c->reasoning_bytes && !stream) {
-        if (c->responses) {
+        project_options(view, o);
+      if (view->reasoning_bytes && !stream) {
+        if (view->responses) {
           json_object *status = NULL;
           json_object_object_get_ex(o, "status", &status);
           lie_response_add_reasoning(
-              o, c->request_id, c->reasoning, c->reasoning_bytes,
+              o, view->request_id, view->reasoning, view->reasoning_bytes,
               lie_json_literal(status, "incomplete") ? "incomplete"
                                                      : "completed");
         } else if (json_object_object_get_ex(o, "choices", &choices) &&
-                   !c->choices)
+                   !view->multiple_choices)
           for (size_t i = 0; i < json_object_array_length(choices); ++i) {
             json_object *message = NULL;
             json_object_object_get_ex(json_object_array_get_idx(choices, i),
@@ -77,17 +78,15 @@ char *lie_http_decorate_wire(connection *c, char *owned, bool stream) {
             if (message)
               json_object_object_add(
                   message, "reasoning_content",
-                  json_object_new_string_len(c->reasoning,
-                                             (int)c->reasoning_bytes));
+                  json_object_new_string_len(view->reasoning,
+                                             (int)view->reasoning_bytes));
           }
       }
-      if (c->logprobs && c->job) {
+      if (view->logprobs && view->job) {
         lie_job_info info;
-        lie_job_snapshot(c->job, &info);
-        size_t offset = stream ? c->logprob_cursor : 0,
-               count = stream
-                           ? (size_t)(c->event.token_offset + c->event.tokens)
-                           : info.output_tokens;
+        lie_job_snapshot(view->job, &info);
+        size_t offset = stream ? *view->logprob_cursor : 0,
+               count = stream ? view->event_token_end : info.output_tokens;
         if (count < offset)
           count = offset;
         count -= offset;
@@ -100,23 +99,23 @@ char *lie_http_decorate_wire(connection *c, char *owned, bool stream) {
             json_object_object_get_ex(message, "content", &content);
             json_object_object_get_ex(message, "tool_calls", &calls);
             if (content && json_object_get_string_len(content) && !calls) {
-              json_object *logs = lie_wire_logprobs(c->job, offset, count);
+              json_object *logs = lie_wire_logprobs(view->job, offset, count);
               json_object *logobj = json_object_new_object();
               json_object_object_add(logobj, "content", logs);
               json_object_object_add(logobj, "refusal", NULL);
               json_object_object_add(choice, "logprobs", logobj);
               if (stream)
-                c->logprob_cursor += count;
+                *view->logprob_cursor += count;
             } else
               json_object_object_add(choice, "logprobs", NULL);
           }
         }
-        if (c->responses) {
+        if (view->responses) {
           json_object_object_get_ex(o, "type", &type);
           if (type && lie_json_literal(type, "response.output_text.delta")) {
             json_object_object_add(o, "logprobs",
-                                   lie_wire_logprobs(c->job, offset, count));
-            c->logprob_cursor += count;
+                                   lie_wire_logprobs(view->job, offset, count));
+            *view->logprob_cursor += count;
           }
           json_object *target = response  ? response
                                 : !stream ? o
@@ -131,7 +130,7 @@ char *lie_http_decorate_wire(connection *c, char *owned, bool stream) {
                   if (lie_http_wire_is_output_text(json_object_array_get_idx(parts, k)))
                     json_object_object_add(
                         json_object_array_get_idx(parts, k), "logprobs",
-                        lie_wire_logprobs(c->job, 0, info.output_tokens));
+                        lie_wire_logprobs(view->job, 0, info.output_tokens));
             }
         }
       }

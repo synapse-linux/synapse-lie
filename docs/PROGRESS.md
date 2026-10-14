@@ -1,14 +1,28 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Live OpenAI wire projection borrows a narrow view — October 14, 2026
+
+`src/http/openai_wire.c` now formats live Chat/Responses JSON and SSE from a
+stack-borrowed view. It no longer includes the private connection/libuv layout.
+The transport bridge supplies request options, job, reasoning and event token
+boundary, and retains the mutable logprob cursor through a borrowed pointer.
+The existing write boundary calls the formatter once per output event; this
+adds no heap allocation or numerical-path callback. Stored wire projection
+already uses its own borrowed view. Other HTTP modules still depend on the
+broad private header, so phase 1 remains open.
+
+Focused synthetic HTTP and sanitizer checks cover live streaming, stored
+replay and tool calls. They do not measure original-model quality or speed.
+
 ## Stored OpenAI wire projection borrows a narrow view — October 14, 2026
 
 `src/http/openai_stored_wire.c` now formats retained Chat/Responses objects
 and option echoes from a borrowed record/JSON/model view. It does not include
 the private server or libuv layout. `stored_lifecycle.c` constructs that view
 on its existing synchronous call path and keeps ownership of the record and
-JSON values. `openai_wire.c` now contains the live JSON/SSE decoration only;
-its transport dependency remains open for a later boundary change.
+JSON values. `openai_wire.c` contains the live JSON/SSE decoration only; its
+transport dependency was removed by the subsequent live-view boundary.
 
 Host OpenAI/semantic CTest and the stored Responses fixture pass. Responses
 store/retrieve/replay and tool HTTP fixtures also pass under ASan/UBSan. These

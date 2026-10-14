@@ -12,6 +12,9 @@ response buffers and the timing of
 writes. `src/http/stored_lifecycle.c` owns the retained record's event poll,
 lookup and retirement on the same libuv loop. It lends a stack-only
 record/JSON/model view to the stored OpenAI wire projector for each response.
+The live wire bridge likewise lends a stack-only view to the live JSON/SSE
+projector. The transport retains ownership of the job, options, reasoning and
+mutable logprob cursor during that call.
 
 | Transition | Owner | Rule |
 | --- | --- | --- |

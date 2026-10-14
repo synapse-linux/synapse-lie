@@ -54,6 +54,12 @@ def main():
                 assert ev[2]['item']['content']==[]
                 assert ''.join(x['delta'] for x in ev if x['type']=='response.output_text.delta')==text
                 assert ev[-1]['response']['output'][0]['content'][0]['text']==text
+                code,body=exchange(a,'/v1/responses',dict(base,stream=True,top_logprobs=2,max_output_tokens=8))
+                assert code==200,body
+                ev=events(body)
+                chunks=[x for x in ev if x['type']=='response.output_text.delta']
+                assert sum(len(x['logprobs']) for x in chunks)==ev[-1]['response']['usage']['output_tokens']==8
+                assert all(len(entry['top_logprobs'])==2 for x in chunks for entry in x['logprobs'])
                 q=dict(base,max_output_tokens=1)
                 code,body=exchange(a,'/v1/responses',q)
                 assert code==200 and json.loads(body)['status']=='incomplete',body
