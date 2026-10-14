@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Refactoring performance checkpoint after tasks 8–9 — October 14, 2026
+
+Matched Release CPU-fixture Chat runs compared `11273215` with `def8efaa`
+in ABBA order, with 100 measured requests per arm for both one and three
+terminal choices. Median endpoint latency was 8.639–8.686 ms for one choice
+and 25.653–25.716 ms for three across all four arms. Terminal messages,
+finish reasons and usage matched exactly. No stable HTTP regression is
+visible at this granularity. The initial benchmark probe used a path without
+`/v1` and exited 1; the corrected command exited 0. Raw samples, p95 values
+and commands are in `evidence/refactor-task8-9-20261014/`. This checkpoint
+does not cover the new GLM route on GPU; original-model PP/TG qualification
+remains open under the coordination protocol.
+
 ## GLM batched matrix dispatch has a typed route selector — October 14, 2026
 
 The GLM prefill graph now asks one C17 resolver which numerical family to
@@ -16,8 +29,8 @@ dynamic operator family.
 The pure C17 selection fixture passes in normal and ASan/UBSan builds,
 including original Q4_K and IQ2_XXS cases. The enabled graph branch passes
 a C17 compile check. A full HIP build and original-weight dispatch/PP/TG
-witness remain separate gates. This is the second task since the last host
-benchmark, so another matched performance checkpoint is due now.
+witness remain separate gates. The matched host checkpoint after this task
+is recorded above.
 
 ## Chat terminal message has one wire constructor — October 14, 2026
 
