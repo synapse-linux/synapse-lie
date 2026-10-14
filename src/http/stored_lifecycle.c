@@ -20,6 +20,25 @@ stored_request *lie_http_stored_find(server *s, const char *id,
   }
   return NULL;
 }
+bool lie_http_stored_history(stored_request *r, lie_core_request *out,
+                             void **storage) {
+  return r && lie_record_history(r->record, out, storage);
+}
+bool lie_http_stored_complete_choices(stored_request *r,
+                                       json_object *complete) {
+  size_t charge = strlen(json_object_to_json_string_ext(
+                      complete, JSON_C_TO_STRING_PLAIN)) *
+                      8 +
+                  8192;
+  if (!lie_record_charge(r->record, charge)) {
+    lie_record_view view;
+    lie_record_snapshot(r->record, &view);
+    lie_records_delete(r->owner->records, view.id);
+    return false;
+  }
+  r->completion = json_object_get(complete);
+  return true;
+}
 json_object *lie_http_stored_object(stored_request *r) {
   if (!r)
     return NULL;

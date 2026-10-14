@@ -34,7 +34,7 @@ bool lie_http_admit_chat(connection *c) {
       stored_request *prior =
           lie_http_stored_find(s, json_object_get_string(previous), true);
       if (!prior ||
-          !lie_record_history(prior->record, &history, &history_storage)) {
+          !lie_http_stored_history(prior, &history, &history_storage)) {
         json_object_put(root);
         lie_http_error_response(c, 400, "previous_response_unavailable");
         return false;

@@ -2,6 +2,7 @@
 #include "server_internal.h"
 #include "event_delivery.h"
 #include "openai_choices.h"
+#include "stored_lifecycle.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -221,14 +222,7 @@ void lie_http_pump_choices(connection *c) {
           return;
         }
         if (c->stored) {
-          size_t charge = strlen(json_object_to_json_string_ext(
-                              complete, JSON_C_TO_STRING_PLAIN)) *
-                              8 +
-                          8192;
-          if (!lie_record_charge(c->stored->record, charge)) {
-            lie_record_view v;
-            lie_record_snapshot(c->stored->record, &v);
-            lie_records_delete(c->owner->records, v.id);
+          if (!lie_http_stored_complete_choices(c->stored, complete)) {
             json_object_put(complete);
             free(chunk);
             if (c->streaming) {
@@ -243,7 +237,6 @@ void lie_http_pump_choices(connection *c) {
               lie_http_error_response(c, 429, "response_store_full");
             return;
           }
-          c->stored->completion = json_object_get(complete);
         }
         if (!c->streaming) {
           c->logprobs = false;

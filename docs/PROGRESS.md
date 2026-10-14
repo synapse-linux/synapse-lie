@@ -1,6 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Stored-request history and completion have one owner — October 14, 2026
+
+The stored lifecycle module now reads completed record history for Responses
+admission and charges/retains the final multi-choice JSON object. OpenAI
+admission and the choice pump no longer reach into the stored record for
+those operations. This is a phase 1/2 ownership slice; the transport still
+borrows the broader private connection layout. The change runs only when
+admitting a history request or completing a stored multi-choice response,
+not on each token or kernel launch.
+
+Four focused HTTP contracts pass in Release and ASan/UBSan builds, including
+stored history, multi-choice completion, semantic events and termination.
+The first sandboxed CTest invocation exited 8 because it could not open a
+private loopback socket; the same tests exited 0 with loopback access.
+Commands and actual exits are retained in local
+`evidence/stored-lifecycle-owner-20261014/validation.json`. This is the first
+completed roadmap task since the matched Q2 corpus checkpoint.
+
 ## Q2 refactoring performance investigation — October 14, 2026
 
 The original-weight checkpoint now uses the historical `corpus-walk-v2`
