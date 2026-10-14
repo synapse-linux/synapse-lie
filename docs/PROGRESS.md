@@ -9900,3 +9900,30 @@ gap to this SSE refactor. Independent review, strong closure, five-FD release
 and two external empty-KFD/owned-process scans passed. Evidence is under
 `evidence/http-stream-begin-20261014/`. The wider HTTP admission and connection
 layout refactor remains open.
+
+## 2026-10-14: live HTTP consumers share one output-event rule
+
+The one-choice and multiple-choice OpenAI pumps now apply borrowed core events
+through the same `response.c` output-state operation. Reasoning and completed
+tool calls are copied by that owner; text is retained only where terminal
+projection needs it. Chat/Responses wire formatting and output-credit release
+remain with their existing route pumps. This removes duplicated event-kind
+copy and failure paths without a new per-request object or scheduler.
+
+Five focused HTTP contracts and Chat, Responses and tool-call integration pass
+in normal and ASan/UBSan builds. A matched commit-parent wire witness found
+the same status, header order and SSE frame counts in Chat single-choice,
+Chat multiple-choice, Responses and retained replay. Synthetic CPU HTTP ABBA
+latency changed by +0.38%, +0.74% and +0.13% respectively, near within-arm
+drift; it establishes no causal latency regression or speedup.
+
+The required saved-binary `corpus-walk-v2` on physical 2K/4K/6K/8K Q2 input
+reported selected PP medians 1489.199, 1356.171, 1353.283 and 1352.430
+tok/s. Historical PP medians were 1559.739, 1425.847, 1407.429 and 1417.213
+tok/s, or a selected gap of 4.52%, 4.89%, 3.85% and 4.57%. TG stayed near
+27.8 tok/s; same-arm PP drift stayed below 2.2%. These saved binaries predate
+the HTTP edit and monitor the existing Q2 performance gap rather than its
+cause. Independent review, strong closure, five-FD release and external
+two-scan/KFD checks passed. Evidence is in
+`evidence/http-output-event-20261014/`. Admission and terminal SSE projection
+remain separate work in the broader reactive request lifecycle.

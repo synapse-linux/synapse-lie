@@ -127,6 +127,12 @@ multiple-choice and retained replay through one operation. A matched
 parent/current synthetic witness checks status, header order and frame counts
 for all four routes. This consolidates a request transition, while their event
 projectors and the wider connection layout remain separate work.
+Both live consumers now ask the same output-state owner to apply a borrowed
+event. That owner copies reasoning, completed tool calls and retained text once
+per event-kind rule; each route keeps its wire projection and credit timing.
+This narrows another phase-2 semantic duplication without changing the single
+core job owner. Admission, terminal SSE projection and broad connection access
+remain open.
 For phase 0b, the GLM serving model now owns the resolved matrix catalog used
 by both its core-facing plan snapshot and session numerical dispatch. The
 standalone session API still resolves a catalog when no admitted model owns

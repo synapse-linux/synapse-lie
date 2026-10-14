@@ -14,6 +14,11 @@ accumulation for both one-choice and multiple-choice consumers. The pumps
 retain only their distinct Chat/Responses wire cursors and event scheduling;
 they release a borrowed ticket only after its payload has been copied or its
 pending write completes.
+The same output owner now applies each borrowed event's copy rule. It retains
+text for Responses, buffered one-choice output and multiple-choice output;
+ordinary one-choice Chat streaming can write a text delta without retaining a
+second copy. Progress and provisional tool deltas do not enter the completed
+output. The route pumps still decide wire format and when to return credit.
 `src/http/openai_choices.c` owns multiple-choice event assembly and scheduling
 on the same libuv thread; it calls the shared event-loan operations and asks
 the transport to write or close. No second listener or core job owner exists.
@@ -97,6 +102,7 @@ original job's event ticket or returns its output credit.
 | Buffered or written output | HTTP transport | A streamed event keeps its ticket until the libuv write completes. A buffered event releases its ticket after the bytes are copied. |
 | First SSE response | HTTP transport | Consume the first owned event payload, construct the existing route-specific header, record HTTP 200 once and queue one libuv write. A failed allocation closes before publication. |
 | Output accumulation | HTTP response state | One state per request or choice owns copied text, reasoning and completed tool-call JSON. Both live pumps use the same bounded append and JSON ownership rules; transport retains SSE formatting and libuv writes. |
+| Output event application | HTTP response state | One event-kind rule copies reasoning, completed tool calls and text only when the route needs it for terminal projection. The route retains event order and output-credit release. |
 | Credit return | HTTP event delivery | Release returns the ticket once and requests the consumed token count. A closing foreground requests no more credit; an attached background record may continue. |
 | Terminal event | Core job and record | `TURN_END` carries final job information but no borrowed ticket. The transport formats the terminal JSON or SSE response. |
 | Terminal failure | Request lifecycle | One decision cancels outstanding choices, counts an observed invalid tool output once, and sends the same 502 error before headers for one or several choices. After SSE headers, the selected wire projector emits the terminal error. |
