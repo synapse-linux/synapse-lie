@@ -174,6 +174,10 @@ The optional steering plan parser now has a separate OpenAI source file and a
 single scale validator shared with the retained-choice control endpoint. The
 core worker still owns steering state. The endpoint remains transport-bound;
 this split does not change the shared core admission path.
+The retained steering endpoint now hands core snapshots to a separate JSON
+projector without the private connection layout. Its route still owns request
+validation and HTTP errors. The broad layout remains in admission and
+connection-owned delivery, so phase 1 is not complete.
 
 The HTTP consumer now has one [event ownership boundary](HTTP-REQUEST-LIFECYCLE.md)
 for event acquisition, loan release, credit return and foreground cancellation

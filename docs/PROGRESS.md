@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Steering response projection is transport-independent — October 14, 2026
+
+`src/http/openai_steering_wire.c` now builds the steering JSON from borrowed
+core snapshots. The route keeps request validation, job updates, snapshot
+errors and HTTP status selection; the projector has no libuv or connection
+layout dependency. It runs only when the optional steering endpoint is called,
+outside the inference loop. Focused native steering and OpenAI route tests pass
+on host and under ASan/UBSan. No model or throughput measurement was made.
+
 ## Single-choice OpenAI delivery has one source owner — October 14, 2026
 
 `src/http/openai_single.c` now owns the one-choice event pump and Chat/Responses
