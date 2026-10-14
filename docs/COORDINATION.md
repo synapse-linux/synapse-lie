@@ -1,5 +1,15 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark phase-separated r36 completed — October 14, 2026
+
+Planf1822199241f12932ba436e448d245e3ed11db48cc077391d230c7654bc9f0e9
+runs source836a0806 using original .158 lease, pinned image/model and existing
+fan supervision. Two complete fixed2048/TG256 arms, each warmup1/trials3,
+finish with runner0/postflight0. Two scans confirm owned processes/containers
+absent, empty compute clients, unchanged model stat and original lease released.
+Collected raw results and hashes locally; no .156/.157 access or future grant.
+Evidence: `evidence/qwen38-ds4-phase-selected-20261014-r36/analysis.json`.
+
 ## Dedicated Spark C1 combined r35 completed — October 14, 2026
 
 Plan59c6868ab8c618be7755494a686f3dbe9d1824c3f38359078ae6ab0aa5edff9e

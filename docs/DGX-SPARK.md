@@ -686,9 +686,11 @@ cuBLAS PP and HC writeback yield median PP727.339/TG27.689 versus selected
 control PP1123.564/TG26.070: PP−35.27%, TG+6.21%. Every256-token sequence
 matches within and across arms, but logits hashes differ. Preserve the decode
 candidates; do not promote this combined prefill policy. This is a combined
-end-to-end result, not attribution to any single kernel. A phase-separated
-configuration retaining the selected prefill and candidate decode remains
-unmeasured. SP11/12/16/17 acceptance scopes remain distinct; no checkbox closes.
+end-to-end result, not attribution to any single kernel. R36 now measures that phase-separated configuration: retained prefill plus
+DS4 GDN decode and HC writeback for1..8 rows. Median PP1120.570/TG27.683
+versus control1119.549/26.036: PP+0.09%, TG+6.33%, all256 IDs and prefill
+logits hashes equal. HC selection is row-based, so short prefill tails remain
+a separate acceptance case. Broader quality/default acceptance remains open. SP11/12/16/17 acceptance scopes remain distinct; no checkbox closes.
 Evidence: `evidence/qwen38-ds4-c1-combined-20261014-r35/analysis.json` and native
 CSV/SVG/PNG report. The native report now accepts sample-bound execution-profile
 events; these diagnostics do not substitute for numerical validation.

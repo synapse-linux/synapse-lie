@@ -2,6 +2,23 @@
 
 # Development progress
 
+## SP16 phase-separated decode gain — October 14, 2026
+
+R36 source836a0806 retains selected FP8/native prefill in both arms and changes
+only DS4 GDN decode plus HC writeback rows1..8. Fixed physical2048/chunk2048,
+KV8/TG256, one warmup and three measured repetitions per arm through the public
+shared-core bench. Candidate median PP1120.570/TG27.683 versus control
+1119.549/26.036 tok/s: PP+0.09%, TG+6.33%. All256 generated IDs match within
+and across arms; prefill logits hashes also match. This confirms the combined
+decode benefit without R35's prefill loss, not individual-kernel attribution.
+Native report validates raw evidence and exports CSV/SVG/PNG.
+
+HC's diagnostic selector uses rows<=8, not an explicit phase. This fixed2048
+case has no short prefill tail; arbitrary tails and broad quality remain to
+qualify before general automatic default promotion. No existing algorithm or
+intermediate candidate was discarded. Target49 tok/s C1 remains unachieved.
+Evidence: `evidence/qwen38-ds4-phase-selected-20261014-r36/analysis.json`.
+
 ## SP16/SP17 combined public-core C1 comparison — October 14, 2026
 
 R35 runs source41c33720 with fixed physical2048/chunk2048, KV8, TG256,
