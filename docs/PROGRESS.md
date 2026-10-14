@@ -1,6 +1,32 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Q2 refactoring performance investigation — October 14, 2026
+
+The original-weight checkpoint now uses the historical `corpus-walk-v2`
+reference, with the same saved corpus and physical token prefixes, C1,
+2,048-token increments through 8K, context 133,760, chunk 2,048 and TG128.
+A same-machine ABBA comparison of the October 12 selected attention-compact
+binary and the October 14 reactive C1 binary finds a 4.33–5.04% lower
+prefill rate in the latter. The 8K medians are 1,421.361 and 1,349.751
+tokens/s. Decode does not show the same loss. An earlier full-prefix `core`
+curve is retained only as a separate diagnostic; it is not comparable with
+the incremental corpus reference and must not be used as the regression gate.
+
+An aligned rocprofv3 trace finds identical per-frontier kernel counts in the
+two binaries (1,824 at 2K, then 1,956). GPU kernel time grows by roughly
+59–75 ms per frontier, while non-kernel time does not grow. The largest
+observed family differences are GDN row split, routed F16 GEMM and routed
+IQ2; residual attention also costs more after 2K. These binaries contain
+different Q2 numerical kernels. Their prefill logits differ beyond 2K, so
+the trace localizes cost but does not prove which change should be reverted.
+The HTTP/GLM refactor commits after `11273215` did not modify the Q2 bench
+or provider path, and the reactive binary predates those commits. Further
+refactoring is paused pending a same-reference, one-change-at-a-time Q2
+isolation. Raw ABBA samples and traces are in local
+`evidence/refactor-task8-9-20261014/`; both five-FD windows strongly closed
+and released.
+
 ## Refactoring performance checkpoint after tasks 8–9 — October 14, 2026
 
 Matched Release CPU-fixture Chat runs compared `11273215` with `def8efaa`
