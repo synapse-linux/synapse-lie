@@ -7,7 +7,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <time.h>
 
 bool lie_http_route_openai_stored(connection *c, char *query) {
   server *s = c->owner;
@@ -82,30 +81,12 @@ bool lie_http_route_openai_stored(connection *c, char *query) {
         return true;
       }
       if (stream) {
-        c->record = lie_records_get(s->records, id, (int64_t)time(NULL));
-        c->replay = true;
-        c->replay_state.event = &c->delivery.event;
-        c->responses = true;
-        c->streaming = true;
-        c->replay_after = after;
-        lie_record_view v;
-        lie_record_snapshot(c->record, &v);
         if (n >= sizeof(c->request_id)) {
           lie_http_error_response(c, 400, "invalid_id");
           return true;
         }
-        memcpy(c->request_id, id, strlen(id) + 1);
-        c->created = v.created;
-        const lie_core_request *input = lie_record_input(c->record);
-        c->buffer_tool_turn = input->chat.tool_count ||
-                              input->tool_choice != LIE_TOOLS_AUTO ||
-                              (input->stop_count && input->generation.logprobs);
-        c->wire_options = json_object_get(stored.options);
-        json_object_object_add(c->wire_options, "store",
-                               json_object_new_boolean(stored.store));
-        json_object_object_add(c->wire_options, "background",
-                               json_object_new_boolean(stored.background));
-        lie_http_pump_replay(c);
+        if (!lie_http_begin_stored_replay(c, id, &stored, after))
+          lie_http_error_response(c, 404, "response_not_found");
         return true;
       }
       char *body = lie_http_json_text(lie_http_stored_object(r));
@@ -133,10 +114,8 @@ bool lie_http_route_openai_stored(connection *c, char *query) {
         lie_http_error_response(c, 400, "response_not_background");
         return true;
       }
-      c->record = lie_records_get(s->records, id, (int64_t)time(NULL));
-      c->await_cancel = true;
-      lie_record_pump(stored.record);
-      lie_http_pump_job(c);
+      if (!lie_http_begin_stored_cancel_wait(c, id, stored.record))
+        lie_http_error_response(c, 404, "response_not_found");
       return true;
     }
     if (((responses && !strcmp(tail, "/input_items")) ||

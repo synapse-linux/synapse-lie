@@ -1,6 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Stored replay and cancellation references belong to request lifecycle — October 14, 2026
+
+The OpenAI stored route now selects the retrieval or cancellation endpoint
+without acquiring the observing connection's retained-record reference or
+setting its replay/cancel-poll state. `request_lifecycle.c` owns that transition
+and starts the existing pump only after the reference is acquired. Missing
+records fail with an HTTP response rather than leaving an unowned observer.
+The original job, journal and output-credit owners are unchanged; replay does
+not consume the producer's event ticket.
+
+Four focused HTTP contracts and the extended Responses replay fixture pass
+in both Release and ASan/UBSan. Actual command exits are retained in local
+`evidence/stored-replay-lifecycle-20261014/validation.json`. This is the first
+source slice since the `corpus-walk-v2` checkpoint above; the next matched
+performance check is due after one or two more slices.
+
 ## Matched checkpoint after request lifecycle and protocol bridges — October 14, 2026
 
 The next two-slice checkpoint retains the authoritative `corpus-walk-v2`

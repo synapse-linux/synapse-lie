@@ -13,9 +13,9 @@ Inline transport adapters avoid another call in the per-event path.
 on the same libuv thread; it calls the shared event-loan operations and asks
 the transport to write or close. No second listener or core job owner exists.
 `src/http/openai_single.c` owns the one-choice event pump and final Chat/Responses
-assembly. Both pumps use the same event-loan operations; `server.c` selects
-the pump and keeps connection writes and closure. Their terminal failures now
-use one server-owned decision for foreground cancellation, tool-validation
+assembly. Both pumps use the same event-loan operations; `request_lifecycle.c`
+selects the pump, while `server.c` keeps connection writes and closure. Their
+terminal failures use one lifecycle decision for foreground cancellation, tool-validation
 accounting and the pre-header HTTP error. Each pump retains its own Chat or
 Responses SSE terminal formatting after headers have been sent.
 `src/http/openai_admission.c` owns Chat/Responses parsing and steering
@@ -37,11 +37,13 @@ options to stored admission or releases them before reporting failure.
 writes. `src/http/response.c` owns shared status/header/error projection and
 final response assembly from data-only arguments. `server.c` performs the
 transport handoff, optional live-wire decoration and write.
-`server.c` also constructs the borrowed OpenAI route/model views and submits
-the selected Chat or Responses request because these adapters touch its
-connection and server layouts. `src/http/openai.c` retains route selection.
-For live JSON/SSE output, `server.c` borrows the connection, job and retained
-record fields into a stack-only wire view. `src/http/openai_wire.c` formats
+`src/http/openai_connection.c` constructs borrowed OpenAI route/model views
+from the connection, while `src/http/openai.c` retains route selection.
+`request_lifecycle.c` submits the selected Chat or Responses request and owns
+the connection-held reference acquired for stored replay or cancellation
+polling. The stored route only selects the endpoint and maps HTTP errors.
+For live JSON/SSE output, `openai_connection.c` borrows the connection, job
+and retained record fields into a stack-only wire view. `src/http/openai_wire.c` formats
 that view without owning transport state or including the connection layout.
 `src/http/stored_lifecycle.c` owns the retained record's event poll,
 lookup, background timeout, expiry and shutdown retirement on the same libuv
@@ -73,16 +75,16 @@ original job's event ticket or returns its output credit.
 | Buffered or written output | HTTP transport | A streamed event keeps its ticket until the libuv write completes. A buffered event releases its ticket after the bytes are copied. |
 | Credit return | HTTP event delivery | Release returns the ticket once and requests the consumed token count. A closing foreground requests no more credit; an attached background record may continue. |
 | Terminal event | Core job and record | `TURN_END` carries final job information but no borrowed ticket. The transport formats the terminal JSON or SSE response. |
-| Terminal failure | HTTP transport | One decision cancels outstanding choices, counts an observed invalid tool output once, and sends the same 502 error before headers for one or several choices. After SSE headers, the selected wire projector emits the terminal error. |
+| Terminal failure | Request lifecycle | One decision cancels outstanding choices, counts an observed invalid tool output once, and sends the same 502 error before headers for one or several choices. After SSE headers, the selected wire projector emits the terminal error. |
 | Disconnect | HTTP transport and event delivery | The transport marks closing. Event delivery cancels foreground work and releases an unwritten ticket; a pending write releases its ticket in its completion callback. |
 | Stored record retirement | Stored lifecycle | Remove it from the server list, close its event poll when present, then release retained choices, record and JSON after the close callback. |
 | Background timeout and expiry | Stored lifecycle | On the server timer, cancel an unowned unfinished job after the configured inference timeout. Dispose a completed record only after the record store no longer returns it. Shutdown retires records with no foreground connection. |
 | Foreground detach | Stored lifecycle | Clear the retained record's foreground pointer after the connection handles close. Continue an unfinished record via its event poll; cancel if polling cannot start. During shutdown, dispose it instead. |
-| Stored replay | OpenAI replay projector and HTTP transport | The projector advances only the observer's journal cursor and sequence. The transport writes each chunk or closes the observer; the original consumer retains output credit. |
+| Stored replay or cancel wait | Request lifecycle, OpenAI replay projector and HTTP transport | The lifecycle acquires the observer connection's record reference before enabling replay or cancellation polling. The projector advances only its journal cursor and sequence. The transport writes each chunk or closes the observer; the original consumer retains output credit. |
 | Final retirement | HTTP transport | The connection is freed only after all libuv handles close and no write or ticket loan remains. |
 
 This slice centralizes the event loan and cancellation transition without a
 new job scheduler, per-token callback layer or per-request heap object. The
-OpenAI admission bridge and stored-route cancellation still use the broad private server layout;
+OpenAI admission bridge and stored-route parsing still use the broad private server layout;
 the full phase 1/2 request boundary remains open. CPU fixture tests establish
 protocol and lifetime behavior, not model quality or GPU performance.

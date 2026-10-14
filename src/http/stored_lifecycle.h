@@ -12,7 +12,7 @@ struct server;
 struct stored_request;
 /* Borrowed only during one stored-route call on the server's libuv thread.
  * The lifecycle retains the record, options and steering jobs. */
-typedef struct {
+typedef struct lie_http_stored_route_view {
   struct stored_request *next;
   lie_record *record;
   json_object *options;

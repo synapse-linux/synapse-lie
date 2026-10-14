@@ -11,6 +11,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 
 void lie_http_openai_submit(connection *c, bool responses) {
   c->responses = responses;
@@ -44,6 +45,49 @@ bool lie_http_backend_ready(server *s) {
     if (!s->worker || s->stopping) return false;
     lie_worker_info info; lie_worker_snapshot(s->worker,&info);
     return info.state==LIE_READY;
+}
+bool lie_http_begin_stored_replay(connection *c, const char *id,
+                                  const lie_http_stored_route_view *stored,
+                                  int64_t after) {
+  if (!c || !id || !stored || strlen(id) >= sizeof(c->request_id))
+    return false;
+  lie_record *record = lie_records_get(c->owner->records, id,
+                                        (int64_t)time(NULL));
+  if (!record)
+    return false;
+  c->record = record;
+  c->replay = true;
+  c->replay_state.event = &c->delivery.event;
+  c->responses = true;
+  c->streaming = true;
+  c->replay_after = after;
+  lie_record_view view;
+  lie_record_snapshot(record, &view);
+  memcpy(c->request_id, id, strlen(id) + 1);
+  c->created = view.created;
+  const lie_core_request *input = lie_record_input(record);
+  c->buffer_tool_turn = input->chat.tool_count ||
+                        input->tool_choice != LIE_TOOLS_AUTO ||
+                        (input->stop_count && input->generation.logprobs);
+  c->wire_options = json_object_get(stored->options);
+  json_object_object_add(c->wire_options, "store",
+                         json_object_new_boolean(stored->store));
+  json_object_object_add(c->wire_options, "background",
+                         json_object_new_boolean(stored->background));
+  lie_http_pump_replay(c);
+  return true;
+}
+bool lie_http_begin_stored_cancel_wait(connection *c, const char *id,
+                                       lie_record *record) {
+  if (!c || !id || !record)
+    return false;
+  c->record = lie_records_get(c->owner->records, id, (int64_t)time(NULL));
+  if (!c->record)
+    return false;
+  c->await_cancel = true;
+  lie_record_pump(record);
+  lie_http_pump_job(c);
+  return true;
 }
 static void output_event(uv_poll_t *poll, int status, int events) {
     connection *c=poll->data;
