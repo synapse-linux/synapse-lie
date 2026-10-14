@@ -1,0 +1,33 @@
+{
+  "scope": "Q4_0 prefill primitive integration and host admission, no GPU execution",
+  "reference": "matrixfede/ds4@31a4f814eb0c1c653d5ca1a3ca9e68ffa6aac29e ds4_qwen4_cuda.cuh::dense_blas and value<2>",
+  "implemented": [
+    "Q4_0 row bytes and K32 constraint",
+    "64 MiB bounded decoded F32 tiles",
+    "source pedantic F32 GEMM fallback in both precision modes",
+    "Q4 low/high nibble and signed scale reader",
+    "decode BF16 unaligned-stride loader fallback"
+  ],
+  "prepared_not_run": [
+    "FP64 GPU oracle: Q4 prefill tile boundary and physical2048 rows",
+    "Q4 decode1/2/3/4/5/8 rows, both output types, odd input stride, guards and immutable inputs"
+  ],
+  "host_build_exit": 0,
+  "host_ctest_passed": 2,
+  "host_ctest_exit": 0,
+  "asan_ubsan_build_exit": 0,
+  "asan_ubsan_ctest_passed": 2,
+  "asan_ubsan_ctest_exit": 0,
+  "asan_options": "detect_leaks=0",
+  "cuda_qualified": false,
+  "model_admission_enabled": false,
+  "source_sha256": {
+    "src/cuda_ds4_dense_prefill_contract.c": "12e5ac53706c1eb9f1b036c5a2532ff6fffe479aa2ebe152f8a686a071acf616",
+    "kernels/cuda/ds4_spark_dense_prefill.cu": "9a2e7d035f12804ad83c0feb3ccf2a005e3f3b3802e35356972d47ebe1e776c6",
+    "kernels/cuda/ds4_spark_q4_decode.cuh": "0d2cebcc86889b5ea509eafdfe00873d6852392efa03cfe2bef1862f08e90520",
+    "tests/test_ds4_dense_prefill_contract.c": "46f22b18f4054f2c9aee7f425b1b679218653d9c595fad0c9733c52d8749b514",
+    "tests/test_ds4_dense_prefill_gpu.c": "3d40d19ad9b51df0afe45a3fde2a3c39286b86306cd572b3cc4b980a27fad4e7",
+    "tests/test_ds4_q4_decode_contract.c": "a6de41ca3a575944659656bcc6be4e7fda9c5f251425743c2cb81231b8ae4f31",
+    "CMakeLists.txt": "99c224b150fc71da4a543948189b4e54feed1b4b58b265fa5e268baf933f11f5"
+  }
+}

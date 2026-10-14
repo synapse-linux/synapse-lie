@@ -19,10 +19,14 @@ static lie_cuda_ds4_dense_args descriptor(uint32_t type,uint32_t precision) {
 }
 int main(void) {
     lie_cuda_ds4_dense_sizes z,unchanged;
-    const uint32_t types[]={LIE_GGUF_F16,LIE_GGUF_Q8_0,LIE_GGUF_F32,LIE_GGUF_BF16};
+    const uint32_t types[]={LIE_GGUF_F16,LIE_GGUF_Q8_0,LIE_GGUF_F32,LIE_GGUF_BF16,LIE_GGUF_Q4_0};
     for(size_t i=0;i<sizeof(types)/sizeof(types[0]);++i)for(uint32_t precision=0;precision<2;++precision) {
         lie_cuda_ds4_dense_args a=descriptor(types[i],precision);
         assert(lie_cuda_ds4_dense_validate(&a,&z,NULL)==LIE_OK);
+        if(types[i]==LIE_GGUF_Q4_0) {
+            assert(z.kind==LIE_DS4_DENSE_F32_PRODUCT);
+            assert(z.weight_bytes==(uint64_t)16384*(2560/32)*18);
+        }
         assert(z.scratch_bytes>=z.result+(uint64_t)2048*16384*4);
         assert(z.x_hi>=LIE_CUDA_DS4_BLAS_WORKSPACE_BYTES&&z.result%256u==0u);
         if(z.kind==LIE_DS4_DENSE_Q8_COMPONENTS) {
@@ -51,6 +55,7 @@ int main(void) {
     memset(&z,0xa5,sizeof(z));unchanged=z;
     assert(lie_cuda_ds4_dense_plan(31,64,256,LIE_GGUF_F16,0,&z,NULL)==LIE_INVALID);
     assert(lie_cuda_ds4_dense_plan(32,64,255,LIE_GGUF_Q8_0,0,&z,NULL)==LIE_INVALID);
+    assert(lie_cuda_ds4_dense_plan(32,64,255,LIE_GGUF_Q4_0,0,&z,NULL)==LIE_INVALID);
     assert(lie_cuda_ds4_dense_plan(32,64,256,LIE_GGUF_Q2_K,0,&z,NULL)==LIE_INVALID);
     assert(lie_cuda_ds4_dense_plan(INT_MAX,INT_MAX,INT_MAX,LIE_GGUF_F32,0,&z,NULL)==LIE_RESOURCE_LIMIT);
     assert(memcmp(&z,&unchanged,sizeof(z))==0);

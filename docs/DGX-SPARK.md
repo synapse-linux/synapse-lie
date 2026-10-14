@@ -576,8 +576,9 @@ throughput-derived parity estimate. See `third_party/ds4-spark-top5/README.md`
 for exact boundaries. No additional scope or SP identifiers are introduced.
 
 R49 imports the donor Q4_0 head decode primitive and its C17 contract
-under SP07. It is not runtime-selected: Q4 prefill, owner/loader integration
-and CUDA qualification remain pending. Stock-Q2 paths are unchanged.
+under SP07. R50 adds the donor bounded-F32 Q4 prefill primitive and corrects unaligned
+BF16 decode loads. Neither is model-selected yet: owner/loader/common-dispatch
+integration and CUDA qualification remain pending. Stock-Q2 paths are unchanged.
 
 SP01–SP18 are fixed identifiers for this performance objective. Existing
 partial implementations are described in the rows; an unchecked item means

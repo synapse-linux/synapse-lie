@@ -27,6 +27,13 @@ template<unsigned TYPE>
 __device__ __forceinline__ float source(const char *row,unsigned k) {
     if constexpr(TYPE==LIE_GGUF_F32)return ((const float *)row)[k];
     else if constexpr(TYPE==LIE_GGUF_BF16)return __bfloat162float(((const B *)row)[k]);
+    else if constexpr(TYPE==LIE_GGUF_Q4_0) {
+        // DS4 value<2>: Q4_0 stores low positions0..15 and high16..31.
+        const char *b=row+(uint64_t)(k/32u)*18u;
+        const unsigned q=((const unsigned char *)(b+2))[k%16u];
+        const int code=(int)((k%32u<16u?q:q>>4u)&15u)-8;
+        return __half2float(*(const __half *)b)*(float)code;
+    }
     else return lie_ds4_spark::value<TYPE>(row,k);
 }
 // Same power-of-two row scale, leading half and 2^12 residual as upstream.
@@ -139,6 +146,8 @@ extern "C" lie_status lie_cuda_ds4_dense_enqueue(const lie_cuda_ds4_dense_args *
                     unpack<LIE_GGUF_F16><<<blocks((uint64_t)n*K),256,0,stream>>>(w,raw,K,n,rb,guard);
                 else if(a->weight_type==LIE_GGUF_BF16)
                     unpack<LIE_GGUF_BF16><<<blocks((uint64_t)n*K),256,0,stream>>>(w,raw,K,n,rb,guard);
+                else if(a->weight_type==LIE_GGUF_Q4_0)
+                    unpack<LIE_GGUF_Q4_0><<<blocks((uint64_t)n*K),256,0,stream>>>(w,raw,K,n,rb,guard);
                 else unpack<LIE_GGUF_Q8_0><<<blocks((uint64_t)n*K),256,0,stream>>>(w,raw,K,n,rb,guard);
                 s=cuda_status(e);if(s!=LIE_OK)return s;
             }

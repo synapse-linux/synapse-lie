@@ -17,8 +17,8 @@ lie_status lie_cuda_ds4_dense_plan(uint32_t m,uint32_t n,uint32_t k,
     uint32_t type,uint32_t precision,lie_cuda_ds4_dense_sizes *out,lie_error *e) {
     if(!out||m<32u||m>INT_MAX||!n||n>INT_MAX||!k||k>INT_MAX||
        precision>LIE_DS4_DENSE_PEDANTIC||
-       (type!=LIE_GGUF_F32&&type!=LIE_GGUF_F16&&type!=LIE_GGUF_Q8_0&&type!=LIE_GGUF_BF16)||
-       (type==LIE_GGUF_Q8_0&&k%32u))
+       (type!=LIE_GGUF_F32&&type!=LIE_GGUF_F16&&type!=LIE_GGUF_Q8_0&&type!=LIE_GGUF_BF16&&type!=LIE_GGUF_Q4_0)||
+       ((type==LIE_GGUF_Q8_0||type==LIE_GGUF_Q4_0)&&k%32u))
         return fail(e,LIE_INVALID,"Invalid DS4 dense prefill geometry");
     lie_cuda_ds4_dense_sizes z={0};
     z.kind=precision==LIE_DS4_DENSE_SOURCE&&type==LIE_GGUF_F16?LIE_DS4_DENSE_F16_COMPONENTS:
@@ -26,6 +26,7 @@ lie_status lie_cuda_ds4_dense_plan(uint32_t m,uint32_t n,uint32_t k,
         LIE_DS4_DENSE_F32_PRODUCT;
     const uint64_t xn=(uint64_t)m*k;
     const uint64_t rb=type==LIE_GGUF_Q8_0?(uint64_t)(k/32u)*34u:
+        type==LIE_GGUF_Q4_0?(uint64_t)(k/32u)*18u:
         (uint64_t)k*(type==LIE_GGUF_F32?4u:2u);
     z.weight_bytes=rb*n;z.x_bytes=xn*2u;z.output_bytes=(uint64_t)m*n*4u;
     /* Same 32-MiB component / 64-MiB decoded-weight bound as the donor. */

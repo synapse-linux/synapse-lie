@@ -8,6 +8,11 @@
 #define LIE_DS4_SPARK_Q4_DECODE_CUH
 #include "ds4_spark_decode.cuh"
 namespace lie_ds4_spark {
+__device__ __forceinline__ float4 q4_input4(const B *x) {
+    if(!((uintptr_t)x&7u))return input4(x);
+    return make_float4(__bfloat162float(x[0]),__bfloat162float(x[1]),
+        __bfloat162float(x[2]),__bfloat162float(x[3]));
+}
 template<unsigned ROWS, bool OUTPUT_F32, bool GUARDED>
 __global__ void matvec_q4(void *out, const char *w, const B *x,
         unsigned T, unsigned K, unsigned M, uint64_t stride,
@@ -31,8 +36,8 @@ __global__ void matvec_q4(void *out, const char *w, const B *x,
         const unsigned i = blk*32+sub;
         #pragma unroll
         for (unsigned t = 0; t < ROWS; t++) if (t < T) {
-            const float4 v = input4(x+(uint64_t)t*input_stride+i);
-            const float4 u = input4(x+(uint64_t)t*input_stride+i+16);
+            const float4 v = q4_input4(x+(uint64_t)t*input_stride+i);
+            const float4 u = q4_input4(x+(uint64_t)t*input_stride+i+16);
             float part = l0*v.x;
             part += l1*v.y; part += l2*v.z; part += l3*v.w;
             part += h0*u.x; part += h1*u.y; part += h2*u.z; part += h3*u.w;

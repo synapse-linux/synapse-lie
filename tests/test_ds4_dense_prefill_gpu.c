@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 /* Independent original-weight FP64 dot oracle; no timing or model run. */
 #include "lie/cuda_ds4_dense_prefill.h"
+#include "lie/cuda_ds4_q4_decode.h"
 #include <cuda_runtime_api.h>
 #include <math.h>
 #include <stdio.h>
@@ -28,12 +29,26 @@ static float weight(const unsigned char *w,unsigned k,unsigned type) {
         const unsigned char *b=w+(k/32u)*34u;uint16_t scale;memcpy(&scale,b,2);
         return fh(scale)*(float)((const int8_t *)(b+2))[k%32u];
     }
+    if(type==LIE_GGUF_Q4_0){
+        const unsigned char *b=w+(k/32u)*18u;uint16_t scale;memcpy(&scale,b,2);
+        const unsigned packed=b[2+k%16u];
+        return fh(scale)*(float)((int)((packed>>(k%32u<16u?0u:4u))&15u)-8);
+    }
     uint16_t b;memcpy(&b,w+(size_t)k*2u,2);return type==LIE_GGUF_F16?fh(b):fb(b);
+}
+static lie_status enqueue(const lie_cuda_ds4_dense_args *a,lie_error *e) {
+    if(a->m>8u)return lie_cuda_ds4_dense_enqueue(a,e);
+    if(a->weight_type!=LIE_GGUF_Q4_0)return LIE_INVALID;
+    lie_cuda_ds4_q4_decode_args q={.abi_version=LIE_CUDA_DS4_Q4_DECODE_ABI,
+        .struct_bytes=sizeof(q),.m=a->m,.n=a->n,.k=a->k,.input_stride=a->input_stride,
+        .output_f32=a->output_f32,.stream=a->stream,.x=a->x,.weights=a->weights,
+        .output=a->output,.guard=a->guard};
+    return lie_cuda_ds4_q4_decode_enqueue(&q,e);
 }
 static int one(void *handle,cudaStream_t stream,unsigned m,unsigned n,unsigned k,
     unsigned type,unsigned precision,unsigned f32) {
     int ok=0;lie_error e={0};lie_cuda_ds4_dense_sizes z;
-    if(lie_cuda_ds4_dense_plan(m,n,k,type,precision,&z,&e)!=LIE_OK)return 0;
+    if(lie_cuda_ds4_dense_plan(m<32u?32u:m,n,k,type,precision,&z,&e)!=LIE_OK)return 0;
     const unsigned stride=k+3u;
     const size_t xb=(size_t)m*stride*2u,wb=(size_t)z.weight_bytes;
     const size_t ob=(size_t)m*n*(f32?4u:2u),rb=wb/n;
@@ -50,6 +65,10 @@ static int one(void *handle,cudaStream_t stream,unsigned m,unsigned n,unsigned k
             unsigned char *block=row+(j/32u)*34u;
             if(!(j%32u)){const uint16_t scale=(uint16_t)(0x1400u+(r+j/32u)%8192u);memcpy(block,&scale,2);}
             ((int8_t *)(block+2))[j%32u]=(int8_t)((int)(bits%255u)-127);
+        } else if(type==LIE_GGUF_Q4_0) {
+            unsigned char *block=row+(j/32u)*18u;
+            if(!(j%32u)){const uint16_t scale=(uint16_t)(0x1400u+(r+j/32u)%8192u+((r+j/32u)%2u?0x8000u:0));memcpy(block,&scale,2);}
+            block[2+j%16u]|=(unsigned char)((bits%16u)<<(j%32u<16u?0u:4u));
         } else if(type==LIE_GGUF_F16) {
             const uint16_t h=(uint16_t)(0x1800u+bits+((r+j)%2u?0x8000u:0u));memcpy(row+(size_t)j*2u,&h,2);
         } else {
@@ -68,7 +87,7 @@ static int one(void *handle,cudaStream_t stream,unsigned m,unsigned n,unsigned k
         .m=m,.n=n,.k=k,.input_stride=stride,.weight_type=type,.precision=precision,
         .output_f32=f32,.stream=stream,.handle=handle,.x={dx,xb},.weights={dw,wb},
         .output={dy,ob},.scratch={ds,z.scratch_bytes},.guard={dg,4}};
-    if(lie_cuda_ds4_dense_enqueue(&a,&e)!=LIE_OK){fprintf(stderr,"%s\n",e.message);goto done;}
+    if(enqueue(&a,&e)!=LIE_OK){fprintf(stderr,"%s\n",e.message);goto done;}
     if(!good(cudaMemcpyAsync(y,dy,ob,cudaMemcpyDeviceToHost,stream),"result copy")||
        !good(cudaStreamSynchronize(stream),"projection completion"))goto done;
     /* Cover prefix/tail rows and the donor weight-tile seam, without a CPU
@@ -95,7 +114,7 @@ static int one(void *handle,cudaStream_t stream,unsigned m,unsigned n,unsigned k
        !good(cudaStreamSynchronize(stream),"weight retirement")||memcmp(copy,w,wb))goto done;
     if(!good(cudaMemsetAsync(dy,0x42,ob,stream),"output sentinel")||
        !good(cudaMemsetAsync(dg,1,4,stream),"guard set"))goto done;
-    if(lie_cuda_ds4_dense_enqueue(&a,&e)!=LIE_OK){fprintf(stderr,"%s\n",e.message);goto done;}
+    if(enqueue(&a,&e)!=LIE_OK){fprintf(stderr,"%s\n",e.message);goto done;}
     if(!good(cudaMemcpyAsync(y,dy,ob,cudaMemcpyDeviceToHost,stream),"guarded copy")||
        !good(cudaStreamSynchronize(stream),"guarded completion"))goto done;
     for(size_t i=0;i<ob;++i)if(y[i]!=0x42u)goto done;
@@ -117,9 +136,13 @@ int main(void) {
     int ok=lie_cuda_ds4_dense_handle_create(&handle,&e)==LIE_OK;
     const unsigned shapes[][4]={{32,65,320,LIE_GGUF_F16},{33,65,768,LIE_GGUF_F16},
         {32,3265,2560,LIE_GGUF_Q8_0},{33,67,70,LIE_GGUF_F32},
-        {32,65,96,LIE_GGUF_BF16},{2048,65,320,LIE_GGUF_Q8_0}};
+        {32,65,96,LIE_GGUF_BF16},{2048,65,320,LIE_GGUF_Q8_0},
+        {32,6557,2560,LIE_GGUF_Q4_0},{2048,65,320,LIE_GGUF_Q4_0},
+        {1,65,2560,LIE_GGUF_Q4_0},{2,65,2560,LIE_GGUF_Q4_0},
+        {3,65,2560,LIE_GGUF_Q4_0},{4,65,2560,LIE_GGUF_Q4_0},
+        {5,65,2560,LIE_GGUF_Q4_0},{8,65,2560,LIE_GGUF_Q4_0}};
     for(unsigned i=0;i<sizeof(shapes)/sizeof(shapes[0])&&ok;++i)
-        for(unsigned precision=0;precision<2u&&ok;++precision)
+        for(unsigned precision=0;precision<(shapes[i][0]<=8u?1u:2u)&&ok;++precision)
             for(unsigned f32=0;f32<2u&&ok;++f32) {
                 const unsigned *p=shapes[i];ok=one(handle,stream,p[0],p[1],p[2],p[3],precision,f32);++count;
             }

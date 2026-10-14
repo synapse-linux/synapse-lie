@@ -29,7 +29,9 @@ typedef struct {
  * handle before forward and destroys it after all consumers have retired.
  * No global/TLS handle, model expansion or hot-path device allocation.
  * SOURCE uses the donor's scaled two/three-product F16/Q8 decomposition;
- * PEDANTIC retains its bounded decoded-F32 fallback. Activations are exact
+ * PEDANTIC retains its bounded decoded-F32 fallback. Q4_0 always uses that
+ * donor fallback, with original signed block scales and no requantization.
+ * Activations are exact
  * expansions of LIE BF16 loans; only the final output may round to BF16. */
 lie_status lie_cuda_ds4_dense_plan(uint32_t m,uint32_t n,uint32_t k,
     uint32_t type,uint32_t precision,lie_cuda_ds4_dense_sizes *,lie_error *);

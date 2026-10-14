@@ -14432,3 +14432,24 @@ prefill and complete loader/owner admission remain necessary before selecting
 an actual Q4 head. Existing dense type refusal is deliberately retained until
 those consumers exist. No new model support, speedup or checklist closure is
 claimed; stock-Q2 inference and .156 remain unchanged.
+
+### SP07 Q4_0 prefill consumer primitive — October 14, 2026
+
+`cuda_ds4_dense_prefill_contract.c` and `ds4_spark_dense_prefill.cu` now accept
+Q4_0 original rows for the donor `dense_blas` fallback: low/high nibble decode,
+signed F16 scale, bounded64-MiB F32 weight tiles and pedantic F32 GEMM. Both
+precision modes use this source fallback; no Q8 component decomposition or
+permanent requantization is substituted. Existing Q8/F16 dispatch is unchanged.
+
+The Q4 decode loader also now handles BF16 input/stride with only2-byte
+alignment: aligned rows retain vector loads, other rows load four BF16 values
+individually without changing dot/reduction order. This closes a mismatch
+between R49's permitted spans and its initial8-byte vector load.
+
+Both host admission fixtures pass normally and under ASan/UBSan. The existing
+CUDA dense oracle is extended for signed Q4 scales, weight-tile crossing,
+2048-row prefill and decode rows1/2/3/4/5/8 with odd strides, BF16/F32 output,
+guards and input immutability. Those CUDA cases are prepared, not executed.
+Evidence `evidence/qwen38-ds4-q4-prefill-import-20261014-r50/verification.json`.
+Model owner/loader/common-dispatch integration and CUDA qualification remain
+open; the Q4 model-admission refusal and stock-Q2 defaults remain unchanged.
