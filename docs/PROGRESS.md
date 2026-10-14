@@ -2,6 +2,25 @@
 
 # Development progress
 
+## SP18 dedicated cohort descriptor snapshot — October 14, 2026
+
+R27 exposes the preserved backend error: `Qwen4Exp QSA layer lacks cohort
+storage or scratch`. The cohort entry restored the serial descriptor snapshot,
+including prompt tiled-QSA control, while the cohort state binder explicitly
+requires untiled geometry. The runtime now prepares a separate immutable
+cohort snapshot at initialization, sized to admitted request slots with one
+head row per slot, no tile control, and the same bound decode policy/weights.
+It restores this snapshot for cohorts instead of rebuilding weights per token.
+The additional snapshot is included in existing sizeof(runtime) host admission.
+
+The graph fixture constructs2/4/8-row cohort descriptors, verifies untiled QSA
+and head rows, and restores the unchanged serial snapshot. It passes normally
+and with ASan/UBSan. An initial CTest regex selected no test; the retained
+exact-name run is the actual evidence. GPU compilation/model confirmation of
+this correction remains pending. R27 run exit1, postflight exit0 and original
+lease/resources released; no throughput result. Evidence is retained under
+`evidence/qwen38-ds4-backend-diagnostic-20261014-r27/`.
+
 ## SP18 preserve the actual cohort backend error — October 14, 2026
 
 R25's bench-level annotation could not recover the raw rejected row: the core

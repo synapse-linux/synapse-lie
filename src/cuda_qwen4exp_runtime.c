@@ -76,6 +76,7 @@ struct lie_cuda_qwen4exp_runtime {
     lie_cuda_qwen4exp_ple_args ple;
     lie_cuda_qwen4exp_compute_args compute;
     lie_qwen4exp_descriptor_snapshot decode_descriptors;
+    lie_qwen4exp_descriptor_snapshot cohort_decode_descriptors;
     lie_qwen4exp_workspace_bind_stage binding_stage[LIE_QWEN4EXP_Q2_LAYERS];
     lie_cuda_qwen4exp_compute_args capture_compute;
     lie_cuda_qwen4exp_decoder_layer capture_layers[LIE_QWEN4EXP_Q2_LAYERS];
@@ -917,6 +918,19 @@ lie_status lie_cuda_qwen4exp_runtime_create(
     lie_qwen4exp_descriptor_copy(saved->layers,saved->recurrent,saved->attention,
         &saved->ple,&saved->compute,r->layers,r->recurrent,r->attention,
         &r->ple,&r->compute);
+    if(state_slots>1u) {
+        const lie_cuda_qwen4exp_graph_init_options cohort_graph=
+            lie_qwen4exp_cohort_graph_options(&graph,state_slots);
+        s=lie_cuda_qwen4exp_graph_init(model,weights,&cohort_graph,r->layers,
+            r->recurrent,r->attention,&r->ple,&r->compute,e);if(s!=LIE_OK)return s;
+        bind_phase_policy(r,LIE_CUDA_QMM_DECODE);
+        s=lie_cuda_qwen4exp_decoder_bind_weights(model,weights,r->layers,
+            LIE_QWEN4EXP_Q2_LAYERS,&r->ple,e);if(s!=LIE_OK)return s;
+        saved=&r->cohort_decode_descriptors;
+        lie_qwen4exp_descriptor_copy(saved->layers,saved->recurrent,saved->attention,
+            &saved->ple,&saved->compute,r->layers,r->recurrent,r->attention,
+            &r->ple,&r->compute);
+    }
     s=lie_cuda_graph_context_create(memory,lie_cuda_graph_context_storage(),
         &r->graph_context,e);if(s!=LIE_OK)return s;
     return LIE_OK;
@@ -1203,7 +1217,7 @@ lie_status lie_cuda_qwen4exp_runtime_begin_decode_cohort(
     if(s!=LIE_OK){r->cohort_count=0;return s;}
     /* Restore the same admitted decode policy used by C1. Calling graph_init
      * after bind_phase_policy discarded all packed/fused descriptor choices. */
-    const lie_qwen4exp_descriptor_snapshot *saved=&r->decode_descriptors;
+    const lie_qwen4exp_descriptor_snapshot *saved=&r->cohort_decode_descriptors;
     lie_qwen4exp_descriptor_copy(r->layers,r->recurrent,r->attention,
         &r->ple,&r->compute,saved->layers,saved->recurrent,saved->attention,
         &saved->ple,&saved->compute);

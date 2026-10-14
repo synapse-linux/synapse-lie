@@ -115,6 +115,23 @@ int main(void) {
             else assert(layers[i].operation.attention==&attention[i]);
         }
     }
+    for(uint32_t slots=2u;slots<=8u;slots*=2u) {
+        lie_cuda_qwen4exp_graph_init_options co=lie_qwen4exp_cohort_graph_options(&o,slots);
+        void *extra=buffer((uint64_t)slots*VOCAB*2u);
+        co.logits=span(extra,(uint64_t)slots*VOCAB*2u);
+        assert(lie_cuda_qwen4exp_graph_init(&model,
+            (const lie_cuda_qwen4exp_weights *)&weights_marker,&co,layers,recurrent,
+            attention,&ple,&compute,&error)==LIE_OK);
+        for(uint32_t i=0;i<LAYERS;++i)if(layers[i].kind==LIE_QWEN4EXP_QSA_ATTENTION) {
+            assert(!attention[i].attention.tile_rows&&!attention[i].attention.tile_control.data);
+            assert(attention[i].attention.index.rows==slots&&attention[i].attention.attention.rows==slots);
+            assert(saved->attention[i].attention.tile_rows==ROWS);
+        }
+        assert(compute.decoder.rows==slots&&compute.head.mixer.rows==slots);
+        free(extra);
+    }
+    lie_qwen4exp_descriptor_copy(layers,recurrent,attention,&ple,&compute,
+        saved->layers,saved->recurrent,saved->attention,&saved->ple,&saved->compute);
     free(saved);
     }
     assert(compute.model==&model&&compute.weights==(void *)&weights_marker);

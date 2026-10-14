@@ -1,5 +1,15 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark backend diagnostic r27 — October 14, 2026
+
+Plan `0d65ad37ae65290c97ef6d895d70f6c646ee7f15b424058542acd2293ba92040`
+ran source346ba786, C2 physical2048/chunk2048/TG32, under the original `.158`
+lease and existing bounded runner/fan supervisor. Preflight passed. The run
+exited1 on the cohort QSA binding; postflight exited0 with two empty owned
+process/container scans, no compute clients and original lease release.
+Collected evidence is retained; no job/reservation/future grant remains.
+No `.156` change, deployment, model conversion or payload hash.
+
 ## Dedicated Spark C2 diagnostics r25/r26 — October 14, 2026
 
 R25 plan `610563898750d70a170dce56f85b3eb6ce1c5544768354bd82b0155c1c00d6f5`

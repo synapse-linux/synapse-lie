@@ -6,6 +6,14 @@
  * be saved here; those bindings must be refreshed for every admitted window. */
 #include "lie/cuda_qwen4exp_graph_init.h"
 #include <string.h>
+/* A joined decode has one query row per request, never the serial prompt's
+ * tiled QSA control. Persistent backing spans remain owned by graph storage. */
+static inline lie_cuda_qwen4exp_graph_init_options lie_qwen4exp_cohort_graph_options(
+    const lie_cuda_qwen4exp_graph_init_options *storage,uint32_t slots) {
+    lie_cuda_qwen4exp_graph_init_options out=*storage;
+    out.rows=slots;out.head_rows=slots;out.qsa_tile_rows=0;
+    out.tile_control=(lie_cuda_span){0};return out;
+}
 typedef struct {
     lie_cuda_qwen4exp_decoder_layer layers[LIE_QWEN4EXP_Q2_LAYERS];
     lie_cuda_qwen4exp_recurrent_layer_args recurrent[LIE_QWEN4EXP_Q2_LAYERS];

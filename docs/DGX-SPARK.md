@@ -642,7 +642,10 @@ is functional evidence, not an accepted speed comparison.
 R25/R26 identify that shared-core error handling masked the backend batch
 failure by validating untouched outputs. The core now preserves that error
 and fails all selected rows without publication; the host regression and
-sanitizers pass. The underlying C2 backend failure remains to be localized.
+sanitizers pass. R27 localizes the backend failure to serial tiled-QSA descriptors restored for
+a cohort. A dedicated immutable2/4/8-slot decode snapshot now preserves packed
+policies with untiled cohort geometry; host restore checks and sanitizers pass,
+while corrected original-model C2/C4/C8 remain pending.
 
 Current corrected-GDN profile (same fixed2K geometry): decode38.938 ms/token
 wall,37.802 ms GPU-event union,1.136 ms outside. Largest sections: Q8 GDN
