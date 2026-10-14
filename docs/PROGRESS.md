@@ -18,7 +18,30 @@ second parent's Responses arm drifted, so this does not establish a Responses
 latency gain. The fixture includes executor time and cannot resolve small HTTP
 overhead changes or establish original-model throughput. Raw values and exact
 validation exits are retained in local `evidence/http-output-state-20261014/`.
-The end-of-delivery original-Q2 checkpoint follows after its closure.
+
+The end-of-delivery original-Q2 `corpus-walk-v2` used the unchanged saved
+historical/selected binaries, physical 2K/4K/6K/8K prefixes, C1 AR/no MTP,
+context 133,760, chunk 2,048 and TG128. Fresh ABBA median prefill token/s
+(historical -> selected) is **1,540.852 -> 1,461.088** at 2K (-5.18%),
+**1,423.439 -> 1,355.730** at 4K (-4.76%), **1,424.173 -> 1,352.925** at
+6K (-5.00%) and **1,415.595 -> 1,308.485** at 8K (-7.57%). Decode remains
+near 27.8 token/s. The selected 8K samples (1,321.499 and 1,295.470) are
+both below the preceding same-binary checkpoint (1,353.645 and 1,347.898),
+while historical 8K remains near 1,415.6. Physical input hashes and output
+IDs pass independent review against the preceding walk. Since these exact
+binaries predate the HTTP change, the 8K difference is not attributable to
+that source edit. The extra 30–60 ms lies inside the reported executor
+prefill interval; the exposed phase remainder stays below 2 microseconds.
+This run lacks clock and kernel timing, so its cause remains open; it must be
+investigated before claiming a selected-provider improvement.
+The five original FDs were released after strong closure
+`e60ab01b93f477228871cbc35ab247f818c7dae26839297993e2240a9e59c754`;
+release receipt is
+`d10d77811a1a0a344d615564ce08b42f1556de318dbc55c343ed66ce9d6426ef`.
+External verification found no owned process or GPU client, unchanged model
+metadata and all five original locks free. The frozen plan, raw results and
+independent review are retained in local
+`evidence/http-output-state-20261014/`. No future GPU window follows.
 
 ## Stored-record lookup reuses the record-store identity — October 14, 2026
 
