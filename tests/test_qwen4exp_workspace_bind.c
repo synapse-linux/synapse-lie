@@ -247,6 +247,7 @@ int main(void) {
     attention[LAYERS-1].attention=saved_qsa;
 #endif
 
+    attention[LAYERS-1].attention.rows=ROWS; /* Cohort-sized pool status loan. */
     assert(lie_cuda_qwen4exp_workspace_decoder_plan(&decoder,&layout,&error)==LIE_OK);
     assert(layout.entry_count>40&&layout.entry_count<128);
     const uint64_t recurrent_bytes[]={32,32,16,16,2304,24576,24576,36864,576,576,36864};
@@ -380,6 +381,8 @@ int main(void) {
     assert(recurrent[0].ffn.moe.q8_partials.data==head_mixer.q8_partials.data);
     assert(attention[LAYERS-1].attention.q8_partials.data==head_mixer.q8_partials.data);
     assert(ple.q8_partials.data==head_mixer.q8_partials.data);
+    /* Multi QSA needs one pooling status per stream (at most one per row). */
+    assert(attention[LAYERS-1].attention.index.pool_status.bytes>=(uint64_t)ROWS*4u);
     assert(recurrent[0].attention_readout.normed.data==
         recurrent[1].attention_readout.normed.data);
     assert(recurrent[0].attention_readout.normed.data==

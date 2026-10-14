@@ -358,6 +358,9 @@ static lie_status plan_attention(const lie_cuda_qwen4exp_attention_layer_args *a
     lie_cuda_qwen4exp_tensor_view joint=a->attention.q;joint.dimensions[1]=13952u;
     s=add_q8_projection(r,n,&joint,a->attention.rows,e);if(s!=LIE_OK)return s;
     s=lie_cuda_qwen4exp_attention_plan(&a->attention,&attention,e);if(s!=LIE_OK)return s;
+    /* Stream tables are attached after initial admission. Reserve one status
+     * per row, covering the maximum cohort stream count without rebinding. */
+    attention.index.pool_status=(uint64_t)a->attention.rows*sizeof(uint32_t);
     const uint64_t bytes[QSA_SLOT_COUNT]={
         attention.q_projection_bytes,attention.k_projection_bytes,
         attention.v_projection_bytes,attention.index_q_projection_bytes,
@@ -559,6 +562,7 @@ static lie_status bind_attention(const lie_cuda_qwen4exp_workspace *w,
     lie_cuda_qwen4exp_attention_layer_args *a,lie_error *e) {
     lie_cuda_qwen4exp_attention_sizes z;
     lie_status s=lie_cuda_qwen4exp_attention_plan(&a->attention,&z,e);if(s!=LIE_OK)return s;
+    z.index.pool_status=(uint64_t)a->attention.rows*sizeof(uint32_t);
     lie_cuda_span *targets[]={&a->attention.q_projection,&a->attention.k_projection,
         &a->attention.v_projection,&a->attention.index_q_projection,
         &a->attention.index_k_projection,&a->attention.prep.projected,

@@ -2,6 +2,22 @@
 
 # Development progress
 
+## SP18 QSA pooling status cohort capacity — October 14, 2026
+
+Before another model run, source review found an additional cohort admission
+gap: the serial QSA layout supplies one U32 pooling status, but collective
+attention requires one per stream. Workspace planning and binding now reserve
+one per row, the upper bound on stream count, before stream tables are attached.
+This adds at most 4*(rows-1) bytes to the request; shared arena accounting and
+alignment still apply. Serial kernels continue to use the first status.
+
+The workspace regression checks the cohort-sized bound extent. Both normal
+and DS4 variants pass normally and under ASan/UBSan (LSan disabled for the
+sandbox limitation). No GPU run was started for this change. It joins the
+canonical cache-loan correction for the next combined functional check.
+SP18 remains open. Evidence:
+`evidence/qwen38-ds4-qsa-pool-status-20261014/analysis.json`.
+
 ## SP18 canonical QSA cohort cache loans — October 14, 2026
 
 R31 builds b5816df4 and passes the previous GDN layer-loan preflight. C2 then
