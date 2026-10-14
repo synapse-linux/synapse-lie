@@ -1,6 +1,34 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Matched checkpoint after request lifecycle and protocol bridges — October 14, 2026
+
+The next two-slice checkpoint retains the authoritative `corpus-walk-v2`
+reference: the same historical and selected original-Q2 binaries, saved
+physical IDs, C1 AR/no MTP, context 133,760, chunk 2,048 and TG128. Fresh ABBA
+median prefill token/s (historic -> selected) is **1,555.665 -> 1,488.879**
+at 2K (-4.29%), **1,423.927 -> 1,357.525** at 4K (-4.66%),
+**1,367.244 -> 1,315.071** at 6K (-3.82%) and
+**1,417.199 -> 1,352.227** at 8K (-4.58%). Decode stays at
+27.76–27.82 token/s. The 6K prefill is lower in both arms than in the prior
+checkpoint; the paired gap remains about 4–5%. Output IDs match within each
+arm and the preceding same-binary walk. These saved Q2 binaries predate both
+HTTP source slices, so the GPU run witnesses the persistent provider gap and
+current machine state; it does not attribute cost to the HTTP refactor.
+
+For direct HTTP code cost, a Release CPU-fixture ABBA compares the immediate
+parent `0245485a` with the protocol-bridge extraction `6cde2bcd`, 100 requests
+per arm. Median latency changes +0.20% for one choice and +0.09% for three;
+choices and usage match. A separate ABBA against older `c31af64f` reads
++1.14%/+2.17%, but the immediate-parent comparison does not reproduce that
+size of difference. No stable bridge-specific latency regression is established.
+The frozen plan, raw outputs, independent hash/geometry review and external
+five-FD closure are retained in local
+`evidence/protocol-view-bridges-20261014/`; strong closure is
+`c6aabad883006029c557757b6a51b5a611db49f113c850a30afb1d5fdfaf55d2`,
+release is `cf04ed7866561cf7c4a31123ba69d771d17cee5a7be031d70e86c78c6f3ab167`.
+No new GPU window is implied.
+
 ## Protocol connection views have separate bridges — October 14, 2026
 
 OpenAI, Actuator and telemetry now construct their borrowed connection views
@@ -13,8 +41,8 @@ fields, so the extraction adds no dispatch to its per-event path.
 Four focused HTTP contracts pass in Release and ASan/UBSan, and the extended
 Responses test passes in both builds. Commands and exits are retained in
 local `evidence/protocol-view-bridges-20261014/validation.json`. This is the
-second source slice since the latest `corpus-walk-v2` checkpoint; a matched
-performance check is due before another source change.
+second source slice since the preceding `corpus-walk-v2` checkpoint; its matched
+performance check is recorded above.
 
 ## Request lifecycle has a C17 source owner — October 14, 2026
 
