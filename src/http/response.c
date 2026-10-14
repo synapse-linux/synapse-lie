@@ -2,6 +2,7 @@
 #include "response.h"
 #include "json_text.h"
 #include "openai_wire.h"
+#include "lie/tools.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -23,7 +24,7 @@ void lie_http_output_state_dispose(lie_http_output_state *state) {
   *state = (lie_http_output_state){0};
 }
 
-bool lie_http_output_append(char **p, size_t *capacity, size_t *used,
+static bool output_append(char **p, size_t *capacity, size_t *used,
                           const char *text, size_t bytes) {
   if (bytes > MAX_TEXT - *used)
     return false;
@@ -44,6 +45,29 @@ bool lie_http_output_append(char **p, size_t *capacity, size_t *used,
     memcpy(*p + *used, text, bytes);
   *used += bytes;
   (*p)[*used] = 0;
+  return true;
+}
+bool lie_http_output_text(lie_http_output_state *state, const char *text,
+                          size_t bytes) {
+  return output_append(&state->text, &state->text_capacity, &state->text_bytes,
+                       text, bytes);
+}
+bool lie_http_output_reasoning(lie_http_output_state *state, const char *text,
+                               size_t bytes) {
+  return output_append(&state->reasoning, &state->reasoning_capacity,
+                       &state->reasoning_bytes, text, bytes);
+}
+bool lie_http_output_call(lie_http_output_state *state,
+                          const lie_output_call *call) {
+  json_object *value = lie_output_call_json(call);
+  if (!value)
+    return false;
+  if (!state->calls)
+    state->calls = json_object_new_array();
+  if (!state->calls || json_object_array_add(state->calls, value)) {
+    json_object_put(value);
+    return false;
+  }
   return true;
 }
 char *lie_http_json_text(json_object *j) {

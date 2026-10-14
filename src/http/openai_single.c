@@ -60,11 +60,8 @@ void lie_http_pump_single(connection *c) {
       continue;
     }
     if (c->delivery.event.kind == LIE_EVENT_REASONING) {
-      if (!lie_http_output_append(&c->output.reasoning,
-                                  &c->output.reasoning_capacity,
-                                  &c->output.reasoning_bytes,
-                                  c->delivery.event.text,
-                                  c->delivery.event.bytes)) {
+      if (!lie_http_output_reasoning(&c->output, c->delivery.event.text,
+                                     c->delivery.event.bytes)) {
         lie_http_close_connection(c);
         lie_http_event_release(c);
         return;
@@ -104,16 +101,11 @@ void lie_http_pump_single(connection *c) {
       lie_http_event_release(c);continue;
     }
     if (c->delivery.event.kind == LIE_EVENT_TOOL_CALL) {
-      json_object *call = lie_output_call_json(c->delivery.event.call);
-      if (!c->output.calls)
-        c->output.calls = json_object_new_array();
-      if (!call || !c->output.calls) {
-        json_object_put(call);
+      if (!lie_http_output_call(&c->output, c->delivery.event.call)) {
         lie_http_close_connection(c);
         lie_http_event_release(c);
         return;
       }
-      json_object_array_add(c->output.calls, call);
       lie_http_event_release(c);
       continue;
     }
@@ -122,8 +114,7 @@ void lie_http_pump_single(connection *c) {
     if (terminal)
       info = c->delivery.event.info;
     if (!c->streaming || c->buffer_tool_turn || c->responses) {
-      if (!lie_http_output_append(&c->output.text, &c->output.text_capacity,
-                                  &c->output.text_bytes, text, bytes)) {
+      if (!lie_http_output_text(&c->output, text, bytes)) {
         lie_http_close_connection(c);
         lie_http_event_release(c);
         return;

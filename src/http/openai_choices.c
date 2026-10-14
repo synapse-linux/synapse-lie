@@ -115,24 +115,17 @@ void lie_http_pump_choices(connection *c) {
         lie_http_event_release(c);continue;
       }
       if (c->delivery.event.kind == LIE_EVENT_TOOL_CALL) {
-        if (!row->output.calls)
-          row->output.calls = json_object_new_array();
-        json_object *call = lie_output_call_json(c->delivery.event.call);
-        if (!call || !row->output.calls) {
-          json_object_put(call);
+        if (!lie_http_output_call(&row->output, c->delivery.event.call)) {
           lie_http_close_connection(c);
           lie_http_event_release(c);
           return;
         }
-        json_object_array_add(row->output.calls, call);
         lie_http_event_release(c);
         continue;
       }
       if (c->delivery.event.kind == LIE_EVENT_REASONING) {
-        if (!lie_http_output_append(
-                &row->output.reasoning, &row->output.reasoning_capacity,
-                &row->output.reasoning_bytes, c->delivery.event.text,
-                c->delivery.event.bytes)) {
+        if (!lie_http_output_reasoning(&row->output, c->delivery.event.text,
+                                       c->delivery.event.bytes)) {
           lie_http_close_connection(c);
           lie_http_event_release(c);
           return;
@@ -151,10 +144,8 @@ void lie_http_pump_choices(connection *c) {
         lie_http_event_release(c);
         continue;
       }
-      if (!lie_http_output_append(&row->output.text, &row->output.text_capacity,
-                                  &row->output.text_bytes,
-                                  c->delivery.event.text,
-                                  c->delivery.event.bytes)) {
+      if (!lie_http_output_text(&row->output, c->delivery.event.text,
+                                c->delivery.event.bytes)) {
         lie_http_close_connection(c);
         lie_http_event_release(c);
         return;

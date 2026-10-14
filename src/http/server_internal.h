@@ -130,8 +130,6 @@ static inline bool lie_http_event_has_loan(const connection *c) {
 void lie_http_respond(connection *c, int code, const char *type, const char *body);
 /* Shared transport operations for source-owned HTTP output modules. The
  * connection and any pending libuv write remain owned by server.c. */
-bool lie_http_output_append(char **p, size_t *capacity, size_t *used,
-                            const char *text, size_t bytes);
 void lie_http_close_connection(connection *c);
 void lie_http_record_response(connection *c, int code);
 void lie_http_queue_write(connection *c, char *owned, size_t bytes, int kind);

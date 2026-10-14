@@ -4,6 +4,7 @@
 #include <stddef.h>
 #include <stdbool.h>
 #include <json-c/json.h>
+#include "lie/events.h"
 
 /* One request/choice owns its accumulated output until the transport retires
  * it. Streaming cursor and wire-format state remain with the connection. */
@@ -16,6 +17,14 @@ typedef struct lie_http_output_state {
 
 bool lie_http_output_state_init(lie_http_output_state *state);
 void lie_http_output_state_dispose(lie_http_output_state *state);
+/* Copies a borrowed event payload before its output-credit loan is released.
+ * The state owns the resulting text and JSON call references. */
+bool lie_http_output_text(lie_http_output_state *state, const char *text,
+                          size_t bytes);
+bool lie_http_output_reasoning(lie_http_output_state *state, const char *text,
+                               size_t bytes);
+bool lie_http_output_call(lie_http_output_state *state,
+                          const lie_output_call *call);
 
 /* Pure response projection. The transport owns writes and connection state. */
 const char *lie_http_status_reason(int code);
