@@ -1,6 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Stored-response record preparation has one data boundary — October 14, 2026
+
+`src/http/stored_record_prepare.c` now inserts the retained record, builds its
+wire options and charges their memory using explicit worker/store/request
+arguments. On failure it deletes and releases both the record and options; on
+success it returns owned references to `stored_admission.c`, which still links
+the record to the server and connection and handles job attachment or rollback.
+The automatic output limit is restored before the call returns. No per-token
+work or second record owner was added.
+
+The full host build passes. Focused HTTP, OpenAI, semantic, stored, reactive,
+metrics and steering tests pass 28/28 in normal and ASan/UBSan builds; the
+clean-`develop` `core-semantic-events` failure remains excluded. No GPU/model
+run or latency measurement was made. The stored admission bridge still uses
+the broad private server layout.
+
 ## OpenAI request parsing has a data-only boundary — October 14, 2026
 
 `src/http/openai_admission.c` now parses Chat or Responses input and validates

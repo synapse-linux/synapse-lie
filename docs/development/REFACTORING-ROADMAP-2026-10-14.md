@@ -66,7 +66,9 @@ The OpenAI Chat/Responses parser and steering validation now also take a
 borrowed, stack-only request view; the HTTP bridge retains the connection,
 history and job/record transaction. This removes two layout dependencies;
 the admission bridge, stored lifecycle and event pumps still require narrower
-interfaces before phase 1/2 is complete.
+interfaces before phase 1/2 is complete. Stored record creation, option
+projection and memory charging now use an explicit data-only argument boundary;
+stored admission still owns the record linkage and job rollback.
 
 ## How each change is accepted
 

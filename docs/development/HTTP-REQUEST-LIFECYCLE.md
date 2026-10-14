@@ -19,9 +19,12 @@ the pump and keeps connection writes and closure.
 validation from a borrowed, stack-only body/model/history/worker view.
 `src/http/openai_admission_bridge.c` owns history lookup, HTTP error mapping,
 policy validation, core submission and mutable connection state.
-`src/http/stored_admission.c` owns optional record preparation,
-job attachment and rollback. `server.c` owns connection libuv handles,
-response buffers and the timing of
+`src/http/stored_admission.c` owns record linkage to the server and connection,
+job attachment and rollback.
+`src/http/stored_record_prepare.c` owns record insertion, options construction
+and memory charging from borrowed request data. It returns the record and
+options to stored admission or releases them before reporting failure.
+`server.c` owns connection libuv handles, response buffers and the timing of
 writes. `src/http/response.c` owns shared status/header/error projection and
 final response assembly from data-only arguments. `server.c` performs the
 transport handoff, optional live-wire decoration and write.
