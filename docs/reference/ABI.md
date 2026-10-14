@@ -6,6 +6,13 @@ before a stored-list walk. Record layouts and existing executor/request ABI
 versions are unchanged; callers must keep a record reference while reading
 visibility and must not use these calls from another thread.
 
+At model admission, the shared owner requires `lie_model_get_info` to report
+executor ABI 6, at least the requested context, a nonzero vocabulary and
+native batch capacity, and `speculative_supported` as zero or one. A provider
+that violates these conditions enters FAILED before accepting a job. The
+`lie_model_info` layout and ABI version are unchanged; both product clients
+use the same check.
+
 The current source uses executor ABI 6, core request ABI 11 and Qwen chat
 rendering ABI 2. `lie_tool_argument` adds `name_bytes` and `value_bytes`:
 nonzero lengths describe exact borrowed spans, including decoded NUL in names

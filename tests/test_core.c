@@ -132,9 +132,30 @@ static void automatic_output_budget(void) {
     lie_job_release(j);stopped(c);
 #endif
 }
+static void invalid_model_capabilities(void) {
+    const char *paths[]={":fixture-bad-info-abi:",":fixture-bad-info-context:",
+                         ":fixture-bad-info-vocab:",":fixture-bad-info-width:",
+                         ":fixture-bad-info-speculation:"};
+    lie_core_options options={.context=128,.chunk=4,.max_active=1};
+    fake_calls before=fake_calls_snapshot();
+    for(size_t i=0;i<sizeof(paths)/sizeof(paths[0]);++i){
+        options.model_path=paths[i];
+        lie_core *core=lie_core_create(&options);assert(core);
+        lie_core_info info=wait_state(core,LIE_FAILED);
+        assert(!strcmp(info.error,"invalid admitted model capabilities"));
+        lie_core_request request;lie_core_request_init(&request);
+        int32_t prompt[]={0,10,10,10};request.kind=LIE_INPUT_TOKENS;
+        request.tokens=prompt;request.token_count=4;request.max_tokens=1;
+        lie_job *job=NULL;
+        assert(lie_core_submit(core,&request,&job)!=LIE_OK && !job);
+        stopped(core);
+    }
+    assert(fake_calls_snapshot().create==before.create);
+}
 int main(void) {
     eos_sequence_contract();
     automatic_output_budget();
+    invalid_model_capabilities();
     lie_core_options options={.model_path=":fixture:",.context=1024,.chunk=2,.max_active=2};
     lie_core *c=lie_core_create(&options);assert(c);wait_state(c,LIE_READY);
     lie_core_request r;lie_core_request_init(&r);r.kind=LIE_INPUT_TOKENS;

@@ -1,6 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Shared model metadata is checked before READY — October 14, 2026
+
+The owner now rejects an executor that reports the wrong ABI, less context
+than requested, an empty vocabulary, zero native batch capacity or a
+non-Boolean speculative capability. These values feed shared prompt bounds,
+sampling storage and batch admission, so accepting them would allow an
+invalid provider to become READY in both bench and server. The normal Qwen
+and GLM metadata contracts remain unchanged; a synthetic provider exercises
+each refusal before any sequence is created.
+
+Normal and ASan/UBSan bench/server builds pass. Four focused core tests and
+the three previously reported parser/steering tests pass in each build. Those
+three historical failures were already resolved on this branch; they are no
+longer excluded from this focused selection. No original-model benchmark ran
+because the shared-core phase remains open.
+
 ## Model capability admission is explicit — October 14, 2026
 
 `core_model_admission.c` now names each step of the one owner-side admission:

@@ -16,7 +16,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
-struct lie_model { pthread_t owner; unsigned context, chunk, sequences, width; bool failed, mtp; uint64_t domain; uint32_t drafts, predictor; bool mtp_state; unsigned vision; bool vision_state;
+struct lie_model { pthread_t owner; unsigned context, chunk, sequences, width; bool failed, mtp; uint64_t domain; uint32_t drafts, predictor; bool mtp_state; unsigned vision; bool vision_state; unsigned info_fault;
   lie_steering_bank *steering_bank;
   lie_steering_settings steering_defaults;
 };
@@ -119,14 +119,28 @@ lie_status lie_model_state_identity(lie_model *m,lie_state_identity *id,uint64_t
     id->bytes[21]^=(unsigned char)m->vision;*domain=m->domain;return LIE_OK;
 }
 lie_status lie_gufo_open(const char *path, const lie_model_options *o, lie_model **out, lie_error *e) {
-    if ((strcmp(path,":fixture:")&&strcmp(path,":fixture-prefill-limit:")) || o->abi_version!=LIE_EXECUTOR_ABI) return error(e,LIE_INVALID,"fixture_path_required");
+    unsigned info_fault=0;
+    if(!strcmp(path,":fixture-bad-info-abi:"))info_fault=1;
+    else if(!strcmp(path,":fixture-bad-info-context:"))info_fault=2;
+    else if(!strcmp(path,":fixture-bad-info-vocab:"))info_fault=3;
+    else if(!strcmp(path,":fixture-bad-info-width:"))info_fault=4;
+    else if(!strcmp(path,":fixture-bad-info-speculation:"))info_fault=5;
+    if ((!info_fault&&strcmp(path,":fixture:")&&strcmp(path,":fixture-prefill-limit:")) || o->abi_version!=LIE_EXECUTOR_ABI) return error(e,LIE_INVALID,"fixture_path_required");
     lie_model *m=calloc(1,sizeof(*m)); assert(m);
-    m->domain=atomic_fetch_add(&domain_counter,1);m->owner=pthread_self(); m->width=1; m->context=o->context_tokens; m->chunk=o->prefill_chunk_tokens;
+    m->domain=atomic_fetch_add(&domain_counter,1);m->owner=pthread_self(); m->width=1; m->context=o->context_tokens; m->chunk=o->prefill_chunk_tokens;m->info_fault=info_fault;
     if(!strcmp(path,":fixture-prefill-limit:")&&m->chunk>8)m->chunk=8;
     *out=m; return LIE_OK;
 }
 lie_status lie_model_get_info(lie_model *m, lie_model_info *out, lie_error *e) {
-    (void)e; owner(m); *out=(lie_model_info){.abi_version=LIE_EXECUTOR_ABI,.context_tokens=m->context,.vocab_tokens=2048,.prefill_capacity=m->chunk,.native_batch_capacity=m->width,.speculative_supported=m->mtp}; return LIE_OK;
+    (void)e; owner(m); *out=(lie_model_info){.abi_version=LIE_EXECUTOR_ABI,.context_tokens=m->context,.vocab_tokens=2048,.prefill_capacity=m->chunk,.native_batch_capacity=m->width,.speculative_supported=m->mtp};
+    switch(m->info_fault){
+    case 1:out->abi_version=0;break;
+    case 2:out->context_tokens=m->context-1;break;
+    case 3:out->vocab_tokens=0;break;
+    case 4:out->native_batch_capacity=0;break;
+    case 5:out->speculative_supported=2;break;
+    }
+    return LIE_OK;
 }
 lie_status lie_model_attention_dispatch_snapshot(lie_model *m,
     lie_attention_dispatch_info *out,lie_error *e) {

@@ -52,6 +52,19 @@ static lie_status validate_kernel_plan(const lie_kernel_plan_info *plan,
   return LIE_OK;
 }
 
+static lie_status validate_model_info(const lie_core *w,
+                                      const lie_model_info *model,
+                                      lie_error *error) {
+  if (model->abi_version != LIE_EXECUTOR_ABI ||
+      model->context_tokens < w->options.context || !model->vocab_tokens ||
+      !model->native_batch_capacity || model->speculative_supported > 1) {
+    snprintf(error->message, sizeof(error->message),
+             "invalid admitted model capabilities");
+    return LIE_BACKEND_FAILED;
+  }
+  return LIE_OK;
+}
+
 static lie_status admit_steering(lie_core *w, lie_steering_model_info *steering,
                                  bool cache_requested, lie_error *error) {
   if (!w->steering_path)
@@ -168,6 +181,8 @@ void lie_core_model_admit(lie_core *w, lie_error *error_out) {
   lie_status rc = open_model(w, &options, &error);
   if (rc == LIE_OK)
     rc = lie_model_get_info(w->model, &model, &error);
+  if (rc == LIE_OK)
+    rc = validate_model_info(w, &model, &error);
   if (rc == LIE_OK)
     rc = lie_model_kernel_plan_snapshot(w->model, &kernel_plan, &error);
   if (rc == LIE_OK)

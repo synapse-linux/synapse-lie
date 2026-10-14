@@ -124,6 +124,10 @@ kernel plan, steering, MTP, vision and prefix-state support. Their original
 order and failure messages remain unchanged before one publication under the
 core gate. This clarifies the capability boundary for both model families; it
 does not complete family-specific feature qualification.
+The shared owner also rejects invalid executor metadata before READY: ABI,
+requested context, vocabulary, native batch capacity and the speculative
+capability bit. This closes a pre-existing fail-open admission gap; it does
+not change either provider's valid capability record.
 
 Phase 4 acceptance needs a new causal comparison after Q2 integration. The
 Q2 recovery worktree still uses a monolithic `lie_owner_step()` in
@@ -594,9 +598,10 @@ Phase 4 has begun with an in-file C17 `prepare_job()` boundary in `worker.c`.
 Its wait/ready/finished result makes job retirement explicit to `step()` while
 preserving the numerical and cache order. The later source-file splits use a
 private owner-state interface; admission, prefill, decode and completion have dedicated C17
-modules. The focused host/sanitizer tests passed; three
-unrelated failures were reproduced on clean `develop`, so they remain open
-baseline defects rather than qualification evidence for this refactor.
+modules. The focused host/sanitizer tests passed. Three failures initially
+reproduced in the baseline have since been investigated: one JSON parser
+defect was fixed and two steering fixtures now assert the actual execution
+contract. All three pass in the current normal and ASan/UBSan builds.
 
 The first physical split now places public policy controls and snapshots in
 `src/core_control.c`. A private owner-state header connects that module to the
